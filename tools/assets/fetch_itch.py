@@ -6,7 +6,7 @@ the CC0 placeholder packs (docs/asset-pipeline.md, route A; LICENSES.md).
   python3 tools/assets/fetch_itch.py <itch page url> [file name filter] [out folder]
   python3 tools/assets/fetch_itch.py https://quaternius.itch.io/universal-base-characters Standard
 
-Without a filter it lists the files. Downloads go to ~/.cache/hibi-market-assets
+Without a filter it lists the files; the filter is part of a file name or an upload id. Downloads go to ~/.cache/hibi-market-assets
 by default (third-party sources stay outside the repo; only the files we use are
 copied into the project).
 """
@@ -49,8 +49,10 @@ def main():
             print(upload, name)
         return
     for upload, name in files:
-        if wanted.lower() not in name.lower():
+        if wanted.lower() not in name.lower() and wanted != upload:
             continue
+        if name == "?":
+            name = f"{page.rsplit('/', 1)[-1]}_{upload}.zip"
         target = os.path.join(out, name)
         if os.path.exists(target):
             print("already have", target)

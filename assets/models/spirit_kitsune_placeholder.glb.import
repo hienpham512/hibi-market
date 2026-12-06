@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://btat3lw3ptsod"
+path="res://.godot/imported/spirit_kitsune_placeholder.glb-971a2c1f82e8368cdfb27d4b2fb12c44.scn"
 
 [deps]
 
 source_file="res://assets/models/spirit_kitsune_placeholder.glb"
+dest_files=["res://.godot/imported/spirit_kitsune_placeholder.glb-971a2c1f82e8368cdfb27d4b2fb12c44.scn"]
 
 [params]
 
