@@ -143,3 +143,31 @@ became docs/asset-pipeline.md with environment and props (Part B). (Owner, writt
 **D24. Oboro no Ichi is mood and feel inspiration only** (the owner's rule, 6 Dec). Take inspiration from its
 atmosphere and working loop and improve on it; never copy its art, UI, names, layouts, spirit designs, texts or
 music. Rules and the inspiration-to-improvement table: docs/inspiration-oboro.md. (Owner, written by Claude in chat.)
+
+## 2026-12-06 — Milestone 1: the river and the stall rebuilt (asset-pipeline Part B)
+
+**D25. The stall is rebuilt from references with Hibi Town's kit rules.** References in
+`art_source/env/stall_sweets/ref/` (an Utamaro print, public domain; an Edo soba-stall reconstruction, CC BY 2.5),
+credited in its README and `LICENSES.md`, study only. Hibi Town's detail-kit helpers are ported into
+`tools/blender/market_kit.py` (`tones`, `slats`, `stone_band`, `prism`, `board_roof`). Rules applied: only the masses
+(posts, caps, counter, roof slabs, beams) carry the outline; detail pieces (slats, deck boards, stones, roof boards)
+have no outline and no bevel, which also keeps the stall in budget (43k → 4.9k triangles without outline shells).
+Painted cards for the checkered paper panel and the dango sign. (Claude.)
+
+**D26. One stylized water shader, parameters per body of water** (`src/world/water/water.gdshader`, `data/water/*.tres`).
+Painted colour bands and foam lines from the depth behind the surface (so any shore, wall, step or post gets foam
+without extra work), streaks drifting with the flow, glints in the light's colour, a little of the sky's horizon
+colour (a new global, `sky_horizon_colour`, set by `DayLighting`). The water ignores the scene's ambient light and
+uses its own fill: the night ambient's strong blue saturated it. No reflections or refraction. (Claude.)
+
+**D27. Outline shells cast no shadow.** The shell collapses in the shadow pass (`IN_SHADOW_PASS` in
+`outline.gdshader`). Shadowing shells darkened whatever sat just inside them. (Claude.)
+
+**D28. Model budgets are tested** (`tests/unit/test_toon_materials.gd`, asset-pipeline section 18), outline shells
+not counted (they are the line, not the shape). Stall ≤ 5k, small prop ≤ 800, tree trunk ≤ 2k + its cards,
+embankment and bank pieces ≤ 3k. The field plot has no category in the table yet and is not checked. (Claude.)
+
+**D29. The river in the look-dev** (world.md section 13): 8 m embankment modules (`water_embankment_a`, one with
+steps, `water_embankment_steps_a`), a far bank module (`water_bank_far_a`), a riverbed trough deepest in the middle so
+the colour bands show, the near bank's top edge at z = 6 m, water 0.75 m below the street. Built in the look-dev
+scene only; the market scene comes with Milestone 2. (Claude.)
