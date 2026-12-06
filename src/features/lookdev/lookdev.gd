@@ -27,11 +27,12 @@ const LANTERN_REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern
 ## Lanterns this close to the near bank (metres, on the land side) light the water.
 const REFLECTION_REACH: float = 2.5
 const GRASS_TUFT: String = "res://assets/textures/cards/grass_tuft.png"
-const CUSTOMER: String = "res://assets/models/char_customer_placeholder.glb"
-const SPIRIT_FOX: String = "res://assets/models/spirit_kitsune_placeholder.glb"
+const CUSTOMER: String = "res://assets/models/char_customer_female.glb"
+const CUSTOMER_MALE: String = "res://assets/models/char_customer_male.glb"
+const SPIRIT_FOX: String = "res://assets/models/spirit_kitsune.glb"
 const SPIRIT_FOX_ANIMAL: String = "res://assets/models/spirit_kitsune_fox_placeholder.glb"
-## The KayKit chibi bases are 2.2 units tall: about 1.2 m in the world.
-const CHIBI_SCALE: float = 0.55
+## The round characters are built about 2.4 units tall (on KayKit's rig): about 1.2 m in the world.
+const CHIBI_SCALE: float = 0.5
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
@@ -57,6 +58,7 @@ var world_environment: WorldEnvironment
 ## Hour shown in preview mode (negative: the live clock).
 var preview_hour: float = -1.0
 var customer: MarketCharacter
+var customer_male: MarketCharacter
 var spirit: MarketCharacter
 var fast: bool = false
 var _hud: Label
@@ -84,13 +86,16 @@ func _ready() -> void:
 	customer = _add_character(CUSTOMER, MarketCharacter.Shown.DAY, [Vector3(0.7, 0, 1.4), Vector3(2.4, 0, 4.6), Vector3(-2.0, 0, 4.4)])
 	customer.model_scale = CHIBI_SCALE
 	customer.walk_speed = 0.6
+	customer_male = _add_character(CUSTOMER_MALE, MarketCharacter.Shown.DAY, [Vector3(-1.6, 0, 2.0), Vector3(-3.6, 0, 3.8), Vector3(1.8, 0, 3.2)])
+	customer_male.model_scale = CHIBI_SCALE
+	customer_male.walk_speed = 0.5
 	spirit = _add_character(SPIRIT_FOX, MarketCharacter.Shown.NIGHT, [Vector3(-0.8, 0, 1.5), Vector3(-2.2, 0, 0.6), Vector3(0.9, 0, 2.2)])
 	spirit.model_scale = CHIBI_SCALE
 	spirit.animal_scene = load(SPIRIT_FOX_ANIMAL) as PackedScene
 	spirit.walk_as_animal = true
 	spirit.float_height = 0.08
 	spirit.shadow_size = 0.5
-	for character: MarketCharacter in [customer, spirit]:
+	for character: MarketCharacter in [customer, customer_male, spirit]:
 		add_child(character)
 		character.walk(character.waypoints)
 	camera = MarketCamera.new()

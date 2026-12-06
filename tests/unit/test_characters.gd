@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
-## 3D characters (D21, D22): the CC0 placeholders with our toon look, a painted
-## face plane, idle and walk, walking paths, customers by day and spirits by night.
+## 3D characters (D21, D22, D36, D39): the round customers and kitsune built from the
+## owner's references, the fox form, painted face planes, idle and walk, paths,
+## customers by day, spirits by night, shape-shifting.
 
 
 func _character(path: String, shown: MarketCharacter.Shown = MarketCharacter.Shown.ALWAYS) -> MarketCharacter:
@@ -12,7 +13,7 @@ func _character(path: String, shown: MarketCharacter.Shown = MarketCharacter.Sho
 
 
 func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
-	for path: String in [LookDev.CUSTOMER, LookDev.SPIRIT_FOX, LookDev.SPIRIT_FOX_ANIMAL]:
+	for path: String in [LookDev.CUSTOMER, LookDev.CUSTOMER_MALE, LookDev.SPIRIT_FOX, LookDev.SPIRIT_FOX_ANIMAL]:
 		var character := _character(path)
 		var label: String = path.get_file()
 		assert_true(character.model != null, "%s loads" % label)
@@ -28,7 +29,7 @@ func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
 
 func test_placeholders_within_budget() -> void:
 	# asset-pipeline 6.2: customer 3-6k, spirit 3-8k (outline shells not counted)
-	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.SPIRIT_FOX, 8000], [LookDev.SPIRIT_FOX_ANIMAL, 8000]]:
+	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.CUSTOMER_MALE, 6000], [LookDev.SPIRIT_FOX, 8000], [LookDev.SPIRIT_FOX_ANIMAL, 8000]]:
 		var model: Node3D = (load(entry[0]) as PackedScene).instantiate()
 		var triangles: int = 0
 		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
