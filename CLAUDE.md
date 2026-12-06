@@ -15,6 +15,7 @@ No character customization and no walking avatar.
 | --- | --- |
 | Anything (first session) | `docs/gdd.md`, `docs/mvp-roadmap.md`, `docs/hibi-town-lessons.md` |
 | Art, models, shaders, textures | `docs/art-bible.md` |
+| Characters, spirits, animals (making, rigging, importing) | `docs/character-pipeline.md` + `docs/art-bible.md` |
 | Lighting, time of day, weather | `docs/lighting.md` |
 | Animation | `docs/animation.md` |
 | Particles and effects | `docs/vfx.md` |

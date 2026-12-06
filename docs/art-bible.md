@@ -65,6 +65,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Polygon budget (starting values): customer 3–6k tris, spirit 3–8k, helper 1.5–4k; one texture atlas per character.
 - Variety without customization: a few base bodies × outfit and colour variants × face sets, so crowds don't look cloned.
 - Check every character at the closest zoom and from all 4 corners.
+- **How characters are produced (sources, AI image-to-3D, artists, rig, face system, export, review): `character-pipeline.md`.** Characters are never final when built from primitives by a script.
 
 ### Avoid (the Hibi Town 3D lesson)
 Hibi Town's first 3D attempt failed with a smooth "rounded doll" character: it read as a plastic toy, its small

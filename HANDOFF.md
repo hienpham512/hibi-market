@@ -10,6 +10,9 @@ Where things stand, for the next session. Keep this current.
 - `main` holds the docs and repo setup only.
 
 ## Next
+- **D22: characters follow docs/character-pipeline.md.** Swap the scripted look-dev characters for CC0
+  placeholders (Quaternius Universal Base Characters + Universal Animation Library) with our toon material, outline and
+  painted face plane. Final characters wait for the owner's choice: artist or AI image-to-3D.
 - **Owner's rule (D21): characters, spirits and animals are 3D models, not sprites.** Docs updated
   (CLAUDE.md, art-bible, animation, vfx, mvp-roadmap, hibi-town-lessons). Replace the D19 sprite
   placeholders in the look-dev scene with placeholder 3D characters (one human, one spirit).

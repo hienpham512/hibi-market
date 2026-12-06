@@ -128,3 +128,9 @@ shader and warm-brown outline, with skeletal animation (docs/art-bible.md "Chara
 docs/animation.md). This replaces the billboard approach: D19's sprite placeholders are temporary
 and must be swapped for placeholder 3D characters (one human, one spirit) in the look-dev scene.
 (Owner, written by Claude in chat.)
+
+**D22. Character shapes come from artists or AI image-to-3D, not scripts** (the owner's decision, 6 Dec). Characters
+built from primitives by Blender scripts looked crude. From now on: placeholders from CC0 packs (Quaternius) for
+testing; final meshes from a commissioned artist or AI image-to-3D from our concept art, then cleaned, repainted,
+rigged, given painted face sheets and imported by Claude Code. Full process: docs/character-pipeline.md.
+(Owner, written by Claude in chat.)
