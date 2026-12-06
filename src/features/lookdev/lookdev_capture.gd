@@ -34,6 +34,7 @@ const SHOTS: Array[Array] = [
 	["25_close_customer_corner3", 3, 0.0, 10.0, Vector2(0.6, 1.2)],
 	["26_close_kitsune_night", 0, 0.0, 21.5, Vector2(-0.8, 1.4)],
 	["27_close_kitsune_corner3_night", 3, 0.0, 21.5, Vector2(-0.8, 1.4)],
+	["28_kitsune_fox_form_night", 0, 0.0, 21.5, Vector2(-0.8, 1.4)],
 ]
 const SETTLE_FRAMES: int = 12
 ## A covered window may stop drawing on macOS; a shot equal to the previous one
@@ -68,6 +69,7 @@ func run(lookdev: LookDev, folder: String) -> void:
 		character.walk(PackedVector3Array())
 		character.face_point = Vector3.INF
 		character.rotation.y = MarketCamera.DEFAULT_YAW - 0.35
+	lookdev.spirit.walk_as_animal = false  # the shots choose its form
 	var only: PackedStringArray = requested_shots()
 	for shot: Array in SHOTS:
 		if not only.is_empty() and not only.has((shot[0] as String).get_slice("_", 0)):
@@ -83,6 +85,7 @@ func run(lookdev: LookDev, folder: String) -> void:
 		lookdev.lighting.apply_now()
 		for character: MarketCharacter in [lookdev.customer, lookdev.spirit]:
 			character.snap_presence()
+		lookdev.spirit.transform_to((shot[0] as String).contains("fox_form"), true)
 		for i: int in SETTLE_FRAMES:
 			await get_tree().process_frame
 		var image: Image = await _fresh_frame(shot[0])

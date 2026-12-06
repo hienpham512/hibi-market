@@ -12,7 +12,7 @@ func _character(path: String, shown: MarketCharacter.Shown = MarketCharacter.Sho
 
 
 func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
-	for path: String in [LookDev.CUSTOMER, LookDev.SPIRIT_FOX]:
+	for path: String in [LookDev.CUSTOMER, LookDev.SPIRIT_FOX, LookDev.SPIRIT_FOX_ANIMAL]:
 		var character := _character(path)
 		var label: String = path.get_file()
 		assert_true(character.model != null, "%s loads" % label)
@@ -28,7 +28,7 @@ func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
 
 func test_placeholders_within_budget() -> void:
 	# asset-pipeline 6.2: customer 3-6k, spirit 3-8k (outline shells not counted)
-	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.SPIRIT_FOX, 8000]]:
+	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.SPIRIT_FOX, 8000], [LookDev.SPIRIT_FOX_ANIMAL, 8000]]:
 		var model: Node3D = (load(entry[0]) as PackedScene).instantiate()
 		var triangles: int = 0
 		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
@@ -92,19 +92,37 @@ func test_customers_by_day_spirits_by_night() -> void:
 		node.free()
 
 
-func test_chibi_proportions_scale_the_head() -> void:
-	var character := MarketCharacter.new()
-	character.model_scene = load(LookDev.CUSTOMER) as PackedScene
-	character.proportions = LookDev._placeholder_chibi(&"Head", 1.35, ["thigh_l", "thigh_r"], 0.85, &"pelvis")
-	tree.root.add_child(character)
-	var skeleton := character.model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var head: int = skeleton.find_bone("Head")
-	assert_true(head >= 0, "the placeholder skeleton has a Head bone")
-	assert_true(character.proportions.get_parent() == skeleton, "the modifier sits on the skeleton")
-	var pelvis: int = skeleton.find_bone("pelvis")
-	var hips_before: float = skeleton.get_bone_pose_position(pelvis).length()
-	character.proportions._process_modification_with_delta(0.0)
-	assert_near(skeleton.get_bone_pose_scale(head).x, 1.35, 0.001, "the head is bigger")
-	assert_near(skeleton.get_bone_pose_scale(skeleton.find_bone("thigh_l")).x, 0.85, 0.001, "the legs are shorter")
-	assert_true(skeleton.get_bone_pose_position(pelvis).length() != hips_before, "the hips come down with the legs")
-	character.free()
+func test_spirit_turns_into_its_animal_form() -> void:
+	var spirit := MarketCharacter.new()
+	spirit.model_scene = load(LookDev.SPIRIT_FOX) as PackedScene
+	spirit.animal_scene = load(LookDev.SPIRIT_FOX_ANIMAL) as PackedScene
+	tree.root.add_child(spirit)
+	var human: Node3D = spirit.model
+	assert_false(spirit.animal)
+	spirit.transform_to(true)
+	spirit._process(MarketCharacter.TRANSFORM_SECONDS * 0.25)
+	assert_true(spirit.model == human, "still the human form while it shrinks away")
+	spirit._process(MarketCharacter.TRANSFORM_SECONDS * 0.5)
+	assert_true(spirit.model != human and spirit.animal, "now the fox")
+	assert_false(human.visible, "the human form is hidden")
+	assert_true(spirit.player.has_animation(&"walk"), "the fox walks too")
+	spirit.transform_to(false, true)
+	assert_true(spirit.model == human and human.visible, "back to human at once")
+	spirit.free()
+
+
+func test_spirit_walks_as_a_fox_and_stops_as_a_human() -> void:
+	var spirit := MarketCharacter.new()
+	spirit.model_scene = load(LookDev.SPIRIT_FOX) as PackedScene
+	spirit.animal_scene = load(LookDev.SPIRIT_FOX_ANIMAL) as PackedScene
+	spirit.walk_as_animal = true
+	tree.root.add_child(spirit)
+	spirit.position = Vector3.ZERO
+	spirit.walk(PackedVector3Array([Vector3(3, 0, 0)]))
+	spirit._wait = 0.0
+	spirit._process(0.1)
+	assert_true(spirit.animal, "walks as the fox")
+	for i: int in 40:
+		spirit._process(0.25)
+	assert_false(spirit.animal, "takes its human shape when it stops")
+	spirit.free()

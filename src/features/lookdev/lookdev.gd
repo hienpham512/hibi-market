@@ -3,8 +3,9 @@ extends Node3D
 ## Milestone 1 look-dev scene (docs/mvp-roadmap.md): proves the Hibi Town style
 ## in 3D before any gameplay. One stall, one field, one tree, stone lanterns,
 ## one stretch of river embankment with the stylized water (docs/world.md),
-## two 3D placeholder characters (a customer by day, a fox spirit by night;
-## CC0, docs/asset-pipeline.md route A), shader grass, a
+## two 3D placeholder characters (a customer by day, a kitsune by night that
+## walks as a fox and takes its half-human shape at the stall; CC0 chibi bases,
+## docs/asset-pipeline.md route A), shader grass, a
 ## painted sky, the market camera and the full day -> ōmagatoki -> night cycle.
 ##
 ## Preview keys: [ and ] move the hour back/forward, P plays a fast day
@@ -28,6 +29,9 @@ const REFLECTION_REACH: float = 2.5
 const GRASS_TUFT: String = "res://assets/textures/cards/grass_tuft.png"
 const CUSTOMER: String = "res://assets/models/char_customer_placeholder.glb"
 const SPIRIT_FOX: String = "res://assets/models/spirit_kitsune_placeholder.glb"
+const SPIRIT_FOX_ANIMAL: String = "res://assets/models/spirit_kitsune_fox_placeholder.glb"
+## The KayKit chibi bases are 2.2 units tall: about 1.2 m in the world.
+const CHIBI_SCALE: float = 0.55
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
@@ -78,13 +82,14 @@ func _ready() -> void:
 	# the customer browses the stall and strolls along the river street; the fox
 	# spirit visits the same counter at night
 	customer = _add_character(CUSTOMER, MarketCharacter.Shown.DAY, [Vector3(0.7, 0, 1.4), Vector3(2.4, 0, 4.6), Vector3(-2.0, 0, 4.4)])
-	customer.model_scale = 0.72
-	customer.walk_speed = 0.75
-	customer.proportions = _placeholder_chibi(&"Head", 1.35, ["thigh_l", "thigh_r"], 0.85, &"pelvis")
+	customer.model_scale = CHIBI_SCALE
+	customer.walk_speed = 0.6
 	spirit = _add_character(SPIRIT_FOX, MarketCharacter.Shown.NIGHT, [Vector3(-0.8, 0, 1.5), Vector3(-2.2, 0, 0.6), Vector3(0.9, 0, 2.2)])
-	spirit.float_height = 0.15
+	spirit.model_scale = CHIBI_SCALE
+	spirit.animal_scene = load(SPIRIT_FOX_ANIMAL) as PackedScene
+	spirit.walk_as_animal = true
+	spirit.float_height = 0.08
 	spirit.shadow_size = 0.5
-	spirit.proportions = _placeholder_chibi(&"Head", 1.3, [], 1.0, &"")
 	for character: MarketCharacter in [customer, spirit]:
 		add_child(character)
 		character.walk(character.waypoints)
@@ -354,17 +359,6 @@ func _add_character(path: String, shown: MarketCharacter.Shown, points: Array[Ve
 	character.waypoints = PackedVector3Array(points)
 	character.rotation.y = atan2(-points[0].x, -points[0].z)
 	return character
-
-
-## Placeholder chibi proportions for a realistic CC0 model (asset-pipeline 4).
-static func _placeholder_chibi(head: StringName, head_scale: float, legs: PackedStringArray, leg_scale: float, hips: StringName) -> ChibiProportions:
-	var chibi := ChibiProportions.new()
-	chibi.head_bone = head
-	chibi.head_scale = head_scale
-	chibi.leg_bones = legs
-	chibi.leg_scale = leg_scale
-	chibi.hips_bone = hips
-	return chibi
 
 
 func _build_hud() -> void:
