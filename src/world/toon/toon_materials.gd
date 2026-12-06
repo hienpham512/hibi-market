@@ -1,0 +1,121 @@
+class_name ToonMaterials
+extends RefCounted
+## Turns the materials of an imported model (assets/models/*.glb, made by
+## tools/blender/market_kit.py) into HIBI Market's toon materials, by name:
+##   <Name>            toon, base colour from the model
+##   <Name>__grain     + wood grain
+##   <Name>__glow      + lit at night (and a lantern light point)
+##   Card__<texture>   a painted card: cut out, both sides, gentle sway
+##   Outline           the warm-brown outline shell
+## Materials are shared between models with the same look (one per key).
+
+const TOON_SHADER: Shader = preload("res://src/world/toon/toon.gdshader")
+const OUTLINE_SHADER: Shader = preload("res://src/world/toon/outline.gdshader")
+## Shadow tints (art bible "Palette"): warm plum on objects, cool on plants.
+const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
+const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
+const CARD_ALPHA_CUT: float = 0.5
+const CARD_SWAY: float = 0.035
+const GLOW_AMOUNT: float = 1.6
+
+static var _cache: Dictionary[String, Material] = {}
+
+
+## A model's look, by material name: flags and the base name.
+class Look extends RefCounted:
+	var base: String
+	var grain: bool = false
+	var glow: bool = false
+	var card: String = ""
+	var outline: bool = false
+
+
+## Reads a material name ("Wood__grain", "Card__leaves_a.001", "Outline").
+static func parse(material_name: String) -> Look:
+	var look := Look.new()
+	var clean: String = material_name
+	var dot: int = clean.rfind(".")
+	if dot > 0 and clean.substr(dot + 1).is_valid_int():
+		clean = clean.substr(0, dot)  # (Blender's duplicate suffix: ".001")
+	var parts: PackedStringArray = clean.split("__")
+	look.base = parts[0]
+	if look.base == "Outline":
+		look.outline = true
+	elif look.base == "Card" and parts.size() > 1:
+		look.card = parts[1]
+	for flag: String in parts.slice(1):
+		look.grain = look.grain or flag == "grain"
+		look.glow = look.glow or flag == "glow"
+	return look
+
+
+## Replaces every material under `root`. Returns the world positions of
+## glowing parts (where lantern lights go).
+static func apply(root: Node) -> Array[Vector3]:
+	var glows: Array[Vector3] = []
+	for node: Node in [root] + root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance == null or mesh_instance.mesh == null:
+			continue
+		var mesh: Mesh = mesh_instance.mesh
+		for surface: int in mesh.get_surface_count():
+			var source: Material = mesh_instance.get_active_material(surface)
+			if source == null:
+				continue
+			var look: Look = parse(source.resource_name)
+			mesh_instance.set_surface_override_material(surface, material_for(look, source))
+			if look.glow:
+				var aabb: AABB = _surface_aabb(mesh, surface)
+				glows.append(mesh_instance.global_transform * aabb.get_center())
+	return glows
+
+
+## The toon material for a look (cached by look and colour).
+static func material_for(look: Look, source: Material) -> Material:
+	var colour: Color = Color.WHITE
+	var texture: Texture2D = null
+	if source is BaseMaterial3D:
+		colour = (source as BaseMaterial3D).albedo_color
+		texture = (source as BaseMaterial3D).albedo_texture
+	var key: String = "%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.outline, colour.to_html()]
+	if _cache.has(key):
+		return _cache[key]
+	var material := ShaderMaterial.new()
+	material.resource_name = "Toon_" + look.base
+	if look.outline:
+		material.shader = OUTLINE_SHADER
+	else:
+		material.shader = TOON_SHADER
+		material.set_shader_parameter(&"albedo", colour)
+		material.set_shader_parameter(&"shadow_tint", OBJECT_SHADOW)
+		if look.grain:
+			material.set_shader_parameter(&"grain_amount", 0.12)
+		if look.glow:
+			material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT)
+		if not look.card.is_empty():
+			material.set_shader_parameter(&"use_texture", texture != null)
+			material.set_shader_parameter(&"albedo_texture", texture)
+			material.set_shader_parameter(&"alpha_cut", CARD_ALPHA_CUT)
+			material.set_shader_parameter(&"rim_amount", 0.0)
+			material.set_shader_parameter(&"noise_amount", 0.04)
+			material.set_shader_parameter(&"sway_amount", CARD_SWAY)
+			material.set_shader_parameter(&"shadow_tint", PLANT_SHADOW)
+			material.render_priority = 0
+	_cache[key] = material
+	return material
+
+
+## Forgets cached materials (tests).
+static func clear_cache() -> void:
+	_cache.clear()
+
+
+static func _surface_aabb(mesh: Mesh, surface: int) -> AABB:
+	var arrays: Array = mesh.surface_get_arrays(surface)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if points.is_empty():
+		return AABB()
+	var box := AABB(points[0], Vector3.ZERO)
+	for p: Vector3 in points:
+		box = box.expand(p)
+	return box
