@@ -1,0 +1,22 @@
+[gd_resource type="FontVariation" load_steps=5 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/ui/nunito.ttf" id="1_base"]
+
+[sub_resource type="SystemFont" id="SystemFont_ja"]
+font_names = PackedStringArray("Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "Noto Sans CJK JP", "Noto Sans JP")
+font_weight = 600
+
+[sub_resource type="SystemFont" id="SystemFont_zh"]
+font_names = PackedStringArray("Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC")
+font_weight = 600
+
+[sub_resource type="SystemFont" id="SystemFont_ko"]
+font_names = PackedStringArray("Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR")
+font_weight = 600
+
+[resource]
+fallbacks = Array[Font]([SubResource("SystemFont_ja"), SubResource("SystemFont_zh"), SubResource("SystemFont_ko")])
+base_font = ExtResource("1_base")
+variation_opentype = {
+2003265652: 600
+}

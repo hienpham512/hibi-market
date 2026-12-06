@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder icon: a lantern on cream. Replace with painted art. -->
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="#fff6dc" stroke="#a86a36" stroke-width="6"/>
+  <rect x="56" y="18" width="16" height="10" rx="3" fill="#6e4220"/>
+  <ellipse cx="64" cy="66" rx="30" ry="36" fill="#d8452e"/>
+  <path d="M38 52h52M36 66h56M38 80h52" stroke="#a83226" stroke-width="3" fill="none"/>
+  <rect x="54" y="100" width="20" height="10" rx="3" fill="#6e4220"/>
+</svg>
