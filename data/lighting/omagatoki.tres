@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LightingPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/lighting_preset.gd" id="1_lp"]
+
+[resource]
+script = ExtResource("1_lp")
+hour = 18.5
+sun_color = Color(1, 0.58, 0.4, 1)
+sun_energy = 0.95
+sun_elevation = 12
+sun_azimuth = 0
+ambient_color = Color(0.62, 0.5, 0.68, 1)
+ambient_energy = 0.78
+shadow_fill = 0.45
+sky_top = Color(0.4, 0.32, 0.62, 1)
+sky_horizon = Color(0.98, 0.52, 0.4, 1)
+cloud_color = Color(0.98, 0.62, 0.56, 1)
+fog_color = Color(0.64, 0.48, 0.6, 1)
+fog_density = 0.004
+saturation = 1.0
+brightness = 1.04
+contrast = 1.02
+lantern_glow = 0.7
+character_tint = Color(1, 0.84, 0.86, 1)

@@ -1,0 +1,114 @@
+class_name DayLighting
+extends Node
+## Drives the light of the day (docs/lighting.md) from the game clock: blends
+## the lighting presets (data/lighting/*.tres) around the current hour and
+## applies them to the sun/moon, the painted sky, ambient light, fog, colour
+## grading, the lantern lights and the shader globals (night glow, shadow fill).
+## One WorldEnvironment whose values change; scenes are never swapped.
+
+const PRESET_DIR: String = "res://data/lighting/"
+## Lanterns: few real lights (max ~8 visible, docs/lighting.md "Performance").
+const MAX_LANTERN_LIGHTS: int = 8
+## How often the light is updated (real seconds; a game minute is a real second).
+const UPDATE_SECONDS: float = 0.1
+
+@export var sun: DirectionalLight3D
+@export var environment: WorldEnvironment
+## A fixed hour for previews and captures (negative: follow GameClock).
+@export var fixed_hour: float = -1.0
+## Keep the key light at the top left of the screen in every camera corner
+## (docs/lighting.md: "warm key from the top left"): the sun turns with the
+## camera. Off: the sun stays fixed in the world.
+@export var follow_camera: bool = true
+## The camera's yaw now (radians), set by whoever owns the camera.
+var camera_yaw: float = MarketCamera.DEFAULT_YAW
+
+var presets: Array[LightingPreset] = []
+## The look applied last.
+var current: LightingPreset
+var _lanterns: Array[OmniLight3D] = []
+var _update_left: float = 0.0
+
+
+func _ready() -> void:
+	if presets.is_empty():
+		presets = load_presets()
+	apply_now()
+
+
+func _process(delta: float) -> void:
+	_update_left -= delta
+	if _update_left > 0.0:
+		return
+	_update_left = UPDATE_SECONDS
+	apply_now()
+
+
+## Every preset in data/lighting/.
+static func load_presets() -> Array[LightingPreset]:
+	var found: Array[LightingPreset] = []
+	for file: String in DirAccess.get_files_at(PRESET_DIR):
+		var path: String = PRESET_DIR + file.trim_suffix(".remap")
+		if path.ends_with(".tres"):
+			var preset := load(path) as LightingPreset
+			if preset != null:
+				found.append(preset)
+	return found
+
+
+func hour() -> float:
+	if fixed_hour >= 0.0:
+		return fixed_hour
+	var clock: Node = get_node_or_null(^"/root/GameClock")
+	return clock.hour() if clock != null else 12.0
+
+
+## Adds a lantern light at a glowing part (up to MAX_LANTERN_LIGHTS).
+func add_lantern(at: Vector3, colour: Color = Color(1.0, 0.64, 0.36), energy: float = 0.9, range_m: float = 2.6) -> OmniLight3D:
+	if _lanterns.size() >= MAX_LANTERN_LIGHTS:
+		return null
+	var light := OmniLight3D.new()
+	light.light_color = colour
+	light.omni_range = range_m
+	light.shadow_enabled = false
+	light.omni_attenuation = 1.6  # (a soft, short pool)
+	light.set_meta(&"full_energy", energy)
+	light.light_energy = 0.0
+	add_child(light)
+	light.global_position = at
+	_lanterns.append(light)
+	return light
+
+
+func apply_now() -> void:
+	current = LightingPreset.at(presets, hour())
+	apply(current)
+
+
+func apply(look: LightingPreset) -> void:
+	if sun != null:
+		sun.light_color = look.sun_color
+		sun.light_energy = look.sun_energy
+		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
+		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
+	if environment != null and environment.environment != null:
+		var env: Environment = environment.environment
+		env.ambient_light_color = look.ambient_color
+		env.ambient_light_energy = look.ambient_energy
+		env.fog_light_color = look.fog_color
+		env.fog_density = look.fog_density
+		env.adjustment_saturation = look.saturation
+		env.adjustment_brightness = look.brightness
+		env.adjustment_contrast = look.contrast
+		if env.sky != null and env.sky.sky_material is ShaderMaterial:
+			var sky := env.sky.sky_material as ShaderMaterial
+			sky.set_shader_parameter(&"sky_top", look.sky_top)
+			sky.set_shader_parameter(&"sky_horizon", look.sky_horizon)
+			sky.set_shader_parameter(&"cloud_color", look.cloud_color)
+			sky.set_shader_parameter(&"star_amount", look.lantern_glow * 0.9)
+	RenderingServer.global_shader_parameter_set(&"night_glow", look.lantern_glow)
+	RenderingServer.global_shader_parameter_set(&"shadow_fill", look.shadow_fill)
+	RenderingServer.global_shader_parameter_set(&"character_tint", look.character_tint)
+	for light: OmniLight3D in _lanterns:
+		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow
+		light.visible = look.lantern_glow > 0.01
