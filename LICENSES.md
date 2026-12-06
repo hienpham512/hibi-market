@@ -14,8 +14,9 @@ Placeholders and references never ship without a decision in `docs/decisions.md`
 
 | File | What | Source | Licence | Added |
 | --- | --- | --- | --- | --- |
-| `assets/models/char_customer_placeholder.glb` | Look-dev customer (D35): Quaternius *Universal Base Characters* (Superhero_Female + Hair_Buns), recoloured, outlined, face plane added, with the idle and walk of the *Universal Animation Library* | https://quaternius.itch.io/universal-base-characters and https://quaternius.itch.io/universal-animation-library | CC0 1.0 | 2026-12-06 |
-| `assets/models/spirit_kitsune_placeholder.glb` | Look-dev fox spirit (D35): Quaternius *Fox* (from the Ultimate Animated Animal pack), recoloured white, outlined, face plane added | https://poly.pizza/m/Bc97C66HKi (Quaternius) | CC0 1.0 | 2026-12-06 |
+| `assets/models/char_customer_placeholder.glb` | Look-dev customer (D36): KayKit *Adventurers* "Rogue" (chibi base) recoloured into a yukata, robe, obi, bun and painted face added; idle and walk from KayKit *Character Animations* | https://kaylousberg.itch.io/kaykit-adventurers and https://kaylousberg.itch.io/kaykit-character-animations (Kay Lousberg) | CC0 1.0 | 2026-12-06 |
+| `assets/models/spirit_kitsune_placeholder.glb` | Look-dev kitsune, human form (D36): the same KayKit base as a shrine maiden with fox ears, tail and the fox face | as above (Kay Lousberg) | CC0 1.0 | 2026-12-06 |
+| `assets/models/spirit_kitsune_fox_placeholder.glb` | The kitsune's fox form (D36): Quaternius *Fox* (Ultimate Animated Animal pack), recoloured white, face plane added | https://poly.pizza/m/Bc97C66HKi (Quaternius) | CC0 1.0 | 2026-12-06 |
 | `assets/textures/faces/face_*_placeholder.png` | Draft expression atlases painted in code by Claude Code | this project | the owner's | 2026-12-06 |
 
 ## References (study only, never in the game; `art_source/` is outside the Godot project)

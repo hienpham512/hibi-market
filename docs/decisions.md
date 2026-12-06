@@ -204,3 +204,17 @@ face plane with an expression atlas (4 x 2 cells, `face.gdshader`, the cell chos
 drives expressions and a blink every 3-6 s, placeholder chibi proportions (`ChibiProportions`, head 1.35x, legs
 0.85x, hips lowered to keep the feet down), size and the spirit's float. The sprite system and `character_tint` are
 removed. Placeholders only: off-style (a realistic adult body), never shipped. (Owner's direction; built by Claude.)
+
+**D36. Cute chibi placeholders; spirits are half-human and shape-shift** (the owner's direction, 6 Dec: "cute, round,
+Ghibli style"; "spirits are not just animals, they are half human, half animal, as in the legends, and can turn into
+their real animal form"). Replaces D35's Quaternius base character (a realistic adult body). The base is now KayKit
+Adventurers (CC0, chibi and round, Rig_Medium with KayKit's animations), recoloured by texture region into Japanese
+clothes, a flared robe or hakama, a flattened face under the painted face plane. The kitsune's human form wears
+fox ears and a big tail; its animal form is the fox. `MarketCharacter` carries two forms: `transform_to()` swaps them in
+a puff of smoke, and with `walk_as_animal` a spirit walks as the fox and takes its half-human shape when it stops.
+`ChibiProportions` is gone (the base is chibi already). Placeholders only; finals still follow D22 (artist or AI from
+concept art). (Owner's direction; built by Claude.)
+
+**D37. Thinner outlines** (the owner's request, 6 Dec). The outline shader pulls every shell 7 mm back toward its
+object and adds less screen-space width (0.0007 of the distance, was 0.0011), so lines are about half as thick
+without rebuilding any model. (Owner; values by Claude.)
