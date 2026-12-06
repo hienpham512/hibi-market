@@ -34,7 +34,7 @@ value that draws more spirits).
 | Murmurs from visitors, a collection of their stories | **No dialogue**, but **picture bubbles** (painted pictograms: a cup of tea, a heart, rain, a moon) show what they feel or want; **regulars (常連さん)** have small wordless story arcs told in illustrated cards in the **Regulars' book (常連さん帳)**, unlocked by serving them over time |
 | Water paths, small boats, fishing scenes | The market **sits on the water**: river street, arched bridge, lakeside boardwalk, pier, beach, islet shrine; the ferry, lantern boats, a merchant boat for big orders; water decorations (`world.md`) |
 | A simple yet deep loop | Same promise, deeper long-term: store upgrades to full automation, regulars, festivals, **seasons** with themes and rewards, **player trading** and the **market tour** to share layouts |
-| Cozy illustrated look, cute spirits | Hibi Town's proven style: hand-painted gouache finish, warm plum shadows, warm-brown outline, painted chibi faces on 3D characters, Ghibli-like skies and water (`art-bible.md`) |
+| Cozy illustrated look, cute spirits | Hibi Town's proven style: hand-painted gouache finish, warm plum shadows, outlines in a darker tone of each object's colour, painted chibi faces on 3D characters, Ghibli-like skies and water (`art-bible.md`) |
 | Single-player | Single-player at heart, with optional social layers: trading board, market tour, gifts, neighbourhood goals |
 
 ## 3. Atmosphere goals (feel, not look)

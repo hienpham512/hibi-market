@@ -23,6 +23,9 @@ Branch `feature/m1-look-dev`. Requested by the owner on 2026-12-06 after the D23
 - **Shots:** `docs/screenshots/lookdev/` — 01–15 as before (now with the river in view), 16–21 the river
   (afternoon, golden hour, ōmagatoki, night, the steps close up, corner 2).
 
+- **Outlines in each object's own darker tone** (D30, the owner's request): before/after in the shots; 30 % value
+  chosen over 42 % (lost on light wood).
+
 ## Honest gaps
 - Golden-hour water reads grey-brown, not gold; it needs warmer glints or a golden-hour water tint.
 - Lantern light streaks on the water (painted glow cards, section 17) are not done; night pools only on the street.

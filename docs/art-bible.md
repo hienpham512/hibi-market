@@ -49,7 +49,10 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Custom toon shader with a soft ramp of three smooth steps (not hard anime cel shading).
 - Warm plum shadow ramp; soft ambient occlusion in corners; a light darkening at the rim.
 - Light: warm key from the top left + warm bounce + warm sky. **No cool fill, no white rim spark, nothing glossy.**
-- **A thin warm-brown outline** (inverted hull), so objects read as illustration and stand off the ground. Never black.
+- **A thin outline in a darker tone of each object's own colour** (inverted hull): deep brown on wood, deep teal on
+  teal tiles, deep red on red felt, leaning slightly warm so every line belongs together; so objects read as
+  illustration and stand off the ground. Never black. (D30, the owner's choice; Hibi Town's painted cards use the same
+  rule.)
 
 ## Nature
 - Trees: 3D trunk and branches + clusters of painted leaf cards in the crown (classic Ghibli trees).
@@ -63,7 +66,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Proportions: chibi, like Hibi Town's characters (big head, small body), in the same painted finish.
 - Built from simple, readable shapes: rounded boxes and tapered forms, not smooth spheres; clothes as simple volumes with painted folds.
 - **Faces are painted, not sculpted:** big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
-- Same toon shader (three soft steps, warm plum shadows), same thin warm-brown outline as the world.
+- Same toon shader (three soft steps, warm plum shadows), same thin outline as the world (a darker tone of each part's colour).
 - Hair as chunky painted clumps; no strands.
 - Spirits follow folklore shapes (kitsune, tanuki, kappa, zashiki-warashi, lantern spirits, moon rabbits) in the same finish; they may be less chibi and more mysterious, with shader effects: glow, transparency, floating, flicker. See `vfx.md`.
 - Tsukumogami are their objects come alive (umbrella, lantern, teapot) with painted faces and small limbs.
@@ -96,7 +99,7 @@ making the rest.
 | Clear silhouettes from the game camera | Tiny details only visible up close |
 | 3D chibi characters with painted faces | Smooth plastic "doll" characters with sculpted faces |
 | Bevelled boxes, leaf cards | Spheres for trees, bushes or crops |
-| Thin warm-brown outline | No outline, or black outlines |
+| Thin outline in a darker tone of the object's colour | No outline, or black outlines |
 | Warm key + warm bounce | Cool fill light, white rim, gloss |
 | Art made at 2–3× its shown size | Pixel art, or small art scaled up |
 

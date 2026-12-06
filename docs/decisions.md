@@ -171,3 +171,9 @@ embankment and bank pieces ≤ 3k. The field plot has no category in the table y
 steps, `water_embankment_steps_a`), a far bank module (`water_bank_far_a`), a riverbed trough deepest in the middle so
 the colour bands show, the near bank's top edge at z = 6 m, water 0.75 m below the street. Built in the look-dev
 scene only; the market scene comes with Milestone 2. (Claude.)
+
+**D30. Outlines in a darker tone of each object's own colour** (the owner's choice, 6 Dec; replaces D14's single
+warm-brown line). `ToonMaterials` gives each object's outline shell the same hue as the object's main colour, a little
+more saturated, at 30 % of its value, leaning 15 % toward the warm brown so lines stay a family; never black. The
+outline now takes the scene's light flatly (no steps, no shadows), so it keeps its contrast at night. 42 % was tried
+first and lost the line on light wood (crates). The screen-space width (D14) is unchanged. (Owner; tuned by Claude.)
