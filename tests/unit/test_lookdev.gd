@@ -23,7 +23,7 @@ func test_scene_builds_with_camera_lighting_and_lanterns() -> void:
 	await tree.process_frame
 	assert_true(lookdev.camera != null and lookdev.camera.camera.current)
 	assert_true(lookdev.lighting != null)
-	assert_eq(lookdev.lighting._lanterns.size(), 3, "the stall's lantern and two stone lanterns")
+	assert_eq(lookdev.lighting._lanterns.size(), 6, "the stall's lantern and sign, four stone lanterns")
 	assert_true(lookdev.lighting._lanterns.size() <= DayLighting.MAX_LANTERN_LIGHTS)
 	assert_true(lookdev.find_child("Grass", true, false) != null)
 	lookdev.queue_free()
@@ -66,3 +66,47 @@ func test_sun_keeps_to_the_top_left_when_the_camera_turns() -> void:
 	assert_near(sun.rotation.y, first, 0.001, "fixed in the world when not following")
 	lighting.free()
 	sun.free()
+
+
+func test_river_stretch_is_built() -> void:
+	var scene := load("res://src/features/lookdev/lookdev.tscn") as PackedScene
+	var lookdev: LookDev = scene.instantiate()
+	tree.root.add_child(lookdev)
+	await tree.process_frame
+	var water := lookdev.find_child("River", false, false) as MeshInstance3D
+	assert_true(water != null, "the water surface")
+	if water != null:
+		var material := water.material_override as ShaderMaterial
+		assert_true(material != null and material.shader.resource_path.ends_with("water.gdshader"), "the stylized water shader")
+		assert_near(water.position.y, LookDev.WATER_LEVEL, 0.001)
+	assert_true(lookdev.find_child("RiverBed", false, false) != null)
+	assert_true(lookdev.find_child("GroundFarBank", false, false) != null, "land on the far bank")
+	var modules: int = 0
+	for child: Node in lookdev.get_children():
+		if child.scene_file_path.contains("water_embankment"):
+			modules += 1
+	assert_eq(modules, LookDev.EMBANKMENT_MODULES.size(), "one embankment module per slot")
+	lookdev.queue_free()
+	await tree.process_frame
+
+
+func test_river_bed_is_deepest_in_the_middle() -> void:
+	var mesh: ArrayMesh = LookDev.river_bed_mesh(6.0, 12.5, 10.0)
+	var vertices: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var lowest := Vector3(0, INF, 0)
+	for v: Vector3 in vertices:
+		if v.y < lowest.y:
+			lowest = v
+	assert_true(lowest.z > 7.5 and lowest.z < 11.0, "deepest away from the banks")
+	assert_true(lowest.y < LookDev.WATER_LEVEL - 1.0, "deep enough for the deep colour band")
+	var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+	for n: Vector3 in normals:
+		assert_true(n.y > 0.0, "the bed faces up")
+		break
+
+
+func test_river_water_data() -> void:
+	var material := load(LookDev.RIVER_MATERIAL) as ShaderMaterial
+	assert_true(material != null, "data/water/river.tres loads")
+	assert_true(float(material.get_shader_parameter(&"flow_speed")) > 0.0, "a river flows")
+	assert_true(float(material.get_shader_parameter(&"foam_width")) > 0.0, "foam lines at the shore")

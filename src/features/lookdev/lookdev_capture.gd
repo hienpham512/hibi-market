@@ -22,6 +22,12 @@ const SHOTS: Array[Array] = [
 	["13_close_tree", 0, 0.35, 13.0, Vector2(-0.7, -6.9)],
 	["14_close_field", 3, 0.1, 13.0, Vector2(-5.5, 1.6)],
 	["15_far_afternoon", 0, 1.0, 13.0, Vector2(-0.5, 0.8)],
+	["16_river_afternoon", 0, 0.35, 13.0, Vector2(0.0, 7.5)],
+	["17_river_golden_hour", 0, 0.35, 17.0, Vector2(0.0, 7.5)],
+	["18_river_omagatoki", 0, 0.35, 18.5, Vector2(0.0, 7.5)],
+	["19_river_night", 0, 0.35, 21.5, Vector2(0.0, 7.5)],
+	["20_river_steps_close", 0, 0.0, 10.0, Vector2(0.0, 6.6)],
+	["21_river_corner2", 2, 0.4, 13.0, Vector2(0.0, 7.5)],
 ]
 const SETTLE_FRAMES: int = 12
 

@@ -2,6 +2,7 @@ class_name LookDev
 extends Node3D
 ## Milestone 1 look-dev scene (docs/mvp-roadmap.md): proves the Hibi Town style
 ## in 3D before any gameplay. One stall, one field, one tree, stone lanterns,
+## one stretch of river embankment with the stylized water (docs/world.md),
 ## two painted NPCs (a villager by day, a spirit fox by night), shader grass, a
 ## painted sky, the market camera and the full day -> ōmagatoki -> night cycle.
 ##
@@ -13,6 +14,10 @@ const STALL: String = "res://assets/models/stall_sweets_lv1.glb"
 const FIELD: String = "res://assets/models/field_plot_a.glb"
 const TREE: String = "res://assets/models/tree_keyaki_a.glb"
 const TORO: String = "res://assets/models/prop_toro_a.glb"
+const EMBANKMENT: String = "res://assets/models/water_embankment_a.glb"
+const EMBANKMENT_STEPS: String = "res://assets/models/water_embankment_steps_a.glb"
+const FAR_BANK: String = "res://assets/models/water_bank_far_a.glb"
+const RIVER_MATERIAL: String = "res://data/water/river.tres"
 const GRASS_TUFT: String = "res://assets/textures/cards/grass_tuft.png"
 const SPRITES: String = "res://assets/sprites/placeholder/"
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
@@ -22,8 +27,17 @@ const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshade
 ## Painted characters: about 1.1 m tall chibi (art bible "Characters").
 const CHARACTER_HEIGHT: float = 1.15
 const GRASS_COUNT: int = 6500
-## Places with no grass: the plaza, the stall, the field, the tree's foot (x, z, w, d).
-const NO_GRASS: Array[Rect2] = [Rect2(-6.0, -2.5, 12.0, 8.0), Rect2(-8.8, -0.6, 6.6, 4.4), Rect2(3.6, -3.6, 2.0, 2.0)]
+## The river (docs/world.md "River street"): the near bank's top edge, the far
+## bank, the water level (metres below the street) and how far it runs along X.
+const RIVER_NEAR_Z: float = 6.0
+const RIVER_FAR_Z: float = 12.5
+const WATER_LEVEL: float = -0.75
+const RIVER_HALF_LENGTH: float = 28.0
+## Embankment modules (8 m) along the near bank; the one with steps faces the stall.
+const EMBANKMENT_MODULES: Array[float] = [-24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0]
+## Places with no grass: the plaza, the stall, the field, the tree's foot, the river street and river (x, z, w, d).
+const NO_GRASS: Array[Rect2] = [Rect2(-6.0, -2.5, 12.0, 8.0), Rect2(-8.8, -0.6, 6.6, 4.4), Rect2(-0.4, -7.0, 2.0, 2.0),
+	Rect2(-30.0, 4.4, 60.0, 8.6)]
 ## Fast preview: game hours per real second.
 const FAST_HOURS_PER_SECOND: float = 0.5
 
@@ -46,6 +60,9 @@ func _ready() -> void:
 	glows.append_array(_place(TREE, Vector3(0.6, 0, -6.0), 0.4))  # off the corner diagonals: never hides the stall
 	glows.append_array(_place(TORO, Vector3(2.4, 0, 3.4), 0.0))
 	glows.append_array(_place(TORO, Vector3(-2.4, 0, 3.4), 0.3))
+	_build_river()
+	glows.append_array(_place(TORO, Vector3(-4.2, 0, RIVER_NEAR_Z - 1.0), 0.2))  # lanterns along the railing
+	glows.append_array(_place(TORO, Vector3(4.6, 0, RIVER_NEAR_Z - 1.0), -0.1))
 	for at: Vector3 in merge_points(glows, 0.8):
 		lighting.add_lantern(at)
 	_build_grass()
@@ -160,17 +177,69 @@ func _build_environment() -> void:
 
 
 func _build_ground() -> void:
-	var ground := MeshInstance3D.new()
-	ground.name = "Ground"
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(80, 80)
-	plane.subdivide_width = 8
-	plane.subdivide_depth = 8
-	ground.mesh = plane
 	var material := ShaderMaterial.new()
 	material.shader = GROUND_SHADER
-	ground.material_override = material
-	add_child(ground)
+	# the land on this side of the river, and the far bank's land beyond it
+	for strip: Vector2 in [Vector2(-40.0, RIVER_NEAR_Z), Vector2(RIVER_FAR_Z, 40.0)]:
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(80, strip.y - strip.x)
+		plane.subdivide_width = 8
+		plane.subdivide_depth = 8
+		var ground := MeshInstance3D.new()
+		ground.name = "Ground" if strip.x < 0.0 else "GroundFarBank"
+		ground.mesh = plane
+		ground.material_override = material
+		ground.position = Vector3(0, 0, (strip.x + strip.y) / 2.0)
+		add_child(ground)
+
+
+## One stretch of river (docs/world.md, asset-pipeline section 20): stone
+## embankment modules on the near bank (steps down to the water in front of the
+## stall), a grassy far bank, a riverbed that deepens toward the middle (so the
+## water shows its colour bands) and the stylized water surface.
+func _build_river() -> void:
+	for x: float in EMBANKMENT_MODULES:
+		_place(EMBANKMENT_STEPS if is_zero_approx(x) else EMBANKMENT, Vector3(x, 0, RIVER_NEAR_Z), 0.0)
+		_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
+	var bed := MeshInstance3D.new()
+	bed.name = "RiverBed"
+	bed.mesh = river_bed_mesh(RIVER_NEAR_Z, RIVER_FAR_Z, RIVER_HALF_LENGTH)
+	var bed_material := ShaderMaterial.new()
+	bed_material.shader = ToonMaterials.TOON_SHADER
+	bed_material.set_shader_parameter(&"albedo", Color(0.42, 0.46, 0.36))
+	bed_material.set_shader_parameter(&"shadow_tint", ToonMaterials.PLANT_SHADOW)
+	bed.material_override = bed_material
+	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bed)
+	var water := MeshInstance3D.new()
+	water.name = "River"
+	var surface := PlaneMesh.new()
+	surface.size = Vector2(RIVER_HALF_LENGTH * 2.0, RIVER_FAR_Z - RIVER_NEAR_Z + 1.0)
+	surface.subdivide_width = 56
+	surface.subdivide_depth = 8
+	water.mesh = surface
+	water.material_override = load(RIVER_MATERIAL) as Material
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	water.position = Vector3(0, WATER_LEVEL, (RIVER_NEAR_Z + RIVER_FAR_Z) / 2.0)
+	add_child(water)
+
+
+## A riverbed trough across Z (shallow at both banks, deepest in the middle),
+## running along X.
+static func river_bed_mesh(near_z: float, far_z: float, half_length: float) -> ArrayMesh:
+	var width: float = far_z - near_z
+	var profile: Array[Vector2] = [Vector2(near_z - 0.3, WATER_LEVEL - 0.6), Vector2(near_z + width * 0.18, WATER_LEVEL - 0.75),
+		Vector2(near_z + width * 0.5, WATER_LEVEL - 1.5), Vector2(far_z - width * 0.2, WATER_LEVEL - 0.9), Vector2(far_z + 0.6, WATER_LEVEL - 0.25)]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in profile.size() - 1:
+		var a: Vector2 = profile[i]
+		var b: Vector2 = profile[i + 1]
+		var quad: Array[Vector3] = [Vector3(-half_length, a.y, a.x), Vector3(half_length, a.y, a.x), Vector3(half_length, b.y, b.x), Vector3(-half_length, b.y, b.x)]
+		for index: int in [0, 1, 2, 0, 2, 3]:
+			st.add_vertex(quad[index])
+	st.generate_normals()
+	return st.commit()
 
 
 ## Places a model and gives it the toon look. Returns its glowing parts.

@@ -3,6 +3,8 @@
 // far side shows behind the object: a line round the silhouette. The shell is
 // also pushed out a little in screen space, so the line keeps about the same
 // width at every zoom (thin from afar, never thick up close). Never black.
+// It casts no shadow: in the shadow pass the shell collapses to nothing (a
+// shadowing shell darkened whatever sat just inside it, like roof boards).
 shader_type spatial;
 render_mode unshaded, cull_back, shadows_disabled, skip_vertex_transform;
 
@@ -19,6 +21,9 @@ void vertex() {
 	view_pos -= view_normal * (-view_pos.z) * screen_width;
 	VERTEX = view_pos;
 	NORMAL = view_normal;
+	if (IN_SHADOW_PASS) {
+		VERTEX = vec3(0.0);  // degenerate: draws nothing into the shadow map
+	}
 }
 
 void fragment() {

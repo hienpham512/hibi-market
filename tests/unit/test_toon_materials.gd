@@ -130,3 +130,32 @@ func test_field_crops_cast_no_shadow() -> void:
 	assert_true(crops > 0, "the field has daikon cards")
 	assert_true(bed_casts, "the plank edges still cast shadows")
 	model.free()
+
+
+## docs/asset-pipeline.md section 18: triangles per model (outline shells not
+## counted: they are the look's line, not the shape). Fails loudly when over.
+const BUDGETS: Dictionary[String, int] = {
+	"res://assets/models/stall_sweets_lv1.glb": 5000,        # stall lv1-lv2: 1.5-5k
+	"res://assets/models/prop_toro_a.glb": 800,              # small prop: 100-800
+	"res://assets/models/tree_keyaki_a.glb": 2224,           # tree: 1-2k trunk + leaf cards (224 here)
+	"res://assets/models/water_embankment_a.glb": 3000,      # bridge / pier piece: 500-3,000
+	"res://assets/models/water_embankment_steps_a.glb": 3000,
+	"res://assets/models/water_bank_far_a.glb": 3000,
+}
+
+
+func test_models_within_budget() -> void:
+	for path: String in BUDGETS:
+		var model: Node3D = (load(path) as PackedScene).instantiate()
+		var triangles: int = 0
+		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+			var mesh: Mesh = (node as MeshInstance3D).mesh
+			for surface: int in mesh.get_surface_count():
+				var material: Material = mesh.surface_get_material(surface)
+				if material != null and ToonMaterials.parse(material.resource_name).outline:
+					continue
+				var arrays: Array = mesh.surface_get_arrays(surface)
+				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				triangles += (indices.size() if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+		assert_true(triangles <= BUDGETS[path], "%s: %d triangles, budget %d" % [path.get_file(), triangles, BUDGETS[path]])
+		model.free()
