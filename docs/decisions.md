@@ -194,3 +194,13 @@ strands as painted cards (`willow_a/b`) falling from a dome over the crown. 528 
 copies of earlier ones. The capture window is now always on top, each shot forces a draw, a shot equal to the
 previous one is retried and reported, and the contact-sheet step warns about identical files.
 `tools/capture_lookdev.sh --only=16,17` renders just those shots. (Claude.)
+
+**D35. CC0 placeholder characters replace the sprites in the look-dev** (D21, D22; asset-pipeline route A). A
+customer from Quaternius' Universal Base Characters with the Universal Animation Library's idle and walk, and
+Quaternius' Fox as the spirit, built by `tools/blender/placeholder_characters.py` (sources fetched to
+`~/.cache/hibi-market-assets`, `tools/assets/fetch_itch.py`): flat palette colours by body region (the base
+character's realistic texture is dropped), the outline shell (no rim faces), a flattened face area under a painted
+face plane with an expression atlas (4 x 2 cells, `face.gdshader`, the cell chosen per character). `MarketCharacter`
+drives expressions and a blink every 3-6 s, placeholder chibi proportions (`ChibiProportions`, head 1.35x, legs
+0.85x, hips lowered to keep the feet down), size and the spirit's float. The sprite system and `character_tint` are
+removed. Placeholders only: off-style (a realistic adult body), never shipped. (Owner's direction; built by Claude.)

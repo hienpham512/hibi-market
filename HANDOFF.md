@@ -8,14 +8,15 @@ Where things stand, for the next session. Keep this current.
   Shots: `docs/screenshots/lookdev/` (contact sheet, river shots 16–21, `compare_hibi_town.jpg`).
   Details and honest gaps: `docs/progress/m1-look-dev.md` (first pass, round 1) and
   `docs/progress/m1-river-and-stall.md` (river embankment, water shader, stall rebuilt). Decisions D12–D29.
-- Parked: 3D-character work (CC0 placeholders, face atlases) on local branch `wip/m1-cc0-characters`.
+- 3D placeholder characters are in the look-dev (D35, `docs/progress/m1-characters-placeholder.md`); the local
+  branch `wip/m1-cc0-characters` is now superseded.
 - `main` holds the docs and repo setup only.
 
 ## Next
 - **D23/D24:** read docs/world.md and docs/inspiration-oboro.md. River embankment + water shader and the stall
   rebuild are done (D25–D29); open items in `docs/progress/m1-river-and-stall.md` (golden-hour water, lantern
   streaks on water, willows).
-- **D22: characters follow docs/asset-pipeline.md.** (Started, parked on `wip/m1-cc0-characters`.) Swap the
+- **D22: characters follow docs/asset-pipeline.md.** Done for the look-dev (D35). Swap the
   look-dev characters for CC0 placeholders (Quaternius Universal Base Characters + Universal Animation Library) with our toon material, outline and
   painted face plane. Final characters wait for the owner's choice: artist or AI image-to-3D.
 - **Owner's rule (D21): characters, spirits and animals are 3D models, not sprites.** Docs updated
