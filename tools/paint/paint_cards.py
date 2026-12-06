@@ -236,6 +236,54 @@ def grass_blades(name, seed, size=256):
     c.save(os.path.join(OUT, name + ".png"), line=(84, 132, 72), width=0.9)
 
 
+def ichimatsu(name, size=256):
+    """A checkered (ichimatsu) paper panel in a wooden lattice (Edo stall
+    references): cream and slate-indigo squares with a soft paper wash, a
+    darker edge on each square, the lattice bars painted in warm wood."""
+    rnd = random.Random(9)
+    c = Canvas(size)
+    s = c.w
+    n = 3
+    bar = s * 0.045
+    cell = (s - bar * (n + 1)) / n
+    full = c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255))
+    c.shade(full, (150, 104, 66), light=(-0.6, -0.8), rim=0.05)  # the lattice wood
+    for i in range(n):
+        for j in range(n):
+            x0, y0 = bar + i * (cell + bar), bar + j * (cell + bar)
+            m = c.mask(lambda d: d.rectangle([x0, y0, x0 + cell, y0 + cell], fill=255))
+            colour = CREAM if (i + j) % 2 == 0 else (96, 110, 132)
+            c.shade(m, colour, light=(-0.6, -0.8), rim=0.12)
+            for _ in range(3):  # paper fibres: faint soft streaks
+                fy = y0 + rnd.uniform(0.15, 0.85) * cell
+                streak = np.exp(-((c.yy - fy) / (s * 0.006)) ** 2) * m
+                c.put(streak * 0.12, (255, 250, 236))
+    c.save(os.path.join(OUT, name + ".png"), line=(98, 64, 40), width=1.2)
+
+
+def sign_dango(name, size=256):
+    """A tall paper sign for the sweets stall, no writing: three dango on a
+    skewer (pink, white, green) and a vermilion stamp, on cream paper with a
+    wooden frame (the soba stall reference's sign lantern, made ours)."""
+    c = Canvas(size)
+    s = c.w
+    frame = c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255))
+    c.shade(frame, (122, 82, 52), rim=0.05)
+    paper = c.mask(lambda d: d.rectangle([s * 0.08, s * 0.05, s * 0.92, s * 0.95], fill=255))
+    c.shade(paper, (252, 242, 218), light=(-0.5, -0.8), rim=0.06)
+    stick = c.mask(lambda d: d.line([(s * 0.5, s * 0.14), (s * 0.5, s * 0.88)], fill=255, width=int(s * 0.03)))
+    c.put(stick, (176, 128, 80))
+    for k_, (cy, colour) in enumerate(((0.28, (238, 160, 168)), (0.47, (250, 244, 228)), (0.66, (150, 190, 110)))):
+        r = s * 0.13
+        ball = c.mask(lambda d: d.ellipse([s * 0.5 - r, s * cy - r, s * 0.5 + r, s * cy + r], fill=255))
+        c.shade(ball, colour, rim=0.25)
+        ring = c.mask(lambda d: d.ellipse([s * 0.5 - r, s * cy - r, s * 0.5 + r, s * cy + r], outline=255, width=int(s * 0.012)))
+        c.put(ring, (120, 70, 60))
+    stamp = c.mask(lambda d: d.rectangle([s * 0.66, s * 0.78, s * 0.82, s * 0.9], fill=255))
+    c.put(stamp, VERMILION)
+    c.save(os.path.join(OUT, name + ".png"), line=(88, 56, 36), width=1.0)
+
+
 CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
@@ -243,6 +291,8 @@ CARDS = {
     "daikon": lambda: daikon("daikon", 5),
     "noren_indigo": lambda: noren("noren_indigo"),
     "grass_tuft": lambda: grass_blades("grass_tuft", 3),
+    "ichimatsu": lambda: ichimatsu("ichimatsu"),
+    "sign_dango": lambda: sign_dango("sign_dango"),
 }
 
 if __name__ == "__main__":
