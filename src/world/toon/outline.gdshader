@@ -15,14 +15,18 @@ render_mode cull_back, shadows_disabled, skip_vertex_transform, diffuse_lambert,
 #include "res://src/world/toon/toon_common.gdshaderinc"
 
 uniform vec3 colour : source_color = vec3(0.20, 0.11, 0.07);
-// Extra width, as a fraction of the distance to the camera (~1.3 px at 1080p, fov 26).
-uniform float screen_width = 0.0011;
+// Extra width, as a fraction of the distance to the camera (~0.8 px at 1080p, fov 26).
+uniform float screen_width = 0.0007;
+// Pulls the whole shell back toward the object (metres): the shells are built
+// 1.2-1.8 cm thick in Blender; this thins every line without rebuilding models.
+uniform float inset = 0.007;
 
 void vertex() {
 	vec3 view_pos = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 view_normal = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	// The shell's normals point inward: push the other way, outward.
 	view_pos -= view_normal * (-view_pos.z) * screen_width;
+	view_pos += view_normal * inset;
 	VERTEX = view_pos;
 	NORMAL = view_normal;
 	if (IN_SHADOW_PASS) {
