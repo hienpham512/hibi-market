@@ -41,3 +41,9 @@ Roadmap: docs/mvp-roadmap.md, "Milestone 1". Decisions D12–D19 in docs/decisio
 - The ōmagatoki *moment* (scripted 20–30 s transition) is Milestone 3; here it is a lighting preset
   plus the villager/spirit swap.
 - Not run on the Windows PC yet (performance target: 60 fps on a GTX 1060).
+
+## Tuning round 1 (2026-12-06)
+Done (D20): lighter palette, tree no longer hides the stall, no crop-card streaks, bluer night,
+pastel dawn, tree shot reframed. 95 tests pass; shots re-rendered.
+Still open: a few tree leaf cards read as streaks when seen edge-on; characters look flat
+(unshaded placeholder sprites, no animation); not yet run on Windows.

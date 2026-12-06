@@ -11,6 +11,7 @@ here they are exported to glTF and shaded in Godot by the toon shader
   <Name>__grain        wood grain painted in
   <Name>__glow         lit at night (lantern paper, window panes)
   Card__<texture>      a painted card (assets/textures/cards/<texture>.png), alpha-cut
+  <Name>__noshadow     casts no shadow (small cards: crops, tufts, pot leaves)
   Outline              the warm-brown outline shell
 
 Units are metres, Z up in Blender (Y up in Godot after export), pivot at the base centre.
@@ -67,8 +68,8 @@ def outline_mat():
     return m
 
 
-def card_mat(texture):
-    name = "Card__" + texture
+def card_mat(texture, shadow=True):
+    name = "Card__" + texture + ("" if shadow else "__noshadow")
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     m = bpy.data.materials.new(name)
@@ -167,16 +168,17 @@ def lathe(name, profile, loc, material, verts=24, outline=0.014):
     return _finish(obj, material, 0, outline)
 
 
-def card(name, texture, size, loc, rot, normal_from=None, normal_up=0.0):
+def card(name, texture, size, loc, rot, normal_from=None, normal_up=0.0, shadow=True):
     """A painted card (no outline: the painting carries its own).
     normal_from: a point; the card's normals then point away from it (a soft mass).
-    normal_up: blends the normals toward straight up (crops, grass)."""
+    normal_up: blends the normals toward straight up (crops, grass).
+    shadow: False for small cards, whose long thin shadows read as dark streaks."""
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot)
     obj = bpy.context.active_object
     obj.name = name
     obj.scale = (size[0], size[1], 1)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    obj.data.materials.append(card_mat(texture))
+    obj.data.materials.append(card_mat(texture, shadow))
     if normal_from is not None or normal_up > 0:
         mw = obj.matrix_world
         rot_inv = mw.to_3x3().inverted()
@@ -190,10 +192,11 @@ def card(name, texture, size, loc, rot, normal_from=None, normal_up=0.0):
     return obj
 
 
-def crossed_card(name, texture, size, loc, yaw=0.0, normal_up=0.6):
-    """Two cards crossed at 90° (crops, tufts): they read from every camera corner."""
+def crossed_card(name, texture, size, loc, yaw=0.0, normal_up=0.6, shadow=False):
+    """Two cards crossed at 90° (crops, tufts): they read from every camera corner.
+    No shadow by default: the soil and the ground's own shading are enough."""
     for i in range(2):
-        card(f"{name}{i}", texture, size, (loc[0], loc[1], loc[2] + size[1] / 2), (math.pi / 2, 0, yaw + i * math.pi / 2), normal_up=normal_up)
+        card(f"{name}{i}", texture, size, (loc[0], loc[1], loc[2] + size[1] / 2), (math.pi / 2, 0, yaw + i * math.pi / 2), normal_up=normal_up, shadow=shadow)
 
 
 def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", rnd=None, gap=0.012, rot_z=0.0, outline=0.012):

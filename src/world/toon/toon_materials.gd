@@ -6,6 +6,7 @@ extends RefCounted
 ##   <Name>__grain     + wood grain
 ##   <Name>__glow      + lit at night (and a lantern light point)
 ##   Card__<texture>   a painted card: cut out, both sides, gentle sway
+##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
 ##   Outline           the warm-brown outline shell
 ## Materials are shared between models with the same look (one per key).
 
@@ -28,6 +29,7 @@ class Look extends RefCounted:
 	var glow: bool = false
 	var card: String = ""
 	var outline: bool = false
+	var shadow: bool = true
 
 
 ## Reads a material name ("Wood__grain", "Card__leaves_a.001", "Outline").
@@ -46,6 +48,7 @@ static func parse(material_name: String) -> Look:
 	for flag: String in parts.slice(1):
 		look.grain = look.grain or flag == "grain"
 		look.glow = look.glow or flag == "glow"
+		look.shadow = look.shadow and flag != "noshadow"
 	return look
 
 
@@ -58,15 +61,21 @@ static func apply(root: Node) -> Array[Vector3]:
 		if mesh_instance == null or mesh_instance.mesh == null:
 			continue
 		var mesh: Mesh = mesh_instance.mesh
+		var casts_shadow: bool = false
+		var parsed: int = 0
 		for surface: int in mesh.get_surface_count():
 			var source: Material = mesh_instance.get_active_material(surface)
 			if source == null:
 				continue
 			var look: Look = parse(source.resource_name)
 			mesh_instance.set_surface_override_material(surface, material_for(look, source))
+			casts_shadow = casts_shadow or look.shadow
+			parsed += 1
 			if look.glow:
 				var aabb: AABB = _surface_aabb(mesh, surface)
 				glows.append(mesh_instance.global_transform * aabb.get_center())
+		if parsed > 0 and not casts_shadow:
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return glows
 
 

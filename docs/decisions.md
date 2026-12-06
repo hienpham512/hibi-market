@@ -111,3 +111,11 @@ modes. (docs/tech-architecture.md "Camera".)
 fox recoloured from its red fox. For the look-dev comparison only; not for release. Characters are
 upright billboards (Y axis), tinted by the hour's `character_tint`; villagers fade out at night and
 the spirit fades in. (Claude.)
+
+## 2026-12-06 — Milestone 1 (look-dev), tuning round 1
+
+**D20. Small cards cast no shadow** (`<Name>__noshadow`, the default for `crossed_card`). The
+daikon cards' long thin shadows read as dark streaks on the soil. Tree crowns still cast shadows.
+Also in this round: a lighter, creamier wood, a softer teal roof, lighter soil and stone; the tree
+moved off the corner diagonals (it hid the stall from corner 1); night bluer (less grey), dawn a
+warm pastel instead of brown-grey. (Claude.)

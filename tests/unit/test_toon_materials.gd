@@ -98,3 +98,35 @@ func test_real_models_get_toon_materials() -> void:
 		if path != LookDev.TREE:
 			assert_true(outlines > 0, "%s has outline shells" % path.get_file())
 		model.free()
+
+
+func test_noshadow_flag_turns_off_a_mesh_shadow() -> void:
+	var look := ToonMaterials.parse("Card__daikon__noshadow")
+	assert_eq(look.card, "daikon", "the texture name stays the card")
+	assert_false(look.shadow)
+	assert_true(ToonMaterials.parse("Card__leaves_a").shadow, "cards cast shadows unless told not to")
+	var node := MeshInstance3D.new()
+	node.mesh = BoxMesh.new()
+	node.mesh.surface_set_material(0, _source("Card__daikon__noshadow", Color.WHITE))
+	tree.root.add_child(node)
+	ToonMaterials.apply(node)
+	assert_eq(node.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	node.free()
+
+
+func test_field_crops_cast_no_shadow() -> void:
+	var model: Node3D = (load(LookDev.FIELD) as PackedScene).instantiate()
+	tree.root.add_child(model)
+	ToonMaterials.apply(model)
+	var crops: int = 0
+	var bed_casts: bool = false
+	for mi: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.name.begins_with("Daikon"):
+			crops += 1
+			assert_eq(m.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "%s casts no shadow" % m.name)
+		elif m.name.begins_with("Edge"):
+			bed_casts = bed_casts or m.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	assert_true(crops > 0, "the field has daikon cards")
+	assert_true(bed_casts, "the plank edges still cast shadows")
+	model.free()

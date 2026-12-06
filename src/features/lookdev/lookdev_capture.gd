@@ -19,7 +19,7 @@ const SHOTS: Array[Array] = [
 	["10_close_stall_afternoon", 0, 0.0, 13.0, Vector2(0.0, 0.3)],
 	["11_close_stall_night", 0, 0.0, 21.5, Vector2(0.0, 0.3)],
 	["12_close_stall_back", 2, 0.0, 13.0, Vector2(0.0, 0.0)],
-	["13_close_tree", 0, 0.3, 13.0, Vector2(3.6, -1.0)],
+	["13_close_tree", 0, 0.35, 13.0, Vector2(-0.7, -6.9)],
 	["14_close_field", 3, 0.1, 13.0, Vector2(-5.5, 1.6)],
 	["15_far_afternoon", 0, 1.0, 13.0, Vector2(-0.5, 0.8)],
 ]

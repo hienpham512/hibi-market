@@ -43,7 +43,7 @@ func _ready() -> void:
 	var glows: Array[Vector3] = []
 	glows.append_array(_place(STALL, Vector3(0, 0, 0), 0.0))
 	glows.append_array(_place(FIELD, Vector3(-5.5, 0, 1.6), 0.0))
-	glows.append_array(_place(TREE, Vector3(4.6, 0, -2.6), 0.4))
+	glows.append_array(_place(TREE, Vector3(0.6, 0, -6.0), 0.4))  # off the corner diagonals: never hides the stall
 	glows.append_array(_place(TORO, Vector3(2.4, 0, 3.4), 0.0))
 	glows.append_array(_place(TORO, Vector3(-2.4, 0, 3.4), 0.3))
 	for at: Vector3 in merge_points(glows, 0.8):

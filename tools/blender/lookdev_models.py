@@ -18,16 +18,16 @@ from mathutils import Vector  # noqa: E402
 
 OUT = os.path.abspath("assets/models")
 
-WOOD = (0.72, 0.50, 0.30)
-WOOD_LIGHT = (0.86, 0.68, 0.44)
-WOOD_DARK = (0.48, 0.32, 0.21)
+WOOD = (0.86, 0.64, 0.40)
+WOOD_LIGHT = (0.96, 0.83, 0.60)
+WOOD_DARK = (0.66, 0.46, 0.30)
 CREAM = (0.98, 0.92, 0.78)
-TILE = (0.40, 0.52, 0.56)      # muted teal-slate kawara
+TILE = (0.34, 0.60, 0.62)      # soft teal kawara (Hibi Town's roof family)
 VERMILION = (0.85, 0.30, 0.20)
-SOIL = (0.46, 0.30, 0.20)
-SOIL_DARK = (0.38, 0.24, 0.16)
-STONE = (0.68, 0.66, 0.60)
-STONE_DARK = (0.52, 0.50, 0.46)
+SOIL = (0.62, 0.43, 0.29)
+SOIL_DARK = (0.54, 0.36, 0.24)
+STONE = (0.78, 0.76, 0.70)
+STONE_DARK = (0.64, 0.62, 0.57)
 BURLAP = (0.80, 0.68, 0.48)
 PAPER = (0.95, 0.52, 0.34)     # lantern paper: vermilion-orange, glows at night
 
@@ -81,7 +81,7 @@ def stall_sweets():
         k.cyl("LanternCap", 0.1, 0.04, (-1.3, -0.72, z), dark, verts=16, outline=0.01)
     k.cyl("LanternCord", 0.008, 0.2, (-1.3, -0.72, 1.98), dark, verts=6, outline=0)
     # sweets on the counter: two trays of mochi and a plate of dango skewers
-    tray = k.mat("Tray", (0.56, 0.30, 0.20))
+    tray = k.mat("Tray", (0.74, 0.40, 0.28))
     for tx in (-0.7, 0.05):
         k.box("Tray", (0.5, 0.34, 0.03), (tx, -0.28, 1.03), tray, bevel=0.01, outline=0.01)
         for i in range(3):
@@ -145,7 +145,7 @@ def tree_keyaki():
     crown's centre, so the toon light shades it as one soft mass."""
     k.reset()
     rnd = random.Random(11)
-    bark = k.mat("Bark", (0.50, 0.38, 0.30), grain=True)
+    bark = k.mat("Bark", (0.62, 0.48, 0.38), grain=True)
     moss = k.mat("Moss", (0.46, 0.56, 0.32))
     # trunk: tapered sections with a gentle bend
     z = 0.0
