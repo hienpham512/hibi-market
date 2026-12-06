@@ -1,0 +1,172 @@
+class_name MarketCamera
+extends Node3D
+## The Hay Day-style camera (docs/gdd.md "Camera", docs/tech-architecture.md
+## "Camera"): this node is the pivot on the ground; the Camera3D child sits at
+## a distance along the view direction. Zoom changes the distance (and tilts a
+## little closer to level when near, never level with the ground), turning
+## moves between the 4 corners in smooth 90° steps, panning moves the pivot,
+## kept inside the map. Every move is eased. Limits come from data
+## (data/camera/market_camera.tres). Free rotation (decoration and photo
+## modes) and saved views arrive with those modes (Milestones 2-3).
+##
+## Inputs: mouse wheel zoom; Q/E or right-drag to turn; middle-drag, WASD or
+## the arrow keys to pan. (Equivalent to a spring arm with no collisions: a
+## top-down view never needs them.)
+
+signal turned(corner: int)
+
+## Corner 0 looks from +X +Z toward the origin; each corner is 90° more.
+const DEFAULT_YAW: float = PI / 4.0
+const LIMITS_PATH: String = "res://data/camera/market_camera.tres"
+## Right-drag distance (pixels) that counts as one turn.
+const DRAG_TURN_PIXELS: float = 80.0
+const ACTIONS: Dictionary[StringName, Array] = {
+	&"camera_left": [KEY_A, KEY_LEFT], &"camera_right": [KEY_D, KEY_RIGHT],
+	&"camera_forward": [KEY_W, KEY_UP], &"camera_back": [KEY_S, KEY_DOWN],
+	&"camera_turn_left": [KEY_Q], &"camera_turn_right": [KEY_E],
+}
+
+@export var limits: CameraLimits
+## Whether the player's inputs move it (off for captures and tests).
+@export var input_enabled: bool = true
+
+var camera: Camera3D
+## Where things are heading (the eased values follow).
+var target_position: Vector3 = Vector3.ZERO
+var target_zoom: float = 0.4  # 0 = closest, 1 = farthest
+var corner: int = 0
+
+var _zoom: float = 0.4
+var _yaw: float = DEFAULT_YAW
+var _drag_turn: float = 0.0
+var _panning: bool = false
+
+
+func _ready() -> void:
+	if limits == null:
+		limits = load(LIMITS_PATH) as CameraLimits if ResourceLoader.exists(LIMITS_PATH) else CameraLimits.new()
+	camera = get_node_or_null(^"Camera3D") as Camera3D
+	if camera == null:
+		camera = Camera3D.new()
+		camera.name = "Camera3D"
+		add_child(camera)
+	camera.fov = limits.fov
+	camera.current = true
+	ensure_actions()
+	target_position = _clamp_to_bounds(position)
+	snap()
+
+
+## Registers the camera's input actions if the project has none yet.
+static func ensure_actions() -> void:
+	for action: StringName in ACTIONS:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		for key: Key in ACTIONS[action]:
+			var event := InputEventKey.new()
+			event.physical_keycode = key
+			InputMap.action_add_event(action, event)
+
+
+func _process(delta: float) -> void:
+	if input_enabled:
+		var move := Vector2(Input.get_axis(&"camera_left", &"camera_right"), Input.get_axis(&"camera_forward", &"camera_back"))
+		if move != Vector2.ZERO:
+			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)
+	var ease_t: float = 1.0 - exp(-delta / maxf(limits.ease_seconds, 0.001))
+	position = position.lerp(target_position, ease_t)
+	_zoom = lerpf(_zoom, target_zoom, ease_t)
+	var turn_t: float = 1.0 - exp(-delta * 4.0 / maxf(limits.turn_seconds, 0.001))
+	_yaw = lerp_angle(_yaw, target_yaw(), turn_t)
+	_place_camera()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not input_enabled:
+		return
+	if event is InputEventMouseButton:
+		var button := event as InputEventMouseButton
+		if button.pressed and button.button_index == MOUSE_BUTTON_WHEEL_UP:
+			zoom_by(-1)
+		elif button.pressed and button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoom_by(1)
+		elif button.button_index == MOUSE_BUTTON_MIDDLE:
+			_panning = button.pressed
+		elif button.button_index == MOUSE_BUTTON_RIGHT:
+			_drag_turn = 0.0
+	elif event is InputEventMouseMotion:
+		var motion := event as InputEventMouseMotion
+		if _panning:
+			# drag the ground: metres per pixel at this distance
+			var metres: float = distance() * tan(deg_to_rad(limits.fov) / 2.0) * 2.0 / maxf(get_viewport().get_visible_rect().size.y, 1.0)
+			pan_by(-motion.relative * metres)
+		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+			_drag_turn += motion.relative.x
+			if absf(_drag_turn) >= DRAG_TURN_PIXELS:
+				turn(1 if _drag_turn > 0.0 else -1)
+				_drag_turn = 0.0
+	elif event.is_action_pressed(&"camera_turn_left"):
+		turn(-1)
+	elif event.is_action_pressed(&"camera_turn_right"):
+		turn(1)
+
+
+## Zooms by wheel notches (+ out, - in).
+func zoom_by(steps: float) -> void:
+	target_zoom = clampf(target_zoom + steps * limits.zoom_step, 0.0, 1.0)
+
+
+## Turns to the next corner (+1 one way, -1 the other).
+func turn(direction: int) -> void:
+	corner = posmod(corner + direction, 4)
+	turned.emit(corner)
+
+
+## Pans by a screen-relative offset in metres (x right, y down the screen).
+func pan_by(offset: Vector2) -> void:
+	var right := Vector3(cos(target_yaw()), 0.0, -sin(target_yaw()))
+	var down := Vector3(sin(target_yaw()), 0.0, cos(target_yaw()))  # toward the camera
+	target_position = _clamp_to_bounds(target_position + right * offset.x + down * offset.y)
+
+
+## Jumps to the targets at once (no easing): captures, tests, loading a view.
+func snap() -> void:
+	position = target_position
+	_zoom = target_zoom
+	_yaw = target_yaw()
+	if camera != null:
+		_place_camera()
+
+
+func target_yaw() -> float:
+	return DEFAULT_YAW + corner * PI / 2.0
+
+
+func yaw() -> float:
+	return _yaw
+
+
+func zoom() -> float:
+	return _zoom
+
+
+func distance() -> float:
+	return lerpf(limits.min_distance, limits.max_distance, _zoom)
+
+
+## Degrees down from level.
+func pitch() -> float:
+	return lerpf(limits.pitch_near, limits.pitch_far, _zoom)
+
+
+func _place_camera() -> void:
+	var p: float = deg_to_rad(pitch())
+	var direction := Vector3(sin(_yaw) * cos(p), sin(p), cos(_yaw) * cos(p))
+	camera.position = direction * distance()
+	camera.look_at(global_position, Vector3.UP)
+
+
+func _clamp_to_bounds(point: Vector3) -> Vector3:
+	var b: Rect2 = limits.bounds
+	return Vector3(clampf(point.x, b.position.x, b.end.x), point.y, clampf(point.z, b.position.y, b.end.y))
