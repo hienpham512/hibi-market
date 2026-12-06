@@ -1,0 +1,43 @@
+# HIBI Market — Seasons
+
+## Rules
+- Joining a season is optional; players can keep playing only the main market.
+- **One shared farm** in both the main game and the season. Farm progress counts live in both.
+- **Two markets:** the main market (本店) is permanent; the seasonal market (季節の市) starts fresh each season.
+- Each season: its own theme, products, decorations, spirit customers, music and a free reward track (季節の巻物).
+- At season end the seasonal market closes; its rewards, recipes, titles and decorations move to the main market.
+- Seasonal products may return later in the main market as rare items.
+
+## Timing
+- Length: 10–12 weeks, with a short break between seasons. Four seasons a year.
+- Late joiners: goals get easier over time, or a small boost for joining late.
+
+## Trading
+- Separate trade boards for seasonal and main markets.
+
+## Market tour and contest
+- Featured markets each week (most liked + staff pick).
+- End-of-season decoration contest: top markets win a unique title or decoration.
+
+## First season ideas
+| Season | Theme | Products | Spirits | Music |
+| --- | --- | --- | --- | --- |
+| 桜の市 (spring) | hanami under the cherry trees | sakura mochi, hanami dango | petal spirits | light, flute-led |
+| 夏祭り (summer) | summer festival night | kakigōri, yakisoba, goldfish | lantern spirits, kappa | taiko, festival flutes |
+| 月見の市 (autumn) | moon viewing | tsukimi dango, chestnut sweets | moon rabbits | koto, calm strings |
+| 雪灯りの市 (winter) | snow lanterns | amazake, oden | yuki-onna, snow spirits | bells, celesta |
+
+## Lessons from Hibi Town's seasonal passes
+- Prepare seasons as **drafts** in advance; the owner presses Start in the admin app on the day. No app update needed.
+- Season items join the main stores permanently from the season's first live day, so nothing feels lost forever.
+- Each season is made by a content script that refuses ids that already exist; a test checks every draft.
+- Seasonal themes (decorations, falling petals or snow, tint, music) switch on from the server.
+- Check every seasonal decoration and product in all languages before shipping.
+
+## Technical
+- Each season is a content pack (Resources + assets) loaded by a season ID.
+- One save slot per season plus the main save; the farm is shared.
+- Server table: season ID, start/end dates, realm ID for trading, leaderboards.
+
+## Business note
+Plan the first 2–3 seasons before launch. Optional cosmetic-only DLC may fund later seasons; it never affects trading or progress.

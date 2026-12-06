@@ -1,0 +1,43 @@
+# HIBI Market — MVP and Roadmap
+
+## Milestone 0 — Project init
+- Godot 4.7 project, folders, autoloads, git setup, localization skeleton.
+- Bring over from Hibi Town (adapted, not copied blindly): `UiStyle`, the `Audio` autoload and `SoundLibrary`, the game clock, the localization tools, the test runner.
+
+## Milestone 1 — Look-dev (1–2 weeks)
+Goal: prove the Hibi Town style in 3D before building gameplay.
+- Market camera with zoom, 4-corner rotation and pan; one stall, one field, one tree, two sprite NPCs.
+- Check the style holds from all 4 corners and at the closest zoom.
+- Toon shader with colored shadows, painted textures, leaf-card tree, shader grass.
+- Full day → ōmagatoki → night cycle with lighting presets.
+- Compare screenshots side by side with Hibi Town; adjust until it matches.
+
+## Milestone 2 — Core loop MVP (offline)
+In:
+- 6 crops, 3 workshops, 6 products.
+- 3 stores (vegetable, sweets, tea), manual + helper upgrades.
+- Day humans and night spirits; coins and kitsunebi.
+- Price setting per store.
+- Basic decoration mode: place, move, rotate and store decorations and stores on the grid; saved views.
+- Market level and unlocks.
+- Clear and rain weather.
+- Save/load with offline progress.
+- Japanese and English UI (other languages added before Early Access).
+- Placeholder music and basic sounds.
+
+Out: trading, seasons, market tour, Steam, festivals.
+
+## Milestone 3 — Polish vertical slice
+- Final art for the MVP content, animations, VFX, adaptive music test.
+- Ōmagatoki moment fully staged.
+- Photo mode.
+- Steam page, trailer capture, wishlist campaign.
+
+## Milestone 4 — Online
+- Steam login, storehouse, market board trading, market tour, likes and gifts.
+
+## Milestone 5 — Early Access
+- More stores and recipes, festivals, regulars, full decoration mode, all 10 languages with native review, Steam achievements and cloud saves.
+
+## Milestone 6 — Seasons
+- Season system and the first season pack; first 2–3 seasons planned before Early Access launch.
