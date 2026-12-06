@@ -33,80 +33,115 @@ PAPER = (0.95, 0.52, 0.34)     # lantern paper: vermilion-orange, glows at night
 
 
 def stall_sweets():
-    """A sweets stall (甘味処の屋台): plank counter, four posts, a tiled gable
-    roof, an indigo noren, a red paper lantern, trays of mochi and dango, and
-    the clutter that makes it lived in."""
+    """A sweets stall (甘味処の屋台), from the Edo stall references in
+    art_source/env/stall_sweets/ref/ (an Utamaro print and a museum soba stall),
+    with Hibi Town's kit rules (docs/asset-pipeline.md section 14): two cabinet
+    towers joined by a counter and a top beam, slatted lower panels, a checkered
+    paper panel, open shelves, a gabled board roof with deep eaves, a paper sign
+    lantern; chunky and slightly uneven; only the masses carry the outline.
+    Ours adds the noren, a red paper lantern and a red-felt bench under a parasol."""
     k.reset()
     rnd = random.Random(7)
     wood = k.mat("Wood", WOOD, grain=True)
     light = k.mat("WoodLight", WOOD_LIGHT, grain=True)
     dark = k.mat("WoodDark", WOOD_DARK, grain=True)
-    stone = k.mat("Stone", STONE)
-    # a low stone footing and a plank floor
-    k.box("Footing", (2.7, 1.5, 0.12), (0, 0, 0.06), stone, bevel=0.04, outline=0.016)
-    k.planks("Floor", 2.5, 0.06, (0, 0, 0.15), light, 9, thickness=1.3, rnd=rnd, gap=0.01)
-    # the counter: plank panels front and sides, a thick top board
-    k.planks("Front", 2.3, 0.8, (0, -0.48, 0.55), wood, 10, rnd=rnd)
-    for x in (-1.13, 1.13):
-        k.planks("Side", 0.9, 0.8, (x, -0.05, 0.55), wood, 4, axis="Y", rnd=rnd)
-    k.box("Skirt", (2.42, 0.08, 0.1), (0, -0.52, 0.2), dark, bevel=0.02)
-    k.box("Counter", (2.5, 0.72, 0.07), (0, -0.2, 0.98), light, bevel=0.025, outline=0.016)
-    k.box("CounterLip", (2.52, 0.06, 0.05), (0, -0.56, 1.03), dark, bevel=0.015)
-    # back wall low shelf with jars
-    k.planks("Back", 2.3, 0.9, (0, 0.6, 0.6), wood, 10, rnd=rnd)
-    k.box("Shelf", (2.2, 0.28, 0.05), (0, 0.45, 1.25), light, bevel=0.015)
-    for i, x in enumerate((-0.8, -0.45, 0.4, 0.8)):
-        k.lathe(f"Jar{i}", [(0.0, 0), (0.08, 0.0), (0.1, 0.06), (0.09, 0.16), (0.06, 0.19), (0.065, 0.22), (0.0, 0.22)], (x, 0.45, 1.28),
-                k.mat("Jar", (0.72, 0.56, 0.42) if i % 2 else (0.56, 0.62, 0.52)), verts=18, outline=0.01)
-    # posts and beams
-    for x in (-1.18, 1.18):
-        for y in (-0.6, 0.62):
-            k.box("Post", (0.11, 0.11, 2.05), (x, y, 1.12), dark, bevel=0.025, rot=(0, rnd.uniform(-0.012, 0.012), 0), outline=0.016)
-    for y in (-0.6, 0.62):
-        k.box("Beam", (2.55, 0.12, 0.12), (0, y, 2.12), dark, bevel=0.025, outline=0.016)
-    for x in (-1.18, 1.18):
-        k.box("TieBeam", (0.12, 1.36, 0.1), (x, 0.01, 2.12), dark, bevel=0.025)
-    # the roof
-    k.gable_roof("Roof", 2.4, 1.3, 0.5, (0, 0.01, 2.18), k.mat("Tile", TILE), rows=6, overhang=0.22, rnd=rnd)
-    # gable boards (triangles) so the roof has finished ends
-    for x in (-1.2, 1.2):
-        k.box("Gable", (0.06, 1.2, 0.36), (x, 0.01, 2.36), wood, bevel=0.02)
-    # the noren: three indigo panels hanging from the front beam
-    k.card("Noren", "noren_indigo", (2.0, 0.62), (0, -0.67, 1.79), (math.pi / 2, 0, 0))
-    k.box("NorenRod", (2.2, 0.04, 0.04), (0, -0.67, 2.08), dark, bevel=0.012, outline=0.01)
-    # a red paper lantern at the front-left corner, glowing at night
-    paper = k.mat("LanternPaper", PAPER, glow=True)
-    k.lathe("Lantern", [(0.0, 0), (0.1, 0.0), (0.15, 0.06), (0.17, 0.16), (0.15, 0.27), (0.1, 0.33), (0.0, 0.33)], (-1.3, -0.72, 1.55), paper, verts=22)
-    for z in (1.55, 1.88):
-        k.cyl("LanternCap", 0.1, 0.04, (-1.3, -0.72, z), dark, verts=16, outline=0.01)
-    k.cyl("LanternCord", 0.008, 0.2, (-1.3, -0.72, 1.98), dark, verts=6, outline=0)
-    # sweets on the counter: two trays of mochi and a plate of dango skewers
-    tray = k.mat("Tray", (0.74, 0.40, 0.28))
-    for tx in (-0.7, 0.05):
-        k.box("Tray", (0.5, 0.34, 0.03), (tx, -0.28, 1.03), tray, bevel=0.01, outline=0.01)
-        for i in range(3):
+    planks = k.tones("Plank", WOOD, spread=0.1, grain=True)
+    pale = k.tones("PlankPale", WOOD_LIGHT, spread=0.08, grain=True)
+    stones = k.tones("Stone", STONE, spread=0.1)
+    # the footing and a plank deck
+    k.stone_band("Footing", (3.0, 1.6, 0.16), (0, 0, 0), stones, rnd)
+    for i in range(12):
+        x = -1.38 + i * 0.25
+        k.box("Deck", (0.235, 1.46 - rnd.uniform(0, 0.04), 0.035), (x, 0, 0.175), rnd.choice(pale), bevel=0, outline=0)
+    top = 2.0
+    for side in (-1, 1):  # the two cabinet towers
+        cx = side * 1.0
+        hw, hd = 0.33, 0.55
+        for x in (cx - hw, cx + hw):
+            for y in (-hd, hd):
+                k.box("Post", (0.1, 0.1, top - 0.18), (x, y, (top + 0.18) / 2), dark, bevel=0.025, rot=(rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01), 0), outline=0.016, segments=1)
+        k.box("Cap", (0.8, 1.24, 0.08), (cx, 0, top + 0.02), dark, bevel=0.025, outline=0.016, segments=1)
+        k.box("Sill", (0.74, 1.18, 0.07), (cx, 0, 0.23), dark, bevel=0.02, outline=0.014, segments=1)
+        outer, inner = cx + side * hw, cx - side * hw
+        if side < 0:  # left tower: closed, checkered paper window above slats
+            k.box("Core", (0.6, 1.04, top - 0.24), (cx, 0, (top + 0.24) / 2), wood, bevel=0, outline=0)
+            k.slats("Slat", cx - hw + 0.05, cx + hw - 0.05, 0.27, 1.02, -hd, planks, rnd)
+            k.box("Rail", (0.62, 0.06, 0.06), (cx, -hd - 0.02, 1.05), dark, bevel=0.015, outline=0.01, segments=1)
+            k.card("Window", "ichimatsu", (0.56, 0.78), (cx, -hd - 0.035, 1.48), (math.pi / 2, 0, 0))
+            k.slats("Slat", -hd + 0.05, hd - 0.05, 0.27, 1.02, outer, planks, rnd, face=side, axis="Y")
+            k.card("WindowSide", "ichimatsu", (0.9, 0.78), (outer + side * 0.035, 0, 1.48), (math.pi / 2, 0, -side * math.pi / 2))
+            k.slats("Slat", cx - hw + 0.05, cx + hw - 0.05, 0.27, top - 0.06, hd, planks, rnd, face=1)
+        else:  # right tower: open shelves in front, slats behind and on the sides
+            k.box("Core", (0.6, 0.52, top - 0.24), (cx, 0.27, (top + 0.24) / 2), wood, bevel=0, outline=0)
+            k.slats("Slat", cx - hw + 0.05, cx + hw - 0.05, 0.27, 0.6, -hd, planks, rnd)
+            for z in (0.62, 1.06, 1.5):
+                k.box("Shelf", (0.62, 0.56, 0.045), (cx, -0.26, z), light, bevel=0.012, outline=0.01, segments=1)
+            jar = [(0.0, 0), (0.08, 0.0), (0.1, 0.06), (0.09, 0.16), (0.06, 0.19), (0.065, 0.22), (0.0, 0.22)]
+            for i, (x, z) in enumerate(((cx - 0.15, 0.645), (cx + 0.12, 0.645), (cx - 0.1, 1.085))):
+                k.lathe(f"Jar{i}", jar, (x, -0.28, z), k.mat("Jar", (0.74, 0.58, 0.44) if i % 2 else (0.58, 0.66, 0.56)), verts=8, outline=0)
+            k.cyl("Basket", 0.11, 0.16, (cx + 0.12, -0.26, 1.165), k.mat("Basket", (0.86, 0.72, 0.48), grain=True), verts=12, r2=0.14, outline=0.01)
             for j in range(2):
-                tint = rnd.choice(((0.98, 0.95, 0.88), (0.98, 0.80, 0.82), (0.72, 0.84, 0.56)))
-                k.blob("Mochi", (0.11, 0.11, 0.07), (tx - 0.15 + i * 0.15, -0.35 + j * 0.14, 1.08), k.mat("Mochi", tint), outline=0.008, subdiv=2)
-    for i in range(4):
-        x = 0.62 + i * 0.09
-        k.cyl("Skewer", 0.006, 0.32, (x, -0.3, 1.18), light, verts=6, rot=(0.3, 0, 0), outline=0)
+                k.box("Box", (0.22, 0.18, 0.1), (cx - 0.12, -0.26, 1.575 + j * 0.105), k.mat("Lacquer", (0.62, 0.22, 0.18)) if j == 0 else light, bevel=0.012, outline=0.008, segments=1)
+            k.slats("Slat", -hd + 0.05, hd - 0.05, 0.27, top - 0.06, outer, planks, rnd, face=side, axis="Y")
+            k.slats("Slat", cx - hw + 0.05, cx + hw - 0.05, 0.27, top - 0.06, hd, planks, rnd, face=1)
+            # the paper sign lantern on its outer front corner, lit at night
+            k.box("SignFrame", (0.34, 0.12, 0.42), (outer + 0.08, -hd - 0.1, 1.42), dark, bevel=0.015, outline=0.012, segments=1)
+            k.card("Sign", "sign_dango", (0.3, 0.38), (outer + 0.08, -hd - 0.165, 1.42), (math.pi / 2, 0, 0), glow=True)
+        k.slats("Slat", -hd + 0.05, hd - 0.05, 0.27, 0.9, inner, planks, rnd, face=-side, axis="Y")
+    # the counter between the towers
+    k.box("Counter", (1.42, 0.7, 0.07), (0, -0.2, 0.98), light, bevel=0.025, outline=0.016, segments=1)
+    k.box("CounterLip", (1.44, 0.06, 0.05), (0, -0.56, 1.03), dark, bevel=0.015, outline=0.01, segments=1)
+    k.slats("Slat", -0.62, 0.62, 0.27, 0.94, -0.5, planks, rnd)
+    k.box("CounterBack", (1.34, 0.6, 0.6), (0, -0.18, 0.6), wood, bevel=0, outline=0)
+    for y in (-0.56, 0.56):  # the top beams
+        k.box("Beam", (1.42, 0.12, 0.13), (0, y, top - 0.04), dark, bevel=0.025, outline=0.016, segments=1)
+    k.card("Noren", "noren_indigo", (1.3, 0.52), (0, -0.63, 1.7), (math.pi / 2, 0, 0))
+    k.box("NorenRod", (1.44, 0.04, 0.04), (0, -0.63, 1.97), dark, bevel=0.012, outline=0.01, segments=1)
+    # the roof: boards on thick slabs, deep eaves, finished gable ends
+    k.board_roof("Roof", 2.66, 1.24, 0.42, (0, 0, top + 0.06), dark, planks, rnd, overhang=0.28)
+    for x in (-1.36, 1.36):
+        k.prism("Gable", [(-0.6, 0.0), (0.6, 0.0), (0.0, 0.4)], 0.05, (x, 0, top + 0.06), wood, bevel=0.012, outline=0.012)
+    # a red paper lantern under the front-left eave, lit at night
+    paper = k.mat("LanternPaper", PAPER, glow=True)
+    k.lathe("Lantern", [(0.0, 0), (0.12, 0.0), (0.18, 0.07), (0.2, 0.19), (0.18, 0.32), (0.12, 0.39), (0.0, 0.39)], (-0.62, -0.86, 1.5), paper, verts=12)
+    for z in (1.5, 1.89):
+        k.cyl("LanternCap", 0.12, 0.045, (-0.62, -0.86, z), dark, verts=10, outline=0.01)
+    k.cyl("LanternCord", 0.008, 0.2, (-0.62, -0.86, 2.0), dark, verts=6, outline=0)
+    # sweets on the counter: two trays of mochi, dango skewers, a stack of lacquer boxes
+    tray = k.mat("Tray", (0.74, 0.40, 0.28))
+    for tx in (-0.4, 0.15):
+        k.box("Tray", (0.46, 0.32, 0.03), (tx, -0.3, 1.03), tray, bevel=0.01, outline=0.01, segments=1)
+        for i, (mx, my) in enumerate(((-0.1, -0.36), (0.1, -0.36), (0.0, -0.23))):
+            tint = ((0.98, 0.95, 0.88), (0.98, 0.80, 0.82), (0.72, 0.84, 0.56))[(i + int(tx > 0)) % 3]
+            k.blob("Mochi", (0.15, 0.14, 0.085), (tx + mx, my, 1.08), k.mat("Mochi", tint), outline=0, subdiv=1)
+    for i in range(2):
+        x = 0.48 + i * 0.08
+        k.cyl("Skewer", 0.006, 0.3, (x, -0.32, 1.16), light, verts=6, rot=(0.3, 0, 0), outline=0)
         for j, tint in enumerate(((0.98, 0.80, 0.82), (0.98, 0.95, 0.88), (0.72, 0.84, 0.56))):
-            k.blob("Dango", (0.055, 0.055, 0.055), (x, -0.32 + j * 0.03, 1.08 + j * 0.075), k.mat("Mochi", tint), outline=0.006, subdiv=2)
-    # a hanging wooden sign with a vermilion stamp (no writing yet)
-    k.box("Sign", (0.5, 0.04, 0.22), (0.75, -0.72, 1.92), light, bevel=0.015)
-    k.box("Stamp", (0.08, 0.02, 0.08), (0.92, -0.745, 1.88), k.mat("Stamp", VERMILION), bevel=0.008, outline=0.006)
-    # clutter: crates, a sack, a stool, a potted plant
-    k.box("Crate", (0.42, 0.36, 0.3), (1.55, -0.2, 0.15), wood, bevel=0.025)
-    k.box("Crate2", (0.36, 0.32, 0.26), (1.52, -0.18, 0.43), light, bevel=0.025, rot=(0, 0, 0.2))
-    k.blob("Sack", (0.32, 0.26, 0.36), (1.55, 0.35, 0.18), k.mat("Burlap", BURLAP), outline=0.012)
-    k.cyl("Stool", 0.16, 0.05, (-0.4, -0.95, 0.42), light, verts=18, bevel=0.01)
-    for a in range(3):
-        ang = a * 2 * math.pi / 3
-        k.box("StoolLeg", (0.04, 0.04, 0.4), (-0.4 + math.cos(ang) * 0.1, -0.95 + math.sin(ang) * 0.1, 0.2), dark, bevel=0.01, outline=0.008)
+            k.blob("Dango", (0.055, 0.055, 0.055), (x, -0.34 + j * 0.03, 1.08 + j * 0.07), k.mat("Mochi", tint), outline=0, subdiv=1)
+    for j, colour in enumerate(((0.62, 0.22, 0.18), (0.26, 0.18, 0.16), (0.62, 0.22, 0.18))):
+        k.box("Jubako", (0.22 - j * 0.01, 0.22 - j * 0.01, 0.08), (-0.52, -0.06, 1.06 + j * 0.085), k.mat("Lacquer" + str(j % 2), colour), bevel=0.012, outline=0.008, segments=1)
+    # the teahouse touch: a red-felt bench under a big red parasol, by the left tower
+    bx, by = -2.55, -0.55  # far enough out that the parasol's shadow misses the roof
+    for x in (bx - 0.45, bx + 0.45):
+        for y in (by - 0.14, by + 0.14):
+            k.box("BenchLeg", (0.06, 0.06, 0.4), (x, y, 0.2), dark, bevel=0.012, outline=0, segments=1)
+    k.box("BenchSeat", (1.1, 0.42, 0.05), (bx, by, 0.42), light, bevel=0.015, outline=0.012, segments=1)
+    felt = k.mat("Felt", (0.86, 0.26, 0.2))
+    k.box("Felt", (1.0, 0.46, 0.02), (bx, by, 0.455), felt, bevel=0.006, outline=0.008, segments=1)
+    k.box("FeltDrape", (1.0, 0.02, 0.12), (bx, by - 0.23, 0.4), felt, bevel=0.005, outline=0.006, segments=1)
+    k.cyl("ParasolPole", 0.025, 1.8, (bx + 0.2, by + 0.3, 0.9), dark, verts=8, rot=(0.12, -0.1, 0), outline=0.008)
+    k.box("ParasolStand", (0.24, 0.24, 0.1), (bx + 0.2, by + 0.3, 0.05), k.mat("StoneDark", STONE_DARK), bevel=0.03, outline=0.01, segments=1)
+    canopy = (bx + 0.1, by + 0.08, 1.8)
+    k.cyl("Parasol", 0.9, 0.32, canopy, felt, verts=14, r2=0.05, rot=(0.12, -0.1, 0), outline=0.016)
+    k.cyl("ParasolUnder", 0.86, 0.28, (canopy[0], canopy[1], canopy[2] - 0.03), k.mat("ParasolInside", (0.96, 0.84, 0.66)), verts=14, r2=0.05, rot=(0.12, -0.1, 0), outline=0)
+    # clutter by the right tower: crates and a sack
+    k.box("Crate", (0.42, 0.36, 0.3), (1.62, -0.1, 0.15), wood, bevel=0.025, outline=0.012, segments=1)
+    k.box("Crate2", (0.36, 0.32, 0.26), (1.6, -0.08, 0.43), light, bevel=0.025, rot=(0, 0, 0.2), outline=0.012, segments=1)
+    k.blob("Sack", (0.32, 0.26, 0.36), (1.62, 0.42, 0.18), k.mat("Burlap", BURLAP), outline=0.012, subdiv=1)
     pot = k.mat("Pot", (0.80, 0.46, 0.32))
-    k.lathe("Pot", [(0.0, 0), (0.12, 0.0), (0.15, 0.2), (0.17, 0.24), (0.0, 0.24)], (-1.55, -0.45, 0.0), pot, verts=20)
-    k.crossed_card("PotLeaves", "leaves_c", (0.5, 0.5), (-1.55, -0.45, 0.2))
+    k.lathe("Pot", [(0.0, 0), (0.12, 0.0), (0.15, 0.2), (0.17, 0.24), (0.0, 0.24)], (-1.42, -0.98, 0.16), pot, verts=12)
+    k.crossed_card("PotLeaves", "leaves_c", (0.5, 0.5), (-1.42, -0.98, 0.36))
     k.export(os.path.join(OUT, "stall_sweets_lv1.glb"))
 
 
@@ -188,19 +223,139 @@ def toro_stone():
     stone = k.mat("Stone", STONE)
     dark = k.mat("StoneDark", STONE_DARK)
     paper = k.mat("ToroPaper", (0.98, 0.84, 0.56), glow=True)
-    k.box("Base", (0.5, 0.5, 0.12), (0, 0, 0.06), dark, bevel=0.03)
-    k.cyl("Post", 0.1, 0.5, (0, 0, 0.37), stone, verts=8, bevel=0.015)
-    k.box("Shelf", (0.42, 0.42, 0.08), (0, 0, 0.66), stone, bevel=0.025)
-    k.box("LightBox", (0.3, 0.3, 0.26), (0, 0, 0.83), stone, bevel=0.02)
+    k.box("Base", (0.5, 0.5, 0.12), (0, 0, 0.06), dark, bevel=0.03, segments=1)
+    k.cyl("Post", 0.1, 0.5, (0, 0, 0.37), stone, verts=8)
+    k.box("Shelf", (0.42, 0.42, 0.08), (0, 0, 0.66), stone, bevel=0.025, segments=1)
+    k.box("LightBox", (0.3, 0.3, 0.26), (0, 0, 0.83), stone, bevel=0.02, segments=1)
     for a in range(4):
         ang = a * math.pi / 2
-        k.box("Window", (0.16, 0.02, 0.15), (math.sin(ang) * 0.152, -math.cos(ang) * 0.152, 0.83), paper, bevel=0.005, rot=(0, 0, ang), outline=0.006)
-    k.cyl("Cap", 0.34, 0.14, (0, 0, 1.03), dark, verts=6, r2=0.12, bevel=0.02)
-    k.blob("Finial", (0.1, 0.1, 0.12), (0, 0, 1.15), stone, outline=0.01)
+        k.box("Window", (0.16, 0.02, 0.15), (math.sin(ang) * 0.152, -math.cos(ang) * 0.152, 0.83), paper, bevel=0.005, rot=(0, 0, ang), outline=0.006, segments=1)
+    k.cyl("Cap", 0.34, 0.14, (0, 0, 1.03), dark, verts=6, r2=0.12)
+    k.blob("Finial", (0.1, 0.1, 0.12), (0, 0, 1.15), stone, outline=0.01, subdiv=1)
     k.export(os.path.join(OUT, "prop_toro_a.glb"))
 
 
-MODELS = {"stall": stall_sweets, "field": field_plot, "tree": tree_keyaki, "toro": toro_stone}
+# --- the river embankment (docs/world.md "River street", asset-pipeline sections 17 and 20) ---
+# Modules 8 m long, placed side by side along the river. Blender -Y is the river side
+# (Godot +Z); the origin is the top edge of the wall at street level; water sits 0.75 m down.
+EMBANK_LENGTH = 8.0
+WALL_DROP = 1.45      # from the street to the wall's foot under the water
+WALL_BATTER = 0.2     # how far the foot reaches out into the river (the wall leans back)
+
+
+def _wall_y(z):
+    """The wall face's y at height z (0 at the top, -WALL_DROP at the foot)."""
+    return -WALL_BATTER * (-z / WALL_DROP)
+
+
+def _embankment(steps):
+    rnd = random.Random(21 if steps else 17)
+    stones = k.tones("WallStone", (0.68, 0.66, 0.6), n=4, spread=0.14)
+    paving = k.tones("Paving", (0.82, 0.78, 0.70), n=3, spread=0.08)
+    coping = k.mat("Coping", (0.72, 0.70, 0.64))
+    dark = k.mat("WoodDark", WOOD_DARK, grain=True)
+    half = EMBANK_LENGTH / 2
+    gap = (-0.8, 0.8) if steps else None  # the opening for the steps
+    # the wall: a dark core, then stones in offset courses following the batter
+    k.box("WallCore", (EMBANK_LENGTH, 0.6, WALL_DROP), (0, 0.32, -WALL_DROP / 2), k.mat("StoneCore", STONE_DARK), bevel=0, outline=0)
+    course = 0.24
+    rows = int(WALL_DROP / course)
+    tilt = math.atan2(WALL_BATTER, WALL_DROP)
+    for r in range(rows):
+        z = -course * (r + 0.5) - 0.08
+        x = -half - (r % 2) * 0.25
+        while x < half:
+            a, b = max(x, -half), min(x + rnd.uniform(0.38, 0.62), half)
+            if gap and b > gap[0] and a < gap[1] and z > -0.95:
+                x = b
+                continue
+            if b - a > 0.08:
+                depth = rnd.uniform(0.16, 0.22)
+                k.box("WallStone", (b - a - 0.03, depth, course - 0.03), ((a + b) / 2, _wall_y(z) - depth / 2 + 0.06, z), rnd.choice(stones),
+                      bevel=0, outline=0, rot=(-tilt + rnd.uniform(-0.03, 0.03), rnd.uniform(-0.02, 0.02), rnd.uniform(-0.02, 0.02)))
+            x = b
+    # coping stones along the top edge (the masses: they carry the outline)
+    x = -half
+    while x < half - 0.05:
+        a, b = x, min(x + rnd.uniform(0.8, 1.1), half)
+        if not (gap and b > gap[0] and a < gap[1]):
+            k.box("Coping", (b - a - 0.025, 0.42, 0.16), ((a + b) / 2, 0.07, -0.03 + rnd.uniform(-0.008, 0.008)), coping,
+                  bevel=0.03, outline=0.014, segments=1, rot=(0, rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01)))
+        x = b
+    # the river street's paving on the land side
+    for row, (y0, y1) in enumerate(((0.3, 0.85), (0.85, 1.4))):
+        x = -half - row * 0.3
+        while x < half:
+            a, b = max(x, -half), min(x + rnd.uniform(0.5, 0.9), half)
+            k.box("Paving", (b - a - 0.03, y1 - y0 - 0.03, 0.06), ((a + b) / 2, (y0 + y1) / 2, 0.0), rnd.choice(paving), bevel=0, outline=0)
+            x = b
+    # a wooden railing along the edge, open at the steps
+    posts = [x for x in [-half + 0.25 + i * 1.9 for i in range(5)] if not (gap and gap[0] - 0.1 < x < gap[1] + 0.1)]
+    if gap:
+        posts += [gap[0] - 0.08, gap[1] + 0.08]
+    for x in sorted(posts):
+        k.box("RailPost", (0.11, 0.11, 0.78), (x, 0.08, 0.44), dark, bevel=0.02, outline=0.014, segments=1,
+              rot=(rnd.uniform(-0.015, 0.015), rnd.uniform(-0.015, 0.015), 0))
+        k.box("RailCap", (0.15, 0.15, 0.05), (x, 0.08, 0.85), dark, bevel=0.015, outline=0.01, segments=1)
+    spans = [(-half, half)] if not gap else [(-half, gap[0] - 0.08), (gap[1] + 0.08, half)]
+    for a, b in spans:
+        for z, h in ((0.74, 0.07), (0.42, 0.05)):
+            k.box("Rail", (b - a, 0.06, h), ((a + b) / 2, 0.08, z), dark, bevel=0.012, outline=0.01, segments=1)
+    if steps:  # stone steps down to the water, with low side walls and a mooring post
+        count = 6
+        for i in range(count):
+            z = -0.12 - i * 0.16
+            y = -0.05 - i * 0.24
+            k.box("Step", (1.5, 0.3, 0.16), (0, y, z), rnd.choice(stones), bevel=0.025, outline=0.012, segments=1,
+                  rot=(0, 0, rnd.uniform(-0.01, 0.01)))
+        for x in (-0.86, 0.86):
+            k.prism("StepWall", [(0.1, 0.0), (0.1, -1.0), (-1.45, -1.0), (-1.45, -0.85)], 0.2, (x, 0, 0.0), coping, bevel=0.02, outline=0.014)
+        k.cyl("Mooring", 0.06, 1.0, (0.55, -1.45, -0.55), dark, verts=8, outline=0.01)
+    # a few weeds where the stones meet the street
+    for i in range(5):
+        x = rnd.uniform(-half + 0.3, half - 0.3)
+        if gap and gap[0] - 0.2 < x < gap[1] + 0.2:
+            continue
+        k.crossed_card(f"Weed{i}", "grass_tuft", (0.32, 0.2), (x, 0.32, 0.03))
+
+
+def embankment():
+    """A straight stretch of stone embankment (ishigaki) with coping, paving and a railing."""
+    k.reset()
+    _embankment(False)
+    k.export(os.path.join(OUT, "water_embankment_a.glb"))
+
+
+def embankment_steps():
+    """The same stretch with stone steps down to the water (world.md: steps on the river side)."""
+    k.reset()
+    _embankment(True)
+    k.export(os.path.join(OUT, "water_embankment_steps_a.glb"))
+
+
+def far_bank():
+    """The far bank: a grassy earth slope into the water with rocks at the waterline."""
+    k.reset()
+    rnd = random.Random(31)
+    grass = k.mat("BankGrass", (0.50, 0.64, 0.38))
+    earth = k.mat("BankEarth", (0.62, 0.50, 0.36))
+    rocks = k.tones("Rock", STONE, n=3, spread=0.14)
+    half = EMBANK_LENGTH / 2
+    k.prism("Bank", [(0.0, 0.0), (-0.5, -0.12), (-1.2, -0.62), (-1.7, -1.2), (0.6, -1.2), (0.6, 0.0)], EMBANK_LENGTH, (0, 0, 0), grass, bevel=0, outline=0)
+    k.prism("BankFoot", [(-1.15, -0.55), (-1.75, -1.25), (-1.9, -1.4), (-1.1, -1.4)], EMBANK_LENGTH, (0, 0, 0), earth, bevel=0, outline=0)
+    for i in range(14):
+        x = -half + (i + rnd.uniform(0.1, 0.9)) * EMBANK_LENGTH / 14
+        size = rnd.uniform(0.28, 0.5)
+        k.blob("Rock", (size, size * rnd.uniform(0.7, 1.0), size * rnd.uniform(0.45, 0.7)), (x, -1.3 + rnd.uniform(-0.15, 0.1), -0.72),
+               rnd.choice(rocks), rot=(0, 0, rnd.uniform(0, math.pi)), outline=0.012, subdiv=1)
+    for i in range(10):
+        x = rnd.uniform(-half + 0.2, half - 0.2)
+        k.crossed_card(f"Reed{i}", "grass_tuft", (0.4, 0.34), (x, -0.9 + rnd.uniform(-0.2, 0.2), -0.42), yaw=rnd.uniform(0, math.pi))
+    k.export(os.path.join(OUT, "water_bank_far_a.glb"))
+
+
+MODELS = {"stall": stall_sweets, "field": field_plot, "tree": tree_keyaki, "toro": toro_stone,
+          "embankment": embankment, "embankment_steps": embankment_steps, "far_bank": far_bank}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
