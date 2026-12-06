@@ -6,6 +6,8 @@ extends RefCounted
 ##   <Name>__grain     + wood grain
 ##   <Name>__glow      + lit at night (and a lantern light point)
 ##   Card__<texture>   a painted card: cut out, both sides, gentle sway
+##   Face__<atlas>     a character's painted face plane: its expression atlas,
+##                     never shadowed, casts no shadow (docs/asset-pipeline.md 6.3)
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
 ##   Outline           the outline shell, in a darker tone of the object's own main
 ##                     colour (the owner's choice, D30; Hibi Town's painted line rule)
@@ -13,6 +15,7 @@ extends RefCounted
 
 const TOON_SHADER: Shader = preload("res://src/world/toon/toon.gdshader")
 const OUTLINE_SHADER: Shader = preload("res://src/world/toon/outline.gdshader")
+const FACE_SHADER: Shader = preload("res://src/world/toon/face.gdshader")
 ## Shadow tints (art bible "Palette"): warm plum on objects, cool on plants.
 const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
 const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
@@ -37,6 +40,8 @@ class Look extends RefCounted:
 	var card: String = ""
 	var outline: bool = false
 	var shadow: bool = true
+	## The expression atlas's name for a face plane ("" otherwise).
+	var face: String = ""
 
 
 ## Reads a material name ("Wood__grain", "Card__leaves_a.001", "Outline").
@@ -52,6 +57,9 @@ static func parse(material_name: String) -> Look:
 		look.outline = true
 	elif look.base == "Card" and parts.size() > 1:
 		look.card = parts[1]
+	elif look.base == "Face" and parts.size() > 1:
+		look.face = parts[1]
+		look.shadow = false
 	for flag: String in parts.slice(1):
 		look.grain = look.grain or flag == "grain"
 		look.glow = look.glow or flag == "glow"
@@ -100,7 +108,7 @@ static func main_colour(mesh_instance: MeshInstance3D) -> Color:
 		if source == null:
 			continue
 		var look: Look = parse(source.resource_name)
-		if look.outline or not look.card.is_empty():
+		if look.outline or not look.card.is_empty() or not look.face.is_empty():
 			continue
 		var size: int = mesh_instance.mesh.surface_get_array_len(surface)
 		if size > best:
@@ -137,13 +145,16 @@ static func material_for(look: Look, source: Material) -> Material:
 	if source is BaseMaterial3D:
 		colour = (source as BaseMaterial3D).albedo_color
 		texture = (source as BaseMaterial3D).albedo_texture
-	var key: String = "%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.outline, colour.to_html()]
+	var key: String = "%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.outline, colour.to_html()]
 	if _cache.has(key):
 		return _cache[key]
 	var material := ShaderMaterial.new()
 	material.resource_name = "Toon_" + look.base
 	if look.outline:
 		material.shader = OUTLINE_SHADER
+	elif not look.face.is_empty():
+		material.shader = FACE_SHADER
+		material.set_shader_parameter(&"atlas", texture)
 	else:
 		material.shader = TOON_SHADER
 		material.set_shader_parameter(&"albedo", colour)

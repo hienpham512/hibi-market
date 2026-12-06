@@ -375,6 +375,59 @@ def ellipsoid_points(count, radii, rnd):
     return pts
 
 
+# --- characters' face planes (docs/character-pipeline.md 6.3) ----------------------
+
+
+def face_plane(name, material, size, centre, radius, head_centre, segments=8, onto=None, gap=0.004):
+    """A painted face plane laid over the front of the head (front = -Y), with
+    the material of its expression atlas (a "Face__<atlas>" material).
+    onto: the head object; each point of the card is then projected onto its
+    rounded surface (its outline shell ignored), `gap` in front of it. Points
+    that miss the head, or every point without `onto`, follow a sphere of
+    `radius`. Normals point out from the head's centre (shaded with the head)."""
+    depsgraph = None
+    if onto is not None:
+        shell = onto.modifiers.get("Outline")
+        if shell:
+            shell.show_viewport = False
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        depsgraph.update()
+        head_eval = onto.evaluated_get(depsgraph)
+        inverse = onto.matrix_world.inverted()
+    mesh = bpy.data.meshes.new(name)
+    obj = _link(bpy.data.objects.new(name, mesh))
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    grid = []
+    for j in range(segments + 1):
+        row = []
+        for i in range(segments + 1):
+            u, v = i / segments, j / segments
+            dx, dz = (u - 0.5) * size[0], (v - 0.5) * size[1]
+            y = centre[1] + (dx * dx + dz * dz) / (2 * radius)
+            if depsgraph is not None:
+                start = inverse @ Vector((centre[0] + dx, centre[1] - 1.0, centre[2] + dz))
+                hit, where, _normal, _index = head_eval.ray_cast(start, inverse.to_3x3() @ Vector((0, 1, 0)))
+                if hit:
+                    y = (onto.matrix_world @ where).y - gap
+            row.append((bm.verts.new((centre[0] + dx, y, centre[2] + dz)), (u, v)))
+        grid.append(row)
+    for j in range(segments):
+        for i in range(segments):
+            quad = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
+            face = bm.faces.new([q[0] for q in quad])
+            face.smooth = True
+            for loop, q in zip(face.loops, quad):
+                loop[uv].uv = q[1]
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(material)
+    mesh.normals_split_custom_set_from_vertices([(v.co - Vector(head_centre)).normalized() for v in mesh.vertices])
+    if onto is not None and onto.modifiers.get("Outline"):
+        onto.modifiers["Outline"].show_viewport = True
+    return obj
+
+
 def export(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")

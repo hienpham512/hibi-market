@@ -320,6 +320,118 @@ def sign_dango(name, size=256):
     c.save(os.path.join(OUT, name + ".png"), line=(88, 56, 36), width=1.0)
 
 
+EYE = (58, 38, 40)          # a warm dark brown, never black
+SHINE = (255, 250, 240)
+BLUSH = (242, 152, 146)
+MOUTH = (150, 62, 58)
+FACES = "assets/textures/faces"
+# docs/character-pipeline.md 6.3: the expression atlas, 4 x 2 cells, in this order
+EXPRESSIONS = ["neutral", "blink", "happy", "surprised", "sleepy", "worried", "talking_a", "talking_b"]
+
+
+def _almond(cx, cy, w, h, tilt, steps=40):
+    pts = []
+    for i in range(steps):
+        a = 2 * math.pi * i / steps
+        x, y = math.cos(a) * w, math.sin(a) * h * (1.0 if math.sin(a) > 0 else 1.25)
+        pts.append((cx + x * math.cos(tilt) - y * math.sin(tilt), cy + x * math.sin(tilt) + y * math.cos(tilt)))
+    return pts
+
+
+def face_cell(kind, expression, size=256):
+    """One painted chibi face (art bible "Characters and spirits"): big simple
+    eyes with a shine, blush and a small mouth, on transparency (alpha is cut at
+    0.5 in the game, so every feature has a crisp edge). kind: "human" or "fox"."""
+    c = Canvas(size)
+    s = c.w
+    e = expression
+
+    def arc(box, start, end, width, colour):
+        c.put(c.mask(lambda d: d.arc([v * s for v in box], start, end, fill=255, width=int(s * width))), colour)
+
+    def oval(box, colour):
+        c.put(c.mask(lambda d: d.ellipse([v * s for v in box], fill=255)), colour)
+
+    for side in (-1, 1):
+        if kind == "human":
+            cx, cy, ew, eh = 0.5 + side * 0.25, 0.42, 0.085, 0.13
+            if e == "blink":
+                arc([cx - ew, cy - 0.05, cx + ew, cy + 0.07], 20, 160, 0.03, EYE)
+            elif e == "happy":
+                arc([cx - ew, cy - 0.02, cx + ew, cy + 0.12], 200, 340, 0.032, EYE)
+            elif e == "sleepy":
+                arc([cx - ew, cy - 0.02, cx + ew, cy + 0.04], 0, 180, 0.03, EYE)
+                c.put(c.mask(lambda d: d.line([(cx - ew) * s, cy * s, (cx + ew) * s, cy * s], fill=255, width=int(s * 0.02))), EYE)
+            else:
+                grow = 1.15 if e == "surprised" else 1.0
+                oval([cx - ew * grow, cy - eh * grow, cx + ew * grow, cy + eh * grow], EYE)
+                if e != "surprised":
+                    low = c.mask(lambda d: d.ellipse([(cx - ew * 0.7) * s, (cy + eh * 0.25) * s, (cx + ew * 0.7) * s, (cy + eh * 0.9) * s], fill=255))
+                    eye = c.mask(lambda d: d.ellipse([(cx - ew) * s, (cy - eh) * s, (cx + ew) * s, (cy + eh) * s], fill=255))
+                    c.put(low * eye, (104, 70, 66))
+                oval([cx - 0.055, cy - eh * 0.75, cx + 0.005, cy - eh * 0.75 + 0.06], SHINE)
+                oval([cx + 0.02, cy + eh * 0.35, cx + 0.05, cy + eh * 0.35 + 0.03], SHINE)
+            if e == "worried":
+                c.put(c.mask(lambda d: d.line([(cx - side * 0.07) * s, 0.24 * s, (cx + side * 0.06) * s, 0.2 * s], fill=255, width=int(s * 0.02))), (92, 60, 50))
+            elif e == "surprised":
+                arc([cx - 0.07, 0.15, cx + 0.07, 0.25], 200, 340, 0.018, (92, 60, 50))
+            else:
+                arc([cx - 0.07, 0.2, cx + 0.07, 0.3], 200, 340, 0.018, (92, 60, 50))
+            oval([cx - 0.08 + side * 0.05, 0.6, cx + 0.08 + side * 0.05, 0.68], BLUSH)
+        else:  # fox spirit: tilted almond eyes, a vermilion flick at the corner, maro brows
+            cx, cy = 0.5 + side * 0.25, 0.52
+            tilt = -side * 0.35
+            ox, oy = cx + side * 0.1, cy - 0.04
+            c.put(c.mask(lambda d: d.polygon([((ox - side * 0.02) * s, (oy + 0.03) * s), ((ox + side * 0.11) * s, (oy - 0.09) * s),
+                                              ((ox + side * 0.02) * s, (oy - 0.02) * s)], fill=255)), VERMILION)
+            if e in ("blink", "sleepy"):
+                arc([cx - 0.09, cy - 0.07, cx + 0.09, cy + 0.05], 15, 165, 0.03, EYE)
+            elif e == "happy":
+                arc([cx - 0.09, cy - 0.03, cx + 0.09, cy + 0.1], 200, 340, 0.032, EYE)
+            else:
+                grow = 1.3 if e == "surprised" else 1.0
+                eye = c.mask(lambda d: d.polygon(_almond(cx * s, cy * s, s * 0.095 * grow, s * 0.06 * grow, tilt), fill=255))
+                c.put(eye, EYE)
+                low = c.mask(lambda d: d.polygon(_almond(cx * s, (cy + 0.025) * s, s * 0.06, s * 0.025, tilt), fill=255))
+                c.put(low * eye, (150, 92, 40))
+                oval([cx - 0.04, cy - 0.045, cx - 0.005, cy - 0.01], SHINE)
+            brow_y = 0.2 if e == "surprised" else (0.27 if e == "worried" else 0.24)
+            oval([cx - 0.045 - side * 0.02, brow_y, cx + 0.045 - side * 0.02, brow_y + 0.08], VERMILION)
+            oval([cx - 0.06 + side * 0.05, 0.68, cx + 0.06 + side * 0.05, 0.75], BLUSH)
+    # mouths
+    if kind == "human":
+        if e in ("neutral", "blink", "sleepy"):
+            arc([0.44, 0.6, 0.56, 0.72], 20, 160, 0.022, MOUTH)
+        elif e == "happy":
+            c.put(c.mask(lambda d: d.chord([0.42 * s, 0.6 * s, 0.58 * s, 0.76 * s], 0, 180, fill=255)), MOUTH)
+        elif e == "surprised":
+            oval([0.47, 0.64, 0.53, 0.72], MOUTH)
+        elif e == "worried":
+            arc([0.44, 0.66, 0.56, 0.74], 200, 340, 0.022, MOUTH)
+        elif e == "talking_a":
+            oval([0.46, 0.64, 0.54, 0.69], MOUTH)
+        elif e == "talking_b":
+            oval([0.45, 0.63, 0.55, 0.73], MOUTH)
+    elif e in ("happy", "talking_a", "talking_b", "surprised"):  # the fox's mouth sits on its snout: only open ones show
+        oval([0.47, 0.8, 0.53, 0.86 if e != "talking_b" else 0.89], MOUTH)
+    rgb = np.where(c.a[..., None] > 0.01, c.rgb, np.array(EYE) / 255.0)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(c.a, 0, 1) * 255]).astype(np.uint8))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def face_atlas(name, kind, size=256):
+    """An expression atlas (docs/character-pipeline.md 6.3): 4 x 2 cells of
+    `size` px, in EXPRESSIONS order (row 0 at the top). Draft faces by Claude
+    Code for the placeholders; the owner or an artist paints the final ones."""
+    atlas = Image.new("RGBA", (size * 4, size * 2), (0, 0, 0, 0))
+    for i, expression in enumerate(EXPRESSIONS):
+        atlas.alpha_composite(face_cell(kind, expression, size), ((i % 4) * size, (i // 4) * size))
+    os.makedirs(FACES, exist_ok=True)
+    path = os.path.join(FACES, name + ".png")
+    atlas.save(path)
+    print("wrote", path, atlas.size)
+
+
 CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
@@ -330,6 +442,8 @@ CARDS = {
     "ichimatsu": lambda: ichimatsu("ichimatsu"),
     "willow_a": lambda: willow_strands("willow_a", 41),
     "willow_b": lambda: willow_strands("willow_b", 43),
+    "face_customer_placeholder": lambda: face_atlas("face_customer_placeholder", "human"),
+    "face_kitsune_placeholder": lambda: face_atlas("face_kitsune_placeholder", "fox"),
     "sign_dango": lambda: sign_dango("sign_dango"),
 }
 
