@@ -159,3 +159,25 @@ func test_models_within_budget() -> void:
 				triangles += (indices.size() if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
 		assert_true(triangles <= BUDGETS[path], "%s: %d triangles, budget %d" % [path.get_file(), triangles, BUDGETS[path]])
 		model.free()
+
+
+func test_outline_is_a_darker_tone_of_the_object() -> void:
+	var wood := Color(0.86, 0.64, 0.40)
+	var line: Color = ToonMaterials.outline_colour(wood)
+	assert_true(line.v < wood.v * 0.6, "darker than the object")
+	assert_true(line.v > 0.05, "never black")
+	assert_true(absf(line.h - wood.h) < 0.06, "the same hue family")
+	var teal: Color = ToonMaterials.outline_colour(Color(0.34, 0.60, 0.62))
+	assert_true(teal.b > teal.r, "a teal object gets a teal line, not brown")
+	var mesh := ArrayMesh.new()
+	for material_name: String in ["Felt", "Outline"]:
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, BoxMesh.new().get_mesh_arrays())
+		mesh.surface_set_material(mesh.get_surface_count() - 1, _source(material_name, Color(0.86, 0.26, 0.2)))
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	tree.root.add_child(node)
+	ToonMaterials.apply(node)
+	var outline := node.get_surface_override_material(1) as ShaderMaterial
+	assert_eq(outline.shader, ToonMaterials.OUTLINE_SHADER)
+	assert_eq(outline.get_shader_parameter(&"colour"), ToonMaterials.outline_colour(Color(0.86, 0.26, 0.2)), "the felt's own dark red")
+	node.free()

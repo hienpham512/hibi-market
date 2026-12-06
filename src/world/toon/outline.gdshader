@@ -1,12 +1,16 @@
-// The outline shell (art bible: "a thin warm-brown outline (inverted hull)").
+// The outline shell (inverted hull). Its colour is a darker tone of the
+// object's own main colour (D30, set per object by ToonMaterials), so wood is
+// lined in deep brown, the roof tiles in deep teal, the felt in deep red.
 // The shell's normals point inward (Blender's solidify, flipped), so only its
 // far side shows behind the object: a line round the silhouette. The shell is
 // also pushed out a little in screen space, so the line keeps about the same
 // width at every zoom (thin from afar, never thick up close). Never black.
+// It takes the scene's light flatly (no steps, no shadows), so it keeps the same
+// contrast with its object by day and by night.
 // It casts no shadow: in the shadow pass the shell collapses to nothing (a
 // shadowing shell darkened whatever sat just inside it, like roof boards).
 shader_type spatial;
-render_mode unshaded, cull_back, shadows_disabled, skip_vertex_transform;
+render_mode cull_back, shadows_disabled, skip_vertex_transform, diffuse_lambert, specular_disabled;
 
 #include "res://src/world/toon/toon_common.gdshaderinc"
 
@@ -28,4 +32,9 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = colour;
+}
+
+void light() {
+	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * reach * 1.12;
 }
