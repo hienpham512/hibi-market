@@ -25,14 +25,21 @@ uniform float rim_amount : hint_range(0.0, 0.5) = 0.10;
 uniform vec3 shadow_tint : source_color = vec3(0.42, 0.26, 0.30);
 // Lit at night (lantern paper, window panes): emission scaled by the global night glow.
 uniform float glow_amount : hint_range(0.0, 4.0) = 0.0;
+// A painted fabric pattern laid over the colour (kimono flowers): tileable, with
+// alpha, projected from three sides in the model's own space (no UVs needed).
+uniform sampler2D pattern_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool use_pattern = false;
+uniform float pattern_scale = 1.0;
 // Gentle wind sway for leaves and crops (0 = none), scaled by the global wind.
 uniform float sway_amount : hint_range(0.0, 0.2) = 0.0;
 
 varying vec3 object_pos;
 varying vec3 world_pos;
+varying vec3 object_normal;
 
 void vertex() {
 	object_pos = VERTEX;
+	object_normal = NORMAL;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (sway_amount > 0.0) {
 		VERTEX += wind_offset(world_pos, max(VERTEX.y, 0.0), TIME) * sway_amount;
@@ -48,6 +55,13 @@ void fragment() {
 		discard;
 	}
 	vec3 base = colour.rgb;
+	if (use_pattern) {
+		vec3 w = pow(abs(normalize(object_normal)), vec3(4.0));
+		w /= (w.x + w.y + w.z);
+		vec3 p = object_pos * pattern_scale;
+		vec4 pat = texture(pattern_texture, p.zy) * w.x + texture(pattern_texture, p.xz) * w.y + texture(pattern_texture, p.xy) * w.z;
+		base = mix(base, pat.rgb, pat.a);
+	}
 	base *= painted_variation(object_pos, noise_amount, noise_scale);
 	if (grain_amount > 0.0) {
 		base *= wood_grain(object_pos, grain_amount);

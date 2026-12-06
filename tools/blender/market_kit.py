@@ -43,9 +43,10 @@ def lin(c):
 _mats = {}
 
 
-def mat(name, colour, grain=False, glow=False):
-    """A toon material: `colour` is sRGB 0..1 as painted."""
-    full = name + ("__grain" if grain else "") + ("__glow" if glow else "")
+def mat(name, colour, grain=False, glow=False, pattern=None):
+    """A toon material: `colour` is sRGB 0..1 as painted; `pattern` names a fabric pattern
+    (assets/textures/patterns/<pattern>.png) laid over it in Godot."""
+    full = name + ("__grain" if grain else "") + ("__glow" if glow else "") + (f"__pattern_{pattern}" if pattern else "")
     key = (full, tuple(colour))
     if key in _mats:
         return _mats[key]

@@ -432,6 +432,152 @@ def face_atlas(name, kind, size=256):
     print("wrote", path, atlas.size)
 
 
+# --- faces from the owner's references (art_source/characters/customer_*/ref) ---------------
+FACE_STYLES = {
+    # the male villager: thick straight brows, small bright eyes, a wide warm smile
+    "male": {"eye_w": 0.06, "eye_h": 0.075, "eye_y": 0.44, "eye_x": 0.2, "iris": (52, 36, 32), "brow": (34, 28, 30),
+             "brow_w": 0.05, "brow_y": 0.3, "lashes": False, "blush": (240, 150, 140), "blush_w": 0.09, "mouth": (150, 70, 62),
+             "smile": 0.17, "lips": False},
+    # the female customer: large warm-brown eyes with lashes, soft brows, rosy cheeks, small red lips
+    "female": {"eye_w": 0.085, "eye_h": 0.105, "eye_y": 0.45, "eye_x": 0.2, "iris": (110, 62, 44), "brow": (52, 40, 44),
+               "brow_w": 0.016, "brow_y": 0.29, "lashes": True, "blush": (246, 150, 150), "blush_w": 0.12,
+               "mouth": (214, 72, 78), "smile": 0.09, "lips": True},
+}
+
+
+def styled_face(style, expression, size=256):
+    """A painted face in one of the FACE_STYLES (the owner's male and female references), one expression."""
+    st = FACE_STYLES[style]
+    c = Canvas(size)
+    s = c.w
+    e = expression
+
+    def oval(box, colour):
+        c.put(c.mask(lambda d: d.ellipse([v * s for v in box], fill=255)), colour)
+
+    def arc(box, a0, a1, width, colour):
+        c.put(c.mask(lambda d: d.arc([v * s for v in box], a0, a1, fill=255, width=max(2, int(s * width)))), colour)
+
+    for side in (-1, 1):
+        cx, cy, ew, eh = 0.5 + side * st["eye_x"], st["eye_y"], st["eye_w"], st["eye_h"]
+        bw = st["blush_w"]
+        oval([cx - bw + side * 0.04, 0.6, cx + bw + side * 0.04, 0.6 + bw * 0.7], st["blush"])
+        if e in ("blink", "sleepy"):
+            arc([cx - ew, cy - eh * 0.6, cx + ew, cy + eh * 0.6], 15, 165, 0.028, EYE)
+        elif e == "happy":
+            arc([cx - ew, cy - eh * 0.2, cx + ew, cy + eh * 1.2], 200, 340, 0.03, EYE)
+        else:
+            grow = 1.15 if e == "surprised" else 1.0
+            oval([cx - ew * grow, cy - eh * grow, cx + ew * grow, cy + eh * grow], EYE)
+            oval([cx - ew * 0.75, cy - eh * 0.55, cx + ew * 0.75, cy + eh * 0.85], st["iris"])
+            oval([cx - ew * 0.38, cy - eh * 0.2, cx + ew * 0.38, cy + eh * 0.5], EYE)
+            oval([cx - ew * 0.75, cy - eh * 0.8, cx - ew * 0.05, cy - eh * 0.15], SHINE)
+            oval([cx + ew * 0.25, cy + eh * 0.3, cx + ew * 0.6, cy + eh * 0.62], SHINE)
+            if st["lashes"]:
+                arc([cx - ew * 1.15, cy - eh * 1.15, cx + ew * 1.15, cy + eh * 0.9], 190, 350, 0.018, EYE)
+                tip = (cx + side * ew * 1.1, cy - eh * 0.35)
+                c.put(c.mask(lambda d: d.line([(tip[0] * s, tip[1] * s), ((tip[0] + side * 0.03) * s, (tip[1] - 0.03) * s)],
+                                              fill=255, width=max(2, int(s * 0.012)))), EYE)
+        by = st["brow_y"] + (-0.04 if e == "surprised" else 0.0)
+        tilt = 0.03 if e == "worried" else 0.0
+        if st["brow_w"] > 0.03:  # thick straight brows (male)
+            # friendly: the inner ends a touch higher than the outer ones (inner-low reads stern)
+            c.put(c.mask(lambda d: d.polygon([((cx - side * 0.09) * s, (by - 0.01 - tilt) * s), ((cx + side * 0.08) * s, (by + 0.01 + tilt) * s),
+                                              ((cx + side * 0.08) * s, (by + 0.01 + st["brow_w"] * 0.8 + tilt) * s), ((cx - side * 0.09) * s, (by - 0.01 + st["brow_w"] - tilt) * s)],
+                                             fill=255)), st["brow"])
+        else:
+            arc([cx - 0.08, by, cx + 0.08, by + 0.07], 200, 340, st["brow_w"], st["brow"])
+    w = st["smile"]
+    if st["lips"]:
+        if e in ("surprised", "talking_b"):
+            oval([0.47, 0.66, 0.53, 0.74], st["mouth"])
+        elif e == "talking_a":
+            oval([0.465, 0.67, 0.535, 0.72], st["mouth"])
+        elif e == "worried":
+            arc([0.45, 0.69, 0.55, 0.75], 200, 340, 0.02, st["mouth"])
+        else:
+            c.put(c.mask(lambda d: d.chord([0.455 * s, 0.655 * s, 0.545 * s, 0.725 * s], 0, 180, fill=255)), st["mouth"])
+            c.put(c.mask(lambda d: d.ellipse([0.47 * s, 0.655 * s, 0.53 * s, 0.68 * s], fill=255)), st["mouth"])
+    else:
+        if e in ("surprised", "talking_b"):
+            oval([0.46, 0.68, 0.54, 0.77], st["mouth"])
+        elif e == "talking_a":
+            oval([0.455, 0.69, 0.545, 0.74], st["mouth"])
+        elif e == "worried":
+            arc([0.42, 0.7, 0.58, 0.78], 200, 340, 0.022, st["mouth"])
+        elif e == "happy":
+            c.put(c.mask(lambda d: d.chord([(0.5 - w) * s, 0.6 * s, (0.5 + w) * s, 0.78 * s], 0, 180, fill=255)), st["mouth"])
+        else:
+            arc([0.5 - w, 0.58, 0.5 + w, 0.74], 25, 155, 0.024, st["mouth"])
+    rgb = np.where(c.a[..., None] > 0.01, c.rgb, np.array(EYE) / 255.0)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(c.a, 0, 1) * 255]).astype(np.uint8))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def styled_atlas(name, style, size=256):
+    atlas = Image.new("RGBA", (size * 4, size * 2), (0, 0, 0, 0))
+    for i, expression in enumerate(EXPRESSIONS):
+        atlas.alpha_composite(styled_face(style, expression, size), ((i % 4) * size, (i // 4) * size))
+    os.makedirs(FACES, exist_ok=True)
+    atlas.save(os.path.join(FACES, name + ".png"))
+    print("wrote", os.path.join(FACES, name + ".png"))
+
+
+# --- fabric patterns (tileable, laid on clothes by the toon shader) --------------------------
+PATTERNS = "assets/textures/patterns"
+
+
+def _tiled(c, draw_motif, x, y):
+    s = c.w
+    for dx in (-s, 0, s):
+        for dy in (-s, 0, s):
+            draw_motif(x + dx, y + dy)
+
+
+def pattern(name, kind, size=256, seed=5):
+    """A tileable fabric pattern on transparency: "sakura" (pink blossoms, teal leaves: her kimono), "kiku" (small
+    orange flowers: his haori), "gold" (large gold flowers: his skirt)."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+
+    def flower(x, y, r, petals, colour, centre):
+        for i in range(petals):
+            a = 2 * math.pi * i / petals
+            px, py = x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55
+            m = c.mask(lambda d: d.ellipse([px - r * 0.5, py - r * 0.5, px + r * 0.5, py + r * 0.5], fill=255))
+            c.shade(m, colour, rim=0.12)
+        oval = c.mask(lambda d: d.ellipse([x - r * 0.25, y - r * 0.25, x + r * 0.25, y + r * 0.25], fill=255))
+        c.put(oval, centre)
+
+    def leaf(x, y, r, a, colour):
+        pts = [(x + math.cos(a + t) * r * (1.0 if abs(t) < 0.01 else 0.4), y + math.sin(a + t) * r * (1.0 if abs(t) < 0.01 else 0.4))
+               for t in (0.0, 1.6, math.pi, -1.6)]
+        c.shade(c.mask(lambda d: d.polygon(pts, fill=255)), colour, rim=0.1)
+
+    if kind == "sakura":
+        for _ in range(7):
+            x, y, r = rnd.uniform(0, s), rnd.uniform(0, s), s * rnd.uniform(0.07, 0.12)
+            a = rnd.uniform(0, 6.28)
+            _tiled(c, lambda X, Y: (leaf(X + r * 0.9, Y + r * 0.4, r * 0.9, a, (92, 140, 138)), leaf(X - r * 0.8, Y + r * 0.6, r * 0.7, a + 2.5, (120, 160, 150)),
+                                    flower(X, Y, r, 5, (244, 168, 186), (226, 104, 132))), x, y)
+    elif kind == "kiku":
+        for _ in range(14):
+            x, y, r = rnd.uniform(0, s), rnd.uniform(0, s), s * rnd.uniform(0.035, 0.05)
+            _tiled(c, lambda X, Y: flower(X, Y, r, 6, (232, 120, 72), (250, 200, 90)), x, y)
+    elif kind == "gold":
+        for _ in range(3):
+            x, y, r = rnd.uniform(0, s), rnd.uniform(0, s), s * rnd.uniform(0.14, 0.18)
+            _tiled(c, lambda X, Y: flower(X, Y, r, 6, (222, 170, 76), (150, 92, 40)), x, y)
+    os.makedirs(PATTERNS, exist_ok=True)
+    c.a = np.clip(c.a, 0, 1)
+    rgb = np.where(c.a[..., None] > 0.01, c.rgb, 0.5)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, c.a * 255]).astype(np.uint8)).resize((size, size), Image.LANCZOS)
+    img.save(os.path.join(PATTERNS, name + ".png"))
+    print("wrote", os.path.join(PATTERNS, name + ".png"))
+
+
+
 CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
@@ -442,8 +588,12 @@ CARDS = {
     "ichimatsu": lambda: ichimatsu("ichimatsu"),
     "willow_a": lambda: willow_strands("willow_a", 41),
     "willow_b": lambda: willow_strands("willow_b", 43),
-    "face_customer_placeholder": lambda: face_atlas("face_customer_placeholder", "human"),
     "face_kitsune_placeholder": lambda: face_atlas("face_kitsune_placeholder", "fox"),
+    "face_male": lambda: styled_atlas("face_male", "male"),
+    "face_female": lambda: styled_atlas("face_female", "female"),
+    "pattern_sakura": lambda: pattern("sakura", "sakura"),
+    "pattern_kiku": lambda: pattern("kiku", "kiku", seed=8),
+    "pattern_gold": lambda: pattern("gold", "gold", seed=3),
     "sign_dango": lambda: sign_dango("sign_dango"),
 }
 

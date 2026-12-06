@@ -8,6 +8,7 @@ extends RefCounted
 ##   Card__<texture>   a painted card: cut out, both sides, gentle sway
 ##   Face__<atlas>     a character's painted face plane: its expression atlas,
 ##                     never shadowed, casts no shadow (docs/asset-pipeline.md 6.3)
+##   <Name>__pattern_<name>  + a painted fabric pattern (assets/textures/patterns/<name>.png)
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
 ##   Outline           the outline shell: hidden while DRAW_OUTLINES is off (D38);
 ##                     otherwise a darker tone of the object's own colour (D30)
@@ -26,6 +27,9 @@ const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
 const CARD_ALPHA_CUT: float = 0.5
 const CARD_SWAY: float = 0.035
 const GLOW_AMOUNT: float = 1.6
+const PATTERNS: String = "res://assets/textures/patterns/"
+## How many times a pattern repeats per model unit (bigger = smaller motifs).
+const PATTERN_SCALES: Dictionary[String, float] = {"sakura": 1.0, "kiku": 1.3, "gold": 0.9}
 ## The outline's tone from the object's colour (D30): its value, its saturation,
 ## and how much it leans toward the warm brown that ties every line together.
 const OUTLINE_VALUE: float = 0.3
@@ -46,6 +50,8 @@ class Look extends RefCounted:
 	var shadow: bool = true
 	## The expression atlas's name for a face plane ("" otherwise).
 	var face: String = ""
+	## A fabric pattern's name ("" for none).
+	var pattern: String = ""
 
 
 ## Reads a material name ("Wood__grain", "Card__leaves_a.001", "Outline").
@@ -68,6 +74,8 @@ static func parse(material_name: String) -> Look:
 		look.grain = look.grain or flag == "grain"
 		look.glow = look.glow or flag == "glow"
 		look.shadow = look.shadow and flag != "noshadow"
+		if flag.begins_with("pattern_"):
+			look.pattern = flag.trim_prefix("pattern_")
 	return look
 
 
@@ -156,7 +164,7 @@ static func material_for(look: Look, source: Material) -> Material:
 	if source is BaseMaterial3D:
 		colour = (source as BaseMaterial3D).albedo_color
 		texture = (source as BaseMaterial3D).albedo_texture
-	var key: String = "%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.outline, colour.to_html()]
+	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.outline, colour.to_html()]
 	if _cache.has(key):
 		return _cache[key]
 	var material := ShaderMaterial.new()
@@ -174,6 +182,10 @@ static func material_for(look: Look, source: Material) -> Material:
 			material.set_shader_parameter(&"grain_amount", 0.12)
 		if look.glow:
 			material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT)
+		if not look.pattern.is_empty() and ResourceLoader.exists(PATTERNS + look.pattern + ".png"):
+			material.set_shader_parameter(&"use_pattern", true)
+			material.set_shader_parameter(&"pattern_texture", load(PATTERNS + look.pattern + ".png"))
+			material.set_shader_parameter(&"pattern_scale", PATTERN_SCALES.get(look.pattern, 1.0))
 		if not look.card.is_empty():
 			material.set_shader_parameter(&"use_texture", texture != null)
 			material.set_shader_parameter(&"albedo_texture", texture)
