@@ -14,6 +14,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_d
 #include "res://src/world/toon/toon_common.gdshaderinc"
 
 global uniform vec4 sky_horizon_colour;
+global uniform vec4 water_tint;  // the hour's water colour (alpha = amount), from the lighting presets
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
 uniform vec3 shallow_colour : source_color = vec3(0.45, 0.76, 0.72);
@@ -46,6 +47,7 @@ uniform float deep_alpha : hint_range(0.0, 1.0) = 0.94;
 
 varying vec3 world_pos;
 varying float glint_mask;
+varying vec3 sparkle_glow;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -75,8 +77,13 @@ void fragment() {
 	// highlight streaks drifting with the flow (long and thin along it)
 	float streak = value_noise(vec3((p - drift * 1.4) * vec2(0.45, 7.0), TIME * 0.08));
 	streak *= value_noise(vec3((p - drift) * 0.25, 3.0));  // only here and there
-	streak = smoothstep(0.36, 0.5, streak) * streak_amount;
-	colour = mix(colour, mix(colour, foam_colour, 0.55), streak);
+	// more streaks when the hour tints the water: the sun's path, gold at golden hour
+	streak = smoothstep(0.36 - 0.12 * water_tint.a, 0.5 - 0.1 * water_tint.a, streak) * streak_amount;
+	// the hour's tint touches the water's body lightly and mostly lives in the sparkle
+	colour = mix(colour, mix(colour * 1.1, water_tint.rgb, 0.5), water_tint.a * 0.6);
+	vec3 sparkle = mix(foam_colour, water_tint.rgb, min(water_tint.a * 1.6, 1.0));
+	colour = mix(colour, sparkle, clamp(streak * (0.6 + 1.2 * water_tint.a), 0.0, 1.0));
+	sparkle_glow = sparkle * streak * water_tint.a;
 	glint_mask = streak;
 
 	colour = mix(colour, night_colour, night_glow * night_amount);
@@ -94,7 +101,7 @@ void fragment() {
 	colour = mix(colour, foam_colour, foam);
 
 	ALBEDO = colour;
-	EMISSION = colour * fill * mix(1.0, 0.7, night_glow);
+	EMISSION = colour * fill * mix(1.0, 0.7, night_glow) + sparkle_glow * 1.4;
 	ALPHA = max(mix(shallow_alpha, deep_alpha, smoothstep(0.0, deep_depth, through)), foam);
 }
 

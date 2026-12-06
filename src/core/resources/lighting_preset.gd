@@ -29,6 +29,10 @@ extends Resource
 @export_range(0.0, 2.0, 0.05) var saturation: float = 1.0
 @export_range(0.0, 2.0, 0.05) var brightness: float = 1.0
 @export_range(0.0, 2.0, 0.05) var contrast: float = 1.0
+@export_group("Water")
+## The colour the water leans to at this hour, alpha = how much (world.md: "the
+## lake turns gold" at golden hour, rose at ōmagatoki). Alpha 0 leaves it alone.
+@export var water_tint: Color = Color(1, 1, 1, 0)
 @export_group("Lights at night")
 ## 0 = lanterns off .. 1 = lanterns fully lit (paper glow and lantern lights).
 @export_range(0.0, 1.0, 0.05) var lantern_glow: float = 0.0
