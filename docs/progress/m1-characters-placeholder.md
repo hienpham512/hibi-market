@@ -40,3 +40,16 @@ Branch `feature/m1-look-dev`. Decisions D21, D22, D35. Requested by the owner on
   rogue's); the face plane sits on a flattened area of a head modelled for a sculpted face.
 - The fox form is a realistic low-poly fox, not yet a cute spirit fox (no flames, no glow).
 - Ears and tail are simple scripted shapes; finals come from concept art (D22).
+
+## Round 3 (D39): round characters from the owner's references
+- Built by `tools/blender/round_characters.py` from `art_source/characters/customer_male/ref` and
+  `customer_female/ref`: the male villager (5,698 triangles), the female customer (5,962), the kitsune's human form
+  (6,562); KayKit's rig, idle and walk; painted faces (`face_male`, `face_female`, the fox face) and fabric patterns
+  (`sakura`, `kiku`, `gold`). The KayKit-bodied customer and kitsune are removed; the fox form stays.
+- Shots 24-29 (29: the male villager). `docs/screenshots/lookdev/compare/round_characters_v1.jpg`.
+
+## Honest gaps (round 3)
+- Closer to the references in shape and colour, but simple: no fingers (mitten hands), no hair strands or folds,
+  patterns slide a little on moving limbs (projected in model space), the haori's red collar reads only faintly.
+- The automatic weights are untuned: the belly and kimono may bend oddly in some poses.
+- Not the references' rendering (soft skin, detailed cloth): our toon look by design.

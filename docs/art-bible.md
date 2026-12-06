@@ -66,7 +66,8 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - **Every character is a 3D model**, in the same style and shader as the world: humans, spirits, tsukumogami helpers and animals.
 - Proportions: chibi, like Hibi Town's characters (big head, small body), in the same painted finish.
 - Built from simple, readable shapes: rounded boxes and tapered forms, not smooth spheres; clothes as simple volumes with painted folds.
-- **Faces are painted, not sculpted:** big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
+- **Faces are painted, not sculpted** (a small soft nose and the ears may be modelled, as in the owner's character
+  references, D39): big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
 - Same toon shader (three soft steps, warm plum shadows) as the world, no outlines (D38): faces, hair and clothes read
   by soft shapes and colour, as in Ghibli's films.
 - Hair as chunky painted clumps; no strands.

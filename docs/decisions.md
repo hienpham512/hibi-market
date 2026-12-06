@@ -224,3 +224,15 @@ look). `ToonMaterials.DRAW_OUTLINES` is false: the outline shells stay in the mo
 (`hidden.gdshader`), so nothing needs rebuilding and the line can come back. Shapes now read by colour, value, the
 toon shader's soft edge darkening and shadows; light props on light ground may need a darker base or a contact
 shadow. Art bible updated. (Owner.)
+
+**D39. Round characters built from the owner's references** (the owner, 6 Dec: "make it look like this", a male and a
+female reference; replaces D36's KayKit bodies). For these, the owner asked Claude Code to build the shapes, an
+exception to D22's "never from primitives". `tools/blender/round_characters.py`: smooth round bodies grown from a stick
+figure (skin modifier + subdivision) fitted to KayKit's Rig_Medium (its idle and walk apply), weighted automatically;
+soft round heads with ears and a small modelled nose (from the references; eyes, brows and mouth stay painted on the
+face plane); chunky hair masses and buns; clothes as smooth shells with painted fabric patterns, laid on by the toon
+shader (`__pattern_<name>`, three-sided projection in model space, no UVs); collars painted on the cloth. The male
+villager (topknot, open yellow haori over a round belly, navy skirt with gold flowers, rope belt, sandals), the female
+customer (top bun, big brown eyes, sakura kimono, obi), the kitsune's human form on the female body (white hair, fox
+ears, tail, white kimono, red hakama). References in `art_source/characters/*/ref/`, study only. Still not final art:
+finals follow D22 when the owner chooses an artist or AI tool. (Owner's direction; built by Claude.)
