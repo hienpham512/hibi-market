@@ -8,12 +8,16 @@ Animation should feel hand-made, soft and alive. The world is never fully still.
 - Small idle motion everywhere (sway, breathing, bobbing) so the scene feels alive.
 - Feedback animation on every player action (tap, harvest, sell, upgrade).
 
-## Characters (2D sprites)
-- Frame-by-frame or cut-out sprite animation; 8–12 fps for a hand-drawn feel.
-- Each customer needs: walk, idle, look at stall, buy (happy reaction), leave.
-- Spirits add: float idle, appear (fade + rise), disappear (fade + sparkle).
-- Tsukumogami helpers: hop, work loop, celebrate.
-- Shadows under sprites: soft painted blob.
+## Characters (3D, skeletal animation)
+- Rigged in Blender with a simple shared skeleton per body type, so animations are reused across characters.
+- Animated in Blender, exported with the model as glTF animations; played with AnimationTree (blend between idle, walk and actions).
+- Snappy, hand-made timing: strong key poses, a little squash and stretch (bone scale), overlap on ears, tails, sleeves.
+- Optional "stepped" feel: sample some actions at 12 fps for a hand-animated look (test in look-dev).
+- Each customer needs: idle, walk, look at stall, browse, buy (happy reaction), wait, leave, wave.
+- Spirits add: float idle, appear (fade + rise), disappear (fade + sparkle), special per spirit (fox tail swish, tanuki belly drum).
+- Tsukumogami helpers: hop, work loop, celebrate, sleep.
+- Faces: expression swaps (blink, happy, surprised, sleepy) by changing the face texture/card, keyed in the animations.
+- Contact shadow: a soft painted blob under each character, plus the sun shadow.
 
 ## World and props
 | Element | Animation |
@@ -46,6 +50,7 @@ Animation should feel hand-made, soft and alive. The world is never fully still.
 
 ## Technical
 - 3D props: animate with AnimationPlayer or shaders (sway via vertex shader, not bones, for vegetation).
-- 2D sprites: AnimatedSprite3D or Sprite3D with sprite sheets.
+- Characters: Skeleton3D + AnimationTree; shared animation libraries per body type; root motion off (paths move the character).
+- Level of detail: fewer bones/animations far away; pause animation off screen.
 - Use Tweens for UI and small feedback motion.
 - Pool animated NPCs; stop animation on off-screen objects.

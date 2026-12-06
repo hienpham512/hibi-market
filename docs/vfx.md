@@ -15,12 +15,12 @@ Effects are soft, painterly and magical, never flashy or realistic.
 | Sale | coin or kitsunebi sparkle flying to the counter |
 | Upgrade | sparkles, cloth reveal, small light rays |
 | Level up | lantern-light burst, falling petals |
-| Regular customer happy | heart or flower pop above sprite |
+| Regular customer happy | heart or flower pop above the character |
 
 ## Spirits
 - Kitsunebi: floating blue-white flames around fox spirits.
 - Appear / disappear: fade with rising sparkles.
-- Glow and transparency shaders on spirit sprites.
+- Glow, transparency and soft dissolve shaders on spirit models.
 - Soft trail when spirits float.
 
 ## Weather and atmosphere

@@ -119,3 +119,12 @@ daikon cards' long thin shadows read as dark streaks on the soil. Tree crowns st
 Also in this round: a lighter, creamier wood, a softer teal roof, lighter soil and stone; the tree
 moved off the corner diagonals (it hid the stall from corner 1); night bluer (less grey), dawn a
 warm pastel instead of brown-grey. (Claude.)
+
+## 2026-12-06 — Owner's rule: characters are 3D
+
+**D21. All characters are 3D models, not 2D sprites** (the owner's rule). Humans, spirits,
+tsukumogami helpers and animals are 3D chibi models with painted faces, using the world's toon
+shader and warm-brown outline, with skeletal animation (docs/art-bible.md "Characters and spirits",
+docs/animation.md). This replaces the billboard approach: D19's sprite placeholders are temporary
+and must be swapped for placeholder 3D characters (one human, one spirit) in the look-dev scene.
+(Owner, written by Claude in chat.)

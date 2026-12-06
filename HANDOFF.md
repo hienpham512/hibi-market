@@ -10,6 +10,9 @@ Where things stand, for the next session. Keep this current.
 - `main` holds the docs and repo setup only.
 
 ## Next
+- **Owner's rule (D21): characters, spirits and animals are 3D models, not sprites.** Docs updated
+  (CLAUDE.md, art-bible, animation, vfx, mvp-roadmap, hibi-town-lessons). Replace the D19 sprite
+  placeholders in the look-dev scene with placeholder 3D characters (one human, one spirit).
 - Owner review of M0 and of the M1 look-dev shots (is the direction right? sun following the camera?).
 - Then M1 tuning toward Hibi Town's lighter, cleaner look, and the gaps in the M1 progress file.
 - Milestone 2 (core loop, offline) only after the owner approves the look.

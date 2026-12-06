@@ -27,7 +27,7 @@ docs/seasonal_themes.md, docs/ARCHITECTURE_DECISIONS.md.
 
 ### For HIBI Market
 - Real-time 3D with the same rules: toon ramp (3 soft steps), warm plum shadows, warm key + bounce, thin warm-brown outline, painted cards for leaves, crops and faces. Reuse the settings of Hibi Town's Blender kit (`tools/art_pass_3/blender/toon_kit.py`, `style_a.py`) as the reference.
-- Characters as painted chibi 2D sprites, like Hibi Town.
+- Characters and spirits as 3D chibi models with painted faces, using the same toon shader and outline as the world (not 2D sprites, and not smooth "doll" models).
 - 3D makes turning decorations free: no painted facings, no anchor bugs.
 - See `art-bible.md`.
 

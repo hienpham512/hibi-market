@@ -5,7 +5,8 @@ Hibi Town's own style guide (`kayba/hibi-town/docs/art_style_guide.md`) applies 
 the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 
 > Reference: Hibi Town's world art is stylised 3D rendered in Blender ("way A": `tools/art_pass_3/blender/toon_kit.py`,
-> `style_a.py`) and its characters are painted chibi ("way C"). HIBI Market reproduces way A in real time.
+> `style_a.py`) and its characters are painted chibi ("way C"). HIBI Market reproduces way A in real time for
+> everything, characters included: chibi characters as 3D models with painted faces.
 
 ## Camera
 - Default view: about 35–45° down, like Hay Day; perspective with a narrow field of view (20–30°).
@@ -16,7 +17,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - **Saved views:** the player can save favourite camera spots and jump back to them.
 - Because the player can rotate and zoom in, **every model needs finished sides and back** and must hold up at close-up zoom (textures painted at enough resolution for the closest zoom).
 - Judge every asset from the default angle, from all 4 corners, and at the closest zoom.
-- Characters are upright painted sprites that turn to face the camera (billboards), so rotation never shows a flat edge.
+- Characters and spirits are full 3D models, so they look right from every angle and zoom.
 
 ## Palette
 - Warm, slightly desaturated naturals: soft greens, straw yellows, wood browns, cream whites, vermilion (朱色) accents.
@@ -52,12 +53,24 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Water: stylized, painted reflections and soft foam lines.
 - Sky: painted gradient and painted clouds; see `lighting.md`.
 
-## Characters
-- Humans and small animals are **painted chibi** 2D sprites, like Hibi Town, placed upright in the 3D world.
-- Faces are drawn, not sculpted: big simple eyes with a shine, blush, a small mouth; readable at game zoom.
-- Spirits follow folklore shapes in the same painted finish (they may be less chibi and more mysterious).
-- Sprites are painted at 2–3× the size they are shown (masters larger); never pixel art.
-- Spirits get shader effects: glow, transparency, floating, flicker. See `vfx.md`.
+## Characters and spirits (3D models)
+- **Every character is a 3D model**, in the same style and shader as the world: humans, spirits, tsukumogami helpers and animals.
+- Proportions: chibi, like Hibi Town's characters (big head, small body), in the same painted finish.
+- Built from simple, readable shapes: rounded boxes and tapered forms, not smooth spheres; clothes as simple volumes with painted folds.
+- **Faces are painted, not sculpted:** big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
+- Same toon shader (three soft steps, warm plum shadows), same thin warm-brown outline as the world.
+- Hair as chunky painted clumps; no strands.
+- Spirits follow folklore shapes (kitsune, tanuki, kappa, zashiki-warashi, lantern spirits, moon rabbits) in the same finish; they may be less chibi and more mysterious, with shader effects: glow, transparency, floating, flicker. See `vfx.md`.
+- Tsukumogami are their objects come alive (umbrella, lantern, teapot) with painted faces and small limbs.
+- Polygon budget (starting values): customer 3–6k tris, spirit 3–8k, helper 1.5–4k; one texture atlas per character.
+- Variety without customization: a few base bodies × outfit and colour variants × face sets, so crowds don't look cloned.
+- Check every character at the closest zoom and from all 4 corners.
+
+### Avoid (the Hibi Town 3D lesson)
+Hibi Town's first 3D attempt failed with a smooth "rounded doll" character: it read as a plastic toy, its small
+sculpted face lost all cuteness at game size, and cool fill light made it look "too 3D". HIBI Market's characters must use
+the painted faces, warm light, toon ramp and outline above. Test one human and one spirit in the look-dev scene before
+making the rest.
 
 ## Blender modeling rules
 - Units: meters, real-ish scale (a stall is about 2.5 m wide).
@@ -75,7 +88,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 | Slightly uneven, hand-made shapes | Perfect, machine-like geometry |
 | Warm lantern light at night | Cold, harsh white lights |
 | Clear silhouettes from the game camera | Tiny details only visible up close |
-| Painted chibi 2D characters | Modelled 3D "doll" characters |
+| 3D chibi characters with painted faces | Smooth plastic "doll" characters with sculpted faces |
 | Bevelled boxes, leaf cards | Spheres for trees, bushes or crops |
 | Thin warm-brown outline | No outline, or black outlines |
 | Warm key + warm bounce | Cool fill light, white rim, gloss |
