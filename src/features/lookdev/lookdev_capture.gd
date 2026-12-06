@@ -1,0 +1,55 @@
+class_name LookDevCapture
+extends Node
+## Renders the look-dev comparison shots (docs/mvp-roadmap.md, Milestone 1):
+## the default view through the day, all 4 corners, the closest and farthest
+## zoom, by day and by night. Started by tools/capture_lookdev.sh
+## (user argument --capture=<folder>); saves PNGs there and quits.
+
+## [file name, corner, zoom (0 near .. 1 far), hour, pivot (x, z)]
+const SHOTS: Array[Array] = [
+	["01_default_morning", 0, 0.4, 9.0, Vector2(-0.5, 0.8)],
+	["02_default_afternoon", 0, 0.4, 13.0, Vector2(-0.5, 0.8)],
+	["03_default_golden_hour", 0, 0.4, 17.0, Vector2(-0.5, 0.8)],
+	["04_default_omagatoki", 0, 0.4, 18.5, Vector2(-0.5, 0.8)],
+	["05_default_night", 0, 0.4, 21.5, Vector2(-0.5, 0.8)],
+	["06_default_dawn", 0, 0.4, 6.0, Vector2(-0.5, 0.8)],
+	["07_corner1_afternoon", 1, 0.4, 13.0, Vector2(-0.5, 0.8)],
+	["08_corner2_afternoon", 2, 0.4, 13.0, Vector2(-0.5, 0.8)],
+	["09_corner3_afternoon", 3, 0.4, 13.0, Vector2(-0.5, 0.8)],
+	["10_close_stall_afternoon", 0, 0.0, 13.0, Vector2(0.0, 0.3)],
+	["11_close_stall_night", 0, 0.0, 21.5, Vector2(0.0, 0.3)],
+	["12_close_stall_back", 2, 0.0, 13.0, Vector2(0.0, 0.0)],
+	["13_close_tree", 0, 0.3, 13.0, Vector2(3.6, -1.0)],
+	["14_close_field", 3, 0.1, 13.0, Vector2(-5.5, 1.6)],
+	["15_far_afternoon", 0, 1.0, 13.0, Vector2(-0.5, 0.8)],
+]
+const SETTLE_FRAMES: int = 12
+
+
+static func requested_folder() -> String:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--capture="):
+			return arg.trim_prefix("--capture=")
+	return ""
+
+
+func run(lookdev: LookDev, folder: String) -> void:
+	DirAccess.make_dir_recursive_absolute(folder)
+	lookdev.camera.input_enabled = false
+	for shot: Array in SHOTS:
+		var cam: MarketCamera = lookdev.camera
+		cam.corner = shot[1]
+		cam.target_zoom = shot[2]
+		var pivot: Vector2 = shot[4]
+		cam.target_position = Vector3(pivot.x, 0, pivot.y)
+		cam.snap()
+		lookdev.set_hour(shot[3])
+		lookdev.lighting.camera_yaw = cam.yaw()
+		lookdev.lighting.apply_now()
+		for i: int in SETTLE_FRAMES:
+			await get_tree().process_frame
+		var image: Image = get_viewport().get_texture().get_image()
+		var path: String = folder.path_join(shot[0] + ".png")
+		image.save_png(path)
+		print("captured ", path)
+	get_tree().quit()
