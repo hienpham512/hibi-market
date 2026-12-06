@@ -3,7 +3,7 @@
 ## What this game is
 HIBI Market is a cozy farm + market management game for PC (Steam), a sister game to Hibi Town.
 It mixes Hay Day (farm → products → orders, player trading) with a Japanese spirit market:
-humans shop by day, spirits (妖怪) by night. The player owns a farm and a market, seen from a Hay Day-style camera they can zoom, pan and rotate.
+humans shop by day, spirits (妖怪) by night. The player owns a farm in the hills and a market on the water (river, lake and beach), two places they switch between at any time, seen from a Hay Day-style camera they can zoom, pan and rotate.
 No character customization and no walking avatar.
 
 - Premium, buy once. No real-money currency, no gacha, no betting, no pay-to-win.
@@ -14,8 +14,10 @@ No character customization and no walking avatar.
 | Task | Read first |
 | --- | --- |
 | Anything (first session) | `docs/gdd.md`, `docs/mvp-roadmap.md`, `docs/hibi-town-lessons.md` |
+| The farm and the market (places, switching, zones, water) | `docs/world.md` |
+| Mood and feel references (Oboro no Ichi: inspiration only, never copy) | `docs/inspiration-oboro.md` |
 | Art, models, shaders, textures | `docs/art-bible.md` |
-| Characters, spirits, animals (making, rigging, importing) | `docs/character-pipeline.md` + `docs/art-bible.md` |
+| Making any 3D art: characters, buildings, props, nature, water | `docs/asset-pipeline.md` + `docs/art-bible.md` |
 | Lighting, time of day, weather | `docs/lighting.md` |
 | Animation | `docs/animation.md` |
 | Particles and effects | `docs/vfx.md` |

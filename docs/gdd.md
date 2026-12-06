@@ -10,6 +10,11 @@ Sister game to Hibi Town: same world feeling, same Ghibli-like warmth.
 - References: Hay Day (farm → products → orders, trading), Oboro no Ichi (spirit market mood).
 - No character customization and no walking avatar. The player acts on a fixed-camera view, like Hay Day.
 
+## Two places
+The game has two places the player switches between at any time: **the farm (畑)** in the hills, where goods are
+grown and made, and **the market (市)** on the water (river street, lakeside, pier, beach), where they are sold.
+Both keep running when not on screen. Full description: `world.md`.
+
 ## Core loop
 1. **Farm (畑)** — plant → wait → harvest.
 2. **Workshops (工房)** — turn crops into products (rice → mochi, soybeans → tofu, tea leaves → matcha).
@@ -41,6 +46,13 @@ Each store type sells one product family and is unlocked by market level, like b
 3. **Automatic** — the store makes its own products from storehouse ingredients and sells on its own.
 
 Player controls per store: price (cheap / normal / premium), display (which products are shown), opening hours (day, night, both).
+
+## Atmosphere, seating and picture bubbles
+- **Atmosphere (雰囲気):** decorations, lanterns, greenery, water views and seating raise it per area; it changes who comes (rarer spirits, regulars), not only how many.
+- **Seating and dining:** benches, tatami platforms, stools and picnic mats near food stalls; customers buy, sit, eat and chat, staying longer and spending more.
+- **Picture bubbles:** no dialogue; painted pictograms show what customers feel or want.
+- **Regulars' book (常連さん帳):** wordless illustrated story cards unlocked by serving regulars over time.
+- Inspiration and non-copy rules: `inspiration-oboro.md`.
 
 ## Customers
 - **Day: humans.** Villagers, travelers, children, monks. Prefer food, tea, daily goods.

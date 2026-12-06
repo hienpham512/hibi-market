@@ -8,6 +8,7 @@
 Goal: prove the Hibi Town style in 3D before building gameplay.
 - Market camera with zoom, 4-corner rotation and pan; one stall, one field, one tree, one 3D human customer and one 3D spirit (painted faces, toon shader, outline, idle + walk).
 - Check the style holds from all 4 corners and at the closest zoom.
+- One stretch of river embankment with the stylized water shader (the market's identity, `world.md`).
 - Toon shader with colored shadows, painted textures, leaf-card tree, shader grass.
 - Full day → ōmagatoki → night cycle with lighting presets.
 - Compare screenshots side by side with Hibi Town; adjust until it matches.
@@ -18,6 +19,8 @@ In:
 - 3 stores (vegetable, sweets, tea), manual + helper upgrades.
 - Day humans and night spirits; coins and kitsunebi.
 - Price setting per store.
+- Two places: farm (fields, paddies, 3 workshops, storehouse) and market (gate + river street, 3 stores), switching with HUD plaques, Tab/F1/F2, badges and the welcome-back card (`world.md` section 13).
+- Seating near food stalls; picture bubbles.
 - Basic decoration mode: place, move, rotate and store decorations and stores on the grid; saved views.
 - Market level and unlocks.
 - Clear and rain weather.

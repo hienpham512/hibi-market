@@ -56,6 +56,9 @@
 - **Compatibility:** older game builds keep working with a newer server (RPC names and answers keep their shape).
 - Keys: never committed; loaded from gitignored local config.
 
+## Places
+- Two scenes (farm, market) kept loaded; the hidden one stops drawing and pauses visual processing; systems never pause; background customer sales computed when the market is hidden. Details: `world.md` section 14.
+
 ## Camera
 - One `MarketCamera` scene: a pivot on the ground + a spring arm; zoom changes the arm length, rotation turns the pivot, pan moves it.
 - Limits from data (zoom range, tilt range, map bounds); smooth easing on every move.

@@ -1,7 +1,11 @@
-# HIBI Market — Character Pipeline
+# HIBI Market — Asset Pipeline
 
-How every 3D character is made: humans, spirits, tsukumogami helpers and animals.
-This doc applies the art bible (`art-bible.md` "Characters and spirits") to production. Read both.
+How every piece of 3D art is made. **Part A (sections 1–11): characters** (humans, spirits, tsukumogami helpers,
+animals). **Part B (sections 12–20): environment and props** (buildings, stalls, farm objects, nature, water,
+terrain, decorations). This doc applies the art bible (`art-bible.md`) to production; read both. Where things go in
+the world: `world.md`.
+
+# Part A — Characters
 
 ## 1. The core rule: who makes what
 
@@ -195,3 +199,109 @@ Give the artist:
 3. Make those two to final quality; pass the checklist; compare with Hibi Town.
 4. Lock the human skeleton and animation set; then produce variants (section 7).
 5. Spirits one by one, then helpers, then animals, in MVP order (`mvp-roadmap.md`).
+
+# Part B — Environment and props
+
+## 12. Why props are different from characters
+Buildings, stalls and props are mostly boxes, planks, posts and roofs, which code builds well. Hibi Town's world art
+(its "way A") was made exactly this way, with Blender scripts plus painted cards, and the owner approved it. So for
+environment art **a scripted Blender kit is a real production route**, as long as it follows the art bible and is
+checked visually. Organic or sculptural objects (statues, guardian lions, pottery, food sculptures) follow the
+character routes instead (AI image-to-3D or an artist).
+
+## 13. Sources by object type
+| Object | Route | Notes |
+| --- | --- | --- |
+| Stalls, stores, workshops, farm buildings, storehouse | **1. Scripted kit** | Hibi Town toon-kit rules; reference image required |
+| Fences, crates, barrels, signs, lanterns, benches, bridges, piers, boardwalks | **1. Scripted kit** | Modular pieces on the grid |
+| Crops, flowers, leaves, grass tufts, food on shelves, noren, banners, patterns | **2. Painted cards** (code-painted at 8×, shipped 2–4×) | `tools/paint/` |
+| Trees and bushes | **1 + 2**: scripted trunk/branches + painted leaf cards | Never sphere crowns |
+| Rocks, bushes, background filler | **3. CC0 packs, restyled** (Quaternius Stylized Nature MegaKit, Kenney) | Our material, outline, palette |
+| Statues (jizō, komainu, kitsune, tanuki), pottery, lucky cats | **4. AI image-to-3D**, cleaned like characters | Painted texture, simple shapes |
+| Hero pieces: market gate (torii/鳥居 arch), shrine, final store levels, the big bridge | **5. Artist**, or route 1 with extra care and owner review | The places players look at most |
+| Water, terrain, sky | **6. Shaders + painted textures** (section 17) | Claude Code |
+
+## 14. Route 1 — the scripted Blender kit (rules)
+- **Start from Hibi Town's kit** (`kayba/hibi-town/tools/art_pass_3/blender/toon_kit.py`, `style_a.py`): bevelled boxes,
+  planks, tapered thick roofs with overhang, lathed pots, inverted-hull outline idea. Port its shape helpers into
+  `tools/blender/market_kit.py`; never edit Hibi Town.
+- **Every object starts from a reference:** a concept sketch by the owner, or reference photos of real Japanese
+  buildings and stalls (Edo-period shotengai, lakeside villages, Kyoto machiya, fishing villages, summer festival
+  stalls). The reference goes into `art_source/env/<id>/ref/`. No reference, no model.
+- **Proportions:** chunky and slightly oversized (cozy, toy-like scale): thick posts, deep eaves, big lanterns,
+  doors ~1.6× a customer's height. Never thin or realistic.
+- **Hand-made feel:** each script adds small randomness: planks of uneven length, a leaning post, a sagging roof
+  ridge (1–3°), slightly irregular tiles. Seeded so results are repeatable.
+- **Detail is painted, not modelled:** wood grain, roof tiles, cloth patterns, signs and kanji are texture work.
+- **Modular:** stores are built from shared parts (base platform, posts, counter, roof types, awning, noren,
+  sign board, shelves) so upgrades swap parts (lv1 cart → lv2 stall → lv3 shop → lv4 two-storey shop).
+- **Visual check (mandatory):** after each build, render the object from the game camera (default + 4 corners +
+  closest zoom) with the toon material and compare with the reference. Use Blender MCP viewport screenshots where
+  available, or the capture tool. Iterate until it matches; record the screenshots in the progress file.
+
+## 15. Route 2 — painted cards
+- Painted in code at 8× master size with soft gouache strokes, palette colours, warm-brown linework, cream highlights.
+- Shipped at 2–4× display size with mipmaps; alpha-cut edges slightly irregular (no vector-clean edges).
+- Used as: leaf clusters (crossed or fanned cards), crop stages, flower heads, food piles on stall counters,
+  noren curtains, banners (のぼり), shop signs, festival decorations, falling petals and leaves.
+- Food is glossy and warm: shiny highlights, steam where hot (art style guide).
+- Each card has a pivot at its base for wind sway (vertex shader).
+
+## 16. Routes 3–5 — restyled packs, AI objects, artists
+- **Restyled packs:** reimport, apply our toon material and outline, repaint vertex/texture colours into the palette,
+  remove any glossy or realistic material, rescale to our chunky proportions. Record in `LICENSES.md`.
+- **AI image-to-3D objects:** same cleanup as characters (section 5.3): simplify, fix normals, flatten fine detail,
+  repaint texture, our material and outline.
+- **Artist commissions:** same brief rules as section 10, with section 18 specs.
+
+## 17. Water, terrain and sky (route 6)
+- **Water** (the market sits on a river, lake and beach, see `world.md`):
+  - One stylized water shader with parameters per body of water: river (flow direction and speed), lake (calm,
+    gentle swell), sea-side beach (small waves on the sand).
+  - Painted look: a few flat colour bands (shallow teal near the shore → deeper blue), soft painted foam lines along
+    shores and around posts, gentle highlight streaks; **no realistic reflections or refraction**.
+  - Lanterns at night: painted light streaks on the water under each lantern (cheap glow cards), plus a soft
+    screen-space reflection only if it stays painterly and fast.
+  - Rain: ring ripples; wind: ruffle; seasons: sakura petals drifting in spring, floating leaves in autumn, a
+    thin ice edge in winter coves.
+  - Shoreline: a foam/wet-sand band on the beach that moves with the waves.
+- **Terrain:** painted ground textures blended by a splat map (grass, soil, path stone, sand, wet sand, moss), with
+  grass tufts as cards and MultiMesh. Paths and plazas as separate painted meshes for crisp edges.
+- **Sky:** the painted gradient sky and cloud layers from `lighting.md`; distant hills and mountains as painted
+  layered cards with atmospheric haze (bluer and lighter with distance).
+
+## 18. Technical specification (environment)
+| Type | Tris | Texture |
+| --- | --- | --- |
+| Small prop (crate, lantern, sign) | 100–800 | shared prop atlas (2048²) |
+| Decoration (bench, statue, planter) | 300–2,000 | shared atlas or 512² |
+| Stall (lv1–lv2) | 1.5–5k | 1024² |
+| Store (lv3–lv4) / workshop | 4–12k | 1024²–2048² |
+| Hero building (gate, shrine) | 8–20k | 2048² |
+| Tree | 1–2k trunk + leaf cards | leaf card atlas |
+| Bridge, pier piece | 500–3,000 | shared wood atlas |
+
+- Meters; origin at the base centre; grid size 1 m (decorations snap to 0.5 m); footprints in whole cells.
+- Every placeable object declares its footprint, front cell (where customers stand) and whether it may stand on a
+  pier/boardwalk.
+- Names: `stall_<store>_lv<n>.glb`, `store_<store>_lv<n>.glb`, `farm_<building>_lv<n>.glb`, `decor_<id>.glb`,
+  `nature_<id>.glb`, `water_<id>`, `pier_<piece>.glb`. Sources in `art_source/env/<id>/` with `.gdignore`, Git LFS.
+- Import script: toon material + outline, shadow settings (small cards no shadow, D20), collision footprint, LOD for
+  large buildings, budget checks that fail loudly.
+
+## 19. Review checklist (environment)
+- [ ] Matches its reference; chunky, cozy proportions; reads at game zoom.
+- [ ] Default camera, 4 corners and closest zoom all look finished (backs and sides too).
+- [ ] Day, golden hour, ōmagatoki, night (lanterns), rain: warm, readable, outline visible.
+- [ ] Hand-made unevenness present; no perfect machine geometry; no spheres for foliage.
+- [ ] Painted textures, palette only, no baked light; food glossy and warm.
+- [ ] Footprint, front cell and grid snapping correct; customers can reach it.
+- [ ] Within budget; licence/origin in `LICENSES.md` for anything not made in-house.
+- [ ] Side by side with Hibi Town: same world.
+
+## 20. Order of work (environment)
+1. Port Hibi Town's kit shape helpers; rebuild the look-dev stall with them (reference first).
+2. Water shader + one stretch of river bank and beach in the look-dev scene (the market's identity).
+3. Modular store kit (lv1–lv4) for the three MVP stores; farm buildings for the MVP (see `world.md`).
+4. Trees and nature set; terrain splat; restyled filler.
+5. Decorations in MVP order; hero pieces last, with the owner's review.

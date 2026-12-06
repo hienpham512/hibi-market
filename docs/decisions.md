@@ -132,5 +132,14 @@ and must be swapped for placeholder 3D characters (one human, one spirit) in the
 **D22. Character shapes come from artists or AI image-to-3D, not scripts** (the owner's decision, 6 Dec). Characters
 built from primitives by Blender scripts looked crude. From now on: placeholders from CC0 packs (Quaternius) for
 testing; final meshes from a commissioned artist or AI image-to-3D from our concept art, then cleaned, repainted,
-rigged, given painted face sheets and imported by Claude Code. Full process: docs/character-pipeline.md.
+rigged, given painted face sheets and imported by Claude Code. Full process: docs/asset-pipeline.md.
 (Owner, written by Claude in chat.)
+
+**D23. Two places: the farm and the market on the water** (the owner's decision, 6 Dec). The farm (hills; objects
+and systems taken from Hibi Town's farm, made Japanese) and the market (river, lake and beach) are separate scenes
+the player switches between at any time; both keep running. Full design: docs/world.md. The character pipeline
+became docs/asset-pipeline.md with environment and props (Part B). (Owner, written by Claude in chat.)
+
+**D24. Oboro no Ichi is mood and feel inspiration only** (the owner's rule, 6 Dec). Take inspiration from its
+atmosphere and working loop and improve on it; never copy its art, UI, names, layouts, spirit designs, texts or
+music. Rules and the inspiration-to-improvement table: docs/inspiration-oboro.md. (Owner, written by Claude in chat.)

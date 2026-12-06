@@ -8,6 +8,11 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 > `style_a.py`) and its characters are painted chibi ("way C"). HIBI Market reproduces way A in real time for
 > everything, characters included: chibi characters as 3D models with painted faces.
 
+## References and inspiration
+- Primary: Hibi Town (its style guide and art) and real Japanese places.
+- Mood inspiration only: Oboro no Ichi (lantern-lit spirit market, calm drifting spirits, water and boats). Never copy its art; see `inspiration-oboro.md`.
+- Where things are in the world: `world.md`.
+
 ## Camera
 - Default view: about 35–45° down, like Hay Day; perspective with a narrow field of view (20–30°).
 - **Zoom:** from the whole market down to close-up on one stall (about 3–4× range).
@@ -65,7 +70,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Polygon budget (starting values): customer 3–6k tris, spirit 3–8k, helper 1.5–4k; one texture atlas per character.
 - Variety without customization: a few base bodies × outfit and colour variants × face sets, so crowds don't look cloned.
 - Check every character at the closest zoom and from all 4 corners.
-- **How characters are produced (sources, AI image-to-3D, artists, rig, face system, export, review): `character-pipeline.md`.** Characters are never final when built from primitives by a script.
+- **How characters are produced (sources, AI image-to-3D, artists, rig, face system, export, review): `asset-pipeline.md`.** Characters are never final when built from primitives by a script.
 
 ### Avoid (the Hibi Town 3D lesson)
 Hibi Town's first 3D attempt failed with a smooth "rounded doll" character: it read as a plastic toy, its small
