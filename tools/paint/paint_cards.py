@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Paints HIBI Market's card textures in code (docs/art-bible.md): leaves,
+crops and cloth are painted 2D cards, never modelled balls.
+
+The look follows Hibi Town's painting kit (tools/art_pass_3/paint_lib.py in
+its repo): shapes lit warm from the top left, a darker soft edge so they read
+round, a cool soft shade underneath, and a thin outline in a darker tone of
+the colour beside it (never black). Painted at 2x and scaled down (smooth).
+
+  python3 tools/paint/paint_cards.py            # all cards
+  python3 tools/paint/paint_cards.py leaves_a   # only some
+Writes PNGs into assets/textures/cards/.
+"""
+import math
+import os
+import random
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+OUT = "assets/textures/cards"
+SS = 2  # supersampling
+
+# Warm, slightly desaturated naturals (art bible "Palette"); never pure white or black.
+LEAF_BACK = (78, 128, 74)
+LEAF_MID = (106, 158, 84)
+LEAF_FRONT = (142, 186, 96)
+LEAF_SUN = (196, 214, 120)
+LEAF_LINE = (52, 90, 58)
+DAIKON = (118, 172, 86)
+DAIKON_LINE = (58, 98, 52)
+INDIGO = (52, 70, 112)
+INDIGO_LINE = (34, 44, 74)
+CREAM = (250, 238, 210)
+VERMILION = (216, 69, 46)
+
+
+class Canvas:
+    def __init__(self, size):
+        self.w = self.h = size * SS
+        self.rgb = np.zeros((self.h, self.w, 3))
+        self.a = np.zeros((self.h, self.w))
+        self.yy, self.xx = np.mgrid[0:self.h, 0:self.w].astype(np.float64)
+
+    def mask(self, draw_fn):
+        m = Image.new("L", (self.w, self.h), 0)
+        draw_fn(ImageDraw.Draw(m))
+        return np.asarray(m).astype(np.float64) / 255.0
+
+    def blur(self, m, r):
+        img = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8))
+        return np.asarray(img.filter(ImageFilter.GaussianBlur(r * SS))).astype(np.float64) / 255.0
+
+    def shade(self, m, base, light=(-0.6, -0.8), rim=0.22, cool=0.0):
+        """Fills mask m with `base`, lit from the top left; a darker soft edge;
+        `cool` pushes the shaded side toward blue-violet (the landscape's shadows)."""
+        ys, xs = np.nonzero(m > 0.5)
+        if len(xs) == 0:
+            return
+        cx, cy = xs.mean(), ys.mean()
+        span = max(xs.max() - xs.min(), ys.max() - ys.min(), 1)
+        t = ((self.xx - cx) * light[0] + (self.yy - cy) * light[1]) / span
+        t = np.clip(t * 1.6, -1, 1)[..., None]
+        base = np.array(base) / 255.0
+        lit = np.minimum(1, base * 1.18 + 0.03)
+        dark = base * 0.70 + np.array([0.04, 0.02, 0.06]) + cool * np.array([-0.02, 0.0, 0.06])
+        col = np.where(t > 0, base + (lit - base) * t, base + (base - dark) * t)
+        edge = self.blur(m, 3)
+        col = col * (1 - rim * np.clip(1 - edge, 0, 1)[..., None] * 2)
+        self.rgb = self.rgb * (1 - m[..., None]) + col * m[..., None]
+        self.a = np.maximum(self.a, m)
+
+    def put(self, m, colour):
+        c = np.array(colour) / 255.0
+        self.rgb = self.rgb * (1 - m[..., None]) + c * m[..., None]
+        self.a = np.maximum(self.a, m)
+
+    def save(self, path, line=LEAF_LINE, width=2.2):
+        """Outlines the whole picture in `line` (a darker tone, never black), then saves at 1x."""
+        solid = Image.fromarray((np.clip(self.a * 1.6 - 0.3, 0, 1) * 255).astype(np.uint8))
+        grown = np.asarray(solid.filter(ImageFilter.MaxFilter(int(width * SS * 2) | 1))).astype(np.float64) / 255.0
+        ring = np.clip(grown - self.a, 0, 1)
+        rgb = self.rgb * (1 - ring[..., None]) + (np.array(line) / 255.0) * ring[..., None]
+        a = np.maximum(self.a, ring)
+        # Premultiplied-safe edge: colour under transparent pixels = the line colour (no dark fringes).
+        rgb = np.where(a[..., None] > 0.01, rgb, np.array(line) / 255.0)
+        img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, a * 255]).astype(np.uint8))
+        img = img.resize((self.w // SS, self.h // SS), Image.LANCZOS)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        img.save(path)
+        print("wrote", path, img.size)
+
+
+def scallop_blob(c, cx, cy, r, bumps, rnd, squash=0.85):
+    """A cloud-like leaf mass: a soft ellipse ringed by round bumps (scalloped edge)."""
+    def draw(d):
+        d.ellipse([cx - r, cy - r * squash, cx + r, cy + r * squash], fill=255)
+        for i in range(bumps):
+            a = 2 * math.pi * i / bumps + rnd.uniform(-0.15, 0.15)
+            rr = r * rnd.uniform(0.28, 0.40)
+            bx = cx + math.cos(a) * r * 0.92
+            by = cy + math.sin(a) * r * squash * 0.92
+            d.ellipse([bx - rr, by - rr, bx + rr, by + rr], fill=255)
+    return c.mask(draw)
+
+
+def leaf_flicks(c, m, colour, rnd, count, size):
+    """Small pointed leaf flicks along the top edge of a mass (lush, not a blob)."""
+    ys, xs = np.nonzero(m > 0.5)
+    if len(xs) == 0:
+        return
+    for _ in range(count):
+        i = rnd.randrange(len(xs))
+        x, y = xs[i], ys[i]
+        if m[max(0, y - int(size)), x] > 0.5:
+            continue  # only on the outer edge
+        a = rnd.uniform(-2.3, -0.8)
+        tip = (x + math.cos(a) * size, y + math.sin(a) * size)
+        side = (math.cos(a + math.pi / 2) * size * 0.35, math.sin(a + math.pi / 2) * size * 0.35)
+        poly = [(x - side[0], y - side[1]), tip, (x + side[0], y + side[1])]
+        c.shade(c.mask(lambda d: d.polygon(poly, fill=255)), colour, rim=0.1)
+
+
+def leaves(name, seed, size=512):
+    """A leaf cluster card for a tree crown: back, middle and sunlit front
+    masses, flicks at the edge, dappled sun spots."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    layers = [
+        (LEAF_BACK, [(0.5, 0.52, 0.34)], 0.15),
+        (LEAF_MID, [(0.38, 0.50, 0.26), (0.62, 0.46, 0.27), (0.5, 0.36, 0.25)], 0.08),
+        (LEAF_FRONT, [(0.42, 0.40, 0.18), (0.58, 0.34, 0.17)], 0.0),
+    ]
+    union = np.zeros((c.h, c.w))
+    for colour, masses, cool in layers:
+        for fx, fy, fr in masses:
+            jx, jy = rnd.uniform(-0.03, 0.03), rnd.uniform(-0.03, 0.03)
+            m = scallop_blob(c, (fx + jx) * s, (fy + jy) * s, fr * s, rnd.randint(9, 13), rnd)
+            # a cool shade underneath each mass (Ghibli: the underside goes blue-green)
+            under = m * np.clip((c.yy - (fy + 0.05) * s) / (fr * s), 0, 1)
+            c.shade(m, colour, cool=cool + 0.4 * 0)
+            c.put(c.blur(under, 6) * m * 0.35, (60, 96, 92))
+            union = np.maximum(union, m)
+    leaf_flicks(c, union, LEAF_MID, rnd, 70, 0.035 * s)
+    # dappled light on the top-left of the front masses
+    for _ in range(14):
+        x = rnd.uniform(0.28, 0.58) * s
+        y = rnd.uniform(0.22, 0.42) * s
+        r = rnd.uniform(0.012, 0.03) * s
+        spot = c.mask(lambda d: d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=255))
+        c.put(c.blur(spot, 1.5) * union * 0.75, LEAF_SUN)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def daikon(name, seed, size=256):
+    """A daikon's leaf tuft (a crop card): long rounded leaves fanning up from a white shoulder."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    base = (0.5 * s, 0.86 * s)
+    for i in range(7):
+        a = -math.pi / 2 + (i - 3) * 0.32 + rnd.uniform(-0.08, 0.08)
+        length = s * rnd.uniform(0.52, 0.66) * (1.0 - abs(i - 3) * 0.06)
+        width = s * 0.15
+        pts_l, pts_r = [], []
+        for k in range(21):
+            t = k / 20
+            bend = a + 0.25 * t * (1 if a > -math.pi / 2 else -1)
+            x = base[0] + math.cos(bend) * length * t
+            y = base[1] + math.sin(bend) * length * t
+            wd = width * math.sin(math.pi * min(1, t * 1.05)) ** 0.7 / 2
+            nx, ny = -math.sin(bend), math.cos(bend)
+            pts_l.append((x - nx * wd, y - ny * wd))
+            pts_r.append((x + nx * wd, y + ny * wd))
+        m = c.mask(lambda d: d.polygon(pts_l + pts_r[::-1], fill=255))
+        c.shade(m, tuple(int(v * rnd.uniform(0.92, 1.06)) for v in DAIKON), rim=0.18)
+        rib = c.mask(lambda d: d.line(pts_l[::4][:1] + [((pts_l[k][0] + pts_r[k][0]) / 2, (pts_l[k][1] + pts_r[k][1]) / 2) for k in range(0, 21, 2)], fill=255, width=int(s * 0.01)))
+        c.put(rib * m * 0.45, (190, 220, 140))
+    # the white shoulder of the root peeking out of the soil
+    shoulder = c.mask(lambda d: d.ellipse([base[0] - s * 0.09, base[1] - s * 0.05, base[0] + s * 0.09, base[1] + s * 0.08], fill=255))
+    c.shade(shoulder, (244, 236, 214), rim=0.2)
+    c.save(os.path.join(OUT, name + ".png"), line=DAIKON_LINE, width=2.0)
+
+
+def noren(name, size=512):
+    """A shop curtain (noren): indigo cloth in three panels with a cream family
+    crest (a simple circle and leaf, no writing) and a soft fold shading."""
+    c = Canvas(size)
+    s = c.w
+    panels = 3
+    gap = s * 0.02
+    pw = (s - gap * (panels - 1)) / panels
+    for i in range(panels):
+        x0 = i * (pw + gap)
+        m = c.mask(lambda d: d.rounded_rectangle([x0, 0, x0 + pw, s * 0.98], radius=s * 0.02, fill=255))
+        c.shade(m, INDIGO, light=(-0.9, -0.3), rim=0.12)
+        # folds: soft vertical darker bands
+        for f in range(3):
+            fx = x0 + pw * (0.25 + 0.25 * f)
+            band = np.exp(-((c.xx - fx) / (pw * 0.06)) ** 2) * m
+            c.put(band * 0.18, INDIGO_LINE)
+    # the crest across the middle panels: a cream ring with a leaf inside
+    cx, cy, r = s * 0.5, s * 0.48, s * 0.17
+    ring = c.mask(lambda d: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=int(s * 0.03)))
+    c.put(ring * (c.a > 0.5), CREAM)
+    leaf = c.mask(lambda d: d.polygon([(cx, cy - r * 0.62), (cx + r * 0.42, cy + r * 0.05), (cx, cy + r * 0.62), (cx - r * 0.42, cy + r * 0.05)], fill=255))
+    c.put(leaf * (c.a > 0.5), CREAM)
+    rib = c.mask(lambda d: d.line([(cx, cy - r * 0.55), (cx, cy + r * 0.55)], fill=255, width=int(s * 0.012)))
+    c.put(rib * (c.a > 0.5), INDIGO)
+    c.save(os.path.join(OUT, name + ".png"), line=INDIGO_LINE, width=1.6)
+
+
+def grass_blades(name, seed, size=256):
+    """A soft clump of grass for the shader grass: many short rounded blades in
+    three greens, lighter at the tips, a gentle outline in a darker green
+    (lush and soft, not spiky)."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    greens = [LEAF_MID, LEAF_FRONT, (160, 196, 108)]
+    for i in range(26):
+        x = s * rnd.gauss(0.5, 0.14)
+        h = s * rnd.uniform(0.35, 0.78) * (1.0 - abs(x / s - 0.5) * 0.9)
+        lean = rnd.uniform(-0.12, 0.12) * s
+        w = s * rnd.uniform(0.07, 0.11)
+        tip = (x + lean, s - h)
+        mid = ((x + tip[0]) / 2 + lean * 0.15, (s + tip[1]) / 2)
+        poly = [(x - w / 2, s), (mid[0] - w * 0.42, mid[1]), (tip[0] - w * 0.12, tip[1] + w * 0.25), tip,
+                (tip[0] + w * 0.12, tip[1] + w * 0.25), (mid[0] + w * 0.42, mid[1]), (x + w / 2, s)]
+        m = c.mask(lambda d: d.polygon(poly, fill=255))
+        c.shade(m, rnd.choice(greens), light=(-0.4, -0.9), rim=0.08)
+        tipm = m * np.clip((s * 0.55 - c.yy) / (s * 0.5), 0, 1) * np.clip((c.yy - tip[1]) / (h * 0.5 + 1), 0, 1)
+        c.put(tipm * 0.25, LEAF_SUN)
+    c.save(os.path.join(OUT, name + ".png"), line=(84, 132, 72), width=0.9)
+
+
+CARDS = {
+    "leaves_a": lambda: leaves("leaves_a", 11),
+    "leaves_b": lambda: leaves("leaves_b", 23),
+    "leaves_c": lambda: leaves("leaves_c", 37),
+    "daikon": lambda: daikon("daikon", 5),
+    "noren_indigo": lambda: noren("noren_indigo"),
+    "grass_tuft": lambda: grass_blades("grass_tuft", 3),
+}
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or list(CARDS)
+    for key in wanted:
+        CARDS[key]()
