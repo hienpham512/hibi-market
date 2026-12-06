@@ -3,14 +3,16 @@
 Where things stand, for the next session. Keep this current.
 
 ## Now
-- **Milestone 0 (project init): done, on branch `feature/m0-project-init`**, not merged.
-  Details and open items: `docs/progress/m0-project-init.md`. Decisions: `docs/decisions.md`.
+- **Milestone 0 (project init): done**, branch `feature/m0-project-init` (pushed, not merged).
+- **Milestone 1 (look-dev): first pass done**, branch `feature/m1-look-dev` (on top of M0, not pushed).
+  Shots: `docs/screenshots/lookdev/` (contact sheet, `compare_hibi_town.jpg`).
+  Details and honest gaps: `docs/progress/m1-look-dev.md`. Decisions D12–D19.
 - `main` holds the docs and repo setup only.
 
 ## Next
-- Owner review of M0, then merge to `main`.
-- Milestone 1 — look-dev (docs/mvp-roadmap.md): market camera, toon shader, one stall, one field,
-  one tree, two sprite NPCs, day → ōmagatoki → night lighting.
+- Owner review of M0 and of the M1 look-dev shots (is the direction right? sun following the camera?).
+- Then M1 tuning toward Hibi Town's lighter, cleaner look, and the gaps in the M1 progress file.
+- Milestone 2 (core loop, offline) only after the owner approves the look.
 
 ## Waiting on the owner
 - Backend: Nakama + Go + PostgreSQL (reuse Hibi Town) — final yes. Until then, `LocalBackend`.
@@ -18,6 +20,9 @@ Where things stand, for the next session. Keep this current.
 - UI base size 960×540 (decisions D2) and the period hours (D4): fine to tune in look-dev.
 
 ## How to work here
+- Art: `blender -b --factory-startup --python tools/blender/lookdev_models.py --` rebuilds the
+  models; `python3 tools/paint/paint_cards.py` repaints the cards; `tools/capture_lookdev.sh`
+  re-renders the look-dev shots.
 - Run tests with `tools/run_tests.sh` only (synced copy; never headless in the main folder while
   the editor is open). After adding scripts, copy the generated `.uid` files back from the copy.
 - After adding player-facing text: `python3 tools/localization/update_po.py`, then fill the empty

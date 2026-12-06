@@ -66,3 +66,48 @@ project to `~/.cache/hibi-market-test-copy` (or `$HIBI_TEST_COPY`), imports and 
 generates in the copy are copied back and committed (they are small and keep resource ids stable).
 Tests can declare expected engine warnings (`expect_error`) and wait by real time
 (`wait_until`), since one headless frame can jump a whole engine timer. (CLAUDE.md workflow 6.)
+
+## 2026-12-06 — Milestone 1 (look-dev), first pass
+
+**D12. Art pipeline = Hibi Town's way A, rebuilt for real time.** Models are built by a Blender
+script (`tools/blender/market_kit.py`, adapted from Hibi Town's `toon_kit.py`: bevelled boxes, plank
+walls, lathed pots, round-tile roofs) and exported as `.glb`. Material names carry the look
+(`Wood__grain`, `Paper__glow`, `Card__<texture>`, `Outline`); `ToonMaterials.apply()` swaps them for
+toon materials at runtime (no editor import script needed). (Claude.)
+
+**D13. Toon shader values from Hibi Town's kit.** Ramp steps 0.05 / 0.22 / 0.55 (eased), lit side
+×1.12, ±6 % painted noise, wood grain, rim darkening toward the outline colour, no specular.
+Coloured shadows: the sun adds a tinted fill on the shaded side (warm plum on objects, cool blue on
+plants and ground), strength from the preset (`shadow_fill`). (Claude.)
+
+**D14. Outlines: inside-out shells, plus a small screen-space push.** The shell comes from Blender
+(Hibi Town's method); the outline shader pushes it out by ~1.3 px more so the line keeps its width at
+every zoom. Warm brown (0.20, 0.11, 0.07), never black. (Claude.)
+
+**D15. Leaves, crops and grass are painted cards, painted by a program** (`tools/paint/paint_cards.py`,
+in the spirit of Hibi Town's `paint_lib.py`). Tree crowns are leaf cards whose normals point out from
+the crown's centre (a soft mass in the light); crops are crossed cards (they read from every corner);
+grass is a MultiMesh of soft tufts swaying from their tips. (Art bible "Nature".)
+
+**D16. Lighting presets as data, blended by the game clock.** Seven presets in `data/lighting/`
+(dawn 6:00, morning 8:30, afternoon 13:00, golden hour 17:00, ōmagatoki 18:30, night 20:30, and night
+again at 3:30 so night holds until dawn), smooth-stepped between neighbours. One sun/moon light,
+one WorldEnvironment changed in place, at most 8 lantern lights (one per lantern, not per paper
+window). (docs/lighting.md.)
+
+**D17. The sun turns with the camera** (`DayLighting.follow_camera`, on). The lighting doc asks for
+the warm key light at the top left of the screen; with a 4-corner camera a world-fixed sun would
+light from a different side in each corner. Shadows swing with the 90° turn. Off = world-fixed.
+**For the owner to judge in the look-dev.** (Claude.)
+
+**D18. Camera = pivot + computed arm, no collisions.** Corner yaws 45° + 90°·n, zoom 8–30 m,
+tilt 32° (near) to 42° (far), fov 26°, limits in `data/camera/market_camera.tres`. Input actions
+are registered in code for now (`MarketCamera.ensure_actions()`); they move into project input
+settings when key remapping arrives. Free rotation and saved views come with decoration and photo
+modes. (docs/tech-architecture.md "Camera".)
+
+**D19. Placeholder characters from Hibi Town's own sheets** (`assets/sprites/placeholder/`, made by
+`tools/paint/compose_placeholders.py`): a monk and a farmer from its layered chibi sheets, a spirit
+fox recoloured from its red fox. For the look-dev comparison only; not for release. Characters are
+upright billboards (Y axis), tinted by the hour's `character_tint`; villagers fade out at night and
+the spirit fades in. (Claude.)
