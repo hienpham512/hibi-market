@@ -26,10 +26,14 @@ Branch `feature/m1-look-dev`. Requested by the owner on 2026-12-06 after the D23
 - **Outlines in each object's own darker tone** (D30, the owner's request): before/after in the shots; 30 % value
   chosen over 42 % (lost on light wood).
 
+- **Round 2:** the hour tints the water (D31: golden at golden hour, rose at ōmagatoki), lantern light streaks on
+  the water at night (D32), two willows leaning over the river (D33), captures fixed after nine stale shots (D34;
+  the shots shown before this fix may have included repeated frames). New shots 22 (willow, golden hour) and 23
+  (river at night, close).
+
 ## Honest gaps
-- Golden-hour water reads grey-brown, not gold; it needs warmer glints or a golden-hour water tint.
-- Lantern light streaks on the water (painted glow cards, section 17) are not done; night pools only on the street.
-- No willows yet (world.md mentions willows leaning over the embankment).
+- Golden-hour water now reads warm and golden but still a little flat; ōmagatoki is a rose wash.
+- Lantern reflections show only for lanterns near the bank and only from the default side of the river.
 - Embankment modules repeat every 8 m with the same stones (seeded); fine at this length, visible on a long river.
 - The stall's checkered window faces the front-left and is half hidden from the default camera by the lantern.
 - The far bank's grass slope is a flat toon green, a touch off the ground shader's painted grass.

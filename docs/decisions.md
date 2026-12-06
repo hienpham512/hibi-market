@@ -177,3 +177,20 @@ warm-brown line). `ToonMaterials` gives each object's outline shell the same hue
 more saturated, at 30 % of its value, leaning 15 % toward the warm brown so lines stay a family; never black. The
 outline now takes the scene's light flatly (no steps, no shadows), so it keeps its contrast at night. 42 % was tried
 first and lost the line on light wood (crates). The screen-space width (D14) is unchanged. (Owner; tuned by Claude.)
+
+**D31. The hour tints the water, as data** (`water_tint` in each lighting preset, alpha = amount; a global set by
+`DayLighting`). Gold at golden hour, rose at ōmagatoki, a touch of pink at dawn. The tint lightly warms the water's
+body and mostly drives denser, softly glowing streaks (the sun's path), so the water stays water: a flat tint read
+as sand. (Claude.)
+
+**D32. Lantern light on the water: painted glow cards** (`src/world/water/lantern_reflection.gdshader`), one per
+lantern within 2.5 m of the bank: a warm, wavering streak added on top of the water, as bright as the lanterns are
+lit, seen only from across the water. (asset-pipeline section 17.) (Claude.)
+
+**D33. Willows on the river street** (`nature_willow_a.glb`): a scripted trunk leaning over the water and hanging
+strands as painted cards (`willow_a/b`) falling from a dome over the crown. 528 triangles + 74 for the cards. (Claude.)
+
+**D34. Captures never repeat stale frames.** macOS stops drawing a covered window; nine shots once came out as
+copies of earlier ones. The capture window is now always on top, each shot forces a draw, a shot equal to the
+previous one is retried and reported, and the contact-sheet step warns about identical files.
+`tools/capture_lookdev.sh --only=16,17` renders just those shots. (Claude.)
