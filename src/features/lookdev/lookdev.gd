@@ -17,7 +17,13 @@ const TORO: String = "res://assets/models/prop_toro_a.glb"
 const EMBANKMENT: String = "res://assets/models/water_embankment_a.glb"
 const EMBANKMENT_STEPS: String = "res://assets/models/water_embankment_steps_a.glb"
 const FAR_BANK: String = "res://assets/models/water_bank_far_a.glb"
+const WILLOW: String = "res://assets/models/nature_willow_a.glb"
+## Willows on the river street, leaning out over the water (world.md): (x, z, yaw).
+const WILLOWS: Array[Vector3] = [Vector3(-6.4, 5.1, 0.15), Vector3(8.4, 5.2, -0.3)]
 const RIVER_MATERIAL: String = "res://data/water/river.tres"
+const LANTERN_REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern_reflection.gdshader")
+## Lanterns this close to the near bank (metres, on the land side) light the water.
+const REFLECTION_REACH: float = 2.5
 const GRASS_TUFT: String = "res://assets/textures/cards/grass_tuft.png"
 const SPRITES: String = "res://assets/sprites/placeholder/"
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
@@ -63,8 +69,10 @@ func _ready() -> void:
 	_build_river()
 	glows.append_array(_place(TORO, Vector3(-4.2, 0, RIVER_NEAR_Z - 1.0), 0.2))  # lanterns along the railing
 	glows.append_array(_place(TORO, Vector3(4.6, 0, RIVER_NEAR_Z - 1.0), -0.1))
-	for at: Vector3 in merge_points(glows, 0.8):
+	var lanterns: Array[Vector3] = merge_points(glows, 0.8)
+	for at: Vector3 in lanterns:
 		lighting.add_lantern(at)
+	_build_lantern_reflections(lanterns)
 	_build_grass()
 	_add_character("villager_monk", Vector3(0.7, 0, 1.4), false, 1)
 	_add_character("villager_farmer", Vector3(-4.2, 0, 3.4), false, 1)
@@ -201,6 +209,8 @@ func _build_river() -> void:
 	for x: float in EMBANKMENT_MODULES:
 		_place(EMBANKMENT_STEPS if is_zero_approx(x) else EMBANKMENT, Vector3(x, 0, RIVER_NEAR_Z), 0.0)
 		_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
+	for willow: Vector3 in WILLOWS:
+		_place(WILLOW, Vector3(willow.x, 0, willow.y), willow.z)
 	var bed := MeshInstance3D.new()
 	bed.name = "RiverBed"
 	bed.mesh = river_bed_mesh(RIVER_NEAR_Z, RIVER_FAR_Z, RIVER_HALF_LENGTH)
@@ -222,6 +232,26 @@ func _build_river() -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water.position = Vector3(0, WATER_LEVEL, (RIVER_NEAR_Z + RIVER_FAR_Z) / 2.0)
 	add_child(water)
+
+
+## Painted light streaks on the water below the lanterns near the bank.
+func _build_lantern_reflections(lanterns: Array[Vector3]) -> void:
+	var count: int = 0
+	for at: Vector3 in lanterns:
+		if at.z > RIVER_NEAR_Z or at.z < RIVER_NEAR_Z - REFLECTION_REACH:
+			continue
+		count += 1
+		var card := MeshInstance3D.new()
+		card.name = "LanternReflection%d" % count
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(0.8, 2.6)  # x across the streak, z out over the water (UV y grows with z)
+		card.mesh = plane
+		var material := ShaderMaterial.new()
+		material.shader = LANTERN_REFLECTION_SHADER
+		card.material_override = material
+		card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		card.position = Vector3(at.x, WATER_LEVEL + 0.02, RIVER_NEAR_Z + 0.25 + plane.size.y / 2.0)
+		add_child(card)
 
 
 ## A riverbed trough across Z (shallow at both banks, deepest in the middle),

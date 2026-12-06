@@ -138,6 +138,7 @@ const BUDGETS: Dictionary[String, int] = {
 	"res://assets/models/stall_sweets_lv1.glb": 5000,        # stall lv1-lv2: 1.5-5k
 	"res://assets/models/prop_toro_a.glb": 800,              # small prop: 100-800
 	"res://assets/models/tree_keyaki_a.glb": 2224,           # tree: 1-2k trunk + leaf cards (224 here)
+	"res://assets/models/nature_willow_a.glb": 2074,         # tree: 1-2k trunk + strand cards (74 here)
 	"res://assets/models/water_embankment_a.glb": 3000,      # bridge / pier piece: 500-3,000
 	"res://assets/models/water_embankment_steps_a.glb": 3000,
 	"res://assets/models/water_bank_far_a.glb": 3000,

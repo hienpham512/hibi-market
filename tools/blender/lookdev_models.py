@@ -354,8 +354,58 @@ def far_bank():
     k.export(os.path.join(OUT, "water_bank_far_a.glb"))
 
 
+def willow():
+    """A weeping willow (yanagi) on the river street, leaning out over the water
+    (world.md "River street"): a stout trunk leaning toward the river (-Y), a few
+    arching branches, and its hanging strands as painted cards falling from a
+    dome over the crown; their normals point out from the crown so the toon
+    light shades the strands as one soft mass. Never a sphere."""
+    k.reset()
+    rnd = random.Random(53)
+    bark = k.mat("Bark", (0.56, 0.46, 0.38), grain=True)
+    lean = 0.26
+    pos = Vector((0, 0, 0))
+    radii = [0.21, 0.18, 0.15, 0.12, 0.09]
+    for i in range(4):
+        h = 0.62
+        tilt = lean * (0.6 + i * 0.25) + rnd.uniform(-0.04, 0.04)
+        axis = Vector((rnd.uniform(-0.05, 0.05), -math.sin(tilt), math.cos(tilt))).normalized()
+        k.cyl(f"Trunk{i}", radii[i], h, tuple(pos + axis * h / 2), bark, verts=12, r2=radii[i + 1],
+              rot=axis.to_track_quat("Z", "Y").to_euler(), outline=0.016)
+        pos = pos + axis * h * 0.95
+    for i in range(5):  # root flare
+        a = i * 2 * math.pi / 5 + rnd.uniform(-0.2, 0.2)
+        k.blob("Root", (0.28, 0.12, 0.12), (math.cos(a) * 0.2, math.sin(a) * 0.2, 0.05), bark, rot=(0, 0, a), outline=0.014, subdiv=1)
+    crown = pos + Vector((0, -0.25, 0.35))
+    for i, (ax, ay) in enumerate(((0.9, 0.2), (-0.8, -0.1), (0.2, -0.9), (-0.3, 0.7))):  # arching branches
+        tip = crown + Vector((ax, ay, 0.15)) * 0.9
+        d = tip - pos
+        k.cyl(f"Branch{i}", 0.06, d.length, tuple(pos + d / 2), bark, verts=8, r2=0.03, rot=d.to_track_quat("Z", "Y").to_euler(), outline=0.012)
+    textures = ["willow_a", "willow_b"]
+    pts = k.ellipsoid_points(46, (1.35, 1.25, 0.55), rnd)
+    hung = 0
+    for i, p in enumerate(pts):
+        if p.z < -0.15:
+            continue  # only the upper dome: the strands hang from it
+        top = crown + p + Vector((0, -0.2, 0))
+        length = rnd.uniform(1.1, 1.8) * (1.0 - 0.25 * max(0.0, p.z / 0.55))
+        width = rnd.uniform(0.55, 0.75)
+        out = Vector((p.x, p.y, 0)).normalized() if p.xy.length > 0.01 else Vector((0, -1, 0))
+        yaw = math.atan2(out.y, out.x) + math.pi / 2 + rnd.uniform(-0.3, 0.3)
+        k.card(f"Strands{i}", textures[i % 2], (width, length), tuple(top - Vector((0, 0, length / 2))), (math.pi / 2, 0, yaw),
+               normal_from=tuple(crown - Vector((0, 0, 0.6))))
+        hung += 1
+    for i in range(7):  # a few short strands over the top, so the crown reads full from above
+        a = i * 2 * math.pi / 7
+        top = crown + Vector((math.cos(a) * 0.45, math.sin(a) * 0.45 - 0.2, 0.55))
+        k.card(f"TopStrands{i}", textures[i % 2], (0.6, 0.8), tuple(top - Vector((0, 0, 0.4))), (math.pi / 2, 0, a + math.pi / 2),
+               normal_from=tuple(crown - Vector((0, 0, 0.6))))
+    print("willow strands:", hung + 7)
+    k.export(os.path.join(OUT, "nature_willow_a.glb"))
+
+
 MODELS = {"stall": stall_sweets, "field": field_plot, "tree": tree_keyaki, "toro": toro_stone,
-          "embankment": embankment, "embankment_steps": embankment_steps, "far_bank": far_bank}
+          "embankment": embankment, "embankment_steps": embankment_steps, "far_bank": far_bank, "willow": willow}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

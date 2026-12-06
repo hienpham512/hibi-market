@@ -236,6 +236,42 @@ def grass_blades(name, seed, size=256):
     c.save(os.path.join(OUT, name + ".png"), line=(84, 132, 72), width=0.9)
 
 
+WILLOW = [(122, 164, 82), (156, 192, 98), (192, 214, 122)]
+WILLOW_LINE = (70, 104, 56)
+
+
+def willow_strands(name, seed, size=256):
+    """Hanging willow strands (yanagi, world.md: willows over the embankment):
+    thin stems falling from the top, curving a little, hung with narrow leaves in
+    three greens, lighter near the top. Shown on tall cards (stretched about 2x),
+    so the leaves are painted short and plump."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    for k_ in range(11):
+        x0 = s * (0.08 + 0.84 * k_ / 10 + rnd.uniform(-0.03, 0.03))
+        length = s * rnd.uniform(0.55, 0.98)
+        bend = rnd.uniform(-0.08, 0.08) * s
+        pts = [(x0 + bend * (t / 20) ** 2, length * t / 20) for t in range(21)]
+        stem = c.mask(lambda d: d.line(pts, fill=255, width=max(2, int(s * 0.006))))
+        c.put(stem, (96, 112, 60))
+        for i in range(2, 21):
+            x, y = pts[i]
+            for side in (-1, 1):
+                if rnd.random() < 0.45:
+                    continue
+                lw, lh = s * rnd.uniform(0.008, 0.012), s * rnd.uniform(0.022, 0.032)
+                cx, cy = x + side * lw * 1.4, y + lh * 0.6
+                tilt = -side * rnd.uniform(0.15, 0.4)  # hanging along the stem, tips out a little
+                leaf = [(cx + math.sin(a) * lw * math.cos(tilt) - math.cos(a) * lh * math.sin(tilt),
+                         cy + math.sin(a) * lw * math.sin(tilt) + math.cos(a) * lh * math.cos(tilt)) for a in [j * math.pi / 6 for j in range(12)]]
+                m = c.mask(lambda d: d.polygon(leaf, fill=255))
+                light = 1.0 - y / s
+                colour = WILLOW[min(2, int(light * 2.2 + rnd.uniform(0, 0.8)))]
+                c.shade(m, colour, light=(-0.6, -0.8), rim=0.15)
+    c.save(os.path.join(OUT, name + ".png"), line=WILLOW_LINE, width=0.7)
+
+
 def ichimatsu(name, size=256):
     """A checkered (ichimatsu) paper panel in a wooden lattice (Edo stall
     references): cream and slate-indigo squares with a soft paper wash, a
@@ -292,6 +328,8 @@ CARDS = {
     "noren_indigo": lambda: noren("noren_indigo"),
     "grass_tuft": lambda: grass_blades("grass_tuft", 3),
     "ichimatsu": lambda: ichimatsu("ichimatsu"),
+    "willow_a": lambda: willow_strands("willow_a", 41),
+    "willow_b": lambda: willow_strands("willow_b", 43),
     "sign_dango": lambda: sign_dango("sign_dango"),
 }
 

@@ -81,6 +81,7 @@ func test_river_stretch_is_built() -> void:
 		assert_near(water.position.y, LookDev.WATER_LEVEL, 0.001)
 	assert_true(lookdev.find_child("RiverBed", false, false) != null)
 	assert_true(lookdev.find_child("GroundFarBank", false, false) != null, "land on the far bank")
+	assert_eq(lookdev.find_children("LanternReflection*", "MeshInstance3D", false, false).size(), 2, "the two riverside lanterns light the water")
 	var modules: int = 0
 	for child: Node in lookdev.get_children():
 		if child.scene_file_path.contains("water_embankment"):
