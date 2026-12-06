@@ -3,7 +3,8 @@ extends Node3D
 ## Milestone 1 look-dev scene (docs/mvp-roadmap.md): proves the Hibi Town style
 ## in 3D before any gameplay. One stall, one field, one tree, stone lanterns,
 ## one stretch of river embankment with the stylized water (docs/world.md),
-## two painted NPCs (a villager by day, a spirit fox by night), shader grass, a
+## two 3D placeholder characters (a customer by day, a fox spirit by night;
+## CC0, docs/asset-pipeline.md route A), shader grass, a
 ## painted sky, the market camera and the full day -> ōmagatoki -> night cycle.
 ##
 ## Preview keys: [ and ] move the hour back/forward, P plays a fast day
@@ -25,13 +26,11 @@ const LANTERN_REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern
 ## Lanterns this close to the near bank (metres, on the land side) light the water.
 const REFLECTION_REACH: float = 2.5
 const GRASS_TUFT: String = "res://assets/textures/cards/grass_tuft.png"
-const SPRITES: String = "res://assets/sprites/placeholder/"
+const CUSTOMER: String = "res://assets/models/char_customer_placeholder.glb"
+const SPIRIT_FOX: String = "res://assets/models/spirit_kitsune_placeholder.glb"
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
-const SPRITE_SHADER: Shader = preload("res://src/world/toon/sprite.gdshader")
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
-## Painted characters: about 1.1 m tall chibi (art bible "Characters").
-const CHARACTER_HEIGHT: float = 1.15
 const GRASS_COUNT: int = 6500
 ## The river (docs/world.md "River street"): the near bank's top edge, the far
 ## bank, the water level (metres below the street) and how far it runs along X.
@@ -53,6 +52,8 @@ var sun: DirectionalLight3D
 var world_environment: WorldEnvironment
 ## Hour shown in preview mode (negative: the live clock).
 var preview_hour: float = -1.0
+var customer: MarketCharacter
+var spirit: MarketCharacter
 var fast: bool = false
 var _hud: Label
 
@@ -74,9 +75,19 @@ func _ready() -> void:
 		lighting.add_lantern(at)
 	_build_lantern_reflections(lanterns)
 	_build_grass()
-	_add_character("villager_monk", Vector3(0.7, 0, 1.4), false, 1)
-	_add_character("villager_farmer", Vector3(-4.2, 0, 3.4), false, 1)
-	_add_character("spirit_kitsune", Vector3(-0.9, 0, 1.7), true, 2)
+	# the customer browses the stall and strolls along the river street; the fox
+	# spirit visits the same counter at night
+	customer = _add_character(CUSTOMER, MarketCharacter.Shown.DAY, [Vector3(0.7, 0, 1.4), Vector3(2.4, 0, 4.6), Vector3(-2.0, 0, 4.4)])
+	customer.model_scale = 0.72
+	customer.walk_speed = 0.75
+	customer.proportions = _placeholder_chibi(&"Head", 1.35, ["thigh_l", "thigh_r"], 0.85, &"pelvis")
+	spirit = _add_character(SPIRIT_FOX, MarketCharacter.Shown.NIGHT, [Vector3(-0.8, 0, 1.5), Vector3(-2.2, 0, 0.6), Vector3(0.9, 0, 2.2)])
+	spirit.float_height = 0.15
+	spirit.shadow_size = 0.5
+	spirit.proportions = _placeholder_chibi(&"Head", 1.3, [], 1.0, &"")
+	for character: MarketCharacter in [customer, spirit]:
+		add_child(character)
+		character.walk(character.waypoints)
 	camera = MarketCamera.new()
 	camera.name = "MarketCamera"
 	camera.target_position = Vector3(-0.5, 0, 0.8)
@@ -330,51 +341,30 @@ static func _crossed_quads(size: Vector2) -> ArrayMesh:
 	return st.commit()
 
 
-## A painted character standing at `at` (feet on the ground).
-func _add_character(sprite: String, at: Vector3, is_spirit: bool, shown_when: int) -> MeshInstance3D:
-	var texture := load(SPRITES + sprite + ".png") as Texture2D
-	if texture == null:
-		return null
-	var height: float = CHARACTER_HEIGHT * (0.75 if is_spirit else 1.0)
-	var aspect: float = float(texture.get_width()) / float(texture.get_height())
-	var quad := QuadMesh.new()
-	quad.size = Vector2(height * aspect, height)
-	quad.center_offset = Vector3(0, height / 2.0, 0)
-	var material := ShaderMaterial.new()
-	material.shader = SPRITE_SHADER
-	material.set_shader_parameter(&"picture", texture)
-	material.set_shader_parameter(&"spirit", is_spirit)
-	material.set_shader_parameter(&"shown_when", shown_when)
-	material.set_shader_parameter(&"float_height", 0.25 if is_spirit else 0.0)
-	var node := MeshInstance3D.new()
-	node.name = sprite
-	node.mesh = quad
-	node.material_override = material
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(node)
-	node.position = at
-	# a soft painted blob shadow under the feet (animation.md: "soft painted blob")
-	var blob := MeshInstance3D.new()
-	var disc := PlaneMesh.new()
-	disc.size = Vector2(height * 0.55, height * 0.32)
-	blob.mesh = disc
-	var shade := StandardMaterial3D.new()
-	shade.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	shade.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var gradient := GradientTexture2D.new()
-	gradient.fill = GradientTexture2D.FILL_RADIAL
-	gradient.fill_from = Vector2(0.5, 0.5)
-	gradient.fill_to = Vector2(0.5, 0.0)
-	var colours := Gradient.new()
-	colours.set_color(0, Color(0.30, 0.18, 0.24, 0.45))
-	colours.set_color(1, Color(0.30, 0.18, 0.24, 0.0))
-	gradient.gradient = colours
-	shade.albedo_texture = gradient
-	blob.material_override = shade
-	blob.position = Vector3(0, 0.02, 0)
-	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	node.add_child(blob)
-	return node
+## A 3D character on a looping path; it starts waiting at the first point,
+## turned toward the stall. Added to the scene by the caller (after settings).
+func _add_character(path: String, shown: MarketCharacter.Shown, points: Array[Vector3]) -> MarketCharacter:
+	var character := MarketCharacter.new()
+	character.name = path.get_file().get_basename()
+	character.model_scene = load(path) as PackedScene
+	character.shown = shown
+	character.lighting = lighting
+	character.face_point = Vector3(0, 0, 0)
+	character.position = points[0]
+	character.waypoints = PackedVector3Array(points)
+	character.rotation.y = atan2(-points[0].x, -points[0].z)
+	return character
+
+
+## Placeholder chibi proportions for a realistic CC0 model (asset-pipeline 4).
+static func _placeholder_chibi(head: StringName, head_scale: float, legs: PackedStringArray, leg_scale: float, hips: StringName) -> ChibiProportions:
+	var chibi := ChibiProportions.new()
+	chibi.head_bone = head
+	chibi.head_scale = head_scale
+	chibi.leg_bones = legs
+	chibi.leg_scale = leg_scale
+	chibi.hips_bone = hips
+	return chibi
 
 
 func _build_hud() -> void:

@@ -1,4 +1,4 @@
-// Shared pieces of HIBI Market's toon shaders (toon, grass, ground, sprites).
+// Shared pieces of HIBI Market's toon shaders (toon, grass, ground).
 // Global uniforms are set by the day lighting (src/world/lighting/day_lighting.gd)
 // and declared in project.godot ([shader_globals]).
 

@@ -46,6 +46,11 @@ func test_outline_glow_and_card_looks() -> void:
 	assert_true(bool(card.get_shader_parameter(&"use_texture")))
 	assert_true(float(card.get_shader_parameter(&"alpha_cut")) > 0.0, "cut out where the painting is empty")
 	assert_true(float(card.get_shader_parameter(&"sway_amount")) > 0.0, "leaves sway")
+	var face_look := ToonMaterials.parse("Face__face_customer_placeholder")
+	assert_eq(face_look.face, "face_customer_placeholder")
+	assert_false(face_look.shadow, "face planes cast no shadow")
+	var face := ToonMaterials.material_for(face_look, _source("Face__face_customer_placeholder", Color.WHITE)) as ShaderMaterial
+	assert_eq(face.shader, ToonMaterials.FACE_SHADER)
 
 
 func test_same_look_shares_one_material() -> void:

@@ -30,6 +30,10 @@ const SHOTS: Array[Array] = [
 	["21_river_corner2", 2, 0.4, 13.0, Vector2(0.0, 7.5)],
 	["22_willow_golden_hour", 0, 0.15, 17.0, Vector2(-6.0, 6.0)],
 	["23_river_night_close", 0, 0.1, 21.5, Vector2(-3.5, 6.4)],
+	["24_close_customer", 0, 0.0, 10.0, Vector2(0.6, 1.2)],
+	["25_close_customer_corner3", 3, 0.0, 10.0, Vector2(0.6, 1.2)],
+	["26_close_kitsune_night", 0, 0.0, 21.5, Vector2(-0.8, 1.4)],
+	["27_close_kitsune_corner3_night", 3, 0.0, 21.5, Vector2(-0.8, 1.4)],
 ]
 const SETTLE_FRAMES: int = 12
 ## A covered window may stop drawing on macOS; a shot equal to the previous one
@@ -58,6 +62,12 @@ static func requested_folder() -> String:
 func run(lookdev: LookDev, folder: String) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	lookdev.camera.input_enabled = false
+	# characters hold their first spot so every capture is the same, turned
+	# three-quarters toward the default camera to show their faces
+	for character: MarketCharacter in [lookdev.customer, lookdev.spirit]:
+		character.walk(PackedVector3Array())
+		character.face_point = Vector3.INF
+		character.rotation.y = MarketCamera.DEFAULT_YAW - 0.35
 	var only: PackedStringArray = requested_shots()
 	for shot: Array in SHOTS:
 		if not only.is_empty() and not only.has((shot[0] as String).get_slice("_", 0)):
@@ -71,6 +81,8 @@ func run(lookdev: LookDev, folder: String) -> void:
 		lookdev.set_hour(shot[3])
 		lookdev.lighting.camera_yaw = cam.yaw()
 		lookdev.lighting.apply_now()
+		for character: MarketCharacter in [lookdev.customer, lookdev.spirit]:
+			character.snap_presence()
 		for i: int in SETTLE_FRAMES:
 			await get_tree().process_frame
 		var image: Image = await _fresh_frame(shot[0])

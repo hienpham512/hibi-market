@@ -108,7 +108,6 @@ func apply(look: LightingPreset) -> void:
 			sky.set_shader_parameter(&"star_amount", look.lantern_glow * 0.9)
 	RenderingServer.global_shader_parameter_set(&"night_glow", look.lantern_glow)
 	RenderingServer.global_shader_parameter_set(&"shadow_fill", look.shadow_fill)
-	RenderingServer.global_shader_parameter_set(&"character_tint", look.character_tint)
 	RenderingServer.global_shader_parameter_set(&"sky_horizon_colour", look.sky_horizon)  # the water's grazing colour
 	RenderingServer.global_shader_parameter_set(&"water_tint", look.water_tint)
 	for light: OmniLight3D in _lanterns:

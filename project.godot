@@ -63,10 +63,6 @@ shadow_fill={
 "type": "float",
 "value": 0.35
 }
-character_tint={
-"type": "color",
-"value": Color(1, 1, 1, 1)
-}
 sky_horizon_colour={
 "type": "color",
 "value": Color(0.96, 0.88, 0.74, 1)

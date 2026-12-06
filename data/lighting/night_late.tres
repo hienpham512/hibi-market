@@ -21,5 +21,4 @@ saturation = 1.05
 brightness = 1.0
 contrast = 1.0
 lantern_glow = 1.0
-character_tint = Color(0.74, 0.8, 1, 1)
 water_tint = Color(1, 1, 1, 0)

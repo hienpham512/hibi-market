@@ -36,8 +36,6 @@ extends Resource
 @export_group("Lights at night")
 ## 0 = lanterns off .. 1 = lanterns fully lit (paper glow and lantern lights).
 @export_range(0.0, 1.0, 0.05) var lantern_glow: float = 0.0
-## Tint for the painted characters (so they belong to the light of the hour).
-@export var character_tint: Color = Color(1, 1, 1)
 
 
 ## The blend of two presets: t = 0 gives a, t = 1 gives b.
