@@ -1,0 +1,26 @@
+# HIBI Market — Handoff
+
+Where things stand, for the next session. Keep this current.
+
+## Now
+- **Milestone 0 (project init): done, on branch `feature/m0-project-init`**, not merged.
+  Details and open items: `docs/progress/m0-project-init.md`. Decisions: `docs/decisions.md`.
+- `main` holds the docs and repo setup only.
+
+## Next
+- Owner review of M0, then merge to `main`.
+- Milestone 1 — look-dev (docs/mvp-roadmap.md): market camera, toon shader, one stall, one field,
+  one tree, two sprite NPCs, day → ōmagatoki → night lighting.
+
+## Waiting on the owner
+- Backend: Nakama + Go + PostgreSQL (reuse Hibi Town) — final yes. Until then, `LocalBackend`.
+- Shipped fonts for Japanese, Chinese, Korean and Russian titles (system fonts until then).
+- UI base size 960×540 (decisions D2) and the period hours (D4): fine to tune in look-dev.
+
+## How to work here
+- Run tests with `tools/run_tests.sh` only (synced copy; never headless in the main folder while
+  the editor is open). After adding scripts, copy the generated `.uid` files back from the copy.
+- After adding player-facing text: `python3 tools/localization/update_po.py`, then fill the empty
+  `msgstr` in `locale/*.po`.
+- Git LFS is set up (`.gitattributes`); hooks live in `.git/hooks` (this repo overrides the
+  global husky `core.hooksPath`). A fresh clone needs `git lfs install` once.
