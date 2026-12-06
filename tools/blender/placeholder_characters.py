@@ -1,12 +1,9 @@
 """CC0 placeholder characters for the look-dev (docs/asset-pipeline.md, route A; D22, D36).
 
-  blender -b --factory-startup --python tools/blender/placeholder_characters.py -- [customer] [kitsune] [fox]
+  blender -b --factory-startup --python tools/blender/placeholder_characters.py -- [fox]
 
-Base: KayKit Adventurers (Kay Lousberg, CC0): chibi, round, big-headed, on KayKit's Rig_Medium, animated with
-KayKit Character Animations (CC0). Made Japanese and ours:
-- customer: a rose yukata (a flared robe over the legs), an indigo obi, cream tabi, a hair bun;
-- kitsune (a fox spirit in human form, the legend's half-human, half-fox): a shrine-maiden look (white kimono, red
-  hakama), white hair, fox ears and a big fluffy tail; its animal form is the fox below;
+Now only the kitsune's animal form (the round customers and the kitsune's human form are built by
+tools/blender/round_characters.py, D39):
 - fox: Quaternius' animated Fox (CC0), recoloured white: the kitsune's real form.
 Every model gets flat palette colours (the source textures are read only to find which part is skin, cloth, hair
 or leather), the outline shell (no rim faces), and humans a flattened face under a painted face plane whose material
@@ -255,107 +252,6 @@ def _report(name, meshes, rig):
     print(f"{name}: {tris} tris before the outline shell, {len(rig.data.bones)} bones")
 
 
-# --- the KayKit chibi base, made Japanese -----------------------------------------------
-
-def _chibi_base(colours, atlas, extra, keep=0.78):
-    """Imports KayKit's Rogue (chibi, round), paints it with `colours`, flattens the face under a painted face
-    plane, adds the robe or hakama (a flared skirt on the hips) and what `extra(rig, head_top)` builds, then the
-    KayKit idle and walk."""
-    kk = _kaykit()
-    objs = _import(_one(os.path.join(kk, "**", "Characters", "gltf", "Rogue.glb")))
-    rig = next(o for o in objs if o.type == "ARMATURE")
-    parts = {o.name.split("_", 1)[1]: o for o in objs if o.type == "MESH" and "_" in o.name}
-    _remove([o for o in objs if o.type == "MESH" and o not in parts.values()] + ([parts.pop("Cape")] if "Cape" in parts else []))
-    head = parts["Head"]
-    kinds = _texture_kinds(head)
-    lo, hi, face_faces = _face_region(head, kinds)
-    face_set = set(face_faces)
-    _paint(head, {"skin": ("Skin", SKIN), "brown": ("Hair", colours["hair"]), "cloth": ("Hair", colours["hair"]),
-                  "grey": ("Hair", colours["hair"]), "dark": ("Skin", SKIN)}, kinds,
-           lambda i, p, kind: "skin" if i in face_set else None)
-    _flatten(head, lo, hi)
-    for side in ("ArmLeft", "ArmRight"):
-        _paint(parts[side], {"skin": ("Skin", SKIN), "cloth": ("Top", colours["top"]), "brown": ("Top", colours["top"]),
-                             "grey": ("Top", colours["top"]), "dark": ("Top", colours["top"])}, _texture_kinds(parts[side]))
-    _paint(parts["Body"], {"skin": ("Skin", SKIN), "cloth": ("Top", colours["top"]), "brown": ("Sash", colours["sash"]),
-                           "grey": ("Sash", colours["sash"]), "dark": ("Sash", colours["sash"])}, _texture_kinds(parts["Body"]))
-    for side in ("LegLeft", "LegRight"):
-        leg = parts[side]
-        _paint(leg, {"cloth": ("Bottom", colours["bottom"]), "foot": ("Tabi", TABI), "sole": ("Geta", GETA)},
-               _texture_kinds(leg), lambda i, p, kind, leg=leg: "sole" if (leg.matrix_world @ p.center).z < 0.05 else
-               ("foot" if (leg.matrix_world @ p.center).z < 0.2 else "cloth"))
-    for o in parts.values():
-        _activate(o)
-        mod = o.modifiers.new("Decimate", "DECIMATE")
-        mod.ratio = keep
-        bpy.ops.object.modifier_move_to_index(modifier=mod.name, index=0)
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-    skirt = k.lathe("Skirt", [(0.0, 0.62), (0.36, 0.62), (0.39, 0.48), (0.43, 0.3), (0.47, 0.16), (0.48, 0.12), (0.0, 0.12)],
-                    (0, 0.0, 0), k.mat("Bottom", colours["bottom"]), verts=20, outline=0)
-    _skin_to(skirt, rig, "hips")
-    # the painted face plane over the flattened face (the atlas paints the eyes 42% down a square cell)
-    width = (hi.x - lo.x) * 1.15
-    centre = (0.0, lo.y, (lo.z + hi.z) / 2 + width * 0.02)
-    head_c = (0.0, lo.y + 0.55, (lo.z + hi.z) / 2)
-    face = k.face_plane("Face", _face_material(atlas), (width, width), centre, width * 1.4, head_c, onto=head, gap=0.006)
-    _skin_to(face, rig, "head")
-    added = extra(rig, max((head.matrix_world @ v.co).z for v in head.data.vertices)) or []
-    meshes = list(parts.values()) + [skirt] + added
-    for o in meshes:
-        _outline(o, 0.024)
-    meshes.append(face)
-    anims = os.path.join(kk, "**", "Animations", "gltf", "Rig_Medium")
-    for f in ("Rig_Medium_General.glb", "Rig_Medium_MovementBasic.glb"):
-        _remove(_import(_one(os.path.join(anims, f))))
-    _keep_actions(rig, {"Idle_A": "idle", "Walking_A": "walk"})
-    return rig, meshes
-
-
-def customer():
-    """A customer in a rose yukata with an indigo obi and a hair bun."""
-    k.reset()
-
-    def extra(rig, head_top):
-        bun = k.blob("Bun", (0.34, 0.32, 0.28), (0, 0.22, head_top - 0.04), k.mat("Hair", HAIR_BROWN), subdiv=2, outline=0)
-        pin = k.cyl("Kanzashi", 0.018, 0.5, (0.02, 0.22, head_top - 0.02), k.mat("Pin", VERMILION), verts=8, rot=(0, 1.3, 0), outline=0)
-        flower = k.blob("Flower", (0.12, 0.12, 0.08), (0.24, 0.18, head_top + 0.02), k.mat("Flower", (0.98, 0.78, 0.82)), subdiv=1, outline=0)
-        obi = k.cyl("Obi", 0.37, 0.14, (0, 0.0, 0.7), k.mat("Sash", OBI), verts=20, outline=0)
-        bow = k.blob("ObiBow", (0.42, 0.14, 0.2), (0, 0.33, 0.72), k.mat("Sash", OBI), subdiv=1, outline=0)
-        return [_skin_to(bun, rig, "head"), _skin_to(pin, rig, "head"), _skin_to(flower, rig, "head"),
-                _skin_to(obi, rig, "hips"), _skin_to(bow, rig, "hips")]
-
-    rig, meshes = _chibi_base({"hair": HAIR_BROWN, "top": YUKATA, "sash": OBI, "bottom": YUKATA}, "face_customer_placeholder", extra, keep=0.67)
-    _report("customer", meshes, rig)
-    k.export(os.path.join(OUT, "char_customer_placeholder.glb"))
-
-
-def kitsune():
-    """A kitsune in human form (the legend: a fox spirit half human, half fox): white hair, fox ears, a big fluffy
-    tail, a shrine-maiden look (white kimono, red hakama); its painted face carries the fox markings."""
-    k.reset()
-
-    def extra(rig, head_top):
-        fur = k.mat("Fur", FUR)
-        inner = k.mat("EarInner", VERMILION)
-        added = []
-        for side in (1, -1):
-            ear = k.cyl("Ear", 0.15, 0.36, (side * 0.3, 0.02, head_top - 0.02), fur, verts=10, r2=0.02, rot=(0, side * 0.35, 0), outline=0)
-            ear_in = k.cyl("EarInner", 0.09, 0.24, (side * 0.31, -0.06, head_top - 0.04), inner, verts=8, r2=0.01, rot=(0, side * 0.35, 0), outline=0)
-            added += [_skin_to(ear, rig, "head"), _skin_to(ear_in, rig, "head")]
-        tail = [k.blob("Tail1", (0.3, 0.5, 0.3), (0, 0.5, 0.62), fur, rot=(-0.9, 0, 0), subdiv=2, outline=0),
-                k.blob("Tail2", (0.46, 0.5, 0.56), (0, 0.78, 0.98), fur, rot=(-0.35, 0, 0), subdiv=2, outline=0),
-                k.blob("TailTip", (0.34, 0.32, 0.34), (0, 0.84, 1.32), k.mat("TailTip", FUR_CREAM), subdiv=2, outline=0)]
-        added += [_skin_to(t, rig, "hips") for t in tail]
-        obi = k.cyl("Obi", 0.37, 0.12, (0, 0.0, 0.7), k.mat("Sash", HAKAMA_RED), verts=20, outline=0)
-        added.append(_skin_to(obi, rig, "hips"))
-        return added
-
-    rig, meshes = _chibi_base({"hair": HAIR_WHITE, "top": KIMONO_WHITE, "sash": HAKAMA_RED, "bottom": HAKAMA_RED},
-                              "face_kitsune_placeholder", extra)
-    _report("kitsune", meshes, rig)
-    k.export(os.path.join(OUT, "spirit_kitsune_placeholder.glb"))
-
-
 # --- the kitsune's real form: the fox -------------------------------------------------------
 
 KITSUNE_LENGTH = 1.1  # metres, nose to tail tip (the source is about 5.6 m)
@@ -397,7 +293,7 @@ def fox():
     k.export(os.path.join(OUT, "spirit_kitsune_fox_placeholder.glb"))
 
 
-BUILDS = {"customer": customer, "kitsune": kitsune, "fox": fox}
+BUILDS = {"fox": fox}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
