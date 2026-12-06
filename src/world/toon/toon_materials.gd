@@ -9,12 +9,16 @@ extends RefCounted
 ##   Face__<atlas>     a character's painted face plane: its expression atlas,
 ##                     never shadowed, casts no shadow (docs/asset-pipeline.md 6.3)
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
-##   Outline           the outline shell, in a darker tone of the object's own main
-##                     colour (the owner's choice, D30; Hibi Town's painted line rule)
+##   Outline           the outline shell: hidden while DRAW_OUTLINES is off (D38);
+##                     otherwise a darker tone of the object's own colour (D30)
 ## Materials are shared between models with the same look (one per key).
 
 const TOON_SHADER: Shader = preload("res://src/world/toon/toon.gdshader")
 const OUTLINE_SHADER: Shader = preload("res://src/world/toon/outline.gdshader")
+const HIDDEN_SHADER: Shader = preload("res://src/world/toon/hidden.gdshader")
+## The look has no outlines for now (the owner, D38: closer to Ghibli's painted
+## look); the shells stay in the models and draw nothing. True brings them back.
+const DRAW_OUTLINES: bool = false
 const FACE_SHADER: Shader = preload("res://src/world/toon/face.gdshader")
 ## Shadow tints (art bible "Palette"): warm plum on objects, cool on plants.
 const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
@@ -126,6 +130,13 @@ static func outline_colour(main: Color) -> Color:
 
 ## The outline material for an object of colour `main` (cached by colour).
 static func outline_material(main: Color) -> Material:
+	if not DRAW_OUTLINES:
+		if not _cache.has("Outline|hidden"):
+			var hidden := ShaderMaterial.new()
+			hidden.resource_name = "Toon_OutlineHidden"
+			hidden.shader = HIDDEN_SHADER
+			_cache["Outline|hidden"] = hidden
+		return _cache["Outline|hidden"]
 	var colour: Color = outline_colour(main)
 	var key: String = "Outline|" + colour.to_html()
 	if _cache.has(key):

@@ -97,7 +97,7 @@ func test_real_models_get_toon_materials() -> void:
 				var material: Material = m.get_active_material(s)
 				if not material is ShaderMaterial:
 					plain += 1
-				elif (material as ShaderMaterial).shader == ToonMaterials.OUTLINE_SHADER:
+				elif (material as ShaderMaterial).shader in [ToonMaterials.OUTLINE_SHADER, ToonMaterials.HIDDEN_SHADER]:
 					outlines += 1
 		assert_eq(plain, 0, "%s: every surface toon-shaded" % path.get_file())
 		if path != LookDev.TREE:
@@ -184,6 +184,9 @@ func test_outline_is_a_darker_tone_of_the_object() -> void:
 	tree.root.add_child(node)
 	ToonMaterials.apply(node)
 	var outline := node.get_surface_override_material(1) as ShaderMaterial
-	assert_eq(outline.shader, ToonMaterials.OUTLINE_SHADER)
-	assert_eq(outline.get_shader_parameter(&"colour"), ToonMaterials.outline_colour(Color(0.86, 0.26, 0.2)), "the felt's own dark red")
+	if ToonMaterials.DRAW_OUTLINES:
+		assert_eq(outline.shader, ToonMaterials.OUTLINE_SHADER)
+		assert_eq(outline.get_shader_parameter(&"colour"), ToonMaterials.outline_colour(Color(0.86, 0.26, 0.2)), "the felt's own dark red")
+	else:
+		assert_eq(outline.shader, ToonMaterials.HIDDEN_SHADER, "no outlines in the look for now (D38)")
 	node.free()
