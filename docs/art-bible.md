@@ -18,7 +18,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - **Zoom:** from the whole market down to close-up on one stall (about 3–4× range).
 - **Rotate:** in 90° steps (4 corners) in normal play, smooth; free rotation in decoration and photo modes.
 - **Pan:** drag across farm and market; the camera stays inside the map.
-- **Tilt:** limited range (e.g. 30–60° down); never level with the ground, so the painted sky and outline style hold.
+- **Tilt:** limited range (e.g. 30–60° down); never level with the ground, so the painted sky and the look hold.
 - **Saved views:** the player can save favourite camera spots and jump back to them.
 - Because the player can rotate and zoom in, **every model needs finished sides and back** and must hold up at close-up zoom (textures painted at enough resolution for the closest zoom).
 - Judge every asset from the default angle, from all 4 corners, and at the closest zoom.
@@ -49,10 +49,11 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Custom toon shader with a soft ramp of three smooth steps (not hard anime cel shading).
 - Warm plum shadow ramp; soft ambient occlusion in corners; a light darkening at the rim.
 - Light: warm key from the top left + warm bounce + warm sky. **No cool fill, no white rim spark, nothing glossy.**
-- **A thin outline in a darker tone of each object's own colour** (inverted hull): deep brown on wood, deep teal on
-  teal tiles, deep red on red felt, leaning slightly warm so every line belongs together; so objects read as
-  illustration and stand off the ground. Never black. (D30, the owner's choice; Hibi Town's painted cards use the same
-  rule.)
+- **No outlines** (D38, the owner's choice, closer to Ghibli's painted look). Objects separate from each other and
+  from the ground by **colour and value contrast**, the soft darkening at their edges (the toon shader's rim), their
+  cast shadows and soft contact shadows, never by a drawn line. Light objects on light ground (stone on a sandy
+  plaza) get a slightly darker base colour or a contact shadow so they still read. (The outline shells stay in the
+  models and the line can be switched back on: `ToonMaterials.DRAW_OUTLINES`.)
 
 ## Nature
 - Trees: 3D trunk and branches + clusters of painted leaf cards in the crown (classic Ghibli trees).
@@ -66,7 +67,8 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Proportions: chibi, like Hibi Town's characters (big head, small body), in the same painted finish.
 - Built from simple, readable shapes: rounded boxes and tapered forms, not smooth spheres; clothes as simple volumes with painted folds.
 - **Faces are painted, not sculpted:** big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
-- Same toon shader (three soft steps, warm plum shadows), same thin outline as the world (a darker tone of each part's colour).
+- Same toon shader (three soft steps, warm plum shadows) as the world, no outlines (D38): faces, hair and clothes read
+  by soft shapes and colour, as in Ghibli's films.
 - Hair as chunky painted clumps; no strands.
 - Spirits follow folklore shapes (kitsune, tanuki, kappa, zashiki-warashi, lantern spirits, moon rabbits) in the same finish; they may be less chibi and more mysterious, with shader effects: glow, transparency, floating, flicker. See `vfx.md`.
 - Tsukumogami are their objects come alive (umbrella, lantern, teapot) with painted faces and small limbs.
@@ -78,7 +80,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 ### Avoid (the Hibi Town 3D lesson)
 Hibi Town's first 3D attempt failed with a smooth "rounded doll" character: it read as a plastic toy, its small
 sculpted face lost all cuteness at game size, and cool fill light made it look "too 3D". HIBI Market's characters must use
-the painted faces, warm light, toon ramp and outline above. Test one human and one spirit in the look-dev scene before
+the painted faces, warm light and toon ramp above. Test one human and one spirit in the look-dev scene before
 making the rest.
 
 ## Blender modeling rules
@@ -99,7 +101,7 @@ making the rest.
 | Clear silhouettes from the game camera | Tiny details only visible up close |
 | 3D chibi characters with painted faces | Smooth plastic "doll" characters with sculpted faces |
 | Bevelled boxes, leaf cards | Spheres for trees, bushes or crops |
-| Thin outline in a darker tone of the object's colour | No outline, or black outlines |
+| No outlines: shapes read by colour, value, soft edges and shadows | Black or heavy drawn outlines |
 | Warm key + warm bounce | Cool fill light, white rim, gloss |
 | Art made at 2–3× its shown size | Pixel art, or small art scaled up |
 

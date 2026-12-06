@@ -218,3 +218,9 @@ concept art). (Owner's direction; built by Claude.)
 **D37. Thinner outlines** (the owner's request, 6 Dec). The outline shader pulls every shell 7 mm back toward its
 object and adds less screen-space width (0.0007 of the distance, was 0.0011), so lines are about half as thick
 without rebuilding any model. (Owner; values by Claude.)
+
+**D38. No outlines** (the owner's choice, 6 Dec: the stroke was not Ghibli-like; replaces D14, D30 and D37 for the
+look). `ToonMaterials.DRAW_OUTLINES` is false: the outline shells stay in the models and draw nothing
+(`hidden.gdshader`), so nothing needs rebuilding and the line can come back. Shapes now read by colour, value, the
+toon shader's soft edge darkening and shadows; light props on light ground may need a darker base or a contact
+shadow. Art bible updated. (Owner.)

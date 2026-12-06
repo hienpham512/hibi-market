@@ -42,7 +42,7 @@ named `*_blockout`.
 - **Silhouette test:** filled black, every character is recognisable at game zoom from the default camera and from all
   4 corners.
 - **Light and shading:** the project's toon material (three soft steps, warm plum shadows, warm key + bounce) and the
-  outline shell in a darker tone of each part's colour (D30). No textures with baked shading or highlights; light comes from the shader.
+  no outline (D38; the models keep an outline shell that draws nothing). No textures with baked shading or highlights; light comes from the shader.
 
 ## 3. Choosing a source per character
 
