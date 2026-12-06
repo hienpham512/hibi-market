@@ -28,8 +28,24 @@ const SHOTS: Array[Array] = [
 	["19_river_night", 0, 0.35, 21.5, Vector2(0.0, 7.5)],
 	["20_river_steps_close", 0, 0.0, 10.0, Vector2(0.0, 6.6)],
 	["21_river_corner2", 2, 0.4, 13.0, Vector2(0.0, 7.5)],
+	["22_willow_golden_hour", 0, 0.15, 17.0, Vector2(-6.0, 6.0)],
+	["23_river_night_close", 0, 0.1, 21.5, Vector2(-3.5, 6.4)],
 ]
 const SETTLE_FRAMES: int = 12
+## A covered window may stop drawing on macOS; a shot equal to the previous one
+## is drawn again this many times before it is reported as stale.
+const STALE_RETRIES: int = 5
+
+var _last_frame: PackedByteArray = PackedByteArray()
+
+
+
+## Shots to render (user argument --only=16,17,22: by number prefix); empty = all.
+static func requested_shots() -> PackedStringArray:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--only="):
+			return arg.trim_prefix("--only=").split(",", false)
+	return PackedStringArray()
 
 
 static func requested_folder() -> String:
@@ -42,7 +58,10 @@ static func requested_folder() -> String:
 func run(lookdev: LookDev, folder: String) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	lookdev.camera.input_enabled = false
+	var only: PackedStringArray = requested_shots()
 	for shot: Array in SHOTS:
+		if not only.is_empty() and not only.has((shot[0] as String).get_slice("_", 0)):
+			continue
 		var cam: MarketCamera = lookdev.camera
 		cam.corner = shot[1]
 		cam.target_zoom = shot[2]
@@ -54,8 +73,24 @@ func run(lookdev: LookDev, folder: String) -> void:
 		lookdev.lighting.apply_now()
 		for i: int in SETTLE_FRAMES:
 			await get_tree().process_frame
-		var image: Image = get_viewport().get_texture().get_image()
+		var image: Image = await _fresh_frame(shot[0])
 		var path: String = folder.path_join(shot[0] + ".png")
 		image.save_png(path)
 		print("captured ", path)
 	get_tree().quit()
+
+
+## Forces a draw and grabs it; retries when the picture equals the previous
+## shot (the window was not drawing), and says so loudly if it stays stale.
+func _fresh_frame(shot_name: String) -> Image:
+	var image: Image
+	for attempt: int in STALE_RETRIES + 1:
+		RenderingServer.force_draw(true, 0.0)
+		await RenderingServer.frame_post_draw
+		image = get_viewport().get_texture().get_image()
+		if image.get_data() != _last_frame:
+			break
+		if attempt == STALE_RETRIES:
+			push_error("LookDevCapture: %s looks identical to the previous shot (the window did not draw)" % shot_name)
+	_last_frame = image.get_data()
+	return image
