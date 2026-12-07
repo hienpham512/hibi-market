@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"vegetable_stall"
+display_name = "Vegetable stall"
+category = 3
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/store_vegetable_lv1.glb", "res://assets/models/world/store_vegetable_lv2.glb", "res://assets/models/world/store_vegetable_lv3.glb", "res://assets/models/world/store_vegetable_lv4.glb")
+cost = 60
+unlock_level = 1
+cells = PackedStringArray("land")
+needs_path = true
+town = &"vegetable_store"
+icon = "town_vegetable_store"

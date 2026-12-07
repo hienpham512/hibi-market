@@ -15,6 +15,7 @@ var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
 var sounds: GameSounds
+var builder: MarketBuilder
 var goals: Array[GoalData] = []
 var _tick: float = 0.0
 var _press_at: Vector2 = Vector2.INF
@@ -37,7 +38,11 @@ func _ready() -> void:
 		var market := places.places.get(&"market") as MarketBase
 		if market != null and market.menu != null:
 			market.menu.open_book())
-	hud.build_pressed.connect(func() -> void: build.toggle())
+	hud.build_pressed.connect(func() -> void:
+		if place() is MarketBase:
+			builder.toggle()  # (the market is built on its grid, D75)
+		else:
+			build.toggle())
 	game.levelled_up.connect(func(lv: int) -> void:
 		_sound(&"fanfare")
 		_level_card.call_deferred(lv))
@@ -484,7 +489,7 @@ var _mouse: Vector2 = Vector2(-1, -1)
 ## What the mouse is over that a click would act on (a resident with a wish, the merchant boat, a field, a building),
 ## or null.
 func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
-	if build.active or at.x < 0.0 or get_viewport().gui_get_hovered_control() != null:
+	if build.active or (builder != null and builder.active) or at.x < 0.0 or get_viewport().gui_get_hovered_control() != null:
 		return null
 	var point: Vector3 = p.ground_point(at)
 	if point == Vector3.INF:
@@ -539,6 +544,8 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_mouse = (event as InputEventMouseMotion).position
+	if builder != null and builder.active:
+		return
 	var mb := event as InputEventMouseButton
 	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
 		return

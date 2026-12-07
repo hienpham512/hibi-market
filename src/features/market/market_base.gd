@@ -47,6 +47,8 @@ func _ready() -> void:
 
 
 var water_life: WaterLife
+## The market as the player built it (D75).
+var world: MarketWorld
 const TERRAIN: String = "res://data/terrain/market_world.tres"
 const W: String = "res://assets/models/world/"
 ## The boats' routes on the water (x, z points; ping-pong unless loop): the ferry across the lake, fishing boats, the
@@ -112,6 +114,12 @@ func _build_place() -> Array[Vector3]:
 	water.routes = BOAT_ROUTES
 	water.river_lanterns = true
 	add_child(water)
+	if game != null:  # (the player's market, built on the grid)
+		world = MarketWorld.new()
+		world.name = "MarketWorld"
+		world.market = self
+		world.game = game
+		add_child(world)
 	return []
 
 

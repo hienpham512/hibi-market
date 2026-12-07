@@ -1,0 +1,262 @@
+class_name MarketGrid
+extends RefCounted
+## The market's grid (D75, game-flow.md section 9.5): 2 m cells over the fixed terrain, each with its fixed type
+## (land, shore, shallow, deep, slope) from the land's height, two layers of placed pieces (ground tiles; everything
+## else), the land plots the player owns, and the rules: where a piece may stand and why not, which cells people walk
+## on, which of them connect to the road. A plain object shared by the build mode and MarketRules (rule 6: the rules
+## check every placement).
+
+const CELL: float = 2.0
+const ORIGIN: Vector2 = Vector2(-64.0, -100.0)
+const SIZE: Vector2i = Vector2i(70, 72)
+const PIECES_DIR: String = "res://data/build/"
+## The land plots (world rect x, z, w, d; coins; market level): the first is owned from the start (the river mouth).
+const PLOTS: Dictionary = {
+	"west_town": [Rect2(-38, -46, 40, 50), 0, 1],
+	"east_town": [Rect2(2, -46, 36, 50), 300, 2],
+	"lakeside_north": [Rect2(-38, -62, 76, 16), 450, 3],
+	"far_bank": [Rect2(-44, 10, 88, 12), 500, 4],
+	"east_hill": [Rect2(40, -42, 30, 30), 700, 5],
+	"temple_hill": [Rect2(-24, -100, 60, 36), 900, 6],
+	"port": [Rect2(40, 10, 38, 32), 1200, 8],
+}
+## Where the old road enters from the farm (its first cell connects every path to the world).
+const ROAD_START: Vector2i = Vector2i(0, 36)
+
+var terrain: WorldTerrain
+var kinds: PackedByteArray = PackedByteArray()  # per cell: 0 land, 1 shore, 2 shallow, 3 deep, 4 slope
+var owned: Array = []                         # plot ids
+var pieces: Dictionary = {}                   # uid -> {data: BuildPieceData, at: Vector2i, turn: int, bp: bool}
+var ground_at: Dictionary = {}                # cell -> uid (ground tiles)
+var object_at: Dictionary = {}                # cell -> uid (everything else)
+static var _data_cache: Dictionary = {}
+
+const KIND_NAMES: Array[String] = ["land", "shore", "shallow", "deep", "slope"]
+
+
+static func piece_data(id: StringName) -> BuildPieceData:
+	if _data_cache.has(id):
+		return _data_cache[id]
+	var path: String = PIECES_DIR + String(id) + ".tres"
+	var d: BuildPieceData = load(path) as BuildPieceData if ResourceLoader.exists(path) else null
+	_data_cache[id] = d
+	return d
+
+
+static func all_pieces() -> Array[BuildPieceData]:
+	var out: Array[BuildPieceData] = []
+	for f: String in ResourceLoader.list_directory(PIECES_DIR):
+		if f.ends_with(".tres"):
+			var d := piece_data(StringName(f.get_basename()))
+			if d != null:
+				out.append(d)
+	return out
+
+
+func _init(land: WorldTerrain = null) -> void:
+	terrain = land
+	kinds.resize(SIZE.x * SIZE.y)
+	for y: int in SIZE.y:
+		for x: int in SIZE.x:
+			kinds[y * SIZE.x + x] = _kind_of(Vector2i(x, y))
+
+
+func _kind_of(cell: Vector2i) -> int:
+	if terrain == null:
+		return 0
+	var c: Vector2 = center(cell)
+	var h: float = terrain.height(c.x, c.y)
+	var w: float = LookDev.WATER_LEVEL
+	if h < w - 1.1:
+		return 3
+	if h < w:
+		return 2
+	if h < w + 0.45:
+		return 1
+	return 4 if terrain.slope(c.x, c.y) > 0.4 else 0
+
+
+# --- cells -------------------------------------------------------------------------------------------------------
+
+func inside(cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.y >= 0 and cell.x < SIZE.x and cell.y < SIZE.y
+
+
+func kind(cell: Vector2i) -> String:
+	return KIND_NAMES[kinds[cell.y * SIZE.x + cell.x]] if inside(cell) else "deep"
+
+
+func cell_of(world: Vector3) -> Vector2i:
+	return Vector2i(floori((world.x - ORIGIN.x) / CELL), floori((world.z - ORIGIN.y) / CELL))
+
+
+func center(cell: Vector2i) -> Vector2:
+	return ORIGIN + (Vector2(cell) + Vector2(0.5, 0.5)) * CELL
+
+
+## The world position of a piece's middle (its footprint's centre), at ground level.
+func piece_center(d: BuildPieceData, at: Vector2i, turn: int) -> Vector3:
+	var s: Vector2i = d.turned_size(turn)
+	var c: Vector2 = ORIGIN + (Vector2(at) + Vector2(s) * 0.5) * CELL
+	return Vector3(c.x, 0.0, c.y)
+
+
+func owned_cell(cell: Vector2i) -> bool:
+	var c: Vector2 = center(cell)
+	for id: String in owned:
+		if (PLOTS[id][0] as Rect2).has_point(c):
+			return true
+	return false
+
+
+func plot_at(world: Vector3) -> String:
+	for id: String in PLOTS:
+		if (PLOTS[id][0] as Rect2).has_point(Vector2(world.x, world.z)):
+			return id
+	return ""
+
+
+# --- the pieces on the grid ----------------------------------------------------------------------------------------
+
+func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false) -> void:
+	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp}
+	var layer: Dictionary = ground_at if d.ground else object_at
+	for c: Vector2i in d.footprint(at, turn):
+		layer[c] = uid
+
+
+func remove(uid: String) -> void:
+	if not pieces.has(uid):
+		return
+	var p: Dictionary = pieces[uid]
+	var d: BuildPieceData = p.data
+	var layer: Dictionary = ground_at if d.ground else object_at
+	for c: Vector2i in d.footprint(p.at, p.turn):
+		if layer.get(c, "") == uid:
+			layer.erase(c)
+	pieces.erase(uid)
+
+
+## Is the cell one people walk on (a path tile, a boardwalk, a pier, a bridge, the gate)? Blueprints don't count.
+func walkable(cell: Vector2i) -> bool:
+	for layer: Dictionary in [object_at, ground_at]:
+		if layer.has(cell):
+			var p: Dictionary = pieces[layer[cell]]
+			if layer == object_at and not (p.data as BuildPieceData).walkable:
+				return false
+			if (p.data as BuildPieceData).walkable and not bool(p.bp):
+				return true
+	return false
+
+
+## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
+## occupied, blocks_path, no_path, bridge_ends, needs_land_nearby.
+func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> StringName:
+	var cells: Array[Vector2i] = d.footprint(at, turn)
+	for c: Vector2i in cells:
+		if not inside(c):
+			return &"outside_map"
+		if not d.fixed and not owned_cell(c):
+			return &"outside_land"
+	if d.bridge:  # (both ends on land or shore, water somewhere under the middle)
+		var s: Vector2i = d.turned_size(turn)
+		var water_under: bool = false
+		for c: Vector2i in cells:
+			var along: int = (c - at).y if turn % 2 == 0 else (c - at).x
+			var length: int = s.y if turn % 2 == 0 else s.x
+			var k: String = kind(c)
+			if along == 0 or along == length - 1:
+				if k != "land" and k != "shore":
+					return &"bridge_ends"
+			elif k == "shallow" or k == "deep":
+				water_under = true
+		if not water_under:
+			return &"bridge_ends"
+	else:
+		for c: Vector2i in cells:
+			var k: String = kind(c)
+			if not d.cells.has(k):
+				if k == "deep":
+					return &"deep_water"
+				if k == "slope":
+					return &"on_slope"
+				return &"not_on_water" if d.on_water and d.category == BuildPieceData.Category.BOAT else &"wrong_ground"
+	for c: Vector2i in cells:  # (one ground tile and one object a cell; nothing on a path)
+		var mine: Dictionary = ground_at if d.ground else object_at
+		if mine.has(c) and mine[c] != ignore_uid:
+			return &"occupied"
+		if not d.ground and ground_at.has(c) and ground_at[c] != ignore_uid:
+			var under: BuildPieceData = pieces[ground_at[c]].data
+			if under.walkable and not d.walkable:
+				return &"blocks_path"
+		if d.ground and d.walkable and object_at.has(c) and object_at[c] != ignore_uid:
+			if not (pieces[object_at[c]].data as BuildPieceData).walkable:
+				return &"occupied"
+	if d.category == BuildPieceData.Category.WATER_EDGE or d.category == BuildPieceData.Category.BOAT:
+		if not _touches_land(cells):  # (water-edge pieces and boats are moored to the land or a pier)
+			return &"needs_land_nearby"
+	if d.needs_path:
+		var any: bool = false
+		for c: Vector2i in d.front_cells(at, turn):
+			if walkable(c):
+				any = true
+		if not any:
+			return &"no_path"
+	return &""
+
+
+func _touches_land(cells: Array[Vector2i]) -> bool:
+	for c: Vector2i in cells:
+		for n: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var k: String = kind(c + n)
+			if (k == "land" or k == "shore") or walkable(c + n):
+				return true
+		if kind(c) == "shore":
+			return true
+	return false
+
+
+## Every walkable cell reachable from the road (the town's connected paths).
+func connected() -> Dictionary:
+	var seen: Dictionary = {}
+	if not walkable(ROAD_START):
+		return seen
+	var todo: Array[Vector2i] = [ROAD_START]
+	seen[ROAD_START] = true
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_back()
+		for n: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var m: Vector2i = c + n
+			if not seen.has(m) and walkable(m):
+				seen[m] = true
+				todo.append(m)
+	return seen
+
+
+## Is a placed building reached by a path connected to the road? (Unconnected ones glow red in the overlay.)
+func reaches_road(uid: String, net: Dictionary) -> bool:
+	var p: Dictionary = pieces.get(uid, {})
+	if p.is_empty() or not (p.data as BuildPieceData).needs_path:
+		return true
+	for c: Vector2i in (p.data as BuildPieceData).front_cells(p.at, p.turn):
+		if net.has(c):
+			return true
+	return false
+
+
+## The walk network for customers (PlaceLayout.walk_points / walk_links): the connected walkable cells' centres,
+## linked to their neighbours.
+func walk_network() -> Array:
+	var net: Dictionary = connected()
+	var index: Dictionary = {}
+	var points := PackedVector2Array()
+	for c: Vector2i in net:
+		index[c] = points.size()
+		points.append(center(c))
+	var links := PackedInt32Array()
+	for c: Vector2i in net:
+		for n: Vector2i in [Vector2i(1, 0), Vector2i(0, 1)]:
+			if index.has(c + n):
+				links.append(index[c])
+				links.append(index[c + n])
+	return [points, links]

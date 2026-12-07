@@ -43,6 +43,10 @@ var next_move_in: int = 0             # UTC: when the next resident may move in
 var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
 var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn)
 var chapter: int = 1                  # the story's chapter (StoryChapter.number)
+var market_pieces: Array = []         # the market's placed pieces (D75): {uid, id, x, z, turn, bp, paid}
+var build_inventory: Dictionary = {}  # piece id -> count: stored or given pieces, placed for free
+var land_plots: Array = ["west_town"] # the market's land plots owned (MarketGrid.PLOTS)
+var next_uid: int = 1
 var story_seen: Array = []            # chapters whose opening scene was shown
 var atmosphere: int = 0               # the market's atmosphere, as last measured (story goals read it)
 var requests: Dictionary = {}         # resident id -> {item, count, coins}: what they asked for
@@ -202,7 +206,8 @@ func to_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
-		"chapter": chapter, "story_seen": story_seen, "requests": requests, "hearts": hearts,
+		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
+		"land_plots": land_plots, "next_uid": next_uid, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at}
 
 
@@ -234,6 +239,10 @@ func from_dict(d: Dictionary) -> void:
 	farm_built = d.get("farm_built", {})
 	chapter = int(d.get("chapter", 1))
 	story_seen = d.get("story_seen", [])
+	market_pieces = d.get("market_pieces", market_pieces)
+	build_inventory = _ints(d.get("build_inventory", build_inventory))
+	land_plots = d.get("land_plots", land_plots)
+	next_uid = int(d.get("next_uid", next_uid))
 	requests = d.get("requests", {})
 	hearts = _ints(d.get("hearts", {}))
 	next_request_at = int(d.get("next_request_at", 0))

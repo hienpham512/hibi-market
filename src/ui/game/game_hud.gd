@@ -12,6 +12,8 @@ signal build_pressed
 signal orders_pressed
 signal book_pressed
 signal menu_pressed
+## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
+signal turn_pressed(direction: int)
 
 
 var game: GameState
@@ -103,6 +105,13 @@ func _ready() -> void:
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
+	for side: int in [-1, 1]:  # (turn the view: these, right-drag sideways, or Q / E; all the way round)
+		var tb: Button = Icons.round_button("rotate", tr("Turn the view left (Q)") if side < 0 else tr("Turn the view right (E)"), 38.0)
+		if side < 0:
+			(tb.get_child(0) as TextureRect).flip_h = true
+		var dir: int = side
+		tb.pressed.connect(func() -> void: turn_pressed.emit(dir))
+		right.add_child(Icons.captioned(tb, tr("Turn"), 44.0))
 	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
 	right.add_child(Icons.captioned(gear, tr("Menu"), 48.0))

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_grass_tall_a"
+display_name = "Pampas grass"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/grass_tall_a.glb")
+cost = 10
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 1
+icon = "catalog_grass_tall_a"
+on_water = false

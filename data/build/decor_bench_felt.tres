@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_bench_felt"
+display_name = "Red-felt bench"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/bench_felt_a.glb")
+cost = 35
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 3
+icon = "catalog_bench_felt"
+on_water = false

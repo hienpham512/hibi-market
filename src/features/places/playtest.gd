@@ -128,27 +128,28 @@ func run(on: Places, to_folder: String) -> void:
 	places.switch_to(&"market")
 	await places.curtain.finished
 	market.set_hour(10.0)
-	var sweets: BuildingSlot = market.layout.building(&"sweets")
-	var veg: BuildingSlot = market.layout.building(&"vegetable")
-	# the town: an empty lot where the sweets store was; build it there
+	# the town (D75): a short street from the old gate, the vegetable and sweets stalls on it, a home
+	game.coins += 600
+	await _path_line("dirt_path", Vector2i(22, 36), Vector2i(24, 36))
+	await _path_line("stone_path", Vector2i(21, 30), Vector2i(21, 35))
+	await _path_line("stone_path", Vector2i(21, 37), Vector2i(21, 44))
+	var veg_id: String = await _place_near_uid("vegetable_stall", Vector2i(18, 34), 7)
+	var sweets_id: String = await _place_near_uid("sweets_stall", Vector2i(18, 31), 7)
+	await _place_near_uid("townhouse", Vector2i(18, 41), 7)
+	market.world.sync()
+	var sweets: BuildingSlot = market.layout.building(StringName(sweets_id))
+	var veg: BuildingSlot = market.layout.building(StringName(veg_id))
 	await _view(market, sweets.position + Vector3(0, 0, 3), 0.3, 0)
-	play.open_lot(market, sweets)
-	await _wait(0.6)
-	await _shot("t08b_empty_lot")
-	game.coins += 200
-	var built: BackendResult = await play.ask(&"build_lot", {"slot": "sweets", "type": "sweets_store"})
-	market.build_on_lot(&"sweets")
-	play.hud.bubble.close()
 	await _wait(1.2)
 	await _shot("t08c_built")
-	_log("built the sweets store on its lot: %s; residents %s, housing %d" % [built.accepted, game.residents, game.housing()])
+	_log("built the vegetable and sweets stalls on the street: %s %s; residents %s, housing %d" % [veg_id, sweets_id, game.residents, game.housing()])
 	play.open_store(market, sweets)
 	await _view(market, sweets.position + Vector3(0, 0, 3), 0.25, 0)
 	await _shot("t09_store_panel")
-	var s1: BackendResult = await play.ask(&"stock", {"store": "sweets", "item": "mochi", "count": 99, "level": sweets.level})
+	var s1: BackendResult = await play.ask(&"stock", {"store": sweets_id, "item": "mochi", "count": 99, "level": sweets.level})
 	for item: String in ["daikon", "cabbage", "rice"]:
-		await play.ask(&"stock", {"store": "vegetable", "item": item, "count": 99, "level": veg.level})
-	_log("stocked: %s, shelves sweets %d vegetable %d" % [s1.accepted, game.stock_total(&"sweets"), game.stock_total(&"vegetable")])
+		await play.ask(&"stock", {"store": veg_id, "item": item, "count": 99, "level": veg.level})
+	_log("stocked: %s, shelves sweets %d vegetable %d" % [s1.accepted, game.stock_total(StringName(sweets_id)), game.stock_total(StringName(veg_id))])
 	await _wait(0.6)
 	await _shot("t10_stocked")
 	play.hud.panel.hide_panel()
@@ -197,7 +198,7 @@ func run(on: Places, to_folder: String) -> void:
 	market.set_hour(21.5)
 	for item: String in ["daikon", "cabbage"]:
 		game.add_item(StringName(item), 6)
-		await play.ask(&"stock", {"store": "vegetable", "item": item, "count": 99, "level": veg.level})
+		await play.ask(&"stock", {"store": veg_id, "item": item, "count": 99, "level": veg.level})
 	var fox_before: int = game.fox
 	Engine.time_scale = 4.0
 	for i: int in 5:
@@ -300,3 +301,46 @@ func _shot(shot_name: String) -> void:
 	RenderingServer.force_draw(true, 0.0)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join(shot_name + ".png"))
+
+
+# --- placing on the market's grid (D75), through the rules -----------------------------------------------------
+
+func _place(id: String, at: Vector2i, turn: int, bp: bool = false) -> bool:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"place_piece", {"id": id, "x": at.x, "z": at.y, "turn": turn, "blueprint": bp}))
+	return r.accepted
+
+
+## The first spot near `near` where the piece can stand (turned to face a path), placed; true if one was found.
+func _place_near(id: String, near: Vector2i, radius: int, bp: bool = false) -> bool:
+	return not (await _place_near_uid(id, near, radius, bp)).is_empty()
+
+
+## The same, giving the placed piece's uid ("" if no spot was found).
+func _place_near_uid(id: String, near: Vector2i, radius: int, bp: bool = false) -> String:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+	var r: MarketRules = places.game.rules as MarketRules
+	for dist: int in radius:
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if maxi(absi(dx), absi(dy)) != dist:
+					continue
+				for t: int in 4:
+					var at: Vector2i = near + Vector2i(dx, dy)
+					var why: StringName = r.market_grid().check(d, at, t)
+					if why == &"" or (bp and why == &"no_path"):
+						if await _place(id, at, t, bp):
+							return String(places.game.market_pieces.back().uid)
+	return ""
+
+
+func _path_line(id: String, a: Vector2i, b: Vector2i) -> int:
+	var n: int = 0
+	var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+	var c: Vector2i = a
+	while true:
+		if await _place(id, c, 0):
+			n += 1
+		if c == b:
+			break
+		c += step
+	return n

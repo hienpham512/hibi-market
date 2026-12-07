@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"tofu_stall"
+display_name = "Tofu stall"
+category = 3
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/store_tofu_lv1.glb", "res://assets/models/world/store_tofu_lv2.glb", "res://assets/models/world/store_tofu_lv3.glb")
+cost = 240
+unlock_level = 2
+cells = PackedStringArray("land")
+needs_path = true
+town = &"tofu_shop"
+icon = "town_tofu_shop"

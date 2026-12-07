@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 	_next_in -= delta
 	if _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0)  # (atmosphere draws more)
-		if walking.size() < max_visitors():
+		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null:
 				spawn(profile)
@@ -123,7 +123,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	_last = c.position
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:
-		var other: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
+		var other: BuildingSlot = layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
 		if other != first:
 			plan.append_array(_visit_store(other, c))
 	if rng.randf() < SIT_CHANCE:
@@ -155,7 +155,7 @@ func _choose_store() -> BuildingSlot:
 			return b.in_menu and market.game.stock_total(b.id) > 0)
 		if not stocked.is_empty():
 			return stocked[rng.randi() % stocked.size()]
-	return layout.buildings[rng.randi() % layout.buildings.size()]
+	return layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
 
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.

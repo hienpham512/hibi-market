@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"fishmonger"
+display_name = "Fishmonger"
+category = 4
+size = Vector2i(3, 3)
+models = PackedStringArray("res://assets/models/world/store_fishmonger_lv1.glb", "res://assets/models/world/store_fishmonger_lv2.glb", "res://assets/models/world/store_fishmonger_lv3.glb")
+cost = 220
+unlock_level = 3
+cells = PackedStringArray("land")
+needs_path = true
+town = &"fishmonger"
+icon = "town_fishmonger"

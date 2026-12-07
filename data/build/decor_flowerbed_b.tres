@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_flowerbed_b"
+display_name = "Sunflower bed"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/flowerbed_b.glb")
+cost = 22
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 3
+icon = "catalog_flowerbed_b"
+on_water = false

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"bathhouse"
+display_name = "Bathhouse"
+category = 8
+size = Vector2i(4, 6)
+models = PackedStringArray("res://assets/models/world/town_sento.glb")
+cost = 500
+unlock_level = 8
+cells = PackedStringArray("land")
+needs_path = true
+town = &"sento"
+icon = "town_sento"

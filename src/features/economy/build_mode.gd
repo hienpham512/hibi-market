@@ -288,6 +288,8 @@ func _store() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if play != null and play.place() is MarketBase:
+		return  # (the market has its own build mode on the grid: MarketBuilder)
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return

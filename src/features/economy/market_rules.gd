@@ -34,7 +34,8 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
+			&"undo_place", &"buy_plot"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -467,3 +468,187 @@ func _give_request(r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"coins": int(ask.coins), "hearts": hearts, "gift": gift}
 	return out
+
+
+# --- building the market on its grid (D75, game-flow.md section 9) -----------------------------------------------------
+
+const MARKET_TERRAIN: String = "res://data/terrain/market_world.tres"
+var _grid: MarketGrid = null
+
+
+## The grid as the game has it now (the fixed cells once, the pieces from the save each time).
+func market_grid() -> MarketGrid:
+	if _grid == null:
+		_grid = MarketGrid.new(load(MARKET_TERRAIN) as WorldTerrain)
+	_grid.pieces.clear()
+	_grid.ground_at.clear()
+	_grid.object_at.clear()
+	_grid.owned = game.land_plots
+	for p: Variant in game.market_pieces:
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+		if d != null:
+			_grid.add(String(p.uid), d, Vector2i(int(p.x), int(p.z)), int(p.turn), bool(p.get("bp", false)))
+	return _grid
+
+
+func _find_piece(uid: String) -> Dictionary:
+	for p: Variant in game.market_pieces:
+		if String(p.uid) == uid:
+			return p
+	return {}
+
+
+## Keeps the town's buildings (shops that sell, homes) in step with the built (not blueprint) pieces.
+func _sync_lots() -> void:
+	var lots: Dictionary = {}
+	for p: Variant in game.market_pieces:
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+		if d != null and d.town != &"" and not bool(p.get("bp", false)):
+			lots[String(p.uid)] = String(d.town)
+	game.lots = lots
+
+
+## A piece on the grid: from the inventory for free, or bought; a blueprint costs nothing until built.
+func _place_piece(r: BackendRequest) -> BackendResult:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(r.payload.get("id", "")))
+	if d == null or d.fixed:
+		return _no(&"bad_request")
+	if d.unlock_level > game.level:
+		return _no(&"locked")
+	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
+	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var blueprint: bool = bool(r.payload.get("blueprint", false))
+	var why: StringName = market_grid().check(d, at, turn)
+	if why != &"" and not (blueprint and why == &"no_path"):
+		return _no(why)
+	var paid: int = 0
+	if not blueprint:
+		if int(game.build_inventory.get(String(d.id), 0)) > 0:
+			game.build_inventory[String(d.id)] = int(game.build_inventory[String(d.id)]) - 1
+			if int(game.build_inventory[String(d.id)]) <= 0:
+				game.build_inventory.erase(String(d.id))
+		elif game.coins >= d.cost:
+			game.coins -= d.cost
+			paid = d.cost
+		else:
+			return _no(&"not_enough_coins")
+	var uid := "p%d" % game.next_uid
+	game.next_uid += 1
+	game.market_pieces.append({"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid})
+	_sync_lots()
+	if not blueprint:
+		_record_built(d)
+	var out := _ok()
+	out.data = {"uid": uid}
+	return out
+
+
+func _record_built(d: BuildPieceData) -> void:
+	game.add_xp(2 + d.cost / 25)
+	game.record(&"build")
+	if d.town != &"":
+		var t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData
+		game.record(StringName("build_" + String(d.town)))
+		if t != null:
+			game.record(StringName("build_" + ["shop", "home", "attraction"][t.kind]))
+			if t.kind == TownBuildingData.Kind.HOME:
+				game.next_move_in = mini(game.next_move_in, game.now() + 8)
+	if d.category == BuildPieceData.Category.DECORATION:
+		game.record(&"place_decor")
+		if String(d.id).contains("lantern") or String(d.id).contains("andon") or String(d.id).contains("toro"):
+			game.record(&"place_lantern")
+
+
+## Moving and turning are free (game-flow.md 9.3).
+func _move_piece(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty():
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d == null or d.fixed:
+		return _no(&"fixed")
+	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
+	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var why: StringName = market_grid().check(d, at, turn, String(p.uid))
+	if why != &"" and not (bool(p.get("bp", false)) and why == &"no_path"):
+		return _no(why)
+	p.x = at.x
+	p.z = at.y
+	p.turn = turn
+	return _ok()
+
+
+## Stored into the inventory, free (a blueprint just goes away).
+func _store_piece(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty():
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d == null or d.fixed:
+		return _no(&"fixed")
+	game.market_pieces.erase(p)
+	if not bool(p.get("bp", false)):
+		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
+	_sync_lots()
+	return _ok()
+
+
+## A blueprint built: paid now (or from the inventory), and it must be valid now, path included.
+func _build_blueprint(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty() or not bool(p.get("bp", false)):
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d.unlock_level > game.level:
+		return _no(&"locked")
+	var grid: MarketGrid = market_grid()
+	grid.remove(String(p.uid))
+	var why: StringName = grid.check(d, Vector2i(int(p.x), int(p.z)), int(p.turn))
+	if why != &"":
+		return _no(why)
+	if int(game.build_inventory.get(String(d.id), 0)) > 0:
+		game.build_inventory[String(d.id)] = int(game.build_inventory[String(d.id)]) - 1
+		if int(game.build_inventory[String(d.id)]) <= 0:
+			game.build_inventory.erase(String(d.id))
+	elif game.coins >= d.cost:
+		game.coins -= d.cost
+		p.paid = d.cost
+	else:
+		return _no(&"not_enough_coins")
+	p.bp = false
+	_sync_lots()
+	_record_built(d)
+	return _ok()
+
+
+## Undo of a placement: the piece goes, and what was paid comes back (or it returns to the inventory).
+func _undo_place(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty():
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d == null or d.fixed:
+		return _no(&"fixed")
+	game.market_pieces.erase(p)
+	if int(p.get("paid", 0)) > 0:
+		game.coins += int(p.paid)
+	elif not bool(p.get("bp", false)):
+		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
+	_sync_lots()
+	return _ok()
+
+
+## More land along the shore (game-flow.md 9.1).
+func _buy_plot(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("plot", ""))
+	if not MarketGrid.PLOTS.has(id) or game.land_plots.has(id):
+		return _no(&"bad_request")
+	var spec: Array = MarketGrid.PLOTS[id]
+	if game.level < int(spec[2]):
+		return _no(&"locked")
+	if game.coins < int(spec[1]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(spec[1])
+	game.land_plots.append(id)
+	game.add_xp(15)
+	return _ok()

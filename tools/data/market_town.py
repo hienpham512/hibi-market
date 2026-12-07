@@ -432,4 +432,4 @@ def write_layout():
 
 
 write_terrain()
-write_layout()
+# (the layout is now tools/data/market_map.py: the market is built from scratch, D75; this script keeps the land)

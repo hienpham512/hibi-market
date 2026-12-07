@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"pier_platform"
+display_name = "Pier platform"
+category = 1
+size = Vector2i(3, 3)
+models = PackedStringArray("res://assets/models/world/pier_end_platform.glb")
+cost = 60
+unlock_level = 3
+cells = PackedStringArray("shore", "shallow", "deep")
+walkable = true
+on_water = true
+icon = "pier"

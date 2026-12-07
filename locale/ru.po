@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%d blueprints built"
+msgstr "Построено по планам: %d"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -108,6 +111,9 @@ msgstr "В любую ночь, если есть фонари"
 msgid "Ao"
 msgstr "Ао"
 
+msgid "Arched taiko bridge"
+msgstr "Арочный мост тайко"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Атмосфера: украшения привлекают больше гостей, и более редких"
 
@@ -138,14 +144,41 @@ msgstr "Баня"
 msgid "Benji"
 msgstr "Бэндзи"
 
+msgid "Blueprint mode (B): plan for free, build later"
+msgstr "Режим плана (B): планируйте бесплатно, стройте позже"
+
+msgid "Blueprint mode off"
+msgstr "Режим плана выключен"
+
+msgid "Blueprint mode: plan for free, then build"
+msgstr "Режим плана: планируйте бесплатно, потом стройте"
+
+msgid "Boardwalk"
+msgstr "Деревянный настил"
+
+msgid "Boats"
+msgstr "Лодки"
+
+msgid "Boats go on the water"
+msgstr "Лодки ставят на воду"
+
 msgid "Bonsai pot"
 msgstr "Бонсай"
+
+msgid "Both ends on land, water between"
+msgstr "Оба конца на земле, вода между ними"
 
 msgid "Breezy nights"
 msgstr "Ветреные ночи"
 
+msgid "Brick path"
+msgstr "Кирпичная дорожка"
+
 msgid "Brick tiles"
 msgstr "Кирпичная плитка"
+
+msgid "Bridges"
+msgstr "Мосты"
 
 msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
 msgstr "Оживите каждый уголок: лавки, игры, музыка. Духи любят шумные улицы."
@@ -161,6 +194,9 @@ msgstr "Постройте 3 развлечения"
 
 msgid "Build a home"
 msgstr "Постройте дом"
+
+msgid "Build all blueprints"
+msgstr "Построить все планы"
 
 msgid "Build houses on the empty lots. People will come back to live by the lake."
 msgstr "Стройте дома на пустых участках. Люди вернутся жить у озера."
@@ -180,6 +216,9 @@ msgstr "Постройте кондитерскую на пустом участ
 msgid "Build the tea house"
 msgstr "Постройте чайный дом"
 
+msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
+msgstr "Стройка: выберите и нажмите · R повернуть · нажмите на объект, чтобы переместить · Delete убрать · G готово"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
 
@@ -194,6 +233,9 @@ msgstr "Сначала купите эту землю."
 
 msgid "Cabbage"
 msgstr "Капуста"
+
+msgid "Can't stand here"
+msgstr "Сюда нельзя"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
@@ -212,6 +254,9 @@ msgstr "Персонажи"
 
 msgid "Charm shop"
 msgstr "Лавка амулетов"
+
+msgid "Charm stall"
+msgstr "Прилавок амулетов"
 
 msgid "Cheap"
 msgstr "Дёшево"
@@ -239,6 +284,9 @@ msgstr "Ясные холодные ночи у озера"
 
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
+
+msgid "Click a plot on the map to buy it. The overlay shows their prices."
+msgstr "Нажмите на участок на карте, чтобы купить. Цены видны на слое."
 
 msgid "Click to continue"
 msgstr "Нажмите, чтобы продолжить"
@@ -309,6 +357,9 @@ msgstr "Рассвет"
 msgid "Day %d"
 msgstr "День %d"
 
+msgid "Day / night preview (N)"
+msgstr "Предпросмотр день / ночь (N)"
+
 msgid "Day customers"
 msgstr "Дневные гости"
 
@@ -321,11 +372,20 @@ msgstr "Деревянный настил"
 msgid "Decorations"
 msgstr "Украшения"
 
+msgid "Deep water"
+msgstr "Глубокая вода"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Слышали? Ночью храмовый колокол зазвонил сам. Духи довольны."
+
+msgid "Dirt path"
+msgstr "Грунтовая дорожка"
+
+msgid "Done (G)"
+msgstr "Готово (G)"
 
 msgid "Ducks"
 msgstr "Утки"
@@ -456,11 +516,17 @@ msgstr "Дедушка Гэндзо"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Дедушка Гэндзо пришёл утром за чашкой. Говорит, вкус как в старые времена."
 
+msgid "Grass"
+msgstr "Трава"
+
 msgid "Grass tile"
 msgstr "Газон"
 
 msgid "Gravel"
 msgstr "Гравий"
+
+msgid "Gravel garden"
+msgstr "Гравийный сад"
 
 msgid "Green tea"
 msgstr "Зелёный чай"
@@ -522,6 +588,9 @@ msgstr "Подсказка: %s"
 msgid "Hiro"
 msgstr "Хиро"
 
+msgid "Homes"
+msgstr "Дома"
+
 msgid "Hydrangea"
 msgstr "Гортензия"
 
@@ -573,6 +642,9 @@ msgstr "Имо ёкан"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
+msgid "Inari shrine"
+msgstr "Храм Инари"
+
 msgid "Indigo banner"
 msgstr "Синее знамя"
 
@@ -581,6 +653,12 @@ msgstr "Исида"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
+
+msgid "It would block a path"
+msgstr "Это перекроет дорожку"
+
+msgid "Its front needs a path"
+msgstr "Перед ним нужна дорожка"
 
 msgid "Ittan-momen"
 msgstr "Иттан-момэн"
@@ -666,8 +744,14 @@ msgstr "Кюсу"
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
 
+msgid "Land"
+msgstr "Земля"
+
 msgid "Language"
 msgstr "Язык"
+
+msgid "Lantern boat stall"
+msgstr "Лодка-прилавок с фонарями"
 
 msgid "Lantern shop"
 msgstr "Лавка фонарей"
@@ -689,6 +773,9 @@ msgstr "Поздней ночью, любимые места кошек"
 
 msgid "Legendary"
 msgstr "Легендарный"
+
+msgid "Level %d"
+msgstr "Уровень %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
@@ -807,6 +894,9 @@ msgstr "Ночи горного тумана"
 msgid "Music"
 msgstr "Музыка"
 
+msgid "Must touch the land or a pier"
+msgstr "Должно касаться земли или причала"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Семья хочет, чтобы я стал князем. А я бы лучше продавал данго."
 
@@ -843,6 +933,9 @@ msgstr "Новая игра"
 msgid "New land cleared: 4 more plots!"
 msgstr "Новая земля расчищена: ещё 4 грядки!"
 
+msgid "New land! The market can grow here."
+msgstr "Новая земля! Рынок может расти здесь."
+
 msgid "New to try:"
 msgstr "Новое:"
 
@@ -864,6 +957,9 @@ msgstr "Сейчас заказов нет: лодка скоро привезё
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
+msgid "Noodle house"
+msgstr "Лапшичная"
+
 msgid "Noodle shop"
 msgstr "Лапшичная"
 
@@ -876,6 +972,9 @@ msgstr "В полдень, большой аппетит"
 msgid "Normal"
 msgstr "Обычно"
 
+msgid "Not enough money"
+msgstr "Не хватает денег"
+
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
 
@@ -884,6 +983,12 @@ msgstr "Ещё не встречались"
 
 msgid "Not possible right now."
 msgstr "Сейчас нельзя."
+
+msgid "Not your land yet"
+msgstr "Это ещё не ваша земля"
+
+msgid "Nothing could be built yet (money, or a path missing)."
+msgstr "Пока ничего не построить (не хватает денег или дорожки)."
 
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товаров для этой лавки: вырастите или сделайте их на ферме."
@@ -927,8 +1032,14 @@ msgstr "Заказ выполнен!"
 msgid "Orders"
 msgstr "Заказы"
 
+msgid "Outside the map"
+msgstr "За пределами карты"
+
 msgid "Overgrown land: clear 4 more plots"
 msgstr "Заросшая земля: расчистить 4 грядки"
+
+msgid "Overlay (O): land, water, paths"
+msgstr "Слой (O): земля, вода, дорожки"
 
 msgid "Pampas grass"
 msgstr "Пампасная трава"
@@ -942,8 +1053,26 @@ msgstr "Папа поправился! Он хочет сам вас побла�
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "Сегодня папа сел! Спросил, откуда такой хороший дайкон."
 
+msgid "Part of the old town"
+msgstr "Часть старого города"
+
+msgid "Part of the old town: it stays."
+msgstr "Часть старого города: остаётся."
+
+msgid "Paths"
+msgstr "Дорожки"
+
 msgid "Persimmon tree"
 msgstr "Хурма"
+
+msgid "Pick up and move (click a piece)"
+msgstr "Взять и переместить (нажмите)"
+
+msgid "Pier"
+msgstr "Причал"
+
+msgid "Pier platform"
+msgstr "Площадка причала"
 
 msgid "Pine tree"
 msgstr "Сосна"
@@ -959,6 +1088,9 @@ msgstr "Посадите 3 растения на ферме"
 
 msgid "Plaster wall"
 msgstr "Оштукатуренная стена"
+
+msgid "Plaza paving"
+msgstr "Мощение площади"
 
 msgid "Plum tree"
 msgstr "Слива"
@@ -1005,6 +1137,9 @@ msgstr "Красное знамя"
 msgid "Red-felt bench"
 msgstr "Скамья с красным сукном"
 
+msgid "Redo (Ctrl+Y)"
+msgstr "Повторить (Ctrl+Y)"
+
 msgid "Reduce motion"
 msgstr "Меньше движения"
 
@@ -1019,6 +1154,9 @@ msgstr "Просьбы и заказы"
 
 msgid "Rest pavilion"
 msgstr "Беседка для отдыха"
+
+msgid "Restaurants"
+msgstr "Рестораны"
 
 msgid "Resume"
 msgstr "Продолжить"
@@ -1044,6 +1182,9 @@ msgstr "Рёкан"
 msgid "Sake shop"
 msgstr "Лавка сакэ"
 
+msgid "Sake stall"
+msgstr "Прилавок сакэ"
+
 msgid "Sakura"
 msgstr "Сакура"
 
@@ -1067,6 +1208,9 @@ msgstr "Продайте покупателям 5 товаров"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
+
+msgid "Services"
+msgstr "Службы"
 
 msgid "Sesame"
 msgstr "Кунжут"
@@ -1125,6 +1269,9 @@ msgstr "Вот и вы. Бабушкина ферма ждала вас."
 msgid "Something is already built here."
 msgstr "Здесь уже что-то построено."
 
+msgid "Something is already here"
+msgstr "Здесь уже что-то есть"
+
 msgid "Sota"
 msgstr "Сота"
 
@@ -1158,8 +1305,14 @@ msgstr "Каменная чаша"
 msgid "Stone bench"
 msgstr "Каменная скамья"
 
+msgid "Stone bridge"
+msgstr "Каменный мост"
+
 msgid "Stone lantern"
 msgstr "Каменный фонарь"
+
+msgid "Stone path"
+msgstr "Каменная дорожка"
 
 msgid "Stone tiles"
 msgstr "Каменная плитка"
@@ -1167,11 +1320,17 @@ msgstr "Каменная плитка"
 msgid "Stone wall"
 msgstr "Каменная стена"
 
+msgid "Store (Delete)"
+msgstr "Убрать (Delete)"
+
 msgid "Store levels (preview)"
 msgstr "Уровни лавок (предпросмотр)"
 
 msgid "Storehouse"
 msgstr "Склад"
+
+msgid "Stores"
+msgstr "Лавки"
 
 msgid "Story cards"
 msgstr "Карточки историй"
@@ -1193,6 +1352,9 @@ msgstr "Батат"
 
 msgid "Sweets kitchen"
 msgstr "Кухня сладостей"
+
+msgid "Sweets stall"
+msgstr "Прилавок сладостей"
 
 msgid "Sweets store"
 msgstr "Лавка сладостей"
@@ -1230,8 +1392,8 @@ msgstr "Чайный лист"
 msgid "Tea roaster"
 msgstr "Обжарка чая"
 
-msgid "Tea store"
-msgstr "Чайная"
+msgid "Tea stall"
+msgstr "Чайный прилавок"
 
 msgid "The Great Lantern Festival"
 msgstr "Праздник Великого фонаря"
@@ -1241,6 +1403,9 @@ msgstr "Великий фонарь снова горит над озером. �
 
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
+
+msgid "The broken pier"
+msgstr "Сломанный причал"
 
 msgid "The first stall"
 msgstr "Первая лавка"
@@ -1254,11 +1419,26 @@ msgstr "На кухне снова пахнет моти! Несите на ры
 msgid "The merchant boat"
 msgstr "Торговая лодка"
 
+msgid "The old bridge"
+msgstr "Старый мост"
+
+msgid "The old market gate"
+msgstr "Старые ворота рынка"
+
+msgid "The old road"
+msgstr "Старая дорога"
+
+msgid "The old temple"
+msgstr "Старый храм"
+
 msgid "The tea house"
 msgstr "Чайный дом"
 
 msgid "The temple bell"
 msgstr "Храмовый колокол"
+
+msgid "The temple gate"
+msgstr "Ворота храма"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "С тех пор как прекратился праздник фонарей, город внизу затих. Лавки закрылись, люди уехали."
@@ -1281,8 +1461,17 @@ msgstr "Тофу-пресс"
 msgid "Tofu shop"
 msgstr "Лавка тофу"
 
+msgid "Tofu stall"
+msgstr "Прилавок тофу"
+
+msgid "Too steep"
+msgstr "Слишком круто"
+
 msgid "Toshi"
 msgstr "Тоси"
+
+msgid "Town hall"
+msgstr "Ратуша"
 
 msgid "Town well"
 msgstr "Городской колодец"
@@ -1296,6 +1485,18 @@ msgstr "Дни путников (паром)"
 msgid "Tsuru"
 msgstr "Цуру"
 
+msgid "Turn"
+msgstr "Повернуть"
+
+msgid "Turn (R)"
+msgstr "Повернуть (R)"
+
+msgid "Turn the view left (Q)"
+msgstr "Повернуть вид влево (Q)"
+
+msgid "Turn the view right (E)"
+msgstr "Повернуть вид вправо (E)"
+
 msgid "Tōrō"
 msgstr "Торо"
 
@@ -1307,6 +1508,12 @@ msgstr "Умэ"
 
 msgid "Uncommon"
 msgstr "Необычный"
+
+msgid "Undo (Ctrl+Z)"
+msgstr "Отменить (Ctrl+Z)"
+
+msgid "Unlocks at a higher level"
+msgstr "Откроется на более высоком уровне"
 
 msgid "Unlocks at a higher market level."
 msgstr "Откроется на более высоком уровне рынка."
@@ -1323,6 +1530,9 @@ msgstr "Улучшено!"
 msgid "Usagi"
 msgstr "Усаги"
 
+msgid "Vegetable stall"
+msgstr "Овощной прилавок"
+
 msgid "Vegetable store"
 msgstr "Овощная лавка"
 
@@ -1331,6 +1541,9 @@ msgstr "Староста Курода"
 
 msgid "Visits: %d"
 msgstr "Визиты: %d"
+
+msgid "Water edge"
+msgstr "Кромка воды"
 
 msgid "Welcome 2 new residents"
 msgstr "Встретьте 2 новых жителей"

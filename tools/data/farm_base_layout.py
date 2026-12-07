@@ -184,8 +184,8 @@ seed = 21
 script = ExtResource("1_cl")
 max_distance = 80.0
 fov = 30.0
-pitch_far = 11.0
-pitch_near = 30.0
+pitch_far = 55.0
+pitch_near = 40.0
 bounds = Rect2(-46, -36, 92, 70)
 ''')
 

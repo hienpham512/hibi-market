@@ -35,7 +35,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -51,6 +51,9 @@ func _ready() -> void:
 	hud.game = game
 	add_child(hud)
 	hud.menu_pressed.connect(_open_menu)
+	hud.turn_pressed.connect(func(direction: int) -> void:
+		if places.has(current):
+			(places[current] as PlaceBase).camera.turn(direction))
 	var sounds := GameSounds.new()
 	sounds.name = "GameSounds"
 	add_child(sounds)
@@ -66,6 +69,13 @@ func _ready() -> void:
 	build.hud = hud
 	build.play = play
 	play.build = build
+	var builder := MarketBuilder.new()
+	builder.name = "MarketBuilder"
+	builder.play = play
+	builder.hud = hud
+	builder.game = game
+	play.builder = builder
+	play.add_child(builder)
 	add_child(play)
 	add_child(build)
 	(places[&"market"] as MarketBase).play = play
@@ -98,6 +108,10 @@ func _ready() -> void:
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--build-demo="):
+			var demo := BuildDemo.new()
+			add_child(demo)
+			demo.run.call_deferred(self, arg.trim_prefix("--build-demo="))
 		if arg.begins_with("--walk-check"):
 			var check := WalkCheck.new()
 			add_child(check)
@@ -183,17 +197,8 @@ func _process(delta: float) -> void:
 func _starter_game() -> void:
 	game.coins = 120
 	game.storehouse = {"rice": 6, "daikon": 3}
-	# the quiet town: Okane-san's vegetable store and two old homes still lived in (Grandma Fumi and Hana); every other
-	# business spot an empty lot (game-flow.md, chapter 2)
-	game.lots = {"vegetable": "vegetable_store"}
-	var layout := load(MarketBase.LAYOUT) as PlaceLayout
-	var near: Array = []
-	for slot: BuildingSlot in layout.buildings:
-		if not ["vegetable", "sweets", "tea"].has(String(slot.id)):
-			near.append(slot)
-	near.sort_custom(func(a: BuildingSlot, b: BuildingSlot) -> bool: return a.position.length() < b.position.length())
-	for i: int in mini(2, near.size()):
-		game.lots[String((near[i] as BuildingSlot).id)] = "home_machiya_a" if i == 0 else "home_machiya_b"
+	# the market built from scratch (D75): the story's ruins and the old road, the first pieces to place for free
+	MarketWorld.seed_new_game(game)
 	game.residents = ["c04_fumi", "c01_hana"]
 
 

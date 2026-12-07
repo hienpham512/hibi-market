@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"ruin_gate"
+display_name = "The old market gate"
+category = 10
+size = Vector2i(3, 1)
+models = PackedStringArray("res://assets/models/world/hero_market_gate.glb")
+cost = 0
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+walkable = true
+fixed = true
+icon = "catalog_gate_small_a"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_notice_board"
+display_name = "Notice board"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/town_notice_board.glb")
+cost = 40
+unlock_level = 2
+cells = PackedStringArray("land", "shore")
+atmosphere = 2
+icon = "catalog_notice_board"
+on_water = false

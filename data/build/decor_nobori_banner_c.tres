@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_nobori_banner_c"
+display_name = "White banner"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/nobori_banner_c.glb")
+cost = 15
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 2
+icon = "catalog_nobori_banner_c"
+on_water = false

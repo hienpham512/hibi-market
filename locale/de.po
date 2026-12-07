@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
+msgid "%d blueprints built"
+msgstr "%d Pläne gebaut"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -108,6 +111,9 @@ msgstr "In jeder Nacht, wenn Laternen stehen"
 msgid "Ao"
 msgstr "Ao"
 
+msgid "Arched taiko bridge"
+msgstr "Gewölbte Taiko-Brücke"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Atmosphäre: Dekorationen locken mehr und seltenere Besucher an"
 
@@ -138,14 +144,41 @@ msgstr "Badehaus"
 msgid "Benji"
 msgstr "Benji"
 
+msgid "Blueprint mode (B): plan for free, build later"
+msgstr "Planmodus (B): kostenlos planen, später bauen"
+
+msgid "Blueprint mode off"
+msgstr "Planmodus aus"
+
+msgid "Blueprint mode: plan for free, then build"
+msgstr "Planmodus: kostenlos planen, dann bauen"
+
+msgid "Boardwalk"
+msgstr "Holzsteg"
+
+msgid "Boats"
+msgstr "Boote"
+
+msgid "Boats go on the water"
+msgstr "Boote gehören aufs Wasser"
+
 msgid "Bonsai pot"
 msgstr "Bonsai"
+
+msgid "Both ends on land, water between"
+msgstr "Beide Enden an Land, Wasser dazwischen"
 
 msgid "Breezy nights"
 msgstr "Windige Nächte"
 
+msgid "Brick path"
+msgstr "Ziegelweg"
+
 msgid "Brick tiles"
 msgstr "Ziegelpflaster"
+
+msgid "Bridges"
+msgstr "Brücken"
 
 msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
 msgstr "Bring Leben in jede Ecke: Stände, Spiele, Musik. Die Geister lieben lebhafte Straßen."
@@ -161,6 +194,9 @@ msgstr "Baue 3 Attraktionen"
 
 msgid "Build a home"
 msgstr "Baue ein Haus"
+
+msgid "Build all blueprints"
+msgstr "Alle Pläne bauen"
 
 msgid "Build houses on the empty lots. People will come back to live by the lake."
 msgstr "Bau Häuser auf den leeren Grundstücken. Die Leute werden zurückkommen und am See wohnen."
@@ -180,6 +216,9 @@ msgstr "Baue den Süßwarenladen auf ein leeres Grundstück"
 msgid "Build the tea house"
 msgstr "Baue das Teehaus"
 
+msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
+msgstr "Bauen: wählen, klicken zum Setzen · R drehen · Teil anklicken zum Bewegen · Entf einlagern · G fertig"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Gebäude kann man versetzen, aber nicht einlagern."
 
@@ -194,6 +233,9 @@ msgstr "Kauf zuerst dieses Land."
 
 msgid "Cabbage"
 msgstr "Kohl"
+
+msgid "Can't stand here"
+msgstr "Kann hier nicht stehen"
 
 msgid "Captain Funaki"
 msgstr "Kapitän Funaki"
@@ -212,6 +254,9 @@ msgstr "Figuren"
 
 msgid "Charm shop"
 msgstr "Amulettladen"
+
+msgid "Charm stall"
+msgstr "Amulettstand"
 
 msgid "Cheap"
 msgstr "Günstig"
@@ -239,6 +284,9 @@ msgstr "Klare, kalte Nächte am See"
 
 msgid "Clear weather, river views"
 msgstr "Klares Wetter, Blick auf den Fluss"
+
+msgid "Click a plot on the map to buy it. The overlay shows their prices."
+msgstr "Klick ein Grundstück auf der Karte, um es zu kaufen. Die Übersicht zeigt die Preise."
 
 msgid "Click to continue"
 msgstr "Klicken zum Fortfahren"
@@ -309,6 +357,9 @@ msgstr "Morgendämmerung"
 msgid "Day %d"
 msgstr "Tag %d"
 
+msgid "Day / night preview (N)"
+msgstr "Tag / Nacht-Vorschau (N)"
+
 msgid "Day customers"
 msgstr "Gäste am Tag"
 
@@ -321,11 +372,20 @@ msgstr "Holzdiele"
 msgid "Decorations"
 msgstr "Dekorationen"
 
+msgid "Deep water"
+msgstr "Tiefes Wasser"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Hab ich dir je von dem Köder erzählt, den ich verlor? Der größte Karpfen im See hat ihn."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Hast du gehört? Die Tempelglocke hat letzte Nacht von selbst geläutet. Die Geister sind froh."
+
+msgid "Dirt path"
+msgstr "Erdweg"
+
+msgid "Done (G)"
+msgstr "Fertig (G)"
 
 msgid "Ducks"
 msgstr "Enten"
@@ -456,11 +516,17 @@ msgstr "Opa Genzo"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Opa Genzo kam heute Morgen auf seine Tasse. Er sagt, sie schmeckt wie früher."
 
+msgid "Grass"
+msgstr "Gras"
+
 msgid "Grass tile"
 msgstr "Rasenstück"
 
 msgid "Gravel"
 msgstr "Kies"
+
+msgid "Gravel garden"
+msgstr "Kiesgarten"
 
 msgid "Green tea"
 msgstr "Grüner Tee"
@@ -522,6 +588,9 @@ msgstr "Hinweis: %s"
 msgid "Hiro"
 msgstr "Hiro"
 
+msgid "Homes"
+msgstr "Häuser"
+
 msgid "Hydrangea"
 msgstr "Hortensie"
 
@@ -573,6 +642,9 @@ msgstr "Imo-Yōkan"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Früher, wenn die Laternen brannten, kamen nachts die Geister zum Markt."
 
+msgid "Inari shrine"
+msgstr "Inari-Schrein"
+
 msgid "Indigo banner"
 msgstr "Indigobanner"
 
@@ -581,6 +653,12 @@ msgstr "Ishida"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
+
+msgid "It would block a path"
+msgstr "Es würde einen Weg blockieren"
+
+msgid "Its front needs a path"
+msgstr "Vorne muss ein Weg sein"
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -666,8 +744,14 @@ msgstr "Kyūsu"
 msgid "Lady Byakko"
 msgstr "Herrin Byakko"
 
+msgid "Land"
+msgstr "Land"
+
 msgid "Language"
 msgstr "Sprache"
+
+msgid "Lantern boat stall"
+msgstr "Laternenboot-Stand"
 
 msgid "Lantern shop"
 msgstr "Laternenladen"
@@ -689,6 +773,9 @@ msgstr "Spät in der Nacht, Lieblingsplätze der Katzen"
 
 msgid "Legendary"
 msgstr "Legendär"
+
+msgid "Level %d"
+msgstr "Stufe %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
@@ -807,6 +894,9 @@ msgstr "Nächte mit Bergnebel"
 msgid "Music"
 msgstr "Musik"
 
+msgid "Must touch the land or a pier"
+msgstr "Muss Land oder einen Steg berühren"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Meine Familie will, dass ich Fürst werde. Ich würde lieber Dango verkaufen."
 
@@ -843,6 +933,9 @@ msgstr "Neues Spiel"
 msgid "New land cleared: 4 more plots!"
 msgstr "Neues Land gerodet: 4 Felder mehr!"
 
+msgid "New land! The market can grow here."
+msgstr "Neues Land! Der Markt kann hier wachsen."
+
 msgid "New to try:"
 msgstr "Neu zum Ausprobieren:"
 
@@ -864,6 +957,9 @@ msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kein Platz in den Regalen oder nichts zum Einräumen."
 
+msgid "Noodle house"
+msgstr "Nudelhaus"
+
 msgid "Noodle shop"
 msgstr "Nudelladen"
 
@@ -876,6 +972,9 @@ msgstr "Mittags, großer Hunger"
 msgid "Normal"
 msgstr "Normal"
 
+msgid "Not enough money"
+msgstr "Nicht genug Geld"
+
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
 
@@ -884,6 +983,12 @@ msgstr "Noch nicht getroffen"
 
 msgid "Not possible right now."
 msgstr "Gerade nicht möglich."
+
+msgid "Not your land yet"
+msgstr "Noch nicht dein Land"
+
+msgid "Nothing could be built yet (money, or a path missing)."
+msgstr "Noch nichts baubar (Geld oder Weg fehlt)."
 
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "Nichts für diesen Laden im Lager: baue oder stelle etwas auf dem Hof her."
@@ -927,8 +1032,14 @@ msgstr "Auftrag erfüllt!"
 msgid "Orders"
 msgstr "Aufträge"
 
+msgid "Outside the map"
+msgstr "Außerhalb der Karte"
+
 msgid "Overgrown land: clear 4 more plots"
 msgstr "Verwildertes Land: 4 Felder roden"
+
+msgid "Overlay (O): land, water, paths"
+msgstr "Übersicht (O): Land, Wasser, Wege"
 
 msgid "Pampas grass"
 msgstr "Pampasgras"
@@ -942,8 +1053,26 @@ msgstr "Papa ist wieder gesund! Er will dir selbst danken. Wir kommen morgen zus
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "Papa hat sich heute aufgesetzt! Er hat gefragt, woher der gute Daikon kommt."
 
+msgid "Part of the old town"
+msgstr "Teil der Altstadt"
+
+msgid "Part of the old town: it stays."
+msgstr "Teil der Altstadt: Das bleibt."
+
+msgid "Paths"
+msgstr "Wege"
+
 msgid "Persimmon tree"
 msgstr "Kakibaum"
+
+msgid "Pick up and move (click a piece)"
+msgstr "Aufheben und bewegen (anklicken)"
+
+msgid "Pier"
+msgstr "Steg"
+
+msgid "Pier platform"
+msgstr "Stegplattform"
 
 msgid "Pine tree"
 msgstr "Kiefer"
@@ -959,6 +1088,9 @@ msgstr "Säe 3 Pflanzen auf dem Hof"
 
 msgid "Plaster wall"
 msgstr "Putzmauer"
+
+msgid "Plaza paving"
+msgstr "Platzpflaster"
 
 msgid "Plum tree"
 msgstr "Pflaumenbaum"
@@ -1005,6 +1137,9 @@ msgstr "Rotes Banner"
 msgid "Red-felt bench"
 msgstr "Bank mit rotem Filz"
 
+msgid "Redo (Ctrl+Y)"
+msgstr "Wiederholen (Strg+Y)"
+
 msgid "Reduce motion"
 msgstr "Bewegung reduzieren"
 
@@ -1019,6 +1154,9 @@ msgstr "Wünsche und Aufträge"
 
 msgid "Rest pavilion"
 msgstr "Rastpavillon"
+
+msgid "Restaurants"
+msgstr "Restaurants"
 
 msgid "Resume"
 msgstr "Weiter"
@@ -1044,6 +1182,9 @@ msgstr "Ryokan"
 msgid "Sake shop"
 msgstr "Sakeladen"
 
+msgid "Sake stall"
+msgstr "Sake-Stand"
+
 msgid "Sakura"
 msgstr "Sakura"
 
@@ -1067,6 +1208,9 @@ msgstr "Verkaufe 5 Waren an Kunden"
 
 msgid "Senbei"
 msgstr "Senbei"
+
+msgid "Services"
+msgstr "Einrichtungen"
 
 msgid "Sesame"
 msgstr "Sesam"
@@ -1125,6 +1269,9 @@ msgstr "Da bist du ja. Der Hof deiner Großmutter hat auf dich gewartet."
 msgid "Something is already built here."
 msgstr "Hier steht schon etwas."
 
+msgid "Something is already here"
+msgstr "Hier steht schon etwas"
+
 msgid "Sota"
 msgstr "Sota"
 
@@ -1158,8 +1305,14 @@ msgstr "Steinbecken"
 msgid "Stone bench"
 msgstr "Steinbank"
 
+msgid "Stone bridge"
+msgstr "Steinbrücke"
+
 msgid "Stone lantern"
 msgstr "Steinlaterne"
+
+msgid "Stone path"
+msgstr "Steinweg"
 
 msgid "Stone tiles"
 msgstr "Steinplatten"
@@ -1167,11 +1320,17 @@ msgstr "Steinplatten"
 msgid "Stone wall"
 msgstr "Steinmauer"
 
+msgid "Store (Delete)"
+msgstr "Einlagern (Entf)"
+
 msgid "Store levels (preview)"
 msgstr "Ladenstufen (Vorschau)"
 
 msgid "Storehouse"
 msgstr "Lager"
+
+msgid "Stores"
+msgstr "Läden"
 
 msgid "Story cards"
 msgstr "Geschichtskarten"
@@ -1193,6 +1352,9 @@ msgstr "Süßkartoffel"
 
 msgid "Sweets kitchen"
 msgstr "Süßwarenküche"
+
+msgid "Sweets stall"
+msgstr "Süßwarenstand"
 
 msgid "Sweets store"
 msgstr "Süßwarenladen"
@@ -1230,8 +1392,8 @@ msgstr "Teeblätter"
 msgid "Tea roaster"
 msgstr "Teerösterei"
 
-msgid "Tea store"
-msgstr "Teehaus"
+msgid "Tea stall"
+msgstr "Teestand"
 
 msgid "The Great Lantern Festival"
 msgstr "Das Große Laternenfest"
@@ -1241,6 +1403,9 @@ msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt dei
 
 msgid "The Lantern Ferryman"
 msgstr "Der Laternenfährmann"
+
+msgid "The broken pier"
+msgstr "Der kaputte Steg"
 
 msgid "The first stall"
 msgstr "Der erste Stand"
@@ -1254,11 +1419,26 @@ msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt (市): Okane-sa
 msgid "The merchant boat"
 msgstr "Das Händlerboot"
 
+msgid "The old bridge"
+msgstr "Die alte Brücke"
+
+msgid "The old market gate"
+msgstr "Das alte Markttor"
+
+msgid "The old road"
+msgstr "Die alte Straße"
+
+msgid "The old temple"
+msgstr "Der alte Tempel"
+
 msgid "The tea house"
 msgstr "Das Teehaus"
 
 msgid "The temple bell"
 msgstr "Die Tempelglocke"
+
+msgid "The temple gate"
+msgstr "Das Tempeltor"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Läden schlossen, die Leute zogen weg."
@@ -1281,8 +1461,17 @@ msgstr "Tofupresse"
 msgid "Tofu shop"
 msgstr "Tofuladen"
 
+msgid "Tofu stall"
+msgstr "Tofustand"
+
+msgid "Too steep"
+msgstr "Zu steil"
+
 msgid "Toshi"
 msgstr "Toshi"
+
+msgid "Town hall"
+msgstr "Rathaus"
 
 msgid "Town well"
 msgstr "Dorfbrunnen"
@@ -1296,6 +1485,18 @@ msgstr "Reisetage (Fähre)"
 msgid "Tsuru"
 msgstr "Tsuru"
 
+msgid "Turn"
+msgstr "Drehen"
+
+msgid "Turn (R)"
+msgstr "Drehen (R)"
+
+msgid "Turn the view left (Q)"
+msgstr "Ansicht nach links drehen (Q)"
+
+msgid "Turn the view right (E)"
+msgstr "Ansicht nach rechts drehen (E)"
+
 msgid "Tōrō"
 msgstr "Tōrō"
 
@@ -1307,6 +1508,12 @@ msgstr "Ume"
 
 msgid "Uncommon"
 msgstr "Ungewöhnlich"
+
+msgid "Undo (Ctrl+Z)"
+msgstr "Rückgängig (Strg+Z)"
+
+msgid "Unlocks at a higher level"
+msgstr "Wird auf höherer Stufe freigeschaltet"
 
 msgid "Unlocks at a higher market level."
 msgstr "Wird auf einer höheren Marktstufe freigeschaltet."
@@ -1323,6 +1530,9 @@ msgstr "Verbessert!"
 msgid "Usagi"
 msgstr "Usagi"
 
+msgid "Vegetable stall"
+msgstr "Gemüsestand"
+
 msgid "Vegetable store"
 msgstr "Gemüseladen"
 
@@ -1331,6 +1541,9 @@ msgstr "Dorfvorsteher Kuroda"
 
 msgid "Visits: %d"
 msgstr "Besuche: %d"
+
+msgid "Water edge"
+msgstr "Uferrand"
 
 msgid "Welcome 2 new residents"
 msgstr "Begrüße 2 neue Bewohner"

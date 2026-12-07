@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_koi_pond_a"
+display_name = "Koi pond"
+category = 9
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/koi_pond_a.glb")
+cost = 120
+unlock_level = 5
+cells = PackedStringArray("land", "shore")
+atmosphere = 7
+icon = "catalog_koi_pond_a"
+on_water = false

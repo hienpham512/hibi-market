@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "%d blueprints built"
+msgstr "설계도 %d개 완성"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -108,6 +111,9 @@ msgstr "어느 밤이든, 등롱을 두면"
 msgid "Ao"
 msgstr "아오"
 
+msgid "Arched taiko bridge"
+msgstr "아치형 다이코 다리"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
 
@@ -138,14 +144,41 @@ msgstr "목욕탕"
 msgid "Benji"
 msgstr "벤지"
 
+msgid "Blueprint mode (B): plan for free, build later"
+msgstr "설계도 모드 (B): 무료로 계획, 나중에 건설"
+
+msgid "Blueprint mode off"
+msgstr "설계도 모드 끔"
+
+msgid "Blueprint mode: plan for free, then build"
+msgstr "설계도 모드: 무료로 계획한 뒤 건설"
+
+msgid "Boardwalk"
+msgstr "나무 보도"
+
+msgid "Boats"
+msgstr "배"
+
+msgid "Boats go on the water"
+msgstr "배는 물 위에 놓아요"
+
 msgid "Bonsai pot"
 msgstr "분재"
+
+msgid "Both ends on land, water between"
+msgstr "양 끝은 땅, 가운데는 물"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
 
+msgid "Brick path"
+msgstr "벽돌길"
+
 msgid "Brick tiles"
 msgstr "벽돌 타일"
+
+msgid "Bridges"
+msgstr "다리"
 
 msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
 msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴들은 북적이는 거리를 좋아해요."
@@ -161,6 +194,9 @@ msgstr "명소 3개 짓기"
 
 msgid "Build a home"
 msgstr "집 짓기"
+
+msgid "Build all blueprints"
+msgstr "설계도 모두 건설"
 
 msgid "Build houses on the empty lots. People will come back to live by the lake."
 msgstr "빈 땅에 집을 지으세요. 사람들이 호숫가로 돌아와 살 거예요."
@@ -180,6 +216,9 @@ msgstr "빈 땅에 과자 가게 짓기"
 msgid "Build the tea house"
 msgstr "찻집 짓기"
 
+msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
+msgstr "건설: 고르고 클릭해 놓기 · R 회전 · 놓인 것을 클릭해 이동 · Delete 보관 · G 완료"
+
 msgid "Buildings can be moved, not stored."
 msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
 
@@ -194,6 +233,9 @@ msgstr "먼저 이 땅을 사세요."
 
 msgid "Cabbage"
 msgstr "양배추"
+
+msgid "Can't stand here"
+msgstr "여기에는 놓을 수 없어요"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -212,6 +254,9 @@ msgstr "캐릭터"
 
 msgid "Charm shop"
 msgstr "부적 가게"
+
+msgid "Charm stall"
+msgstr "부적 노점"
 
 msgid "Cheap"
 msgstr "싸게"
@@ -239,6 +284,9 @@ msgstr "호숫가의 맑고 추운 밤"
 
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
+
+msgid "Click a plot on the map to buy it. The overlay shows their prices."
+msgstr "지도의 구획을 클릭해 사요. 가격은 오버레이에 나와요."
 
 msgid "Click to continue"
 msgstr "클릭해서 계속"
@@ -309,6 +357,9 @@ msgstr "새벽"
 msgid "Day %d"
 msgstr "%d일째"
 
+msgid "Day / night preview (N)"
+msgstr "낮 / 밤 미리보기 (N)"
+
 msgid "Day customers"
 msgstr "낮 손님"
 
@@ -321,11 +372,20 @@ msgstr "나무 데크"
 msgid "Decorations"
 msgstr "장식"
 
+msgid "Deep water"
+msgstr "깊은 물"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들이 기뻐해요."
+
+msgid "Dirt path"
+msgstr "흙길"
+
+msgid "Done (G)"
+msgstr "완료 (G)"
 
 msgid "Ducks"
 msgstr "오리"
@@ -456,11 +516,17 @@ msgstr "겐조 할아버지"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "겐조 할아버지가 오늘 아침 한 잔 하러 오셨어요. 옛날 맛이 난대요."
 
+msgid "Grass"
+msgstr "잔디"
+
 msgid "Grass tile"
 msgstr "잔디 타일"
 
 msgid "Gravel"
 msgstr "자갈"
+
+msgid "Gravel garden"
+msgstr "자갈 정원"
 
 msgid "Green tea"
 msgstr "녹차"
@@ -522,6 +588,9 @@ msgstr "힌트: %s"
 msgid "Hiro"
 msgstr "히로"
 
+msgid "Homes"
+msgstr "집"
+
 msgid "Hydrangea"
 msgstr "수국"
 
@@ -573,6 +642,9 @@ msgstr "고구마 양갱"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
+msgid "Inari shrine"
+msgstr "이나리 신사"
+
 msgid "Indigo banner"
 msgstr "남색 깃발"
 
@@ -581,6 +653,12 @@ msgstr "이시다"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
+
+msgid "It would block a path"
+msgstr "길을 막아요"
+
+msgid "Its front needs a path"
+msgstr "앞에 길이 필요해요"
 
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
@@ -666,8 +744,14 @@ msgstr "큐스"
 msgid "Lady Byakko"
 msgstr "뱌코 님"
 
+msgid "Land"
+msgstr "토지"
+
 msgid "Language"
 msgstr "언어"
+
+msgid "Lantern boat stall"
+msgstr "등불 배 노점"
 
 msgid "Lantern shop"
 msgstr "등롱 가게"
@@ -689,6 +773,9 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 
 msgid "Legendary"
 msgstr "전설"
+
+msgid "Level %d"
+msgstr "레벨 %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
@@ -807,6 +894,9 @@ msgstr "산안개 낀 밤"
 msgid "Music"
 msgstr "음악"
 
+msgid "Must touch the land or a pier"
+msgstr "땅이나 부두에 닿아야 해요"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "집안에선 제가 영주가 되길 바라요. 전 당고를 팔고 싶은데."
 
@@ -843,6 +933,9 @@ msgstr "새 게임"
 msgid "New land cleared: 4 more plots!"
 msgstr "새 땅 개간: 밭 4개 추가!"
 
+msgid "New land! The market can grow here."
+msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
+
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
 
@@ -864,6 +957,9 @@ msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
+msgid "Noodle house"
+msgstr "국숫집"
+
 msgid "Noodle shop"
 msgstr "국수 가게"
 
@@ -876,6 +972,9 @@ msgstr "정오, 대식가"
 msgid "Normal"
 msgstr "보통"
 
+msgid "Not enough money"
+msgstr "돈이 부족해요"
+
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
 
@@ -884,6 +983,12 @@ msgstr "아직 만나지 못함"
 
 msgid "Not possible right now."
 msgstr "지금은 할 수 없어요."
+
+msgid "Not your land yet"
+msgstr "아직 당신 땅이 아니에요"
+
+msgid "Nothing could be built yet (money, or a path missing)."
+msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
@@ -927,8 +1032,14 @@ msgstr "주문 완료!"
 msgid "Orders"
 msgstr "주문"
 
+msgid "Outside the map"
+msgstr "지도 밖이에요"
+
 msgid "Overgrown land: clear 4 more plots"
 msgstr "풀이 무성한 땅: 밭 4개 개간"
+
+msgid "Overlay (O): land, water, paths"
+msgstr "오버레이 (O): 땅, 물, 길"
 
 msgid "Pampas grass"
 msgstr "억새"
@@ -942,8 +1053,26 @@ msgstr "아빠가 다 나았어요! 직접 고맙다고 하고 싶대요. 내일
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "오늘 아빠가 일어나 앉았어요! 맛있는 무가 어디서 왔냐고 물었어요."
 
+msgid "Part of the old town"
+msgstr "옛 마을의 일부예요"
+
+msgid "Part of the old town: it stays."
+msgstr "옛 마을의 일부라 그대로 둬요."
+
+msgid "Paths"
+msgstr "길"
+
 msgid "Persimmon tree"
 msgstr "감나무"
+
+msgid "Pick up and move (click a piece)"
+msgstr "들어서 이동 (클릭)"
+
+msgid "Pier"
+msgstr "부두"
+
+msgid "Pier platform"
+msgstr "부두 광장"
 
 msgid "Pine tree"
 msgstr "소나무"
@@ -959,6 +1088,9 @@ msgstr "농장에 작물 3개 심기"
 
 msgid "Plaster wall"
 msgstr "회벽 담"
+
+msgid "Plaza paving"
+msgstr "광장 포장"
 
 msgid "Plum tree"
 msgstr "매화나무"
@@ -1005,6 +1137,9 @@ msgstr "붉은 깃발"
 msgid "Red-felt bench"
 msgstr "붉은 천 벤치"
 
+msgid "Redo (Ctrl+Y)"
+msgstr "다시 실행 (Ctrl+Y)"
+
 msgid "Reduce motion"
 msgstr "움직임 줄이기"
 
@@ -1019,6 +1154,9 @@ msgstr "부탁과 주문"
 
 msgid "Rest pavilion"
 msgstr "쉼터 정자"
+
+msgid "Restaurants"
+msgstr "식당"
 
 msgid "Resume"
 msgstr "계속하기"
@@ -1044,6 +1182,9 @@ msgstr "료칸"
 msgid "Sake shop"
 msgstr "술 가게"
 
+msgid "Sake stall"
+msgstr "사케 노점"
+
 msgid "Sakura"
 msgstr "사쿠라"
 
@@ -1067,6 +1208,9 @@ msgstr "손님에게 물건 5개 팔기"
 
 msgid "Senbei"
 msgstr "센베이"
+
+msgid "Services"
+msgstr "시설"
 
 msgid "Sesame"
 msgstr "참깨"
@@ -1125,6 +1269,9 @@ msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
 msgid "Something is already built here."
 msgstr "여기에는 이미 건물이 있어요."
 
+msgid "Something is already here"
+msgstr "이미 무언가 있어요"
+
 msgid "Sota"
 msgstr "소타"
 
@@ -1158,8 +1305,14 @@ msgstr "돌 물그릇"
 msgid "Stone bench"
 msgstr "돌 벤치"
 
+msgid "Stone bridge"
+msgstr "돌다리"
+
 msgid "Stone lantern"
 msgstr "석등"
+
+msgid "Stone path"
+msgstr "돌길"
 
 msgid "Stone tiles"
 msgstr "돌 타일"
@@ -1167,11 +1320,17 @@ msgstr "돌 타일"
 msgid "Stone wall"
 msgstr "돌담"
 
+msgid "Store (Delete)"
+msgstr "보관 (Delete)"
+
 msgid "Store levels (preview)"
 msgstr "가게 레벨 (미리보기)"
 
 msgid "Storehouse"
 msgstr "창고"
+
+msgid "Stores"
+msgstr "가게"
 
 msgid "Story cards"
 msgstr "스토리 카드"
@@ -1193,6 +1352,9 @@ msgstr "고구마"
 
 msgid "Sweets kitchen"
 msgstr "과자 공방"
+
+msgid "Sweets stall"
+msgstr "과자 노점"
 
 msgid "Sweets store"
 msgstr "과자 가게"
@@ -1230,8 +1392,8 @@ msgstr "찻잎"
 msgid "Tea roaster"
 msgstr "차 볶는 공방"
 
-msgid "Tea store"
-msgstr "찻집"
+msgid "Tea stall"
+msgstr "찻집 노점"
 
 msgid "The Great Lantern Festival"
 msgstr "대등롱 축제"
@@ -1241,6 +1403,9 @@ msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이
 
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
+
+msgid "The broken pier"
+msgstr "부서진 부두"
 
 msgid "The first stall"
 msgstr "첫 번째 가게"
@@ -1254,11 +1419,26 @@ msgstr "부엌에서 다시 모찌 냄새가 나요! 시장(市)으로 가져가
 msgid "The merchant boat"
 msgstr "상선"
 
+msgid "The old bridge"
+msgstr "옛 다리"
+
+msgid "The old market gate"
+msgstr "옛 시장 문"
+
+msgid "The old road"
+msgstr "옛길"
+
+msgid "The old temple"
+msgstr "옛 절"
+
 msgid "The tea house"
 msgstr "찻집"
 
 msgid "The temple bell"
 msgstr "절의 종"
+
+msgid "The temple gate"
+msgstr "절의 문"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가게는 문을 닫고 사람들은 떠났지."
@@ -1281,8 +1461,17 @@ msgstr "두부 공방"
 msgid "Tofu shop"
 msgstr "두부 가게"
 
+msgid "Tofu stall"
+msgstr "두부 노점"
+
+msgid "Too steep"
+msgstr "너무 가팔라요"
+
 msgid "Toshi"
 msgstr "토시"
+
+msgid "Town hall"
+msgstr "마을 회관"
 
 msgid "Town well"
 msgstr "마을 우물"
@@ -1296,6 +1485,18 @@ msgstr "여행자의 날 (나룻배)"
 msgid "Tsuru"
 msgstr "츠루"
 
+msgid "Turn"
+msgstr "회전"
+
+msgid "Turn (R)"
+msgstr "회전 (R)"
+
+msgid "Turn the view left (Q)"
+msgstr "시점을 왼쪽으로 (Q)"
+
+msgid "Turn the view right (E)"
+msgstr "시점을 오른쪽으로 (E)"
+
 msgid "Tōrō"
 msgstr "도로"
 
@@ -1307,6 +1508,12 @@ msgstr "우메"
 
 msgid "Uncommon"
 msgstr "드묾"
+
+msgid "Undo (Ctrl+Z)"
+msgstr "실행 취소 (Ctrl+Z)"
+
+msgid "Unlocks at a higher level"
+msgstr "더 높은 레벨에서 해제"
 
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
@@ -1323,6 +1530,9 @@ msgstr "업그레이드 완료!"
 msgid "Usagi"
 msgstr "우사기"
 
+msgid "Vegetable stall"
+msgstr "채소 노점"
+
 msgid "Vegetable store"
 msgstr "채소 가게"
 
@@ -1331,6 +1541,9 @@ msgstr "구로다 촌장"
 
 msgid "Visits: %d"
 msgstr "방문: %d회"
+
+msgid "Water edge"
+msgstr "물가"
 
 msgid "Welcome 2 new residents"
 msgstr "새 주민 2명 맞이하기"

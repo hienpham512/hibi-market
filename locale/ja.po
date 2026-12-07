@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "%d blueprints built"
+msgstr "設計図を%d件建てました"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -108,6 +111,9 @@ msgstr "どの夜でも、提灯を置くと"
 msgid "Ao"
 msgstr "青鬼"
 
+msgid "Arched taiko bridge"
+msgstr "太鼓橋"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
 
@@ -138,14 +144,41 @@ msgstr "銭湯"
 msgid "Benji"
 msgstr "弁二"
 
+msgid "Blueprint mode (B): plan for free, build later"
+msgstr "設計図モード (B)：無料で計画、あとで建てる"
+
+msgid "Blueprint mode off"
+msgstr "設計図モード終了"
+
+msgid "Blueprint mode: plan for free, then build"
+msgstr "設計図モード：無料で計画してから建てる"
+
+msgid "Boardwalk"
+msgstr "板張りの道"
+
+msgid "Boats"
+msgstr "舟"
+
+msgid "Boats go on the water"
+msgstr "舟は水の上に置きます"
+
 msgid "Bonsai pot"
 msgstr "盆栽"
+
+msgid "Both ends on land, water between"
+msgstr "両端は陸、間は水に"
 
 msgid "Breezy nights"
 msgstr "そよ風の夜"
 
+msgid "Brick path"
+msgstr "れんがの道"
+
 msgid "Brick tiles"
 msgstr "れんが敷き"
+
+msgid "Bridges"
+msgstr "橋"
 
 msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
 msgstr "町のすみずみに賑わいを。屋台、遊び、音楽。妖怪は賑やかな通りが大好きなの。"
@@ -161,6 +194,9 @@ msgstr "名物を3つ建てる"
 
 msgid "Build a home"
 msgstr "家を建てる"
+
+msgid "Build all blueprints"
+msgstr "設計図をすべて建てる"
 
 msgid "Build houses on the empty lots. People will come back to live by the lake."
 msgstr "空き地に家を建てなさい。人々はまた湖のそばに住みに戻ってくる。"
@@ -180,6 +216,9 @@ msgstr "空き地にお菓子屋を建てる"
 msgid "Build the tea house"
 msgstr "茶屋を建てる"
 
+msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
+msgstr "建てる：選んでクリックで置く · Rで回す · 置いたものをクリックで移動 · Deleteでしまう · Gで終了"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
 
@@ -194,6 +233,9 @@ msgstr "まずこの土地を買いましょう。"
 
 msgid "Cabbage"
 msgstr "キャベツ"
+
+msgid "Can't stand here"
+msgstr "ここには置けません"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
@@ -212,6 +254,9 @@ msgstr "キャラクター"
 
 msgid "Charm shop"
 msgstr "お守り屋"
+
+msgid "Charm stall"
+msgstr "お守りの屋台"
 
 msgid "Cheap"
 msgstr "安く"
@@ -239,6 +284,9 @@ msgstr "湖のそばの晴れた寒い夜"
 
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
+
+msgid "Click a plot on the map to buy it. The overlay shows their prices."
+msgstr "地図の区画をクリックして買います。値段は重ね表示に出ます。"
 
 msgid "Click to continue"
 msgstr "クリックで続ける"
@@ -309,6 +357,9 @@ msgstr "夜明け"
 msgid "Day %d"
 msgstr "%d日目"
 
+msgid "Day / night preview (N)"
+msgstr "昼 / 夜の確認 (N)"
+
 msgid "Day customers"
 msgstr "昼のお客さま"
 
@@ -321,11 +372,20 @@ msgstr "板敷き"
 msgid "Decorations"
 msgstr "飾り"
 
+msgid "Deep water"
+msgstr "深い水"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "なくした疑似餌の話はしたかな？湖いちばんの大鯉に持っていかれたんだ。"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。妖怪たちが喜んでる。"
+
+msgid "Dirt path"
+msgstr "土の道"
+
+msgid "Done (G)"
+msgstr "終了 (G)"
 
 msgid "Ducks"
 msgstr "カモ"
@@ -456,11 +516,17 @@ msgstr "源蔵おじいちゃん"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "源蔵じいさんが今朝、一杯飲みに来ました。昔の味がするって。"
 
+msgid "Grass"
+msgstr "草地"
+
 msgid "Grass tile"
 msgstr "芝生"
 
 msgid "Gravel"
 msgstr "砂利"
+
+msgid "Gravel garden"
+msgstr "砂利の庭"
 
 msgid "Green tea"
 msgstr "緑茶"
@@ -522,6 +588,9 @@ msgstr "ヒント：%s"
 msgid "Hiro"
 msgstr "浩"
 
+msgid "Homes"
+msgstr "家"
+
 msgid "Hydrangea"
 msgstr "アジサイ"
 
@@ -573,6 +642,9 @@ msgstr "芋ようかん"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
+msgid "Inari shrine"
+msgstr "稲荷神社"
+
 msgid "Indigo banner"
 msgstr "藍ののぼり"
 
@@ -581,6 +653,12 @@ msgstr "石田"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
+
+msgid "It would block a path"
+msgstr "道をふさいでしまいます"
+
+msgid "Its front needs a path"
+msgstr "正面に道が必要です"
 
 msgid "Ittan-momen"
 msgstr "一反木綿"
@@ -666,8 +744,14 @@ msgstr "急須"
 msgid "Lady Byakko"
 msgstr "白狐さま"
 
+msgid "Land"
+msgstr "土地"
+
 msgid "Language"
 msgstr "言語"
+
+msgid "Lantern boat stall"
+msgstr "提灯舟の屋台"
 
 msgid "Lantern shop"
 msgstr "提灯屋"
@@ -689,6 +773,9 @@ msgstr "夜更け、猫のお気に入りの場所"
 
 msgid "Legendary"
 msgstr "伝説"
+
+msgid "Level %d"
+msgstr "レベル%d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
@@ -807,6 +894,9 @@ msgstr "山霧の夜"
 msgid "Music"
 msgstr "音楽"
 
+msgid "Must touch the land or a pier"
+msgstr "陸か桟橋に接していること"
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "家は僕に殿様になれって言う。僕は団子を売るほうがいいのに。"
 
@@ -843,6 +933,9 @@ msgstr "はじめから"
 msgid "New land cleared: 4 more plots!"
 msgstr "新しい土地を開墾：畑が4つ増えました！"
 
+msgid "New land! The market can grow here."
+msgstr "新しい土地！ここにも市を広げられます。"
+
 msgid "New to try:"
 msgstr "新しく試せるもの："
 
@@ -864,6 +957,9 @@ msgstr "今は注文がありません。船がまたすぐ持ってきます。
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
+msgid "Noodle house"
+msgstr "麺処"
+
 msgid "Noodle shop"
 msgstr "麺屋"
 
@@ -876,6 +972,9 @@ msgstr "お昼、大食い"
 msgid "Normal"
 msgstr "ふつう"
 
+msgid "Not enough money"
+msgstr "お金が足りません"
+
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
 
@@ -884,6 +983,12 @@ msgstr "まだ会っていない"
 
 msgid "Not possible right now."
 msgstr "今はできません。"
+
+msgid "Not your land yet"
+msgstr "まだあなたの土地ではありません"
+
+msgid "Nothing could be built yet (money, or a path missing)."
+msgstr "まだ何も建てられません（お金か道が足りません）。"
 
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "蔵にこの店で売れる物がありません。畑で育てるか作りましょう。"
@@ -927,8 +1032,14 @@ msgstr "注文完了！"
 msgid "Orders"
 msgstr "注文"
 
+msgid "Outside the map"
+msgstr "地図の外です"
+
 msgid "Overgrown land: clear 4 more plots"
 msgstr "草ぼうぼうの土地：畑を4つ開墾"
+
+msgid "Overlay (O): land, water, paths"
+msgstr "重ね表示 (O)：土地、水、道"
 
 msgid "Pampas grass"
 msgstr "ススキ"
@@ -942,8 +1053,26 @@ msgstr "パパ、元気になったよ！自分でお礼を言いたいって。
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "今日パパが起き上がったの！おいしい大根はどこのかって聞いてたよ。"
 
+msgid "Part of the old town"
+msgstr "古い町の一部です"
+
+msgid "Part of the old town: it stays."
+msgstr "古い町の一部なので、そのままです。"
+
+msgid "Paths"
+msgstr "道"
+
 msgid "Persimmon tree"
 msgstr "柿の木"
+
+msgid "Pick up and move (click a piece)"
+msgstr "持ち上げて移動（クリック）"
+
+msgid "Pier"
+msgstr "桟橋"
+
+msgid "Pier platform"
+msgstr "桟橋の広場"
 
 msgid "Pine tree"
 msgstr "松の木"
@@ -959,6 +1088,9 @@ msgstr "畑に作物を3つ植える"
 
 msgid "Plaster wall"
 msgstr "漆喰の塀"
+
+msgid "Plaza paving"
+msgstr "広場の石畳"
 
 msgid "Plum tree"
 msgstr "梅の木"
@@ -1005,6 +1137,9 @@ msgstr "赤ののぼり"
 msgid "Red-felt bench"
 msgstr "赤い毛氈の縁台"
 
+msgid "Redo (Ctrl+Y)"
+msgstr "やり直す (Ctrl+Y)"
+
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
@@ -1019,6 +1154,9 @@ msgstr "頼まれごとと注文"
 
 msgid "Rest pavilion"
 msgstr "休憩所"
+
+msgid "Restaurants"
+msgstr "食事処"
 
 msgid "Resume"
 msgstr "つづける"
@@ -1044,6 +1182,9 @@ msgstr "旅館"
 msgid "Sake shop"
 msgstr "酒屋"
 
+msgid "Sake stall"
+msgstr "酒の屋台"
+
 msgid "Sakura"
 msgstr "さくら"
 
@@ -1067,6 +1208,9 @@ msgstr "お客さんに品物を5つ売る"
 
 msgid "Senbei"
 msgstr "せんべい"
+
+msgid "Services"
+msgstr "施設"
 
 msgid "Sesame"
 msgstr "ごま"
@@ -1125,6 +1269,9 @@ msgstr "来てくれたか。おばあさんの畑が君を待っていたよ。
 msgid "Something is already built here."
 msgstr "ここにはもう建物があります。"
 
+msgid "Something is already here"
+msgstr "もう何か置いてあります"
+
 msgid "Sota"
 msgstr "颯太"
 
@@ -1158,8 +1305,14 @@ msgstr "つくばい"
 msgid "Stone bench"
 msgstr "石のベンチ"
 
+msgid "Stone bridge"
+msgstr "石橋"
+
 msgid "Stone lantern"
 msgstr "石灯籠"
+
+msgid "Stone path"
+msgstr "石の道"
 
 msgid "Stone tiles"
 msgstr "石敷き"
@@ -1167,11 +1320,17 @@ msgstr "石敷き"
 msgid "Stone wall"
 msgstr "石垣"
 
+msgid "Store (Delete)"
+msgstr "しまう (Delete)"
+
 msgid "Store levels (preview)"
 msgstr "店のレベル（プレビュー）"
 
 msgid "Storehouse"
 msgstr "蔵"
+
+msgid "Stores"
+msgstr "店"
 
 msgid "Story cards"
 msgstr "ストーリーカード"
@@ -1193,6 +1352,9 @@ msgstr "さつまいも"
 
 msgid "Sweets kitchen"
 msgstr "菓子工房"
+
+msgid "Sweets stall"
+msgstr "お菓子の屋台"
 
 msgid "Sweets store"
 msgstr "甘味処"
@@ -1230,8 +1392,8 @@ msgstr "茶葉"
 msgid "Tea roaster"
 msgstr "焙じ茶工房"
 
-msgid "Tea store"
-msgstr "茶屋"
+msgid "Tea stall"
+msgstr "お茶の屋台"
 
 msgid "The Great Lantern Festival"
 msgstr "大灯籠祭り"
@@ -1241,6 +1403,9 @@ msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはも
 
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "The broken pier"
+msgstr "壊れた桟橋"
 
 msgid "The first stall"
 msgstr "最初の店"
@@ -1254,11 +1419,26 @@ msgstr "台所にまたお餅の香り！市へ持って行って。お金さん
 msgid "The merchant boat"
 msgstr "商い船"
 
+msgid "The old bridge"
+msgstr "古い橋"
+
+msgid "The old market gate"
+msgstr "古い市の門"
+
+msgid "The old road"
+msgstr "古い道"
+
+msgid "The old temple"
+msgstr "古いお寺"
+
 msgid "The tea house"
 msgstr "茶屋"
 
 msgid "The temple bell"
 msgstr "お寺の鐘"
+
+msgid "The temple gate"
+msgstr "お寺の門"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "灯籠祭りがなくなってから、下の町はすっかり静かになった。店は閉まり、人は去っていった。"
@@ -1281,8 +1461,17 @@ msgstr "豆腐工房"
 msgid "Tofu shop"
 msgstr "豆腐屋"
 
+msgid "Tofu stall"
+msgstr "豆腐の屋台"
+
+msgid "Too steep"
+msgstr "急すぎます"
+
 msgid "Toshi"
 msgstr "俊"
+
+msgid "Town hall"
+msgstr "町役場"
 
 msgid "Town well"
 msgstr "町の井戸"
@@ -1296,6 +1485,18 @@ msgstr "旅人の日（渡し舟）"
 msgid "Tsuru"
 msgstr "鶴"
 
+msgid "Turn"
+msgstr "回す"
+
+msgid "Turn (R)"
+msgstr "回す (R)"
+
+msgid "Turn the view left (Q)"
+msgstr "視点を左に回す (Q)"
+
+msgid "Turn the view right (E)"
+msgstr "視点を右に回す (E)"
+
 msgid "Tōrō"
 msgstr "灯籠"
 
@@ -1307,6 +1508,12 @@ msgstr "梅"
 
 msgid "Uncommon"
 msgstr "稀"
+
+msgid "Undo (Ctrl+Z)"
+msgstr "元に戻す (Ctrl+Z)"
+
+msgid "Unlocks at a higher level"
+msgstr "もっと高いレベルで解放"
 
 msgid "Unlocks at a higher market level."
 msgstr "市場レベルが上がると解放されます。"
@@ -1323,6 +1530,9 @@ msgstr "強化しました！"
 msgid "Usagi"
 msgstr "兎"
 
+msgid "Vegetable stall"
+msgstr "八百屋の屋台"
+
 msgid "Vegetable store"
 msgstr "八百屋"
 
@@ -1331,6 +1541,9 @@ msgstr "黒田村長"
 
 msgid "Visits: %d"
 msgstr "来店：%d回"
+
+msgid "Water edge"
+msgstr "水辺"
 
 msgid "Welcome 2 new residents"
 msgstr "新しい住民を2人迎える"

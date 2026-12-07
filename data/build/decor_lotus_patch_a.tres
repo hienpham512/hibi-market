@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_lotus_patch_a"
+display_name = "Lotus"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/world/lotus_patch_a.glb")
+cost = 30
+unlock_level = 4
+cells = PackedStringArray("shallow")
+atmosphere = 3
+icon = "catalog_lotus_patch_a"
+on_water = true

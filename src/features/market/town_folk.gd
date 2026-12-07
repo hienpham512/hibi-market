@@ -28,15 +28,7 @@ var _check: float = 0.0
 
 func _ready() -> void:
 	rng.randomize()
-	var layout: PlaceLayout = market.layout
-	_neighbours.resize(layout.walk_points.size())
-	for i: int in _neighbours.size():
-		_neighbours[i] = PackedInt32Array()
-	for k: int in range(0, layout.walk_links.size() - 1, 2):
-		var a: int = layout.walk_links[k]
-		var b: int = layout.walk_links[k + 1]
-		_neighbours[a].append(b)
-		_neighbours[b].append(a)
+	_read_network()
 	for file: String in ResourceLoader.list_directory(CHARACTERS):
 		if not file.ends_with(".tres"):
 			continue
@@ -47,9 +39,37 @@ func _ready() -> void:
 			_night_ids.append(id)
 
 
+## The streets as they are now (the player builds them: the network changes, D75); everyone steps onto the nearest
+## point of the new network.
+func _read_network() -> void:
+	var layout: PlaceLayout = market.layout
+	_network_size = layout.walk_points.size()
+	_network_links = layout.walk_links.size()
+	_neighbours.clear()
+	_neighbours.resize(layout.walk_points.size())
+	for i: int in _neighbours.size():
+		_neighbours[i] = PackedInt32Array()
+	for k: int in range(0, layout.walk_links.size() - 1, 2):
+		var a: int = layout.walk_links[k]
+		var b: int = layout.walk_links[k + 1]
+		_neighbours[a].append(b)
+		_neighbours[b].append(a)
+	for c: Variant in folk.keys():
+		if is_instance_valid(c) and _network_size > 0:
+			var near: int = layout.nearest_point(Vector2((c as Node3D).position.x, (c as Node3D).position.z))
+			folk[c].at = near
+			folk[c].to = near
+
+
+var _network_size: int = -1
+var _network_links: int = -1
+
+
 func _process(delta: float) -> void:
 	if market.layout == null or market.layout.walk_points.is_empty():
 		return
+	if market.layout.walk_points.size() != _network_size or market.layout.walk_links.size() != _network_links:
+		_read_network()
 	_check -= delta
 	if _check <= 0.0:
 		_check = 1.5

@@ -1,0 +1,69 @@
+class_name BuildPieceData
+extends Resource
+## A piece the player places on the market's grid (D75, game-flow.md section 9.2): a ground or path tile, a water-edge
+## tile, a bridge, a stall, a store, a restaurant, a boat stall, a home, a service or a decoration. Data only
+## (data/build/<id>.tres, written by tools/data/build_pieces.py); the rules in MarketGrid read it.
+
+enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME, SERVICE, DECORATION, RUIN }
+
+@export var id: StringName = &""
+@export var display_name: String = ""
+@export var category: Category = Category.DECORATION
+## Footprint in grid cells (2 m), before turning: x across, y deep (the front is the +y side).
+@export var size: Vector2i = Vector2i.ONE
+## The model for each level (res:// paths); one for most pieces.
+@export var models: PackedStringArray = PackedStringArray()
+@export var cost: int = 10
+@export var unlock_level: int = 1
+## Which fixed cells it may cover: "land", "shore", "shallow", "deep" (bridges: the ends on land, the middle any).
+@export var cells: PackedStringArray = PackedStringArray(["land"])
+## People walk on it (paths, boardwalks, piers, bridges).
+@export var walkable: bool = false
+## Its front must touch a walkable cell (stalls, stores, restaurants, homes, services).
+@export var needs_path: bool = false
+## A bridge: both ends on land or shore, the middle over water.
+@export var bridge: bool = false
+## A ground tile: a flat layer under other pieces' feet (does not block decorations from standing on it? no: one per cell).
+@export var ground: bool = false
+## The town building it acts as (TownBuildingData id: a shop that sells, a home with residents, an attraction).
+@export var town: StringName = &""
+@export var atmosphere: int = 0
+@export var icon: String = ""
+## Placed by the game (the story's ruins, the old road): never moved or stored.
+@export var fixed: bool = false
+## Lifted to the water's surface (piers, boardwalks, boat stalls over water).
+@export var on_water: bool = false
+
+
+## The footprint's cells for a turn (0..3, 90° steps), with `at` its first corner.
+func footprint(at: Vector2i, turn: int) -> Array[Vector2i]:
+	var s: Vector2i = size if turn % 2 == 0 else Vector2i(size.y, size.x)
+	var out: Array[Vector2i] = []
+	for y: int in s.y:
+		for x: int in s.x:
+			out.append(at + Vector2i(x, y))
+	return out
+
+
+func turned_size(turn: int) -> Vector2i:
+	return size if turn % 2 == 0 else Vector2i(size.y, size.x)
+
+
+## The cells just in front (the side people come from): for turn 0 the row past +y; turned with the piece.
+func front_cells(at: Vector2i, turn: int) -> Array[Vector2i]:
+	var s: Vector2i = turned_size(turn)
+	var out: Array[Vector2i] = []
+	match turn % 4:
+		0:
+			for x: int in s.x:
+				out.append(at + Vector2i(x, s.y))
+		1:
+			for y: int in s.y:
+				out.append(at + Vector2i(-1, y))
+		2:
+			for x: int in s.x:
+				out.append(at + Vector2i(x, -1))
+		3:
+			for y: int in s.y:
+				out.append(at + Vector2i(s.x, y))
+	return out
