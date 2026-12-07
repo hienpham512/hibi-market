@@ -180,8 +180,20 @@ func _process(delta: float) -> void:
 
 ## A new player's start: some coins, a few seeds' worth, rice and daikon to begin with.
 func _starter_game() -> void:
-	game.coins = 80
+	game.coins = 120
 	game.storehouse = {"rice": 6, "daikon": 3}
+	# the quiet town: Okane-san's vegetable store and two old homes still lived in (Grandma Fumi and Hana); every other
+	# business spot an empty lot (game-flow.md, chapter 2)
+	game.lots = {"vegetable": "vegetable_store"}
+	var layout := load(MarketBase.LAYOUT) as PlaceLayout
+	var near: Array = []
+	for slot: BuildingSlot in layout.buildings:
+		if not ["vegetable", "sweets", "tea"].has(String(slot.id)):
+			near.append(slot)
+	near.sort_custom(func(a: BuildingSlot, b: BuildingSlot) -> bool: return a.position.length() < b.position.length())
+	for i: int in mini(2, near.size()):
+		game.lots[String((near[i] as BuildingSlot).id)] = "home_machiya_a" if i == 0 else "home_machiya_b"
+	game.residents = ["c04_fumi", "c01_hana"]
 
 
 func _notification(what: int) -> void:

@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 	_next_in -= delta
 	if _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0)  # (atmosphere draws more)
-		if walking.size() < MAX_VISITORS:
+		if walking.size() < max_visitors():
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null:
 				spawn(profile)
@@ -53,8 +53,21 @@ func _process(delta: float) -> void:
 		_advance(c, walking[c], delta)
 
 
-## A customer for now: spirits at night, humans by day, weighted by their tier's base share.
+## How many customers walk the town at once: more residents, more customers (game-flow.md section 2).
+func max_visitors() -> int:
+	if market == null or market.game == null:
+		return MAX_VISITORS
+	return clampi(2 + market.game.residents.size(), 2, 16)
+
+
+## A customer for now: spirits at night, humans by day, weighted by their tier's base share. By day, mostly the
+## town's residents; travellers too, more of them with more atmosphere.
 func pick_profile(night: bool) -> CustomerProfile:
+	if not night and market != null and market.game != null and not market.game.residents.is_empty() and rng.randf() < 0.7:
+		var homes: Array = profiles.filter(func(p: CustomerProfile) -> bool:
+			return market.game.residents.has(String(p.id)) and not market.present_ids.has(p.character.id))
+		if not homes.is_empty():
+			return homes[rng.randi() % homes.size()]
 	var here: Array[CustomerProfile] = []
 	for v: Dictionary in walking.values():
 		here.append(v.profile)

@@ -29,7 +29,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -139,7 +139,7 @@ func _stock(r: BackendRequest) -> BackendResult:
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
 	var store_level: int = int(r.payload.get("level", 1))
-	if item == null or String(item.store) != store or n <= 0:
+	if item == null or String(item.store) != game.family_of(store) or n <= 0:
 		return _no(&"wrong_store")
 	n = mini(n, game.count(item.id))
 	n = mini(n, GameState.store_capacity(store_level) - game.stock_total(StringName(store)))
@@ -336,3 +336,47 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"seconds": away, "sold": sold, "earned": earned}
 	return out
+
+
+## A building on an empty lot of the town (game-flow.md section 2): its cost from coins; the lot must be empty, the
+## building unlocked and under its limit.
+func _build_lot(r: BackendRequest) -> BackendResult:
+	var slot := String(r.payload.get("slot", ""))
+	var t: TownBuildingData = game.town_types.get(StringName(r.payload.get("type", ""))) as TownBuildingData
+	if slot.is_empty() or t == null:
+		return _no(&"bad_request")
+	if game.lots.has(slot):
+		return _no(&"lot_taken")
+	if t.unlock_level > game.level:
+		return _no(&"locked")
+	if t.limit > 0 and game.count_built(t.id) >= t.limit:
+		return _no(&"limit")
+	if game.coins < t.cost:
+		return _no(&"not_enough_coins")
+	game.coins -= t.cost
+	game.lots[slot] = String(t.id)
+	game.building_levels["market:" + slot] = 1
+	game.add_xp(10 + t.cost / 20)
+	game.record(&"build")
+	if t.kind == TownBuildingData.Kind.HOME:
+		game.next_move_in = mini(game.next_move_in, game.now() + 8)
+	return _ok()
+
+
+## A new resident: a day customer who isn't one yet, while the homes have room.
+func _move_in(r: BackendRequest) -> BackendResult:
+	var profile := String(r.payload.get("profile", ""))
+	if profile.is_empty() or game.residents.has(profile):
+		return _no(&"bad_request")
+	if game.residents.size() >= game.housing():
+		return _no(&"no_room")
+	if game.now() < game.next_move_in:
+		return _no(&"not_ready")
+	game.residents.append(profile)
+	game.next_move_in = game.now() + MOVE_IN_SECONDS
+	game.add_xp(8)
+	game.record(&"resident")
+	return _ok()
+
+
+const MOVE_IN_SECONDS: int = 45

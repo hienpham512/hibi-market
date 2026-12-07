@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"yakitori"
+display_name = "Yakitori stall"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/stall_yakitori_lv1.glb", "res://assets/models/world/stall_yakitori_lv2.glb", "res://assets/models/world/stall_yakitori_lv3.glb")
+cost = 150
+unlock_level = 1
+sells = &""
+residents = 0
+appeal = 3
+keeper = &""
+icon = "town_yakitori"
+limit = 0

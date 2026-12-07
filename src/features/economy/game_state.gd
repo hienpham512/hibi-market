@@ -15,6 +15,7 @@ signal happened(kind: StringName, amount: int)
 const SAVE_EVERY: float = 20.0
 const ITEMS: String = "res://data/items"
 const RECIPES: String = "res://data/recipes"
+const TOWN: String = "res://data/town"
 
 var coins: int = 80
 var fox: int = 0
@@ -36,11 +37,15 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # store id -> -1 cheap, 0 normal, 1 dear
+var lots: Dictionary = {}             # market slot id -> town building id (what the player built there)
+var residents: Array = []             # customer profile ids who live in the town's homes
+var next_move_in: int = 0             # UTC: when the next resident may move in
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
 var items: Dictionary = {}            # id -> ItemData
 var recipes: Dictionary = {}          # id -> RecipeData
+var town_types: Dictionary = {}       # id -> TownBuildingData
 var _save_in: float = SAVE_EVERY
 var saving: bool = true
 
@@ -54,6 +59,10 @@ func load_data() -> void:
 		var item := load(ITEMS.path_join(file)) as ItemData
 		if item != null:
 			items[item.id] = item
+	for file: String in ResourceLoader.list_directory(TOWN):
+		var t := load(TOWN.path_join(file)) as TownBuildingData
+		if t != null:
+			town_types[t.id] = t
 	for file: String in ResourceLoader.list_directory(RECIPES):
 		var r := load(RECIPES.path_join(file)) as RecipeData
 		if r != null:
@@ -125,6 +134,35 @@ static func upgrade_cost(at_level: int) -> Dictionary:
 	return {"coins": int(60 * pow(at_level, 1.8)), "fox": 0 if at_level < 2 else at_level * 2}
 
 
+## What was built on a lot (null: still empty).
+func lot_type(slot_id: StringName) -> TownBuildingData:
+	return town_types.get(StringName(String(lots.get(String(slot_id), "")))) as TownBuildingData
+
+
+## A store's family of goods: what its town building sells (the slot's own id for the old stores).
+func family_of(store: String) -> String:
+	var t: TownBuildingData = lot_type(StringName(store))
+	return String(t.sells) if t != null and t.kind == TownBuildingData.Kind.SHOP else store
+
+
+## How many people the town's homes can house.
+func housing() -> int:
+	var total: int = 0
+	for slot_id: Variant in lots:
+		var t: TownBuildingData = lot_type(StringName(slot_id))
+		if t != null:
+			total += t.residents_at(building_level(&"market", StringName(slot_id), 1))
+	return total
+
+
+func count_built(type_id: StringName) -> int:
+	var n: int = 0
+	for v: Variant in lots.values():
+		if StringName(v) == type_id:
+			n += 1
+	return n
+
+
 func place_edits(place: StringName) -> Dictionary:
 	if not edits.has(place):
 		edits[place] = {"pieces": {}, "added": [], "buildings": {}, "stalls": []}
@@ -141,7 +179,8 @@ func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "saved_at": now()}
+		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_move_in": next_move_in}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -165,6 +204,9 @@ func from_dict(d: Dictionary) -> void:
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
 	saved_at = int(d.get("saved_at", 0))
+	lots = d.get("lots", lots)
+	residents = d.get("residents", residents)
+	next_move_in = int(d.get("next_move_in", 0))
 
 
 static func _ints(d: Variant) -> Dictionary:

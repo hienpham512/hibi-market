@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi\n"
 
+msgid "%s is built!"
+msgstr "Đã xây xong %s!"
+
+msgid "%s moved into town!"
+msgstr "%s đã chuyển đến thị trấn!"
+
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
@@ -105,6 +111,9 @@ msgstr "Mành tre"
 msgid "Barrels"
 msgstr "Thùng gỗ"
 
+msgid "Bathhouse"
+msgstr "Nhà tắm công cộng"
+
 msgid "Benji"
 msgstr "Benji"
 
@@ -195,6 +204,9 @@ msgstr "Thường"
 msgid "Continue"
 msgstr "Tiếp tục"
 
+msgid "Corner house"
+msgstr "Nhà góc phố"
+
 msgid "Cow"
 msgstr "Bò"
 
@@ -251,6 +263,9 @@ msgstr "Đá viền"
 
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Empty lot: what shall we build?"
+msgstr "Đất trống: xây gì đây?"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Trống. Hãy trồng trên ruộng ở trang trại, rồi làm hàng trong xưởng."
@@ -317,6 +332,9 @@ msgstr "Chỉ vào đêm trăng tròn"
 
 msgid "Garden gate"
 msgstr "Cổng vườn"
+
+msgid "Garden house"
+msgstr "Nhà có vườn"
 
 msgid "Geta"
 msgstr "Geta"
@@ -825,6 +843,9 @@ msgstr "Miếu ven đường"
 msgid "Ryo"
 msgstr "Ryo"
 
+msgid "Ryokan inn"
+msgstr "Lữ quán ryokan"
+
 msgid "Sake shop"
 msgstr "Tiệm rượu sake"
 
@@ -873,6 +894,9 @@ msgstr "Shizu"
 msgid "Shop"
 msgstr "Cửa hàng"
 
+msgid "Shop-house"
+msgstr "Nhà phố"
+
 msgid "Shrine decorations"
 msgstr "Đồ trang trí đền"
 
@@ -887,6 +911,9 @@ msgstr "Cây nhỏ"
 
 msgid "Snow lantern"
 msgstr "Đèn ngắm tuyết"
+
+msgid "Something is already built here."
+msgstr "Ở đây đã có công trình."
 
 msgid "Sota"
 msgstr "Sota"
@@ -984,6 +1011,9 @@ msgstr "Ghế trà"
 msgid "Tea hedge"
 msgstr "Hàng rào chè"
 
+msgid "Tea house"
+msgstr "Quán trà"
+
 msgid "Tea leaves"
 msgstr "Lá trà"
 
@@ -995,6 +1025,12 @@ msgstr "Quán trà"
 
 msgid "The Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
+
+msgid "The homes are full: build another home."
+msgstr "Nhà đã đầy: hãy xây thêm nhà."
+
+msgid "The town has one already."
+msgstr "Thị trấn đã có rồi."
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
@@ -1013,6 +1049,9 @@ msgstr "Toshi"
 
 msgid "Town well"
 msgstr "Giếng làng"
+
+msgid "Townhouse"
+msgstr "Nhà machiya"
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
@@ -1112,6 +1151,39 @@ msgstr "Yuki"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "home for %d residents"
+msgstr "nhà cho %d cư dân"
+
+msgid "sells your %s"
+msgstr "bán %s của bạn"
+
+msgid "sweet treats"
+msgstr "bánh kẹo"
+
+msgid "sweets"
+msgstr "bánh kẹo"
+
+msgid "tea"
+msgstr "trà"
+
+msgid "teas"
+msgstr "trà"
+
+msgid "tofu"
+msgstr "đậu phụ"
+
+msgid "tofu goods"
+msgstr "món đậu phụ"
+
+msgid "vegetable"
+msgstr "rau"
+
+msgid "vegetables"
+msgstr "rau củ"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "khách trả chút tiền, +%d bầu không khí"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

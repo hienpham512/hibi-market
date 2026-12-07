@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"sento"
+display_name = "Bathhouse"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/town_sento.glb")
+cost = 500
+unlock_level = 8
+sells = &""
+residents = 0
+appeal = 8
+keeper = &""
+icon = "town_sento"
+limit = 1

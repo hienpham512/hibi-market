@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"pottery"
+display_name = "Pottery stall"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/stall_pottery_lv1.glb", "res://assets/models/world/stall_pottery_lv2.glb", "res://assets/models/world/stall_pottery_lv3.glb")
+cost = 380
+unlock_level = 7
+sells = &""
+residents = 0
+appeal = 4
+keeper = &""
+icon = "town_pottery"
+limit = 0

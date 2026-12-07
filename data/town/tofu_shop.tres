@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"tofu_shop"
+display_name = "Tofu shop"
+kind = 0
+levels = PackedStringArray("res://assets/models/world/store_tofu_lv1.glb", "res://assets/models/world/store_tofu_lv2.glb", "res://assets/models/world/store_tofu_lv3.glb")
+cost = 240
+unlock_level = 2
+sells = &"tofu"
+residents = 0
+appeal = 2
+keeper = &"s04_jiro"
+icon = "town_tofu_shop"
+limit = 0

@@ -553,3 +553,9 @@ interface, phases). Phase 1, done here:
   promenade ring moved to the dry promenade, benches face it, the central lane goes between the stores, the canal
   corners, buyers come straight to a counter outside the footprint, townsfolk keep within 0.5 m of the street line.
   From about 350 bad samples to under 40 in the market; the farm's are left for the farm rebuild (phase 3).
+- (D70, phase 2) **The town on lots**: every business spot in the market is a lot; a new game starts with Okane-san's
+  vegetable store, two homes (Grandma Fumi, Hana) and empty building sites (`town_lot.glb`). Click a lot: build a
+  shop (sells one family of the farm's goods: vegetables, sweets, tea, tofu; its keeper restocks it from the
+  storehouse), a home (residents move in: day customers who come back every day; more residents, more customers)
+  or an attraction (visitors pay a little, atmosphere). 29 kinds (`data/town`, `tools/data/town_buildings.py`).
+  Requests `build_lot` and `move_in` (rule 6). Tofu and aburaage are now their own family (the tofu shop).

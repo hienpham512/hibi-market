@@ -68,7 +68,14 @@ func _run() -> void:
 			var path: String = String(e.get("model", "")) if String(e.kind) == "decor" else String((e.get("levels", [""]) as Array)[0])
 			if not path.is_empty() and ResourceLoader.exists(path):
 				jobs.append([path, "catalog_" + String(e.id)])
+	for file: String in ResourceLoader.list_directory("res://data/town"):  # (the build bubble's pictures: town_<id>)
+		var t := load("res://data/town".path_join(file)) as TownBuildingData
+		if t != null and not t.levels.is_empty() and ResourceLoader.exists(t.levels[0]):
+			jobs.append([t.levels[0], "town_" + String(t.id)])
+	jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
 	for job: Array in jobs:
+		if not ResourceLoader.exists(String(job[0])):
+			continue
 		var scene := load(String(job[0])) as PackedScene
 		if scene == null:
 			continue

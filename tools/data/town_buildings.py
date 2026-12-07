@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Writes data/town/<id>.tres (TownBuildingData): what can be built on the town's lots (docs/game-flow.md).
+
+  python3 tools/data/town_buildings.py
+"""
+import os
+
+W = "res://assets/models/world/"
+
+
+def lv(base, n):
+    return [f"{W}{base}_lv{i}.glb" for i in range(1, n + 1)]
+
+
+# id, name, kind, levels, cost, unlock, sells, residents, appeal, keeper, icon, limit
+B = [
+    # shops: they sell the farm's goods (their keeper restocks from the storehouse)
+    ("vegetable_store", "Vegetable store", "SHOP", lv("store_vegetable", 4), 60, 1, "vegetable", 0, 2, "s01_okane", "", 0),
+    ("sweets_store", "Sweets store", "SHOP", lv("store_sweets", 4), 120, 1, "sweets", 0, 2, "s02_momo", "", 0),
+    ("tea_store", "Tea house", "SHOP", lv("store_tea", 4), 220, 2, "tea", 0, 3, "s03_shizu", "", 0),
+    ("tofu_shop", "Tofu shop", "SHOP", lv("store_tofu", 3), 240, 2, "tofu", 0, 2, "s04_jiro", "", 0),
+    ("dango_cafe", "Dango café", "SHOP", lv("town_dango_shop", 3), 320, 3, "sweets", 0, 4, "", "", 0),
+    ("taiyaki_stall", "Taiyaki stall", "SHOP", lv("stall_taiyaki", 3), 200, 4, "sweets", 0, 3, "", "", 0),
+    # homes: residents move in (the daily customers)
+    ("home_machiya_a", "Townhouse", "HOME", [W + "town_machiya_a.glb"], 80, 1, "", 2, 1, "", "", 0),
+    ("home_machiya_b", "Shop-house", "HOME", [W + "town_machiya_b.glb"], 110, 1, "", 2, 1, "", "", 0),
+    ("home_machiya_c", "Garden house", "HOME", [W + "town_machiya_c.glb"], 150, 2, "", 3, 2, "", "", 0),
+    ("home_machiya_d", "Corner house", "HOME", [W + "town_machiya_d.glb"], 200, 3, "", 3, 2, "", "", 0),
+    ("ryokan", "Ryokan inn", "HOME", [W + "town_ryokan.glb"], 600, 6, "", 6, 5, "", "", 1),
+    # attractions: a little from every visitor, and atmosphere
+    ("yakitori", "Yakitori stall", "ATTRACTION", lv("stall_yakitori", 3), 150, 1, "", 0, 3, "", "", 0),
+    ("takoyaki", "Takoyaki stall", "ATTRACTION", lv("stall_takoyaki", 3), 150, 2, "", 0, 3, "", "", 0),
+    ("oden", "Oden stall", "ATTRACTION", lv("stall_oden", 3), 180, 2, "", 0, 3, "", "", 0),
+    ("goldfish", "Goldfish scooping", "ATTRACTION", lv("stall_goldfish", 3), 220, 3, "", 0, 4, "", "", 0),
+    ("flowers", "Flower stall", "ATTRACTION", lv("stall_flowers", 3), 180, 3, "", 0, 4, "", "", 0),
+    ("masks", "Mask stall", "ATTRACTION", lv("stall_masks", 3), 240, 4, "", 0, 4, "", "", 0),
+    ("umbrella", "Umbrella shop", "ATTRACTION", lv("store_umbrella", 3), 240, 4, "", 0, 3, "s08_kiku", "", 0),
+    ("noodle", "Noodle shop", "ATTRACTION", lv("town_noodle_shop", 3), 300, 4, "", 0, 4, "s05_ryo", "", 0),
+    ("fishmonger", "Fishmonger", "ATTRACTION", lv("store_fishmonger", 3), 220, 3, "", 0, 3, "s06_masa", "", 0),
+    ("sushi", "Sushi stall", "ATTRACTION", lv("stall_sushi", 3), 320, 5, "", 0, 4, "", "", 0),
+    ("fans_kites", "Fans and kites", "ATTRACTION", lv("stall_fans_kites", 3), 300, 5, "", 0, 4, "", "", 0),
+    ("lantern_shop", "Lantern shop", "ATTRACTION", lv("store_lantern", 3), 340, 6, "", 0, 6, "s10_sanzo", "", 0),
+    ("sake", "Sake shop", "ATTRACTION", lv("stall_sake", 3), 360, 6, "", 0, 4, "", "", 0),
+    ("izakaya", "Izakaya", "ATTRACTION", lv("town_izakaya", 3), 420, 7, "", 0, 5, "", "", 0),
+    ("pottery", "Pottery stall", "ATTRACTION", lv("stall_pottery", 3), 380, 7, "", 0, 4, "", "", 0),
+    ("charm_shop", "Charm shop", "ATTRACTION", lv("store_charm", 3), 420, 8, "", 0, 6, "s09_toshi", "", 0),
+    ("sento", "Bathhouse", "ATTRACTION", [W + "town_sento.glb"], 500, 8, "", 0, 8, "", "", 1),
+    ("fortune", "Fortune booth", "ATTRACTION", lv("stall_fortune", 3), 500, 9, "", 0, 7, "", "", 0),
+]
+
+
+def main():
+    os.makedirs("data/town", exist_ok=True)
+    for f in os.listdir("data/town"):
+        if f.endswith(".tres"):
+            os.remove(os.path.join("data/town", f))
+    for (bid, name, kind, levels, cost, unlock, sells, res, appeal, keeper, icon, limit) in B:
+        paths = ", ".join(f'"{p}"' for p in levels)
+        open(f"data/town/{bid}.tres", "w").write(f'''[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"{bid}"
+display_name = "{name}"
+kind = {["SHOP", "HOME", "ATTRACTION"].index(kind)}
+levels = PackedStringArray({paths})
+cost = {cost}
+unlock_level = {unlock}
+sells = &"{sells}"
+residents = {res}
+appeal = {appeal}
+keeper = &"{keeper}"
+icon = "town_{bid}"
+limit = {limit}
+''')
+    missing = [p for b in B for p in b[3] if not os.path.exists(p.replace("res://", ""))]
+    print(len(B), "town buildings;", "missing models:", missing)
+
+
+main()

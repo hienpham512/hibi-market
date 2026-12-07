@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "%s is built!"
+msgstr "%s 완성!"
+
+msgid "%s moved into town!"
+msgstr "%s 님이 마을로 이사 왔어요!"
+
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
@@ -105,6 +111,9 @@ msgstr "대나무 발"
 msgid "Barrels"
 msgstr "술통"
 
+msgid "Bathhouse"
+msgstr "목욕탕"
+
 msgid "Benji"
 msgstr "벤지"
 
@@ -195,6 +204,9 @@ msgstr "일반"
 msgid "Continue"
 msgstr "이어하기"
 
+msgid "Corner house"
+msgstr "모퉁이 집"
+
 msgid "Cow"
 msgstr "소"
 
@@ -251,6 +263,9 @@ msgstr "경계석"
 
 msgid "Emi"
 msgstr "에미"
+
+msgid "Empty lot: what shall we build?"
+msgstr "빈 땅: 무엇을 지을까요?"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
@@ -317,6 +332,9 @@ msgstr "보름달에만"
 
 msgid "Garden gate"
 msgstr "정원 문"
+
+msgid "Garden house"
+msgstr "정원 있는 집"
 
 msgid "Geta"
 msgstr "게타"
@@ -825,6 +843,9 @@ msgstr "길가 사당"
 msgid "Ryo"
 msgstr "료"
 
+msgid "Ryokan inn"
+msgstr "료칸"
+
 msgid "Sake shop"
 msgstr "술 가게"
 
@@ -873,6 +894,9 @@ msgstr "시즈"
 msgid "Shop"
 msgstr "상점"
 
+msgid "Shop-house"
+msgstr "가게 딸린 집"
+
 msgid "Shrine decorations"
 msgstr "신사 장식"
 
@@ -887,6 +911,9 @@ msgstr "작은 나무"
 
 msgid "Snow lantern"
 msgstr "눈 구경 석등"
+
+msgid "Something is already built here."
+msgstr "여기에는 이미 건물이 있어요."
 
 msgid "Sota"
 msgstr "소타"
@@ -984,6 +1011,9 @@ msgstr "찻집 벤치"
 msgid "Tea hedge"
 msgstr "차나무 울타리"
 
+msgid "Tea house"
+msgstr "찻집"
+
 msgid "Tea leaves"
 msgstr "찻잎"
 
@@ -995,6 +1025,12 @@ msgstr "찻집"
 
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
+
+msgid "The homes are full: build another home."
+msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
+
+msgid "The town has one already."
+msgstr "마을에 이미 하나 있어요."
 
 msgid "Time of day"
 msgstr "시간대"
@@ -1013,6 +1049,9 @@ msgstr "토시"
 
 msgid "Town well"
 msgstr "마을 우물"
+
+msgid "Townhouse"
+msgstr "마치야"
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
@@ -1112,6 +1151,39 @@ msgstr "유키"
 
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"
+
+msgid "home for %d residents"
+msgstr "주민 %d명이 사는 집"
+
+msgid "sells your %s"
+msgstr "당신의 %s을(를) 팔아요"
+
+msgid "sweet treats"
+msgstr "과자"
+
+msgid "sweets"
+msgstr "과자"
+
+msgid "tea"
+msgstr "차"
+
+msgid "teas"
+msgstr "차"
+
+msgid "tofu"
+msgstr "두부"
+
+msgid "tofu goods"
+msgstr "두부 제품"
+
+msgid "vegetable"
+msgstr "채소"
+
+msgid "vegetables"
+msgstr "채소"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "방문객이 조금씩 내고, 분위기 +%d"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

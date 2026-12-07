@@ -214,10 +214,10 @@ func _helpers_restock() -> void:
 	if market == null or market.layout == null:
 		return
 	for slot: BuildingSlot in market.layout.buildings:
-		if not slot.in_menu or slot.level < 3 or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
+		if not slot.in_menu or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
 			continue
 		for item: ItemData in game.items.values():
-			if String(item.store) == String(slot.id) and game.count(item.id) > 0:
+			if String(item.store) == game.family_of(String(slot.id)) and game.count(item.id) > 0:
 				await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id),
 					"count": 99, "level": slot.level}))
 
@@ -258,6 +258,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var slot: BuildingSlot = hit.slot
 	if p is FarmBase:
 		open_workshop(p, slot)
+	elif slot.has_meta(&"lot") and slot.get_meta(&"type") == null:
+		open_lot(p, slot)
+	elif slot.has_meta(&"type") and (slot.get_meta(&"type") as TownBuildingData).kind == TownBuildingData.Kind.HOME:
+		open_home(p, slot)
 	elif slot.in_menu:
 		open_store(p, slot)
 	else:
@@ -285,6 +289,12 @@ func _reason(error: StringName) -> String:
 			return tr("No room on the shelves, or nothing to stock.")
 		&"max_level":
 			return tr("Already at its highest level.")
+		&"lot_taken":
+			return tr("Something is already built here.")
+		&"limit":
+			return tr("The town has one already.")
+		&"no_room":
+			return tr("The homes are full: build another home.")
 	return tr("Not possible right now.")
 
 
@@ -405,7 +415,7 @@ func open_store(p: PlaceBase, slot: BuildingSlot) -> void:
 			b.amounts(pairs)
 			var any: bool = false
 			for item: ItemData in _sorted_items(-1):  # (stock from the storehouse: one tap a kind)
-				if String(item.store) != store or game.count(item.id) <= 0:
+				if String(item.store) != game.family_of(store) or game.count(item.id) <= 0:
 					continue
 				any = true
 				b.action(String(item.id), tr("Stock %s (%d)") % [tr(item.display_name), game.count(item.id)],
@@ -424,6 +434,89 @@ func open_store(p: PlaceBase, slot: BuildingSlot) -> void:
 
 func _stock(slot: BuildingSlot, item: ItemData) -> void:
 	await ask(&"stock", {"store": String(slot.id), "item": String(item.id), "count": 99, "level": slot.level})
+
+
+# --- the town: lots, homes, residents ---------------------------------------------------------------------------------
+
+## An empty lot: what can be built there, as pictures in three rows (shops sell the farm's goods, homes bring
+## residents, attractions draw and please visitors); each with its price, or the level that unlocks it.
+func open_lot(p: PlaceBase, slot: BuildingSlot) -> void:
+	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 1.6, 0), p.camera,
+		func(b: ActionBubble) -> void:
+			b.header("town_lot", tr("Empty lot: what shall we build?"))
+			for kind: int in [TownBuildingData.Kind.SHOP, TownBuildingData.Kind.HOME, TownBuildingData.Kind.ATTRACTION]:
+				var shown: int = 0
+				for t: TownBuildingData in _town_types(kind):
+					if t.unlock_level > game.level + 1 or shown >= 7:
+						continue  # (the next level's buildings show, greyed; the far ones not yet)
+					shown += 1
+					var locked: bool = t.unlock_level > game.level
+					var full: bool = t.limit > 0 and game.count_built(t.id) >= t.limit
+					b.action("town_" + String(t.id), "%s · %s" % [tr(t.display_name), _town_hint(t)],
+						func() -> void: _build_lot(p, slot, t), not locked and not full and game.coins >= t.cost,
+						("Lv%d" % t.unlock_level) if locked else str(t.cost), &"default", 46.0)
+				b.new_row())
+
+
+func _town_types(kind: int) -> Array[TownBuildingData]:
+	var out: Array[TownBuildingData] = []
+	for t: TownBuildingData in game.town_types.values():
+		if t.kind == kind:
+			out.append(t)
+	out.sort_custom(func(a: TownBuildingData, c: TownBuildingData) -> bool:
+		return a.unlock_level < c.unlock_level or (a.unlock_level == c.unlock_level and a.cost < c.cost))
+	return out
+
+
+const FAMILY_NAMES: Dictionary = {"vegetable": "vegetables", "sweets": "sweet treats", "tea": "teas", "tofu": "tofu goods"}  # i18n
+
+
+func _town_hint(t: TownBuildingData) -> String:
+	match t.kind:
+		TownBuildingData.Kind.SHOP:
+			return tr("sells your %s") % tr(String(FAMILY_NAMES.get(String(t.sells), String(t.sells))))
+		TownBuildingData.Kind.HOME:
+			return tr("home for %d residents") % t.residents
+	return tr("visitors pay a little, +%d atmosphere") % t.appeal
+
+
+func _build_lot(p: PlaceBase, slot: BuildingSlot, t: TownBuildingData) -> void:
+	var r: BackendResult = await ask(&"build_lot", {"slot": String(slot.id), "type": String(t.id)})
+	if r.accepted:
+		hud.bubble.close()
+		p.build_on_lot(slot.id)
+		_sound(&"chime")
+		hud.toast(tr("%s is built!") % tr(t.display_name))
+		hud.atmosphere = p.atmosphere()
+
+
+## A home: who lives there (their names), and its upgrade (one more resident a level).
+func open_home(p: PlaceBase, slot: BuildingSlot) -> void:
+	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.6, 0), p.camera,
+		func(b: ActionBubble) -> void:
+			var t: TownBuildingData = slot.get_meta(&"type")
+			b.header("home", "%s  %d" % [tr(t.display_name), slot.level])
+			b.amounts([["person", "%d / %d" % [game.residents.size(), game.housing()]]])
+			_upgrade_action(b, p, slot))
+
+
+## While the homes have room, a day customer moves in now and then (a request; their name on a message).
+func _move_in() -> void:
+	if game.residents.size() >= game.housing() or game.now() < game.next_move_in:
+		return
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.get(&"visitors") == null:
+		return
+	var pool: Array = market.visitors.profiles.filter(func(pr: CustomerProfile) -> bool:
+		return not pr.night and not game.residents.has(String(pr.id)))
+	if pool.is_empty():
+		return
+	pool.sort_custom(func(a: CustomerProfile, c: CustomerProfile) -> bool: return int(a.tier.tier) < int(c.tier.tier))
+	var pick: CustomerProfile = pool[randi() % mini(pool.size(), 6)]
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"move_in", {"profile": String(pick.id)}))
+	if r.accepted:
+		_sound(&"bell")
+		hud.toast(tr("%s moved into town!") % tr(pick.character.display_name))
 
 
 func open_business(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -552,6 +645,7 @@ func _process(delta: float) -> void:
 		_tick = 4.0
 		_refill_orders()
 		_helpers_restock()
+		_move_in()
 		_boat_sign()
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:

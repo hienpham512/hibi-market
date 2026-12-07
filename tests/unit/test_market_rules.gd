@@ -121,3 +121,26 @@ func test_sales_while_away() -> void:
 	assert_eq(game.coins, coins + 5 * (game.items[&"daikon"] as ItemData).price, "paid at the day's price")
 	assert_eq(int(_ask(&"away_sales", {}).data.sold), 0, "counted once")
 	game.free()
+
+
+func test_building_the_town() -> void:
+	_setup()
+	game.coins = 500
+	assert_eq(_ask(&"build_lot", {"slot": "lot_a", "type": "tea_store"}).error, &"locked", "the tea house waits for level 2")
+	assert_true(_ask(&"build_lot", {"slot": "lot_a", "type": "sweets_store"}).accepted, "a sweets store on an empty lot")
+	assert_eq(game.coins, 500 - (game.town_types[&"sweets_store"] as TownBuildingData).cost, "paid")
+	assert_eq(_ask(&"build_lot", {"slot": "lot_a", "type": "home_machiya_a"}).error, &"lot_taken", "one building a lot")
+	assert_eq(game.family_of("lot_a"), "sweets", "it sells sweets")
+	game.add_item(&"mochi", 3)
+	assert_true(_ask(&"stock", {"store": "lot_a", "item": "mochi", "count": 3, "level": 1}).accepted, "mochi on its shelves")
+	assert_eq(_ask(&"move_in", {"profile": "c01_hana"}).error, &"no_room", "no homes, no residents")
+	assert_true(_ask(&"build_lot", {"slot": "lot_b", "type": "home_machiya_a"}).accepted, "a home")
+	assert_eq(game.housing(), 2, "a townhouse houses two")
+	game.next_move_in = 0
+	assert_true(_ask(&"move_in", {"profile": "c01_hana"}).accepted, "Hana moves in")
+	assert_eq(_ask(&"move_in", {"profile": "c02_kenta"}).error, &"not_ready", "one at a time")
+	game.next_move_in = 0
+	assert_true(_ask(&"move_in", {"profile": "c02_kenta"}).accepted, "Kenta moves in")
+	game.next_move_in = 0
+	assert_eq(_ask(&"move_in", {"profile": "c03_mio"}).error, &"no_room", "the home is full")
+	game.free()

@@ -193,6 +193,9 @@ func is_night() -> bool:
 func _apply_game() -> void:
 	if game == null:
 		return
+	if place_id == &"market":  # (the town's lots: what the player built on each, or a building site)
+		for slot: BuildingSlot in layout.buildings:
+			configure_lot(slot)
 	for slot: BuildingSlot in layout.buildings:
 		slot.level = clampi(game.building_level(place_id, slot.id, slot.level), 1, maxi(1, slot.levels.size()))
 	var e: Dictionary = game.place_edits(place_id)
@@ -238,6 +241,53 @@ func _apply_game() -> void:
 			var v: Array = e.buildings[id]
 			slot.position = Vector3(float(v[0]), 0, float(v[1]))
 			slot.yaw_degrees = float(v[2])
+
+
+const LOT_MODEL: String = "res://assets/models/world/town_lot.glb"
+
+
+## A market slot as the player has it: the town building they chose there (its models, name, a store if it is a
+## shop), or an empty lot (a building site). Slots remember they are lots (meta "lot").
+func configure_lot(slot: BuildingSlot) -> void:
+	slot.set_meta(&"lot", true)
+	var t: TownBuildingData = game.lot_type(slot.id)
+	slot.levels.clear()
+	if t == null:
+		slot.levels.append(load(LOT_MODEL) as PackedScene)
+		slot.display_name = "Empty lot"
+		slot.in_menu = false
+		slot.level = 1
+		slot.level_forward = Array([0.0, 0.0, 0.0, 0.0], TYPE_FLOAT, &"", null)
+		slot.set_meta(&"type", null)
+		return
+	for path: String in t.levels:
+		var scene := load(path) as PackedScene
+		if scene != null:
+			slot.levels.append(scene)
+	slot.display_name = t.display_name
+	slot.in_menu = t.kind == TownBuildingData.Kind.SHOP
+	var forward: Array = [1.6, 1.2, 0.3, 0.0] if String(t.levels[0]).contains("/store_") else [0.0, 0.0, 0.0, 0.0]
+	slot.level_forward = Array(forward, TYPE_FLOAT, &"", null)
+	slot.buy_distance = Array([1.6, 1.8, 2.45, 2.65], TYPE_FLOAT, &"", null)
+	slot.set_meta(&"type", t)
+
+
+## Builds on a lot (after the request was accepted): the new building springs up with the light moment.
+func build_on_lot(slot_id: StringName) -> void:
+	var slot: BuildingSlot = layout.building(slot_id)
+	if slot == null:
+		return
+	configure_lot(slot)
+	slot.level = 1
+	var old: Node3D = building_nodes.get(slot_id) as Node3D
+	if old != null:
+		old.queue_free()
+	_build_building(slot)
+	var effect := UpgradeEffect.new()
+	effect.building = building_nodes[slot_id] as Node3D
+	effect.size = _size_of(effect.building)
+	effect.position = effect.building.position
+	add_child(effect)
 
 
 ## Where the mouse points on the land (the terrain, or the ground plane), INF if at the sky.

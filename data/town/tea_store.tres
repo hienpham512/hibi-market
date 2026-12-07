@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"tea_store"
+display_name = "Tea house"
+kind = 0
+levels = PackedStringArray("res://assets/models/world/store_tea_lv1.glb", "res://assets/models/world/store_tea_lv2.glb", "res://assets/models/world/store_tea_lv3.glb", "res://assets/models/world/store_tea_lv4.glb")
+cost = 220
+unlock_level = 2
+sells = &"tea"
+residents = 0
+appeal = 3
+keeper = &"s03_shizu"
+icon = "town_tea_store"
+limit = 0

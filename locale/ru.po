@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%s is built!"
+msgstr "%s построено!"
+
+msgid "%s moved into town!"
+msgstr "%s переехал(а) в город!"
+
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
@@ -105,6 +111,9 @@ msgstr "Бамбуковая ширма"
 msgid "Barrels"
 msgstr "Бочки"
 
+msgid "Bathhouse"
+msgstr "Баня"
+
 msgid "Benji"
 msgstr "Бэндзи"
 
@@ -195,6 +204,9 @@ msgstr "Обычный"
 msgid "Continue"
 msgstr "Продолжить"
 
+msgid "Corner house"
+msgstr "Угловой дом"
+
 msgid "Cow"
 msgstr "Корова"
 
@@ -251,6 +263,9 @@ msgstr "Бордюрные камни"
 
 msgid "Emi"
 msgstr "Эми"
+
+msgid "Empty lot: what shall we build?"
+msgstr "Пустой участок: что построим?"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Пусто. Посадите что-нибудь на полях фермы, потом сделайте товары в мастерских."
@@ -317,6 +332,9 @@ msgstr "Только в полнолуние"
 
 msgid "Garden gate"
 msgstr "Садовая калитка"
+
+msgid "Garden house"
+msgstr "Дом с садом"
 
 msgid "Geta"
 msgstr "Гэта"
@@ -825,6 +843,9 @@ msgstr "Придорожное святилище"
 msgid "Ryo"
 msgstr "Рё"
 
+msgid "Ryokan inn"
+msgstr "Рёкан"
+
 msgid "Sake shop"
 msgstr "Лавка сакэ"
 
@@ -873,6 +894,9 @@ msgstr "Сидзу"
 msgid "Shop"
 msgstr "Лавка"
 
+msgid "Shop-house"
+msgstr "Дом-лавка"
+
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
 
@@ -887,6 +911,9 @@ msgstr "Деревце"
 
 msgid "Snow lantern"
 msgstr "Снежный фонарь"
+
+msgid "Something is already built here."
+msgstr "Здесь уже что-то построено."
 
 msgid "Sota"
 msgstr "Сота"
@@ -984,6 +1011,9 @@ msgstr "Чайная скамья"
 msgid "Tea hedge"
 msgstr "Чайная изгородь"
 
+msgid "Tea house"
+msgstr "Чайный дом"
+
 msgid "Tea leaves"
 msgstr "Чайный лист"
 
@@ -995,6 +1025,12 @@ msgstr "Чайная"
 
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
+
+msgid "The homes are full: build another home."
+msgstr "Дома заполнены: постройте ещё один."
+
+msgid "The town has one already."
+msgstr "В городе уже есть такое."
 
 msgid "Time of day"
 msgstr "Время суток"
@@ -1013,6 +1049,9 @@ msgstr "Тоси"
 
 msgid "Town well"
 msgstr "Городской колодец"
+
+msgid "Townhouse"
+msgstr "Городской дом"
 
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
@@ -1112,6 +1151,39 @@ msgstr "Юки"
 
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"
+
+msgid "home for %d residents"
+msgstr "дом на %d жителей"
+
+msgid "sells your %s"
+msgstr "продаёт ваши %s"
+
+msgid "sweet treats"
+msgstr "сладости"
+
+msgid "sweets"
+msgstr "сладости"
+
+msgid "tea"
+msgstr "чай"
+
+msgid "teas"
+msgstr "чаи"
+
+msgid "tofu"
+msgstr "тофу"
+
+msgid "tofu goods"
+msgstr "продукты из тофу"
+
+msgid "vegetable"
+msgstr "овощ"
+
+msgid "vegetables"
+msgstr "овощи"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "гости немного платят, +%d атмосферы"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"

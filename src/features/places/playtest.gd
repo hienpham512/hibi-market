@@ -90,6 +90,18 @@ func run(on: Places, to_folder: String) -> void:
 	market.set_hour(10.0)
 	var sweets: BuildingSlot = market.layout.building(&"sweets")
 	var veg: BuildingSlot = market.layout.building(&"vegetable")
+	# the town: an empty lot where the sweets store was; build it there
+	await _view(market, sweets.position + Vector3(0, 0, 3), 0.3, 0)
+	play.open_lot(market, sweets)
+	await _wait(0.6)
+	await _shot("t08b_empty_lot")
+	game.coins += 200
+	var built: BackendResult = await play.ask(&"build_lot", {"slot": "sweets", "type": "sweets_store"})
+	market.build_on_lot(&"sweets")
+	play.hud.bubble.close()
+	await _wait(1.2)
+	await _shot("t08c_built")
+	_log("built the sweets store on its lot: %s; residents %s, housing %d" % [built.accepted, game.residents, game.housing()])
 	play.open_store(market, sweets)
 	await _view(market, sweets.position + Vector3(0, 0, 3), 0.25, 0)
 	await _shot("t09_store_panel")

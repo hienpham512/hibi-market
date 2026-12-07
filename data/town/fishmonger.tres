@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"fishmonger"
+display_name = "Fishmonger"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/store_fishmonger_lv1.glb", "res://assets/models/world/store_fishmonger_lv2.glb", "res://assets/models/world/store_fishmonger_lv3.glb")
+cost = 220
+unlock_level = 3
+sells = &""
+residents = 0
+appeal = 3
+keeper = &"s06_masa"
+icon = "town_fishmonger"
+limit = 0

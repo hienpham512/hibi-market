@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "%s is built!"
+msgstr "%s建好了！"
+
+msgid "%s moved into town!"
+msgstr "%s搬进了小镇！"
+
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
@@ -105,6 +111,9 @@ msgstr "竹帘"
 msgid "Barrels"
 msgstr "木桶"
 
+msgid "Bathhouse"
+msgstr "澡堂"
+
 msgid "Benji"
 msgstr "弁二"
 
@@ -195,6 +204,9 @@ msgstr "普通"
 msgid "Continue"
 msgstr "继续"
 
+msgid "Corner house"
+msgstr "街角小屋"
+
 msgid "Cow"
 msgstr "奶牛"
 
@@ -251,6 +263,9 @@ msgstr "路缘石"
 
 msgid "Emi"
 msgstr "惠美"
+
+msgid "Empty lot: what shall we build?"
+msgstr "空地：建点什么呢？"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空的。去农田种作物，再到工坊做商品。"
@@ -317,6 +332,9 @@ msgstr "仅限满月"
 
 msgid "Garden gate"
 msgstr "庭院门"
+
+msgid "Garden house"
+msgstr "带庭院的房子"
 
 msgid "Geta"
 msgstr "木屐"
@@ -825,6 +843,9 @@ msgstr "路边小祠"
 msgid "Ryo"
 msgstr "亮"
 
+msgid "Ryokan inn"
+msgstr "旅馆"
+
 msgid "Sake shop"
 msgstr "酒铺"
 
@@ -873,6 +894,9 @@ msgstr "静"
 msgid "Shop"
 msgstr "商店"
 
+msgid "Shop-house"
+msgstr "商住两用屋"
+
 msgid "Shrine decorations"
 msgstr "神社装饰"
 
@@ -887,6 +911,9 @@ msgstr "小树"
 
 msgid "Snow lantern"
 msgstr "雪见灯笼"
+
+msgid "Something is already built here."
+msgstr "这里已经有建筑了。"
 
 msgid "Sota"
 msgstr "飒太"
@@ -984,6 +1011,9 @@ msgstr "茶座长椅"
 msgid "Tea hedge"
 msgstr "茶树篱"
 
+msgid "Tea house"
+msgstr "茶屋"
+
 msgid "Tea leaves"
 msgstr "茶叶"
 
@@ -995,6 +1025,12 @@ msgstr "茶馆"
 
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "The homes are full: build another home."
+msgstr "房子住满了：再建一座吧。"
+
+msgid "The town has one already."
+msgstr "镇上已经有一座了。"
 
 msgid "Time of day"
 msgstr "时段"
@@ -1013,6 +1049,9 @@ msgstr "俊"
 
 msgid "Town well"
 msgstr "镇上的水井"
+
+msgid "Townhouse"
+msgstr "町屋"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
@@ -1112,6 +1151,39 @@ msgstr "雪"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
+
+msgid "home for %d residents"
+msgstr "可住 %d 位居民"
+
+msgid "sells your %s"
+msgstr "出售你的%s"
+
+msgid "sweet treats"
+msgstr "甜点"
+
+msgid "sweets"
+msgstr "甜点"
+
+msgid "tea"
+msgstr "茶"
+
+msgid "teas"
+msgstr "茶"
+
+msgid "tofu"
+msgstr "豆腐"
+
+msgid "tofu goods"
+msgstr "豆腐制品"
+
+msgid "vegetable"
+msgstr "蔬菜"
+
+msgid "vegetables"
+msgstr "蔬菜"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "游客会付一点钱，氛围 +%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"

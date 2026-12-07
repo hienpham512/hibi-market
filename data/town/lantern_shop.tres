@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"lantern_shop"
+display_name = "Lantern shop"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/store_lantern_lv1.glb", "res://assets/models/world/store_lantern_lv2.glb", "res://assets/models/world/store_lantern_lv3.glb")
+cost = 340
+unlock_level = 6
+sells = &""
+residents = 0
+appeal = 6
+keeper = &"s10_sanzo"
+icon = "town_lantern_shop"
+limit = 0

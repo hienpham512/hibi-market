@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: it\n"
 
+msgid "%s is built!"
+msgstr "%s è costruito!"
+
+msgid "%s moved into town!"
+msgstr "%s si è trasferito in città!"
+
 msgid "A cozy farm and spirit market"
 msgstr "Una fattoria accogliente e un mercato degli spiriti"
 
@@ -105,6 +111,9 @@ msgstr "Paravento di bambù"
 msgid "Barrels"
 msgstr "Barili"
 
+msgid "Bathhouse"
+msgstr "Bagno pubblico"
+
 msgid "Benji"
 msgstr "Benji"
 
@@ -195,6 +204,9 @@ msgstr "Comune"
 msgid "Continue"
 msgstr "Continua"
 
+msgid "Corner house"
+msgstr "Casa d'angolo"
+
 msgid "Cow"
 msgstr "Mucca"
 
@@ -251,6 +263,9 @@ msgstr "Pietre di bordo"
 
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Empty lot: what shall we build?"
+msgstr "Lotto vuoto: cosa costruiamo?"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vuoto. Pianta nei campi della fattoria, poi prepara prodotti nei laboratori."
@@ -317,6 +332,9 @@ msgstr "Solo con la luna piena"
 
 msgid "Garden gate"
 msgstr "Cancello del giardino"
+
+msgid "Garden house"
+msgstr "Casa con giardino"
 
 msgid "Geta"
 msgstr "Geta"
@@ -825,6 +843,9 @@ msgstr "Edicola votiva"
 msgid "Ryo"
 msgstr "Ryo"
 
+msgid "Ryokan inn"
+msgstr "Ryokan"
+
 msgid "Sake shop"
 msgstr "Negozio di sake"
 
@@ -873,6 +894,9 @@ msgstr "Shizu"
 msgid "Shop"
 msgstr "Negozio"
 
+msgid "Shop-house"
+msgstr "Casa bottega"
+
 msgid "Shrine decorations"
 msgstr "Decorazioni del santuario"
 
@@ -887,6 +911,9 @@ msgstr "Alberello"
 
 msgid "Snow lantern"
 msgstr "Lanterna da neve"
+
+msgid "Something is already built here."
+msgstr "Qui c'è già qualcosa."
 
 msgid "Sota"
 msgstr "Sota"
@@ -984,6 +1011,9 @@ msgstr "Panca da tè"
 msgid "Tea hedge"
 msgstr "Siepe di tè"
 
+msgid "Tea house"
+msgstr "Casa da tè"
+
 msgid "Tea leaves"
 msgstr "Foglie di tè"
 
@@ -995,6 +1025,12 @@ msgstr "Casa del tè"
 
 msgid "The Lantern Ferryman"
 msgstr "Il Traghettatore della lanterna"
+
+msgid "The homes are full: build another home."
+msgstr "Le case sono piene: costruiscine un'altra."
+
+msgid "The town has one already."
+msgstr "La città ne ha già uno."
 
 msgid "Time of day"
 msgstr "Ora del giorno"
@@ -1013,6 +1049,9 @@ msgstr "Toshi"
 
 msgid "Town well"
 msgstr "Pozzo del paese"
+
+msgid "Townhouse"
+msgstr "Casa di città"
 
 msgid "Travellers' days (ferry)"
 msgstr "Giorni dei viaggiatori (traghetto)"
@@ -1112,6 +1151,39 @@ msgstr "Yuki"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "home for %d residents"
+msgstr "casa per %d abitanti"
+
+msgid "sells your %s"
+msgstr "vende i tuoi %s"
+
+msgid "sweet treats"
+msgstr "dolci"
+
+msgid "sweets"
+msgstr "dolci"
+
+msgid "tea"
+msgstr "tè"
+
+msgid "teas"
+msgstr "tè"
+
+msgid "tofu"
+msgstr "tofu"
+
+msgid "tofu goods"
+msgstr "prodotti di tofu"
+
+msgid "vegetable"
+msgstr "verdura"
+
+msgid "vegetables"
+msgstr "verdure"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "i visitatori pagano un po', +%d atmosfera"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

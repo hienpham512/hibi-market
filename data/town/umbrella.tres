@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"umbrella"
+display_name = "Umbrella shop"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/store_umbrella_lv1.glb", "res://assets/models/world/store_umbrella_lv2.glb", "res://assets/models/world/store_umbrella_lv3.glb")
+cost = 240
+unlock_level = 4
+sells = &""
+residents = 0
+appeal = 3
+keeper = &"s08_kiku"
+icon = "town_umbrella"
+limit = 0

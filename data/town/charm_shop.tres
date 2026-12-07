@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"charm_shop"
+display_name = "Charm shop"
+kind = 2
+levels = PackedStringArray("res://assets/models/world/store_charm_lv1.glb", "res://assets/models/world/store_charm_lv2.glb", "res://assets/models/world/store_charm_lv3.glb")
+cost = 420
+unlock_level = 8
+sells = &""
+residents = 0
+appeal = 6
+keeper = &"s09_toshi"
+icon = "town_charm_shop"
+limit = 0

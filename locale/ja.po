@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "%s is built!"
+msgstr "%sが建ちました！"
+
+msgid "%s moved into town!"
+msgstr "%sが町に引っ越してきました！"
+
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
@@ -105,6 +111,9 @@ msgstr "竹すだれ"
 msgid "Barrels"
 msgstr "樽"
 
+msgid "Bathhouse"
+msgstr "銭湯"
+
 msgid "Benji"
 msgstr "弁二"
 
@@ -195,6 +204,9 @@ msgstr "並"
 msgid "Continue"
 msgstr "つづきから"
 
+msgid "Corner house"
+msgstr "角の家"
+
 msgid "Cow"
 msgstr "ウシ"
 
@@ -251,6 +263,9 @@ msgstr "縁石"
 
 msgid "Emi"
 msgstr "恵美"
+
+msgid "Empty lot: what shall we build?"
+msgstr "空き地：何を建てよう？"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空っぽです。畑に作物を植えて、工房で品物を作りましょう。"
@@ -317,6 +332,9 @@ msgstr "満月の夜だけ"
 
 msgid "Garden gate"
 msgstr "庭の門"
+
+msgid "Garden house"
+msgstr "庭のある家"
 
 msgid "Geta"
 msgstr "下駄"
@@ -825,6 +843,9 @@ msgstr "道端の祠"
 msgid "Ryo"
 msgstr "亮"
 
+msgid "Ryokan inn"
+msgstr "旅館"
+
 msgid "Sake shop"
 msgstr "酒屋"
 
@@ -873,6 +894,9 @@ msgstr "静"
 msgid "Shop"
 msgstr "お店"
 
+msgid "Shop-house"
+msgstr "店舗付き住宅"
+
 msgid "Shrine decorations"
 msgstr "神社の飾り"
 
@@ -887,6 +911,9 @@ msgstr "小さな木"
 
 msgid "Snow lantern"
 msgstr "雪見灯籠"
+
+msgid "Something is already built here."
+msgstr "ここにはもう建物があります。"
 
 msgid "Sota"
 msgstr "颯太"
@@ -984,6 +1011,9 @@ msgstr "茶屋の縁台"
 msgid "Tea hedge"
 msgstr "茶の生け垣"
 
+msgid "Tea house"
+msgstr "茶屋"
+
 msgid "Tea leaves"
 msgstr "茶葉"
 
@@ -995,6 +1025,12 @@ msgstr "茶屋"
 
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "The homes are full: build another home."
+msgstr "家がいっぱいです。もう一軒建てましょう。"
+
+msgid "The town has one already."
+msgstr "町にはもうあります。"
 
 msgid "Time of day"
 msgstr "時間帯"
@@ -1013,6 +1049,9 @@ msgstr "俊"
 
 msgid "Town well"
 msgstr "町の井戸"
+
+msgid "Townhouse"
+msgstr "町家"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
@@ -1112,6 +1151,39 @@ msgstr "雪"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
+
+msgid "home for %d residents"
+msgstr "%d人が住める家"
+
+msgid "sells your %s"
+msgstr "あなたの%sを売ります"
+
+msgid "sweet treats"
+msgstr "お菓子"
+
+msgid "sweets"
+msgstr "お菓子"
+
+msgid "tea"
+msgstr "お茶"
+
+msgid "teas"
+msgstr "お茶"
+
+msgid "tofu"
+msgstr "豆腐"
+
+msgid "tofu goods"
+msgstr "豆腐の品"
+
+msgid "vegetable"
+msgstr "野菜"
+
+msgid "vegetables"
+msgstr "野菜"
+
+msgid "visitors pay a little, +%d atmosphere"
+msgstr "来客が少しお金を落とし、雰囲気 +%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"

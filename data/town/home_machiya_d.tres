@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"home_machiya_d"
+display_name = "Corner house"
+kind = 1
+levels = PackedStringArray("res://assets/models/world/town_machiya_d.glb")
+cost = 200
+unlock_level = 3
+sells = &""
+residents = 3
+appeal = 2
+keeper = &""
+icon = "town_home_machiya_d"
+limit = 0
