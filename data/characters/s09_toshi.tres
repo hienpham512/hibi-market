@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/s09_toshi/char_seller_s09_toshi.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/s09_toshi/face_s09_toshi.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"s09_toshi"
+display_name = "Toshi"
+role = "Charm shop (omamori)"
+proportion_class = &"adult"
+height_m = 1.35
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"SLEEPY"
+walk_speed_m_s = 0.546
+seat_height_m = 0.188
+head_scale = 0.85

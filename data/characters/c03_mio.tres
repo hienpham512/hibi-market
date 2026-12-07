@@ -13,6 +13,7 @@ proportion_class = &"small_child"
 height_m = 0.85
 model = ExtResource("2_model")
 face_atlas = ExtResource("3_face")
+special_face = &"HAPPY"
 walk_speed_m_s = 0.324
 seat_height_m = 0.111
 head_scale = 1.012

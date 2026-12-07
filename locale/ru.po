@@ -15,6 +15,9 @@ msgstr "День"
 msgid "Akane"
 msgstr "Аканэ"
 
+msgid "Benji"
+msgstr "Бэндзи"
+
 msgid "Chiyo"
 msgstr "Тиё"
 
@@ -51,11 +54,29 @@ msgstr "Хана"
 msgid "Haru"
 msgstr "Хару"
 
+msgid "Hiro"
+msgstr "Хиро"
+
+msgid "Ishida"
+msgstr "Исида"
+
+msgid "Iwao"
+msgstr "Ивао"
+
+msgid "Jiro"
+msgstr "Дзиро"
+
 msgid "Kaito"
 msgstr "Кайто"
 
+msgid "Kazu"
+msgstr "Кадзу"
+
 msgid "Kenta"
 msgstr "Кэнта"
+
+msgid "Kiku"
+msgstr "Кику"
 
 msgid "Kotaro"
 msgstr "Котаро"
@@ -63,20 +84,35 @@ msgstr "Котаро"
 msgid "Little Asa"
 msgstr "Малышка Аса"
 
+msgid "Masa"
+msgstr "Маса"
+
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
 
 msgid "Mio"
 msgstr "Мио"
 
+msgid "Momo"
+msgstr "Момо"
+
 msgid "Morning"
 msgstr "Утро"
+
+msgid "Nana"
+msgstr "Нана"
 
 msgid "Nao"
 msgstr "Нао"
 
+msgid "Natsu"
+msgstr "Нацу"
+
 msgid "Night"
 msgstr "Ночь"
+
+msgid "Okane-san"
+msgstr "Оканэ-сан"
 
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
@@ -87,14 +123,32 @@ msgstr "Рэн"
 msgid "Riku"
 msgstr "Рику"
 
+msgid "Ryo"
+msgstr "Рё"
+
 msgid "Sakura"
 msgstr "Сакура"
+
+msgid "Sanzo"
+msgstr "Сандзо"
+
+msgid "Shizu"
+msgstr "Сидзу"
 
 msgid "Shun"
 msgstr "Сюн"
 
 msgid "Sota"
 msgstr "Сота"
+
+msgid "Tama"
+msgstr "Тама"
+
+msgid "Toshi"
+msgstr "Тоси"
+
+msgid "Ume"
+msgstr "Умэ"
 
 msgid "Yoshi"
 msgstr "Ёси"

@@ -15,6 +15,9 @@ msgstr "오후"
 msgid "Akane"
 msgstr "아카네"
 
+msgid "Benji"
+msgstr "벤지"
+
 msgid "Chiyo"
 msgstr "치요"
 
@@ -51,11 +54,29 @@ msgstr "하나"
 msgid "Haru"
 msgstr "하루"
 
+msgid "Hiro"
+msgstr "히로"
+
+msgid "Ishida"
+msgstr "이시다"
+
+msgid "Iwao"
+msgstr "이와오"
+
+msgid "Jiro"
+msgstr "지로"
+
 msgid "Kaito"
 msgstr "카이토"
 
+msgid "Kazu"
+msgstr "카즈"
+
 msgid "Kenta"
 msgstr "켄타"
+
+msgid "Kiku"
+msgstr "키쿠"
 
 msgid "Kotaro"
 msgstr "코타로"
@@ -63,20 +84,35 @@ msgstr "코타로"
 msgid "Little Asa"
 msgstr "꼬마 아사"
 
+msgid "Masa"
+msgstr "마사"
+
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
 
 msgid "Mio"
 msgstr "미오"
 
+msgid "Momo"
+msgstr "모모"
+
 msgid "Morning"
 msgstr "아침"
+
+msgid "Nana"
+msgstr "나나"
 
 msgid "Nao"
 msgstr "나오"
 
+msgid "Natsu"
+msgstr "나츠"
+
 msgid "Night"
 msgstr "밤"
+
+msgid "Okane-san"
+msgstr "오카네 씨"
 
 msgid "Old Tetsu"
 msgstr "테츠 영감"
@@ -87,14 +123,32 @@ msgstr "렌"
 msgid "Riku"
 msgstr "리쿠"
 
+msgid "Ryo"
+msgstr "료"
+
 msgid "Sakura"
 msgstr "사쿠라"
+
+msgid "Sanzo"
+msgstr "산조"
+
+msgid "Shizu"
+msgstr "시즈"
 
 msgid "Shun"
 msgstr "슌"
 
 msgid "Sota"
 msgstr "소타"
+
+msgid "Tama"
+msgstr "타마"
+
+msgid "Toshi"
+msgstr "토시"
+
+msgid "Ume"
+msgstr "우메"
 
 msgid "Yoshi"
 msgstr "요시"

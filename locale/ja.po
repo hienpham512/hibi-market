@@ -15,6 +15,9 @@ msgstr "昼下がり"
 msgid "Akane"
 msgstr "茜"
 
+msgid "Benji"
+msgstr "弁二"
+
 msgid "Chiyo"
 msgstr "千代"
 
@@ -51,11 +54,29 @@ msgstr "花"
 msgid "Haru"
 msgstr "春"
 
+msgid "Hiro"
+msgstr "浩"
+
+msgid "Ishida"
+msgstr "石田"
+
+msgid "Iwao"
+msgstr "巌"
+
+msgid "Jiro"
+msgstr "次郎"
+
 msgid "Kaito"
 msgstr "海斗"
 
+msgid "Kazu"
+msgstr "和"
+
 msgid "Kenta"
 msgstr "健太"
+
+msgid "Kiku"
+msgstr "菊"
 
 msgid "Kotaro"
 msgstr "小太郎"
@@ -63,20 +84,35 @@ msgstr "小太郎"
 msgid "Little Asa"
 msgstr "朝ちゃん"
 
+msgid "Masa"
+msgstr "政"
+
 msgid "Midori-sensei"
 msgstr "翠先生"
 
 msgid "Mio"
 msgstr "美緒"
 
+msgid "Momo"
+msgstr "桃"
+
 msgid "Morning"
 msgstr "朝"
+
+msgid "Nana"
+msgstr "奈々"
 
 msgid "Nao"
 msgstr "直"
 
+msgid "Natsu"
+msgstr "夏"
+
 msgid "Night"
 msgstr "夜"
+
+msgid "Okane-san"
+msgstr "お金さん"
 
 msgid "Old Tetsu"
 msgstr "鉄じい"
@@ -87,14 +123,32 @@ msgstr "蓮"
 msgid "Riku"
 msgstr "陸"
 
+msgid "Ryo"
+msgstr "亮"
+
 msgid "Sakura"
 msgstr "さくら"
+
+msgid "Sanzo"
+msgstr "三蔵"
+
+msgid "Shizu"
+msgstr "静"
 
 msgid "Shun"
 msgstr "俊"
 
 msgid "Sota"
 msgstr "颯太"
+
+msgid "Tama"
+msgstr "珠"
+
+msgid "Toshi"
+msgstr "俊"
+
+msgid "Ume"
+msgstr "梅"
 
 msgid "Yoshi"
 msgstr "義"

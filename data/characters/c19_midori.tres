@@ -13,6 +13,7 @@ proportion_class = &"tall_elder"
 height_m = 1.3
 model = ExtResource("2_model")
 face_atlas = ExtResource("3_face")
+special_face = &"TALKING_A"
 walk_speed_m_s = 0.506
 seat_height_m = 0.205
 head_scale = 0.85
