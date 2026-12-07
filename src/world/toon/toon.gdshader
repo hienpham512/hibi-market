@@ -30,6 +30,20 @@ uniform float glow_amount : hint_range(0.0, 4.0) = 0.0;
 uniform sampler2D pattern_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform bool use_pattern = false;
 uniform float pattern_scale = 1.0;
+// Characters (D40): a softer, painted light instead of the three crisp steps.
+// softness blends the stepped ramp toward a gentle wrap; glow is the warm light
+// where skin turns from light to shadow; sheen a soft light on the edges facing
+// the light; brush a hand-painted stroke variation in the colour.
+uniform float softness : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 glow_tint : source_color = vec3(1.0, 0.56, 0.46);
+uniform float glow_band : hint_range(0.0, 1.0) = 0.0;
+uniform float sheen_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float brush_amount : hint_range(0.0, 0.4) = 0.0;
+// Hair (D41): soft strand lines along the locks (UV.x runs across them) and a broken highlight ring where the
+// light catches the top of the head, as animated hair is painted.
+uniform float strand_amount : hint_range(0.0, 0.4) = 0.0;
+uniform float strand_count = 40.0;
+uniform float ring_amount : hint_range(0.0, 1.0) = 0.0;
 // Gentle wind sway for leaves and crops (0 = none), scaled by the global wind.
 uniform float sway_amount : hint_range(0.0, 0.2) = 0.0;
 
@@ -63,6 +77,20 @@ void fragment() {
 		base = mix(base, pat.rgb, pat.a);
 	}
 	base *= painted_variation(object_pos, noise_amount, noise_scale);
+	if (strand_amount > 0.0) {
+		float across = UV.x * strand_count;
+		float line = 1.0 - smoothstep(0.0, 0.18, abs(fract(across) - 0.5) - 0.32);
+		base *= 1.0 - line * strand_amount * (0.6 + 0.4 * value_noise(vec3(across, UV.y * 3.0, 0.0)));
+		vec3 world_n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+		float ring = smoothstep(0.42, 0.55, world_n.y) * (1.0 - smoothstep(0.66, 0.8, world_n.y));
+		ring *= smoothstep(0.35, 0.65, value_noise(vec3(UV.x * strand_count * 0.35, 0.0, 1.0)));
+		base = mix(base, base * 1.35 + vec3(0.08), ring * ring_amount);
+	}
+	if (brush_amount > 0.0) {
+		// long soft strokes, as if laid with a flat brush
+		float stroke = value_noise(object_pos * vec3(22.0, 5.0, 22.0)) * 0.6 + value_noise(object_pos * vec3(7.0, 30.0, 7.0)) * 0.4;
+		base *= 1.0 + (stroke - 0.5) * brush_amount;
+	}
 	if (grain_amount > 0.0) {
 		base *= wood_grain(object_pos, grain_amount);
 	}
@@ -73,5 +101,21 @@ void fragment() {
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, ATTENUATION, LIGHT_IS_DIRECTIONAL, shadow_tint);
+	if (softness <= 0.0) {
+		DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, ATTENUATION, LIGHT_IS_DIRECTIONAL, shadow_tint);
+	} else {
+		float ndl = dot(NORMAL, LIGHT);
+		float stepped = toon_ramp(clamp(ndl, 0.0, 1.0) * ATTENUATION);
+		float wrap = smoothstep(0.0, 1.0, clamp((ndl + 0.4) / 1.4, 0.0, 1.0)) * mix(1.0, ATTENUATION, 0.8);
+		float r = mix(stepped, wrap, softness);
+		vec3 lit = LIGHT_COLOR / PI * r * 1.1;
+		if (LIGHT_IS_DIRECTIONAL) {
+			lit += LIGHT_COLOR / PI * (1.0 - r) * shadow_tint * shadow_fill;
+		}
+		float band = exp(-pow((ndl - 0.08) / 0.24, 2.0));
+		lit += LIGHT_COLOR / PI * glow_tint * band * glow_band * mix(1.0, ATTENUATION, 0.5);
+		float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * clamp(ndl + 0.3, 0.0, 1.0);
+		lit += LIGHT_COLOR / PI * edge * sheen_amount * ATTENUATION;
+		DIFFUSE_LIGHT += lit;
+	}
 }

@@ -5,11 +5,12 @@
 // the toon ramp's shadow band and never shadowed, so the face stays readable
 // in shade and at night (it follows the scene's tint).
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled, shadows_disabled;
+render_mode blend_mix, depth_draw_never, diffuse_lambert, specular_disabled, shadows_disabled;
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec2 grid = vec2(4.0, 2.0);
-uniform float alpha_cut : hint_range(0.0, 1.0) = 0.5;
+// Soft edges (Hibi Town's blurred blush); pixels fainter than this are dropped.
+uniform float alpha_cut : hint_range(0.0, 1.0) = 0.02;
 instance uniform int expression = 0;
 
 void fragment() {
@@ -20,6 +21,7 @@ void fragment() {
 		discard;
 	}
 	ALBEDO = c.rgb;
+	ALPHA = c.a;
 }
 
 void light() {

@@ -8,7 +8,10 @@ extends RefCounted
 ##   Card__<texture>   a painted card: cut out, both sides, gentle sway
 ##   Face__<atlas>     a character's painted face plane: its expression atlas,
 ##                     never shadowed, casts no shadow (docs/asset-pipeline.md 6.3)
+##   FaceLayers__<atlas>  the same, with a layered atlas (eyes, pupils, brows, mouth,
+##                     blush stacked per expression; face_layers.gdshader)
 ##   <Name>__pattern_<name>  + a painted fabric pattern (assets/textures/patterns/<name>.png)
+##   <Name>__skin / __cloth / __hair  the characters' soft painted light (D40)
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
 ##   Outline           the outline shell: hidden while DRAW_OUTLINES is off (D38);
 ##                     otherwise a darker tone of the object's own colour (D30)
@@ -21,6 +24,7 @@ const HIDDEN_SHADER: Shader = preload("res://src/world/toon/hidden.gdshader")
 ## look); the shells stay in the models and draw nothing. True brings them back.
 const DRAW_OUTLINES: bool = false
 const FACE_SHADER: Shader = preload("res://src/world/toon/face.gdshader")
+const FACE_LAYERS_SHADER: Shader = preload("res://src/world/toon/face_layers.gdshader")
 ## Shadow tints (art bible "Palette"): warm plum on objects, cool on plants.
 const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
 const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
@@ -30,6 +34,12 @@ const GLOW_AMOUNT: float = 1.6
 const PATTERNS: String = "res://assets/textures/patterns/"
 ## How many times a pattern repeats per model unit (bigger = smaller motifs).
 const PATTERN_SCALES: Dictionary[String, float] = {"sakura": 1.0, "kiku": 1.3, "gold": 0.9}
+## The characters' soft looks (D40): softness, warm glow band, edge sheen, brush strokes, rim darkening.
+const SOFT_LOOKS: Dictionary[String, Array] = {
+	"skin": [0.85, 0.45, 0.18, 0.05, 0.03],
+	"cloth": [0.75, 0.0, 0.1, 0.12, 0.05],
+	"hair": [0.6, 0.0, 0.35, 0.16, 0.06],
+}
 ## The outline's tone from the object's colour (D30): its value, its saturation,
 ## and how much it leans toward the warm brown that ties every line together.
 const OUTLINE_VALUE: float = 0.3
@@ -52,6 +62,8 @@ class Look extends RefCounted:
 	var face: String = ""
 	## A fabric pattern's name ("" for none).
 	var pattern: String = ""
+	## A soft character look: "skin", "cloth", "hair" ("" for the crisp world look).
+	var soft: String = ""
 
 
 ## Reads a material name ("Wood__grain", "Card__leaves_a.001", "Outline").
@@ -67,7 +79,7 @@ static func parse(material_name: String) -> Look:
 		look.outline = true
 	elif look.base == "Card" and parts.size() > 1:
 		look.card = parts[1]
-	elif look.base == "Face" and parts.size() > 1:
+	elif (look.base == "Face" or look.base == "FaceLayers") and parts.size() > 1:
 		look.face = parts[1]
 		look.shadow = false
 	for flag: String in parts.slice(1):
@@ -76,6 +88,8 @@ static func parse(material_name: String) -> Look:
 		look.shadow = look.shadow and flag != "noshadow"
 		if flag.begins_with("pattern_"):
 			look.pattern = flag.trim_prefix("pattern_")
+		if SOFT_LOOKS.has(flag):
+			look.soft = flag
 	return look
 
 
@@ -164,7 +178,8 @@ static func material_for(look: Look, source: Material) -> Material:
 	if source is BaseMaterial3D:
 		colour = (source as BaseMaterial3D).albedo_color
 		texture = (source as BaseMaterial3D).albedo_texture
-	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.outline, colour.to_html()]
+	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.soft, look.outline, colour.to_html(),
+		texture.get_instance_id() if texture != null else 0]
 	if _cache.has(key):
 		return _cache[key]
 	var material := ShaderMaterial.new()
@@ -172,7 +187,7 @@ static func material_for(look: Look, source: Material) -> Material:
 	if look.outline:
 		material.shader = OUTLINE_SHADER
 	elif not look.face.is_empty():
-		material.shader = FACE_SHADER
+		material.shader = FACE_LAYERS_SHADER if look.base == "FaceLayers" else FACE_SHADER
 		material.set_shader_parameter(&"atlas", texture)
 	else:
 		material.shader = TOON_SHADER
@@ -182,10 +197,24 @@ static func material_for(look: Look, source: Material) -> Material:
 			material.set_shader_parameter(&"grain_amount", 0.12)
 		if look.glow:
 			material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT)
+		if not look.soft.is_empty():
+			var soft: Array = SOFT_LOOKS[look.soft]
+			material.set_shader_parameter(&"softness", soft[0])
+			material.set_shader_parameter(&"glow_band", soft[1])
+			material.set_shader_parameter(&"sheen_amount", soft[2])
+			material.set_shader_parameter(&"brush_amount", soft[3])
+			material.set_shader_parameter(&"rim_amount", soft[4])
+			material.set_shader_parameter(&"noise_amount", 0.03)
+			if look.soft == "hair":
+				material.set_shader_parameter(&"strand_amount", 0.0)  # off: the owner wants the plain look
+				material.set_shader_parameter(&"ring_amount", 0.0)
 		if not look.pattern.is_empty() and ResourceLoader.exists(PATTERNS + look.pattern + ".png"):
 			material.set_shader_parameter(&"use_pattern", true)
 			material.set_shader_parameter(&"pattern_texture", load(PATTERNS + look.pattern + ".png"))
 			material.set_shader_parameter(&"pattern_scale", PATTERN_SCALES.get(look.pattern, 1.0))
+		if texture != null and look.card.is_empty():  # a model's own painted colours (e.g. one made in Tripo)
+			material.set_shader_parameter(&"use_texture", true)
+			material.set_shader_parameter(&"albedo_texture", texture)
 		if not look.card.is_empty():
 			material.set_shader_parameter(&"use_texture", texture != null)
 			material.set_shader_parameter(&"albedo_texture", texture)
