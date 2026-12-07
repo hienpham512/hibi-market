@@ -21,17 +21,20 @@ var title: TitleOverlay
 static var skip_title: bool = false
 var _discard: bool = false
 var _menu: TitleOverlay
+## How much bigger than real scale people look in the places (game-flow.md section 5).
+const WORLD_CHARACTER_SCALE: float = 1.55
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
 
 
 func _ready() -> void:
+	MarketCharacter.world_scale = WORLD_CHARACTER_SCALE
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -93,6 +96,10 @@ func _ready() -> void:
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--walk-check"):
+			var check := WalkCheck.new()
+			add_child(check)
+			check.run.call_deferred(self, 160.0)
 		if arg.begins_with("--places-capture="):
 			var capture := PlacesCapture.new()
 			add_child(capture)
@@ -183,6 +190,7 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
+	MarketCharacter.world_scale = 1.0
 	if game != null and not _discard and not OS.get_cmdline_user_args().has("--new-game"):
 		game.save_game()
 	for place: Node in places.values():  # (the hidden place is not in the tree: free it too)

@@ -596,196 +596,196 @@ yaw_degrees = 180
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(15.38, 0.0, -25.37)
+position = Vector3(14.98, 0.0, -25.44)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_13"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(13.55, 0.0, -21.25)
+position = Vector3(13.2, 0.0, -21.45)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_14"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(10.08, 0.0, -17.88)
+position = Vector3(9.82, 0.0, -18.19)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_15"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(5.4, 0.0, -15.68)
+position = Vector3(5.26, 0.0, -16.05)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_16"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(0.07, 0.0, -14.9)
+position = Vector3(0.07, 0.0, -15.3)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_17"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-5.27, 0.0, -15.64)
+position = Vector3(-5.13, 0.0, -16.02)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_18"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-9.97, 0.0, -17.81)
+position = Vector3(-9.72, 0.0, -18.12)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_19"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-13.47, 0.0, -21.15)
+position = Vector3(-13.13, 0.0, -21.35)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_20"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-15.35, 0.0, -25.26)
+position = Vector3(-14.96, 0.0, -25.33)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_21"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-15.38, 0.0, -29.63)
+position = Vector3(-14.98, 0.0, -29.56)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_22"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-13.55, 0.0, -33.75)
+position = Vector3(-13.2, 0.0, -33.55)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_23"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-10.08, 0.0, -37.12)
+position = Vector3(-9.82, 0.0, -36.81)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_24"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-5.4, 0.0, -39.32)
+position = Vector3(-5.26, 0.0, -38.95)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_25"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(-0.07, 0.0, -40.1)
+position = Vector3(-0.07, 0.0, -39.7)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_26"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(5.27, 0.0, -39.36)
+position = Vector3(5.13, 0.0, -38.98)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_27"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(9.97, 0.0, -37.19)
+position = Vector3(9.72, 0.0, -36.88)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_28"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(13.47, 0.0, -33.85)
+position = Vector3(13.13, 0.0, -33.65)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_29"]
 script = ExtResource("s_piece")
 model = ExtResource("81_m")
 kind = 3
-position = Vector3(15.35, 0.0, -29.74)
+position = Vector3(14.96, 0.0, -29.67)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_30"]
 script = ExtResource("s_piece")
 model = ExtResource("82_m")
 kind = 1
-position = Vector3(13.45, 0.0, -22.98)
-yaw_degrees = -108.6
+position = Vector3(13.82, 0.0, -22.83)
+yaw_degrees = 71.3
 
 [sub_resource type="Resource" id="piece_31"]
 script = ExtResource("s_piece")
 model = ExtResource("83_m")
 kind = 5
-position = Vector3(7.54, 0.0, -17.57)
+position = Vector3(7.74, 0.0, -17.22)
 yaw_degrees = 317.8
 
 [sub_resource type="Resource" id="piece_32"]
 script = ExtResource("s_piece")
 model = ExtResource("82_m")
 kind = 1
-position = Vector3(-1.25, 0.0, -15.94)
-yaw_degrees = 173.8
+position = Vector3(-1.29, 0.0, -15.54)
+yaw_degrees = 353.9
 
 [sub_resource type="Resource" id="piece_33"]
 script = ExtResource("s_piece")
 model = ExtResource("84_m")
 kind = 5
-position = Vector3(-9.56, 0.0, -18.73)
+position = Vector3(-9.82, 0.0, -18.43)
 yaw_degrees = 191.8
 
 [sub_resource type="Resource" id="piece_34"]
 script = ExtResource("s_piece")
 model = ExtResource("82_m")
 kind = 1
-position = Vector3(-14.22, 0.0, -24.87)
-yaw_degrees = 100.5
+position = Vector3(-14.61, 0.0, -24.78)
+yaw_degrees = 280.5
 
 [sub_resource type="Resource" id="piece_35"]
 script = ExtResource("s_piece")
 model = ExtResource("83_m")
 kind = 5
-position = Vector3(-13.45, 0.0, -32.02)
+position = Vector3(-13.82, 0.0, -32.17)
 yaw_degrees = 288.6
 
 [sub_resource type="Resource" id="piece_36"]
 script = ExtResource("s_piece")
 model = ExtResource("82_m")
 kind = 1
-position = Vector3(-7.54, 0.0, -37.43)
-yaw_degrees = 37.2
+position = Vector3(-7.74, 0.0, -37.78)
+yaw_degrees = 217.0
 
 [sub_resource type="Resource" id="piece_37"]
 script = ExtResource("s_piece")
 model = ExtResource("84_m")
 kind = 5
-position = Vector3(1.25, 0.0, -39.06)
+position = Vector3(1.29, 0.0, -39.46)
 yaw_degrees = 246.9
 
 [sub_resource type="Resource" id="piece_38"]
 script = ExtResource("s_piece")
 model = ExtResource("82_m")
 kind = 1
-position = Vector3(9.56, 0.0, -36.27)
-yaw_degrees = -47.5
+position = Vector3(9.82, 0.0, -36.57)
+yaw_degrees = 132.7
 
 [sub_resource type="Resource" id="piece_39"]
 script = ExtResource("s_piece")
 model = ExtResource("83_m")
 kind = 5
-position = Vector3(14.22, 0.0, -30.13)
+position = Vector3(14.61, 0.0, -30.22)
 yaw_degrees = 119.2
 
 [sub_resource type="Resource" id="piece_40"]
@@ -1821,7 +1821,7 @@ yaw_degrees = 0
 script = ExtResource("s_piece")
 model = ExtResource("143_m")
 kind = 0
-position = Vector3(4.2, 0.0, 1.4)
+position = Vector3(4.8, 0.0, 1.4)
 yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_188"]
@@ -2243,5 +2243,5 @@ streets = Array[Rect2]([Rect2(-33, -56, 66, 61), Rect2(-30, 1.8, 60, 4.2), Rect2
 plaza = Vector4(0.0, -27.5, 17.0, 14.0)
 street_kinds = PackedInt32Array(0, 1, 2, 2, 2, 0, 3, 3, 3, 3, 0, 1, 1)
 plaza_kind = 1
-walk_points = PackedVector2Array(-30.00, 4.00, -24.00, 4.00, -18.00, 4.00, -12.00, 4.00, -6.00, 4.00, 0.00, 4.00, 6.00, 4.00, 12.00, 4.00, 18.00, 4.00, 24.00, 4.00, 30.00, 4.00, 15.00, -27.50, 14.27, -23.79, 12.14, -20.45, 8.82, -17.79, 4.64, -16.09, 0.00, -15.50, -4.64, -16.09, -8.82, -17.79, -12.14, -20.45, -14.27, -23.79, -15.00, -27.50, -14.27, -31.21, -12.14, -34.55, -8.82, -37.21, -4.64, -38.91, -0.00, -39.50, 4.64, -38.91, 8.82, -37.21, 12.14, -34.55, 14.27, -31.21, -34.20, 4.00, -34.20, -4.00, -34.20, -12.00, -34.20, -20.00, -34.20, -28.00, -34.20, -36.00, -34.20, -44.00, -34.20, -52.00, -34.20, -55.60, 34.20, 4.00, 34.20, -4.00, 34.20, -12.00, 34.20, -20.00, 34.20, -28.00, 34.20, -36.00, 34.20, -44.00, 34.20, -52.00, 34.20, -55.60, -28.00, -55.60, -22.00, -55.60, -16.00, -55.60, -10.00, -55.60, -4.00, -55.60, 2.00, -55.60, 8.00, -55.60, 14.00, -55.60, 20.00, -55.60, 26.00, -55.60, 32.00, -55.60, 0.00, -3.50, 0.00, -8.00, 0.00, -12.00, 24.50, -27.50, 39.00, -27.50, 45.00, -27.50, 52.00, -27.50, -24.50, -27.50, -39.00, -27.50, -46.00, -27.50, 16.00, -47.00, 16.00, -55.60, 16.00, -62.50, 16.00, -69.00, 16.00, -78.00, 20.00, 4.00, 20.00, 16.00, -36.00, 16.00, -28.00, 16.00, -20.00, 16.00, -12.00, 16.00, -4.00, 16.00, 4.00, 16.00, 12.00, 16.00, 28.00, 16.00, 36.00, 16.00)
-walk_links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 11, 31, 32, 32, 33, 33, 34, 34, 35, 35, 36, 36, 37, 37, 38, 38, 39, 40, 41, 41, 42, 42, 43, 43, 44, 44, 45, 45, 46, 46, 47, 47, 48, 39, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59, 59, 48, 5, 60, 60, 61, 61, 62, 62, 16, 11, 63, 63, 44, 44, 64, 64, 65, 65, 66, 21, 67, 67, 35, 35, 68, 68, 69, 70, 71, 71, 72, 72, 73, 73, 74, 75, 76, 77, 78, 78, 79, 79, 80, 80, 81, 81, 82, 82, 83, 83, 76, 76, 84, 84, 85)
+walk_points = PackedVector2Array(-30.00, 4.00, -24.00, 4.00, -18.00, 4.00, -12.00, 4.00, -6.00, 4.00, 0.00, 4.00, 6.00, 4.00, 12.00, 4.00, 18.00, 4.00, 24.00, 4.00, 30.00, 4.00, 16.20, -27.50, 15.65, -24.08, 14.03, -20.90, 11.46, -18.17, 8.10, -16.07, 4.19, -14.75, 0.00, -14.30, -4.19, -14.75, -8.10, -16.07, -11.46, -18.17, -14.03, -20.90, -15.65, -24.08, -16.20, -27.50, -15.65, -30.92, -14.03, -34.10, -11.46, -36.83, -8.10, -38.93, -4.19, -40.25, -0.00, -40.70, 4.19, -40.25, 8.10, -38.93, 11.46, -36.83, 14.03, -34.10, 15.65, -30.92, -34.20, -4.00, -34.20, -12.00, -34.20, -20.00, -34.20, -28.00, -34.20, -36.00, -34.20, -44.00, -34.20, -52.00, -34.20, -55.60, 34.20, -4.00, 34.20, -12.00, 34.20, -20.00, 34.20, -28.00, 34.20, -36.00, 34.20, -44.00, 34.20, -52.00, 34.20, -55.60, -28.00, -55.60, -22.00, -55.60, -16.00, -55.60, -10.00, -55.60, -4.00, -55.60, 2.00, -55.60, 8.00, -55.60, 14.00, -55.60, 20.00, -55.60, 26.00, -55.60, 32.00, -55.60, 3.25, 4.00, 3.25, -3.50, 1.50, -8.00, 0.00, -12.00, 24.50, -27.50, 39.00, -27.50, 45.00, -27.50, 52.00, -27.50, -24.50, -27.50, -39.00, -27.50, -46.00, -27.50, 16.00, -47.00, 16.00, -55.60, 16.00, -62.50, 16.00, -69.00, 16.00, -78.00, 20.00, 4.00, 20.00, 16.00, -36.00, 16.00, -28.00, 16.00, -20.00, 16.00, -12.00, 16.00, -4.00, 16.00, 4.00, 16.00, 12.00, 16.00, 28.00, 16.00, 36.00, 16.00)
+walk_links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 11, 0, 35, 35, 36, 36, 37, 37, 38, 38, 39, 39, 40, 40, 41, 41, 42, 10, 43, 43, 44, 44, 45, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 42, 51, 51, 52, 52, 53, 53, 54, 54, 55, 55, 56, 56, 57, 57, 58, 58, 59, 59, 60, 60, 61, 61, 50, 62, 63, 63, 64, 64, 65, 65, 17, 11, 66, 66, 46, 46, 67, 67, 68, 68, 69, 23, 70, 70, 38, 38, 71, 71, 72, 73, 74, 74, 75, 75, 76, 76, 77, 78, 79, 80, 81, 81, 82, 82, 83, 83, 84, 84, 85, 85, 86, 86, 79, 79, 87, 87, 88)

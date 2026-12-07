@@ -14,6 +14,9 @@ const SECOND_STORE_CHANCE: float = 0.3
 const NEAR: float = 0.12
 ## The places along a store's front where customers stand (metres across), one customer each.
 const SPOTS: Array[float] = [-0.6, 0.0, 0.6]
+## How far in front of the buy spot a customer lines up before stepping to the counter.
+const APPROACH: float = 1.6
+var _footprints: Dictionary = {}  # slot id -> its building's footprint (its own x, z)
 
 var market: MarketBase
 var profiles: Array[CustomerProfile] = []
@@ -153,10 +156,12 @@ func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	var index: int = free[rng.randi() % free.size()]
 	var key: String = "%s:%d" % [slot.id, index]
 	_spots_taken[key] = c
-	var spot: Vector3 = slot.buy_spot(slot.level, SPOTS[index])
+	var spot: Vector3 = _outside(slot, slot.buy_spot(slot.level, SPOTS[index]))
+	var approach: Vector3 = spot + slot.front() * APPROACH  # (straight up to the counter, never in from the side)
 	var steps: Array[Dictionary] = []
-	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(spot.x, spot.z)):  # (along the streets)
+	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(approach.x, approach.z)):  # (along the streets)
 		steps.append({"go": Vector3(p.x, 0, p.y)})
+	steps.append({"go": spot})
 	_last = spot
 	steps.append({"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key, "slot": slot})
 	return steps
@@ -255,3 +260,21 @@ func _present(profile: CustomerProfile, c: MarketCharacter) -> void:
 	var ctx := ArrivalContext.for_profile(profile, crowd, market.lighting, market.camera)
 	ctx.ui_parent = market.menu.layer if market.menu != null else null
 	CustomerRarity.present(profile, c, ctx)
+
+
+## A buy spot moved out in front of the building's footprint when it lies inside it (bigger levels, wide counters).
+func _outside(slot: BuildingSlot, spot: Vector3) -> Vector3:
+	var node := market.building_nodes.get(slot.id) as Node3D
+	if node == null:
+		return spot
+	if not _footprints.has(slot.id) or _footprints[slot.id][0] != slot.level:
+		var foot: Rect2 = WalkCheck.footprint(node)
+		_footprints[slot.id] = [slot.level, foot.grow(-0.4) if foot.size.x > 1.0 and foot.size.y > 1.0 else foot]
+	var rect: Rect2 = _footprints[slot.id][1]
+	var to_local: Transform3D = node.global_transform.affine_inverse()
+	for i: int in 12:
+		var local: Vector3 = to_local * spot
+		if not rect.has_point(Vector2(local.x, local.z)):
+			break
+		spot += slot.front() * 0.25
+	return spot

@@ -6,20 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
-msgid "%s  %d/%d"
-msgstr "%s  %d/%d"
-
-msgid "%s is growing."
-msgstr "%s이(가) 자라고 있어요."
-
-msgid "%s is ready!"
-msgstr "%s 완성!"
-
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
-
-msgid "A helper restocks these shelves from the storehouse."
-msgstr "도우미가 창고에서 선반을 채워 줘요."
 
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
@@ -66,9 +54,6 @@ msgstr "전체"
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
 
-msgid "All done for now!"
-msgstr "지금은 모두 완료!"
-
 msgid "All other stalls"
 msgstr "다른 모든 노점"
 
@@ -93,11 +78,8 @@ msgstr "어느 밤이든, 등롱을 두면"
 msgid "Ao"
 msgstr "아오"
 
-msgid "At level 3 a helper restocks the shelves for you."
-msgstr "레벨 3이 되면 도우미가 선반을 채워 줘요."
-
-msgid "Atmosphere %d"
-msgstr "분위기 %d"
+msgid "Atmosphere: decorations bring more and rarer visitors"
+msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
 
 msgid "Azalea"
 msgstr "진달래"
@@ -128,9 +110,6 @@ msgstr "벤지"
 
 msgid "Bonsai pot"
 msgstr "분재"
-
-msgid "Book"
-msgstr "도감"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
@@ -182,12 +161,6 @@ msgstr "치요"
 
 msgid "Chochin"
 msgstr "조친"
-
-msgid "Choose a crop to plant:"
-msgstr "심을 작물을 고르세요:"
-
-msgid "Choose what to make:"
-msgstr "만들 것을 고르세요:"
 
 msgid "Claim"
 msgstr "받기"
@@ -267,12 +240,6 @@ msgstr "나무 데크"
 msgid "Decorations"
 msgstr "장식"
 
-msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
-msgstr "장식은 분위기를 높여 더 많고 더 희귀한 손님을 불러요. 새 노점은 손님에게서 수입을 얻어요."
-
-msgid "Decorations to place:"
-msgstr "놓을 수 있는 장식:"
-
 msgid "Ducks"
 msgstr "오리"
 
@@ -312,9 +279,6 @@ msgstr "고사리 화분"
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
 
-msgid "Field"
-msgstr "밭"
-
 msgid "Fill 20 merchant boat orders"
 msgstr "상선 주문 20번 처리하기"
 
@@ -324,8 +288,8 @@ msgstr "상선 주문 5번 처리하기"
 msgid "Fill a merchant boat order"
 msgstr "상선 주문 처리하기"
 
-msgid "Fill the order: %s"
-msgstr "주문 처리: %s"
+msgid "Fill the order"
+msgstr "주문 처리"
 
 msgid "Fishmonger"
 msgstr "생선 가게"
@@ -362,9 +326,6 @@ msgstr "은행나무"
 
 msgid "Goal complete!"
 msgstr "목표 달성!"
-
-msgid "Goals"
-msgstr "목표"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
@@ -429,9 +390,6 @@ msgstr "왜가리"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
 
-msgid "Highest level."
-msgstr "최고 레벨."
-
 msgid "Hint: %s"
 msgstr "힌트: %s"
 
@@ -464,9 +422,6 @@ msgstr "이시다"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
-
-msgid "Its visitors leave you a little money; higher levels earn more and look grander."
-msgstr "손님들이 조금씩 돈을 남겨요. 레벨이 높을수록 더 벌고 더 멋져져요."
 
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
@@ -564,12 +519,6 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 msgid "Legendary"
 msgstr "전설"
 
-msgid "Level %d"
-msgstr "레벨 %d"
-
-msgid "Level %d · shelves %d / %d"
-msgstr "레벨 %d · 선반 %d / %d"
-
 msgid "Little Asa"
 msgstr "꼬마 아사"
 
@@ -600,17 +549,11 @@ msgstr "붕어빵 만들기"
 msgid "Make tofu at the tofu press"
 msgstr "두부 공방에서 두부 만들기"
 
-msgid "Making %s…"
-msgstr "%s 만드는 중…"
-
 msgid "Maple tree"
 msgstr "단풍나무"
 
 msgid "Market"
 msgstr "시장"
-
-msgid "Market level %d"
-msgstr "시장 레벨 %d"
 
 msgid "Market level %d!"
 msgstr "시장 레벨 %d!"
@@ -777,9 +720,6 @@ msgstr "무지나 영감"
 msgid "Old Tetsu"
 msgstr "테츠 영감"
 
-msgid "On sale: "
-msgstr "판매 중: "
-
 msgid "Only when it rains"
 msgstr "비 올 때만"
 
@@ -810,9 +750,6 @@ msgstr "장식 3개 놓기"
 msgid "Place 40 decorations"
 msgstr "장식 40개 놓기"
 
-msgid "Plant"
-msgstr "심기"
-
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
 
@@ -830,9 +767,6 @@ msgstr "폰키치"
 
 msgid "Pottery stall"
 msgstr "도자기 노점"
-
-msgid "Prices:"
-msgstr "가격:"
 
 msgid "Quit"
 msgstr "종료"
@@ -854,9 +788,6 @@ msgstr "시장 레벨 3 달성"
 
 msgid "Reach market level 6"
 msgstr "시장 레벨 6 달성"
-
-msgid "Ready!"
-msgstr "완성!"
 
 msgid "Red banner"
 msgstr "붉은 깃발"
@@ -881,9 +812,6 @@ msgstr "계속하기"
 
 msgid "Rice"
 msgstr "쌀"
-
-msgid "Rice paddy"
-msgstr "논"
 
 msgid "Riku"
 msgstr "리쿠"
@@ -960,9 +888,6 @@ msgstr "작은 나무"
 msgid "Snow lantern"
 msgstr "눈 구경 석등"
 
-msgid "Sold out"
-msgstr "품절"
-
 msgid "Sota"
 msgstr "소타"
 
@@ -983,9 +908,6 @@ msgstr "행등"
 
 msgid "Stepping stones"
 msgstr "징검돌"
-
-msgid "Stock %d"
-msgstr "재고 %d"
 
 msgid "Stock %s (%d)"
 msgstr "%s 진열 (%d)"
@@ -1074,12 +996,6 @@ msgstr "찻집"
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
 
-msgid "The merchant boat buys whole orders for a good price."
-msgstr "상선은 주문 전체를 좋은 값에 사 가요."
-
-msgid "The shelves are empty: customers leave without buying."
-msgstr "선반이 비어 있어서 손님들이 그냥 돌아가요."
-
 msgid "Time of day"
 msgstr "시간대"
 
@@ -1128,8 +1044,8 @@ msgstr "5번 업그레이드하기"
 msgid "Upgrade a building"
 msgstr "건물 업그레이드하기"
 
-msgid "Upgrade to level %d: %d銭"
-msgstr "레벨 %d로 업그레이드: %d銭"
+msgid "Upgrade to level %d"
+msgstr "레벨 %d로 업그레이드"
 
 msgid "Upgraded!"
 msgstr "업그레이드 완료!"
@@ -1196,15 +1112,6 @@ msgstr "유키"
 
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"
-
-msgid "cheap (more buy)"
-msgstr "싸게 (많이 팔림)"
-
-msgid "dear (more each)"
-msgstr "비싸게 (개당 더 많이)"
-
-msgid "normal"
-msgstr "보통"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

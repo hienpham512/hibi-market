@@ -182,13 +182,13 @@ def plan():
     put("town_well_plaza", "DECORATION", 9.0, -52.0, 180)
     # the promenade: lanterns, benches and trees by the water; food carts; the lake's own landmarks
     for j in range(18):
-        x, z = ellipse_at(lx, lz, 15.6, 12.6, 2 * math.pi * j / 18 + 0.17)
+        x, z = ellipse_at(lx, lz, 15.2, 12.2, 2 * math.pi * j / 18 + 0.17)
         put("town_lantern_post", "LANTERN", x, z, 0)
     for j in range(10):
         a = 2 * math.pi * j / 10 + 0.4
-        x, z = ellipse_at(lx, lz, 14.6, 11.6, a)
-        if j % 2 == 0:
-            put("bench_wood_a", "BENCH", x, z, facing(x, z, lx, lz))
+        x, z = ellipse_at(lx, lz, 15.0, 12.0, a)
+        if j % 2 == 0:  # (facing the promenade and the stalls: sitting down never steps toward the water)
+            put("bench_wood_a", "BENCH", x, z, (facing(x, z, lx, lz) + 180) % 360)
         else:
             put(M + "nature_willow_a.glb" if j % 4 == 1 else "tree_sakura_a", "TREE", x, z, RNG.uniform(0, 360))
     put("town_yatai_noodle", "DECORATION", -9.5, -14.2, 160)
@@ -307,7 +307,7 @@ def decorate():
     put("crate_pile_a", "DECORATION", 33.0, -23.5, -90)
     put("rain_barrel_a", "DECORATION", -30.0, -9.5, 0)
     put("maneki_signboard_a", "DECORATION", -4.2, 1.4, 0)
-    put("maneki_signboard_a", "DECORATION", 4.2, 1.4, 0)
+    put("maneki_signboard_a", "DECORATION", 4.8, 1.4, 0)
     # jizō by the bridges, a roadside shrine, stone lanterns at the lanes
     put("jizo_statue_a", "DECORATION", 36.0, -31.0, -90)
     put("jizo_statue_a", "DECORATION", -36.0, -23.0, 90)
@@ -349,11 +349,11 @@ def walk_network():
         [ellipse_at(lx, lz, rx, rz, 0.0)]
     lines = [
         [(x, 4.0) for x in range(-30, 31, 6)],
-        ring(15.0, 12.0, 20),
-        [(-34.2, 4.0)] + [(-34.2, z) for z in range(-4, -56, -8)] + [(-34.2, -55.6)],
-        [(34.2, 4.0)] + [(34.2, z) for z in range(-4, -56, -8)] + [(34.2, -55.6)],
+        ring(16.2, 13.2, 24),  # (on the dry promenade: the lake's shore slopes in from about 14 x 11)
+        [(-30.0, 4.0)] + [(-34.2, z) for z in range(-4, -56, -8)] + [(-34.2, -55.6)],  # (inside the canal's corner)
+        [(30.0, 4.0)] + [(34.2, z) for z in range(-4, -56, -8)] + [(34.2, -55.6)],
         [(x, -55.6) for x in range(-34, 35, 6)] + [(34.2, -55.6)],
-        [(0.0, 4.0), (0.0, -3.5), (0.0, -8.0), (0.0, -12.0), (0.0, -15.5)],
+        [(3.25, 4.0), (3.25, -3.5), (1.5, -8.0), (0.0, -12.0), (0.0, -15.6)],  # (between the sweets and tea stores)
         [(15.0, -27.5), (24.5, -27.5), (34.2, -27.5), (39.0, -27.5), (45.0, -27.5), (52.0, -27.5)],
         [(-15.0, -27.5), (-24.5, -27.5), (-34.2, -27.5), (-39.0, -27.5), (-46.0, -27.5)],
         [(16.0, -47.0), (16.0, -55.6), (16.0, -62.5), (16.0, -69.0), (16.0, -78.0)],

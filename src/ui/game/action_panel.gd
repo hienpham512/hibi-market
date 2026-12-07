@@ -11,7 +11,7 @@ var _box: VBoxContainer
 var _title: Label
 var _refresh: float = 0.0
 var _scroll: ScrollContainer
-const MAX_HEIGHT: float = 330.0
+const MAX_HEIGHT: float = 380.0
 
 
 func _ready() -> void:
@@ -20,9 +20,9 @@ func _ready() -> void:
 	anchor_right = 0.5
 	anchor_top = 1.0
 	anchor_bottom = 1.0
-	offset_left = -150  # (starts right of the HUD's buttons and grows to the right: it never covers them)
+	offset_left = -260  # (centred at the bottom, left of the HUD's round buttons)
 	offset_right = 230
-	grow_horizontal = Control.GROW_DIRECTION_END
+	grow_horizontal = Control.GROW_DIRECTION_BOTH
 	offset_bottom = -12
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -39,7 +39,7 @@ func _ready() -> void:
 	head.add_child(close)
 	var scroll := ScrollContainer.new()  # (long lists, like the shop, scroll inside a panel no taller than the screen)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(360, 0)
+	scroll.custom_minimum_size = Vector2(470, 0)
 	outer.add_child(scroll)
 	_scroll = scroll
 	_box = VBoxContainer.new()
@@ -134,6 +134,51 @@ func buttons(entries: Array) -> void:
 			_refresh = 0.0)
 		row.add_child(b)
 	_box.add_child(row)
+
+
+## A row built by the caller (icons, amounts, buttons).
+func add_row(row: Control) -> void:
+	_box.add_child(row)
+
+
+## A section title on a coloured ribbon.
+func ribbon(text: String) -> void:
+	var pill := PanelContainer.new()
+	pill.add_theme_stylebox_override(&"panel", UiStyle.ribbon())
+	var l: Label = UiStyle.label(text, 10, UiStyle.WORLD_TEXT)
+	l.add_theme_constant_override(&"outline_size", 4)
+	l.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+	pill.add_child(l)
+	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_box.add_child(pill)
+
+
+## A grid of picture cards: each [icon id, name, action, enabled, price/count text]. The name shows under the
+## picture, small; the price on a pill.
+func grid(entries: Array, columns: int = 5) -> void:
+	var g := GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override(&"h_separation", 8)
+	g.add_theme_constant_override(&"v_separation", 8)
+	for e: Array in entries:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override(&"separation", 6)
+		col.custom_minimum_size = Vector2(64, 0)
+		var action: Callable = e[2]
+		var b: Button = Icons.round_button(String(e[0]), String(e[1]), 58.0, &"default", String(e[4]) if e.size() > 4 else "")
+		b.disabled = not bool(e[3]) if e.size() > 3 else false
+		b.pressed.connect(func() -> void: action.call())
+		var holder := CenterContainer.new()
+		holder.add_child(b)
+		col.add_child(holder)
+		var name_label: Label = UiStyle.label(String(e[1]), 8, UiStyle.MUTED)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.custom_minimum_size = Vector2(64, 0)
+		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		col.add_child(name_label)
+		g.add_child(col)
+	_box.add_child(g)
 
 
 func _unhandled_input(event: InputEvent) -> void:

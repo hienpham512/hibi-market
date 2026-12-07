@@ -6,20 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
-msgid "%s  %d/%d"
-msgstr "%s  %d/%d"
-
-msgid "%s is growing."
-msgstr "%s wächst."
-
-msgid "%s is ready!"
-msgstr "%s ist fertig!"
-
 msgid "A cozy farm and spirit market"
 msgstr "Ein gemütlicher Hof und ein Geistermarkt"
-
-msgid "A helper restocks these shelves from the storehouse."
-msgstr "Ein Helfer füllt diese Regale aus dem Lager auf."
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
@@ -66,9 +54,6 @@ msgstr "Alle"
 msgid "All customers %d/%d"
 msgstr "Alle Gäste %d/%d"
 
-msgid "All done for now!"
-msgstr "Fürs Erste alles erledigt!"
-
 msgid "All other stalls"
 msgstr "Alle anderen Stände"
 
@@ -93,11 +78,8 @@ msgstr "In jeder Nacht, wenn Laternen stehen"
 msgid "Ao"
 msgstr "Ao"
 
-msgid "At level 3 a helper restocks the shelves for you."
-msgstr "Ab Stufe 3 füllt ein Helfer die Regale für dich auf."
-
-msgid "Atmosphere %d"
-msgstr "Stimmung %d"
+msgid "Atmosphere: decorations bring more and rarer visitors"
+msgstr "Atmosphäre: Dekorationen locken mehr und seltenere Besucher an"
 
 msgid "Azalea"
 msgstr "Azalee"
@@ -128,9 +110,6 @@ msgstr "Benji"
 
 msgid "Bonsai pot"
 msgstr "Bonsai"
-
-msgid "Book"
-msgstr "Buch"
 
 msgid "Breezy nights"
 msgstr "Windige Nächte"
@@ -182,12 +161,6 @@ msgstr "Chiyo"
 
 msgid "Chochin"
 msgstr "Chochin"
-
-msgid "Choose a crop to plant:"
-msgstr "Wähle eine Pflanze zum Säen:"
-
-msgid "Choose what to make:"
-msgstr "Wähle, was hergestellt wird:"
 
 msgid "Claim"
 msgstr "Abholen"
@@ -267,12 +240,6 @@ msgstr "Holzdiele"
 msgid "Decorations"
 msgstr "Dekorationen"
 
-msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
-msgstr "Dekorationen heben die Stimmung: mehr und seltenere Besucher kommen. Neue Stände verdienen an ihren Besuchern."
-
-msgid "Decorations to place:"
-msgstr "Dekorationen zum Aufstellen:"
-
 msgid "Ducks"
 msgstr "Enten"
 
@@ -312,9 +279,6 @@ msgstr "Farntopf"
 msgid "Festival days and shrine decorations"
 msgstr "Festtage und Schrein-Dekorationen"
 
-msgid "Field"
-msgstr "Feld"
-
 msgid "Fill 20 merchant boat orders"
 msgstr "Erfülle 20 Händlerboot-Aufträge"
 
@@ -324,8 +288,8 @@ msgstr "Erfülle 5 Händlerboot-Aufträge"
 msgid "Fill a merchant boat order"
 msgstr "Erfülle einen Händlerboot-Auftrag"
 
-msgid "Fill the order: %s"
-msgstr "Auftrag erfüllen: %s"
+msgid "Fill the order"
+msgstr "Auftrag erfüllen"
 
 msgid "Fishmonger"
 msgstr "Fischhändler"
@@ -362,9 +326,6 @@ msgstr "Ginkgobaum"
 
 msgid "Goal complete!"
 msgstr "Ziel erreicht!"
-
-msgid "Goals"
-msgstr "Ziele"
 
 msgid "Golden hour"
 msgstr "Goldene Stunde"
@@ -429,9 +390,6 @@ msgstr "Reiher"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Gute Stimmung; bringt dem besuchten Laden Glück (Verkaufsbonus für die Nacht)"
 
-msgid "Highest level."
-msgstr "Höchste Stufe."
-
 msgid "Hint: %s"
 msgstr "Hinweis: %s"
 
@@ -464,9 +422,6 @@ msgstr "Ishida"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
-
-msgid "Its visitors leave you a little money; higher levels earn more and look grander."
-msgstr "Seine Besucher lassen dir etwas Geld da; höhere Stufen verdienen mehr und sehen prächtiger aus."
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -564,12 +519,6 @@ msgstr "Spät in der Nacht, Lieblingsplätze der Katzen"
 msgid "Legendary"
 msgstr "Legendär"
 
-msgid "Level %d"
-msgstr "Stufe %d"
-
-msgid "Level %d · shelves %d / %d"
-msgstr "Stufe %d · Regale %d / %d"
-
 msgid "Little Asa"
 msgstr "Die kleine Asa"
 
@@ -600,17 +549,11 @@ msgstr "Stelle Taiyaki her"
 msgid "Make tofu at the tofu press"
 msgstr "Stelle Tofu in der Tofupresse her"
 
-msgid "Making %s…"
-msgstr "%s wird hergestellt…"
-
 msgid "Maple tree"
 msgstr "Ahornbaum"
 
 msgid "Market"
 msgstr "Markt"
-
-msgid "Market level %d"
-msgstr "Marktstufe %d"
 
 msgid "Market level %d!"
 msgstr "Marktstufe %d!"
@@ -777,9 +720,6 @@ msgstr "Der alte Mujina"
 msgid "Old Tetsu"
 msgstr "Der alte Tetsu"
 
-msgid "On sale: "
-msgstr "Im Angebot: "
-
 msgid "Only when it rains"
 msgstr "Nur wenn es regnet"
 
@@ -810,9 +750,6 @@ msgstr "Stelle 3 Dekorationen auf"
 msgid "Place 40 decorations"
 msgstr "Stelle 40 Dekorationen auf"
 
-msgid "Plant"
-msgstr "Säen"
-
 msgid "Plant 3 crops at the farm"
 msgstr "Säe 3 Pflanzen auf dem Hof"
 
@@ -830,9 +767,6 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Töpferstand"
-
-msgid "Prices:"
-msgstr "Preise:"
 
 msgid "Quit"
 msgstr "Beenden"
@@ -854,9 +788,6 @@ msgstr "Erreiche Marktstufe 3"
 
 msgid "Reach market level 6"
 msgstr "Erreiche Marktstufe 6"
-
-msgid "Ready!"
-msgstr "Fertig!"
 
 msgid "Red banner"
 msgstr "Rotes Banner"
@@ -881,9 +812,6 @@ msgstr "Weiter"
 
 msgid "Rice"
 msgstr "Reis"
-
-msgid "Rice paddy"
-msgstr "Reisfeld"
 
 msgid "Riku"
 msgstr "Riku"
@@ -960,9 +888,6 @@ msgstr "Kleiner Baum"
 msgid "Snow lantern"
 msgstr "Schneelaterne"
 
-msgid "Sold out"
-msgstr "Ausverkauft"
-
 msgid "Sota"
 msgstr "Sota"
 
@@ -983,9 +908,6 @@ msgstr "Standlaterne"
 
 msgid "Stepping stones"
 msgstr "Trittsteine"
-
-msgid "Stock %d"
-msgstr "Bestand %d"
 
 msgid "Stock %s (%d)"
 msgstr "%s einräumen (%d)"
@@ -1074,12 +996,6 @@ msgstr "Teehaus"
 msgid "The Lantern Ferryman"
 msgstr "Der Laternenfährmann"
 
-msgid "The merchant boat buys whole orders for a good price."
-msgstr "Das Händlerboot kauft ganze Aufträge zu einem guten Preis."
-
-msgid "The shelves are empty: customers leave without buying."
-msgstr "Die Regale sind leer: Kunden gehen, ohne zu kaufen."
-
 msgid "Time of day"
 msgstr "Tageszeit"
 
@@ -1128,8 +1044,8 @@ msgstr "Verbessere 5 Mal"
 msgid "Upgrade a building"
 msgstr "Verbessere ein Gebäude"
 
-msgid "Upgrade to level %d: %d銭"
-msgstr "Auf Stufe %d verbessern: %d銭"
+msgid "Upgrade to level %d"
+msgstr "Auf Stufe %d verbessern"
 
 msgid "Upgraded!"
 msgstr "Verbessert!"
@@ -1196,15 +1112,6 @@ msgstr "Yuki"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
-
-msgid "cheap (more buy)"
-msgstr "günstig (mehr Käufe)"
-
-msgid "dear (more each)"
-msgstr "teuer (mehr pro Stück)"
-
-msgid "normal"
-msgstr "normal"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

@@ -1,0 +1,371 @@
+"""Small models for the interface's icons (game-flow.md section 4: "icons, not words"): every crop and product, the two
+currencies, and the HUD's tools. Built with the market kit (its chunky, rounded look) so the icons match the world;
+rendered to pictures in Godot by src/ui/icons/icon_capture.gd. The item models can also stand on shop shelves.
+
+  blender -b --factory-startup --python tools/blender/item_icons.py -- [ids]     # nothing: all
+
+Writes assets/models/items/<id>.glb: about 0.4 m across, base at z=0, front -Y (Godot +Z).
+"""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import bpy  # noqa: E402
+import market_kit as k  # noqa: E402
+
+OUT = os.path.abspath("assets/models/items")
+R = random.Random(7)
+
+WOOD = (0.62, 0.42, 0.24)
+WOOD_DARK = (0.42, 0.27, 0.16)
+CREAM = (0.97, 0.94, 0.86)
+WHITE = (0.98, 0.97, 0.94)
+LEAF = (0.40, 0.66, 0.30)
+LEAF_DARK = (0.27, 0.48, 0.24)
+GOLD = (0.96, 0.76, 0.26)
+STRAW = (0.88, 0.76, 0.46)
+CERAMIC = (0.36, 0.48, 0.58)
+RED = (0.84, 0.26, 0.24)
+
+
+def m(name, c, glow=False):
+    return k.mat(name, c, glow=glow)
+
+
+def ball(name, r, loc, c, squash=1.0):
+    return k.blob(name, (r * 2, r * 2, r * 2 * squash), loc, m(name, c), subdiv=2)
+
+
+def bowl(c=CERAMIC, inside=None, r=0.17):
+    k.lathe("Bowl", [(r * 0.55, 0.0), (r * 0.6, 0.02), (r * 0.9, 0.06), (r, 0.12), (r * 0.96, 0.125),
+                     (r * 0.86, 0.07), (r * 0.5, 0.035)], (0, 0, 0), m("Bowl", c))
+    if inside:
+        k.cyl("Filling", r * 0.88, 0.02, (0, 0, 0.1), m("Filling", inside), verts=28)
+
+
+def cup(liquid, c=CERAMIC):
+    k.lathe("Cup", [(0.08, 0.0), (0.09, 0.01), (0.11, 0.05), (0.12, 0.17), (0.11, 0.175), (0.10, 0.04),
+                    (0.06, 0.02)], (0, 0, 0), m("Cup", c))
+    k.cyl("Tea", 0.105, 0.01, (0, 0, 0.15), m("Tea", liquid), verts=28)
+
+
+def plate(r=0.2, c=CREAM):
+    k.cyl("Plate", r, 0.03, (0, 0, 0.015), m("Plate", c), verts=32, bevel=0.01)
+
+
+def leaves(n, at, c=LEAF, size=0.12, up=0.6):
+    for i in range(n):
+        a = 2 * math.pi * i / n + R.uniform(-0.2, 0.2)
+        k.blob(f"Leaf{i}", (size * 0.45, size, 0.03), (at[0] + math.cos(a) * size * 0.5, at[1] + math.sin(a) * size * 0.5,
+                                                       at[2] + size * 0.3), m("Leaf", c),
+               rot=(up * math.cos(a + math.pi / 2), up * math.sin(a + math.pi / 2), a + math.pi / 2), subdiv=2)
+
+
+def beans(n, c, r=0.03, spread=0.12, z=0.11):
+    for i in range(n):
+        a, d = R.uniform(0, 2 * math.pi), spread * math.sqrt(R.random())
+        ball(f"Bean{i}", r, (math.cos(a) * d, math.sin(a) * d, z + R.uniform(0, 0.02)), c, 0.8)
+
+
+# --- crops ---------------------------------------------------------------------------------------------------------
+
+def rice():
+    k.blob("Sack", (0.3, 0.26, 0.3), (0, 0, 0.15), m("Sack", STRAW))
+    k.cyl("Tie", 0.07, 0.04, (0, 0, 0.31), m("Tie", WOOD_DARK), verts=16)
+    k.blob("Top", (0.16, 0.14, 0.08), (0, 0, 0.36), m("Sack", STRAW))
+    beans(9, WHITE, 0.022, 0.08, 0.38)
+
+
+def daikon():
+    k.lathe("Root", [(0.0, 0.0), (0.03, 0.04), (0.07, 0.14), (0.085, 0.26), (0.08, 0.32), (0.0, 0.34)],
+            (0, 0, 0), m("Root", WHITE))
+    leaves(5, (0, 0, 0.32), LEAF, 0.14, 0.35)
+
+
+def cabbage():
+    ball("Core", 0.14, (0, 0, 0.14), (0.70, 0.86, 0.50))
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        k.blob(f"Outer{i}", (0.2, 0.06, 0.2), (math.cos(a) * 0.1, math.sin(a) * 0.1, 0.13), m("Outer", (0.52, 0.76, 0.40)),
+               rot=(0.3 * math.cos(a + 1.57), 0.3 * math.sin(a + 1.57), a + 1.57))
+
+
+def soybeans():
+    bowl(WOOD, None)
+    beans(14, (0.88, 0.80, 0.52))
+
+
+def tea_leaves():
+    for i, (x, y, r) in enumerate(((-0.06, 0, -0.4), (0.06, 0.02, 0.4), (0, -0.04, 0))):
+        k.blob(f"TeaLeaf{i}", (0.1, 0.24, 0.04), (x, y, 0.06 + i * 0.03), m("TeaLeaf", (0.36, 0.62, 0.30)), rot=(0.3, 0, r))
+    k.cyl("Stem", 0.012, 0.12, (0, 0.12, 0.08), m("Stem", LEAF_DARK), rot=(1.2, 0, 0))
+
+
+def azuki():
+    bowl(WOOD, None)
+    beans(16, (0.55, 0.16, 0.18), 0.026)
+
+
+def wheat():
+    for i in range(7):
+        a = 2 * math.pi * i / 7
+        x, y = math.cos(a) * 0.035, math.sin(a) * 0.035
+        k.cyl(f"Stalk{i}", 0.01, 0.34, (x, y, 0.17), m("Stalk", STRAW), rot=(math.sin(a) * 0.15, -math.cos(a) * 0.15, 0))
+        k.blob(f"Ear{i}", (0.045, 0.045, 0.12), (x * 2.2, y * 2.2, 0.37), m("Ear", GOLD), rot=(math.sin(a) * 0.3, -math.cos(a) * 0.3, 0))
+    k.cyl("Band", 0.055, 0.04, (0, 0, 0.14), m("Band", RED), verts=16)
+
+
+def sweet_potato():
+    for i, (x, r) in enumerate(((-0.06, 0.4), (0.07, -0.3))):
+        k.blob(f"Potato{i}", (0.12, 0.3, 0.12), (x, 0, 0.07 + i * 0.05), m("Potato", (0.66, 0.30, 0.42)), rot=(0, 0.2, r))
+
+
+def sesame():
+    bowl((0.20, 0.20, 0.22), None)
+    beans(30, (0.97, 0.93, 0.82), 0.012, 0.13, 0.115)
+
+
+def kabocha():
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        k.blob(f"Rib{i}", (0.18, 0.12, 0.2), (math.cos(a) * 0.09, math.sin(a) * 0.09, 0.11), m("Kabocha", (0.30, 0.46, 0.28)),
+               rot=(0, 0, a))
+    k.cyl("Stem", 0.025, 0.07, (0, 0, 0.24), m("Stem", (0.56, 0.48, 0.30)), r2=0.018)
+
+
+def strawberry_one(name, at, s=1.0):
+    k.lathe(name, [(0.0, 0.0), (0.04 * s, 0.02 * s), (0.075 * s, 0.08 * s), (0.08 * s, 0.12 * s), (0.05 * s, 0.15 * s),
+                   (0.0, 0.155 * s)], at, m("Berry", RED))
+    leaves(5, (at[0], at[1], at[2] + 0.14 * s), LEAF, 0.06 * s, 1.2)
+
+
+def strawberry():
+    strawberry_one("BerryA", (-0.07, 0.02, 0), 1.1)
+    strawberry_one("BerryB", (0.08, 0.0, 0), 1.0)
+    strawberry_one("BerryC", (0.0, -0.08, 0), 0.9)
+
+
+# --- products ------------------------------------------------------------------------------------------------------
+
+def mochi():
+    plate()
+    for i, x in enumerate((-0.07, 0.07)):
+        ball(f"Mochi{i}", 0.08, (x, 0, 0.08), WHITE, 0.7)
+    ball("MochiTop", 0.075, (0, 0.03, 0.17), (0.96, 0.86, 0.88), 0.7)
+
+
+def dango():
+    k.cyl("Skewer", 0.01, 0.46, (0, 0, 0.2), m("Skewer", STRAW), rot=(0, 0.5, 0))
+    for i, c in enumerate(((0.95, 0.66, 0.74), WHITE, (0.62, 0.80, 0.48))):
+        t = (i - 1) * 0.11
+        ball(f"Dango{i}", 0.065, (t * math.sin(0.5) + 0.02, 0, 0.22 + t * math.cos(0.5)), c)
+
+
+def green_tea():
+    cup((0.56, 0.74, 0.40))
+
+
+def matcha():
+    bowl((0.32, 0.26, 0.24), (0.42, 0.72, 0.28))
+    k.cyl("Whisk", 0.03, 0.14, (0.14, 0.05, 0.16), m("Whisk", STRAW), r2=0.012, rot=(0, 0.7, 0))
+
+
+def tofu():
+    k.box("Board", (0.34, 0.26, 0.04), (0, 0, 0.02), m("Board", WOOD), bevel=0.01)
+    k.box("Tofu", (0.24, 0.18, 0.14), (0, 0, 0.11), m("Tofu", WHITE), bevel=0.025)
+
+
+def senbei():
+    for i in range(3):
+        k.cyl(f"Senbei{i}", 0.12, 0.035, (0.02 * i, 0.01 * i, 0.02 + 0.04 * i), m("Senbei", (0.78, 0.54, 0.28)), verts=28,
+              bevel=0.012)
+    k.box("Nori", (0.08, 0.14, 0.006), (0.04, 0.02, 0.122), m("Nori", (0.14, 0.18, 0.14)), bevel=0.0)
+
+
+def hojicha():
+    cup((0.52, 0.32, 0.18), (0.80, 0.72, 0.58))
+
+
+def imo_yokan():
+    plate(0.2, (0.34, 0.30, 0.30))
+    for i in range(3):
+        k.box(f"Yokan{i}", (0.07, 0.18, 0.12), (-0.08 + i * 0.08, 0, 0.09), m("Yokan", (0.94, 0.74, 0.32)), bevel=0.012)
+
+
+def aburaage():
+    k.box("Board", (0.34, 0.26, 0.04), (0, 0, 0.02), m("Board", WOOD), bevel=0.01)
+    k.blob("Age", (0.26, 0.18, 0.08), (0, 0, 0.08), m("Age", (0.88, 0.64, 0.30)))
+
+
+def taiyaki():
+    k.blob("Body", (0.3, 0.07, 0.18), (0, 0, 0.13), m("Taiyaki", (0.80, 0.52, 0.24)), rot=(math.pi / 2, 0, 0))
+    tail = k.cyl("Tail", 0.09, 0.12, (0.18, 0, 0.13), m("Taiyaki", (0.80, 0.52, 0.24)), r2=0.0, verts=4, rot=(0, math.pi / 2, 0))
+    tail.scale = (1.0, 0.35, 1.0)
+    ball("Eye", 0.015, (-0.09, -0.04, 0.16), (0.30, 0.18, 0.10))
+
+
+def sesame_tea():
+    k.lathe("Glass", [(0.07, 0.0), (0.075, 0.01), (0.09, 0.22), (0.085, 0.225), (0.065, 0.02)], (0, 0, 0),
+            m("Glass", (0.86, 0.90, 0.88)))
+    k.cyl("Tea", 0.083, 0.16, (0, 0, 0.1), m("Tea", (0.72, 0.54, 0.34)), verts=24)
+
+
+def ichigo_daifuku():
+    plate(0.17)
+    ball("Daifuku", 0.11, (0, 0, 0.1), (0.99, 0.95, 0.95), 0.85)
+    strawberry_one("Top", (0, 0, 0.14), 0.75)
+
+
+# --- currencies and tools ------------------------------------------------------------------------------------------
+
+def coin():
+    k.cyl("Coin", 0.17, 0.05, (0, 0, 0.17), m("Coin", GOLD), verts=36, rot=(math.pi / 2, 0, 0), bevel=0.015)
+    k.box("Hole", (0.08, 0.06, 0.08), (0, 0, 0.17), m("Hole", (0.62, 0.42, 0.12)), bevel=0.0)
+
+
+def kitsunebi():
+    glow = (0.56, 0.84, 1.0)
+    pale = (0.86, 0.96, 1.0)
+    ball("Flame", 0.11, (0, 0, 0.11), glow, 1.0)
+    k.cyl("Tip", 0.095, 0.24, (0.0, 0, 0.29), k.mat("Flame", glow, glow=True), r2=0.0, verts=20, rot=(0, 0.25, 0))
+    for side, lean in ((-1, -0.7), (1, 0.6)):
+        k.cyl(f"Tongue{side}", 0.05, 0.16, (side * 0.08, 0, 0.2), k.mat("Flame", glow, glow=True), r2=0.0, verts=14,
+              rot=(0, lean, 0))
+    ball("Core", 0.06, (0, -0.06, 0.12), pale)
+    k.cyl("CoreTip", 0.05, 0.12, (0.0, -0.06, 0.2), m("CoreTip", pale), r2=0.0, verts=14)
+
+
+def storehouse():
+    k.box("Walls", (0.34, 0.26, 0.24), (0, 0, 0.13), m("Wall", WHITE), bevel=0.02)
+    k.box("Base", (0.36, 0.28, 0.07), (0, 0, 0.035), m("Base", (0.30, 0.30, 0.32)), bevel=0.01)
+    k.prism("Roof", [(-0.24, 0.0), (0.24, 0.0), (0.0, 0.12)], 0.36, (0, 0, 0.25), m("Roof", (0.26, 0.26, 0.30)))
+    k.box("Door", (0.09, 0.02, 0.13), (0, -0.135, 0.1), m("Door", WOOD_DARK), bevel=0.005)
+
+
+def shop():
+    k.box("Counter", (0.36, 0.22, 0.14), (0, 0, 0.07), m("Counter", WOOD), bevel=0.015)
+    for x in (-0.16, 0.16):
+        k.cyl(f"Post{x}", 0.015, 0.3, (x, -0.09, 0.29), m("Post", WOOD_DARK))
+    k.box("Awning", (0.42, 0.28, 0.035), (0, -0.04, 0.44), m("Awning", RED), bevel=0.01, rot=(0.25, 0, 0))
+    k.box("Noren", (0.34, 0.01, 0.08), (0, -0.16, 0.38), m("Noren", (0.24, 0.32, 0.52)), bevel=0.0)
+    for i, c in enumerate(((0.95, 0.66, 0.74), WHITE, (0.62, 0.80, 0.48))):
+        ball(f"Goods{i}", 0.04, (-0.1 + i * 0.1, 0, 0.17), c)
+
+
+def build():
+    k.box("Handle", (0.04, 0.04, 0.34), (0, 0, 0.17), m("Handle", WOOD), bevel=0.01, rot=(0, 0.5, 0))
+    k.box("Head", (0.18, 0.08, 0.08), (0.08, 0, 0.32), m("Head", (0.50, 0.52, 0.56)), bevel=0.015, rot=(0, 0.5, 0))
+
+
+def book():
+    k.box("Cover", (0.26, 0.34, 0.07), (0, 0, 0.035), m("Cover", (0.72, 0.30, 0.26)), bevel=0.012)
+    k.box("Pages", (0.24, 0.32, 0.05), (0.01, 0, 0.04), m("Pages", CREAM), bevel=0.004)
+    k.box("Label", (0.12, 0.18, 0.005), (0, 0, 0.073), m("Label", CREAM), bevel=0.0)
+
+
+def goals():
+    k.cyl("Paper", 0.05, 0.3, (0, 0, 0.06), m("Paper", CREAM), rot=(0, math.pi / 2, 0), verts=20)
+    for x in (-0.17, 0.17):
+        k.cyl(f"Rod{x}", 0.03, 0.04, (x, 0, 0.06), m("Rod", WOOD_DARK), rot=(0, math.pi / 2, 0))
+    k.box("Sheet", (0.28, 0.2, 0.006), (0, -0.1, 0.012), m("Paper", CREAM), bevel=0.0)
+    k.box("Seal", (0.05, 0.05, 0.006), (0.07, -0.13, 0.018), m("Seal", RED), bevel=0.0)
+
+
+def orders():
+    hull = k.lathe("Hull", [(0.0, 0.0), (0.06, 0.01), (0.1, 0.06), (0.11, 0.09)], (0, 0, 0), m("Hull", WOOD))
+    hull.scale = (2.0, 0.9, 1.0)
+    k.cyl("Mast", 0.012, 0.3, (0, 0, 0.24), m("Mast", WOOD_DARK))
+    k.box("Sail", (0.02, 0.18, 0.2), (0, 0, 0.27), m("Sail", CREAM), bevel=0.0)
+
+
+def settings():
+    k.cyl("Gear", 0.12, 0.05, (0, 0, 0.17), m("Gear", (0.60, 0.62, 0.66)), verts=24, rot=(math.pi / 2, 0, 0))
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        k.box(f"Tooth{i}", (0.05, 0.05, 0.05), (math.cos(a) * 0.13, 0, 0.17 + math.sin(a) * 0.13), m("Gear", (0.60, 0.62, 0.66)),
+              bevel=0.008, rot=(0, -a, 0))
+    k.cyl("Hub", 0.04, 0.06, (0, 0, 0.17), m("Hub", (0.40, 0.42, 0.46)), rot=(math.pi / 2, 0, 0))
+
+
+def lantern():
+    red = (0.88, 0.30, 0.22)
+    k.lathe("Lantern", [(0.06, 0.0), (0.12, 0.03), (0.15, 0.1), (0.155, 0.16), (0.15, 0.22), (0.12, 0.29), (0.06, 0.32)],
+            (0, 0, 0.04), k.mat("Paper", red, glow=True))
+    for z in (0.09, 0.15, 0.21, 0.27):  # (the bamboo ribs)
+        r = 0.155 - abs(z - 0.17) * 0.5
+        k.cyl(f"Rib{z}", r + 0.006, 0.008, (0, 0, 0.04 + z), m("Rib", (0.62, 0.20, 0.16)), verts=28)
+    k.box("Mark", (0.1, 0.01, 0.08), (0, -0.152, 0.2), m("Mark", (0.98, 0.92, 0.80)), bevel=0.0)
+    k.cyl("Cap", 0.07, 0.035, (0, 0, 0.37), m("Cap", (0.18, 0.14, 0.12)))
+    k.cyl("Foot", 0.07, 0.035, (0, 0, 0.045), m("Cap", (0.18, 0.14, 0.12)))
+
+
+def home():
+    k.box("Walls", (0.3, 0.26, 0.2), (0, 0, 0.1), m("Wall", (0.92, 0.88, 0.78)), bevel=0.015)
+    k.prism("Roof", [(-0.22, 0.0), (0.22, 0.0), (0.0, 0.13)], 0.32, (0, 0, 0.2), m("Roof", (0.26, 0.42, 0.46)))
+    k.box("Door", (0.08, 0.02, 0.12), (0, -0.135, 0.06), m("Door", WOOD_DARK), bevel=0.005)
+
+
+def person():
+    ball("Head", 0.1, (0, 0, 0.3), (0.98, 0.86, 0.74))
+    k.blob("Hair", (0.21, 0.21, 0.12), (0, 0.01, 0.36), m("Hair", (0.24, 0.18, 0.16)))
+    k.lathe("Body", [(0.06, 0.0), (0.12, 0.02), (0.1, 0.18), (0.05, 0.22)], (0, 0, 0), m("Kimono", (0.42, 0.56, 0.72)))
+
+
+def heart():
+    for x in (-0.06, 0.06):
+        ball(f"Lobe{x}", 0.09, (x, 0, 0.24), (0.92, 0.40, 0.46))
+    k.cyl("Point", 0.13, 0.18, (0, 0, 0.12), m("Heart", (0.92, 0.40, 0.46)), r2=0.0, verts=24, rot=(math.pi, 0, 0))
+
+
+def star():
+    pts = []
+    for i in range(10):
+        r = 0.17 if i % 2 == 0 else 0.075
+        a = math.pi / 2 + 2 * math.pi * i / 10
+        pts.append((math.cos(a) * r, math.sin(a) * r))
+    shape = k.prism("Star", pts, 0.07, (0, 0, 0.18), m("Star", GOLD), bevel=0.012)
+    shape.rotation_euler = (0, 0, math.pi / 2)
+
+
+def clock():
+    k.cyl("Face", 0.15, 0.04, (0, 0, 0.17), m("Face", CREAM), verts=32, rot=(math.pi / 2, 0, 0), bevel=0.01)
+    k.cyl("Rim", 0.16, 0.03, (0, 0.012, 0.17), m("Rim", WOOD), verts=32, rot=(math.pi / 2, 0, 0))
+    k.box("HandA", (0.016, 0.01, 0.1), (0, -0.025, 0.21), m("Hand", WOOD_DARK), bevel=0.0)
+    k.box("HandB", (0.07, 0.01, 0.016), (0.035, -0.025, 0.17), m("Hand", WOOD_DARK), bevel=0.0)
+
+
+def sickle():
+    k.box("Handle", (0.04, 0.04, 0.22), (0, 0, 0.11), m("Handle", WOOD), bevel=0.01)
+    for i in range(8):  # (a curved blade from the handle's top, round to the left)
+        a = i * math.pi * 0.11
+        x, z = -0.1 + 0.1 * math.cos(a), 0.22 + 0.1 * math.sin(a)
+        k.box(f"Blade{i}", (0.05, 0.02, 0.028), (x, 0, z), m("Blade", (0.72, 0.74, 0.78)), bevel=0.004, rot=(0, -a - math.pi / 2, 0))
+
+
+def seed_bag():
+    k.blob("Bag", (0.24, 0.12, 0.3), (0, 0, 0.15), m("Bag", (0.80, 0.66, 0.44)))
+    k.box("Label", (0.12, 0.01, 0.1), (0, -0.065, 0.16), m("Label", LEAF), bevel=0.0)
+    beans(5, (0.62, 0.50, 0.30), 0.02, 0.05, 0.3)
+
+
+ITEMS = {f.__name__: f for f in (rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+                                 strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
+                                 aburaage, taiyaki, sesame_tea, ichigo_daifuku, coin, kitsunebi, storehouse, shop, build,
+                                 book, goals, orders, settings, lantern, home, person, heart, star, clock, sickle,
+                                 seed_bag)}
+
+
+def main(ids):
+    for name, make in ITEMS.items():
+        if ids and name not in ids:
+            continue
+        k.reset()
+        with k.unchunked():
+            make()
+        k.export(os.path.join(OUT, name + ".glb"))
+
+
+if __name__ == "__main__":
+    main(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])

@@ -535,3 +535,21 @@ The owner: "continue, don't stop, finish the game". The pieces that make the fir
 - The action panel starts to the right of the HUD's buttons.
 - (D69, same day) **Sales while away**: on Continue, each stocked store has sold one good every 90 s since the last
   save (at most 8 hours counted), at the day's price; a request (`away_sales`), counted once; a toast sums it up.
+
+## D70 — A new game flow: the town rebuilt, SimCity-style; icons, not words; bigger people who keep to the streets (7 Dec)
+The owner: "I don't understand the flow… why only 3 stalls when the market is full of buildings… the characters are
+too small… they walk on water and through buildings… the farm is too small, like Hibi Town's… too much text, no
+icons… maybe take the SimCity idea… make it a cozy simulation everyone wants to play". The flow is in
+`docs/game-flow.md` (the story of the Lantern Market, the loop, the town built on lots, the bigger farm, the
+interface, phases). Phase 1, done here:
+- **Icons**: 40 small models (every crop and product, coins, kitsunebi, the tools; `tools/blender/item_icons.py`)
+  and the shop's 84 entries, rendered in the game's light (`tools/capture_icons.sh` → assets/textures/icons).
+- **The HUD** in Hibi Town's style: counters with icons, round picture buttons, goals as cards with icons.
+- **Action bubbles** over what is clicked (seeds, harvest, recipes, stock, prices, upgrade as round buttons); the
+  shop, storehouse and orders as picture grids; ready crops, finished goods and empty shelves as bouncing icons
+  instead of words.
+- **People 1.55× bigger** in the places (a cozy-game scale; `Places.WORLD_CHARACTER_SCALE`).
+- **Walking**: `tools/walk_check.sh` runs the places and finds anyone on water or inside a building. Fixed: the lake
+  promenade ring moved to the dry promenade, benches face it, the central lane goes between the stores, the canal
+  corners, buyers come straight to a counter outside the footprint, townsfolk keep within 0.5 m of the street line.
+  From about 350 bad samples to under 40 in the market; the farm's are left for the farm rebuild (phase 3).

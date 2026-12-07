@@ -117,7 +117,15 @@ class Form extends RefCounted:
 	var size: float = 1.0
 
 
+## The game's places show people bigger than real scale next to the buildings (the owner, 7 Dec: "the characters
+## are too small compared to the buildings"); the cast viewer and tests keep 1. Walking speeds up with it.
+static var world_scale: float = 1.0
+
+
 func _ready() -> void:
+	if not is_equal_approx(world_scale, 1.0):
+		scale = Vector3.ONE * world_scale
+		walk_speed *= world_scale
 	if model_scene == null:
 		return
 	_forms.append(_build_form(model_scene, model_scale, "Model"))

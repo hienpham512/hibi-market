@@ -93,7 +93,7 @@ func _spawn(id: StringName, night: bool) -> void:
 	c.shadow_size = 0.42 * data.height_m
 	c.shown = MarketCharacter.Shown.NIGHT if night else MarketCharacter.Shown.DAY
 	var p: Vector2 = points[at]
-	c.position = Vector3(p.x + rng.randf_range(-0.8, 0.8), 0, p.y + rng.randf_range(-0.8, 0.8))
+	c.position = Vector3(p.x + rng.randf_range(-0.4, 0.4), 0, p.y + rng.randf_range(-0.4, 0.4))
 	market.add_child(c)
 	if not data.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(data))
@@ -101,7 +101,7 @@ func _spawn(id: StringName, night: bool) -> void:
 	c.presence_turned.connect(func(appearing: bool) -> void:
 		if not appearing:
 			_leave(c))
-	folk[c] = {"id": id, "at": at, "to": at, "wait": rng.randf_range(0.0, 2.0), "side": rng.randf_range(-1.2, 1.2)}
+	folk[c] = {"id": id, "at": at, "to": at, "wait": rng.randf_range(0.0, 2.0), "side": rng.randf_range(-0.5, 0.5)}  # (beside the street line, never off it)
 
 
 func _walk(c: MarketCharacter, f: Dictionary, delta: float) -> void:
