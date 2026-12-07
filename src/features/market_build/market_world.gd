@@ -54,6 +54,7 @@ static func seed_new_game(state: GameState) -> void:
 	state.build_inventory = STARTER_INVENTORY.duplicate()
 	state.land_plots = ["west_town"]
 	state.lots = {}
+	state.town_seeded = false  # (the old town is placed on the market's first load, on the real terrain)
 
 
 func _ready() -> void:
@@ -64,6 +65,10 @@ func _ready() -> void:
 	_blue.shader = sh
 	_index_grass.call_deferred()
 	rebuild_all()
+	if not game.town_seeded:
+		_seed_town()
+		game.town_seeded = true
+		rebuild_all()
 
 
 # --- the whole market ------------------------------------------------------------------------------------------------
@@ -284,6 +289,89 @@ func _paint_paths() -> void:
 	mat.set_shader_parameter(&"path_cover", ImageTexture.create_from_image(softer))
 	mat.set_shader_parameter(&"path_kind", ImageTexture.create_from_image(kinds))
 	mat.set_shader_parameter(&"path_rect", Vector4(MarketGrid.ORIGIN.x, MarketGrid.ORIGIN.y, w * MarketGrid.CELL, h * MarketGrid.CELL))
+
+
+# --- the old town a new market starts with (the owner, 7 Dec: "basic buildings, temple, bridges, trees, some
+# decorations that the player can move after: the market empty looks weird") ------------------------------------
+
+## A place by the gate kept free for the tutorial's first stall (cells x0, z0, x1, z1).
+const TUTORIAL_SPOT: Rect2i = Rect2i(17, 31, 7, 5)
+
+
+## Streets, the town hall, a shrine, bridges, trees and decorations, placed through the grid's rules on the real
+## terrain (every one movable and storable like the player's own); the temple already stands on its hill.
+func _seed_town() -> void:
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()  # (the old town may stand beyond the land owned so far)
+	for line: Array in [["stone_path", Vector2i(21, 26), Vector2i(21, 35)], ["stone_path", Vector2i(21, 37), Vector2i(21, 48)],
+			["dirt_path", Vector2i(22, 36), Vector2i(24, 36)], ["cobbles", Vector2i(14, 44), Vector2i(20, 44)],
+			["cobbles", Vector2i(22, 28), Vector2i(26, 28)], ["dirt_path", Vector2i(22, 48), Vector2i(30, 48)]]:
+		_seed_line(String(line[0]), line[1], line[2])
+	for y: int in range(38, 41):
+		for x: int in range(22, 25):
+			_seed_at("plaza", Vector2i(x, y), 0)
+	for entry: Array in [["town_hall", Vector2i(14, 26), 8], ["inari_shrine", Vector2i(16, 47), 6], ["rest_pavilion", Vector2i(25, 44), 6],
+			["arched_bridge", Vector2i(40, 17), 10], ["stone_bridge", Vector2i(42, 51), 10], ["stone_bridge", Vector2i(13, 22), 10]]:
+		_seed_near(String(entry[0]), entry[1], int(entry[2]))
+	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
+			["decor_willow", Vector2i(24, 31)], ["decor_willow", Vector2i(26, 42)], ["decor_keyaki", Vector2i(13, 33)],
+			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
+			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_plum_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
+			["decor_lantern_post", Vector2i(20, 30)], ["decor_lantern_post", Vector2i(22, 41)], ["decor_lantern_post", Vector2i(20, 45)],
+			["decor_toro", Vector2i(25, 37)], ["decor_toro", Vector2i(17, 45)], ["decor_bench_wood", Vector2i(25, 40)],
+			["decor_bench_felt", Vector2i(22, 37)], ["decor_flowerbed_a", Vector2i(20, 38)], ["decor_flowerbed_b", Vector2i(22, 43)],
+			["decor_well", Vector2i(18, 38)], ["decor_stone_lantern_small_a", Vector2i(22, 27)], ["decor_hydrangea_bush_a", Vector2i(20, 47)],
+			["decor_rocks", Vector2i(26, 33)], ["decor_nobori_banner_a", Vector2i(20, 27)]]:
+		_seed_near(String(entry[0]), entry[1], 4)
+	grid.owned = owned_before
+
+
+func _seed_put(id: String, at: Vector2i, turn: int) -> void:
+	var uid := "s%d" % game.next_uid
+	game.next_uid += 1
+	game.market_pieces.append({"uid": uid, "id": id, "x": at.x, "z": at.y, "turn": turn, "bp": false, "paid": 0})
+	grid.add(uid, MarketGrid.piece_data(StringName(id)), at, turn, false)
+
+
+func _seed_at(id: String, at: Vector2i, turn: int) -> bool:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+	if d == null or grid.check(d, at, turn) != &"":
+		return false
+	_seed_put(id, at, turn)
+	return true
+
+
+func _seed_line(id: String, a: Vector2i, b: Vector2i) -> void:
+	var step := Vector2i(signi(b.x - a.x), signi(b.y - a.y))
+	var c: Vector2i = a
+	while true:
+		_seed_at(id, c, 0)
+		if c == b:
+			break
+		c += step
+
+
+## The nearest spot to `near` where the piece can stand (any turn, its front on a path if it needs one), kept off the
+## tutorial's spot by the gate.
+func _seed_near(id: String, near: Vector2i, radius: int) -> bool:
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+	if d == null:
+		return false
+	for dist: int in radius + 1:
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if maxi(absi(dx), absi(dy)) != dist:
+					continue
+				for t: int in 4:
+					var at: Vector2i = near + Vector2i(dx, dy)
+					var clear: bool = true
+					for c: Vector2i in d.footprint(at, t):
+						if TUTORIAL_SPOT.has_point(c):
+							clear = false
+					if clear and grid.check(d, at, t) == &"":
+						_seed_put(id, at, t)
+						return true
+	return false
 
 
 ## The uid standing on a cell (objects first, then the ground tile), "" if none.

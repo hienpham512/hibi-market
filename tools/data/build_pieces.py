@@ -75,9 +75,9 @@ P = [
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
     # the story's ruins and the old road (placed by the game, never moved)
     ("ruin_gate", "The old market gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
-    ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(fixed=True, on_water=True, icon="pier")),
-    ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(fixed=True, icon="catalog_shrine_mini_a")),
-    ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
+    ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(on_water=True, icon="pier")),
+    ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(atmosphere=10, icon="catalog_shrine_mini_a")),
+    ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, atmosphere=4, icon="catalog_gate_small_a")),
     ("old_bridge", "The old bridge", "RUIN", (2, 5), [W + "hero_arched_bridge.glb"], 0, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, fixed=True, icon="bridge")),
     ("old_road", "The old road", "RUIN", (1, 1), [W + "tile_dirt_a.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, ground=True, fixed=True, icon="road", paint=0)),
 ]

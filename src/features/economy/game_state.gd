@@ -48,6 +48,7 @@ var build_inventory: Dictionary = {}  # piece id -> count: stored or given piece
 var land_plots: Array = ["west_town"] # the market's land plots owned (MarketGrid.PLOTS)
 var next_uid: int = 1
 var sellers: Dictionary = {}          # store uid -> sellers hired (phase 5: staff; none yet)
+var town_seeded: bool = false        # the market's old town placed (on its first load: MarketWorld._seed_town)
 var town_name: String = ""            # the market's and the farm's name (game-flow v3 section 0)
 var tutorial_step: int = -1           # the tutorial's step while it runs, -1 when done or skipped
 var tutorial_active: bool = false     # (not saved: crops and workshops finish in seconds while the tutorial runs)
@@ -211,7 +212,7 @@ func to_dict() -> Dictionary:
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
-		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "requests": requests, "hearts": hearts,
+		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at}
 
 
@@ -248,6 +249,7 @@ func from_dict(d: Dictionary) -> void:
 	land_plots = d.get("land_plots", land_plots)
 	next_uid = int(d.get("next_uid", next_uid))
 	town_name = String(d.get("town_name", town_name))
+	town_seeded = bool(d.get("town_seeded", true))
 	tutorial_step = int(d.get("tutorial_step", -1))
 	requests = d.get("requests", {})
 	hearts = _ints(d.get("hearts", {}))

@@ -12,6 +12,5 @@ models = PackedStringArray("res://assets/models/world/pier_straight_a.glb")
 cost = 0
 unlock_level = 1
 cells = PackedStringArray("shore", "shallow", "deep")
-fixed = true
 on_water = true
 icon = "pier"

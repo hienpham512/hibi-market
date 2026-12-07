@@ -15,6 +15,14 @@ func run(on: Places, to_folder: String) -> void:
 	var market := places.places[&"market"] as MarketBase
 	market.set_hour(10.0)
 	await _wait(1.0)
+	# the old town a new market starts with (movable: the owner, 7 Dec)
+	await _view(market, Vector3(-12, 0, -34), 1.0, 0)
+	await _wait(1.0)
+	await _shot("p00a_new_market_overview")
+	await _view(market, Vector3(-20, 0, -28), 0.55, 0)
+	await _wait(0.6)
+	await _shot("p00b_new_market_closer")
+	_log("the old town: %d pieces" % game.market_pieces.size())
 	# naming
 	places.hud.visible = false
 	var screen := NameScreen.new()

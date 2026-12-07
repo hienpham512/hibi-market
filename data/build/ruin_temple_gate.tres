@@ -13,5 +13,5 @@ cost = 0
 unlock_level = 1
 cells = PackedStringArray("land")
 walkable = true
-fixed = true
+atmosphere = 4
 icon = "catalog_gate_small_a"

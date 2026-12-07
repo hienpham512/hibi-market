@@ -694,3 +694,12 @@ Before/after: docs/screenshots/build/paths_before_after.jpg.
   (no farm store yet), the day's end is Kuroda's words (no record yet).
 - **Stores restock themselves only with a hired seller** (v3: the player farms and delivers by hand first; sellers
   are phase 5): D70's automatic shopkeepers are off until then. New games start with rice only.
+
+## D82 — A new market starts with a small old town, all movable (7 Dec)
+The owner: "the market should have basic buildings like the town hall, temple, bridges, trees, some decorations that
+the player can move after: the market empty looks weird." Changes D75's "only the ruins". On a new market's first
+load (MarketWorld._seed_town, on the real terrain, through the grid's rules) it gets stone streets from the gate, a
+plaza and lanes, the town hall, an Inari shrine and a rest pavilion, bridges over the canals, about a dozen trees and
+lanterns, benches, flower beds, a well: about 100 pieces. Every one moves, turns and stores like the player's own; the
+temple on its hill, its gate and the broken pier are movable too. Fixed: the old road, the old bridge it crosses, the
+market gate. A spot by the gate is kept free for the tutorial's first stall. Old saves are not changed.
