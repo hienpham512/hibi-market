@@ -24,7 +24,7 @@ const FACE_LAYERS_SHADER: Shader = preload("res://src/world/toon/face_layers.gds
 const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
 const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
 ## How much of the sun's cast shadows the cast characters take (their own hair shadowed their faces in dark blotches).
-const CHARACTER_SHADOW: float = 0.4
+const CHARACTER_SHADOW: float = 0.2  # (0.4 still left hair-shadow patches on faces: Tama-neko, 7 Dec)
 const CARD_ALPHA_CUT: float = 0.5
 const CARD_SWAY: float = 0.035
 const GLOW_AMOUNT: float = 1.6

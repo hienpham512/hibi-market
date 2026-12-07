@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 
 ## docs/cast.md proportion classes: game height in metres.
 const CLASS_HEIGHTS: Dictionary = {&"small_child": 0.85, &"child": 1.0, &"teen": 1.2, &"adult": 1.35,
-	&"big_adult": 1.45, &"tall": 1.5, &"elder": 1.2, &"tall_elder": 1.3}
+	&"big_adult": 1.45, &"tall": 1.5, &"elder": 1.2, &"tall_elder": 1.3, &"helper": 0.55, &"pet": 0.6, &"animal": 0.85}
 
 
 func test_every_day_customer_has_data() -> void:

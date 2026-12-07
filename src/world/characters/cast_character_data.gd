@@ -18,6 +18,8 @@ extends Resource
 ## The face its own act ("special" animation, its personality from docs/cast.md) shows: a MarketCharacter
 ## FaceExpression name (HAPPY, SLEEPY, ...); empty when it has none.
 @export var special_face: StringName = &""
+## The face never changes with an action (helpers and animals; the owner, 7 Dec); it still blinks.
+@export var still_face: bool = false
 ## The walking speed that keeps the planted foot still with its walk animation.
 @export var walk_speed_m_s: float = 0.55
 ## Height of its seat above the ground in the sitting pose (where a bench top must be).

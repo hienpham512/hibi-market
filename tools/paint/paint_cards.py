@@ -821,10 +821,10 @@ CAST_FACES = {
                  "lower": False, "brow": (28, 22, 20), "brow_w": 0.032, "brow_y": 0.37, "brow_arch": 0.02,
                  "mouth_w": 0.034, "mouth_curve": 0.01, "blush": 0.25},
     # --- the special characters (docs/faces.md section 3c, Phase A2) ---
-    "x01_kuroda": {"ew": 0.08, "eh": 0.054, "low": 0.6, "iris": (82, 58, 44), "iris_r": 0.052, "lid": 0.2, "flick": False,
+    "x01_kuroda": {"no_brows": True, "ew": 0.08, "eh": 0.054, "low": 0.6, "iris": (82, 58, 44), "iris_r": 0.052, "lid": 0.2, "flick": False,
                    "lower": False, "brow": (150, 146, 140), "brow_w": 0.024, "brow_arch": 0.03, "brow_tilt": -0.008,
                    "brow_raise": (0.006, 0.006), "mouth_w": 0.03, "mouth_curve": 0.006, "happy_k": 1.2, "blush": 0.4},
-    "x02_funaki": {"ew": 0.086, "eh": 0.066, "low": 0.7, "iris": (88, 60, 44), "iris_r": 0.062, "flick": False,
+    "x02_funaki": {"no_brows": True, "ew": 0.086, "eh": 0.066, "low": 0.7, "iris": (88, 60, 44), "iris_r": 0.062, "flick": False,
                    "lower": False, "brow": (160, 156, 150), "brow_w": 0.03, "brow_arch": 0.06, "brow_raise": (0.008, 0.008),
                    "mouth_w": 0.042, "mouth_curve": 0.018, "happy_k": 1.2, "blush": 0.6},
     "x03_kinzo": {"ew": 0.084, "eh": 0.056, "low": 0.7, "iris": (128, 90, 44), "iris_dark": (82, 56, 28), "iris_r": 0.056,
@@ -878,7 +878,7 @@ CAST_FACES = {
     "y10_mujina": {"ew": 0.08, "eh": 0.054, "low": 0.6, "iris": (92, 68, 50), "iris_r": 0.052, "lid": 0.45,
                    "flick": False, "lower": False, "brow": (156, 152, 146), "brow_w": 0.02, "brow_arch": 0.04,
                    "brow_tilt": 0.022, "mouth_w": 0.03, "mouth_curve": 0.008, "blush": 0.4, "marks": ("tired",)},
-    "y11_kame": {"ew": 0.078, "eh": 0.054, "low": 0.6, "iris": (98, 98, 66), "iris_dark": (60, 62, 40), "iris_r": 0.052,
+    "y11_kame": {"no_brows": True, "ew": 0.078, "eh": 0.054, "low": 0.6, "iris": (98, 98, 66), "iris_dark": (60, 62, 40), "iris_r": 0.052,
                  "lid": 0.28, "flick": False, "lower": False, "brow": (214, 208, 200), "brow_w": 0.02, "brow_arch": 0.04,
                  "brow_tilt": 0.02, "mouth_w": 0.03, "mouth_curve": 0.01, "blush": 0.4},
     "y12_komainu": {"ew": 0.092, "eh": 0.074, "iris": (196, 146, 56), "iris_dark": (130, 90, 30), "iris_r": 0.068,
@@ -922,6 +922,15 @@ CAST_FACES = {
                        "iris_r": 0.05, "lid": 0.3, "flick": False, "lower": False, "brow": (196, 190, 182),
                        "brow_w": 0.016, "brow_arch": 0.05, "brow_tilt": 0.01, "mouth_w": 0.028, "mouth_curve": 0.008,
                        "blush": 0.35},
+    # --- the helpers and animals with a painted card (docs/faces.md 3d, Phase A3): simple cute dot or bean eyes, a
+    # tiny mouth, still blinking; the others keep the face painted on the model
+    "h01_broom": {"eyes": "dots", "dot_r": 0.034, "mouth_w": 0.03, "mouth_curve": 0.014, "blush": 0.6, "no_brows": True},
+    "h03_basket": {"eyes": "dots", "dot_r": 0.036, "mouth_w": 0.03, "mouth_curve": 0.014, "blush": 0.65, "no_brows": True},
+    "h05_lantern": {"eyes": "dots", "dot_r": 0.034, "mouth_w": 0.028, "mouth_curve": 0.012, "blush": 0.5, "no_brows": True},
+    "h06_ricebale": {"eyes": "dots", "dot_r": 0.036, "mouth_w": 0.03, "mouth_curve": 0.014, "blush": 0.6, "no_brows": True},
+    "h08_ricetub": {"eyes": "dots", "dot_r": 0.034, "mouth_w": 0.03, "mouth_curve": 0.014, "blush": 0.6, "no_brows": True},
+    "a02_cow": {"ew": 0.085, "eh": 0.068, "iris": (70, 48, 40), "iris_r": 0.064, "flick": False, "no_brows": True,
+                "mouth_w": 0.034, "mouth_curve": 0.014, "blush": 0.6, "cat_mouth": False},
 }
 
 

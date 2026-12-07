@@ -70,7 +70,7 @@ def _apply_all(obj):
         bpy.ops.object.modifier_apply(modifier=m.name)
 
 
-def skin_form(name, points, edges, radii, material, subdiv=2, squash=1.0):
+def skin_form(name, points, edges, radii, material, subdiv=2, squash=1.0, keep=0.58):
     """A smooth round form grown from a stick figure: points, edges between them, a radius per point (the first
     point is the root). squash < 1 flattens it front to back."""
     mesh = bpy.data.meshes.new(name)
@@ -84,7 +84,7 @@ def skin_form(name, points, edges, radii, material, subdiv=2, squash=1.0):
     sub = obj.modifiers.new("Smooth", "SUBSURF")
     sub.levels = sub.render_levels = subdiv
     dec = obj.modifiers.new("Lighter", "DECIMATE")
-    dec.ratio = 0.58  # keeps the round silhouette, within the character budget
+    dec.ratio = keep  # keeps the round silhouette, within the character budget
     _apply_all(obj)
     for p in obj.data.polygons:
         p.use_smooth = True
@@ -109,8 +109,9 @@ def _rigid(obj, rig, bone):
     return obj
 
 
-def _weighted(obj, rig):
-    """Weighted to the skeleton automatically (bone heat), envelopes if that fails."""
+def _weighted(obj, rig, hips_below=None):
+    """Weighted to the skeleton automatically (bone heat), envelopes if that fails. hips_below: everything lower
+    than this height follows the hips only (a robe's skirt must not be pulled by the legs)."""
     _apply_all(obj)
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
@@ -122,6 +123,17 @@ def _weighted(obj, rig):
         bpy.ops.object.parent_set(type="ARMATURE_ENVELOPE")
     if not obj.vertex_groups:
         bpy.ops.object.parent_set(type="ARMATURE_ENVELOPE")
+    if hips_below is not None:
+        hips = obj.vertex_groups.get("hips") or obj.vertex_groups.new(name="hips")
+        mw = obj.matrix_world
+        for v in obj.data.vertices:
+            z = (mw @ v.co).z
+            if z < hips_below + 0.1:
+                t = 1.0 if z < hips_below else (hips_below + 0.1 - z) / 0.1  # blend over 10 cm
+                for g in v.groups:
+                    if g.group != hips.index:
+                        g.weight *= 1.0 - t
+                hips.add([v.index], t, "ADD")
     return obj
 
 
@@ -180,6 +192,101 @@ def _animations(rig):
         sys.exit("KayKit idle/walk animations missing")
 
 
+# --- hair: chunky clumps, never one smooth cap (art bible "Hair as chunky painted clumps") ---------
+
+HEAD_C = Vector((0.0, -0.02, 1.63))
+HEAD_R = Vector((0.46, 0.415, 0.43))
+
+
+def scalp_point(azimuth, elevation, lift=0.0):
+    """A point over the head: azimuth in degrees (0 = the front, 90 = the left side), elevation in degrees above
+    the head's middle, `lift` = how far out from the scalp (a fraction of the head)."""
+    a, e = math.radians(azimuth), math.radians(elevation)
+    d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+    return HEAD_C + Vector((d.x * HEAD_R.x, d.y * HEAD_R.y, d.z * HEAD_R.z)) * (1.0 + lift)
+
+
+def clump(name, points, radii, material, flat=0.55):
+    """A tapered lock of hair along `points` (radius per point), slightly flattened like a painted lock."""
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = 1.0
+    curve.bevel_resolution = 1
+    curve.resolution_u = 3
+    curve.use_fill_caps = True
+    spline = curve.splines.new("NURBS")
+    spline.points.add(len(points) - 1)
+    for p, co, r in zip(spline.points, points, radii):
+        p.co = (co.x, co.y, co.z, 1.0)
+        p.radius = r
+    spline.use_endpoint_u = True
+    spline.order_u = min(4, len(points))
+    obj = _link(bpy.data.objects.new(name, curve))
+    _activate(obj)
+    bpy.ops.object.convert(target="MESH")
+    obj = bpy.context.view_layer.objects.active
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    obj.data.materials.clear()
+    obj.data.materials.append(material)
+    return obj
+
+
+def hairline(azimuth):
+    """Where the hair starts (elevation, degrees) at an azimuth: high at the centre parting so the forehead shows,
+    lower toward the ears, low at the nape."""
+    a = abs(azimuth)
+    if a < 60:
+        return 52 - a * 0.45
+    if a < 110:
+        return 25 - (a - 60) * 0.3
+    return 10 - (a - 110) * 0.6  # down to the nape at the back (the hair is swept up from it)
+
+
+def bun_hair(hair, scalp):
+    """The female hairstyle from the reference: a centre parting, locks sweeping back over the scalp into a big top
+    bun wrapped from locks, side locks over the ears, two loose wisps by the cheeks."""
+    parts = []
+    cap = head_shape(0.985, (HEAD_C.x, HEAD_C.y + 0.03, HEAD_C.z + 0.02), cheeks=0.0, chin=0.0)  # dark scalp under the locks
+    cap.name = "Scalp"
+    cap.data.materials.clear()
+    cap.data.materials.append(scalp)
+    bm = bmesh.new()
+    bm.from_mesh(cap.data)
+    def hidden_by_hair(f):  # keep the scalp only above the hairline the locks start from
+        d = f.calc_center_median() - HEAD_C
+        d = Vector((d.x / HEAD_R.x, d.y / HEAD_R.y, d.z / HEAD_R.z))
+        el = math.degrees(math.asin(max(-1.0, min(1.0, d.z / max(d.length, 1e-6)))))
+        az = abs(math.degrees(math.atan2(d.x, -d.y)))
+        return el > hairline(az) + 2  # its edge tucked under the locks' roots
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not hidden_by_hair(f)], context="FACES")
+    bm.to_mesh(cap.data)
+    bm.free()
+    parts.append(cap)
+    bun_c = Vector((0.0, 0.1, 2.1))  # sits on the crown, toward the back
+    for i, az in enumerate([3, 11, 20, 31, 44, 58, 74, 92, 112, 134, 158]):
+        for side in (1, -1):
+            start_el = hairline(az)
+            pts = [scalp_point(side * (az + 4), start_el - 4, 0.0), scalp_point(side * (az + 14), start_el + 3, 0.06),
+                   scalp_point(side * (az * 0.6 + 50), 50, 0.08), bun_c + Vector((side * 0.05, -0.03, -0.1))]
+            parts.append(clump(f"Lock{i}{side}", pts, [0.025, 0.08, 0.085, 0.05], hair))
+    for side in (1, -1):  # side locks over the ears
+        pts = [scalp_point(side * 70, 26, 0.06), scalp_point(side * 86, 8, 0.1), scalp_point(side * 92, -14, 0.1), scalp_point(side * 88, -26, 0.06)]
+        parts.append(clump(f"SideLock{side}", pts, [0.08, 0.1, 0.08, 0.03], hair))
+    ring = []
+    for i in range(10):  # the bun: locks wrapped round, then a top knot
+        a0 = i * math.tau / 10
+        pts = [bun_c + Vector((math.cos(a0 + t) * 0.19, math.sin(a0 + t) * 0.19, 0.0 + 0.1 * math.sin(t * 1.4))) for t in (0.0, 0.6, 1.2, 1.8)]
+        ring.append(clump(f"Bun{i}", pts, [0.06, 0.1, 0.1, 0.05], hair))
+    parts += ring
+    parts.append(soft("BunTop", (0.32, 0.32, 0.24), bun_c + Vector((0, 0, 0.1)), hair))
+    parts.append(soft("BunBase", (0.38, 0.36, 0.16), bun_c + Vector((0, 0, -0.04)), hair))
+    for side in (1, -1):  # two loose wisps by the cheeks
+        pts = [scalp_point(side * 40, 20, 0.04), scalp_point(side * 52, -8, 0.08), scalp_point(side * 58, -40, 0.1) + Vector((0, -0.04, 0))]
+        parts.append(clump(f"Wisp{side}", pts, [0.025, 0.018, 0.006], hair))
+    return parts
+
+
 # --- bodies (fitted to Rig_Medium: hips 0.41-0.6, chest to 1.22, arms along X at 1.11, legs at x 0.17) ---
 
 def body(name, chubby):
@@ -206,11 +313,42 @@ def hands(rig):
     return out
 
 
-def head(rig, atlas, width=0.94, nose=0.11, ears=0.2):
+def head_shape(width, centre, cheeks=0.12, chin=0.08):
+    """A sculpted head, not a ball: a soft rounded forehead, full cheeks (wider and a little forward in the lower
+    half of the face), a softly pointed chin, a flatter back; smooth."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=0.5, location=(0, 0, 0))
+    obj = bpy.context.active_object
+    obj.name = "Head"
+    rx, ry, rz = width / 2, width * 0.45, width * 0.465
+    for v in obj.data.vertices:
+        x, y, z = v.co.x * 2, v.co.y * 2, v.co.z * 2  # unit sphere
+        front = max(0.0, -y)
+        low = max(0.0, -z)
+        # cheeks: the lower front swells out sideways and forward (round, baby-faced)
+        cheek = cheeks * front * (1.0 - abs(z + 0.35) * 1.6 if abs(z + 0.35) < 0.62 else 0.0)
+        x *= 1.0 + cheek
+        y -= cheek * 0.35 * front
+        # chin: the bottom front narrows and comes forward a little
+        if z < -0.55:
+            t = (-0.55 - z) / 0.45
+            x *= 1.0 - chin * t * 1.4
+            y -= chin * t * front * 0.6
+        # the back of the head is a little flatter, the crown a little fuller
+        if y > 0.4:
+            y = 0.4 + (y - 0.4) * 0.8
+        if z > 0.5:
+            x *= 1.0 + 0.04 * (z - 0.5)
+        v.co = Vector((x * rx + centre[0], y * ry + centre[1], z * rz + centre[2]))
+    for p in obj.data.polygons:
+        p.use_smooth = True
+    obj.data.materials.append(k.mat("Skin", SKIN))
+    return obj
+
+
+def head(rig, atlas, width=0.94, nose=0.11, ears=0.2, cheeks=0.12, chin=0.08):
     """A soft round head with ears and a small nose; the painted face plane on its front."""
     centre = (0.0, -0.02, 1.63)
-    h = soft("Head", (width, width * 0.9, width * 0.93), centre, k.mat("Skin", SKIN), subdiv=3)
-    _apply_all(h)
+    h = head_shape(width, centre, cheeks=cheeks, chin=chin)
     face_w = width * 0.68
     face = k.face_plane("Face", _face_material(atlas), (face_w, face_w), (0.0, -0.6, 1.6), 0.5, centre, onto=h, gap=0.006)
     front_y = min((h.matrix_world @ v.co).y for v in h.data.vertices if abs(v.co.x) < 0.05 and abs((h.matrix_world @ v.co).z - 1.55) < 0.1)
@@ -287,7 +425,17 @@ def _tris(objs):
     return sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs if o.type == "MESH")
 
 
+def _soften_materials():
+    """D40: every character material gets its soft painted light, by part: skin, hair, or cloth (the rest)."""
+    for m in bpy.data.materials:
+        if m.name.startswith(("Face__", "Outline")) or m.name.endswith(("__skin", "__hair", "__cloth")):
+            continue
+        base = m.name.split("__")[0]
+        m.name = m.name + ("__skin" if base == "Skin" else "__hair" if base in ("Hair", "Scalp") else "__cloth")
+
+
 def _finish(name, rig, meshes):
+    _soften_materials()
     _animations(rig)
     print(f"{name}: {_tris(meshes)} triangles, {len(rig.data.bones)} bones")
     k.export(os.path.join(OUT, name + ".glb"))
@@ -326,25 +474,23 @@ def male():
 
 def _female_base(rig, atlas, hair_colour, robe_parts):
     meshes = [_weighted(body("Body", chubby=False), rig)] + hands(rig) + head(rig, atlas, width=0.92, nose=0.07, ears=0.16)
-    hair = k.mat("Hair", hair_colour)
-    for part in (soft("HairCap", (0.95, 0.9, 0.52), (0, 0.06, 1.95), hair),
-                 soft("HairBack", (0.9, 0.44, 0.62), (0, 0.24, 1.7), hair),
-                 soft("HairSideL", (0.22, 0.5, 0.5), (0.4, 0.05, 1.76), hair, subdiv=2),
-                 soft("HairSideR", (0.22, 0.5, 0.5), (-0.4, 0.05, 1.76), hair, subdiv=2),
-                 soft("Bun", (0.48, 0.46, 0.42), (0, 0.06, 2.27), hair)):
-        meshes.append(_rigid(part, rig, "head"))
-    for side in (1, -1):  # two loose strands by the cheeks
-        strand = k.cyl("Strand", 0.016, 0.42, (side * 0.37, -0.22, 1.4), hair, verts=6, r2=0.006, rot=(0.15, -side * 0.12, 0))
-        meshes.append(_rigid(strand, rig, "head"))
+    meshes += [_rigid(p, rig, "head") for p in bun_hair(k.mat("Hair", hair_colour), k.mat("Scalp", tuple(c * 0.85 for c in hair_colour)))]
     meshes += robe_parts(rig)
     return meshes
 
 
 def _kimono_shell(name, material):
-    return skin_form(name, [(0, 0, 0.56), (0, 0, 0.32), (0, 0, 0.1), (0, 0, 0.82), (0, 0, 1.05), (0, 0, 1.2),
+    """The kimono's upper body and wide sleeves: a smooth shell from the waist up."""
+    return skin_form(name, [(0, 0, 0.6), (0, 0, 0.82), (0, 0, 1.05), (0, 0, 1.2),
                             (0.26, 0, 1.11), (0.58, 0, 1.08), (-0.26, 0, 1.11), (-0.58, 0, 1.08)],
-                     [(0, 1), (1, 2), (0, 3), (3, 4), (4, 5), (4, 6), (6, 7), (4, 8), (8, 9)],
-                     [0.4, 0.44, 0.45, 0.37, 0.34, 0.16, 0.2, 0.27, 0.2, 0.27], material, squash=0.9)
+                     [(0, 1), (1, 2), (2, 3), (2, 4), (4, 5), (2, 6), (6, 7)],
+                     [0.39, 0.37, 0.34, 0.16, 0.2, 0.27, 0.2, 0.27], material, squash=0.9, subdiv=1, keep=1.0)
+
+
+def _kimono_skirt(name, material):
+    """The kimono below the obi: a clean turned skirt, a little wider at the hem."""
+    return k.lathe(name, [(0.0, 0.7), (0.39, 0.7), (0.41, 0.5), (0.43, 0.3), (0.45, 0.12), (0.44, 0.08), (0.0, 0.08)],
+                   (0, 0, 0), material, verts=28)
 
 
 def female():
@@ -352,9 +498,10 @@ def female():
     rig = _kaykit_rig()
 
     def robe(rig):
-        kimono = _kimono_shell("Kimono", k.mat("Kimono", KIMONO, pattern="sakura"))
+        cloth = k.mat("Kimono", KIMONO, pattern="sakura")
+        kimono = _kimono_shell("Kimono", cloth)
         _paint_collar(kimono, k.mat("Collar", (0.94, 0.80, 0.86)), k.mat("UnderCollar", UNDER_COLLAR))
-        parts = [_weighted(kimono, rig)]
+        parts = [_weighted(kimono, rig), _rigid(_kimono_skirt("KimonoSkirt", cloth), rig, "hips")]
         obi = k.cyl("Obi", 0.41, 0.2, (0, 0, 0.76), k.mat("Obi", OBI_PINK), verts=24)
         cord = k.cyl("ObiCord", 0.415, 0.025, (0, 0, 0.76), k.mat("Cord", VERMILION), verts=24)
         bow = soft("ObiBow", (0.46, 0.16, 0.24), (0, 0.4, 0.8), k.mat("Obi", OBI_PINK), subdiv=2)
@@ -372,14 +519,8 @@ def kitsune():
 
     def robe(rig):
         kimono = _kimono_shell("Kimono", k.mat("Kimono", KIMONO))
-        # the hakama: everything below the waist is red
-        red = len(kimono.data.materials)
-        kimono.data.materials.append(k.mat("Hakama", HAKAMA_RED))
-        for p in kimono.data.polygons:
-            if p.center.z < 0.72:
-                p.material_index = red
         _paint_collar(kimono, k.mat("Collar", (0.92, 0.90, 0.88)), k.mat("UnderCollar", VERMILION))
-        parts = [_weighted(kimono, rig)]
+        parts = [_weighted(kimono, rig), _rigid(_kimono_skirt("Hakama", k.mat("Hakama", HAKAMA_RED)), rig, "hips")]
         obi = k.cyl("Obi", 0.41, 0.14, (0, 0, 0.76), k.mat("Obi", HAKAMA_RED), verts=24)
         parts.append(_rigid(obi, rig, "spine"))
         fur = k.mat("Fur", FUR)

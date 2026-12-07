@@ -46,7 +46,9 @@ TEXTURE_SIZE = 1024
 # Proportion classes (docs/cast.md): heads tall and the height in the game (the owner, 7 Dec: scale each character to
 # its class height; on 6 Dec it was "keep the original size").
 CLASSES = {"small_child": (3.5, 0.85), "child": (3.8, 1.0), "teen": (4.0, 1.2), "adult": (4.25, 1.35),
-           "big_adult": (4.25, 1.45), "tall": (4.5, 1.5), "elder": (4.0, 1.2), "tall_elder": (4.25, 1.3)}
+           "big_adult": (4.25, 1.45), "tall": (4.5, 1.5), "elder": (4.0, 1.2), "tall_elder": (4.25, 1.3),
+           # the helpers and animals (Phase A3: chibi creatures standing on two legs; cast.md gives them no class)
+           "helper": (2.0, 0.55), "pet": (2.3, 0.6), "animal": (2.5, 0.85)}
 HEAD_LIMIT = 0.15  # the head bone may scale the head by at most this much either way (D43)
 
 
@@ -91,6 +93,7 @@ def cast_md():
 #     eyes under the fringe; kept for later). Painted closed eyes are now painted over with flatten "lines" (only thin
 #     dark lines with skin all round, so a fringe strand keeps its colour), and the card paints its own eyes.
 #   sleeves: wide hanging sleeves go to the arm bones whole (sleeves_follow_arms).
+#   arms_out: every pose holds the arms this far open (1 = a little), so huge sleeves hang as modelled.
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
@@ -120,6 +123,7 @@ TUNE = {
     "s03_shizu": {"narrow": 0.55},
     "s07_benji": {"arms_below": 0.56},  # (his wide hair was taken for the arms)
     "s08_kiku": {"narrow": 0.55, "chin": 0.7},  # (a hint: her braid down the front fooled the jaw)
+    "s09_toshi": {"sleeves": 1.0},  # (his wide sleeves follow the arms)
     "s10_sanzo": {"turn": True},
     "s11_natsu": {"narrow": 0.55, "crown": 0.95},  # (her straw hat left out)
     "s12_ishida": {"face_on_front": True, "face": (0.9, -0.1)},  # (modelled spectacles, low on his nose: eyes in them)
@@ -135,14 +139,14 @@ TUNE = {
     "x03_kinzo": {},  # (the automatic facing was right: a "turn" here put him backwards)
     "x06_ferryman": {"hood": True},  # (no face: the hood's inside night-blue, a glow card: faces.md 3c)
     "y01_kitsune_lady": {"narrow": 0.55},
-    "y03_tanuki": {"turn": True, "sleeves": True, "no_face": True},  # (his coat sleeves folded to the arms; a whole
+    "y03_tanuki": {"turn": True, "sleeves": 1.0, "arms_out": 1.0, "no_face": True},  # (his coat sleeves folded to the arms; a whole
     # painted face: closed eyes in tanuki patches, nose, blush, mouth)
     "y04_bakeneko": {"narrow": 0.55},
-    "y05_nekomata": {"narrow": 0.55, "chin": 0.63},  # (a hint: her hair hangs to mid-face)
-    "y06_tsuru": {"narrow": 0.55},
+    "y05_nekomata": {"narrow": 0.55, "chin": 0.63, "face": (1.3, 0.0)},  # (a hint: her hair hangs to mid-face)
+    "y06_tsuru": {"narrow": 0.55, "arms_out": 1.0},  # (her wide feather sleeves hang as modelled)
     "y07_tengu": {"arms_front": True, "wings": True},  # (his wings: out of the arm measure, on the chest)
     "y08_moon_rabbit": {"narrow": 0.55, "chin": 0.52, "skin_any": True},  # (pale skin by white hair: not found alone)
-    "y11_kame": {"beard": True, "chin": 0.62, "crown": 0.8},  # (the straw hat left out: it passed for skin)
+    "y11_kame": {"beard": True, "chin": 0.62, "crown": 0.8, "face": (1.0, 0.12)},  # (eyes up under his brows)  # (the straw hat left out: it passed for skin)
     "y13_kappa": {"no_face": True},
     "y19_hitotsume": {"chin": 0.66},  # (a hint: his modelled eye fooled the jaw; he measured 8 heads)  # (a whole painted face: dot eyes and a smile)
     "y14_zashiki": {"narrow": 0.55},
@@ -153,7 +157,7 @@ TUNE = {
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
-        for cid, v in cast_md().items() if v.get("class")}  # (the human-shaped cast: a proportion class)
+        for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
 
 
 def out_path(cid):
@@ -568,9 +572,21 @@ def group_actions(cid):
         acts.update(SELLER_ACTIONS)
     if cid in WORK_ACTIONS:
         acts["work"] = WORK_ACTIONS[cid]
+    if cid[0] == "h":  # helpers (asset-pipeline 6.5): work, celebrate, sleep
+        acts.update({"work": HELPER_WORK.get(cid, (["stir_a", "stir_b", "stir_c"], 0.3)),
+                     "celebrate": (["cheer_a", "cheer_b"], 0.25), "sleep": (["pray"], 1.0)})
+    if cid[0] == "a":  # animals: react
+        acts["react"] = (["cheer_a", "cheer_b"], 0.2)
     if cid in SPECIALS:
         acts["special"] = SPECIALS[cid][:2]
     return acts
+
+
+# each helper's work loop, from poses already made for the cast
+HELPER_WORK = {"h01_broom": (["akane_a", "akane_b"], 0.45), "h03_basket": (["nana_a", "nana_b"], 0.6),
+               "h04_geta": (["cheer_a", "cheer_b"], 0.3), "h05_lantern": (["ferryman_a", "ferryman_b"], 0.8),
+               "h06_ricebale": (["kotaro_a", "kotaro_b"], 0.45), "h07_wateringcan": (["shizu_a", "shizu_b"], 0.6),
+               "h08_ricetub": (["stir_a", "stir_b", "stir_c"], 0.3)}
 
 
 # The walk with bent knees and elbows (the owner, 6 Dec: "the walking is too straight, there are no knees or
@@ -621,9 +637,20 @@ def leg_ik(rig, side, ankle):
     hb._aim(rig, f"lowerleg.{side}", hip + along * d)
 
 
+ARMS_OUT = [0.0]  # the character being built's "arms_out" (CAST): every pose's arms held this far open
+
+
 def cast_set_pose(rig, j):
     """Hibi Town's poses, then the spine bent forward (j["bend"], radians: the arms and head go with it), then
     (standing, for a narrow stance) the feet brought in toward the middle, each foot keeping the way it pointed."""
+    if ARMS_OUT[0]:  # huge sleeves hang as modelled only with the arms a little open (Tsuru, Ponkichi, 7 Dec)
+        j = dict(j)
+        for side, sg in (("r", 1), ("l", -1)):
+            ex, ey, ef = j[side + "_elbow"]
+            hx, hy, hf = j[side + "_hand"]
+            k = ARMS_OUT[0]
+            j[side + "_elbow"] = (ex + sg * 2.0 * k, ey + 0.8 * k, ef)
+            j[side + "_hand"] = (hx + sg * 4.0 * k, hy + 2.0 * k, hf)
     ORIGINAL_SET_POSE(rig, j)
     if j.get("bend"):
         from mathutils import Matrix
@@ -703,7 +730,7 @@ def load(cid, rep):
     obj.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     rep["raw"]["facing"] = face_front(obj)
-    if skin_behind(obj) != bool(CAST.get(cid, {}).get("turn")):  # the face is on the back: the feet were fooled
+    if skin_behind(obj) != bool(CAST.get(cid, {}).get("turn") or OBJECTS.get(cid, {}).get("turn")):  # the face is on the back: the feet were fooled
         # (Chiyo's umbrella); or CAST says the check is fooled (Sanzo's long grey hair down his back reads as skin)
         obj.rotation_mode = "XYZ"
         obj.rotation_euler = (0.0, 0.0, math.pi)
@@ -1498,6 +1525,8 @@ def natural_walk(rig, female=False):
     act = hb._new_action(rig, "walk")
     fwd = Vector((0, -1, 0))
     arm_swing, arm_bend, arm_fwd_bend, arm_out, fore_out, shoulder_k = ARMS_FEMALE if female else ARMS_MALE
+    arm_out += 0.5 * ARMS_OUT[0]  # (arms a little open for huge sleeves: arms_out)
+    fore_out += 0.4 * ARMS_OUT[0]
     for frame in range(0, WALK_CYCLE + 1, WALK_KEY_EVERY):
         t = (frame % WALK_CYCLE) / WALK_CYCLE          # 0: the right heel comes down in front
         for pb in rig.pose.bones:
@@ -1747,7 +1776,7 @@ def head_owns_above_chin(body, chin, j, s):
     return changed
 
 
-def sleeves_follow_arms(body, j, s):
+def sleeves_follow_arms(body, j, s, depth=1.0):
     """Wide sleeves hanging under the arm (Ponkichi's coat, the owner, 7 Dec: "arms problem"): bone heat gave their
     lower part to the body, and they stayed out as stiff panels. Everything out past the shoulder within the sleeve's
     height band goes to the arm bones only, by how far out it is. Returns how many vertices changed."""
@@ -1755,7 +1784,7 @@ def sleeves_follow_arms(body, j, s):
     sh, wr, tip = j["shoulder_x"] * s, j["wrist_x"] * s, j["tip"] * s
     el = sh + 0.5 * (wr - sh)
     top = min((j["arm_z"] + 1.8 * j["arm_thick"]) * s, j["neck_z"] * s)  # (never above the chin: hat brim, hair)
-    low = (j["arm_z"] - 2.2 * j["arm_thick"]) * s
+    low = max((j["arm_z"] - 2.2 * depth * j["arm_thick"]) * s, (j["hip_z"] + 0.05) * s)
     changed = 0
     for vv in body.data.vertices:
         x, z = abs(vv.co.x), vv.co.z
@@ -1886,6 +1915,8 @@ def write_character_data(cid, cfg, rep):
     face_ext = f'[ext_resource type="Texture2D" path="res://{FACE_PNG.format(id=cid)}" id="3_face"]\n' if painted else ""
     face_line = 'face_atlas = ExtResource("3_face")\n' if painted else "keeps_model_face = true\n"
     special_line = f'special_face = &"{SPECIALS[cid][2]}"\n' if cid in SPECIALS else ""
+    if cid[0] in "ha":  # helpers and animals: the face never changes with an action (the owner, 7 Dec)
+        special_line += "still_face = true\n"
     if cid in EFFECTS:
         fx, fh, col, op = EFFECTS[cid]
         special_line += "effects = PackedStringArray(" + ", ".join(f'"{e}"' for e in fx) + ")\n"
@@ -1997,7 +2028,7 @@ def build(cid):
     if cfg.get("wings"):
         rep["wing_vertices"] = wings_follow_chest(body, j, s, img)
     if cfg.get("sleeves"):
-        rep["sleeve_vertices"] = sleeves_follow_arms(body, j, s)
+        rep["sleeve_vertices"] = sleeves_follow_arms(body, j, s, float(cfg["sleeves"]))
     rep["vertex_groups"] = len(body.vertex_groups)
     unweighted = sum(1 for vv in body.data.vertices if not any(g.weight > 0.01 for g in vv.groups))
     rep["unweighted_vertices"] = unweighted
@@ -2008,6 +2039,7 @@ def build(cid):
                                keep_eyes=cfg.get("keep_eyes", False))
         rep["face_triangles"] = sum(len(p.vertices) - 2 for p in face.data.polygons)
     STANCE_NARROW[0] = cfg.get("narrow", 1.0)
+    ARMS_OUT[0] = cfg.get("arms_out", 0.0)
     hb.ACTIONS = group_actions(cid)
     hb.hibi_actions(rig)
     rep["walk_planned_speed_units"] = round(natural_walk(rig, cfg.get("female", False)), 4)
@@ -2053,6 +2085,23 @@ def build(cid):
 # height), and how it moves: "float" (hovers and bobs: the lantern, the cloth), "hop" (the one-legged umbrella),
 # "waddle" (the little tree spirit); its signature move (asset-pipeline 6.5; the owner's request, 7 Dec).
 OBJECTS = {
+    # the helpers and animals (Phase A3; the owner, 7 Dec: the human rig bent their big heads, caps and ears wrongly):
+    # moving as one soft piece; a face card only on the helpers with a bare face; animals and pets keep their own
+    "h01_broom": {"height": 0.6, "eye": 0.72, "card": 0.42, "move": "hop", "special": "swing"},
+    "h02_teapot": {"height": 0.45, "eye": 0.55, "card": 0.4, "move": "waddle", "special": "rattle", "no_card": True},
+    "h03_basket": {"height": 0.55, "eye": 0.6, "card": 0.42, "move": "waddle", "special": "swing"},
+    "h04_geta": {"height": 0.55, "eye": 0.7, "card": 0.4, "move": "hop", "special": "spin", "no_card": True},
+    "h05_lantern": {"height": 0.55, "eye": 0.55, "card": 0.36, "move": "waddle", "special": "ripple"},
+    "h06_ricebale": {"height": 0.55, "eye": 0.62, "card": 0.42, "move": "waddle", "special": "rattle", "turn": True},
+    "h07_wateringcan": {"height": 0.55, "eye": 0.7, "card": 0.4, "move": "waddle", "special": "swing", "no_card": True},
+    "h08_ricetub": {"height": 0.5, "eye": 0.62, "card": 0.5, "move": "waddle", "special": "rattle"},
+    "a01_chicken": {"height": 0.4, "eye": 0.7, "card": 0.35, "move": "waddle", "special": "rattle", "turn": True,
+                    "no_card": True},
+    "a02_cow": {"height": 0.85, "eye": 0.6, "card": 0.4, "move": "waddle", "special": "swing", "no_card": True},
+    "a03_shiba": {"height": 0.6, "eye": 0.7, "card": 0.4, "move": "hop", "special": "rattle", "no_card": True},
+    "a04_cat": {"height": 0.6, "eye": 0.72, "card": 0.4, "move": "waddle", "special": "swing", "no_card": True},
+    "a05_duck": {"height": 0.4, "eye": 0.62, "card": 0.4, "move": "waddle", "special": "swing", "no_card": True},
+    "a06_heron": {"height": 0.85, "eye": 0.78, "card": 0.3, "move": "hop", "special": "ripple", "no_card": True},
     "y16_chochin": {"height": 0.75, "eye": 0.55, "card": 0.62, "move": "float", "special": "swing", "float": 0.12},
     "y17_karakasa": {"height": 1.0, "eye": 0.6, "card": 0.4, "move": "hop", "special": "spin"},
     "y18_ittan": {"height": 1.3, "eye": 0.86, "card": 0.2, "move": "float", "special": "ripple", "float": 0.2},
@@ -2108,6 +2157,12 @@ def object_actions(rig, h, cfg):
         special = [(0, (0.0, tilt(up, 20), 1.0)), (3, (0.0, tilt(up, -20), 1.0)), (6, (0.0, tilt(up, 20), 1.0)),
                    (9, (0.0, tilt(up, -20), 1.0)), (12, (0.0, tilt(up, 20), 1.0))]
     key("special", special)
+    # the helpers' and animals' group actions (asset-pipeline 6.5), as movements of the whole body
+    key("work", special)
+    key("celebrate", [(0, (0.0, q0, 0.85)), (5, (0.2, tilt(up, 180), 1.1)), (10, (0.22, tilt(up, 359.9), 1.0)),
+                      (15, (0.0, q0, 0.85))])
+    key("sleep", [(0, (-0.02, tilt(lean, 8), 0.92)), (36, (-0.03, tilt(lean, 10), 0.9)), (72, (-0.02, tilt(lean, 8), 0.92))])
+    key("react", [(0, (0.0, q0, 0.85)), (3, (0.12, tilt(lean, -8), 1.08)), (8, (0.0, q0, 0.9)), (12, (0.0, q0, 1.0))])
     pb.location, pb.rotation_quaternion, pb.scale = (0, 0, 0), q0, (1, 1, 1)
 
 
@@ -2164,7 +2219,8 @@ def build_object(cid):
     colour = list(tex.colour(*tex.uv_at(hs[0][1], hs[0][0]))) if hs else [0.9, 0.8, 0.7]
     region = {"chin": ez - 0.3 * s, "head_height": 0.6 * s, "head_width": cfg["card"] * s * 1.2, "cx": 0.0,
               "top": ez + 0.3 * s, "width": cfg["card"] * s, "skin_ref": colour, "rows": []}
-    face, finfo = lay_face(cid, body, rig, tex, region, 1.0, 0.0, fixed=(ez, cfg["card"] * s))
+    face, finfo = (None, None) if cfg.get("no_card") else lay_face(cid, body, rig, tex, region, 1.0, 0.0,
+                                                                     fixed=(ez, cfg["card"] * s))
     object_actions(rig, s, cfg)
     world = cfg["height"] / s
     rig.scale = (world, world, world)
@@ -2174,10 +2230,11 @@ def build_object(cid):
     walk = {"float": 0.35, "hop": 0.45, "waddle": 0.25}[cfg["move"]]
     rep.update({"height_m": cfg["height"], "class": "object", "head": {"scale": 1.0},
                 "checks": {"walk_feet": {"speed_m_s": walk}, "seat_m": 0.0}, "name": cfg["name"], "role": cfg["role"],
-                "face": {key: (round(val, 4) if isinstance(val, float) else [round(x, 4) for x in val]) for key, val in finfo.items()}})
+                "face": {key: (round(val, 4) if isinstance(val, float) else [round(x, 4) for x in val])
+                         for key, val in finfo.items()} if finfo else None})
     with open(os.path.join(DATA, cid + ".json"), "w") as f:
         json.dump(rep, f, indent=1)
-    write_character_data(cid, dict(cfg, **{"class": "object"}), rep)
+    write_character_data(cid, dict(cfg, **{"class": "object", "no_face": cfg.get("no_card", False)}), rep)
     print("OBJECT", cid, json.dumps({"tris": rep["triangles"], "h": cfg["height"]}))
 
 

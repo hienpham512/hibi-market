@@ -167,12 +167,16 @@ func transform_to(to_animal: bool, instant: bool = false) -> void:
 
 ## The face of this character's own act, the "special" action (CastCharacterData.special_face).
 var special_face: FaceExpression = FaceExpression.HAPPY
+## The face never changes with an action (CastCharacterData.still_face: helpers and animals).
+var still_face: bool = false
 
 
 ## Plays an action while standing (it ends when the character walks on, or with stop_action()).
 func play_action(name: StringName) -> void:
 	action = name
-	if name == &"special":
+	if still_face:
+		pass
+	elif name == &"special":
 		set_expression(special_face)
 	elif ACTION_FACES.has(name):
 		set_expression(ACTION_FACES[name] as FaceExpression)

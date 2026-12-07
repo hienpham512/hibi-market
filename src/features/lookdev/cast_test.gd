@@ -241,6 +241,7 @@ func _character(data: CastCharacterData, at: Vector3) -> MarketCharacter:
 	c.model_scene = data.model
 	c.lighting = world.lighting
 	c.walk_speed = data.walk_speed_m_s
+	c.still_face = data.still_face
 	if not data.special_face.is_empty():
 		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
 	c.shadow_size = 0.42 * data.height_m
