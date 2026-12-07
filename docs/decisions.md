@@ -468,3 +468,18 @@ a beach. The farm: a cliff and **waterfall** behind it, the stream cut into the 
 a lake, the sea beyond. Boats on the water (WaterLife): the ferry, fishing boats, the merchant boat from the sea,
 lantern boats at night. The camera tilts toward the horizon when zoomed out (a panorama at the farthest zoom) and
 keeps above the land. (The owner for what; Claude for how.)
+
+## D66 — The market is a compact old town (7 Dec)
+The owner: "the market should be like a town where the lake is the centre and the river runs around; stalls face
+the lake and stalls face the river; more types of stall, restaurants, a town hall, temples, each with its own look,
+iconic even when upgraded; crowded and living", then "the market map that big is not needed". The market town
+(`tools/data/market_town.py` writes `data/terrain/market_world.tres` and `data/market/market_base.tres`) is about
+80 × 70 m: a small lake in the middle (the great torii, the islet shrine, the tea house on stilts, a pier) ringed
+by a promenade; restaurants and food stalls round it facing the water, the town hall on its north shore; shops on
+the walkways inside a ring canal facing the water; the river street with the MVP stores on the south; the temple
+across the north bridge, an Inari shrine across the east one, the port and a beach just to the south-east; earthen
+streets everywhere inside. Every business is an upgradable BuildingSlot (lv1 cart to lv3 shop: 12 new stall types
+in `tools/blender/stall_levels.py`, restaurants and shops in `tools/blender/town_objects.py`), each with a
+signature that grows at every level, and an upgrade plays the light moment (UpgradeEffect). The crowd: TownFolk
+walk the town's walking network (humans by day, spirits by night; story characters can join later); shop visitors
+route along it (PlaceLayout.path). Oboro no Ichi's map was not looked at (D24): compactness comes from the brief.

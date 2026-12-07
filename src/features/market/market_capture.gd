@@ -68,6 +68,29 @@ func run(on: MarketBase, to_folder: String) -> void:
 			market.set_hour(hour)
 			await _view(v[1], v[2], v[3])
 			await _shot("%s_%s" % [v[0], "day" if hour < 12.0 else "golden" if hour < 20.0 else "night"])
+	market.set_hour(10.0)
+	for v: Array in [["18_lake_stalls", Vector3(-12, 0, -14), 0.22, 0], ["19_canal_stalls", Vector3(-28, 0, -16), 0.22, 1],
+			["20_town_hall", Vector3(0, 0, -42), 0.3, 0], ["21_temple_close", Vector3(16, 0, -80), 0.3, 0]]:
+		for hour: float in [10.0, 21.5]:
+			market.set_hour(hour)
+			await _view(v[1], v[2], v[3])
+			await _shot("%s_%s" % [v[0], "day" if hour < 12.0 else "night"])
+	market.set_hour(10.0)
+	var others: Array[BuildingSlot] = market.layout.buildings.filter(func(b: BuildingSlot) -> bool: return not b.in_menu)
+	for lv: int in [1, 3]:
+		for slot: BuildingSlot in others:
+			market.set_building_level(slot.id, lv)
+		await _wait(3.0)
+		await _view(Vector3(0, 0, -24), 0.55, 0)
+		await _shot("22_all_stalls_lv%d" % lv)
+	for slot: BuildingSlot in others.slice(0, 6):
+		market.set_building_level(slot.id, 1)
+	await _wait(3.0)
+	await _view(others[0].position + Vector3(0, 0, 0), 0.2, 0)
+	for slot: BuildingSlot in others.slice(0, 6):
+		market.set_building_level(slot.id, 3)
+	await _wait(0.7)
+	await _shot("23_upgrade_moment")
 	market.menu.layer.visible = true
 	market.set_hour(10.0)
 	await _view(Vector3(-1.0, 0, 2.6), 0.55, 0)

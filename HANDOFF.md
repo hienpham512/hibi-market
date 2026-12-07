@@ -21,6 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **The market town and the big world (D65, D66)** on `feature/phase-c-objects`: Play → the market is a compact
+  old town round a lake inside a ring canal (temple, shrine, town hall, port, beach), 27 upgradable businesses with
+  their own looks at every level, a crowd, boats; the farm has its waterfall, lake and the sea. Shots
+  `docs/screenshots/town/`, `town_sheet.jpg`. Camera: left-drag to move, wheel/pinch to zoom, Q/E to turn.
 - **The game base (Phase C batch 2, D64)**: Play opens `places.tscn`: the farm and the market, switch with the
   畑 / 市 plaques or Tab / F1 / F2 (a noren curtain). The farm: farmhouse, kura, well, water wheel, six fields, two
   paddies, the three workshops (lv1-lv3 preview), farm hands at work. Shots `docs/screenshots/places/`.

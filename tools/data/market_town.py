@@ -80,7 +80,7 @@ seed = 7
 
 # --- the town ------------------------------------------------------------------------------------------------------
 MVP = [("vegetable", "Vegetable store", -6.5, 0.0, 2), ("sweets", "Sweets store", 0.0, 0.0, 3), ("tea", "Tea store", 6.5, 0.0, 4)]
-STREETS = [(-30, 1.8, 60, 4.2), (-36, -57, 3.6, 60), (32.4, -57, 3.6, 60), (-34, -57.5, 68, 3.6), (-40, 14.5, 80, 3.5),
+STREETS = [(-33, -56, 66, 61), (-30, 1.8, 60, 4.2), (-36, -57, 3.6, 60), (32.4, -57, 3.6, 60), (-34, -57.5, 68, 3.6), (-40, 14.5, 80, 3.5),
            (-2, -8, 4, 8), (14, -62, 4, 8), (34, -29, 12, 4), (-46, -29, 12, 4), (46, -29, 18, 4), (14, -96, 4, 34),
            (40, 16, 36, 20)]
 PLAZA = (0.0, -27.5, 17.0, 14.0)
@@ -147,11 +147,11 @@ def plan():
     # round the lake: restaurants and food stalls facing the water; the town hall on the north shore looking across
     # it; gaps where the lanes come in (south, east, west)
     put("town_hall", "DECORATION", 0, -46.5, 0)
-    n, k = 22, 0
+    n, k = 18, 0
     for j in range(n):
         a = 2 * math.pi * j / n
         deg = math.degrees(a) % 360
-        if abs(deg - 90) < 12 or deg < 9 or deg > 351 or abs(deg - 180) < 9 or abs(deg - 270) < 34:
+        if abs(deg - 90) < 14 or deg < 10 or deg > 350 or abs(deg - 180) < 10 or abs(deg - 270) < 36:
             continue  # (the south lane, the east and west lanes, the town hall)
         x, z = ellipse_at(lx, lz, 20.5, 17.0, a)
         if abs(deg - 225) < 8:
@@ -163,11 +163,11 @@ def plan():
             k += 1
     # along the ring canal's west, east and north walkways: shops facing the water
     k = 0
-    for z in (-6.5, -11.3, -16.1, -20.9, -33.5, -38.3, -43.1, -47.9):
+    for z in (-7.0, -13.6, -20.2, -34.8, -41.4, -48.0):
         business(CANAL_SIDE[k % len(CANAL_SIDE)], -28.5, z, -90)
         business(CANAL_SIDE[(k + 5) % len(CANAL_SIDE)], 28.5, z, 90)
         k += 1
-    for x in (-26.5, -21.7, -16.9, -12.1, -7.3, 22.0, 26.8):
+    for x in (-25.0, -18.4, 24.6):
         business((LAKE_SIDE + CANAL_SIDE)[k % 20], x, -52.6, 180)
         k += 1
     # the four corner squares between the alleys: the fire tower, wells, the notice board, a rest pavilion
@@ -275,11 +275,10 @@ def walk_network():
     lines = [
         [(x, 4.0) for x in range(-30, 31, 6)],
         ring(15.0, 12.0, 20),
-        ring(24.5, 21.2, 24),
         [(-34.2, 4.0)] + [(-34.2, z) for z in range(-4, -56, -8)] + [(-34.2, -55.6)],
         [(34.2, 4.0)] + [(34.2, z) for z in range(-4, -56, -8)] + [(34.2, -55.6)],
         [(x, -55.6) for x in range(-34, 35, 6)] + [(34.2, -55.6)],
-        [(0.0, 4.0), (0.0, -3.5), (0.0, -6.3), (0.0, -10.2), (0.0, -15.5)],
+        [(0.0, 4.0), (0.0, -3.5), (0.0, -8.0), (0.0, -12.0), (0.0, -15.5)],
         [(15.0, -27.5), (24.5, -27.5), (34.2, -27.5), (39.0, -27.5), (45.0, -27.5), (52.0, -27.5)],
         [(-15.0, -27.5), (-24.5, -27.5), (-34.2, -27.5), (-39.0, -27.5), (-46.0, -27.5)],
         [(16.0, -47.0), (16.0, -55.6), (16.0, -62.5), (16.0, -69.0), (16.0, -78.0)],

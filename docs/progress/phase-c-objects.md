@@ -68,3 +68,25 @@ Branch `feature/phase-c-objects`.
 - Not built yet from the C3 list: maple, persimmon and yuzu trees, hydrangea, mossy stones, the ferry, merchant
   boat and yakatabune, lotus, the net rack, the pier end (they are not in the MVP; next batches).
 - Floating lanterns and the boat glow but cast no light (the 8-light cap); the boat has no wake.
+
+## Batch 4: the big world and the market town (D65, D66)
+- **World** (`src/world/terrain/`): WorldTerrain (land and water beds from data), WorldForest, WorldBackdrop (far
+  ranges, a volcano), depth fog, water to the horizon; the farm's cliff and waterfall (`src/world/water/waterfall.*`).
+- **Objects**: 22 water, port and landmark objects (`world_objects.py` C4: bridges, pier, boardwalk, tea house on
+  stilts, islet shrine, water torii, quay, warehouse, lighthouse, ferry, merchant boat, yakatabune, fishing boat,
+  sengoku ship, beach stall and props, pagoda, torii path, bell tower); 49 town objects (`town_objects.py`:
+  townhouses, restaurants and shops lv1-lv3, inn, bathhouse, rest pavilion, well, notice board, fire tower, stone
+  bridge, lantern post, temple hall and gate, shrine hall, lanterns, komainu, town hall, small temple, Inari
+  shrine); 36 stalls (`stall_levels.py`: yakitori, takoyaki, sushi, oden, taiyaki, sake, goldfish, masks, flowers,
+  pottery, fans and kites, fortune, lv1-lv3). Contact sheets: `docs/screenshots/world_objects_c4.jpg`,
+  `town_objects.jpg`, `stall_levels.jpg`.
+- **The town**: `docs/screenshots/town/` and `town_sheet.jpg` (`tools/capture_market.sh`).
+- **Life**: TownFolk crowd, WaterLife boats (canal ring, lake, sea), visitors routed along the streets, the
+  upgrade light moment. Camera: left-drag, trackpad pan and pinch, a panorama when zoomed out, kept above the land.
+
+## Honest gaps (batch 4)
+- Over budget: town hall 20.9k, inn 19.9k, temple hall 15.6k triangles; several lv3 shops 10-14k (lantern rows).
+- Deep roofs hide some fronts from the high camera; lv3 shops of five stall types share one body shape.
+- The crowd walks straight lines between network points (no avoidance: people pass through each other).
+- Only 8 lanterns cast real light; the rest glow. Steam/smoke are painted cards or blobs, not VFX.
+- No reference images collected for the objects (not downloaded without the owner's say).

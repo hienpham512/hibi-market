@@ -1295,6 +1295,84 @@ def face_layers_atlas(name, look, size=256, folder=FACES):
     print("wrote", os.path.join(folder, name + ".png"))
 
 
+
+# --- the old town's cards (tools/blender/town_objects.py) -------------------------------------------------------------
+
+def noren_crest(name, cloth, line, crest, size=512):
+    """A noren like noren() with a crest colour of its own (a white noren needs a dark crest)."""
+    c = Canvas(size)
+    s = c.w
+    panels = 3
+    gap = s * 0.02
+    pw = (s - gap * (panels - 1)) / panels
+    for i in range(panels):
+        x0 = i * (pw + gap)
+        m = c.mask(lambda d: d.rounded_rectangle([x0, 0, x0 + pw, s * 0.98], radius=s * 0.02, fill=255))
+        c.shade(m, cloth, light=(-0.9, -0.3), rim=0.12)
+        for f in range(3):
+            fx = x0 + pw * (0.25 + 0.25 * f)
+            band = np.exp(-((c.xx - fx) / (pw * 0.06)) ** 2) * m
+            c.put(band * 0.18, line)
+    cx, cy, r = s * 0.5, s * 0.48, s * 0.17
+    ring = c.mask(lambda d: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=int(s * 0.03)))
+    c.put(ring * (c.a > 0.5), crest)
+    for a in range(3):  # three small petals in the ring (a family crest, no writing)
+        ang = -math.pi / 2 + a * 2 * math.pi / 3
+        px, py = cx + math.cos(ang) * r * 0.36, cy + math.sin(ang) * r * 0.36
+        pr = r * 0.3
+        petal = c.mask(lambda d: d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=255))
+        c.put(petal * (c.a > 0.5), crest)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def sign_town(name, kind, size=256):
+    """A shop's sign picture, no writing: "fish" (a sea bream over a wave), "noodle" (a bowl of noodles and
+    chopsticks), "umbrella" (an open paper umbrella)."""
+    c = Canvas(size)
+    s = c.w
+    frame = c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255))
+    c.shade(frame, (122, 82, 52), rim=0.05)
+    paper = c.mask(lambda d: d.rectangle([s * 0.07, s * 0.07, s * 0.93, s * 0.93], fill=255))
+    c.shade(paper, (252, 242, 218), light=(-0.5, -0.8), rim=0.06)
+    if kind == "fish":
+        wave = c.mask(lambda d: d.chord([s * 0.12, s * 0.62, s * 0.88, s * 0.98], 180, 360, fill=255))
+        c.shade(wave, (96, 140, 176), rim=0.15)
+        body = c.mask(lambda d: d.ellipse([s * 0.18, s * 0.28, s * 0.7, s * 0.62], fill=255))
+        c.shade(body, (226, 118, 100), rim=0.22)
+        tail = c.mask(lambda d: d.polygon([(s * 0.66, s * 0.45), (s * 0.86, s * 0.28), (s * 0.82, s * 0.45), (s * 0.86, s * 0.62)], fill=255))
+        c.shade(tail, (210, 100, 86), rim=0.2)
+        eye = c.mask(lambda d: d.ellipse([s * 0.27, s * 0.38, s * 0.33, s * 0.44], fill=255))
+        c.put(eye, (60, 40, 40))
+        fin = c.mask(lambda d: d.polygon([(s * 0.36, s * 0.3), (s * 0.5, s * 0.18), (s * 0.58, s * 0.31)], fill=255))
+        c.shade(fin, (214, 108, 92), rim=0.2)
+    elif kind == "noodle":
+        for dx in (0.0, 0.06):
+            stick = c.mask(lambda d: d.line([(s * (0.3 + dx), s * 0.16), (s * (0.62 + dx), s * 0.6)], fill=255, width=int(s * 0.025)))
+            c.put(stick, (176, 128, 80))
+        bowl = c.mask(lambda d: d.chord([s * 0.16, s * 0.3, s * 0.84, s * 0.9], 0, 180, fill=255))
+        c.shade(bowl, (150, 62, 54), rim=0.2)
+        soup = c.mask(lambda d: d.ellipse([s * 0.18, s * 0.54, s * 0.82, s * 0.66], fill=255))
+        c.put(soup, (226, 186, 120))
+        for i in range(4):
+            y = s * (0.575 + 0.02 * (i % 2))
+            line = c.mask(lambda d: d.arc([s * (0.24 + 0.1 * i), y - s * 0.03, s * (0.4 + 0.1 * i), y + s * 0.03], 0, 180, fill=255, width=int(s * 0.012)))
+            c.put(line, (250, 236, 200))
+        band = c.mask(lambda d: d.rectangle([s * 0.3, s * 0.74, s * 0.7, s * 0.77], fill=255))
+        c.put(band * (bowl > 0.5), (236, 214, 170))
+    else:  # umbrella
+        dome = c.mask(lambda d: d.pieslice([s * 0.12, s * 0.2, s * 0.88, s * 0.96], 180, 360, fill=255))
+        c.shade(dome, (210, 70, 54), rim=0.2)
+        for a in range(-3, 4):
+            rib = c.mask(lambda d: d.line([(s * 0.5, s * 0.2), (s * (0.5 + a * 0.11), s * 0.58)], fill=255, width=int(s * 0.01)))
+            c.put(rib * (dome > 0.5) * 0.6, (240, 200, 170))
+        ring = c.mask(lambda d: d.ellipse([s * 0.42, s * 0.34, s * 0.58, s * 0.46], outline=255, width=int(s * 0.02)))
+        c.put(ring * (dome > 0.5), (250, 236, 200))
+        handle = c.mask(lambda d: d.line([(s * 0.5, s * 0.58), (s * 0.5, s * 0.88)], fill=255, width=int(s * 0.025)))
+        c.put(handle, (120, 82, 52))
+    stamp = c.mask(lambda d: d.rectangle([s * 0.74, s * 0.1, s * 0.86, s * 0.2], fill=255))
+    c.put(stamp, VERMILION)
+    c.save(os.path.join(OUT, name + ".png"))
+
 CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
@@ -1325,7 +1403,483 @@ CARDS = {
     "noren_pink": lambda: noren("noren_pink", cloth=(226, 150, 160), line=(184, 108, 122)),
     "sign_vegetable": lambda: sign_picture("sign_vegetable", "vegetable"),
     "sign_tea": lambda: sign_picture("sign_tea", "tea"),
+    "noren_red": lambda: noren_crest("noren_red", (176, 64, 56), (120, 38, 36), CREAM),
+    "noren_white": lambda: noren_crest("noren_white", (240, 234, 220), (196, 186, 166), INDIGO),
+    "noren_brown": lambda: noren_crest("noren_brown", (150, 92, 60), (104, 60, 40), CREAM),
+    "sign_fish": lambda: sign_town("sign_fish", "fish"),
+    "sign_noodle": lambda: sign_town("sign_noodle", "noodle"),
+    "sign_umbrella": lambda: sign_town("sign_umbrella", "umbrella"),
 }
+
+# --- the market stalls' cards (tools/blender/stall_levels.py): sign pictures, emblems, masks, fans, kites, flowers ---
+# No writing anywhere: every sign is a picture. Masks and kites are our own designs.
+
+def _ell(c, X, Y, S, u0, v0, u1, v1):
+    return c.mask(lambda d: d.ellipse([X + S * u0, Y + S * v0, X + S * u1, Y + S * v1], fill=255))
+
+
+def _poly(c, X, Y, S, pts):
+    return c.mask(lambda d: d.polygon([(X + S * u, Y + S * v) for u, v in pts], fill=255))
+
+
+def _line(c, X, Y, S, pts, w):
+    return c.mask(lambda d: d.line([(X + S * u, Y + S * v) for u, v in pts], fill=255, width=max(1, int(S * w)), joint="curve"))
+
+
+def _picture(c, kind, X, Y, S):
+    """One stall's picture drawn into the square at X, Y of side S (pixels)."""
+    E = lambda *a: _ell(c, X, Y, S, *a)  # noqa: E731
+    P = lambda pts: _poly(c, X, Y, S, pts)  # noqa: E731
+    L = lambda pts, w: _line(c, X, Y, S, pts, w)  # noqa: E731
+    if kind == "yakitori":
+        for i in range(3):
+            dx = (i - 1) * 0.2
+            c.put(L([(0.22 + dx, 0.9), (0.62 + dx, 0.1)], 0.025), (190, 146, 96))
+            for j in range(4):
+                t = 0.2 + j * 0.17
+                cx, cy = 0.22 + dx + (0.4) * t * 1.05, 0.9 - 0.8 * t * 1.05
+                c.shade(E(cx - 0.075, cy - 0.06, cx + 0.075, cy + 0.06), (150, 86, 46) if j % 2 else (186, 112, 58), rim=0.25)
+                c.put(E(cx - 0.04, cy - 0.04, cx + 0.0, cy - 0.01) * 0.6, (240, 196, 140))
+    elif kind == "takoyaki":
+        octopus(c, X, Y, S)
+    elif kind == "sushi":
+        for i, (cx, top) in enumerate(((0.32, (236, 120, 84)), (0.68, (200, 64, 66)))):
+            c.shade(E(cx - 0.17, 0.5, cx + 0.17, 0.74), (248, 244, 232), rim=0.2)
+            c.shade(E(cx - 0.2, 0.36, cx + 0.2, 0.6), top, rim=0.22)
+            if i == 0:
+                for s_ in (-0.08, 0.0, 0.08):
+                    c.put(L([(cx + s_ - 0.03, 0.42), (cx + s_ + 0.03, 0.55)], 0.018) * 0.8, (252, 214, 190))
+        c.shade(P([(0.5, 0.16), (0.62, 0.3), (0.5, 0.34), (0.4, 0.28)]), (110, 160, 80), rim=0.2)
+        c.put(L([(0.1, 0.84), (0.9, 0.84)], 0.03), (96, 140, 176))
+    elif kind == "oden":
+        c.put(L([(0.5, 0.1), (0.5, 0.62)], 0.02), (190, 146, 96))
+        c.shade(P([(0.5, 0.14), (0.62, 0.32), (0.38, 0.32)]), (150, 146, 150), rim=0.2)
+        c.shade(E(0.4, 0.34, 0.6, 0.48), (250, 236, 196), rim=0.2)
+        c.shade(E(0.38, 0.5, 0.62, 0.58), (236, 204, 150), rim=0.2)
+        c.shade(P([(0.12, 0.56), (0.88, 0.56), (0.82, 0.88), (0.18, 0.88)]), (150, 96, 60), rim=0.15)
+        c.put(L([(0.12, 0.6), (0.88, 0.6)], 0.035), (96, 60, 40))
+        for sx in (0.3, 0.7):
+            c.put(L([(sx, 0.4), (sx - 0.05, 0.3), (sx, 0.2), (sx - 0.04, 0.1)], 0.02) * 0.6, (200, 200, 210))
+    elif kind == "taiyaki":
+        taiyaki_fish(c, X + S * 0.08, Y + S * 0.2, S * 0.84)
+    elif kind == "sake":
+        c.shade(P([(0.42, 0.14), (0.58, 0.14), (0.58, 0.3), (0.7, 0.5), (0.7, 0.86), (0.3, 0.86), (0.3, 0.5), (0.42, 0.3)]), (244, 238, 222), rim=0.2)
+        c.put(P([(0.3, 0.58), (0.7, 0.58), (0.7, 0.68), (0.3, 0.68)]), (60, 80, 128))
+        c.shade(P([(0.72, 0.66), (0.9, 0.66), (0.88, 0.86), (0.74, 0.86)]), (244, 238, 222), rim=0.2)
+        c.put(E(0.12, 0.6, 0.3, 0.78), (176, 64, 56))
+    elif kind == "goldfish":
+        c.put(c.mask(lambda d: d.chord([X + S * 0.08, Y + S * 0.6, X + S * 0.92, Y + S * 1.0], 180, 360, fill=255)), (120, 176, 206))
+        goldfish(c, X + S * 0.5, Y + S * 0.45, S * 0.36, 0.2, (240, 104, 52))
+        for bx, by, r in ((0.2, 0.24, 0.04), (0.26, 0.14, 0.03), (0.82, 0.2, 0.035)):
+            c.put(c.mask(lambda d: d.ellipse([X + S * (bx - r), Y + S * (by - r), X + S * (bx + r), Y + S * (by + r)], outline=255, width=int(S * 0.012))), (96, 150, 190))
+    elif kind == "masks":
+        mask_face(c, "fox", X + S * 0.1, Y + S * 0.06, S * 0.8)
+    elif kind == "flowers":
+        flower_bunch(c, "iris", X + S * 0.1, Y + S * 0.08, S * 0.8, random.Random(4))
+    elif kind == "pottery":
+        c.shade(P([(0.36, 0.18), (0.64, 0.18), (0.6, 0.26), (0.76, 0.46), (0.7, 0.82), (0.3, 0.82), (0.24, 0.46), (0.4, 0.26)]), (70, 108, 160), rim=0.22)
+        c.put(L([(0.27, 0.5), (0.73, 0.5)], 0.02) * 0.7, (200, 220, 236))
+        c.shade(c.mask(lambda d: d.chord([X + S * 0.56, Y + S * 0.56, X + S * 0.92, Y + S * 0.96], 0, 180, fill=255)), (176, 120, 82), rim=0.2)
+    elif kind == "fans":
+        uchiwa(c, X + S * 0.1, Y + S * 0.04, S * 0.8, (210, 70, 54), "wave")
+    elif kind == "fortune":
+        c.put(L([(0.2, 0.3), (0.8, 0.3)], 0.03), (190, 146, 96))
+        for i in range(4):
+            x = 0.28 + i * 0.15
+            c.shade(P([(x - 0.05, 0.26), (x + 0.05, 0.26), (x + 0.04, 0.62), (x - 0.04, 0.62)]), (250, 246, 236), rim=0.12)
+            c.put(P([(x - 0.06, 0.28), (x + 0.06, 0.28), (x + 0.06, 0.33), (x - 0.06, 0.33)]), (176, 64, 56))
+        c.put(L([(0.5, 0.62), (0.5, 0.72)], 0.012), (176, 64, 56))
+        c.shade(E(0.42, 0.7, 0.58, 0.86), (226, 180, 76), rim=0.25)
+        c.put(L([(0.44, 0.8), (0.56, 0.8)], 0.01), (120, 80, 40))
+
+
+def stall_sign(name, kind, size=256):
+    """A stall's sign board picture, no writing: the stall's goods on cream paper in a wooden frame and a stamp."""
+    c = Canvas(size)
+    s = c.w
+    c.shade(c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255)), (122, 82, 52), rim=0.05)
+    c.shade(c.mask(lambda d: d.rectangle([s * 0.07, s * 0.07, s * 0.93, s * 0.93], fill=255)), (252, 242, 218), light=(-0.5, -0.8), rim=0.06)
+    _picture(c, kind, s * 0.1, s * 0.1, s * 0.8)
+    c.put(c.mask(lambda d: d.rectangle([s * 0.76, s * 0.1, s * 0.87, s * 0.19], fill=255)), VERMILION)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def octopus(c, X, Y, S, body=(232, 92, 68)):
+    """A cute round octopus with a twisted headband (hachimaki), pursed little mouth."""
+    E = lambda *a: _ell(c, X, Y, S, *a)  # noqa: E731
+    for i in range(6):  # curled legs
+        a = math.pi * (0.1 + 0.8 * i / 5)
+        cx, cy = 0.5 + math.cos(a) * 0.34, 0.66 + math.sin(a) * 0.2
+        c.shade(E(cx - 0.1, cy - 0.07, cx + 0.1, cy + 0.09), body, rim=0.25)
+        c.put(E(cx - 0.03, cy, cx + 0.02, cy + 0.04) * 0.8, (250, 200, 170))
+    c.shade(E(0.2, 0.08, 0.8, 0.74), body, rim=0.25)
+    c.put(E(0.3, 0.14, 0.46, 0.26) * 0.5, (255, 214, 190))
+    c.shade(_poly(c, X, Y, S, [(0.18, 0.3), (0.82, 0.3), (0.82, 0.38), (0.18, 0.38)]), (250, 244, 228), rim=0.1)
+    c.shade(_poly(c, X, Y, S, [(0.78, 0.3), (0.94, 0.22), (0.9, 0.34), (0.8, 0.38)]), (250, 244, 228), rim=0.1)
+    for ex in (0.38, 0.62):
+        c.put(E(ex - 0.045, 0.45, ex + 0.045, 0.55), EYE)
+        c.put(E(ex - 0.02, 0.46, ex + 0.0, 0.485), SHINE)
+    for bx in (0.29, 0.71):
+        c.put(E(bx - 0.06, 0.55, bx + 0.06, 0.61) * 0.7, BLUSH)
+    c.put(c.mask(lambda d: d.ellipse([X + S * 0.46, Y + S * 0.57, X + S * 0.54, Y + S * 0.65], outline=255, width=int(S * 0.018))), MOUTH)
+
+
+def taiyaki_fish(c, X, Y, S, colour=(206, 146, 72)):
+    """A taiyaki: a plump sea-bream-shaped cake, golden brown, scales and fins pressed in a darker tone."""
+    E = lambda *a: _ell(c, X, Y, S, *a)  # noqa: E731
+    dark = tuple(int(v * 0.72) for v in colour)
+    c.shade(_poly(c, X, Y, S, [(0.72, 0.36), (0.96, 0.12), (0.92, 0.36), (0.98, 0.62), (0.72, 0.5)]), colour, rim=0.25)
+    c.shade(_poly(c, X, Y, S, [(0.3, 0.12), (0.56, 0.02), (0.62, 0.2)]), colour, rim=0.25)
+    c.shade(E(0.04, 0.1, 0.8, 0.66), colour, rim=0.25)
+    c.put(E(0.12, 0.16, 0.44, 0.3) * 0.5, (240, 200, 130))
+    for i in range(3):
+        for j in range(2):
+            cx, cy = 0.42 + i * 0.1, 0.3 + j * 0.14 + (i % 2) * 0.07
+            c.put(c.mask(lambda d: d.arc([X + S * (cx - 0.05), Y + S * (cy - 0.05), X + S * (cx + 0.05), Y + S * (cy + 0.05)], 100, 260, fill=255, width=int(S * 0.016))), dark)
+    c.put(c.mask(lambda d: d.arc([X + S * 0.18, Y + S * 0.12, X + S * 0.42, Y + S * 0.62], 300, 60, fill=255, width=int(S * 0.016))), dark)
+    c.put(E(0.15, 0.28, 0.23, 0.36), (70, 44, 30))
+    c.put(c.mask(lambda d: d.arc([X + S * 0.06, Y + S * 0.4, X + S * 0.2, Y + S * 0.5], 0, 120, fill=255, width=int(S * 0.014))), dark)
+
+
+def goldfish(c, x, y, r, angle, colour, white=False):
+    """A goldfish seen from above at pixel x, y, length ~2r: a round body, a big flowing tail, two dark eyes."""
+    ca, sa = math.cos(angle), math.sin(angle)
+    rot = lambda u, v: (x + (u * ca - v * sa) * r, y + (u * sa + v * ca) * r)  # noqa: E731
+    tail = [rot(0.35, 0.0), rot(1.1, -0.55), rot(0.95, 0.0), rot(1.1, 0.55)]
+    c.shade(c.mask(lambda d: d.polygon(tail, fill=255)), tuple(min(255, int(v * 1.08)) for v in colour), rim=0.15)
+    body = [rot(-0.6 + 1.0 * t, 0.42 * math.sin(math.pi * t) ** 0.8) for t in [i / 12 for i in range(13)]] + \
+           [rot(-0.6 + 1.0 * t, -0.42 * math.sin(math.pi * t) ** 0.8) for t in [1 - i / 12 for i in range(13)]]
+    c.shade(c.mask(lambda d: d.polygon(body, fill=255)), colour, rim=0.22)
+    if white:
+        patch = [rot(-0.1, -0.2), rot(0.25, -0.15), rot(0.25, 0.15), rot(-0.1, 0.2)]
+        c.put(c.mask(lambda d: d.polygon(patch, fill=255)) * 0.9, (250, 244, 232))
+    for side in (-1, 1):
+        ex, ey = rot(-0.38, side * 0.16)
+        c.put(c.mask(lambda d: d.ellipse([ex - r * 0.07, ey - r * 0.07, ex + r * 0.07, ey + r * 0.07], fill=255)), (40, 30, 30))
+
+
+def goldfish_school(name, size=256):
+    """A few goldfish from above (the scooping tubs): orange, red and a white-patched one, no water."""
+    c = Canvas(size)
+    s = c.w
+    for x, y, a, col, w in ((0.32, 0.26, 0.3, (240, 104, 52), False), (0.72, 0.4, 2.4, (226, 64, 48), True),
+                            (0.3, 0.72, -0.6, (244, 134, 58), True), (0.74, 0.8, 3.5, (226, 64, 48), False)):
+        goldfish(c, s * x, s * y, s * 0.2, a, col, white=w)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def emblem(name, kind, size=256, disc=(250, 240, 214), ring=(176, 64, 56)):
+    """A round emblem (a painted plaque, cut out round): the stall's picture on a cream disc with a coloured ring."""
+    c = Canvas(size)
+    s = c.w
+    c.shade(c.mask(lambda d: d.ellipse([0, 0, s, s], fill=255)), ring, rim=0.1)
+    c.shade(c.mask(lambda d: d.ellipse([s * 0.07, s * 0.07, s * 0.93, s * 0.93], fill=255)), disc, rim=0.08)
+    if kind == "octopus":
+        octopus(c, s * 0.12, s * 0.1, s * 0.76)
+    elif kind == "taiyaki":
+        taiyaki_fish(c, s * 0.1, s * 0.22, s * 0.8)
+    else:
+        _picture(c, kind, s * 0.15, s * 0.15, s * 0.7)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def mask_face(c, kind, X, Y, S):
+    """A festival mask (our own designs): "fox" (white, red markings), "tengu" (red, white brows; its long nose is
+    modelled), "okame" (round, rosy), "cat" (a white cat spirit)."""
+    E = lambda *a: _ell(c, X, Y, S, *a)  # noqa: E731
+    P = lambda pts: _poly(c, X, Y, S, pts)  # noqa: E731
+    L = lambda pts, w: _line(c, X, Y, S, pts, w)  # noqa: E731
+    if kind == "fox":
+        c.shade(P([(0.16, 0.02), (0.38, 0.26), (0.62, 0.26), (0.84, 0.02), (0.9, 0.4), (0.74, 0.7), (0.5, 0.98), (0.26, 0.7), (0.1, 0.4)]), (250, 246, 236), rim=0.18)
+        for sx in (1, -1):
+            c.put(P([(0.5 - sx * 0.31, 0.1), (0.5 - sx * 0.2, 0.26), (0.5 - sx * 0.36, 0.3)]), (214, 70, 60))
+            c.put(L([(0.5 - sx * 0.27, 0.46), (0.5 - sx * 0.16, 0.42), (0.5 - sx * 0.07, 0.46)], 0.03), (196, 56, 50))
+            c.put(L([(0.5 - sx * 0.25, 0.5), (0.5 - sx * 0.18, 0.52)], 0.02), (210, 170, 70))
+        c.put(P([(0.5, 0.2), (0.56, 0.32), (0.5, 0.38), (0.44, 0.32)]), (214, 70, 60))
+        c.put(E(0.45, 0.86, 0.55, 0.94), (60, 40, 40))
+        c.put(L([(0.38, 0.78), (0.5, 0.84), (0.62, 0.78)], 0.016), (196, 56, 50))
+    elif kind == "tengu":
+        c.shade(E(0.1, 0.06, 0.9, 0.98), (204, 70, 56), rim=0.22)
+        for sx in (1, -1):
+            c.shade(P([(0.5 - sx * 0.08, 0.32), (0.5 - sx * 0.4, 0.2), (0.5 - sx * 0.36, 0.34)]), (246, 240, 228), rim=0.1)
+            c.put(E(0.5 - sx * 0.22 - 0.07, 0.38, 0.5 - sx * 0.22 + 0.07, 0.48), (246, 220, 120))
+            c.put(E(0.5 - sx * 0.22 - 0.035, 0.4, 0.5 - sx * 0.22 + 0.035, 0.47), (50, 34, 30))
+        c.shade(P([(0.22, 0.74), (0.5, 0.84), (0.78, 0.74), (0.66, 0.96), (0.34, 0.96)]), (246, 240, 228), rim=0.12)
+        c.put(L([(0.36, 0.76), (0.5, 0.8), (0.64, 0.76)], 0.02), (120, 40, 36))
+    elif kind == "okame":
+        c.shade(E(0.1, 0.06, 0.9, 0.98), (252, 246, 236), rim=0.15)
+        c.put(c.mask(lambda d: d.pieslice([X + S * 0.1, Y + S * 0.08, X + S * 0.9, Y + S * 0.6], 180, 360, fill=255)), (48, 40, 44))
+        c.put(L([(0.5, 0.08), (0.5, 0.3)], 0.02), (250, 244, 232))
+        for sx in (1, -1):
+            c.put(E(0.5 - sx * 0.2 - 0.04, 0.32, 0.5 - sx * 0.2 + 0.04, 0.36), (48, 40, 44))
+            c.put(c.mask(lambda d: d.arc([X + S * (0.5 - sx * 0.2 - 0.07), Y + S * 0.44, X + S * (0.5 - sx * 0.2 + 0.07), Y + S * 0.54], 200, 340, fill=255, width=int(S * 0.02))), (48, 40, 44))
+            c.put(E(0.5 - sx * 0.27 - 0.1, 0.6, 0.5 - sx * 0.27 + 0.1, 0.72) * 0.75, (240, 140, 140))
+        c.put(E(0.45, 0.76, 0.55, 0.82), (206, 60, 60))
+    else:  # cat
+        c.shade(P([(0.12, 0.04), (0.38, 0.24), (0.62, 0.24), (0.88, 0.04), (0.92, 0.5), (0.8, 0.84), (0.5, 0.96), (0.2, 0.84), (0.08, 0.5)]), (250, 246, 236), rim=0.18)
+        for sx in (1, -1):
+            c.put(P([(0.5 - sx * 0.34, 0.12), (0.5 - sx * 0.22, 0.26), (0.5 - sx * 0.36, 0.3)]), (240, 160, 168))
+            c.put(c.mask(lambda d: d.arc([X + S * (0.5 - sx * 0.2 - 0.08), Y + S * 0.42, X + S * (0.5 - sx * 0.2 + 0.08), Y + S * 0.54], 200, 340, fill=255, width=int(S * 0.025))), (60, 44, 44))
+            for dy in (0.0, 0.06):
+                c.put(L([(0.5 - sx * 0.14, 0.66 + dy), (0.5 - sx * 0.4, 0.62 + dy * 1.6)], 0.01), (120, 100, 100))
+        c.put(P([(0.46, 0.6), (0.54, 0.6), (0.5, 0.65)]), (230, 120, 130))
+        c.put(E(0.42, 0.12, 0.58, 0.22), (230, 160, 70))
+
+
+def festival_mask(name, kind, size=256):
+    c = Canvas(size)
+    mask_face(c, kind, 0, 0, c.w)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def uchiwa(c, X, Y, S, colour, motif):
+    """A round paper fan (uchiwa) with a bamboo handle and a motif: "wave", "goldfish", "flower"."""
+    L = lambda pts, w: _line(c, X, Y, S, pts, w)  # noqa: E731
+    c.put(L([(0.5, 0.6), (0.5, 0.98)], 0.06), (190, 160, 100))
+    face = _ell(c, X, Y, S, 0.08, 0.02, 0.92, 0.74)
+    c.shade(face, colour, rim=0.15)
+    for i in range(-4, 5):
+        c.put(L([(0.5, 0.66), (0.5 + i * 0.1, 0.06)], 0.006) * face * 0.25, (255, 255, 255))
+    if motif == "wave":
+        for i, cx in enumerate((0.3, 0.5, 0.7)):
+            for r in (0.14, 0.09):
+                c.put(c.mask(lambda d: d.arc([X + S * (cx - r), Y + S * (0.56 - r), X + S * (cx + r), Y + S * (0.56 + r)], 180, 360, fill=255, width=int(S * 0.02))) * face, (250, 244, 232))
+    elif motif == "goldfish":
+        goldfish(c, X + S * 0.45, Y + S * 0.36, S * 0.2, -0.5, (240, 104, 52))
+    else:
+        for i in range(5):
+            a = 2 * math.pi * i / 5
+            px, py = 0.5 + math.cos(a) * 0.1, 0.36 + math.sin(a) * 0.1
+            c.shade(_ell(c, X, Y, S, px - 0.09, py - 0.09, px + 0.09, py + 0.09), (240, 170, 190), rim=0.1)
+        c.put(_ell(c, X, Y, S, 0.46, 0.32, 0.54, 0.4), (250, 220, 120))
+
+
+def fan_card(name, colour, motif, size=256):
+    c = Canvas(size)
+    uchiwa(c, 0, 0, c.w, colour, motif)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def sensu(name, size=256):
+    """An open folding fan (sensu): a half-ring of pleated paper, a soft sky band and a red sun, dark ribs below."""
+    c = Canvas(size)
+    s = c.w
+    cx, cy = s * 0.5, s * 0.82
+    paper = c.mask(lambda d: d.pieslice([cx - s * 0.48, cy - s * 0.48, cx + s * 0.48, cy + s * 0.48], 192, 348, fill=255))
+    inner = c.mask(lambda d: d.pieslice([cx - s * 0.2, cy - s * 0.2, cx + s * 0.2, cy + s * 0.2], 0, 360, fill=255))
+    m = np.clip(paper - inner, 0, 1)
+    c.shade(m, (244, 232, 206), rim=0.1)
+    for i in range(13):
+        a = math.radians(192 + i * (156 / 12))
+        c.put(_line(c, 0, 0, 1, [(cx + math.cos(a) * s * 0.2, cy + math.sin(a) * s * 0.2), (cx + math.cos(a) * s * 0.48, cy + math.sin(a) * s * 0.48)], 1.5) * m * 0.35, (150, 120, 90))
+    sky = np.clip(c.mask(lambda d: d.pieslice([cx - s * 0.48, cy - s * 0.48, cx + s * 0.48, cy + s * 0.48], 192, 348, fill=255))
+                  - c.mask(lambda d: d.ellipse([cx - s * 0.36, cy - s * 0.36, cx + s * 0.36, cy + s * 0.36], fill=255)), 0, 1)
+    c.put(sky * 0.7, (110, 150, 196))
+    c.put(c.mask(lambda d: d.ellipse([cx - s * 0.08, cy - s * 0.38, cx + s * 0.08, cy - s * 0.22], fill=255)), (214, 70, 54))
+    for i in range(13):
+        a = math.radians(192 + i * (156 / 12))
+        c.put(_line(c, 0, 0, 1, [(cx, cy), (cx + math.cos(a) * s * 0.21, cy + math.sin(a) * s * 0.21)], s * 0.012 / 1), (90, 60, 44))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def kite(name, kind, size=256):
+    """A rectangular Edo-style kite, no writing: "crane" (a white crane under a red sun on sky blue), "carp" (a big
+    friendly carp face over waves on cream). Painted bamboo spars show through."""
+    c = Canvas(size)
+    s = c.w
+    E = lambda *a: _ell(c, 0, 0, s, *a)  # noqa: E731
+    P = lambda pts: _poly(c, 0, 0, s, pts)  # noqa: E731
+    L = lambda pts, w: _line(c, 0, 0, s, pts, w)  # noqa: E731
+    body = P([(0.08, 0.04), (0.92, 0.04), (0.92, 0.96), (0.08, 0.96)])
+    if kind == "crane":
+        c.shade(body, (150, 196, 220), rim=0.12)
+        c.put(E(0.48, 0.1, 0.84, 0.46), (220, 70, 54))
+        c.shade(P([(0.2, 0.6), (0.5, 0.42), (0.86, 0.3), (0.6, 0.56), (0.7, 0.7), (0.4, 0.66)]), (252, 248, 240), rim=0.15)
+        c.put(P([(0.82, 0.31), (0.88, 0.3), (0.85, 0.34)]), (220, 70, 54))
+        c.put(L([(0.86, 0.3), (0.9, 0.24)], 0.02), (60, 50, 50))
+        c.put(L([(0.44, 0.66), (0.4, 0.86)], 0.012), (60, 50, 50))
+        c.put(P([(0.22, 0.6), (0.34, 0.58), (0.3, 0.66)]), (60, 50, 50))
+        for i in range(3):
+            c.put(c.mask(lambda d: d.arc([s * (0.1 + i * 0.28), s * 0.8, s * (0.38 + i * 0.28), s * 1.0], 180, 360, fill=255, width=int(s * 0.02))), (250, 244, 232))
+    else:
+        c.shade(body, (250, 238, 210), rim=0.12)
+        c.shade(E(0.16, 0.12, 0.84, 0.78), (214, 76, 56), rim=0.2)
+        for sx in (1, -1):
+            c.put(E(0.5 - sx * 0.17 - 0.09, 0.3, 0.5 - sx * 0.17 + 0.09, 0.48), (252, 248, 236))
+            c.put(E(0.5 - sx * 0.17 - 0.05, 0.34, 0.5 - sx * 0.17 + 0.05, 0.46), (48, 36, 36))
+        c.put(E(0.38, 0.56, 0.62, 0.7), (150, 44, 40))
+        c.put(E(0.42, 0.58, 0.58, 0.66), (250, 200, 170))
+        for sx in (1, -1):
+            c.put(L([(0.5 - sx * 0.12, 0.6), (0.5 - sx * 0.34, 0.74)], 0.012), (60, 40, 40))
+        for i in range(4):
+            c.put(c.mask(lambda d: d.arc([s * (0.04 + i * 0.24), s * 0.76, s * (0.28 + i * 0.24), s * 0.96], 180, 360, fill=255, width=int(s * 0.025))), (60, 90, 140))
+    for pts in (((0.08, 0.04), (0.92, 0.96)), ((0.92, 0.04), (0.08, 0.96)), ((0.5, 0.04), (0.5, 0.96))):
+        c.put(L(pts, 0.008) * 0.3, (120, 90, 60))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def flower_bunch(c, kind, X, Y, S, rnd):
+    """A bunch of flowers with stems and leaves: "iris" (purple, sword leaves), "kiku" (yellow and white
+    chrysanthemums), "asagao" (blue and pink morning glories with heart leaves)."""
+    E = lambda *a: _ell(c, X, Y, S, *a)  # noqa: E731
+    P = lambda pts: _poly(c, X, Y, S, pts)  # noqa: E731
+    L = lambda pts, w: _line(c, X, Y, S, pts, w)  # noqa: E731
+    if kind == "iris":
+        for i in range(5):
+            x = 0.2 + i * 0.15
+            c.shade(P([(x - 0.03, 1.0), (x + 0.05 * (i - 2), 0.3), (x + 0.03, 1.0)]), (96, 150, 80), rim=0.1)
+        for i, (x, y) in enumerate(((0.3, 0.26), (0.6, 0.18), (0.45, 0.42), (0.75, 0.38))):
+            c.put(L([(x, y + 0.1), (0.5, 1.0)], 0.02), (110, 160, 86))
+            col = ((112, 84, 176), (134, 104, 196), (96, 74, 160))[i % 3]
+            for a in (-2.1, -1.0, 0.0, 3.14, 1.57):
+                px, py = x + math.cos(a) * 0.08, y + math.sin(a) * 0.07
+                c.shade(E(px - 0.07, py - 0.05, px + 0.07, py + 0.05), col, rim=0.18)
+            c.put(E(x - 0.02, y - 0.01, x + 0.03, y + 0.06), (240, 200, 80))
+    elif kind == "kiku":
+        for i in range(6):
+            c.put(L([(0.2 + i * 0.12, 0.4), (0.5, 1.0)], 0.02), (100, 146, 80))
+        for i in range(4):
+            c.shade(E(0.1 + i * 0.22, 0.6 - (i % 2) * 0.1, 0.3 + i * 0.22, 0.74 - (i % 2) * 0.1), (96, 140, 76), rim=0.15)
+        for i, (x, y) in enumerate(((0.28, 0.3), (0.66, 0.26), (0.46, 0.5), (0.2, 0.56), (0.8, 0.52))):
+            col = ((246, 200, 70), (250, 244, 226), (236, 170, 60))[i % 3]
+            r = 0.15
+            for j in range(14):
+                a = 2 * math.pi * j / 14
+                px, py = x + math.cos(a) * r * 0.6, y + math.sin(a) * r * 0.6
+                c.shade(E(px - 0.05, py - 0.05, px + 0.05, py + 0.05), col, rim=0.15)
+            c.shade(E(x - r * 0.5, y - r * 0.5, x + r * 0.5, y + r * 0.5), tuple(int(v * 0.92) for v in col), rim=0.2)
+    else:  # asagao
+        for i in range(7):
+            x, y = rnd.uniform(0.15, 0.85), rnd.uniform(0.2, 0.9)
+            c.shade(P([(x, y + 0.12), (x - 0.1, y - 0.02), (x - 0.04, y - 0.08), (x, y - 0.03), (x + 0.04, y - 0.08), (x + 0.1, y - 0.02)]), (98, 150, 82), rim=0.15)
+        c.put(L([(0.2, 1.0), (0.3, 0.6), (0.2, 0.3), (0.4, 0.1)], 0.015), (110, 150, 86))
+        c.put(L([(0.7, 1.0), (0.6, 0.6), (0.8, 0.3), (0.6, 0.1)], 0.015), (110, 150, 86))
+        for i, (x, y) in enumerate(((0.3, 0.24), (0.7, 0.3), (0.5, 0.5), (0.24, 0.66), (0.76, 0.7))):
+            col = ((84, 110, 200), (220, 120, 170), (120, 96, 196))[i % 3]
+            c.shade(E(x - 0.13, y - 0.13, x + 0.13, y + 0.13), col, rim=0.2)
+            c.put(E(x - 0.05, y - 0.05, x + 0.05, y + 0.05), (252, 246, 240))
+            for a in range(5):
+                ang = a * 2 * math.pi / 5
+                c.put(L([(x + math.cos(ang) * 0.05, y + math.sin(ang) * 0.05), (x + math.cos(ang) * 0.12, y + math.sin(ang) * 0.12)], 0.01) * 0.6, (252, 246, 240))
+
+
+def flower_card(name, kind, size=256, seed=3):
+    c = Canvas(size)
+    flower_bunch(c, kind, 0, 0, c.w, random.Random(seed))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def pinwheel(name, size=256):
+    """A paper pinwheel (kazaguruma): four curled blades in red, yellow, blue and green, a cream pin."""
+    c = Canvas(size)
+    s = c.w
+    cx = cy = s * 0.5
+    for i, col in enumerate(((220, 70, 54), (246, 200, 70), (84, 120, 200), (110, 170, 90))):
+        a = i * math.pi / 2
+        p = [(cx, cy), (cx + math.cos(a) * s * 0.46, cy + math.sin(a) * s * 0.46),
+             (cx + math.cos(a + 0.9) * s * 0.3, cy + math.sin(a + 0.9) * s * 0.3)]
+        c.shade(c.mask(lambda d: d.polygon(p, fill=255)), col, rim=0.15)
+    c.shade(c.mask(lambda d: d.ellipse([cx - s * 0.06, cy - s * 0.06, cx + s * 0.06, cy + s * 0.06], fill=255)), (250, 240, 214), rim=0.2)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def steam(name, size=256, seed=6):
+    """Soft rising steam: a few pale wisps fading upward (on soup pots, griddles and grills)."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    acc = np.zeros((c.h, c.w))
+    for i in range(3):
+        x = s * (0.3 + 0.2 * i)
+        pts = [(x + math.sin(t * 5 + i) * s * 0.06, s * (0.95 - t * 0.85)) for t in [j / 10 for j in range(11)]]
+        m = c.mask(lambda d: d.line(pts, fill=255, width=int(s * 0.07), joint="curve"))
+        acc = np.maximum(acc, c.blur(m, 6) * (c.yy / s) ** 0.7)
+    c.rgb[:] = np.array((250, 248, 244)) / 255.0
+    c.a = np.clip(acc * 1.3, 0, 0.85)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def sake_wrap(name, crest, band, size=256):
+    """The straw-wrapped barrel's printed cover (komodaru), no writing: cream with a big crest and two bands."""
+    c = Canvas(size)
+    s = c.w
+    c.shade(c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255)), (246, 236, 212), rim=0.05)
+    for y in (0.08, 0.86):
+        c.put(c.mask(lambda d: d.rectangle([0, s * y, s, s * (y + 0.06)], fill=255)), band)
+    c.put(c.mask(lambda d: d.ellipse([s * 0.22, s * 0.24, s * 0.78, s * 0.8], fill=255)), crest)
+    c.put(c.mask(lambda d: d.polygon([(s * 0.5, s * 0.32), (s * 0.68, s * 0.52), (s * 0.5, s * 0.72), (s * 0.32, s * 0.52)], fill=255)), (246, 236, 212))
+    c.put(c.mask(lambda d: d.polygon([(s * 0.5, s * 0.41), (s * 0.59, s * 0.52), (s * 0.5, s * 0.63), (s * 0.41, s * 0.52)], fill=255)), crest)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def noren_wave(name, size=512):
+    """An indigo noren in three panels with a cream wave (seigaiha) pattern along the bottom and a fish crest."""
+    c = Canvas(size)
+    s = c.w
+    gap = s * 0.02
+    pw = (s - gap * 2) / 3
+    allm = np.zeros((c.h, c.w))
+    for i in range(3):
+        x0 = i * (pw + gap)
+        m = c.mask(lambda d: d.rounded_rectangle([x0, 0, x0 + pw, s * 0.98], radius=s * 0.02, fill=255))
+        c.shade(m, INDIGO, light=(-0.9, -0.3), rim=0.12)
+        allm = np.maximum(allm, m)
+    r = s * 0.07
+    for row in range(4):
+        y = s * 0.66 + row * r * 0.75
+        for j in range(-1, int(s / (r * 2)) + 2):
+            x = j * r * 2 + (r if row % 2 else 0)
+            for rr in (r, r * 0.68, r * 0.36):
+                arc = c.mask(lambda d: d.arc([x - rr, y - rr, x + rr, y + rr], 180, 360, fill=255, width=int(s * 0.008)))
+                c.put(arc * allm, (240, 230, 206))
+    cx, cy = s * 0.5, s * 0.3
+    c.put(c.mask(lambda d: d.ellipse([cx - s * 0.13, cy - s * 0.07, cx + s * 0.09, cy + s * 0.07], fill=255)) * allm, CREAM)
+    c.put(c.mask(lambda d: d.polygon([(cx + s * 0.07, cy), (cx + s * 0.16, cy - s * 0.07), (cx + s * 0.16, cy + s * 0.07)], fill=255)) * allm, CREAM)
+    c.put(c.mask(lambda d: d.ellipse([cx - s * 0.1, cy - s * 0.02, cx - s * 0.075, cy + s * 0.005], fill=255)) * allm, INDIGO)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def taiyaki_side(name, size=256):
+    """One taiyaki on transparency, filling the card (the iron's cakes, the giant sign's faces)."""
+    c = Canvas(size)
+    taiyaki_fish(c, 0, c.w * 0.17, c.w)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+STALL_KINDS = ("yakitori", "takoyaki", "sushi", "oden", "taiyaki", "sake", "goldfish", "masks", "flowers", "pottery", "fans", "fortune")
+STALL_CARDS = {f"stall_sign_{kind}": (lambda kind=kind: stall_sign(f"stall_sign_{kind}", kind)) for kind in STALL_KINDS}
+STALL_CARDS.update({
+    "emblem_octopus": lambda: emblem("emblem_octopus", "octopus", ring=(232, 150, 60)),
+    "emblem_taiyaki": lambda: emblem("emblem_taiyaki", "taiyaki", ring=(120, 82, 52)),
+    "emblem_fortune": lambda: emblem("emblem_fortune", "fortune", ring=(204, 70, 50)),
+    "goldfish_school": lambda: goldfish_school("goldfish_school"),
+    "taiyaki_side": lambda: taiyaki_side("taiyaki_side"),
+    "mask_fox": lambda: festival_mask("mask_fox", "fox"),
+    "mask_tengu": lambda: festival_mask("mask_tengu", "tengu"),
+    "mask_okame": lambda: festival_mask("mask_okame", "okame"),
+    "mask_cat": lambda: festival_mask("mask_cat", "cat"),
+    "uchiwa_red": lambda: fan_card("uchiwa_red", (210, 70, 54), "wave"),
+    "uchiwa_blue": lambda: fan_card("uchiwa_blue", (70, 96, 160), "goldfish"),
+    "uchiwa_white": lambda: fan_card("uchiwa_white", (246, 238, 220), "flower"),
+    "sensu_sky": lambda: sensu("sensu_sky"),
+    "kite_crane": lambda: kite("kite_crane", "crane"),
+    "kite_carp": lambda: kite("kite_carp", "carp"),
+    "flower_iris": lambda: flower_card("flower_iris", "iris"),
+    "flower_kiku": lambda: flower_card("flower_kiku", "kiku"),
+    "flower_asagao": lambda: flower_card("flower_asagao", "asagao"),
+    "pinwheel": lambda: pinwheel("pinwheel"),
+    "steam_a": lambda: steam("steam_a"),
+    "sake_wrap_red": lambda: sake_wrap("sake_wrap_red", (196, 56, 48), (52, 70, 112)),
+    "sake_wrap_indigo": lambda: sake_wrap("sake_wrap_indigo", (52, 70, 112), (196, 56, 48)),
+    "sake_wrap_green": lambda: sake_wrap("sake_wrap_green", (70, 120, 80), (150, 92, 60)),
+    "noren_wave": lambda: noren_wave("noren_wave"),
+    "noren_orange": lambda: noren_crest("noren_orange", (226, 128, 60), (170, 86, 40), CREAM),
+    "noren_sky": lambda: noren_crest("noren_sky", (120, 170, 204), (84, 128, 166), CREAM),
+    "noren_purple": lambda: noren_crest("noren_purple", (120, 90, 150), (86, 62, 112), CREAM),
+    "noren_ochre": lambda: noren_crest("noren_ochre", (206, 160, 76), (156, 116, 50), (120, 70, 40)),
+})
+CARDS.update(STALL_CARDS)
+
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(CARDS)
