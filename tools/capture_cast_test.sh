@@ -54,6 +54,22 @@ if faces:
                 s.paste(im.crop(box).resize((w, h)), (x0 + c * w, y0 + 18))
     s.save(os.path.join(out, "faces_sheet.jpg"), quality=90)
     print("sheet faces_sheet.jpg")
+# the faces as the game camera sees them (from above and to the side), 6 to a row
+angles = sorted(glob.glob(os.path.join(raw, "angle_*.png")))
+if angles:
+    from PIL import ImageDraw
+    tw, th = 300, 300
+    s = Image.new("RGB", (6 * tw, ((len(angles) + 5) // 6) * (th + 16)), (250, 247, 240))
+    d = ImageDraw.Draw(s)
+    for i, p in enumerate(angles):
+        im = Image.open(p).convert("RGB")
+        w, h = im.size
+        im = im.crop(((w - h) // 2, 0, (w + h) // 2, h)).resize((tw, th))  # (the whole frame height: the face is not always centred)
+        x, y = (i % 6) * tw, (i // 6) * (th + 16)
+        s.paste(im, (x, y + 16))
+        d.text((x + 4, y + 2), os.path.basename(p)[6:-4], fill=(60, 50, 40))
+    s.save(os.path.join(out, "faces_angle_sheet.jpg"), quality=90)
+    print("sheet faces_angle_sheet.jpg")
 for p in glob.glob(os.path.join(raw, "stress_*.png")):
     Image.open(p).convert("RGB").save(os.path.join(out, os.path.basename(p)[:-4] + ".jpg"), quality=88)
 if os.path.exists(os.path.join(raw, "stress.json")):

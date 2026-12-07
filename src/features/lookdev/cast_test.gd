@@ -199,7 +199,7 @@ func set_stress(on: bool) -> void:
 		stress.append(c)
 
 
-## The groups to show (user argument --cast-group=sf: the ids' first letters, c customers, s sellers, f farm
+## The groups to show (user argument --cast-group=sf: the ids' first letters, or ids: c01_hana,s05_ryo; c customers, s sellers, f farm
 ## workers, x special, y spirits, h helpers, a animals); "" for everyone.
 static func requested_groups() -> String:
 	for arg: String in OS.get_cmdline_user_args():
@@ -217,7 +217,9 @@ static func load_cast(groups: String = "") -> Array[CastCharacterData]:
 	for file: String in names:
 		if file.ends_with(".tres"):
 			var data := load(CHARACTERS.path_join(file)) as CastCharacterData
-			if data != null and data.model != null and (groups.is_empty() or groups.contains(file.left(1))):
+			var wanted: bool = groups.is_empty() or (groups.contains(file.get_basename()) if groups.contains("_")
+				else groups.contains(file.left(1)))  # (ids, comma-separated, or group letters)
+			if data != null and data.model != null and wanted:
 				out.append(data)
 	return out
 

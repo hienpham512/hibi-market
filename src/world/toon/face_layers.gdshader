@@ -70,9 +70,15 @@ void fragment() {
 	float blush[8] = {0.6, 0.6, 1.0, 0.7, 0.5, 0.4, 0.6, 0.6};
 	float iris_size[8] = {1.0, 1.0, 1.0, 0.88, 1.0, 0.95, 1.0, 1.0};
 
+	// the hair mask hides what lies under hair (blush, nose, brows), never the eyes or the mouth (the owner, 7 Dec: "just
+	// build the eyes", "a mouth under the beard"; the eyes are placed under the hairline: cast_character.py lay_face)
+	vec4 mask = cell(FRINGE_MASK, UV);
+	float hair = mask.a > 0.5 ? mask.r : 1.0;
 	vec4 c = cell(BLUSH, UV);
-	c.a *= blush[e];
-	c = over(c, cell(NOSE, UV));
+	c.a *= blush[e] * hair;
+	vec4 nose = cell(NOSE, UV);
+	nose.a *= hair;
+	c = over(c, nose);
 	if (eyes[e] == IRIS) {
 		// the whites, the iris slid toward `look` (smaller when surprised) inside them, the lash line on top
 		vec4 white = cell(EYE_WHITE, UV);
@@ -87,10 +93,10 @@ void fragment() {
 	} else {
 		c = over(c, cell(eyes[e], UV));
 	}
-	c = over(c, cell(BROWS, UV + vec2(0.0, brow_lift[e])));
-	c = over(c, cell(mouths[e], UV));
-	vec4 mask = cell(FRINGE_MASK, UV);
-	c.a *= mask.a > 0.5 ? mask.r : 1.0;
+	vec4 brows = cell(BROWS, UV + vec2(0.0, brow_lift[e]));
+	brows.a *= hair;
+	c = over(c, brows);
+	c = over(c, cell(mouths[e], UV));  // (never hidden either: on a beard it shows under the moustache)
 	if (c.a < alpha_cut) {
 		discard;
 	}

@@ -97,6 +97,14 @@ func run(test: CastTest, folder: String) -> void:
 				var mood: String = "happy" if expression == MarketCharacter.FaceExpression.HAPPY else "neutral"
 				await _save(folder, "face_%s_%s_%s" % [id, when, mood])
 			c.set_expression(MarketCharacter.FaceExpression.NEUTRAL)
+			if hour < 12.0:  # and as the game camera sees it: from above and to the side (hair in front of the face)
+				var side := toward.rotated(Vector3.UP, deg_to_rad(35.0))
+				var at: Vector3 = face - Vector3(0, height * 0.12, 0)  # (the eyes, not the crown)
+				eye.position = at + side * height * 1.3 + Vector3(0, height * 0.9, 0)
+				eye.look_at(at)
+				for f: int in SETTLE_FRAMES:
+					await get_tree().process_frame
+				await _save(folder, "angle_%s" % id)
 			c.position += Vector3(0, -50, 0)
 	eye.queue_free()
 	cam.camera.current = true
@@ -161,6 +169,8 @@ func _measure() -> Dictionary:
 func _stage(test: CastTest) -> void:
 	test.staged = true
 	var w: Array[MarketCharacter] = test.walkers
+	if w.size() < 6:  # (a few characters only, by id: no market story to stage)
+		return
 	var counter: Array[Vector3] = CastTest.COUNTER_SPOTS
 	_hold(w[0], counter[1], Vector3(counter[1].x, 0, -1.0), &"look")
 	_hold(w[5], counter[0], Vector3(counter[0].x, 0, -1.0), &"buy")

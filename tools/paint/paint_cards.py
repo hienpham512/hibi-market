@@ -664,6 +664,9 @@ FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_
              "glow_only": False, "glow": (255, 194, 116),
              # "no_mouth": no painted mouth (a modelled beak sits there: Amabie)
              "no_mouth": False,
+             # "no_eyes": the model has its own painted eyes: none painted here, the rest placed by them (the owner,
+             # 7 Dec: "if the model already has a face or part of it, render only what is missing")
+             "no_eyes": False,
              # "cat_mouth": the closed mouths as a small soft cat mouth (two little curves side by side) for the cat,
              # fox and rabbit spirits; talking still opens a normal small mouth.
              "cat_mouth": False}
@@ -711,7 +714,7 @@ CAST_FACES = {
                    "iris_at": (0.0, -0.012), "brow": (128, 58, 40), "brow_w": 0.016, "brow_arch": 0.12,
                    "mouth_w": 0.038, "mouth_curve": 0.01, "blush": 0.45, "marks": ("paint_smudge",)},
     # Ren, the street musician: relaxed half-closed eyes, soft brows, an easy smile, a beauty mark under one eye
-    "c11_ren": {"ew": 0.09, "eh": 0.064, "iris": (82, 54, 42), "iris_r": 0.062, "lid": 0.42, "lashes": 1,
+    "c11_ren": {"no_mouth": True, "ew": 0.09, "eh": 0.064, "iris": (82, 54, 42), "iris_r": 0.062, "lid": 0.42, "lashes": 1,
                 "brow": (36, 28, 28), "brow_w": 0.018, "brow_arch": 0.06, "brow_tilt": 0.006,
                 "mouth_w": 0.042, "mouth_curve": 0.013, "blush": 0.3, "marks": ("beauty_mark",)},
     # Daichi, the carpenter: big friendly eyes, thick strong brows, a big laugh, a small scar through one brow
@@ -755,7 +758,7 @@ CAST_FACES = {
                 "brow_w": 0.016, "brow_arch": 0.13, "mouth_w": 0.044, "mouth_curve": 0.018, "grin": True,
                 "blush": 0.6, "marks": ("sparkle", "flower_blush")},
     # Goro, the grumpy woodcutter: small eyes under heavy frowning grey brows, a flat mouth; a big surprised smile when happy
-    "c22_goro": {"ew": 0.066, "eh": 0.048, "low": 0.6, "iris": (74, 52, 40), "iris_r": 0.046, "lid": 0.2, "flick": False,
+    "c22_goro": {"lip": (206, 104, 96), "mouth_w": 0.042, "ew": 0.066, "eh": 0.048, "low": 0.6, "iris": (74, 52, 40), "iris_r": 0.046, "lid": 0.2, "flick": False,
                  "lower": False, "brow": (150, 146, 140), "brow_w": 0.036, "brow_y": 0.37, "brow_arch": 0.02,
                  "brow_tilt": -0.026, "brow_len": 0.2, "wrinkles": True, "mouth_w": 0.036, "mouth_curve": -0.004,
                  "happy_k": 1.45, "blush": 0.2, "marks": ("deep_wrinkles",), "no_brows": True},
@@ -807,14 +810,14 @@ CAST_FACES = {
                  "blush": 0.35},
     "f02_ume": {"ew": 0.088, "eh": 0.064, "iris": (92, 60, 42), "iris_r": 0.062, "brow": (44, 32, 28), "brow_w": 0.016,
                 "brow_arch": 0.05, "mouth_w": 0.038, "mouth_curve": 0.012, "blush": 0.45},
-    "f03_kazu": {"ew": 0.08, "eh": 0.054, "low": 0.55, "iris": (90, 64, 48), "iris_r": 0.054, "lid": 0.2, "flick": False,
+    "f03_kazu": {"lip": (200, 100, 92), "mouth_w": 0.04, "ew": 0.08, "eh": 0.054, "low": 0.55, "iris": (90, 64, 48), "iris_r": 0.054, "lid": 0.2, "flick": False,
                  "lower": False, "mouth_w": 0.034, "mouth_curve": 0.012, "blush": 0.35, "no_brows": True},
     "f04_nana": {"ew": 0.096, "eh": 0.08, "iris": (118, 74, 44), "iris_r": 0.072, "lashes": 1, "brow": (104, 66, 44),
                  "brow_w": 0.016, "brow_arch": 0.12, "mouth_w": 0.04, "mouth_curve": 0.018, "blush": 0.6,
                  "marks": ("freckles",)},
     "f05_tama": {"ew": 0.09, "eh": 0.072, "iris": (100, 64, 44), "iris_r": 0.066, "brow": (46, 34, 30), "brow_w": 0.018,
                  "brow_arch": 0.1, "brow_raise": (0.006, 0.006), "mouth_w": 0.05, "mouth_curve": 0.02, "blush": 0.8},
-    "f06_iwao": {"ew": 0.074, "eh": 0.052, "low": 0.7, "iris": (60, 40, 32), "iris_r": 0.05, "lid": 0.1, "flick": False,
+    "f06_iwao": {"lip": (226, 140, 128), "mouth_w": 0.042, "ew": 0.074, "eh": 0.052, "low": 0.7, "iris": (60, 40, 32), "iris_r": 0.05, "lid": 0.1, "flick": False,
                  "lower": False, "brow": (28, 22, 20), "brow_w": 0.032, "brow_y": 0.37, "brow_arch": 0.02,
                  "mouth_w": 0.034, "mouth_curve": 0.01, "blush": 0.25},
     # --- the special characters (docs/faces.md section 3c, Phase A2) ---
@@ -935,6 +938,11 @@ def cute(st):
     st = dict(st)
     for key, k in CUTE.items():
         st[key] = st[key] * k
+    # a floor for the narrowest elder eyes, so every face reads as having eyes from the game camera (the owner,
+    # 7 Dec: "Goro, Kazu have no eyes"); every other face keeps its own (approved) size
+    st["eh"] = max(st["eh"], 0.058)
+    st["iris_r"] = max(st["iris_r"], 0.054)
+    st["lid"] = min(st["lid"], 0.22)
     st["brow_y"] -= CUTE_BROW_UP
     st["blush"] = max(st["blush"], CUTE_BLUSH_MIN)
     return st
@@ -944,6 +952,8 @@ def face_layer(layer, look, size=256):
     """One layer of a cast face (the owner's reference style, see FACE_LAYERS; `look` from CAST_FACES)."""
     st = dict(FACE_BASE, **look)
     st = cute(st)
+    if st["no_eyes"] and layer in ("eye_white", "iris", "eye_lid", "eyes_closed", "eyes_happy", "eyes_sleepy"):
+        return Image.new("RGBA", (size, size), (0, 0, 0, 0))
     c = Canvas(size)
     s = c.w
     ex, ey, ew, eh = 0.19, 0.5, st["ew"], st["eh"]  # eye centre offset, centre height, half width, half height

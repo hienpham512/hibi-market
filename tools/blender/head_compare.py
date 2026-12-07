@@ -55,7 +55,7 @@ for cid in args[1:]:
     h = max(v.co.z for v in body.data.vertices) - min(v.co.z for v in body.data.vertices)
     render([body], os.path.join(out, f"{cid}_raw.png"), j["neck_z"] * h - 0.04 * h, h * 1.01)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=os.path.abspath(cc.OUT.format(id=cid)))
+    bpy.ops.import_scene.gltf(filepath=os.path.abspath(cc.out_path(cid)))
     bpy.context.scene.frame_set(0)
     for o in bpy.data.objects:
         if o.type == "ARMATURE" and o.animation_data:

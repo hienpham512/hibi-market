@@ -87,13 +87,16 @@ def cast_md():
 #   arms_below: the arms are measured only below this height (fraction of the model): a hat's brim wider than the
 #     arms was taken for them (Kaito, 7 Dec).
 #   turn: the face-on-the-back check is wrong for this model: do the opposite (Sanzo).
+#   keep_eyes: the card's eye line is read from the model's own painted eyes (tried on 7 Dec; it put Hiro's and Tama's
+#     eyes under the fringe; kept for later). Painted closed eyes are now painted over with flatten "lines" (only thin
+#     dark lines with skin all round, so a fringe strand keeps its colour), and the card paints its own eyes.
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
     "c01_hana": {"narrow": 0.55},  # (her round-4 size cut, 0.82, is not needed with the face sized from the skin)
     "c02_kenta": {"triangles": 4500},
     "c03_mio": {"narrow": 0.55, "triangles": 4500},
-    "c04_fumi": {"narrow": 0.55},
+    "c04_fumi": {"narrow": 0.55, "flatten": "lines"},
     "c05_genzo": {"chin": 0.63, "beard": True, "face": (0.8, 0.04), "face_on_front": True},  # (on his glasses, the eyes inside the rims)
     "c06_yui": {"narrow": 0.55, "chin": 0.68},  # (a hint: her hair parting reads as the face)
     "c07_sota": {"crown": 0.95},
@@ -109,9 +112,9 @@ TUNE = {
     "c19_midori": {"narrow": 0.55},
     "c20_riku": {"crown": 0.92},
     "c21_emi": {"narrow": 0.55},
-    "c22_goro": {"flatten": "eyes", "chin": 0.62, "beard": True},
+    "c22_goro": {"chin": 0.62, "beard": True, "flatten": "lines"},  # (his own brows and beard; painted eyes, mouth)
     # the sellers and farm workers (Phase A1, 7 Dec), from docs/screenshots/cast_a1/import_sheet.jpg
-    "s01_okane": {"narrow": 0.55, "chin": 0.69, "flatten": "eyes"},
+    "s01_okane": {"narrow": 0.55, "chin": 0.69, "flatten": "lines"},
     "s02_momo": {"narrow": 0.55, "chin": 0.69},
     "s03_shizu": {"narrow": 0.55},
     "s07_benji": {"arms_below": 0.56},  # (his wide hair was taken for the arms)
@@ -119,12 +122,11 @@ TUNE = {
     "s10_sanzo": {"turn": True},
     "s11_natsu": {"narrow": 0.55, "crown": 0.95},  # (her straw hat left out)
     "s12_ishida": {"face_on_front": True, "face": (0.9, -0.1)},  # (modelled spectacles, low on his nose: eyes in them)
-    "f01_hiro": {"flatten": "eyes"},
-    "f02_ume": {"narrow": 0.55, "crown": 0.86, "flatten": "eyes"},
-    "f03_kazu": {"chin": 0.69, "beard": True, "flatten": "eyes", "face": (0.85, -0.07)},  # (the face is small between
-    # his white hair and beard)
+    "f01_hiro": {"flatten": "lines"},
+    "f02_ume": {"narrow": 0.55, "crown": 0.86, "flatten": "lines"},
+    "f03_kazu": {"chin": 0.69, "beard": True, "flatten": "lines"},  # (his own brows and beard; painted eyes, mouth)
     "f04_nana": {"narrow": 0.55},
-    "f05_tama": {"narrow": 0.55, "flatten": "eyes"},
+    "f05_tama": {"narrow": 0.55, "flatten": "lines"},
     "f06_iwao": {"chin": 0.73, "beard": True},
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
 }
@@ -879,14 +881,21 @@ def face_region(tex, j, s, chin_at=None):
     j["neck_z"] = chin / s
     cx = float(np.median([(r[1] + r[2]) / 2 for r in face])) if face else 0.0
     return {"width": width, "chin": chin, "cx": cx, "top": max(r[0] for r in face) if face else chin + width,
-            "skin_ref": j["skin"], "rows": face}
+            "skin_ref": j["skin"], "rows": face, "beard": bool(j.get("beard"))}
 
 
 FACE_CARD_WIDTH = 0.85  # of the head's widest: the card at most this wide
-FACE_MIN_WIDTH = 0.6    # and at least this
+FACE_MIN_WIDTH = 0.72   # and at least this (the owner, 7 Dec: "big head needs big eyes")
 FACE_SKIN_WIDTH = 1.25  # x the bare skin's width at the eyes
-EYE_IN_SKIN = 0.45      # the eyes this far up the bare face (chin to hairline)
-EYE_LOW, EYE_HIGH = 0.23, 0.3  # in head heights above the chin (D47: low anime eyes, ~0.27)
+FACE_MIN_OF_HEIGHT = 0.62  # and at least this of the head's height ("long heads need big eyes too")
+EYE_IN_SKIN = 0.42      # the eyes this far up the bare face (chin to hairline)
+EYE_LOW, EYE_HIGH = 0.22, 0.33  # in head heights above the chin (the owner, 7 Dec: lower on big round heads, higher
+# on long faces: the bare face's own height decides within these)
+EYE_FLOOR = 0.19        # the eyes go no lower than this to clear a low fringe
+EYE_X = 0.19            # each eye's centre from the middle, in card widths (paint_cards: ex)
+EYE_REACH = 0.11        # the top of an eye with its lashes above the eye line, in card widths
+WRAP_DEPTH = 0.75       # the card's wrapping axis this far (head widths) behind the front of the face
+MOUTH_DROP = 0.16       # the mouth below the eye line, in card widths (paint_cards: y 0.654 on the card)
 EYE_LINE = 0.27         # the eyes' height above the chin, in head heights (the owner, 7 Dec: "lower on the head, anime look")
 
 
@@ -908,59 +917,107 @@ def head_size(body, region, j, s, crown):
     return region
 
 
-def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False):
-    """The face card: a grid projected onto the face from the front, on the bare skin where a ray meets skin behind
-    hair (a fringe stays in front of the brows), slightly in front of it; bound to the head bone."""
-    # fitted to the face itself (the owner, 7 Dec: "the face position and size need to fit the head"): the silhouette
-    # with all its hair made big-haired faces too big and too high. The eyes sit a little under half way from the
-    # chin to where the bare skin ends (the hairline, a hat's brim; a bald scalp counts up to 0.7 of the head), kept
-    # between EYE_LOW and EYE_HIGH of the head; the card is FACE_SKIN_WIDTH x the bare skin's width at the eyes,
-    # kept between FACE_MIN_WIDTH and FACE_CARD_WIDTH of the head's.
-    H, chin = region["head_height"], region["chin"]
+def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_eyes=False):
+    """The face card, bound to the head bone: placed from the bare skin (the owner, 7 Dec: "the face position and size
+    need to fit the head"), wrapped round the head (each point projected out from a vertical axis through the head's centre, so the far eye
+    still lies on the surface when the game camera looks from the side: "eyes scratched on the side"), the eyes kept
+    below the hairline (else the hair mask cut them: Hiro, Masa), with the fringe mask written along the same rays."""
+    H, chin, hw = region["head_height"], region["chin"], region["head_width"]
+    skin = np.asarray(region.get("skin_flat", region["skin_ref"]))
+    face_skin = lambda loc, idx: float(np.abs(np.asarray(tex.colour(*tex.uv_at(idx, loc))) - skin).max()) < 0.2
+    cx = region["cx"]
+    # the eyes a little under half way up the bare face (chin to hairline), lower on big heads
     top = min(region["top"], chin + 0.7 * H)
-    eye = float(np.clip(EYE_IN_SKIN * (top - chin), EYE_LOW * H, EYE_HIGH * H))
-    cx, cz = region["cx"], chin + eye + lift_k * H
+    cz = chin + float(np.clip(EYE_IN_SKIN * (top - chin), EYE_LOW * H, EYE_HIGH * H)) + lift_k * H
     rows = region.get("rows") or []
-    near = min(rows, key=lambda r: abs(r[0] - (chin + eye)), default=None)
+    near = min(rows, key=lambda r: abs(r[0] - cz), default=None)
     skin_w = (near[2] - near[1]) if near else region["width"]
-    w = float(np.clip(FACE_SKIN_WIDTH * skin_w, FACE_MIN_WIDTH * region["head_width"],
-                      FACE_CARD_WIDTH * region["head_width"])) * size_k
-    seg = 10
+    w = float(np.clip(FACE_SKIN_WIDTH * skin_w, max(FACE_MIN_WIDTH * hw, FACE_MIN_OF_HEIGHT * H),
+                      max(FACE_CARD_WIDTH * hw, FACE_MIN_OF_HEIGHT * H))) * size_k
+    # the hairline above the eyes: going up from the eye line at each eye, the first point where hair (a brim, a
+    # band) is in front of the skin
+    def hairline(width):
+        found = chin + H
+        for side in (-1, 1):
+            for zz in np.arange(cz, chin + H, 0.01 * H):
+                hs = tex.hits(Vector((cx + side * EYE_X * width, -50.0, zz)), Vector((0, 1, 0)), most=1)
+                if hs and not face_skin(*hs[0]):
+                    found = min(found, float(zz))
+                    break
+        return found
+    if keep_eyes:  # the model's own painted eyes set the eye line: thin dark lines with skin above and below
+        found = []
+        for zz in np.arange(chin + 0.12 * H, chin + 0.6 * H, 0.005 * H):
+            for xx in np.linspace(cx - 0.3 * hw, cx + 0.3 * hw, 25):
+                hs = tex.hits(Vector((xx, -50.0, zz)), Vector((0, 1, 0)), most=1)
+                if not hs or float(np.asarray(tex.colour(*tex.uv_at(hs[0][1], hs[0][0]))).mean()) > 0.4:
+                    continue
+                around = [tex.hits(Vector((xx, -50.0, zz + dz)), Vector((0, 1, 0)), most=1) for dz in (0.04 * H, -0.04 * H)]
+                if all(h and face_skin(*h[0]) for h in around):
+                    found.append(float(zz))
+        if found:
+            cz = float(np.median(found)) + lift_k * H
+    elif not on_front:
+        hl = hairline(w)
+        room = lambda width: hl - 0.02 * H - EYE_REACH * width  # where the eye line can be at most
+        if cz > room(w):  # first lower the face, not below EYE_FLOOR
+            cz = max(room(w), chin + EYE_FLOOR * H)
+        if cz > room(w):  # then make it smaller
+            w = max((hl - 0.02 * H - cz) / EYE_REACH, 0.8 * w)
+    w = min(w, (cz - chin - 0.02 * H) / MOUTH_DROP)  # the mouth stays above the chin
+    # the head's centre: behind the front of the face at eye level by about half the head's width
+    hs = tex.hits(Vector((cx, -50.0, cz)), Vector((0, 1, 0)), most=1)
+    front_y = hs[0][0].y if hs else 0.0
+    # (further back than the head's real centre: a gentler wrap keeps the far eye in view from the game camera's
+    # three-quarter angle, the owner, 7 Dec: "a lot of them are missing eyes")
+    centre = Vector((cx, front_y + WRAP_DEPTH * hw, chin + 0.45 * H))
+    seg = 16
+    dirs = np.zeros((seg + 1, seg + 1, 3))
+    dist = np.full((seg + 1, seg + 1), np.nan)
+    for jj in range(seg + 1):
+        for ii in range(seg + 1):
+            zz = cz + (jj / seg - 0.5) * w
+            p = Vector((cx + (ii / seg - 0.5) * w, front_y, zz))
+            # wrapped round a vertical axis through the head's centre: each point keeps its height (a ray from one
+            # centre point slid the mouth down the receding chin), only turning round to the sides
+            axis = Vector((centre.x, centre.y, zz))
+            d = (p - axis).normalized()
+            dirs[jj, ii] = d
+            hs = tex.hits(axis + d * 4.0 * H, -d)
+            if not hs:
+                continue
+            pick = hs[0][0]
+            behind = next((loc for loc, idx in hs if face_skin(loc, idx)), None)
+            # behind a fringe only (a skin hit much deeper is the inside of the head), and on the first surface where
+            # CAST says so (modelled glasses)
+            # (a beard below the nose: the card stays on it, so the mouth shows under the moustache: Iwao)
+            on_beard = region.get("beard") and zz < cz - 0.08 * w
+            if behind is not None and (pick - behind).length < 0.12 * w and not on_front and not on_beard:
+                pick = behind
+            dist[jj, ii] = (pick - axis).length
+    # below the chin a ray meets the chest: those rows keep the chin row's distance
+    chin_row = int(np.clip(np.ceil((chin - (cz - w / 2)) / w * seg), 0, seg))
+    for jj in range(chin_row):
+        dist[jj] = dist[chin_row]
+    fill = np.nanmedian(dist) if np.isfinite(dist).any() else 0.5 * hw
+    dist = np.where(np.isfinite(dist), dist, fill)
+    for _ in range(2):  # soften the steps where the card goes from skin onto a fringe
+        d_ = dist.copy()
+        d_[1:-1, 1:-1] = (dist[1:-1, 1:-1] * 4 + dist[:-2, 1:-1] + dist[2:, 1:-1] + dist[1:-1, :-2] + dist[1:-1, 2:]) / 8
+        dist = d_
+    gap = 0.006 * w / 0.3
     mesh = bpy.data.meshes.new("Face")
     obj = bpy.data.objects.new("Face", mesh)
     bpy.context.scene.collection.objects.link(obj)
     bm = bmesh.new()
     uvl = bm.loops.layers.uv.new("UVMap")
     grid = []
-    depth = np.zeros((seg + 1, seg + 1))
-    for jj in range(seg + 1):
-        for ii in range(seg + 1):
-            xx, zz = cx + (ii / seg - 0.5) * w, cz + (jj / seg - 0.5) * w
-            hs = tex.hits(Vector((xx, -2.0, zz)), Vector((0, 1, 0)))
-            pick = hs[0][0] if hs else None
-            skin = next((loc for loc, idx in hs if is_skin(tex.colour(*tex.uv_at(idx, loc)))), None)
-            # behind a fringe only (a skin hit deeper than a fringe is the inside of the head or the neck), and on
-            # the first surface where CAST says so (Genzo's modelled glasses)
-            if skin is not None and pick is not None and skin.y - pick.y < 0.12 * w and not on_front:
-                pick = skin
-            depth[jj, ii] = pick.y if pick is not None else np.nan
-    # below the chin a ray meets the chest, far behind the face: those rows keep the chin row's depth, so smoothing
-    # never pulls the mouth behind the chin
-    chin_row = int(np.clip(np.ceil((region["chin"] - (cz - w / 2)) / w * seg), 0, seg))
-    for jj in range(chin_row):
-        depth[jj] = depth[chin_row]
-    fill = np.nanmax(depth) if np.isfinite(depth).any() else 0.0
-    depth = np.where(np.isfinite(depth), depth, fill)
-    for _ in range(2):  # soften the steps where the card goes from skin onto a fringe
-        d = depth.copy()
-        d[1:-1, 1:-1] = (depth[1:-1, 1:-1] * 4 + depth[:-2, 1:-1] + depth[2:, 1:-1] + depth[1:-1, :-2] + depth[1:-1, 2:]) / 8
-        depth = d
-    gap = 0.006 * w / 0.3
     for jj in range(seg + 1):
         row = []
         for ii in range(seg + 1):
-            xx, zz = cx + (ii / seg - 0.5) * w, cz + (jj / seg - 0.5) * w
-            row.append((bm.verts.new((xx, depth[jj, ii] - gap, zz)), (ii / seg, jj / seg)))
+            zz = cz + (jj / seg - 0.5) * w
+            at = Vector((centre.x, centre.y, zz)) + Vector(dirs[jj, ii]) * (dist[jj, ii] + gap)
+            row.append((bm.verts.new(at), (ii / seg, jj / seg)))
         grid.append(row)
     for jj in range(seg):
         for ii in range(seg):
@@ -972,7 +1029,7 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False):
     bm.to_mesh(mesh)
     bm.free()
     if not on_front:
-        write_fringe_mask(cid, tex, cx, cz, w, region["skin_flat"] if "skin_flat" in region else region["skin_ref"])
+        write_fringe_mask(cid, tex, centre, front_y, cx, cz, w, face_skin)
     mesh.materials.append(face_material(cid))
     obj.parent = rig
     obj.vertex_groups.new(name="head").add(range(len(mesh.vertices)), 1.0, "REPLACE")
@@ -983,30 +1040,29 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False):
 MASK_CELL = 15  # the face atlas's spare cell (4 x 4; face_layers.gdshader FRINGE_MASK)
 
 
-def write_fringe_mask(cid, tex, cx, cz, w, skin_ref, n=64):
-    """Where hair lies over the face, seen from the front, as a mask in the face atlas's spare cell: the face shader
-    hides the painted face there, so a fringe always stays in front of the brows and eyes (the owner, 7 Dec: "still
-    the hair in front"), even though the card is drawn a little toward the camera. White = face shows."""
-    ref = np.asarray(skin_ref)
+def write_fringe_mask(cid, tex, centre, front_y, cx, cz, w, face_skin, n=64):
+    """Where hair (a brim, a beard) lies over the face, along the card's own rays from the head's centre, as a mask in
+    the face atlas's spare cell: the face shader hides the painted face there, so hair always stays in front (the
+    owner, 7 Dec). White = the face shows."""
     m = np.ones((n, n))
+    H = 4.0 * w
     for jj in range(n):
         for ii in range(n):
-            xx, zz = cx + ((ii + 0.5) / n - 0.5) * w, cz + ((jj + 0.5) / n - 0.5) * w
-            hs = tex.hits(Vector((xx, -2.0, zz)), Vector((0, 1, 0)), most=1)
-            if not hs:
-                continue  # (off the head: nothing to hide)
-            c = np.asarray(tex.colour(*tex.uv_at(hs[0][1], hs[0][0])))
-            # the first thing seen is not the face's skin: hair, a hat's brim, a beard (Tripo paints the head under
-            # a fringe in the hair's colour, so "skin behind the hair" cannot be asked)
-            if float(np.abs(c - ref).max()) > 0.2:
+            zz = cz + ((jj + 0.5) / n - 0.5) * w
+            p = Vector((cx + ((ii + 0.5) / n - 0.5) * w, front_y, zz))
+            axis = Vector((centre.x, centre.y, zz))
+            d = (p - axis).normalized()
+            hs = tex.hits(axis + d * H, -d, most=1)
+            if hs and not face_skin(*hs[0]):
                 m[jj, ii] = 0.0
 
     def grow(a, hide):  # 3 x 3 min (hide=True: hidden grows) or max
         p_ = np.pad(a, 1, mode="edge")
         st = np.stack([p_[y:y + n, x:x + n] for y in range(3) for x in range(3)])
         return st.min(0) if hide else st.max(0)
-    m = grow(grow(m, False), True)  # specks of paint (freckles, a mark) never hide the face; hair stays hidden
+    m = grow(grow(m, False), True)  # specks of paint never hide the face
     m = grow(grow(m, True), False)
+    m = grow(m, True)  # and a little more round the hair (the game camera looks from above and the side)
     k = np.ones(3) / 3  # a soft edge
     m = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 1, mode="edge"), k, "valid"), 0, m)
     m = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 1, mode="edge"), k, "valid"), 1, m)
@@ -1050,6 +1106,8 @@ def flatten_face(body, tex, region, path, mode="face"):
     rx, rz = 0.42 * w, 0.4 * w
     if mode == "eyes":  # only the band of the eyes and brows (a painted beard or moustache stays)
         cz, rx, rz = region["chin"] + 0.62 * w, 0.46 * w, 0.2 * w
+    elif mode == "lines":  # a narrow band at the eyes' height only (Okane's fringe strands above it stay hair)
+        cz, rx, rz = region["chin"] + 0.27 * region["head_height"], 0.42 * region["head_width"], 0.07 * region["head_height"]
     elif mode == "cheeks":  # the cheeks and the lower face, under the eyes (no fringe comes this low)
         hh = region["head_height"]
         cz, rx, rz = region["chin"] + 0.12 * hh, 0.48 * region["head_width"], 0.17 * hh
@@ -1062,6 +1120,13 @@ def flatten_face(body, tex, region, path, mode="face"):
         hs = tex.hits(Vector((cx + 0.3 * rx, -9.0, region["chin"] + 0.25 * w)), Vector((0, 1, 0)), most=1)
         skin = tex.colour(*tex.uv_at(hs[0][1], hs[0][0])) if hs else np.array([0.95, 0.8, 0.7])
     px = tex.px.copy()
+    if mode == "lines":  # the share of skin-coloured texels within 9 px of each texel (a box filter on summed tables)
+        ref = np.asarray(region["skin_ref"])
+        sk = (np.abs(px[..., :3] - ref).max(-1) < 0.2).astype(np.float64)
+        r_ = 9
+        ii = np.pad(sk, ((r_ + 1, r_), (r_ + 1, r_))).cumsum(0).cumsum(1)
+        skin_around = (ii[2 * r_ + 1:, 2 * r_ + 1:] - ii[:-2 * r_ - 1, 2 * r_ + 1:] - ii[2 * r_ + 1:, :-2 * r_ - 1]
+                       + ii[:-2 * r_ - 1, :-2 * r_ - 1]) / float((2 * r_ + 1) ** 2)
     picks = []  # (a view into px, the texels to paint)
     for f in tex.bm.faces:
         c = f.calc_center_median()
@@ -1084,6 +1149,9 @@ def flatten_face(body, tex, region, path, mode="face"):
         sub = px[y0:y1 + 1, x0:x1 + 1]
         if mode == "eyes":  # only the painted lines (dark), never hair, brows or a beard (light)
             inside &= sub[..., :3].mean(-1) < 0.42
+        elif mode == "lines":  # painted lines on the skin only: dark, and mostly skin around them (a fringe strand
+            # is mostly hair around it, so it keeps its colour: the owner, 7 Dec)
+            inside &= (sub[..., :3].mean(-1) < 0.38) & (skin_around[y0:y1 + 1, x0:x1 + 1] > 0.78)
         elif mode == "cheeks":  # only warm skin-like shades (blotches the repaint grouped with brown cloth, painted
             # lines): never dark hair, a white or grey beard, or red hair
             r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
@@ -1673,7 +1741,8 @@ def build(cid):
     rep["bones"] = len([b for b in rig.data.bones if b.use_deform])
     face, finfo = (None, None)
     if region and not cfg.get("no_face"):
-        face, finfo = lay_face(cid, body, rig, tex, region, *cfg["face"], on_front=cfg.get("face_on_front", False))
+        face, finfo = lay_face(cid, body, rig, tex, region, *cfg["face"], on_front=cfg.get("face_on_front", False),
+                               keep_eyes=cfg.get("keep_eyes", False))
         rep["face_triangles"] = sum(len(p.vertices) - 2 for p in face.data.polygons)
     STANCE_NARROW[0] = cfg.get("narrow", 1.0)
     hb.ACTIONS = group_actions(cid)
