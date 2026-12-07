@@ -49,6 +49,84 @@ happy, surprised, sleepy, worried, talk A/B (`asset-pipeline.md` 6.3).
 | c23_asa | Little Asa | big determined dark eyes | small, slightly furrowed (serious little helper) | small brave smile | rosy cheeks |
 | c24_yoshi | Yoshi | shy, refined dark eyes, looking down | thin, worried | small shy smile | very pale smooth skin |
 
+## 3b. The sellers and farm workers (Phase A1, 7 Dec)
+All in the round 5 look: closed resting mouths, no painted wrinkle or dust marks (D51–D53).
+
+| Id | Name | Eyes | Brows | Mouth (resting) | Special |
+| --- | --- | --- | --- | --- | --- |
+| s01_okane | Okane-san | warm round brown eyes, lively | strong, raised (loud and warm) | wide warm smile | rosy cheeks |
+| s02_momo | Momo | big soft round eyes, sweet | soft, high arches | little round smile | strong pink blush |
+| s03_shizu | Shizu | calm narrow almond eyes with long lashes | thin, elegant | small serene smile | — |
+| s04_jiro | Jiro | small sleepy kind eyes (lid half down) | short grey, drooping | small calm smile | — |
+| s05_ryo | Ryo | bright determined eyes | thick, straight, a little raised | proud confident smile | — |
+| s06_masa | Masa | big bold eyes | thick, strong | big hearty smile | — |
+| s07_benji | Benji | small half-closed happy eyes | fluffy white (modelled hair) | gentle humming smile | — |
+| s08_kiku | Kiku | quiet downcast eyes with lashes | thin, soft | small shy smile | a tiny paint dot on the cheek |
+| s09_toshi | Toshi | big eager hopeful eyes | soft, raised | bright smile | — |
+| s10_sanzo | Sanzo | small sleepy eyes looking a little aside (forgetful) | sparse grey, puzzled | small vague smile | — |
+| s11_natsu | Natsu | big sparkling eyes | arched, happy | wide sunny smile | freckles, sun-pink cheeks |
+| s12_ishida | Ishida | neat narrow eyes behind round spectacles (modelled) | straight, serious | small straight mouth | — |
+| f01_hiro | Hiro | bright friendly eyes | thick, raised | open-hearted smile | — |
+| f02_ume | Ume | steady kind eyes | soft, level | patient small smile | — |
+| f03_kazu | Kazu | small kind eyes, half-smiling | white (modelled) | soft smile under a white beard | — |
+| f04_nana | Nana | big round cheerful eyes | soft, arched | happy little smile | freckles |
+| f05_tama | Tama | round warm eyes | soft, raised | big warm smile | round rosy cheeks |
+| f06_iwao | Iwao | small gentle eyes under a heavy brow | thick black, calm | quiet smile hidden in a black beard | — |
+
+## 3c. The special characters and spirits (Phase A2)
+Same round 5 look: closed resting mouths, eyes at the usual sizes (only the one-eyed spirits have one bigger eye),
+no painted wrinkle, dust, stubble or scar marks. The animal spirits are all in human form (`cast.md`): the painted
+face sits on the face (muzzle) area of the head and the animal features stay modelled (ears, tails, feathers, shell);
+the face only adds animal eye colours and, for the cats, the foxes and the rabbit, a little cat mouth (ω).
+
+| Id | Name | Eyes | Brows | Mouth (resting) | Special |
+| --- | --- | --- | --- | --- | --- |
+| x01_kuroda | Village head Kuroda | smallish dignified eyes, lid a little down | grey, straight, raised (proud) | small composed smile under a grey moustache | his "happy" (sweets) is a softer, rounder smile than you would expect |
+| x02_funaki | Captain Funaki | round jolly brown eyes | bushy grey, raised | warm smile under a bushy grey moustache | rosy cheeks |
+| x03_kinzo | Kinzo | narrow clever amber-brown eyes | neat black, one a little higher | sly but fair half smile | — |
+| x04_matsuri | Matsuri-san | big bright eyes | thick, high (loud and joyful) | wide happy smile; a very big one when happy | strong blush |
+| x05_hayato | Hayato | bright eyes | slightly worried (always a little late) | quick friendly smile | a small plaster on the cheek |
+| x06_ferryman | The Lantern Ferryman | no eyes: two faint warm lights in the hood | none | none | **no face**: only a soft warm glow inside the hood; blinking dims the two lights |
+| y01_kitsune_lady | Lady Byakko | graceful golden-amber almond eyes, long lashes, lid a little down | thin, pale (white hair, darkened) | small serene smile, red lips | red kitsune dots at the outer eye corners |
+| y02_kitsune_kit | Konta | big round golden-amber eyes | small, orange | little cat mouth (ω) | strong blush |
+| y03_tanuki | Ponkichi | round warm brown eyes | thick brown, raised (jolly) | wide grin, closed | soft shade under the eyes (a hint of the tanuki mask), strong blush |
+| y04_bakeneko | Tama-neko | green cat eyes with lashes | thin black, arched (playful) | little cat mouth (ω) | — |
+| y05_nekomata | Old Mother Nekomata | calm yellow-green eyes, half closed (wise) | soft grey | small cat mouth (ω) | — |
+| y06_tsuru | Tsuru | quiet dark downcast eyes with lashes | thin black, gentle | small closed smile, soft red lips | — |
+| y07_tengu | Kurobane | sharp amber-brown eyes | straight black, angled down inward (proud) | smug little smile, tilted | — |
+| y08_moon_rabbit | Usagi | very big soft rose-red eyes | small, pale (white hair, darkened) | tiny cat mouth (ω) | strong pink blush |
+| y09_kamaitachi | Hayate | quick bright amber-brown eyes | brown, one raised | cheeky smile, tilted | a small plaster on the cheek |
+| y10_mujina | Old Mujina | very sleepy eyes (lid almost half down) | grey, drooping | small drowsy smile | soft shade under the eyes (badger) |
+| y11_kame | Grandfather Kame | small kind green-brown eyes, slow lids | thin white, drooping | small kind smile above a long white beard | — |
+| y12_komainu | Koma | bold golden eyes | thick teal (his mane), angled (proud guard) | firm small smile | — |
+| y13_kappa | Kappa-kun | big round amber-brown eyes | small dark green | polite cheerful smile | — |
+| y14_zashiki | Zashiki-warashi | very big round dark eyes (like Mio) | none (under her straight bangs) | tiny shy smile | strong blush; her glow and transparency come from the shader (`vfx.md`) |
+| y15_yuki | Yuki | calm icy-blue eyes, long lashes, lid a little down | thin, pale blue-grey | small calm smile, cool pink lips | frost from `vfx.md`, not painted |
+| y16_chochin | Chochin | two round eyes on the paper | none | **one big lantern mouth**: a long gentle curve across the paper | talking opens a big rounded mouth with a tongue; no nose |
+| y17_karakasa | Karakasa | **one big eye** in the middle of the paper | none | small closed smile | a little tongue sticks out only when talking; no nose |
+| y18_ittan | Ittan-momen | **two small dot eyes** with one shine | none | tiny closed smile | no nose; blinks to short curves |
+| y19_hitotsume | Ichi | **one big amber-brown eye** in the middle of the face | none (shaved monk) | mischievous small smile, tilted | no nose |
+| y20_kodama | Kodama | **two dot eyes** | none | tiny mouth | no nose |
+| y21_amabie | Amabie | big round sea-teal eyes with lashes | thin, sea green | none: the modelled beak is the mouth | — |
+| y22_ao_oni | Ao | gentle golden-brown eyes looking down (shy) | dark, worried | small shy smile (blue-violet lips on blue skin) | blush |
+| y23_aka_oni | Akko | big round golden eyes | small black, raised | wide cheerful smile (deep red lips) | — |
+| y24_nurarihyon | Nurarihyon | calm narrow grey-brown eyes, lid well down | thin, pale grey | small calm smile | a calm old face low on his tall gourd head (the card sits on the lower front of the head) |
+
+### Special layouts (`paint_cards.py` FACE_BASE keys)
+- **No painted face: x06_ferryman.** His card is kept (so the blink still runs) but `glow_only` paints only a warm glow and two eye
+  lights (they dim to blink, lift a little when happy). In the game the glow should also come from emission (`vfx.md`),
+  since the face card is lit like the rest of the face.
+- **One big eye** (`eyes: 1`, centred at x 0.5, a little higher): y17_karakasa, y19_hitotsume.
+- **Dot eyes** (`eyes: "dots"`, size `dot_r`): y18_ittan, y20_kodama.
+- **Big lantern mouth** (`big_mouth`): y16_chochin.
+- **Tongue out when talking** (`tongue`): y17_karakasa.
+- **No mouth** (`no_mouth`, a modelled beak): y21_amabie.
+- **Cat mouth** (`cat_mouth`): y02_kitsune_kit, y04_bakeneko, y05_nekomata, y08_moon_rabbit.
+- **No nose shadow**: every face without the usual pair of eyes, and Chochin.
+- **No painted brows** (`no_brows`): y14_zashiki (bangs) and every object spirit (y16–y20).
+- **Placement:** y24_nurarihyon's card sits low on his tall head; the animal spirits' cards sit on the face between
+  the modelled ears, as for the humans.
+
 ## 4. How faces are made (Claude Code)
 1. Remove or flatten any face Tripo generated (eyes, mouth or nose in the mesh or texture); keep a smooth face area.
 2. Paint each character's face layers in the style of section 1 with the details in section 3:

@@ -36,6 +36,10 @@ const int MOUTH_SMILE = 13;
 // Where hair lies over the face seen from the front (white = the face shows), written by
 // tools/blender/cast_character.py; an empty cell (alpha 0) means no mask.
 const int FRINGE_MASK = 15;
+// An opaque corner in cell 14 marks a one-eyed face (Ichi, Karakasa: tools/paint/paint_cards.py "eyes": 1): its iris
+// scales about the middle of the face, where the painter puts the eye.
+const int ONE_EYE_FLAG = 14;
+const vec2 ONE_EYE_CENTRE = vec2(0.5, 0.47);
 
 vec4 cell(int index, vec2 uv) {
 	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
@@ -73,7 +77,8 @@ void fragment() {
 		// the whites, the iris slid toward `look` (smaller when surprised) inside them, the lash line on top
 		vec4 white = cell(EYE_WHITE, UV);
 		c = over(c, white);
-		vec2 eye_centre = vec2(UV.x < 0.5 ? 0.31 : 0.69, 0.5);
+		bool one_eye = cell(ONE_EYE_FLAG, vec2(0.02)).a > 0.5;
+		vec2 eye_centre = one_eye ? ONE_EYE_CENTRE : vec2(UV.x < 0.5 ? 0.31 : 0.69, 0.5);
 		vec2 uv = eye_centre + (UV - eye_centre) / iris_size[e] - look * look_reach;
 		vec4 iris = cell(IRIS, uv);
 		iris.a *= white.a;
