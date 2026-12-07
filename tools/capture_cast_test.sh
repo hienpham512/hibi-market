@@ -9,8 +9,14 @@ COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
 OUT="$ROOT/${CAST_OUT:-docs/screenshots/cast_test}"  # (CAST_OUT: another folder, e.g. one per phase)
 RAW="$OUT/_raw"
 mkdir -p "$OUT" "$RAW" "$COPY"
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out "$ROOT/" "$COPY/"
+# (the textures Godot pulls out of the models on import, char_<kind>_<id>_<image>.png, are the copy's own: deleting
+# them made models whose file had not changed load without their face or colour texture)
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
+	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
+	"$ROOT/" "$COPY/"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
+# a second pass: textures a model's import has just extracted are imported now (else they are missing at first load)
+"$GODOT" --headless --path "$COPY" --import >>"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
 "$GODOT" --path "$COPY" --resolution 1600x900 --always-on-top res://src/features/lookdev/cast_test.tscn -- "--cast-capture=$RAW" ${CAST_CAPTURE_ARGS:-} 2>&1 | grep -E "captured|stress|ERROR|SCRIPT" | grep -v "^captured face_" || true
 python3 - "$RAW" "$OUT" <<'PY'
 import glob, os, shutil, sys
@@ -70,6 +76,29 @@ if angles:
         d.text((x + 4, y + 2), os.path.basename(p)[6:-4], fill=(60, 50, 40))
     s.save(os.path.join(out, "faces_angle_sheet.jpg"), quality=90)
     print("sheet faces_angle_sheet.jpg")
+# each character's special act: a GIF per character (specials/<id>.gif) and a sheet of three frames each
+specials = sorted({os.path.basename(p)[8:-7] for p in glob.glob(os.path.join(raw, "special_*_00.png"))})
+if specials:
+    os.makedirs(os.path.join(out, "specials"), exist_ok=True)
+    from PIL import ImageDraw
+    tw, th = 200, 260
+    sheet = Image.new("RGB", (6 * tw * 3 // 2, ((len(specials) + 3) // 4) * (th + 16)), (250, 247, 240))
+    sheet = Image.new("RGB", (4 * 3 * tw, ((len(specials) + 3) // 4) * (th + 16)), (250, 247, 240))
+    d = ImageDraw.Draw(sheet)
+    for i, cid in enumerate(specials):
+        frames = []
+        for p in sorted(glob.glob(os.path.join(raw, f"special_{cid}_*.png"))):
+            im = Image.open(p).convert("RGB")
+            w, h = im.size
+            frames.append(im.crop(((w - h * 3 // 4) // 2, 0, (w + h * 3 // 4) // 2, h)).resize((tw * 3 // 2, th * 3 // 2)))
+        frames[0].save(os.path.join(out, "specials", cid + ".gif"), save_all=True, append_images=frames[1:],
+                       duration=120, loop=0)
+        x, y = (i % 4) * 3 * tw, (i // 4) * (th + 16)
+        for k, n in enumerate((0, len(frames) // 3, 2 * len(frames) // 3)):
+            sheet.paste(frames[n].resize((tw, th)), (x + k * tw, y + 16))
+        d.text((x + 4, y + 2), cid, fill=(60, 50, 40))
+    sheet.save(os.path.join(out, "specials_sheet.jpg"), quality=88)
+    print("sheet specials_sheet.jpg")
 for p in glob.glob(os.path.join(raw, "stress_*.png")):
     Image.open(p).convert("RGB").save(os.path.join(out, os.path.basename(p)[:-4] + ".jpg"), quality=88)
 if os.path.exists(os.path.join(raw, "stress.json")):

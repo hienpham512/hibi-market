@@ -21,9 +21,12 @@ func test_data_is_complete_and_at_its_class_height() -> void:
 		assert_true(data.model != null, "%s has a model" % id)
 		assert_true(data.face_atlas != null or data.keeps_model_face, "%s has its own face" % id)
 		assert_true(not data.display_name.is_empty(), "%s has a name" % id)
-		assert_true(CLASS_HEIGHTS.has(data.proportion_class), "%s has a known class" % id)
-		assert_true(is_equal_approx(data.height_m, CLASS_HEIGHTS.get(data.proportion_class, -1.0)),
-			"%s is its class height" % id)
+		if data.proportion_class == &"object":  # (an object spirit: its own height, OBJECTS in cast_character.py)
+			assert_true(data.height_m > 0.2 and data.height_m < 2.0, "%s has a sane height" % id)
+		else:
+			assert_true(CLASS_HEIGHTS.has(data.proportion_class), "%s has a known class" % id)
+			assert_true(is_equal_approx(data.height_m, CLASS_HEIGHTS.get(data.proportion_class, -1.0)),
+				"%s is its class height" % id)
 		assert_true(data.head_scale >= 0.849 and data.head_scale <= 1.151, "%s head within +-15%%" % id)
 		assert_true(data.walk_speed_m_s > 0.2 and data.walk_speed_m_s < 1.2, "%s walks at a sane speed" % id)
 

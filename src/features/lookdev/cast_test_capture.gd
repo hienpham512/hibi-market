@@ -49,6 +49,10 @@ func run(test: CastTest, folder: String) -> void:
 	cam.input_enabled = false
 	test.set_hud_visible(false)
 	_stage(test)
+	if OS.get_cmdline_user_args().has("--specials-only"):  # each character's own act, a few frames each (clips)
+		await _specials(test, folder)
+		get_tree().quit()
+		return
 	var faces_only: bool = OS.get_cmdline_user_args().has("--faces-only")
 	for shot: Array in ([] if faces_only else SHOTS):
 		cam.corner = shot[1]
@@ -211,3 +215,45 @@ func _save(folder: String, shot_name: String) -> void:
 	_last_frame = image.get_data()
 	image.save_png(folder.path_join(shot_name + ".png"))
 	print("captured ", shot_name)
+
+
+## Each character alone, from the front and a little to the side, playing its "special" act (its signature move):
+## SPECIAL_FRAMES frames SPECIAL_STEP seconds apart, by day (night for the spirits, so their glow shows).
+const SPECIAL_FRAMES: int = 10
+const SPECIAL_STEP: float = 0.12
+const SPECIAL_SPOT: Vector3 = Vector3(6.0, 0, 4.0)
+
+
+func _specials(test: CastTest, folder: String) -> void:
+	var homes: Array[Vector3] = []
+	for c: MarketCharacter in test.line_up + test.walkers:
+		homes.append(c.position)
+		c.position += Vector3(0, -50, 0)
+	var eye := Camera3D.new()
+	eye.fov = 30.0
+	add_child(eye)
+	eye.current = true
+	var front: float = MarketCamera.DEFAULT_YAW
+	var toward := Vector3(sin(front), 0, cos(front)).rotated(Vector3.UP, deg_to_rad(25.0))
+	for i: int in test.line_up.size():
+		var c: MarketCharacter = test.line_up[i]
+		var id: String = c.get_meta(&"id")
+		var height: float = (c.get_meta(&"data") as CastCharacterData).height_m
+		test.world.set_hour(21.5 if id.begins_with("y") or id == "x06_ferryman" else 10.0)
+		test.world.lighting.camera_yaw = front
+		test.world.lighting.apply_now()
+		c.position = SPECIAL_SPOT  # (on open grass: the stall and bench hid some at their line-up spots)
+		c.rotation.y = front
+		var mid: Vector3 = c.position + Vector3(0, height * 0.55, 0)
+		eye.position = mid + toward * height * 2.6 + Vector3(0, height * 0.5, 0)
+		eye.look_at(mid)
+		c.play_action(&"special")
+		for f: int in SETTLE_FRAMES:
+			await get_tree().process_frame
+		for n: int in SPECIAL_FRAMES:
+			await get_tree().create_timer(SPECIAL_STEP).timeout
+			await _save(folder, "special_%s_%02d" % [id, n])
+		c.stop_action()
+		c.position = homes[i] + Vector3(0, -50, 0)
+	eye.queue_free()
+

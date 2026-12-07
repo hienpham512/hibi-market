@@ -16,6 +16,9 @@ extends Node3D
 ## puff of smoke, and with `walk_as_animal` it walks as the animal and takes its
 ## human shape when it stops.
 
+## It began to appear (true) or disappear (false) for the time of day (not on snaps); SpiritEffects' sparkles.
+signal presence_turned(appearing: bool)
+
 enum Shown { ALWAYS, DAY, NIGHT }
 ## The expression atlas's cells (asset-pipeline 6.3), in order.
 enum FaceExpression { NEUTRAL, BLINK, HAPPY, SURPRISED, SLEEPY, WORRIED, TALKING_A, TALKING_B }
@@ -96,6 +99,7 @@ var _form: int = 0
 var _next: int = 0
 var _wait: float = 0.0
 var _presence: float = 1.0
+var _wanted: float = 1.0
 var _blob: MeshInstance3D
 var _faces: Array[MeshInstance3D] = []
 var _blink_in: float = 0.0
@@ -128,6 +132,7 @@ func _ready() -> void:
 	_show_expression(expression)
 	_wait = pause_seconds
 	_presence = 1.0 if _wanted_presence() > 0.5 else 0.0
+	_wanted = _presence
 	_apply_presence()
 
 
@@ -140,6 +145,7 @@ func walk(points: PackedVector3Array) -> void:
 ## Jumps to being shown or hidden for the time of day (captures, tests).
 func snap_presence() -> void:
 	_presence = _wanted_presence()
+	_wanted = _presence
 	_apply_presence()
 
 
@@ -210,7 +216,10 @@ func set_expression(value: FaceExpression) -> void:
 
 
 func _process(delta: float) -> void:
-	_presence = move_toward(_presence, _wanted_presence(), delta / PRESENCE_SECONDS)
+	if _wanted_presence() != _wanted:
+		_wanted = _wanted_presence()
+		presence_turned.emit(_wanted > 0.5)
+	_presence = move_toward(_presence, _wanted, delta / PRESENCE_SECONDS)
 	_update_morph(delta)
 	_apply_presence()
 	_update_blink(delta)

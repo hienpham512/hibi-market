@@ -901,7 +901,7 @@ CAST_FACES = {
                      "mouth_curve": 0.016, "tongue": True, "blush": 0.55, "no_brows": True},
     "y18_ittan": {"eyes": "dots", "dot_r": 0.026, "iris_dark": (60, 46, 46), "mouth_w": 0.02, "mouth_curve": 0.006,
                   "blush": 0.4, "no_brows": True},
-    "y19_hitotsume": {"eyes": 1, "ew": 0.138, "eh": 0.12, "low": 0.95, "iris": (150, 98, 46), "iris_dark": (96, 60, 28),
+    "y19_hitotsume": {"no_eyes": True, "eyes": 1, "ew": 0.138, "eh": 0.12, "low": 0.95, "iris": (150, 98, 46), "iris_dark": (96, 60, 28),
                       "iris_r": 0.1, "flick": False, "lower": False, "lash": (0.018, 0.006), "mouth_w": 0.04,
                       "mouth_curve": 0.014, "mouth_tilt": -0.006, "blush": 0.6, "no_brows": True},
     "y20_kodama": {"eyes": "dots", "dot_r": 0.036, "iris_dark": (54, 62, 50), "mouth_w": 0.016, "mouth_curve": 0.004,

@@ -49,6 +49,12 @@ uniform float ring_amount : hint_range(0.0, 1.0) = 0.0;
 // hard angular shadows on their faces that read as dirt (the owner, 7 Dec: "something scratches the face").
 uniform float received_shadow : hint_range(0.0, 1.0) = 1.0;
 uniform float sway_amount : hint_range(0.0, 0.2) = 0.0;
+// Spirits (docs/vfx.md "Spirits"; SpiritEffects sets these on the spirit's own material copies). spirit_glow: a soft
+// glow, strongest at the silhouette, scaled by the night glow (black = none). spirit_tint: multiplies the colour (frost's
+// cool tint; white = none). opacity: only read by the translucent variant (SpiritEffects defines SPIRIT_TRANSLUCENT).
+uniform vec3 spirit_glow : source_color = vec3(0.0);
+uniform vec3 spirit_tint : source_color = vec3(1.0);
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
 
 varying vec3 object_pos;
 varying vec3 world_pos;
@@ -99,8 +105,13 @@ void fragment() {
 	}
 	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	base = mix(base, RIM_COLOUR, rim_amount * 3.0 * pow(1.0 - facing, 3.0));
+	base *= spirit_tint;
 	ALBEDO = base;
 	EMISSION = base * glow_amount * night_glow;
+	EMISSION += spirit_glow * (0.25 + 0.75 * pow(1.0 - facing, 2.0)) * night_glow;
+#ifdef SPIRIT_TRANSLUCENT
+	ALPHA = opacity;
+#endif
 }
 
 void light() {

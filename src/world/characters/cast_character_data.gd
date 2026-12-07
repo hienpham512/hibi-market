@@ -24,3 +24,16 @@ extends Resource
 @export var seat_height_m: float = 0.13
 ## The head bone's scale that brings its head to its class (within +-15%), already keyed in the animations.
 @export var head_scale: float = 1.0
+
+@export_group("Spirit effects")
+## Its spirit effects (docs/vfx.md "Spirits"; SpiritEffects), any of: "glow" (a soft glow at night), "translucent"
+## (the body a little see-through, the face not), "frost" (drifting snow sparkles and a cool tint), "foxfire" (small
+## kitsunebi flames circling it), "float" (hovers with a gentle bob and a soft trail when it moves), "lantern_glow"
+## (a warm little light from its lantern body), "hood_glow" (a soft light inside its hood). Empty: none.
+@export var effects: PackedStringArray = PackedStringArray()
+## How high "float" hovers above the ground, metres (0: SpiritEffects.DEFAULT_FLOAT_M).
+@export var float_height_m: float = 0.0
+## The colour of its glow, flames and lights; alpha 0 (the default): each effect's own palette colour.
+@export var glow_color: Color = Color(0, 0, 0, 0)
+## How solid "translucent" leaves the body (1 = solid; 0.75-0.85 reads as a gentle ghost). Only with "translucent".
+@export_range(0.3, 1.0) var opacity: float = 1.0

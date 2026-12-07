@@ -18,7 +18,11 @@ echo "== translations up to date"
 echo "== syncing to $COPY"
 mkdir -p "$COPY"
 # Keep the copy's own .godot cache between runs (faster imports).
-rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out "$ROOT/" "$COPY/"
+# (the textures Godot pulls out of the models on import, char_<kind>_<id>_<image>.png, are the copy's own: deleting
+# them made models whose file had not changed load without their face or colour texture)
+rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
+	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
+	"$ROOT/" "$COPY/"
 
 echo "== importing"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || {

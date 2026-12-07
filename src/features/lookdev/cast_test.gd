@@ -48,6 +48,8 @@ var _hud: Label
 var free_camera: TestCamera
 ## True while a capture holds everyone in place (the story stops).
 var staged: bool = false
+## The names over the heads (N).
+var name_tags_shown: bool = true
 
 
 func _ready() -> void:
@@ -90,7 +92,7 @@ func _process(delta: float) -> void:
 		for i: int in walkers.size():
 			_step_story(i, delta)
 	if _hud != null:
-		_hud.text = ("Cast test   %d fps   T stress test (%d more)   [ ] hour, 1 2 3 morning / golden hour / night\n"
+		_hud.text = ("Cast test   %d fps   T stress test (%d more)   N names   [ ] hour, 1 2 3 morning / golden hour / night\n"
 			+ "Zoom: wheel, pinch or Z / X   Turn and tilt: right-drag, Option + drag or Q E R F   Pan: W A S D, Shift + drag   Home: reset") % [
 			Engine.get_frames_per_second(), stress.size()]
 
@@ -104,6 +106,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			world.set_hour(HOURS[key.keycode - KEY_1])
 		KEY_T:
 			set_stress(stress.is_empty())
+		KEY_N:
+			set_name_tags(not name_tags_shown)
 
 
 ## The story of one walker: in from the river street, to a spot at the counter, look over the goods, buy (happy),
@@ -215,11 +219,11 @@ static func load_cast(groups: String = "") -> Array[CastCharacterData]:
 	var names: Array = Array(files)
 	names.sort()
 	for file: String in names:
-		if file.ends_with(".tres"):
+		var wanted: bool = groups.is_empty() or (groups.contains(file.get_basename()) if groups.contains("_")
+			else groups.contains(file.left(1)))  # (ids, comma-separated, or group letters)
+		if file.ends_with(".tres") and wanted:  # (only the wanted ones are loaded)
 			var data := load(CHARACTERS.path_join(file)) as CastCharacterData
-			var wanted: bool = groups.is_empty() or (groups.contains(file.get_basename()) if groups.contains("_")
-				else groups.contains(file.left(1)))  # (ids, comma-separated, or group letters)
-			if data != null and data.model != null and wanted:
+			if data != null and data.model != null:
 				out.append(data)
 	return out
 
@@ -242,7 +246,38 @@ func _character(data: CastCharacterData, at: Vector3) -> MarketCharacter:
 	c.shadow_size = 0.42 * data.height_m
 	c.position = at
 	add_child(c)
+	if not data.effects.is_empty():  # its spirit effects (data only)
+		c.add_child(SpiritEffects.from_data(data))
+	c.add_child(_name_tag(data))
 	return c
+
+
+## A name over the head, to tell the cast apart while testing (the owner, 7 Dec): its name and id, always facing the
+## camera, drawn over everything; N shows or hides them (hidden in the capture pictures).
+func _name_tag(data: CastCharacterData) -> Label3D:
+	var tag := Label3D.new()
+	tag.name = "NameTag"
+	tag.text = "%s\n%s" % [tr(data.display_name), data.id]
+	tag.line_spacing = -6.0
+	tag.position = Vector3(0, data.height_m * 1.08 + 0.12, 0)
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.no_depth_test = true
+	tag.pixel_size = 0.0032  # (in the world: over each head, smaller further away)
+	tag.font_size = 28
+	tag.outline_size = 8
+	tag.modulate = Color(1.0, 0.97, 0.88)
+	tag.outline_modulate = Color(0.25, 0.16, 0.1)
+	tag.add_to_group(&"name_tags")
+	tag.visible = name_tags_shown and (CastTestCapture.requested_folder().is_empty()
+		or OS.get_cmdline_user_args().has("--show-names"))
+	return tag
+
+
+## Shows or hides every name tag.
+func set_name_tags(shown: bool) -> void:
+	name_tags_shown = shown
+	for tag: Node in get_tree().get_nodes_in_group(&"name_tags"):
+		(tag as Label3D).visible = shown
 
 
 ## A height chart behind a row of `count`: a line every 0.25 m up to CHART_HEIGHT, labelled every 0.5 m.

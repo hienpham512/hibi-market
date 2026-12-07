@@ -90,6 +90,7 @@ def cast_md():
 #   keep_eyes: the card's eye line is read from the model's own painted eyes (tried on 7 Dec; it put Hiro's and Tama's
 #     eyes under the fringe; kept for later). Painted closed eyes are now painted over with flatten "lines" (only thin
 #     dark lines with skin all round, so a fringe strand keeps its colour), and the card paints its own eyes.
+#   sleeves: wide hanging sleeves go to the arm bones whole (sleeves_follow_arms).
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
@@ -128,6 +129,27 @@ TUNE = {
     "f04_nana": {"narrow": 0.55},
     "f05_tama": {"narrow": 0.55, "flatten": "lines"},
     "f06_iwao": {"chin": 0.73, "beard": True},
+    # the special characters and spirits (Phase A2, 7 Dec), from docs/screenshots/cast_a2/import_sheet.jpg
+    "x01_kuroda": {"flatten": "lines"},  # (painted closed eyes and a moustache: eyes painted, the moustache stays)
+    "x02_funaki": {"flatten": "lines"},
+    "x03_kinzo": {},  # (the automatic facing was right: a "turn" here put him backwards)
+    "x06_ferryman": {"hood": True},  # (no face: the hood's inside night-blue, a glow card: faces.md 3c)
+    "y01_kitsune_lady": {"narrow": 0.55},
+    "y03_tanuki": {"turn": True, "sleeves": True, "no_face": True},  # (his coat sleeves folded to the arms; a whole
+    # painted face: closed eyes in tanuki patches, nose, blush, mouth)
+    "y04_bakeneko": {"narrow": 0.55},
+    "y05_nekomata": {"narrow": 0.55, "chin": 0.63},  # (a hint: her hair hangs to mid-face)
+    "y06_tsuru": {"narrow": 0.55},
+    "y07_tengu": {"arms_front": True, "wings": True},  # (his wings: out of the arm measure, on the chest)
+    "y08_moon_rabbit": {"narrow": 0.55, "chin": 0.52, "skin_any": True},  # (pale skin by white hair: not found alone)
+    "y11_kame": {"beard": True, "chin": 0.62, "crown": 0.8},  # (the straw hat left out: it passed for skin)
+    "y13_kappa": {"no_face": True},
+    "y19_hitotsume": {"chin": 0.66},  # (a hint: his modelled eye fooled the jaw; he measured 8 heads)  # (a whole painted face: dot eyes and a smile)
+    "y14_zashiki": {"narrow": 0.55},
+    "y15_yuki": {"narrow": 0.55, "chin": 0.7},  # (a hint: pale skin by white hair)
+    "y21_amabie": {"narrow": 0.55},
+    "y22_ao_oni": {"skin_any": True},
+    "y23_aka_oni": {"skin_any": True},
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
@@ -352,6 +374,109 @@ SPECIAL_POSES = {
     # Iwao, the silent gentle giant: hands on the small of his back, a slow stretch, then a quiet nod
     "iwao_a": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, 0.4, -0.5), bend=-0.18),
     "iwao_b": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, -0.2, 0.5)),
+    # Village head Kuroda, formal and proud: hands behind his back, chin up, then a slow dignified nod
+    "kuroda_a": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, 0.3, -0.3)),
+    "kuroda_b": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, -0.2, 0.5), bend=0.12),
+    # Captain Funaki, jolly, rings the ferry bell: the bell held up high, swung side to side, the left hand on the hip
+    "funaki_a": {"r": ((6.4, 23.6, 1.0), (6.0, 28.6, 1.6)), "l": _HIP_L, "head": (0.2, 0.3, -0.3)},
+    "funaki_b": {"r": ((7.4, 23.4, 1.0), (8.4, 27.6, 1.4)), "l": _HIP_L, "head": (-0.2, 0.3, -0.3),
+                 "shift": (0.0, 0.2, 0.0)},
+    # Kinzo, the shrewd but fair trader: rubbing his hands together over a good deal, the head tilted slyly
+    "kinzo_a": {"r": ((4.0, 17.4, 3.2), (0.9, 18.8, 5.6)), "l": ((-4.0, 17.2, 3.2), (-0.3, 18.2, 5.8)),
+                "head": (0.3, -0.1, 0.2)},
+    "kinzo_b": {"r": ((4.0, 17.2, 3.2), (0.3, 18.2, 5.8)), "l": ((-4.0, 17.4, 3.2), (-0.9, 18.8, 5.6)),
+                "head": (0.3, -0.1, 0.2)},
+    # Matsuri-san, loud festival master: beating the little taiko at his hip, right and left in turn, bouncing
+    "matsuri_a": {"r": ((5.6, 21.0, 2.4), (4.0, 24.0, 5.0)), "l": ((-4.4, 16.0, 3.0), (-2.4, 14.6, 6.4)),
+                  "head": (0.2, 0.3, -0.2), "bend": 0.1},
+    "matsuri_b": {"r": ((4.4, 16.0, 3.0), (2.4, 14.6, 6.4)), "l": ((-5.6, 21.0, 2.4), (-4.0, 24.0, 5.0)),
+                  "head": (-0.2, 0.3, -0.2), "bend": 0.1, "shift": (0.0, 0.3, 0.0)},
+    # Hayato, the postman always slightly late: reading an address on a letter, then a startled hop, letter up high
+    "hayato_a": dict(_both((4.2, 18.8, 3.8), (1.6, 20.8, 7.2)), head=(0.3, -0.3, 0.4)),
+    "hayato_b": {"r": ((6.4, 23.0, 1.0), (6.4, 27.8, 1.6)), "l": ((-4.6, 17.6, 1.0), (-3.4, 19.4, 4.0)),
+                 "head": (0.0, 0.4, -0.3), "shift": (0.0, 0.8, 0.0)},
+    # The Lantern Ferryman, silent and kind: slowly raising his lantern in front, then a slow bow
+    "ferryman_a": {"r": ((5.0, 20.6, 4.0), (3.0, 23.0, 8.0)), "l": _DOWN_L, "head": (0.0, 0.1, 0.0)},
+    "ferryman_b": {"r": ((4.6, 17.6, 3.6), (2.6, 18.8, 7.0)), "l": _DOWN_L, "head": (0.0, -0.3, 0.4), "bend": 0.3},
+    # Lady Byakko, graceful messenger of Inari: one hand raised, fingers up, calling fox fire (VFX adds the flames),
+    # the other hand under her sleeve, the head turning slowly
+    "byakko_a": {"r": ((5.6, 19.6, 3.0), (5.0, 23.6, 5.4)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+                 "head": (0.4, 0.1, 0.0)},
+    "byakko_b": {"r": ((5.4, 20.6, 3.2), (4.6, 25.0, 5.0)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+                 "head": (-0.3, 0.2, -0.1)},
+    # Konta, the little fox who pays with leaves: crouched with paws up, then a pounce forward
+    "konta_a": dict(_both((4.0, 17.0, 3.0), (2.0, 19.0, 5.4)), head=(0.0, -0.1, 0.2), bend=0.3),
+    "konta_b": dict(_both((4.2, 19.6, 4.4), (2.4, 21.0, 8.0)), head=(0.0, 0.3, -0.3), shift=(0.0, 0.9, 0.4)),
+    # Ponkichi, the jolly tanuki: drumming his big belly, belly out, right and left in turn
+    "ponkichi_a": {"r": ((4.8, 16.2, 3.0), (2.0, 15.2, 6.6)), "l": ((-5.2, 17.8, 3.0), (-3.2, 17.6, 7.4)),
+                   "head": (0.2, 0.3, -0.3), "bend": -0.15},
+    "ponkichi_b": {"r": ((5.2, 17.8, 3.0), (3.2, 17.6, 7.4)), "l": ((-4.8, 16.2, 3.0), (-2.0, 15.2, 6.6)),
+                   "head": (-0.2, 0.3, -0.3), "bend": -0.15, "shift": (0.0, 0.2, 0.0)},
+    # Tama-neko, the playful cat: the beckoning paw (maneki-neko) at head height, bending down and up
+    "tamaneko_a": {"r": ((5.6, 20.0, 3.0), (4.4, 24.8, 5.0)), "l": ((-3.8, 17.4, 3.0), (-1.4, 18.6, 5.6)),
+                   "head": (0.3, 0.1, 0.0)},
+    "tamaneko_b": {"r": ((5.6, 20.0, 3.2), (4.4, 23.4, 6.4)), "l": ((-3.8, 17.4, 3.0), (-1.4, 18.6, 5.6)),
+                   "head": (0.4, 0.0, 0.1)},
+    # Old Mother Nekomata, the wise old cat: licking a paw, washing her face with it, then a slow yawn
+    "nekomata_a": {"r": ((4.4, 19.8, 4.2), (1.2, 23.4, 7.4)), "l": _DOWN_L, "head": (0.3, -0.1, 0.3)},
+    "nekomata_b": {"r": ((4.6, 21.0, 4.6), (1.8, 26.0, 7.4)), "l": _DOWN_L, "head": (0.3, 0.0, 0.2)},
+    "nekomata_c": {"r": ((4.6, 20.4, 4.0), (2.0, 24.6, 7.2)), "l": _DOWN_L, "head": (0.0, 0.5, -0.6)},
+    # Tsuru, the quiet crane: a slow wing-like lift of both arms, then a bow with the arms folded back
+    "tsuru_a": dict(_both((7.0, 21.6, 0.4), (10.0, 23.0, 0.6)), head=(0.0, 0.3, -0.2)),
+    "tsuru_b": dict(_both((5.0, 16.6, -1.0), (5.6, 13.6, -1.6)), head=(0.0, -0.3, 0.4), bend=0.35),
+    # Kurobane, the young tengu who brags about flying: flapping his arms like wings, chin up, hopping
+    "kurobane_a": dict(_both((6.8, 22.6, 0.0), (9.6, 25.0, -0.4)), head=(0.0, 0.4, -0.4)),
+    "kurobane_b": dict(_both((6.6, 17.8, 0.0), (9.6, 15.6, -0.4)), head=(0.0, 0.4, -0.4), shift=(0.0, 0.6, 0.0)),
+    # Usagi, the moon rabbit: pounding mochi, the mallet up high in both hands, then down into the mortar
+    "usagi_a": {"r": ((5.0, 23.4, 2.0), (1.6, 28.4, 3.0)), "l": ((-5.0, 23.0, 2.0), (-1.0, 28.0, 3.2)),
+                "head": (0.0, 0.3, -0.2)},
+    "usagi_b": {"r": ((4.2, 17.0, 4.0), (1.0, 14.0, 8.0)), "l": ((-4.2, 17.4, 3.6), (-1.0, 14.8, 7.6)),
+                "head": (0.0, -0.2, 0.5), "bend": 0.3},
+    # Hayate, the weasel wind spirit who never stands still: a whirl, the arm swept high across, then a slash down
+    "hayate_a": {"r": ((4.0, 22.0, 4.0), (-2.0, 25.0, 6.0)), "l": ((-5.4, 16.6, -1.4), (-6.4, 14.0, -2.6)),
+                 "head": (-0.4, 0.1, 0.0), "shift": (-0.4, 0.3, 0.0)},
+    "hayate_b": {"r": ((6.4, 17.6, 2.4), (9.4, 15.0, 3.0)), "l": ((-4.0, 18.0, 3.0), (-1.0, 19.0, 5.4)),
+                 "head": (0.4, 0.0, 0.1), "shift": (0.5, 0.0, 0.0), "bend": 0.1},
+    # Old Mujina, the sleepy badger: hands on his belly, dozing off, a lazy pat and a nod
+    "mujina_a": dict(_both((5.0, 15.8, 2.8), (2.4, 14.6, 5.4)), head=(0.0, -0.3, 0.6)),
+    "mujina_b": {"r": ((5.0, 16.6, 2.8), (2.6, 16.0, 5.6)), "l": ((-5.0, 15.8, 2.8), (-2.4, 14.6, 5.4)),
+                 "head": (0.2, -0.4, 0.7)},
+    # Grandfather Kame, slow and kind: hands folded at his belly, the neck stretched slowly forward, a gentle nod
+    "kame_a": dict(_both((4.6, 16.2, 2.6), (1.2, 15.4, 5.4)), head=(0.0, 0.4, -0.5), bend=0.25),
+    "kame_b": dict(_both((4.6, 16.2, 2.6), (1.2, 15.4, 5.4)), head=(0.0, -0.2, 0.5)),
+    # Koma, the proud guardian lion-dog: one arm forward palm out, the other fist on the hip, settling into his stance
+    "koma_a": {"r": ((4.6, 19.6, 4.4), (3.6, 21.0, 8.6)), "l": _HIP_L, "head": (0.0, 0.3, -0.2), "bend": -0.05},
+    "koma_b": {"r": ((4.6, 19.8, 4.6), (3.8, 21.4, 9.0)), "l": _HIP_L, "head": (0.2, 0.3, -0.3),
+               "shift": (0.0, -0.3, 0.0)},
+    # Kappa-kun, polite river kappa: a careful bow, head kept level so the water stays, then a happy splash
+    "kappa_a": dict(_both((4.6, 16.4, 0.6), (4.0, 13.4, 2.6)), head=(0.0, -0.1, 0.1)),
+    "kappa_b": dict(_both((4.6, 16.4, 0.6), (4.0, 13.4, 2.6)), head=(0.0, 0.3, -0.2), bend=0.3),
+    "kappa_c": dict(_both((6.4, 21.0, 1.4), (8.6, 23.8, 3.0)), head=(0.0, 0.3, -0.2), shift=(0.0, 0.5, 0.0)),
+    # Zashiki-warashi, the shy house spirit child: peek-a-boo, hands over the face, then open with a little hop
+    "zashiki_a": dict(_both((4.4, 20.8, 5.0), (1.4, 26.0, 8.0)), head=(0.0, -0.2, 0.3)),
+    "zashiki_b": dict(_both((5.6, 21.0, 3.6), (6.6, 24.0, 6.0)), head=(0.4, 0.2, -0.1), shift=(0.0, 0.3, 0.0)),
+    # Yuki, the calm snow spirit: breathing cold air into her cupped hands, then opening them a little forward
+    "yuki_a": dict(_both((4.0, 20.0, 4.6), (0.8, 23.8, 7.6)), head=(0.0, -0.1, 0.3)),
+    "yuki_b": dict(_both((4.2, 19.6, 4.8), (1.4, 22.6, 8.6)), head=(0.2, 0.1, 0.0)),
+    # Ichi, the mischievous one-eyed monk boy: sneaking up, hands by his chin, peeking, then a "boo!" hop
+    "ichi_a": dict(_both((4.0, 19.4, 4.4), (1.6, 22.4, 7.0)), head=(0.5, 0.0, 0.2), bend=0.25),
+    "ichi_b": dict(_both((6.4, 22.4, 2.0), (8.0, 25.6, 4.0)), head=(0.0, 0.3, -0.2), shift=(0.0, 0.6, 0.0)),
+    # Amabie, the sea spirit of good health: palms open at the chest, then both lifted up and out in blessing
+    "amabie_a": dict(_both((4.4, 17.6, 3.6), (2.6, 19.0, 7.0)), head=(0.0, -0.2, 0.3)),
+    "amabie_b": dict(_both((6.6, 22.8, 2.0), (7.0, 26.8, 3.6)), head=(0.0, 0.4, -0.3)),
+    # Ao, the big gentle blue oni, shy about his size: a small wave close to his body, scratching the back of his head
+    "ao_a": {"r": ((5.0, 19.0, 3.0), (4.4, 22.6, 5.2)), "l": ((-7.0, 24.0, 0.4), (-4.0, 28.0, -1.0)),
+             "head": (0.3, -0.2, 0.3)},
+    "ao_b": {"r": ((5.0, 19.0, 3.0), (5.6, 22.4, 5.0)), "l": ((-7.0, 24.0, 0.4), (-4.0, 28.0, -1.0)),
+             "head": (0.4, -0.2, 0.3)},
+    # Akko, the cheerful little red oni: fists pumped at the chest, then a bounce with both fists up
+    "akko_a": dict(_both((5.4, 17.6, 1.6), (3.6, 20.0, 4.0)), head=(0.0, 0.0, 0.2), bend=0.1, shift=(0.0, -0.2, 0.0)),
+    "akko_b": dict(_both((6.4, 22.6, 1.0), (6.0, 26.8, 2.0)), head=(0.0, 0.4, -0.3), shift=(0.0, 0.9, 0.0)),
+    # Nurarihyon, the elegant elder of the yokai: serenely stroking his chin, the other hand behind his back
+    "nurarihyon_a": {"r": ((4.4, 20.0, 4.4), (1.4, 23.2, 7.2)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)),
+                     "head": (0.2, 0.2, -0.1)},
+    "nurarihyon_b": {"r": ((4.4, 19.8, 4.4), (1.6, 22.6, 7.2)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)),
+                     "head": (-0.2, 0.1, 0.2)},
 }
 WORK_POSES.update(SPECIAL_POSES)
 # per character: (poses in turn, seconds each, face); Genzo, Emi, Momo, Toshi and Natsu use Hibi Town's drink,
@@ -379,7 +504,55 @@ SPECIALS = {
     "f01_hiro": (["hiro_a", "hiro_b"], 0.5, "HAPPY"), "f02_ume": (["ume_a", "ume_b"], 0.5, "NEUTRAL"),
     "f03_kazu": (["kazu_a", "kazu_b"], 0.6, "TALKING_A"), "f04_nana": (["nana_a", "nana_b"], 0.6, "HAPPY"),
     "f05_tama": (["tama_a", "tama_b"], 0.25, "HAPPY"), "f06_iwao": (["iwao_a", "iwao_b"], 0.9, "SLEEPY"),
+    "x01_kuroda": (["kuroda_a", "kuroda_b"], 0.8, "NEUTRAL"), "x02_funaki": (["funaki_a", "funaki_b"], 0.25, "HAPPY"),
+    "x03_kinzo": (["kinzo_a", "kinzo_b"], 0.2, "HAPPY"), "x04_matsuri": (["matsuri_a", "matsuri_b"], 0.2, "HAPPY"),
+    "x05_hayato": (["hayato_a", "hayato_a", "hayato_b"], 0.45, "SURPRISED"),
+    "x06_ferryman": (["ferryman_a", "ferryman_b"], 1.0, "NEUTRAL"),
+    # the spirits' signature moves (asset-pipeline 6.5)
+    "y01_kitsune_lady": (["byakko_a", "byakko_b"], 0.9, "HAPPY"),
+    "y02_kitsune_kit": (["konta_a", "konta_b"], 0.35, "HAPPY"),
+    "y03_tanuki": (["ponkichi_a", "ponkichi_b"], 0.2, "HAPPY"),
+    "y04_bakeneko": (["tamaneko_a", "tamaneko_b"], 0.3, "HAPPY"),
+    "y05_nekomata": (["nekomata_a", "nekomata_b", "nekomata_a", "nekomata_c"], 0.6, "SLEEPY"),
+    "y06_tsuru": (["tsuru_a", "tsuru_b"], 1.0, "NEUTRAL"),
+    "y07_tengu": (["kurobane_a", "kurobane_b"], 0.25, "HAPPY"),
+    "y08_moon_rabbit": (["usagi_a", "usagi_b"], 0.35, "HAPPY"),
+    "y09_kamaitachi": (["hayate_a", "hayate_b"], 0.2, "HAPPY"),
+    "y10_mujina": (["mujina_a", "mujina_b"], 0.9, "SLEEPY"),
+    "y11_kame": (["kame_a", "kame_b"], 1.0, "HAPPY"),
+    "y12_komainu": (["koma_a", "koma_b"], 0.6, "NEUTRAL"),
+    "y13_kappa": (["kappa_a", "kappa_b", "kappa_c"], 0.5, "HAPPY"),
+    "y14_zashiki": (["zashiki_a", "zashiki_b"], 0.45, "HAPPY"),
+    "y15_yuki": (["yuki_a", "yuki_b"], 0.8, "NEUTRAL"),
+    "y19_hitotsume": (["ichi_a", "ichi_b"], 0.45, "HAPPY"),
+    "y21_amabie": (["amabie_a", "amabie_b"], 0.8, "HAPPY"),
+    "y22_ao_oni": (["ao_a", "ao_b"], 0.4, "HAPPY"),
+    "y23_aka_oni": (["akko_a", "akko_b"], 0.3, "HAPPY"),
+    "y24_nurarihyon": (["nurarihyon_a", "nurarihyon_b"], 0.9, "NEUTRAL"),
 }
+# The human-shaped spirits that float instead of walking (id: height above the ground, metres). cast.md describes no
+# human-shaped spirit as floating (only Ittan-momen, an object spirit, handled separately), so none for now. Not wired.
+FLOATERS = {}
+# the object spirits' acts are keyed in object_actions(); here only the face each shows
+SPECIALS.update({"y16_chochin": ([], 0.5, "HAPPY"), "y17_karakasa": ([], 0.5, "HAPPY"),
+                 "y18_ittan": ([], 0.5, "HAPPY"), "y20_kodama": ([], 0.5, "HAPPY")})
+# The spirits' effects (vfx.md "Spirits"; the owner's request, 7 Dec; SpiritEffects in the game reads them):
+# (effects, float height m, glow colour (r, g, b) or None for the effect's own, opacity)
+_GLOW = (["glow"], 0.0, None, 1.0)
+EFFECTS = {cid: _GLOW for cid in ("y02_kitsune_kit", "y03_tanuki", "y04_bakeneko", "y05_nekomata", "y06_tsuru", "y07_tengu",
+                                  "y08_moon_rabbit", "y09_kamaitachi", "y10_mujina", "y11_kame", "y12_komainu", "y13_kappa",
+                                  "y17_karakasa", "y19_hitotsume", "y21_amabie", "y22_ao_oni", "y23_aka_oni",
+                                  "y24_nurarihyon")}
+EFFECTS.update({
+    "y01_kitsune_lady": (["glow", "foxfire"], 0.0, (0.78, 0.9, 1.0), 1.0),   # Lady Byakko's fox fire
+    "y02_kitsune_kit": (["glow", "foxfire"], 0.0, None, 1.0),
+    "y14_zashiki": (["glow", "translucent"], 0.0, None, 0.8),               # the house spirit, a little see-through
+    "y15_yuki": (["glow", "frost"], 0.0, (0.75, 0.88, 1.0), 1.0),           # frost round the snow spirit
+    "y16_chochin": (["glow", "lantern_glow", "float"], 0.1, None, 1.0),     # the lantern spirit's own light
+    "y18_ittan": (["glow", "float"], 0.25, None, 1.0),                      # the cloth floats
+    "y20_kodama": (["glow", "float"], 0.08, None, 1.0),                     # the little tree spirit floats
+    "x06_ferryman": (["glow", "hood_glow"], 0.0, None, 1.0),                 # a soft glow inside the hood
+})
 # Per group, the actions on top of the shared ones (wave, look, buy): (poses in turn, seconds each)
 SELLER_ACTIONS = {"idle_counter": (["counter_a", "counter_b"], 1.2), "serve": (["serve_a", "serve_b", "serve_b"], 0.35),
                   "call_out": (["call_a", "call_b"], 0.35)}
@@ -689,12 +862,14 @@ def is_skin(c):
 SHOULDER_MAX = 0.15  # of the height (the day customers measure 0.07-0.146)
 
 
-def measure(co, tree, arms_below=None):
+def measure(co, tree, arms_below=None, arms_front=False):
     """Joints of a T-posed figure (height 1, feet at 0, facing -Y, its right at -X), by slicing the mesh. The arms
     are looked for below `arms_below` when given (a hat's brim is wider than them)."""
     x, y, z = co[:, 0], co[:, 1], co[:, 2]
     if arms_below is not None:  # (a hat's brim moved out of the arms' way for their measures: far off to the side)
         x = np.where(z > arms_below, x * 0.05, x)
+    if arms_front:  # wings behind the arms (Kurobane): only the front half of the figure counts for the arms
+        x = np.where(y > np.median(y) + 0.05, x * 0.05, x)  # (the wings behind the back)
     tip = np.abs(x).max()
     arm = np.abs(x) > 0.62 * tip
     arm_z = float(np.median(z[arm & (np.abs(x) < 0.85 * tip)]))
@@ -823,13 +998,14 @@ def face_region(tex, j, s, chin_at=None):
         hs = tex.hits(Vector((0.0, -3.0 * s, zz)), Vector((0, 1, 0)), most=1)
         if hs:
             c = tex.colour(*tex.uv_at(hs[0][1], hs[0][0]))
-            if is_skin(c) and c[0] - c[1] > 0.1:
-                seen.append(np.array(c))
+            if (is_skin(c) and c[0] - c[1] > 0.1) or (j.get("skin_any") and np.mean(c) > 0.25):
+                seen.append(np.array(c))  # (skin_any: a blue or red oni's face is its own colour)
     ref = max(seen, key=lambda c: sum(float(np.abs(o - c).max()) < 0.07 for o in seen)) if seen else None
     if ref is None:
         return None
     j["skin"] = [round(float(x), 3) for x in ref]
-    near = lambda c: float(np.abs(c - ref).max()) < 0.07 and c[0] - c[1] > 0.12  # not cream cloth, not white hair
+    near = lambda c: float(np.abs(c - ref).max()) < 0.07 and (c[0] - c[1] > 0.12 or j.get("skin_any"))  # not cream
+    # cloth, not white hair
     rows = []
     xs_all = np.linspace(-0.22 * s, 0.22 * s, 67)
     mid = len(xs_all) // 2
@@ -917,7 +1093,7 @@ def head_size(body, region, j, s, crown):
     return region
 
 
-def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_eyes=False):
+def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_eyes=False, fixed=None):
     """The face card, bound to the head bone: placed from the bare skin (the owner, 7 Dec: "the face position and size
     need to fit the head"), wrapped round the head (each point projected out from a vertical axis through the head's centre, so the far eye
     still lies on the surface when the game camera looks from the side: "eyes scratched on the side"), the eyes kept
@@ -945,6 +1121,9 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_e
                     found = min(found, float(zz))
                     break
         return found
+    if fixed:  # (an object spirit: its eye line and card width given, OBJECTS)
+        cz, w = fixed
+        on_front, keep_eyes = True, False
     if keep_eyes:  # the model's own painted eyes set the eye line: thin dark lines with skin above and below
         found = []
         for zz in np.arange(chin + 0.12 * H, chin + 0.6 * H, 0.005 * H):
@@ -957,14 +1136,15 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_e
                     found.append(float(zz))
         if found:
             cz = float(np.median(found)) + lift_k * H
-    elif not on_front:
+    elif not on_front and not fixed:
         hl = hairline(w)
         room = lambda width: hl - 0.02 * H - EYE_REACH * width  # where the eye line can be at most
         if cz > room(w):  # first lower the face, not below EYE_FLOOR
             cz = max(room(w), chin + EYE_FLOOR * H)
         if cz > room(w):  # then make it smaller
             w = max((hl - 0.02 * H - cz) / EYE_REACH, 0.8 * w)
-    w = min(w, (cz - chin - 0.02 * H) / MOUTH_DROP)  # the mouth stays above the chin
+    if not fixed:
+        w = min(w, (cz - chin - 0.02 * H) / MOUTH_DROP)  # the mouth stays above the chin
     # the head's centre: behind the front of the face at eye level by about half the head's width
     hs = tex.hits(Vector((cx, -50.0, cz)), Vector((0, 1, 0)), most=1)
     front_y = hs[0][0].y if hs else 0.0
@@ -1111,6 +1291,9 @@ def flatten_face(body, tex, region, path, mode="face"):
     elif mode == "cheeks":  # the cheeks and the lower face, under the eyes (no fringe comes this low)
         hh = region["head_height"]
         cz, rx, rz = region["chin"] + 0.12 * hh, 0.48 * region["head_width"], 0.17 * hh
+    elif mode == "hood":  # the face inside a hood painted night-blue: the hood looks empty (the Ferryman)
+        hh = region["head_height"]
+        cz, rx, rz = region["chin"] + 0.45 * hh, 0.62 * region["head_width"], 0.62 * hh
     elif mode == "skin":  # the whole head, front and sides: only texels close to the skin colour (dust, grain)
         hh = region["head_height"]
         cz, rx, rz = region["chin"] + 0.45 * hh, 0.62 * region["head_width"], 0.62 * hh
@@ -1159,6 +1342,8 @@ def flatten_face(body, tex, region, path, mode="face"):
             # and near the face's own measured skin (Ishida: his glasses' and hair's browns are warm too, and his face
             # went dark)
             inside &= np.abs(sub[..., :3] - np.asarray(region["skin_ref"])).max(-1) < 0.25
+        if mode == "hood":
+            inside &= np.abs(sub[..., :3] - np.asarray(region["skin_ref"])).max(-1) < 0.2
         if mode == "skin":  # within a step of the face's skin (no hair, lips or cloth is this close)
             inside &= np.abs(sub[..., :3] - np.asarray(region["skin_flat"])).max(-1) < 0.16
         picks.append((sub, inside))
@@ -1170,6 +1355,8 @@ def flatten_face(body, tex, region, path, mode="face"):
             pick = cols[np.all(np.round(cols / 0.03).astype(int) == best, axis=1)].mean(0)
             if float(np.abs(pick - np.asarray(region["skin_ref"])).max()) < 0.2:
                 skin = pick
+    if mode == "hood":
+        skin = np.array([0.1, 0.11, 0.2])
     for sub, inside in picks:
         sub[inside, :3] = skin
     region["skin_flat"] = [float(v) for v in skin]
@@ -1560,6 +1747,64 @@ def head_owns_above_chin(body, chin, j, s):
     return changed
 
 
+def sleeves_follow_arms(body, j, s):
+    """Wide sleeves hanging under the arm (Ponkichi's coat, the owner, 7 Dec: "arms problem"): bone heat gave their
+    lower part to the body, and they stayed out as stiff panels. Everything out past the shoulder within the sleeve's
+    height band goes to the arm bones only, by how far out it is. Returns how many vertices changed."""
+    groups = {g.name: g for g in body.vertex_groups}
+    sh, wr, tip = j["shoulder_x"] * s, j["wrist_x"] * s, j["tip"] * s
+    el = sh + 0.5 * (wr - sh)
+    top = min((j["arm_z"] + 1.8 * j["arm_thick"]) * s, j["neck_z"] * s)  # (never above the chin: hat brim, hair)
+    low = (j["arm_z"] - 2.2 * j["arm_thick"]) * s
+    changed = 0
+    for vv in body.data.vertices:
+        x, z = abs(vv.co.x), vv.co.z
+        if x <= sh * 1.05 or not (low < z < top):
+            continue
+        # the sleeve's cross-section squeezed toward the arm (a huge square sleeve becomes a stiff panel sticking out
+        # once the arm comes down), full size again at the shoulder joint
+        k = 0.4 + 0.6 * float(np.clip((sh * 1.5 - x) / (sh * 0.45), 0.0, 1.0))
+        az = j["arm_z"] * s
+        vv.co.z = az + (z - az) * k
+        side = "r" if vv.co.x < 0 else "l"  # (its right at -X)
+        bone = "upperarm" if x < el else "lowerarm" if x < wr else "hand"
+        for g in list(vv.groups):
+            body.vertex_groups[g.group].remove([vv.index])
+        groups[f"{bone}.{side}"].add([vv.index], 1.0, "REPLACE")
+        changed += 1
+    return changed
+
+
+def wings_follow_chest(body, j, s, img):
+    """Wings on the back (Kurobane, the owner, 7 Dec: "let the arms and wings work separately"): the wing feathers
+    (dark in the texture, out past the torso or behind it, below the chin: not the hair, not the red sleeves) go to
+    the chest only, so the wings stay on the back whatever the arms do."""
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = body.data.uv_layers.active.data
+    dark = np.zeros(len(body.data.vertices), dtype=bool)
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        c = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
+        if c.max() < 0.4:  # (dark feathers of any tint; the red sleeves and the skin are brighter)
+            dark[loop.vertex_index] = True
+    co = np.array([vv.co for vv in body.data.vertices])
+    mid_y = np.median(co[:, 1])
+    sh, chin = j["shoulder_x"] * s, j["neck_z"] * s
+    chest = body.vertex_groups.get("chest")
+    changed = 0
+    for vv in body.data.vertices:
+        x, y, z = abs(vv.co.x), vv.co.y, vv.co.z
+        far_out = x > max(sh * 1.5, j["tip"] * s * 0.45)  # (no hair or hat is this far out: the wings rise above the chin)
+        if not dark[vv.index] or not (far_out or (z < chin and (x > sh * 1.1 or y > mid_y))):
+            continue
+        for g in list(vv.groups):
+            body.vertex_groups[g.group].remove([vv.index])
+        chest.add([vv.index], 1.0, "REPLACE")
+        changed += 1
+    return changed
+
+
 def heads_tall(j, crown=None):
     """Heads tall to the crown (a hat or topknot left out when CAST gives the crown): the height without the hat over
     the head's height from the chin."""
@@ -1641,6 +1886,15 @@ def write_character_data(cid, cfg, rep):
     face_ext = f'[ext_resource type="Texture2D" path="res://{FACE_PNG.format(id=cid)}" id="3_face"]\n' if painted else ""
     face_line = 'face_atlas = ExtResource("3_face")\n' if painted else "keeps_model_face = true\n"
     special_line = f'special_face = &"{SPECIALS[cid][2]}"\n' if cid in SPECIALS else ""
+    if cid in EFFECTS:
+        fx, fh, col, op = EFFECTS[cid]
+        special_line += "effects = PackedStringArray(" + ", ".join(f'"{e}"' for e in fx) + ")\n"
+        if fh:
+            special_line += f"float_height_m = {fh}\n"
+        if col:
+            special_line += f"glow_color = Color({col[0]}, {col[1]}, {col[2]}, 1)\n"
+        if op < 1.0:
+            special_line += f"opacity = {op}\n"
     text = f'''[gd_resource type="Resource" script_class="CastCharacterData" load_steps={4 if painted else 3} format=3]
 
 [ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
@@ -1673,7 +1927,7 @@ def build(cid):
     hgt = co[:, 2].max()
     norm = co / hgt
     j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
-                cfg.get("arms_below"))
+                cfg.get("arms_below"), cfg.get("arms_front", False))
     rep["raw"]["pose"] = pose_name(j)
     # normalise: hips where the shared skeleton's are (its poses are written for them), feet at 0, centred
     s = hb.HIP_UP * U / j["hip_z"]
@@ -1689,7 +1943,7 @@ def build(cid):
     img.save()  # (a scaled packed image would export its old bytes, or none)
     img = bpy.data.images.load(img.filepath_raw)
     tex = Texels(body, img)
-    j["crown_at"], j["beard"] = cfg.get("crown"), cfg.get("beard", False)
+    j["crown_at"], j["beard"], j["skin_any"] = cfg.get("crown"), cfg.get("beard", False), cfg.get("skin_any", False)
     region = face_region(tex, j, s, cfg.get("chin"))
     if region:
         head_size(body, region, j, s, cfg.get("crown"))
@@ -1709,7 +1963,12 @@ def build(cid):
         img = bpy.data.images.load(path)
         img.reload()
         tex = Texels(body, img)
-    if region and not cfg.get("no_face"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
+    if region and cfg.get("hood"):
+        flatten_face(body, tex, region, path, "hood")
+        img = bpy.data.images.load(path)
+        img.reload()
+        tex = Texels(body, img)
+    elif region and not cfg.get("no_face"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
         # the cheeks and under them": brown blotches from the repaint and Tripo's painted lines)
         flatten_face(body, tex, region, path, "cheeks")
         img = bpy.data.images.load(path)
@@ -1735,6 +1994,10 @@ def build(cid):
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     rep["head_fixed_vertices"] = head_owns_above_chin(body, j["neck_z"] * s, j, s)
+    if cfg.get("wings"):
+        rep["wing_vertices"] = wings_follow_chest(body, j, s, img)
+    if cfg.get("sleeves"):
+        rep["sleeve_vertices"] = sleeves_follow_arms(body, j, s)
     rep["vertex_groups"] = len(body.vertex_groups)
     unweighted = sum(1 for vv in body.data.vertices if not any(g.weight > 0.01 for g in vv.groups))
     rep["unweighted_vertices"] = unweighted
@@ -1784,6 +2047,140 @@ def build(cid):
                                    "h": rep["height_m"], "walk": rep["checks"]["walk_feet"], "seat": rep["checks"]["seat_m"]}))
 
 
+# --- the object spirits (not human-shaped): a body and a head bone, the whole object moving as one --------------
+
+# Per object spirit (Phase A2): its height in the game (m), its eye line and face card width (fractions of the model's
+# height), and how it moves: "float" (hovers and bobs: the lantern, the cloth), "hop" (the one-legged umbrella),
+# "waddle" (the little tree spirit); its signature move (asset-pipeline 6.5; the owner's request, 7 Dec).
+OBJECTS = {
+    "y16_chochin": {"height": 0.75, "eye": 0.55, "card": 0.62, "move": "float", "special": "swing", "float": 0.12},
+    "y17_karakasa": {"height": 1.0, "eye": 0.6, "card": 0.4, "move": "hop", "special": "spin"},
+    "y18_ittan": {"height": 1.3, "eye": 0.86, "card": 0.2, "move": "float", "special": "ripple", "float": 0.2},
+    "y20_kodama": {"height": 0.45, "eye": 0.64, "card": 0.5, "move": "waddle", "special": "rattle"},
+}
+
+
+def object_actions(rig, h, cfg):
+    """Every action under the shared names (idle, walk, sit, wave, look, buy, special), keyed on the body bone:
+    location (bone Y = up), a turn about the up axis or a lean, and a squash."""
+    from mathutils import Quaternion
+    pb = rig.pose.bones["hips"]
+    up = Vector((0, 1, 0))
+    lean = Vector((1, 0, 0))   # forward / back (bone X)
+    side = Vector((0, 0, 1))   # to the side (bone Z)
+    base = 0.0  # (floating is the game's: SpiritEffects "float", EFFECTS)
+
+    def key(act_name, frames):
+        act = hb._new_action(rig, act_name)
+        for f, (lift, rot, sq) in frames:
+            pb.location = (0, base + lift * h, 0)
+            pb.rotation_quaternion = rot
+            pb.scale = (1 + (1 - sq) * 0.5, sq, 1 + (1 - sq) * 0.5)
+            pb.keyframe_insert("location", frame=f)
+            pb.keyframe_insert("rotation_quaternion", frame=f)
+            pb.keyframe_insert("scale", frame=f)
+        hb._to_track(rig, act)
+    q0 = Quaternion()
+    tilt = lambda axis, deg: Quaternion(axis, math.radians(deg))
+    key("idle", [(0, (0.0, q0, 1.0)), (24, (0.02, q0, 1.0)), (48, (0.0, q0, 1.0))])
+    move = cfg["move"]
+    if move == "hop":  # one leg: hop, squash on landing
+        walk = [(0, (0.0, q0, 0.85)), (4, (0.08, q0, 1.05)), (8, (0.12, q0, 1.0)), (12, (0.0, q0, 0.85))]
+    elif move == "waddle":
+        walk = [(0, (0.0, tilt(side, 8), 1.0)), (6, (0.03, q0, 1.0)), (12, (0.0, tilt(side, -8), 1.0)),
+                (18, (0.03, q0, 1.0)), (24, (0.0, tilt(side, 8), 1.0))]
+    else:  # float: a slow bob with a lean into the way it goes
+        walk = [(0, (0.0, tilt(lean, 6), 1.0)), (12, (0.04, tilt(lean, 8), 1.0)), (24, (0.0, tilt(lean, 6), 1.0))]
+    key("walk", walk)
+    key("sit", [(0, (-0.02 - base / h, q0, 0.85)), (24, (-0.01 - base / h, q0, 0.87)), (48, (-0.02 - base / h, q0, 0.85))])
+    key("wave", [(0, (0.0, tilt(side, 12), 1.0)), (7, (0.02, tilt(side, -12), 1.0)), (14, (0.0, tilt(side, 12), 1.0))])
+    key("look", [(0, (0.0, tilt(lean, 10), 1.0)), (22, (0.0, tilt(lean, 14), 1.0)), (44, (0.0, tilt(lean, 10), 1.0))])
+    key("buy", [(0, (0.0, q0, 0.85)), (4, (0.15, q0, 1.1)), (8, (0.2, q0, 1.0)), (12, (0.0, q0, 0.85))])
+    sp = cfg["special"]
+    if sp == "swing":  # the lantern swings like a pendulum
+        special = [(0, (0.0, tilt(side, 15), 1.0)), (12, (0.0, tilt(side, -15), 1.0)), (24, (0.0, tilt(side, 15), 1.0))]
+    elif sp == "spin":  # the umbrella spins on its leg with a hop
+        special = [(0, (0.0, q0, 0.9)), (6, (0.1, tilt(up, 120), 1.05)), (12, (0.12, tilt(up, 240), 1.0)),
+                   (18, (0.0, tilt(up, 359.9), 0.9))]
+    elif sp == "ripple":  # the cloth ripples
+        special = [(0, (0.0, tilt(lean, 10), 1.0)), (8, (0.03, tilt(lean, -10), 0.95)), (16, (0.0, tilt(lean, 10), 1.0))]
+    else:  # rattle: the tree spirit's head rattling
+        special = [(0, (0.0, tilt(up, 20), 1.0)), (3, (0.0, tilt(up, -20), 1.0)), (6, (0.0, tilt(up, 20), 1.0)),
+                   (9, (0.0, tilt(up, -20), 1.0)), (12, (0.0, tilt(up, 20), 1.0))]
+    key("special", special)
+    pb.location, pb.rotation_quaternion, pb.scale = (0, 0, 0), q0, (1, 1, 1)
+
+
+def build_object(cid):
+    """An object spirit (OBJECTS): cleaned and repainted like the others, its own small rig and moves, its face card
+    where its face is, its character data."""
+    cfg = dict(cast_md()[cid], **OBJECTS[cid])
+    rep = {"id": cid}
+    os.makedirs(WORK.format(id=cid), exist_ok=True)
+    body = load(cid, rep)
+    img = colour_texture(body)
+    raw = np.array([vv.co for vv in body.data.vertices])
+    hgt = raw[:, 2].max() - raw[:, 2].min()
+    s = 2.0  # model units for its height (scaled to its game height on export)
+    centre = np.array([(raw[:, 0].max() + raw[:, 0].min()) / 2, (raw[:, 1].max() + raw[:, 1].min()) / 2, raw[:, 2].min()])
+    for vv, c in zip(body.data.vertices, raw):
+        vv.co = Vector((c - centre) / hgt * s)
+    body.data.update()
+    img.scale(TEXTURE_SIZE, TEXTURE_SIZE)
+    img.filepath_raw = os.path.abspath(os.path.join(WORK.format(id=cid), f"{cid}_colour.png"))
+    img.file_format = "PNG"
+    img.save()
+    img = bpy.data.images.load(img.filepath_raw)
+    path = os.path.abspath(os.path.join(WORK.format(id=cid), f"{cid}_colour_flat.png"))
+    img, rep["palette"] = repaint(img, path)
+    img.name = f"{cid}_colour"
+    simple_material(body, img, f"Cast_{cid}__character")
+    rep["triangles"] = reduce(body, 4000)
+    tex = Texels(body, img)
+    body.name = body.data.name = "Body"
+    # the rig: root, hips (the whole body), head (the face card) above the eye line
+    arm = bpy.data.armatures.new("Rig")
+    rig = bpy.data.objects.new("Rig", arm)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    ez = cfg["eye"] * s
+    root = arm.edit_bones.new("root")
+    root.head, root.tail = Vector((0, 0, 0)), Vector((0, 0, 0.1 * s))
+    hips = arm.edit_bones.new("hips")
+    hips.head, hips.tail, hips.parent = Vector((0, 0, 0)), Vector((0, 0, 0.3 * s)), root
+    head = arm.edit_bones.new("head")
+    head.head, head.tail, head.parent = Vector((0, 0, ez - 0.1 * s)), Vector((0, 0, ez + 0.1 * s)), hips
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for b in arm.bones:
+        b.use_deform = b.name != "root"
+    body.parent = rig
+    body.vertex_groups.new(name="hips").add(range(len(body.data.vertices)), 1.0, "REPLACE")
+    body.modifiers.new("Rig", "ARMATURE").object = rig
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    # the face card on its front, the colour there taken as its "skin" (the hair mask: nothing to hide)
+    hs = tex.hits(Vector((0.0, -50.0, ez)), Vector((0, 1, 0)), most=1)
+    colour = list(tex.colour(*tex.uv_at(hs[0][1], hs[0][0]))) if hs else [0.9, 0.8, 0.7]
+    region = {"chin": ez - 0.3 * s, "head_height": 0.6 * s, "head_width": cfg["card"] * s * 1.2, "cx": 0.0,
+              "top": ez + 0.3 * s, "width": cfg["card"] * s, "skin_ref": colour, "rows": []}
+    face, finfo = lay_face(cid, body, rig, tex, region, 1.0, 0.0, fixed=(ez, cfg["card"] * s))
+    object_actions(rig, s, cfg)
+    world = cfg["height"] / s
+    rig.scale = (world, world, world)
+    bpy.context.view_layer.update()
+    out = os.path.abspath(out_path(cid))
+    k.export(out)
+    walk = {"float": 0.35, "hop": 0.45, "waddle": 0.25}[cfg["move"]]
+    rep.update({"height_m": cfg["height"], "class": "object", "head": {"scale": 1.0},
+                "checks": {"walk_feet": {"speed_m_s": walk}, "seat_m": 0.0}, "name": cfg["name"], "role": cfg["role"],
+                "face": {key: (round(val, 4) if isinstance(val, float) else [round(x, 4) for x in val]) for key, val in finfo.items()}})
+    with open(os.path.join(DATA, cid + ".json"), "w") as f:
+        json.dump(rep, f, indent=1)
+    write_character_data(cid, dict(cfg, **{"class": "object"}), rep)
+    print("OBJECT", cid, json.dumps({"tris": rep["triangles"], "h": cfg["height"]}))
+
+
 def pose_name(j):
     """From the arm span (hanging kimono sleeves fool the arms' angle): a T-pose spans most of the height."""
     span = 2 * j["tip"] / j["top"]
@@ -1828,12 +2225,21 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     args = sys.argv[sys.argv.index("--") + 1:]
     report = "--report" in args
+    if "--data" in args:  # rewrite data/characters/<id>.tres from the last build's numbers (no model rebuilt)
+        for cid in [a for a in args if not a.startswith("--")]:
+            rep_ = json.load(open(os.path.join(DATA, cid + ".json")))
+            cfg_ = dict(CAST[cid]) if cid in CAST else dict(cast_md()[cid], **OBJECTS[cid], **{"class": "object"})
+            write_character_data(cid, cfg_, rep_)
+        return
     ids = []  # ids, or a group's letter (c, s, f, x, y): all of that group; nothing: the day customers
     for a in (x for x in args if not x.startswith("--")):
-        ids += [c for c in CAST if c[0] == a] if len(a) == 1 else [a]
+        ids += [c for c in list(CAST) + list(OBJECTS) if c[0] == a] if len(a) == 1 else [a]
     ids = ids or [c for c in CAST if c[0] == "c"]
     for cid in ids:
-        import_report(cid) if report else build(cid)
+        if cid in OBJECTS:
+            build_object(cid)
+        else:
+            import_report(cid) if report else build(cid)
 
 
 if __name__ == "__main__":
