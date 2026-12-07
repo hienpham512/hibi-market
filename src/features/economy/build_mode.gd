@@ -224,6 +224,7 @@ func _put_down(p: PlaceBase) -> void:
 	held = {}
 	if _ring != null:
 		_ring.visible = false
+	play._sound(&"knock")
 	play.hud.atmosphere = p.atmosphere()
 	game.save_game()
 	_update_hint()

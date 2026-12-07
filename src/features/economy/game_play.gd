@@ -14,6 +14,9 @@ var hud: GameHud
 var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
+var sounds: GameSounds
+var goals: Array[GoalData] = []
+var _tick: float = 0.0
 var _press_at: Vector2 = Vector2.INF
 var _labels: Dictionary = {}   # node -> Label3D
 var _crop_cards: Dictionary = {}  # field node -> Array[Node3D]
@@ -28,7 +31,125 @@ func _ready() -> void:
 	hud.storehouse_pressed.connect(open_storehouse)
 	hud.shop_pressed.connect(open_shop)
 	hud.build_pressed.connect(func() -> void: build.toggle())
-	game.levelled_up.connect(func(lv: int) -> void: hud.toast(tr("Market level %d!") % lv))
+	game.levelled_up.connect(func(lv: int) -> void:
+		hud.toast(tr("Market level %d!") % lv)
+		_sound(&"fanfare"))
+	hud.orders_pressed.connect(open_orders)
+	for file: String in ResourceLoader.list_directory("res://data/goals"):
+		var g := load("res://data/goals".path_join(file)) as GoalData
+		if g != null:
+			goals.append(g)
+	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
+	game.happened.connect(_on_happened)
+	_show_goals()
+
+
+func _sound(id: StringName) -> void:
+	if sounds != null:
+		sounds.play(id)
+
+
+# --- goals ------------------------------------------------------------------------------------------------------------
+
+func _on_happened(kind: StringName, amount: int) -> void:
+	for g: GoalData in goals:
+		if g.kind != kind or game.goals_done.has(String(g.id)):
+			continue
+		var have: int = int(game.goal_progress.get(String(g.id), 0))
+		game.goal_progress[String(g.id)] = maxi(have, amount) if kind == &"level" else have + amount
+	_show_goals()
+
+
+## The first three goals not yet claimed, on the HUD (claimable ones with their button).
+func _show_goals() -> void:
+	var shown: Array = []
+	for g: GoalData in goals:
+		if game.goals_done.has(String(g.id)):
+			continue
+		var have: int = mini(int(game.goal_progress.get(String(g.id), 0)), g.target)
+		shown.append({"text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
+			"claim": func() -> void: _claim(g)})
+		if shown.size() >= 3:
+			break
+	hud.show_goals(shown)
+
+
+func _claim(g: GoalData) -> void:
+	var r: BackendResult = await ask(&"claim_goal", {"goal": String(g.id)})
+	if r.accepted:
+		_sound(&"fanfare")
+		var parts: PackedStringArray = []
+		if int(r.data.coins) > 0:
+			parts.append("+%d銭" % int(r.data.coins))
+		if int(r.data.fox) > 0:
+			parts.append("+%d狐火" % int(r.data.fox))
+		hud.toast(tr("Goal complete!") + "  " + "  ".join(parts))
+		_show_goals()
+
+
+# --- the merchant boat's orders ---------------------------------------------------------------------------------------
+
+func _refill_orders() -> void:
+	if game.orders.size() >= 3 or game.now() < game.next_order_at:
+		return
+	var pool: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if item.unlock_level <= game.level:
+			pool.append(item)
+	if pool.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var items: Dictionary = {}
+	var value: int = 0
+	for i: int in rng.randi_range(1, mini(3, 1 + game.level / 2)):
+		var item: ItemData = pool[rng.randi() % pool.size()]
+		var n: int = rng.randi_range(2, 4 + game.level) if item.kind == ItemData.Kind.CROP else rng.randi_range(1, 2 + game.level / 2)
+		items[String(item.id)] = int(items.get(String(item.id), 0)) + n
+		value += item.price * n
+	game.orders.append({"id": "o%d" % rng.randi(), "items": items, "coins": int(value * 1.6) + 10,
+		"xp": maxi(5, value / 4), "fox": rng.randi_range(1, 3) if rng.randf() < 0.35 else 0})
+	game.next_order_at = game.now() + 20
+	game.notify()
+
+
+func open_orders() -> void:
+	hud.panel.open(tr("Merchant boat orders"), func(panel: ActionPanel) -> void:
+		panel.line(tr("The merchant boat buys whole orders for a good price."), UiStyle.MUTED, 9)
+		if game.orders.is_empty():
+			panel.line(tr("No orders right now: the boat will bring new ones soon."))
+		for o: Variant in game.orders:
+			var order: Dictionary = o
+			var parts: PackedStringArray = []
+			var have: bool = true
+			for item: Variant in order.items:
+				var it: ItemData = game.items.get(StringName(item)) as ItemData
+				parts.append("%s %d/%d" % [tr(it.display_name), game.count(StringName(item)), int(order.items[item])])
+				have = have and game.count(StringName(item)) >= int(order.items[item])
+			var reward := "%d銭" % int(order.coins) + (" + %d狐火" % int(order.fox) if int(order.fox) > 0 else "")
+			panel.line(", ".join(parts))
+			panel.button(tr("Fill the order: %s") % reward, func() -> void: _fill(order), have))
+
+
+func _fill(order: Dictionary) -> void:
+	var r: BackendResult = await ask(&"fill_order", {"order": String(order.id)})
+	if r.accepted:
+		_sound(&"bell")
+		hud.toast(tr("Order filled!") + "  +%d銭" % int(r.data.coins))
+
+
+## Helpers (store level 3 and up) restock the shelves from the storehouse on their own.
+func _helpers_restock() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.layout == null:
+		return
+	for slot: BuildingSlot in market.layout.buildings:
+		if not slot.in_menu or slot.level < 3 or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
+			continue
+		for item: ItemData in game.items.values():
+			if String(item.store) == String(slot.id) and game.count(item.id) > 0:
+				await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id),
+					"count": 99, "level": slot.level}))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -136,6 +257,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+		_sound(&"pop")
 
 
 func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -179,6 +301,7 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+		_sound(&"pop")
 
 
 # --- the market -----------------------------------------------------------------------------------------------------
@@ -206,6 +329,15 @@ func open_store(p: PlaceBase, slot: BuildingSlot) -> void:
 			panel.line(tr("Nothing for this store in the storehouse: grow or make some at the farm."), UiStyle.MUTED, 9)
 		else:
 			panel.buttons(entries)
+		var setting: int = int(game.prices.get(store, 0))
+		panel.line(tr("Prices:") + " " + [tr("cheap (more buy)"), tr("normal"), tr("dear (more each)")][setting + 1], UiStyle.MUTED, 9)
+		panel.buttons([[tr("Cheap"), func() -> void: ask(&"set_price", {"store": store, "setting": -1}), setting != -1],
+			[tr("Normal"), func() -> void: ask(&"set_price", {"store": store, "setting": 0}), setting != 0],
+			[tr("Dear"), func() -> void: ask(&"set_price", {"store": store, "setting": 1}), setting != 1]])
+		if slot.level >= 3:
+			panel.line(tr("A helper restocks these shelves from the storehouse."), UiStyle.MUTED, 9)
+		else:
+			panel.line(tr("At level 3 a helper restocks the shelves for you."), UiStyle.MUTED, 9)
 		_upgrade_button(panel, p, slot))
 
 
@@ -251,6 +383,7 @@ func _upgrade(p: PlaceBase, slot: BuildingSlot) -> void:
 	if r.accepted:
 		p.set_building_level(slot.id, slot.level + 1)  # (the light moment plays here: after the accepted answer)
 		hud.toast(tr("Upgraded!"))
+		_sound(&"chime")
 
 
 ## A customer finished buying at a building (MarketVisitors): one of the three stores sells from its shelf; any other
@@ -260,13 +393,15 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
 	var r: BackendResult
 	if slot.in_menu:
-		if game.stock_total(slot.id) <= 0:
+		var setting: int = int(game.prices.get(String(slot.id), 0))
+		if game.stock_total(slot.id) <= 0 or randf() > MarketRules.PRICE_BUY_CHANCE[setting + 1]:
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
 			return
 		r = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "night": night, "spend": spend}))
 	else:
 		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level}))
 	if r.accepted and is_instance_valid(c):
+		_sound(&"coin")
 		var paid: int = int(r.data.paid)
 		p.float_text(c.position + Vector3(0, 1.7, 0), ("+%d狐火" if night else "+%d銭") % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
@@ -334,7 +469,12 @@ func _buy(e: Dictionary) -> void:
 
 # --- labels over things ------------------------------------------------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_tick -= delta
+	if _tick <= 0.0:
+		_tick = 4.0
+		_refill_orders()
+		_helpers_restock()
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:
 		return

@@ -8,6 +8,9 @@ extends Node
 
 signal changed
 signal levelled_up(level: int)
+## Something the player did was accepted (goals count these): kind (plant, harvest, collect, stock, sell, sell_night,
+## upgrade, buy_decor, place_decor, meet, order, level), how many.
+signal happened(kind: StringName, amount: int)
 
 const SAVE_EVERY: float = 20.0
 const ITEMS: String = "res://data/items"
@@ -25,6 +28,12 @@ var building_levels: Dictionary = {}  # "place:building id" -> level
 var decor_owned: Dictionary = {}      # model path -> count
 var edits: Dictionary = {}            # place -> {pieces: {index: [x, z, yaw, removed]}, added: [...], buildings: {...}}
 var sold_today: int = 0
+var goal_progress: Dictionary = {}    # goal id -> count
+var goals_done: Array = []            # claimed goal ids
+var met: Dictionary = {}              # customer profile id -> visits
+var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
+var next_order_at: int = 0            # UTC: when an empty order slot fills again
+var prices: Dictionary = {}           # store id -> -1 cheap, 0 normal, 1 dear
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
 var items: Dictionary = {}            # id -> ItemData
@@ -72,6 +81,12 @@ func add_xp(amount: int) -> void:
 		xp -= xp_for(level)
 		level += 1
 		levelled_up.emit(level)
+		happened.emit(&"level", level)
+
+
+## Counts something the player did for the goals.
+func record(kind: StringName, amount: int = 1) -> void:
+	happened.emit(kind, amount)
 
 
 ## (All the state's keys are plain Strings: they survive JSON saves unchanged.)
@@ -122,7 +137,8 @@ func notify() -> void:
 func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
-		"edits": edits}
+		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
+		"next_order_at": next_order_at, "prices": prices}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -139,6 +155,12 @@ func from_dict(d: Dictionary) -> void:
 	building_levels = _ints(d.get("building_levels", {}))
 	decor_owned = _ints(d.get("decor_owned", {}))
 	edits = d.get("edits", {})
+	goal_progress = _ints(d.get("goal_progress", {}))
+	goals_done = d.get("goals_done", [])
+	met = _ints(d.get("met", {}))
+	orders = d.get("orders", [])
+	next_order_at = int(d.get("next_order_at", 0))
+	prices = _ints(d.get("prices", {}))
 
 
 static func _ints(d: Variant) -> Dictionary:

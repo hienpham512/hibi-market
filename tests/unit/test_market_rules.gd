@@ -80,3 +80,31 @@ func test_saving_keeps_the_game() -> void:
 	copy.free()
 	game.free()
 	UtcClock.set_shared(null)
+
+
+func test_goals_orders_and_prices() -> void:
+	_setup()
+	_ask(&"plant", {"field": "farm:a", "crop": "daikon", "paddy": false})
+	assert_eq(_ask(&"claim_goal", {"goal": "plant_3"}).error, &"not_ready", "a goal pays only once its count is reached")
+	game.goal_progress["plant_3"] = 3
+	var coins: int = game.coins
+	assert_true(_ask(&"claim_goal", {"goal": "plant_3"}).accepted and game.coins == coins + 20, "the goal's reward")
+	assert_eq(_ask(&"claim_goal", {"goal": "plant_3"}).error, &"bad_request", "claimed once")
+	game.orders = [{"id": "o1", "items": {"daikon": 2}, "coins": 50, "xp": 5, "fox": 1}]
+	assert_eq(_ask(&"fill_order", {"order": "o1"}).error, &"missing_ingredients", "the whole order is needed")
+	game.add_item(&"daikon", 2)
+	coins = game.coins
+	assert_true(_ask(&"fill_order", {"order": "o1"}).accepted and game.coins == coins + 50 and game.fox == 1
+		and game.orders.is_empty() and game.count(&"daikon") == 0, "the order filled from the storehouse")
+	game.add_item(&"daikon", 2)
+	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 2, "level": 1})
+	_ask(&"set_price", {"store": "vegetable", "setting": 1})
+	coins = game.coins
+	var dear: BackendResult = _ask(&"sell", {"store": "vegetable", "night": false, "spend": 1.0})
+	var price: int = (game.items[&"daikon"] as ItemData).price
+	assert_eq(int(dear.data.paid), int(round(price * 1.3)), "dear prices: more each")
+	var back := GameState.new()
+	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
+	assert_true(back.goals_done.has("plant_3") and int(back.prices["vegetable"]) == 1, "goals and prices are saved")
+	back.free()
+	game.free()

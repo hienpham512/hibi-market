@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "%s  %d/%d"
+msgstr "%s  %d/%d"
+
 msgid "%s is growing."
 msgstr "%s이(가) 자라고 있어요."
 
@@ -14,6 +17,9 @@ msgstr "%s 완성!"
 
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
+
+msgid "A helper restocks these shelves from the storehouse."
+msgstr "도우미가 창고에서 선반을 채워 줘요."
 
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
@@ -54,6 +60,9 @@ msgstr "전체"
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
 
+msgid "All done for now!"
+msgstr "지금은 모두 완료!"
+
 msgid "All other stalls"
 msgstr "다른 모든 노점"
 
@@ -78,11 +87,17 @@ msgstr "어느 밤이든, 등롱을 두면"
 msgid "Ao"
 msgstr "아오"
 
+msgid "At level 3 a helper restocks the shelves for you."
+msgstr "레벨 3이 되면 도우미가 선반을 채워 줘요."
+
 msgid "Atmosphere %d"
 msgstr "분위기 %d"
 
 msgid "Azuki beans"
 msgstr "팥"
+
+msgid "Back"
+msgstr "뒤로"
 
 msgid "Benji"
 msgstr "벤지"
@@ -99,6 +114,9 @@ msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
 msgid "Buildings can be moved, not stored."
 msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
 
+msgid "Buy a decoration in the shop"
+msgstr "상점에서 장식 사기"
+
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
 
@@ -114,6 +132,9 @@ msgstr "캐스트 테스트"
 msgid "Characters"
 msgstr "캐릭터"
 
+msgid "Cheap"
+msgstr "싸게"
+
 msgid "Chickens"
 msgstr "닭"
 
@@ -128,6 +149,9 @@ msgstr "심을 작물을 고르세요:"
 
 msgid "Choose what to make:"
 msgstr "만들 것을 고르세요:"
+
+msgid "Claim"
+msgstr "받기"
 
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
@@ -152,6 +176,9 @@ msgstr "준비 중"
 
 msgid "Common"
 msgstr "일반"
+
+msgid "Continue"
+msgstr "이어하기"
 
 msgid "Cow"
 msgstr "소"
@@ -179,6 +206,9 @@ msgstr "%d일째"
 
 msgid "Day customers"
 msgstr "낮 손님"
+
+msgid "Dear"
+msgstr "비싸게"
 
 msgid "Decorations"
 msgstr "장식"
@@ -219,6 +249,15 @@ msgstr "축제일과 신사 장식"
 msgid "Field"
 msgstr "밭"
 
+msgid "Fill 5 merchant boat orders"
+msgstr "상선 주문 5번 처리하기"
+
+msgid "Fill a merchant boat order"
+msgstr "상선 주문 처리하기"
+
+msgid "Fill the order: %s"
+msgstr "주문 처리: %s"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
 
@@ -227,6 +266,12 @@ msgstr "보름달에만"
 
 msgid "Geta"
 msgstr "게타"
+
+msgid "Goal complete!"
+msgstr "목표 달성!"
+
+msgid "Goals"
+msgstr "목표"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
@@ -260,6 +305,9 @@ msgstr "하루"
 
 msgid "Harvest"
 msgstr "수확"
+
+msgid "Harvest 3 fields"
+msgstr "밭 3번 수확하기"
 
 msgid "Hayate"
 msgstr "하야테"
@@ -360,6 +408,9 @@ msgstr "큐스"
 msgid "Lady Byakko"
 msgstr "뱌코 님"
 
+msgid "Language"
+msgstr "언어"
+
 msgid "Late night, benches placed"
 msgstr "늦은 밤, 벤치를 두면"
 
@@ -384,6 +435,12 @@ msgstr "실시간"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Make green tea at the tea roaster"
+msgstr "차 볶는 공방에서 녹차 만들기"
+
+msgid "Make mochi at the sweets kitchen"
+msgstr "과자 공방에서 모찌 만들기"
+
 msgid "Making %s…"
 msgstr "%s 만드는 중…"
 
@@ -399,11 +456,23 @@ msgstr "시장 레벨 %d!"
 msgid "Masa"
 msgstr "마사"
 
+msgid "Master volume"
+msgstr "전체 음량"
+
 msgid "Matcha"
 msgstr "말차"
 
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
+
+msgid "Meet 25 different customers"
+msgstr "서로 다른 손님 25명 만나기"
+
+msgid "Meet 8 different customers"
+msgstr "서로 다른 손님 8명 만나기"
+
+msgid "Merchant boat orders"
+msgstr "상선 주문"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
@@ -441,6 +510,9 @@ msgstr "아침, 심부름"
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
 
+msgid "Music"
+msgstr "음악"
+
 msgid "Mythic"
 msgstr "신화"
 
@@ -462,6 +534,9 @@ msgstr "생선 가게 필요"
 msgid "Needs the pier"
 msgstr "부두 필요"
 
+msgid "New game"
+msgstr "새 게임"
+
 msgid "Night"
 msgstr "밤"
 
@@ -471,6 +546,9 @@ msgstr "밤 손님"
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
+msgid "No orders right now: the boat will bring new ones soon."
+msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
@@ -479,6 +557,9 @@ msgstr "정오 (점심시간)"
 
 msgid "Noon, big appetite"
 msgstr "정오, 대식가"
+
+msgid "Normal"
+msgstr "보통"
 
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
@@ -519,8 +600,23 @@ msgstr "비 올 때만"
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
 
+msgid "Order filled!"
+msgstr "주문 완료!"
+
+msgid "Orders"
+msgstr "주문"
+
+msgid "Place 15 decorations"
+msgstr "장식 15개 놓기"
+
+msgid "Place 3 decorations"
+msgstr "장식 3개 놓기"
+
 msgid "Plant"
 msgstr "심기"
+
+msgid "Plant 3 crops at the farm"
+msgstr "농장에 작물 3개 심기"
 
 msgid "Pochi"
 msgstr "포치"
@@ -528,14 +624,29 @@ msgstr "포치"
 msgid "Ponkichi"
 msgstr "폰키치"
 
+msgid "Prices:"
+msgstr "가격:"
+
+msgid "Quit"
+msgstr "종료"
+
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
 
 msgid "Rare"
 msgstr "희귀"
 
+msgid "Reach market level 3"
+msgstr "시장 레벨 3 달성"
+
+msgid "Reach market level 6"
+msgstr "시장 레벨 6 달성"
+
 msgid "Ready!"
 msgstr "완성!"
+
+msgid "Reduce motion"
+msgstr "움직임 줄이기"
 
 msgid "Regular"
 msgstr "단골"
@@ -564,8 +675,20 @@ msgstr "사쿠라"
 msgid "Sanzo"
 msgstr "산조"
 
+msgid "Sell 3 goods to spirits at night"
+msgstr "밤에 요괴에게 물건 3개 팔기"
+
+msgid "Sell 40 goods"
+msgstr "물건 40개 팔기"
+
+msgid "Sell 5 goods to customers"
+msgstr "손님에게 물건 5개 팔기"
+
 msgid "Setsubun festival more often"
 msgstr "세쓰분 때 더 자주"
+
+msgid "Settings"
+msgstr "설정"
 
 msgid "Shizu"
 msgstr "시즈"
@@ -585,6 +708,9 @@ msgstr "품절"
 msgid "Sota"
 msgstr "소타"
 
+msgid "Sounds"
+msgstr "효과음"
+
 msgid "Soybeans"
 msgstr "콩"
 
@@ -599,6 +725,9 @@ msgstr "재고 %d"
 
 msgid "Stock %s (%d)"
 msgstr "%s 진열 (%d)"
+
+msgid "Stock 5 goods on the market's shelves"
+msgstr "시장 선반에 물건 5개 진열하기"
 
 msgid "Store levels (preview)"
 msgstr "가게 레벨 (미리보기)"
@@ -636,6 +765,9 @@ msgstr "찻집"
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
 
+msgid "The merchant boat buys whole orders for a good price."
+msgstr "상선은 주문 전체를 좋은 값에 사 가요."
+
 msgid "The shelves are empty: customers leave without buying."
 msgstr "선반이 비어 있어서 손님들이 그냥 돌아가요."
 
@@ -668,6 +800,12 @@ msgstr "드묾"
 
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
+
+msgid "Upgrade 5 times"
+msgstr "5번 업그레이드하기"
+
+msgid "Upgrade a building"
+msgstr "건물 업그레이드하기"
 
 msgid "Upgrade to level %d: %d銭"
 msgstr "레벨 %d로 업그레이드: %d銭"
@@ -711,6 +849,15 @@ msgstr "유키"
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"
 
+msgid "cheap (more buy)"
+msgstr "싸게 (많이 팔림)"
+
+msgid "dear (more each)"
+msgstr "비싸게 (개당 더 많이)"
+
+msgid "normal"
+msgstr "보통"
+
 msgid "Ōmagatoki"
 msgstr "오마가토키"
 
@@ -719,3 +866,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "ひびの市"
+msgstr "ひびの市"

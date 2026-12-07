@@ -16,6 +16,10 @@ var game: GameState
 var hud: GameHud
 var play: GamePlay
 var build: BuildMode
+var title: TitleOverlay
+## A new game starts straight into play after the scene reloads (no title in between).
+static var skip_title: bool = false
+var _discard: bool = false
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
@@ -25,8 +29,12 @@ func _ready() -> void:
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)
-	var fresh: bool = OS.get_cmdline_user_args().has("--new-game") or OS.get_cmdline_user_args().has("--places-capture") or Array(OS.get_cmdline_user_args()).any(func(a: String) -> bool: return a.begins_with("--playtest"))
-	if fresh or not game.load_game():
+	var args: Array = Array(OS.get_cmdline_user_args())
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture"))
+	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
+		SaveSystem.save_dir = "user://test_saves/"
+	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
+	if args.has("--new-game") or scripted or not game.load_game():
 		_starter_game()
 	if Backend.local() != null:
 		MarketRules.new(game).register(Backend.local())
@@ -37,8 +45,12 @@ func _ready() -> void:
 	hud = GameHud.new()
 	hud.game = game
 	add_child(hud)
+	var sounds := GameSounds.new()
+	sounds.name = "GameSounds"
+	add_child(sounds)
 	play = GamePlay.new()
 	play.name = "GamePlay"
+	play.sounds = sounds
 	play.game = game
 	play.hud = hud
 	play.places = self
@@ -58,6 +70,22 @@ func _ready() -> void:
 	add_child(curtain)
 	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") else &"market"
 	_show(first)
+	if not scripted and not skip_title:
+		title = TitleOverlay.new()
+		title.has_save = had_save
+		title.continue_pressed.connect(_start)
+		title.new_game_pressed.connect(func() -> void:
+			if had_save:
+				_discard = true  # (the old game is not saved again on the way out)
+				DirAccess.remove_absolute(SaveSystem.slot_path(SaveSystem.MAIN_SLOT))
+				skip_title = true
+				get_tree().reload_current_scene()
+			else:
+				_start())
+		add_child(title)
+		hud.visible = false
+		switch_ui.visible = false
+	skip_title = false
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--playtest="):
 			var test := Playtest.new()
@@ -106,6 +134,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"market")
 
 
+## Play begins: the title goes, the HUD and the place switch come.
+func _start() -> void:
+	if title != null:
+		title.queue_free()
+		title = null
+	hud.visible = true
+	switch_ui.visible = true
+
+
+func _process(delta: float) -> void:
+	if title != null and places.has(current):  # (the market turns slowly behind the title)
+		(places[current] as PlaceBase).camera.yaw_offset += delta * 0.05
+
+
 ## A new player's start: some coins, a few seeds' worth, rice and daikon to begin with.
 func _starter_game() -> void:
 	game.coins = 80
@@ -113,12 +155,12 @@ func _starter_game() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and game != null:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and game != null and not _discard:
 		game.save_game()
 
 
 func _exit_tree() -> void:
-	if game != null and not OS.get_cmdline_user_args().has("--new-game"):
+	if game != null and not _discard and not OS.get_cmdline_user_args().has("--new-game"):
 		game.save_game()
 	for place: Node in places.values():  # (the hidden place is not in the tree: free it too)
 		if is_instance_valid(place) and not place.is_inside_tree():

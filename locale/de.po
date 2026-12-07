@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
+msgid "%s  %d/%d"
+msgstr "%s  %d/%d"
+
 msgid "%s is growing."
 msgstr "%s wächst."
 
@@ -14,6 +17,9 @@ msgstr "%s ist fertig!"
 
 msgid "A cozy farm and spirit market"
 msgstr "Ein gemütlicher Hof und ein Geistermarkt"
+
+msgid "A helper restocks these shelves from the storehouse."
+msgstr "Ein Helfer füllt diese Regale aus dem Lager auf."
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
@@ -54,6 +60,9 @@ msgstr "Alle"
 msgid "All customers %d/%d"
 msgstr "Alle Gäste %d/%d"
 
+msgid "All done for now!"
+msgstr "Fürs Erste alles erledigt!"
+
 msgid "All other stalls"
 msgstr "Alle anderen Stände"
 
@@ -78,11 +87,17 @@ msgstr "In jeder Nacht, wenn Laternen stehen"
 msgid "Ao"
 msgstr "Ao"
 
+msgid "At level 3 a helper restocks the shelves for you."
+msgstr "Ab Stufe 3 füllt ein Helfer die Regale für dich auf."
+
 msgid "Atmosphere %d"
 msgstr "Stimmung %d"
 
 msgid "Azuki beans"
 msgstr "Azukibohnen"
+
+msgid "Back"
+msgstr "Zurück"
 
 msgid "Benji"
 msgstr "Benji"
@@ -99,6 +114,9 @@ msgstr "Baumodus: etwas anklicken, um es zu bewegen · G zum Beenden"
 msgid "Buildings can be moved, not stored."
 msgstr "Gebäude kann man versetzen, aber nicht einlagern."
 
+msgid "Buy a decoration in the shop"
+msgstr "Kaufe eine Dekoration im Laden"
+
 msgid "Buy it in the shop first."
 msgstr "Kaufe es zuerst im Laden."
 
@@ -114,6 +132,9 @@ msgstr "Figurentest"
 msgid "Characters"
 msgstr "Figuren"
 
+msgid "Cheap"
+msgstr "Günstig"
+
 msgid "Chickens"
 msgstr "Hühner"
 
@@ -128,6 +149,9 @@ msgstr "Wähle eine Pflanze zum Säen:"
 
 msgid "Choose what to make:"
 msgstr "Wähle, was hergestellt wird:"
+
+msgid "Claim"
+msgstr "Abholen"
 
 msgid "Clear cold nights by the lake"
 msgstr "Klare, kalte Nächte am See"
@@ -152,6 +176,9 @@ msgstr "Demnächst"
 
 msgid "Common"
 msgstr "Gewöhnlich"
+
+msgid "Continue"
+msgstr "Weiterspielen"
 
 msgid "Cow"
 msgstr "Kuh"
@@ -179,6 +206,9 @@ msgstr "Tag %d"
 
 msgid "Day customers"
 msgstr "Gäste am Tag"
+
+msgid "Dear"
+msgstr "Teuer"
 
 msgid "Decorations"
 msgstr "Dekorationen"
@@ -219,6 +249,15 @@ msgstr "Festtage und Schrein-Dekorationen"
 msgid "Field"
 msgstr "Feld"
 
+msgid "Fill 5 merchant boat orders"
+msgstr "Erfülle 5 Händlerboot-Aufträge"
+
+msgid "Fill a merchant boat order"
+msgstr "Erfülle einen Händlerboot-Auftrag"
+
+msgid "Fill the order: %s"
+msgstr "Auftrag erfüllen: %s"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Neblige Morgen, beste Stimmung"
 
@@ -227,6 +266,12 @@ msgstr "Nur bei Vollmond"
 
 msgid "Geta"
 msgstr "Geta"
+
+msgid "Goal complete!"
+msgstr "Ziel erreicht!"
+
+msgid "Goals"
+msgstr "Ziele"
 
 msgid "Golden hour"
 msgstr "Goldene Stunde"
@@ -260,6 +305,9 @@ msgstr "Haru"
 
 msgid "Harvest"
 msgstr "Ernten"
+
+msgid "Harvest 3 fields"
+msgstr "Ernte 3 Felder"
 
 msgid "Hayate"
 msgstr "Hayate"
@@ -360,6 +408,9 @@ msgstr "Kyūsu"
 msgid "Lady Byakko"
 msgstr "Herrin Byakko"
 
+msgid "Language"
+msgstr "Sprache"
+
 msgid "Late night, benches placed"
 msgstr "Spät in der Nacht, wenn Bänke stehen"
 
@@ -384,6 +435,12 @@ msgstr "Echtzeit"
 msgid "Lv %d"
 msgstr "St. %d"
 
+msgid "Make green tea at the tea roaster"
+msgstr "Stelle grünen Tee in der Teerösterei her"
+
+msgid "Make mochi at the sweets kitchen"
+msgstr "Stelle Mochi in der Süßwarenküche her"
+
 msgid "Making %s…"
 msgstr "%s wird hergestellt…"
 
@@ -399,11 +456,23 @@ msgstr "Marktstufe %d!"
 msgid "Masa"
 msgstr "Masa"
 
+msgid "Master volume"
+msgstr "Gesamtlautstärke"
+
 msgid "Matcha"
 msgstr "Matcha"
 
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
+
+msgid "Meet 25 different customers"
+msgstr "Triff 25 verschiedene Kunden"
+
+msgid "Meet 8 different customers"
+msgstr "Triff 8 verschiedene Kunden"
+
+msgid "Merchant boat orders"
+msgstr "Aufträge des Händlerboots"
 
 msgid "Midori-sensei"
 msgstr "Frau Midori"
@@ -441,6 +510,9 @@ msgstr "Morgens, auf Besorgungen"
 msgid "Mountain mist nights"
 msgstr "Nächte mit Bergnebel"
 
+msgid "Music"
+msgstr "Musik"
+
 msgid "Mythic"
 msgstr "Mythisch"
 
@@ -462,6 +534,9 @@ msgstr "Braucht den Fischhändler"
 msgid "Needs the pier"
 msgstr "Braucht den Steg"
 
+msgid "New game"
+msgstr "Neues Spiel"
+
 msgid "Night"
 msgstr "Nacht"
 
@@ -471,6 +546,9 @@ msgstr "Gäste in der Nacht"
 msgid "Nights with many trees/plants"
 msgstr "Nächte mit vielen Bäumen und Pflanzen"
 
+msgid "No orders right now: the boat will bring new ones soon."
+msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kein Platz in den Regalen oder nichts zum Einräumen."
 
@@ -479,6 +557,9 @@ msgstr "Mittags (Mittagspause)"
 
 msgid "Noon, big appetite"
 msgstr "Mittags, großer Hunger"
+
+msgid "Normal"
+msgstr "Normal"
 
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
@@ -519,8 +600,23 @@ msgstr "Nur wenn es regnet"
 msgid "Open the Customer Book (B)"
 msgstr "Gästebuch öffnen (B)"
 
+msgid "Order filled!"
+msgstr "Auftrag erfüllt!"
+
+msgid "Orders"
+msgstr "Aufträge"
+
+msgid "Place 15 decorations"
+msgstr "Stelle 15 Dekorationen auf"
+
+msgid "Place 3 decorations"
+msgstr "Stelle 3 Dekorationen auf"
+
 msgid "Plant"
 msgstr "Säen"
+
+msgid "Plant 3 crops at the farm"
+msgstr "Säe 3 Pflanzen auf dem Hof"
 
 msgid "Pochi"
 msgstr "Pochi"
@@ -528,14 +624,29 @@ msgstr "Pochi"
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Prices:"
+msgstr "Preise:"
+
+msgid "Quit"
+msgstr "Beenden"
+
 msgid "Rainy nights more often"
 msgstr "Öfter in Regennächten"
 
 msgid "Rare"
 msgstr "Selten"
 
+msgid "Reach market level 3"
+msgstr "Erreiche Marktstufe 3"
+
+msgid "Reach market level 6"
+msgstr "Erreiche Marktstufe 6"
+
 msgid "Ready!"
 msgstr "Fertig!"
+
+msgid "Reduce motion"
+msgstr "Bewegung reduzieren"
 
 msgid "Regular"
 msgstr "Stammgast"
@@ -564,8 +675,20 @@ msgstr "Sakura"
 msgid "Sanzo"
 msgstr "Sanzo"
 
+msgid "Sell 3 goods to spirits at night"
+msgstr "Verkaufe nachts 3 Waren an Geister"
+
+msgid "Sell 40 goods"
+msgstr "Verkaufe 40 Waren"
+
+msgid "Sell 5 goods to customers"
+msgstr "Verkaufe 5 Waren an Kunden"
+
 msgid "Setsubun festival more often"
 msgstr "Öfter zum Setsubun-Fest"
+
+msgid "Settings"
+msgstr "Einstellungen"
 
 msgid "Shizu"
 msgstr "Shizu"
@@ -585,6 +708,9 @@ msgstr "Ausverkauft"
 msgid "Sota"
 msgstr "Sota"
 
+msgid "Sounds"
+msgstr "Geräusche"
+
 msgid "Soybeans"
 msgstr "Sojabohnen"
 
@@ -599,6 +725,9 @@ msgstr "Bestand %d"
 
 msgid "Stock %s (%d)"
 msgstr "%s einräumen (%d)"
+
+msgid "Stock 5 goods on the market's shelves"
+msgstr "Räume 5 Waren in die Marktregale"
 
 msgid "Store levels (preview)"
 msgstr "Ladenstufen (Vorschau)"
@@ -636,6 +765,9 @@ msgstr "Teehaus"
 msgid "The Lantern Ferryman"
 msgstr "Der Laternenfährmann"
 
+msgid "The merchant boat buys whole orders for a good price."
+msgstr "Das Händlerboot kauft ganze Aufträge zu einem guten Preis."
+
 msgid "The shelves are empty: customers leave without buying."
 msgstr "Die Regale sind leer: Kunden gehen, ohne zu kaufen."
 
@@ -668,6 +800,12 @@ msgstr "Ungewöhnlich"
 
 msgid "Unlocks at a higher market level."
 msgstr "Wird auf einer höheren Marktstufe freigeschaltet."
+
+msgid "Upgrade 5 times"
+msgstr "Verbessere 5 Mal"
+
+msgid "Upgrade a building"
+msgstr "Verbessere ein Gebäude"
 
 msgid "Upgrade to level %d: %d銭"
 msgstr "Auf Stufe %d verbessern: %d銭"
@@ -711,6 +849,15 @@ msgstr "Yuki"
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
 
+msgid "cheap (more buy)"
+msgstr "günstig (mehr Käufe)"
+
+msgid "dear (more each)"
+msgstr "teuer (mehr pro Stück)"
+
+msgid "normal"
+msgstr "normal"
+
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"
 
@@ -719,3 +866,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "ひびの市"
+msgstr "ひびの市"

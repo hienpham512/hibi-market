@@ -20,6 +20,7 @@ var _book: CustomerBook
 func _ready() -> void:
 	layer = CanvasLayer.new()
 	layer.name = "MenuLayer"
+	layer.layer = 25  # (the Customer Book opens over the game's HUD and the place switch)
 	add_child(layer)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override(&"panel", UiStyle.window_frame())
@@ -138,8 +139,16 @@ func open_book() -> void:
 	var market := place as MarketBase
 	var profiles: Array[CustomerProfile] = market.visitors.profiles if market != null and market.visitors != null \
 		else RarityTest.load_profiles()
-	_book = CustomerBook.create(CustomerBookState.demo(profiles))
+	var state: CustomerBookState
+	if place.game != null:  # (the player's own book: who they have met)
+		state = CustomerBookState.new()
+		for id: Variant in place.game.met:
+			state.meet(StringName(id), int(place.game.met[id]))
+	else:
+		state = CustomerBookState.demo(profiles)
+	_book = CustomerBook.create(state)
 	_book.profiles = profiles
+	_book.debug_tools = place.game == null  # (the player's own book has no developer buttons)
 	layer.add_child(_book)
 
 

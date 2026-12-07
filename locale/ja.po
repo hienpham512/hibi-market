@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "%s  %d/%d"
+msgstr "%s  %d/%d"
+
 msgid "%s is growing."
 msgstr "%sが育っています。"
 
@@ -14,6 +17,9 @@ msgstr "%sができました！"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
+
+msgid "A helper restocks these shelves from the storehouse."
+msgstr "お手伝いさんが蔵から棚を補充してくれます。"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "伝説のお客さまがいらっしゃいました：%s"
@@ -54,6 +60,9 @@ msgstr "すべて"
 msgid "All customers %d/%d"
 msgstr "すべてのお客さま %d/%d"
 
+msgid "All done for now!"
+msgstr "今はすべて達成！"
+
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
@@ -78,11 +87,17 @@ msgstr "どの夜でも、提灯を置くと"
 msgid "Ao"
 msgstr "青鬼"
 
+msgid "At level 3 a helper restocks the shelves for you."
+msgstr "レベル3でお手伝いさんが棚を補充してくれます。"
+
 msgid "Atmosphere %d"
 msgstr "雰囲気 %d"
 
 msgid "Azuki beans"
 msgstr "小豆"
+
+msgid "Back"
+msgstr "戻る"
 
 msgid "Benji"
 msgstr "弁二"
@@ -99,6 +114,9 @@ msgstr "建築モード：動かす物をクリック · Gで終了"
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
 
+msgid "Buy a decoration in the shop"
+msgstr "お店で飾りを買う"
+
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
 
@@ -114,6 +132,9 @@ msgstr "キャストテスト"
 msgid "Characters"
 msgstr "キャラクター"
 
+msgid "Cheap"
+msgstr "安く"
+
 msgid "Chickens"
 msgstr "ニワトリ"
 
@@ -128,6 +149,9 @@ msgstr "植える作物を選んでください："
 
 msgid "Choose what to make:"
 msgstr "作るものを選んでください："
+
+msgid "Claim"
+msgstr "受け取る"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
@@ -152,6 +176,9 @@ msgstr "準備中"
 
 msgid "Common"
 msgstr "並"
+
+msgid "Continue"
+msgstr "つづきから"
 
 msgid "Cow"
 msgstr "ウシ"
@@ -179,6 +206,9 @@ msgstr "%d日目"
 
 msgid "Day customers"
 msgstr "昼のお客さま"
+
+msgid "Dear"
+msgstr "高く"
 
 msgid "Decorations"
 msgstr "飾り"
@@ -219,6 +249,15 @@ msgstr "祭りの日と神社の飾り"
 msgid "Field"
 msgstr "畑"
 
+msgid "Fill 5 merchant boat orders"
+msgstr "商い船の注文を5回こなす"
+
+msgid "Fill a merchant boat order"
+msgstr "商い船の注文をこなす"
+
+msgid "Fill the order: %s"
+msgstr "注文に応える：%s"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
 
@@ -227,6 +266,12 @@ msgstr "満月の夜だけ"
 
 msgid "Geta"
 msgstr "下駄"
+
+msgid "Goal complete!"
+msgstr "目標達成！"
+
+msgid "Goals"
+msgstr "目標"
 
 msgid "Golden hour"
 msgstr "夕暮れ"
@@ -260,6 +305,9 @@ msgstr "春"
 
 msgid "Harvest"
 msgstr "収穫"
+
+msgid "Harvest 3 fields"
+msgstr "畑を3回収穫する"
 
 msgid "Hayate"
 msgstr "疾風"
@@ -360,6 +408,9 @@ msgstr "急須"
 msgid "Lady Byakko"
 msgstr "白狐さま"
 
+msgid "Language"
+msgstr "言語"
+
 msgid "Late night, benches placed"
 msgstr "夜更け、ベンチを置くと"
 
@@ -384,6 +435,12 @@ msgstr "実時間"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Make green tea at the tea roaster"
+msgstr "焙じ茶工房で緑茶を作る"
+
+msgid "Make mochi at the sweets kitchen"
+msgstr "菓子工房で餅を作る"
+
 msgid "Making %s…"
 msgstr "%sを作っています…"
 
@@ -399,11 +456,23 @@ msgstr "市場レベル %d！"
 msgid "Masa"
 msgstr "政"
 
+msgid "Master volume"
+msgstr "全体の音量"
+
 msgid "Matcha"
 msgstr "抹茶"
 
 msgid "Matsuri-san"
 msgstr "祭さん"
+
+msgid "Meet 25 different customers"
+msgstr "25人のお客さんに出会う"
+
+msgid "Meet 8 different customers"
+msgstr "8人のお客さんに出会う"
+
+msgid "Merchant boat orders"
+msgstr "商い船の注文"
 
 msgid "Midori-sensei"
 msgstr "翠先生"
@@ -441,6 +510,9 @@ msgstr "朝、おつかい"
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
 
+msgid "Music"
+msgstr "音楽"
+
 msgid "Mythic"
 msgstr "幻"
 
@@ -462,6 +534,9 @@ msgstr "魚屋が必要"
 msgid "Needs the pier"
 msgstr "桟橋が必要"
 
+msgid "New game"
+msgstr "はじめから"
+
 msgid "Night"
 msgstr "夜"
 
@@ -471,6 +546,9 @@ msgstr "夜のお客さま"
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
+msgid "No orders right now: the boat will bring new ones soon."
+msgstr "今は注文がありません。船がまたすぐ持ってきます。"
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
@@ -479,6 +557,9 @@ msgstr "お昼（昼休み）"
 
 msgid "Noon, big appetite"
 msgstr "お昼、大食い"
+
+msgid "Normal"
+msgstr "ふつう"
 
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
@@ -519,8 +600,23 @@ msgstr "雨の日だけ"
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
 
+msgid "Order filled!"
+msgstr "注文完了！"
+
+msgid "Orders"
+msgstr "注文"
+
+msgid "Place 15 decorations"
+msgstr "飾りを15個置く"
+
+msgid "Place 3 decorations"
+msgstr "飾りを3個置く"
+
 msgid "Plant"
 msgstr "植える"
+
+msgid "Plant 3 crops at the farm"
+msgstr "畑に作物を3つ植える"
 
 msgid "Pochi"
 msgstr "ポチ"
@@ -528,14 +624,29 @@ msgstr "ポチ"
 msgid "Ponkichi"
 msgstr "ぽん吉"
 
+msgid "Prices:"
+msgstr "値段："
+
+msgid "Quit"
+msgstr "おわる"
+
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
 
 msgid "Rare"
 msgstr "珍"
 
+msgid "Reach market level 3"
+msgstr "市場レベル3にする"
+
+msgid "Reach market level 6"
+msgstr "市場レベル6にする"
+
 msgid "Ready!"
 msgstr "できた！"
+
+msgid "Reduce motion"
+msgstr "動きを減らす"
 
 msgid "Regular"
 msgstr "常連"
@@ -564,8 +675,20 @@ msgstr "さくら"
 msgid "Sanzo"
 msgstr "三蔵"
 
+msgid "Sell 3 goods to spirits at night"
+msgstr "夜に妖怪へ品物を3つ売る"
+
+msgid "Sell 40 goods"
+msgstr "品物を40個売る"
+
+msgid "Sell 5 goods to customers"
+msgstr "お客さんに品物を5つ売る"
+
 msgid "Setsubun festival more often"
 msgstr "節分によく来る"
+
+msgid "Settings"
+msgstr "設定"
 
 msgid "Shizu"
 msgstr "静"
@@ -585,6 +708,9 @@ msgstr "売り切れ"
 msgid "Sota"
 msgstr "颯太"
 
+msgid "Sounds"
+msgstr "効果音"
+
 msgid "Soybeans"
 msgstr "大豆"
 
@@ -599,6 +725,9 @@ msgstr "在庫 %d"
 
 msgid "Stock %s (%d)"
 msgstr "%sを並べる（%d）"
+
+msgid "Stock 5 goods on the market's shelves"
+msgstr "市場の棚に品物を5つ並べる"
 
 msgid "Store levels (preview)"
 msgstr "店のレベル（プレビュー）"
@@ -636,6 +765,9 @@ msgstr "茶屋"
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
+msgid "The merchant boat buys whole orders for a good price."
+msgstr "商い船は注文ごとまとめて、良い値で買ってくれます。"
+
 msgid "The shelves are empty: customers leave without buying."
 msgstr "棚が空っぽです。お客さんは何も買わずに帰ってしまいます。"
 
@@ -668,6 +800,12 @@ msgstr "稀"
 
 msgid "Unlocks at a higher market level."
 msgstr "市場レベルが上がると解放されます。"
+
+msgid "Upgrade 5 times"
+msgstr "5回強化する"
+
+msgid "Upgrade a building"
+msgstr "建物を強化する"
 
 msgid "Upgrade to level %d: %d銭"
 msgstr "レベル %d に強化：%d銭"
@@ -711,6 +849,15 @@ msgstr "雪"
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
 
+msgid "cheap (more buy)"
+msgstr "安い（よく売れる）"
+
+msgid "dear (more each)"
+msgstr "高い（1つあたり多く）"
+
+msgid "normal"
+msgstr "ふつう"
+
 msgid "Ōmagatoki"
 msgstr "逢魔時"
 
@@ -719,3 +866,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "ひびの市"
+msgstr "ひびの市"

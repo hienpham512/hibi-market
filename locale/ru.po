@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%s  %d/%d"
+msgstr "%s  %d/%d"
+
 msgid "%s is growing."
 msgstr "%s растёт."
 
@@ -14,6 +17,9 @@ msgstr "%s готово!"
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
+
+msgid "A helper restocks these shelves from the storehouse."
+msgstr "Помощник пополняет эти полки со склада."
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
@@ -54,6 +60,9 @@ msgstr "Все"
 msgid "All customers %d/%d"
 msgstr "Все гости %d/%d"
 
+msgid "All done for now!"
+msgstr "Пока всё сделано!"
+
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
@@ -78,11 +87,17 @@ msgstr "В любую ночь, если есть фонари"
 msgid "Ao"
 msgstr "Ао"
 
+msgid "At level 3 a helper restocks the shelves for you."
+msgstr "На 3-м уровне помощник сам пополняет полки."
+
 msgid "Atmosphere %d"
 msgstr "Атмосфера %d"
 
 msgid "Azuki beans"
 msgstr "Фасоль адзуки"
+
+msgid "Back"
+msgstr "Назад"
 
 msgid "Benji"
 msgstr "Бэндзи"
@@ -99,6 +114,9 @@ msgstr "Режим строительства: нажмите на предме�
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
 
+msgid "Buy a decoration in the shop"
+msgstr "Купите украшение в лавке"
+
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
 
@@ -114,6 +132,9 @@ msgstr "Проверка персонажей"
 msgid "Characters"
 msgstr "Персонажи"
 
+msgid "Cheap"
+msgstr "Дёшево"
+
 msgid "Chickens"
 msgstr "Курочки"
 
@@ -128,6 +149,9 @@ msgstr "Выберите, что посадить:"
 
 msgid "Choose what to make:"
 msgstr "Выберите, что приготовить:"
+
+msgid "Claim"
+msgstr "Забрать"
 
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
@@ -152,6 +176,9 @@ msgstr "Скоро"
 
 msgid "Common"
 msgstr "Обычный"
+
+msgid "Continue"
+msgstr "Продолжить"
 
 msgid "Cow"
 msgstr "Корова"
@@ -179,6 +206,9 @@ msgstr "День %d"
 
 msgid "Day customers"
 msgstr "Дневные гости"
+
+msgid "Dear"
+msgstr "Дорого"
 
 msgid "Decorations"
 msgstr "Украшения"
@@ -219,6 +249,15 @@ msgstr "Праздники и украшения святилища"
 msgid "Field"
 msgstr "Поле"
 
+msgid "Fill 5 merchant boat orders"
+msgstr "Выполните 5 заказов торговой лодки"
+
+msgid "Fill a merchant boat order"
+msgstr "Выполните заказ торговой лодки"
+
+msgid "Fill the order: %s"
+msgstr "Выполнить заказ: %s"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
 
@@ -227,6 +266,12 @@ msgstr "Только в полнолуние"
 
 msgid "Geta"
 msgstr "Гэта"
+
+msgid "Goal complete!"
+msgstr "Цель выполнена!"
+
+msgid "Goals"
+msgstr "Цели"
 
 msgid "Golden hour"
 msgstr "Золотой час"
@@ -260,6 +305,9 @@ msgstr "Хару"
 
 msgid "Harvest"
 msgstr "Собрать"
+
+msgid "Harvest 3 fields"
+msgstr "Соберите урожай с 3 полей"
 
 msgid "Hayate"
 msgstr "Хаятэ"
@@ -360,6 +408,9 @@ msgstr "Кюсу"
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
 
+msgid "Language"
+msgstr "Язык"
+
 msgid "Late night, benches placed"
 msgstr "Поздней ночью, если есть скамейки"
 
@@ -384,6 +435,12 @@ msgstr "Реальное время"
 msgid "Lv %d"
 msgstr "Ур. %d"
 
+msgid "Make green tea at the tea roaster"
+msgstr "Сделайте зелёный чай в обжарке"
+
+msgid "Make mochi at the sweets kitchen"
+msgstr "Сделайте моти на кухне сладостей"
+
 msgid "Making %s…"
 msgstr "Готовится: %s…"
 
@@ -399,11 +456,23 @@ msgstr "Уровень рынка %d!"
 msgid "Masa"
 msgstr "Маса"
 
+msgid "Master volume"
+msgstr "Общая громкость"
+
 msgid "Matcha"
 msgstr "Матча"
 
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
+
+msgid "Meet 25 different customers"
+msgstr "Встретьте 25 разных покупателей"
+
+msgid "Meet 8 different customers"
+msgstr "Встретьте 8 разных покупателей"
+
+msgid "Merchant boat orders"
+msgstr "Заказы торговой лодки"
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
@@ -441,6 +510,9 @@ msgstr "По утрам, с поручениями"
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
 
+msgid "Music"
+msgstr "Музыка"
+
 msgid "Mythic"
 msgstr "Мифический"
 
@@ -462,6 +534,9 @@ msgstr "Нужна рыбная лавка"
 msgid "Needs the pier"
 msgstr "Нужен причал"
 
+msgid "New game"
+msgstr "Новая игра"
+
 msgid "Night"
 msgstr "Ночь"
 
@@ -471,6 +546,9 @@ msgstr "Ночные гости"
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
+msgid "No orders right now: the boat will bring new ones soon."
+msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
@@ -479,6 +557,9 @@ msgstr "В полдень (обеденный перерыв)"
 
 msgid "Noon, big appetite"
 msgstr "В полдень, большой аппетит"
+
+msgid "Normal"
+msgstr "Обычно"
 
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
@@ -519,8 +600,23 @@ msgstr "Только в дождь"
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
 
+msgid "Order filled!"
+msgstr "Заказ выполнен!"
+
+msgid "Orders"
+msgstr "Заказы"
+
+msgid "Place 15 decorations"
+msgstr "Поставьте 15 украшений"
+
+msgid "Place 3 decorations"
+msgstr "Поставьте 3 украшения"
+
 msgid "Plant"
 msgstr "Посадить"
+
+msgid "Plant 3 crops at the farm"
+msgstr "Посадите 3 растения на ферме"
 
 msgid "Pochi"
 msgstr "Поти"
@@ -528,14 +624,29 @@ msgstr "Поти"
 msgid "Ponkichi"
 msgstr "Понкити"
 
+msgid "Prices:"
+msgstr "Цены:"
+
+msgid "Quit"
+msgstr "Выйти"
+
 msgid "Rainy nights more often"
 msgstr "Чаще в дождливые ночи"
 
 msgid "Rare"
 msgstr "Редкий"
 
+msgid "Reach market level 3"
+msgstr "Достигните 3-го уровня рынка"
+
+msgid "Reach market level 6"
+msgstr "Достигните 6-го уровня рынка"
+
 msgid "Ready!"
 msgstr "Готово!"
+
+msgid "Reduce motion"
+msgstr "Меньше движения"
 
 msgid "Regular"
 msgstr "Завсегдатай"
@@ -564,8 +675,20 @@ msgstr "Сакура"
 msgid "Sanzo"
 msgstr "Сандзо"
 
+msgid "Sell 3 goods to spirits at night"
+msgstr "Продайте ночью 3 товара духам"
+
+msgid "Sell 40 goods"
+msgstr "Продайте 40 товаров"
+
+msgid "Sell 5 goods to customers"
+msgstr "Продайте покупателям 5 товаров"
+
 msgid "Setsubun festival more often"
 msgstr "Чаще на празднике Сэцубун"
+
+msgid "Settings"
+msgstr "Настройки"
 
 msgid "Shizu"
 msgstr "Сидзу"
@@ -585,6 +708,9 @@ msgstr "Распродано"
 msgid "Sota"
 msgstr "Сота"
 
+msgid "Sounds"
+msgstr "Звуки"
+
 msgid "Soybeans"
 msgstr "Соевые бобы"
 
@@ -599,6 +725,9 @@ msgstr "Запас %d"
 
 msgid "Stock %s (%d)"
 msgstr "Выставить %s (%d)"
+
+msgid "Stock 5 goods on the market's shelves"
+msgstr "Выставьте 5 товаров на полки рынка"
 
 msgid "Store levels (preview)"
 msgstr "Уровни лавок (предпросмотр)"
@@ -636,6 +765,9 @@ msgstr "Чайная"
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
 
+msgid "The merchant boat buys whole orders for a good price."
+msgstr "Торговая лодка покупает заказы целиком по хорошей цене."
+
 msgid "The shelves are empty: customers leave without buying."
 msgstr "Полки пусты: покупатели уходят ни с чем."
 
@@ -668,6 +800,12 @@ msgstr "Необычный"
 
 msgid "Unlocks at a higher market level."
 msgstr "Откроется на более высоком уровне рынка."
+
+msgid "Upgrade 5 times"
+msgstr "Улучшите 5 раз"
+
+msgid "Upgrade a building"
+msgstr "Улучшите здание"
 
 msgid "Upgrade to level %d: %d銭"
 msgstr "Улучшить до уровня %d: %d銭"
@@ -711,6 +849,15 @@ msgstr "Юки"
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"
 
+msgid "cheap (more buy)"
+msgstr "дёшево (покупают чаще)"
+
+msgid "dear (more each)"
+msgstr "дорого (больше за штуку)"
+
+msgid "normal"
+msgstr "обычно"
+
 msgid "Ōmagatoki"
 msgstr "Омагатоки"
 
@@ -719,3 +866,6 @@ msgstr "▶"
 
 msgid "◀"
 msgstr "◀"
+
+msgid "ひびの市"
+msgstr "ひびの市"

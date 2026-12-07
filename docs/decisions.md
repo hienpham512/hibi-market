@@ -504,3 +504,18 @@ game to be playable at the basics".
   rarer visitors), customers buy from the stores' shelves (coins by day, kitsunebi at night), other businesses tip,
   upgrades cost coins and kitsunebi and play the light moment. Data: data/items, data/recipes (economy.md, times
   shortened). (The owner for what; Claude for how.)
+
+## D68 — Goals, orders, prices, helpers, the player's Customer Book, sounds, a title screen (7 Dec)
+The owner: "continue, don't stop, finish the game". The pieces that make the first playable a game to play:
+- **Goals** (data/goals, `tools/data/goals_data.py`): 19, the first ten teaching the loop in order; the HUD shows
+  the next three; claiming is a request (`claim_goal`).
+- **Merchant boat orders**: up to 3 at a time, made from unlocked goods; a whole order from the storehouse for about
+  1.6× its value (`fill_order`); a new one 20–45 s later.
+- **Prices**: each store cheap / normal / dear (pays 0.8 / 1.0 / 1.3; fewer customers buy when dear).
+- **Helpers**: a store at level 3 or more restocks its shelves from the storehouse by itself.
+- **The Customer Book** is the player's own: everyone who has come, how often (meeting counts for goals). The
+  developer buttons only outside play.
+- **Sounds** made in code (coin, harvest pop, upgrade chime, placing knock, fanfare, the boat's bell) until real
+  recordings exist; played only after an accepted answer (rule 7).
+- **Title screen**: Continue / New game / Settings (language, volumes, reduce motion) / Quit, the market turning
+  behind. Scripted captures and playtests save to `user://test_saves/` and never touch the player's save.

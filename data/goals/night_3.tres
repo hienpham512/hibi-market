@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"night_3"
+order = 9
+text = "Sell 3 goods to spirits at night"
+kind = &"sell_night"
+target = 3
+coins = 0
+fox = 8
+xp = 12

@@ -1,0 +1,98 @@
+class_name TitleOverlay
+extends CanvasLayer
+## The title screen over the market (a view only): the game's name, Continue (with a save), New game, Settings
+## (language, volumes, reduced motion) and Quit. The market turns slowly behind it. It asks; the main scene acts.
+
+signal continue_pressed
+signal new_game_pressed
+
+var has_save: bool = false
+var _main: VBoxContainer
+var _settings: VBoxContainer
+
+
+func _ready() -> void:
+	layer = 60
+	var shade := ColorRect.new()
+	shade.color = Color(0.1, 0.08, 0.12, 0.25)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(shade)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override(&"panel", UiStyle.window_frame(18))
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -170
+	panel.offset_right = 170
+	panel.offset_top = -170
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 8)
+	panel.add_child(col)
+	var title: Label = UiStyle.title("HIBI Market", 26)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(title)
+	var jp: Label = UiStyle.label("ひびの市", 14, UiStyle.MUTED)
+	jp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	jp.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(jp)
+	_main = VBoxContainer.new()
+	_main.add_theme_constant_override(&"separation", 6)
+	col.add_child(_main)
+	_settings = VBoxContainer.new()
+	_settings.add_theme_constant_override(&"separation", 6)
+	_settings.visible = false
+	col.add_child(_settings)
+	_build_main()
+	_build_settings()
+
+
+func _build_main() -> void:
+	if has_save:
+		_main.add_child(_big(tr("Continue"), func() -> void: continue_pressed.emit()))
+	_main.add_child(_big(tr("New game"), func() -> void: new_game_pressed.emit()))
+	_main.add_child(_big(tr("Settings"), func() -> void:
+		_main.visible = false
+		_settings.visible = true))
+	_main.add_child(_big(tr("Quit"), func() -> void: get_tree().quit()))
+
+
+func _build_settings() -> void:
+	_settings.add_child(UiStyle.label(tr("Language"), 10, UiStyle.MUTED))
+	var langs := OptionButton.new()
+	for code: String in GameLanguage.SUPPORTED:
+		langs.add_item(String(GameLanguage.NAMES.get(code, code)))
+		if code == GameLanguage.current():
+			langs.select(langs.item_count - 1)
+	langs.item_selected.connect(func(i: int) -> void: GameLanguage.set_language(GameLanguage.SUPPORTED[i]))
+	_settings.add_child(langs)
+	for pair: Array in [[tr("Music"), Audio.MUSIC], [tr("Sounds"), Audio.SFX], [tr("Master volume"), Audio.MASTER]]:
+		_settings.add_child(UiStyle.label(pair[0], 10, UiStyle.MUTED))
+		var s := HSlider.new()
+		s.min_value = 0.0
+		s.max_value = 1.0
+		s.step = 0.05
+		s.value = Audio.DEFAULT_VOLUMES.get(pair[1], 0.7)
+		var bus: StringName = pair[1]
+		s.value_changed.connect(func(v: float) -> void: Audio.set_volume(bus, v))
+		_settings.add_child(s)
+	var motion := CheckBox.new()
+	motion.text = tr("Reduce motion")
+	motion.button_pressed = UiMotion.is_reduced()
+	motion.toggled.connect(func(on: bool) -> void: UiMotion.set_reduced(on))
+	_settings.add_child(motion)
+	_settings.add_child(_big(tr("Back"), func() -> void:
+		_settings.visible = false
+		_main.visible = true))
+
+
+func _big(text: String, action: Callable) -> Button:
+	var b: Button = UiStyle.button(text, 13)
+	b.custom_minimum_size = Vector2(240, 38)
+	b.focus_mode = Control.FOCUS_ALL
+	b.pressed.connect(action)
+	return b

@@ -14,6 +14,11 @@ extends RefCounted
 ##   buy_decor {model, cost}          a decoration or stall into the player's inventory
 ##   use_decor {model} / store_decor {model}   placed from / back into the inventory
 
+## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
+const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
+## And to whether a customer buys at all.
+const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
+
 var game: GameState
 
 
@@ -24,7 +29,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -52,6 +57,7 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"not_enough_coins")
 	game.coins -= crop.seed_cost
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
+	game.record(&"plant")
 	return _ok()
 
 
@@ -74,6 +80,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.fields.erase(field)
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
+	game.record(&"harvest")
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": crop.harvest}
 	return out
@@ -120,6 +127,8 @@ func _collect(r: BackendRequest) -> BackendResult:
 	game.add_item(recipe.output, recipe.output_count)
 	var product: ItemData = game.items.get(recipe.output) as ItemData
 	game.add_xp(product.xp * 2 if product != null else 2)
+	game.record(&"collect")
+	game.record(StringName("make_" + String(recipe.output)))
 	var out := _ok()
 	out.data = {"item": String(recipe.output), "count": recipe.output_count}
 	return out
@@ -140,6 +149,7 @@ func _stock(r: BackendRequest) -> BackendResult:
 	var shelf: Dictionary = game.stock.get(store, {})
 	shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + n
 	game.stock[store] = shelf
+	game.record(&"stock", n)
 	return _ok()
 
 
@@ -157,7 +167,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 		shelf.erase(key)
 	game.stock[store] = shelf
 	var night: bool = bool(r.payload.get("night", false))
-	var spend: float = float(r.payload.get("spend", 1.0))
+	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[int(game.prices.get(store, 0)) + 1]
 	var paid: int
 	if night:
 		paid = maxi(1, int(round(item.fox_price() * spend)))
@@ -167,6 +177,9 @@ func _sell(r: BackendRequest) -> BackendResult:
 		game.coins += paid
 	game.add_xp(1)
 	game.sold_today += 1
+	game.record(&"sell")
+	if night:
+		game.record(&"sell_night")
 	var out := _ok()
 	out.data = {"item": key, "paid": paid, "night": night}
 	return out
@@ -197,6 +210,7 @@ func _upgrade(r: BackendRequest) -> BackendResult:
 	game.fox -= int(cost.fox)
 	game.building_levels[key] = at + 1
 	game.add_xp(10 * at)
+	game.record(&"upgrade")
 	return _ok()
 
 
@@ -209,6 +223,7 @@ func _buy_decor(r: BackendRequest) -> BackendResult:
 		return _no(&"not_enough_coins")
 	game.coins -= cost
 	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
+	game.record(&"buy_decor")
 	return _ok()
 
 
@@ -219,6 +234,7 @@ func _use_decor(r: BackendRequest) -> BackendResult:
 	game.decor_owned[model] = int(game.decor_owned[model]) - 1
 	if int(game.decor_owned[model]) <= 0:
 		game.decor_owned.erase(model)
+	game.record(&"place_decor")
 	return _ok()
 
 
@@ -227,4 +243,54 @@ func _store_decor(r: BackendRequest) -> BackendResult:
 	if model.is_empty():
 		return _no(&"bad_request")
 	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
+	return _ok()
+
+
+## A goal's reward, once its count is reached (GoalData: data/goals).
+func _claim_goal(r: BackendRequest) -> BackendResult:
+	var goal := load("res://data/goals/%s.tres" % String(r.payload.get("goal", ""))) as GoalData
+	if goal == null or game.goals_done.has(String(goal.id)):
+		return _no(&"bad_request")
+	if int(game.goal_progress.get(String(goal.id), 0)) < goal.target:
+		return _no(&"not_ready")
+	game.goals_done.append(String(goal.id))
+	game.coins += goal.coins
+	game.fox += goal.fox
+	game.add_xp(goal.xp)
+	var out := _ok()
+	out.data = {"coins": goal.coins, "fox": goal.fox, "xp": goal.xp}
+	return out
+
+
+## The merchant boat's order: all its goods from the storehouse at once, its reward paid.
+func _fill_order(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("order", ""))
+	var order: Dictionary = {}
+	for o: Variant in game.orders:
+		if String((o as Dictionary).id) == id:
+			order = o
+	if order.is_empty():
+		return _no(&"bad_request")
+	for item: Variant in order.items:
+		if game.count(StringName(item)) < int(order.items[item]):
+			return _no(&"missing_ingredients")
+	for item: Variant in order.items:
+		game.add_item(StringName(item), -int(order.items[item]))
+	game.orders.erase(order)
+	game.coins += int(order.coins)
+	game.fox += int(order.fox)
+	game.add_xp(int(order.xp))
+	game.next_order_at = game.now() + 45
+	game.record(&"order")
+	var out := _ok()
+	out.data = {"coins": int(order.coins), "fox": int(order.fox)}
+	return out
+
+
+func _set_price(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var setting: int = clampi(int(r.payload.get("setting", 0)), -1, 1)
+	if store.is_empty():
+		return _no(&"bad_request")
+	game.prices[store] = setting
 	return _ok()

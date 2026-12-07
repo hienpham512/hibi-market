@@ -119,6 +119,11 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		plan.append({"go": Vector3(p.x, 0, p.y)})
 	plan.append({"gone": true})
 	market.present_ids[data.id] = c
+	if market.game != null:  # (the Customer Book: who has come, how often)
+		var key := String(profile.id)
+		if not market.game.met.has(key):
+			market.game.record(&"meet")
+		market.game.met[key] = int(market.game.met.get(key, 0)) + 1
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
 	_present(profile, c)
 	_start_step(c, walking[c])

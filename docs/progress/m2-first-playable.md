@@ -18,6 +18,11 @@ Play (F5) opens the market. 畑 / 市 at the top (or Tab, F1, F2) switch between
 - Market level rises with XP from harvests, making and selling; it unlocks crops, recipes, decorations, stalls.
 - Saved automatically (every 20 s and on quit) to `user://saves/main.json`.
 
+## Added in D68
+- Goals (left of the screen: Claim when done), merchant boat orders (Orders button), cheap / normal / dear prices
+  per store, helpers that restock at store level 3, the player's own Customer Book (market menu), sounds, the title
+  screen (Continue / New game / Settings / Quit).
+
 ## What is in
 GameState, MarketRules, GamePlay, BuildMode, DecorCatalog (`src/features/economy/`), GameHud and ActionPanel
 (`src/ui/game/`), item and recipe data (`tools/data/economy_data.py`), the catalogue (`tools/data/catalog_data.py`),
@@ -27,10 +32,10 @@ loop with a fixed clock, a request applied once, saving). A scripted playtest th
 
 ## Honest gaps
 - Balancing is a first guess (times shortened from economy.md so a session shows the loop).
-- No helpers / automatic stores, no price setting, no orders or merchant boat yet; tips from other businesses are a
-  flat formula.
+- The merchant boat is a menu, not yet a boat that docks; tips from other businesses are a flat formula.
 - Build mode: no grid overlay, no undo, buildings can't be stored, overlap is a simple distance check; the original
   layout's townhouses can be moved but not removed.
 - Catalogue names (shop entries) are English only; the rest of the new UI is in all 9 languages.
-- The farm hands, crowd and visitors don't react to the player's actions yet; no sounds for actions yet.
+- The farm hands, crowd and visitors don't react to the player's actions yet; the sounds are made in code
+  (placeholders), there is no music yet.
 - Night: spirits pay kitsunebi; the switch between day and night follows the game clock (24 real minutes a day).

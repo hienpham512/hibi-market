@@ -21,6 +21,12 @@ func run(on: Places, to_folder: String) -> void:
 	await _wait(1.0)
 	var market := places.places[&"market"] as MarketBase
 	market.set_hour(10.0)
+	var title := TitleOverlay.new()
+	title.has_save = true
+	places.add_child(title)
+	await _view(market, Vector3(0, 0, -20), 0.9, 0)
+	await _shot("t00_title")
+	title.queue_free()
 	await _view(market, Vector3(0, 0, -6), 0.45, 0)
 	await _shot("t01_market_start")
 	places.switch_to(&"farm")
@@ -55,6 +61,12 @@ func run(on: Places, to_folder: String) -> void:
 		var r: BackendResult = await play.ask(&"harvest", {"field": GamePlay.field_key(i)})
 		_log("harvest %d: %s" % [i, r.accepted])
 	_log("storehouse after harvest: %s" % game.storehouse)
+	await _wait(0.4)
+	await _shot("t05b_goals_ready")
+	for g: GoalData in play.goals.duplicate():
+		if int(game.goal_progress.get(String(g.id), 0)) >= g.target and not game.goals_done.has(String(g.id)):
+			await play._claim(g)
+	_log("goals claimed: %s, coins %d" % [game.goals_done, game.coins])
 	# the sweets kitchen: mochi
 	var kitchen: BuildingSlot = farm.layout.building(&"sweets_kitchen")
 	play.open_workshop(farm, kitchen)
@@ -109,6 +121,27 @@ func run(on: Places, to_folder: String) -> void:
 	await _wait(0.8)
 	await _shot("t13_upgrade_moment")
 	play.hud.panel.hide_panel()
+	# the merchant boat's orders: one filled from the storehouse
+	game.next_order_at = 0
+	play._refill_orders()
+	game.next_order_at = 0
+	play._refill_orders()
+	for item: Variant in (game.orders[0] as Dictionary).items:
+		game.add_item(StringName(item), int(game.orders[0].items[item]))
+	play.open_orders()
+	await _wait(0.5)
+	await _shot("t13b_orders")
+	var filled: BackendResult = await play.ask(&"fill_order", {"order": String(game.orders[0].id)})
+	_log("order filled: %s, orders left %d" % [filled.accepted, game.orders.size()])
+	play.hud.panel.hide_panel()
+	# the Customer Book from who came
+	market.menu.open_book()
+	await _wait(0.8)
+	await _shot("t13c_book")
+	_log("customers met: %d" % game.met.size())
+	for c: Node in market.menu.layer.get_children():
+		if c is CustomerBook:
+			c.queue_free()
 	# the shop and build mode: buy a lantern string and a cherry tree, place them
 	play.open_shop()
 	await _wait(0.5)

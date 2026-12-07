@@ -7,6 +7,7 @@ extends CanvasLayer
 signal storehouse_pressed
 signal shop_pressed
 signal build_pressed
+signal orders_pressed
 
 var game: GameState
 var panel: ActionPanel
@@ -18,6 +19,7 @@ var _atmos: Label
 var _toast: Label
 var _hint: Label
 var _toast_t: float = 0.0
+var _goals: PanelContainer
 
 
 func _ready() -> void:
@@ -52,7 +54,8 @@ func _ready() -> void:
 	tools.offset_left = 12
 	tools.offset_top = -46
 	add_child(tools)
-	for pair: Array in [[tr("Storehouse"), storehouse_pressed], [tr("Shop"), shop_pressed], [tr("Build (G)"), build_pressed]]:
+	for pair: Array in [[tr("Storehouse"), storehouse_pressed], [tr("Orders"), orders_pressed], [tr("Shop"), shop_pressed],
+			[tr("Build (G)"), build_pressed]]:
 		var b: Button = UiStyle.button(pair[0], 11)
 		b.focus_mode = Control.FOCUS_NONE
 		var sig: Signal = pair[1]
@@ -78,6 +81,11 @@ func _ready() -> void:
 	_hint.add_theme_constant_override(&"outline_size", 6)
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(_hint)
+	_goals = PanelContainer.new()
+	_goals.add_theme_stylebox_override(&"panel", UiStyle.window_frame())
+	_goals.position = Vector2(12, 132)
+	_goals.custom_minimum_size = Vector2(250, 0)
+	add_child(_goals)
 	panel = ActionPanel.new()
 	add_child(panel)
 
@@ -102,3 +110,31 @@ func toast(text: String) -> void:
 ## A lasting hint (build mode's keys); empty hides it.
 func hint(text: String) -> void:
 	_hint.text = text
+
+
+## The goals list (GamePlay): each {text, have, target, done, claim}.
+func show_goals(entries: Array) -> void:
+	if _goals == null:
+		return
+	for c: Node in _goals.get_children():
+		c.queue_free()
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 3)
+	_goals.add_child(box)
+	box.add_child(UiStyle.title(tr("Goals"), 11))
+	if entries.is_empty():
+		box.add_child(UiStyle.label(tr("All done for now!"), 9, UiStyle.MUTED))
+	for e: Dictionary in entries:
+		var row := HBoxContainer.new()
+		var text: Label = UiStyle.label("%s  %d/%d" % [e.text, e.have, e.target], 9, UiStyle.GOOD if e.done else UiStyle.TEXT)
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.custom_minimum_size = Vector2(170, 0)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
+		if e.done:
+			var b: Button = UiStyle.button(tr("Claim"), 9)
+			b.focus_mode = Control.FOCUS_NONE
+			var claim: Callable = e.claim
+			b.pressed.connect(func() -> void: claim.call())
+			row.add_child(b)
+		box.add_child(row)
