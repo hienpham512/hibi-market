@@ -18,7 +18,7 @@ func _ready() -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			_close())
 	add_child(shade)
-	var card: GlassPanel = GlassPanel.make(30.0, Color(1.0, 0.97, 0.9, 0.8), Vector4(28, 20, 28, 24))
+	var card: WashiPanel = WashiPanel.make(&"window", Vector4(34, 26, 34, 28))
 	card.anchor_left = 0.5
 	card.anchor_right = 0.5
 	card.anchor_top = 0.5

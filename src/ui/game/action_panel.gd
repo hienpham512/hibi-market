@@ -1,5 +1,5 @@
 class_name ActionPanel
-extends GlassPanel
+extends WashiPanel
 ## The game's one interaction panel (a view only: src/ui): a title, lines, progress bars and buttons, filled by
 ## whoever opened it (a field, a workshop, a store, the storehouse, the shop). It rebuilds itself every half second
 ## while open, so timers count down. Esc or the close button closes it.
@@ -15,9 +15,8 @@ const MAX_HEIGHT: float = 380.0
 
 
 func _ready() -> void:
-	radius = 24.0
-	tint = Color(1.0, 0.97, 0.91, 0.72)
-	margin = Vector4(18, 12, 18, 16)
+	kind = &"window"
+	pad = Vector4(26, 20, 26, 24)
 	super._ready()
 	anchor_left = 0.5
 	anchor_right = 0.5
@@ -37,7 +36,7 @@ func _ready() -> void:
 	_title = UiStyle.title("", 15)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
-	var close: Button = UiStyle.close_button()
+	var close: TextureButton = UiStyle.seal_close()
 	close.pressed.connect(hide_panel)
 	head.add_child(close)
 	var scroll := ScrollContainer.new()  # (long lists, like the shop, scroll inside a panel no taller than the screen)
@@ -146,11 +145,8 @@ func add_row(row: Control) -> void:
 
 ## A section title on a coloured ribbon.
 func ribbon(text: String) -> void:
-	var pill := PanelContainer.new()
-	pill.add_theme_stylebox_override(&"panel", UiStyle.ribbon())
-	var l: Label = UiStyle.label(text, 10, UiStyle.WORLD_TEXT)
-	l.add_theme_constant_override(&"outline_size", 4)
-	l.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+	var pill: WashiPanel = WashiPanel.make(&"noren")  # (an indigo noren cloth)
+	var l: Label = UiStyle.label(text, 10, Color("f4efe2"))
 	pill.add_child(l)
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_box.add_child(pill)

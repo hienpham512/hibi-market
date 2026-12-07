@@ -585,3 +585,12 @@ the layout of the menu, buttons… maybe make the background transparent a bit, 
   others); at 10 a gift.
 - **The level-up card**: the new level and pictures of everything it unlocks.
 - **Rewards fly** to their counters (coins, kitsunebi, the storehouse) after accepted answers (rule 7).
+
+## D72 — The interface in washi and lacquer (7 Dec)
+The owner: "the theme of the menus and buttons still doesn't fit the game's vibe, change it"; of three Japanese
+directions offered, they chose **Washi & lacquer**. Replaces D71's glass. Every piece comes from
+`tools/ui/make_washi_ui.py` (assets/ui/washi): windows of washi paper in dark lacquered frames with a gold line and
+gold corner fittings (WashiPanel "window" / "small"), dark lacquer plaques with gold rims for the counters, clock,
+dock, messages and the place switch ("plaque", cream-gold text), indigo noren cloth for section titles ("noren"),
+round hanko-seal buttons (a lacquer ring round washi where the icon sits: dark for most, vermilion for the main
+action, gold for buying), lacquer text buttons, a vermilion seal to close, gold-filled lacquer bars.

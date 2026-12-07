@@ -363,3 +363,51 @@ static func install_theme() -> void:
 	theme.set_stylebox(&"slider", &"HSlider", slot)
 	theme.set_stylebox(&"grabber_area", &"HSlider", filled)
 	theme.set_stylebox(&"grabber_area_highlight", &"HSlider", filled)
+
+
+## A progress bar's groove (dark lacquer, gold edge) or its gold fill (washi-and-lacquer interface, D72).
+static func washi_bar(filled: bool) -> StyleBoxTexture:
+	var box := StyleBoxTexture.new()
+	box.texture = load("res://assets/ui/washi/bar_fill.png" if filled else "res://assets/ui/washi/bar_back.png") as Texture2D
+	for side: int in [SIDE_LEFT, SIDE_RIGHT]:
+		box.set_texture_margin(side, 6.0)
+	box.set_texture_margin(SIDE_TOP, 5.0)
+	box.set_texture_margin(SIDE_BOTTOM, 5.0)
+	return box
+
+
+## The close button: a small vermilion seal with a cross (D72).
+static func seal_close() -> TextureButton:
+	var b := TextureButton.new()
+	b.texture_normal = load("res://assets/ui/washi/close.png") as Texture2D
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(34, 34)
+	b.tooltip_text = "Close"  # i18n
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+
+## A text button on a lacquer plaque with cream-gold words (the title menu, settings) (D72).
+static func lacquer_button(text: String, size: int = 13) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.add_theme_font_override(&"font", title("", size).get_theme_font(&"font"))
+	b.add_theme_font_size_override(&"font_size", text_size(size))
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
+		var box: StyleBoxTexture = WashiPanel.style(&"plaque", Vector4(18, 8, 18, 9))
+		if state == &"hover":
+			box.modulate_color = Color(1.25, 1.18, 1.1)
+		elif state == &"pressed" or state == &"hover_pressed":
+			box.modulate_color = Color(0.82, 0.78, 0.74)
+		elif state == &"disabled":
+			box.modulate_color = Color(0.7, 0.7, 0.7, 0.7)
+		elif state == &"focus":
+			box = StyleBoxTexture.new()
+		b.add_theme_stylebox_override(state, box)
+	b.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
+	b.add_theme_color_override(&"font_hover_color", Color.WHITE)
+	b.add_theme_color_override(&"font_pressed_color", WashiPanel.ON_LACQUER)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	return b

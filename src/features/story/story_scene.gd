@@ -27,19 +27,16 @@ func _ready() -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			_next())
 	add_child(shade)
-	var ribbon := PanelContainer.new()
-	ribbon.add_theme_stylebox_override(&"panel", UiStyle.ribbon())
+	var ribbon: WashiPanel = WashiPanel.make(&"noren", Vector4(26, 8, 26, 14))
 	ribbon.anchor_left = 0.5
 	ribbon.anchor_right = 0.5
 	ribbon.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	ribbon.offset_top = 90
 	ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ribbon)
-	_title = UiStyle.title("", 20, UiStyle.WORLD_TEXT)
-	_title.add_theme_constant_override(&"outline_size", 6)
-	_title.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+	_title = UiStyle.title("", 20, Color("f4efe2"))
 	ribbon.add_child(_title)
-	var box: GlassPanel = GlassPanel.make(26.0, Color(1.0, 0.97, 0.91, 0.78), Vector4(22, 16, 22, 16))
+	var box: WashiPanel = WashiPanel.make(&"window", Vector4(28, 22, 28, 22))
 	box.anchor_left = 0.5
 	box.anchor_right = 0.5
 	box.anchor_top = 1.0

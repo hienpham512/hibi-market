@@ -28,30 +28,14 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var colours: Array = UiStyle.KINDS.get(button_kind, UiStyle.KINDS[&"default"])
-	var ring: Color = UiStyle.WOOD_LIGHT if button_kind == &"default" else colours[0]
-	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
-		var box := StyleBoxFlat.new()
-		var face := Color(1.0, 0.985, 0.95, 0.88)  # (a light face: the glass interface; the kind is its ring)
-		var edge: Color = ring
-		if state == &"hover":
-			face = Color(1, 1, 1, 0.98)
-			edge = ring.lightened(0.15)
-		elif state == &"pressed":
-			face = Color(0.96, 0.93, 0.86, 0.95)
-		elif state == &"disabled":
-			face = Color(0.9, 0.88, 0.84, 0.55)
-			edge = Color(UiStyle.DISABLED_LIP, 0.6)
-		elif state == &"focus":
-			box.draw_center = false
-		box.bg_color = face
-		box.set_corner_radius_all(int(size))
-		box.border_color = edge
-		box.set_border_width_all(3 if button_kind == &"default" else 4)
-		box.border_width_bottom = (3 if state == &"pressed" else 6) if button_kind != &"default" else (2 if state == &"pressed" else 4)
-		box.shadow_color = Color(0.1, 0.06, 0.02, 0.18 if state != &"pressed" else 0.08)
-		box.shadow_size = 5
-		box.shadow_offset = Vector2(0, 3 if state != &"pressed" else 1)
-		box.anti_aliasing = true
+	var seal_kind: String = String(button_kind) if button_kind in [&"primary", &"buy"] else "default"
+	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
+		# (a hanko seal: a lacquer ring round washi, D72; drawn by tools/ui/make_washi_ui.py)
+		var file: String = {&"hover": "hover", &"pressed": "pressed", &"hover_pressed": "pressed", &"disabled": "disabled"}.get(state, "normal")
+		var box := StyleBoxTexture.new()
+		box.texture = load("res://assets/ui/washi/seal_%s_%s.png" % [seal_kind, file]) as Texture2D
+		if state == &"focus":
+			box = StyleBoxTexture.new()
 		b.add_theme_stylebox_override(state, box)
 	var tex: Texture2D = get_icon(id)
 	if tex != null:
@@ -62,11 +46,11 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 		b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
-		var inset: float = size * 0.13
+		var inset: float = size * 0.22  # (the icon sits on the seal's washi centre)
 		pic.offset_left = inset
-		pic.offset_top = inset * 0.8
+		pic.offset_top = inset * 0.95
 		pic.offset_right = -inset
-		pic.offset_bottom = -inset * 1.2
+		pic.offset_bottom = -inset * 1.15
 		b.add_child(pic)
 	else:
 		b.text = fallback if not fallback.is_empty() else tip

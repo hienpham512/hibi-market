@@ -10,7 +10,7 @@ var _buttons: Dictionary = {}
 
 func _ready() -> void:
 	layer = 20
-	var pill: GlassPanel = GlassPanel.make(22.0, Color(1.0, 0.97, 0.91, 0.55), Vector4(6, 5, 6, 5))
+	var pill: WashiPanel = WashiPanel.make(&"plaque", Vector4(8, 6, 8, 6))
 	pill.anchor_top = 1.0  # (the bottom-left corner: the dock is bottom right, the counters along the top)
 	pill.anchor_bottom = 1.0
 	pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -40,14 +40,14 @@ func _ready() -> void:
 			box.content_margin_right = 12
 			box.bg_color = Color(1, 1, 1, 0.0)
 			if state == &"hover":
-				box.bg_color = Color(1, 1, 1, 0.35)
+				box.bg_color = Color(1, 0.9, 0.7, 0.14)
 			elif state == &"pressed" or state == &"hover_pressed":
-				box.bg_color = Color(UiStyle.VERMILION, 0.92)
+				box.bg_color = Color("2c3e68")
 			elif state == &"focus":
 				box.draw_center = false
 			b.add_theme_stylebox_override(state, box)
-		b.add_theme_color_override(&"font_color", UiStyle.TITLE)
-		b.add_theme_color_override(&"font_hover_color", UiStyle.TITLE)
+		b.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
+		b.add_theme_color_override(&"font_hover_color", Color.WHITE)
 		b.add_theme_color_override(&"font_pressed_color", UiStyle.WORLD_TEXT)
 		b.add_theme_color_override(&"font_hover_pressed_color", UiStyle.WORLD_TEXT)
 		var place: StringName = entry[0]

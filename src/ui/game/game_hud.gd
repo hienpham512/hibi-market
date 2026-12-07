@@ -13,7 +13,6 @@ signal orders_pressed
 signal book_pressed
 signal menu_pressed
 
-const GLASS: Color = Color(1.0, 0.97, 0.91, 0.58)
 
 var game: GameState
 var panel: ActionPanel
@@ -26,10 +25,10 @@ var _xp: ProgressBar
 var _atmos: Label
 var _clock: Label
 var _toast: Label
-var _toast_pill: GlassPanel
+var _toast_pill: WashiPanel
 var _hint: Label
 var _toast_t: float = 0.0
-var _goals_card: GlassPanel
+var _goals_card: WashiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
 var _goals_folded: bool = false
@@ -47,7 +46,7 @@ func _ready() -> void:
 	top.position = Vector2(14, 12)
 	top.add_theme_constant_override(&"separation", 10)
 	add_child(top)
-	var badge: GlassPanel = GlassPanel.make(24.0, GLASS, Vector4(8, 4, 12, 5))
+	var badge: WashiPanel = WashiPanel.make(&"plaque", Vector4(8, 5, 14, 6))
 	top.add_child(badge)
 	var lv := HBoxContainer.new()
 	lv.add_theme_constant_override(&"separation", 6)
@@ -73,11 +72,11 @@ func _ready() -> void:
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv_col.add_theme_constant_override(&"separation", 1)
 	lv.add_child(lv_col)
-	var lv_name: Label = UiStyle.label(tr("Market level"), 8, UiStyle.MUTED)
+	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(WashiPanel.ON_LACQUER, 0.8))
 	lv_col.add_child(lv_name)
 	_xp = _bar(84.0)
 	lv_col.add_child(_xp)
-	var wallet: GlassPanel = GlassPanel.make(24.0, GLASS, Vector4(10, 4, 14, 5))
+	var wallet: WashiPanel = WashiPanel.make(&"plaque", Vector4(12, 6, 16, 6))
 	top.add_child(wallet)
 	var counters := HBoxContainer.new()
 	counters.add_theme_constant_override(&"separation", 16)
@@ -94,18 +93,18 @@ func _ready() -> void:
 	right.offset_top = 12
 	right.add_theme_constant_override(&"separation", 10)
 	add_child(right)
-	var clock_pill: GlassPanel = GlassPanel.make(22.0, GLASS, Vector4(8, 6, 14, 6))
+	var clock_pill: WashiPanel = WashiPanel.make(&"plaque", Vector4(10, 7, 16, 7))
 	right.add_child(clock_pill)
 	var clock_row := Icons.amount("clock", "", 26.0)
 	clock_pill.add_child(clock_row)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
-	_clock.add_theme_color_override(&"font_color", UiStyle.TITLE)
+	_clock.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
 	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 46.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
 	right.add_child(gear)
 	# --- bottom right: the dock
-	var dock: GlassPanel = GlassPanel.make(34.0, GLASS, Vector4(12, 8, 12, 10))
+	var dock: WashiPanel = WashiPanel.make(&"plaque", Vector4(14, 9, 14, 11))
 	dock.anchor_left = 1.0
 	dock.anchor_right = 1.0
 	dock.anchor_top = 1.0
@@ -130,14 +129,14 @@ func _ready() -> void:
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 	# --- messages
-	_toast_pill = GlassPanel.make(18.0, Color(0.28, 0.17, 0.08, 0.55), Vector4(16, 6, 16, 7))
+	_toast_pill = WashiPanel.make(&"plaque", Vector4(18, 8, 18, 9))
 	_toast_pill.anchor_left = 0.5
 	_toast_pill.anchor_right = 0.5
 	_toast_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toast_pill.offset_top = 64
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_pill)
-	_toast = UiStyle.label("", 12, UiStyle.WORLD_TEXT)
+	_toast = UiStyle.label("", 12, WashiPanel.ON_LACQUER)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast)
 	_toast_pill.visible = false
@@ -152,7 +151,7 @@ func _ready() -> void:
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(_hint)
 	# --- left: the chapter's goals
-	_goals_card = GlassPanel.make(20.0, GLASS, Vector4(12, 8, 12, 10))
+	_goals_card = WashiPanel.make(&"small", Vector4(16, 12, 16, 14))
 	_goals_card.position = Vector2(14, 70)
 	add_child(_goals_card)
 	var col := VBoxContainer.new()
@@ -168,7 +167,7 @@ func _ready() -> void:
 		_goals_folded = not _goals_folded
 		_fill_goals())
 	col.add_child(head)
-	_goals_title = UiStyle.title("", 12)
+	_goals_title = UiStyle.title("", 12, WashiPanel.ON_WASHI)
 	_goals_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_goals_title.set_anchors_preset(Control.PRESET_FULL_RECT)
 	head.custom_minimum_size = Vector2(210, 22)
@@ -188,12 +187,8 @@ func _bar(width: float) -> ProgressBar:
 	bar.custom_minimum_size = Vector2(width, 9)
 	bar.show_percentage = false
 	bar.max_value = 1.0
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.45, 0.30, 0.16, 0.25)
-	back.set_corner_radius_all(5)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("f2b23a")
-	fill.set_corner_radius_all(5)
+	var back: StyleBoxTexture = UiStyle.washi_bar(false)
+	var fill: StyleBoxTexture = UiStyle.washi_bar(true)
 	bar.add_theme_stylebox_override(&"background", back)
 	bar.add_theme_stylebox_override(&"fill", fill)
 	return bar
@@ -207,7 +202,7 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 	var l := row.get_child(row.get_child_count() - 1) as Label
 	l.add_theme_font_override(&"font", UiStyle.title("", 15).get_theme_font(&"font"))
 	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(15))
-	l.add_theme_color_override(&"font_color", UiStyle.TITLE)
+	l.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
 	l.custom_minimum_size = Vector2(34, 0)
 	return l
 
