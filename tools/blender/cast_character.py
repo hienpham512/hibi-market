@@ -108,7 +108,7 @@ TUNE = {
     "c09_kaito": {"chin": 0.58, "crown": 0.92, "arms_below": 0.68},  # (a hint below the hat's brim)
     "c10_sakura": {"waist_shoulder": True, "narrow": 0.55, "crown": 0.93},
     "c12_daichi": {"narrow": 0.55},  # (the owner, 7 Dec: his legs closer when walking)
-    "c13_akane": {"narrow": 0.55, "hair_locks": True},
+    "c13_akane": {"narrow": 0.55, "hair_locks": True, "cut": [(0.105, 0.22, 0.635, 0.72)]},  # (her paper hair tie)
     "c14_shun": {"chin": 0.72},  # (a hint: his bald scalp is skin too)
     "c15_chiyo": {"waist_shoulder": True, "narrow": 0.55},
     "c16_haru": {"crown": 0.87},
@@ -2037,6 +2037,35 @@ def hair_follows_chest(body, j, s, img):
     return len(ids)
 
 
+def cut_parts(body, img, boxes):
+    """Removes pieces of a Tripo model the owner doesn't want (Akane's white paper hair tie, 7 Dec: "cut Akane's hair
+    tie"): the bright vertices inside each box (|x| from, |x| to, z from, z to: fractions of the height, x from the
+    middle), and the faces they belong to. Returns how many vertices went."""
+    import bmesh
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = body.data.uv_layers.active.data
+    bright = np.zeros(len(body.data.vertices))
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        bright[loop.vertex_index] = max(bright[loop.vertex_index], float(px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3].min()))
+    co = np.array([vv.co for vv in body.data.vertices])
+    z0, hgt = co[:, 2].min(), co[:, 2].max() - co[:, 2].min()
+    mid = (co[:, 0].max() + co[:, 0].min()) / 2
+    xf, zf = np.abs(co[:, 0] - mid) / hgt, (co[:, 2] - z0) / hgt
+    gone = np.zeros(len(co), dtype=bool)
+    for x0, x1, zlo, zhi in boxes:
+        gone |= (xf >= x0) & (xf <= x1) & (zf >= zlo) & (zf <= zhi) & (bright > 0.35)
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.nonzero(gone)[0]], context="VERTS")
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    return int(gone.sum())
+
+
 def heads_tall(j, crown=None):
     """Heads tall to the crown (a hat or topknot left out when CAST gives the crown): the height without the hat over
     the head's height from the chin."""
@@ -2156,6 +2185,8 @@ def build(cid):
     os.makedirs(WORK.format(id=cid), exist_ok=True)
     body = load(cid, rep)
     img = colour_texture(body)
+    if cfg.get("cut"):
+        rep["cut_vertices"] = cut_parts(body, img, cfg["cut"])
     co = np.array([vv.co for vv in body.data.vertices])
     co[:, 2] -= co[:, 2].min()
     hgt = co[:, 2].max()
