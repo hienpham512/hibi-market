@@ -11,14 +11,46 @@ const MARKET: String = "res://src/features/market/market_base.tscn"
 
 var places: Dictionary = {}
 var current: StringName = &""
+## The player's game (the core loop): its state, its rules, the HUD, the interactions and build mode.
+var game: GameState
+var hud: GameHud
+var play: GamePlay
+var build: BuildMode
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
 
 
 func _ready() -> void:
+	game = GameState.new()
+	game.name = "GameState"
+	add_child(game)
+	var fresh: bool = OS.get_cmdline_user_args().has("--new-game") or OS.get_cmdline_user_args().has("--places-capture") or Array(OS.get_cmdline_user_args()).any(func(a: String) -> bool: return a.begins_with("--playtest"))
+	if fresh or not game.load_game():
+		_starter_game()
+	if Backend.local() != null:
+		MarketRules.new(game).register(Backend.local())
 	places[&"farm"] = (load(FARM) as PackedScene).instantiate()
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
+	for p: Node in places.values():
+		(p as PlaceBase).game = game
+	hud = GameHud.new()
+	hud.game = game
+	add_child(hud)
+	play = GamePlay.new()
+	play.name = "GamePlay"
+	play.game = game
+	play.hud = hud
+	play.places = self
+	build = BuildMode.new()
+	build.name = "BuildMode"
+	build.game = game
+	build.hud = hud
+	build.play = play
+	play.build = build
+	add_child(play)
+	add_child(build)
+	(places[&"market"] as MarketBase).play = play
 	switch_ui = PlaceSwitch.new()
 	switch_ui.switch_requested.connect(switch_to)
 	add_child(switch_ui)
@@ -27,6 +59,10 @@ func _ready() -> void:
 	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") else &"market"
 	_show(first)
 	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--playtest="):
+			var test := Playtest.new()
+			add_child(test)
+			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
 		if arg.begins_with("--places-capture="):
 			var capture := PlacesCapture.new()
 			add_child(capture)
@@ -52,6 +88,9 @@ func _show(place: StringName) -> void:
 	add_child(places[place])
 	move_child(places[place], 0)
 	switch_ui.show_place(place)
+	if hud != null:
+		hud.atmosphere = (places[&"market"] as PlaceBase).atmosphere() if (places[&"market"] as PlaceBase).layout != null else 0
+		hud.panel.hide_panel()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,7 +106,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"market")
 
 
+## A new player's start: some coins, a few seeds' worth, rice and daikon to begin with.
+func _starter_game() -> void:
+	game.coins = 80
+	game.storehouse = {"rice": 6, "daikon": 3}
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and game != null:
+		game.save_game()
+
+
 func _exit_tree() -> void:
+	if game != null and not OS.get_cmdline_user_args().has("--new-game"):
+		game.save_game()
 	for place: Node in places.values():  # (the hidden place is not in the tree: free it too)
 		if is_instance_valid(place) and not place.is_inside_tree():
 			place.free()

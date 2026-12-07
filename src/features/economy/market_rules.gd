@@ -1,0 +1,230 @@
+class_name MarketRules
+extends RefCounted
+## The core loop's rules (first playable), registered on the local Backend (rule 6: every grant or spend is a
+## request with a request id, validated here, answered accepted or refused; the UI plays its success only after an
+## accepted answer, rule 7). One place to read what the game allows:
+##   plant {field, crop, paddy}       seed cost from coins; the field empty; rice only in paddies
+##   harvest {field}                  once grown (UTC timestamps): the crop into the storehouse, XP
+##   craft {workshop, recipe, level}  the workshop free; ingredients from the storehouse; faster at higher levels
+##   collect {workshop}               once done: the product into the storehouse, XP
+##   stock {store, item, count}       storehouse to a market store's shelf (its kind of goods, its space)
+##   sell {store, item, night, spend} a customer buys one: coins by day, kitsunebi at night, XP
+##   tip {spend, night}               a customer at one of the town's other businesses: a small sum
+##   upgrade {key, level, max}        coins (and kitsunebi from level 2) for the next level
+##   buy_decor {model, cost}          a decoration or stall into the player's inventory
+##   use_decor {model} / store_decor {model}   placed from / back into the inventory
+
+var game: GameState
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
+	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
+			&"buy_decor", &"use_decor", &"store_decor"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+func _ok() -> BackendResult:
+	game.notify()
+	return BackendResult.accept("", {})
+
+
+func _no(reason: StringName) -> BackendResult:
+	return BackendResult.refuse("", reason)
+
+
+func _plant(r: BackendRequest) -> BackendResult:
+	var field := String(r.payload.get("field", ""))
+	var crop: ItemData = game.items.get(StringName(r.payload.get("crop", ""))) as ItemData
+	if field.is_empty() or crop == null or crop.kind != ItemData.Kind.CROP:
+		return _no(&"bad_request")
+	if game.fields.has(field):
+		return _no(&"field_busy")
+	if crop.paddy != bool(r.payload.get("paddy", false)):
+		return _no(&"wrong_plot")
+	if crop.unlock_level > game.level:
+		return _no(&"locked")
+	if game.coins < crop.seed_cost:
+		return _no(&"not_enough_coins")
+	game.coins -= crop.seed_cost
+	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
+	return _ok()
+
+
+## How far a field's crop has grown (0..1), -1 when empty.
+static func growth(state: GameState, field: String) -> float:
+	if not state.fields.has(field):
+		return -1.0
+	var f: Dictionary = state.fields[field]
+	var crop: ItemData = state.items.get(StringName(f.crop)) as ItemData
+	if crop == null:
+		return 1.0
+	return clampf(float(state.now() - int(f.planted_at)) / float(crop.grow_seconds), 0.0, 1.0)
+
+
+func _harvest(r: BackendRequest) -> BackendResult:
+	var field := String(r.payload.get("field", ""))
+	if growth(game, field) < 1.0:
+		return _no(&"not_ready")
+	var crop: ItemData = game.items.get(StringName(game.fields[field].crop)) as ItemData
+	game.fields.erase(field)
+	game.add_item(crop.id, crop.harvest)
+	game.add_xp(crop.xp * crop.harvest)
+	var out := _ok()
+	out.data = {"item": String(crop.id), "count": crop.harvest}
+	return out
+
+
+## A recipe's time at a workshop level (each level a quarter faster).
+static func craft_seconds(recipe: RecipeData, at_level: int) -> int:
+	return maxi(5, int(recipe.seconds / (1.0 + 0.25 * (at_level - 1))))
+
+
+func _craft(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	var recipe: RecipeData = game.recipes.get(StringName(r.payload.get("recipe", ""))) as RecipeData
+	if recipe == null or String(recipe.workshop) != ws:
+		return _no(&"bad_request")
+	if game.crafting.has(ws):
+		return _no(&"workshop_busy")
+	if recipe.unlock_level > game.level:
+		return _no(&"locked")
+	for item: Variant in recipe.inputs:
+		if game.count(StringName(item)) < int(recipe.inputs[item]):
+			return _no(&"missing_ingredients")
+	for item: Variant in recipe.inputs:
+		game.add_item(StringName(item), -int(recipe.inputs[item]))
+	game.crafting[ws] = {"recipe": String(recipe.id), "start": game.now(),
+		"seconds": craft_seconds(recipe, int(r.payload.get("level", 1)))}
+	return _ok()
+
+
+## How far a workshop's work has got (0..1), -1 when idle.
+static func craft_progress(state: GameState, ws: String) -> float:
+	if not state.crafting.has(ws):
+		return -1.0
+	var c: Dictionary = state.crafting[ws]
+	return clampf(float(state.now() - int(c.start)) / maxf(float(c.seconds), 1.0), 0.0, 1.0)
+
+
+func _collect(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	if craft_progress(game, ws) < 1.0:
+		return _no(&"not_ready")
+	var recipe: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
+	game.crafting.erase(ws)
+	game.add_item(recipe.output, recipe.output_count)
+	var product: ItemData = game.items.get(recipe.output) as ItemData
+	game.add_xp(product.xp * 2 if product != null else 2)
+	var out := _ok()
+	out.data = {"item": String(recipe.output), "count": recipe.output_count}
+	return out
+
+
+func _stock(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
+	var n: int = int(r.payload.get("count", 1))
+	var store_level: int = int(r.payload.get("level", 1))
+	if item == null or String(item.store) != store or n <= 0:
+		return _no(&"wrong_store")
+	n = mini(n, game.count(item.id))
+	n = mini(n, GameState.store_capacity(store_level) - game.stock_total(StringName(store)))
+	if n <= 0:
+		return _no(&"no_space_or_goods")
+	game.add_item(item.id, -n)
+	var shelf: Dictionary = game.stock.get(store, {})
+	shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + n
+	game.stock[store] = shelf
+	return _ok()
+
+
+func _sell(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var shelf: Dictionary = game.stock.get(store, {})
+	if shelf.is_empty():
+		return _no(&"sold_out")
+	var key := String(r.payload.get("item", ""))
+	if not shelf.has(key):
+		key = String(shelf.keys()[0])
+	var item: ItemData = game.items.get(StringName(key)) as ItemData
+	shelf[key] = int(shelf[key]) - 1
+	if int(shelf[key]) <= 0:
+		shelf.erase(key)
+	game.stock[store] = shelf
+	var night: bool = bool(r.payload.get("night", false))
+	var spend: float = float(r.payload.get("spend", 1.0))
+	var paid: int
+	if night:
+		paid = maxi(1, int(round(item.fox_price() * spend)))
+		game.fox += paid
+	else:
+		paid = maxi(1, int(round(item.price * spend)))
+		game.coins += paid
+	game.add_xp(1)
+	game.sold_today += 1
+	var out := _ok()
+	out.data = {"item": key, "paid": paid, "night": night}
+	return out
+
+
+func _tip(r: BackendRequest) -> BackendResult:
+	var night: bool = bool(r.payload.get("night", false))
+	var spend: float = float(r.payload.get("spend", 1.0)) * float(r.payload.get("level", 1))
+	var paid: int = maxi(1, int(round((1.0 if night else 3.0) * spend)))
+	if night:
+		game.fox += paid
+	else:
+		game.coins += paid
+	var out := _ok()
+	out.data = {"paid": paid, "night": night}
+	return out
+
+
+func _upgrade(r: BackendRequest) -> BackendResult:
+	var key := String(r.payload.get("key", ""))
+	var at: int = int(r.payload.get("level", 1))
+	if key.is_empty() or at >= int(r.payload.get("max", 1)):
+		return _no(&"max_level")
+	var cost: Dictionary = GameState.upgrade_cost(at)
+	if game.coins < int(cost.coins) or game.fox < int(cost.fox):
+		return _no(&"not_enough")
+	game.coins -= int(cost.coins)
+	game.fox -= int(cost.fox)
+	game.building_levels[key] = at + 1
+	game.add_xp(10 * at)
+	return _ok()
+
+
+func _buy_decor(r: BackendRequest) -> BackendResult:
+	var model := String(r.payload.get("model", ""))
+	var cost: int = int(r.payload.get("cost", 0))
+	if model.is_empty() or cost < 0:
+		return _no(&"bad_request")
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
+	return _ok()
+
+
+func _use_decor(r: BackendRequest) -> BackendResult:
+	var model := String(r.payload.get("model", ""))
+	if int(game.decor_owned.get(model, 0)) <= 0:
+		return _no(&"none_owned")
+	game.decor_owned[model] = int(game.decor_owned[model]) - 1
+	if int(game.decor_owned[model]) <= 0:
+		game.decor_owned.erase(model)
+	return _ok()
+
+
+func _store_decor(r: BackendRequest) -> BackendResult:
+	var model := String(r.payload.get("model", ""))
+	if model.is_empty():
+		return _no(&"bad_request")
+	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
+	return _ok()

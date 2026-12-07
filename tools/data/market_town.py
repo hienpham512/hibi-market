@@ -83,6 +83,10 @@ MVP = [("vegetable", "Vegetable store", -6.5, 0.0, 2), ("sweets", "Sweets store"
 STREETS = [(-33, -56, 66, 61), (-30, 1.8, 60, 4.2), (-36, -57, 3.6, 60), (32.4, -57, 3.6, 60), (-34, -57.5, 68, 3.6), (-40, 14.5, 80, 3.5),
            (-2, -8, 4, 8), (14, -62, 4, 8), (34, -29, 12, 4), (-46, -29, 12, 4), (46, -29, 18, 4), (14, -96, 4, 34),
            (40, 16, 36, 20)]
+# their paving: 0 earth, 1 stone flagstones, 2 brick, 3 cobbles (the river street and the temple path in stone, the
+# canal walkways in brick, the lanes in cobbles, the port in stone; the town's ground earth)
+STREET_KINDS = [0, 1, 2, 2, 2, 0, 3, 3, 3, 3, 0, 1, 1]
+PLAZA_KIND = 1
 PLAZA = (0.0, -27.5, 17.0, 14.0)
 HOUSES = ["town_machiya_a", "town_machiya_b", "town_machiya_c", "town_machiya_d"]
 # businesses: the lake side (food, restaurants: where people sit and eat by the water) and the canal side (shops, crafts)
@@ -264,6 +268,77 @@ def plan():
         put(M + "tree_keyaki_a.glb", "TREE", x, 18, RNG.uniform(0, 360))
     put("tree_pine_a", "TREE", 36, -60, 0)
     put("nature_bamboo_a", "TREE", -36, -60, 0)
+    decorate()
+
+
+def decorate():
+    """The town dressed (the owner, 7 Dec: "decorations, fences to separate the places, more trees, flowers"):
+    lantern strings over the river street and the lanes, banners by the shops, flower beds and pots at the corners,
+    fences round the temple and the shrine, hedges along the promenade's back, new trees, a koi pond, jizō by the
+    bridges, a roadside shrine, a wind-chime stand, carts and barrels where goods are."""
+    lx, lz = LAKE[0], LAKE[1]
+    # lantern strings across the river street and over the south lane
+    for x in (-24, -15, 3.5, 13, 22):
+        put("lantern_string_a", "LANTERN", x, 4.0, 0)
+    put("lantern_string_a", "LANTERN", 0, -6.0, 90)
+    # banners by the river street's shops, in turn red, indigo, white
+    for i, x in enumerate((-26, -20.5, -9.6, 9.6, 14.2, 18.8, 27.6)):
+        put("nobori_banner_" + "abc"[i % 3], "DECORATION", x, 1.2, 0)
+    # flowers and pots at the corners of the alleys and by the promenade's lanes
+    for x, z, m in ((-22.5, -10.5, "flowerbed_a"), (22.5, -10.5, "flowerbed_b"), (-23.5, -44.5, "flowerbed_b"),
+                    (21.0, -41.0, "flowerbed_a"), (-3.5, -14.5, "pot_cluster_a"), (3.5, -14.2, "pot_cluster_a"),
+                    (-16, -27.5, "planter_wood_a"), (16, -27.5, "planter_wood_a"), (-30.8, -24.0, "hydrangea_bush_a"),
+                    (30.8, -24.0, "azalea_bush_a"), (-30.8, -31.0, "azalea_bush_a"), (30.8, -31.0, "hydrangea_bush_a")):
+        put(m, "DECORATION", x, z, RNG.uniform(-20, 20))
+    # new trees in the gaps: maples, ginkgo, plum, small round street trees
+    for x, z, m in ((-30.5, -2.5, "tree_maple_a"), (30.5, -2.5, "tree_ginkgo_a"), (-31, -52, "tree_plum_a"),
+                    (31, -52, "tree_maple_a"), (-9, -52, "tree_small_round_a"), (26, -36, "tree_small_round_a"),
+                    (-26, -18, "tree_small_round_a"), (12, -55, "tree_persimmon_a")):
+        put(m, "TREE", x, z, RNG.uniform(0, 360))
+    # the koi pond and a stone basin in the north-east square, a wind-chime stand and benches
+    put("koi_pond_a", "DECORATION", 22.5, -47.5, 0)
+    put("tsukubai_a", "DECORATION", 26.0, -49.5, -30)
+    put("wind_chime_stand_a", "DECORATION", -22.0, -45.5, 45)
+    put("bench_stone_a", "BENCH", 20.0, -44.0, 200)
+    put("bench_shogi_red_a", "BENCH", -14.5, -13.6, 170)
+    # carts and goods by the canal shops and the port
+    put("handcart_a", "DECORATION", -33.0, -30.5, 90)
+    put("barrel_pile_a", "DECORATION", 33.0, -31.5, -90)
+    put("crate_pile_a", "DECORATION", 33.0, -23.5, -90)
+    put("rain_barrel_a", "DECORATION", -30.0, -9.5, 0)
+    put("maneki_signboard_a", "DECORATION", -4.2, 1.4, 0)
+    put("maneki_signboard_a", "DECORATION", 4.2, 1.4, 0)
+    # jizō by the bridges, a roadside shrine, stone lanterns at the lanes
+    put("jizo_statue_a", "DECORATION", 36.0, -31.0, -90)
+    put("jizo_statue_a", "DECORATION", -36.0, -23.0, 90)
+    put("jizo_statue_a", "DECORATION", 13.0, -58.0, 180)
+    put("shrine_mini_a", "DECORATION", 24.0, 1.2, 0)
+    for x, z in ((-2.5, -9.5), (2.5, -9.5), (13.5, -57.5), (18.5, -57.5)):
+        put("stone_lantern_small_a", "LANTERN", x, z, 0)
+    # fences: a stone wall round the temple's terrace, bamboo round the shrine, a plaster wall behind the town hall
+    for x in range(-12, 13, 2):
+        if not 13 <= x + 16 <= 19:
+            pass
+    for x in (-6, -4, -2, 0, 2, 4, 6, 8, 10):
+        put("fence_stone_wall_a", "DECORATION", 16 + x * 1.0 - 2, -65.5, 0) if abs(x) > 1 else None
+    for z in (-68, -72, -76, -80, -84, -88, -92):
+        put("fence_stone_wall_a", "DECORATION", 1.0, z, 90)
+        put("fence_stone_wall_a", "DECORATION", 38.0, z, 90)
+    for x in (50, 54, 58, 62, 66):
+        put("fence_bamboo_a", "DECORATION", x, -20.0, 0)
+        put("fence_bamboo_a", "DECORATION", x, -34.0, 0)
+    for x in (-6, -4, -2, 0, 2, 4, 6):
+        put("fence_plaster_wall_a", "DECORATION", x, -53.8, 0)
+    # hedges along the backs of the lake-side stalls' lanes
+    for x in (-8, -6, 6, 8):
+        put("hedge_box_a", "DECORATION", x, -8.6, 0)
+    # the far bank: a few tiles of stone where the south bridge lands, flowers
+    for x in (18.0, 20.0, 22.0):
+        put("tile_stone_a", "DECORATION", x, 15.5, 0)
+    put("flowerbed_a", "DECORATION", 25.5, 16.5, 0)
+    put("grass_tall_a", "DECORATION", 14.5, 13.8, 0)
+    put("lotus_patch_a", "DECORATION", -9.0, -33.5, 0, -0.75)
+    put("lotus_patch_a", "DECORATION", 7.5, -21.8, 40, -0.75)
 
 
 def walk_network():
@@ -350,6 +425,7 @@ def write_layout():
               "gate_point = Vector3(-15.5, 0, 4.0)", "camera_start = Vector3(-1.0, 0, 2.4)",
               "no_grass = Array[Rect2]([Rect2(-37, -58, 74, 61), Rect2(-22, -98, 56, 32), Rect2(44, -40, 24, 26)])",
               f"streets = Array[Rect2]([{streets}])", f"plaza = Vector4({PLAZA[0]}, {PLAZA[1]}, {PLAZA[2]}, {PLAZA[3]})",
+              f"street_kinds = PackedInt32Array({', '.join(str(k_) for k_ in STREET_KINDS)})", f"plaza_kind = {PLAZA_KIND}",
               f"walk_points = PackedVector2Array({pts})", f"walk_links = PackedInt32Array({lks})", ""]
     open(os.path.join(ROOT, "data/market/market_base.tres"), "w").write("\n".join(lines))
     print(len(slots), "businesses,", len(pieces), "pieces,", len(points), "walk points,", len(links), "links")

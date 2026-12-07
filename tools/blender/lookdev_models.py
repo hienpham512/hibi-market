@@ -17,6 +17,7 @@ import market_kit as k  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 OUT = os.path.abspath("assets/models")
+k.SMALL_KEEP_SEGMENTS = 0.2  # (the chunky pass: pieces under 20 cm keep their own bevel segments; the triangle budget)
 
 WOOD = (0.86, 0.64, 0.40)
 WOOD_LIGHT = (0.96, 0.83, 0.60)

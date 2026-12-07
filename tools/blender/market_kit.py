@@ -15,6 +15,7 @@ here they are exported to glTF and shaded in Godot by the toon shader
 
 Units are metres, Z up in Blender (Y up in Godot after export), pivot at the base centre.
 """
+import contextlib
 import math
 import os
 import random
@@ -33,6 +34,8 @@ THICKEN_MAX = 0.07    # at most this much added
 POLE_THICKEN = 1.5    # thin cylinders (poles, rods, cords stay thin under 0.012)
 ROUND = 1.7           # bevel width multiplier
 ROUND_MIN_SEGMENTS = 2
+SMALL_KEEP_SEGMENTS = 0.0  # builder-side switch (off by default): bevelled parts whose longest side is under this
+                           # keep the segments they ask for (the extra roundness is invisible on tiny pieces)
 
 
 def reset():
@@ -99,7 +102,8 @@ def _finish(obj, material, bevel=0.0, smooth=True, segments=3):
     obj.data.materials.append(material)
     if bevel > 0:
         b = obj.modifiers.new("Bevel", "BEVEL")
-        b.width, b.segments, b.limit_method = bevel * ROUND, max(segments, ROUND_MIN_SEGMENTS), "ANGLE"
+        small = SMALL_KEEP_SEGMENTS > 0 and _longest(obj) < SMALL_KEEP_SEGMENTS
+        b.width, b.segments, b.limit_method = bevel * ROUND, segments if small else max(segments, ROUND_MIN_SEGMENTS), "ANGLE"
         b.use_clamp_overlap = True
     if smooth:
         for p in obj.data.polygons:
@@ -109,6 +113,24 @@ def _finish(obj, material, bevel=0.0, smooth=True, segments=3):
         except Exception:
             pass
     return obj
+
+
+def _longest(obj):
+    vs = [v.co for v in obj.data.vertices]
+    return max(max(v[i] for v in vs) - min(v[i] for v in vs) for i in range(3)) if vs else 0.0
+
+
+@contextlib.contextmanager
+def unchunked():
+    """Parts built inside `with unchunked():` keep the sizes they are given (no chunky() growth, no pole
+    thickening): for patterns of thin bars that thickening would close up or push through what they sit on."""
+    global THICKEN, POLE_THICKEN
+    saved = THICKEN, POLE_THICKEN
+    THICKEN = POLE_THICKEN = 1.0
+    try:
+        yield
+    finally:
+        THICKEN, POLE_THICKEN = saved
 
 
 def chunky(size):

@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "%s is growing."
+msgstr "%s正在生长。"
+
+msgid "%s is ready!"
+msgstr "%s好了！"
+
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
@@ -51,6 +57,9 @@ msgstr "全部客人 %d/%d"
 msgid "All other stalls"
 msgstr "其他所有摊位"
 
+msgid "Already at its highest level."
+msgstr "已是最高等级。"
+
 msgid "Amabie"
 msgstr "阿玛比埃"
 
@@ -69,11 +78,32 @@ msgstr "任何夜晚，摆了灯笼时"
 msgid "Ao"
 msgstr "青鬼"
 
+msgid "Atmosphere %d"
+msgstr "氛围 %d"
+
+msgid "Azuki beans"
+msgstr "红豆"
+
 msgid "Benji"
 msgstr "弁二"
 
 msgid "Breezy nights"
 msgstr "微风的夜晚"
+
+msgid "Build (G)"
+msgstr "建造 (G)"
+
+msgid "Build mode: click something to move it · G to finish"
+msgstr "建造模式：点击物件来移动 · 按 G 结束"
+
+msgid "Buildings can be moved, not stored."
+msgstr "建筑可以移动，但不能收起。"
+
+msgid "Buy it in the shop first."
+msgstr "请先在商店购买。"
+
+msgid "Cabbage"
+msgstr "卷心菜"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
@@ -93,17 +123,29 @@ msgstr "千代"
 msgid "Chochin"
 msgstr "灯笼"
 
+msgid "Choose a crop to plant:"
+msgstr "选择要种的作物："
+
+msgid "Choose what to make:"
+msgstr "选择要做的东西："
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
 
+msgid "Click to place · R to turn · Delete to store · Esc to put back"
+msgstr "点击放置 · R 旋转 · Delete 收起 · Esc 放回"
+
 msgid "Close"
 msgstr "关闭"
 
 msgid "Cold or rainy days"
 msgstr "寒冷或下雨的日子"
+
+msgid "Collect"
+msgstr "领取"
 
 msgid "Coming soon"
 msgstr "敬请期待"
@@ -123,6 +165,12 @@ msgstr "客人稀有度"
 msgid "Daichi"
 msgstr "大地"
 
+msgid "Daikon"
+msgstr "白萝卜"
+
+msgid "Dango"
+msgstr "团子"
+
 msgid "Dawn"
 msgstr "黎明"
 
@@ -132,11 +180,23 @@ msgstr "第%d天"
 msgid "Day customers"
 msgstr "白天的客人"
 
+msgid "Decorations"
+msgstr "装饰"
+
+msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
+msgstr "装饰会提升氛围：更多、更稀有的客人会来。新摊位会从客人那里赚钱。"
+
+msgid "Decorations to place:"
+msgstr "可放置的装饰："
+
 msgid "Ducks"
 msgstr "鸭子"
 
 msgid "Emi"
 msgstr "惠美"
+
+msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
+msgstr "空的。去农田种作物，再到工坊做商品。"
 
 msgid "Epic"
 msgstr "史诗"
@@ -155,6 +215,9 @@ msgstr "已发现的喜好：%d/%d"
 
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
+
+msgid "Field"
+msgstr "田地"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "雾晨，最佳氛围"
@@ -180,6 +243,9 @@ msgstr "富美奶奶"
 msgid "Grandpa Genzo"
 msgstr "源藏爷爷"
 
+msgid "Green tea"
+msgstr "绿茶"
+
 msgid "H hides this menu"
 msgstr "按 H 隐藏此菜单"
 
@@ -192,6 +258,9 @@ msgstr "花"
 msgid "Haru"
 msgstr "春"
 
+msgid "Harvest"
+msgstr "收获"
+
 msgid "Hayate"
 msgstr "疾风"
 
@@ -203,6 +272,9 @@ msgstr "鹭"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
+
+msgid "Highest level."
+msgstr "最高等级。"
 
 msgid "Hint: %s"
 msgstr "提示：%s"
@@ -221,6 +293,9 @@ msgstr "石田"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
+
+msgid "Its visitors leave you a little money; higher levels earn more and look grander."
+msgstr "客人会留下一点钱；等级越高，赚得越多，样子也越气派。"
 
 msgid "Ittan-momen"
 msgstr "一反木绵"
@@ -294,6 +369,12 @@ msgstr "深夜，猫咪喜欢的地方"
 msgid "Legendary"
 msgstr "传说"
 
+msgid "Level %d"
+msgstr "等级 %d"
+
+msgid "Level %d · shelves %d / %d"
+msgstr "等级 %d · 货架 %d / %d"
+
 msgid "Little Asa"
 msgstr "小朝"
 
@@ -303,11 +384,23 @@ msgstr "实时"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Making %s…"
+msgstr "正在制作%s…"
+
 msgid "Market"
 msgstr "市集"
 
+msgid "Market level %d"
+msgstr "市集等级 %d"
+
+msgid "Market level %d!"
+msgstr "市集等级 %d！"
+
 msgid "Masa"
 msgstr "政"
+
+msgid "Matcha"
+msgstr "抹茶"
 
 msgid "Matsuri-san"
 msgstr "祭先生"
@@ -320,6 +413,12 @@ msgstr "三花"
 
 msgid "Mio"
 msgstr "美绪"
+
+msgid "Missing ingredients in the storehouse."
+msgstr "仓库里的材料不够。"
+
+msgid "Mochi"
+msgstr "麻糬"
 
 msgid "Momo"
 msgstr "桃"
@@ -372,14 +471,26 @@ msgstr "夜晚的客人"
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
 
+msgid "No room on the shelves, or nothing to stock."
+msgstr "货架没位置了，或者没有可上架的东西。"
+
 msgid "Noon (lunch break)"
 msgstr "中午（午休）"
 
 msgid "Noon, big appetite"
 msgstr "中午，胃口很大"
 
+msgid "Not enough money yet."
+msgstr "钱还不够。"
+
 msgid "Not met yet"
 msgstr "尚未相遇"
+
+msgid "Not possible right now."
+msgstr "现在还不行。"
+
+msgid "Nothing for this store in the storehouse: grow or make some at the farm."
+msgstr "仓库里没有这家店能卖的东西：去农田种或做一些吧。"
 
 msgid "Nurarihyon"
 msgstr "滑瓢"
@@ -399,11 +510,17 @@ msgstr "老貉"
 msgid "Old Tetsu"
 msgstr "老铁"
 
+msgid "On sale: "
+msgstr "在售："
+
 msgid "Only when it rains"
 msgstr "只在下雨时"
 
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
+
+msgid "Plant"
+msgstr "种植"
 
 msgid "Pochi"
 msgstr "波奇"
@@ -417,11 +534,20 @@ msgstr "雨夜更常来"
 msgid "Rare"
 msgstr "稀有"
 
+msgid "Ready!"
+msgstr "好了！"
+
 msgid "Regular"
 msgstr "常客"
 
 msgid "Ren"
 msgstr "莲"
+
+msgid "Rice"
+msgstr "稻米"
+
+msgid "Rice paddy"
+msgstr "稻田"
 
 msgid "Riku"
 msgstr "陆"
@@ -444,20 +570,41 @@ msgstr "节分时更常来"
 msgid "Shizu"
 msgstr "静"
 
+msgid "Shop"
+msgstr "商店"
+
 msgid "Shrine decorations"
 msgstr "神社装饰"
 
 msgid "Shun"
 msgstr "俊"
 
+msgid "Sold out"
+msgstr "卖完了"
+
 msgid "Sota"
 msgstr "飒太"
+
+msgid "Soybeans"
+msgstr "大豆"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "召唤所选客人（或双击）"
 
+msgid "Stalls"
+msgstr "摊位"
+
+msgid "Stock %d"
+msgstr "库存 %d"
+
+msgid "Stock %s (%d)"
+msgstr "上架%s（%d）"
+
 msgid "Store levels (preview)"
 msgstr "店铺等级（预览）"
+
+msgid "Storehouse"
+msgstr "仓库"
 
 msgid "Story cards"
 msgstr "故事卡"
@@ -477,6 +624,9 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "米袋"
 
+msgid "Tea leaves"
+msgstr "茶叶"
+
 msgid "Tea roaster"
 msgstr "焙茶坊"
 
@@ -486,8 +636,14 @@ msgstr "茶馆"
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
+msgid "The shelves are empty: customers leave without buying."
+msgstr "货架是空的：客人什么都没买就走了。"
+
 msgid "Time of day"
 msgstr "时段"
+
+msgid "Tofu"
+msgstr "豆腐"
 
 msgid "Tofu press"
 msgstr "豆腐坊"
@@ -509,6 +665,15 @@ msgstr "梅"
 
 msgid "Uncommon"
 msgstr "少见"
+
+msgid "Unlocks at a higher market level."
+msgstr "市集等级更高时解锁。"
+
+msgid "Upgrade to level %d: %d銭"
+msgstr "升级到等级 %d：%d銭"
+
+msgid "Upgraded!"
+msgstr "升级完成！"
 
 msgid "Usagi"
 msgstr "兔"

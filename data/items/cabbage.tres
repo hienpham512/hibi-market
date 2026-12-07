@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"cabbage"
+display_name = "Cabbage"
+kind = 0
+price = 7
+colour = Color(0.62, 0.8, 0.44, 1)
+grow_seconds = 80
+seed_cost = 2
+harvest = 3
+paddy = false
+unlock_level = 1
+xp = 1
+store = &"vegetable"

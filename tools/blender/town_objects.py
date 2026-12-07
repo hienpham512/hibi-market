@@ -298,7 +298,8 @@ def mushiko(kt, name, w, h, bars=None):
     n = bars or max(5, int(w / 0.13))
     for i in range(n):
         x = -w / 2 + w * (i + 0.5) / n
-        k.box(name + "Bar", (0.065, 0.07, h), (x, -0.03, h / 2), kt.plaster, bevel=0)
+        with k.unchunked():  # (chunky bars closed the slots up: a little thicker by hand instead)
+            k.box(name + "Bar", (0.078, 0.08, h), (x, -0.03, h / 2), kt.plaster, bevel=0)
     for z in (-0.04, h + 0.04):
         k.box(name + "Frame", (w + 0.14, 0.09, 0.08), (0, -0.03, z), kt.dark, bevel=0.015, segments=1)
 
@@ -1019,8 +1020,8 @@ def store_charm_lv2():
         for i in range(6):
             o = k.prism("Ema", [(-0.06, 0.0), (0.06, 0.0), (0.06, 0.1), (0.0, 0.14), (-0.06, 0.1)], 0.02, (0, 0, 0), kt.light, bevel=0.005)
             o.rotation_euler = (0, 0, math.pi / 2)
-            o.location = (ex - 0.45 + i * 0.18, -0.13 - 0.01 * (i % 2), z - 0.2)
-            k.cyl("EmaCord", 0.005, 0.06, (ex - 0.45 + i * 0.18, -0.13, z - 0.04), kt.red, verts=4)
+            o.location = (ex - 0.425 + i * 0.17, -0.13 - 0.01 * (i % 2), z - 0.2)  # (clear of the chunkier posts)
+            k.cyl("EmaCord", 0.005, 0.06, (ex - 0.425 + i * 0.17, -0.13, z - 0.04), kt.red, verts=4)
     k.lathe("Suzu", [(0, 0), (0.07, 0.02), (0.09, 0.08), (0.06, 0.15), (0, 0.17)], (w / 2 - 0.15, -hd - 0.12, top - 0.6), kt.gold, verts=10)
     tube("SuzuRope", [(w / 2 - 0.15, -hd - 0.12, top - 0.43), (w / 2 - 0.15, -hd - 0.12, top - 0.05)], 0.02, kt.red, sides=6)
     for x in (-w / 2 + 0.1, w / 2 - 0.1):
@@ -2331,7 +2332,7 @@ def ema_rack(kt, loc, width=1.3, rows=2, roof=True):
         k.box("EmaBar", (width - 0.1, 0.05, 0.05), (ex, ey, z), kt.dark, bevel=0, segments=1)
         n = int((width - 0.2) / 0.2)
         for i in range(n):
-            x = ex - (width - 0.2) / 2 + 0.1 + i * (width - 0.2) / max(1, n - 1) * ((n - 1) / max(1, n - 1))
+            x = ex - (width - 0.2) / 2 + (width - 0.2) * (i + 0.5) / n  # (evenly between the posts, clear of them)
             o = k.prism("Ema", [(-0.08, 0.0), (0.08, 0.0), (0.08, 0.13), (0.0, 0.18), (-0.08, 0.13)], 0.02, (0, 0, 0), kt.light, bevel=0.005)
             o.rotation_euler = (0, 0, math.pi / 2)
             o.location = (x, ey - 0.04 - 0.01 * (i % 2), z - 0.26)
@@ -2887,6 +2888,7 @@ OBJECTS = {f.__name__: f for f in (
 
 def build(name):
     out_id = OBJECTS[name]()
+    wo.chunky_tile_ends()
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()
     lo, hi = Vector((1e9, 1e9, 1e9)), Vector((-1e9, -1e9, -1e9))

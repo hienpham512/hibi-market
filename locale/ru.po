@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%s is growing."
+msgstr "%s растёт."
+
+msgid "%s is ready!"
+msgstr "%s готово!"
+
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
@@ -51,6 +57,9 @@ msgstr "Все гости %d/%d"
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
+msgid "Already at its highest level."
+msgstr "Уже максимальный уровень."
+
 msgid "Amabie"
 msgstr "Амабиэ"
 
@@ -69,11 +78,32 @@ msgstr "В любую ночь, если есть фонари"
 msgid "Ao"
 msgstr "Ао"
 
+msgid "Atmosphere %d"
+msgstr "Атмосфера %d"
+
+msgid "Azuki beans"
+msgstr "Фасоль адзуки"
+
 msgid "Benji"
 msgstr "Бэндзи"
 
 msgid "Breezy nights"
 msgstr "Ветреные ночи"
+
+msgid "Build (G)"
+msgstr "Строить (G)"
+
+msgid "Build mode: click something to move it · G to finish"
+msgstr "Режим строительства: нажмите на предмет, чтобы передвинуть · G — готово"
+
+msgid "Buildings can be moved, not stored."
+msgstr "Здания можно двигать, но не убирать."
+
+msgid "Buy it in the shop first."
+msgstr "Сначала купите в лавке."
+
+msgid "Cabbage"
+msgstr "Капуста"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
@@ -93,17 +123,29 @@ msgstr "Тиё"
 msgid "Chochin"
 msgstr "Тётин"
 
+msgid "Choose a crop to plant:"
+msgstr "Выберите, что посадить:"
+
+msgid "Choose what to make:"
+msgstr "Выберите, что приготовить:"
+
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
 
+msgid "Click to place · R to turn · Delete to store · Esc to put back"
+msgstr "Нажмите, чтобы поставить · R — повернуть · Delete — убрать · Esc — вернуть"
+
 msgid "Close"
 msgstr "Закрыть"
 
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
+
+msgid "Collect"
+msgstr "Забрать"
 
 msgid "Coming soon"
 msgstr "Скоро"
@@ -123,6 +165,12 @@ msgstr "Редкость гостей"
 msgid "Daichi"
 msgstr "Дайти"
 
+msgid "Daikon"
+msgstr "Дайкон"
+
+msgid "Dango"
+msgstr "Данго"
+
 msgid "Dawn"
 msgstr "Рассвет"
 
@@ -132,11 +180,23 @@ msgstr "День %d"
 msgid "Day customers"
 msgstr "Дневные гости"
 
+msgid "Decorations"
+msgstr "Украшения"
+
+msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
+msgstr "Украшения создают атмосферу: гостей больше, и они реже встречаются. Новые лавки зарабатывают на своих гостях."
+
+msgid "Decorations to place:"
+msgstr "Украшения, которые можно поставить:"
+
 msgid "Ducks"
 msgstr "Утки"
 
 msgid "Emi"
 msgstr "Эми"
+
+msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
+msgstr "Пусто. Посадите что-нибудь на полях фермы, потом сделайте товары в мастерских."
 
 msgid "Epic"
 msgstr "Эпический"
@@ -155,6 +215,9 @@ msgstr "Любимые товары найдены: %d/%d"
 
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
+
+msgid "Field"
+msgstr "Поле"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
@@ -180,6 +243,9 @@ msgstr "Бабушка Фуми"
 msgid "Grandpa Genzo"
 msgstr "Дедушка Гэндзо"
 
+msgid "Green tea"
+msgstr "Зелёный чай"
+
 msgid "H hides this menu"
 msgstr "H скрывает это меню"
 
@@ -192,6 +258,9 @@ msgstr "Хана"
 msgid "Haru"
 msgstr "Хару"
 
+msgid "Harvest"
+msgstr "Собрать"
+
 msgid "Hayate"
 msgstr "Хаятэ"
 
@@ -203,6 +272,9 @@ msgstr "Цапля"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
+
+msgid "Highest level."
+msgstr "Максимальный уровень."
 
 msgid "Hint: %s"
 msgstr "Подсказка: %s"
@@ -221,6 +293,9 @@ msgstr "Исида"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
+
+msgid "Its visitors leave you a little money; higher levels earn more and look grander."
+msgstr "Его гости оставляют немного денег; на высоких уровнях доход больше, а вид наряднее."
 
 msgid "Ittan-momen"
 msgstr "Иттан-момэн"
@@ -294,6 +369,12 @@ msgstr "Поздней ночью, любимые места кошек"
 msgid "Legendary"
 msgstr "Легендарный"
 
+msgid "Level %d"
+msgstr "Уровень %d"
+
+msgid "Level %d · shelves %d / %d"
+msgstr "Уровень %d · полки %d / %d"
+
 msgid "Little Asa"
 msgstr "Малышка Аса"
 
@@ -303,11 +384,23 @@ msgstr "Реальное время"
 msgid "Lv %d"
 msgstr "Ур. %d"
 
+msgid "Making %s…"
+msgstr "Готовится: %s…"
+
 msgid "Market"
 msgstr "Рынок"
 
+msgid "Market level %d"
+msgstr "Уровень рынка %d"
+
+msgid "Market level %d!"
+msgstr "Уровень рынка %d!"
+
 msgid "Masa"
 msgstr "Маса"
+
+msgid "Matcha"
+msgstr "Матча"
 
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
@@ -320,6 +413,12 @@ msgstr "Микэ"
 
 msgid "Mio"
 msgstr "Мио"
+
+msgid "Missing ingredients in the storehouse."
+msgstr "На складе не хватает продуктов."
+
+msgid "Mochi"
+msgstr "Моти"
 
 msgid "Momo"
 msgstr "Момо"
@@ -372,14 +471,26 @@ msgstr "Ночные гости"
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
+msgid "No room on the shelves, or nothing to stock."
+msgstr "На полках нет места или нечего выставить."
+
 msgid "Noon (lunch break)"
 msgstr "В полдень (обеденный перерыв)"
 
 msgid "Noon, big appetite"
 msgstr "В полдень, большой аппетит"
 
+msgid "Not enough money yet."
+msgstr "Пока не хватает денег."
+
 msgid "Not met yet"
 msgstr "Ещё не встречались"
+
+msgid "Not possible right now."
+msgstr "Сейчас нельзя."
+
+msgid "Nothing for this store in the storehouse: grow or make some at the farm."
+msgstr "На складе нет товаров для этой лавки: вырастите или сделайте их на ферме."
 
 msgid "Nurarihyon"
 msgstr "Нурарихён"
@@ -399,11 +510,17 @@ msgstr "Старый Мудзина"
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
 
+msgid "On sale: "
+msgstr "В продаже: "
+
 msgid "Only when it rains"
 msgstr "Только в дождь"
 
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
+
+msgid "Plant"
+msgstr "Посадить"
 
 msgid "Pochi"
 msgstr "Поти"
@@ -417,11 +534,20 @@ msgstr "Чаще в дождливые ночи"
 msgid "Rare"
 msgstr "Редкий"
 
+msgid "Ready!"
+msgstr "Готово!"
+
 msgid "Regular"
 msgstr "Завсегдатай"
 
 msgid "Ren"
 msgstr "Рэн"
+
+msgid "Rice"
+msgstr "Рис"
+
+msgid "Rice paddy"
+msgstr "Рисовое поле"
 
 msgid "Riku"
 msgstr "Рику"
@@ -444,20 +570,41 @@ msgstr "Чаще на празднике Сэцубун"
 msgid "Shizu"
 msgstr "Сидзу"
 
+msgid "Shop"
+msgstr "Лавка"
+
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
 
 msgid "Shun"
 msgstr "Сюн"
 
+msgid "Sold out"
+msgstr "Распродано"
+
 msgid "Sota"
 msgstr "Сота"
+
+msgid "Soybeans"
+msgstr "Соевые бобы"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "Позвать выбранного (или двойной щелчок)"
 
+msgid "Stalls"
+msgstr "Лавки"
+
+msgid "Stock %d"
+msgstr "Запас %d"
+
+msgid "Stock %s (%d)"
+msgstr "Выставить %s (%d)"
+
 msgid "Store levels (preview)"
 msgstr "Уровни лавок (предпросмотр)"
+
+msgid "Storehouse"
+msgstr "Склад"
 
 msgid "Story cards"
 msgstr "Карточки историй"
@@ -477,6 +624,9 @@ msgstr "Тама-нэко"
 msgid "Tawara"
 msgstr "Тавара"
 
+msgid "Tea leaves"
+msgstr "Чайный лист"
+
 msgid "Tea roaster"
 msgstr "Обжарка чая"
 
@@ -486,8 +636,14 @@ msgstr "Чайная"
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
 
+msgid "The shelves are empty: customers leave without buying."
+msgstr "Полки пусты: покупатели уходят ни с чем."
+
 msgid "Time of day"
 msgstr "Время суток"
+
+msgid "Tofu"
+msgstr "Тофу"
 
 msgid "Tofu press"
 msgstr "Тофу-пресс"
@@ -509,6 +665,15 @@ msgstr "Умэ"
 
 msgid "Uncommon"
 msgstr "Необычный"
+
+msgid "Unlocks at a higher market level."
+msgstr "Откроется на более высоком уровне рынка."
+
+msgid "Upgrade to level %d: %d銭"
+msgstr "Улучшить до уровня %d: %d銭"
+
+msgid "Upgraded!"
+msgstr "Улучшено!"
 
 msgid "Usagi"
 msgstr "Усаги"

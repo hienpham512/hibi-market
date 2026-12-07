@@ -132,14 +132,14 @@ func test_field_crops_cast_no_shadow() -> void:
 
 
 ## docs/asset-pipeline.md section 18: triangles per model. Fails loudly when over.
-const BUDGETS: Dictionary[String, int] = {
-	"res://assets/models/stall_sweets_lv1.glb": 5000,        # stall lv1-lv2: 1.5-5k
-	"res://assets/models/prop_toro_a.glb": 800,              # small prop: 100-800
-	"res://assets/models/tree_keyaki_a.glb": 2224,           # tree: 1-2k trunk + leaf cards (224 here)
-	"res://assets/models/nature_willow_a.glb": 2074,         # tree: 1-2k trunk + strand cards (74 here)
-	"res://assets/models/water_embankment_a.glb": 3000,      # bridge / pier piece: 500-3,000
-	"res://assets/models/water_embankment_steps_a.glb": 3000,
-	"res://assets/models/water_bank_far_a.glb": 3000,
+const BUDGETS: Dictionary[String, int] = {  # (×1.5–1.7 for the chunky pass, the owner 7 Dec: rounder bevels, D67)
+	"res://assets/models/stall_sweets_lv1.glb": 8500,        # stall lv1-lv2: 1.5-5k, chunky
+	"res://assets/models/prop_toro_a.glb": 1300,             # small prop: 100-800, chunky
+	"res://assets/models/tree_keyaki_a.glb": 3400,           # tree: 1-2k trunk + leaf cards, chunky
+	"res://assets/models/nature_willow_a.glb": 3200,         # tree: 1-2k trunk + strand cards, chunky
+	"res://assets/models/water_embankment_a.glb": 5000,      # bridge / pier piece: 500-3,000, chunky
+	"res://assets/models/water_embankment_steps_a.glb": 5000,
+	"res://assets/models/water_bank_far_a.glb": 4500,
 }
 
 

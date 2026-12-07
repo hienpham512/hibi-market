@@ -1,0 +1,163 @@
+class_name Playtest
+extends Node
+## A scripted play of the first playable through the real game (run with -- --playtest=<dir> --new-game): plant the
+## farm's fields, wait (a test clock moves time on), harvest, make mochi and green tea, go to the market, stock the
+## stores, let customers buy, upgrade a store (its light moment), buy and place decorations in build mode, save.
+## Screenshots at each step and a log line per result; then quits.
+
+var places: Places
+var folder: String
+var clock: FixedUtcClock
+
+
+func run(on: Places, to_folder: String) -> void:
+	places = on
+	folder = to_folder
+	DirAccess.make_dir_recursive_absolute(folder)
+	clock = FixedUtcClock.new(UtcClock.shared().now())
+	UtcClock.set_shared(clock)
+	var game: GameState = places.game
+	var play: GamePlay = places.play
+	await _wait(1.0)
+	var market := places.places[&"market"] as MarketBase
+	market.set_hour(10.0)
+	await _view(market, Vector3(0, 0, -6), 0.45, 0)
+	await _shot("t01_market_start")
+	places.switch_to(&"farm")
+	await places.curtain.finished
+	var farm := places.places[&"farm"] as FarmBase
+	farm.set_hour(10.0)
+	await _view(farm, Vector3(-4, 0, 1.5), 0.42, 0)
+	await _shot("t02_farm_start")
+	# plant every field and paddy
+	var fields: Array[int] = []
+	for i: int in farm.layout.pieces.size():
+		var k: PlacePiece.Kind = farm.layout.pieces[i].kind
+		if k == PlacePiece.Kind.FIELD or k == PlacePiece.Kind.PADDY:
+			fields.append(i)
+	play.open_field(farm, fields[0], farm.layout.pieces[fields[0]])
+	await _wait(0.6)
+	await _shot("t03_field_panel")
+	for i: int in fields:
+		var paddy: bool = farm.layout.pieces[i].kind == PlacePiece.Kind.PADDY
+		var crop: StringName = &"rice" if paddy else (&"daikon" if i % 2 == 0 else &"rice")
+		if not paddy and crop == &"rice":
+			crop = &"cabbage"
+		var r: BackendResult = await play.ask(&"plant", {"field": GamePlay.field_key(i), "crop": String(crop), "paddy": paddy})
+		_log("plant %s on %d: %s" % [crop, i, r.accepted])
+	play.hud.panel.hide_panel()
+	await _wait(0.8)
+	await _shot("t04_planted")
+	clock.advance(90)
+	await _wait(0.8)
+	await _shot("t05_ready")
+	for i: int in fields:
+		var r: BackendResult = await play.ask(&"harvest", {"field": GamePlay.field_key(i)})
+		_log("harvest %d: %s" % [i, r.accepted])
+	_log("storehouse after harvest: %s" % game.storehouse)
+	# the sweets kitchen: mochi
+	var kitchen: BuildingSlot = farm.layout.building(&"sweets_kitchen")
+	play.open_workshop(farm, kitchen)
+	await _view(farm, kitchen.position + Vector3(0, 0, 1), 0.25, 0)
+	await _shot("t06_workshop_panel")
+	var r1: BackendResult = await play.ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": kitchen.level})
+	_log("craft mochi: %s" % r1.accepted)
+	await _wait(0.6)
+	await _shot("t07_crafting")
+	clock.advance(80)
+	var r2: BackendResult = await play.ask(&"collect", {"workshop": "sweets_kitchen"})
+	_log("collect: %s, storehouse %s" % [r2.accepted, game.storehouse])
+	game.add_item(&"mochi", 6)  # (a few more for the market test)
+	play.open_storehouse()
+	await _wait(0.6)
+	await _shot("t08_storehouse")
+	play.hud.panel.hide_panel()
+	# the market: stock the stores, customers buy
+	places.switch_to(&"market")
+	await places.curtain.finished
+	market.set_hour(10.0)
+	var sweets: BuildingSlot = market.layout.building(&"sweets")
+	var veg: BuildingSlot = market.layout.building(&"vegetable")
+	play.open_store(market, sweets)
+	await _view(market, sweets.position + Vector3(0, 0, 3), 0.25, 0)
+	await _shot("t09_store_panel")
+	var s1: BackendResult = await play.ask(&"stock", {"store": "sweets", "item": "mochi", "count": 99, "level": sweets.level})
+	for item: String in ["daikon", "cabbage", "rice"]:
+		await play.ask(&"stock", {"store": "vegetable", "item": item, "count": 99, "level": veg.level})
+	_log("stocked: %s, shelves sweets %d vegetable %d" % [s1.accepted, game.stock_total(&"sweets"), game.stock_total(&"vegetable")])
+	await _wait(0.6)
+	await _shot("t10_stocked")
+	play.hud.panel.hide_panel()
+	var coins_before: int = game.coins
+	Engine.time_scale = 4.0
+	for i: int in 6:
+		var p: CustomerProfile = market.visitors.pick_profile(false)
+		if p != null:
+			market.visitors.spawn(p)
+	await _wait(14.0)
+	Engine.time_scale = 1.0
+	await _view(market, Vector3(0, 0, 1.5), 0.3, 0)
+	await _shot("t11_customers_buying")
+	_log("coins before %d after %d; sold %d" % [coins_before, game.coins, game.sold_today])
+	# upgrade the sweets store (its light moment)
+	game.coins += 800
+	game.fox += 20
+	play.open_store(market, sweets)
+	await _wait(0.4)
+	await _shot("t12_upgrade_offer")
+	await play._upgrade(market, sweets)
+	await _wait(0.8)
+	await _shot("t13_upgrade_moment")
+	play.hud.panel.hide_panel()
+	# the shop and build mode: buy a lantern string and a cherry tree, place them
+	play.open_shop()
+	await _wait(0.5)
+	await _shot("t14_shop")
+	for id: String in ["sakura", "lantern_post", "flowerbed_a", "lantern_string_a"]:
+		var e: Dictionary = play.catalog.entry(id)
+		if e.is_empty():
+			continue
+		await play._buy(e)
+		await _wait(0.3)
+		var node: Node3D = places.build.held.node
+		node.position = Vector3(-6 + randf_range(-1, 1) + id.length(), 0.12, -14.5)
+		places.build._valid = true
+		await places.build._put_down(market)
+		_log("placed %s" % id)
+	await _view(market, Vector3(-1, 0, -13), 0.35, 0)
+	await _shot("t15_placed_decorations")
+	places.build.toggle()
+	await _wait(0.4)
+	await _shot("t16_build_mode")
+	places.build.toggle()
+	_log("atmosphere %d, level %d, coins %d, fox %d" % [market.atmosphere(), game.level, game.coins, game.fox])
+	game.save_game()
+	_log("saved: %s" % SaveSystem.has_slot(SaveSystem.MAIN_SLOT))
+	UtcClock.set_shared(null)
+	get_tree().quit()
+
+
+func _log(text: String) -> void:
+	print("PLAYTEST ", text)
+
+
+func _view(place: PlaceBase, at: Vector3, zoom: float, corner: int) -> void:
+	var cam: MarketCamera = place.camera
+	cam.target_position = at
+	cam.target_zoom = zoom
+	cam.corner = corner
+	cam.yaw_offset = 0.0
+	cam.snap()
+	await _wait(0.3)
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true, false, true).timeout
+
+
+func _shot(shot_name: String) -> void:
+	for i: int in 3:
+		await get_tree().process_frame
+	RenderingServer.force_draw(true, 0.0)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(folder.path_join(shot_name + ".png"))

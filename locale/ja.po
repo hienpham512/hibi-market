@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "%s is growing."
+msgstr "%sが育っています。"
+
+msgid "%s is ready!"
+msgstr "%sができました！"
+
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
@@ -51,6 +57,9 @@ msgstr "すべてのお客さま %d/%d"
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
+msgid "Already at its highest level."
+msgstr "すでに最高レベルです。"
+
 msgid "Amabie"
 msgstr "アマビエ"
 
@@ -69,11 +78,32 @@ msgstr "どの夜でも、提灯を置くと"
 msgid "Ao"
 msgstr "青鬼"
 
+msgid "Atmosphere %d"
+msgstr "雰囲気 %d"
+
+msgid "Azuki beans"
+msgstr "小豆"
+
 msgid "Benji"
 msgstr "弁二"
 
 msgid "Breezy nights"
 msgstr "そよ風の夜"
+
+msgid "Build (G)"
+msgstr "建築 (G)"
+
+msgid "Build mode: click something to move it · G to finish"
+msgstr "建築モード：動かす物をクリック · Gで終了"
+
+msgid "Buildings can be moved, not stored."
+msgstr "建物は動かせますが、しまえません。"
+
+msgid "Buy it in the shop first."
+msgstr "先にお店で買ってください。"
+
+msgid "Cabbage"
+msgstr "キャベツ"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
@@ -93,17 +123,29 @@ msgstr "千代"
 msgid "Chochin"
 msgstr "提灯"
 
+msgid "Choose a crop to plant:"
+msgstr "植える作物を選んでください："
+
+msgid "Choose what to make:"
+msgstr "作るものを選んでください："
+
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
 
+msgid "Click to place · R to turn · Delete to store · Esc to put back"
+msgstr "クリックで置く · Rで回転 · Deleteでしまう · Escで戻す"
+
 msgid "Close"
 msgstr "閉じる"
 
 msgid "Cold or rainy days"
 msgstr "寒い日や雨の日"
+
+msgid "Collect"
+msgstr "受け取る"
 
 msgid "Coming soon"
 msgstr "準備中"
@@ -123,6 +165,12 @@ msgstr "お客さまのランク"
 msgid "Daichi"
 msgstr "大地"
 
+msgid "Daikon"
+msgstr "大根"
+
+msgid "Dango"
+msgstr "団子"
+
 msgid "Dawn"
 msgstr "夜明け"
 
@@ -132,11 +180,23 @@ msgstr "%d日目"
 msgid "Day customers"
 msgstr "昼のお客さま"
 
+msgid "Decorations"
+msgstr "飾り"
+
+msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
+msgstr "飾りで雰囲気が上がり、より多く、より珍しいお客さんが来ます。新しい屋台はお客さんから稼ぎます。"
+
+msgid "Decorations to place:"
+msgstr "置ける飾り："
+
 msgid "Ducks"
 msgstr "カモ"
 
 msgid "Emi"
 msgstr "恵美"
+
+msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
+msgstr "空っぽです。畑に作物を植えて、工房で品物を作りましょう。"
 
 msgid "Epic"
 msgstr "秘"
@@ -155,6 +215,9 @@ msgstr "見つけた好物：%d/%d"
 
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
+
+msgid "Field"
+msgstr "畑"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
@@ -180,6 +243,9 @@ msgstr "ふみおばあちゃん"
 msgid "Grandpa Genzo"
 msgstr "源蔵おじいちゃん"
 
+msgid "Green tea"
+msgstr "緑茶"
+
 msgid "H hides this menu"
 msgstr "H でこのメニューを隠す"
 
@@ -192,6 +258,9 @@ msgstr "花"
 msgid "Haru"
 msgstr "春"
 
+msgid "Harvest"
+msgstr "収穫"
+
 msgid "Hayate"
 msgstr "疾風"
 
@@ -203,6 +272,9 @@ msgstr "サギ"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
+
+msgid "Highest level."
+msgstr "最高レベル。"
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
@@ -221,6 +293,9 @@ msgstr "石田"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
+
+msgid "Its visitors leave you a little money; higher levels earn more and look grander."
+msgstr "お客さんが少しお金を落としてくれます。レベルが上がると稼ぎも見た目も立派になります。"
 
 msgid "Ittan-momen"
 msgstr "一反木綿"
@@ -294,6 +369,12 @@ msgstr "夜更け、猫のお気に入りの場所"
 msgid "Legendary"
 msgstr "伝説"
 
+msgid "Level %d"
+msgstr "レベル %d"
+
+msgid "Level %d · shelves %d / %d"
+msgstr "レベル %d · 棚 %d / %d"
+
 msgid "Little Asa"
 msgstr "朝ちゃん"
 
@@ -303,11 +384,23 @@ msgstr "実時間"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Making %s…"
+msgstr "%sを作っています…"
+
 msgid "Market"
 msgstr "市場"
 
+msgid "Market level %d"
+msgstr "市場レベル %d"
+
+msgid "Market level %d!"
+msgstr "市場レベル %d！"
+
 msgid "Masa"
 msgstr "政"
+
+msgid "Matcha"
+msgstr "抹茶"
 
 msgid "Matsuri-san"
 msgstr "祭さん"
@@ -320,6 +413,12 @@ msgstr "ミケ"
 
 msgid "Mio"
 msgstr "美緒"
+
+msgid "Missing ingredients in the storehouse."
+msgstr "蔵に材料が足りません。"
+
+msgid "Mochi"
+msgstr "餅"
 
 msgid "Momo"
 msgstr "桃"
@@ -372,14 +471,26 @@ msgstr "夜のお客さま"
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
+msgid "No room on the shelves, or nothing to stock."
+msgstr "棚に空きがないか、並べる品物がありません。"
+
 msgid "Noon (lunch break)"
 msgstr "お昼（昼休み）"
 
 msgid "Noon, big appetite"
 msgstr "お昼、大食い"
 
+msgid "Not enough money yet."
+msgstr "まだお金が足りません。"
+
 msgid "Not met yet"
 msgstr "まだ会っていない"
+
+msgid "Not possible right now."
+msgstr "今はできません。"
+
+msgid "Nothing for this store in the storehouse: grow or make some at the farm."
+msgstr "蔵にこの店で売れる物がありません。畑で育てるか作りましょう。"
 
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
@@ -399,11 +510,17 @@ msgstr "狢じいさん"
 msgid "Old Tetsu"
 msgstr "鉄じい"
 
+msgid "On sale: "
+msgstr "販売中："
+
 msgid "Only when it rains"
 msgstr "雨の日だけ"
 
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
+
+msgid "Plant"
+msgstr "植える"
 
 msgid "Pochi"
 msgstr "ポチ"
@@ -417,11 +534,20 @@ msgstr "雨の夜によく来る"
 msgid "Rare"
 msgstr "珍"
 
+msgid "Ready!"
+msgstr "できた！"
+
 msgid "Regular"
 msgstr "常連"
 
 msgid "Ren"
 msgstr "蓮"
+
+msgid "Rice"
+msgstr "米"
+
+msgid "Rice paddy"
+msgstr "田んぼ"
 
 msgid "Riku"
 msgstr "陸"
@@ -444,20 +570,41 @@ msgstr "節分によく来る"
 msgid "Shizu"
 msgstr "静"
 
+msgid "Shop"
+msgstr "お店"
+
 msgid "Shrine decorations"
 msgstr "神社の飾り"
 
 msgid "Shun"
 msgstr "俊"
 
+msgid "Sold out"
+msgstr "売り切れ"
+
 msgid "Sota"
 msgstr "颯太"
+
+msgid "Soybeans"
+msgstr "大豆"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
+msgid "Stalls"
+msgstr "屋台"
+
+msgid "Stock %d"
+msgstr "在庫 %d"
+
+msgid "Stock %s (%d)"
+msgstr "%sを並べる（%d）"
+
 msgid "Store levels (preview)"
 msgstr "店のレベル（プレビュー）"
+
+msgid "Storehouse"
+msgstr "蔵"
 
 msgid "Story cards"
 msgstr "ストーリーカード"
@@ -477,6 +624,9 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "俵"
 
+msgid "Tea leaves"
+msgstr "茶葉"
+
 msgid "Tea roaster"
 msgstr "焙じ茶工房"
 
@@ -486,8 +636,14 @@ msgstr "茶屋"
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
+msgid "The shelves are empty: customers leave without buying."
+msgstr "棚が空っぽです。お客さんは何も買わずに帰ってしまいます。"
+
 msgid "Time of day"
 msgstr "時間帯"
+
+msgid "Tofu"
+msgstr "豆腐"
 
 msgid "Tofu press"
 msgstr "豆腐工房"
@@ -509,6 +665,15 @@ msgstr "梅"
 
 msgid "Uncommon"
 msgstr "稀"
+
+msgid "Unlocks at a higher market level."
+msgstr "市場レベルが上がると解放されます。"
+
+msgid "Upgrade to level %d: %d銭"
+msgstr "レベル %d に強化：%d銭"
+
+msgid "Upgraded!"
+msgstr "強化しました！"
 
 msgid "Usagi"
 msgstr "兎"

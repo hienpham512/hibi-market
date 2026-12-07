@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"tea_leaves"
+display_name = "Tea leaves"
+kind = 0
+price = 15
+colour = Color(0.42, 0.62, 0.32, 1)
+grow_seconds = 180
+seed_cost = 5
+harvest = 3
+paddy = false
+unlock_level = 2
+xp = 2
+store = &"vegetable"

@@ -1881,6 +1881,292 @@ STALL_CARDS.update({
 CARDS.update(STALL_CARDS)
 
 
+
+
+# --- the decoration pieces' cards (tools/blender/decor_objects.py): autumn and blossom crowns, bush flowers, ferns,
+# pampas, meadow tufts. Appended; the cards above stay as they are.
+
+def _clear_bottom(c, px=3):
+    """Clears the last few rows: a tuft card's opaque bottom row would bleed onto its top edge when the texture
+    repeats."""
+    c.a[-px * SS:, :] = 0
+    c.a[:px * SS, :] = 0
+
+
+def _leaf_masses(c, rnd, palette):
+    """leaves()' three layers of scalloped masses with flicks and dappled sun, on canvas c; returns their mask."""
+    back, mid, front, sun = palette
+    s = c.w
+    layers = [(back, [(0.5, 0.52, 0.34)]), (mid, [(0.38, 0.50, 0.26), (0.62, 0.46, 0.27), (0.5, 0.36, 0.25)]),
+              (front, [(0.42, 0.40, 0.18), (0.58, 0.34, 0.17)])]
+    union = np.zeros((c.h, c.w))
+    for colour, masses in layers:
+        for fx, fy, fr in masses:
+            jx, jy = rnd.uniform(-0.03, 0.03), rnd.uniform(-0.03, 0.03)
+            m = scallop_blob(c, (fx + jx) * s, (fy + jy) * s, fr * s, rnd.randint(9, 13), rnd)
+            under = m * np.clip((c.yy - (fy + 0.05) * s) / (fr * s), 0, 1)
+            c.shade(m, colour)
+            c.put(c.blur(under, 6) * m * 0.3, tuple(int(v * 0.62) for v in back))
+            union = np.maximum(union, m)
+    leaf_flicks(c, union, mid, rnd, 60, 0.035 * s)
+    for _ in range(12):
+        x, y, r = rnd.uniform(0.28, 0.58) * s, rnd.uniform(0.22, 0.42) * s, rnd.uniform(0.012, 0.03) * s
+        spot = c.mask(lambda d: d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=255))
+        c.put(c.blur(spot, 1.5) * union * 0.7, sun)
+    return union
+
+
+def _star_leaf(c, x, y, r, angle, colour, points=5):
+    """A maple leaf: a five-pointed star with rounded lobes and a short stem."""
+    pts = []
+    for i in range(points * 2):
+        a = angle + math.pi * i / points
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append((x + math.cos(a) * rr, y + math.sin(a) * rr))
+    m = c.mask(lambda d: d.polygon(pts, fill=255))
+    c.shade(m, colour, rim=0.14)
+
+
+def _fan_leaf(c, x, y, r, angle, colour):
+    """A ginkgo leaf: a little fan with a notch, on a short stem."""
+    a0, a1 = math.degrees(angle) - 55, math.degrees(angle) + 55
+    m = c.mask(lambda d: d.pieslice([x - r, y - r, x + r, y + r], a0, a1, fill=255))
+    nx, ny = x + math.cos(angle) * r, y + math.sin(angle) * r
+    notch = c.mask(lambda d: d.ellipse([nx - r * 0.12, ny - r * 0.12, nx + r * 0.12, ny + r * 0.12], fill=255))
+    c.shade(np.clip(m - notch, 0, 1), colour, rim=0.12)
+
+
+def _blossom(c, x, y, r, colour, centre, petals=5, rot=0.0):
+    """A round five-petal flower (plum, azalea): petals around a small coloured centre."""
+    for i in range(petals):
+        a = rot + 2 * math.pi * i / petals
+        px, py = x + math.cos(a) * r * 0.55, y + math.sin(a) * r * 0.55
+        c.shade(c.mask(lambda d: d.ellipse([px - r * 0.5, py - r * 0.5, px + r * 0.5, py + r * 0.5], fill=255)), colour, rim=0.12)
+    c.put(c.mask(lambda d: d.ellipse([x - r * 0.22, y - r * 0.22, x + r * 0.22, y + r * 0.22], fill=255)), centre)
+
+
+def autumn_leaves(name, seed, palette, kind, accents, size=512):
+    """A crown card for the autumn trees: leaves()' masses in autumn colours, maple stars or ginkgo fans scattered
+    over the edge and the front so the tree reads as its kind."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    union = _leaf_masses(c, rnd, palette)
+    ys, xs = np.nonzero(union > 0.5)
+    for i in range(46):
+        j = rnd.randrange(len(xs))
+        x, y = xs[j], ys[j]
+        col = accents[i % len(accents)]
+        r = s * rnd.uniform(0.035, 0.055)
+        if kind == "maple":
+            _star_leaf(c, x, y, r, rnd.uniform(0, 6.28), col)
+        elif kind == "ginkgo":
+            _fan_leaf(c, x, y, r, rnd.uniform(-2.6, -0.5), col)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def flowering_leaves(name, seed, palette, flowers, count, size=512, centre=(250, 226, 120), petal=0.05):
+    """A bush card covered in round flowers (azalea): green masses with many five-petal flowers on top."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    union = _leaf_masses(c, rnd, palette)
+    ys, xs = np.nonzero(union > 0.5)
+    for i in range(count):
+        j = rnd.randrange(len(xs))
+        _blossom(c, xs[j], ys[j], s * petal * rnd.uniform(0.8, 1.2), flowers[i % len(flowers)], centre, rot=rnd.uniform(0, 6.28))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def plum_twigs(name, seed, size=512):
+    """Plum blossom (ume) before its leaves: dark zigzag twigs spreading from the middle, crowded with white-pink
+    round flowers and a few deep pink buds (a crown card, like the sakura's)."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    twig = (92, 62, 56)
+    tips = []
+    for i in range(9):
+        x, y = s * 0.5 + rnd.uniform(-0.05, 0.05) * s, s * 0.55
+        pts = [(x, y)]
+        a = 2 * math.pi * i / 9 + rnd.uniform(-0.2, 0.2)
+        for step in range(4):
+            a += rnd.uniform(-0.5, 0.5)
+            x, y = x + math.cos(a) * s * 0.085, y + math.sin(a) * s * 0.085
+            pts.append((x, y))
+        tips += pts[1:]
+        c.put(c.mask(lambda d: d.line(pts, fill=255, width=int(s * 0.018), joint="curve")), twig)
+    cols = [(252, 244, 244), (250, 222, 230), (244, 196, 210), (255, 250, 246)]
+    for i in range(120):
+        x, y = rnd.choice(tips)
+        x += rnd.gauss(0, s * 0.035)
+        y += rnd.gauss(0, s * 0.035)
+        if i % 10 == 0:
+            r = s * 0.022
+            c.shade(c.mask(lambda d: d.ellipse([x - r, y - r, x + r, y + r], fill=255)), (214, 86, 112), rim=0.15)
+        else:
+            _blossom(c, x, y, s * rnd.uniform(0.05, 0.065), rnd.choice(cols), (226, 120, 120), rot=rnd.uniform(0, 6.28))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def hydrangea(name, seed, heads, size=512):
+    """A hydrangea clump (ajisai): broad green leaves below, round heads of tiny four-petal florets on top, each head
+    lighter on its top left."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    for i in range(10):
+        a = math.pi * (0.05 + 0.9 * i / 9) + rnd.uniform(-0.1, 0.1)
+        x, y = s * 0.5 + math.cos(a) * s * 0.28, s * 0.62 + math.sin(a) * s * 0.18
+        w, h = s * 0.15, s * 0.085
+        leaf = Image.new("L", (c.w, c.h), 0)
+        ImageDraw.Draw(leaf).ellipse([x - w, y - h, x + w, y + h], fill=255)
+        leaf = leaf.rotate(-math.degrees(a), center=(x, y), resample=Image.BILINEAR)
+        c.shade(np.asarray(leaf).astype(np.float64) / 255.0, [LEAF_BACK, LEAF_MID, LEAF_FRONT][i % 3], rim=0.18)
+    for (hx, hy, hr) in ((0.32, 0.42, 0.2), (0.66, 0.38, 0.21), (0.5, 0.58, 0.19), (0.5, 0.24, 0.16)):
+        hx, hy, hr = hx * s, hy * s, hr * s
+        head = c.mask(lambda d: d.ellipse([hx - hr, hy - hr * 0.9, hx + hr, hy + hr * 0.9], fill=255))
+        col = rnd.choice(heads)
+        c.shade(head, tuple(int(v * 0.86) for v in col), rim=0.25)
+        for _ in range(42):
+            a, rr = rnd.uniform(0, 6.28), hr * math.sqrt(rnd.random()) * 0.92
+            fx, fy = hx + math.cos(a) * rr, hy + math.sin(a) * rr * 0.9
+            lit = 1.0 + 0.18 * ((hx - fx) + (hy - fy)) / hr
+            fc = tuple(int(min(255, v * lit)) for v in rnd.choice(heads))
+            f = s * 0.022
+            for k_ in range(4):
+                b = k_ * math.pi / 2 + 0.4
+                px, py = fx + math.cos(b) * f * 0.7, fy + math.sin(b) * f * 0.7
+                c.put(c.mask(lambda d: d.ellipse([px - f * 0.6, py - f * 0.6, px + f * 0.6, py + f * 0.6], fill=255)), fc)
+            c.put(c.mask(lambda d: d.ellipse([fx - f * 0.25, fy - f * 0.25, fx + f * 0.25, fy + f * 0.25], fill=255)), (250, 246, 236))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def cosmos(name, seed, size=256):
+    """Cosmos: thin stems, feathery leaves, eight-petal flowers in pink, white and magenta with yellow centres."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    heads = []
+    for i in range(7):
+        x0 = s * rnd.uniform(0.35, 0.65)
+        x1, y1 = s * rnd.uniform(0.12, 0.88), s * rnd.uniform(0.12, 0.5)
+        pts = [(x0, s), ((x0 + x1) / 2 + rnd.uniform(-0.05, 0.05) * s, (s + y1) / 2), (x1, y1)]
+        c.put(c.mask(lambda d: d.line(pts, fill=255, width=int(s * 0.012), joint="curve")), (104, 150, 80))
+        for f in (0.45, 0.7):
+            bx, by = pts[1][0] * f + pts[0][0] * (1 - f), pts[1][1] * f + pts[0][1] * (1 - f)
+            for side in (-1, 1):
+                c.put(c.mask(lambda d: d.line([(bx, by), (bx + side * s * 0.07, by - s * 0.05)], fill=255, width=int(s * 0.01))), (120, 170, 90))
+        heads.append((x1, y1))
+    cols = [(240, 150, 186), (252, 240, 240), (206, 70, 130), (246, 186, 206)]
+    for i, (x, y) in enumerate(heads):
+        r = s * rnd.uniform(0.07, 0.09)
+        col = cols[i % len(cols)]
+        for k_ in range(8):
+            a = k_ * math.pi / 4 + rnd.uniform(-0.1, 0.1)
+            px, py = x + math.cos(a) * r * 0.62, y + math.sin(a) * r * 0.62
+            c.shade(c.mask(lambda d: d.ellipse([px - r * 0.42, py - r * 0.42, px + r * 0.42, py + r * 0.42], fill=255)), col, rim=0.12)
+        c.shade(c.mask(lambda d: d.ellipse([x - r * 0.28, y - r * 0.28, x + r * 0.28, y + r * 0.28], fill=255)), (240, 196, 70), rim=0.2)
+    _clear_bottom(c)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def fern(name, seed, size=256):
+    """A fern clump: arching fronds fanning from the base, each a midrib with paired rounded leaflets."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    greens = [(84, 140, 72), (108, 162, 82), (132, 184, 94)]
+    for i in range(9):
+        a = -math.pi / 2 + (i - 4) * 0.3 + rnd.uniform(-0.08, 0.08)
+        length = s * rnd.uniform(0.62, 0.86)
+        col = greens[i % 3]
+        bend = 0.5 * (i - 4) / 4
+        for j in range(20):
+            t = j / 19
+            ang = a + bend * t * t
+            x = s * 0.5 + math.cos(a) * length * t + math.cos(ang) * 0
+            y = s * 0.98 + math.sin(a) * length * t + bend * t * t * s * 0.25
+            w = s * 0.12 * (1 - t * 0.75)
+            for side in (-1, 1):
+                b = ang + side * 1.2
+                px, py = x + math.cos(b) * w * 0.6, y + math.sin(b) * w * 0.6
+                c.shade(c.mask(lambda d: d.ellipse([px - w * 0.55, py - w * 0.3, px + w * 0.55, py + w * 0.3], fill=255)), col, rim=0.12)
+    _clear_bottom(c)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def pampas(name, seed, size=256):
+    """Pampas / susuki grass: long arching blades and soft cream plumes nodding at the top."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    for i in range(22):
+        x = s * rnd.gauss(0.5, 0.1)
+        lean = rnd.uniform(-0.3, 0.3) * s
+        top = (x + lean, s * rnd.uniform(0.25, 0.6))
+        mid = (x + lean * 0.35, (s + top[1]) / 2)
+        c.put(c.mask(lambda d: d.line([(x, s), mid, top], fill=255, width=int(s * 0.018), joint="curve")),
+              rnd.choice([(118, 160, 84), (146, 180, 96), (170, 176, 96)]))
+    for i in range(6):
+        x = s * (0.3 + 0.08 * i + rnd.uniform(-0.03, 0.03))
+        tx, ty = x + rnd.uniform(-0.12, 0.12) * s, s * rnd.uniform(0.04, 0.16)
+        c.put(c.mask(lambda d: d.line([(x, s), (tx, ty + s * 0.2)], fill=255, width=int(s * 0.01))), (150, 150, 100))
+        for j in range(16):
+            t = j / 15
+            px, py = tx + (rnd.uniform(-1, 1) * 0.03 + 0.04 * t) * s, ty + t * s * 0.24
+            r = s * 0.035 * (1 - t * 0.5)
+            c.shade(c.mask(lambda d: d.ellipse([px - r * 0.6, py - r, px + r * 0.6, py + r], fill=255)),
+                    rnd.choice([(244, 232, 204), (236, 220, 186), (250, 242, 222)]), rim=0.1)
+    _clear_bottom(c)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def meadow(name, seed, size=256):
+    """A grass tuft dotted with tiny meadow flowers (white, yellow, pink): the grass ground tile's tufts."""
+    rnd = random.Random(seed)
+    c = Canvas(size)
+    s = c.w
+    greens = [LEAF_MID, LEAF_FRONT, (160, 196, 108)]
+    for i in range(22):
+        x = s * rnd.gauss(0.5, 0.15)
+        h = s * rnd.uniform(0.3, 0.6) * (1.0 - abs(x / s - 0.5) * 0.9)
+        lean = rnd.uniform(-0.12, 0.12) * s
+        w = s * rnd.uniform(0.07, 0.1)
+        tip = (x + lean, s - h)
+        poly = [(x - w / 2, s), (x + lean * 0.5 - w * 0.4, s - h / 2), tip, (x + lean * 0.5 + w * 0.4, s - h / 2), (x + w / 2, s)]
+        c.shade(c.mask(lambda d: d.polygon(poly, fill=255)), rnd.choice(greens), light=(-0.4, -0.9), rim=0.08)
+    cols = [(252, 248, 236), (246, 210, 80), (240, 160, 186)]
+    for i in range(9):
+        x, y = s * rnd.uniform(0.2, 0.8), s * rnd.uniform(0.5, 0.78)
+        c.put(c.mask(lambda d: d.line([(x, y), (x + rnd.uniform(-8, 8), s)], fill=255, width=int(s * 0.008))), (110, 150, 80))
+        _blossom(c, x, y, s * 0.05, cols[i % 3], (240, 190, 70), rot=rnd.uniform(0, 6.28))
+    _clear_bottom(c)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+DECOR_CARDS = {
+    "maple_a": lambda: autumn_leaves("maple_a", 201, ((150, 40, 34), (196, 64, 42), (226, 102, 52), (246, 170, 90)), "maple",
+                                     [(214, 58, 40), (236, 120, 50), (190, 40, 36)]),
+    "maple_b": lambda: autumn_leaves("maple_b", 203, ((176, 70, 36), (220, 112, 48), (240, 152, 62), (250, 200, 110)), "maple",
+                                     [(244, 140, 50), (220, 80, 40), (248, 186, 72)]),
+    "ginkgo_a": lambda: autumn_leaves("ginkgo_a", 211, ((176, 128, 40), (214, 168, 54), (240, 200, 76), (252, 232, 140)), "ginkgo",
+                                      [(246, 206, 70), (230, 178, 50), (252, 224, 110)]),
+    "persimmon_a": lambda: leaves("persimmon_a", 221, palette=((96, 104, 52), (140, 134, 60), (190, 156, 70), (232, 196, 110))),
+    "plum_a": lambda: plum_twigs("plum_a", 231),
+    "azalea_a": lambda: flowering_leaves("azalea_a", 241, ((60, 104, 56), (80, 128, 64), (106, 152, 76), (160, 192, 104)),
+                                         [(236, 104, 150), (246, 140, 176), (222, 80, 132), (250, 176, 200)], 70),
+    "hydrangea_a": lambda: hydrangea("hydrangea_a", 251, [(108, 140, 220), (140, 120, 210), (120, 170, 226), (176, 150, 222)]),
+    "hydrangea_b": lambda: hydrangea("hydrangea_b", 253, [(232, 140, 180), (196, 140, 214), (244, 176, 200), (214, 120, 170)]),
+    "hedge_a": lambda: leaves("hedge_a", 261, palette=((58, 104, 60), (80, 134, 70), (112, 164, 86), (172, 204, 118))),
+    "flower_cosmos": lambda: cosmos("flower_cosmos", 271),
+    "fern_a": lambda: fern("fern_a", 281),
+    "pampas_a": lambda: pampas("pampas_a", 291),
+    "meadow_a": lambda: meadow("meadow_a", 301),
+}
+CARDS.update(DECOR_CARDS)
+
+
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(CARDS)
     for key in wanted:

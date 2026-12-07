@@ -51,6 +51,24 @@ for x in (-8.0, -4.0, 0.0):  # low stone walls between the terraces
     PIECES.append((W + "farm_terrace_wall_a.glb", "DECORATION", x, -3.2, 0.0))
     PIECES.append((W + "farm_terrace_wall_a.glb", "DECORATION", x, 6.0, 0.0))
 
+# the farm dressed (the owner, 7 Dec: "fences to separate the places, flowers, decorations"): bamboo fences round
+# the fields, edging stones by the paddies, flowers and pots by the farmhouse, fruit trees, a jizō on the lower path
+for x in (-11.6, -9.6, -7.6, -5.6, -3.6, -1.6):
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", x, 5.2, 0.0))
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", x, -3.0 + 0.4, 0.0)) if x < -2 else None
+for z in (-1.6, 0.4, 2.4, 4.4):
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", -11.7, z, 90.0))
+for x in (-1.0, 1.0, 3.0):
+    PIECES.append((W + "border_stones_a.glb", "DECORATION", x - 0.6, 5.0, 0.0))
+for x, z, m, kind in ((-8.0, -3.9, "flowerbed_a", "DECORATION"), (-3.0, -3.9, "pot_cluster_a", "DECORATION"),
+                      (0.5, -4.0, "flowerbed_b", "DECORATION"), (-12.6, -6.0, "tree_persimmon_a", "TREE"),
+                      (9.6, -6.5, "tree_plum_a", "TREE"), (-1.0, 10.9, "jizo_statue_a", "DECORATION"),
+                      (5.2, 10.4, "stone_lantern_small_a", "LANTERN"), (-9.8, 10.6, "rain_barrel_a", "DECORATION"),
+                      (-4.6, 10.6, "handcart_a", "DECORATION"), (7.2, -3.6, "hydrangea_bush_a", "DECORATION"),
+                      (-13.0, 9.0, "tree_small_round_a", "TREE"), (12.5, 2.5, "tree_maple_a", "TREE")):
+    PIECES.append((W + m + ".glb", kind, x, z, 0.0))
+PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
+
 KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8}
 STREET = (-13.0, 10.0, 26.0, 1.8)  # the lower path toward the market
 STREAM_X = 4.2

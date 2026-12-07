@@ -483,3 +483,24 @@ in `tools/blender/stall_levels.py`, restaurants and shops in `tools/blender/town
 signature that grows at every level, and an upgrade plays the light moment (UpgradeEffect). The crowd: TownFolk
 walk the town's walking network (humans by day, spirits by night; story characters can join later); shop visitors
 route along it (PlaceLayout.path). Oboro no Ichi's map was not looked at (D24): compactness comes from the brief.
+
+## D67 — Chunkier, cozier art; decorations; the first playable (7 Dec)
+The owner: "the art looks thin and stick-like: thicker and rounder so it looks cute"; "decorations, fences to
+separate places, more trees, flowers, brick, grass and stone tiles"; "players will place stalls and decorations
+themselves"; "the camera can turn 360°"; "bridges are under water"; then, before a nap: "when I wake up I want the
+game to be playable at the basics".
+- **Chunky pass** in the kit (`market_kit.py`: thin parts thicker, bevels ×1.7 with ≥2 segments, thicker roofs);
+  every world object rebuilt (~1.3× triangles; budgets in tests raised to match).
+- **Decorations**: 49 pieces (`tools/blender/decor_objects.py`): fences and walls (tiling 2 m modules), hedges,
+  flower beds, pots, bushes, five trees, lantern strings, banners, stone lanterns, wind chimes, koi pond, tsukubai,
+  jizō, roadside shrine, carts, barrels, ground tiles. Both places dressed with them; **paving** in the ground
+  shader (stone flagstones, brick, cobbles per street).
+- **Camera**: free 360° turning (right-drag, hold Q/E). **Bridges** no longer snap to the canal bed.
+- **The first playable** (Milestone 2's core loop, started early at the owner's word): GameState (wallet, level,
+  storehouse, fields, workshops, store shelves, building levels, decorations, the player's layout changes; saved to
+  the main slot), MarketRules on the local Backend (every grant or spend a request: rule 6), GamePlay (click a field,
+  a workshop, a store, a business: its panel), the HUD, BuildMode (pick up, move on a grid, turn, store, place from
+  the shop: the layout changes are saved), the shop catalogue (data/catalog, decorations add atmosphere: more and
+  rarer visitors), customers buy from the stores' shelves (coins by day, kitsunebi at night), other businesses tip,
+  upgrades cost coins and kitsunebi and play the light moment. Data: data/items, data/recipes (economy.md, times
+  shortened). (The owner for what; Claude for how.)

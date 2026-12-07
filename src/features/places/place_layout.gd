@@ -17,6 +17,9 @@ extends Resource
 ## A town's other streets, painted as packed earth (x, z, width, depth), and its plaza (centre x, z, radii x, z;
 ## none if zero): the market town's lakeside promenade.
 @export var streets: Array[Rect2] = []
+## Each street's paving (0 earth, 1 stone flagstones, 2 brick, 3 cobbles) and the plaza's.
+@export var street_kinds: PackedInt32Array = PackedInt32Array()
+@export var plaza_kind: int = 0
 @export var plaza: Vector4 = Vector4.ZERO
 ## The townsfolk's walking network: points (x, z) and links (pairs of point indices).
 @export var walk_points: PackedVector2Array = PackedVector2Array()

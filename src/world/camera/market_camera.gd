@@ -38,6 +38,11 @@ const GROUND_CLEARANCE: float = 3.0
 var target_position: Vector3 = Vector3.ZERO
 var target_zoom: float = 0.4  # 0 = closest, 1 = farthest
 var corner: int = 0
+## Free turning on top of the corner (the owner, 7 Dec: "the player can turn the camera 360 degrees"): right-drag
+## turns smoothly, holding Q / E keeps turning.
+var yaw_offset: float = 0.0
+const DRAG_TURN_SPEED: float = 0.006   # radians per pixel of right-drag
+const KEY_TURN_SPEED: float = 1.6      # radians per second while Q / E is held
 
 var _zoom: float = 0.4
 var _yaw: float = DEFAULT_YAW
@@ -77,6 +82,7 @@ func _process(delta: float) -> void:
 		var move := Vector2(Input.get_axis(&"camera_left", &"camera_right"), Input.get_axis(&"camera_forward", &"camera_back"))
 		if move != Vector2.ZERO:
 			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)
+		yaw_offset += Input.get_axis(&"camera_turn_left", &"camera_turn_right") * KEY_TURN_SPEED * delta
 	var ease_t: float = 1.0 - exp(-delta / maxf(limits.ease_seconds, 0.001))
 	position = position.lerp(target_position, ease_t)
 	_zoom = lerpf(_zoom, target_zoom, ease_t)
@@ -103,18 +109,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _panning:
 			pan_by(-motion.relative * _metres_per_pixel())
 		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
-			_drag_turn += motion.relative.x
-			if absf(_drag_turn) >= DRAG_TURN_PIXELS:
-				turn(1 if _drag_turn > 0.0 else -1)
-				_drag_turn = 0.0
+			yaw_offset += motion.relative.x * DRAG_TURN_SPEED
 	elif event is InputEventPanGesture:  # (a Mac trackpad: two fingers move the camera)
 		pan_by((event as InputEventPanGesture).delta * _metres_per_pixel() * 12.0)
 	elif event is InputEventMagnifyGesture:  # (pinch to zoom)
 		zoom_by((1.0 - (event as InputEventMagnifyGesture).factor) * 6.0)
-	elif event.is_action_pressed(&"camera_turn_left"):
-		turn(-1)
-	elif event.is_action_pressed(&"camera_turn_right"):
-		turn(1)
+	# (Q / E turn while held: see _process)
 
 
 ## Drag the ground: metres per screen pixel at this distance.
@@ -127,9 +127,10 @@ func zoom_by(steps: float) -> void:
 	target_zoom = clampf(target_zoom + steps * limits.zoom_step, 0.0, 1.0)
 
 
-## Turns to the next corner (+1 one way, -1 the other).
+## Turns to the next corner (+1 one way, -1 the other), from the nearest corner to the free angle.
 func turn(direction: int) -> void:
-	corner = posmod(corner + direction, 4)
+	corner = posmod(corner + direction + int(round(yaw_offset / (PI / 2.0))), 4)
+	yaw_offset = 0.0
 	turned.emit(corner)
 
 
@@ -150,7 +151,7 @@ func snap() -> void:
 
 
 func target_yaw() -> float:
-	return DEFAULT_YAW + corner * PI / 2.0
+	return DEFAULT_YAW + corner * PI / 2.0 + yaw_offset
 
 
 func yaw() -> float:

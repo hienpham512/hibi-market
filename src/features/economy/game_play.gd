@@ -1,0 +1,433 @@
+class_name GamePlay
+extends Node
+## The first playable's interactions (Milestone 2's core loop): a click on the land picks what is there and opens its
+## panel (ActionPanel): a field (plant a crop, watch it grow, harvest), a workshop (start a recipe, collect), one of
+## the market's three stores (stock its shelves from the storehouse), any other business (its level, upgrade); the
+## storehouse and the shop from the HUD. Labels over fields, workshops and stores show what is going on, and the
+## crops' leaves grow in. At the market, customers buy from the stores' shelves (MarketBase.customer_bought).
+## Every grant or spend is a Backend request (MarketRules); success effects play only after it is accepted.
+
+const CLICK_PIXELS: float = 7.0
+
+var game: GameState
+var hud: GameHud
+var places: Places
+var build: BuildMode
+var catalog: DecorCatalog
+var _press_at: Vector2 = Vector2.INF
+var _labels: Dictionary = {}   # node -> Label3D
+var _crop_cards: Dictionary = {}  # field node -> Array[Node3D]
+
+
+func place() -> PlaceBase:
+	return places.places.get(places.current) as PlaceBase if places != null else null
+
+
+func _ready() -> void:
+	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
+	hud.storehouse_pressed.connect(open_storehouse)
+	hud.shop_pressed.connect(open_shop)
+	hud.build_pressed.connect(func() -> void: build.toggle())
+	game.levelled_up.connect(func(lv: int) -> void: hud.toast(tr("Market level %d!") % lv))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if mb.pressed:
+		_press_at = mb.position
+		return
+	if _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
+		_press_at = Vector2.INF
+		return
+	_press_at = Vector2.INF
+	var p: PlaceBase = place()
+	if p == null:
+		return
+	var point: Vector3 = p.ground_point(mb.position)
+	if build.active:
+		build.click(point)
+		return
+	var hit: Dictionary = p.pick_at(point, true)
+	if hit.is_empty():
+		hud.panel.hide_panel()
+		return
+	if hit.type == "piece":
+		var piece: PlacePiece = hit.piece
+		if piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
+			open_field(p, int(hit.index), piece)
+		return
+	var slot: BuildingSlot = hit.slot
+	if p is FarmBase:
+		open_workshop(p, slot)
+	elif slot.in_menu:
+		open_store(p, slot)
+	else:
+		open_business(p, slot)
+
+
+# --- requests -------------------------------------------------------------------------------------------------------
+
+func ask(action: StringName, payload: Dictionary) -> BackendResult:
+	var result: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
+	if not result.accepted:
+		hud.toast(_reason(result.error))
+	return result
+
+
+func _reason(error: StringName) -> String:
+	match error:
+		&"not_enough_coins", &"not_enough":
+			return tr("Not enough money yet.")
+		&"missing_ingredients":
+			return tr("Missing ingredients in the storehouse.")
+		&"locked":
+			return tr("Unlocks at a higher market level.")
+		&"no_space_or_goods":
+			return tr("No room on the shelves, or nothing to stock.")
+		&"max_level":
+			return tr("Already at its highest level.")
+	return tr("Not possible right now.")
+
+
+# --- the farm -------------------------------------------------------------------------------------------------------
+
+static func field_key(index: int) -> String:
+	return "farm:%d" % index
+
+
+func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
+	var key := field_key(index)
+	var paddy: bool = piece.kind == PlacePiece.Kind.PADDY
+	hud.panel.open(tr("Rice paddy") if paddy else tr("Field"), func(panel: ActionPanel) -> void:
+		var g: float = MarketRules.growth(game, key)
+		if g < 0.0:
+			panel.line(tr("Choose a crop to plant:"))
+			var entries: Array = []
+			for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+				if item.paddy != paddy:
+					continue
+				var label: String = "%s  %d銭  %s" % [tr(item.display_name), item.seed_cost, _time(item.grow_seconds)]
+				if item.unlock_level > game.level:
+					label = "%s  (Lv %d)" % [tr(item.display_name), item.unlock_level]
+				entries.append([label, func() -> void: _plant(p, index, item, paddy),
+					item.unlock_level <= game.level and game.coins >= item.seed_cost])
+			panel.buttons(entries)
+		else:
+			var crop: ItemData = game.items.get(StringName(game.fields[key].crop)) as ItemData
+			if g < 1.0:
+				var left: int = int(ceil((1.0 - g) * crop.grow_seconds))
+				panel.line(tr("%s is growing.") % tr(crop.display_name))
+				panel.bar(g, _time(left))
+			else:
+				panel.line(tr("%s is ready!") % tr(crop.display_name))
+				panel.button(tr("Harvest"), func() -> void: _harvest(p, index)))
+
+
+func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
+	var r: BackendResult = await ask(&"plant", {"field": field_key(index), "crop": String(crop.id), "paddy": paddy})
+	if r.accepted:
+		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "-%d銭" % crop.seed_cost, Color(0.95, 0.85, 0.7))
+
+
+func _harvest(p: PlaceBase, index: int) -> void:
+	var r: BackendResult = await ask(&"harvest", {"field": field_key(index)})
+	if r.accepted:
+		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+
+
+func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
+	var ws := String(slot.id)
+	hud.panel.open(tr(slot.display_name), func(panel: ActionPanel) -> void:
+		panel.line(tr("Level %d") % slot.level, UiStyle.MUTED, 9)
+		var prog: float = MarketRules.craft_progress(game, ws)
+		if prog >= 0.0:
+			var recipe: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
+			var name := tr((game.items.get(recipe.output) as ItemData).display_name)
+			if prog < 1.0:
+				panel.line(tr("Making %s…") % name)
+				panel.bar(prog, _time(int(ceil((1.0 - prog) * float(game.crafting[ws].seconds)))))
+			else:
+				panel.line(tr("%s is ready!") % name)
+				panel.button(tr("Collect"), func() -> void: _collect(p, slot))
+		else:
+			panel.line(tr("Choose what to make:"))
+			for recipe: RecipeData in _recipes_for(ws):
+				var out: ItemData = game.items.get(recipe.output) as ItemData
+				var need: PackedStringArray = []
+				var have: bool = true
+				for item: Variant in recipe.inputs:
+					var it: ItemData = game.items.get(StringName(item)) as ItemData
+					need.append("%d %s (%d)" % [int(recipe.inputs[item]), tr(it.display_name), game.count(StringName(item))])
+					have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
+				var locked: bool = recipe.unlock_level > game.level
+				var label := "%s ← %s  %s" % [tr(out.display_name), ", ".join(need), _time(MarketRules.craft_seconds(recipe, slot.level))]
+				if locked:
+					label = "%s  (Lv %d)" % [tr(out.display_name), recipe.unlock_level]
+				panel.button(label, func() -> void: _craft(p, slot, recipe), have and not locked)
+		_upgrade_button(panel, p, slot))
+
+
+func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
+	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id), "level": slot.level})
+
+
+func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
+	var r: BackendResult = await ask(&"collect", {"workshop": String(slot.id)})
+	if r.accepted:
+		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+		p.float_text((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+
+
+# --- the market -----------------------------------------------------------------------------------------------------
+
+func open_store(p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	hud.panel.open(tr(slot.display_name), func(panel: ActionPanel) -> void:
+		var cap: int = GameState.store_capacity(slot.level)
+		panel.line(tr("Level %d · shelves %d / %d") % [slot.level, game.stock_total(slot.id), cap], UiStyle.MUTED, 9)
+		var shelf: Dictionary = game.stock.get(store, {})
+		if shelf.is_empty():
+			panel.line(tr("The shelves are empty: customers leave without buying."))
+		else:
+			var parts: PackedStringArray = []
+			for key: String in shelf:
+				parts.append("%s × %d" % [tr((game.items.get(StringName(key)) as ItemData).display_name), int(shelf[key])])
+			panel.line(tr("On sale: ") + ", ".join(parts))
+		var entries: Array = []
+		for item: ItemData in _sorted_items(-1):
+			if String(item.store) != store or game.count(item.id) <= 0:
+				continue
+			entries.append([tr("Stock %s (%d)") % [tr(item.display_name), game.count(item.id)],
+				func() -> void: _stock(slot, item), game.stock_total(slot.id) < cap])
+		if entries.is_empty():
+			panel.line(tr("Nothing for this store in the storehouse: grow or make some at the farm."), UiStyle.MUTED, 9)
+		else:
+			panel.buttons(entries)
+		_upgrade_button(panel, p, slot))
+
+
+func _stock(slot: BuildingSlot, item: ItemData) -> void:
+	await ask(&"stock", {"store": String(slot.id), "item": String(item.id), "count": 99, "level": slot.level})
+
+
+func open_business(p: PlaceBase, slot: BuildingSlot) -> void:
+	hud.panel.open(business_name(slot), func(panel: ActionPanel) -> void:
+		panel.line(tr("Level %d") % slot.level, UiStyle.MUTED, 9)
+		panel.line(tr("Its visitors leave you a little money; higher levels earn more and look grander."))
+		_upgrade_button(panel, p, slot))
+
+
+func business_name(slot: BuildingSlot) -> String:
+	var base := String(slot.id)
+	var cut: int = base.rfind("_")
+	if cut > 0 and base.substr(cut + 1).is_valid_int():
+		base = base.substr(0, cut)
+	if base.begins_with("player_"):
+		base = base.trim_prefix("player_")
+		cut = base.rfind("_")
+		if cut > 0 and base.substr(cut + 1).is_valid_int():
+			base = base.substr(0, cut)
+	var e: Dictionary = catalog.entry(base) if catalog != null else {}
+	return tr(String(e.get("name", base.capitalize())))
+
+
+func _upgrade_button(panel: ActionPanel, p: PlaceBase, slot: BuildingSlot) -> void:
+	if slot.level >= slot.levels.size():
+		panel.line(tr("Highest level."), UiStyle.MUTED, 9)
+		return
+	var cost: Dictionary = GameState.upgrade_cost(slot.level)
+	var label := tr("Upgrade to level %d: %d銭") % [slot.level + 1, int(cost.coins)]
+	if int(cost.fox) > 0:
+		label += " + %d狐火" % int(cost.fox)
+	panel.button(label, func() -> void: _upgrade(p, slot), game.coins >= int(cost.coins) and game.fox >= int(cost.fox))
+
+
+func _upgrade(p: PlaceBase, slot: BuildingSlot) -> void:
+	var r: BackendResult = await ask(&"upgrade", {"key": "%s:%s" % [p.place_id, slot.id], "level": slot.level,
+		"max": slot.levels.size()})
+	if r.accepted:
+		p.set_building_level(slot.id, slot.level + 1)  # (the light moment plays here: after the accepted answer)
+		hud.toast(tr("Upgraded!"))
+
+
+## A customer finished buying at a building (MarketVisitors): one of the three stores sells from its shelf; any other
+## business earns a little.
+func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile, c: MarketCharacter) -> void:
+	var night: bool = p.is_night()
+	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
+	var r: BackendResult
+	if slot.in_menu:
+		if game.stock_total(slot.id) <= 0:
+			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
+			return
+		r = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "night": night, "spend": spend}))
+	else:
+		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level}))
+	if r.accepted and is_instance_valid(c):
+		var paid: int = int(r.data.paid)
+		p.float_text(c.position + Vector3(0, 1.7, 0), ("+%d狐火" if night else "+%d銭") % paid,
+			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
+
+
+# --- the storehouse and the shop ------------------------------------------------------------------------------------
+
+func open_storehouse() -> void:
+	hud.panel.open(tr("Storehouse"), func(panel: ActionPanel) -> void:
+		if game.storehouse.is_empty():
+			panel.line(tr("Empty. Plant crops on the farm's fields, then make products in the workshops."))
+		var parts: PackedStringArray = []
+		for item: ItemData in _sorted_items(-1):
+			if game.count(item.id) > 0:
+				parts.append("%s × %d" % [tr(item.display_name), game.count(item.id)])
+		if not parts.is_empty():
+			panel.line(", ".join(parts))
+		if not game.decor_owned.is_empty():
+			panel.line(tr("Decorations to place:"), UiStyle.MUTED, 9)
+			var entries: Array = []
+			for key: String in game.decor_owned:
+				var e: Dictionary = _entry_for_key(key)
+				if e.is_empty():
+					continue
+				entries.append(["%s × %d" % [tr(String(e.name)), int(game.decor_owned[key])], func() -> void:
+					hud.panel.hide_panel()
+					build.start_placing(e)])
+			panel.buttons(entries))
+
+
+func open_shop() -> void:
+	hud.panel.open(tr("Shop"), func(panel: ActionPanel) -> void:
+		panel.line(tr("Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."), UiStyle.MUTED, 9)
+		for kind: String in ["decor", "stall"]:
+			var entries: Array = []
+			for e: Dictionary in catalog.entries:
+				if String(e.kind) != kind:
+					continue
+				var locked: bool = int(e.unlock) > game.level
+				var label := "%s %d銭" % [tr(String(e.name)), int(e.cost)]
+				if locked:
+					label = "%s (Lv %d)" % [tr(String(e.name)), int(e.unlock)]
+				entries.append([label, func() -> void: _buy(e), not locked and game.coins >= int(e.cost)])
+			panel.line(tr("Decorations") if kind == "decor" else tr("Stalls"), UiStyle.TITLE, 10)
+			panel.buttons(entries))
+
+
+static func entry_key(e: Dictionary) -> String:
+	return String(e.model) if String(e.kind) == "decor" else "stall:" + String(e.id)
+
+
+func _entry_for_key(key: String) -> Dictionary:
+	for e: Dictionary in catalog.entries:
+		if entry_key(e) == key:
+			return e
+	return {}
+
+
+func _buy(e: Dictionary) -> void:
+	var r: BackendResult = await ask(&"buy_decor", {"model": entry_key(e), "cost": int(e.cost)})
+	if r.accepted:
+		hud.panel.hide_panel()
+		build.start_placing(e)
+
+
+# --- labels over things ------------------------------------------------------------------------------------------------
+
+func _process(_delta: float) -> void:
+	var p: PlaceBase = place()
+	if p == null or p.layout == null:
+		return
+	if p is FarmBase:
+		for i: int in p.layout.pieces.size():
+			var piece: PlacePiece = p.layout.pieces[i]
+			if (piece.kind != PlacePiece.Kind.FIELD and piece.kind != PlacePiece.Kind.PADDY) or i >= p.piece_nodes.size():
+				continue
+			var node: Node3D = p.piece_nodes[i]
+			if node == null:
+				continue
+			var g: float = MarketRules.growth(game, field_key(i))
+			_grow_cards(node, g)
+			var text := ""
+			if g >= 1.0:
+				text = tr("Ready!")
+			elif g >= 0.0:
+				var crop: ItemData = game.items.get(StringName(game.fields[field_key(i)].crop)) as ItemData
+				text = "%s %s" % [tr(crop.display_name), _time(int(ceil((1.0 - g) * crop.grow_seconds)))]
+			else:
+				text = tr("Plant")
+			_label(node, text, 1.1, g >= 1.0)
+		for slot: BuildingSlot in p.layout.buildings:
+			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
+			if node == null:
+				continue
+			var prog: float = MarketRules.craft_progress(game, String(slot.id))
+			_label(node, tr("Ready!") if prog >= 1.0 else (_time(int(ceil((1.0 - prog) * float(game.crafting[String(slot.id)].seconds)))) if prog >= 0.0 else ""), 3.4, prog >= 1.0)
+	else:
+		for slot: BuildingSlot in p.layout.buildings:
+			if not slot.in_menu:
+				continue
+			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
+			if node != null:
+				var n: int = game.stock_total(slot.id)
+				_label(node, tr("Sold out") if n == 0 else tr("Stock %d") % n, 3.6, n == 0)
+
+
+func _label(node: Node3D, text: String, height: float, alert: bool) -> void:
+	var label: Label3D = _labels.get(node) as Label3D
+	if label == null or not is_instance_valid(label):
+		label = Label3D.new()
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.fixed_size = true  # (readable at any zoom)
+		label.pixel_size = 0.0009
+		label.font_size = 30
+		label.outline_size = 10
+		label.outline_modulate = Color(0.25, 0.14, 0.08)
+		label.no_depth_test = true
+		node.add_child(label)
+		_labels[node] = label
+	label.position = Vector3(0, height + (0.08 * sin(Time.get_ticks_msec() / 250.0) if alert else 0.0), 0)
+	label.text = text
+	label.modulate = Color(1.0, 0.85, 0.4) if alert else Color(1, 1, 1)
+	label.visible = not text.is_empty()
+
+
+## The crop cards in a field grow with the crop (hidden when empty).
+func _grow_cards(node: Node3D, g: float) -> void:
+	if not _crop_cards.has(node):
+		var cards: Array[Node3D] = []
+		for c: Node in node.find_children("*", "Node3D", true, false):
+			var n := String(c.name)
+			if (n.begins_with("Daikon") or n.begins_with("Rice")) and c is MeshInstance3D:
+				cards.append(c as Node3D)
+		_crop_cards[node] = cards
+	for c: Node3D in _crop_cards[node]:
+		c.visible = g >= 0.0
+		if g >= 0.0:
+			var s: float = lerpf(0.25, 1.0, g)
+			c.scale = Vector3(s, s, s)
+
+
+# --- helpers -----------------------------------------------------------------------------------------------------------
+
+func _sorted_items(kind: int) -> Array[ItemData]:
+	var out: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if kind < 0 or int(item.kind) == kind:
+			out.append(item)
+	out.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		return a.unlock_level < b.unlock_level if a.unlock_level != b.unlock_level else a.price < b.price)
+	return out
+
+
+func _recipes_for(ws: String) -> Array[RecipeData]:
+	var out: Array[RecipeData] = []
+	for r: RecipeData in game.recipes.values():
+		if String(r.workshop) == ws:
+			out.append(r)
+	out.sort_custom(func(a: RecipeData, b: RecipeData) -> bool: return a.unlock_level < b.unlock_level)
+	return out
+
+
+static func _time(seconds: int) -> String:
+	return "%d:%02d" % [seconds / 60, seconds % 60]

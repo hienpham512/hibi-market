@@ -10,6 +10,24 @@ enum Kind { DECORATION, BENCH, RAILING, LANTERN, GATE, TREE, FIELD, PADDY, WHEEL
 @export var kind: Kind = Kind.DECORATION
 @export var position: Vector3 = Vector3.ZERO
 @export var yaw_degrees: float = 0.0
+## Taken away by the player (back into their inventory): not built.
+var removed: bool = false
+## How much the piece adds to its place's atmosphere (draws more and rarer visitors); -1: by its kind.
+@export var atmosphere: int = -1
+
+
+## Its atmosphere value: given, or by kind (benches and lanterns 2, trees 3, other decorations 1, the rest 0).
+func atmosphere_value() -> int:
+	if atmosphere >= 0:
+		return atmosphere
+	match kind:
+		Kind.BENCH, Kind.LANTERN:
+			return 2
+		Kind.TREE:
+			return 3
+		Kind.DECORATION:
+			return 1
+	return 0
 
 
 ## The world transform of the piece.

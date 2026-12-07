@@ -20,6 +20,7 @@ var _wheels: Array[Node3D] = []
 func _init() -> void:
 	layout_path = LAYOUT
 	camera_limits_path = CAMERA_LIMITS
+	place_id = &"farm"
 
 
 func _ready() -> void:

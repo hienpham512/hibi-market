@@ -19,6 +19,7 @@ from mathutils import Vector  # noqa: E402
 
 OUT = os.path.abspath("assets/models/world")
 k.TILE_VERTS = 6  # (round tiles: six sides read the same from the game camera, half the triangles)
+k.SMALL_KEEP_SEGMENTS = 0.2  # (the chunky pass: pieces under 20 cm keep their own bevel segments; the triangle budget)
 
 WOOD = (0.86, 0.64, 0.40)
 WOOD_LIGHT = (0.96, 0.83, 0.60)
@@ -108,9 +109,10 @@ def wheel(kt, name, loc, r, width=0.07):
     k.cyl(name + "Rim", r, width, (x, y, z), kt.dark, verts=20, rot=(math.pi / 2, 0, 0))
     k.cyl(name + "RimIn", r - 0.06, width + 0.01, (x, y, z), kt.light, verts=20, rot=(math.pi / 2, 0, 0))
     k.cyl(name + "Hub", 0.07, width + 0.06, (x, y, z), kt.dark, verts=10, rot=(math.pi / 2, 0, 0))
-    for i in range(6):
-        a = i * math.pi / 3
-        k.box(name + "Spoke", (0.035, width * 0.8, r * 1.9), (x, y, z), kt.wood, bevel=0, rot=(0, a, 0))
+    with k.unchunked():  # (the chunky pass made the spokes flush with the wheel's faces: now a clear step proud of them)
+        for i in range(6):
+            a = i * math.pi / 3
+            k.box(name + "Spoke", (0.05, width + 0.03, r * 1.9), (x, y, z), kt.wood, bevel=0, rot=(0, a, 0))
 
 
 def produce(kt, kind, loc, rnd, n=None):
@@ -2871,8 +2873,18 @@ for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press"):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))
 
 
+def chunky_tile_ends():
+    """The chunky pass thickens the round tiles (they are poles to the kit) but not their short eave end caps, which
+    then sink inside the tiles: grow the caps by the same factor so the round ends show at the eave again."""
+    import bpy
+    for o in bpy.data.objects:
+        if o.type == "MESH" and "TileEnd" in o.name:
+            o.scale = (o.scale.x * k.POLE_THICKEN, o.scale.y * k.POLE_THICKEN, o.scale.z)
+
+
 def build(name):
     out_id = OBJECTS[name]()
+    chunky_tile_ends()
     import bpy
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()

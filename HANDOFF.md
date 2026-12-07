@@ -21,6 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **The first playable (D67, `docs/progress/m2-first-playable.md`)**: Play → farm crops, workshops, stock the
+  market's stores, customers buy (coins by day, kitsunebi at night), upgrades with a light moment, the shop and build
+  mode (place and move decorations and stalls), atmosphere, saving. Chunkier, rounder art; 49 decorations; paved
+  streets; 360° camera. Playtest: `tools/playtest.sh`.
 - **The market town and the big world (D65, D66)** on `feature/phase-c-objects`: Play → the market is a compact
   old town round a lake inside a ring canal (temple, shrine, town hall, port, beach), 27 upgradable businesses with
   their own looks at every level, a crowd, boats; the farm has its waterfall, lake and the sea. Shots

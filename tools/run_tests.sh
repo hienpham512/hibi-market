@@ -27,6 +27,8 @@ rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
 echo "== importing"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || {
 	echo "import failed:"; tail -40 "$COPY/.import.log"; exit 1; }
+# a second pass: textures a model's import has just extracted are imported now (else their IDs mismatch at first load)
+"$GODOT" --headless --path "$COPY" --import >>"$COPY/.import.log" 2>&1 || true
 
 echo "== running tests"
 "$GODOT" --headless --path "$COPY" -s tests/run_tests.gd

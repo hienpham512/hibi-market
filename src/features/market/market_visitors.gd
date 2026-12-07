@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		return
 	_next_in -= delta
 	if _next_in <= 0.0:
-		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y)
+		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0)  # (atmosphere draws more)
 		if walking.size() < MAX_VISITORS:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null:
@@ -58,11 +58,12 @@ func pick_profile(night: bool) -> CustomerProfile:
 	var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool:
 		return p.night == night and not here.has(p) and (market == null or not market.present_ids.has(p.character.id)))  # (each once)
 	var total: float = 0.0
+	var boost: float = (market.atmosphere_cached if market != null else 0) / 60.0  # (atmosphere draws rarer guests)
 	for p: CustomerProfile in pool:
-		total += p.tier.base_share
+		total += p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
 	var roll: float = rng.randf() * total
 	for p: CustomerProfile in pool:
-		roll -= p.tier.base_share
+		roll -= p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
 		if roll <= 0.0:
 			return p
 	return pool.back() if not pool.is_empty() else null
@@ -91,8 +92,19 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		if not appearing:
 			_leave_soon(c))
 	var plan: Array[Dictionary] = []
+	var first: BuildingSlot = _choose_store()
+	# (they come in from a street near where they are going, not all the way from the gate)
+	if not layout.walk_points.is_empty():
+		var near: PackedInt32Array = PackedInt32Array()
+		var goal := Vector2(first.position.x, first.position.z)
+		for i: int in layout.walk_points.size():
+			var d: float = layout.walk_points[i].distance_to(goal)
+			if d > 8.0 and d < 26.0:
+				near.append(i)
+		if not near.is_empty():
+			var w: Vector2 = layout.walk_points[near[rng.randi() % near.size()]]
+			c.position = Vector3(w.x + rng.randf_range(-0.6, 0.6), 0, w.y + rng.randf_range(-0.6, 0.6))
 	_last = c.position
-	var first: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:
 		var other: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
@@ -100,7 +112,10 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 			plan.append_array(_visit_store(other, c))
 	if rng.randf() < SIT_CHANCE:
 		plan.append_array(_sit_on_a_bench(c))
-	for p: Vector2 in layout.path(Vector2(_last.x, _last.z), Vector2(layout.gate_point.x, layout.gate_point.z)):
+	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
+	if layout.walk_points.size() > 2:  # (off down a street nearby, as if going home)
+		out_to = layout.walk_points[layout.nearest_point(Vector2(_last.x, _last.z) + Vector2(rng.randf_range(-18, 18), rng.randf_range(-18, 18)))]
+	for p: Vector2 in layout.path(Vector2(_last.x, _last.z), out_to):
 		plan.append({"go": Vector3(p.x, 0, p.y)})
 	plan.append({"gone": true})
 	market.present_ids[data.id] = c
@@ -108,6 +123,18 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	_present(profile, c)
 	_start_step(c, walking[c])
 	return c
+
+
+## Where a customer goes first: in the game, one of the three stores most of the time when it has goods on its
+## shelves (that is where the player's goods sell); otherwise any business in town.
+func _choose_store() -> BuildingSlot:
+	var layout: PlaceLayout = market.layout
+	if market.game != null and rng.randf() < 0.6:
+		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
+			return b.in_menu and market.game.stock_total(b.id) > 0)
+		if not stocked.is_empty():
+			return stocked[rng.randi() % stocked.size()]
+	return layout.buildings[rng.randi() % layout.buildings.size()]
 
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
@@ -126,7 +153,7 @@ func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(spot.x, spot.z)):  # (along the streets)
 		steps.append({"go": Vector3(p.x, 0, p.y)})
 	_last = spot
-	steps.append({"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key})
+	steps.append({"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key, "slot": slot})
 	return steps
 
 
@@ -190,6 +217,8 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 			_benches_taken.erase(step.bench)
 		if done and step.has("spot"):
 			_spots_taken.erase(step.spot)
+			if step.has("slot") and market.game != null and market.play != null:
+				market.play.customer_bought(market, step.slot, v.profile, c)
 	if done:
 		v.step = int(v.step) + 1
 		_start_step(c, v)

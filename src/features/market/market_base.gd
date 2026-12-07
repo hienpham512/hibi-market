@@ -11,6 +11,10 @@ const CAMERA_LIMITS: String = "res://data/camera/market_base_camera.tres"
 const HOURS: Array[float] = [9.0, 17.2, 21.5]
 
 var visitors: MarketVisitors
+## The interactions (set by the main scene's GamePlay: sales go through it), and the atmosphere, refreshed now and then.
+var play: GamePlay
+var atmosphere_cached: int = 0
+var _atmos_check: float = 0.0
 var town_folk: TownFolk
 ## Who is in the town now (character id -> their node), shared by the shop visitors and the crowd: each once.
 var present_ids: Dictionary = {}
@@ -20,6 +24,7 @@ var menu: PlaceMenu
 func _init() -> void:
 	layout_path = LAYOUT
 	camera_limits_path = CAMERA_LIMITS
+	place_id = &"market"
 
 
 func _ready() -> void:
@@ -87,6 +92,14 @@ func _grass_area() -> Rect2:
 
 func _grass_count() -> int:
 	return 15000
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	_atmos_check -= delta
+	if _atmos_check <= 0.0:
+		_atmos_check = 2.0
+		atmosphere_cached = atmosphere()
 
 
 func _build_place() -> Array[Vector3]:

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"azuki"
+display_name = "Azuki beans"
+kind = 0
+price = 18
+colour = Color(0.62, 0.24, 0.24, 1)
+grow_seconds = 240
+seed_cost = 6
+harvest = 3
+paddy = false
+unlock_level = 3
+xp = 3
+store = &"vegetable"

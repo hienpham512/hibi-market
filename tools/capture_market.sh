@@ -9,7 +9,6 @@ OUT=${1:-$ROOT/docs/screenshots/market}
 mkdir -p "$OUT" "$COPY"
 rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
 	--exclude 'assets/models/characters/*/char_*_*.png' --exclude 'assets/models/characters/*/char_*_*.png.import' \
-	--exclude 'assets/models/world/*_*.png' --exclude 'assets/models/world/*_*.png.import' \
 	"$ROOT/" "$COPY/"
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
 "$GODOT" --headless --path "$COPY" --import >>"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }

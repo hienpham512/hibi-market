@@ -131,8 +131,9 @@ def wheel_x(kt, name, loc, r, width=0.07):
     k.cyl(name + "Rim", r, width, (x, y, z), kt.dark, verts=16, rot=(0, PI / 2, 0))
     k.cyl(name + "RimIn", r - 0.05, width + 0.01, (x, y, z), kt.light, verts=16, rot=(0, PI / 2, 0))
     k.cyl(name + "Hub", 0.06, width + 0.06, (x, y, z), kt.dark, verts=8, rot=(0, PI / 2, 0))
-    for i in range(3):
-        k.box(name + "Spoke", (width * 0.8, 0.035, r * 1.9), (x, y, z), kt.wood, bevel=0, rot=(i * PI / 3, 0, 0))
+    with k.unchunked():  # (the chunky pass made the spokes flush with the wheel's faces: now a clear step proud of them)
+        for i in range(3):
+            k.box(name + "Spoke", (width + 0.03, 0.05, r * 1.9), (x, y, z), kt.wood, bevel=0, rot=(i * PI / 3, 0, 0))
 
 
 def nobori(kt, loc, h, cloth, emblem_tex=None, w=0.42):
@@ -1877,6 +1878,7 @@ def bounds():
 
 def build(name):
     out_id = OBJECTS[name]()
+    wo.chunky_tile_ends()
     tris = triangles()
     lo, hi = bounds()
     k.export(os.path.join(OUT, out_id + ".glb"))

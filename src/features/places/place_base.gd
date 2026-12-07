@@ -8,6 +8,13 @@ extends LookDev
 const FOG_BEGIN: float = 70.0
 const FOG_END: float = 460.0
 
+## The player's game (set by the main scene before the place is added; null when a place runs on its own).
+var game: GameState
+## Which place this is (its key in the game's saved changes).
+var place_id: StringName = &""
+## The node of each layout piece (null where removed), in the layout's order.
+var piece_nodes: Array[Node3D] = []
+
 ## The layout's path (set by the place).
 var layout_path: String = ""
 var camera_limits_path: String = ""
@@ -18,6 +25,9 @@ var building_nodes: Dictionary = {}
 
 func _ready() -> void:
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
+	if layout != null:
+		layout = layout.duplicate(true)  # (the player's own copy: their changes never touch the shipped layout)
+		_apply_game()
 	super._ready()
 	if layout != null and not layout.streets.is_empty():
 		var rects: Array[Vector4] = []
@@ -25,6 +35,11 @@ func _ready() -> void:
 			rects.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
 		ground_material.set_shader_parameter(&"streets", rects)
 		ground_material.set_shader_parameter(&"street_count", mini(rects.size(), 32))
+		var kinds := PackedInt32Array()
+		for i: int in rects.size():
+			kinds.append(layout.street_kinds[i] if i < layout.street_kinds.size() else 0)
+		ground_material.set_shader_parameter(&"street_kinds", kinds)
+		ground_material.set_shader_parameter(&"plaza_kind", layout.plaza_kind)
 	if terrain != null:  # (a big world: clear near, misty mountains far away; the camera over the hills)
 		camera.ground_height = terrain.height
 		var env: Environment = world_environment.environment
@@ -45,10 +60,16 @@ func _build_props() -> Array[Vector3]:
 		push_warning("%s: no layout at %s" % [name, layout_path])
 		return glows
 	for piece: PlacePiece in layout.pieces:
+		if piece.removed:
+			piece_nodes.append(null)
+			continue
 		var at: Transform3D = piece.transform()
-		if terrain != null and is_zero_approx(piece.position.y):  # (on the land: its real height)
-			at.origin.y = terrain.height(at.origin.x, at.origin.z)
+		if terrain != null and is_zero_approx(piece.position.y):  # (on dry land: its real height; over water, as given:
+			var ground: float = terrain.height(at.origin.x, at.origin.z)  # a bridge's middle stands over the canal bed)
+			if ground > WATER_LEVEL + 0.3:
+				at.origin.y = ground
 		glows.append_array(_place_scene(piece.model, at, "Piece"))
+		piece_nodes.append(get_child(get_child_count() - 1) as Node3D)
 	for slot: BuildingSlot in layout.buildings:
 		glows.append_array(_build_building(slot))
 	return glows
@@ -112,6 +133,8 @@ func set_building_level(id: StringName, at_level: int) -> int:
 		return 0
 	var was: int = slot.level
 	slot.level = clampi(at_level, 1, slot.levels.size())
+	if game != null:
+		game.building_levels["%s:%s" % [place_id, id]] = slot.level
 	var old: Node3D = building_nodes.get(id) as Node3D
 	if old != null:
 		old.queue_free()
@@ -161,3 +184,140 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 func is_night() -> bool:
 	var h: float = lighting.hour()
 	return h >= 19.0 or h < 5.0
+
+
+
+# --- the player's game in this place --------------------------------------------------------------------------------
+
+## The player's saved changes on the layout: building levels, moved / stored / added pieces, bought stalls.
+func _apply_game() -> void:
+	if game == null:
+		return
+	for slot: BuildingSlot in layout.buildings:
+		slot.level = clampi(game.building_level(place_id, slot.id, slot.level), 1, maxi(1, slot.levels.size()))
+	var e: Dictionary = game.place_edits(place_id)
+	for key: Variant in e.pieces:
+		var i: int = int(key)
+		if i < 0 or i >= layout.pieces.size():
+			continue
+		var v: Array = e.pieces[key]
+		layout.pieces[i].position = Vector3(float(v[0]), layout.pieces[i].position.y, float(v[1]))
+		layout.pieces[i].yaw_degrees = float(v[2])
+		layout.pieces[i].removed = bool(v[3]) if v.size() > 3 else false
+	for a: Variant in e.added:
+		var d: Dictionary = a
+		var scene := load(String(d.model)) as PackedScene
+		if scene == null:
+			continue
+		var piece := PlacePiece.new()
+		piece.model = scene
+		piece.kind = int(d.get("kind", PlacePiece.Kind.DECORATION)) as PlacePiece.Kind
+		piece.position = Vector3(float(d.x), 0, float(d.z))
+		piece.yaw_degrees = float(d.yaw)
+		piece.removed = bool(d.get("removed", false))
+		piece.atmosphere = int(d.get("atmosphere", -1))
+		layout.pieces.append(piece)
+	for st: Variant in e.stalls:
+		var d: Dictionary = st
+		var slot := BuildingSlot.new()
+		slot.id = StringName(d.id)
+		for path: Variant in d.levels:
+			var scene := load(String(path)) as PackedScene
+			if scene != null:
+				slot.levels.append(scene)
+		if slot.levels.is_empty():
+			continue
+		slot.level = clampi(game.building_level(place_id, slot.id, 1), 1, slot.levels.size())
+		slot.in_menu = false
+		slot.buy_distance = [1.5, 1.8, 2.1, 2.3]
+		slot.level_forward = [0.0, 0.0, 0.0, 0.0]
+		layout.buildings.append(slot)
+	for id: Variant in e.buildings:
+		var slot: BuildingSlot = layout.building(StringName(id))
+		if slot != null:
+			var v: Array = e.buildings[id]
+			slot.position = Vector3(float(v[0]), 0, float(v[1]))
+			slot.yaw_degrees = float(v[2])
+
+
+## Where the mouse points on the land (the terrain, or the ground plane), INF if at the sky.
+func ground_point(screen: Vector2) -> Vector3:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null:
+		return Vector3.INF
+	var from: Vector3 = cam.project_ray_origin(screen)
+	var dir: Vector3 = cam.project_ray_normal(screen)
+	if terrain == null:
+		if absf(dir.y) < 0.001:
+			return Vector3.INF
+		var t: float = -from.y / dir.y
+		return from + dir * t if t > 0.0 else Vector3.INF
+	var step: float = 0.5
+	var prev: Vector3 = from
+	for i: int in 900:
+		var p: Vector3 = from + dir * (step * i)
+		var h: float = maxf(terrain.height(p.x, p.z), WATER_LEVEL)
+		if p.y <= h:
+			return prev.lerp(p, 0.5)
+		prev = p
+	return Vector3.INF
+
+
+## What is at a point on the land: the nearest building, field or piece within reach.
+## Returns {type: "building", slot} or {type: "piece", index, piece} or {}.
+func pick_at(point: Vector3, pieces_too: bool = true, reach: float = 2.6) -> Dictionary:
+	if point == Vector3.INF or layout == null:
+		return {}
+	var best: Dictionary = {}
+	var best_d: float = INF
+	var flat := Vector2(point.x, point.z)
+	for slot: BuildingSlot in layout.buildings:
+		var node: Node3D = building_nodes.get(slot.id) as Node3D
+		if node == null:
+			continue
+		var d: float = flat.distance_to(Vector2(node.position.x, node.position.z))
+		if d < reach + 0.6 and d < best_d:
+			best_d = d
+			best = {"type": "building", "slot": slot}
+	for i: int in layout.pieces.size():
+		var piece: PlacePiece = layout.pieces[i]
+		if piece.removed or i >= piece_nodes.size() or piece_nodes[i] == null:
+			continue
+		var field: bool = piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY
+		if not field and not pieces_too:
+			continue
+		var d: float = flat.distance_to(Vector2(piece_nodes[i].position.x, piece_nodes[i].position.z))
+		var r: float = 1.7 if field else 1.3
+		if d < r and d < best_d:
+			best_d = d
+			best = {"type": "piece", "index": i, "piece": piece}
+	return best
+
+
+## The place's atmosphere: what its decorations, trees, lanterns and benches add up to.
+func atmosphere() -> int:
+	var total: int = 0
+	if layout != null:
+		for piece: PlacePiece in layout.pieces:
+			if not piece.removed:
+				total += piece.atmosphere_value()
+	return total
+
+
+## A floating word over something (a sale's coins, a harvest), rising and fading (shown after an accepted answer).
+func float_text(at: Vector3, text: String, colour: Color = Color(1.0, 0.92, 0.55)) -> void:
+	var label := Label3D.new()
+	label.text = text
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.pixel_size = 0.006
+	label.font_size = 44
+	label.outline_size = 12
+	label.modulate = colour
+	label.outline_modulate = Color(0.25, 0.14, 0.08)
+	label.no_depth_test = true
+	add_child(label)
+	label.position = at
+	var t := create_tween().set_parallel()
+	t.tween_property(label, ^"position:y", at.y + 1.4, 1.4).set_ease(Tween.EASE_OUT)
+	t.tween_property(label, ^"modulate:a", 0.0, 1.4).set_delay(0.4)
+	t.chain().tween_callback(label.queue_free)

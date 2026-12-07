@@ -1,0 +1,82 @@
+extends "res://tests/test_case.gd"
+## The first playable's core loop (MarketRules on a LocalBackend with a fixed clock): plant → wait → harvest → craft
+## → collect → stock → sell (coins by day, kitsunebi at night) → upgrade → buy and place a decoration; refusals for
+## what isn't allowed; a request id applied once.
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 100
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _ask(action: StringName, payload: Dictionary) -> BackendResult:
+	return backend.submit(BackendRequest.new(action, payload))
+
+
+func test_the_whole_loop() -> void:
+	_setup()
+	assert_true(_ask(&"plant", {"field": "farm:1", "crop": "rice", "paddy": true}).accepted, "rice goes in a paddy")
+	assert_eq(game.coins, 99, "the seed is paid")
+	assert_eq(_ask(&"plant", {"field": "farm:1", "crop": "rice", "paddy": true}).error, &"field_busy", "one crop a field")
+	assert_eq(_ask(&"plant", {"field": "farm:2", "crop": "rice", "paddy": false}).error, &"wrong_plot", "no rice in a field")
+	assert_eq(_ask(&"harvest", {"field": "farm:1"}).error, &"not_ready", "not before it has grown")
+	clock.time += 40
+	var h: BackendResult = _ask(&"harvest", {"field": "farm:1"})
+	assert_true(h.accepted and game.count(&"rice") == 3, "harvested: 3 rice")
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 1}).accepted, "mochi from 3 rice")
+	assert_eq(game.count(&"rice"), 0, "the rice is used")
+	assert_eq(_ask(&"collect", {"workshop": "sweets_kitchen"}).error, &"not_ready", "not before it is made")
+	clock.time += 60
+	assert_true(_ask(&"collect", {"workshop": "sweets_kitchen"}).accepted and game.count(&"mochi") == 1, "one mochi")
+	assert_eq(_ask(&"stock", {"store": "tea", "item": "mochi", "count": 1, "level": 1}).error, &"wrong_store", "mochi is for the sweets store")
+	assert_true(_ask(&"stock", {"store": "sweets", "item": "mochi", "count": 5, "level": 1}).accepted, "stocked")
+	assert_eq(game.stock_total(&"sweets"), 1, "one on the shelf (only one owned)")
+	var coins: int = game.coins
+	var sale: BackendResult = _ask(&"sell", {"store": "sweets", "night": false, "spend": 1.0})
+	assert_true(sale.accepted and game.coins == coins + 15, "a day customer pays coins")
+	assert_eq(_ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0}).error, &"sold_out", "nothing left")
+	game.add_item(&"mochi", 1)
+	_ask(&"stock", {"store": "sweets", "item": "mochi", "count": 1, "level": 1})
+	assert_true(_ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0}).accepted and game.fox == 2, "a spirit pays kitsunebi")
+	game.coins = 500
+	assert_true(_ask(&"upgrade", {"key": "market:sweets", "level": 1, "max": 4}).accepted, "upgraded")
+	assert_eq(game.building_level(&"market", &"sweets", 1), 2, "level 2 kept")
+	assert_eq(_ask(&"upgrade", {"key": "market:sweets", "level": 4, "max": 4}).error, &"max_level", "no level past the last")
+	assert_true(_ask(&"buy_decor", {"model": "res://x.glb", "cost": 20}).accepted and int(game.decor_owned["res://x.glb"]) == 1, "bought")
+	assert_true(_ask(&"use_decor", {"model": "res://x.glb"}).accepted and not game.decor_owned.has("res://x.glb"), "placed")
+	assert_eq(_ask(&"use_decor", {"model": "res://x.glb"}).error, &"none_owned", "not twice")
+	UtcClock.set_shared(null)
+
+
+func test_a_request_is_applied_once() -> void:
+	_setup()
+	var r := BackendRequest.new(&"buy_decor", {"model": "res://y.glb", "cost": 30})
+	backend.submit(r)
+	backend.submit(r)
+	assert_eq(game.coins, 70, "a retried request is not charged twice")
+	UtcClock.set_shared(null)
+
+
+func test_saving_keeps_the_game() -> void:
+	_setup()
+	game.add_item(&"daikon", 4)
+	game.fields["farm:3"] = {"crop": "daikon", "planted_at": 123}
+	var copy := GameState.new()
+	copy.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
+	assert_eq(copy.count(&"daikon"), 4, "the storehouse survives a save")
+	assert_true(copy.fields.has("farm:3"), "the fields survive a save")
+	assert_eq(copy.coins, 100, "the wallet survives a save")
+	copy.free()
+	game.free()
+	UtcClock.set_shared(null)

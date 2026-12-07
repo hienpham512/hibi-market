@@ -1,0 +1,28 @@
+class_name ItemData
+extends Resource
+## A crop or a product (docs/economy.md): what it is, what it sells for (coins by day; spirits pay in kitsunebi at
+## night), and for a crop how long it grows and what its seed costs. Data only (data/items/<id>.tres).
+
+enum Kind { CROP, PRODUCT }
+
+@export var id: StringName = &""
+@export var display_name: String = ""
+@export var kind: Kind = Kind.CROP
+## What a customer pays (coins); spirits pay kitsunebi = ceil(price / 10).
+@export var price: int = 5
+@export var colour: Color = Color(0.8, 0.7, 0.5)
+## Crops: growing seconds, seed cost (coins), how many come from one harvest, paddy (rice) or field.
+@export var grow_seconds: int = 60
+@export var seed_cost: int = 1
+@export var harvest: int = 3
+@export var paddy: bool = false
+## The market level that unlocks it.
+@export var unlock_level: int = 1
+@export var xp: int = 1
+## Which MVP store sells it (vegetable, sweets, tea).
+@export var store: StringName = &""
+
+
+## What a spirit pays at night.
+func fox_price() -> int:
+	return maxi(1, ceili(price / 10.0))

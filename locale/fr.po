@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
 
+msgid "%s is growing."
+msgstr "%s pousse."
+
+msgid "%s is ready!"
+msgstr "%s est prêt !"
+
 msgid "A cozy farm and spirit market"
 msgstr "Une ferme douillette et un marché des esprits"
 
@@ -51,6 +57,9 @@ msgstr "Tous les clients %d/%d"
 msgid "All other stalls"
 msgstr "Tous les autres étals"
 
+msgid "Already at its highest level."
+msgstr "Déjà au niveau maximum."
+
 msgid "Amabie"
 msgstr "Amabie"
 
@@ -69,11 +78,32 @@ msgstr "N'importe quelle nuit, avec des lanternes"
 msgid "Ao"
 msgstr "Ao"
 
+msgid "Atmosphere %d"
+msgstr "Ambiance %d"
+
+msgid "Azuki beans"
+msgstr "Haricots azuki"
+
 msgid "Benji"
 msgstr "Benji"
 
 msgid "Breezy nights"
 msgstr "Les nuits de brise"
+
+msgid "Build (G)"
+msgstr "Construire (G)"
+
+msgid "Build mode: click something to move it · G to finish"
+msgstr "Mode construction : cliquez sur un objet pour le déplacer · G pour finir"
+
+msgid "Buildings can be moved, not stored."
+msgstr "Les bâtiments se déplacent, mais ne se rangent pas."
+
+msgid "Buy it in the shop first."
+msgstr "Achetez-le d'abord à la boutique."
+
+msgid "Cabbage"
+msgstr "Chou"
 
 msgid "Captain Funaki"
 msgstr "Capitaine Funaki"
@@ -93,17 +123,29 @@ msgstr "Chiyo"
 msgid "Chochin"
 msgstr "Chochin"
 
+msgid "Choose a crop to plant:"
+msgstr "Choisissez une culture à planter :"
+
+msgid "Choose what to make:"
+msgstr "Choisissez quoi fabriquer :"
+
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
 msgid "Clear weather, river views"
 msgstr "Beau temps, vue sur la rivière"
 
+msgid "Click to place · R to turn · Delete to store · Esc to put back"
+msgstr "Cliquez pour poser · R pour tourner · Suppr pour ranger · Échap pour annuler"
+
 msgid "Close"
 msgstr "Fermer"
 
 msgid "Cold or rainy days"
 msgstr "Les jours froids ou pluvieux"
+
+msgid "Collect"
+msgstr "Récupérer"
 
 msgid "Coming soon"
 msgstr "Bientôt"
@@ -123,6 +165,12 @@ msgstr "Rareté des clients"
 msgid "Daichi"
 msgstr "Daichi"
 
+msgid "Daikon"
+msgstr "Daïkon"
+
+msgid "Dango"
+msgstr "Dango"
+
 msgid "Dawn"
 msgstr "Aube"
 
@@ -132,11 +180,23 @@ msgstr "Jour %d"
 msgid "Day customers"
 msgstr "Clients du jour"
 
+msgid "Decorations"
+msgstr "Décorations"
+
+msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
+msgstr "Les décorations créent l'ambiance : plus de visiteurs, et des plus rares. Les nouveaux étals gagnent grâce à leurs visiteurs."
+
+msgid "Decorations to place:"
+msgstr "Décorations à poser :"
+
 msgid "Ducks"
 msgstr "Canards"
 
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
+msgstr "Vide. Plantez sur les champs de la ferme, puis fabriquez dans les ateliers."
 
 msgid "Epic"
 msgstr "Épique"
@@ -155,6 +215,9 @@ msgstr "Produits préférés trouvés : %d/%d"
 
 msgid "Festival days and shrine decorations"
 msgstr "Les jours de fête et les décorations de sanctuaire"
+
+msgid "Field"
+msgstr "Champ"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "Les matins de brume, ambiance au sommet"
@@ -180,6 +243,9 @@ msgstr "Mamie Fumi"
 msgid "Grandpa Genzo"
 msgstr "Papi Genzo"
 
+msgid "Green tea"
+msgstr "Thé vert"
+
 msgid "H hides this menu"
 msgstr "H masque ce menu"
 
@@ -192,6 +258,9 @@ msgstr "Hana"
 msgid "Haru"
 msgstr "Haru"
 
+msgid "Harvest"
+msgstr "Récolter"
+
 msgid "Hayate"
 msgstr "Hayate"
 
@@ -203,6 +272,9 @@ msgstr "Héron"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Belle ambiance ; porte chance à la boutique qu'elle visite (ventes en bonus pour la nuit)"
+
+msgid "Highest level."
+msgstr "Niveau maximum."
 
 msgid "Hint: %s"
 msgstr "Indice : %s"
@@ -221,6 +293,9 @@ msgstr "Ishida"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de boutiques ouverts"
+
+msgid "Its visitors leave you a little money; higher levels earn more and look grander."
+msgstr "Ses visiteurs vous laissent un peu d'argent ; plus le niveau est haut, plus il rapporte et plus il est beau."
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -294,6 +369,12 @@ msgstr "Tard dans la nuit, les coins préférés des chats"
 msgid "Legendary"
 msgstr "Légendaire"
 
+msgid "Level %d"
+msgstr "Niveau %d"
+
+msgid "Level %d · shelves %d / %d"
+msgstr "Niveau %d · étagères %d / %d"
+
 msgid "Little Asa"
 msgstr "Petite Asa"
 
@@ -303,11 +384,23 @@ msgstr "Heure réelle"
 msgid "Lv %d"
 msgstr "Niv. %d"
 
+msgid "Making %s…"
+msgstr "Préparation : %s…"
+
 msgid "Market"
 msgstr "Marché"
 
+msgid "Market level %d"
+msgstr "Niveau du marché %d"
+
+msgid "Market level %d!"
+msgstr "Niveau du marché %d !"
+
 msgid "Masa"
 msgstr "Masa"
+
+msgid "Matcha"
+msgstr "Matcha"
 
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
@@ -320,6 +413,12 @@ msgstr "Mike"
 
 msgid "Mio"
 msgstr "Mio"
+
+msgid "Missing ingredients in the storehouse."
+msgstr "Il manque des ingrédients dans l'entrepôt."
+
+msgid "Mochi"
+msgstr "Mochi"
 
 msgid "Momo"
 msgstr "Momo"
@@ -372,14 +471,26 @@ msgstr "Clients de la nuit"
 msgid "Nights with many trees/plants"
 msgstr "Les nuits où il y a beaucoup d'arbres et de plantes"
 
+msgid "No room on the shelves, or nothing to stock."
+msgstr "Plus de place sur les étagères, ou rien à mettre en rayon."
+
 msgid "Noon (lunch break)"
 msgstr "À midi (pause déjeuner)"
 
 msgid "Noon, big appetite"
 msgstr "À midi, gros appétit"
 
+msgid "Not enough money yet."
+msgstr "Pas encore assez d'argent."
+
 msgid "Not met yet"
 msgstr "Pas encore rencontré"
+
+msgid "Not possible right now."
+msgstr "Impossible pour le moment."
+
+msgid "Nothing for this store in the storehouse: grow or make some at the farm."
+msgstr "Rien pour cette boutique dans l'entrepôt : cultivez ou fabriquez-en à la ferme."
 
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
@@ -399,11 +510,17 @@ msgstr "Vieux Mujina"
 msgid "Old Tetsu"
 msgstr "Le vieux Tetsu"
 
+msgid "On sale: "
+msgstr "En vente : "
+
 msgid "Only when it rains"
 msgstr "Seulement quand il pleut"
 
 msgid "Open the Customer Book (B)"
 msgstr "Ouvrir le livre des clients (B)"
+
+msgid "Plant"
+msgstr "Planter"
 
 msgid "Pochi"
 msgstr "Pochi"
@@ -417,11 +534,20 @@ msgstr "Plus souvent les nuits de pluie"
 msgid "Rare"
 msgstr "Rare"
 
+msgid "Ready!"
+msgstr "Prêt !"
+
 msgid "Regular"
 msgstr "Habitué"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rice"
+msgstr "Riz"
+
+msgid "Rice paddy"
+msgstr "Rizière"
 
 msgid "Riku"
 msgstr "Riku"
@@ -444,20 +570,41 @@ msgstr "Plus souvent pour Setsubun"
 msgid "Shizu"
 msgstr "Shizu"
 
+msgid "Shop"
+msgstr "Boutique"
+
 msgid "Shrine decorations"
 msgstr "Les décorations de sanctuaire"
 
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sold out"
+msgstr "Épuisé"
+
 msgid "Sota"
 msgstr "Sota"
+
+msgid "Soybeans"
+msgstr "Soja"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "Faire venir la sélection (ou double-clic)"
 
+msgid "Stalls"
+msgstr "Étals"
+
+msgid "Stock %d"
+msgstr "Stock %d"
+
+msgid "Stock %s (%d)"
+msgstr "Mettre %s en rayon (%d)"
+
 msgid "Store levels (preview)"
 msgstr "Niveaux des boutiques (aperçu)"
+
+msgid "Storehouse"
+msgstr "Entrepôt"
 
 msgid "Story cards"
 msgstr "Cartes d'histoire"
@@ -477,6 +624,9 @@ msgstr "Tama-neko"
 msgid "Tawara"
 msgstr "Tawara"
 
+msgid "Tea leaves"
+msgstr "Feuilles de thé"
+
 msgid "Tea roaster"
 msgstr "Torréfacteur de thé"
 
@@ -486,8 +636,14 @@ msgstr "Maison de thé"
 msgid "The Lantern Ferryman"
 msgstr "Le Passeur à la lanterne"
 
+msgid "The shelves are empty: customers leave without buying."
+msgstr "Les étagères sont vides : les clients repartent sans rien acheter."
+
 msgid "Time of day"
 msgstr "Moment de la journée"
+
+msgid "Tofu"
+msgstr "Tofu"
 
 msgid "Tofu press"
 msgstr "Atelier à tofu"
@@ -509,6 +665,15 @@ msgstr "Ume"
 
 msgid "Uncommon"
 msgstr "Peu commun"
+
+msgid "Unlocks at a higher market level."
+msgstr "Se débloque à un niveau de marché plus élevé."
+
+msgid "Upgrade to level %d: %d銭"
+msgstr "Améliorer au niveau %d : %d銭"
+
+msgid "Upgraded!"
+msgstr "Amélioré !"
 
 msgid "Usagi"
 msgstr "Usagi"

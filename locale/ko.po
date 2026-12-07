@@ -6,6 +6,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "%s is growing."
+msgstr "%s이(가) 자라고 있어요."
+
+msgid "%s is ready!"
+msgstr "%s 완성!"
+
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
@@ -51,6 +57,9 @@ msgstr "모든 손님 %d/%d"
 msgid "All other stalls"
 msgstr "다른 모든 노점"
 
+msgid "Already at its highest level."
+msgstr "이미 최고 레벨이에요."
+
 msgid "Amabie"
 msgstr "아마비에"
 
@@ -69,11 +78,32 @@ msgstr "어느 밤이든, 등롱을 두면"
 msgid "Ao"
 msgstr "아오"
 
+msgid "Atmosphere %d"
+msgstr "분위기 %d"
+
+msgid "Azuki beans"
+msgstr "팥"
+
 msgid "Benji"
 msgstr "벤지"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
+
+msgid "Build (G)"
+msgstr "건설 (G)"
+
+msgid "Build mode: click something to move it · G to finish"
+msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
+
+msgid "Buildings can be moved, not stored."
+msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
+
+msgid "Buy it in the shop first."
+msgstr "먼저 상점에서 사세요."
+
+msgid "Cabbage"
+msgstr "양배추"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -93,17 +123,29 @@ msgstr "치요"
 msgid "Chochin"
 msgstr "조친"
 
+msgid "Choose a crop to plant:"
+msgstr "심을 작물을 고르세요:"
+
+msgid "Choose what to make:"
+msgstr "만들 것을 고르세요:"
+
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
 
+msgid "Click to place · R to turn · Delete to store · Esc to put back"
+msgstr "클릭해서 놓기 · R 회전 · Delete 보관 · Esc 되돌리기"
+
 msgid "Close"
 msgstr "닫기"
 
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
+
+msgid "Collect"
+msgstr "받기"
 
 msgid "Coming soon"
 msgstr "준비 중"
@@ -123,6 +165,12 @@ msgstr "손님 등급"
 msgid "Daichi"
 msgstr "다이치"
 
+msgid "Daikon"
+msgstr "무"
+
+msgid "Dango"
+msgstr "당고"
+
 msgid "Dawn"
 msgstr "새벽"
 
@@ -132,11 +180,23 @@ msgstr "%d일째"
 msgid "Day customers"
 msgstr "낮 손님"
 
+msgid "Decorations"
+msgstr "장식"
+
+msgid "Decorations add atmosphere: more, and rarer, visitors come. New stalls earn from their visitors."
+msgstr "장식은 분위기를 높여 더 많고 더 희귀한 손님을 불러요. 새 노점은 손님에게서 수입을 얻어요."
+
+msgid "Decorations to place:"
+msgstr "놓을 수 있는 장식:"
+
 msgid "Ducks"
 msgstr "오리"
 
 msgid "Emi"
 msgstr "에미"
+
+msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
+msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
 
 msgid "Epic"
 msgstr "에픽"
@@ -155,6 +215,9 @@ msgstr "찾은 좋아하는 물건: %d/%d"
 
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
+
+msgid "Field"
+msgstr "밭"
 
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
@@ -180,6 +243,9 @@ msgstr "후미 할머니"
 msgid "Grandpa Genzo"
 msgstr "겐조 할아버지"
 
+msgid "Green tea"
+msgstr "녹차"
+
 msgid "H hides this menu"
 msgstr "H 키로 이 메뉴 숨기기"
 
@@ -192,6 +258,9 @@ msgstr "하나"
 msgid "Haru"
 msgstr "하루"
 
+msgid "Harvest"
+msgstr "수확"
+
 msgid "Hayate"
 msgstr "하야테"
 
@@ -203,6 +272,9 @@ msgstr "왜가리"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
+
+msgid "Highest level."
+msgstr "최고 레벨."
 
 msgid "Hint: %s"
 msgstr "힌트: %s"
@@ -221,6 +293,9 @@ msgstr "이시다"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
+
+msgid "Its visitors leave you a little money; higher levels earn more and look grander."
+msgstr "손님들이 조금씩 돈을 남겨요. 레벨이 높을수록 더 벌고 더 멋져져요."
 
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
@@ -294,6 +369,12 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 msgid "Legendary"
 msgstr "전설"
 
+msgid "Level %d"
+msgstr "레벨 %d"
+
+msgid "Level %d · shelves %d / %d"
+msgstr "레벨 %d · 선반 %d / %d"
+
 msgid "Little Asa"
 msgstr "꼬마 아사"
 
@@ -303,11 +384,23 @@ msgstr "실시간"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Making %s…"
+msgstr "%s 만드는 중…"
+
 msgid "Market"
 msgstr "시장"
 
+msgid "Market level %d"
+msgstr "시장 레벨 %d"
+
+msgid "Market level %d!"
+msgstr "시장 레벨 %d!"
+
 msgid "Masa"
 msgstr "마사"
+
+msgid "Matcha"
+msgstr "말차"
 
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
@@ -320,6 +413,12 @@ msgstr "미케"
 
 msgid "Mio"
 msgstr "미오"
+
+msgid "Missing ingredients in the storehouse."
+msgstr "창고에 재료가 부족해요."
+
+msgid "Mochi"
+msgstr "모찌"
 
 msgid "Momo"
 msgstr "모모"
@@ -372,14 +471,26 @@ msgstr "밤 손님"
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
+msgid "No room on the shelves, or nothing to stock."
+msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
+
 msgid "Noon (lunch break)"
 msgstr "정오 (점심시간)"
 
 msgid "Noon, big appetite"
 msgstr "정오, 대식가"
 
+msgid "Not enough money yet."
+msgstr "아직 돈이 부족해요."
+
 msgid "Not met yet"
 msgstr "아직 만나지 못함"
+
+msgid "Not possible right now."
+msgstr "지금은 할 수 없어요."
+
+msgid "Nothing for this store in the storehouse: grow or make some at the farm."
+msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
 msgid "Nurarihyon"
 msgstr "누라리횬"
@@ -399,11 +510,17 @@ msgstr "무지나 영감"
 msgid "Old Tetsu"
 msgstr "테츠 영감"
 
+msgid "On sale: "
+msgstr "판매 중: "
+
 msgid "Only when it rains"
 msgstr "비 올 때만"
 
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
+
+msgid "Plant"
+msgstr "심기"
 
 msgid "Pochi"
 msgstr "포치"
@@ -417,11 +534,20 @@ msgstr "비 오는 밤에 더 자주"
 msgid "Rare"
 msgstr "희귀"
 
+msgid "Ready!"
+msgstr "완성!"
+
 msgid "Regular"
 msgstr "단골"
 
 msgid "Ren"
 msgstr "렌"
+
+msgid "Rice"
+msgstr "쌀"
+
+msgid "Rice paddy"
+msgstr "논"
 
 msgid "Riku"
 msgstr "리쿠"
@@ -444,20 +570,41 @@ msgstr "세쓰분 때 더 자주"
 msgid "Shizu"
 msgstr "시즈"
 
+msgid "Shop"
+msgstr "상점"
+
 msgid "Shrine decorations"
 msgstr "신사 장식"
 
 msgid "Shun"
 msgstr "슌"
 
+msgid "Sold out"
+msgstr "품절"
+
 msgid "Sota"
 msgstr "소타"
+
+msgid "Soybeans"
+msgstr "콩"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 
+msgid "Stalls"
+msgstr "노점"
+
+msgid "Stock %d"
+msgstr "재고 %d"
+
+msgid "Stock %s (%d)"
+msgstr "%s 진열 (%d)"
+
 msgid "Store levels (preview)"
 msgstr "가게 레벨 (미리보기)"
+
+msgid "Storehouse"
+msgstr "창고"
 
 msgid "Story cards"
 msgstr "스토리 카드"
@@ -477,6 +624,9 @@ msgstr "타마네코"
 msgid "Tawara"
 msgstr "다와라"
 
+msgid "Tea leaves"
+msgstr "찻잎"
+
 msgid "Tea roaster"
 msgstr "차 볶는 공방"
 
@@ -486,8 +636,14 @@ msgstr "찻집"
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
 
+msgid "The shelves are empty: customers leave without buying."
+msgstr "선반이 비어 있어서 손님들이 그냥 돌아가요."
+
 msgid "Time of day"
 msgstr "시간대"
+
+msgid "Tofu"
+msgstr "두부"
 
 msgid "Tofu press"
 msgstr "두부 공방"
@@ -509,6 +665,15 @@ msgstr "우메"
 
 msgid "Uncommon"
 msgstr "드묾"
+
+msgid "Unlocks at a higher market level."
+msgstr "시장 레벨이 오르면 열려요."
+
+msgid "Upgrade to level %d: %d銭"
+msgstr "레벨 %d로 업그레이드: %d銭"
+
+msgid "Upgraded!"
+msgstr "업그레이드 완료!"
 
 msgid "Usagi"
 msgstr "우사기"

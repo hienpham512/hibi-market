@@ -33,9 +33,10 @@ func _ready() -> void:
 	box.add_theme_constant_override(&"separation", 6)
 	_panel.add_child(box)
 	box.add_child(UiStyle.title(tr(title_text), 14))
-	box.add_child(UiStyle.label(tr(levels_text), 9, UiStyle.MUTED))
 	var others: Array[BuildingSlot] = []
-	for slot: BuildingSlot in place.layout.buildings:
+	if place.game == null:  # (the level preview only without a game: in the game, upgrades are paid in each panel)
+		box.add_child(UiStyle.label(tr(levels_text), 9, UiStyle.MUTED))
+	for slot: BuildingSlot in (place.layout.buildings if place.game == null else [] as Array[BuildingSlot]):
 		if slot.in_menu:
 			box.add_child(_store_row(slot))
 		else:
