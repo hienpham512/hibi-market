@@ -16,6 +16,8 @@ extends Node
 signal music_changed(music_id: StringName, path: String)
 signal ambient_changed(ambient_id: StringName, path: String)
 signal volume_changed(bus: StringName, value: float)
+## The music dipped for a moment (a Legendary arrival, docs/rarity.md): by `depth_db`, for about `seconds`.
+signal music_ducked(depth_db: float, seconds: float)
 
 const LIBRARY_PATH: String = "res://data/audio/sound_library.tres"
 const MASTER: StringName = &"Master"
@@ -50,6 +52,12 @@ var _voices: Array[AudioStreamPlayer] = []
 var _last_played: Dictionary[StringName, int] = {}
 var _clock_ms: int = 0
 var _streams: Dictionary[String, AudioStream] = {}
+## How far the music is dipped now (0 = not; duck_music()), on top of the Music volume.
+var music_duck_db: float = 0.0:
+	set(value):
+		music_duck_db = minf(value, 0.0)
+		_set_bus_db(MUSIC)
+var _duck: Tween
 
 
 ## Two players that crossfade into each other (one for music, one for ambient).
@@ -177,6 +185,18 @@ func _on_loop_finished(pair: CrossfadePair, player: AudioStreamPlayer) -> void:
 		player.play()
 
 
+## Dips the music for a moment (a Legendary arrival): down by `depth_db` in `fade_seconds`, held `hold_seconds`,
+## then back. The Music volume slider is untouched. Safe with no music playing.
+func duck_music(depth_db: float = -10.0, hold_seconds: float = 3.0, fade_seconds: float = 0.6) -> void:
+	if _duck != null:
+		_duck.kill()
+	_duck = create_tween()
+	_duck.tween_property(self, ^"music_duck_db", minf(depth_db, 0.0), fade_seconds).set_trans(Tween.TRANS_SINE)
+	_duck.tween_interval(hold_seconds)
+	_duck.tween_property(self, ^"music_duck_db", 0.0, fade_seconds * 2.0).set_trans(Tween.TRANS_SINE)
+	music_ducked.emit(depth_db, fade_seconds * 3.0 + hold_seconds)
+
+
 # --- sound effects -----------------------------------------------------------------------
 
 ## Plays a sound effect. Returns false if it doesn't exist or just played.
@@ -247,11 +267,16 @@ func load_settings() -> void:
 func _apply_volume(bus: StringName, value: float) -> void:
 	value = clampf(value, 0.0, 1.0)
 	_volumes[bus] = value
+	_set_bus_db(bus)
+	volume_changed.emit(bus, value)
+
+
+func _set_bus_db(bus: StringName) -> void:
+	var value: float = get_volume(bus)
 	var index: int = AudioServer.get_bus_index(bus)
 	if index >= 0:
 		AudioServer.set_bus_mute(index, value <= 0.001)  # (linear_to_db(0) is -inf)
-		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(value, 0.001)))
-	volume_changed.emit(bus, value)
+		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(value, 0.001)) + (music_duck_db if bus == MUSIC else 0.0))
 
 
 func _bus_or_master(bus: StringName) -> StringName:

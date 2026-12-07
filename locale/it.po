@@ -9,8 +9,32 @@ msgstr ""
 msgid "A cozy farm and spirit market"
 msgstr "Una fattoria accogliente e un mercato degli spiriti"
 
+msgid "A legendary guest has arrived: %s"
+msgstr "È arrivato un ospite leggendario: %s"
+
+msgid "A random one of a tier:"
+msgstr "Uno a caso di un grado:"
+
+msgid "After Akko has visited 5 times"
+msgstr "Dopo cinque visite di Akko"
+
+msgid "After building or upgrading something"
+msgstr "Dopo aver costruito o migliorato qualcosa"
+
+msgid "After school"
+msgstr "Dopo la scuola"
+
+msgid "After school (afternoon)"
+msgstr "Dopo la scuola (pomeriggio)"
+
 msgid "Afternoon"
 msgstr "Pomeriggio"
+
+msgid "Afternoons, high atmosphere"
+msgstr "Il pomeriggio, con bella atmosfera"
+
+msgid "Afternoons, more during festivals"
+msgstr "Il pomeriggio, di più durante le feste"
 
 msgid "Akane"
 msgstr "Akane"
@@ -18,14 +42,35 @@ msgstr "Akane"
 msgid "Akko"
 msgstr "Akko"
 
+msgid "All"
+msgstr "Tutti"
+
+msgid "All customers %d/%d"
+msgstr "Tutti i clienti %d/%d"
+
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "Any day, afternoons"
+msgstr "Qualsiasi giorno, il pomeriggio"
+
+msgid "Any day, with family"
+msgstr "Qualsiasi giorno, con la famiglia"
+
+msgid "Any night"
+msgstr "Qualsiasi notte"
+
+msgid "Any night, lanterns placed"
+msgstr "Qualsiasi notte, con le lanterne"
 
 msgid "Ao"
 msgstr "Ao"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Breezy nights"
+msgstr "Notti ventilate"
 
 msgid "Captain Funaki"
 msgstr "Capitano Funaki"
@@ -39,11 +84,32 @@ msgstr "Chiyo"
 msgid "Chochin"
 msgstr "Chochin"
 
+msgid "Clear cold nights by the lake"
+msgstr "Notti limpide e fredde vicino al lago"
+
+msgid "Clear weather, river views"
+msgstr "Bel tempo, vista sul fiume"
+
 msgid "Close"
 msgstr "Chiudi"
 
+msgid "Cold or rainy days"
+msgstr "Giorni freddi o piovosi"
+
+msgid "Coming soon"
+msgstr "Prossimamente"
+
+msgid "Common"
+msgstr "Comune"
+
 msgid "Cow"
 msgstr "Mucca"
+
+msgid "Customer Book"
+msgstr "Libro dei clienti"
+
+msgid "Customer rarity"
+msgstr "Rarità dei clienti"
 
 msgid "Daichi"
 msgstr "Daichi"
@@ -54,11 +120,35 @@ msgstr "Alba"
 msgid "Day %d"
 msgstr "Giorno %d"
 
+msgid "Day customers"
+msgstr "Clienti del giorno"
+
 msgid "Ducks"
 msgstr "Anatre"
 
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Epic"
+msgstr "Epico"
+
+msgid "Evenings at the tea house, moon nights"
+msgstr "Le sere alla casa da tè, notti di luna"
+
+msgid "Evenings near the bridge"
+msgstr "Le sere vicino al ponte"
+
+msgid "Favourite goods found: %d/%d"
+msgstr "Prodotti preferiti trovati: %d/%d"
+
+msgid "Festival days and shrine decorations"
+msgstr "Giorni di festa e decorazioni del santuario"
+
+msgid "Foggy mornings, top atmosphere"
+msgstr "Mattine di nebbia, atmosfera al massimo"
+
+msgid "Full moon only"
+msgstr "Solo con la luna piena"
 
 msgid "Geta"
 msgstr "Geta"
@@ -78,6 +168,9 @@ msgstr "Nonna Fumi"
 msgid "Grandpa Genzo"
 msgstr "Nonno Genzo"
 
+msgid "Haggles; tanuki statue helps"
+msgstr "Contratta; una statua di tanuki aiuta"
+
 msgid "Hana"
 msgstr "Hana"
 
@@ -93,6 +186,12 @@ msgstr "Hayato"
 msgid "Heron"
 msgstr "Airone"
 
+msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
+msgstr "Bella atmosfera; porta fortuna al negozio che visita (vendite bonus per la notte)"
+
+msgid "Hint: %s"
+msgstr "Indizio: %s"
+
 msgid "Hiro"
 msgstr "Hiro"
 
@@ -104,6 +203,9 @@ msgstr "Ichi"
 
 msgid "Ishida"
 msgstr "Ishida"
+
+msgid "Islet shrine open + top atmosphere + every store type open"
+msgstr "Santuario dell'isolotto aperto + atmosfera al massimo + ogni tipo di negozio aperto"
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -141,6 +243,12 @@ msgstr "Kiku"
 msgid "Kinzo"
 msgstr "Kinzo"
 
+msgid "Kitsune statues + fried tofu in stock + high atmosphere"
+msgstr "Statue di kitsune + tofu fritto in magazzino + bella atmosfera"
+
+msgid "Kitsune statues help"
+msgstr "Le statue di kitsune aiutano"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -161,6 +269,15 @@ msgstr "Kyūsu"
 
 msgid "Lady Byakko"
 msgstr "Dama Byakko"
+
+msgid "Late night, benches placed"
+msgstr "A tarda notte, con le panchine"
+
+msgid "Late night, cats' favourite spots"
+msgstr "A tarda notte, i posti preferiti dei gatti"
+
+msgid "Legendary"
+msgstr "Leggendario"
 
 msgid "Little Asa"
 msgstr "La piccola Asa"
@@ -186,6 +303,24 @@ msgstr "Momo"
 msgid "Morning"
 msgstr "Mattina"
 
+msgid "Mornings"
+msgstr "Al mattino"
+
+msgid "Mornings at the tea house"
+msgstr "Al mattino alla casa da tè"
+
+msgid "Mornings by the river (needs the fishmonger)"
+msgstr "Al mattino sul fiume (serve la pescheria)"
+
+msgid "Mornings, errands"
+msgstr "Al mattino, per commissioni"
+
+msgid "Mountain mist nights"
+msgstr "Notti di nebbia montana"
+
+msgid "Mythic"
+msgstr "Mitico"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -195,8 +330,32 @@ msgstr "Nao"
 msgid "Natsu"
 msgstr "Natsu"
 
+msgid "Needs the beach; stormy or rainy seasons"
+msgstr "Serve la spiaggia; stagioni di tempesta o pioggia"
+
+msgid "Needs the fishmonger"
+msgstr "Serve la pescheria"
+
+msgid "Needs the pier"
+msgstr "Serve il pontile"
+
 msgid "Night"
 msgstr "Notte"
+
+msgid "Night customers"
+msgstr "Clienti della notte"
+
+msgid "Nights with many trees/plants"
+msgstr "Notti con tanti alberi e piante"
+
+msgid "Noon (lunch break)"
+msgstr "A mezzogiorno (pausa pranzo)"
+
+msgid "Noon, big appetite"
+msgstr "A mezzogiorno, grande appetito"
+
+msgid "Not met yet"
+msgstr "Non ancora incontrato"
 
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
@@ -216,17 +375,35 @@ msgstr "Il vecchio Mujina"
 msgid "Old Tetsu"
 msgstr "Il vecchio Tetsu"
 
+msgid "Only when it rains"
+msgstr "Solo quando piove"
+
+msgid "Open the Customer Book (B)"
+msgstr "Apri il libro dei clienti (B)"
+
 msgid "Pochi"
 msgstr "Pochi"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Rainy nights more often"
+msgstr "Più spesso nelle notti di pioggia"
+
+msgid "Rare"
+msgstr "Raro"
+
+msgid "Regular"
+msgstr "Abituale"
+
 msgid "Ren"
 msgstr "Ren"
 
 msgid "Riku"
 msgstr "Riku"
+
+msgid "River nights"
+msgstr "Notti sul fiume"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -237,14 +414,26 @@ msgstr "Sakura"
 msgid "Sanzo"
 msgstr "Sanzo"
 
+msgid "Setsubun festival more often"
+msgstr "Più spesso alla festa di Setsubun"
+
 msgid "Shizu"
 msgstr "Shizu"
+
+msgid "Shrine decorations"
+msgstr "Decorazioni del santuario"
 
 msgid "Shun"
 msgstr "Shun"
 
 msgid "Sota"
 msgstr "Sota"
+
+msgid "Spawn the selected (or double-click)"
+msgstr "Chiama il selezionato (o doppio clic)"
+
+msgid "Story cards"
+msgstr "Carte storia"
 
 msgid "Tama"
 msgstr "Tama"
@@ -261,6 +450,9 @@ msgstr "Il Traghettatore della lanterna"
 msgid "Toshi"
 msgstr "Toshi"
 
+msgid "Travellers' days (ferry)"
+msgstr "Giorni dei viaggiatori (traghetto)"
+
 msgid "Tsuru"
 msgstr "Tsuru"
 
@@ -270,11 +462,26 @@ msgstr "Tōrō"
 msgid "Ume"
 msgstr "Ume"
 
+msgid "Uncommon"
+msgstr "Non comune"
+
 msgid "Usagi"
 msgstr "Usagi"
 
 msgid "Village head Kuroda"
 msgstr "Capo villaggio Kuroda"
+
+msgid "Visits: %d"
+msgstr "Visite: %d"
+
+msgid "When the bridge is open (travellers)"
+msgstr "Quando il ponte è aperto (viaggiatori)"
+
+msgid "Windy nights"
+msgstr "Notti di vento"
+
+msgid "Winter, snowy nights"
+msgstr "Inverno, notti di neve"
 
 msgid "Yoshi"
 msgstr "Yoshi"

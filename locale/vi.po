@@ -9,8 +9,32 @@ msgstr ""
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
+msgid "A legendary guest has arrived: %s"
+msgstr "Một vị khách huyền thoại đã đến: %s"
+
+msgid "A random one of a tier:"
+msgstr "Ngẫu nhiên theo bậc:"
+
+msgid "After Akko has visited 5 times"
+msgstr "Sau khi Akko ghé 5 lần"
+
+msgid "After building or upgrading something"
+msgstr "Sau khi xây hoặc nâng cấp gì đó"
+
+msgid "After school"
+msgstr "Sau giờ học"
+
+msgid "After school (afternoon)"
+msgstr "Sau giờ học (buổi chiều)"
+
 msgid "Afternoon"
 msgstr "Buổi chiều"
+
+msgid "Afternoons, high atmosphere"
+msgstr "Buổi chiều, khi bầu không khí cao"
+
+msgid "Afternoons, more during festivals"
+msgstr "Buổi chiều, hay đến hơn vào ngày hội"
 
 msgid "Akane"
 msgstr "Akane"
@@ -18,14 +42,35 @@ msgstr "Akane"
 msgid "Akko"
 msgstr "Akko"
 
+msgid "All"
+msgstr "Tất cả"
+
+msgid "All customers %d/%d"
+msgstr "Tất cả khách %d/%d"
+
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "Any day, afternoons"
+msgstr "Bất kỳ ngày nào, buổi chiều"
+
+msgid "Any day, with family"
+msgstr "Bất kỳ ngày nào, cùng gia đình"
+
+msgid "Any night"
+msgstr "Bất kỳ đêm nào"
+
+msgid "Any night, lanterns placed"
+msgstr "Bất kỳ đêm nào, khi có đèn lồng"
 
 msgid "Ao"
 msgstr "Ao"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Breezy nights"
+msgstr "Những đêm gió nhẹ"
 
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
@@ -39,11 +84,32 @@ msgstr "Chiyo"
 msgid "Chochin"
 msgstr "Chochin"
 
+msgid "Clear cold nights by the lake"
+msgstr "Những đêm lạnh trong trẻo bên hồ"
+
+msgid "Clear weather, river views"
+msgstr "Trời quang, cảnh sông"
+
 msgid "Close"
 msgstr "Đóng"
 
+msgid "Cold or rainy days"
+msgstr "Những ngày lạnh hoặc mưa"
+
+msgid "Coming soon"
+msgstr "Sắp có"
+
+msgid "Common"
+msgstr "Thường"
+
 msgid "Cow"
 msgstr "Bò"
+
+msgid "Customer Book"
+msgstr "Sổ tay khách hàng"
+
+msgid "Customer rarity"
+msgstr "Độ hiếm của khách"
 
 msgid "Daichi"
 msgstr "Daichi"
@@ -54,11 +120,35 @@ msgstr "Bình minh"
 msgid "Day %d"
 msgstr "Ngày %d"
 
+msgid "Day customers"
+msgstr "Khách ban ngày"
+
 msgid "Ducks"
 msgstr "Vịt"
 
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Epic"
+msgstr "Sử thi"
+
+msgid "Evenings at the tea house, moon nights"
+msgstr "Buổi tối ở quán trà, đêm trăng"
+
+msgid "Evenings near the bridge"
+msgstr "Buổi tối gần cây cầu"
+
+msgid "Favourite goods found: %d/%d"
+msgstr "Món ưa thích đã tìm thấy: %d/%d"
+
+msgid "Festival days and shrine decorations"
+msgstr "Ngày hội và đồ trang trí đền"
+
+msgid "Foggy mornings, top atmosphere"
+msgstr "Sáng sương mù, bầu không khí tuyệt nhất"
+
+msgid "Full moon only"
+msgstr "Chỉ vào đêm trăng tròn"
 
 msgid "Geta"
 msgstr "Geta"
@@ -78,6 +168,9 @@ msgstr "Bà Fumi"
 msgid "Grandpa Genzo"
 msgstr "Ông Genzo"
 
+msgid "Haggles; tanuki statue helps"
+msgstr "Hay mặc cả; tượng tanuki giúp ích"
+
 msgid "Hana"
 msgstr "Hana"
 
@@ -93,6 +186,12 @@ msgstr "Hayato"
 msgid "Heron"
 msgstr "Diệc"
 
+msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
+msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
+
+msgid "Hint: %s"
+msgstr "Gợi ý: %s"
+
 msgid "Hiro"
 msgstr "Hiro"
 
@@ -104,6 +203,9 @@ msgstr "Ichi"
 
 msgid "Ishida"
 msgstr "Ishida"
+
+msgid "Islet shrine open + top atmosphere + every store type open"
+msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -141,6 +243,12 @@ msgstr "Kiku"
 msgid "Kinzo"
 msgstr "Kinzo"
 
+msgid "Kitsune statues + fried tofu in stock + high atmosphere"
+msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
+
+msgid "Kitsune statues help"
+msgstr "Tượng kitsune giúp ích"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -161,6 +269,15 @@ msgstr "Kyūsu"
 
 msgid "Lady Byakko"
 msgstr "Bạch Hồ phu nhân"
+
+msgid "Late night, benches placed"
+msgstr "Đêm khuya, khi có ghế dài"
+
+msgid "Late night, cats' favourite spots"
+msgstr "Đêm khuya, chỗ mèo ưa thích"
+
+msgid "Legendary"
+msgstr "Truyền thuyết"
 
 msgid "Little Asa"
 msgstr "Bé Asa"
@@ -186,6 +303,24 @@ msgstr "Momo"
 msgid "Morning"
 msgstr "Buổi sáng"
 
+msgid "Mornings"
+msgstr "Buổi sáng"
+
+msgid "Mornings at the tea house"
+msgstr "Buổi sáng ở quán trà"
+
+msgid "Mornings by the river (needs the fishmonger)"
+msgstr "Buổi sáng bên sông (cần sạp cá)"
+
+msgid "Mornings, errands"
+msgstr "Buổi sáng, đi việc vặt"
+
+msgid "Mountain mist nights"
+msgstr "Những đêm sương núi"
+
+msgid "Mythic"
+msgstr "Huyền thoại"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -195,8 +330,32 @@ msgstr "Nao"
 msgid "Natsu"
 msgstr "Natsu"
 
+msgid "Needs the beach; stormy or rainy seasons"
+msgstr "Cần bãi biển; mùa bão hoặc mưa"
+
+msgid "Needs the fishmonger"
+msgstr "Cần sạp cá"
+
+msgid "Needs the pier"
+msgstr "Cần cầu tàu"
+
 msgid "Night"
 msgstr "Ban đêm"
+
+msgid "Night customers"
+msgstr "Khách ban đêm"
+
+msgid "Nights with many trees/plants"
+msgstr "Những đêm có nhiều cây cối"
+
+msgid "Noon (lunch break)"
+msgstr "Buổi trưa (nghỉ trưa)"
+
+msgid "Noon, big appetite"
+msgstr "Buổi trưa, ăn rất khỏe"
+
+msgid "Not met yet"
+msgstr "Chưa gặp"
 
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
@@ -216,17 +375,35 @@ msgstr "Ông Mujina"
 msgid "Old Tetsu"
 msgstr "Lão Tetsu"
 
+msgid "Only when it rains"
+msgstr "Chỉ khi trời mưa"
+
+msgid "Open the Customer Book (B)"
+msgstr "Mở sổ tay khách hàng (B)"
+
 msgid "Pochi"
 msgstr "Pochi"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Rainy nights more often"
+msgstr "Hay đến hơn vào đêm mưa"
+
+msgid "Rare"
+msgstr "Hiếm"
+
+msgid "Regular"
+msgstr "Khách quen"
+
 msgid "Ren"
 msgstr "Ren"
 
 msgid "Riku"
 msgstr "Riku"
+
+msgid "River nights"
+msgstr "Những đêm bên sông"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -237,14 +414,26 @@ msgstr "Sakura"
 msgid "Sanzo"
 msgstr "Sanzo"
 
+msgid "Setsubun festival more often"
+msgstr "Hay đến hơn vào lễ Setsubun"
+
 msgid "Shizu"
 msgstr "Shizu"
+
+msgid "Shrine decorations"
+msgstr "Đồ trang trí đền"
 
 msgid "Shun"
 msgstr "Shun"
 
 msgid "Sota"
 msgstr "Sota"
+
+msgid "Spawn the selected (or double-click)"
+msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
+
+msgid "Story cards"
+msgstr "Thẻ câu chuyện"
 
 msgid "Tama"
 msgstr "Tama"
@@ -261,6 +450,9 @@ msgstr "Người lái đò đèn lồng"
 msgid "Toshi"
 msgstr "Toshi"
 
+msgid "Travellers' days (ferry)"
+msgstr "Ngày của lữ khách (đò ngang)"
+
 msgid "Tsuru"
 msgstr "Tsuru"
 
@@ -270,11 +462,26 @@ msgstr "Tōrō"
 msgid "Ume"
 msgstr "Ume"
 
+msgid "Uncommon"
+msgstr "Hiếm gặp"
+
 msgid "Usagi"
 msgstr "Usagi"
 
 msgid "Village head Kuroda"
 msgstr "Trưởng làng Kuroda"
+
+msgid "Visits: %d"
+msgstr "Lượt ghé: %d"
+
+msgid "When the bridge is open (travellers)"
+msgstr "Khi cây cầu mở (lữ khách)"
+
+msgid "Windy nights"
+msgstr "Những đêm gió lớn"
+
+msgid "Winter, snowy nights"
+msgstr "Mùa đông, những đêm tuyết rơi"
 
 msgid "Yoshi"
 msgstr "Yoshi"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/customer_profile.gd" id="1_profile"]
+[ext_resource type="Resource" path="res://data/characters/c07_sota.tres" id="2_character"]
+[ext_resource type="Resource" path="res://data/rarity/common.tres" id="3_tier"]
+[ext_resource type="Script" path="res://src/features/customers/customer_conditions.gd" id="4_conditions"]
+
+[sub_resource type="Resource" id="Conditions"]
+script = ExtResource("4_conditions")
+times = PackedStringArray("afternoon")
+tags = PackedStringArray("after_school")
+
+[resource]
+script = ExtResource("1_profile")
+character = ExtResource("2_character")
+tier = ExtResource("3_tier")
+night = false
+regular = false
+conditions = SubResource("Conditions")
+favourite_goods = PackedStringArray("onigiri", "grilled_fish")
+visit_limit = 0
+book_hint = "After school (afternoon)"

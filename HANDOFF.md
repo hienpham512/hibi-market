@@ -21,7 +21,11 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
-- **Phase A3 done, at checkpoint A3** (D60): the 8 helpers and 6 animals; shots in `docs/screenshots/cast_a3/`.
+- **Phase B done, at checkpoint B** (branch `feature/phase-b-rarity`, D61, `docs/progress/phase-b-rarity.md`):
+  rarity data for the 48 customers, arrival effects, plates, auras, the Customer Book mock-up; try it in
+  `src/features/lookdev/rarity_test.tscn` (F6). A cast fix round on the same branch (D62). Next: Phase C (world
+  objects) after the owner's review.
+- **Phase A3 done (checkpoint A3)** (D60): the 8 helpers and 6 animals; shots in `docs/screenshots/cast_a3/`.
   Phase A (all 110 characters) is built; next is Phase B (rarity) after the owner's review. Check any character in
   the viewer: press V in the cast test (Play), or open `src/features/lookdev/cast_viewer.tscn` and press F6; Esc goes back.
 - **Phase A2 done (checkpoint A2)** (D59): the 6 special characters and 24 spirits, object spirits, spirit effects;

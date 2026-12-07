@@ -9,8 +9,32 @@ msgstr ""
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
+msgid "A legendary guest has arrived: %s"
+msgstr "Прибыл легендарный гость: %s"
+
+msgid "A random one of a tier:"
+msgstr "Случайный гость ранга:"
+
+msgid "After Akko has visited 5 times"
+msgstr "После пяти визитов Акко"
+
+msgid "After building or upgrading something"
+msgstr "После постройки или улучшения"
+
+msgid "After school"
+msgstr "После уроков"
+
+msgid "After school (afternoon)"
+msgstr "После уроков (днём)"
+
 msgid "Afternoon"
 msgstr "День"
+
+msgid "Afternoons, high atmosphere"
+msgstr "Днём, при хорошей атмосфере"
+
+msgid "Afternoons, more during festivals"
+msgstr "Днём, на праздниках чаще"
 
 msgid "Akane"
 msgstr "Аканэ"
@@ -18,14 +42,35 @@ msgstr "Аканэ"
 msgid "Akko"
 msgstr "Акко"
 
+msgid "All"
+msgstr "Все"
+
+msgid "All customers %d/%d"
+msgstr "Все гости %d/%d"
+
 msgid "Amabie"
 msgstr "Амабиэ"
+
+msgid "Any day, afternoons"
+msgstr "В любой день, днём"
+
+msgid "Any day, with family"
+msgstr "В любой день, с семьёй"
+
+msgid "Any night"
+msgstr "В любую ночь"
+
+msgid "Any night, lanterns placed"
+msgstr "В любую ночь, если есть фонари"
 
 msgid "Ao"
 msgstr "Ао"
 
 msgid "Benji"
 msgstr "Бэндзи"
+
+msgid "Breezy nights"
+msgstr "Ветреные ночи"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
@@ -39,11 +84,32 @@ msgstr "Тиё"
 msgid "Chochin"
 msgstr "Тётин"
 
+msgid "Clear cold nights by the lake"
+msgstr "Ясные холодные ночи у озера"
+
+msgid "Clear weather, river views"
+msgstr "Ясная погода, вид на реку"
+
 msgid "Close"
 msgstr "Закрыть"
 
+msgid "Cold or rainy days"
+msgstr "Холодные или дождливые дни"
+
+msgid "Coming soon"
+msgstr "Скоро"
+
+msgid "Common"
+msgstr "Обычный"
+
 msgid "Cow"
 msgstr "Корова"
+
+msgid "Customer Book"
+msgstr "Книга гостей"
+
+msgid "Customer rarity"
+msgstr "Редкость гостей"
 
 msgid "Daichi"
 msgstr "Дайти"
@@ -54,11 +120,35 @@ msgstr "Рассвет"
 msgid "Day %d"
 msgstr "День %d"
 
+msgid "Day customers"
+msgstr "Дневные гости"
+
 msgid "Ducks"
 msgstr "Утки"
 
 msgid "Emi"
 msgstr "Эми"
+
+msgid "Epic"
+msgstr "Эпический"
+
+msgid "Evenings at the tea house, moon nights"
+msgstr "Вечера в чайной, лунные ночи"
+
+msgid "Evenings near the bridge"
+msgstr "Вечера у моста"
+
+msgid "Favourite goods found: %d/%d"
+msgstr "Любимые товары найдены: %d/%d"
+
+msgid "Festival days and shrine decorations"
+msgstr "Праздники и украшения святилища"
+
+msgid "Foggy mornings, top atmosphere"
+msgstr "Туманные утра, лучшая атмосфера"
+
+msgid "Full moon only"
+msgstr "Только в полнолуние"
 
 msgid "Geta"
 msgstr "Гэта"
@@ -78,6 +168,9 @@ msgstr "Бабушка Фуми"
 msgid "Grandpa Genzo"
 msgstr "Дедушка Гэндзо"
 
+msgid "Haggles; tanuki statue helps"
+msgstr "Торгуется; помогает статуя тануки"
+
 msgid "Hana"
 msgstr "Хана"
 
@@ -93,6 +186,12 @@ msgstr "Хаято"
 msgid "Heron"
 msgstr "Цапля"
 
+msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
+msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
+
+msgid "Hint: %s"
+msgstr "Подсказка: %s"
+
 msgid "Hiro"
 msgstr "Хиро"
 
@@ -104,6 +203,9 @@ msgstr "Ити"
 
 msgid "Ishida"
 msgstr "Исида"
+
+msgid "Islet shrine open + top atmosphere + every store type open"
+msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
 msgid "Ittan-momen"
 msgstr "Иттан-момэн"
@@ -141,6 +243,12 @@ msgstr "Кику"
 msgid "Kinzo"
 msgstr "Киндзо"
 
+msgid "Kitsune statues + fried tofu in stock + high atmosphere"
+msgstr "Статуи кицунэ + жареный тофу в запасе + хорошая атмосфера"
+
+msgid "Kitsune statues help"
+msgstr "Помогают статуи кицунэ"
+
 msgid "Kodama"
 msgstr "Кодама"
 
@@ -161,6 +269,15 @@ msgstr "Кюсу"
 
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
+
+msgid "Late night, benches placed"
+msgstr "Поздней ночью, если есть скамейки"
+
+msgid "Late night, cats' favourite spots"
+msgstr "Поздней ночью, любимые места кошек"
+
+msgid "Legendary"
+msgstr "Легендарный"
 
 msgid "Little Asa"
 msgstr "Малышка Аса"
@@ -186,6 +303,24 @@ msgstr "Момо"
 msgid "Morning"
 msgstr "Утро"
 
+msgid "Mornings"
+msgstr "По утрам"
+
+msgid "Mornings at the tea house"
+msgstr "По утрам в чайной"
+
+msgid "Mornings by the river (needs the fishmonger)"
+msgstr "По утрам у реки (нужна рыбная лавка)"
+
+msgid "Mornings, errands"
+msgstr "По утрам, с поручениями"
+
+msgid "Mountain mist nights"
+msgstr "Ночи горного тумана"
+
+msgid "Mythic"
+msgstr "Мифический"
+
 msgid "Nana"
 msgstr "Нана"
 
@@ -195,8 +330,32 @@ msgstr "Нао"
 msgid "Natsu"
 msgstr "Нацу"
 
+msgid "Needs the beach; stormy or rainy seasons"
+msgstr "Нужен пляж; бурные или дождливые сезоны"
+
+msgid "Needs the fishmonger"
+msgstr "Нужна рыбная лавка"
+
+msgid "Needs the pier"
+msgstr "Нужен причал"
+
 msgid "Night"
 msgstr "Ночь"
+
+msgid "Night customers"
+msgstr "Ночные гости"
+
+msgid "Nights with many trees/plants"
+msgstr "Ночи, когда много деревьев и растений"
+
+msgid "Noon (lunch break)"
+msgstr "В полдень (обеденный перерыв)"
+
+msgid "Noon, big appetite"
+msgstr "В полдень, большой аппетит"
+
+msgid "Not met yet"
+msgstr "Ещё не встречались"
 
 msgid "Nurarihyon"
 msgstr "Нурарихён"
@@ -216,17 +375,35 @@ msgstr "Старый Мудзина"
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
 
+msgid "Only when it rains"
+msgstr "Только в дождь"
+
+msgid "Open the Customer Book (B)"
+msgstr "Открыть книгу гостей (B)"
+
 msgid "Pochi"
 msgstr "Поти"
 
 msgid "Ponkichi"
 msgstr "Понкити"
 
+msgid "Rainy nights more often"
+msgstr "Чаще в дождливые ночи"
+
+msgid "Rare"
+msgstr "Редкий"
+
+msgid "Regular"
+msgstr "Завсегдатай"
+
 msgid "Ren"
 msgstr "Рэн"
 
 msgid "Riku"
 msgstr "Рику"
+
+msgid "River nights"
+msgstr "Ночи у реки"
 
 msgid "Ryo"
 msgstr "Рё"
@@ -237,14 +414,26 @@ msgstr "Сакура"
 msgid "Sanzo"
 msgstr "Сандзо"
 
+msgid "Setsubun festival more often"
+msgstr "Чаще на празднике Сэцубун"
+
 msgid "Shizu"
 msgstr "Сидзу"
+
+msgid "Shrine decorations"
+msgstr "Украшения святилища"
 
 msgid "Shun"
 msgstr "Сюн"
 
 msgid "Sota"
 msgstr "Сота"
+
+msgid "Spawn the selected (or double-click)"
+msgstr "Позвать выбранного (или двойной щелчок)"
+
+msgid "Story cards"
+msgstr "Карточки историй"
 
 msgid "Tama"
 msgstr "Тама"
@@ -261,6 +450,9 @@ msgstr "Фонарный перевозчик"
 msgid "Toshi"
 msgstr "Тоси"
 
+msgid "Travellers' days (ferry)"
+msgstr "Дни путников (паром)"
+
 msgid "Tsuru"
 msgstr "Цуру"
 
@@ -270,11 +462,26 @@ msgstr "Торо"
 msgid "Ume"
 msgstr "Умэ"
 
+msgid "Uncommon"
+msgstr "Необычный"
+
 msgid "Usagi"
 msgstr "Усаги"
 
 msgid "Village head Kuroda"
 msgstr "Староста Курода"
+
+msgid "Visits: %d"
+msgstr "Визиты: %d"
+
+msgid "When the bridge is open (travellers)"
+msgstr "Когда открыт мост (путники)"
+
+msgid "Windy nights"
+msgstr "Ветреные ночи"
+
+msgid "Winter, snowy nights"
+msgstr "Зимой, в снежные ночи"
 
 msgid "Yoshi"
 msgstr "Ёси"

@@ -9,8 +9,32 @@ msgstr ""
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
+msgid "A legendary guest has arrived: %s"
+msgstr "전설의 손님이 찾아왔어요: %s"
+
+msgid "A random one of a tier:"
+msgstr "등급별 무작위:"
+
+msgid "After Akko has visited 5 times"
+msgstr "앗코가 5번 온 뒤"
+
+msgid "After building or upgrading something"
+msgstr "무언가를 짓거나 업그레이드한 뒤"
+
+msgid "After school"
+msgstr "방과 후"
+
+msgid "After school (afternoon)"
+msgstr "방과 후 (오후)"
+
 msgid "Afternoon"
 msgstr "오후"
+
+msgid "Afternoons, high atmosphere"
+msgstr "오후, 분위기가 높을 때"
+
+msgid "Afternoons, more during festivals"
+msgstr "오후, 축제 때 더 자주"
 
 msgid "Akane"
 msgstr "아카네"
@@ -18,14 +42,35 @@ msgstr "아카네"
 msgid "Akko"
 msgstr "앗코"
 
+msgid "All"
+msgstr "전체"
+
+msgid "All customers %d/%d"
+msgstr "모든 손님 %d/%d"
+
 msgid "Amabie"
 msgstr "아마비에"
+
+msgid "Any day, afternoons"
+msgstr "어느 날이든, 오후"
+
+msgid "Any day, with family"
+msgstr "어느 날이든, 가족과 함께"
+
+msgid "Any night"
+msgstr "어느 밤이든"
+
+msgid "Any night, lanterns placed"
+msgstr "어느 밤이든, 등롱을 두면"
 
 msgid "Ao"
 msgstr "아오"
 
 msgid "Benji"
 msgstr "벤지"
+
+msgid "Breezy nights"
+msgstr "산들바람 부는 밤"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -39,11 +84,32 @@ msgstr "치요"
 msgid "Chochin"
 msgstr "조친"
 
+msgid "Clear cold nights by the lake"
+msgstr "호숫가의 맑고 추운 밤"
+
+msgid "Clear weather, river views"
+msgstr "맑은 날, 강 풍경"
+
 msgid "Close"
 msgstr "닫기"
 
+msgid "Cold or rainy days"
+msgstr "춥거나 비 오는 날"
+
+msgid "Coming soon"
+msgstr "준비 중"
+
+msgid "Common"
+msgstr "일반"
+
 msgid "Cow"
 msgstr "소"
+
+msgid "Customer Book"
+msgstr "손님 도감"
+
+msgid "Customer rarity"
+msgstr "손님 등급"
 
 msgid "Daichi"
 msgstr "다이치"
@@ -54,11 +120,35 @@ msgstr "새벽"
 msgid "Day %d"
 msgstr "%d일째"
 
+msgid "Day customers"
+msgstr "낮 손님"
+
 msgid "Ducks"
 msgstr "오리"
 
 msgid "Emi"
 msgstr "에미"
+
+msgid "Epic"
+msgstr "에픽"
+
+msgid "Evenings at the tea house, moon nights"
+msgstr "찻집의 저녁, 달밤"
+
+msgid "Evenings near the bridge"
+msgstr "다리 근처의 저녁"
+
+msgid "Favourite goods found: %d/%d"
+msgstr "찾은 좋아하는 물건: %d/%d"
+
+msgid "Festival days and shrine decorations"
+msgstr "축제일과 신사 장식"
+
+msgid "Foggy mornings, top atmosphere"
+msgstr "안개 낀 아침, 최고의 분위기"
+
+msgid "Full moon only"
+msgstr "보름달에만"
 
 msgid "Geta"
 msgstr "게타"
@@ -78,6 +168,9 @@ msgstr "후미 할머니"
 msgid "Grandpa Genzo"
 msgstr "겐조 할아버지"
 
+msgid "Haggles; tanuki statue helps"
+msgstr "흥정함; 너구리 석상이 도움이 됨"
+
 msgid "Hana"
 msgstr "하나"
 
@@ -93,6 +186,12 @@ msgstr "하야토"
 msgid "Heron"
 msgstr "왜가리"
 
+msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
+msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
+
+msgid "Hint: %s"
+msgstr "힌트: %s"
+
 msgid "Hiro"
 msgstr "히로"
 
@@ -104,6 +203,9 @@ msgstr "히토쓰메"
 
 msgid "Ishida"
 msgstr "이시다"
+
+msgid "Islet shrine open + top atmosphere + every store type open"
+msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
 
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
@@ -141,6 +243,12 @@ msgstr "키쿠"
 msgid "Kinzo"
 msgstr "긴조"
 
+msgid "Kitsune statues + fried tofu in stock + high atmosphere"
+msgstr "여우 석상 + 유부 재고 + 높은 분위기"
+
+msgid "Kitsune statues help"
+msgstr "여우 석상이 도움이 됨"
+
 msgid "Kodama"
 msgstr "고다마"
 
@@ -161,6 +269,15 @@ msgstr "큐스"
 
 msgid "Lady Byakko"
 msgstr "뱌코 님"
+
+msgid "Late night, benches placed"
+msgstr "늦은 밤, 벤치를 두면"
+
+msgid "Late night, cats' favourite spots"
+msgstr "늦은 밤, 고양이가 좋아하는 곳"
+
+msgid "Legendary"
+msgstr "전설"
 
 msgid "Little Asa"
 msgstr "꼬마 아사"
@@ -186,6 +303,24 @@ msgstr "모모"
 msgid "Morning"
 msgstr "아침"
 
+msgid "Mornings"
+msgstr "아침"
+
+msgid "Mornings at the tea house"
+msgstr "찻집의 아침"
+
+msgid "Mornings by the river (needs the fishmonger)"
+msgstr "강가의 아침 (생선 가게 필요)"
+
+msgid "Mornings, errands"
+msgstr "아침, 심부름"
+
+msgid "Mountain mist nights"
+msgstr "산안개 낀 밤"
+
+msgid "Mythic"
+msgstr "신화"
+
 msgid "Nana"
 msgstr "나나"
 
@@ -195,8 +330,32 @@ msgstr "나오"
 msgid "Natsu"
 msgstr "나츠"
 
+msgid "Needs the beach; stormy or rainy seasons"
+msgstr "해변 필요; 폭풍이나 비 오는 계절"
+
+msgid "Needs the fishmonger"
+msgstr "생선 가게 필요"
+
+msgid "Needs the pier"
+msgstr "부두 필요"
+
 msgid "Night"
 msgstr "밤"
+
+msgid "Night customers"
+msgstr "밤 손님"
+
+msgid "Nights with many trees/plants"
+msgstr "나무와 식물이 많은 밤"
+
+msgid "Noon (lunch break)"
+msgstr "정오 (점심시간)"
+
+msgid "Noon, big appetite"
+msgstr "정오, 대식가"
+
+msgid "Not met yet"
+msgstr "아직 만나지 못함"
 
 msgid "Nurarihyon"
 msgstr "누라리횬"
@@ -216,17 +375,35 @@ msgstr "무지나 영감"
 msgid "Old Tetsu"
 msgstr "테츠 영감"
 
+msgid "Only when it rains"
+msgstr "비 올 때만"
+
+msgid "Open the Customer Book (B)"
+msgstr "손님 도감 열기 (B)"
+
 msgid "Pochi"
 msgstr "포치"
 
 msgid "Ponkichi"
 msgstr "폰키치"
 
+msgid "Rainy nights more often"
+msgstr "비 오는 밤에 더 자주"
+
+msgid "Rare"
+msgstr "희귀"
+
+msgid "Regular"
+msgstr "단골"
+
 msgid "Ren"
 msgstr "렌"
 
 msgid "Riku"
 msgstr "리쿠"
+
+msgid "River nights"
+msgstr "강가의 밤"
 
 msgid "Ryo"
 msgstr "료"
@@ -237,14 +414,26 @@ msgstr "사쿠라"
 msgid "Sanzo"
 msgstr "산조"
 
+msgid "Setsubun festival more often"
+msgstr "세쓰분 때 더 자주"
+
 msgid "Shizu"
 msgstr "시즈"
+
+msgid "Shrine decorations"
+msgstr "신사 장식"
 
 msgid "Shun"
 msgstr "슌"
 
 msgid "Sota"
 msgstr "소타"
+
+msgid "Spawn the selected (or double-click)"
+msgstr "선택한 손님 부르기 (또는 더블 클릭)"
+
+msgid "Story cards"
+msgstr "스토리 카드"
 
 msgid "Tama"
 msgstr "타마"
@@ -261,6 +450,9 @@ msgstr "등불 뱃사공"
 msgid "Toshi"
 msgstr "토시"
 
+msgid "Travellers' days (ferry)"
+msgstr "여행자의 날 (나룻배)"
+
 msgid "Tsuru"
 msgstr "츠루"
 
@@ -270,11 +462,26 @@ msgstr "도로"
 msgid "Ume"
 msgstr "우메"
 
+msgid "Uncommon"
+msgstr "드묾"
+
 msgid "Usagi"
 msgstr "우사기"
 
 msgid "Village head Kuroda"
 msgstr "구로다 촌장"
+
+msgid "Visits: %d"
+msgstr "방문: %d회"
+
+msgid "When the bridge is open (travellers)"
+msgstr "다리가 열렸을 때 (여행자)"
+
+msgid "Windy nights"
+msgstr "바람 부는 밤"
+
+msgid "Winter, snowy nights"
+msgstr "겨울, 눈 오는 밤"
 
 msgid "Yoshi"
 msgstr "요시"

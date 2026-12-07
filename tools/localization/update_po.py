@@ -12,7 +12,7 @@ Where texts are found (explicit, so nothing is guessed):
     UiStyle.label("..."), UiStyle.title("...") and UiStyle.button("...");
     every "..." string on a line that ends with the comment `# i18n`
     (for constants such as period names). &"..." (StringName ids) never count.
-  - Data (.tres under data/): the fields display_name, description, title, text.
+  - Data (.tres under data/): the fields display_name, description, title, text, book_hint.
 
 Usage (from the project root):
   python3 tools/localization/update_po.py           # rewrite the .po files
@@ -34,7 +34,7 @@ LITERAL = re.compile(r'(?<![&^\w])' + STRING)
 MARKER = re.compile(r'#\s*i18n\s*$')
 # Never translated (the game's name; shown as it is in every language).
 SKIP = {"HIBI Market"}
-TRES_FIELD = re.compile(r'^(display_name|description|title|text)\s*=\s*' + STRING + r'\s*$')
+TRES_FIELD = re.compile(r'^(display_name|description|title|text|book_hint)\s*=\s*' + STRING + r'\s*$')
 
 
 def unescape(s):

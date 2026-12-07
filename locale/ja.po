@@ -9,8 +9,32 @@ msgstr ""
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
+msgid "A legendary guest has arrived: %s"
+msgstr "伝説のお客さまがいらっしゃいました：%s"
+
+msgid "A random one of a tier:"
+msgstr "ランクごとにランダム："
+
+msgid "After Akko has visited 5 times"
+msgstr "アッコが5回来たあと"
+
+msgid "After building or upgrading something"
+msgstr "何かを建てたり強化したあと"
+
+msgid "After school"
+msgstr "放課後"
+
+msgid "After school (afternoon)"
+msgstr "放課後（午後）"
+
 msgid "Afternoon"
 msgstr "昼下がり"
+
+msgid "Afternoons, high atmosphere"
+msgstr "午後、雰囲気が高いとき"
+
+msgid "Afternoons, more during festivals"
+msgstr "午後、祭りの日はもっと"
 
 msgid "Akane"
 msgstr "茜"
@@ -18,14 +42,35 @@ msgstr "茜"
 msgid "Akko"
 msgstr "赤鬼"
 
+msgid "All"
+msgstr "すべて"
+
+msgid "All customers %d/%d"
+msgstr "すべてのお客さま %d/%d"
+
 msgid "Amabie"
 msgstr "アマビエ"
+
+msgid "Any day, afternoons"
+msgstr "どの日でも、午後"
+
+msgid "Any day, with family"
+msgstr "どの日でも、家族と"
+
+msgid "Any night"
+msgstr "どの夜でも"
+
+msgid "Any night, lanterns placed"
+msgstr "どの夜でも、提灯を置くと"
 
 msgid "Ao"
 msgstr "青鬼"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Breezy nights"
+msgstr "そよ風の夜"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
@@ -39,11 +84,32 @@ msgstr "千代"
 msgid "Chochin"
 msgstr "提灯"
 
+msgid "Clear cold nights by the lake"
+msgstr "湖のそばの晴れた寒い夜"
+
+msgid "Clear weather, river views"
+msgstr "晴れの日、川の景色"
+
 msgid "Close"
 msgstr "閉じる"
 
+msgid "Cold or rainy days"
+msgstr "寒い日や雨の日"
+
+msgid "Coming soon"
+msgstr "準備中"
+
+msgid "Common"
+msgstr "並"
+
 msgid "Cow"
 msgstr "ウシ"
+
+msgid "Customer Book"
+msgstr "お客さま図鑑"
+
+msgid "Customer rarity"
+msgstr "お客さまのランク"
 
 msgid "Daichi"
 msgstr "大地"
@@ -54,11 +120,35 @@ msgstr "夜明け"
 msgid "Day %d"
 msgstr "%d日目"
 
+msgid "Day customers"
+msgstr "昼のお客さま"
+
 msgid "Ducks"
 msgstr "カモ"
 
 msgid "Emi"
 msgstr "恵美"
+
+msgid "Epic"
+msgstr "秘"
+
+msgid "Evenings at the tea house, moon nights"
+msgstr "茶屋の夕方、月の夜"
+
+msgid "Evenings near the bridge"
+msgstr "橋のそばの夕方"
+
+msgid "Favourite goods found: %d/%d"
+msgstr "見つけた好物：%d/%d"
+
+msgid "Festival days and shrine decorations"
+msgstr "祭りの日と神社の飾り"
+
+msgid "Foggy mornings, top atmosphere"
+msgstr "霧の朝、最高の雰囲気"
+
+msgid "Full moon only"
+msgstr "満月の夜だけ"
 
 msgid "Geta"
 msgstr "下駄"
@@ -78,6 +168,9 @@ msgstr "ふみおばあちゃん"
 msgid "Grandpa Genzo"
 msgstr "源蔵おじいちゃん"
 
+msgid "Haggles; tanuki statue helps"
+msgstr "値切る。狸の像があると来やすい"
+
 msgid "Hana"
 msgstr "花"
 
@@ -93,6 +186,12 @@ msgstr "隼人"
 msgid "Heron"
 msgstr "サギ"
 
+msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
+msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
+
+msgid "Hint: %s"
+msgstr "ヒント：%s"
+
 msgid "Hiro"
 msgstr "浩"
 
@@ -104,6 +203,9 @@ msgstr "一つ目小僧"
 
 msgid "Ishida"
 msgstr "石田"
+
+msgid "Islet shrine open + top atmosphere + every store type open"
+msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
 
 msgid "Ittan-momen"
 msgstr "一反木綿"
@@ -141,6 +243,12 @@ msgstr "菊"
 msgid "Kinzo"
 msgstr "金蔵"
 
+msgid "Kitsune statues + fried tofu in stock + high atmosphere"
+msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
+
+msgid "Kitsune statues help"
+msgstr "狐の像があると来やすい"
+
 msgid "Kodama"
 msgstr "木霊"
 
@@ -161,6 +269,15 @@ msgstr "急須"
 
 msgid "Lady Byakko"
 msgstr "白狐さま"
+
+msgid "Late night, benches placed"
+msgstr "夜更け、ベンチを置くと"
+
+msgid "Late night, cats' favourite spots"
+msgstr "夜更け、猫のお気に入りの場所"
+
+msgid "Legendary"
+msgstr "伝説"
 
 msgid "Little Asa"
 msgstr "朝ちゃん"
@@ -186,6 +303,24 @@ msgstr "桃"
 msgid "Morning"
 msgstr "朝"
 
+msgid "Mornings"
+msgstr "朝"
+
+msgid "Mornings at the tea house"
+msgstr "茶屋の朝"
+
+msgid "Mornings by the river (needs the fishmonger)"
+msgstr "川辺の朝（魚屋が必要）"
+
+msgid "Mornings, errands"
+msgstr "朝、おつかい"
+
+msgid "Mountain mist nights"
+msgstr "山霧の夜"
+
+msgid "Mythic"
+msgstr "幻"
+
 msgid "Nana"
 msgstr "奈々"
 
@@ -195,8 +330,32 @@ msgstr "直"
 msgid "Natsu"
 msgstr "夏"
 
+msgid "Needs the beach; stormy or rainy seasons"
+msgstr "浜辺が必要。嵐や雨の季節"
+
+msgid "Needs the fishmonger"
+msgstr "魚屋が必要"
+
+msgid "Needs the pier"
+msgstr "桟橋が必要"
+
 msgid "Night"
 msgstr "夜"
+
+msgid "Night customers"
+msgstr "夜のお客さま"
+
+msgid "Nights with many trees/plants"
+msgstr "木や草花の多い夜"
+
+msgid "Noon (lunch break)"
+msgstr "お昼（昼休み）"
+
+msgid "Noon, big appetite"
+msgstr "お昼、大食い"
+
+msgid "Not met yet"
+msgstr "まだ会っていない"
 
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
@@ -216,17 +375,35 @@ msgstr "狢じいさん"
 msgid "Old Tetsu"
 msgstr "鉄じい"
 
+msgid "Only when it rains"
+msgstr "雨の日だけ"
+
+msgid "Open the Customer Book (B)"
+msgstr "お客さま図鑑を開く（B）"
+
 msgid "Pochi"
 msgstr "ポチ"
 
 msgid "Ponkichi"
 msgstr "ぽん吉"
 
+msgid "Rainy nights more often"
+msgstr "雨の夜によく来る"
+
+msgid "Rare"
+msgstr "珍"
+
+msgid "Regular"
+msgstr "常連"
+
 msgid "Ren"
 msgstr "蓮"
 
 msgid "Riku"
 msgstr "陸"
+
+msgid "River nights"
+msgstr "川の夜"
 
 msgid "Ryo"
 msgstr "亮"
@@ -237,14 +414,26 @@ msgstr "さくら"
 msgid "Sanzo"
 msgstr "三蔵"
 
+msgid "Setsubun festival more often"
+msgstr "節分によく来る"
+
 msgid "Shizu"
 msgstr "静"
+
+msgid "Shrine decorations"
+msgstr "神社の飾り"
 
 msgid "Shun"
 msgstr "俊"
 
 msgid "Sota"
 msgstr "颯太"
+
+msgid "Spawn the selected (or double-click)"
+msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
+
+msgid "Story cards"
+msgstr "ストーリーカード"
 
 msgid "Tama"
 msgstr "珠"
@@ -261,6 +450,9 @@ msgstr "灯守"
 msgid "Toshi"
 msgstr "俊"
 
+msgid "Travellers' days (ferry)"
+msgstr "旅人の日（渡し舟）"
+
 msgid "Tsuru"
 msgstr "鶴"
 
@@ -270,11 +462,26 @@ msgstr "灯籠"
 msgid "Ume"
 msgstr "梅"
 
+msgid "Uncommon"
+msgstr "稀"
+
 msgid "Usagi"
 msgstr "兎"
 
 msgid "Village head Kuroda"
 msgstr "黒田村長"
+
+msgid "Visits: %d"
+msgstr "来店：%d回"
+
+msgid "When the bridge is open (travellers)"
+msgstr "橋が開いたとき（旅人）"
+
+msgid "Windy nights"
+msgstr "風の強い夜"
+
+msgid "Winter, snowy nights"
+msgstr "冬、雪の夜"
 
 msgid "Yoshi"
 msgstr "義"

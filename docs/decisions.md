@@ -392,3 +392,13 @@ arms held a little open (`arms_out`); Toshi's sleeves follow his arms (`sleeves`
 and Kame; Kame's eyes up under his brows, Nekomata's face bigger; characters take cast shadows at 20%. A character
 viewer (`src/features/lookdev/cast_viewer.tscn`, F6): pick any character, turn and zoom, play every animation, set
 expressions and the time of day (a helper agent built it). (The owner's request; Claude for how.)
+
+**D61. Customer rarity as data: tiers and customer profiles apart from the character data** (7 Dec). The six tiers are
+`RarityTier` resources (`data/rarity/<tier>.tres`: colour, badge, arrival effect, idle aura, base share, spend, tips,
+gifts) and each of the 48 customers has a `CustomerProfile` (`data/customers/<id>.tres`: its character, tier, night or
+day, regular, `CustomerConditions`, favourite goods, visit limit, book hint, first-visit gift). rarity.md section 7 had
+the fields on `data/characters/<id>.tres`, but those files are rewritten by the art pipeline on every build; customers
+are gameplay data, so they live in their own files and point at the character. `tools/data/customers_from_doc.py`
+writes them from rarity.md (the hint column turned into structured conditions). Book hints and tier names are
+translated (update_po reads `book_hint`). Spawn logic (weights, conditions, atmosphere shift) waits for Milestone 2.
+(The owner's request; Claude for how.)

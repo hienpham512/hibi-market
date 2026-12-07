@@ -108,6 +108,8 @@ Special characters, sellers, farm workers, helpers and animals have no rarity (t
 - Shown on the market tour as a completion percentage.
 
 ## 7. Data
-`data/characters/<id>.tres` gets: `rarity` (enum), `conditions` (time, weather, season, moon, festival, zone/store
+Each customer has a profile, `data/customers/<id>.tres` (`CustomerProfile`, pointing at its character data; D61:
+kept apart from `data/characters/<id>.tres`, which the art pipeline rewrites), with: `tier` (a `RarityTier`,
+`data/rarity/<tier>.tres`), `conditions` (time, weather, season, moon, festival, zone/store
 needs, decoration tags, atmosphere minimum), `favourite_goods`, `visit_limit`, `book_hint` (translated).
 Spawn logic reads these; numbers live in data so balance needs no code (`economy.md`).

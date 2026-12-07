@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RarityTier" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/rarity_tier.gd" id="1_tier"]
+
+[resource]
+script = ExtResource("1_tier")
+tier = 5
+display_name = "Legendary"
+badge = "伝説"
+colour = Color(0.93, 0.78, 0.36, 1)
+edge = Color(0, 0, 0, 0)
+glow = true
+arrival = &"legendary"
+idle_aura = true
+base_share = 0.01
+spend_multiplier = 2.5
+tip_chance = 1.0
+gift_chance = 0.5

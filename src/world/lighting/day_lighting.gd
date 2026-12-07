@@ -11,6 +11,9 @@ const PRESET_DIR: String = "res://data/lighting/"
 const MAX_LANTERN_LIGHTS: int = 8
 ## How often the light is updated (real seconds; a game minute is a real second).
 const UPDATE_SECONDS: float = 0.1
+## lantern_boost at 1: the lantern lights' extra energy (x) and the night glow's extra amount.
+const LANTERN_BOOST_LIGHT: float = 0.9
+const LANTERN_BOOST_GLOW: float = 0.3
 
 @export var sun: DirectionalLight3D
 @export var environment: WorldEnvironment
@@ -26,6 +29,14 @@ var camera_yaw: float = MarketCamera.DEFAULT_YAW
 var presets: Array[LightingPreset] = []
 ## The look applied last.
 var current: LightingPreset
+## Lanterns brightened for a moment (a Legendary arrival, docs/rarity.md): 0 = as the hour says .. 1 = brightest.
+## Lantern lights grow by up to LANTERN_BOOST_LIGHT and the night glow (lantern paper, windows) by up to
+## LANTERN_BOOST_GLOW; whoever raises it brings it back to 0.
+var lantern_boost: float = 0.0:
+	set(value):
+		lantern_boost = clampf(value, 0.0, 1.0)
+		if current != null:
+			apply(current)
 var _lanterns: Array[OmniLight3D] = []
 var _update_left: float = 0.0
 
@@ -106,10 +117,12 @@ func apply(look: LightingPreset) -> void:
 			sky.set_shader_parameter(&"sky_horizon", look.sky_horizon)
 			sky.set_shader_parameter(&"cloud_color", look.cloud_color)
 			sky.set_shader_parameter(&"star_amount", look.lantern_glow * 0.9)
-	RenderingServer.global_shader_parameter_set(&"night_glow", look.lantern_glow)
+	# (a little over 1 at night while boosted: brighter lantern paper; the boost never lights lanterns by day on its own)
+	var glow: float = look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_GLOW)
+	RenderingServer.global_shader_parameter_set(&"night_glow", glow)
 	RenderingServer.global_shader_parameter_set(&"shadow_fill", look.shadow_fill)
 	RenderingServer.global_shader_parameter_set(&"sky_horizon_colour", look.sky_horizon)  # the water's grazing colour
 	RenderingServer.global_shader_parameter_set(&"water_tint", look.water_tint)
 	for light: OmniLight3D in _lanterns:
-		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow
+		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_LIGHT)
 		light.visible = look.lantern_glow > 0.01
