@@ -6,6 +6,50 @@
 - Every window and button gets its look from one `UiStyle` class; never style widgets one by one.
 - Minimal HUD: coins, kitsunebi, market level, clock/weather, menu.
 
+## Icons: two levels (D76)
+The owner, 7 Dec: "All the icons in the game need to be simple, minimized like Oboro with just the outline glowing for
+the simple icon; for the details, still show full art." Oboro no Ichi is the mood reference only (D24): draw our own.
+
+### Level 1 — simple glowing line icons (everywhere in the interface)
+**Used for:** the HUD (coins 銭, kitsunebi 狐火, level, day, clock, weather), the bottom button row, build-mode
+tools and categories, action bubbles over fields, workshops and stalls, customers' order bubbles, patience rings,
+picture bubbles (wants and moods), map and overlay markers, notifications, the place switch, menus and settings.
+
+**Style:**
+- **Outline only**, one continuous weight, rounded caps and joins; no fill (at most a 10% tint inside).
+- **Minimal:** the fewest strokes that still read (a fish is a body, a tail and an eye; a lantern is an oval with a top
+  and bottom rim). Same visual weight across the whole set.
+- **Soft glow** around the stroke, like lantern light on paper: a warm outer glow (2–4 px at 64 px size).
+- **One colour per state:**
+  | State | Line | Glow |
+  | --- | --- | --- |
+  | Default | warm ink brown on light paper panels; cream on dark/night backgrounds | soft warm gold, low |
+  | Hover / focus | same | brighter gold |
+  | Active / selected | gold | strong warm gold |
+  | Disabled | 40% opacity | none |
+  | Alert / needs attention | vermilion | soft vermilion pulse (none with Reduce motion) |
+  | Rarity (customers, rewards) | the tier colour (`rarity.md`) | same colour, stronger for Mythic and Legendary |
+- **Grid and sizes:** drawn on a 64 px grid with a 4 px safe margin; stroke 3 px at 64 px (2 px at 32 px);
+  shown at 24, 32, 48 or 64 px; never below 24 px.
+- **Production:** SVG sources in `assets/ui/icons/line/<name>.svg`, drawn as white strokes; colour and glow come from
+  one `IconGlow` shader/material in Godot (so states, night mode and rarity colours need no extra files).
+- Every item and action has a line icon: crops, fish, dishes, tools, buildings, decorations, currencies, weather, tiers.
+- Readability test: every icon recognisable at 24 px and at night; a sheet of all icons is reviewed before shipping.
+
+### Level 2 — full art (details)
+**Used for:** item detail cards and tooltips, the shop and build catalogue (large tiles), the storehouse detail view,
+order cards when opened, the Customer Book (portrait cards), recipe and workshop windows, the day-end report's
+highlights, rewards and unlock pop-ups, the story scenes.
+
+**Style:** the full painted illustration in the game's gouache style (art bible): colour, light, texture; items
+painted at 256 or 512 px (`assets/ui/art/items/<id>.png`), customers as portrait cards in their tier frame.
+
+### Rules
+- **Small and many = line icon; one thing looked at closely = full art.**
+- Every item id has both: `line/<id>.svg` and `art/items/<id>.png`; a test checks that none is missing.
+- Numbers sit next to line icons in the body font; no text labels where an icon is clear (labels in tooltips).
+- The two levels share the same silhouettes, so the line icon is a simplified trace of the full art's shape.
+
 ## UI rules (proven in Hibi Town)
 - Button kinds by colour: primary green, buy yellow, info blue, cancel red, default cream with a wood edge.
 - Each button has a darker lip; pressed = sink + squash + bounce; disabled = grey with its reason shown; gold focus ring for keyboard.

@@ -21,6 +21,13 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **D76: icons in two levels** (`docs/ui-localization.md`): glowing line icons (SVG + IconGlow shader) for the whole
+  interface; full painted art only in detail views. Make the icon set and review sheet.
+- **D75: the market is built from scratch** on the fixed terrain (game-flow section 9): tiles, paths, piers, bridges,
+  stalls, stores, restaurants, homes, services, decorations; phase 0 in section 14 comes first.
+- **D74: game flow v2** (`docs/game-flow.md`): timed customer orders with patience rings, the order counter, the
+  day-end report every 24-minute day, river/lake/sea at the farm, boat stalls, the port and merchant ship,
+  decoration tags that draw customers. Phases in section 14.
 - **The new game flow (D70, `docs/game-flow.md`)**: the story of the Lantern Market (8 chapters with scenes);
   the town rebuilt on lots SimCity-style (shops with keepers, homes and residents, attractions); the big farm like
   Hibi Town's (24-plot field with land to buy, coop and barn with animals, paths); icons everywhere (Hibi Town-style

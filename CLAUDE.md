@@ -21,6 +21,7 @@ No character customization and no walking avatar.
 | The cast: every character, role, personality and Tripo prompt | `docs/cast.md` |
 | Faces: shared style and each character's face | `docs/faces.md` |
 | Customer rarity, conditions, Customer Book | `docs/rarity.md` |
+| **Game flow (current): orders, day-end report, waters, boats, decorations → customers, town building** | `docs/game-flow.md` |
 | Generating NPCs with Tripo (settings, first test, cleanup) | `docs/npc-prompts.md` |
 | Generating buildings, props, nature, decorations with Tripo | `docs/object-prompts.md` |
 | Lighting, time of day, weather | `docs/lighting.md` |

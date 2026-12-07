@@ -630,7 +630,9 @@ HUD, buttons, bubbles, build tools, markers and menus. Level 2: the full painted
 catalogue, the Customer Book, rewards and story scenes. Replaces D73's flat-illustration icons for the interface; D73's
 paper panels stay. Oboro is mood only (D24). `docs/ui-localization.md`. (Owner, written by Claude in chat.)
 
-## D74 — The lantern-night interface; no more blinking or overlapping; names under buttons; tilt; hover glow (7 Dec)
+## D77 — The lantern-night interface; no more blinking or overlapping; names under buttons; tilt; hover glow (7 Dec)
+(Renumbered from a second "D74": the owner's D74–D76 came first. D76 says "D73's paper panels stay", but the owner
+approved this lantern-night look afterwards, so the panels stay lantern-night; D76's line icons apply on top.)
 The owner rejected the Spiritfarer-like paper ("I don't like the new theme, check how Oboro does it?"). Oboro's UI
 was not looked at (D24: inspiration only, never copy its UI); the owner asked for "transparent, mysterious, not like
 this one" and approved the result ("the theme, menu and buttons look better now").
