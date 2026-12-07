@@ -194,7 +194,13 @@ func _build_environment() -> void:
 	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.shadow_enabled = true
-	sun.shadow_blur = 1.5
+	sun.shadow_blur = 1.0
+	# a wider normal bias: the characters' rounded low-poly faces shadowed themselves in grainy specks on the cheeks
+	# and under the chin (the owner, 7 Dec: "something scratches the face")
+	sun.shadow_normal_bias = 2.5
+	sun.shadow_bias = 0.04
+	# more filter taps: the default soft-shadow filter dithers into visible grain on close-ups
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
 	sun.directional_shadow_max_distance = 60.0
 	sun.light_angular_distance = 1.0
 	add_child(sun)

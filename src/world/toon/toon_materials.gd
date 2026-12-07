@@ -12,6 +12,7 @@ extends RefCounted
 ##                     blush stacked per expression; face_layers.gdshader)
 ##   <Name>__pattern_<name>  + a painted fabric pattern (assets/textures/patterns/<name>.png)
 ##   <Name>__skin / __cloth / __hair  the characters' soft painted light (D40)
+##   <Name>__character  a cast character: takes the sun's cast shadows at CHARACTER_SHADOW only
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
 ##   Outline           the outline shell: hidden while DRAW_OUTLINES is off (D38);
 ##                     otherwise a darker tone of the object's own colour (D30)
@@ -28,6 +29,8 @@ const FACE_LAYERS_SHADER: Shader = preload("res://src/world/toon/face_layers.gds
 ## Shadow tints (art bible "Palette"): warm plum on objects, cool on plants.
 const OBJECT_SHADOW: Color = Color(0.42, 0.26, 0.30)
 const PLANT_SHADOW: Color = Color(0.26, 0.34, 0.42)
+## How much of the sun's cast shadows the cast characters take (their own hair shadowed their faces in dark blotches).
+const CHARACTER_SHADOW: float = 0.4
 const CARD_ALPHA_CUT: float = 0.5
 const CARD_SWAY: float = 0.035
 const GLOW_AMOUNT: float = 1.6
@@ -58,6 +61,8 @@ class Look extends RefCounted:
 	var card: String = ""
 	var outline: bool = false
 	var shadow: bool = true
+	## A cast character (takes the sun's cast shadows softly).
+	var character: bool = false
 	## The expression atlas's name for a face plane ("" otherwise).
 	var face: String = ""
 	## A fabric pattern's name ("" for none).
@@ -86,6 +91,7 @@ static func parse(material_name: String) -> Look:
 		look.grain = look.grain or flag == "grain"
 		look.glow = look.glow or flag == "glow"
 		look.shadow = look.shadow and flag != "noshadow"
+		look.character = look.character or flag == "character"
 		if flag.begins_with("pattern_"):
 			look.pattern = flag.trim_prefix("pattern_")
 		if SOFT_LOOKS.has(flag):
@@ -195,6 +201,8 @@ static func material_for(look: Look, source: Material) -> Material:
 		material.set_shader_parameter(&"shadow_tint", OBJECT_SHADOW)
 		if look.grain:
 			material.set_shader_parameter(&"grain_amount", 0.12)
+		if look.character:
+			material.set_shader_parameter(&"received_shadow", CHARACTER_SHADOW)
 		if look.glow:
 			material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT)
 		if not look.soft.is_empty():

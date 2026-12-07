@@ -88,11 +88,11 @@ def cast_md():
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
-    "c01_hana": {"narrow": 0.55},
+    "c01_hana": {"narrow": 0.55, "face": (0.82, -0.01)},  # (the owner, 7 Dec: her face was too big for her head)
     "c02_kenta": {"triangles": 4500},
     "c03_mio": {"narrow": 0.55, "triangles": 4500},
     "c04_fumi": {"narrow": 0.55},
-    "c05_genzo": {"chin": 0.63, "beard": True, "face": (0.8, 0.12), "face_on_front": True},  # (on his glasses)
+    "c05_genzo": {"chin": 0.63, "beard": True, "face": (0.8, 0.04), "face_on_front": True},  # (on his glasses, the eyes inside the rims)
     "c06_yui": {"narrow": 0.55, "chin": 0.68},  # (a hint: her hair parting reads as the face)
     "c07_sota": {"crown": 0.95},
     "c08_tetsu": {"chin": 0.62, "beard": True, "no_face": True},
@@ -108,7 +108,7 @@ TUNE = {
     "c20_riku": {"crown": 0.92},
     "c21_emi": {"narrow": 0.55},
     "c22_goro": {"flatten": "eyes", "chin": 0.62, "beard": True},
-    "c23_asa": {"narrow": 0.55, "triangles": 4500},
+    "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if cid[0] == "c"}
@@ -711,9 +711,13 @@ def flatten_face(body, tex, region, path, mode="face"):
     rx, rz = 0.42 * w, 0.4 * w
     if mode == "eyes":  # only the band of the eyes and brows (a painted beard or moustache stays)
         cz, rx, rz = region["chin"] + 0.62 * w, 0.46 * w, 0.2 * w
+    elif mode == "cheeks":  # the cheeks and the lower face, under the eyes (no fringe comes this low)
+        hh = region["head_height"]
+        cz, rx, rz = region["chin"] + 0.12 * hh, 0.48 * region["head_width"], 0.17 * hh
     hs = tex.hits(Vector((cx + 0.3 * rx, -9.0, region["chin"] + 0.25 * w)), Vector((0, 1, 0)), most=1)
     skin = tex.colour(*tex.uv_at(hs[0][1], hs[0][0])) if hs else np.array([0.95, 0.8, 0.7])
     px = tex.px.copy()
+    picks = []  # (a view into px, the texels to paint)
     for f in tex.bm.faces:
         c = f.calc_center_median()
         if ((c.x - cx) / rx) ** 2 + ((c.z - cz) / rz) ** 2 > 1.0 or f.normal.y > -0.2:
@@ -735,6 +739,18 @@ def flatten_face(body, tex, region, path, mode="face"):
         sub = px[y0:y1 + 1, x0:x1 + 1]
         if mode == "eyes":  # only the painted lines (dark), never hair, brows or a beard (light)
             inside &= sub[..., :3].mean(-1) < 0.42
+        elif mode == "cheeks":  # only warm skin-like shades (blotches the repaint grouped with brown cloth, painted
+            # lines): never dark hair, a white or grey beard, or red hair
+            r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
+            inside &= (r > g) & (g > b) & (r - b > 0.1) & (sub[..., :3].mean(-1) > 0.35) & (g > 0.3)
+        picks.append((sub, inside))
+    if mode == "cheeks" and picks:  # the skin: the commonest of those shades (most of a cheek is clean skin)
+        cols = np.concatenate([sub[inside, :3] for sub, inside in picks])
+        if len(cols):
+            keys, counts = np.unique(np.round(cols / 0.03).astype(int), axis=0, return_counts=True)
+            best = keys[np.argmax(counts)]
+            skin = cols[np.all(np.round(cols / 0.03).astype(int) == best, axis=1)].mean(0)
+    for sub, inside in picks:
         sub[inside, :3] = skin
     img = bpy.data.images.new("flat", tex.w, tex.h, alpha=True)
     img.pixels = px.ravel()
@@ -1267,8 +1283,14 @@ def build(cid):
         img = bpy.data.images.load(path)
         img.reload()
         tex = Texels(body, img)
+    if region and not cfg.get("no_face"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
+        # the cheeks and under them": brown blotches from the repaint and Tripo's painted lines)
+        flatten_face(body, tex, region, path, "cheeks")
+        img = bpy.data.images.load(path)
+        img.reload()
+        tex = Texels(body, img)
     img.name = f"{cid}_colour"
-    simple_material(body, img, f"Cast_{cid}")
+    simple_material(body, img, f"Cast_{cid}__character")
     rep["triangles"] = reduce(body, cfg["triangles"])
     tex = Texels(body, img)
     body.name = body.data.name = "Body"

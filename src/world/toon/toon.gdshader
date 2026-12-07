@@ -45,6 +45,9 @@ uniform float strand_amount : hint_range(0.0, 0.4) = 0.0;
 uniform float strand_count = 40.0;
 uniform float ring_amount : hint_range(0.0, 1.0) = 0.0;
 // Gentle wind sway for leaves and crops (0 = none), scaled by the global wind.
+// How much of the sun's cast shadows a surface takes (1 = all). The Tripo characters take less: their own hair cast
+// hard angular shadows on their faces that read as dirt (the owner, 7 Dec: "something scratches the face").
+uniform float received_shadow : hint_range(0.0, 1.0) = 1.0;
 uniform float sway_amount : hint_range(0.0, 0.2) = 0.0;
 
 varying vec3 object_pos;
@@ -101,21 +104,22 @@ void fragment() {
 }
 
 void light() {
+	float att = LIGHT_IS_DIRECTIONAL ? mix(1.0, ATTENUATION, received_shadow) : ATTENUATION;
 	if (softness <= 0.0) {
-		DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, ATTENUATION, LIGHT_IS_DIRECTIONAL, shadow_tint);
+		DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, att, LIGHT_IS_DIRECTIONAL, shadow_tint);
 	} else {
 		float ndl = dot(NORMAL, LIGHT);
-		float stepped = toon_ramp(clamp(ndl, 0.0, 1.0) * ATTENUATION);
-		float wrap = smoothstep(0.0, 1.0, clamp((ndl + 0.4) / 1.4, 0.0, 1.0)) * mix(1.0, ATTENUATION, 0.8);
+		float stepped = toon_ramp(clamp(ndl, 0.0, 1.0) * att);
+		float wrap = smoothstep(0.0, 1.0, clamp((ndl + 0.4) / 1.4, 0.0, 1.0)) * mix(1.0, att, 0.8);
 		float r = mix(stepped, wrap, softness);
 		vec3 lit = LIGHT_COLOR / PI * r * 1.1;
 		if (LIGHT_IS_DIRECTIONAL) {
 			lit += LIGHT_COLOR / PI * (1.0 - r) * shadow_tint * shadow_fill;
 		}
 		float band = exp(-pow((ndl - 0.08) / 0.24, 2.0));
-		lit += LIGHT_COLOR / PI * glow_tint * band * glow_band * mix(1.0, ATTENUATION, 0.5);
+		lit += LIGHT_COLOR / PI * glow_tint * band * glow_band * mix(1.0, att, 0.5);
 		float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * clamp(ndl + 0.3, 0.0, 1.0);
-		lit += LIGHT_COLOR / PI * edge * sheen_amount * ATTENUATION;
+		lit += LIGHT_COLOR / PI * edge * sheen_amount * att;
 		DIFFUSE_LIGHT += lit;
 	}
 }

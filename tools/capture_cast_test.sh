@@ -58,5 +58,6 @@ for p in glob.glob(os.path.join(raw, "stress_*.png")):
     Image.open(p).convert("RGB").save(os.path.join(out, os.path.basename(p)[:-4] + ".jpg"), quality=88)
 if os.path.exists(os.path.join(raw, "stress.json")):
     shutil.copy(os.path.join(raw, "stress.json"), os.path.join(out, "stress.json"))
-shutil.rmtree(raw)
+if not os.environ.get("CAST_KEEP_RAW"):  # (kept to look at the close-ups at full size)
+    shutil.rmtree(raw)
 PY
