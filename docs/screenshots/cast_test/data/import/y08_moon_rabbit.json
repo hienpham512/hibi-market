@@ -1,0 +1,78 @@
+{
+ "id": "y08_moon_rabbit",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9376,
+  "materials": [
+   "tripo_mat_4ead0467-6ace-4ebf-9cf0-b6ec7f16bc5e"
+  ],
+  "textures": {
+   "NormalGL_8354db46-b3f0-4dc4-b19e-fcb1df20a485": [
+    4096,
+    4096
+   ],
+   "tripo_image_4ead0467-6ace-4ebf-9cf0-b6ec7f16bc5e_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_4ead0467-6ace-4ebf-9cf0-b6ec7f16bc5e_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "-X (turned round: the face was on the back)",
+  "height": 0.9801,
+  "vertices_split": 6744,
+  "vertices": 4596,
+  "islands": 3,
+  "small_islands": [
+   {
+    "vertices": 27,
+    "at": [
+     0.06,
+     -0.07,
+     0.37
+    ],
+    "size": 0.06
+   },
+   {
+    "vertices": 17,
+    "at": [
+     -0.06,
+     -0.06,
+     0.37
+    ],
+    "size": 0.06
+   }
+  ],
+  "open_edges": 9,
+  "base": {
+   "bottom_width": 0.123,
+   "bottom_depth": 0.088,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.64 of the height)",
+  "heads_tall": 2.06
+ },
+ "face_region_found": false,
+ "class": "child",
+ "joints": {
+  "tip": 0.321,
+  "arm_z": 0.505,
+  "arm_thick": 0.06,
+  "shoulder_x": 0.08,
+  "wrist_x": 0.301,
+  "neck_z": 0.515,
+  "hip_z": 0.263,
+  "crotch": 0.12,
+  "foot_x": 0.038,
+  "toe_y": -0.067,
+  "top": 1.0,
+  "arm_drop_deg": 5.1,
+  "crown_at": null,
+  "beard": false
+ }
+}

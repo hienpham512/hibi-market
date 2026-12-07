@@ -1,0 +1,496 @@
+{
+ "id": "y03_tanuki",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9252,
+  "materials": [
+   "tripo_mat_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88"
+  ],
+  "textures": {
+   "NormalGL_f1976d52-7cf4-473b-979b-8949e0c5ccda": [
+    4096,
+    4096
+   ],
+   "tripo_image_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9828,
+  "vertices_split": 6379,
+  "vertices": 4558,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 3,
+  "base": {
+   "bottom_width": 0.207,
+   "bottom_depth": 0.103,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.82 of the height)",
+  "heads_tall": 2.46
+ },
+ "face_region": {
+  "width": 0.8789,
+  "chin": 2.0049,
+  "cx": -0.0113,
+  "top": 2.1672,
+  "skin_ref": [
+   0.933,
+   0.765,
+   0.588
+  ],
+  "beard": false,
+  "head_height": 1.3755,
+  "head_width": 1.7038
+ },
+ "joints": {
+  "tip": 0.409,
+  "arm_z": 0.529,
+  "arm_thick": 0.099,
+  "shoulder_x": 0.142,
+  "wrist_x": 0.381,
+  "neck_z": 0.593,
+  "hip_z": 0.275,
+  "crotch": 0.14,
+  "foot_x": 0.073,
+  "toe_y": -0.101,
+  "top": 1.0,
+  "arm_drop_deg": 2.4,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.933,
+   0.765,
+   0.588
+  ]
+ },
+ "palette": [
+  [
+   0.765,
+   0.588,
+   0.417
+  ],
+  [
+   0.4,
+   0.216,
+   0.125
+  ],
+  [
+   0.714,
+   0.496,
+   0.182
+  ],
+  [
+   0.59,
+   0.352,
+   0.155
+  ],
+  [
+   0.564,
+   0.571,
+   0.215
+  ],
+  [
+   0.52,
+   0.285,
+   0.118
+  ],
+  [
+   0.535,
+   0.306,
+   0.124
+  ],
+  [
+   0.941,
+   0.78,
+   0.596
+  ],
+  [
+   0.444,
+   0.243,
+   0.13
+  ],
+  [
+   0.323,
+   0.177,
+   0.111
+  ],
+  [
+   0.185,
+   0.162,
+   0.136
+  ],
+  [
+   0.531,
+   0.316,
+   0.15
+  ],
+  [
+   0.553,
+   0.321,
+   0.13
+  ],
+  [
+   0.615,
+   0.418,
+   0.201
+  ],
+  [
+   0.207,
+   0.634,
+   0.184
+  ],
+  [
+   0.496,
+   0.343,
+   0.239
+  ],
+  [
+   0.402,
+   0.255,
+   0.183
+  ],
+  [
+   0.49,
+   0.279,
+   0.138
+  ],
+  [
+   0.671,
+   0.46,
+   0.166
+  ],
+  [
+   0.359,
+   0.208,
+   0.14
+  ]
+ ],
+ "triangles": 4999,
+ "head_fixed_vertices": 1089,
+ "sleeve_vertices": 354,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "walk_planned_speed_units": 1.0181,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.226,
+  "sit_ground": 0.3759
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.448,
+  "clamped": true,
+  "heads_tall_after": 2.71,
+  "class_heads": 4.25
+ },
+ "class": "big_adult",
+ "height_m": 1.45,
+ "height_with_hat_m": 1.45,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 5.307,
+   "squash_p1": 0.656,
+   "worst": [
+    48.19,
+    "head"
+   ],
+   "lowest_point_m": 0.0118
+  },
+  "walk": {
+   "stretch_p99": 5.47,
+   "squash_p1": 0.615,
+   "worst": [
+    52.23,
+    "head"
+   ],
+   "lowest_point_m": -0.0019
+  },
+  "sit": {
+   "stretch_p99": 5.146,
+   "squash_p1": 0.425,
+   "worst": [
+    50.94,
+    "head"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 4.279,
+   "squash_p1": 0.736,
+   "worst": [
+    48.05,
+    "head"
+   ],
+   "lowest_point_m": 0.0118
+  },
+  "look": {
+   "stretch_p99": 4.706,
+   "squash_p1": 0.655,
+   "worst": [
+    51.78,
+    "head"
+   ],
+   "lowest_point_m": 0.0118
+  },
+  "buy": {
+   "stretch_p99": 4.592,
+   "squash_p1": 0.605,
+   "worst": [
+    40.5,
+    "head"
+   ],
+   "lowest_point_m": 0.0118
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0367,
+     0.0003
+    ],
+    [
+     0.0671,
+     0.0021
+    ],
+    [
+     0.0966,
+     0.0081
+    ],
+    [
+     0.0856,
+     0.0161
+    ],
+    [
+     0.0747,
+     0.0247
+    ],
+    [
+     0.0306,
+     0.0283
+    ],
+    [
+     -0.0133,
+     0.0375
+    ],
+    [
+     -0.058,
+     0.0314
+    ],
+    [
+     -0.1047,
+     0.031
+    ],
+    [
+     -0.1434,
+     0.0172
+    ],
+    [
+     -0.1837,
+     0.0136
+    ],
+    [
+     -0.2027,
+     0.0133
+    ],
+    [
+     -0.2204,
+     0.0141
+    ],
+    [
+     -0.1978,
+     0.0092
+    ],
+    [
+     -0.1737,
+     0.0025
+    ],
+    [
+     -0.1529,
+     -0.0001
+    ],
+    [
+     -0.1321,
+     -0.0019
+    ],
+    [
+     -0.1127,
+     -0.0024
+    ],
+    [
+     -0.0933,
+     -0.0019
+    ],
+    [
+     -0.0739,
+     -0.0023
+    ],
+    [
+     -0.0544,
+     -0.0019
+    ],
+    [
+     -0.0349,
+     -0.0023
+    ],
+    [
+     -0.0155,
+     -0.0018
+    ],
+    [
+     0.0112,
+     -0.0027
+    ],
+    [
+     0.0367,
+     0.0003
+    ]
+   ],
+   "r": [
+    [
+     -0.2135,
+     0.0118
+    ],
+    [
+     -0.1909,
+     0.0078
+    ],
+    [
+     -0.1668,
+     0.0046
+    ],
+    [
+     -0.146,
+     0.0016
+    ],
+    [
+     -0.1252,
+     -0.0009
+    ],
+    [
+     -0.1058,
+     -0.0016
+    ],
+    [
+     -0.0864,
+     -0.0014
+    ],
+    [
+     -0.067,
+     -0.002
+    ],
+    [
+     -0.0476,
+     -0.0017
+    ],
+    [
+     -0.0282,
+     -0.0022
+    ],
+    [
+     -0.0088,
+     -0.0018
+    ],
+    [
+     0.0179,
+     -0.0032
+    ],
+    [
+     0.0434,
+     -0.0008
+    ],
+    [
+     0.0737,
+     0.0004
+    ],
+    [
+     0.103,
+     0.0059
+    ],
+    [
+     0.092,
+     0.0143
+    ],
+    [
+     0.0811,
+     0.0232
+    ],
+    [
+     0.0371,
+     0.0277
+    ],
+    [
+     -0.0068,
+     0.038
+    ],
+    [
+     -0.0515,
+     0.0324
+    ],
+    [
+     -0.0982,
+     0.0328
+    ],
+    [
+     -0.1367,
+     0.0193
+    ],
+    [
+     -0.1769,
+     0.0156
+    ],
+    [
+     -0.1958,
+     0.0116
+    ],
+    [
+     -0.2135,
+     0.0118
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.465,
+   "slip_m_s": 0.266,
+   "lift_m": 0.0412,
+   "lowest_m": -0.0032
+  },
+  "seat_m": 0.144,
+  "sit_hips_m": 0.268
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y03_tanuki/char_spirit_y03_tanuki.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": null,
+ "model_height_units": 3.3804,
+ "name": "Ponkichi",
+ "role": "Night customer"
+}

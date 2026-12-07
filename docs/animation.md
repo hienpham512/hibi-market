@@ -16,7 +16,7 @@ Animation should feel hand-made, soft and alive. The world is never fully still.
 - Each customer needs: idle, walk, look at stall, browse, buy (happy reaction), wait, leave, wave.
 - Spirits add: float idle, appear (fade + rise), disappear (fade + sparkle), special per spirit (fox tail swish, tanuki belly drum).
 - Tsukumogami helpers: hop, work loop, celebrate, sleep.
-- Faces: expression swaps (blink, happy, surprised, sleepy) by changing the face texture/card, keyed in the animations.
+- Faces: layered painted faces (asset-pipeline 6.3): eye and mouth flipbooks, sliding pupils (look-at), moving eyebrows, blush; auto-blink, expression presets, a 2–3 shape talk loop; keyed in animations or set by code.
 - Contact shadow: a soft painted blob under each character, plus the sun shadow.
 
 ## World and props

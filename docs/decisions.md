@@ -367,3 +367,17 @@ width and 0.62 of its height ("big head / long head needs big eyes"); the hair m
 (on a beard the card sits on the beard, so the mouth shows above or under the moustache); the narrowest elder eyes get a
 minimum size. (3) Every capture also makes a game-angle sheet (`faces_angle_sheet.jpg`, from
 above and to the side); `--cast-group` takes ids too. (The owner; Claude for how.)
+
+**D59. Phase A2: special characters and spirits; object spirits; spirit effects** (7 Dec). (1) The 6 special
+characters and 20 human-shaped spirits go through the same pipeline (`-- x y`); every one has its signature move
+(`SPECIALS`). Faces follow D58: what the model has stays (Ichi's modelled eye: no painted eyes; Kappa-kun's whole
+painted face: no card; Amabie's beak: no mouth); a blue or red oni's face is found by its own colour (`skin_any`); the
+Lantern Ferryman's face inside the hood is painted night-blue and his card is only a glow (`hood`). (2) The four object
+spirits (Chochin, Karakasa, Ittan-momen, Kodama) are not human-shaped: `OBJECTS`/`build_object` gives each a small rig
+(a body and a head bone, moving as one), its own height, a face card where its face is, and every shared action keyed
+as its own movement (float, hop, waddle; swing, spin, ripple, rattle), class "object". (3) Spirit effects are data
+(`CastCharacterData.effects`, float height, glow colour, opacity), written from `EFFECTS` and applied by `SpiritEffects`
+in the game: a soft night glow, fox fire (Byakko, Konta), frost (Yuki), a little see-through (Zashiki-warashi),
+floating with a trail (Chochin, Ittan-momen, Kodama), a lantern light (Chochin), a glow in the hood (the Ferryman),
+rising sparkles on appearing and disappearing. (4) Clips of each act: `--specials-only` capture, GIFs in
+`docs/screenshots/cast_a2/specials/`. (The owner's request; Claude for how.)

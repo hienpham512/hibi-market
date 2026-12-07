@@ -1,0 +1,502 @@
+{
+ "id": "y02_kitsune_kit",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9882,
+  "materials": [
+   "tripo_mat_60214dab-4dae-45b3-bbb4-d6e1f2da5f2a"
+  ],
+  "textures": {
+   "NormalGL_5ae013d6-fac6-4aec-879b-f8704be300fc": [
+    4096,
+    4096
+   ],
+   "tripo_image_60214dab-4dae-45b3-bbb4-d6e1f2da5f2a_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_60214dab-4dae-45b3-bbb4-d6e1f2da5f2a_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9811,
+  "vertices_split": 6412,
+  "vertices": 4937,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.186,
+   "bottom_depth": 0.128,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.75 of the height)",
+  "heads_tall": 2.73
+ },
+ "face_region": {
+  "width": 0.5406,
+  "chin": 1.9027,
+  "cx": 0.01,
+  "top": 2.2872,
+  "skin_ref": [
+   0.973,
+   0.753,
+   0.569
+  ],
+  "beard": false,
+  "head_height": 1.1009,
+  "head_width": 0.995
+ },
+ "joints": {
+  "tip": 0.377,
+  "arm_z": 0.595,
+  "arm_thick": 0.039,
+  "shoulder_x": 0.082,
+  "wrist_x": 0.341,
+  "neck_z": 0.633,
+  "hip_z": 0.31,
+  "crotch": 0.12,
+  "foot_x": 0.058,
+  "toe_y": -0.129,
+  "top": 1.0,
+  "arm_drop_deg": 5.0,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.973,
+   0.753,
+   0.569
+  ]
+ },
+ "palette": [
+  [
+   0.979,
+   0.767,
+   0.572
+  ],
+  [
+   0.917,
+   0.815,
+   0.59
+  ],
+  [
+   0.568,
+   0.336,
+   0.105
+  ],
+  [
+   0.891,
+   0.602,
+   0.364
+  ],
+  [
+   0.742,
+   0.376,
+   0.117
+  ],
+  [
+   0.747,
+   0.446,
+   0.204
+  ],
+  [
+   0.932,
+   0.818,
+   0.581
+  ],
+  [
+   0.917,
+   0.779,
+   0.535
+  ],
+  [
+   0.91,
+   0.768,
+   0.215
+  ],
+  [
+   0.778,
+   0.411,
+   0.126
+  ],
+  [
+   0.949,
+   0.794,
+   0.761
+  ],
+  [
+   0.801,
+   0.44,
+   0.138
+  ],
+  [
+   0.94,
+   0.836,
+   0.605
+  ],
+  [
+   0.993,
+   0.908,
+   0.688
+  ],
+  [
+   0.714,
+   0.139,
+   0.126
+  ],
+  [
+   0.911,
+   0.806,
+   0.574
+  ],
+  [
+   0.865,
+   0.484,
+   0.172
+  ],
+  [
+   0.972,
+   0.856,
+   0.63
+  ],
+  [
+   0.955,
+   0.732,
+   0.532
+  ],
+  [
+   0.96,
+   0.93,
+   0.86
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 757,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.0498,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1499,
+  "sit_ground": 0.1324
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.617,
+  "clamped": true,
+  "heads_tall_after": 3.03,
+  "class_heads": 3.8
+ },
+ "class": "child",
+ "height_m": 1.0,
+ "height_with_hat_m": 1.0,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.227,
+   "squash_p1": 0.741,
+   "worst": [
+    0.19,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0005
+  },
+  "walk": {
+   "stretch_p99": 1.28,
+   "squash_p1": 0.704,
+   "worst": [
+    0.11,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0023
+  },
+  "sit": {
+   "stretch_p99": 1.286,
+   "squash_p1": 0.564,
+   "worst": [
+    0.14,
+    "spine"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.221,
+   "squash_p1": 0.797,
+   "worst": [
+    0.19,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0005
+  },
+  "look": {
+   "stretch_p99": 1.26,
+   "squash_p1": 0.564,
+   "worst": [
+    0.12,
+    "head"
+   ],
+   "lowest_point_m": 0.0005
+  },
+  "buy": {
+   "stretch_p99": 1.208,
+   "squash_p1": 0.56,
+   "worst": [
+    0.08,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0005
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.011,
+     -0.0014
+    ],
+    [
+     0.0344,
+     -0.0013
+    ],
+    [
+     0.0572,
+     0.002
+    ],
+    [
+     0.0486,
+     0.0092
+    ],
+    [
+     0.0401,
+     0.0168
+    ],
+    [
+     0.006,
+     0.0208
+    ],
+    [
+     -0.0277,
+     0.0294
+    ],
+    [
+     -0.0627,
+     0.0243
+    ],
+    [
+     -0.0992,
+     0.0245
+    ],
+    [
+     -0.1292,
+     0.0101
+    ],
+    [
+     -0.1602,
+     0.0042
+    ],
+    [
+     -0.1739,
+     0.0021
+    ],
+    [
+     -0.1865,
+     0.0031
+    ],
+    [
+     -0.1704,
+     -0.001
+    ],
+    [
+     -0.1529,
+     -0.0008
+    ],
+    [
+     -0.1368,
+     -0.0011
+    ],
+    [
+     -0.1207,
+     -0.0014
+    ],
+    [
+     -0.1053,
+     -0.0013
+    ],
+    [
+     -0.0899,
+     -0.0009
+    ],
+    [
+     -0.0745,
+     -0.0015
+    ],
+    [
+     -0.0591,
+     -0.0013
+    ],
+    [
+     -0.0436,
+     -0.0017
+    ],
+    [
+     -0.0282,
+     -0.0014
+    ],
+    [
+     -0.0082,
+     -0.0029
+    ],
+    [
+     0.011,
+     -0.0014
+    ]
+   ],
+   "r": [
+    [
+     -0.1861,
+     0.0028
+    ],
+    [
+     -0.1699,
+     -0.001
+    ],
+    [
+     -0.1523,
+     -0.0007
+    ],
+    [
+     -0.1361,
+     -0.001
+    ],
+    [
+     -0.1199,
+     -0.0023
+    ],
+    [
+     -0.1046,
+     -0.0023
+    ],
+    [
+     -0.0892,
+     -0.0015
+    ],
+    [
+     -0.0738,
+     -0.0017
+    ],
+    [
+     -0.0584,
+     -0.0013
+    ],
+    [
+     -0.0429,
+     -0.0017
+    ],
+    [
+     -0.0275,
+     -0.0014
+    ],
+    [
+     -0.0073,
+     -0.003
+    ],
+    [
+     0.0121,
+     -0.0016
+    ],
+    [
+     0.0356,
+     -0.0016
+    ],
+    [
+     0.0585,
+     0.0016
+    ],
+    [
+     0.0499,
+     0.0083
+    ],
+    [
+     0.0414,
+     0.0157
+    ],
+    [
+     0.0071,
+     0.0195
+    ],
+    [
+     -0.0267,
+     0.0283
+    ],
+    [
+     -0.0618,
+     0.0234
+    ],
+    [
+     -0.0984,
+     0.0237
+    ],
+    [
+     -0.1285,
+     0.0102
+    ],
+    [
+     -0.1596,
+     0.0042
+    ],
+    [
+     -0.1734,
+     0.0021
+    ],
+    [
+     -0.1861,
+     0.0028
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.37,
+   "slip_m_s": 0.195,
+   "lift_m": 0.0323,
+   "lowest_m": -0.003
+  },
+  "seat_m": 0.15,
+  "sit_hips_m": 0.182
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y02_kitsune_kit/work/y02_kitsune_kit_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y02_kitsune_kit/char_spirit_y02_kitsune_kit.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.7164,
+  "centre": [
+   0.01,
+   2.1449
+  ]
+ },
+ "model_height_units": 3.0036,
+ "name": "Konta",
+ "role": "Night customer"
+}

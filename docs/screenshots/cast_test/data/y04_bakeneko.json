@@ -1,0 +1,512 @@
+{
+ "id": "y04_bakeneko",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9762,
+  "materials": [
+   "tripo_mat_dada0bc8-4cfa-4b06-908b-e8809ce33f1c"
+  ],
+  "textures": {
+   "NormalGL_71929e19-dda3-481a-9b24-b0ae1478c592": [
+    4096,
+    4096
+   ],
+   "tripo_image_dada0bc8-4cfa-4b06-908b-e8809ce33f1c_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_dada0bc8-4cfa-4b06-908b-e8809ce33f1c_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.981,
+  "vertices_split": 6405,
+  "vertices": 4875,
+  "islands": 2,
+  "small_islands": [
+   {
+    "vertices": 48,
+    "at": [
+     -0.0,
+     -0.09,
+     0.59
+    ],
+    "size": 0.041
+   }
+  ],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.14,
+   "bottom_depth": 0.106,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.79 of the height)",
+  "heads_tall": 2.67
+ },
+ "face_region": {
+  "width": 0.8299,
+  "chin": 2.162,
+  "cx": 0.0,
+  "top": 2.6946,
+  "skin_ref": [
+   0.965,
+   0.788,
+   0.635
+  ],
+  "beard": false,
+  "head_height": 1.296,
+  "head_width": 1.6024
+ },
+ "joints": {
+  "tip": 0.393,
+  "arm_z": 0.517,
+  "arm_thick": 0.297,
+  "shoulder_x": 0.031,
+  "wrist_x": 0.357,
+  "neck_z": 0.625,
+  "hip_z": 0.269,
+  "crotch": 0.125,
+  "foot_x": 0.043,
+  "toe_y": -0.104,
+  "top": 1.0,
+  "arm_drop_deg": 20.7,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.965,
+   0.788,
+   0.635
+  ]
+ },
+ "palette": [
+  [
+   0.773,
+   0.212,
+   0.22
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.157,
+   0.149,
+   0.139
+  ],
+  [
+   0.499,
+   0.199,
+   0.291
+  ],
+  [
+   0.828,
+   0.647,
+   0.556
+  ],
+  [
+   0.892,
+   0.796,
+   0.674
+  ],
+  [
+   0.945,
+   0.731,
+   0.593
+  ],
+  [
+   0.544,
+   0.249,
+   0.342
+  ],
+  [
+   0.837,
+   0.651,
+   0.191
+  ],
+  [
+   0.963,
+   0.767,
+   0.621
+  ],
+  [
+   0.204,
+   0.186,
+   0.178
+  ],
+  [
+   0.366,
+   0.227,
+   0.244
+  ],
+  [
+   0.515,
+   0.217,
+   0.312
+  ],
+  [
+   0.975,
+   0.796,
+   0.647
+  ],
+  [
+   0.924,
+   0.868,
+   0.763
+  ],
+  [
+   0.992,
+   0.832,
+   0.684
+  ],
+  [
+   0.728,
+   0.508,
+   0.474
+  ],
+  [
+   0.129,
+   0.124,
+   0.115
+  ],
+  [
+   0.121,
+   0.117,
+   0.103
+  ],
+  [
+   0.591,
+   0.322,
+   0.382
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 544,
+ "vertex_groups": 20,
+ "unweighted_vertices": 39,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.0116,
+ "female": true,
+ "ground_fix_units": {
+  "sit": 0.138,
+  "sit_ground": 0.1318
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.513,
+  "clamped": true,
+  "heads_tall_after": 2.96,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.776,
+   "squash_p1": 0.457,
+   "worst": [
+    0.13,
+    "spine"
+   ],
+   "lowest_point_m": 0.0114
+  },
+  "walk": {
+   "stretch_p99": 1.876,
+   "squash_p1": 0.39,
+   "worst": [
+    0.07,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0018
+  },
+  "sit": {
+   "stretch_p99": 1.786,
+   "squash_p1": 0.388,
+   "worst": [
+    0.1,
+    "spine"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.567,
+   "squash_p1": 0.454,
+   "worst": [
+    0.13,
+    "spine"
+   ],
+   "lowest_point_m": 0.0114
+  },
+  "look": {
+   "stretch_p99": 1.762,
+   "squash_p1": 0.368,
+   "worst": [
+    0.04,
+    "spine"
+   ],
+   "lowest_point_m": 0.0114
+  },
+  "buy": {
+   "stretch_p99": 1.49,
+   "squash_p1": 0.406,
+   "worst": [
+    0.06,
+    "lowerarm.r"
+   ],
+   "lowest_point_m": 0.0114
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.024,
+     -0.0004
+    ],
+    [
+     0.0516,
+     0.0007
+    ],
+    [
+     0.0784,
+     0.0057
+    ],
+    [
+     0.0683,
+     0.013
+    ],
+    [
+     0.0583,
+     0.0209
+    ],
+    [
+     0.0184,
+     0.0242
+    ],
+    [
+     -0.0212,
+     0.0333
+    ],
+    [
+     -0.0613,
+     0.0276
+    ],
+    [
+     -0.1034,
+     0.0278
+    ],
+    [
+     -0.138,
+     0.0154
+    ],
+    [
+     -0.1739,
+     0.013
+    ],
+    [
+     -0.1901,
+     0.0129
+    ],
+    [
+     -0.2053,
+     0.0141
+    ],
+    [
+     -0.1859,
+     0.0093
+    ],
+    [
+     -0.165,
+     0.0026
+    ],
+    [
+     -0.1464,
+     -0.0002
+    ],
+    [
+     -0.1278,
+     -0.0018
+    ],
+    [
+     -0.1103,
+     -0.0022
+    ],
+    [
+     -0.0928,
+     -0.0015
+    ],
+    [
+     -0.0754,
+     -0.002
+    ],
+    [
+     -0.0579,
+     -0.0013
+    ],
+    [
+     -0.0403,
+     -0.0018
+    ],
+    [
+     -0.0229,
+     -0.0013
+    ],
+    [
+     0.0011,
+     -0.0027
+    ],
+    [
+     0.024,
+     -0.0004
+    ]
+   ],
+   "r": [
+    [
+     -0.2088,
+     0.0164
+    ],
+    [
+     -0.1897,
+     0.0096
+    ],
+    [
+     -0.1691,
+     0.0033
+    ],
+    [
+     -0.1505,
+     0.0004
+    ],
+    [
+     -0.132,
+     -0.0013
+    ],
+    [
+     -0.1146,
+     -0.0017
+    ],
+    [
+     -0.0971,
+     -0.001
+    ],
+    [
+     -0.0797,
+     -0.0014
+    ],
+    [
+     -0.0622,
+     -0.0009
+    ],
+    [
+     -0.0447,
+     -0.0014
+    ],
+    [
+     -0.0273,
+     -0.0009
+    ],
+    [
+     -0.0035,
+     -0.0021
+    ],
+    [
+     0.0192,
+     0.0004
+    ],
+    [
+     0.0467,
+     0.0017
+    ],
+    [
+     0.0735,
+     0.0068
+    ],
+    [
+     0.0633,
+     0.014
+    ],
+    [
+     0.0533,
+     0.0218
+    ],
+    [
+     0.0135,
+     0.0249
+    ],
+    [
+     -0.026,
+     0.0339
+    ],
+    [
+     -0.066,
+     0.028
+    ],
+    [
+     -0.1079,
+     0.0283
+    ],
+    [
+     -0.1422,
+     0.0161
+    ],
+    [
+     -0.1778,
+     0.0137
+    ],
+    [
+     -0.1939,
+     0.0138
+    ],
+    [
+     -0.2088,
+     0.0163
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.418,
+   "slip_m_s": 0.244,
+   "lift_m": 0.0361,
+   "lowest_m": -0.0027
+  },
+  "seat_m": 0.133,
+  "sit_hips_m": 0.205
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y04_bakeneko/work/y04_bakeneko_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y04_bakeneko/char_spirit_y04_bakeneko.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 1.1537,
+  "centre": [
+   0.0,
+   2.4471
+  ]
+ },
+ "model_height_units": 3.458,
+ "name": "Tama-neko",
+ "role": "Night customer"
+}

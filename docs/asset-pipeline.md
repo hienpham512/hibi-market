@@ -21,7 +21,7 @@ So **shapes come from an artist or an AI 3D tool; Claude Code does the technical
 | Painted face sheets (expressions) | Owner / artist; Claude Code may draft from Hibi Town faces | Faces carry the cuteness: highest priority for quality |
 | Rig and skin weights | Claude Code (Rigify / scripted) or artist | Shared skeleton per body type |
 | Animations | Artist or library (Universal Animation Library), retargeted by Claude Code | Then tuned for timing |
-| Toon material, face system, Godot import, variants, LOD, tests | Claude Code | Fully scripted |
+| Toon material, face system, Godot import, LOD, tests | Claude Code | Fully scripted |
 | Final review | Owner | Checklist in section 9 |
 
 Claude Code may still build **blockouts** (rough grey shapes for scale and camera tests). Blockouts never ship and are
@@ -29,12 +29,16 @@ named `*_blockout`.
 
 ## 2. Style targets (from the art bible, made concrete)
 
-- **Proportions (humans):** chibi, about 2.5–3 heads tall. Height in the world about 1.1–1.3 m, so a customer reads
-  clearly next to a 2.5 m stall at game zoom. Children shorter (2–2.5 heads).
-- **Head:** large, soft box shape with rounded corners, a flatter front where the face sits. Never a perfect sphere.
-- **Body:** rounded box torso, short tapered limbs, simple mitten-like hands (thumb + one shape), chunky feet or sandals.
+- **Proportions (humans):** soft stylized figures with **fixed proportion classes by age and height** (table in
+  `cast.md`), scaled from the approved model `art_source/characters/_reference/approved_proportions_child.png`
+  (child, about 3.8 heads): small child 3.5, child 3.8, teen 4, adult 4.25 (1.35 m), elders 4–4.25, large and tall
+  adults 4.25–4.5. After rigging, the head bone may be scaled within
+  ±15% to match the class; the line-up test checks every character against the height chart.
+- **Head:** large and round with soft rounded cheeks and full soft hair volume; a gently flattened face area where
+  the painted face layers sit. Never square or box-shaped.
+- **Body:** small torso, slim short limbs, simple hands (thumb + fingers as one or two shapes), small feet or sandals.
 - **Clothes:** simple volumes (kimono, yukata, happi, aprons, hakama) with painted folds and patterns, not modelled wrinkles.
-- **Hair:** a few chunky painted clumps; strong silhouette; no strands or cards of thin hair.
+- **Hair:** full, soft volume in a few large painted clumps; strong silhouette; no thin strands.
 - **Spirits:** folklore shapes, slightly stranger proportions allowed (long tails, floating, oversized ears or masks),
   same finish. Kitsune and tanuki on four legs or upright depending on the design; decide per spirit in concept.
 - **Tsukumogami:** the object first (umbrella, lantern, teapot, sandal), then a painted face and small stubby limbs.
@@ -54,7 +58,7 @@ named `*_blockout`.
 | D. Owner models in Blender | Any, when time allows | Full control | Slow | Free |
 
 Recommended mix: **A now** for look-dev and code; **C or B for the base bodies** (one human base, one spirit base);
-then variants from those bases (section 7).
+then the rest of the fixed cast (`cast.md`), one character at a time.
 
 ## 4. Route A — CC0 placeholders (now)
 
@@ -114,14 +118,34 @@ then variants from those bases (section 7).
 | Small animal | 1.5–4k | 512² | ≤ 30 |
 | Face sheet | 4 quads (face plane) | 512² (expressions atlas) | — |
 
-### 6.3 Face system (painted faces)
-- A separate face plane, slightly in front of the flattened face area, parented to the head bone.
-- Its texture is an **expression atlas** (e.g. 4×2 grid): neutral, blink, happy, surprised, sleepy, worried, talking-a,
-  talking-b. Changing expression = changing the UV cell (shader parameter), keyed from animations or code.
-- Eyes: big, simple, with a shine; blush; small mouth. Painted at 2–3× the size shown (512² atlas cell ≥ 128 px).
-- Warm dark brown or navy lines, never black. Face planes cast no shadow and use the toon material without ramp
-  darkening (faces stay readable at night: they follow the scene tint, not the shadow band).
-- Spirits may have masks, glowing eyes (emission in the face atlas) or no mouth.
+### 6.3 Face system (painted, layered, animated)
+Every character **has eyes, eyebrows and a mouth**, and they **move**. They are painted, not sculpted, because
+painted faces animate cleanly and stay cute at game zoom. (The AI tool generates a blank face only so the generated
+geometry doesn't get in the way; the real face is added here.)
+
+**Layers** (small planes or decals on the flattened face area, parented to the head bone, each with its own material):
+| Layer | What it does | How it moves |
+| --- | --- | --- |
+| Eye whites / eye shape | the eye outline and white | flipbook: open, half, closed, happy arcs (^ ^), surprised, sleepy |
+| Pupils (with shine) | where the character looks | slide inside the eye (UV offset or small offset bone): look at stall, at the player's cursor, at another customer |
+| Eyebrows | emotion | small move and rotate (offset bones): worried, happy, cross, surprised |
+| Mouth | expression and "talking" | flipbook: smile, open smile, small o, flat, wavy (nervous), chewing; talk loop alternates 2–3 shapes |
+| Blush | warmth | fades in and out (opacity) |
+| Extras | per character | sweat drop, sparkle in the eyes, sleepy "zzz", tears of joy (painted cards) |
+
+- Each flipbook is a small atlas (e.g. 4×2 cells of 128 px at least, painted at 2–3× display size). Changing a shape
+  = changing the cell index (shader parameter).
+- **Blink** automatically every 3–6 s with variation; double blink sometimes.
+- **Look-at:** pupils follow a target (stall, item, other character) within limits; the head bone turns a little too.
+- **Expressions** are presets combining layers (happy = happy eyes + raised brows + open smile + blush), keyed in
+  animations or set by code (on buy, on waiting, on a gift).
+- **Talking** (picture-bubble moments): the mouth loops 2–3 shapes with a soft "mumble" sound; no lip sync needed.
+- Spirits may differ: masks (no mouth), glowing eyes (emission), a single big eye (lantern spirit), animal muzzles
+  with a painted mouth on the muzzle.
+- Warm dark brown or navy lines, never black. Face layers cast no shadow and are not darkened by the shadow band, so
+  faces stay readable at night.
+- Why not sculpted faces with blend shapes: they cost much more to make for every NPC, AI-generated face geometry is
+  messy to rig, and Hibi Town's sculpted-face test lost its cuteness at game size.
 
 ### 6.4 Rig
 - **Human skeleton:** one shared skeleton for all human bodies, compatible with the Universal Animation Library naming
@@ -153,19 +177,17 @@ then variants from those bases (section 7).
   `animal_<kind>.glb`. Face atlases: `face_<id>.png`.
 - Source files stay outside the Godot project: `art_source/characters/<id>/` (with a `.gdignore`), tracked with Git LFS.
 
-## 7. Variety without customization
-- Per body type: 2–3 base meshes (adult, child, elder) sharing one skeleton and one animation set.
-- Outfits: swappable clothing meshes on the same skeleton (kimono, yukata, happi, apron, travel cloak).
-- Colours: palette swap through material parameters (cloth colour A/B, pattern) within the palette.
-- Faces: several face atlases per base (age, mood, glasses, freckles).
-- Accessories: hats, baskets, umbrellas, masks as attached meshes on bone attachments.
-- Combine in data (`data/characters/*.tres`): base + outfit + palette + face + accessory, so a new customer is a data
-  file, not a new model.
+## 7. A fixed cast (no variants)
+- The game has a fixed cast of unique characters (`cast.md`); each one keeps one body and one outfit forever.
+- No outfit swapping, palette swapping or random combinations: each character is its own model and texture.
+- Shared skeletons per body type (adult, child, spirit-humanoid, creature) keep animations reusable.
+- Character data (`data/characters/<id>.tres`) holds the model, face atlas, voice "mumble" pitch, schedule
+  (day/night, season), favourite goods and regular story id.
 
 ## 8. Import into Godot (Claude Code)
 - An import script assigns the project's toon materials and the face material, sets shadows
   (face plane off), builds the AnimationLibrary, and checks budgets (tris, bones, texture size) and fails loudly.
-- `MarketCharacter` (`src/world/characters/`) reads the character data, applies variants and drives the face atlas.
+- `MarketCharacter` (`src/world/characters/`) reads the character data and drives the face atlas.
 - LOD: lower-poly mesh or fewer animated bones at far zoom; animation paused off screen.
 - A test per character: loads, has the required animations, within budget, face parameter works.
 
@@ -197,7 +219,7 @@ Give the artist:
    material and painted face plane; keep testing camera, lighting and animation.
 2. Owner picks route B or C for the **human base** and **one spirit** (kitsune).
 3. Make those two to final quality; pass the checklist; compare with Hibi Town.
-4. Lock the human skeleton and animation set; then produce variants (section 7).
+4. Lock the human skeleton and animation set; then produce the rest of the cast (`cast.md`).
 5. Spirits one by one, then helpers, then animals, in MVP order (`mvp-roadmap.md`).
 
 # Part B — Environment and props
@@ -210,6 +232,10 @@ checked visually. Organic or sculptural objects (statues, guardian lions, potter
 character routes instead (AI image-to-3D or an artist).
 
 ## 13. Sources by object type
+> Update (owner, 6 Dec): Tripo is also used for buildings, stalls, workshops, decorations, boats and nature, with
+> the cleanup in `object-prompts.md` section 5. The scripted kit stays for modular grid pieces (pier planks,
+> boardwalk, long fences, walls, paths) and for repairs. Prompts: `object-prompts.md`.
+
 | Object | Route | Notes |
 | --- | --- | --- |
 | Stalls, stores, workshops, farm buildings, storehouse | **1. Scripted kit** | Hibi Town toon-kit rules; reference image required |

@@ -1,0 +1,502 @@
+{
+ "id": "y09_kamaitachi",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9638,
+  "materials": [
+   "tripo_mat_146b2946-c378-4db5-9616-966cd57af749"
+  ],
+  "textures": {
+   "NormalGL_71d4b3b5-5422-45c0-bb3e-d393daacd1ea": [
+    4096,
+    4096
+   ],
+   "tripo_image_146b2946-c378-4db5-9616-966cd57af749_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_146b2946-c378-4db5-9616-966cd57af749_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9802,
+  "vertices_split": 6471,
+  "vertices": 4800,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 1,
+  "base": {
+   "bottom_width": 0.203,
+   "bottom_depth": 0.123,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.73 of the height)",
+  "heads_tall": 2.43
+ },
+ "face_region": {
+  "width": 1.094,
+  "chin": 1.858,
+  "cx": 0.0,
+  "top": 2.3313,
+  "skin_ref": [
+   0.941,
+   0.749,
+   0.557
+  ],
+  "beard": false,
+  "head_height": 1.2977,
+  "head_width": 1.4791
+ },
+ "joints": {
+  "tip": 0.367,
+  "arm_z": 0.567,
+  "arm_thick": 0.071,
+  "shoulder_x": 0.09,
+  "wrist_x": 0.327,
+  "neck_z": 0.589,
+  "hip_z": 0.295,
+  "crotch": 0.12,
+  "foot_x": 0.064,
+  "toe_y": -0.104,
+  "top": 1.0,
+  "arm_drop_deg": 4.5,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.941,
+   0.749,
+   0.557
+  ]
+ },
+ "palette": [
+  [
+   0.403,
+   0.561,
+   0.216
+  ],
+  [
+   0.651,
+   0.658,
+   0.637
+  ],
+  [
+   0.455,
+   0.248,
+   0.136
+  ],
+  [
+   0.884,
+   0.656,
+   0.454
+  ],
+  [
+   0.481,
+   0.269,
+   0.15
+  ],
+  [
+   0.984,
+   0.816,
+   0.634
+  ],
+  [
+   0.327,
+   0.547,
+   0.172
+  ],
+  [
+   0.509,
+   0.296,
+   0.173
+  ],
+  [
+   0.933,
+   0.702,
+   0.507
+  ],
+  [
+   0.562,
+   0.351,
+   0.224
+  ],
+  [
+   0.573,
+   0.703,
+   0.355
+  ],
+  [
+   0.368,
+   0.589,
+   0.194
+  ],
+  [
+   0.935,
+   0.745,
+   0.553
+  ],
+  [
+   0.42,
+   0.432,
+   0.185
+  ],
+  [
+   0.657,
+   0.475,
+   0.317
+  ],
+  [
+   0.521,
+   0.31,
+   0.187
+  ],
+  [
+   0.499,
+   0.283,
+   0.162
+  ],
+  [
+   0.564,
+   0.281,
+   0.154
+  ],
+  [
+   0.946,
+   0.771,
+   0.586
+  ],
+  [
+   0.45,
+   0.641,
+   0.255
+  ]
+ ],
+ "triangles": 4999,
+ "head_fixed_vertices": 1016,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.037,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.2424,
+  "sit_ground": 0.5406
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.511,
+  "clamped": true,
+  "heads_tall_after": 2.68,
+  "class_heads": 3.8
+ },
+ "class": "child",
+ "height_m": 1.0,
+ "height_with_hat_m": 1.0,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.217,
+   "squash_p1": 0.693,
+   "worst": [
+    0.14,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0003
+  },
+  "walk": {
+   "stretch_p99": 1.258,
+   "squash_p1": 0.654,
+   "worst": [
+    0.08,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0002
+  },
+  "sit": {
+   "stretch_p99": 1.336,
+   "squash_p1": 0.496,
+   "worst": [
+    0.27,
+    "upperleg.l"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.223,
+   "squash_p1": 0.759,
+   "worst": [
+    0.14,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0003
+  },
+  "look": {
+   "stretch_p99": 1.286,
+   "squash_p1": 0.607,
+   "worst": [
+    0.22,
+    "upperarm.r"
+   ],
+   "lowest_point_m": 0.0003
+  },
+  "buy": {
+   "stretch_p99": 1.255,
+   "squash_p1": 0.632,
+   "worst": [
+    0.19,
+    "chest"
+   ],
+   "lowest_point_m": 0.0003
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0308,
+     0.0043
+    ],
+    [
+     0.0534,
+     0.0054
+    ],
+    [
+     0.0754,
+     0.0093
+    ],
+    [
+     0.0672,
+     0.0155
+    ],
+    [
+     0.0591,
+     0.0222
+    ],
+    [
+     0.026,
+     0.0251
+    ],
+    [
+     -0.0067,
+     0.0322
+    ],
+    [
+     -0.0404,
+     0.0272
+    ],
+    [
+     -0.0756,
+     0.0244
+    ],
+    [
+     -0.1048,
+     0.0106
+    ],
+    [
+     -0.1351,
+     0.005
+    ],
+    [
+     -0.1491,
+     0.0028
+    ],
+    [
+     -0.1622,
+     0.0035
+    ],
+    [
+     -0.1455,
+     -0.0004
+    ],
+    [
+     -0.1276,
+     0.0
+    ],
+    [
+     -0.1119,
+     -0.0005
+    ],
+    [
+     -0.0962,
+     -0.0
+    ],
+    [
+     -0.0816,
+     -0.0004
+    ],
+    [
+     -0.0669,
+     0.0001
+    ],
+    [
+     -0.0522,
+     -0.0003
+    ],
+    [
+     -0.0376,
+     -0.0002
+    ],
+    [
+     -0.0228,
+     -0.0006
+    ],
+    [
+     -0.0082,
+     -0.0002
+    ],
+    [
+     0.0117,
+     0.0025
+    ],
+    [
+     0.0308,
+     0.0043
+    ]
+   ],
+   "r": [
+    [
+     -0.1648,
+     0.0037
+    ],
+    [
+     -0.1481,
+     0.0004
+    ],
+    [
+     -0.1302,
+     0.0015
+    ],
+    [
+     -0.1145,
+     0.0011
+    ],
+    [
+     -0.0988,
+     0.0013
+    ],
+    [
+     -0.0841,
+     0.001
+    ],
+    [
+     -0.0695,
+     0.0015
+    ],
+    [
+     -0.0548,
+     0.0013
+    ],
+    [
+     -0.0401,
+     0.0017
+    ],
+    [
+     -0.0254,
+     0.0013
+    ],
+    [
+     -0.0108,
+     0.0016
+    ],
+    [
+     0.0092,
+     0.0011
+    ],
+    [
+     0.0284,
+     0.0033
+    ],
+    [
+     0.0512,
+     0.0044
+    ],
+    [
+     0.0734,
+     0.0084
+    ],
+    [
+     0.0651,
+     0.0144
+    ],
+    [
+     0.0568,
+     0.021
+    ],
+    [
+     0.0236,
+     0.0237
+    ],
+    [
+     -0.0093,
+     0.0311
+    ],
+    [
+     -0.043,
+     0.0262
+    ],
+    [
+     -0.0782,
+     0.0261
+    ],
+    [
+     -0.1074,
+     0.0122
+    ],
+    [
+     -0.1377,
+     0.0062
+    ],
+    [
+     -0.1517,
+     0.0034
+    ],
+    [
+     -0.1648,
+     0.0036
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.35,
+   "slip_m_s": 0.196,
+   "lift_m": 0.0328,
+   "lowest_m": -0.0006
+  },
+  "seat_m": 0.043,
+  "sit_hips_m": 0.205
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y09_kamaitachi/work/y09_kamaitachi_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y09_kamaitachi/char_spirit_y09_kamaitachi.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 1.065,
+  "centre": [
+   0.0,
+   2.1435
+  ]
+ },
+ "model_height_units": 3.1557,
+ "name": "Hayate",
+ "role": "Night customer"
+}

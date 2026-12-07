@@ -1,0 +1,512 @@
+{
+ "id": "y15_yuki",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9804,
+  "materials": [
+   "tripo_mat_3f3aac28-c03b-456e-8d9b-9ce34fc64d63"
+  ],
+  "textures": {
+   "NormalGL_5bf529cf-1325-4c41-8655-0aeaba26b4ee": [
+    4096,
+    4096
+   ],
+   "tripo_image_3f3aac28-c03b-456e-8d9b-9ce34fc64d63_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_3f3aac28-c03b-456e-8d9b-9ce34fc64d63_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9813,
+  "vertices_split": 6711,
+  "vertices": 4886,
+  "islands": 2,
+  "small_islands": [
+   {
+    "vertices": 2,
+    "at": [
+     -0.25,
+     -0.06,
+     0.61
+    ],
+    "size": 0.001
+   }
+  ],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.142,
+   "bottom_depth": 0.048,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.77 of the height)",
+  "heads_tall": 3.45
+ },
+ "face_region": {
+  "width": 0.0195,
+  "chin": 2.075,
+  "cx": -0.0682,
+  "top": 2.0633,
+  "skin_ref": [
+   0.906,
+   0.804,
+   0.702
+  ],
+  "beard": false,
+  "head_height": 0.8476,
+  "head_width": 0.9296
+ },
+ "joints": {
+  "tip": 0.387,
+  "arm_z": 0.612,
+  "arm_thick": 0.287,
+  "shoulder_x": 0.094,
+  "wrist_x": 0.355,
+  "neck_z": 0.71,
+  "hip_z": 0.318,
+  "crotch": 0.13,
+  "foot_x": 0.039,
+  "toe_y": -0.102,
+  "top": 1.0,
+  "arm_drop_deg": 8.6,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.906,
+   0.804,
+   0.702
+  ]
+ },
+ "palette": [
+  [
+   0.817,
+   0.859,
+   0.894
+  ],
+  [
+   0.812,
+   0.849,
+   0.883
+  ],
+  [
+   0.844,
+   0.871,
+   0.897
+  ],
+  [
+   0.858,
+   0.882,
+   0.906
+  ],
+  [
+   0.85,
+   0.891,
+   0.925
+  ],
+  [
+   0.901,
+   0.825,
+   0.752
+  ],
+  [
+   0.877,
+   0.779,
+   0.692
+  ],
+  [
+   0.802,
+   0.854,
+   0.891
+  ],
+  [
+   0.829,
+   0.859,
+   0.885
+  ],
+  [
+   0.796,
+   0.841,
+   0.878
+  ],
+  [
+   0.832,
+   0.875,
+   0.912
+  ],
+  [
+   0.753,
+   0.8,
+   0.852
+  ],
+  [
+   0.878,
+   0.911,
+   0.939
+  ],
+  [
+   0.855,
+   0.833,
+   0.812
+  ],
+  [
+   0.669,
+   0.754,
+   0.856
+  ],
+  [
+   0.628,
+   0.475,
+   0.33
+  ],
+  [
+   0.827,
+   0.865,
+   0.898
+  ],
+  [
+   0.96,
+   0.93,
+   0.86
+  ],
+  [
+   0.936,
+   0.864,
+   0.796
+  ],
+  [
+   0.783,
+   0.824,
+   0.865
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 295,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.0566,
+ "female": true,
+ "ground_fix_units": {
+  "sit": 0.1124,
+  "sit_ground": 0.1113
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.753,
+  "clamped": true,
+  "heads_tall_after": 3.88,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.671,
+   "squash_p1": 0.376,
+   "worst": [
+    6.31,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0172
+  },
+  "walk": {
+   "stretch_p99": 1.826,
+   "squash_p1": 0.272,
+   "worst": [
+    0.07,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0026
+  },
+  "sit": {
+   "stretch_p99": 1.614,
+   "squash_p1": 0.444,
+   "worst": [
+    0.16,
+    "upperleg.l"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.468,
+   "squash_p1": 0.681,
+   "worst": [
+    6.29,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0172
+  },
+  "look": {
+   "stretch_p99": 1.598,
+   "squash_p1": 0.425,
+   "worst": [
+    5.12,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0172
+  },
+  "buy": {
+   "stretch_p99": 1.373,
+   "squash_p1": 0.526,
+   "worst": [
+    0.11,
+    "lowerarm.r"
+   ],
+   "lowest_point_m": 0.0172
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0487,
+     -0.0011
+    ],
+    [
+     0.0788,
+     0.0003
+    ],
+    [
+     0.1084,
+     0.0056
+    ],
+    [
+     0.0975,
+     0.0149
+    ],
+    [
+     0.0867,
+     0.025
+    ],
+    [
+     0.0411,
+     0.0297
+    ],
+    [
+     -0.0038,
+     0.041
+    ],
+    [
+     -0.052,
+     0.0341
+    ],
+    [
+     -0.1023,
+     0.0345
+    ],
+    [
+     -0.1438,
+     0.0188
+    ],
+    [
+     -0.1868,
+     0.0154
+    ],
+    [
+     -0.2056,
+     0.0189
+    ],
+    [
+     -0.2231,
+     0.0214
+    ],
+    [
+     -0.2007,
+     0.0122
+    ],
+    [
+     -0.1768,
+     0.0033
+    ],
+    [
+     -0.1545,
+     -0.0001
+    ],
+    [
+     -0.1322,
+     -0.002
+    ],
+    [
+     -0.1109,
+     -0.0028
+    ],
+    [
+     -0.0895,
+     -0.0023
+    ],
+    [
+     -0.0681,
+     -0.0031
+    ],
+    [
+     -0.0468,
+     -0.0026
+    ],
+    [
+     -0.0254,
+     -0.0032
+    ],
+    [
+     -0.0041,
+     -0.0026
+    ],
+    [
+     0.0228,
+     -0.0037
+    ],
+    [
+     0.0487,
+     -0.0011
+    ]
+   ],
+   "r": [
+    [
+     -0.2262,
+     0.0223
+    ],
+    [
+     -0.2037,
+     0.0134
+    ],
+    [
+     -0.1796,
+     0.0044
+    ],
+    [
+     -0.1573,
+     0.001
+    ],
+    [
+     -0.1349,
+     -0.0009
+    ],
+    [
+     -0.1136,
+     -0.0018
+    ],
+    [
+     -0.0922,
+     -0.0014
+    ],
+    [
+     -0.0709,
+     -0.0021
+    ],
+    [
+     -0.0496,
+     -0.0017
+    ],
+    [
+     -0.0282,
+     -0.0023
+    ],
+    [
+     -0.0069,
+     -0.0018
+    ],
+    [
+     0.0203,
+     -0.0028
+    ],
+    [
+     0.0464,
+     -0.0002
+    ],
+    [
+     0.0769,
+     0.0013
+    ],
+    [
+     0.1069,
+     0.0066
+    ],
+    [
+     0.0959,
+     0.0159
+    ],
+    [
+     0.0849,
+     0.0261
+    ],
+    [
+     0.0388,
+     0.0307
+    ],
+    [
+     -0.0064,
+     0.042
+    ],
+    [
+     -0.0547,
+     0.0352
+    ],
+    [
+     -0.105,
+     0.0357
+    ],
+    [
+     -0.1466,
+     0.0199
+    ],
+    [
+     -0.1897,
+     0.0164
+    ],
+    [
+     -0.2086,
+     0.0199
+    ],
+    [
+     -0.2262,
+     0.0223
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.51,
+   "slip_m_s": 0.222,
+   "lift_m": 0.0448,
+   "lowest_m": -0.0037
+  },
+  "seat_m": 0.137,
+  "sit_hips_m": 0.232
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y15_yuki/work/y15_yuki_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y15_yuki/char_spirit_y15_yuki.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.6693,
+  "centre": [
+   -0.0682,
+   2.2615
+  ]
+ },
+ "model_height_units": 2.9226,
+ "name": "Yuki",
+ "role": "Night customer (winter)"
+}

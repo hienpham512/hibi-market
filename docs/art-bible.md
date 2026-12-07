@@ -64,8 +64,8 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 
 ## Characters and spirits (3D models)
 - **Every character is a 3D model**, in the same style and shader as the world: humans, spirits, tsukumogami helpers and animals.
-- Proportions: chibi, like Hibi Town's characters (big head, small body), in the same painted finish.
-- Built from simple, readable shapes: rounded boxes and tapered forms, not smooth spheres; clothes as simple volumes with painted folds.
+- Proportions: **soft stylized figures with fixed proportion classes by age and height** (`cast.md`), scaled from the owner's approved model `art_source/characters/_reference/approved_proportions_child.png` (Mio: about 3.8 heads, head about 26% of the height): small child 3.5 heads (0.85 m), child 3.8 (1.0 m), teen 4 (1.2 m), adult 4.25 (1.35 m), large adult 4.25 (1.45 m, broad), tall adult 4.5 (1.5 m), elder 4 (1.2 m, slightly bent), tall elder 4.25 (1.3 m). A big round head but not huge, a natural small body with a visible neck, simple hands with fingers. Every character has a **large round head with soft rounded cheeks** and full soft hair, slim short limbs, like the owner's reference model `anime_boy_3d_model.glb`; same painted finish as the world.
+- Heads are round and soft, never square or box-shaped. Bodies and clothes are simple readable volumes with painted folds; avoid the smooth plastic "doll" look (painted textures, toon ramp).
 - **Faces are painted, not sculpted** (a small soft nose and the ears may be modelled, as in the owner's character
   references, D39): big simple eyes with a shine, blush and a small mouth, painted on texture or face cards, so they stay cute and readable at game zoom. Expressions swap face textures (happy, surprised, sleepy, blink).
 - Same toon shader (three soft steps, warm plum shadows) as the world, no outlines (D38): faces, hair and clothes read
@@ -74,7 +74,7 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Spirits follow folklore shapes (kitsune, tanuki, kappa, zashiki-warashi, lantern spirits, moon rabbits) in the same finish; they may be less chibi and more mysterious, with shader effects: glow, transparency, floating, flicker. See `vfx.md`.
 - Tsukumogami are their objects come alive (umbrella, lantern, teapot) with painted faces and small limbs.
 - Polygon budget (starting values): customer 3–6k tris, spirit 3–8k, helper 1.5–4k; one texture atlas per character.
-- Variety without customization: a few base bodies × outfit and colour variants × face sets, so crowds don't look cloned.
+- A fixed cast of unique characters (`cast.md`): each has one body and one outfit that never change; no variants.
 - Check every character at the closest zoom and from all 4 corners.
 - **How characters are produced (sources, AI image-to-3D, artists, rig, face system, export, review): `asset-pipeline.md`.** Characters are never final when built from primitives by a script.
 

@@ -1,0 +1,502 @@
+{
+ "id": "x03_kinzo",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9138,
+  "materials": [
+   "tripo_mat_6f7b421c-6cff-4372-90ef-6820c9c4672c"
+  ],
+  "textures": {
+   "NormalGL_10275262-0004-4d1e-a47a-a84a481872a7": [
+    4096,
+    4096
+   ],
+   "tripo_image_6f7b421c-6cff-4372-90ef-6820c9c4672c_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_6f7b421c-6cff-4372-90ef-6820c9c4672c_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9822,
+  "vertices_split": 7097,
+  "vertices": 4484,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 4,
+  "base": {
+   "bottom_width": 0.243,
+   "bottom_depth": 0.13,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.83 of the height)",
+  "heads_tall": 2.86
+ },
+ "face_region": {
+  "width": 0.7692,
+  "chin": 1.9738,
+  "cx": -0.0,
+  "top": 2.3655,
+  "skin_ref": [
+   0.969,
+   0.722,
+   0.529
+  ],
+  "beard": false,
+  "head_height": 1.0626,
+  "head_width": 1.3152
+ },
+ "joints": {
+  "tip": 0.413,
+  "arm_z": 0.589,
+  "arm_thick": 0.081,
+  "shoulder_x": 0.094,
+  "wrist_x": 0.365,
+  "neck_z": 0.65,
+  "hip_z": 0.306,
+  "crotch": 0.195,
+  "foot_x": 0.089,
+  "toe_y": -0.103,
+  "top": 1.0,
+  "arm_drop_deg": 18.7,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.969,
+   0.722,
+   0.529
+  ]
+ },
+ "palette": [
+  [
+   0.365,
+   0.162,
+   0.088
+  ],
+  [
+   0.146,
+   0.139,
+   0.13
+  ],
+  [
+   0.547,
+   0.418,
+   0.288
+  ],
+  [
+   0.762,
+   0.607,
+   0.375
+  ],
+  [
+   0.12,
+   0.13,
+   0.2
+  ],
+  [
+   0.122,
+   0.116,
+   0.107
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.296,
+   0.181,
+   0.108
+  ],
+  [
+   0.526,
+   0.278,
+   0.113
+  ],
+  [
+   0.441,
+   0.249,
+   0.1
+  ],
+  [
+   0.105,
+   0.1,
+   0.09
+  ],
+  [
+   0.192,
+   0.178,
+   0.164
+  ],
+  [
+   0.326,
+   0.14,
+   0.077
+  ],
+  [
+   0.384,
+   0.216,
+   0.117
+  ],
+  [
+   0.944,
+   0.803,
+   0.686
+  ],
+  [
+   0.625,
+   0.396,
+   0.153
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.492,
+   0.251,
+   0.101
+  ],
+  [
+   0.189,
+   0.134,
+   0.094
+  ],
+  [
+   0.242,
+   0.156,
+   0.1
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 882,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.047,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1681,
+  "sit_ground": 0.2397
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.572,
+  "clamped": true,
+  "heads_tall_after": 3.19,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 2.031,
+   "squash_p1": 0.76,
+   "worst": [
+    7.0,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.007
+  },
+  "walk": {
+   "stretch_p99": 4.044,
+   "squash_p1": 0.736,
+   "worst": [
+    20.42,
+    "spine"
+   ],
+   "lowest_point_m": -0.0145
+  },
+  "sit": {
+   "stretch_p99": 12.313,
+   "squash_p1": 0.598,
+   "worst": [
+    57.4,
+    "spine"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.691,
+   "squash_p1": 0.801,
+   "worst": [
+    6.96,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.007
+  },
+  "look": {
+   "stretch_p99": 2.686,
+   "squash_p1": 0.739,
+   "worst": [
+    9.19,
+    "spine"
+   ],
+   "lowest_point_m": -0.007
+  },
+  "buy": {
+   "stretch_p99": 2.089,
+   "squash_p1": 0.694,
+   "worst": [
+    0.14,
+    "spine"
+   ],
+   "lowest_point_m": -0.007
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0545,
+     -0.0011
+    ],
+    [
+     0.0845,
+     0.0
+    ],
+    [
+     0.1136,
+     0.0052
+    ],
+    [
+     0.1029,
+     0.0137
+    ],
+    [
+     0.0923,
+     0.023
+    ],
+    [
+     0.0478,
+     0.027
+    ],
+    [
+     0.0037,
+     0.0372
+    ],
+    [
+     -0.0434,
+     0.0302
+    ],
+    [
+     -0.0925,
+     0.0297
+    ],
+    [
+     -0.1337,
+     0.0137
+    ],
+    [
+     -0.1768,
+     -0.001
+    ],
+    [
+     -0.1967,
+     -0.0095
+    ],
+    [
+     -0.2154,
+     -0.013
+    ],
+    [
+     -0.1918,
+     -0.0121
+    ],
+    [
+     -0.1666,
+     -0.0043
+    ],
+    [
+     -0.1446,
+     -0.0033
+    ],
+    [
+     -0.1226,
+     -0.0046
+    ],
+    [
+     -0.1019,
+     -0.0044
+    ],
+    [
+     -0.0812,
+     -0.0033
+    ],
+    [
+     -0.0605,
+     -0.0033
+    ],
+    [
+     -0.0398,
+     -0.0024
+    ],
+    [
+     -0.019,
+     -0.0027
+    ],
+    [
+     0.0017,
+     -0.002
+    ],
+    [
+     0.0287,
+     -0.0034
+    ],
+    [
+     0.0545,
+     -0.0011
+    ]
+   ],
+   "r": [
+    [
+     -0.2127,
+     -0.0145
+    ],
+    [
+     -0.1893,
+     -0.0135
+    ],
+    [
+     -0.1643,
+     -0.0054
+    ],
+    [
+     -0.1424,
+     -0.0031
+    ],
+    [
+     -0.1205,
+     -0.0043
+    ],
+    [
+     -0.0997,
+     -0.0041
+    ],
+    [
+     -0.079,
+     -0.0029
+    ],
+    [
+     -0.0582,
+     -0.0028
+    ],
+    [
+     -0.0375,
+     -0.0018
+    ],
+    [
+     -0.0166,
+     -0.0022
+    ],
+    [
+     0.0041,
+     -0.0015
+    ],
+    [
+     0.0307,
+     -0.003
+    ],
+    [
+     0.0562,
+     -0.0008
+    ],
+    [
+     0.0858,
+     0.0002
+    ],
+    [
+     0.1145,
+     0.0053
+    ],
+    [
+     0.104,
+     0.0139
+    ],
+    [
+     0.0935,
+     0.0231
+    ],
+    [
+     0.0493,
+     0.0272
+    ],
+    [
+     0.0056,
+     0.0374
+    ],
+    [
+     -0.0414,
+     0.0304
+    ],
+    [
+     -0.0905,
+     0.0299
+    ],
+    [
+     -0.1315,
+     0.0145
+    ],
+    [
+     -0.1744,
+     -0.0021
+    ],
+    [
+     -0.1942,
+     -0.0109
+    ],
+    [
+     -0.2127,
+     -0.0145
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.491,
+   "slip_m_s": 0.223,
+   "lift_m": 0.0519,
+   "lowest_m": -0.0145
+  },
+  "seat_m": 0.124,
+  "sit_hips_m": 0.251
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x03_kinzo/work/x03_kinzo_bones_side.png"
+ ],
+ "glb": "assets/models/characters/x03_kinzo/char_special_x03_kinzo.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.9469,
+  "centre": [
+   -0.0,
+   2.2075
+  ]
+ },
+ "model_height_units": 3.0363,
+ "name": "Kinzo",
+ "role": "Merchant boat trader (big orders)"
+}

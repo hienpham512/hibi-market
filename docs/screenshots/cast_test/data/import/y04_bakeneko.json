@@ -1,0 +1,74 @@
+{
+ "id": "y04_bakeneko",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9762,
+  "materials": [
+   "tripo_mat_dada0bc8-4cfa-4b06-908b-e8809ce33f1c"
+  ],
+  "textures": {
+   "NormalGL_71929e19-dda3-481a-9b24-b0ae1478c592": [
+    4096,
+    4096
+   ],
+   "tripo_image_dada0bc8-4cfa-4b06-908b-e8809ce33f1c_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_dada0bc8-4cfa-4b06-908b-e8809ce33f1c_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.981,
+  "vertices_split": 6405,
+  "vertices": 4875,
+  "islands": 2,
+  "small_islands": [
+   {
+    "vertices": 48,
+    "at": [
+     -0.0,
+     -0.09,
+     0.59
+    ],
+    "size": 0.041
+   }
+  ],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.14,
+   "bottom_depth": 0.106,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.79 of the height)",
+  "heads_tall": 2.67
+ },
+ "face_region_found": true,
+ "class": "adult",
+ "joints": {
+  "tip": 0.393,
+  "arm_z": 0.517,
+  "arm_thick": 0.297,
+  "shoulder_x": 0.031,
+  "wrist_x": 0.357,
+  "neck_z": 0.625,
+  "hip_z": 0.269,
+  "crotch": 0.125,
+  "foot_x": 0.043,
+  "toe_y": -0.104,
+  "top": 1.0,
+  "arm_drop_deg": 20.7,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.949,
+   0.737,
+   0.596
+  ]
+ }
+}

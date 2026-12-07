@@ -1,0 +1,64 @@
+{
+ "id": "y03_tanuki",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9252,
+  "materials": [
+   "tripo_mat_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88"
+  ],
+  "textures": {
+   "NormalGL_f1976d52-7cf4-473b-979b-8949e0c5ccda": [
+    4096,
+    4096
+   ],
+   "tripo_image_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_03a3c483-d3dc-4e5c-83d8-dfd0edcfae88_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X (turned round: the face was on the back)",
+  "height": 0.9828,
+  "vertices_split": 6379,
+  "vertices": 4558,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 3,
+  "base": {
+   "bottom_width": 0.207,
+   "bottom_depth": 0.103,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.82 of the height)",
+  "heads_tall": 2.91
+ },
+ "face_region_found": true,
+ "class": "big_adult",
+ "joints": {
+  "tip": 0.409,
+  "arm_z": 0.529,
+  "arm_thick": 0.099,
+  "shoulder_x": 0.15,
+  "wrist_x": 0.381,
+  "neck_z": 0.656,
+  "hip_z": 0.275,
+  "crotch": 0.14,
+  "foot_x": 0.073,
+  "toe_y": -0.015,
+  "top": 1.0,
+  "arm_drop_deg": 2.4,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.643,
+   0.435,
+   0.161
+  ]
+ }
+}

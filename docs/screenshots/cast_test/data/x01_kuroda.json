@@ -1,0 +1,502 @@
+{
+ "id": "x01_kuroda",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9820,
+  "materials": [
+   "tripo_mat_28a45cc1-6027-4c88-9912-596fc82a593f"
+  ],
+  "textures": {
+   "NormalGL_32155d60-f8a0-447d-a421-c5f12925506e": [
+    4096,
+    4096
+   ],
+   "tripo_image_28a45cc1-6027-4c88-9912-596fc82a593f_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_28a45cc1-6027-4c88-9912-596fc82a593f_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9806,
+  "vertices_split": 6459,
+  "vertices": 4902,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.27,
+   "bottom_depth": 0.12,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.82 of the height)",
+  "heads_tall": 2.89
+ },
+ "face_region": {
+  "width": 1.2916,
+  "chin": 2.1115,
+  "cx": 0.0,
+  "top": 2.6345,
+  "skin_ref": [
+   0.957,
+   0.722,
+   0.549
+  ],
+  "beard": false,
+  "head_height": 1.1174,
+  "head_width": 1.2702
+ },
+ "joints": {
+  "tip": 0.412,
+  "arm_z": 0.554,
+  "arm_thick": 0.179,
+  "shoulder_x": 0.114,
+  "wrist_x": 0.352,
+  "neck_z": 0.654,
+  "hip_z": 0.288,
+  "crotch": 0.13,
+  "foot_x": 0.096,
+  "toe_y": -0.092,
+  "top": 1.0,
+  "arm_drop_deg": -0.2,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.957,
+   0.722,
+   0.549
+  ]
+ },
+ "palette": [
+  [
+   0.12,
+   0.13,
+   0.2
+  ],
+  [
+   0.288,
+   0.28,
+   0.267
+  ],
+  [
+   0.124,
+   0.12,
+   0.102
+  ],
+  [
+   0.922,
+   0.919,
+   0.898
+  ],
+  [
+   0.42,
+   0.417,
+   0.413
+  ],
+  [
+   0.484,
+   0.48,
+   0.475
+  ],
+  [
+   0.834,
+   0.674,
+   0.42
+  ],
+  [
+   0.106,
+   0.103,
+   0.087
+  ],
+  [
+   0.116,
+   0.112,
+   0.095
+  ],
+  [
+   0.351,
+   0.349,
+   0.345
+  ],
+  [
+   0.61,
+   0.605,
+   0.585
+  ],
+  [
+   0.809,
+   0.792,
+   0.772
+  ],
+  [
+   0.222,
+   0.217,
+   0.208
+  ],
+  [
+   0.154,
+   0.148,
+   0.131
+  ],
+  [
+   0.646,
+   0.641,
+   0.622
+  ],
+  [
+   0.181,
+   0.175,
+   0.162
+  ],
+  [
+   0.119,
+   0.116,
+   0.11
+  ],
+  [
+   0.135,
+   0.131,
+   0.115
+  ],
+  [
+   0.576,
+   0.555,
+   0.523
+  ],
+  [
+   0.954,
+   0.753,
+   0.573
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 627,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 1.0308,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1685,
+  "sit_ground": 0.3862
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.63,
+  "clamped": true,
+  "heads_tall_after": 3.22,
+  "class_heads": 4.0
+ },
+ "class": "elder",
+ "height_m": 1.2,
+ "height_with_hat_m": 1.2,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.259,
+   "squash_p1": 0.624,
+   "worst": [
+    0.18,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0058
+  },
+  "walk": {
+   "stretch_p99": 1.315,
+   "squash_p1": 0.589,
+   "worst": [
+    0.16,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0084
+  },
+  "sit": {
+   "stretch_p99": 1.415,
+   "squash_p1": 0.425,
+   "worst": [
+    0.14,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.358,
+   "squash_p1": 0.709,
+   "worst": [
+    0.19,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0058
+  },
+  "look": {
+   "stretch_p99": 1.332,
+   "squash_p1": 0.563,
+   "worst": [
+    0.2,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0058
+  },
+  "buy": {
+   "stretch_p99": 1.341,
+   "squash_p1": 0.582,
+   "worst": [
+    0.16,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0058
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0474,
+     0.0008
+    ],
+    [
+     0.071,
+     0.0024
+    ],
+    [
+     0.094,
+     0.0074
+    ],
+    [
+     0.0857,
+     0.0142
+    ],
+    [
+     0.0773,
+     0.0215
+    ],
+    [
+     0.0418,
+     0.0241
+    ],
+    [
+     0.0066,
+     0.0318
+    ],
+    [
+     -0.0317,
+     0.026
+    ],
+    [
+     -0.0717,
+     0.0253
+    ],
+    [
+     -0.1051,
+     0.0132
+    ],
+    [
+     -0.1401,
+     0.0015
+    ],
+    [
+     -0.1563,
+     -0.0048
+    ],
+    [
+     -0.1714,
+     -0.0075
+    ],
+    [
+     -0.1524,
+     -0.0075
+    ],
+    [
+     -0.1321,
+     -0.0021
+    ],
+    [
+     -0.1142,
+     -0.0018
+    ],
+    [
+     -0.0964,
+     -0.0029
+    ],
+    [
+     -0.0795,
+     -0.0027
+    ],
+    [
+     -0.0625,
+     -0.0018
+    ],
+    [
+     -0.0455,
+     -0.0018
+    ],
+    [
+     -0.0286,
+     -0.0011
+    ],
+    [
+     -0.0115,
+     -0.0013
+    ],
+    [
+     0.0055,
+     -0.0008
+    ],
+    [
+     0.0269,
+     -0.0015
+    ],
+    [
+     0.0474,
+     0.0008
+    ]
+   ],
+   "r": [
+    [
+     -0.1633,
+     -0.0084
+    ],
+    [
+     -0.144,
+     -0.0084
+    ],
+    [
+     -0.1235,
+     -0.0023
+    ],
+    [
+     -0.1056,
+     -0.0016
+    ],
+    [
+     -0.0877,
+     -0.0027
+    ],
+    [
+     -0.0708,
+     -0.0026
+    ],
+    [
+     -0.0538,
+     -0.0017
+    ],
+    [
+     -0.0368,
+     -0.0017
+    ],
+    [
+     -0.0198,
+     -0.001
+    ],
+    [
+     -0.0027,
+     -0.0013
+    ],
+    [
+     0.0143,
+     -0.0008
+    ],
+    [
+     0.0357,
+     -0.0014
+    ],
+    [
+     0.0561,
+     0.001
+    ],
+    [
+     0.0794,
+     0.0028
+    ],
+    [
+     0.102,
+     0.0078
+    ],
+    [
+     0.0938,
+     0.0145
+    ],
+    [
+     0.0857,
+     0.0218
+    ],
+    [
+     0.0505,
+     0.0245
+    ],
+    [
+     0.0155,
+     0.032
+    ],
+    [
+     -0.0229,
+     0.0262
+    ],
+    [
+     -0.0629,
+     0.0255
+    ],
+    [
+     -0.0964,
+     0.0129
+    ],
+    [
+     -0.1316,
+     0.0009
+    ],
+    [
+     -0.1479,
+     -0.006
+    ],
+    [
+     -0.1633,
+     -0.0084
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.404,
+   "slip_m_s": 0.161,
+   "lift_m": 0.0404,
+   "lowest_m": -0.0084
+  },
+  "seat_m": 0.087,
+  "sit_hips_m": 0.208
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/x01_kuroda/work/x01_kuroda_bones_side.png"
+ ],
+ "glb": "assets/models/characters/x01_kuroda/char_special_x01_kuroda.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.8637,
+  "centre": [
+   0.0,
+   2.3238
+  ]
+ },
+ "model_height_units": 3.2289,
+ "name": "Village head Kuroda",
+ "role": "Gives goals and festival news"
+}

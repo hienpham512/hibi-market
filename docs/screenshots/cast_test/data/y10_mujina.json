@@ -1,0 +1,502 @@
+{
+ "id": "y10_mujina",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9728,
+  "materials": [
+   "tripo_mat_6d065744-ea2c-4c13-b006-0b6bd31ae241"
+  ],
+  "textures": {
+   "NormalGL_8dbdaa12-f47a-4938-a123-40cfc0f7055e": [
+    4096,
+    4096
+   ],
+   "tripo_image_6d065744-ea2c-4c13-b006-0b6bd31ae241_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_6d065744-ea2c-4c13-b006-0b6bd31ae241_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9813,
+  "vertices_split": 6632,
+  "vertices": 4767,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 6,
+  "base": {
+   "bottom_width": 0.216,
+   "bottom_depth": 0.106,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.85 of the height)",
+  "heads_tall": 2.39
+ },
+ "face_region": {
+  "width": 1.0331,
+  "chin": 2.0949,
+  "cx": 0.0,
+  "top": 2.6679,
+  "skin_ref": [
+   0.886,
+   0.722,
+   0.573
+  ],
+  "beard": false,
+  "head_height": 1.509,
+  "head_width": 1.8583
+ },
+ "joints": {
+  "tip": 0.426,
+  "arm_z": 0.496,
+  "arm_thick": 0.106,
+  "shoulder_x": 0.102,
+  "wrist_x": 0.382,
+  "neck_z": 0.581,
+  "hip_z": 0.258,
+  "crotch": 0.12,
+  "foot_x": 0.078,
+  "toe_y": -0.147,
+  "top": 1.0,
+  "arm_drop_deg": 16.2,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.886,
+   0.722,
+   0.573
+  ]
+ },
+ "palette": [
+  [
+   0.648,
+   0.614,
+   0.565
+  ],
+  [
+   0.627,
+   0.589,
+   0.536
+  ],
+  [
+   0.603,
+   0.563,
+   0.509
+  ],
+  [
+   0.532,
+   0.493,
+   0.442
+  ],
+  [
+   0.686,
+   0.552,
+   0.363
+  ],
+  [
+   0.714,
+   0.58,
+   0.384
+  ],
+  [
+   0.848,
+   0.684,
+   0.552
+  ],
+  [
+   0.896,
+   0.738,
+   0.594
+  ],
+  [
+   0.692,
+   0.667,
+   0.619
+  ],
+  [
+   0.824,
+   0.779,
+   0.712
+  ],
+  [
+   0.587,
+   0.457,
+   0.282
+  ],
+  [
+   0.933,
+   0.786,
+   0.638
+  ],
+  [
+   0.499,
+   0.459,
+   0.409
+  ],
+  [
+   0.587,
+   0.537,
+   0.478
+  ],
+  [
+   0.755,
+   0.618,
+   0.457
+  ],
+  [
+   0.55,
+   0.514,
+   0.467
+  ],
+  [
+   0.669,
+   0.64,
+   0.591
+  ],
+  [
+   0.63,
+   0.5,
+   0.316
+  ],
+  [
+   0.728,
+   0.704,
+   0.657
+  ],
+  [
+   0.44,
+   0.412,
+   0.373
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 907,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 0.9993,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.2342,
+  "sit_ground": 0.3957
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.463,
+  "clamped": true,
+  "heads_tall_after": 2.63,
+  "class_heads": 4.0
+ },
+ "class": "elder",
+ "height_m": 1.2,
+ "height_with_hat_m": 1.2,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_pose_9_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 2.095,
+   "squash_p1": 0.345,
+   "worst": [
+    0.05,
+    "upperleg.l"
+   ],
+   "lowest_point_m": 0.0067
+  },
+  "walk": {
+   "stretch_p99": 2.047,
+   "squash_p1": 0.376,
+   "worst": [
+    0.01,
+    "upperleg.l"
+   ],
+   "lowest_point_m": -0.0026
+  },
+  "sit": {
+   "stretch_p99": 1.82,
+   "squash_p1": 0.37,
+   "worst": [
+    0.07,
+    "upperleg.l"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.646,
+   "squash_p1": 0.471,
+   "worst": [
+    0.06,
+    "upperleg.l"
+   ],
+   "lowest_point_m": 0.0067
+  },
+  "look": {
+   "stretch_p99": 1.835,
+   "squash_p1": 0.391,
+   "worst": [
+    0.07,
+    "upperleg.r"
+   ],
+   "lowest_point_m": 0.0067
+  },
+  "buy": {
+   "stretch_p99": 1.527,
+   "squash_p1": 0.398,
+   "worst": [
+    0.03,
+    "head"
+   ],
+   "lowest_point_m": 0.0067
+  },
+  "walk_track": {
+   "l": [
+    [
+     -0.0431,
+     -0.0022
+    ],
+    [
+     -0.0161,
+     -0.0026
+    ],
+    [
+     0.0101,
+     0.0013
+    ],
+    [
+     -0.0002,
+     0.0078
+    ],
+    [
+     -0.0104,
+     0.0148
+    ],
+    [
+     -0.0468,
+     0.0184
+    ],
+    [
+     -0.083,
+     0.0272
+    ],
+    [
+     -0.1172,
+     0.023
+    ],
+    [
+     -0.153,
+     0.0235
+    ],
+    [
+     -0.1821,
+     0.0155
+    ],
+    [
+     -0.2122,
+     0.0126
+    ],
+    [
+     -0.2261,
+     0.0132
+    ],
+    [
+     -0.2387,
+     0.0172
+    ],
+    [
+     -0.2226,
+     0.0088
+    ],
+    [
+     -0.2048,
+     0.0038
+    ],
+    [
+     -0.1891,
+     0.0004
+    ],
+    [
+     -0.1733,
+     -0.002
+    ],
+    [
+     -0.1586,
+     -0.0022
+    ],
+    [
+     -0.1439,
+     -0.0016
+    ],
+    [
+     -0.1292,
+     -0.0017
+    ],
+    [
+     -0.1144,
+     -0.0013
+    ],
+    [
+     -0.0996,
+     -0.0016
+    ],
+    [
+     -0.0848,
+     -0.0013
+    ],
+    [
+     -0.0635,
+     -0.0039
+    ],
+    [
+     -0.0431,
+     -0.0022
+    ]
+   ],
+   "r": [
+    [
+     -0.2365,
+     0.0185
+    ],
+    [
+     -0.2207,
+     0.0093
+    ],
+    [
+     -0.2031,
+     0.0036
+    ],
+    [
+     -0.1875,
+     0.0002
+    ],
+    [
+     -0.1719,
+     -0.0022
+    ],
+    [
+     -0.1573,
+     -0.0024
+    ],
+    [
+     -0.1426,
+     -0.0021
+    ],
+    [
+     -0.1279,
+     -0.0024
+    ],
+    [
+     -0.1132,
+     -0.0021
+    ],
+    [
+     -0.0985,
+     -0.0025
+    ],
+    [
+     -0.0838,
+     -0.0021
+    ],
+    [
+     -0.0628,
+     -0.0045
+    ],
+    [
+     -0.0428,
+     -0.0026
+    ],
+    [
+     -0.0163,
+     -0.0028
+    ],
+    [
+     0.0095,
+     0.0012
+    ],
+    [
+     -0.0007,
+     0.0077
+    ],
+    [
+     -0.0107,
+     0.0148
+    ],
+    [
+     -0.0468,
+     0.0185
+    ],
+    [
+     -0.0825,
+     0.0271
+    ],
+    [
+     -0.1163,
+     0.0228
+    ],
+    [
+     -0.1519,
+     0.0233
+    ],
+    [
+     -0.1806,
+     0.0152
+    ],
+    [
+     -0.2104,
+     0.0128
+    ],
+    [
+     -0.2241,
+     0.014
+    ],
+    [
+     -0.2365,
+     0.0185
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.355,
+   "slip_m_s": 0.294,
+   "lift_m": 0.0316,
+   "lowest_m": -0.0045
+  },
+  "seat_m": 0.11,
+  "sit_hips_m": 0.209
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y10_mujina/work/y10_mujina_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y10_mujina/char_spirit_y10_mujina.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 1.338,
+  "centre": [
+   0.0,
+   2.4269
+  ]
+ },
+ "model_height_units": 3.6039,
+ "name": "Old Mujina",
+ "role": "Night customer"
+}

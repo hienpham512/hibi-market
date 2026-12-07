@@ -1,0 +1,504 @@
+{
+ "id": "y05_nekomata",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9956,
+  "materials": [
+   "tripo_mat_bdce9457-2125-4a93-8bb5-dacf5fc1bf79"
+  ],
+  "textures": {
+   "NormalGL_4d4e917d-f5fd-4fb3-babe-2c76064f98c9": [
+    4096,
+    4096
+   ],
+   "tripo_image_bdce9457-2125-4a93-8bb5-dacf5fc1bf79_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_bdce9457-2125-4a93-8bb5-dacf5fc1bf79_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9814,
+  "vertices_split": 6115,
+  "vertices": 4980,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.164,
+   "bottom_depth": 0.034,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.72 of the height)",
+  "heads_tall": 2.7
+ },
+ "face_region": {
+  "width": 0.4527,
+  "chin": 2.3769,
+  "cx": 0.0189,
+  "top": 3.0487,
+  "skin_ref": [
+   0.902,
+   0.776,
+   0.667
+  ],
+  "beard": false,
+  "head_height": 1.396,
+  "head_width": 1.4612
+ },
+ "joints": {
+  "tip": 0.36,
+  "arm_z": 0.474,
+  "arm_thick": 0.071,
+  "shoulder_x": 0.09,
+  "wrist_x": 0.316,
+  "neck_z": 0.63,
+  "hip_z": 0.247,
+  "crotch": 0.13,
+  "foot_x": 0.048,
+  "toe_y": -0.098,
+  "top": 1.0,
+  "arm_drop_deg": 27.3,
+  "crown_at": null,
+  "beard": false,
+  "skin_any": false,
+  "skin": [
+   0.902,
+   0.776,
+   0.667
+  ]
+ },
+ "palette": [
+  [
+   0.786,
+   0.774,
+   0.767
+  ],
+  [
+   0.542,
+   0.52,
+   0.533
+  ],
+  [
+   0.684,
+   0.666,
+   0.657
+  ],
+  [
+   0.92,
+   0.898,
+   0.868
+  ],
+  [
+   0.596,
+   0.58,
+   0.58
+  ],
+  [
+   0.118,
+   0.149,
+   0.209
+  ],
+  [
+   0.713,
+   0.537,
+   0.38
+  ],
+  [
+   0.176,
+   0.23,
+   0.325
+  ],
+  [
+   0.28,
+   0.322,
+   0.4
+  ],
+  [
+   0.727,
+   0.702,
+   0.688
+  ],
+  [
+   0.212,
+   0.262,
+   0.351
+  ],
+  [
+   0.632,
+   0.616,
+   0.606
+  ],
+  [
+   0.142,
+   0.193,
+   0.283
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.902,
+   0.784,
+   0.688
+  ],
+  [
+   0.822,
+   0.691,
+   0.633
+  ],
+  [
+   0.166,
+   0.217,
+   0.309
+  ],
+  [
+   0.951,
+   0.836,
+   0.733
+  ],
+  [
+   0.658,
+   0.641,
+   0.631
+  ],
+  [
+   0.42,
+   0.426,
+   0.461
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 913,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 512,
+ "walk_planned_speed_units": 0.9852,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1016,
+  "sit_ground": 0.361
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.568,
+  "clamped": true,
+  "heads_tall_after": 3.0,
+  "class_heads": 4.0
+ },
+ "class": "elder",
+ "height_m": 1.2,
+ "height_with_hat_m": 1.2,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_9_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_10_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_pose_11_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.446,
+   "squash_p1": 0.652,
+   "worst": [
+    0.22,
+    "foot.r"
+   ],
+   "lowest_point_m": 0.0231
+  },
+  "walk": {
+   "stretch_p99": 1.476,
+   "squash_p1": 0.661,
+   "worst": [
+    0.21,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0006
+  },
+  "sit": {
+   "stretch_p99": 1.421,
+   "squash_p1": 0.56,
+   "worst": [
+    0.14,
+    "spine"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.378,
+   "squash_p1": 0.7,
+   "worst": [
+    0.22,
+    "foot.r"
+   ],
+   "lowest_point_m": 0.0231
+  },
+  "look": {
+   "stretch_p99": 1.438,
+   "squash_p1": 0.599,
+   "worst": [
+    0.22,
+    "foot.r"
+   ],
+   "lowest_point_m": 0.0231
+  },
+  "buy": {
+   "stretch_p99": 1.291,
+   "squash_p1": 0.588,
+   "worst": [
+    0.1,
+    "upperarm.r"
+   ],
+   "lowest_point_m": 0.0231
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0114,
+     0.0014
+    ],
+    [
+     0.0343,
+     0.0032
+    ],
+    [
+     0.0564,
+     0.0079
+    ],
+    [
+     0.048,
+     0.0133
+    ],
+    [
+     0.0398,
+     0.0192
+    ],
+    [
+     0.0075,
+     0.0211
+    ],
+    [
+     -0.0246,
+     0.0278
+    ],
+    [
+     -0.0565,
+     0.0231
+    ],
+    [
+     -0.0899,
+     0.0233
+    ],
+    [
+     -0.1173,
+     0.014
+    ],
+    [
+     -0.1457,
+     0.0124
+    ],
+    [
+     -0.1587,
+     0.0154
+    ],
+    [
+     -0.1708,
+     0.0211
+    ],
+    [
+     -0.1551,
+     0.0106
+    ],
+    [
+     -0.1382,
+     0.0037
+    ],
+    [
+     -0.1235,
+     0.0012
+    ],
+    [
+     -0.1087,
+     -0.0003
+    ],
+    [
+     -0.095,
+     -0.0006
+    ],
+    [
+     -0.0813,
+     -0.0
+    ],
+    [
+     -0.0676,
+     -0.0007
+    ],
+    [
+     -0.0539,
+     -0.0006
+    ],
+    [
+     -0.0402,
+     -0.0011
+    ],
+    [
+     -0.0265,
+     -0.0009
+    ],
+    [
+     -0.007,
+     -0.0014
+    ],
+    [
+     0.0114,
+     0.0013
+    ]
+   ],
+   "r": [
+    [
+     -0.1736,
+     0.0225
+    ],
+    [
+     -0.1577,
+     0.012
+    ],
+    [
+     -0.1407,
+     0.0049
+    ],
+    [
+     -0.1258,
+     0.0024
+    ],
+    [
+     -0.111,
+     0.0009
+    ],
+    [
+     -0.0973,
+     0.0007
+    ],
+    [
+     -0.0836,
+     0.0009
+    ],
+    [
+     -0.0699,
+     0.0002
+    ],
+    [
+     -0.0562,
+     0.0003
+    ],
+    [
+     -0.0425,
+     -0.0002
+    ],
+    [
+     -0.0288,
+     0.0001
+    ],
+    [
+     -0.0091,
+     -0.0004
+    ],
+    [
+     0.0096,
+     0.0023
+    ],
+    [
+     0.0327,
+     0.0041
+    ],
+    [
+     0.0551,
+     0.0088
+    ],
+    [
+     0.0466,
+     0.0142
+    ],
+    [
+     0.0382,
+     0.0202
+    ],
+    [
+     0.0057,
+     0.0222
+    ],
+    [
+     -0.0267,
+     0.0289
+    ],
+    [
+     -0.0587,
+     0.0243
+    ],
+    [
+     -0.0921,
+     0.0245
+    ],
+    [
+     -0.1197,
+     0.0152
+    ],
+    [
+     -0.1482,
+     0.0136
+    ],
+    [
+     -0.1614,
+     0.0167
+    ],
+    [
+     -0.1736,
+     0.0224
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.332,
+   "slip_m_s": 0.227,
+   "lift_m": 0.0293,
+   "lowest_m": -0.0014
+  },
+  "seat_m": 0.065,
+  "sit_hips_m": 0.153
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y05_nekomata/work/y05_nekomata_bones_side.png"
+ ],
+ "glb": "assets/models/characters/y05_nekomata/char_spirit_y05_nekomata.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 1.052,
+  "centre": [
+   0.0189,
+   2.684
+  ]
+ },
+ "model_height_units": 3.7729,
+ "name": "Old Mother Nekomata",
+ "role": "Night customer"
+}
