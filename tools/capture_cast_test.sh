@@ -6,7 +6,7 @@ set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
 COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
-OUT="$ROOT/docs/screenshots/cast_test"
+OUT="$ROOT/${CAST_OUT:-docs/screenshots/cast_test}"  # (CAST_OUT: another folder, e.g. one per phase)
 RAW="$OUT/_raw"
 mkdir -p "$OUT" "$RAW" "$COPY"
 rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out "$ROOT/" "$COPY/"

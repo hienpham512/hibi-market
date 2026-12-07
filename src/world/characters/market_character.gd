@@ -159,10 +159,16 @@ func transform_to(to_animal: bool, instant: bool = false) -> void:
 		_puff.restart()
 
 
+## The face of this character's own act, the "special" action (CastCharacterData.special_face).
+var special_face: FaceExpression = FaceExpression.HAPPY
+
+
 ## Plays an action while standing (it ends when the character walks on, or with stop_action()).
 func play_action(name: StringName) -> void:
 	action = name
-	if ACTION_FACES.has(name):
+	if name == &"special":
+		set_expression(special_face)
+	elif ACTION_FACES.has(name):
 		set_expression(ACTION_FACES[name] as FaceExpression)
 	set_look(ACTION_LOOKS.get(name, Vector2.ZERO))
 

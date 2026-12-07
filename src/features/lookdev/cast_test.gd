@@ -55,7 +55,7 @@ func _ready() -> void:
 	add_child(world)
 	for old: MarketCharacter in [world.customer, world.customer_male, world.spirit]:  # the old placeholders out
 		old.queue_free()
-	cast = load_cast()
+	cast = load_cast(requested_groups())
 	for row: int in ceili(cast.size() / float(LINE_ROW)):
 		_build_chart(LINE_START + Vector3(0, 0, -LINE_BACK * row), mini(LINE_ROW, cast.size() - row * LINE_ROW))
 	_build_bench()
@@ -199,8 +199,17 @@ func set_stress(on: bool) -> void:
 		stress.append(c)
 
 
-## Every CastCharacterData in data/characters, in id order.
-static func load_cast() -> Array[CastCharacterData]:
+## The groups to show (user argument --cast-group=sf: the ids' first letters, c customers, s sellers, f farm
+## workers, x special, y spirits, h helpers, a animals); "" for everyone.
+static func requested_groups() -> String:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--cast-group="):
+			return arg.trim_prefix("--cast-group=")
+	return ""
+
+
+## Every CastCharacterData in data/characters (of `groups`, see requested_groups; "" for all), in id order.
+static func load_cast(groups: String = "") -> Array[CastCharacterData]:
 	var out: Array[CastCharacterData] = []
 	var files: PackedStringArray = ResourceLoader.list_directory(CHARACTERS)
 	var names: Array = Array(files)
@@ -208,7 +217,7 @@ static func load_cast() -> Array[CastCharacterData]:
 	for file: String in names:
 		if file.ends_with(".tres"):
 			var data := load(CHARACTERS.path_join(file)) as CastCharacterData
-			if data != null and data.model != null:
+			if data != null and data.model != null and (groups.is_empty() or groups.contains(file.left(1))):
 				out.append(data)
 	return out
 
@@ -226,6 +235,8 @@ func _character(data: CastCharacterData, at: Vector3) -> MarketCharacter:
 	c.model_scene = data.model
 	c.lighting = world.lighting
 	c.walk_speed = data.walk_speed_m_s
+	if not data.special_face.is_empty():
+		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
 	c.shadow_size = 0.42 * data.height_m
 	c.position = at
 	add_child(c)

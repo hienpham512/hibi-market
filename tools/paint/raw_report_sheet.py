@@ -1,7 +1,7 @@
 """The cast import report sheet: each raw Tripo model from the front with its measured chin line (red) and where the
 chin would be for its proportion class in docs/cast.md (green).
 
-  python3 tools/paint/raw_report_sheet.py PICTURE_DIR OUT.jpg
+  python3 tools/paint/raw_report_sheet.py PICTURE_DIR OUT.jpg   (the ids with a picture in PICTURE_DIR)
 Reads docs/screenshots/cast_test/data/import/<id>.json (blender tools/blender/cast_character.py -- --report ...).
 """
 import glob
@@ -31,7 +31,8 @@ def classes():
 def main():
     pics, out = sys.argv[1], sys.argv[2]
     cls = classes()
-    ids = sorted(os.path.basename(p)[:-5] for p in glob.glob(DATA + "/*.json"))
+    ids = sorted(os.path.basename(p)[:-5] for p in glob.glob(DATA + "/*.json")
+                 if os.path.exists(os.path.join(pics, os.path.basename(p)[:-5] + "_front.png")))
     w, h = 200, 280
     cols = 8
     rows = (len(ids) + cols - 1) // cols

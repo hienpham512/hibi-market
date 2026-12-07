@@ -33,6 +33,9 @@ const int NOSE = 10;
 const int EYES_SLEEPY = 11;
 const int EYE_LID = 12;
 const int MOUTH_SMILE = 13;
+// Where hair lies over the face seen from the front (white = the face shows), written by
+// tools/blender/cast_character.py; an empty cell (alpha 0) means no mask.
+const int FRINGE_MASK = 15;
 
 vec4 cell(int index, vec2 uv) {
 	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
@@ -81,6 +84,8 @@ void fragment() {
 	}
 	c = over(c, cell(BROWS, UV + vec2(0.0, brow_lift[e])));
 	c = over(c, cell(mouths[e], UV));
+	vec4 mask = cell(FRINGE_MASK, UV);
+	c.a *= mask.a > 0.5 ? mask.r : 1.0;
 	if (c.a < alpha_cut) {
 		discard;
 	}

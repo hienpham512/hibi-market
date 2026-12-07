@@ -34,7 +34,8 @@ import hibi_body as hb  # noqa: E402
 
 U = hb.U
 RAW = "art_source/characters/{id}/raw/{id}_raw.glb"
-OUT = "assets/models/characters/{id}/char_customer_{id}.glb"
+OUT = "assets/models/characters/{id}/char_{kind}_{id}.glb"  # (asset-pipeline 6.6: char_<type>_<id>.glb)
+KINDS = {"c": "customer", "s": "seller", "f": "farmer", "x": "special", "y": "spirit", "h": "helper", "a": "animal"}
 DATA = "docs/screenshots/cast_test/data"
 WORK = "art_source/characters/{id}/work"  # cleaned texture and the fitted-skeleton pictures (outside Godot: .gdignore)
 FACE_ATLAS = "face_{id}"  # each character its own painted face (tools/paint/paint_cards.py CAST_FACES)
@@ -85,10 +86,11 @@ def cast_md():
 #     docs/screenshots/cast_test/import_sheet.jpg.
 #   arms_below: the arms are measured only below this height (fraction of the model): a hat's brim wider than the
 #     arms was taken for them (Kaito, 7 Dec).
+#   turn: the face-on-the-back check is wrong for this model: do the opposite (Sanzo).
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
-    "c01_hana": {"narrow": 0.55, "face": (0.82, -0.01)},  # (the owner, 7 Dec: her face was too big for her head)
+    "c01_hana": {"narrow": 0.55},  # (her round-4 size cut, 0.82, is not needed with the face sized from the skin)
     "c02_kenta": {"triangles": 4500},
     "c03_mio": {"narrow": 0.55, "triangles": 4500},
     "c04_fumi": {"narrow": 0.55},
@@ -108,10 +110,30 @@ TUNE = {
     "c20_riku": {"crown": 0.92},
     "c21_emi": {"narrow": 0.55},
     "c22_goro": {"flatten": "eyes", "chin": 0.62, "beard": True},
+    # the sellers and farm workers (Phase A1, 7 Dec), from docs/screenshots/cast_a1/import_sheet.jpg
+    "s01_okane": {"narrow": 0.55, "chin": 0.69, "flatten": "eyes"},
+    "s02_momo": {"narrow": 0.55, "chin": 0.69},
+    "s03_shizu": {"narrow": 0.55},
+    "s07_benji": {"arms_below": 0.56},  # (his wide hair was taken for the arms)
+    "s08_kiku": {"narrow": 0.55, "chin": 0.7},  # (a hint: her braid down the front fooled the jaw)
+    "s10_sanzo": {"turn": True},
+    "s11_natsu": {"narrow": 0.55, "crown": 0.95},  # (her straw hat left out)
+    "s12_ishida": {"face_on_front": True, "face": (0.9, -0.1)},  # (modelled spectacles, low on his nose: eyes in them)
+    "f01_hiro": {"flatten": "eyes"},
+    "f02_ume": {"narrow": 0.55, "crown": 0.86, "flatten": "eyes"},
+    "f03_kazu": {"chin": 0.69, "beard": True, "flatten": "eyes", "face": (0.85, -0.07)},  # (the face is small between
+    # his white hair and beard)
+    "f04_nana": {"narrow": 0.55},
+    "f05_tama": {"narrow": 0.55, "flatten": "eyes"},
+    "f06_iwao": {"chin": 0.73, "beard": True},
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
-        for cid, v in cast_md().items() if cid[0] == "c"}
+        for cid, v in cast_md().items() if v.get("class")}  # (the human-shaped cast: a proportion class)
+
+
+def out_path(cid):
+    return OUT.format(id=cid, kind=KINDS[cid[0]])
 
 # poses for the cast test (Hibi Town's pixels, like hibi_body.hibi_action): looking over the stall, and buying
 LOOK_SECONDS, BUY_SECONDS = 0.9, 0.3
@@ -133,9 +155,247 @@ def cast_action(name):
         if hop:
             j["shift"] = (0.0, 0.9, 0.0)
             j["head"] = (0.0, 0.3, -0.4)
+    elif name in WORK_POSES:
+        for side in ("l", "r"):
+            arm(side, *WORK_POSES[name][side])
+        j["head"] = WORK_POSES[name].get("head", j["head"])
+        j["shift"] = WORK_POSES[name].get("shift", j["shift"])
+        j["bend"] = WORK_POSES[name].get("bend", 0.0)
     else:
         return ORIGINAL_ACTION(name)
     return j
+
+
+# The sellers' and farm workers' poses (asset-pipeline 6.5 and the owner's request, 7 Dec: sellers idle behind the
+# counter, serve, call out and wave; farm workers loop their work), in Hibi Town's pixels like the others: per arm
+# (elbow, hand) as (own right, up, forward) from the old shoulder (3.5, 20.3); "head" (tilt, lift, nod); "bend": the
+# spine bent forward (radians); "shift" moves the body.
+def _both(elbow, hand):
+    return {"r": (elbow, hand), "l": ((-elbow[0], elbow[1], elbow[2]), (-hand[0], hand[1], hand[2]))}
+
+
+WORK_POSES = {
+    # behind the counter: hands resting on it, a slow sway
+    "counter_a": _both((4.6, 16.8, 2.0), (2.6, 15.6, 6.0)),
+    "counter_b": dict(_both((4.6, 16.9, 2.1), (2.7, 15.7, 6.1)), head=(0.25, 0.0, 0.2), shift=(0.2, 0.1, 0.0)),
+    # serving: both hands out, palms up, then a little bow handing it over
+    "serve_a": _both((4.2, 17.6, 3.6), (2.2, 18.4, 7.4)),
+    "serve_b": dict(_both((4.0, 17.8, 4.4), (2.0, 18.2, 8.6)), head=(0.0, -0.3, 0.6), bend=0.12),
+    # calling out: the right hand cupped at the mouth, the left waving high, the head lifted
+    "call_a": {"r": ((4.6, 20.4, 4.0), (2.0, 24.6, 7.2)), "l": ((-6.4, 22.4, 0.4), (-8.0, 26.6, 0.6)), "head": (0.0, 0.4, -0.4)},
+    "call_b": {"r": ((4.6, 20.4, 4.0), (2.0, 24.6, 7.2)), "l": ((-6.4, 22.4, 0.4), (-9.2, 25.0, 0.8)), "head": (-0.2, 0.4, -0.4)},
+    # hoeing (Hiro) and chopping (Iwao): the tool up high in both hands, then down in front, bending
+    "hoe_up": dict({"r": ((4.4, 23.0, 3.0), (1.0, 27.0, 5.0)), "l": ((-4.4, 21.5, 3.0), (-1.0, 25.0, 5.5))}, head=(0.0, 0.2, -0.2)),
+    "hoe_down": dict({"r": ((4.2, 16.0, 3.5), (1.0, 12.5, 7.0)), "l": ((-4.2, 16.5, 3.0), (-1.0, 14.0, 6.5))}, bend=0.35, head=(0.0, -0.2, 0.5)),
+    "chop_up": dict({"r": ((5.0, 24.0, 1.5), (1.5, 29.0, 2.0)), "l": ((-5.0, 23.0, 1.5), (-1.5, 28.0, 2.5))}, head=(0.0, 0.3, -0.2)),
+    "chop_down": dict({"r": ((4.0, 17.0, 4.0), (1.0, 14.0, 8.0)), "l": ((-4.0, 17.5, 3.5), (-1.0, 15.0, 7.5))}, bend=0.25, head=(0.0, -0.2, 0.5)),
+    # planting rice (Ume): bent low, the right hand down to the water, the left holding the seedlings at the waist
+    "plant_a": dict({"r": ((4.0, 15.0, 4.0), (2.5, 9.0, 7.5)), "l": ((-4.2, 16.0, 3.0), (-2.0, 15.5, 6.0))}, bend=0.6, head=(0.0, -0.3, 0.4)),
+    "plant_b": dict({"r": ((4.2, 15.6, 3.4), (3.5, 12.0, 5.5)), "l": ((-4.2, 16.0, 3.0), (-2.0, 15.5, 6.0))}, bend=0.55, head=(0.0, -0.3, 0.4)),
+    # pruning (Kazu): reaching up to a branch, the other hand on the hip, looking up
+    "prune_a": {"r": ((5.0, 23.0, 3.0), (4.0, 28.0, 5.0)), "l": ((-6.0, 16.0, -1.0), (-3.6, 14.0, 0.5)), "head": (0.0, 0.5, -0.6)},
+    "prune_b": {"r": ((4.6, 23.2, 3.4), (3.0, 27.0, 6.0)), "l": ((-6.0, 16.0, -1.0), (-3.6, 14.0, 0.5)), "head": (0.2, 0.5, -0.6)},
+    # feeding the chickens (Nana): a bowl at the belly, the right hand scattering grain out
+    "feed_a": {"r": ((4.4, 16.6, 3.0), (1.8, 17.2, 6.0)), "l": ((-4.2, 16.4, 3.0), (-1.2, 16.8, 5.8)), "head": (0.0, -0.3, 0.4)},
+    "feed_b": {"r": ((5.4, 18.4, 4.0), (7.0, 17.0, 8.0)), "l": ((-4.2, 16.4, 3.0), (-1.2, 16.8, 5.8)), "head": (0.2, -0.1, 0.2)},
+    # stirring a pot (Tama): the left hand on the rim, the right going round
+    "stir_a": {"r": ((4.2, 16.8, 3.0), (1.2, 15.4, 6.8)), "l": ((-4.4, 16.2, 3.0), (-2.4, 15.2, 6.4)), "head": (0.0, -0.3, 0.4)},
+    "stir_b": {"r": ((4.4, 16.6, 2.6), (2.6, 15.0, 5.6)), "l": ((-4.4, 16.2, 3.0), (-2.4, 15.2, 6.4)), "head": (0.0, -0.3, 0.4)},
+    "stir_c": {"r": ((4.0, 16.8, 3.4), (1.6, 14.8, 7.6)), "l": ((-4.4, 16.2, 3.0), (-2.4, 15.2, 6.4)), "head": (0.0, -0.3, 0.4)},
+}
+# Each character's own act (the owner, 7 Dec: "each character has its own personality and act"), from cast.md:
+# poses in the same terms as WORK_POSES, and the face it shows (MarketCharacter.FaceExpression's name).
+_HIP_L = ((-6.0, 16.0, -1.0), (-3.6, 14.0, 0.5))  # the left hand on the hip
+_DOWN_L = ((-4.8, 16.4, -0.35), (-5.25, 13.0, 0.7))  # the left arm hanging
+SPECIAL_POSES = {
+    # Hana, the bright schoolgirl, sees the sweets: hands clasped by her cheek, then a happy little hop
+    "hana_a": {"r": ((4.6, 18.6, 3.4), (2.0, 22.6, 6.4)), "l": ((-3.6, 18.0, 4.0), (0.8, 22.2, 6.8)),
+               "head": (0.4, 0.1, 0.0)},
+    "hana_b": {"r": ((4.6, 18.8, 3.4), (2.0, 22.8, 6.4)), "l": ((-3.6, 18.2, 4.0), (0.8, 22.4, 6.8)),
+               "head": (-0.3, 0.3, -0.2), "shift": (0.0, 0.6, 0.0)},
+    # Kenta, the boy who always runs: crouched ready with fists up, then a jump punching the air
+    "kenta_a": dict(_both((5.0, 17.6, 1.0), (3.0, 19.0, 4.0)), head=(0.0, -0.1, 0.3), bend=0.15),
+    "kenta_b": {"r": ((6.2, 23.6, 0.8), (4.6, 29.0, 1.0)), "l": ((-5.0, 17.6, 1.0), (-3.0, 19.0, 4.0)),
+                "head": (0.0, 0.5, -0.5), "shift": (0.0, 0.9, 0.0)},
+    # Mio, the shy little girl: hides her face behind her hands, then peeks out over them
+    "mio_a": dict(_both((4.4, 20.8, 5.0), (1.4, 26.0, 8.0)), head=(0.0, -0.3, 0.4)),
+    "mio_b": dict(_both((4.4, 19.4, 4.6), (1.8, 23.0, 7.6)), head=(0.4, 0.2, 0.0)),
+    # Grandma Fumi, who knows every recipe: the basket on her left arm, wagging a finger as she explains
+    "fumi_a": {"r": ((5.0, 18.6, 3.0), (3.6, 22.0, 6.4)), "l": ((-5.0, 16.4, 1.0), (-4.2, 15.6, 4.0)),
+               "head": (0.3, 0.0, 0.2), "bend": 0.08},
+    "fumi_b": {"r": ((5.0, 18.6, 3.0), (4.8, 22.2, 6.0)), "l": ((-5.0, 16.4, 1.0), (-4.2, 15.6, 4.0)),
+               "head": (0.1, 0.0, 0.2), "bend": 0.08},
+    # Yui, the busy young mother: reaching back over her shoulder to pat the baby, bouncing it gently
+    "yui_a": {"r": ((6.6, 20.6, 1.0), (4.6, 22.4, -2.4)), "l": ((-4.4, 17.6, 2.6), (-1.6, 19.0, 4.6)),
+              "head": (0.4, 0.0, 0.0)},
+    "yui_b": {"r": ((6.6, 20.8, 1.0), (4.6, 22.8, -2.4)), "l": ((-4.4, 17.8, 2.6), (-1.6, 19.2, 4.6)),
+              "head": (0.5, 0.1, -0.1), "shift": (0.0, 0.3, 0.0)},
+    # Sota, saving for a fishing rod: dreams of it, the rod drawn back over his shoulder, then cast out far
+    "sota_a": {"r": ((6.4, 21.6, 0.5), (4.0, 25.0, 1.0)), "l": ((-3.0, 19.6, 3.0), (2.4, 23.4, 2.0)),
+               "head": (0.0, 0.3, -0.2)},
+    "sota_b": {"r": ((4.6, 18.6, 4.4), (2.0, 19.0, 8.4)), "l": ((-3.4, 18.2, 4.2), (0.6, 18.4, 7.8)),
+               "head": (0.0, 0.4, -0.4), "bend": 0.1},
+    # Old Tetsu tells his fishing stories: hands spread wide for the one that got away, then even wider
+    "tetsu_a": dict(_both((6.2, 18.6, 2.6), (9.0, 19.0, 4.6)), head=(0.2, 0.2, -0.1)),
+    "tetsu_b": dict(_both((6.6, 18.8, 2.2), (10.0, 19.4, 3.8)), head=(-0.2, 0.4, -0.3), shift=(0.0, 0.2, 0.0)),
+    # Kaito, the merchant who buys in bulk: counting on his fingers, then a big sweep of the arm, "all of it"
+    "kaito_a": {"r": ((3.6, 17.0, 3.4), (0.4, 18.4, 6.6)), "l": ((-3.4, 16.8, 3.4), (-1.0, 18.0, 6.4)),
+                "head": (0.0, -0.3, 0.5)},
+    "kaito_b": {"r": ((6.6, 19.6, 3.0), (9.4, 20.4, 5.4)), "l": ((-3.4, 16.8, 3.4), (-1.0, 18.0, 6.4)),
+                "head": (0.3, 0.3, -0.2)},
+    # Sakura, the painter: framing the river between her fingers, tilting her head to find the view
+    "sakura_a": {"r": ((5.0, 21.0, 4.0), (2.6, 26.0, 7.6)), "l": ((-5.0, 20.4, 4.0), (-2.6, 24.0, 7.6)),
+                 "head": (0.3, 0.2, 0.0)},
+    "sakura_b": {"r": ((5.0, 20.6, 4.2), (2.8, 25.4, 7.8)), "l": ((-5.0, 20.8, 4.2), (-2.4, 24.6, 7.8)),
+                 "head": (-0.3, 0.2, 0.0), "shift": (0.2, 0.0, 0.0)},
+    # Ren, the street musician: playing his bamboo flute held out to the right, swaying with the tune
+    "ren_a": {"r": ((6.6, 19.8, 2.6), (5.4, 23.8, 6.0)), "l": ((-3.6, 20.2, 4.6), (0.6, 24.2, 7.6)),
+              "head": (0.4, 0.0, 0.1)},
+    "ren_b": {"r": ((6.6, 20.0, 2.6), (5.4, 24.0, 6.0)), "l": ((-3.6, 20.4, 4.6), (0.6, 24.4, 7.6)),
+              "head": (0.2, 0.2, -0.1), "shift": (-0.3, 0.0, 0.0)},
+    # Daichi, the carpenter: holding a nail with the left hand, the hammer up by his head, then down on it
+    "daichi_a": {"r": ((6.4, 22.0, 1.5), (5.0, 25.5, 3.5)), "l": ((-4.2, 16.6, 3.4), (-1.4, 16.0, 7.0)),
+                 "head": (0.0, -0.3, 0.5), "bend": 0.15},
+    "daichi_b": {"r": ((5.0, 18.0, 4.0), (2.4, 16.4, 7.6)), "l": ((-4.2, 16.6, 3.4), (-1.4, 16.0, 7.0)),
+                 "head": (0.0, -0.3, 0.6), "bend": 0.2},
+    # Akane, the shrine maiden: sweeping the ground with a broom, the left hand above the right, side to side
+    "akane_a": {"r": ((4.6, 16.0, 2.6), (2.5, 14.4, 6.4)), "l": ((-4.0, 17.6, 2.6), (-1.0, 18.2, 5.0)),
+                "head": (0.2, -0.3, 0.4), "bend": 0.15},
+    "akane_b": {"r": ((4.8, 16.0, 2.4), (5.0, 14.0, 5.0)), "l": ((-3.8, 17.6, 2.8), (1.0, 18.0, 5.0)),
+                "head": (-0.2, -0.3, 0.4), "bend": 0.15, "shift": (0.3, 0.0, 0.0)},
+    # Shun, the quiet young monk: palms together before the chest, then a slow deep bow
+    "shun_a": dict(_both((3.8, 16.8, 3.2), (0.45, 19.8, 5.4)), head=(0.0, -0.2, 0.3)),
+    "shun_b": dict(_both((3.8, 16.8, 3.2), (0.45, 19.8, 5.4)), head=(0.0, -0.4, 0.5), bend=0.4),
+    # Chiyo, the elegant lady: hiding a laugh behind her sleeve, the other hand under her elbow, shoulders shaking
+    "chiyo_a": {"r": ((4.4, 20.2, 4.6), (1.2, 24.0, 7.4)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+                "head": (0.4, -0.1, 0.2)},
+    "chiyo_b": {"r": ((4.4, 20.2, 4.6), (1.2, 23.8, 7.4)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+                "head": (0.3, 0.1, 0.0), "shift": (0.0, 0.25, 0.0)},
+    # Haru, the tired pilgrim: both hands resting on his staff, then wiping his brow with the left
+    "haru_a": {"r": ((4.4, 17.4, 4.0), (0.6, 19.0, 7.0)), "l": ((-4.0, 17.0, 4.0), (-0.6, 18.0, 7.0)),
+               "head": (0.0, -0.2, 0.3), "bend": 0.2},
+    "haru_b": {"r": ((4.4, 17.4, 4.0), (1.0, 18.6, 7.0)), "l": ((-4.6, 21.5, 4.0), (-2.0, 27.0, 6.8)),
+               "head": (-0.1, 0.2, -0.1), "bend": 0.1},
+    # Kotaro, the sumo apprentice: crouched with his hands on his thighs, then up flexing both arms
+    "kotaro_a": dict(_both((5.6, 15.6, 1.0), (4.4, 11.8, 3.0)), head=(0.0, 0.1, -0.1), bend=0.3),
+    "kotaro_b": dict(_both((7.4, 20.6, 0.6), (6.6, 24.8, 1.2)), head=(0.0, 0.3, -0.3), shift=(0.0, 0.3, 0.0)),
+    # Nao, the quiet poet: tapping his chin, looking aside for the next line of his haiku
+    "nao_a": {"r": ((4.4, 18.6, 4.0), (1.6, 22.6, 7.0)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+              "head": (0.4, 0.3, -0.2)},
+    "nao_b": {"r": ((4.4, 18.8, 4.0), (1.6, 23.0, 7.0)), "l": ((-4.2, 17.0, 3.0), (2.0, 17.4, 5.0)),
+              "head": (-0.3, 0.3, -0.3)},
+    # Midori-sensei, the strict kind teacher: pushing up her spectacles, then a finger raised to correct
+    "midori_a": {"r": ((4.2, 21.6, 4.8), (0.8, 26.6, 7.6)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)),
+                 "head": (0.0, 0.1, 0.1)},
+    "midori_b": {"r": ((5.4, 20.4, 2.8), (4.6, 25.0, 4.2)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)),
+                 "head": (0.3, 0.2, -0.1)},
+    # Riku, the town clerk on his lunch break: reading his notebook, then ticking something off
+    "riku_a": dict(_both((4.2, 18.6, 3.8), (1.6, 20.4, 7.2)), head=(0.0, -0.3, 0.4)),
+    "riku_b": {"r": ((4.4, 18.0, 4.0), (1.0, 19.6, 7.8)), "l": ((-4.2, 18.6, 3.8), (-1.6, 20.4, 7.2)),
+               "head": (0.2, -0.3, 0.5)},
+    # Goro, the grumpy woodcutter: arms crossed, turning his head away with a huff, then a sideways glance back
+    "goro_a": {"r": ((4.6, 17.4, 3.0), (-2.0, 18.4, 5.2)), "l": ((-4.6, 17.2, 3.0), (2.0, 17.8, 5.0)),
+               "head": (0.5, -0.1, 0.4)},
+    "goro_b": {"r": ((4.6, 17.6, 3.0), (-2.0, 18.6, 5.2)), "l": ((-4.6, 17.4, 3.0), (2.0, 18.0, 5.0)),
+               "head": (-0.3, 0.2, 0.0), "shift": (0.0, 0.2, 0.0)},
+    # Little Asa, running her sick father's errands: clutching the coin purse at her chest, then a brave fist
+    "asa_a": dict(_both((3.8, 17.4, 3.0), (0.6, 18.6, 5.4)), head=(0.0, -0.3, 0.5)),
+    "asa_b": {"r": ((5.6, 18.0, 2.0), (4.6, 22.0, 3.5)), "l": ((-3.8, 17.4, 3.0), (-0.6, 18.6, 5.4)),
+              "head": (0.0, 0.3, -0.3), "shift": (0.0, 0.3, 0.0)},
+    # Yoshi, the shy noble boy: fidgeting with his hands low in front, then a small, shy bow
+    "yoshi_a": dict(_both((4.4, 16.0, 2.4), (1.0, 15.0, 5.2)), head=(0.3, -0.4, 0.5)),
+    "yoshi_b": dict(_both((4.4, 16.2, 2.4), (0.8, 15.4, 5.4)), head=(0.1, -0.4, 0.6), bend=0.25),
+    # Okane-san gives everyone an extra daikon: holding it out, up, generous
+    "okane_a": {"r": ((4.6, 19.0, 4.0), (3.0, 21.5, 8.5)), "l": _HIP_L, "head": (0.3, 0.2, 0.0)},
+    "okane_b": {"r": ((4.8, 20.0, 4.0), (3.4, 23.0, 8.4)), "l": _HIP_L, "head": (0.3, 0.3, -0.1), "shift": (0.0, 0.3, 0.0)},
+    # Shizu pours tea: the pot tilting over the cup, a small bow
+    "shizu_a": {"r": ((4.2, 17.4, 3.4), (1.6, 18.6, 6.8)), "l": ((-4.0, 17.0, 3.2), (-1.2, 17.6, 6.4)), "head": (0.0, -0.2, 0.4)},
+    "shizu_b": {"r": ((4.2, 17.0, 3.8), (2.2, 17.2, 7.6)), "l": ((-4.0, 17.0, 3.2), (-1.2, 17.6, 6.4)), "head": (0.0, -0.3, 0.6), "bend": 0.1},
+    # Jiro, up before dawn: a big yawn and a stretch
+    "jiro_a": {"r": ((6.0, 23.5, 0.5), (3.0, 28.5, 0.5)), "l": ((-6.0, 23.5, 0.5), (-3.0, 28.5, 0.5)), "head": (0.0, 0.5, -0.6)},
+    "jiro_b": {"r": ((4.6, 20.4, 4.0), (2.0, 24.6, 7.2)), "l": _DOWN_L, "head": (0.2, 0.2, -0.2)},
+    # Ryo, proud of his broth: arms crossed, chin up
+    "ryo_a": {"r": ((4.6, 17.6, 3.0), (-2.0, 18.6, 5.2)), "l": ((-4.6, 17.4, 3.0), (2.0, 18.0, 5.0)), "head": (0.0, 0.3, -0.3)},
+    "ryo_b": {"r": ((4.6, 17.6, 3.0), (-2.0, 18.6, 5.2)), "l": ((-4.6, 17.4, 3.0), (2.0, 18.0, 5.0)), "head": (0.0, 0.1, 0.3)},
+    # Masa's booming voice: both hands cupped at the mouth, leaning into it
+    "masa_a": dict(_both((4.4, 20.6, 4.2), (1.4, 24.6, 7.4)), head=(0.0, 0.5, -0.5)),
+    "masa_b": dict(_both((4.4, 20.4, 4.6), (1.4, 24.2, 7.8)), head=(0.0, 0.3, -0.2), bend=0.15),
+    # Benji fans the charcoal and hums: the fan low in front, the head swaying
+    "benji_a": {"r": ((4.6, 16.4, 3.0), (3.0, 14.0, 7.0)), "l": _HIP_L, "head": (0.4, 0.0, 0.0)},
+    "benji_b": {"r": ((4.8, 16.6, 3.0), (5.0, 15.0, 6.0)), "l": _HIP_L, "head": (-0.4, 0.0, 0.0)},
+    # Kiku paints an umbrella: held in the left hand, brush strokes with the right
+    "kiku_a": {"r": ((4.2, 18.4, 3.6), (1.8, 20.6, 7.2)), "l": ((-3.6, 17.2, 3.6), (-1.0, 18.6, 6.8)), "head": (0.0, -0.3, 0.5)},
+    "kiku_b": {"r": ((4.2, 17.8, 3.8), (2.6, 17.6, 7.6)), "l": ((-3.6, 17.2, 3.6), (-1.0, 18.6, 6.8)), "head": (0.1, -0.3, 0.5)},
+    # Sanzo, a little forgetful: scratching his head, puzzled
+    "sanzo_a": {"r": ((7.4, 24.2, 1.6), (5.2, 29.6, 2.6)), "l": _DOWN_L, "head": (0.4, 0.0, 0.2)},
+    "sanzo_b": {"r": ((7.4, 24.2, 1.6), (6.0, 29.2, 1.8)), "l": _DOWN_L, "head": (0.5, 0.0, 0.2)},
+    # Ishida counts everything twice: the abacus in the left hand, the right finger tapping
+    "ishida_a": {"r": ((3.6, 16.8, 3.4), (1.4, 17.2, 6.8)), "l": ((-3.0, 16.4, 3.6), (-0.8, 16.6, 6.6)), "head": (0.0, -0.3, 0.5)},
+    "ishida_b": {"r": ((3.6, 16.6, 3.4), (1.6, 16.6, 6.8)), "l": ((-3.0, 16.4, 3.6), (-0.8, 16.6, 6.6)), "head": (0.0, -0.3, 0.5)},
+    # Hiro sings while he works: a hand on the heart, the other out, swaying
+    "hiro_a": {"r": ((4.6, 17.0, 3.0), (1.2, 19.2, 5.0)), "l": ((-6.4, 19.0, 1.0), (-9.0, 19.5, 2.0)), "head": (0.4, 0.3, -0.3)},
+    "hiro_b": {"r": ((4.6, 17.0, 3.0), (1.2, 19.2, 5.0)), "l": ((-6.4, 19.6, 1.0), (-9.0, 20.5, 2.0)), "head": (-0.4, 0.3, -0.3)},
+    # Ume, steady and patient: wiping her brow
+    "ume_a": {"r": ((4.6, 21.5, 4.0), (2.0, 27.0, 6.8)), "l": _HIP_L, "head": (0.0, 0.1, 0.0)},
+    "ume_b": {"r": ((4.8, 21.5, 4.0), (3.4, 27.0, 6.4)), "l": _HIP_L, "head": (0.1, 0.1, 0.0)},
+    # Kazu talks to the persimmon trees: an open palm, the other hand behind his back, looking up
+    "kazu_a": {"r": ((5.0, 18.6, 4.0), (5.6, 20.4, 8.0)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)), "head": (0.2, 0.4, -0.4)},
+    "kazu_b": {"r": ((4.6, 19.0, 4.4), (3.8, 19.8, 8.4)), "l": ((-4.6, 15.4, -2.0), (-1.4, 14.6, -3.4)), "head": (-0.1, 0.4, -0.4)},
+    # Nana names every chicken: hugging one, rocking
+    "nana_a": dict(_both((4.6, 17.0, 3.6), (0.8, 17.0, 6.4)), head=(0.4, -0.2, 0.4)),
+    "nana_b": dict(_both((4.6, 17.2, 3.6), (0.8, 17.2, 6.4)), head=(-0.4, -0.2, 0.4), shift=(0.2, 0.0, 0.0)),
+    # Tama, round and warm: a hearty laugh, hands on the tummy, bouncing
+    "tama_a": dict(_both((5.0, 15.8, 2.8), (2.4, 14.6, 5.4)), head=(0.0, 0.5, -0.7)),
+    "tama_b": dict(_both((5.0, 16.2, 2.8), (2.4, 15.0, 5.4)), head=(0.0, 0.4, -0.5), shift=(0.0, 0.4, 0.0)),
+    # Iwao, the silent gentle giant: hands on the small of his back, a slow stretch, then a quiet nod
+    "iwao_a": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, 0.4, -0.5), bend=-0.18),
+    "iwao_b": dict(_both((5.2, 16.2, -2.0), (2.0, 15.4, -3.6)), head=(0.0, -0.2, 0.5)),
+}
+WORK_POSES.update(SPECIAL_POSES)
+# per character: (poses in turn, seconds each, face); Genzo, Emi, Momo, Toshi and Natsu use Hibi Town's drink,
+# dance, eat, pray and cheer
+SPECIALS = {
+    "c01_hana": (["hana_a", "hana_b"], 0.35, "HAPPY"), "c02_kenta": (["kenta_a", "kenta_b"], 0.3, "HAPPY"),
+    "c03_mio": (["mio_a", "mio_b"], 0.6, "HAPPY"), "c04_fumi": (["fumi_a", "fumi_b"], 0.3, "TALKING_A"),
+    "c05_genzo": (["drink_low", "drink_sip", "drink_sip"], 0.7, "SLEEPY"),
+    "c06_yui": (["yui_a", "yui_b"], 0.5, "HAPPY"),
+    "c07_sota": (["sota_a", "sota_b"], 0.5, "NEUTRAL"), "c08_tetsu": (["tetsu_a", "tetsu_b"], 0.5, "TALKING_A"),
+    "c09_kaito": (["kaito_a", "kaito_b"], 0.45, "TALKING_A"), "c10_sakura": (["sakura_a", "sakura_b"], 0.7, "HAPPY"),
+    "c11_ren": (["ren_a", "ren_b"], 0.4, "HAPPY"), "c12_daichi": (["daichi_a", "daichi_b"], 0.25, "HAPPY"),
+    "c13_akane": (["akane_a", "akane_b"], 0.45, "NEUTRAL"), "c14_shun": (["shun_a", "shun_b"], 0.9, "SLEEPY"),
+    "c15_chiyo": (["chiyo_a", "chiyo_b"], 0.3, "HAPPY"), "c16_haru": (["haru_a", "haru_b"], 0.8, "WORRIED"),
+    "c17_kotaro": (["kotaro_a", "kotaro_b"], 0.45, "HAPPY"), "c18_nao": (["nao_a", "nao_b"], 0.7, "NEUTRAL"),
+    "c19_midori": (["midori_a", "midori_b"], 0.5, "TALKING_A"), "c20_riku": (["riku_a", "riku_b"], 0.5, "NEUTRAL"),
+    "c21_emi": (["dance_a", "dance_b"], 0.4, "HAPPY"), "c22_goro": (["goro_a", "goro_b"], 0.8, "NEUTRAL"),
+    "c23_asa": (["asa_a", "asa_b"], 0.5, "HAPPY"), "c24_yoshi": (["yoshi_a", "yoshi_b"], 0.8, "WORRIED"),
+    "s01_okane": (["okane_a", "okane_b"], 0.4, "HAPPY"), "s02_momo": (["eat_hold", "eat_bite"], 0.5, "HAPPY"),
+    "s03_shizu": (["shizu_a", "shizu_b"], 0.7, "SLEEPY"), "s04_jiro": (["jiro_a", "jiro_b"], 0.8, "SLEEPY"),
+    "s05_ryo": (["ryo_a", "ryo_b"], 0.8, "HAPPY"), "s06_masa": (["masa_a", "masa_b"], 0.35, "TALKING_A"),
+    "s07_benji": (["benji_a", "benji_b"], 0.3, "HAPPY"), "s08_kiku": (["kiku_a", "kiku_b"], 0.45, "NEUTRAL"),
+    "s09_toshi": (["pray"], 1.0, "SLEEPY"), "s10_sanzo": (["sanzo_a", "sanzo_b"], 0.35, "WORRIED"),
+    "s11_natsu": (["cheer_a", "cheer_b"], 0.3, "HAPPY"), "s12_ishida": (["ishida_a", "ishida_b"], 0.2, "NEUTRAL"),
+    "f01_hiro": (["hiro_a", "hiro_b"], 0.5, "HAPPY"), "f02_ume": (["ume_a", "ume_b"], 0.5, "NEUTRAL"),
+    "f03_kazu": (["kazu_a", "kazu_b"], 0.6, "TALKING_A"), "f04_nana": (["nana_a", "nana_b"], 0.6, "HAPPY"),
+    "f05_tama": (["tama_a", "tama_b"], 0.25, "HAPPY"), "f06_iwao": (["iwao_a", "iwao_b"], 0.9, "SLEEPY"),
+}
+# Per group, the actions on top of the shared ones (wave, look, buy): (poses in turn, seconds each)
+SELLER_ACTIONS = {"idle_counter": (["counter_a", "counter_b"], 1.2), "serve": (["serve_a", "serve_b", "serve_b"], 0.35),
+                  "call_out": (["call_a", "call_b"], 0.35)}
+WORK_ACTIONS = {"f01_hiro": (["hoe_up", "hoe_down"], 0.45), "f02_ume": (["plant_a", "plant_b"], 0.5),
+                "f03_kazu": (["prune_a", "prune_b"], 0.6), "f04_nana": (["feed_a", "feed_b"], 0.4),
+                "f05_tama": (["stir_a", "stir_b", "stir_c"], 0.3), "f06_iwao": (["chop_up", "chop_down"], 0.55)}
+
+
+def group_actions(cid):
+    """The shared actions plus the group's own (sellers: idle_counter, serve, call_out; farm workers: work)."""
+    acts = dict(BASE_ACTIONS)
+    if cid[0] == "s":
+        acts.update(SELLER_ACTIONS)
+    if cid in WORK_ACTIONS:
+        acts["work"] = WORK_ACTIONS[cid]
+    if cid in SPECIALS:
+        acts["special"] = SPECIALS[cid][:2]
+    return acts
 
 
 # The walk with bent knees and elbows (the owner, 6 Dec: "the walking is too straight, there are no knees or
@@ -187,9 +447,16 @@ def leg_ik(rig, side, ankle):
 
 
 def cast_set_pose(rig, j):
-    """Hibi Town's poses, then (standing, for a narrow stance) the feet brought in toward the middle, each foot
-    keeping the way it pointed."""
+    """Hibi Town's poses, then the spine bent forward (j["bend"], radians: the arms and head go with it), then
+    (standing, for a narrow stance) the feet brought in toward the middle, each foot keeping the way it pointed."""
     ORIGINAL_SET_POSE(rig, j)
+    if j.get("bend"):
+        from mathutils import Matrix
+        bpy.context.view_layer.update()
+        pb = rig.pose.bones["spine"]
+        head = pb.head.copy()
+        pb.matrix = Matrix.Translation(head) @ Matrix.Rotation(j["bend"], 4, "X") @ Matrix.Translation(-head) @ pb.matrix
+        bpy.context.view_layer.update()
     k = STANCE_NARROW[0]
     if k >= 1.0 or j["shift"][1] < -2.0:
         return
@@ -208,8 +475,9 @@ ORIGINAL_POSE = hb.hibi_pose
 hb.hibi_pose = cast_pose
 ORIGINAL_ACTION = hb.hibi_action
 hb.hibi_action = cast_action
-hb.ACTIONS = {"wave": hb.ACTIONS["wave"], "look": (["look_a", "look_b"], LOOK_SECONDS),
-              "buy": (["buy_a", "buy_b"], BUY_SECONDS)}
+BASE_ACTIONS = {"wave": hb.ACTIONS["wave"], "look": (["look_a", "look_b"], LOOK_SECONDS),
+                "buy": (["buy_a", "buy_b"], BUY_SECONDS)}
+hb.ACTIONS = dict(BASE_ACTIONS)
 
 
 # --- 1 and 2: load, report, clean -------------------------------------------------------------------------------
@@ -260,7 +528,8 @@ def load(cid, rep):
     obj.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     rep["raw"]["facing"] = face_front(obj)
-    if skin_behind(obj):  # the face is on the back: the feet were fooled (Chiyo's umbrella)
+    if skin_behind(obj) != bool(CAST.get(cid, {}).get("turn")):  # the face is on the back: the feet were fooled
+        # (Chiyo's umbrella); or CAST says the check is fooled (Sanzo's long grey hair down his back reads as skin)
         obj.rotation_mode = "XYZ"
         obj.rotation_euler = (0.0, 0.0, math.pi)
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
@@ -415,6 +684,9 @@ def is_skin(c):
 
 # --- 3: joints ---------------------------------------------------------------------------------------------------
 
+SHOULDER_MAX = 0.15  # of the height (the day customers measure 0.07-0.146)
+
+
 def measure(co, tree, arms_below=None):
     """Joints of a T-posed figure (height 1, feet at 0, facing -Y, its right at -X), by slicing the mesh. The arms
     are looked for below `arms_below` when given (a hat's brim is wider than them)."""
@@ -440,6 +712,9 @@ def measure(co, tree, arms_below=None):
         if len(ys) < 2 or max(ys) - front0 > 0.06:
             shoulder_x = max(0.08 * tip, a - 0.01)
             break
+    # never further out than this (wide kimono sleeves hanging under the arm read as torso: the shoulder landed half way
+    # along the sleeve and the arms came only half down, Toshi and Ume, 7 Dec)
+    shoulder_x = min(shoulder_x, SHOULDER_MAX)
     # the wrist: where a sleeve ends (the slice thins sharply toward the tip), else a fifth of the arm from the tip
     wrist_x = tip - 0.2 * (tip - shoulder_x)
     prof = [(a, thick(sl(a, a + 0.008))) for a in np.arange(tip - 0.012, shoulder_x + 0.4 * (tip - shoulder_x), -0.004)]
@@ -603,10 +878,15 @@ def face_region(tex, j, s, chin_at=None):
         chin = jaw_step(tex, chin, s) or chin
     j["neck_z"] = chin / s
     cx = float(np.median([(r[1] + r[2]) / 2 for r in face])) if face else 0.0
-    return {"width": width, "chin": chin, "cx": cx, "top": max(r[0] for r in face) if face else chin + width}
+    return {"width": width, "chin": chin, "cx": cx, "top": max(r[0] for r in face) if face else chin + width,
+            "skin_ref": j["skin"], "rows": face}
 
 
-FACE_CARD_WIDTH = 0.85  # of the head's widest
+FACE_CARD_WIDTH = 0.85  # of the head's widest: the card at most this wide
+FACE_MIN_WIDTH = 0.6    # and at least this
+FACE_SKIN_WIDTH = 1.25  # x the bare skin's width at the eyes
+EYE_IN_SKIN = 0.45      # the eyes this far up the bare face (chin to hairline)
+EYE_LOW, EYE_HIGH = 0.23, 0.3  # in head heights above the chin (D47: low anime eyes, ~0.27)
 EYE_LINE = 0.27         # the eyes' height above the chin, in head heights (the owner, 7 Dec: "lower on the head, anime look")
 
 
@@ -631,11 +911,20 @@ def head_size(body, region, j, s, crown):
 def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False):
     """The face card: a grid projected onto the face from the front, on the bare skin where a ray meets skin behind
     hair (a fringe stays in front of the brows), slightly in front of it; bound to the head bone."""
-    # fitted to the head, not to the bare skin (bald scalps and ears made it too wide, hair over the cheeks too
-    # narrow): the card is as wide as the head at eye level, the eyes (the card's middle) a little over a third of
-    # the way up the head from the chin, as big low anime eyes sit; the mouth then lands just under them
-    w = region["head_width"] * FACE_CARD_WIDTH * size_k
-    cx, cz = region["cx"], region["chin"] + region["head_height"] * (EYE_LINE + lift_k)
+    # fitted to the face itself (the owner, 7 Dec: "the face position and size need to fit the head"): the silhouette
+    # with all its hair made big-haired faces too big and too high. The eyes sit a little under half way from the
+    # chin to where the bare skin ends (the hairline, a hat's brim; a bald scalp counts up to 0.7 of the head), kept
+    # between EYE_LOW and EYE_HIGH of the head; the card is FACE_SKIN_WIDTH x the bare skin's width at the eyes,
+    # kept between FACE_MIN_WIDTH and FACE_CARD_WIDTH of the head's.
+    H, chin = region["head_height"], region["chin"]
+    top = min(region["top"], chin + 0.7 * H)
+    eye = float(np.clip(EYE_IN_SKIN * (top - chin), EYE_LOW * H, EYE_HIGH * H))
+    cx, cz = region["cx"], chin + eye + lift_k * H
+    rows = region.get("rows") or []
+    near = min(rows, key=lambda r: abs(r[0] - (chin + eye)), default=None)
+    skin_w = (near[2] - near[1]) if near else region["width"]
+    w = float(np.clip(FACE_SKIN_WIDTH * skin_w, FACE_MIN_WIDTH * region["head_width"],
+                      FACE_CARD_WIDTH * region["head_width"])) * size_k
     seg = 10
     mesh = bpy.data.meshes.new("Face")
     obj = bpy.data.objects.new("Face", mesh)
@@ -682,11 +971,61 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False):
                 loop[uvl].uv = q[1]
     bm.to_mesh(mesh)
     bm.free()
+    if not on_front:
+        write_fringe_mask(cid, tex, cx, cz, w, region["skin_flat"] if "skin_flat" in region else region["skin_ref"])
     mesh.materials.append(face_material(cid))
     obj.parent = rig
     obj.vertex_groups.new(name="head").add(range(len(mesh.vertices)), 1.0, "REPLACE")
     obj.modifiers.new("Rig", "ARMATURE").object = rig
     return obj, {"width_m": w, "centre": [cx, cz]}
+
+
+MASK_CELL = 15  # the face atlas's spare cell (4 x 4; face_layers.gdshader FRINGE_MASK)
+
+
+def write_fringe_mask(cid, tex, cx, cz, w, skin_ref, n=64):
+    """Where hair lies over the face, seen from the front, as a mask in the face atlas's spare cell: the face shader
+    hides the painted face there, so a fringe always stays in front of the brows and eyes (the owner, 7 Dec: "still
+    the hair in front"), even though the card is drawn a little toward the camera. White = face shows."""
+    ref = np.asarray(skin_ref)
+    m = np.ones((n, n))
+    for jj in range(n):
+        for ii in range(n):
+            xx, zz = cx + ((ii + 0.5) / n - 0.5) * w, cz + ((jj + 0.5) / n - 0.5) * w
+            hs = tex.hits(Vector((xx, -2.0, zz)), Vector((0, 1, 0)), most=1)
+            if not hs:
+                continue  # (off the head: nothing to hide)
+            c = np.asarray(tex.colour(*tex.uv_at(hs[0][1], hs[0][0])))
+            # the first thing seen is not the face's skin: hair, a hat's brim, a beard (Tripo paints the head under
+            # a fringe in the hair's colour, so "skin behind the hair" cannot be asked)
+            if float(np.abs(c - ref).max()) > 0.2:
+                m[jj, ii] = 0.0
+
+    def grow(a, hide):  # 3 x 3 min (hide=True: hidden grows) or max
+        p_ = np.pad(a, 1, mode="edge")
+        st = np.stack([p_[y:y + n, x:x + n] for y in range(3) for x in range(3)])
+        return st.min(0) if hide else st.max(0)
+    m = grow(grow(m, False), True)  # specks of paint (freckles, a mark) never hide the face; hair stays hidden
+    m = grow(grow(m, True), False)
+    k = np.ones(3) / 3  # a soft edge
+    m = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 1, mode="edge"), k, "valid"), 0, m)
+    m = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 1, mode="edge"), k, "valid"), 1, m)
+    path = os.path.abspath(FACE_PNG.format(id=cid))
+    img = bpy.data.images.load(path)
+    W, Hh = img.size
+    cell = W // 4
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(Hh, W, 4)
+    big = np.kron(m, np.ones((cell // n, cell // n)))  # rows bottom-up like the card's (Blender's pixels too)
+    col, row = MASK_CELL % 4, MASK_CELL // 4  # row counted from the top of the picture
+    y0 = Hh - (row + 1) * cell
+    px[y0:y0 + cell, col * cell:(col + 1) * cell, 0:3] = big[..., None]
+    px[y0:y0 + cell, col * cell:(col + 1) * cell, 3] = 1.0
+    img.pixels = px.ravel()
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    bpy.data.images.remove(img)
+    return float(1.0 - m.mean())
 
 
 def face_material(cid):
@@ -717,8 +1056,11 @@ def flatten_face(body, tex, region, path, mode="face"):
     elif mode == "skin":  # the whole head, front and sides: only texels close to the skin colour (dust, grain)
         hh = region["head_height"]
         cz, rx, rz = region["chin"] + 0.45 * hh, 0.62 * region["head_width"], 0.62 * hh
-    hs = tex.hits(Vector((cx + 0.3 * rx, -9.0, region["chin"] + 0.25 * w)), Vector((0, 1, 0)), most=1)
-    skin = tex.colour(*tex.uv_at(hs[0][1], hs[0][0])) if hs else np.array([0.95, 0.8, 0.7])
+    if mode in ("cheeks", "skin"):  # the face's measured skin (a sample could land on hair: Ishida's face went grey)
+        skin = np.asarray(region.get("skin_flat", region["skin_ref"]))
+    else:
+        hs = tex.hits(Vector((cx + 0.3 * rx, -9.0, region["chin"] + 0.25 * w)), Vector((0, 1, 0)), most=1)
+        skin = tex.colour(*tex.uv_at(hs[0][1], hs[0][0])) if hs else np.array([0.95, 0.8, 0.7])
     px = tex.px.copy()
     picks = []  # (a view into px, the texels to paint)
     for f in tex.bm.faces:
@@ -746,6 +1088,9 @@ def flatten_face(body, tex, region, path, mode="face"):
             # lines): never dark hair, a white or grey beard, or red hair
             r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
             inside &= (r > g) & (g > b) & (r - b > 0.1) & (sub[..., :3].mean(-1) > 0.35) & (g > 0.3)
+            # and near the face's own measured skin (Ishida: his glasses' and hair's browns are warm too, and his face
+            # went dark)
+            inside &= np.abs(sub[..., :3] - np.asarray(region["skin_ref"])).max(-1) < 0.25
         if mode == "skin":  # within a step of the face's skin (no hair, lips or cloth is this close)
             inside &= np.abs(sub[..., :3] - np.asarray(region["skin_flat"])).max(-1) < 0.16
         picks.append((sub, inside))
@@ -754,7 +1099,9 @@ def flatten_face(body, tex, region, path, mode="face"):
         if len(cols):
             keys, counts = np.unique(np.round(cols / 0.03).astype(int), axis=0, return_counts=True)
             best = keys[np.argmax(counts)]
-            skin = cols[np.all(np.round(cols / 0.03).astype(int) == best, axis=1)].mean(0)
+            pick = cols[np.all(np.round(cols / 0.03).astype(int) == best, axis=1)].mean(0)
+            if float(np.abs(pick - np.asarray(region["skin_ref"])).max()) < 0.2:
+                skin = pick
     for sub, inside in picks:
         sub[inside, :3] = skin
     region["skin_flat"] = [float(v) for v in skin]
@@ -826,6 +1173,9 @@ def pose_pictures(body, rig, cid, h):
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     shots = [("rest", None, 0), ("idle", "idle", 0), ("walk", "walk", 0), ("walk", "walk", 3), ("sit", "sit", 0),
              ("wave", "wave", 0), ("look", "look", 0), ("buy", "buy", 7)]
+    for name, (poses, seconds) in hb.ACTIONS.items():  # the group's own actions: each of their poses
+        if name not in BASE_ACTIONS:
+            shots += [(name, name, n * max(1, round(seconds * 24))) for n in range(len(poses))]
     paths = []
     for n, (label, act, frame) in enumerate(shots):
         if act:
@@ -1222,10 +1572,11 @@ def write_character_data(cid, cfg, rep):
     painted = not cfg.get("no_face")
     face_ext = f'[ext_resource type="Texture2D" path="res://{FACE_PNG.format(id=cid)}" id="3_face"]\n' if painted else ""
     face_line = 'face_atlas = ExtResource("3_face")\n' if painted else "keeps_model_face = true\n"
+    special_line = f'special_face = &"{SPECIALS[cid][2]}"\n' if cid in SPECIALS else ""
     text = f'''[gd_resource type="Resource" script_class="CastCharacterData" load_steps={4 if painted else 3} format=3]
 
 [ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
-[ext_resource type="PackedScene" path="res://{OUT.format(id=cid)}" id="2_model"]
+[ext_resource type="PackedScene" path="res://{out_path(cid)}" id="2_model"]
 {face_ext}
 [resource]
 script = ExtResource("1_data")
@@ -1235,7 +1586,7 @@ role = "{esc(cfg["role"])}"
 proportion_class = &"{cfg["class"]}"
 height_m = {rep["height_m"]}
 model = ExtResource("2_model")
-{face_line}walk_speed_m_s = {rep["checks"]["walk_feet"]["speed_m_s"]}
+{face_line}{special_line}walk_speed_m_s = {rep["checks"]["walk_feet"]["speed_m_s"]}
 seat_height_m = {rep["checks"]["seat_m"]}
 head_scale = {round(rep["head"]["scale"], 3)}
 '''
@@ -1274,7 +1625,8 @@ def build(cid):
     region = face_region(tex, j, s, cfg.get("chin"))
     if region:
         head_size(body, region, j, s, cfg.get("crown"))
-    rep["face_region"] = {key: round(val, 4) for key, val in region.items()} if region else None
+    rep["face_region"] = {key: (round(val, 4) if isinstance(val, float) else val) for key, val in region.items()
+                          if key != "rows"} if region else None
     if region is None and cfg.get("chin"):
         j["neck_z"] = cfg["chin"]
     crown = cfg.get("crown")
@@ -1324,6 +1676,7 @@ def build(cid):
         face, finfo = lay_face(cid, body, rig, tex, region, *cfg["face"], on_front=cfg.get("face_on_front", False))
         rep["face_triangles"] = sum(len(p.vertices) - 2 for p in face.data.polygons)
     STANCE_NARROW[0] = cfg.get("narrow", 1.0)
+    hb.ACTIONS = group_actions(cid)
     hb.hibi_actions(rig)
     rep["walk_planned_speed_units"] = round(natural_walk(rig, cfg.get("female", False)), 4)
     rep["female"] = cfg.get("female", False)
@@ -1348,7 +1701,7 @@ def build(cid):
     rep["bone_pictures"] = overlay(body, rig, cid, j, s)
     rig.scale = (world, world, world)  # its height in the world (the poses' hip offsets scale with it)
     bpy.context.view_layer.update()
-    out = os.path.abspath(OUT.format(id=cid))
+    out = os.path.abspath(out_path(cid))
     k.export(out)
     rep["glb"] = os.path.relpath(out)
     rep["texture"] = list(img.size)
@@ -1377,7 +1730,7 @@ def import_report(cid):
     co[:, 2] -= co[:, 2].min()
     norm = co / co[:, 2].max()
     j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
-                cfg.get("arms_below"))
+                CAST[cid].get("arms_below"))
     rep["raw"]["pose"] = pose_name(j)
     img = colour_texture(body)
     if img is not None:
@@ -1406,7 +1759,10 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     args = sys.argv[sys.argv.index("--") + 1:]
     report = "--report" in args
-    ids = [a for a in args if not a.startswith("--")] or list(CAST)
+    ids = []  # ids, or a group's letter (c, s, f, x, y): all of that group; nothing: the day customers
+    for a in (x for x in args if not x.startswith("--")):
+        ids += [c for c in CAST if c[0] == a] if len(a) == 1 else [a]
+    ids = ids or [c for c in CAST if c[0] == "c"]
     for cid in ids:
         import_report(cid) if report else build(cid)
 
