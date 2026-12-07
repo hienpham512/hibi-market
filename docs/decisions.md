@@ -352,3 +352,18 @@ face shader hides the face there, so hair always stays in front. (4) Arms: the s
 (wide sleeves had moved it out), and arms can be measured under a given height (Benji's hair, Kaito's hat). (5) Every
 character has a "special" action from its personality (cast.md) with its own face (`special_face`); sellers also have
 idle_counter, serve and call_out; each farm worker loops its own work. (The owner; Claude for how.)
+
+**D58. Keep what the model has; faces wrapped round the head; eyes sized to the head** (7 Dec). (1) The owner: "if the
+model already has a face or part of the face, just render what is missing": a painted mouth stays (paint_cards
+`no_mouth`: Ren), a whole painted face gets no card (`no_face`: Tetsu). Thin painted closed eyes (Fumi, Hiro, Ume,
+Tama, Okane, Kazu, Goro) read as brows or as no eyes (the owner), so they are painted over with flatten "lines" (a narrow
+band at eye height, very dark lines with skin almost all round)
+(only dark lines with skin all round: a fringe strand keeps its hair colour; the old eye-band flatten had turned their
+fringes skin-coloured) and get painted eyes. (2) The face card is wrapped round a vertical axis through the head's
+centre (each point keeps its height, so the mouth stays where it is planned; the far eye stays on the surface from the
+side); the eyes stay under the hairline (the face lowered first, then up to 20% smaller), the mouth above the chin; the
+eye line is lower on big heads (0.42 of the bare face, 0.22–0.27 of the head); the card is at least 0.72 of the head's
+width and 0.62 of its height ("big head / long head needs big eyes"); the hair mask never hides the eyes or the mouth
+(on a beard the card sits on the beard, so the mouth shows above or under the moustache); the narrowest elder eyes get a
+minimum size. (3) Every capture also makes a game-angle sheet (`faces_angle_sheet.jpg`, from
+above and to the side); `--cast-group` takes ids too. (The owner; Claude for how.)

@@ -179,7 +179,7 @@
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
- "face_triangles": 200,
+ "face_triangles": 512,
  "walk_planned_speed_units": 1.0444,
  "female": false,
  "ground_fix_units": {
@@ -498,7 +498,7 @@
   "width_m": 0.9836,
   "centre": [
    0.0,
-   2.2078
+   2.1966
   ]
  },
  "model_height_units": 3.067,

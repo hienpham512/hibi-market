@@ -128,7 +128,10 @@ the face only adds animal eye colours and, for the cats, the foxes and the rabbi
   the modelled ears, as for the humans.
 
 ## 4. How faces are made (Claude Code)
-1. Remove or flatten any face Tripo generated (eyes, mouth or nose in the mesh or texture); keep a smooth face area.
+1. **Keep what the model already has** (the owner, 7 Dec): if Tripo painted or modelled part of the face (eyes, brows,
+   a mouth, a beard, glasses), it stays and only the missing parts are painted (mouth kept: Ren; a whole face, no
+   card: Tetsu, Kazu, Goro). Thin painted closed eyes are the exception: alone they read as brows, so only those
+   lines are painted over (never hair: D58) and the card paints proper eyes (Fumi, Hiro, Ume, Tama, Okane).
 2. Paint each character's face layers in the style of section 1 with the details in section 3:
    eye shape and highlights, pupils, brows, mouth shapes, blush, special marks.
 3. Each face gets the full expression set and auto-blink; check that the face sits right on that head shape.

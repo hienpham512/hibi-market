@@ -67,6 +67,7 @@
    0.749,
    0.561
   ],
+  "beard": true,
   "head_height": 0.9071,
   "head_width": 1.0027
  },
@@ -198,7 +199,7 @@
  "vertex_groups": 20,
  "unweighted_vertices": 84,
  "bones": 20,
- "face_triangles": 200,
+ "face_triangles": 512,
  "walk_planned_speed_units": 1.0563,
  "female": false,
  "ground_fix_units": {
@@ -509,10 +510,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.7244,
+  "width_m": 0.8523,
   "centre": [
    0.0,
-   2.2277
+   2.2857
   ]
  },
  "model_height_units": 2.9261,
