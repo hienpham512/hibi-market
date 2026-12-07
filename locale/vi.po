@@ -12,6 +12,12 @@ msgstr "Đã xây %d bản thiết kế"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%s Farm"
+msgstr "Trang trại %s"
+
+msgid "%s Market"
+msgstr "Chợ %s"
+
 msgid "%s is built!"
 msgstr "Đã xây xong %s!"
 
@@ -30,6 +36,9 @@ msgstr "Nông trại ấm cúng và chợ yêu quái"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 
+msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
+msgstr "Quà của Kuroda: một cây đèn đường (Xây, Trang trí)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Một vị khách huyền thoại đã đến: %s"
 
@@ -44,6 +53,9 @@ msgstr "Ngẫu nhiên theo bậc:"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
+
+msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
+msgstr "Khoảng mười phút cùng trưởng làng Kuroda. Có thể xem lại trong menu."
 
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
@@ -114,6 +126,12 @@ msgstr "Ao"
 msgid "Arched taiko bridge"
 msgstr "Cầu cong taiko"
 
+msgid "At least 2 letters"
+msgstr "Ít nhất 2 chữ"
+
+msgid "At most 16 letters"
+msgstr "Tối đa 16 chữ"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Bầu không khí: trang trí thu hút nhiều khách hơn, cả khách hiếm"
 
@@ -125,6 +143,9 @@ msgstr "Đậu đỏ"
 
 msgid "Back"
 msgstr "Quay lại"
+
+msgid "Back to the market: give Grandma Fumi her daikon."
+msgstr "Về chợ: đưa củ cải cho bà Fumi."
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -543,6 +564,9 @@ msgstr "Hay mặc cả; tượng tanuki giúp ích"
 msgid "Hana"
 msgstr "Hana"
 
+msgid "Hana would like mochi. Give it to her."
+msgstr "Hana muốn mochi. Đưa cho cô bé nhé."
+
 msgid "Handcart"
 msgstr "Xe đẩy"
 
@@ -578,6 +602,9 @@ msgstr "Đây, cuốn sổ công thức của bà. Giờ nó thuộc về cháu.
 
 msgid "Heron"
 msgstr "Diệc"
+
+msgid "Hibi"
+msgstr "Hibi"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
@@ -774,6 +801,9 @@ msgstr "Đêm khuya, chỗ mèo ưa thích"
 msgid "Legendary"
 msgstr "Truyền thuyết"
 
+msgid "Letters only, please"
+msgstr "Chỉ dùng chữ thôi nhé"
+
 msgid "Level %d"
 msgstr "Cấp %d"
 
@@ -906,6 +936,9 @@ msgstr "Bài thơ cuối tôi dành cho trăng. Còn bài này, cho bạn."
 msgid "Mythic"
 msgstr "Huyền thoại"
 
+msgid "Name your market and farm"
+msgstr "Đặt tên cho chợ và trang trại"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -996,6 +1029,9 @@ msgstr "Kho không có hàng cho tiệm này: hãy trồng hoặc làm ở trang
 msgid "Notice board"
 msgstr "Bảng tin"
 
+msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
+msgstr "Giờ làm hàng: cho gạo vào bếp bánh kẹo rồi lấy mochi."
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -1019,6 +1055,9 @@ msgstr "Ông Mujina"
 
 msgid "Old Tetsu"
 msgstr "Lão Tetsu"
+
+msgid "One name for both: it goes on the market gate and the farm sign."
+msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
 
 msgid "Only when it rains"
 msgstr "Chỉ khi trời mưa"
@@ -1086,11 +1125,20 @@ msgstr "Đặt 3 chiếc đèn lồng"
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
 
+msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "Trồng củ cải rồi thu hoạch. (Hôm nay nó lớn trong vài giây.)"
+
 msgid "Plaster wall"
 msgstr "Tường vữa"
 
+msgid "Play the tutorial?"
+msgstr "Chơi phần hướng dẫn?"
+
 msgid "Plaza paving"
 msgstr "Lát quảng trường"
+
+msgid "Please choose a kinder name"
+msgstr "Hãy chọn một cái tên dễ thương hơn"
 
 msgid "Plum tree"
 msgstr "Cây mơ"
@@ -1230,6 +1278,9 @@ msgstr "Cô ấy sắp đến thăm. Tôi sẽ đưa cô ấy đến chợ của
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Bà hay nói hồ nước nhớ từng chiếc đèn lồng từng được thắp."
 
+msgid "She wants daikon, and the storehouse is empty. Go to the farm."
+msgstr "Bà muốn củ cải, mà kho trống trơn. Ra trang trại thôi."
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Suỵt... đừng nói ai biết tôi ở đây. Tôi chỉ thích khu chợ của bạn thôi."
 
@@ -1253,6 +1304,12 @@ msgstr "Đồ trang trí đền"
 
 msgid "Shun"
 msgstr "Shun"
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "Skip the tutorial"
+msgstr "Bỏ qua hướng dẫn"
 
 msgid "Small stone lantern"
 msgstr "Đèn đá nhỏ"
@@ -1292,6 +1349,9 @@ msgstr "Đèn đứng"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nhờ những gì ruộng đồng mang lại."
+
+msgid "Start playing"
+msgstr "Bắt đầu chơi"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
@@ -1446,6 +1506,9 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
 
+msgid "This is our name"
+msgstr "Đây là tên của chúng ta"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 
@@ -1496,6 +1559,9 @@ msgstr "Xoay góc nhìn sang trái (Q)"
 
 msgid "Turn the view right (E)"
 msgstr "Xoay góc nhìn sang phải (E)"
+
+msgid "Tutorial"
+msgstr "Hướng dẫn"
 
 msgid "Tōrō"
 msgstr "Tōrō"
@@ -1548,6 +1614,12 @@ msgstr "Mép nước"
 msgid "Welcome 2 new residents"
 msgstr "Đón 2 cư dân mới"
 
+msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "Chào mừng! Trước hết là một quầy. Mở Xây và đặt sạp rau bên con đường cũ cạnh cổng."
+
+msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
+msgstr "Giỏi lắm. Mỗi ngày kết thúc bằng bản ghi thu chi. Giờ khu chợ là của bạn."
+
 msgid "Wheat"
 msgstr "Lúa mì"
 
@@ -1584,6 +1656,9 @@ msgstr "Cấp xưởng (xem trước)"
 msgid "Yakitori stall"
 msgstr "Sạp yakitori"
 
+msgid "Yes, show me"
+msgstr "Có, chỉ tôi nhé"
+
 msgid "Yoshi"
 msgstr "Yoshi"
 
@@ -1592,6 +1667,9 @@ msgstr "Bạn nhớ món tôi thích! Cảm ơn nhé, hôm nay vui hẳn."
 
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. Đây, tôi muốn tặng bạn."
+
+msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
+msgstr "Vị khách đầu tiên: bà Fumi. Bấm vào bà để xem bà muốn gì."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay của bà."

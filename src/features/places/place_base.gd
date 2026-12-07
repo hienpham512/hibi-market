@@ -31,6 +31,8 @@ func _ready() -> void:
 	super._ready()
 	if game != null and _hud != null:  # (in play the HUD shows the clock on glass)
 		(_hud.get_parent() as Control).visible = false
+	if game != null and has_method(&"show_name") and not game.town_name.is_empty():  # (the player's name on the sign)
+		call_deferred(&"show_name", game.town_name)
 	if layout != null and not layout.streets.is_empty():
 		var rects: Array[Vector4] = []
 		for r: Rect2 in layout.streets:
@@ -400,3 +402,24 @@ func float_text(at: Vector3, text: String, colour: Color = Color(1.0, 0.92, 0.55
 	t.tween_property(label, ^"position:y", at.y + 1.4, 1.4).set_ease(Tween.EASE_OUT)
 	t.tween_property(label, ^"modulate:a", 0.0, 1.4).set_delay(0.4)
 	t.chain().tween_callback(label.queue_free)
+
+
+## The player's name for the market and the farm on this place's sign (game-flow v3 section 0): a painted wooden sign
+## board with the name, over `at` (the market's old gate, the farm's signpost).
+func show_sign(sign_text: String, at: Node3D, height: float) -> void:
+	if at == null or not is_instance_valid(at) or sign_text.strip_edges().is_empty():
+		return
+	var label := at.get_node_or_null("NameSign") as Label3D
+	if label == null:
+		label = Label3D.new()
+		label.name = "NameSign"
+		label.font_size = 64
+		label.pixel_size = 0.009
+		label.outline_size = 14
+		label.modulate = Color("fff1d0")
+		label.outline_modulate = Color(0.32, 0.16, 0.08)
+		label.double_sided = true
+		label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		at.add_child(label)
+	label.text = sign_text
+	label.position = Vector3(0, height, 0)

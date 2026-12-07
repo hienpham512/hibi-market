@@ -77,7 +77,8 @@ static func growth(state: GameState, field: String) -> float:
 	var crop: ItemData = state.items.get(StringName(f.crop)) as ItemData
 	if crop == null:
 		return 1.0
-	return clampf(float(state.now() - int(f.planted_at)) / float(crop.grow_seconds), 0.0, 1.0)
+	var seconds: float = 4.0 if state.tutorial_active else float(crop.grow_seconds)  # (the tutorial: seconds)
+	return clampf(float(state.now() - int(f.planted_at)) / seconds, 0.0, 1.0)
 
 
 func _harvest(r: BackendRequest) -> BackendResult:
@@ -114,7 +115,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	game.crafting[ws] = {"recipe": String(recipe.id), "start": game.now(),
-		"seconds": craft_seconds(recipe, int(r.payload.get("level", 1)))}
+		"seconds": 4 if game.tutorial_active else craft_seconds(recipe, int(r.payload.get("level", 1)))}
 	return _ok()
 
 

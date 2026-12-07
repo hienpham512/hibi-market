@@ -12,6 +12,12 @@ msgstr "%d Pläne gebaut"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%s Farm"
+msgstr "%s-Hof"
+
+msgid "%s Market"
+msgstr "%s-Markt"
+
 msgid "%s is built!"
 msgstr "%s ist gebaut!"
 
@@ -30,6 +36,9 @@ msgstr "Ein gemütlicher Hof und ein Geistermarkt"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Ein Geschenk von %s: eine Schneelaterne zum Aufstellen (Lager)."
 
+msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
+msgstr "Ein Geschenk von Kuroda: eine Straßenlaterne (Bauen, Dekorationen)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
 
@@ -44,6 +53,9 @@ msgstr "Zufällig aus einem Rang:"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Wieder ein Süßwarenladen! Ich bin Momo. Ich halte die Regale voll mit deinen Leckereien."
+
+msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
+msgstr "Etwa zehn Minuten mit Dorfvorsteher Kuroda. Im Menü wiederholbar."
 
 msgid "Aburaage"
 msgstr "Aburaage"
@@ -114,6 +126,12 @@ msgstr "Ao"
 msgid "Arched taiko bridge"
 msgstr "Gewölbte Taiko-Brücke"
 
+msgid "At least 2 letters"
+msgstr "Mindestens 2 Buchstaben"
+
+msgid "At most 16 letters"
+msgstr "Höchstens 16 Buchstaben"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Atmosphäre: Dekorationen locken mehr und seltenere Besucher an"
 
@@ -125,6 +143,9 @@ msgstr "Azukibohnen"
 
 msgid "Back"
 msgstr "Zurück"
+
+msgid "Back to the market: give Grandma Fumi her daikon."
+msgstr "Zurück zum Markt: Gib Oma Fumi ihren Daikon."
 
 msgid "Bamboo"
 msgstr "Bambus"
@@ -543,6 +564,9 @@ msgstr "Feilscht; eine Tanuki-Statue hilft"
 msgid "Hana"
 msgstr "Hana"
 
+msgid "Hana would like mochi. Give it to her."
+msgstr "Hana möchte Mochi. Gib sie ihr."
+
 msgid "Handcart"
 msgstr "Handkarren"
 
@@ -578,6 +602,9 @@ msgstr "Hier, ihr Rezeptbuch. Es gehört jetzt dir."
 
 msgid "Heron"
 msgstr "Reiher"
+
+msgid "Hibi"
+msgstr "Hibi"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Gute Stimmung; bringt dem besuchten Laden Glück (Verkaufsbonus für die Nacht)"
@@ -774,6 +801,9 @@ msgstr "Spät in der Nacht, Lieblingsplätze der Katzen"
 msgid "Legendary"
 msgstr "Legendär"
 
+msgid "Letters only, please"
+msgstr "Bitte nur Buchstaben"
+
 msgid "Level %d"
 msgstr "Stufe %d"
 
@@ -906,6 +936,9 @@ msgstr "Mein letztes Gedicht ist für den Mond. Und dieses für dich."
 msgid "Mythic"
 msgstr "Mythisch"
 
+msgid "Name your market and farm"
+msgstr "Benenne Markt und Hof"
+
 msgid "Nana"
 msgstr "Nana"
 
@@ -996,6 +1029,9 @@ msgstr "Nichts für diesen Laden im Lager: baue oder stelle etwas auf dem Hof he
 msgid "Notice board"
 msgstr "Anschlagtafel"
 
+msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
+msgstr "Jetzt eine Ware: Gib Reis in die Süßwarenküche und hol die Mochi ab."
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -1019,6 +1055,9 @@ msgstr "Der alte Mujina"
 
 msgid "Old Tetsu"
 msgstr "Der alte Tetsu"
+
+msgid "One name for both: it goes on the market gate and the farm sign."
+msgstr "Ein Name für beide: am Markttor und am Hofschild."
 
 msgid "Only when it rains"
 msgstr "Nur wenn es regnet"
@@ -1086,11 +1125,20 @@ msgstr "Stelle 3 Laternen auf"
 msgid "Plant 3 crops at the farm"
 msgstr "Säe 3 Pflanzen auf dem Hof"
 
+msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "Säe Daikon auf einem Feld und ernte ihn. (Heute wächst er in Sekunden.)"
+
 msgid "Plaster wall"
 msgstr "Putzmauer"
 
+msgid "Play the tutorial?"
+msgstr "Das Tutorial spielen?"
+
 msgid "Plaza paving"
 msgstr "Platzpflaster"
+
+msgid "Please choose a kinder name"
+msgstr "Bitte wähle einen freundlicheren Namen"
 
 msgid "Plum tree"
 msgstr "Pflaumenbaum"
@@ -1230,6 +1278,9 @@ msgstr "Sie kommt zu Besuch. Ich bringe sie zuerst auf deinen Markt."
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Sie sagte immer, der See erinnert sich an jede Laterne, die je brannte."
 
+msgid "She wants daikon, and the storehouse is empty. Go to the farm."
+msgstr "Sie möchte Daikon, und das Lager ist leer. Geh zum Hof."
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Pst... sag niemandem, dass ich hier bin. Ich mag einfach deinen Markt."
 
@@ -1253,6 +1304,12 @@ msgstr "Schrein-Dekorationen"
 
 msgid "Shun"
 msgstr "Shun"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skip the tutorial"
+msgstr "Tutorial überspringen"
 
 msgid "Small stone lantern"
 msgstr "Kleine Steinlaterne"
@@ -1292,6 +1349,9 @@ msgstr "Standlaterne"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Fang hier an. Bau etwas an. Eine Stadt lebt von dem, was ihre Felder geben."
+
+msgid "Start playing"
+msgstr "Losspielen"
 
 msgid "Stepping stones"
 msgstr "Trittsteine"
@@ -1446,6 +1506,9 @@ msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Lä
 msgid "The town has one already."
 msgstr "Die Stadt hat schon eins."
 
+msgid "This is our name"
+msgstr "Das ist unser Name"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "Dieser Tee... meine verstorbene Frau hat ihn genau so gemacht."
 
@@ -1496,6 +1559,9 @@ msgstr "Ansicht nach links drehen (Q)"
 
 msgid "Turn the view right (E)"
 msgstr "Ansicht nach rechts drehen (E)"
+
+msgid "Tutorial"
+msgstr "Tutorial"
 
 msgid "Tōrō"
 msgstr "Tōrō"
@@ -1548,6 +1614,12 @@ msgstr "Uferrand"
 msgid "Welcome 2 new residents"
 msgstr "Begrüße 2 neue Bewohner"
 
+msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "Willkommen! Zuerst ein Stand. Öffne Bauen und stell den Gemüsestand an die alte Straße beim Tor."
+
+msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
+msgstr "Gut gemacht. Jeder Tag endet mit einer Übersicht über Ein- und Ausgaben. Der Markt gehört jetzt dir."
+
 msgid "Wheat"
 msgstr "Weizen"
 
@@ -1584,6 +1656,9 @@ msgstr "Werkstattstufen (Vorschau)"
 msgid "Yakitori stall"
 msgstr "Yakitori-Stand"
 
+msgid "Yes, show me"
+msgstr "Ja, zeig es mir"
+
 msgid "Yoshi"
 msgstr "Yoshi"
 
@@ -1592,6 +1667,9 @@ msgstr "Du hast dir gemerkt, was ich mag! Danke, das hat meinen Tag gerettet."
 
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Du bist mein liebster Freund in der Stadt. Hier, das sollst du haben."
+
+msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
+msgstr "Deine erste Kundin: Oma Fumi. Klick sie an, um zu sehen, was sie möchte."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Deine Großmutter machte die besten Mochi der Stadt. Du hast ihre Hände."

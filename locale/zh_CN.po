@@ -12,6 +12,12 @@ msgstr "已建造 %d 个蓝图"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%s Farm"
+msgstr "%s农场"
+
+msgid "%s Market"
+msgstr "%s市集"
+
 msgid "%s is built!"
 msgstr "%s建好了！"
 
@@ -30,6 +36,9 @@ msgstr "温馨的农场与妖怪集市"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
+msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
+msgstr "黑田送的礼物：一盏街灯（建造 → 装饰）。"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
 
@@ -44,6 +53,9 @@ msgstr "按稀有度随机："
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
+
+msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
+msgstr "和黑田村长一起约十分钟。可以在菜单中重玩。"
 
 msgid "Aburaage"
 msgstr "油豆腐皮"
@@ -114,6 +126,12 @@ msgstr "青鬼"
 msgid "Arched taiko bridge"
 msgstr "拱形太鼓桥"
 
+msgid "At least 2 letters"
+msgstr "至少 2 个字"
+
+msgid "At most 16 letters"
+msgstr "最多 16 个字"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
 
@@ -125,6 +143,9 @@ msgstr "红豆"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Back to the market: give Grandma Fumi her daikon."
+msgstr "回市集，把萝卜交给阿文奶奶。"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -543,6 +564,9 @@ msgstr "爱讲价；狸猫像有帮助"
 msgid "Hana"
 msgstr "花"
 
+msgid "Hana would like mochi. Give it to her."
+msgstr "小花想要麻糬，给她吧。"
+
 msgid "Handcart"
 msgstr "手推车"
 
@@ -578,6 +602,9 @@ msgstr "给你，她的食谱本。现在它属于你了。"
 
 msgid "Heron"
 msgstr "鹭"
+
+msgid "Hibi"
+msgstr "日日"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
@@ -774,6 +801,9 @@ msgstr "深夜，猫咪喜欢的地方"
 msgid "Legendary"
 msgstr "传说"
 
+msgid "Letters only, please"
+msgstr "请只用文字"
+
 msgid "Level %d"
 msgstr "等级 %d"
 
@@ -906,6 +936,9 @@ msgstr "我最后一首诗献给月亮。而这一首，献给你。"
 msgid "Mythic"
 msgstr "神话"
 
+msgid "Name your market and farm"
+msgstr "为你的市集和农场取名"
+
 msgid "Nana"
 msgstr "奈奈"
 
@@ -996,6 +1029,9 @@ msgstr "仓库里没有这家店能卖的东西：去农田种或做一些吧。
 msgid "Notice board"
 msgstr "告示牌"
 
+msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
+msgstr "现在做商品：把米放进点心坊，再领取麻糬。"
+
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
@@ -1019,6 +1055,9 @@ msgstr "老貉"
 
 msgid "Old Tetsu"
 msgstr "老铁"
+
+msgid "One name for both: it goes on the market gate and the farm sign."
+msgstr "一个名字两处用：市集大门和农场招牌。"
 
 msgid "Only when it rains"
 msgstr "只在下雨时"
@@ -1086,11 +1125,20 @@ msgstr "放置 3 盏灯笼"
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
 
+msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "在田里种萝卜，然后收获。（今天几秒就长好）"
+
 msgid "Plaster wall"
 msgstr "白灰墙"
 
+msgid "Play the tutorial?"
+msgstr "要玩新手教程吗？"
+
 msgid "Plaza paving"
 msgstr "广场铺石"
+
+msgid "Please choose a kinder name"
+msgstr "请换个更友善的名字"
 
 msgid "Plum tree"
 msgstr "梅树"
@@ -1230,6 +1278,9 @@ msgstr "她要来看我了。我第一个就带她来你的市集。"
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "她常说，湖会记得每一盏点亮过的灯笼。"
 
+msgid "She wants daikon, and the storehouse is empty. Go to the farm."
+msgstr "她想要萝卜，可仓库是空的。去农场吧。"
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
 
@@ -1253,6 +1304,12 @@ msgstr "神社装饰"
 
 msgid "Shun"
 msgstr "俊"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "Skip the tutorial"
+msgstr "跳过教程"
 
 msgid "Small stone lantern"
 msgstr "小石灯笼"
@@ -1292,6 +1349,9 @@ msgstr "座灯"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
+
+msgid "Start playing"
+msgstr "开始游戏"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
@@ -1446,6 +1506,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
 
+msgid "This is our name"
+msgstr "就用这个名字"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
 
@@ -1496,6 +1559,9 @@ msgstr "视角向左转 (Q)"
 
 msgid "Turn the view right (E)"
 msgstr "视角向右转 (E)"
+
+msgid "Tutorial"
+msgstr "教程"
 
 msgid "Tōrō"
 msgstr "石灯笼"
@@ -1548,6 +1614,12 @@ msgstr "水边"
 msgid "Welcome 2 new residents"
 msgstr "迎来 2 位新居民"
 
+msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "欢迎！先建一个摊位。打开\"建造\"，把菜摊放在大门旁的旧路边。"
+
+msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
+msgstr "做得好。每天结束时会收到收支记录。现在市集是你的了。"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -1584,6 +1656,9 @@ msgstr "工坊等级（预览）"
 msgid "Yakitori stall"
 msgstr "烤鸡串摊"
 
+msgid "Yes, show me"
+msgstr "好，教我吧"
+
 msgid "Yoshi"
 msgstr "义"
 
@@ -1592,6 +1667,9 @@ msgstr "你记得我喜欢什么！谢谢，今天真开心。"
 
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "你是我在镇上最好的朋友。这个送给你。"
+
+msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
+msgstr "第一位客人：阿文奶奶。点击她看看她想要什么。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"

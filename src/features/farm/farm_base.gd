@@ -138,3 +138,13 @@ func _build_characters() -> void:
 	life.name = "FarmLife"
 	life.farm = self
 	add_child(life)
+
+
+## The farm's name over its signpost on the lane to the market.
+func show_name(town_name: String) -> void:
+	if layout == null:
+		return
+	for i: int in layout.pieces.size():
+		var piece: PlacePiece = layout.pieces[i]
+		if piece.model != null and piece.model.resource_path.contains("signpost") and i < piece_nodes.size():
+			show_sign(NameScreen.sign_texts(town_name)[1], piece_nodes[i], 2.8)

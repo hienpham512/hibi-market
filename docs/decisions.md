@@ -679,3 +679,18 @@ cobbles, gravel, plaza stones; grass keeps the natural grass) draw no model: Mar
 pixel a cell, smoothed up for soft round outlines) and a kind map, and the ground shader paints them with a gentle
 wobble, rounded corners, joined surfaces and a soft darker rim. Boardwalks, piers and bridges stay as models.
 Before/after: docs/screenshots/build/paths_before_after.jpg.
+
+## D81 — Phase 0 of game flow v3: a new game, the name, the tutorial (7 Dec)
+- **New game → name** (NameScreen): one name for the market and the farm, 2–16 letters of any supported language
+  (spaces, apostrophes, dashes inside), a gentle word filter; a live preview of both signs ("%s Market" / "%s Farm",
+  translated: ひびの市, ひびの畑…); the name on the market's old gate and the farm's signpost (PlaceBase.show_sign),
+  saved (GameState.town_name).
+- **Tutorial? Yes / Skip** (replayable from the game menu; skipping keeps the same starting items). Tutorial: Kuroda's
+  bubble with his portrait, a glowing ring on the button or a bouncing marker on the place, steps that end when
+  really done, crops and workshops in seconds while it runs (GameState.tutorial_active): build the vegetable stall by
+  the gate (build mode opens on it) · Fumi's first order · go to the farm · plant and harvest daikon · make mochi ·
+  deliver · Hana's order, the first level up and a lantern as a gift · the day's end. The story's chapter scene comes
+  after it. Until phases 2–4: an order is a resident's wish (no patience ring yet), seeds are paid when planting
+  (no farm store yet), the day's end is Kuroda's words (no record yet).
+- **Stores restock themselves only with a hired seller** (v3: the player farms and delivers by hand first; sellers
+  are phase 5): D70's automatic shopkeepers are off until then. New games start with rice only.

@@ -19,6 +19,9 @@ var build: BuildMode
 var title: TitleOverlay
 ## A new game starts straight into play after the scene reloads (no title in between).
 static var skip_title: bool = false
+## A new game is being started after a reload: show the naming screen.
+static var naming: bool = false
+var tutorial: Tutorial
 var _discard: bool = false
 var _menu: TitleOverlay
 ## How much bigger than real scale people look in the places (game-flow.md section 5).
@@ -35,7 +38,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -96,18 +99,28 @@ func _ready() -> void:
 				_discard = true  # (the old game is not saved again on the way out)
 				DirAccess.remove_absolute(SaveSystem.slot_path(SaveSystem.MAIN_SLOT))
 				skip_title = true
+				naming = true
 				get_tree().reload_current_scene()
 			else:
-				_start())
+				_name_new_game())
 		add_child(title)
 		hud.visible = false
 		switch_ui.visible = false
 	skip_title = false
+	if naming and not scripted:  # (a new game after the old one was cleared: name it first)
+		naming = false
+		hud.visible = false
+		switch_ui.visible = false
+		_name_new_game.call_deferred()
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--playtest="):
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--phase0-demo="):
+			var p0 := Phase0Demo.new()
+			add_child(p0)
+			p0.run.call_deferred(self, arg.trim_prefix("--phase0-demo="))
 		if arg.begins_with("--build-demo="):
 			var demo := BuildDemo.new()
 			add_child(demo)
@@ -168,6 +181,9 @@ func _open_menu() -> void:
 	get_viewport().set_input_as_handled()
 	_menu = TitleOverlay.new()
 	_menu.in_game = true
+	_menu.tutorial_pressed.connect(func() -> void:
+		_menu.queue_free()
+		start_tutorial())
 	_menu.to_title_pressed.connect(func() -> void:
 		game.save_game()
 		get_tree().reload_current_scene())
@@ -181,11 +197,50 @@ func _start() -> void:
 		title = null
 	hud.visible = true
 	switch_ui.visible = true
+	_show_names.call_deferred()
 	if game.saved_at > 0:  # (a game continued: what the shelves sold while it was closed)
 		var away: BackendResult = await play.ask(&"away_sales", {})
 		if away.accepted and int(away.data.sold) > 0:
 			hud.toast(tr("While you were away: %d sold, +%d銭") % [int(away.data.sold), int(away.data.earned)])
-	play.play_intro()  # (the story: the current chapter's opening scene, once)
+	if game.tutorial_step >= 0:  # (the tutorial first; the story's opening scene after it)
+		start_tutorial()
+	else:
+		play.play_intro()  # (the story: the current chapter's opening scene, once)
+
+
+## A new game: name the market and farm, choose the tutorial, then play.
+func _name_new_game() -> void:
+	if title != null:
+		title.visible = false
+	var screen := NameScreen.new()
+	add_child(screen)
+	screen.chosen.connect(func(town_name: String, with_tutorial: bool) -> void:
+		game.town_name = town_name
+		game.tutorial_step = 0 if with_tutorial else -1
+		_show_names()
+		game.save_game()
+		_start())
+
+
+## The tutorial from its current step (also replayed from the menu).
+func start_tutorial() -> void:
+	if is_instance_valid(tutorial):
+		return
+	if game.tutorial_step < 0:
+		game.tutorial_step = 0
+	tutorial = Tutorial.new()
+	tutorial.places = self
+	tutorial.play = play
+	tutorial.game = game
+	add_child(tutorial)
+	tutorial.finished.connect(func() -> void: play.play_intro())
+
+
+## The market's and the farm's name on their signs.
+func _show_names() -> void:
+	for p: Node in places.values():
+		if p.has_method(&"show_name"):
+			p.show_name(game.town_name)
 
 
 func _process(delta: float) -> void:
@@ -196,7 +251,7 @@ func _process(delta: float) -> void:
 ## A new player's start: some coins, a few seeds' worth, rice and daikon to begin with.
 func _starter_game() -> void:
 	game.coins = 120
-	game.storehouse = {"rice": 6, "daikon": 3}
+	game.storehouse = {"rice": 6}
 	# the market built from scratch (D75): the story's ruins and the old road, the first pieces to place for free
 	MarketWorld.seed_new_game(game)
 	game.residents = ["c04_fumi", "c01_hana"]

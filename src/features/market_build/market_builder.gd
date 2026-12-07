@@ -237,6 +237,9 @@ func toggle() -> void:
 	hud.panel.hide_panel()
 	if active:
 		_choose_category(category)
+		if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
+			_choose_category(3)
+			_select(MarketGrid.piece_data(&"vegetable_stall"))
 		hud.hint(tr("Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"))
 		_toggle_overlay(overlay)
 	else:

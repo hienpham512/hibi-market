@@ -12,6 +12,12 @@ msgstr "설계도 %d개 완성"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%s Farm"
+msgstr "%s 농장"
+
+msgid "%s Market"
+msgstr "%s 시장"
+
 msgid "%s is built!"
 msgstr "%s 완성!"
 
@@ -30,6 +36,9 @@ msgstr "아늑한 농장과 요괴 시장"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
 
+msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
+msgstr "구로다의 선물: 가로등 (건설 → 장식)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
 
@@ -44,6 +53,9 @@ msgstr "등급별 무작위:"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과자로 선반을 가득 채울게요."
+
+msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
+msgstr "구로다 이장과 십 분 정도. 메뉴에서 다시 볼 수 있어요."
 
 msgid "Aburaage"
 msgstr "유부"
@@ -114,6 +126,12 @@ msgstr "아오"
 msgid "Arched taiko bridge"
 msgstr "아치형 다이코 다리"
 
+msgid "At least 2 letters"
+msgstr "2글자 이상"
+
+msgid "At most 16 letters"
+msgstr "16글자까지"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
 
@@ -125,6 +143,9 @@ msgstr "팥"
 
 msgid "Back"
 msgstr "뒤로"
+
+msgid "Back to the market: give Grandma Fumi her daikon."
+msgstr "시장으로 돌아가 후미 할머니께 무를 드려요."
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -543,6 +564,9 @@ msgstr "흥정함; 너구리 석상이 도움이 됨"
 msgid "Hana"
 msgstr "하나"
 
+msgid "Hana would like mochi. Give it to her."
+msgstr "하나가 모찌를 원해요. 건네줘요."
+
 msgid "Handcart"
 msgstr "손수레"
 
@@ -578,6 +602,9 @@ msgstr "자, 그녀의 요리책이에요. 이제 당신 거예요."
 
 msgid "Heron"
 msgstr "왜가리"
+
+msgid "Hibi"
+msgstr "히비"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
@@ -774,6 +801,9 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 msgid "Legendary"
 msgstr "전설"
 
+msgid "Letters only, please"
+msgstr "글자만 써 주세요"
+
 msgid "Level %d"
 msgstr "레벨 %d"
 
@@ -906,6 +936,9 @@ msgstr "마지막 시는 달에게. 그리고 이 시는 당신에게."
 msgid "Mythic"
 msgstr "신화"
 
+msgid "Name your market and farm"
+msgstr "시장과 농장의 이름을 지어요"
+
 msgid "Nana"
 msgstr "나나"
 
@@ -996,6 +1029,9 @@ msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르�
 msgid "Notice board"
 msgstr "게시판"
 
+msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
+msgstr "이제 물건 만들기: 과자 공방에 쌀을 넣고 모찌를 받아요."
+
 msgid "Nurarihyon"
 msgstr "누라리횬"
 
@@ -1019,6 +1055,9 @@ msgstr "무지나 영감"
 
 msgid "Old Tetsu"
 msgstr "테츠 영감"
+
+msgid "One name for both: it goes on the market gate and the farm sign."
+msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 
 msgid "Only when it rains"
 msgstr "비 올 때만"
@@ -1086,11 +1125,20 @@ msgstr "등불 3개 놓기"
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
 
+msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "밭에 무를 심고 수확해요. (오늘은 몇 초 만에 자라요.)"
+
 msgid "Plaster wall"
 msgstr "회벽 담"
 
+msgid "Play the tutorial?"
+msgstr "튜토리얼을 할까요?"
+
 msgid "Plaza paving"
 msgstr "광장 포장"
+
+msgid "Please choose a kinder name"
+msgstr "조금 더 다정한 이름으로 해 주세요"
 
 msgid "Plum tree"
 msgstr "매화나무"
@@ -1230,6 +1278,9 @@ msgstr "그 아이가 찾아온대요. 제일 먼저 당신 시장에 데려올�
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "그녀는 호수가 켜졌던 모든 등불을 기억한다고 말하곤 했죠."
 
+msgid "She wants daikon, and the storehouse is empty. Go to the farm."
+msgstr "무가 필요한데 창고가 비었어요. 농장으로 가요."
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그냥 이 시장이 좋아서요."
 
@@ -1253,6 +1304,12 @@ msgstr "신사 장식"
 
 msgid "Shun"
 msgstr "슌"
+
+msgid "Skip"
+msgstr "건너뛰기"
+
+msgid "Skip the tutorial"
+msgstr "튜토리얼 건너뛰기"
 
 msgid "Small stone lantern"
 msgstr "작은 석등"
@@ -1292,6 +1349,9 @@ msgstr "행등"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 것으로 살아간단다."
+
+msgid "Start playing"
+msgstr "시작하기"
 
 msgid "Stepping stones"
 msgstr "징검돌"
@@ -1446,6 +1506,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
 
+msgid "This is our name"
+msgstr "이 이름으로 할래요"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
 
@@ -1496,6 +1559,9 @@ msgstr "시점을 왼쪽으로 (Q)"
 
 msgid "Turn the view right (E)"
 msgstr "시점을 오른쪽으로 (E)"
+
+msgid "Tutorial"
+msgstr "튜토리얼"
 
 msgid "Tōrō"
 msgstr "도로"
@@ -1548,6 +1614,12 @@ msgstr "물가"
 msgid "Welcome 2 new residents"
 msgstr "새 주민 2명 맞이하기"
 
+msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "어서 와요! 먼저 노점부터. 건설을 열고 문 옆 옛길에 채소 노점을 놓아요."
+
+msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
+msgstr "잘했어요. 하루가 끝나면 들어오고 나간 돈의 기록이 와요. 이제 이 시장은 당신 거예요."
+
 msgid "Wheat"
 msgstr "밀"
 
@@ -1584,6 +1656,9 @@ msgstr "공방 레벨 (미리보기)"
 msgid "Yakitori stall"
 msgstr "야키토리 노점"
 
+msgid "Yes, show me"
+msgstr "네, 알려 줘요"
+
 msgid "Yoshi"
 msgstr "요시"
 
@@ -1592,6 +1667,9 @@ msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루
 
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "당신은 이 마을에서 제일 소중한 친구예요. 이거, 받아 줘요."
+
+msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
+msgstr "첫 손님, 후미 할머니예요. 클릭해서 원하는 걸 봐요."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신도 그 손을 닮았네요."

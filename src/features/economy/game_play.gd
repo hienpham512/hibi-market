@@ -16,6 +16,8 @@ var build: BuildMode
 var catalog: DecorCatalog
 var sounds: GameSounds
 var builder: MarketBuilder
+## A resident's order was looked at (the tutorial waits for it).
+signal request_opened(who: String)
 var goals: Array[GoalData] = []
 var _tick: float = 0.0
 var _press_at: Vector2 = Vector2.INF
@@ -351,6 +353,7 @@ func _profile(who: String) -> CustomerProfile:
 
 ## A resident's request beside them: what they'd like (have / need), the reward, their hearts; give it.
 func open_request(p: PlaceBase, who: String) -> void:
+	request_opened.emit(who)
 	var c := (p as MarketBase).present_ids.get(StringName(who)) as Node3D
 	hud.bubble.open(c.position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
 		var ask: Dictionary = game.requests.get(who, {})
@@ -395,6 +398,8 @@ func _give(who: String) -> void:
 
 
 func open_orders() -> void:
+	for who: Variant in game.requests:
+		request_opened.emit(String(who))
 	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
 		if not game.requests.is_empty():
 			panel.ribbon(tr("Neighbours"))
@@ -464,12 +469,16 @@ func _fill(order: Dictionary) -> void:
 
 
 ## Helpers (store level 3 and up) restock the shelves from the storehouse on their own.
+## Only stores with a hired seller restock themselves (game-flow v3: the player farms and delivers by hand first;
+## sellers are hired later, phase 5: GameState.sellers). Without one, the storehouse stays the player's.
 func _helpers_restock() -> void:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.layout == null:
 		return
 	for slot: BuildingSlot in market.layout.buildings:
 		if not slot.in_menu or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
+			continue
+		if int(game.sellers.get(String(slot.id), 0)) <= 0:
 			continue
 		for item: ItemData in game.items.values():
 			if String(item.store) == game.family_of(String(slot.id)) and game.count(item.id) > 0:

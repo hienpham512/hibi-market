@@ -156,3 +156,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_hour(HOURS[key.keycode - KEY_1])
 		KEY_B:
 			menu.open_book()
+
+
+## The market's name over its old gate.
+func show_name(town_name: String) -> void:
+	if world == null or world.grid == null:
+		return
+	for uid: String in world.grid.pieces:
+		if (world.grid.pieces[uid].data as BuildPieceData).id == &"ruin_gate":
+			show_sign(NameScreen.sign_texts(town_name)[0], world.nodes.get(uid) as Node3D, 4.3)
