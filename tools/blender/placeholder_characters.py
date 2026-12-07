@@ -6,7 +6,7 @@ Now only the kitsune's animal form (the round customers and the kitsune's human 
 tools/blender/round_characters.py, D39):
 - fox: Quaternius' animated Fox (CC0), recoloured white: the kitsune's real form.
 Every model gets flat palette colours (the source textures are read only to find which part is skin, cloth, hair
-or leather), the outline shell (no rim faces), and humans a flattened face under a painted face plane whose material
+or leather), no outline shell (D56), and humans a flattened face under a painted face plane whose material
 is the expression atlas (assets/textures/faces/face_<id>.png, asset-pipeline 6.3). Size in the world is set in Godot.
 
 Sources are downloaded to ~/.cache/hibi-market-assets (tools/assets/fetch_itch.py, Poly Pizza); licences in
@@ -93,20 +93,6 @@ def _activate(obj):
 def _remove(objs):
     for o in objs:
         bpy.data.objects.remove(o, do_unlink=True)
-
-
-def _outline(obj, thickness):
-    """The outline shell (market_kit's inside-out solidify) on a skinned mesh: world metres, no rim faces, every
-    offset slot the Outline material (its colour, a darker tone of the part, is set in Godot: D30)."""
-    slots = len(obj.data.materials)
-    for _ in range(slots):
-        obj.data.materials.append(k.outline_mat())
-    shell = obj.modifiers.new("Outline", "SOLIDIFY")
-    shell.thickness = -thickness / obj.matrix_world.to_scale().x
-    shell.use_flip_normals = True
-    shell.material_offset = slots
-    shell.use_rim = False
-    shell.offset = 1.0
 
 
 def _apply_modifiers(obj):
@@ -249,7 +235,7 @@ def _keep_actions(rig, wanted):
 
 def _report(name, meshes, rig):
     tris = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in meshes)
-    print(f"{name}: {tris} tris before the outline shell, {len(rig.data.bones)} bones")
+    print(f"{name}: {tris} tris, {len(rig.data.bones)} bones")
 
 
 # --- the kitsune's real form: the fox -------------------------------------------------------
@@ -287,7 +273,6 @@ def fox():
     face = k.face_plane("Face", _face_material("face_kitsune_placeholder"), (width, width), (0.0, eyes_lo.y, eye_z - 0.02 * width),
                         width * 0.35, (0.0, eyes_hi.y + width * 0.5, eye_z), onto=body, gap=0.003)
     _skin_to(face, rig, "Head")
-    _outline(body, 0.012)
     _keep_actions(rig, {"Idle": "idle", "Walk": "walk"})
     _report("fox", [body, face], rig)
     k.export(os.path.join(OUT, "spirit_kitsune_fox_placeholder.glb"))

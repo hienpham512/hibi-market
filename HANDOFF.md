@@ -30,7 +30,7 @@ Where things stand, for the next session. Keep this current.
   rebuild are done (D25–D29); open items in `docs/progress/m1-river-and-stall.md` (golden-hour water, lantern
   streaks on water, willows).
 - **D22: characters follow docs/asset-pipeline.md.** Done for the look-dev (D35). Swap the
-  look-dev characters for CC0 placeholders (Quaternius Universal Base Characters + Universal Animation Library) with our toon material, outline and
+  look-dev characters for CC0 placeholders (Quaternius Universal Base Characters + Universal Animation Library) with our toon material (no outline, D56) and
   painted face plane. Final characters wait for the owner's choice: artist or AI image-to-3D.
 - **Owner's rule (D21): characters, spirits and animals are 3D models, not sprites.** Docs updated
   (CLAUDE.md, art-bible, animation, vfx, mvp-roadmap, hibi-town-lessons). Replace the D19 sprite

@@ -78,7 +78,7 @@ If Tripo's low-poly mode gives **quads**, halve the number (5,000 quads ≈ 10,0
    wheel, doors) as their own meshes for animation.
 5. **Repaint** the texture: palette fills, painted strokes (wood grain, tiles, cloth), no baked light; paint blank
    signs ready for translated text.
-6. Apply the toon material and warm-brown outline; set shadows (small parts no shadow, D20).
+6. Apply the toon material (no outline, D56); set shadows (small parts no shadow, D20).
 7. Set **footprint, front cell** (where customers stand) and collision; snap to the 1 m grid.
 8. Upgrade levels: check that lv1→lv4 share the same footprint and front cell (or a planned bigger footprint).
 9. Export to `assets/models/env/<id>.glb`, import, run the environment review checklist (asset-pipeline 19),

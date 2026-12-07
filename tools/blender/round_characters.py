@@ -94,7 +94,7 @@ def skin_form(name, points, edges, radii, material, subdiv=2, squash=1.0):
 
 def soft(name, size, loc, material, rot=(0, 0, 0), subdiv=2):
     """A soft round form (a subdivided box: rounder than k.blob, never a perfect sphere)."""
-    return k.blob(name, size, loc, material, rot=rot, outline=0, subdiv=subdiv)
+    return k.blob(name, size, loc, material, rot=rot, subdiv=subdiv)
 
 
 def _rigid(obj, rig, bone):
@@ -224,8 +224,8 @@ def head(rig, atlas, width=0.94, nose=0.11, ears=0.2):
 def sandals(rig, colour=STRAW, socks=False):
     out = []
     for side, bone in ((1, "foot.l"), (-1, "foot.r")):
-        out.append(_rigid(k.box("Sandal", (0.17, 0.3, 0.04), (side * 0.17, -0.08, 0.02), k.mat("Straw", colour), bevel=0.02, outline=0, segments=1), rig, bone))
-        out.append(_rigid(k.box("Strap", (0.15, 0.03, 0.03), (side * 0.17, -0.14, 0.06), k.mat("Strap", COLLAR_RED), bevel=0.01, outline=0, segments=1), rig, bone))
+        out.append(_rigid(k.box("Sandal", (0.17, 0.3, 0.04), (side * 0.17, -0.08, 0.02), k.mat("Straw", colour), bevel=0.02, segments=1), rig, bone))
+        out.append(_rigid(k.box("Strap", (0.15, 0.03, 0.03), (side * 0.17, -0.14, 0.06), k.mat("Strap", COLLAR_RED), bevel=0.01, segments=1), rig, bone))
         if socks:
             out.append(_rigid(soft("Tabi", (0.17, 0.27, 0.12), (side * 0.17, -0.06, 0.08), k.mat("Tabi", TABI), subdiv=2), rig, bone))
     return out
@@ -303,8 +303,8 @@ def male():
     for part in (soft("HairCap", (0.98, 0.92, 0.5), (0, 0.07, 1.94), hair),
                  soft("HairBack", (0.9, 0.42, 0.58), (0, 0.26, 1.7), hair),
                  soft("Topknot", (0.34, 0.32, 0.3), (0, 0.1, 2.2), hair, subdiv=2),
-                 k.cyl("TopknotBand", 0.1, 0.07, (0, 0.1, 2.07), k.mat("Band", COLLAR_RED), verts=12, outline=0),
-                 k.cyl("Hairpin", 0.016, 0.5, (0, 0.1, 2.16), k.mat("Pin", STRAW), verts=6, rot=(0, 1.45, 0), outline=0)):
+                 k.cyl("TopknotBand", 0.1, 0.07, (0, 0.1, 2.07), k.mat("Band", COLLAR_RED), verts=12),
+                 k.cyl("Hairpin", 0.016, 0.5, (0, 0.1, 2.16), k.mat("Pin", STRAW), verts=6, rot=(0, 1.45, 0))):
         meshes.append(_rigid(part, rig, "head"))
     haori = skin_form("Haori", [(0, 0, 0.56), (0, -0.03, 0.82), (0, 0, 1.06), (0.26, 0, 1.11), (0.56, 0, 1.11), (-0.26, 0, 1.11), (-0.56, 0, 1.11)],
                       [(0, 1), (1, 2), (2, 3), (3, 4), (2, 5), (5, 6)], [0.47, 0.54, 0.42, 0.2, 0.22, 0.2, 0.22],
@@ -314,11 +314,11 @@ def male():
     meshes.append(_weighted(haori, rig))
     _paint_opening(haori, k.mat("Collar", COLLAR_RED))
     skirt = k.lathe("Skirt", [(0.0, 0.64), (0.47, 0.64), (0.5, 0.5), (0.52, 0.34), (0.53, 0.24), (0.0, 0.24)], (0, 0, 0),
-                    k.mat("Skirt", SKIRT_NAVY, pattern="gold"), verts=24, outline=0)
-    hem = k.cyl("SkirtHem", 0.535, 0.05, (0, 0, 0.26), k.mat("Hem", KNOT), verts=24, outline=0)
-    rope = k.cyl("Rope", 0.5, 0.07, (0, 0, 0.64), k.mat("Rope", ROPE), verts=24, outline=0)
+                    k.mat("Skirt", SKIRT_NAVY, pattern="gold"), verts=24)
+    hem = k.cyl("SkirtHem", 0.535, 0.05, (0, 0, 0.26), k.mat("Hem", KNOT), verts=24)
+    rope = k.cyl("Rope", 0.5, 0.07, (0, 0, 0.64), k.mat("Rope", ROPE), verts=24)
     knot = soft("Knot", (0.2, 0.12, 0.16), (0.08, -0.5, 0.6), k.mat("Knot", KNOT), subdiv=2)
-    tail = k.box("KnotTail", (0.08, 0.04, 0.28), (0.1, -0.52, 0.44), k.mat("Rope", ROPE), bevel=0.02, outline=0, segments=1)
+    tail = k.box("KnotTail", (0.08, 0.04, 0.28), (0.1, -0.52, 0.44), k.mat("Rope", ROPE), bevel=0.02, segments=1)
     meshes += [_rigid(p, rig, "hips") for p in (skirt, hem, rope, knot, tail)]
     meshes += sandals(rig)
     _finish("char_customer_male", rig, meshes)
@@ -334,7 +334,7 @@ def _female_base(rig, atlas, hair_colour, robe_parts):
                  soft("Bun", (0.48, 0.46, 0.42), (0, 0.06, 2.27), hair)):
         meshes.append(_rigid(part, rig, "head"))
     for side in (1, -1):  # two loose strands by the cheeks
-        strand = k.cyl("Strand", 0.016, 0.42, (side * 0.37, -0.22, 1.4), hair, verts=6, r2=0.006, rot=(0.15, -side * 0.12, 0), outline=0)
+        strand = k.cyl("Strand", 0.016, 0.42, (side * 0.37, -0.22, 1.4), hair, verts=6, r2=0.006, rot=(0.15, -side * 0.12, 0))
         meshes.append(_rigid(strand, rig, "head"))
     meshes += robe_parts(rig)
     return meshes
@@ -355,8 +355,8 @@ def female():
         kimono = _kimono_shell("Kimono", k.mat("Kimono", KIMONO, pattern="sakura"))
         _paint_collar(kimono, k.mat("Collar", (0.94, 0.80, 0.86)), k.mat("UnderCollar", UNDER_COLLAR))
         parts = [_weighted(kimono, rig)]
-        obi = k.cyl("Obi", 0.41, 0.2, (0, 0, 0.76), k.mat("Obi", OBI_PINK), verts=24, outline=0)
-        cord = k.cyl("ObiCord", 0.415, 0.025, (0, 0, 0.76), k.mat("Cord", VERMILION), verts=24, outline=0)
+        obi = k.cyl("Obi", 0.41, 0.2, (0, 0, 0.76), k.mat("Obi", OBI_PINK), verts=24)
+        cord = k.cyl("ObiCord", 0.415, 0.025, (0, 0, 0.76), k.mat("Cord", VERMILION), verts=24)
         bow = soft("ObiBow", (0.46, 0.16, 0.24), (0, 0.4, 0.8), k.mat("Obi", OBI_PINK), subdiv=2)
         parts += [_rigid(p, rig, "spine") for p in (obi, cord, bow)]
         parts += sandals(rig, socks=True)
@@ -380,13 +380,13 @@ def kitsune():
                 p.material_index = red
         _paint_collar(kimono, k.mat("Collar", (0.92, 0.90, 0.88)), k.mat("UnderCollar", VERMILION))
         parts = [_weighted(kimono, rig)]
-        obi = k.cyl("Obi", 0.41, 0.14, (0, 0, 0.76), k.mat("Obi", HAKAMA_RED), verts=24, outline=0)
+        obi = k.cyl("Obi", 0.41, 0.14, (0, 0, 0.76), k.mat("Obi", HAKAMA_RED), verts=24)
         parts.append(_rigid(obi, rig, "spine"))
         fur = k.mat("Fur", FUR)
         for side in (1, -1):
-            ear = k.cyl("Ear", 0.16, 0.38, (side * 0.3, 0.04, 2.08), fur, verts=12, r2=0.02, rot=(0, side * 0.32, 0), outline=0)
+            ear = k.cyl("Ear", 0.16, 0.38, (side * 0.3, 0.04, 2.08), fur, verts=12, r2=0.02, rot=(0, side * 0.32, 0))
             inner = k.cyl("EarInner", 0.095, 0.25, (side * 0.31, -0.04, 2.06), k.mat("EarInner", VERMILION), verts=10, r2=0.01,
-                          rot=(0, side * 0.32, 0), outline=0)
+                          rot=(0, side * 0.32, 0))
             parts += [_rigid(ear, rig, "head"), _rigid(inner, rig, "head")]
         for part in (soft("Tail1", (0.3, 0.5, 0.3), (0, 0.5, 0.6), fur, rot=(-0.9, 0, 0)),
                      soft("Tail2", (0.5, 0.52, 0.6), (0, 0.8, 0.98), fur, rot=(-0.35, 0, 0)),

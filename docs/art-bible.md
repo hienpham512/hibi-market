@@ -52,8 +52,8 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - **No outlines** (D38, the owner's choice, closer to Ghibli's painted look). Objects separate from each other and
   from the ground by **colour and value contrast**, the soft darkening at their edges (the toon shader's rim), their
   cast shadows and soft contact shadows, never by a drawn line. Light objects on light ground (stone on a sandy
-  plaza) get a slightly darker base colour or a contact shadow so they still read. (The outline shells stay in the
-  models and the line can be switched back on: `ToonMaterials.DRAW_OUTLINES`.)
+  plaza) get a slightly darker base colour or a contact shadow so they still read. No outline shells in any model and
+  no painted outlines on cards (D56: removed everywhere).
 
 ## Nature
 - Trees: 3D trunk and branches + clusters of painted leaf cards in the crown (classic Ghibli trees).

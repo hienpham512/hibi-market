@@ -335,3 +335,9 @@ characters. The 125 entries in docs/object-prompts.md become the spec list for t
 the approved cast's look; Oboro no Ichi stays mood inspiration through docs/inspiration-oboro.md only (D24). Objects
 that scripts can't do well may be listed for Tripo. Plan: docs/requests/2026-12-07-cast-objects-rarity.md.
 (Owner, written by Claude in chat.)
+
+**D56. No stroke outlines anywhere** (the owner, 7 Dec). D38 had switched the outline off but kept the shells in the
+models. Now they are gone: market_kit makes no outline shells (the `outline=` option is removed), the look-dev
+models and the fox placeholder are rebuilt without them, the painted cards have no painted outline, and Godot has no
+outline or hidden-shell shader. Shapes read by colour, value, soft edges, the silhouette darkening in the toon shader
+and shadows. (UI text keeps its legibility outline: that is type, not art.) (The owner.)

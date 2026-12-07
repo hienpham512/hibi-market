@@ -15,10 +15,8 @@ func test_parse_names() -> void:
 	assert_eq(paper.base, "LanternPaper")
 	assert_true(paper.glow, "Blender's .002 suffix is ignored")
 	assert_eq(ToonMaterials.parse("Card__leaves_a").card, "leaves_a")
-	assert_true(ToonMaterials.parse("Outline").outline)
-	assert_true(ToonMaterials.parse("Outline.001").outline)
 	var plain: ToonMaterials.Look = ToonMaterials.parse("Stone")
-	assert_false(plain.grain or plain.glow or plain.outline or not plain.card.is_empty())
+	assert_false(plain.grain or plain.glow or not plain.card.is_empty())
 
 
 func _source(material_name: String, colour: Color) -> StandardMaterial3D:
@@ -35,9 +33,7 @@ func test_toon_material_keeps_the_painted_colour() -> void:
 	assert_true(float(m.get_shader_parameter(&"grain_amount")) > 0.0)
 
 
-func test_outline_glow_and_card_looks() -> void:
-	var outline := ToonMaterials.material_for(ToonMaterials.parse("Outline"), _source("Outline", Color.BLACK)) as ShaderMaterial
-	assert_eq(outline.shader, ToonMaterials.OUTLINE_SHADER)
+func test_glow_and_card_looks() -> void:
 	var glow := ToonMaterials.material_for(ToonMaterials.parse("Paper__glow"), _source("Paper__glow", Color.ORANGE)) as ShaderMaterial
 	assert_true(float(glow.get_shader_parameter(&"glow_amount")) > 0.0)
 	var card_source := _source("Card__daikon", Color.WHITE)
@@ -90,18 +86,16 @@ func test_real_models_get_toon_materials() -> void:
 		tree.root.add_child(model)
 		ToonMaterials.apply(model)
 		var plain: int = 0
-		var outlines: int = 0
 		for mi: Node in model.find_children("*", "MeshInstance3D", true, false):
 			var m := mi as MeshInstance3D
 			for s: int in m.mesh.get_surface_count():
 				var material: Material = m.get_active_material(s)
 				if not material is ShaderMaterial:
 					plain += 1
-				elif (material as ShaderMaterial).shader in [ToonMaterials.OUTLINE_SHADER, ToonMaterials.HIDDEN_SHADER]:
-					outlines += 1
+				else:
+					assert_true(not (material as ShaderMaterial).resource_name.begins_with("Toon_Outline"),
+						"%s has no outline shell (D56)" % path.get_file())
 		assert_eq(plain, 0, "%s: every surface toon-shaded" % path.get_file())
-		if path != LookDev.TREE:
-			assert_true(outlines > 0, "%s has outline shells" % path.get_file())
 		model.free()
 
 
@@ -137,8 +131,7 @@ func test_field_crops_cast_no_shadow() -> void:
 	model.free()
 
 
-## docs/asset-pipeline.md section 18: triangles per model (outline shells not
-## counted: they are the look's line, not the shape). Fails loudly when over.
+## docs/asset-pipeline.md section 18: triangles per model. Fails loudly when over.
 const BUDGETS: Dictionary[String, int] = {
 	"res://assets/models/stall_sweets_lv1.glb": 5000,        # stall lv1-lv2: 1.5-5k
 	"res://assets/models/prop_toro_a.glb": 800,              # small prop: 100-800
@@ -157,36 +150,8 @@ func test_models_within_budget() -> void:
 		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 			var mesh: Mesh = (node as MeshInstance3D).mesh
 			for surface: int in mesh.get_surface_count():
-				var material: Material = mesh.surface_get_material(surface)
-				if material != null and ToonMaterials.parse(material.resource_name).outline:
-					continue
 				var arrays: Array = mesh.surface_get_arrays(surface)
 				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 				triangles += (indices.size() if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
 		assert_true(triangles <= BUDGETS[path], "%s: %d triangles, budget %d" % [path.get_file(), triangles, BUDGETS[path]])
 		model.free()
-
-
-func test_outline_is_a_darker_tone_of_the_object() -> void:
-	var wood := Color(0.86, 0.64, 0.40)
-	var line: Color = ToonMaterials.outline_colour(wood)
-	assert_true(line.v < wood.v * 0.6, "darker than the object")
-	assert_true(line.v > 0.05, "never black")
-	assert_true(absf(line.h - wood.h) < 0.06, "the same hue family")
-	var teal: Color = ToonMaterials.outline_colour(Color(0.34, 0.60, 0.62))
-	assert_true(teal.b > teal.r, "a teal object gets a teal line, not brown")
-	var mesh := ArrayMesh.new()
-	for material_name: String in ["Felt", "Outline"]:
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, BoxMesh.new().get_mesh_arrays())
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _source(material_name, Color(0.86, 0.26, 0.2)))
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	tree.root.add_child(node)
-	ToonMaterials.apply(node)
-	var outline := node.get_surface_override_material(1) as ShaderMaterial
-	if ToonMaterials.DRAW_OUTLINES:
-		assert_eq(outline.shader, ToonMaterials.OUTLINE_SHADER)
-		assert_eq(outline.get_shader_parameter(&"colour"), ToonMaterials.outline_colour(Color(0.86, 0.26, 0.2)), "the felt's own dark red")
-	else:
-		assert_eq(outline.shader, ToonMaterials.HIDDEN_SHADER, "no outlines in the look for now (D38)")
-	node.free()

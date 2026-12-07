@@ -2,8 +2,8 @@
 
 Adapted from Hibi Town's art pass 3 kit (tools/art_pass_3/blender/toon_kit.py in its
 repo): bevelled boxes, planks and tapered roofs; round only where it matters, never
-plain spheres; leaves and crops as painted cards; a thin warm-brown outline as an
-inside-out shell (solidify, flipped normals). Hibi Town rendered these to pictures;
+plain spheres; leaves and crops as painted cards; no outline shells (the owner, D56:
+no stroke outlines anywhere). Hibi Town rendered these to pictures;
 here they are exported to glTF and shaded in Godot by the toon shader
 (src/world/toon/), which reads each material's name:
 
@@ -12,7 +12,6 @@ here they are exported to glTF and shaded in Godot by the toon shader
   <Name>__glow         lit at night (lantern paper, window panes)
   Card__<texture>      a painted card (assets/textures/cards/<texture>.png), alpha-cut
   <Name>__noshadow     casts no shadow (small cards: crops, tufts, pot leaves)
-  Outline              the warm-brown outline shell
 
 Units are metres, Z up in Blender (Y up in Godot after export), pivot at the base centre.
 """
@@ -24,7 +23,6 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-OUTLINE = (0.20, 0.11, 0.07)  # a warm dark brown line, never black
 CARDS_DIR = os.path.abspath("assets/textures/cards")
 
 
@@ -61,16 +59,6 @@ def mat(name, colour, grain=False, glow=False, pattern=None, soft=None):
     return m
 
 
-def outline_mat():
-    if "Outline" in bpy.data.materials:
-        return bpy.data.materials["Outline"]
-    m = bpy.data.materials.new("Outline")
-    m.use_nodes = True
-    m.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (*lin(OUTLINE), 1)
-    m.use_backface_culling = True
-    return m
-
-
 def card_mat(texture, shadow=True, glow=False):
     name = "Card__" + texture + ("" if shadow else "__noshadow") + ("__glow" if glow else "")
     if name in bpy.data.materials:
@@ -98,7 +86,7 @@ def _link(obj):
     return obj
 
 
-def _finish(obj, material, bevel=0.0, outline=0.014, smooth=True, segments=3):
+def _finish(obj, material, bevel=0.0, smooth=True, segments=3):
     obj.data.materials.append(material)
     if bevel > 0:
         b = obj.modifiers.new("Bevel", "BEVEL")
@@ -110,38 +98,30 @@ def _finish(obj, material, bevel=0.0, outline=0.014, smooth=True, segments=3):
             obj.data.set_sharp_from_angle(angle=math.radians(40))
         except Exception:
             pass
-    if outline > 0:
-        obj.data.materials.append(outline_mat())
-        s = obj.modifiers.new("Outline", "SOLIDIFY")
-        s.thickness = -outline
-        s.use_flip_normals = True
-        s.material_offset = 1
-        s.offset = 1.0
     return obj
 
 
-def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), outline=0.014, segments=3):
-    """A bevelled box. Small detail pieces (planks, slats, stones): outline=0 and
-    segments=1, as in Hibi Town's detail kit (only the masses carry the line)."""
+def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), segments=3):
+    """A bevelled box. Small detail pieces (planks, slats, stones): segments=1, as in Hibi Town's detail kit."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     obj = bpy.context.active_object
     obj.name = name
     obj.scale = size
     bpy.ops.object.transform_apply(scale=True)
-    return _finish(obj, material, bevel, outline, segments=segments)
+    return _finish(obj, material, bevel, segments=segments)
 
 
-def cyl(name, r, depth, loc, material, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0, outline=0.014):
+def cyl(name, r, depth, loc, material, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0):
     if r2 is None:
         bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=rot)
     else:
         bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r, radius2=r2, depth=depth, location=loc, rotation=rot)
     obj = bpy.context.active_object
     obj.name = name
-    return _finish(obj, material, bevel, outline)
+    return _finish(obj, material, bevel)
 
 
-def blob(name, size, loc, material, rot=(0, 0, 0), outline=0.014, subdiv=2):
+def blob(name, size, loc, material, rot=(0, 0, 0), subdiv=2):
     """A soft, slightly squared body (a rounded box, not a ball)."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     obj = bpy.context.active_object
@@ -150,10 +130,10 @@ def blob(name, size, loc, material, rot=(0, 0, 0), outline=0.014, subdiv=2):
     bpy.ops.object.transform_apply(scale=True)
     m = obj.modifiers.new("Round", "SUBSURF")
     m.levels = m.render_levels = subdiv
-    return _finish(obj, material, 0, outline)
+    return _finish(obj, material, 0)
 
 
-def lathe(name, profile, loc, material, verts=24, outline=0.014):
+def lathe(name, profile, loc, material, verts=24):
     """A turned shape (barrel, lantern, pot) from (radius, z) points, bottom to top."""
     mesh = bpy.data.meshes.new(name)
     obj = _link(bpy.data.objects.new(name, mesh))
@@ -170,11 +150,11 @@ def lathe(name, profile, loc, material, verts=24, outline=0.014):
     bm.to_mesh(mesh)
     bm.free()
     obj.location = loc
-    return _finish(obj, material, 0, outline)
+    return _finish(obj, material, 0)
 
 
 def card(name, texture, size, loc, rot, normal_from=None, normal_up=0.0, shadow=True, glow=False):
-    """A painted card (no outline: the painting carries its own).
+    """A painted card.
     normal_from: a point; the card's normals then point away from it (a soft mass).
     normal_up: blends the normals toward straight up (crops, grass).
     shadow: False for small cards, whose long thin shadows read as dark streaks."""
@@ -204,7 +184,7 @@ def crossed_card(name, texture, size, loc, yaw=0.0, normal_up=0.6, shadow=False)
         card(f"{name}{i}", texture, size, (loc[0], loc[1], loc[2] + size[1] / 2), (math.pi / 2, 0, yaw + i * math.pi / 2), normal_up=normal_up, shadow=shadow)
 
 
-def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", rnd=None, gap=0.012, rot_z=0.0, outline=0.012):
+def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", rnd=None, gap=0.012, rot_z=0.0):
     """A wall or panel of separate planks in three tones (Hibi Town's detail kit)."""
     rnd = rnd or random.Random(1)
     base = material.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value
@@ -222,7 +202,7 @@ def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", 
             size = (thickness, step - gap, height * rnd.uniform(0.985, 1.0))
         c, s = math.cos(rot_z), math.sin(rot_z)
         world = (loc[0] + local[0] * c - local[1] * s, loc[1] + local[0] * s + local[1] * c, loc[2])
-        box(f"{name}{i}", size, world, m, bevel=0.012, rot=(rnd.uniform(-0.01, 0.01), 0, rot_z), outline=outline)
+        box(f"{name}{i}", size, world, m, bevel=0.012, rot=(rnd.uniform(-0.01, 0.01), 0, rot_z))
 
 
 def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, thickness=0.08, rnd=None):
@@ -239,7 +219,7 @@ def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, t
         normal = Vector((0, side * math.sin(s), math.cos(s)))  # out of the roof
         tilt = -side * s
         centre = Vector((loc[0], ridge_y, ridge_z)) + down * (length / 2)
-        box(f"{name}Slab", (width + overhang * 2, length, thickness), tuple(centre), material, bevel=0.03, rot=(tilt, 0, 0), outline=0.016)
+        box(f"{name}Slab", (width + overhang * 2, length, thickness), tuple(centre), material, bevel=0.03, rot=(tilt, 0, 0))
         # round tiles (marugawara) in columns running down the slope, a round end at the eave
         columns = max(4, int((width + overhang * 2) / 0.17))
         span = width + overhang * 2 - 0.1
@@ -250,15 +230,15 @@ def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, t
             tile_mat = mat(material.name + f"C{c % 5}", colour)
             mid = Vector((x, ridge_y, ridge_z)) + down * (length / 2) + normal * (thickness * 0.5)
             cyl(f"{name}Tiles{c}", 0.045, length - 0.04, tuple(mid), tile_mat, verts=10,
-                rot=(tilt - math.pi / 2, 0, 0), outline=0.01)
+                rot=(tilt - math.pi / 2, 0, 0))
             eave = Vector((x, ridge_y, ridge_z)) + down * (length - 0.01) + normal * (thickness * 0.5)
-            cyl(f"{name}TileEnd{c}", 0.055, 0.04, tuple(eave), tile_mat, verts=12, rot=(tilt - math.pi / 2, 0, 0), outline=0.01)
+            cyl(f"{name}TileEnd{c}", 0.055, 0.04, tuple(eave), tile_mat, verts=12, rot=(tilt - math.pi / 2, 0, 0))
     ridge = mat("Ridge", (0.36, 0.40, 0.44))
     top = ridge_z + thickness * 0.5 + 0.1
-    box(f"{name}Ridge", (width + overhang * 2 + 0.06, 0.18, 0.13), (loc[0], ridge_y, top), ridge, bevel=0.05, outline=0.016)
+    box(f"{name}Ridge", (width + overhang * 2 + 0.06, 0.18, 0.13), (loc[0], ridge_y, top), ridge, bevel=0.05)
     for x in (-1, 1):  # round end tiles (onigawara, simplified)
         cyl(f"{name}RidgeEnd", 0.1, 0.08, (loc[0] + x * (width / 2 + overhang + 0.06), ridge_y, top), ridge, verts=16,
-            rot=(0, math.pi / 2, 0), outline=0.012)
+            rot=(0, math.pi / 2, 0))
 
 
 # --- Hibi Town's detail kit, ported (tools/art_pass_3/blender/detail_kit.py, toon_kit.py) ---
@@ -275,7 +255,7 @@ def tones(name, colour, n=3, spread=0.09, grain=False):
 
 def slats(name, x0, x1, z0, z1, y, mats, rnd, face=-1, slat=0.17, depth=0.03, axis="X"):
     """Horizontal slats stacked up a wall face (the soba stall's lower panels):
-    each its own tone, a little gap and a slight unevenness, no outline.
+    each its own tone, a little gap and a slight unevenness.
     axis "X": the wall runs along X at y (face -1: the front, -Y); "Y": along Y at x=y."""
     rows = max(1, int((z1 - z0) / slat))
     h = (z1 - z0) / rows
@@ -285,18 +265,16 @@ def slats(name, x0, x1, z0, z1, y, mats, rnd, face=-1, slat=0.17, depth=0.03, ax
         length = (x1 - x0) - trim
         centre = (x0 + x1) / 2 + rnd.uniform(-trim, trim) / 2
         if axis == "X":
-            box(name, (length, depth, h - 0.014), (centre, y + face * depth / 2, z), rnd.choice(mats), bevel=0,
-                outline=0, rot=(0, rnd.uniform(-0.006, 0.006), 0))
+            box(name, (length, depth, h - 0.014), (centre, y + face * depth / 2, z), rnd.choice(mats), bevel=0, rot=(0, rnd.uniform(-0.006, 0.006), 0))
         else:
-            box(name, (depth, length, h - 0.014), (y + face * depth / 2, centre, z), rnd.choice(mats), bevel=0,
-                outline=0, rot=(rnd.uniform(-0.006, 0.006), 0, 0))
+            box(name, (depth, length, h - 0.014), (y + face * depth / 2, centre, z), rnd.choice(mats), bevel=0, rot=(rnd.uniform(-0.006, 0.006), 0, 0))
 
 
 def stone_band(name, size, loc, mats, rnd, course=0.14, block=0.42):
     """A low stone footing: a core box with stone blocks in offset courses on all
-    four faces (Hibi Town's stone_courses, all around), no outline on the stones."""
+    four faces (Hibi Town's stone_courses, all around)."""
     sx, sy, sz = size
-    box(name + "Core", (sx - 0.06, sy - 0.06, sz), (loc[0], loc[1], loc[2] + sz / 2), mats[0], bevel=0.03, outline=0.014, segments=1)
+    box(name + "Core", (sx - 0.06, sy - 0.06, sz), (loc[0], loc[1], loc[2] + sz / 2), mats[0], bevel=0.03, segments=1)
     rows = max(1, int(sz / course))
     h = sz / rows
     for r in range(rows):
@@ -309,11 +287,11 @@ def stone_band(name, size, loc, mats, rnd, course=0.14, block=0.42):
                     mid = (a + b) / 2
                     pos = (loc[0] + mid, loc[1] + offset, z) if along_x else (loc[0] + offset, loc[1] + mid, z)
                     size_b = (b - a - 0.02, 0.05, h - 0.02) if along_x else (0.05, b - a - 0.02, h - 0.02)
-                    box(name, size_b, pos, rnd.choice(mats), bevel=0, outline=0)
+                    box(name, size_b, pos, rnd.choice(mats), bevel=0)
                 t = b
 
 
-def prism(name, profile, length, loc, material, bevel=0.02, outline=0.014, segments=1):
+def prism(name, profile, length, loc, material, bevel=0.02, segments=1):
     """A shape pushed along X from a (y, z) outline (a gable end, a ridge board)."""
     mesh = bpy.data.meshes.new(name)
     obj = _link(bpy.data.objects.new(name, mesh))
@@ -329,7 +307,7 @@ def prism(name, profile, length, loc, material, bevel=0.02, outline=0.014, segme
     bm.to_mesh(mesh)
     bm.free()
     obj.location = loc
-    return _finish(obj, material, bevel, outline, segments=segments)
+    return _finish(obj, material, bevel, segments=segments)
 
 
 def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhang=0.24, thickness=0.1):
@@ -348,7 +326,7 @@ def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhan
         normal = Vector((0, side * math.sin(s), math.cos(s)))
         tilt = -side * s
         centre = ridge + down * (length / 2)
-        box(name + "Slab", (span, length, thickness), tuple(centre), slab_mat, bevel=0.04, rot=(tilt, 0, 0), outline=0.018, segments=1)
+        box(name + "Slab", (span, length, thickness), tuple(centre), slab_mat, bevel=0.04, rot=(tilt, 0, 0), segments=1)
         boards = max(6, int(span / 0.3))
         for i in range(boards):
             x = loc[0] - span / 2 + span * (i + 0.5) / boards
@@ -356,12 +334,12 @@ def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhan
             mid = ridge + down * (run / 2 + 0.02) + normal * (thickness / 2 + 0.012)
             mid.x = x
             box(name + "Board", (span / boards - 0.014, run, 0.024), tuple(mid), rnd.choice(board_mats), bevel=0,
-                rot=(tilt, 0, 0), outline=0)  # flush: a tilt of a degree crosses a toon step and bands
+                rot=(tilt, 0, 0))  # flush: a tilt of a degree crosses a toon step and bands
         for f in (0.3, 0.75):  # battens across the boards
             at = ridge + down * (length * f) + normal * (thickness / 2 + 0.04)
-            box(name + "Batten", (span + 0.02, 0.05, 0.035), tuple(at), slab_mat, bevel=0.01, rot=(tilt, 0, 0), outline=0.01, segments=1)
+            box(name + "Batten", (span + 0.02, 0.05, 0.035), tuple(at), slab_mat, bevel=0.01, rot=(tilt, 0, 0), segments=1)
     top = ridge.z + thickness * 0.5 + 0.03
-    prism(name + "Ridge", [(-0.13, -0.02), (0.13, -0.02), (0.0, 0.1)], span + 0.08, (loc[0], loc[1], top), slab_mat, bevel=0.02, outline=0.016)
+    prism(name + "Ridge", [(-0.13, -0.02), (0.13, -0.02), (0.0, 0.1)], span + 0.08, (loc[0], loc[1], top), slab_mat, bevel=0.02)
     return ridge
 
 
@@ -385,14 +363,11 @@ def face_plane(name, material, size, centre, radius, head_centre, segments=8, on
     """A painted face plane laid over the front of the head (front = -Y), with
     the material of its expression atlas (a "Face__<atlas>" material).
     onto: the head object; each point of the card is then projected onto its
-    rounded surface (its outline shell ignored), `gap` in front of it. Points
+    rounded surface, `gap` in front of it. Points
     that miss the head, or every point without `onto`, follow a sphere of
     `radius`. Normals point out from the head's centre (shaded with the head)."""
     depsgraph = None
     if onto is not None:
-        shell = onto.modifiers.get("Outline")
-        if shell:
-            shell.show_viewport = False
         depsgraph = bpy.context.evaluated_depsgraph_get()
         depsgraph.update()
         head_eval = onto.evaluated_get(depsgraph)
@@ -426,8 +401,6 @@ def face_plane(name, material, size, centre, radius, head_centre, segments=8, on
     bm.free()
     mesh.materials.append(material)
     mesh.normals_split_custom_set_from_vertices([(v.co - Vector(head_centre)).normalized() for v in mesh.vertices])
-    if onto is not None and onto.modifiers.get("Outline"):
-        onto.modifiers["Outline"].show_viewport = True
     return obj
 
 

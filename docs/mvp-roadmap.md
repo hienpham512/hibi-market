@@ -6,7 +6,7 @@
 
 ## Milestone 1 — Look-dev (1–2 weeks)
 Goal: prove the Hibi Town style in 3D before building gameplay.
-- Market camera with zoom, 4-corner rotation and pan; one stall, one field, one tree, one 3D human customer and one 3D spirit (painted faces, toon shader, outline, idle + walk).
+- Market camera with zoom, 4-corner rotation and pan; one stall, one field, one tree, one 3D human customer and one 3D spirit (painted faces, toon shader, idle + walk).
 - Check the style holds from all 4 corners and at the closest zoom.
 - One stretch of river embankment with the stylized water shader (the market's identity, `world.md`).
 - Toon shader with colored shadows, painted textures, leaf-card tree, shader grass.

@@ -37,7 +37,7 @@ Hibi Town's repo (`~/Documents/GitHub/work/kayba/hibi-town`) is the reference fo
 
 ## Tech stack
 - Godot 4.7, GDScript with static typing everywhere. Forward+ renderer.
-- 3D world; camera with zoom, pan, 4-corner rotation (free in decoration/photo mode) and saved views; characters, spirits and animals are 3D chibi models with painted faces, same shader and outline as the world.
+- 3D world; camera with zoom, pan, 4-corner rotation (free in decoration/photo mode) and saved views; characters, spirits and animals are 3D chibi models with painted faces, same shader as the world, no outlines (D56).
 - Blender → glTF (.glb).
 - GodotSteam (achievements, cloud saves, login).
 - Backend: Nakama + Go + PostgreSQL, reusing Hibi Town's server modules (pending the owner's final yes; until then, everything online sits behind an interface with a local implementation).

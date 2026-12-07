@@ -2,8 +2,8 @@ class_name MarketCharacter
 extends Node3D
 ## A character in the world (D21, D22, D36; docs/asset-pipeline.md Part A): a
 ## rigged model (for now the CC0 placeholders from
-## tools/blender/placeholder_characters.py) with the world's toon materials and
-## outline, a painted face plane whose expression atlas it drives (blinking
+## tools/blender/placeholder_characters.py) with the world's toon materials (no
+## outline, D56), a painted face plane whose expression atlas it drives (blinking
 ## every few seconds), its idle and walk animations blended by an AnimationTree,
 ## a soft contact shadow under it (plus the sun's shadow), and day/night
 ## presence: customers by day, spirits by night, appearing with a soft grow

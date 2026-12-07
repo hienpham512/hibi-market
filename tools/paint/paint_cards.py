@@ -4,8 +4,8 @@ crops and cloth are painted 2D cards, never modelled balls.
 
 The look follows Hibi Town's painting kit (tools/art_pass_3/paint_lib.py in
 its repo): shapes lit warm from the top left, a darker soft edge so they read
-round, a cool soft shade underneath, and a thin outline in a darker tone of
-the colour beside it (never black). Painted at 2x and scaled down (smooth).
+round, a cool soft shade underneath; no outline (D56). Painted at 2x and
+scaled down (smooth).
 
   python3 tools/paint/paint_cards.py            # all cards
   python3 tools/paint/paint_cards.py leaves_a   # only some
@@ -27,9 +27,7 @@ LEAF_BACK = (78, 128, 74)
 LEAF_MID = (106, 158, 84)
 LEAF_FRONT = (142, 186, 96)
 LEAF_SUN = (196, 214, 120)
-LEAF_LINE = (52, 90, 58)
 DAIKON = (118, 172, 86)
-DAIKON_LINE = (58, 98, 52)
 INDIGO = (52, 70, 112)
 INDIGO_LINE = (34, 44, 74)
 CREAM = (250, 238, 210)
@@ -76,16 +74,13 @@ class Canvas:
         self.rgb = self.rgb * (1 - m[..., None]) + c * m[..., None]
         self.a = np.maximum(self.a, m)
 
-    def save(self, path, line=LEAF_LINE, width=2.2):
-        """Outlines the whole picture in `line` (a darker tone, never black), then saves at 1x."""
-        solid = Image.fromarray((np.clip(self.a * 1.6 - 0.3, 0, 1) * 255).astype(np.uint8))
-        grown = np.asarray(solid.filter(ImageFilter.MaxFilter(int(width * SS * 2) | 1))).astype(np.float64) / 255.0
-        ring = np.clip(grown - self.a, 0, 1)
-        rgb = self.rgb * (1 - ring[..., None]) + (np.array(line) / 255.0) * ring[..., None]
-        a = np.maximum(self.a, ring)
-        # Premultiplied-safe edge: colour under transparent pixels = the line colour (no dark fringes).
-        rgb = np.where(a[..., None] > 0.01, rgb, np.array(line) / 255.0)
-        img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, a * 255]).astype(np.uint8))
+    def save(self, path):
+        """Saves at 1x. No outline (the owner, 7 Dec: no stroke outlines anywhere; D56): the shapes' own soft dark edge
+        reads them. Under transparent pixels the colour is the picture's own average (no dark fringe when filtered)."""
+        rgb, a = self.rgb, self.a
+        mean = (rgb * a[..., None]).sum((0, 1)) / max(a.sum(), 1e-6)
+        rgb = np.where(a[..., None] > 0.01, rgb, mean)
+        img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(a, 0, 1) * 255]).astype(np.uint8))
         img = img.resize((self.w // SS, self.h // SS), Image.LANCZOS)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         img.save(path)
@@ -181,7 +176,7 @@ def daikon(name, seed, size=256):
     # the white shoulder of the root peeking out of the soil
     shoulder = c.mask(lambda d: d.ellipse([base[0] - s * 0.09, base[1] - s * 0.05, base[0] + s * 0.09, base[1] + s * 0.08], fill=255))
     c.shade(shoulder, (244, 236, 214), rim=0.2)
-    c.save(os.path.join(OUT, name + ".png"), line=DAIKON_LINE, width=2.0)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 def noren(name, size=512):
@@ -209,7 +204,7 @@ def noren(name, size=512):
     c.put(leaf * (c.a > 0.5), CREAM)
     rib = c.mask(lambda d: d.line([(cx, cy - r * 0.55), (cx, cy + r * 0.55)], fill=255, width=int(s * 0.012)))
     c.put(rib * (c.a > 0.5), INDIGO)
-    c.save(os.path.join(OUT, name + ".png"), line=INDIGO_LINE, width=1.6)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 def grass_blades(name, seed, size=256):
@@ -233,11 +228,10 @@ def grass_blades(name, seed, size=256):
         c.shade(m, rnd.choice(greens), light=(-0.4, -0.9), rim=0.08)
         tipm = m * np.clip((s * 0.55 - c.yy) / (s * 0.5), 0, 1) * np.clip((c.yy - tip[1]) / (h * 0.5 + 1), 0, 1)
         c.put(tipm * 0.25, LEAF_SUN)
-    c.save(os.path.join(OUT, name + ".png"), line=(84, 132, 72), width=0.9)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 WILLOW = [(122, 164, 82), (156, 192, 98), (192, 214, 122)]
-WILLOW_LINE = (70, 104, 56)
 
 
 def willow_strands(name, seed, size=256):
@@ -269,7 +263,7 @@ def willow_strands(name, seed, size=256):
                 light = 1.0 - y / s
                 colour = WILLOW[min(2, int(light * 2.2 + rnd.uniform(0, 0.8)))]
                 c.shade(m, colour, light=(-0.6, -0.8), rim=0.15)
-    c.save(os.path.join(OUT, name + ".png"), line=WILLOW_LINE, width=0.7)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 def ichimatsu(name, size=256):
@@ -294,7 +288,7 @@ def ichimatsu(name, size=256):
                 fy = y0 + rnd.uniform(0.15, 0.85) * cell
                 streak = np.exp(-((c.yy - fy) / (s * 0.006)) ** 2) * m
                 c.put(streak * 0.12, (255, 250, 236))
-    c.save(os.path.join(OUT, name + ".png"), line=(98, 64, 40), width=1.2)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 def sign_dango(name, size=256):
@@ -317,7 +311,7 @@ def sign_dango(name, size=256):
         c.put(ring, (120, 70, 60))
     stamp = c.mask(lambda d: d.rectangle([s * 0.66, s * 0.78, s * 0.82, s * 0.9], fill=255))
     c.put(stamp, VERMILION)
-    c.save(os.path.join(OUT, name + ".png"), line=(88, 56, 36), width=1.0)
+    c.save(os.path.join(OUT, name + ".png"))
 
 
 EYE = (58, 38, 40)          # a warm dark brown, never black

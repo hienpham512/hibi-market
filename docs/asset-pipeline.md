@@ -21,7 +21,7 @@ So **shapes come from an artist or an AI 3D tool; Claude Code does the technical
 | Painted face sheets (expressions) | Owner / artist; Claude Code may draft from Hibi Town faces | Faces carry the cuteness: highest priority for quality |
 | Rig and skin weights | Claude Code (Rigify / scripted) or artist | Shared skeleton per body type |
 | Animations | Artist or library (Universal Animation Library), retargeted by Claude Code | Then tuned for timing |
-| Toon material, outline, face system, Godot import, variants, LOD, tests | Claude Code | Fully scripted |
+| Toon material, face system, Godot import, variants, LOD, tests | Claude Code | Fully scripted |
 | Final review | Owner | Checklist in section 9 |
 
 Claude Code may still build **blockouts** (rough grey shapes for scale and camera tests). Blockouts never ship and are
@@ -42,7 +42,7 @@ named `*_blockout`.
 - **Silhouette test:** filled black, every character is recognisable at game zoom from the default camera and from all
   4 corners.
 - **Light and shading:** the project's toon material (three soft steps, warm plum shadows, warm key + bounce) and the
-  no outline (D38; the models keep an outline shell that draws nothing). No textures with baked shading or highlights; light comes from the shader.
+  no outline (D38, D56: no outline shells in the models, no painted outlines on cards). No textures with baked shading or highlights; light comes from the shader.
 
 ## 3. Choosing a source per character
 
@@ -62,7 +62,7 @@ then variants from those bases (section 7).
   with the **Universal Animation Library** for idle, walk and gestures.
 - Their proportions are not chibi. For look-dev they may get a scaled-up head (about 1.3×) and shorter legs through bone
   scale, accepted as placeholders only.
-- Give them our toon material, outline and a painted face plane, so code, camera and lighting can be tested.
+- Give them our toon material and a painted face plane, so code, camera and lighting can be tested.
 - Quaternius' **Stylized Nature MegaKit** (CC0) may be used for reference or placeholder props only; shipped world art
   follows the art bible.
 - Keep a `LICENSES.md` entry for every third-party file (source page, licence, date). Name placeholders
@@ -74,7 +74,7 @@ then variants from those bases (section 7).
 - One character per image, full body, front view (add side and back views if the tool accepts several).
 - A- or T-pose, arms slightly away from the body, legs apart, feet flat.
 - **No face details** (or a very simple neutral face): the face is painted later as a face sheet.
-- Flat colours in the palette, clear outlines, no cast shadows, plain light background.
+- Flat colours in the palette, clear shapes, no cast shadows, plain light background.
 - Hibi Town's painted chibi art is a good starting point; redraw it in A-pose if needed.
 
 ### 5.2 Generate
@@ -163,7 +163,7 @@ then variants from those bases (section 7).
   file, not a new model.
 
 ## 8. Import into Godot (Claude Code)
-- An import script assigns the project's toon materials, the outline shell and the face material, sets shadows
+- An import script assigns the project's toon materials and the face material, sets shadows
   (face plane off), builds the AnimationLibrary, and checks budgets (tris, bones, texture size) and fails loudly.
 - `MarketCharacter` (`src/world/characters/`) reads the character data, applies variants and drives the face atlas.
 - LOD: lower-poly mesh or fewer animated bones at far zoom; animation paused off screen.
@@ -172,7 +172,7 @@ then variants from those bases (section 7).
 ## 9. Review checklist (every character, before it's accepted)
 - [ ] Matches its concept art; silhouette readable at game zoom (black-fill test).
 - [ ] Looks right from the default camera, all 4 corners, and the closest zoom.
-- [ ] Day, golden hour, ōmagatoki and night: readable, warm, outline visible, face never lost in shadow.
+- [ ] Day, golden hour, ōmagatoki and night: readable, warm, silhouette clear, face never lost in shadow.
 - [ ] No sphere/"plastic doll" look; shapes are rounded boxes and tapered forms; no sculpted face.
 - [ ] Textures painted, no baked light, palette colours only.
 - [ ] Face sheet: eyes, shine and blush read at game zoom; blink works.
@@ -194,7 +194,7 @@ Give the artist:
 
 ## 11. Order of work
 1. Now: replace the current scripted characters with route A placeholders (one human, one spirit) using our toon
-   material, outline and painted face plane; keep testing camera, lighting and animation.
+   material and painted face plane; keep testing camera, lighting and animation.
 2. Owner picks route B or C for the **human base** and **one spirit** (kitsune).
 3. Make those two to final quality; pass the checklist; compare with Hibi Town.
 4. Lock the human skeleton and animation set; then produce variants (section 7).
@@ -216,14 +216,14 @@ character routes instead (AI image-to-3D or an artist).
 | Fences, crates, barrels, signs, lanterns, benches, bridges, piers, boardwalks | **1. Scripted kit** | Modular pieces on the grid |
 | Crops, flowers, leaves, grass tufts, food on shelves, noren, banners, patterns | **2. Painted cards** (code-painted at 8×, shipped 2–4×) | `tools/paint/` |
 | Trees and bushes | **1 + 2**: scripted trunk/branches + painted leaf cards | Never sphere crowns |
-| Rocks, bushes, background filler | **3. CC0 packs, restyled** (Quaternius Stylized Nature MegaKit, Kenney) | Our material, outline, palette |
+| Rocks, bushes, background filler | **3. CC0 packs, restyled** (Quaternius Stylized Nature MegaKit, Kenney) | Our material, palette |
 | Statues (jizō, komainu, kitsune, tanuki), pottery, lucky cats | **4. AI image-to-3D**, cleaned like characters | Painted texture, simple shapes |
 | Hero pieces: market gate (torii/鳥居 arch), shrine, final store levels, the big bridge | **5. Artist**, or route 1 with extra care and owner review | The places players look at most |
 | Water, terrain, sky | **6. Shaders + painted textures** (section 17) | Claude Code |
 
 ## 14. Route 1 — the scripted Blender kit (rules)
 - **Start from Hibi Town's kit** (`kayba/hibi-town/tools/art_pass_3/blender/toon_kit.py`, `style_a.py`): bevelled boxes,
-  planks, tapered thick roofs with overhang, lathed pots, inverted-hull outline idea. Port its shape helpers into
+  planks, tapered thick roofs with overhang, lathed pots (its inverted-hull outline is not used: D56). Port its shape helpers into
   `tools/blender/market_kit.py`; never edit Hibi Town.
 - **Every object starts from a reference:** a concept sketch by the owner, or reference photos of real Japanese
   buildings and stalls (Edo-period shotengai, lakeside villages, Kyoto machiya, fishing villages, summer festival
@@ -248,10 +248,10 @@ character routes instead (AI image-to-3D or an artist).
 - Each card has a pivot at its base for wind sway (vertex shader).
 
 ## 16. Routes 3–5 — restyled packs, AI objects, artists
-- **Restyled packs:** reimport, apply our toon material and outline, repaint vertex/texture colours into the palette,
+- **Restyled packs:** reimport, apply our toon material, repaint vertex/texture colours into the palette,
   remove any glossy or realistic material, rescale to our chunky proportions. Record in `LICENSES.md`.
 - **AI image-to-3D objects:** same cleanup as characters (section 5.3): simplify, fix normals, flatten fine detail,
-  repaint texture, our material and outline.
+  repaint texture, our material.
 - **Artist commissions:** same brief rules as section 10, with section 18 specs.
 
 ## 17. Water, terrain and sky (route 6)
@@ -286,13 +286,13 @@ character routes instead (AI image-to-3D or an artist).
   pier/boardwalk.
 - Names: `stall_<store>_lv<n>.glb`, `store_<store>_lv<n>.glb`, `farm_<building>_lv<n>.glb`, `decor_<id>.glb`,
   `nature_<id>.glb`, `water_<id>`, `pier_<piece>.glb`. Sources in `art_source/env/<id>/` with `.gdignore`, Git LFS.
-- Import script: toon material + outline, shadow settings (small cards no shadow, D20), collision footprint, LOD for
+- Import script: toon material, shadow settings (small cards no shadow, D20), collision footprint, LOD for
   large buildings, budget checks that fail loudly.
 
 ## 19. Review checklist (environment)
 - [ ] Matches its reference; chunky, cozy proportions; reads at game zoom.
 - [ ] Default camera, 4 corners and closest zoom all look finished (backs and sides too).
-- [ ] Day, golden hour, ōmagatoki, night (lanterns), rain: warm, readable, outline visible.
+- [ ] Day, golden hour, ōmagatoki, night (lanterns), rain: warm, readable, silhouette clear.
 - [ ] Hand-made unevenness present; no perfect machine geometry; no spheres for foliage.
 - [ ] Painted textures, palette only, no baked light; food glossy and warm.
 - [ ] Footprint, front cell and grid snapping correct; customers can reach it.

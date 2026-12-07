@@ -6,7 +6,7 @@ global uniform float night_glow;     // 0 by day .. 1 at night: lantern paper, w
 global uniform float wind_strength;  // 0 still .. 1 breezy (Reduce motion keeps it low)
 global uniform float shadow_fill;    // how much the shaded side is lifted by the tint
 
-const vec3 OUTLINE_COLOUR = vec3(0.20, 0.11, 0.07); // warm dark brown, never black
+const vec3 RIM_COLOUR = vec3(0.20, 0.11, 0.07); // the silhouette darkening: warm dark brown, never black
 
 // Hibi Town's ramp: three soft steps (shade, mid, lit) at 0.05 / 0.22 / 0.55, eased.
 float toon_ramp(float x) {

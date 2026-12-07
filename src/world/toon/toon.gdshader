@@ -19,7 +19,7 @@ uniform float noise_amount : hint_range(0.0, 0.3) = 0.06;
 uniform float noise_scale = 6.0;
 // Wood grain bands (0 = none), along the model's X.
 uniform float grain_amount : hint_range(0.0, 0.4) = 0.0;
-// Darkening toward the outline colour at the silhouette.
+// Darkening toward a warm brown at the silhouette (shading, not a line).
 uniform float rim_amount : hint_range(0.0, 0.5) = 0.10;
 // The tint the shaded side leans toward (objects: warm plum; landscape: cool).
 uniform vec3 shadow_tint : source_color = vec3(0.42, 0.26, 0.30);
@@ -98,7 +98,7 @@ void fragment() {
 		base *= wood_grain(object_pos, grain_amount);
 	}
 	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	base = mix(base, OUTLINE_COLOUR, rim_amount * 3.0 * pow(1.0 - facing, 3.0));
+	base = mix(base, RIM_COLOUR, rim_amount * 3.0 * pow(1.0 - facing, 3.0));
 	ALBEDO = base;
 	EMISSION = base * glow_amount * night_glow;
 }

@@ -28,16 +28,13 @@ func test_placeholders_are_rigged_with_idle_walk_and_a_face() -> void:
 
 
 func test_placeholders_within_budget() -> void:
-	# asset-pipeline 6.2: customer 3-6k, spirit 3-8k (outline shells not counted)
+	# asset-pipeline 6.2: customer 3-6k, spirit 3-8k
 	for entry: Array in [[LookDev.CUSTOMER, 6000], [LookDev.CUSTOMER_MALE, 6000], [LookDev.SPIRIT_FOX, 8000], [LookDev.SPIRIT_FOX_ANIMAL, 8000]]:
 		var model: Node3D = (load(entry[0]) as PackedScene).instantiate()
 		var triangles: int = 0
 		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 			var mesh: Mesh = (node as MeshInstance3D).mesh
 			for surface: int in mesh.get_surface_count():
-				var material: Material = mesh.surface_get_material(surface)
-				if material != null and ToonMaterials.parse(material.resource_name).outline:
-					continue
 				triangles += (mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		assert_true(triangles <= entry[1], "%s: %d triangles, budget %d" % [(entry[0] as String).get_file(), triangles, entry[1]])
 		model.free()
