@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/y01_kitsune_lady/char_spirit_y01_kitsune_lady.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/y01_kitsune_lady/face_y01_kitsune_lady.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"y01_kitsune_lady"
+display_name = "Lady Byakko"
+role = "Night customer"
+proportion_class = &"adult"
+height_m = 1.35
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"HAPPY"
+effects = PackedStringArray("glow", "foxfire")
+glow_color = Color(0.78, 0.9, 1.0, 1)
+walk_speed_m_s = 0.408
+seat_height_m = 0.098
+head_scale = 0.85

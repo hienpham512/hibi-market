@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/y05_nekomata/char_spirit_y05_nekomata.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/y05_nekomata/face_y05_nekomata.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"y05_nekomata"
+display_name = "Old Mother Nekomata"
+role = "Night customer"
+proportion_class = &"elder"
+height_m = 1.2
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"SLEEPY"
+effects = PackedStringArray("glow")
+walk_speed_m_s = 0.332
+seat_height_m = 0.065
+head_scale = 0.85

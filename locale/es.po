@@ -15,11 +15,26 @@ msgstr "Tarde"
 msgid "Akane"
 msgstr "Akane"
 
+msgid "Akko"
+msgstr "Akko"
+
+msgid "Amabie"
+msgstr "Amabie"
+
+msgid "Ao"
+msgstr "Ao"
+
 msgid "Benji"
 msgstr "Benji"
 
+msgid "Captain Funaki"
+msgstr "Capitán Funaki"
+
 msgid "Chiyo"
 msgstr "Chiyo"
+
+msgid "Chochin"
+msgstr "Chochin"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -42,6 +57,9 @@ msgstr "Hora dorada"
 msgid "Goro"
 msgstr "Goro"
 
+msgid "Grandfather Kame"
+msgstr "Abuelo Kame"
+
 msgid "Grandma Fumi"
 msgstr "Abuela Fumi"
 
@@ -54,11 +72,23 @@ msgstr "Hana"
 msgid "Haru"
 msgstr "Haru"
 
+msgid "Hayate"
+msgstr "Hayate"
+
+msgid "Hayato"
+msgstr "Hayato"
+
 msgid "Hiro"
 msgstr "Hiro"
 
+msgid "Ichi"
+msgstr "Ichi"
+
 msgid "Ishida"
 msgstr "Ishida"
+
+msgid "Ittan-momen"
+msgstr "Ittan-momen"
 
 msgid "Iwao"
 msgstr "Iwao"
@@ -69,6 +99,12 @@ msgstr "Jiro"
 msgid "Kaito"
 msgstr "Kaito"
 
+msgid "Kappa-kun"
+msgstr "Kappa-kun"
+
+msgid "Karakasa"
+msgstr "Karakasa"
+
 msgid "Kazu"
 msgstr "Kazu"
 
@@ -78,14 +114,35 @@ msgstr "Kenta"
 msgid "Kiku"
 msgstr "Kiku"
 
+msgid "Kinzo"
+msgstr "Kinzo"
+
+msgid "Kodama"
+msgstr "Kodama"
+
+msgid "Koma"
+msgstr "Koma"
+
+msgid "Konta"
+msgstr "Konta"
+
 msgid "Kotaro"
 msgstr "Kotaro"
+
+msgid "Kurobane"
+msgstr "Kurobane"
+
+msgid "Lady Byakko"
+msgstr "Dama Byakko"
 
 msgid "Little Asa"
 msgstr "La pequeña Asa"
 
 msgid "Masa"
 msgstr "Masa"
+
+msgid "Matsuri-san"
+msgstr "Matsuri-san"
 
 msgid "Midori-sensei"
 msgstr "Maestra Midori"
@@ -111,11 +168,23 @@ msgstr "Natsu"
 msgid "Night"
 msgstr "Noche"
 
+msgid "Nurarihyon"
+msgstr "Nurarihyon"
+
 msgid "Okane-san"
 msgstr "Okane-san"
 
+msgid "Old Mother Nekomata"
+msgstr "Madre Nekomata"
+
+msgid "Old Mujina"
+msgstr "El viejo Mujina"
+
 msgid "Old Tetsu"
 msgstr "El viejo Tetsu"
+
+msgid "Ponkichi"
+msgstr "Ponkichi"
 
 msgid "Ren"
 msgstr "Ren"
@@ -144,17 +213,38 @@ msgstr "Sota"
 msgid "Tama"
 msgstr "Tama"
 
+msgid "Tama-neko"
+msgstr "Tama-neko"
+
+msgid "The Lantern Ferryman"
+msgstr "El Barquero del Farol"
+
 msgid "Toshi"
 msgstr "Toshi"
 
+msgid "Tsuru"
+msgstr "Tsuru"
+
 msgid "Ume"
 msgstr "Ume"
+
+msgid "Usagi"
+msgstr "Usagi"
+
+msgid "Village head Kuroda"
+msgstr "Jefe de la aldea Kuroda"
 
 msgid "Yoshi"
 msgstr "Yoshi"
 
 msgid "Yui"
 msgstr "Yui"
+
+msgid "Yuki"
+msgstr "Yuki"
+
+msgid "Zashiki-warashi"
+msgstr "Zashiki-warashi"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

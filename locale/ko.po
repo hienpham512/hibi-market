@@ -15,11 +15,26 @@ msgstr "오후"
 msgid "Akane"
 msgstr "아카네"
 
+msgid "Akko"
+msgstr "앗코"
+
+msgid "Amabie"
+msgstr "아마비에"
+
+msgid "Ao"
+msgstr "아오"
+
 msgid "Benji"
 msgstr "벤지"
 
+msgid "Captain Funaki"
+msgstr "후나키 선장"
+
 msgid "Chiyo"
 msgstr "치요"
+
+msgid "Chochin"
+msgstr "조친"
 
 msgid "Close"
 msgstr "닫기"
@@ -42,6 +57,9 @@ msgstr "황금빛 저녁"
 msgid "Goro"
 msgstr "고로"
 
+msgid "Grandfather Kame"
+msgstr "거북 할아버지"
+
 msgid "Grandma Fumi"
 msgstr "후미 할머니"
 
@@ -54,11 +72,23 @@ msgstr "하나"
 msgid "Haru"
 msgstr "하루"
 
+msgid "Hayate"
+msgstr "하야테"
+
+msgid "Hayato"
+msgstr "하야토"
+
 msgid "Hiro"
 msgstr "히로"
 
+msgid "Ichi"
+msgstr "히토쓰메"
+
 msgid "Ishida"
 msgstr "이시다"
+
+msgid "Ittan-momen"
+msgstr "잇탄모멘"
 
 msgid "Iwao"
 msgstr "이와오"
@@ -69,6 +99,12 @@ msgstr "지로"
 msgid "Kaito"
 msgstr "카이토"
 
+msgid "Kappa-kun"
+msgstr "갓파 군"
+
+msgid "Karakasa"
+msgstr "가라카사"
+
 msgid "Kazu"
 msgstr "카즈"
 
@@ -78,14 +114,35 @@ msgstr "켄타"
 msgid "Kiku"
 msgstr "키쿠"
 
+msgid "Kinzo"
+msgstr "긴조"
+
+msgid "Kodama"
+msgstr "고다마"
+
+msgid "Koma"
+msgstr "코마"
+
+msgid "Konta"
+msgstr "콘타"
+
 msgid "Kotaro"
 msgstr "코타로"
+
+msgid "Kurobane"
+msgstr "구로바네"
+
+msgid "Lady Byakko"
+msgstr "뱌코 님"
 
 msgid "Little Asa"
 msgstr "꼬마 아사"
 
 msgid "Masa"
 msgstr "마사"
+
+msgid "Matsuri-san"
+msgstr "마쓰리 씨"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
@@ -111,11 +168,23 @@ msgstr "나츠"
 msgid "Night"
 msgstr "밤"
 
+msgid "Nurarihyon"
+msgstr "누라리횬"
+
 msgid "Okane-san"
 msgstr "오카네 씨"
 
+msgid "Old Mother Nekomata"
+msgstr "네코마타 할멈"
+
+msgid "Old Mujina"
+msgstr "무지나 영감"
+
 msgid "Old Tetsu"
 msgstr "테츠 영감"
+
+msgid "Ponkichi"
+msgstr "폰키치"
 
 msgid "Ren"
 msgstr "렌"
@@ -144,17 +213,38 @@ msgstr "소타"
 msgid "Tama"
 msgstr "타마"
 
+msgid "Tama-neko"
+msgstr "타마네코"
+
+msgid "The Lantern Ferryman"
+msgstr "등불 뱃사공"
+
 msgid "Toshi"
 msgstr "토시"
 
+msgid "Tsuru"
+msgstr "츠루"
+
 msgid "Ume"
 msgstr "우메"
+
+msgid "Usagi"
+msgstr "우사기"
+
+msgid "Village head Kuroda"
+msgstr "구로다 촌장"
 
 msgid "Yoshi"
 msgstr "요시"
 
 msgid "Yui"
 msgstr "유이"
+
+msgid "Yuki"
+msgstr "유키"
+
+msgid "Zashiki-warashi"
+msgstr "자시키와라시"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

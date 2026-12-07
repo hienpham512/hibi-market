@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/y24_nurarihyon/char_spirit_y24_nurarihyon.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/y24_nurarihyon/face_y24_nurarihyon.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"y24_nurarihyon"
+display_name = "Nurarihyon"
+role = "Night customer (rare)"
+proportion_class = &"elder"
+height_m = 1.2
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"NEUTRAL"
+effects = PackedStringArray("glow")
+walk_speed_m_s = 0.34
+seat_height_m = 0.116
+head_scale = 0.85

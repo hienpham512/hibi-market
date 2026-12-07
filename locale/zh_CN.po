@@ -15,11 +15,26 @@ msgstr "午后"
 msgid "Akane"
 msgstr "茜"
 
+msgid "Akko"
+msgstr "赤鬼"
+
+msgid "Amabie"
+msgstr "阿玛比埃"
+
+msgid "Ao"
+msgstr "青鬼"
+
 msgid "Benji"
 msgstr "弁二"
 
+msgid "Captain Funaki"
+msgstr "船木船长"
+
 msgid "Chiyo"
 msgstr "千代"
+
+msgid "Chochin"
+msgstr "灯笼"
 
 msgid "Close"
 msgstr "关闭"
@@ -42,6 +57,9 @@ msgstr "黄金时刻"
 msgid "Goro"
 msgstr "吾郎"
 
+msgid "Grandfather Kame"
+msgstr "龟爷爷"
+
 msgid "Grandma Fumi"
 msgstr "富美奶奶"
 
@@ -54,11 +72,23 @@ msgstr "花"
 msgid "Haru"
 msgstr "春"
 
+msgid "Hayate"
+msgstr "疾风"
+
+msgid "Hayato"
+msgstr "隼人"
+
 msgid "Hiro"
 msgstr "浩"
 
+msgid "Ichi"
+msgstr "独眼小僧"
+
 msgid "Ishida"
 msgstr "石田"
+
+msgid "Ittan-momen"
+msgstr "一反木绵"
 
 msgid "Iwao"
 msgstr "岩"
@@ -69,6 +99,12 @@ msgstr "次郎"
 msgid "Kaito"
 msgstr "海斗"
 
+msgid "Kappa-kun"
+msgstr "小河童"
+
+msgid "Karakasa"
+msgstr "唐伞"
+
 msgid "Kazu"
 msgstr "和"
 
@@ -78,14 +114,35 @@ msgstr "健太"
 msgid "Kiku"
 msgstr "菊"
 
+msgid "Kinzo"
+msgstr "金藏"
+
+msgid "Kodama"
+msgstr "木灵"
+
+msgid "Koma"
+msgstr "狛"
+
+msgid "Konta"
+msgstr "小狐太"
+
 msgid "Kotaro"
 msgstr "小太郎"
+
+msgid "Kurobane"
+msgstr "黑羽"
+
+msgid "Lady Byakko"
+msgstr "白狐夫人"
 
 msgid "Little Asa"
 msgstr "小朝"
 
 msgid "Masa"
 msgstr "政"
+
+msgid "Matsuri-san"
+msgstr "祭先生"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
@@ -111,11 +168,23 @@ msgstr "夏"
 msgid "Night"
 msgstr "夜晚"
 
+msgid "Nurarihyon"
+msgstr "滑瓢"
+
 msgid "Okane-san"
 msgstr "阿金"
 
+msgid "Old Mother Nekomata"
+msgstr "猫又婆婆"
+
+msgid "Old Mujina"
+msgstr "老貉"
+
 msgid "Old Tetsu"
 msgstr "老铁"
+
+msgid "Ponkichi"
+msgstr "阿狸吉"
 
 msgid "Ren"
 msgstr "莲"
@@ -144,17 +213,38 @@ msgstr "飒太"
 msgid "Tama"
 msgstr "珠"
 
+msgid "Tama-neko"
+msgstr "玉猫"
+
+msgid "The Lantern Ferryman"
+msgstr "灯守"
+
 msgid "Toshi"
 msgstr "俊"
 
+msgid "Tsuru"
+msgstr "鹤"
+
 msgid "Ume"
 msgstr "梅"
+
+msgid "Usagi"
+msgstr "兔"
+
+msgid "Village head Kuroda"
+msgstr "黑田村长"
 
 msgid "Yoshi"
 msgstr "义"
 
 msgid "Yui"
 msgstr "结衣"
+
+msgid "Yuki"
+msgstr "雪"
+
+msgid "Zashiki-warashi"
+msgstr "座敷童子"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/x02_funaki/char_special_x02_funaki.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/x02_funaki/face_x02_funaki.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"x02_funaki"
+display_name = "Captain Funaki"
+role = "Ferry captain (day travellers)"
+proportion_class = &"adult"
+height_m = 1.35
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"HAPPY"
+walk_speed_m_s = 0.489
+seat_height_m = 0.198
+head_scale = 0.85

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/y14_zashiki/char_spirit_y14_zashiki.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/y14_zashiki/face_y14_zashiki.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"y14_zashiki"
+display_name = "Zashiki-warashi"
+role = "Night customer"
+proportion_class = &"small_child"
+height_m = 0.85
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+special_face = &"HAPPY"
+effects = PackedStringArray("glow", "translucent")
+opacity = 0.8
+walk_speed_m_s = 0.293
+seat_height_m = 0.076
+head_scale = 0.85
