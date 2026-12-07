@@ -28,6 +28,7 @@ const PITCH_LIMITS: Vector2 = Vector2(-10.0, 70.0)
 ## Zoom: 0 = the whole body, 1 = a close-up of the face (a little past both allowed).
 const ZOOM_LIMITS: Vector2 = Vector2(-0.4, 1.2)
 const DRAG_DEGREES_PER_PIXEL: float = 0.35
+const CAST_TEST_SCENE: String = "res://src/features/lookdev/cast_test.tscn"
 const KEY_PAN_M_S: float = 0.6
 const KEY_TURN_DEG_S: float = 90.0
 const KEY_ZOOM_S: float = 0.9
@@ -422,6 +423,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if (event as InputEventKey).physical_keycode == KEY_HOME:
 			set_view(VIEW_RESET)
+		elif (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+			back_to_cast_test()
+
+
+## Back to the cast test (Esc, the Back button), the scene that opens this viewer with V.
+func back_to_cast_test() -> void:
+	get_tree().change_scene_to_file(CAST_TEST_SCENE)
 
 
 ## Drags carry on over the panels (the motion is read here, before the panels take it).
@@ -615,6 +623,7 @@ func _build_controls_panel() -> void:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override(&"separation", 4)
 	scroll.add_child(box)
+	box.add_child(_small_button("< Back to the cast test (Esc)", back_to_cast_test))
 	_name = UiStyle.title("", 15)
 	box.add_child(_name)
 	_info = UiStyle.label("", 9, UiStyle.MUTED)

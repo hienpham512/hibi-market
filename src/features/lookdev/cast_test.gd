@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 		for i: int in walkers.size():
 			_step_story(i, delta)
 	if _hud != null:
-		_hud.text = ("Cast test   %d fps   T stress test (%d more)   N names   [ ] hour, 1 2 3 morning / golden hour / night\n"
+		_hud.text = ("Cast test   %d fps   T stress test (%d more)   N names   V character viewer   [ ] hour, 1 2 3 morning / golden hour / night\n"
 			+ "Zoom: wheel, pinch or Z / X   Turn and tilt: right-drag, Option + drag or Q E R F   Pan: W A S D, Shift + drag   Home: reset") % [
 			Engine.get_frames_per_second(), stress.size()]
 
@@ -108,6 +108,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_stress(stress.is_empty())
 		KEY_N:
 			set_name_tags(not name_tags_shown)
+		KEY_V:  # the character viewer (pick any character, turn, zoom, play its animations)
+			get_tree().change_scene_to_file("res://src/features/lookdev/cast_viewer.tscn")
 
 
 ## The story of one walker: in from the river street, to a spot at the counter, look over the goods, buy (happy),

@@ -23,7 +23,7 @@ Where things stand, for the next session. Keep this current.
 ## Next
 - **Phase A3 done, at checkpoint A3** (D60): the 8 helpers and 6 animals; shots in `docs/screenshots/cast_a3/`.
   Phase A (all 110 characters) is built; next is Phase B (rarity) after the owner's review. Check any character in
-  the viewer: open `src/features/lookdev/cast_viewer.tscn`, F6.
+  the viewer: press V in the cast test (Play), or open `src/features/lookdev/cast_viewer.tscn` and press F6; Esc goes back.
 - **Phase A2 done (checkpoint A2)** (D59): the 6 special characters and 24 spirits, object spirits, spirit effects;
   shots in `docs/screenshots/cast_a2/`. Next: A3 (helpers + animals).
 - **Phase A1 done (checkpoint A1)** (`docs/progress/phase-a-cast.md`, D57): 12 sellers and
