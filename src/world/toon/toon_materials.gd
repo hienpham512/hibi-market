@@ -203,6 +203,7 @@ static func material_for(look: Look, source: Material) -> Material:
 			material.set_shader_parameter(&"grain_amount", 0.12)
 		if look.character:
 			material.set_shader_parameter(&"received_shadow", CHARACTER_SHADOW)
+			material.set_shader_parameter(&"noise_amount", 0.0)  # (clean skin: the painted noise read as dust)
 		if look.glow:
 			material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT)
 		if not look.soft.is_empty():

@@ -714,13 +714,16 @@ def flatten_face(body, tex, region, path, mode="face"):
     elif mode == "cheeks":  # the cheeks and the lower face, under the eyes (no fringe comes this low)
         hh = region["head_height"]
         cz, rx, rz = region["chin"] + 0.12 * hh, 0.48 * region["head_width"], 0.17 * hh
+    elif mode == "skin":  # the whole head, front and sides: only texels close to the skin colour (dust, grain)
+        hh = region["head_height"]
+        cz, rx, rz = region["chin"] + 0.45 * hh, 0.62 * region["head_width"], 0.62 * hh
     hs = tex.hits(Vector((cx + 0.3 * rx, -9.0, region["chin"] + 0.25 * w)), Vector((0, 1, 0)), most=1)
     skin = tex.colour(*tex.uv_at(hs[0][1], hs[0][0])) if hs else np.array([0.95, 0.8, 0.7])
     px = tex.px.copy()
     picks = []  # (a view into px, the texels to paint)
     for f in tex.bm.faces:
         c = f.calc_center_median()
-        if ((c.x - cx) / rx) ** 2 + ((c.z - cz) / rz) ** 2 > 1.0 or f.normal.y > -0.2:
+        if ((c.x - cx) / rx) ** 2 + ((c.z - cz) / rz) ** 2 > 1.0 or f.normal.y > (0.5 if mode == "skin" else -0.2):
             continue
         uv = np.array([(l[tex.uv].uv.x * tex.w, l[tex.uv].uv.y * tex.h) for l in f.loops])
         x0, y0 = np.floor(uv.min(0)).astype(int) - 1
@@ -743,6 +746,8 @@ def flatten_face(body, tex, region, path, mode="face"):
             # lines): never dark hair, a white or grey beard, or red hair
             r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
             inside &= (r > g) & (g > b) & (r - b > 0.1) & (sub[..., :3].mean(-1) > 0.35) & (g > 0.3)
+        if mode == "skin":  # within a step of the face's skin (no hair, lips or cloth is this close)
+            inside &= np.abs(sub[..., :3] - np.asarray(region["skin_flat"])).max(-1) < 0.16
         picks.append((sub, inside))
     if mode == "cheeks" and picks:  # the skin: the commonest of those shades (most of a cheek is clean skin)
         cols = np.concatenate([sub[inside, :3] for sub, inside in picks])
@@ -752,6 +757,7 @@ def flatten_face(body, tex, region, path, mode="face"):
             skin = cols[np.all(np.round(cols / 0.03).astype(int) == best, axis=1)].mean(0)
     for sub, inside in picks:
         sub[inside, :3] = skin
+    region["skin_flat"] = [float(v) for v in skin]
     img = bpy.data.images.new("flat", tex.w, tex.h, alpha=True)
     img.pixels = px.ravel()
     img.filepath_raw = path
@@ -1286,6 +1292,12 @@ def build(cid):
     if region and not cfg.get("no_face"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
         # the cheeks and under them": brown blotches from the repaint and Tripo's painted lines)
         flatten_face(body, tex, region, path, "cheeks")
+        img = bpy.data.images.load(path)
+        img.reload()
+        tex = Texels(body, img)
+        # then the rest of the face and head skin one flat colour (the owner, 7 Dec: "the dust will be gone": the
+        # repaint keeps 30% of Tripo's grain)
+        flatten_face(body, tex, region, path, "skin")
         img = bpy.data.images.load(path)
         img.reload()
         tex = Texels(body, img)

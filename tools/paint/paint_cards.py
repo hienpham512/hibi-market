@@ -705,7 +705,7 @@ CAST_FACES = {
     # Daichi, the carpenter: big friendly eyes, thick strong brows, a big laugh, a small scar through one brow
     "c12_daichi": {"ew": 0.092, "eh": 0.074, "iris": (88, 56, 38), "iris_r": 0.07, "flick": False, "lash": (0.016, 0.008),
                    "brow": (32, 24, 24), "brow_w": 0.034, "brow_arch": 0.05, "mouth_w": 0.06, "mouth_curve": 0.02,
-                   "grin": True, "blush": 0.35, "marks": ("brow_scar",)},
+                   "grin": True, "blush": 0.35},  # (his brow scar read as a scratch, the owner, 7 Dec)
     # Akane, the shrine maiden: calm deep-brown eyes with long lashes, neat thin brows, a serene small smile, red dots
     "c13_akane": {"ew": 0.09, "eh": 0.066, "iris": (78, 44, 30), "iris_dark": (44, 24, 18), "iris_r": 0.064, "lashes": 3,
                   "lid": 0.12, "brow": (36, 26, 26), "brow_w": 0.014, "brow_arch": 0.08, "brow_len": 0.16,
@@ -759,9 +759,28 @@ CAST_FACES = {
 }
 
 
+# Cuter (the owner, 7 Dec: "you can do much better, make it look cuter"): a bigger shine in the eyes (their size as
+# each character's own, the owner: bigger was too big), finer and higher brows, a smaller
+# mouth closer under the eyes, a fuller blush. Applied over each character's own numbers, so they stay themselves.
+CUTE = {"brow_w": 0.8, "mouth_w": 0.85}  # (eye size as before: the owner, 7 Dec, "the eyes are too big now")
+CUTE_BROW_UP = 0.015
+CUTE_MOUTH_UP = 0.03  # of the face card's height
+CUTE_BLUSH_MIN = 0.5
+
+
+def cute(st):
+    st = dict(st)
+    for key, k in CUTE.items():
+        st[key] = st[key] * k
+    st["brow_y"] -= CUTE_BROW_UP
+    st["blush"] = max(st["blush"], CUTE_BLUSH_MIN)
+    return st
+
+
 def face_layer(layer, look, size=256):
     """One layer of a cast face (the owner's reference style, see FACE_LAYERS; `look` from CAST_FACES)."""
     st = dict(FACE_BASE, **look)
+    st = cute(st)
     c = Canvas(size)
     s = c.w
     ex, ey, ew, eh = 0.19, 0.5, st["ew"], st["eh"]  # eye centre offset, centre height, half width, half height
@@ -804,8 +823,8 @@ def face_layer(layer, look, size=256):
             oval([icx - r * 0.86, icy - r * 0.9, icx + r * 0.86, icy + r * 0.98], st["iris"])
             oval([icx - r * 0.6, icy + r * 0.2, icx + r * 0.6, icy + r * 0.85], light)  # lighter low in the iris
             oval([icx - r * 0.42, icy - r * 0.46, icx + r * 0.42, icy + r * 0.46], PUPIL)
-            oval([icx - r * 0.72, icy - r * 0.78, icx - r * 0.12, icy - r * 0.18], SHINE)
-            oval([icx + r * 0.22, icy + r * 0.38, icx + r * 0.5, icy + r * 0.64], SHINE)
+            oval([icx - r * 0.8, icy - r * 0.86, icx - r * 0.06, icy - r * 0.12], SHINE)
+            oval([icx + r * 0.2, icy + r * 0.32, icx + r * 0.56, icy + r * 0.68], SHINE)
             if "sparkle" in st["marks"]:  # a little four-point star in each eye
                 sx, sy, k = icx + r * 0.45, icy - r * 0.5, r * 0.42
                 c.put(c.mask(lambda d: d.polygon([((sx + dx) * s, (sy + dy) * s) for dx, dy in
@@ -827,7 +846,7 @@ def face_layer(layer, look, size=256):
                 line([(bx, by), (bx + out * 0.03, by - 0.022 - 0.006 * k)], 0.01, LASH)
             if st["lower"]:
                 low = [(cx + out * math.cos(t) * ew * 0.85, ey + math.sin(t) * eh * 0.9 * st["low"]) for t in np.linspace(0.35, 1.25, 8)]
-                stroke(low, [0.011] * 7, (126, 82, 70))
+                stroke(low, [0.008] * 7, (176, 112, 98))
             if st["wrinkles"] and False:  # (off, the owner, 7 Dec: the laugh lines read as scratches on the cheeks)
                 for k in (0, 1):
                     y0 = ey + eh * (0.2 + 0.6 * k)
@@ -847,8 +866,8 @@ def face_layer(layer, look, size=256):
                 mx = cx + out * (-ln * 0.47 + ln * 0.6)
                 line([(mx - 0.008, y0 - 0.04), (mx + 0.012, y0 + 0.03)], 0.012, (232, 186, 164))
         elif layer == "blush":
-            bw = 0.1
-            m = c.mask(lambda d: d.ellipse([(cx - bw + side * 0.03) * s, 0.6 * s, (cx + bw + side * 0.03) * s, (0.6 + bw * 0.6) * s], fill=255))
+            bw = 0.105
+            m = c.mask(lambda d: d.ellipse([(cx - bw + side * 0.035) * s, 0.585 * s, (cx + bw + side * 0.035) * s, (0.585 + bw * 0.5) * s], fill=255))
             soft_m = c.blur(m, 8)
             c.rgb = np.where(soft_m[..., None] > 0.002, np.array((240, 150, 140)) / 255.0, c.rgb)
             c.a = np.maximum(c.a, soft_m * st["blush"])
@@ -939,6 +958,10 @@ def face_layer(layer, look, size=256):
             oval([0.5 - mw * 0.5, 0.672, 0.5 + mw * 0.5, 0.672 + mw * 1.25], (150, 70, 66))
     elif layer == "mouth_wavy":
         line([(0.5 - mw, 0.69), (0.5 - mw / 2, 0.682), (0.5, 0.69), (0.5 + mw / 2, 0.682), (0.5 + mw, 0.69)], 0.011, lip)
+    if layer.startswith("mouth_"):  # the mouth closer under the eyes (CUTE)
+        dy = int(round(CUTE_MOUTH_UP * c.h))
+        c.rgb = np.roll(c.rgb, -dy, axis=0)
+        c.a = np.roll(c.a, -dy, axis=0)
     fill = {"blush": (240, 150, 140), "eye_white": WHITE, "iris": st["iris"], "brows": st["brow"]}.get(layer, LASH)
     rgb = np.where(c.a[..., None] > 0.01, c.rgb, np.array(fill) / 255.0)
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(c.a, 0, 1) * 255]).astype(np.uint8))
