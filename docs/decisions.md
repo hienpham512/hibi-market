@@ -648,3 +648,15 @@ this one" and approved the result ("the theme, menu and buttons look better now"
 - **Names under buttons** (the dock, the menu, the bubbles' buttons; Icons.captioned).
 - **Camera tilt**: right-drag up and down (sideways still turns), or Page Up / Page Down.
 - **Hover glow**: what a click would act on glows warm (a pulsing rim) and the cursor becomes a hand.
+
+## D78 — The line icon set and IconGlow built; every interface icon swapped (step 1 of the owner's 7-step plan, 7 Dec)
+D76 carried out. 178 line icons (`tools/ui/line_icons.py` → assets/ui/icons/line/*.svg: white strokes, 3 px on the
+64 px grid with a 4 px margin, rounded, outline only; every item, currency, tool, weather and tier, and the town's
+buildings and the shop's entries from shared shapes), imported at 2x with mipmaps. One shader, IconGlow
+(`src/ui/icons/icon_glow.gdshader`), colours them and adds the glow per state (Icons.STATES: default, hover, active,
+disabled, alert with a pulse unless Reduce motion, ink for light backgrounds, the six tier colours). Level 1 (line)
+in the HUD, the button row, bubbles, goals, amounts, world markers; level 2 (full art, re-rendered at 256 px into
+assets/ui/art/items) in the shop and storehouse grids, opened order and request cards, the level-up card's unlocks,
+the Customer Book and the story scenes. The panels stay lantern-night (D77). Review sheets:
+docs/screenshots/icons/line_icons_{day,night}_{24,32,64}.png and line_icons_states.png; a test checks every id has
+both levels. Removed: the illustrated and raw icon folders, the washi and paper pieces.

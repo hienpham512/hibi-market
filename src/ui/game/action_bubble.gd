@@ -99,9 +99,10 @@ func header(icon_id: String, text: String) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override(&"separation", 4)
-	if not icon_id.is_empty() and Icons.get_icon(icon_id) != null:
+	if not icon_id.is_empty() and Icons.line_texture(icon_id) != null:
 		var pic := TextureRect.new()
-		pic.texture = Icons.get_icon(icon_id)
+		pic.texture = Icons.line_texture(icon_id)
+		pic.material = Icons.glow_material(&"active")
 		pic.custom_minimum_size = Vector2(22, 22)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

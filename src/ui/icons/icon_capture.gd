@@ -1,5 +1,5 @@
 extends Node
-## Writes the interface's icons: assets/textures/icons/<id>.png, 128 px, transparent, one per model in
+## Writes the full art (level 2, D76): assets/ui/art/items/<id>.png, 256 px, transparent, one per model in
 ## assets/models/items (tools/blender/item_icons.py), plus the shop's pictures (catalog_<id>, one per catalogue entry:
 ## a decoration's model, a stall's first level), seen from a little above and to the left in the world's morning
 ## light with the world's toon materials, so the icons match the art. A dev tool, run from a synced copy, windowed:
@@ -7,9 +7,9 @@ extends Node
 
 const SOURCE: String = "res://assets/models/items"
 const CATALOG: String = "res://data/catalog/catalog.tres"
-const OUT: String = "res://assets/textures/icons"
-const SIZE: int = 128
-const RENDER_SIZE: int = 512
+const OUT: String = "res://assets/ui/art/items"
+const SIZE: int = 256
+const RENDER_SIZE: int = 768
 const FOV: float = 24.0
 const YAW_DEG: float = 24.0
 const PITCH_DEG: float = 30.0

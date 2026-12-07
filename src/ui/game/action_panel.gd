@@ -178,7 +178,7 @@ func grid(entries: Array, columns: int = 5) -> void:
 		col.add_theme_constant_override(&"separation", 6)
 		col.custom_minimum_size = Vector2(64, 0)
 		var action: Callable = e[2]
-		var b: Button = Icons.round_button(String(e[0]), String(e[1]), 58.0, &"default", String(e[4]) if e.size() > 4 else "")
+		var b: Button = Icons.round_button(String(e[0]), String(e[1]), 58.0, &"default", String(e[4]) if e.size() > 4 else "", "", true)
 		b.disabled = not bool(e[3]) if e.size() > 3 else false
 		b.pressed.connect(func() -> void: action.call())
 		var holder := CenterContainer.new()

@@ -28,6 +28,9 @@ Where things stand, for the next session. Keep this current.
 - **D74: game flow v2** (`docs/game-flow.md`): timed customer orders with patience rings, the order counter, the
   day-end report every 24-minute day, river/lake/sea at the farm, boat stalls, the port and merchant ship,
   decoration tags that draw customers. Phases in section 14.
+- **The owner's 7-step plan (7 Dec)**: step 1 done on `feature/line-icons` (D78, `docs/progress/step1-line-icons.md`):
+  the glowing line icons everywhere small, full art where one thing is looked at. Next: step 2, the market build mode
+  from scratch (D75, game-flow v2 section 9). Stop after each step with screenshots.
 - **The new game flow (D70, `docs/game-flow.md`)**: the story of the Lantern Market (8 chapters with scenes);
   the town rebuilt on lots SimCity-style (shops with keepers, homes and residents, attractions); the big farm like
   Hibi Town's (24-plot field with land to buy, coop and barn with animals, paths); icons everywhere (Hibi Town-style

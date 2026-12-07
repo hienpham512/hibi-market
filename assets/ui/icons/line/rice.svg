@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="32,56 32,22"/>
+  <polyline points="26,56 22,26"/>
+  <polyline points="38,56 42,26"/>
+  <ellipse cx="32" cy="16" rx="2.6" ry="4.5" transform="rotate(0 32 16)"/>
+  <ellipse cx="21" cy="21" rx="2.6" ry="4.5" transform="rotate(-20 21 21)"/>
+  <ellipse cx="43" cy="21" rx="2.6" ry="4.5" transform="rotate(20 43 21)"/>
+  <ellipse cx="28" cy="12" rx="2.6" ry="4.5" transform="rotate(-10 28 12)"/>
+  <ellipse cx="36" cy="12" rx="2.6" ry="4.5" transform="rotate(10 36 12)"/>
+</svg>

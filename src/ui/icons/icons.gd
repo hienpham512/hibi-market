@@ -1,10 +1,12 @@
 class_name Icons
 extends RefCounted
-## The interface's icons (assets/textures/icons/<id>.png, made by icon_capture.gd): every item by its id, the
+## The interface's icons in two levels (D76): line icons (assets/ui/icons/line, glowing, everywhere small) and the full
+## art (assets/ui/art/items, 256 px, made by icon_capture.gd, where one thing is looked at): every item by its id, the
 ## currencies (coin, kitsunebi) and the tools (storehouse, shop, build, book, goals, orders, settings, lantern, home,
 ## person, heart, star, clock, sickle, seed_bag). Missing ones give null, so a button falls back to its words.
 
-const FOLDER: String = "res://assets/textures/icons_raw/"  # (the bright renders: they glow on the night panels, D74)
+## Level 2, the full art (D76): the painted renders, 256 px (assets/ui/art/items, tools/capture_icons.sh).
+const FOLDER: String = "res://assets/ui/art/items/"
 static var _cache: Dictionary = {}
 
 
@@ -21,7 +23,7 @@ static func get_icon(id: String) -> Texture2D:
 ## for the main action, gold for buying), an optional small badge (a price, a count, a time) at its foot;
 ## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.
 static func round_button(id: String, tip: String, size: float = 54.0, button_kind: StringName = &"default",
-		badge: String = "", fallback: String = "") -> Button:
+		badge: String = "", fallback: String = "", art: bool = false) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(size, size)
 	b.focus_mode = Control.FOCUS_NONE
@@ -56,7 +58,11 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 				box.draw_center = false
 				box.shadow_size = 0
 		b.add_theme_stylebox_override(state, box)
-	var tex: Texture2D = get_icon(id)
+	# (level 1, a glowing line icon, everywhere small; level 2, the full art, where one thing is looked at: D76)
+	var tex: Texture2D = get_icon(id) if art else line_texture(id)
+	if tex == null and not art:
+		tex = get_icon(id)
+		art = true
 	if tex != null:
 		var pic := TextureRect.new()
 		pic.texture = tex
@@ -64,8 +70,18 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
-		b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
-		var inset: float = size * 0.14
+		if art:
+			b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
+		else:  # (the line's state follows the button's: hover brighter, disabled dim)
+			var restyle := func(hovered: bool) -> void:
+				pic.material = glow_material(&"disabled" if b.disabled else (&"hover" if hovered else &"default"))
+			restyle.call(false)
+			b.mouse_entered.connect(restyle.bind(true))
+			b.mouse_exited.connect(restyle.bind(false))
+			b.draw.connect(func() -> void:
+				if b.disabled and pic.material != glow_material(&"disabled"):
+					pic.material = glow_material(&"disabled"))
+		var inset: float = size * (0.14 if art else 0.2)
 		pic.offset_left = inset
 		pic.offset_top = inset * 0.95
 		pic.offset_right = -inset
@@ -111,14 +127,17 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 
 
 ## An icon and a number side by side (a counter, an ingredient: "[icon] 3/5").
-static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT) -> HBoxContainer:
+static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, art: bool = false) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 2)
+	row.add_theme_constant_override(&"separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex: Texture2D = get_icon(id)
+	var line_tex: Texture2D = null if art else line_texture(id)
+	var tex: Texture2D = line_tex if line_tex != null else get_icon(id)
 	if tex != null:
 		var pic := TextureRect.new()
 		pic.texture = tex
+		if line_tex != null:
+			pic.material = glow_material(&"default")
 		pic.custom_minimum_size = Vector2(size, size)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -150,3 +169,62 @@ static func captioned(button: Control, text: String, width: float = 64.0) -> VBo
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(caption)
 	return col
+
+
+# --- level 1: the simple glowing line icons (D76) ---------------------------------------------------------------------
+
+const LINE_DIR: String = "res://assets/ui/icons/line/"
+const GLOW: Shader = preload("res://src/ui/icons/icon_glow.gdshader")
+## state -> [line colour, glow colour, pulse]. Night panels: cream lines with a warm gold glow (ui-localization.md).
+const STATES: Dictionary = {
+	&"default": [Color("f4ecda"), Color(1.0, 0.76, 0.4, 0.35), 0.0],
+	&"hover": [Color("fff6e4"), Color(1.0, 0.8, 0.45, 0.7), 0.0],
+	&"active": [Color("ffcf6a"), Color(1.0, 0.75, 0.3, 0.85), 0.0],
+	&"disabled": [Color(0.96, 0.93, 0.86, 0.4), Color(0, 0, 0, 0), 0.0],
+	&"alert": [Color("ff8a6a"), Color(1.0, 0.4, 0.28, 0.75), 1.0],
+	&"ink": [Color("4a382e"), Color(1.0, 0.8, 0.5, 0.35), 0.0],
+	&"common": [Color("e8e2d4"), Color(0.9, 0.88, 0.82, 0.4), 0.0],
+	&"uncommon": [Color("9fd88a"), Color(0.6, 0.9, 0.5, 0.5), 0.0],
+	&"rare": [Color("8ac4f0"), Color(0.5, 0.75, 1.0, 0.55), 0.0],
+	&"epic": [Color("c9a0f0"), Color(0.75, 0.55, 1.0, 0.6), 0.0],
+	&"mythic": [Color("ffb070"), Color(1.0, 0.6, 0.3, 0.8), 0.0],
+	&"legendary": [Color("ffe080"), Color(1.0, 0.88, 0.4, 0.95), 1.0],
+}
+static var _line_cache: Dictionary = {}
+static var _materials: Dictionary = {}
+
+
+## A line icon's texture (null if the id has none: callers fall back to the full art or words).
+static func line_texture(id: String) -> Texture2D:
+	if _line_cache.has(id):
+		return _line_cache[id]
+	var path: String = LINE_DIR + id + ".svg"
+	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	_line_cache[id] = tex
+	return tex
+
+
+## The shared material of a state (colour and glow; Icons.STATES).
+static func glow_material(state: StringName = &"default") -> ShaderMaterial:
+	if _materials.has(state):
+		return _materials[state]
+	var spec: Array = STATES.get(state, STATES[&"default"])
+	var m := ShaderMaterial.new()
+	m.shader = GLOW
+	m.set_shader_parameter(&"line_color", spec[0])
+	m.set_shader_parameter(&"glow_color", spec[1])
+	m.set_shader_parameter(&"pulse", 0.0 if UiMotion.is_reduced() else float(spec[2]))
+	_materials[state] = m
+	return m
+
+
+## A line icon ready to place: a TextureRect of `size` px with its state's glow.
+static func line(id: String, size: float = 32.0, state: StringName = &"default") -> TextureRect:
+	var pic := TextureRect.new()
+	pic.texture = line_texture(id)
+	pic.custom_minimum_size = Vector2(size, size)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.material = glow_material(state)
+	return pic

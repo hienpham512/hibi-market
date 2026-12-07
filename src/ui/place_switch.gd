@@ -28,7 +28,7 @@ func _ready() -> void:
 		b.add_theme_font_override(&"font", UiStyle.title("", 13).get_theme_font(&"font"))
 		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))
 		var stroke := StyleBoxTexture.new()  # (the place shown: a peach brush stroke under its name)
-		stroke.texture = load("res://assets/ui/paper/underline.png") as Texture2D
+		stroke.texture = load("res://assets/ui/strokes/underline.png") as Texture2D
 		stroke.expand_margin_top = -18
 		for state: StringName in [&"normal", &"hover", &"focus"]:
 			b.add_theme_stylebox_override(state, StyleBoxEmpty.new())

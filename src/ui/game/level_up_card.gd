@@ -35,7 +35,8 @@ func _ready() -> void:
 	star.custom_minimum_size = Vector2(110, 110)
 	col.add_child(star)
 	var pic := TextureRect.new()
-	pic.texture = Icons.get_icon("star")
+	pic.texture = Icons.line_texture("star")
+	pic.material = Icons.glow_material(&"active")
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.set_anchors_preset(Control.PRESET_FULL_RECT)

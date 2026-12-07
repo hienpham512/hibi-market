@@ -414,7 +414,7 @@ func open_orders() -> void:
 			name_col.custom_minimum_size = Vector2(120, 0)
 			row.add_child(name_col)
 			var have: int = game.count(StringName(ask.item))
-			row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 34.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR))
+			row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true))
 			var spacer := Control.new()
 			spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(spacer)
@@ -437,7 +437,7 @@ func open_orders() -> void:
 				var n: int = game.count(StringName(item))
 				var need: int = int(order.items[item])
 				have = have and n >= need
-				row.add_child(Icons.amount(String(item), "%d/%d" % [n, need], 34.0, UiStyle.GOOD if n >= need else UiStyle.ERROR))
+				row.add_child(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true))
 			var spacer := Control.new()
 			spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(spacer)
@@ -523,7 +523,7 @@ func _update_hover(delta: float) -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
 
 
-func _set_glow(target: Object, on: bool) -> void:
+func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may arrive and is skipped)
 	if target == null or not is_instance_valid(target):
 		return
 	var node := target as Node3D
@@ -1143,7 +1143,8 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String) -> voi
 	if icon_id.is_empty():
 		sprite.visible = false
 		return
-	sprite.texture = Icons.get_icon(icon_id)
+	sprite.texture = Icons.line_texture(icon_id) if Icons.line_texture(icon_id) != null else Icons.get_icon(icon_id)
+	sprite.modulate = Color("fff1d6")  # (a line icon over the world, warm cream: D76)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge
 	var p: PlaceBase = place()
