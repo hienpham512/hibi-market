@@ -317,3 +317,10 @@ high soft-shadow filter), the characters' own hair casting hard shadows on their
 cast shadows at 40%: `__character` material, `received_shadow`), and brown blotches the repaint grouped into the
 cheeks (the cheeks and lower face repainted in the face's commonest skin shade, warm shades only). The painted laugh
 lines, deep wrinkles, stubble and dust are off: at game size they read as scratches. (The owner; Claude for how.)
+
+**D53. Cuter faces, clean skin (round 5)** (7 Dec). Over each character's own face: a bigger shine in the eyes,
+finer brows set a little higher, a smaller mouth closer under the eyes, a fuller soft blush just under the eyes, a
+lighter lower lid. The eyes keep their earlier size (bigger was tried and the owner found it too big). The skin of the
+whole head is flattened to the face's own skin colour (texels within 0.16 of it), and the characters' toon material
+has no painted noise, so no "dust" is left. Daichi's painted brow scar is off (it read as a scratch). (The owner;
+Claude for how.)

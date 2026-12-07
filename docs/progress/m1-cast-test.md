@@ -170,6 +170,13 @@ now fine, so his only remaining problem is his proportions. Some faces in the sh
 Close-ups: `CAST_KEEP_RAW=1 CAST_CAPTURE_ARGS=--faces-only tools/capture_cast_test.sh` keeps the full-size frames in
 `docs/screenshots/cast_test/_raw/` (not committed).
 
+## 10. Cuter faces and clean skin, 7 Dec (round 5, D53)
+- Faces: bigger eye shine, finer and higher brows, a smaller mouth closer under the eyes, a fuller blush, a lighter
+  lower lid (`CUTE` in `tools/paint/paint_cards.py`). Bigger eyes were tried and taken back (too big).
+- Dust: the whole head's skin flattened to one colour (`flatten_face(..., "skin")`), no painted noise on the
+  characters' material.
+- Daichi: the painted brow scar is gone (it read as a scratch).
+
 ## Not done / honest gaps
 - The repaint is automatic colour grouping, not a hand repaint.
 - The sitting pose for long skirts, the seat measure and the 2 cm walking dip are not fixed.
