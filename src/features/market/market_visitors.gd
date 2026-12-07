@@ -169,6 +169,8 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		var key := String(profile.id)
 		if not market.game.met.has(key):
 			market.game.record(&"meet")
+			market.game.tally("book_new")
+		market.game.tally_in("served", str(int(profile.tier.tier)) if profile.tier != null else "0")
 		market.game.met[key] = int(market.game.met.get(key, 0)) + 1
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
 	_maybe_offer(profile)

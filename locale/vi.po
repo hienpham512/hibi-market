@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi\n"
 
+msgid "%+d against yesterday"
+msgstr "%+d so với hôm qua"
+
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
@@ -53,9 +56,6 @@ msgstr "Một vị khách huyền thoại đã đến: %s"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởng tượng xem!"
-
-msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
-msgstr "Ngày mới. Hôm qua: bán %d món, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
@@ -144,6 +144,9 @@ msgstr "Ít nhất 2 chữ"
 msgid "At most 16 letters"
 msgstr "Tối đa 16 chữ"
 
+msgid "Atmosphere: %d"
+msgstr "Không khí: %d"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Bầu không khí: trang trí thu hút nhiều khách hơn, cả khách hiếm"
 
@@ -176,6 +179,12 @@ msgstr "Nhà tắm công cộng"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Best seller: %s (%d)"
+msgstr "Bán chạy nhất: %s (%d)"
+
+msgid "Best seller: none yet"
+msgstr "Bán chạy nhất: chưa có"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Chế độ thiết kế (B): lên kế hoạch miễn phí, xây sau"
@@ -252,6 +261,9 @@ msgstr "Xây quán trà"
 msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
 msgstr "Xây: chọn rồi bấm để đặt · R xoay · bấm vào món đã đặt để dời · Delete cất · G xong"
 
+msgid "Buildings"
+msgstr "Công trình"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Công trình có thể di chuyển, không cất được."
 
@@ -321,6 +333,9 @@ msgstr "Trời quang, cảnh sông"
 msgid "Click a plot on the map to buy it. The overlay shows their prices."
 msgstr "Bấm vào một khu đất trên bản đồ để mua. Lớp phủ hiện giá."
 
+msgid "Click to close"
+msgstr "Bấm để đóng"
+
 msgid "Click to continue"
 msgstr "Bấm để tiếp tục"
 
@@ -329,6 +344,9 @@ msgstr "Bấm để đặt · R xoay · Delete cất đi · Esc trả lại"
 
 msgid "Close"
 msgstr "Đóng"
+
+msgid "Close the day's record by itself"
+msgstr "Tự đóng bản ghi cuối ngày"
 
 msgid "Cobbles"
 msgstr "Đá cuội"
@@ -375,6 +393,9 @@ msgstr "Sổ tay khách hàng"
 msgid "Customer rarity"
 msgstr "Độ hiếm của khách"
 
+msgid "Customers"
+msgstr "Khách"
+
 msgid "Daichi"
 msgstr "Daichi"
 
@@ -395,6 +416,9 @@ msgstr "Bình minh"
 
 msgid "Day %d"
 msgstr "Ngày %d"
+
+msgid "Day %d record"
+msgstr "Bản ghi ngày %d"
 
 msgid "Day / night preview (N)"
 msgstr "Xem ngày / đêm (N)"
@@ -600,6 +624,9 @@ msgstr "Thu hoạch"
 msgid "Harvest 3 fields"
 msgstr "Thu hoạch 3 ruộng"
 
+msgid "Harvested: %d"
+msgstr "Thu hoạch: %d"
+
 msgid "Have 16 residents"
 msgstr "Có 16 cư dân"
 
@@ -614,6 +641,9 @@ msgstr "Hayate"
 
 msgid "Hayato"
 msgstr "Hayato"
+
+msgid "Hearts: +%d / −%d"
+msgstr "Tim: +%d / −%d"
 
 msgid "Hedge"
 msgstr "Hàng rào cây"
@@ -693,6 +723,9 @@ msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến ch�
 msgid "Inari shrine"
 msgstr "Đền Inari"
 
+msgid "Income"
+msgstr "Thu"
+
 msgid "Indigo banner"
 msgstr "Cờ chàm"
 
@@ -764,6 +797,9 @@ msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
 
 msgid "Kitsune statues help"
 msgstr "Tượng kitsune giúp ích"
+
+msgid "Kitsunebi"
+msgstr "Kitsunebi"
 
 msgid "Kitsunebi (from spirits at night)"
 msgstr "Hồ hỏa (từ yêu quái ban đêm)"
@@ -981,6 +1017,12 @@ msgstr "Cần cầu tàu"
 msgid "Neighbours"
 msgstr "Hàng xóm"
 
+msgid "Neighbours' requests"
+msgstr "Lời nhờ của hàng xóm"
+
+msgid "New Customer Book pages: %d"
+msgstr "Trang mới trong sổ khách: %d"
+
 msgid "New game"
 msgstr "Chơi mới"
 
@@ -1056,6 +1098,9 @@ msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho tiệm này: hãy trồng hoặc làm ở trang trại."
 
+msgid "Nothing today"
+msgstr "Hôm nay không có"
+
 msgid "Notice board"
 msgstr "Bảng tin"
 
@@ -1103,6 +1148,9 @@ msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 
 msgid "Orders"
 msgstr "Đơn hàng"
+
+msgid "Orders: %d delivered, %d ran out"
+msgstr "Đơn: giao %d, hết giờ %d"
 
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
@@ -1187,6 +1235,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
+
+msgid "Profit of the day"
+msgstr "Lãi trong ngày"
 
 msgid "Purin"
 msgstr "Bánh flan"
@@ -1280,6 +1331,9 @@ msgstr "Sanzo"
 
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
+
+msgid "Seeds"
+msgstr "Hạt giống"
 
 msgid "Sell 25 goods"
 msgstr "Bán 25 món"
@@ -1382,6 +1436,12 @@ msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
 
 msgid "Speed tip"
 msgstr "Tiền boa giao nhanh"
+
+msgid "Spending"
+msgstr "Chi"
+
+msgid "Staff wages"
+msgstr "Tiền lương"
 
 msgid "Stalls"
 msgstr "Quầy hàng"
@@ -1560,8 +1620,14 @@ msgstr "Đây là tên của chúng ta"
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 
+msgid "This week"
+msgstr "Tuần này"
+
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
+
+msgid "Tips"
+msgstr "Tiền boa"
 
 msgid "Tofu"
 msgstr "Đậu phụ"
@@ -1575,6 +1641,9 @@ msgstr "Tiệm đậu phụ"
 msgid "Tofu stall"
 msgstr "Sạp đậu phụ"
 
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
 msgid "Too late: that order ran out."
 msgstr "Muộn rồi: đơn đã hết giờ."
 
@@ -1583,6 +1652,9 @@ msgstr "Quá dốc"
 
 msgid "Toshi"
 msgstr "Toshi"
+
+msgid "Total"
+msgstr "Tổng"
 
 msgid "Town hall"
 msgstr "Tòa thị chính"
@@ -1644,6 +1716,9 @@ msgstr "Nâng lên cấp %d"
 msgid "Upgraded!"
 msgstr "Đã nâng cấp!"
 
+msgid "Upgrades"
+msgstr "Nâng cấp"
+
 msgid "Usagi"
 msgstr "Usagi"
 
@@ -1658,6 +1733,9 @@ msgstr "Trưởng làng Kuroda"
 
 msgid "Visits: %d"
 msgstr "Lượt ghé: %d"
+
+msgid "Walk-in sales"
+msgstr "Bán tại quầy"
 
 msgid "Water edge"
 msgstr "Mép nước"
@@ -1742,6 +1820,9 @@ msgstr "Yuki"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "a new face may visit (%s)"
+msgstr "có thể có khách mới ghé (%s)"
 
 msgid "home for %d residents"
 msgstr "nhà cho %d cư dân"

@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%+d against yesterday"
+msgstr "%+d к вчерашнему"
+
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
@@ -53,9 +56,6 @@ msgstr "Прибыл легендарный гость: %s"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
-
-msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
-msgstr "Новый день. Вчера: продано %d, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
@@ -144,6 +144,9 @@ msgstr "Не меньше 2 букв"
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
 
+msgid "Atmosphere: %d"
+msgstr "Атмосфера: %d"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Атмосфера: украшения привлекают больше гостей, и более редких"
 
@@ -176,6 +179,12 @@ msgstr "Баня"
 
 msgid "Benji"
 msgstr "Бэндзи"
+
+msgid "Best seller: %s (%d)"
+msgstr "Хит продаж: %s (%d)"
+
+msgid "Best seller: none yet"
+msgstr "Хит продаж: пока нет"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Режим плана (B): планируйте бесплатно, стройте позже"
@@ -252,6 +261,9 @@ msgstr "Постройте чайный дом"
 msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
 msgstr "Стройка: выберите и нажмите · R повернуть · нажмите на объект, чтобы переместить · Delete убрать · G готово"
 
+msgid "Buildings"
+msgstr "Постройки"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
 
@@ -321,6 +333,9 @@ msgstr "Ясная погода, вид на реку"
 msgid "Click a plot on the map to buy it. The overlay shows their prices."
 msgstr "Нажмите на участок на карте, чтобы купить. Цены видны на слое."
 
+msgid "Click to close"
+msgstr "Нажмите, чтобы закрыть"
+
 msgid "Click to continue"
 msgstr "Нажмите, чтобы продолжить"
 
@@ -329,6 +344,9 @@ msgstr "Нажмите, чтобы поставить · R — повернут�
 
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Close the day's record by itself"
+msgstr "Закрывать отчёт дня автоматически"
 
 msgid "Cobbles"
 msgstr "Брусчатка"
@@ -375,6 +393,9 @@ msgstr "Книга гостей"
 msgid "Customer rarity"
 msgstr "Редкость гостей"
 
+msgid "Customers"
+msgstr "Покупатели"
+
 msgid "Daichi"
 msgstr "Дайти"
 
@@ -395,6 +416,9 @@ msgstr "Рассвет"
 
 msgid "Day %d"
 msgstr "День %d"
+
+msgid "Day %d record"
+msgstr "Отчёт за день %d"
 
 msgid "Day / night preview (N)"
 msgstr "Предпросмотр день / ночь (N)"
@@ -600,6 +624,9 @@ msgstr "Собрать"
 msgid "Harvest 3 fields"
 msgstr "Соберите урожай с 3 полей"
 
+msgid "Harvested: %d"
+msgstr "Собрано: %d"
+
 msgid "Have 16 residents"
 msgstr "16 жителей"
 
@@ -614,6 +641,9 @@ msgstr "Хаятэ"
 
 msgid "Hayato"
 msgstr "Хаято"
+
+msgid "Hearts: +%d / −%d"
+msgstr "Сердца: +%d / −%d"
 
 msgid "Hedge"
 msgstr "Живая изгородь"
@@ -693,6 +723,9 @@ msgstr "В старину, когда зажигали фонари, ночью 
 msgid "Inari shrine"
 msgstr "Храм Инари"
 
+msgid "Income"
+msgstr "Доход"
+
 msgid "Indigo banner"
 msgstr "Синее знамя"
 
@@ -764,6 +797,9 @@ msgstr "Статуи кицунэ + жареный тофу в запасе + х
 
 msgid "Kitsune statues help"
 msgstr "Помогают статуи кицунэ"
+
+msgid "Kitsunebi"
+msgstr "Кицунэби"
 
 msgid "Kitsunebi (from spirits at night)"
 msgstr "Кицунэби (от духов ночью)"
@@ -981,6 +1017,12 @@ msgstr "Нужен причал"
 msgid "Neighbours"
 msgstr "Соседи"
 
+msgid "Neighbours' requests"
+msgstr "Просьбы соседей"
+
+msgid "New Customer Book pages: %d"
+msgstr "Новые страницы книги гостей: %d"
+
 msgid "New game"
 msgstr "Новая игра"
 
@@ -1056,6 +1098,9 @@ msgstr "Пока ничего не построить (не хватает де�
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товаров для этой лавки: вырастите или сделайте их на ферме."
 
+msgid "Nothing today"
+msgstr "Сегодня ничего"
+
 msgid "Notice board"
 msgstr "Доска объявлений"
 
@@ -1103,6 +1148,9 @@ msgstr "Заказ принят: %s. Выполните, пока не конч�
 
 msgid "Orders"
 msgstr "Заказы"
+
+msgid "Orders: %d delivered, %d ran out"
+msgstr "Заказы: выполнено %d, истекло %d"
 
 msgid "Outside the map"
 msgstr "За пределами карты"
@@ -1187,6 +1235,9 @@ msgstr "Понкити"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
+
+msgid "Profit of the day"
+msgstr "Прибыль за день"
 
 msgid "Purin"
 msgstr "Пурин"
@@ -1280,6 +1331,9 @@ msgstr "Сандзо"
 
 msgid "Save and back to the title"
 msgstr "Сохранить и выйти в меню"
+
+msgid "Seeds"
+msgstr "Семена"
 
 msgid "Sell 25 goods"
 msgstr "Продайте 25 товаров"
@@ -1382,6 +1436,12 @@ msgstr "Позвать выбранного (или двойной щелчок)
 
 msgid "Speed tip"
 msgstr "Чаевые за скорость"
+
+msgid "Spending"
+msgstr "Расходы"
+
+msgid "Staff wages"
+msgstr "Жалованье"
 
 msgid "Stalls"
 msgstr "Лавки"
@@ -1560,8 +1620,14 @@ msgstr "Это наше имя"
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
 
+msgid "This week"
+msgstr "Эта неделя"
+
 msgid "Time of day"
 msgstr "Время суток"
+
+msgid "Tips"
+msgstr "Чаевые"
 
 msgid "Tofu"
 msgstr "Тофу"
@@ -1575,6 +1641,9 @@ msgstr "Лавка тофу"
 msgid "Tofu stall"
 msgstr "Прилавок тофу"
 
+msgid "Tomorrow"
+msgstr "Завтра"
+
 msgid "Too late: that order ran out."
 msgstr "Поздно: заказ истёк."
 
@@ -1583,6 +1652,9 @@ msgstr "Слишком круто"
 
 msgid "Toshi"
 msgstr "Тоси"
+
+msgid "Total"
+msgstr "Итого"
 
 msgid "Town hall"
 msgstr "Ратуша"
@@ -1644,6 +1716,9 @@ msgstr "Улучшить до уровня %d"
 msgid "Upgraded!"
 msgstr "Улучшено!"
 
+msgid "Upgrades"
+msgstr "Улучшения"
+
 msgid "Usagi"
 msgstr "Усаги"
 
@@ -1658,6 +1733,9 @@ msgstr "Староста Курода"
 
 msgid "Visits: %d"
 msgstr "Визиты: %d"
+
+msgid "Walk-in sales"
+msgstr "Продажи с прилавка"
 
 msgid "Water edge"
 msgstr "Кромка воды"
@@ -1742,6 +1820,9 @@ msgstr "Юки"
 
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"
+
+msgid "a new face may visit (%s)"
+msgstr "может заглянуть новое лицо (%s)"
 
 msgid "home for %d residents"
 msgstr "дом на %d жителей"

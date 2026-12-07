@@ -1,0 +1,98 @@
+class_name DayRecord
+extends RefCounted
+## The day's record (日報, game-flow.md v3 section 5): one game day runs 06:00 → 06:00 (24 real minutes); every
+## accepted request that brings in or spends money writes to today's ledger (GameState.today), and the customers,
+## orders, hearts, harvests and best sellers are counted. At 06:00 the day closes into GameState.records (the last
+## RECORDS_KEPT days) and its scroll is shown; every seventh day, the week too.
+
+const DAY_MINUTES: int = 1440
+const DAY_STARTS_AT_MINUTE: int = 360   # 06:00
+const RECORDS_KEPT: int = 28
+## Income and spending kinds, in the order the scroll shows them (English keys, translated on the scroll).
+const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals"]
+const SPENDING: Array[String] = ["wages", "seeds", "buildings", "upgrades", "decorations", "land"]
+const INCOME_NAMES: Dictionary = {"orders": "Orders", "sales": "Walk-in sales", "tips": "Tips", "requests": "Neighbours' requests",
+	"crates": "Merchant boat", "goals": "Goals"}
+const SPENDING_NAMES: Dictionary = {"wages": "Staff wages", "seeds": "Seeds", "buildings": "Buildings", "upgrades": "Upgrades",
+	"decorations": "Decorations", "land": "Land"}
+const _WORDS: Array = ["Orders", "Walk-in sales", "Tips", "Neighbours' requests", "Merchant boat", "Goals", "Staff wages",  # i18n
+	"Seeds", "Buildings", "Upgrades", "Decorations", "Land"]  # i18n
+
+
+## The game day a clock time belongs to (it turns at 06:00).
+static func day_key(total_minutes: float) -> int:
+	return int(floor((total_minutes - DAY_STARTS_AT_MINUTE) / DAY_MINUTES))
+
+
+static func fresh(day: int) -> Dictionary:
+	return {"day": day, "income": {}, "fox_in": 0, "spending": {}, "fox_out": 0, "served": {}, "delivered": 0,
+		"expired": 0, "hearts_won": 0, "hearts_lost": 0, "sold": {}, "book_new": 0, "harvests": 0, "atmosphere": 0}
+
+
+static func earn(record: Dictionary, kind: String, coins: int, fox: int = 0) -> void:
+	var income: Dictionary = record.get("income", {})
+	income[kind] = int(income.get(kind, 0)) + coins
+	record["income"] = income
+	record["fox_in"] = int(record.get("fox_in", 0)) + fox
+
+
+static func spend(record: Dictionary, kind: String, coins: int, fox: int = 0) -> void:
+	var out: Dictionary = record.get("spending", {})
+	out[kind] = int(out.get(kind, 0)) + coins
+	record["spending"] = out
+	record["fox_out"] = int(record.get("fox_out", 0)) + fox
+
+
+static func count(record: Dictionary, key: String, n: int = 1) -> void:
+	record[key] = int(record.get(key, 0)) + n
+
+
+static func count_in(record: Dictionary, key: String, sub: String, n: int = 1) -> void:
+	var d: Dictionary = record.get(key, {})
+	d[sub] = int(d.get(sub, 0)) + n
+	record[key] = d
+
+
+static func total(d: Variant) -> int:
+	var t: int = 0
+	if d is Dictionary:
+		for k: Variant in d:
+			t += int(d[k])
+	return t
+
+
+static func income(record: Dictionary) -> int:
+	return total(record.get("income", {}))
+
+
+static func spending(record: Dictionary) -> int:
+	return total(record.get("spending", {}))
+
+
+static func profit(record: Dictionary) -> int:
+	return income(record) - spending(record)
+
+
+## The best seller of the day ("" if nothing sold).
+static func best_seller(record: Dictionary) -> String:
+	var best: String = ""
+	var most: int = 0
+	var sold: Dictionary = record.get("sold", {})
+	for id: Variant in sold:
+		if int(sold[id]) > most or (int(sold[id]) == most and String(id) < best):
+			best = String(id)
+			most = int(sold[id])
+	return best
+
+
+## Does this record end a week (every seventh day)?
+static func ends_week(records: Array) -> bool:
+	return not records.is_empty() and records.size() % 7 == 0
+
+
+## The last seven records' profits, oldest first.
+static func week_profits(records: Array) -> Array[int]:
+	var out: Array[int] = []
+	for r: Variant in records.slice(maxi(0, records.size() - 7)):
+		out.append(profit(r))
+	return out

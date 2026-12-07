@@ -62,6 +62,8 @@ var taken: Array = []                 # taken orders: {id, who, items, coins, xp
 var away_until: Dictionary = {}       # customer id -> UTC: comes less until then (an order of theirs ran out)
 var rare_dip_until: int = 0           # UTC: rare visits lower until then (a rare customer's order ran out)
 var order_slots: int = OrderRules.SLOTS
+var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
+var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
@@ -204,6 +206,43 @@ func place_edits(place: StringName) -> Dictionary:
 	return edits[place]
 
 
+## Today's ledger (DayRecord): money in and out and what happened, written by accepted requests.
+func earn(kind: String, coins: int, fox: int = 0) -> void:
+	DayRecord.earn(_today(), kind, coins, fox)
+
+
+func spend(kind: String, coins: int, fox: int = 0) -> void:
+	DayRecord.spend(_today(), kind, coins, fox)
+
+
+func tally(key: String, n: int = 1) -> void:
+	DayRecord.count(_today(), key, n)
+
+
+func tally_in(key: String, sub: String, n: int = 1) -> void:
+	DayRecord.count_in(_today(), key, sub, n)
+
+
+func _today() -> Dictionary:
+	if today.is_empty():
+		today = DayRecord.fresh(DayRecord.day_key(GameClock.total_minutes()) if is_inside_tree() else 0)
+	return today
+
+
+## The day closes: today's ledger goes to the records (the atmosphere measured now); a fresh one for `next_day`.
+func close_day(next_day: int) -> Dictionary:
+	var done: Dictionary = _today()
+	done["atmosphere"] = atmosphere
+	records.append(done)
+	if records.size() > DayRecord.RECORDS_KEPT:
+		records = records.slice(records.size() - DayRecord.RECORDS_KEPT)
+	today = DayRecord.fresh(next_day)
+	sold_today = 0
+	earned_today = 0
+	fox_today = 0
+	return done
+
+
 func notify() -> void:
 	changed.emit()
 
@@ -219,7 +258,7 @@ func to_dict() -> Dictionary:
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
-		"order_slots": order_slots}
+		"order_slots": order_slots, "today": today, "records": records}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -264,6 +303,8 @@ func from_dict(d: Dictionary) -> void:
 	away_until = _ints(d.get("away_until", {}))
 	rare_dip_until = int(d.get("rare_dip_until", 0))
 	order_slots = int(d.get("order_slots", OrderRules.SLOTS))
+	today = d.get("today", {})
+	records = d.get("records", [])
 
 
 static func _ints(d: Variant) -> Dictionary:

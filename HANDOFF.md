@@ -25,7 +25,9 @@ Where things stand, for the next session. Keep this current.
   phase 0 (new game, the name, the tutorial: D81) done; `docs/progress/v3-phase0-phase1.md`. Next: the rest of phase 1
   (copy/paste), then phase 2 (orders).
 - **Phase 1 more (D82, copy/paste) on `feature/v3-phase1-more`; phase 2 orders (D83) on `feature/v3-phase2-orders`**:
-  `docs/progress/v3-phase2-orders.md`. Next: phase 3, the day-end record.
+  `docs/progress/v3-phase2-orders.md`.
+- **Phase 3 day record (D84) on `feature/v3-phase3-day-record`**: `docs/progress/v3-phase3-day-record.md`. Next:
+  phase 4, the farm store and the farm like Hibi Town's.
 - **D77: game flow v3** (`docs/game-flow.md`) is the current plan; follow its phases (section 17): new game and
   tutorial, build mode, orders (take/decline, hearts), day record with spending, farm store, staff, decorations,
   waters.

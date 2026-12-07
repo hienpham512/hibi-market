@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "%+d against yesterday"
+msgstr "比昨天 %+d"
+
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
@@ -53,9 +56,6 @@ msgstr "传说中的客人光临了：%s"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
-
-msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
-msgstr "新的一天。昨天：卖出 %d 件，%d銭，%d狐火"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
@@ -144,6 +144,9 @@ msgstr "至少 2 个字"
 msgid "At most 16 letters"
 msgstr "最多 16 个字"
 
+msgid "Atmosphere: %d"
+msgstr "氛围：%d"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
 
@@ -176,6 +179,12 @@ msgstr "澡堂"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Best seller: %s (%d)"
+msgstr "最畅销：%s（%d）"
+
+msgid "Best seller: none yet"
+msgstr "最畅销：暂无"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
@@ -252,6 +261,9 @@ msgstr "建造茶屋"
 msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
 msgstr "建造：选择后点击放置 · R 旋转 · 点击已放物件移动 · Delete 收起 · G 完成"
 
+msgid "Buildings"
+msgstr "建筑"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建筑可以移动，但不能收起。"
 
@@ -321,6 +333,9 @@ msgstr "晴天，河景"
 msgid "Click a plot on the map to buy it. The overlay shows their prices."
 msgstr "点击地图上的地块购买，叠加层会显示价格。"
 
+msgid "Click to close"
+msgstr "点击关闭"
+
 msgid "Click to continue"
 msgstr "点击继续"
 
@@ -329,6 +344,9 @@ msgstr "点击放置 · R 旋转 · Delete 收起 · Esc 放回"
 
 msgid "Close"
 msgstr "关闭"
+
+msgid "Close the day's record by itself"
+msgstr "自动关闭日报"
 
 msgid "Cobbles"
 msgstr "鹅卵石路"
@@ -375,6 +393,9 @@ msgstr "客人图鉴"
 msgid "Customer rarity"
 msgstr "客人稀有度"
 
+msgid "Customers"
+msgstr "客人"
+
 msgid "Daichi"
 msgstr "大地"
 
@@ -395,6 +416,9 @@ msgstr "黎明"
 
 msgid "Day %d"
 msgstr "第%d天"
+
+msgid "Day %d record"
+msgstr "第 %d 天日报"
 
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
@@ -600,6 +624,9 @@ msgstr "收获"
 msgid "Harvest 3 fields"
 msgstr "收获 3 块田"
 
+msgid "Harvested: %d"
+msgstr "收获：%d"
+
 msgid "Have 16 residents"
 msgstr "拥有 16 位居民"
 
@@ -614,6 +641,9 @@ msgstr "疾风"
 
 msgid "Hayato"
 msgstr "隼人"
+
+msgid "Hearts: +%d / −%d"
+msgstr "爱心：+%d / −%d"
 
 msgid "Hedge"
 msgstr "树篱"
@@ -693,6 +723,9 @@ msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 msgid "Inari shrine"
 msgstr "稻荷神社"
 
+msgid "Income"
+msgstr "收入"
+
 msgid "Indigo banner"
 msgstr "靛蓝旗"
 
@@ -764,6 +797,9 @@ msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
 
 msgid "Kitsune statues help"
 msgstr "狐狸像有帮助"
+
+msgid "Kitsunebi"
+msgstr "狐火"
 
 msgid "Kitsunebi (from spirits at night)"
 msgstr "狐火（来自夜里的妖怪）"
@@ -981,6 +1017,12 @@ msgstr "需要码头"
 msgid "Neighbours"
 msgstr "邻居们"
 
+msgid "Neighbours' requests"
+msgstr "邻居的请求"
+
+msgid "New Customer Book pages: %d"
+msgstr "客人图鉴新页：%d"
+
 msgid "New game"
 msgstr "新游戏"
 
@@ -1056,6 +1098,9 @@ msgstr "还不能建造（缺钱或缺路）。"
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店能卖的东西：去农田种或做一些吧。"
 
+msgid "Nothing today"
+msgstr "今天没有"
+
 msgid "Notice board"
 msgstr "告示牌"
 
@@ -1103,6 +1148,9 @@ msgstr "已接下%s的订单。在圆环走完前交付吧。"
 
 msgid "Orders"
 msgstr "订单"
+
+msgid "Orders: %d delivered, %d ran out"
+msgstr "订单：交付 %d，超时 %d"
 
 msgid "Outside the map"
 msgstr "在地图外"
@@ -1187,6 +1235,9 @@ msgstr "阿狸吉"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Profit of the day"
+msgstr "今日利润"
 
 msgid "Purin"
 msgstr "布丁"
@@ -1280,6 +1331,9 @@ msgstr "三藏"
 
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
+
+msgid "Seeds"
+msgstr "种子"
 
 msgid "Sell 25 goods"
 msgstr "卖出 25 件商品"
@@ -1382,6 +1436,12 @@ msgstr "召唤所选客人（或双击）"
 
 msgid "Speed tip"
 msgstr "快速小费"
+
+msgid "Spending"
+msgstr "支出"
+
+msgid "Staff wages"
+msgstr "员工工资"
 
 msgid "Stalls"
 msgstr "摊位"
@@ -1560,8 +1620,14 @@ msgstr "就用这个名字"
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
 
+msgid "This week"
+msgstr "本周"
+
 msgid "Time of day"
 msgstr "时段"
+
+msgid "Tips"
+msgstr "小费"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -1575,6 +1641,9 @@ msgstr "豆腐店"
 msgid "Tofu stall"
 msgstr "豆腐摊"
 
+msgid "Tomorrow"
+msgstr "明天"
+
 msgid "Too late: that order ran out."
 msgstr "太晚了：订单已超时。"
 
@@ -1583,6 +1652,9 @@ msgstr "太陡了"
 
 msgid "Toshi"
 msgstr "俊"
+
+msgid "Total"
+msgstr "合计"
 
 msgid "Town hall"
 msgstr "镇公所"
@@ -1644,6 +1716,9 @@ msgstr "升级到等级 %d"
 msgid "Upgraded!"
 msgstr "升级完成！"
 
+msgid "Upgrades"
+msgstr "升级"
+
 msgid "Usagi"
 msgstr "兔"
 
@@ -1658,6 +1733,9 @@ msgstr "黑田村长"
 
 msgid "Visits: %d"
 msgstr "来访：%d次"
+
+msgid "Walk-in sales"
+msgstr "门店销售"
 
 msgid "Water edge"
 msgstr "水边"
@@ -1742,6 +1820,9 @@ msgstr "雪"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
+
+msgid "a new face may visit (%s)"
+msgstr "可能会有新面孔来访（%s）"
 
 msgid "home for %d residents"
 msgstr "可住 %d 位居民"

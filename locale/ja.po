@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
+msgid "%+d against yesterday"
+msgstr "昨日より %+d"
+
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
@@ -53,9 +56,6 @@ msgstr "伝説のお客さまがいらっしゃいました：%s"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる？"
-
-msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
-msgstr "新しい一日。昨日：%d個売れて %d銭、%d狐火"
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
@@ -144,6 +144,9 @@ msgstr "2文字以上"
 msgid "At most 16 letters"
 msgstr "16文字まで"
 
+msgid "Atmosphere: %d"
+msgstr "雰囲気：%d"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
 
@@ -176,6 +179,12 @@ msgstr "銭湯"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Best seller: %s (%d)"
+msgstr "一番の売れ筋：%s（%d）"
+
+msgid "Best seller: none yet"
+msgstr "一番の売れ筋：まだなし"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "設計図モード (B)：無料で計画、あとで建てる"
@@ -252,6 +261,9 @@ msgstr "茶屋を建てる"
 msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
 msgstr "建てる：選んでクリックで置く · Rで回す · 置いたものをクリックで移動 · Deleteでしまう · Gで終了"
 
+msgid "Buildings"
+msgstr "建物"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
 
@@ -321,6 +333,9 @@ msgstr "晴れの日、川の景色"
 msgid "Click a plot on the map to buy it. The overlay shows their prices."
 msgstr "地図の区画をクリックして買います。値段は重ね表示に出ます。"
 
+msgid "Click to close"
+msgstr "クリックで閉じる"
+
 msgid "Click to continue"
 msgstr "クリックで続ける"
 
@@ -329,6 +344,9 @@ msgstr "クリックで置く · Rで回転 · Deleteでしまう · Escで戻�
 
 msgid "Close"
 msgstr "閉じる"
+
+msgid "Close the day's record by itself"
+msgstr "日報を自動で閉じる"
 
 msgid "Cobbles"
 msgstr "石畳"
@@ -375,6 +393,9 @@ msgstr "お客さま図鑑"
 msgid "Customer rarity"
 msgstr "お客さまのランク"
 
+msgid "Customers"
+msgstr "お客さん"
+
 msgid "Daichi"
 msgstr "大地"
 
@@ -395,6 +416,9 @@ msgstr "夜明け"
 
 msgid "Day %d"
 msgstr "%d日目"
+
+msgid "Day %d record"
+msgstr "%d日目の日報"
 
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
@@ -600,6 +624,9 @@ msgstr "収穫"
 msgid "Harvest 3 fields"
 msgstr "畑を3回収穫する"
 
+msgid "Harvested: %d"
+msgstr "収穫：%d"
+
 msgid "Have 16 residents"
 msgstr "住民を16人にする"
 
@@ -614,6 +641,9 @@ msgstr "疾風"
 
 msgid "Hayato"
 msgstr "隼人"
+
+msgid "Hearts: +%d / −%d"
+msgstr "ハート：+%d / −%d"
 
 msgid "Hedge"
 msgstr "生け垣"
@@ -693,6 +723,9 @@ msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来
 msgid "Inari shrine"
 msgstr "稲荷神社"
 
+msgid "Income"
+msgstr "収入"
+
 msgid "Indigo banner"
 msgstr "藍ののぼり"
 
@@ -764,6 +797,9 @@ msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
 
 msgid "Kitsune statues help"
 msgstr "狐の像があると来やすい"
+
+msgid "Kitsunebi"
+msgstr "狐火"
 
 msgid "Kitsunebi (from spirits at night)"
 msgstr "狐火（夜の妖怪から）"
@@ -981,6 +1017,12 @@ msgstr "桟橋が必要"
 msgid "Neighbours"
 msgstr "ご近所さん"
 
+msgid "Neighbours' requests"
+msgstr "ご近所の頼みごと"
+
+msgid "New Customer Book pages: %d"
+msgstr "お客さん帳の新しいページ：%d"
+
 msgid "New game"
 msgstr "はじめから"
 
@@ -1056,6 +1098,9 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "蔵にこの店で売れる物がありません。畑で育てるか作りましょう。"
 
+msgid "Nothing today"
+msgstr "今日はなし"
+
 msgid "Notice board"
 msgstr "掲示板"
 
@@ -1103,6 +1148,9 @@ msgstr "%sの注文を受けました。輪がなくなる前に届けましょ�
 
 msgid "Orders"
 msgstr "注文"
+
+msgid "Orders: %d delivered, %d ran out"
+msgstr "注文：%d件届け、%d件時間切れ"
 
 msgid "Outside the map"
 msgstr "地図の外です"
@@ -1187,6 +1235,9 @@ msgstr "ぽん吉"
 
 msgid "Pottery stall"
 msgstr "焼き物屋台"
+
+msgid "Profit of the day"
+msgstr "今日の儲け"
 
 msgid "Purin"
 msgstr "プリン"
@@ -1280,6 +1331,9 @@ msgstr "三蔵"
 
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
+
+msgid "Seeds"
+msgstr "種"
 
 msgid "Sell 25 goods"
 msgstr "品物を25個売る"
@@ -1382,6 +1436,12 @@ msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
 msgid "Speed tip"
 msgstr "早さのチップ"
+
+msgid "Spending"
+msgstr "支出"
+
+msgid "Staff wages"
+msgstr "給料"
 
 msgid "Stalls"
 msgstr "屋台"
@@ -1560,8 +1620,14 @@ msgstr "この名前にする"
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
 
+msgid "This week"
+msgstr "今週"
+
 msgid "Time of day"
 msgstr "時間帯"
+
+msgid "Tips"
+msgstr "チップ"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -1575,6 +1641,9 @@ msgstr "豆腐屋"
 msgid "Tofu stall"
 msgstr "豆腐の屋台"
 
+msgid "Tomorrow"
+msgstr "明日"
+
 msgid "Too late: that order ran out."
 msgstr "間に合いませんでした。注文は時間切れです。"
 
@@ -1583,6 +1652,9 @@ msgstr "急すぎます"
 
 msgid "Toshi"
 msgstr "俊"
+
+msgid "Total"
+msgstr "合計"
 
 msgid "Town hall"
 msgstr "町役場"
@@ -1644,6 +1716,9 @@ msgstr "レベル%dに強化"
 msgid "Upgraded!"
 msgstr "強化しました！"
 
+msgid "Upgrades"
+msgstr "改良"
+
 msgid "Usagi"
 msgstr "兎"
 
@@ -1658,6 +1733,9 @@ msgstr "黒田村長"
 
 msgid "Visits: %d"
 msgstr "来店：%d回"
+
+msgid "Walk-in sales"
+msgstr "店頭の売り上げ"
 
 msgid "Water edge"
 msgstr "水辺"
@@ -1742,6 +1820,9 @@ msgstr "雪"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
+
+msgid "a new face may visit (%s)"
+msgstr "新しいお客さんが来るかも（%s）"
 
 msgid "home for %d residents"
 msgstr "%d人が住める家"

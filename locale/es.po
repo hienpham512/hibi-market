@@ -6,6 +6,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
+msgid "%+d against yesterday"
+msgstr "%+d respecto a ayer"
+
 msgid "%d blueprints built"
 msgstr "%d planos construidos"
 
@@ -53,9 +56,6 @@ msgstr "Ha llegado un cliente legendario: %s"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Me llegó una carta de una alumna, cuarenta años después. ¡Imagínate!"
-
-msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
-msgstr "Un nuevo día. Ayer: %d vendidos, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Uno al azar de un rango:"
@@ -144,6 +144,9 @@ msgstr "Al menos 2 letras"
 msgid "At most 16 letters"
 msgstr "16 letras como máximo"
 
+msgid "Atmosphere: %d"
+msgstr "Ambiente: %d"
+
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Ambiente: las decoraciones atraen más visitantes y más raros"
 
@@ -176,6 +179,12 @@ msgstr "Casa de baños"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Best seller: %s (%d)"
+msgstr "Lo más vendido: %s (%d)"
+
+msgid "Best seller: none yet"
+msgstr "Lo más vendido: nada aún"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Modo plano (B): planifica gratis, construye después"
@@ -252,6 +261,9 @@ msgstr "Construye la casa de té"
 msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
 msgstr "Construir: elige y haz clic para colocar · R girar · clic en una pieza para moverla · Supr guardar · G listo"
 
+msgid "Buildings"
+msgstr "Edificios"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Los edificios se pueden mover, no guardar."
 
@@ -321,6 +333,9 @@ msgstr "Tiempo despejado, vistas al río"
 msgid "Click a plot on the map to buy it. The overlay shows their prices."
 msgstr "Haz clic en una parcela del mapa para comprarla. La capa muestra los precios."
 
+msgid "Click to close"
+msgstr "Haz clic para cerrar"
+
 msgid "Click to continue"
 msgstr "Haz clic para continuar"
 
@@ -329,6 +344,9 @@ msgstr "Clic para colocar · R para girar · Supr para guardar · Esc para devol
 
 msgid "Close"
 msgstr "Cerrar"
+
+msgid "Close the day's record by itself"
+msgstr "Cerrar el registro del día solo"
 
 msgid "Cobbles"
 msgstr "Adoquines"
@@ -375,6 +393,9 @@ msgstr "Libro de clientes"
 msgid "Customer rarity"
 msgstr "Rareza de los clientes"
 
+msgid "Customers"
+msgstr "Clientes"
+
 msgid "Daichi"
 msgstr "Daichi"
 
@@ -395,6 +416,9 @@ msgstr "Amanecer"
 
 msgid "Day %d"
 msgstr "Día %d"
+
+msgid "Day %d record"
+msgstr "Registro del día %d"
 
 msgid "Day / night preview (N)"
 msgstr "Vista día / noche (N)"
@@ -600,6 +624,9 @@ msgstr "Cosechar"
 msgid "Harvest 3 fields"
 msgstr "Cosecha 3 campos"
 
+msgid "Harvested: %d"
+msgstr "Cosechado: %d"
+
 msgid "Have 16 residents"
 msgstr "Ten 16 vecinos"
 
@@ -614,6 +641,9 @@ msgstr "Hayate"
 
 msgid "Hayato"
 msgstr "Hayato"
+
+msgid "Hearts: +%d / −%d"
+msgstr "Corazones: +%d / −%d"
 
 msgid "Hedge"
 msgstr "Seto"
@@ -693,6 +723,9 @@ msgstr "Antes, cuando se encendían los farolillos, los espíritus venían al me
 msgid "Inari shrine"
 msgstr "Santuario Inari"
 
+msgid "Income"
+msgstr "Ingresos"
+
 msgid "Indigo banner"
 msgstr "Estandarte índigo"
 
@@ -764,6 +797,9 @@ msgstr "Estatuas de kitsune + tofu frito en stock + buen ambiente"
 
 msgid "Kitsune statues help"
 msgstr "Las estatuas de kitsune ayudan"
+
+msgid "Kitsunebi"
+msgstr "Kitsunebi"
 
 msgid "Kitsunebi (from spirits at night)"
 msgstr "Kitsunebi (de los espíritus de noche)"
@@ -981,6 +1017,12 @@ msgstr "Hace falta el muelle"
 msgid "Neighbours"
 msgstr "Vecinos"
 
+msgid "Neighbours' requests"
+msgstr "Peticiones de vecinos"
+
+msgid "New Customer Book pages: %d"
+msgstr "Páginas nuevas del libro: %d"
+
 msgid "New game"
 msgstr "Partida nueva"
 
@@ -1056,6 +1098,9 @@ msgstr "Aún no se puede construir nada (falta dinero o un camino)."
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "Nada para esta tienda en el almacén: cultívalo o prepáralo en la granja."
 
+msgid "Nothing today"
+msgstr "Nada hoy"
+
 msgid "Notice board"
 msgstr "Tablón de anuncios"
 
@@ -1103,6 +1148,9 @@ msgstr "Pedido de %s aceptado. Entrégalo antes de que se acabe el anillo."
 
 msgid "Orders"
 msgstr "Pedidos"
+
+msgid "Orders: %d delivered, %d ran out"
+msgstr "Pedidos: %d entregados, %d caducados"
 
 msgid "Outside the map"
 msgstr "Fuera del mapa"
@@ -1187,6 +1235,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
+
+msgid "Profit of the day"
+msgstr "Beneficio del día"
 
 msgid "Purin"
 msgstr "Purin"
@@ -1280,6 +1331,9 @@ msgstr "Sanzo"
 
 msgid "Save and back to the title"
 msgstr "Guardar y volver al título"
+
+msgid "Seeds"
+msgstr "Semillas"
 
 msgid "Sell 25 goods"
 msgstr "Vende 25 productos"
@@ -1382,6 +1436,12 @@ msgstr "Llamar al seleccionado (o doble clic)"
 
 msgid "Speed tip"
 msgstr "Propina por rapidez"
+
+msgid "Spending"
+msgstr "Gastos"
+
+msgid "Staff wages"
+msgstr "Sueldos"
 
 msgid "Stalls"
 msgstr "Puestos"
@@ -1560,8 +1620,14 @@ msgstr "Este es nuestro nombre"
 msgid "This tea... my late wife made it just like this."
 msgstr "Este té... mi difunta esposa lo hacía justo así."
 
+msgid "This week"
+msgstr "Esta semana"
+
 msgid "Time of day"
 msgstr "Hora del día"
+
+msgid "Tips"
+msgstr "Propinas"
 
 msgid "Tofu"
 msgstr "Tofu"
@@ -1575,6 +1641,9 @@ msgstr "Tienda de tofu"
 msgid "Tofu stall"
 msgstr "Puesto de tofu"
 
+msgid "Tomorrow"
+msgstr "Mañana"
+
 msgid "Too late: that order ran out."
 msgstr "Demasiado tarde: el pedido caducó."
 
@@ -1583,6 +1652,9 @@ msgstr "Demasiado empinado"
 
 msgid "Toshi"
 msgstr "Toshi"
+
+msgid "Total"
+msgstr "Total"
 
 msgid "Town hall"
 msgstr "Ayuntamiento"
@@ -1644,6 +1716,9 @@ msgstr "Mejorar al nivel %d"
 msgid "Upgraded!"
 msgstr "¡Mejorado!"
 
+msgid "Upgrades"
+msgstr "Mejoras"
+
 msgid "Usagi"
 msgstr "Usagi"
 
@@ -1658,6 +1733,9 @@ msgstr "Jefe de la aldea Kuroda"
 
 msgid "Visits: %d"
 msgstr "Visitas: %d"
+
+msgid "Walk-in sales"
+msgstr "Ventas en el puesto"
 
 msgid "Water edge"
 msgstr "Orilla"
@@ -1742,6 +1820,9 @@ msgstr "Yuki"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "a new face may visit (%s)"
+msgstr "puede venir una cara nueva (%s)"
 
 msgid "home for %d residents"
 msgstr "hogar para %d vecinos"

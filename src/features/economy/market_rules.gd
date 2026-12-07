@@ -68,6 +68,7 @@ func _plant(r: BackendRequest) -> BackendResult:
 	if game.coins < crop.seed_cost:
 		return _no(&"not_enough_coins")
 	game.coins -= crop.seed_cost
+	game.spend("seeds", crop.seed_cost)
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
 	return _ok()
@@ -94,6 +95,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
 	game.record(&"harvest")
+	game.tally("harvests", crop.harvest)
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": crop.harvest}
 	return out
@@ -185,13 +187,16 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if night:
 		paid = maxi(1, int(round(item.fox_price() * spend)))
 		game.fox += paid
+		game.earn("sales", 0, paid)
 		game.fox_today += paid
 	else:
 		paid = maxi(1, int(round(item.price * spend)))
 		game.coins += paid
+		game.earn("sales", paid)
 		game.earned_today += paid
 	game.add_xp(1)
 	game.sold_today += 1
+	game.tally_in("sold", key)
 	game.record(&"sell")
 	if night:
 		game.record(&"sell_night")
@@ -206,8 +211,10 @@ func _tip(r: BackendRequest) -> BackendResult:
 	var paid: int = maxi(1, int(round((1.0 if night else 3.0) * spend)))
 	if night:
 		game.fox += paid
+		game.earn("tips", 0, paid)
 	else:
 		game.coins += paid
+		game.earn("tips", paid)
 	var out := _ok()
 	out.data = {"paid": paid, "night": night}
 	return out
@@ -223,6 +230,7 @@ func _upgrade(r: BackendRequest) -> BackendResult:
 		return _no(&"not_enough")
 	game.coins -= int(cost.coins)
 	game.fox -= int(cost.fox)
+	game.spend("upgrades", int(cost.coins), int(cost.fox))
 	game.building_levels[key] = at + 1
 	game.add_xp(10 * at)
 	game.record(&"upgrade")
@@ -237,6 +245,7 @@ func _buy_decor(r: BackendRequest) -> BackendResult:
 	if game.coins < cost:
 		return _no(&"not_enough_coins")
 	game.coins -= cost
+	game.spend("decorations", cost)
 	game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + 1
 	game.record(&"buy_decor")
 	return _ok()
@@ -271,6 +280,7 @@ func _claim_goal(r: BackendRequest) -> BackendResult:
 	game.goals_done.append(String(goal.id))
 	game.coins += goal.coins
 	game.fox += goal.fox
+	game.earn("goals", goal.coins, goal.fox)
 	game.add_xp(goal.xp)
 	var out := _ok()
 	out.data = {"coins": goal.coins, "fox": goal.fox, "xp": goal.xp}
@@ -294,6 +304,7 @@ func _fill_order(r: BackendRequest) -> BackendResult:
 	game.orders.erase(order)
 	game.coins += int(order.coins)
 	game.fox += int(order.fox)
+	game.earn("crates", int(order.coins), int(order.fox))
 	game.add_xp(int(order.xp))
 	game.next_order_at = game.now() + 45
 	game.record(&"order")
@@ -342,6 +353,7 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 			earned += int(round(item.price * PRICE_FACTOR[int(game.prices.get(store, 0)) + 1])) * take
 		game.stock[store] = shelf
 	game.coins += earned
+	game.earn("sales", earned)
 	game.sold_today += sold
 	game.earned_today += earned
 	if sold > 0:
@@ -367,6 +379,7 @@ func _build_lot(r: BackendRequest) -> BackendResult:
 	if game.coins < t.cost:
 		return _no(&"not_enough_coins")
 	game.coins -= t.cost
+	game.spend("buildings", t.cost)
 	game.lots[slot] = String(t.id)
 	game.building_levels["market:" + slot] = 1
 	game.add_xp(10 + t.cost / 20)
@@ -408,6 +421,7 @@ func _buy_land(r: BackendRequest) -> BackendResult:
 	if game.coins < cost:
 		return _no(&"not_enough_coins")
 	game.coins -= cost
+	game.spend("land", cost)
 	game.farm_land += 1
 	game.add_xp(15)
 	return _ok()
@@ -423,6 +437,7 @@ func _build_farm(r: BackendRequest) -> BackendResult:
 	if game.coins < int(FARM_BUILD[id][0]):
 		return _no(&"not_enough_coins")
 	game.coins -= int(FARM_BUILD[id][0])
+	game.spend("buildings", int(FARM_BUILD[id][0]))
 	game.farm_built[id] = true
 	game.add_xp(20)
 	game.record(&"build")
@@ -463,6 +478,8 @@ func _give_request(r: BackendRequest) -> BackendResult:
 	game.add_item(StringName(ask.item), -int(ask.count))
 	game.requests.erase(who)
 	game.coins += int(ask.coins)
+	game.earn("requests", int(ask.coins))
+	game.tally("hearts_won")
 	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
 	game.hearts[who] = hearts
 	game.add_xp(6 + int(ask.count) * 2)
@@ -534,6 +551,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 				game.build_inventory.erase(String(d.id))
 		elif game.coins >= d.cost:
 			game.coins -= d.cost
+			game.spend("decorations" if d.category == BuildPieceData.Category.DECORATION else "buildings", d.cost)
 			paid = d.cost
 		else:
 			return _no(&"not_enough_coins")
@@ -617,6 +635,7 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 			game.build_inventory.erase(String(d.id))
 	elif game.coins >= d.cost:
 		game.coins -= d.cost
+		game.spend("decorations" if d.category == BuildPieceData.Category.DECORATION else "buildings", d.cost)
 		p.paid = d.cost
 	else:
 		return _no(&"not_enough_coins")
@@ -637,6 +656,7 @@ func _undo_place(r: BackendRequest) -> BackendResult:
 	game.market_pieces.erase(p)
 	if int(p.get("paid", 0)) > 0:
 		game.coins += int(p.paid)
+		game.spend("buildings", -int(p.paid))
 	elif not bool(p.get("bp", false)):
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
 	_sync_lots()
@@ -654,6 +674,7 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	if game.coins < int(spec[1]):
 		return _no(&"not_enough_coins")
 	game.coins -= int(spec[1])
+	game.spend("land", int(spec[1]))
 	game.land_plots.append(id)
 	game.add_xp(15)
 	return _ok()
@@ -714,6 +735,11 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	game.hearts[who] = hearts
 	game.coins += int(order.coins) + tip
 	game.fox += int(order.fox)
+	game.earn("orders", int(order.coins), int(order.fox))
+	if tip > 0:
+		game.earn("tips", tip)
+	game.tally("delivered")
+	game.tally("hearts_won")
 	game.earned_today += int(order.coins) + tip
 	game.fox_today += int(order.fox)
 	game.add_xp(int(order.xp))
@@ -731,7 +757,10 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 			continue
 		game.taken.erase(order)
 		var who := String(order.who)
+		if int(game.hearts.get(who, 0)) > 0:
+			game.tally("hearts_lost")
 		game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
+		game.tally("expired")
 		game.away_until[who] = game.now() + OrderRules.AWAY_SECONDS
 		if int(order.get("tier", 0)) >= RarityTier.Tier.RARE:
 			game.rare_dip_until = game.now() + OrderRules.RARE_DIP_SECONDS

@@ -721,3 +721,18 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
 - **Relaxed orders** (settings, a device setting): every time limit doubled.
 - The tutorial's two orders are real ones (take, ring of ten minutes, deliver). Residents' wishes (requests) stay as
   the regulars' requests (3.4); the merchant boat's orders stay until the port's crate orders (phase 7).
+
+## D84 — Phase 3 of game flow v3: the day's record (日報) (7 Dec)
+- A game day runs **06:00 → 06:00** (24 real minutes); at 06:00 it closes (GamePlay._check_day, not during the
+  tutorial) into GameState.records (last 28 days, saved) and its **scroll** unrolls (DayRecordScroll: two glowing
+  rods, the lantern-night panel of D79; one click or key closes it; "close by itself" setting, 10 s).
+- **The ledger** (GameState.today, DayRecord): every accepted request that moves money writes to it. Income: orders,
+  walk-in sales (and sales while away), tips (incl. speed tips), neighbours' requests, the merchant boat, goals;
+  kitsunebi in and out. Spending: seeds, buildings (refunded when undone), upgrades, decorations, land; staff wages
+  come with phase 5.
+- **On the scroll:** income and spending by kind with totals, **profit of the day** against yesterday, customers by
+  tier (tier jewels), orders delivered / run out, hearts won / lost, the best seller, new Customer Book pages,
+  harvests, atmosphere, and **tomorrow**: a hint about a customer not met yet (rarer first, their Book hint).
+  Weather, tide, moon, festivals and the ship's arrival join "tomorrow" when those exist.
+- **Every seventh record:** the week's profit and a small bar chart of its seven days. No streaks, no penalties.
+- The old dawn toast ("Yesterday: … sold") is replaced by the record.

@@ -59,15 +59,9 @@ func _ready() -> void:
 	_show_goals()
 
 
-## Dawn: the day's summary (sold, earned), then a new day's counts; night: the spirits come.
+## Dusk and night: the spirits come. (The day itself closes at 06:00 with its record: _check_day.)
 func _on_period(period: StringName) -> void:
-	if period == &"dawn" and game.sold_today > 0:
-		hud.toast(tr("A new day. Yesterday: %d sold, %d銭, %d狐火") % [game.sold_today, game.earned_today, game.fox_today])
-		game.sold_today = 0
-		game.earned_today = 0
-		game.fox_today = 0
-		_sound(&"bell")
-	elif period == &"omagatoki":
+	if period == &"omagatoki":
 		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
 	elif period == &"night":
 		hud.toast(tr("Night: spirits shop now and pay in kitsunebi."))
@@ -1087,6 +1081,7 @@ func _process(delta: float) -> void:
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 4.0
+		_check_day()
 		_refill_orders()
 		_helpers_restock()
 		_move_in()
@@ -1400,3 +1395,49 @@ func _check_expired() -> void:
 			c.play_action(&"cry")
 	if hud.panel.visible:
 		open_orders()
+
+
+# --- the day's record (game-flow.md v3 section 5) ---------------------------------------------------------------------
+
+## At 06:00 the game day closes: its record is kept and shown as a scroll (not during the tutorial: after it).
+func _check_day() -> void:
+	var key: int = DayRecord.day_key(GameClock.total_minutes())
+	if game.today.is_empty():
+		game.today = DayRecord.fresh(key)
+		return
+	if key > int(game.today.day) and not game.tutorial_active:
+		close_day(key)
+
+
+func close_day(next_day: int) -> void:
+	var yesterday: Dictionary = game.records.back() if not game.records.is_empty() else {}
+	var done: Dictionary = game.close_day(next_day)
+	game.save_game()
+	var scroll := DayRecordScroll.new()
+	scroll.record = done
+	scroll.yesterday = yesterday
+	scroll.day_number = int(done.day) + 1
+	if DayRecord.ends_week(game.records):
+		scroll.week = DayRecord.week_profits(game.records)
+	scroll.tomorrow = _tomorrow_hint()
+	scroll.item_name = func(id: String) -> String:
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		return tr(item.display_name) if item != null else id
+	_sound(&"bell")
+	await _show_overlay(scroll, scroll.closed)
+
+
+## A word about tomorrow: a customer not met yet (rarer ones first) and their Customer Book hint. (Weather, tide,
+## moon, festivals and the ship's arrival join it as those come in.)
+func _tomorrow_hint() -> String:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null:
+		return ""
+	var unmet: Array[CustomerProfile] = market.visitors.profiles.filter(func(pr: CustomerProfile) -> bool:
+		return not game.met.has(String(pr.id)) and not pr.book_hint.is_empty())
+	if unmet.is_empty():
+		return ""
+	unmet.sort_custom(func(a: CustomerProfile, b: CustomerProfile) -> bool:
+		return int(a.tier.tier) > int(b.tier.tier) if a.tier.tier != b.tier.tier else String(a.id) < String(b.id))
+	var pick: CustomerProfile = unmet[(int(game.today.get("day", 0)) * 7) % mini(4, unmet.size())]
+	return tr("a new face may visit (%s)") % tr(pick.book_hint)

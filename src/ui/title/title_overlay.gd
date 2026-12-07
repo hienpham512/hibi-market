@@ -104,6 +104,11 @@ func _build_settings() -> void:
 	relaxed.button_pressed = OrderRules.relaxed()
 	relaxed.toggled.connect(func(on: bool) -> void: OrderRules.set_relaxed(on))
 	_settings.add_child(relaxed)
+	var scroll_auto := CheckBox.new()
+	scroll_auto.text = tr("Close the day's record by itself")
+	scroll_auto.button_pressed = DayRecordScroll.auto_close()
+	scroll_auto.toggled.connect(func(on: bool) -> void: DayRecordScroll.set_auto_close(on))
+	_settings.add_child(scroll_auto)
 	_settings.add_child(_big(tr("Back"), func() -> void:
 		_settings.visible = false
 		_main.visible = true))
