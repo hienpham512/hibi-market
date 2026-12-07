@@ -594,3 +594,16 @@ gold corner fittings (WashiPanel "window" / "small"), dark lacquer plaques with 
 dock, messages and the place switch ("plaque", cream-gold text), indigo noren cloth for section titles ("noren"),
 round hanko-seal buttons (a lacquer ring round washi where the icon sits: dark for most, vermilion for the main
 action, gold for buying), lacquer text buttons, a vermilion seal to close, gold-filled lacquer bars.
+
+## D73 — A light, hand-drawn interface "like Spiritfarer" (7 Dec)
+The owner rejected the washi-and-lacquer look ("I don't like this, change it") and, asked for a reference, chose
+**Spiritfarer**; what bothered them: the colours didn't fit, too heavy and dark, the layout, the buttons and icons.
+- **Pieces** (`tools/ui/make_paper_ui.py` → assets/ui/paper; PaperPanel): light watercolour paper in gently wobbly
+  shapes with thin ink outlines and soft shadows; small hand-drawn circle buttons (paper, peach for the main action,
+  soft gold for buying); a peach brush stroke under the place shown; a soft teal bar; an ink cross to close; muted
+  colours from the world (sand, sage, teal, peach). No frames, plaques or lacquer.
+- **Icons as flat illustrations** (`tools/ui/illustrate_icons.py`): the renders (now icons_raw) flattened to a few
+  tones, muted, with an ink outline.
+- **Less on screen**: the level and the place switch (two words, the stroke under the one shown) top left, the goals
+  list under them, the counters, the clock and the menu top right, a slim row of small buttons bottom centre with
+  nothing behind it, messages under the top row.

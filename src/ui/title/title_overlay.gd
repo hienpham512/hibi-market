@@ -21,7 +21,7 @@ func _ready() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
-	var panel: WashiPanel = WashiPanel.make(&"window", Vector4(30, 24, 30, 26))
+	var panel: PaperPanel = PaperPanel.make(&"sheet", Vector4(30, 24, 30, 26))
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
@@ -103,7 +103,7 @@ func _build_settings() -> void:
 
 
 func _big(text: String, action: Callable) -> Button:
-	var b: Button = UiStyle.lacquer_button(text, 13)
+	var b: Button = UiStyle.paper_button(text, 13)
 	b.custom_minimum_size = Vector2(240, 42)
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(action)

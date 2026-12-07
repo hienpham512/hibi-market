@@ -9,7 +9,7 @@ const REFRESH: float = 0.5
 var camera: Camera3D
 var anchor: Vector3 = Vector3.INF
 var _fill: Callable
-var _tray: WashiPanel
+var _tray: PaperPanel
 var _row: HBoxContainer
 var _top: VBoxContainer
 var _refresh: float = 0.0
@@ -18,7 +18,7 @@ var _refresh: float = 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_tray = WashiPanel.make(&"small", Vector4(16, 12, 16, 16))
+	_tray = PaperPanel.make(&"small", Vector4(16, 12, 16, 16))
 	add_child(_tray)
 	_top = VBoxContainer.new()
 	_top.add_theme_constant_override(&"separation", 4)

@@ -1,5 +1,5 @@
 class_name ActionPanel
-extends WashiPanel
+extends PaperPanel
 ## The game's one interaction panel (a view only: src/ui): a title, lines, progress bars and buttons, filled by
 ## whoever opened it (a field, a workshop, a store, the storehouse, the shop). It rebuilds itself every half second
 ## while open, so timers count down. Esc or the close button closes it.
@@ -15,17 +15,17 @@ const MAX_HEIGHT: float = 380.0
 
 
 func _ready() -> void:
-	kind = &"window"
+	kind = &"sheet"
 	pad = Vector4(26, 20, 26, 24)
 	super._ready()
 	anchor_left = 0.5
 	anchor_right = 0.5
 	anchor_top = 1.0
 	anchor_bottom = 1.0
-	offset_left = -260  # (centred at the bottom, left of the HUD's round buttons)
-	offset_right = 230
+	offset_left = -250  # (centred, above the HUD's row of buttons)
+	offset_right = 250
 	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	offset_bottom = -12
+	offset_bottom = -78
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var outer := VBoxContainer.new()
@@ -145,8 +145,8 @@ func add_row(row: Control) -> void:
 
 ## A section title on a coloured ribbon.
 func ribbon(text: String) -> void:
-	var pill: WashiPanel = WashiPanel.make(&"noren")  # (an indigo noren cloth)
-	var l: Label = UiStyle.label(text, 10, Color("f4efe2"))
+	var pill: PaperPanel = PaperPanel.make(&"title")  # (an indigo noren cloth)
+	var l: Label = UiStyle.label(text, 10, PaperPanel.ON_TITLE)
 	pill.add_child(l)
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_box.add_child(pill)

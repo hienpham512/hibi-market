@@ -25,10 +25,10 @@ var _xp: ProgressBar
 var _atmos: Label
 var _clock: Label
 var _toast: Label
-var _toast_pill: WashiPanel
+var _toast_pill: PaperPanel
 var _hint: Label
 var _toast_t: float = 0.0
-var _goals_card: WashiPanel
+var _goals_card: PaperPanel
 var _goals: VBoxContainer
 var _goals_title: Label
 var _goals_folded: bool = false
@@ -46,13 +46,13 @@ func _ready() -> void:
 	top.position = Vector2(14, 12)
 	top.add_theme_constant_override(&"separation", 10)
 	add_child(top)
-	var badge: WashiPanel = WashiPanel.make(&"plaque", Vector4(8, 5, 14, 6))
+	var badge: PaperPanel = PaperPanel.make(&"tag", Vector4(8, 5, 14, 6))
 	top.add_child(badge)
 	var lv := HBoxContainer.new()
 	lv.add_theme_constant_override(&"separation", 6)
 	badge.add_child(lv)
 	var star := Control.new()
-	star.custom_minimum_size = Vector2(38, 38)
+	star.custom_minimum_size = Vector2(34, 34)
 	lv.add_child(star)
 	var star_pic := TextureRect.new()
 	star_pic.texture = Icons.get_icon("star")
@@ -60,9 +60,7 @@ func _ready() -> void:
 	star_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	star_pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 	star.add_child(star_pic)
-	_level = UiStyle.title("", 14, UiStyle.WORLD_TEXT)
-	_level.add_theme_constant_override(&"outline_size", 5)
-	_level.add_theme_color_override(&"font_outline_color", Color(0.55, 0.32, 0.05))
+	_level = UiStyle.title("", 13, PaperPanel.INK)
 	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_level.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -72,12 +70,11 @@ func _ready() -> void:
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv_col.add_theme_constant_override(&"separation", 1)
 	lv.add_child(lv_col)
-	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(WashiPanel.ON_LACQUER, 0.8))
+	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(PaperPanel.INK, 0.8))
 	lv_col.add_child(lv_name)
 	_xp = _bar(84.0)
 	lv_col.add_child(_xp)
-	var wallet: WashiPanel = WashiPanel.make(&"plaque", Vector4(12, 6, 16, 6))
-	top.add_child(wallet)
+	var wallet: PaperPanel = PaperPanel.make(&"tag", Vector4(12, 6, 16, 6))
 	var counters := HBoxContainer.new()
 	counters.add_theme_constant_override(&"separation", 16)
 	wallet.add_child(counters)
@@ -91,36 +88,34 @@ func _ready() -> void:
 	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	right.offset_right = -14
 	right.offset_top = 12
-	right.add_theme_constant_override(&"separation", 10)
+	right.add_theme_constant_override(&"separation", 8)
 	add_child(right)
-	var clock_pill: WashiPanel = WashiPanel.make(&"plaque", Vector4(10, 7, 16, 7))
+	right.add_child(wallet)  # (top right: the counters, the clock, the menu)
+	var clock_pill: PaperPanel = PaperPanel.make(&"tag", Vector4(10, 7, 16, 7))
 	right.add_child(clock_pill)
 	var clock_row := Icons.amount("clock", "", 26.0)
 	clock_pill.add_child(clock_row)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
-	_clock.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
-	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 46.0)
+	_clock.add_theme_color_override(&"font_color", PaperPanel.INK)
+	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
 	right.add_child(gear)
-	# --- bottom right: the dock
-	var dock: WashiPanel = WashiPanel.make(&"plaque", Vector4(14, 9, 14, 11))
-	dock.anchor_left = 1.0
-	dock.anchor_right = 1.0
-	dock.anchor_top = 1.0
-	dock.anchor_bottom = 1.0
-	dock.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	dock.offset_right = -14
-	dock.offset_bottom = -12
-	add_child(dock)
+	# --- bottom centre: a slim row of small buttons, nothing behind them
 	var tools := HBoxContainer.new()
-	tools.add_theme_constant_override(&"separation", 10)
-	dock.add_child(tools)
+	tools.add_theme_constant_override(&"separation", 12)
+	tools.anchor_left = 0.5
+	tools.anchor_right = 0.5
+	tools.anchor_top = 1.0
+	tools.anchor_bottom = 1.0
+	tools.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	tools.offset_bottom = -12
+	add_child(tools)
 	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
 			["orders", tr("Orders"), orders_pressed, &"default"], ["book", tr("Customer Book"), book_pressed, &"default"],
 			["shop", tr("Shop"), shop_pressed, &"buy"], ["build", tr("Build (G)"), build_pressed, &"primary"]]:
-		var b: Button = Icons.round_button(entry[0], entry[1], 58.0, entry[3])
+		var b: Button = Icons.round_button(entry[0], entry[1], 50.0, entry[3])
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
 		b.pressed.connect(func() -> void: sig.emit())
@@ -129,14 +124,14 @@ func _ready() -> void:
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 	# --- messages
-	_toast_pill = WashiPanel.make(&"plaque", Vector4(18, 8, 18, 9))
+	_toast_pill = PaperPanel.make(&"tag", Vector4(18, 8, 18, 9))
 	_toast_pill.anchor_left = 0.5
 	_toast_pill.anchor_right = 0.5
 	_toast_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_toast_pill.offset_top = 64
+	_toast_pill.offset_top = 66
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_pill)
-	_toast = UiStyle.label("", 12, WashiPanel.ON_LACQUER)
+	_toast = UiStyle.label("", 12, PaperPanel.INK)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast)
 	_toast_pill.visible = false
@@ -151,8 +146,8 @@ func _ready() -> void:
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(_hint)
 	# --- left: the chapter's goals
-	_goals_card = WashiPanel.make(&"small", Vector4(16, 12, 16, 14))
-	_goals_card.position = Vector2(14, 70)
+	_goals_card = PaperPanel.make(&"small", Vector4(16, 12, 16, 14))
+	_goals_card.position = Vector2(10, 108)
 	add_child(_goals_card)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
@@ -167,7 +162,7 @@ func _ready() -> void:
 		_goals_folded = not _goals_folded
 		_fill_goals())
 	col.add_child(head)
-	_goals_title = UiStyle.title("", 12, WashiPanel.ON_WASHI)
+	_goals_title = UiStyle.title("", 12, PaperPanel.INK)
 	_goals_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_goals_title.set_anchors_preset(Control.PRESET_FULL_RECT)
 	head.custom_minimum_size = Vector2(210, 22)
@@ -187,22 +182,22 @@ func _bar(width: float) -> ProgressBar:
 	bar.custom_minimum_size = Vector2(width, 9)
 	bar.show_percentage = false
 	bar.max_value = 1.0
-	var back: StyleBoxTexture = UiStyle.washi_bar(false)
-	var fill: StyleBoxTexture = UiStyle.washi_bar(true)
+	var back: StyleBoxTexture = UiStyle.paper_bar(false)
+	var fill: StyleBoxTexture = UiStyle.paper_bar(true)
 	bar.add_theme_stylebox_override(&"background", back)
 	bar.add_theme_stylebox_override(&"fill", fill)
 	return bar
 
 
 func _counter(parent: Control, icon_id: String, tip: String) -> Label:
-	var row := Icons.amount(icon_id, "0", 30.0)
+	var row := Icons.amount(icon_id, "0", 26.0)
 	row.tooltip_text = tip
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	parent.add_child(row)
 	var l := row.get_child(row.get_child_count() - 1) as Label
-	l.add_theme_font_override(&"font", UiStyle.title("", 15).get_theme_font(&"font"))
-	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(15))
-	l.add_theme_color_override(&"font_color", WashiPanel.ON_LACQUER)
+	l.add_theme_font_override(&"font", UiStyle.title("", 13).get_theme_font(&"font"))
+	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))
+	l.add_theme_color_override(&"font_color", PaperPanel.INK)
 	l.custom_minimum_size = Vector2(34, 0)
 	return l
 

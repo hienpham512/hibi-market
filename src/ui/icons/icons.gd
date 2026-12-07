@@ -17,9 +17,9 @@ static func get_icon(id: String) -> Texture2D:
 	return tex
 
 
-## A round picture button (Hay Day style, docs/ui_style.md section 3): an icon on a face of its kind with a darker
-## lip under it, an optional small badge (a price, a count, a time) at its foot; its name only as a tooltip. Falls back
-## to `fallback` words when the icon is missing.
+## A round picture button (D73, hand-drawn): an icon in a small ink circle washed with its kind's colour (paper,
+## peach for the main action, soft gold for buying), an optional small badge (a price, a count, a time) at its foot;
+## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.
 static func round_button(id: String, tip: String, size: float = 54.0, button_kind: StringName = &"default",
 		badge: String = "", fallback: String = "") -> Button:
 	var b := Button.new()
@@ -30,10 +30,10 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 	var colours: Array = UiStyle.KINDS.get(button_kind, UiStyle.KINDS[&"default"])
 	var seal_kind: String = String(button_kind) if button_kind in [&"primary", &"buy"] else "default"
 	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
-		# (a hanko seal: a lacquer ring round washi, D72; drawn by tools/ui/make_washi_ui.py)
+		# (a hand-drawn circle: a light wash in a thin ink ring, D73; drawn by tools/ui/make_paper_ui.py)
 		var file: String = {&"hover": "hover", &"pressed": "pressed", &"hover_pressed": "pressed", &"disabled": "disabled"}.get(state, "normal")
 		var box := StyleBoxTexture.new()
-		box.texture = load("res://assets/ui/washi/seal_%s_%s.png" % [seal_kind, file]) as Texture2D
+		box.texture = load("res://assets/ui/paper/btn_%s_%s.png" % [seal_kind, file]) as Texture2D
 		if state == &"focus":
 			box = StyleBoxTexture.new()
 		b.add_theme_stylebox_override(state, box)
@@ -46,7 +46,7 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 		b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
-		var inset: float = size * 0.22  # (the icon sits on the seal's washi centre)
+		var inset: float = size * 0.15
 		pic.offset_left = inset
 		pic.offset_top = inset * 0.95
 		pic.offset_right = -inset
