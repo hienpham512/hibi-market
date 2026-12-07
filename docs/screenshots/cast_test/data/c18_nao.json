@@ -49,6 +49,7 @@
  "joints": {
   "tip": 0.415,
   "arm_z": 0.649,
+  "arm_thick": 0.096,
   "shoulder_x": 0.082,
   "wrist_x": 0.379,
   "neck_z": 0.714,
@@ -169,12 +170,13 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 8,
+ "head_fixed_vertices": 704,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
  "face_triangles": 200,
  "walk_planned_speed_units": 1.0706,
+ "female": false,
  "ground_fix_units": {
   "sit": 0.1528,
   "sit_ground": 0.2293
@@ -210,7 +212,7 @@
    "lowest_point_m": -0.0036
   },
   "walk": {
-   "stretch_p99": 1.31,
+   "stretch_p99": 1.311,
    "squash_p1": 0.72,
    "worst": [
     0.18,
@@ -229,7 +231,7 @@
   },
   "wave": {
    "stretch_p99": 1.22,
-   "squash_p1": 0.815,
+   "squash_p1": 0.813,
    "worst": [
     0.35,
     "upperarm.l"

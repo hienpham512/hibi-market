@@ -49,6 +49,7 @@
  "joints": {
   "tip": 0.469,
   "arm_z": 0.698,
+  "arm_thick": 0.064,
   "shoulder_x": 0.086,
   "wrist_x": 0.425,
   "neck_z": 0.75,
@@ -169,12 +170,13 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 22,
+ "head_fixed_vertices": 366,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
  "face_triangles": 200,
  "walk_planned_speed_units": 1.0869,
+ "female": false,
  "ground_fix_units": {
   "sit": 0.1687,
   "sit_ground": 0.1614
@@ -201,26 +203,26 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 1.287,
-   "squash_p1": 0.741,
+   "stretch_p99": 1.29,
+   "squash_p1": 0.748,
    "worst": [
-    3.3,
+    3.53,
     "chest"
    ],
    "lowest_point_m": -0.0147
   },
   "walk": {
-   "stretch_p99": 1.327,
-   "squash_p1": 0.678,
+   "stretch_p99": 1.328,
+   "squash_p1": 0.684,
    "worst": [
-    0.25,
-    "upperarm.l"
+    4.01,
+    "chest"
    ],
    "lowest_point_m": -0.0217
   },
   "sit": {
-   "stretch_p99": 1.416,
-   "squash_p1": 0.504,
+   "stretch_p99": 1.429,
+   "squash_p1": 0.506,
    "worst": [
     0.05,
     "upperleg.r"
@@ -228,29 +230,29 @@
    "lowest_point_m": -0.0
   },
   "wave": {
-   "stretch_p99": 1.262,
-   "squash_p1": 0.81,
+   "stretch_p99": 1.256,
+   "squash_p1": 0.818,
    "worst": [
-    3.28,
+    3.51,
     "chest"
    ],
    "lowest_point_m": -0.0147
   },
   "look": {
-   "stretch_p99": 1.381,
-   "squash_p1": 0.686,
+   "stretch_p99": 1.398,
+   "squash_p1": 0.688,
    "worst": [
-    3.71,
+    4.05,
     "chest"
    ],
    "lowest_point_m": -0.0147
   },
   "buy": {
-   "stretch_p99": 1.385,
-   "squash_p1": 0.722,
+   "stretch_p99": 1.39,
+   "squash_p1": 0.727,
    "worst": [
-    0.28,
-    "lowerarm.l"
+    3.67,
+    "chest"
    ],
    "lowest_point_m": -0.0147
   },

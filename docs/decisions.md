@@ -298,3 +298,12 @@ the folder. Each face atlas lives at assets/models/characters/<id>/face_<id>.png
 **D50. Tripo exports are turned to face -Y automatically** (7 Dec). The second Tripo batch faces +X (one faces -X).
 The pipeline finds the arms' axis, turns the model so the feet point to -Y, and turns it round if rays at face height
 meet more skin from behind (a carried umbrella fooled the feet). (Claude.)
+
+**D51. Owner's fixes to the cast, 7 Dec (round 3)** (7 Dec). (1) Above the chin everything follows the head bone
+rigidly, except the arms: out past the shoulders and no higher than the sleeve's top a vertex stays the arm's (the
+sleeves' tops of big-headed children had gone to the head and stood up as fins). (2) The arms are measured below a
+given height where a hat's brim is wider than them (Kaito). (3) The face card is drawn 1.2 cm toward the camera in its
+shader, so the low-poly head no longer cuts the eyes into scratches. (4) The women walk with a small, close arm swing
+and softly bent elbows (cast.md: girl, woman, maiden). (5) No open mouth by default: resting mouths are always
+closed, happy is a closed smile; an open mouth only when talking or surprised, and never for Kenta. (6) Old Tetsu has
+no face card and keeps Tripo's painted face (`keeps_model_face`). (The owner; Claude for how.)

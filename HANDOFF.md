@@ -14,6 +14,9 @@ Where things stand, for the next session. Keep this current.
 - **Cast test round 2 (7 Dec): the 24 Tripo day customers** are built, rigged, faced and in the game (Play opens
   the cast test). 1 pass, 9 need fixes, 14 should be regenerated (mostly heads too big for their class). Report,
   problems and prompt changes: `docs/progress/m1-cast-test.md`; shots `docs/screenshots/cast_test/`; D46–D50.
+  Round 3 (the owner's fixes, D51, section 8 of the progress file): the hands and arms rig cleanly, faces no longer
+  scratched, Kaito's arms and hat fixed, a gentler walk for the women, closed mouths by default, Tetsu keeps his
+  model's face.
 
 ## Next
 - **Cast:** the owner reviews `docs/progress/m1-cast-test.md` and the face and line-up sheets; regenerate the 14

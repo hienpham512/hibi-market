@@ -49,6 +49,7 @@
  "joints": {
   "tip": 0.372,
   "arm_z": 0.52,
+  "arm_thick": 0.049,
   "shoulder_x": 0.094,
   "wrist_x": 0.32,
   "neck_z": 0.62,
@@ -169,12 +170,12 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 35,
+ "head_fixed_vertices": 697,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
- "face_triangles": 200,
  "walk_planned_speed_units": 1.0131,
+ "female": false,
  "ground_fix_units": {
   "sit": 0.145,
   "sit_ground": 0.1318
@@ -201,8 +202,8 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 1.245,
-   "squash_p1": 0.77,
+   "stretch_p99": 1.246,
+   "squash_p1": 0.769,
    "worst": [
     0.41,
     "upperarm.r"
@@ -210,8 +211,8 @@
    "lowest_point_m": 0.0099
   },
   "walk": {
-   "stretch_p99": 1.283,
-   "squash_p1": 0.732,
+   "stretch_p99": 1.287,
+   "squash_p1": 0.73,
    "worst": [
     0.36,
     "lowerleg.r"
@@ -219,7 +220,7 @@
    "lowest_point_m": -0.0058
   },
   "sit": {
-   "stretch_p99": 1.304,
+   "stretch_p99": 1.306,
    "squash_p1": 0.603,
    "worst": [
     0.23,
@@ -228,8 +229,8 @@
    "lowest_point_m": 0.0
   },
   "wave": {
-   "stretch_p99": 1.191,
-   "squash_p1": 0.803,
+   "stretch_p99": 1.192,
+   "squash_p1": 0.799,
    "worst": [
     0.45,
     "upperarm.l"
@@ -237,17 +238,17 @@
    "lowest_point_m": 0.0099
   },
   "look": {
-   "stretch_p99": 1.297,
-   "squash_p1": 0.734,
+   "stretch_p99": 1.324,
+   "squash_p1": 0.718,
    "worst": [
-    0.37,
-    "upperarm.r"
+    0.32,
+    "head"
    ],
    "lowest_point_m": 0.0099
   },
   "buy": {
-   "stretch_p99": 1.27,
-   "squash_p1": 0.702,
+   "stretch_p99": 1.272,
+   "squash_p1": 0.701,
    "worst": [
     0.37,
     "lowerarm.l"
@@ -478,13 +479,7 @@
   1024,
   1024
  ],
- "face": {
-  "width_m": 1.2615,
-  "centre": [
-   0.0,
-   2.4855
-  ]
- },
+ "face": null,
  "model_height_units": 3.4397,
  "name": "Old Tetsu",
  "role": "Regular"

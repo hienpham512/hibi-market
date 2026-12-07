@@ -69,15 +69,15 @@ sane seat, nothing tearing. Notes from the sheets are in `tools/paint/cast_repor
 | c06_yui | regen | pass | pass | pass | pass | pass | pass | **regenerate** |
 | c07_sota | regen | pass | pass | fix | pass | pass | pass | **regenerate** |
 | c08_tetsu | regen | pass | pass | pass | pass | pass | pass | **regenerate** |
-| c09_kaito | regen | pass | pass | pass | fix | pass | pass | **regenerate** |
+| c09_kaito | regen | pass | pass | pass | pass | pass | pass | **regenerate** |
 | c10_sakura | regen | pass | pass | pass | pass | pass | pass | **regenerate** |
 | c11_ren | fix | pass | pass | pass | pass | pass | pass | **needs fix** |
 | c12_daichi | regen | pass | fix | fix | pass | pass | pass | **regenerate** |
-| c13_akane | regen | pass | pass | fix | pass | pass | pass | **regenerate** |
+| c13_akane | regen | pass | fix | fix | pass | pass | pass | **regenerate** |
 | c14_shun | pass | pass | pass | fix | pass | pass | pass | **needs fix** |
 | c15_chiyo | fix | pass | pass | fix | pass | pass | pass | **needs fix** |
 | c16_haru | regen | pass | pass | fix | pass | pass | pass | **regenerate** |
-| c17_kotaro | fix | pass | fix | pass | pass | pass | pass | **needs fix** |
+| c17_kotaro | fix | pass | pass | pass | pass | pass | pass | **needs fix** |
 | c18_nao | fix | pass | pass | pass | pass | pass | pass | **needs fix** |
 | c19_midori | fix | pass | pass | pass | pass | pass | pass | **needs fix** |
 | c20_riku | pass | pass | pass | pass | pass | pass | pass | **pass** |
@@ -88,21 +88,21 @@ sane seat, nothing tearing. Notes from the sheets are in `tools/paint/cast_repor
 
 - **c01_hana** (teen, needs fix): proportions: 3.68 heads after the head bone x0.85 (class 4.0, Tripo 3.28); animation: long skirt tears when sitting.
 - **c02_kenta** (child, regenerate): proportions: 2.6 heads after the head bone x0.85 (class 3.8, Tripo 2.36).
-- **c03_mio** (small_child, needs fix): rig: edge stretch p99 3.035, 0 unweighted.
+- **c03_mio** (small_child, needs fix): rig: edge stretch p99 3.515, 0 unweighted.
 - **c04_fumi** (elder, regenerate): proportions: 3.4 heads after the head bone x0.85 (class 4.0, Tripo 3.04); animation: long skirt tears when sitting.
 - **c05_genzo** (elder, regenerate): proportions: 3.0 heads after the head bone x0.85 (class 4.0, Tripo 2.7); face: eyes small behind his modelled glasses.
 - **c06_yui** (adult, regenerate): proportions: 3.39 heads after the head bone x0.85 (class 4.25, Tripo 3.03).
 - **c07_sota** (teen, regenerate): proportions: 3.42 heads after the head bone x0.85 (class 4.0, Tripo 3.06); animation: feet dip 0.4 cm at most while walking; seat -0.0 m (seat measure looks wrong).
 - **c08_tetsu** (elder, regenerate): proportions: 2.92 heads after the head bone x0.85 (class 4.0, Tripo 2.63).
-- **c09_kaito** (adult, regenerate): proportions: 2.71 heads after the head bone x0.85 (class 4.25, Tripo 2.45); face: eyes sink into the round face under the hat; only lash lines show.
+- **c09_kaito** (adult, regenerate): proportions: 2.71 heads after the head bone x0.85 (class 4.25, Tripo 2.45).
 - **c10_sakura** (adult, regenerate): proportions: 3.7 heads after the head bone x0.85 (class 4.25, Tripo 3.29).
 - **c11_ren** (adult, needs fix): proportions: 3.95 heads after the head bone x0.85 (class 4.25, Tripo 3.51).
 - **c12_daichi** (big_adult, regenerate): proportions: 3.28 heads after the head bone x0.85 (class 4.25, Tripo 2.94); rig: one edge near the belt stretches 28x when sitting; animation: feet dip 2.3 cm at most while walking; seat 0.234 m.
-- **c13_akane** (adult, regenerate): proportions: 3.13 heads after the head bone x0.85 (class 4.25, Tripo 2.81); animation: long hakama tears when sitting.
+- **c13_akane** (adult, regenerate): proportions: 3.13 heads after the head bone x0.85 (class 4.25, Tripo 2.81); rig: edge stretch p99 1.987, 0 unweighted; animation: long hakama tears when sitting.
 - **c14_shun** (adult, needs fix): animation: feet dip 2.2 cm at most while walking; seat 0.228 m.
 - **c15_chiyo** (adult, needs fix): proportions: 3.8 heads after the head bone x0.85 (class 4.25, Tripo 3.38); animation: long kimono tears when sitting; umbrella hangs from the hand.
 - **c16_haru** (adult, regenerate): proportions: 3.25 heads after the head bone x0.85 (class 4.25, Tripo 2.91); animation: feet dip 2.1 cm at most while walking; seat 0.054 m.
-- **c17_kotaro** (big_adult, needs fix): proportions: 3.77 heads after the head bone x0.85 (class 4.25, Tripo 3.35); rig: edge stretch p99 3.344, 0 unweighted.
+- **c17_kotaro** (big_adult, needs fix): proportions: 3.77 heads after the head bone x0.85 (class 4.25, Tripo 3.35).
 - **c18_nao** (adult, needs fix): proportions: 3.94 heads after the head bone x0.85 (class 4.25, Tripo 3.5).
 - **c19_midori** (tall_elder, needs fix): proportions: 3.78 heads after the head bone x0.85 (class 4.25, Tripo 3.37).
 - **c20_riku** (adult, pass): all pass.
@@ -115,7 +115,9 @@ sane seat, nothing tearing. Notes from the sheets are in `tools/paint/cast_repor
 Apple M4, Godot editor open, 960×540 window, vsync off: 30 characters (24 in the line-up, 6 walking) 44.9 fps
 average (p99 26.9 ms); 54 (24 more walking) 42.4 fps (p99 27.8 ms). Adding 24 walkers costs about 1.3 ms. Round 1
 measured 153 fps with 12, so this round's lower number is mostly the scene (two height charts, the line-up close to
-the camera) or the Mac being busy; not yet profiled. `stress.json`, `stress_24.jpg`.
+the camera) or the Mac being busy; not yet profiled. `stress.json`, `stress_24.jpg`. Round 3 (after the owner's
+fixes, same scene): 102.6 fps with 30, 75.0 with 54 (p99 30.9 ms) — the Mac was less busy, so the two runs do not
+compare; the fixes add no geometry.
 
 ## 6. Problems found
 1. **Heads 10–40% too big** on most models: Tripo ignores the heads-tall numbers. 16 of 24 still miss their class
@@ -139,6 +141,21 @@ the camera) or the Mac being busy; not yet profiled. `stress.json`, `stress_24.j
 - **Hats:** wide hats (Kaito, Haru) as separate props, or "small hat sitting high on the head".
 - **Skirts:** "kimono ending above the ankles, legs visible" or plan skirt bones for long robes.
 - **Settings:** texture "standard / no PBR"; face count 10k is fine; T-pose is fine (all came T-posed).
+
+## 8. The owner's fixes, 7 Dec (round 3, D51)
+| Owner's note | Cause | Fix |
+| --- | --- | --- |
+| Hands look weird when rigged (Kenta: fins at the shoulders) | the chin of big-headed children is above the sleeves' top; everything above the chin was given to the head, so the sleeve tops stayed up when the arms came down | above the chin only what is not arm follows the head (out past the shoulders and under the sleeve's top stays the arm's); the head part is rigid |
+| Faces scratched and incomplete | the low-poly head poked through the face card between its grid points | the face shader draws the card 1.2 cm toward the camera (`face_lift`) |
+| Kaito: hat, arms and hands wrong | the hat's brim is wider than his arms, so the arm bones were fitted to the brim | `arms_below` 0.68: the arms measured under the brim; the hat rigid on the head |
+| Women's arms walk like men's | one walk for everyone | women (cast.md: girl, woman, maiden) swing 10° instead of 24°, arms close to the body, elbows softly bent, hands toward the thighs, shoulders turning half as much |
+| Tetsu: no face render | | `no_face`: no card, Tripo's painted face kept (`keeps_model_face` in his data) |
+| Kenta: no open mouth; no open mouth by default for anyone | four faces had a grin as the resting mouth, and happy (buy, wave) opened the mouth | resting mouths always closed; happy is a new closed-smile layer (atlas cell 13); open only when talking or surprised; Kenta (`never_open`) never |
+
+Shots: `fix_7dec/poses_check.jpg` (Kenta, Kaito, Tetsu, Hana in every pose), `fix_7dec/poses_all.jpg` (all 24 idle
+and walking), `faces_sheet.jpg` and the line-up sheets re-captured. Verdicts unchanged in count (1 pass, 9 need fix,
+14 regenerate): the regenerate verdicts are the heads-too-big ones, which the fixes do not touch. Kaito's face is
+now fine, so his only remaining problem is his proportions. Some faces in the sheet were caught mid-blink.
 
 ## Not done / honest gaps
 - The repaint is automatic colour grouping, not a hand repaint.
