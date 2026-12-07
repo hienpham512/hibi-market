@@ -16,7 +16,7 @@ grown and made, and **the market (市)** on the water (river street, lakeside, p
 Both keep running when not on screen. Full description: `world.md`.
 
 ## Core loop
-> Current flow (v2, D74): farm and waters → storehouse → customers' **timed orders** at the market → coins, EXP,
+> Current flow (v3, D77; v2 D74): farm and waters → storehouse → customers' **timed orders** at the market → coins, EXP,
 > kitsunebi → farm upgrades, stalls, boat stalls, ships, homes, **decorations that draw rarer customers**; every
 > 24-minute game day ends with the **day-end report**. Full description: `game-flow.md` (it overrides the older
 > loop below where they differ).

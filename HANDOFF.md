@@ -21,6 +21,9 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **D77: game flow v3** (`docs/game-flow.md`) is the current plan; follow its phases (section 17): new game and
+  tutorial, build mode, orders (take/decline, hearts), day record with spending, farm store, staff, decorations,
+  waters.
 - **D76: icons in two levels** (`docs/ui-localization.md`): glowing line icons (SVG + IconGlow shader) for the whole
   interface; full painted art only in detail views. Make the icon set and review sheet.
 - **D75: the market is built from scratch** on the fixed terrain (game-flow section 9): tiles, paths, piers, bridges,

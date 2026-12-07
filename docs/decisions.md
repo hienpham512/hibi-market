@@ -630,8 +630,8 @@ HUD, buttons, bubbles, build tools, markers and menus. Level 2: the full painted
 catalogue, the Customer Book, rewards and story scenes. Replaces D73's flat-illustration icons for the interface; D73's
 paper panels stay. Oboro is mood only (D24). `docs/ui-localization.md`. (Owner, written by Claude in chat.)
 
-## D77 — The lantern-night interface; no more blinking or overlapping; names under buttons; tilt; hover glow (7 Dec)
-(Renumbered from a second "D74": the owner's D74–D76 came first. D76 says "D73's paper panels stay", but the owner
+## D79 — The lantern-night interface; no more blinking or overlapping; names under buttons; tilt; hover glow (7 Dec)
+(Renumbered twice, first from a second "D74", then from "D77" when the owner's D77 (game flow v3) took that number; first from a second "D74": the owner's D74–D76 came first. D76 says "D73's paper panels stay", but the owner
 approved this lantern-night look afterwards, so the panels stay lantern-night; D76's line icons apply on top.)
 The owner rejected the Spiritfarer-like paper ("I don't like the new theme, check how Oboro does it?"). Oboro's UI
 was not looked at (D24: inspiration only, never copy its UI); the owner asked for "transparent, mysterious, not like
@@ -657,6 +657,16 @@ buildings and the shop's entries from shared shapes), imported at 2x with mipmap
 disabled, alert with a pulse unless Reduce motion, ink for light backgrounds, the six tier colours). Level 1 (line)
 in the HUD, the button row, bubbles, goals, amounts, world markers; level 2 (full art, re-rendered at 256 px into
 assets/ui/art/items) in the shop and storehouse grids, opened order and request cards, the level-up card's unlocks,
-the Customer Book and the story scenes. The panels stay lantern-night (D77). Review sheets:
+the Customer Book and the story scenes. The panels stay lantern-night (D79). Review sheets:
 docs/screenshots/icons/line_icons_{day,night}_{24,32,64}.png and line_icons_states.png; a test checks every id has
 both levels. Removed: the illustrated and raw icon folders, the washi and paper pieces.
+
+## D77 — Game flow v3: the owner's core loop, new game and tutorial, staff, the farm store, the day record with spending (7 Dec)
+The owner's story of the game: build the first stall, farm and take orders by hand; earn coins and levels to upgrade
+the farm and the market and unlock the river, lake and sea (boat stalls, ship stalls, crates); hire sellers (every
+stall needs one, several allowed) and farm helpers (several); decorations raise the chance of rare customers with big
+orders; taken orders have time limits and cost hearts and return chance when missed; orders only ask for goods
+available at the player's level; a 24-minute day sends a record of income and spending; a farm store like Rosa's in
+Hibi Town; new game → name the market and farm → optional tutorial. `docs/game-flow.md` rewritten as v3 (keeps the
+story, D75 building, D74 waters and decoration draw, D76 icons). Changes v2's "nothing lost on expiry" to hearts and
+return chance. (Owner, written by Claude in chat.)
