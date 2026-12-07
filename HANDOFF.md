@@ -21,6 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **A full loop to market level 10 (D68, D69)**: title screen and game menu, goals, merchant boat orders (click the
+  boat in the port), cheap/normal/dear prices, helpers at store level 3, the player's Customer Book, sounds made in
+  code, dusk/night/dawn messages, sales while away, 11 crops and 12 recipes. Still needed from the owner: music and
+  recorded sounds (none in the project), Steam and the server (later milestones).
 - **The first playable (D67, `docs/progress/m2-first-playable.md`)**: Play → farm crops, workshops, stock the
   market's stores, customers buy (coins by day, kitsunebi at night), upgrades with a light moment, the shop and build
   mode (place and move decorations and stalls), atmosphere, saving. Chunkier, rounder art; 49 decorations; paved

@@ -36,6 +36,7 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # store id -> -1 cheap, 0 normal, 1 dear
+var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
 var items: Dictionary = {}            # id -> ItemData
@@ -140,7 +141,7 @@ func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices}
+		"next_order_at": next_order_at, "prices": prices, "saved_at": now()}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -163,6 +164,7 @@ func from_dict(d: Dictionary) -> void:
 	orders = d.get("orders", [])
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
+	saved_at = int(d.get("saved_at", 0))
 
 
 static func _ints(d: Variant) -> Dictionary:

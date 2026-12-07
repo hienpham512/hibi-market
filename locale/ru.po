@@ -1155,6 +1155,9 @@ msgstr "Пшеница"
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Пока вас не было: продано %d, +%d銭"
+
 msgid "White banner"
 msgstr "Белое знамя"
 

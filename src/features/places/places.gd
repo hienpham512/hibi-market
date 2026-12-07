@@ -158,6 +158,10 @@ func _start() -> void:
 		title = null
 	hud.visible = true
 	switch_ui.visible = true
+	if game.saved_at > 0:  # (a game continued: what the shelves sold while it was closed)
+		var away: BackendResult = await play.ask(&"away_sales", {})
+		if away.accepted and int(away.data.sold) > 0:
+			hud.toast(tr("While you were away: %d sold, +%d銭") % [int(away.data.sold), int(away.data.earned)])
 	if game.goals_done.is_empty() and game.goal_progress.is_empty():  # (a new game: a word of welcome)
 		hud.toast(tr("Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."))
 

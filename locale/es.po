@@ -1155,6 +1155,9 @@ msgstr "Trigo"
 msgid "When the bridge is open (travellers)"
 msgstr "Cuando el puente está abierto (viajeros)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Mientras no estabas: %d vendidos, +%d銭"
+
 msgid "White banner"
 msgstr "Estandarte blanco"
 

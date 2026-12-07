@@ -1155,6 +1155,9 @@ msgstr "小麦"
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "你不在时：卖出 %d 件，+%d銭"
+
 msgid "White banner"
 msgstr "白旗"
 

@@ -29,7 +29,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -296,3 +296,43 @@ func _set_price(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	game.prices[store] = setting
 	return _ok()
+
+
+## While the game was closed: each stocked store sold one good every AWAY_SALE_SECONDS (at most AWAY_MAX_SECONDS
+## counted), paid by day's prices. Counted once from the last save (the save's time moves on with it).
+const AWAY_SALE_SECONDS: int = 90
+const AWAY_MAX_SECONDS: int = 8 * 3600
+
+
+func _away_sales(_r: BackendRequest) -> BackendResult:
+	if game.saved_at <= 0:
+		return _no(&"bad_request")
+	var away: int = clampi(game.now() - game.saved_at, 0, AWAY_MAX_SECONDS)
+	game.saved_at = game.now()
+	var sold: int = 0
+	var earned: int = 0
+	for store: Variant in game.stock.keys():
+		var shelf: Dictionary = game.stock[store]
+		var n: int = away / AWAY_SALE_SECONDS
+		for key: Variant in shelf.keys():
+			if n <= 0:
+				break
+			var take: int = mini(n, int(shelf[key]))
+			var item: ItemData = game.items.get(StringName(key)) as ItemData
+			if item == null:
+				continue
+			shelf[key] = int(shelf[key]) - take
+			if int(shelf[key]) <= 0:
+				shelf.erase(key)
+			n -= take
+			sold += take
+			earned += int(round(item.price * PRICE_FACTOR[int(game.prices.get(store, 0)) + 1])) * take
+		game.stock[store] = shelf
+	game.coins += earned
+	game.sold_today += sold
+	game.earned_today += earned
+	if sold > 0:
+		game.record(&"sell", sold)
+	var out := _ok()
+	out.data = {"seconds": away, "sold": sold, "earned": earned}
+	return out

@@ -1155,6 +1155,9 @@ msgstr "Lúa mì"
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Khi bạn vắng mặt: bán %d món, +%d銭"
+
 msgid "White banner"
 msgstr "Cờ trắng"
 

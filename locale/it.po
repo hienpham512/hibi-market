@@ -1155,6 +1155,9 @@ msgstr "Grano"
 msgid "When the bridge is open (travellers)"
 msgstr "Quando il ponte è aperto (viaggiatori)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Mentre eri via: %d vendite, +%d銭"
+
 msgid "White banner"
 msgstr "Stendardo bianco"
 

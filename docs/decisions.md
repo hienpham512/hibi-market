@@ -533,3 +533,5 @@ The owner: "continue, don't stop, finish the game". The pieces that make the fir
 - **The game menu** (Esc when nothing else takes it): Resume, Settings, Save and back to the title, Quit.
 - **The shop's 84 names** are translated (the translation tool now reads the catalogue).
 - The action panel starts to the right of the HUD's buttons.
+- (D69, same day) **Sales while away**: on Continue, each stocked store has sold one good every 90 s since the last
+  save (at most 8 hours counted), at the day's price; a request (`away_sales`), counted once; a toast sums it up.

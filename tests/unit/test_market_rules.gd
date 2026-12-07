@@ -108,3 +108,16 @@ func test_goals_orders_and_prices() -> void:
 	assert_true(back.goals_done.has("plant_3") and int(back.prices["vegetable"]) == 1, "goals and prices are saved")
 	back.free()
 	game.free()
+
+
+func test_sales_while_away() -> void:
+	_setup()
+	game.add_item(&"daikon", 10)
+	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 10, "level": 1})
+	game.saved_at = clock.time - 5 * MarketRules.AWAY_SALE_SECONDS
+	var coins: int = game.coins
+	var r: BackendResult = _ask(&"away_sales", {})
+	assert_eq(int(r.data.sold), 5, "one good every %d s while away" % MarketRules.AWAY_SALE_SECONDS)
+	assert_eq(game.coins, coins + 5 * (game.items[&"daikon"] as ItemData).price, "paid at the day's price")
+	assert_eq(int(_ask(&"away_sales", {}).data.sold), 0, "counted once")
+	game.free()

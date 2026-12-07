@@ -1155,6 +1155,9 @@ msgstr "小麦"
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "留守の間に：%d個売れて +%d銭"
+
 msgid "White banner"
 msgstr "白ののぼり"
 

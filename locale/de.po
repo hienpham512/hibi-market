@@ -1155,6 +1155,9 @@ msgstr "Weizen"
 msgid "When the bridge is open (travellers)"
 msgstr "Wenn die Brücke offen ist (Reisende)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Während du weg warst: %d verkauft, +%d銭"
+
 msgid "White banner"
 msgstr "Weißes Banner"
 

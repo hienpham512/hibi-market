@@ -1155,6 +1155,9 @@ msgstr "Blé"
 msgid "When the bridge is open (travellers)"
 msgstr "Quand le pont est ouvert (voyageurs)"
 
+msgid "While you were away: %d sold, +%d銭"
+msgstr "Pendant votre absence : %d ventes, +%d銭"
+
 msgid "White banner"
 msgstr "Bannière blanche"
 
