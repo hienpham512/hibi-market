@@ -48,6 +48,7 @@
    0.812,
    0.671
   ],
+  "beard": false,
   "head_height": 0.6929,
   "head_width": 0.8539
  },
@@ -55,6 +56,7 @@
   "tip": 0.418,
   "arm_z": 0.595,
   "arm_thick": 0.035,
+  "arm_slope": 0.0,
   "shoulder_x": 0.104,
   "wrist_x": 0.374,
   "neck_z": 0.719,
@@ -66,6 +68,7 @@
   "arm_drop_deg": 6.7,
   "crown_at": 0.95,
   "beard": false,
+  "skin_any": false,
   "skin": [
    0.969,
    0.812,
@@ -495,10 +498,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.5806,
+  "width_m": 0.6532,
   "centre": [
    0.0,
-   2.2927
+   2.2512
   ]
  },
  "model_height_units": 3.0042,

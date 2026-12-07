@@ -36,23 +36,24 @@
    "looks_like_base": false
   },
   "pose": "T-pose (arm span 0.72 of the height)",
-  "heads_tall": 3.18
+  "heads_tall": 1.96
  },
  "face_region_found": false,
  "class": "small_child",
  "joints": {
   "tip": 0.36,
-  "arm_z": 0.652,
-  "arm_thick": 0.333,
-  "shoulder_x": 0.118,
-  "wrist_x": 0.296,
-  "neck_z": 0.686,
-  "hip_z": 0.339,
+  "arm_z": 0.457,
+  "arm_thick": 0.066,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.13,
+  "wrist_x": 0.32,
+  "neck_z": 0.491,
+  "hip_z": 0.237,
   "crotch": 0.125,
   "foot_x": 0.085,
   "toe_y": -0.088,
   "top": 1.0,
-  "arm_drop_deg": 78.5,
+  "arm_drop_deg": 11.9,
   "crown_at": null,
   "beard": false
  }

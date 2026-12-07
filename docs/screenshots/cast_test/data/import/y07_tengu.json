@@ -36,17 +36,18 @@
    "looks_like_base": false
   },
   "pose": "T-pose (arm span 1.10 of the height)",
-  "heads_tall": 2.76
+  "heads_tall": 2.78
  },
  "face_region_found": true,
  "class": "teen",
  "joints": {
   "tip": 0.551,
-  "arm_z": 0.534,
-  "arm_thick": 0.317,
-  "shoulder_x": 0.044,
-  "wrist_x": 0.531,
-  "neck_z": 0.637,
+  "arm_z": 0.549,
+  "arm_thick": 0.293,
+  "arm_slope": -1.42,
+  "shoulder_x": 0.11,
+  "wrist_x": 0.535,
+  "neck_z": 0.64,
   "hip_z": 0.305,
   "crotch": 0.265,
   "foot_x": 0.063,

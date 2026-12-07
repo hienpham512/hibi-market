@@ -402,3 +402,15 @@ are gameplay data, so they live in their own files and point at the character. `
 writes them from rarity.md (the hint column turned into structured conditions). Book hints and tier names are
 translated (update_po reads `book_hint`). Spawn logic (weights, conditions, atmosphere shift) waits for Milestone 2.
 (The owner's request; Claude for how.)
+
+## D62 — Cast fix round after checkpoint A3 (7 Dec)
+The owner's review of the viewer. Spirits' shoulders are measured from the waist (the narrowest the body is between
+hips and arms, seen from the front, anything well behind the front being a cape or shell; shoulder = 1.15 × that,
+0.06–0.13 of the height): the old outward search followed wide sleeves, capes, manes and wings ("the arms of spirits
+is wrong rig, wrong shoulder position"). Day customers and specials keep the old measure (unchanged). Spirit arms
+follow their slope (Kappa-kun's raised arms). Per-character overrides: `shoulder`, `reach` (hands and wrists by eye:
+Kurobane's wings fooled the arm length), `keep_head` (Koma, Kappa-kun, Tama-neko keep their own head size), `swim`
+(Amabie: a tail wave instead of a walk, both leg bones as one in every action). Fixed a bug where moving vertices to
+one bone left every other old weight behind (wings, sleeves). A face moved lower keeps 90% of its size. Painted brows
+are dropped where the model has its own (Hiro, Ume, Tama, Iwao, Okane, Ishida); the geta gets a face.
+(The owner for what; Claude for how.)

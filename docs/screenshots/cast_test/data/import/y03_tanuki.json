@@ -23,7 +23,7 @@
     4096
    ]
   },
-  "facing": "+X (turned round: the face was on the back)",
+  "facing": "+X",
   "height": 0.9828,
   "vertices_split": 6379,
   "vertices": 4558,
@@ -36,7 +36,7 @@
    "looks_like_base": false
   },
   "pose": "T-pose (arm span 0.82 of the height)",
-  "heads_tall": 2.91
+  "heads_tall": 2.46
  },
  "face_region_found": true,
  "class": "big_adult",
@@ -44,21 +44,22 @@
   "tip": 0.409,
   "arm_z": 0.529,
   "arm_thick": 0.099,
-  "shoulder_x": 0.15,
+  "arm_slope": 0.627,
+  "shoulder_x": 0.11,
   "wrist_x": 0.381,
-  "neck_z": 0.656,
+  "neck_z": 0.593,
   "hip_z": 0.275,
   "crotch": 0.14,
   "foot_x": 0.073,
-  "toe_y": -0.015,
+  "toe_y": -0.101,
   "top": 1.0,
   "arm_drop_deg": 2.4,
   "crown_at": null,
   "beard": false,
   "skin": [
-   0.643,
-   0.435,
-   0.161
+   0.933,
+   0.765,
+   0.588
   ]
  }
 }

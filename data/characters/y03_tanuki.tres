@@ -15,5 +15,5 @@ keeps_model_face = true
 special_face = &"HAPPY"
 effects = PackedStringArray("glow")
 walk_speed_m_s = 0.465
-seat_height_m = 0.153
+seat_height_m = 0.157
 head_scale = 0.85

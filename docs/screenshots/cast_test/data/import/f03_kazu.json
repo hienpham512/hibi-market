@@ -55,7 +55,7 @@
    "looks_like_base": false
   },
   "pose": "T-pose (arm span 0.84 of the height)",
-  "heads_tall": 3.86
+  "heads_tall": 3.23
  },
  "face_region_found": true,
  "class": "tall_elder",
@@ -63,9 +63,10 @@
   "tip": 0.42,
   "arm_z": 0.611,
   "arm_thick": 0.043,
+  "arm_slope": 0.0,
   "shoulder_x": 0.105,
   "wrist_x": 0.376,
-  "neck_z": 0.741,
+  "neck_z": 0.69,
   "hip_z": 0.318,
   "crotch": 0.12,
   "foot_x": 0.062,
@@ -73,7 +74,7 @@
   "top": 1.0,
   "arm_drop_deg": 8.0,
   "crown_at": null,
-  "beard": false,
+  "beard": true,
   "skin": [
    0.925,
    0.729,

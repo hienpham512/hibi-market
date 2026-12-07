@@ -56,6 +56,7 @@
   "tip": 0.516,
   "arm_z": 0.63,
   "arm_thick": 0.093,
+  "arm_slope": 0.0,
   "shoulder_x": 0.15,
   "wrist_x": 0.464,
   "neck_z": 0.73,
@@ -67,6 +68,7 @@
   "arm_drop_deg": 8.4,
   "crown_at": null,
   "beard": true,
+  "skin_any": false,
   "skin": [
    0.941,
    0.69,
@@ -491,10 +493,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.733,
+  "width_m": 0.8796,
   "centre": [
    -0.0095,
-   2.24
+   2.2629
   ]
  },
  "model_height_units": 2.8375,

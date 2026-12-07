@@ -44,6 +44,7 @@
   "tip": 0.4,
   "arm_z": 0.57,
   "arm_thick": 0.091,
+  "arm_slope": 0.0,
   "shoulder_x": 0.102,
   "wrist_x": 0.36,
   "neck_z": 0.611,

@@ -152,5 +152,11 @@
  },
  "name": "Geta",
  "role": "Runs errands",
- "face": null
+ "face": {
+  "width_m": 0.8,
+  "centre": [
+   0.0,
+   1.32
+  ]
+ }
 }

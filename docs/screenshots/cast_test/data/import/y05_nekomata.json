@@ -36,7 +36,7 @@
    "looks_like_base": false
   },
   "pose": "T-pose (arm span 0.72 of the height)",
-  "heads_tall": 4.51
+  "heads_tall": 2.7
  },
  "face_region_found": true,
  "class": "elder",
@@ -44,9 +44,10 @@
   "tip": 0.36,
   "arm_z": 0.474,
   "arm_thick": 0.071,
-  "shoulder_x": 0.09,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.12,
   "wrist_x": 0.316,
-  "neck_z": 0.778,
+  "neck_z": 0.63,
   "hip_z": 0.247,
   "crotch": 0.13,
   "foot_x": 0.048,

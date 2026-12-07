@@ -42,22 +42,24 @@
  "class": "adult",
  "joints": {
   "tip": 0.365,
-  "arm_z": 0.734,
+  "arm_z": 0.506,
+  "arm_thick": 0.077,
+  "arm_slope": 0.0,
   "shoulder_x": 0.094,
-  "wrist_x": 0.333,
+  "wrist_x": 0.317,
   "neck_z": 0.545,
-  "hip_z": 0.381,
+  "hip_z": 0.263,
   "crotch": 0.21,
   "foot_x": 0.084,
   "toe_y": -0.075,
   "top": 1.0,
-  "arm_drop_deg": 42.6,
+  "arm_drop_deg": 30.4,
   "crown_at": 0.92,
   "beard": false,
   "skin": [
-   0.737,
-   0.565,
-   0.286
+   0.949,
+   0.694,
+   0.443
   ]
  }
 }

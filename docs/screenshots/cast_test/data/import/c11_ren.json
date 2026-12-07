@@ -43,6 +43,8 @@
  "joints": {
   "tip": 0.416,
   "arm_z": 0.633,
+  "arm_thick": 0.041,
+  "arm_slope": 0.0,
   "shoulder_x": 0.086,
   "wrist_x": 0.384,
   "neck_z": 0.715,
