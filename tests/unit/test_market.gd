@@ -15,27 +15,27 @@ func test_every_world_object_exists() -> void:
 
 
 func test_layout_has_the_three_mvp_stores_with_four_levels() -> void:
-	var layout := load(LAYOUT) as MarketLayout
+	var layout := load(LAYOUT) as PlaceLayout
 	assert_true(layout != null, "the market layout loads")
 	if layout == null:
 		return
 	var ids: Array[StringName] = []
-	for slot: MarketStoreSlot in layout.stores:
+	for slot: BuildingSlot in layout.buildings:
 		ids.append(slot.id)
 		assert_eq(slot.levels.size(), 4, "%s has lv1-lv4" % slot.id)
 		for lv: int in range(1, 5):
 			assert_true(slot.model_for(lv) != null, "%s lv%d has its model" % [slot.id, lv])
 		assert_true(slot.level >= 1 and slot.level <= 4, "%s starts at a real level" % slot.id)
 	assert_eq(ids, [&"vegetable", &"sweets", &"tea"] as Array[StringName], "the MVP stores (mvp-roadmap Milestone 2)")
-	for piece: MarketPiece in layout.pieces:
+	for piece: PlacePiece in layout.pieces:
 		assert_true(piece.model != null, "every placed piece has its model")
-	assert_true(layout.pieces_of(MarketPiece.Kind.BENCH).size() >= 3, "benches to sit on")
-	assert_eq(layout.pieces_of(MarketPiece.Kind.GATE).size(), 1, "one market gate")
+	assert_true(layout.pieces_of(PlacePiece.Kind.BENCH).size() >= 3, "benches to sit on")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.GATE).size(), 1, "one market gate")
 
 
 func test_buy_spots_are_in_front_between_the_store_and_the_street() -> void:
-	var layout := load(LAYOUT) as MarketLayout
-	for slot: MarketStoreSlot in layout.stores:
+	var layout := load(LAYOUT) as PlaceLayout
+	for slot: BuildingSlot in layout.buildings:
 		for lv: int in range(1, 5):
 			var spot: Vector3 = slot.buy_spot(lv)
 			assert_true(spot.z > slot.position.z, "%s lv%d: customers stand in front (+Z)" % [slot.id, lv])
@@ -44,7 +44,7 @@ func test_buy_spots_are_in_front_between_the_store_and_the_street() -> void:
 
 
 func test_store_levels_clamp() -> void:
-	var slot := MarketStoreSlot.new()
+	var slot := BuildingSlot.new()
 	slot.levels = [PackedScene.new(), PackedScene.new(), PackedScene.new(), PackedScene.new()] as Array[PackedScene]
 	assert_eq(slot.model_for(0), slot.levels[0], "below lv1 shows lv1")
 	assert_eq(slot.model_for(9), slot.levels[3], "above lv4 shows lv4")

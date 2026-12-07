@@ -1,13 +1,16 @@
-class_name MarketMenu
+class_name PlaceMenu
 extends Node
-## The market base's small menu (top right): each store's level (a preview: upgrades are gameplay, Milestone 2), the
-## time of day, the Customer Book, and the way to the character tools (the cast test and the character viewer).
-## H hides it.
+## A place's small menu (top right): each building's level (a preview: upgrades are gameplay, Milestone 2), the time
+## of day, the Customer Book (at the market), and the way to the character tools (the cast test and the character
+## viewer). H hides it.
 
 const CAST_TEST: String = "res://src/features/lookdev/cast_test.tscn"
 const CAST_VIEWER: String = "res://src/features/lookdev/cast_viewer.tscn"
 
-var market: MarketBase
+var place: PlaceBase
+var title_text: String = "Market"
+var levels_text: String = "Store levels (preview)"
+var show_book: bool = true
 var layer: CanvasLayer
 var _panel: PanelContainer
 var _level_labels: Dictionary = {}
@@ -29,9 +32,9 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override(&"separation", 6)
 	_panel.add_child(box)
-	box.add_child(UiStyle.title(tr("Market"), 14))
-	box.add_child(UiStyle.label(tr("Store levels (preview)"), 9, UiStyle.MUTED))
-	for slot: MarketStoreSlot in market.layout.stores:
+	box.add_child(UiStyle.title(tr(title_text), 14))
+	box.add_child(UiStyle.label(tr(levels_text), 9, UiStyle.MUTED))
+	for slot: BuildingSlot in place.layout.buildings:
 		box.add_child(_store_row(slot))
 	box.add_child(UiStyle.label(tr("Time of day"), 9, UiStyle.MUTED))
 	var hours := HFlowContainer.new()
@@ -39,18 +42,19 @@ func _ready() -> void:
 	for i: int in MarketBase.HOURS.size():
 		var b: Button = UiStyle.button(tr(["Morning", "Golden hour", "Night"][i]), 9)
 		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(func() -> void: market.set_hour(MarketBase.HOURS[i]))
+		b.pressed.connect(func() -> void: place.set_hour(MarketBase.HOURS[i]))
 		hours.add_child(b)
 	var live: Button = UiStyle.button(tr("Live time"), 9)
 	live.focus_mode = Control.FOCUS_NONE
 	live.pressed.connect(func() -> void:
-		market.preview_hour = -1.0
-		market.fast = false)
+		place.preview_hour = -1.0
+		place.fast = false)
 	hours.add_child(live)
-	var book: Button = UiStyle.button(tr("Customer Book"), 10)
-	book.focus_mode = Control.FOCUS_NONE
-	book.pressed.connect(open_book)
-	box.add_child(book)
+	if show_book:
+		var book: Button = UiStyle.button(tr("Customer Book"), 10)
+		book.focus_mode = Control.FOCUS_NONE
+		book.pressed.connect(open_book)
+		box.add_child(book)
 	var tools := HFlowContainer.new()
 	box.add_child(tools)
 	for pair: Array in [[tr("Characters"), CAST_VIEWER], [tr("Cast test"), CAST_TEST]]:
@@ -62,7 +66,7 @@ func _ready() -> void:
 	box.add_child(UiStyle.label(tr("H hides this menu"), 8, UiStyle.MUTED))
 
 
-func _store_row(slot: MarketStoreSlot) -> Control:
+func _store_row(slot: BuildingSlot) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	var name_label: Label = UiStyle.label(tr(slot.display_name), 10)
@@ -85,12 +89,12 @@ func _store_row(slot: MarketStoreSlot) -> Control:
 	return row
 
 
-func _show_level(slot: MarketStoreSlot, at_level: int) -> void:
-	market.set_store_level(slot.id, at_level)
+func _show_level(slot: BuildingSlot, at_level: int) -> void:
+	place.set_building_level(slot.id, at_level)
 	_update_level(slot)
 
 
-func _update_level(slot: MarketStoreSlot) -> void:
+func _update_level(slot: BuildingSlot) -> void:
 	(_level_labels[slot.id] as Label).text = tr("Lv %d") % slot.level
 
 
@@ -98,7 +102,9 @@ func _update_level(slot: MarketStoreSlot) -> void:
 func open_book() -> void:
 	if _book != null and is_instance_valid(_book):
 		return
-	var profiles: Array[CustomerProfile] = market.visitors.profiles if market.visitors != null else RarityTest.load_profiles()
+	var market := place as MarketBase
+	var profiles: Array[CustomerProfile] = market.visitors.profiles if market != null and market.visitors != null \
+		else RarityTest.load_profiles()
 	_book = CustomerBook.create(CustomerBookState.demo(profiles))
 	_book.profiles = profiles
 	layer.add_child(_book)

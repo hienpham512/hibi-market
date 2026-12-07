@@ -144,6 +144,9 @@ msgstr "Le sere alla casa da tè, notti di luna"
 msgid "Evenings near the bridge"
 msgstr "Le sere vicino al ponte"
 
+msgid "Farm"
+msgstr "Fattoria"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Prodotti preferiti trovati: %d/%d"
 
@@ -456,6 +459,9 @@ msgstr "Livelli dei negozi (anteprima)"
 msgid "Story cards"
 msgstr "Carte storia"
 
+msgid "Sweets kitchen"
+msgstr "Cucina dei dolci"
+
 msgid "Sweets store"
 msgstr "Pasticceria"
 
@@ -468,6 +474,9 @@ msgstr "Tama-neko"
 msgid "Tawara"
 msgstr "Tawara"
 
+msgid "Tea roaster"
+msgstr "Torrefazione del tè"
+
 msgid "Tea store"
 msgstr "Casa del tè"
 
@@ -476,6 +485,9 @@ msgstr "Il Traghettatore della lanterna"
 
 msgid "Time of day"
 msgstr "Ora del giorno"
+
+msgid "Tofu press"
+msgstr "Pressa per tofu"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -515,6 +527,9 @@ msgstr "Notti di vento"
 
 msgid "Winter, snowy nights"
 msgstr "Inverno, notti di neve"
+
+msgid "Workshop levels (preview)"
+msgstr "Livelli dei laboratori (anteprima)"
 
 msgid "Yoshi"
 msgstr "Yoshi"

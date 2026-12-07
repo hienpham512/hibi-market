@@ -69,7 +69,7 @@ func pick_profile(night: bool) -> CustomerProfile:
 ## Someone comes in by the gate: their plan is a store (or two), maybe a bench, and the way out.
 func spawn(profile: CustomerProfile) -> MarketCharacter:
 	var data: CastCharacterData = profile.character
-	var layout: MarketLayout = market.layout
+	var layout: PlaceLayout = market.layout
 	var c := MarketCharacter.new()
 	c.name = "%s_%d" % [data.id, Time.get_ticks_msec()]
 	c.model_scene = data.model
@@ -89,10 +89,10 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		if not appearing:
 			_leave_soon(c))
 	var plan: Array[Dictionary] = []
-	var first: MarketStoreSlot = layout.stores[rng.randi() % layout.stores.size()]
+	var first: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:
-		var other: MarketStoreSlot = layout.stores[rng.randi() % layout.stores.size()]
+		var other: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
 		if other != first:
 			plan.append_array(_visit_store(other, c))
 	if rng.randf() < SIT_CHANCE:
@@ -107,7 +107,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
-func _visit_store(slot: MarketStoreSlot, c: MarketCharacter) -> Array[Dictionary]:
+func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	var free: Array[int] = []
 	for i: int in SPOTS.size():
 		if not _spots_taken.has("%s:%d" % [slot.id, i]):
@@ -124,11 +124,11 @@ func _visit_store(slot: MarketStoreSlot, c: MarketCharacter) -> Array[Dictionary
 
 
 func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
-	var free: Array[MarketPiece] = market.layout.pieces_of(MarketPiece.Kind.BENCH).filter(
-		func(p: MarketPiece) -> bool: return not _benches_taken.has(p))
+	var free: Array[PlacePiece] = market.layout.pieces_of(PlacePiece.Kind.BENCH).filter(
+		func(p: PlacePiece) -> bool: return not _benches_taken.has(p))
 	if free.is_empty():
 		return []
-	var bench: MarketPiece = free[rng.randi() % free.size()]
+	var bench: PlacePiece = free[rng.randi() % free.size()]
 	_benches_taken[bench] = c
 	var front: Vector3 = bench.transform().basis * Vector3.BACK
 	var seat: Vector3 = bench.position + bench.transform().basis * Vector3(rng.randf_range(-0.3, 0.3), 0, 0.05)
@@ -186,7 +186,7 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 func _leave_soon(c: MarketCharacter) -> void:
 	if not walking.has(c):
 		return
-	for bench: MarketPiece in _benches_taken.keys():
+	for bench: PlacePiece in _benches_taken.keys():
 		if _benches_taken[bench] == c:
 			_benches_taken.erase(bench)
 	for key: String in _spots_taken.keys():

@@ -144,6 +144,9 @@ msgstr "Вечера в чайной, лунные ночи"
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
 
+msgid "Farm"
+msgstr "Ферма"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
@@ -456,6 +459,9 @@ msgstr "Уровни лавок (предпросмотр)"
 msgid "Story cards"
 msgstr "Карточки историй"
 
+msgid "Sweets kitchen"
+msgstr "Кухня сладостей"
+
 msgid "Sweets store"
 msgstr "Лавка сладостей"
 
@@ -468,6 +474,9 @@ msgstr "Тама-нэко"
 msgid "Tawara"
 msgstr "Тавара"
 
+msgid "Tea roaster"
+msgstr "Обжарка чая"
+
 msgid "Tea store"
 msgstr "Чайная"
 
@@ -476,6 +485,9 @@ msgstr "Фонарный перевозчик"
 
 msgid "Time of day"
 msgstr "Время суток"
+
+msgid "Tofu press"
+msgstr "Тофу-пресс"
 
 msgid "Toshi"
 msgstr "Тоси"
@@ -515,6 +527,9 @@ msgstr "Ветреные ночи"
 
 msgid "Winter, snowy nights"
 msgstr "Зимой, в снежные ночи"
+
+msgid "Workshop levels (preview)"
+msgstr "Уровни мастерских (предпросмотр)"
 
 msgid "Yoshi"
 msgstr "Ёси"

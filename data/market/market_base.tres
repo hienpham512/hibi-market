@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="MarketLayout" load_steps=54 format=3]
+[gd_resource type="Resource" script_class="PlaceLayout" load_steps=54 format=3]
 
-[ext_resource type="Script" path="res://src/features/market/market_layout.gd" id="s_layout"]
-[ext_resource type="Script" path="res://src/features/market/market_store_slot.gd" id="s_store"]
-[ext_resource type="Script" path="res://src/features/market/market_piece.gd" id="s_piece"]
+[ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]
+[ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]
+[ext_resource type="Script" path="res://src/features/places/place_piece.gd" id="s_piece"]
 [ext_resource type="PackedScene" path="res://assets/models/world/store_vegetable_lv1.glb" id="1_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/store_vegetable_lv2.glb" id="2_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/store_vegetable_lv3.glb" id="3_m"]
@@ -248,7 +248,7 @@ yaw_degrees = 0.0
 
 [resource]
 script = ExtResource("s_layout")
-stores = Array[ExtResource("s_store")]([SubResource("store_vegetable"), SubResource("store_sweets"), SubResource("store_tea")])
+buildings = Array[ExtResource("s_store")]([SubResource("store_vegetable"), SubResource("store_sweets"), SubResource("store_tea")])
 pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27")])
 street = Rect2(-14.5, 2.9, 30.0, 3.0)
 walk_z = 4.1

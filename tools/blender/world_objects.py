@@ -848,11 +848,338 @@ def andon_post():
     return "prop_andon_a"
 
 
+# --- the farm (C2) ------------------------------------------------------------------------------------------------
+
+SOIL = (0.62, 0.43, 0.29)
+SOIL_DARK = (0.54, 0.36, 0.24)
+PADDY_WATER = (0.62, 0.76, 0.74)
+PERSIMMON = (0.95, 0.52, 0.20)
+
+
+def group_under(name, pivot, names_from):
+    """Parents the objects made since `names_from` (a set of names that existed before) under an empty at `pivot`, so
+    the game can move them as one (the water wheel turns)."""
+    import bpy
+    empty = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(empty)
+    empty.location = pivot
+    bpy.context.view_layer.update()
+    for o in list(bpy.data.objects):
+        if o.name not in names_from and o is not empty and o.type == "MESH":
+            mw = o.matrix_world.copy()
+            o.parent = empty
+            o.matrix_world = mw
+    return empty
+
+
+def names_now():
+    import bpy
+    return {o.name for o in bpy.data.objects}
+
+
+def farm_farmhouse():
+    """An old farmhouse (kominka): a thick steep thatched roof, dark wooden walls with white plaster panels, a wide
+    engawa veranda along the front, paper sliding doors, a smoke vent on the ridge, dried persimmons at one corner."""
+    k.reset()
+    kt = Kit(81)
+    w, d, wall = 6.0, 4.2, 2.1
+    k.stone_band("Footing", (w + 0.2, d + 0.2, 0.3), (0, 0, 0), kt.stones, kt.rnd)
+    z0 = 0.3
+    k.box("Body", (w - 0.2, d - 0.2, wall), (0, 0, z0 + wall / 2), kt.plaster, bevel=0.02, segments=1)
+    hw, hd = w / 2 - 0.1, d / 2 - 0.1
+    for x in [-hw + i * (2 * hw) / 5 for i in range(6)]:
+        for y in (-hd, hd):
+            k.box("Pillar", (0.16, 0.16, wall + 0.04), (x, y, z0 + wall / 2), kt.charred, bevel=0.02, segments=1)
+    for y in [-hd + i * (2 * hd) / 3 for i in range(4)]:
+        for x in (-hw, hw):
+            k.box("Pillar", (0.16, 0.16, wall + 0.04), (x, y, z0 + wall / 2), kt.charred, bevel=0.02, segments=1)
+    for z in (z0 + 0.06, z0 + 0.75, z0 + wall - 0.06):
+        for y in (-hd, hd):
+            k.box("Beam", (w - 0.1, 0.12, 0.12), (0, y, z), kt.charred, bevel=0.015, segments=1)
+        for x in (-hw, hw):
+            k.box("Beam", (0.12, d - 0.1, 0.12), (x, 0, z), kt.charred, bevel=0.015, segments=1)
+    for y in (hd + 0.01,):  # dark board wainscot at the back and sides, below the middle beam
+        k.box("Wainscot", (w - 0.2, 0.04, 0.68), (0, y, z0 + 0.4), kt.charred, bevel=0)
+    for x in (-hw - 0.01, hw + 0.01):
+        k.box("Wainscot", (0.04, d - 0.2, 0.68), (x, 0, z0 + 0.4), kt.charred, bevel=0)
+    # the front: paper doors behind the veranda, one pair half open
+    for i, (x0, x1) in enumerate(((-hw + 0.1, -hw + 2.3), (-hw + 2.4, hw - 2.4 + 2.1), (hw - 1.9, hw - 0.1))):
+        shoji(kt, f"Shoji{i}", x0, x1, z0 + 0.12, z0 + wall - 0.12, -hd - 0.02, panels=2, open_k=0.5 if i == 1 else 0.0)
+    k.box("Engawa", (w + 0.3, 0.8, 0.08), (0, -hd - 0.48, z0 + 0.12), kt.light, bevel=0.02, segments=1)
+    for x in [-w / 2 + i * w / 5 for i in range(6)]:
+        k.box("EngawaPost", (0.1, 0.1, z0 + 0.1), (x, -hd - 0.82, (z0 + 0.1) / 2), kt.dark, bevel=0.012, segments=1)
+    k.box("Step", (0.7, 0.4, 0.16), (0.3, -hd - 1.05, 0.08), k.mat("StoneStep", STONE), bevel=0.04, segments=1)
+    # the thatched roof: thick, steep, deep eaves; a smoke vent on the ridge
+    top = z0 + wall
+    straw_roof(kt, "Roof", w, d, 1.7, (0, 0, top), overhang=0.75, thickness=0.42)
+    k.box("Vent", (0.7, 0.5, 0.35), (0, 0, top + 1.95), kt.charred, bevel=0.03, segments=1)
+    k.prism("VentRoof", [(-0.4, 0.0), (0.4, 0.0), (0.0, 0.22)], 0.9, (0, 0, top + 2.12), kt.straw[0], bevel=0.02)
+    # dried persimmons hanging at the front right corner
+    for i in range(3):
+        x = hw - 0.25 - i * 0.22
+        k.cyl("PersimmonCord", 0.006, 0.7, (x, -hd - 0.6, top - 0.5), kt.dark, verts=5)
+        for j in range(4):
+            k.blob("Persimmon", (0.07, 0.07, 0.08), (x, -hd - 0.6, top - 0.25 - j * 0.15), k.mat("Persimmon", PERSIMMON), subdiv=1)
+    k.cyl("RainBarrel", 0.26, 0.6, (-w / 2 - 0.45, -0.6, 0.3), kt.wood, verts=12)
+    k.box("Woodpile", (0.9, 0.4, 0.5), (w / 2 + 0.5, 0.8, 0.25), kt.light, bevel=0.04, segments=1)
+    for i in range(6):
+        k.cyl("Log", 0.07, 0.42, (w / 2 + 0.2 + (i % 3) * 0.28, 0.6, 0.55 + (i // 3) * 0.13), kt.wood, verts=8, rot=(math.pi / 2, 0, 0))
+    return "farm_farmhouse"
+
+
+def farm_kura_storehouse():
+    """A kura storehouse: thick white plaster walls, a dark tiled gable with heavy ends, a black base band, a heavy
+    door with iron studs, a small high window with a shutter."""
+    k.reset()
+    kt = Kit(82)
+    w, d, wall = 3.0, 3.4, 3.0
+    k.stone_band("Footing", (w + 0.3, d + 0.3, 0.35), (0, 0, 0), kt.stones, kt.rnd)
+    z0 = 0.35
+    k.box("Walls", (w, d, wall), (0, 0, z0 + wall / 2), kt.plaster, bevel=0.06, segments=2)
+    k.box("BaseBand", (w + 0.06, d + 0.06, 0.8), (0, 0, z0 + 0.4), k.mat("KuraBase", (0.28, 0.28, 0.30)), bevel=0.03, segments=1)
+    for y in (-d / 2 - 0.035,):
+        for z in (z0 + 0.8 + 0.25 * i for i in range(1, 2)):
+            pass
+    k.box("DoorFrame", (1.2, 0.18, 2.0), (0, -d / 2 - 0.05, z0 + 1.0), kt.charred, bevel=0.03, segments=1)
+    k.box("Door", (1.0, 0.12, 1.8), (0, -d / 2 - 0.12, z0 + 0.95), kt.dark, bevel=0.02, segments=1)
+    stud = k.mat("Iron", IRON)
+    for x in (-0.35, 0.0, 0.35):
+        for z in (0.35, 0.95, 1.55):
+            k.cyl("Stud", 0.03, 0.03, (x, -d / 2 - 0.19, z0 + z), stud, verts=8, rot=(math.pi / 2, 0, 0))
+    k.box("WindowShutter", (0.5, 0.1, 0.42), (0, -d / 2 - 0.04, z0 + 2.45), kt.charred, bevel=0.02, segments=1)
+    k.box("WindowSill", (0.62, 0.16, 0.06), (0, -d / 2 - 0.06, z0 + 2.2), kt.dark, bevel=0.01, segments=1)
+    roof_mat = k.mat("TileGrey", TILE_GREY)
+    k.gable_roof("Roof", w, d, 0.95, (0, 0, z0 + wall + 0.02), roof_mat, overhang=0.32, rnd=kt.rnd)
+    for x in (-w / 2, w / 2):
+        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.93)], 0.08, (x, 0, z0 + wall + 0.02), kt.plaster, bevel=0.02)
+    k.box("Bales", (0.9, 0.6, 0.5), (w / 2 + 0.55, -0.9, 0.25), kt.straw[1], bevel=0.12, segments=2)
+    k.box("Bales", (0.9, 0.6, 0.5), (w / 2 + 0.55, -0.9, 0.75), kt.straw[2], bevel=0.12, rot=(0, 0, 0.2), segments=2)
+    return "farm_kura_storehouse"
+
+
+def farm_water_wheel():
+    """A wooden water wheel (suisha) on a small mill hut, chunky paddles, a wooden channel on posts feeding its top
+    (no water). The wheel's parts sit under "WaterWheel" (pivot on the axle, axis X) so the game turns it."""
+    k.reset()
+    kt = Kit(83)
+    w, d, wall = 2.2, 2.0, 1.9
+    footing_and_deck(kt, w, d)
+    plank_wall(kt, "HutWall", -w / 2 + 0.06, w / 2 - 0.06, 0.19, wall, -d / 2 + 0.06)
+    plank_wall(kt, "HutWall", -w / 2 + 0.06, w / 2 - 0.06, 0.19, wall, d / 2 - 0.06)
+    plank_wall(kt, "HutWall", -d / 2 + 0.06, d / 2 - 0.06, 0.19, wall, -w / 2 + 0.06, axis="Y")
+    plank_wall(kt, "HutWall", -d / 2 + 0.06, d / 2 - 0.06, 0.19, wall, w / 2 - 0.06, axis="Y")
+    for x in (-w / 2 + 0.06, w / 2 - 0.06):
+        for y in (-d / 2 + 0.06, d / 2 - 0.06):
+            post(kt, x, y, 0.19, wall + 0.02, size=0.12)
+    k.box("HutDoor", (0.7, 0.06, 1.3), (-0.3, -d / 2 + 0.02, 0.85), kt.charred, bevel=0.015, segments=1)
+    k.board_roof("Roof", w, d, 0.5, (0, 0, wall + 0.04), kt.dark, kt.planks, kt.rnd, overhang=0.3)
+    for x in (-w / 2 - 0.02, w / 2 + 0.02):
+        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.48)], 0.05, (x, 0, wall + 0.04), kt.wood, bevel=0.012)
+    # the wheel on the hut's right side, axle along X
+    r, ax, az = 1.25, w / 2 + 0.35, 1.25
+    before = names_now()
+    for dx in (-0.16, 0.16):
+        k.cyl("WheelRim", r, 0.07, (ax + dx, 0, az), kt.dark, verts=24, rot=(0, math.pi / 2, 0))
+        k.cyl("WheelRimIn", r - 0.1, 0.075, (ax + dx, 0, az), kt.wood, verts=24, rot=(0, math.pi / 2, 0))
+    k.cyl("WheelHub", 0.18, 0.5, (ax, 0, az), kt.charred, verts=12, rot=(0, math.pi / 2, 0))
+    for i in range(8):
+        a = i * math.pi / 4
+        k.box("WheelSpoke", (0.06, 0.06, 2 * r - 0.1), (ax, 0, az), kt.wood, bevel=0.01, rot=(a, 0, 0), segments=1)
+    for i in range(16):
+        a = i * math.pi / 8
+        y, z = math.cos(a) * (r - 0.02), math.sin(a) * (r - 0.02)
+        k.box("WheelPaddle", (0.4, 0.05, 0.28), (ax, y, az + z), kt.rnd.choice(kt.planks), bevel=0.01, rot=(a + math.pi / 2, 0, 0), segments=1)
+    group_under("WaterWheel", (ax, 0, az), before)
+    k.box("Axle", (0.9, 0.12, 0.12), (w / 2 + 0.1, 0, az), kt.charred, bevel=0.02, segments=1)
+    # the channel feeding the top of the wheel, on posts
+    for i, y in enumerate((-0.9, -2.0, -3.1)):
+        k.box("ChannelPost", (0.1, 0.1, az + r + 0.05), (ax, y, (az + r + 0.05) / 2), kt.dark, bevel=0.015, segments=1)
+    k.box("ChannelFloor", (0.3, 3.0, 0.05), (ax, -1.9, az + r + 0.1), kt.wood, bevel=0.01, rot=(0.04, 0, 0), segments=1)
+    for dx in (-0.15, 0.15):
+        k.box("ChannelSide", (0.04, 3.0, 0.16), (ax + dx, -1.9, az + r + 0.18), kt.light, bevel=0.01, rot=(0.04, 0, 0), segments=1)
+    k.blob("Moss", (0.3, 0.6, 0.06), (ax, -1.0, az + r + 0.15), k.mat("Moss", (0.56, 0.66, 0.40)), subdiv=1)
+    return "farm_water_wheel"
+
+
+def farm_well():
+    """A farm well: a round stone rim, a small wooden roof on two posts, a pulley, a wooden bucket on a rope."""
+    k.reset()
+    kt = Kit(84)
+    stone = k.mat("StoneWell", STONE)
+    k.lathe("WellRim", [(0.0, 0), (0.55, 0.0), (0.58, 0.05), (0.58, 0.7), (0.62, 0.72), (0.62, 0.8), (0.42, 0.8), (0.42, 0.1), (0.0, 0.1)], (0, 0, 0), stone, verts=16)
+    k.cyl("WellWater", 0.42, 0.02, (0, 0, 0.45), k.mat("WellDark", (0.30, 0.40, 0.42)), verts=16)
+    for x in (-0.55, 0.55):
+        k.box("WellPost", (0.1, 0.1, 1.9), (x, 0, 0.95), kt.dark, bevel=0.02, rot=kt.lean(0.008), segments=1)
+    k.box("WellBeam", (1.4, 0.1, 0.1), (0, 0, 1.75), kt.dark, bevel=0.015, segments=1)
+    k.board_roof("Roof", 1.3, 0.9, 0.3, (0, 0, 1.9), kt.dark, kt.planks, kt.rnd, overhang=0.18, thickness=0.07)
+    k.cyl("Pulley", 0.1, 0.05, (0, 0, 1.63), kt.light, verts=12, rot=(0, math.pi / 2, 0))
+    k.cyl("Rope", 0.01, 0.75, (0, 0.0, 1.22), k.mat("Rope", (0.84, 0.74, 0.52)), verts=5)
+    k.lathe("Bucket", [(0.0, 0), (0.11, 0.0), (0.13, 0.2), (0.0, 0.2)], (0.0, 0.0, 0.76), kt.wood, verts=10)
+    k.lathe("Bucket2", [(0.0, 0), (0.11, 0.0), (0.13, 0.2), (0.0, 0.2)], (0.75, -0.35, 0.0), kt.wood, verts=10)
+    return "farm_well"
+
+
+def farm_signpost():
+    """A wooden signpost with two arrow boards (pictures, no writing: a stall and a field) and a straw rope."""
+    k.reset()
+    kt = Kit(85)
+    k.box("Post", (0.12, 0.12, 1.7), (0, 0, 0.85), kt.dark, bevel=0.02, rot=kt.lean(0.01), segments=1)
+    k.cyl("Rope", 0.075, 0.08, (0, 0, 0.9), kt.straw[1], verts=10)
+    for i, (z, yaw) in enumerate(((1.45, 0.2), (1.15, -0.35))):
+        k.prism(f"Arrow{i}", [(-0.05, -0.1), (0.05, -0.1), (0.05, 0.1), (-0.05, 0.1)], 0.6, (0.25 * (1 if i == 0 else -1), 0, z), kt.light, bevel=0.015)
+        tip = 0.58 * (1 if i == 0 else -1)
+        k.prism(f"ArrowTip{i}", [(-0.05, -0.13), (0.05, -0.13), (0.0, 0.13)], 0.1, (tip, 0, z), kt.light, bevel=0.01)
+    return "farm_signpost"
+
+
+def workshop(kind, level):
+    """A farm workshop: lv1 an open shed with a straw roof; lv2 a plank workshop with a board roof, an open front
+    and a noren; lv3 a white-walled, tiled-roof workshop with dark beams, a chimney and a noren (object-prompts B)."""
+    k.reset()
+    kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92}[kind] * 10 + level)
+    noren_tex = {"sweets_kitchen": "noren_pink", "tea_roaster": "noren_green", "tofu_press": "noren_indigo"}[kind]
+    w, d = (2.6, 2.0) if level == 1 else (3.0, 2.4) if level == 2 else (3.4, 2.7)
+    if level == 1:
+        footing_and_deck(kt, w, d)
+        top = 2.0
+        for x in (-w / 2 + 0.1, w / 2 - 0.1):
+            for y in (-d / 2 + 0.1, d / 2 - 0.1):
+                post(kt, x, y, 0.19, top, size=0.11)
+        for y in (-d / 2 + 0.1, d / 2 - 0.1):
+            k.box("Beam", (w, 0.11, 0.11), (0, y, top - 0.04), kt.dark, bevel=0.02, segments=1)
+        k.slats("Slat", -w / 2 + 0.16, w / 2 - 0.16, 0.22, 1.2, d / 2 - 0.1, kt.planks, kt.rnd, face=1)
+        straw_roof(kt, "Roof", w, d, 0.6, (0, 0, top), overhang=0.32, thickness=0.24)
+    elif level == 2:
+        top = shop_box(kt, w, d, 1.9)
+        k.board_roof("Roof", w - 0.04, d, 0.5, (0, 0, top + 0.04), kt.dark, kt.planks, kt.rnd, overhang=0.3)
+        for x in (-w / 2, w / 2):
+            k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.48)], 0.05, (x, 0, top + 0.04), kt.wood, bevel=0.012)
+        noren(kt, (0, -d / 2 + 0.0, top - 0.1), 1.6, 0.4, noren_tex)
+    else:
+        footing_and_deck(kt, w, d)
+        top = 0.19 + 2.0
+        hw, hd = w / 2 - 0.06, d / 2 - 0.06
+        k.box("WallBack", (w - 0.12, 0.14, 2.0), (0, hd, 0.19 + 1.0), kt.plaster, bevel=0.02, segments=1)
+        for sx in (-1, 1):  # plaster sides, the front left open (the owner can see the work inside)
+            k.box("WallSide", (0.14, d - 0.12, 2.0), (sx * hw, 0, 0.19 + 1.0), kt.plaster, bevel=0.02, segments=1)
+            k.box("WallSideBeam", (0.16, d - 0.1, 0.1), (sx * hw, 0, 0.19 + 1.2), kt.charred, bevel=0.01, segments=1)
+        k.box("WallBackBeam", (w - 0.1, 0.16, 0.1), (0, hd, 0.19 + 1.2), kt.charred, bevel=0.01, segments=1)
+        for x in (-hw, -hw / 2 + 0.2, hw / 2 - 0.2, hw):
+            post(kt, x, -hd - 0.02, 0.19, top + 0.02, size=0.13, mat=kt.charred)
+        for x in (-hw, hw):
+            post(kt, x, hd, 0.19, top + 0.02, size=0.13, mat=kt.charred)
+        for z in (0.25, top - 0.05):
+            k.box("Beam", (w + 0.02, 0.14, 0.13), (0, -hd - 0.02, z), kt.charred, bevel=0.02, segments=1)
+        k.gable_roof("Roof", w, d, 0.75, (0, 0, top + 0.04), kt.tile, overhang=0.32, rnd=kt.rnd)
+        for x in (-w / 2, w / 2):
+            k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.73)], 0.06, (x, 0, top + 0.04), kt.plaster, bevel=0.012)
+        k.box("Chimney", (0.36, 0.36, 1.3), (w / 2 - 0.55, 0.45, top + 0.55), k.mat("Brick", (0.70, 0.46, 0.36)), bevel=0.03, segments=1)
+        k.box("ChimneyCap", (0.46, 0.46, 0.08), (w / 2 - 0.55, 0.45, top + 1.24), kt.charred, bevel=0.015, segments=1)
+        noren(kt, (0, -hd - 0.08, top - 0.15), 1.7, 0.42, noren_tex)
+    # what they make, in front and inside
+    y0 = -d / 2 + 0.55
+    if kind == "sweets_kitchen":
+        stone = k.mat("Mortar", STONE_DARK)
+        k.lathe("Mortar", [(0.0, 0), (0.26, 0.0), (0.3, 0.32), (0.24, 0.38), (0.18, 0.3), (0.0, 0.3)], (-0.5, y0, 0.19), stone, verts=14)
+        k.blob("MochiDough", (0.3, 0.3, 0.1), (-0.5, y0, 0.55), k.mat("Mochi", (0.98, 0.95, 0.88)), subdiv=1)
+        k.box("MalletHandle", (0.05, 0.05, 0.85), (-0.15, y0 + 0.1, 0.62), kt.light, bevel=0.01, rot=(0, -0.4, 0), segments=1)
+        k.cyl("MalletHead", 0.1, 0.3, (-0.0, y0 + 0.1, 0.25), kt.wood, verts=10, rot=(0, math.pi / 2, 0))
+        brazier(kt, (0.6, y0 + 0.2, 0.19), kettle=True)
+        k.box("Table", (0.9, 0.5, 0.05), (0.3, d / 2 - 0.45, 0.8), kt.light, bevel=0.015, segments=1)
+        for x in (-0.05, 0.6):
+            k.box("TableLeg", (0.06, 0.4, 0.6), (x, d / 2 - 0.45, 0.5), kt.dark, bevel=0.01, segments=1)
+        mochi_tray(kt, (0.3, d / 2 - 0.45, 0.83))
+        if level >= 2:
+            for i in range(3):
+                k.cyl("Steamer", 0.2, 0.12, (-0.95, d / 2 - 0.5, 0.25 + i * 0.13), kt.basket, verts=12)
+    elif kind == "tea_roaster":
+        clay = k.mat("Clay", (0.66, 0.44, 0.32))
+        k.box("Stove", (0.8, 0.6, 0.55), (-0.3, y0 + 0.1, 0.19 + 0.275), clay, bevel=0.05, segments=2)
+        k.cyl("RoastPan", 0.36, 0.08, (-0.3, y0 + 0.1, 0.8), kt.iron, verts=16, r2=0.3)
+        k.blob("Leaves", (0.5, 0.5, 0.06), (-0.3, y0 + 0.1, 0.84), k.mat("TeaLeaves", (0.42, 0.58, 0.30)), subdiv=1)
+        for x in (0.55, 0.95):
+            basket(kt, "cabbage", (x, y0, 0.19), kt.rnd, r=0.17)
+        k.cyl("DryingTray", 0.5, 0.04, (0.3, d / 2 - 0.45, 1.1 if level > 1 else 0.6), kt.bamboo, verts=16)
+        k.blob("DryLeaves", (0.7, 0.7, 0.04), (0.3, d / 2 - 0.45, (1.13 if level > 1 else 0.63)), k.mat("TeaDry", (0.52, 0.62, 0.36)), subdiv=1)
+        if level > 1:
+            for x in (-0.1, 0.7):
+                k.box("RackPost", (0.05, 0.05, 1.1), (x, d / 2 - 0.45, 0.74), kt.dark, bevel=0.01, segments=1)
+        if level == 3:
+            k.cyl("MillBase", 0.24, 0.16, (-1.05, d / 2 - 0.55, 0.27), k.mat("StoneMill", STONE), verts=14)
+            k.cyl("MillTop", 0.22, 0.14, (-1.05, d / 2 - 0.55, 0.42), k.mat("StoneMill", STONE), verts=14)
+            for i in range(3):
+                k.lathe("TeaJar", [(0.0, 0), (0.1, 0.0), (0.13, 0.12), (0.08, 0.24), (0.0, 0.24)], (0.9 + i * 0.25 - 0.25, d / 2 - 0.3, 0.19), k.mat("Jar", (0.36, 0.48, 0.32)), verts=10)
+    else:  # tofu
+        k.cyl("SoyBarrel", 0.3, 0.7, (-0.7, y0 + 0.1, 0.19 + 0.35), kt.wood, verts=12)
+        for z in (0.3, 0.75):
+            k.cyl("Hoop", 0.31, 0.04, (-0.7, y0 + 0.1, 0.19 + z), kt.dark, verts=12)
+        k.box("PressBox", (0.5, 0.4, 0.3), (0.15, y0, 0.19 + 0.15), kt.light, bevel=0.02, segments=1)
+        k.blob("WeightStone", (0.3, 0.28, 0.2), (0.15, y0, 0.19 + 0.38), k.mat("StoneWeight", STONE_DARK), subdiv=1)
+        for x in (0.75, 1.05):
+            k.lathe("Bucket", [(0.0, 0), (0.13, 0.0), (0.16, 0.26), (0.0, 0.26)], (x, y0 - 0.1, 0.19), kt.wood, verts=10)
+        k.box("Trough", (1.2, 0.45, 0.4), (0.2, d / 2 - 0.45, 0.19 + 0.2), kt.wood, bevel=0.02, segments=1)
+        k.box("TroughWater", (1.1, 0.35, 0.02), (0.2, d / 2 - 0.45, 0.19 + 0.39), k.mat("Water", PADDY_WATER), bevel=0)
+        for i in range(3):
+            k.box("Tofu", (0.16, 0.16, 0.1), (-0.15 + i * 0.22, d / 2 - 0.45, 0.19 + 0.42), k.mat("Tofu", (0.98, 0.96, 0.90)), bevel=0.02, segments=1)
+        if level >= 2:
+            k.lathe("BigPot", [(0.0, 0), (0.3, 0.0), (0.34, 0.36), (0.0, 0.36)], (-1.0 if level == 3 else -0.95, d / 2 - 0.5, 0.19), kt.iron, verts=14)
+        if level == 3:
+            for i in range(4):
+                k.box("Mould", (0.36, 0.26, 0.1), (1.0, -0.1, 0.24 + i * 0.11), kt.light, bevel=0.012, segments=1)
+    return f"ws_{kind}_lv{level}"
+
+
+def paddy_plot():
+    """A rice paddy: still water between raised earth bunds, rows of green rice tufts (cards), a straw bundle."""
+    k.reset()
+    kt = Kit(86)
+    soil = k.mat("Soil", SOIL)
+    bund = k.mat("Bund", SOIL_DARK)
+    k.box("PaddyBed", (3.0, 2.0, 0.08), (0, 0, 0.0), soil, bevel=0.02, segments=1)
+    k.box("PaddyWater", (2.7, 1.7, 0.02), (0, 0, 0.06), k.mat("PaddyWater", PADDY_WATER), bevel=0)
+    for x, y, sx, sy in ((0, -0.93, 3.1, 0.24), (0, 0.93, 3.1, 0.24), (-1.43, 0, 0.24, 2.0), (1.43, 0, 0.24, 2.0)):
+        k.blob("Bund", (sx, sy, 0.2), (x, y, 0.08), bund, subdiv=1)
+    for r in range(5):
+        for c in range(8):
+            x, y = -1.1 + c * 0.31 + kt.rnd.uniform(-0.03, 0.03), -0.62 + r * 0.31
+            k.crossed_card("Rice", "grass_tuft", (0.26, 0.3), (x, y, 0.06), yaw=kt.rnd.uniform(0, math.pi), normal_up=0.7)
+    k.cyl("StrawBundle", 0.1, 0.5, (1.75, -0.6, 0.25), kt.straw[1], verts=8, r2=0.05)
+    return "farm_paddy_a"
+
+
+def terrace_wall():
+    """A 4 m module of the low dry-stone wall between terraces, a grassy lip on top."""
+    k.reset()
+    kt = Kit(87)
+    k.stone_band("TerraceWall", (4.0, 0.5, 0.6), (0, 0, 0), kt.stones, kt.rnd, course=0.2, block=0.5)
+    k.box("TurfLip", (4.0, 0.56, 0.06), (0, 0, 0.63), k.mat("Turf", (0.50, 0.64, 0.38)), bevel=0.02, segments=1)
+    return "farm_terrace_wall_a"
+
+
+def debris_set():
+    """Overgrown debris to clear on new land: a stump, a boulder and a tuft of tall weeds (world.md 4.1)."""
+    k.reset()
+    kt = Kit(88)
+    k.cyl("Stump", 0.32, 0.4, (-0.9, 0, 0.2), kt.wood, verts=12, r2=0.27)
+    k.cyl("StumpTop", 0.27, 0.02, (-0.9, 0, 0.41), kt.light, verts=12)
+    for a in (0.4, 2.3, 4.2):
+        k.box("Root", (0.4, 0.1, 0.1), (-0.9 + 0.3 * math.cos(a), 0.3 * math.sin(a), 0.05), kt.wood, bevel=0.03, rot=(0, 0.3, a), segments=1)
+    k.blob("Boulder", (0.7, 0.55, 0.5), (0.3, 0.1, 0.22), k.mat("Boulder", STONE_DARK), rot=(0, 0, 0.5), subdiv=2)
+    k.blob("Moss", (0.4, 0.3, 0.08), (0.25, 0.1, 0.46), k.mat("Moss", (0.56, 0.66, 0.40)), subdiv=1)
+    for i in range(3):
+        k.crossed_card("Weeds", "leaves_b", (0.5, 0.6), (1.1 + i * 0.2, -0.1 + i * 0.12, 0.0), yaw=i, normal_up=0.5)
+    return "farm_debris_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     store_vegetable_lv1, store_vegetable_lv2, store_vegetable_lv3, store_vegetable_lv4,
     store_sweets_lv1, store_sweets_lv2, store_sweets_lv3, store_sweets_lv4,
     store_tea_lv1, store_tea_lv2, store_tea_lv3, store_tea_lv4,
-    hero_market_gate, river_railing, bench_wood, bench_felt, andon_post)}
+    hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
+    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set)}
+for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press"):
+    for _lv in (1, 2, 3):
+        OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))
 
 
 def build(name):

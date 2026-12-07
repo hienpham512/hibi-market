@@ -21,6 +21,9 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **The game base (Phase C batch 2, D64)**: Play opens `places.tscn`: the farm and the market, switch with the
+  畑 / 市 plaques or Tab / F1 / F2 (a noren curtain). The farm: farmhouse, kura, well, water wheel, six fields, two
+  paddies, the three workshops (lv1-lv3 preview), farm hands at work. Shots `docs/screenshots/places/`.
 - **Phase C batch 1 (market base, D63)** on `feature/phase-c-objects`: the three MVP stores lv1-lv4, the gate,
   railings, benches, lanterns, built in code and placed by data in the **market base**, now the main scene (Play):
   demo visitors shop by day and spirits by night; the menu previews store levels. `docs/progress/phase-c-objects.md`,

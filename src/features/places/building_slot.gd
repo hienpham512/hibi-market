@@ -1,7 +1,8 @@
-class_name MarketStoreSlot
+class_name BuildingSlot
 extends Resource
-## A store's place on the market street and its models for each level (lv1 cart, lv2 stall, lv3 shop, lv4 two-storey
-## shop; docs/object-prompts.md section C). Upgrading is gameplay (Milestone 2); the market base shows any level.
+## A building's place and its models for each level: a market store (lv1 cart, lv2 stall, lv3 shop, lv4 two-storey
+## shop) or a farm workshop (lv1 open shed to lv3 tiled workshop); docs/object-prompts.md sections B and C.
+## Upgrading is gameplay (Milestone 2); the place bases show any level.
 
 @export var id: StringName = &""
 @export var display_name: String = ""

@@ -144,6 +144,9 @@ msgstr "찻집의 저녁, 달밤"
 msgid "Evenings near the bridge"
 msgstr "다리 근처의 저녁"
 
+msgid "Farm"
+msgstr "밭"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
@@ -456,6 +459,9 @@ msgstr "가게 레벨 (미리보기)"
 msgid "Story cards"
 msgstr "스토리 카드"
 
+msgid "Sweets kitchen"
+msgstr "과자 공방"
+
 msgid "Sweets store"
 msgstr "과자 가게"
 
@@ -468,6 +474,9 @@ msgstr "타마네코"
 msgid "Tawara"
 msgstr "다와라"
 
+msgid "Tea roaster"
+msgstr "차 볶는 공방"
+
 msgid "Tea store"
 msgstr "찻집"
 
@@ -476,6 +485,9 @@ msgstr "등불 뱃사공"
 
 msgid "Time of day"
 msgstr "시간대"
+
+msgid "Tofu press"
+msgstr "두부 공방"
 
 msgid "Toshi"
 msgstr "토시"
@@ -515,6 +527,9 @@ msgstr "바람 부는 밤"
 
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"
+
+msgid "Workshop levels (preview)"
+msgstr "공방 레벨 (미리보기)"
 
 msgid "Yoshi"
 msgstr "요시"

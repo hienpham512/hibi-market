@@ -144,6 +144,9 @@ msgstr "Abends im Teehaus, Mondnächte"
 msgid "Evenings near the bridge"
 msgstr "Abends an der Brücke"
 
+msgid "Farm"
+msgstr "Hof"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Lieblingswaren gefunden: %d/%d"
 
@@ -456,6 +459,9 @@ msgstr "Ladenstufen (Vorschau)"
 msgid "Story cards"
 msgstr "Geschichtskarten"
 
+msgid "Sweets kitchen"
+msgstr "Süßwarenküche"
+
 msgid "Sweets store"
 msgstr "Süßwarenladen"
 
@@ -468,6 +474,9 @@ msgstr "Tama-neko"
 msgid "Tawara"
 msgstr "Tawara"
 
+msgid "Tea roaster"
+msgstr "Teerösterei"
+
 msgid "Tea store"
 msgstr "Teehaus"
 
@@ -476,6 +485,9 @@ msgstr "Der Laternenfährmann"
 
 msgid "Time of day"
 msgstr "Tageszeit"
+
+msgid "Tofu press"
+msgstr "Tofupresse"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -515,6 +527,9 @@ msgstr "Stürmische Nächte"
 
 msgid "Winter, snowy nights"
 msgstr "Winter, verschneite Nächte"
+
+msgid "Workshop levels (preview)"
+msgstr "Werkstattstufen (Vorschau)"
 
 msgid "Yoshi"
 msgstr "Yoshi"

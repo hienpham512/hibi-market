@@ -111,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_V:  # the character viewer (pick any character, turn, zoom, play its animations)
 			get_tree().change_scene_to_file("res://src/features/lookdev/cast_viewer.tscn")
 		KEY_M:  # back to the market
-			get_tree().change_scene_to_file("res://src/features/market/market_base.tscn")
+			get_tree().change_scene_to_file("res://src/features/places/places.tscn")
 
 
 ## The story of one walker: in from the river street, to a spot at the counter, look over the goods, buy (happy),

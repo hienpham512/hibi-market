@@ -144,6 +144,9 @@ msgstr "茶屋の夕方、月の夜"
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
 
+msgid "Farm"
+msgstr "畑"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
@@ -456,6 +459,9 @@ msgstr "店のレベル（プレビュー）"
 msgid "Story cards"
 msgstr "ストーリーカード"
 
+msgid "Sweets kitchen"
+msgstr "菓子工房"
+
 msgid "Sweets store"
 msgstr "甘味処"
 
@@ -468,6 +474,9 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "俵"
 
+msgid "Tea roaster"
+msgstr "焙じ茶工房"
+
 msgid "Tea store"
 msgstr "茶屋"
 
@@ -476,6 +485,9 @@ msgstr "灯守"
 
 msgid "Time of day"
 msgstr "時間帯"
+
+msgid "Tofu press"
+msgstr "豆腐工房"
 
 msgid "Toshi"
 msgstr "俊"
@@ -515,6 +527,9 @@ msgstr "風の強い夜"
 
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"
+
+msgid "Workshop levels (preview)"
+msgstr "工房のレベル（プレビュー）"
 
 msgid "Yoshi"
 msgstr "義"

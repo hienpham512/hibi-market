@@ -437,3 +437,15 @@ methods a scene can replace; the look-dev itself is unchanged). The street is pa
 picked by tier share with their rarity arrival, buy at one of three spots per store, may sit on a free bench, and
 leave. The menu previews each store's level (upgrades stay Milestone 2 gameplay), sets the time and opens the Book
 and the character tools. (The owner for what; Claude for how.)
+
+## D64 — The farm base and the place switch: the game base (7 Dec)
+Phase C batch 2 (the MVP farm set, world.md section 13) built in code: the farmhouse (kominka), the kura, the
+water wheel on its mill hut (its wheel a separate node the game turns), the well, the signpost, the three
+workshops at lv1-lv3, a rice paddy, a terrace wall, debris. They make the **farm base**
+(`src/features/farm/farm_base.tscn`, data `data/farm/farm_base.tres`): six fields, two paddies, the stream, the
+farm hands on their rounds (Hiro the fields, Ume the paddies, Kazu the trees, Nana the yard, Tama the workshops,
+Iwao the debris; the watering-can helper; the farm cat and dog). The **main scene is now `places.tscn`**: the farm
+and the market both kept, one shown at a time; the 畑 / 市 plaques at the top, Tab / F1 / F2, a noren curtain sweep
+(a fade with reduced motion), each place keeping its camera and life (world.md 3.1). The hidden place is taken out
+of the tree; game systems (Milestone 2) will live outside the places. Layout types are shared by both places
+(PlaceLayout, BuildingSlot, PlacePiece; PlaceBase; PlaceMenu). (The owner for what; Claude for how.)

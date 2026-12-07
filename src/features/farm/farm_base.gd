@@ -1,0 +1,103 @@
+class_name FarmBase
+extends PlaceBase
+## The farm base (Phase C batch 2, world.md section 4): the terraces from data/farm/farm_base.tres (farmhouse, well,
+## kura, six fields, two rice paddies, the stream turning the water wheel, the three workshops at any level, the
+## signpost toward the market) with the farm hands at their work and the farm cat and dog (FarmLife).
+## Not gameplay yet: fields don't grow and workshops don't make (Milestone 2).
+
+const LAYOUT: String = "res://data/farm/farm_base.tres"
+const CAMERA_LIMITS: String = "res://data/camera/farm_base_camera.tres"
+const STREAM_X: float = 4.2
+const STREAM_WIDTH: float = 1.3
+## The water wheel's turn, radians per second.
+const WHEEL_SPEED: float = 0.5
+
+var life: FarmLife
+var menu: PlaceMenu
+var _wheels: Array[Node3D] = []
+
+
+func _init() -> void:
+	layout_path = LAYOUT
+	camera_limits_path = CAMERA_LIMITS
+
+
+func _ready() -> void:
+	super._ready()
+	if layout != null:
+		var r: Rect2 = layout.street
+		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+		ground_material.set_shader_parameter(&"plaza", Vector4(-1.5, -4.6, 3.2, 1.6))  # (the yard by the farmhouse)
+	for node: Node in find_children("WaterWheel", "", true, false):
+		_wheels.append(node as Node3D)
+	menu = PlaceMenu.new()
+	menu.name = "PlaceMenu"
+	menu.place = self
+	menu.title_text = tr("Farm")
+	menu.levels_text = tr("Workshop levels (preview)")
+	menu.show_book = false
+	add_child(menu)
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	for wheel: Node3D in _wheels:
+		wheel.rotate_object_local(Vector3.RIGHT, -WHEEL_SPEED * delta)
+
+
+func _ground_strips() -> Array[Vector2]:
+	return [Vector2(-40.0, 40.0)]
+
+
+## The stream (world.md 4.1): from the forest at the back down past the water wheel toward the market, a ribbon of
+## the river's water with stones along its banks.
+func _build_place() -> Array[Vector3]:
+	var water := MeshInstance3D.new()
+	water.name = "Stream"
+	var surface := PlaneMesh.new()
+	surface.size = Vector2(STREAM_WIDTH, 30.0)
+	surface.subdivide_depth = 30
+	water.mesh = surface
+	var stream_material := ShaderMaterial.new()  # (the river's shader colours by depth: a stream on flat ground is all foam)
+	stream_material.shader = ToonMaterials.TOON_SHADER
+	stream_material.set_shader_parameter(&"albedo", Color(0.46, 0.68, 0.76))
+	water.material_override = stream_material
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	water.position = Vector3(STREAM_X, 0.03, 0.0)
+	add_child(water)
+	var bank := MultiMeshInstance3D.new()
+	bank.name = "StreamStones"
+	var stone := SphereMesh.new()
+	stone.radius = 0.22
+	stone.height = 0.24
+	stone.radial_segments = 7
+	stone.rings = 4
+	var material := ShaderMaterial.new()
+	material.shader = ToonMaterials.TOON_SHADER
+	material.set_shader_parameter(&"albedo", Color(0.74, 0.72, 0.66))
+	stone.surface_set_material(0, material)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = stone
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var at: Array[Transform3D] = []
+	for i: int in 70:
+		var side: float = -1.0 if i % 2 == 0 else 1.0
+		var z: float = -14.5 + (i / 2) * 0.85 + rng.randf_range(-0.2, 0.2)
+		var s: float = rng.randf_range(0.7, 1.4)
+		at.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * 1.3, s * 0.7, s)),
+			Vector3(STREAM_X + side * (STREAM_WIDTH / 2.0 + rng.randf_range(-0.05, 0.15)), 0.02, z)))
+	mm.instance_count = at.size()
+	for i: int in at.size():
+		mm.set_instance_transform(i, at[i])
+	bank.multimesh = mm
+	add_child(bank)
+	return []
+
+
+func _build_characters() -> void:
+	life = FarmLife.new()
+	life.name = "FarmLife"
+	life.farm = self
+	add_child(life)

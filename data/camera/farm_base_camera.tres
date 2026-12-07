@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CameraLimits" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/camera_limits.gd" id="1_cl"]
+
+[resource]
+script = ExtResource("1_cl")
+max_distance = 34.0
+pitch_far = 38.0
+pitch_near = 27.0
+bounds = Rect2(-13, -10, 26, 22)

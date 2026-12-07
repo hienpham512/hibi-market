@@ -144,6 +144,9 @@ msgstr "茶屋的傍晚，月夜"
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
 
+msgid "Farm"
+msgstr "农田"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
@@ -456,6 +459,9 @@ msgstr "店铺等级（预览）"
 msgid "Story cards"
 msgstr "故事卡"
 
+msgid "Sweets kitchen"
+msgstr "点心坊"
+
 msgid "Sweets store"
 msgstr "甜品店"
 
@@ -468,6 +474,9 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "米袋"
 
+msgid "Tea roaster"
+msgstr "焙茶坊"
+
 msgid "Tea store"
 msgstr "茶馆"
 
@@ -476,6 +485,9 @@ msgstr "灯守"
 
 msgid "Time of day"
 msgstr "时段"
+
+msgid "Tofu press"
+msgstr "豆腐坊"
 
 msgid "Toshi"
 msgstr "俊"
@@ -515,6 +527,9 @@ msgstr "大风的夜晚"
 
 msgid "Winter, snowy nights"
 msgstr "冬季，下雪的夜晚"
+
+msgid "Workshop levels (preview)"
+msgstr "工坊等级（预览）"
 
 msgid "Yoshi"
 msgstr "义"

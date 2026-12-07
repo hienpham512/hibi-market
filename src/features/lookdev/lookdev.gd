@@ -126,6 +126,11 @@ func _build_characters() -> void:
 		character.walk(character.waypoints)
 
 
+## The ground's strips along Z (from, to): this side of the river and the far bank (the farm has no river).
+func _ground_strips() -> Array[Vector2]:
+	return [Vector2(-40.0, RIVER_NEAR_Z), Vector2(RIVER_FAR_Z, 40.0)]
+
+
 ## The camera's limits (null: the default, data/camera/market_camera.tres).
 func _camera_limits() -> CameraLimits:
 	return null
@@ -245,7 +250,7 @@ func _build_ground() -> void:
 	material.shader = GROUND_SHADER
 	ground_material = material
 	# the land on this side of the river, and the far bank's land beyond it
-	for strip: Vector2 in [Vector2(-40.0, RIVER_NEAR_Z), Vector2(RIVER_FAR_Z, 40.0)]:
+	for strip: Vector2 in _ground_strips():
 		var plane := PlaneMesh.new()
 		plane.size = Vector2(80, strip.y - strip.x)
 		plane.subdivide_width = 8

@@ -26,18 +26,18 @@ func run(on: MarketBase, to_folder: String) -> void:
 	await _shot("01_street_day")
 	await _view(Vector3(-1.0, 0, 2.6), 0.55, 0)
 	await _shot("02_stores_day")
-	for slot: MarketStoreSlot in market.layout.stores:
+	for slot: BuildingSlot in market.layout.buildings:
 		await _view(slot.position + Vector3(0, 0, 1.2), 0.12, 0)
 		await _shot("03_close_%s_lv%d" % [slot.id, slot.level])
 	await _view(Vector3(-12.5, 0, 3.6), 0.18, 0)
 	await _shot("04_gate")
 	for lv: int in range(1, 5):
-		for slot: MarketStoreSlot in market.layout.stores:
+		for slot: BuildingSlot in market.layout.buildings:
 			market.set_store_level(slot.id, lv)
 		await _wait(0.3)
 		await _view(Vector3(0.0, 0, 1.6), 0.5, 0)
 		await _shot("05_all_lv%d" % lv)
-		for slot: MarketStoreSlot in market.layout.stores:
+		for slot: BuildingSlot in market.layout.buildings:
 			await _view(slot.position + Vector3(0, 0, 0.8), 0.1, 0)
 			await _shot("06_%s_lv%d" % [slot.id, lv])
 	market.set_store_level(&"vegetable", 2)

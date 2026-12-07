@@ -54,10 +54,10 @@ def main():
         if p[0] not in paths:
             paths.append(p[0])
     ext = {p: f"{i + 1}_m" for i, p in enumerate(paths)}
-    lines = [f'[gd_resource type="Resource" script_class="MarketLayout" load_steps={len(paths) + 4 + len(STORES) + len(PIECES)} format=3]', ""]
-    lines.append('[ext_resource type="Script" path="res://src/features/market/market_layout.gd" id="s_layout"]')
-    lines.append('[ext_resource type="Script" path="res://src/features/market/market_store_slot.gd" id="s_store"]')
-    lines.append('[ext_resource type="Script" path="res://src/features/market/market_piece.gd" id="s_piece"]')
+    lines = [f'[gd_resource type="Resource" script_class="PlaceLayout" load_steps={len(paths) + 4 + len(STORES) + len(PIECES)} format=3]', ""]
+    lines.append('[ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]')
+    lines.append('[ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]')
+    lines.append('[ext_resource type="Script" path="res://src/features/places/place_piece.gd" id="s_piece"]')
     for p in paths:
         lines.append(f'[ext_resource type="PackedScene" path="{p}" id="{ext[p]}"]')
     lines.append("")
@@ -73,7 +73,7 @@ def main():
     stores = ", ".join(f'SubResource("store_{s[0]}")' for s in STORES)
     pieces = ", ".join(f'SubResource("piece_{i}")' for i in range(len(PIECES)))
     nog = ", ".join(f"Rect2({a}, {b}, {c}, {d})" for a, b, c, d in NO_GRASS)
-    lines += ["[resource]", 'script = ExtResource("s_layout")', f'stores = Array[ExtResource("s_store")]([{stores}])',
+    lines += ["[resource]", 'script = ExtResource("s_layout")', f'buildings = Array[ExtResource("s_store")]([{stores}])',
               f'pieces = Array[ExtResource("s_piece")]([{pieces}])', "street = Rect2(%s, %s, %s, %s)" % STREET, "walk_z = 4.1",
               "gate_point = Vector3(-15.5, 0, 4.0)", "camera_start = Vector3(-1.0, 0, 2.4)", f"no_grass = Array[Rect2]([{nog}])", ""]
     os.makedirs("data/market", exist_ok=True)

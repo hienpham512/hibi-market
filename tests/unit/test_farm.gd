@@ -1,0 +1,58 @@
+extends "res://tests/test_case.gd"
+## The farm base and the place switch (Phase C batch 2, world.md sections 3, 4 and 13): the farm's layout, the farm
+## hands' rounds, the plaques showing the place in view.
+
+const LAYOUT: String = "res://data/farm/farm_base.tres"
+const OBJECTS: Array[String] = ["farm_farmhouse", "farm_kura_storehouse", "farm_water_wheel", "farm_well", "farm_signpost",
+	"farm_paddy_a", "farm_terrace_wall_a", "farm_debris_a"]
+
+
+func test_every_farm_object_exists() -> void:
+	for id: String in OBJECTS:
+		assert_true(ResourceLoader.exists("res://assets/models/world/%s.glb" % id), "%s is built" % id)
+	for kind: String in ["sweets_kitchen", "tea_roaster", "tofu_press"]:
+		for lv: int in range(1, 4):
+			assert_true(ResourceLoader.exists("res://assets/models/world/ws_%s_lv%d.glb" % [kind, lv]), "%s lv%d is built" % [kind, lv])
+
+
+func test_farm_layout_is_the_mvp_farm() -> void:
+	var layout := load(LAYOUT) as PlaceLayout
+	assert_true(layout != null, "the farm layout loads")
+	if layout == null:
+		return
+	var ids: Array[StringName] = []
+	for slot: BuildingSlot in layout.buildings:
+		ids.append(slot.id)
+		assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
+	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press"] as Array[StringName], "the three MVP workshops")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), 6, "six fields (world.md 13)")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 2, "two rice paddies (world.md 13)")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.WHEEL).size(), 1, "the water wheel on the stream")
+
+
+func test_farm_hands_have_their_rounds() -> void:
+	var farm := FarmBase.new()
+	farm.layout = load(LAYOUT) as PlaceLayout
+	var life := FarmLife.new()
+	life.farm = farm
+	assert_eq(life.spots_for("fields").size(), 6, "Hiro tends every field")
+	assert_eq(life.spots_for("paddies").size(), 4, "Ume works both paddies from both ends")
+	assert_eq(life.spots_for("workshops").size(), 3, "Tama goes between the three workshops")
+	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
+	for spot: Dictionary in life.spots_for("workshops"):
+		assert_true((spot.go as Vector3).z > (spot.face as Vector3).z, "a workshop is worked from its front")
+	life.free()
+	farm.free()
+
+
+func test_the_switch_shows_the_place_in_view() -> void:
+	var ui := PlaceSwitch.new()
+	tree.root.add_child(ui)
+	ui.show_place(&"farm")
+	var pressed: Array[String] = []
+	for b: Button in ui.find_children("*", "Button", true, false):
+		if b.button_pressed:
+			pressed.append(b.text)
+	assert_eq(pressed.size(), 1, "one plaque pressed")
+	assert_true(pressed[0].begins_with("畑"), "the farm's plaque")
+	ui.queue_free()

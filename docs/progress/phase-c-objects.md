@@ -30,3 +30,26 @@ Branch `feature/phase-c-objects`.
 - Visitors walk straight lines between street points (no navigation mesh); sitting uses the shared sit pose on the
   bench without a height check.
 - Next: C2 (the MVP farm set), then nature and water.
+
+## Batch 2 (checkpoint C2): the MVP farm and the place switch (D64)
+- **Objects**: `farm_farmhouse` (5.5k tris), `farm_kura_storehouse` (4.5k), `farm_water_wheel` (3.4k; the wheel
+  under a "WaterWheel" node the game turns), `farm_well`, `farm_signpost`, `farm_paddy_a`, `farm_terrace_wall_a`,
+  `farm_debris_a`, `ws_sweets_kitchen_lv1-3`, `ws_tea_roaster_lv1-3`, `ws_tofu_press_lv1-3` (2.0–5.6k).
+- **Farm base** (`src/features/farm/farm_base.tscn`, `data/farm/farm_base.tres` from
+  `tools/data/farm_base_layout.py`): top terrace (farmhouse, well, kura, a bench and stone lantern by the yard),
+  six fields, two paddies, the stream with bank stones and the turning water wheel, the three workshops on the
+  lower terrace, the signpost by the lower path; FarmLife (the six farm hands on their rounds, the watering-can
+  helper, the farm cat and dog). Its menu previews the workshops' levels.
+- **The game base** (`src/features/places/places.tscn`, the main scene): both places, the 畑 / 市 plaques,
+  Tab / F1 / F2, the noren curtain. Shared code: PlaceBase, PlaceLayout, BuildingSlot, PlacePiece, PlaceMenu.
+- **Shots**: `docs/screenshots/places/` and `places_sheet.jpg` (`tools/capture_places.sh`); the market's again in
+  `docs/screenshots/market/`.
+- **Tests**: `tests/unit/test_farm.gd` (objects, the MVP farm layout, the farm hands' rounds, the switch).
+
+## Honest gaps (batch 2)
+- The farm is flat: the terraces are low walls, not steps up a hill (world.md 4.1); the stream is a flat blue
+  ribbon (no banks cut into the ground, no flow); the water wheel turns but no water falls from the channel.
+- The farm hands' "work" uses each one's shared work pose; Kazu "looks" at the trees (no orchard yet).
+- No badges, welcome-back card or saved views on the switch yet (Milestone 2 with the game systems).
+- The farm cat and dog walk the yard's few points; they don't sleep at night.
+

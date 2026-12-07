@@ -144,6 +144,9 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
 
+msgid "Farm"
+msgstr "Trang trại"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
@@ -456,6 +459,9 @@ msgstr "Cấp cửa hàng (xem trước)"
 msgid "Story cards"
 msgstr "Thẻ câu chuyện"
 
+msgid "Sweets kitchen"
+msgstr "Bếp bánh kẹo"
+
 msgid "Sweets store"
 msgstr "Tiệm bánh kẹo"
 
@@ -468,6 +474,9 @@ msgstr "Tama-neko"
 msgid "Tawara"
 msgstr "Tawara"
 
+msgid "Tea roaster"
+msgstr "Xưởng sao trà"
+
 msgid "Tea store"
 msgstr "Quán trà"
 
@@ -476,6 +485,9 @@ msgstr "Người lái đò đèn lồng"
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
+
+msgid "Tofu press"
+msgstr "Xưởng đậu phụ"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -515,6 +527,9 @@ msgstr "Những đêm gió lớn"
 
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"
+
+msgid "Workshop levels (preview)"
+msgstr "Cấp xưởng (xem trước)"
 
 msgid "Yoshi"
 msgstr "Yoshi"
