@@ -5,19 +5,19 @@ extends Node
 ## done (polled), never by reading. Crops and workshops finish in seconds while it runs (GameState.tutorial_active).
 ## Steps: build the vegetable stall by the gate · Grandma Fumi's first order · go to the farm · plant and harvest daikon
 ## · make mochi · back to the market, deliver · a second order and a level up (a first decoration as a gift) · the
-## first day's end. (Taking an order with its patience ring and the farm store come with phases 2 and 4; until then
-## the order is a resident's wish and seeds are paid when planting.)
+## first day's end. Its orders are real ones (take, patience ring, deliver: phase 2) with a long time; the farm store
+## comes with phase 4 (until then seeds are paid when planting).
 
 signal finished
 
 const STEPS: Array[String] = [
 	"Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
-	"Your first customer: Grandma Fumi. Click her to see what she would like.",  # i18n
+	"Your first customer: Grandma Fumi has an order. Click her, then Take it.",  # i18n
 	"She wants daikon, and the storehouse is empty. Go to the farm.",  # i18n
 	"Plant daikon in a field, then harvest it. (Today it grows in seconds.)",  # i18n
 	"Now a good: put rice in the sweets kitchen and collect the mochi.",  # i18n
-	"Back to the market: give Grandma Fumi her daikon.",  # i18n
-	"Hana would like mochi. Give it to her.",  # i18n
+	"Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out.",  # i18n
+	"Hana has an order too: mochi. Take it, then deliver it.",  # i18n
 	"Well done. Each day ends with a record of what came in and what went out. The market is yours now.",  # i18n
 ]
 
@@ -115,11 +115,31 @@ func _show() -> void:
 			_ask_for("c01_hana", "mochi", 1)
 
 
-## A resident's order for the tutorial (their wish: the order system with its patience ring comes in phase 2).
+## The tutorial's order: a real one (take it, its ring, deliver), with ten minutes to do it.
+const ORDER_SECONDS: float = 600.0
+var _orders: Dictionary = {}  # who -> {item: count}
+
+
 func _ask_for(who: String, item: String, count: int) -> void:
 	if not game.residents.has(who):
 		game.residents.append(who)
-	game.requests[who] = {"item": item, "count": count, "coins": 40 + count * 10}
+	_orders[who] = {item: count}
+	_offer(who)
+
+
+## The customer carries the order (again, if they walked off before it was taken).
+func _offer(who: String) -> void:
+	if not _orders.has(who) or game.offers.has(who) or _taken(who) or int(game.hearts.get(who, 0)) > 0:
+		return
+	var profile: CustomerProfile = play._profile(who)
+	game.offers[who] = OrderRules.priced(game, profile, _orders[who], ORDER_SECONDS)
+
+
+func _taken(who: String) -> bool:
+	for o: Variant in game.taken:
+		if String((o as Dictionary).who) == who:
+			return true
+	return false
 
 
 func _process(delta: float) -> void:
@@ -145,7 +165,7 @@ func _done() -> bool:
 				if String(p.id) == "vegetable_stall" and not bool(p.get("bp", false)):
 					return true
 		1:
-			return _opened.has("c04_fumi")
+			return _taken("c04_fumi")
 		2:
 			return places.current == &"farm"
 		3:
@@ -153,9 +173,9 @@ func _done() -> bool:
 		4:
 			return game.count(&"mochi") >= 1
 		5:
-			return not game.requests.has("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0
+			return not _taken("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0
 		6:
-			if not game.requests.has("c01_hana") and int(game.hearts.get("c01_hana", 0)) > 0:
+			if not _taken("c01_hana") and int(game.hearts.get("c01_hana", 0)) > 0:
 				if game.level < 2:
 					game.add_xp(GameState.xp_for(game.level))  # (the first level up: its card shows what opens next)
 				game.build_inventory["decor_lantern_post"] = int(game.build_inventory.get("decor_lantern_post", 0)) + 1
@@ -166,7 +186,9 @@ func _done() -> bool:
 
 ## The customer the step is about stays in town (comes back if they wandered off).
 func _keep_customer() -> void:
-	var who: String = "c04_fumi" if step in [1, 5] else ("c01_hana" if step == 6 else "")
+	for asked: Variant in _orders:
+		_offer(String(asked))
+	var who: String = "c04_fumi" if step == 1 else ("c01_hana" if step == 6 and not _taken("c01_hana") else "")
 	var market := places.places.get(&"market") as MarketBase
 	if who.is_empty() or market == null or market.visitors == null or places.current != &"market":
 		return
@@ -188,6 +210,8 @@ func _point() -> void:
 		1, 5, 6:
 			if (step == 5 and places.current != &"market"):
 				target = _switch_button(&"market")
+			elif step == 5 or (step == 6 and _taken("c01_hana")):
+				target = hud._dock.get("orders") as Control  # (deliver from the orders)
 			else:
 				var market := places.places.get(&"market") as MarketBase
 				var who: String = "c01_hana" if step == 6 else "c04_fumi"

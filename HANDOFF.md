@@ -24,6 +24,8 @@ Where things stand, for the next session. Keep this current.
 - **Game flow v3 (D77) in progress on `feature/market-build`**: phase 1's build mode (D75, painted paths D80) and
   phase 0 (new game, the name, the tutorial: D81) done; `docs/progress/v3-phase0-phase1.md`. Next: the rest of phase 1
   (copy/paste), then phase 2 (orders).
+- **Phase 1 more (D82, copy/paste) on `feature/v3-phase1-more`; phase 2 orders (D83) on `feature/v3-phase2-orders`**:
+  `docs/progress/v3-phase2-orders.md`. Next: phase 3, the day-end record.
 - **D77: game flow v3** (`docs/game-flow.md`) is the current plan; follow its phases (section 17): new game and
   tutorial, build mode, orders (take/decline, hearts), day record with spending, farm store, staff, decorations,
   waters.

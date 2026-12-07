@@ -33,6 +33,9 @@ msgstr "%s è felice!"
 msgid "%s moved into town!"
 msgstr "%s si è trasferito in città!"
 
+msgid "%s's order ran out: they left sad."
+msgstr "L'ordine di %s è scaduto: se n'è andato triste."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Il traghettatore delle lanterne si inchina senza una parola. Gli spiriti sono tornati.)"
 
@@ -99,6 +102,9 @@ msgstr "Tutti"
 msgid "All customers %d/%d"
 msgstr "Tutti i clienti %d/%d"
 
+msgid "All order slots are full: deliver one first."
+msgstr "Tutti gli slot sono pieni: consegnane prima uno."
+
 msgid "All other stalls"
 msgstr "Tutte le altre bancarelle"
 
@@ -150,8 +156,8 @@ msgstr "Fagioli azuki"
 msgid "Back"
 msgstr "Indietro"
 
-msgid "Back to the market: give Grandma Fumi her daikon."
-msgstr "Torna al mercato: dai a nonna Fumi il suo daikon."
+msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "Torna al mercato: apri Ordini e consegna il daikon di nonna Fumi prima che finisca il suo anello."
 
 msgid "Bamboo"
 msgstr "Bambù"
@@ -408,6 +414,9 @@ msgstr "Decorazioni"
 msgid "Deep water"
 msgstr "Acqua profonda"
 
+msgid "Deliver"
+msgstr "Consegna"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Ti ho mai parlato dell'esca che ho perso? Se l'è presa la carpa più grande del lago."
 
@@ -576,8 +585,8 @@ msgstr "Contratta; una statua di tanuki aiuta"
 msgid "Hana"
 msgstr "Hana"
 
-msgid "Hana would like mochi. Give it to her."
-msgstr "Hana vorrebbe dei mochi. Daglieli."
+msgid "Hana has an order too: mochi. Take it, then deliver it."
+msgstr "Anche Hana ha un ordine: mochi. Accettalo e consegnalo."
 
 msgid "Handcart"
 msgstr "Carretto"
@@ -999,6 +1008,9 @@ msgstr "Notti con tanti alberi e piante"
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Nessun ordine ora: la barca ne porterà presto di nuovi."
 
+msgid "No orders taken: click a customer with an order bubble."
+msgstr "Nessun ordine accettato: clicca un cliente con il fumetto d'ordine."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Niente spazio sugli scaffali, o niente da esporre."
 
@@ -1028,6 +1040,9 @@ msgstr "Non ancora incontrato"
 
 msgid "Not possible right now."
 msgstr "Non è possibile ora."
+
+msgid "Not today"
+msgstr "Non oggi"
 
 msgid "Not your land yet"
 msgstr "Non è ancora tuo"
@@ -1082,6 +1097,9 @@ msgstr "Apri il libro dei clienti (B)"
 
 msgid "Order filled!"
 msgstr "Ordine completato!"
+
+msgid "Order taken: %s. Deliver it before the ring runs out."
+msgstr "Ordine di %s accettato. Consegnalo prima che finisca l'anello."
 
 msgid "Orders"
 msgstr "Ordini"
@@ -1211,6 +1229,9 @@ msgstr "Riduci il movimento"
 
 msgid "Regular"
 msgstr "Abituale"
+
+msgid "Relaxed orders (twice the time)"
+msgstr "Ordini rilassati (tempo doppio)"
 
 msgid "Ren"
 msgstr "Ren"
@@ -1359,6 +1380,9 @@ msgstr "Soia"
 msgid "Spawn the selected (or double-click)"
 msgstr "Chiama il selezionato (o doppio clic)"
 
+msgid "Speed tip"
+msgstr "Mancia per la rapidità"
+
 msgid "Stalls"
 msgstr "Bancarelle"
 
@@ -1442,6 +1466,12 @@ msgstr "Taiyaki"
 
 msgid "Taiyaki stall"
 msgstr "Bancarella di taiyaki"
+
+msgid "Take"
+msgstr "Accetta"
+
+msgid "Taken orders"
+msgstr "Ordini accettati"
 
 msgid "Takoyaki stall"
 msgstr "Bancarella di takoyaki"
@@ -1544,6 +1574,9 @@ msgstr "Negozio di tofu"
 
 msgid "Tofu stall"
 msgstr "Bancarella di tofu"
+
+msgid "Too late: that order ran out."
+msgstr "Troppo tardi: l'ordine è scaduto."
 
 msgid "Too steep"
 msgstr "Troppo ripido"
@@ -1686,8 +1719,8 @@ msgstr "Ti sei ricordato di cosa mi piace! Grazie, mi hai rallegrato la giornata
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Sei il mio più caro amico in città. Ecco, voglio che tu abbia questo."
 
-msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
-msgstr "La tua prima cliente: nonna Fumi. Cliccala per vedere cosa desidera."
+msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
+msgstr "La tua prima cliente, nonna Fumi, ha un ordine. Cliccala, poi Accetta."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Tua nonna faceva i mochi migliori della città. Hai le sue mani."

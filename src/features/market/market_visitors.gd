@@ -67,7 +67,9 @@ func pick_profile(night: bool) -> CustomerProfile:
 		var homes: Array = profiles.filter(func(p: CustomerProfile) -> bool:
 			return market.game.residents.has(String(p.id)) and not market.present_ids.has(p.character.id))
 		if not homes.is_empty():
-			return homes[rng.randi() % homes.size()]
+			var home: CustomerProfile = homes[rng.randi() % homes.size()]
+			if rng.randf() < OrderRules.visit_weight(market.game, home):  # (less while away after a run-out order)
+				return home
 	var here: Array[CustomerProfile] = []
 	for v: Dictionary in walking.values():
 		here.append(v.profile)
@@ -76,13 +78,41 @@ func pick_profile(night: bool) -> CustomerProfile:
 	var total: float = 0.0
 	var boost: float = (market.atmosphere_cached if market != null else 0) / 60.0  # (atmosphere draws rarer guests)
 	for p: CustomerProfile in pool:
-		total += p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
+		total += _weight(p, boost)
 	var roll: float = rng.randf() * total
 	for p: CustomerProfile in pool:
-		roll -= p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
+		roll -= _weight(p, boost)
 		if roll <= 0.0:
 			return p
 	return pool.back() if not pool.is_empty() else null
+
+
+func _weight(p: CustomerProfile, boost: float) -> float:
+	var w: float = p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
+	if market != null and market.game != null:
+		w *= OrderRules.visit_weight(market.game, p)
+	return w
+
+
+## Some customers walk in with an order (game-flow.md section 3.1): only when a slot could take it, and never while
+## the tutorial runs (it gives its own).
+func _maybe_offer(profile: CustomerProfile) -> void:
+	var game: GameState = market.game
+	if game == null or game.tutorial_active or game.offers.has(String(profile.id)) or game.taken.size() >= game.order_slots:
+		return
+	for o: Variant in game.taken:
+		if String((o as Dictionary).who) == String(profile.id):
+			return
+	if rng.randf() >= OrderRules.OFFER_CHANCE or game.offers.size() >= 3:
+		return
+	var offer: Dictionary = OrderRules.make(game, profile, rng)
+	if not offer.is_empty():
+		game.offers[String(profile.id)] = offer
+
+
+func _forget_offer(c: MarketCharacter) -> void:
+	if market.game != null and walking.has(c):
+		market.game.offers.erase(String((walking[c].profile as CustomerProfile).id))
 
 
 ## Someone comes in by the gate: their plan is a store (or two), maybe a bench, and the way out.
@@ -141,6 +171,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 			market.game.record(&"meet")
 		market.game.met[key] = int(market.game.met.get(key, 0)) + 1
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
+	_maybe_offer(profile)
 	_present(profile, c)
 	_start_step(c, walking[c])
 	return c
@@ -214,6 +245,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.play_action(step.act)
 		v.wait = float(step.seconds)
 	elif step.has("gone"):
+		_forget_offer(c)
 		market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 		walking.erase(c)
 		for key: String in _spots_taken.keys():
@@ -257,6 +289,7 @@ func _leave_soon(c: MarketCharacter) -> void:
 	for key: String in _spots_taken.keys():
 		if _spots_taken[key] == c:
 			_spots_taken.erase(key)
+	_forget_offer(c)
 	market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 	walking.erase(c)
 	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:

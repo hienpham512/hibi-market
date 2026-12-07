@@ -401,6 +401,11 @@ func open_orders() -> void:
 	for who: Variant in game.requests:
 		request_opened.emit(String(who))
 	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
+		panel.ribbon(tr("Taken orders") + "  %d/%d" % [game.taken.size(), game.order_slots])
+		if game.taken.is_empty():
+			panel.line(tr("No orders taken: click a customer with an order bubble."), UiStyle.MUTED, 9)
+		for o: Variant in game.taken:
+			panel.add_row(_taken_row(o))
 		if not game.requests.is_empty():
 			panel.ribbon(tr("Neighbours"))
 		for who: Variant in game.requests:  # (each resident's wish: their portrait, the good, the reward, give)
@@ -503,6 +508,9 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	var point: Vector3 = p.ground_point(at)
 	if point == Vector3.INF:
 		return null
+	var offering: String = _offer_at(p, point)
+	if not offering.is_empty():
+		return (p as MarketBase).present_ids.get(StringName(offering)) as Node3D
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(asker)) as Node3D
@@ -572,6 +580,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if build.active:
 		build.click(point)
 		return
+	var offering: String = _offer_at(p, point)
+	if not offering.is_empty():
+		open_offer(p, offering)
+		return
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		open_request(p, asker)
@@ -637,6 +649,10 @@ func _reason(error: StringName) -> String:
 			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
+		&"no_order_slot":
+			return tr("All order slots are full: deliver one first.")
+		&"order_ran_out":
+			return tr("Too late: that order ran out.")
 	return tr("Not possible right now.")
 
 
@@ -1064,6 +1080,10 @@ func _buy(e: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_update_hover(delta)
+	_expire_tick -= delta
+	if _expire_tick <= 0.0:
+		_expire_tick = 1.0
+		_check_expired()
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 4.0
@@ -1118,6 +1138,11 @@ func _process(delta: float) -> void:
 				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", 3.8, "0")
 		var market := p as MarketBase
 		var asking: Array = []
+		for who: Variant in game.offers:  # (a customer with an order: the order bubble over their head)
+			var oc := market.present_ids.get(StringName(who)) as Node3D
+			if oc != null and is_instance_valid(oc) and oc.visible:
+				asking.append(oc)
+				_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
 		for who: Variant in game.requests:  # (a resident's wish: its picture over their head)
 			var c := market.present_ids.get(StringName(who)) as Node3D
 			if c != null and is_instance_valid(c) and c.visible:
@@ -1211,3 +1236,167 @@ func _recipes_for(ws: String) -> Array[RecipeData]:
 
 static func _time(seconds: int) -> String:
 	return "%d:%02d" % [seconds / 60, seconds % 60]
+
+
+# --- customers' orders (game-flow.md v3 section 3) --------------------------------------------------------------------
+
+var _expire_tick: float = 1.0
+
+
+## A customer with an order near where the player clicked, "" if none.
+func _offer_at(p: PlaceBase, point: Vector3) -> String:
+	var market := p as MarketBase
+	if market == null or point == Vector3.INF:
+		return ""
+	for who: Variant in game.offers:
+		var c := market.present_ids.get(StringName(who)) as Node3D
+		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.6:
+			return String(who)
+	return ""
+
+
+func _who_name(who: String) -> String:
+	var pr: CustomerProfile = _profile(who)
+	return tr(pr.character.display_name) if pr != null else who
+
+
+## The order bubble beside the customer: the goods (have / need), the reward, the time it allows; Take or Not today.
+func open_offer(p: PlaceBase, who: String) -> void:
+	request_opened.emit(who)
+	var c := (p as MarketBase).present_ids.get(StringName(who)) as Node3D
+	hud.bubble.open(c.position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
+		var offer: Dictionary = game.offers.get(who, {})
+		if offer.is_empty():
+			b.header("heart", _who_name(who))
+			return
+		var tier_names: Array[String] = ["", tr("Uncommon"), tr("Rare"), tr("Epic"), tr("Mythic"), tr("Legendary")]
+		var tier_word: String = tier_names[clampi(int(offer.tier), 0, 5)]
+		b.header("orders", _who_name(who) + ("  · " + tier_word if not tier_word.is_empty() else ""))
+		var goods: Array = []
+		for id: Variant in offer.items:
+			var have: int = game.count(StringName(id))
+			var need: int = int(offer.items[id])
+			goods.append([String(id), "%d/%d" % [have, need], UiStyle.GOOD if have >= need else UiStyle.MUTED])
+		b.amounts(goods)
+		var reward: Array = [["coin", "+%d" % int(offer.coins)], ["star", "+%d" % int(offer.xp)], ["heart", "+1"]]
+		if int(offer.fox) > 0:
+			reward.insert(1, ["kitsunebi", "+%d" % int(offer.fox)])
+		b.amounts(reward)
+		var secs: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
+		b.amounts([["clock", OrderRings.time_text(secs)]])
+		var full: bool = game.taken.size() >= game.order_slots
+		b.action("check", tr("Take") if not full else tr("All order slots are full: deliver one first."), func() -> void: _take(who), not full, "", &"primary")
+		b.action("close", tr("Not today"), func() -> void: _decline(who)))
+
+
+func _take(who: String) -> void:
+	var r: BackendResult = await ask(&"take_order", {"who": who})
+	if not r.accepted:
+		return
+	hud.bubble.close()
+	_sound(&"bell")
+	hud.toast(tr("Order taken: %s. Deliver it before the ring runs out.") % _who_name(who))
+	var c := _character(who)
+	if c != null:
+		c.play_action(&"wave")
+
+
+func _decline(who: String) -> void:
+	var r: BackendResult = await ask(&"decline_order", {"who": who})
+	if not r.accepted:
+		return
+	hud.bubble.close()
+	var c := _character(who)
+	if c != null:  # (no harm done: they smile and shop as they were)
+		c.play_action(&"laugh")
+
+
+func _character(who: String) -> MarketCharacter:
+	var market := places.places.get(&"market") as MarketBase
+	var c := market.present_ids.get(StringName(who)) as MarketCharacter if market != null else null
+	return c if c != null and is_instance_valid(c) else null
+
+
+## A taken order in the orders window: the customer, the goods (have / need), the time left, the reward, Deliver.
+func _taken_row(o: Dictionary) -> Control:
+	var who := String(o.who)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var face := TextureRect.new()
+	var pic := "res://assets/textures/portraits/%s.png" % who
+	face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+	face.custom_minimum_size = Vector2(44, 44)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(face)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.custom_minimum_size = Vector2(120, 0)
+	col.add_child(UiStyle.label(_who_name(who), 10, UiStyle.TITLE))
+	var left: float = OrderRules.time_left(o, game.now())
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(110, 8)
+	bar.max_value = 1.0
+	bar.value = left
+	bar.show_percentage = false
+	bar.modulate = OrderRings.ring_colour(left)
+	col.add_child(bar)
+	var t: Label = UiStyle.label(OrderRings.time_text(int(o.ends) - game.now()), 9, OrderRings.ring_colour(left))
+	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(t)
+	row.add_child(col)
+	for id: Variant in o.items:
+		var have: int = game.count(StringName(id))
+		var need: int = int(o.items[id])
+		row.add_child(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
+	row.add_child(Icons.amount("coin", str(int(o.coins)), 26.0))
+	if int(o.fox) > 0:
+		row.add_child(Icons.amount("kitsunebi", str(int(o.fox)), 26.0))
+	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
+	b.disabled = not OrderRules.ready_to_deliver(game, o)
+	var id_text := String(o.id)
+	b.pressed.connect(func() -> void: _deliver(id_text))
+	row.add_child(Icons.captioned(b, tr("Deliver"), 56.0))
+	return row
+
+
+func _deliver(id: String) -> void:
+	var r: BackendResult = await ask(&"deliver_order", {"id": id})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	var who := String(r.data.who)
+	var text: String = tr("%s is happy!") % _who_name(who) + "  +%d銭" % int(r.data.coins)
+	if int(r.data.tip) > 0:
+		text += "  " + tr("Speed tip") + " +%d" % int(r.data.tip)
+	if int(r.data.fox) > 0:
+		text += "  +%d狐火" % int(r.data.fox)
+	hud.toast(text + "  ♥")
+	var c := _character(who)
+	if c != null:
+		c.play_action(&"cheer")
+		_fly_from(places.places[&"market"] as MarketBase, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
+	if hud.panel.visible:
+		open_orders()
+
+
+## Taken orders whose ring ran out: the customer leaves sad (a heart lost, comes less for a while).
+func _check_expired() -> void:
+	var due: bool = false
+	for o: Variant in game.taken:
+		due = due or int((o as Dictionary).ends) <= game.now()
+	if not due:
+		return
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"expire_orders", {}))
+	if not r.accepted:
+		return
+	for who: Variant in r.data.gone:
+		hud.toast(tr("%s's order ran out: they left sad.") % _who_name(String(who)))
+		var c := _character(String(who))
+		if c != null:
+			c.play_action(&"cry")
+	if hud.panel.visible:
+		open_orders()

@@ -99,6 +99,11 @@ func _build_settings() -> void:
 	motion.button_pressed = UiMotion.is_reduced()
 	motion.toggled.connect(func(on: bool) -> void: UiMotion.set_reduced(on))
 	_settings.add_child(motion)
+	var relaxed := CheckBox.new()
+	relaxed.text = tr("Relaxed orders (twice the time)")
+	relaxed.button_pressed = OrderRules.relaxed()
+	relaxed.toggled.connect(func(on: bool) -> void: OrderRules.set_relaxed(on))
+	_settings.add_child(relaxed)
 	_settings.add_child(_big(tr("Back"), func() -> void:
 		_settings.visible = false
 		_main.visible = true))

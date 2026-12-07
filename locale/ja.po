@@ -33,6 +33,9 @@ msgstr "%sが喜んでいます！"
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
 
+msgid "%s's order ran out: they left sad."
+msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
@@ -99,6 +102,9 @@ msgstr "すべて"
 msgid "All customers %d/%d"
 msgstr "すべてのお客さま %d/%d"
 
+msgid "All order slots are full: deliver one first."
+msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
+
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
@@ -150,8 +156,8 @@ msgstr "小豆"
 msgid "Back"
 msgstr "戻る"
 
-msgid "Back to the market: give Grandma Fumi her daikon."
-msgstr "市に戻って、ふみおばあちゃんに大根を渡しましょう。"
+msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "市に戻って「注文」を開き、輪がなくなる前にふみおばあちゃんへ大根を届けましょう。"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -408,6 +414,9 @@ msgstr "飾り"
 msgid "Deep water"
 msgstr "深い水"
 
+msgid "Deliver"
+msgstr "届ける"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "なくした疑似餌の話はしたかな？湖いちばんの大鯉に持っていかれたんだ。"
 
@@ -576,8 +585,8 @@ msgstr "値切る。狸の像があると来やすい"
 msgid "Hana"
 msgstr "花"
 
-msgid "Hana would like mochi. Give it to her."
-msgstr "花ちゃんがお餅を欲しがっています。渡しましょう。"
+msgid "Hana has an order too: mochi. Take it, then deliver it."
+msgstr "花ちゃんも注文があります：お餅。受けて、届けましょう。"
 
 msgid "Handcart"
 msgstr "荷車"
@@ -999,6 +1008,9 @@ msgstr "木や草花の多い夜"
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"
 
+msgid "No orders taken: click a customer with an order bubble."
+msgstr "受けた注文はありません。注文の吹き出しがあるお客さんをクリック。"
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
@@ -1028,6 +1040,9 @@ msgstr "まだ会っていない"
 
 msgid "Not possible right now."
 msgstr "今はできません。"
+
+msgid "Not today"
+msgstr "今日はやめておく"
 
 msgid "Not your land yet"
 msgstr "まだあなたの土地ではありません"
@@ -1082,6 +1097,9 @@ msgstr "お客さま図鑑を開く（B）"
 
 msgid "Order filled!"
 msgstr "注文完了！"
+
+msgid "Order taken: %s. Deliver it before the ring runs out."
+msgstr "%sの注文を受けました。輪がなくなる前に届けましょう。"
 
 msgid "Orders"
 msgstr "注文"
@@ -1211,6 +1229,9 @@ msgstr "動きを減らす"
 
 msgid "Regular"
 msgstr "常連"
+
+msgid "Relaxed orders (twice the time)"
+msgstr "のんびり注文（時間2倍）"
 
 msgid "Ren"
 msgstr "蓮"
@@ -1359,6 +1380,9 @@ msgstr "大豆"
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
+msgid "Speed tip"
+msgstr "早さのチップ"
+
 msgid "Stalls"
 msgstr "屋台"
 
@@ -1442,6 +1466,12 @@ msgstr "たい焼き"
 
 msgid "Taiyaki stall"
 msgstr "たい焼き屋台"
+
+msgid "Take"
+msgstr "受ける"
+
+msgid "Taken orders"
+msgstr "受けた注文"
 
 msgid "Takoyaki stall"
 msgstr "たこ焼き屋台"
@@ -1544,6 +1574,9 @@ msgstr "豆腐屋"
 
 msgid "Tofu stall"
 msgstr "豆腐の屋台"
+
+msgid "Too late: that order ran out."
+msgstr "間に合いませんでした。注文は時間切れです。"
 
 msgid "Too steep"
 msgstr "急すぎます"
@@ -1686,8 +1719,8 @@ msgstr "好きなもの、覚えててくれたのね！ありがとう、うれ
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "あなたはこの町でいちばんの友だち。これ、受け取ってほしいの。"
 
-msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
-msgstr "最初のお客さん、ふみおばあちゃんです。クリックして欲しいものを見ましょう。"
+msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
+msgstr "最初のお客さん、ふみおばあちゃんに注文があります。クリックして「受ける」。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あなたもあの人の手をしてる。"

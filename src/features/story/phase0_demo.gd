@@ -57,7 +57,12 @@ func run(on: Places, to_folder: String) -> void:
 	_log("stall placed: %s" % placed)
 	await _wait(1.5)
 	await _shot("p05_step2_fumi_arrives")
-	play.request_opened.emit("c04_fumi")
+	var fumi := market.present_ids.get(&"c04_fumi") as Node3D
+	if fumi != null:
+		play.open_offer(market, "c04_fumi")
+		await _wait(0.5)
+		await _shot("p05b_step2_fumis_order")
+	await play._take("c04_fumi")
 	await _wait(1.0)
 	await _shot("p06_step3_go_to_the_farm")
 	places.switch_to(&"farm")
@@ -92,7 +97,7 @@ func run(on: Places, to_folder: String) -> void:
 	await places.curtain.finished
 	await _view(market, Vector3(-26, 0, -27), 0.45, 0)
 	await _wait(1.2)
-	await play._give("c04_fumi")
+	await _deliver_for(game, play, "c04_fumi")
 	await _wait(2.5)
 	for scene: Node in play.get_children():
 		if scene is StoryScene:
@@ -101,7 +106,9 @@ func run(on: Places, to_folder: String) -> void:
 				(scene as StoryScene)._next()
 	await _wait(1.0)
 	await _shot("p10_step7_hanas_order")
-	await play._give("c01_hana")
+	await play._take("c01_hana")
+	await _wait(0.5)
+	await _deliver_for(game, play, "c01_hana")
 	await _wait(2.0)
 	await _shot("p11_level_up_and_gift")
 	for card: Node in play.get_children():
@@ -126,3 +133,11 @@ func run(on: Places, to_folder: String) -> void:
 	_log("tutorial step %d, name %s, level %d, hearts %s" % [game.tutorial_step, game.town_name, game.level, game.hearts])
 	UtcClock.set_shared(null)
 	get_tree().quit()
+
+
+func _deliver_for(game: GameState, play: GamePlay, who: String) -> void:
+	for o: Variant in game.taken:
+		if String((o as Dictionary).who) == who:
+			await play._deliver(String((o as Dictionary).id))
+			return
+	_log("no taken order for %s (offers %s)" % [who, game.offers.keys()])

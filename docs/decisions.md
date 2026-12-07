@@ -703,3 +703,21 @@ plaza and lanes, the town hall, an Inari shrine and a rest pavilion, bridges ove
 lanterns, benches, flower beds, a well: about 100 pieces. Every one moves, turns and stores like the player's own; the
 temple on its hill, its gate and the broken pier are movable too. Fixed: the old road, the old bridge it crosses, the
 market gate. A spot by the gate is kept free for the tutorial's first stall. Old saves are not changed.
+
+## D83 — Phase 2 of game flow v3: customers' orders (7 Dec)
+- **Offers:** some customers walk in with an order (45% when a slot could take it; never during the tutorial): an
+  order bubble over their head. Click: the goods (have / need), the reward (coins, EXP, kitsunebi from spirits,
+  a heart) and the time it allows; **Take** or **Not today** (nothing lost; they smile and shop on).
+- **What they ask for** (OrderRules): only goods the player can make at their level (crops unlocked, recipes
+  unlocked) and only for stalls built (their goods family). Cheap goods in bigger numbers; pays ×1.5 the goods' price
+  plus 10, times the tier's pay. Per tier in data/rarity (`order_goods`, `order_seconds`, `order_pay`): common 1–2
+  goods, 3–4 min, ×1.0 … legendary 3–4 goods, 8–10 min, ×2.5 (game-flow 3.3). Rare and up favour made goods.
+- **Taken orders:** 3 slots (GameState.order_slots; upgrades to 8 later), saved, UTC start and end (rule 5). Patience
+  rings on the HUD above the dock (green → amber → red, time left; glowing when ready); the orders window lists them
+  with Deliver. **Deliver** (request deliver_order): coins, EXP, kitsunebi, +1 heart; more than half the time left: a
+  **speed tip** of 15%.
+- **Run out** (request expire_orders): the customer leaves sad (cries), −1 heart, comes ×0.3 as often for three game
+  days; a rare-or-better customer's lost order halves rare visits for a game day.
+- **Relaxed orders** (settings, a device setting): every time limit doubled.
+- The tutorial's two orders are real ones (take, ring of ten minutes, deliver). Residents' wishes (requests) stay as
+  the regulars' requests (3.4); the merchant boat's orders stay until the port's crate orders (phase 7).

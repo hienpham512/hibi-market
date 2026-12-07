@@ -33,6 +33,9 @@ msgstr "%s 님이 기뻐해요!"
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
 
+msgid "%s's order ran out: they left sad."
+msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
@@ -99,6 +102,9 @@ msgstr "전체"
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
 
+msgid "All order slots are full: deliver one first."
+msgstr "주문 칸이 가득 찼어요. 먼저 하나를 배달해요."
+
 msgid "All other stalls"
 msgstr "다른 모든 노점"
 
@@ -150,8 +156,8 @@ msgstr "팥"
 msgid "Back"
 msgstr "뒤로"
 
-msgid "Back to the market: give Grandma Fumi her daikon."
-msgstr "시장으로 돌아가 후미 할머니께 무를 드려요."
+msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "시장으로 돌아가 주문을 열고, 링이 끝나기 전에 후미 할머니께 무를 배달해요."
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -408,6 +414,9 @@ msgstr "장식"
 msgid "Deep water"
 msgstr "깊은 물"
 
+msgid "Deliver"
+msgstr "배달"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
 
@@ -576,8 +585,8 @@ msgstr "흥정함; 너구리 석상이 도움이 됨"
 msgid "Hana"
 msgstr "하나"
 
-msgid "Hana would like mochi. Give it to her."
-msgstr "하나가 모찌를 원해요. 건네줘요."
+msgid "Hana has an order too: mochi. Take it, then deliver it."
+msgstr "하나도 주문이 있어요: 모찌. 받고 배달해요."
 
 msgid "Handcart"
 msgstr "손수레"
@@ -999,6 +1008,9 @@ msgstr "나무와 식물이 많은 밤"
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 
+msgid "No orders taken: click a customer with an order bubble."
+msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭해요."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
@@ -1028,6 +1040,9 @@ msgstr "아직 만나지 못함"
 
 msgid "Not possible right now."
 msgstr "지금은 할 수 없어요."
+
+msgid "Not today"
+msgstr "오늘은 안 돼요"
 
 msgid "Not your land yet"
 msgstr "아직 당신 땅이 아니에요"
@@ -1082,6 +1097,9 @@ msgstr "손님 도감 열기 (B)"
 
 msgid "Order filled!"
 msgstr "주문 완료!"
+
+msgid "Order taken: %s. Deliver it before the ring runs out."
+msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
 
 msgid "Orders"
 msgstr "주문"
@@ -1211,6 +1229,9 @@ msgstr "움직임 줄이기"
 
 msgid "Regular"
 msgstr "단골"
+
+msgid "Relaxed orders (twice the time)"
+msgstr "여유로운 주문 (시간 2배)"
 
 msgid "Ren"
 msgstr "렌"
@@ -1359,6 +1380,9 @@ msgstr "콩"
 msgid "Spawn the selected (or double-click)"
 msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 
+msgid "Speed tip"
+msgstr "빠른 배달 팁"
+
 msgid "Stalls"
 msgstr "노점"
 
@@ -1442,6 +1466,12 @@ msgstr "붕어빵"
 
 msgid "Taiyaki stall"
 msgstr "붕어빵 노점"
+
+msgid "Take"
+msgstr "받기"
+
+msgid "Taken orders"
+msgstr "받은 주문"
 
 msgid "Takoyaki stall"
 msgstr "타코야키 노점"
@@ -1544,6 +1574,9 @@ msgstr "두부 가게"
 
 msgid "Tofu stall"
 msgstr "두부 노점"
+
+msgid "Too late: that order ran out."
+msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
@@ -1686,8 +1719,8 @@ msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "당신은 이 마을에서 제일 소중한 친구예요. 이거, 받아 줘요."
 
-msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
-msgstr "첫 손님, 후미 할머니예요. 클릭해서 원하는 걸 봐요."
+msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
+msgstr "첫 손님 후미 할머니가 주문이 있어요. 클릭하고 받기를 눌러요."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신도 그 손을 닮았네요."

@@ -16,3 +16,6 @@ base_share = 0.25
 spend_multiplier = 1.15
 tip_chance = 0.0
 gift_chance = 0.0
+order_goods = Vector2i(1, 2)
+order_seconds = Vector2(180, 300)
+order_pay = 1.15

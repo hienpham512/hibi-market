@@ -13,6 +13,10 @@ extends RefCounted
 ##   upgrade {key, level, max}        coins (and kitsunebi from level 2) for the next level
 ##   buy_decor {model, cost}          a decoration or stall into the player's inventory
 ##   use_decor {model} / store_decor {model}   placed from / back into the inventory
+##   take_order {who}                 a customer's offered order into a free slot; its patience ring starts
+##   decline_order {who}              "not today": the offer goes, nothing lost
+##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
+##   expire_orders {}                 run-out orders: the customer loses a heart and comes less for a while
 
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
@@ -35,7 +39,7 @@ func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
-			&"undo_place", &"buy_plot"]:
+			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -653,3 +657,85 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	game.land_plots.append(id)
 	game.add_xp(15)
 	return _ok()
+
+
+# --- customers' orders (game-flow.md v3 section 3) --------------------------------------------------------------------
+
+func _take_order(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.offers.has(who):
+		return _no(&"bad_request")
+	if game.taken.size() >= game.order_slots:
+		return _no(&"no_order_slot")
+	var offer: Dictionary = game.offers[who]
+	var seconds: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
+	var order: Dictionary = offer.duplicate(true)
+	order["id"] = "t%d_%s" % [game.now(), who]
+	order["started"] = game.now()
+	order["ends"] = game.now() + seconds
+	game.taken.append(order)
+	game.offers.erase(who)
+	var out := _ok()
+	out.data = {"id": order.id, "seconds": seconds}
+	return out
+
+
+func _decline_order(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.offers.has(who):
+		return _no(&"bad_request")
+	game.offers.erase(who)
+	return _ok()
+
+
+func _find_taken(id: String) -> Dictionary:
+	for o: Variant in game.taken:
+		if String((o as Dictionary).id) == id:
+			return o
+	return {}
+
+
+func _deliver_order(r: BackendRequest) -> BackendResult:
+	var order: Dictionary = _find_taken(String(r.payload.get("id", "")))
+	if order.is_empty():
+		return _no(&"bad_request")
+	if int(order.ends) <= game.now():
+		return _no(&"order_ran_out")
+	if not OrderRules.ready_to_deliver(game, order):
+		return _no(&"missing_ingredients")
+	for id: Variant in order.items:
+		game.add_item(StringName(id), -int(order.items[id]))
+	game.taken.erase(order)
+	var tip: int = 0
+	if OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
+		tip = maxi(1, int(round(int(order.coins) * OrderRules.TIP_SHARE)))
+	var who := String(order.who)
+	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
+	game.hearts[who] = hearts
+	game.coins += int(order.coins) + tip
+	game.fox += int(order.fox)
+	game.earned_today += int(order.coins) + tip
+	game.fox_today += int(order.fox)
+	game.add_xp(int(order.xp))
+	game.record(&"order")
+	var out := _ok()
+	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox), "xp": int(order.xp), "hearts": hearts, "who": who}
+	return out
+
+
+func _expire_orders(_r: BackendRequest) -> BackendResult:
+	var gone: Array = []
+	for o: Variant in game.taken.duplicate():
+		var order: Dictionary = o
+		if int(order.ends) > game.now():
+			continue
+		game.taken.erase(order)
+		var who := String(order.who)
+		game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
+		game.away_until[who] = game.now() + OrderRules.AWAY_SECONDS
+		if int(order.get("tier", 0)) >= RarityTier.Tier.RARE:
+			game.rare_dip_until = game.now() + OrderRules.RARE_DIP_SECONDS
+		gone.append(who)
+	var out := _ok()
+	out.data = {"gone": gone}
+	return out

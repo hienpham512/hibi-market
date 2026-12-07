@@ -26,3 +26,8 @@ enum Tier { COMMON, UNCOMMON, RARE, EPIC, MYTHIC, LEGENDARY }
 @export var tip_chance: float = 0.0
 ## A gift's chance per visit (Rare+).
 @export var gift_chance: float = 0.0
+## Orders (game-flow.md section 3.3): how many goods (lines) it asks for, the real seconds it allows, what it pays
+## against a common customer.
+@export var order_goods: Vector2i = Vector2i(1, 2)
+@export var order_seconds: Vector2 = Vector2(180, 240)
+@export var order_pay: float = 1.0

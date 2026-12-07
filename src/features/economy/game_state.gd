@@ -57,6 +57,11 @@ var atmosphere: int = 0               # the market's atmosphere, as last measure
 var requests: Dictionary = {}         # resident id -> {item, count, coins}: what they asked for
 var hearts: Dictionary = {}           # resident id -> friendship hearts (0..10)
 var next_request_at: int = 0          # UTC: when a resident may ask for something new
+var offers: Dictionary = {}           # customer id -> an order they carry now (not saved: they are walking in town)
+var taken: Array = []                 # taken orders: {id, who, items, coins, xp, fox, tier, started, ends} (UTC)
+var away_until: Dictionary = {}       # customer id -> UTC: comes less until then (an order of theirs ran out)
+var rare_dip_until: int = 0           # UTC: rare visits lower until then (a rare customer's order ran out)
+var order_slots: int = OrderRules.SLOTS
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
@@ -213,7 +218,8 @@ func to_dict() -> Dictionary:
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
-		"next_request_at": next_request_at}
+		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
+		"order_slots": order_slots}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -254,6 +260,10 @@ func from_dict(d: Dictionary) -> void:
 	requests = d.get("requests", {})
 	hearts = _ints(d.get("hearts", {}))
 	next_request_at = int(d.get("next_request_at", 0))
+	taken = d.get("taken", [])
+	away_until = _ints(d.get("away_until", {}))
+	rare_dip_until = int(d.get("rare_dip_until", 0))
+	order_slots = int(d.get("order_slots", OrderRules.SLOTS))
 
 
 static func _ints(d: Variant) -> Dictionary:

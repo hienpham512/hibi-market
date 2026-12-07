@@ -33,6 +33,9 @@ msgstr "%s rất vui!"
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
 
+msgid "%s's order ran out: they left sad."
+msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
@@ -99,6 +102,9 @@ msgstr "Tất cả"
 msgid "All customers %d/%d"
 msgstr "Tất cả khách %d/%d"
 
+msgid "All order slots are full: deliver one first."
+msgstr "Hết chỗ nhận đơn: giao một đơn trước đã."
+
 msgid "All other stalls"
 msgstr "Tất cả quầy khác"
 
@@ -150,8 +156,8 @@ msgstr "Đậu đỏ"
 msgid "Back"
 msgstr "Quay lại"
 
-msgid "Back to the market: give Grandma Fumi her daikon."
-msgstr "Về chợ: đưa củ cải cho bà Fumi."
+msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "Về chợ: mở Đơn hàng và giao củ cải cho bà Fumi trước khi vòng thời gian hết."
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -408,6 +414,9 @@ msgstr "Đồ trang trí"
 msgid "Deep water"
 msgstr "Nước sâu"
 
+msgid "Deliver"
+msgstr "Giao"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Tôi kể chưa về cái mồi câu bị mất? Con cá chép to nhất hồ đã đớp mất."
 
@@ -576,8 +585,8 @@ msgstr "Hay mặc cả; tượng tanuki giúp ích"
 msgid "Hana"
 msgstr "Hana"
 
-msgid "Hana would like mochi. Give it to her."
-msgstr "Hana muốn mochi. Đưa cho cô bé nhé."
+msgid "Hana has an order too: mochi. Take it, then deliver it."
+msgstr "Hana cũng có đơn: mochi. Nhận rồi giao nhé."
 
 msgid "Handcart"
 msgstr "Xe đẩy"
@@ -999,6 +1008,9 @@ msgstr "Những đêm có nhiều cây cối"
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
 
+msgid "No orders taken: click a customer with an order bubble."
+msgstr "Chưa nhận đơn nào: bấm vào khách có bong bóng đơn hàng."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
 
@@ -1028,6 +1040,9 @@ msgstr "Chưa gặp"
 
 msgid "Not possible right now."
 msgstr "Hiện chưa làm được."
+
+msgid "Not today"
+msgstr "Hôm nay thôi"
 
 msgid "Not your land yet"
 msgstr "Chưa phải đất của bạn"
@@ -1082,6 +1097,9 @@ msgstr "Mở sổ tay khách hàng (B)"
 
 msgid "Order filled!"
 msgstr "Đã giao đơn!"
+
+msgid "Order taken: %s. Deliver it before the ring runs out."
+msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 
 msgid "Orders"
 msgstr "Đơn hàng"
@@ -1211,6 +1229,9 @@ msgstr "Giảm chuyển động"
 
 msgid "Regular"
 msgstr "Khách quen"
+
+msgid "Relaxed orders (twice the time)"
+msgstr "Đơn thong thả (gấp đôi thời gian)"
 
 msgid "Ren"
 msgstr "Ren"
@@ -1359,6 +1380,9 @@ msgstr "Đậu nành"
 msgid "Spawn the selected (or double-click)"
 msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
 
+msgid "Speed tip"
+msgstr "Tiền boa giao nhanh"
+
 msgid "Stalls"
 msgstr "Quầy hàng"
 
@@ -1442,6 +1466,12 @@ msgstr "Taiyaki"
 
 msgid "Taiyaki stall"
 msgstr "Sạp taiyaki"
+
+msgid "Take"
+msgstr "Nhận"
+
+msgid "Taken orders"
+msgstr "Đơn đã nhận"
 
 msgid "Takoyaki stall"
 msgstr "Sạp takoyaki"
@@ -1544,6 +1574,9 @@ msgstr "Tiệm đậu phụ"
 
 msgid "Tofu stall"
 msgstr "Sạp đậu phụ"
+
+msgid "Too late: that order ran out."
+msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
@@ -1686,8 +1719,8 @@ msgstr "Bạn nhớ món tôi thích! Cảm ơn nhé, hôm nay vui hẳn."
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. Đây, tôi muốn tặng bạn."
 
-msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
-msgstr "Vị khách đầu tiên: bà Fumi. Bấm vào bà để xem bà muốn gì."
+msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
+msgstr "Khách đầu tiên, bà Fumi, có đơn hàng. Bấm vào bà rồi Nhận."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay của bà."

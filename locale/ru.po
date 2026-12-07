@@ -33,6 +33,9 @@ msgstr "%s доволен!"
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
 
+msgid "%s's order ran out: they left sad."
+msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
@@ -99,6 +102,9 @@ msgstr "Все"
 msgid "All customers %d/%d"
 msgstr "Все гости %d/%d"
 
+msgid "All order slots are full: deliver one first."
+msgstr "Все места для заказов заняты: сначала выполните один."
+
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
@@ -150,8 +156,8 @@ msgstr "Фасоль адзуки"
 msgid "Back"
 msgstr "Назад"
 
-msgid "Back to the market: give Grandma Fumi her daikon."
-msgstr "Обратно на рынок: отдайте бабушке Фуми её дайкон."
+msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "Обратно на рынок: откройте Заказы и отдайте дайкон бабушке Фуми, пока не кончилось кольцо."
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -408,6 +414,9 @@ msgstr "Украшения"
 msgid "Deep water"
 msgstr "Глубокая вода"
 
+msgid "Deliver"
+msgstr "Отдать"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
 
@@ -576,8 +585,8 @@ msgstr "Торгуется; помогает статуя тануки"
 msgid "Hana"
 msgstr "Хана"
 
-msgid "Hana would like mochi. Give it to her."
-msgstr "Хана хочет моти. Отдайте ей."
+msgid "Hana has an order too: mochi. Take it, then deliver it."
+msgstr "У Ханы тоже заказ: моти. Примите и выполните."
 
 msgid "Handcart"
 msgstr "Тележка"
@@ -999,6 +1008,9 @@ msgstr "Ночи, когда много деревьев и растений"
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
 
+msgid "No orders taken: click a customer with an order bubble."
+msgstr "Заказов нет: нажмите на покупателя с облачком заказа."
+
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
@@ -1028,6 +1040,9 @@ msgstr "Ещё не встречались"
 
 msgid "Not possible right now."
 msgstr "Сейчас нельзя."
+
+msgid "Not today"
+msgstr "Не сегодня"
 
 msgid "Not your land yet"
 msgstr "Это ещё не ваша земля"
@@ -1082,6 +1097,9 @@ msgstr "Открыть книгу гостей (B)"
 
 msgid "Order filled!"
 msgstr "Заказ выполнен!"
+
+msgid "Order taken: %s. Deliver it before the ring runs out."
+msgstr "Заказ принят: %s. Выполните, пока не кончилось кольцо."
 
 msgid "Orders"
 msgstr "Заказы"
@@ -1211,6 +1229,9 @@ msgstr "Меньше движения"
 
 msgid "Regular"
 msgstr "Завсегдатай"
+
+msgid "Relaxed orders (twice the time)"
+msgstr "Спокойные заказы (вдвое больше времени)"
 
 msgid "Ren"
 msgstr "Рэн"
@@ -1359,6 +1380,9 @@ msgstr "Соевые бобы"
 msgid "Spawn the selected (or double-click)"
 msgstr "Позвать выбранного (или двойной щелчок)"
 
+msgid "Speed tip"
+msgstr "Чаевые за скорость"
+
 msgid "Stalls"
 msgstr "Лавки"
 
@@ -1442,6 +1466,12 @@ msgstr "Тайяки"
 
 msgid "Taiyaki stall"
 msgstr "Прилавок тайяки"
+
+msgid "Take"
+msgstr "Принять"
+
+msgid "Taken orders"
+msgstr "Принятые заказы"
 
 msgid "Takoyaki stall"
 msgstr "Прилавок такояки"
@@ -1544,6 +1574,9 @@ msgstr "Лавка тофу"
 
 msgid "Tofu stall"
 msgstr "Прилавок тофу"
+
+msgid "Too late: that order ran out."
+msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
@@ -1686,8 +1719,8 @@ msgstr "Вы запомнили, что я люблю! Спасибо, вы сд
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Вы мой самый дорогой друг в городе. Вот, возьмите это."
 
-msgid "Your first customer: Grandma Fumi. Click her to see what she would like."
-msgstr "Ваша первая покупательница — бабушка Фуми. Нажмите на неё, чтобы узнать, что ей нужно."
+msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
+msgstr "У первой покупательницы, бабушки Фуми, есть заказ. Нажмите на неё и примите его."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Ваша бабушка делала лучшие моти в городе. У вас её руки."

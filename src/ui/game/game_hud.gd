@@ -36,6 +36,7 @@ var _goals_title: Label
 var _goals_folded: bool = false
 var _goal_entries: Array = []
 var _orders_badge: Control
+var rings: OrderRings
 var _dock: Dictionary = {}
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
@@ -137,6 +138,18 @@ func _ready() -> void:
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
+	# --- the taken orders' patience rings, above the dock
+	rings = OrderRings.new()
+	rings.anchor_left = 0.5
+	rings.anchor_right = 0.5
+	rings.anchor_top = 1.0
+	rings.anchor_bottom = 1.0
+	rings.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	rings.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	rings.offset_bottom = -104
+	rings.alignment = BoxContainer.ALIGNMENT_CENTER
+	rings.opened.connect(func() -> void: orders_pressed.emit())
+	add_child(rings)
 	# --- messages
 	_toast_pill = UiPanel.make(&"tag", Vector4(18, 8, 18, 9))
 	_toast_pill.anchor_left = 0.5
@@ -241,6 +254,7 @@ static func _dot(text: String) -> Control:
 
 func _process(delta: float) -> void:
 	if game != null:
+		rings.game = game
 		# (the counters roll toward their new value, so a sale is seen arriving)
 		_shown_coins = float(game.coins) if _shown_coins < 0.0 else move_toward(_shown_coins, game.coins, maxf(1.0, absf(game.coins - _shown_coins) * delta * 6.0))
 		_shown_fox = float(game.fox) if _shown_fox < 0.0 else move_toward(_shown_fox, game.fox, maxf(1.0, absf(game.fox - _shown_fox) * delta * 6.0))
@@ -250,8 +264,8 @@ func _process(delta: float) -> void:
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
 		_atmos.text = str(atmosphere)
 		if _orders_badge != null:
-			_orders_badge.visible = not game.orders.is_empty()
-			((_orders_badge.get_child(0)) as Label).text = str(game.orders.size())
+			_orders_badge.visible = not game.orders.is_empty() or not game.taken.is_empty()
+			((_orders_badge.get_child(0)) as Label).text = str(game.orders.size() + game.taken.size())
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open
 	if _toast_t > 0.0:
