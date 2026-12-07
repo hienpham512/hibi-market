@@ -19,6 +19,8 @@ var goals: Array[GoalData] = []
 var _tick: float = 0.0
 var _press_at: Vector2 = Vector2.INF
 var _labels: Dictionary = {}   # node -> Label3D
+const LABEL_NEAR: float = 34.0
+const LABEL_FAR: float = 48.0
 var _crop_cards: Dictionary = {}  # field node -> Array[Node3D]
 
 
@@ -30,6 +32,10 @@ func _ready() -> void:
 	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
 	hud.storehouse_pressed.connect(open_storehouse)
 	hud.shop_pressed.connect(open_shop)
+	hud.book_pressed.connect(func() -> void:
+		var market := places.places.get(&"market") as MarketBase
+		if market != null and market.menu != null:
+			market.menu.open_book())
 	hud.build_pressed.connect(func() -> void: build.toggle())
 	game.levelled_up.connect(func(lv: int) -> void:
 		hud.toast(tr("Market level %d!") % lv)
@@ -41,7 +47,22 @@ func _ready() -> void:
 			goals.append(g)
 	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
 	game.happened.connect(_on_happened)
+	GameClock.period_changed.connect(_on_period)
 	_show_goals()
+
+
+## Dawn: the day's summary (sold, earned), then a new day's counts; night: the spirits come.
+func _on_period(period: StringName) -> void:
+	if period == &"dawn" and game.sold_today > 0:
+		hud.toast(tr("A new day. Yesterday: %d sold, %d銭, %d狐火") % [game.sold_today, game.earned_today, game.fox_today])
+		game.sold_today = 0
+		game.earned_today = 0
+		game.fox_today = 0
+		_sound(&"bell")
+	elif period == &"omagatoki":
+		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
+	elif period == &"night":
+		hud.toast(tr("Night: spirits shop now and pay in kitsunebi."))
 
 
 func _sound(id: StringName) -> void:
@@ -113,6 +134,36 @@ func _refill_orders() -> void:
 	game.notify()
 
 
+func _merchant_boat() -> Node3D:
+	var market := place() as MarketBase
+	if market == null or market.water_life == null:
+		return null
+	return market.water_life.boat("Merchant")
+
+
+## A sign over the merchant boat while orders wait (click the boat for them).
+func _boat_sign() -> void:
+	var boat: Node3D = _merchant_boat()
+	if boat == null:
+		return
+	var sign := boat.get_node_or_null("OrderSign") as Label3D
+	if sign == null:
+		sign = Label3D.new()
+		sign.name = "OrderSign"
+		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sign.fixed_size = true
+		sign.pixel_size = 0.0009
+		sign.font_size = 30
+		sign.outline_size = 10
+		sign.modulate = Color(1.0, 0.92, 0.6)
+		sign.outline_modulate = Color(0.25, 0.15, 0.08)
+		sign.no_depth_test = true
+		sign.position = Vector3(0, 4.0, 0)
+		boat.add_child(sign)
+	sign.text = tr("Orders") + " (%d)" % game.orders.size()
+	sign.visible = not game.orders.is_empty()
+
+
 func open_orders() -> void:
 	hud.panel.open(tr("Merchant boat orders"), func(panel: ActionPanel) -> void:
 		panel.line(tr("The merchant boat buys whole orders for a good price."), UiStyle.MUTED, 9)
@@ -169,6 +220,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var point: Vector3 = p.ground_point(mb.position)
 	if build.active:
 		build.click(point)
+		return
+	var boat: Node3D = _merchant_boat()
+	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
+		open_orders()
 		return
 	var hit: Dictionary = p.pick_at(point, true)
 	if hit.is_empty():
@@ -475,6 +530,7 @@ func _process(delta: float) -> void:
 		_tick = 4.0
 		_refill_orders()
 		_helpers_restock()
+		_boat_sign()
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:
 		return
@@ -529,7 +585,16 @@ func _label(node: Node3D, text: String, height: float, alert: bool) -> void:
 	label.position = Vector3(0, height + (0.08 * sin(Time.get_ticks_msec() / 250.0) if alert else 0.0), 0)
 	label.text = text
 	label.modulate = Color(1.0, 0.85, 0.4) if alert else Color(1, 1, 1)
-	label.visible = not text.is_empty()
+	# (near the camera's view centre only: far labels fade out instead of piling up across the town)
+	var p: PlaceBase = place()
+	var far: float = 0.0
+	if p != null and p.camera != null:
+		var cam: Camera3D = p.get_viewport().get_camera_3d()
+		var d: float = cam.global_position.distance_to(node.global_position) if cam != null else 0.0
+		far = smoothstep(LABEL_NEAR, LABEL_FAR, d)
+	label.modulate.a = 1.0 - far
+	label.outline_modulate.a = 1.0 - far
+	label.visible = not text.is_empty() and far < 0.99
 
 
 ## The crop cards in a field grow with the crop (hidden when empty).

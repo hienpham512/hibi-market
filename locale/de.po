@@ -24,6 +24,9 @@ msgstr "Ein Helfer füllt diese Regale aus dem Lager auf."
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "Ein neuer Tag. Gestern: %d verkauft, %d銭, %d狐火"
+
 msgid "A random one of a tier:"
 msgstr "Zufällig aus einem Rang:"
 
@@ -101,6 +104,9 @@ msgstr "Zurück"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Book"
+msgstr "Buch"
 
 msgid "Breezy nights"
 msgstr "Windige Nächte"
@@ -221,6 +227,9 @@ msgstr "Dekorationen zum Aufstellen:"
 
 msgid "Ducks"
 msgstr "Enten"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "Dämmerung: Die Laternen brennen, bald kommen die Geister zum Markt."
 
 msgid "Emi"
 msgstr "Emi"
@@ -543,6 +552,9 @@ msgstr "Nacht"
 msgid "Night customers"
 msgstr "Gäste in der Nacht"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "Nacht: Geister kaufen ein und zahlen mit Kitsunebi."
+
 msgid "Nights with many trees/plants"
 msgstr "Nächte mit vielen Bäumen und Pflanzen"
 
@@ -824,6 +836,9 @@ msgstr "Dorfvorsteher Kuroda"
 
 msgid "Visits: %d"
 msgstr "Besuche: %d"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "Willkommen auf deinem Hof! Klicke auf ein Feld zum Säen und bring die Ernte zum Markt (市)."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Wenn die Brücke offen ist (Reisende)"

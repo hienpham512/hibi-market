@@ -99,6 +99,14 @@ static func _length(route: PackedVector3Array) -> float:
 	return total
 
 
+## A boat by its route's name (the merchant boat: GamePlay opens the orders from it), null if none.
+func boat(boat_name: String) -> Node3D:
+	for b: Dictionary in _boats:
+		if (b.node as Node3D).name == boat_name:
+			return b.node
+	return null
+
+
 static func _point_at(route: PackedVector3Array, d: float) -> Vector3:
 	for i: int in route.size() - 1:
 		var seg: float = route[i].distance_to(route[i + 1])

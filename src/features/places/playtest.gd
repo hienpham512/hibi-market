@@ -126,6 +126,13 @@ func run(on: Places, to_folder: String) -> void:
 	play._refill_orders()
 	game.next_order_at = 0
 	play._refill_orders()
+	play._boat_sign()
+	var boat: Node3D = play._merchant_boat()
+	if boat != null:
+		boat.visible = true
+		await _view(market, boat.position, 0.6, 0)
+		await _shot("t13a_merchant_boat")
+		_log("merchant boat at %s, sign %s" % [boat.position, (boat.get_node("OrderSign") as Label3D).text])
 	for item: Variant in (game.orders[0] as Dictionary).items:
 		game.add_item(StringName(item), int(game.orders[0].items[item]))
 	play.open_orders()
@@ -134,6 +141,23 @@ func run(on: Places, to_folder: String) -> void:
 	var filled: BackendResult = await play.ask(&"fill_order", {"order": String(game.orders[0].id)})
 	_log("order filled: %s, orders left %d" % [filled.accepted, game.orders.size()])
 	play.hud.panel.hide_panel()
+	# night: spirits come and pay kitsunebi
+	market.set_hour(21.5)
+	for item: String in ["daikon", "cabbage"]:
+		game.add_item(StringName(item), 6)
+		await play.ask(&"stock", {"store": "vegetable", "item": item, "count": 99, "level": veg.level})
+	var fox_before: int = game.fox
+	Engine.time_scale = 4.0
+	for i: int in 5:
+		var sp: CustomerProfile = market.visitors.pick_profile(true)
+		if sp != null:
+			market.visitors.spawn(sp)
+	await _wait(14.0)
+	Engine.time_scale = 1.0
+	await _view(market, Vector3(0, 0, 1.5), 0.3, 0)
+	await _shot("t13d_night_spirits")
+	_log("night: kitsunebi before %d after %d" % [fox_before, game.fox])
+	market.set_hour(10.0)
 	# the Customer Book from who came
 	market.menu.open_book()
 	await _wait(0.8)

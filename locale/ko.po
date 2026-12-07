@@ -24,6 +24,9 @@ msgstr "도우미가 창고에서 선반을 채워 줘요."
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "새로운 하루. 어제: %d개 판매, %d銭, %d狐火"
+
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
 
@@ -101,6 +104,9 @@ msgstr "뒤로"
 
 msgid "Benji"
 msgstr "벤지"
+
+msgid "Book"
+msgstr "도감"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
@@ -221,6 +227,9 @@ msgstr "놓을 수 있는 장식:"
 
 msgid "Ducks"
 msgstr "오리"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 
 msgid "Emi"
 msgstr "에미"
@@ -543,6 +552,9 @@ msgstr "밤"
 msgid "Night customers"
 msgstr "밤 손님"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "밤: 요괴들이 장을 보고 여우불로 값을 치러요."
+
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
@@ -824,6 +836,9 @@ msgstr "구로다 촌장"
 
 msgid "Visits: %d"
 msgstr "방문: %d회"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "당신의 농장에 오신 걸 환영해요! 밭을 클릭해 심고, 수확물을 시장(市)으로 가져가세요."
 
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"

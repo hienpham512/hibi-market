@@ -46,6 +46,7 @@ func _ready() -> void:
 			capture.run.call_deferred(self, arg.trim_prefix("--market-capture="))
 
 
+var water_life: WaterLife
 const TERRAIN: String = "res://data/terrain/market_world.tres"
 const W: String = "res://assets/models/world/"
 ## The boats' routes on the water (x, z points; ping-pong unless loop): the ferry across the lake, fishing boats, the
@@ -106,6 +107,7 @@ func _build_place() -> Array[Vector3]:
 	_build_river()
 	var water := WaterLife.new()
 	water.name = "WaterLife"
+	water_life = water
 	water.place = self
 	water.routes = BOAT_ROUTES
 	water.river_lanterns = true

@@ -24,6 +24,9 @@ msgstr "Помощник пополняет эти полки со склада.
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "Новый день. Вчера: продано %d, %d銭, %d狐火"
+
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
@@ -101,6 +104,9 @@ msgstr "Назад"
 
 msgid "Benji"
 msgstr "Бэндзи"
+
+msgid "Book"
+msgstr "Книга"
 
 msgid "Breezy nights"
 msgstr "Ветреные ночи"
@@ -221,6 +227,9 @@ msgstr "Украшения, которые можно поставить:"
 
 msgid "Ducks"
 msgstr "Утки"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "Сумерки: зажглись фонари, скоро на рынок придут духи."
 
 msgid "Emi"
 msgstr "Эми"
@@ -543,6 +552,9 @@ msgstr "Ночь"
 msgid "Night customers"
 msgstr "Ночные гости"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "Ночь: духи делают покупки и платят кицунэби."
+
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
@@ -824,6 +836,9 @@ msgstr "Староста Курода"
 
 msgid "Visits: %d"
 msgstr "Визиты: %d"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "Добро пожаловать на ферму! Нажмите на поле, чтобы посадить, и везите урожай на рынок (市)."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"

@@ -72,6 +72,7 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: get_tree().change_scene_to_file(path))
 		tools.add_child(b)
 	box.add_child(UiStyle.label(tr("H hides this menu"), 8, UiStyle.MUTED))
+	_panel.visible = place.game == null  # (in play this is a developer menu: H shows it)
 
 
 func _store_row(slot: BuildingSlot) -> Control:

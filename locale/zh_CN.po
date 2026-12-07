@@ -24,6 +24,9 @@ msgstr "帮手会从仓库补货。"
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "新的一天。昨天：卖出 %d 件，%d銭，%d狐火"
+
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
@@ -101,6 +104,9 @@ msgstr "返回"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Book"
+msgstr "图鉴"
 
 msgid "Breezy nights"
 msgstr "微风的夜晚"
@@ -221,6 +227,9 @@ msgstr "可放置的装饰："
 
 msgid "Ducks"
 msgstr "鸭子"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 
 msgid "Emi"
 msgstr "惠美"
@@ -543,6 +552,9 @@ msgstr "夜晚"
 msgid "Night customers"
 msgstr "夜晚的客人"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "夜晚：妖怪们来买东西，用狐火付款。"
+
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
 
@@ -824,6 +836,9 @@ msgstr "黑田村长"
 
 msgid "Visits: %d"
 msgstr "来访：%d次"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "欢迎来到你的农田！点击田地种植，收获后带到市集（市）。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"

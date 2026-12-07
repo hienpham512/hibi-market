@@ -24,6 +24,9 @@ msgstr "お手伝いさんが蔵から棚を補充してくれます。"
 msgid "A legendary guest has arrived: %s"
 msgstr "伝説のお客さまがいらっしゃいました：%s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "新しい一日。昨日：%d個売れて %d銭、%d狐火"
+
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
 
@@ -101,6 +104,9 @@ msgstr "戻る"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Book"
+msgstr "図鑑"
 
 msgid "Breezy nights"
 msgstr "そよ風の夜"
@@ -221,6 +227,9 @@ msgstr "置ける飾り："
 
 msgid "Ducks"
 msgstr "カモ"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
 
 msgid "Emi"
 msgstr "恵美"
@@ -543,6 +552,9 @@ msgstr "夜"
 msgid "Night customers"
 msgstr "夜のお客さま"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "夜：妖怪たちが買い物をし、狐火で払います。"
+
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
@@ -824,6 +836,9 @@ msgstr "黒田村長"
 
 msgid "Visits: %d"
 msgstr "来店：%d回"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "あなたの畑へようこそ！畑をクリックして植え、収穫したら市へ持って行きましょう。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"

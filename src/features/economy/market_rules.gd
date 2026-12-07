@@ -172,9 +172,11 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if night:
 		paid = maxi(1, int(round(item.fox_price() * spend)))
 		game.fox += paid
+		game.fox_today += paid
 	else:
 		paid = maxi(1, int(round(item.price * spend)))
 		game.coins += paid
+		game.earned_today += paid
 	game.add_xp(1)
 	game.sold_today += 1
 	game.record(&"sell")

@@ -68,7 +68,8 @@ func _ready() -> void:
 	add_child(switch_ui)
 	curtain = NorenCurtain.new()
 	add_child(curtain)
-	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") else &"market"
+	var fresh: bool = not scripted and game.goals_done.is_empty() and game.goal_progress.is_empty()
+	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") or fresh else &"market"
 	_show(first)
 	if not scripted and not skip_title:
 		title = TitleOverlay.new()
@@ -141,6 +142,8 @@ func _start() -> void:
 		title = null
 	hud.visible = true
 	switch_ui.visible = true
+	if game.goals_done.is_empty() and game.goal_progress.is_empty():  # (a new game: a word of welcome)
+		hud.toast(tr("Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."))
 
 
 func _process(delta: float) -> void:

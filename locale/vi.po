@@ -24,6 +24,9 @@ msgstr "Có người phụ bày hàng từ nhà kho."
 msgid "A legendary guest has arrived: %s"
 msgstr "Một vị khách huyền thoại đã đến: %s"
 
+msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
+msgstr "Ngày mới. Hôm qua: bán %d món, %d銭, %d狐火"
+
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
 
@@ -101,6 +104,9 @@ msgstr "Quay lại"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Book"
+msgstr "Sổ"
 
 msgid "Breezy nights"
 msgstr "Những đêm gió nhẹ"
@@ -221,6 +227,9 @@ msgstr "Đồ trang trí để đặt:"
 
 msgid "Ducks"
 msgstr "Vịt"
+
+msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
+msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
 msgid "Emi"
 msgstr "Emi"
@@ -543,6 +552,9 @@ msgstr "Ban đêm"
 msgid "Night customers"
 msgstr "Khách ban đêm"
 
+msgid "Night: spirits shop now and pay in kitsunebi."
+msgstr "Đêm: yêu quái đi chợ và trả bằng hồ hỏa."
+
 msgid "Nights with many trees/plants"
 msgstr "Những đêm có nhiều cây cối"
 
@@ -824,6 +836,9 @@ msgstr "Trưởng làng Kuroda"
 
 msgid "Visits: %d"
 msgstr "Lượt ghé: %d"
+
+msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
+msgstr "Chào mừng đến trang trại! Bấm vào ruộng để trồng, rồi mang mùa màng ra chợ (市)."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"

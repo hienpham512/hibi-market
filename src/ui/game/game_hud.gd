@@ -8,6 +8,7 @@ signal storehouse_pressed
 signal shop_pressed
 signal build_pressed
 signal orders_pressed
+signal book_pressed
 
 var game: GameState
 var panel: ActionPanel
@@ -54,7 +55,7 @@ func _ready() -> void:
 	tools.offset_left = 12
 	tools.offset_top = -46
 	add_child(tools)
-	for pair: Array in [[tr("Storehouse"), storehouse_pressed], [tr("Orders"), orders_pressed], [tr("Shop"), shop_pressed],
+	for pair: Array in [[tr("Storehouse"), storehouse_pressed], [tr("Orders"), orders_pressed], [tr("Book"), book_pressed], [tr("Shop"), shop_pressed],
 			[tr("Build (G)"), build_pressed]]:
 		var b: Button = UiStyle.button(pair[0], 11)
 		b.focus_mode = Control.FOCUS_NONE
@@ -104,7 +105,7 @@ func _process(delta: float) -> void:
 ## A short message at the top (a refusal's reason, a level up).
 func toast(text: String) -> void:
 	_toast.text = text
-	_toast_t = 2.6
+	_toast_t = clampf(1.6 + text.length() * 0.06, 2.6, 7.0)  # (long words of welcome stay longer)
 
 
 ## A lasting hint (build mode's keys); empty hides it.

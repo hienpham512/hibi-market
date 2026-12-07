@@ -519,3 +519,7 @@ The owner: "continue, don't stop, finish the game". The pieces that make the fir
   recordings exist; played only after an accepted answer (rule 7).
 - **Title screen**: Continue / New game / Settings (language, volumes, reduce motion) / Quit, the market turning
   behind. Scripted captures and playtests save to `user://test_saves/` and never touch the player's save.
+- (D68, same day) The merchant boat in the port carries a sign "Orders (n)" and opens the orders when clicked; the
+  market's developer menu (time buttons, character tools) is hidden in play (H shows it) and the HUD has a Book
+  button; a new game starts at the farm with a word of welcome; dusk and night say the spirits are coming; dawn
+  sums up the day before (sold, coins, kitsunebi). Labels over fields and stores fade out beyond 34–48 m.
