@@ -449,3 +449,22 @@ and the market both kept, one shown at a time; the 畑 / 市 plaques at the top,
 (a fade with reduced motion), each place keeping its camera and life (world.md 3.1). The hidden place is taken out
 of the tree; game systems (Milestone 2) will live outside the places. Layout types are shared by both places
 (PlaceLayout, BuildingSlot, PlacePiece; PlaceBase; PlaceMenu). (The owner for what; Claude for how.)
+
+## D65 — The big world: terrain, water, forests, far mountains, a waterfall (7 Dec)
+The owner: "make the market bigger, around the lake with the river and a port to the sea, forest and mountains
+behind; the farm with a lake, the sea, mountains, a waterfall, a bigger map; cozy, mysterious, spiritual,
+beautiful" (Hibi Town's map and Oboro's mood as references; Oboro mood only, D24). Each place now stands in a
+**WorldTerrain** (`src/world/terrain/`, data `data/terrain/<place>_world.tres`): a height field from a few shapes
+(playable flats kept at street level, hills, mountains, lake basins, river and channel cuts, the sea beyond a
+coast, cliffs), one mesh with the ground shader's terrain colours (sand at the water, wet sand under it, rock on
+steep faces, forest floor, cool peaks). One water level everywhere: the river's flowing water along the river
+street, calm lake water elsewhere (data/water/lake.tres), out to the horizon; the water's depth bands show over
+the real beds. **WorldForest**: thousands of painted trees (two shapes, MultiMesh, own greens, a little sway) on
+the hills and mountains, off the playable areas. **WorldBackdrop**: three rings of far ranges paling with
+distance, snow on the tallest, a lone snow-capped volcano, a gap toward the sea. **Depth fog** for the big places
+(clear near, misty far). The market: the river runs on into a mirror lake (islet shrine, torii in the water, pier,
+boardwalk, tea house on stilts), a channel to the sea and a port (quay, warehouses, lighthouse, a sengoku ship),
+a beach. The farm: a cliff and **waterfall** behind it, the stream cut into the land past the water wheel down to
+a lake, the sea beyond. Boats on the water (WaterLife): the ferry, fishing boats, the merchant boat from the sea,
+lantern boats at night. The camera tilts toward the horizon when zoomed out (a panorama at the farthest zoom) and
+keeps above the land. (The owner for what; Claude for how.)

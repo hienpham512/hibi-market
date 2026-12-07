@@ -23,6 +23,7 @@ const WILLOW: String = "res://assets/models/nature_willow_a.glb"
 ## Willows on the river street, leaning out over the water (world.md): (x, z, yaw).
 const WILLOWS: Array[Vector3] = [Vector3(-6.4, 5.1, 0.15), Vector3(8.4, 5.2, -0.3)]
 const RIVER_MATERIAL: String = "res://data/water/river.tres"
+const LAKE_MATERIAL: String = "res://data/water/lake.tres"
 const LANTERN_REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern_reflection.gdshader")
 ## Lanterns this close to the near bank (metres, on the land side) light the water.
 const REFLECTION_REACH: float = 2.5
@@ -64,6 +65,8 @@ var fast: bool = false
 var _hud: Label
 ## The ground's material (a scene on the look-dev sets its plaza or street).
 var ground_material: ShaderMaterial
+## The land and water bed of a big place (null: the look-dev's flat strips and river trough).
+var terrain: WorldTerrain
 
 
 func _ready() -> void:
@@ -124,6 +127,20 @@ func _build_characters() -> void:
 	for character: MarketCharacter in [customer, customer_male, spirit]:
 		add_child(character)
 		character.walk(character.waypoints)
+
+
+## Where the river street's embankment modules go (x of each 8 m module; the one at 0 has the steps).
+func _embankment_xs() -> Array[float]:
+	return EMBANKMENT_MODULES
+
+
+## Where grass tufts grow, and how many.
+func _grass_area() -> Rect2:
+	return Rect2(-22, -18, 44, 38)
+
+
+func _grass_count() -> int:
+	return GRASS_COUNT
 
 
 ## The ground's strips along Z (from, to): this side of the river and the far bank (the farm has no river).
@@ -249,6 +266,10 @@ func _build_ground() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = GROUND_SHADER
 	ground_material = material
+	terrain = _terrain()
+	if terrain != null:
+		_build_terrain(material)
+		return
 	# the land on this side of the river, and the far bank's land beyond it
 	for strip: Vector2 in _ground_strips():
 		var plane := PlaneMesh.new()
@@ -268,11 +289,13 @@ func _build_ground() -> void:
 ## stall), a grassy far bank, a riverbed that deepens toward the middle (so the
 ## water shows its colour bands) and the stylized water surface.
 func _build_river() -> void:
-	for x: float in EMBANKMENT_MODULES:
+	for x: float in _embankment_xs():
 		_place(EMBANKMENT_STEPS if is_zero_approx(x) else EMBANKMENT, Vector3(x, 0, RIVER_NEAR_Z), 0.0)
 		_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
 	for willow: Vector3 in WILLOWS:
 		_place(WILLOW, Vector3(willow.x, 0, willow.y), willow.z)
+	if terrain != null:  # (the terrain is the river's bed, its water is the world's water)
+		return
 	var bed := MeshInstance3D.new()
 	bed.name = "RiverBed"
 	bed.mesh = river_bed_mesh(RIVER_NEAR_Z, RIVER_FAR_Z, RIVER_HALF_LENGTH)
@@ -294,6 +317,67 @@ func _build_river() -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water.position = Vector3(0, WATER_LEVEL, (RIVER_NEAR_Z + RIVER_FAR_Z) / 2.0)
 	add_child(water)
+
+
+## The terrain (land and water beds) and the water over it: the river's flowing water along the river street, calm
+## lake water everywhere else (the land rises out of it).
+func _build_terrain(material: ShaderMaterial) -> void:
+	material.set_shader_parameter(&"terrain", true)
+	material.set_shader_parameter(&"water_level", WATER_LEVEL)
+	var land := MeshInstance3D.new()
+	land.name = "Terrain"
+	land.mesh = terrain.build_mesh()
+	land.material_override = material
+	add_child(land)
+	var lake_material := load(LAKE_MATERIAL) as Material
+	var x0: float = terrain.centre.x - terrain.size.x / 2.0
+	var x1: float = terrain.centre.x + terrain.size.x / 2.0
+	var z0: float = terrain.centre.y - terrain.size.y / 2.0
+	var z1: float = terrain.centre.y + terrain.size.y / 2.0
+	# the water reaches the horizon beyond the land (a ring of big planes around the terrain's own)
+	for far: Rect2 in [Rect2(x0 - 2000.0, z0 - 2000.0, 4000.0 + x1 - x0, 2000.0), Rect2(x0 - 2000.0, z1, 4000.0 + x1 - x0, 2000.0),
+			Rect2(x0 - 2000.0, z0, 2000.0, z1 - z0), Rect2(x1, z0, 2000.0, z1 - z0)]:
+		var sea := MeshInstance3D.new()
+		sea.name = "FarWater"
+		var plane := PlaneMesh.new()
+		plane.size = far.size
+		sea.mesh = plane
+		sea.material_override = lake_material
+		sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sea.position = Vector3(far.get_center().x, WATER_LEVEL, far.get_center().y)
+		add_child(sea)
+	var river := _river_rect()
+	var pieces: Array[Array] = [[Rect2(x0, z0, x1 - x0, river.position.y - z0), lake_material],
+		[Rect2(x0, river.end.y, x1 - x0, z1 - river.end.y), lake_material],
+		[Rect2(x0, river.position.y, river.position.x - x0, river.size.y), lake_material],
+		[Rect2(river.end.x, river.position.y, x1 - river.end.x, river.size.y), lake_material]]
+	if river.has_area():
+		pieces.append([river, load(RIVER_MATERIAL) as Material])
+	for piece: Array in pieces:
+		var r: Rect2 = piece[0]
+		if not r.has_area():
+			continue
+		var water := MeshInstance3D.new()
+		water.name = "Water"
+		var plane := PlaneMesh.new()
+		plane.size = r.size
+		plane.subdivide_width = clampi(int(r.size.x / 4.0), 1, 80)
+		plane.subdivide_depth = clampi(int(r.size.y / 4.0), 1, 80)
+		water.mesh = plane
+		water.material_override = piece[1]
+		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		water.position = Vector3(r.get_center().x, WATER_LEVEL, r.get_center().y)
+		add_child(water)
+
+
+## Where the river's flowing water is (x, z rectangle); none for a place without the river street.
+func _river_rect() -> Rect2:
+	return Rect2()
+
+
+## The land of a big place (null: the look-dev's flat ground).
+func _terrain() -> WorldTerrain:
+	return null
 
 
 ## Painted light streaks on the water below the lanterns near the bank.
@@ -361,13 +445,22 @@ func _build_grass() -> void:
 	rng.seed = 7
 	var transforms: Array[Transform3D] = []
 	var no_grass: Array[Rect2] = _no_grass()
-	while transforms.size() < GRASS_COUNT:
-		var p := Vector2(rng.randf_range(-22, 22), rng.randf_range(-18, 20))
+	var area: Rect2 = _grass_area()
+	var wanted: int = _grass_count()
+	var tries: int = 0
+	while transforms.size() < wanted and tries < wanted * 6:
+		tries += 1
+		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 		if no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
 			continue
 		var s: float = rng.randf_range(0.7, 1.3)
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s))
-		transforms.append(Transform3D(basis, Vector3(p.x, 0, p.y)))
+		var y: float = 0.0
+		if terrain != null:
+			y = terrain.height(p.x, p.y)
+			if y < WATER_LEVEL + 0.45 or terrain.slope(p.x, p.y) > 0.45:
+				continue
+		transforms.append(Transform3D(basis, Vector3(p.x, y, p.y)))
 	multimesh.instance_count = transforms.size()
 	for i: int in transforms.size():
 		multimesh.set_instance_transform(i, transforms[i])

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlaceLayout" load_steps=68 format=3]
+[gd_resource type="Resource" script_class="PlaceLayout" load_steps=156 format=3]
 
 [ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]
 [ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]
@@ -16,18 +16,36 @@
 [ext_resource type="PackedScene" path="res://assets/models/world/store_tea_lv3.glb" id="11_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/store_tea_lv4.glb" id="12_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/hero_market_gate.glb" id="13_m"]
-[ext_resource type="PackedScene" path="res://assets/models/prop_toro_a.glb" id="14_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/prop_andon_a.glb" id="15_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/bench_wood_a.glb" id="16_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/bench_wood_a.glb" id="14_m"]
+[ext_resource type="PackedScene" path="res://assets/models/nature_willow_a.glb" id="15_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/tree_sakura_a.glb" id="16_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/bench_felt_a.glb" id="17_m"]
-[ext_resource type="PackedScene" path="res://assets/models/tree_keyaki_a.glb" id="18_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/tree_sakura_a.glb" id="19_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/tree_pine_a.glb" id="20_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/nature_bamboo_a.glb" id="21_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/nature_rocks_a.glb" id="22_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/water_mooring_post_a.glb" id="23_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/boat_rowboat_a.glb" id="24_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/river_railing_a.glb" id="25_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/pier_straight_a.glb" id="18_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/pier_end_platform.glb" id="19_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hero_islet_shrine.glb" id="20_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hero_water_torii.glb" id="21_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hero_tea_house_stilts.glb" id="22_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/boardwalk_a.glb" id="23_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hero_arched_bridge.glb" id="24_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hero_pagoda_a.glb" id="25_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/temple_bell_tower_a.glb" id="26_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/tree_pine_a.glb" id="27_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/shrine_torii_path_a.glb" id="28_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/nature_bamboo_a.glb" id="29_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/port_quay_a.glb" id="30_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/store_warehouse_tonya.glb" id="31_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/port_lighthouse_a.glb" id="32_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/ship_sengoku_a.glb" id="33_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/port_bollard_a.glb" id="34_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/store_beach_stall_lv2.glb" id="35_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/beach_parasol_a.glb" id="36_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/beach_driftwood_a.glb" id="37_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/river_railing_a.glb" id="38_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/prop_andon_a.glb" id="39_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/water_mooring_post_a.glb" id="40_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/boat_rowboat_a.glb" id="41_m"]
+[ext_resource type="PackedScene" path="res://assets/models/prop_toro_a.glb" id="42_m"]
+[ext_resource type="PackedScene" path="res://assets/models/tree_keyaki_a.glb" id="43_m"]
 
 [sub_resource type="Resource" id="store_vegetable"]
 script = ExtResource("s_store")
@@ -60,260 +78,754 @@ yaw_degrees = 0.0
 script = ExtResource("s_piece")
 model = ExtResource("13_m")
 kind = 4
-position = Vector3(-12.5, 0, 3.65)
-yaw_degrees = 90.0
+position = Vector3(-12.5, 0.0, 3.65)
+yaw_degrees = 90
 
 [sub_resource type="Resource" id="piece_1"]
 script = ExtResource("s_piece")
 model = ExtResource("14_m")
-kind = 3
-position = Vector3(-11.6, 0, 1.2)
-yaw_degrees = 0.0
+kind = 1
+position = Vector3(26.87, 0.0, -47.8)
+yaw_degrees = -94.7
 
 [sub_resource type="Resource" id="piece_2"]
 script = ExtResource("s_piece")
-model = ExtResource("14_m")
-kind = 3
-position = Vector3(-13.4, 0, 1.2)
-yaw_degrees = 0.0
+model = ExtResource("15_m")
+kind = 5
+position = Vector3(23.04, 0.0, -38.52)
+yaw_degrees = 340.2
 
 [sub_resource type="Resource" id="piece_3"]
 script = ExtResource("s_piece")
-model = ExtResource("15_m")
-kind = 3
-position = Vector3(-9.0, 0, 5.3)
-yaw_degrees = 0.0
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(14.64, 0.0, -31.52)
+yaw_degrees = -141.6
 
 [sub_resource type="Resource" id="piece_4"]
 script = ExtResource("s_piece")
-model = ExtResource("15_m")
-kind = 3
-position = Vector3(-2.4, 0, 5.3)
-yaw_degrees = 0.0
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(3.35, 0.0, -28.17)
+yaw_degrees = 110.8
 
 [sub_resource type="Resource" id="piece_5"]
 script = ExtResource("s_piece")
-model = ExtResource("15_m")
-kind = 3
-position = Vector3(2.4, 0, 5.3)
-yaw_degrees = 0.0
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(-8.61, 0.0, -29.15)
+yaw_degrees = 157.6
 
 [sub_resource type="Resource" id="piece_6"]
 script = ExtResource("s_piece")
 model = ExtResource("15_m")
-kind = 3
-position = Vector3(9.5, 0, 5.3)
-yaw_degrees = 0.0
+kind = 5
+position = Vector3(-18.86, 0.0, -34.26)
+yaw_degrees = 349.7
 
 [sub_resource type="Resource" id="piece_7"]
 script = ExtResource("s_piece")
-model = ExtResource("15_m")
-kind = 3
-position = Vector3(-3.25, 0, 2.4)
-yaw_degrees = 0.0
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(-25.37, 0.0, -42.48)
+yaw_degrees = 106.5
 
 [sub_resource type="Resource" id="piece_8"]
 script = ExtResource("s_piece")
-model = ExtResource("15_m")
-kind = 3
-position = Vector3(3.25, 0, 2.4)
-yaw_degrees = 0.0
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(-26.87, 0.0, -52.2)
+yaw_degrees = 232.8
 
 [sub_resource type="Resource" id="piece_9"]
 script = ExtResource("s_piece")
-model = ExtResource("16_m")
+model = ExtResource("14_m")
 kind = 1
-position = Vector3(-4.2, 0, 5.15)
-yaw_degrees = 0.0
+position = Vector3(-23.04, 0.0, -61.48)
+yaw_degrees = 63.5
 
 [sub_resource type="Resource" id="piece_10"]
 script = ExtResource("s_piece")
-model = ExtResource("16_m")
-kind = 1
-position = Vector3(4.4, 0, 5.15)
-yaw_degrees = 0.0
+model = ExtResource("15_m")
+kind = 5
+position = Vector3(-14.64, 0.0, -68.48)
+yaw_degrees = 317.3
 
 [sub_resource type="Resource" id="piece_11"]
 script = ExtResource("s_piece")
-model = ExtResource("16_m")
+model = ExtResource("14_m")
 kind = 1
-position = Vector3(11.2, 0, 5.15)
-yaw_degrees = 0.0
+position = Vector3(-3.35, 0.0, -71.83)
+yaw_degrees = 8.7
 
 [sub_resource type="Resource" id="piece_12"]
 script = ExtResource("s_piece")
-model = ExtResource("17_m")
-kind = 1
-position = Vector3(-10.0, 0, 2.6)
-yaw_degrees = 90.0
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(8.61, 0.0, -70.85)
+yaw_degrees = 4.3
 
 [sub_resource type="Resource" id="piece_13"]
 script = ExtResource("s_piece")
-model = ExtResource("18_m")
-kind = 5
-position = Vector3(-3.3, 0, -3.6)
-yaw_degrees = 0.4
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(18.86, 0.0, -65.74)
+yaw_degrees = -50.1
 
 [sub_resource type="Resource" id="piece_14"]
 script = ExtResource("s_piece")
-model = ExtResource("18_m")
+model = ExtResource("15_m")
 kind = 5
-position = Vector3(3.4, 0, -4.2)
-yaw_degrees = 2.1
+position = Vector3(25.37, 0.0, -57.52)
+yaw_degrees = 312.8
 
 [sub_resource type="Resource" id="piece_15"]
 script = ExtResource("s_piece")
-model = ExtResource("18_m")
-kind = 5
-position = Vector3(11.5, 0, -1.5)
-yaw_degrees = 1.0
+model = ExtResource("17_m")
+kind = 1
+position = Vector3(12, 0.0, -28.6)
+yaw_degrees = 180
 
 [sub_resource type="Resource" id="piece_16"]
 script = ExtResource("s_piece")
 model = ExtResource("18_m")
-kind = 5
-position = Vector3(-10.5, 0, -2.2)
-yaw_degrees = 3.0
+kind = 0
+position = Vector3(10, -0.75, -35.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_17"]
 script = ExtResource("s_piece")
-model = ExtResource("19_m")
-kind = 5
-position = Vector3(-9.4, 0, 0.4)
-yaw_degrees = 20.0
+model = ExtResource("18_m")
+kind = 0
+position = Vector3(10, -0.75, -43.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_18"]
 script = ExtResource("s_piece")
-model = ExtResource("20_m")
-kind = 5
-position = Vector3(14.2, 0, 2.2)
-yaw_degrees = 0.0
+model = ExtResource("19_m")
+kind = 0
+position = Vector3(10, -0.75, -49.5)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_19"]
 script = ExtResource("s_piece")
-model = ExtResource("21_m")
-kind = 5
-position = Vector3(9.8, 0, -3.6)
-yaw_degrees = 0.0
+model = ExtResource("20_m")
+kind = 0
+position = Vector3(-6, -0.75, -56)
+yaw_degrees = 20
 
 [sub_resource type="Resource" id="piece_20"]
 script = ExtResource("s_piece")
 model = ExtResource("21_m")
-kind = 5
-position = Vector3(-13.8, 0, -3.2)
-yaw_degrees = 60.0
+kind = 0
+position = Vector3(-4, -0.75, -36.5)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_21"]
 script = ExtResource("s_piece")
 model = ExtResource("22_m")
 kind = 0
-position = Vector3(12.4, 0, 3.1)
-yaw_degrees = 30.0
+position = Vector3(20, -0.75, -58)
+yaw_degrees = -60
 
 [sub_resource type="Resource" id="piece_22"]
 script = ExtResource("s_piece")
-model = ExtResource("22_m")
+model = ExtResource("23_m")
 kind = 0
-position = Vector3(-6.2, 0, -3.4)
-yaw_degrees = 200.0
+position = Vector3(-14, -0.75, -73.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_23"]
 script = ExtResource("s_piece")
 model = ExtResource("23_m")
 kind = 0
-position = Vector3(1.7, 0, 5.95)
-yaw_degrees = 0.0
+position = Vector3(-10, -0.75, -73.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_24"]
 script = ExtResource("s_piece")
-model = ExtResource("24_m")
+model = ExtResource("23_m")
 kind = 0
-position = Vector3(1.2, -0.73, 7.1)
-yaw_degrees = 8.0
+position = Vector3(-6, -0.75, -73.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_25"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(-11.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("23_m")
+kind = 0
+position = Vector3(-2, -0.75, -73.0)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_26"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(-9.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("24_m")
+kind = 0
+position = Vector3(20, 0.0, 9.25)
+yaw_degrees = 90
 
 [sub_resource type="Resource" id="piece_27"]
 script = ExtResource("s_piece")
 model = ExtResource("25_m")
-kind = 2
-position = Vector3(-7.0, 0, 5.72)
-yaw_degrees = 0.0
+kind = 0
+position = Vector3(17, 0.0, -134)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_28"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(-5.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("26_m")
+kind = 0
+position = Vector3(-15, 0.0, -130)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_29"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(-3.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(-22, 0.0, -118)
+yaw_degrees = 209.5
 
 [sub_resource type="Resource" id="piece_30"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(3.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(22, 0.0, -120)
+yaw_degrees = 126.7
 
 [sub_resource type="Resource" id="piece_31"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(5.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(-20, 0.0, -146)
+yaw_degrees = 234.0
 
 [sub_resource type="Resource" id="piece_32"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(7.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(20, 0.0, -148)
+yaw_degrees = 145.4
 
 [sub_resource type="Resource" id="piece_33"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(9.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(-9, 0.0, -118)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_34"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
-kind = 2
-position = Vector3(11.0, 0, 5.72)
-yaw_degrees = 0.0
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(9, 0.0, -119)
+yaw_degrees = 0
 
 [sub_resource type="Resource" id="piece_35"]
 script = ExtResource("s_piece")
-model = ExtResource("25_m")
+model = ExtResource("28_m")
+kind = 0
+position = Vector3(76, 0.0, -48)
+yaw_degrees = -90
+
+[sub_resource type="Resource" id="piece_36"]
+script = ExtResource("s_piece")
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(86, 0.0, -40)
+yaw_degrees = 219.6
+
+[sub_resource type="Resource" id="piece_37"]
+script = ExtResource("s_piece")
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(94, 0.0, -58)
+yaw_degrees = 248.2
+
+[sub_resource type="Resource" id="piece_38"]
+script = ExtResource("s_piece")
+model = ExtResource("27_m")
+kind = 5
+position = Vector3(78, 0.0, -58)
+yaw_degrees = 161.8
+
+[sub_resource type="Resource" id="piece_39"]
+script = ExtResource("s_piece")
+model = ExtResource("29_m")
+kind = 5
+position = Vector3(98, 0.0, -38)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_40"]
+script = ExtResource("s_piece")
+model = ExtResource("30_m")
+kind = 0
+position = Vector3(78.1, -0.75, 60.8)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_41"]
+script = ExtResource("s_piece")
+model = ExtResource("30_m")
+kind = 0
+position = Vector3(84.5, -0.75, 56.0)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_42"]
+script = ExtResource("s_piece")
+model = ExtResource("30_m")
+kind = 0
+position = Vector3(90.9, -0.75, 51.2)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_43"]
+script = ExtResource("s_piece")
+model = ExtResource("30_m")
+kind = 0
+position = Vector3(97.3, -0.75, 46.4)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_44"]
+script = ExtResource("s_piece")
+model = ExtResource("31_m")
+kind = 0
+position = Vector3(76.2, 0.0, 51.6)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_45"]
+script = ExtResource("s_piece")
+model = ExtResource("31_m")
+kind = 0
+position = Vector3(84.2, 0.0, 45.6)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_46"]
+script = ExtResource("s_piece")
+model = ExtResource("31_m")
+kind = 0
+position = Vector3(92.2, 0.0, 39.6)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_47"]
+script = ExtResource("s_piece")
+model = ExtResource("32_m")
+kind = 3
+position = Vector3(70.2, 0.0, 63.6)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_48"]
+script = ExtResource("s_piece")
+model = ExtResource("33_m")
+kind = 0
+position = Vector3(94.4, -0.75, 59.2)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_49"]
+script = ExtResource("s_piece")
+model = ExtResource("34_m")
+kind = 0
+position = Vector3(78.5, 0.0, 58.0)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_50"]
+script = ExtResource("s_piece")
+model = ExtResource("34_m")
+kind = 0
+position = Vector3(84.9, 0.0, 53.2)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_51"]
+script = ExtResource("s_piece")
+model = ExtResource("34_m")
+kind = 0
+position = Vector3(91.3, 0.0, 48.4)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_52"]
+script = ExtResource("s_piece")
+model = ExtResource("35_m")
+kind = 0
+position = Vector3(55.6, 0.0, 70.8)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_53"]
+script = ExtResource("s_piece")
+model = ExtResource("36_m")
+kind = 0
+position = Vector3(60.6, 0.0, 70.8)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_54"]
+script = ExtResource("s_piece")
+model = ExtResource("36_m")
+kind = 0
+position = Vector3(63.5, 0.0, 68.0)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_55"]
+script = ExtResource("s_piece")
+model = ExtResource("37_m")
+kind = 0
+position = Vector3(66.8, 0.0, 67.4)
+yaw_degrees = 36.9
+
+[sub_resource type="Resource" id="piece_56"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
 kind = 2
-position = Vector3(13.0, 0, 5.72)
-yaw_degrees = 0.0
+position = Vector3(-39.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_57"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-37.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_58"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-35.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_59"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-33.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_60"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-31.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_61"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-29.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_62"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-27.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_63"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-25.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_64"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-11.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_65"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-9.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_66"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-7.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_67"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-5.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_68"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(-3.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_69"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(3.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_70"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(5.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_71"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(7.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_72"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(9.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_73"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(11.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_74"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(13.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_75"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(23.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_76"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(25.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_77"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(27.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_78"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(29.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_79"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(31.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_80"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(33.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_81"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(35.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_82"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(37.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_83"]
+script = ExtResource("s_piece")
+model = ExtResource("38_m")
+kind = 2
+position = Vector3(39.0, 0.0, 5.72)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_84"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(-50, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_85"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(-30, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_86"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(-2.4, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_87"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(2.4, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_88"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(30, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_89"]
+script = ExtResource("s_piece")
+model = ExtResource("39_m")
+kind = 3
+position = Vector3(50, 0.0, 5.3)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_90"]
+script = ExtResource("s_piece")
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(-20, 0.0, 5.15)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_91"]
+script = ExtResource("s_piece")
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(32, 0.0, 5.15)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_92"]
+script = ExtResource("s_piece")
+model = ExtResource("14_m")
+kind = 1
+position = Vector3(46, 0.0, 5.15)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_93"]
+script = ExtResource("s_piece")
+model = ExtResource("40_m")
+kind = 0
+position = Vector3(1.7, 0.0, 5.95)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_94"]
+script = ExtResource("s_piece")
+model = ExtResource("41_m")
+kind = 0
+position = Vector3(1.2, -0.73, 7.1)
+yaw_degrees = 8.0
+
+[sub_resource type="Resource" id="piece_95"]
+script = ExtResource("s_piece")
+model = ExtResource("42_m")
+kind = 3
+position = Vector3(-11.6, 0.0, 1.2)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_96"]
+script = ExtResource("s_piece")
+model = ExtResource("42_m")
+kind = 3
+position = Vector3(-13.4, 0.0, 1.2)
+yaw_degrees = 0
+
+[sub_resource type="Resource" id="piece_97"]
+script = ExtResource("s_piece")
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(-51.46, 0.0, -9.21)
+yaw_degrees = 149.4
+
+[sub_resource type="Resource" id="piece_98"]
+script = ExtResource("s_piece")
+model = ExtResource("43_m")
+kind = 5
+position = Vector3(-43.62, 0.0, -8.38)
+yaw_degrees = 265.4
+
+[sub_resource type="Resource" id="piece_99"]
+script = ExtResource("s_piece")
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(-33.59, 0.0, -9.16)
+yaw_degrees = 275.2
+
+[sub_resource type="Resource" id="piece_100"]
+script = ExtResource("s_piece")
+model = ExtResource("43_m")
+kind = 5
+position = Vector3(-24.32, 0.0, -9.31)
+yaw_degrees = 237.2
+
+[sub_resource type="Resource" id="piece_101"]
+script = ExtResource("s_piece")
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(-16.29, 0.0, -8.8)
+yaw_degrees = 45.0
+
+[sub_resource type="Resource" id="piece_102"]
+script = ExtResource("s_piece")
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(20.17, 0.0, -8.51)
+yaw_degrees = 293.0
+
+[sub_resource type="Resource" id="piece_103"]
+script = ExtResource("s_piece")
+model = ExtResource("43_m")
+kind = 5
+position = Vector3(28.18, 0.0, -9.12)
+yaw_degrees = 157.0
+
+[sub_resource type="Resource" id="piece_104"]
+script = ExtResource("s_piece")
+model = ExtResource("16_m")
+kind = 5
+position = Vector3(37.79, 0.0, -8.58)
+yaw_degrees = 136.2
+
+[sub_resource type="Resource" id="piece_105"]
+script = ExtResource("s_piece")
+model = ExtResource("43_m")
+kind = 5
+position = Vector3(46.67, 0.0, -8.35)
+yaw_degrees = 286.0
 
 [resource]
 script = ExtResource("s_layout")
 buildings = Array[ExtResource("s_store")]([SubResource("store_vegetable"), SubResource("store_sweets"), SubResource("store_tea")])
-pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35")])
-street = Rect2(-14.5, 2.9, 30.0, 3.0)
+pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35"), SubResource("piece_36"), SubResource("piece_37"), SubResource("piece_38"), SubResource("piece_39"), SubResource("piece_40"), SubResource("piece_41"), SubResource("piece_42"), SubResource("piece_43"), SubResource("piece_44"), SubResource("piece_45"), SubResource("piece_46"), SubResource("piece_47"), SubResource("piece_48"), SubResource("piece_49"), SubResource("piece_50"), SubResource("piece_51"), SubResource("piece_52"), SubResource("piece_53"), SubResource("piece_54"), SubResource("piece_55"), SubResource("piece_56"), SubResource("piece_57"), SubResource("piece_58"), SubResource("piece_59"), SubResource("piece_60"), SubResource("piece_61"), SubResource("piece_62"), SubResource("piece_63"), SubResource("piece_64"), SubResource("piece_65"), SubResource("piece_66"), SubResource("piece_67"), SubResource("piece_68"), SubResource("piece_69"), SubResource("piece_70"), SubResource("piece_71"), SubResource("piece_72"), SubResource("piece_73"), SubResource("piece_74"), SubResource("piece_75"), SubResource("piece_76"), SubResource("piece_77"), SubResource("piece_78"), SubResource("piece_79"), SubResource("piece_80"), SubResource("piece_81"), SubResource("piece_82"), SubResource("piece_83"), SubResource("piece_84"), SubResource("piece_85"), SubResource("piece_86"), SubResource("piece_87"), SubResource("piece_88"), SubResource("piece_89"), SubResource("piece_90"), SubResource("piece_91"), SubResource("piece_92"), SubResource("piece_93"), SubResource("piece_94"), SubResource("piece_95"), SubResource("piece_96"), SubResource("piece_97"), SubResource("piece_98"), SubResource("piece_99"), SubResource("piece_100"), SubResource("piece_101"), SubResource("piece_102"), SubResource("piece_103"), SubResource("piece_104"), SubResource("piece_105")])
+street = Rect2(-14.5, 2.9, 30, 3)
 walk_z = 4.1
 gate_point = Vector3(-15.5, 0, 4.0)
 camera_start = Vector3(-1.0, 0, 2.4)
-no_grass = Array[Rect2]([Rect2(-10.5, -2.0, 21.0, 5.0), Rect2(-14.0, 0.2, 3.5, 6.0)])
+no_grass = Array[Rect2]([Rect2(-58, -100, 116, 106), Rect2(-26, -152, 52, 38), Rect2(70, -66, 32, 36)])
+streets = Array[Rect2]([Rect2(-58, 1.8, 116, 4.2), Rect2(-58, -22, 116, 4), Rect2(-58, -90, 116, 4), Rect2(-46, -90, 4, 92), Rect2(42, -90, 4, 92), Rect2(-46, -52, 16, 4), Rect2(30, -52, 16, 4), Rect2(-2, -88, 4, 13), Rect2(-2, -104, 4, 16), Rect2(-2, -150, 4, 40), Rect2(46, -50, 14, 4), Rect2(66, -50, 22, 4), Rect2(-60, -50, 14, 4), Rect2(-100, -50, 34, 4), Rect2(-58, 14.5, 116, 3.5), Rect2(58, 14.5, 26, 4), Rect2(80, 30, 34, 22)])
+plaza = Vector4(0.0, -50.0, 31.0, 26.0)
+walk_points = PackedVector2Array(-56.00, 4.00, -48.00, 4.00, -40.00, 4.00, -32.00, 4.00, -24.00, 4.00, -16.00, 4.00, -8.00, 4.00, 0.00, 4.00, 8.00, 4.00, 16.00, 4.00, 24.00, 4.00, 32.00, 4.00, 40.00, 4.00, 48.00, 4.00, 56.00, 4.00, -56.00, -20.00, -48.00, -20.00, -40.00, -20.00, -32.00, -20.00, -24.00, -20.00, -16.00, -20.00, -8.00, -20.00, 0.00, -20.00, 8.00, -20.00, 16.00, -20.00, 24.00, -20.00, 32.00, -20.00, 40.00, -20.00, 48.00, -20.00, 56.00, -20.00, -56.00, -88.00, -48.00, -88.00, -40.00, -88.00, -32.00, -88.00, -24.00, -88.00, -16.00, -88.00, -8.00, -88.00, 0.00, -88.00, 8.00, -88.00, 16.00, -88.00, 24.00, -88.00, 32.00, -88.00, 40.00, -88.00, 48.00, -88.00, 56.00, -88.00, -44.00, 4.00, -44.00, -4.00, -44.00, -12.00, -44.00, -20.00, -44.00, -28.00, -44.00, -36.00, -44.00, -44.00, -44.00, -52.00, -44.00, -60.00, -44.00, -68.00, -44.00, -76.00, -44.00, -84.00, -44.00, -88.00, 44.00, 4.00, 44.00, -4.00, 44.00, -12.00, 44.00, -20.00, 44.00, -28.00, 44.00, -36.00, 44.00, -44.00, 44.00, -52.00, 44.00, -60.00, 44.00, -68.00, 44.00, -76.00, 44.00, -84.00, 44.00, -88.00, -44.00, -50.00, -36.00, -50.00, -29.50, -50.00, 44.00, -50.00, 36.00, -50.00, 29.50, -50.00, 0.00, -25.50, 0.00, -74.50, 0.00, -81.00, 0.00, -96.00, 0.00, -105.00, 0.00, -113.00, 0.00, -124.00, 0.00, -134.00, 44.00, -48.00, 54.00, -48.00, 62.00, -48.00, 70.00, -48.00, 80.00, -48.00, -44.00, -48.00, -54.00, -48.00, -62.00, -48.00, -72.00, -48.00, 20.00, 4.00, 20.00, 16.00, -48.00, 16.00, -40.00, 16.00, -32.00, 16.00, -24.00, 16.00, -16.00, 16.00, -8.00, 16.00, 0.00, 16.00, 8.00, 16.00, 16.00, 16.00, 24.00, 16.00, 32.00, 16.00, 40.00, 16.00, 48.00, 16.00, 56.00, 16.00, 28.64, -44.14, 26.12, -38.61, 22.08, -33.75, 16.76, -29.84, 10.46, -27.09, 3.56, -25.68, -3.56, -25.68, -10.46, -27.09, -16.76, -29.84, -22.08, -33.75, -26.12, -38.61, -28.64, -44.14, -28.64, -55.86, -26.12, -61.39, -22.08, -66.25, -16.76, -70.16, -10.46, -72.91, -3.56, -74.32, 3.56, -74.32, 10.46, -72.91, 16.76, -70.16, 22.08, -66.25, 26.12, -61.39, 28.64, -55.86)
+walk_links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 35, 36, 36, 37, 37, 38, 38, 39, 39, 40, 40, 41, 41, 42, 42, 43, 43, 44, 45, 46, 46, 47, 47, 48, 48, 49, 49, 50, 50, 51, 51, 52, 52, 53, 53, 54, 54, 55, 55, 56, 56, 57, 58, 59, 59, 60, 60, 61, 61, 62, 62, 63, 63, 64, 64, 65, 65, 66, 66, 67, 67, 68, 68, 69, 69, 70, 71, 72, 72, 73, 74, 75, 75, 76, 22, 77, 78, 79, 79, 37, 37, 80, 80, 81, 81, 82, 82, 83, 83, 84, 85, 86, 86, 87, 87, 88, 88, 89, 90, 91, 91, 92, 92, 93, 94, 95, 96, 97, 97, 98, 98, 99, 99, 100, 100, 101, 101, 102, 102, 103, 103, 104, 104, 105, 105, 106, 106, 107, 107, 108, 108, 109, 76, 110, 110, 111, 111, 112, 112, 113, 113, 114, 114, 115, 115, 116, 116, 117, 117, 118, 118, 119, 119, 120, 120, 121, 121, 73, 73, 122, 122, 123, 123, 124, 124, 125, 125, 126, 126, 127, 127, 128, 128, 129, 129, 130, 130, 131, 131, 132, 132, 133, 133, 76)

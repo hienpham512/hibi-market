@@ -45,6 +45,28 @@ func _process(delta: float) -> void:
 		wheel.rotate_object_local(Vector3.RIGHT, -WHEEL_SPEED * delta)
 
 
+const TERRAIN: String = "res://data/terrain/farm_world.tres"
+## Boats on the farm's lake below (a fisherman by day, a spirit lantern boat at night).
+const BOAT_ROUTES: Array[Dictionary] = [
+	{"name": "Fishing", "model": "res://assets/models/world/boat_fishing_a.glb", "speed": 0.25, "when": "day", "loop": true,
+		"points": [Vector2(-12, 40), Vector2(8, 36), Vector2(18, 46), Vector2(-4, 50), Vector2(-12, 40)]},
+	{"name": "LanternBoat", "model": "res://assets/models/world/boat_lantern_a.glb", "speed": 0.35, "when": "night", "loop": true,
+		"points": [Vector2(-20, 44), Vector2(0, 38), Vector2(22, 44), Vector2(0, 52), Vector2(-20, 44)]},
+]
+## The waterfall's lip and foot (world.md 4.1: the stream comes down from the mountain over the cliff).
+const FALL_LIP: Vector3 = Vector3(STREAM_X, 10.6, -21.6)
+const FALL_FOOT: Vector3 = Vector3(STREAM_X, WATER_LEVEL, -17.2)
+
+
+func _terrain() -> WorldTerrain:
+	return load(TERRAIN) as WorldTerrain
+
+
+func _shape_backdrop(backdrop: WorldBackdrop) -> void:
+	backdrop.sea_gap = Vector2(PI / 2.0, 0.7)  # (the sea to the south, beyond the lake)
+	backdrop.volcano = Vector4(320.0, -360.0, 250.0, 220.0)
+
+
 func _ground_strips() -> Array[Vector2]:
 	return [Vector2(-40.0, 40.0)]
 
@@ -52,6 +74,20 @@ func _ground_strips() -> Array[Vector2]:
 ## The stream (world.md 4.1): from the forest at the back down past the water wheel toward the market, a ribbon of
 ## the river's water with stones along its banks.
 func _build_place() -> Array[Vector3]:
+	if terrain != null:  # (the stream is cut into the land; it falls from the cliff behind the farm)
+		var fall := Waterfall.new()
+		fall.name = "Waterfall"
+		fall.lip = FALL_LIP
+		fall.foot = FALL_FOOT
+		fall.width = 3.2
+		add_child(fall)
+		fall.build()
+		var water := WaterLife.new()
+		water.name = "WaterLife"
+		water.place = self
+		water.routes = BOAT_ROUTES
+		add_child(water)
+		return []
 	var water := MeshInstance3D.new()
 	water.name = "Stream"
 	var surface := PlaneMesh.new()

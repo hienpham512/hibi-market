@@ -51,6 +51,12 @@ func run(on: Places, to_folder: String) -> void:
 	for corner: int in 4:
 		await _view(farm, Vector3(-1.5, 0, 1.0), 0.6, corner)
 		await _shot("p09_farm_corner_%d" % corner)
+	for v: Array in [["p13_waterfall", Vector3(4.0, 0, -16.0), 0.3, 0], ["p14_farm_vista_lake", Vector3(0.0, 0, 14.0), 1.0, 2],
+			["p15_farm_vista_mountains", Vector3(0.0, 0, -6.0), 1.0, 0], ["p16_farm_vista_side", Vector3(-6.0, 0, 4.0), 1.0, 1]]:
+		for hour: float in [10.0, 17.4]:
+			farm.set_hour(hour)
+			await _view(farm, v[1], v[2], v[3])
+			await _shot("%s_%s" % [v[0], "day" if hour < 12.0 else "golden"])
 	farm.set_hour(17.2)
 	await _view(farm, Vector3(-1.5, 0, 1.0), 0.6, 0)
 	await _shot("p10_farm_golden")

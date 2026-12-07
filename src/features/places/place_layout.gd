@@ -14,6 +14,13 @@ extends Resource
 @export var camera_start: Vector3 = Vector3.ZERO
 ## Where no grass grows besides the street (store yards, the gate).
 @export var no_grass: Array[Rect2] = []
+## A town's other streets, painted as packed earth (x, z, width, depth), and its plaza (centre x, z, radii x, z;
+## none if zero): the market town's lakeside promenade.
+@export var streets: Array[Rect2] = []
+@export var plaza: Vector4 = Vector4.ZERO
+## The townsfolk's walking network: points (x, z) and links (pairs of point indices).
+@export var walk_points: PackedVector2Array = PackedVector2Array()
+@export var walk_links: PackedInt32Array = PackedInt32Array()
 
 
 func building(id: StringName) -> BuildingSlot:

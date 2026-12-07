@@ -24,6 +24,10 @@ const LANTERN_BOOST_GLOW: float = 0.3
 ## camera. Off: the sun stays fixed in the world.
 @export var follow_camera: bool = true
 ## The camera's yaw now (radians), set by whoever owns the camera.
+## The big places use depth fog (Environment.FOG_MODE_DEPTH: clear near the play area, misty far mountains); its
+## strength is then the presets' density scaled up (DEPTH_FOG_SCALE), at most 0.85.
+const DEPTH_FOG_SCALE: float = 320.0
+var depth_fog: bool = false
 var camera_yaw: float = MarketCamera.DEFAULT_YAW
 
 var presets: Array[LightingPreset] = []
@@ -107,7 +111,7 @@ func apply(look: LightingPreset) -> void:
 		env.ambient_light_color = look.ambient_color
 		env.ambient_light_energy = look.ambient_energy
 		env.fog_light_color = look.fog_color
-		env.fog_density = look.fog_density
+		env.fog_density = clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density
 		env.adjustment_saturation = look.saturation
 		env.adjustment_brightness = look.brightness
 		env.adjustment_contrast = look.contrast

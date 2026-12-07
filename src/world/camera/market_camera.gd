@@ -31,6 +31,9 @@ const ACTIONS: Dictionary[StringName, Array] = {
 @export var input_enabled: bool = true
 
 var camera: Camera3D
+## The land's height at (x, z) for a place with terrain (the camera keeps above it); not set: flat ground.
+var ground_height: Callable
+const GROUND_CLEARANCE: float = 3.0
 ## Where things are heading (the eased values follow).
 var target_position: Vector3 = Vector3.ZERO
 var target_zoom: float = 0.4  # 0 = closest, 1 = farthest
@@ -164,6 +167,12 @@ func _place_camera() -> void:
 	var p: float = deg_to_rad(pitch())
 	var direction := Vector3(sin(_yaw) * cos(p), sin(p), cos(_yaw) * cos(p))
 	camera.position = direction * distance()
+	if ground_height.is_valid():  # (never inside a hill: lifted over the land between it and the pivot)
+		var lift: float = 0.0
+		for f: float in [1.0, 0.75, 0.5]:
+			var at: Vector3 = global_position + camera.position * f
+			lift = maxf(lift, float(ground_height.call(at.x, at.z)) + GROUND_CLEARANCE - at.y)
+		camera.position.y += maxf(lift, 0.0)
 	camera.look_at(global_position, Vector3.UP)
 
 

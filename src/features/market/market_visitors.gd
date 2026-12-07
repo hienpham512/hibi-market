@@ -54,7 +54,7 @@ func pick_profile(night: bool) -> CustomerProfile:
 	for v: Dictionary in walking.values():
 		here.append(v.profile)
 	var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool:
-		return p.night == night and not here.has(p))  # (each character in the market once)
+		return p.night == night and not here.has(p) and (market == null or not market.present_ids.has(p.character.id)))  # (each once)
 	var total: float = 0.0
 	for p: CustomerProfile in pool:
 		total += p.tier.base_share
@@ -100,6 +100,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	plan.append({"go": Vector3(layout.gate_point.x + 1.0, 0, layout.walk_z + rng.randf_range(-0.4, 0.4))})
 	plan.append({"go": layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))})
 	plan.append({"gone": true})
+	market.present_ids[data.id] = c
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
 	_present(profile, c)
 	_start_step(c, walking[c])
@@ -152,6 +153,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.play_action(step.act)
 		v.wait = float(step.seconds)
 	elif step.has("gone"):
+		market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 		walking.erase(c)
 		for key: String in _spots_taken.keys():
 			if _spots_taken[key] == c:
@@ -192,6 +194,7 @@ func _leave_soon(c: MarketCharacter) -> void:
 	for key: String in _spots_taken.keys():
 		if _spots_taken[key] == c:
 			_spots_taken.erase(key)
+	market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 	walking.erase(c)
 	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
 		if is_instance_valid(c):

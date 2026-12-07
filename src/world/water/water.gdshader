@@ -35,6 +35,8 @@ uniform float streak_amount : hint_range(0.0, 1.0) = 0.45;
 uniform float glint_amount : hint_range(0.0, 2.0) = 0.8;
 // Gentle swell of the surface (metres).
 uniform float swell = 0.015;
+// How much the hour's water tint colours this water (the lake and sea keep more of their own blue at golden hour).
+uniform float tint_strength : hint_range(0.0, 1.0) = 1.0;
 uniform float sky_amount : hint_range(0.0, 1.0) = 0.35;
 // At night the water settles toward a deep indigo, so lantern light reads warm on it.
 uniform vec3 night_colour : source_color = vec3(0.24, 0.24, 0.32);
@@ -80,7 +82,7 @@ void fragment() {
 	// more streaks when the hour tints the water: the sun's path, gold at golden hour
 	streak = smoothstep(0.36 - 0.12 * water_tint.a, 0.5 - 0.1 * water_tint.a, streak) * streak_amount;
 	// the hour's tint touches the water's body lightly and mostly lives in the sparkle
-	colour = mix(colour, mix(colour * 1.1, water_tint.rgb, 0.5), water_tint.a * 0.6);
+	colour = mix(colour, mix(colour * 1.1, water_tint.rgb, 0.5), water_tint.a * 0.6 * tint_strength);
 	vec3 sparkle = mix(foam_colour, water_tint.rgb, min(water_tint.a * 1.6, 1.0));
 	colour = mix(colour, sparkle, clamp(streak * (0.6 + 1.2 * water_tint.a), 0.0, 1.0));
 	sparkle_glow = sparkle * streak * water_tint.a;
