@@ -434,14 +434,19 @@ def face_atlas(name, kind, size=256):
 
 # --- faces from the owner's references (art_source/characters/customer_*/ref) ---------------
 FACE_STYLES = {
+    # Hibi Town's chibi face (its eyes_gentle, nose_button, mouth_cat and soft blush): small dark eyes with a tiny
+    # highlight, short thin brows, a button nose, a tiny mouth, all small and low on the big round face
+    "hibi": {"eye_w": 0.062, "eye_h": 0.085, "eye_y": 0.55, "eye_x": 0.205, "iris": (48, 34, 38), "brow": (120, 84, 70),
+             "brow_w": 0.016, "brow_y": 0.41, "lashes": False, "blush": (246, 150, 150), "blush_w": 0.13,
+             "mouth": (170, 70, 70), "smile": 0.05, "lips": False, "hibi": True},
     # the male villager: thick straight brows, small bright eyes, a wide warm smile
     "male": {"eye_w": 0.06, "eye_h": 0.075, "eye_y": 0.44, "eye_x": 0.2, "iris": (52, 36, 32), "brow": (34, 28, 30),
              "brow_w": 0.05, "brow_y": 0.3, "lashes": False, "blush": (240, 150, 140), "blush_w": 0.09, "mouth": (150, 70, 62),
-             "smile": 0.17, "lips": False},
+             "smile": 0.17, "lips": False, "ghibli": True},
     # the female customer: large warm-brown eyes with lashes, soft brows, rosy cheeks, small red lips
     "female": {"eye_w": 0.085, "eye_h": 0.105, "eye_y": 0.45, "eye_x": 0.2, "iris": (110, 62, 44), "brow": (52, 40, 44),
                "brow_w": 0.016, "brow_y": 0.29, "lashes": True, "blush": (246, 150, 150), "blush_w": 0.12,
-               "mouth": (214, 72, 78), "smile": 0.09, "lips": True},
+               "mouth": (214, 72, 78), "smile": 0.09, "lips": True, "ghibli": True},
 }
 
 
@@ -461,7 +466,20 @@ def styled_face(style, expression, size=256):
     for side in (-1, 1):
         cx, cy, ew, eh = 0.5 + side * st["eye_x"], st["eye_y"], st["eye_w"], st["eye_h"]
         bw = st["blush_w"]
-        oval([cx - bw + side * 0.04, 0.6, cx + bw + side * 0.04, 0.6 + bw * 0.7], st["blush"])
+        if st.get("hibi"):  # a soft, blurred blush (Hibi Town's)
+            m = c.mask(lambda d: d.ellipse([(cx - bw + side * 0.04) * s, 0.63 * s, (cx + bw + side * 0.04) * s, (0.63 + bw * 0.7) * s], fill=255))
+            soft_m = c.blur(m, 7)
+            c.rgb = np.where(soft_m[..., None] > 0.002, np.array(st["blush"]) / 255.0, c.rgb)  # pure pink; only its alpha fades
+            c.a = np.maximum(c.a, soft_m * 0.55)
+        elif st.get("ghibli"):  # a pale blush with three hatch strokes (the hand-drawn Ghibli blush)
+            light = tuple(min(255, int(c + (255 - c) * 0.45)) for c in st["blush"])
+            oval([cx - bw + side * 0.04, 0.6, cx + bw + side * 0.04, 0.6 + bw * 0.62], light)
+            for h in range(3):
+                hx = cx + side * 0.04 - bw * 0.55 + h * bw * 0.5
+                c.put(c.mask(lambda d: d.line([((hx + 0.02) * s, 0.605 * s), ((hx - 0.015) * s, (0.6 + bw * 0.55) * s)],
+                                              fill=255, width=max(2, int(s * 0.011)))), st["blush"])
+        else:
+            oval([cx - bw + side * 0.04, 0.6, cx + bw + side * 0.04, 0.6 + bw * 0.7], st["blush"])
         if e in ("blink", "sleepy"):
             arc([cx - ew, cy - eh * 0.6, cx + ew, cy + eh * 0.6], 15, 165, 0.028, EYE)
         elif e == "happy":
@@ -471,8 +489,17 @@ def styled_face(style, expression, size=256):
             oval([cx - ew * grow, cy - eh * grow, cx + ew * grow, cy + eh * grow], EYE)
             oval([cx - ew * 0.75, cy - eh * 0.55, cx + ew * 0.75, cy + eh * 0.85], st["iris"])
             oval([cx - ew * 0.38, cy - eh * 0.2, cx + ew * 0.38, cy + eh * 0.5], EYE)
-            oval([cx - ew * 0.75, cy - eh * 0.8, cx - ew * 0.05, cy - eh * 0.15], SHINE)
-            oval([cx + ew * 0.25, cy + eh * 0.3, cx + ew * 0.6, cy + eh * 0.62], SHINE)
+            if st.get("hibi"):  # one small highlight, like Hibi Town's eyes
+                oval([cx - ew * 0.6, cy - eh * 0.7, cx - ew * 0.05, cy - eh * 0.2], SHINE)
+            else:
+                oval([cx - ew * 0.75, cy - eh * 0.8, cx - ew * 0.05, cy - eh * 0.15], SHINE)
+                oval([cx + ew * 0.25, cy + eh * 0.3, cx + ew * 0.6, cy + eh * 0.62], SHINE)
+            if st.get("ghibli"):  # a thick upper lid line sweeping a little outward, a short lower lid tick
+                lid = [((cx - side * ew * 1.1) * s, (cy - eh * 0.55) * s), (cx * s, (cy - eh * 1.12) * s),
+                       ((cx + side * ew * 1.25) * s, (cy - eh * 0.75) * s), ((cx + side * ew * 1.35) * s, (cy - eh * 0.45) * s)]
+                c.put(c.mask(lambda d: d.line(lid, fill=255, width=max(3, int(s * (0.026 if st["lashes"] else 0.02))), joint="curve")), EYE)
+                c.put(c.mask(lambda d: d.line([((cx - ew * 0.3) * s, (cy + eh * 1.12) * s), ((cx + side * ew * 0.6) * s, (cy + eh * 1.05) * s)],
+                                              fill=255, width=max(2, int(s * 0.01)))), (120, 80, 70))
             if st["lashes"]:
                 arc([cx - ew * 1.15, cy - eh * 1.15, cx + ew * 1.15, cy + eh * 0.9], 190, 350, 0.018, EYE)
                 tip = (cx + side * ew * 1.1, cy - eh * 0.35)
@@ -480,14 +507,36 @@ def styled_face(style, expression, size=256):
                                               fill=255, width=max(2, int(s * 0.012)))), EYE)
         by = st["brow_y"] + (-0.04 if e == "surprised" else 0.0)
         tilt = 0.03 if e == "worried" else 0.0
-        if st["brow_w"] > 0.03:  # thick straight brows (male)
+        if st.get("hibi"):  # short thin brows
+            arc([cx - 0.07, by, cx + 0.07, by + 0.07], 210, 330, st["brow_w"], st["brow"])
+        elif st["brow_w"] > 0.03:  # thick straight brows (male)
             # friendly: the inner ends a touch higher than the outer ones (inner-low reads stern)
             c.put(c.mask(lambda d: d.polygon([((cx - side * 0.09) * s, (by - 0.01 - tilt) * s), ((cx + side * 0.08) * s, (by + 0.01 + tilt) * s),
                                               ((cx + side * 0.08) * s, (by + 0.01 + st["brow_w"] * 0.8 + tilt) * s), ((cx - side * 0.09) * s, (by - 0.01 + st["brow_w"] - tilt) * s)],
                                              fill=255)), st["brow"])
         else:
             arc([cx - 0.08, by, cx + 0.08, by + 0.07], 200, 340, st["brow_w"], st["brow"])
+    if st.get("nose_mark") and e not in ("surprised",):  # a tiny nose: a short warm stroke (only without a modelled nose)
+        c.put(c.mask(lambda d: d.line([(0.505 * s, 0.56 * s), (0.49 * s, 0.585 * s)], fill=255, width=max(2, int(s * 0.012)))), (196, 120, 100))
     w = st["smile"]
+    if st.get("hibi"):  # a button nose and a tiny mouth (a cat "w" at rest)
+        nose = c.blur(c.mask(lambda d: d.ellipse([0.483 * s, 0.615 * s, 0.517 * s, 0.64 * s], fill=255)), 1)
+        c.rgb = np.where(nose[..., None] > 0.002, np.array((226, 150, 128)) / 255.0, c.rgb)
+        c.a = np.maximum(c.a, nose * 0.8)
+        if e in ("surprised", "talking_b"):
+            oval([0.475, 0.685, 0.525, 0.75], st["mouth"])
+        elif e == "talking_a":
+            oval([0.47, 0.69, 0.53, 0.725], st["mouth"])
+        elif e == "happy":
+            c.put(c.mask(lambda d: d.chord([0.45 * s, 0.675 * s, 0.55 * s, 0.745 * s], 0, 180, fill=255)), st["mouth"])
+        elif e == "worried":
+            arc([0.465, 0.695, 0.535, 0.73], 200, 340, 0.016, st["mouth"])
+        else:
+            for x0 in (0.457, 0.5):
+                arc([x0, 0.675, x0 + 0.043, 0.715], 20, 160, 0.015, st["mouth"])
+        rgb = np.where(c.a[..., None] > 0.01, c.rgb, np.array(st["blush"]) / 255.0)
+        img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(c.a, 0, 1) * 255]).astype(np.uint8))
+        return img.resize((size, size), Image.LANCZOS)
     if st["lips"]:
         if e in ("surprised", "talking_b"):
             oval([0.47, 0.66, 0.53, 0.74], st["mouth"])
@@ -578,6 +627,313 @@ def pattern(name, kind, size=256, seed=5):
 
 
 
+# The layered face (asset-pipeline 6.3): each cell is one layer in the same frame as the face card, stacked by
+# face_layers.gdshader per expression; the iris slides (look-at) inside the eye white, brows move up and down.
+# Style from the owner's reference (assets/refs/Screenshot 2026-12-06 at 22.46.47.png, 6 Dec): big eyes with
+# whites, a large warm-brown iris with a dark pupil and two shines, a thick upper lash line flicking out at the
+# corner and a thin lower lid, soft arched brows, a small nose shadow, a gentle closed smile. Lines warm dark brown,
+# never black (art bible).
+FACE_LAYERS = ["eye_white", "iris", "eyes_closed", "eyes_happy", "brows", "mouth_rest", "mouth_open", "mouth_o",
+               "mouth_wavy", "blush", "nose", "eyes_sleepy", "eye_lid"]
+LASH = (46, 30, 30)
+WHITE = (252, 248, 240)
+PUPIL = (40, 24, 22)
+# Each character's own face in the reference style (the owner, 6 Dec: "own face each"): eye size and shape, iris
+# colour, lashes, brows, mouth and blush. The eyes stay centred 0.19 of the face either side of the middle (the
+# shader slides the iris about there).
+FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_dark": (78, 44, 30), "iris_r": 0.069,
+             "lash": (0.014, 0.016), "flick": True, "lashes": 0, "lower": True, "brow": (58, 40, 36), "brow_w": 0.022,
+             "brow_y": 0.362, "brow_arch": 0.1, "brow_len": 0.18, "brow_tilt": 0.0, "mouth_w": 0.045, "mouth_curve": 0.01,
+             "lip": (150, 84, 72), "blush": 0.45, "wrinkles": False,
+             # the 24 day customers' extras (docs/faces.md section 3): where the iris rests (dx, dy in face widths),
+             # an upper lid lowered over the eye (0-0.6: half-closed, downcast, squinting), each brow raised (left,
+             # right of the picture), a tilted or flat resting mouth, a grin with teeth as the resting mouth, a
+             # bigger happy mouth, and small marks painted with the nose (always shown)
+             "iris_at": (0.0, 0.0), "lid": 0.0, "brow_raise": (0.0, 0.0), "mouth_tilt": 0.0, "grin": False,
+             "tooth_gap": False, "happy_k": 1.0, "marks": ()}
+CAST_FACES = {
+    # Hana, the bright schoolgirl: big warm eyes with two lashes, soft brown brows, rosy cheeks
+    "c01_hana": {"ew": 0.096, "eh": 0.078, "iris": (140, 82, 50), "iris_dark": (90, 50, 32), "iris_r": 0.072, "lashes": 2,
+                 "brow": (96, 62, 44), "brow_w": 0.018, "brow_arch": 0.12, "blush": 0.6, "mouth_w": 0.04, "marks": ("freckles",)},
+    # Kenta, the energetic boy: round dark eyes, no flick, bold straight brows, a wide grin
+    "c02_kenta": {"ew": 0.088, "eh": 0.072, "iris": (74, 46, 34), "iris_dark": (42, 26, 22), "iris_r": 0.066, "flick": False,
+                  "lash": (0.016, 0.008), "brow": (34, 26, 26), "brow_w": 0.03, "brow_arch": 0.04, "brow_tilt": 0.008,
+                  "mouth_w": 0.06, "mouth_curve": 0.022, "blush": 0.35, "grin": True, "tooth_gap": True, "marks": ("plaster",)},
+    # Mio, the shy little girl: very big round dark eyes, small high brows, a tiny mouth, strong blush
+    "c03_mio": {"ew": 0.1, "eh": 0.088, "low": 0.95, "iris": (62, 40, 32), "iris_dark": (36, 22, 20), "iris_r": 0.082, "lashes": 1,
+                "brow": (40, 30, 30), "brow_w": 0.014, "brow_y": 0.33, "brow_arch": 0.08, "brow_len": 0.14,
+                "mouth_w": 0.026, "mouth_curve": 0.006, "blush": 0.75},
+    # Grandma Fumi: gentle narrow smiling eyes, light grey brows drooping kindly, laugh lines, a big kind smile
+    "c04_fumi": {"ew": 0.085, "eh": 0.046, "low": 0.45, "iris": (112, 76, 56), "iris_r": 0.056, "lash": (0.012, 0.01),
+                 "flick": False, "lower": False, "brow": (150, 140, 136), "brow_w": 0.016, "brow_arch": 0.06,
+                 "brow_tilt": 0.016, "wrinkles": True, "mouth_w": 0.05, "mouth_curve": 0.016, "blush": 0.4},
+    # Grandpa Genzo: small kind eyes (behind his glasses), fluffy white drooping brows, laugh lines, a small mouth
+    "c05_genzo": {"ew": 0.088, "eh": 0.066, "low": 0.6, "iris": (92, 62, 46), "iris_r": 0.064, "lash": (0.012, 0.008),
+                  "flick": False, "lower": False, "brow": (236, 232, 224), "brow_w": 0.03, "brow_tilt": 0.02,
+                  "wrinkles": True, "mouth_w": 0.035, "blush": 0.35},
+    # Yui, the young mother: warm almond eyes with lashes, thin arched brows, a soft smile with a little lip colour
+    "c06_yui": {"ew": 0.094, "eh": 0.07, "low": 0.75, "iris": (112, 64, 42), "iris_r": 0.068, "lashes": 2, "brow": (52, 38, 36),
+                "brow_w": 0.016, "brow_arch": 0.11, "brow_len": 0.17, "mouth_w": 0.045, "mouth_curve": 0.012,
+                "lip": (178, 94, 88), "blush": 0.45, "marks": ("tired",)},
+    # Sota, the serious schoolboy: dark eyes a little narrowed, straight brows frowning slightly, a small straight mouth
+    "c07_sota": {"ew": 0.086, "eh": 0.062, "iris": (60, 40, 34), "iris_dark": (34, 22, 20), "iris_r": 0.062, "lid": 0.18,
+                 "flick": False, "lash": (0.015, 0.008), "brow": (30, 24, 26), "brow_w": 0.024, "brow_arch": 0.0,
+                 "brow_tilt": -0.012, "mouth_w": 0.03, "mouth_curve": 0.0, "blush": 0.25},
+    # Old Tetsu, the fisherman: narrow squinting sun-worn eyes, sparse drooping white brows, a crooked half smile
+    "c08_tetsu": {"ew": 0.074, "eh": 0.046, "low": 0.5, "iris": (84, 58, 44), "iris_r": 0.046, "lid": 0.35,
+                  "lash": (0.013, 0.008), "flick": False, "lower": False, "brow": (232, 226, 216), "brow_w": 0.02,
+                  "brow_arch": 0.03, "brow_tilt": 0.024, "wrinkles": True, "mouth_w": 0.034, "mouth_curve": 0.012,
+                  "mouth_tilt": 0.01, "blush": 0.3, "marks": ("deep_wrinkles",)},
+    # Kaito, the travelling merchant: clever bright eyes, one brow higher, a confident smile, faint stubble
+    "c09_kaito": {"ew": 0.084, "eh": 0.062, "iris": (104, 66, 40), "iris_r": 0.06, "lid": 0.1, "flick": True,
+                  "brow": (40, 30, 28), "brow_w": 0.022, "brow_arch": 0.06, "brow_raise": (0.0, 0.022),
+                  "mouth_w": 0.044, "mouth_curve": 0.014, "mouth_tilt": -0.006, "blush": 0.25, "marks": ("stubble",)},
+    # Sakura, the painter: dreamy hazel eyes looking a little up, soft arches, a gentle smile, a paint smudge
+    "c10_sakura": {"ew": 0.094, "eh": 0.074, "iris": (126, 104, 56), "iris_dark": (80, 64, 36), "iris_r": 0.068, "lashes": 2,
+                   "iris_at": (0.0, -0.012), "brow": (128, 58, 40), "brow_w": 0.016, "brow_arch": 0.12,
+                   "mouth_w": 0.038, "mouth_curve": 0.01, "blush": 0.45, "marks": ("paint_smudge",)},
+    # Ren, the street musician: relaxed half-closed eyes, soft brows, an easy smile, a beauty mark under one eye
+    "c11_ren": {"ew": 0.09, "eh": 0.064, "iris": (82, 54, 42), "iris_r": 0.062, "lid": 0.42, "lashes": 1,
+                "brow": (36, 28, 28), "brow_w": 0.018, "brow_arch": 0.06, "brow_tilt": 0.006,
+                "mouth_w": 0.042, "mouth_curve": 0.013, "blush": 0.3, "marks": ("beauty_mark",)},
+    # Daichi, the carpenter: big friendly eyes, thick strong brows, a big laugh, a small scar through one brow
+    "c12_daichi": {"ew": 0.092, "eh": 0.074, "iris": (88, 56, 38), "iris_r": 0.07, "flick": False, "lash": (0.016, 0.008),
+                   "brow": (32, 24, 24), "brow_w": 0.034, "brow_arch": 0.05, "mouth_w": 0.06, "mouth_curve": 0.02,
+                   "grin": True, "blush": 0.35, "marks": ("brow_scar",)},
+    # Akane, the shrine maiden: calm deep-brown eyes with long lashes, neat thin brows, a serene small smile, red dots
+    "c13_akane": {"ew": 0.09, "eh": 0.066, "iris": (78, 44, 30), "iris_dark": (44, 24, 18), "iris_r": 0.064, "lashes": 3,
+                  "lid": 0.12, "brow": (36, 26, 26), "brow_w": 0.014, "brow_arch": 0.08, "brow_len": 0.16,
+                  "mouth_w": 0.03, "mouth_curve": 0.008, "lip": (176, 84, 80), "blush": 0.35, "marks": ("red_dots",)},
+    # Shun, the young monk: gentle downcast eyes, thin peaceful brows, a soft closed smile
+    "c14_shun": {"ew": 0.086, "eh": 0.06, "iris": (80, 56, 44), "iris_r": 0.058, "lid": 0.3, "iris_at": (0.0, 0.012),
+                 "flick": False, "lower": False, "brow": (92, 74, 66), "brow_w": 0.014, "brow_arch": 0.07,
+                 "brow_tilt": 0.01, "mouth_w": 0.032, "mouth_curve": 0.01, "blush": 0.3},
+    # Chiyo, the elegant lady: narrow elegant eyes with long lashes, thin high arches, a refined smile, red lips
+    "c15_chiyo": {"ew": 0.09, "eh": 0.058, "low": 0.7, "iris": (72, 44, 34), "iris_r": 0.056, "lid": 0.2, "lashes": 3,
+                  "brow": (34, 26, 26), "brow_w": 0.013, "brow_y": 0.34, "brow_arch": 0.14, "brow_len": 0.17,
+                  "mouth_w": 0.028, "mouth_curve": 0.008, "lip": (188, 64, 64), "blush": 0.3},
+    # Haru, the pilgrim: kind tired eyes, soft slightly worried brows, a small hopeful smile, dusty sun on the cheeks
+    "c16_haru": {"ew": 0.088, "eh": 0.064, "iris": (96, 64, 46), "iris_r": 0.062, "lid": 0.2, "flick": False,
+                 "brow": (46, 34, 30), "brow_w": 0.018, "brow_arch": 0.05, "brow_tilt": -0.014,
+                 "mouth_w": 0.032, "mouth_curve": 0.009, "blush": 0.3, "marks": ("tired", "dust")},
+    # Kotaro, the sumo apprentice: small round happy eyes, thick high brows, a big cheerful smile, very round blush
+    "c17_kotaro": {"ew": 0.07, "eh": 0.062, "iris": (70, 46, 36), "iris_r": 0.056, "flick": False, "lash": (0.015, 0.006),
+                   "brow": (30, 24, 24), "brow_w": 0.03, "brow_y": 0.33, "brow_arch": 0.06, "brow_len": 0.15,
+                   "mouth_w": 0.058, "mouth_curve": 0.024, "grin": True, "blush": 0.9},
+    # Nao, the poet: thoughtful grey-brown eyes looking aside, thin soft brows, a faint smile
+    "c18_nao": {"ew": 0.088, "eh": 0.066, "iris": (104, 92, 82), "iris_dark": (66, 58, 52), "iris_r": 0.06,
+                "iris_at": (0.016, 0.0), "lid": 0.15, "flick": False, "brow": (36, 30, 30), "brow_w": 0.015,
+                "brow_arch": 0.06, "mouth_w": 0.028, "mouth_curve": 0.005, "blush": 0.25},
+    # Midori-sensei: sharp but kind eyes behind round spectacles, thin slightly raised brows, a tidy smile, soft wrinkles
+    "c19_midori": {"ew": 0.078, "eh": 0.056, "low": 0.6, "iris": (86, 62, 48), "iris_r": 0.052, "flick": True,
+                   "lower": False, "brow": (196, 190, 184), "brow_w": 0.016, "brow_arch": 0.09, "brow_tilt": -0.008,
+                   "wrinkles": True, "mouth_w": 0.03, "mouth_curve": 0.008, "blush": 0.3, "marks": ("glasses",)},
+    # Riku, the town clerk: bright eager eyes, neat brows, a friendly smile
+    "c20_riku": {"ew": 0.092, "eh": 0.074, "iris": (98, 62, 40), "iris_r": 0.07, "flick": False, "lash": (0.015, 0.008),
+                 "brow": (32, 26, 26), "brow_w": 0.02, "brow_arch": 0.07, "mouth_w": 0.044, "mouth_curve": 0.016,
+                 "blush": 0.35},
+    # Emi, the festival lover: sparkling big eyes with extra shine, arched happy brows, an open smile, a flower blush
+    "c21_emi": {"ew": 0.098, "eh": 0.08, "iris": (130, 76, 46), "iris_r": 0.074, "lashes": 2, "brow": (46, 32, 30),
+                "brow_w": 0.016, "brow_arch": 0.13, "mouth_w": 0.044, "mouth_curve": 0.018, "grin": True,
+                "blush": 0.6, "marks": ("sparkle", "flower_blush")},
+    # Goro, the grumpy woodcutter: small eyes under heavy frowning grey brows, a flat mouth; a big surprised smile when happy
+    "c22_goro": {"ew": 0.066, "eh": 0.048, "low": 0.6, "iris": (74, 52, 40), "iris_r": 0.046, "lid": 0.2, "flick": False,
+                 "lower": False, "brow": (150, 146, 140), "brow_w": 0.036, "brow_y": 0.37, "brow_arch": 0.02,
+                 "brow_tilt": -0.026, "brow_len": 0.2, "wrinkles": True, "mouth_w": 0.036, "mouth_curve": -0.004,
+                 "happy_k": 1.45, "blush": 0.2, "marks": ("deep_wrinkles",)},
+    # Little Asa: big determined dark eyes, small slightly furrowed brows, a small brave smile, rosy cheeks
+    "c23_asa": {"ew": 0.1, "eh": 0.088, "low": 0.95, "iris": (56, 36, 30), "iris_dark": (32, 20, 18), "iris_r": 0.08,
+                "lashes": 1, "brow": (34, 26, 26), "brow_w": 0.016, "brow_y": 0.33, "brow_arch": 0.03, "brow_len": 0.13,
+                "brow_tilt": -0.014, "mouth_w": 0.026, "mouth_curve": 0.008, "blush": 0.8},
+    # Yoshi, the shy noble boy: refined dark eyes looking down, thin worried brows, a small shy smile
+    "c24_yoshi": {"ew": 0.088, "eh": 0.066, "iris": (58, 40, 34), "iris_r": 0.06, "lid": 0.22, "iris_at": (0.0, 0.012),
+                  "lashes": 1, "brow": (30, 24, 26), "brow_w": 0.014, "brow_arch": 0.06, "brow_tilt": 0.018,
+                  "mouth_w": 0.026, "mouth_curve": 0.007, "blush": 0.4},
+}
+
+
+def face_layer(layer, look, size=256):
+    """One layer of a cast face (the owner's reference style, see FACE_LAYERS; `look` from CAST_FACES)."""
+    st = dict(FACE_BASE, **look)
+    c = Canvas(size)
+    s = c.w
+    ex, ey, ew, eh = 0.19, 0.5, st["ew"], st["eh"]  # eye centre offset, centre height, half width, half height
+    top = 1.0 - 1.6 * st["lid"]  # how high the top of the eye still reaches (1 = fully open)
+
+    def oval(box, colour):
+        c.put(c.mask(lambda d: d.ellipse([v * s for v in box], fill=255)), colour)
+
+    def arc(box, a0, a1, width, colour):
+        c.put(c.mask(lambda d: d.arc([v * s for v in box], a0, a1, fill=255, width=max(2, int(s * width)))), colour)
+
+    def line(pts, width, colour):
+        c.put(c.mask(lambda d: d.line([(x * s, y * s) for x, y in pts], fill=255, width=max(2, int(s * width)), joint="curve")), colour)
+
+    def stroke(pts, widths, colour):  # a smooth line of round-capped pieces (widths per piece)
+        for i in range(len(pts) - 1):
+            line([pts[i], pts[i + 1]], widths[i], colour)
+            if i < len(pts) - 2:
+                r = widths[i] / 2
+                x, y = pts[i + 1]
+                oval([x - r, y - r, x + r, y + r], colour)
+
+    for side in (-1, 1):  # side -1: the left of the picture
+        cx = 0.5 + side * ex
+        out = side  # the outer corner's direction
+        if layer == "eye_white":  # an almond: rounder at the top, flatter at the bottom ("low")
+            pts = []
+            for i in range(41):
+                t = math.pi * 2 * i / 40
+                x, y = math.cos(t), math.sin(t)
+                y = y * (st["low"] if y > 0 else 1.0)
+                y = max(y, -top)  # a lowered upper lid flattens the top
+                pts.append(((cx + x * ew) * s, (ey + y * eh) * s))
+            c.put(c.mask(lambda d: d.polygon(pts, fill=255)), WHITE)
+        elif layer == "iris":
+            r = st["iris_r"]
+            icx, icy = cx + out * 0.004 + st["iris_at"][0], ey + 0.004 + st["iris_at"][1]
+            light = tuple(min(255, int(v * 1.25 + 12)) for v in st["iris"])
+            oval([icx - r, icy - r * 1.08, icx + r, icy + r * 1.08], st["iris_dark"])
+            oval([icx - r * 0.86, icy - r * 0.9, icx + r * 0.86, icy + r * 0.98], st["iris"])
+            oval([icx - r * 0.6, icy + r * 0.2, icx + r * 0.6, icy + r * 0.85], light)  # lighter low in the iris
+            oval([icx - r * 0.42, icy - r * 0.46, icx + r * 0.42, icy + r * 0.46], PUPIL)
+            oval([icx - r * 0.72, icy - r * 0.78, icx - r * 0.12, icy - r * 0.18], SHINE)
+            oval([icx + r * 0.22, icy + r * 0.38, icx + r * 0.5, icy + r * 0.64], SHINE)
+            if "sparkle" in st["marks"]:  # a little four-point star in each eye
+                sx, sy, k = icx + r * 0.45, icy - r * 0.5, r * 0.42
+                c.put(c.mask(lambda d: d.polygon([((sx + dx) * s, (sy + dy) * s) for dx, dy in
+                      ((0, -k), (k * 0.22, -k * 0.22), (k, 0), (k * 0.22, k * 0.22), (0, k), (-k * 0.22, k * 0.22),
+                       (-k, 0), (-k * 0.22, -k * 0.22))], fill=255)), SHINE)
+        elif layer == "eye_lid":  # the upper lash line along the top of the eye, the flick, extra lashes, the lower lid
+            pts = [(cx + out * math.cos(t) * ew * 1.04, ey - min(math.sin(t), top) * eh * 1.08)
+                   for t in (math.pi * (0.92 - 0.8 * i / 21.0) for i in range(22))]
+            if st["flick"]:
+                pts.append((cx + out * ew * 1.18, ey - eh * 0.42))
+            n = len(pts) - 1
+            w0, w1 = st["lash"]
+            widths = [w0 + w1 * math.sin(math.pi * 0.5 * i / n) for i in range(n)]
+            if st["flick"]:
+                widths[-1] = 0.012
+            stroke(pts, widths, LASH)
+            for k in range(st["lashes"]):  # short lashes off the outer corner
+                bx, by = pts[-3 - 3 * k]
+                line([(bx, by), (bx + out * 0.03, by - 0.022 - 0.006 * k)], 0.01, LASH)
+            if st["lower"]:
+                low = [(cx + out * math.cos(t) * ew * 0.85, ey + math.sin(t) * eh * 0.9 * st["low"]) for t in np.linspace(0.35, 1.25, 8)]
+                stroke(low, [0.011] * 7, (126, 82, 70))
+            if st["wrinkles"]:  # two soft laugh lines at the outer corner
+                for k in (0, 1):
+                    y0 = ey + eh * (0.2 + 0.6 * k)
+                    line([(cx + out * ew * 1.25, y0), (cx + out * ew * 1.5, y0 + 0.012 + 0.012 * k)], 0.009, (186, 124, 104))
+        elif layer == "eyes_closed":
+            arc([cx - ew * 1.05, ey - eh * 0.7, cx + ew * 1.05, ey + eh * 0.9], 15, 165, 0.028, LASH)
+        elif layer == "eyes_sleepy":
+            line([(cx - out * ew * 1.05, ey + eh * 0.25), (cx, ey + eh * 0.05), (cx + out * ew * 1.15, ey + eh * 0.2)], 0.028, LASH)
+        elif layer == "eyes_happy":
+            arc([cx - ew * 1.05, ey - eh * 0.4, cx + ew * 1.05, ey + eh * 1.5], 200, 340, 0.03, LASH)
+        elif layer == "brows":  # an arch from the inner end to the outer one, a little thicker at the inner end
+            ln, ar, tl, y0 = st["brow_len"], st["brow_arch"], st["brow_tilt"], st["brow_y"]
+            y0 -= st["brow_raise"][0 if side < 0 else 1]
+            pts = [(cx + out * (-ln * 0.47 + ln * t), y0 - ar * t * (1 - t) + tl * t) for t in np.linspace(0, 1, 17)]
+            stroke(pts, [st["brow_w"] * (1.0 - 0.36 * i / 16) for i in range(16)], st["brow"])
+            if "brow_scar" in st["marks"] and side < 0:  # a small pale nick through the brow
+                mx = cx + out * (-ln * 0.47 + ln * 0.6)
+                line([(mx - 0.008, y0 - 0.04), (mx + 0.012, y0 + 0.03)], 0.012, (232, 186, 164))
+        elif layer == "blush":
+            bw = 0.1
+            m = c.mask(lambda d: d.ellipse([(cx - bw + side * 0.03) * s, 0.6 * s, (cx + bw + side * 0.03) * s, (0.6 + bw * 0.6) * s], fill=255))
+            soft_m = c.blur(m, 8)
+            c.rgb = np.where(soft_m[..., None] > 0.002, np.array((240, 150, 140)) / 255.0, c.rgb)
+            c.a = np.maximum(c.a, soft_m * st["blush"])
+    mw, mc, lip = st["mouth_w"], st["mouth_curve"], st["lip"]
+
+    def soft(m, colour, alpha):
+        c.rgb = np.where(m[..., None] > 0.002, np.array(colour) / 255.0, c.rgb)
+        c.a = np.maximum(c.a, m * alpha)
+
+    def open_mouth(k, teeth):
+        w = mw * k
+        c.put(c.mask(lambda d: d.chord([(0.5 - w * 1.1) * s, 0.665 * s, (0.5 + w * 1.1) * s, (0.69 + w) * s], 0, 180, fill=255)), (150, 70, 66))
+        if teeth:  # a band of teeth under the top lip (a gap for Kenta)
+            c.put(c.mask(lambda d: d.chord([(0.5 - w * 1.0) * s, 0.664 * s, (0.5 + w * 1.0) * s, (0.69 + w * 0.5) * s], 0, 180, fill=255)), WHITE)
+            c.put(c.mask(lambda d: d.rectangle([(0.5 - w * 1.1) * s, 0.64 * s, (0.5 + w * 1.1) * s, 0.678 * s], fill=255)), (150, 70, 66))
+            if st["tooth_gap"]:
+                c.put(c.mask(lambda d: d.rectangle([(0.5 + w * 0.18) * s, 0.676 * s, (0.5 + w * 0.32) * s, 0.69 * s], fill=255)), (150, 70, 66))
+        c.put(c.mask(lambda d: d.chord([(0.5 - w * 0.65) * s, (0.69 + w * 0.3) * s, (0.5 + w * 0.65) * s, (0.688 + w) * s], 0, 180, fill=255)), (220, 120, 110))
+
+    if layer == "nose":  # a small soft shadow under the tip, and the character's marks (always shown)
+        soft(c.blur(c.mask(lambda d: d.ellipse([0.49 * s, 0.6 * s, 0.53 * s, 0.618 * s], fill=255)), 2), (200, 128, 108), 0.7)
+        marks = st["marks"]
+        if "freckles" in marks:
+            for fx, fy in ((0.43, 0.585), (0.455, 0.6), (0.47, 0.578), (0.53, 0.578), (0.545, 0.6), (0.57, 0.585)):
+                oval([fx - 0.006, fy - 0.006, fx + 0.006, fy + 0.006], (196, 120, 92))
+        if "plaster" in marks:  # a sticking plaster on the right cheek
+            c.put(c.mask(lambda d: d.rounded_rectangle([0.7 * s, 0.6 * s, 0.8 * s, 0.64 * s], radius=0.015 * s, fill=255)), (240, 214, 170))
+            line([(0.74, 0.605), (0.76, 0.635)], 0.006, (206, 170, 130))
+            line([(0.76, 0.605), (0.74, 0.635)], 0.006, (206, 170, 130))
+        if "tired" in marks:  # soft shade under the eyes
+            for side in (-1, 1):
+                cx = 0.5 + side * ex
+                soft(c.blur(c.mask(lambda d: d.arc([(cx - ew) * s, (ey - eh * 0.2) * s, (cx + ew) * s, (ey + eh * 1.5) * s], 30, 150, fill=255, width=max(2, int(s * 0.012)))), 3), (160, 112, 120), 0.35)
+        if "deep_wrinkles" in marks:  # smile lines beside the mouth, a line under each eye
+            for side in (-1, 1):
+                line([(0.5 + side * (mw + 0.03), 0.64), (0.5 + side * (mw + 0.045), 0.69)], 0.008, (176, 116, 96))
+                line([(0.5 + side * (ex - ew * 0.6), ey + eh + 0.025), (0.5 + side * (ex + ew * 0.6), ey + eh + 0.03)], 0.007, (186, 126, 106))
+        if "stubble" in marks:
+            soft(c.blur(c.mask(lambda d: d.chord([0.3 * s, 0.6 * s, 0.7 * s, 0.98 * s], 0, 180, fill=255)), 6), (120, 108, 112), 0.16)
+        if "paint_smudge" in marks:
+            soft(c.blur(c.mask(lambda d: d.ellipse([0.22 * s, 0.62 * s, 0.3 * s, 0.655 * s], fill=255)), 1), (96, 140, 190), 0.85)
+        if "beauty_mark" in marks:
+            oval([0.745, 0.6, 0.757, 0.612], (90, 56, 48))
+        if "red_dots" in marks:
+            for side in (-1, 1):
+                fx = 0.5 + side * (ex + ew * 1.35)
+                oval([fx - 0.008, ey - 0.018, fx + 0.008, ey - 0.002], (200, 60, 56))
+        if "dust" in marks:
+            for fx, fy in ((0.24, 0.66), (0.28, 0.69), (0.74, 0.67)):
+                soft(c.blur(c.mask(lambda d: d.ellipse([(fx - 0.03) * s, (fy - 0.015) * s, (fx + 0.03) * s, (fy + 0.015) * s], fill=255)), 3), (170, 130, 100), 0.25)
+        if "flower_blush" in marks:  # a little painted flower on the left cheek
+            fx, fy, r = 0.24, 0.655, 0.012
+            for k in range(5):
+                a = math.tau * k / 5
+                px_, py_ = fx + math.cos(a) * r * 1.3, fy + math.sin(a) * r * 1.3
+                oval([px_ - r, py_ - r, px_ + r, py_ + r], (236, 130, 150))
+            oval([fx - r * 0.6, fy - r * 0.6, fx + r * 0.6, fy + r * 0.6], (250, 214, 120))
+        if "glasses" in marks:  # round spectacles: thin warm rims and a bridge
+            for side in (-1, 1):
+                cx = 0.5 + side * ex
+                r = ew * 1.45
+                arc([cx - r, ey - r, cx + r, ey + r], 0, 360, 0.012, (116, 84, 60))
+            line([(0.5 - ex + ew * 1.45, ey - 0.01), (0.5, ey - 0.02), (0.5 + ex - ew * 1.45, ey - 0.01)], 0.01, (116, 84, 60))
+    elif layer == "mouth_rest":  # a closed smile, its width, curve and tilt the character's (or a grin)
+        if st["grin"]:
+            open_mouth(0.85, True)
+        else:
+            pts = [(0.5 + mw * t, 0.686 + mc * (1 - t * t) + st["mouth_tilt"] * t) for t in np.linspace(-1, 1, 9)]
+            stroke(pts, [0.012] * 8, lip)
+            if mc > 0:
+                line([pts[-1], (pts[-1][0] + 0.01, pts[-1][1] - 0.007)], 0.009, lip)
+    elif layer == "mouth_open":
+        open_mouth(st["happy_k"], st["grin"])
+    elif layer == "mouth_o":
+        oval([0.5 - mw * 0.5, 0.672, 0.5 + mw * 0.5, 0.672 + mw * 1.25], (150, 70, 66))
+    elif layer == "mouth_wavy":
+        line([(0.5 - mw, 0.69), (0.5 - mw / 2, 0.682), (0.5, 0.69), (0.5 + mw / 2, 0.682), (0.5 + mw, 0.69)], 0.011, lip)
+    fill = {"blush": (240, 150, 140), "eye_white": WHITE, "iris": st["iris"], "brows": st["brow"]}.get(layer, LASH)
+    rgb = np.where(c.a[..., None] > 0.01, c.rgb, np.array(fill) / 255.0)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, np.clip(c.a, 0, 1) * 255]).astype(np.uint8))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def face_layers_atlas(name, look, size=256, folder=FACES):
+    atlas = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
+    for i, layer in enumerate(FACE_LAYERS):
+        atlas.alpha_composite(face_layer(layer, look, size), ((i % 4) * size, (i // 4) * size))
+    os.makedirs(folder, exist_ok=True)
+    atlas.save(os.path.join(folder, name + ".png"))
+    print("wrote", os.path.join(folder, name + ".png"))
+
+
 CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
@@ -590,7 +946,11 @@ CARDS = {
     "willow_b": lambda: willow_strands("willow_b", 43),
     "face_kitsune_placeholder": lambda: face_atlas("face_kitsune_placeholder", "fox"),
     "face_male": lambda: styled_atlas("face_male", "male"),
+    "face_hibi": lambda: styled_atlas("face_hibi", "hibi"),
     "face_female": lambda: styled_atlas("face_female", "female"),
+    # each cast face next to its model (docs/faces.md section 4)
+    "face_layers_cast": lambda: [face_layers_atlas("face_" + cid, look, folder="assets/models/characters/" + cid)
+                                 for cid, look in CAST_FACES.items()],
     "pattern_sakura": lambda: pattern("sakura", "sakura"),
     "pattern_kiku": lambda: pattern("kiku", "kiku", seed=8),
     "pattern_gold": lambda: pattern("gold", "gold", seed=3),
