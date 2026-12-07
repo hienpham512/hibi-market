@@ -12,6 +12,9 @@ msgstr "%s построено!"
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
+
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
@@ -23,6 +26,9 @@ msgstr "Новый день. Вчера: продано %d, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
 
 msgid "Aburaage"
 msgstr "Абураагэ"
@@ -69,6 +75,12 @@ msgstr "Уже максимальный уровень."
 msgid "Amabie"
 msgstr "Амабиэ"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "А пустой участок рядом, где была кондитерская… кто-то должен её отстроить."
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "А праздник продолжается! Растите, стройте. Кто знает, кто придёт следующим?"
+
 msgid "Any day, afternoons"
 msgstr "В любой день, днём"
 
@@ -95,9 +107,6 @@ msgstr "Фасоль адзуки"
 
 msgid "Back"
 msgstr "Назад"
-
-msgid "Bake senbei rice crackers"
-msgstr "Испеките рисовые сэнбэй"
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -126,8 +135,23 @@ msgstr "Ветреные ночи"
 msgid "Brick tiles"
 msgstr "Кирпичная плитка"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "Оживите каждый уголок: лавки, игры, музыка. Духи любят шумные улицы."
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
+
 msgid "Build (G)"
 msgstr "Строить (G)"
+
+msgid "Build 3 attractions"
+msgstr "Постройте 3 развлечения"
+
+msgid "Build a home"
+msgstr "Постройте дом"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "Стройте дома на пустых участках. Люди вернутся жить у озера."
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Режим строительства: нажмите на предмет, чтобы передвинуть · G — готово"
@@ -135,11 +159,17 @@ msgstr "Режим строительства: нажмите на предме�
 msgid "Build the %s"
 msgstr "Построить: %s"
 
+msgid "Build the chicken coop"
+msgstr "Постройте курятник"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "Постройте кондитерскую на пустом участке"
+
+msgid "Build the tea house"
+msgstr "Постройте чайный дом"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
-
-msgid "Buy a decoration in the shop"
-msgstr "Купите украшение в лавке"
 
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
@@ -270,6 +300,9 @@ msgstr "Деревянный настил"
 msgid "Decorations"
 msgstr "Украшения"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "Слышали? Ночью храмовый колокол зазвонил сам. Духи довольны."
+
 msgid "Ducks"
 msgstr "Утки"
 
@@ -315,17 +348,17 @@ msgstr "Горшок с папоротником"
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "Выполните 20 заказов торговой лодки"
+msgid "Fill 2 merchant boat orders"
+msgstr "Выполните 2 заказа торговой лодки"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "Выполните 5 заказов торговой лодки"
-
-msgid "Fill a merchant boat order"
-msgstr "Выполните заказ торговой лодки"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "Выполняйте мои заказы — заплачу щедро. И заведите кур: яйца продаются в любом порту."
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
 
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
@@ -381,8 +414,14 @@ msgstr "Дедушка Камэ"
 msgid "Grandma Fumi"
 msgstr "Бабушка Фуми"
 
+msgid "Grandmother's farm"
+msgstr "Бабушкина ферма"
+
 msgid "Grandpa Genzo"
 msgstr "Дедушка Гэндзо"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "Дедушка Гэндзо пришёл утром за чашкой. Говорит, вкус как в старые времена."
 
 msgid "Grass tile"
 msgstr "Газон"
@@ -392,6 +431,9 @@ msgstr "Гравий"
 
 msgid "Green tea"
 msgstr "Зелёный чай"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
 
 msgid "H hides this menu"
 msgstr "H скрывает это меню"
@@ -413,6 +455,15 @@ msgstr "Собрать"
 
 msgid "Harvest 3 fields"
 msgstr "Соберите урожай с 3 полей"
+
+msgid "Have 16 residents"
+msgstr "16 жителей"
+
+msgid "Have 5 goods on the shelves"
+msgstr "5 товаров на полках"
+
+msgid "Have 8 residents"
+msgstr "8 жителей"
 
 msgid "Hayate"
 msgstr "Хаятэ"
@@ -444,6 +495,15 @@ msgstr "Ходзитя"
 msgid "Hōki"
 msgstr "Хоки"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "Я Сидзу. Моя семья поколениями подавала чай у этого озера."
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "Я Аканэ из храма на холме. Город снова ожил."
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "Я Хиро! Помогаю в поле. Нажмите на поле, чтобы посадить, и возвращайтесь, когда созреет."
+
 msgid "Ichi"
 msgstr "Ити"
 
@@ -452,6 +512,9 @@ msgstr "Итиго дайфуку"
 
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
 msgid "Indigo banner"
 msgstr "Синее знамя"
@@ -510,6 +573,9 @@ msgstr "Кику"
 msgid "Kinzo"
 msgstr "Киндзо"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "Кинзо, торговец семи портов! Говорят, этот рынок просыпается."
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Статуи кицунэ + жареный тофу в запасе + хорошая атмосфера"
 
@@ -549,6 +615,9 @@ msgstr "Лавка фонарей"
 msgid "Lantern string"
 msgstr "Гирлянда фонарей"
 
+msgid "Lanterns at dusk"
+msgstr "Фонари в сумерках"
+
 msgid "Late night, benches placed"
 msgstr "Поздней ночью, если есть скамейки"
 
@@ -557,6 +626,12 @@ msgstr "Поздней ночью, любимые места кошек"
 
 msgid "Legendary"
 msgstr "Легендарный"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "Осветите город фонарями и торгуйте после заката."
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "Слышите? На речной улице смеются дети. Давно такого не было."
 
 msgid "Little Asa"
 msgstr "Малышка Аса"
@@ -570,23 +645,14 @@ msgstr "Лотос"
 msgid "Lv %d"
 msgstr "Ур. %d"
 
-msgid "Make dango with azuki beans"
-msgstr "Сделайте данго с фасолью адзуки"
-
-msgid "Make green tea at the tea roaster"
-msgstr "Сделайте зелёный чай в обжарке"
-
-msgid "Make ichigo daifuku"
-msgstr "Сделайте итиго дайфуку"
+msgid "Make green tea"
+msgstr "Сделайте зелёный чай"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"
 
-msgid "Make taiyaki"
-msgstr "Сделайте тайяки"
-
-msgid "Make tofu at the tofu press"
-msgstr "Сделайте тофу на прессе"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "Сделайте город прекрасным, как прежде, и мы снова зажжём Великий фонарь."
 
 msgid "Maple tree"
 msgstr "Клён"
@@ -612,17 +678,11 @@ msgstr "Матча"
 msgid "Matcha latte"
 msgstr "Матча-латте"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "Это Мацури! Весь город говорит: пора праздника Великого фонаря!"
+
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
-
-msgid "Meet 25 different customers"
-msgstr "Встретьте 25 разных покупателей"
-
-msgid "Meet 40 different customers"
-msgstr "Встретьте 40 разных покупателей"
-
-msgid "Meet 8 different customers"
-msgstr "Встретьте 8 разных покупателей"
 
 msgid "Menu board"
 msgstr "Доска меню"
@@ -696,6 +756,9 @@ msgstr "Нужна рыбная лавка"
 msgid "Needs the pier"
 msgstr "Нужен причал"
 
+msgid "Neighbours"
+msgstr "Соседи"
+
 msgid "New game"
 msgstr "Новая игра"
 
@@ -753,6 +816,9 @@ msgstr "Нурарихён"
 msgid "Oden stall"
 msgstr "Прилавок одэн"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "О! Вы новый фермер? Я все эти годы держала овощную лавку открытой."
+
 msgid "Ohitsu"
 msgstr "Охицу"
 
@@ -792,14 +858,11 @@ msgstr "Хурма"
 msgid "Pine tree"
 msgstr "Сосна"
 
-msgid "Place 15 decorations"
-msgstr "Поставьте 15 украшений"
-
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
-msgid "Place 40 decorations"
-msgstr "Поставьте 40 украшений"
+msgid "Place 3 lanterns"
+msgstr "Поставьте 3 фонаря"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Посадите 3 растения на ферме"
@@ -831,17 +894,20 @@ msgstr "Бочка для дождя"
 msgid "Rainy nights more often"
 msgstr "Чаще в дождливые ночи"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "Поднимите атмосферу города до 400"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "Поднимите атмосферу города до 900"
+
 msgid "Rare"
 msgstr "Редкий"
 
-msgid "Reach market level 10"
-msgstr "Достигните 10-го уровня рынка"
+msgid "Reach market level 4"
+msgstr "Достигните 4-го уровня рынка"
 
-msgid "Reach market level 3"
-msgstr "Достигните 3-го уровня рынка"
-
-msgid "Reach market level 6"
-msgstr "Достигните 6-го уровня рынка"
+msgid "Reach market level 8"
+msgstr "Достигните 8-го уровня рынка"
 
 msgid "Red banner"
 msgstr "Красное знамя"
@@ -894,17 +960,14 @@ msgstr "Сандзо"
 msgid "Save and back to the title"
 msgstr "Сохранить и выйти в меню"
 
-msgid "Sell 200 goods"
-msgstr "Продайте 200 товаров"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "Продайте ночью 25 товаров духам"
+msgid "Sell 25 goods"
+msgstr "Продайте 25 товаров"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Продайте ночью 3 товара духам"
 
-msgid "Sell 40 goods"
-msgstr "Продайте 40 товаров"
+msgid "Sell 300 goods"
+msgstr "Продайте 300 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
@@ -933,6 +996,9 @@ msgstr "Лавка"
 msgid "Shop-house"
 msgstr "Дом-лавка"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "Лавкам нужны покупатели, а покупателям — дома."
+
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
 
@@ -947,6 +1013,9 @@ msgstr "Деревце"
 
 msgid "Snow lantern"
 msgstr "Снежный фонарь"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "Вот и вы. Бабушкина ферма ждала вас."
 
 msgid "Something is already built here."
 msgstr "Здесь уже что-то построено."
@@ -969,14 +1038,14 @@ msgstr "Лавки"
 msgid "Standing lantern"
 msgstr "Напольный фонарь"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "Начните здесь. Вырастите что-нибудь. Город живёт тем, что дают поля."
+
 msgid "Stepping stones"
 msgstr "Камни-ступени"
 
 msgid "Stock %s (%d)"
 msgstr "Выставить %s (%d)"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "Выставьте 5 товаров на полки рынка"
 
 msgid "Stone basin"
 msgstr "Каменная чаша"
@@ -1059,11 +1128,35 @@ msgstr "Обжарка чая"
 msgid "Tea store"
 msgstr "Чайная"
 
+msgid "The Great Lantern Festival"
+msgstr "Праздник Великого фонаря"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "Великий фонарь снова горит над озером. Спасибо. Теперь это ваш город."
+
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
 
+msgid "The first stall"
+msgstr "Первая лавка"
+
 msgid "The homes are full: build another home."
 msgstr "Дома заполнены: постройте ещё один."
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "На кухне снова пахнет моти! Несите на рынок (市): Оканэ-сан ждёт."
+
+msgid "The merchant boat"
+msgstr "Торговая лодка"
+
+msgid "The tea house"
+msgstr "Чайный дом"
+
+msgid "The temple bell"
+msgstr "Храмовый колокол"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "С тех пор как прекратился праздник фонарей, город внизу затих. Лавки закрылись, люди уехали."
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
@@ -1110,14 +1203,8 @@ msgstr "Необычный"
 msgid "Unlocks at a higher market level."
 msgstr "Откроется на более высоком уровне рынка."
 
-msgid "Upgrade 15 times"
-msgstr "Улучшите 15 раз"
-
 msgid "Upgrade 5 times"
 msgstr "Улучшите 5 раз"
-
-msgid "Upgrade a building"
-msgstr "Улучшите здание"
 
 msgid "Upgrade to level %d"
 msgstr "Улучшить до уровня %d"
@@ -1137,8 +1224,8 @@ msgstr "Староста Курода"
 msgid "Visits: %d"
 msgstr "Визиты: %d"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "Добро пожаловать на ферму! Нажмите на поле, чтобы посадить, и везите урожай на рынок (市)."
+msgid "Welcome 2 new residents"
+msgstr "Встретьте 2 новых жителей"
 
 msgid "Wheat"
 msgstr "Пшеница"

@@ -187,6 +187,8 @@ func _put_down(p: PlaceBase) -> void:
 			if not r.accepted:
 				hud.toast(tr("Buy it in the shop first."))
 				return
+			if int(entry.get("piece_kind", 0)) == PlacePiece.Kind.LANTERN:
+				game.record(&"place_lantern")  # (the story counts lanterns)
 			if String(entry.kind) == "decor":
 				var piece := PlacePiece.new()
 				piece.model = load(String(entry.model)) as PackedScene

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c4_tea_house"
+order = 9
+text = "Build the tea house"
+kind = &"build_tea_store"
+target = 1
+coins = 80
+fox = 2
+xp = 15
+chapter = 4
+state = false

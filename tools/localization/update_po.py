@@ -64,6 +64,14 @@ def collect():
             m = TRES_FIELD.match(line.strip())
             if m and m.group(2):
                 texts.add(unescape(m.group(2)))
+    # the story's lines ("speaker|text" in data/story/*.tres: the text part)
+    for path in sorted(glob.glob("data/story/*.tres")):
+        for line in open(path, encoding="utf-8"):
+            if line.startswith(("intro = ", "outro = ")):
+                for m in re.finditer(STRING, line):
+                    text = unescape(m.group(1)).split("|", 1)[-1]
+                    if text and text != "...":
+                        texts.add(text)
     # the shop catalogue's names (one array of dictionaries in data/catalog/catalog.tres)
     for path in sorted(glob.glob("data/catalog/*.tres")):
         for m in re.finditer(r'"name": ' + STRING, open(path, encoding="utf-8").read()):

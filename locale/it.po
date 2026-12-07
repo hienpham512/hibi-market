@@ -12,6 +12,9 @@ msgstr "%s è costruito!"
 msgid "%s moved into town!"
 msgstr "%s si è trasferito in città!"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "(Il traghettatore delle lanterne si inchina senza una parola. Gli spiriti sono tornati.)"
+
 msgid "A cozy farm and spirit market"
 msgstr "Una fattoria accogliente e un mercato degli spiriti"
 
@@ -23,6 +26,9 @@ msgstr "Un nuovo giorno. Ieri: %d vendite, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Uno a caso di un grado:"
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "Di nuovo una pasticceria! Sono Momo. Terrò gli scaffali pieni dei tuoi dolci."
 
 msgid "Aburaage"
 msgstr "Aburaage"
@@ -69,6 +75,12 @@ msgstr "È già al livello massimo."
 msgid "Amabie"
 msgstr "Amabie"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "E quel lotto vuoto accanto a me, dov'era la pasticceria... qualcuno dovrebbe ricostruirla."
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "E la festa continua! Continua a coltivare, a costruire. Chissà chi arriverà?"
+
 msgid "Any day, afternoons"
 msgstr "Qualsiasi giorno, il pomeriggio"
 
@@ -95,9 +107,6 @@ msgstr "Fagioli azuki"
 
 msgid "Back"
 msgstr "Indietro"
-
-msgid "Bake senbei rice crackers"
-msgstr "Cuoci i cracker senbei"
 
 msgid "Bamboo"
 msgstr "Bambù"
@@ -126,8 +135,23 @@ msgstr "Notti ventilate"
 msgid "Brick tiles"
 msgstr "Mattonelle in mattoni"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "Porta vita in ogni angolo: bancarelle, giochi, musica. Gli spiriti amano le strade vivaci."
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "Porta la tua merce e la venderò a chi viene ancora. I miei scaffali si riempiono dal tuo magazzino."
+
 msgid "Build (G)"
 msgstr "Costruisci (G)"
+
+msgid "Build 3 attractions"
+msgstr "Costruisci 3 attrazioni"
+
+msgid "Build a home"
+msgstr "Costruisci una casa"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "Costruisci case sui lotti vuoti. La gente tornerà a vivere sul lago."
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Modalità costruzione: clicca su qualcosa per spostarlo · G per finire"
@@ -135,11 +159,17 @@ msgstr "Modalità costruzione: clicca su qualcosa per spostarlo · G per finire"
 msgid "Build the %s"
 msgstr "Costruisci: %s"
 
+msgid "Build the chicken coop"
+msgstr "Costruisci il pollaio"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "Costruisci la pasticceria su un lotto vuoto"
+
+msgid "Build the tea house"
+msgstr "Costruisci la casa da tè"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Gli edifici si possono spostare, non riporre."
-
-msgid "Buy a decoration in the shop"
-msgstr "Compra una decorazione nel negozio"
 
 msgid "Buy and clear the land"
 msgstr "Compra e dissoda"
@@ -270,6 +300,9 @@ msgstr "Pedana in legno"
 msgid "Decorations"
 msgstr "Decorazioni"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "Hai sentito? Stanotte la campana del tempio ha suonato da sola. Gli spiriti sono felici."
+
 msgid "Ducks"
 msgstr "Anatre"
 
@@ -315,17 +348,17 @@ msgstr "Vaso di felce"
 msgid "Festival days and shrine decorations"
 msgstr "Giorni di festa e decorazioni del santuario"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "Completa 20 ordini della barca mercantile"
+msgid "Fill 2 merchant boat orders"
+msgstr "Completa 2 ordini della barca mercantile"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "Completa 5 ordini della barca mercantile"
-
-msgid "Fill a merchant boat order"
-msgstr "Completa un ordine della barca mercantile"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "Completa i miei ordini e pagherò bene. E alleva galline: le uova si vendono in ogni porto."
 
 msgid "Fill the order"
 msgstr "Completa l'ordine"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
 
 msgid "Fishmonger"
 msgstr "Pescheria"
@@ -381,8 +414,14 @@ msgstr "Nonno Kame"
 msgid "Grandma Fumi"
 msgstr "Nonna Fumi"
 
+msgid "Grandmother's farm"
+msgstr "La fattoria della nonna"
+
 msgid "Grandpa Genzo"
 msgstr "Nonno Genzo"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "Nonno Genzo è venuto stamattina per la sua tazza. Dice che sa di una volta."
 
 msgid "Grass tile"
 msgstr "Zolla d'erba"
@@ -392,6 +431,9 @@ msgstr "Ghiaia"
 
 msgid "Green tea"
 msgstr "Tè verde"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "Coltiva il tè e tostalo alla fattoria, e riaprirò la casa da tè."
 
 msgid "H hides this menu"
 msgstr "H nasconde questo menu"
@@ -413,6 +455,15 @@ msgstr "Raccogli"
 
 msgid "Harvest 3 fields"
 msgstr "Raccogli 3 campi"
+
+msgid "Have 16 residents"
+msgstr "Avere 16 abitanti"
+
+msgid "Have 5 goods on the shelves"
+msgstr "Avere 5 merci sugli scaffali"
+
+msgid "Have 8 residents"
+msgstr "Avere 8 abitanti"
 
 msgid "Hayate"
 msgstr "Hayate"
@@ -444,6 +495,15 @@ msgstr "Hōjicha"
 msgid "Hōki"
 msgstr "Hōki"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "Sono Shizu. La mia famiglia serve il tè su questo lago da generazioni."
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "Sono Akane, del santuario sulla collina. La città è di nuovo viva."
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "Sono Hiro! Aiuto nei campi. Clicca un campo per piantare e torna quando è pronto."
+
 msgid "Ichi"
 msgstr "Ichi"
 
@@ -452,6 +512,9 @@ msgstr "Ichigo daifuku"
 
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "Un tempo, quando si accendevano le lanterne, di notte gli spiriti venivano al mercato."
 
 msgid "Indigo banner"
 msgstr "Stendardo indaco"
@@ -510,6 +573,9 @@ msgstr "Kiku"
 msgid "Kinzo"
 msgstr "Kinzo"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "Kinzo, mercante dei sette porti! Si dice che questo mercato si stia risvegliando."
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Statue di kitsune + tofu fritto in magazzino + bella atmosfera"
 
@@ -549,6 +615,9 @@ msgstr "Negozio di lanterne"
 msgid "Lantern string"
 msgstr "Fila di lanterne"
 
+msgid "Lanterns at dusk"
+msgstr "Lanterne al tramonto"
+
 msgid "Late night, benches placed"
 msgstr "A tarda notte, con le panchine"
 
@@ -557,6 +626,12 @@ msgstr "A tarda notte, i posti preferiti dei gatti"
 
 msgid "Legendary"
 msgstr "Leggendario"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "Illumina la città con le lanterne e resta aperto dopo il tramonto."
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "Ascolta: bambini che ridono sulla via del fiume. Era da tanto."
 
 msgid "Little Asa"
 msgstr "La piccola Asa"
@@ -570,23 +645,14 @@ msgstr "Loto"
 msgid "Lv %d"
 msgstr "Liv. %d"
 
-msgid "Make dango with azuki beans"
-msgstr "Prepara dango con fagioli azuki"
-
-msgid "Make green tea at the tea roaster"
-msgstr "Prepara tè verde alla torrefazione"
-
-msgid "Make ichigo daifuku"
-msgstr "Prepara ichigo daifuku"
+msgid "Make green tea"
+msgstr "Prepara tè verde"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Prepara mochi nella cucina dei dolci"
 
-msgid "Make taiyaki"
-msgstr "Prepara taiyaki"
-
-msgid "Make tofu at the tofu press"
-msgstr "Prepara il tofu alla pressa"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "Rendi la città bella come un tempo e riaccenderemo la Grande Lanterna."
 
 msgid "Maple tree"
 msgstr "Acero"
@@ -612,17 +678,11 @@ msgstr "Matcha"
 msgid "Matcha latte"
 msgstr "Matcha latte"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "Sono Matsuri! Tutta la città ne parla: è l'ora della Festa della Grande Lanterna!"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
-
-msgid "Meet 25 different customers"
-msgstr "Incontra 25 clienti diversi"
-
-msgid "Meet 40 different customers"
-msgstr "Incontra 40 clienti diversi"
-
-msgid "Meet 8 different customers"
-msgstr "Incontra 8 clienti diversi"
 
 msgid "Menu board"
 msgstr "Lavagna del menù"
@@ -696,6 +756,9 @@ msgstr "Serve la pescheria"
 msgid "Needs the pier"
 msgstr "Serve il pontile"
 
+msgid "Neighbours"
+msgstr "Vicini"
+
 msgid "New game"
 msgstr "Nuova partita"
 
@@ -753,6 +816,9 @@ msgstr "Nurarihyon"
 msgid "Oden stall"
 msgstr "Bancarella di oden"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "Oh! Sei il nuovo contadino? Ho tenuto aperto il mio negozio di verdure per tutti questi anni."
+
 msgid "Ohitsu"
 msgstr "Ohitsu"
 
@@ -792,14 +858,11 @@ msgstr "Albero di cachi"
 msgid "Pine tree"
 msgstr "Pino"
 
-msgid "Place 15 decorations"
-msgstr "Posa 15 decorazioni"
-
 msgid "Place 3 decorations"
 msgstr "Posa 3 decorazioni"
 
-msgid "Place 40 decorations"
-msgstr "Posa 40 decorazioni"
+msgid "Place 3 lanterns"
+msgstr "Posa 3 lanterne"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Pianta 3 colture alla fattoria"
@@ -831,17 +894,20 @@ msgstr "Barile per la pioggia"
 msgid "Rainy nights more often"
 msgstr "Più spesso nelle notti di pioggia"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "Porta l'atmosfera della città a 400"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "Porta l'atmosfera della città a 900"
+
 msgid "Rare"
 msgstr "Raro"
 
-msgid "Reach market level 10"
-msgstr "Raggiungi il livello di mercato 10"
+msgid "Reach market level 4"
+msgstr "Raggiungi il livello di mercato 4"
 
-msgid "Reach market level 3"
-msgstr "Raggiungi il livello di mercato 3"
-
-msgid "Reach market level 6"
-msgstr "Raggiungi il livello di mercato 6"
+msgid "Reach market level 8"
+msgstr "Raggiungi il livello di mercato 8"
 
 msgid "Red banner"
 msgstr "Stendardo rosso"
@@ -894,17 +960,14 @@ msgstr "Sanzo"
 msgid "Save and back to the title"
 msgstr "Salva e torna al titolo"
 
-msgid "Sell 200 goods"
-msgstr "Vendi 200 merci"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "Vendi 25 merci agli spiriti di notte"
+msgid "Sell 25 goods"
+msgstr "Vendi 25 merci"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Vendi 3 merci agli spiriti di notte"
 
-msgid "Sell 40 goods"
-msgstr "Vendi 40 merci"
+msgid "Sell 300 goods"
+msgstr "Vendi 300 merci"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendi 5 merci ai clienti"
@@ -933,6 +996,9 @@ msgstr "Negozio"
 msgid "Shop-house"
 msgstr "Casa bottega"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "I negozi hanno bisogno di clienti, e i clienti di case."
+
 msgid "Shrine decorations"
 msgstr "Decorazioni del santuario"
 
@@ -947,6 +1013,9 @@ msgstr "Alberello"
 
 msgid "Snow lantern"
 msgstr "Lanterna da neve"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "Sei arrivato. La fattoria di tua nonna ti stava aspettando."
 
 msgid "Something is already built here."
 msgstr "Qui c'è già qualcosa."
@@ -969,14 +1038,14 @@ msgstr "Bancarelle"
 msgid "Standing lantern"
 msgstr "Lanterna da terra"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "Comincia da qui. Coltiva qualcosa. Una città vive di ciò che danno i suoi campi."
+
 msgid "Stepping stones"
 msgstr "Pietre di passaggio"
 
 msgid "Stock %s (%d)"
 msgstr "Esponi %s (%d)"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "Esponi 5 merci sugli scaffali del mercato"
 
 msgid "Stone basin"
 msgstr "Vasca di pietra"
@@ -1059,11 +1128,35 @@ msgstr "Torrefazione del tè"
 msgid "Tea store"
 msgstr "Casa del tè"
 
+msgid "The Great Lantern Festival"
+msgstr "La Festa della Grande Lanterna"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "La Grande Lanterna brilla di nuovo sul lago. Grazie. Ora questa è la tua città."
+
 msgid "The Lantern Ferryman"
 msgstr "Il Traghettatore della lanterna"
 
+msgid "The first stall"
+msgstr "La prima bottega"
+
 msgid "The homes are full: build another home."
 msgstr "Le case sono piene: costruiscine un'altra."
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "La cucina profuma di nuovo di mochi! Portali al mercato (市): Okane-san ti aspetta."
+
+msgid "The merchant boat"
+msgstr "La barca mercantile"
+
+msgid "The tea house"
+msgstr "La casa da tè"
+
+msgid "The temple bell"
+msgstr "La campana del tempio"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "Da quando la festa delle lanterne è finita, la città è diventata silenziosa. I negozi hanno chiuso, la gente se n'è andata."
 
 msgid "The town has one already."
 msgstr "La città ne ha già uno."
@@ -1110,14 +1203,8 @@ msgstr "Non comune"
 msgid "Unlocks at a higher market level."
 msgstr "Si sblocca a un livello di mercato più alto."
 
-msgid "Upgrade 15 times"
-msgstr "Migliora 15 volte"
-
 msgid "Upgrade 5 times"
 msgstr "Migliora 5 volte"
-
-msgid "Upgrade a building"
-msgstr "Migliora un edificio"
 
 msgid "Upgrade to level %d"
 msgstr "Migliora al livello %d"
@@ -1137,8 +1224,8 @@ msgstr "Capo villaggio Kuroda"
 msgid "Visits: %d"
 msgstr "Visite: %d"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "Benvenuto nella tua fattoria! Clicca un campo per piantare, poi porta il raccolto al mercato (市)."
+msgid "Welcome 2 new residents"
+msgstr "Accogli 2 nuovi abitanti"
 
 msgid "Wheat"
 msgstr "Grano"

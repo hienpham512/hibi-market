@@ -565,3 +565,8 @@ interface, phases). Phase 1, done here:
   (level 2) and the cow barn (level 4) with fenced paddocks and their animals (`build_farm`; they work like
   workshops: rice → eggs, cabbage → milk), the orchard, the tea terrace, paths the farm hands follow. New goods: eggs,
   milk, purin, matcha latte, castella (28 items, 17 recipes).
+- (D70, phase 4) **The story** (`tools/data/story_data.py` → data/story, data/goals): eight chapters of the Lantern
+  Market, each opened by a short scene (StoryScene: the speaker's portrait, name and lines; portraits of the story's
+  cast by `portrait_capture.gd --portrait-cast=`), three or four goals (counted only in their chapter; level,
+  residents and atmosphere read from the game), closing words, then the next chapter (`next_chapter`, a request).
+  The old goal list is replaced. After chapter 8 the game goes on freely.

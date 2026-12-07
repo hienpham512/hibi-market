@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c2_stock"
+order = 5
+text = "Have 5 goods on the shelves"
+kind = &"stock"
+target = 5
+coins = 30
+fox = 0
+xp = 8
+chapter = 2
+state = false

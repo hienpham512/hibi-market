@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c2_sell"
+order = 3
+text = "Sell 5 goods to customers"
+kind = &"sell"
+target = 5
+coins = 40
+fox = 0
+xp = 10
+chapter = 2
+state = false

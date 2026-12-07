@@ -169,8 +169,7 @@ func _start() -> void:
 		var away: BackendResult = await play.ask(&"away_sales", {})
 		if away.accepted and int(away.data.sold) > 0:
 			hud.toast(tr("While you were away: %d sold, +%d銭") % [int(away.data.sold), int(away.data.earned)])
-	if game.goals_done.is_empty() and game.goal_progress.is_empty():  # (a new game: a word of welcome)
-		hud.toast(tr("Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."))
+	play.play_intro()  # (the story: the current chapter's opening scene, once)
 
 
 func _process(delta: float) -> void:

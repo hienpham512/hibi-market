@@ -85,11 +85,17 @@ func test_saving_keeps_the_game() -> void:
 func test_goals_orders_and_prices() -> void:
 	_setup()
 	_ask(&"plant", {"field": "farm:a", "crop": "daikon", "paddy": false})
-	assert_eq(_ask(&"claim_goal", {"goal": "plant_3"}).error, &"not_ready", "a goal pays only once its count is reached")
-	game.goal_progress["plant_3"] = 3
+	assert_eq(_ask(&"claim_goal", {"goal": "c1_plant"}).error, &"not_ready", "a goal pays only once its count is reached")
+	game.goal_progress["c1_plant"] = 3
 	var coins: int = game.coins
-	assert_true(_ask(&"claim_goal", {"goal": "plant_3"}).accepted and game.coins == coins + 20, "the goal's reward")
-	assert_eq(_ask(&"claim_goal", {"goal": "plant_3"}).error, &"bad_request", "claimed once")
+	assert_true(_ask(&"claim_goal", {"goal": "c1_plant"}).accepted and game.coins == coins + 20, "the goal's reward")
+	assert_eq(_ask(&"claim_goal", {"goal": "c1_plant"}).error, &"bad_request", "claimed once")
+	assert_eq(_ask(&"claim_goal", {"goal": "c2_sell"}).error, &"bad_request", "only the current chapter's goals")
+	assert_eq(_ask(&"next_chapter", {}).error, &"not_ready", "the chapter goes on until all its goals are claimed")
+	for id: String in ["c1_harvest", "c1_mochi"]:
+		game.goal_progress[id] = 9
+		_ask(&"claim_goal", {"goal": id})
+	assert_true(_ask(&"next_chapter", {}).accepted and game.chapter == 2, "chapter 2")
 	game.orders = [{"id": "o1", "items": {"daikon": 2}, "coins": 50, "xp": 5, "fox": 1}]
 	assert_eq(_ask(&"fill_order", {"order": "o1"}).error, &"missing_ingredients", "the whole order is needed")
 	game.add_item(&"daikon", 2)
@@ -105,7 +111,7 @@ func test_goals_orders_and_prices() -> void:
 	assert_eq(int(dear.data.paid), int(round(price * 1.3)), "dear prices: more each")
 	var back := GameState.new()
 	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
-	assert_true(back.goals_done.has("plant_3") and int(back.prices["vegetable"]) == 1, "goals and prices are saved")
+	assert_true(back.goals_done.has("c1_plant") and int(back.prices["vegetable"]) == 1 and back.chapter == 2, "goals, prices, the chapter are saved")
 	back.free()
 	game.free()
 

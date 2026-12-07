@@ -12,6 +12,9 @@ msgstr "Đã xây xong %s!"
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
+
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
@@ -23,6 +26,9 @@ msgstr "Ngày mới. Hôm qua: bán %d món, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
 
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
@@ -69,6 +75,12 @@ msgstr "Đã ở cấp cao nhất."
 msgid "Amabie"
 msgstr "Amabie"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày xưa... ai đó nên xây lại."
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "Và lễ hội vẫn tiếp tục! Cứ trồng, cứ xây. Ai biết ai sẽ đến tiếp theo?"
+
 msgid "Any day, afternoons"
 msgstr "Bất kỳ ngày nào, buổi chiều"
 
@@ -95,9 +107,6 @@ msgstr "Đậu đỏ"
 
 msgid "Back"
 msgstr "Quay lại"
-
-msgid "Bake senbei rice crackers"
-msgstr "Nướng bánh gạo senbei"
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -126,8 +135,23 @@ msgstr "Những đêm gió nhẹ"
 msgid "Brick tiles"
 msgstr "Gạch nung"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "Mang sức sống đến mọi góc phố: quầy hàng, trò chơi, âm nhạc. Linh hồn thích phố đông vui."
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "Mang hàng tới, tôi sẽ bán cho khách còn ghé. Kệ của tôi lấy hàng từ kho của bạn."
+
 msgid "Build (G)"
 msgstr "Xây dựng (G)"
+
+msgid "Build 3 attractions"
+msgstr "Xây 3 điểm vui chơi"
+
+msgid "Build a home"
+msgstr "Xây một ngôi nhà"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "Hãy xây nhà trên các mảnh đất trống. Mọi người sẽ trở về sống bên hồ."
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Chế độ xây dựng: bấm vào vật để di chuyển · G để xong"
@@ -135,11 +159,17 @@ msgstr "Chế độ xây dựng: bấm vào vật để di chuyển · G để x
 msgid "Build the %s"
 msgstr "Xây %s"
 
+msgid "Build the chicken coop"
+msgstr "Xây chuồng gà"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "Xây tiệm bánh kẹo trên đất trống"
+
+msgid "Build the tea house"
+msgstr "Xây quán trà"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Công trình có thể di chuyển, không cất được."
-
-msgid "Buy a decoration in the shop"
-msgstr "Mua một món trang trí ở cửa hàng"
 
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
@@ -270,6 +300,9 @@ msgstr "Sàn gỗ"
 msgid "Decorations"
 msgstr "Đồ trang trí"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "Nghe chưa? Đêm qua chuông chùa tự ngân lên. Các linh hồn đang vui."
+
 msgid "Ducks"
 msgstr "Vịt"
 
@@ -315,17 +348,17 @@ msgstr "Chậu dương xỉ"
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "Hoàn thành 20 đơn của thuyền buôn"
+msgid "Fill 2 merchant boat orders"
+msgstr "Hoàn thành 2 đơn của thuyền buôn"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "Hoàn thành 5 đơn của thuyền buôn"
-
-msgid "Fill a merchant boat order"
-msgstr "Hoàn thành một đơn của thuyền buôn"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "Giao đơn cho tôi, tôi trả hậu hĩnh. Và nuôi ít gà đi: trứng bán được ở mọi bến cảng."
 
 msgid "Fill the order"
 msgstr "Giao đơn"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
 
 msgid "Fishmonger"
 msgstr "Hàng cá"
@@ -381,8 +414,14 @@ msgstr "Ông Kame"
 msgid "Grandma Fumi"
 msgstr "Bà Fumi"
 
+msgid "Grandmother's farm"
+msgstr "Trang trại của bà"
+
 msgid "Grandpa Genzo"
 msgstr "Ông Genzo"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "Sáng nay ông Genzo ghé uống trà. Ông bảo vị như ngày xưa."
 
 msgid "Grass tile"
 msgstr "Thảm cỏ"
@@ -392,6 +431,9 @@ msgstr "Sỏi"
 
 msgid "Green tea"
 msgstr "Trà xanh"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
 
 msgid "H hides this menu"
 msgstr "Nhấn H để ẩn menu này"
@@ -413,6 +455,15 @@ msgstr "Thu hoạch"
 
 msgid "Harvest 3 fields"
 msgstr "Thu hoạch 3 ruộng"
+
+msgid "Have 16 residents"
+msgstr "Có 16 cư dân"
+
+msgid "Have 5 goods on the shelves"
+msgstr "Có 5 món trên kệ"
+
+msgid "Have 8 residents"
+msgstr "Có 8 cư dân"
 
 msgid "Hayate"
 msgstr "Hayate"
@@ -444,6 +495,15 @@ msgstr "Trà hōjicha"
 msgid "Hōki"
 msgstr "Hōki"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "Tôi là Shizu. Gia đình tôi pha trà bên hồ này đã nhiều đời."
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "Tôi là Akane ở đền trên đồi. Thị trấn lại tràn đầy sức sống."
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "Tôi là Hiro! Tôi phụ việc đồng áng. Bấm vào ruộng để trồng, chín rồi quay lại nhé."
+
 msgid "Ichi"
 msgstr "Ichi"
 
@@ -452,6 +512,9 @@ msgstr "Daifuku dâu"
 
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
 
 msgid "Indigo banner"
 msgstr "Cờ chàm"
@@ -510,6 +573,9 @@ msgstr "Kiku"
 msgid "Kinzo"
 msgstr "Kinzo"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "Kinzo, thương nhân bảy bến cảng đây! Nghe nói khu chợ này đang thức giấc."
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
 
@@ -549,6 +615,9 @@ msgstr "Tiệm đèn lồng"
 msgid "Lantern string"
 msgstr "Dây đèn lồng"
 
+msgid "Lanterns at dusk"
+msgstr "Đèn lồng lúc chạng vạng"
+
 msgid "Late night, benches placed"
 msgstr "Đêm khuya, khi có ghế dài"
 
@@ -557,6 +626,12 @@ msgstr "Đêm khuya, chỗ mèo ưa thích"
 
 msgid "Legendary"
 msgstr "Truyền thuyết"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng hôn."
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "Nghe kìa: trẻ con cười đùa trên phố ven sông. Lâu lắm rồi."
 
 msgid "Little Asa"
 msgstr "Bé Asa"
@@ -570,23 +645,14 @@ msgstr "Hoa sen"
 msgid "Lv %d"
 msgstr "Cấp %d"
 
-msgid "Make dango with azuki beans"
-msgstr "Làm dango với đậu đỏ"
-
-msgid "Make green tea at the tea roaster"
-msgstr "Làm trà xanh ở xưởng sao trà"
-
-msgid "Make ichigo daifuku"
-msgstr "Làm daifuku dâu"
+msgid "Make green tea"
+msgstr "Làm trà xanh"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"
 
-msgid "Make taiyaki"
-msgstr "Làm taiyaki"
-
-msgid "Make tofu at the tofu press"
-msgstr "Làm đậu phụ ở xưởng ép"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại Đèn Lồng."
 
 msgid "Maple tree"
 msgstr "Cây phong"
@@ -612,17 +678,11 @@ msgstr "Matcha"
 msgid "Matcha latte"
 msgstr "Matcha latte"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "Matsuri đây! Cả thị trấn đang bàn tán: đã đến Đại lễ hội Đèn lồng!"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
-
-msgid "Meet 25 different customers"
-msgstr "Gặp 25 vị khách khác nhau"
-
-msgid "Meet 40 different customers"
-msgstr "Gặp 40 vị khách khác nhau"
-
-msgid "Meet 8 different customers"
-msgstr "Gặp 8 vị khách khác nhau"
 
 msgid "Menu board"
 msgstr "Bảng thực đơn"
@@ -696,6 +756,9 @@ msgstr "Cần sạp cá"
 msgid "Needs the pier"
 msgstr "Cần cầu tàu"
 
+msgid "Neighbours"
+msgstr "Hàng xóm"
+
 msgid "New game"
 msgstr "Chơi mới"
 
@@ -753,6 +816,9 @@ msgstr "Nurarihyon"
 msgid "Oden stall"
 msgstr "Sạp oden"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "Ồ! Bạn là người làm nông mới à? Tôi vẫn giữ tiệm rau mở suốt bao năm nay."
+
 msgid "Ohitsu"
 msgstr "Ohitsu"
 
@@ -792,14 +858,11 @@ msgstr "Cây hồng"
 msgid "Pine tree"
 msgstr "Cây thông"
 
-msgid "Place 15 decorations"
-msgstr "Đặt 15 món trang trí"
-
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
-msgid "Place 40 decorations"
-msgstr "Đặt 40 món trang trí"
+msgid "Place 3 lanterns"
+msgstr "Đặt 3 chiếc đèn lồng"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
@@ -831,17 +894,20 @@ msgstr "Thùng nước mưa"
 msgid "Rainy nights more often"
 msgstr "Hay đến hơn vào đêm mưa"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "Nâng bầu không khí thị trấn lên 400"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "Nâng bầu không khí thị trấn lên 900"
+
 msgid "Rare"
 msgstr "Hiếm"
 
-msgid "Reach market level 10"
-msgstr "Đưa chợ lên cấp 10"
+msgid "Reach market level 4"
+msgstr "Đưa chợ lên cấp 4"
 
-msgid "Reach market level 3"
-msgstr "Đưa chợ lên cấp 3"
-
-msgid "Reach market level 6"
-msgstr "Đưa chợ lên cấp 6"
+msgid "Reach market level 8"
+msgstr "Đưa chợ lên cấp 8"
 
 msgid "Red banner"
 msgstr "Cờ đỏ"
@@ -894,17 +960,14 @@ msgstr "Sanzo"
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
 
-msgid "Sell 200 goods"
-msgstr "Bán 200 món"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "Bán 25 món cho yêu quái ban đêm"
+msgid "Sell 25 goods"
+msgstr "Bán 25 món"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Bán 3 món cho yêu quái ban đêm"
 
-msgid "Sell 40 goods"
-msgstr "Bán 40 món"
+msgid "Sell 300 goods"
+msgstr "Bán 300 món"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
@@ -933,6 +996,9 @@ msgstr "Cửa hàng"
 msgid "Shop-house"
 msgstr "Nhà phố"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "Cửa hàng cần khách, còn khách cần nhà ở."
+
 msgid "Shrine decorations"
 msgstr "Đồ trang trí đền"
 
@@ -947,6 +1013,9 @@ msgstr "Cây nhỏ"
 
 msgid "Snow lantern"
 msgstr "Đèn ngắm tuyết"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "Cháu đến rồi. Trang trại của bà vẫn đang chờ cháu."
 
 msgid "Something is already built here."
 msgstr "Ở đây đã có công trình."
@@ -969,14 +1038,14 @@ msgstr "Quầy hàng"
 msgid "Standing lantern"
 msgstr "Đèn đứng"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nhờ những gì ruộng đồng mang lại."
+
 msgid "Stepping stones"
 msgstr "Đá bước"
 
 msgid "Stock %s (%d)"
 msgstr "Bày %s (%d)"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "Bày 5 món lên kệ chợ"
 
 msgid "Stone basin"
 msgstr "Chậu đá"
@@ -1059,11 +1128,35 @@ msgstr "Xưởng sao trà"
 msgid "Tea store"
 msgstr "Quán trà"
 
+msgid "The Great Lantern Festival"
+msgstr "Đại lễ hội Đèn lồng"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ đây là thị trấn của cháu."
+
 msgid "The Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
 
+msgid "The first stall"
+msgstr "Quầy hàng đầu tiên"
+
 msgid "The homes are full: build another home."
 msgstr "Nhà đã đầy: hãy xây thêm nhà."
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "Bếp lại thơm mùi mochi! Mang ra chợ (市) nhé: cô Okane đang đợi."
+
+msgid "The merchant boat"
+msgstr "Thuyền buôn"
+
+msgid "The tea house"
+msgstr "Quán trà"
+
+msgid "The temple bell"
+msgstr "Chuông chùa"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia trở nên lặng lẽ. Cửa hàng đóng cửa, người dân bỏ đi."
 
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
@@ -1110,14 +1203,8 @@ msgstr "Hiếm gặp"
 msgid "Unlocks at a higher market level."
 msgstr "Mở khi chợ lên cấp cao hơn."
 
-msgid "Upgrade 15 times"
-msgstr "Nâng cấp 15 lần"
-
 msgid "Upgrade 5 times"
 msgstr "Nâng cấp 5 lần"
-
-msgid "Upgrade a building"
-msgstr "Nâng cấp một công trình"
 
 msgid "Upgrade to level %d"
 msgstr "Nâng lên cấp %d"
@@ -1137,8 +1224,8 @@ msgstr "Trưởng làng Kuroda"
 msgid "Visits: %d"
 msgstr "Lượt ghé: %d"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "Chào mừng đến trang trại! Bấm vào ruộng để trồng, rồi mang mùa màng ra chợ (市)."
+msgid "Welcome 2 new residents"
+msgstr "Đón 2 cư dân mới"
 
 msgid "Wheat"
 msgstr "Lúa mì"

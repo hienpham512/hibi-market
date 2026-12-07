@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_chapter.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+number = 1
+title = "Grandmother's farm"
+intro = PackedStringArray("x01_kuroda|So you came. Your grandmother's farm has been waiting for you.", "x01_kuroda|The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away.", "x01_kuroda|Start here. Grow something. A town lives on what its fields give.", "f01_hiro|I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready.")
+outro = PackedStringArray("f05_tama|The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting.")

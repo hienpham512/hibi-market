@@ -12,6 +12,9 @@ msgstr "%sが建ちました！"
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
+
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
@@ -23,6 +26,9 @@ msgstr "新しい一日。昨日：%d個売れて %d銭、%d狐火"
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
 
 msgid "Aburaage"
 msgstr "油揚げ"
@@ -69,6 +75,12 @@ msgstr "すでに最高レベルです。"
 msgid "Amabie"
 msgstr "アマビエ"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰かまた建ててくれないかしら。"
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来るかな？"
+
 msgid "Any day, afternoons"
 msgstr "どの日でも、午後"
 
@@ -95,9 +107,6 @@ msgstr "小豆"
 
 msgid "Back"
 msgstr "戻る"
-
-msgid "Bake senbei rice crackers"
-msgstr "せんべいを焼く"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -126,8 +135,23 @@ msgstr "そよ風の夜"
 msgid "Brick tiles"
 msgstr "れんが敷き"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "町のすみずみに賑わいを。屋台、遊び、音楽。妖怪は賑やかな通りが大好きなの。"
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "品物を持ってきてくれたら、まだ来てくれるお客さんに売るわ。棚はあなたの蔵から補充するからね。"
+
 msgid "Build (G)"
 msgstr "建築 (G)"
+
+msgid "Build 3 attractions"
+msgstr "名物を3つ建てる"
+
+msgid "Build a home"
+msgstr "家を建てる"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "空き地に家を建てなさい。人々はまた湖のそばに住みに戻ってくる。"
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "建築モード：動かす物をクリック · Gで終了"
@@ -135,11 +159,17 @@ msgstr "建築モード：動かす物をクリック · Gで終了"
 msgid "Build the %s"
 msgstr "%sを建てる"
 
+msgid "Build the chicken coop"
+msgstr "鶏小屋を建てる"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "空き地にお菓子屋を建てる"
+
+msgid "Build the tea house"
+msgstr "茶屋を建てる"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
-
-msgid "Buy a decoration in the shop"
-msgstr "お店で飾りを買う"
 
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
@@ -270,6 +300,9 @@ msgstr "板敷き"
 msgid "Decorations"
 msgstr "飾り"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。妖怪たちが喜んでる。"
+
 msgid "Ducks"
 msgstr "カモ"
 
@@ -315,17 +348,17 @@ msgstr "シダの鉢"
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "商い船の注文を20回こなす"
+msgid "Fill 2 merchant boat orders"
+msgstr "商い船の注文を2回こなす"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "商い船の注文を5回こなす"
-
-msgid "Fill a merchant boat order"
-msgstr "商い船の注文をこなす"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "注文に応えてくれたら、たっぷり払うよ。それに鶏を飼うといい。卵はどの港でも売れる。"
 
 msgid "Fill the order"
 msgstr "注文に応える"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "いい品物に、いい人たち。毎週来るよ！"
 
 msgid "Fishmonger"
 msgstr "魚屋"
@@ -381,8 +414,14 @@ msgstr "亀じいさん"
 msgid "Grandma Fumi"
 msgstr "ふみおばあちゃん"
 
+msgid "Grandmother's farm"
+msgstr "おばあちゃんの畑"
+
 msgid "Grandpa Genzo"
 msgstr "源蔵おじいちゃん"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "源蔵じいさんが今朝、一杯飲みに来ました。昔の味がするって。"
 
 msgid "Grass tile"
 msgstr "芝生"
@@ -392,6 +431,9 @@ msgstr "砂利"
 
 msgid "Green tea"
 msgstr "緑茶"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
 
 msgid "H hides this menu"
 msgstr "H でこのメニューを隠す"
@@ -413,6 +455,15 @@ msgstr "収穫"
 
 msgid "Harvest 3 fields"
 msgstr "畑を3回収穫する"
+
+msgid "Have 16 residents"
+msgstr "住民を16人にする"
+
+msgid "Have 5 goods on the shelves"
+msgstr "棚に品物を5つ並べる"
+
+msgid "Have 8 residents"
+msgstr "住民を8人にする"
 
 msgid "Hayate"
 msgstr "疾風"
@@ -444,6 +495,15 @@ msgstr "ほうじ茶"
 msgid "Hōki"
 msgstr "箒"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "静と申します。私の家は代々この湖のほとりでお茶を出してきました。"
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "丘の神社の茜です。町がまた生き生きしてきましたね。"
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "ヒロです！畑の手伝いをしています。畑をクリックして植えて、実ったらまた来てね。"
+
 msgid "Ichi"
 msgstr "一つ目小僧"
 
@@ -452,6 +512,9 @@ msgstr "いちご大福"
 
 msgid "Imo yōkan"
 msgstr "芋ようかん"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
 msgid "Indigo banner"
 msgstr "藍ののぼり"
@@ -510,6 +573,9 @@ msgstr "菊"
 msgid "Kinzo"
 msgstr "金蔵"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "七つの港の商人、金蔵だ！この市が目を覚ましたと聞いてね。"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
 
@@ -549,6 +615,9 @@ msgstr "提灯屋"
 msgid "Lantern string"
 msgstr "提灯の列"
 
+msgid "Lanterns at dusk"
+msgstr "夕暮れの提灯"
+
 msgid "Late night, benches placed"
 msgstr "夜更け、ベンチを置くと"
 
@@ -557,6 +626,12 @@ msgstr "夜更け、猫のお気に入りの場所"
 
 msgid "Legendary"
 msgstr "伝説"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "ほら、川沿いの通りで子どもたちが笑っている。久しぶりだな。"
 
 msgid "Little Asa"
 msgstr "朝ちゃん"
@@ -570,23 +645,14 @@ msgstr "ハス"
 msgid "Lv %d"
 msgstr "Lv %d"
 
-msgid "Make dango with azuki beans"
-msgstr "あずきで団子を作る"
-
-msgid "Make green tea at the tea roaster"
-msgstr "焙じ茶工房で緑茶を作る"
-
-msgid "Make ichigo daifuku"
-msgstr "いちご大福を作る"
+msgid "Make green tea"
+msgstr "緑茶を作る"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"
 
-msgid "Make taiyaki"
-msgstr "たい焼きを作る"
-
-msgid "Make tofu at the tofu press"
-msgstr "豆腐工房で豆腐を作る"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "町を昔のように美しくしよう。そうすれば大提灯にまた火を灯せる。"
 
 msgid "Maple tree"
 msgstr "カエデ"
@@ -612,17 +678,11 @@ msgstr "抹茶"
 msgid "Matcha latte"
 msgstr "抹茶ラテ"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "祭だよ！町じゅうが噂してる。大灯籠祭りの時が来た！"
+
 msgid "Matsuri-san"
 msgstr "祭さん"
-
-msgid "Meet 25 different customers"
-msgstr "25人のお客さんに出会う"
-
-msgid "Meet 40 different customers"
-msgstr "40人のお客さんに出会う"
-
-msgid "Meet 8 different customers"
-msgstr "8人のお客さんに出会う"
 
 msgid "Menu board"
 msgstr "お品書き"
@@ -696,6 +756,9 @@ msgstr "魚屋が必要"
 msgid "Needs the pier"
 msgstr "桟橋が必要"
 
+msgid "Neighbours"
+msgstr "ご近所さん"
+
 msgid "New game"
 msgstr "はじめから"
 
@@ -753,6 +816,9 @@ msgstr "ぬらりひょん"
 msgid "Oden stall"
 msgstr "おでん屋台"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "あら！新しいお百姓さん？私はずっとこの八百屋を開けてきたのよ。"
+
 msgid "Ohitsu"
 msgstr "お櫃"
 
@@ -792,14 +858,11 @@ msgstr "柿の木"
 msgid "Pine tree"
 msgstr "松の木"
 
-msgid "Place 15 decorations"
-msgstr "飾りを15個置く"
-
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
-msgid "Place 40 decorations"
-msgstr "飾りを40個置く"
+msgid "Place 3 lanterns"
+msgstr "提灯を3つ置く"
 
 msgid "Plant 3 crops at the farm"
 msgstr "畑に作物を3つ植える"
@@ -831,17 +894,20 @@ msgstr "雨水桶"
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "町の雰囲気を400にする"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "町の雰囲気を900にする"
+
 msgid "Rare"
 msgstr "珍"
 
-msgid "Reach market level 10"
-msgstr "市場レベル10にする"
+msgid "Reach market level 4"
+msgstr "市場レベル4にする"
 
-msgid "Reach market level 3"
-msgstr "市場レベル3にする"
-
-msgid "Reach market level 6"
-msgstr "市場レベル6にする"
+msgid "Reach market level 8"
+msgstr "市場レベル8にする"
 
 msgid "Red banner"
 msgstr "赤ののぼり"
@@ -894,17 +960,14 @@ msgstr "三蔵"
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
 
-msgid "Sell 200 goods"
-msgstr "品物を200個売る"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "夜に妖怪へ品物を25個売る"
+msgid "Sell 25 goods"
+msgstr "品物を25個売る"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜に妖怪へ品物を3つ売る"
 
-msgid "Sell 40 goods"
-msgstr "品物を40個売る"
+msgid "Sell 300 goods"
+msgstr "品物を300個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
@@ -933,6 +996,9 @@ msgstr "お店"
 msgid "Shop-house"
 msgstr "店舗付き住宅"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "店にはお客が要る。お客には家が要る。"
+
 msgid "Shrine decorations"
 msgstr "神社の飾り"
 
@@ -947,6 +1013,9 @@ msgstr "小さな木"
 
 msgid "Snow lantern"
 msgstr "雪見灯籠"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "来てくれたか。おばあさんの畑が君を待っていたよ。"
 
 msgid "Something is already built here."
 msgstr "ここにはもう建物があります。"
@@ -969,14 +1038,14 @@ msgstr "屋台"
 msgid "Standing lantern"
 msgstr "行灯"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "まずはここから。何か育ててごらん。町は畑の恵みで生きるものだ。"
+
 msgid "Stepping stones"
 msgstr "飛び石"
 
 msgid "Stock %s (%d)"
 msgstr "%sを並べる（%d）"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "市場の棚に品物を5つ並べる"
 
 msgid "Stone basin"
 msgstr "つくばい"
@@ -1059,11 +1128,35 @@ msgstr "焙じ茶工房"
 msgid "Tea store"
 msgstr "茶屋"
 
+msgid "The Great Lantern Festival"
+msgstr "大灯籠祭り"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはもう君の町だ。"
+
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
+msgid "The first stall"
+msgstr "最初の店"
+
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
+
+msgid "The merchant boat"
+msgstr "商い船"
+
+msgid "The tea house"
+msgstr "茶屋"
+
+msgid "The temple bell"
+msgstr "お寺の鐘"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "灯籠祭りがなくなってから、下の町はすっかり静かになった。店は閉まり、人は去っていった。"
 
 msgid "The town has one already."
 msgstr "町にはもうあります。"
@@ -1110,14 +1203,8 @@ msgstr "稀"
 msgid "Unlocks at a higher market level."
 msgstr "市場レベルが上がると解放されます。"
 
-msgid "Upgrade 15 times"
-msgstr "15回強化する"
-
 msgid "Upgrade 5 times"
 msgstr "5回強化する"
-
-msgid "Upgrade a building"
-msgstr "建物を強化する"
 
 msgid "Upgrade to level %d"
 msgstr "レベル%dに強化"
@@ -1137,8 +1224,8 @@ msgstr "黒田村長"
 msgid "Visits: %d"
 msgstr "来店：%d回"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "あなたの畑へようこそ！畑をクリックして植え、収穫したら市へ持って行きましょう。"
+msgid "Welcome 2 new residents"
+msgstr "新しい住民を2人迎える"
 
 msgid "Wheat"
 msgstr "小麦"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_chapter.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+number = 2
+title = "The first stall"
+intro = PackedStringArray("s01_okane|Oh! You're the new farmer? I've kept my vegetable store open all these years.", "s01_okane|Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse.", "s01_okane|And that empty lot beside me, where the sweets store was... someone should build it again.")
+outro = PackedStringArray("s02_momo|A sweets store again! I'm Momo. I'll keep its shelves full of your treats.")

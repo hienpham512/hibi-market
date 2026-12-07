@@ -34,7 +34,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -258,9 +258,9 @@ func _store_decor(r: BackendRequest) -> BackendResult:
 ## A goal's reward, once its count is reached (GoalData: data/goals).
 func _claim_goal(r: BackendRequest) -> BackendResult:
 	var goal := load("res://data/goals/%s.tres" % String(r.payload.get("goal", ""))) as GoalData
-	if goal == null or game.goals_done.has(String(goal.id)):
+	if goal == null or game.goals_done.has(String(goal.id)) or goal.chapter != game.chapter:
 		return _no(&"bad_request")
-	if int(game.goal_progress.get(String(goal.id), 0)) < goal.target:
+	if game.goal_have(goal) < goal.target:
 		return _no(&"not_ready")
 	game.goals_done.append(String(goal.id))
 	game.coins += goal.coins
@@ -365,6 +365,8 @@ func _build_lot(r: BackendRequest) -> BackendResult:
 	game.building_levels["market:" + slot] = 1
 	game.add_xp(10 + t.cost / 20)
 	game.record(&"build")
+	game.record(StringName("build_" + String(t.id)))
+	game.record(StringName("build_" + ["shop", "home", "attraction"][t.kind]))
 	if t.kind == TownBuildingData.Kind.HOME:
 		game.next_move_in = mini(game.next_move_in, game.now() + 8)
 	return _ok()
@@ -418,9 +420,23 @@ func _build_farm(r: BackendRequest) -> BackendResult:
 	game.farm_built[id] = true
 	game.add_xp(20)
 	game.record(&"build")
+	game.record(StringName("build_" + id))
 	return _ok()
 
 
 ## Is a field (its place among the big field's plots, 0-based) open to plant?
 static func plot_open(state: GameState, ordinal: int) -> bool:
 	return ordinal < OPEN_PLOTS + state.farm_land * 4
+
+
+## The story moves on once every goal of the chapter is claimed.
+func _next_chapter(_r: BackendRequest) -> BackendResult:
+	for file: String in ResourceLoader.list_directory("res://data/goals"):
+		var g := load("res://data/goals".path_join(file)) as GoalData
+		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
+			return _no(&"not_ready")
+	if not ResourceLoader.exists("res://data/story/chapter_%d.tres" % (game.chapter + 1)):
+		return _no(&"story_done")
+	game.chapter += 1
+	game.add_xp(25)
+	return _ok()

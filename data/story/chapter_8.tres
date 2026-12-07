@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryChapter" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_chapter.gd" id="1_c"]
+
+[resource]
+script = ExtResource("1_c")
+number = 8
+title = "The Great Lantern Festival"
+intro = PackedStringArray("x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!", "x01_kuroda|Make the town as beautiful as it ever was, and we will light the Great Lantern again.")
+outro = PackedStringArray("x01_kuroda|The Great Lantern burns over the lake again. Thank you. This is your town now.", "x04_matsuri|And the festival goes on! Keep growing, keep building. Who knows who will come next?")

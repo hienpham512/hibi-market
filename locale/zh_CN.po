@@ -12,6 +12,9 @@ msgstr "%s建好了！"
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
+
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
@@ -23,6 +26,9 @@ msgstr "新的一天。昨天：卖出 %d 件，%d銭，%d狐火"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
 msgid "Aburaage"
 msgstr "油豆腐皮"
@@ -69,6 +75,12 @@ msgstr "已是最高等级。"
 msgid "Amabie"
 msgstr "阿玛比埃"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新建起来就好了。"
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁呢？"
+
 msgid "Any day, afternoons"
 msgstr "任何日子的下午"
 
@@ -95,9 +107,6 @@ msgstr "红豆"
 
 msgid "Back"
 msgstr "返回"
-
-msgid "Bake senbei rice crackers"
-msgstr "烤仙贝米饼"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -126,8 +135,23 @@ msgstr "微风的夜晚"
 msgid "Brick tiles"
 msgstr "砖地"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最爱热闹的街道。"
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
+
 msgid "Build (G)"
 msgstr "建造 (G)"
+
+msgid "Build 3 attractions"
+msgstr "建造 3 个游乐摊"
+
+msgid "Build a home"
+msgstr "建一座房子"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "在空地上盖房子吧。人们会回到湖边居住。"
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "建造模式：点击物件来移动 · 按 G 结束"
@@ -135,11 +159,17 @@ msgstr "建造模式：点击物件来移动 · 按 G 结束"
 msgid "Build the %s"
 msgstr "建造%s"
 
+msgid "Build the chicken coop"
+msgstr "建造鸡舍"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "在空地上建甜点铺"
+
+msgid "Build the tea house"
+msgstr "建造茶屋"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建筑可以移动，但不能收起。"
-
-msgid "Buy a decoration in the shop"
-msgstr "在商店买一个装饰"
 
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
@@ -270,6 +300,9 @@ msgstr "木板地"
 msgid "Decorations"
 msgstr "装饰"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
+
 msgid "Ducks"
 msgstr "鸭子"
 
@@ -315,17 +348,17 @@ msgstr "蕨类盆栽"
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "完成 20 个商船订单"
+msgid "Fill 2 merchant boat orders"
+msgstr "完成 2 个商船订单"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "完成 5 个商船订单"
-
-msgid "Fill a merchant boat order"
-msgstr "完成一个商船订单"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "完成我的订单，我会付好价钱。再养些鸡吧：鸡蛋在每个港口都好卖。"
 
 msgid "Fill the order"
 msgstr "完成订单"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "好货，好人。我每周都会来！"
 
 msgid "Fishmonger"
 msgstr "鱼铺"
@@ -381,8 +414,14 @@ msgstr "龟爷爷"
 msgid "Grandma Fumi"
 msgstr "富美奶奶"
 
+msgid "Grandmother's farm"
+msgstr "奶奶的农田"
+
 msgid "Grandpa Genzo"
 msgstr "源藏爷爷"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "源藏爷爷今早来喝茶了。他说是从前的味道。"
 
 msgid "Grass tile"
 msgstr "草地"
@@ -392,6 +431,9 @@ msgstr "碎石"
 
 msgid "Green tea"
 msgstr "绿茶"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
 
 msgid "H hides this menu"
 msgstr "按 H 隐藏此菜单"
@@ -413,6 +455,15 @@ msgstr "收获"
 
 msgid "Harvest 3 fields"
 msgstr "收获 3 块田"
+
+msgid "Have 16 residents"
+msgstr "拥有 16 位居民"
+
+msgid "Have 5 goods on the shelves"
+msgstr "货架上摆 5 件商品"
+
+msgid "Have 8 residents"
+msgstr "拥有 8 位居民"
 
 msgid "Hayate"
 msgstr "疾风"
@@ -444,6 +495,15 @@ msgstr "焙茶"
 msgid "Hōki"
 msgstr "扫帚"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "我是静。我家世代在这湖边奉茶。"
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "我是山丘神社的茜。小镇又有生气了。"
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收。"
+
 msgid "Ichi"
 msgstr "独眼小僧"
 
@@ -452,6 +512,9 @@ msgstr "草莓大福"
 
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
 msgid "Indigo banner"
 msgstr "靛蓝旗"
@@ -510,6 +573,9 @@ msgstr "菊"
 msgid "Kinzo"
 msgstr "金藏"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "七港商人金藏是也！听说这个市集苏醒了。"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
 
@@ -549,6 +615,9 @@ msgstr "灯笼店"
 msgid "Lantern string"
 msgstr "灯笼串"
 
+msgid "Lanterns at dusk"
+msgstr "黄昏的灯笼"
+
 msgid "Late night, benches placed"
 msgstr "深夜，摆了长椅时"
 
@@ -557,6 +626,12 @@ msgstr "深夜，猫咪喜欢的地方"
 
 msgid "Legendary"
 msgstr "传说"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "听，河边街上孩子们在笑。好久没听到了。"
 
 msgid "Little Asa"
 msgstr "小朝"
@@ -570,23 +645,14 @@ msgstr "莲花"
 msgid "Lv %d"
 msgstr "Lv %d"
 
-msgid "Make dango with azuki beans"
-msgstr "用红豆做团子"
-
-msgid "Make green tea at the tea roaster"
-msgstr "在焙茶坊做绿茶"
-
-msgid "Make ichigo daifuku"
-msgstr "做草莓大福"
+msgid "Make green tea"
+msgstr "做绿茶"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "在点心坊做麻糬"
 
-msgid "Make taiyaki"
-msgstr "做鲷鱼烧"
-
-msgid "Make tofu at the tofu press"
-msgstr "在豆腐坊做豆腐"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
 
 msgid "Maple tree"
 msgstr "枫树"
@@ -612,17 +678,11 @@ msgstr "抹茶"
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
+
 msgid "Matsuri-san"
 msgstr "祭先生"
-
-msgid "Meet 25 different customers"
-msgstr "遇见 25 位不同的客人"
-
-msgid "Meet 40 different customers"
-msgstr "遇见 40 位不同的客人"
-
-msgid "Meet 8 different customers"
-msgstr "遇见 8 位不同的客人"
 
 msgid "Menu board"
 msgstr "菜单板"
@@ -696,6 +756,9 @@ msgstr "需要鱼铺"
 msgid "Needs the pier"
 msgstr "需要码头"
 
+msgid "Neighbours"
+msgstr "邻居们"
+
 msgid "New game"
 msgstr "新游戏"
 
@@ -753,6 +816,9 @@ msgstr "滑瓢"
 msgid "Oden stall"
 msgstr "关东煮摊"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "哎呀！你是新来的农夫？这些年我一直开着这家菜铺。"
+
 msgid "Ohitsu"
 msgstr "饭桶"
 
@@ -792,14 +858,11 @@ msgstr "柿子树"
 msgid "Pine tree"
 msgstr "松树"
 
-msgid "Place 15 decorations"
-msgstr "放置 15 个装饰"
-
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
-msgid "Place 40 decorations"
-msgstr "放置 40 个装饰"
+msgid "Place 3 lanterns"
+msgstr "放置 3 盏灯笼"
 
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
@@ -831,17 +894,20 @@ msgstr "雨水桶"
 msgid "Rainy nights more often"
 msgstr "雨夜更常来"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "将小镇氛围提升到 400"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "将小镇氛围提升到 900"
+
 msgid "Rare"
 msgstr "稀有"
 
-msgid "Reach market level 10"
-msgstr "市集达到等级 10"
+msgid "Reach market level 4"
+msgstr "市集达到等级 4"
 
-msgid "Reach market level 3"
-msgstr "市集达到等级 3"
-
-msgid "Reach market level 6"
-msgstr "市集达到等级 6"
+msgid "Reach market level 8"
+msgstr "市集达到等级 8"
 
 msgid "Red banner"
 msgstr "红旗"
@@ -894,17 +960,14 @@ msgstr "三藏"
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
 
-msgid "Sell 200 goods"
-msgstr "卖出 200 件商品"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "夜里卖 25 件商品给妖怪"
+msgid "Sell 25 goods"
+msgstr "卖出 25 件商品"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜里卖 3 件商品给妖怪"
 
-msgid "Sell 40 goods"
-msgstr "卖出 40 件商品"
+msgid "Sell 300 goods"
+msgstr "卖出 300 件商品"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
@@ -933,6 +996,9 @@ msgstr "商店"
 msgid "Shop-house"
 msgstr "商住两用屋"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "店铺需要客人，客人需要住处。"
+
 msgid "Shrine decorations"
 msgstr "神社装饰"
 
@@ -947,6 +1013,9 @@ msgstr "小树"
 
 msgid "Snow lantern"
 msgstr "雪见灯笼"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "你来了。你奶奶的农田一直在等你。"
 
 msgid "Something is already built here."
 msgstr "这里已经有建筑了。"
@@ -969,14 +1038,14 @@ msgstr "摊位"
 msgid "Standing lantern"
 msgstr "座灯"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
+
 msgid "Stepping stones"
 msgstr "踏脚石"
 
 msgid "Stock %s (%d)"
 msgstr "上架%s（%d）"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "在市集货架上摆 5 件商品"
 
 msgid "Stone basin"
 msgstr "石水钵"
@@ -1059,11 +1128,35 @@ msgstr "焙茶坊"
 msgid "Tea store"
 msgstr "茶馆"
 
+msgid "The Great Lantern Festival"
+msgstr "大灯笼节"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小镇了。"
+
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
+msgid "The first stall"
+msgstr "第一家铺子"
+
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
+
+msgid "The merchant boat"
+msgstr "商船"
+
+msgid "The tea house"
+msgstr "茶屋"
+
+msgid "The temple bell"
+msgstr "寺院的钟"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人们搬走了。"
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
@@ -1110,14 +1203,8 @@ msgstr "少见"
 msgid "Unlocks at a higher market level."
 msgstr "市集等级更高时解锁。"
 
-msgid "Upgrade 15 times"
-msgstr "升级 15 次"
-
 msgid "Upgrade 5 times"
 msgstr "升级 5 次"
-
-msgid "Upgrade a building"
-msgstr "升级一座建筑"
 
 msgid "Upgrade to level %d"
 msgstr "升级到等级 %d"
@@ -1137,8 +1224,8 @@ msgstr "黑田村长"
 msgid "Visits: %d"
 msgstr "来访：%d次"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "欢迎来到你的农田！点击田地种植，收获后带到市集（市）。"
+msgid "Welcome 2 new residents"
+msgstr "迎来 2 位新居民"
 
 msgid "Wheat"
 msgstr "小麦"

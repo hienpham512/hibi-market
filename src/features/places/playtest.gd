@@ -27,6 +27,16 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(market, Vector3(0, 0, -20), 0.9, 0)
 	await _shot("t00_title")
 	title.queue_free()
+	play.play_intro()  # (the story's first scene: Kuroda)
+	await _wait(1.5)
+	await _shot("t00b_story")
+	for scene: Node in play.get_children():
+		if scene is StoryScene:
+			for i: int in 12:
+				(scene as StoryScene)._text.visible_characters = -1
+				(scene as StoryScene)._next()
+	await _wait(0.5)
+	_log("chapter %d, intro seen: %s" % [game.chapter, game.story_seen])
 	await _view(market, Vector3(0, 0, -6), 0.45, 0)
 	await _shot("t01_market_start")
 	places.switch_to(&"farm")

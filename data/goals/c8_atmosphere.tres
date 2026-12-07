@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c8_atmosphere"
+order = 23
+text = "Raise the town's atmosphere to 900"
+kind = &"atmosphere"
+target = 900
+coins = 500
+fox = 20
+xp = 40
+chapter = 8
+state = true

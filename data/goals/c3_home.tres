@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c3_home"
+order = 6
+text = "Build a home"
+kind = &"build_home"
+target = 1
+coins = 50
+fox = 0
+xp = 12
+chapter = 3
+state = false

@@ -73,26 +73,77 @@ func _sound(id: StringName) -> void:
 # --- goals ------------------------------------------------------------------------------------------------------------
 
 func _on_happened(kind: StringName, amount: int) -> void:
-	for g: GoalData in goals:
-		if g.kind != kind or game.goals_done.has(String(g.id)):
+	for g: GoalData in goals:  # (only the current chapter's goals count)
+		if g.state or g.chapter != game.chapter or g.kind != kind or game.goals_done.has(String(g.id)):
 			continue
-		var have: int = int(game.goal_progress.get(String(g.id), 0))
-		game.goal_progress[String(g.id)] = maxi(have, amount) if kind == &"level" else have + amount
+		game.goal_progress[String(g.id)] = int(game.goal_progress.get(String(g.id), 0)) + amount
 	_show_goals()
 
 
-## The first three goals not yet claimed, on the HUD (claimable ones with their button).
+## The current chapter's goals on the HUD (claimable ones with their button); when all are claimed, the chapter ends.
 func _show_goals() -> void:
 	var shown: Array = []
+	var open: int = 0
 	for g: GoalData in goals:
-		if game.goals_done.has(String(g.id)):
+		if g.chapter != game.chapter or game.goals_done.has(String(g.id)):
 			continue
-		var have: int = mini(int(game.goal_progress.get(String(g.id), 0)), g.target)
+		open += 1
+		var have: int = mini(game.goal_have(g), g.target)
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g)})
-		if shown.size() >= 3:
-			break
 	hud.show_goals(shown)
+	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter):
+		_finish_chapter()
+
+
+# --- the story ----------------------------------------------------------------------------------------------------------
+
+var _story_busy: bool = false
+
+
+func _chapter(n: int) -> StoryChapter:
+	var path := "res://data/story/chapter_%d.tres" % n
+	return load(path) as StoryChapter if ResourceLoader.exists(path) else null
+
+
+## The current chapter's opening scene, once.
+func play_intro() -> void:
+	var ch: StoryChapter = _chapter(game.chapter)
+	if ch == null or game.story_seen.has(game.chapter) or _story_busy:
+		return
+	_story_busy = true
+	await _scene(ch.title, ch.intro)
+	game.story_seen.append(game.chapter)
+	_story_busy = false
+	_show_goals()
+
+
+## The chapter's closing words, then the next chapter opens.
+func _finish_chapter() -> void:
+	var ch: StoryChapter = _chapter(game.chapter)
+	if ch == null:
+		return
+	_story_busy = true
+	await get_tree().create_timer(1.0).timeout
+	await _scene("", ch.outro)
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"next_chapter", {}))
+	_story_busy = false
+	if r.accepted:
+		_sound(&"fanfare")
+		play_intro()
+	else:
+		game.story_seen.append(-1)  # (the story's end: free play from here)
+		hud.show_goals([])
+
+
+func _scene(title: String, lines: PackedStringArray) -> void:
+	var scene := StoryScene.new()
+	scene.title = title
+	scene.lines = lines
+	hud.bubble.close()
+	hud.panel.hide_panel()
+	add_child(scene)
+	await scene.finished
 
 
 ## A goal's picture: what it asks for (a crop's seed bag, the product made, coins for selling, kitsunebi at night…).
@@ -102,7 +153,9 @@ static func goal_icon(g: GoalData) -> String:
 		return kind.trim_prefix("make_")
 	return String({"plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "kitsunebi",
 		"upgrade": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
-		"level": "star", "collect": "shop"}.get(kind, "goals"))
+		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
+		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
+		"build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
 
 
 func _claim(g: GoalData) -> void:
@@ -730,6 +783,10 @@ func _process(delta: float) -> void:
 		_refill_orders()
 		_helpers_restock()
 		_move_in()
+		var market := places.places.get(&"market") as MarketBase
+		if market != null and market.layout != null:
+			game.atmosphere = market.atmosphere()
+		_show_goals()
 		_boat_sign()
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c6_coop"
+order = 16
+text = "Build the chicken coop"
+kind = &"build_chicken_coop"
+target = 1
+coins = 100
+fox = 3
+xp = 20
+chapter = 6
+state = false

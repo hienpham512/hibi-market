@@ -12,6 +12,9 @@ msgstr "%s 완성!"
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
 
+msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
+msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
+
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
@@ -23,6 +26,9 @@ msgstr "새로운 하루. 어제: %d개 판매, %d銭, %d狐火"
 
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
+
+msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
+msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과자로 선반을 가득 채울게요."
 
 msgid "Aburaage"
 msgstr "유부"
@@ -69,6 +75,12 @@ msgstr "이미 최고 레벨이에요."
 msgid "Amabie"
 msgstr "아마비에"
 
+msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
+msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누가 다시 지어 주면 좋겠네요."
+
+msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
+msgstr "축제는 계속돼요! 계속 기르고, 계속 지어요. 다음엔 누가 올까요?"
+
 msgid "Any day, afternoons"
 msgstr "어느 날이든, 오후"
 
@@ -95,9 +107,6 @@ msgstr "팥"
 
 msgid "Back"
 msgstr "뒤로"
-
-msgid "Bake senbei rice crackers"
-msgstr "센베이 굽기"
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -126,8 +135,23 @@ msgstr "산들바람 부는 밤"
 msgid "Brick tiles"
 msgstr "벽돌 타일"
 
+msgid "Bring life to every corner: stalls, games, music. The spirits love a lively street."
+msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴들은 북적이는 거리를 좋아해요."
+
+msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
+msgstr "물건을 가져오면 아직 오는 손님들에게 팔게요. 선반은 당신의 창고에서 채워요."
+
 msgid "Build (G)"
 msgstr "건설 (G)"
+
+msgid "Build 3 attractions"
+msgstr "명소 3개 짓기"
+
+msgid "Build a home"
+msgstr "집 짓기"
+
+msgid "Build houses on the empty lots. People will come back to live by the lake."
+msgstr "빈 땅에 집을 지으세요. 사람들이 호숫가로 돌아와 살 거예요."
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
@@ -135,11 +159,17 @@ msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
 msgid "Build the %s"
 msgstr "%s 짓기"
 
+msgid "Build the chicken coop"
+msgstr "닭장 짓기"
+
+msgid "Build the sweets store on an empty lot"
+msgstr "빈 땅에 과자 가게 짓기"
+
+msgid "Build the tea house"
+msgstr "찻집 짓기"
+
 msgid "Buildings can be moved, not stored."
 msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
-
-msgid "Buy a decoration in the shop"
-msgstr "상점에서 장식 사기"
 
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
@@ -270,6 +300,9 @@ msgstr "나무 데크"
 msgid "Decorations"
 msgstr "장식"
 
+msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
+msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들이 기뻐해요."
+
 msgid "Ducks"
 msgstr "오리"
 
@@ -315,17 +348,17 @@ msgstr "고사리 화분"
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
 
-msgid "Fill 20 merchant boat orders"
-msgstr "상선 주문 20번 처리하기"
+msgid "Fill 2 merchant boat orders"
+msgstr "상선 주문 2번 처리하기"
 
-msgid "Fill 5 merchant boat orders"
-msgstr "상선 주문 5번 처리하기"
-
-msgid "Fill a merchant boat order"
-msgstr "상선 주문 처리하기"
+msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
+msgstr "내 주문을 채워 주면 후하게 쳐 주지. 닭도 길러 봐요. 달걀은 어느 항구에서나 팔려요."
 
 msgid "Fill the order"
 msgstr "주문 처리"
+
+msgid "Fine goods, fine people. I'll be back every week!"
+msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 
 msgid "Fishmonger"
 msgstr "생선 가게"
@@ -381,8 +414,14 @@ msgstr "거북 할아버지"
 msgid "Grandma Fumi"
 msgstr "후미 할머니"
 
+msgid "Grandmother's farm"
+msgstr "할머니의 농장"
+
 msgid "Grandpa Genzo"
 msgstr "겐조 할아버지"
+
+msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
+msgstr "겐조 할아버지가 오늘 아침 한 잔 하러 오셨어요. 옛날 맛이 난대요."
 
 msgid "Grass tile"
 msgstr "잔디 타일"
@@ -392,6 +431,9 @@ msgstr "자갈"
 
 msgid "Green tea"
 msgstr "녹차"
+
+msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
+msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
 
 msgid "H hides this menu"
 msgstr "H 키로 이 메뉴 숨기기"
@@ -413,6 +455,15 @@ msgstr "수확"
 
 msgid "Harvest 3 fields"
 msgstr "밭 3번 수확하기"
+
+msgid "Have 16 residents"
+msgstr "주민 16명"
+
+msgid "Have 5 goods on the shelves"
+msgstr "선반에 물건 5개"
+
+msgid "Have 8 residents"
+msgstr "주민 8명"
 
 msgid "Hayate"
 msgstr "하야테"
@@ -444,6 +495,15 @@ msgstr "호지차"
 msgid "Hōki"
 msgstr "호키"
 
+msgid "I am Shizu. My family served tea by this lake for generations."
+msgstr "저는 시즈예요. 우리 집안은 대대로 이 호숫가에서 차를 대접해 왔어요."
+
+msgid "I'm Akane, from the hill shrine. The town feels alive again."
+msgstr "언덕 신사의 아카네예요. 마을이 다시 살아난 것 같아요."
+
+msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
+msgstr "저는 히로예요! 밭일을 도와요. 밭을 클릭해 심고, 다 자라면 다시 와요."
+
 msgid "Ichi"
 msgstr "히토쓰메"
 
@@ -452,6 +512,9 @@ msgstr "딸기 다이후쿠"
 
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
+
+msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
+msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
 msgid "Indigo banner"
 msgstr "남색 깃발"
@@ -510,6 +573,9 @@ msgstr "키쿠"
 msgid "Kinzo"
 msgstr "긴조"
 
+msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
+msgstr "일곱 항구의 상인, 긴조요! 이 시장이 깨어나고 있다던데."
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "여우 석상 + 유부 재고 + 높은 분위기"
 
@@ -549,6 +615,9 @@ msgstr "등롱 가게"
 msgid "Lantern string"
 msgstr "등불 줄"
 
+msgid "Lanterns at dusk"
+msgstr "해 질 녘의 등불"
+
 msgid "Late night, benches placed"
 msgstr "늦은 밤, 벤치를 두면"
 
@@ -557,6 +626,12 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 
 msgid "Legendary"
 msgstr "전설"
+
+msgid "Light the town with lanterns, and stay open after dusk."
+msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
+
+msgid "Listen: children laughing on the river street. It has been a long time."
+msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말 오랜만이네요."
 
 msgid "Little Asa"
 msgstr "꼬마 아사"
@@ -570,23 +645,14 @@ msgstr "연꽃"
 msgid "Lv %d"
 msgstr "Lv %d"
 
-msgid "Make dango with azuki beans"
-msgstr "팥으로 당고 만들기"
-
-msgid "Make green tea at the tea roaster"
-msgstr "차 볶는 공방에서 녹차 만들기"
-
-msgid "Make ichigo daifuku"
-msgstr "딸기 다이후쿠 만들기"
+msgid "Make green tea"
+msgstr "녹차 만들기"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
 
-msgid "Make taiyaki"
-msgstr "붕어빵 만들기"
-
-msgid "Make tofu at the tofu press"
-msgstr "두부 공방에서 두부 만들기"
+msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
+msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝힐 수 있어요."
 
 msgid "Maple tree"
 msgstr "단풍나무"
@@ -612,17 +678,11 @@ msgstr "말차"
 msgid "Matcha latte"
 msgstr "말차 라테"
 
+msgid "Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!"
+msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때가 왔어요!"
+
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
-
-msgid "Meet 25 different customers"
-msgstr "서로 다른 손님 25명 만나기"
-
-msgid "Meet 40 different customers"
-msgstr "서로 다른 손님 40명 만나기"
-
-msgid "Meet 8 different customers"
-msgstr "서로 다른 손님 8명 만나기"
 
 msgid "Menu board"
 msgstr "메뉴판"
@@ -696,6 +756,9 @@ msgstr "생선 가게 필요"
 msgid "Needs the pier"
 msgstr "부두 필요"
 
+msgid "Neighbours"
+msgstr "이웃"
+
 msgid "New game"
 msgstr "새 게임"
 
@@ -753,6 +816,9 @@ msgstr "누라리횬"
 msgid "Oden stall"
 msgstr "오뎅 노점"
 
+msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
+msgstr "어머! 새 농부예요? 저는 이 채소 가게를 여태껏 열어 왔어요."
+
 msgid "Ohitsu"
 msgstr "오히쓰"
 
@@ -792,14 +858,11 @@ msgstr "감나무"
 msgid "Pine tree"
 msgstr "소나무"
 
-msgid "Place 15 decorations"
-msgstr "장식 15개 놓기"
-
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
-msgid "Place 40 decorations"
-msgstr "장식 40개 놓기"
+msgid "Place 3 lanterns"
+msgstr "등불 3개 놓기"
 
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
@@ -831,17 +894,20 @@ msgstr "빗물통"
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
 
+msgid "Raise the town's atmosphere to 400"
+msgstr "마을 분위기를 400으로"
+
+msgid "Raise the town's atmosphere to 900"
+msgstr "마을 분위기를 900으로"
+
 msgid "Rare"
 msgstr "희귀"
 
-msgid "Reach market level 10"
-msgstr "시장 레벨 10 달성"
+msgid "Reach market level 4"
+msgstr "시장 레벨 4 달성"
 
-msgid "Reach market level 3"
-msgstr "시장 레벨 3 달성"
-
-msgid "Reach market level 6"
-msgstr "시장 레벨 6 달성"
+msgid "Reach market level 8"
+msgstr "시장 레벨 8 달성"
 
 msgid "Red banner"
 msgstr "붉은 깃발"
@@ -894,17 +960,14 @@ msgstr "산조"
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
 
-msgid "Sell 200 goods"
-msgstr "물건 200개 팔기"
-
-msgid "Sell 25 goods to spirits at night"
-msgstr "밤에 요괴에게 물건 25개 팔기"
+msgid "Sell 25 goods"
+msgstr "물건 25개 팔기"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"
 
-msgid "Sell 40 goods"
-msgstr "물건 40개 팔기"
+msgid "Sell 300 goods"
+msgstr "물건 300개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
@@ -933,6 +996,9 @@ msgstr "상점"
 msgid "Shop-house"
 msgstr "가게 딸린 집"
 
+msgid "Shops need customers, and customers need homes."
+msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
+
 msgid "Shrine decorations"
 msgstr "신사 장식"
 
@@ -947,6 +1013,9 @@ msgstr "작은 나무"
 
 msgid "Snow lantern"
 msgstr "눈 구경 석등"
+
+msgid "So you came. Your grandmother's farm has been waiting for you."
+msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
 
 msgid "Something is already built here."
 msgstr "여기에는 이미 건물이 있어요."
@@ -969,14 +1038,14 @@ msgstr "노점"
 msgid "Standing lantern"
 msgstr "행등"
 
+msgid "Start here. Grow something. A town lives on what its fields give."
+msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 것으로 살아간단다."
+
 msgid "Stepping stones"
 msgstr "징검돌"
 
 msgid "Stock %s (%d)"
 msgstr "%s 진열 (%d)"
-
-msgid "Stock 5 goods on the market's shelves"
-msgstr "시장 선반에 물건 5개 진열하기"
 
 msgid "Stone basin"
 msgstr "돌 물그릇"
@@ -1059,11 +1128,35 @@ msgstr "차 볶는 공방"
 msgid "Tea store"
 msgstr "찻집"
 
+msgid "The Great Lantern Festival"
+msgstr "대등롱 축제"
+
+msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
+msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이제 여긴 너의 마을이야."
+
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
 
+msgid "The first stall"
+msgstr "첫 번째 가게"
+
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
+
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "부엌에서 다시 모찌 냄새가 나요! 시장(市)으로 가져가요. 오카네 씨가 기다려요."
+
+msgid "The merchant boat"
+msgstr "상선"
+
+msgid "The tea house"
+msgstr "찻집"
+
+msgid "The temple bell"
+msgstr "절의 종"
+
+msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
+msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가게는 문을 닫고 사람들은 떠났지."
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
@@ -1110,14 +1203,8 @@ msgstr "드묾"
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
 
-msgid "Upgrade 15 times"
-msgstr "15번 업그레이드하기"
-
 msgid "Upgrade 5 times"
 msgstr "5번 업그레이드하기"
-
-msgid "Upgrade a building"
-msgstr "건물 업그레이드하기"
 
 msgid "Upgrade to level %d"
 msgstr "레벨 %d로 업그레이드"
@@ -1137,8 +1224,8 @@ msgstr "구로다 촌장"
 msgid "Visits: %d"
 msgstr "방문: %d회"
 
-msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
-msgstr "당신의 농장에 오신 걸 환영해요! 밭을 클릭해 심고, 수확물을 시장(市)으로 가져가세요."
+msgid "Welcome 2 new residents"
+msgstr "새 주민 2명 맞이하기"
 
 msgid "Wheat"
 msgstr "밀"

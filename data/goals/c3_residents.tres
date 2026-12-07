@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c3_residents"
+order = 7
+text = "Welcome 2 new residents"
+kind = &"resident"
+target = 2
+coins = 60
+fox = 0
+xp = 15
+chapter = 3
+state = false

@@ -21,6 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **The new game flow (D70, `docs/game-flow.md`)**: the story of the Lantern Market (8 chapters with scenes);
+  the town rebuilt on lots SimCity-style (shops with keepers, homes and residents, attractions); the big farm like
+  Hibi Town's (24-plot field with land to buy, coop and barn with animals, paths); icons everywhere (Hibi Town-style
+  HUD, action bubbles over what you click); people 1.55× bigger and kept off water and buildings (`tools/walk_check.sh`).
 - **A full loop to market level 10 (D68, D69)**: title screen and game menu, goals, merchant boat orders (click the
   boat in the port), cheap/normal/dear prices, helpers at store level 3, the player's Customer Book, sounds made in
   code, dusk/night/dawn messages, sales while away, 11 crops and 12 recipes. Still needed from the owner: music and

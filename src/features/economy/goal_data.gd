@@ -12,3 +12,7 @@ extends Resource
 @export var coins: int = 0
 @export var fox: int = 0
 @export var xp: int = 0
+## The story chapter it belongs to (StoryChapter.number).
+@export var chapter: int = 1
+## Counted from the game's state rather than from things done: "level", "residents", "atmosphere".
+@export var state: bool = false

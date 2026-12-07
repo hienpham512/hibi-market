@@ -97,6 +97,18 @@ func _run() -> void:
 	if not _argument("--portrait-hour=").is_empty():
 		_lighting.fixed_hour = _argument("--portrait-hour=").to_float()
 	_lighting.apply_now()
+	var cast: PackedStringArray = _argument("--portrait-cast=").split(",", false)
+	if not cast.is_empty():  # (the story's speakers, by cast id: data/characters/<id>.tres)
+		for id: String in cast:
+			var data := load("res://data/characters/%s.tres" % id) as CastCharacterData
+			if data == null or data.model == null:
+				continue
+			var picture: Image = await _portrait(data)
+			if picture != null:
+				picture.save_png(folder.path_join("%s.png" % id))
+				print("captured ", id)
+		get_tree().quit()
+		return
 	var only: PackedStringArray = _argument("--portrait-only=").split(",", false)
 	for profile: CustomerProfile in CustomerBook.load_profiles():
 		if profile.character == null or (not only.is_empty() and not only.has(String(profile.id))):

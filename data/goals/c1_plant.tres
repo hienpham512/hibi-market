@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"c1_plant"
+order = 0
+text = "Plant 3 crops at the farm"
+kind = &"plant"
+target = 3
+coins = 20
+fox = 0
+xp = 5
+chapter = 1
+state = false

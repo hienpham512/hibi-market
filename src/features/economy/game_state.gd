@@ -42,6 +42,9 @@ var residents: Array = []             # customer profile ids who live in the tow
 var next_move_in: int = 0             # UTC: when the next resident may move in
 var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
 var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn)
+var chapter: int = 1                  # the story's chapter (StoryChapter.number)
+var story_seen: Array = []            # chapters whose opening scene was shown
+var atmosphere: int = 0               # the market's atmosphere, as last measured (story goals read it)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
@@ -165,6 +168,19 @@ func count_built(type_id: StringName) -> int:
 	return n
 
 
+## A goal's progress: counted from what was done, or read from the game (level, residents, atmosphere).
+func goal_have(g: GoalData) -> int:
+	if g.state:
+		match String(g.kind):
+			"level":
+				return level
+			"residents":
+				return residents.size()
+			"atmosphere":
+				return atmosphere
+	return int(goal_progress.get(String(g.id), 0))
+
+
 func place_edits(place: StringName) -> Dictionary:
 	if not edits.has(place):
 		edits[place] = {"pieces": {}, "added": [], "buildings": {}, "stalls": []}
@@ -182,7 +198,8 @@ func to_dict() -> Dictionary:
 		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
-		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built}
+		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
+		"chapter": chapter, "story_seen": story_seen}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -211,6 +228,8 @@ func from_dict(d: Dictionary) -> void:
 	next_move_in = int(d.get("next_move_in", 0))
 	farm_land = int(d.get("farm_land", 0))
 	farm_built = d.get("farm_built", {})
+	chapter = int(d.get("chapter", 1))
+	story_seen = d.get("story_seen", [])
 
 
 static func _ints(d: Variant) -> Dictionary:
