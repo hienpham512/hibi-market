@@ -75,6 +75,12 @@ msgstr "Ветреные ночи"
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
 
+msgid "Cast test"
+msgstr "Проверка персонажей"
+
+msgid "Characters"
+msgstr "Персонажи"
+
 msgid "Chickens"
 msgstr "Курочки"
 
@@ -167,6 +173,9 @@ msgstr "Бабушка Фуми"
 
 msgid "Grandpa Genzo"
 msgstr "Дедушка Гэндзо"
+
+msgid "H hides this menu"
+msgstr "H скрывает это меню"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Торгуется; помогает статуя тануки"
@@ -281,6 +290,15 @@ msgstr "Легендарный"
 
 msgid "Little Asa"
 msgstr "Малышка Аса"
+
+msgid "Live time"
+msgstr "Реальное время"
+
+msgid "Lv %d"
+msgstr "Ур. %d"
+
+msgid "Market"
+msgstr "Рынок"
 
 msgid "Masa"
 msgstr "Маса"
@@ -432,8 +450,14 @@ msgstr "Сота"
 msgid "Spawn the selected (or double-click)"
 msgstr "Позвать выбранного (или двойной щелчок)"
 
+msgid "Store levels (preview)"
+msgstr "Уровни лавок (предпросмотр)"
+
 msgid "Story cards"
 msgstr "Карточки историй"
+
+msgid "Sweets store"
+msgstr "Лавка сладостей"
 
 msgid "Tama"
 msgstr "Тама"
@@ -444,8 +468,14 @@ msgstr "Тама-нэко"
 msgid "Tawara"
 msgstr "Тавара"
 
+msgid "Tea store"
+msgstr "Чайная"
+
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
+
+msgid "Time of day"
+msgstr "Время суток"
 
 msgid "Toshi"
 msgstr "Тоси"
@@ -467,6 +497,9 @@ msgstr "Необычный"
 
 msgid "Usagi"
 msgstr "Усаги"
+
+msgid "Vegetable store"
+msgstr "Овощная лавка"
 
 msgid "Village head Kuroda"
 msgstr "Староста Курода"
@@ -497,3 +530,9 @@ msgstr "Дзасики-вараси"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"
+
+msgid "▶"
+msgstr "▶"
+
+msgid "◀"
+msgstr "◀"

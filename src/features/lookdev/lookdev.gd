@@ -62,11 +62,37 @@ var customer_male: MarketCharacter
 var spirit: MarketCharacter
 var fast: bool = false
 var _hud: Label
+## The ground's material (a scene on the look-dev sets its plaza or street).
+var ground_material: ShaderMaterial
 
 
 func _ready() -> void:
 	_build_environment()
 	_build_ground()
+	var lanterns: Array[Vector3] = merge_points(_build_props(), 0.8)
+	for at: Vector3 in lanterns:
+		lighting.add_lantern(at)
+	_build_lantern_reflections(lanterns)
+	_build_grass()
+	_build_characters()
+	camera = MarketCamera.new()
+	camera.name = "MarketCamera"
+	camera.limits = _camera_limits()
+	camera.target_position = _camera_start()
+	add_child(camera)
+	camera.target_position = _camera_start()
+	camera.snap()
+	_build_hud()
+	var folder: String = LookDevCapture.requested_folder()
+	if not folder.is_empty():
+		var capture := LookDevCapture.new()
+		add_child(capture)
+		capture.run.call_deferred(self, folder)
+
+
+## The models of this scene and the river; returns their glowing parts (the lanterns get lights). A scene built on
+## the look-dev (the market) gives its own.
+func _build_props() -> Array[Vector3]:
 	var glows: Array[Vector3] = []
 	glows.append_array(_place(STALL, Vector3(0, 0, 0), 0.0))
 	glows.append_array(_place(FIELD, Vector3(-5.5, 0, 1.6), 0.0))
@@ -76,11 +102,11 @@ func _ready() -> void:
 	_build_river()
 	glows.append_array(_place(TORO, Vector3(-4.2, 0, RIVER_NEAR_Z - 1.0), 0.2))  # lanterns along the railing
 	glows.append_array(_place(TORO, Vector3(4.6, 0, RIVER_NEAR_Z - 1.0), -0.1))
-	var lanterns: Array[Vector3] = merge_points(glows, 0.8)
-	for at: Vector3 in lanterns:
-		lighting.add_lantern(at)
-	_build_lantern_reflections(lanterns)
-	_build_grass()
+	return glows
+
+
+## The characters walking about (the look-dev's two customers and the fox spirit).
+func _build_characters() -> void:
 	# the customer browses the stall and strolls along the river street; the fox
 	# spirit visits the same counter at night
 	customer = _add_character(CUSTOMER, MarketCharacter.Shown.DAY, [Vector3(0.7, 0, 1.4), Vector3(2.4, 0, 4.6), Vector3(-2.0, 0, 4.4)])
@@ -98,18 +124,21 @@ func _ready() -> void:
 	for character: MarketCharacter in [customer, customer_male, spirit]:
 		add_child(character)
 		character.walk(character.waypoints)
-	camera = MarketCamera.new()
-	camera.name = "MarketCamera"
-	camera.target_position = Vector3(-0.5, 0, 0.8)
-	add_child(camera)
-	camera.target_position = Vector3(-0.5, 0, 0.8)
-	camera.snap()
-	_build_hud()
-	var folder: String = LookDevCapture.requested_folder()
-	if not folder.is_empty():
-		var capture := LookDevCapture.new()
-		add_child(capture)
-		capture.run.call_deferred(self, folder)
+
+
+## The camera's limits (null: the default, data/camera/market_camera.tres).
+func _camera_limits() -> CameraLimits:
+	return null
+
+
+## Where the camera starts looking.
+func _camera_start() -> Vector3:
+	return Vector3(-0.5, 0, 0.8)
+
+
+## Where no grass grows (the plaza, paths, model footprints).
+func _no_grass() -> Array[Rect2]:
+	return NO_GRASS
 
 
 func _process(delta: float) -> void:
@@ -214,6 +243,7 @@ func _build_environment() -> void:
 func _build_ground() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = GROUND_SHADER
+	ground_material = material
 	# the land on this side of the river, and the far bank's land beyond it
 	for strip: Vector2 in [Vector2(-40.0, RIVER_NEAR_Z), Vector2(RIVER_FAR_Z, 40.0)]:
 		var plane := PlaneMesh.new()
@@ -325,9 +355,10 @@ func _build_grass() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var transforms: Array[Transform3D] = []
+	var no_grass: Array[Rect2] = _no_grass()
 	while transforms.size() < GRASS_COUNT:
 		var p := Vector2(rng.randf_range(-22, 22), rng.randf_range(-18, 20))
-		if NO_GRASS.any(func(r: Rect2) -> bool: return r.has_point(p)):
+		if no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
 			continue
 		var s: float = rng.randf_range(0.7, 1.3)
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s))

@@ -24,6 +24,7 @@ import bmesh
 from mathutils import Vector, Matrix
 
 CARDS_DIR = os.path.abspath("assets/textures/cards")
+TILE_VERTS = 10  # sides of a round roof tile (gable_roof); the world objects use fewer
 
 
 def reset():
@@ -229,10 +230,10 @@ def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, t
             colour = tuple(min(1.0, (ch ** (1 / 2.2)) * tone) for ch in base[:3])
             tile_mat = mat(material.name + f"C{c % 5}", colour)
             mid = Vector((x, ridge_y, ridge_z)) + down * (length / 2) + normal * (thickness * 0.5)
-            cyl(f"{name}Tiles{c}", 0.045, length - 0.04, tuple(mid), tile_mat, verts=10,
+            cyl(f"{name}Tiles{c}", 0.045, length - 0.04, tuple(mid), tile_mat, verts=TILE_VERTS,
                 rot=(tilt - math.pi / 2, 0, 0))
             eave = Vector((x, ridge_y, ridge_z)) + down * (length - 0.01) + normal * (thickness * 0.5)
-            cyl(f"{name}TileEnd{c}", 0.055, 0.04, tuple(eave), tile_mat, verts=12, rot=(tilt - math.pi / 2, 0, 0))
+            cyl(f"{name}TileEnd{c}", 0.055, 0.04, tuple(eave), tile_mat, verts=TILE_VERTS + 2, rot=(tilt - math.pi / 2, 0, 0))
     ridge = mat("Ridge", (0.36, 0.40, 0.44))
     top = ridge_z + thickness * 0.5 + 0.1
     box(f"{name}Ridge", (width + overhang * 2 + 0.06, 0.18, 0.13), (loc[0], ridge_y, top), ridge, bevel=0.05)

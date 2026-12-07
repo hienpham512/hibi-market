@@ -1,0 +1,209 @@
+class_name MarketVisitors
+extends Node
+## Demo visitors for the market base (not the Milestone 2 spawn rules): every few seconds someone comes in by the gate,
+## a human by day and a spirit by night, picked by their tier's share (rarity.md section 1) with their tier's arrival
+## (CustomerRarity); they walk the street to a store, buy, and then maybe sit on a free bench or try another store
+## before leaving by the gate. Legendary guests are kept rare.
+
+const MAX_VISITORS: int = 7
+const SPAWN_EVERY: Vector2 = Vector2(3.5, 8.0)
+const BUY_SECONDS: Vector2 = Vector2(3.0, 5.0)
+const SIT_SECONDS: Vector2 = Vector2(6.0, 11.0)
+const SIT_CHANCE: float = 0.4
+const SECOND_STORE_CHANCE: float = 0.3
+const NEAR: float = 0.12
+## The places along a store's front where customers stand (metres across), one customer each.
+const SPOTS: Array[float] = [-0.6, 0.0, 0.6]
+
+var market: MarketBase
+var profiles: Array[CustomerProfile] = []
+## character -> {profile, legs: Array[Vector3], plan: Array[Dictionary], step, wait}
+var walking: Dictionary = {}
+var rng := RandomNumberGenerator.new()
+var _next_in: float = 1.0
+var _benches_taken: Dictionary = {}
+## "store id:spot index" -> the customer standing there.
+var _spots_taken: Dictionary = {}
+
+
+func _ready() -> void:
+	rng.randomize()
+	profiles = RarityTest.load_profiles()
+
+
+func _process(delta: float) -> void:
+	if market == null or market.layout == null:
+		return
+	_next_in -= delta
+	if _next_in <= 0.0:
+		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y)
+		if walking.size() < MAX_VISITORS:
+			var profile: CustomerProfile = pick_profile(market.is_night())
+			if profile != null:
+				spawn(profile)
+	for c: MarketCharacter in walking.keys():
+		if not is_instance_valid(c):
+			walking.erase(c)
+			continue
+		_advance(c, walking[c], delta)
+
+
+## A customer for now: spirits at night, humans by day, weighted by their tier's base share.
+func pick_profile(night: bool) -> CustomerProfile:
+	var here: Array[CustomerProfile] = []
+	for v: Dictionary in walking.values():
+		here.append(v.profile)
+	var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool:
+		return p.night == night and not here.has(p))  # (each character in the market once)
+	var total: float = 0.0
+	for p: CustomerProfile in pool:
+		total += p.tier.base_share
+	var roll: float = rng.randf() * total
+	for p: CustomerProfile in pool:
+		roll -= p.tier.base_share
+		if roll <= 0.0:
+			return p
+	return pool.back() if not pool.is_empty() else null
+
+
+## Someone comes in by the gate: their plan is a store (or two), maybe a bench, and the way out.
+func spawn(profile: CustomerProfile) -> MarketCharacter:
+	var data: CastCharacterData = profile.character
+	var layout: MarketLayout = market.layout
+	var c := MarketCharacter.new()
+	c.name = "%s_%d" % [data.id, Time.get_ticks_msec()]
+	c.model_scene = data.model
+	c.lighting = market.lighting
+	c.walk_speed = data.walk_speed_m_s
+	c.pause_seconds = 0.0
+	c.still_face = data.still_face
+	if not data.special_face.is_empty():
+		c.special_face = MarketCharacter.FaceExpression.get(String(data.special_face), MarketCharacter.FaceExpression.HAPPY)
+	c.shadow_size = 0.42 * data.height_m
+	c.shown = MarketCharacter.Shown.NIGHT if profile.night else MarketCharacter.Shown.DAY
+	c.position = layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))
+	market.add_child(c)
+	if not data.effects.is_empty():
+		c.add_child(SpiritEffects.from_data(data))
+	c.presence_turned.connect(func(appearing: bool) -> void:
+		if not appearing:
+			_leave_soon(c))
+	var plan: Array[Dictionary] = []
+	var first: MarketStoreSlot = layout.stores[rng.randi() % layout.stores.size()]
+	plan.append_array(_visit_store(first, c))
+	if rng.randf() < SECOND_STORE_CHANCE:
+		var other: MarketStoreSlot = layout.stores[rng.randi() % layout.stores.size()]
+		if other != first:
+			plan.append_array(_visit_store(other, c))
+	if rng.randf() < SIT_CHANCE:
+		plan.append_array(_sit_on_a_bench(c))
+	plan.append({"go": Vector3(layout.gate_point.x + 1.0, 0, layout.walk_z + rng.randf_range(-0.4, 0.4))})
+	plan.append({"go": layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))})
+	plan.append({"gone": true})
+	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
+	_present(profile, c)
+	_start_step(c, walking[c])
+	return c
+
+
+## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
+func _visit_store(slot: MarketStoreSlot, c: MarketCharacter) -> Array[Dictionary]:
+	var free: Array[int] = []
+	for i: int in SPOTS.size():
+		if not _spots_taken.has("%s:%d" % [slot.id, i]):
+			free.append(i)
+	if free.is_empty():
+		return []  # (the store is busy: they walk on)
+	var index: int = free[rng.randi() % free.size()]
+	var key: String = "%s:%d" % [slot.id, index]
+	_spots_taken[key] = c
+	var spot: Vector3 = slot.buy_spot(slot.level, SPOTS[index])
+	var street := Vector3(spot.x, 0, market.layout.walk_z + rng.randf_range(-0.35, 0.35))
+	return [{"go": street}, {"go": spot}, {"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key},
+		{"go": Vector3(spot.x, 0, market.layout.walk_z + rng.randf_range(-0.35, 0.35))}]
+
+
+func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
+	var free: Array[MarketPiece] = market.layout.pieces_of(MarketPiece.Kind.BENCH).filter(
+		func(p: MarketPiece) -> bool: return not _benches_taken.has(p))
+	if free.is_empty():
+		return []
+	var bench: MarketPiece = free[rng.randi() % free.size()]
+	_benches_taken[bench] = c
+	var front: Vector3 = bench.transform().basis * Vector3.BACK
+	var seat: Vector3 = bench.position + bench.transform().basis * Vector3(rng.randf_range(-0.3, 0.3), 0, 0.05)
+	return [{"go": Vector3(seat.x, 0, market.layout.walk_z)}, {"go": seat + front * 0.45}, {"go": seat},
+		{"act": &"sit", "face": seat + front, "seconds": rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y), "bench": bench},
+		{"go": seat + front * 0.5}]
+
+
+func _start_step(c: MarketCharacter, v: Dictionary) -> void:
+	var plan: Array[Dictionary] = v.plan
+	if int(v.step) >= plan.size():
+		return
+	var step: Dictionary = plan[int(v.step)]
+	if step.has("go"):
+		c.stop_action()
+		c.face_point = Vector3.INF
+		c.walk(PackedVector3Array([step.go]))
+	elif step.has("act"):
+		c.walk(PackedVector3Array())
+		c.face_point = step.face
+		c.play_action(step.act)
+		v.wait = float(step.seconds)
+	elif step.has("gone"):
+		walking.erase(c)
+		for key: String in _spots_taken.keys():
+			if _spots_taken[key] == c:
+				_spots_taken.erase(key)
+		c.queue_free()
+
+
+func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
+	var plan: Array[Dictionary] = v.plan
+	if int(v.step) >= plan.size():
+		return
+	var step: Dictionary = plan[int(v.step)]
+	var done: bool = false
+	if step.has("go"):
+		var to: Vector3 = step.go
+		done = Vector2(c.position.x - to.x, c.position.z - to.z).length() <= NEAR
+	elif step.has("act"):
+		if step.act == &"sit":
+			c.position = c.position.move_toward(Vector3(c.position.x, 0, c.position.z), delta)
+		v.wait = float(v.wait) - delta
+		done = float(v.wait) <= 0.0
+		if done and step.has("bench"):
+			_benches_taken.erase(step.bench)
+		if done and step.has("spot"):
+			_spots_taken.erase(step.spot)
+	if done:
+		v.step = int(v.step) + 1
+		_start_step(c, v)
+
+
+## Gone with the time of day (a spirit at dawn, a human at dusk): leaves after fading out.
+func _leave_soon(c: MarketCharacter) -> void:
+	if not walking.has(c):
+		return
+	for bench: MarketPiece in _benches_taken.keys():
+		if _benches_taken[bench] == c:
+			_benches_taken.erase(bench)
+	for key: String in _spots_taken.keys():
+		if _spots_taken[key] == c:
+			_spots_taken.erase(key)
+	walking.erase(c)
+	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
+		if is_instance_valid(c):
+			c.queue_free())
+
+
+## The tier's look and arrival on a customer (rarity Phase B).
+func _present(profile: CustomerProfile, c: MarketCharacter) -> void:
+	var crowd: Array[MarketCharacter] = []
+	for other: MarketCharacter in walking.keys():
+		if is_instance_valid(other) and other != c:
+			crowd.append(other)
+	var ctx := ArrivalContext.for_profile(profile, crowd, market.lighting, market.camera)
+	ctx.ui_parent = market.menu.layer if market.menu != null else null
+	CustomerRarity.present(profile, c, ctx)

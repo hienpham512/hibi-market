@@ -423,3 +423,17 @@ kimono sleeves as raised arms: Ponkichi, Yuki, Tsuru, Byakko); only Kappa-kun's 
 ("the face needs to cover 80% of the front head"). Bearded characters have no mouth. Props Tripo laid on the ground
 move onto the character (`prop`: Ao's club on his back, Nurarihyon's pipe in his hand). Tsuru's sleeves follow her
 arms unsqueezed; Akane's locks and back hair follow the chest; Kame's and Yuki's face-skin repaint is off.
+
+## D63 — Phase C starts: world objects in code, the market base (7 Dec)
+The owner (napping): "keep working, make your own decision; when I wake up I want to see the game base work". The
+first Phase C batch is built by script (`tools/blender/world_objects.py`, D55: no Tripo for objects): the three MVP
+stores at lv1 (cart) to lv4 (two-storey shop), the market gate, a river railing module, two benches and a standing
+lantern, all from object-prompts.md's descriptions with the look-dev stall's kit and palette. They are placed by data
+(`data/market/market_base.tres`: MarketLayout, MarketStoreSlot, MarketPiece; written by
+`tools/data/market_base_layout.py`) in a **market base** scene (`src/features/market/market_base.tscn`, now the
+main scene) built on the look-dev world (LookDev's props, characters, grass gaps, camera start and limits became
+methods a scene can replace; the look-dev itself is unchanged). The street is painted packed earth (ground shader
+`street`). Demo visitors (not the Milestone 2 spawn rules) come in by the gate, humans by day and spirits by night,
+picked by tier share with their rarity arrival, buy at one of three spots per store, may sit on a free bench, and
+leave. The menu previews each store's level (upgrades stay Milestone 2 gameplay), sets the time and opens the Book
+and the character tools. (The owner for what; Claude for how.)

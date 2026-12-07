@@ -75,6 +75,12 @@ msgstr "微风的夜晚"
 msgid "Captain Funaki"
 msgstr "船木船长"
 
+msgid "Cast test"
+msgstr "角色测试"
+
+msgid "Characters"
+msgstr "角色"
+
 msgid "Chickens"
 msgstr "小鸡"
 
@@ -167,6 +173,9 @@ msgstr "富美奶奶"
 
 msgid "Grandpa Genzo"
 msgstr "源藏爷爷"
+
+msgid "H hides this menu"
+msgstr "按 H 隐藏此菜单"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "爱讲价；狸猫像有帮助"
@@ -281,6 +290,15 @@ msgstr "传说"
 
 msgid "Little Asa"
 msgstr "小朝"
+
+msgid "Live time"
+msgstr "实时"
+
+msgid "Lv %d"
+msgstr "Lv %d"
+
+msgid "Market"
+msgstr "市集"
 
 msgid "Masa"
 msgstr "政"
@@ -432,8 +450,14 @@ msgstr "飒太"
 msgid "Spawn the selected (or double-click)"
 msgstr "召唤所选客人（或双击）"
 
+msgid "Store levels (preview)"
+msgstr "店铺等级（预览）"
+
 msgid "Story cards"
 msgstr "故事卡"
+
+msgid "Sweets store"
+msgstr "甜品店"
 
 msgid "Tama"
 msgstr "珠"
@@ -444,8 +468,14 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "米袋"
 
+msgid "Tea store"
+msgstr "茶馆"
+
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "Time of day"
+msgstr "时段"
 
 msgid "Toshi"
 msgstr "俊"
@@ -467,6 +497,9 @@ msgstr "少见"
 
 msgid "Usagi"
 msgstr "兔"
+
+msgid "Vegetable store"
+msgstr "蔬菜店"
 
 msgid "Village head Kuroda"
 msgstr "黑田村长"
@@ -497,3 +530,9 @@ msgstr "座敷童子"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"
+
+msgid "▶"
+msgstr "▶"
+
+msgid "◀"
+msgstr "◀"

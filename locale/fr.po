@@ -75,6 +75,12 @@ msgstr "Les nuits de brise"
 msgid "Captain Funaki"
 msgstr "Capitaine Funaki"
 
+msgid "Cast test"
+msgstr "Test des personnages"
+
+msgid "Characters"
+msgstr "Personnages"
+
 msgid "Chickens"
 msgstr "Poules"
 
@@ -167,6 +173,9 @@ msgstr "Mamie Fumi"
 
 msgid "Grandpa Genzo"
 msgstr "Papi Genzo"
+
+msgid "H hides this menu"
+msgstr "H masque ce menu"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Marchande ; une statue de tanuki aide"
@@ -281,6 +290,15 @@ msgstr "Légendaire"
 
 msgid "Little Asa"
 msgstr "Petite Asa"
+
+msgid "Live time"
+msgstr "Heure réelle"
+
+msgid "Lv %d"
+msgstr "Niv. %d"
+
+msgid "Market"
+msgstr "Marché"
 
 msgid "Masa"
 msgstr "Masa"
@@ -432,8 +450,14 @@ msgstr "Sota"
 msgid "Spawn the selected (or double-click)"
 msgstr "Faire venir la sélection (ou double-clic)"
 
+msgid "Store levels (preview)"
+msgstr "Niveaux des boutiques (aperçu)"
+
 msgid "Story cards"
 msgstr "Cartes d'histoire"
+
+msgid "Sweets store"
+msgstr "Confiserie"
 
 msgid "Tama"
 msgstr "Tama"
@@ -444,8 +468,14 @@ msgstr "Tama-neko"
 msgid "Tawara"
 msgstr "Tawara"
 
+msgid "Tea store"
+msgstr "Maison de thé"
+
 msgid "The Lantern Ferryman"
 msgstr "Le Passeur à la lanterne"
+
+msgid "Time of day"
+msgstr "Moment de la journée"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -467,6 +497,9 @@ msgstr "Peu commun"
 
 msgid "Usagi"
 msgstr "Usagi"
+
+msgid "Vegetable store"
+msgstr "Primeur"
 
 msgid "Village head Kuroda"
 msgstr "Chef du village Kuroda"
@@ -497,3 +530,9 @@ msgstr "Zashiki-warashi"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"
+
+msgid "▶"
+msgstr "▶"
+
+msgid "◀"
+msgstr "◀"

@@ -21,6 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **Phase C batch 1 (market base, D63)** on `feature/phase-c-objects`: the three MVP stores lv1-lv4, the gate,
+  railings, benches, lanterns, built in code and placed by data in the **market base**, now the main scene (Play):
+  demo visitors shop by day and spirits by night; the menu previews store levels. `docs/progress/phase-c-objects.md`,
+  shots `docs/screenshots/market/`. Next: C2 (the farm set).
 - **Phase B done, at checkpoint B** (branch `feature/phase-b-rarity`, D61, `docs/progress/phase-b-rarity.md`):
   rarity data for the 48 customers, arrival effects, plates, auras, the Customer Book mock-up; try it in
   `src/features/lookdev/rarity_test.tscn` (F6). A cast fix round on the same branch (D62). Next: Phase C (world

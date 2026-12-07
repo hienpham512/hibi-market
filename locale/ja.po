@@ -75,6 +75,12 @@ msgstr "そよ風の夜"
 msgid "Captain Funaki"
 msgstr "船木船長"
 
+msgid "Cast test"
+msgstr "キャストテスト"
+
+msgid "Characters"
+msgstr "キャラクター"
+
 msgid "Chickens"
 msgstr "ニワトリ"
 
@@ -167,6 +173,9 @@ msgstr "ふみおばあちゃん"
 
 msgid "Grandpa Genzo"
 msgstr "源蔵おじいちゃん"
+
+msgid "H hides this menu"
+msgstr "H でこのメニューを隠す"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "値切る。狸の像があると来やすい"
@@ -281,6 +290,15 @@ msgstr "伝説"
 
 msgid "Little Asa"
 msgstr "朝ちゃん"
+
+msgid "Live time"
+msgstr "実時間"
+
+msgid "Lv %d"
+msgstr "Lv %d"
+
+msgid "Market"
+msgstr "市場"
 
 msgid "Masa"
 msgstr "政"
@@ -432,8 +450,14 @@ msgstr "颯太"
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
+msgid "Store levels (preview)"
+msgstr "店のレベル（プレビュー）"
+
 msgid "Story cards"
 msgstr "ストーリーカード"
+
+msgid "Sweets store"
+msgstr "甘味処"
 
 msgid "Tama"
 msgstr "珠"
@@ -444,8 +468,14 @@ msgstr "玉猫"
 msgid "Tawara"
 msgstr "俵"
 
+msgid "Tea store"
+msgstr "茶屋"
+
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "Time of day"
+msgstr "時間帯"
 
 msgid "Toshi"
 msgstr "俊"
@@ -467,6 +497,9 @@ msgstr "稀"
 
 msgid "Usagi"
 msgstr "兎"
+
+msgid "Vegetable store"
+msgstr "八百屋"
 
 msgid "Village head Kuroda"
 msgstr "黒田村長"
@@ -497,3 +530,9 @@ msgstr "座敷童子"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"
+
+msgid "▶"
+msgstr "▶"
+
+msgid "◀"
+msgstr "◀"

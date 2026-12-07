@@ -75,6 +75,12 @@ msgstr "산들바람 부는 밤"
 msgid "Captain Funaki"
 msgstr "후나키 선장"
 
+msgid "Cast test"
+msgstr "캐스트 테스트"
+
+msgid "Characters"
+msgstr "캐릭터"
+
 msgid "Chickens"
 msgstr "닭"
 
@@ -167,6 +173,9 @@ msgstr "후미 할머니"
 
 msgid "Grandpa Genzo"
 msgstr "겐조 할아버지"
+
+msgid "H hides this menu"
+msgstr "H 키로 이 메뉴 숨기기"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "흥정함; 너구리 석상이 도움이 됨"
@@ -281,6 +290,15 @@ msgstr "전설"
 
 msgid "Little Asa"
 msgstr "꼬마 아사"
+
+msgid "Live time"
+msgstr "실시간"
+
+msgid "Lv %d"
+msgstr "Lv %d"
+
+msgid "Market"
+msgstr "시장"
 
 msgid "Masa"
 msgstr "마사"
@@ -432,8 +450,14 @@ msgstr "소타"
 msgid "Spawn the selected (or double-click)"
 msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 
+msgid "Store levels (preview)"
+msgstr "가게 레벨 (미리보기)"
+
 msgid "Story cards"
 msgstr "스토리 카드"
+
+msgid "Sweets store"
+msgstr "과자 가게"
 
 msgid "Tama"
 msgstr "타마"
@@ -444,8 +468,14 @@ msgstr "타마네코"
 msgid "Tawara"
 msgstr "다와라"
 
+msgid "Tea store"
+msgstr "찻집"
+
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
+
+msgid "Time of day"
+msgstr "시간대"
 
 msgid "Toshi"
 msgstr "토시"
@@ -467,6 +497,9 @@ msgstr "드묾"
 
 msgid "Usagi"
 msgstr "우사기"
+
+msgid "Vegetable store"
+msgstr "채소 가게"
 
 msgid "Village head Kuroda"
 msgstr "구로다 촌장"
@@ -497,3 +530,9 @@ msgstr "자시키와라시"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"
+
+msgid "▶"
+msgstr "▶"
+
+msgid "◀"
+msgstr "◀"
