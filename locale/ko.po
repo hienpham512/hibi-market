@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
+msgid "%d of %d pasted"
+msgstr "%d / %d개 붙여넣음"
+
+msgid "%d pieces copied: V to paste"
+msgstr "%d개 복사: V로 붙여넣기"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "일반"
 
 msgid "Continue"
 msgstr "이어하기"
+
+msgid "Copy (C): drag over pieces"
+msgstr "복사 (C): 드래그로 선택"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "복사: 복사할 것을 드래그해 선택해요"
 
 msgid "Corner house"
 msgstr "모퉁이 집"
@@ -1020,6 +1032,9 @@ msgstr "지금은 할 수 없어요."
 msgid "Not your land yet"
 msgstr "아직 당신 땅이 아니에요"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "아직 복사한 게 없어요: C를 누르고 드래그"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 
@@ -1097,6 +1112,9 @@ msgstr "옛 마을의 일부예요"
 
 msgid "Part of the old town: it stays."
 msgstr "옛 마을의 일부라 그대로 둬요."
+
+msgid "Paste (V)"
+msgstr "붙여넣기 (V)"
 
 msgid "Paths"
 msgstr "길"

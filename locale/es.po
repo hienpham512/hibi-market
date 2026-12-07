@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "%d planos construidos"
 
+msgid "%d of %d pasted"
+msgstr "%d de %d pegados"
+
+msgid "%d pieces copied: V to paste"
+msgstr "%d piezas copiadas: V para pegar"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "Común"
 
 msgid "Continue"
 msgstr "Continuar"
+
+msgid "Copy (C): drag over pieces"
+msgstr "Copiar (C): arrastra sobre las piezas"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "Copiar: arrastra sobre las piezas que quieres copiar"
 
 msgid "Corner house"
 msgstr "Casa de esquina"
@@ -1020,6 +1032,9 @@ msgstr "Ahora no es posible."
 msgid "Not your land yet"
 msgstr "Aún no es tu terreno"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "Nada copiado aún: C y arrastra sobre las piezas"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Aún no se puede construir nada (falta dinero o un camino)."
 
@@ -1097,6 +1112,9 @@ msgstr "Parte del pueblo antiguo"
 
 msgid "Part of the old town: it stays."
 msgstr "Parte del pueblo antiguo: se queda."
+
+msgid "Paste (V)"
+msgstr "Pegar (V)"
 
 msgid "Paths"
 msgstr "Caminos"

@@ -9,7 +9,10 @@ Branch `feature/market-build`. Stop after each phase with screenshots.
   land plots, overlays (land, water, connected/unconnected paths; unconnected buildings glow red), day/night preview;
   customers walk only on connected paths. Paths painted into the ground (D80). Higher camera, turn buttons.
 - Screenshots: docs/screenshots/build/ (b01–b09, paths_before_after.jpg). Demo: `--build-demo=<dir> --new-game`.
-- Still to do in phase 1: copy and paste; the customer-flow, atmosphere and happiness overlays (they come with
+- A new market starts with a small old town, all movable (D82): ~100 pieces.
+- Copy and paste (C: drag a rectangle; V: paste with a green/red ghost; paths go first; pieces that can't stand
+  there are skipped and counted). Screenshots b10_paste_ghost, b11_pasted.
+- Still to do in phase 1: the customer-flow, atmosphere and happiness overlays (they come with
   phases 2 and 6, which give them their data); neighbour bonuses and districts (section 10.4).
 
 ## Phase 0 (D81)

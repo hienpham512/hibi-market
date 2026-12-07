@@ -37,7 +37,7 @@ const _WORDS_CATEGORIES: Array = ["Paths", "Water edge", "Bridges", "Stalls", "S
 const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
-const _WORDS_TOOLS_2: Array = ["Overlay (O): land, water, paths", "Day / night preview (N)", "Done (G)"]  # i18n
+const _WORDS_TOOLS_2: Array = ["Overlay (O): land, water, paths", "Day / night preview (N)", "Done (G)", "Copy (C): drag over pieces", "Paste (V)"]  # i18n
 
 var play: GamePlay
 var hud: GameHud
@@ -69,6 +69,11 @@ var _redo: Array = []
 var _night_preview: bool = false
 var _build_all: Button
 var _cat_buttons: Array[Button] = []
+## Copy and paste (game-flow 10.3): C, then drag a rectangle to copy what lies inside; V pastes the group.
+var copying: bool = false
+var pasting: bool = false
+var clipboard: Array = []          # [{id, dx, dz, turn}] relative to the rectangle's first corner
+var _copy_from := Vector2i(-1, -1)
 var _red_glow: ShaderMaterial
 
 
@@ -152,6 +157,8 @@ func _build_ui() -> void:
 			["blueprint", "Blueprint mode (B): plan for free, build later", func() -> void: _toggle_blueprint()],
 			["build", "Build all blueprints", func() -> void: _build_blueprints()],
 			["undo", "Undo (Ctrl+Z)", func() -> void: undo()], ["redo", "Redo (Ctrl+Y)", func() -> void: redo()],
+			["copy", "Copy (C): drag over pieces", func() -> void: _start_copy()],
+			["paste", "Paste (V)", func() -> void: _start_paste()],
 			["overlay", "Overlay (O): land, water, paths", func() -> void: _toggle_overlay()],
 			["daynight", "Day / night preview (N)", func() -> void: _toggle_night()],
 			["check", "Done (G)", func() -> void: toggle()]]:
@@ -281,6 +288,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_toggle_overlay()
 			KEY_N:
 				_toggle_night()
+			KEY_C:
+				_start_copy()
+			KEY_V:
+				_start_paste()
 			KEY_DELETE, KEY_BACKSPACE, KEY_X:
 				_store_hovered()
 			KEY_ESCAPE:
@@ -303,6 +314,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _painting and selected != null and selected.ground:
 			_try_place(false)
 	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT and copying:
+		var pt: Vector3 = market().ground_point(mb.position)
+		if pt != Vector3.INF:
+			if mb.pressed:
+				_copy_from = market().world.grid.cell_of(pt)
+			elif _copy_from.x >= 0:
+				_finish_copy(_copy_from, market().world.grid.cell_of(pt))
+		get_viewport().set_input_as_handled()
+		return
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT and pasting and mb.pressed:
+		_paste_here()
+		get_viewport().set_input_as_handled()
+		return
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
 		if mb.pressed:
 			_click()
@@ -346,7 +370,10 @@ func _click() -> void:
 func _process(_delta: float) -> void:
 	if not active:
 		return
-	_update_ghost()
+	if copying or pasting:
+		_update_group_ghost()
+	else:
+		_update_ghost()
 	if _build_all != null:
 		var cost: int = 0
 		var n: int = 0
@@ -589,7 +616,104 @@ func redo() -> void:
 	_after_change()
 
 
+# --- copy and paste ---------------------------------------------------------------------------------------------------
+
+func _start_copy() -> void:
+	_cancel()
+	copying = true
+	_copy_from = Vector2i(-1, -1)
+	_ghost_cells = MeshInstance3D.new()
+	_ghost_cells.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	market().add_child(_ghost_cells)
+	hud.toast(tr("Copy: drag over the pieces to copy"))
+
+
+## Everything (not fixed) lying wholly inside the rectangle from `a` to `b` goes to the clipboard.
+func _finish_copy(a: Vector2i, b: Vector2i) -> void:
+	var lo := Vector2i(mini(a.x, b.x), mini(a.y, b.y))
+	var hi := Vector2i(maxi(a.x, b.x), maxi(a.y, b.y))
+	var grid: MarketGrid = market().world.grid
+	clipboard.clear()
+	for uid: String in grid.pieces:
+		var p: Dictionary = grid.pieces[uid]
+		var d: BuildPieceData = p.data
+		if d.fixed or bool(p.bp):
+			continue
+		var inside: bool = true
+		for c: Vector2i in d.footprint(p.at, p.turn):
+			inside = inside and c.x >= lo.x and c.y >= lo.y and c.x <= hi.x and c.y <= hi.y
+		if inside:
+			clipboard.append({"id": String(d.id), "dx": (p.at as Vector2i).x - lo.x, "dz": (p.at as Vector2i).y - lo.y, "turn": int(p.turn)})
+	copying = false
+	_clear_ghost()
+	hud.toast(tr("%d pieces copied: V to paste") % clipboard.size())
+
+
+func _start_paste() -> void:
+	if clipboard.is_empty():
+		hud.toast(tr("Nothing copied yet: C, then drag over pieces"))
+		return
+	_cancel()
+	pasting = true
+	_ghost_cells = MeshInstance3D.new()
+	_ghost_cells.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	market().add_child(_ghost_cells)
+
+
+## The copy's outline while copying, or the pasted group's cells (green where a piece fits, red where not).
+func _update_group_ghost() -> void:
+	var m: MarketBase = market()
+	var point: Vector3 = m.ground_point(_mouse)
+	if point == Vector3.INF or _ghost_cells == null:
+		return
+	var here: Vector2i = m.world.grid.cell_of(point)
+	var mesh := ImmediateMesh.new()
+	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	if copying:
+		var a: Vector2i = _copy_from if _copy_from.x >= 0 else here
+		for y: int in range(mini(a.y, here.y), maxi(a.y, here.y) + 1):
+			for x: int in range(mini(a.x, here.x), maxi(a.x, here.x) + 1):
+				_quad(mesh, m, Vector2i(x, y), Color(1.0, 0.85, 0.45, 0.32), 0.1)
+	else:
+		for e: Dictionary in clipboard:
+			var d: BuildPieceData = MarketGrid.piece_data(StringName(e.id))
+			var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
+			var ok: bool = m.world.grid.check(d, at, int(e.turn)) in [&"", &"no_path"]
+			for c: Vector2i in d.footprint(at, int(e.turn)):
+				_quad(mesh, m, c, Color(0.4, 1.0, 0.5, 0.45) if ok else Color(1.0, 0.3, 0.25, 0.5), 0.12)
+	mesh.surface_end()
+	_ghost_cells.mesh = mesh
+	_ghost_cells.material_override = _vertex_material()
+
+
+## The group placed here: paths first (so the stalls find their path), each piece bought or a blueprint; the ones that
+## can't stand here are skipped (and counted).
+func _paste_here() -> void:
+	var m: MarketBase = market()
+	var point: Vector3 = m.ground_point(_mouse)
+	if point == Vector3.INF:
+		return
+	var here: Vector2i = m.world.grid.cell_of(point)
+	var order: Array = clipboard.duplicate()
+	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return MarketGrid.piece_data(StringName(a.id)).ground and not MarketGrid.piece_data(StringName(b.id)).ground)
+	var placed: int = 0
+	for e: Dictionary in order:
+		var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"place_piece", {"id": e.id, "x": at.x, "z": at.y,
+			"turn": int(e.turn), "blueprint": blueprint}))
+		if r.accepted:
+			placed += 1
+			_undo.append({"do": "place", "uid": String(r.data.uid), "id": e.id, "x": at.x, "z": at.y, "turn": int(e.turn), "bp": blueprint})
+	_redo.clear()
+	_after_change()
+	play._sound(&"knock")
+	hud.toast(tr("%d of %d pasted") % [placed, clipboard.size()])
+
+
 func _cancel() -> void:
+	copying = false
+	pasting = false
 	var m: MarketBase = market()
 	if moving != "" and m != null and m.world != null:
 		var n: Node3D = m.world.nodes.get(moving) as Node3D

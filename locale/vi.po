@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
+msgid "%d of %d pasted"
+msgstr "Đã dán %d / %d"
+
+msgid "%d pieces copied: V to paste"
+msgstr "Đã sao chép %d món: V để dán"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "Thường"
 
 msgid "Continue"
 msgstr "Tiếp tục"
+
+msgid "Copy (C): drag over pieces"
+msgstr "Sao chép (C): kéo chọn các món"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "Sao chép: kéo chọn các món muốn chép"
 
 msgid "Corner house"
 msgstr "Nhà góc phố"
@@ -1020,6 +1032,9 @@ msgstr "Hiện chưa làm được."
 msgid "Not your land yet"
 msgstr "Chưa phải đất của bạn"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "Chưa sao chép gì: nhấn C rồi kéo chọn"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 
@@ -1097,6 +1112,9 @@ msgstr "Một phần của phố cũ"
 
 msgid "Part of the old town: it stays."
 msgstr "Một phần của phố cũ: giữ nguyên."
+
+msgid "Paste (V)"
+msgstr "Dán (V)"
 
 msgid "Paths"
 msgstr "Đường đi"

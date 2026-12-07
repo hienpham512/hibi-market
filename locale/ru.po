@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
+msgid "%d of %d pasted"
+msgstr "Вставлено %d из %d"
+
+msgid "%d pieces copied: V to paste"
+msgstr "Скопировано: %d. V — вставить"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "Обычный"
 
 msgid "Continue"
 msgstr "Продолжить"
+
+msgid "Copy (C): drag over pieces"
+msgstr "Копировать (C): обведите объекты"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "Копирование: обведите, что скопировать"
 
 msgid "Corner house"
 msgstr "Угловой дом"
@@ -1020,6 +1032,9 @@ msgstr "Сейчас нельзя."
 msgid "Not your land yet"
 msgstr "Это ещё не ваша земля"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "Пока ничего не скопировано: C и обведите объекты"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Пока ничего не построить (не хватает денег или дорожки)."
 
@@ -1097,6 +1112,9 @@ msgstr "Часть старого города"
 
 msgid "Part of the old town: it stays."
 msgstr "Часть старого города: остаётся."
+
+msgid "Paste (V)"
+msgstr "Вставить (V)"
 
 msgid "Paths"
 msgstr "Дорожки"

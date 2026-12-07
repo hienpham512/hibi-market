@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
+msgid "%d of %d pasted"
+msgstr "已粘贴 %d / %d 个"
+
+msgid "%d pieces copied: V to paste"
+msgstr "已复制 %d 个：按 V 粘贴"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "普通"
 
 msgid "Continue"
 msgstr "继续"
+
+msgid "Copy (C): drag over pieces"
+msgstr "复制 (C)：拖动框选"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "复制：拖动框选要复制的物件"
 
 msgid "Corner house"
 msgstr "街角小屋"
@@ -1020,6 +1032,9 @@ msgstr "现在还不行。"
 msgid "Not your land yet"
 msgstr "还不是你的土地"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "还没有复制：按 C 再拖动框选"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "还不能建造（缺钱或缺路）。"
 
@@ -1097,6 +1112,9 @@ msgstr "旧城镇的一部分"
 
 msgid "Part of the old town: it stays."
 msgstr "这是旧城镇的一部分，保留原样。"
+
+msgid "Paste (V)"
+msgstr "粘贴 (V)"
 
 msgid "Paths"
 msgstr "道路"

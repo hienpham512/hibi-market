@@ -9,6 +9,12 @@ msgstr ""
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
+msgid "%d of %d pasted"
+msgstr "%d / %d 個を貼り付けました"
+
+msgid "%d pieces copied: V to paste"
+msgstr "%d個をコピーしました：Vで貼り付け"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -338,6 +344,12 @@ msgstr "並"
 
 msgid "Continue"
 msgstr "つづきから"
+
+msgid "Copy (C): drag over pieces"
+msgstr "コピー (C)：ドラッグで囲む"
+
+msgid "Copy: drag over the pieces to copy"
+msgstr "コピー：コピーしたいものをドラッグで囲みます"
 
 msgid "Corner house"
 msgstr "角の家"
@@ -1020,6 +1032,9 @@ msgstr "今はできません。"
 msgid "Not your land yet"
 msgstr "まだあなたの土地ではありません"
 
+msgid "Nothing copied yet: C, then drag over pieces"
+msgstr "まだ何もコピーしていません：Cを押してドラッグ"
+
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "まだ何も建てられません（お金か道が足りません）。"
 
@@ -1097,6 +1112,9 @@ msgstr "古い町の一部です"
 
 msgid "Part of the old town: it stays."
 msgstr "古い町の一部なので、そのままです。"
+
+msgid "Paste (V)"
+msgstr "貼り付け (V)"
 
 msgid "Paths"
 msgstr "道"
