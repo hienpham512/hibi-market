@@ -6,8 +6,8 @@ extends Node
 ## visitors). Not customers: later, story characters (named townsfolk with their own places and lines) can join
 ## this crowd as their own entries (TownFolk keeps their walks; a story system decides who and when).
 
-const DAY_COUNT: int = 22
-const NIGHT_COUNT: int = 16
+const DAY_COUNT: int = 20
+const NIGHT_COUNT: int = 14
 const PAUSE: Vector2 = Vector2(0.0, 5.0)
 const NEAR: float = 0.15
 ## Who walks the streets by day (the townsfolk: the cast's day customers, the sellers off duty, the special guests)

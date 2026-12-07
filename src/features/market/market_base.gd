@@ -45,24 +45,22 @@ const TERRAIN: String = "res://data/terrain/market_world.tres"
 const W: String = "res://assets/models/world/"
 ## The boats' routes on the water (x, z points; ping-pong unless loop): the ferry across the lake, fishing boats, the
 ## merchant boat from the sea up the channel to the port, the spirits' lantern boats out of the mist at night.
+const CANAL: Array[Vector2] = [Vector2(-30, 9.4), Vector2(30, 9.4), Vector2(39, 0), Vector2(39, -54), Vector2(30, -62.6),
+	Vector2(-30, -62.6), Vector2(-39, -54), Vector2(-39, 0), Vector2(-30, 9.4)]
 const BOAT_ROUTES: Array[Dictionary] = [
-	{"name": "Ferry", "model": W + "boat_ferry_a.glb", "speed": 1.0, "when": "day",
-		"points": [Vector2(12, -50), Vector2(8, -60), Vector2(0, -67)]},
-	{"name": "FishingA", "model": W + "boat_fishing_a.glb", "speed": 0.22, "when": "day", "loop": true,
-		"points": [Vector2(-14, -44), Vector2(-4, -64), Vector2(14, -62), Vector2(16, -44), Vector2(-14, -44)]},
 	{"name": "Rowboat", "model": W + "boat_rowboat_a.glb", "speed": 0.3, "when": "day", "loop": true,
-		"points": [Vector2(-16, 9.4), Vector2(40, 9.4), Vector2(56, 0), Vector2(62, -20), Vector2(62, -40), Vector2(56, -60),
-			Vector2(40, 9.0), Vector2(-16, 9.4)]},
+		"points": [Vector2(-8, -26), Vector2(-2, -35), Vector2(8, -30), Vector2(6, -22), Vector2(-8, -26)]},
+	{"name": "Ferry", "model": W + "boat_ferry_a.glb", "speed": 0.6, "when": "day", "loop": true, "points": CANAL},
+	{"name": "FishingA", "model": W + "boat_fishing_a.glb", "speed": 0.25, "when": "day", "loop": true,
+		"points": [Vector2(80, 60), Vector2(100, 48), Vector2(112, 66), Vector2(90, 74), Vector2(80, 60)]},
 	{"name": "Merchant", "model": W + "boat_merchant_a.glb", "speed": 1.0, "when": "day",
-		"points": [Vector2(150, 110), Vector2(120, 80), Vector2(102, 66)]},
-	{"name": "Yakatabune", "model": W + "boat_yakatabune_a.glb", "speed": 0.35, "when": "night", "loop": true,
-		"points": [Vector2(-12, -42), Vector2(-14, -60), Vector2(4, -66), Vector2(16, -54), Vector2(8, -40), Vector2(-12, -42)]},
+		"points": [Vector2(130, 40), Vector2(100, 22), Vector2(70, 36)]},
+	{"name": "Yakatabune", "model": W + "boat_yakatabune_a.glb", "speed": 0.35, "when": "night", "loop": true, "points": CANAL},
 	{"name": "LanternBoatA", "model": W + "boat_lantern_a.glb", "speed": 0.45, "when": "night", "loop": true,
-		"points": [Vector2(-48, 9.4), Vector2(48, 9.4), Vector2(60, 0), Vector2(62, -40), Vector2(62, -92), Vector2(50, -105),
-			Vector2(-50, -105), Vector2(-62, -92), Vector2(-62, -2), Vector2(-48, 9.4)]},
-	{"name": "LanternBoatB", "model": W + "boat_lantern_a.glb", "speed": 0.4, "when": "night", "loop": true,
-		"points": [Vector2(50, -105), Vector2(-50, -105), Vector2(-62, -92), Vector2(-62, -2), Vector2(-48, 9.4), Vector2(48, 9.4),
-			Vector2(60, 0), Vector2(62, -40), Vector2(62, -92), Vector2(50, -105)]},
+		"points": [Vector2(-39, -27), Vector2(-39, 0), Vector2(-30, 9.4), Vector2(30, 9.4), Vector2(39, 0), Vector2(39, -54),
+			Vector2(30, -62.6), Vector2(-30, -62.6), Vector2(-39, -54), Vector2(-39, -27)]},
+	{"name": "LanternBoatB", "model": W + "boat_lantern_a.glb", "speed": 0.25, "when": "night", "loop": true,
+		"points": [Vector2(6, -22), Vector2(-8, -26), Vector2(-2, -36), Vector2(9, -30), Vector2(6, -22)]},
 ]
 
 
@@ -72,23 +70,23 @@ func _terrain() -> WorldTerrain:
 
 func _shape_backdrop(backdrop: WorldBackdrop) -> void:
 	backdrop.sea_gap = Vector2(atan2(0.8, 0.6), 0.75)  # (the sea to the south-east, toward +x +z)
-	backdrop.volcano = Vector4(-280.0, -470.0, 270.0, 240.0)  # (far to the north-west, over the river's source)
+	backdrop.volcano = Vector4(-240.0, -420.0, 260.0, 230.0)  # (far to the north-west, over the river's source)
 
 
 func _river_rect() -> Rect2:
-	return Rect2(-48.0, RIVER_NEAR_Z, 96.0, RIVER_FAR_Z - RIVER_NEAR_Z)
+	return Rect2(-30.0, RIVER_NEAR_Z, 60.0, RIVER_FAR_Z - RIVER_NEAR_Z)
 
 
 func _embankment_xs() -> Array[float]:
-	return [-40.0, -32.0, -24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0, 32.0, 40.0]
+	return [-24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0]
 
 
 func _grass_area() -> Rect2:
-	return Rect2(-110, -170, 240, 260)
+	return Rect2(-80, -110, 180, 170)
 
 
 func _grass_count() -> int:
-	return 22000
+	return 15000
 
 
 func _build_place() -> Array[Vector3]:

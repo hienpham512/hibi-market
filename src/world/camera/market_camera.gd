@@ -94,25 +94,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			zoom_by(-1)
 		elif button.pressed and button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoom_by(1)
-		elif button.button_index == MOUSE_BUTTON_MIDDLE:
-			_panning = button.pressed
+		elif button.button_index == MOUSE_BUTTON_MIDDLE or button.button_index == MOUSE_BUTTON_LEFT:
+			_panning = button.pressed  # (the owner, 7 Dec: drag with the mouse to move the camera)
 		elif button.button_index == MOUSE_BUTTON_RIGHT:
 			_drag_turn = 0.0
 	elif event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
 		if _panning:
-			# drag the ground: metres per pixel at this distance
-			var metres: float = distance() * tan(deg_to_rad(limits.fov) / 2.0) * 2.0 / maxf(get_viewport().get_visible_rect().size.y, 1.0)
-			pan_by(-motion.relative * metres)
+			pan_by(-motion.relative * _metres_per_pixel())
 		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 			_drag_turn += motion.relative.x
 			if absf(_drag_turn) >= DRAG_TURN_PIXELS:
 				turn(1 if _drag_turn > 0.0 else -1)
 				_drag_turn = 0.0
+	elif event is InputEventPanGesture:  # (a Mac trackpad: two fingers move the camera)
+		pan_by((event as InputEventPanGesture).delta * _metres_per_pixel() * 12.0)
+	elif event is InputEventMagnifyGesture:  # (pinch to zoom)
+		zoom_by((1.0 - (event as InputEventMagnifyGesture).factor) * 6.0)
 	elif event.is_action_pressed(&"camera_turn_left"):
 		turn(-1)
 	elif event.is_action_pressed(&"camera_turn_right"):
 		turn(1)
+
+
+## Drag the ground: metres per screen pixel at this distance.
+func _metres_per_pixel() -> float:
+	return distance() * tan(deg_to_rad(limits.fov) / 2.0) * 2.0 / maxf(get_viewport().get_visible_rect().size.y, 1.0)
 
 
 ## Zooms by wheel notches (+ out, - in).

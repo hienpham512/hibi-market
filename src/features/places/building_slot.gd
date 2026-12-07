@@ -17,6 +17,8 @@ extends Resource
 ## How far forward each level stands from the slot's position (metres), so a small cart's front is near the street
 ## like a big shop's.
 @export var level_forward: Array[float] = [1.6, 1.2, 0.3, 0.0]
+## Listed on its own in the place menu (the MVP stores); the town's many other businesses share one row.
+@export var in_menu: bool = true
 
 
 ## The model for a level (1-based), clamped to the levels there are.

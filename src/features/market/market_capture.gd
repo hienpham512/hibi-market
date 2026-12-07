@@ -61,9 +61,9 @@ func run(on: MarketBase, to_folder: String) -> void:
 	await _shot("09_night")
 	await _view(Vector3(0.0, 0, 1.5), 0.15, 0)
 	await _shot("10_night_close")
-	for v: Array in [["12_town_lake", Vector3(0, 0, -40), 0.75, 0], ["13_town_whole", Vector3(0, 0, -45), 1.0, 0],
-			["14_temple", Vector3(0, 0, -128), 0.45, 0], ["15_shrine", Vector3(82, 0, -48), 0.4, 3],
-			["16_port", Vector3(88, 0, 52), 0.6, 2], ["17_street_lake_north", Vector3(-20, 0, -80), 0.5, 2]]:
+	for v: Array in [["12_town_lake", Vector3(0, 0, -22), 0.5, 0], ["13_town_whole", Vector3(0, 0, -26), 1.0, 0],
+			["14_temple", Vector3(16, 0, -80), 0.4, 0], ["15_shrine", Vector3(54, 0, -27), 0.35, 3],
+			["16_port", Vector3(58, 0, 30), 0.55, 2], ["17_canal_north", Vector3(-8, 0, -52), 0.35, 2]]:
 		for hour: float in [10.0, 17.4, 21.5]:
 			market.set_hour(hour)
 			await _view(v[1], v[2], v[3])

@@ -48,6 +48,9 @@ msgstr "Alle"
 msgid "All customers %d/%d"
 msgstr "Alle Gäste %d/%d"
 
+msgid "All other stalls"
+msgstr "Alle anderen Stände"
+
 msgid "Amabie"
 msgstr "Amabie"
 

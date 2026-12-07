@@ -20,7 +20,7 @@ func test_layout_has_the_three_mvp_stores_with_four_levels() -> void:
 	if layout == null:
 		return
 	var ids: Array[StringName] = []
-	for slot: BuildingSlot in layout.buildings:
+	for slot: BuildingSlot in layout.buildings.filter(func(b: BuildingSlot) -> bool: return b.in_menu):
 		ids.append(slot.id)
 		assert_eq(slot.levels.size(), 4, "%s has lv1-lv4" % slot.id)
 		for lv: int in range(1, 5):
@@ -35,7 +35,7 @@ func test_layout_has_the_three_mvp_stores_with_four_levels() -> void:
 
 func test_buy_spots_are_in_front_between_the_store_and_the_street() -> void:
 	var layout := load(LAYOUT) as PlaceLayout
-	for slot: BuildingSlot in layout.buildings:
+	for slot: BuildingSlot in layout.buildings.filter(func(b: BuildingSlot) -> bool: return b.in_menu):
 		for lv: int in range(1, 5):
 			var spot: Vector3 = slot.buy_spot(lv)
 			assert_true(spot.z > slot.position.z, "%s lv%d: customers stand in front (+Z)" % [slot.id, lv])
@@ -64,3 +64,14 @@ func test_visitors_are_humans_by_day_and_spirits_by_night() -> void:
 			legendary += 1
 	assert_true(legendary < 20, "Legendary guests stay rare (%d in 300)" % legendary)
 	v.free()
+
+
+func test_the_walking_network_reaches_every_business() -> void:
+	var layout := load(LAYOUT) as PlaceLayout
+	assert_true(layout.walk_points.size() > 20, "the town has its walking network")
+	for slot: BuildingSlot in layout.buildings:
+		var spot: Vector3 = slot.buy_spot(slot.level)
+		var route: PackedVector2Array = layout.path(Vector2(layout.gate_point.x, layout.gate_point.z), Vector2(spot.x, spot.z))
+		assert_true(route.size() >= 2, "%s can be reached from the gate along the streets" % slot.id)
+		var near: float = layout.walk_points[layout.nearest_point(Vector2(spot.x, spot.z))].distance_to(Vector2(spot.x, spot.z))
+		assert_true(near < 9.0, "%s is near a walk (%.1f m)" % [slot.id, near])

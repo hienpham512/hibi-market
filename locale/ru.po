@@ -48,6 +48,9 @@ msgstr "Все"
 msgid "All customers %d/%d"
 msgstr "Все гости %d/%d"
 
+msgid "All other stalls"
+msgstr "Все остальные лавки"
+
 msgid "Amabie"
 msgstr "Амабиэ"
 

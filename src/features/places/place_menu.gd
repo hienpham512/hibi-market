@@ -34,8 +34,14 @@ func _ready() -> void:
 	_panel.add_child(box)
 	box.add_child(UiStyle.title(tr(title_text), 14))
 	box.add_child(UiStyle.label(tr(levels_text), 9, UiStyle.MUTED))
+	var others: Array[BuildingSlot] = []
 	for slot: BuildingSlot in place.layout.buildings:
-		box.add_child(_store_row(slot))
+		if slot.in_menu:
+			box.add_child(_store_row(slot))
+		else:
+			others.append(slot)
+	if not others.is_empty():  # (the town's many businesses: one row for them all)
+		box.add_child(_all_row(others))
 	box.add_child(UiStyle.label(tr("Time of day"), 9, UiStyle.MUTED))
 	var hours := HFlowContainer.new()
 	box.add_child(hours)
@@ -86,6 +92,32 @@ func _store_row(slot: BuildingSlot) -> Control:
 	row.add_child(level)
 	row.add_child(up)
 	_update_level(slot)
+	return row
+
+
+func _all_row(slots: Array[BuildingSlot]) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 4)
+	var name_label: Label = UiStyle.label(tr("All other stalls"), 10)
+	name_label.custom_minimum_size = Vector2(108, 0)
+	row.add_child(name_label)
+	var down: Button = UiStyle.button("◀", 9)
+	var up: Button = UiStyle.button("▶", 9)
+	var level: Label = UiStyle.label("", 10, UiStyle.TITLE)
+	level.custom_minimum_size = Vector2(44, 0)
+	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for b: Button in [down, up]:
+		b.focus_mode = Control.FOCUS_NONE
+	var step := func(by: int) -> void:
+		for slot: BuildingSlot in slots:
+			place.set_building_level(slot.id, slot.level + by)
+		level.text = "%d" % slots.size()
+	down.pressed.connect(step.bind(-1))
+	up.pressed.connect(step.bind(1))
+	level.text = "%d" % slots.size()
+	row.add_child(down)
+	row.add_child(level)
+	row.add_child(up)
 	return row
 
 

@@ -24,6 +24,8 @@ var _next_in: float = 1.0
 var _benches_taken: Dictionary = {}
 ## "store id:spot index" -> the customer standing there.
 var _spots_taken: Dictionary = {}
+## Where the visitor being planned will be (plans are made in order: the way to the next stop starts here).
+var _last: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -89,6 +91,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		if not appearing:
 			_leave_soon(c))
 	var plan: Array[Dictionary] = []
+	_last = c.position
 	var first: BuildingSlot = layout.buildings[rng.randi() % layout.buildings.size()]
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:
@@ -97,8 +100,8 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 			plan.append_array(_visit_store(other, c))
 	if rng.randf() < SIT_CHANCE:
 		plan.append_array(_sit_on_a_bench(c))
-	plan.append({"go": Vector3(layout.gate_point.x + 1.0, 0, layout.walk_z + rng.randf_range(-0.4, 0.4))})
-	plan.append({"go": layout.gate_point + Vector3(0, 0, rng.randf_range(-0.6, 0.6))})
+	for p: Vector2 in layout.path(Vector2(_last.x, _last.z), Vector2(layout.gate_point.x, layout.gate_point.z)):
+		plan.append({"go": Vector3(p.x, 0, p.y)})
 	plan.append({"gone": true})
 	market.present_ids[data.id] = c
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
@@ -119,9 +122,12 @@ func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	var key: String = "%s:%d" % [slot.id, index]
 	_spots_taken[key] = c
 	var spot: Vector3 = slot.buy_spot(slot.level, SPOTS[index])
-	var street := Vector3(spot.x, 0, market.layout.walk_z + rng.randf_range(-0.35, 0.35))
-	return [{"go": street}, {"go": spot}, {"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key},
-		{"go": Vector3(spot.x, 0, market.layout.walk_z + rng.randf_range(-0.35, 0.35))}]
+	var steps: Array[Dictionary] = []
+	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(spot.x, spot.z)):  # (along the streets)
+		steps.append({"go": Vector3(p.x, 0, p.y)})
+	_last = spot
+	steps.append({"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key})
+	return steps
 
 
 func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
@@ -133,9 +139,14 @@ func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
 	_benches_taken[bench] = c
 	var front: Vector3 = bench.transform().basis * Vector3.BACK
 	var seat: Vector3 = bench.position + bench.transform().basis * Vector3(rng.randf_range(-0.3, 0.3), 0, 0.05)
-	return [{"go": Vector3(seat.x, 0, market.layout.walk_z)}, {"go": seat + front * 0.45}, {"go": seat},
-		{"act": &"sit", "face": seat + front, "seconds": rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y), "bench": bench},
-		{"go": seat + front * 0.5}]
+	var steps: Array[Dictionary] = []
+	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(seat.x + front.x * 0.45, seat.z + front.z * 0.45)):
+		steps.append({"go": Vector3(p.x, 0, p.y)})
+	_last = seat + front * 0.5
+	steps.append({"go": seat})
+	steps.append({"act": &"sit", "face": seat + front, "seconds": rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y), "bench": bench})
+	steps.append({"go": seat + front * 0.5})
+	return steps
 
 
 func _start_step(c: MarketCharacter, v: Dictionary) -> void:

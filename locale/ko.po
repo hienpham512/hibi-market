@@ -48,6 +48,9 @@ msgstr "전체"
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
 
+msgid "All other stalls"
+msgstr "다른 모든 노점"
+
 msgid "Amabie"
 msgstr "아마비에"
 

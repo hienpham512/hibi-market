@@ -48,6 +48,9 @@ msgstr "Tất cả"
 msgid "All customers %d/%d"
 msgstr "Tất cả khách %d/%d"
 
+msgid "All other stalls"
+msgstr "Tất cả quầy khác"
+
 msgid "Amabie"
 msgstr "Amabie"
 

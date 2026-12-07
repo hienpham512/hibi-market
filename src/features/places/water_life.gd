@@ -7,8 +7,8 @@ extends Node3D
 const FLOATING_LANTERN: String = "res://assets/models/world/water_floating_lantern_a.glb"
 const LANTERNS: int = 12
 const DRIFT: float = 0.18  # metres per second, downstream (+X)
-const RIVER_END_X: float = 30.0
-const RIVER_START_X: float = -40.0
+const RIVER_END_X: float = 28.0
+const RIVER_START_X: float = -28.0
 
 var place: PlaceBase
 ## The boats' routes (MarketBase.BOAT_ROUTES, FarmBase.BOAT_ROUTES).
