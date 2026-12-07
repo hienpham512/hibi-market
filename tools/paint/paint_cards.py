@@ -179,9 +179,10 @@ def daikon(name, seed, size=256):
     c.save(os.path.join(OUT, name + ".png"))
 
 
-def noren(name, size=512):
-    """A shop curtain (noren): indigo cloth in three panels with a cream family
+def noren(name, size=512, cloth=None, line=None):
+    """A shop curtain (noren): cloth (indigo unless given) in three panels with a cream family
     crest (a simple circle and leaf, no writing) and a soft fold shading."""
+    cloth, line = cloth or INDIGO, line or INDIGO_LINE
     c = Canvas(size)
     s = c.w
     panels = 3
@@ -190,12 +191,12 @@ def noren(name, size=512):
     for i in range(panels):
         x0 = i * (pw + gap)
         m = c.mask(lambda d: d.rounded_rectangle([x0, 0, x0 + pw, s * 0.98], radius=s * 0.02, fill=255))
-        c.shade(m, INDIGO, light=(-0.9, -0.3), rim=0.12)
+        c.shade(m, cloth, light=(-0.9, -0.3), rim=0.12)
         # folds: soft vertical darker bands
         for f in range(3):
             fx = x0 + pw * (0.25 + 0.25 * f)
             band = np.exp(-((c.xx - fx) / (pw * 0.06)) ** 2) * m
-            c.put(band * 0.18, INDIGO_LINE)
+            c.put(band * 0.18, line)
     # the crest across the middle panels: a cream ring with a leaf inside
     cx, cy, r = s * 0.5, s * 0.48, s * 0.17
     ring = c.mask(lambda d: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=int(s * 0.03)))
@@ -203,7 +204,38 @@ def noren(name, size=512):
     leaf = c.mask(lambda d: d.polygon([(cx, cy - r * 0.62), (cx + r * 0.42, cy + r * 0.05), (cx, cy + r * 0.62), (cx - r * 0.42, cy + r * 0.05)], fill=255))
     c.put(leaf * (c.a > 0.5), CREAM)
     rib = c.mask(lambda d: d.line([(cx, cy - r * 0.55), (cx, cy + r * 0.55)], fill=255, width=int(s * 0.012)))
-    c.put(rib * (c.a > 0.5), INDIGO)
+    c.put(rib * (c.a > 0.5), cloth)
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def sign_picture(name, kind, size=256):
+    """A shop's sign board, no writing (Phase C): a picture on cream paper in a wooden frame. "vegetable": a daikon
+    and a cabbage; "tea": a tea bowl with a leaf."""
+    c = Canvas(size)
+    s = c.w
+    frame = c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255))
+    c.shade(frame, (122, 82, 52), rim=0.05)
+    paper = c.mask(lambda d: d.rectangle([s * 0.07, s * 0.07, s * 0.93, s * 0.93], fill=255))
+    c.shade(paper, (252, 242, 218), light=(-0.5, -0.8), rim=0.06)
+    if kind == "vegetable":
+        root = c.mask(lambda d: d.polygon([(s * 0.3, s * 0.4), (s * 0.44, s * 0.42), (s * 0.4, s * 0.86), (s * 0.36, s * 0.86)], fill=255))
+        c.shade(root, (246, 242, 230), rim=0.2)
+        for a in (-0.5, 0.0, 0.5):
+            leaf = c.mask(lambda d: d.ellipse([s * (0.33 + a * 0.12) - s * 0.05, s * 0.14, s * (0.33 + a * 0.12) + s * 0.05, s * 0.42], fill=255))
+            c.shade(leaf, (120, 172, 86), rim=0.2)
+        cab = c.mask(lambda d: d.ellipse([s * 0.5, s * 0.5, s * 0.84, s * 0.84], fill=255))
+        c.shade(cab, (168, 206, 120), rim=0.25)
+        vein = c.mask(lambda d: d.line([(s * 0.67, s * 0.54), (s * 0.67, s * 0.8)], fill=255, width=int(s * 0.015)))
+        c.put(vein * 0.6, (226, 240, 196))
+    else:
+        bowl = c.mask(lambda d: d.chord([s * 0.2, s * 0.3, s * 0.8, s * 0.9], 0, 180, fill=255))
+        c.shade(bowl, (150, 168, 118), rim=0.22)
+        tea = c.mask(lambda d: d.ellipse([s * 0.22, s * 0.54, s * 0.78, s * 0.66], fill=255))
+        c.put(tea, (120, 160, 70))
+        leaf = c.mask(lambda d: d.polygon([(s * 0.5, s * 0.12), (s * 0.64, s * 0.3), (s * 0.5, s * 0.46), (s * 0.36, s * 0.3)], fill=255))
+        c.shade(leaf, (96, 150, 72), rim=0.2)
+    stamp = c.mask(lambda d: d.rectangle([s * 0.72, s * 0.12, s * 0.86, s * 0.24], fill=255))
+    c.put(stamp, VERMILION)
     c.save(os.path.join(OUT, name + ".png"))
 
 
@@ -689,7 +721,7 @@ CAST_FACES = {
                  "brow_tilt": 0.016, "wrinkles": True, "mouth_w": 0.05, "mouth_curve": 0.016, "blush": 0.4,
                  "no_brows": True},
     # Grandpa Genzo: small kind eyes (behind his glasses), fluffy white drooping brows, laugh lines, a small mouth
-    "c05_genzo": {"ew": 0.088, "eh": 0.066, "low": 0.6, "iris": (92, 62, 46), "iris_r": 0.064, "lash": (0.012, 0.008),
+    "c05_genzo": {"no_mouth": True, "ew": 0.088, "eh": 0.066, "low": 0.6, "iris": (92, 62, 46), "iris_r": 0.064, "lash": (0.012, 0.008),
                   "flick": False, "lower": False, "brow": (236, 232, 224), "brow_w": 0.03, "brow_tilt": 0.02,
                   "wrinkles": True, "mouth_w": 0.035, "blush": 0.35, "no_brows": True},
     # Yui, the young mother: warm almond eyes with lashes, thin arched brows, a soft smile with a little lip colour
@@ -758,7 +790,7 @@ CAST_FACES = {
                 "brow_w": 0.016, "brow_arch": 0.13, "mouth_w": 0.044, "mouth_curve": 0.018, "grin": True,
                 "blush": 0.6, "marks": ("sparkle", "flower_blush")},
     # Goro, the grumpy woodcutter: small eyes under heavy frowning grey brows, a flat mouth; a big surprised smile when happy
-    "c22_goro": {"lip": (206, 104, 96), "mouth_w": 0.042, "ew": 0.066, "eh": 0.048, "low": 0.6, "iris": (74, 52, 40), "iris_r": 0.046, "lid": 0.2, "flick": False,
+    "c22_goro": {"no_mouth": True, "lip": (206, 104, 96), "mouth_w": 0.042, "ew": 0.066, "eh": 0.048, "low": 0.6, "iris": (74, 52, 40), "iris_r": 0.046, "lid": 0.2, "flick": False,
                  "lower": False, "brow": (150, 146, 140), "brow_w": 0.036, "brow_y": 0.37, "brow_arch": 0.02,
                  "brow_tilt": -0.026, "brow_len": 0.2, "wrinkles": True, "mouth_w": 0.036, "mouth_curve": -0.004,
                  "happy_k": 1.45, "blush": 0.2, "marks": ("deep_wrinkles",), "no_brows": True},
@@ -810,14 +842,14 @@ CAST_FACES = {
                  "blush": 0.35},
     "f02_ume": {"no_brows": True, "ew": 0.088, "eh": 0.064, "iris": (92, 60, 42), "iris_r": 0.062, "brow": (44, 32, 28), "brow_w": 0.016,
                 "brow_arch": 0.05, "mouth_w": 0.038, "mouth_curve": 0.012, "blush": 0.45},
-    "f03_kazu": {"lip": (200, 100, 92), "mouth_w": 0.04, "ew": 0.08, "eh": 0.054, "low": 0.55, "iris": (90, 64, 48), "iris_r": 0.054, "lid": 0.2, "flick": False,
+    "f03_kazu": {"no_mouth": True, "lip": (200, 100, 92), "mouth_w": 0.04, "ew": 0.08, "eh": 0.054, "low": 0.55, "iris": (90, 64, 48), "iris_r": 0.054, "lid": 0.2, "flick": False,
                  "lower": False, "mouth_w": 0.034, "mouth_curve": 0.012, "blush": 0.35, "no_brows": True},
     "f04_nana": {"ew": 0.096, "eh": 0.08, "iris": (118, 74, 44), "iris_r": 0.072, "lashes": 1, "brow": (104, 66, 44),
                  "brow_w": 0.016, "brow_arch": 0.12, "mouth_w": 0.04, "mouth_curve": 0.018, "blush": 0.6,
                  "marks": ("freckles",)},
     "f05_tama": {"no_brows": True, "ew": 0.09, "eh": 0.072, "iris": (100, 64, 44), "iris_r": 0.066, "brow": (46, 34, 30), "brow_w": 0.018,
                  "brow_arch": 0.1, "brow_raise": (0.006, 0.006), "mouth_w": 0.05, "mouth_curve": 0.02, "blush": 0.8},
-    "f06_iwao": {"no_brows": True, "lip": (226, 140, 128), "mouth_w": 0.042, "ew": 0.074, "eh": 0.052, "low": 0.7, "iris": (60, 40, 32), "iris_r": 0.05, "lid": 0.1, "flick": False,
+    "f06_iwao": {"no_mouth": True, "no_brows": True, "lip": (226, 140, 128), "mouth_w": 0.042, "ew": 0.074, "eh": 0.052, "low": 0.7, "iris": (60, 40, 32), "iris_r": 0.05, "lid": 0.1, "flick": False,
                  "lower": False, "brow": (28, 22, 20), "brow_w": 0.032, "brow_y": 0.37, "brow_arch": 0.02,
                  "mouth_w": 0.034, "mouth_curve": 0.01, "blush": 0.25},
     # --- the special characters (docs/faces.md section 3c, Phase A2) ---
@@ -878,7 +910,7 @@ CAST_FACES = {
     "y10_mujina": {"ew": 0.08, "eh": 0.054, "low": 0.6, "iris": (92, 68, 50), "iris_r": 0.052, "lid": 0.45,
                    "flick": False, "lower": False, "brow": (156, 152, 146), "brow_w": 0.02, "brow_arch": 0.04,
                    "brow_tilt": 0.022, "mouth_w": 0.03, "mouth_curve": 0.008, "blush": 0.4, "marks": ("tired",)},
-    "y11_kame": {"no_brows": True, "ew": 0.086, "eh": 0.064, "low": 0.6, "iris": (98, 98, 66), "iris_dark": (60, 62, 40), "iris_r": 0.06,
+    "y11_kame": {"no_mouth": True, "no_brows": True, "ew": 0.086, "eh": 0.064, "low": 0.6, "iris": (98, 98, 66), "iris_dark": (60, 62, 40), "iris_r": 0.06,
                  "lid": 0.16, "flick": False, "lower": False, "brow": (214, 208, 200), "brow_w": 0.02, "brow_arch": 0.04,
                  "brow_tilt": 0.02, "mouth_w": 0.03, "mouth_curve": 0.01, "blush": 0.4},
     "y12_komainu": {"ew": 0.092, "eh": 0.074, "iris": (196, 146, 56), "iris_dark": (130, 90, 30), "iris_r": 0.068,
@@ -1281,6 +1313,10 @@ CARDS = {
     "pattern_kiku": lambda: pattern("kiku", "kiku", seed=8),
     "pattern_gold": lambda: pattern("gold", "gold", seed=3),
     "sign_dango": lambda: sign_dango("sign_dango"),
+    "noren_green": lambda: noren("noren_green", cloth=(92, 132, 82), line=(60, 92, 56)),
+    "noren_pink": lambda: noren("noren_pink", cloth=(226, 150, 160), line=(184, 108, 122)),
+    "sign_vegetable": lambda: sign_picture("sign_vegetable", "vegetable"),
+    "sign_tea": lambda: sign_picture("sign_tea", "tea"),
 }
 
 if __name__ == "__main__":

@@ -56,8 +56,9 @@
   "tip": 0.368,
   "arm_z": 0.504,
   "arm_thick": 0.338,
-  "arm_slope": 0.317,
-  "shoulder_x": 0.083,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.05,
+  "torso_x": 0.083,
   "wrist_x": 0.328,
   "neck_z": 0.587,
   "hip_z": 0.262,
@@ -178,16 +179,16 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 463,
+ "head_fixed_vertices": 382,
  "vertex_groups": 20,
- "unweighted_vertices": 0,
+ "unweighted_vertices": 19,
  "bones": 20,
  "face_triangles": 512,
  "walk_planned_speed_units": 1.0043,
  "female": true,
  "ground_fix_units": {
   "sit": 0.1157,
-  "sit_ground": 0.2884
+  "sit_ground": 0.3037
  },
  "head": {
   "scale": 0.85,
@@ -213,56 +214,56 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 2.006,
-   "squash_p1": 0.35,
+   "stretch_p99": 7.777,
+   "squash_p1": 0.273,
    "worst": [
-    0.04,
+    0.02,
     "upperarm.r"
    ],
    "lowest_point_m": 0.019
   },
   "walk": {
-   "stretch_p99": 2.076,
-   "squash_p1": 0.311,
+   "stretch_p99": 8.813,
+   "squash_p1": 0.253,
    "worst": [
-    0.04,
-    "upperarm.l"
+    44.15,
+    "head"
    ],
    "lowest_point_m": -0.0015
   },
   "sit": {
-   "stretch_p99": 1.995,
-   "squash_p1": 0.402,
+   "stretch_p99": 6.266,
+   "squash_p1": 0.314,
    "worst": [
-    0.1,
+    20.42,
     "upperarm.r"
    ],
    "lowest_point_m": 0.0
   },
   "wave": {
-   "stretch_p99": 1.801,
-   "squash_p1": 0.545,
+   "stretch_p99": 5.287,
+   "squash_p1": 0.584,
    "worst": [
-    0.14,
-    "spine"
+    34.25,
+    "head"
    ],
    "lowest_point_m": 0.019
   },
   "look": {
-   "stretch_p99": 1.934,
-   "squash_p1": 0.42,
+   "stretch_p99": 5.719,
+   "squash_p1": 0.3,
    "worst": [
-    0.04,
+    19.0,
     "upperarm.r"
    ],
    "lowest_point_m": 0.019
   },
   "buy": {
-   "stretch_p99": 1.578,
-   "squash_p1": 0.492,
+   "stretch_p99": 4.074,
+   "squash_p1": 0.387,
    "worst": [
-    0.11,
-    "upperarm.r"
+    0.05,
+    "lowerarm.l"
    ],
    "lowest_point_m": 0.019
   },
@@ -478,7 +479,7 @@
    "lift_m": 0.0361,
    "lowest_m": -0.0022
   },
-  "seat_m": 0.117,
+  "seat_m": 0.086,
   "sit_hips_m": 0.192
  },
  "bone_pictures": [
@@ -491,7 +492,7 @@
   1024
  ],
  "face": {
-  "width_m": 1.2928,
+  "width_m": 0.6382,
   "centre": [
    -0.0,
    2.4046

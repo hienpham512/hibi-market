@@ -66,8 +66,9 @@
   "tip": 0.387,
   "arm_z": 0.612,
   "arm_thick": 0.287,
-  "arm_slope": 0.906,
-  "shoulder_x": 0.092,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.056,
+  "torso_x": 0.092,
   "wrist_x": 0.355,
   "neck_z": 0.71,
   "hip_z": 0.318,
@@ -188,7 +189,7 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 290,
+ "head_fixed_vertices": 254,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
@@ -197,7 +198,7 @@
  "female": true,
  "ground_fix_units": {
   "sit": 0.1124,
-  "sit_ground": 0.3767
+  "sit_ground": 0.1113
  },
  "head": {
   "scale": 0.85,
@@ -223,56 +224,56 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 2.701,
-   "squash_p1": 0.24,
+   "stretch_p99": 5.667,
+   "squash_p1": 0.323,
    "worst": [
-    0.07,
-    "chest"
+    19.98,
+    "upperarm.l"
    ],
    "lowest_point_m": 0.0172
   },
   "walk": {
-   "stretch_p99": 2.726,
-   "squash_p1": 0.293,
+   "stretch_p99": 6.304,
+   "squash_p1": 0.224,
    "worst": [
-    0.06,
+    24.77,
     "upperarm.l"
    ],
    "lowest_point_m": -0.0026
   },
   "sit": {
-   "stretch_p99": 2.592,
-   "squash_p1": 0.283,
+   "stretch_p99": 4.478,
+   "squash_p1": 0.399,
    "worst": [
-    0.03,
+    14.2,
     "upperarm.r"
    ],
    "lowest_point_m": -0.0
   },
   "wave": {
-   "stretch_p99": 2.304,
-   "squash_p1": 0.419,
+   "stretch_p99": 3.076,
+   "squash_p1": 0.632,
    "worst": [
-    11.28,
-    "head"
+    19.9,
+    "upperarm.l"
    ],
    "lowest_point_m": 0.0172
   },
   "look": {
-   "stretch_p99": 2.373,
-   "squash_p1": 0.321,
+   "stretch_p99": 4.02,
+   "squash_p1": 0.39,
    "worst": [
-    0.04,
+    15.52,
     "upperarm.r"
    ],
    "lowest_point_m": 0.0172
   },
   "buy": {
-   "stretch_p99": 1.855,
-   "squash_p1": 0.481,
+   "stretch_p99": 2.407,
+   "squash_p1": 0.494,
    "worst": [
-    0.11,
-    "upperarm.r"
+    13.28,
+    "upperarm.l"
    ],
    "lowest_point_m": 0.0172
   },
@@ -501,7 +502,7 @@
   1024
  ],
  "face": {
-  "width_m": 0.6693,
+  "width_m": 0.0292,
   "centre": [
    -0.0682,
    2.2615

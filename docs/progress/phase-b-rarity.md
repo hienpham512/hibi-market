@@ -33,3 +33,10 @@ book_undiscovered, scene_arrivals.jpg and checkpoint/ (the debug scene, one cust
 - The Legendary camera-hint skip is unit-tested only.
 - Favourite goods are ids; no goods data yet (economy, Milestone 2).
 - The Book loads all 48 character models through the profiles (fine for a mock-up).
+
+## Cast fix rounds on this branch (D62)
+Two rounds of the owner's review after A3: shoulders near the neck, faces at 80% of the head, no measured arm slope,
+props on the characters, Kurobane's wings, Amabie's swim, brows and mouths. Left for later (the owner, 7 Dec:
+"faces can be fixed after, let's move on"): Akane's white paper hair tie turns cream and pokes out by her shoulder
+(it's in Tripo's model: cut it or keep it white?), Kame's beard keeps Tripo's patchy paint, a few grey slivers of
+Kurobane's sleeve lining follow the body, Ponkichi's coat panels swing wide.

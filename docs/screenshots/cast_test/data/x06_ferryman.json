@@ -56,7 +56,9 @@
   "tip": 0.384,
   "arm_z": 0.609,
   "arm_thick": 0.162,
-  "shoulder_x": 0.042,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.062,
+  "torso_x": 0.101,
   "wrist_x": 0.348,
   "neck_z": 0.841,
   "hip_z": 0.317,
@@ -186,7 +188,7 @@
  "female": false,
  "ground_fix_units": {
   "sit": 0.1823,
-  "sit_ground": 0.426
+  "sit_ground": 0.4295
  },
  "head": {
   "scale": 1.15,
@@ -212,56 +214,56 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 1.494,
-   "squash_p1": 0.7,
+   "stretch_p99": 1.431,
+   "squash_p1": 0.659,
    "worst": [
-    0.15,
-    "upperarm.r"
+    0.25,
+    "upperarm.l"
    ],
    "lowest_point_m": -0.0154
   },
   "walk": {
-   "stretch_p99": 1.509,
-   "squash_p1": 0.676,
+   "stretch_p99": 1.46,
+   "squash_p1": 0.639,
    "worst": [
-    0.18,
+    0.2,
     "upperarm.r"
    ],
    "lowest_point_m": -0.0202
   },
   "sit": {
-   "stretch_p99": 1.535,
-   "squash_p1": 0.564,
+   "stretch_p99": 1.464,
+   "squash_p1": 0.533,
    "worst": [
-    0.35,
-    "lowerleg.l"
+    0.24,
+    "upperarm.l"
    ],
-   "lowest_point_m": 0.0
+   "lowest_point_m": -0.0
   },
   "wave": {
-   "stretch_p99": 1.404,
-   "squash_p1": 0.758,
+   "stretch_p99": 1.415,
+   "squash_p1": 0.743,
    "worst": [
-    0.26,
+    0.25,
     "upperarm.l"
    ],
    "lowest_point_m": -0.0154
   },
   "look": {
-   "stretch_p99": 1.597,
-   "squash_p1": 0.586,
+   "stretch_p99": 1.493,
+   "squash_p1": 0.537,
    "worst": [
-    0.29,
-    "chest"
+    0.22,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0154
   },
   "buy": {
-   "stretch_p99": 1.62,
-   "squash_p1": 0.467,
+   "stretch_p99": 1.554,
+   "squash_p1": 0.464,
    "worst": [
-    0.06,
-    "upperarm.r"
+    0.11,
+    "upperarm.l"
    ],
    "lowest_point_m": -0.0154
   },
@@ -477,7 +479,7 @@
    "lift_m": 0.0632,
    "lowest_m": -0.0182
   },
-  "seat_m": 0.035,
+  "seat_m": 0.031,
   "sit_hips_m": 0.275
  },
  "bone_pictures": [
@@ -490,7 +492,7 @@
   1024
  ],
  "face": {
-  "width_m": 0.4066,
+  "width_m": 0.1467,
   "centre": [
    -0.0293,
    2.5719

@@ -14,5 +14,5 @@ model = ExtResource("2_model")
 keeps_model_face = true
 special_face = &"TALKING_A"
 walk_speed_m_s = 0.375
-seat_height_m = 0.159
+seat_height_m = 0.158
 head_scale = 0.85

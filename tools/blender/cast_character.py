@@ -100,17 +100,17 @@ TUNE = {
     "c01_hana": {"narrow": 0.55},  # (her round-4 size cut, 0.82, is not needed with the face sized from the skin)
     "c02_kenta": {"triangles": 4500},
     "c03_mio": {"narrow": 0.55, "triangles": 4500},
-    "c04_fumi": {"narrow": 0.55, "flatten": "lines"},
+    "c04_fumi": {"waist_shoulder": True, "narrow": 0.55, "flatten": "lines"},
     "c05_genzo": {"chin": 0.63, "beard": True, "face": (0.8, 0.04), "face_on_front": True},  # (on his glasses, the eyes inside the rims)
     "c06_yui": {"narrow": 0.55, "chin": 0.68},  # (a hint: her hair parting reads as the face)
     "c07_sota": {"crown": 0.95},
     "c08_tetsu": {"chin": 0.62, "beard": True, "no_face": True},
     "c09_kaito": {"chin": 0.58, "crown": 0.92, "arms_below": 0.68},  # (a hint below the hat's brim)
-    "c10_sakura": {"narrow": 0.55, "crown": 0.93},
-    "c12_daichi": {},
-    "c13_akane": {"narrow": 0.55},
+    "c10_sakura": {"waist_shoulder": True, "narrow": 0.55, "crown": 0.93},
+    "c12_daichi": {"narrow": 0.55},  # (the owner, 7 Dec: his legs closer when walking)
+    "c13_akane": {"narrow": 0.55, "hair_locks": True},
     "c14_shun": {"chin": 0.72},  # (a hint: his bald scalp is skin too)
-    "c15_chiyo": {"narrow": 0.55},
+    "c15_chiyo": {"waist_shoulder": True, "narrow": 0.55},
     "c16_haru": {"crown": 0.87},
     "c17_kotaro": {"crown": 0.92},
     "c19_midori": {"narrow": 0.55},
@@ -123,12 +123,12 @@ TUNE = {
     "s03_shizu": {"narrow": 0.55, "face": (1.0, -0.09)},
     "s07_benji": {"arms_below": 0.56},  # (his wide hair was taken for the arms)
     "s08_kiku": {"narrow": 0.55, "chin": 0.7},  # (a hint: her braid down the front fooled the jaw)
-    "s09_toshi": {"sleeves": 1.0, "shoulder": 0.09},  # (his wide sleeves follow the arms)
+    "s09_toshi": {"sleeves": 1.0},  # (his wide sleeves follow the arms)
     "s10_sanzo": {"turn": True},
     "s11_natsu": {"narrow": 0.55, "crown": 0.95, "face": (1.0, -0.09)},  # (her straw hat left out)
     "s12_ishida": {"face_on_front": True, "face": (1.15, -0.1)},  # (modelled spectacles, low on his nose: eyes in them)
     "f01_hiro": {"flatten": "lines"},
-    "f02_ume": {"narrow": 0.55, "crown": 0.86, "flatten": "lines", "face": (1.15, 0.04)},
+    "f02_ume": {"waist_shoulder": True, "narrow": 0.55, "crown": 0.86, "flatten": "lines", "face": (1.15, 0.04)},
     "f03_kazu": {"chin": 0.69, "beard": True, "flatten": "lines"},  # (his own brows and beard; painted eyes, mouth)
     "f04_nana": {"narrow": 0.55},
     "f05_tama": {"narrow": 0.55, "flatten": "lines", "face": (1.15, 0.04)},
@@ -139,21 +139,22 @@ TUNE = {
     "x03_kinzo": {},  # (the automatic facing was right: a "turn" here put him backwards)
     "x06_ferryman": {"hood": True},  # (no face: the hood's inside night-blue, a glow card: faces.md 3c)
     "y01_kitsune_lady": {"narrow": 0.55},
-    "y03_tanuki": {"turn": True, "sleeves": 1.0, "arms_out": 1.0, "no_face": True, "shoulder": 0.11},  # (his coat sleeves folded to the arms; a whole
+    "y03_tanuki": {"turn": True, "sleeves": 1.0, "arms_out": 1.0, "no_face": True},  # (his coat sleeves folded to the arms; a whole
     # painted face: closed eyes in tanuki patches, nose, blush, mouth)
     "y04_bakeneko": {"narrow": 0.55, "keep_head": True},  # (a shrunk head left skin showing over her side locks)
     "y05_nekomata": {"narrow": 0.55, "chin": 0.63, "face": (1.45, -0.05)},  # (a hint: her hair hangs to mid-face)
-    "y06_tsuru": {"narrow": 0.55, "arms_out": 1.0, "shoulder": 0.07},  # (her wide feather sleeves hang as modelled)
+    "y06_tsuru": {"narrow": 0.55, "arms_out": 1.0, "sleeves": 1.0, "squeeze": False},  # (her full sleeves follow the arms)  # (her wide feather sleeves hang as modelled)
     "y07_tengu": {"arms_front": True, "wings": True, "reach": (0.375, 0.28)},  # (his wings: out of the arm measure, on the chest)
     "y08_moon_rabbit": {"narrow": 0.55, "chin": 0.52, "skin_any": True},  # (pale skin by white hair: not found alone)
-    "y11_kame": {"beard": True, "chin": 0.62, "crown": 0.8, "face": (1.2, 0.15)},  # (eyes up under his brows)  # (the straw hat left out: it passed for skin)
-    "y13_kappa": {"no_face": True, "keep_head": True},  # (the model's own proportions; arms along their slope)
+    "y11_kame": {"beard": True, "chin": 0.62, "crown": 0.8, "face": (1.2, 0.22), "no_repaint": True},  # (eyes up under his brows)  # (the straw hat left out: it passed for skin)
+    "y13_kappa": {"no_face": True, "keep_head": True, "arm_slope": 0.39},  # (the model's own proportions; arms along their slope)
     "y19_hitotsume": {"chin": 0.66},  # (a hint: his modelled eye fooled the jaw; he measured 8 heads)  # (a whole painted face: dot eyes and a smile)
     "y14_zashiki": {"narrow": 0.55},
-    "y15_yuki": {"narrow": 0.55, "chin": 0.7},  # (a hint: pale skin by white hair)
+    "y15_yuki": {"narrow": 0.55, "chin": 0.7, "no_repaint": True},  # (the skin repaint took her pale hair)  # (a hint: pale skin by white hair)
     "y21_amabie": {"narrow": 0.55, "swim": True},  # (a mermaid: her tail swims instead of walking)
-    "y22_ao_oni": {"skin_any": True},
-    "y10_mujina": {"shoulder": 0.08},
+    "y24_nurarihyon": {"prop": ("hand", -0.6, -0.15, 0.13)},  # (his pipe in his hand)
+    "y22_ao_oni": {"skin_any": True, "prop": ("back", 0.13, 0.6, 0.1)},  # (his club off the ground, on his back)
+    "y10_mujina": {},
     "y12_komainu": {"arms_below": 0.54, "keep_head": True},  # (his mane was taken for the arms; his own proportions)
     "y23_aka_oni": {"skin_any": True, "arms_below": 0.55},  # (his spiky hair was taken for the arms)
     "c23_asa": {"narrow": 0.55, "triangles": 4500, "face": (0.95, -0.05)},  # (the owner, 7 Dec: lower, cuter)
@@ -891,6 +892,13 @@ def is_skin(c):
 SHOULDER_MAX = 0.15  # of the height (the day customers measure 0.07-0.146)
 
 
+SHOULDER_OF_WAIST = 0.7  # the shoulder joint's distance out over the waist's half-width (measure)
+SHOULDER_UP = 0.3  # the arms' turning line above the arm's middle, in arm thicknesses (fit_rig)
+FACE_COVER = 0.8   # the face card's width over the head's front width (the owner, 7 Dec: "the face need to cover 80%
+                   # of front head"), at most FACE_COVER_SKIN of the bare skin's width (never onto big hair or a mane)
+FACE_COVER_SKIN = 1.5
+
+
 def j_hip_guess(z, arm_z):
     """Where the hips are, roughly, before they are measured (a little over half way up to the arms)."""
     return 0.52 * arm_z
@@ -941,12 +949,11 @@ def measure(co, tree, arms_below=None, arms_front=False, shoulder=None, waist_sh
         if half > 0.02:
             widths.append(half)
     waist = min(widths) if widths else shoulder_x / 1.15
-    if shoulder is not None:
-        shoulder_x = shoulder
-    elif waist_shoulder:  # (the special characters and spirits; the people keep the search above, capped)
-        shoulder_x = float(np.clip(1.15 * waist, 0.06, 0.13))
-    else:
-        shoulder_x = min(shoulder_x, SHOULDER_MAX)
+    # the shoulder joint near the neck, for everyone (the owner, 7 Dec: "the shoulder should be near the neck, the
+    # problem comes from putting the shoulder too far from the neck": the cloth between the neck and a far joint
+    # stayed level as a shelf when the arm came down)
+    shoulder_x = shoulder if shoulder is not None else float(np.clip(SHOULDER_OF_WAIST * waist, 0.05, 0.09))
+    torso_x = float(np.clip(1.15 * waist, 0.06, 0.13))  # (the torso's edge: where sleeves, wings and locks begin)
     # the wrist: where a sleeve ends (the slice thins sharply toward the tip), else a fifth of the arm from the tip
     wrist_x = tip - 0.2 * (tip - shoulder_x)
     prof = [(a, thick(sl(a, a + 0.008))) for a in np.arange(tip - 0.012, shoulder_x + 0.4 * (tip - shoulder_x), -0.004)]
@@ -990,7 +997,7 @@ def measure(co, tree, arms_below=None, arms_front=False, shoulder=None, waist_sh
     if waist_shoulder and hands.sum() > 5 and mid.sum() > 5:  # (the specials and spirits only)
         slope = (float(np.median(z[hands])) - float(np.median(z[mid]))) / (0.365 * tip)
         slope = float(slope) if 0.3 < abs(slope) < 1.2 else 0.0
-    return {"tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "arm_slope": slope, "shoulder_x": float(shoulder_x), "wrist_x": float(wrist_x),
+    return {"tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "arm_slope": slope, "shoulder_x": float(shoulder_x), "torso_x": torso_x, "wrist_x": float(wrist_x),
             "neck_z": neck_z, "hip_z": hip_z, "crotch": crotch, "foot_x": foot_x, "toe_y": toe_y,
             "top": float(z.max()), "arm_drop_deg": round(drop, 1)}
 
@@ -1010,7 +1017,11 @@ def fit_rig(rig, j, s):
         el = sh + 0.5 * (wr - sh)
         az = j["arm_z"]
         sl = j.get("arm_slope", 0.0)
-        zf = lambda xx: az + sl * (xx - 0.62 * tip)  # (the arm's height at a distance out: flat unless sloped)
+        # the arm turns about a line toward the top of the arm, not its middle (the owner, 7 Dec: shoulders looked
+        # wrong in idle on Fumi, Sakura, Chiyo, Ume, Byakko...; turning about the middle swung the top of a wide
+        # sleeve up into a square shelf by the neck); always under the chin
+        up = max(0.0, min(SHOULDER_UP * j["arm_thick"], 0.035, j["neck_z"] - 0.03 - az))
+        zf = lambda xx: az + up + sl * (xx - 0.62 * tip)  # (the arm's height at a distance out: flat unless sloped)
         hx = wr + 0.3 * (tip - wr)
         bones.update({f"upperarm.{side}": (V(sg * sh, 0, zf(sh)), V(sg * el, 0, zf(el))),
                       f"lowerarm.{side}": (V(sg * el, 0, zf(el)), V(sg * wr, 0, zf(wr))),
@@ -1175,8 +1186,11 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_e
     rows = region.get("rows") or []
     near = min(rows, key=lambda r: abs(r[0] - cz), default=None)
     skin_w = (near[2] - near[1]) if near else region["width"]
-    w = float(np.clip(FACE_SKIN_WIDTH * skin_w, max(FACE_MIN_WIDTH * hw, FACE_MIN_OF_HEIGHT * H),
-                      max(FACE_CARD_WIDTH * hw, FACE_MIN_OF_HEIGHT * H))) * size_k
+    if on_front:  # (modelled spectacles: sized to sit in them, the size given per character)
+        w = float(np.clip(FACE_SKIN_WIDTH * skin_w, max(FACE_MIN_WIDTH * hw, FACE_MIN_OF_HEIGHT * H),
+                          max(FACE_CARD_WIDTH * hw, FACE_MIN_OF_HEIGHT * H))) * size_k
+    else:
+        w = min(FACE_COVER * hw, FACE_COVER_SKIN * skin_w)
     # the hairline above the eyes: going up from the eye line at each eye, the first point where hair (a brim, a
     # band) is in front of the skin
     def hairline(width):
@@ -1208,9 +1222,8 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_e
         room = lambda width: hl - 0.02 * H - EYE_REACH * width  # where the eye line can be at most
         if cz > room(w):  # first lower the face, not below EYE_FLOOR
             cz = max(room(w), chin + EYE_FLOOR * H)
-        if cz > room(w):  # then make it smaller
-            w = max((hl - 0.02 * H - cz) / EYE_REACH, 0.8 * w)
-    if not fixed:  # the mouth stays above the chin (a face asked to sit lower keeps at least 90% of its size)
+        # (never smaller: the face keeps its 80%; the fringe mask never hides the eyes)
+    if not fixed and on_front:  # the mouth stays above the chin (glasses faces; the others keep their 80%)
         w = max(min(w, (cz - chin - 0.02 * H) / MOUTH_DROP), 0.9 * w if lift_k < 0 else 0.0)
     # the head's centre: behind the front of the face at eye level by about half the head's width
     hs = tex.hits(Vector((cx, -50.0, cz)), Vector((0, 1, 0)), most=1)
@@ -1876,13 +1889,17 @@ def head_owns_above_chin(body, chin, j, s):
     up as fins when the arms came down, the owner, 7 Dec: "take all the hand"): out past the shoulders and no higher
     than the arm's top, a vertex is the arm's. Returns how many vertices changed."""
     head = body.vertex_groups.get("head")
-    arm_top = (j["arm_z"] + max(0.75 * j.get("arm_thick", 0.06), 0.075)) * s  # (a wide sleeve is thicker than the hand)
-    shoulder = j["shoulder_x"] * s
+    arm_top = (j["arm_z"] + max(1.0 * j.get("arm_thick", 0.06), 0.075)) * s  # (a wide sleeve is thicker than the hand: Akane)
+    shoulder = j.get("torso_x", j["shoulder_x"]) * s
     changed = 0
     for vv in body.data.vertices:
         if vv.co.z <= chin or head is None:
             continue
-        if abs(vv.co.x) > shoulder and vv.co.z < arm_top:
+        if abs(vv.co.x) > shoulder and vv.co.z < arm_top:  # the arm's only: no share of the head (Akane's sleeve
+            if any(g.group == head.index for g in vv.groups):  # tops stayed up as a point by her neck, 7 Dec)
+                head.remove([vv.index])
+                if not any(g.weight > 0.0 for g in vv.groups):
+                    body.vertex_groups["upperarm." + ("r" if vv.co.x < 0 else "l")].add([vv.index], 1.0, "REPLACE")
             continue
         others = [g.group for g in vv.groups if g.group != head.index and g.weight > 0.0]
         for gi in others:
@@ -1892,13 +1909,14 @@ def head_owns_above_chin(body, chin, j, s):
     return changed
 
 
-def sleeves_follow_arms(body, j, s, depth=1.0):
+def sleeves_follow_arms(body, j, s, depth=1.0, squeeze=True):
     """Wide sleeves hanging under the arm (Ponkichi's coat, the owner, 7 Dec: "arms problem"): bone heat gave their
     lower part to the body, and they stayed out as stiff panels. Everything out past the shoulder within the sleeve's
     height band goes to the arm bones only, by how far out it is. Returns how many vertices changed."""
     groups = {g.name: g for g in body.vertex_groups}
-    sh, wr, tip = j["shoulder_x"] * s, j["wrist_x"] * s, j["tip"] * s
-    el = sh + 0.5 * (wr - sh)
+    sh, wr, tip = j.get("torso_x", j["shoulder_x"]) * s, j["wrist_x"] * s, j["tip"] * s  # (sleeves begin at the torso)
+    j_sh = j["shoulder_x"] * s
+    el = j_sh + 0.5 * (wr - j_sh)  # (the elbow where the bones have it)
     top = min((j["arm_z"] + 1.8 * j["arm_thick"]) * s, j["neck_z"] * s)  # (never above the chin: hat brim, hair)
     low = max((j["arm_z"] - 2.2 * depth * j["arm_thick"]) * s, (j["hip_z"] + 0.05) * s)
     changed = 0
@@ -1908,7 +1926,7 @@ def sleeves_follow_arms(body, j, s, depth=1.0):
             continue
         # the sleeve's cross-section squeezed toward the arm (a huge square sleeve becomes a stiff panel sticking out
         # once the arm comes down), full size again at the shoulder joint
-        k = 0.4 + 0.6 * float(np.clip((sh * 1.5 - x) / (sh * 0.45), 0.0, 1.0))
+        k = 0.4 + 0.6 * float(np.clip((sh * 1.5 - x) / (sh * 0.45), 0.0, 1.0)) if squeeze else 1.0
         az = j["arm_z"] * s
         vv.co.z = az + (z - az) * k
         side = "r" if vv.co.x < 0 else "l"  # (its right at -X)
@@ -1936,7 +1954,7 @@ def wings_follow_chest(body, j, s, img):
             dark[loop.vertex_index] = True
     co = np.array([vv.co for vv in body.data.vertices])
     mid_y = np.median(co[:, 1])
-    sh, chin = j["shoulder_x"] * s, j["neck_z"] * s
+    sh, chin = j.get("torso_x", j["shoulder_x"]) * s, j["neck_z"] * s
     chest = body.vertex_groups.get("chest")
     changed = 0
     for vv in body.data.vertices:
@@ -1950,6 +1968,73 @@ def wings_follow_chest(body, j, s, img):
         chest.add([vv.index], 1.0, "REPLACE")
         changed += 1
     return changed
+
+
+def only_bone(body, verts, bone):
+    """These vertices follow one bone only."""
+    group = body.vertex_groups.get(bone) or body.vertex_groups.new(name=bone)
+    for i in verts:
+        for gi in [g.group for g in body.data.vertices[i].groups]:
+            body.vertex_groups[gi].remove([i])
+        group.add([i], 1.0, "REPLACE")
+
+
+def move_prop(body, prop, j, s):
+    """A prop Tripo laid on the ground beside the feet (the owner, 7 Dec: Ao's club "on his back, not on the ground",
+    Nurarihyon's pipe "in his hand"): the vertices in its box (fractions of the height: x from, x to, z to) moved to
+    the back (stood up at a slant behind the chest, following the chest) or into the right hand (following it).
+    Returns (vertices, bone) for the weights once the skeleton is on."""
+    where, x0, x1, z1 = prop
+    vs = [vv for vv in body.data.vertices if x0 * s <= vv.co.x <= x1 * s and vv.co.z <= z1 * s]
+    if not vs:
+        return None
+    ids = {vv.index for vv in vs}
+    co = np.array([vv.co for vv in vs])
+    mid = (co.max(axis=0) + co.min(axis=0)) / 2
+    rest = np.array([vv.co for vv in body.data.vertices if vv.index not in ids])
+    if where == "back":
+        from mathutils import Matrix
+        zc = 0.45 * j["top"] * s
+        band = rest[np.abs(rest[:, 2] - zc) < 0.06 * s]
+        back = band[:, 1].max() if len(band) else 0.1 * s
+        turn = Matrix.Rotation(math.radians(62), 3, "Y")  # (the club lies along X: stood up at a slant)
+        target = Vector((0.0, back + 0.035 * s, zc))
+        bone = "chest"
+    else:
+        from mathutils import Matrix
+        turn = Matrix.Rotation(math.radians(90), 3, "Z")  # (the stem forward, out of the fist)
+        target = Vector((-(j["tip"] - 0.035) * s, -0.03 * s, (j["arm_z"] + 0.015) * s))
+        bone = "hand.r"
+    for vv in vs:
+        vv.co = target + turn @ (vv.co - Vector(mid))
+    body.data.update()
+    # (marked with a group: the mesh is reduced before the skeleton goes on, which renumbers the vertices)
+    body.vertex_groups.new(name="prop_piece").add(sorted(ids), 1.0, "REPLACE")
+    return bone
+
+
+def hair_follows_chest(body, j, s, img):
+    """Long locks over the shoulders (Akane, the owner, 7 Dec: the hair broke near her shoulders when the arms went
+    down): dark hair below the chin and inside the sleeves' reach follows the chest, not the arms."""
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = body.data.uv_layers.active.data
+    dark = np.zeros(len(body.data.vertices), dtype=bool)
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        c = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
+        if c.max() < 0.3:
+            dark[loop.vertex_index] = True
+    sh, chin = j.get("torso_x", j["shoulder_x"]) * s, j["neck_z"] * s
+    chest = body.vertex_groups.get("chest")
+    mid_y = float(np.median([vv.co.y for vv in body.data.vertices]))
+    ids = [vv.index for vv in body.data.vertices if dark[vv.index] and vv.co.z < chin and vv.co.z > (j["arm_z"] - 0.2) * s
+           and (abs(vv.co.x) < 2.0 * sh or (vv.co.y > mid_y and abs(vv.co.x) < 0.6 * j["tip"] * s))]  # (and the back hair)
+    for i in ids:
+        for gi in [g.group for g in body.data.vertices[i].groups]:
+            body.vertex_groups[gi].remove([i])
+        chest.add([i], 1.0, "REPLACE")
+    return len(ids)
 
 
 def heads_tall(j, crown=None):
@@ -2076,18 +2161,23 @@ def build(cid):
     hgt = co[:, 2].max()
     norm = co / hgt
     j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
-                cfg.get("arms_below"), cfg.get("arms_front", False), cfg.get("shoulder"), cid[0] == "y")
+                cfg.get("arms_below"), cfg.get("arms_front", False), cfg.get("shoulder"), cid[0] == "y" or cfg.get("waist_shoulder", False))
+    # the arms' slope only where given (the owner, 7 Dec: the measured slope read kimono sleeves as raised arms)
+    j["arm_slope"] = float(cfg.get("arm_slope", 0.0))
     if cfg.get("reach"):  # (the hands' and wrists' reach measured by eye: wings past the hands fooled the measure)
         j["tip"], j["wrist_x"] = cfg["reach"]
-        j["arm_slope"] = 0.0
     rep["raw"]["pose"] = pose_name(j)
     # normalise: hips where the shared skeleton's are (its poses are written for them), feet at 0, centred
     s = hb.HIP_UP * U / j["hip_z"]
     raw = np.array([vv.co for vv in body.data.vertices])
     centre = np.array([(raw[:, 0].max() + raw[:, 0].min()) / 2, (raw[:, 1].max() + raw[:, 1].min()) / 2, raw[:, 2].min()])
+    if cfg.get("prop"):  # (a prop lying on the ground beside the feet is left out of the centring)
+        up = raw[:, 2] > raw[:, 2].min() + 0.15 * hgt
+        centre[0] = (raw[up, 0].max() + raw[up, 0].min()) / 2
     for vv, c in zip(body.data.vertices, raw):
         vv.co = Vector((c - centre) / hgt * s)
     body.data.update()
+    prop = move_prop(body, cfg["prop"], j, s) if cfg.get("prop") else None
     # texture: colour only, 1024 px, painted features off the face where needed
     img.scale(TEXTURE_SIZE, TEXTURE_SIZE)
     img.filepath_raw = os.path.abspath(os.path.join(WORK.format(id=cid), f"{cid}_colour.png"))
@@ -2120,7 +2210,7 @@ def build(cid):
         img = bpy.data.images.load(path)
         img.reload()
         tex = Texels(body, img)
-    elif region and not cfg.get("no_face"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
+    elif region and not cfg.get("no_face") and not cfg.get("no_repaint"):  # the cheeks one even skin colour (the owner, 7 Dec: "something scratches
         # the cheeks and under them": brown blotches from the repaint and Tripo's painted lines)
         flatten_face(body, tex, region, path, "cheeks")
         img = bpy.data.images.load(path)
@@ -2149,7 +2239,15 @@ def build(cid):
     if cfg.get("wings"):
         rep["wing_vertices"] = wings_follow_chest(body, j, s, img)
     if cfg.get("sleeves"):
-        rep["sleeve_vertices"] = sleeves_follow_arms(body, j, s, float(cfg["sleeves"]))
+        rep["sleeve_vertices"] = sleeves_follow_arms(body, j, s, float(cfg["sleeves"]), cfg.get("squeeze", True))
+    if cfg.get("hair_locks"):
+        rep["hair_lock_vertices"] = hair_follows_chest(body, j, s, img)
+    if prop:
+        pg = body.vertex_groups.get("prop_piece")
+        ids = [vv.index for vv in body.data.vertices if any(g.group == pg.index and g.weight > 0.5 for g in vv.groups)]
+        only_bone(body, ids, prop)
+        body.vertex_groups.remove(pg)
+        rep["prop_vertices"] = len(ids)
     rep["vertex_groups"] = len(body.vertex_groups)
     unweighted = sum(1 for vv in body.data.vertices if not any(g.weight > 0.01 for g in vv.groups))
     rep["unweighted_vertices"] = unweighted
@@ -2379,7 +2477,7 @@ def import_report(cid):
     co[:, 2] -= co[:, 2].min()
     norm = co / co[:, 2].max()
     j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
-                CAST[cid].get("arms_below"), CAST[cid].get("arms_front", False), CAST[cid].get("shoulder"), cid[0] == "y")
+                CAST[cid].get("arms_below"), CAST[cid].get("arms_front", False), CAST[cid].get("shoulder"), cid[0] == "y" or CAST[cid].get("waist_shoulder", False))
     rep["raw"]["pose"] = pose_name(j)
     img = colour_texture(body)
     if img is not None:

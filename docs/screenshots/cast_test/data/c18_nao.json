@@ -48,6 +48,7 @@
    0.71,
    0.514
   ],
+  "beard": false,
   "head_height": 0.7878,
   "head_width": 0.787
  },
@@ -55,7 +56,9 @@
   "tip": 0.415,
   "arm_z": 0.649,
   "arm_thick": 0.096,
-  "shoulder_x": 0.082,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.059,
+  "torso_x": 0.097,
   "wrist_x": 0.379,
   "neck_z": 0.714,
   "hip_z": 0.338,
@@ -66,6 +69,7 @@
   "arm_drop_deg": 16.1,
   "crown_at": null,
   "beard": false,
+  "skin_any": false,
   "skin": [
    0.992,
    0.71,
@@ -175,7 +179,7 @@
   ]
  ],
  "triangles": 5000,
- "head_fixed_vertices": 704,
+ "head_fixed_vertices": 706,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
@@ -210,56 +214,56 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 1.288,
-   "squash_p1": 0.771,
+   "stretch_p99": 1.186,
+   "squash_p1": 0.656,
    "worst": [
-    0.29,
+    0.06,
     "upperarm.r"
    ],
    "lowest_point_m": -0.0036
   },
   "walk": {
-   "stretch_p99": 1.311,
-   "squash_p1": 0.72,
+   "stretch_p99": 1.232,
+   "squash_p1": 0.646,
    "worst": [
-    0.18,
-    "upperarm.l"
+    0.13,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0077
   },
   "sit": {
-   "stretch_p99": 1.378,
-   "squash_p1": 0.528,
+   "stretch_p99": 1.336,
+   "squash_p1": 0.485,
    "worst": [
-    0.21,
+    0.17,
     "upperarm.l"
    ],
    "lowest_point_m": -0.0
   },
   "wave": {
-   "stretch_p99": 1.22,
-   "squash_p1": 0.813,
+   "stretch_p99": 1.25,
+   "squash_p1": 0.754,
    "worst": [
-    0.35,
+    0.13,
     "upperarm.l"
    ],
    "lowest_point_m": -0.0036
   },
   "look": {
-   "stretch_p99": 1.315,
-   "squash_p1": 0.704,
+   "stretch_p99": 1.21,
+   "squash_p1": 0.595,
    "worst": [
-    0.21,
-    "upperarm.l"
+    0.14,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0036
   },
   "buy": {
-   "stretch_p99": 1.295,
-   "squash_p1": 0.686,
+   "stretch_p99": 1.251,
+   "squash_p1": 0.657,
    "worst": [
-    0.09,
-    "upperarm.l"
+    0.19,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0036
   },
@@ -488,7 +492,7 @@
   1024
  ],
  "face": {
-  "width_m": 0.6689,
+  "width_m": 0.6296,
   "centre": [
    0.0,
    2.141

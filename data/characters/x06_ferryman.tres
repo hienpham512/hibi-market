@@ -16,5 +16,5 @@ face_atlas = ExtResource("3_face")
 special_face = &"NEUTRAL"
 effects = PackedStringArray("glow", "hood_glow")
 walk_speed_m_s = 0.527
-seat_height_m = 0.035
+seat_height_m = 0.031
 head_scale = 1.15

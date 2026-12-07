@@ -48,6 +48,7 @@
    0.725,
    0.533
   ],
+  "beard": false,
   "head_height": 1.3514,
   "head_width": 1.5008
  },
@@ -55,7 +56,9 @@
   "tip": 0.386,
   "arm_z": 0.56,
   "arm_thick": 0.043,
-  "shoulder_x": 0.096,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.076,
+  "torso_x": 0.124,
   "wrist_x": 0.342,
   "neck_z": 0.577,
   "hip_z": 0.291,
@@ -66,6 +69,7 @@
   "arm_drop_deg": 5.5,
   "crown_at": null,
   "beard": false,
+  "skin_any": false,
   "skin": [
    0.949,
    0.725,
@@ -175,9 +179,9 @@
   ]
  ],
  "triangles": 4500,
- "head_fixed_vertices": 875,
+ "head_fixed_vertices": 907,
  "vertex_groups": 20,
- "unweighted_vertices": 0,
+ "unweighted_vertices": 11,
  "bones": 20,
  "face_triangles": 512,
  "walk_planned_speed_units": 1.0338,
@@ -210,55 +214,55 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 1.207,
-   "squash_p1": 0.743,
+   "stretch_p99": 1.491,
+   "squash_p1": 0.7,
    "worst": [
-    0.12,
-    "upperarm.l"
+    7.42,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0024
   },
   "walk": {
-   "stretch_p99": 1.257,
-   "squash_p1": 0.701,
+   "stretch_p99": 1.565,
+   "squash_p1": 0.665,
    "worst": [
-    0.04,
-    "upperarm.l"
+    10.95,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0054
   },
   "sit": {
-   "stretch_p99": 1.474,
-   "squash_p1": 0.576,
+   "stretch_p99": 1.719,
+   "squash_p1": 0.559,
    "worst": [
-    0.16,
+    9.89,
     "upperarm.r"
    ],
    "lowest_point_m": 0.0
   },
   "wave": {
-   "stretch_p99": 1.21,
-   "squash_p1": 0.82,
+   "stretch_p99": 1.396,
+   "squash_p1": 0.765,
    "worst": [
-    0.12,
+    5.66,
     "upperarm.l"
    ],
    "lowest_point_m": -0.0024
   },
   "look": {
-   "stretch_p99": 1.251,
-   "squash_p1": 0.724,
+   "stretch_p99": 1.658,
+   "squash_p1": 0.675,
    "worst": [
-    0.19,
-    "chest"
+    12.13,
+    "upperarm.r"
    ],
    "lowest_point_m": -0.0024
   },
   "buy": {
-   "stretch_p99": 1.23,
-   "squash_p1": 0.763,
+   "stretch_p99": 1.622,
+   "squash_p1": 0.679,
    "worst": [
-    0.25,
+    11.91,
     "upperarm.r"
    ],
    "lowest_point_m": -0.0024
@@ -488,7 +492,7 @@
   1024
  ],
  "face": {
-  "width_m": 1.2757,
+  "width_m": 1.2006,
   "centre": [
    0.0,
    2.1402

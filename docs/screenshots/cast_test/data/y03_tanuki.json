@@ -56,8 +56,9 @@
   "tip": 0.409,
   "arm_z": 0.529,
   "arm_thick": 0.099,
-  "arm_slope": 0.464,
-  "shoulder_x": 0.11,
+  "arm_slope": 0.0,
+  "shoulder_x": 0.09,
+  "torso_x": 0.13,
   "wrist_x": 0.381,
   "neck_z": 0.593,
   "hip_z": 0.275,
@@ -178,16 +179,16 @@
   ]
  ],
  "triangles": 4999,
- "head_fixed_vertices": 1079,
- "sleeve_vertices": 378,
+ "head_fixed_vertices": 954,
+ "sleeve_vertices": 346,
  "vertex_groups": 20,
  "unweighted_vertices": 0,
  "bones": 20,
  "walk_planned_speed_units": 1.0181,
  "female": false,
  "ground_fix_units": {
-  "sit": 0.2129,
-  "sit_ground": 0.3662
+  "sit": 0.2583,
+  "sit_ground": 0.3927
  },
  "head": {
   "scale": 0.85,
@@ -213,55 +214,55 @@
  ],
  "checks": {
   "idle": {
-   "stretch_p99": 7.274,
-   "squash_p1": 0.534,
+   "stretch_p99": 3.237,
+   "squash_p1": 0.759,
    "worst": [
-    54.65,
-    "head"
+    17.87,
+    "lowerarm.r"
    ],
    "lowest_point_m": 0.0118
   },
   "walk": {
-   "stretch_p99": 8.316,
-   "squash_p1": 0.511,
+   "stretch_p99": 3.612,
+   "squash_p1": 0.69,
    "worst": [
-    64.19,
+    23.96,
     "head"
    ],
    "lowest_point_m": -0.0019
   },
   "sit": {
-   "stretch_p99": 7.426,
-   "squash_p1": 0.491,
+   "stretch_p99": 3.029,
+   "squash_p1": 0.496,
    "worst": [
-    58.72,
-    "head"
+    18.79,
+    "lowerarm.r"
    ],
-   "lowest_point_m": 0.0
+   "lowest_point_m": -0.0
   },
   "wave": {
-   "stretch_p99": 4.141,
-   "squash_p1": 0.704,
+   "stretch_p99": 2.838,
+   "squash_p1": 0.818,
    "worst": [
-    54.3,
+    17.14,
     "head"
    ],
    "lowest_point_m": 0.0118
   },
   "look": {
-   "stretch_p99": 7.756,
-   "squash_p1": 0.63,
+   "stretch_p99": 3.575,
+   "squash_p1": 0.673,
    "worst": [
-    56.98,
-    "head"
+    18.34,
+    "lowerarm.r"
    ],
    "lowest_point_m": 0.0118
   },
   "buy": {
-   "stretch_p99": 6.517,
-   "squash_p1": 0.601,
+   "stretch_p99": 3.448,
+   "squash_p1": 0.529,
    "worst": [
-    44.8,
+    17.84,
     "head"
    ],
    "lowest_point_m": 0.0118
@@ -478,8 +479,8 @@
    "lift_m": 0.0412,
    "lowest_m": -0.0032
   },
-  "seat_m": 0.157,
-  "sit_hips_m": 0.262
+  "seat_m": 0.159,
+  "sit_hips_m": 0.282
  },
  "bone_pictures": [
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/y03_tanuki/work/y03_tanuki_bones_front.png",

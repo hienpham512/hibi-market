@@ -414,3 +414,12 @@ Kurobane's wings fooled the arm length), `keep_head` (Koma, Kappa-kun, Tama-neko
 one bone left every other old weight behind (wings, sleeves). A face moved lower keeps 90% of its size. Painted brows
 are dropped where the model has its own (Hiro, Ume, Tama, Iwao, Okane, Ishida); the geta gets a face.
 (The owner for what; Claude for how.)
+Round 2 (7 Dec, the owner's second review): the shoulder joint sits near the neck for everyone (0.7 × the waist's
+half-width, 0.05–0.09 of the height: "the problem comes from putting the shoulder too far from the neck"), the arm
+line a little above the arm's middle (SHOULDER_UP) so wide sleeves drape instead of making a shelf; sleeves, wings,
+locks and the head pass use the torso's edge (`torso_x`), not the joint. The measured arm slope is gone (it read
+kimono sleeves as raised arms: Ponkichi, Yuki, Tsuru, Byakko); only Kappa-kun's is set by hand. Every face card is
+80% of the head's front width (at most 1.5 × the bare skin; glasses faces keep their own size) and never shrinks
+("the face needs to cover 80% of the front head"). Bearded characters have no mouth. Props Tripo laid on the ground
+move onto the character (`prop`: Ao's club on his back, Nurarihyon's pipe in his hand). Tsuru's sleeves follow her
+arms unsqueezed; Akane's locks and back hair follow the chest; Kame's and Yuki's face-skin repaint is off.

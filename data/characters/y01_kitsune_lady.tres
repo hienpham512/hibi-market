@@ -17,5 +17,5 @@ special_face = &"HAPPY"
 effects = PackedStringArray("glow", "foxfire")
 glow_color = Color(0.78, 0.9, 1.0, 1)
 walk_speed_m_s = 0.408
-seat_height_m = 0.117
+seat_height_m = 0.086
 head_scale = 0.85
