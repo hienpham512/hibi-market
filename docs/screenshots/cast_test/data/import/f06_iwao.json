@@ -1,0 +1,64 @@
+{
+ "id": "f06_iwao",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9486,
+  "materials": [
+   "tripo_mat_d7499e04-41e3-4d22-b978-2832ece2eb1a"
+  ],
+  "textures": {
+   "NormalGL_b2b3b7f9-2d3a-426d-97f0-f47ccb5015bc": [
+    4096,
+    4096
+   ],
+   "tripo_image_d7499e04-41e3-4d22-b978-2832ece2eb1a_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_d7499e04-41e3-4d22-b978-2832ece2eb1a_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9529,
+  "vertices_split": 6799,
+  "vertices": 4691,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.292,
+   "bottom_depth": 0.132,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 1.03 of the height)",
+  "heads_tall": 3.97
+ },
+ "face_region_found": true,
+ "class": "big_adult",
+ "joints": {
+  "tip": 0.516,
+  "arm_z": 0.63,
+  "arm_thick": 0.093,
+  "shoulder_x": 0.154,
+  "wrist_x": 0.464,
+  "neck_z": 0.748,
+  "hip_z": 0.328,
+  "crotch": 0.15,
+  "foot_x": 0.111,
+  "toe_y": -0.103,
+  "top": 1.0,
+  "arm_drop_deg": 8.4,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.937,
+   0.686,
+   0.498
+  ]
+ }
+}

@@ -1,21 +1,21 @@
 {
   "baseline": {
-    "avg_fps": 61.9,
-    "avg_ms": 16.15,
-    "frames": 496,
-    "p99_ms": 16.67,
-    "worst_ms": 17.01
+    "avg_fps": 94.7,
+    "avg_ms": 10.56,
+    "frames": 759,
+    "p99_ms": 13.64,
+    "worst_ms": 13.83
   },
   "customers_baseline": 30,
   "customers_stress": 54,
   "note": "measured with the Godot editor open on the same Mac",
   "renderer": "Apple M4 (Apple9)",
   "stress": {
-    "avg_fps": 59.4,
-    "avg_ms": 16.84,
-    "frames": 476,
-    "p99_ms": 20.34,
-    "worst_ms": 23.52
+    "avg_fps": 90.2,
+    "avg_ms": 11.08,
+    "frames": 722,
+    "p99_ms": 11.67,
+    "worst_ms": 12.71
   },
   "window": [
     960.0,

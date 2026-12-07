@@ -1,0 +1,507 @@
+{
+ "id": "s02_momo",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9916,
+  "materials": [
+   "tripo_mat_34fffc1b-c95c-4b0b-bb23-215c8779bfff"
+  ],
+  "textures": {
+   "NormalGL_c6b1e2ed-d8e6-4d03-ad4e-e0f72f65545f": [
+    4096,
+    4096
+   ],
+   "tripo_image_34fffc1b-c95c-4b0b-bb23-215c8779bfff_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_34fffc1b-c95c-4b0b-bb23-215c8779bfff_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9809,
+  "vertices_split": 6442,
+  "vertices": 4952,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.135,
+   "bottom_depth": 0.12,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.77 of the height)",
+  "heads_tall": 3.45
+ },
+ "face_region": {
+  "width": 0.6786,
+  "chin": 1.9534,
+  "cx": 0.0,
+  "top": 2.2948,
+  "skin_ref": [
+   0.969,
+   0.761,
+   0.592
+  ],
+  "head_height": 0.7979,
+  "head_width": 0.7379
+ },
+ "joints": {
+  "tip": 0.387,
+  "arm_z": 0.65,
+  "arm_thick": 0.059,
+  "shoulder_x": 0.074,
+  "wrist_x": 0.351,
+  "neck_z": 0.71,
+  "hip_z": 0.338,
+  "crotch": 0.19,
+  "foot_x": 0.033,
+  "toe_y": -0.112,
+  "top": 1.0,
+  "arm_drop_deg": 9.8,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.969,
+   0.761,
+   0.592
+  ]
+ },
+ "palette": [
+  [
+   0.882,
+   0.833,
+   0.774
+  ],
+  [
+   0.96,
+   0.93,
+   0.86
+  ],
+  [
+   0.962,
+   0.925,
+   0.864
+  ],
+  [
+   0.901,
+   0.866,
+   0.813
+  ],
+  [
+   0.881,
+   0.809,
+   0.715
+  ],
+  [
+   0.792,
+   0.163,
+   0.326
+  ],
+  [
+   0.836,
+   0.597,
+   0.435
+  ],
+  [
+   0.966,
+   0.751,
+   0.585
+  ],
+  [
+   0.932,
+   0.896,
+   0.839
+  ],
+  [
+   0.92,
+   0.847,
+   0.634
+  ],
+  [
+   0.959,
+   0.861,
+   0.675
+  ],
+  [
+   0.889,
+   0.849,
+   0.798
+  ],
+  [
+   0.909,
+   0.879,
+   0.824
+  ],
+  [
+   0.641,
+   0.395,
+   0.201
+  ],
+  [
+   0.899,
+   0.691,
+   0.524
+  ],
+  [
+   0.555,
+   0.16,
+   0.127
+  ],
+  [
+   0.711,
+   0.471,
+   0.279
+  ],
+  [
+   0.988,
+   0.918,
+   0.716
+  ],
+  [
+   0.987,
+   0.786,
+   0.624
+  ],
+  [
+   0.939,
+   0.865,
+   0.757
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 721,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.071,
+ "female": true,
+ "ground_fix_units": {
+  "sit": 0.1491,
+  "sit_ground": 0.0959
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.753,
+  "clamped": true,
+  "heads_tall_after": 3.88,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_8_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_9_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_10_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_11_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_12_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_13_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_14_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_15_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_pose_16_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.289,
+   "squash_p1": 0.786,
+   "worst": [
+    0.22,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0038
+  },
+  "walk": {
+   "stretch_p99": 1.364,
+   "squash_p1": 0.718,
+   "worst": [
+    0.06,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0026
+  },
+  "sit": {
+   "stretch_p99": 1.371,
+   "squash_p1": 0.528,
+   "worst": [
+    0.09,
+    "upperleg.l"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.223,
+   "squash_p1": 0.8,
+   "worst": [
+    0.22,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0038
+  },
+  "look": {
+   "stretch_p99": 1.324,
+   "squash_p1": 0.666,
+   "worst": [
+    0.06,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0038
+  },
+  "buy": {
+   "stretch_p99": 1.341,
+   "squash_p1": 0.676,
+   "worst": [
+    0.05,
+    "lowerarm.l"
+   ],
+   "lowest_point_m": -0.0038
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0302,
+     -0.0007
+    ],
+    [
+     0.0631,
+     0.0007
+    ],
+    [
+     0.0957,
+     0.0063
+    ],
+    [
+     0.0837,
+     0.0167
+    ],
+    [
+     0.0718,
+     0.028
+    ],
+    [
+     0.0222,
+     0.0334
+    ],
+    [
+     -0.0262,
+     0.0457
+    ],
+    [
+     -0.0781,
+     0.0378
+    ],
+    [
+     -0.1322,
+     0.0381
+    ],
+    [
+     -0.1769,
+     0.0169
+    ],
+    [
+     -0.2231,
+     0.0068
+    ],
+    [
+     -0.2428,
+     0.0034
+    ],
+    [
+     -0.2612,
+     0.0039
+    ],
+    [
+     -0.2378,
+     -0.0006
+    ],
+    [
+     -0.2125,
+     0.0005
+    ],
+    [
+     -0.1886,
+     0.0001
+    ],
+    [
+     -0.1646,
+     -0.0004
+    ],
+    [
+     -0.1417,
+     -0.0014
+    ],
+    [
+     -0.1186,
+     -0.0014
+    ],
+    [
+     -0.0956,
+     -0.0025
+    ],
+    [
+     -0.0726,
+     -0.0022
+    ],
+    [
+     -0.0496,
+     -0.003
+    ],
+    [
+     -0.0266,
+     -0.0024
+    ],
+    [
+     0.0023,
+     -0.0034
+    ],
+    [
+     0.0302,
+     -0.0007
+    ]
+   ],
+   "r": [
+    [
+     -0.2584,
+     0.0031
+    ],
+    [
+     -0.2349,
+     -0.0011
+    ],
+    [
+     -0.2096,
+     0.0003
+    ],
+    [
+     -0.1856,
+     -0.0
+    ],
+    [
+     -0.1616,
+     -0.0009
+    ],
+    [
+     -0.1386,
+     -0.002
+    ],
+    [
+     -0.1156,
+     -0.0019
+    ],
+    [
+     -0.0926,
+     -0.0029
+    ],
+    [
+     -0.0695,
+     -0.0026
+    ],
+    [
+     -0.0465,
+     -0.0034
+    ],
+    [
+     -0.0235,
+     -0.0028
+    ],
+    [
+     0.0053,
+     -0.0038
+    ],
+    [
+     0.0333,
+     -0.0012
+    ],
+    [
+     0.066,
+     0.0002
+    ],
+    [
+     0.0985,
+     0.0057
+    ],
+    [
+     0.0865,
+     0.0161
+    ],
+    [
+     0.0746,
+     0.0274
+    ],
+    [
+     0.0251,
+     0.033
+    ],
+    [
+     -0.0232,
+     0.0454
+    ],
+    [
+     -0.0751,
+     0.0378
+    ],
+    [
+     -0.1292,
+     0.0382
+    ],
+    [
+     -0.1739,
+     0.017
+    ],
+    [
+     -0.2202,
+     0.0064
+    ],
+    [
+     -0.24,
+     0.0027
+    ],
+    [
+     -0.2584,
+     0.0031
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.549,
+   "slip_m_s": 0.238,
+   "lift_m": 0.0492,
+   "lowest_m": -0.0038
+  },
+  "seat_m": 0.177,
+  "sit_hips_m": 0.267
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s02_momo/work/s02_momo_bones_side.png"
+ ],
+ "glb": "assets/models/characters/s02_momo/char_seller_s02_momo.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.6272,
+  "centre": [
+   0.0,
+   2.1369
+  ]
+ },
+ "model_height_units": 2.7512,
+ "name": "Momo",
+ "role": "Sweets stall (kanmidokoro)"
+}

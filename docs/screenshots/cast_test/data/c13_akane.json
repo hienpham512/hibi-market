@@ -43,6 +43,11 @@
   "chin": 2.0422,
   "cx": -0.0106,
   "top": 2.7523,
+  "skin_ref": [
+   0.933,
+   0.796,
+   0.631
+  ],
   "head_height": 1.1279,
   "head_width": 1.109
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c13_akane/work/c13_akane_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -227,7 +234,7 @@
     0.03,
     "upperleg.l"
    ],
-   "lowest_point_m": 0.0
+   "lowest_point_m": -0.0
   },
   "wave": {
    "stretch_p99": 1.541,
@@ -299,7 +306,7 @@
      0.0162
     ],
     [
-     -0.2128,
+     -0.2127,
      0.0099
     ],
     [
@@ -315,7 +322,7 @@
      0.0048
     ],
     [
-     -0.2034,
+     -0.2033,
      0.002
     ],
     [
@@ -381,7 +388,7 @@
      -0.0029
     ],
     [
-     -0.1436,
+     -0.1435,
      -0.0042
     ],
     [
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.9427,
+  "width_m": 0.7925,
   "centre": [
    -0.0106,
-   2.3467
+   2.3617
   ]
  },
  "model_height_units": 3.1701,

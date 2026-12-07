@@ -1,0 +1,502 @@
+{
+ "id": "f02_ume",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9424,
+  "materials": [
+   "tripo_mat_39e35c5c-47b6-4252-8eb2-201506ac3644"
+  ],
+  "textures": {
+   "NormalGL_d4014ec1-f619-445b-a8c3-d573a87c4cd4": [
+    4096,
+    4096
+   ],
+   "tripo_image_39e35c5c-47b6-4252-8eb2-201506ac3644_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_39e35c5c-47b6-4252-8eb2-201506ac3644_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9806,
+  "vertices_split": 6989,
+  "vertices": 4648,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.236,
+   "bottom_depth": 0.101,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.89 of the height)",
+  "heads_tall": 3.94
+ },
+ "face_region": {
+  "width": 0.7372,
+  "chin": 1.8671,
+  "cx": 0.0,
+  "top": 2.2716,
+  "skin_ref": [
+   0.882,
+   0.69,
+   0.565
+  ],
+  "head_height": 0.6355,
+  "head_width": 0.7858
+ },
+ "joints": {
+  "tip": 0.443,
+  "arm_z": 0.615,
+  "arm_thick": 0.041,
+  "shoulder_x": 0.15,
+  "wrist_x": 0.399,
+  "neck_z": 0.642,
+  "hip_z": 0.32,
+  "crotch": 0.175,
+  "foot_x": 0.09,
+  "toe_y": -0.067,
+  "top": 1.0,
+  "arm_drop_deg": 9.4,
+  "crown_at": 0.86,
+  "beard": false,
+  "skin": [
+   0.882,
+   0.69,
+   0.565
+  ]
+ },
+ "palette": [
+  [
+   0.122,
+   0.099,
+   0.077
+  ],
+  [
+   0.354,
+   0.35,
+   0.369
+  ],
+  [
+   0.649,
+   0.482,
+   0.231
+  ],
+  [
+   0.44,
+   0.221,
+   0.13
+  ],
+  [
+   0.217,
+   0.227,
+   0.279
+  ],
+  [
+   0.654,
+   0.23,
+   0.18
+  ],
+  [
+   0.196,
+   0.2,
+   0.245
+  ],
+  [
+   0.268,
+   0.279,
+   0.331
+  ],
+  [
+   0.816,
+   0.684,
+   0.379
+  ],
+  [
+   0.161,
+   0.165,
+   0.211
+  ],
+  [
+   0.766,
+   0.615,
+   0.326
+  ],
+  [
+   0.236,
+   0.246,
+   0.305
+  ],
+  [
+   0.273,
+   0.514,
+   0.198
+  ],
+  [
+   0.868,
+   0.667,
+   0.541
+  ],
+  [
+   0.71,
+   0.555,
+   0.26
+  ],
+  [
+   0.631,
+   0.562,
+   0.485
+  ],
+  [
+   0.798,
+   0.754,
+   0.647
+  ],
+  [
+   0.179,
+   0.144,
+   0.118
+  ],
+  [
+   0.568,
+   0.385,
+   0.198
+  ],
+  [
+   0.915,
+   0.72,
+   0.618
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 649,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0576,
+ "female": true,
+ "ground_fix_units": {
+  "sit": 0.1737,
+  "sit_ground": 0.1579
+ },
+ "head": {
+  "scale": 0.904,
+  "wanted": 0.904,
+  "clamped": false,
+  "heads_tall_after": 4.25,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.554,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_8_work.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_9_work.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_10_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_pose_11_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.376,
+   "squash_p1": 0.625,
+   "worst": [
+    0.12,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0088
+  },
+  "walk": {
+   "stretch_p99": 1.528,
+   "squash_p1": 0.575,
+   "worst": [
+    0.13,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0079
+  },
+  "sit": {
+   "stretch_p99": 1.638,
+   "squash_p1": 0.541,
+   "worst": [
+    0.07,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.361,
+   "squash_p1": 0.749,
+   "worst": [
+    0.12,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0088
+  },
+  "look": {
+   "stretch_p99": 1.448,
+   "squash_p1": 0.668,
+   "worst": [
+    0.15,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0088
+  },
+  "buy": {
+   "stretch_p99": 1.447,
+   "squash_p1": 0.69,
+   "worst": [
+    0.14,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0088
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.082,
+     0.0017
+    ],
+    [
+     0.1148,
+     0.0058
+    ],
+    [
+     0.147,
+     0.0135
+    ],
+    [
+     0.1357,
+     0.023
+    ],
+    [
+     0.1243,
+     0.0336
+    ],
+    [
+     0.0736,
+     0.037
+    ],
+    [
+     0.024,
+     0.0481
+    ],
+    [
+     -0.0312,
+     0.039
+    ],
+    [
+     -0.0884,
+     0.0384
+    ],
+    [
+     -0.1362,
+     0.0197
+    ],
+    [
+     -0.186,
+     0.0142
+    ],
+    [
+     -0.2084,
+     0.0156
+    ],
+    [
+     -0.2294,
+     0.0218
+    ],
+    [
+     -0.2029,
+     0.0092
+    ],
+    [
+     -0.1747,
+     0.0026
+    ],
+    [
+     -0.1492,
+     0.0003
+    ],
+    [
+     -0.1237,
+     -0.0005
+    ],
+    [
+     -0.0994,
+     -0.0011
+    ],
+    [
+     -0.075,
+     -0.0013
+    ],
+    [
+     -0.0506,
+     -0.0027
+    ],
+    [
+     -0.0262,
+     -0.0028
+    ],
+    [
+     -0.0016,
+     -0.0038
+    ],
+    [
+     0.0228,
+     -0.0035
+    ],
+    [
+     0.0529,
+     -0.0027
+    ],
+    [
+     0.082,
+     0.0017
+    ]
+   ],
+   "r": [
+    [
+     -0.2233,
+     -0.005
+    ],
+    [
+     -0.1962,
+     -0.0061
+    ],
+    [
+     -0.1674,
+     -0.0004
+    ],
+    [
+     -0.1418,
+     -0.0002
+    ],
+    [
+     -0.1163,
+     -0.0007
+    ],
+    [
+     -0.092,
+     -0.0011
+    ],
+    [
+     -0.0677,
+     -0.0013
+    ],
+    [
+     -0.0434,
+     -0.0026
+    ],
+    [
+     -0.019,
+     -0.0027
+    ],
+    [
+     0.0056,
+     -0.0037
+    ],
+    [
+     0.03,
+     -0.0034
+    ],
+    [
+     0.0604,
+     -0.0026
+    ],
+    [
+     0.0896,
+     0.0018
+    ],
+    [
+     0.1225,
+     0.0059
+    ],
+    [
+     0.1548,
+     0.0137
+    ],
+    [
+     0.1435,
+     0.0232
+    ],
+    [
+     0.1322,
+     0.0339
+    ],
+    [
+     0.0815,
+     0.0373
+    ],
+    [
+     0.0318,
+     0.0486
+    ],
+    [
+     -0.0234,
+     0.0395
+    ],
+    [
+     -0.0807,
+     0.0387
+    ],
+    [
+     -0.1287,
+     0.0196
+    ],
+    [
+     -0.179,
+     0.0049
+    ],
+    [
+     -0.2018,
+     -0.0028
+    ],
+    [
+     -0.2233,
+     -0.005
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.585,
+   "slip_m_s": 0.207,
+   "lift_m": 0.0547,
+   "lowest_m": -0.0061
+  },
+  "seat_m": 0.214,
+  "sit_hips_m": 0.3
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f02_ume/work/f02_ume_bones_side.png"
+ ],
+ "glb": "assets/models/characters/f02_ume/char_farmer_f02_ume.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.582,
+  "centre": [
+   0.0,
+   2.0492
+  ]
+ },
+ "model_height_units": 2.9101,
+ "name": "Ume",
+ "role": "Rice paddy worker"
+}

@@ -1,0 +1,507 @@
+{
+ "id": "s06_masa",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9818,
+  "materials": [
+   "tripo_mat_3b79db04-a2ba-4654-8b98-731fffc2e811"
+  ],
+  "textures": {
+   "NormalGL_d323ca86-5468-487f-a735-8fc9cd694319": [
+    4096,
+    4096
+   ],
+   "tripo_image_3b79db04-a2ba-4654-8b98-731fffc2e811_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_3b79db04-a2ba-4654-8b98-731fffc2e811_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9809,
+  "vertices_split": 6383,
+  "vertices": 4889,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.248,
+   "bottom_depth": 0.141,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.86 of the height)",
+  "heads_tall": 3.54
+ },
+ "face_region": {
+  "width": 0.6032,
+  "chin": 1.9668,
+  "cx": -0.0,
+  "top": 2.2766,
+  "skin_ref": [
+   0.992,
+   0.749,
+   0.549
+  ],
+  "head_height": 0.7748,
+  "head_width": 0.7846
+ },
+ "joints": {
+  "tip": 0.428,
+  "arm_z": 0.652,
+  "arm_thick": 0.035,
+  "shoulder_x": 0.102,
+  "wrist_x": 0.392,
+  "neck_z": 0.717,
+  "hip_z": 0.339,
+  "crotch": 0.17,
+  "foot_x": 0.08,
+  "toe_y": -0.089,
+  "top": 1.0,
+  "arm_drop_deg": 8.7,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.992,
+   0.749,
+   0.549
+  ]
+ },
+ "palette": [
+  [
+   0.128,
+   0.121,
+   0.195
+  ],
+  [
+   0.15,
+   0.164,
+   0.327
+  ],
+  [
+   0.493,
+   0.439,
+   0.404
+  ],
+  [
+   0.113,
+   0.108,
+   0.114
+  ],
+  [
+   0.957,
+   0.802,
+   0.615
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.136,
+   0.117,
+   0.128
+  ],
+  [
+   0.17,
+   0.147,
+   0.157
+  ],
+  [
+   0.036,
+   0.047,
+   0.203
+  ],
+  [
+   0.355,
+   0.265,
+   0.124
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.109,
+   0.125,
+   0.291
+  ],
+  [
+   0.233,
+   0.206,
+   0.212
+  ],
+  [
+   0.12,
+   0.13,
+   0.2
+  ],
+  [
+   0.12,
+   0.13,
+   0.2
+  ],
+  [
+   0.101,
+   0.099,
+   0.098
+  ],
+  [
+   0.135,
+   0.109,
+   0.136
+  ],
+  [
+   0.067,
+   0.085,
+   0.272
+  ],
+  [
+   0.702,
+   0.642,
+   0.582
+  ],
+  [
+   0.276,
+   0.275,
+   0.399
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 893,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0718,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1645,
+  "sit_ground": 0.2403
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.781,
+  "clamped": true,
+  "heads_tall_after": 3.99,
+  "class_heads": 4.25
+ },
+ "class": "big_adult",
+ "height_m": 1.45,
+ "height_with_hat_m": 1.45,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_8_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_9_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_10_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_11_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_12_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_13_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_14_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_15_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_pose_16_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.29,
+   "squash_p1": 0.785,
+   "worst": [
+    4.2,
+    "head"
+   ],
+   "lowest_point_m": -0.01
+  },
+  "walk": {
+   "stretch_p99": 1.349,
+   "squash_p1": 0.714,
+   "worst": [
+    4.71,
+    "head"
+   ],
+   "lowest_point_m": -0.0158
+  },
+  "sit": {
+   "stretch_p99": 1.471,
+   "squash_p1": 0.549,
+   "worst": [
+    0.18,
+    "upperleg.l"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.249,
+   "squash_p1": 0.826,
+   "worst": [
+    4.18,
+    "head"
+   ],
+   "lowest_point_m": -0.01
+  },
+  "look": {
+   "stretch_p99": 1.387,
+   "squash_p1": 0.731,
+   "worst": [
+    5.03,
+    "head"
+   ],
+   "lowest_point_m": -0.01
+  },
+  "buy": {
+   "stretch_p99": 1.382,
+   "squash_p1": 0.721,
+   "worst": [
+    4.45,
+    "head"
+   ],
+   "lowest_point_m": -0.01
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0851,
+     0.0009
+    ],
+    [
+     0.1192,
+     0.0029
+    ],
+    [
+     0.1526,
+     0.009
+    ],
+    [
+     0.1407,
+     0.0196
+    ],
+    [
+     0.1288,
+     0.0312
+    ],
+    [
+     0.0766,
+     0.0365
+    ],
+    [
+     0.0252,
+     0.0488
+    ],
+    [
+     -0.0312,
+     0.0408
+    ],
+    [
+     -0.0898,
+     0.04
+    ],
+    [
+     -0.1391,
+     0.0177
+    ],
+    [
+     -0.1905,
+     0.003
+    ],
+    [
+     -0.214,
+     -0.0063
+    ],
+    [
+     -0.2361,
+     -0.0115
+    ],
+    [
+     -0.2081,
+     -0.0098
+    ],
+    [
+     -0.1784,
+     -0.0026
+    ],
+    [
+     -0.1521,
+     -0.0011
+    ],
+    [
+     -0.1258,
+     -0.0013
+    ],
+    [
+     -0.101,
+     -0.002
+    ],
+    [
+     -0.0762,
+     -0.0014
+    ],
+    [
+     -0.0513,
+     -0.002
+    ],
+    [
+     -0.0265,
+     -0.0014
+    ],
+    [
+     -0.0015,
+     -0.002
+    ],
+    [
+     0.0234,
+     -0.0014
+    ],
+    [
+     0.0548,
+     -0.002
+    ],
+    [
+     0.0851,
+     0.0009
+    ]
+   ],
+   "r": [
+    [
+     -0.23,
+     -0.0158
+    ],
+    [
+     -0.2014,
+     -0.0135
+    ],
+    [
+     -0.1712,
+     -0.0044
+    ],
+    [
+     -0.1447,
+     -0.0023
+    ],
+    [
+     -0.1183,
+     -0.0007
+    ],
+    [
+     -0.0934,
+     -0.0012
+    ],
+    [
+     -0.0685,
+     -0.0005
+    ],
+    [
+     -0.0436,
+     -0.001
+    ],
+    [
+     -0.0187,
+     -0.0003
+    ],
+    [
+     0.0063,
+     -0.0009
+    ],
+    [
+     0.0312,
+     -0.0002
+    ],
+    [
+     0.0628,
+     -0.0007
+    ],
+    [
+     0.0931,
+     0.0024
+    ],
+    [
+     0.1272,
+     0.0045
+    ],
+    [
+     0.1604,
+     0.0105
+    ],
+    [
+     0.1485,
+     0.0214
+    ],
+    [
+     0.1365,
+     0.0328
+    ],
+    [
+     0.0844,
+     0.0377
+    ],
+    [
+     0.0328,
+     0.0497
+    ],
+    [
+     -0.0236,
+     0.0415
+    ],
+    [
+     -0.0823,
+     0.041
+    ],
+    [
+     -0.1317,
+     0.0164
+    ],
+    [
+     -0.1836,
+     0.0003
+    ],
+    [
+     -0.2074,
+     -0.0104
+    ],
+    [
+     -0.23,
+     -0.0158
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.592,
+   "slip_m_s": 0.224,
+   "lift_m": 0.0655,
+   "lowest_m": -0.0158
+  },
+  "seat_m": 0.153,
+  "sit_hips_m": 0.297
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s06_masa/work/s06_masa_bones_side.png"
+ ],
+ "glb": "assets/models/characters/s06_masa/char_seller_s06_masa.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.6669,
+  "centre": [
+   -0.0,
+   2.145
+  ]
+ },
+ "model_height_units": 2.7416,
+ "name": "Masa",
+ "role": "Fishmonger"
+}

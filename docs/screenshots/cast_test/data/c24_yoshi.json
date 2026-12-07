@@ -43,6 +43,11 @@
   "chin": 1.9768,
   "cx": 0.0,
   "top": 2.3828,
+  "skin_ref": [
+   0.969,
+   0.686,
+   0.49
+  ],
   "head_height": 0.9648,
   "head_width": 0.9967
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -320,7 +327,7 @@
     ],
     [
      -0.1212,
-     -0.0018
+     -0.0017
     ],
     [
      -0.1016,
@@ -362,7 +369,7 @@
    "r": [
     [
      -0.194,
-     0.0065
+     0.0064
     ],
     [
      -0.1739,
@@ -418,7 +425,7 @@
     ],
     [
      0.097,
-     0.0059
+     0.006
     ],
     [
      0.0877,
@@ -426,7 +433,7 @@
     ],
     [
      0.0784,
-     0.0223
+     0.0224
     ],
     [
      0.0393,
@@ -484,7 +491,7 @@
   "width_m": 0.8472,
   "centre": [
    0.0,
-   2.2373
+   2.1987
   ]
  },
  "model_height_units": 2.9416,

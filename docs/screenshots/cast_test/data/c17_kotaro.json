@@ -43,6 +43,11 @@
   "chin": 1.8757,
   "cx": 0.0097,
   "top": 2.4452,
+  "skin_ref": [
+   0.984,
+   0.71,
+   0.506
+  ],
   "head_height": 0.7973,
   "head_width": 0.8205
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c17_kotaro/work/c17_kotaro_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -275,7 +282,7 @@
      0.016
     ],
     [
-     0.053,
+     0.0531,
      0.0288
     ],
     [
@@ -291,8 +298,8 @@
      0.0408
     ],
     [
-     -0.1716,
-     0.0408
+     -0.1715,
+     0.0409
     ],
     [
      -0.2201,
@@ -356,7 +363,7 @@
     ],
     [
      0.0063,
-     -0.0006
+     -0.0005
     ]
    ],
    "r": [
@@ -374,7 +381,7 @@
     ],
     [
      -0.2269,
-     0.0005
+     0.0006
     ],
     [
      -0.2009,
@@ -394,7 +401,7 @@
     ],
     [
      -0.1003,
-     -0.0007
+     -0.0006
     ],
     [
      -0.075,
@@ -445,7 +452,7 @@
      0.0407
     ],
     [
-     -0.2141,
+     -0.214,
      0.0228
     ],
     [
@@ -484,7 +491,7 @@
   "width_m": 0.6974,
   "centre": [
    0.0097,
-   2.091
+   2.1149
   ]
  },
  "model_height_units": 2.9054,

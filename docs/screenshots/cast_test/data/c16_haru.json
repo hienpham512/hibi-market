@@ -53,6 +53,11 @@
   "chin": 1.8335,
   "cx": -0.0107,
   "top": 2.3789,
+  "skin_ref": [
+   0.953,
+   0.776,
+   0.569
+  ],
   "head_height": 0.9579,
   "head_width": 1.1837
  },
@@ -209,7 +214,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c16_haru/work/c16_haru_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -237,7 +244,7 @@
     0.12,
     "upperarm.l"
    ],
-   "lowest_point_m": 0.0
+   "lowest_point_m": -0.0
   },
   "wave": {
    "stretch_p99": 1.237,
@@ -289,7 +296,7 @@
      0.0267
     ],
     [
-     0.0551,
+     0.0552,
      0.0302
     ],
     [
@@ -305,7 +312,7 @@
      0.0321
     ],
     [
-     -0.1355,
+     -0.1354,
      0.0156
     ],
     [
@@ -388,7 +395,7 @@
     ],
     [
      -0.1248,
-     -0.0042
+     -0.0041
     ],
     [
      -0.1026,
@@ -431,7 +438,7 @@
      0.007
     ],
     [
-     0.1111,
+     0.1112,
      0.0159
     ],
     [
@@ -448,7 +455,7 @@
     ],
     [
      -0.0402,
-     0.0327
+     0.0328
     ],
     [
      -0.0923,
@@ -491,10 +498,10 @@
   1024
  ],
  "face": {
-  "width_m": 1.0062,
+  "width_m": 0.9358,
   "centre": [
    -0.0107,
-   2.0921
+   2.0789
   ]
  },
  "model_height_units": 3.2084,

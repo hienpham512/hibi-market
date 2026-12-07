@@ -43,6 +43,11 @@
   "chin": 2.1326,
   "cx": 0.0,
   "top": 3.0406,
+  "skin_ref": [
+   0.941,
+   0.733,
+   0.522
+  ],
   "head_height": 1.3071,
   "head_width": 1.4841
  },
@@ -198,7 +203,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c08_tetsu/work/c08_tetsu_pose_9_special.png"
  ],
  "checks": {
   "idle": {

@@ -43,6 +43,11 @@
   "chin": 1.9736,
   "cx": 0.0,
   "top": 2.9852,
+  "skin_ref": [
+   0.941,
+   0.804,
+   0.62
+  ],
   "head_height": 1.1591,
   "head_width": 1.4357
  },
@@ -199,7 +204,10 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_9_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c05_genzo/work/c05_genzo_pose_10_special.png"
  ],
  "checks": {
   "idle": {
@@ -484,7 +492,7 @@
   "width_m": 0.9762,
   "centre": [
    0.0,
-   2.3329
+   2.3676
   ]
  },
  "model_height_units": 3.1326,

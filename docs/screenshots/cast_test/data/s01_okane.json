@@ -1,0 +1,507 @@
+{
+ "id": "s01_okane",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9572,
+  "materials": [
+   "tripo_mat_99b7c96e-da7c-4bd8-a63b-66e5cdf7fe8e"
+  ],
+  "textures": {
+   "NormalGL_536e80ba-67be-4670-a9ca-b3d08bdde6bd": [
+    4096,
+    4096
+   ],
+   "tripo_image_99b7c96e-da7c-4bd8-a63b-66e5cdf7fe8e_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_99b7c96e-da7c-4bd8-a63b-66e5cdf7fe8e_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9808,
+  "vertices_split": 6429,
+  "vertices": 4754,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 3,
+  "base": {
+   "bottom_width": 0.155,
+   "bottom_depth": 0.079,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.86 of the height)",
+  "heads_tall": 2.82
+ },
+ "face_region": {
+  "width": 0.6898,
+  "chin": 1.8537,
+  "cx": -0.0096,
+  "top": 2.2657,
+  "skin_ref": [
+   0.922,
+   0.69,
+   0.533
+  ],
+  "head_height": 1.0203,
+  "head_width": 1.0527
+ },
+ "joints": {
+  "tip": 0.432,
+  "arm_z": 0.622,
+  "arm_thick": 0.124,
+  "shoulder_x": 0.102,
+  "wrist_x": 0.384,
+  "neck_z": 0.645,
+  "hip_z": 0.324,
+  "crotch": 0.125,
+  "foot_x": 0.046,
+  "toe_y": -0.103,
+  "top": 1.0,
+  "arm_drop_deg": -1.7,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.922,
+   0.69,
+   0.533
+  ]
+ },
+ "palette": [
+  [
+   0.481,
+   0.344,
+   0.326
+  ],
+  [
+   0.426,
+   0.317,
+   0.32
+  ],
+  [
+   0.268,
+   0.222,
+   0.185
+  ],
+  [
+   0.852,
+   0.81,
+   0.757
+  ],
+  [
+   0.378,
+   0.411,
+   0.254
+  ],
+  [
+   0.624,
+   0.4,
+   0.243
+  ],
+  [
+   0.925,
+   0.833,
+   0.733
+  ],
+  [
+   0.936,
+   0.788,
+   0.651
+  ],
+  [
+   0.422,
+   0.449,
+   0.294
+  ],
+  [
+   0.937,
+   0.898,
+   0.837
+  ],
+  [
+   0.96,
+   0.728,
+   0.566
+  ],
+  [
+   0.181,
+   0.142,
+   0.121
+  ],
+  [
+   0.553,
+   0.374,
+   0.189
+  ],
+  [
+   0.758,
+   0.549,
+   0.362
+  ],
+  [
+   0.676,
+   0.439,
+   0.279
+  ],
+  [
+   0.632,
+   0.314,
+   0.218
+  ],
+  [
+   0.9,
+   0.859,
+   0.801
+  ],
+  [
+   0.568,
+   0.458,
+   0.406
+  ],
+  [
+   0.806,
+   0.628,
+   0.461
+  ],
+  [
+   0.564,
+   0.362,
+   0.289
+  ]
+ ],
+ "triangles": 4999,
+ "head_fixed_vertices": 854,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0607,
+ "female": true,
+ "ground_fix_units": {
+  "sit": 0.1431,
+  "sit_ground": 0.1633
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.559,
+  "clamped": true,
+  "heads_tall_after": 3.14,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_8_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_9_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_10_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_11_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_12_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_13_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_14_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_15_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_pose_16_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.263,
+   "squash_p1": 0.625,
+   "worst": [
+    0.18,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0032
+  },
+  "walk": {
+   "stretch_p99": 1.368,
+   "squash_p1": 0.602,
+   "worst": [
+    0.17,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0004
+  },
+  "sit": {
+   "stretch_p99": 1.387,
+   "squash_p1": 0.459,
+   "worst": [
+    0.06,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.324,
+   "squash_p1": 0.707,
+   "worst": [
+    0.18,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0032
+  },
+  "look": {
+   "stretch_p99": 1.293,
+   "squash_p1": 0.542,
+   "worst": [
+    0.15,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0032
+  },
+  "buy": {
+   "stretch_p99": 1.246,
+   "squash_p1": 0.575,
+   "worst": [
+    0.15,
+    "upperarm.r"
+   ],
+   "lowest_point_m": 0.0032
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0536,
+     0.0047
+    ],
+    [
+     0.0847,
+     0.0083
+    ],
+    [
+     0.1153,
+     0.0148
+    ],
+    [
+     0.1041,
+     0.0239
+    ],
+    [
+     0.0931,
+     0.034
+    ],
+    [
+     0.046,
+     0.0366
+    ],
+    [
+     -0.0002,
+     0.0463
+    ],
+    [
+     -0.0502,
+     0.0387
+    ],
+    [
+     -0.1022,
+     0.0369
+    ],
+    [
+     -0.1453,
+     0.0158
+    ],
+    [
+     -0.1899,
+     0.0076
+    ],
+    [
+     -0.2093,
+     0.0052
+    ],
+    [
+     -0.2275,
+     0.0067
+    ],
+    [
+     -0.2044,
+     0.0008
+    ],
+    [
+     -0.1796,
+     0.0004
+    ],
+    [
+     -0.1565,
+     -0.0002
+    ],
+    [
+     -0.1335,
+     0.0008
+    ],
+    [
+     -0.1115,
+     0.0003
+    ],
+    [
+     -0.0894,
+     0.0008
+    ],
+    [
+     -0.0673,
+     0.0001
+    ],
+    [
+     -0.0453,
+     0.0006
+    ],
+    [
+     -0.0231,
+     -0.0001
+    ],
+    [
+     -0.0011,
+     0.0005
+    ],
+    [
+     0.0268,
+     0.0007
+    ],
+    [
+     0.0536,
+     0.0047
+    ]
+   ],
+   "r": [
+    [
+     -0.2286,
+     0.0068
+    ],
+    [
+     -0.2056,
+     0.0016
+    ],
+    [
+     -0.1809,
+     0.0019
+    ],
+    [
+     -0.1578,
+     0.0014
+    ],
+    [
+     -0.1347,
+     0.0014
+    ],
+    [
+     -0.1126,
+     0.0005
+    ],
+    [
+     -0.0904,
+     0.0008
+    ],
+    [
+     -0.0683,
+     -0.0001
+    ],
+    [
+     -0.0462,
+     0.0004
+    ],
+    [
+     -0.024,
+     -0.0003
+    ],
+    [
+     -0.0019,
+     0.0004
+    ],
+    [
+     0.0258,
+     0.0008
+    ],
+    [
+     0.0524,
+     0.0042
+    ],
+    [
+     0.0832,
+     0.0062
+    ],
+    [
+     0.1135,
+     0.0125
+    ],
+    [
+     0.1023,
+     0.0218
+    ],
+    [
+     0.0913,
+     0.0319
+    ],
+    [
+     0.0444,
+     0.0362
+    ],
+    [
+     -0.0015,
+     0.0463
+    ],
+    [
+     -0.0515,
+     0.0383
+    ],
+    [
+     -0.1035,
+     0.0381
+    ],
+    [
+     -0.1465,
+     0.0174
+    ],
+    [
+     -0.1911,
+     0.0088
+    ],
+    [
+     -0.2105,
+     0.0058
+    ],
+    [
+     -0.2286,
+     0.0068
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.526,
+   "slip_m_s": 0.219,
+   "lift_m": 0.0466,
+   "lowest_m": -0.0003
+  },
+  "seat_m": 0.173,
+  "sit_hips_m": 0.254
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s01_okane/work/s01_okane_bones_side.png"
+ ],
+ "glb": "assets/models/characters/s01_okane/char_seller_s01_okane.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.8143,
+  "centre": [
+   -0.0096,
+   2.0884
+  ]
+ },
+ "model_height_units": 2.874,
+ "name": "Okane-san",
+ "role": "Vegetable stall (yaoya)"
+}

@@ -43,6 +43,11 @@
   "chin": 1.9007,
   "cx": -0.0,
   "top": 2.2263,
+  "skin_ref": [
+   0.957,
+   0.722,
+   0.553
+  ],
   "head_height": 0.8348,
   "head_width": 0.9062
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c01_hana/work/c01_hana_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -378,7 +385,7 @@
     ],
     [
      -0.1287,
-     -0.0018
+     -0.0017
     ],
     [
      -0.1083,
@@ -437,7 +444,7 @@
      0.0395
     ],
     [
-     -0.0513,
+     -0.0512,
      0.033
     ],
     [
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.6316,
+  "width_m": 0.5471,
   "centre": [
    -0.0,
-   2.1178
+   2.0927
   ]
  },
  "model_height_units": 2.7355,

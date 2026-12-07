@@ -43,6 +43,11 @@
   "chin": 2.0206,
   "cx": -0.0,
   "top": 2.6816,
+  "skin_ref": [
+   0.937,
+   0.675,
+   0.573
+  ],
   "head_height": 1.2385,
   "head_width": 1.5296
  },
@@ -178,7 +183,7 @@
  "walk_planned_speed_units": 1.0283,
  "female": false,
  "ground_fix_units": {
-  "sit": 0.1916,
+  "sit": 0.1917,
   "sit_ground": 0.2762
  },
  "head": {
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c22_goro/work/c22_goro_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -227,7 +234,7 @@
     0.11,
     "upperleg.l"
    ],
-   "lowest_point_m": -0.0
+   "lowest_point_m": 0.0
   },
   "wave": {
    "stretch_p99": 1.303,
@@ -268,7 +275,7 @@
     ],
     [
      0.0919,
-     0.0072
+     0.0073
     ],
     [
      0.0836,
@@ -320,7 +327,7 @@
     ],
     [
      -0.1144,
-     -0.0024
+     -0.0023
     ],
     [
      -0.0968,
@@ -386,7 +393,7 @@
     ],
     [
      -0.0701,
-     -0.0019
+     -0.0018
     ],
     [
      -0.0533,
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 1.3002,
+  "width_m": 1.0049,
   "centre": [
    -0.0,
-   2.355
+   2.3181
   ]
  },
  "model_height_units": 3.2591,

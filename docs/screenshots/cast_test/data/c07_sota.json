@@ -43,6 +43,11 @@
   "chin": 2.012,
   "cx": 0.0105,
   "top": 2.4241,
+  "skin_ref": [
+   0.969,
+   0.773,
+   0.627
+  ],
   "head_height": 0.9771,
   "head_width": 0.9995
  },
@@ -178,8 +183,8 @@
  "walk_planned_speed_units": 1.0378,
  "female": false,
  "ground_fix_units": {
-  "sit": 0.1589,
-  "sit_ground": 0.172
+  "sit": 0.159,
+  "sit_ground": 0.1721
  },
  "head": {
   "scale": 0.85,
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -227,7 +234,7 @@
     3.47,
     "head"
    ],
-   "lowest_point_m": -0.0
+   "lowest_point_m": 0.0
   },
   "wave": {
    "stretch_p99": 1.194,
@@ -272,7 +279,7 @@
     ],
     [
      0.0805,
-     0.0185
+     0.0186
     ],
     [
      0.0726,
@@ -284,7 +291,7 @@
     ],
     [
      0.001,
-     0.0338
+     0.0339
     ],
     [
      -0.0397,
@@ -418,7 +425,7 @@
     ],
     [
      0.0927,
-     0.0179
+     0.018
     ],
     [
      0.0846,
@@ -468,7 +475,7 @@
    "lift_m": 0.0386,
    "lowest_m": -0.0037
   },
-  "seat_m": -0.0,
+  "seat_m": 0.0,
   "sit_hips_m": 0.221
  },
  "bone_pictures": [
@@ -484,7 +491,7 @@
   "width_m": 0.8496,
   "centre": [
    0.0105,
-   2.2758
+   2.2367
   ]
  },
  "model_height_units": 3.1464,

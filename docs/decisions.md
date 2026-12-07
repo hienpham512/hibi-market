@@ -341,3 +341,14 @@ models. Now they are gone: market_kit makes no outline shells (the `outline=` op
 models and the fox placeholder are rebuilt without them, the painted cards have no painted outline, and Godot has no
 outline or hidden-shell shader. Shapes read by colour, value, soft edges, the silhouette darkening in the toon shader
 and shadows. (UI text keeps its legibility outline: that is type, not art.) (The owner.)
+
+**D57. Phase A1: sellers and farm workers; faces fitted to the skin; hair masks; each character's own act** (7 Dec).
+(1) The 12 sellers and 6 farm workers go through the day customers' pipeline (`cast_character.py -- s f`), exported as
+`char_seller_<id>.glb` / `char_farmer_<id>.glb` with their data in `data/characters/`. (2) The face card is sized and
+placed from the bare skin of the face (width at the eyes, chin to hairline) within the head's size, not from the
+silhouette with its hair (the owner: "the face position and size need to fit the head"). (3) A fringe mask: rays from
+the front mark where hair, a brim or a beard lies over the face; it is stored in the face atlas's spare cell 15 and the
+face shader hides the face there, so hair always stays in front. (4) Arms: the shoulder is capped at 0.15 of the height
+(wide sleeves had moved it out), and arms can be measured under a given height (Benji's hair, Kaito's hat). (5) Every
+character has a "special" action from its personality (cast.md) with its own face (`special_face`); sellers also have
+idle_counter, serve and call_out; each farm worker loops its own work. (The owner; Claude for how.)

@@ -1,0 +1,521 @@
+{
+ "id": "f03_kazu",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9508,
+  "materials": [
+   "tripo_mat_9ce3af19-65a3-497d-bd65-0ff68d00a623"
+  ],
+  "textures": {
+   "NormalGL_b5884d1d-892e-40a6-9aeb-0bfb8e347852": [
+    4096,
+    4096
+   ],
+   "tripo_image_9ce3af19-65a3-497d-bd65-0ff68d00a623_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_9ce3af19-65a3-497d-bd65-0ff68d00a623_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9813,
+  "vertices_split": 6313,
+  "vertices": 4732,
+  "islands": 3,
+  "small_islands": [
+   {
+    "vertices": 60,
+    "at": [
+     -0.13,
+     -0.02,
+     0.44
+    ],
+    "size": 0.101
+   },
+   {
+    "vertices": 52,
+    "at": [
+     -0.12,
+     -0.05,
+     0.44
+    ],
+    "size": 0.077
+   }
+  ],
+  "open_edges": 3,
+  "base": {
+   "bottom_width": 0.186,
+   "bottom_depth": 0.132,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.84 of the height)",
+  "heads_tall": 3.23
+ },
+ "face_region": {
+  "width": 0.9559,
+  "chin": 2.019,
+  "cx": 0.0,
+  "top": 2.6781,
+  "skin_ref": [
+   0.937,
+   0.749,
+   0.561
+  ],
+  "head_height": 0.9071,
+  "head_width": 1.0027
+ },
+ "joints": {
+  "tip": 0.42,
+  "arm_z": 0.611,
+  "arm_thick": 0.043,
+  "shoulder_x": 0.105,
+  "wrist_x": 0.376,
+  "neck_z": 0.69,
+  "hip_z": 0.318,
+  "crotch": 0.12,
+  "foot_x": 0.062,
+  "toe_y": -0.119,
+  "top": 1.0,
+  "arm_drop_deg": 8.0,
+  "crown_at": null,
+  "beard": true,
+  "skin": [
+   0.937,
+   0.749,
+   0.561
+  ]
+ },
+ "palette": [
+  [
+   0.414,
+   0.388,
+   0.167
+  ],
+  [
+   0.465,
+   0.457,
+   0.215
+  ],
+  [
+   0.653,
+   0.553,
+   0.35
+  ],
+  [
+   0.629,
+   0.419,
+   0.164
+  ],
+  [
+   0.937,
+   0.739,
+   0.556
+  ],
+  [
+   0.798,
+   0.635,
+   0.293
+  ],
+  [
+   0.84,
+   0.635,
+   0.455
+  ],
+  [
+   0.794,
+   0.782,
+   0.755
+  ],
+  [
+   0.487,
+   0.477,
+   0.234
+  ],
+  [
+   0.894,
+   0.855,
+   0.783
+  ],
+  [
+   0.969,
+   0.786,
+   0.605
+  ],
+  [
+   0.48,
+   0.266,
+   0.108
+  ],
+  [
+   0.877,
+   0.829,
+   0.752
+  ],
+  [
+   0.439,
+   0.419,
+   0.186
+  ],
+  [
+   0.563,
+   0.346,
+   0.152
+  ],
+  [
+   0.455,
+   0.444,
+   0.202
+  ],
+  [
+   0.53,
+   0.512,
+   0.27
+  ],
+  [
+   0.851,
+   0.786,
+   0.695
+  ],
+  [
+   0.524,
+   0.299,
+   0.125
+  ],
+  [
+   0.948,
+   0.906,
+   0.831
+  ]
+ ],
+ "triangles": 4999,
+ "head_fixed_vertices": 634,
+ "vertex_groups": 20,
+ "unweighted_vertices": 84,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0563,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1517,
+  "sit_ground": 0.216
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.685,
+  "clamped": true,
+  "heads_tall_after": 3.62,
+  "class_heads": 4.25
+ },
+ "class": "tall_elder",
+ "height_m": 1.3,
+ "height_with_hat_m": 1.3,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_8_work.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_9_work.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_10_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_pose_11_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.314,
+   "squash_p1": 0.755,
+   "worst": [
+    0.21,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0005
+  },
+  "walk": {
+   "stretch_p99": 1.352,
+   "squash_p1": 0.712,
+   "worst": [
+    0.14,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0042
+  },
+  "sit": {
+   "stretch_p99": 1.436,
+   "squash_p1": 0.552,
+   "worst": [
+    0.12,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.256,
+   "squash_p1": 0.792,
+   "worst": [
+    0.25,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0005
+  },
+  "look": {
+   "stretch_p99": 1.365,
+   "squash_p1": 0.662,
+   "worst": [
+    0.15,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0005
+  },
+  "buy": {
+   "stretch_p99": 1.316,
+   "squash_p1": 0.669,
+   "worst": [
+    0.13,
+    "lowerarm.r"
+   ],
+   "lowest_point_m": -0.0005
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0341,
+     0.0007
+    ],
+    [
+     0.0632,
+     0.0009
+    ],
+    [
+     0.0917,
+     0.0053
+    ],
+    [
+     0.0812,
+     0.0149
+    ],
+    [
+     0.0709,
+     0.0248
+    ],
+    [
+     0.0273,
+     0.0294
+    ],
+    [
+     -0.0156,
+     0.0404
+    ],
+    [
+     -0.0619,
+     0.0335
+    ],
+    [
+     -0.1102,
+     0.0334
+    ],
+    [
+     -0.1502,
+     0.013
+    ],
+    [
+     -0.1917,
+     0.0046
+    ],
+    [
+     -0.2099,
+     -0.0003
+    ],
+    [
+     -0.2268,
+     -0.0023
+    ],
+    [
+     -0.2054,
+     -0.0032
+    ],
+    [
+     -0.1823,
+     -0.0017
+    ],
+    [
+     -0.1609,
+     -0.0018
+    ],
+    [
+     -0.1395,
+     -0.0008
+    ],
+    [
+     -0.119,
+     -0.0007
+    ],
+    [
+     -0.0985,
+     0.0006
+    ],
+    [
+     -0.0779,
+     0.0005
+    ],
+    [
+     -0.0574,
+     0.0011
+    ],
+    [
+     -0.0368,
+     0.0005
+    ],
+    [
+     -0.0162,
+     0.0009
+    ],
+    [
+     0.0095,
+     -0.001
+    ],
+    [
+     0.0341,
+     0.0007
+    ]
+   ],
+   "r": [
+    [
+     -0.2214,
+     -0.0042
+    ],
+    [
+     -0.1998,
+     -0.0053
+    ],
+    [
+     -0.1766,
+     -0.0005
+    ],
+    [
+     -0.1552,
+     -0.0011
+    ],
+    [
+     -0.1338,
+     -0.0018
+    ],
+    [
+     -0.1132,
+     -0.0017
+    ],
+    [
+     -0.0927,
+     -0.0005
+    ],
+    [
+     -0.0721,
+     -0.0006
+    ],
+    [
+     -0.0516,
+     0.0004
+    ],
+    [
+     -0.031,
+     -0.0
+    ],
+    [
+     -0.0104,
+     0.0006
+    ],
+    [
+     0.0152,
+     -0.0015
+    ],
+    [
+     0.0396,
+     0.0003
+    ],
+    [
+     0.0684,
+     0.0006
+    ],
+    [
+     0.0965,
+     0.0051
+    ],
+    [
+     0.0861,
+     0.0139
+    ],
+    [
+     0.0758,
+     0.0234
+    ],
+    [
+     0.0325,
+     0.0281
+    ],
+    [
+     -0.0102,
+     0.0393
+    ],
+    [
+     -0.0563,
+     0.0324
+    ],
+    [
+     -0.1046,
+     0.0324
+    ],
+    [
+     -0.1445,
+     0.0142
+    ],
+    [
+     -0.1861,
+     0.0035
+    ],
+    [
+     -0.2043,
+     -0.0024
+    ],
+    [
+     -0.2214,
+     -0.0042
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.492,
+   "slip_m_s": 0.206,
+   "lift_m": 0.0446,
+   "lowest_m": -0.0053
+  },
+  "seat_m": 0.152,
+  "sit_hips_m": 0.243
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/f03_kazu/work/f03_kazu_bones_side.png"
+ ],
+ "glb": "assets/models/characters/f03_kazu/char_farmer_f03_kazu.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.7244,
+  "centre": [
+   0.0,
+   2.2277
+  ]
+ },
+ "model_height_units": 2.9261,
+ "name": "Kazu",
+ "role": "Orchard keeper"
+}

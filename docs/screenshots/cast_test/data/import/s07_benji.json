@@ -1,0 +1,74 @@
+{
+ "id": "s07_benji",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9606,
+  "materials": [
+   "tripo_mat_cf675f32-5294-45b9-b37d-e7f280f31bc1"
+  ],
+  "textures": {
+   "NormalGL_93d4aa60-574f-400e-af36-c85c6481417f": [
+    4096,
+    4096
+   ],
+   "tripo_image_cf675f32-5294-45b9-b37d-e7f280f31bc1_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_cf675f32-5294-45b9-b37d-e7f280f31bc1_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9809,
+  "vertices_split": 6243,
+  "vertices": 4801,
+  "islands": 2,
+  "small_islands": [
+   {
+    "vertices": 17,
+    "at": [
+     0.0,
+     0.08,
+     0.26
+    ],
+    "size": 0.078
+   }
+  ],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.248,
+   "bottom_depth": 0.088,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.73 of the height)",
+  "heads_tall": 2.48
+ },
+ "face_region_found": true,
+ "class": "elder",
+ "joints": {
+  "tip": 0.363,
+  "arm_z": 0.593,
+  "arm_thick": 0.341,
+  "shoulder_x": 0.122,
+  "wrist_x": 0.319,
+  "neck_z": 0.597,
+  "hip_z": 0.308,
+  "crotch": 0.125,
+  "foot_x": 0.091,
+  "toe_y": -0.119,
+  "top": 1.0,
+  "arm_drop_deg": 78.8,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.945,
+   0.749,
+   0.549
+  ]
+ }
+}

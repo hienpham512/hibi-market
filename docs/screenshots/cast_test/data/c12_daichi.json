@@ -43,6 +43,11 @@
   "chin": 1.8883,
   "cx": -0.0,
   "top": 2.2946,
+  "skin_ref": [
+   0.914,
+   0.725,
+   0.545
+  ],
   "head_height": 0.9735,
   "head_width": 0.9848
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -218,7 +225,7 @@
     26.76,
     "spine"
    ],
-   "lowest_point_m": -0.0242
+   "lowest_point_m": -0.0243
   },
   "sit": {
    "stretch_p99": 1.587,
@@ -312,7 +319,7 @@
     ],
     [
      -0.2073,
-     -0.0164
+     -0.0165
     ],
     [
      -0.179,
@@ -484,7 +491,7 @@
   "width_m": 0.8371,
   "centre": [
    -0.0,
-   2.1511
+   2.1121
   ]
  },
  "model_height_units": 2.8617,

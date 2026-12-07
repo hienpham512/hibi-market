@@ -43,6 +43,11 @@
   "chin": 1.9257,
   "cx": 0.0,
   "top": 2.5659,
+  "skin_ref": [
+   0.949,
+   0.694,
+   0.443
+  ],
   "head_height": 1.325,
   "head_width": 1.4663
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c09_kaito/work/c09_kaito_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -414,7 +421,7 @@
     ],
     [
      0.0861,
-     0.01
+     0.0101
     ],
     [
      0.1134,
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 1.2464,
+  "width_m": 1.2072,
   "centre": [
    0.0,
-   2.2834
+   2.2304
   ]
  },
  "model_height_units": 3.5334,

@@ -53,6 +53,11 @@
   "chin": 2.0478,
   "cx": 0.0,
   "top": 2.4462,
+  "skin_ref": [
+   0.949,
+   0.749,
+   0.573
+  ],
   "head_height": 0.8927,
   "head_width": 1.104
  },
@@ -209,7 +214,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c10_sakura/work/c10_sakura_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -290,7 +297,7 @@
     ],
     [
      0.0125,
-     0.0332
+     0.0333
     ],
     [
      -0.0324,
@@ -362,7 +369,7 @@
     ],
     [
      -0.0065,
-     -0.001
+     -0.0009
     ],
     [
      0.0191,
@@ -459,7 +466,7 @@
      0.0161
     ],
     [
-     -0.2146,
+     -0.2145,
      0.0076
     ],
     [
@@ -494,7 +501,7 @@
   "width_m": 0.9384,
   "centre": [
    0.0,
-   2.2889
+   2.2531
   ]
  },
  "model_height_units": 3.1618,

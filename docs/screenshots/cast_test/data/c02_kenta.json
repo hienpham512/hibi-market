@@ -43,6 +43,11 @@
   "chin": 1.8429,
   "cx": 0.0,
   "top": 2.4146,
+  "skin_ref": [
+   0.949,
+   0.725,
+   0.533
+  ],
   "head_height": 1.3514,
   "head_width": 1.5008
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c02_kenta/work/c02_kenta_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -284,7 +291,7 @@
     ],
     [
      0.0075,
-     0.0275
+     0.0276
     ],
     [
      -0.026,
@@ -327,7 +334,7 @@
      -0.0021
     ],
     [
-     -0.0679,
+     -0.0678,
      -0.002
     ],
     [
@@ -355,7 +362,7 @@
      -0.0011
     ],
     [
-     0.0437,
+     0.0438,
      0.0011
     ]
    ],
@@ -426,7 +433,7 @@
     ],
     [
      0.0692,
-     0.0189
+     0.019
     ],
     [
      0.0368,
@@ -484,7 +491,7 @@
   "width_m": 1.2757,
   "centre": [
    0.0,
-   2.2078
+   2.1537
   ]
  },
  "model_height_units": 3.1943,

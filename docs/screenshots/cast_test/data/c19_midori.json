@@ -43,6 +43,11 @@
   "chin": 2.0086,
   "cx": 0.0,
   "top": 2.4172,
+  "skin_ref": [
+   0.91,
+   0.745,
+   0.557
+  ],
   "head_height": 0.8487,
   "head_width": 0.9034
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c19_midori/work/c19_midori_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -227,7 +234,7 @@
     0.1,
     "upperleg.r"
    ],
-   "lowest_point_m": 0.0
+   "lowest_point_m": -0.0
   },
   "wave": {
    "stretch_p99": 1.46,
@@ -352,7 +359,7 @@
     ],
     [
      0.0489,
-     0.0003
+     0.0004
     ],
     [
      0.0736,
@@ -378,7 +385,7 @@
     ],
     [
      -0.104,
-     0.0005
+     0.0006
     ],
     [
      -0.0827,
@@ -484,7 +491,7 @@
   "width_m": 0.7679,
   "centre": [
    0.0,
-   2.2377
+   2.2038
   ]
  },
  "model_height_units": 2.8573,

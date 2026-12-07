@@ -43,6 +43,11 @@
   "chin": 2.0306,
   "cx": -0.0,
   "top": 2.5462,
+  "skin_ref": [
+   0.914,
+   0.725,
+   0.537
+  ],
   "head_height": 1.0001,
   "head_width": 0.9837
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c06_yui/work/c06_yui_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -446,7 +453,7 @@
     ],
     [
      -0.1328,
-     0.0192
+     0.0193
     ],
     [
      -0.174,
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.8362,
+  "width_m": 0.7577,
   "centre": [
    -0.0,
-   2.3006
+   2.2626
   ]
  },
  "model_height_units": 3.0307,

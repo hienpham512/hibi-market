@@ -43,6 +43,11 @@
   "chin": 1.9749,
   "cx": 0.0,
   "top": 2.4568,
+  "skin_ref": [
+   0.914,
+   0.714,
+   0.612
+  ],
   "head_height": 1.2376,
   "head_width": 1.005
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c21_emi/work/c21_emi_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -227,7 +234,7 @@
     0.23,
     "upperleg.r"
    ],
-   "lowest_point_m": -0.0
+   "lowest_point_m": 0.0
   },
   "wave": {
    "stretch_p99": 1.198,
@@ -264,7 +271,7 @@
     ],
     [
      0.0742,
-     0.0048
+     0.0049
     ],
     [
      0.1019,
@@ -276,7 +283,7 @@
     ],
     [
      0.0815,
-     0.0267
+     0.0268
     ],
     [
      0.0392,
@@ -292,10 +299,10 @@
     ],
     [
      -0.0924,
-     0.0322
+     0.0323
     ],
     [
-     -0.1305,
+     -0.1304,
      0.0142
     ],
     [
@@ -355,7 +362,7 @@
      -0.0006
     ],
     [
-     0.0457,
+     0.0458,
      0.0025
     ]
    ],
@@ -402,7 +409,7 @@
     ],
     [
      -0.0028,
-     -0.0009
+     -0.0008
     ],
     [
      0.0224,
@@ -438,7 +445,7 @@
     ],
     [
      -0.0454,
-     0.032
+     0.0321
     ],
     [
      -0.0911,
@@ -484,7 +491,7 @@
   "width_m": 0.8543,
   "centre": [
    0.0,
-   2.309
+   2.2595
   ]
  },
  "model_height_units": 3.2124,

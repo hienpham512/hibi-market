@@ -43,6 +43,11 @@
   "chin": 1.9965,
   "cx": -0.0,
   "top": 2.3529,
+  "skin_ref": [
+   0.988,
+   0.737,
+   0.525
+  ],
   "head_height": 0.736,
   "head_width": 0.8647
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c20_riku/work/c20_riku_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -319,7 +326,7 @@
      0.0001
     ],
     [
-     -0.1589,
+     -0.1588,
      -0.0027
     ],
     [
@@ -484,7 +491,7 @@
   "width_m": 0.735,
   "centre": [
    -0.0,
-   2.1952
+   2.1658
   ]
  },
  "model_height_units": 2.9701,

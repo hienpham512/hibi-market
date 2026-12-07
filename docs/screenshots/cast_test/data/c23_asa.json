@@ -43,6 +43,11 @@
   "chin": 2.2019,
   "cx": 0.0111,
   "top": 2.5819,
+  "skin_ref": [
+   0.957,
+   0.788,
+   0.588
+  ],
   "head_height": 1.1315,
   "head_width": 1.3992
  },
@@ -178,7 +183,7 @@
  "walk_planned_speed_units": 1.0221,
  "female": true,
  "ground_fix_units": {
-  "sit": 0.1937,
+  "sit": 0.1938,
   "sit_ground": 0.3331
  },
  "head": {
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c23_asa/work/c23_asa_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -324,7 +331,7 @@
     ],
     [
      -0.0741,
-     -0.0004
+     -0.0003
     ],
     [
      -0.0627,
@@ -352,7 +359,7 @@
     ],
     [
      0.0084,
-     -0.0021
+     -0.002
     ],
     [
      0.0215,
@@ -362,7 +369,7 @@
    "r": [
     [
      -0.1148,
-     -0.0107
+     -0.0108
     ],
     [
      -0.1028,
@@ -466,7 +473,7 @@
    "speed_m_s": 0.275,
    "slip_m_s": 0.098,
    "lift_m": 0.0331,
-   "lowest_m": -0.0107
+   "lowest_m": -0.0108
   },
   "seat_m": 0.0,
   "sit_hips_m": 0.149
@@ -484,7 +491,7 @@
   "width_m": 1.1299,
   "centre": [
    0.0111,
-   2.4508
+   2.4056
   ]
  },
  "model_height_units": 3.3334,

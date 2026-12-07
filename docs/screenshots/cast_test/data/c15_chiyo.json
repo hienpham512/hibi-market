@@ -43,6 +43,11 @@
   "chin": 2.0675,
   "cx": 0.0,
   "top": 2.5227,
+  "skin_ref": [
+   0.933,
+   0.757,
+   0.612
+  ],
   "head_height": 0.869,
   "head_width": 0.7965
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c15_chiyo/work/c15_chiyo_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -272,7 +279,7 @@
     ],
     [
      0.0956,
-     0.0257
+     0.0258
     ],
     [
      0.086,
@@ -453,7 +460,7 @@
      0.0092
     ],
     [
-     -0.1975,
+     -0.1974,
      0.0055
     ],
     [
@@ -484,7 +491,7 @@
   "width_m": 0.677,
   "centre": [
    0.0,
-   2.3022
+   2.2724
   ]
  },
  "model_height_units": 2.9366,

@@ -43,6 +43,11 @@
   "chin": 2.0202,
   "cx": 0.0,
   "top": 2.5116,
+  "skin_ref": [
+   0.969,
+   0.706,
+   0.537
+  ],
   "head_height": 0.8043,
   "head_width": 0.7355
  },
@@ -199,7 +204,9 @@
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_4_sit.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_5_wave.png",
   "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_6_look.png",
-  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_7_buy.png"
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_8_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c11_ren/work/c11_ren_pose_9_special.png"
  ],
  "checks": {
   "idle": {
@@ -299,7 +306,7 @@
      0.0206
     ],
     [
-     -0.2004,
+     -0.2003,
      0.0117
     ],
     [
@@ -343,7 +350,7 @@
      0.0015
     ],
     [
-     -0.0312,
+     -0.0311,
      0.001
     ],
     [
@@ -373,7 +380,7 @@
      0.0016
     ],
     [
-     -0.1648,
+     -0.1647,
      -0.0014
     ],
     [
@@ -481,10 +488,10 @@
   1024
  ],
  "face": {
-  "width_m": 0.6252,
+  "width_m": 0.5414,
   "centre": [
    0.0,
-   2.2373
+   2.2413
   ]
  },
  "model_height_units": 2.8245,

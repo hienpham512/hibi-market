@@ -1,0 +1,526 @@
+{
+ "id": "s12_ishida",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9628,
+  "materials": [
+   "tripo_mat_415b95b1-37b9-4978-99c7-400dbb8ca060"
+  ],
+  "textures": {
+   "NormalGL_c8f541e6-09a7-4830-9e58-f5cc55ff67aa": [
+    4096,
+    4096
+   ],
+   "tripo_image_415b95b1-37b9-4978-99c7-400dbb8ca060_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_415b95b1-37b9-4978-99c7-400dbb8ca060_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9843,
+  "vertices_split": 6586,
+  "vertices": 4794,
+  "islands": 3,
+  "small_islands": [
+   {
+    "vertices": 23,
+    "at": [
+     0.15,
+     -0.08,
+     0.31
+    ],
+    "size": 0.023
+   },
+   {
+    "vertices": 20,
+    "at": [
+     0.14,
+     -0.08,
+     0.38
+    ],
+    "size": 0.023
+   }
+  ],
+  "open_edges": 1,
+  "base": {
+   "bottom_width": 0.372,
+   "bottom_depth": 0.163,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.91 of the height)",
+  "heads_tall": 3.35
+ },
+ "face_region": {
+  "width": 1.2472,
+  "chin": 2.3431,
+  "cx": -0.0,
+  "top": 2.4634,
+  "skin_ref": [
+   0.925,
+   0.737,
+   0.557
+  ],
+  "head_height": 0.9975,
+  "head_width": 1.2353
+ },
+ "joints": {
+  "tip": 0.454,
+  "arm_z": 0.535,
+  "arm_thick": 0.116,
+  "shoulder_x": 0.122,
+  "wrist_x": 0.406,
+  "neck_z": 0.701,
+  "hip_z": 0.278,
+  "crotch": 0.12,
+  "foot_x": 0.129,
+  "toe_y": -0.109,
+  "top": 1.0,
+  "arm_drop_deg": 20.0,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.925,
+   0.737,
+   0.557
+  ]
+ },
+ "palette": [
+  [
+   0.296,
+   0.294,
+   0.302
+  ],
+  [
+   0.334,
+   0.22,
+   0.13
+  ],
+  [
+   0.361,
+   0.35,
+   0.344
+  ],
+  [
+   0.274,
+   0.171,
+   0.093
+  ],
+  [
+   0.951,
+   0.76,
+   0.576
+  ],
+  [
+   0.17,
+   0.162,
+   0.141
+  ],
+  [
+   0.833,
+   0.668,
+   0.418
+  ],
+  [
+   0.856,
+   0.696,
+   0.543
+  ],
+  [
+   0.138,
+   0.132,
+   0.112
+  ],
+  [
+   0.149,
+   0.144,
+   0.124
+  ],
+  [
+   0.234,
+   0.215,
+   0.196
+  ],
+  [
+   0.215,
+   0.194,
+   0.174
+  ],
+  [
+   0.101,
+   0.098,
+   0.081
+  ],
+  [
+   0.981,
+   0.808,
+   0.627
+  ],
+  [
+   0.428,
+   0.255,
+   0.139
+  ],
+  [
+   0.198,
+   0.183,
+   0.163
+  ],
+  [
+   0.891,
+   0.887,
+   0.88
+  ],
+  [
+   0.263,
+   0.248,
+   0.234
+  ],
+  [
+   0.57,
+   0.499,
+   0.428
+  ],
+  [
+   0.526,
+   0.365,
+   0.159
+  ]
+ ],
+ "triangles": 4999,
+ "head_fixed_vertices": 787,
+ "vertex_groups": 20,
+ "unweighted_vertices": 38,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0215,
+ "female": false,
+ "ground_fix_units": {
+  "sit": 0.1764,
+  "sit_ground": 0.4722
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.723,
+  "clamped": true,
+  "heads_tall_after": 3.76,
+  "class_heads": 4.25
+ },
+ "class": "adult",
+ "height_m": 1.35,
+ "height_with_hat_m": 1.35,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_7_buy.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_8_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_9_idle_counter.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_10_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_11_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_12_serve.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_13_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_14_call_out.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_15_special.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_pose_16_special.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.476,
+   "squash_p1": 0.731,
+   "worst": [
+    0.26,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0073
+  },
+  "walk": {
+   "stretch_p99": 1.524,
+   "squash_p1": 0.709,
+   "worst": [
+    0.13,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0174
+  },
+  "sit": {
+   "stretch_p99": 1.56,
+   "squash_p1": 0.535,
+   "worst": [
+    0.18,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.411,
+   "squash_p1": 0.775,
+   "worst": [
+    0.33,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0073
+  },
+  "look": {
+   "stretch_p99": 1.567,
+   "squash_p1": 0.623,
+   "worst": [
+    0.23,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0073
+  },
+  "buy": {
+   "stretch_p99": 1.534,
+   "squash_p1": 0.682,
+   "worst": [
+    0.2,
+    "upperarm.r"
+   ],
+   "lowest_point_m": -0.0073
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.043,
+     0.0013
+    ],
+    [
+     0.0703,
+     0.0022
+    ],
+    [
+     0.0966,
+     0.0072
+    ],
+    [
+     0.0868,
+     0.0147
+    ],
+    [
+     0.0771,
+     0.0227
+    ],
+    [
+     0.0374,
+     0.0263
+    ],
+    [
+     -0.0022,
+     0.035
+    ],
+    [
+     -0.0436,
+     0.0287
+    ],
+    [
+     -0.087,
+     0.0271
+    ],
+    [
+     -0.1232,
+     0.0134
+    ],
+    [
+     -0.1613,
+     -0.0029
+    ],
+    [
+     -0.1788,
+     -0.011
+    ],
+    [
+     -0.1957,
+     -0.0163
+    ],
+    [
+     -0.1744,
+     -0.0125
+    ],
+    [
+     -0.1522,
+     -0.0044
+    ],
+    [
+     -0.1328,
+     -0.0015
+    ],
+    [
+     -0.1135,
+     -0.0022
+    ],
+    [
+     -0.0954,
+     -0.0016
+    ],
+    [
+     -0.0772,
+     -0.0004
+    ],
+    [
+     -0.059,
+     -0.0003
+    ],
+    [
+     -0.0408,
+     0.0005
+    ],
+    [
+     -0.0225,
+     0.0003
+    ],
+    [
+     -0.0043,
+     0.0008
+    ],
+    [
+     0.0199,
+     -0.0008
+    ],
+    [
+     0.0429,
+     0.0013
+    ]
+   ],
+   "r": [
+    [
+     -0.2061,
+     0.0003
+    ],
+    [
+     -0.1853,
+     0.0024
+    ],
+    [
+     -0.1635,
+     0.0006
+    ],
+    [
+     -0.1443,
+     -0.0016
+    ],
+    [
+     -0.1251,
+     -0.003
+    ],
+    [
+     -0.1071,
+     -0.0026
+    ],
+    [
+     -0.089,
+     -0.0014
+    ],
+    [
+     -0.0708,
+     -0.0012
+    ],
+    [
+     -0.0527,
+     -0.0004
+    ],
+    [
+     -0.0345,
+     -0.0005
+    ],
+    [
+     -0.0163,
+     0.0
+    ],
+    [
+     0.0079,
+     -0.0016
+    ],
+    [
+     0.031,
+     0.0005
+    ],
+    [
+     0.0588,
+     0.0015
+    ],
+    [
+     0.0858,
+     0.0065
+    ],
+    [
+     0.0757,
+     0.0139
+    ],
+    [
+     0.0658,
+     0.0219
+    ],
+    [
+     0.0256,
+     0.0253
+    ],
+    [
+     -0.0143,
+     0.034
+    ],
+    [
+     -0.0558,
+     0.0279
+    ],
+    [
+     -0.099,
+     0.027
+    ],
+    [
+     -0.1349,
+     0.0149
+    ],
+    [
+     -0.1724,
+     0.0108
+    ],
+    [
+     -0.1896,
+     0.0054
+    ],
+    [
+     -0.2061,
+     0.0003
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.432,
+   "slip_m_s": 0.233,
+   "lift_m": 0.0513,
+   "lowest_m": -0.0163
+  },
+  "seat_m": 0.063,
+  "sit_hips_m": 0.227
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/s12_ishida/work/s12_ishida_bones_side.png"
+ ],
+ "glb": "assets/models/characters/s12_ishida/char_seller_s12_ishida.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.945,
+  "centre": [
+   -0.0,
+   2.4728
+  ]
+ },
+ "model_height_units": 3.3406,
+ "name": "Ishida",
+ "role": "Market warehouse (tonya)"
+}
