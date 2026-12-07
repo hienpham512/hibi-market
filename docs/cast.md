@@ -12,6 +12,8 @@ Small details: {1–2 details only}. Mood: {gentle/cheerful/sleepy}.
 Rules: `art-bible.md` (Characters and spirits), `asset-pipeline.md` Part A, `npc-prompts.md` (settings, first test, cleanup).
 Names are working names. Each prompt is checked against Tripo's 10,000-character limit.
 
+Customer rarity tiers (Common → Legendary) and spawn conditions: `rarity.md`.
+
 ## Cast overview (86 characters)
 
 | Group | Count | Polycount in Tripo | Final in game |

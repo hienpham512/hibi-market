@@ -18,6 +18,11 @@ No character customization and no walking avatar.
 | Mood and feel references (Oboro no Ichi: inspiration only, never copy) | `docs/inspiration-oboro.md` |
 | Art, models, shaders, textures | `docs/art-bible.md` |
 | Making any 3D art: characters, buildings, props, nature, water | `docs/asset-pipeline.md` + `docs/art-bible.md` |
+| The cast: every character, role, personality and Tripo prompt | `docs/cast.md` |
+| Faces: shared style and each character's face | `docs/faces.md` |
+| Customer rarity, conditions, Customer Book | `docs/rarity.md` |
+| Generating NPCs with Tripo (settings, first test, cleanup) | `docs/npc-prompts.md` |
+| Generating buildings, props, nature, decorations with Tripo | `docs/object-prompts.md` |
 | Lighting, time of day, weather | `docs/lighting.md` |
 | Animation | `docs/animation.md` |
 | Particles and effects | `docs/vfx.md` |

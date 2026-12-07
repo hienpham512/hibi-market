@@ -21,6 +21,9 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **Owner's request 7 Dec:** `docs/requests/2026-12-07-cast-objects-rarity.md`: Phase A (remaining 62 characters
+  and their faces), Phase B (customer rarity, D54), Phase C (125 world objects built by Claude Code, D55). Stop at
+  each checkpoint.
 - **Cast:** the owner reviews `docs/progress/m1-cast-test.md` and the face and line-up sheets; regenerate the 14
   with the prompt changes in section 7; fix sitting in long skirts, the seat measure and the walking dip.
 - **D23/D24:** read docs/world.md and docs/inspiration-oboro.md. River embankment + water shader and the stall

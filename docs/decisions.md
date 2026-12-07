@@ -324,3 +324,14 @@ lighter lower lid. The eyes keep their earlier size (bigger was tried and the ow
 whole head is flattened to the face's own skin colour (texels within 0.16 of it), and the characters' toon material
 has no painted noise, so no "dust" is left. Daichi's painted brow scar is off (it read as a scratch). (The owner;
 Claude for how.)
+
+**D54. Customer rarity** (the owner's decision, 7 Dec). Every customer has a tier: Common, Uncommon, Rare, Epic, Mythic,
+Legendary, setting appearance share, conditions, spending, gifts, visit limits and arrival effect, collected in the
+Customer Book. Earned through play only, never purchasable. Design and per-customer table: docs/rarity.md.
+(Owner, written by Claude in chat.)
+
+**D55. World objects are built by Claude Code, not Tripo** (the owner's decision, 7 Dec). Tripo credits are kept for
+characters. The 125 entries in docs/object-prompts.md become the spec list for the scripted Blender kit, matched to
+the approved cast's look; Oboro no Ichi stays mood inspiration through docs/inspiration-oboro.md only (D24). Objects
+that scripts can't do well may be listed for Tripo. Plan: docs/requests/2026-12-07-cast-objects-rarity.md.
+(Owner, written by Claude in chat.)

@@ -54,6 +54,11 @@ Player controls per store: price (cheap / normal / premium), display (which prod
 - **Regulars' book (常連さん帳):** wordless illustrated story cards unlocked by serving regulars over time.
 - Inspiration and non-copy rules: `inspiration-oboro.md`.
 
+## Customer rarity
+Every customer has a tier (Common, Uncommon, Rare, Epic, Mythic, Legendary) that sets how often they come, under which
+conditions, what they spend and give, and their arrival effect; the Customer Book (お客さま図鑑) collects them all.
+Never purchasable. Full design: `rarity.md`.
+
 ## Customers
 - **Day: humans.** Villagers, travelers, children, monks. Prefer food, tea, daily goods.
 - **Night: spirits (妖怪).** Kitsune, tanuki, kappa, zashiki-warashi, lantern spirits. Prefer charms, sweets, rare items. Pay in kitsunebi.
