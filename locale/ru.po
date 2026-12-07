@@ -12,8 +12,17 @@ msgstr "Уютная ферма и рынок духов"
 msgid "Afternoon"
 msgstr "День"
 
+msgid "Akane"
+msgstr "Аканэ"
+
+msgid "Chiyo"
+msgstr "Тиё"
+
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Daichi"
+msgstr "Дайти"
 
 msgid "Dawn"
 msgstr "Рассвет"
@@ -21,14 +30,77 @@ msgstr "Рассвет"
 msgid "Day %d"
 msgstr "День %d"
 
+msgid "Emi"
+msgstr "Эми"
+
 msgid "Golden hour"
 msgstr "Золотой час"
+
+msgid "Goro"
+msgstr "Горо"
+
+msgid "Grandma Fumi"
+msgstr "Бабушка Фуми"
+
+msgid "Grandpa Genzo"
+msgstr "Дедушка Гэндзо"
+
+msgid "Hana"
+msgstr "Хана"
+
+msgid "Haru"
+msgstr "Хару"
+
+msgid "Kaito"
+msgstr "Кайто"
+
+msgid "Kenta"
+msgstr "Кэнта"
+
+msgid "Kotaro"
+msgstr "Котаро"
+
+msgid "Little Asa"
+msgstr "Малышка Аса"
+
+msgid "Midori-sensei"
+msgstr "Мидори-сэнсэй"
+
+msgid "Mio"
+msgstr "Мио"
 
 msgid "Morning"
 msgstr "Утро"
 
+msgid "Nao"
+msgstr "Нао"
+
 msgid "Night"
 msgstr "Ночь"
+
+msgid "Old Tetsu"
+msgstr "Старый Тэцу"
+
+msgid "Ren"
+msgstr "Рэн"
+
+msgid "Riku"
+msgstr "Рику"
+
+msgid "Sakura"
+msgstr "Сакура"
+
+msgid "Shun"
+msgstr "Сюн"
+
+msgid "Sota"
+msgstr "Сота"
+
+msgid "Yoshi"
+msgstr "Ёси"
+
+msgid "Yui"
+msgstr "Юи"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"

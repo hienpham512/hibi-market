@@ -12,8 +12,17 @@ msgstr "Una fattoria accogliente e un mercato degli spiriti"
 msgid "Afternoon"
 msgstr "Pomeriggio"
 
+msgid "Akane"
+msgstr "Akane"
+
+msgid "Chiyo"
+msgstr "Chiyo"
+
 msgid "Close"
 msgstr "Chiudi"
+
+msgid "Daichi"
+msgstr "Daichi"
 
 msgid "Dawn"
 msgstr "Alba"
@@ -21,14 +30,77 @@ msgstr "Alba"
 msgid "Day %d"
 msgstr "Giorno %d"
 
+msgid "Emi"
+msgstr "Emi"
+
 msgid "Golden hour"
 msgstr "Ora dorata"
+
+msgid "Goro"
+msgstr "Goro"
+
+msgid "Grandma Fumi"
+msgstr "Nonna Fumi"
+
+msgid "Grandpa Genzo"
+msgstr "Nonno Genzo"
+
+msgid "Hana"
+msgstr "Hana"
+
+msgid "Haru"
+msgstr "Haru"
+
+msgid "Kaito"
+msgstr "Kaito"
+
+msgid "Kenta"
+msgstr "Kenta"
+
+msgid "Kotaro"
+msgstr "Kotaro"
+
+msgid "Little Asa"
+msgstr "La piccola Asa"
+
+msgid "Midori-sensei"
+msgstr "Maestra Midori"
+
+msgid "Mio"
+msgstr "Mio"
 
 msgid "Morning"
 msgstr "Mattina"
 
+msgid "Nao"
+msgstr "Nao"
+
 msgid "Night"
 msgstr "Notte"
+
+msgid "Old Tetsu"
+msgstr "Il vecchio Tetsu"
+
+msgid "Ren"
+msgstr "Ren"
+
+msgid "Riku"
+msgstr "Riku"
+
+msgid "Sakura"
+msgstr "Sakura"
+
+msgid "Shun"
+msgstr "Shun"
+
+msgid "Sota"
+msgstr "Sota"
+
+msgid "Yoshi"
+msgstr "Yoshi"
+
+msgid "Yui"
+msgstr "Yui"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

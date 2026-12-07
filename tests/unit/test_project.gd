@@ -27,9 +27,14 @@ func test_event_bus_signals_are_past_tense() -> void:
 		assert_true(String(entry.name).ends_with("ed"), "%s is named in the past tense" % entry.name)
 
 
-func test_main_scene_shows_the_title_card_and_clock() -> void:
+## The boot scene (Play opens the cast test for now, the owner's request during the cast test, 6 Dec; the boot
+## scene comes back as the main scene with the core loop).
+const BOOT_SCENE: String = "res://src/main/boot.tscn"
+
+
+func test_boot_scene_shows_the_title_card_and_clock() -> void:
 	GameLanguage.set_language("en")  # (saved in the test settings, so the boot screen's apply_saved() keeps English)
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load(BOOT_SCENE) as PackedScene
 	assert_true(scene != null)
 	var boot: Control = scene.instantiate()
 	tree.root.add_child(boot)

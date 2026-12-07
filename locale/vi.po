@@ -12,8 +12,17 @@ msgstr "Nông trại ấm cúng và chợ yêu quái"
 msgid "Afternoon"
 msgstr "Buổi chiều"
 
+msgid "Akane"
+msgstr "Akane"
+
+msgid "Chiyo"
+msgstr "Chiyo"
+
 msgid "Close"
 msgstr "Đóng"
+
+msgid "Daichi"
+msgstr "Daichi"
 
 msgid "Dawn"
 msgstr "Bình minh"
@@ -21,14 +30,77 @@ msgstr "Bình minh"
 msgid "Day %d"
 msgstr "Ngày %d"
 
+msgid "Emi"
+msgstr "Emi"
+
 msgid "Golden hour"
 msgstr "Hoàng hôn vàng"
+
+msgid "Goro"
+msgstr "Goro"
+
+msgid "Grandma Fumi"
+msgstr "Bà Fumi"
+
+msgid "Grandpa Genzo"
+msgstr "Ông Genzo"
+
+msgid "Hana"
+msgstr "Hana"
+
+msgid "Haru"
+msgstr "Haru"
+
+msgid "Kaito"
+msgstr "Kaito"
+
+msgid "Kenta"
+msgstr "Kenta"
+
+msgid "Kotaro"
+msgstr "Kotaro"
+
+msgid "Little Asa"
+msgstr "Bé Asa"
+
+msgid "Midori-sensei"
+msgstr "Cô Midori"
+
+msgid "Mio"
+msgstr "Mio"
 
 msgid "Morning"
 msgstr "Buổi sáng"
 
+msgid "Nao"
+msgstr "Nao"
+
 msgid "Night"
 msgstr "Ban đêm"
+
+msgid "Old Tetsu"
+msgstr "Lão Tetsu"
+
+msgid "Ren"
+msgstr "Ren"
+
+msgid "Riku"
+msgstr "Riku"
+
+msgid "Sakura"
+msgstr "Sakura"
+
+msgid "Shun"
+msgstr "Shun"
+
+msgid "Sota"
+msgstr "Sota"
+
+msgid "Yoshi"
+msgstr "Yoshi"
+
+msgid "Yui"
+msgstr "Yui"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

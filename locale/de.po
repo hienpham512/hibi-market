@@ -12,8 +12,17 @@ msgstr "Ein gemütlicher Hof und ein Geistermarkt"
 msgid "Afternoon"
 msgstr "Nachmittag"
 
+msgid "Akane"
+msgstr "Akane"
+
+msgid "Chiyo"
+msgstr "Chiyo"
+
 msgid "Close"
 msgstr "Schließen"
+
+msgid "Daichi"
+msgstr "Daichi"
 
 msgid "Dawn"
 msgstr "Morgendämmerung"
@@ -21,14 +30,77 @@ msgstr "Morgendämmerung"
 msgid "Day %d"
 msgstr "Tag %d"
 
+msgid "Emi"
+msgstr "Emi"
+
 msgid "Golden hour"
 msgstr "Goldene Stunde"
+
+msgid "Goro"
+msgstr "Goro"
+
+msgid "Grandma Fumi"
+msgstr "Oma Fumi"
+
+msgid "Grandpa Genzo"
+msgstr "Opa Genzo"
+
+msgid "Hana"
+msgstr "Hana"
+
+msgid "Haru"
+msgstr "Haru"
+
+msgid "Kaito"
+msgstr "Kaito"
+
+msgid "Kenta"
+msgstr "Kenta"
+
+msgid "Kotaro"
+msgstr "Kotaro"
+
+msgid "Little Asa"
+msgstr "Die kleine Asa"
+
+msgid "Midori-sensei"
+msgstr "Frau Midori"
+
+msgid "Mio"
+msgstr "Mio"
 
 msgid "Morning"
 msgstr "Morgen"
 
+msgid "Nao"
+msgstr "Nao"
+
 msgid "Night"
 msgstr "Nacht"
+
+msgid "Old Tetsu"
+msgstr "Der alte Tetsu"
+
+msgid "Ren"
+msgstr "Ren"
+
+msgid "Riku"
+msgstr "Riku"
+
+msgid "Sakura"
+msgstr "Sakura"
+
+msgid "Shun"
+msgstr "Shun"
+
+msgid "Sota"
+msgstr "Sota"
+
+msgid "Yoshi"
+msgstr "Yoshi"
+
+msgid "Yui"
+msgstr "Yui"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

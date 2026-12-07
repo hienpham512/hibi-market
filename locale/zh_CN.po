@@ -12,8 +12,17 @@ msgstr "温馨的农场与妖怪集市"
 msgid "Afternoon"
 msgstr "午后"
 
+msgid "Akane"
+msgstr "茜"
+
+msgid "Chiyo"
+msgstr "千代"
+
 msgid "Close"
 msgstr "关闭"
+
+msgid "Daichi"
+msgstr "大地"
 
 msgid "Dawn"
 msgstr "黎明"
@@ -21,14 +30,77 @@ msgstr "黎明"
 msgid "Day %d"
 msgstr "第%d天"
 
+msgid "Emi"
+msgstr "惠美"
+
 msgid "Golden hour"
 msgstr "黄金时刻"
+
+msgid "Goro"
+msgstr "吾郎"
+
+msgid "Grandma Fumi"
+msgstr "富美奶奶"
+
+msgid "Grandpa Genzo"
+msgstr "源藏爷爷"
+
+msgid "Hana"
+msgstr "花"
+
+msgid "Haru"
+msgstr "春"
+
+msgid "Kaito"
+msgstr "海斗"
+
+msgid "Kenta"
+msgstr "健太"
+
+msgid "Kotaro"
+msgstr "小太郎"
+
+msgid "Little Asa"
+msgstr "小朝"
+
+msgid "Midori-sensei"
+msgstr "翠老师"
+
+msgid "Mio"
+msgstr "美绪"
 
 msgid "Morning"
 msgstr "清晨"
 
+msgid "Nao"
+msgstr "直"
+
 msgid "Night"
 msgstr "夜晚"
+
+msgid "Old Tetsu"
+msgstr "老铁"
+
+msgid "Ren"
+msgstr "莲"
+
+msgid "Riku"
+msgstr "陆"
+
+msgid "Sakura"
+msgstr "樱"
+
+msgid "Shun"
+msgstr "俊"
+
+msgid "Sota"
+msgstr "飒太"
+
+msgid "Yoshi"
+msgstr "义"
+
+msgid "Yui"
+msgstr "结衣"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"

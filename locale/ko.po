@@ -12,8 +12,17 @@ msgstr "아늑한 농장과 요괴 시장"
 msgid "Afternoon"
 msgstr "오후"
 
+msgid "Akane"
+msgstr "아카네"
+
+msgid "Chiyo"
+msgstr "치요"
+
 msgid "Close"
 msgstr "닫기"
+
+msgid "Daichi"
+msgstr "다이치"
 
 msgid "Dawn"
 msgstr "새벽"
@@ -21,14 +30,77 @@ msgstr "새벽"
 msgid "Day %d"
 msgstr "%d일째"
 
+msgid "Emi"
+msgstr "에미"
+
 msgid "Golden hour"
 msgstr "황금빛 저녁"
+
+msgid "Goro"
+msgstr "고로"
+
+msgid "Grandma Fumi"
+msgstr "후미 할머니"
+
+msgid "Grandpa Genzo"
+msgstr "겐조 할아버지"
+
+msgid "Hana"
+msgstr "하나"
+
+msgid "Haru"
+msgstr "하루"
+
+msgid "Kaito"
+msgstr "카이토"
+
+msgid "Kenta"
+msgstr "켄타"
+
+msgid "Kotaro"
+msgstr "코타로"
+
+msgid "Little Asa"
+msgstr "꼬마 아사"
+
+msgid "Midori-sensei"
+msgstr "미도리 선생님"
+
+msgid "Mio"
+msgstr "미오"
 
 msgid "Morning"
 msgstr "아침"
 
+msgid "Nao"
+msgstr "나오"
+
 msgid "Night"
 msgstr "밤"
+
+msgid "Old Tetsu"
+msgstr "테츠 영감"
+
+msgid "Ren"
+msgstr "렌"
+
+msgid "Riku"
+msgstr "리쿠"
+
+msgid "Sakura"
+msgstr "사쿠라"
+
+msgid "Shun"
+msgstr "슌"
+
+msgid "Sota"
+msgstr "소타"
+
+msgid "Yoshi"
+msgstr "요시"
+
+msgid "Yui"
+msgstr "유이"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

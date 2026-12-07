@@ -34,6 +34,15 @@ const BLINK_SECONDS: float = 0.12
 ## A transformation: the old form shrinks away, then the new one pops in.
 const TRANSFORM_SECONDS: float = 0.5
 const PUFF_COLOUR: Color = Color(0.98, 0.95, 0.88)
+## The face each action shows while it plays (Hibi Town's actions, plus eat and drink).
+const ACTION_FACES: Dictionary[StringName, int] = {
+	&"wave": FaceExpression.HAPPY, &"clap": FaceExpression.HAPPY, &"dance": FaceExpression.HAPPY,
+	&"cheer": FaceExpression.HAPPY, &"laugh": FaceExpression.HAPPY, &"cry": FaceExpression.WORRIED,
+	&"pray": FaceExpression.SLEEPY, &"eat": FaceExpression.TALKING_A, &"drink": FaceExpression.SLEEPY,
+	&"buy": FaceExpression.HAPPY,
+}
+## Where the pupils look while an action plays (layered faces only; x right, y down, -1..1).
+const ACTION_LOOKS: Dictionary[StringName, Vector2] = {&"look": Vector2(0.0, 0.7)}
 
 @export var model_scene: PackedScene
 ## The animal form (spirits), or null.
@@ -51,6 +60,21 @@ const PUFF_COLOUR: Color = Color(0.98, 0.95, 0.88)
 @export var float_height: float = 0.0
 ## Walks in animal form and takes its human shape when it stops.
 @export var walk_as_animal: bool = false
+## Plays the walk standing still (the character viewer's preview).
+@export var walk_in_place: bool = false
+## The hairstyle it wears (a model's "Hair_<style>" mesh; "" none): Hibi Town's styles (tools/blender/hibi_hair.py).
+@export var hair: String = "":
+	set(value):
+		hair = value
+		_dress()
+## The outfit it wears (a model's "Outfit_<name>__<hidden body parts>" mesh; "" none): old Japanese dress
+## (tools/blender/hibi_clothes.py). An outfit hides the "Body_<part>" meshes it covers; hair hides the scalp.
+@export var outfit: String = "":
+	set(value):
+		outfit = value
+		_dress()
+## The action playing while it stands (&"" none): sit, sit_ground, eat, drink, clap, pray, wave, dance, cheer, laugh, cry.
+var action: StringName = &""
 
 ## The expression shown between blinks.
 var expression: FaceExpression = FaceExpression.NEUTRAL
@@ -135,6 +159,43 @@ func transform_to(to_animal: bool, instant: bool = false) -> void:
 		_puff.restart()
 
 
+## Plays an action while standing (it ends when the character walks on, or with stop_action()).
+func play_action(name: StringName) -> void:
+	action = name
+	if ACTION_FACES.has(name):
+		set_expression(ACTION_FACES[name] as FaceExpression)
+	set_look(ACTION_LOOKS.get(name, Vector2.ZERO))
+
+
+func stop_action() -> void:
+	action = &""
+	set_expression(FaceExpression.NEUTRAL)
+	set_look(Vector2.ZERO)
+
+
+## Where the head bone starts (the neck) in the world, INF without a skeleton: a close-up camera looks a little
+## above it.
+func head_position() -> Vector3:
+	var skeleton := find_child("*", true, false) as Skeleton3D
+	for node: Node in find_children("*", "Skeleton3D", true, false):
+		skeleton = node as Skeleton3D
+		break
+	if skeleton == null:
+		return Vector3.INF
+	var bone: int = skeleton.find_bone("head")
+	if bone < 0:
+		return Vector3.INF
+	return skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
+
+
+## Turns the pupils (layered faces; x right, y down, -1..1).
+func set_look(direction: Vector2) -> void:
+	for face: MeshInstance3D in _faces:
+		var material := face.get_active_material(0) as ShaderMaterial
+		if material != null and material.shader == ToonMaterials.FACE_LAYERS_SHADER:
+			face.set_instance_shader_parameter(&"look", direction)
+
+
 ## Shows an expression (it still blinks over it).
 func set_expression(value: FaceExpression) -> void:
 	expression = value
@@ -167,7 +228,12 @@ func _process(delta: float) -> void:
 			_turn_toward(to_target, delta)
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
-	_set_state(&"walk" if moving else &"idle")
+	if moving or walk_in_place:
+		_set_state(&"walk")
+	elif action != &"" and animation_tree != null and player != null and player.has_animation(action):
+		_set_state(action)
+	else:
+		_set_state(&"idle")
 
 
 func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
@@ -181,15 +247,56 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 		var mesh_instance := node as MeshInstance3D
 		for surface: int in mesh_instance.mesh.get_surface_count():
 			var material := mesh_instance.get_active_material(surface) as ShaderMaterial
-			if material != null and material.shader == ToonMaterials.FACE_SHADER:
+			if material != null and material.shader in [ToonMaterials.FACE_SHADER, ToonMaterials.FACE_LAYERS_SHADER]:
 				_faces.append(mesh_instance)
 				break
+	_dress(form.model)
 	form.player = form.model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if form.player != null:
 		for animation_name: StringName in form.player.get_animation_list():
 			form.player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
 		form.tree = _build_animation_tree(form.player)
 	return form
+
+
+## The hairstyles a model carries ("Hair_<style>" meshes).
+func hairstyles() -> PackedStringArray:
+	var out := PackedStringArray()
+	if _forms.is_empty():
+		return out
+	for node: Node in _forms[0].model.find_children("Hair_*", "MeshInstance3D", true, false):
+		out.append(node.name.trim_prefix("Hair_"))
+	out.sort()
+	return out
+
+
+## The outfits a model carries.
+func outfits() -> PackedStringArray:
+	var out := PackedStringArray()
+	if _forms.is_empty():
+		return out
+	for node: Node in _forms[0].model.find_children("Outfit_*", "MeshInstance3D", true, false):
+		out.append(String(node.name).trim_prefix("Outfit_").get_slice("__", 0))
+	out.sort()
+	return out
+
+
+## Shows the hair and outfit it wears, and only the body parts they leave bare.
+func _dress(root: Node = null) -> void:
+	var roots: Array[Node] = []
+	if root != null:
+		roots.append(root)
+	else:
+		for form: Form in _forms:
+			roots.append(form.model)
+	# The body is always there, whole: hair and clothes are worn over it, like real clothes, so an opening
+	# (a sleeve's end, a gap between locks) shows skin, never the background (the owner, 6 Dec). Any outfit
+	# works on any body without knowing which parts it covers.
+	for r: Node in roots:
+		for node: Node in r.find_children("Hair_*", "MeshInstance3D", true, false):
+			(node as MeshInstance3D).visible = node.name == "Hair_" + hair
+		for node: Node in r.find_children("Outfit_*", "MeshInstance3D", true, false):
+			(node as MeshInstance3D).visible = String(node.name).trim_prefix("Outfit_").get_slice("__", 0) == outfit
 
 
 func _use_form(index: int) -> void:
@@ -284,8 +391,8 @@ func _update_blink(delta: float) -> void:
 
 static func _build_animation_tree(anim_player: AnimationPlayer) -> AnimationTree:
 	var machine := AnimationNodeStateMachine.new()
-	for animation_name: StringName in [&"idle", &"walk"]:
-		if not anim_player.has_animation(animation_name):
+	for animation_name: StringName in anim_player.get_animation_list():
+		if animation_name == &"RESET":
 			continue
 		var node := AnimationNodeAnimation.new()
 		node.animation = animation_name
@@ -295,8 +402,10 @@ static func _build_animation_tree(anim_player: AnimationPlayer) -> AnimationTree
 	var start := AnimationNodeStateMachineTransition.new()
 	start.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
 	machine.add_transition(&"Start", &"idle", start)
-	if machine.has_node(&"walk"):
-		for pair: Array in [[&"idle", &"walk"], [&"walk", &"idle"]]:
+	for animation_name: StringName in anim_player.get_animation_list():  # every animation to and from idle (and walk)
+		if animation_name in [&"RESET", &"idle"]:
+			continue
+		for pair: Array in [[&"idle", animation_name], [animation_name, &"idle"]] + ([[animation_name, &"walk"]] if animation_name != &"walk" and machine.has_node(&"walk") else []):
 			var blend := AnimationNodeStateMachineTransition.new()
 			blend.xfade_time = BLEND_SECONDS
 			machine.add_transition(pair[0], pair[1], blend)

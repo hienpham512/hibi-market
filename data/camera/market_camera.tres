@@ -4,3 +4,5 @@
 
 [resource]
 script = ExtResource("1_cl")
+pitch_far = 35.0
+pitch_near = 25.0
