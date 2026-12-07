@@ -27,16 +27,16 @@ func _ready() -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			_next())
 	add_child(shade)
-	var ribbon: PaperPanel = PaperPanel.make(&"title", Vector4(26, 8, 26, 14))
+	var ribbon: UiPanel = UiPanel.make(&"title", Vector4(26, 8, 26, 14))
 	ribbon.anchor_left = 0.5
 	ribbon.anchor_right = 0.5
 	ribbon.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	ribbon.offset_top = 90
 	ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ribbon)
-	_title = UiStyle.title("", 18, PaperPanel.ON_TITLE)
+	_title = UiStyle.title("", 18, UiPanel.ON_TITLE)
 	ribbon.add_child(_title)
-	var box: PaperPanel = PaperPanel.make(&"sheet", Vector4(28, 22, 28, 22))
+	var box: UiPanel = UiPanel.make(&"sheet", Vector4(28, 22, 28, 22))
 	box.anchor_left = 0.5
 	box.anchor_right = 0.5
 	box.anchor_top = 1.0

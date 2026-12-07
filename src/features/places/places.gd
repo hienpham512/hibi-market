@@ -30,6 +30,7 @@ var _switching: bool = false
 
 func _ready() -> void:
 	MarketCharacter.world_scale = WORLD_CHARACTER_SCALE
+	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)
@@ -203,6 +204,7 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	MarketCharacter.world_scale = 1.0
+	UiStyle.night = false
 	if game != null and not _discard and not OS.get_cmdline_user_args().has("--new-game"):
 		game.save_game()
 	for place: Node in places.values():  # (the hidden place is not in the tree: free it too)

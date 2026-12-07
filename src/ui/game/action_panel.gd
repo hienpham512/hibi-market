@@ -1,5 +1,5 @@
 class_name ActionPanel
-extends PaperPanel
+extends UiPanel
 ## The game's one interaction panel (a view only: src/ui): a title, lines, progress bars and buttons, filled by
 ## whoever opened it (a field, a workshop, a store, the storehouse, the shop). It rebuilds itself every half second
 ## while open, so timers count down. Esc or the close button closes it.
@@ -36,7 +36,7 @@ func _ready() -> void:
 	_title = UiStyle.title("", 15)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
-	var close: TextureButton = UiStyle.seal_close()
+	var close: Button = UiStyle.seal_close()
 	close.pressed.connect(hide_panel)
 	head.add_child(close)
 	var scroll := ScrollContainer.new()  # (long lists, like the shop, scroll inside a panel no taller than the screen)
@@ -58,6 +58,9 @@ func open(title: String, fill: Callable) -> void:
 	_title.text = title
 	_fill = fill
 	visible = true
+	var hud: Node = get_parent()
+	if hud != null and hud.get(&"bubble") != null:  # (one thing open at a time: the bubble goes)
+		(hud.get(&"bubble") as ActionBubble).close()
 	_rebuild()
 
 
@@ -77,16 +80,27 @@ func _process(delta: float) -> void:
 		_rebuild()
 
 
+## The contents are built in a fresh box and swapped in only if they differ from what is shown; the old box leaves
+## at once (never two sets on screen for a frame: no blinking).
 func _rebuild() -> void:
 	var kept: int = _scroll.scroll_vertical if _scroll != null else 0
-	for c: Node in _box.get_children():
-		c.queue_free()
+	var old: VBoxContainer = _box
+	_box = VBoxContainer.new()
+	_box.add_theme_constant_override(&"separation", 5)
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if _fill.is_valid():
 		_fill.call(self)
-	await get_tree().process_frame
-	if _scroll != null and is_instance_valid(_box):
-		_scroll.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, MAX_HEIGHT)
-		_scroll.scroll_vertical = kept  # (the timers' refresh never moves the list)
+	if old != null and is_instance_valid(old) and old.get_parent() != null and UiStyle.signature(old) == UiStyle.signature(_box):
+		_box.free()
+		_box = old
+		return
+	if old != null and is_instance_valid(old):
+		if old.get_parent() != null:
+			old.get_parent().remove_child(old)
+		old.queue_free()
+	_scroll.add_child(_box)
+	_scroll.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, MAX_HEIGHT)
+	_scroll.set_deferred(&"scroll_vertical", kept)  # (the timers' refresh never moves the list)
 
 
 func line(text: String, colour: Color = UiStyle.TEXT, size: int = 10) -> Label:
@@ -145,8 +159,8 @@ func add_row(row: Control) -> void:
 
 ## A section title on a coloured ribbon.
 func ribbon(text: String) -> void:
-	var pill: PaperPanel = PaperPanel.make(&"title")  # (an indigo noren cloth)
-	var l: Label = UiStyle.label(text, 10, PaperPanel.ON_TITLE)
+	var pill: UiPanel = UiPanel.make(&"title")  # (an indigo noren cloth)
+	var l: Label = UiStyle.label(text, 10, UiPanel.ON_TITLE)
 	pill.add_child(l)
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_box.add_child(pill)

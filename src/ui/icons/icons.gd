@@ -4,7 +4,7 @@ extends RefCounted
 ## currencies (coin, kitsunebi) and the tools (storehouse, shop, build, book, goals, orders, settings, lantern, home,
 ## person, heart, star, clock, sickle, seed_bag). Missing ones give null, so a button falls back to its words.
 
-const FOLDER: String = "res://assets/textures/icons/"
+const FOLDER: String = "res://assets/textures/icons_raw/"  # (the bright renders: they glow on the night panels, D74)
 static var _cache: Dictionary = {}
 
 
@@ -17,8 +17,8 @@ static func get_icon(id: String) -> Texture2D:
 	return tex
 
 
-## A round picture button (D73, hand-drawn): an icon in a small ink circle washed with its kind's colour (paper,
-## peach for the main action, soft gold for buying), an optional small badge (a price, a count, a time) at its foot;
+## A round picture button (D74, lantern night): an icon in a dark see-through circle whose ring glows (warm, red-orange
+## for the main action, gold for buying), an optional small badge (a price, a count, a time) at its foot;
 ## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.
 static func round_button(id: String, tip: String, size: float = 54.0, button_kind: StringName = &"default",
 		badge: String = "", fallback: String = "") -> Button:
@@ -28,14 +28,33 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var colours: Array = UiStyle.KINDS.get(button_kind, UiStyle.KINDS[&"default"])
-	var seal_kind: String = String(button_kind) if button_kind in [&"primary", &"buy"] else "default"
+	# (a dark see-through circle whose ring glows warm: lantern-night look, D74; the kind sets the glow's colour)
+	var glow: Color = {&"primary": Color(1.0, 0.45, 0.3), &"buy": Color(1.0, 0.82, 0.4)}.get(button_kind, UiPanel.GLOW)
 	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus", &"hover_pressed"]:
-		# (a hand-drawn circle: a light wash in a thin ink ring, D73; drawn by tools/ui/make_paper_ui.py)
-		var file: String = {&"hover": "hover", &"pressed": "pressed", &"hover_pressed": "pressed", &"disabled": "disabled"}.get(state, "normal")
-		var box := StyleBoxTexture.new()
-		box.texture = load("res://assets/ui/paper/btn_%s_%s.png" % [seal_kind, file]) as Texture2D
-		if state == &"focus":
-			box = StyleBoxTexture.new()
+		var box := StyleBoxFlat.new()
+		box.set_corner_radius_all(int(size))
+		box.anti_aliasing = true
+		box.bg_color = Color(UiPanel.NIGHT, 0.6)
+		box.border_color = Color(glow, 0.6)
+		box.set_border_width_all(2)
+		box.shadow_color = Color(glow, 0.22)
+		box.shadow_size = 7
+		match state:
+			&"hover":
+				box.bg_color = Color(UiPanel.NIGHT, 0.72)
+				box.border_color = Color(glow, 0.95)
+				box.shadow_color = Color(glow, 0.5)
+				box.shadow_size = 13
+			&"pressed", &"hover_pressed":
+				box.bg_color = Color(UiPanel.NIGHT, 0.85)
+				box.shadow_size = 4
+			&"disabled":
+				box.bg_color = Color(UiPanel.NIGHT, 0.35)
+				box.border_color = Color(1, 1, 1, 0.18)
+				box.shadow_size = 0
+			&"focus":
+				box.draw_center = false
+				box.shadow_size = 0
 		b.add_theme_stylebox_override(state, box)
 	var tex: Texture2D = get_icon(id)
 	if tex != null:
@@ -46,7 +65,7 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 		b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
-		var inset: float = size * 0.15
+		var inset: float = size * 0.14
 		pic.offset_left = inset
 		pic.offset_top = inset * 0.95
 		pic.offset_right = -inset
@@ -65,8 +84,8 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 	var pill := PanelContainer.new()
 	var box := StyleBoxFlat.new()
-	box.bg_color = UiStyle.CREAM
-	box.border_color = UiStyle.WOOD
+	box.bg_color = Color(UiPanel.NIGHT, 0.85)
+	box.border_color = Color(UiPanel.GLOW, 0.6)
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(8)
 	box.content_margin_left = 5
@@ -76,7 +95,7 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 	box.anti_aliasing = true
 	pill.add_theme_stylebox_override(&"panel", box)
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l: Label = UiStyle.label(text, 9, colour)
+	var l: Label = UiStyle.label(text, 9, UiPanel.TEXT if colour == UiStyle.TEXT else colour)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pill.add_child(l)
@@ -109,3 +128,25 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(l)
 	return row
+
+
+## A button with its name in small words under it (the owner, 7 Dec: "buttons have no small words, I don't
+## understand"): the name is the part of `text` before " · " (the rest stays in the tooltip).
+static func captioned(button: Control, text: String, width: float = 64.0) -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 3)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	var holder := CenterContainer.new()
+	holder.add_child(button)
+	col.add_child(holder)
+	var words: String = text.get_slice(" · ", 0).get_slice(" (", 0)
+	var caption: Label = UiStyle.label(words, 8, UiStyle.TEXT)
+	caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.custom_minimum_size = Vector2(width, 0)
+	caption.add_theme_constant_override(&"outline_size", 4)
+	caption.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.1, 0.8))
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(caption)
+	return col

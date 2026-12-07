@@ -9,7 +9,7 @@ const REFRESH: float = 0.5
 var camera: Camera3D
 var anchor: Vector3 = Vector3.INF
 var _fill: Callable
-var _tray: PaperPanel
+var _tray: UiPanel
 var _row: HBoxContainer
 var _top: VBoxContainer
 var _refresh: float = 0.0
@@ -18,7 +18,7 @@ var _refresh: float = 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_tray = PaperPanel.make(&"small", Vector4(16, 12, 16, 16))
+	_tray = UiPanel.make(&"small", Vector4(16, 12, 16, 16))
 	add_child(_tray)
 	_top = VBoxContainer.new()
 	_top.add_theme_constant_override(&"separation", 4)
@@ -31,6 +31,9 @@ func open(at: Vector3, _rig: Node, fill: Callable) -> void:
 	anchor = at
 	_fill = fill
 	visible = true
+	var hud: Node = get_parent()
+	if hud != null and hud.get(&"panel") != null:  # (one thing open at a time: the window goes)
+		(hud.get(&"panel") as ActionPanel).hide_panel()
 	_rebuild()
 
 
@@ -62,13 +65,24 @@ func _process(delta: float) -> void:
 		clampf(spot.y - size_now.y - 18.0, 60.0, screen.y - size_now.y - 70.0))
 
 
+## Built fresh and swapped in only when something shown changed; the old contents leave at once (no blinking).
 func _rebuild() -> void:
 	_refresh = REFRESH
-	for c: Node in _top.get_children():
-		c.queue_free()
+	var old: VBoxContainer = _top
+	_top = VBoxContainer.new()
+	_top.add_theme_constant_override(&"separation", 4)
 	_row = null
 	if _fill.is_valid():
 		_fill.call(self)
+	if old != null and is_instance_valid(old) and old.get_parent() != null and UiStyle.signature(old) == UiStyle.signature(_top):
+		_top.free()
+		_top = old
+		return
+	if old != null and is_instance_valid(old):
+		if old.get_parent() != null:
+			old.get_parent().remove_child(old)
+		old.queue_free()
+	_tray.add_child(_top)
 
 
 func _ensure_row() -> HBoxContainer:
@@ -106,7 +120,7 @@ func action(icon_id: String, tip: String, do: Callable, enabled: bool = true, ba
 	b.pressed.connect(func() -> void:
 		do.call()
 		_refresh = 0.05)
-	_ensure_row().add_child(b)
+	_ensure_row().add_child(Icons.captioned(b, tip, maxf(size + 10.0, 56.0)))
 	return b
 
 

@@ -750,6 +750,9 @@ msgstr "Matsuri đây! Cả thị trấn đang bàn tán: đã đến Đại l�
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Menu (Esc)"
 msgstr "Menu (Esc)"
 
@@ -1430,6 +1433,9 @@ msgstr "rau củ"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "khách trả chút tiền, +%d bầu không khí"
+
+msgid "·"
+msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

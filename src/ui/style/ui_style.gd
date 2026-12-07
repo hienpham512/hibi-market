@@ -111,6 +111,8 @@ static func panel(background: Color = CREAM_DEEP, radius: int = 10, margin: floa
 ## A window's frame: warm wood (thicker along the bottom, like a slab) round
 ## a cream inside, 18 px corners, a soft drop shadow.
 static func window_frame(margin: float = 10.0) -> StyleBoxFlat:
+	if night:
+		return UiPanel.style(&"sheet", Vector4(margin + 6, margin + 4, margin + 6, margin + 6))
 	var style := StyleBoxFlat.new()
 	style.bg_color = CREAM
 	style.border_color = WOOD
@@ -128,6 +130,8 @@ static func window_frame(margin: float = 10.0) -> StyleBoxFlat:
 
 ## A popup's or speech bubble's frame: cream in a thinner wood frame.
 static func popup_frame(margin: float = 8.0) -> StyleBoxFlat:
+	if night:
+		return UiPanel.style(&"small", Vector4(margin + 4, margin + 2, margin + 4, margin + 4))
 	var style := panel(CREAM, 16, margin)
 	style.border_color = WOOD
 	style.set_border_width_all(3)
@@ -273,11 +277,27 @@ static func close_button() -> Button:
 
 
 ## A label in the shared look. `text` is the English text (auto-translated).
+## In the game the interface is the lantern-night look (D74): dark see-through panels, so the ink colours become
+## light ones (the dev tools keep the light look). Places turns it on.
+static var night: bool = false
+const NIGHT_COLOURS: Dictionary = {
+	"5a3a1e": Color("f4ecda"), "8a6848": Color("cdbfa6"), "7a3e18": Color("ffd59a"), "3a8a2a": Color("a6e3a0"),
+	"c8402a": Color("ff9c86"), "d8780e": Color("ffbe6a"), "4a382e": Color("f4ecda"),
+}
+
+
+static func ink(color: Color) -> Color:
+	if not night:
+		return color
+	var key: String = color.to_html(false)
+	return NIGHT_COLOURS.get(key, color) if NIGHT_COLOURS.has(key) else color
+
+
 static func label(text: String = "", size: int = 10, color: Color = TEXT) -> Label:
 	var node := Label.new()
 	node.text = text
 	node.add_theme_font_size_override(&"font_size", text_size(size))
-	node.add_theme_color_override(&"font_color", color)
+	node.add_theme_color_override(&"font_color", ink(color))
 	# Text is never cut off with "…": labels wrap (docs/ui-localization.md).
 	node.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	return node
@@ -291,6 +311,22 @@ static func title(text: String, size: int = 16, color: Color = TITLE) -> Label:
 
 
 ## Installs the shared look as the default theme for every control, once.
+## What a built piece of interface shows, as text (its words, its bars' values, which buttons are on), so a refresh
+## can tell whether anything changed and skip swapping identical contents (no blinking).
+static func signature(node: Node) -> String:
+	var parts: PackedStringArray = []
+	for c: Node in node.find_children("*", "", true, false):
+		if c is Label:
+			parts.append((c as Label).text)
+		elif c is Range:
+			parts.append(str(snappedf((c as Range).value, 0.01)))
+		elif c is BaseButton:
+			parts.append("b%d%s" % [int((c as BaseButton).disabled), (c as BaseButton).tooltip_text])
+		elif c is TextureRect and (c as TextureRect).texture != null:
+			parts.append((c as TextureRect).texture.resource_path)
+	return "|".join(parts)
+
+
 static func install_theme() -> void:
 	if _theme_installed:
 		return
@@ -365,23 +401,30 @@ static func install_theme() -> void:
 	theme.set_stylebox(&"grabber_area_highlight", &"HSlider", filled)
 
 
-## A progress bar's groove (paper with an ink line) or its soft teal fill (the hand-drawn interface, D73).
-static func paper_bar(filled: bool) -> StyleBoxTexture:
-	var box := StyleBoxTexture.new()
-	box.texture = load("res://assets/ui/paper/bar_fill.png" if filled else "res://assets/ui/paper/bar_back.png") as Texture2D
-	for side: int in [SIDE_LEFT, SIDE_RIGHT]:
-		box.set_texture_margin(side, 6.0)
-	box.set_texture_margin(SIDE_TOP, 5.0)
-	box.set_texture_margin(SIDE_BOTTOM, 5.0)
+## A progress bar's groove (a dark see-through channel) or its lantern-orange fill (D74).
+static func night_bar(filled: bool) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.set_corner_radius_all(5)
+	box.anti_aliasing = true
+	if filled:
+		box.bg_color = Color("f2a64c")
+		box.shadow_color = Color(1.0, 0.6, 0.25, 0.4)
+		box.shadow_size = 4
+	else:
+		box.bg_color = Color(0, 0, 0, 0.35)
+		box.border_color = Color(1.0, 0.75, 0.45, 0.25)
+		box.set_border_width_all(1)
 	return box
 
 
-## The close button: a hand-drawn ink cross (D73).
-static func seal_close() -> TextureButton:
-	var b := TextureButton.new()
-	b.texture_normal = load("res://assets/ui/paper/close.png") as Texture2D
-	b.ignore_texture_size = true
-	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+## The close button: a soft cream cross that glows on hover (D74).
+static func seal_close() -> Button:
+	var b := Button.new()
+	b.text = "✕"
+	b.flat = true
+	b.add_theme_font_size_override(&"font_size", text_size(14))
+	b.add_theme_color_override(&"font_color", Color(UiPanel.TEXT, 0.75))
+	b.add_theme_color_override(&"font_hover_color", Color("ffcf8a"))
 	b.custom_minimum_size = Vector2(30, 30)
 	b.tooltip_text = "Close"  # i18n
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -389,25 +432,28 @@ static func seal_close() -> TextureButton:
 	return b
 
 
-## A text button on a hand-drawn paper tag with ink words (the title menu, settings) (D73).
-static func paper_button(text: String, size: int = 13) -> Button:
+## A text button on a lantern-night tag with cream words that glows warm on hover (the title menu, settings) (D74).
+static func night_button(text: String, size: int = 13) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.add_theme_font_override(&"font", title("", size).get_theme_font(&"font"))
 	b.add_theme_font_size_override(&"font_size", text_size(size))
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
-		var box: StyleBoxTexture = PaperPanel.style(&"tag", Vector4(18, 8, 18, 9))
+		var box: StyleBoxFlat = UiPanel.style(&"tag", Vector4(18, 8, 18, 9))
 		if state == &"hover":
-			box.modulate_color = Color(0.9, 0.97, 0.95)
+			box.border_color = Color(UiPanel.GLOW, 0.85)
+			box.shadow_color = Color(UiPanel.GLOW, 0.4)
+			box.shadow_size = 12
 		elif state == &"pressed" or state == &"hover_pressed":
-			box.modulate_color = Color(0.82, 0.78, 0.74)
+			box.bg_color = Color(UiPanel.NIGHT, 0.8)
 		elif state == &"disabled":
-			box.modulate_color = Color(0.7, 0.7, 0.7, 0.7)
+			box.bg_color = Color(UiPanel.NIGHT, 0.3)
 		elif state == &"focus":
-			box = StyleBoxTexture.new()
+			box.draw_center = false
+			box.shadow_size = 0
 		b.add_theme_stylebox_override(state, box)
-	b.add_theme_color_override(&"font_color", PaperPanel.INK)
-	b.add_theme_color_override(&"font_hover_color", Color("2f6d6a"))
-	b.add_theme_color_override(&"font_pressed_color", PaperPanel.INK)
+	b.add_theme_color_override(&"font_color", UiPanel.TEXT)
+	b.add_theme_color_override(&"font_hover_color", Color("ffe2b0"))
+	b.add_theme_color_override(&"font_pressed_color", UiPanel.TEXT)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	return b

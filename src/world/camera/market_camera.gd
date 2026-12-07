@@ -9,8 +9,9 @@ extends Node3D
 ## (data/camera/market_camera.tres). Free rotation (decoration and photo
 ## modes) and saved views arrive with those modes (Milestones 2-3).
 ##
-## Inputs: mouse wheel zoom; Q/E or right-drag to turn; middle-drag, WASD or
-## the arrow keys to pan. (Equivalent to a spring arm with no collisions: a
+## Inputs: mouse wheel zoom; Q/E or right-drag sideways to turn; right-drag up and down or Page Up / Page Down to
+## tilt the view (the owner, 7 Dec: "how do I move the camera up and down?"); left- or middle-drag, WASD or the
+## arrow keys to pan. (Equivalent to a spring arm with no collisions: a
 ## top-down view never needs them.)
 
 signal turned(corner: int)
@@ -37,6 +38,12 @@ const GROUND_CLEARANCE: float = 3.0
 ## Where things are heading (the eased values follow).
 var target_position: Vector3 = Vector3.ZERO
 var target_zoom: float = 0.4  # 0 = closest, 1 = farthest
+## The player's own tilt on top of the zoom's (degrees: + looks more from above, - lower and closer to level).
+var pitch_offset: float = 0.0
+const PITCH_MIN: float = 8.0
+const PITCH_MAX: float = 78.0
+const DRAG_TILT_SPEED: float = 0.18     # degrees per pixel while right-dragging up and down
+const KEY_TILT_SPEED: float = 40.0      # degrees per second while Page Up / Page Down is held
 var corner: int = 0
 ## Free turning on top of the corner (the owner, 7 Dec: "the player can turn the camera 360 degrees"): right-drag
 ## turns smoothly, holding Q / E keeps turning.
@@ -83,6 +90,9 @@ func _process(delta: float) -> void:
 		if move != Vector2.ZERO:
 			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)
 		yaw_offset += Input.get_axis(&"camera_turn_left", &"camera_turn_right") * KEY_TURN_SPEED * delta
+		var tilt: float = (1.0 if Input.is_physical_key_pressed(KEY_PAGEUP) else 0.0) - (1.0 if Input.is_physical_key_pressed(KEY_PAGEDOWN) else 0.0)
+		if tilt != 0.0:
+			_tilt(tilt * KEY_TILT_SPEED * delta)
 	var ease_t: float = 1.0 - exp(-delta / maxf(limits.ease_seconds, 0.001))
 	position = position.lerp(target_position, ease_t)
 	_zoom = lerpf(_zoom, target_zoom, ease_t)
@@ -108,8 +118,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var motion := event as InputEventMouseMotion
 		if _panning:
 			pan_by(-motion.relative * _metres_per_pixel())
-		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		elif motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:  # (sideways turns, up and down tilts)
 			yaw_offset += motion.relative.x * DRAG_TURN_SPEED
+			_tilt(motion.relative.y * DRAG_TILT_SPEED)
 	elif event is InputEventPanGesture:  # (a Mac trackpad: two fingers move the camera)
 		pan_by((event as InputEventPanGesture).delta * _metres_per_pixel() * 12.0)
 	elif event is InputEventMagnifyGesture:  # (pinch to zoom)
@@ -166,9 +177,14 @@ func distance() -> float:
 	return lerpf(limits.min_distance, limits.max_distance, _zoom)
 
 
-## Degrees down from level.
+## Degrees down from level: the zoom's tilt plus the player's own.
 func pitch() -> float:
-	return lerpf(limits.pitch_near, limits.pitch_far, _zoom)
+	return clampf(lerpf(limits.pitch_near, limits.pitch_far, _zoom) + pitch_offset, PITCH_MIN, PITCH_MAX)
+
+
+func _tilt(degrees: float) -> void:
+	var base: float = lerpf(limits.pitch_near, limits.pitch_far, _zoom)
+	pitch_offset = clampf(pitch_offset + degrees, PITCH_MIN - base, PITCH_MAX - base)
 
 
 func _place_camera() -> void:

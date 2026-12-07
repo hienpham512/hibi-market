@@ -607,3 +607,42 @@ The owner rejected the washi-and-lacquer look ("I don't like this, change it") a
 - **Less on screen**: the level and the place switch (two words, the stroke under the one shown) top left, the goals
   list under them, the counters, the clock and the menu top right, a slim row of small buttons bottom centre with
   nothing behind it, messages under the top row.
+
+## D74 — Game flow v2: timed orders, the day-end report, river/lake/sea farming, boats and ships, decorations that draw customers (7 Dec)
+The owner: the game starts with the farm; at the market customers ask for items with a time limit; orders bring coins
+and EXP to upgrade the farm, build stalls, unlock boat stalls and ship trade; decorations attract rarer customers who
+give more; the farm also has a river, a lake and the sea for seafood and river goods; every 24-minute game day ends
+with a report. "Oboro no Ichi + Hay Day + SimCity". `docs/game-flow.md` rewritten as v2 (keeps D70's story, town
+building and interface). (Owner, written by Claude in chat.)
+
+## D75 — The market is built from scratch on fixed terrain (7 Dec)
+The owner: like Oboro no Ichi, players build their market from scratch; keep the map (river, lake, sea) and let players
+plan the tiles, decorations, stalls, restaurants and stores. The terrain is fixed; ground and path tiles, water-edge
+tiles, bridges, stalls, stores, restaurants (new), boat stalls, homes, services and decorations are all placed by the
+player on the grid, with free moving, blueprint mode and overlays. Only the story ruins (gate, pier, temple) are
+pre-placed. Replaces D70's fixed lots. `docs/game-flow.md` section 9. (Owner, written by Claude in chat.)
+
+## D76 — Icons in two levels: simple glowing line icons, full art for details (7 Dec)
+The owner: all icons simple and minimal, "like Oboro, just the outline glowing", while details still show full art.
+Level 1: outline-only, minimal, one stroke weight, rounded, with a soft warm glow; colour by state (ink/cream default,
+gold active, vermilion alert, tier colours for rarity); SVG white strokes coloured by one IconGlow shader; used in the
+HUD, buttons, bubbles, build tools, markers and menus. Level 2: the full painted illustration in item cards, the
+catalogue, the Customer Book, rewards and story scenes. Replaces D73's flat-illustration icons for the interface; D73's
+paper panels stay. Oboro is mood only (D24). `docs/ui-localization.md`. (Owner, written by Claude in chat.)
+
+## D74 — The lantern-night interface; no more blinking or overlapping; names under buttons; tilt; hover glow (7 Dec)
+The owner rejected the Spiritfarer-like paper ("I don't like the new theme, check how Oboro does it?"). Oboro's UI
+was not looked at (D24: inspiration only, never copy its UI); the owner asked for "transparent, mysterious, not like
+this one" and approved the result ("the theme, menu and buttons look better now").
+- **Look** (UiPanel.style, one place): deep night-indigo you can see the world through, a thin warm edge, a soft
+  lantern glow; lantern-red tags for titles; round buttons as dark see-through circles whose ring glows (red-orange
+  for the main action, gold for buying) and brightens on hover; cream text in the game (UiStyle.night maps the ink
+  colours); bright rendered icons (icons_raw).
+- **Blinking fixed**: windows and bubbles rebuilt twice a second queued the old contents for deletion while adding
+  the new ones in the same frame (two sets on screen for a frame); now built aside, swapped only when something
+  changed, the old ones removed at once.
+- **No more overlapping**: scenes and cards one at a time (a queue); a window closes the bubble and the other way
+  round; the goals step aside while anything is open.
+- **Names under buttons** (the dock, the menu, the bubbles' buttons; Icons.captioned).
+- **Camera tilt**: right-drag up and down (sideways still turns), or Page Up / Page Down.
+- **Hover glow**: what a click would act on glows warm (a pulsing rim) and the cursor becomes a hand.

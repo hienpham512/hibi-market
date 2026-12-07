@@ -90,7 +90,7 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocked
-	add_child(card)
+	_show_overlay(card, card.closed)
 
 
 ## A reward flying from a spot in the place to its counter on the HUD.
@@ -177,10 +177,26 @@ func _scene(title: String, lines: PackedStringArray) -> void:
 	var scene := StoryScene.new()
 	scene.title = title
 	scene.lines = lines
+	await _show_overlay(scene, scene.finished)
+
+
+## Scenes and cards one at a time (never two over each other): each waits for the one before to close.
+var _overlay_busy: bool = false
+signal _overlay_done
+
+
+func _show_overlay(node: Node, done: Signal) -> void:
+	while _overlay_busy:
+		await _overlay_done
+	_overlay_busy = true
+	hud.overlay_open = true
 	hud.bubble.close()
 	hud.panel.hide_panel()
-	add_child(scene)
-	await scene.finished
+	add_child(node)
+	await done
+	_overlay_busy = false
+	hud.overlay_open = false
+	_overlay_done.emit()
 
 
 ## A goal's picture: what it asks for (a crop's seed bag, the product made, coins for selling, kitsunebi at night…).
@@ -456,7 +472,73 @@ func _helpers_restock() -> void:
 					"count": 99, "level": slot.level}))
 
 
+# --- the hover glow -------------------------------------------------------------------------------------------------------
+
+const HOVER_GLOW: Shader = preload("res://src/features/economy/hover_glow.gdshader")
+var _hover_node: Node3D = null
+var _hover_material: ShaderMaterial
+var _hover_wait: float = 0.0
+var _mouse: Vector2 = Vector2(-1, -1)
+
+
+## What the mouse is over that a click would act on (a resident with a wish, the merchant boat, a field, a building),
+## or null.
+func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
+	if build.active or at.x < 0.0 or get_viewport().gui_get_hovered_control() != null:
+		return null
+	var point: Vector3 = p.ground_point(at)
+	if point == Vector3.INF:
+		return null
+	var asker: String = _resident_at(p, point)
+	if not asker.is_empty():
+		return (p as MarketBase).present_ids.get(StringName(asker)) as Node3D
+	var boat: Node3D = _merchant_boat()
+	if boat != null and boat.visible and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
+		return boat
+	var hit: Dictionary = p.pick_at(point, true)
+	if hit.is_empty():
+		return null
+	if hit.type == "piece":
+		var piece: PlacePiece = hit.piece
+		if piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
+			return p.piece_nodes[int(hit.index)]
+		return null
+	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
+
+
+func _update_hover(delta: float) -> void:
+	_hover_wait -= delta
+	if _hover_wait > 0.0:
+		return
+	_hover_wait = 0.06
+	if _hover_node != null and not is_instance_valid(_hover_node):  # (rebuilt by an upgrade: it is gone)
+		_hover_node = null
+	var p: PlaceBase = place()
+	var target: Node3D = _hover_target(p, _mouse) if p != null else null
+	if target == _hover_node:
+		return
+	_set_glow(_hover_node, false)
+	_hover_node = target
+	_set_glow(target, true)
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
+
+
+func _set_glow(target: Object, on: bool) -> void:
+	if target == null or not is_instance_valid(target):
+		return
+	var node := target as Node3D
+	if _hover_material == null:
+		_hover_material = ShaderMaterial.new()
+		_hover_material.shader = HOVER_GLOW
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).material_overlay = _hover_material if on else null
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).material_overlay = _hover_material if on else null
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_mouse = (event as InputEventMouseMotion).position
 	var mb := event as InputEventMouseButton
 	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
 		return
@@ -965,6 +1047,7 @@ func _buy(e: Dictionary) -> void:
 # --- labels over things ------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_update_hover(delta)
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 4.0

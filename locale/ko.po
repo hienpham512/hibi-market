@@ -750,6 +750,9 @@ msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때�
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
 
+msgid "Menu"
+msgstr "메뉴"
+
 msgid "Menu (Esc)"
 msgstr "메뉴 (Esc)"
 
@@ -1430,6 +1433,9 @@ msgstr "채소"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "방문객이 조금씩 내고, 분위기 +%d"
+
+msgid "·"
+msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"

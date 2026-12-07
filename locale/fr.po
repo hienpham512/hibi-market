@@ -750,6 +750,9 @@ msgstr "C'est Matsuri ! Toute la ville en parle : c'est l'heure de la Fête de l
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Menu (Esc)"
 msgstr "Menu (Échap)"
 
@@ -1430,6 +1433,9 @@ msgstr "légumes"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "les visiteurs paient un peu, +%d d'ambiance"
+
+msgid "·"
+msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

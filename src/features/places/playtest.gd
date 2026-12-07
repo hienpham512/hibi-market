@@ -85,6 +85,20 @@ func run(on: Places, to_folder: String) -> void:
 	play.open_workshop(farm, kitchen)
 	await _view(farm, kitchen.position + Vector3(0, 0, 1), 0.25, 0)
 	await _shot("t06_workshop_panel")
+	play.hud.bubble.close()
+	for i: int in 4:  # (close any level-up cards first: the hover ignores the world behind a card)
+		for card: Node in play.get_children():
+			if card is LevelUpCard:
+				(card as LevelUpCard)._close()
+		await _wait(0.2)
+	var cam: Camera3D = farm.get_viewport().get_camera_3d()
+	play._mouse = cam.unproject_position((farm.building_nodes[&"sweets_kitchen"] as Node3D).position + Vector3(0, 0.5, 0))
+	play._hover_wait = 0.0
+	play._update_hover(0.1)
+	await _wait(0.3)
+	await _shot("t06b_hover_glow")
+	_log("hover: %s" % (play._hover_node.name if play._hover_node != null else "nothing"))
+	play.open_workshop(farm, kitchen)
 	var r1: BackendResult = await play.ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": kitchen.level})
 	_log("craft mochi: %s" % r1.accepted)
 	await _wait(0.6)

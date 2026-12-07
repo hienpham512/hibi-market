@@ -750,6 +750,9 @@ msgstr "Это Мацури! Весь город говорит: пора пра
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
 
+msgid "Menu"
+msgstr "Меню"
+
 msgid "Menu (Esc)"
 msgstr "Меню (Esc)"
 
@@ -1430,6 +1433,9 @@ msgstr "овощи"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "гости немного платят, +%d атмосферы"
+
+msgid "·"
+msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "Омагатоки"

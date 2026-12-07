@@ -10,7 +10,7 @@ var _buttons: Dictionary = {}
 
 func _ready() -> void:
 	layer = 20
-	var tag: PaperPanel = PaperPanel.make(&"tag", Vector4(12, 6, 12, 6))
+	var tag: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
 	tag.position = Vector2(14, 64)  # (top left, under the level)
 	add_child(tag)
 	var bar := HBoxContainer.new()
@@ -34,15 +34,15 @@ func _ready() -> void:
 			b.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		b.add_theme_stylebox_override(&"pressed", stroke)
 		b.add_theme_stylebox_override(&"hover_pressed", stroke)
-		b.add_theme_color_override(&"font_color", Color(PaperPanel.INK, 0.6))
-		b.add_theme_color_override(&"font_hover_color", PaperPanel.INK)
-		b.add_theme_color_override(&"font_pressed_color", PaperPanel.INK)
-		b.add_theme_color_override(&"font_hover_pressed_color", PaperPanel.INK)
+		b.add_theme_color_override(&"font_color", Color(UiPanel.TEXT, 0.55))
+		b.add_theme_color_override(&"font_hover_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"font_pressed_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"font_hover_pressed_color", UiPanel.TEXT)
 		var place: StringName = entry[0]
 		b.pressed.connect(func() -> void: switch_requested.emit(place))
 		bar.add_child(b)
 		if entry[0] == &"farm":
-			var dot: Label = UiStyle.label("·", 13, Color(PaperPanel.INK, 0.5))
+			var dot: Label = UiStyle.label("·", 13, Color(UiPanel.TEXT, 0.4))
 			dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			bar.add_child(dot)
 		_buttons[place] = b

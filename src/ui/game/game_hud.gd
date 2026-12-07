@@ -25,16 +25,18 @@ var _xp: ProgressBar
 var _atmos: Label
 var _clock: Label
 var _toast: Label
-var _toast_pill: PaperPanel
+var _toast_pill: UiPanel
 var _hint: Label
 var _toast_t: float = 0.0
-var _goals_card: PaperPanel
+var _goals_card: UiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
 var _goals_folded: bool = false
 var _goal_entries: Array = []
 var _orders_badge: Control
 var _dock: Dictionary = {}
+## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
+var overlay_open: bool = false
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
 
@@ -46,7 +48,7 @@ func _ready() -> void:
 	top.position = Vector2(14, 12)
 	top.add_theme_constant_override(&"separation", 10)
 	add_child(top)
-	var badge: PaperPanel = PaperPanel.make(&"tag", Vector4(8, 5, 14, 6))
+	var badge: UiPanel = UiPanel.make(&"tag", Vector4(8, 5, 14, 6))
 	top.add_child(badge)
 	var lv := HBoxContainer.new()
 	lv.add_theme_constant_override(&"separation", 6)
@@ -60,7 +62,9 @@ func _ready() -> void:
 	star_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	star_pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 	star.add_child(star_pic)
-	_level = UiStyle.title("", 13, PaperPanel.INK)
+	_level = UiStyle.title("", 14, Color("fffaf0"))
+	_level.add_theme_constant_override(&"outline_size", 6)
+	_level.add_theme_color_override(&"font_outline_color", Color(0.45, 0.25, 0.05))
 	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_level.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -70,11 +74,11 @@ func _ready() -> void:
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv_col.add_theme_constant_override(&"separation", 1)
 	lv.add_child(lv_col)
-	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(PaperPanel.INK, 0.8))
+	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(UiPanel.TEXT, 0.8))
 	lv_col.add_child(lv_name)
 	_xp = _bar(84.0)
 	lv_col.add_child(_xp)
-	var wallet: PaperPanel = PaperPanel.make(&"tag", Vector4(12, 6, 16, 6))
+	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 16, 6))
 	var counters := HBoxContainer.new()
 	counters.add_theme_constant_override(&"separation", 16)
 	wallet.add_child(counters)
@@ -91,16 +95,16 @@ func _ready() -> void:
 	right.add_theme_constant_override(&"separation", 8)
 	add_child(right)
 	right.add_child(wallet)  # (top right: the counters, the clock, the menu)
-	var clock_pill: PaperPanel = PaperPanel.make(&"tag", Vector4(10, 7, 16, 7))
+	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))
 	right.add_child(clock_pill)
 	var clock_row := Icons.amount("clock", "", 26.0)
 	clock_pill.add_child(clock_row)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
-	_clock.add_theme_color_override(&"font_color", PaperPanel.INK)
+	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
 	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
-	right.add_child(gear)
+	right.add_child(Icons.captioned(gear, tr("Menu"), 48.0))
 	# --- bottom centre: a slim row of small buttons, nothing behind them
 	var tools := HBoxContainer.new()
 	tools.add_theme_constant_override(&"separation", 12)
@@ -119,19 +123,19 @@ func _ready() -> void:
 		_dock[String(entry[0])] = b
 		var sig: Signal = entry[2]
 		b.pressed.connect(func() -> void: sig.emit())
-		tools.add_child(b)
+		tools.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 66.0))
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 	# --- messages
-	_toast_pill = PaperPanel.make(&"tag", Vector4(18, 8, 18, 9))
+	_toast_pill = UiPanel.make(&"tag", Vector4(18, 8, 18, 9))
 	_toast_pill.anchor_left = 0.5
 	_toast_pill.anchor_right = 0.5
 	_toast_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toast_pill.offset_top = 66
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_pill)
-	_toast = UiStyle.label("", 12, PaperPanel.INK)
+	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast)
 	_toast_pill.visible = false
@@ -146,7 +150,7 @@ func _ready() -> void:
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(_hint)
 	# --- left: the chapter's goals
-	_goals_card = PaperPanel.make(&"small", Vector4(16, 12, 16, 14))
+	_goals_card = UiPanel.make(&"small", Vector4(16, 12, 16, 14))
 	_goals_card.position = Vector2(10, 108)
 	add_child(_goals_card)
 	var col := VBoxContainer.new()
@@ -162,7 +166,7 @@ func _ready() -> void:
 		_goals_folded = not _goals_folded
 		_fill_goals())
 	col.add_child(head)
-	_goals_title = UiStyle.title("", 12, PaperPanel.INK)
+	_goals_title = UiStyle.title("", 12, UiPanel.TEXT)
 	_goals_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_goals_title.set_anchors_preset(Control.PRESET_FULL_RECT)
 	head.custom_minimum_size = Vector2(210, 22)
@@ -182,8 +186,8 @@ func _bar(width: float) -> ProgressBar:
 	bar.custom_minimum_size = Vector2(width, 9)
 	bar.show_percentage = false
 	bar.max_value = 1.0
-	var back: StyleBoxTexture = UiStyle.paper_bar(false)
-	var fill: StyleBoxTexture = UiStyle.paper_bar(true)
+	var back: StyleBoxFlat = UiStyle.night_bar(false)
+	var fill: StyleBoxFlat = UiStyle.night_bar(true)
 	bar.add_theme_stylebox_override(&"background", back)
 	bar.add_theme_stylebox_override(&"fill", fill)
 	return bar
@@ -197,7 +201,7 @@ func _counter(parent: Control, icon_id: String, tip: String) -> Label:
 	var l := row.get_child(row.get_child_count() - 1) as Label
 	l.add_theme_font_override(&"font", UiStyle.title("", 13).get_theme_font(&"font"))
 	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))
-	l.add_theme_color_override(&"font_color", PaperPanel.INK)
+	l.add_theme_color_override(&"font_color", UiPanel.TEXT)
 	l.custom_minimum_size = Vector2(34, 0)
 	return l
 
@@ -238,6 +242,8 @@ func _process(delta: float) -> void:
 		if _orders_badge != null:
 			_orders_badge.visible = not game.orders.is_empty()
 			((_orders_badge.get_child(0)) as Label).text = str(game.orders.size())
+	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
+		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
@@ -285,9 +291,9 @@ func show_goals(entries: Array, title: String = "") -> void:
 func _fill_goals() -> void:
 	if _goals == null:
 		return
-	_goals_card.visible = not _goal_entries.is_empty()
 	_goals_title.text = ("▸  " if _goals_folded else "▾  ") + _goals_title.text.substr(3)
-	for c: Node in _goals.get_children():
+	for c: Node in _goals.get_children():  # (removed at once: never two lists for a frame)
+		_goals.remove_child(c)
 		c.queue_free()
 	_goals.visible = not _goals_folded
 	for e: Dictionary in _goal_entries:

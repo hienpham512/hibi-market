@@ -750,6 +750,9 @@ msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
 msgid "Matsuri-san"
 msgstr "祭先生"
 
+msgid "Menu"
+msgstr "菜单"
+
 msgid "Menu (Esc)"
 msgstr "菜单 (Esc)"
 
@@ -1430,6 +1433,9 @@ msgstr "蔬菜"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "游客会付一点钱，氛围 +%d"
+
+msgid "·"
+msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"
