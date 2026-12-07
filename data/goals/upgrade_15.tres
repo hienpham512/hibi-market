@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"upgrade_15"
+order = 25
+text = "Upgrade 15 times"
+kind = &"upgrade"
+target = 15
+coins = 600
+fox = 25
+xp = 60

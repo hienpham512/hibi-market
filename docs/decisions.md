@@ -523,3 +523,13 @@ The owner: "continue, don't stop, finish the game". The pieces that make the fir
   market's developer menu (time buttons, character tools) is hidden in play (H shows it) and the HUD has a Book
   button; a new game starts at the farm with a word of welcome; dusk and night say the spirits are coming; dawn
   sums up the day before (sold, coins, kitsunebi). Labels over fields and stores fade out beyond 34–48 m.
+
+## D69 — Progression to level 10, the game menu, the shop in every language (7 Dec)
+- **Content to level 10**: 5 more crops (wheat 4, sweet potato 5, sesame 6, kabocha 7, strawberries 8) and 7 more
+  recipes in the three workshops (senbei, hōjicha, imo yōkan, aburaage, taiyaki, sesame barley tea, ichigo daifuku,
+  levels 4–9). Each later crop earns a little more per minute than the one before (coins and XP), and every product
+  sells well above its ingredients (`tools/data/economy_data.py`). Stalls and the grander decorations now unlock
+  across levels 1–9; 12 more goals up to market level 10.
+- **The game menu** (Esc when nothing else takes it): Resume, Settings, Save and back to the title, Quit.
+- **The shop's 84 names** are translated (the translation tool now reads the catalogue).
+- The action panel starts to the right of the HUD's buttons.

@@ -64,6 +64,11 @@ def collect():
             m = TRES_FIELD.match(line.strip())
             if m and m.group(2):
                 texts.add(unescape(m.group(2)))
+    # the shop catalogue's names (one array of dictionaries in data/catalog/catalog.tres)
+    for path in sorted(glob.glob("data/catalog/*.tres")):
+        for m in re.finditer(r'"name": ' + STRING, open(path, encoding="utf-8").read()):
+            if m.group(1):
+                texts.add(unescape(m.group(1)))
     return sorted(texts - SKIP)
 
 

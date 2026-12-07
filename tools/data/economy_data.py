@@ -10,18 +10,30 @@ import os
 # id, name, kind, price, colour, grow s, seed, harvest, paddy, unlock, xp, store
 CROPS = [
     ("rice", "Rice", 3, (0.95, 0.92, 0.80), 40, 1, 3, True, 1, 1, "vegetable"),
-    ("daikon", "Daikon", 6, (0.95, 0.95, 0.90), 60, 2, 3, False, 1, 1, "vegetable"),
-    ("cabbage", "Cabbage", 7, (0.62, 0.80, 0.44), 80, 2, 3, False, 1, 1, "vegetable"),
-    ("soybeans", "Soybeans", 9, (0.86, 0.78, 0.50), 120, 3, 3, False, 2, 2, "vegetable"),
-    ("tea_leaves", "Tea leaves", 15, (0.42, 0.62, 0.32), 180, 5, 3, False, 2, 2, "vegetable"),
-    ("azuki", "Azuki beans", 18, (0.62, 0.24, 0.24), 240, 6, 3, False, 3, 3, "vegetable"),
+    ("daikon", "Daikon", 6, (0.95, 0.95, 0.90), 60, 2, 3, False, 1, 2, "vegetable"),
+    ("cabbage", "Cabbage", 7, (0.62, 0.80, 0.44), 80, 2, 3, False, 1, 2, "vegetable"),
+    ("soybeans", "Soybeans", 10, (0.86, 0.78, 0.50), 120, 3, 3, False, 2, 4, "vegetable"),
+    ("tea_leaves", "Tea leaves", 15, (0.42, 0.62, 0.32), 180, 5, 3, False, 2, 6, "vegetable"),
+    ("azuki", "Azuki beans", 22, (0.62, 0.24, 0.24), 240, 6, 3, False, 3, 8, "vegetable"),
+    ("wheat", "Wheat", 20, (0.92, 0.80, 0.48), 200, 4, 3, False, 4, 7, "vegetable"),
+    ("sweet_potato", "Sweet potato", 30, (0.72, 0.36, 0.48), 270, 5, 3, False, 5, 10, "vegetable"),
+    ("sesame", "Sesame", 36, (0.95, 0.90, 0.78), 300, 6, 3, False, 6, 12, "vegetable"),
+    ("kabocha", "Kabocha", 46, (0.36, 0.52, 0.30), 360, 8, 3, False, 7, 15, "vegetable"),
+    ("strawberry", "Strawberries", 58, (0.90, 0.28, 0.30), 420, 10, 3, False, 8, 19, "vegetable"),
 ]
 PRODUCTS = [
     ("mochi", "Mochi", 15, (0.98, 0.95, 0.90), 1, "sweets"),
-    ("dango", "Dango", 30, (0.95, 0.75, 0.80), 3, "sweets"),
+    ("dango", "Dango", 45, (0.95, 0.75, 0.80), 3, "sweets"),
     ("green_tea", "Green tea", 38, (0.55, 0.72, 0.42), 2, "tea"),
     ("matcha", "Matcha", 80, (0.42, 0.66, 0.30), 4, "tea"),
-    ("tofu", "Tofu", 35, (0.98, 0.97, 0.92), 2, "vegetable"),
+    ("tofu", "Tofu", 45, (0.98, 0.97, 0.92), 2, "vegetable"),
+    ("senbei", "Senbei", 42, (0.80, 0.58, 0.32), 3, "sweets"),
+    ("hojicha", "Hōjicha", 58, (0.55, 0.36, 0.22), 3, "tea"),
+    ("imo_yokan", "Imo yōkan", 115, (0.92, 0.70, 0.30), 4, "sweets"),
+    ("aburaage", "Aburaage", 100, (0.88, 0.66, 0.34), 4, "vegetable"),
+    ("taiyaki", "Taiyaki", 95, (0.82, 0.56, 0.28), 5, "sweets"),
+    ("sesame_tea", "Sesame barley tea", 150, (0.70, 0.55, 0.38), 5, "tea"),
+    ("ichigo_daifuku", "Ichigo daifuku", 210, (0.98, 0.86, 0.88), 6, "sweets"),
 ]
 # id, workshop, inputs, output, seconds, unlock
 RECIPES = [
@@ -30,6 +42,13 @@ RECIPES = [
     ("green_tea", "tea_roaster", {"tea_leaves": 2}, "green_tea", 90, 2),
     ("matcha", "tea_roaster", {"tea_leaves": 4}, "matcha", 240, 4),
     ("tofu", "tofu_press", {"soybeans": 3}, "tofu", 150, 2),
+    ("senbei", "sweets_kitchen", {"rice": 3, "soybeans": 1}, "senbei", 150, 4),
+    ("hojicha", "tea_roaster", {"tea_leaves": 3}, "hojicha", 180, 5),
+    ("imo_yokan", "sweets_kitchen", {"sweet_potato": 2, "azuki": 1}, "imo_yokan", 210, 5),
+    ("aburaage", "tofu_press", {"soybeans": 3, "sesame": 1}, "aburaage", 200, 6),
+    ("taiyaki", "sweets_kitchen", {"wheat": 2, "azuki": 1}, "taiyaki", 240, 7),
+    ("sesame_tea", "tea_roaster", {"sesame": 2, "wheat": 2}, "sesame_tea", 270, 8),
+    ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "rice": 2, "azuki": 1}, "ichigo_daifuku", 300, 9),
 ]
 
 

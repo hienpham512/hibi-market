@@ -30,6 +30,9 @@ msgstr "新しい一日。昨日：%d個売れて %d銭、%d狐火"
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
 
+msgid "Aburaage"
+msgstr "油揚げ"
+
 msgid "After Akko has visited 5 times"
 msgstr "アッコが5回来たあと"
 
@@ -96,20 +99,44 @@ msgstr "レベル3でお手伝いさんが棚を補充してくれます。"
 msgid "Atmosphere %d"
 msgstr "雰囲気 %d"
 
+msgid "Azalea"
+msgstr "ツツジ"
+
 msgid "Azuki beans"
 msgstr "小豆"
 
 msgid "Back"
 msgstr "戻る"
 
+msgid "Bake senbei rice crackers"
+msgstr "せんべいを焼く"
+
+msgid "Bamboo"
+msgstr "竹"
+
+msgid "Bamboo fence"
+msgstr "竹垣"
+
+msgid "Bamboo screen"
+msgstr "竹すだれ"
+
+msgid "Barrels"
+msgstr "樽"
+
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Bonsai pot"
+msgstr "盆栽"
 
 msgid "Book"
 msgstr "図鑑"
 
 msgid "Breezy nights"
 msgstr "そよ風の夜"
+
+msgid "Brick tiles"
+msgstr "れんが敷き"
 
 msgid "Build (G)"
 msgstr "建築 (G)"
@@ -138,8 +165,14 @@ msgstr "キャストテスト"
 msgid "Characters"
 msgstr "キャラクター"
 
+msgid "Charm shop"
+msgstr "お守り屋"
+
 msgid "Cheap"
 msgstr "安く"
+
+msgid "Cherry tree"
+msgstr "桜の木"
 
 msgid "Chickens"
 msgstr "ニワトリ"
@@ -171,6 +204,9 @@ msgstr "クリックで置く · Rで回転 · Deleteでしまう · Escで戻�
 msgid "Close"
 msgstr "閉じる"
 
+msgid "Cobbles"
+msgstr "石畳"
+
 msgid "Cold or rainy days"
 msgstr "寒い日や雨の日"
 
@@ -189,6 +225,9 @@ msgstr "つづきから"
 msgid "Cow"
 msgstr "ウシ"
 
+msgid "Crates"
+msgstr "木箱"
+
 msgid "Customer Book"
 msgstr "お客さま図鑑"
 
@@ -204,6 +243,12 @@ msgstr "大根"
 msgid "Dango"
 msgstr "団子"
 
+msgid "Dango café"
+msgstr "団子茶屋"
+
+msgid "Daruma shelf"
+msgstr "だるま棚"
+
 msgid "Dawn"
 msgstr "夜明け"
 
@@ -215,6 +260,9 @@ msgstr "昼のお客さま"
 
 msgid "Dear"
 msgstr "高く"
+
+msgid "Deck tile"
+msgstr "板敷き"
 
 msgid "Decorations"
 msgstr "飾り"
@@ -231,6 +279,9 @@ msgstr "カモ"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
 
+msgid "Edging stones"
+msgstr "縁石"
+
 msgid "Emi"
 msgstr "恵美"
 
@@ -246,17 +297,26 @@ msgstr "茶屋の夕方、月の夜"
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
 
+msgid "Fans and kites"
+msgstr "うちわと凧"
+
 msgid "Farm"
 msgstr "畑"
 
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
+msgid "Fern pot"
+msgstr "シダの鉢"
+
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
 
 msgid "Field"
 msgstr "畑"
+
+msgid "Fill 20 merchant boat orders"
+msgstr "商い船の注文を20回こなす"
 
 msgid "Fill 5 merchant boat orders"
 msgstr "商い船の注文を5回こなす"
@@ -267,14 +327,38 @@ msgstr "商い船の注文をこなす"
 msgid "Fill the order: %s"
 msgstr "注文に応える：%s"
 
+msgid "Fishmonger"
+msgstr "魚屋"
+
+msgid "Flower bed"
+msgstr "花壇"
+
+msgid "Flower planter"
+msgstr "花のプランター"
+
+msgid "Flower pots"
+msgstr "植木鉢"
+
+msgid "Flower stall"
+msgstr "花屋台"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
+
+msgid "Fortune booth"
+msgstr "おみくじ屋"
 
 msgid "Full moon only"
 msgstr "満月の夜だけ"
 
+msgid "Garden gate"
+msgstr "庭の門"
+
 msgid "Geta"
 msgstr "下駄"
+
+msgid "Ginkgo tree"
+msgstr "イチョウ"
 
 msgid "Goal complete!"
 msgstr "目標達成！"
@@ -284,6 +368,9 @@ msgstr "目標"
 
 msgid "Golden hour"
 msgstr "夕暮れ"
+
+msgid "Goldfish scooping"
+msgstr "金魚すくい"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -297,6 +384,12 @@ msgstr "ふみおばあちゃん"
 msgid "Grandpa Genzo"
 msgstr "源蔵おじいちゃん"
 
+msgid "Grass tile"
+msgstr "芝生"
+
+msgid "Gravel"
+msgstr "砂利"
+
 msgid "Green tea"
 msgstr "緑茶"
 
@@ -308,6 +401,9 @@ msgstr "値切る。狸の像があると来やすい"
 
 msgid "Hana"
 msgstr "花"
+
+msgid "Handcart"
+msgstr "荷車"
 
 msgid "Haru"
 msgstr "春"
@@ -324,6 +420,9 @@ msgstr "疾風"
 msgid "Hayato"
 msgstr "隼人"
 
+msgid "Hedge"
+msgstr "生け垣"
+
 msgid "Heron"
 msgstr "サギ"
 
@@ -339,11 +438,26 @@ msgstr "ヒント：%s"
 msgid "Hiro"
 msgstr "浩"
 
+msgid "Hydrangea"
+msgstr "アジサイ"
+
+msgid "Hōjicha"
+msgstr "ほうじ茶"
+
 msgid "Hōki"
 msgstr "箒"
 
 msgid "Ichi"
 msgstr "一つ目小僧"
+
+msgid "Ichigo daifuku"
+msgstr "いちご大福"
+
+msgid "Imo yōkan"
+msgstr "芋ようかん"
+
+msgid "Indigo banner"
+msgstr "藍ののぼり"
 
 msgid "Ishida"
 msgstr "石田"
@@ -360,11 +474,20 @@ msgstr "一反木綿"
 msgid "Iwao"
 msgstr "巌"
 
+msgid "Izakaya"
+msgstr "居酒屋"
+
 msgid "Jiro"
 msgstr "次郎"
 
+msgid "Jizo statue"
+msgstr "お地蔵さま"
+
 msgid "Jōro"
 msgstr "如雨露"
+
+msgid "Kabocha"
+msgstr "かぼちゃ"
 
 msgid "Kago"
 msgstr "籠"
@@ -384,6 +507,9 @@ msgstr "和"
 msgid "Kenta"
 msgstr "健太"
 
+msgid "Keyaki tree"
+msgstr "ケヤキ"
+
 msgid "Kiku"
 msgstr "菊"
 
@@ -398,6 +524,9 @@ msgstr "狐の像があると来やすい"
 
 msgid "Kodama"
 msgstr "木霊"
+
+msgid "Koi pond"
+msgstr "鯉の池"
 
 msgid "Koma"
 msgstr "狛"
@@ -420,6 +549,12 @@ msgstr "白狐さま"
 msgid "Language"
 msgstr "言語"
 
+msgid "Lantern shop"
+msgstr "提灯屋"
+
+msgid "Lantern string"
+msgstr "提灯の列"
+
 msgid "Late night, benches placed"
 msgstr "夜更け、ベンチを置くと"
 
@@ -441,17 +576,35 @@ msgstr "朝ちゃん"
 msgid "Live time"
 msgstr "実時間"
 
+msgid "Lotus"
+msgstr "ハス"
+
 msgid "Lv %d"
 msgstr "Lv %d"
+
+msgid "Make dango with azuki beans"
+msgstr "あずきで団子を作る"
 
 msgid "Make green tea at the tea roaster"
 msgstr "焙じ茶工房で緑茶を作る"
 
+msgid "Make ichigo daifuku"
+msgstr "いちご大福を作る"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"
 
+msgid "Make taiyaki"
+msgstr "たい焼きを作る"
+
+msgid "Make tofu at the tofu press"
+msgstr "豆腐工房で豆腐を作る"
+
 msgid "Making %s…"
 msgstr "%sを作っています…"
+
+msgid "Maple tree"
+msgstr "カエデ"
 
 msgid "Market"
 msgstr "市場"
@@ -465,6 +618,9 @@ msgstr "市場レベル %d！"
 msgid "Masa"
 msgstr "政"
 
+msgid "Mask stall"
+msgstr "お面屋台"
+
 msgid "Master volume"
 msgstr "全体の音量"
 
@@ -477,8 +633,14 @@ msgstr "祭さん"
 msgid "Meet 25 different customers"
 msgstr "25人のお客さんに出会う"
 
+msgid "Meet 40 different customers"
+msgstr "40人のお客さんに出会う"
+
 msgid "Meet 8 different customers"
 msgstr "8人のお客さんに出会う"
+
+msgid "Menu board"
+msgstr "お品書き"
 
 msgid "Merchant boat orders"
 msgstr "商い船の注文"
@@ -515,6 +677,9 @@ msgstr "川辺の朝（魚屋が必要）"
 
 msgid "Mornings, errands"
 msgstr "朝、おつかい"
+
+msgid "Mossy rocks"
+msgstr "苔むした岩"
 
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
@@ -564,6 +729,9 @@ msgstr "今は注文がありません。船がまたすぐ持ってきます。
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
+msgid "Noodle shop"
+msgstr "麺屋"
+
 msgid "Noon (lunch break)"
 msgstr "お昼（昼休み）"
 
@@ -585,8 +753,14 @@ msgstr "今はできません。"
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "蔵にこの店で売れる物がありません。畑で育てるか作りましょう。"
 
+msgid "Notice board"
+msgstr "掲示板"
+
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
+
+msgid "Oden stall"
+msgstr "おでん屋台"
 
 msgid "Ohitsu"
 msgstr "お櫃"
@@ -618,11 +792,23 @@ msgstr "注文完了！"
 msgid "Orders"
 msgstr "注文"
 
+msgid "Pampas grass"
+msgstr "ススキ"
+
+msgid "Persimmon tree"
+msgstr "柿の木"
+
+msgid "Pine tree"
+msgstr "松の木"
+
 msgid "Place 15 decorations"
 msgstr "飾りを15個置く"
 
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
+
+msgid "Place 40 decorations"
+msgstr "飾りを40個置く"
 
 msgid "Plant"
 msgstr "植える"
@@ -630,11 +816,20 @@ msgstr "植える"
 msgid "Plant 3 crops at the farm"
 msgstr "畑に作物を3つ植える"
 
+msgid "Plaster wall"
+msgstr "漆喰の塀"
+
+msgid "Plum tree"
+msgstr "梅の木"
+
 msgid "Pochi"
 msgstr "ポチ"
 
 msgid "Ponkichi"
 msgstr "ぽん吉"
+
+msgid "Pottery stall"
+msgstr "焼き物屋台"
 
 msgid "Prices:"
 msgstr "値段："
@@ -642,11 +837,17 @@ msgstr "値段："
 msgid "Quit"
 msgstr "おわる"
 
+msgid "Rain barrel"
+msgstr "雨水桶"
+
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
 
 msgid "Rare"
 msgstr "珍"
+
+msgid "Reach market level 10"
+msgstr "市場レベル10にする"
 
 msgid "Reach market level 3"
 msgstr "市場レベル3にする"
@@ -657,6 +858,12 @@ msgstr "市場レベル6にする"
 msgid "Ready!"
 msgstr "できた！"
 
+msgid "Red banner"
+msgstr "赤ののぼり"
+
+msgid "Red-felt bench"
+msgstr "赤い毛氈の縁台"
+
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
@@ -665,6 +872,12 @@ msgstr "常連"
 
 msgid "Ren"
 msgstr "蓮"
+
+msgid "Rest pavilion"
+msgstr "休憩所"
+
+msgid "Resume"
+msgstr "つづける"
 
 msgid "Rice"
 msgstr "米"
@@ -678,14 +891,29 @@ msgstr "陸"
 msgid "River nights"
 msgstr "川の夜"
 
+msgid "Roadside shrine"
+msgstr "道端の祠"
+
 msgid "Ryo"
 msgstr "亮"
+
+msgid "Sake shop"
+msgstr "酒屋"
 
 msgid "Sakura"
 msgstr "さくら"
 
 msgid "Sanzo"
 msgstr "三蔵"
+
+msgid "Save and back to the title"
+msgstr "セーブしてタイトルへ"
+
+msgid "Sell 200 goods"
+msgstr "品物を200個売る"
+
+msgid "Sell 25 goods to spirits at night"
+msgstr "夜に妖怪へ品物を25個売る"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "夜に妖怪へ品物を3つ売る"
@@ -695,6 +923,15 @@ msgstr "品物を40個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
+
+msgid "Senbei"
+msgstr "せんべい"
+
+msgid "Sesame"
+msgstr "ごま"
+
+msgid "Sesame barley tea"
+msgstr "ごま麦茶"
 
 msgid "Setsubun festival more often"
 msgstr "節分によく来る"
@@ -714,6 +951,15 @@ msgstr "神社の飾り"
 msgid "Shun"
 msgstr "俊"
 
+msgid "Small stone lantern"
+msgstr "小さな石灯籠"
+
+msgid "Small tree"
+msgstr "小さな木"
+
+msgid "Snow lantern"
+msgstr "雪見灯籠"
+
 msgid "Sold out"
 msgstr "売り切れ"
 
@@ -732,6 +978,12 @@ msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 msgid "Stalls"
 msgstr "屋台"
 
+msgid "Standing lantern"
+msgstr "行灯"
+
+msgid "Stepping stones"
+msgstr "飛び石"
+
 msgid "Stock %d"
 msgstr "在庫 %d"
 
@@ -740,6 +992,21 @@ msgstr "%sを並べる（%d）"
 
 msgid "Stock 5 goods on the market's shelves"
 msgstr "市場の棚に品物を5つ並べる"
+
+msgid "Stone basin"
+msgstr "つくばい"
+
+msgid "Stone bench"
+msgstr "石のベンチ"
+
+msgid "Stone lantern"
+msgstr "石灯籠"
+
+msgid "Stone tiles"
+msgstr "石敷き"
+
+msgid "Stone wall"
+msgstr "石垣"
 
 msgid "Store levels (preview)"
 msgstr "店のレベル（プレビュー）"
@@ -750,11 +1017,35 @@ msgstr "蔵"
 msgid "Story cards"
 msgstr "ストーリーカード"
 
+msgid "Strawberries"
+msgstr "いちご"
+
+msgid "Street lantern"
+msgstr "街灯"
+
+msgid "Sunflower bed"
+msgstr "ひまわり花壇"
+
+msgid "Sushi stall"
+msgstr "寿司屋台"
+
+msgid "Sweet potato"
+msgstr "さつまいも"
+
 msgid "Sweets kitchen"
 msgstr "菓子工房"
 
 msgid "Sweets store"
 msgstr "甘味処"
+
+msgid "Taiyaki"
+msgstr "たい焼き"
+
+msgid "Taiyaki stall"
+msgstr "たい焼き屋台"
+
+msgid "Takoyaki stall"
+msgstr "たこ焼き屋台"
 
 msgid "Tama"
 msgstr "珠"
@@ -764,6 +1055,12 @@ msgstr "玉猫"
 
 msgid "Tawara"
 msgstr "俵"
+
+msgid "Tea bench"
+msgstr "茶屋の縁台"
+
+msgid "Tea hedge"
+msgstr "茶の生け垣"
 
 msgid "Tea leaves"
 msgstr "茶葉"
@@ -792,8 +1089,14 @@ msgstr "豆腐"
 msgid "Tofu press"
 msgstr "豆腐工房"
 
+msgid "Tofu shop"
+msgstr "豆腐屋"
+
 msgid "Toshi"
 msgstr "俊"
+
+msgid "Town well"
+msgstr "町の井戸"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
@@ -804,6 +1107,9 @@ msgstr "鶴"
 msgid "Tōrō"
 msgstr "灯籠"
 
+msgid "Umbrella shop"
+msgstr "傘屋"
+
 msgid "Ume"
 msgstr "梅"
 
@@ -812,6 +1118,9 @@ msgstr "稀"
 
 msgid "Unlocks at a higher market level."
 msgstr "市場レベルが上がると解放されます。"
+
+msgid "Upgrade 15 times"
+msgstr "15回強化する"
 
 msgid "Upgrade 5 times"
 msgstr "5回強化する"
@@ -840,8 +1149,20 @@ msgstr "来店：%d回"
 msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
 msgstr "あなたの畑へようこそ！畑をクリックして植え、収穫したら市へ持って行きましょう。"
 
+msgid "Wheat"
+msgstr "小麦"
+
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
+
+msgid "White banner"
+msgstr "白ののぼり"
+
+msgid "Willow"
+msgstr "柳"
+
+msgid "Wind chimes"
+msgstr "風鈴"
 
 msgid "Windy nights"
 msgstr "風の強い夜"
@@ -849,8 +1170,17 @@ msgstr "風の強い夜"
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"
 
+msgid "Wooden bench"
+msgstr "木のベンチ"
+
+msgid "Wooden fence"
+msgstr "木の柵"
+
 msgid "Workshop levels (preview)"
 msgstr "工房のレベル（プレビュー）"
+
+msgid "Yakitori stall"
+msgstr "焼き鳥屋台"
 
 msgid "Yoshi"
 msgstr "義"

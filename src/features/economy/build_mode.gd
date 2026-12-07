@@ -303,3 +303,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if active and not held.is_empty():
 				_cancel()
 				get_viewport().set_input_as_handled()
+			elif active:
+				toggle()
+				get_viewport().set_input_as_handled()

@@ -30,6 +30,9 @@ msgstr "Ein neuer Tag. Gestern: %d verkauft, %d銭, %d狐火"
 msgid "A random one of a tier:"
 msgstr "Zufällig aus einem Rang:"
 
+msgid "Aburaage"
+msgstr "Aburaage"
+
 msgid "After Akko has visited 5 times"
 msgstr "Nachdem Akko fünfmal da war"
 
@@ -96,20 +99,44 @@ msgstr "Ab Stufe 3 füllt ein Helfer die Regale für dich auf."
 msgid "Atmosphere %d"
 msgstr "Stimmung %d"
 
+msgid "Azalea"
+msgstr "Azalee"
+
 msgid "Azuki beans"
 msgstr "Azukibohnen"
 
 msgid "Back"
 msgstr "Zurück"
 
+msgid "Bake senbei rice crackers"
+msgstr "Backe Senbei-Reiscracker"
+
+msgid "Bamboo"
+msgstr "Bambus"
+
+msgid "Bamboo fence"
+msgstr "Bambuszaun"
+
+msgid "Bamboo screen"
+msgstr "Bambusschirm"
+
+msgid "Barrels"
+msgstr "Fässer"
+
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Bonsai pot"
+msgstr "Bonsai"
 
 msgid "Book"
 msgstr "Buch"
 
 msgid "Breezy nights"
 msgstr "Windige Nächte"
+
+msgid "Brick tiles"
+msgstr "Ziegelpflaster"
 
 msgid "Build (G)"
 msgstr "Bauen (G)"
@@ -138,8 +165,14 @@ msgstr "Figurentest"
 msgid "Characters"
 msgstr "Figuren"
 
+msgid "Charm shop"
+msgstr "Amulettladen"
+
 msgid "Cheap"
 msgstr "Günstig"
+
+msgid "Cherry tree"
+msgstr "Kirschbaum"
 
 msgid "Chickens"
 msgstr "Hühner"
@@ -171,6 +204,9 @@ msgstr "Klicken zum Abstellen · R drehen · Entf einlagern · Esc zurück"
 msgid "Close"
 msgstr "Schließen"
 
+msgid "Cobbles"
+msgstr "Kopfsteinpflaster"
+
 msgid "Cold or rainy days"
 msgstr "Kalte oder regnerische Tage"
 
@@ -189,6 +225,9 @@ msgstr "Weiterspielen"
 msgid "Cow"
 msgstr "Kuh"
 
+msgid "Crates"
+msgstr "Kisten"
+
 msgid "Customer Book"
 msgstr "Gästebuch"
 
@@ -204,6 +243,12 @@ msgstr "Rettich"
 msgid "Dango"
 msgstr "Dango"
 
+msgid "Dango café"
+msgstr "Dango-Café"
+
+msgid "Daruma shelf"
+msgstr "Daruma-Regal"
+
 msgid "Dawn"
 msgstr "Morgendämmerung"
 
@@ -215,6 +260,9 @@ msgstr "Gäste am Tag"
 
 msgid "Dear"
 msgstr "Teuer"
+
+msgid "Deck tile"
+msgstr "Holzdiele"
 
 msgid "Decorations"
 msgstr "Dekorationen"
@@ -231,6 +279,9 @@ msgstr "Enten"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Dämmerung: Die Laternen brennen, bald kommen die Geister zum Markt."
 
+msgid "Edging stones"
+msgstr "Randsteine"
+
 msgid "Emi"
 msgstr "Emi"
 
@@ -246,17 +297,26 @@ msgstr "Abends im Teehaus, Mondnächte"
 msgid "Evenings near the bridge"
 msgstr "Abends an der Brücke"
 
+msgid "Fans and kites"
+msgstr "Fächer und Drachen"
+
 msgid "Farm"
 msgstr "Hof"
 
 msgid "Favourite goods found: %d/%d"
 msgstr "Lieblingswaren gefunden: %d/%d"
 
+msgid "Fern pot"
+msgstr "Farntopf"
+
 msgid "Festival days and shrine decorations"
 msgstr "Festtage und Schrein-Dekorationen"
 
 msgid "Field"
 msgstr "Feld"
+
+msgid "Fill 20 merchant boat orders"
+msgstr "Erfülle 20 Händlerboot-Aufträge"
 
 msgid "Fill 5 merchant boat orders"
 msgstr "Erfülle 5 Händlerboot-Aufträge"
@@ -267,14 +327,38 @@ msgstr "Erfülle einen Händlerboot-Auftrag"
 msgid "Fill the order: %s"
 msgstr "Auftrag erfüllen: %s"
 
+msgid "Fishmonger"
+msgstr "Fischhändler"
+
+msgid "Flower bed"
+msgstr "Blumenbeet"
+
+msgid "Flower planter"
+msgstr "Blumenkasten"
+
+msgid "Flower pots"
+msgstr "Blumentöpfe"
+
+msgid "Flower stall"
+msgstr "Blumenstand"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Neblige Morgen, beste Stimmung"
+
+msgid "Fortune booth"
+msgstr "Orakelbude"
 
 msgid "Full moon only"
 msgstr "Nur bei Vollmond"
 
+msgid "Garden gate"
+msgstr "Gartentor"
+
 msgid "Geta"
 msgstr "Geta"
+
+msgid "Ginkgo tree"
+msgstr "Ginkgobaum"
 
 msgid "Goal complete!"
 msgstr "Ziel erreicht!"
@@ -284,6 +368,9 @@ msgstr "Ziele"
 
 msgid "Golden hour"
 msgstr "Goldene Stunde"
+
+msgid "Goldfish scooping"
+msgstr "Goldfischfangen"
 
 msgid "Goro"
 msgstr "Goro"
@@ -297,6 +384,12 @@ msgstr "Oma Fumi"
 msgid "Grandpa Genzo"
 msgstr "Opa Genzo"
 
+msgid "Grass tile"
+msgstr "Rasenstück"
+
+msgid "Gravel"
+msgstr "Kies"
+
 msgid "Green tea"
 msgstr "Grüner Tee"
 
@@ -308,6 +401,9 @@ msgstr "Feilscht; eine Tanuki-Statue hilft"
 
 msgid "Hana"
 msgstr "Hana"
+
+msgid "Handcart"
+msgstr "Handkarren"
 
 msgid "Haru"
 msgstr "Haru"
@@ -324,6 +420,9 @@ msgstr "Hayate"
 msgid "Hayato"
 msgstr "Hayato"
 
+msgid "Hedge"
+msgstr "Hecke"
+
 msgid "Heron"
 msgstr "Reiher"
 
@@ -339,11 +438,26 @@ msgstr "Hinweis: %s"
 msgid "Hiro"
 msgstr "Hiro"
 
+msgid "Hydrangea"
+msgstr "Hortensie"
+
+msgid "Hōjicha"
+msgstr "Hōjicha"
+
 msgid "Hōki"
 msgstr "Hōki"
 
 msgid "Ichi"
 msgstr "Ichi"
+
+msgid "Ichigo daifuku"
+msgstr "Ichigo-Daifuku"
+
+msgid "Imo yōkan"
+msgstr "Imo-Yōkan"
+
+msgid "Indigo banner"
+msgstr "Indigobanner"
 
 msgid "Ishida"
 msgstr "Ishida"
@@ -360,11 +474,20 @@ msgstr "Ittan-momen"
 msgid "Iwao"
 msgstr "Iwao"
 
+msgid "Izakaya"
+msgstr "Izakaya"
+
 msgid "Jiro"
 msgstr "Jiro"
 
+msgid "Jizo statue"
+msgstr "Jizō-Statue"
+
 msgid "Jōro"
 msgstr "Jōro"
+
+msgid "Kabocha"
+msgstr "Kabocha"
 
 msgid "Kago"
 msgstr "Kago"
@@ -384,6 +507,9 @@ msgstr "Kazu"
 msgid "Kenta"
 msgstr "Kenta"
 
+msgid "Keyaki tree"
+msgstr "Zelkove"
+
 msgid "Kiku"
 msgstr "Kiku"
 
@@ -398,6 +524,9 @@ msgstr "Kitsune-Statuen helfen"
 
 msgid "Kodama"
 msgstr "Kodama"
+
+msgid "Koi pond"
+msgstr "Koiteich"
 
 msgid "Koma"
 msgstr "Koma"
@@ -420,6 +549,12 @@ msgstr "Herrin Byakko"
 msgid "Language"
 msgstr "Sprache"
 
+msgid "Lantern shop"
+msgstr "Laternenladen"
+
+msgid "Lantern string"
+msgstr "Laternenkette"
+
 msgid "Late night, benches placed"
 msgstr "Spät in der Nacht, wenn Bänke stehen"
 
@@ -441,17 +576,35 @@ msgstr "Die kleine Asa"
 msgid "Live time"
 msgstr "Echtzeit"
 
+msgid "Lotus"
+msgstr "Lotus"
+
 msgid "Lv %d"
 msgstr "St. %d"
+
+msgid "Make dango with azuki beans"
+msgstr "Stelle Dango mit Azukibohnen her"
 
 msgid "Make green tea at the tea roaster"
 msgstr "Stelle grünen Tee in der Teerösterei her"
 
+msgid "Make ichigo daifuku"
+msgstr "Stelle Ichigo-Daifuku her"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "Stelle Mochi in der Süßwarenküche her"
 
+msgid "Make taiyaki"
+msgstr "Stelle Taiyaki her"
+
+msgid "Make tofu at the tofu press"
+msgstr "Stelle Tofu in der Tofupresse her"
+
 msgid "Making %s…"
 msgstr "%s wird hergestellt…"
+
+msgid "Maple tree"
+msgstr "Ahornbaum"
 
 msgid "Market"
 msgstr "Markt"
@@ -465,6 +618,9 @@ msgstr "Marktstufe %d!"
 msgid "Masa"
 msgstr "Masa"
 
+msgid "Mask stall"
+msgstr "Maskenstand"
+
 msgid "Master volume"
 msgstr "Gesamtlautstärke"
 
@@ -477,8 +633,14 @@ msgstr "Matsuri-san"
 msgid "Meet 25 different customers"
 msgstr "Triff 25 verschiedene Kunden"
 
+msgid "Meet 40 different customers"
+msgstr "Triff 40 verschiedene Kunden"
+
 msgid "Meet 8 different customers"
 msgstr "Triff 8 verschiedene Kunden"
+
+msgid "Menu board"
+msgstr "Menütafel"
 
 msgid "Merchant boat orders"
 msgstr "Aufträge des Händlerboots"
@@ -515,6 +677,9 @@ msgstr "Morgens am Fluss (braucht den Fischhändler)"
 
 msgid "Mornings, errands"
 msgstr "Morgens, auf Besorgungen"
+
+msgid "Mossy rocks"
+msgstr "Moosige Felsen"
 
 msgid "Mountain mist nights"
 msgstr "Nächte mit Bergnebel"
@@ -564,6 +729,9 @@ msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kein Platz in den Regalen oder nichts zum Einräumen."
 
+msgid "Noodle shop"
+msgstr "Nudelladen"
+
 msgid "Noon (lunch break)"
 msgstr "Mittags (Mittagspause)"
 
@@ -585,8 +753,14 @@ msgstr "Gerade nicht möglich."
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "Nichts für diesen Laden im Lager: baue oder stelle etwas auf dem Hof her."
 
+msgid "Notice board"
+msgstr "Anschlagtafel"
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
+
+msgid "Oden stall"
+msgstr "Oden-Stand"
 
 msgid "Ohitsu"
 msgstr "Ohitsu"
@@ -618,11 +792,23 @@ msgstr "Auftrag erfüllt!"
 msgid "Orders"
 msgstr "Aufträge"
 
+msgid "Pampas grass"
+msgstr "Pampasgras"
+
+msgid "Persimmon tree"
+msgstr "Kakibaum"
+
+msgid "Pine tree"
+msgstr "Kiefer"
+
 msgid "Place 15 decorations"
 msgstr "Stelle 15 Dekorationen auf"
 
 msgid "Place 3 decorations"
 msgstr "Stelle 3 Dekorationen auf"
+
+msgid "Place 40 decorations"
+msgstr "Stelle 40 Dekorationen auf"
 
 msgid "Plant"
 msgstr "Säen"
@@ -630,11 +816,20 @@ msgstr "Säen"
 msgid "Plant 3 crops at the farm"
 msgstr "Säe 3 Pflanzen auf dem Hof"
 
+msgid "Plaster wall"
+msgstr "Putzmauer"
+
+msgid "Plum tree"
+msgstr "Pflaumenbaum"
+
 msgid "Pochi"
 msgstr "Pochi"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
+
+msgid "Pottery stall"
+msgstr "Töpferstand"
 
 msgid "Prices:"
 msgstr "Preise:"
@@ -642,11 +837,17 @@ msgstr "Preise:"
 msgid "Quit"
 msgstr "Beenden"
 
+msgid "Rain barrel"
+msgstr "Regentonne"
+
 msgid "Rainy nights more often"
 msgstr "Öfter in Regennächten"
 
 msgid "Rare"
 msgstr "Selten"
+
+msgid "Reach market level 10"
+msgstr "Erreiche Marktstufe 10"
 
 msgid "Reach market level 3"
 msgstr "Erreiche Marktstufe 3"
@@ -657,6 +858,12 @@ msgstr "Erreiche Marktstufe 6"
 msgid "Ready!"
 msgstr "Fertig!"
 
+msgid "Red banner"
+msgstr "Rotes Banner"
+
+msgid "Red-felt bench"
+msgstr "Bank mit rotem Filz"
+
 msgid "Reduce motion"
 msgstr "Bewegung reduzieren"
 
@@ -665,6 +872,12 @@ msgstr "Stammgast"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rest pavilion"
+msgstr "Rastpavillon"
+
+msgid "Resume"
+msgstr "Weiter"
 
 msgid "Rice"
 msgstr "Reis"
@@ -678,14 +891,29 @@ msgstr "Riku"
 msgid "River nights"
 msgstr "Nächte am Fluss"
 
+msgid "Roadside shrine"
+msgstr "Wegschrein"
+
 msgid "Ryo"
 msgstr "Ryo"
+
+msgid "Sake shop"
+msgstr "Sakeladen"
 
 msgid "Sakura"
 msgstr "Sakura"
 
 msgid "Sanzo"
 msgstr "Sanzo"
+
+msgid "Save and back to the title"
+msgstr "Speichern und zum Titel"
+
+msgid "Sell 200 goods"
+msgstr "Verkaufe 200 Waren"
+
+msgid "Sell 25 goods to spirits at night"
+msgstr "Verkaufe nachts 25 Waren an Geister"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Verkaufe nachts 3 Waren an Geister"
@@ -695,6 +923,15 @@ msgstr "Verkaufe 40 Waren"
 
 msgid "Sell 5 goods to customers"
 msgstr "Verkaufe 5 Waren an Kunden"
+
+msgid "Senbei"
+msgstr "Senbei"
+
+msgid "Sesame"
+msgstr "Sesam"
+
+msgid "Sesame barley tea"
+msgstr "Sesam-Gerstentee"
 
 msgid "Setsubun festival more often"
 msgstr "Öfter zum Setsubun-Fest"
@@ -714,6 +951,15 @@ msgstr "Schrein-Dekorationen"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Small stone lantern"
+msgstr "Kleine Steinlaterne"
+
+msgid "Small tree"
+msgstr "Kleiner Baum"
+
+msgid "Snow lantern"
+msgstr "Schneelaterne"
+
 msgid "Sold out"
 msgstr "Ausverkauft"
 
@@ -732,6 +978,12 @@ msgstr "Ausgewählten rufen (oder Doppelklick)"
 msgid "Stalls"
 msgstr "Stände"
 
+msgid "Standing lantern"
+msgstr "Standlaterne"
+
+msgid "Stepping stones"
+msgstr "Trittsteine"
+
 msgid "Stock %d"
 msgstr "Bestand %d"
 
@@ -740,6 +992,21 @@ msgstr "%s einräumen (%d)"
 
 msgid "Stock 5 goods on the market's shelves"
 msgstr "Räume 5 Waren in die Marktregale"
+
+msgid "Stone basin"
+msgstr "Steinbecken"
+
+msgid "Stone bench"
+msgstr "Steinbank"
+
+msgid "Stone lantern"
+msgstr "Steinlaterne"
+
+msgid "Stone tiles"
+msgstr "Steinplatten"
+
+msgid "Stone wall"
+msgstr "Steinmauer"
 
 msgid "Store levels (preview)"
 msgstr "Ladenstufen (Vorschau)"
@@ -750,11 +1017,35 @@ msgstr "Lager"
 msgid "Story cards"
 msgstr "Geschichtskarten"
 
+msgid "Strawberries"
+msgstr "Erdbeeren"
+
+msgid "Street lantern"
+msgstr "Straßenlaterne"
+
+msgid "Sunflower bed"
+msgstr "Sonnenblumenbeet"
+
+msgid "Sushi stall"
+msgstr "Sushistand"
+
+msgid "Sweet potato"
+msgstr "Süßkartoffel"
+
 msgid "Sweets kitchen"
 msgstr "Süßwarenküche"
 
 msgid "Sweets store"
 msgstr "Süßwarenladen"
+
+msgid "Taiyaki"
+msgstr "Taiyaki"
+
+msgid "Taiyaki stall"
+msgstr "Taiyaki-Stand"
+
+msgid "Takoyaki stall"
+msgstr "Takoyaki-Stand"
 
 msgid "Tama"
 msgstr "Tama"
@@ -764,6 +1055,12 @@ msgstr "Tama-neko"
 
 msgid "Tawara"
 msgstr "Tawara"
+
+msgid "Tea bench"
+msgstr "Teebank"
+
+msgid "Tea hedge"
+msgstr "Teehecke"
 
 msgid "Tea leaves"
 msgstr "Teeblätter"
@@ -792,8 +1089,14 @@ msgstr "Tofu"
 msgid "Tofu press"
 msgstr "Tofupresse"
 
+msgid "Tofu shop"
+msgstr "Tofuladen"
+
 msgid "Toshi"
 msgstr "Toshi"
+
+msgid "Town well"
+msgstr "Dorfbrunnen"
 
 msgid "Travellers' days (ferry)"
 msgstr "Reisetage (Fähre)"
@@ -804,6 +1107,9 @@ msgstr "Tsuru"
 msgid "Tōrō"
 msgstr "Tōrō"
 
+msgid "Umbrella shop"
+msgstr "Schirmladen"
+
 msgid "Ume"
 msgstr "Ume"
 
@@ -812,6 +1118,9 @@ msgstr "Ungewöhnlich"
 
 msgid "Unlocks at a higher market level."
 msgstr "Wird auf einer höheren Marktstufe freigeschaltet."
+
+msgid "Upgrade 15 times"
+msgstr "Verbessere 15 Mal"
 
 msgid "Upgrade 5 times"
 msgstr "Verbessere 5 Mal"
@@ -840,8 +1149,20 @@ msgstr "Besuche: %d"
 msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
 msgstr "Willkommen auf deinem Hof! Klicke auf ein Feld zum Säen und bring die Ernte zum Markt (市)."
 
+msgid "Wheat"
+msgstr "Weizen"
+
 msgid "When the bridge is open (travellers)"
 msgstr "Wenn die Brücke offen ist (Reisende)"
+
+msgid "White banner"
+msgstr "Weißes Banner"
+
+msgid "Willow"
+msgstr "Weide"
+
+msgid "Wind chimes"
+msgstr "Windspiele"
 
 msgid "Windy nights"
 msgstr "Stürmische Nächte"
@@ -849,8 +1170,17 @@ msgstr "Stürmische Nächte"
 msgid "Winter, snowy nights"
 msgstr "Winter, verschneite Nächte"
 
+msgid "Wooden bench"
+msgstr "Holzbank"
+
+msgid "Wooden fence"
+msgstr "Holzzaun"
+
 msgid "Workshop levels (preview)"
 msgstr "Werkstattstufen (Vorschau)"
+
+msgid "Yakitori stall"
+msgstr "Yakitori-Stand"
 
 msgid "Yoshi"
 msgstr "Yoshi"

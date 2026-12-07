@@ -26,6 +26,18 @@ GOALS = [  # id, text, kind, target, coins, fox, xp
     ("meet_25", "Meet 25 different customers", "meet", 25, 200, 10, 30),
     ("order_5", "Fill 5 merchant boat orders", "order", 5, 250, 10, 30),
     ("level_6", "Reach market level 6", "level", 6, 400, 20, 0),
+    ("make_tofu", "Make tofu at the tofu press", "make_tofu", 1, 60, 0, 12),
+    ("make_dango", "Make dango with azuki beans", "make_dango", 1, 80, 0, 15),
+    ("make_senbei", "Bake senbei rice crackers", "make_senbei", 2, 120, 3, 20),
+    ("make_taiyaki", "Make taiyaki", "make_taiyaki", 3, 200, 8, 30),
+    ("night_25", "Sell 25 goods to spirits at night", "sell_night", 25, 0, 30, 40),
+    ("sell_200", "Sell 200 goods", "sell", 200, 500, 15, 60),
+    ("upgrade_15", "Upgrade 15 times", "upgrade", 15, 600, 25, 60),
+    ("place_40", "Place 40 decorations", "place_decor", 40, 500, 15, 60),
+    ("meet_40", "Meet 40 different customers", "meet", 40, 600, 30, 60),
+    ("order_20", "Fill 20 merchant boat orders", "order", 20, 800, 30, 80),
+    ("make_daifuku", "Make ichigo daifuku", "make_ichigo_daifuku", 3, 900, 40, 80),
+    ("level_10", "Reach market level 10", "level", 10, 1500, 60, 0),
 ]
 
 

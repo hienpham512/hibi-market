@@ -20,8 +20,9 @@ func _ready() -> void:
 	anchor_right = 0.5
 	anchor_top = 1.0
 	anchor_bottom = 1.0
-	offset_left = -190
-	offset_right = 190
+	offset_left = -150  # (starts right of the HUD's buttons and grows to the right: it never covers them)
+	offset_right = 230
+	grow_horizontal = Control.GROW_DIRECTION_END
 	offset_bottom = -12
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	mouse_filter = Control.MOUSE_FILTER_STOP

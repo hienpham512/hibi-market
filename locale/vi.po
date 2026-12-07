@@ -30,6 +30,9 @@ msgstr "Ngày mới. Hôm qua: bán %d món, %d銭, %d狐火"
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
 
+msgid "Aburaage"
+msgstr "Đậu phụ chiên"
+
 msgid "After Akko has visited 5 times"
 msgstr "Sau khi Akko ghé 5 lần"
 
@@ -96,20 +99,44 @@ msgstr "Từ cấp 3 sẽ có người phụ bày hàng cho bạn."
 msgid "Atmosphere %d"
 msgstr "Không khí %d"
 
+msgid "Azalea"
+msgstr "Đỗ quyên"
+
 msgid "Azuki beans"
 msgstr "Đậu đỏ"
 
 msgid "Back"
 msgstr "Quay lại"
 
+msgid "Bake senbei rice crackers"
+msgstr "Nướng bánh gạo senbei"
+
+msgid "Bamboo"
+msgstr "Tre"
+
+msgid "Bamboo fence"
+msgstr "Hàng rào tre"
+
+msgid "Bamboo screen"
+msgstr "Mành tre"
+
+msgid "Barrels"
+msgstr "Thùng gỗ"
+
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Bonsai pot"
+msgstr "Chậu bonsai"
 
 msgid "Book"
 msgstr "Sổ"
 
 msgid "Breezy nights"
 msgstr "Những đêm gió nhẹ"
+
+msgid "Brick tiles"
+msgstr "Gạch nung"
 
 msgid "Build (G)"
 msgstr "Xây dựng (G)"
@@ -138,8 +165,14 @@ msgstr "Thử nhân vật"
 msgid "Characters"
 msgstr "Nhân vật"
 
+msgid "Charm shop"
+msgstr "Tiệm bùa may"
+
 msgid "Cheap"
 msgstr "Rẻ"
+
+msgid "Cherry tree"
+msgstr "Cây anh đào"
 
 msgid "Chickens"
 msgstr "Gà"
@@ -171,6 +204,9 @@ msgstr "Bấm để đặt · R xoay · Delete cất đi · Esc trả lại"
 msgid "Close"
 msgstr "Đóng"
 
+msgid "Cobbles"
+msgstr "Đá cuội"
+
 msgid "Cold or rainy days"
 msgstr "Những ngày lạnh hoặc mưa"
 
@@ -189,6 +225,9 @@ msgstr "Tiếp tục"
 msgid "Cow"
 msgstr "Bò"
 
+msgid "Crates"
+msgstr "Thùng thưa"
+
 msgid "Customer Book"
 msgstr "Sổ tay khách hàng"
 
@@ -204,6 +243,12 @@ msgstr "Củ cải trắng"
 msgid "Dango"
 msgstr "Dango"
 
+msgid "Dango café"
+msgstr "Quán dango"
+
+msgid "Daruma shelf"
+msgstr "Kệ daruma"
+
 msgid "Dawn"
 msgstr "Bình minh"
 
@@ -215,6 +260,9 @@ msgstr "Khách ban ngày"
 
 msgid "Dear"
 msgstr "Đắt"
+
+msgid "Deck tile"
+msgstr "Sàn gỗ"
 
 msgid "Decorations"
 msgstr "Đồ trang trí"
@@ -231,6 +279,9 @@ msgstr "Vịt"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
+msgid "Edging stones"
+msgstr "Đá viền"
+
 msgid "Emi"
 msgstr "Emi"
 
@@ -246,17 +297,26 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
 
+msgid "Fans and kites"
+msgstr "Quạt và diều"
+
 msgid "Farm"
 msgstr "Trang trại"
 
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
+msgid "Fern pot"
+msgstr "Chậu dương xỉ"
+
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
 
 msgid "Field"
 msgstr "Ruộng"
+
+msgid "Fill 20 merchant boat orders"
+msgstr "Hoàn thành 20 đơn của thuyền buôn"
 
 msgid "Fill 5 merchant boat orders"
 msgstr "Hoàn thành 5 đơn của thuyền buôn"
@@ -267,14 +327,38 @@ msgstr "Hoàn thành một đơn của thuyền buôn"
 msgid "Fill the order: %s"
 msgstr "Giao đơn: %s"
 
+msgid "Fishmonger"
+msgstr "Hàng cá"
+
+msgid "Flower bed"
+msgstr "Bồn hoa"
+
+msgid "Flower planter"
+msgstr "Thùng hoa"
+
+msgid "Flower pots"
+msgstr "Chậu hoa"
+
+msgid "Flower stall"
+msgstr "Sạp hoa"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Sáng sương mù, bầu không khí tuyệt nhất"
+
+msgid "Fortune booth"
+msgstr "Quầy xin quẻ"
 
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
 
+msgid "Garden gate"
+msgstr "Cổng vườn"
+
 msgid "Geta"
 msgstr "Geta"
+
+msgid "Ginkgo tree"
+msgstr "Cây bạch quả"
 
 msgid "Goal complete!"
 msgstr "Hoàn thành mục tiêu!"
@@ -284,6 +368,9 @@ msgstr "Mục tiêu"
 
 msgid "Golden hour"
 msgstr "Hoàng hôn vàng"
+
+msgid "Goldfish scooping"
+msgstr "Vớt cá vàng"
 
 msgid "Goro"
 msgstr "Goro"
@@ -297,6 +384,12 @@ msgstr "Bà Fumi"
 msgid "Grandpa Genzo"
 msgstr "Ông Genzo"
 
+msgid "Grass tile"
+msgstr "Thảm cỏ"
+
+msgid "Gravel"
+msgstr "Sỏi"
+
 msgid "Green tea"
 msgstr "Trà xanh"
 
@@ -308,6 +401,9 @@ msgstr "Hay mặc cả; tượng tanuki giúp ích"
 
 msgid "Hana"
 msgstr "Hana"
+
+msgid "Handcart"
+msgstr "Xe đẩy"
 
 msgid "Haru"
 msgstr "Haru"
@@ -324,6 +420,9 @@ msgstr "Hayate"
 msgid "Hayato"
 msgstr "Hayato"
 
+msgid "Hedge"
+msgstr "Hàng rào cây"
+
 msgid "Heron"
 msgstr "Diệc"
 
@@ -339,11 +438,26 @@ msgstr "Gợi ý: %s"
 msgid "Hiro"
 msgstr "Hiro"
 
+msgid "Hydrangea"
+msgstr "Cẩm tú cầu"
+
+msgid "Hōjicha"
+msgstr "Trà hōjicha"
+
 msgid "Hōki"
 msgstr "Hōki"
 
 msgid "Ichi"
 msgstr "Ichi"
+
+msgid "Ichigo daifuku"
+msgstr "Daifuku dâu"
+
+msgid "Imo yōkan"
+msgstr "Yōkan khoai lang"
+
+msgid "Indigo banner"
+msgstr "Cờ chàm"
 
 msgid "Ishida"
 msgstr "Ishida"
@@ -360,11 +474,20 @@ msgstr "Ittan-momen"
 msgid "Iwao"
 msgstr "Iwao"
 
+msgid "Izakaya"
+msgstr "Quán izakaya"
+
 msgid "Jiro"
 msgstr "Jiro"
 
+msgid "Jizo statue"
+msgstr "Tượng Jizō"
+
 msgid "Jōro"
 msgstr "Jōro"
+
+msgid "Kabocha"
+msgstr "Bí đỏ"
 
 msgid "Kago"
 msgstr "Kago"
@@ -384,6 +507,9 @@ msgstr "Kazu"
 msgid "Kenta"
 msgstr "Kenta"
 
+msgid "Keyaki tree"
+msgstr "Cây zelkova"
+
 msgid "Kiku"
 msgstr "Kiku"
 
@@ -398,6 +524,9 @@ msgstr "Tượng kitsune giúp ích"
 
 msgid "Kodama"
 msgstr "Kodama"
+
+msgid "Koi pond"
+msgstr "Ao cá koi"
 
 msgid "Koma"
 msgstr "Koma"
@@ -420,6 +549,12 @@ msgstr "Bạch Hồ phu nhân"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+msgid "Lantern shop"
+msgstr "Tiệm đèn lồng"
+
+msgid "Lantern string"
+msgstr "Dây đèn lồng"
+
 msgid "Late night, benches placed"
 msgstr "Đêm khuya, khi có ghế dài"
 
@@ -441,17 +576,35 @@ msgstr "Bé Asa"
 msgid "Live time"
 msgstr "Giờ thật"
 
+msgid "Lotus"
+msgstr "Hoa sen"
+
 msgid "Lv %d"
 msgstr "Cấp %d"
+
+msgid "Make dango with azuki beans"
+msgstr "Làm dango với đậu đỏ"
 
 msgid "Make green tea at the tea roaster"
 msgstr "Làm trà xanh ở xưởng sao trà"
 
+msgid "Make ichigo daifuku"
+msgstr "Làm daifuku dâu"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"
 
+msgid "Make taiyaki"
+msgstr "Làm taiyaki"
+
+msgid "Make tofu at the tofu press"
+msgstr "Làm đậu phụ ở xưởng ép"
+
 msgid "Making %s…"
 msgstr "Đang làm %s…"
+
+msgid "Maple tree"
+msgstr "Cây phong"
 
 msgid "Market"
 msgstr "Chợ"
@@ -465,6 +618,9 @@ msgstr "Cấp chợ %d!"
 msgid "Masa"
 msgstr "Masa"
 
+msgid "Mask stall"
+msgstr "Sạp mặt nạ"
+
 msgid "Master volume"
 msgstr "Âm lượng chung"
 
@@ -477,8 +633,14 @@ msgstr "Matsuri-san"
 msgid "Meet 25 different customers"
 msgstr "Gặp 25 vị khách khác nhau"
 
+msgid "Meet 40 different customers"
+msgstr "Gặp 40 vị khách khác nhau"
+
 msgid "Meet 8 different customers"
 msgstr "Gặp 8 vị khách khác nhau"
+
+msgid "Menu board"
+msgstr "Bảng thực đơn"
 
 msgid "Merchant boat orders"
 msgstr "Đơn hàng thuyền buôn"
@@ -515,6 +677,9 @@ msgstr "Buổi sáng bên sông (cần sạp cá)"
 
 msgid "Mornings, errands"
 msgstr "Buổi sáng, đi việc vặt"
+
+msgid "Mossy rocks"
+msgstr "Đá rêu"
 
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
@@ -564,6 +729,9 @@ msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
 
+msgid "Noodle shop"
+msgstr "Quán mì"
+
 msgid "Noon (lunch break)"
 msgstr "Buổi trưa (nghỉ trưa)"
 
@@ -585,8 +753,14 @@ msgstr "Hiện chưa làm được."
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho tiệm này: hãy trồng hoặc làm ở trang trại."
 
+msgid "Notice board"
+msgstr "Bảng tin"
+
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
+
+msgid "Oden stall"
+msgstr "Sạp oden"
 
 msgid "Ohitsu"
 msgstr "Ohitsu"
@@ -618,11 +792,23 @@ msgstr "Đã giao đơn!"
 msgid "Orders"
 msgstr "Đơn hàng"
 
+msgid "Pampas grass"
+msgstr "Cỏ lau"
+
+msgid "Persimmon tree"
+msgstr "Cây hồng"
+
+msgid "Pine tree"
+msgstr "Cây thông"
+
 msgid "Place 15 decorations"
 msgstr "Đặt 15 món trang trí"
 
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
+
+msgid "Place 40 decorations"
+msgstr "Đặt 40 món trang trí"
 
 msgid "Plant"
 msgstr "Trồng"
@@ -630,11 +816,20 @@ msgstr "Trồng"
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
 
+msgid "Plaster wall"
+msgstr "Tường vữa"
+
+msgid "Plum tree"
+msgstr "Cây mơ"
+
 msgid "Pochi"
 msgstr "Pochi"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
+
+msgid "Pottery stall"
+msgstr "Sạp gốm"
 
 msgid "Prices:"
 msgstr "Giá:"
@@ -642,11 +837,17 @@ msgstr "Giá:"
 msgid "Quit"
 msgstr "Thoát"
 
+msgid "Rain barrel"
+msgstr "Thùng nước mưa"
+
 msgid "Rainy nights more often"
 msgstr "Hay đến hơn vào đêm mưa"
 
 msgid "Rare"
 msgstr "Hiếm"
+
+msgid "Reach market level 10"
+msgstr "Đưa chợ lên cấp 10"
 
 msgid "Reach market level 3"
 msgstr "Đưa chợ lên cấp 3"
@@ -657,6 +858,12 @@ msgstr "Đưa chợ lên cấp 6"
 msgid "Ready!"
 msgstr "Xong rồi!"
 
+msgid "Red banner"
+msgstr "Cờ đỏ"
+
+msgid "Red-felt bench"
+msgstr "Ghế nỉ đỏ"
+
 msgid "Reduce motion"
 msgstr "Giảm chuyển động"
 
@@ -665,6 +872,12 @@ msgstr "Khách quen"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rest pavilion"
+msgstr "Đình nghỉ chân"
+
+msgid "Resume"
+msgstr "Tiếp tục"
 
 msgid "Rice"
 msgstr "Lúa gạo"
@@ -678,14 +891,29 @@ msgstr "Riku"
 msgid "River nights"
 msgstr "Những đêm bên sông"
 
+msgid "Roadside shrine"
+msgstr "Miếu ven đường"
+
 msgid "Ryo"
 msgstr "Ryo"
+
+msgid "Sake shop"
+msgstr "Tiệm rượu sake"
 
 msgid "Sakura"
 msgstr "Sakura"
 
 msgid "Sanzo"
 msgstr "Sanzo"
+
+msgid "Save and back to the title"
+msgstr "Lưu và về màn hình chính"
+
+msgid "Sell 200 goods"
+msgstr "Bán 200 món"
+
+msgid "Sell 25 goods to spirits at night"
+msgstr "Bán 25 món cho yêu quái ban đêm"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "Bán 3 món cho yêu quái ban đêm"
@@ -695,6 +923,15 @@ msgstr "Bán 40 món"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
+
+msgid "Senbei"
+msgstr "Bánh gạo senbei"
+
+msgid "Sesame"
+msgstr "Mè"
+
+msgid "Sesame barley tea"
+msgstr "Trà lúa mạch mè"
 
 msgid "Setsubun festival more often"
 msgstr "Hay đến hơn vào lễ Setsubun"
@@ -714,6 +951,15 @@ msgstr "Đồ trang trí đền"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Small stone lantern"
+msgstr "Đèn đá nhỏ"
+
+msgid "Small tree"
+msgstr "Cây nhỏ"
+
+msgid "Snow lantern"
+msgstr "Đèn ngắm tuyết"
+
 msgid "Sold out"
 msgstr "Hết hàng"
 
@@ -732,6 +978,12 @@ msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
 msgid "Stalls"
 msgstr "Quầy hàng"
 
+msgid "Standing lantern"
+msgstr "Đèn đứng"
+
+msgid "Stepping stones"
+msgstr "Đá bước"
+
 msgid "Stock %d"
 msgstr "Tồn kho %d"
 
@@ -740,6 +992,21 @@ msgstr "Bày %s (%d)"
 
 msgid "Stock 5 goods on the market's shelves"
 msgstr "Bày 5 món lên kệ chợ"
+
+msgid "Stone basin"
+msgstr "Chậu đá"
+
+msgid "Stone bench"
+msgstr "Ghế đá"
+
+msgid "Stone lantern"
+msgstr "Đèn đá"
+
+msgid "Stone tiles"
+msgstr "Lát đá"
+
+msgid "Stone wall"
+msgstr "Tường đá"
 
 msgid "Store levels (preview)"
 msgstr "Cấp cửa hàng (xem trước)"
@@ -750,11 +1017,35 @@ msgstr "Nhà kho"
 msgid "Story cards"
 msgstr "Thẻ câu chuyện"
 
+msgid "Strawberries"
+msgstr "Dâu tây"
+
+msgid "Street lantern"
+msgstr "Đèn đường"
+
+msgid "Sunflower bed"
+msgstr "Bồn hướng dương"
+
+msgid "Sushi stall"
+msgstr "Sạp sushi"
+
+msgid "Sweet potato"
+msgstr "Khoai lang"
+
 msgid "Sweets kitchen"
 msgstr "Bếp bánh kẹo"
 
 msgid "Sweets store"
 msgstr "Tiệm bánh kẹo"
+
+msgid "Taiyaki"
+msgstr "Taiyaki"
+
+msgid "Taiyaki stall"
+msgstr "Sạp taiyaki"
+
+msgid "Takoyaki stall"
+msgstr "Sạp takoyaki"
 
 msgid "Tama"
 msgstr "Tama"
@@ -764,6 +1055,12 @@ msgstr "Tama-neko"
 
 msgid "Tawara"
 msgstr "Tawara"
+
+msgid "Tea bench"
+msgstr "Ghế trà"
+
+msgid "Tea hedge"
+msgstr "Hàng rào chè"
 
 msgid "Tea leaves"
 msgstr "Lá trà"
@@ -792,8 +1089,14 @@ msgstr "Đậu phụ"
 msgid "Tofu press"
 msgstr "Xưởng đậu phụ"
 
+msgid "Tofu shop"
+msgstr "Tiệm đậu phụ"
+
 msgid "Toshi"
 msgstr "Toshi"
+
+msgid "Town well"
+msgstr "Giếng làng"
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
@@ -804,6 +1107,9 @@ msgstr "Tsuru"
 msgid "Tōrō"
 msgstr "Tōrō"
 
+msgid "Umbrella shop"
+msgstr "Tiệm ô"
+
 msgid "Ume"
 msgstr "Ume"
 
@@ -812,6 +1118,9 @@ msgstr "Hiếm gặp"
 
 msgid "Unlocks at a higher market level."
 msgstr "Mở khi chợ lên cấp cao hơn."
+
+msgid "Upgrade 15 times"
+msgstr "Nâng cấp 15 lần"
 
 msgid "Upgrade 5 times"
 msgstr "Nâng cấp 5 lần"
@@ -840,8 +1149,20 @@ msgstr "Lượt ghé: %d"
 msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
 msgstr "Chào mừng đến trang trại! Bấm vào ruộng để trồng, rồi mang mùa màng ra chợ (市)."
 
+msgid "Wheat"
+msgstr "Lúa mì"
+
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
+
+msgid "White banner"
+msgstr "Cờ trắng"
+
+msgid "Willow"
+msgstr "Cây liễu"
+
+msgid "Wind chimes"
+msgstr "Chuông gió"
 
 msgid "Windy nights"
 msgstr "Những đêm gió lớn"
@@ -849,8 +1170,17 @@ msgstr "Những đêm gió lớn"
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"
 
+msgid "Wooden bench"
+msgstr "Ghế gỗ"
+
+msgid "Wooden fence"
+msgstr "Hàng rào gỗ"
+
 msgid "Workshop levels (preview)"
 msgstr "Cấp xưởng (xem trước)"
+
+msgid "Yakitori stall"
+msgstr "Sạp yakitori"
 
 msgid "Yoshi"
 msgstr "Yoshi"

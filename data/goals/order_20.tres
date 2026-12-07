@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"order_20"
+order = 28
+text = "Fill 20 merchant boat orders"
+kind = &"order"
+target = 20
+coins = 800
+fox = 30
+xp = 80

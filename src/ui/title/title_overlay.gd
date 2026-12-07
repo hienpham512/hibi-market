@@ -5,8 +5,11 @@ extends CanvasLayer
 
 signal continue_pressed
 signal new_game_pressed
+signal to_title_pressed
 
 var has_save: bool = false
+## The game menu (Esc in play) instead of the title: Resume, Settings, Save and back to the title, Quit.
+var in_game: bool = false
 var _main: VBoxContainer
 var _settings: VBoxContainer
 
@@ -52,6 +55,16 @@ func _ready() -> void:
 
 
 func _build_main() -> void:
+	if in_game:
+		_main.add_child(_big(tr("Resume"), func() -> void: queue_free()))
+		_main.add_child(_big(tr("Settings"), func() -> void:
+			_main.visible = false
+			_settings.visible = true))
+		_main.add_child(_big(tr("Save and back to the title"), func() -> void: to_title_pressed.emit()))
+		_main.add_child(_big(tr("Quit"), func() -> void:
+			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+			get_tree().quit()))
+		return
 	if has_save:
 		_main.add_child(_big(tr("Continue"), func() -> void: continue_pressed.emit()))
 	_main.add_child(_big(tr("New game"), func() -> void: new_game_pressed.emit()))
@@ -96,3 +109,14 @@ func _big(text: String, action: Callable) -> Button:
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(action)
 	return b
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if in_game and key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		if _settings.visible:
+			_settings.visible = false
+			_main.visible = true
+		else:
+			queue_free()

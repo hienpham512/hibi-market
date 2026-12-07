@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"make_taiyaki"
+order = 22
+text = "Make taiyaki"
+kind = &"make_taiyaki"
+target = 3
+coins = 200
+fox = 8
+xp = 30

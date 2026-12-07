@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kabocha"
+display_name = "Kabocha"
+kind = 0
+price = 46
+colour = Color(0.36, 0.52, 0.3, 1)
+grow_seconds = 360
+seed_cost = 8
+harvest = 3
+paddy = false
+unlock_level = 7
+xp = 15
+store = &"vegetable"

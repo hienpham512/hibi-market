@@ -20,6 +20,7 @@ var title: TitleOverlay
 ## A new game starts straight into play after the scene reloads (no title in between).
 static var skip_title: bool = false
 var _discard: bool = false
+var _menu: TitleOverlay
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
@@ -133,6 +134,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"farm")
 		KEY_F2:
 			switch_to(&"market")
+		KEY_ESCAPE:
+			_open_menu()
+
+
+## Esc in play (nothing else took it): the game menu.
+func _open_menu() -> void:
+	if title != null or is_instance_valid(_menu):
+		return
+	get_viewport().set_input_as_handled()
+	_menu = TitleOverlay.new()
+	_menu.in_game = true
+	_menu.to_title_pressed.connect(func() -> void:
+		game.save_game()
+		get_tree().reload_current_scene())
+	add_child(_menu)
 
 
 ## Play begins: the title goes, the HUD and the place switch come.

@@ -14,5 +14,5 @@ seed_cost = 2
 harvest = 3
 paddy = false
 unlock_level = 1
-xp = 1
+xp = 2
 store = &"vegetable"

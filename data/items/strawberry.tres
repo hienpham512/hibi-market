@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"strawberry"
+display_name = "Strawberries"
+kind = 0
+price = 58
+colour = Color(0.9, 0.28, 0.3, 1)
+grow_seconds = 420
+seed_cost = 10
+harvest = 3
+paddy = false
+unlock_level = 8
+xp = 19
+store = &"vegetable"

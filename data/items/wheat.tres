@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"wheat"
+display_name = "Wheat"
+kind = 0
+price = 20
+colour = Color(0.92, 0.8, 0.48, 1)
+grow_seconds = 200
+seed_cost = 4
+harvest = 3
+paddy = false
+unlock_level = 4
+xp = 7
+store = &"vegetable"

@@ -30,6 +30,9 @@ msgstr "새로운 하루. 어제: %d개 판매, %d銭, %d狐火"
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
 
+msgid "Aburaage"
+msgstr "유부"
+
 msgid "After Akko has visited 5 times"
 msgstr "앗코가 5번 온 뒤"
 
@@ -96,20 +99,44 @@ msgstr "레벨 3이 되면 도우미가 선반을 채워 줘요."
 msgid "Atmosphere %d"
 msgstr "분위기 %d"
 
+msgid "Azalea"
+msgstr "진달래"
+
 msgid "Azuki beans"
 msgstr "팥"
 
 msgid "Back"
 msgstr "뒤로"
 
+msgid "Bake senbei rice crackers"
+msgstr "센베이 굽기"
+
+msgid "Bamboo"
+msgstr "대나무"
+
+msgid "Bamboo fence"
+msgstr "대나무 울타리"
+
+msgid "Bamboo screen"
+msgstr "대나무 발"
+
+msgid "Barrels"
+msgstr "술통"
+
 msgid "Benji"
 msgstr "벤지"
+
+msgid "Bonsai pot"
+msgstr "분재"
 
 msgid "Book"
 msgstr "도감"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
+
+msgid "Brick tiles"
+msgstr "벽돌 타일"
 
 msgid "Build (G)"
 msgstr "건설 (G)"
@@ -138,8 +165,14 @@ msgstr "캐스트 테스트"
 msgid "Characters"
 msgstr "캐릭터"
 
+msgid "Charm shop"
+msgstr "부적 가게"
+
 msgid "Cheap"
 msgstr "싸게"
+
+msgid "Cherry tree"
+msgstr "벚나무"
 
 msgid "Chickens"
 msgstr "닭"
@@ -171,6 +204,9 @@ msgstr "클릭해서 놓기 · R 회전 · Delete 보관 · Esc 되돌리기"
 msgid "Close"
 msgstr "닫기"
 
+msgid "Cobbles"
+msgstr "자갈 포장"
+
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
 
@@ -189,6 +225,9 @@ msgstr "이어하기"
 msgid "Cow"
 msgstr "소"
 
+msgid "Crates"
+msgstr "나무 상자"
+
 msgid "Customer Book"
 msgstr "손님 도감"
 
@@ -204,6 +243,12 @@ msgstr "무"
 msgid "Dango"
 msgstr "당고"
 
+msgid "Dango café"
+msgstr "당고 찻집"
+
+msgid "Daruma shelf"
+msgstr "다루마 선반"
+
 msgid "Dawn"
 msgstr "새벽"
 
@@ -215,6 +260,9 @@ msgstr "낮 손님"
 
 msgid "Dear"
 msgstr "비싸게"
+
+msgid "Deck tile"
+msgstr "나무 데크"
 
 msgid "Decorations"
 msgstr "장식"
@@ -231,6 +279,9 @@ msgstr "오리"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 
+msgid "Edging stones"
+msgstr "경계석"
+
 msgid "Emi"
 msgstr "에미"
 
@@ -246,17 +297,26 @@ msgstr "찻집의 저녁, 달밤"
 msgid "Evenings near the bridge"
 msgstr "다리 근처의 저녁"
 
+msgid "Fans and kites"
+msgstr "부채와 연"
+
 msgid "Farm"
 msgstr "밭"
 
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
+msgid "Fern pot"
+msgstr "고사리 화분"
+
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
 
 msgid "Field"
 msgstr "밭"
+
+msgid "Fill 20 merchant boat orders"
+msgstr "상선 주문 20번 처리하기"
 
 msgid "Fill 5 merchant boat orders"
 msgstr "상선 주문 5번 처리하기"
@@ -267,14 +327,38 @@ msgstr "상선 주문 처리하기"
 msgid "Fill the order: %s"
 msgstr "주문 처리: %s"
 
+msgid "Fishmonger"
+msgstr "생선 가게"
+
+msgid "Flower bed"
+msgstr "화단"
+
+msgid "Flower planter"
+msgstr "꽃 화분대"
+
+msgid "Flower pots"
+msgstr "화분"
+
+msgid "Flower stall"
+msgstr "꽃 노점"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
+
+msgid "Fortune booth"
+msgstr "운세 부스"
 
 msgid "Full moon only"
 msgstr "보름달에만"
 
+msgid "Garden gate"
+msgstr "정원 문"
+
 msgid "Geta"
 msgstr "게타"
+
+msgid "Ginkgo tree"
+msgstr "은행나무"
 
 msgid "Goal complete!"
 msgstr "목표 달성!"
@@ -284,6 +368,9 @@ msgstr "목표"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
+
+msgid "Goldfish scooping"
+msgstr "금붕어 건지기"
 
 msgid "Goro"
 msgstr "고로"
@@ -297,6 +384,12 @@ msgstr "후미 할머니"
 msgid "Grandpa Genzo"
 msgstr "겐조 할아버지"
 
+msgid "Grass tile"
+msgstr "잔디 타일"
+
+msgid "Gravel"
+msgstr "자갈"
+
 msgid "Green tea"
 msgstr "녹차"
 
@@ -308,6 +401,9 @@ msgstr "흥정함; 너구리 석상이 도움이 됨"
 
 msgid "Hana"
 msgstr "하나"
+
+msgid "Handcart"
+msgstr "손수레"
 
 msgid "Haru"
 msgstr "하루"
@@ -324,6 +420,9 @@ msgstr "하야테"
 msgid "Hayato"
 msgstr "하야토"
 
+msgid "Hedge"
+msgstr "산울타리"
+
 msgid "Heron"
 msgstr "왜가리"
 
@@ -339,11 +438,26 @@ msgstr "힌트: %s"
 msgid "Hiro"
 msgstr "히로"
 
+msgid "Hydrangea"
+msgstr "수국"
+
+msgid "Hōjicha"
+msgstr "호지차"
+
 msgid "Hōki"
 msgstr "호키"
 
 msgid "Ichi"
 msgstr "히토쓰메"
+
+msgid "Ichigo daifuku"
+msgstr "딸기 다이후쿠"
+
+msgid "Imo yōkan"
+msgstr "고구마 양갱"
+
+msgid "Indigo banner"
+msgstr "남색 깃발"
 
 msgid "Ishida"
 msgstr "이시다"
@@ -360,11 +474,20 @@ msgstr "잇탄모멘"
 msgid "Iwao"
 msgstr "이와오"
 
+msgid "Izakaya"
+msgstr "이자카야"
+
 msgid "Jiro"
 msgstr "지로"
 
+msgid "Jizo statue"
+msgstr "지장보살상"
+
 msgid "Jōro"
 msgstr "조로"
+
+msgid "Kabocha"
+msgstr "단호박"
 
 msgid "Kago"
 msgstr "가고"
@@ -384,6 +507,9 @@ msgstr "카즈"
 msgid "Kenta"
 msgstr "켄타"
 
+msgid "Keyaki tree"
+msgstr "느티나무"
+
 msgid "Kiku"
 msgstr "키쿠"
 
@@ -398,6 +524,9 @@ msgstr "여우 석상이 도움이 됨"
 
 msgid "Kodama"
 msgstr "고다마"
+
+msgid "Koi pond"
+msgstr "잉어 연못"
 
 msgid "Koma"
 msgstr "코마"
@@ -420,6 +549,12 @@ msgstr "뱌코 님"
 msgid "Language"
 msgstr "언어"
 
+msgid "Lantern shop"
+msgstr "등롱 가게"
+
+msgid "Lantern string"
+msgstr "등불 줄"
+
 msgid "Late night, benches placed"
 msgstr "늦은 밤, 벤치를 두면"
 
@@ -441,17 +576,35 @@ msgstr "꼬마 아사"
 msgid "Live time"
 msgstr "실시간"
 
+msgid "Lotus"
+msgstr "연꽃"
+
 msgid "Lv %d"
 msgstr "Lv %d"
+
+msgid "Make dango with azuki beans"
+msgstr "팥으로 당고 만들기"
 
 msgid "Make green tea at the tea roaster"
 msgstr "차 볶는 공방에서 녹차 만들기"
 
+msgid "Make ichigo daifuku"
+msgstr "딸기 다이후쿠 만들기"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
 
+msgid "Make taiyaki"
+msgstr "붕어빵 만들기"
+
+msgid "Make tofu at the tofu press"
+msgstr "두부 공방에서 두부 만들기"
+
 msgid "Making %s…"
 msgstr "%s 만드는 중…"
+
+msgid "Maple tree"
+msgstr "단풍나무"
 
 msgid "Market"
 msgstr "시장"
@@ -465,6 +618,9 @@ msgstr "시장 레벨 %d!"
 msgid "Masa"
 msgstr "마사"
 
+msgid "Mask stall"
+msgstr "가면 노점"
+
 msgid "Master volume"
 msgstr "전체 음량"
 
@@ -477,8 +633,14 @@ msgstr "마쓰리 씨"
 msgid "Meet 25 different customers"
 msgstr "서로 다른 손님 25명 만나기"
 
+msgid "Meet 40 different customers"
+msgstr "서로 다른 손님 40명 만나기"
+
 msgid "Meet 8 different customers"
 msgstr "서로 다른 손님 8명 만나기"
+
+msgid "Menu board"
+msgstr "메뉴판"
 
 msgid "Merchant boat orders"
 msgstr "상선 주문"
@@ -515,6 +677,9 @@ msgstr "강가의 아침 (생선 가게 필요)"
 
 msgid "Mornings, errands"
 msgstr "아침, 심부름"
+
+msgid "Mossy rocks"
+msgstr "이끼 낀 바위"
 
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
@@ -564,6 +729,9 @@ msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
+msgid "Noodle shop"
+msgstr "국수 가게"
+
 msgid "Noon (lunch break)"
 msgstr "정오 (점심시간)"
 
@@ -585,8 +753,14 @@ msgstr "지금은 할 수 없어요."
 msgid "Nothing for this store in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
+msgid "Notice board"
+msgstr "게시판"
+
 msgid "Nurarihyon"
 msgstr "누라리횬"
+
+msgid "Oden stall"
+msgstr "오뎅 노점"
 
 msgid "Ohitsu"
 msgstr "오히쓰"
@@ -618,11 +792,23 @@ msgstr "주문 완료!"
 msgid "Orders"
 msgstr "주문"
 
+msgid "Pampas grass"
+msgstr "억새"
+
+msgid "Persimmon tree"
+msgstr "감나무"
+
+msgid "Pine tree"
+msgstr "소나무"
+
 msgid "Place 15 decorations"
 msgstr "장식 15개 놓기"
 
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
+
+msgid "Place 40 decorations"
+msgstr "장식 40개 놓기"
 
 msgid "Plant"
 msgstr "심기"
@@ -630,11 +816,20 @@ msgstr "심기"
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
 
+msgid "Plaster wall"
+msgstr "회벽 담"
+
+msgid "Plum tree"
+msgstr "매화나무"
+
 msgid "Pochi"
 msgstr "포치"
 
 msgid "Ponkichi"
 msgstr "폰키치"
+
+msgid "Pottery stall"
+msgstr "도자기 노점"
 
 msgid "Prices:"
 msgstr "가격:"
@@ -642,11 +837,17 @@ msgstr "가격:"
 msgid "Quit"
 msgstr "종료"
 
+msgid "Rain barrel"
+msgstr "빗물통"
+
 msgid "Rainy nights more often"
 msgstr "비 오는 밤에 더 자주"
 
 msgid "Rare"
 msgstr "희귀"
+
+msgid "Reach market level 10"
+msgstr "시장 레벨 10 달성"
 
 msgid "Reach market level 3"
 msgstr "시장 레벨 3 달성"
@@ -657,6 +858,12 @@ msgstr "시장 레벨 6 달성"
 msgid "Ready!"
 msgstr "완성!"
 
+msgid "Red banner"
+msgstr "붉은 깃발"
+
+msgid "Red-felt bench"
+msgstr "붉은 천 벤치"
+
 msgid "Reduce motion"
 msgstr "움직임 줄이기"
 
@@ -665,6 +872,12 @@ msgstr "단골"
 
 msgid "Ren"
 msgstr "렌"
+
+msgid "Rest pavilion"
+msgstr "쉼터 정자"
+
+msgid "Resume"
+msgstr "계속하기"
 
 msgid "Rice"
 msgstr "쌀"
@@ -678,14 +891,29 @@ msgstr "리쿠"
 msgid "River nights"
 msgstr "강가의 밤"
 
+msgid "Roadside shrine"
+msgstr "길가 사당"
+
 msgid "Ryo"
 msgstr "료"
+
+msgid "Sake shop"
+msgstr "술 가게"
 
 msgid "Sakura"
 msgstr "사쿠라"
 
 msgid "Sanzo"
 msgstr "산조"
+
+msgid "Save and back to the title"
+msgstr "저장하고 타이틀로"
+
+msgid "Sell 200 goods"
+msgstr "물건 200개 팔기"
+
+msgid "Sell 25 goods to spirits at night"
+msgstr "밤에 요괴에게 물건 25개 팔기"
 
 msgid "Sell 3 goods to spirits at night"
 msgstr "밤에 요괴에게 물건 3개 팔기"
@@ -695,6 +923,15 @@ msgstr "물건 40개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
+
+msgid "Senbei"
+msgstr "센베이"
+
+msgid "Sesame"
+msgstr "참깨"
+
+msgid "Sesame barley tea"
+msgstr "참깨 보리차"
 
 msgid "Setsubun festival more often"
 msgstr "세쓰분 때 더 자주"
@@ -714,6 +951,15 @@ msgstr "신사 장식"
 msgid "Shun"
 msgstr "슌"
 
+msgid "Small stone lantern"
+msgstr "작은 석등"
+
+msgid "Small tree"
+msgstr "작은 나무"
+
+msgid "Snow lantern"
+msgstr "눈 구경 석등"
+
 msgid "Sold out"
 msgstr "품절"
 
@@ -732,6 +978,12 @@ msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 msgid "Stalls"
 msgstr "노점"
 
+msgid "Standing lantern"
+msgstr "행등"
+
+msgid "Stepping stones"
+msgstr "징검돌"
+
 msgid "Stock %d"
 msgstr "재고 %d"
 
@@ -740,6 +992,21 @@ msgstr "%s 진열 (%d)"
 
 msgid "Stock 5 goods on the market's shelves"
 msgstr "시장 선반에 물건 5개 진열하기"
+
+msgid "Stone basin"
+msgstr "돌 물그릇"
+
+msgid "Stone bench"
+msgstr "돌 벤치"
+
+msgid "Stone lantern"
+msgstr "석등"
+
+msgid "Stone tiles"
+msgstr "돌 타일"
+
+msgid "Stone wall"
+msgstr "돌담"
 
 msgid "Store levels (preview)"
 msgstr "가게 레벨 (미리보기)"
@@ -750,11 +1017,35 @@ msgstr "창고"
 msgid "Story cards"
 msgstr "스토리 카드"
 
+msgid "Strawberries"
+msgstr "딸기"
+
+msgid "Street lantern"
+msgstr "가로등"
+
+msgid "Sunflower bed"
+msgstr "해바라기 화단"
+
+msgid "Sushi stall"
+msgstr "초밥 노점"
+
+msgid "Sweet potato"
+msgstr "고구마"
+
 msgid "Sweets kitchen"
 msgstr "과자 공방"
 
 msgid "Sweets store"
 msgstr "과자 가게"
+
+msgid "Taiyaki"
+msgstr "붕어빵"
+
+msgid "Taiyaki stall"
+msgstr "붕어빵 노점"
+
+msgid "Takoyaki stall"
+msgstr "타코야키 노점"
 
 msgid "Tama"
 msgstr "타마"
@@ -764,6 +1055,12 @@ msgstr "타마네코"
 
 msgid "Tawara"
 msgstr "다와라"
+
+msgid "Tea bench"
+msgstr "찻집 벤치"
+
+msgid "Tea hedge"
+msgstr "차나무 울타리"
 
 msgid "Tea leaves"
 msgstr "찻잎"
@@ -792,8 +1089,14 @@ msgstr "두부"
 msgid "Tofu press"
 msgstr "두부 공방"
 
+msgid "Tofu shop"
+msgstr "두부 가게"
+
 msgid "Toshi"
 msgstr "토시"
+
+msgid "Town well"
+msgstr "마을 우물"
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
@@ -804,6 +1107,9 @@ msgstr "츠루"
 msgid "Tōrō"
 msgstr "도로"
 
+msgid "Umbrella shop"
+msgstr "우산 가게"
+
 msgid "Ume"
 msgstr "우메"
 
@@ -812,6 +1118,9 @@ msgstr "드묾"
 
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
+
+msgid "Upgrade 15 times"
+msgstr "15번 업그레이드하기"
 
 msgid "Upgrade 5 times"
 msgstr "5번 업그레이드하기"
@@ -840,8 +1149,20 @@ msgstr "방문: %d회"
 msgid "Welcome to your farm! Click a field to plant, then take the harvest to the market (市)."
 msgstr "당신의 농장에 오신 걸 환영해요! 밭을 클릭해 심고, 수확물을 시장(市)으로 가져가세요."
 
+msgid "Wheat"
+msgstr "밀"
+
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
+
+msgid "White banner"
+msgstr "흰 깃발"
+
+msgid "Willow"
+msgstr "버드나무"
+
+msgid "Wind chimes"
+msgstr "풍경"
 
 msgid "Windy nights"
 msgstr "바람 부는 밤"
@@ -849,8 +1170,17 @@ msgstr "바람 부는 밤"
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"
 
+msgid "Wooden bench"
+msgstr "나무 벤치"
+
+msgid "Wooden fence"
+msgstr "나무 울타리"
+
 msgid "Workshop levels (preview)"
 msgstr "공방 레벨 (미리보기)"
+
+msgid "Yakitori stall"
+msgstr "야키토리 노점"
 
 msgid "Yoshi"
 msgstr "요시"

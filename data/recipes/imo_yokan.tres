@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"imo_yokan"
+workshop = &"sweets_kitchen"
+inputs = {"sweet_potato": 2, "azuki": 1}
+output = &"imo_yokan"
+seconds = 210
+unlock_level = 5
