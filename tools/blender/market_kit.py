@@ -25,6 +25,14 @@ from mathutils import Vector, Matrix
 
 CARDS_DIR = os.path.abspath("assets/textures/cards")
 TILE_VERTS = 10  # sides of a round roof tile (gable_roof); the world objects use fewer
+# The chunky pass (the owner, 7 Dec: "the art looks thin and sticky; make it thicker and rounder so it looks cute"):
+# thin parts (posts, poles, rails, bars) are thickened, and bevels are wider and rounder. Applied to every model
+# built with the kit.
+THICKEN = 1.45        # how much thinner-than-0.14 m parts grow across (posts, rails, bars)
+THICKEN_MAX = 0.07    # at most this much added
+POLE_THICKEN = 1.5    # thin cylinders (poles, rods, cords stay thin under 0.012)
+ROUND = 1.7           # bevel width multiplier
+ROUND_MIN_SEGMENTS = 2
 
 
 def reset():
@@ -91,7 +99,8 @@ def _finish(obj, material, bevel=0.0, smooth=True, segments=3):
     obj.data.materials.append(material)
     if bevel > 0:
         b = obj.modifiers.new("Bevel", "BEVEL")
-        b.width, b.segments, b.limit_method = bevel, segments, "ANGLE"
+        b.width, b.segments, b.limit_method = bevel * ROUND, max(segments, ROUND_MIN_SEGMENTS), "ANGLE"
+        b.use_clamp_overlap = True
     if smooth:
         for p in obj.data.polygons:
             p.use_smooth = True
@@ -102,8 +111,22 @@ def _finish(obj, material, bevel=0.0, smooth=True, segments=3):
     return obj
 
 
+def chunky(size):
+    """A box's size after the chunky pass: a long thin part (a post, a rail, a bar: two sides under 0.14 m, the third
+    over three times the second) grows across."""
+    dims = sorted(range(3), key=lambda i: size[i])
+    a, b, c = (size[i] for i in dims)
+    if b < 0.14 and c > 3.0 * b:
+        out = list(size)
+        for i in dims[:2]:
+            out[i] = size[i] + min(size[i] * (THICKEN - 1.0), THICKEN_MAX)
+        return tuple(out)
+    return tuple(size)
+
+
 def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), segments=3):
     """A bevelled box. Small detail pieces (planks, slats, stones): segments=1, as in Hibi Town's detail kit."""
+    size = chunky(size)
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     obj = bpy.context.active_object
     obj.name = name
@@ -113,6 +136,9 @@ def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), segments=3):
 
 
 def cyl(name, r, depth, loc, material, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0):
+    if 0.012 <= r < 0.07 and depth > 6.0 * r:  # (a pole or rod: thicker; cords stay thin)
+        k_ = POLE_THICKEN
+        r, r2 = r * k_, (r2 * k_ if r2 is not None else None)
     if r2 is None:
         bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=rot)
     else:
@@ -206,7 +232,7 @@ def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", 
         box(f"{name}{i}", size, world, m, bevel=0.012, rot=(rnd.uniform(-0.01, 0.01), 0, rot_z))
 
 
-def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, thickness=0.08, rnd=None):
+def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, thickness=0.14, rnd=None):
     """A gabled roof over a box `width` (X) by `depth` (Y) whose top is at loc:
     two thick sloping slabs with overhang, covered in overlapping rows of tiles
     (kawara) that follow the slope from the eave to the ridge, and a ridge."""
@@ -311,7 +337,7 @@ def prism(name, profile, length, loc, material, bevel=0.02, segments=1):
     return _finish(obj, material, bevel, segments=segments)
 
 
-def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhang=0.24, thickness=0.1):
+def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhang=0.24, thickness=0.16):
     """A gabled roof of boards (itabuki, the soba stall reference) over a box
     `width` (X) by `depth` (Y) whose top is at loc: two thick slabs with deep
     overhang (Hibi Town's thick, tapered roofs), boards running down the slope
