@@ -236,3 +236,65 @@ villager (topknot, open yellow haori over a round belly, navy skirt with gold fl
 customer (top bun, big brown eyes, sakura kimono, obi), the kitsune's human form on the female body (white hair, fox
 ears, tail, white kimono, red hakama). References in `art_source/characters/*/ref/`, study only. Still not final art:
 finals follow D22 when the owner chooses an artist or AI tool. (Owner's direction; built by Claude.)
+
+**D40. Tripo for world objects too** (the owner's decision, 6 Dec). Buildings, stalls, workshops, decorations,
+boats, food props and nature shapes may be generated with Tripo from the prompts in docs/object-prompts.md, then
+cleaned, reduced, repainted and given our material by Claude Code. Modular grid pieces stay scripted; crops,
+flowers, signs and piles of goods stay painted cards. (Owner, written by Claude in chat.)
+
+**D41. Character proportions follow the owner's reference model** (6 Dec). Stylized anime chibi, about 3.5 heads
+tall, large round head with soft cheeks and full soft hair (reference: the Tripo test `anime_boy_3d_model.glb`),
+replacing the "2.5 heads, box-shaped head" wording that made Tripo produce square heads. All prompts in
+docs/npc-prompts.md regenerated. (Owner, written by Claude in chat.)
+
+**D42. A fixed cast, no variants** (the owner's decision, 6 Dec). The game has 86 unique characters (24 day
+customers incl. 6 regulars, 12 stall sellers, 6 farm workers, 6 special, 24 spirits, 8 helpers, 6 animals), each with
+one body and outfit that never change. Replaces the base-body × outfit variant system. Cast and prompts:
+docs/cast.md. Tripo prompts may now be up to 10,000 characters. (Owner, written by Claude in chat.)
+
+**D43. Proportion classes by age and height** (the owner's request, 6 Dec). The first six Tripo customers came out with
+random head sizes (Genzo's head far too big, Yui looking like a child, Kenta nearly adult). Every character now has a
+proportion class (small child, child, teen, adult, big adult, tall, elder, tall elder) with exact heads-tall, head share
+of height and game height, written into its prompt. Heads may be corrected after rigging by scaling the head bone within
+±15%. Table and prompts: docs/cast.md. (Owner, written by Claude in chat.)
+
+**D44. Approved proportions from the owner's Mio model** (6 Dec). The owner approved a Tripo result of Mio (child, about
+3.8 heads tall, head about 26% of the height, round head that is big but not huge, visible neck, simple hands with
+fingers, T-pose). Saved as art_source/characters/_reference/approved_proportions_child.png. All proportion classes are
+rescaled from it (small child 3.5, child 3.8, teen 4, adult 4.25, big adult 4.25, tall 4.5, elder 4, tall elder 4.25
+heads) and prompts now ask for a T-pose. Replaces the D41/D43 head numbers. (Owner, written by Claude in chat.)
+
+**D45. Day-customer models moved to art_source; one face per character** (6–7 Dec). The 24 Tripo day-customer models
+were moved from assets/models/characters/day_customers to art_source/characters/<id>/raw/<id>_raw.glb (Tripo normal
+maps as <id>_raw_normal.jpg, Tripo concept images in <id>/ref/); the earlier c01–c06 raw files were kept as
+<id>_raw_v1.glb. Each character gets its own painted face in the style of assets/refs/characters_body_and_face.png:
+docs/faces.md. (Owner, written by Claude in chat.)
+
+**D46. The cast is scaled to its class heights** (the owner's choice, 7 Dec). Each Tripo character is exported at
+its proportion-class height from docs/cast.md (small child 0.85 m, child 1.0, teen and elder 1.2, tall elder 1.3,
+adult 1.35, big adult 1.45, tall 1.5; a hat or topknot on top). Tripo makes every model about 0.98 m, so keeping its
+size (the 6 Dec cast test, "keep it original") made children as tall as adults. Replaces that. (Owner, written by
+Claude in chat.)
+
+**D47. Heads corrected by the head bone, keyed in every animation** (7 Dec, follows D43). The pipeline measures each
+head from chin to crown (hats left out), works out the head-bone scale that gives the class's heads tall and keys it
+(constant) into every animation, so the head, hair and face card scale from the neck; the face stays on. Limited to
+±15%; a model that needs more (Genzo, Tetsu, Kaito, Goro this round) keeps the limit and is listed for regeneration.
+(Claude, from the owner's brief.)
+
+**D48. Test repaint of Tripo textures by palette grouping** (7 Dec). Until textures are repainted by hand (asset
+pipeline 5.3 step 7), the cast pipeline groups each texture's colours into 20 flat ones (k-means), nudges them into
+the art bible's rules (cream for white, deep warm brown or navy for black, no full saturation) and keeps 30% of the
+original detail so it still looks painted; Tripo's baked shading mostly goes. Then the skin colour is painted over
+what Tripo drew on the face (only the eye band for painted beards). A stand-in for the look test, not final art.
+(Claude.)
+
+**D49. Character data in data/characters/<id>.tres; faces next to the models** (7 Dec). Each cast character is a
+`CastCharacterData` resource (name, role, class, height, model, face atlas, walking speed, seat height, head scale)
+written by tools/blender/cast_character.py, so adding a character needs no code; the cast test loads every file in
+the folder. Each face atlas lives at assets/models/characters/<id>/face_<id>.png (docs/faces.md section 4).
+(Claude, from the owner's brief.)
+
+**D50. Tripo exports are turned to face -Y automatically** (7 Dec). The second Tripo batch faces +X (one faces -X).
+The pipeline finds the arms' axis, turns the model so the feet point to -Y, and turns it round if rays at face height
+meet more skin from behind (a carried umbrella fooled the feet). (Claude.)

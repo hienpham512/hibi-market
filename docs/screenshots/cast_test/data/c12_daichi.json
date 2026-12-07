@@ -1,0 +1,491 @@
+{
+ "id": "c12_daichi",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9578,
+  "materials": [
+   "tripo_mat_f1a7e295-0ed8-486f-b880-22e66dbbf1c1"
+  ],
+  "textures": {
+   "NormalGL_f15d27be-fec0-49ba-a0e1-9265e1df92d9": [
+    4096,
+    4096
+   ],
+   "tripo_image_f1a7e295-0ed8-486f-b880-22e66dbbf1c1_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_f1a7e295-0ed8-486f-b880-22e66dbbf1c1_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9814,
+  "vertices_split": 6526,
+  "vertices": 4708,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.415,
+   "bottom_depth": 0.15,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.97 of the height)",
+  "heads_tall": 2.94
+ },
+ "face_region": {
+  "width": 0.7631,
+  "chin": 1.8883,
+  "cx": -0.0,
+  "top": 2.2946,
+  "head_height": 0.9735,
+  "head_width": 0.9848
+ },
+ "joints": {
+  "tip": 0.484,
+  "arm_z": 0.612,
+  "shoulder_x": 0.142,
+  "wrist_x": 0.428,
+  "neck_z": 0.66,
+  "hip_z": 0.325,
+  "crotch": 0.285,
+  "foot_x": 0.159,
+  "toe_y": -0.093,
+  "top": 1.0,
+  "arm_drop_deg": 10.5,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.914,
+   0.725,
+   0.545
+  ]
+ },
+ "palette": [
+  [
+   0.421,
+   0.4,
+   0.373
+  ],
+  [
+   0.181,
+   0.195,
+   0.229
+  ],
+  [
+   0.188,
+   0.208,
+   0.208
+  ],
+  [
+   0.174,
+   0.179,
+   0.179
+  ],
+  [
+   0.128,
+   0.132,
+   0.132
+  ],
+  [
+   0.427,
+   0.315,
+   0.225
+  ],
+  [
+   0.99,
+   0.832,
+   0.667
+  ],
+  [
+   0.601,
+   0.408,
+   0.257
+  ],
+  [
+   0.188,
+   0.199,
+   0.226
+  ],
+  [
+   0.195,
+   0.205,
+   0.238
+  ],
+  [
+   0.801,
+   0.678,
+   0.47
+  ],
+  [
+   0.265,
+   0.277,
+   0.292
+  ],
+  [
+   0.963,
+   0.793,
+   0.631
+  ],
+  [
+   0.92,
+   0.738,
+   0.56
+  ],
+  [
+   0.198,
+   0.218,
+   0.219
+  ],
+  [
+   0.887,
+   0.881,
+   0.858
+  ],
+  [
+   0.149,
+   0.154,
+   0.155
+  ],
+  [
+   0.16,
+   0.182,
+   0.224
+  ],
+  [
+   0.221,
+   0.232,
+   0.256
+  ],
+  [
+   0.944,
+   0.766,
+   0.599
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 103,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0617,
+ "ground_fix_units": {
+  "sit": 0.1766,
+  "sit_ground": 0.15
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.597,
+  "clamped": true,
+  "heads_tall_after": 3.28,
+  "class_heads": 4.25
+ },
+ "class": "big_adult",
+ "height_m": 1.45,
+ "height_with_hat_m": 1.45,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_pose_7_buy.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.585,
+   "squash_p1": 0.688,
+   "worst": [
+    25.9,
+    "spine"
+   ],
+   "lowest_point_m": -0.0139
+  },
+  "walk": {
+   "stretch_p99": 1.694,
+   "squash_p1": 0.646,
+   "worst": [
+    26.76,
+    "spine"
+   ],
+   "lowest_point_m": -0.0242
+  },
+  "sit": {
+   "stretch_p99": 1.738,
+   "squash_p1": 0.482,
+   "worst": [
+    27.72,
+    "spine"
+   ],
+   "lowest_point_m": 0.0
+  },
+  "wave": {
+   "stretch_p99": 1.483,
+   "squash_p1": 0.744,
+   "worst": [
+    25.71,
+    "spine"
+   ],
+   "lowest_point_m": -0.0139
+  },
+  "look": {
+   "stretch_p99": 1.989,
+   "squash_p1": 0.648,
+   "worst": [
+    26.05,
+    "spine"
+   ],
+   "lowest_point_m": -0.0139
+  },
+  "buy": {
+   "stretch_p99": 1.861,
+   "squash_p1": 0.669,
+   "worst": [
+    18.36,
+    "spine"
+   ],
+   "lowest_point_m": -0.0139
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0746,
+     0.0003
+    ],
+    [
+     0.1084,
+     0.0021
+    ],
+    [
+     0.1415,
+     0.0081
+    ],
+    [
+     0.1294,
+     0.0182
+    ],
+    [
+     0.1174,
+     0.0289
+    ],
+    [
+     0.0663,
+     0.0341
+    ],
+    [
+     0.016,
+     0.0452
+    ],
+    [
+     -0.0383,
+     0.0376
+    ],
+    [
+     -0.0946,
+     0.0363
+    ],
+    [
+     -0.1415,
+     0.0197
+    ],
+    [
+     -0.1906,
+     -0.0017
+    ],
+    [
+     -0.213,
+     -0.0142
+    ],
+    [
+     -0.2347,
+     -0.0231
+    ],
+    [
+     -0.2073,
+     -0.0164
+    ],
+    [
+     -0.179,
+     -0.0044
+    ],
+    [
+     -0.1538,
+     -0.0016
+    ],
+    [
+     -0.1286,
+     -0.0031
+    ],
+    [
+     -0.1048,
+     -0.0032
+    ],
+    [
+     -0.0809,
+     -0.0024
+    ],
+    [
+     -0.0571,
+     -0.0026
+    ],
+    [
+     -0.0332,
+     -0.0019
+    ],
+    [
+     -0.0093,
+     -0.0023
+    ],
+    [
+     0.0145,
+     -0.0017
+    ],
+    [
+     0.0451,
+     -0.0025
+    ],
+    [
+     0.0746,
+     0.0003
+    ]
+   ],
+   "r": [
+    [
+     -0.2276,
+     -0.021
+    ],
+    [
+     -0.1996,
+     -0.0154
+    ],
+    [
+     -0.1707,
+     -0.0053
+    ],
+    [
+     -0.1454,
+     -0.002
+    ],
+    [
+     -0.1202,
+     -0.0012
+    ],
+    [
+     -0.0965,
+     -0.0009
+    ],
+    [
+     -0.0727,
+     0.0003
+    ],
+    [
+     -0.0489,
+     0.0004
+    ],
+    [
+     -0.0251,
+     0.0014
+    ],
+    [
+     -0.0012,
+     0.0011
+    ],
+    [
+     0.0226,
+     0.0017
+    ],
+    [
+     0.0534,
+     0.0008
+    ],
+    [
+     0.083,
+     0.0035
+    ],
+    [
+     0.1169,
+     0.0046
+    ],
+    [
+     0.1499,
+     0.0097
+    ],
+    [
+     0.1379,
+     0.0206
+    ],
+    [
+     0.1259,
+     0.032
+    ],
+    [
+     0.075,
+     0.0372
+    ],
+    [
+     0.0246,
+     0.0484
+    ],
+    [
+     -0.0296,
+     0.0398
+    ],
+    [
+     -0.0859,
+     0.0378
+    ],
+    [
+     -0.1331,
+     0.0178
+    ],
+    [
+     -0.1826,
+     -0.0024
+    ],
+    [
+     -0.2054,
+     -0.0131
+    ],
+    [
+     -0.2276,
+     -0.021
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.567,
+   "slip_m_s": 0.243,
+   "lift_m": 0.0693,
+   "lowest_m": -0.0231
+  },
+  "seat_m": 0.234,
+  "sit_hips_m": 0.292
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c12_daichi/work/c12_daichi_bones_side.png"
+ ],
+ "glb": "assets/models/characters/c12_daichi/char_customer_c12_daichi.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.8371,
+  "centre": [
+   -0.0,
+   2.1511
+  ]
+ },
+ "model_height_units": 2.8617,
+ "name": "Daichi",
+ "role": "Day customer"
+}

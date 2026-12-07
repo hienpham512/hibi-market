@@ -1,0 +1,491 @@
+{
+ "id": "c07_sota",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9448,
+  "materials": [
+   "tripo_mat_e94229e7-58cb-444c-818f-9b69ef8af3bf"
+  ],
+  "textures": {
+   "NormalGL_cab50313-071f-4e05-980b-861fccb85965": [
+    4096,
+    4096
+   ],
+   "tripo_image_e94229e7-58cb-444c-818f-9b69ef8af3bf_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_e94229e7-58cb-444c-818f-9b69ef8af3bf_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9811,
+  "vertices_split": 6292,
+  "vertices": 4709,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.204,
+   "bottom_depth": 0.045,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.77 of the height)",
+  "heads_tall": 3.06
+ },
+ "face_region": {
+  "width": 0.9649,
+  "chin": 2.012,
+  "cx": 0.0105,
+  "top": 2.4241,
+  "head_height": 0.9771,
+  "head_width": 0.9995
+ },
+ "joints": {
+  "tip": 0.385,
+  "arm_z": 0.568,
+  "shoulder_x": 0.078,
+  "wrist_x": 0.341,
+  "neck_z": 0.639,
+  "hip_z": 0.296,
+  "crotch": 0.235,
+  "foot_x": 0.068,
+  "toe_y": -0.073,
+  "top": 1.0,
+  "arm_drop_deg": 17.8,
+  "crown_at": 0.95,
+  "beard": false,
+  "skin": [
+   0.969,
+   0.773,
+   0.627
+  ]
+ },
+ "palette": [
+  [
+   0.716,
+   0.643,
+   0.516
+  ],
+  [
+   0.567,
+   0.494,
+   0.413
+  ],
+  [
+   0.193,
+   0.184,
+   0.211
+  ],
+  [
+   0.121,
+   0.119,
+   0.149
+  ],
+  [
+   0.153,
+   0.146,
+   0.179
+  ],
+  [
+   0.143,
+   0.139,
+   0.172
+  ],
+  [
+   0.121,
+   0.122,
+   0.106
+  ],
+  [
+   0.153,
+   0.146,
+   0.171
+  ],
+  [
+   0.12,
+   0.13,
+   0.2
+  ],
+  [
+   0.381,
+   0.344,
+   0.324
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.955,
+   0.776,
+   0.629
+  ],
+  [
+   0.452,
+   0.275,
+   0.168
+  ],
+  [
+   0.247,
+   0.235,
+   0.252
+  ],
+  [
+   0.162,
+   0.158,
+   0.138
+  ],
+  [
+   0.092,
+   0.092,
+   0.123
+  ],
+  [
+   0.169,
+   0.161,
+   0.19
+  ],
+  [
+   0.15,
+   0.139,
+   0.169
+  ],
+  [
+   0.778,
+   0.709,
+   0.595
+  ],
+  [
+   0.141,
+   0.136,
+   0.161
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 15,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0378,
+ "ground_fix_units": {
+  "sit": 0.1589,
+  "sit_ground": 0.172
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.686,
+  "clamped": true,
+  "heads_tall_after": 3.42,
+  "class_heads": 4.0
+ },
+ "class": "teen",
+ "height_m": 1.2,
+ "height_with_hat_m": 1.256,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_pose_7_buy.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.315,
+   "squash_p1": 0.812,
+   "worst": [
+    4.19,
+    "chest"
+   ],
+   "lowest_point_m": 0.0015
+  },
+  "walk": {
+   "stretch_p99": 1.356,
+   "squash_p1": 0.778,
+   "worst": [
+    5.06,
+    "chest"
+   ],
+   "lowest_point_m": -0.012
+  },
+  "sit": {
+   "stretch_p99": 1.472,
+   "squash_p1": 0.689,
+   "worst": [
+    4.85,
+    "chest"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.196,
+   "squash_p1": 0.825,
+   "worst": [
+    0.48,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0015
+  },
+  "look": {
+   "stretch_p99": 1.421,
+   "squash_p1": 0.819,
+   "worst": [
+    5.26,
+    "chest"
+   ],
+   "lowest_point_m": 0.0015
+  },
+  "buy": {
+   "stretch_p99": 1.452,
+   "squash_p1": 0.812,
+   "worst": [
+    5.23,
+    "chest"
+   ],
+   "lowest_point_m": 0.0015
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0426,
+     0.002
+    ],
+    [
+     0.0656,
+     0.0052
+    ],
+    [
+     0.0885,
+     0.012
+    ],
+    [
+     0.0805,
+     0.0185
+    ],
+    [
+     0.0726,
+     0.0259
+    ],
+    [
+     0.0363,
+     0.0269
+    ],
+    [
+     0.001,
+     0.0338
+    ],
+    [
+     -0.0397,
+     0.0267
+    ],
+    [
+     -0.0818,
+     0.0257
+    ],
+    [
+     -0.1165,
+     0.0115
+    ],
+    [
+     -0.1523,
+     0.0074
+    ],
+    [
+     -0.1674,
+     0.0087
+    ],
+    [
+     -0.1813,
+     0.0137
+    ],
+    [
+     -0.1638,
+     0.0035
+    ],
+    [
+     -0.1448,
+     -0.0014
+    ],
+    [
+     -0.1263,
+     -0.0032
+    ],
+    [
+     -0.1079,
+     -0.0037
+    ],
+    [
+     -0.0898,
+     -0.0034
+    ],
+    [
+     -0.0716,
+     -0.0023
+    ],
+    [
+     -0.0535,
+     -0.0022
+    ],
+    [
+     -0.0353,
+     -0.0013
+    ],
+    [
+     -0.0169,
+     -0.0016
+    ],
+    [
+     0.0013,
+     -0.0009
+    ],
+    [
+     0.0222,
+     -0.0011
+    ],
+    [
+     0.0426,
+     0.002
+    ]
+   ],
+   "r": [
+    [
+     -0.1794,
+     0.0128
+    ],
+    [
+     -0.1615,
+     0.0037
+    ],
+    [
+     -0.1421,
+     -0.0003
+    ],
+    [
+     -0.1235,
+     -0.0016
+    ],
+    [
+     -0.1049,
+     -0.0017
+    ],
+    [
+     -0.0868,
+     -0.0014
+    ],
+    [
+     -0.0686,
+     -0.0
+    ],
+    [
+     -0.0504,
+     0.0001
+    ],
+    [
+     -0.0322,
+     0.0012
+    ],
+    [
+     -0.0138,
+     0.001
+    ],
+    [
+     0.0044,
+     0.0017
+    ],
+    [
+     0.0257,
+     0.0025
+    ],
+    [
+     0.0463,
+     0.0064
+    ],
+    [
+     0.0696,
+     0.0105
+    ],
+    [
+     0.0927,
+     0.0179
+    ],
+    [
+     0.0846,
+     0.0242
+    ],
+    [
+     0.0765,
+     0.0312
+    ],
+    [
+     0.0399,
+     0.0311
+    ],
+    [
+     0.0041,
+     0.0369
+    ],
+    [
+     -0.0367,
+     0.0292
+    ],
+    [
+     -0.079,
+     0.0276
+    ],
+    [
+     -0.1138,
+     0.0127
+    ],
+    [
+     -0.1498,
+     0.008
+    ],
+    [
+     -0.1652,
+     0.0085
+    ],
+    [
+     -0.1794,
+     0.0128
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.438,
+   "slip_m_s": 0.132,
+   "lift_m": 0.0386,
+   "lowest_m": -0.0037
+  },
+  "seat_m": -0.0,
+  "sit_hips_m": 0.221
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c07_sota/work/c07_sota_bones_side.png"
+ ],
+ "glb": "assets/models/characters/c07_sota/char_customer_c07_sota.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.8496,
+  "centre": [
+   0.0105,
+   2.2758
+  ]
+ },
+ "model_height_units": 3.1464,
+ "name": "Sota",
+ "role": "Day customer"
+}

@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "avg_fps": 44.9,
+    "avg_ms": 22.25,
+    "frames": 360,
+    "p99_ms": 26.88,
+    "worst_ms": 31.41
+  },
+  "customers_baseline": 30,
+  "customers_stress": 54,
+  "note": "measured with the Godot editor open on the same Mac",
+  "renderer": "Apple M4 (Apple9)",
+  "stress": {
+    "avg_fps": 42.4,
+    "avg_ms": 23.6,
+    "frames": 340,
+    "p99_ms": 27.81,
+    "worst_ms": 31.02
+  },
+  "window": [
+    960.0,
+    540.0
+  ]
+}

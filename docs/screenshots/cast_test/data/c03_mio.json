@@ -1,0 +1,491 @@
+{
+ "id": "c03_mio",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9508,
+  "materials": [
+   "tripo_mat_07a461fe-5b28-4b14-b39d-ea6c1bd4ec87"
+  ],
+  "textures": {
+   "NormalGL_217694c3-136a-4cce-90f7-880d09f1dca8": [
+    4096,
+    4096
+   ],
+   "tripo_image_07a461fe-5b28-4b14-b39d-ea6c1bd4ec87_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_07a461fe-5b28-4b14-b39d-ea6c1bd4ec87_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9814,
+  "vertices_split": 6193,
+  "vertices": 4740,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.186,
+   "bottom_depth": 0.128,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.81 of the height)",
+  "heads_tall": 3.53
+ },
+ "face_region": {
+  "width": 0.7072,
+  "chin": 2.0007,
+  "cx": -0.0093,
+  "top": 2.3692,
+  "head_height": 0.7909,
+  "head_width": 0.803
+ },
+ "joints": {
+  "tip": 0.405,
+  "arm_z": 0.641,
+  "shoulder_x": 0.082,
+  "wrist_x": 0.377,
+  "neck_z": 0.717,
+  "hip_z": 0.333,
+  "crotch": 0.135,
+  "foot_x": 0.061,
+  "toe_y": -0.103,
+  "top": 1.0,
+  "arm_drop_deg": 6.9,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.973,
+   0.71,
+   0.506
+  ]
+ },
+ "palette": [
+  [
+   0.96,
+   0.7,
+   0.499
+  ],
+  [
+   0.785,
+   0.351,
+   0.355
+  ],
+  [
+   0.828,
+   0.586,
+   0.434
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.587,
+   0.101,
+   0.106
+  ],
+  [
+   0.716,
+   0.46,
+   0.23
+  ],
+  [
+   0.945,
+   0.873,
+   0.831
+  ],
+  [
+   0.901,
+   0.546,
+   0.54
+  ],
+  [
+   0.133,
+   0.117,
+   0.108
+  ],
+  [
+   0.786,
+   0.615,
+   0.159
+  ],
+  [
+   0.872,
+   0.465,
+   0.471
+  ],
+  [
+   0.523,
+   0.311,
+   0.283
+  ],
+  [
+   0.987,
+   0.744,
+   0.543
+  ],
+  [
+   0.32,
+   0.18,
+   0.165
+  ],
+  [
+   0.85,
+   0.409,
+   0.423
+  ],
+  [
+   0.914,
+   0.645,
+   0.635
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.81,
+   0.384,
+   0.396
+  ],
+  [
+   0.677,
+   0.133,
+   0.128
+  ],
+  [
+   0.935,
+   0.759,
+   0.723
+  ]
+ ],
+ "triangles": 4500,
+ "head_fixed_vertices": 322,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.0676,
+ "ground_fix_units": {
+  "sit": 0.1543,
+  "sit_ground": 0.1636
+ },
+ "head": {
+  "scale": 1.012,
+  "wanted": 1.012,
+  "clamped": false,
+  "heads_tall_after": 3.5,
+  "class_heads": 3.5
+ },
+ "class": "small_child",
+ "height_m": 0.85,
+ "height_with_hat_m": 0.85,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_pose_7_buy.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 2.713,
+   "squash_p1": 0.756,
+   "worst": [
+    8.79,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0003
+  },
+  "walk": {
+   "stretch_p99": 2.872,
+   "squash_p1": 0.731,
+   "worst": [
+    10.36,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0013
+  },
+  "sit": {
+   "stretch_p99": 2.799,
+   "squash_p1": 0.53,
+   "worst": [
+    9.25,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.485,
+   "squash_p1": 0.751,
+   "worst": [
+    8.74,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0003
+  },
+  "look": {
+   "stretch_p99": 3.035,
+   "squash_p1": 0.7,
+   "worst": [
+    10.77,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0003
+  },
+  "buy": {
+   "stretch_p99": 2.563,
+   "squash_p1": 0.703,
+   "worst": [
+    0.08,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0003
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0379,
+     0.0015
+    ],
+    [
+     0.0572,
+     0.0025
+    ],
+    [
+     0.0761,
+     0.0059
+    ],
+    [
+     0.0692,
+     0.0119
+    ],
+    [
+     0.0623,
+     0.0185
+    ],
+    [
+     0.0332,
+     0.0216
+    ],
+    [
+     0.0046,
+     0.0288
+    ],
+    [
+     -0.0263,
+     0.0241
+    ],
+    [
+     -0.0585,
+     0.0241
+    ],
+    [
+     -0.0853,
+     0.01
+    ],
+    [
+     -0.1133,
+     0.0027
+    ],
+    [
+     -0.1259,
+     -0.0007
+    ],
+    [
+     -0.1377,
+     -0.0013
+    ],
+    [
+     -0.1227,
+     -0.0027
+    ],
+    [
+     -0.1067,
+     -0.0005
+    ],
+    [
+     -0.0924,
+     -0.0
+    ],
+    [
+     -0.078,
+     0.0015
+    ],
+    [
+     -0.0644,
+     0.0009
+    ],
+    [
+     -0.0508,
+     0.001
+    ],
+    [
+     -0.0372,
+     0.0003
+    ],
+    [
+     -0.0236,
+     0.0005
+    ],
+    [
+     -0.0099,
+     0.0
+    ],
+    [
+     0.0037,
+     0.0003
+    ],
+    [
+     0.0212,
+     -0.0002
+    ],
+    [
+     0.0379,
+     0.0015
+    ]
+   ],
+   "r": [
+    [
+     -0.1398,
+     0.0008
+    ],
+    [
+     -0.1249,
+     -0.0003
+    ],
+    [
+     -0.109,
+     0.0022
+    ],
+    [
+     -0.0946,
+     0.0025
+    ],
+    [
+     -0.0803,
+     0.0018
+    ],
+    [
+     -0.0666,
+     0.0017
+    ],
+    [
+     -0.053,
+     0.0017
+    ],
+    [
+     -0.0393,
+     0.0011
+    ],
+    [
+     -0.0257,
+     0.0013
+    ],
+    [
+     -0.012,
+     0.0008
+    ],
+    [
+     0.0017,
+     0.0011
+    ],
+    [
+     0.0191,
+     0.0006
+    ],
+    [
+     0.0358,
+     0.0022
+    ],
+    [
+     0.0551,
+     0.0032
+    ],
+    [
+     0.074,
+     0.0065
+    ],
+    [
+     0.0671,
+     0.0125
+    ],
+    [
+     0.0603,
+     0.0189
+    ],
+    [
+     0.0312,
+     0.0218
+    ],
+    [
+     0.0025,
+     0.029
+    ],
+    [
+     -0.0284,
+     0.0244
+    ],
+    [
+     -0.0606,
+     0.0244
+    ],
+    [
+     -0.0876,
+     0.0127
+    ],
+    [
+     -0.1156,
+     0.0057
+    ],
+    [
+     -0.1281,
+     0.0019
+    ],
+    [
+     -0.1398,
+     0.0008
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.324,
+   "slip_m_s": 0.137,
+   "lift_m": 0.0315,
+   "lowest_m": -0.0027
+  },
+  "seat_m": 0.111,
+  "sit_hips_m": 0.16
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c03_mio/work/c03_mio_bones_side.png"
+ ],
+ "glb": "assets/models/characters/c03_mio/char_customer_c03_mio.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.6825,
+  "centre": [
+   -0.0093,
+   2.2143
+  ]
+ },
+ "model_height_units": 2.7917,
+ "name": "Mio",
+ "role": "Day customer"
+}

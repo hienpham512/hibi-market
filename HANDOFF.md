@@ -11,8 +11,13 @@ Where things stand, for the next session. Keep this current.
 - 3D placeholder characters are in the look-dev (D35, `docs/progress/m1-characters-placeholder.md`); the local
   branch `wip/m1-cc0-characters` is now superseded.
 - `main` holds the docs and repo setup only.
+- **Cast test round 2 (7 Dec): the 24 Tripo day customers** are built, rigged, faced and in the game (Play opens
+  the cast test). 1 pass, 9 need fixes, 14 should be regenerated (mostly heads too big for their class). Report,
+  problems and prompt changes: `docs/progress/m1-cast-test.md`; shots `docs/screenshots/cast_test/`; D46–D50.
 
 ## Next
+- **Cast:** the owner reviews `docs/progress/m1-cast-test.md` and the face and line-up sheets; regenerate the 14
+  with the prompt changes in section 7; fix sitting in long skirts, the seat measure and the walking dip.
 - **D23/D24:** read docs/world.md and docs/inspiration-oboro.md. River embankment + water shader and the stall
   rebuild are done (D25–D29); open items in `docs/progress/m1-river-and-stall.md` (golden-hour water, lantern
   streaks on water, willows).
@@ -32,6 +37,9 @@ Where things stand, for the next session. Keep this current.
 - UI base size 960×540 (decisions D2) and the period hours (D4): fine to tune in look-dev.
 
 ## How to work here
+- Cast characters: `blender -b --factory-startup --python tools/blender/cast_character.py -- [ids]` (one Tripo
+  raw in `art_source/characters/<id>/raw/` to a game character and its `data/characters/<id>.tres`), faces with
+  `python3 tools/paint/paint_cards.py face_layers_cast`, shots with `tools/capture_cast_test.sh`.
 - Art: `blender -b --factory-startup --python tools/blender/lookdev_models.py --` rebuilds the
   models (stall, field, tree, toro, embankment, embankment_steps, far_bank); references for each model in
   `art_source/env/<id>/ref/`; third-party files in `LICENSES.md`; `python3 tools/paint/paint_cards.py` repaints the cards; `tools/capture_lookdev.sh`

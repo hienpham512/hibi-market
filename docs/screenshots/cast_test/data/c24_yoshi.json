@@ -1,0 +1,491 @@
+{
+ "id": "c24_yoshi",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9556,
+  "materials": [
+   "tripo_mat_881c70b2-505c-41f0-baff-04c7af5c080c"
+  ],
+  "textures": {
+   "NormalGL_0e96714c-d4ff-4843-94dc-28eca51208b8": [
+    4096,
+    4096
+   ],
+   "tripo_image_881c70b2-505c-41f0-baff-04c7af5c080c_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_881c70b2-505c-41f0-baff-04c7af5c080c_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "+X",
+  "height": 0.9813,
+  "vertices_split": 6819,
+  "vertices": 4730,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 2,
+  "base": {
+   "bottom_width": 0.222,
+   "bottom_depth": 0.063,
+   "looks_like_base": false
+  },
+  "pose": "T-pose (arm span 0.82 of the height)",
+  "heads_tall": 3.05
+ },
+ "face_region": {
+  "width": 0.7844,
+  "chin": 1.9768,
+  "cx": 0.0,
+  "top": 2.3828,
+  "head_height": 0.9648,
+  "head_width": 0.9967
+ },
+ "joints": {
+  "tip": 0.409,
+  "arm_z": 0.608,
+  "shoulder_x": 0.106,
+  "wrist_x": 0.373,
+  "neck_z": 0.672,
+  "hip_z": 0.316,
+  "crotch": 0.13,
+  "foot_x": 0.073,
+  "toe_y": -0.106,
+  "top": 1.0,
+  "arm_drop_deg": 17.7,
+  "crown_at": null,
+  "beard": false,
+  "skin": [
+   0.969,
+   0.686,
+   0.49
+  ]
+ },
+ "palette": [
+  [
+   0.475,
+   0.46,
+   0.411
+  ],
+  [
+   0.63,
+   0.711,
+   0.698
+  ],
+  [
+   0.499,
+   0.34,
+   0.203
+  ],
+  [
+   0.465,
+   0.266,
+   0.118
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.524,
+   0.52,
+   0.477
+  ],
+  [
+   0.953,
+   0.688,
+   0.493
+  ],
+  [
+   0.91,
+   0.909,
+   0.901
+  ],
+  [
+   0.526,
+   0.315,
+   0.144
+  ],
+  [
+   0.499,
+   0.294,
+   0.137
+  ],
+  [
+   0.56,
+   0.347,
+   0.177
+  ],
+  [
+   0.35,
+   0.233,
+   0.141
+  ],
+  [
+   0.528,
+   0.584,
+   0.564
+  ],
+  [
+   0.6,
+   0.388,
+   0.219
+  ],
+  [
+   0.52,
+   0.407,
+   0.292
+  ],
+  [
+   0.534,
+   0.307,
+   0.134
+  ],
+  [
+   0.55,
+   0.651,
+   0.643
+  ],
+  [
+   0.144,
+   0.133,
+   0.121
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.536,
+   0.322,
+   0.154
+  ]
+ ],
+ "triangles": 5000,
+ "head_fixed_vertices": 18,
+ "vertex_groups": 20,
+ "unweighted_vertices": 0,
+ "bones": 20,
+ "face_triangles": 200,
+ "walk_planned_speed_units": 1.055,
+ "ground_fix_units": {
+  "sit": 0.1152,
+  "sit_ground": 0.3212
+ },
+ "head": {
+  "scale": 0.85,
+  "wanted": 0.683,
+  "clamped": true,
+  "heads_tall_after": 3.41,
+  "class_heads": 4.0
+ },
+ "class": "teen",
+ "height_m": 1.2,
+ "height_with_hat_m": 1.2,
+ "pose_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_0_rest.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_1_idle.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_2_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_3_walk.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_4_sit.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_5_wave.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_6_look.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_pose_7_buy.png"
+ ],
+ "checks": {
+  "idle": {
+   "stretch_p99": 1.38,
+   "squash_p1": 0.717,
+   "worst": [
+    0.22,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0167
+  },
+  "walk": {
+   "stretch_p99": 1.431,
+   "squash_p1": 0.705,
+   "worst": [
+    0.19,
+    "upperarm.l"
+   ],
+   "lowest_point_m": -0.0029
+  },
+  "sit": {
+   "stretch_p99": 1.498,
+   "squash_p1": 0.594,
+   "worst": [
+    4.53,
+    "chest"
+   ],
+   "lowest_point_m": -0.0
+  },
+  "wave": {
+   "stretch_p99": 1.329,
+   "squash_p1": 0.772,
+   "worst": [
+    0.22,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0167
+  },
+  "look": {
+   "stretch_p99": 1.436,
+   "squash_p1": 0.681,
+   "worst": [
+    0.15,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0167
+  },
+  "buy": {
+   "stretch_p99": 1.407,
+   "squash_p1": 0.697,
+   "worst": [
+    0.12,
+    "upperarm.l"
+   ],
+   "lowest_point_m": 0.0167
+  },
+  "walk_track": {
+   "l": [
+    [
+     0.0564,
+     -0.0002
+    ],
+    [
+     0.0812,
+     0.0006
+    ],
+    [
+     0.1052,
+     0.005
+    ],
+    [
+     0.0963,
+     0.013
+    ],
+    [
+     0.0875,
+     0.0216
+    ],
+    [
+     0.0493,
+     0.0256
+    ],
+    [
+     0.0115,
+     0.0353
+    ],
+    [
+     -0.0306,
+     0.0289
+    ],
+    [
+     -0.0746,
+     0.0286
+    ],
+    [
+     -0.1112,
+     0.0147
+    ],
+    [
+     -0.1495,
+     0.0109
+    ],
+    [
+     -0.1664,
+     0.0116
+    ],
+    [
+     -0.1823,
+     0.0055
+    ],
+    [
+     -0.1623,
+     0.0074
+    ],
+    [
+     -0.141,
+     0.0006
+    ],
+    [
+     -0.1212,
+     -0.0018
+    ],
+    [
+     -0.1016,
+     -0.0029
+    ],
+    [
+     -0.0826,
+     -0.0028
+    ],
+    [
+     -0.0636,
+     -0.0018
+    ],
+    [
+     -0.0446,
+     -0.0018
+    ],
+    [
+     -0.0256,
+     -0.001
+    ],
+    [
+     -0.0066,
+     -0.0014
+    ],
+    [
+     0.0123,
+     -0.0007
+    ],
+    [
+     0.0349,
+     -0.0021
+    ],
+    [
+     0.0564,
+     -0.0002
+    ]
+   ],
+   "r": [
+    [
+     -0.194,
+     0.0065
+    ],
+    [
+     -0.1739,
+     0.0069
+    ],
+    [
+     -0.1524,
+     0.0004
+    ],
+    [
+     -0.1326,
+     -0.0019
+    ],
+    [
+     -0.1128,
+     -0.0029
+    ],
+    [
+     -0.0938,
+     -0.0028
+    ],
+    [
+     -0.0748,
+     -0.0017
+    ],
+    [
+     -0.0558,
+     -0.0018
+    ],
+    [
+     -0.0368,
+     -0.0009
+    ],
+    [
+     -0.0178,
+     -0.0012
+    ],
+    [
+     0.0011,
+     -0.0006
+    ],
+    [
+     0.0242,
+     -0.0018
+    ],
+    [
+     0.0463,
+     0.0003
+    ],
+    [
+     0.0719,
+     0.0014
+    ],
+    [
+     0.097,
+     0.0059
+    ],
+    [
+     0.0877,
+     0.0138
+    ],
+    [
+     0.0784,
+     0.0223
+    ],
+    [
+     0.0393,
+     0.026
+    ],
+    [
+     0.0006,
+     0.0354
+    ],
+    [
+     -0.0417,
+     0.0288
+    ],
+    [
+     -0.0859,
+     0.0285
+    ],
+    [
+     -0.1226,
+     0.0144
+    ],
+    [
+     -0.161,
+     0.0105
+    ],
+    [
+     -0.178,
+     0.0126
+    ],
+    [
+     -0.194,
+     0.0065
+    ]
+   ]
+  },
+  "walk_feet": {
+   "speed_m_s": 0.453,
+   "slip_m_s": 0.161,
+   "lift_m": 0.0384,
+   "lowest_m": -0.0029
+  },
+  "seat_m": 0.117,
+  "sit_hips_m": 0.208
+ },
+ "bone_pictures": [
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_bones_front.png",
+  "/Users/thihienpham/Documents/GitHub/games/hibi-market/art_source/characters/c24_yoshi/work/c24_yoshi_bones_side.png"
+ ],
+ "glb": "assets/models/characters/c24_yoshi/char_customer_c24_yoshi.glb",
+ "texture": [
+  1024,
+  1024
+ ],
+ "face": {
+  "width_m": 0.8472,
+  "centre": [
+   0.0,
+   2.2373
+  ]
+ },
+ "model_height_units": 2.9416,
+ "name": "Yoshi",
+ "role": "Regular"
+}
