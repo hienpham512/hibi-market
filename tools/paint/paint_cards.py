@@ -634,7 +634,7 @@ def pattern(name, kind, size=256, seed=5):
 # corner and a thin lower lid, soft arched brows, a small nose shadow, a gentle closed smile. Lines warm dark brown,
 # never black (art bible).
 FACE_LAYERS = ["eye_white", "iris", "eyes_closed", "eyes_happy", "brows", "mouth_rest", "mouth_open", "mouth_o",
-               "mouth_wavy", "blush", "nose", "eyes_sleepy", "eye_lid"]
+               "mouth_wavy", "blush", "nose", "eyes_sleepy", "eye_lid", "mouth_smile"]
 LASH = (46, 30, 30)
 WHITE = (252, 248, 240)
 PUPIL = (40, 24, 22)
@@ -650,7 +650,9 @@ FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_
              # right of the picture), a tilted or flat resting mouth, a grin with teeth as the resting mouth, a
              # bigger happy mouth, and small marks painted with the nose (always shown)
              "iris_at": (0.0, 0.0), "lid": 0.0, "brow_raise": (0.0, 0.0), "mouth_tilt": 0.0, "grin": False,
-             "tooth_gap": False, "happy_k": 1.0, "marks": ()}
+             "tooth_gap": False, "happy_k": 1.0, "marks": (),
+             # never an open mouth, even talking or surprised (the owner, 7 Dec: Kenta)
+             "never_open": False}
 CAST_FACES = {
     # Hana, the bright schoolgirl: big warm eyes with two lashes, soft brown brows, rosy cheeks
     "c01_hana": {"ew": 0.096, "eh": 0.078, "iris": (140, 82, 50), "iris_dark": (90, 50, 32), "iris_r": 0.072, "lashes": 2,
@@ -658,7 +660,8 @@ CAST_FACES = {
     # Kenta, the energetic boy: round dark eyes, no flick, bold straight brows, a wide grin
     "c02_kenta": {"ew": 0.088, "eh": 0.072, "iris": (74, 46, 34), "iris_dark": (42, 26, 22), "iris_r": 0.066, "flick": False,
                   "lash": (0.016, 0.008), "brow": (34, 26, 26), "brow_w": 0.03, "brow_arch": 0.04, "brow_tilt": 0.008,
-                  "mouth_w": 0.06, "mouth_curve": 0.022, "blush": 0.35, "grin": True, "tooth_gap": True, "marks": ("plaster",)},
+                  "mouth_w": 0.06, "mouth_curve": 0.022, "blush": 0.35, "grin": True, "tooth_gap": True, "marks": ("plaster",),
+                  "never_open": True},
     # Mio, the shy little girl: very big round dark eyes, small high brows, a tiny mouth, strong blush
     "c03_mio": {"ew": 0.1, "eh": 0.088, "low": 0.95, "iris": (62, 40, 32), "iris_dark": (36, 22, 20), "iris_r": 0.082, "lashes": 1,
                 "brow": (40, 30, 30), "brow_w": 0.014, "brow_y": 0.33, "brow_arch": 0.08, "brow_len": 0.14,
@@ -861,6 +864,13 @@ def face_layer(layer, look, size=256):
                 c.put(c.mask(lambda d: d.rectangle([(0.5 + w * 0.18) * s, 0.676 * s, (0.5 + w * 0.32) * s, 0.69 * s], fill=255)), (150, 70, 66))
         c.put(c.mask(lambda d: d.chord([(0.5 - w * 0.65) * s, (0.69 + w * 0.3) * s, (0.5 + w * 0.65) * s, (0.688 + w) * s], 0, 180, fill=255)), (220, 120, 110))
 
+    def closed(k, curve, tilt):
+        w = mw * k
+        pts = [(0.5 + w * t, 0.686 + curve * (1 - t * t) + tilt * t) for t in np.linspace(-1, 1, 9)]
+        stroke(pts, [0.012] * 8, lip)
+        if curve > 0:
+            line([pts[-1], (pts[-1][0] + 0.01, pts[-1][1] - 0.007)], 0.009, lip)
+
     if layer == "nose":  # a small soft shadow under the tip, and the character's marks (always shown)
         soft(c.blur(c.mask(lambda d: d.ellipse([0.49 * s, 0.6 * s, 0.53 * s, 0.618 * s], fill=255)), 2), (200, 128, 108), 0.7)
         marks = st["marks"]
@@ -905,18 +915,21 @@ def face_layer(layer, look, size=256):
                 r = ew * 1.45
                 arc([cx - r, ey - r, cx + r, ey + r], 0, 360, 0.012, (116, 84, 60))
             line([(0.5 - ex + ew * 1.45, ey - 0.01), (0.5, ey - 0.02), (0.5 + ex - ew * 1.45, ey - 0.01)], 0.01, (116, 84, 60))
-    elif layer == "mouth_rest":  # a closed smile, its width, curve and tilt the character's (or a grin)
-        if st["grin"]:
-            open_mouth(0.85, True)
+    elif layer == "mouth_rest":  # always a closed smile, its width, curve and tilt the character's (the owner, 7 Dec:
+        # "do not render open mouth like default for any characters"; a grin was the resting mouth for four of them)
+        closed(1.0, mc, st["mouth_tilt"])
+    elif layer == "mouth_smile":  # happy (buying, waving): a wider closed smile, curving up more
+        closed(1.0 + 0.25 * st["happy_k"], max(mc, 0.012) * 1.6 + 0.008, 0.0)
+    elif layer == "mouth_open":  # talking: open (a grin shows teeth), or for never_open a closed smile
+        if st["never_open"]:
+            closed(1.15, max(mc, 0.012) * 1.4, 0.0)
         else:
-            pts = [(0.5 + mw * t, 0.686 + mc * (1 - t * t) + st["mouth_tilt"] * t) for t in np.linspace(-1, 1, 9)]
-            stroke(pts, [0.012] * 8, lip)
-            if mc > 0:
-                line([pts[-1], (pts[-1][0] + 0.01, pts[-1][1] - 0.007)], 0.009, lip)
-    elif layer == "mouth_open":
-        open_mouth(st["happy_k"], st["grin"])
+            open_mouth(st["happy_k"], st["grin"])
     elif layer == "mouth_o":
-        oval([0.5 - mw * 0.5, 0.672, 0.5 + mw * 0.5, 0.672 + mw * 1.25], (150, 70, 66))
+        if st["never_open"]:
+            closed(0.55, 0.004, 0.0)
+        else:
+            oval([0.5 - mw * 0.5, 0.672, 0.5 + mw * 0.5, 0.672 + mw * 1.25], (150, 70, 66))
     elif layer == "mouth_wavy":
         line([(0.5 - mw, 0.69), (0.5 - mw / 2, 0.682), (0.5, 0.69), (0.5 + mw / 2, 0.682), (0.5 + mw, 0.69)], 0.011, lip)
     fill = {"blush": (240, 150, 140), "eye_white": WHITE, "iris": st["iris"], "brows": st["brow"]}.get(layer, LASH)

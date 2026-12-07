@@ -13,6 +13,8 @@ extends Resource
 @export var model: PackedScene
 ## The layered face atlas (face_layers.gdshader), also embedded in the model.
 @export var face_atlas: Texture2D
+## No painted face card: the model keeps the face painted on it (the owner, 7 Dec: Old Tetsu).
+@export var keeps_model_face: bool = false
 ## The walking speed that keeps the planted foot still with its walk animation.
 @export var walk_speed_m_s: float = 0.55
 ## Height of its seat above the ground in the sitting pose (where a bench top must be).

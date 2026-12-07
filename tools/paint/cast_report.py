@@ -13,13 +13,13 @@ NOTES = {
     "c01_hana": {"animation": ("needs fix", "long skirt tears when sitting")},
     "c04_fumi": {"animation": ("needs fix", "long skirt tears when sitting")},
     "c05_genzo": {"face": ("needs fix", "eyes small behind his modelled glasses")},
-    "c09_kaito": {"face": ("needs fix", "eyes sink into the round face under the hat; only lash lines show"),
-                  "rig": ("pass", "hat brim no longer follows the arms (fixed this round)")},
+    "c09_kaito": {"rig": ("pass", "arms fitted under the hat's brim, the hat rigid on the head (fixed 7 Dec, round 3)")},
     "c12_daichi": {"rig": ("needs fix", "one edge near the belt stretches 28x when sitting")},
     "c13_akane": {"animation": ("needs fix", "long hakama tears when sitting")},
     "c15_chiyo": {"animation": ("needs fix", "long kimono tears when sitting; umbrella hangs from the hand")},
     "c22_goro": {"face": ("needs fix", "Tripo's painted closed eyes show around the card under the heavy brows")},
 }
+KEEPS_MODEL_FACE = {"c08_tetsu"}
 ORDER = ["proportions", "silhouette", "rig", "animation", "face", "scale", "performance"]
 
 
@@ -39,7 +39,10 @@ def rate(d):
     note = f"feet dip {abs(low) * 100:.1f} cm at most while walking; seat {seat} m"
     bad = low < -0.015 or seat is None or seat < 0.03
     out["animation"] = ("needs fix" if bad else "pass", note + (" (seat measure looks wrong)" if seat is not None and seat < 0.03 else ""))
-    out["face"] = ("pass", "own painted face, low anime eyes, blinks, happy") if d.get("face") else ("needs fix", "no face card")
+    if d["id"] in KEEPS_MODEL_FACE:
+        out["face"] = ("pass", "keeps the face painted on the model (the owner, 7 Dec)")
+    else:
+        out["face"] = ("pass", "own painted face, low anime eyes, blinks, closed smile") if d.get("face") else ("needs fix", "no face card")
     out["scale"] = ("pass", f"{d['height_m']} m ({d['class']}), {d['height_with_hat_m']} m with hat/hair on top")
     out["performance"] = ("pass" if d["triangles"] <= 6000 else "needs fix", f"{d['triangles']} triangles, 1024 px texture")
     for k, v in NOTES.get(d["id"], {}).items():

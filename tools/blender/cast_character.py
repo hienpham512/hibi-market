@@ -62,6 +62,9 @@ def cast_md():
         if m:
             cid = m.group(1)
             out[cid] = {"name": m.group(2).strip(), "name_ja": (m.group(3) or "").strip()}
+        m = re.search(r"Character: ([^.]*)", line)
+        if m and cid and "female" not in out[cid] and "{who}" not in m.group(1):
+            out[cid]["female"] = bool(re.search(r"\b(girl|schoolgirl|woman|maiden)\b", m.group(1)))
         m = re.search(r"Proportion class: \*\*([a-z_]+)\*\*", line)
         if m and cid:
             out[cid]["class"] = m.group(1)
@@ -80,6 +83,9 @@ def cast_md():
 #   chin / crown: where to look for the chin (refined to the jaw step; with "beard", used as given: the step is the
 #     beard's) and the top of the head (a hat or topknot left out), fractions of the model's height, read off
 #     docs/screenshots/cast_test/import_sheet.jpg.
+#   arms_below: the arms are measured only below this height (fraction of the model): a hat's brim wider than the
+#     arms was taken for them (Kaito, 7 Dec).
+#   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
     "c01_hana": {"narrow": 0.55},
@@ -89,8 +95,8 @@ TUNE = {
     "c05_genzo": {"chin": 0.63, "beard": True, "face": (0.8, 0.12), "face_on_front": True},  # (on his glasses)
     "c06_yui": {"narrow": 0.55, "chin": 0.68},  # (a hint: her hair parting reads as the face)
     "c07_sota": {"crown": 0.95},
-    "c08_tetsu": {"flatten": "eyes", "chin": 0.62, "beard": True},
-    "c09_kaito": {"chin": 0.58, "crown": 0.92},  # (a hint below the hat's brim)
+    "c08_tetsu": {"chin": 0.62, "beard": True, "no_face": True},
+    "c09_kaito": {"chin": 0.58, "crown": 0.92, "arms_below": 0.68},  # (a hint below the hat's brim)
     "c10_sakura": {"narrow": 0.55, "crown": 0.93},
     "c12_daichi": {},
     "c13_akane": {"narrow": 0.55},
@@ -409,9 +415,12 @@ def is_skin(c):
 
 # --- 3: joints ---------------------------------------------------------------------------------------------------
 
-def measure(co, tree):
-    """Joints of a T-posed figure (height 1, feet at 0, facing -Y, its right at -X), by slicing the mesh."""
+def measure(co, tree, arms_below=None):
+    """Joints of a T-posed figure (height 1, feet at 0, facing -Y, its right at -X), by slicing the mesh. The arms
+    are looked for below `arms_below` when given (a hat's brim is wider than them)."""
     x, y, z = co[:, 0], co[:, 1], co[:, 2]
+    if arms_below is not None:  # (a hat's brim moved out of the arms' way for their measures: far off to the side)
+        x = np.where(z > arms_below, x * 0.05, x)
     tip = np.abs(x).max()
     arm = np.abs(x) > 0.62 * tip
     arm_z = float(np.median(z[arm & (np.abs(x) < 0.85 * tip)]))
@@ -465,7 +474,7 @@ def measure(co, tree):
     feet = z < 0.035
     foot_x = float(np.median(np.abs(x[feet])))
     toe_y = float(y[feet].min())
-    return {"tip": float(tip), "arm_z": arm_z, "shoulder_x": float(shoulder_x), "wrist_x": float(wrist_x),
+    return {"tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "shoulder_x": float(shoulder_x), "wrist_x": float(wrist_x),
             "neck_z": neck_z, "hip_z": hip_z, "crotch": crotch, "foot_x": foot_x, "toe_y": toe_y,
             "top": float(z.max()), "arm_drop_deg": round(drop, 1)}
 
@@ -830,7 +839,14 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
-def natural_walk(rig):
+# The women's arms (the owner, 7 Dec: "female character arms need to look more gentle, not like male"): a small swing
+# close to the body, the elbows softly bent with the hands in toward the front of the thighs, the shoulders turning
+# less. (swing, elbow bend at rest, extra bend coming forward, upper arm out, forearm out, shoulder turn share)
+ARMS_MALE = (24.0, 22.0, 28.0, 0.2, 0.12, 1.0)
+ARMS_FEMALE = (10.0, 26.0, 30.0, 0.04, -0.1, 0.55)
+
+
+def natural_walk(rig, female=False):
     """A walk worked out frame by frame from the character's own legs and arms (the owner, 6 Dec: "the walking still
     does not look natural"): each planted foot rolls from heel to toe and slides back under the body at an even pace
     (so it never slips on the ground), then swings through in a low arc with the knee bent (two-bone IK on the leg's
@@ -854,6 +870,7 @@ def natural_walk(rig):
     bpy.ops.object.mode_set(mode="POSE")
     act = hb._new_action(rig, "walk")
     fwd = Vector((0, -1, 0))
+    arm_swing, arm_bend, arm_fwd_bend, arm_out, fore_out, shoulder_k = ARMS_FEMALE if female else ARMS_MALE
     for frame in range(0, WALK_CYCLE + 1, WALK_KEY_EVERY):
         t = (frame % WALK_CYCLE) / WALK_CYCLE          # 0: the right heel comes down in front
         for pb in rig.pose.bones:
@@ -868,7 +885,7 @@ def natural_walk(rig):
         hips = rig.pose.bones["hips"]
         hips.location = (side, up, 0.0)                    # (hips: local X = X, Y = up, Z = forward)
         hips.rotation_quaternion = Matrix.Rotation(yaw, 4, "Y").to_quaternion()
-        for name, k in (("spine", -0.8), ("chest", -0.9), ("head", 0.7)):
+        for name, k in (("spine", -0.8 * shoulder_k), ("chest", -0.9 * shoulder_k), ("head", 0.7 + 0.2 * (1 - shoulder_k))):
             rig.pose.bones[name].rotation_quaternion = Matrix.Rotation(yaw * k, 4, "Y").to_quaternion()
         bpy.context.view_layer.update()
         for side_name, sg, phase in (("r", -1, 0.0), ("l", 1, 0.5)):
@@ -902,15 +919,15 @@ def natural_walk(rig):
             toes = rig.pose.bones[f"toes.{side_name}"]
             hb._aim(rig, f"toes.{side_name}", toes.head + Vector((0, -1, -0.05)) * toes.length)  # flat on the ground
             # the arm on this side swings against this leg: back while this foot is in front
-            swing = -math.radians(24) * math.cos(2 * math.pi * p)
-            bend = math.radians(22) + math.radians(28) * max(0.0, math.sin(swing))
+            swing = -math.radians(arm_swing) * math.cos(2 * math.pi * p)
+            bend = math.radians(arm_bend) + math.radians(arm_fwd_bend) * max(0.0, math.sin(swing))
             out = Vector((sg, 0, 0))
             sh = rig.pose.bones[f"upperarm.{side_name}"]
             ua, fa = sh.length, rig.pose.bones[f"lowerarm.{side_name}"].length
-            up_dir = (Vector((0, 0, -math.cos(swing))) + fwd * math.sin(swing) + out * 0.2).normalized()
+            up_dir = (Vector((0, 0, -math.cos(swing))) + fwd * math.sin(swing) + out * arm_out).normalized()
             elbow = sh.head + up_dir * ua
             hb._aim(rig, f"upperarm.{side_name}", elbow)
-            fore = (Vector((0, 0, -math.cos(swing + bend))) + fwd * math.sin(swing + bend) + out * 0.12).normalized()
+            fore = (Vector((0, 0, -math.cos(swing + bend))) + fwd * math.sin(swing + bend) + out * fore_out).normalized()
             hb._aim(rig, f"lowerarm.{side_name}", rig.pose.bones[f"lowerarm.{side_name}"].head + fore * fa)
         hb._key_all(rig, frame)
     for fc in fcurves(act):
@@ -1080,22 +1097,25 @@ def overlay(body, rig, cid, j, s):
 ARM_BONES = ("upperarm", "lowerarm", "wrist", "hand")
 
 
-def head_owns_above_chin(body, chin):
-    """Everything above the chin (hair, a hat's brim) follows the head and neck only: bone heat gives a wide hat brim
-    to the arms, and it folds over the face when they move (Kaito, 7 Dec). Returns how many vertices changed."""
-    groups = {g.index: g.name for g in body.vertex_groups}
+def head_owns_above_chin(body, chin, j, s):
+    """Everything above the chin (hair, a hat's brim) follows the head only, rigidly: bone heat gives a wide hat brim
+    to the arms, and it folds over the face when they move (Kaito, 7 Dec). The arms themselves are left alone where
+    the chin is lower than the top of the sleeves (a big-headed child: the sleeves' tops followed the head and stayed
+    up as fins when the arms came down, the owner, 7 Dec: "take all the hand"): out past the shoulders and no higher
+    than the arm's top, a vertex is the arm's. Returns how many vertices changed."""
     head = body.vertex_groups.get("head")
+    arm_top = (j["arm_z"] + max(0.75 * j.get("arm_thick", 0.06), 0.075)) * s  # (a wide sleeve is thicker than the hand)
+    shoulder = j["shoulder_x"] * s
     changed = 0
     for vv in body.data.vertices:
-        if vv.co.z <= chin:
+        if vv.co.z <= chin or head is None:
             continue
-        arm = [g for g in vv.groups if groups[g.group].startswith(ARM_BONES) and g.weight > 0.0]
-        if not arm:
+        if abs(vv.co.x) > shoulder and vv.co.z < arm_top:
             continue
-        for g in arm:
-            body.vertex_groups[groups[g.group]].remove([vv.index])
-        if head is not None and not any(g.weight > 0.01 for g in vv.groups):
-            head.add([vv.index], 1.0, "REPLACE")
+        others = [g.group for g in vv.groups if g.group != head.index and g.weight > 0.0]
+        for gi in others:
+            body.vertex_groups[gi].remove([vv.index])
+        head.add([vv.index], 1.0, "REPLACE")
         changed += 1
     return changed
 
@@ -1177,12 +1197,14 @@ def write_character_data(cid, cfg, rep):
     """data/characters/<id>.tres: the character for the game (CastCharacterData)."""
     os.makedirs(os.path.dirname(CHARACTER_DATA.format(id=cid)), exist_ok=True)
     esc = lambda t: t.replace("\\", "\\\\").replace('"', '\\"')
-    text = f'''[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+    painted = not cfg.get("no_face")
+    face_ext = f'[ext_resource type="Texture2D" path="res://{FACE_PNG.format(id=cid)}" id="3_face"]\n' if painted else ""
+    face_line = 'face_atlas = ExtResource("3_face")\n' if painted else "keeps_model_face = true\n"
+    text = f'''[gd_resource type="Resource" script_class="CastCharacterData" load_steps={4 if painted else 3} format=3]
 
 [ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://{OUT.format(id=cid)}" id="2_model"]
-[ext_resource type="Texture2D" path="res://{FACE_PNG.format(id=cid)}" id="3_face"]
-
+{face_ext}
 [resource]
 script = ExtResource("1_data")
 id = &"{cid}"
@@ -1191,8 +1213,7 @@ role = "{esc(cfg["role"])}"
 proportion_class = &"{cfg["class"]}"
 height_m = {rep["height_m"]}
 model = ExtResource("2_model")
-face_atlas = ExtResource("3_face")
-walk_speed_m_s = {rep["checks"]["walk_feet"]["speed_m_s"]}
+{face_line}walk_speed_m_s = {rep["checks"]["walk_feet"]["speed_m_s"]}
 seat_height_m = {rep["checks"]["seat_m"]}
 head_scale = {round(rep["head"]["scale"], 3)}
 '''
@@ -1210,7 +1231,8 @@ def build(cid):
     co[:, 2] -= co[:, 2].min()
     hgt = co[:, 2].max()
     norm = co / hgt
-    j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]))
+    j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
+                cfg.get("arms_below"))
     rep["raw"]["pose"] = pose_name(j)
     # normalise: hips where the shared skeleton's are (its poses are written for them), feet at 0, centred
     s = hb.HIP_UP * U / j["hip_z"]
@@ -1258,18 +1280,19 @@ def build(cid):
     rig.select_set(True)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
-    rep["head_fixed_vertices"] = head_owns_above_chin(body, j["neck_z"] * s)
+    rep["head_fixed_vertices"] = head_owns_above_chin(body, j["neck_z"] * s, j, s)
     rep["vertex_groups"] = len(body.vertex_groups)
     unweighted = sum(1 for vv in body.data.vertices if not any(g.weight > 0.01 for g in vv.groups))
     rep["unweighted_vertices"] = unweighted
     rep["bones"] = len([b for b in rig.data.bones if b.use_deform])
     face, finfo = (None, None)
-    if region:
+    if region and not cfg.get("no_face"):
         face, finfo = lay_face(cid, body, rig, tex, region, *cfg["face"], on_front=cfg.get("face_on_front", False))
         rep["face_triangles"] = sum(len(p.vertices) - 2 for p in face.data.polygons)
     STANCE_NARROW[0] = cfg.get("narrow", 1.0)
     hb.hibi_actions(rig)
-    rep["walk_planned_speed_units"] = round(natural_walk(rig), 4)
+    rep["walk_planned_speed_units"] = round(natural_walk(rig, cfg.get("female", False)), 4)
+    rep["female"] = cfg.get("female", False)
     rep["ground_fix_units"] = tune_actions(body, rig)
     # the head to its class's size (head bone, within +-15%), then the whole character to its class height
     heads, height = CLASSES[cfg["class"]]
@@ -1319,7 +1342,8 @@ def import_report(cid):
     co = np.array([vv.co for vv in body.data.vertices])
     co[:, 2] -= co[:, 2].min()
     norm = co / co[:, 2].max()
-    j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]))
+    j = measure(norm, BVHTree.FromPolygons([Vector(c) for c in norm], [tuple(p.vertices) for p in body.data.polygons]),
+                cfg.get("arms_below"))
     rep["raw"]["pose"] = pose_name(j)
     img = colour_texture(body)
     if img is not None:

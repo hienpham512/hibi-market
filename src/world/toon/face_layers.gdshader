@@ -11,6 +11,9 @@ uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
 // How far the pupils slide at look = (+-1, +-1), in face widths.
 uniform float look_reach = 0.035;
 uniform float alpha_cut : hint_range(0.0, 1.0) = 0.02;
+// How far the card is drawn toward the camera, in metres: the head's low-poly surface poked through the card between
+// its grid points and cut the eyes into scratches (the owner, 7 Dec). Small enough that a fringe in front still hides it.
+uniform float face_lift = 0.012;
 instance uniform int expression = 0;
 instance uniform vec2 look = vec2(0.0);
 
@@ -29,6 +32,7 @@ const int BLUSH = 9;
 const int NOSE = 10;
 const int EYES_SLEEPY = 11;
 const int EYE_LID = 12;
+const int MOUTH_SMILE = 13;
 
 vec4 cell(int index, vec2 uv) {
 	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
@@ -44,11 +48,17 @@ vec4 over(vec4 below, vec4 above) {
 	return vec4(rgb, a);
 }
 
+void vertex() {
+	vec4 view = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	view.xyz += normalize(-view.xyz) * face_lift;
+	POSITION = PROJECTION_MATRIX * view;
+}
+
 void fragment() {
 	// per expression (NEUTRAL, BLINK, HAPPY, SURPRISED, SLEEPY, WORRIED, TALKING_A, TALKING_B)
 	int e = clamp(expression, 0, 7);
 	int eyes[8] = {IRIS, EYES_CLOSED, EYES_HAPPY, IRIS, EYES_SLEEPY, IRIS, IRIS, IRIS};
-	int mouths[8] = {MOUTH_REST, MOUTH_REST, MOUTH_OPEN, MOUTH_O, MOUTH_REST, MOUTH_WAVY, MOUTH_OPEN, MOUTH_O};
+	int mouths[8] = {MOUTH_REST, MOUTH_REST, MOUTH_SMILE, MOUTH_O, MOUTH_REST, MOUTH_WAVY, MOUTH_OPEN, MOUTH_O};
 	float brow_lift[8] = {0.0, 0.0, 0.015, 0.04, -0.012, 0.025, 0.0, 0.0};
 	float blush[8] = {0.6, 0.6, 1.0, 0.7, 0.5, 0.4, 0.6, 0.6};
 	float iris_size[8] = {1.0, 1.0, 1.0, 0.88, 1.0, 0.95, 1.0, 1.0};
