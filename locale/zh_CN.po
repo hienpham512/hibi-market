@@ -6,8 +6,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
+msgid "%d/%d"
+msgstr "%d/%d"
+
 msgid "%s is built!"
 msgstr "%s建好了！"
+
+msgid "%s is happy!"
+msgstr "%s很开心！"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
@@ -18,8 +24,14 @@ msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
+msgid "A gift from %s: a snow lantern to place (storehouse)."
+msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
+
+msgid "A letter came from one of my students, forty years later. Imagine!"
+msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
 
 msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
 msgstr "新的一天。昨天：卖出 %d 件，%d銭，%d狐火"
@@ -192,6 +204,9 @@ msgstr "角色测试"
 msgid "Castella"
 msgstr "长崎蛋糕"
 
+msgid "Chapter %d"
+msgstr "第%d章"
+
 msgid "Characters"
 msgstr "角色"
 
@@ -225,6 +240,9 @@ msgstr "湖边晴朗寒冷的夜晚"
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
 
+msgid "Click to continue"
+msgstr "点击继续"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "点击放置 · R 旋转 · Delete 收起 · Esc 放回"
 
@@ -233,6 +251,9 @@ msgstr "关闭"
 
 msgid "Cobbles"
 msgstr "鹅卵石路"
+
+msgid "Coins"
+msgstr "钱币"
 
 msgid "Cold or rainy days"
 msgstr "寒冷或下雨的日子"
@@ -299,6 +320,9 @@ msgstr "木板地"
 
 msgid "Decorations"
 msgstr "装饰"
+
+msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
+msgstr "我跟你说过我丢的那个鱼饵吗？被湖里最大的鲤鱼叼走了。"
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
@@ -381,6 +405,9 @@ msgstr "雾晨，最佳氛围"
 msgid "Fortune booth"
 msgstr "求签摊"
 
+msgid "Forty years I've looked for that lure. The lake keeps its secrets."
+msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
+
 msgid "Full moon only"
 msgstr "仅限满月"
 
@@ -396,8 +423,14 @@ msgstr "木屐"
 msgid "Ginkgo tree"
 msgstr "银杏树"
 
+msgid "Give"
+msgstr "给予"
+
 msgid "Goal complete!"
 msgstr "目标完成！"
+
+msgid "Goals"
+msgstr "目标"
 
 msgid "Golden hour"
 msgstr "黄金时刻"
@@ -474,6 +507,9 @@ msgstr "隼人"
 msgid "Hedge"
 msgstr "树篱"
 
+msgid "Here, her recipe book. It belongs with you now."
+msgstr "给你，她的食谱本。现在它属于你了。"
+
 msgid "Heron"
 msgstr "鹭"
 
@@ -497,6 +533,27 @@ msgstr "扫帚"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "我是静。我家世代在这湖边奉茶。"
+
+msgid "I lost a bout today... but your food cheered me up."
+msgstr "今天输了一场……不过你的食物让我振作起来了。"
+
+msgid "I still have her tea bowl. I bring it every morning, to drink here."
+msgstr "我还留着她的茶碗。每天早上带来，在这里喝。"
+
+msgid "I tell everyone about your market. It feels like home here."
+msgstr "我跟大家都说起你的市集。这里像家一样。"
+
+msgid "I told my father the truth today. I'm choosing my own path. Thank you."
+msgstr "今天我跟父亲说了实话。我要走自己的路。谢谢你。"
+
+msgid "I want you to keep her bowl. She would have liked you very much."
+msgstr "我想让你留着她的碗。她一定会很喜欢你。"
+
+msgid "I won! My very first tournament! I couldn't have done it without your cooking."
+msgstr "我赢了！我的第一场比赛！没有你的料理我做不到。"
+
+msgid "I wrote a haiku about your market. Shall I read it to you one day?"
+msgstr "我为你的市集写了一首俳句。哪天读给你听好吗？"
 
 msgid "I'm Akane, from the hill shrine. The town feels alive again."
 msgstr "我是山丘神社的茜。小镇又有生气了。"
@@ -582,6 +639,9 @@ msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
 msgid "Kitsune statues help"
 msgstr "狐狸像有帮助"
 
+msgid "Kitsunebi (from spirits at night)"
+msgstr "狐火（来自夜里的妖怪）"
+
 msgid "Kodama"
 msgstr "木灵"
 
@@ -617,6 +677,9 @@ msgstr "灯笼串"
 
 msgid "Lanterns at dusk"
 msgstr "黄昏的灯笼"
+
+msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
+msgstr "灯映水面 / 古镇重又苏醒 / 月下茶烟"
 
 msgid "Late night, benches placed"
 msgstr "深夜，摆了长椅时"
@@ -660,6 +723,9 @@ msgstr "枫树"
 msgid "Market"
 msgstr "市集"
 
+msgid "Market level"
+msgstr "市集等级"
+
 msgid "Market level %d!"
 msgstr "市集等级 %d！"
 
@@ -684,11 +750,14 @@ msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
 msgid "Matsuri-san"
 msgstr "祭先生"
 
+msgid "Menu (Esc)"
+msgstr "菜单 (Esc)"
+
 msgid "Menu board"
 msgstr "菜单板"
 
-msgid "Merchant boat orders"
-msgstr "商船订单"
+msgid "Merchant boat"
+msgstr "商船"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
@@ -735,6 +804,12 @@ msgstr "山雾的夜晚"
 msgid "Music"
 msgstr "音乐"
 
+msgid "My family wants me to become a lord. I'd rather sell dango."
+msgstr "家里要我当领主。我宁愿卖团子。"
+
+msgid "My last poem is for the moon. And this one, for you."
+msgstr "我最后一首诗献给月亮。而这一首，献给你。"
+
 msgid "Mythic"
 msgstr "神话"
 
@@ -764,6 +839,9 @@ msgstr "新游戏"
 
 msgid "New land cleared: 4 more plots!"
 msgstr "开垦了新土地：多了 4 块田！"
+
+msgid "New to try:"
+msgstr "新解锁："
 
 msgid "Night"
 msgstr "夜晚"
@@ -852,6 +930,15 @@ msgstr "荒地：再开垦 4 块田"
 msgid "Pampas grass"
 msgstr "芒草"
 
+msgid "Papa is sick, so I do the shopping. Your vegetables make his soup better."
+msgstr "爸爸生病了，所以我来买菜。你的菜让他的汤更好喝。"
+
+msgid "Papa is well again! He wants to thank you himself. We'll come together tomorrow."
+msgstr "爸爸好了！他想亲自谢谢你。我们明天一起来。"
+
+msgid "Papa sat up today! He asked where the good daikon comes from."
+msgstr "今天爸爸坐起来了！他问好吃的萝卜是哪来的。"
+
 msgid "Persimmon tree"
 msgstr "柿子树"
 
@@ -924,6 +1011,9 @@ msgstr "常客"
 msgid "Ren"
 msgstr "莲"
 
+msgid "Requests and orders"
+msgstr "请求与订单"
+
 msgid "Rest pavilion"
 msgstr "休息亭"
 
@@ -987,6 +1077,15 @@ msgstr "节分时更常来"
 msgid "Settings"
 msgstr "设置"
 
+msgid "She is coming to visit. I'll bring her to your market first of all."
+msgstr "她要来看我了。我第一个就带她来你的市集。"
+
+msgid "She used to say the lake remembers every lantern ever lit."
+msgstr "她常说，湖会记得每一盏点亮过的灯笼。"
+
+msgid "Shh... don't tell anyone I'm here. I just like your market."
+msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
+
 msgid "Shizu"
 msgstr "静"
 
@@ -998,6 +1097,9 @@ msgstr "商住两用屋"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "店铺需要客人，客人需要住处。"
+
+msgid "Show or hide the goals"
+msgstr "显示或隐藏目标"
 
 msgid "Shrine decorations"
 msgstr "神社装饰"
@@ -1161,6 +1263,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
 
+msgid "This tea... my late wife made it just like this."
+msgstr "这茶……我过世的妻子就是这样泡的。"
+
 msgid "Time of day"
 msgstr "时段"
 
@@ -1265,6 +1370,24 @@ msgstr "烤鸡串摊"
 
 msgid "Yoshi"
 msgstr "义"
+
+msgid "You remembered what I like! Thank you, it made my day."
+msgstr "你记得我喜欢什么！谢谢，今天真开心。"
+
+msgid "You're my dearest friend in this town. Here, I want you to have this."
+msgstr "你是我在镇上最好的朋友。这个送给你。"
+
+msgid "Your grandmother made the best mochi in town. You have her hands."
+msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
+
+msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
+msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
+
+msgid "Your sign had a mistake. I fixed it for you. You're welcome."
+msgstr "你的招牌有个错字，我帮你改好了。不客气。"
+
+msgid "Your sweets give me strength! My first tournament is coming."
+msgstr "你的点心给了我力量！我的第一场比赛快到了。"
 
 msgid "Yui"
 msgstr "结衣"

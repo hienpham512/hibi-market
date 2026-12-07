@@ -6,8 +6,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
+msgid "%d/%d"
+msgstr "%d/%d"
+
 msgid "%s is built!"
 msgstr "%s 완성!"
+
+msgid "%s is happy!"
+msgstr "%s 님이 기뻐해요!"
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
@@ -18,8 +24,14 @@ msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아�
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
+msgid "A gift from %s: a snow lantern to place (storehouse)."
+msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
+
+msgid "A letter came from one of my students, forty years later. Imagine!"
+msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼요?"
 
 msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
 msgstr "새로운 하루. 어제: %d개 판매, %d銭, %d狐火"
@@ -192,6 +204,9 @@ msgstr "캐스트 테스트"
 msgid "Castella"
 msgstr "카스텔라"
 
+msgid "Chapter %d"
+msgstr "제%d장"
+
 msgid "Characters"
 msgstr "캐릭터"
 
@@ -225,6 +240,9 @@ msgstr "호숫가의 맑고 추운 밤"
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
 
+msgid "Click to continue"
+msgstr "클릭해서 계속"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · Delete 보관 · Esc 되돌리기"
 
@@ -233,6 +251,9 @@ msgstr "닫기"
 
 msgid "Cobbles"
 msgstr "자갈 포장"
+
+msgid "Coins"
+msgstr "동전"
 
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
@@ -299,6 +320,9 @@ msgstr "나무 데크"
 
 msgid "Decorations"
 msgstr "장식"
+
+msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
+msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들이 기뻐해요."
@@ -381,6 +405,9 @@ msgstr "안개 낀 아침, 최고의 분위기"
 msgid "Fortune booth"
 msgstr "운세 부스"
 
+msgid "Forty years I've looked for that lure. The lake keeps its secrets."
+msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
+
 msgid "Full moon only"
 msgstr "보름달에만"
 
@@ -396,8 +423,14 @@ msgstr "게타"
 msgid "Ginkgo tree"
 msgstr "은행나무"
 
+msgid "Give"
+msgstr "주기"
+
 msgid "Goal complete!"
 msgstr "목표 달성!"
+
+msgid "Goals"
+msgstr "목표"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
@@ -474,6 +507,9 @@ msgstr "하야토"
 msgid "Hedge"
 msgstr "산울타리"
 
+msgid "Here, her recipe book. It belongs with you now."
+msgstr "자, 그녀의 요리책이에요. 이제 당신 거예요."
+
 msgid "Heron"
 msgstr "왜가리"
 
@@ -497,6 +533,27 @@ msgstr "호키"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "저는 시즈예요. 우리 집안은 대대로 이 호숫가에서 차를 대접해 왔어요."
+
+msgid "I lost a bout today... but your food cheered me up."
+msgstr "오늘 졌어요… 그래도 당신 음식 덕에 힘이 났어요."
+
+msgid "I still have her tea bowl. I bring it every morning, to drink here."
+msgstr "아직 그녀의 찻잔을 갖고 있어요. 매일 아침 가져와서 여기서 마시죠."
+
+msgid "I tell everyone about your market. It feels like home here."
+msgstr "모두에게 당신 시장 얘기를 해요. 여긴 집 같아요."
+
+msgid "I told my father the truth today. I'm choosing my own path. Thank you."
+msgstr "오늘 아버지께 사실대로 말했어요. 제 길은 제가 정할 거예요. 고마워요."
+
+msgid "I want you to keep her bowl. She would have liked you very much."
+msgstr "그 찻잔을 간직해 줘요. 그녀도 당신을 무척 좋아했을 거예요."
+
+msgid "I won! My very first tournament! I couldn't have done it without your cooking."
+msgstr "이겼어요! 첫 대회에서! 당신 요리가 없었다면 못 했을 거예요."
+
+msgid "I wrote a haiku about your market. Shall I read it to you one day?"
+msgstr "당신 시장에 대해 하이쿠를 썼어요. 언젠가 읽어 드릴까요?"
 
 msgid "I'm Akane, from the hill shrine. The town feels alive again."
 msgstr "언덕 신사의 아카네예요. 마을이 다시 살아난 것 같아요."
@@ -582,6 +639,9 @@ msgstr "여우 석상 + 유부 재고 + 높은 분위기"
 msgid "Kitsune statues help"
 msgstr "여우 석상이 도움이 됨"
 
+msgid "Kitsunebi (from spirits at night)"
+msgstr "여우불 (밤의 요괴에게서)"
+
 msgid "Kodama"
 msgstr "고다마"
 
@@ -617,6 +677,9 @@ msgstr "등불 줄"
 
 msgid "Lanterns at dusk"
 msgstr "해 질 녘의 등불"
+
+msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
+msgstr "물 위의 등불 / 옛 마을 다시 깨어나 / 달빛 속 찻김"
 
 msgid "Late night, benches placed"
 msgstr "늦은 밤, 벤치를 두면"
@@ -660,6 +723,9 @@ msgstr "단풍나무"
 msgid "Market"
 msgstr "시장"
 
+msgid "Market level"
+msgstr "시장 레벨"
+
 msgid "Market level %d!"
 msgstr "시장 레벨 %d!"
 
@@ -684,11 +750,14 @@ msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때�
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
 
+msgid "Menu (Esc)"
+msgstr "메뉴 (Esc)"
+
 msgid "Menu board"
 msgstr "메뉴판"
 
-msgid "Merchant boat orders"
-msgstr "상선 주문"
+msgid "Merchant boat"
+msgstr "상선"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
@@ -735,6 +804,12 @@ msgstr "산안개 낀 밤"
 msgid "Music"
 msgstr "음악"
 
+msgid "My family wants me to become a lord. I'd rather sell dango."
+msgstr "집안에선 제가 영주가 되길 바라요. 전 당고를 팔고 싶은데."
+
+msgid "My last poem is for the moon. And this one, for you."
+msgstr "마지막 시는 달에게. 그리고 이 시는 당신에게."
+
 msgid "Mythic"
 msgstr "신화"
 
@@ -764,6 +839,9 @@ msgstr "새 게임"
 
 msgid "New land cleared: 4 more plots!"
 msgstr "새 땅 개간: 밭 4개 추가!"
+
+msgid "New to try:"
+msgstr "새로 해 볼 것:"
 
 msgid "Night"
 msgstr "밤"
@@ -852,6 +930,15 @@ msgstr "풀이 무성한 땅: 밭 4개 개간"
 msgid "Pampas grass"
 msgstr "억새"
 
+msgid "Papa is sick, so I do the shopping. Your vegetables make his soup better."
+msgstr "아빠가 아파서 제가 장을 봐요. 여기 채소로 아빠 수프가 더 맛있어져요."
+
+msgid "Papa is well again! He wants to thank you himself. We'll come together tomorrow."
+msgstr "아빠가 다 나았어요! 직접 고맙다고 하고 싶대요. 내일 같이 올게요."
+
+msgid "Papa sat up today! He asked where the good daikon comes from."
+msgstr "오늘 아빠가 일어나 앉았어요! 맛있는 무가 어디서 왔냐고 물었어요."
+
 msgid "Persimmon tree"
 msgstr "감나무"
 
@@ -924,6 +1011,9 @@ msgstr "단골"
 msgid "Ren"
 msgstr "렌"
 
+msgid "Requests and orders"
+msgstr "부탁과 주문"
+
 msgid "Rest pavilion"
 msgstr "쉼터 정자"
 
@@ -987,6 +1077,15 @@ msgstr "세쓰분 때 더 자주"
 msgid "Settings"
 msgstr "설정"
 
+msgid "She is coming to visit. I'll bring her to your market first of all."
+msgstr "그 아이가 찾아온대요. 제일 먼저 당신 시장에 데려올게요."
+
+msgid "She used to say the lake remembers every lantern ever lit."
+msgstr "그녀는 호수가 켜졌던 모든 등불을 기억한다고 말하곤 했죠."
+
+msgid "Shh... don't tell anyone I'm here. I just like your market."
+msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그냥 이 시장이 좋아서요."
+
 msgid "Shizu"
 msgstr "시즈"
 
@@ -998,6 +1097,9 @@ msgstr "가게 딸린 집"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
+
+msgid "Show or hide the goals"
+msgstr "목표 보이기/숨기기"
 
 msgid "Shrine decorations"
 msgstr "신사 장식"
@@ -1161,6 +1263,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
 
+msgid "This tea... my late wife made it just like this."
+msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
+
 msgid "Time of day"
 msgstr "시간대"
 
@@ -1265,6 +1370,24 @@ msgstr "야키토리 노점"
 
 msgid "Yoshi"
 msgstr "요시"
+
+msgid "You remembered what I like! Thank you, it made my day."
+msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루가 즐거워졌어요."
+
+msgid "You're my dearest friend in this town. Here, I want you to have this."
+msgstr "당신은 이 마을에서 제일 소중한 친구예요. 이거, 받아 줘요."
+
+msgid "Your grandmother made the best mochi in town. You have her hands."
+msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신도 그 손을 닮았네요."
+
+msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
+msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친구여, 같이 낚시 가세."
+
+msgid "Your sign had a mistake. I fixed it for you. You're welcome."
+msgstr "간판에 틀린 데가 있어서 고쳐 놨어요. 천만에요."
+
+msgid "Your sweets give me strength! My first tournament is coming."
+msgstr "당신 과자가 힘이 돼요! 곧 첫 대회예요."
 
 msgid "Yui"
 msgstr "유이"

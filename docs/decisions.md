@@ -570,3 +570,18 @@ interface, phases). Phase 1, done here:
   cast by `portrait_capture.gd --portrait-cast=`), three or four goals (counted only in their chapter; level,
   residents and atmosphere read from the game), closing words, then the next chapter (`next_chapter`, a request).
   The old goal list is replaced. After chapter 8 the game goes on freely.
+
+## D71 — A glass interface; residents' wishes and friendship; the level-up card; rewards that fly (7 Dec)
+The owner: "the game looks ok but not detailed enough to attract players and keep them playing… I still don't like
+the layout of the menu, buttons… maybe make the background transparent a bit, take references from other games".
+- **Frosted glass** (`frosted_glass.gdshader`, GlassPanel): every window, the counters, the dock, the bubbles, the
+  story box and the title menu blur and tint the world behind them (after the light, see-through interfaces of cozy
+  games); round buttons are light faces with a coloured ring. New layout: level badge and one counter bar top left,
+  clock and menu button top right, the chapter's goals on a card that folds away (left), the place switch bottom
+  left, the dock bottom right; counters roll to their new value.
+- **Residents' wishes** (game-flow.md): now and then a resident wants a good of a family they love: a picture over
+  their head and in the "Requests and orders" window; give it (`give_request`) for coins and a heart. At 3, 6 and 10
+  hearts their own words play (FriendStory, data/friends: the regulars' stories from cast.md; general words for the
+  others); at 10 a gift.
+- **The level-up card**: the new level and pictures of everything it unlocks.
+- **Rewards fly** to their counters (coins, kitsunebi, the storehouse) after accepted answers (rule 7).

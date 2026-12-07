@@ -1,5 +1,5 @@
 class_name ActionPanel
-extends PanelContainer
+extends GlassPanel
 ## The game's one interaction panel (a view only: src/ui): a title, lines, progress bars and buttons, filled by
 ## whoever opened it (a field, a workshop, a store, the storehouse, the shop). It rebuilds itself every half second
 ## while open, so timers count down. Esc or the close button closes it.
@@ -15,7 +15,10 @@ const MAX_HEIGHT: float = 380.0
 
 
 func _ready() -> void:
-	add_theme_stylebox_override(&"panel", UiStyle.window_frame())
+	radius = 24.0
+	tint = Color(1.0, 0.97, 0.91, 0.72)
+	margin = Vector4(18, 12, 18, 16)
+	super._ready()
 	anchor_left = 0.5
 	anchor_right = 0.5
 	anchor_top = 1.0
@@ -31,7 +34,7 @@ func _ready() -> void:
 	add_child(outer)
 	var head := HBoxContainer.new()
 	outer.add_child(head)
-	_title = UiStyle.title("", 13)
+	_title = UiStyle.title("", 15)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
 	var close: Button = UiStyle.close_button()

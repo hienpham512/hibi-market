@@ -20,7 +20,7 @@ var _shown: float = 0.0
 func _ready() -> void:
 	layer = 45
 	var shade := ColorRect.new()
-	shade.color = Color(0.08, 0.06, 0.1, 0.35)
+	shade.color = Color(0.08, 0.06, 0.1, 0.18)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.gui_input.connect(func(e: InputEvent) -> void:
@@ -39,8 +39,7 @@ func _ready() -> void:
 	_title.add_theme_constant_override(&"outline_size", 6)
 	_title.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	ribbon.add_child(_title)
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override(&"panel", UiStyle.window_frame(16))
+	var box: GlassPanel = GlassPanel.make(26.0, Color(1.0, 0.97, 0.91, 0.78), Vector4(22, 16, 22, 16))
 	box.anchor_left = 0.5
 	box.anchor_right = 0.5
 	box.anchor_top = 1.0

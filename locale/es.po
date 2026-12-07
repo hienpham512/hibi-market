@@ -6,8 +6,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
+msgid "%d/%d"
+msgstr "%d/%d"
+
 msgid "%s is built!"
 msgstr "¡%s construido!"
+
+msgid "%s is happy!"
+msgstr "¡%s está feliz!"
 
 msgid "%s moved into town!"
 msgstr "¡%s se mudó al pueblo!"
@@ -18,8 +24,14 @@ msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus
 msgid "A cozy farm and spirit market"
 msgstr "Una granja acogedora y un mercado de espíritus"
 
+msgid "A gift from %s: a snow lantern to place (storehouse)."
+msgstr "Un regalo de %s: un farol de nieve para colocar (almacén)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Ha llegado un cliente legendario: %s"
+
+msgid "A letter came from one of my students, forty years later. Imagine!"
+msgstr "Me llegó una carta de una alumna, cuarenta años después. ¡Imagínate!"
 
 msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
 msgstr "Un nuevo día. Ayer: %d vendidos, %d銭, %d狐火"
@@ -192,6 +204,9 @@ msgstr "Prueba de personajes"
 msgid "Castella"
 msgstr "Castella"
 
+msgid "Chapter %d"
+msgstr "Capítulo %d"
+
 msgid "Characters"
 msgstr "Personajes"
 
@@ -225,6 +240,9 @@ msgstr "Noches claras y frías junto al lago"
 msgid "Clear weather, river views"
 msgstr "Tiempo despejado, vistas al río"
 
+msgid "Click to continue"
+msgstr "Haz clic para continuar"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Clic para colocar · R para girar · Supr para guardar · Esc para devolver"
 
@@ -233,6 +251,9 @@ msgstr "Cerrar"
 
 msgid "Cobbles"
 msgstr "Adoquines"
+
+msgid "Coins"
+msgstr "Monedas"
 
 msgid "Cold or rainy days"
 msgstr "Días fríos o lluviosos"
@@ -299,6 +320,9 @@ msgstr "Tarima"
 
 msgid "Decorations"
 msgstr "Decoraciones"
+
+msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
+msgstr "¿Te conté del señuelo que perdí? Se lo llevó la carpa más grande del lago."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "¿Lo oíste? Anoche la campana del templo sonó sola. Los espíritus están contentos."
@@ -381,6 +405,9 @@ msgstr "Mañanas de niebla, ambiente máximo"
 msgid "Fortune booth"
 msgstr "Puesto de la fortuna"
 
+msgid "Forty years I've looked for that lure. The lake keeps its secrets."
+msgstr "Cuarenta años buscando ese señuelo. El lago guarda sus secretos."
+
 msgid "Full moon only"
 msgstr "Solo con luna llena"
 
@@ -396,8 +423,14 @@ msgstr "Geta"
 msgid "Ginkgo tree"
 msgstr "Ginkgo"
 
+msgid "Give"
+msgstr "Dar"
+
 msgid "Goal complete!"
 msgstr "¡Objetivo cumplido!"
+
+msgid "Goals"
+msgstr "Objetivos"
 
 msgid "Golden hour"
 msgstr "Hora dorada"
@@ -474,6 +507,9 @@ msgstr "Hayato"
 msgid "Hedge"
 msgstr "Seto"
 
+msgid "Here, her recipe book. It belongs with you now."
+msgstr "Toma, su libro de recetas. Ahora es tuyo."
+
 msgid "Heron"
 msgstr "Garza"
 
@@ -497,6 +533,27 @@ msgstr "Hōki"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "Soy Shizu. Mi familia ha servido té junto a este lago durante generaciones."
+
+msgid "I lost a bout today... but your food cheered me up."
+msgstr "Hoy perdí un combate... pero tu comida me animó."
+
+msgid "I still have her tea bowl. I bring it every morning, to drink here."
+msgstr "Aún tengo su cuenco de té. Lo traigo cada mañana para beber aquí."
+
+msgid "I tell everyone about your market. It feels like home here."
+msgstr "Le hablo a todos de tu mercado. Aquí me siento en casa."
+
+msgid "I told my father the truth today. I'm choosing my own path. Thank you."
+msgstr "Hoy le dije la verdad a mi padre. Elijo mi propio camino. Gracias."
+
+msgid "I want you to keep her bowl. She would have liked you very much."
+msgstr "Quiero que te quedes su cuenco. Le habrías caído muy bien."
+
+msgid "I won! My very first tournament! I couldn't have done it without your cooking."
+msgstr "¡Gané! ¡Mi primer torneo! No lo habría logrado sin tu comida."
+
+msgid "I wrote a haiku about your market. Shall I read it to you one day?"
+msgstr "Escribí un haiku sobre tu mercado. ¿Te lo leo algún día?"
 
 msgid "I'm Akane, from the hill shrine. The town feels alive again."
 msgstr "Soy Akane, del santuario de la colina. El pueblo vuelve a tener vida."
@@ -582,6 +639,9 @@ msgstr "Estatuas de kitsune + tofu frito en stock + buen ambiente"
 msgid "Kitsune statues help"
 msgstr "Las estatuas de kitsune ayudan"
 
+msgid "Kitsunebi (from spirits at night)"
+msgstr "Kitsunebi (de los espíritus de noche)"
+
 msgid "Kodama"
 msgstr "Kodama"
 
@@ -617,6 +677,9 @@ msgstr "Guirnalda de farolillos"
 
 msgid "Lanterns at dusk"
 msgstr "Farolillos al anochecer"
+
+msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
+msgstr "Farolillos en el agua / el viejo pueblo despierta / vapor de té bajo la luna"
 
 msgid "Late night, benches placed"
 msgstr "A altas horas, con bancos"
@@ -660,6 +723,9 @@ msgstr "Arce"
 msgid "Market"
 msgstr "Mercado"
 
+msgid "Market level"
+msgstr "Nivel del mercado"
+
 msgid "Market level %d!"
 msgstr "¡Nivel del mercado %d!"
 
@@ -684,11 +750,14 @@ msgstr "¡Aquí Matsuri! Todo el pueblo lo comenta: ¡llega el Gran Festival de 
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
+msgid "Menu (Esc)"
+msgstr "Menú (Esc)"
+
 msgid "Menu board"
 msgstr "Pizarra del menú"
 
-msgid "Merchant boat orders"
-msgstr "Pedidos del barco mercante"
+msgid "Merchant boat"
+msgstr "Barco mercante"
 
 msgid "Midori-sensei"
 msgstr "Maestra Midori"
@@ -735,6 +804,12 @@ msgstr "Noches de niebla de montaña"
 msgid "Music"
 msgstr "Música"
 
+msgid "My family wants me to become a lord. I'd rather sell dango."
+msgstr "Mi familia quiere que sea un señor. Yo preferiría vender dango."
+
+msgid "My last poem is for the moon. And this one, for you."
+msgstr "Mi último poema es para la luna. Y este, para ti."
+
 msgid "Mythic"
 msgstr "Mítico"
 
@@ -764,6 +839,9 @@ msgstr "Partida nueva"
 
 msgid "New land cleared: 4 more plots!"
 msgstr "Terreno desbrozado: ¡4 parcelas más!"
+
+msgid "New to try:"
+msgstr "Novedades:"
 
 msgid "Night"
 msgstr "Noche"
@@ -852,6 +930,15 @@ msgstr "Terreno salvaje: desbroza 4 parcelas"
 msgid "Pampas grass"
 msgstr "Hierba de la pampa"
 
+msgid "Papa is sick, so I do the shopping. Your vegetables make his soup better."
+msgstr "Papá está enfermo, así que hago la compra. Tus verduras mejoran su sopa."
+
+msgid "Papa is well again! He wants to thank you himself. We'll come together tomorrow."
+msgstr "¡Papá ya está bien! Quiere darte las gracias en persona. Vendremos juntos mañana."
+
+msgid "Papa sat up today! He asked where the good daikon comes from."
+msgstr "¡Papá se sentó hoy! Preguntó de dónde viene ese daikon tan bueno."
+
 msgid "Persimmon tree"
 msgstr "Caqui"
 
@@ -924,6 +1011,9 @@ msgstr "Habitual"
 msgid "Ren"
 msgstr "Ren"
 
+msgid "Requests and orders"
+msgstr "Peticiones y pedidos"
+
 msgid "Rest pavilion"
 msgstr "Pabellón de descanso"
 
@@ -987,6 +1077,15 @@ msgstr "Más a menudo en el festival de Setsubun"
 msgid "Settings"
 msgstr "Ajustes"
 
+msgid "She is coming to visit. I'll bring her to your market first of all."
+msgstr "Viene a visitarme. La traeré a tu mercado antes que a nada."
+
+msgid "She used to say the lake remembers every lantern ever lit."
+msgstr "Ella decía que el lago recuerda cada farolillo que se ha encendido."
+
+msgid "Shh... don't tell anyone I'm here. I just like your market."
+msgstr "Shh... no le digas a nadie que estoy aquí. Solo me gusta tu mercado."
+
 msgid "Shizu"
 msgstr "Shizu"
 
@@ -998,6 +1097,9 @@ msgstr "Casa tienda"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "Las tiendas necesitan clientes, y los clientes, casas."
+
+msgid "Show or hide the goals"
+msgstr "Mostrar u ocultar los objetivos"
 
 msgid "Shrine decorations"
 msgstr "Adornos de santuario"
@@ -1161,6 +1263,9 @@ msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en s
 msgid "The town has one already."
 msgstr "El pueblo ya tiene uno."
 
+msgid "This tea... my late wife made it just like this."
+msgstr "Este té... mi difunta esposa lo hacía justo así."
+
 msgid "Time of day"
 msgstr "Hora del día"
 
@@ -1265,6 +1370,24 @@ msgstr "Puesto de yakitori"
 
 msgid "Yoshi"
 msgstr "Yoshi"
+
+msgid "You remembered what I like! Thank you, it made my day."
+msgstr "¡Recordaste lo que me gusta! Gracias, me alegraste el día."
+
+msgid "You're my dearest friend in this town. Here, I want you to have this."
+msgstr "Eres mi mejor amigo en el pueblo. Toma, quiero que tengas esto."
+
+msgid "Your grandmother made the best mochi in town. You have her hands."
+msgstr "Tu abuela hacía el mejor mochi del pueblo. Tienes sus manos."
+
+msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
+msgstr "¿Tus ayudantes lo encontraron entre los juncos? ¡Mi señuelo de la suerte! Ven a pescar conmigo, amigo."
+
+msgid "Your sign had a mistake. I fixed it for you. You're welcome."
+msgstr "Tu letrero tenía un error. Te lo corregí. De nada."
+
+msgid "Your sweets give me strength! My first tournament is coming."
+msgstr "¡Tus dulces me dan fuerza! Se acerca mi primer torneo."
 
 msgid "Yui"
 msgstr "Yui"

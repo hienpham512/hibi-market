@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c05_genzo"
+lines = PackedStringArray("This tea... my late wife made it just like this.", "I still have her tea bowl. I bring it every morning, to drink here.", "I want you to keep her bowl. She would have liked you very much.")

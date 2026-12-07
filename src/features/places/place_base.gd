@@ -29,6 +29,8 @@ func _ready() -> void:
 		layout = layout.duplicate(true)  # (the player's own copy: their changes never touch the shipped layout)
 		_apply_game()
 	super._ready()
+	if game != null and _hud != null:  # (in play the HUD shows the clock on glass)
+		(_hud.get_parent() as Control).visible = false
 	if layout != null and not layout.streets.is_empty():
 		var rects: Array[Vector4] = []
 		for r: Rect2 in layout.streets:

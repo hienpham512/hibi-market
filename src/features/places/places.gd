@@ -49,6 +49,7 @@ func _ready() -> void:
 	hud = GameHud.new()
 	hud.game = game
 	add_child(hud)
+	hud.menu_pressed.connect(_open_menu)
 	var sounds := GameSounds.new()
 	sounds.name = "GameSounds"
 	add_child(sounds)

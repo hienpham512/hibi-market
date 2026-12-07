@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c19_midori"
+lines = PackedStringArray("Your sign had a mistake. I fixed it for you. You're welcome.", "A letter came from one of my students, forty years later. Imagine!", "She is coming to visit. I'll bring her to your market first of all.")

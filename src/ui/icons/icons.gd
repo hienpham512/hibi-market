@@ -28,25 +28,29 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var colours: Array = UiStyle.KINDS.get(button_kind, UiStyle.KINDS[&"default"])
+	var ring: Color = UiStyle.WOOD_LIGHT if button_kind == &"default" else colours[0]
 	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
 		var box := StyleBoxFlat.new()
-		var face: Color = colours[0]
-		var lip: Color = colours[1]
+		var face := Color(1.0, 0.985, 0.95, 0.88)  # (a light face: the glass interface; the kind is its ring)
+		var edge: Color = ring
 		if state == &"hover":
-			face = face.lightened(0.12)
+			face = Color(1, 1, 1, 0.98)
+			edge = ring.lightened(0.15)
+		elif state == &"pressed":
+			face = Color(0.96, 0.93, 0.86, 0.95)
 		elif state == &"disabled":
-			face = UiStyle.DISABLED_FACE
-			lip = UiStyle.DISABLED_LIP
+			face = Color(0.9, 0.88, 0.84, 0.55)
+			edge = Color(UiStyle.DISABLED_LIP, 0.6)
 		elif state == &"focus":
 			box.draw_center = false
 		box.bg_color = face
 		box.set_corner_radius_all(int(size))
-		box.border_color = lip
-		box.set_border_width_all(3)
-		box.border_width_bottom = 2 if state == &"pressed" else 6
-		box.shadow_color = Color(0, 0, 0, 0.18)
-		box.shadow_size = 3
-		box.shadow_offset = Vector2(0, 2)
+		box.border_color = edge
+		box.set_border_width_all(3 if button_kind == &"default" else 4)
+		box.border_width_bottom = (3 if state == &"pressed" else 6) if button_kind != &"default" else (2 if state == &"pressed" else 4)
+		box.shadow_color = Color(0.1, 0.06, 0.02, 0.18 if state != &"pressed" else 0.08)
+		box.shadow_size = 5
+		box.shadow_offset = Vector2(0, 3 if state != &"pressed" else 1)
 		box.anti_aliasing = true
 		b.add_theme_stylebox_override(state, box)
 	var tex: Texture2D = get_icon(id)
@@ -57,6 +61,7 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		b.draw.connect(func() -> void: pic.modulate = Color(1, 1, 1, 0.45) if b.disabled else Color.WHITE)
 		var inset: float = size * 0.13
 		pic.offset_left = inset
 		pic.offset_top = inset * 0.8

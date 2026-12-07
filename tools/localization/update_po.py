@@ -65,9 +65,9 @@ def collect():
             if m and m.group(2):
                 texts.add(unescape(m.group(2)))
     # the story's lines ("speaker|text" in data/story/*.tres: the text part)
-    for path in sorted(glob.glob("data/story/*.tres")):
+    for path in sorted(glob.glob("data/story/*.tres") + glob.glob("data/friends/*.tres")):
         for line in open(path, encoding="utf-8"):
-            if line.startswith(("intro = ", "outro = ")):
+            if line.startswith(("intro = ", "outro = ", "lines = ")):
                 for m in re.finditer(STRING, line):
                     text = unescape(m.group(1)).split("|", 1)[-1]
                     if text and text != "...":

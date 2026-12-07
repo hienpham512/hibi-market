@@ -1,0 +1,93 @@
+class_name LevelUpCard
+extends CanvasLayer
+## The market's new level (a view only): a glass card with the level in a big star, and pictures of everything that
+## level unlocks (crops, recipes, buildings, decorations), so the player sees what to try next. A click closes it.
+
+signal closed
+
+var level: int = 1
+var unlocked: Array = []  # [icon id, name]
+
+
+func _ready() -> void:
+	layer = 40
+	var shade := ColorRect.new()
+	shade.color = Color(0.1, 0.07, 0.04, 0.2)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			_close())
+	add_child(shade)
+	var card: GlassPanel = GlassPanel.make(30.0, Color(1.0, 0.97, 0.9, 0.8), Vector4(28, 20, 28, 24))
+	card.anchor_left = 0.5
+	card.anchor_right = 0.5
+	card.anchor_top = 0.5
+	card.anchor_bottom = 0.5
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(card)
+	var col := VBoxContainer.new()
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override(&"separation", 10)
+	card.add_child(col)
+	var star := Control.new()
+	star.custom_minimum_size = Vector2(110, 110)
+	col.add_child(star)
+	var pic := TextureRect.new()
+	pic.texture = Icons.get_icon("star")
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	star.add_child(pic)
+	var n: Label = UiStyle.title(str(level), 34, UiStyle.WORLD_TEXT)
+	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	n.add_theme_constant_override(&"outline_size", 8)
+	n.add_theme_color_override(&"font_outline_color", Color(0.55, 0.32, 0.05))
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	n.set_anchors_preset(Control.PRESET_FULL_RECT)
+	star.add_child(n)
+	var title: Label = UiStyle.title(tr("Market level %d!") % level, 20)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title)
+	if not unlocked.is_empty():
+		var sub: Label = UiStyle.label(tr("New to try:"), 11, UiStyle.MUTED)
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(sub)
+		var grid := GridContainer.new()
+		grid.columns = mini(6, unlocked.size())
+		grid.add_theme_constant_override(&"h_separation", 14)
+		grid.add_theme_constant_override(&"v_separation", 8)
+		col.add_child(grid)
+		for u: Array in unlocked.slice(0, 12):
+			var cell := VBoxContainer.new()
+			cell.add_theme_constant_override(&"separation", 2)
+			var icon := TextureRect.new()
+			icon.texture = Icons.get_icon(String(u[0]))
+			icon.custom_minimum_size = Vector2(56, 56)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			cell.add_child(icon)
+			var name_label: Label = UiStyle.label(String(u[1]), 8, UiStyle.TEXT)
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.custom_minimum_size = Vector2(70, 0)
+			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			cell.add_child(name_label)
+			grid.add_child(cell)
+	var tap: Label = UiStyle.label(tr("Click to continue"), 9, UiStyle.MUTED)
+	tap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(tap)
+	UiMotion.pop_in(card, 0.8)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo:
+		get_viewport().set_input_as_handled()
+		_close()
+
+
+func _close() -> void:
+	closed.emit()
+	queue_free()

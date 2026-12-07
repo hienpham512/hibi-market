@@ -17,12 +17,11 @@ var _settings: VBoxContainer
 func _ready() -> void:
 	layer = 60
 	var shade := ColorRect.new()
-	shade.color = Color(0.1, 0.08, 0.12, 0.25)
+	shade.color = Color(0.1, 0.08, 0.12, 0.08)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override(&"panel", UiStyle.window_frame(18))
+	var panel: GlassPanel = GlassPanel.make(28.0, Color(1.0, 0.97, 0.91, 0.7), Vector4(26, 20, 26, 22))
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5

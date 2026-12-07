@@ -9,7 +9,7 @@ const REFRESH: float = 0.5
 var camera: Camera3D
 var anchor: Vector3 = Vector3.INF
 var _fill: Callable
-var _tray: PanelContainer
+var _tray: GlassPanel
 var _row: HBoxContainer
 var _top: VBoxContainer
 var _refresh: float = 0.0
@@ -18,21 +18,7 @@ var _refresh: float = 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_tray = PanelContainer.new()
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(UiStyle.CREAM, 0.94)
-	box.border_color = UiStyle.WOOD
-	box.set_border_width_all(3)
-	box.border_width_bottom = 6
-	box.set_corner_radius_all(22)
-	box.content_margin_left = 10
-	box.content_margin_right = 10
-	box.content_margin_top = 6
-	box.content_margin_bottom = 12
-	box.shadow_color = Color(0, 0, 0, 0.2)
-	box.shadow_size = 6
-	box.anti_aliasing = true
-	_tray.add_theme_stylebox_override(&"panel", box)
+	_tray = GlassPanel.make(22.0, Color(1.0, 0.97, 0.91, 0.66), Vector4(12, 8, 12, 12))
 	add_child(_tray)
 	_top = VBoxContainer.new()
 	_top.add_theme_constant_override(&"separation", 4)

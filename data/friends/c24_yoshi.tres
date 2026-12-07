@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c24_yoshi"
+lines = PackedStringArray("Shh... don't tell anyone I'm here. I just like your market.", "My family wants me to become a lord. I'd rather sell dango.", "I told my father the truth today. I'm choosing my own path. Thank you.")

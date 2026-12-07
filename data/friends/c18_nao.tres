@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c18_nao"
+lines = PackedStringArray("I wrote a haiku about your market. Shall I read it to you one day?", "Lanterns on water / the old town wakes up again / tea steam in moonlight", "My last poem is for the moon. And this one, for you.")

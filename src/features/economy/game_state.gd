@@ -45,6 +45,9 @@ var farm_built: Dictionary = {}       # farm building id -> true (the chicken co
 var chapter: int = 1                  # the story's chapter (StoryChapter.number)
 var story_seen: Array = []            # chapters whose opening scene was shown
 var atmosphere: int = 0               # the market's atmosphere, as last measured (story goals read it)
+var requests: Dictionary = {}         # resident id -> {item, count, coins}: what they asked for
+var hearts: Dictionary = {}           # resident id -> friendship hearts (0..10)
+var next_request_at: int = 0          # UTC: when a resident may ask for something new
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
@@ -199,7 +202,8 @@ func to_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
-		"chapter": chapter, "story_seen": story_seen}
+		"chapter": chapter, "story_seen": story_seen, "requests": requests, "hearts": hearts,
+		"next_request_at": next_request_at}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -230,6 +234,9 @@ func from_dict(d: Dictionary) -> void:
 	farm_built = d.get("farm_built", {})
 	chapter = int(d.get("chapter", 1))
 	story_seen = d.get("story_seen", [])
+	requests = d.get("requests", {})
+	hearts = _ints(d.get("hearts", {}))
+	next_request_at = int(d.get("next_request_at", 0))
 
 
 static func _ints(d: Variant) -> Dictionary:

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c04_fumi"
+lines = PackedStringArray("Your grandmother made the best mochi in town. You have her hands.", "She used to say the lake remembers every lantern ever lit.", "Here, her recipe book. It belongs with you now.")

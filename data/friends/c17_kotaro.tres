@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c17_kotaro"
+lines = PackedStringArray("Your sweets give me strength! My first tournament is coming.", "I lost a bout today... but your food cheered me up.", "I won! My very first tournament! I couldn't have done it without your cooking.")

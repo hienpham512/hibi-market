@@ -19,6 +19,7 @@ var goals: Array[GoalData] = []
 var _tick: float = 0.0
 var _press_at: Vector2 = Vector2.INF
 var _labels: Dictionary = {}   # node -> its marker (Sprite3D)
+var _asking: Array = []         # residents showing a wish
 const LABEL_NEAR: float = 34.0
 const LABEL_FAR: float = 48.0
 var _crop_cards: Dictionary = {}  # field node -> Array[Node3D]
@@ -38,8 +39,8 @@ func _ready() -> void:
 			market.menu.open_book())
 	hud.build_pressed.connect(func() -> void: build.toggle())
 	game.levelled_up.connect(func(lv: int) -> void:
-		hud.toast(tr("Market level %d!") % lv)
-		_sound(&"fanfare"))
+		_sound(&"fanfare")
+		_level_card.call_deferred(lv))
 	hud.orders_pressed.connect(open_orders)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
@@ -63,6 +64,41 @@ func _on_period(period: StringName) -> void:
 		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
 	elif period == &"night":
 		hud.toast(tr("Night: spirits shop now and pay in kitsunebi."))
+
+
+## The new level's card: what it unlocks, as pictures.
+func _level_card(lv: int) -> void:
+	var unlocked: Array = []
+	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		if item.unlock_level == lv:
+			unlocked.append([String(item.id), tr(item.display_name)])
+	for recipe: RecipeData in game.recipes.values():
+		if recipe.unlock_level == lv:
+			var out: ItemData = game.items.get(recipe.output) as ItemData
+			if out != null:
+				unlocked.append([String(out.id), tr(out.display_name)])
+	for t: TownBuildingData in game.town_types.values():
+		if t.unlock_level == lv:
+			unlocked.append(["town_" + String(t.id), tr(t.display_name)])
+	for id: String in MarketRules.FARM_BUILD:
+		if int(MarketRules.FARM_BUILD[id][1]) == lv:
+			unlocked.append(["egg" if id == "chicken_coop" else "milk", tr("Chicken coop" if id == "chicken_coop" else "Cow barn")])
+	if catalog != null:
+		for e: Dictionary in catalog.entries:
+			if int(e.unlock) == lv and String(e.kind) == "decor":
+				unlocked.append(["catalog_" + String(e.id), tr(String(e.name))])
+	var card := LevelUpCard.new()
+	card.level = lv
+	card.unlocked = unlocked
+	add_child(card)
+
+
+## A reward flying from a spot in the place to its counter on the HUD.
+func _fly_from(p: PlaceBase, at: Vector3, icon_id: String, to: String, count: int) -> void:
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p.is_inside_tree() else null
+	if cam == null or cam.is_position_behind(at):
+		return
+	hud.fly(icon_id, cam.unproject_position(at), to, count)
 
 
 func _sound(id: StringName) -> void:
@@ -91,7 +127,8 @@ func _show_goals() -> void:
 		var have: int = mini(game.goal_have(g), g.target)
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g)})
-	hud.show_goals(shown)
+	var ch: StoryChapter = _chapter(game.chapter)
+	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter):
 		_finish_chapter()
 
@@ -227,8 +264,152 @@ func _boat_sign() -> void:
 	sign.visible = not game.orders.is_empty()
 
 
+# --- residents' requests and friendship --------------------------------------------------------------------------------
+
+const MAX_REQUESTS: int = 4
+
+
+## Now and then a resident thinks of something they'd like (a good of a family they love, unlocked by now): it shows
+## as a picture over their head and in the requests list.
+func _refill_requests() -> void:
+	if game.requests.size() >= mini(MAX_REQUESTS, game.residents.size()) or game.now() < game.next_request_at:
+		return
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null:
+		return
+	var free: Array = game.residents.filter(func(r: Variant) -> bool: return not game.requests.has(String(r)))
+	if free.is_empty():
+		return
+	var who := String(free[randi() % free.size()])
+	var profile: CustomerProfile = null
+	for pr: CustomerProfile in market.visitors.profiles:
+		if String(pr.id) == who:
+			profile = pr
+	var pool: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		var unlocked: bool = item.unlock_level <= game.level if item.kind == ItemData.Kind.CROP else _recipe_unlocked(item.id)
+		var loved: bool = profile == null or profile.favourite_goods.is_empty() or profile.favourite_goods.has(String(item.store))
+		if unlocked and loved:
+			pool.append(item)
+	if pool.is_empty():
+		return
+	var item: ItemData = pool[randi() % pool.size()]
+	var count: int = randi_range(1, 3) if item.kind == ItemData.Kind.PRODUCT else randi_range(2, 5)
+	game.requests[who] = {"item": String(item.id), "count": count, "coins": int(item.price * count * 1.8) + 15}
+	game.next_request_at = game.now() + 35
+	game.notify()
+
+
+func _recipe_unlocked(item_id: StringName) -> bool:
+	for recipe: RecipeData in game.recipes.values():
+		if recipe.output == item_id and recipe.unlock_level <= game.level:
+			return true
+	return false
+
+
+## A resident with a request near where the player clicked (within reach of their feet), "" if none.
+func _resident_at(p: PlaceBase, point: Vector3) -> String:
+	var market := p as MarketBase
+	if market == null or point == Vector3.INF:
+		return ""
+	for who: Variant in game.requests:
+		var c := market.present_ids.get(StringName(who)) as Node3D
+		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.6:
+			return String(who)
+	return ""
+
+
+func _profile(who: String) -> CustomerProfile:
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.visitors != null:
+		for pr: CustomerProfile in market.visitors.profiles:
+			if String(pr.id) == who:
+				return pr
+	return null
+
+
+## A resident's request beside them: what they'd like (have / need), the reward, their hearts; give it.
+func open_request(p: PlaceBase, who: String) -> void:
+	var c := (p as MarketBase).present_ids.get(StringName(who)) as Node3D
+	hud.bubble.open(c.position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
+		var ask: Dictionary = game.requests.get(who, {})
+		var pr: CustomerProfile = _profile(who)
+		b.header("heart", "%s  %s" % [tr(pr.character.display_name) if pr != null else who, _hearts_text(who)])
+		if ask.is_empty():
+			return
+		var have: int = game.count(StringName(ask.item))
+		b.amounts([[String(ask.item), "%d/%d" % [have, int(ask.count)], UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR],
+			["coin", "+%d" % int(ask.coins)], ["heart", "+1"]])
+		b.action("heart", tr("Give"), func() -> void: _give(who), have >= int(ask.count), "", &"primary"))
+
+
+static func _hearts_text_for(n: int) -> String:
+	return "♥".repeat(n) + "♡".repeat(maxi(0, 10 - n))
+
+
+func _hearts_text(who: String) -> String:
+	return _hearts_text_for(int(game.hearts.get(who, 0)))
+
+
+func _give(who: String) -> void:
+	var r: BackendResult = await ask(&"give_request", {"resident": who})
+	if not r.accepted:
+		return
+	hud.bubble.close()
+	hud.panel.hide_panel()
+	_sound(&"fanfare")
+	var pr: CustomerProfile = _profile(who)
+	var name_text: String = tr(pr.character.display_name) if pr != null else who
+	hud.toast(tr("%s is happy!") % name_text + "  +%d銭  ♥" % int(r.data.coins))
+	var market := places.places.get(&"market") as MarketBase
+	var c := market.present_ids.get(StringName(who)) as MarketCharacter if market != null else null
+	if c != null and is_instance_valid(c):
+		c.play_action(&"wave")
+		_fly_from(market, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
+	var step: int = FriendStory.HEARTS.find(int(r.data.hearts))
+	if step >= 0:  # (a friendship moment: their own words)
+		await _scene("", PackedStringArray(["%s|%s" % [who, FriendStory.words(who, step)]]))
+		if bool(r.data.gift):
+			hud.toast(tr("A gift from %s: a snow lantern to place (storehouse).") % name_text)
+
+
 func open_orders() -> void:
-	hud.panel.open(tr("Merchant boat orders"), func(panel: ActionPanel) -> void:
+	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
+		if not game.requests.is_empty():
+			panel.ribbon(tr("Neighbours"))
+		for who: Variant in game.requests:  # (each resident's wish: their portrait, the good, the reward, give)
+			var ask: Dictionary = game.requests[who]
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override(&"separation", 10)
+			var face := TextureRect.new()
+			var pic := "res://assets/textures/portraits/%s.png" % String(who)
+			face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+			face.custom_minimum_size = Vector2(44, 44)
+			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(face)
+			var pr: CustomerProfile = _profile(String(who))
+			var name_col := VBoxContainer.new()
+			name_col.add_theme_constant_override(&"separation", 0)
+			name_col.add_child(UiStyle.label(tr(pr.character.display_name) if pr != null else String(who), 10, UiStyle.TITLE))
+			var hearts_label: Label = UiStyle.label(_hearts_text(String(who)), 9, UiStyle.VERMILION)
+			hearts_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			name_col.add_child(hearts_label)
+			name_col.custom_minimum_size = Vector2(120, 0)
+			row.add_child(name_col)
+			var have: int = game.count(StringName(ask.item))
+			row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 34.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR))
+			var spacer := Control.new()
+			spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(spacer)
+			row.add_child(Icons.amount("coin", str(int(ask.coins)), 26.0))
+			var give: Button = Icons.round_button("heart", tr("Give"), 46.0, &"primary")
+			give.disabled = have < int(ask.count)
+			var resident := String(who)
+			give.pressed.connect(func() -> void: _give(resident))
+			row.add_child(give)
+			panel.add_row(row)
+		panel.ribbon(tr("Merchant boat"))
 		if game.orders.is_empty():
 			panel.line(tr("No orders right now: the boat will bring new ones soon."), UiStyle.MUTED, 9)
 		for o: Variant in game.orders:  # (each order: what it wants as icons with have/need, the reward on its button)
@@ -292,6 +473,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var point: Vector3 = p.ground_point(mb.position)
 	if build.active:
 		build.click(point)
+		return
+	var asker: String = _resident_at(p, point)
+	if not asker.is_empty():
+		open_request(p, asker)
 		return
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
@@ -476,6 +661,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
 		_sound(&"pop")
+		_fly_from(p, p.piece_nodes[index].position + Vector3(0, 0.6, 0), String(item.id), "storehouse", int(r.data.count))
 
 
 func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -535,6 +721,7 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
 		_sound(&"pop")
+		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), String(item.id), "storehouse", int(r.data.count))
 
 
 # --- the market -----------------------------------------------------------------------------------------------------
@@ -715,6 +902,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		var paid: int = int(r.data.paid)
 		p.float_text(c.position + Vector3(0, 1.7, 0), ("+%d狐火" if night else "+%d銭") % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
+		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
 
 
 # --- the storehouse and the shop ------------------------------------------------------------------------------------
@@ -783,6 +971,7 @@ func _process(delta: float) -> void:
 		_refill_orders()
 		_helpers_restock()
 		_move_in()
+		_refill_requests()
 		var market := places.places.get(&"market") as MarketBase
 		if market != null and market.layout != null:
 			game.atmosphere = market.atmosphere()
@@ -791,6 +980,9 @@ func _process(delta: float) -> void:
 	var p: PlaceBase = place()
 	if p == null or p.layout == null:
 		return
+	if p.lighting != null:  # (the HUD's clock)
+		var h: float = p.lighting.hour()
+		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
 	if p is FarmBase:
 		if not p.has_meta(&"land_shown"):
 			p.set_meta(&"land_shown", true)
@@ -825,6 +1017,17 @@ func _process(delta: float) -> void:
 			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
 			if node != null:  # (an empty shelf: the shop's picture with a red 0)
 				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", 3.8, "0")
+		var market := p as MarketBase
+		var asking: Array = []
+		for who: Variant in game.requests:  # (a resident's wish: its picture over their head)
+			var c := market.present_ids.get(StringName(who)) as Node3D
+			if c != null and is_instance_valid(c) and c.visible:
+				asking.append(c)
+				_marker(c, String(game.requests[who].item), 1.75, "")
+		for c: Node3D in _asking:
+			if is_instance_valid(c) and not asking.has(c):
+				_marker(c, "", 0.0, "")
+		_asking = asking
 
 
 ## A picture over a field or a building (bouncing: something to do there), or none when `icon_id` is empty; `badge`

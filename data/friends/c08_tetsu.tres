@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c08_tetsu"
+lines = PackedStringArray("Did I ever tell you about the lure I lost? The biggest carp in the lake took it.", "Forty years I've looked for that lure. The lake keeps its secrets.", "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend.")

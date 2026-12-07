@@ -196,6 +196,31 @@ func run(on: Places, to_folder: String) -> void:
 	await _shot("t13d_night_spirits")
 	_log("night: kitsunebi before %d after %d" % [fox_before, game.fox])
 	market.set_hour(10.0)
+	# a resident's request and a friendship moment
+	var who := String(game.residents[0])
+	game.requests[who] = {"item": "daikon", "count": 2, "coins": 40}
+	game.hearts[who] = 2
+	game.add_item(&"daikon", 2)
+	play.open_orders()
+	await _wait(0.6)
+	await _shot("t13e_requests")
+	play.hud.panel.hide_panel()
+	play._give(who)
+	await _wait(2.0)
+	await _shot("t13f_heart_moment")
+	for scene: Node in play.get_children():
+		if scene is StoryScene:
+			for i: int in 6:
+				(scene as StoryScene)._text.visible_characters = -1
+				(scene as StoryScene)._next()
+	_log("gave %s their request: hearts %d" % [who, int(game.hearts.get(who, 0))])
+	# a level up and its card
+	game.add_xp(GameState.xp_for(game.level))
+	await _wait(1.2)
+	await _shot("t13g_level_up")
+	for card: Node in play.get_children():
+		if card is LevelUpCard:
+			(card as LevelUpCard)._close()
 	# the Customer Book from who came
 	market.menu.open_book()
 	await _wait(0.8)

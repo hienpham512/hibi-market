@@ -168,3 +168,21 @@ func test_the_farm_grows() -> void:
 	clock.time += 200
 	assert_true(_ask(&"collect", {"workshop": "chicken_coop"}).accepted and game.count(&"egg") == 3, "three eggs")
 	game.free()
+
+
+func test_friends() -> void:
+	_setup()
+	game.requests["c05_genzo"] = {"item": "green_tea", "count": 2, "coins": 150}
+	assert_eq(_ask(&"give_request", {"resident": "c05_genzo"}).error, &"missing_ingredients", "the goods are needed")
+	game.add_item(&"green_tea", 2)
+	var coins: int = game.coins
+	var r: BackendResult = _ask(&"give_request", {"resident": "c05_genzo"})
+	assert_true(r.accepted and game.coins == coins + 150 and int(game.hearts["c05_genzo"]) == 1, "paid, one heart")
+	assert_true(game.requests.is_empty(), "the request is done")
+	game.hearts["c05_genzo"] = 9
+	game.requests["c05_genzo"] = {"item": "rice", "count": 1, "coins": 10}
+	game.add_item(&"rice", 1)
+	r = _ask(&"give_request", {"resident": "c05_genzo"})
+	assert_true(bool(r.data.gift) and int(game.decor_owned.get(MarketRules.FRIEND_GIFT, 0)) == 1, "ten hearts: a gift")
+	assert_eq(FriendStory.words("c05_genzo", 0), "This tea... my late wife made it just like this.", "Genzo's own words")
+	game.free()

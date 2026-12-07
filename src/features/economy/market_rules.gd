@@ -34,7 +34,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -440,3 +440,30 @@ func _next_chapter(_r: BackendRequest) -> BackendResult:
 	game.chapter += 1
 	game.add_xp(25)
 	return _ok()
+
+
+## A resident's request given from the storehouse: their reward, one more heart (10 at most); at 10 hearts a gift
+## (a decoration to place).
+const FRIEND_GIFT: String = "res://assets/models/world/stone_lantern_tall_a.glb"
+
+
+func _give_request(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("resident", ""))
+	if not game.requests.has(who):
+		return _no(&"bad_request")
+	var ask: Dictionary = game.requests[who]
+	if game.count(StringName(ask.item)) < int(ask.count):
+		return _no(&"missing_ingredients")
+	game.add_item(StringName(ask.item), -int(ask.count))
+	game.requests.erase(who)
+	game.coins += int(ask.coins)
+	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
+	game.hearts[who] = hearts
+	game.add_xp(6 + int(ask.count) * 2)
+	game.record(&"request")
+	var gift: bool = hearts == 10 and int(ask.get("gifted", 0)) == 0
+	if gift:
+		game.decor_owned[FRIEND_GIFT] = int(game.decor_owned.get(FRIEND_GIFT, 0)) + 1
+	var out := _ok()
+	out.data = {"coins": int(ask.coins), "hearts": hearts, "gift": gift}
+	return out

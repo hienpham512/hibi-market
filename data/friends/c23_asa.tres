@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FriendStory" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/friend_story.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"c23_asa"
+lines = PackedStringArray("Papa is sick, so I do the shopping. Your vegetables make his soup better.", "Papa sat up today! He asked where the good daikon comes from.", "Papa is well again! He wants to thank you himself. We'll come together tomorrow.")

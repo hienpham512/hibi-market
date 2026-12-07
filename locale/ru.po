@@ -6,8 +6,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%d/%d"
+msgstr "%d/%d"
+
 msgid "%s is built!"
 msgstr "%s построено!"
+
+msgid "%s is happy!"
+msgstr "%s доволен!"
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
@@ -18,8 +24,14 @@ msgstr "(Фонарный перевозчик молча кланяется. Д
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
+msgid "A gift from %s: a snow lantern to place (storehouse)."
+msgstr "Подарок от %s: снежный фонарь (на складе)."
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
+
+msgid "A letter came from one of my students, forty years later. Imagine!"
+msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
 
 msgid "A new day. Yesterday: %d sold, %d銭, %d狐火"
 msgstr "Новый день. Вчера: продано %d, %d銭, %d狐火"
@@ -192,6 +204,9 @@ msgstr "Проверка персонажей"
 msgid "Castella"
 msgstr "Кастелла"
 
+msgid "Chapter %d"
+msgstr "Глава %d"
+
 msgid "Characters"
 msgstr "Персонажи"
 
@@ -225,6 +240,9 @@ msgstr "Ясные холодные ночи у озера"
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
 
+msgid "Click to continue"
+msgstr "Нажмите, чтобы продолжить"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · Delete — убрать · Esc — вернуть"
 
@@ -233,6 +251,9 @@ msgstr "Закрыть"
 
 msgid "Cobbles"
 msgstr "Брусчатка"
+
+msgid "Coins"
+msgstr "Монеты"
 
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
@@ -299,6 +320,9 @@ msgstr "Деревянный настил"
 
 msgid "Decorations"
 msgstr "Украшения"
+
+msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
+msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
 
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Слышали? Ночью храмовый колокол зазвонил сам. Духи довольны."
@@ -381,6 +405,9 @@ msgstr "Туманные утра, лучшая атмосфера"
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
 
+msgid "Forty years I've looked for that lure. The lake keeps its secrets."
+msgstr "Сорок лет ищу ту блесну. Озеро хранит свои тайны."
+
 msgid "Full moon only"
 msgstr "Только в полнолуние"
 
@@ -396,8 +423,14 @@ msgstr "Гэта"
 msgid "Ginkgo tree"
 msgstr "Гинкго"
 
+msgid "Give"
+msgstr "Отдать"
+
 msgid "Goal complete!"
 msgstr "Цель выполнена!"
+
+msgid "Goals"
+msgstr "Цели"
 
 msgid "Golden hour"
 msgstr "Золотой час"
@@ -474,6 +507,9 @@ msgstr "Хаято"
 msgid "Hedge"
 msgstr "Живая изгородь"
 
+msgid "Here, her recipe book. It belongs with you now."
+msgstr "Вот её книга рецептов. Теперь она ваша."
+
 msgid "Heron"
 msgstr "Цапля"
 
@@ -497,6 +533,27 @@ msgstr "Хоки"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "Я Сидзу. Моя семья поколениями подавала чай у этого озера."
+
+msgid "I lost a bout today... but your food cheered me up."
+msgstr "Сегодня проиграл схватку… но ваша еда меня подбодрила."
+
+msgid "I still have her tea bowl. I bring it every morning, to drink here."
+msgstr "У меня ещё есть её чайная чаша. Каждое утро приношу её сюда."
+
+msgid "I tell everyone about your market. It feels like home here."
+msgstr "Я всем рассказываю о вашем рынке. Здесь как дома."
+
+msgid "I told my father the truth today. I'm choosing my own path. Thank you."
+msgstr "Сегодня я сказал отцу правду. Я выбираю свой путь. Спасибо."
+
+msgid "I want you to keep her bowl. She would have liked you very much."
+msgstr "Возьмите её чашу. Вы бы ей очень понравились."
+
+msgid "I won! My very first tournament! I couldn't have done it without your cooking."
+msgstr "Я победил! Мой первый турнир! Без вашей еды не справился бы."
+
+msgid "I wrote a haiku about your market. Shall I read it to you one day?"
+msgstr "Я написал хайку о вашем рынке. Прочитать вам как-нибудь?"
 
 msgid "I'm Akane, from the hill shrine. The town feels alive again."
 msgstr "Я Аканэ из храма на холме. Город снова ожил."
@@ -582,6 +639,9 @@ msgstr "Статуи кицунэ + жареный тофу в запасе + х
 msgid "Kitsune statues help"
 msgstr "Помогают статуи кицунэ"
 
+msgid "Kitsunebi (from spirits at night)"
+msgstr "Кицунэби (от духов ночью)"
+
 msgid "Kodama"
 msgstr "Кодама"
 
@@ -617,6 +677,9 @@ msgstr "Гирлянда фонарей"
 
 msgid "Lanterns at dusk"
 msgstr "Фонари в сумерках"
+
+msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
+msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
 
 msgid "Late night, benches placed"
 msgstr "Поздней ночью, если есть скамейки"
@@ -660,6 +723,9 @@ msgstr "Клён"
 msgid "Market"
 msgstr "Рынок"
 
+msgid "Market level"
+msgstr "Уровень рынка"
+
 msgid "Market level %d!"
 msgstr "Уровень рынка %d!"
 
@@ -684,11 +750,14 @@ msgstr "Это Мацури! Весь город говорит: пора пра
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
 
+msgid "Menu (Esc)"
+msgstr "Меню (Esc)"
+
 msgid "Menu board"
 msgstr "Доска меню"
 
-msgid "Merchant boat orders"
-msgstr "Заказы торговой лодки"
+msgid "Merchant boat"
+msgstr "Торговая лодка"
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
@@ -735,6 +804,12 @@ msgstr "Ночи горного тумана"
 msgid "Music"
 msgstr "Музыка"
 
+msgid "My family wants me to become a lord. I'd rather sell dango."
+msgstr "Семья хочет, чтобы я стал князем. А я бы лучше продавал данго."
+
+msgid "My last poem is for the moon. And this one, for you."
+msgstr "Последнее стихотворение — луне. А это — вам."
+
 msgid "Mythic"
 msgstr "Мифический"
 
@@ -764,6 +839,9 @@ msgstr "Новая игра"
 
 msgid "New land cleared: 4 more plots!"
 msgstr "Новая земля расчищена: ещё 4 грядки!"
+
+msgid "New to try:"
+msgstr "Новое:"
 
 msgid "Night"
 msgstr "Ночь"
@@ -852,6 +930,15 @@ msgstr "Заросшая земля: расчистить 4 грядки"
 msgid "Pampas grass"
 msgstr "Пампасная трава"
 
+msgid "Papa is sick, so I do the shopping. Your vegetables make his soup better."
+msgstr "Папа болеет, поэтому за покупками хожу я. С вашими овощами его суп вкуснее."
+
+msgid "Papa is well again! He wants to thank you himself. We'll come together tomorrow."
+msgstr "Папа поправился! Он хочет сам вас поблагодарить. Придём завтра вместе."
+
+msgid "Papa sat up today! He asked where the good daikon comes from."
+msgstr "Сегодня папа сел! Спросил, откуда такой хороший дайкон."
+
 msgid "Persimmon tree"
 msgstr "Хурма"
 
@@ -924,6 +1011,9 @@ msgstr "Завсегдатай"
 msgid "Ren"
 msgstr "Рэн"
 
+msgid "Requests and orders"
+msgstr "Просьбы и заказы"
+
 msgid "Rest pavilion"
 msgstr "Беседка для отдыха"
 
@@ -987,6 +1077,15 @@ msgstr "Чаще на празднике Сэцубун"
 msgid "Settings"
 msgstr "Настройки"
 
+msgid "She is coming to visit. I'll bring her to your market first of all."
+msgstr "Она приедет в гости. Первым делом приведу её на ваш рынок."
+
+msgid "She used to say the lake remembers every lantern ever lit."
+msgstr "Она говорила, что озеро помнит каждый зажжённый фонарь."
+
+msgid "Shh... don't tell anyone I'm here. I just like your market."
+msgstr "Тсс… никому не говорите, что я здесь. Просто мне нравится ваш рынок."
+
 msgid "Shizu"
 msgstr "Сидзу"
 
@@ -998,6 +1097,9 @@ msgstr "Дом-лавка"
 
 msgid "Shops need customers, and customers need homes."
 msgstr "Лавкам нужны покупатели, а покупателям — дома."
+
+msgid "Show or hide the goals"
+msgstr "Показать или скрыть цели"
 
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
@@ -1161,6 +1263,9 @@ msgstr "С тех пор как прекратился праздник фона
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
 
+msgid "This tea... my late wife made it just like this."
+msgstr "Этот чай… моя покойная жена заваривала точно так же."
+
 msgid "Time of day"
 msgstr "Время суток"
 
@@ -1265,6 +1370,24 @@ msgstr "Прилавок якитори"
 
 msgid "Yoshi"
 msgstr "Ёси"
+
+msgid "You remembered what I like! Thank you, it made my day."
+msgstr "Вы запомнили, что я люблю! Спасибо, вы сделали мой день."
+
+msgid "You're my dearest friend in this town. Here, I want you to have this."
+msgstr "Вы мой самый дорогой друг в городе. Вот, возьмите это."
+
+msgid "Your grandmother made the best mochi in town. You have her hands."
+msgstr "Ваша бабушка делала лучшие моти в городе. У вас её руки."
+
+msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
+msgstr "Ваши помощники нашли её в камышах? Моя счастливая блесна! Пойдём рыбачить, друг."
+
+msgid "Your sign had a mistake. I fixed it for you. You're welcome."
+msgstr "На вашей вывеске была ошибка. Я исправила. Не за что."
+
+msgid "Your sweets give me strength! My first tournament is coming."
+msgstr "Ваши сладости дают мне силы! Скоро мой первый турнир."
 
 msgid "Yui"
 msgstr "Юи"
