@@ -21,7 +21,9 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
-- **Phase A1 done, waiting for the owner at checkpoint A1** (`docs/progress/phase-a-cast.md`, D57): 12 sellers and
+- **Phase A2 done, at checkpoint A2** (D59): the 6 special characters and 24 spirits, object spirits, spirit effects;
+  shots in `docs/screenshots/cast_a2/`. Next: A3 (helpers + animals).
+- **Phase A1 done (checkpoint A1)** (`docs/progress/phase-a-cast.md`, D57): 12 sellers and
   6 farm workers built; shots in `docs/screenshots/cast_a1/`. Next: A2 (24 spirits + 6 special).
 - **Owner's request 7 Dec:** `docs/requests/2026-12-07-cast-objects-rarity.md`: Phase A (remaining 62 characters
   and their faces), Phase B (customer rarity, D54), Phase C (125 world objects built by Claude Code, D55). Stop at
