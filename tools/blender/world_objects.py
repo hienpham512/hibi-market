@@ -1171,12 +1171,227 @@ def debris_set():
     return "farm_debris_a"
 
 
+# --- nature and water (C3) --------------------------------------------------------------------------------------
+
+BARK = (0.62, 0.48, 0.38)
+BARK_DARK = (0.40, 0.30, 0.26)
+
+
+def crown(name, centre, radii, count, textures, rnd, size=(0.85, 1.15), lift=0.35):
+    """A tree crown of painted cards whose normals point out from its centre (the look-dev keyaki's way)."""
+    centre = Vector(centre)
+    for i, p in enumerate(k.ellipsoid_points(count, radii, rnd)):
+        pos = centre + p
+        out = p.normalized()
+        rot = out.to_track_quat("Z", "Y").to_euler()
+        rot.z += rnd.uniform(-math.pi, math.pi) * 0.3
+        s = rnd.uniform(*size)
+        k.card(f"{name}{i}", textures[i % len(textures)], (s, s), tuple(pos), tuple(rot), normal_from=tuple(centre - Vector((0, 0, lift))))
+
+
+def limb(name, start, end, r0, r1, mat):
+    start, end = Vector(start), Vector(end)
+    d = end - start
+    k.cyl(name, r0, d.length, tuple(start + d / 2), mat, verts=10, r2=r1, rot=d.to_track_quat("Z", "Y").to_euler())
+
+
+def tree_sakura():
+    """A cherry tree: a dark curved trunk, a wide spreading crown of soft pink blossom clumps, petals at its foot."""
+    k.reset()
+    rnd = random.Random(101)
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    pts = [Vector((0, 0, 0)), Vector((0.15, 0, 0.9)), Vector((0.05, 0.05, 1.7)), Vector((0.3, 0.0, 2.3))]
+    radii = [0.24, 0.19, 0.15, 0.11]
+    for i in range(3):
+        limb(f"Trunk{i}", pts[i], pts[i + 1], radii[i], radii[i + 1], bark)
+    for i in range(5):
+        a = i * 2 * math.pi / 5
+        k.blob("Root", (0.28, 0.12, 0.12), (math.cos(a) * 0.2, math.sin(a) * 0.2, 0.05), bark, rot=(0, 0, a))
+    centres = [(-1.0, 0.3, 2.9), (1.2, -0.2, 3.0), (0.2, 0.9, 3.2), (0.3, -0.8, 2.9), (0.2, 0.1, 3.5)]
+    for i, c in enumerate(centres):
+        limb(f"Branch{i}", pts[2] + Vector((0, 0, 0.2 * i % 0.5)), Vector(c) * 0.85 + Vector((0, 0, 0.1)), 0.08, 0.035, bark)
+        crown(f"Blossom{i}", c, (1.0, 0.95, 0.6), 26, ["sakura_a", "sakura_b"], rnd, size=(0.8, 1.05))
+    for i in range(6):  # fallen petals
+        a = rnd.uniform(0, 6.28)
+        r = rnd.uniform(0.6, 1.8)
+        k.card("Petals", "sakura_b", (0.5, 0.5), (math.cos(a) * r, math.sin(a) * r, 0.015), (0, 0, rnd.uniform(0, 3)), normal_up=1.0, shadow=False)
+    return "tree_sakura_a"
+
+
+def tree_pine():
+    """A black pine: a rugged twisting trunk, flat cloud-shaped pads of needles on its branches."""
+    k.reset()
+    rnd = random.Random(102)
+    bark = k.mat("BarkDark", (0.46, 0.36, 0.30), grain=True)
+    pts = [Vector((0, 0, 0)), Vector((0.3, 0, 1.0)), Vector((-0.1, 0.1, 2.0)), Vector((0.25, -0.05, 3.0)), Vector((0.0, 0.0, 3.7))]
+    radii = [0.22, 0.17, 0.14, 0.1, 0.06]
+    for i in range(4):
+        limb(f"Trunk{i}", pts[i], pts[i + 1], radii[i], radii[i + 1], bark)
+    pads = [((1.1, 0.2, 1.9), (0.9, 0.7, 0.22)), ((-1.0, -0.3, 2.5), (0.85, 0.7, 0.22)), ((0.8, -0.5, 3.1), (0.8, 0.65, 0.2)),
+            ((-0.3, 0.4, 3.6), (0.85, 0.75, 0.22)), ((0.2, 0.0, 4.05), (0.55, 0.5, 0.18))]
+    for i, (c, r) in enumerate(pads):
+        base = pts[min(4, 1 + i)]
+        limb(f"Branch{i}", base, Vector(c) - Vector((0.2 * math.copysign(1, c[0]), 0, 0.05)), 0.07, 0.04, bark)
+        k.blob(f"PadCore{i}", (r[0] * 1.6, r[1] * 1.6, r[2] * 1.2), c, k.mat("PineCore", (0.30, 0.50, 0.38)), subdiv=2)
+        crown(f"Needles{i}", c, r, 16, ["pine_a"], rnd, size=(0.6, 0.85), lift=0.5)
+    return "tree_pine_a"
+
+
+def bamboo_clump():
+    """A clump of tall green bamboo: jointed stalks leaning a little, leaf clusters at the tops, young shoots."""
+    k.reset()
+    rnd = random.Random(103)
+    stalk = k.mat("BambooStalk", (0.56, 0.70, 0.36))
+    node = k.mat("BambooNode", (0.44, 0.56, 0.30))
+    for i in range(9):
+        a, r = rnd.uniform(0, 6.28), rnd.uniform(0.0, 0.55)
+        x, y = math.cos(a) * r, math.sin(a) * r
+        h = rnd.uniform(3.6, 5.0)
+        lean = (rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), 0)
+        k.cyl("Stalk", 0.05, h, (x, y, h / 2), stalk, verts=8, rot=lean)
+        for z in [0.5 + j * 0.62 for j in range(int(h / 0.62))]:
+            k.cyl("Node", 0.058, 0.035, (x + lean[1] * z, y - lean[0] * z, z), node, verts=8, rot=lean)
+        top = Vector((x + lean[1] * h, y - lean[0] * h, h - 0.4))
+        crown(f"Leaves{i}", tuple(top), (0.55, 0.55, 0.6), 7, ["bamboo_a"], rnd, size=(0.7, 0.95))
+    for i in range(3):
+        a = rnd.uniform(0, 6.28)
+        k.cyl("Shoot", 0.07, 0.35, (math.cos(a) * 0.8, math.sin(a) * 0.8, 0.17), k.mat("Shoot", (0.66, 0.56, 0.36)), verts=8, r2=0.0)
+    return "nature_bamboo_a"
+
+
+def tea_bush_row():
+    """A row of tea bushes clipped into a long smooth hedge (chabatake), dense green."""
+    k.reset()
+    rnd = random.Random(104)
+    core = k.mat("TeaCore", (0.30, 0.52, 0.32))
+    k.blob("Hedge", (3.6, 0.9, 0.8), (0, 0, 0.42), core, subdiv=2)
+    centre = Vector((0, 0, 0.2))
+    for i in range(46):
+        x = rnd.uniform(-1.7, 1.7)
+        a = rnd.uniform(-1.4, 1.4)
+        pos = Vector((x, math.sin(a) * 0.45, 0.42 + math.cos(a) * 0.38))
+        out = (pos - Vector((x, 0, 0.2))).normalized()
+        rot = out.to_track_quat("Z", "Y").to_euler()
+        k.card(f"Tea{i}", "tea_a", (0.55, 0.55), tuple(pos), tuple(rot), normal_from=(x, 0, 0.0), shadow=False)
+    return "nature_tea_row_a"
+
+
+def rock_cluster():
+    """Three mossy grey rocks of different sizes, rounded and chunky, moss on top."""
+    k.reset()
+    stone = k.mat("Rock", STONE_DARK)
+    stone2 = k.mat("Rock2", STONE)
+    moss = k.mat("Moss", (0.56, 0.66, 0.40))
+    for (x, y, s, m, rz) in ((0, 0, 1.0, stone, 0.3), (0.75, 0.25, 0.6, stone2, 1.2), (-0.5, 0.45, 0.45, stone2, 2.0)):
+        k.blob("Rock", (0.9 * s, 0.75 * s, 0.6 * s), (x, y, 0.25 * s), m, rot=(0, 0, rz), subdiv=2)
+        k.blob("Moss", (0.55 * s, 0.45 * s, 0.1 * s), (x - 0.05 * s, y, 0.53 * s), moss, rot=(0, 0, rz), subdiv=1)
+    return "nature_rocks_a"
+
+
+def hull(name, length, width, depth, mat, rise=0.12, rings=11, around=9):
+    """A boat's hull: rings of half-ellipse sections along X, narrowing to the bow and stern and rising at the ends,
+    given thickness (an open boat seen from above)."""
+    import bpy
+    import bmesh
+    mesh = bpy.data.meshes.new(name)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    bm = bmesh.new()
+    loops = []
+    for i in range(rings):
+        t = i / (rings - 1)
+        x = -length / 2 + length * t
+        half = width / 2 * max(0.04, math.sin(math.pi * t) ** 0.55)
+        lift = rise * (2 * t - 1) ** 4
+        deep = depth * max(0.25, math.sin(math.pi * t) ** 0.4)
+        ring = []
+        for j in range(around):
+            a = math.pi * j / (around - 1)  # 0..pi: one gunwale, the keel, the other
+            ring.append(bm.verts.new((x, -math.cos(a) * half, depth - math.sin(a) * deep + lift)))
+        loops.append(ring)
+    for a, b in zip(loops, loops[1:]):
+        for j in range(around - 1):
+            bm.faces.new([a[j], b[j], b[j + 1], a[j + 1]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    solid = obj.modifiers.new("Solid", "SOLIDIFY")
+    solid.thickness = 0.05
+    solid.offset = 1.0
+    obj.data.materials.append(mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def boat_rowboat():
+    """A small wooden rowboat with two oars resting inside, a coil of rope, a straw mat (no water)."""
+    k.reset()
+    kt = Kit(105)
+    hull("Hull", 2.6, 0.95, 0.42, kt.wood)
+    k.box("Gunwale", (2.2, 0.05, 0.05), (0, -0.46, 0.43), kt.dark, bevel=0.01, segments=1)
+    k.box("Gunwale", (2.2, 0.05, 0.05), (0, 0.46, 0.43), kt.dark, bevel=0.01, segments=1)
+    k.box("Floor", (1.9, 0.6, 0.03), (0, 0, 0.1), kt.light, bevel=0.005, segments=1)
+    for x in (-0.5, 0.45):
+        k.box("Thwart", (0.2, 0.88, 0.05), (x, 0, 0.32), kt.light, bevel=0.012, segments=1)
+    for y in (-0.15, 0.15):
+        k.box("Oar", (1.8, 0.04, 0.03), (0.05, y, 0.37), kt.light, bevel=0.008, rot=(0, 0.04, 0.05 * (1 if y > 0 else -1)), segments=1)
+        k.box("OarBlade", (0.3, 0.12, 0.02), (0.95, y, 0.4), kt.light, bevel=0.01, rot=(0, 0.04, 0), segments=1)
+    k.cyl("RopeCoil", 0.14, 0.06, (-0.85, 0, 0.16), k.mat("Rope", (0.84, 0.74, 0.52)), verts=12)
+    k.box("StrawMat", (0.5, 0.45, 0.02), (-0.05, 0, 0.13), kt.straw[1], bevel=0.005, segments=1)
+    return "boat_rowboat_a"
+
+
+def boat_lantern_boat():
+    """A small wooden spirit boat: a curved prow, a round paper lantern on a pole at the front, a little roof of woven
+    reeds, a gentle glow (night only, the game decides)."""
+    k.reset()
+    kt = Kit(106)
+    hull("Hull", 2.2, 0.8, 0.36, kt.charred, rise=0.35)
+    k.box("Floor", (1.5, 0.5, 0.03), (0, 0, 0.1), kt.light, bevel=0.005, segments=1)
+    for x in (-0.45, 0.25):
+        for y in (-0.3, 0.3):
+            k.cyl("RoofStick", 0.02, 0.7, (x, y, 0.45), kt.bamboo, verts=6)
+    k.box("ReedRoof", (0.9, 0.8, 0.06), (-0.1, 0, 0.82), kt.straw[0], bevel=0.03, rot=(0, 0, 0), segments=2)
+    k.cyl("LanternPole", 0.02, 1.0, (0.85, 0, 0.75), kt.dark, verts=6, rot=(0, 0.35, 0))
+    lantern(kt, "BoatLantern", (1.05, 0, 1.0), scale=0.8, cord=0.1)
+    return "boat_lantern_a"
+
+
+def floating_lantern():
+    """A floating paper lantern (tōrō nagashi): a small square paper lantern on a wooden base, a warm glow."""
+    k.reset()
+    kt = Kit(107)
+    k.box("Base", (0.32, 0.32, 0.06), (0, 0, 0.03), kt.light, bevel=0.012, segments=1)
+    k.box("Paper", (0.24, 0.24, 0.26), (0, 0, 0.19), kt.paper_white, bevel=0.008, segments=1)
+    for x in (-0.12, 0.12):
+        for y in (-0.12, 0.12):
+            k.box("Frame", (0.025, 0.025, 0.28), (x, y, 0.19), kt.dark, bevel=0, segments=1)
+    k.box("Top", (0.28, 0.28, 0.025), (0, 0, 0.33), kt.dark, bevel=0.005, segments=1)
+    return "water_floating_lantern_a"
+
+
+def mooring_post():
+    """A thick wooden mooring post with rope wrapped round it and a small lantern hook."""
+    k.reset()
+    kt = Kit(108)
+    k.cyl("Post", 0.13, 1.6, (0, 0, 0.8 - 0.6), kt.charred, verts=10)
+    k.cyl("PostTop", 0.14, 0.06, (0, 0, 1.0), kt.dark, verts=10)
+    rope = k.mat("Rope", (0.84, 0.74, 0.52))
+    for z in (0.62, 0.7, 0.78):
+        k.cyl("Rope", 0.15, 0.05, (0, 0, z), rope, verts=10)
+    k.box("Hook", (0.2, 0.03, 0.03), (0.12, 0, 0.92), kt.iron, bevel=0.005, segments=1)
+    return "water_mooring_post_a"
+
+
 OBJECTS = {f.__name__: f for f in (
     store_vegetable_lv1, store_vegetable_lv2, store_vegetable_lv3, store_vegetable_lv4,
     store_sweets_lv1, store_sweets_lv2, store_sweets_lv3, store_sweets_lv4,
     store_tea_lv1, store_tea_lv2, store_tea_lv3, store_tea_lv4,
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
-    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set)}
+    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set,
+    tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
+    mooring_post)}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press"):
     for _lv in (1, 2, 3):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))

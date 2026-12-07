@@ -33,7 +33,15 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (M + "nature_willow_a.glb", "TREE", 5.6, 7.0, 0.0),
     (M + "prop_toro_a.glb", "LANTERN", -3.0, -4.4, 0.0),
     (W + "prop_andon_a.glb", "LANTERN", 3.2, 9.6, 0.0),
+    (W + "tree_sakura_a.glb", "TREE", -9.9, -4.4, 0.0),
+    (W + "tree_pine_a.glb", "TREE", 11.6, 7.6, 30.0),
+    (W + "nature_rocks_a.glb", "DECORATION", 5.9, 8.6, 0.0),
+    (W + "nature_rocks_a.glb", "DECORATION", -12.2, 3.0, 140.0),
 ]
+for x, z in ((-12.6, -10.2), (-9.0, -11.2), (-5.2, -11.0), (6.4, -11.0), (10.2, -10.4)):  # the bamboo grove at the top
+    PIECES.append((W + "nature_bamboo_a.glb", "TREE", x, z, x * 10))
+for z in (-1.2, 0.9, 3.0):  # the tea terrace east of the stream
+    PIECES.append((W + "nature_tea_row_a.glb", "DECORATION", 8.6, z, 0.0))
 for x in (-8.6, -4.7):  # six fields in two columns
     for z in (-1.6, 1.0, 3.6):
         PIECES.append((M + "field_plot_a.glb", "FIELD", x, z, 0.0))

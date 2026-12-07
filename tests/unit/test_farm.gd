@@ -4,7 +4,9 @@ extends "res://tests/test_case.gd"
 
 const LAYOUT: String = "res://data/farm/farm_base.tres"
 const OBJECTS: Array[String] = ["farm_farmhouse", "farm_kura_storehouse", "farm_water_wheel", "farm_well", "farm_signpost",
-	"farm_paddy_a", "farm_terrace_wall_a", "farm_debris_a"]
+	"farm_paddy_a", "farm_terrace_wall_a", "farm_debris_a", "tree_sakura_a", "tree_pine_a", "nature_bamboo_a",
+	"nature_tea_row_a", "nature_rocks_a", "boat_rowboat_a", "boat_lantern_a", "water_floating_lantern_a",
+	"water_mooring_post_a"]
 
 
 func test_every_farm_object_exists() -> void:

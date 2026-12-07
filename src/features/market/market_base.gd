@@ -40,6 +40,10 @@ func _ready() -> void:
 
 func _build_place() -> Array[Vector3]:
 	_build_river()
+	var river := RiverLife.new()
+	river.name = "RiverLife"
+	river.market = self
+	add_child(river)
 	return []
 
 

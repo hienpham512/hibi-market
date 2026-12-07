@@ -53,3 +53,18 @@ Branch `feature/phase-c-objects`.
 - No badges, welcome-back card or saved views on the switch yet (Milestone 2 with the game systems).
 - The farm cat and dog walk the yard's few points; they don't sleep at night.
 
+
+## Batch 3 (checkpoint C3): nature and water
+- **Objects**: `tree_sakura_a`, `tree_pine_a`, `nature_bamboo_a`, `nature_tea_row_a`, `nature_rocks_a`,
+  `boat_rowboat_a`, `boat_lantern_a`, `water_floating_lantern_a`, `water_mooring_post_a` (0.2–1.9k tris). New
+  cards: `sakura_a/b`, `pine_a`, `bamboo_a`, `tea_a` (the leaf painter with a palette).
+- **Placed**: at the market a sakura by the gate, a pine at the east end, bamboo behind the stores, rocks, a
+  rowboat moored at the river steps with its post; RiverLife: twelve floating lanterns drifting downstream from
+  golden hour through the night and a spirit lantern boat gliding along at night. At the farm a bamboo grove along
+  the top, a sakura by the farmhouse, a pine, three tea rows on the terrace east of the stream, rocks.
+- **Shots**: `docs/screenshots/nature_water_sheet.jpg`, and the market / places folders again.
+
+## Honest gaps (batch 3)
+- Not built yet from the C3 list: maple, persimmon and yuzu trees, hydrangea, mossy stones, the ferry, merchant
+  boat and yakatabune, lotus, the net rack, the pier end (they are not in the MVP; next batches).
+- Floating lanterns and the boat glow but cast no light (the 8-light cap); the boat has no wake.

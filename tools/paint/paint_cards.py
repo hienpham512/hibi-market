@@ -117,9 +117,12 @@ def leaf_flicks(c, m, colour, rnd, count, size):
         c.shade(c.mask(lambda d: d.polygon(poly, fill=255)), colour, rim=0.1)
 
 
-def leaves(name, seed, size=512):
+def leaves(name, seed, size=512, palette=None):
     """A leaf cluster card for a tree crown: back, middle and sunlit front
-    masses, flicks at the edge, dappled sun spots."""
+    masses, flicks at the edge, dappled sun spots. `palette`: (back, mid, front, sun) for other foliage (sakura
+    blossom, pine needles, bamboo, tea); the keyaki's greens otherwise."""
+    LEAF_BACK, LEAF_MID, LEAF_FRONT, LEAF_SUN = palette or (globals()["LEAF_BACK"], globals()["LEAF_MID"],
+                                                            globals()["LEAF_FRONT"], globals()["LEAF_SUN"])
     rnd = random.Random(seed)
     c = Canvas(size)
     s = c.w
@@ -1296,6 +1299,11 @@ CARDS = {
     "leaves_a": lambda: leaves("leaves_a", 11),
     "leaves_b": lambda: leaves("leaves_b", 23),
     "leaves_c": lambda: leaves("leaves_c", 37),
+    "sakura_a": lambda: leaves("sakura_a", 51, palette=((226, 150, 170), (244, 184, 198), (252, 214, 222), (255, 238, 240))),
+    "sakura_b": lambda: leaves("sakura_b", 53, palette=((214, 140, 162), (240, 176, 192), (250, 206, 216), (255, 236, 238))),
+    "pine_a": lambda: leaves("pine_a", 61, palette=((46, 86, 64), (62, 110, 76), (88, 136, 88), (150, 180, 110))),
+    "bamboo_a": lambda: leaves("bamboo_a", 71, palette=((104, 150, 70), (134, 176, 84), (170, 202, 106), (214, 226, 140))),
+    "tea_a": lambda: leaves("tea_a", 81, palette=((52, 96, 56), (68, 120, 64), (96, 148, 78), (160, 196, 110))),
     "daikon": lambda: daikon("daikon", 5),
     "noren_indigo": lambda: noren("noren_indigo"),
     "grass_tuft": lambda: grass_blades("grass_tuft", 3),
