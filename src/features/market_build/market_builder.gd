@@ -361,7 +361,7 @@ func _make_ghost(d: BuildPieceData, keep_turn: bool) -> void:
 	_clear_ghost()
 	if not keep_turn and d.ground:
 		turn = 0
-	var scene := load(d.models[0]) as PackedScene
+	var scene := load(d.models[0]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
 	if scene != null:
 		_ghost = scene.instantiate()
 		market().add_child(_ghost)

@@ -22,6 +22,14 @@ uniform int street_count = 0;
 // 3 cobbles. The plaza's paving: plaza_kind.
 uniform int street_kinds[32];
 uniform int plaza_kind = 0;
+// Painted paths from the market's grid (D75, the owner: "square tiles look unnatural"): a coverage map smoothed by the
+// game (soft rounded outlines) and a kind map (0 earth, 1 stone, 2 brick, 3 cobbles, 4 gravel, 5 plaza stones), over
+// path_rect (x, z, width, depth in metres).
+uniform bool use_path_map = false;
+uniform sampler2D path_cover : filter_linear, repeat_disable;
+uniform sampler2D path_kind : filter_nearest, repeat_disable;
+uniform vec4 path_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec3 gravel_colour : source_color = vec3(0.80, 0.77, 0.70);
 uniform vec3 stone_colour : source_color = vec3(0.80, 0.78, 0.72);
 uniform vec3 brick_colour : source_color = vec3(0.74, 0.46, 0.36);
 uniform vec3 grout_colour : source_color = vec3(0.56, 0.52, 0.46);
@@ -81,6 +89,20 @@ vec3 paving(int kind, vec2 p, vec3 earth_colour) {
 		vec3 cobble = mix(stone_colour * 0.92, vec3(0.70, 0.66, 0.60), c.z);
 		return mix(cobble, earth_colour * 0.8, gap);
 	}
+	if (kind == 4) {
+		vec3 c = cells(p * 7.0);
+		float pebble = smoothstep(0.32, 0.18, c.x);
+		vec3 g = gravel_colour * (0.92 + 0.16 * hash31(vec3(floor(p * 7.0), 3.0)));
+		return mix(g, mix(stone_colour * 0.9, vec3(0.66, 0.63, 0.58), c.z), pebble * 0.7);
+	}
+	if (kind == 5) {
+		vec2 b = p / vec2(1.0, 1.0);
+		b.x += step(1.0, mod(floor(b.y), 2.0)) * 0.5;
+		vec2 f = fract(b);
+		float joint = 1.0 - smoothstep(0.0, 0.05, min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)));
+		vec3 slab = stone_colour * (0.95 + 0.12 * hash31(vec3(floor(b), 5.0)));
+		return mix(slab, grout_colour, joint * 0.8);
+	}
 	return earth_colour;
 }
 
@@ -115,9 +137,24 @@ void fragment() {
 		if (here > 0.5 && street_kinds[i] != 0) { kind = street_kinds[i]; }
 		in_plaza = max(in_plaza, here);
 	}
+	float path_edge = 0.0;
+	if (use_path_map) {
+		vec2 uv = (p.xz - path_rect.xy) / path_rect.zw;
+		if (uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) {
+			float cover = texture(path_cover, uv).r;
+			float wob = (fbm(p * 1.3) - 0.5) * 0.22 + (fbm(p * 4.0) - 0.5) * 0.06;
+			float here = smoothstep(0.40, 0.52, cover + wob);
+			path_edge = here * (1.0 - smoothstep(0.52, 0.66, cover + wob));
+			vec2 jitter = vec2(fbm(p * 0.9) - 0.5, fbm(p * 0.9 + 7.0) - 0.5) * (1.6 / path_rect.zw);
+			int pk = int(round(texture(path_kind, uv + jitter).r * 15.0)) - 1;
+			if (here > 0.3 && pk >= 0) { kind = pk; }
+			in_plaza = max(in_plaza, here);
+		}
+	}
 	vec3 ground = mix(earth_dark, earth, smoothstep(0.3, 0.7, fbm(p * 0.6)));
 	ground *= painted_variation(p, 0.04, 3.0);
 	ground = paving(kind, p.xz, ground);
+	ground *= 1.0 - path_edge * 0.18;  // (a soft darker rim where the path meets the grass)
 	vec3 colour = mix(grass, ground, in_plaza);
 	if (terrain) {
 		float h = p.y;

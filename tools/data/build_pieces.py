@@ -19,13 +19,13 @@ def lv(base, n):
 # id, name, category, (w, d), models, cost, unlock, cells, extra (dict)
 P = [
     # ground and path tiles (paths are where people walk)
-    ("dirt_path", "Dirt path", "GROUND", (1, 1), [W + "tile_dirt_a.glb"], 2, 1, [LAND, SHORE], dict(walkable=True, ground=True, icon="dirt_path")),
-    ("stone_path", "Stone path", "GROUND", (1, 1), [W + "tile_stone_a.glb"], 5, 1, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_stone_a")),
-    ("cobbles", "Cobbles", "GROUND", (1, 1), [W + "tile_cobble_a.glb"], 5, 2, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_cobble_a")),
-    ("brick_path", "Brick path", "GROUND", (1, 1), [W + "tile_brick_a.glb"], 6, 3, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_brick_a")),
-    ("plaza", "Plaza paving", "GROUND", (1, 1), [W + "tile_stone_a.glb"], 6, 2, [LAND], dict(walkable=True, ground=True, icon="catalog_tile_stone_a")),
-    ("gravel_garden", "Gravel garden", "GROUND", (1, 1), [W + "tile_gravel_a.glb"], 4, 1, [LAND], dict(ground=True, atmosphere=1, icon="catalog_tile_gravel_a")),
-    ("grass", "Grass", "GROUND", (1, 1), [W + "tile_grass_a.glb"], 3, 1, [LAND], dict(ground=True, atmosphere=1, icon="catalog_tile_grass_a")),
+    ("dirt_path", "Dirt path", "GROUND", (1, 1), [W + "tile_dirt_a.glb"], 2, 1, [LAND, SHORE], dict(walkable=True, ground=True, icon="dirt_path", paint=0)),
+    ("stone_path", "Stone path", "GROUND", (1, 1), [W + "tile_stone_a.glb"], 5, 1, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_stone_a", paint=1)),
+    ("cobbles", "Cobbles", "GROUND", (1, 1), [W + "tile_cobble_a.glb"], 5, 2, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_cobble_a", paint=3)),
+    ("brick_path", "Brick path", "GROUND", (1, 1), [W + "tile_brick_a.glb"], 6, 3, [LAND, SHORE], dict(walkable=True, ground=True, icon="catalog_tile_brick_a", paint=2)),
+    ("plaza", "Plaza paving", "GROUND", (1, 1), [W + "tile_stone_a.glb"], 6, 2, [LAND], dict(walkable=True, ground=True, icon="catalog_tile_stone_a", paint=5)),
+    ("gravel_garden", "Gravel garden", "GROUND", (1, 1), [W + "tile_gravel_a.glb"], 4, 1, [LAND], dict(ground=True, atmosphere=1, icon="catalog_tile_gravel_a", paint=4)),
+    ("grass", "Grass", "GROUND", (1, 1), [W + "tile_grass_a.glb"], 3, 1, [LAND], dict(ground=True, atmosphere=1, icon="catalog_tile_grass_a", paint=-2)),
     # water-edge tiles: only on shore and shallow water, and touching land
     ("boardwalk", "Boardwalk", "WATER_EDGE", (1, 1), [W + "tile_wood_a.glb"], 6, 1, [LAND, SHORE, SHALLOW], dict(walkable=True, ground=True, on_water=True, icon="catalog_tile_wood_a")),
     ("stepping_stones", "Stepping stones", "WATER_EDGE", (1, 1), [W + "stepping_stones_a.glb"], 4, 1, [SHORE, SHALLOW], dict(walkable=True, on_water=True, icon="catalog_stepping_stones_a")),
@@ -79,7 +79,7 @@ P = [
     ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(fixed=True, icon="catalog_shrine_mini_a")),
     ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
     ("old_bridge", "The old bridge", "RUIN", (2, 5), [W + "hero_arched_bridge.glb"], 0, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, fixed=True, icon="bridge")),
-    ("old_road", "The old road", "RUIN", (1, 1), [W + "tile_dirt_a.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, ground=True, fixed=True, icon="road")),
+    ("old_road", "The old road", "RUIN", (1, 1), [W + "tile_dirt_a.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, ground=True, fixed=True, icon="road", paint=0)),
 ]
 
 TWO = {"well": (2, 2), "koi_pond_a": (2, 2), "pavilion": (3, 3), "flowerbed": (1, 1)}

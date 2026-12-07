@@ -670,3 +670,12 @@ available at the player's level; a 24-minute day sends a record of income and sp
 Hibi Town; new game → name the market and farm → optional tutorial. `docs/game-flow.md` rewritten as v3 (keeps the
 story, D75 building, D74 waters and decoration draw, D76 icons). Changes v2's "nothing lost on expiry" to hearts and
 return chance. (Owner, written by Claude in chat.)
+
+## D80 — Paths painted into the ground, not square tiles (7 Dec)
+The owner: "the tiles are square, it looks unnatural; any option like Oboro?" (Oboro not looked at, D24.) Of three
+options offered (paint the paths into the ground, smart tile shapes, free-drawn paths) the owner chose painting.
+The grid stays for building and walking; ground pieces with a paint kind (BuildPieceData.paint: earth, stone, brick,
+cobbles, gravel, plaza stones; grass keeps the natural grass) draw no model: MarketWorld builds a coverage map (one
+pixel a cell, smoothed up for soft round outlines) and a kind map, and the ground shader paints them with a gentle
+wobble, rounded corners, joined surfaces and a soft darker rim. Boardwalks, piers and bridges stay as models.
+Before/after: docs/screenshots/build/paths_before_after.jpg.

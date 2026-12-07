@@ -15,3 +15,4 @@ cells = PackedStringArray("land", "shore")
 walkable = true
 ground = true
 icon = "catalog_tile_cobble_a"
+paint = 3

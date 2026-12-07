@@ -35,6 +35,9 @@ var _grass_cells: Dictionary = {}  # cell -> [instance indexes] under it
 var _grass: MultiMesh
 var _grass_saved: Dictionary = {}  # instance -> its transform while hidden
 var _blue: ShaderMaterial
+var _paths_dirty: bool = true
+## The path map's resolution: pixels per grid cell (the coverage is smoothed up from one pixel a cell).
+const PATH_PX: int = 6
 
 
 ## A new save's market: the ruins and the road placed, the starter pieces given.
@@ -130,6 +133,10 @@ func _spawn(p: Dictionary) -> void:
 		_slots[uid] = slot
 		nodes[uid] = market.building_nodes[slot.id]
 		return
+	if d.paint != -1:  # (painted into the ground: no model; the path map draws it)
+		nodes[uid] = null
+		_paths_dirty = true
+		return
 	var scene := load(d.models[0]) as PackedScene
 	if scene == null:
 		return
@@ -156,6 +163,9 @@ func _spawn(p: Dictionary) -> void:
 
 
 func _despawn(uid: String) -> void:
+	var gone: Dictionary = grid.pieces.get(uid, {})
+	if not gone.is_empty() and (gone.data as BuildPieceData).paint != -1:
+		_paths_dirty = true
 	grid.remove(uid)
 	if _slots.has(uid):
 		market.layout.buildings.erase(_slots[uid])
@@ -195,6 +205,8 @@ func refresh_network() -> void:
 	market.layout.walk_points = net[0]
 	market.layout.walk_links = net[1]
 	market.layout._links_cache.clear()
+	if _paths_dirty:
+		_paint_paths()
 	if market.town_folk == null and not market.layout.walk_points.is_empty():
 		market.town_folk = TownFolk.new()
 		market.town_folk.name = "TownFolk"
@@ -233,6 +245,45 @@ func _hide_grass() -> void:
 			if not _grass_saved.has(i):
 				_grass_saved[i] = _grass.get_instance_transform(int(i))
 				_grass.set_instance_transform(int(i), Transform3D(Basis().scaled(Vector3.ONE * 0.0001), _grass_saved[i].origin))
+
+
+## The painted paths: a coverage map (one pixel a cell, smoothed up so the outlines are soft and round) and a kind map
+## (one pixel a cell, spread one cell outward so the soft edges know their paving), handed to the ground shader.
+func _paint_paths() -> void:
+	_paths_dirty = false
+	var w: int = MarketGrid.SIZE.x
+	var h: int = MarketGrid.SIZE.y
+	var cover := Image.create_empty(w, h, false, Image.FORMAT_L8)
+	var kinds := Image.create_empty(w, h, false, Image.FORMAT_L8)
+	cover.fill(Color.BLACK)
+	kinds.fill(Color.BLACK)
+	var painted: Dictionary = {}
+	for c: Vector2i in grid.ground_at:
+		var p: Dictionary = grid.pieces.get(grid.ground_at[c], {})
+		if p.is_empty() or bool(p.bp):
+			continue
+		var k: int = (p.data as BuildPieceData).paint
+		if k >= 0:
+			painted[c] = k
+			cover.set_pixel(c.x, c.y, Color.WHITE)
+	for c: Vector2i in painted:  # (the kind, and one ring around it for the soft edges)
+		for dy: int in range(-1, 2):
+			for dx: int in range(-1, 2):
+				var n: Vector2i = c + Vector2i(dx, dy)
+				if grid.inside(n) and (n == c or not painted.has(n)):
+					kinds.set_pixel(n.x, n.y, Color8((int(painted[c]) + 1) * 17, 0, 0))
+	var smooth: Image = cover.duplicate()
+	smooth.resize(w * PATH_PX, h * PATH_PX, Image.INTERPOLATE_CUBIC)
+	var softer: Image = smooth.duplicate()  # (once more down and up: rounder corners, softer outlines)
+	softer.resize(w * 2, h * 2, Image.INTERPOLATE_BILINEAR)
+	softer.resize(w * PATH_PX, h * PATH_PX, Image.INTERPOLATE_CUBIC)
+	var mat: ShaderMaterial = market.ground_material
+	if mat == null:
+		return
+	mat.set_shader_parameter(&"use_path_map", true)
+	mat.set_shader_parameter(&"path_cover", ImageTexture.create_from_image(softer))
+	mat.set_shader_parameter(&"path_kind", ImageTexture.create_from_image(kinds))
+	mat.set_shader_parameter(&"path_rect", Vector4(MarketGrid.ORIGIN.x, MarketGrid.ORIGIN.y, w * MarketGrid.CELL, h * MarketGrid.CELL))
 
 
 ## The uid standing on a cell (objects first, then the ground tile), "" if none.

@@ -33,6 +33,9 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 @export var fixed: bool = false
 ## Lifted to the water's surface (piers, boardwalks, boat stalls over water).
 @export var on_water: bool = false
+## Painted into the ground instead of a model (the owner: "square tiles look unnatural"): the ground shader's paving
+## kind (0 earth, 1 stone, 2 brick, 3 cobbles, 4 gravel, 5 plaza stones); -2 natural grass (nothing drawn); -1 a model.
+@export var paint: int = -1
 
 
 ## The footprint's cells for a turn (0..3, 90° steps), with `at` its first corner.

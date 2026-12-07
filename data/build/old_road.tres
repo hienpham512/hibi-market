@@ -16,3 +16,4 @@ walkable = true
 ground = true
 fixed = true
 icon = "road"
+paint = 0
