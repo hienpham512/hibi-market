@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FarmItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm_store/farm_item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"fertilizer"
+display_name = "Fertilizer"
+icon = "fertilizer"
+price = 12
+unlock_level = 2
+effect = 0
+amount = 0.5

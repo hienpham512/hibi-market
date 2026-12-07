@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "昨日より %+d"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
+
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
+
+msgid "%d each"
+msgstr "1つ%d"
 
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
@@ -26,6 +32,9 @@ msgstr "%sの畑"
 
 msgid "%s Market"
 msgstr "%sの市"
+
+msgid "%s in hand: move over growing crops."
+msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
 msgid "%s is built!"
 msgstr "%sが建ちました！"
@@ -119,6 +128,9 @@ msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来るかな？"
+
+msgid "Animals"
+msgstr "動物"
 
 msgid "Any day, afternoons"
 msgstr "どの日でも、午後"
@@ -270,11 +282,17 @@ msgstr "建物"
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
 
+msgid "Built"
+msgstr "建設済み"
+
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
+
+msgid "Buy seeds"
+msgstr "種を買う"
 
 msgid "Buy this land first."
 msgstr "まずこの土地を買いましょう。"
@@ -477,6 +495,9 @@ msgstr "カモ"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
+
 msgid "Edging stones"
 msgstr "縁石"
 
@@ -507,11 +528,29 @@ msgstr "うちわと凧"
 msgid "Farm"
 msgstr "畑"
 
+msgid "Farm store"
+msgstr "農園の店"
+
+msgid "Farming items"
+msgstr "農具・資材"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
 msgid "Fern pot"
 msgstr "シダの鉢"
+
+msgid "Fertilizer"
+msgstr "肥料"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "肥料は育っている作物に使います。"
+
+msgid "Fertilizer: grows faster"
+msgstr "肥料：早く育つ"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "肥料：手に持って育つ作物の上を動かすと、残り時間が半分になります。"
 
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
@@ -617,6 +656,9 @@ msgstr "緑茶"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
+
+msgid "Grows faster!"
+msgstr "早く育つ！"
 
 msgid "H hides this menu"
 msgstr "H でこのメニューを隠す"
@@ -1083,6 +1125,12 @@ msgstr "受けた注文はありません。注文の吹き出しがあるお客
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
+msgid "No seeds for this plot"
+msgstr "この畑に植える種がありません"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "種がもうありません。農園の店で買いましょう。"
+
 msgid "Noodle house"
 msgstr "麺処"
 
@@ -1100,9 +1148,6 @@ msgstr "ふつう"
 
 msgid "Not enough money"
 msgstr "お金が足りません"
-
-msgid "Not enough money for more %s seeds."
-msgstr "%sの種を買うお金が足りません。"
 
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
@@ -1181,6 +1226,9 @@ msgstr "注文"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "注文：%d件届け、%d件時間切れ"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "%sの種がなくなりました。たまの店にあります。"
 
 msgid "Outside the map"
 msgstr "地図の外です"
@@ -1281,6 +1329,9 @@ msgstr "プリン"
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
 
+msgid "Queue %d/%d"
+msgstr "予約 %d/%d"
+
 msgid "Quit"
 msgstr "おわる"
 
@@ -1377,6 +1428,15 @@ msgstr "セーブしてタイトルへ"
 msgid "Seeds"
 msgstr "種"
 
+msgid "Seeds: packets of %d"
+msgstr "種：%d袋ずつ"
+
+msgid "Sell"
+msgstr "売る"
+
+msgid "Sell 1"
+msgstr "1つ売る"
+
 msgid "Sell 25 goods"
 msgstr "品物を25個売る"
 
@@ -1388,6 +1448,12 @@ msgstr "品物を300個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
+
+msgid "Sell all (%d)"
+msgstr "全部売る（%d）"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "余った品を売る（注文のほうが高く売れます）"
 
 msgid "Senbei"
 msgstr "せんべい"
@@ -1457,6 +1523,12 @@ msgstr "雪見灯籠"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "来てくれたか。おばあさんの畑が君を待っていたよ。"
+
+msgid "Sold %d %s: +%d銭"
+msgstr "%d個の%sを売りました：+%d銭"
+
+msgid "Sold at the farm store"
+msgstr "農園の店での売り上げ"
 
 msgid "Something is already built here."
 msgstr "ここにはもう建物があります。"
@@ -1584,6 +1656,9 @@ msgstr "たこ焼き屋台"
 msgid "Tama"
 msgstr "珠"
 
+msgid "Tama's farm store"
+msgstr "たまの農園の店"
+
 msgid "Tama-neko"
 msgstr "玉猫"
 
@@ -1644,6 +1719,9 @@ msgstr "古い道"
 msgid "The old temple"
 msgstr "古いお寺"
 
+msgid "The storehouse is empty."
+msgstr "蔵は空っぽです。"
+
 msgid "The tea house"
 msgstr "茶屋"
 
@@ -1658,6 +1736,9 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 
 msgid "The town has one already."
 msgstr "町にはもうあります。"
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
 
 msgid "This is our name"
 msgstr "この名前にする"
@@ -1694,6 +1775,9 @@ msgstr "間に合いませんでした。注文は時間切れです。"
 
 msgid "Too steep"
 msgstr "急すぎます"
+
+msgid "Top level"
+msgstr "最高レベル"
 
 msgid "Toshi"
 msgstr "俊"
@@ -1826,6 +1910,9 @@ msgstr "木の柵"
 
 msgid "Workshop levels (preview)"
 msgstr "工房のレベル（プレビュー）"
+
+msgid "Workshops"
+msgstr "工房"
 
 msgid "Yakitori stall"
 msgstr "焼き鳥屋台"

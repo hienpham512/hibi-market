@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "어제보다 %+d"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
+
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
+
+msgid "%d each"
+msgstr "개당 %d"
 
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
@@ -26,6 +32,9 @@ msgstr "%s 농장"
 
 msgid "%s Market"
 msgstr "%s 시장"
+
+msgid "%s in hand: move over growing crops."
+msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 
 msgid "%s is built!"
 msgstr "%s 완성!"
@@ -119,6 +128,9 @@ msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누�
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "축제는 계속돼요! 계속 기르고, 계속 지어요. 다음엔 누가 올까요?"
+
+msgid "Animals"
+msgstr "동물"
 
 msgid "Any day, afternoons"
 msgstr "어느 날이든, 오후"
@@ -270,11 +282,17 @@ msgstr "건물"
 msgid "Buildings can be moved, not stored."
 msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
 
+msgid "Built"
+msgstr "건설됨"
+
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
+
+msgid "Buy seeds"
+msgstr "씨앗 사기"
 
 msgid "Buy this land first."
 msgstr "먼저 이 땅을 사세요."
@@ -477,6 +495,9 @@ msgstr "오리"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
+
 msgid "Edging stones"
 msgstr "경계석"
 
@@ -507,11 +528,29 @@ msgstr "부채와 연"
 msgid "Farm"
 msgstr "밭"
 
+msgid "Farm store"
+msgstr "농장 가게"
+
+msgid "Farming items"
+msgstr "농사 용품"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
 msgid "Fern pot"
 msgstr "고사리 화분"
+
+msgid "Fertilizer"
+msgstr "비료"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "비료는 자라는 작물에 써요."
+
+msgid "Fertilizer: grows faster"
+msgstr "비료: 더 빨리 자라요"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "비료: 들고 자라는 작물 위로 움직이면 남은 시간이 절반으로 줄어요."
 
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
@@ -617,6 +656,9 @@ msgstr "녹차"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
+
+msgid "Grows faster!"
+msgstr "더 빨리 자라요!"
 
 msgid "H hides this menu"
 msgstr "H 키로 이 메뉴 숨기기"
@@ -1083,6 +1125,12 @@ msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭�
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
+msgid "No seeds for this plot"
+msgstr "이 밭에 심을 씨앗이 없어요"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
+
 msgid "Noodle house"
 msgstr "국숫집"
 
@@ -1100,9 +1148,6 @@ msgstr "보통"
 
 msgid "Not enough money"
 msgstr "돈이 부족해요"
-
-msgid "Not enough money for more %s seeds."
-msgstr "%s 씨앗을 더 살 돈이 부족해요."
 
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
@@ -1181,6 +1226,9 @@ msgstr "주문"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "주문: %d 배달, %d 시간 초과"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
 
 msgid "Outside the map"
 msgstr "지도 밖이에요"
@@ -1281,6 +1329,9 @@ msgstr "푸딩"
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
 
+msgid "Queue %d/%d"
+msgstr "대기열 %d/%d"
+
 msgid "Quit"
 msgstr "종료"
 
@@ -1377,6 +1428,15 @@ msgstr "저장하고 타이틀로"
 msgid "Seeds"
 msgstr "씨앗"
 
+msgid "Seeds: packets of %d"
+msgstr "씨앗: %d봉지 묶음"
+
+msgid "Sell"
+msgstr "팔기"
+
+msgid "Sell 1"
+msgstr "1개 팔기"
+
 msgid "Sell 25 goods"
 msgstr "물건 25개 팔기"
 
@@ -1388,6 +1448,12 @@ msgstr "물건 300개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
+
+msgid "Sell all (%d)"
+msgstr "모두 팔기 (%d)"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "남는 물건 팔기 (주문이 더 비싸게 팔려요)"
 
 msgid "Senbei"
 msgstr "센베이"
@@ -1457,6 +1523,12 @@ msgstr "눈 구경 석등"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
+
+msgid "Sold %d %s: +%d銭"
+msgstr "%d개 %s 판매: +%d銭"
+
+msgid "Sold at the farm store"
+msgstr "농장 가게 판매"
 
 msgid "Something is already built here."
 msgstr "여기에는 이미 건물이 있어요."
@@ -1584,6 +1656,9 @@ msgstr "타코야키 노점"
 msgid "Tama"
 msgstr "타마"
 
+msgid "Tama's farm store"
+msgstr "타마의 농장 가게"
+
 msgid "Tama-neko"
 msgstr "타마네코"
 
@@ -1644,6 +1719,9 @@ msgstr "옛길"
 msgid "The old temple"
 msgstr "옛 절"
 
+msgid "The storehouse is empty."
+msgstr "창고가 비었어요."
+
 msgid "The tea house"
 msgstr "찻집"
 
@@ -1658,6 +1736,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
 
 msgid "This is our name"
 msgstr "이 이름으로 할래요"
@@ -1694,6 +1775,9 @@ msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
+
+msgid "Top level"
+msgstr "최고 레벨"
 
 msgid "Toshi"
 msgstr "토시"
@@ -1826,6 +1910,9 @@ msgstr "나무 울타리"
 
 msgid "Workshop levels (preview)"
 msgstr "공방 레벨 (미리보기)"
+
+msgid "Workshops"
+msgstr "공방"
 
 msgid "Yakitori stall"
 msgstr "야키토리 노점"

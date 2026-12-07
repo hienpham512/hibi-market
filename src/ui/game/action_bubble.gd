@@ -114,12 +114,16 @@ func header(icon_id: String, text: String) -> void:
 
 
 ## A round picture button in the current row.
+## `keep_open`: for actions done several times in a row (queueing a workshop's jobs); otherwise the bubble closes.
 func action(icon_id: String, tip: String, do: Callable, enabled: bool = true, badge: String = "",
-		button_kind: StringName = &"default", size: float = 52.0) -> Button:
+		button_kind: StringName = &"default", size: float = 52.0, keep_open: bool = false) -> Button:
 	var b: Button = Icons.round_button(icon_id, tip, size, button_kind, badge)
 	b.disabled = not enabled
 	b.pressed.connect(func() -> void:  # (an action done: the bubble closes, the action's own feedback plays)
-		close()
+		if keep_open:
+			_refresh = 0.15
+		else:
+			close()
 		do.call())
 	_ensure_row().add_child(Icons.captioned(b, tip, maxf(size + 10.0, 56.0)))
 	return b

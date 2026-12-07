@@ -15,6 +15,7 @@ func _setup() -> void:
 	game = GameState.new()
 	game.saving = false
 	game.load_data()
+	game.seeds = {"rice": 9, "daikon": 9, "cabbage": 9}
 	game.coins = 100
 	backend = LocalBackend.new()
 	MarketRules.new(game).register(backend)
@@ -27,7 +28,7 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 func test_the_whole_loop() -> void:
 	_setup()
 	assert_true(_ask(&"plant", {"field": "farm:1", "crop": "rice", "paddy": true}).accepted, "rice goes in a paddy")
-	assert_eq(game.coins, 99, "the seed is paid")
+	assert_eq(int(game.seeds.rice), 8, "a seed packet is used")
 	assert_eq(_ask(&"plant", {"field": "farm:1", "crop": "rice", "paddy": true}).error, &"field_busy", "one crop a field")
 	assert_eq(_ask(&"plant", {"field": "farm:2", "crop": "rice", "paddy": false}).error, &"wrong_plot", "no rice in a field")
 	assert_eq(_ask(&"harvest", {"field": "farm:1"}).error, &"not_ready", "not before it has grown")

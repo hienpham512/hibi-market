@@ -38,6 +38,8 @@ func _ready() -> void:
 	menu.levels_text = tr("Workshop levels (preview)")
 	menu.show_book = false
 	add_child(menu)
+	if building_nodes.has(&"farm_store"):  # (Tama's store at the gate: its name over it)
+		show_sign(tr("Tama's farm store"), building_nodes[&"farm_store"] as Node3D, 3.3)
 
 
 func _process(delta: float) -> void:

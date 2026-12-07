@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "比昨天 %+d"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
+
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
+
+msgid "%d each"
+msgstr "每个 %d"
 
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
@@ -26,6 +32,9 @@ msgstr "%s农场"
 
 msgid "%s Market"
 msgstr "%s市集"
+
+msgid "%s in hand: move over growing crops."
+msgstr "手里拿着%s：在生长中的作物上移动。"
 
 msgid "%s is built!"
 msgstr "%s建好了！"
@@ -119,6 +128,9 @@ msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁呢？"
+
+msgid "Animals"
+msgstr "动物"
 
 msgid "Any day, afternoons"
 msgstr "任何日子的下午"
@@ -270,11 +282,17 @@ msgstr "建筑"
 msgid "Buildings can be moved, not stored."
 msgstr "建筑可以移动，但不能收起。"
 
+msgid "Built"
+msgstr "已建"
+
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
 
 msgid "Buy it in the shop first."
 msgstr "请先在商店购买。"
+
+msgid "Buy seeds"
+msgstr "买种子"
 
 msgid "Buy this land first."
 msgstr "请先买下这块地。"
@@ -477,6 +495,9 @@ msgstr "鸭子"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "每升一级：队列多一格，工作更快。"
+
 msgid "Edging stones"
 msgstr "路缘石"
 
@@ -507,11 +528,29 @@ msgstr "团扇与风筝"
 msgid "Farm"
 msgstr "农田"
 
+msgid "Farm store"
+msgstr "农场商店"
+
+msgid "Farming items"
+msgstr "农用品"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
 msgid "Fern pot"
 msgstr "蕨类盆栽"
+
+msgid "Fertilizer"
+msgstr "肥料"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "肥料用于生长中的作物。"
+
+msgid "Fertilizer: grows faster"
+msgstr "肥料：长得更快"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "肥料：拿着在生长中的作物上移动，每次减去剩余时间的一半。"
 
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
@@ -617,6 +656,9 @@ msgstr "绿茶"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
+
+msgid "Grows faster!"
+msgstr "长得更快！"
 
 msgid "H hides this menu"
 msgstr "按 H 隐藏此菜单"
@@ -1083,6 +1125,12 @@ msgstr "还没有接单：点击头上有订单气泡的客人。"
 msgid "No room on the shelves, or nothing to stock."
 msgstr "货架没位置了，或者没有可上架的东西。"
 
+msgid "No seeds for this plot"
+msgstr "没有适合这块地的种子"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "没有种子了：去农场商店再买。"
+
 msgid "Noodle house"
 msgstr "面馆"
 
@@ -1100,9 +1148,6 @@ msgstr "正常"
 
 msgid "Not enough money"
 msgstr "钱不够"
-
-msgid "Not enough money for more %s seeds."
-msgstr "钱不够再买%s种子了。"
 
 msgid "Not enough money yet."
 msgstr "钱还不够。"
@@ -1181,6 +1226,9 @@ msgstr "订单"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "订单：交付 %d，超时 %d"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "%s种子用完了：阿珠的商店还有。"
 
 msgid "Outside the map"
 msgstr "在地图外"
@@ -1281,6 +1329,9 @@ msgstr "布丁"
 msgid "Put it back (Esc)"
 msgstr "放回 (Esc)"
 
+msgid "Queue %d/%d"
+msgstr "队列 %d/%d"
+
 msgid "Quit"
 msgstr "退出"
 
@@ -1377,6 +1428,15 @@ msgstr "保存并返回标题"
 msgid "Seeds"
 msgstr "种子"
 
+msgid "Seeds: packets of %d"
+msgstr "种子：每份 %d 包"
+
+msgid "Sell"
+msgstr "出售"
+
+msgid "Sell 1"
+msgstr "卖 1 个"
+
 msgid "Sell 25 goods"
 msgstr "卖出 25 件商品"
 
@@ -1388,6 +1448,12 @@ msgstr "卖出 300 件商品"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
+
+msgid "Sell all (%d)"
+msgstr "全部卖出（%d）"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "出售多余物品（订单总是更赚）"
 
 msgid "Senbei"
 msgstr "仙贝"
@@ -1457,6 +1523,12 @@ msgstr "雪见灯笼"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "你来了。你奶奶的农田一直在等你。"
+
+msgid "Sold %d %s: +%d銭"
+msgstr "卖出 %d 个%s：+%d銭"
+
+msgid "Sold at the farm store"
+msgstr "农场商店售出"
 
 msgid "Something is already built here."
 msgstr "这里已经有建筑了。"
@@ -1584,6 +1656,9 @@ msgstr "章鱼烧摊"
 msgid "Tama"
 msgstr "珠"
 
+msgid "Tama's farm store"
+msgstr "阿珠的农场商店"
+
 msgid "Tama-neko"
 msgstr "玉猫"
 
@@ -1644,6 +1719,9 @@ msgstr "旧路"
 msgid "The old temple"
 msgstr "旧寺庙"
 
+msgid "The storehouse is empty."
+msgstr "仓库是空的。"
+
 msgid "The tea house"
 msgstr "茶屋"
 
@@ -1658,6 +1736,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "工坊队列已满：先领取或升级。"
 
 msgid "This is our name"
 msgstr "就用这个名字"
@@ -1694,6 +1775,9 @@ msgstr "太晚了：订单已超时。"
 
 msgid "Too steep"
 msgstr "太陡了"
+
+msgid "Top level"
+msgstr "最高级"
 
 msgid "Toshi"
 msgstr "俊"
@@ -1826,6 +1910,9 @@ msgstr "木栅栏"
 
 msgid "Workshop levels (preview)"
 msgstr "工坊等级（预览）"
+
+msgid "Workshops"
+msgstr "工坊"
 
 msgid "Yakitori stall"
 msgstr "烤鸡串摊"

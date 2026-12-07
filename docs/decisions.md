@@ -755,3 +755,21 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   count or unlocking level; it opens when build mode starts, Tab opens it again); **More tools** holds blueprint mode,
   build all blueprints, copy, paste, the overlay and the night preview; while placing, a small chip shows the piece,
   its price and how to place it. The long help line is gone.
+
+## D86 — Phase 4a of game flow v3: Tama's farm store, seed packets, fertilizer, workshop queues (8 Dec)
+- **Tama's farm store** stands at the farm gate (a stall with her name over it; `farm_store` in the farm layout).
+  Click it: a window with tabs — **Seeds** (every crop, packets of 5, locked ones show their level), **Farming items**
+  (fertilizer, data/farm_items), **Animals** (the coop and the barn), **Workshops** (their upgrades), **Decorations**,
+  **Sell** (surplus at the base price; "orders always pay more"). Buying seeds or an item closes the store and puts
+  it in hand (D85); selling keeps it open (several goods in a row).
+- **Seed packets** (GameState.seeds): planting uses a packet (request plant refuses `no_seeds`); the field's bubble
+  shows the packets owned and **Buy seeds**. New farms start with daikon 6, rice 4, cabbage 4; old saves get the same.
+  Seed spending moves to the store (on the day's record).
+- **Fertilizer** (12銭, level 2): held and moved over growing crops (or from the field's bubble); each use takes
+  away half of the crop's time left (request use_farm_item).
+- **Workshop queues** (Hibi Town's factories): a workshop holds 1 + its level jobs; each queued job starts when the
+  one before it ends, collected or not; Collect takes every finished job at once. The workshop's bubble shows the
+  queue ("Queue 2/3" and what waits) and stays open while recipes are queued (the one exception to D85's
+  "an action closes its pop-up").
+- **Next, phase 4b:** the orchard (fruit trees and bushes, first fruit then regrow), gathering spots, animals fed and
+  collected like Hibi Town's ranch; the store's Trees tab comes with the orchard.

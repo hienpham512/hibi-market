@@ -16,6 +16,9 @@ const SAVE_EVERY: float = 20.0
 const ITEMS: String = "res://data/items"
 const RECIPES: String = "res://data/recipes"
 const TOWN: String = "res://data/town"
+const FARM_ITEMS: String = "res://data/farm_items"
+## A new farm's seed packets (and an old save's, from before the farm store).
+const STARTER_SEEDS: Dictionary = {"daikon": 6, "rice": 4, "cabbage": 4}
 
 var coins: int = 80
 var fox: int = 0
@@ -23,7 +26,10 @@ var xp: int = 0
 var level: int = 1
 var storehouse: Dictionary = {}       # item id -> count
 var fields: Dictionary = {}           # field key -> {crop, planted_at}
-var crafting: Dictionary = {}         # workshop id -> {recipe, start, seconds}
+var crafting: Dictionary = {}         # workshop id -> {recipe, start, seconds}: the job at the front
+var queues: Dictionary = {}           # workshop id -> [{recipe, start, seconds}]: the jobs after it, each starting as the one before ends
+var seeds: Dictionary = {}            # crop id -> seed packets (bought at the farm store; one per planting)
+var farm_items: Dictionary = {}       # farm item id -> count (fertilizer…)
 var stock: Dictionary = {}            # store id -> {item id -> count}
 var building_levels: Dictionary = {}  # "place:building id" -> level
 var decor_owned: Dictionary = {}      # model path -> count
@@ -70,6 +76,7 @@ var rules: RefCounted                 # its MarketRules (registered on the Backe
 var items: Dictionary = {}            # id -> ItemData
 var recipes: Dictionary = {}          # id -> RecipeData
 var town_types: Dictionary = {}       # id -> TownBuildingData
+var farm_item_types: Dictionary = {}  # id -> FarmItemData
 var _save_in: float = SAVE_EVERY
 var saving: bool = true
 
@@ -91,6 +98,10 @@ func load_data() -> void:
 		var r := load(RECIPES.path_join(file)) as RecipeData
 		if r != null:
 			recipes[r.id] = r
+	for file: String in ResourceLoader.list_directory(FARM_ITEMS):
+		var f := load(FARM_ITEMS.path_join(file)) as FarmItemData
+		if f != null:
+			farm_item_types[f.id] = f
 
 
 func _process(delta: float) -> void:
@@ -251,7 +262,7 @@ func notify() -> void:
 
 func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
-		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
+		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
@@ -269,6 +280,9 @@ func from_dict(d: Dictionary) -> void:
 	storehouse = _ints(d.get("storehouse", {}))
 	fields = d.get("fields", {})
 	crafting = d.get("crafting", {})
+	queues = d.get("queues", {})
+	seeds = _ints(d.get("seeds", STARTER_SEEDS))  # (a save from before the farm store: a starter pack)
+	farm_items = _ints(d.get("farm_items", {}))
 	stock = {}
 	for store: String in (d.get("stock", {}) as Dictionary):
 		stock[store] = _ints(d.stock[store])

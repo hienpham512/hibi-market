@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "%+d par rapport à hier"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
+
 msgid "%d blueprints built"
 msgstr "%d plans construits"
+
+msgid "%d each"
+msgstr "%d pièce"
 
 msgid "%d of %d pasted"
 msgstr "%d sur %d collés"
@@ -26,6 +32,9 @@ msgstr "Ferme de %s"
 
 msgid "%s Market"
 msgstr "Marché de %s"
+
+msgid "%s in hand: move over growing crops."
+msgstr "%s en main : passez sur les cultures qui poussent."
 
 msgid "%s is built!"
 msgstr "%s est construit !"
@@ -119,6 +128,9 @@ msgstr "Et ce terrain vide à côté, où était la confiserie... quelqu'un devr
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "Et la fête continue ! Continuez à cultiver, à bâtir. Qui sait qui viendra ensuite ?"
+
+msgid "Animals"
+msgstr "Animaux"
 
 msgid "Any day, afternoons"
 msgstr "N'importe quel jour, l'après-midi"
@@ -270,11 +282,17 @@ msgstr "Bâtiments"
 msgid "Buildings can be moved, not stored."
 msgstr "Les bâtiments se déplacent, mais ne se rangent pas."
 
+msgid "Built"
+msgstr "Construit"
+
 msgid "Buy and clear the land"
 msgstr "Acheter et défricher"
 
 msgid "Buy it in the shop first."
 msgstr "Achetez-le d'abord à la boutique."
+
+msgid "Buy seeds"
+msgstr "Acheter des graines"
 
 msgid "Buy this land first."
 msgstr "Achetez d'abord ce terrain."
@@ -477,6 +495,9 @@ msgstr "Canards"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Crépuscule : les lanternes s'allument, les esprits viendront bientôt au marché."
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "Chaque niveau : une place de plus dans la file et un travail plus rapide."
+
 msgid "Edging stones"
 msgstr "Bordures en pierre"
 
@@ -507,11 +528,29 @@ msgstr "Éventails et cerfs-volants"
 msgid "Farm"
 msgstr "Ferme"
 
+msgid "Farm store"
+msgstr "Boutique de la ferme"
+
+msgid "Farming items"
+msgstr "Articles agricoles"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Produits préférés trouvés : %d/%d"
 
 msgid "Fern pot"
 msgstr "Pot de fougère"
+
+msgid "Fertilizer"
+msgstr "Engrais"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "L'engrais s'utilise sur une culture qui pousse."
+
+msgid "Fertilizer: grows faster"
+msgstr "Engrais : pousse plus vite"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "Engrais : tenez-le et passez sur les cultures ; chaque usage retire la moitié du temps restant."
 
 msgid "Festival days and shrine decorations"
 msgstr "Les jours de fête et les décorations de sanctuaire"
@@ -617,6 +656,9 @@ msgstr "Thé vert"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultivez du thé et torréfiez-le à la ferme, et je rouvrirai la maison de thé."
+
+msgid "Grows faster!"
+msgstr "Pousse plus vite !"
 
 msgid "H hides this menu"
 msgstr "H masque ce menu"
@@ -1083,6 +1125,12 @@ msgstr "Aucune commande prise : cliquez sur un client avec une bulle de commande
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Plus de place sur les étagères, ou rien à mettre en rayon."
 
+msgid "No seeds for this plot"
+msgstr "Pas de graines pour cette parcelle"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "Plus de graines : achetez-en à la boutique de la ferme."
+
 msgid "Noodle house"
 msgstr "Maison de nouilles"
 
@@ -1100,9 +1148,6 @@ msgstr "Normal"
 
 msgid "Not enough money"
 msgstr "Pas assez d'argent"
-
-msgid "Not enough money for more %s seeds."
-msgstr "Pas assez d'argent pour d'autres graines de %s."
 
 msgid "Not enough money yet."
 msgstr "Pas encore assez d'argent."
@@ -1181,6 +1226,9 @@ msgstr "Commandes"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "Commandes : %d livrées, %d expirées"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "Plus de graines de %s : la boutique de Tama en a."
 
 msgid "Outside the map"
 msgstr "Hors de la carte"
@@ -1281,6 +1329,9 @@ msgstr "Purin"
 msgid "Put it back (Esc)"
 msgstr "Reposer (Échap)"
 
+msgid "Queue %d/%d"
+msgstr "File %d/%d"
+
 msgid "Quit"
 msgstr "Quitter"
 
@@ -1377,6 +1428,15 @@ msgstr "Sauvegarder et revenir au titre"
 msgid "Seeds"
 msgstr "Graines"
 
+msgid "Seeds: packets of %d"
+msgstr "Graines : sachets de %d"
+
+msgid "Sell"
+msgstr "Vendre"
+
+msgid "Sell 1"
+msgstr "Vendre 1"
+
 msgid "Sell 25 goods"
 msgstr "Vendre 25 articles"
 
@@ -1388,6 +1448,12 @@ msgstr "Vendre 300 articles"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
+
+msgid "Sell all (%d)"
+msgstr "Tout vendre (%d)"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "Vendre le surplus (les commandes paient toujours plus)"
 
 msgid "Senbei"
 msgstr "Senbei"
@@ -1457,6 +1523,12 @@ msgstr "Lanterne de neige"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Vous voilà. La ferme de votre grand-mère vous attendait."
+
+msgid "Sold %d %s: +%d銭"
+msgstr "%d %s vendus : +%d銭"
+
+msgid "Sold at the farm store"
+msgstr "Vendu à la boutique de la ferme"
 
 msgid "Something is already built here."
 msgstr "Il y a déjà quelque chose ici."
@@ -1584,6 +1656,9 @@ msgstr "Étal de takoyaki"
 msgid "Tama"
 msgstr "Tama"
 
+msgid "Tama's farm store"
+msgstr "La boutique de Tama"
+
 msgid "Tama-neko"
 msgstr "Tama-neko"
 
@@ -1644,6 +1719,9 @@ msgstr "La vieille route"
 msgid "The old temple"
 msgstr "Le vieux temple"
 
+msgid "The storehouse is empty."
+msgstr "L'entrepôt est vide."
+
 msgid "The tea house"
 msgstr "La maison de thé"
 
@@ -1658,6 +1736,9 @@ msgstr "Depuis la fin de la fête des lanternes, la ville en bas s'est tue. Les 
 
 msgid "The town has one already."
 msgstr "La ville en a déjà un."
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "La file de l'atelier est pleine : récupérez d'abord ou améliorez-le."
 
 msgid "This is our name"
 msgstr "Ce sera notre nom"
@@ -1694,6 +1775,9 @@ msgstr "Trop tard : cette commande a expiré."
 
 msgid "Too steep"
 msgstr "Trop raide"
+
+msgid "Top level"
+msgstr "Niveau max"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -1826,6 +1910,9 @@ msgstr "Clôture en bois"
 
 msgid "Workshop levels (preview)"
 msgstr "Niveaux des ateliers (aperçu)"
+
+msgid "Workshops"
+msgstr "Ateliers"
 
 msgid "Yakitori stall"
 msgstr "Étal de yakitori"

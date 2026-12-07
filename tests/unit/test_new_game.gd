@@ -32,6 +32,7 @@ func test_the_tutorial_grows_in_seconds() -> void:
 	var game := GameState.new()
 	game.saving = false
 	game.load_data()
+	game.seeds = {"rice": 9, "daikon": 9, "cabbage": 9}
 	game.coins = 100
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)

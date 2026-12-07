@@ -118,3 +118,5 @@ Where things stand, for the next session. Keep this current.
 - **The owner's fixes of 8 Dec (D85) on `feature/ui-fixes-popups-farm-build`**: pop-ups one at a time and closing
   after actions, cards after animations, farming by hovering with a seed or the sickle in hand, build mode's slim bar
   and catalogue window. `docs/progress/ui-fixes-popups-farm-build.md`. Next: phase 4 (farm store, the farm).
+- **Phase 4a (D86) on `feature/v3-phase4-farm-store`**: Tama's farm store, seed packets, fertilizer, workshop
+  queues. `docs/progress/v3-phase4a-farm-store.md`. Next: phase 4b (orchard, gathering, animals).

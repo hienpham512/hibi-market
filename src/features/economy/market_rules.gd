@@ -13,6 +13,10 @@ extends RefCounted
 ##   upgrade {key, level, max}        coins (and kitsunebi from level 2) for the next level
 ##   buy_decor {model, cost}          a decoration or stall into the player's inventory
 ##   use_decor {model} / store_decor {model}   placed from / back into the inventory
+##   buy_seeds {crop, count}          seed packets at the farm store (unlocked crops); planting uses one
+##   buy_farm_item {item, count}      fertilizer and other farming items
+##   use_farm_item {item, field}      fertilizer on a growing crop: part of its remaining time gone
+##   sell_goods {item, count}         surplus from the storehouse at its base price (orders always pay more)
 ##   take_order {who}                 a customer's offered order into a free slot; its patience ring starts
 ##   decline_order {who}              "not today": the offer goes, nothing lost
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
@@ -39,7 +43,8 @@ func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
-			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders"]:
+			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
+			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -65,10 +70,9 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
 		return _no(&"land_not_bought")
-	if game.coins < crop.seed_cost:
-		return _no(&"not_enough_coins")
-	game.coins -= crop.seed_cost
-	game.spend("seeds", crop.seed_cost)
+	if int(game.seeds.get(String(crop.id), 0)) <= 0:  # (a seed packet from the farm store, game-flow v3 section 7)
+		return _no(&"no_seeds")
+	game.seeds[String(crop.id)] = int(game.seeds[String(crop.id)]) - 1
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
 	return _ok()
@@ -111,8 +115,9 @@ func _craft(r: BackendRequest) -> BackendResult:
 	var recipe: RecipeData = game.recipes.get(StringName(r.payload.get("recipe", ""))) as RecipeData
 	if recipe == null or String(recipe.workshop) != ws:
 		return _no(&"bad_request")
-	if game.crafting.has(ws):
-		return _no(&"workshop_busy")
+	var at_level: int = int(r.payload.get("level", 1))
+	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
+		return _no(&"queue_full")
 	if recipe.unlock_level > game.level:
 		return _no(&"locked")
 	for item: Variant in recipe.inputs:
@@ -120,9 +125,27 @@ func _craft(r: BackendRequest) -> BackendResult:
 			return _no(&"missing_ingredients")
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
-	game.crafting[ws] = {"recipe": String(recipe.id), "start": game.now(),
-		"seconds": 4 if game.tutorial_active else craft_seconds(recipe, int(r.payload.get("level", 1)))}
+	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
+		"seconds": 4 if game.tutorial_active else craft_seconds(recipe, at_level)}
+	if not game.crafting.has(ws):
+		game.crafting[ws] = job
+	else:  # (queued: it starts when the job before it ends, collected or not: Hibi Town's factories)
+		var queue: Array = game.queues.get(ws, [])
+		var last: Dictionary = queue.back() if not queue.is_empty() else game.crafting[ws]
+		job["start"] = maxi(game.now(), int(last.start) + int(last.seconds))
+		queue.append(job)
+		game.queues[ws] = queue
 	return _ok()
+
+
+## How many jobs a workshop holds at once (the one working and those waiting): more with each level.
+static func queue_size(at_level: int) -> int:
+	return 1 + at_level
+
+
+## Jobs waiting behind the front one.
+static func queued(state: GameState, ws: String) -> Array:
+	return state.queues.get(ws, [])
 
 
 ## How far a workshop's work has got (0..1), -1 when idle.
@@ -137,15 +160,25 @@ func _collect(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
 	if craft_progress(game, ws) < 1.0:
 		return _no(&"not_ready")
-	var recipe: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
-	game.crafting.erase(ws)
-	game.add_item(recipe.output, recipe.output_count)
-	var product: ItemData = game.items.get(recipe.output) as ItemData
-	game.add_xp(product.xp * 2 if product != null else 2)
-	game.record(&"collect")
-	game.record(StringName("make_" + String(recipe.output)))
+	var recipe: RecipeData = null
+	var made: int = 0
+	while craft_progress(game, ws) >= 1.0:  # (every finished job: the front one, then each queued one already done)
+		recipe = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
+		game.add_item(recipe.output, recipe.output_count)
+		made += recipe.output_count
+		var product: ItemData = game.items.get(recipe.output) as ItemData
+		game.add_xp(product.xp * 2 if product != null else 2)
+		game.record(&"collect")
+		game.record(StringName("make_" + String(recipe.output)))
+		var queue: Array = game.queues.get(ws, [])
+		if queue.is_empty():
+			game.crafting.erase(ws)
+			game.queues.erase(ws)
+		else:
+			game.crafting[ws] = queue.pop_front()
+			game.queues[ws] = queue
 	var out := _ok()
-	out.data = {"item": String(recipe.output), "count": recipe.output_count}
+	out.data = {"item": String(recipe.output), "count": made}
 	return out
 
 
@@ -767,4 +800,74 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 		gone.append(who)
 	var out := _ok()
 	out.data = {"gone": gone}
+	return out
+
+
+# --- the farm store (game-flow.md v3 section 7) -----------------------------------------------------------------------
+
+func _buy_seeds(r: BackendRequest) -> BackendResult:
+	var crop: ItemData = game.items.get(StringName(r.payload.get("crop", ""))) as ItemData
+	var n: int = int(r.payload.get("count", 1))
+	if crop == null or crop.kind != ItemData.Kind.CROP or n <= 0 or n > 50:
+		return _no(&"bad_request")
+	if crop.unlock_level > game.level:
+		return _no(&"locked")
+	var cost: int = crop.seed_cost * n
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.spend("seeds", cost)
+	game.seeds[String(crop.id)] = int(game.seeds.get(String(crop.id), 0)) + n
+	var out := _ok()
+	out.data = {"crop": String(crop.id), "count": n, "have": int(game.seeds[String(crop.id)])}
+	return out
+
+
+func _buy_farm_item(r: BackendRequest) -> BackendResult:
+	var item: FarmItemData = game.farm_item_types.get(StringName(r.payload.get("item", ""))) as FarmItemData
+	var n: int = int(r.payload.get("count", 1))
+	if item == null or n <= 0 or n > 50:
+		return _no(&"bad_request")
+	if item.unlock_level > game.level:
+		return _no(&"locked")
+	if game.coins < item.price * n:
+		return _no(&"not_enough_coins")
+	game.coins -= item.price * n
+	game.spend("farm_items", item.price * n)
+	game.farm_items[String(item.id)] = int(game.farm_items.get(String(item.id), 0)) + n
+	var out := _ok()
+	out.data = {"item": String(item.id), "have": int(game.farm_items[String(item.id)])}
+	return out
+
+
+func _use_farm_item(r: BackendRequest) -> BackendResult:
+	var item: FarmItemData = game.farm_item_types.get(StringName(r.payload.get("item", ""))) as FarmItemData
+	var field := String(r.payload.get("field", ""))
+	if item == null or int(game.farm_items.get(String(item.id), 0)) <= 0:
+		return _no(&"bad_request")
+	var g: float = growth(game, field)
+	if g < 0.0 or g >= 1.0:
+		return _no(&"not_growing")
+	var crop: ItemData = game.items.get(StringName(game.fields[field].crop)) as ItemData
+	var left: float = (1.0 - g) * crop.grow_seconds
+	game.fields[field]["planted_at"] = int(game.fields[field].planted_at) - int(round(left * item.amount))
+	game.farm_items[String(item.id)] = int(game.farm_items[String(item.id)]) - 1
+	var out := _ok()
+	out.data = {"growth": growth(game, field), "have": int(game.farm_items[String(item.id)])}
+	return out
+
+
+func _sell_goods(r: BackendRequest) -> BackendResult:
+	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
+	var n: int = int(r.payload.get("count", 1))
+	if item == null or n <= 0:
+		return _no(&"bad_request")
+	if game.count(item.id) < n:
+		return _no(&"missing_ingredients")
+	game.add_item(item.id, -n)
+	var paid: int = item.price * n
+	game.coins += paid
+	game.earn("farm_sales", paid)
+	var out := _ok()
+	out.data = {"item": String(item.id), "count": n, "paid": paid}
 	return out

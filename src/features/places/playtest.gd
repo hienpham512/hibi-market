@@ -56,6 +56,8 @@ func run(on: Places, to_folder: String) -> void:
 	play.open_field(farm, fields[0], farm.layout.pieces[fields[0]])
 	await _wait(0.6)
 	await _shot("t03_field_panel")
+	for crop_id: String in ["daikon", "cabbage", "rice"]:  # (seed packets from Tama's farm store, game-flow v3 section 7)
+		await play.ask(&"buy_seeds", {"crop": crop_id, "count": 10})
 	for i: int in fields:
 		var paddy: bool = farm.layout.pieces[i].kind == PlacePiece.Kind.PADDY
 		var crop: StringName = &"rice" if paddy else (&"daikon" if i % 2 == 0 else &"rice")

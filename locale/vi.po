@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "%+d so với hôm qua"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
+
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
+
+msgid "%d each"
+msgstr "%d mỗi món"
 
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
@@ -26,6 +32,9 @@ msgstr "Trang trại %s"
 
 msgid "%s Market"
 msgstr "Chợ %s"
+
+msgid "%s in hand: move over growing crops."
+msgstr "Đang cầm %s: rê qua cây đang lớn."
 
 msgid "%s is built!"
 msgstr "Đã xây xong %s!"
@@ -119,6 +128,9 @@ msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày x
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "Và lễ hội vẫn tiếp tục! Cứ trồng, cứ xây. Ai biết ai sẽ đến tiếp theo?"
+
+msgid "Animals"
+msgstr "Vật nuôi"
 
 msgid "Any day, afternoons"
 msgstr "Bất kỳ ngày nào, buổi chiều"
@@ -270,11 +282,17 @@ msgstr "Công trình"
 msgid "Buildings can be moved, not stored."
 msgstr "Công trình có thể di chuyển, không cất được."
 
+msgid "Built"
+msgstr "Đã xây"
+
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
 
 msgid "Buy it in the shop first."
 msgstr "Hãy mua ở cửa hàng trước."
+
+msgid "Buy seeds"
+msgstr "Mua hạt giống"
 
 msgid "Buy this land first."
 msgstr "Hãy mua mảnh đất này trước."
@@ -477,6 +495,9 @@ msgstr "Vịt"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
+
 msgid "Edging stones"
 msgstr "Đá viền"
 
@@ -507,11 +528,29 @@ msgstr "Quạt và diều"
 msgid "Farm"
 msgstr "Trang trại"
 
+msgid "Farm store"
+msgstr "Cửa hàng trang trại"
+
+msgid "Farming items"
+msgstr "Đồ làm nông"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
 msgid "Fern pot"
 msgstr "Chậu dương xỉ"
+
+msgid "Fertilizer"
+msgstr "Phân bón"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "Phân bón dùng cho cây đang lớn."
+
+msgid "Fertilizer: grows faster"
+msgstr "Phân bón: lớn nhanh hơn"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "Phân bón: cầm và rê qua cây; mỗi lần dùng bớt một nửa thời gian còn lại."
 
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
@@ -617,6 +656,9 @@ msgstr "Trà xanh"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
+
+msgid "Grows faster!"
+msgstr "Lớn nhanh hơn!"
 
 msgid "H hides this menu"
 msgstr "Nhấn H để ẩn menu này"
@@ -1083,6 +1125,12 @@ msgstr "Chưa nhận đơn nào: bấm vào khách có bong bóng đơn hàng."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
 
+msgid "No seeds for this plot"
+msgstr "Không có hạt cho ô này"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
+
 msgid "Noodle house"
 msgstr "Quán mì"
 
@@ -1100,9 +1148,6 @@ msgstr "Bình thường"
 
 msgid "Not enough money"
 msgstr "Không đủ tiền"
-
-msgid "Not enough money for more %s seeds."
-msgstr "Không đủ tiền mua thêm hạt %s."
 
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
@@ -1181,6 +1226,9 @@ msgstr "Đơn hàng"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "Đơn: giao %d, hết giờ %d"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "Hết hạt %s: cửa hàng của Tama còn."
 
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
@@ -1281,6 +1329,9 @@ msgstr "Bánh flan"
 msgid "Put it back (Esc)"
 msgstr "Cất lại (Esc)"
 
+msgid "Queue %d/%d"
+msgstr "Hàng chờ %d/%d"
+
 msgid "Quit"
 msgstr "Thoát"
 
@@ -1377,6 +1428,15 @@ msgstr "Lưu và về màn hình chính"
 msgid "Seeds"
 msgstr "Hạt giống"
 
+msgid "Seeds: packets of %d"
+msgstr "Hạt giống: gói %d"
+
+msgid "Sell"
+msgstr "Bán"
+
+msgid "Sell 1"
+msgstr "Bán 1"
+
 msgid "Sell 25 goods"
 msgstr "Bán 25 món"
 
@@ -1388,6 +1448,12 @@ msgstr "Bán 300 món"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
+
+msgid "Sell all (%d)"
+msgstr "Bán hết (%d)"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "Bán đồ dư (đơn hàng luôn trả nhiều hơn)"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
@@ -1457,6 +1523,12 @@ msgstr "Đèn ngắm tuyết"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Cháu đến rồi. Trang trại của bà vẫn đang chờ cháu."
+
+msgid "Sold %d %s: +%d銭"
+msgstr "Đã bán %d %s: +%d銭"
+
+msgid "Sold at the farm store"
+msgstr "Bán ở cửa hàng trang trại"
 
 msgid "Something is already built here."
 msgstr "Ở đây đã có công trình."
@@ -1584,6 +1656,9 @@ msgstr "Sạp takoyaki"
 msgid "Tama"
 msgstr "Tama"
 
+msgid "Tama's farm store"
+msgstr "Cửa hàng của Tama"
+
 msgid "Tama-neko"
 msgstr "Tama-neko"
 
@@ -1644,6 +1719,9 @@ msgstr "Con đường cũ"
 msgid "The old temple"
 msgstr "Ngôi chùa cũ"
 
+msgid "The storehouse is empty."
+msgstr "Kho trống."
+
 msgid "The tea house"
 msgstr "Quán trà"
 
@@ -1658,6 +1736,9 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."
 
 msgid "This is our name"
 msgstr "Đây là tên của chúng ta"
@@ -1694,6 +1775,9 @@ msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
+
+msgid "Top level"
+msgstr "Cấp cao nhất"
 
 msgid "Toshi"
 msgstr "Toshi"
@@ -1826,6 +1910,9 @@ msgstr "Hàng rào gỗ"
 
 msgid "Workshop levels (preview)"
 msgstr "Cấp xưởng (xem trước)"
+
+msgid "Workshops"
+msgstr "Xưởng"
 
 msgid "Yakitori stall"
 msgstr "Sạp yakitori"

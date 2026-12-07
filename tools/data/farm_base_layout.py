@@ -26,6 +26,7 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("tofu_press", "Tofu press", -10.0, 11.0, 0.0, 1, [f"{W}ws_tofu_press_lv{n}.glb" for n in (1, 2, 3)]),
     ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
     ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),
+    ("farm_store", "Farm store", 27.0, 15.6, 0.0, 1, [W + "store_vegetable_lv1.glb"]),  # Tama's (game-flow v3 section 7)
 ]
 FIELD_COLS = [-31.0, -27.2, -23.4, -19.6, -15.8, -12.0]
 FIELD_ROWS = [-8.0, -5.2, -2.4, 0.4]

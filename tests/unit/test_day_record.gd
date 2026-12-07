@@ -16,12 +16,13 @@ func test_requests_write_the_ledger() -> void:
 	var game := GameState.new()
 	game.saving = false
 	game.load_data()
+	game.seeds = {"rice": 9, "daikon": 9, "cabbage": 9}
 	game.today = DayRecord.fresh(5)
 	game.coins = 500
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
-	backend.submit(BackendRequest.new(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false, "ordinal": 0}))
-	var seed_cost: int = (game.items[&"daikon"] as ItemData).seed_cost
+	backend.submit(BackendRequest.new(&"buy_seeds", {"crop": "daikon", "count": 5}))
+	var seed_cost: int = (game.items[&"daikon"] as ItemData).seed_cost * 5
 	assert_eq(int(game.today.spending.seeds), seed_cost, "seeds bought are spending")
 	game.stock["s1"] = {"daikon": 3}
 	backend.submit(BackendRequest.new(&"sell", {"store": "s1", "item": "daikon", "night": false, "spend": 1.0}))

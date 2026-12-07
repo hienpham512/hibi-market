@@ -25,9 +25,9 @@ func test_farm_layout_is_the_big_farm() -> void:
 	var ids: Array[StringName] = []
 	for slot: BuildingSlot in layout.buildings:
 		ids.append(slot.id)
-		if not MarketRules.FARM_BUILD.has(String(slot.id)):
+		if not MarketRules.FARM_BUILD.has(String(slot.id)) and slot.id != &"farm_store":  # (the store: one stand)
 			assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
-	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"chicken_coop", &"cow_barn"] as Array[StringName],
+	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"chicken_coop", &"cow_barn", &"farm_store"] as Array[StringName],
 		"the three workshops, the coop and the barn (game-flow.md 3)")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.OPEN_PLOTS + MarketRules.LAND_BLOCKS.size() * 4,
 		"the big field: the open plots and the land to buy")
@@ -43,7 +43,7 @@ func test_farm_hands_have_their_rounds() -> void:
 	life.farm = farm
 	assert_eq(life.spots_for("fields").size(), 24, "Hiro tends every field")
 	assert_eq(life.spots_for("paddies").size(), 8, "Ume works the paddies from both ends")
-	assert_eq(life.spots_for("workshops").size(), 5, "Tama goes between the farm's buildings")
+	assert_eq(life.spots_for("workshops").size(), 6, "Tama goes between the farm's buildings (and her store)")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
 	for spot: Dictionary in life.spots_for("workshops"):
 		assert_true((spot.go as Vector3).z > (spot.face as Vector3).z, "a workshop is worked from its front")

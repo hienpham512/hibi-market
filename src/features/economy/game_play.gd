@@ -620,7 +620,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_field(p, int(hit.index), piece)
 		return
 	var slot: BuildingSlot = hit.slot
-	if p is FarmBase and slot.has_meta(&"site"):
+	if p is FarmBase and slot.id == &"farm_store":
+		open_farm_store()
+	elif p is FarmBase and slot.has_meta(&"site"):
 		open_farm_site(p, slot)
 	elif p is FarmBase:
 		open_workshop(p, slot)
@@ -673,6 +675,12 @@ func _reason(error: StringName) -> String:
 			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
+		&"no_seeds":
+			return tr("No seeds left: buy more at the farm store.")
+		&"queue_full":
+			return tr("The workshop's queue is full: collect first or upgrade it.")
+		&"not_growing":
+			return tr("Fertilizer works on a growing crop.")
 		&"no_order_slot":
 			return tr("All order slots are full: deliver one first.")
 		&"order_ran_out":
@@ -692,17 +700,25 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera,
 		func(b: ActionBubble) -> void:
 			var g: float = MarketRules.growth(game, key)
-			if g < 0.0:  # (empty: the seeds as pictures, each with its price; locked ones grey with their level)
+			if g < 0.0:  # (empty: the seed packets owned, with how many; Buy seeds opens the farm store)
+				var any: bool = false
 				for item: ItemData in _sorted_items(ItemData.Kind.CROP):
-					if item.paddy != paddy:
+					var have: int = int(game.seeds.get(String(item.id), 0))
+					if item.paddy != paddy or have <= 0:
 						continue
-					var locked: bool = item.unlock_level > game.level
-					b.action(String(item.id), "%s · %d銭 · %s" % [tr(item.display_name), item.seed_cost, _time(item.grow_seconds)],
+					any = true
+					b.action(String(item.id), "%s · %s" % [tr(item.display_name), _time(item.grow_seconds)],
 						func() -> void:
 							hold(String(item.id))
-							_plant(p, index, item, paddy), not locked and game.coins >= item.seed_cost,
-						("Lv%d" % item.unlock_level) if locked else ("%d" % item.seed_cost), &"default", 46.0)
+							_plant(p, index, item, paddy), true, "×%d" % have, &"default", 46.0)
+				if not any:
+					b.header("seed_bag", tr("No seeds for this plot"))
+				b.action("shop", tr("Buy seeds"), func() -> void: open_farm_store(0), true, "", &"buy", 46.0)
 				return
+			if g < 1.0 and int(game.farm_items.get("fertilizer", 0)) > 0:
+				b.action("fertilizer", tr("Fertilizer: grows faster"), func() -> void:
+					hold("fertilizer")
+					use_held(p, index), true, "×%d" % int(game.farm_items.fertilizer), &"default", 46.0)
 			var crop: ItemData = game.items.get(StringName(game.fields[key].crop)) as ItemData
 			if g < 1.0:
 				b.amounts([[String(crop.id), tr(crop.display_name)]])
@@ -795,7 +811,6 @@ func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
 		"ordinal": field_ordinal(p, index) if not paddy else 0})
 	if r.accepted:
 		_sound(&"knock")
-		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "-%d銭" % crop.seed_cost, Color(0.95, 0.85, 0.7))
 
 
 func _harvest(p: PlaceBase, index: int) -> void:
@@ -813,7 +828,8 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 		func(b: ActionBubble) -> void:
 			b.header("star", "%s  %d" % [tr(slot.display_name), slot.level])
 			var prog: float = MarketRules.craft_progress(game, ws)
-			if prog >= 0.0:
+			var waiting: Array = MarketRules.queued(game, ws)
+			if prog >= 0.0:  # (the job at the front: its progress, or Collect for everything finished)
 				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
 				var out: ItemData = game.items.get(recipe.output) as ItemData
 				if prog < 1.0:
@@ -821,7 +837,16 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 					b.progress(prog, _time(int(ceil((1.0 - prog) * float(game.crafting[ws].seconds)))))
 				else:
 					b.action(String(out.id), tr("Collect"), func() -> void: _collect(p, slot), true, "+%d" % recipe.output_count, &"primary")
-			else:  # (each recipe a picture; its tooltip says what it needs; the badge shows if it can be made now)
+			var used: int = (1 if prog >= 0.0 else 0) + waiting.size()
+			var size: int = MarketRules.queue_size(slot.level)
+			if prog >= 0.0:  # (the queue: what waits, and the free places)
+				var line: Array = [["clock", tr("Queue %d/%d") % [used, size]]]
+				for job: Variant in waiting:
+					var jr: RecipeData = game.recipes.get(StringName((job as Dictionary).recipe)) as RecipeData
+					line.append([String(jr.output), ""])
+				b.amounts(line)
+			if used < size:  # (each recipe a picture; its tooltip says what it needs; the badge shows if it can be made now)
+				b.new_row()
 				for recipe: RecipeData in _recipes_for(ws):
 					var out: ItemData = game.items.get(recipe.output) as ItemData
 					var need: PackedStringArray = []
@@ -833,7 +858,8 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 					var locked: bool = recipe.unlock_level > game.level
 					b.action(String(out.id), "%s ← %s · %s" % [tr(out.display_name), ", ".join(need),
 						_time(MarketRules.craft_seconds(recipe, slot.level))], func() -> void: _craft(p, slot, recipe),
-						have and not locked, ("Lv%d" % recipe.unlock_level) if locked else ("✓" if have else "…"), &"default", 46.0)
+						have and not locked, ("Lv%d" % recipe.unlock_level) if locked else ("✓" if have else "…"), &"default", 46.0,
+						used + 1 < size)
 				_recipe_needs(b, ws)
 			b.new_row()
 			_upgrade_action(b, p, slot))
@@ -1516,20 +1542,30 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 	var g: float = MarketRules.growth(game, field_key(index))
 	if held == "sickle":
 		return g >= 1.0
+	if game.farm_item_types.has(StringName(held)):  # (fertilizer: on a growing crop)
+		return g >= 0.0 and g < 1.0 and int(game.farm_items.get(held, 0)) > 0
 	var crop: ItemData = game.items.get(StringName(held)) as ItemData
 	return crop != null and g < 0.0 and crop.paddy == (piece.kind == PlacePiece.Kind.PADDY) \
-		and crop.unlock_level <= game.level and game.coins >= crop.seed_cost
+		and int(game.seeds.get(held, 0)) > 0
 
 
 func use_held(p: PlaceBase, index: int) -> void:
 	_busy_fields[index] = true
 	if held == "sickle":
 		await _harvest(p, index)
+	elif game.farm_item_types.has(StringName(held)):
+		var item := String(held)
+		var r: BackendResult = await ask(&"use_farm_item", {"item": item, "field": field_key(index)})
+		if r.accepted:
+			_sound(&"chime")
+			p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), tr("Grows faster!"), Color("b8f0a0"))
+			if int(r.data.have) <= 0:
+				empty_hands()
 	else:
 		var crop: ItemData = game.items.get(StringName(held)) as ItemData
 		await _plant(p, index, crop, p.layout.pieces[index].kind == PlacePiece.Kind.PADDY)
-		if game.coins < crop.seed_cost:  # (out of money for this seed: the hands go empty)
-			hud.toast(tr("Not enough money for more %s seeds.") % tr(crop.display_name))
+		if int(game.seeds.get(String(crop.id), 0)) <= 0:  # (out of this seed: the hands go empty)
+			hud.toast(tr("Out of %s seeds: Tama's farm store has more.") % tr(crop.display_name))
 			empty_hands()
 	_busy_fields.erase(index)
 
@@ -1584,10 +1620,194 @@ func _show_held() -> void:
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_held_badge.add_child(words)
 	var pic: TextureRect = _held_badge.get_node("Pic") as TextureRect
-	pic.texture = Icons.line_texture("sickle") if held == "sickle" else Icons.get_icon(held)
+	pic.texture = Icons.line_texture(held) if held == "sickle" or held == "fertilizer" else Icons.get_icon(held)
 	_held_badge.visible = not held.is_empty()
 
 
 func _follow_held() -> void:
 	if _held_badge != null and _held_badge.visible:
 		_held_badge.position = get_viewport().get_mouse_position() + Vector2(18, 14)
+
+
+# --- Tama's farm store (game-flow.md v3 section 7) --------------------------------------------------------------------
+# At the farm gate. Tabs: seeds (every crop unlocked, in packets of 5), farming items (fertilizer), animals (the coop
+# and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
+# an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
+
+const STORE_TABS: Array = [["seed_bag", "Seeds"], ["fertilizer", "Farming items"], ["egg", "Animals"],
+	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
+const _WORDS_STORE: Array = ["Seeds", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
+const SEED_PACK: int = 5
+var _store_tab: int = 0
+
+
+func open_farm_store(tab: int = -1) -> void:
+	if tab >= 0:
+		_store_tab = tab
+	hud.panel.open(tr("Tama's farm store"), _fill_store)
+
+
+func _fill_store(panel: ActionPanel) -> void:
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override(&"separation", 10)
+		var face := TextureRect.new()
+		face.texture = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
+		face.custom_minimum_size = Vector2(46, 46)
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		head.add_child(face)
+		var tabs := HBoxContainer.new()
+		tabs.add_theme_constant_override(&"separation", 6)
+		head.add_child(tabs)
+		for i: int in STORE_TABS.size():
+			var b: Button = Icons.round_button(String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), 40.0,
+				&"primary" if i == _store_tab else &"default")
+			var index: int = i
+			b.pressed.connect(func() -> void: _store_tab = index)
+			tabs.add_child(Icons.captioned(b, tr(String(STORE_TABS[i][1])), 64.0))
+		panel.add_row(head)
+		match _store_tab:
+			0:
+				_store_seeds(panel)
+			1:
+				_store_items(panel)
+			2:
+				_store_animals(panel)
+			3:
+				_store_workshops(panel)
+			4:
+				_store_decor(panel)
+			5:
+				_store_sell(panel)
+
+
+func _store_seeds(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Seeds: packets of %d") % SEED_PACK)
+	var entries: Array = []
+	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		var locked: bool = item.unlock_level > game.level
+		var have: int = int(game.seeds.get(String(item.id), 0))
+		var crop: ItemData = item
+		entries.append([String(item.id), "%s (%d)" % [tr(item.display_name), have], func() -> void: _buy_seeds(crop),
+			not locked and game.coins >= item.seed_cost * SEED_PACK, ("Lv%d" % item.unlock_level) if locked else "%d銭" % (item.seed_cost * SEED_PACK)])
+	panel.grid(entries, 6)
+
+
+func _buy_seeds(crop: ItemData) -> void:
+	var r: BackendResult = await ask(&"buy_seeds", {"crop": String(crop.id), "count": SEED_PACK})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	hud.panel.hide_panel()
+	hold(String(crop.id))
+	hud.toast(tr("%d %s seeds in hand: move over empty plots to plant.") % [int(r.data.have), tr(crop.display_name)])
+
+
+func _store_items(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Farming items"))
+	var entries: Array = []
+	for f: FarmItemData in game.farm_item_types.values():
+		var locked: bool = f.unlock_level > game.level
+		var have: int = int(game.farm_items.get(String(f.id), 0))
+		var item: FarmItemData = f
+		entries.append([f.icon, "%s (%d)" % [tr(f.display_name), have], func() -> void: _buy_item(item),
+			not locked and game.coins >= f.price * 3, ("Lv%d" % f.unlock_level) if locked else "3 · %d銭" % (f.price * 3)])
+	panel.grid(entries, 6)
+	panel.line(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."), UiStyle.MUTED, 9)
+
+
+func _buy_item(f: FarmItemData) -> void:
+	var r: BackendResult = await ask(&"buy_farm_item", {"item": String(f.id), "count": 3})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	hud.panel.hide_panel()
+	hold(String(f.id))
+	hud.toast(tr("%s in hand: move over growing crops.") % tr(f.display_name))
+
+
+func _store_animals(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Animals"))
+	var farm := places.places.get(&"farm") as FarmBase
+	var entries: Array = []
+	for id: String in MarketRules.FARM_BUILD:
+		var spec: Array = MarketRules.FARM_BUILD[id]
+		var icon := "egg" if id == "chicken_coop" else "milk"
+		var name_text: String = tr("Chicken coop" if id == "chicken_coop" else "Cow barn")
+		var built: bool = game.farm_built.has(id)
+		var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null else null
+		entries.append([icon, name_text, func() -> void:
+			hud.panel.hide_panel()
+			if slot != null:
+				await _build_farm(farm, slot),
+			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]),
+			tr("Built") if built else (("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else "%d銭" % int(spec[0]))])
+	panel.grid(entries, 6)
+
+
+func _store_workshops(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Workshops"))
+	var farm := places.places.get(&"farm") as FarmBase
+	if farm == null:
+		return
+	var entries: Array = []
+	for slot: BuildingSlot in farm.layout.buildings:
+		if MarketRules.FARM_BUILD.has(String(slot.id)) or slot.id == &"farm_store":
+			continue
+		var top: bool = slot.level >= slot.levels.size()
+		var cost: Dictionary = GameState.upgrade_cost(slot.level)
+		var ws: BuildingSlot = slot
+		entries.append(["star", "%s  Lv%d" % [tr(slot.display_name), slot.level], func() -> void:
+			hud.panel.hide_panel()
+			await _upgrade(farm, ws),
+			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox),
+			tr("Top level") if top else "%d銭" % int(cost.coins) + ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else "")])
+	panel.grid(entries, 6)
+	panel.line(tr("Each level: one more place in the queue and faster work."), UiStyle.MUTED, 9)
+
+
+func _store_decor(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Decorations"))
+	var entries: Array = []
+	for e: Dictionary in catalog.entries:
+		if String(e.kind) != "decor":
+			continue
+		var locked: bool = int(e.unlock) > game.level
+		entries.append(["catalog_" + String(e.id), tr(String(e.name)), func() -> void: _buy(e),
+			not locked and game.coins >= int(e.cost), ("Lv%d" % int(e.unlock)) if locked else str(int(e.cost))])
+	panel.grid(entries, 6)
+
+
+func _store_sell(panel: ActionPanel) -> void:
+	panel.ribbon(tr("Sell surplus (orders always pay more)"))
+	var any: bool = false
+	for item: ItemData in game.items.values():
+		var n: int = game.count(item.id)
+		if n <= 0:
+			continue
+		any = true
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		row.add_child(Icons.amount(String(item.id), "%s ×%d" % [tr(item.display_name), n], 32.0, UiPanel.TEXT, true))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
+		row.add_child(Icons.amount("coin", tr("%d each") % item.price, 22.0))
+		for amount: int in [1, n]:
+			if amount == n and n == 1:
+				continue
+			var b: Button = UiStyle.night_button(tr("Sell 1") if amount == 1 else tr("Sell all (%d)") % n, 10)
+			var it: ItemData = item
+			var count: int = amount
+			b.pressed.connect(func() -> void: _sell_goods(it, count))
+			row.add_child(b)
+		panel.add_row(row)
+	if not any:
+		panel.line(tr("The storehouse is empty."), UiStyle.MUTED, 10)
+
+
+func _sell_goods(item: ItemData, n: int) -> void:
+	var r: BackendResult = await ask(&"sell_goods", {"item": String(item.id), "count": n})
+	if r.accepted:
+		_sound(&"coin")
+		hud.toast(tr("Sold %d %s: +%d銭") % [n, tr(item.display_name), int(r.data.paid)])

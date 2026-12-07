@@ -9,8 +9,14 @@ msgstr ""
 msgid "%+d against yesterday"
 msgstr "%+d к вчерашнему"
 
+msgid "%d %s seeds in hand: move over empty plots to plant."
+msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
+
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
+
+msgid "%d each"
+msgstr "%d за штуку"
 
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
@@ -26,6 +32,9 @@ msgstr "Ферма %s"
 
 msgid "%s Market"
 msgstr "Рынок %s"
+
+msgid "%s in hand: move over growing crops."
+msgstr "В руке: %s. Ведите над растущими посевами."
 
 msgid "%s is built!"
 msgstr "%s построено!"
@@ -119,6 +128,9 @@ msgstr "А пустой участок рядом, где была кондит�
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "А праздник продолжается! Растите, стройте. Кто знает, кто придёт следующим?"
+
+msgid "Animals"
+msgstr "Животные"
 
 msgid "Any day, afternoons"
 msgstr "В любой день, днём"
@@ -270,11 +282,17 @@ msgstr "Постройки"
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
 
+msgid "Built"
+msgstr "Построено"
+
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
+
+msgid "Buy seeds"
+msgstr "Купить семена"
 
 msgid "Buy this land first."
 msgstr "Сначала купите эту землю."
@@ -477,6 +495,9 @@ msgstr "Утки"
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Сумерки: зажглись фонари, скоро на рынок придут духи."
 
+msgid "Each level: one more place in the queue and faster work."
+msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
+
 msgid "Edging stones"
 msgstr "Бордюрные камни"
 
@@ -507,11 +528,29 @@ msgstr "Веера и воздушные змеи"
 msgid "Farm"
 msgstr "Ферма"
 
+msgid "Farm store"
+msgstr "Фермерская лавка"
+
+msgid "Farming items"
+msgstr "Товары для фермы"
+
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
 msgid "Fern pot"
 msgstr "Горшок с папоротником"
+
+msgid "Fertilizer"
+msgstr "Удобрение"
+
+msgid "Fertilizer works on a growing crop."
+msgstr "Удобрение работает на растущих посевах."
+
+msgid "Fertilizer: grows faster"
+msgstr "Удобрение: растёт быстрее"
+
+msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
+msgstr "Удобрение: ведите над посевами; каждое применение убирает половину оставшегося времени."
 
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
@@ -617,6 +656,9 @@ msgstr "Зелёный чай"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
+
+msgid "Grows faster!"
+msgstr "Растёт быстрее!"
 
 msgid "H hides this menu"
 msgstr "H скрывает это меню"
@@ -1083,6 +1125,12 @@ msgstr "Заказов нет: нажмите на покупателя с об�
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
+msgid "No seeds for this plot"
+msgstr "Нет семян для этой грядки"
+
+msgid "No seeds left: buy more at the farm store."
+msgstr "Семена кончились: купите в фермерской лавке."
+
 msgid "Noodle house"
 msgstr "Лапшичная"
 
@@ -1100,9 +1148,6 @@ msgstr "Обычно"
 
 msgid "Not enough money"
 msgstr "Не хватает денег"
-
-msgid "Not enough money for more %s seeds."
-msgstr "Не хватает денег на семена: %s."
 
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
@@ -1181,6 +1226,9 @@ msgstr "Заказы"
 
 msgid "Orders: %d delivered, %d ran out"
 msgstr "Заказы: выполнено %d, истекло %d"
+
+msgid "Out of %s seeds: Tama's farm store has more."
+msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
 
 msgid "Outside the map"
 msgstr "За пределами карты"
@@ -1281,6 +1329,9 @@ msgstr "Пурин"
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
 
+msgid "Queue %d/%d"
+msgstr "Очередь %d/%d"
+
 msgid "Quit"
 msgstr "Выйти"
 
@@ -1377,6 +1428,15 @@ msgstr "Сохранить и выйти в меню"
 msgid "Seeds"
 msgstr "Семена"
 
+msgid "Seeds: packets of %d"
+msgstr "Семена: по %d пакетов"
+
+msgid "Sell"
+msgstr "Продать"
+
+msgid "Sell 1"
+msgstr "Продать 1"
+
 msgid "Sell 25 goods"
 msgstr "Продайте 25 товаров"
 
@@ -1388,6 +1448,12 @@ msgstr "Продайте 300 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
+
+msgid "Sell all (%d)"
+msgstr "Продать всё (%d)"
+
+msgid "Sell surplus (orders always pay more)"
+msgstr "Продать излишки (заказы всегда платят больше)"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
@@ -1457,6 +1523,12 @@ msgstr "Снежный фонарь"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Вот и вы. Бабушкина ферма ждала вас."
+
+msgid "Sold %d %s: +%d銭"
+msgstr "Продано %d (%s): +%d銭"
+
+msgid "Sold at the farm store"
+msgstr "Продано в лавке"
 
 msgid "Something is already built here."
 msgstr "Здесь уже что-то построено."
@@ -1584,6 +1656,9 @@ msgstr "Прилавок такояки"
 msgid "Tama"
 msgstr "Тама"
 
+msgid "Tama's farm store"
+msgstr "Лавка Тамы"
+
 msgid "Tama-neko"
 msgstr "Тама-нэко"
 
@@ -1644,6 +1719,9 @@ msgstr "Старая дорога"
 msgid "The old temple"
 msgstr "Старый храм"
 
+msgid "The storehouse is empty."
+msgstr "Склад пуст."
+
 msgid "The tea house"
 msgstr "Чайный дом"
 
@@ -1658,6 +1736,9 @@ msgstr "С тех пор как прекратился праздник фона
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
+
+msgid "The workshop's queue is full: collect first or upgrade it."
+msgstr "Очередь мастерской полна: заберите готовое или улучшите."
 
 msgid "This is our name"
 msgstr "Это наше имя"
@@ -1694,6 +1775,9 @@ msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
+
+msgid "Top level"
+msgstr "Макс. уровень"
 
 msgid "Toshi"
 msgstr "Тоси"
@@ -1826,6 +1910,9 @@ msgstr "Деревянный забор"
 
 msgid "Workshop levels (preview)"
 msgstr "Уровни мастерских (предпросмотр)"
+
+msgid "Workshops"
+msgstr "Мастерские"
 
 msgid "Yakitori stall"
 msgstr "Прилавок якитори"
