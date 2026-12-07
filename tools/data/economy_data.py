@@ -34,6 +34,11 @@ PRODUCTS = [
     ("taiyaki", "Taiyaki", 95, (0.82, 0.56, 0.28), 5, "sweets"),
     ("sesame_tea", "Sesame barley tea", 150, (0.70, 0.55, 0.38), 5, "tea"),
     ("ichigo_daifuku", "Ichigo daifuku", 210, (0.98, 0.86, 0.88), 6, "sweets"),
+    ("egg", "Eggs", 12, (0.98, 0.92, 0.80), 1, "vegetable"),
+    ("milk", "Milk", 20, (0.98, 0.98, 0.96), 2, "vegetable"),
+    ("purin", "Purin", 80, (0.96, 0.82, 0.42), 4, "sweets"),
+    ("matcha_latte", "Matcha latte", 85, (0.66, 0.80, 0.52), 4, "tea"),
+    ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
 ]
 # id, workshop, inputs, output, seconds, unlock
 RECIPES = [
@@ -49,7 +54,15 @@ RECIPES = [
     ("taiyaki", "sweets_kitchen", {"wheat": 2, "azuki": 1}, "taiyaki", 240, 7),
     ("sesame_tea", "tea_roaster", {"sesame": 2, "wheat": 2}, "sesame_tea", 270, 8),
     ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "rice": 2, "azuki": 1}, "ichigo_daifuku", 300, 9),
+    ("eggs", "chicken_coop", {"rice": 2}, "egg", 90, 2),
+    ("milk", "cow_barn", {"cabbage": 2}, "milk", 150, 4),
+    ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
+    ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
+    ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),
 ]
+
+
+OUT_COUNT = {"eggs": 3, "milk": 2}  # (animals give a few at a time)
 
 
 def write(path, script, cls, fields):
@@ -75,7 +88,8 @@ def main():
     for rid, ws, inputs, out, secs, unlock in RECIPES:
         ins = "{" + ", ".join(f'"{k}": {v}' for k, v in inputs.items()) + "}"
         write(f"data/recipes/{rid}.tres", "res://src/features/economy/recipe_data.gd", "RecipeData",
-              {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock})
+              {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock,
+               "output_count": OUT_COUNT.get(rid, 1)})
     print(len(CROPS) + len(PRODUCTS), "items,", len(RECIPES), "recipes")
 
 

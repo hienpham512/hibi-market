@@ -218,6 +218,40 @@ def ichigo_daifuku():
     strawberry_one("Top", (0, 0, 0.14), 0.75)
 
 
+def egg():
+    k.lathe("Basket", [(0.12, 0.0), (0.14, 0.02), (0.18, 0.1), (0.185, 0.12), (0.17, 0.12), (0.12, 0.03)], (0, 0, 0),
+            m("Basket", STRAW))
+    for i, (x, y) in enumerate(((-0.06, 0.0), (0.06, 0.02), (0.0, -0.06), (0.01, 0.06))):
+        k.blob(f"Egg{i}", (0.09, 0.09, 0.12), (x, y, 0.13 + (i % 2) * 0.02), m("Egg", (0.98, 0.92, 0.80)))
+
+
+def milk():
+    k.lathe("Bottle", [(0.0, 0.0), (0.08, 0.0), (0.09, 0.02), (0.09, 0.2), (0.05, 0.27), (0.045, 0.32), (0.0, 0.32)],
+            (0, 0, 0), m("Milk", (0.98, 0.98, 0.96)))
+    k.cyl("Cap", 0.05, 0.03, (0, 0, 0.33), m("Cap", (0.36, 0.56, 0.78)))
+    k.box("Label", (0.12, 0.01, 0.07), (0, -0.09, 0.12), m("Label", (0.36, 0.56, 0.78)), bevel=0.0)
+
+
+def purin():
+    plate(0.16)
+    k.lathe("Purin", [(0.0, 0.03), (0.1, 0.03), (0.085, 0.15), (0.0, 0.15)], (0, 0, 0), m("Custard", (0.98, 0.84, 0.44)))
+    k.cyl("Caramel", 0.087, 0.03, (0, 0, 0.155), m("Caramel", (0.58, 0.30, 0.12)), verts=24)
+
+
+def matcha_latte():
+    k.lathe("Glass", [(0.07, 0.0), (0.075, 0.01), (0.09, 0.22), (0.085, 0.225), (0.065, 0.02)], (0, 0, 0),
+            m("Glass", (0.86, 0.90, 0.88)))
+    k.cyl("Milk", 0.083, 0.09, (0, 0, 0.055), m("Milk", (0.98, 0.97, 0.92)), verts=24)
+    k.cyl("Matcha", 0.086, 0.08, (0, 0, 0.14), m("Matcha", (0.52, 0.76, 0.36)), verts=24)
+
+
+def castella():
+    plate(0.2)
+    for i in range(2):
+        k.box(f"Cake{i}", (0.1, 0.22, 0.13), (-0.06 + i * 0.12, 0, 0.1), m("Cake", (0.98, 0.82, 0.40)), bevel=0.01)
+        k.box(f"Crust{i}", (0.1, 0.22, 0.025), (-0.06 + i * 0.12, 0, 0.175), m("Crust", (0.56, 0.30, 0.14)), bevel=0.005)
+
+
 # --- currencies and tools ------------------------------------------------------------------------------------------
 
 def coin():
@@ -352,7 +386,8 @@ def seed_bag():
 
 ITEMS = {f.__name__: f for f in (rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
-                                 aburaage, taiyaki, sesame_tea, ichigo_daifuku, coin, kitsunebi, storehouse, shop, build,
+                                 aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
+                                 castella, coin, kitsunebi, storehouse, shop, build,
                                  book, goals, orders, settings, lantern, home, person, heart, star, clock, sickle,
                                  seed_bag)}
 

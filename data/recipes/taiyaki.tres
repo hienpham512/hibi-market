@@ -10,3 +10,4 @@ inputs = {"wheat": 2, "azuki": 1}
 output = &"taiyaki"
 seconds = 240
 unlock_level = 7
+output_count = 1

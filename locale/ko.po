@@ -132,14 +132,23 @@ msgstr "건설 (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
 
+msgid "Build the %s"
+msgstr "%s 짓기"
+
 msgid "Buildings can be moved, not stored."
 msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
 
 msgid "Buy a decoration in the shop"
 msgstr "상점에서 장식 사기"
 
+msgid "Buy and clear the land"
+msgstr "땅을 사서 개간하기"
+
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
+
+msgid "Buy this land first."
+msgstr "먼저 이 땅을 사세요."
 
 msgid "Cabbage"
 msgstr "양배추"
@@ -149,6 +158,9 @@ msgstr "후나키 선장"
 
 msgid "Cast test"
 msgstr "캐스트 테스트"
+
+msgid "Castella"
+msgstr "카스텔라"
 
 msgid "Characters"
 msgstr "캐릭터"
@@ -161,6 +173,9 @@ msgstr "싸게"
 
 msgid "Cherry tree"
 msgstr "벚나무"
+
+msgid "Chicken coop"
+msgstr "닭장"
 
 msgid "Chickens"
 msgstr "닭"
@@ -209,6 +224,9 @@ msgstr "모퉁이 집"
 
 msgid "Cow"
 msgstr "소"
+
+msgid "Cow barn"
+msgstr "외양간"
 
 msgid "Crates"
 msgstr "나무 상자"
@@ -260,6 +278,9 @@ msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 
 msgid "Edging stones"
 msgstr "경계석"
+
+msgid "Eggs"
+msgstr "달걀"
 
 msgid "Emi"
 msgstr "에미"
@@ -588,6 +609,9 @@ msgstr "전체 음량"
 msgid "Matcha"
 msgstr "말차"
 
+msgid "Matcha latte"
+msgstr "말차 라테"
+
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
 
@@ -611,6 +635,9 @@ msgstr "미도리 선생님"
 
 msgid "Mike"
 msgstr "미케"
+
+msgid "Milk"
+msgstr "우유"
 
 msgid "Mio"
 msgstr "미오"
@@ -671,6 +698,9 @@ msgstr "부두 필요"
 
 msgid "New game"
 msgstr "새 게임"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "새 땅 개간: 밭 4개 추가!"
 
 msgid "Night"
 msgstr "밤"
@@ -750,6 +780,9 @@ msgstr "주문 완료!"
 msgid "Orders"
 msgstr "주문"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "풀이 무성한 땅: 밭 4개 개간"
+
 msgid "Pampas grass"
 msgstr "억새"
 
@@ -785,6 +818,9 @@ msgstr "폰키치"
 
 msgid "Pottery stall"
 msgstr "도자기 노점"
+
+msgid "Purin"
+msgstr "푸딩"
 
 msgid "Quit"
 msgstr "종료"

@@ -252,11 +252,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	hud.panel.hide_panel()
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
-		if piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
+		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
+			open_land(p, int(hit.index))
+		elif piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
 			open_field(p, int(hit.index), piece)
 		return
 	var slot: BuildingSlot = hit.slot
-	if p is FarmBase:
+	if p is FarmBase and slot.has_meta(&"site"):
+		open_farm_site(p, slot)
+	elif p is FarmBase:
 		open_workshop(p, slot)
 	elif slot.has_meta(&"lot") and slot.get_meta(&"type") == null:
 		open_lot(p, slot)
@@ -293,6 +297,8 @@ func _reason(error: StringName) -> String:
 			return tr("Something is already built here.")
 		&"limit":
 			return tr("The town has one already.")
+		&"land_not_bought":
+			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
 	return tr("Not possible right now.")
@@ -327,8 +333,86 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 				b.action("sickle", tr("Harvest"), func() -> void: _harvest(p, index), true, "+%d" % crop.harvest, &"primary"))
 
 
+## A field's place among the big field's plots (0-based, in the layout's order), -1 for a paddy.
+func field_ordinal(p: PlaceBase, index: int) -> int:
+	var n: int = 0
+	for i: int in p.layout.pieces.size():
+		if p.layout.pieces[i].kind == PlacePiece.Kind.FIELD:
+			if i == index:
+				return n
+			n += 1
+	return -1
+
+
+## Overgrown land not yet bought: buy the next block (4 plots) for its price.
+func open_land(p: PlaceBase, index: int) -> void:
+	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera, func(b: ActionBubble) -> void:
+		var block: int = game.farm_land
+		if block >= MarketRules.LAND_BLOCKS.size():
+			return
+		var cost: int = int(MarketRules.LAND_BLOCKS[block][0])
+		var need: int = int(MarketRules.LAND_BLOCKS[block][1])
+		b.header("seed_bag", tr("Overgrown land: clear 4 more plots"))
+		b.action("sickle", tr("Buy and clear the land"), func() -> void: _buy_land(p, block), game.level >= need and game.coins >= cost,
+			("Lv%d" % need) if game.level < need else str(cost), &"buy"))
+
+
+func _buy_land(p: PlaceBase, block: int) -> void:
+	var r: BackendResult = await ask(&"buy_land", {"block": block})
+	if r.accepted:
+		hud.bubble.close()
+		_sound(&"chime")
+		hud.toast(tr("New land cleared: 4 more plots!"))
+		_refresh_land(p)
+
+
+## The coop or the barn, still a building site: build it.
+func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
+	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 1.6, 0), p.camera, func(b: ActionBubble) -> void:
+		var spec: Array = MarketRules.FARM_BUILD[String(slot.id)]
+		var icon := "egg" if String(slot.id) == "chicken_coop" else "milk"
+		b.header(icon, tr(slot.display_name))
+		b.action(icon, tr("Build the %s") % tr(slot.display_name), func() -> void: _build_farm(p, slot),
+			game.level >= int(spec[1]) and game.coins >= int(spec[0]), ("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
+
+
+func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
+	var r: BackendResult = await ask(&"build_farm", {"id": String(slot.id)})
+	if r.accepted:
+		hud.bubble.close()
+		(p as PlaceBase).build_on_site(slot.id)
+		_sound(&"chime")
+		hud.toast(tr("%s is built!") % tr(slot.display_name))
+		var farm := p as FarmBase
+		if farm != null and farm.life != null:
+			farm.life.refresh_animals()
+
+
+## Land not yet bought looks overgrown (a thicket over the plot); bought land is clear.
+func _refresh_land(p: PlaceBase) -> void:
+	var n: int = 0
+	for i: int in p.layout.pieces.size():
+		if p.layout.pieces[i].kind != PlacePiece.Kind.FIELD or i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
+			continue
+		var node: Node3D = p.piece_nodes[i]
+		var open: bool = MarketRules.plot_open(game, n)
+		n += 1
+		var thicket := node.get_node_or_null("Overgrown") as Node3D
+		if not open and thicket == null:
+			var scene := load("res://assets/models/world/farm_debris_a.glb") as PackedScene
+			if scene != null:
+				thicket = scene.instantiate()
+				thicket.name = "Overgrown"
+				thicket.scale = Vector3.ONE * 0.8
+				node.add_child(thicket)
+				ToonMaterials.apply(thicket)
+		elif open and thicket != null:
+			thicket.queue_free()
+
+
 func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
-	var r: BackendResult = await ask(&"plant", {"field": field_key(index), "crop": String(crop.id), "paddy": paddy})
+	var r: BackendResult = await ask(&"plant", {"field": field_key(index), "crop": String(crop.id), "paddy": paddy,
+		"ordinal": field_ordinal(p, index) if not paddy else 0})
 	if r.accepted:
 		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "-%d銭" % crop.seed_cost, Color(0.95, 0.85, 0.7))
 
@@ -651,6 +735,9 @@ func _process(delta: float) -> void:
 	if p == null or p.layout == null:
 		return
 	if p is FarmBase:
+		if not p.has_meta(&"land_shown"):
+			p.set_meta(&"land_shown", true)
+			_refresh_land(p)
 		for i: int in p.layout.pieces.size():
 			var piece: PlacePiece = p.layout.pieces[i]
 			if (piece.kind != PlacePiece.Kind.FIELD and piece.kind != PlacePiece.Kind.PADDY) or i >= p.piece_nodes.size():

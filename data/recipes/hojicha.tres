@@ -10,3 +10,4 @@ inputs = {"tea_leaves": 3}
 output = &"hojicha"
 seconds = 180
 unlock_level = 5
+output_count = 1

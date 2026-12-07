@@ -10,3 +10,4 @@ inputs = {"rice": 2, "azuki": 1}
 output = &"dango"
 seconds = 120
 unlock_level = 3
+output_count = 1

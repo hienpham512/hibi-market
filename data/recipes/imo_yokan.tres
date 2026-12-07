@@ -10,3 +10,4 @@ inputs = {"sweet_potato": 2, "azuki": 1}
 output = &"imo_yokan"
 seconds = 210
 unlock_level = 5
+output_count = 1

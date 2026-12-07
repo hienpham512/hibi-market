@@ -10,3 +10,4 @@ inputs = {"strawberry": 2, "rice": 2, "azuki": 1}
 output = &"ichigo_daifuku"
 seconds = 300
 unlock_level = 9
+output_count = 1

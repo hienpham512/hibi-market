@@ -17,7 +17,7 @@ func test_every_farm_object_exists() -> void:
 			assert_true(ResourceLoader.exists("res://assets/models/world/ws_%s_lv%d.glb" % [kind, lv]), "%s lv%d is built" % [kind, lv])
 
 
-func test_farm_layout_is_the_mvp_farm() -> void:
+func test_farm_layout_is_the_big_farm() -> void:
 	var layout := load(LAYOUT) as PlaceLayout
 	assert_true(layout != null, "the farm layout loads")
 	if layout == null:
@@ -25,10 +25,14 @@ func test_farm_layout_is_the_mvp_farm() -> void:
 	var ids: Array[StringName] = []
 	for slot: BuildingSlot in layout.buildings:
 		ids.append(slot.id)
-		assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
-	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press"] as Array[StringName], "the three MVP workshops")
-	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), 6, "six fields (world.md 13)")
-	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 2, "two rice paddies (world.md 13)")
+		if not MarketRules.FARM_BUILD.has(String(slot.id)):
+			assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
+	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"chicken_coop", &"cow_barn"] as Array[StringName],
+		"the three workshops, the coop and the barn (game-flow.md 3)")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.OPEN_PLOTS + MarketRules.LAND_BLOCKS.size() * 4,
+		"the big field: the open plots and the land to buy")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 4, "four rice paddies by the stream")
+	assert_true(layout.walk_points.size() > 20, "the farm's paths")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.WHEEL).size(), 1, "the water wheel on the stream")
 
 
@@ -37,9 +41,9 @@ func test_farm_hands_have_their_rounds() -> void:
 	farm.layout = load(LAYOUT) as PlaceLayout
 	var life := FarmLife.new()
 	life.farm = farm
-	assert_eq(life.spots_for("fields").size(), 6, "Hiro tends every field")
-	assert_eq(life.spots_for("paddies").size(), 4, "Ume works both paddies from both ends")
-	assert_eq(life.spots_for("workshops").size(), 3, "Tama goes between the three workshops")
+	assert_eq(life.spots_for("fields").size(), 24, "Hiro tends every field")
+	assert_eq(life.spots_for("paddies").size(), 8, "Ume works the paddies from both ends")
+	assert_eq(life.spots_for("workshops").size(), 5, "Tama goes between the farm's buildings")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
 	for spot: Dictionary in life.spots_for("workshops"):
 		assert_true((spot.go as Vector3).z > (spot.face as Vector3).z, "a workshop is worked from its front")

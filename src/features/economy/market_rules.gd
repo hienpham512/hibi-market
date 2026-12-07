@@ -16,6 +16,11 @@ extends RefCounted
 
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
+## The farm's buildings that are built first (id -> [coins, market level]).
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4]}
+## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
+const OPEN_PLOTS: int = 12
+const LAND_BLOCKS: Array = [[150, 2], [320, 4], [600, 6]]
 ## And to whether a customer buys at all.
 const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
 
@@ -29,7 +34,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in"]:
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -53,6 +58,8 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"wrong_plot")
 	if crop.unlock_level > game.level:
 		return _no(&"locked")
+	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
+		return _no(&"land_not_bought")
 	if game.coins < crop.seed_cost:
 		return _no(&"not_enough_coins")
 	game.coins -= crop.seed_cost
@@ -380,3 +387,40 @@ func _move_in(r: BackendRequest) -> BackendResult:
 
 
 const MOVE_IN_SECONDS: int = 45
+
+
+## A block of the big field's land (opens 4 more plots), in order.
+func _buy_land(r: BackendRequest) -> BackendResult:
+	var block: int = int(r.payload.get("block", -1))
+	if block != game.farm_land or block >= LAND_BLOCKS.size():
+		return _no(&"bad_request")
+	var cost: int = int(LAND_BLOCKS[block][0])
+	if game.level < int(LAND_BLOCKS[block][1]):
+		return _no(&"locked")
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.farm_land += 1
+	game.add_xp(15)
+	return _ok()
+
+
+## The chicken coop or the cow barn, built once.
+func _build_farm(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	if not FARM_BUILD.has(id) or game.farm_built.has(id):
+		return _no(&"bad_request")
+	if game.level < int(FARM_BUILD[id][1]):
+		return _no(&"locked")
+	if game.coins < int(FARM_BUILD[id][0]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(FARM_BUILD[id][0])
+	game.farm_built[id] = true
+	game.add_xp(20)
+	game.record(&"build")
+	return _ok()
+
+
+## Is a field (its place among the big field's plots, 0-based) open to plant?
+static func plot_open(state: GameState, ordinal: int) -> bool:
+	return ordinal < OPEN_PLOTS + state.farm_land * 4

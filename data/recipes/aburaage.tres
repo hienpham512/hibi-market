@@ -10,3 +10,4 @@ inputs = {"soybeans": 3, "sesame": 1}
 output = &"aburaage"
 seconds = 200
 unlock_level = 6
+output_count = 1

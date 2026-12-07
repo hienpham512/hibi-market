@@ -10,3 +10,4 @@ inputs = {"soybeans": 3}
 output = &"tofu"
 seconds = 150
 unlock_level = 2
+output_count = 1

@@ -1,84 +1,200 @@
 #!/usr/bin/env python3
-"""Writes data/farm/farm_base.tres: the farm base's layout (Phase C, world.md 4.1 and 13): the top terrace (farmhouse,
-well, kura), the middle (six fields, two rice paddies, the stream and its water wheel), the lower terrace (the three
-workshops: sweets kitchen, tea roaster, tofu press), the signpost on the lower path toward the market, debris on the
-edges. Godot metres (x across, z toward the lower path); everything faces +Z. Run again after editing the tables.
+"""Writes the farm (docs/game-flow.md section 3: "the farm too small: make it like Hibi Town's farm", the owner, 7 Dec):
+data/farm/farm_base.tres (its layout), data/terrain/farm_world.tres (its land) and data/camera/farm_base_camera.tres.
+
+A wide meadow in the hills, the stream coming down the waterfall at the back and running through it to the lake:
+- west of the stream: the farmhouse, the well and the kura along the top, the orchard, one big field of 24 plots
+  (12 open; 12 more bought as land in three blocks of 4, GameState.farm_land), the rice paddies by the stream;
+- the south row: the three workshops;
+- east of the stream (over the bridge): the chicken coop and the cow barn with their fenced paddocks (built at
+  levels 2 and 4), the tea terrace;
+- the paths (walk network) that the farm hands follow; the lane south-east toward the market.
+Godot metres (x across, z toward the lake); everything faces +Z. Run again after editing the tables.
 
   python3 tools/data/farm_base_layout.py
 """
+import math
 import os
 
 W = "res://assets/models/world/"
 M = "res://assets/models/"
+STREAM_X = 12.0
 
-WORKSHOPS = [  # id, name, x, z, yaw, start level
-    ("sweets_kitchen", "Sweets kitchen", -7.0, 8.2, 0.0, 1),
-    ("tea_roaster", "Tea roaster", -2.4, 8.2, 0.0, 2),
-    ("tofu_press", "Tofu press", 1.9, 8.2, 0.0, 3),
+WORKSHOPS = [  # id, name, x, z, yaw, start level, models
+    ("sweets_kitchen", "Sweets kitchen", -28.0, 11.0, 0.0, 1, [f"{W}ws_sweets_kitchen_lv{n}.glb" for n in (1, 2, 3)]),
+    ("tea_roaster", "Tea roaster", -19.0, 11.0, 0.0, 1, [f"{W}ws_tea_roaster_lv{n}.glb" for n in (1, 2, 3)]),
+    ("tofu_press", "Tofu press", -10.0, 11.0, 0.0, 1, [f"{W}ws_tofu_press_lv{n}.glb" for n in (1, 2, 3)]),
+    ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
+    ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),
 ]
+FIELD_COLS = [-31.0, -27.2, -23.4, -19.6, -15.8, -12.0]
+FIELD_ROWS = [-8.0, -5.2, -2.4, 0.4]
+PADDIES = [(6.5, z) for z in (-8.0, -5.2, -2.4, 0.4)]
+COOP_PEN = (17.5, -12.5, 9.0, 6.0)    # x, z, width, depth (the paddock in front of the coop)
+BARN_PEN = (19.0, 6.5, 12.0, 7.0)
 
 PIECES = [  # model, kind, x, z, yaw (degrees)
-    (W + "farm_farmhouse.glb", "DECORATION", -5.5, -6.8, 0.0),
-    (W + "farm_well.glb", "DECORATION", -1.3, -5.0, 0.0),
-    (W + "farm_kura_storehouse.glb", "DECORATION", 1.9, -6.9, 0.0),
-    (W + "farm_water_wheel.glb", "WHEEL", 2.75, -1.9, 0.0),
-    (W + "farm_signpost.glb", "DECORATION", 1.4, 10.8, 20.0),
-    (W + "farm_debris_a.glb", "DECORATION", -11.0, -1.5, 30.0),
-    (W + "farm_debris_a.glb", "DECORATION", 10.6, -4.5, 200.0),
-    (W + "farm_debris_a.glb", "DECORATION", -11.5, 6.5, 110.0),
-    (W + "bench_wood_a.glb", "BENCH", -1.8, -3.6, 180.0),
-    (M + "tree_keyaki_a.glb", "TREE", -11.0, -8.0, 0.0),
-    (M + "tree_keyaki_a.glb", "TREE", 9.0, -8.5, 120.0),
-    (M + "tree_keyaki_a.glb", "TREE", 11.5, 0.5, 40.0),
-    (M + "nature_willow_a.glb", "TREE", 5.6, 7.0, 0.0),
-    (M + "prop_toro_a.glb", "LANTERN", -3.0, -4.4, 0.0),
-    (W + "prop_andon_a.glb", "LANTERN", 3.2, 9.6, 0.0),
-    (W + "tree_sakura_a.glb", "TREE", -9.9, -4.4, 0.0),
-    (W + "tree_pine_a.glb", "TREE", 11.6, 7.6, 30.0),
-    (W + "nature_rocks_a.glb", "DECORATION", 5.9, 8.6, 0.0),
-    (W + "nature_rocks_a.glb", "DECORATION", -12.2, 3.0, 140.0),
+    (W + "farm_farmhouse.glb", "DECORATION", -17.0, -20.5, 0.0),
+    (W + "farm_well.glb", "DECORATION", -10.5, -17.5, 0.0),
+    (W + "farm_kura_storehouse.glb", "DECORATION", -4.0, -20.5, 0.0),
+    (W + "farm_water_wheel.glb", "WHEEL", STREAM_X - 1.45, -13.0, 0.0),
+    (W + "town_stone_bridge.glb", "DECORATION", STREAM_X, 4.0, 90.0),
+    (W + "farm_signpost.glb", "DECORATION", 30.0, 21.0, 20.0),
+    (W + "bench_wood_a.glb", "BENCH", -12.0, -15.6, 180.0),
+    (M + "prop_toro_a.glb", "LANTERN", -13.5, -16.5, 0.0),
+    (W + "prop_andon_a.glb", "LANTERN", -6.0, 15.0, 0.0),
+    (W + "farm_hay_bale.glb", "DECORATION", 22.5, 9.5, 20.0),
+    (W + "farm_trough.glb", "DECORATION", 27.0, 11.5, 0.0),
+    (W + "farm_trough.glb", "DECORATION", 20.0, -11.0, 90.0),
+    (W + "farm_hay_bale.glb", "DECORATION", 31.5, -4.0, 70.0),
+    (W + "farm_debris_a.glb", "DECORATION", -36.0, 6.0, 30.0),
+    (W + "farm_debris_a.glb", "DECORATION", 35.0, -20.0, 200.0),
+    (W + "nature_rocks_a.glb", "DECORATION", 16.0, -22.0, 0.0),
+    (W + "nature_rocks_a.glb", "DECORATION", -36.0, -10.0, 140.0),
+    (W + "jizo_statue_a.glb", "DECORATION", 26.0, 20.5, 0.0),
+    (W + "stone_lantern_small_a.glb", "LANTERN", 33.5, 20.5, 0.0),
+    (W + "flowerbed_a.glb", "DECORATION", -20.5, -16.0, 0.0),
+    (W + "flowerbed_b.glb", "DECORATION", -7.5, -16.0, 0.0),
+    (W + "pot_cluster_a.glb", "DECORATION", -14.0, -17.0, 0.0),
+    (W + "rain_barrel_a.glb", "DECORATION", -22.0, -19.5, 0.0),
+    (W + "handcart_a.glb", "DECORATION", -1.0, 13.0, 0.0),
+    (W + "hydrangea_bush_a.glb", "DECORATION", 9.0, -15.5, 0.0),
+    (W + "crate_pile_a.glb", "DECORATION", -33.0, 12.5, 0.0),
+    (W + "barrel_pile_a.glb", "DECORATION", -4.0, 12.5, 0.0),
 ]
-for x, z in ((-12.6, -10.2), (-9.0, -11.2), (-5.2, -11.0), (6.4, -11.0), (10.2, -10.4)):  # the bamboo grove at the top
-    PIECES.append((W + "nature_bamboo_a.glb", "TREE", x, z, x * 10))
-for z in (-1.2, 0.9, 3.0):  # the tea terrace east of the stream
-    PIECES.append((W + "nature_tea_row_a.glb", "DECORATION", 8.6, z, 0.0))
-for x in (-8.6, -4.7):  # six fields in two columns
-    for z in (-1.6, 1.0, 3.6):
-        PIECES.append((M + "field_plot_a.glb", "FIELD", x, z, 0.0))
-for z in (0.9, 3.5):  # two rice paddies by the stream
-    PIECES.append((W + "farm_paddy_a.glb", "PADDY", 0.4, z, 0.0))
-for x in (-8.0, -4.0, 0.0):  # low stone walls between the terraces
-    PIECES.append((W + "farm_terrace_wall_a.glb", "DECORATION", x, -3.2, 0.0))
-    PIECES.append((W + "farm_terrace_wall_a.glb", "DECORATION", x, 6.0, 0.0))
+# the orchard (west), trees round the edges, the bamboo grove at the back
+for x, z, m in ((-35, -24, "tree_persimmon_a"), (-30, -25, "tree_plum_a"), (-25.5, -24.5, "tree_persimmon_a"),
+                (-35, -18, "tree_plum_a"), (-30, -18.5, "tree_persimmon_a"), (-36, 18, "tree_sakura_a"),
+                (-2, -25, "tree_maple_a"), (2, 18, "tree_small_round_a"), (36, -8, "tree_ginkgo_a"),
+                (36, 14, "tree_pine_a"), (16, 18, "tree_sakura_a"), (8, -24, "tree_pine_a")):
+    PIECES.append((W + m + ".glb", "TREE", float(x), float(z), x * 13.0))
+for x in (-32.0, -26.0, -10.0, 4.0, 20.0, 28.0, 34.0):
+    PIECES.append((W + "nature_bamboo_a.glb", "TREE", x, -27.5, x * 10))
+for x in (M + "tree_keyaki_a.glb",):
+    PIECES += [(x, "TREE", -37.0, -4.0, 0.0), (x, "TREE", 37.0, 2.0, 120.0)]
+for z in (-22.0, -19.6, -17.2):  # the tea terrace, east
+    PIECES.append((W + "nature_tea_row_a.glb", "DECORATION", 31.0, z, 0.0))
+# fences: bamboo round the big field; wooden paddocks round the animals
+fx0, fx1 = FIELD_COLS[0] - 2.4, FIELD_COLS[-1] + 2.4
+fz0, fz1 = FIELD_ROWS[0] - 2.0, FIELD_ROWS[-1] + 2.0
+x = fx0 + 1.0
+while x < fx1:
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", round(x, 2), fz0, 0.0))
+    if abs(x - (fx0 + fx1) / 2) > 1.6:  # (a gap in the south fence: the way in)
+        PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", round(x, 2), fz1, 0.0))
+    x += 2.0
+z = fz0 + 1.0
+while z < fz1:
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", fx0, round(z, 2), 90.0))
+    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", fx1, round(z, 2), 90.0))
+    z += 2.0
 
-# the farm dressed (the owner, 7 Dec: "fences to separate the places, flowers, decorations"): bamboo fences round
-# the fields, edging stones by the paddies, flowers and pots by the farmhouse, fruit trees, a jizō on the lower path
-for x in (-11.6, -9.6, -7.6, -5.6, -3.6, -1.6):
-    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", x, 5.2, 0.0))
-    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", x, -3.0 + 0.4, 0.0)) if x < -2 else None
-for z in (-1.6, 0.4, 2.4, 4.4):
-    PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", -11.7, z, 90.0))
-for x in (-1.0, 1.0, 3.0):
-    PIECES.append((W + "border_stones_a.glb", "DECORATION", x - 0.6, 5.0, 0.0))
-for x, z, m, kind in ((-8.0, -3.9, "flowerbed_a", "DECORATION"), (-3.0, -3.9, "pot_cluster_a", "DECORATION"),
-                      (0.5, -4.0, "flowerbed_b", "DECORATION"), (-12.6, -6.0, "tree_persimmon_a", "TREE"),
-                      (9.6, -6.5, "tree_plum_a", "TREE"), (-1.0, 10.9, "jizo_statue_a", "DECORATION"),
-                      (5.2, 10.4, "stone_lantern_small_a", "LANTERN"), (-9.8, 10.6, "rain_barrel_a", "DECORATION"),
-                      (-4.6, 10.6, "handcart_a", "DECORATION"), (7.2, -3.6, "hydrangea_bush_a", "DECORATION"),
-                      (-13.0, 9.0, "tree_small_round_a", "TREE"), (12.5, 2.5, "tree_maple_a", "TREE")):
-    PIECES.append((W + m + ".glb", kind, x, z, 0.0))
+
+def pen(x0, z0, w, d, gate_side=1):
+    out = []
+    x = x0 + 1.0
+    while x < x0 + w:
+        out.append((W + "fence_wood_a.glb", "DECORATION", round(x, 2), z0, 0.0))
+        if abs(x - (x0 + w / 2)) > 1.6 or gate_side != 1:
+            out.append((W + "fence_wood_a.glb", "DECORATION", round(x, 2), z0 + d, 0.0))
+        x += 2.0
+    z = z0 + 1.0
+    while z < z0 + d:
+        out.append((W + "fence_wood_a.glb", "DECORATION", x0, round(z, 2), 90.0))
+        out.append((W + "fence_wood_a.glb", "DECORATION", x0 + w, round(z, 2), 90.0))
+        z += 2.0
+    return out
+
+
+PIECES += pen(*COOP_PEN) + pen(*BARN_PEN)
+# the fields and paddies last, in order: fields col by col (the first 12 open, then the three blocks of land to buy)
+for cx in FIELD_COLS:
+    for rz in FIELD_ROWS:
+        PIECES.append((M + "field_plot_a.glb", "FIELD", cx, rz, 0.0))
+for px, pz in PADDIES:
+    PIECES.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
 PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
 
 KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8}
-STREET = (-13.0, 10.0, 26.0, 1.8)  # the lower path toward the market
-STREAM_X = 4.2
+STREET = (-38.0, 18.0, 76.0, 2.2)  # the lower lane toward the market
+FLAT = (-40.0, -29.0, 80.0, 56.0)
+
+
+def walk_network():
+    """The farm's paths: the lower lane, the top lane by the house, lanes either side of the field and by the
+    paddies, the bridge, the east lane past the coop and the barn."""
+    lines = [
+        [(x, 18.0) for x in range(-36, 37, 6)],
+        [(x, -14.0) for x in range(-34, 9, 6)] + [(8.0, -14.0)],
+        [(-35.0, z) for z in range(-14, 19, 8)] + [(-35.0, 18.0)],
+        [(-8.5, z) for z in range(-14, 19, 8)] + [(-8.5, 18.0)],
+        [(3.0, z) for z in range(-14, 19, 8)] + [(3.0, 18.0)],
+        [(3.0, 4.0), (8.0, 4.0), (STREAM_X, 4.0), (16.0, 4.0), (17.0, 4.0)],
+        [(17.0, z) for z in range(-20, 19, 6)] + [(17.0, 18.0)],
+        [(17.0, -8.0), (22.0, -9.0), (27.0, -8.0)],
+        [(-24.0, -14.0), (-24.0, -11.0)], [(-24.0, 3.0), (-24.0, 6.0), (-24.0, 12.0)],
+    ]
+    points, links = [], []
+
+    def index(p):
+        for i, q in enumerate(points):
+            if math.dist(p, q) < 1.5:
+                return i
+        points.append(p)
+        return len(points) - 1
+    for line in lines:
+        prev = None
+        for p in line:
+            i = index(p)
+            if prev is not None and prev != i:
+                links.append((prev, i))
+            prev = i
+    return points, links
+
+
+def write_terrain():
+    open("data/terrain/farm_world.tres", "w").write(f'''[gd_resource type="Resource" script_class="WorldTerrain" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/terrain/world_terrain.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+size = Vector2(420, 380)
+centre = Vector2(0, 20)
+step = 2.0
+flats = Array[Rect2]([Rect2{FLAT}])
+flat_margin = 6.0
+hills = 2.4
+mountains = Array[Vector4]([Vector4(-40, -78, 46, 46), Vector4(22, -86, 42, 56), Vector4(74, -60, 36, 36), Vector4(-86, -14, 40, 28), Vector4(84, 12, 32, 22), Vector4(-70, 56, 30, 14), Vector4(60, 90, 30, 16), Vector4(-52, 96, 28, 14), Vector4(-36, -48, 18, 9), Vector4(46, -46, 18, 10)])
+lakes = Array[Vector4]([Vector4(0, 64, 44, 16), Vector4({STREAM_X}, -28.5, 4, 3)])
+lake_depth = -4.0
+rivers = Array[PackedVector2Array]([PackedVector2Array({STREAM_X}, -30, {STREAM_X}, 24, 9, 40, 4, 52)])
+river_widths = PackedFloat32Array(2.6)
+river_depth = -1.7
+sea = Vector4(0, 1, 116, 14)
+sea_depth = -10.0
+cliffs = Array[Vector4]([Vector4({STREAM_X}, -31.5, 16, 11)])
+seed = 21
+''')
+    open("data/camera/farm_base_camera.tres", "w").write('''[gd_resource type="Resource" script_class="CameraLimits" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/camera_limits.gd" id="1_cl"]
+
+[resource]
+script = ExtResource("1_cl")
+max_distance = 80.0
+fov = 30.0
+pitch_far = 11.0
+pitch_near = 30.0
+bounds = Rect2(-46, -36, 92, 70)
+''')
 
 
 def main():
     paths = []
-    for sid, *_ in WORKSHOPS:
-        for lv in range(1, 4):
-            paths.append(f"{W}ws_{sid}_lv{lv}.glb")
+    for w in WORKSHOPS:
+        for m in w[6]:
+            paths.append(m)
     for p in PIECES:
         if p[0] not in paths:
             paths.append(p[0])
@@ -90,26 +206,32 @@ def main():
     for p in paths:
         lines.append(f'[ext_resource type="PackedScene" path="{p}" id="{ext[p]}"]')
     lines.append("")
-    for sid, name, x, z, yaw, lv in WORKSHOPS:
-        levels = ", ".join(f'ExtResource("{ext[f"{W}ws_{sid}_lv{n}.glb"]}")' for n in range(1, 4))
+    for sid, name, x, z, yaw, lv, models in WORKSHOPS:
+        levels = ", ".join(f'ExtResource("{ext[m]}")' for m in models)
         lines += [f'[sub_resource type="Resource" id="ws_{sid}"]', 'script = ExtResource("s_store")', f'id = &"{sid}"',
                   f'display_name = "{name}"', f'levels = Array[PackedScene]([{levels}])', f"level = {lv}",
                   f"position = Vector3({x}, 0, {z})", f"yaw_degrees = {yaw}",
-                  "buy_distance = Array[float]([1.6, 1.8, 2.0])", "level_forward = Array[float]([0.0, 0.0, 0.0])", ""]
+                  "buy_distance = Array[float]([1.8, 2.0, 2.2])", "level_forward = Array[float]([0.0, 0.0, 0.0])", ""]
     for i, (path, kind, x, z, yaw) in enumerate(PIECES):
         lines += [f'[sub_resource type="Resource" id="piece_{i}"]', 'script = ExtResource("s_piece")', f'model = ExtResource("{ext[path]}")',
                   f"kind = {KINDS[kind]}", f"position = Vector3({x}, 0, {z})", f"yaw_degrees = {yaw}", ""]
     buildings = ", ".join(f'SubResource("ws_{w[0]}")' for w in WORKSHOPS)
     pieces = ", ".join(f'SubResource("piece_{i}")' for i in range(len(PIECES)))
-    no_grass = [(-11.0, -9.0, 14.5, 4.6), (-10.4, -2.8, 7.6, 7.8), (-1.3, -3.0, 5.4, 8.0), (STREAM_X - 0.9, -14.0, 1.8, 28.0),
-                (4.0, -3.4, 3.6, 3.2), (-9.2, 6.6, 10.0, 3.2), (-0.2, 6.6, 4.2, 3.2)]
+    no_grass = [(-24.0, -24.0, 24.0, 7.0), (fx0, fz0, fx1 - fx0, fz1 - fz0), (3.5, -10.0, 6.0, 12.5), (STREAM_X - 1.6, -30.0, 3.2, 60.0),
+                (-32.0, 8.0, 26.0, 5.5), (COOP_PEN[0], COOP_PEN[1] - 4.0, COOP_PEN[2], COOP_PEN[3] + 4.0),
+                (BARN_PEN[0], BARN_PEN[1] - 4.0, BARN_PEN[2], BARN_PEN[3] + 4.0), (STREET[0], STREET[1] - 0.8, STREET[2], STREET[3] + 1.6)]
     nog = ", ".join(f"Rect2({a}, {b}, {c}, {d})" for a, b, c, d in no_grass)
+    points, links = walk_network()
+    pts = ", ".join(f"{x}, {z}" for x, z in points)
+    lks = ", ".join(f"{a}, {b}" for a, b in links)
     lines += ["[resource]", 'script = ExtResource("s_layout")', f'buildings = Array[ExtResource("s_store")]([{buildings}])',
-              f'pieces = Array[ExtResource("s_piece")]([{pieces}])', "street = Rect2(%s, %s, %s, %s)" % STREET, "walk_z = 10.9",
-              "gate_point = Vector3(13.5, 0, 10.9)", "camera_start = Vector3(-1.5, 0, 1.5)", f"no_grass = Array[Rect2]([{nog}])", ""]
+              f'pieces = Array[ExtResource("s_piece")]([{pieces}])', "street = Rect2(%s, %s, %s, %s)" % STREET, "walk_z = 19.0",
+              "gate_point = Vector3(36.0, 0, 19.0)", "camera_start = Vector3(-10.0, 0, -2.0)", f"no_grass = Array[Rect2]([{nog}])",
+              f"walk_points = PackedVector2Array({pts})", f"walk_links = PackedInt32Array({lks})", ""]
     os.makedirs("data/farm", exist_ok=True)
     open("data/farm/farm_base.tres", "w", encoding="utf-8").write("\n".join(lines))
-    print(len(WORKSHOPS), "workshops,", len(PIECES), "pieces")
+    write_terrain()
+    print(len(WORKSHOPS), "farm buildings,", len(PIECES), "pieces,", len(points), "walk points")
 
 
 main()

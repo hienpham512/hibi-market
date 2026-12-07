@@ -132,14 +132,23 @@ msgstr "Construir (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Modo construcción: haz clic en algo para moverlo · G para terminar"
 
+msgid "Build the %s"
+msgstr "Construir: %s"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Los edificios se pueden mover, no guardar."
 
 msgid "Buy a decoration in the shop"
 msgstr "Compra una decoración en la tienda"
 
+msgid "Buy and clear the land"
+msgstr "Comprar y desbrozar"
+
 msgid "Buy it in the shop first."
 msgstr "Cómpralo primero en la tienda."
+
+msgid "Buy this land first."
+msgstr "Compra primero este terreno."
 
 msgid "Cabbage"
 msgstr "Repollo"
@@ -149,6 +158,9 @@ msgstr "Capitán Funaki"
 
 msgid "Cast test"
 msgstr "Prueba de personajes"
+
+msgid "Castella"
+msgstr "Castella"
 
 msgid "Characters"
 msgstr "Personajes"
@@ -161,6 +173,9 @@ msgstr "Barato"
 
 msgid "Cherry tree"
 msgstr "Cerezo"
+
+msgid "Chicken coop"
+msgstr "Gallinero"
 
 msgid "Chickens"
 msgstr "Gallinas"
@@ -209,6 +224,9 @@ msgstr "Casa de esquina"
 
 msgid "Cow"
 msgstr "Vaca"
+
+msgid "Cow barn"
+msgstr "Establo"
 
 msgid "Crates"
 msgstr "Cajas"
@@ -260,6 +278,9 @@ msgstr "Anochecer: se encienden los farolillos, pronto llegarán los espíritus.
 
 msgid "Edging stones"
 msgstr "Piedras de borde"
+
+msgid "Eggs"
+msgstr "Huevos"
 
 msgid "Emi"
 msgstr "Emi"
@@ -588,6 +609,9 @@ msgstr "Volumen general"
 msgid "Matcha"
 msgstr "Matcha"
 
+msgid "Matcha latte"
+msgstr "Matcha latte"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
@@ -611,6 +635,9 @@ msgstr "Maestra Midori"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Milk"
+msgstr "Leche"
 
 msgid "Mio"
 msgstr "Mio"
@@ -671,6 +698,9 @@ msgstr "Hace falta el muelle"
 
 msgid "New game"
 msgstr "Partida nueva"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "Terreno desbrozado: ¡4 parcelas más!"
 
 msgid "Night"
 msgstr "Noche"
@@ -750,6 +780,9 @@ msgstr "¡Pedido completado!"
 msgid "Orders"
 msgstr "Pedidos"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "Terreno salvaje: desbroza 4 parcelas"
+
 msgid "Pampas grass"
 msgstr "Hierba de la pampa"
 
@@ -785,6 +818,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
+
+msgid "Purin"
+msgstr "Purin"
 
 msgid "Quit"
 msgstr "Salir"

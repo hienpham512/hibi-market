@@ -10,3 +10,4 @@ inputs = {"tea_leaves": 2}
 output = &"green_tea"
 seconds = 90
 unlock_level = 2
+output_count = 1

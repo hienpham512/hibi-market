@@ -144,3 +144,21 @@ func test_building_the_town() -> void:
 	game.next_move_in = 0
 	assert_eq(_ask(&"move_in", {"profile": "c03_mio"}).error, &"no_room", "the home is full")
 	game.free()
+
+
+func test_the_farm_grows() -> void:
+	_setup()
+	game.coins = 2000
+	assert_true(MarketRules.plot_open(game, 11) and not MarketRules.plot_open(game, 12), "twelve plots open")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 12}).error, &"land_not_bought", "not on land not bought")
+	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"locked", "the first land at level 2")
+	game.level = 2
+	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 15), "four more plots")
+	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each block once, in order")
+	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "the chicken coop")
+	assert_eq(_ask(&"build_farm", {"id": "cow_barn"}).error, &"locked", "the barn at level 4")
+	game.add_item(&"rice", 2)
+	assert_true(_ask(&"craft", {"workshop": "chicken_coop", "recipe": "eggs", "level": 1}).accepted, "chickens fed rice")
+	clock.time += 200
+	assert_true(_ask(&"collect", {"workshop": "chicken_coop"}).accepted and game.count(&"egg") == 3, "three eggs")
+	game.free()

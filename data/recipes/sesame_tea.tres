@@ -10,3 +10,4 @@ inputs = {"sesame": 2, "wheat": 2}
 output = &"sesame_tea"
 seconds = 270
 unlock_level = 8
+output_count = 1

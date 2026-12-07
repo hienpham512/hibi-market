@@ -10,3 +10,4 @@ inputs = {"rice": 3}
 output = &"mochi"
 seconds = 60
 unlock_level = 1
+output_count = 1

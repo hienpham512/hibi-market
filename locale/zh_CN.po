@@ -132,14 +132,23 @@ msgstr "建造 (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "建造模式：点击物件来移动 · 按 G 结束"
 
+msgid "Build the %s"
+msgstr "建造%s"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建筑可以移动，但不能收起。"
 
 msgid "Buy a decoration in the shop"
 msgstr "在商店买一个装饰"
 
+msgid "Buy and clear the land"
+msgstr "买下并开垦土地"
+
 msgid "Buy it in the shop first."
 msgstr "请先在商店购买。"
+
+msgid "Buy this land first."
+msgstr "请先买下这块地。"
 
 msgid "Cabbage"
 msgstr "卷心菜"
@@ -149,6 +158,9 @@ msgstr "船木船长"
 
 msgid "Cast test"
 msgstr "角色测试"
+
+msgid "Castella"
+msgstr "长崎蛋糕"
 
 msgid "Characters"
 msgstr "角色"
@@ -161,6 +173,9 @@ msgstr "便宜"
 
 msgid "Cherry tree"
 msgstr "樱花树"
+
+msgid "Chicken coop"
+msgstr "鸡舍"
 
 msgid "Chickens"
 msgstr "小鸡"
@@ -209,6 +224,9 @@ msgstr "街角小屋"
 
 msgid "Cow"
 msgstr "奶牛"
+
+msgid "Cow barn"
+msgstr "牛棚"
 
 msgid "Crates"
 msgstr "木箱"
@@ -260,6 +278,9 @@ msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 
 msgid "Edging stones"
 msgstr "路缘石"
+
+msgid "Eggs"
+msgstr "鸡蛋"
 
 msgid "Emi"
 msgstr "惠美"
@@ -588,6 +609,9 @@ msgstr "总音量"
 msgid "Matcha"
 msgstr "抹茶"
 
+msgid "Matcha latte"
+msgstr "抹茶拿铁"
+
 msgid "Matsuri-san"
 msgstr "祭先生"
 
@@ -611,6 +635,9 @@ msgstr "翠老师"
 
 msgid "Mike"
 msgstr "三花"
+
+msgid "Milk"
+msgstr "牛奶"
 
 msgid "Mio"
 msgstr "美绪"
@@ -671,6 +698,9 @@ msgstr "需要码头"
 
 msgid "New game"
 msgstr "新游戏"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "开垦了新土地：多了 4 块田！"
 
 msgid "Night"
 msgstr "夜晚"
@@ -750,6 +780,9 @@ msgstr "订单完成！"
 msgid "Orders"
 msgstr "订单"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "荒地：再开垦 4 块田"
+
 msgid "Pampas grass"
 msgstr "芒草"
 
@@ -785,6 +818,9 @@ msgstr "阿狸吉"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Purin"
+msgstr "布丁"
 
 msgid "Quit"
 msgstr "退出"

@@ -45,6 +45,56 @@ func _ready() -> void:
 		rounds[c] = {"spots": spots, "at": start, "wait": rng.randf_range(0.5, 3.0), "working": true}
 		c.face_point = spots[start].face
 		c.play_action(spots[start].act)
+	refresh_animals.call_deferred()
+
+
+## The way to a spot along the farm's paths (never across the stream or through a building), then to the spot.
+func _route(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if farm.layout != null and not farm.layout.walk_points.is_empty():
+		for p: Vector2 in farm.layout.path(Vector2(from.x, from.z), Vector2(to.x, to.z)):
+			out.append(Vector3(p.x, 0, p.y))
+	out.append(to)
+	return out
+
+
+## The animals in their pens (once the coop or the barn is built): chickens peck about, cows graze.
+const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 4, Rect2(18.5, -11.5, 7.0, 4.0)],
+	"cow_barn": [&"a02_cow", 2, Rect2(20.5, 7.5, 9.0, 5.0)]}
+var _penned: Dictionary = {}  # building id -> [characters]
+
+
+func refresh_animals() -> void:
+	if farm.game == null:
+		return
+	for id: String in PENS:
+		if _penned.has(id) or not farm.game.farm_built.has(id):
+			continue
+		var spec: Array = PENS[id]
+		var data := load(CHARACTERS.path_join(String(spec[0]) + ".tres")) as CastCharacterData
+		if data == null or data.model == null:
+			continue
+		var area: Rect2 = spec[2]
+		var group: Array = []
+		for i: int in int(spec[1]):
+			var c := MarketCharacter.new()
+			c.name = "%s_%d" % [spec[0], i]
+			c.model_scene = data.model
+			c.lighting = farm.lighting
+			c.walk_speed = data.walk_speed_m_s * 0.6
+			c.pause_seconds = 0.0
+			c.still_face = data.still_face
+			c.shadow_size = 0.42 * data.height_m
+			c.shown = MarketCharacter.Shown.ALWAYS
+			var spots: Array[Dictionary] = []
+			for j: int in 6:
+				var at := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
+				spots.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)), "act": &"idle", "pen": true})
+			c.position = spots[0].go
+			farm.add_child(c)
+			rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 4.0), "working": true}
+			group.append(c)
+		_penned[id] = group
 
 
 ## The spots of a round: where to stand, what to face, what to do there.
@@ -71,9 +121,9 @@ func spots_for(round_name: String) -> Array[Dictionary]:
 			for p: PlacePiece in layout.pieces_of(PlacePiece.Kind.DECORATION):
 				if p.model != null and p.model.resource_path.contains("debris"):
 					out.append({"go": p.position + Vector3(0, 0, 1.1), "face": p.position, "act": &"work"})
-		"yard":
+		"yard":  # (in front of the farmhouse)
 			for i: int in 5:
-				var at := Vector3(rng.randf_range(-5.0, 1.5), 0, rng.randf_range(-4.6, -3.9))
+				var at := Vector3(rng.randf_range(-20.0, -6.0), 0, rng.randf_range(-15.5, -13.0))
 				out.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, 1), "act": &"idle"})
 	return out
 
@@ -93,7 +143,7 @@ func _process(delta: float) -> void:
 				r.at = (int(r.at) + 1 + rng.randi() % maxi(1, spots.size() - 1)) % spots.size()
 				c.stop_action()
 				c.face_point = Vector3.INF
-				c.walk(PackedVector3Array([spots[int(r.at)].go]))
+				c.walk(PackedVector3Array([spots[int(r.at)].go]) if spots[int(r.at)].has("pen") else _route(c.position, spots[int(r.at)].go))
 		else:
 			var to: Vector3 = spot.go
 			if Vector2(c.position.x - to.x, c.position.z - to.z).length() <= NEAR:

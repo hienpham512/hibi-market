@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"castella"
+workshop = &"sweets_kitchen"
+inputs = {"egg": 2, "wheat": 2}
+output = &"castella"
+seconds = 240
+unlock_level = 5
+output_count = 1

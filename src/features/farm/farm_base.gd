@@ -7,7 +7,7 @@ extends PlaceBase
 
 const LAYOUT: String = "res://data/farm/farm_base.tres"
 const CAMERA_LIMITS: String = "res://data/camera/farm_base_camera.tres"
-const STREAM_X: float = 4.2
+const STREAM_X: float = 12.0
 const STREAM_WIDTH: float = 1.3
 ## The water wheel's turn, radians per second.
 const WHEEL_SPEED: float = 0.5
@@ -50,13 +50,13 @@ const TERRAIN: String = "res://data/terrain/farm_world.tres"
 ## Boats on the farm's lake below (a fisherman by day, a spirit lantern boat at night).
 const BOAT_ROUTES: Array[Dictionary] = [
 	{"name": "Fishing", "model": "res://assets/models/world/boat_fishing_a.glb", "speed": 0.25, "when": "day", "loop": true,
-		"points": [Vector2(-12, 40), Vector2(8, 36), Vector2(18, 46), Vector2(-4, 50), Vector2(-12, 40)]},
+		"points": [Vector2(-14, 60), Vector2(8, 56), Vector2(20, 66), Vector2(-4, 70), Vector2(-14, 60)]},
 	{"name": "LanternBoat", "model": "res://assets/models/world/boat_lantern_a.glb", "speed": 0.35, "when": "night", "loop": true,
-		"points": [Vector2(-20, 44), Vector2(0, 38), Vector2(22, 44), Vector2(0, 52), Vector2(-20, 44)]},
+		"points": [Vector2(-22, 64), Vector2(0, 58), Vector2(24, 64), Vector2(0, 72), Vector2(-22, 64)]},
 ]
 ## The waterfall's lip and foot (world.md 4.1: the stream comes down from the mountain over the cliff).
-const FALL_LIP: Vector3 = Vector3(STREAM_X, 10.6, -21.6)
-const FALL_FOOT: Vector3 = Vector3(STREAM_X, WATER_LEVEL, -17.2)
+const FALL_LIP: Vector3 = Vector3(STREAM_X, 10.6, -33.6)
+const FALL_FOOT: Vector3 = Vector3(STREAM_X, WATER_LEVEL, -29.2)
 
 
 func _terrain() -> WorldTerrain:
@@ -69,7 +69,7 @@ func _shape_backdrop(backdrop: WorldBackdrop) -> void:
 
 
 func _ground_strips() -> Array[Vector2]:
-	return [Vector2(-40.0, 40.0)]
+	return [Vector2(-46.0, 46.0)]
 
 
 ## The stream (world.md 4.1): from the forest at the back down past the water wheel toward the market, a ribbon of

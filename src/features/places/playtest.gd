@@ -33,7 +33,9 @@ func run(on: Places, to_folder: String) -> void:
 	await places.curtain.finished
 	var farm := places.places[&"farm"] as FarmBase
 	farm.set_hour(10.0)
-	await _view(farm, Vector3(-4, 0, 1.5), 0.42, 0)
+	await _view(farm, Vector3(-2, 0, -2), 1.0, 0)
+	await _shot("t02a_farm_whole")
+	await _view(farm, Vector3(-18, 0, -3), 0.5, 0)
 	await _shot("t02_farm_start")
 	# plant every field and paddy
 	var fields: Array[int] = []
@@ -49,7 +51,8 @@ func run(on: Places, to_folder: String) -> void:
 		var crop: StringName = &"rice" if paddy else (&"daikon" if i % 2 == 0 else &"rice")
 		if not paddy and crop == &"rice":
 			crop = &"cabbage"
-		var r: BackendResult = await play.ask(&"plant", {"field": GamePlay.field_key(i), "crop": String(crop), "paddy": paddy})
+		var r: BackendResult = await play.ask(&"plant", {"field": GamePlay.field_key(i), "crop": String(crop), "paddy": paddy,
+			"ordinal": play.field_ordinal(farm, i)})
 		_log("plant %s on %d: %s" % [crop, i, r.accepted])
 	play.hud.panel.hide_panel()
 	await _wait(0.8)
@@ -84,6 +87,19 @@ func run(on: Places, to_folder: String) -> void:
 	await _wait(0.6)
 	await _shot("t08_storehouse")
 	play.hud.panel.hide_panel()
+	# the farm grows: land bought, the chicken coop built, its chickens
+	game.level = maxi(game.level, 2)
+	game.coins += 400
+	var land: BackendResult = await play.ask(&"buy_land", {"block": 0})
+	play._refresh_land(farm)
+	var coop: BuildingSlot = farm.layout.building(&"chicken_coop")
+	play.open_farm_site(farm, coop)
+	await _view(farm, coop.position + Vector3(0, 0, 3), 0.4, 0)
+	await _shot("t08d_coop_site")
+	await play._build_farm(farm, coop)
+	await _wait(2.0)
+	await _shot("t08e_coop_built")
+	_log("land bought: %s (plots open: %d); coop built: %s" % [land.accepted, MarketRules.OPEN_PLOTS + game.farm_land * 4, game.farm_built.has("chicken_coop")])
 	# the market: stock the stores, customers buy
 	places.switch_to(&"market")
 	await places.curtain.finished

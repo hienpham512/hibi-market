@@ -559,3 +559,9 @@ interface, phases). Phase 1, done here:
   storehouse), a home (residents move in: day customers who come back every day; more residents, more customers)
   or an attraction (visitors pay a little, atmosphere). 29 kinds (`data/town`, `tools/data/town_buildings.py`).
   Requests `build_lot` and `move_in` (rule 6). Tofu and aburaage are now their own family (the tofu shop).
+- (D70, phase 3) **The big farm** (`tools/data/farm_base_layout.py` writes its layout, land and camera): an 80 x 56 m
+  meadow, the waterfall and stream through the middle with a bridge; one big field of 24 plots (12 open, three blocks
+  of 4 bought as land at levels 2, 4, 6: `buy_land`), four paddies, the three workshops in a row, the chicken coop
+  (level 2) and the cow barn (level 4) with fenced paddocks and their animals (`build_farm`; they work like
+  workshops: rice → eggs, cabbage → milk), the orchard, the tea terrace, paths the farm hands follow. New goods: eggs,
+  milk, purin, matcha latte, castella (28 items, 17 recipes).

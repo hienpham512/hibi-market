@@ -13,4 +13,4 @@ rsync -a --delete --exclude .git --exclude .godot --exclude graphify-out \
 "$GODOT" --headless --path "$COPY" --import >"$COPY/.import.log" 2>&1 || { tail -30 "$COPY/.import.log"; exit 1; }
 "$GODOT" --headless --path "$COPY" --import >>"$COPY/.import.log" 2>&1 || true
 "$GODOT" --path "$COPY" --resolution 1600x900 res://src/features/places/places.tscn -- --playtest="$OUT" --new-game 2>&1 \
-	| grep -E "PLAYTEST|SCRIPT ERROR|ERROR:" | grep -v "ObjectDB\|resources still in use" | head -60
+	| grep -E "PLAYTEST|SCRIPT ERROR|ERROR:" | grep -v "ObjectDB\|resources still in use\|PLAYTEST plant \|PLAYTEST harvest [0-9]" | head -60

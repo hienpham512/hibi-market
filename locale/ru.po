@@ -132,14 +132,23 @@ msgstr "Строить (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Режим строительства: нажмите на предмет, чтобы передвинуть · G — готово"
 
+msgid "Build the %s"
+msgstr "Построить: %s"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Здания можно двигать, но не убирать."
 
 msgid "Buy a decoration in the shop"
 msgstr "Купите украшение в лавке"
 
+msgid "Buy and clear the land"
+msgstr "Купить и расчистить"
+
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
+
+msgid "Buy this land first."
+msgstr "Сначала купите эту землю."
 
 msgid "Cabbage"
 msgstr "Капуста"
@@ -149,6 +158,9 @@ msgstr "Капитан Фунаки"
 
 msgid "Cast test"
 msgstr "Проверка персонажей"
+
+msgid "Castella"
+msgstr "Кастелла"
 
 msgid "Characters"
 msgstr "Персонажи"
@@ -161,6 +173,9 @@ msgstr "Дёшево"
 
 msgid "Cherry tree"
 msgstr "Сакура"
+
+msgid "Chicken coop"
+msgstr "Курятник"
 
 msgid "Chickens"
 msgstr "Курочки"
@@ -209,6 +224,9 @@ msgstr "Угловой дом"
 
 msgid "Cow"
 msgstr "Корова"
+
+msgid "Cow barn"
+msgstr "Коровник"
 
 msgid "Crates"
 msgstr "Ящики"
@@ -260,6 +278,9 @@ msgstr "Сумерки: зажглись фонари, скоро на рыно�
 
 msgid "Edging stones"
 msgstr "Бордюрные камни"
+
+msgid "Eggs"
+msgstr "Яйца"
 
 msgid "Emi"
 msgstr "Эми"
@@ -588,6 +609,9 @@ msgstr "Общая громкость"
 msgid "Matcha"
 msgstr "Матча"
 
+msgid "Matcha latte"
+msgstr "Матча-латте"
+
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
 
@@ -611,6 +635,9 @@ msgstr "Мидори-сэнсэй"
 
 msgid "Mike"
 msgstr "Микэ"
+
+msgid "Milk"
+msgstr "Молоко"
 
 msgid "Mio"
 msgstr "Мио"
@@ -671,6 +698,9 @@ msgstr "Нужен причал"
 
 msgid "New game"
 msgstr "Новая игра"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "Новая земля расчищена: ещё 4 грядки!"
 
 msgid "Night"
 msgstr "Ночь"
@@ -750,6 +780,9 @@ msgstr "Заказ выполнен!"
 msgid "Orders"
 msgstr "Заказы"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "Заросшая земля: расчистить 4 грядки"
+
 msgid "Pampas grass"
 msgstr "Пампасная трава"
 
@@ -785,6 +818,9 @@ msgstr "Понкити"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
+
+msgid "Purin"
+msgstr "Пурин"
 
 msgid "Quit"
 msgstr "Выйти"

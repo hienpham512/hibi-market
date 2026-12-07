@@ -10,3 +10,4 @@ inputs = {"rice": 3, "soybeans": 1}
 output = &"senbei"
 seconds = 150
 unlock_level = 4
+output_count = 1

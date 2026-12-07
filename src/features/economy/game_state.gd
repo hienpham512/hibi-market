@@ -40,6 +40,8 @@ var prices: Dictionary = {}           # store id -> -1 cheap, 0 normal, 1 dear
 var lots: Dictionary = {}             # market slot id -> town building id (what the player built there)
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
+var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
+var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
@@ -180,7 +182,7 @@ func to_dict() -> Dictionary:
 		"crafting": crafting, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
-		"next_move_in": next_move_in}
+		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -207,6 +209,8 @@ func from_dict(d: Dictionary) -> void:
 	lots = d.get("lots", lots)
 	residents = d.get("residents", residents)
 	next_move_in = int(d.get("next_move_in", 0))
+	farm_land = int(d.get("farm_land", 0))
+	farm_built = d.get("farm_built", {})
 
 
 static func _ints(d: Variant) -> Dictionary:

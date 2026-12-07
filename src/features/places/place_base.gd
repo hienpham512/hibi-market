@@ -196,6 +196,12 @@ func _apply_game() -> void:
 	if place_id == &"market":  # (the town's lots: what the player built on each, or a building site)
 		for slot: BuildingSlot in layout.buildings:
 			configure_lot(slot)
+	elif place_id == &"farm":  # (the coop and the barn: a building site until built)
+		for slot: BuildingSlot in layout.buildings:
+			if MarketRules.FARM_BUILD.has(String(slot.id)) and not game.farm_built.has(String(slot.id)):
+				slot.set_meta(&"site", slot.levels.duplicate())
+				slot.levels.clear()
+				slot.levels.append(load(LOT_MODEL) as PackedScene)
 	for slot: BuildingSlot in layout.buildings:
 		slot.level = clampi(game.building_level(place_id, slot.id, slot.level), 1, maxi(1, slot.levels.size()))
 	var e: Dictionary = game.place_edits(place_id)
@@ -270,6 +276,27 @@ func configure_lot(slot: BuildingSlot) -> void:
 	slot.level_forward = Array(forward, TYPE_FLOAT, &"", null)
 	slot.buy_distance = Array([1.6, 1.8, 2.45, 2.65], TYPE_FLOAT, &"", null)
 	slot.set_meta(&"type", t)
+
+
+## A farm building site built (after the request was accepted): its real models back, the light moment.
+func build_on_site(slot_id: StringName) -> void:
+	var slot: BuildingSlot = layout.building(slot_id)
+	if slot == null or not slot.has_meta(&"site"):
+		return
+	slot.levels.clear()
+	for scene: PackedScene in slot.get_meta(&"site"):
+		slot.levels.append(scene)
+	slot.remove_meta(&"site")
+	slot.level = 1
+	var old: Node3D = building_nodes.get(slot_id) as Node3D
+	if old != null:
+		old.queue_free()
+	_build_building(slot)
+	var effect := UpgradeEffect.new()
+	effect.building = building_nodes[slot_id] as Node3D
+	effect.size = _size_of(effect.building)
+	effect.position = effect.building.position
+	add_child(effect)
 
 
 ## Builds on a lot (after the request was accepted): the new building springs up with the light moment.

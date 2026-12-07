@@ -132,14 +132,23 @@ msgstr "Xây dựng (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Chế độ xây dựng: bấm vào vật để di chuyển · G để xong"
 
+msgid "Build the %s"
+msgstr "Xây %s"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Công trình có thể di chuyển, không cất được."
 
 msgid "Buy a decoration in the shop"
 msgstr "Mua một món trang trí ở cửa hàng"
 
+msgid "Buy and clear the land"
+msgstr "Mua và khai hoang"
+
 msgid "Buy it in the shop first."
 msgstr "Hãy mua ở cửa hàng trước."
+
+msgid "Buy this land first."
+msgstr "Hãy mua mảnh đất này trước."
 
 msgid "Cabbage"
 msgstr "Bắp cải"
@@ -149,6 +158,9 @@ msgstr "Thuyền trưởng Funaki"
 
 msgid "Cast test"
 msgstr "Thử nhân vật"
+
+msgid "Castella"
+msgstr "Bánh castella"
 
 msgid "Characters"
 msgstr "Nhân vật"
@@ -161,6 +173,9 @@ msgstr "Rẻ"
 
 msgid "Cherry tree"
 msgstr "Cây anh đào"
+
+msgid "Chicken coop"
+msgstr "Chuồng gà"
 
 msgid "Chickens"
 msgstr "Gà"
@@ -209,6 +224,9 @@ msgstr "Nhà góc phố"
 
 msgid "Cow"
 msgstr "Bò"
+
+msgid "Cow barn"
+msgstr "Chuồng bò"
 
 msgid "Crates"
 msgstr "Thùng thưa"
@@ -260,6 +278,9 @@ msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
 msgid "Edging stones"
 msgstr "Đá viền"
+
+msgid "Eggs"
+msgstr "Trứng"
 
 msgid "Emi"
 msgstr "Emi"
@@ -588,6 +609,9 @@ msgstr "Âm lượng chung"
 msgid "Matcha"
 msgstr "Matcha"
 
+msgid "Matcha latte"
+msgstr "Matcha latte"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
@@ -611,6 +635,9 @@ msgstr "Cô Midori"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Milk"
+msgstr "Sữa"
 
 msgid "Mio"
 msgstr "Mio"
@@ -671,6 +698,9 @@ msgstr "Cần cầu tàu"
 
 msgid "New game"
 msgstr "Chơi mới"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "Đất mới đã khai hoang: thêm 4 ô ruộng!"
 
 msgid "Night"
 msgstr "Ban đêm"
@@ -750,6 +780,9 @@ msgstr "Đã giao đơn!"
 msgid "Orders"
 msgstr "Đơn hàng"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "Đất hoang: khai hoang thêm 4 ô"
+
 msgid "Pampas grass"
 msgstr "Cỏ lau"
 
@@ -785,6 +818,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
+
+msgid "Purin"
+msgstr "Bánh flan"
 
 msgid "Quit"
 msgstr "Thoát"

@@ -132,14 +132,23 @@ msgstr "建築 (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "建築モード：動かす物をクリック · Gで終了"
 
+msgid "Build the %s"
+msgstr "%sを建てる"
+
 msgid "Buildings can be moved, not stored."
 msgstr "建物は動かせますが、しまえません。"
 
 msgid "Buy a decoration in the shop"
 msgstr "お店で飾りを買う"
 
+msgid "Buy and clear the land"
+msgstr "土地を買って開墾する"
+
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
+
+msgid "Buy this land first."
+msgstr "まずこの土地を買いましょう。"
 
 msgid "Cabbage"
 msgstr "キャベツ"
@@ -149,6 +158,9 @@ msgstr "船木船長"
 
 msgid "Cast test"
 msgstr "キャストテスト"
+
+msgid "Castella"
+msgstr "カステラ"
 
 msgid "Characters"
 msgstr "キャラクター"
@@ -161,6 +173,9 @@ msgstr "安く"
 
 msgid "Cherry tree"
 msgstr "桜の木"
+
+msgid "Chicken coop"
+msgstr "鶏小屋"
 
 msgid "Chickens"
 msgstr "ニワトリ"
@@ -209,6 +224,9 @@ msgstr "角の家"
 
 msgid "Cow"
 msgstr "ウシ"
+
+msgid "Cow barn"
+msgstr "牛小屋"
 
 msgid "Crates"
 msgstr "木箱"
@@ -260,6 +278,9 @@ msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやっ
 
 msgid "Edging stones"
 msgstr "縁石"
+
+msgid "Eggs"
+msgstr "卵"
 
 msgid "Emi"
 msgstr "恵美"
@@ -588,6 +609,9 @@ msgstr "全体の音量"
 msgid "Matcha"
 msgstr "抹茶"
 
+msgid "Matcha latte"
+msgstr "抹茶ラテ"
+
 msgid "Matsuri-san"
 msgstr "祭さん"
 
@@ -611,6 +635,9 @@ msgstr "翠先生"
 
 msgid "Mike"
 msgstr "ミケ"
+
+msgid "Milk"
+msgstr "牛乳"
 
 msgid "Mio"
 msgstr "美緒"
@@ -671,6 +698,9 @@ msgstr "桟橋が必要"
 
 msgid "New game"
 msgstr "はじめから"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "新しい土地を開墾：畑が4つ増えました！"
 
 msgid "Night"
 msgstr "夜"
@@ -750,6 +780,9 @@ msgstr "注文完了！"
 msgid "Orders"
 msgstr "注文"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "草ぼうぼうの土地：畑を4つ開墾"
+
 msgid "Pampas grass"
 msgstr "ススキ"
 
@@ -785,6 +818,9 @@ msgstr "ぽん吉"
 
 msgid "Pottery stall"
 msgstr "焼き物屋台"
+
+msgid "Purin"
+msgstr "プリン"
 
 msgid "Quit"
 msgstr "おわる"

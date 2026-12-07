@@ -132,14 +132,23 @@ msgstr "Bauen (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Baumodus: etwas anklicken, um es zu bewegen · G zum Beenden"
 
+msgid "Build the %s"
+msgstr "%s bauen"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Gebäude kann man versetzen, aber nicht einlagern."
 
 msgid "Buy a decoration in the shop"
 msgstr "Kaufe eine Dekoration im Laden"
 
+msgid "Buy and clear the land"
+msgstr "Land kaufen und roden"
+
 msgid "Buy it in the shop first."
 msgstr "Kaufe es zuerst im Laden."
+
+msgid "Buy this land first."
+msgstr "Kauf zuerst dieses Land."
 
 msgid "Cabbage"
 msgstr "Kohl"
@@ -149,6 +158,9 @@ msgstr "Kapitän Funaki"
 
 msgid "Cast test"
 msgstr "Figurentest"
+
+msgid "Castella"
+msgstr "Castella"
 
 msgid "Characters"
 msgstr "Figuren"
@@ -161,6 +173,9 @@ msgstr "Günstig"
 
 msgid "Cherry tree"
 msgstr "Kirschbaum"
+
+msgid "Chicken coop"
+msgstr "Hühnerstall"
 
 msgid "Chickens"
 msgstr "Hühner"
@@ -209,6 +224,9 @@ msgstr "Eckhaus"
 
 msgid "Cow"
 msgstr "Kuh"
+
+msgid "Cow barn"
+msgstr "Kuhstall"
 
 msgid "Crates"
 msgstr "Kisten"
@@ -260,6 +278,9 @@ msgstr "Dämmerung: Die Laternen brennen, bald kommen die Geister zum Markt."
 
 msgid "Edging stones"
 msgstr "Randsteine"
+
+msgid "Eggs"
+msgstr "Eier"
 
 msgid "Emi"
 msgstr "Emi"
@@ -588,6 +609,9 @@ msgstr "Gesamtlautstärke"
 msgid "Matcha"
 msgstr "Matcha"
 
+msgid "Matcha latte"
+msgstr "Matcha Latte"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
@@ -611,6 +635,9 @@ msgstr "Frau Midori"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Milk"
+msgstr "Milch"
 
 msgid "Mio"
 msgstr "Mio"
@@ -671,6 +698,9 @@ msgstr "Braucht den Steg"
 
 msgid "New game"
 msgstr "Neues Spiel"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "Neues Land gerodet: 4 Felder mehr!"
 
 msgid "Night"
 msgstr "Nacht"
@@ -750,6 +780,9 @@ msgstr "Auftrag erfüllt!"
 msgid "Orders"
 msgstr "Aufträge"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "Verwildertes Land: 4 Felder roden"
+
 msgid "Pampas grass"
 msgstr "Pampasgras"
 
@@ -785,6 +818,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Töpferstand"
+
+msgid "Purin"
+msgstr "Purin"
 
 msgid "Quit"
 msgstr "Beenden"

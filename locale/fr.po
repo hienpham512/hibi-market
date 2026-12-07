@@ -132,14 +132,23 @@ msgstr "Construire (G)"
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Mode construction : cliquez sur un objet pour le déplacer · G pour finir"
 
+msgid "Build the %s"
+msgstr "Construire : %s"
+
 msgid "Buildings can be moved, not stored."
 msgstr "Les bâtiments se déplacent, mais ne se rangent pas."
 
 msgid "Buy a decoration in the shop"
 msgstr "Acheter une décoration à la boutique"
 
+msgid "Buy and clear the land"
+msgstr "Acheter et défricher"
+
 msgid "Buy it in the shop first."
 msgstr "Achetez-le d'abord à la boutique."
+
+msgid "Buy this land first."
+msgstr "Achetez d'abord ce terrain."
 
 msgid "Cabbage"
 msgstr "Chou"
@@ -149,6 +158,9 @@ msgstr "Capitaine Funaki"
 
 msgid "Cast test"
 msgstr "Test des personnages"
+
+msgid "Castella"
+msgstr "Castella"
 
 msgid "Characters"
 msgstr "Personnages"
@@ -161,6 +173,9 @@ msgstr "Bon marché"
 
 msgid "Cherry tree"
 msgstr "Cerisier"
+
+msgid "Chicken coop"
+msgstr "Poulailler"
 
 msgid "Chickens"
 msgstr "Poules"
@@ -209,6 +224,9 @@ msgstr "Maison d'angle"
 
 msgid "Cow"
 msgstr "Vache"
+
+msgid "Cow barn"
+msgstr "Étable"
 
 msgid "Crates"
 msgstr "Caisses"
@@ -260,6 +278,9 @@ msgstr "Crépuscule : les lanternes s'allument, les esprits viendront bientôt a
 
 msgid "Edging stones"
 msgstr "Bordures en pierre"
+
+msgid "Eggs"
+msgstr "Œufs"
 
 msgid "Emi"
 msgstr "Emi"
@@ -588,6 +609,9 @@ msgstr "Volume général"
 msgid "Matcha"
 msgstr "Matcha"
 
+msgid "Matcha latte"
+msgstr "Matcha latte"
+
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
@@ -611,6 +635,9 @@ msgstr "Madame Midori"
 
 msgid "Mike"
 msgstr "Mike"
+
+msgid "Milk"
+msgstr "Lait"
 
 msgid "Mio"
 msgstr "Mio"
@@ -671,6 +698,9 @@ msgstr "Il faut le ponton"
 
 msgid "New game"
 msgstr "Nouvelle partie"
+
+msgid "New land cleared: 4 more plots!"
+msgstr "Nouveau terrain défriché : 4 parcelles de plus !"
 
 msgid "Night"
 msgstr "Nuit"
@@ -750,6 +780,9 @@ msgstr "Commande honorée !"
 msgid "Orders"
 msgstr "Commandes"
 
+msgid "Overgrown land: clear 4 more plots"
+msgstr "Terrain en friche : 4 parcelles à défricher"
+
 msgid "Pampas grass"
 msgstr "Herbe de la pampa"
 
@@ -785,6 +818,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Étal de poterie"
+
+msgid "Purin"
+msgstr "Purin"
 
 msgid "Quit"
 msgstr "Quitter"
