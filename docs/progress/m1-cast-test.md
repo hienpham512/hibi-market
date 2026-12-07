@@ -157,6 +157,19 @@ and walking), `faces_sheet.jpg` and the line-up sheets re-captured. Verdicts unc
 14 regenerate): the regenerate verdicts are the heads-too-big ones, which the fixes do not touch. Kaito's face is
 now fine, so his only remaining problem is his proportions. Some faces in the sheet were caught mid-blink.
 
+## 9. The owner's face fixes, 7 Dec (round 4, D52)
+| Owner's note | Fix |
+| --- | --- |
+| Hana's face too big for her head | face card 0.82 of the head's width |
+| Fumi, Genzo, Goro already have brows | no painted brows (`no_brows`) |
+| Genzo's eyes over his glasses | eyes lowered into the rims (face lift 0.12 → 0.04) |
+| Asa: lower and cuter | card 0.05 head lower, 0.95 size; rounder eyes, soft arched brows, a small smile |
+| Scratches on and under the cheeks | sun shadow filter and bias; characters take cast shadows at 40% (no hard hair shadows on faces); cheeks repainted in one skin shade; laugh lines, wrinkles, stubble and dust marks off |
+| Mouths look weird | a new tapered symmetric smile; happy a wider one; talking without teeth |
+
+Close-ups: `CAST_KEEP_RAW=1 CAST_CAPTURE_ARGS=--faces-only tools/capture_cast_test.sh` keeps the full-size frames in
+`docs/screenshots/cast_test/_raw/` (not committed).
+
 ## Not done / honest gaps
 - The repaint is automatic colour grouping, not a hand repaint.
 - The sitting pose for long skirts, the seat measure and the 2 cm walking dip are not fixed.

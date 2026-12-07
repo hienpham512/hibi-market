@@ -16,7 +16,8 @@ Where things stand, for the next session. Keep this current.
   problems and prompt changes: `docs/progress/m1-cast-test.md`; shots `docs/screenshots/cast_test/`; D46–D50.
   Round 3 (the owner's fixes, D51, section 8 of the progress file): the hands and arms rig cleanly, faces no longer
   scratched, Kaito's arms and hat fixed, a gentler walk for the women, closed mouths by default, Tetsu keeps his
-  model's face.
+  model's face. Round 4 (D52, section 9): Hana, Asa and Genzo's faces placed again, no painted brows where the
+  model has them, new cute mouths, the cheek scratches gone (shadows and texture).
 
 ## Next
 - **Cast:** the owner reviews `docs/progress/m1-cast-test.md` and the face and line-up sheets; regenerate the 14

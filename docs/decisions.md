@@ -307,3 +307,13 @@ shader, so the low-poly head no longer cuts the eyes into scratches. (4) The wom
 and softly bent elbows (cast.md: girl, woman, maiden). (5) No open mouth by default: resting mouths are always
 closed, happy is a closed smile; an open mouth only when talking or surprised, and never for Kenta. (6) Old Tetsu has
 no face card and keeps Tripo's painted face (`keeps_model_face`). (The owner; Claude for how.)
+
+**D52. Owner's face fixes, 7 Dec (round 4)** (7 Dec). (1) Hana's face card smaller (0.82); Asa's lower (−0.05 head)
+and softer (rounder eyes, gentle arched brows); Genzo's eyes moved down inside his glasses' rims. (2) No painted
+brows where the model has its own (Fumi, Genzo, Goro: `no_brows`). (3) A new mouth for everyone: one soft symmetric
+curve, fuller in the middle, tapering to fine upturned ends, no tick at one end; talking mouths show no teeth.
+(4) The cheek "scratches" had three causes, all fixed: grainy sun-shadow filtering (sun normal bias 2.5, bias 0.04,
+high soft-shadow filter), the characters' own hair casting hard shadows on their faces (characters take the sun's
+cast shadows at 40%: `__character` material, `received_shadow`), and brown blotches the repaint grouped into the
+cheeks (the cheeks and lower face repainted in the face's commonest skin shade, warm shades only). The painted laugh
+lines, deep wrinkles, stubble and dust are off: at game size they read as scratches. (The owner; Claude for how.)
