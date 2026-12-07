@@ -127,6 +127,27 @@ the face only adds animal eye colours and, for the cats, the foxes and the rabbi
 - **Placement:** y24_nurarihyon's card sits low on his tall head; the animal spirits' cards sit on the face between
   the modelled ears, as for the humans.
 
+## 3d. The helpers and animals (Phase A3, 7 Dec)
+Simple cute faces that still blink (the owner's request). What the model has stays (section 4); animals and pets
+always keep their own faces, never a card (the owner, 7 Dec).
+
+| Id | Name | Face |
+| --- | --- | --- |
+| h01_broom | Hōki | dot eyes and a tiny smile under its bandana (painted card) |
+| h02_teapot | Kyūsu | its own painted face (・ω・), no card |
+| h03_basket | Kago | dot eyes, a tiny smile, rosy cheeks (card) |
+| h04_geta | Geta | no card: its long hair hangs over its face (the model's) |
+| h05_lantern | Tōrō | dot eyes and a small smile under the cap (card) |
+| h06_ricebale | Tawara | dot eyes, a tiny smile on the bare face in the straw (card) |
+| h07_wateringcan | Jōro | its own painted eyes and modelled nose, no card |
+| h08_ricetub | Ohitsu | dot eyes and a tiny smile on the rice (card) |
+| a01_chicken | Chickens | its own painted eyes and modelled beak, no card |
+| a02_cow | Cow | its own painted face, no card |
+| a03_shiba | Pochi | its own painted face, no card |
+| a04_cat | Mike | its own painted face, no card |
+| a05_duck | Ducks | its own painted eyes and modelled bill, no card |
+| a06_heron | Heron | its own painted eyes and modelled beak, no card |
+
 ## 4. How faces are made (Claude Code)
 1. **Keep what the model already has** (the owner, 7 Dec): if Tripo painted or modelled part of the face (eyes, brows,
    a mouth, a beard, glasses), it stays and only the missing parts are painted (mouth kept: Ren; a whole face, no

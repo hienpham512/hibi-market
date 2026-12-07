@@ -1,0 +1,156 @@
+{
+ "id": "a02_cow",
+ "raw": {
+  "objects": 1,
+  "meshes": 1,
+  "armature": false,
+  "animations": 0,
+  "triangles": 9860,
+  "materials": [
+   "tripo_mat_afdfdc12-a31e-4a7e-a4a2-5b2f265ea640"
+  ],
+  "textures": {
+   "NormalGL_530443a9-6a79-43bd-8cbf-de6d2abf77bb": [
+    4096,
+    4096
+   ],
+   "tripo_image_afdfdc12-a31e-4a7e-a4a2-5b2f265ea640_0": [
+    4096,
+    4096
+   ],
+   "tripo_image_afdfdc12-a31e-4a7e-a4a2-5b2f265ea640_1": [
+    4096,
+    4096
+   ]
+  },
+  "facing": "-X (turned round: the face was on the back)",
+  "height": 0.9772,
+  "vertices_split": 6114,
+  "vertices": 4924,
+  "islands": 1,
+  "small_islands": [],
+  "open_edges": 0,
+  "base": {
+   "bottom_width": 0.278,
+   "bottom_depth": 0.084,
+   "looks_like_base": false
+  }
+ },
+ "palette": [
+  [
+   0.179,
+   0.143,
+   0.114
+  ],
+  [
+   0.953,
+   0.91,
+   0.842
+  ],
+  [
+   0.131,
+   0.096,
+   0.067
+  ],
+  [
+   0.896,
+   0.835,
+   0.764
+  ],
+  [
+   0.923,
+   0.871,
+   0.802
+  ],
+  [
+   0.494,
+   0.437,
+   0.388
+  ],
+  [
+   0.311,
+   0.266,
+   0.228
+  ],
+  [
+   0.793,
+   0.179,
+   0.171
+  ],
+  [
+   0.91,
+   0.685,
+   0.485
+  ],
+  [
+   0.863,
+   0.796,
+   0.725
+  ],
+  [
+   0.952,
+   0.78,
+   0.611
+  ],
+  [
+   0.148,
+   0.114,
+   0.086
+  ],
+  [
+   0.232,
+   0.194,
+   0.163
+  ],
+  [
+   0.984,
+   0.847,
+   0.677
+  ],
+  [
+   0.96,
+   0.93,
+   0.86
+  ],
+  [
+   0.801,
+   0.738,
+   0.669
+  ],
+  [
+   0.716,
+   0.655,
+   0.592
+  ],
+  [
+   0.17,
+   0.11,
+   0.1
+  ],
+  [
+   0.626,
+   0.558,
+   0.5
+  ],
+  [
+   0.385,
+   0.336,
+   0.292
+  ]
+ ],
+ "triangles": 4000,
+ "height_m": 0.85,
+ "class": "object",
+ "head": {
+  "scale": 1.0
+ },
+ "checks": {
+  "walk_feet": {
+   "speed_m_s": 0.25
+  },
+  "seat_m": 0.0
+ },
+ "name": "Cow",
+ "role": "Cow barn",
+ "face": null
+}

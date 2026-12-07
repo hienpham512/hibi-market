@@ -381,3 +381,14 @@ in the game: a soft night glow, fox fire (Byakko, Konta), frost (Yuki), a little
 floating with a trail (Chochin, Ittan-momen, Kodama), a lantern light (Chochin), a glow in the hood (the Ferryman),
 rising sparkles on appearing and disappearing. (4) Clips of each act: `--specials-only` capture, GIFs in
 `docs/screenshots/cast_a2/specials/`. (The owner's request; Claude for how.)
+
+**D60. Phase A3: helpers and animals as soft one-piece movers; sleeve and arm fixes; a character viewer** (7 Dec). The
+helpers and animals came from Tripo as small chibi creatures; the human rig bent their big heads, caps, hats and ears
+wrongly (the owner: "animal rig are so wrong"), so all 14 use the object builder (D59): they move as one soft piece
+(waddle, hop, squash to sit, a bounce to react, a celebrate spin, a sleepy sway, each its own act). Animals and pets keep
+their own painted faces, never a card; helpers with a bare face get dot eyes; neither changes face with an action
+(`still_face`, the owner). Fixes from the owner's review: huge sleeves (Tsuru, Ponkichi) hang as modelled with the
+arms held a little open (`arms_out`); Toshi's sleeves follow his arms (`sleeves`); no painted brows for Kuroda, Funaki
+and Kame; Kame's eyes up under his brows, Nekomata's face bigger; characters take cast shadows at 20%. A character
+viewer (`src/features/lookdev/cast_viewer.tscn`, F6): pick any character, turn and zoom, play every animation, set
+expressions and the time of day (a helper agent built it). (The owner's request; Claude for how.)

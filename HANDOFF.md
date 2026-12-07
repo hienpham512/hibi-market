@@ -21,7 +21,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
-- **Phase A2 done, at checkpoint A2** (D59): the 6 special characters and 24 spirits, object spirits, spirit effects;
+- **Phase A3 done, at checkpoint A3** (D60): the 8 helpers and 6 animals; shots in `docs/screenshots/cast_a3/`.
+  Phase A (all 110 characters) is built; next is Phase B (rarity) after the owner's review. Check any character in
+  the viewer: open `src/features/lookdev/cast_viewer.tscn`, F6.
+- **Phase A2 done (checkpoint A2)** (D59): the 6 special characters and 24 spirits, object spirits, spirit effects;
   shots in `docs/screenshots/cast_a2/`. Next: A3 (helpers + animals).
 - **Phase A1 done (checkpoint A1)** (`docs/progress/phase-a-cast.md`, D57): 12 sellers and
   6 farm workers built; shots in `docs/screenshots/cast_a1/`. Next: A2 (24 spirits + 6 special).
