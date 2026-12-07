@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/c06_yui/char_customer_c06_yui.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/c06_yui/face_c06_yui.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"c06_yui"
+display_name = "Yui"
+role = "Day customer"
+proportion_class = &"adult"
+height_m = 1.35
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+walk_speed_m_s = 0.491
+seat_height_m = 0.168
+head_scale = 0.85
