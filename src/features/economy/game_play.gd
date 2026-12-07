@@ -35,7 +35,14 @@ func place() -> PlaceBase:
 func _ready() -> void:
 	catalog = load("res://data/catalog/catalog.tres") as DecorCatalog
 	hud.storehouse_pressed.connect(open_storehouse)
-	hud.shop_pressed.connect(open_shop)
+	hud.shop_pressed.connect(func() -> void:  # (the owner, 8 Dec: at the farm, the farm's store only)
+		if place() is FarmBase:
+			open_farm_store()
+		elif builder != null:
+			if not builder.active:
+				builder.toggle()
+			builder.open_catalogue()
+			builder._choose_category(9))
 	hud.book_pressed.connect(func() -> void:
 		var market := places.places.get(&"market") as MarketBase
 		if market != null and market.menu != null:
@@ -1079,26 +1086,70 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 # --- the storehouse and the shop ------------------------------------------------------------------------------------
 
 func open_storehouse() -> void:
-	hud.panel.open(tr("Storehouse"), func(panel: ActionPanel) -> void:
-		if game.storehouse.is_empty() and game.decor_owned.is_empty():
-			panel.line(tr("Empty. Plant crops on the farm's fields, then make products in the workshops."), UiStyle.MUTED, 9)
-		var goods: Array = []
-		for item: ItemData in _sorted_items(-1):
-			if game.count(item.id) > 0:
-				goods.append([String(item.id), tr(item.display_name), func() -> void: pass, true, str(game.count(item.id))])
-		if not goods.is_empty():
-			panel.grid(goods, 6)
-		if not game.decor_owned.is_empty():  # (decorations to place: tap one to place it)
-			var decor: Array = []
-			for key: String in game.decor_owned:
-				var e: Dictionary = _entry_for_key(key)
-				if e.is_empty():
-					continue
-				decor.append(["catalog_" + String(e.id), tr(String(e.name)), func() -> void:
-					hud.panel.hide_panel()
-					build.start_placing(e), true, "×%d" % int(game.decor_owned[key])])
-			panel.ribbon(tr("Decorations"))
-			panel.grid(decor, 6))
+	var w := CatalogWindow.new()
+	w.title = tr("Storehouse")
+	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
+		["category_decor", tr("Decorations"), _storehouse_decor]]
+	open_window(w)
+
+
+func _storehouse_goods(w: CatalogWindow) -> void:
+	var any: bool = false
+	for item: ItemData in _sorted_items(-1):
+		if game.count(item.id) > 0:
+			any = true
+			w.card(String(item.id), tr(item.display_name), "×%d" % game.count(item.id), true, func() -> void: pass)
+	if not any:
+		w.note(tr("Empty. Plant crops on the farm's fields, then make products in the workshops."))
+
+
+func _storehouse_seeds(w: CatalogWindow) -> void:
+	var any: bool = false
+	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		var n: int = int(game.seeds.get(String(item.id), 0))
+		if n > 0:
+			any = true
+			var crop: ItemData = item
+			w.card(String(item.id), tr(item.display_name), tr("%d packets") % n, true, func() -> void:
+				close_window()
+				hold(String(crop.id)))
+	for f: FarmItemData in game.farm_item_types.values():
+		var k: int = int(game.farm_items.get(String(f.id), 0))
+		if k > 0:
+			any = true
+			var it: FarmItemData = f
+			w.card(f.icon, tr(f.display_name), "×%d" % k, true, func() -> void:
+				close_window()
+				hold(String(it.id)))
+	if not any:
+		w.note(tr("No seeds: Tama's farm store at the farm gate sells them."))
+	else:
+		w.note(tr("Click one to take it in hand."))
+
+
+func _storehouse_decor(w: CatalogWindow) -> void:
+	var any: bool = false
+	for key: String in game.decor_owned:
+		var e: Dictionary = _entry_for_key(key)
+		if e.is_empty():
+			continue
+		any = true
+		w.card("catalog_" + String(e.id), tr(String(e.name)), "×%d" % int(game.decor_owned[key]), true, func() -> void:
+			close_window()
+			build.start_placing(e))
+	for id: Variant in game.build_inventory:  # (the market's stored pieces: placed from build mode)
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+		if d == null or int(game.build_inventory[id]) <= 0:
+			continue
+		any = true
+		w.card(d.icon if Icons.best(d.icon) != null else "build", tr(d.display_name), "×%d" % int(game.build_inventory[id]), true, func() -> void:
+			close_window()
+			if place() is MarketBase and builder != null:
+				if not builder.active:
+					builder.toggle()
+				builder._select(d))
+	if not any:
+		w.note(tr("No decorations stored."))
 
 
 func open_shop() -> void:
@@ -1193,8 +1244,12 @@ func _process(delta: float) -> void:
 			if not slot.in_menu:
 				continue
 			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
-			if node != null:  # (an empty shelf: the shop's picture with a red 0)
-				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", 3.8, "0")
+			if node != null:  # (an empty shelf: a small glowing shop line over the signboard, with a red 0)
+				var top: float = 3.8
+				var emblem := node.get_node_or_null("Emblem") as Node3D
+				if emblem != null:
+					top = emblem.position.y + 2.5 * emblem.scale.y
+				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", top, "0", true)
 		var market := p as MarketBase
 		var asking: Array = []
 		for who: Variant in game.offers:  # (a customer with an order: the order bubble over their head)
@@ -1215,7 +1270,7 @@ func _process(delta: float) -> void:
 
 ## A picture over a field or a building (bouncing: something to do there), or none when `icon_id` is empty; `badge`
 ## a small red number beside it. Fades out far from the camera.
-func _marker(node: Node3D, icon_id: String, height: float, badge: String) -> void:
+func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_only: bool = false) -> void:
 	var sprite: Sprite3D = _labels.get(node) as Sprite3D
 	if sprite == null or not is_instance_valid(sprite):
 		sprite = Sprite3D.new()
@@ -1243,8 +1298,10 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String) -> voi
 	if icon_id.is_empty():
 		sprite.visible = false
 		return
-	sprite.texture = Icons.line_texture(icon_id) if Icons.line_texture(icon_id) != null else Icons.get_icon(icon_id)
-	sprite.modulate = Color("fff1d6")  # (a line icon over the world, warm cream: D76)
+	var as_line: bool = line_only or Icons.is_line(icon_id)
+	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
+	sprite.pixel_size = 0.00042 if as_line else 0.0002  # (the full art is 256 px, the line icons 128)
+	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge
 	var p: PlaceBase = place()
@@ -1620,7 +1677,7 @@ func _show_held() -> void:
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_held_badge.add_child(words)
 	var pic: TextureRect = _held_badge.get_node("Pic") as TextureRect
-	pic.texture = Icons.line_texture(held) if held == "sickle" or held == "fertilizer" else Icons.get_icon(held)
+	pic.texture = Icons.best(held)
 	_held_badge.visible = not held.is_empty()
 
 
@@ -1644,53 +1701,51 @@ var _store_tab: int = 0
 func open_farm_store(tab: int = -1) -> void:
 	if tab >= 0:
 		_store_tab = tab
-	hud.panel.open(tr("Tama's farm store"), _fill_store)
+	var w := CatalogWindow.new()
+	w.title = tr("Tama's farm store")
+	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
+	w.tab = _store_tab
+	var fills: Array[Callable] = [_store_seeds, _store_items, _store_animals, _store_workshops, _store_decor, _store_sell]
+	for i: int in STORE_TABS.size():
+		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
+	open_window(w)
 
 
-func _fill_store(panel: ActionPanel) -> void:
-		var head := HBoxContainer.new()
-		head.add_theme_constant_override(&"separation", 10)
-		var face := TextureRect.new()
-		face.texture = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
-		face.custom_minimum_size = Vector2(46, 46)
-		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		head.add_child(face)
-		var tabs := HBoxContainer.new()
-		tabs.add_theme_constant_override(&"separation", 6)
-		head.add_child(tabs)
-		for i: int in STORE_TABS.size():
-			var b: Button = Icons.round_button(String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), 40.0,
-				&"primary" if i == _store_tab else &"default")
-			var index: int = i
-			b.pressed.connect(func() -> void: _store_tab = index)
-			tabs.add_child(Icons.captioned(b, tr(String(STORE_TABS[i][1])), 64.0))
-		panel.add_row(head)
-		match _store_tab:
-			0:
-				_store_seeds(panel)
-			1:
-				_store_items(panel)
-			2:
-				_store_animals(panel)
-			3:
-				_store_workshops(panel)
-			4:
-				_store_decor(panel)
-			5:
-				_store_sell(panel)
+## A catalogue window over the place: every other pop-up closes; it closes when another opens (D85).
+var _window: CatalogWindow = null
 
 
-func _store_seeds(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Seeds: packets of %d") % SEED_PACK)
-	var entries: Array = []
+func open_window(w: CatalogWindow) -> void:
+	hud.close_popups()
+	if _window != null and is_instance_valid(_window):
+		_window.close()
+	_window = w
+	add_child(w)
+	hud.overlay_open = true  # (the goals card steps aside while a window is open)
+	w.closed.connect(func() -> void:
+		if not _overlay_busy and not (builder != null and builder.active):
+			hud.overlay_open = false
+		if _store_tab >= 0 and w.title == tr("Tama's farm store"):
+			_store_tab = w.tab)
+	hud.closers.append(func() -> void:
+		if is_instance_valid(w):
+			w.close())
+
+
+func close_window() -> void:
+	if _window != null and is_instance_valid(_window):
+		_window.close()
+
+
+func _store_seeds(w: CatalogWindow) -> void:
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 		var locked: bool = item.unlock_level > game.level
 		var have: int = int(game.seeds.get(String(item.id), 0))
 		var crop: ItemData = item
-		entries.append([String(item.id), "%s (%d)" % [tr(item.display_name), have], func() -> void: _buy_seeds(crop),
-			not locked and game.coins >= item.seed_cost * SEED_PACK, ("Lv%d" % item.unlock_level) if locked else "%d銭" % (item.seed_cost * SEED_PACK)])
-	panel.grid(entries, 6)
+		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), have],
+			(tr("Level %d") % item.unlock_level) if locked else tr("%d packets · %d銭") % [SEED_PACK, item.seed_cost * SEED_PACK],
+			not locked and game.coins >= item.seed_cost * SEED_PACK, func() -> void: _buy_seeds(crop))
+	w.note(tr("Buying puts the seeds in hand: move over empty plots to plant."))
 
 
 func _buy_seeds(crop: ItemData) -> void:
@@ -1698,22 +1753,19 @@ func _buy_seeds(crop: ItemData) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	hud.panel.hide_panel()
+	close_window()
 	hold(String(crop.id))
 	hud.toast(tr("%d %s seeds in hand: move over empty plots to plant.") % [int(r.data.have), tr(crop.display_name)])
 
 
-func _store_items(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Farming items"))
-	var entries: Array = []
+func _store_items(w: CatalogWindow) -> void:
 	for f: FarmItemData in game.farm_item_types.values():
 		var locked: bool = f.unlock_level > game.level
 		var have: int = int(game.farm_items.get(String(f.id), 0))
 		var item: FarmItemData = f
-		entries.append([f.icon, "%s (%d)" % [tr(f.display_name), have], func() -> void: _buy_item(item),
-			not locked and game.coins >= f.price * 3, ("Lv%d" % f.unlock_level) if locked else "3 · %d銭" % (f.price * 3)])
-	panel.grid(entries, 6)
-	panel.line(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."), UiStyle.MUTED, 9)
+		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else "3 · %d銭" % (f.price * 3),
+			not locked and game.coins >= f.price * 3, func() -> void: _buy_item(item))
+	w.note(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."))
 
 
 func _buy_item(f: FarmItemData) -> void:
@@ -1721,89 +1773,75 @@ func _buy_item(f: FarmItemData) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	hud.panel.hide_panel()
+	close_window()
 	hold(String(f.id))
 	hud.toast(tr("%s in hand: move over growing crops.") % tr(f.display_name))
 
 
-func _store_animals(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Animals"))
+func _store_animals(w: CatalogWindow) -> void:
 	var farm := places.places.get(&"farm") as FarmBase
-	var entries: Array = []
 	for id: String in MarketRules.FARM_BUILD:
 		var spec: Array = MarketRules.FARM_BUILD[id]
 		var icon := "egg" if id == "chicken_coop" else "milk"
 		var name_text: String = tr("Chicken coop" if id == "chicken_coop" else "Cow barn")
 		var built: bool = game.farm_built.has(id)
 		var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null else null
-		entries.append([icon, name_text, func() -> void:
-			hud.panel.hide_panel()
-			if slot != null:
-				await _build_farm(farm, slot),
-			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]),
-			tr("Built") if built else (("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else "%d銭" % int(spec[0]))])
-	panel.grid(entries, 6)
+		w.card(icon, name_text, tr("Built") if built else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else "%d銭" % int(spec[0])),
+			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
+				close_window()
+				if slot != null:
+					await _build_farm(farm, slot))
 
 
-func _store_workshops(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Workshops"))
+func _store_workshops(w: CatalogWindow) -> void:
 	var farm := places.places.get(&"farm") as FarmBase
 	if farm == null:
 		return
-	var entries: Array = []
 	for slot: BuildingSlot in farm.layout.buildings:
 		if MarketRules.FARM_BUILD.has(String(slot.id)) or slot.id == &"farm_store":
 			continue
 		var top: bool = slot.level >= slot.levels.size()
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
 		var ws: BuildingSlot = slot
-		entries.append(["star", "%s  Lv%d" % [tr(slot.display_name), slot.level], func() -> void:
-			hud.panel.hide_panel()
-			await _upgrade(farm, ws),
-			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox),
-			tr("Top level") if top else "%d銭" % int(cost.coins) + ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else "")])
-	panel.grid(entries, 6)
-	panel.line(tr("Each level: one more place in the queue and faster work."), UiStyle.MUTED, 9)
+		w.card(_workshop_icon(slot.id), "%s  Lv%d" % [tr(slot.display_name), slot.level],
+			tr("Top level") if top else "%d銭" % int(cost.coins) + (" +%d狐" % int(cost.fox) if int(cost.fox) > 0 else ""),
+			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox), func() -> void:
+				close_window()
+				await _upgrade(farm, ws))
+	w.note(tr("Each level: one more place in the queue and faster work."))
 
 
-func _store_decor(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Decorations"))
-	var entries: Array = []
+## A workshop's picture: its first recipe's product.
+func _workshop_icon(ws: StringName) -> String:
+	var list: Array[RecipeData] = _recipes_for(String(ws))
+	return String(list[0].output) if not list.is_empty() else "star"
+
+
+func _store_decor(w: CatalogWindow) -> void:
 	for e: Dictionary in catalog.entries:
 		if String(e.kind) != "decor":
 			continue
 		var locked: bool = int(e.unlock) > game.level
-		entries.append(["catalog_" + String(e.id), tr(String(e.name)), func() -> void: _buy(e),
-			not locked and game.coins >= int(e.cost), ("Lv%d" % int(e.unlock)) if locked else str(int(e.cost))])
-	panel.grid(entries, 6)
+		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else "%d銭" % int(e.cost),
+			not locked and game.coins >= int(e.cost), func() -> void:
+				close_window()
+				_buy(e))
 
 
-func _store_sell(panel: ActionPanel) -> void:
-	panel.ribbon(tr("Sell surplus (orders always pay more)"))
+func _store_sell(w: CatalogWindow) -> void:
 	var any: bool = false
-	for item: ItemData in game.items.values():
+	for item: ItemData in _sorted_items(-1):
 		var n: int = game.count(item.id)
 		if n <= 0:
 			continue
 		any = true
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 10)
-		row.add_child(Icons.amount(String(item.id), "%s ×%d" % [tr(item.display_name), n], 32.0, UiPanel.TEXT, true))
-		var spacer := Control.new()
-		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(spacer)
-		row.add_child(Icons.amount("coin", tr("%d each") % item.price, 22.0))
-		for amount: int in [1, n]:
-			if amount == n and n == 1:
-				continue
-			var b: Button = UiStyle.night_button(tr("Sell 1") if amount == 1 else tr("Sell all (%d)") % n, 10)
-			var it: ItemData = item
-			var count: int = amount
-			b.pressed.connect(func() -> void: _sell_goods(it, count))
-			row.add_child(b)
-		panel.add_row(row)
+		var it: ItemData = item
+		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), n], tr("Sell 1 · %d銭") % item.price, true,
+			func() -> void: _sell_goods(it, 1))
 	if not any:
-		panel.line(tr("The storehouse is empty."), UiStyle.MUTED, 10)
+		w.note(tr("The storehouse is empty."))
+	else:
+		w.note(tr("Click a good to sell one at its base price. Orders always pay more."))
 
 
 func _sell_goods(item: ItemData, n: int) -> void:

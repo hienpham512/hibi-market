@@ -773,3 +773,28 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   "an action closes its pop-up").
 - **Next, phase 4b:** the orchard (fruit trees and bushes, first fruit then regrow), gathering spots, animals fed and
   collected like Hibi Town's ranch; the store's Trees tab comes with the orchard.
+
+## D87 — Full-art icons everywhere; lists as windows and grids (the owner, 8 Dec)
+- "Use the full art icon, it is better": every icon is now the painted 256 px picture (assets/ui/art/items) wherever
+  one exists (Icons.best, round_button, amount, line, the markers over the world, the HUD, the goals card, the held
+  item, the order rings). The glowing line icons (D76/D78) stay only for controls that have no picture (undo, redo,
+  turn, close, copy, paste, overlay, day/night, the tiers, fertilizer) and for small alerts over the world (an empty
+  shelf's glowing shop line, so it doesn't hide the building's signboard).
+- "No long horizontal lists; make every list like build mode": a shared **CatalogWindow** (tabs down the left side,
+  cards in a 5-wide grid, notes and rows under them) now holds Tama's farm store and the storehouse (goods, seeds and
+  farm items to take in hand, decorations and stored market pieces). The bubble beside a thing wraps its buttons at
+  4 a line. At the farm, **Shop opens Tama's farm store only**; at the market it opens build mode's catalogue on
+  Decorations (the market is built on its grid, D75).
+
+## D88 — Softer, cuter trees; every building its own signboard (the owner, 8 Dec)
+- **Trees redrawn** (tools/blender/soft_trees.py, same file names): crowns of soft, lumpy puffs in three tones (a
+  darker core, the leaf colour, lighter tops) instead of leaf cards; chunky curved trunks with root flares; every tree
+  stands on a round grassy patch with tufts and pebbles (its footprint reads on the ground, Hay Day's way). Japanese
+  shapes: the pine as cloud-pruned pads (niwaki), the keyaki's broom crown, the willow's falling strands; seasons as
+  accents (blossom dots, persimmons, maple reds, ginkgo gold). 3-6k triangles. This replaces art-bible's "leaf cards,
+  not spheres" for trees only. Before/after: docs/screenshots/art/trees_before_after.jpg.
+- **Signboards** (BuildingEmblem): Hay Day's big product sign over each building, made as a Japanese hanging kanban —
+  a wooden board under a small tiled roof on two posts, a round cream plaque with the goods' picture (shops: their
+  family's first good; farm workshops: their first product; Tama's store: a seed bag), the kanji brushed under it
+  (菜 菓 茶 豆 麺 鮨 ゆ 宿…; TownBuildingData.emblem), red tassels, both faces painted, a gentle sway. Businesses
+  without goods show their kanji large. Homes and ruins have none.

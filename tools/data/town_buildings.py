@@ -49,6 +49,13 @@ B = [
 ]
 
 
+## The kanji on each building's hanging signboard (D88).
+EMBLEMS = {"vegetable_store": "菜", "sweets_store": "菓", "tea_store": "茶", "tofu_shop": "豆", "dango_cafe": "団", "taiyaki_stall": "鯛",
+           "fans_kites": "凧", "charm_shop": "守", "fortune": "占", "fishmonger": "魚", "flowers": "花", "goldfish": "金", "masks": "面",
+           "lantern_shop": "灯", "noodle": "麺", "izakaya": "酒", "pottery": "陶", "sake": "酒", "sushi": "鮨", "oden": "おでん", "sento": "ゆ",
+           "takoyaki": "たこ", "umbrella": "傘", "yakitori": "焼", "ryokan": "宿"}
+
+
 def main():
     os.makedirs("data/town", exist_ok=True)
     for f in os.listdir("data/town"):
@@ -74,6 +81,7 @@ appeal = {appeal}
 keeper = &"{keeper}"
 icon = "town_{bid}"
 limit = {limit}
+emblem = "{EMBLEMS.get(bid, "")}"
 ''')
     missing = [p for b in B for p in b[3] if not os.path.exists(p.replace("res://", ""))]
     print(len(B), "town buildings;", "missing models:", missing)

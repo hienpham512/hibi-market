@@ -19,6 +19,17 @@ static func get_icon(id: String) -> Texture2D:
 	return tex
 
 
+## The best picture for an id: the full art when there is one (D87), else the line icon (null if neither).
+static func best(id: String) -> Texture2D:
+	var tex: Texture2D = get_icon(id)
+	return tex if tex != null else line_texture(id)
+
+
+## Is this id drawn as a line icon (it has no full art)? Line icons take the glow material; full art never does.
+static func is_line(id: String) -> bool:
+	return get_icon(id) == null and line_texture(id) != null
+
+
 ## A round picture button (D74, lantern night): an icon in a dark see-through circle whose ring glows (warm, red-orange
 ## for the main action, gold for buying), an optional small badge (a price, a count, a time) at its foot;
 ## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.
@@ -58,11 +69,12 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 				box.draw_center = false
 				box.shadow_size = 0
 		b.add_theme_stylebox_override(state, box)
-	# (level 1, a glowing line icon, everywhere small; level 2, the full art, where one thing is looked at: D76)
-	var tex: Texture2D = get_icon(id) if art else line_texture(id)
-	if tex == null and not art:
-		tex = get_icon(id)
-		art = true
+	# (the full art first, everywhere it exists: the owner, 8 Dec, D87; the glowing line icon for the controls that have
+	# no picture: undo, turn, close…)
+	var tex: Texture2D = get_icon(id)
+	art = tex != null
+	if tex == null:
+		tex = line_texture(id)
 	if tex != null:
 		var pic := TextureRect.new()
 		pic.texture = tex
@@ -131,8 +143,9 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var line_tex: Texture2D = null if art else line_texture(id)
-	var tex: Texture2D = line_tex if line_tex != null else get_icon(id)
+	var full: Texture2D = get_icon(id)  # (the full art first: D87)
+	var line_tex: Texture2D = null if full != null else line_texture(id)
+	var tex: Texture2D = full if full != null else line_tex
 	if tex != null:
 		var pic := TextureRect.new()
 		pic.texture = tex
@@ -221,10 +234,11 @@ static func glow_material(state: StringName = &"default") -> ShaderMaterial:
 ## A line icon ready to place: a TextureRect of `size` px with its state's glow.
 static func line(id: String, size: float = 32.0, state: StringName = &"default") -> TextureRect:
 	var pic := TextureRect.new()
-	pic.texture = line_texture(id)
+	pic.texture = best(id)  # (the full art when there is one: D87)
 	pic.custom_minimum_size = Vector2(size, size)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.material = glow_material(state)
+	if is_line(id):
+		pic.material = glow_material(state)
 	return pic

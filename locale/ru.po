@@ -15,11 +15,14 @@ msgstr "В руке семена (%d, %s): ведите над пустыми г
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
-msgid "%d each"
-msgstr "%d за штуку"
-
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
+
+msgid "%d packets"
+msgstr "%d пакетов"
+
+msgid "%d packets · %d銭"
+msgstr "%d пакетов · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
@@ -297,6 +300,9 @@ msgstr "Купить семена"
 msgid "Buy this land first."
 msgstr "Сначала купите эту землю."
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "Купленные семена в руке: ведите над пустыми грядками."
+
 msgid "Cabbage"
 msgstr "Капуста"
 
@@ -351,8 +357,14 @@ msgstr "Ясные холодные ночи у озера"
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
+
 msgid "Click a plot on the map to buy it"
 msgstr "Нажмите на участок на карте, чтобы купить"
+
+msgid "Click one to take it in hand."
+msgstr "Нажмите, чтобы взять в руку."
 
 msgid "Click to close"
 msgstr "Нажмите, чтобы закрыть"
@@ -620,6 +632,9 @@ msgstr "Золотой час"
 
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
+
+msgid "Goods"
+msgstr "Товары"
 
 msgid "Goro"
 msgstr "Горо"
@@ -1116,6 +1131,9 @@ msgstr "Ночь: духи делают покупки и платят кицу�
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
+msgid "No decorations stored."
+msgstr "Нет убранных украшений."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
 
@@ -1130,6 +1148,9 @@ msgstr "Нет семян для этой грядки"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "Семена кончились: купите в фермерской лавке."
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
 
 msgid "Noodle house"
 msgstr "Лапшичная"
@@ -1428,14 +1449,11 @@ msgstr "Сохранить и выйти в меню"
 msgid "Seeds"
 msgstr "Семена"
 
-msgid "Seeds: packets of %d"
-msgstr "Семена: по %d пакетов"
-
 msgid "Sell"
 msgstr "Продать"
 
-msgid "Sell 1"
-msgstr "Продать 1"
+msgid "Sell 1 · %d銭"
+msgstr "Продать 1 · %d銭"
 
 msgid "Sell 25 goods"
 msgstr "Продайте 25 товаров"
@@ -1448,12 +1466,6 @@ msgstr "Продайте 300 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
-
-msgid "Sell all (%d)"
-msgstr "Продать всё (%d)"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "Продать излишки (заказы всегда платят больше)"
 
 msgid "Senbei"
 msgstr "Сэнбэй"

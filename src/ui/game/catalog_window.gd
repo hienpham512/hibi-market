@@ -1,0 +1,217 @@
+class_name CatalogWindow
+extends CanvasLayer
+## A catalogue window like build mode's (the owner, 8 Dec: "every list like the build mode, no long horizontal
+## lists"): a title and a close button, the tabs down the left side (icon and name), the chosen tab's things as cards in
+## a grid (full art, name, price or count) or as rows; refreshed twice a second while open. A view only: each tab's
+## `fill` adds its cards and rows; the cards call what they are given.
+
+signal closed
+
+const CARD: Vector2 = Vector2(112, 116)
+const COLUMNS: int = 5
+const REFRESH: float = 0.5
+
+var title: String = ""
+var face: Texture2D = null                 # a portrait beside the title (the shopkeeper)
+var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow)]]
+var tab: int = 0
+var _grid: GridContainer
+var _rows: VBoxContainer
+var _tab_buttons: Array[Button] = []
+var _scroll: ScrollContainer
+var _refresh: float = 0.0
+
+
+func _ready() -> void:
+	layer = 35
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.03, 0.08, 0.3)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			close())
+	root.add_child(shade)
+	var sheet: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
+	sheet.anchor_left = 0.5
+	sheet.anchor_right = 0.5
+	sheet.anchor_top = 0.5
+	sheet.anchor_bottom = 0.5
+	sheet.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
+	sheet.offset_top = 10
+	sheet.offset_bottom = 10
+	root.add_child(sheet)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 10)
+	sheet.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	col.add_child(head)
+	if face != null:
+		var pic := TextureRect.new()
+		pic.texture = face
+		pic.custom_minimum_size = Vector2(40, 40)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		head.add_child(pic)
+	var t: Label = UiStyle.title(title, 16)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(t)
+	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 30.0)
+	x.pressed.connect(close)
+	head.add_child(x)
+	var body := HBoxContainer.new()
+	body.add_theme_constant_override(&"separation", 14)
+	col.add_child(body)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 2)
+	body.add_child(side)
+	for i: int in tabs.size():
+		var b := Button.new()
+		b.flat = true
+		b.toggle_mode = true
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.text = String(tabs[i][1])
+		b.icon = Icons.best(String(tabs[i][0]))
+		b.expand_icon = false
+		b.add_theme_constant_override(&"icon_max_width", 26)
+		b.add_theme_constant_override(&"h_separation", 8)
+		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
+		b.add_theme_color_override(&"font_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"font_pressed_color", Color("ffd27a"))
+		b.add_theme_color_override(&"font_hover_color", Color("ffe6b0"))
+		b.custom_minimum_size = Vector2(150, 34)
+		var index: int = i
+		b.pressed.connect(func() -> void: show_tab(index))
+		side.add_child(b)
+		_tab_buttons.append(b)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.7)
+	body.add_child(_scroll)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override(&"separation", 8)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(content)
+	_grid = GridContainer.new()
+	_grid.columns = COLUMNS
+	_grid.add_theme_constant_override(&"h_separation", 8)
+	_grid.add_theme_constant_override(&"v_separation", 8)
+	content.add_child(_grid)
+	_rows = VBoxContainer.new()
+	_rows.add_theme_constant_override(&"separation", 6)
+	content.add_child(_rows)
+	show_tab(tab)
+	UiMotion.pop_in(sheet, 0.94)
+
+
+func show_tab(i: int) -> void:
+	tab = clampi(i, 0, maxi(0, tabs.size() - 1))
+	for k: int in _tab_buttons.size():
+		_tab_buttons[k].button_pressed = k == tab
+	_scroll.scroll_vertical = 0
+	_rebuild()
+
+
+func _process(delta: float) -> void:
+	_refresh -= delta
+	if _refresh <= 0.0:
+		_rebuild()
+
+
+## Rebuilt only when what it shows changed (no blinking: D79's lesson).
+func _rebuild() -> void:
+	_refresh = REFRESH
+	if tabs.is_empty():
+		return
+	var old_cards: Array[Node] = _grid.get_children()
+	var old_rows: Array[Node] = _rows.get_children()
+	for n: Node in old_cards + old_rows:
+		n.get_parent().remove_child(n)
+	(tabs[tab][2] as Callable).call(self)  # (the new cards go in the same frame the old ones leave: no blink)
+	for n: Node in old_cards + old_rows:
+		n.queue_free()
+
+
+## A card: the full art, its name, a line under it (price, count, level), dim when it can't be chosen.
+func card(icon_id: String, name_text: String, sub: String, enabled: bool, action: Callable, sub_colour: Color = Color("ffd27a")) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = CARD
+	b.tooltip_text = name_text
+	b.disabled = not enabled
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.1, 0.1, 0.2, 0.55 if state != "hover" else 0.8)
+		box.border_color = Color(1.0, 0.8, 0.45, 0.85 if state == "hover" else 0.25)
+		box.set_border_width_all(2 if state == "hover" else 1)
+		box.set_corner_radius_all(12)
+		box.draw_center = state != "focus"
+		b.add_theme_stylebox_override(state, box)
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_top = 6
+	col.offset_bottom = -6
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override(&"separation", 2)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(col)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon_id)
+	pic.custom_minimum_size = Vector2(0, 58)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Icons.is_line(icon_id):
+		pic.material = Icons.glow_material(&"default")
+	if not enabled:
+		pic.modulate = Color(1, 1, 1, 0.4)
+	col.add_child(pic)
+	var n: Label = UiStyle.label(name_text, 9, UiPanel.TEXT)
+	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	n.custom_minimum_size = Vector2(CARD.x - 12, 0)
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(n)
+	if not sub.is_empty():
+		var s: Label = UiStyle.label(sub, 9, sub_colour if enabled else Color(UiPanel.TEXT, 0.5))
+		s.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(s)
+	b.pressed.connect(func() -> void:
+		action.call()
+		_refresh = 0.1)
+	_grid.add_child(b)
+	return b
+
+
+## A full-width row under the cards (a note, or a line built by the caller: selling, a queue).
+func row(control: Control) -> void:
+	_rows.add_child(control)
+
+
+func note(text: String) -> void:
+	var l: Label = UiStyle.label(text, 9, Color(UiPanel.TEXT, 0.7))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(CARD.x * COLUMNS, 0)
+	_rows.add_child(l)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		close()
+
+
+func close() -> void:
+	if is_queued_for_deletion():
+		return
+	closed.emit()
+	queue_free()

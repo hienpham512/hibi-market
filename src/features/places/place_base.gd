@@ -170,6 +170,12 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var glows: Array[Vector3] = _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
+	if model != null:  # (its own iconic sign over the roof: D88)
+		var emblem: BuildingEmblem = BuildingEmblem.for_slot(slot, game)
+		if emblem != null:
+			emblem.name = "Emblem"
+			model.add_child(emblem)
+			emblem.fit_to(model)
 	return glows
 
 

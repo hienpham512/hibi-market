@@ -15,11 +15,14 @@ msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요.
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
-msgid "%d each"
-msgstr "개당 %d"
-
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
+
+msgid "%d packets"
+msgstr "%d봉지"
+
+msgid "%d packets · %d銭"
+msgstr "%d봉지 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
@@ -297,6 +300,9 @@ msgstr "씨앗 사기"
 msgid "Buy this land first."
 msgstr "먼저 이 땅을 사세요."
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
+
 msgid "Cabbage"
 msgstr "양배추"
 
@@ -351,8 +357,14 @@ msgstr "호숫가의 맑고 추운 밤"
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
+
 msgid "Click a plot on the map to buy it"
 msgstr "지도에서 구역을 클릭해 구입해요"
+
+msgid "Click one to take it in hand."
+msgstr "클릭하면 손에 들어요."
 
 msgid "Click to close"
 msgstr "클릭해서 닫기"
@@ -620,6 +632,9 @@ msgstr "황금빛 저녁"
 
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
+
+msgid "Goods"
+msgstr "물건"
 
 msgid "Goro"
 msgstr "고로"
@@ -1116,6 +1131,9 @@ msgstr "밤: 요괴들이 장을 보고 여우불로 값을 치러요."
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
+msgid "No decorations stored."
+msgstr "보관한 장식이 없어요."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 
@@ -1130,6 +1148,9 @@ msgstr "이 밭에 심을 씨앗이 없어요"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 
 msgid "Noodle house"
 msgstr "국숫집"
@@ -1428,14 +1449,11 @@ msgstr "저장하고 타이틀로"
 msgid "Seeds"
 msgstr "씨앗"
 
-msgid "Seeds: packets of %d"
-msgstr "씨앗: %d봉지 묶음"
-
 msgid "Sell"
 msgstr "팔기"
 
-msgid "Sell 1"
-msgstr "1개 팔기"
+msgid "Sell 1 · %d銭"
+msgstr "1개 팔기 · %d銭"
 
 msgid "Sell 25 goods"
 msgstr "물건 25개 팔기"
@@ -1448,12 +1466,6 @@ msgstr "물건 300개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
-
-msgid "Sell all (%d)"
-msgstr "모두 팔기 (%d)"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "남는 물건 팔기 (주문이 더 비싸게 팔려요)"
 
 msgid "Senbei"
 msgstr "센베이"

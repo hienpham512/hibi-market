@@ -66,9 +66,7 @@ class _Chip:
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		tooltip_text = TranslationServer.translate("Orders")
 		var first: String = String((order.items as Dictionary).keys()[0]) if not (order.items as Dictionary).is_empty() else "orders"
-		_icon = Icons.line_texture(first)
-		if _icon == null:
-			_icon = Icons.get_icon(first)
+		_icon = Icons.best(first)
 		if _icon == null:
 			_icon = Icons.line_texture("orders")
 

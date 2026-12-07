@@ -341,8 +341,9 @@ func _fill_goals() -> void:
 		row.tooltip_text = String(e.text)
 		row.mouse_filter = Control.MOUSE_FILTER_PASS
 		var pic := TextureRect.new()
-		pic.texture = Icons.line_texture(String(e.get("icon", "goals")))
-		pic.material = Icons.glow_material(&"active" if e.done else &"default")
+		pic.texture = Icons.best(String(e.get("icon", "goals")))
+		if Icons.is_line(String(e.get("icon", "goals"))):
+			pic.material = Icons.glow_material(&"active" if e.done else &"default")
 		pic.custom_minimum_size = Vector2(32, 32)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -381,7 +382,7 @@ func fly(icon_id: String, from: Vector2, to: String, count: int = 3) -> void:
 	var target: Vector2 = counter_spot(to)
 	for i: int in clampi(count, 1, 6):
 		var pic := TextureRect.new()
-		pic.texture = Icons.line_texture(icon_id) if Icons.line_texture(icon_id) != null else Icons.get_icon(icon_id)
+		pic.texture = Icons.best(icon_id)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.custom_minimum_size = Vector2(30, 30)

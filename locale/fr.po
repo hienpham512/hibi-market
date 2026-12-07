@@ -15,11 +15,14 @@ msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
 msgid "%d blueprints built"
 msgstr "%d plans construits"
 
-msgid "%d each"
-msgstr "%d pièce"
-
 msgid "%d of %d pasted"
 msgstr "%d sur %d collés"
+
+msgid "%d packets"
+msgstr "%d sachets"
+
+msgid "%d packets · %d銭"
+msgstr "%d sachets · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d pièces copiées : V pour coller"
@@ -297,6 +300,9 @@ msgstr "Acheter des graines"
 msgid "Buy this land first."
 msgstr "Achetez d'abord ce terrain."
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "Acheter met les graines en main : passez sur les parcelles vides."
+
 msgid "Cabbage"
 msgstr "Chou"
 
@@ -351,8 +357,14 @@ msgstr "Les nuits claires et froides près du lac"
 msgid "Clear weather, river views"
 msgstr "Beau temps, vue sur la rivière"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "Cliquez sur un produit pour en vendre un au prix de base. Les commandes paient plus."
+
 msgid "Click a plot on the map to buy it"
 msgstr "Cliquez sur une parcelle de la carte pour l'acheter"
+
+msgid "Click one to take it in hand."
+msgstr "Cliquez pour le prendre en main."
 
 msgid "Click to close"
 msgstr "Cliquez pour fermer"
@@ -620,6 +632,9 @@ msgstr "Heure dorée"
 
 msgid "Goldfish scooping"
 msgstr "Pêche aux poissons rouges"
+
+msgid "Goods"
+msgstr "Produits"
 
 msgid "Goro"
 msgstr "Goro"
@@ -1116,6 +1131,9 @@ msgstr "Nuit : les esprits font leurs achats et paient en kitsunebi."
 msgid "Nights with many trees/plants"
 msgstr "Les nuits où il y a beaucoup d'arbres et de plantes"
 
+msgid "No decorations stored."
+msgstr "Aucune décoration rangée."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Aucune commande pour l'instant : le bateau en apportera bientôt."
 
@@ -1130,6 +1148,9 @@ msgstr "Pas de graines pour cette parcelle"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "Plus de graines : achetez-en à la boutique de la ferme."
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend."
 
 msgid "Noodle house"
 msgstr "Maison de nouilles"
@@ -1428,14 +1449,11 @@ msgstr "Sauvegarder et revenir au titre"
 msgid "Seeds"
 msgstr "Graines"
 
-msgid "Seeds: packets of %d"
-msgstr "Graines : sachets de %d"
-
 msgid "Sell"
 msgstr "Vendre"
 
-msgid "Sell 1"
-msgstr "Vendre 1"
+msgid "Sell 1 · %d銭"
+msgstr "Vendre 1 · %d銭"
 
 msgid "Sell 25 goods"
 msgstr "Vendre 25 articles"
@@ -1448,12 +1466,6 @@ msgstr "Vendre 300 articles"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
-
-msgid "Sell all (%d)"
-msgstr "Tout vendre (%d)"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "Vendre le surplus (les commandes paient toujours plus)"
 
 msgid "Senbei"
 msgstr "Senbei"

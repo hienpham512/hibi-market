@@ -15,11 +15,14 @@ msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
-msgid "%d each"
-msgstr "%d mỗi món"
-
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
+
+msgid "%d packets"
+msgstr "%d gói"
+
+msgid "%d packets · %d銭"
+msgstr "%d gói · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
@@ -297,6 +300,9 @@ msgstr "Mua hạt giống"
 msgid "Buy this land first."
 msgstr "Hãy mua mảnh đất này trước."
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
+
 msgid "Cabbage"
 msgstr "Bắp cải"
 
@@ -351,8 +357,14 @@ msgstr "Những đêm lạnh trong trẻo bên hồ"
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
+
 msgid "Click a plot on the map to buy it"
 msgstr "Bấm vào một khu đất trên bản đồ để mua"
+
+msgid "Click one to take it in hand."
+msgstr "Bấm để cầm lên tay."
 
 msgid "Click to close"
 msgstr "Bấm để đóng"
@@ -620,6 +632,9 @@ msgstr "Hoàng hôn vàng"
 
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
+
+msgid "Goods"
+msgstr "Hàng hóa"
 
 msgid "Goro"
 msgstr "Goro"
@@ -1116,6 +1131,9 @@ msgstr "Đêm: yêu quái đi chợ và trả bằng hồ hỏa."
 msgid "Nights with many trees/plants"
 msgstr "Những đêm có nhiều cây cối"
 
+msgid "No decorations stored."
+msgstr "Không có đồ trang trí đang cất."
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."
 
@@ -1130,6 +1148,9 @@ msgstr "Không có hạt cho ô này"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
 
 msgid "Noodle house"
 msgstr "Quán mì"
@@ -1428,14 +1449,11 @@ msgstr "Lưu và về màn hình chính"
 msgid "Seeds"
 msgstr "Hạt giống"
 
-msgid "Seeds: packets of %d"
-msgstr "Hạt giống: gói %d"
-
 msgid "Sell"
 msgstr "Bán"
 
-msgid "Sell 1"
-msgstr "Bán 1"
+msgid "Sell 1 · %d銭"
+msgstr "Bán 1 · %d銭"
 
 msgid "Sell 25 goods"
 msgstr "Bán 25 món"
@@ -1448,12 +1466,6 @@ msgstr "Bán 300 món"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
-
-msgid "Sell all (%d)"
-msgstr "Bán hết (%d)"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "Bán đồ dư (đơn hàng luôn trả nhiều hơn)"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"

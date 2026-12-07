@@ -10,7 +10,9 @@ var camera: Camera3D
 var anchor: Vector3 = Vector3.INF
 var _fill: Callable
 var _tray: UiPanel
-var _row: HBoxContainer
+var _row: GridContainer
+## Buttons per line: longer choices wrap into a grid (the owner, 8 Dec: no long horizontal lists).
+const PER_LINE: int = 4
 var _top: VBoxContainer
 var _refresh: float = 0.0
 
@@ -85,12 +87,16 @@ func _rebuild() -> void:
 	_tray.add_child(_top)
 
 
-func _ensure_row() -> HBoxContainer:
+func _ensure_row() -> GridContainer:
 	if _row == null:
-		_row = HBoxContainer.new()
-		_row.add_theme_constant_override(&"separation", 8)
-		_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		_top.add_child(_row)
+		_row = GridContainer.new()
+		_row.columns = 1
+		_row.add_theme_constant_override(&"h_separation", 8)
+		_row.add_theme_constant_override(&"v_separation", 6)
+		var holder := CenterContainer.new()
+		holder.add_child(_row)
+		_top.add_child(holder)
+	_row.columns = mini(PER_LINE, _row.get_child_count() + 1)
 	return _row
 
 
@@ -99,10 +105,11 @@ func header(icon_id: String, text: String) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override(&"separation", 4)
-	if not icon_id.is_empty() and Icons.line_texture(icon_id) != null:
+	if not icon_id.is_empty() and Icons.best(icon_id) != null:
 		var pic := TextureRect.new()
-		pic.texture = Icons.line_texture(icon_id)
-		pic.material = Icons.glow_material(&"active")
+		pic.texture = Icons.best(icon_id)
+		if Icons.is_line(icon_id):
+			pic.material = Icons.glow_material(&"active")
 		pic.custom_minimum_size = Vector2(22, 22)
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

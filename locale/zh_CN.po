@@ -15,11 +15,14 @@ msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
-msgid "%d each"
-msgstr "每个 %d"
-
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
+
+msgid "%d packets"
+msgstr "%d 包"
+
+msgid "%d packets · %d銭"
+msgstr "%d 包 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
@@ -297,6 +300,9 @@ msgstr "买种子"
 msgid "Buy this land first."
 msgstr "请先买下这块地。"
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "买下后种子在手上：在空地上移动即可播种。"
+
 msgid "Cabbage"
 msgstr "卷心菜"
 
@@ -351,8 +357,14 @@ msgstr "湖边晴朗寒冷的夜晚"
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "点击商品按基础价卖出一个。订单总是更赚。"
+
 msgid "Click a plot on the map to buy it"
 msgstr "点击地图上的地块购买"
+
+msgid "Click one to take it in hand."
+msgstr "点击即可拿在手上。"
 
 msgid "Click to close"
 msgstr "点击关闭"
@@ -620,6 +632,9 @@ msgstr "黄金时刻"
 
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
+
+msgid "Goods"
+msgstr "商品"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -1116,6 +1131,9 @@ msgstr "夜晚：妖怪们来买东西，用狐火付款。"
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
 
+msgid "No decorations stored."
+msgstr "没有存放的装饰。"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
 
@@ -1130,6 +1148,9 @@ msgstr "没有适合这块地的种子"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "没有种子了：去农场商店再买。"
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "没有种子：农场门口阿珠的商店有卖。"
 
 msgid "Noodle house"
 msgstr "面馆"
@@ -1428,14 +1449,11 @@ msgstr "保存并返回标题"
 msgid "Seeds"
 msgstr "种子"
 
-msgid "Seeds: packets of %d"
-msgstr "种子：每份 %d 包"
-
 msgid "Sell"
 msgstr "出售"
 
-msgid "Sell 1"
-msgstr "卖 1 个"
+msgid "Sell 1 · %d銭"
+msgstr "卖 1 个 · %d銭"
 
 msgid "Sell 25 goods"
 msgstr "卖出 25 件商品"
@@ -1448,12 +1466,6 @@ msgstr "卖出 300 件商品"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
-
-msgid "Sell all (%d)"
-msgstr "全部卖出（%d）"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "出售多余物品（订单总是更赚）"
 
 msgid "Senbei"
 msgstr "仙贝"

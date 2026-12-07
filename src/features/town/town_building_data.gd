@@ -30,3 +30,6 @@ enum Kind { SHOP, HOME, ATTRACTION }
 
 func residents_at(at_level: int) -> int:
 	return residents + maxi(0, at_level - 1) if kind == Kind.HOME else 0
+## The kanji on its hanging signboard (kanban) over the roof (D88: every building its own iconic sign, Hay Day's big
+## product signs in old Japan's way); shops show their goods' picture on a round plaque too.
+@export var emblem: String = ""

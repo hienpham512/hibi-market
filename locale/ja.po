@@ -15,11 +15,14 @@ msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えま�
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
-msgid "%d each"
-msgstr "1つ%d"
-
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
+
+msgid "%d packets"
+msgstr "%d袋"
+
+msgid "%d packets · %d銭"
+msgstr "%d袋・%d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
@@ -297,6 +300,9 @@ msgstr "種を買う"
 msgid "Buy this land first."
 msgstr "まずこの土地を買いましょう。"
 
+msgid "Buying puts the seeds in hand: move over empty plots to plant."
+msgstr "買うと種が手に：空いた畑の上を動かして植えます。"
+
 msgid "Cabbage"
 msgstr "キャベツ"
 
@@ -351,8 +357,14 @@ msgstr "湖のそばの晴れた寒い夜"
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
 
+msgid "Click a good to sell one at its base price. Orders always pay more."
+msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
+
 msgid "Click a plot on the map to buy it"
 msgstr "地図の区画をクリックして買う"
+
+msgid "Click one to take it in hand."
+msgstr "クリックで手に持ちます。"
 
 msgid "Click to close"
 msgstr "クリックで閉じる"
@@ -620,6 +632,9 @@ msgstr "夕暮れ"
 
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
+
+msgid "Goods"
+msgstr "品物"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -1116,6 +1131,9 @@ msgstr "夜：妖怪たちが買い物をし、狐火で払います。"
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
+msgid "No decorations stored."
+msgstr "しまってある飾りはありません。"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"
 
@@ -1130,6 +1148,9 @@ msgstr "この畑に植える種がありません"
 
 msgid "No seeds left: buy more at the farm store."
 msgstr "種がもうありません。農園の店で買いましょう。"
+
+msgid "No seeds: Tama's farm store at the farm gate sells them."
+msgstr "種がありません。農園の入口のたまの店で売っています。"
 
 msgid "Noodle house"
 msgstr "麺処"
@@ -1428,14 +1449,11 @@ msgstr "セーブしてタイトルへ"
 msgid "Seeds"
 msgstr "種"
 
-msgid "Seeds: packets of %d"
-msgstr "種：%d袋ずつ"
-
 msgid "Sell"
 msgstr "売る"
 
-msgid "Sell 1"
-msgstr "1つ売る"
+msgid "Sell 1 · %d銭"
+msgstr "1つ売る・%d銭"
 
 msgid "Sell 25 goods"
 msgstr "品物を25個売る"
@@ -1448,12 +1466,6 @@ msgstr "品物を300個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
-
-msgid "Sell all (%d)"
-msgstr "全部売る（%d）"
-
-msgid "Sell surplus (orders always pay more)"
-msgstr "余った品を売る（注文のほうが高く売れます）"
 
 msgid "Senbei"
 msgstr "せんべい"
