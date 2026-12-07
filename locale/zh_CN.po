@@ -30,6 +30,9 @@ msgstr "弁二"
 msgid "Captain Funaki"
 msgstr "船木船长"
 
+msgid "Chickens"
+msgstr "小鸡"
+
 msgid "Chiyo"
 msgstr "千代"
 
@@ -38,6 +41,9 @@ msgstr "灯笼"
 
 msgid "Close"
 msgstr "关闭"
+
+msgid "Cow"
+msgstr "奶牛"
 
 msgid "Daichi"
 msgstr "大地"
@@ -48,8 +54,14 @@ msgstr "黎明"
 msgid "Day %d"
 msgstr "第%d天"
 
+msgid "Ducks"
+msgstr "鸭子"
+
 msgid "Emi"
 msgstr "惠美"
+
+msgid "Geta"
+msgstr "木屐"
 
 msgid "Golden hour"
 msgstr "黄金时刻"
@@ -78,8 +90,14 @@ msgstr "疾风"
 msgid "Hayato"
 msgstr "隼人"
 
+msgid "Heron"
+msgstr "鹭"
+
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Hōki"
+msgstr "扫帚"
 
 msgid "Ichi"
 msgstr "独眼小僧"
@@ -95,6 +113,12 @@ msgstr "岩"
 
 msgid "Jiro"
 msgstr "次郎"
+
+msgid "Jōro"
+msgstr "洒水壶"
+
+msgid "Kago"
+msgstr "篮子"
 
 msgid "Kaito"
 msgstr "海斗"
@@ -132,6 +156,9 @@ msgstr "小太郎"
 msgid "Kurobane"
 msgstr "黑羽"
 
+msgid "Kyūsu"
+msgstr "急须"
+
 msgid "Lady Byakko"
 msgstr "白狐夫人"
 
@@ -146,6 +173,9 @@ msgstr "祭先生"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
+
+msgid "Mike"
+msgstr "三花"
 
 msgid "Mio"
 msgstr "美绪"
@@ -171,6 +201,9 @@ msgstr "夜晚"
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
+msgid "Ohitsu"
+msgstr "饭桶"
+
 msgid "Okane-san"
 msgstr "阿金"
 
@@ -182,6 +215,9 @@ msgstr "老貉"
 
 msgid "Old Tetsu"
 msgstr "老铁"
+
+msgid "Pochi"
+msgstr "波奇"
 
 msgid "Ponkichi"
 msgstr "阿狸吉"
@@ -216,6 +252,9 @@ msgstr "珠"
 msgid "Tama-neko"
 msgstr "玉猫"
 
+msgid "Tawara"
+msgstr "米袋"
+
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
@@ -224,6 +263,9 @@ msgstr "俊"
 
 msgid "Tsuru"
 msgstr "鹤"
+
+msgid "Tōrō"
+msgstr "石灯笼"
 
 msgid "Ume"
 msgstr "梅"

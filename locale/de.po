@@ -30,6 +30,9 @@ msgstr "Benji"
 msgid "Captain Funaki"
 msgstr "Kapitän Funaki"
 
+msgid "Chickens"
+msgstr "Hühner"
+
 msgid "Chiyo"
 msgstr "Chiyo"
 
@@ -38,6 +41,9 @@ msgstr "Chochin"
 
 msgid "Close"
 msgstr "Schließen"
+
+msgid "Cow"
+msgstr "Kuh"
 
 msgid "Daichi"
 msgstr "Daichi"
@@ -48,8 +54,14 @@ msgstr "Morgendämmerung"
 msgid "Day %d"
 msgstr "Tag %d"
 
+msgid "Ducks"
+msgstr "Enten"
+
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Geta"
+msgstr "Geta"
 
 msgid "Golden hour"
 msgstr "Goldene Stunde"
@@ -78,8 +90,14 @@ msgstr "Hayate"
 msgid "Hayato"
 msgstr "Hayato"
 
+msgid "Heron"
+msgstr "Reiher"
+
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hōki"
+msgstr "Hōki"
 
 msgid "Ichi"
 msgstr "Ichi"
@@ -95,6 +113,12 @@ msgstr "Iwao"
 
 msgid "Jiro"
 msgstr "Jiro"
+
+msgid "Jōro"
+msgstr "Jōro"
+
+msgid "Kago"
+msgstr "Kago"
 
 msgid "Kaito"
 msgstr "Kaito"
@@ -132,6 +156,9 @@ msgstr "Kotaro"
 msgid "Kurobane"
 msgstr "Kurobane"
 
+msgid "Kyūsu"
+msgstr "Kyūsu"
+
 msgid "Lady Byakko"
 msgstr "Herrin Byakko"
 
@@ -146,6 +173,9 @@ msgstr "Matsuri-san"
 
 msgid "Midori-sensei"
 msgstr "Frau Midori"
+
+msgid "Mike"
+msgstr "Mike"
 
 msgid "Mio"
 msgstr "Mio"
@@ -171,6 +201,9 @@ msgstr "Nacht"
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
+msgid "Ohitsu"
+msgstr "Ohitsu"
+
 msgid "Okane-san"
 msgstr "Okane-san"
 
@@ -182,6 +215,9 @@ msgstr "Der alte Mujina"
 
 msgid "Old Tetsu"
 msgstr "Der alte Tetsu"
+
+msgid "Pochi"
+msgstr "Pochi"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
@@ -216,6 +252,9 @@ msgstr "Tama"
 msgid "Tama-neko"
 msgstr "Tama-neko"
 
+msgid "Tawara"
+msgstr "Tawara"
+
 msgid "The Lantern Ferryman"
 msgstr "Der Laternenfährmann"
 
@@ -224,6 +263,9 @@ msgstr "Toshi"
 
 msgid "Tsuru"
 msgstr "Tsuru"
+
+msgid "Tōrō"
+msgstr "Tōrō"
 
 msgid "Ume"
 msgstr "Ume"

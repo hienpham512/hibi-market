@@ -30,6 +30,9 @@ msgstr "벤지"
 msgid "Captain Funaki"
 msgstr "후나키 선장"
 
+msgid "Chickens"
+msgstr "닭"
+
 msgid "Chiyo"
 msgstr "치요"
 
@@ -38,6 +41,9 @@ msgstr "조친"
 
 msgid "Close"
 msgstr "닫기"
+
+msgid "Cow"
+msgstr "소"
 
 msgid "Daichi"
 msgstr "다이치"
@@ -48,8 +54,14 @@ msgstr "새벽"
 msgid "Day %d"
 msgstr "%d일째"
 
+msgid "Ducks"
+msgstr "오리"
+
 msgid "Emi"
 msgstr "에미"
+
+msgid "Geta"
+msgstr "게타"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
@@ -78,8 +90,14 @@ msgstr "하야테"
 msgid "Hayato"
 msgstr "하야토"
 
+msgid "Heron"
+msgstr "왜가리"
+
 msgid "Hiro"
 msgstr "히로"
+
+msgid "Hōki"
+msgstr "호키"
 
 msgid "Ichi"
 msgstr "히토쓰메"
@@ -95,6 +113,12 @@ msgstr "이와오"
 
 msgid "Jiro"
 msgstr "지로"
+
+msgid "Jōro"
+msgstr "조로"
+
+msgid "Kago"
+msgstr "가고"
 
 msgid "Kaito"
 msgstr "카이토"
@@ -132,6 +156,9 @@ msgstr "코타로"
 msgid "Kurobane"
 msgstr "구로바네"
 
+msgid "Kyūsu"
+msgstr "큐스"
+
 msgid "Lady Byakko"
 msgstr "뱌코 님"
 
@@ -146,6 +173,9 @@ msgstr "마쓰리 씨"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
+
+msgid "Mike"
+msgstr "미케"
 
 msgid "Mio"
 msgstr "미오"
@@ -171,6 +201,9 @@ msgstr "밤"
 msgid "Nurarihyon"
 msgstr "누라리횬"
 
+msgid "Ohitsu"
+msgstr "오히쓰"
+
 msgid "Okane-san"
 msgstr "오카네 씨"
 
@@ -182,6 +215,9 @@ msgstr "무지나 영감"
 
 msgid "Old Tetsu"
 msgstr "테츠 영감"
+
+msgid "Pochi"
+msgstr "포치"
 
 msgid "Ponkichi"
 msgstr "폰키치"
@@ -216,6 +252,9 @@ msgstr "타마"
 msgid "Tama-neko"
 msgstr "타마네코"
 
+msgid "Tawara"
+msgstr "다와라"
+
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
 
@@ -224,6 +263,9 @@ msgstr "토시"
 
 msgid "Tsuru"
 msgstr "츠루"
+
+msgid "Tōrō"
+msgstr "도로"
 
 msgid "Ume"
 msgstr "우메"

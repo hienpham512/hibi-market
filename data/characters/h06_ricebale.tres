@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/h06_ricebale/char_helper_h06_ricebale.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://assets/models/characters/h06_ricebale/face_h06_ricebale.png" id="3_face"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"h06_ricebale"
+display_name = "Tawara"
+role = "Helps in the storehouse"
+proportion_class = &"object"
+height_m = 0.55
+model = ExtResource("2_model")
+face_atlas = ExtResource("3_face")
+still_face = true
+walk_speed_m_s = 0.25
+seat_height_m = 0.0
+head_scale = 1.0

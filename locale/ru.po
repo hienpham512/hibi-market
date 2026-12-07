@@ -30,6 +30,9 @@ msgstr "Бэндзи"
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
 
+msgid "Chickens"
+msgstr "Курочки"
+
 msgid "Chiyo"
 msgstr "Тиё"
 
@@ -38,6 +41,9 @@ msgstr "Тётин"
 
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Cow"
+msgstr "Корова"
 
 msgid "Daichi"
 msgstr "Дайти"
@@ -48,8 +54,14 @@ msgstr "Рассвет"
 msgid "Day %d"
 msgstr "День %d"
 
+msgid "Ducks"
+msgstr "Утки"
+
 msgid "Emi"
 msgstr "Эми"
+
+msgid "Geta"
+msgstr "Гэта"
 
 msgid "Golden hour"
 msgstr "Золотой час"
@@ -78,8 +90,14 @@ msgstr "Хаятэ"
 msgid "Hayato"
 msgstr "Хаято"
 
+msgid "Heron"
+msgstr "Цапля"
+
 msgid "Hiro"
 msgstr "Хиро"
+
+msgid "Hōki"
+msgstr "Хоки"
 
 msgid "Ichi"
 msgstr "Ити"
@@ -95,6 +113,12 @@ msgstr "Ивао"
 
 msgid "Jiro"
 msgstr "Дзиро"
+
+msgid "Jōro"
+msgstr "Дзёро"
+
+msgid "Kago"
+msgstr "Каго"
 
 msgid "Kaito"
 msgstr "Кайто"
@@ -132,6 +156,9 @@ msgstr "Котаро"
 msgid "Kurobane"
 msgstr "Куробанэ"
 
+msgid "Kyūsu"
+msgstr "Кюсу"
+
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
 
@@ -146,6 +173,9 @@ msgstr "Мацури-сан"
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
+
+msgid "Mike"
+msgstr "Микэ"
 
 msgid "Mio"
 msgstr "Мио"
@@ -171,6 +201,9 @@ msgstr "Ночь"
 msgid "Nurarihyon"
 msgstr "Нурарихён"
 
+msgid "Ohitsu"
+msgstr "Охицу"
+
 msgid "Okane-san"
 msgstr "Оканэ-сан"
 
@@ -182,6 +215,9 @@ msgstr "Старый Мудзина"
 
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
+
+msgid "Pochi"
+msgstr "Поти"
 
 msgid "Ponkichi"
 msgstr "Понкити"
@@ -216,6 +252,9 @@ msgstr "Тама"
 msgid "Tama-neko"
 msgstr "Тама-нэко"
 
+msgid "Tawara"
+msgstr "Тавара"
+
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
 
@@ -224,6 +263,9 @@ msgstr "Тоси"
 
 msgid "Tsuru"
 msgstr "Цуру"
+
+msgid "Tōrō"
+msgstr "Торо"
 
 msgid "Ume"
 msgstr "Умэ"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CastCharacterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/h04_geta/char_helper_h04_geta.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"h04_geta"
+display_name = "Geta"
+role = "Runs errands"
+proportion_class = &"object"
+height_m = 0.55
+model = ExtResource("2_model")
+keeps_model_face = true
+still_face = true
+walk_speed_m_s = 0.45
+seat_height_m = 0.0
+head_scale = 1.0
