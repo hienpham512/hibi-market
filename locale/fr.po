@@ -195,6 +195,9 @@ msgstr "Mode plan désactivé"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "Mode plan : planifiez gratuitement, puis construisez"
 
+msgid "Blueprint: paid later"
+msgstr "Plan : payé plus tard"
+
 msgid "Boardwalk"
 msgstr "Promenade en bois"
 
@@ -228,6 +231,9 @@ msgstr "Mettez de la vie partout : étals, jeux, musique. Les esprits adorent le
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Apportez vos produits, je les vendrai à ceux qui viennent encore. Mes étagères se remplissent depuis votre entrepôt."
 
+msgid "Build"
+msgstr "Construire"
+
 msgid "Build (G)"
 msgstr "Construire (G)"
 
@@ -257,9 +263,6 @@ msgstr "Construire la confiserie sur un terrain vide"
 
 msgid "Build the tea house"
 msgstr "Construire la maison de thé"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "Construire : choisissez, cliquez pour poser · R tourner · cliquez une pièce pour la déplacer · Suppr ranger · G fini"
 
 msgid "Buildings"
 msgstr "Bâtiments"
@@ -330,8 +333,8 @@ msgstr "Les nuits claires et froides près du lac"
 msgid "Clear weather, river views"
 msgstr "Beau temps, vue sur la rivière"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "Cliquez une parcelle sur la carte pour l'acheter. L'aperçu montre les prix."
+msgid "Click a plot on the map to buy it"
+msgstr "Cliquez sur une parcelle de la carte pour l'acheter"
 
 msgid "Click to close"
 msgstr "Cliquez pour fermer"
@@ -339,11 +342,20 @@ msgstr "Cliquez pour fermer"
 msgid "Click to continue"
 msgstr "Cliquez pour continuer"
 
+msgid "Click to paste · Esc cancel"
+msgstr "Cliquez pour coller · Échap annule"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Cliquez pour poser · R pour tourner · Suppr pour ranger · Échap pour annuler"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "Cliquez pour poser · R tourner · clic droit ou Échap pour reposer"
+
 msgid "Close"
 msgstr "Fermer"
+
+msgid "Close (Esc)"
+msgstr "Fermer (Échap)"
 
 msgid "Close the day's record by itself"
 msgstr "Fermer le relevé du jour tout seul"
@@ -368,6 +380,9 @@ msgstr "Commun"
 
 msgid "Continue"
 msgstr "Continuer"
+
+msgid "Copy"
+msgstr "Copier"
 
 msgid "Copy (C): drag over pieces"
 msgstr "Copier (C) : glissez sur les pièces"
@@ -452,6 +467,9 @@ msgstr "Chemin de terre"
 
 msgid "Done (G)"
 msgstr "Fini (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "Glissez sur les pièces à copier · Échap annule"
 
 msgid "Ducks"
 msgstr "Canards"
@@ -957,6 +975,9 @@ msgstr "Mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "More tools"
+msgstr "Plus d'outils"
+
 msgid "Morning"
 msgstr "Matin"
 
@@ -977,6 +998,12 @@ msgstr "Rochers moussus"
 
 msgid "Mountain mist nights"
 msgstr "Les nuits de brume de montagne"
+
+msgid "Move: click a piece"
+msgstr "Déplacer : cliquez sur une pièce"
+
+msgid "Moving: free"
+msgstr "Déplacement : gratuit"
 
 msgid "Music"
 msgstr "Musique"
@@ -1073,6 +1100,9 @@ msgstr "Normal"
 
 msgid "Not enough money"
 msgstr "Pas assez d'argent"
+
+msgid "Not enough money for more %s seeds."
+msgstr "Pas assez d'argent pour d'autres graines de %s."
 
 msgid "Not enough money yet."
 msgstr "Pas encore assez d'argent."
@@ -1179,6 +1209,9 @@ msgstr "Partie de la vieille ville"
 msgid "Part of the old town: it stays."
 msgstr "Partie de la vieille ville : elle reste."
 
+msgid "Paste"
+msgstr "Coller"
+
 msgid "Paste (V)"
 msgstr "Coller (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "Plaqueminier"
 
 msgid "Pick up and move (click a piece)"
 msgstr "Prendre et déplacer (cliquer)"
+
+msgid "Pieces (Tab)"
+msgstr "Pièces (Tab)"
 
 msgid "Pier"
 msgstr "Ponton"
@@ -1241,6 +1277,9 @@ msgstr "Bénéfice du jour"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Put it back (Esc)"
+msgstr "Reposer (Échap)"
 
 msgid "Quit"
 msgstr "Quitter"
@@ -1301,6 +1340,9 @@ msgstr "Reprendre"
 
 msgid "Rice"
 msgstr "Riz"
+
+msgid "Right-click to put it away"
+msgstr "Clic droit pour le ranger"
 
 msgid "Riku"
 msgstr "Riku"
@@ -1487,6 +1529,9 @@ msgstr "Ranger (Suppr)"
 
 msgid "Store levels (preview)"
 msgstr "Niveaux des boutiques (aperçu)"
+
+msgid "Stored: %d"
+msgstr "Rangé : %d"
 
 msgid "Storehouse"
 msgstr "Entrepôt"

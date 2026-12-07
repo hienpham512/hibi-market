@@ -58,9 +58,9 @@ func open(title: String, fill: Callable) -> void:
 	_title.text = title
 	_fill = fill
 	visible = true
-	var hud: Node = get_parent()
-	if hud != null and hud.get(&"bubble") != null:  # (one thing open at a time: the bubble goes)
-		(hud.get(&"bubble") as ActionBubble).close()
+	var hud := get_parent() as GameHud
+	if hud != null:  # (one thing open at a time: the others go)
+		hud.close_popups(self)
 	_rebuild()
 
 

@@ -147,10 +147,19 @@ func open_book() -> void:
 			state.meet(StringName(id), int(place.game.met[id]))
 	else:
 		state = CustomerBookState.demo(profiles)
+	var market_place := place as MarketBase
+	var hud: GameHud = market_place.play.hud if market_place != null and market_place.play != null else null
+	if hud != null:
+		hud.close_popups()
 	_book = CustomerBook.create(state)
 	_book.profiles = profiles
 	_book.debug_tools = place.game == null  # (the player's own book has no developer buttons)
 	layer.add_child(_book)
+	if hud != null:
+		var book: Node = _book
+		hud.closers.append(func() -> void:
+			if is_instance_valid(book):
+				book.queue_free())
 
 
 func _unhandled_input(event: InputEvent) -> void:

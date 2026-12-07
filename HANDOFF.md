@@ -114,3 +114,7 @@ Where things stand, for the next session. Keep this current.
   `msgstr` in `locale/*.po`.
 - Git LFS is set up (`.gitattributes`); hooks live in `.git/hooks` (this repo overrides the
   global husky `core.hooksPath`). A fresh clone needs `git lfs install` once.
+
+- **The owner's fixes of 8 Dec (D85) on `feature/ui-fixes-popups-farm-build`**: pop-ups one at a time and closing
+  after actions, cards after animations, farming by hovering with a seed or the sickle in hand, build mode's slim bar
+  and catalogue window. `docs/progress/ui-fixes-popups-farm-build.md`. Next: phase 4 (farm store, the farm).

@@ -38,7 +38,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -117,6 +117,10 @@ func _ready() -> void:
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--ui-fixes-demo="):
+			var uf := UiFixesDemo.new()
+			add_child(uf)
+			uf.run.call_deferred(self, arg.trim_prefix("--ui-fixes-demo="))
 		if arg.begins_with("--day-record-demo="):
 			var dd := DayRecordDemo.new()
 			add_child(dd)
@@ -149,6 +153,9 @@ func switch_to(place: StringName) -> void:
 		switch_ui.show_place(current)
 		return
 	_switching = true
+	hud.close_popups()
+	if play != null:
+		play.empty_hands()
 	curtain.covered.connect(func() -> void: _show(place), CONNECT_ONE_SHOT)
 	curtain.play()
 	await curtain.finished
@@ -187,6 +194,7 @@ func _open_menu() -> void:
 	if title != null or is_instance_valid(_menu):
 		return
 	get_viewport().set_input_as_handled()
+	hud.close_popups()
 	_menu = TitleOverlay.new()
 	_menu.in_game = true
 	_menu.tutorial_pressed.connect(func() -> void:

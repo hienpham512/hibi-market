@@ -195,6 +195,9 @@ msgstr "Режим плана выключен"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "Режим плана: планируйте бесплатно, потом стройте"
 
+msgid "Blueprint: paid later"
+msgstr "Чертёж: оплата позже"
+
 msgid "Boardwalk"
 msgstr "Деревянный настил"
 
@@ -228,6 +231,9 @@ msgstr "Оживите каждый уголок: лавки, игры, музы
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
 
+msgid "Build"
+msgstr "Стройка"
+
 msgid "Build (G)"
 msgstr "Строить (G)"
 
@@ -257,9 +263,6 @@ msgstr "Постройте кондитерскую на пустом участ
 
 msgid "Build the tea house"
 msgstr "Постройте чайный дом"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "Стройка: выберите и нажмите · R повернуть · нажмите на объект, чтобы переместить · Delete убрать · G готово"
 
 msgid "Buildings"
 msgstr "Постройки"
@@ -330,8 +333,8 @@ msgstr "Ясные холодные ночи у озера"
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "Нажмите на участок на карте, чтобы купить. Цены видны на слое."
+msgid "Click a plot on the map to buy it"
+msgstr "Нажмите на участок на карте, чтобы купить"
 
 msgid "Click to close"
 msgstr "Нажмите, чтобы закрыть"
@@ -339,11 +342,20 @@ msgstr "Нажмите, чтобы закрыть"
 msgid "Click to continue"
 msgstr "Нажмите, чтобы продолжить"
 
+msgid "Click to paste · Esc cancel"
+msgstr "Нажмите, чтобы вставить · Esc — отмена"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · Delete — убрать · Esc — вернуть"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
+
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Close (Esc)"
+msgstr "Закрыть (Esc)"
 
 msgid "Close the day's record by itself"
 msgstr "Закрывать отчёт дня автоматически"
@@ -368,6 +380,9 @@ msgstr "Обычный"
 
 msgid "Continue"
 msgstr "Продолжить"
+
+msgid "Copy"
+msgstr "Копировать"
 
 msgid "Copy (C): drag over pieces"
 msgstr "Копировать (C): обведите объекты"
@@ -452,6 +467,9 @@ msgstr "Грунтовая дорожка"
 
 msgid "Done (G)"
 msgstr "Готово (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "Обведите, что скопировать · Esc — отмена"
 
 msgid "Ducks"
 msgstr "Утки"
@@ -957,6 +975,9 @@ msgstr "Моти"
 msgid "Momo"
 msgstr "Момо"
 
+msgid "More tools"
+msgstr "Ещё инструменты"
+
 msgid "Morning"
 msgstr "Утро"
 
@@ -977,6 +998,12 @@ msgstr "Замшелые камни"
 
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
+
+msgid "Move: click a piece"
+msgstr "Переставить: нажмите на объект"
+
+msgid "Moving: free"
+msgstr "Перестановка: бесплатно"
 
 msgid "Music"
 msgstr "Музыка"
@@ -1073,6 +1100,9 @@ msgstr "Обычно"
 
 msgid "Not enough money"
 msgstr "Не хватает денег"
+
+msgid "Not enough money for more %s seeds."
+msgstr "Не хватает денег на семена: %s."
 
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
@@ -1179,6 +1209,9 @@ msgstr "Часть старого города"
 msgid "Part of the old town: it stays."
 msgstr "Часть старого города: остаётся."
 
+msgid "Paste"
+msgstr "Вставить"
+
 msgid "Paste (V)"
 msgstr "Вставить (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "Хурма"
 
 msgid "Pick up and move (click a piece)"
 msgstr "Взять и переместить (нажмите)"
+
+msgid "Pieces (Tab)"
+msgstr "Объекты (Tab)"
 
 msgid "Pier"
 msgstr "Причал"
@@ -1241,6 +1277,9 @@ msgstr "Прибыль за день"
 
 msgid "Purin"
 msgstr "Пурин"
+
+msgid "Put it back (Esc)"
+msgstr "Убрать (Esc)"
 
 msgid "Quit"
 msgstr "Выйти"
@@ -1301,6 +1340,9 @@ msgstr "Продолжить"
 
 msgid "Rice"
 msgstr "Рис"
+
+msgid "Right-click to put it away"
+msgstr "Правый клик — убрать"
 
 msgid "Riku"
 msgstr "Рику"
@@ -1487,6 +1529,9 @@ msgstr "Убрать (Delete)"
 
 msgid "Store levels (preview)"
 msgstr "Уровни лавок (предпросмотр)"
+
+msgid "Stored: %d"
+msgstr "На складе: %d"
 
 msgid "Storehouse"
 msgstr "Склад"

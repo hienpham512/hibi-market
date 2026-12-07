@@ -736,3 +736,22 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   Weather, tide, moon, festivals and the ship's arrival join "tomorrow" when those exist.
 - **Every seventh record:** the week's profit and a small bar chart of its seven days. No streaks, no penalties.
 - The old dawn toast ("Yesterday: … sold") is replaced by the record.
+
+## D85 — Pop-ups one at a time, farming by hovering, build mode's new layout (the owner, 8 Dec)
+- **Pop-ups:** one at a time. Opening any pop-up (the bubble beside a thing, a window, the Customer Book, the build
+  catalogue, the game menu, a card) closes every other (GameHud.close_popups and its `closers`); switching places
+  closes them too. **An action done closes its pop-up** (a bubble's button, Deliver, Give, Fill the order, an upgrade).
+- **Cards wait for the action's animation:** a level up, a story scene or the day's record shows only after what the
+  player just did has played (GamePlay.hold_overlays: 0.9 s after any accepted request, the upgrade light's 2.6 s,
+  1.4 s after a delivery).
+- **Farming by hovering (Hibi Town's way):** choosing a seed beside a field, or Harvest, puts it **in hand** (its
+  picture follows the mouse in a gold ring, "Right-click to put it away"). Moving the mouse over fields uses it on
+  each field it fits, once per pass (a seed on an empty field of its kind, the sickle on a ripe crop); others are left
+  alone; fields glow only where it fits; a click on a field it fits uses it; any other click opens the field's bubble.
+  Right-click, Esc or switching places empties the hands; running out of money for the seed too. Same requests as the
+  bubble (rule 6).
+- **Build mode's layout:** a slim bar at the bottom (Pieces, Move, Store, Undo, Redo, More tools, Done); **the
+  catalogue is a window** (categories as tabs on the left, the pieces as cards with their art, name and price, stored
+  count or unlocking level; it opens when build mode starts, Tab opens it again); **More tools** holds blueprint mode,
+  build all blueprints, copy, paste, the overlay and the night preview; while placing, a small chip shows the piece,
+  its price and how to place it. The long help line is gone.

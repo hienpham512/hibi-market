@@ -195,6 +195,9 @@ msgstr "Tắt chế độ thiết kế"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "Chế độ thiết kế: lên kế hoạch miễn phí, rồi xây"
 
+msgid "Blueprint: paid later"
+msgstr "Bản vẽ: trả sau"
+
 msgid "Boardwalk"
 msgstr "Lối đi gỗ"
 
@@ -228,6 +231,9 @@ msgstr "Mang sức sống đến mọi góc phố: quầy hàng, trò chơi, âm
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Mang hàng tới, tôi sẽ bán cho khách còn ghé. Kệ của tôi lấy hàng từ kho của bạn."
 
+msgid "Build"
+msgstr "Xây"
+
 msgid "Build (G)"
 msgstr "Xây dựng (G)"
 
@@ -257,9 +263,6 @@ msgstr "Xây tiệm bánh kẹo trên đất trống"
 
 msgid "Build the tea house"
 msgstr "Xây quán trà"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "Xây: chọn rồi bấm để đặt · R xoay · bấm vào món đã đặt để dời · Delete cất · G xong"
 
 msgid "Buildings"
 msgstr "Công trình"
@@ -330,8 +333,8 @@ msgstr "Những đêm lạnh trong trẻo bên hồ"
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "Bấm vào một khu đất trên bản đồ để mua. Lớp phủ hiện giá."
+msgid "Click a plot on the map to buy it"
+msgstr "Bấm vào một khu đất trên bản đồ để mua"
 
 msgid "Click to close"
 msgstr "Bấm để đóng"
@@ -339,11 +342,20 @@ msgstr "Bấm để đóng"
 msgid "Click to continue"
 msgstr "Bấm để tiếp tục"
 
+msgid "Click to paste · Esc cancel"
+msgstr "Bấm để dán · Esc hủy"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Bấm để đặt · R xoay · Delete cất đi · Esc trả lại"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
+
 msgid "Close"
 msgstr "Đóng"
+
+msgid "Close (Esc)"
+msgstr "Đóng (Esc)"
 
 msgid "Close the day's record by itself"
 msgstr "Tự đóng bản ghi cuối ngày"
@@ -368,6 +380,9 @@ msgstr "Thường"
 
 msgid "Continue"
 msgstr "Tiếp tục"
+
+msgid "Copy"
+msgstr "Sao chép"
 
 msgid "Copy (C): drag over pieces"
 msgstr "Sao chép (C): kéo chọn các món"
@@ -452,6 +467,9 @@ msgstr "Đường đất"
 
 msgid "Done (G)"
 msgstr "Xong (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "Kéo chọn các món · Esc hủy"
 
 msgid "Ducks"
 msgstr "Vịt"
@@ -957,6 +975,9 @@ msgstr "Bánh mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "More tools"
+msgstr "Thêm công cụ"
+
 msgid "Morning"
 msgstr "Buổi sáng"
 
@@ -977,6 +998,12 @@ msgstr "Đá rêu"
 
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
+
+msgid "Move: click a piece"
+msgstr "Di chuyển: bấm vào một món"
+
+msgid "Moving: free"
+msgstr "Di chuyển: miễn phí"
 
 msgid "Music"
 msgstr "Nhạc"
@@ -1073,6 +1100,9 @@ msgstr "Bình thường"
 
 msgid "Not enough money"
 msgstr "Không đủ tiền"
+
+msgid "Not enough money for more %s seeds."
+msgstr "Không đủ tiền mua thêm hạt %s."
 
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
@@ -1179,6 +1209,9 @@ msgstr "Một phần của phố cũ"
 msgid "Part of the old town: it stays."
 msgstr "Một phần của phố cũ: giữ nguyên."
 
+msgid "Paste"
+msgstr "Dán"
+
 msgid "Paste (V)"
 msgstr "Dán (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "Cây hồng"
 
 msgid "Pick up and move (click a piece)"
 msgstr "Nhấc và dời (bấm vào)"
+
+msgid "Pieces (Tab)"
+msgstr "Món (Tab)"
 
 msgid "Pier"
 msgstr "Cầu tàu"
@@ -1241,6 +1277,9 @@ msgstr "Lãi trong ngày"
 
 msgid "Purin"
 msgstr "Bánh flan"
+
+msgid "Put it back (Esc)"
+msgstr "Cất lại (Esc)"
 
 msgid "Quit"
 msgstr "Thoát"
@@ -1301,6 +1340,9 @@ msgstr "Tiếp tục"
 
 msgid "Rice"
 msgstr "Lúa gạo"
+
+msgid "Right-click to put it away"
+msgstr "Chuột phải để cất đi"
 
 msgid "Riku"
 msgstr "Riku"
@@ -1487,6 +1529,9 @@ msgstr "Cất (Delete)"
 
 msgid "Store levels (preview)"
 msgstr "Cấp cửa hàng (xem trước)"
+
+msgid "Stored: %d"
+msgstr "Đang cất: %d"
 
 msgid "Storehouse"
 msgstr "Nhà kho"

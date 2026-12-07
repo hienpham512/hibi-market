@@ -37,6 +37,9 @@ const _WORDS_CATEGORIES: Array = ["Paths", "Water edge", "Bridges", "Stalls", "S
 const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
+const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tools", "Put it back (Esc)", "Close (Esc)", "Build", "Stored: %d",  # i18n
+	"Copy", "Paste", "Drag over the pieces to copy · Esc cancel", "Click to paste · Esc cancel", "Moving: free", "Blueprint: paid later",  # i18n
+	"Click to place · R turn · Right-click or Esc to put back", "Click a plot on the map to buy it", "Land", "Level %d"]  # i18n
 const _WORDS_TOOLS_2: Array = ["Overlay (O): land, water, paths", "Day / night preview (N)", "Done (G)", "Copy (C): drag over pieces", "Paste (V)"]  # i18n
 
 var play: GamePlay
@@ -50,8 +53,6 @@ var selected: BuildPieceData = null    # the piece being placed
 var moving: String = ""                # the uid being moved
 var turn: int = 0
 var _layer: CanvasLayer
-var _palette: HBoxContainer
-var _cats: HBoxContainer
 var _reason: Label
 var _reason_icon: TextureRect
 var _reason_box: Control
@@ -67,8 +68,6 @@ var _painting: bool = false
 var _undo: Array = []
 var _redo: Array = []
 var _night_preview: bool = false
-var _build_all: Button
-var _cat_buttons: Array[Button] = []
 ## Copy and paste (game-flow 10.3): C, then drag a rectangle to copy what lies inside; V pastes the group.
 var copying: bool = false
 var pasting: bool = false
@@ -100,125 +99,358 @@ static func _tint(c: Color) -> ShaderMaterial:
 	return m
 
 
-# --- the interface -----------------------------------------------------------------------------------------------------
+# --- the interface (the owner, 8 Dec: less on the screen, the list as a window) ----------------------------------------
+# A slim bar at the bottom (Pieces, Move, Store, Undo, Redo, More, Done); the catalogue is a window with the categories
+# as tabs; "More" holds blueprints, copy and paste, the overlay and the night preview; while placing, a small chip
+# says what is in hand and how to place it.
+
+const CARD: Vector2 = Vector2(108, 108)
+var _bar: UiPanel
+var _more: UiPanel
+var _catalogue: Control
+var _grid: GridContainer
+var _tabs: Array[Button] = []
+var _chip: UiPanel
+var _chip_icon: TextureRect
+var _chip_name: Label
+var _chip_hint: Label
+var _more_rows: Dictionary = {}   # id -> Button (their words change: on / off, the blueprints' cost)
+
 
 func _build_ui() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 16
 	add_child(_layer)
-	var bottom := VBoxContainer.new()
-	bottom.anchor_left = 0.0
-	bottom.anchor_right = 1.0
-	bottom.anchor_top = 1.0
-	bottom.anchor_bottom = 1.0
-	bottom.offset_left = 12
-	bottom.offset_right = -170
-	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	bottom.offset_bottom = -10
-	bottom.add_theme_constant_override(&"separation", 6)
-	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.add_child(bottom)
-	var pal_panel: UiPanel = UiPanel.make(&"small", Vector4(10, 6, 10, 6))
-	bottom.add_child(pal_panel)
-	var scroll := ScrollContainer.new()
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(0, 86)
-	pal_panel.add_child(scroll)
-	_palette = HBoxContainer.new()
-	_palette.add_theme_constant_override(&"separation", 8)
-	scroll.add_child(_palette)
-	var cat_panel: UiPanel = UiPanel.make(&"tag", Vector4(10, 6, 10, 6))
-	cat_panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	bottom.add_child(cat_panel)
-	_cats = HBoxContainer.new()
-	_cats.add_theme_constant_override(&"separation", 6)
-	cat_panel.add_child(_cats)
-	for i: int in CATEGORIES.size():
-		var b: Button = Icons.round_button(String(CATEGORIES[i][1]), tr(String(CATEGORIES[i][0])), 40.0)
-		var index: int = i
-		b.pressed.connect(func() -> void: _choose_category(index))
-		_cat_buttons.append(b)
-		_cats.add_child(Icons.captioned(b, tr(String(CATEGORIES[i][0])), 56.0))
-	# the tools: two columns on the right, under the top bar
-	var tool_panel: UiPanel = UiPanel.make(&"small", Vector4(8, 8, 8, 8))
-	tool_panel.anchor_left = 1.0
-	tool_panel.anchor_right = 1.0
-	tool_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	tool_panel.offset_right = -10
-	tool_panel.offset_top = 96
-	_layer.add_child(tool_panel)
-	var tools := GridContainer.new()
-	tools.columns = 2
-	tools.add_theme_constant_override(&"h_separation", 6)
-	tools.add_theme_constant_override(&"v_separation", 4)
-	tool_panel.add_child(tools)
-	for t: Array in [["move", "Pick up and move (click a piece)", func() -> void: _cancel()],
-			["rotate", "Turn (R)", func() -> void: _turn()], ["store_piece", "Store (Delete)", func() -> void: _store_hovered()],
-			["blueprint", "Blueprint mode (B): plan for free, build later", func() -> void: _toggle_blueprint()],
-			["build", "Build all blueprints", func() -> void: _build_blueprints()],
-			["undo", "Undo (Ctrl+Z)", func() -> void: undo()], ["redo", "Redo (Ctrl+Y)", func() -> void: redo()],
-			["copy", "Copy (C): drag over pieces", func() -> void: _start_copy()],
-			["paste", "Paste (V)", func() -> void: _start_paste()],
-			["overlay", "Overlay (O): land, water, paths", func() -> void: _toggle_overlay()],
-			["daynight", "Day / night preview (N)", func() -> void: _toggle_night()],
-			["check", "Done (G)", func() -> void: toggle()]]:
-		var b: Button = Icons.round_button(String(t[0]), tr(String(t[1])), 38.0, &"primary" if t[0] == "check" else &"default")
+	_bar = UiPanel.make(&"tag", Vector4(14, 6, 14, 4))
+	_bottom_centre(_bar, -10)
+	_layer.add_child(_bar)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	_bar.add_child(row)
+	for t: Array in [["build", "Pieces (Tab)", func() -> void: open_catalogue(), &"primary"],
+			["move", "Move: click a piece", func() -> void: _cancel(), &"default"],
+			["store_piece", "Store (Delete)", func() -> void: _store_hovered(), &"default"],
+			["undo", "Undo (Ctrl+Z)", func() -> void: undo(), &"default"],
+			["redo", "Redo (Ctrl+Y)", func() -> void: redo(), &"default"],
+			["menu", "More tools", func() -> void: _toggle_more(), &"default"],
+			["check", "Done (G)", func() -> void: toggle(), &"primary"]]:
+		var b: Button = Icons.round_button(String(t[0]), tr(String(t[1])), 44.0, t[3])
 		b.pressed.connect(t[2])
-		if t[0] == "build":
-			_build_all = b
-		tools.add_child(Icons.captioned(b, tr(String(t[1])).get_slice(" (", 0).get_slice(":", 0), 64.0))
+		row.add_child(Icons.captioned(b, tr(String(t[1])).get_slice(":", 0), 58.0))
+	# More tools: a small list over the bar
+	_more = UiPanel.make(&"small", Vector4(10, 8, 10, 8))
+	_bottom_centre(_more, -96)
+	_more.offset_left = 120
+	_layer.add_child(_more)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	_more.add_child(col)
+	for t: Array in [["blueprint", func() -> void: _toggle_blueprint()], ["build", func() -> void: _build_blueprints()],
+			["copy", func() -> void: _start_copy()], ["paste", func() -> void: _start_paste()],
+			["overlay", func() -> void: _toggle_overlay()], ["daynight", func() -> void: _toggle_night()]]:
+		var b := Button.new()
+		b.flat = true
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.icon = Icons.line_texture(String(t[0]))
+		b.expand_icon = false
+		b.add_theme_constant_override(&"icon_max_width", 22)
+		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
+		b.add_theme_color_override(&"font_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"font_hover_color", Color("ffd27a"))
+		b.add_theme_color_override(&"icon_normal_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"icon_hover_color", Color("ffd27a"))
+		var act: Callable = t[1]
+		b.pressed.connect(func() -> void:
+			_more.visible = false
+			act.call())
+		col.add_child(b)
+		_more_rows[String(t[0])] = b
+	_more.visible = false
+	# what is in hand while placing
+	_chip = UiPanel.make(&"tag", Vector4(10, 5, 8, 5))
+	_bottom_centre(_chip, -100)
+	_layer.add_child(_chip)
+	var chip_row := HBoxContainer.new()
+	chip_row.add_theme_constant_override(&"separation", 8)
+	_chip.add_child(chip_row)
+	_chip_icon = TextureRect.new()
+	_chip_icon.custom_minimum_size = Vector2(34, 34)
+	_chip_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_chip_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	chip_row.add_child(_chip_icon)
+	var words := VBoxContainer.new()
+	words.add_theme_constant_override(&"separation", 0)
+	chip_row.add_child(words)
+	_chip_name = UiStyle.label("", 11, UiPanel.TEXT)
+	_chip_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(_chip_name)
+	_chip_hint = UiStyle.label("", 8, Color(UiPanel.TEXT, 0.65))
+	_chip_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	words.add_child(_chip_hint)
+	var drop: Button = Icons.round_button("close", tr("Put it back (Esc)"), 28.0)
+	drop.pressed.connect(func() -> void: _cancel())
+	chip_row.add_child(drop)
+	_chip.visible = false
 	# why a piece can't stand there, next to the mouse
 	var tag: UiPanel = UiPanel.make(&"tag", Vector4(8, 4, 10, 4))
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(tag)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 4)
-	tag.add_child(row)
+	var reason_row := HBoxContainer.new()
+	reason_row.add_theme_constant_override(&"separation", 4)
+	tag.add_child(reason_row)
 	_reason_icon = Icons.line("close", 20.0, &"alert")
-	row.add_child(_reason_icon)
+	reason_row.add_child(_reason_icon)
 	_reason = UiStyle.label("", 9, Color("ffd2c4"))
-	row.add_child(_reason)
+	reason_row.add_child(_reason)
 	_reason_box = tag
 	tag.visible = false
+	_build_catalogue()
 	_layer.visible = false
+
+
+static func _bottom_centre(c: Control, bottom: float) -> void:
+	c.anchor_left = 0.5
+	c.anchor_right = 0.5
+	c.anchor_top = 1.0
+	c.anchor_bottom = 1.0
+	c.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	c.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	c.offset_bottom = bottom
+
+
+## The catalogue window: the categories as tabs on the left, the pieces as cards (full art, name, price or how many
+## are stored, the level that unlocks it). Choosing a piece closes the window and puts it in hand.
+func _build_catalogue() -> void:
+	var window_layer := CanvasLayer.new()
+	window_layer.layer = 35  # (over the HUD and the place switch; under the cards: level up, the day's record)
+	add_child(window_layer)
+	_catalogue = Control.new()
+	_catalogue.set_anchors_preset(Control.PRESET_FULL_RECT)
+	window_layer.add_child(_catalogue)
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.03, 0.08, 0.3)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			close_catalogue())
+	_catalogue.add_child(shade)
+	var sheet: UiPanel = UiPanel.make(&"sheet", Vector4(20, 16, 20, 18))
+	sheet.anchor_left = 0.5
+	sheet.anchor_right = 0.5
+	sheet.anchor_top = 0.5
+	sheet.anchor_bottom = 0.5
+	sheet.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	sheet.grow_vertical = Control.GROW_DIRECTION_BOTH
+	sheet.offset_top = 10  # (a little under the middle: the top bar stays readable)
+	sheet.offset_bottom = 10
+	_catalogue.add_child(sheet)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 10)
+	sheet.add_child(col)
+	var head := HBoxContainer.new()
+	col.add_child(head)
+	var title: Label = UiStyle.title(tr("Build"), 16)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var x: Button = Icons.round_button("close", tr("Close (Esc)"), 30.0)
+	x.pressed.connect(close_catalogue)
+	head.add_child(x)
+	var body := HBoxContainer.new()
+	body.add_theme_constant_override(&"separation", 14)
+	col.add_child(body)
+	var tabs := VBoxContainer.new()
+	tabs.add_theme_constant_override(&"separation", 2)
+	body.add_child(tabs)
+	for i: int in CATEGORIES.size():
+		var b := Button.new()
+		b.flat = true
+		b.toggle_mode = true
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.text = tr(String(CATEGORIES[i][0]))
+		b.icon = Icons.line_texture(String(CATEGORIES[i][1]))
+		b.add_theme_constant_override(&"icon_max_width", 22)
+		b.add_theme_constant_override(&"h_separation", 8)
+		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(9))
+		b.add_theme_color_override(&"font_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"font_pressed_color", Color("ffd27a"))
+		b.add_theme_color_override(&"font_hover_color", Color("ffe6b0"))
+		b.add_theme_color_override(&"icon_normal_color", UiPanel.TEXT)
+		b.add_theme_color_override(&"icon_pressed_color", Color("ffd27a"))
+		b.custom_minimum_size = Vector2(140, 26)
+		var index: int = i
+		b.pressed.connect(func() -> void: _choose_category(index))
+		tabs.add_child(b)
+		_tabs.append(b)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(CARD.x * 5 + 44, CARD.y * 2.6)
+	body.add_child(scroll)
+	_grid = GridContainer.new()
+	_grid.columns = 5
+	_grid.add_theme_constant_override(&"h_separation", 8)
+	_grid.add_theme_constant_override(&"v_separation", 8)
+	scroll.add_child(_grid)
+	_catalogue.visible = false
+
+
+func open_catalogue() -> void:
+	hud.close_popups()
+	_more.visible = false
+	_cancel()
+	_catalogue.visible = true
+	hud.closers.append(close_catalogue)
+	_fill_palette()
+
+
+func close_catalogue() -> void:
+	_catalogue.visible = false
+
+
+func catalogue_open() -> bool:
+	return _catalogue != null and _catalogue.visible
+
+
+func _toggle_more() -> void:
+	_more.visible = not _more.visible
+	if _more.visible:
+		_refresh_more()
+
+
+func _refresh_more() -> void:
+	var n: int = 0
+	var cost: int = 0
+	for p: Variant in game.market_pieces:
+		if bool(p.get("bp", false)):
+			n += 1
+			cost += MarketGrid.piece_data(StringName(p.id)).cost
+	(_more_rows["blueprint"] as Button).text = tr("Blueprint mode (B): plan for free, build later") + ("  ✓" if blueprint else "")
+	(_more_rows["build"] as Button).text = tr("Build all blueprints") + (" · %d銭" % cost if n > 0 else "")
+	(_more_rows["build"] as Button).disabled = n == 0
+	(_more_rows["copy"] as Button).text = tr("Copy (C): drag over pieces")
+	(_more_rows["paste"] as Button).text = tr("Paste (V)")
+	(_more_rows["paste"] as Button).disabled = clipboard.is_empty()
+	(_more_rows["overlay"] as Button).text = tr("Overlay (O): land, water, paths") + ("  ✓" if overlay else "")
+	(_more_rows["daynight"] as Button).text = tr("Day / night preview (N)") + ("  ✓" if _night_preview else "")
 
 
 func _choose_category(i: int) -> void:
 	category = i
 	selected = null
 	_clear_ghost()
-	_fill_palette()
-	for k: int in _cat_buttons.size():  # (the chosen category: its line glows gold)
-		var pic: TextureRect = _cat_buttons[k].get_child(0) as TextureRect
-		if pic != null:
-			pic.material = Icons.glow_material(&"active" if k == i else &"default")
-
-
-## The catalogue of the chosen category: the full art (level 2) of each piece, its price, the count in the inventory.
-func _fill_palette() -> void:
-	for c: Node in _palette.get_children():
-		_palette.remove_child(c)
-		c.queue_free()
-	var cat: Array = CATEGORIES[category][2]
-	if cat.is_empty():  # (land: the plots, bought on the map)
-		var note: Label = UiStyle.label(tr("Click a plot on the map to buy it. The overlay shows their prices."), 10)
-		_palette.add_child(note)
+	for k: int in _tabs.size():
+		_tabs[k].button_pressed = k == i
+	if CATEGORIES[i][2].is_empty():  # (land: bought on the map, its prices shown by the overlay)
+		close_catalogue()
 		_toggle_overlay(true)
+		_show_chip("land", tr("Land"), tr("Click a plot on the map to buy it"))
 		return
+	_fill_palette()
+
+
+## The chosen category's pieces as cards.
+func _fill_palette() -> void:
+	for c: Node in _grid.get_children():
+		_grid.remove_child(c)
+		c.queue_free()
+	for k: int in _tabs.size():
+		_tabs[k].button_pressed = k == category
+	var cat: Array = CATEGORIES[category][2]
 	var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
 		return cat.has(d.category) and not d.fixed)
 	list.sort_custom(func(a: BuildPieceData, b: BuildPieceData) -> bool:
 		return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 	for d: BuildPieceData in list:
+		_grid.add_child(_card(d))
+
+
+func _art(d: BuildPieceData) -> Texture2D:
+	var art_id: String = d.icon if Icons.get_icon(d.icon) != null else ("catalog_" + String(d.id).trim_prefix("decor_"))
+	var tex: Texture2D = Icons.get_icon(art_id)
+	if tex == null:
+		tex = Icons.line_texture(art_id)
+	if tex == null:
+		tex = Icons.get_icon("catalog_" + String(d.id).replace("_path", "").replace("dirt", "tile_dirt_a"))
+	if tex == null:  # (no picture of its own: its category's line icon)
+		for c: Array in CATEGORIES:
+			if (c[2] as Array).has(d.category):
+				tex = Icons.line_texture(String(c[1]))
+	return tex
+
+
+func _card(d: BuildPieceData) -> Button:
+	var have: int = int(game.build_inventory.get(String(d.id), 0))
+	var locked: bool = d.unlock_level > game.level
+	var b := Button.new()
+	b.custom_minimum_size = CARD
+	b.tooltip_text = "%s · %s" % [tr(d.display_name), _size_text(d)]
+	b.disabled = locked
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.1, 0.1, 0.2, 0.55 if state != "hover" else 0.8)
+		box.border_color = Color(1.0, 0.8, 0.45, 0.85 if state == "hover" else 0.25)
+		box.set_border_width_all(2 if state == "hover" else 1)
+		box.set_corner_radius_all(12)
+		box.draw_center = state != "focus"
+		b.add_theme_stylebox_override(state, box)
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_top = 6
+	col.offset_bottom = -6
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override(&"separation", 2)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(col)
+	var pic := TextureRect.new()
+	pic.texture = _art(d)
+	pic.custom_minimum_size = Vector2(0, 56)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if locked:
+		pic.modulate = Color(1, 1, 1, 0.35)
+	col.add_child(pic)
+	var name_label: Label = UiStyle.label(tr(d.display_name), 9, UiPanel.TEXT)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.custom_minimum_size = Vector2(CARD.x - 12, 0)
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(name_label)
+	var price: String = (tr("Level %d") % d.unlock_level) if locked else ((tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost))
+	var price_label: Label = UiStyle.label(price, 9, Color("ffd27a") if not locked else Color(UiPanel.TEXT, 0.5))
+	price_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	price_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(price_label)
+	var piece: BuildPieceData = d
+	b.pressed.connect(func() -> void: _select(piece))
+	return b
+
+
+func _show_chip(icon_id: String, text: String, hint: String, tex: Texture2D = null) -> void:
+	_chip_icon.texture = tex if tex != null else Icons.line_texture(icon_id)
+	_chip_name.text = text
+	_chip_hint.text = hint
+	_chip.visible = true
+
+
+func _update_chip() -> void:
+	if CATEGORIES[category][2].is_empty() and selected == null and moving == "":
+		return
+	var d: BuildPieceData = _held_data()
+	if copying:
+		_show_chip("copy", tr("Copy"), tr("Drag over the pieces to copy · Esc cancel"))
+	elif pasting:
+		_show_chip("paste", tr("Paste") + " (%d)" % clipboard.size(), tr("Click to paste · Esc cancel"))
+	elif d != null:
 		var have: int = int(game.build_inventory.get(String(d.id), 0))
-		var locked: bool = d.unlock_level > game.level
-		var art_id: String = d.icon if Icons.get_icon(d.icon) != null else ("catalog_" + String(d.id).trim_prefix("decor_"))
-		var badge: String = ("Lv%d" % d.unlock_level) if locked else (("×%d" % have) if have > 0 else str(d.cost))
-		var b: Button = Icons.round_button(art_id, "%s · %s" % [tr(d.display_name), _size_text(d)], 48.0, &"default", badge, "", Icons.get_icon(art_id) != null)
-		b.disabled = locked
-		var piece: BuildPieceData = d
-		b.pressed.connect(func() -> void: _select(piece))
-		_palette.add_child(Icons.captioned(b, tr(d.display_name), 64.0))
+		var cost: String = (tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost)
+		if moving != "":
+			cost = tr("Moving: free")
+		elif blueprint:
+			cost = tr("Blueprint: paid later")
+		_show_chip("", "%s · %s" % [tr(d.display_name), cost], tr("Click to place · R turn · Right-click or Esc to put back"), _art(d))
+	else:
+		_chip.visible = false
 
 
 static func _size_text(d: BuildPieceData) -> String:
@@ -226,6 +458,7 @@ static func _size_text(d: BuildPieceData) -> String:
 
 
 func _select(d: BuildPieceData) -> void:
+	close_catalogue()
 	moving = ""
 	selected = d
 	_make_ghost(d, false)
@@ -240,19 +473,22 @@ func toggle() -> void:
 	active = not active
 	_layer.visible = active
 	hud.overlay_open = active  # (the goals step aside while building)
-	hud.bubble.close()
-	hud.panel.hide_panel()
+	hud.close_popups()
 	if active:
-		_choose_category(category)
+		if CATEGORIES[category][2].is_empty():
+			category = 0
 		if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
-			_choose_category(3)
+			category = 3
 			_select(MarketGrid.piece_data(&"vegetable_stall"))
-		hud.hint(tr("Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"))
+		else:
+			open_catalogue()  # (the pieces first: close it to move what is there)
 		_toggle_overlay(overlay)
 	else:
 		_cancel()
+		close_catalogue()
+		_more.visible = false
+		_chip.visible = false
 		_show_overlay(false)
-		hud.hint("")
 		if _night_preview:
 			_toggle_night()
 	_set_dock(not active)
@@ -279,7 +515,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if not active:
 			return
+		if key.keycode == KEY_ESCAPE and (catalogue_open() or _more.visible):
+			close_catalogue()
+			_more.visible = false
+			get_viewport().set_input_as_handled()
+			return
+		if catalogue_open():
+			return
 		match key.keycode:
+			KEY_TAB:
+				open_catalogue()
 			KEY_R:
 				_turn()
 			KEY_B:
@@ -343,7 +588,8 @@ func _click() -> void:
 	var point: Vector3 = m.ground_point(_mouse)
 	if point == Vector3.INF:
 		return
-	if CATEGORIES[category][2].is_empty():  # (land)
+	_more.visible = false
+	if CATEGORIES[category][2].is_empty() and selected == null and moving == "":  # (land)
 		_buy_plot(m.world.grid.plot_at(point))
 		return
 	if moving != "":
@@ -370,19 +616,14 @@ func _click() -> void:
 func _process(_delta: float) -> void:
 	if not active:
 		return
+	if catalogue_open():
+		_reason_box.visible = false
+		return
 	if copying or pasting:
 		_update_group_ghost()
 	else:
 		_update_ghost()
-	if _build_all != null:
-		var cost: int = 0
-		var n: int = 0
-		for p: Variant in game.market_pieces:
-			if bool(p.get("bp", false)):
-				n += 1
-				cost += MarketGrid.piece_data(StringName(p.id)).cost
-		_build_all.disabled = n == 0
-		_build_all.tooltip_text = tr("Build all blueprints") + (" · %d銭" % cost if n > 0 else "")
+	_update_chip()
 
 
 # --- the ghost -------------------------------------------------------------------------------------------------------
@@ -723,6 +964,10 @@ func _cancel() -> void:
 	selected = null
 	_painting = false
 	_clear_ghost()
+	if _chip != null:
+		_chip.visible = false
+	if CATEGORIES[category][2].is_empty():  # (out of land buying)
+		category = 0
 
 
 func _turn() -> void:

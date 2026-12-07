@@ -195,6 +195,9 @@ msgstr "蓝图模式关闭"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "蓝图模式：免费规划，然后建造"
 
+msgid "Blueprint: paid later"
+msgstr "蓝图：稍后付款"
+
 msgid "Boardwalk"
 msgstr "木栈道"
 
@@ -228,6 +231,9 @@ msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
 
+msgid "Build"
+msgstr "建造"
+
 msgid "Build (G)"
 msgstr "建造 (G)"
 
@@ -257,9 +263,6 @@ msgstr "在空地上建甜点铺"
 
 msgid "Build the tea house"
 msgstr "建造茶屋"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "建造：选择后点击放置 · R 旋转 · 点击已放物件移动 · Delete 收起 · G 完成"
 
 msgid "Buildings"
 msgstr "建筑"
@@ -330,8 +333,8 @@ msgstr "湖边晴朗寒冷的夜晚"
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "点击地图上的地块购买，叠加层会显示价格。"
+msgid "Click a plot on the map to buy it"
+msgstr "点击地图上的地块购买"
 
 msgid "Click to close"
 msgstr "点击关闭"
@@ -339,11 +342,20 @@ msgstr "点击关闭"
 msgid "Click to continue"
 msgstr "点击继续"
 
+msgid "Click to paste · Esc cancel"
+msgstr "点击粘贴 · Esc 取消"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "点击放置 · R 旋转 · Delete 收起 · Esc 放回"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
+
 msgid "Close"
 msgstr "关闭"
+
+msgid "Close (Esc)"
+msgstr "关闭 (Esc)"
 
 msgid "Close the day's record by itself"
 msgstr "自动关闭日报"
@@ -368,6 +380,9 @@ msgstr "普通"
 
 msgid "Continue"
 msgstr "继续"
+
+msgid "Copy"
+msgstr "复制"
 
 msgid "Copy (C): drag over pieces"
 msgstr "复制 (C)：拖动框选"
@@ -452,6 +467,9 @@ msgstr "土路"
 
 msgid "Done (G)"
 msgstr "完成 (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "拖动框选要复制的物件 · Esc 取消"
 
 msgid "Ducks"
 msgstr "鸭子"
@@ -957,6 +975,9 @@ msgstr "麻糬"
 msgid "Momo"
 msgstr "桃"
 
+msgid "More tools"
+msgstr "更多工具"
+
 msgid "Morning"
 msgstr "清晨"
 
@@ -977,6 +998,12 @@ msgstr "青苔石"
 
 msgid "Mountain mist nights"
 msgstr "山雾的夜晚"
+
+msgid "Move: click a piece"
+msgstr "移动：点击物件"
+
+msgid "Moving: free"
+msgstr "移动：免费"
 
 msgid "Music"
 msgstr "音乐"
@@ -1073,6 +1100,9 @@ msgstr "正常"
 
 msgid "Not enough money"
 msgstr "钱不够"
+
+msgid "Not enough money for more %s seeds."
+msgstr "钱不够再买%s种子了。"
 
 msgid "Not enough money yet."
 msgstr "钱还不够。"
@@ -1179,6 +1209,9 @@ msgstr "旧城镇的一部分"
 msgid "Part of the old town: it stays."
 msgstr "这是旧城镇的一部分，保留原样。"
 
+msgid "Paste"
+msgstr "粘贴"
+
 msgid "Paste (V)"
 msgstr "粘贴 (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "柿子树"
 
 msgid "Pick up and move (click a piece)"
 msgstr "拿起并移动（点击物件）"
+
+msgid "Pieces (Tab)"
+msgstr "物件 (Tab)"
 
 msgid "Pier"
 msgstr "码头"
@@ -1241,6 +1277,9 @@ msgstr "今日利润"
 
 msgid "Purin"
 msgstr "布丁"
+
+msgid "Put it back (Esc)"
+msgstr "放回 (Esc)"
 
 msgid "Quit"
 msgstr "退出"
@@ -1301,6 +1340,9 @@ msgstr "继续"
 
 msgid "Rice"
 msgstr "稻米"
+
+msgid "Right-click to put it away"
+msgstr "右键收起"
 
 msgid "Riku"
 msgstr "陆"
@@ -1487,6 +1529,9 @@ msgstr "收起 (Delete)"
 
 msgid "Store levels (preview)"
 msgstr "店铺等级（预览）"
+
+msgid "Stored: %d"
+msgstr "仓库：%d"
 
 msgid "Storehouse"
 msgstr "仓库"

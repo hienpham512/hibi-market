@@ -40,6 +40,9 @@ var rings: OrderRings
 var _dock: Dictionary = {}
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
+## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
+## whoever opens them (the owner, 8 Dec: one pop-up at a time).
+var closers: Array[Callable] = []
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
 
@@ -293,6 +296,18 @@ func counter_spot(id: String) -> Vector2:
 
 
 ## A short message at the top (a refusal's reason, a level up).
+## Close every pop-up (the bubble, the window and the registered others), except `keep`.
+func close_popups(keep: Object = null) -> void:
+	if bubble != null and bubble != keep:
+		bubble.close()
+	if panel != null and panel != keep:
+		panel.hide_panel()
+	for c: Callable in closers.duplicate():
+		if c.is_valid():
+			c.call()
+	closers.clear()
+
+
 func toast(text: String) -> void:
 	_toast.text = text
 	_toast_pill.visible = true

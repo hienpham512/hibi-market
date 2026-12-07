@@ -195,6 +195,9 @@ msgstr "設計図モード終了"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "設計図モード：無料で計画してから建てる"
 
+msgid "Blueprint: paid later"
+msgstr "設計図：あとで支払い"
+
 msgid "Boardwalk"
 msgstr "板張りの道"
 
@@ -228,6 +231,9 @@ msgstr "町のすみずみに賑わいを。屋台、遊び、音楽。妖怪は
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "品物を持ってきてくれたら、まだ来てくれるお客さんに売るわ。棚はあなたの蔵から補充するからね。"
 
+msgid "Build"
+msgstr "建てる"
+
 msgid "Build (G)"
 msgstr "建築 (G)"
 
@@ -257,9 +263,6 @@ msgstr "空き地にお菓子屋を建てる"
 
 msgid "Build the tea house"
 msgstr "茶屋を建てる"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "建てる：選んでクリックで置く · Rで回す · 置いたものをクリックで移動 · Deleteでしまう · Gで終了"
 
 msgid "Buildings"
 msgstr "建物"
@@ -330,8 +333,8 @@ msgstr "湖のそばの晴れた寒い夜"
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "地図の区画をクリックして買います。値段は重ね表示に出ます。"
+msgid "Click a plot on the map to buy it"
+msgstr "地図の区画をクリックして買う"
 
 msgid "Click to close"
 msgstr "クリックで閉じる"
@@ -339,11 +342,20 @@ msgstr "クリックで閉じる"
 msgid "Click to continue"
 msgstr "クリックで続ける"
 
+msgid "Click to paste · Esc cancel"
+msgstr "クリックで貼り付け・Escでやめる"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "クリックで置く · Rで回転 · Deleteでしまう · Escで戻す"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
+
 msgid "Close"
 msgstr "閉じる"
+
+msgid "Close (Esc)"
+msgstr "閉じる (Esc)"
 
 msgid "Close the day's record by itself"
 msgstr "日報を自動で閉じる"
@@ -368,6 +380,9 @@ msgstr "並"
 
 msgid "Continue"
 msgstr "つづきから"
+
+msgid "Copy"
+msgstr "コピー"
 
 msgid "Copy (C): drag over pieces"
 msgstr "コピー (C)：ドラッグで囲む"
@@ -452,6 +467,9 @@ msgstr "土の道"
 
 msgid "Done (G)"
 msgstr "終了 (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "コピーするものをドラッグ・Escでやめる"
 
 msgid "Ducks"
 msgstr "カモ"
@@ -957,6 +975,9 @@ msgstr "餅"
 msgid "Momo"
 msgstr "桃"
 
+msgid "More tools"
+msgstr "その他の道具"
+
 msgid "Morning"
 msgstr "朝"
 
@@ -977,6 +998,12 @@ msgstr "苔むした岩"
 
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
+
+msgid "Move: click a piece"
+msgstr "動かす：クリックで持ち上げ"
+
+msgid "Moving: free"
+msgstr "移動：無料"
 
 msgid "Music"
 msgstr "音楽"
@@ -1073,6 +1100,9 @@ msgstr "ふつう"
 
 msgid "Not enough money"
 msgstr "お金が足りません"
+
+msgid "Not enough money for more %s seeds."
+msgstr "%sの種を買うお金が足りません。"
 
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
@@ -1179,6 +1209,9 @@ msgstr "古い町の一部です"
 msgid "Part of the old town: it stays."
 msgstr "古い町の一部なので、そのままです。"
 
+msgid "Paste"
+msgstr "貼り付け"
+
 msgid "Paste (V)"
 msgstr "貼り付け (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "柿の木"
 
 msgid "Pick up and move (click a piece)"
 msgstr "持ち上げて移動（クリック）"
+
+msgid "Pieces (Tab)"
+msgstr "部品 (Tab)"
 
 msgid "Pier"
 msgstr "桟橋"
@@ -1241,6 +1277,9 @@ msgstr "今日の儲け"
 
 msgid "Purin"
 msgstr "プリン"
+
+msgid "Put it back (Esc)"
+msgstr "戻す (Esc)"
 
 msgid "Quit"
 msgstr "おわる"
@@ -1301,6 +1340,9 @@ msgstr "つづける"
 
 msgid "Rice"
 msgstr "米"
+
+msgid "Right-click to put it away"
+msgstr "右クリックでしまう"
 
 msgid "Riku"
 msgstr "陸"
@@ -1487,6 +1529,9 @@ msgstr "しまう (Delete)"
 
 msgid "Store levels (preview)"
 msgstr "店のレベル（プレビュー）"
+
+msgid "Stored: %d"
+msgstr "保管：%d"
 
 msgid "Storehouse"
 msgstr "蔵"

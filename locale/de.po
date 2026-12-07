@@ -195,6 +195,9 @@ msgstr "Planmodus aus"
 msgid "Blueprint mode: plan for free, then build"
 msgstr "Planmodus: kostenlos planen, dann bauen"
 
+msgid "Blueprint: paid later"
+msgstr "Bauplan: später bezahlt"
+
 msgid "Boardwalk"
 msgstr "Holzsteg"
 
@@ -228,6 +231,9 @@ msgstr "Bring Leben in jede Ecke: Stände, Spiele, Musik. Die Geister lieben leb
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Bring deine Waren, ich verkaufe sie an alle, die noch kommen. Meine Regale füllen sich aus deinem Lager."
 
+msgid "Build"
+msgstr "Bauen"
+
 msgid "Build (G)"
 msgstr "Bauen (G)"
 
@@ -257,9 +263,6 @@ msgstr "Baue den Süßwarenladen auf ein leeres Grundstück"
 
 msgid "Build the tea house"
 msgstr "Baue das Teehaus"
-
-msgid "Build: pick a piece, click to place · R turn · click a piece to move it · Delete store · G done"
-msgstr "Bauen: wählen, klicken zum Setzen · R drehen · Teil anklicken zum Bewegen · Entf einlagern · G fertig"
 
 msgid "Buildings"
 msgstr "Gebäude"
@@ -330,8 +333,8 @@ msgstr "Klare, kalte Nächte am See"
 msgid "Clear weather, river views"
 msgstr "Klares Wetter, Blick auf den Fluss"
 
-msgid "Click a plot on the map to buy it. The overlay shows their prices."
-msgstr "Klick ein Grundstück auf der Karte, um es zu kaufen. Die Übersicht zeigt die Preise."
+msgid "Click a plot on the map to buy it"
+msgstr "Klick auf ein Grundstück, um es zu kaufen"
 
 msgid "Click to close"
 msgstr "Zum Schließen klicken"
@@ -339,11 +342,20 @@ msgstr "Zum Schließen klicken"
 msgid "Click to continue"
 msgstr "Klicken zum Fortfahren"
 
+msgid "Click to paste · Esc cancel"
+msgstr "Klicken zum Einfügen · Esc bricht ab"
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Klicken zum Abstellen · R drehen · Entf einlagern · Esc zurück"
 
+msgid "Click to place · R turn · Right-click or Esc to put back"
+msgstr "Klicken zum Setzen · R drehen · Rechtsklick oder Esc zum Zurücklegen"
+
 msgid "Close"
 msgstr "Schließen"
+
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
 
 msgid "Close the day's record by itself"
 msgstr "Tagesbericht von selbst schließen"
@@ -368,6 +380,9 @@ msgstr "Gewöhnlich"
 
 msgid "Continue"
 msgstr "Weiterspielen"
+
+msgid "Copy"
+msgstr "Kopieren"
 
 msgid "Copy (C): drag over pieces"
 msgstr "Kopieren (C): über Teile ziehen"
@@ -452,6 +467,9 @@ msgstr "Erdweg"
 
 msgid "Done (G)"
 msgstr "Fertig (G)"
+
+msgid "Drag over the pieces to copy · Esc cancel"
+msgstr "Über die Teile ziehen · Esc bricht ab"
 
 msgid "Ducks"
 msgstr "Enten"
@@ -957,6 +975,9 @@ msgstr "Mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "More tools"
+msgstr "Weitere Werkzeuge"
+
 msgid "Morning"
 msgstr "Morgen"
 
@@ -977,6 +998,12 @@ msgstr "Moosige Felsen"
 
 msgid "Mountain mist nights"
 msgstr "Nächte mit Bergnebel"
+
+msgid "Move: click a piece"
+msgstr "Bewegen: Teil anklicken"
+
+msgid "Moving: free"
+msgstr "Bewegen: kostenlos"
 
 msgid "Music"
 msgstr "Musik"
@@ -1073,6 +1100,9 @@ msgstr "Normal"
 
 msgid "Not enough money"
 msgstr "Nicht genug Geld"
+
+msgid "Not enough money for more %s seeds."
+msgstr "Nicht genug Geld für mehr %s-Saatgut."
 
 msgid "Not enough money yet."
 msgstr "Noch nicht genug Geld."
@@ -1179,6 +1209,9 @@ msgstr "Teil der Altstadt"
 msgid "Part of the old town: it stays."
 msgstr "Teil der Altstadt: Das bleibt."
 
+msgid "Paste"
+msgstr "Einfügen"
+
 msgid "Paste (V)"
 msgstr "Einfügen (V)"
 
@@ -1190,6 +1223,9 @@ msgstr "Kakibaum"
 
 msgid "Pick up and move (click a piece)"
 msgstr "Aufheben und bewegen (anklicken)"
+
+msgid "Pieces (Tab)"
+msgstr "Teile (Tab)"
 
 msgid "Pier"
 msgstr "Steg"
@@ -1241,6 +1277,9 @@ msgstr "Gewinn des Tages"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Put it back (Esc)"
+msgstr "Zurücklegen (Esc)"
 
 msgid "Quit"
 msgstr "Beenden"
@@ -1301,6 +1340,9 @@ msgstr "Weiter"
 
 msgid "Rice"
 msgstr "Reis"
+
+msgid "Right-click to put it away"
+msgstr "Rechtsklick zum Weglegen"
 
 msgid "Riku"
 msgstr "Riku"
@@ -1487,6 +1529,9 @@ msgstr "Einlagern (Entf)"
 
 msgid "Store levels (preview)"
 msgstr "Ladenstufen (Vorschau)"
+
+msgid "Stored: %d"
+msgstr "Gelagert: %d"
 
 msgid "Storehouse"
 msgstr "Lager"

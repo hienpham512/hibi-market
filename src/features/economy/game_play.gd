@@ -186,13 +186,19 @@ var _overlay_busy: bool = false
 signal _overlay_done
 
 
+## A card over everything (a level up, a story scene, the day's record), one at a time, and only after what the
+## player just did has finished playing (an upgrade's light, rewards flying: hold_overlays). Every other pop-up closes.
 func _show_overlay(node: Node, done: Signal) -> void:
 	while _overlay_busy:
 		await _overlay_done
 	_overlay_busy = true
+	await get_tree().create_timer(0.2).timeout  # (the action that caused it gets to say how long it plays)
+	while Time.get_ticks_msec() < _hold_until:
+		await get_tree().create_timer(0.1).timeout
 	hud.overlay_open = true
-	hud.bubble.close()
-	hud.panel.hide_panel()
+	hud.close_popups()
+	if builder != null and builder.active:
+		builder.close_catalogue()
 	add_child(node)
 	await done
 	_overlay_busy = false
@@ -464,6 +470,7 @@ func _fill(order: Dictionary) -> void:
 	var r: BackendResult = await ask(&"fill_order", {"order": String(order.id)})
 	if r.accepted:
 		_sound(&"bell")
+		hud.panel.hide_panel()
 		hud.toast(tr("Order filled!") + "  +%d銭" % int(r.data.coins))
 
 
@@ -517,6 +524,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
+			if not held.is_empty() and not fits_held(p, int(hit.index)):
+				return null
 			return p.piece_nodes[int(hit.index)]
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
@@ -555,8 +564,16 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_mouse = (event as InputEventMouseMotion).position
+		_hover_farm()
 	if builder != null and builder.active:
 		return
+	if not held.is_empty():
+		var key := event as InputEventKey
+		var rb := event as InputEventMouseButton
+		if (key != null and key.pressed and key.keycode == KEY_ESCAPE) or (rb != null and rb.pressed and rb.button_index == MOUSE_BUTTON_RIGHT):
+			empty_hands()
+			get_viewport().set_input_as_handled()
+			return
 	var mb := event as InputEventMouseButton
 	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
 		return
@@ -592,6 +609,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.panel.hide_panel()
 		return
 	hud.panel.hide_panel()
+	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
+		use_held(p, int(hit.index))
+		return
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
@@ -620,7 +640,17 @@ func ask(action: StringName, payload: Dictionary) -> BackendResult:
 	var result: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
 	if not result.accepted:
 		hud.toast(_reason(result.error))
+	else:
+		hold_overlays(0.9)  # (its feedback plays first: a card it caused waits)
 	return result
+
+
+var _hold_until: int = 0
+
+
+## Cards (a level up…) wait this long: what the player just did is still playing.
+func hold_overlays(seconds: float) -> void:
+	_hold_until = maxi(_hold_until, Time.get_ticks_msec() + int(seconds * 1000.0))
 
 
 func _reason(error: StringName) -> String:
@@ -668,7 +698,9 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 						continue
 					var locked: bool = item.unlock_level > game.level
 					b.action(String(item.id), "%s · %d銭 · %s" % [tr(item.display_name), item.seed_cost, _time(item.grow_seconds)],
-						func() -> void: _plant(p, index, item, paddy), not locked and game.coins >= item.seed_cost,
+						func() -> void:
+							hold(String(item.id))
+							_plant(p, index, item, paddy), not locked and game.coins >= item.seed_cost,
 						("Lv%d" % item.unlock_level) if locked else ("%d" % item.seed_cost), &"default", 46.0)
 				return
 			var crop: ItemData = game.items.get(StringName(game.fields[key].crop)) as ItemData
@@ -676,7 +708,9 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 				b.amounts([[String(crop.id), tr(crop.display_name)]])
 				b.progress(g, _time(int(ceil((1.0 - g) * crop.grow_seconds))))
 			else:
-				b.action("sickle", tr("Harvest"), func() -> void: _harvest(p, index), true, "+%d" % crop.harvest, &"primary"))
+				b.action("sickle", tr("Harvest"), func() -> void:
+					hold("sickle")
+					_harvest(p, index), true, "+%d" % crop.harvest, &"primary"))
 
 
 ## A field's place among the big field's plots (0-based, in the layout's order), -1 for a paddy.
@@ -760,6 +794,7 @@ func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
 	var r: BackendResult = await ask(&"plant", {"field": field_key(index), "crop": String(crop.id), "paddy": paddy,
 		"ordinal": field_ordinal(p, index) if not paddy else 0})
 	if r.accepted:
+		_sound(&"knock")
 		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "-%d銭" % crop.seed_cost, Color(0.95, 0.85, 0.7))
 
 
@@ -986,7 +1021,9 @@ func _upgrade(p: PlaceBase, slot: BuildingSlot) -> void:
 	var r: BackendResult = await ask(&"upgrade", {"key": "%s:%s" % [p.place_id, slot.id], "level": slot.level,
 		"max": slot.levels.size()})
 	if r.accepted:
+		hud.close_popups()  # (nothing in front of the light)
 		p.set_building_level(slot.id, slot.level + 1)  # (the light moment plays here: after the accepted answer)
+		hold_overlays(UpgradeEffect.SECONDS)
 		hud.toast(tr("Upgraded!"))
 		_sound(&"chime")
 
@@ -1074,6 +1111,7 @@ func _buy(e: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_update_hover(delta)
+	_follow_held()
 	_expire_tick -= delta
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
@@ -1370,12 +1408,12 @@ func _deliver(id: String) -> void:
 	if int(r.data.fox) > 0:
 		text += "  +%d狐火" % int(r.data.fox)
 	hud.toast(text + "  ♥")
+	hud.panel.hide_panel()
+	hold_overlays(1.4)
 	var c := _character(who)
 	if c != null:
 		c.play_action(&"cheer")
 		_fly_from(places.places[&"market"] as MarketBase, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
-	if hud.panel.visible:
-		open_orders()
 
 
 ## Taken orders whose ring ran out: the customer leaves sad (a heart lost, comes less for a while).
@@ -1441,3 +1479,115 @@ func _tomorrow_hint() -> String:
 		return int(a.tier.tier) > int(b.tier.tier) if a.tier.tier != b.tier.tier else String(a.id) < String(b.id))
 	var pick: CustomerProfile = unmet[(int(game.today.get("day", 0)) * 7) % mini(4, unmet.size())]
 	return tr("a new face may visit (%s)") % tr(pick.book_hint)
+
+
+# --- the item in hand: farming by hovering (Hibi Town's way, the owner 8 Dec) ------------------------------------------
+# Choosing a seed beside a field, or Harvest, puts it in hand. Then moving the mouse over fields uses it on each field it
+# fits, once per pass (a seed on an empty field of its kind, the sickle on a ripe crop); fields it doesn't fit are left
+# alone. A click on a field it fits uses it; any other click opens the field's bubble. Right-click or Esc empties the
+# hands; switching places too. Every use is the same request as the bubble's.
+
+var held: String = ""              # "" empty hands, "sickle", or a crop id (its seed)
+var _passed: int = -1              # the field the mouse is over now (acted once per pass)
+var _busy_fields: Dictionary = {}  # field index -> true while its request waits
+var _held_badge: Control
+
+
+func hold(what: String) -> void:
+	held = what
+	_show_held()
+
+
+func empty_hands() -> void:
+	held = ""
+	_passed = -1
+	_show_held()
+
+
+## Does the item in hand fit this field now?
+func fits_held(p: PlaceBase, index: int) -> bool:
+	if held.is_empty() or index < 0 or index >= p.layout.pieces.size() or _busy_fields.has(index):
+		return false
+	var piece: PlacePiece = p.layout.pieces[index]
+	if piece.kind != PlacePiece.Kind.FIELD and piece.kind != PlacePiece.Kind.PADDY:
+		return false
+	if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, index)):
+		return false
+	var g: float = MarketRules.growth(game, field_key(index))
+	if held == "sickle":
+		return g >= 1.0
+	var crop: ItemData = game.items.get(StringName(held)) as ItemData
+	return crop != null and g < 0.0 and crop.paddy == (piece.kind == PlacePiece.Kind.PADDY) \
+		and crop.unlock_level <= game.level and game.coins >= crop.seed_cost
+
+
+func use_held(p: PlaceBase, index: int) -> void:
+	_busy_fields[index] = true
+	if held == "sickle":
+		await _harvest(p, index)
+	else:
+		var crop: ItemData = game.items.get(StringName(held)) as ItemData
+		await _plant(p, index, crop, p.layout.pieces[index].kind == PlacePiece.Kind.PADDY)
+		if game.coins < crop.seed_cost:  # (out of money for this seed: the hands go empty)
+			hud.toast(tr("Not enough money for more %s seeds.") % tr(crop.display_name))
+			empty_hands()
+	_busy_fields.erase(index)
+
+
+## The mouse over the farm with something in hand: each field it enters that the item fits is farmed.
+func _hover_farm() -> void:
+	var p: PlaceBase = place()
+	if held.is_empty() or not (p is FarmBase) or (build != null and build.active) or get_viewport().gui_get_hovered_control() != null:
+		return
+	var point: Vector3 = p.ground_point(_mouse)
+	var hit: Dictionary = p.pick_at(point, true) if point != Vector3.INF else {}
+	var index: int = int(hit.index) if not hit.is_empty() and hit.type == "piece" else -1
+	if index == _passed:
+		return
+	_passed = index
+	if index >= 0 and fits_held(p, index):
+		use_held(p, index)
+
+
+## The item in hand beside the mouse (its picture in a glowing ring) with "right-click to put it away".
+func _show_held() -> void:
+	if _held_badge == null:
+		_held_badge = Control.new()
+		_held_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_held_badge.z_index = 50
+		hud.add_child(_held_badge)
+		var ring := Panel.new()
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.07, 0.08, 0.16, 0.75)
+		box.border_color = Color("ffd27a")
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(22)
+		box.shadow_color = Color(1.0, 0.75, 0.3, 0.45)
+		box.shadow_size = 6
+		ring.add_theme_stylebox_override(&"panel", box)
+		ring.size = Vector2(44, 44)
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.name = "Ring"
+		_held_badge.add_child(ring)
+		var pic := TextureRect.new()
+		pic.name = "Pic"
+		pic.position = Vector2(6, 6)
+		pic.size = Vector2(32, 32)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_held_badge.add_child(pic)
+		var words: Label = UiStyle.label(tr("Right-click to put it away"), 8, UiPanel.TEXT)
+		words.position = Vector2(50, 14)
+		words.add_theme_constant_override(&"outline_size", 4)
+		words.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.1, 0.85))
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_held_badge.add_child(words)
+	var pic: TextureRect = _held_badge.get_node("Pic") as TextureRect
+	pic.texture = Icons.line_texture("sickle") if held == "sickle" else Icons.get_icon(held)
+	_held_badge.visible = not held.is_empty()
+
+
+func _follow_held() -> void:
+	if _held_badge != null and _held_badge.visible:
+		_held_badge.position = get_viewport().get_mouse_position() + Vector2(18, 14)

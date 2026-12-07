@@ -31,9 +31,9 @@ func open(at: Vector3, _rig: Node, fill: Callable) -> void:
 	anchor = at
 	_fill = fill
 	visible = true
-	var hud: Node = get_parent()
-	if hud != null and hud.get(&"panel") != null:  # (one thing open at a time: the window goes)
-		(hud.get(&"panel") as ActionPanel).hide_panel()
+	var hud := get_parent() as GameHud
+	if hud != null:  # (one thing open at a time: the others go)
+		hud.close_popups(self)
 	_rebuild()
 
 
@@ -118,9 +118,9 @@ func action(icon_id: String, tip: String, do: Callable, enabled: bool = true, ba
 		button_kind: StringName = &"default", size: float = 52.0) -> Button:
 	var b: Button = Icons.round_button(icon_id, tip, size, button_kind, badge)
 	b.disabled = not enabled
-	b.pressed.connect(func() -> void:
-		do.call()
-		_refresh = 0.05)
+	b.pressed.connect(func() -> void:  # (an action done: the bubble closes, the action's own feedback plays)
+		close()
+		do.call())
 	_ensure_row().add_child(Icons.captioned(b, tip, maxf(size + 10.0, 56.0)))
 	return b
 
