@@ -164,10 +164,29 @@ func test_the_farm_grows() -> void:
 	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each block once, in order")
 	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "the chicken coop")
 	assert_eq(_ask(&"build_farm", {"id": "cow_barn"}).error, &"locked", "the barn at level 4")
+	assert_eq(MarketRules.pen(game, "chicken_coop").size(), 3, "three chickens, hungry")
 	game.add_item(&"rice", 2)
-	assert_true(_ask(&"craft", {"workshop": "chicken_coop", "recipe": "eggs", "level": 1}).accepted, "chickens fed rice")
-	clock.time += 200
-	assert_true(_ask(&"collect", {"workshop": "chicken_coop"}).accepted and game.count(&"egg") == 3, "three eggs")
+	var fed: BackendResult = _ask(&"feed_animal", {"pen": "chicken_coop", "index": -1})
+	assert_true(fed.accepted and int(fed.data.count) == 2, "two fed (only two rice)")
+	assert_eq(_ask(&"feed_animal", {"pen": "chicken_coop", "index": 2}).error, &"missing_ingredients", "no rice for the third")
+	assert_eq(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).error, &"not_ready", "laying")
+	clock.time += 250
+	assert_eq(MarketRules.animal_state(game, "chicken_coop", 0), "ready", "an egg to collect")
+	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": 0}).accepted and game.count(&"egg") == 1, "one egg, one chicken")
+	assert_true(_ask(&"collect_animal", {"pen": "chicken_coop", "index": -1}).accepted and game.count(&"egg") == 2, "the rest")
+	assert_eq(MarketRules.animal_state(game, "chicken_coop", 0), "hungry", "hungry again")
+	var coins: int = game.coins
+	var bought: BackendResult = _ask(&"buy_animal", {"pen": "chicken_coop"})
+	assert_eq(bought.error, &"pen_full", "three is the coop's room")
+	game.level = 5
+	assert_true(_ask(&"expand_pen", {"pen": "chicken_coop"}).accepted and MarketRules.pen_capacity(game, "chicken_coop") == 6, "a bigger coop")
+	coins = game.coins
+	assert_true(_ask(&"buy_animal", {"pen": "chicken_coop"}).accepted and game.coins == coins - 150, "a chicken for 150")
+	assert_eq(MarketRules.next_animal_price(game, "chicken_coop"), 190, "the next costs 25% more (rounded to 5)")
+	var back := GameState.new()
+	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
+	assert_eq((back.animals.chicken_coop as Array).size(), 4, "the animals are saved")
+	back.free()
 	game.free()
 
 

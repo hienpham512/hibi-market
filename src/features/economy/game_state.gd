@@ -64,7 +64,12 @@ var lots: Dictionary = {}             # market slot id -> town building id (what
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
 var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
-var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn)
+var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn, the feed mill)
+## The animals, one by one (D97, Hibi Town's ranch): pen id -> Array of ints, each animal 0 when hungry, else the UTC
+## time its product is ready. pen_size: pen id -> its capacity step (0, 1, 2); animals_bought: pen id -> how many bought.
+var animals: Dictionary = {}
+var pen_size: Dictionary = {}
+var animals_bought: Dictionary = {}
 var chapter: int = 1                  # the story's chapter (StoryChapter.number)
 var market_pieces: Array = []         # the market's placed pieces (D75): {uid, id, x, z, turn, bp, paid}
 var build_inventory: Dictionary = {}  # piece id -> count: stored or given pieces, placed for free
@@ -341,6 +346,7 @@ func to_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
+		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
@@ -356,6 +362,9 @@ func from_dict(d: Dictionary) -> void:
 	fields = d.get("fields", {})
 	crafting = d.get("crafting", {})
 	queues = d.get("queues", {})
+	for pen: String in ["chicken_coop", "cow_barn"]:  # (the animals were workshops before D97: their old jobs go)
+		crafting.erase(pen)
+		queues.erase(pen)
 	seeds = _ints(d.get("seeds", STARTER_SEEDS))  # (a save from before the farm store: a starter pack)
 	farm_items = _ints(d.get("farm_items", {}))
 	orchard = d.get("orchard", {})
@@ -390,6 +399,14 @@ func from_dict(d: Dictionary) -> void:
 	next_move_in = int(d.get("next_move_in", 0))
 	farm_land = int(d.get("farm_land", 0))
 	farm_built = d.get("farm_built", {})
+	animals = {}
+	for pen: Variant in d.get("animals", {}):
+		var list: Array = []
+		for v: Variant in (d.animals[pen] as Array):
+			list.append(int(v))
+		animals[String(pen)] = list
+	pen_size = _ints(d.get("pen_size", {}))
+	animals_bought = _ints(d.get("animals_bought", {}))
 	chapter = int(d.get("chapter", 1))
 	story_seen = d.get("story_seen", [])
 	market_pieces = d.get("market_pieces", market_pieces)

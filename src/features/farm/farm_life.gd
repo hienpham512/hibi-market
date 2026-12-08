@@ -59,24 +59,28 @@ func _route(from: Vector3, to: Vector3) -> PackedVector3Array:
 
 
 ## The animals in their pens (once the coop or the barn is built): chickens peck about, cows graze.
-const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 4, Rect2(18.5, -11.5, 7.0, 4.0)],
+const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 3, Rect2(18.5, -11.5, 7.0, 4.0)],
 	"cow_barn": [&"a02_cow", 2, Rect2(20.5, 7.5, 9.0, 5.0)]}
 var _penned: Dictionary = {}  # building id -> [characters]
 
 
+## The penned animals, one on the farm for each in the game (D97: more are bought, one at a time).
 func refresh_animals() -> void:
 	if farm.game == null:
 		return
 	for id: String in PENS:
-		if _penned.has(id) or not farm.game.farm_built.has(id):
+		if not farm.game.farm_built.has(id):
+			continue
+		var want: int = MarketRules.pen(farm.game, id).size()
+		var group: Array = _penned.get(id, [])
+		if group.size() >= want:
 			continue
 		var spec: Array = PENS[id]
 		var data := load(CHARACTERS.path_join(String(spec[0]) + ".tres")) as CastCharacterData
 		if data == null or data.model == null:
 			continue
 		var area: Rect2 = spec[2]
-		var group: Array = []
-		for i: int in int(spec[1]):
+		for i: int in range(group.size(), want):
 			var c := MarketCharacter.new()
 			c.name = "%s_%d" % [spec[0], i]
 			c.model_scene = data.model
@@ -95,6 +99,27 @@ func refresh_animals() -> void:
 			rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 4.0), "working": true}
 			group.append(c)
 		_penned[id] = group
+
+
+## A pen's animal (its index in the game's list), or null.
+func animal(id: String, index: int) -> Node3D:
+	var group: Array = _penned.get(id, [])
+	return group[index] as Node3D if index >= 0 and index < group.size() else null
+
+
+## The animal nearest a ground point (within `reach` metres): [pen id, index], or [] for none.
+func animal_at(point: Vector3, reach: float = 1.1) -> Array:
+	var best: Array = []
+	var best_d: float = reach
+	for id: String in _penned:
+		var group: Array = _penned[id]
+		for i: int in group.size():
+			var c := group[i] as Node3D
+			var d: float = Vector2(c.position.x - point.x, c.position.z - point.z).length()
+			if d < best_d:
+				best_d = d
+				best = [id, i]
+	return best
 
 
 ## The spots of a round: where to stand, what to face, what to do there.

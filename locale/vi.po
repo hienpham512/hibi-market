@@ -57,6 +57,9 @@ msgstr "%s đã mở!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
 
+msgid "%s joined the farm!"
+msgstr "%s đã về nông trại!"
+
 msgid "%s joins and starts work."
 msgstr "%s gia nhập và bắt đầu làm việc."
 
@@ -90,8 +93,14 @@ msgstr ", "
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Đang cầm cây giống %s: bấm vào ô vườn cây trống."
 
+msgid "A chicken"
+msgstr "Một con gà"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "Bộ trang trí đủ món sẽ thêm không khí và khách của nó đến gấp ba lần. Đặt các món ở đâu trong chợ cũng được."
+
+msgid "A cow"
+msgstr "Một con bò"
 
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
@@ -281,6 +290,12 @@ msgstr "Bán chạy nhất: chưa có"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "To lớn, ít nói, người khổng lồ hiền của rừng."
+
+msgid "Bigger barn"
+msgstr "Mở rộng chuồng bò"
+
+msgid "Bigger coop"
+msgstr "Mở rộng chuồng gà"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Sạp lớn hơn chứa nhiều hơn và bán nhanh hơn."
@@ -483,6 +498,9 @@ msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng
 msgid "Click a plot on the map to buy it"
 msgstr "Bấm vào một khu đất trên bản đồ để mua"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "Bấm vào con vật để cho ăn hoặc thu sản phẩm; bấm vào chuồng để cho ăn và thu tất cả."
+
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
 
@@ -537,6 +555,9 @@ msgstr "Những ngày lạnh hoặc mưa"
 msgid "Collect"
 msgstr "Nhận"
 
+msgid "Collect all"
+msgstr "Thu tất cả"
+
 msgid "Coming soon"
 msgstr "Sắp có"
 
@@ -563,6 +584,9 @@ msgstr "Bò"
 
 msgid "Cow barn"
 msgstr "Chuồng bò"
+
+msgid "Cow feed"
+msgstr "Thức ăn cho bò"
 
 msgid "Crates"
 msgstr "Thùng thưa"
@@ -723,6 +747,15 @@ msgstr "Đồ làm nông"
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
+msgid "Fed ×%d"
+msgstr "Đã cho ăn ×%d"
+
+msgid "Feed all"
+msgstr "Cho tất cả ăn"
+
+msgid "Feed mill"
+msgstr "Cối xay thức ăn"
+
 msgid "Fern pot"
 msgstr "Chậu dương xỉ"
 
@@ -809,6 +842,9 @@ msgstr "Đền cáo"
 
 msgid "Foxes"
 msgstr "Cáo"
+
+msgid "Full"
+msgstr "Đã đầy"
 
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
@@ -1461,6 +1497,9 @@ msgstr "Đêm: yêu quái đi chợ và trả bằng hồ hỏa."
 msgid "Nights with many trees/plants"
 msgstr "Những đêm có nhiều cây cối"
 
+msgid "No %s to feed them: %s"
+msgstr "Không có %s để cho ăn: %s"
+
 msgid "No decorations stored."
 msgstr "Không có đồ trang trí đang cất."
 
@@ -1826,6 +1865,9 @@ msgstr "ven sông"
 
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
+
+msgid "Room for %d now"
+msgstr "Giờ có chỗ cho %d con"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ven trang trại (bấm vào)."
@@ -2559,8 +2601,14 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"
 
+msgid "grow rice in the fields."
+msgstr "hãy trồng lúa trên ruộng."
+
 msgid "home for %d residents"
 msgstr "nhà cho %d cư dân"
+
+msgid "make it at the feed mill."
+msgstr "hãy làm ở cối xay thức ăn."
 
 msgid "sells your %s"
 msgstr "bán %s của bạn"

@@ -1038,8 +1038,8 @@ def workshop(kind, level):
     """A farm workshop: lv1 an open shed with a straw roof; lv2 a plank workshop with a board roof, an open front
     and a noren; lv3 a white-walled, tiled-roof workshop with dark beams, a chimney and a noren (object-prompts B)."""
     k.reset()
-    kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92}[kind] * 10 + level)
-    noren_tex = {"sweets_kitchen": "noren_pink", "tea_roaster": "noren_green", "tofu_press": "noren_indigo"}[kind]
+    kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92, "feed_mill": 93}[kind] * 10 + level)
+    noren_tex = {"sweets_kitchen": "noren_pink", "tea_roaster": "noren_green", "tofu_press": "noren_indigo", "feed_mill": "noren_green"}[kind]
     w, d = (2.6, 2.0) if level == 1 else (3.0, 2.4) if level == 2 else (3.4, 2.7)
     if level == 1:
         footing_and_deck(kt, w, d)
@@ -1111,6 +1111,23 @@ def workshop(kind, level):
             k.cyl("MillTop", 0.22, 0.14, (-1.05, d / 2 - 0.55, 0.42), k.mat("StoneMill", STONE), verts=14)
             for i in range(3):
                 k.lathe("TeaJar", [(0.0, 0), (0.1, 0.0), (0.13, 0.12), (0.08, 0.24), (0.0, 0.24)], (0.9 + i * 0.25 - 0.25, d / 2 - 0.3, 0.19), k.mat("Jar", (0.36, 0.48, 0.32)), verts=10)
+    elif kind == "feed_mill":  # (D97: a millstone turned by hand, sacks of grain, a feed trough: Hibi Town's feed mill)
+        stone = k.mat("StoneMill", STONE)
+        k.cyl("MillBed", 0.5, 0.2, (-0.45, y0 + 0.15, 0.19 + 0.1), stone, verts=18)
+        k.cyl("MillStone", 0.44, 0.18, (-0.45, y0 + 0.15, 0.19 + 0.29), stone, verts=18)
+        k.box("MillHandle", (0.05, 0.05, 0.5), (-0.1, y0 + 0.15, 0.19 + 0.6), kt.light, bevel=0.01, segments=1)
+        k.blob("Meal", (0.5, 0.5, 0.05), (-0.45, y0 + 0.15, 0.19 + 0.2), k.mat("Meal", (0.86, 0.76, 0.52)), subdiv=1)
+        sack = k.mat("Sack", (0.82, 0.72, 0.52))
+        for i, (x, y) in enumerate(((0.55, y0 - 0.05), (0.95, y0 + 0.05), (0.75, y0 + 0.4))):
+            k.blob("Sack", (0.36, 0.3, 0.42), (x, y, 0.19 + 0.21 + (0.25 if i == 2 and level > 1 else 0.0)), sack, subdiv=2)
+            k.cyl("SackTie", 0.07, 0.06, (x, y, 0.19 + 0.44 + (0.25 if i == 2 and level > 1 else 0.0)), k.mat("Rope", (0.62, 0.50, 0.32)), verts=8)
+        k.box("FeedTrough", (1.2, 0.42, 0.34), (0.1, d / 2 - 0.45, 0.19 + 0.17), kt.wood, bevel=0.02, segments=1)
+        k.box("Feed", (1.1, 0.32, 0.03), (0.1, d / 2 - 0.45, 0.19 + 0.33), k.mat("FeedMix", (0.72, 0.62, 0.36)), bevel=0)
+        if level >= 2:
+            for x in (-1.0, -0.75):
+                basket(kt, "cabbage", (x, d / 2 - 0.5, 0.19), kt.rnd, r=0.16)
+        if level == 3:
+            k.cyl("Hopper", 0.32, 0.5, (-0.45, y0 + 0.15, 0.19 + 0.95), kt.wood, verts=12, r2=0.12)
     else:  # tofu
         k.cyl("SoyBarrel", 0.3, 0.7, (-0.7, y0 + 0.1, 0.19 + 0.35), kt.wood, verts=12)
         for z in (0.3, 0.75):
@@ -2868,7 +2885,7 @@ OBJECTS = {f.__name__: f for f in (
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set,
     tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
-for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press"):
+for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill"):
     for _lv in (1, 2, 3):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))
 

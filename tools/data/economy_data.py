@@ -53,6 +53,7 @@ MATERIALS = [
     ("wood", "Wood", 4, (0.52, 0.36, 0.24)),
     ("bamboo", "Bamboo", 4, (0.62, 0.74, 0.40)),
     ("stone", "Stone", 4, (0.72, 0.70, 0.66)),
+    ("cow_feed", "Cow feed", 6, (0.80, 0.70, 0.42)),   # (the feed mill's: D97)
 ]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
 CATCH = [
@@ -82,8 +83,7 @@ RECIPES = [
     ("taiyaki", "sweets_kitchen", {"wheat": 2, "azuki": 1}, "taiyaki", 240, 7),
     ("sesame_tea", "tea_roaster", {"sesame": 2, "wheat": 2}, "sesame_tea", 270, 8),
     ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "rice": 2, "azuki": 1}, "ichigo_daifuku", 300, 9),
-    ("eggs", "chicken_coop", {"rice": 2}, "egg", 90, 2),
-    ("milk", "cow_barn", {"cabbage": 2}, "milk", 150, 4),
+    ("cow_feed", "feed_mill", {"cabbage": 2, "daikon": 1}, "cow_feed", 120, 4),   # (the animals lay and give by themselves: D97)
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),
@@ -92,7 +92,7 @@ RECIPES = [
 ]
 
 
-OUT_COUNT = {"eggs": 3, "milk": 2}  # (animals give a few at a time)
+OUT_COUNT = {"cow_feed": 3}  # (the mill grinds a few at a time)
 
 
 def write(path, script, cls, fields):

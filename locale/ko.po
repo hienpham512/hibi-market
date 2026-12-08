@@ -57,6 +57,9 @@ msgstr "%s이(가) 열렸어요!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."
 
+msgid "%s joined the farm!"
+msgstr "%s 이(가) 농장에 왔어요!"
+
 msgid "%s joins and starts work."
 msgstr "%s이(가) 합류해서 일을 시작했어요."
 
@@ -90,8 +93,14 @@ msgstr ", "
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "%s 묘목을 들었어요: 빈 과수원 자리를 클릭해요."
 
+msgid "A chicken"
+msgstr "닭 한 마리"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "세트를 완성하면 분위기가 오르고 그 손님이 3배 더 자주 와요. 물건은 시장 어디에 두어도 돼요."
+
+msgid "A cow"
+msgstr "소 한 마리"
 
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
@@ -281,6 +290,12 @@ msgstr "가장 잘 팔린 것: 아직 없음"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "크고 말없는, 숲의 다정한 거인."
+
+msgid "Bigger barn"
+msgstr "외양간 넓히기"
+
+msgid "Bigger coop"
+msgstr "닭장 넓히기"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
@@ -483,6 +498,9 @@ msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비�
 msgid "Click a plot on the map to buy it"
 msgstr "지도에서 구역을 클릭해 구입해요"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "동물을 클릭하면 먹이를 주거나 수확해요. 우리를 클릭하면 모두 한꺼번에 할 수 있어요."
+
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
 
@@ -537,6 +555,9 @@ msgstr "춥거나 비 오는 날"
 msgid "Collect"
 msgstr "받기"
 
+msgid "Collect all"
+msgstr "모두 모으기"
+
 msgid "Coming soon"
 msgstr "준비 중"
 
@@ -563,6 +584,9 @@ msgstr "소"
 
 msgid "Cow barn"
 msgstr "외양간"
+
+msgid "Cow feed"
+msgstr "소 사료"
 
 msgid "Crates"
 msgstr "나무 상자"
@@ -723,6 +747,15 @@ msgstr "농사 용품"
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
+msgid "Fed ×%d"
+msgstr "먹이 ×%d"
+
+msgid "Feed all"
+msgstr "모두 먹이 주기"
+
+msgid "Feed mill"
+msgstr "사료 방앗간"
+
 msgid "Fern pot"
 msgstr "고사리 화분"
 
@@ -809,6 +842,9 @@ msgstr "여우 신사"
 
 msgid "Foxes"
 msgstr "여우"
+
+msgid "Full"
+msgstr "가득 참"
 
 msgid "Full moon only"
 msgstr "보름달에만"
@@ -1461,6 +1497,9 @@ msgstr "밤: 요괴들이 장을 보고 여우불로 값을 치러요."
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
 
+msgid "No %s to feed them: %s"
+msgstr "먹일 %s이(가) 없어요: %s"
+
 msgid "No decorations stored."
 msgstr "보관한 장식이 없어요."
 
@@ -1826,6 +1865,9 @@ msgstr "강변의"
 
 msgid "Roadside shrine"
 msgstr "길가 사당"
+
+msgid "Room for %d now"
+msgstr "이제 %d마리까지 들어가요"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 장소에서 (클릭)."
@@ -2559,8 +2601,14 @@ msgstr "자시키와라시"
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"
 
+msgid "grow rice in the fields."
+msgstr "논에서 쌀을 키우세요."
+
 msgid "home for %d residents"
 msgstr "주민 %d명이 사는 집"
+
+msgid "make it at the feed mill."
+msgstr "사료 방앗간에서 만드세요."
 
 msgid "sells your %s"
 msgstr "당신의 %s을(를) 팔아요"

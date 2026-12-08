@@ -57,6 +57,9 @@ msgstr "%s开放了！"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
 
+msgid "%s joined the farm!"
+msgstr "%s加入了农场！"
+
 msgid "%s joins and starts work."
 msgstr "%s加入了，开始工作。"
 
@@ -90,8 +93,14 @@ msgstr "、"
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "手里拿着%s树苗：点击空的果园地块。"
 
+msgid "A chicken"
+msgstr "一只鸡"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "集齐一套装饰会提升氛围，并让它的客人来访机率变为三倍。物件可放在市集任何地方。"
+
+msgid "A cow"
+msgstr "一头牛"
 
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
@@ -281,6 +290,12 @@ msgstr "最畅销：暂无"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "高大沉默、温柔的林中巨人。"
+
+msgid "Bigger barn"
+msgstr "扩建牛棚"
+
+msgid "Bigger coop"
+msgstr "扩建鸡舍"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "更大的摊位能放更多货，卖得更快。"
@@ -483,6 +498,9 @@ msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 msgid "Click a plot on the map to buy it"
 msgstr "点击地图上的地块购买"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "点击动物喂食或收取产物；点击鸡舍或牛棚可一次全部喂食和收取。"
+
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
 
@@ -537,6 +555,9 @@ msgstr "寒冷或下雨的日子"
 msgid "Collect"
 msgstr "领取"
 
+msgid "Collect all"
+msgstr "全部收取"
+
 msgid "Coming soon"
 msgstr "敬请期待"
 
@@ -563,6 +584,9 @@ msgstr "奶牛"
 
 msgid "Cow barn"
 msgstr "牛棚"
+
+msgid "Cow feed"
+msgstr "牛饲料"
 
 msgid "Crates"
 msgstr "木箱"
@@ -723,6 +747,15 @@ msgstr "农用品"
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
+msgid "Fed ×%d"
+msgstr "已喂 ×%d"
+
+msgid "Feed all"
+msgstr "全部喂食"
+
+msgid "Feed mill"
+msgstr "饲料磨坊"
+
 msgid "Fern pot"
 msgstr "蕨类盆栽"
 
@@ -809,6 +842,9 @@ msgstr "狐狸神社"
 
 msgid "Foxes"
 msgstr "狐狸"
+
+msgid "Full"
+msgstr "已满"
 
 msgid "Full moon only"
 msgstr "仅限满月"
@@ -1461,6 +1497,9 @@ msgstr "夜晚：妖怪们来买东西，用狐火付款。"
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
 
+msgid "No %s to feed them: %s"
+msgstr "没有%s可以喂：%s"
+
 msgid "No decorations stored."
 msgstr "没有存放的装饰。"
 
@@ -1826,6 +1865,9 @@ msgstr "河畔的"
 
 msgid "Roadside shrine"
 msgstr "路边小祠"
+
+msgid "Room for %d now"
+msgstr "现在可容纳 %d 只"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集点（点击它们）。"
@@ -2559,8 +2601,14 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
 
+msgid "grow rice in the fields."
+msgstr "在田里种稻米吧。"
+
 msgid "home for %d residents"
 msgstr "可住 %d 位居民"
+
+msgid "make it at the feed mill."
+msgstr "去饲料磨坊制作吧。"
 
 msgid "sells your %s"
 msgstr "出售你的%s"

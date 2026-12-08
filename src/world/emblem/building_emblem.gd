@@ -13,7 +13,7 @@ const PLAQUE := Color(0.98, 0.93, 0.80)
 const INK := Color(0.16, 0.10, 0.08)
 const TASSEL := Color(0.86, 0.24, 0.20)
 ## Farm buildings: their kanji (their picture is their first product).
-const FARM: Dictionary = {"sweets_kitchen": "菓", "tea_roaster": "茶", "tofu_press": "豆", "chicken_coop": "卵", "cow_barn": "乳",
+const FARM: Dictionary = {"sweets_kitchen": "菓", "tea_roaster": "茶", "tofu_press": "豆", "feed_mill": "飼", "chicken_coop": "卵", "cow_barn": "乳",
 	"farm_store": "店"}
 
 var _sway: Node3D

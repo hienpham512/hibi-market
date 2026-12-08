@@ -1,0 +1,71 @@
+class_name FarmV2Demo
+extends Playtest
+## The farm brought up to Hibi Town's (the owner, 8 Dec: "the farm is not on the level of HIBI Town yet, add HIBI Town
+## farm features"; D97): run with -- --farm-v2-demo=<dir> --new-game. The coop, the barn and the feed mill built; the
+## animals fed one by one, what each wants over it; collected; more animals; the pen's bubble; the store's animals.
+## Screenshots; then quits.
+
+func run(on: Places, to_folder: String) -> void:
+	places = on
+	folder = to_folder
+	DirAccess.make_dir_recursive_absolute(folder)
+	clock = FixedUtcClock.new(UtcClock.shared().now())
+	UtcClock.set_shared(clock)
+	var game: GameState = places.game
+	var play: GamePlay = places.play
+	game.coins = 20000
+	game.level = 6
+	game.add_item(&"rice", 20)
+	game.add_item(&"cabbage", 12)
+	game.add_item(&"daikon", 6)
+	await _wait(1.0)
+	for scene: Node in play.get_children():
+		if scene is StoryScene:
+			scene.queue_free()
+	places.switch_to(&"farm")
+	await places.curtain.finished
+	var farm := places.places[&"farm"] as FarmBase
+	farm.set_hour(10.0)
+	for id: String in ["chicken_coop", "cow_barn", "feed_mill"]:
+		var slot: BuildingSlot = farm.layout.building(StringName(id))
+		await play._build_farm(farm, slot)
+	await _wait(1.0)
+	await _view(farm, Vector3(22, 0, -4), 0.55, 0)
+	await _wait(1.2)
+	await _shot("v01_pens_built_animals_hungry")
+	# the feed mill grinds cow feed
+	var r: BackendResult = await play.ask(&"craft", {"workshop": "feed_mill", "recipe": "cow_feed", "level": 1})
+	_log("cow feed queued: %s" % r.accepted)
+	clock.advance(130)
+	r = await play.ask(&"collect", {"workshop": "feed_mill"})
+	_log("cow feed collected: %s (%d)" % [r.accepted, game.count(&"cow_feed")])
+	# feed one chicken by clicking it, then the rest from the coop's bubble
+	await play.click_animal(farm, "chicken_coop", 0)
+	await play._feed_animal(farm, "chicken_coop", -1)
+	await play._feed_animal(farm, "cow_barn", 0)
+	await _wait(0.6)
+	await _shot("v02_fed_some_still_hungry")
+	clock.advance(500)
+	await _wait(0.8)
+	await _view(farm, Vector3(22, 0, -12), 0.3, 0)
+	await _wait(0.8)
+	await _shot("v03_eggs_ready_over_the_chickens")
+	play.open_pen(farm, farm.layout.building(&"chicken_coop"))
+	await _wait(0.6)
+	await _shot("v04_coop_bubble")
+	play.hud.bubble.close()
+	await play._collect_animal(farm, "chicken_coop", -1)
+	await play._expand_pen("chicken_coop")
+	await play._buy_animal("chicken_coop")
+	await play._buy_animal("chicken_coop")
+	await _wait(1.0)
+	_log("coop: %d chickens, eggs %d" % [MarketRules.pen(game, "chicken_coop").size(), game.count(&"egg")])
+	await _shot("v05_more_chickens")
+	await _view(farm, Vector3(-4, 0, 9), 0.4, 0)
+	await _wait(0.8)
+	await _shot("v06_feed_mill")
+	play.open_farm_store(3)
+	await _wait(0.6)
+	await _shot("v07_store_animals_tab")
+	play.close_window()
+	get_tree().quit()

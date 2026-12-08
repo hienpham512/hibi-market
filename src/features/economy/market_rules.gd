@@ -30,7 +30,16 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4]}
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4]}
+## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
+## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
+## one after 25% more; `xp` a collect.
+const ANIMALS: Dictionary = {
+	"chicken_coop": {"feed": "rice", "product": "egg", "seconds": 240, "caps": [3, 6, 9], "expand": [[600, 5], [1500, 8]],
+		"price": 150, "xp": 2},
+	"cow_barn": {"feed": "cow_feed", "product": "milk", "seconds": 480, "caps": [2, 4, 6], "expand": [[1200, 6], [2800, 9]],
+		"price": 450, "xp": 4},
+}
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
 const OPEN_PLOTS: int = 12
 const LAND_BLOCKS: Array = [[150, 2], [320, 4], [600, 6]]
@@ -53,7 +62,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
@@ -496,10 +505,157 @@ func _build_farm(r: BackendRequest) -> BackendResult:
 	game.coins -= int(FARM_BUILD[id][0])
 	game.spend("buildings", int(FARM_BUILD[id][0]))
 	game.farm_built[id] = true
+	if ANIMALS.has(id):  # (its first animals arrive hungry)
+		var list: Array = []
+		list.resize(int(ANIMALS[id].caps[0]))
+		list.fill(0)
+		game.animals[id] = list
 	game.add_xp(20)
 	game.record(&"build")
 	game.record(StringName("build_" + id))
 	return _ok()
+
+
+# --- the animals, one by one (D97) -------------------------------------------------------------------------------------
+
+## A pen's animals (an older save's built pen gets its first animals, hungry).
+static func pen(state: GameState, id: String) -> Array:
+	if not state.animals.has(id) and state.farm_built.has(id) and ANIMALS.has(id):
+		var list: Array = []
+		list.resize(int(ANIMALS[id].caps[0]))
+		list.fill(0)
+		state.animals[id] = list
+	return state.animals.get(id, [])
+
+
+## An animal: "hungry", "eating" or "ready".
+static func animal_state(state: GameState, id: String, i: int) -> String:
+	var list: Array = pen(state, id)
+	if i < 0 or i >= list.size() or int(list[i]) == 0:
+		return "hungry"
+	return "ready" if state.now() >= int(list[i]) else "eating"
+
+
+## How far an eating animal is (0..1), 1 when ready, -1 when hungry.
+static func animal_progress(state: GameState, id: String, i: int) -> float:
+	var list: Array = pen(state, id)
+	if i < 0 or i >= list.size() or int(list[i]) == 0:
+		return -1.0
+	var secs: int = int(ANIMALS[id].seconds)
+	return clampf(1.0 - float(int(list[i]) - state.now()) / float(secs), 0.0, 1.0)
+
+
+static func next_animal_price(state: GameState, id: String) -> int:
+	return int(round(float(ANIMALS[id].price) * (1.0 + 0.25 * int(state.animals_bought.get(id, 0))) / 5.0)) * 5
+
+
+static func pen_capacity(state: GameState, id: String) -> int:
+	return int(ANIMALS[id].caps[int(state.pen_size.get(id, 0))])
+
+
+## Feeds one animal (index) or every hungry one there is feed for (index -1).
+func _feed_animal(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	if not ANIMALS.has(id) or not game.farm_built.has(id):
+		return _no(&"bad_request")
+	var spec: Dictionary = ANIMALS[id]
+	var list: Array = pen(game, id)
+	var index: int = int(r.payload.get("index", -1))
+	var fed: int = 0
+	var any_hungry: bool = false
+	for i: int in list.size():
+		if (index >= 0 and i != index) or int(list[i]) != 0:
+			continue
+		any_hungry = true
+		if game.count(StringName(spec.feed)) <= 0:
+			break
+		game.add_item(StringName(spec.feed), -1)
+		list[i] = game.now() + int(spec.seconds)
+		fed += 1
+	if not any_hungry:
+		return _no(&"not_hungry")
+	if fed == 0:
+		var no := _no(&"missing_ingredients")
+		no.data = {"item": String(spec.feed)}
+		return no
+	game.record(&"feed")
+	var out := _ok()
+	out.data = {"count": fed, "feed": String(spec.feed)}
+	return out
+
+
+## Collects one animal's product (index) or every ready one (index -1); the animal is hungry again.
+func _collect_animal(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	if not ANIMALS.has(id) or not game.farm_built.has(id):
+		return _no(&"bad_request")
+	var spec: Dictionary = ANIMALS[id]
+	var list: Array = pen(game, id)
+	var index: int = int(r.payload.get("index", -1))
+	var ready: Array[int] = []
+	for i: int in list.size():
+		if (index < 0 or i == index) and int(list[i]) != 0 and game.now() >= int(list[i]):
+			ready.append(i)
+	if ready.is_empty():
+		return _no(&"not_ready")
+	var room: int = game.storehouse_room() - game.storehouse_used()
+	if room <= 0:
+		return _no(&"storehouse_full")
+	var n: int = mini(ready.size(), room)
+	for k: int in n:
+		list[ready[k]] = 0
+	game.add_item(StringName(spec.product), n)
+	game.add_xp(int(spec.xp) * n)
+	for k: int in n:
+		game.record(&"collect")
+		game.record(StringName("make_" + String(spec.product)))
+	var out := _ok()
+	out.data = {"item": String(spec.product), "count": n}
+	return out
+
+
+## One more animal (hungry), up to the pen's size; each costs more than the last.
+func _buy_animal(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	if not ANIMALS.has(id) or not game.farm_built.has(id):
+		return _no(&"bad_request")
+	var list: Array = pen(game, id)
+	if list.size() >= pen_capacity(game, id):
+		return _no(&"pen_full")
+	var price: int = next_animal_price(game, id)
+	if game.coins < price:
+		return _no(&"not_enough_coins")
+	game.coins -= price
+	game.spend("animals", price)
+	list.append(0)
+	game.animals_bought[id] = int(game.animals_bought.get(id, 0)) + 1
+	game.add_xp(5)
+	var out := _ok()
+	out.data = {"count": list.size(), "price": price}
+	return out
+
+
+## A bigger pen (room for more animals): coins and a level.
+func _expand_pen(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pen", ""))
+	if not ANIMALS.has(id) or not game.farm_built.has(id):
+		return _no(&"bad_request")
+	var step: int = int(game.pen_size.get(id, 0))
+	var expand: Array = ANIMALS[id].expand
+	if step >= expand.size():
+		return _no(&"top_level")
+	if game.level < int(expand[step][1]):
+		return _no(&"locked")
+	if game.coins < int(expand[step][0]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(expand[step][0])
+	game.spend("buildings", int(expand[step][0]))
+	game.pen_size[id] = step + 1
+	game.add_xp(15)
+	game.record(&"upgrade")
+	var out := _ok()
+	out.data = {"capacity": pen_capacity(game, id)}
+	return out
 
 
 ## Is a field (its place among the big field's plots, 0-based) open to plant?
@@ -622,7 +778,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var uid := "p%d" % game.next_uid
 	game.next_uid += 1
 	game.market_pieces.append({"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid})
-	var laid: Array = _lay_path(route)
+	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
 	if not blueprint:
 		_record_built(d)
@@ -632,12 +788,13 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 
 
 ## The free dirt path to a building placed away from the paths (its cells; each piece can be moved or stored later).
-func _lay_path(route: Array[Vector2i]) -> Array:
+## `for_uid`: the building it was laid for (undoing that building takes its path away too).
+func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
 	var laid: Array = []
 	for c: Vector2i in route:
 		var uid := "p%d" % game.next_uid
 		game.next_uid += 1
-		game.market_pieces.append({"uid": uid, "id": "dirt_path", "x": c.x, "z": c.y, "turn": 0, "bp": false, "paid": 0})
+		game.market_pieces.append({"uid": uid, "id": "dirt_path", "x": c.x, "z": c.y, "turn": 0, "bp": false, "paid": 0, "laid_for": for_uid})
 		laid.append(uid)
 	return laid
 
@@ -680,7 +837,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	p.z = at.y
 	p.turn = turn
 	var out := _ok()
-	out.data = {"path": _lay_path(route)}
+	out.data = {"path": _lay_path(route, String(p.uid))}
 	return out
 
 
@@ -727,7 +884,7 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 	else:
 		return _no(&"not_enough_coins")
 	p.bp = false
-	_lay_path(route)
+	_lay_path(route, String(p.uid))
 	_sync_lots()
 	_record_built(d)
 	return _ok()
@@ -742,6 +899,9 @@ func _undo_place(r: BackendRequest) -> BackendResult:
 	if d == null or d.fixed:
 		return _no(&"fixed")
 	game.market_pieces.erase(p)
+	for q: Variant in game.market_pieces.duplicate():  # (the path laid for it goes too)
+		if String((q as Dictionary).get("laid_for", "")) == String(p.uid):
+			game.market_pieces.erase(q)
 	if int(p.get("paid", 0)) > 0:
 		game.coins += int(p.paid)
 		game.spend("buildings", -int(p.paid))

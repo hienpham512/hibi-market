@@ -24,6 +24,7 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("sweets_kitchen", "Sweets kitchen", -28.0, 11.0, 0.0, 1, [f"{W}ws_sweets_kitchen_lv{n}.glb" for n in (1, 2, 3)]),
     ("tea_roaster", "Tea roaster", -19.0, 11.0, 0.0, 1, [f"{W}ws_tea_roaster_lv{n}.glb" for n in (1, 2, 3)]),
     ("tofu_press", "Tofu press", -10.0, 11.0, 0.0, 1, [f"{W}ws_tofu_press_lv{n}.glb" for n in (1, 2, 3)]),
+    ("feed_mill", "Feed mill", -0.5, 11.0, 0.0, 1, [f"{W}ws_feed_mill_lv{n}.glb" for n in (1, 2, 3)]),  # (built at level 4: D97)
     ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
     ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),
     ("farm_store", "Farm store", 27.0, 15.6, 0.0, 1, [W + "store_vegetable_lv1.glb"]),  # Tama's (game-flow v3 section 7)
@@ -61,10 +62,10 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "flowerbed_b.glb", "DECORATION", -7.5, -16.0, 0.0),
     (W + "pot_cluster_a.glb", "DECORATION", -14.0, -17.0, 0.0),
     (W + "rain_barrel_a.glb", "DECORATION", -22.0, -19.5, 0.0),
-    (W + "handcart_a.glb", "DECORATION", -1.0, 13.0, 0.0),
+    (W + "handcart_a.glb", "DECORATION", 3.5, 13.5, 0.0),
     (W + "hydrangea_bush_a.glb", "DECORATION", 9.0, -15.5, 0.0),
     (W + "crate_pile_a.glb", "DECORATION", -33.0, 12.5, 0.0),
-    (W + "barrel_pile_a.glb", "DECORATION", -4.0, 12.5, 0.0),
+    (W + "barrel_pile_a.glb", "DECORATION", -4.6, 13.2, 0.0),
 ]
 # the orchard (west), trees round the edges, the bamboo grove at the back
 for x, z in ((-35.0, -24.0), (-30.5, -24.5), (-26.0, -24.0), (-35.0, -18.5), (-30.5, -18.5), (-26.0, -18.8)):

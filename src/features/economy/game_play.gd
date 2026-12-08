@@ -91,7 +91,7 @@ func _level_card(lv: int) -> void:
 			unlocked.append(["town_" + String(t.id), tr(t.display_name)])
 	for id: String in MarketRules.FARM_BUILD:
 		if int(MarketRules.FARM_BUILD[id][1]) == lv:
-			unlocked.append(["egg" if id == "chicken_coop" else "milk", tr("Chicken coop" if id == "chicken_coop" else "Cow barn")])
+			unlocked.append([String(FARM_ICONS[id]), tr(String(FARM_NAMES[id]))])
 	if catalog != null:
 		for e: Dictionary in catalog.entries:
 			if int(e.unlock) == lv and String(e.kind) == "decor":
@@ -728,6 +728,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
 		open_orders()
 		return
+	var farm_here := p as FarmBase
+	if farm_here != null and farm_here.life != null and point != Vector3.INF and held.is_empty():
+		var a: Array = farm_here.life.animal_at(point)
+		if not a.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
+			hud.bubble.close()
+			click_animal(p, String(a[0]), int(a[1]))
+			return
 	var hit: Dictionary = p.pick_at(point, true)
 	hud.bubble.close()
 	if hit.is_empty():
@@ -758,6 +765,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_farm_store()
 	elif p is FarmBase and slot.has_meta(&"site"):
 		open_farm_site(p, slot)
+	elif p is FarmBase and MarketRules.ANIMALS.has(String(slot.id)):
+		open_pen(p, slot)
 	elif p is FarmBase:
 		open_workshop(p, slot)
 	elif slot.has_meta(&"lot") and slot.get_meta(&"type") == null:
@@ -908,10 +917,105 @@ func _buy_land(p: PlaceBase, block: int) -> void:
 func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
 	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 1.6, 0), p.camera, func(b: ActionBubble) -> void:
 		var spec: Array = MarketRules.FARM_BUILD[String(slot.id)]
-		var icon := "egg" if String(slot.id) == "chicken_coop" else "milk"
+		var icon := String(FARM_ICONS[String(slot.id)])
 		b.header(icon, tr(slot.display_name))
 		b.action(icon, tr("Build the %s") % tr(slot.display_name), func() -> void: _build_farm(p, slot),
 			game.level >= int(spec[1]) and game.coins >= int(spec[0]), ("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
+
+
+# --- the animals, one by one (D97, Hibi Town's ranch) -------------------------------------------------------------------
+
+## A coop or barn: its animals (hungry, eating, ready), Feed all, Collect all, one more animal, a bigger pen.
+func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
+	var id := String(slot.id)
+	var spec: Dictionary = MarketRules.ANIMALS[id]
+	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
+		var list: Array = MarketRules.pen(game, id)
+		var cap: int = MarketRules.pen_capacity(game, id)
+		b.header(String(FARM_ICONS[id]), "%s  %d/%d" % [tr(String(FARM_NAMES[id])), list.size(), cap])
+		var hungry: int = 0
+		var ready: int = 0
+		var line: Array = []
+		for i: int in list.size():
+			var st: String = MarketRules.animal_state(game, id, i)
+			hungry += 1 if st == "hungry" else 0
+			ready += 1 if st == "ready" else 0
+			line.append([String(spec.feed) if st == "hungry" else (String(spec.product) if st == "ready" else "clock"), ""])
+		b.amounts(line)
+		if ready > 0:
+			b.action(String(spec.product), tr("Collect all"), func() -> void: _collect_animal(p, id, -1), true, "+%d" % ready, &"primary")
+		if hungry > 0:
+			var feed: ItemData = game.items.get(StringName(spec.feed)) as ItemData
+			var have: int = game.count(StringName(spec.feed))
+			b.action(String(spec.feed), tr("Feed all") + " · " + (tr(feed.display_name) if feed != null else ""),
+				func() -> void: _feed_animal(p, id, -1), have > 0, "×%d" % have, &"default")
+		if list.size() < cap:
+			var price: int = MarketRules.next_animal_price(game, id)
+			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, "%d銭" % price, &"buy"))
+
+
+func _feed_animal(p: PlaceBase, id: String, index: int) -> void:
+	var r: BackendResult = await ask(&"feed_animal", {"pen": id, "index": index})
+	if r.accepted:
+		_sound(&"knock")
+		var at: Vector3 = _animal_spot(p, id, index)
+		p.float_text(at + Vector3(0, 1.2, 0), tr("Fed ×%d") % int(r.data.count), Color("ffe0a0"))
+	elif r.error == &"missing_ingredients":
+		var feed: ItemData = game.items.get(StringName(MarketRules.ANIMALS[id].feed)) as ItemData
+		hud.toast(tr("No %s to feed them: %s") % [tr(feed.display_name) if feed != null else "",
+			tr("grow rice in the fields.") if String(MarketRules.ANIMALS[id].feed) == "rice" else tr("make it at the feed mill.")])
+
+
+func _collect_animal(p: PlaceBase, id: String, index: int) -> void:
+	var r: BackendResult = await ask(&"collect_animal", {"pen": id, "index": index})
+	if r.accepted:
+		_sound(&"coin")
+		hold_overlays(0.9)
+		var at: Vector3 = _animal_spot(p, id, index)
+		p.float_text(at + Vector3(0, 1.2, 0), "+%d" % int(r.data.count), Color("fff1d6"))
+		var cam: Camera3D = p.get_viewport().get_camera_3d()
+		if cam != null:
+			hud.fly(String(r.data.item), cam.unproject_position(at), "storehouse", int(r.data.count))
+
+
+func _buy_animal(id: String) -> void:
+	var r: BackendResult = await ask(&"buy_animal", {"pen": id})
+	if r.accepted:
+		_sound(&"chime")
+		hud.toast(tr("%s joined the farm!") % tr(String(ANIMAL_NAMES[id])))
+		var farm := places.places.get(&"farm") as FarmBase
+		if farm != null and farm.life != null:
+			farm.life.refresh_animals()
+
+
+func _expand_pen(id: String) -> void:
+	var r: BackendResult = await ask(&"expand_pen", {"pen": id})
+	if r.accepted:
+		_sound(&"fanfare")
+		hud.toast(tr("Room for %d now") % int(r.data.capacity))
+
+
+## Where an animal stands (or its pen, for all of them).
+func _animal_spot(p: PlaceBase, id: String, index: int) -> Vector3:
+	var farm := p as FarmBase
+	if farm != null and farm.life != null:
+		var c: Node3D = farm.life.animal(id, index)
+		if c != null:
+			return c.position
+	var node: Node3D = p.building_nodes.get(StringName(id)) as Node3D
+	return node.position if node != null else Vector3.ZERO
+
+
+## An animal clicked: fed when hungry, its product collected when ready, else how long it has left.
+func click_animal(p: PlaceBase, id: String, index: int) -> void:
+	match MarketRules.animal_state(game, id, index):
+		"hungry":
+			await _feed_animal(p, id, index)
+		"ready":
+			await _collect_animal(p, id, index)
+		_:
+			var left: int = int(MarketRules.pen(game, id)[index]) - game.now()
+			p.float_text(_animal_spot(p, id, index) + Vector3(0, 1.2, 0), _time(maxi(left, 0)), Color("fff1d6"))
 
 
 func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -1406,6 +1510,20 @@ func _process(delta: float) -> void:
 				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[String(slot.id)].recipe)) as RecipeData
 				made = String(recipe.output) if recipe != null else ""
 			_marker(node, made, 3.6, "", false, true)
+		var fb := p as FarmBase
+		if fb != null and fb.life != null:  # (each animal: what it wants when hungry, its product when ready: D97)
+			for id: String in MarketRules.ANIMALS:
+				var list: Array = MarketRules.pen(game, id)
+				for i: int in list.size():
+					var c: Node3D = fb.life.animal(id, i)
+					if c == null:
+						continue
+					var st: String = MarketRules.animal_state(game, id, i)
+					var icon: String = String(MarketRules.ANIMALS[id].product) if st == "ready" else (String(MarketRules.ANIMALS[id].feed) if st == "hungry" else "")
+					_marker(c, icon, 1.4 if id == "cow_barn" else 0.9, "", false, st == "ready")
+					var mark: Sprite3D = _labels.get(c) as Sprite3D
+					if mark != null and mark.visible:
+						mark.pixel_size *= 0.5  # (small over each animal: the pen stays readable)
 	else:
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
@@ -1881,6 +1999,11 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
+const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed"}
+const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill"}
+const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow"}
+const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn"}
+const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -1974,15 +2097,34 @@ func _store_animals(w: CatalogWindow) -> void:
 	var farm := places.places.get(&"farm") as FarmBase
 	for id: String in MarketRules.FARM_BUILD:
 		var spec: Array = MarketRules.FARM_BUILD[id]
-		var icon := "egg" if id == "chicken_coop" else "milk"
-		var name_text: String = tr("Chicken coop" if id == "chicken_coop" else "Cow barn")
+		var icon := String(FARM_ICONS[id])
+		var name_text: String = tr(String(FARM_NAMES[id]))
 		var built: bool = game.farm_built.has(id)
 		var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null else null
+		if not MarketRules.ANIMALS.has(id) and built:
+			continue  # (the feed mill, once built: its upgrades are under Workshops)
 		w.card(icon, name_text, tr("Built") if built else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else "%d銭" % int(spec[0])),
 			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
 				close_window()
 				if slot != null:
 					await _build_farm(farm, slot))
+	for id: String in MarketRules.ANIMALS:  # (more animals and bigger pens, once a pen is built)
+		if not game.farm_built.has(id):
+			continue
+		var pen_id: String = id
+		var spec: Dictionary = MarketRules.ANIMALS[id]
+		var have: int = MarketRules.pen(game, id).size()
+		var cap: int = MarketRules.pen_capacity(game, id)
+		var price: int = MarketRules.next_animal_price(game, id)
+		w.card(String(spec.product), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else "%d銭" % price,
+			have < cap and game.coins >= price, func() -> void: _buy_animal(pen_id))
+		var step: int = int(game.pen_size.get(id, 0))
+		if step < (spec.expand as Array).size():
+			var e: Array = spec.expand[step]
+			w.card(String(FARM_ICONS[id]), tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
+				(tr("Level %d") % int(e[1])) if game.level < int(e[1]) else "%d銭" % int(e[0]),
+				game.level >= int(e[1]) and game.coins >= int(e[0]), func() -> void: _expand_pen(pen_id))
+	w.note(tr("Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."))
 
 
 func _store_workshops(w: CatalogWindow) -> void:
@@ -1990,7 +2132,8 @@ func _store_workshops(w: CatalogWindow) -> void:
 	if farm == null:
 		return
 	for slot: BuildingSlot in farm.layout.buildings:
-		if MarketRules.FARM_BUILD.has(String(slot.id)) or slot.id == &"farm_store":
+		if MarketRules.ANIMALS.has(String(slot.id)) or slot.id == &"farm_store" \
+				or (MarketRules.FARM_BUILD.has(String(slot.id)) and not game.farm_built.has(String(slot.id))):
 			continue
 		var top: bool = slot.level >= slot.levels.size()
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
@@ -2365,10 +2508,20 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
 						return
-		"animals":
-			for ws: String in MarketRules.FARM_BUILD:
-				if game.farm_built.has(ws) and await _keep_workshop(who, ws, farm):
+		"animals":  # (collect what is ready, feed who is hungry: D97)
+			for id: String in MarketRules.ANIMALS:
+				if not game.farm_built.has(id):
+					continue
+				var node: Node3D = farm.building_nodes.get(StringName(id)) as Node3D
+				var r: BackendResult = await _staff_ask(&"collect_animal", {"pen": id, "index": -1}, who)
+				if r.accepted:
+					_staff_float(farm, (node.position if node != null else Vector3.ZERO) + Vector3(0, 2.4, 0), "+%d" % int(r.data.count))
 					return
+				var r2: BackendResult = await _staff_ask(&"feed_animal", {"pen": id, "index": -1}, who)
+				if r2.accepted:
+					return
+			if game.farm_built.has("feed_mill"):
+				await _keep_workshop(who, "feed_mill", farm)
 		_:
 			if job.begins_with("workshop:"):
 				await _keep_workshop(who, job.trim_prefix("workshop:"), farm)

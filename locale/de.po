@@ -57,6 +57,9 @@ msgstr "%s ist offen!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s ist so glücklich, dass er den Hof segnet: Bis zum Morgen wächst alles schneller und die Fische beißen früher."
 
+msgid "%s joined the farm!"
+msgstr "%s ist auf den Hof gekommen!"
+
 msgid "%s joins and starts work."
 msgstr "%s kommt dazu und legt los."
 
@@ -90,8 +93,14 @@ msgstr ", "
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Ein %s-Setzling in der Hand: Klick auf ein leeres Obstbeet."
 
+msgid "A chicken"
+msgstr "Ein Huhn"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "Ein komplettes Set gibt Atmosphäre und lockt seine Kunden dreimal so oft. Stell die Teile irgendwo im Markt auf."
+
+msgid "A cow"
+msgstr "Eine Kuh"
 
 msgid "A cozy farm and spirit market"
 msgstr "Ein gemütlicher Hof und ein Geistermarkt"
@@ -281,6 +290,12 @@ msgstr "Bestseller: noch keiner"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Groß, still, sanfter Riese des Wäldchens."
+
+msgid "Bigger barn"
+msgstr "Größerer Stall"
+
+msgid "Bigger coop"
+msgstr "Größerer Hühnerstall"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Größere Stände fassen mehr und verkaufen schneller."
@@ -483,6 +498,9 @@ msgstr "Klick auf eine Ware, um eine zum Grundpreis zu verkaufen. Bestellungen z
 msgid "Click a plot on the map to buy it"
 msgstr "Klick auf ein Grundstück, um es zu kaufen"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "Klicke ein Tier an, um es zu füttern oder einzusammeln, was es gibt; klicke seinen Stall an, um alle zu füttern und alles einzusammeln."
+
 msgid "Click one to take it in hand."
 msgstr "Klicken, um es in die Hand zu nehmen."
 
@@ -537,6 +555,9 @@ msgstr "Kalte oder regnerische Tage"
 msgid "Collect"
 msgstr "Abholen"
 
+msgid "Collect all"
+msgstr "Alles einsammeln"
+
 msgid "Coming soon"
 msgstr "Demnächst"
 
@@ -563,6 +584,9 @@ msgstr "Kuh"
 
 msgid "Cow barn"
 msgstr "Kuhstall"
+
+msgid "Cow feed"
+msgstr "Kuhfutter"
 
 msgid "Crates"
 msgstr "Kisten"
@@ -723,6 +747,15 @@ msgstr "Landwirtschaftsbedarf"
 msgid "Favourite goods found: %d/%d"
 msgstr "Lieblingswaren gefunden: %d/%d"
 
+msgid "Fed ×%d"
+msgstr "Gefüttert ×%d"
+
+msgid "Feed all"
+msgstr "Alle füttern"
+
+msgid "Feed mill"
+msgstr "Futtermühle"
+
 msgid "Fern pot"
 msgstr "Farntopf"
 
@@ -809,6 +842,9 @@ msgstr "Fuchsschrein"
 
 msgid "Foxes"
 msgstr "Füchse"
+
+msgid "Full"
+msgstr "Voll"
 
 msgid "Full moon only"
 msgstr "Nur bei Vollmond"
@@ -1461,6 +1497,9 @@ msgstr "Nacht: Geister kaufen ein und zahlen mit Kitsunebi."
 msgid "Nights with many trees/plants"
 msgstr "Nächte mit vielen Bäumen und Pflanzen"
 
+msgid "No %s to feed them: %s"
+msgstr "Kein %s zum Füttern: %s"
+
 msgid "No decorations stored."
 msgstr "Keine Dekorationen gelagert."
 
@@ -1826,6 +1865,9 @@ msgstr "am Fluss"
 
 msgid "Roadside shrine"
 msgstr "Wegschrein"
+
+msgid "Room for %d now"
+msgstr "Jetzt Platz für %d"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Platz: %d von %d. Holz, Bambus und Stein gibt es an den Sammelstellen am Hofrand (anklicken)."
@@ -2559,8 +2601,14 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "ein neues Gesicht könnte kommen (%s)"
 
+msgid "grow rice in the fields."
+msgstr "baue Reis auf den Feldern an."
+
 msgid "home for %d residents"
 msgstr "Zuhause für %d Bewohner"
+
+msgid "make it at the feed mill."
+msgstr "stelle es in der Futtermühle her."
 
 msgid "sells your %s"
 msgstr "verkauft deine %s"

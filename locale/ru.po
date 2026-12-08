@@ -57,6 +57,9 @@ msgstr "%s открыт!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
 
+msgid "%s joined the farm!"
+msgstr "%s теперь на ферме!"
+
 msgid "%s joins and starts work."
 msgstr "%s присоединяется и начинает работу."
 
@@ -90,8 +93,14 @@ msgstr ", "
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Саженец (%s) в руке: нажмите на пустой участок сада."
 
+msgid "A chicken"
+msgstr "Курица"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "Полный набор добавляет атмосферы и в три раза чаще привлекает своих гостей. Ставьте его части где угодно на рынке."
+
+msgid "A cow"
+msgstr "Корова"
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
@@ -281,6 +290,12 @@ msgstr "Хит продаж: пока нет"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Большой, молчаливый, добрый великан рощи."
+
+msgid "Bigger barn"
+msgstr "Расширить коровник"
+
+msgid "Bigger coop"
+msgstr "Расширить курятник"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Большие лавки вмещают больше и продают быстрее."
@@ -483,6 +498,9 @@ msgstr "Нажмите на товар, чтобы продать один по 
 msgid "Click a plot on the map to buy it"
 msgstr "Нажмите на участок на карте, чтобы купить"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "Нажмите на животное, чтобы покормить его или собрать то, что оно даёт; нажмите на курятник или коровник, чтобы покормить всех и собрать всё."
+
 msgid "Click one to take it in hand."
 msgstr "Нажмите, чтобы взять в руку."
 
@@ -537,6 +555,9 @@ msgstr "Холодные или дождливые дни"
 msgid "Collect"
 msgstr "Забрать"
 
+msgid "Collect all"
+msgstr "Собрать всё"
+
 msgid "Coming soon"
 msgstr "Скоро"
 
@@ -563,6 +584,9 @@ msgstr "Корова"
 
 msgid "Cow barn"
 msgstr "Коровник"
+
+msgid "Cow feed"
+msgstr "Корм для коров"
 
 msgid "Crates"
 msgstr "Ящики"
@@ -723,6 +747,15 @@ msgstr "Товары для фермы"
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
+msgid "Fed ×%d"
+msgstr "Накормлено ×%d"
+
+msgid "Feed all"
+msgstr "Покормить всех"
+
+msgid "Feed mill"
+msgstr "Кормовая мельница"
+
 msgid "Fern pot"
 msgstr "Горшок с папоротником"
 
@@ -809,6 +842,9 @@ msgstr "Лисье святилище"
 
 msgid "Foxes"
 msgstr "Лисы"
+
+msgid "Full"
+msgstr "Полно"
 
 msgid "Full moon only"
 msgstr "Только в полнолуние"
@@ -1461,6 +1497,9 @@ msgstr "Ночь: духи делают покупки и платят кицу�
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
 
+msgid "No %s to feed them: %s"
+msgstr "Нет %s, чтобы их покормить: %s"
+
 msgid "No decorations stored."
 msgstr "Нет убранных украшений."
 
@@ -1826,6 +1865,9 @@ msgstr "у реки"
 
 msgid "Roadside shrine"
 msgstr "Придорожное святилище"
+
+msgid "Room for %d now"
+msgstr "Теперь места на %d"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Место: %d из %d. Дерево, бамбук и камень — с мест сбора на краю фермы (нажмите на них)."
@@ -2559,8 +2601,14 @@ msgstr "Дзасики-вараси"
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
 
+msgid "grow rice in the fields."
+msgstr "выращивайте рис на полях."
+
 msgid "home for %d residents"
 msgstr "дом на %d жителей"
+
+msgid "make it at the feed mill."
+msgstr "сделайте его на кормовой мельнице."
 
 msgid "sells your %s"
 msgstr "продаёт ваши %s"

@@ -57,6 +57,9 @@ msgstr "%sが開かれました！"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
 
+msgid "%s joined the farm!"
+msgstr "%sが畑の仲間になりました！"
+
 msgid "%s joins and starts work."
 msgstr "%sが仲間になり、働きはじめました。"
 
@@ -90,8 +93,14 @@ msgstr "、"
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "%sの苗を手に：空いた果樹の区画をクリック。"
 
+msgid "A chicken"
+msgstr "ニワトリ"
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "そろった飾りのセットは雰囲気を上げ、そのお客さんが3倍来やすくなります。部品は市のどこに置いてもかまいません。"
+
+msgid "A cow"
+msgstr "ウシ"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
@@ -281,6 +290,12 @@ msgstr "一番の売れ筋：まだなし"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "大きくて無口な、雑木林のやさしい大男。"
+
+msgid "Bigger barn"
+msgstr "牛舎を広げる"
+
+msgid "Bigger coop"
+msgstr "鶏小屋を広げる"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "大きい屋台はたくさん置けて、早く売れます。"
@@ -483,6 +498,9 @@ msgstr "品物をクリックすると基本価格で1つ売ります。注文�
 msgid "Click a plot on the map to buy it"
 msgstr "地図の区画をクリックして買う"
 
+msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
+msgstr "動物をクリックするとエサやりや収穫ができます。小屋をクリックすると全員まとめてできます。"
+
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
 
@@ -537,6 +555,9 @@ msgstr "寒い日や雨の日"
 msgid "Collect"
 msgstr "受け取る"
 
+msgid "Collect all"
+msgstr "全部集める"
+
 msgid "Coming soon"
 msgstr "準備中"
 
@@ -563,6 +584,9 @@ msgstr "ウシ"
 
 msgid "Cow barn"
 msgstr "牛小屋"
+
+msgid "Cow feed"
+msgstr "牛のエサ"
 
 msgid "Crates"
 msgstr "木箱"
@@ -723,6 +747,15 @@ msgstr "農具・資材"
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
+msgid "Fed ×%d"
+msgstr "エサやり ×%d"
+
+msgid "Feed all"
+msgstr "全員にエサ"
+
+msgid "Feed mill"
+msgstr "飼料小屋"
+
 msgid "Fern pot"
 msgstr "シダの鉢"
 
@@ -809,6 +842,9 @@ msgstr "狐の社"
 
 msgid "Foxes"
 msgstr "狐"
+
+msgid "Full"
+msgstr "満員"
 
 msgid "Full moon only"
 msgstr "満月の夜だけ"
@@ -1461,6 +1497,9 @@ msgstr "夜：妖怪たちが買い物をし、狐火で払います。"
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
 
+msgid "No %s to feed them: %s"
+msgstr "エサの%sがありません：%s"
+
 msgid "No decorations stored."
 msgstr "しまってある飾りはありません。"
 
@@ -1826,6 +1865,9 @@ msgstr "川辺の"
 
 msgid "Roadside shrine"
 msgstr "道端の祠"
+
+msgid "Room for %d now"
+msgstr "%d匹まで入れます"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所から（クリック）。"
@@ -2559,8 +2601,14 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"
 
+msgid "grow rice in the fields."
+msgstr "田んぼでお米を育てましょう。"
+
 msgid "home for %d residents"
 msgstr "%d人が住める家"
+
+msgid "make it at the feed mill."
+msgstr "飼料小屋で作りましょう。"
 
 msgid "sells your %s"
 msgstr "あなたの%sを売ります"

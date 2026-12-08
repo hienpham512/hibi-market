@@ -70,6 +70,9 @@ func test_placed_freely_a_path_is_laid() -> void:
 	assert_true((r.data.path as Array).size() > 0, "a dirt path laid to it")
 	var g2: MarketGrid = rules.market_grid()
 	assert_true(g2.reaches_road(String(r.data.uid), g2.connected()), "its front joins the road")
+	var count: int = game.market_pieces.size()
+	assert_true(_ask(&"undo_place", {"uid": r.data.uid}).accepted, "undone")
+	assert_eq(game.market_pieces.size(), count - 1 - (r.data.path as Array).size(), "its path went with it")
 	game.free()
 
 

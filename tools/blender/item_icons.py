@@ -447,6 +447,15 @@ def fertilizer():
     k.blob("SproutLeaf2", (0.08, 0.04, 0.015), (-0.03, 0, 0.39), m("Leaf", LEAF), rot=(0, 0.4, 0), subdiv=1)
 
 
+def cow_feed():
+    """The feed mill's cow feed (D97): a tied burlap sack, its mouth open on golden meal, a little spilled."""
+    k.blob("Sack", (0.26, 0.22, 0.3), (0, 0, 0.15), m("Sack", (0.82, 0.70, 0.48)))
+    k.cyl("Mouth", 0.1, 0.04, (0, 0, 0.31), m("SackDark", (0.66, 0.54, 0.36)), verts=14)
+    k.blob("Meal", (0.17, 0.17, 0.06), (0, 0, 0.33), m("Meal", (0.92, 0.78, 0.40)), subdiv=2)
+    k.blob("Spill", (0.16, 0.1, 0.03), (0.13, -0.08, 0.015), m("Meal", (0.92, 0.78, 0.40)), subdiv=1)
+    k.cyl("Tie", 0.12, 0.025, (0, 0, 0.26), m("Rope", STRAW), verts=14)
+
+
 # --- the waters' catch (phase 7, D92) ----------------------------------------------------------------------------------
 
 def _fish(name, length, body, belly, fin, z=0.08):
@@ -500,7 +509,7 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+ITEMS = {f.__name__: f for f in (cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,
