@@ -162,6 +162,9 @@ msgstr "树苗种在农舍旁梯田的果园地块上；结果后会一次又一
 msgid "A small one"
 msgstr "钓到一条小的"
 
+msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
+msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
@@ -302,6 +305,9 @@ msgstr "返回"
 
 msgid "Back (Esc)"
 msgstr "返回 (Esc)"
+
+msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
+msgstr "回到农场：种植、制作，准备好了就再开市吧。这里是你的了！"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -686,6 +692,9 @@ msgstr "顾客还能购物。再按一次结束市集。"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
+
+msgid "Customers line up at your stall. Click the first one in line to serve them."
+msgstr "顾客在你的摊位前排队。点击排在第一的顾客来招待。"
 
 msgid "Customers served"
 msgstr "招待的顾客"
@@ -1110,9 +1119,6 @@ msgstr "图鉴的一半"
 msgid "Hana"
 msgstr "花"
 
-msgid "Hana has an order too: mochi. Take it, then deliver it."
-msgstr "小花也有订单：麻糬。接下再交付吧。"
-
 msgid "Handcart"
 msgstr "手推车"
 
@@ -1466,6 +1472,9 @@ msgstr "小朝"
 
 msgid "Live time"
 msgstr "实时"
+
+msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
+msgstr "仔细看看：点击摊位查看销售，再试试“正面视角”从街上观看。"
 
 msgid "Lotus"
 msgstr "莲花"
@@ -1862,9 +1871,6 @@ msgstr "只在下雨时"
 
 msgid "Open"
 msgstr "已开放"
-
-msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "打开订单，在圈圈耗尽前把萝卜交给阿文奶奶。"
 
 msgid "Open Staff"
 msgstr "打开员工"
@@ -2412,6 +2418,9 @@ msgstr "踏脚石"
 msgid "Stock"
 msgstr "库存"
 
+msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
+msgstr "上货：点击摊位，把萝卜摆上货架。价格已是建议价。"
+
 msgid "Stone"
 msgstr "石头"
 
@@ -2940,9 +2949,6 @@ msgstr "迎来 2 位新居民"
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "欢迎来到奶奶的农场！先种点东西：在田里种萝卜，然后收获。（今天几秒就长好。）"
 
-msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
-msgstr "做得好！在摊位上摆好货，顾客就会排队购买。随时可以结束市集（24分钟后自动结束）；然后是市集报告，再回到农场。"
-
 msgid "Well-loved"
 msgstr "深受喜爱的"
 
@@ -2951,6 +2957,9 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
+
+msgid "When the shelves are empty, press End market. The market report shows how the day went."
+msgstr "货架空了就按“结束市集”。市集报告会告诉你这一天如何。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "你不在时：卖出 %d 件，+%d銭"
@@ -3008,9 +3017,6 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
-
-msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
-msgstr "第一位客人阿文奶奶有订单。点击她，然后接单。"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "货物在仓库里。现在去市集吧。"

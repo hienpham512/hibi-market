@@ -3,10 +3,11 @@ extends Node
 ## The tutorial (game-flow.md v3 section 0.4): Village head Kuroda guides the first steps from a small bubble with his
 ## portrait and a few words; a glowing ring shows the button or the place to use; each step ends when it is really
 ## done (polled), never by reading. Crops and workshops finish in seconds while it runs (GameState.tutorial_active).
-## Steps (the farm first, then the market: D102): plant and harvest daikon · make mochi · go to the market · build the
-## vegetable stall by the gate · open the market · Grandma Fumi's first order · deliver it · a second order and a level
-## up (a first decoration as a gift) · stock the stalls, close the market, the day's record. Its orders are real ones (take, patience ring, deliver: phase 2) with a long time; the farm store
-## comes with phase 4 (until then seeds are paid when planting).
+## Steps (game-flow v4 section 0, D102): grow daikon at Grandmother's farm · make mochi · go to the market · build the
+## vegetable stall · stock it · Open market · serve the first in line · look closer (the stall's sales, its front view)
+## · Grandma Fumi's special request (mochi; a level up and a first decoration as a gift) · End market and the report ·
+## back at the farm. Its order is a real one (take, patience ring, deliver) with a long time. If the market is ended
+## before the special request, the tutorial asks to open it again.
 
 signal finished
 
@@ -15,11 +16,13 @@ const STEPS: Array[String] = [
 	"Now a good: put rice in the sweets kitchen and collect the mochi.",  # i18n
 	"Your goods wait in the storehouse. Now go to the market.",  # i18n
 	"The market is empty. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
+	"Stock it: click the stall and put your daikon on its shelves. The prices are already suggested.",  # i18n
 	"Ready! Press Open market: customers come, queue and buy for up to 24 minutes.",  # i18n
-	"Your first customer: Grandma Fumi has an order. Click her, then Take it.",  # i18n
-	"Open Orders and deliver Grandma Fumi's daikon before her ring runs out.",  # i18n
-	"Hana has an order too: mochi. Take it, then deliver it.",  # i18n
-	"Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm.",  # i18n
+	"Customers line up at your stall. Click the first one in line to serve them.",  # i18n
+	"Look closer: click your stall to see its sales, then try Front view to watch it from the street.",  # i18n
+	"A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders.",  # i18n
+	"When the shelves are empty, press End market. The market report shows how the day went.",  # i18n
+	"Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!",  # i18n
 ]
 
 var places: Places
@@ -110,15 +113,16 @@ func _show() -> void:
 	_count.text = "%d / %d" % [step + 1, STEPS.size()]
 	_next.visible = step == STEPS.size() - 1
 	match step:
-		5:
-			_ask_for("c04_fumi", "daikon", 3)
-		7:
-			_ask_for("c01_hana", "mochi", 1)
+		8:
+			_ask_for("c04_fumi", "mochi", 1)
+		9:
+			_records_at = game.records.size()
 
 
 ## The tutorial's order: a real one (take it, its ring, deliver), with ten minutes to do it.
 const ORDER_SECONDS: float = 600.0
 var _orders: Dictionary = {}  # who -> {item: count}
+var _records_at: int = -1
 
 
 func _ask_for(who: String, item: String, count: int) -> void:
@@ -160,6 +164,10 @@ func _process(delta: float) -> void:
 
 ## Is the current step really done?
 func _done() -> bool:
+	if step >= 6 and step <= 8 and game.market_open_at <= 0:  # (the market was ended early: open it again first)
+		step = 5
+		_show()
+		return false
 	match step:
 		0:
 			return game.count(&"daikon") >= 3
@@ -172,26 +180,42 @@ func _done() -> bool:
 				if String(p.id) == "vegetable_stall" and not bool(p.get("bp", false)):
 					return true
 		4:
-			return game.market_open_at > 0
+			return _stall() != null and game.stock_total(_stall().id) > 0
 		5:
-			return _taken("c04_fumi")
+			return game.market_open_at > 0
 		6:
-			return not _taken("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0
+			return DayRecord.total(game.today.get("sold", {})) >= 1
 		7:
-			if not _taken("c01_hana") and int(game.hearts.get("c01_hana", 0)) > 0:
+			return (play.front != null and is_instance_valid(play.front)) or (play._window != null and is_instance_valid(play._window) \
+				and play._window.tabs.size() == GamePlay.STALL_TABS.size())
+		8:
+			if not _taken("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0:
 				if game.level < 2:
 					game.add_xp(GameState.xp_for(game.level))  # (the first level up: its card shows what opens next)
 				game.build_inventory["decor_lantern_post"] = int(game.build_inventory.get("decor_lantern_post", 0)) + 1
 				play.hud.toast(tr("A gift from Kuroda: a street lantern to place (Build, Decorations)."))
 				return true
+		9:
+			return _records_at >= 0 and game.records.size() > _records_at and places.current == &"farm"
 	return false
+
+
+## The player's vegetable stall in the market (null before it is built).
+func _stall() -> BuildingSlot:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.layout == null:
+		return null
+	for b: BuildingSlot in market.layout.buildings:
+		if b.in_menu:
+			return b
+	return null
 
 
 ## The customer the step is about stays in town (comes back if they wandered off).
 func _keep_customer() -> void:
 	for asked: Variant in _orders:
 		_offer(String(asked))
-	var who: String = "c04_fumi" if step == 5 else ("c01_hana" if step == 7 and not _taken("c01_hana") else "")
+	var who: String = "c04_fumi" if step == 8 and not _taken("c04_fumi") else ""
 	var market := places.places.get(&"market") as MarketBase
 	if who.is_empty() or market == null or market.visitors == null or places.current != &"market":
 		return
@@ -207,14 +231,14 @@ func _point() -> void:
 	var world: Node3D = null
 	var hud: GameHud = play.hud
 	match step:
-		0:
+		0, 1:
 			if places.current != &"farm":
 				target = _switch_button(&"farm")
-			else:
+			elif step == 0:
 				world = _first_field()
-		1:
-			var farm := places.places.get(&"farm") as FarmBase
-			world = farm.building_nodes.get(&"sweets_kitchen") as Node3D if farm != null else null
+			else:
+				var farm := places.places.get(&"farm") as FarmBase
+				world = farm.building_nodes.get(&"sweets_kitchen") as Node3D if farm != null else null
 		2:
 			target = _switch_button(&"market")
 		3:
@@ -222,17 +246,29 @@ func _point() -> void:
 				target = _switch_button(&"market")
 			elif play.builder == null or not play.builder.active:
 				target = hud._dock.get("build") as Control
-		4:
-			target = hud.market_button()
-		5, 6, 7:
+		4, 7:
+			var market := places.places.get(&"market") as MarketBase
 			if places.current != &"market":
 				target = _switch_button(&"market")
-			elif step == 6 or (step == 7 and _taken("c01_hana")):
+			elif _stall() != null and market != null:
+				world = market.building_nodes.get(_stall().id) as Node3D
+		5, 9:
+			target = hud.market_button()
+		6:
+			var market := places.places.get(&"market") as MarketBase
+			if places.current != &"market":
+				target = _switch_button(&"market")
+			elif market != null and market.visitors != null and _stall() != null:
+				var line: Array = market.visitors.queues.get(String(_stall().id), [])
+				world = line[0] as Node3D if not line.is_empty() and is_instance_valid(line[0]) else null
+		8:
+			var market := places.places.get(&"market") as MarketBase
+			if places.current != &"market":
+				target = _switch_button(&"market")
+			elif _taken("c04_fumi"):
 				target = hud._dock.get("orders") as Control  # (deliver from the orders)
 			else:
-				var market := places.places.get(&"market") as MarketBase
-				var who: String = "c01_hana" if step == 7 else "c04_fumi"
-				world = market.present_ids.get(StringName(who)) as Node3D if market != null else null
+				world = market.present_ids.get(&"c04_fumi") as Node3D if market != null else null
 				if world == null or not is_instance_valid(world):
 					target = hud._dock.get("orders") as Control
 					world = null

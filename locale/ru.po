@@ -162,6 +162,9 @@ msgstr "Саженец растёт в саду у дома; он плодоно
 msgid "A small one"
 msgstr "Маленькая"
 
+msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
+msgstr "Особый заказ: бабушка Фуми хочет моти. Нажмите на неё, примите заказ и отдайте его через «Заказы»."
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
 
@@ -302,6 +305,9 @@ msgstr "Назад"
 
 msgid "Back (Esc)"
 msgstr "Назад (Esc)"
+
+msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
+msgstr "Снова на ферме: выращивайте, готовьте и открывайте рынок, когда будете готовы. Теперь всё ваше!"
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -686,6 +692,9 @@ msgstr "Покупатели ещё могут купить. Нажмите ещ
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
+
+msgid "Customers line up at your stall. Click the first one in line to serve them."
+msgstr "Покупатели встают в очередь у лавки. Нажмите на первого, чтобы обслужить."
 
 msgid "Customers served"
 msgstr "Обслужено покупателей"
@@ -1110,9 +1119,6 @@ msgstr "Половина книги"
 msgid "Hana"
 msgstr "Хана"
 
-msgid "Hana has an order too: mochi. Take it, then deliver it."
-msgstr "У Ханы тоже заказ: моти. Примите и выполните."
-
 msgid "Handcart"
 msgstr "Тележка"
 
@@ -1466,6 +1472,9 @@ msgstr "Малышка Аса"
 
 msgid "Live time"
 msgstr "Реальное время"
+
+msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
+msgstr "Посмотрите поближе: нажмите на лавку, чтобы увидеть продажи, и попробуйте «Вид спереди» с улицы."
 
 msgid "Lotus"
 msgstr "Лотос"
@@ -1862,9 +1871,6 @@ msgstr "Только в дождь"
 
 msgid "Open"
 msgstr "Открыто"
-
-msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "Откройте заказы и отдайте бабушке Фуми дайкон, пока не кончилось её кольцо."
 
 msgid "Open Staff"
 msgstr "Открыть персонал"
@@ -2412,6 +2418,9 @@ msgstr "Камни-ступени"
 msgid "Stock"
 msgstr "Запас"
 
+msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
+msgstr "Выложите товар: нажмите на лавку и положите дайкон на полки. Цены уже предложены."
+
 msgid "Stone"
 msgstr "Камень"
 
@@ -2940,9 +2949,6 @@ msgstr "Встретьте 2 новых жителей"
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Добро пожаловать на бабушкину ферму! Сначала вырастите что-нибудь: посадите дайкон на поле и соберите. (Сегодня он растёт за секунды.)"
 
-msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
-msgstr "Отлично! Выкладывайте товар в лавках, и покупатели встанут в очередь. Закрывайте рынок, когда захотите (через 24 минуты он закроется сам); потом отчёт рынка и снова на ферму."
-
 msgid "Well-loved"
 msgstr "любимый"
 
@@ -2951,6 +2957,9 @@ msgstr "Пшеница"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
+
+msgid "When the shelves are empty, press End market. The market report shows how the day went."
+msgstr "Когда полки опустеют, нажмите «Закрыть рынок». Отчёт покажет, как прошёл день."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Пока вас не было: продано %d, +%d銭"
@@ -3008,9 +3017,6 @@ msgstr "Вы мой самый дорогой друг в городе. Вот, 
 
 msgid "Young cook proud of his broth."
 msgstr "Молодой повар, гордится своим бульоном."
-
-msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
-msgstr "У первой покупательницы, бабушки Фуми, есть заказ. Нажмите на неё и примите его."
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Товар ждёт на складе. Теперь идите на рынок."

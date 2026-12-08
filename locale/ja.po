@@ -162,6 +162,9 @@ msgstr "苗は母屋そばの段々の果樹区画で育ち、実をつけ、何
 msgid "A small one"
 msgstr "小さいのが釣れた"
 
+msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
+msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
 
@@ -302,6 +305,9 @@ msgstr "戻る"
 
 msgid "Back (Esc)"
 msgstr "戻る (Esc)"
+
+msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
+msgstr "畑に戻りました。育てて、作って、準備ができたらまた市を開きましょう。ここはもうあなたの場所です！"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -686,6 +692,9 @@ msgstr "まだお客さんが買えます。もう一度押すと市を終えま
 
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
+
+msgid "Customers line up at your stall. Click the first one in line to serve them."
+msgstr "お客さんが屋台に並びます。先頭のお客さんをクリックして接客しましょう。"
 
 msgid "Customers served"
 msgstr "接客したお客さん"
@@ -1110,9 +1119,6 @@ msgstr "図鑑の半分"
 msgid "Hana"
 msgstr "花"
 
-msgid "Hana has an order too: mochi. Take it, then deliver it."
-msgstr "花ちゃんも注文があります：お餅。受けて、届けましょう。"
-
 msgid "Handcart"
 msgstr "荷車"
 
@@ -1466,6 +1472,9 @@ msgstr "朝ちゃん"
 
 msgid "Live time"
 msgstr "実時間"
+
+msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
+msgstr "近くで見てみましょう：屋台をクリックして売上を見て、「正面から」で通りから眺めてみましょう。"
 
 msgid "Lotus"
 msgstr "ハス"
@@ -1862,9 +1871,6 @@ msgstr "雨の日だけ"
 
 msgid "Open"
 msgstr "開いている"
-
-msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "注文を開いて、輪が消える前にふみおばあちゃんに大根を届けましょう。"
 
 msgid "Open Staff"
 msgstr "スタッフを開く"
@@ -2412,6 +2418,9 @@ msgstr "飛び石"
 msgid "Stock"
 msgstr "在庫"
 
+msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
+msgstr "品を並べましょう：屋台をクリックして大根を棚に置きます。値段はおすすめが入っています。"
+
 msgid "Stone"
 msgstr "石"
 
@@ -2940,9 +2949,6 @@ msgstr "新しい住民を2人迎える"
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "おばあちゃんの畑へようこそ！まずは育ててみましょう。畑に大根を植えて、収穫します（今日は数秒で育ちます）。"
 
-msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
-msgstr "よくできました！屋台に品を並べれば、お客さんが並んで買います。好きなときに市を終えましょう（24分で自動で終わります）。そのあと市の報告、そして畑へ戻ります。"
-
 msgid "Well-loved"
 msgstr "愛される"
 
@@ -2951,6 +2957,9 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
+
+msgid "When the shelves are empty, press End market. The market report shows how the day went."
+msgstr "棚がからっぽになったら「市を終える」を押しましょう。市の報告で一日の様子がわかります。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "留守の間に：%d個売れて +%d銭"
@@ -3008,9 +3017,6 @@ msgstr "あなたはこの町でいちばんの友だち。これ、受け取っ
 
 msgid "Young cook proud of his broth."
 msgstr "自慢のだしを誇る若い料理人。"
-
-msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
-msgstr "最初のお客さん、ふみおばあちゃんに注文があります。クリックして「受ける」。"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "品物は倉庫にあります。さあ、市へ行きましょう。"

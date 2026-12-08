@@ -162,6 +162,9 @@ msgstr "Cây giống mọc ở vườn cây cạnh nhà; ra quả rồi lại ra
 msgid "A small one"
 msgstr "Con nhỏ"
 
+msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
+msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
 
@@ -302,6 +305,9 @@ msgstr "Quay lại"
 
 msgid "Back (Esc)"
 msgstr "Quay lại (Esc)"
+
+msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
+msgstr "Về lại nông trại: trồng trọt, làm hàng và mở chợ khi bạn sẵn sàng. Giờ tất cả là của bạn!"
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -686,6 +692,9 @@ msgstr "Khách vẫn còn mua được. Nhấn lần nữa để kết thúc phi
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
+
+msgid "Customers line up at your stall. Click the first one in line to serve them."
+msgstr "Khách xếp hàng ở quầy của bạn. Nhấn vào người đầu hàng để phục vụ."
 
 msgid "Customers served"
 msgstr "Khách đã phục vụ"
@@ -1110,9 +1119,6 @@ msgstr "Nửa cuốn sổ"
 msgid "Hana"
 msgstr "Hana"
 
-msgid "Hana has an order too: mochi. Take it, then deliver it."
-msgstr "Hana cũng có đơn: mochi. Nhận rồi giao nhé."
-
 msgid "Handcart"
 msgstr "Xe đẩy"
 
@@ -1466,6 +1472,9 @@ msgstr "Bé Asa"
 
 msgid "Live time"
 msgstr "Giờ thật"
+
+msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
+msgstr "Nhìn kỹ hơn: nhấn vào quầy để xem doanh thu, rồi thử Nhìn trực diện từ ngoài phố."
 
 msgid "Lotus"
 msgstr "Hoa sen"
@@ -1862,9 +1871,6 @@ msgstr "Chỉ khi trời mưa"
 
 msgid "Open"
 msgstr "Đã mở"
-
-msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "Mở Đơn hàng và giao củ cải cho bà Fumi trước khi vòng chờ hết."
 
 msgid "Open Staff"
 msgstr "Mở Nhân viên"
@@ -2412,6 +2418,9 @@ msgstr "Đá bước"
 msgid "Stock"
 msgstr "Hàng"
 
+msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
+msgstr "Bày hàng: nhấn vào quầy và đặt củ cải lên kệ. Giá đã được gợi ý sẵn."
+
 msgid "Stone"
 msgstr "Đá"
 
@@ -2940,9 +2949,6 @@ msgstr "Đón 2 cư dân mới"
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Chào mừng đến nông trại của bà! Trước hết hãy trồng: gieo củ cải trên ruộng rồi thu hoạch. (Hôm nay chỉ mất vài giây.)"
 
-msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
-msgstr "Giỏi lắm! Bày hàng lên quầy, khách sẽ xếp hàng mua. Kết thúc chợ khi bạn muốn (tự kết thúc sau 24 phút); rồi xem báo cáo chợ và về nông trại."
-
 msgid "Well-loved"
 msgstr "được yêu mến"
 
@@ -2951,6 +2957,9 @@ msgstr "Lúa mì"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
+
+msgid "When the shelves are empty, press End market. The market report shows how the day went."
+msgstr "Khi kệ trống, nhấn Kết thúc chợ. Báo cáo chợ cho biết một ngày thế nào."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Khi bạn vắng mặt: bán %d món, +%d銭"
@@ -3008,9 +3017,6 @@ msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. 
 
 msgid "Young cook proud of his broth."
 msgstr "Đầu bếp trẻ tự hào về nồi nước dùng."
-
-msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
-msgstr "Khách đầu tiên, bà Fumi, có đơn hàng. Bấm vào bà rồi Nhận."
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Hàng đang chờ trong kho. Giờ hãy ra chợ."

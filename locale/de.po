@@ -162,6 +162,9 @@ msgstr "Ein Setzling wächst im Obstgarten beim Bauernhaus; er trägt Früchte, 
 msgid "A small one"
 msgstr "Ein kleiner"
 
+msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
+msgstr "Ein Sonderwunsch: Oma Fumi möchte Mochi. Klicke sie an, nimm an und liefere über die Aufträge."
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Wieder ein Süßwarenladen! Ich bin Momo. Ich halte die Regale voll mit deinen Leckereien."
 
@@ -302,6 +305,9 @@ msgstr "Zurück"
 
 msgid "Back (Esc)"
 msgstr "Zurück (Esc)"
+
+msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
+msgstr "Zurück auf dem Hof: anbauen, herstellen und den Markt öffnen, wann immer du bereit bist. Jetzt gehört alles dir!"
 
 msgid "Bamboo"
 msgstr "Bambus"
@@ -686,6 +692,9 @@ msgstr "Kunden können noch kaufen. Erneut drücken, um den Markt zu beenden."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Kunden kommen öfter wegen Dekorationen, die sie mögen."
+
+msgid "Customers line up at your stall. Click the first one in line to serve them."
+msgstr "Kunden stellen sich an deinem Stand an. Klicke auf den Ersten in der Schlange, um ihn zu bedienen."
 
 msgid "Customers served"
 msgstr "Bediente Kunden"
@@ -1110,9 +1119,6 @@ msgstr "Das halbe Buch"
 msgid "Hana"
 msgstr "Hana"
 
-msgid "Hana has an order too: mochi. Take it, then deliver it."
-msgstr "Hana hat auch eine Bestellung: Mochi. Nimm sie an und liefere sie."
-
 msgid "Handcart"
 msgstr "Handkarren"
 
@@ -1466,6 +1472,9 @@ msgstr "Die kleine Asa"
 
 msgid "Live time"
 msgstr "Echtzeit"
+
+msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
+msgstr "Sieh genauer hin: Klicke auf deinen Stand für seine Verkäufe, dann probiere die Vorderansicht von der Straße."
 
 msgid "Lotus"
 msgstr "Lotus"
@@ -1862,9 +1871,6 @@ msgstr "Nur wenn es regnet"
 
 msgid "Open"
 msgstr "Offen"
-
-msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "Öffne die Aufträge und liefere Oma Fumis Daikon, bevor ihr Ring abläuft."
 
 msgid "Open Staff"
 msgstr "Personal öffnen"
@@ -2412,6 +2418,9 @@ msgstr "Trittsteine"
 msgid "Stock"
 msgstr "Bestand"
 
+msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
+msgstr "Fülle auf: Klicke auf den Stand und lege deinen Daikon ins Regal. Die Preise sind schon empfohlen."
+
 msgid "Stone"
 msgstr "Stein"
 
@@ -2940,9 +2949,6 @@ msgstr "Begrüße 2 neue Bewohner"
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Willkommen auf Großmutters Hof! Baue zuerst etwas an: Pflanze Daikon auf einem Feld und ernte ihn. (Heute wächst er in Sekunden.)"
 
-msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
-msgstr "Gut gemacht! Lege Waren an deine Stände und Kunden stellen sich zum Kaufen an. Beende den Markt, wann du willst (nach 24 Minuten endet er von selbst); dann der Marktbericht und zurück zum Hof."
-
 msgid "Well-loved"
 msgstr "beliebt"
 
@@ -2951,6 +2957,9 @@ msgstr "Weizen"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Wenn die Brücke offen ist (Reisende)"
+
+msgid "When the shelves are empty, press End market. The market report shows how the day went."
+msgstr "Wenn die Regale leer sind, drücke „Markt beenden“. Der Marktbericht zeigt, wie der Tag lief."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Während du weg warst: %d verkauft, +%d銭"
@@ -3008,9 +3017,6 @@ msgstr "Du bist mein liebster Freund in der Stadt. Hier, das sollst du haben."
 
 msgid "Young cook proud of his broth."
 msgstr "Junger Koch, stolz auf seine Brühe."
-
-msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
-msgstr "Deine erste Kundin, Oma Fumi, hat eine Bestellung. Klick sie an und nimm sie an."
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Deine Waren warten im Lager. Geh jetzt zum Markt."
