@@ -54,6 +54,9 @@ msgstr "%s rất vui!"
 msgid "%s is open!"
 msgstr "%s đã mở!"
 
+msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
+msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
+
 msgid "%s joins and starts work."
 msgstr "%s gia nhập và bắt đầu làm việc."
 
@@ -99,6 +102,9 @@ msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
 msgstr "Quà của Kuroda: một cây đèn đường (Xây, Trang trí)."
 
+msgid "A happy customer"
+msgstr "Một vị khách vui vẻ"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Một vị khách huyền thoại đã đến: %s"
 
@@ -114,11 +120,20 @@ msgstr "Cây giống mọc ở vườn cây cạnh nhà; ra quả rồi lại ra
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
 
+msgid "A town of friends"
+msgstr "Thị trấn bạn bè"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Khoảng mười phút cùng trưởng làng Kuroda. Có thể xem lại trong menu."
 
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
+
+msgid "Achievement: %s"
+msgstr "Thành tựu: %s"
+
+msgid "Achievements"
+msgstr "Thành tựu"
 
 msgid "After Akko has visited 5 times"
 msgstr "Sau khi Akko ghé 5 lần"
@@ -159,6 +174,9 @@ msgstr "Hết chỗ nhận đơn: giao một đơn trước đã."
 msgid "All other stalls"
 msgstr "Tất cả quầy khác"
 
+msgid "All the waters"
+msgstr "Mọi vùng nước"
+
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
 
@@ -167,6 +185,9 @@ msgstr "Amabie"
 
 msgid "An empty orchard plot"
 msgstr "Ô vườn cây trống"
+
+msgid "An orchard"
+msgstr "Một vườn cây"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày xưa... ai đó nên xây lại."
@@ -251,6 +272,9 @@ msgstr "Bán chạy nhất: chưa có"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "To lớn, ít nói, người khổng lồ hiền của rừng."
+
+msgid "Blessed"
+msgstr "Được ban phước"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Chế độ thiết kế (B): lên kế hoạch miễn phí, xây sau"
@@ -341,6 +365,9 @@ msgstr "Công trình có thể di chuyển, không cất được."
 
 msgid "Built"
 msgstr "Đã xây"
+
+msgid "Bustling"
+msgstr "Nhộn nhịp"
 
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
@@ -570,6 +597,9 @@ msgstr "Nghe chưa? Đêm qua chuông chùa tự ngân lên. Các linh hồn đa
 msgid "Dirt path"
 msgstr "Đường đất"
 
+msgid "Done"
+msgstr "Xong"
+
 msgid "Done (G)"
 msgstr "Xong (G)"
 
@@ -614,6 +644,12 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
+
+msgid "Everyone has come"
+msgstr "Mọi người đều đã đến"
+
+msgid "Fair"
+msgstr "Hội chợ"
 
 msgid "Fans and kites"
 msgstr "Quạt và diều"
@@ -660,6 +696,9 @@ msgstr "Lễ hội"
 msgid "Fields"
 msgstr "Ruộng"
 
+msgid "Fifty orders"
+msgstr "Năm mươi đơn"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Hoàn thành 2 đơn của thuyền buôn"
 
@@ -671,6 +710,12 @@ msgstr "Giao đơn"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
+
+msgid "First harvest"
+msgstr "Vụ thu hoạch đầu"
+
+msgid "Fisher"
+msgstr "Người câu cá"
 
 msgid "Fishing"
 msgstr "Câu cá"
@@ -785,6 +830,12 @@ msgstr "Vườn sỏi"
 
 msgid "Green tea"
 msgstr "Trà xanh"
+
+msgid "Green thumb"
+msgstr "Bàn tay xanh"
+
+msgid "Green-thumbed"
+msgstr "khéo trồng"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
@@ -1050,6 +1101,9 @@ msgstr "Tiệm đèn lồng"
 msgid "Lantern string"
 msgstr "Dây đèn lồng"
 
+msgid "Lantern-lit"
+msgstr "rực đèn lồng"
+
 msgid "Lanterns"
 msgstr "Đèn lồng"
 
@@ -1122,11 +1176,17 @@ msgstr "Cây phong"
 msgid "Market"
 msgstr "Chợ"
 
+msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
+msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhận quà."
+
 msgid "Market level"
 msgstr "Cấp chợ"
 
 msgid "Market level %d!"
 msgstr "Cấp chợ %d!"
+
+msgid "Market level 10"
+msgstr "Chợ cấp 10"
 
 msgid "Masa"
 msgstr "Masa"
@@ -1280,6 +1340,9 @@ msgstr "Đất mới đã khai hoang: thêm 4 ô ruộng!"
 
 msgid "New land! The market can grow here."
 msgstr "Đất mới! Chợ có thể mở rộng ở đây."
+
+msgid "New title: %s"
+msgstr "Danh hiệu mới: %s"
 
 msgid "New to try:"
 msgstr "Mới mở khóa:"
@@ -1494,6 +1557,9 @@ msgstr "Hái quả"
 msgid "Pick up and move (click a piece)"
 msgstr "Nhấc và dời (bấm vào)"
 
+msgid "Picturesque"
+msgstr "đẹp như tranh"
+
 msgid "Pieces (Tab)"
 msgstr "Món (Tab)"
 
@@ -1545,6 +1611,9 @@ msgstr "Sạp gốm"
 msgid "Profit of the day"
 msgstr "Lãi trong ngày"
 
+msgid "Prosperous"
+msgstr "thịnh vượng"
+
 msgid "Purin"
 msgstr "Bánh flan"
 
@@ -1563,11 +1632,11 @@ msgstr "Thùng nước mưa"
 msgid "Rainy nights more often"
 msgstr "Hay đến hơn vào đêm mưa"
 
-msgid "Raise the town's atmosphere to 400"
-msgstr "Nâng bầu không khí thị trấn lên 400"
+msgid "Raise the town's atmosphere to 220"
+msgstr "Nâng không khí thị trấn lên 220"
 
-msgid "Raise the town's atmosphere to 900"
-msgstr "Nâng bầu không khí thị trấn lên 900"
+msgid "Raise the town's atmosphere to 450"
+msgstr "Nâng không khí thị trấn lên 450"
 
 msgid "Rare"
 msgstr "Hiếm"
@@ -1623,6 +1692,9 @@ msgstr "Riku"
 msgid "River nights"
 msgstr "Những đêm bên sông"
 
+msgid "Riverside"
+msgstr "ven sông"
+
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
 
@@ -1631,6 +1703,9 @@ msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ve
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "Chạy việc vặt: giao đơn của người bán nhanh hơn."
+
+msgid "Rush hour"
+msgstr "Giờ cao điểm"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -1658,6 +1733,9 @@ msgstr "Lưu và về màn hình chính"
 
 msgid "Sea bream"
 msgstr "Cá tráp"
+
+msgid "Seaside"
+msgstr "ven biển"
 
 msgid "Seeds"
 msgstr "Hạt giống"
@@ -1790,6 +1868,9 @@ msgstr "Đậu nành"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "Gọi khách đã chọn (hoặc nhấp đúp)"
+
+msgid "Special ×2"
+msgstr "Món đặc biệt ×2"
 
 msgid "Speed tip"
 msgstr "Tiền boa giao nhanh"
@@ -1950,6 +2031,12 @@ msgstr "Xưởng sao trà"
 msgid "Tea stall"
 msgstr "Sạp trà"
 
+msgid "Ten customers met"
+msgstr "Gặp mười vị khách"
+
+msgid "Ten thousand coins"
+msgstr "Mười nghìn xu"
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
 
@@ -1964,6 +2051,9 @@ msgstr "Người lái đò đèn lồng"
 
 msgid "The broken pier"
 msgstr "Cầu tàu hỏng"
+
+msgid "The fair's prize: %s (stored in build mode)."
+msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
 
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"
@@ -2040,6 +2130,12 @@ msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."
 msgid "This week"
 msgstr "Tuần này"
 
+msgid "Three sets"
+msgstr "Ba bộ"
+
+msgid "Thriving"
+msgstr "phát đạt"
+
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
 
@@ -2048,6 +2144,12 @@ msgstr "Tiền boa"
 
 msgid "Tips"
 msgstr "Tiền boa"
+
+msgid "Title: %s"
+msgstr "Danh hiệu: %s"
+
+msgid "Today's special: %s sells for double."
+msgstr "Món đặc biệt hôm nay: %s bán giá gấp đôi."
 
 msgid "Tofu"
 msgstr "Đậu phụ"
@@ -2196,6 +2298,9 @@ msgstr "Chào mừng! Trước hết là một quầy. Mở Xây và đặt sạ
 msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
 msgstr "Giỏi lắm. Mỗi ngày kết thúc bằng bản ghi thu chi. Giờ khu chợ là của bạn."
 
+msgid "Well-loved"
+msgstr "được yêu mến"
+
 msgid "Wheat"
 msgstr "Lúa mì"
 
@@ -2267,6 +2372,9 @@ msgstr "Biển hiệu của bạn có lỗi chính tả. Tôi sửa rồi. Khôn
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "Bánh kẹo của bạn cho tôi sức mạnh! Giải đấu đầu tiên sắp đến rồi."
+
+msgid "Your title on the market gate: %s"
+msgstr "Danh hiệu trên cổng chợ: %s"
 
 msgid "Yui"
 msgstr "Yui"

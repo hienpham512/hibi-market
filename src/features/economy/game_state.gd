@@ -41,6 +41,10 @@ var field_last: Dictionary = {}       # field key -> the crop last grown there (
 var last_visit: Dictionary = {}       # customer id -> UTC of their last visit (rarity's visit limits: D91)
 var gifts_at: Dictionary = {}         # customer id -> UTC of their last tip or gift
 var waters_open: Array = []           # the waters opened: river, lake, sea (D92)
+var blessing_until: int = 0           # UTC: a Mythic spirit's favour lasts until then (D93)
+var achievements: Array = []          # achievement ids earned (Extras.ACHIEVEMENTS)
+var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
+var fair_prizes: Array = []           # the days whose fair prize was won
 var fished: Dictionary = {}           # fishing spot key -> UTC it was last fished
 var stock: Dictionary = {}            # store id -> {item id -> count}
 var building_levels: Dictionary = {}  # "place:building id" -> level
@@ -154,6 +158,7 @@ func add_xp(amount: int) -> void:
 
 ## Counts something the player did for the goals.
 func record(kind: StringName, amount: int = 1) -> void:
+	lifetime[String(kind)] = int(lifetime.get(String(kind), 0)) + amount  # (achievements count these: D93)
 	happened.emit(kind, amount)
 
 
@@ -329,7 +334,8 @@ func notify() -> void:
 func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
+		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
@@ -359,6 +365,10 @@ func from_dict(d: Dictionary) -> void:
 	last_visit = _ints(d.get("last_visit", {}))
 	gifts_at = _ints(d.get("gifts_at", {}))
 	waters_open = d.get("waters_open", [])
+	blessing_until = int(d.get("blessing_until", 0))
+	achievements = d.get("achievements", [])
+	lifetime = _ints(d.get("lifetime", {}))
+	fair_prizes = d.get("fair_prizes", [])
 	fished = _ints(d.get("fished", {}))
 	stock = {}
 	for store: String in (d.get("stock", {}) as Dictionary):

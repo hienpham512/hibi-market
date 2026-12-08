@@ -871,3 +871,18 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   ×2.2 pay, 3–6 kitsunebi, more EXP), marked in the orders window.
 - Not yet (written in game-flow 9 for later): traps, nets, seaweed lines, oyster rafts, salt pans, the fishing boat,
   ship stalls, the one-tap timing catch, tides and weather in fishing, new dishes from the catch.
+
+## D93 — Phase 8 of game flow v3: the story's goals tuned, the fun extras, achievements (8 Dec)
+- **The story** (8 chapters with their scenes and goals, already in) stays; its two atmosphere goals are retuned to the
+  market as it is now built (chapter 5: 220, chapter 8: 450; were 400 and 900).
+- **Today's special:** each day one good the player can make sells for **double** walk-in (shown in the morning
+  and on the HUD under the top-right buttons).
+- **The market fair:** every 7th day: customers come ×1.7 as often (+3 at once); selling 30 goods that day wins a
+  fair-only decoration (request fair_prize; once a fair). **Rush hours:** 11:30–13:30 and 17:30–19:30 bring ×1.6.
+- **A spirit's favour:** a Mythic customer made happy (their extras, D91) blesses the farm until the next morning:
+  crops grow ×1.5 faster, fishing spots rest half as long. Shown on the HUD.
+- **Achievements** (14, counted from what was done: GameState.lifetime, and from the state: customers met, waters,
+  staff, sets, atmosphere, coins, level), each +25 EXP and 3 kitsunebi (request earn_achievement); some give a
+  **title** shown under the name on the market gate ("Hibi Market / Seaside"). The game menu's **Achievements**
+  opens their window.
+- Not yet: the recipe book and fish book collections, weather and tides, photo mode and the market tour, new dishes.

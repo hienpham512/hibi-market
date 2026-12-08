@@ -54,6 +54,9 @@ msgstr "%sが喜んでいます！"
 msgid "%s is open!"
 msgstr "%sが開かれました！"
 
+msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
+msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
+
 msgid "%s joins and starts work."
 msgstr "%sが仲間になり、働きはじめました。"
 
@@ -99,6 +102,9 @@ msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
 msgstr "黒田さんからの贈り物：街灯（建てる → 飾り）。"
 
+msgid "A happy customer"
+msgstr "うれしいお客さん"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "伝説のお客さまがいらっしゃいました：%s"
 
@@ -114,11 +120,20 @@ msgstr "苗は母屋そばの段々の果樹区画で育ち、実をつけ、何
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
 
+msgid "A town of friends"
+msgstr "仲間の町"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "黒田村長と十分ほど。メニューからもう一度見られます。"
 
 msgid "Aburaage"
 msgstr "油揚げ"
+
+msgid "Achievement: %s"
+msgstr "達成：%s"
+
+msgid "Achievements"
+msgstr "達成"
 
 msgid "After Akko has visited 5 times"
 msgstr "アッコが5回来たあと"
@@ -159,6 +174,9 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
+msgid "All the waters"
+msgstr "すべての水辺"
+
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
 
@@ -167,6 +185,9 @@ msgstr "アマビエ"
 
 msgid "An empty orchard plot"
 msgstr "空いた果樹の区画"
+
+msgid "An orchard"
+msgstr "果樹園"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰かまた建ててくれないかしら。"
@@ -251,6 +272,9 @@ msgstr "一番の売れ筋：まだなし"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "大きくて無口な、雑木林のやさしい大男。"
+
+msgid "Blessed"
+msgstr "祝福中"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "設計図モード (B)：無料で計画、あとで建てる"
@@ -341,6 +365,9 @@ msgstr "建物は動かせますが、しまえません。"
 
 msgid "Built"
 msgstr "建設済み"
+
+msgid "Bustling"
+msgstr "にぎわう"
 
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
@@ -570,6 +597,9 @@ msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。
 msgid "Dirt path"
 msgstr "土の道"
 
+msgid "Done"
+msgstr "達成済み"
+
 msgid "Done (G)"
 msgstr "終了 (G)"
 
@@ -614,6 +644,12 @@ msgstr "茶屋の夕方、月の夜"
 
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
+
+msgid "Everyone has come"
+msgstr "みんなが来た"
+
+msgid "Fair"
+msgstr "市"
 
 msgid "Fans and kites"
 msgstr "うちわと凧"
@@ -660,6 +696,9 @@ msgstr "にぎやか"
 msgid "Fields"
 msgstr "畑"
 
+msgid "Fifty orders"
+msgstr "注文50件"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "商い船の注文を2回こなす"
 
@@ -671,6 +710,12 @@ msgstr "注文に応える"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
+
+msgid "First harvest"
+msgstr "はじめての収穫"
+
+msgid "Fisher"
+msgstr "釣り人"
 
 msgid "Fishing"
 msgstr "釣り"
@@ -785,6 +830,12 @@ msgstr "砂利の庭"
 
 msgid "Green tea"
 msgstr "緑茶"
+
+msgid "Green thumb"
+msgstr "緑の指"
+
+msgid "Green-thumbed"
+msgstr "緑の手の"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
@@ -1050,6 +1101,9 @@ msgstr "提灯屋"
 msgid "Lantern string"
 msgstr "提灯の列"
 
+msgid "Lantern-lit"
+msgstr "灯りともる"
+
 msgid "Lanterns"
 msgstr "灯り"
 
@@ -1122,11 +1176,17 @@ msgstr "カエデ"
 msgid "Market"
 msgstr "市場"
 
+msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
+msgstr "今日は市の日！お客さんが増えます。30個売るとご褒美。"
+
 msgid "Market level"
 msgstr "市場レベル"
 
 msgid "Market level %d!"
 msgstr "市場レベル %d！"
+
+msgid "Market level 10"
+msgstr "市のレベル10"
 
 msgid "Masa"
 msgstr "政"
@@ -1280,6 +1340,9 @@ msgstr "新しい土地を開墾：畑が4つ増えました！"
 
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
+
+msgid "New title: %s"
+msgstr "新しい称号：%s"
 
 msgid "New to try:"
 msgstr "新しく試せるもの："
@@ -1494,6 +1557,9 @@ msgstr "実を摘む"
 msgid "Pick up and move (click a piece)"
 msgstr "持ち上げて移動（クリック）"
 
+msgid "Picturesque"
+msgstr "絵のような"
+
 msgid "Pieces (Tab)"
 msgstr "部品 (Tab)"
 
@@ -1545,6 +1611,9 @@ msgstr "焼き物屋台"
 msgid "Profit of the day"
 msgstr "今日の儲け"
 
+msgid "Prosperous"
+msgstr "繁盛"
+
 msgid "Purin"
 msgstr "プリン"
 
@@ -1563,11 +1632,11 @@ msgstr "雨水桶"
 msgid "Rainy nights more often"
 msgstr "雨の夜によく来る"
 
-msgid "Raise the town's atmosphere to 400"
-msgstr "町の雰囲気を400にする"
+msgid "Raise the town's atmosphere to 220"
+msgstr "町の雰囲気を220に"
 
-msgid "Raise the town's atmosphere to 900"
-msgstr "町の雰囲気を900にする"
+msgid "Raise the town's atmosphere to 450"
+msgstr "町の雰囲気を450に"
 
 msgid "Rare"
 msgstr "珍"
@@ -1623,6 +1692,9 @@ msgstr "陸"
 msgid "River nights"
 msgstr "川の夜"
 
+msgid "Riverside"
+msgstr "川辺の"
+
 msgid "Roadside shrine"
 msgstr "道端の祠"
 
@@ -1631,6 +1703,9 @@ msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所�
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "使い走り：売り子の注文を早く届けます。"
+
+msgid "Rush hour"
+msgstr "混雑時"
 
 msgid "Ryo"
 msgstr "亮"
@@ -1658,6 +1733,9 @@ msgstr "セーブしてタイトルへ"
 
 msgid "Sea bream"
 msgstr "鯛"
+
+msgid "Seaside"
+msgstr "海辺の"
 
 msgid "Seeds"
 msgstr "種"
@@ -1790,6 +1868,9 @@ msgstr "大豆"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
+
+msgid "Special ×2"
+msgstr "本日の品 ×2"
 
 msgid "Speed tip"
 msgstr "早さのチップ"
@@ -1950,6 +2031,12 @@ msgstr "焙じ茶工房"
 msgid "Tea stall"
 msgstr "お茶の屋台"
 
+msgid "Ten customers met"
+msgstr "お客さん10人"
+
+msgid "Ten thousand coins"
+msgstr "一万銭"
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
 
@@ -1964,6 +2051,9 @@ msgstr "灯守"
 
 msgid "The broken pier"
 msgstr "壊れた桟橋"
+
+msgid "The fair's prize: %s (stored in build mode)."
+msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
 
 msgid "The first stall"
 msgstr "最初の店"
@@ -2040,6 +2130,12 @@ msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹
 msgid "This week"
 msgstr "今週"
 
+msgid "Three sets"
+msgstr "セット3つ"
+
+msgid "Thriving"
+msgstr "栄える"
+
 msgid "Time of day"
 msgstr "時間帯"
 
@@ -2048,6 +2144,12 @@ msgstr "チップ"
 
 msgid "Tips"
 msgstr "チップ"
+
+msgid "Title: %s"
+msgstr "称号：%s"
+
+msgid "Today's special: %s sells for double."
+msgstr "本日の品：%sが2倍で売れます。"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -2196,6 +2298,9 @@ msgstr "ようこそ！まずは屋台から。「建てる」を開いて、門
 msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
 msgstr "よくできました。一日の終わりには、入ったお金と出たお金の記録が届きます。この市はもうあなたのものです。"
 
+msgid "Well-loved"
+msgstr "愛される"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -2267,6 +2372,9 @@ msgstr "看板に間違いがあったから、直しておきましたよ。ど
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "あなたのお菓子で力が出るよ！もうすぐ初めての場所なんだ。"
+
+msgid "Your title on the market gate: %s"
+msgstr "市の門の称号：%s"
 
 msgid "Yui"
 msgstr "結衣"

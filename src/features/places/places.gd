@@ -38,7 +38,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -117,6 +117,10 @@ func _ready() -> void:
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--extras-demo="):
+			var ed := ExtrasDemo.new()
+			add_child(ed)
+			ed.run.call_deferred(self, arg.trim_prefix("--extras-demo="))
 		if arg.begins_with("--waters-demo="):
 			var wd := WatersDemo.new()
 			add_child(wd)
@@ -225,6 +229,9 @@ func _open_menu() -> void:
 	hud.close_popups()
 	_menu = TitleOverlay.new()
 	_menu.in_game = true
+	_menu.achievements_pressed.connect(func() -> void:
+		_menu.queue_free()
+		play.open_achievements())
 	_menu.tutorial_pressed.connect(func() -> void:
 		_menu.queue_free()
 		start_tutorial())

@@ -110,6 +110,18 @@ func _ready() -> void:
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
+	_today = UiPanel.make(&"tag", Vector4(10, 4, 12, 4))  # (today's special, the fair, a blessing: D93)
+	_today.anchor_left = 1.0
+	_today.anchor_right = 1.0
+	_today.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_today.offset_right = -12
+	_today.offset_top = 122  # (under the top-right buttons: clear of the messages)
+	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_today)
+	_today_row = HBoxContainer.new()
+	_today_row.add_theme_constant_override(&"separation", 8)
+	_today.add_child(_today_row)
+	_today.visible = false
 	for side: int in [-1, 1]:  # (turn the view: these, right-drag sideways, or Q / E; all the way round)
 		var tb: Button = Icons.round_button("rotate", tr("Turn the view left (Q)") if side < 0 else tr("Turn the view right (E)"), 38.0)
 		if side < 0:
@@ -280,6 +292,25 @@ func _process(delta: float) -> void:
 
 
 ## The clock's words (period · time).
+var _today: UiPanel
+var _today_row: HBoxContainer
+var _today_key: String = ""
+
+
+## The day's extras under the clock: [[icon id, words]] (empty: hidden).
+func set_today(entries: Array) -> void:
+	var key: String = str(entries)
+	if key == _today_key:
+		return
+	_today_key = key
+	for c: Node in _today_row.get_children():
+		c.queue_free()
+	for e: Array in entries:
+		var a: HBoxContainer = Icons.amount(String(e[0]), String(e[1]), 22.0, UiPanel.TEXT)
+		_today_row.add_child(a)
+	_today.visible = not entries.is_empty()
+
+
 func set_clock(text: String) -> void:
 	if _clock != null:
 		_clock.text = text

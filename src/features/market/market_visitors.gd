@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 		return
 	_next_in -= delta
 	if _next_in <= 0.0:
-		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0)  # (atmosphere draws more)
+		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0) / _crowd()  # (atmosphere draws more)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null:
@@ -57,7 +57,17 @@ func _process(delta: float) -> void:
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	return clampi(2 + market.game.residents.size(), 2, 16)
+	return clampi(2 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
+
+
+## Rush hours and fair days bring crowds (D93).
+func _crowd() -> float:
+	var f: float = 1.0
+	if market.lighting != null and Extras.rush(market.lighting.hour()):
+		f *= Extras.RUSH_FACTOR
+	if market.game != null and Extras.is_fair(int(market.game.today.get("day", 0))):
+		f *= Extras.FAIR_FACTOR
+	return f
 
 
 ## A customer for now: spirits at night, humans by day, weighted by their tier's base share. By day, mostly the

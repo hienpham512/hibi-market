@@ -1125,6 +1125,9 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 	if not r.accepted or not is_instance_valid(c):
 		return
 	var name_text: String = tr(profile.character.display_name)
+	if bool(r.data.get("blessing", false)):  # (a Mythic spirit's favour: D93)
+		_sound(&"fanfare")
+		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
 		p.float_text(c.position + Vector3(0, 2.1, 0), tr("Tip") + " +%d" % int(r.data.tip), Color(1.0, 0.85, 0.4))
 	var gift := String(r.data.gift)
@@ -1257,6 +1260,7 @@ func _process(delta: float) -> void:
 	if _tick <= 0.0:
 		_tick = 4.0
 		_check_day()
+		_extras_tick()
 		_staff_work()
 		_refill_orders()
 		_helpers_restock()
@@ -1588,6 +1592,7 @@ func _check_day() -> void:
 	var key: int = DayRecord.day_key(GameClock.total_minutes())
 	if game.today.is_empty():
 		game.today = DayRecord.fresh(key)
+		_start_day()
 		return
 	if key > int(game.today.day) and not game.tutorial_active:
 		close_day(key)
@@ -1598,6 +1603,7 @@ func close_day(next_day: int) -> void:
 	if not game.staff.is_empty():  # (the day's wages, on its record)
 		await Backend.submit(BackendRequest.new(&"pay_wages", {}))
 	var done: Dictionary = game.close_day(next_day)
+	_start_day()
 	game.save_game()
 	var scroll := DayRecordScroll.new()
 	scroll.record = done
@@ -2580,3 +2586,77 @@ func _open_water(water: String) -> void:
 		_sound(&"fanfare")
 		close_window()
 		hud.toast(tr("%s is open!") % tr(String(WATER_NAMES[water])))
+
+
+# --- extras (game-flow.md v3 section 13; D93) -------------------------------------------------------------------------
+
+## A new day: its special (a good that sells for double) and, every 7th day, the market fair.
+func _start_day() -> void:
+	var day: int = int(game.today.get("day", 0))
+	game.today["special"] = Extras.special_for(game, day)
+	var item: ItemData = game.items.get(StringName(String(game.today.special))) as ItemData
+	if item != null:
+		hud.toast(tr("Today's special: %s sells for double.") % tr(item.display_name))
+	if Extras.is_fair(day):
+		hud.toast(tr("Market fair today! More customers come; sell 30 goods for the fair's prize."))
+
+
+func _extras_tick() -> void:
+	var entries: Array = []
+	var special := String(game.today.get("special", ""))
+	if not special.is_empty():
+		entries.append([special, tr("Special ×2")])
+	var day: int = int(game.today.get("day", 0))
+	if Extras.is_fair(day):
+		var sold: int = DayRecord.total(game.today.get("sold", {}))
+		entries.append(["lantern", tr("Fair") + " %d/%d" % [mini(sold, Extras.FAIR_PRIZE_SALES), Extras.FAIR_PRIZE_SALES]])
+		if sold >= Extras.FAIR_PRIZE_SALES and not game.fair_prizes.has(day):
+			_claim_fair_prize()
+	if Extras.blessed(game):
+		entries.append(["kitsunebi", tr("Blessed")])
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.lighting != null and Extras.rush(market.lighting.hour()):
+		entries.append(["person", tr("Rush hour")])
+	hud.set_today(entries)
+	for a: Array in Extras.ACHIEVEMENTS:
+		if not game.achievements.has(String(a[0])):
+			var p: Vector2i = Extras.progress(game, a)
+			if p.x >= p.y:
+				_earn(a)
+				break
+
+
+func _claim_fair_prize() -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"fair_prize", {}))
+	if r.accepted:
+		_sound(&"fanfare")
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(r.data.gift))
+		hud.toast(tr("The fair's prize: %s (stored in build mode).") % (tr(d.display_name) if d != null else ""))
+
+
+func _earn(a: Array) -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"earn_achievement", {"id": String(a[0])}))
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	var t := String(r.data.title)
+	hud.toast(tr("Achievement: %s") % tr(String(a[1])) + ("  ·  " + tr("New title: %s") % tr(t) if not t.is_empty() else ""))
+	if not t.is_empty():
+		places._show_names()
+
+
+func open_achievements() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Achievements") + "  %d/%d" % [game.achievements.size(), Extras.ACHIEVEMENTS.size()]
+	w.tabs = [["star", tr("Achievements"), _achievements_tab]]
+	open_window(w)
+
+
+func _achievements_tab(w: CatalogWindow) -> void:
+	for a: Array in Extras.ACHIEVEMENTS:
+		var done: bool = game.achievements.has(String(a[0]))
+		var p: Vector2i = Extras.progress(game, a)
+		var sub: String = (tr("Title: %s") % tr(String(a[2])) if not String(a[2]).is_empty() else tr("Done")) if done else "%d/%d" % [p.x, p.y]
+		w.card("star" if done else "goals", tr(String(a[1])), sub, done, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
+	var t: String = Extras.title(game)
+	w.note(tr("Your title on the market gate: %s") % (tr(t) if not t.is_empty() else "—"))

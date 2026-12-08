@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"c8_atmosphere"
 order = 23
-text = "Raise the town's atmosphere to 900"
+text = "Raise the town's atmosphere to 450"
 kind = &"atmosphere"
-target = 900
+target = 450
 coins = 500
 fox = 20
 xp = 40

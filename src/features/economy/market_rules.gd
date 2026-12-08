@@ -46,7 +46,8 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
-	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water"]:
+	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
+			&"fair_prize", &"earn_achievement"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -100,6 +101,8 @@ static func growth(state: GameState, field: String) -> float:
 	if crop == null:
 		return 1.0
 	var seconds: float = 4.0 if state.tutorial_active else float(crop.grow_seconds)  # (the tutorial: seconds)
+	if Extras.blessed(state):  # (a Mythic spirit's favour: D93)
+		seconds /= Extras.BLESSING_GROWTH
 	return clampf(float(state.now() - int(f.planted_at)) / seconds, 0.0, 1.0)
 
 
@@ -243,6 +246,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		game.fox_today += paid
 	else:
 		paid = maxi(1, int(round(item.price * spend)))
+		if String(game.today.get("special", "")) == key:  # (today's special sells for double: D93)
+			paid *= 2
 		game.coins += paid
 		game.earn("sales", paid)
 		game.earned_today += paid
@@ -1144,6 +1149,9 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 	rng.seed = hash(who + str(game.now()))
 	var out := _ok()
 	out.data = {"tip": 0, "gift": "", "count": 0}
+	if int(profile.tier.tier) == RarityTier.Tier.MYTHIC and not Extras.blessed(game):  # (a happy Mythic spirit's favour: D93)
+		game.blessing_until = game.now() + Extras.BLESSING_SECONDS
+		out.data["blessing"] = true
 	if rng.randf() < profile.tier.tip_chance:
 		var tip: int = int(round(8 * profile.tier.spend_multiplier)) + rng.randi_range(0, 6)
 		if profile.night:
@@ -1208,7 +1216,8 @@ func _open_water(r: BackendRequest) -> BackendResult:
 static func fish_left(state: GameState, spot: String, water: String) -> int:
 	if not state.fished.has(spot):
 		return 0
-	return maxi(0, int(state.fished[spot]) + int(FISH_SECONDS.get(water, 300)) - state.now())
+	var rest: int = int(FISH_SECONDS.get(water, 300)) / (2 if Extras.blessed(state) else 1)
+	return maxi(0, int(state.fished[spot]) + rest - state.now())
 
 
 ## A catch from an open water's spot: 1–2 of what lives there (the rules choose), XP; the spot rests.
@@ -1241,3 +1250,38 @@ func _fish(r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"item": String(catch.id), "count": n}
 	return out
+
+
+# --- extras: the fair's prize, achievements (D93) -----------------------------------------------------------------------
+
+## A fair day's prize: once 30 goods sold that day, a fair-only decoration (once a fair).
+func _fair_prize(_r: BackendRequest) -> BackendResult:
+	var day: int = int(game.today.get("day", 0))
+	if not Extras.is_fair(day) or game.fair_prizes.has(day):
+		return _no(&"bad_request")
+	if DayRecord.total(game.today.get("sold", {})) < Extras.FAIR_PRIZE_SALES:
+		return _no(&"not_ready")
+	game.fair_prizes.append(day)
+	game.build_inventory[Extras.FAIR_PRIZE] = int(game.build_inventory.get(Extras.FAIR_PRIZE, 0)) + 1
+	game.add_xp(20)
+	var out := _ok()
+	out.data = {"gift": Extras.FAIR_PRIZE}
+	return out
+
+
+func _earn_achievement(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	if game.achievements.has(id):
+		return _no(&"bad_request")
+	for a: Array in Extras.ACHIEVEMENTS:
+		if String(a[0]) == id:
+			var p: Vector2i = Extras.progress(game, a)
+			if p.x < p.y:
+				return _no(&"not_ready")
+			game.achievements.append(id)
+			game.add_xp(25)
+			game.fox += 3
+			var out := _ok()
+			out.data = {"title": String(a[2])}
+			return out
+	return _no(&"bad_request")

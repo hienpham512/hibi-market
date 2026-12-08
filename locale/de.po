@@ -54,6 +54,9 @@ msgstr "%s freut sich!"
 msgid "%s is open!"
 msgstr "%s ist offen!"
 
+msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
+msgstr "%s ist so glücklich, dass er den Hof segnet: Bis zum Morgen wächst alles schneller und die Fische beißen früher."
+
 msgid "%s joins and starts work."
 msgstr "%s kommt dazu und legt los."
 
@@ -99,6 +102,9 @@ msgstr "Ein Geschenk von %s: eine Schneelaterne zum Aufstellen (Lager)."
 msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
 msgstr "Ein Geschenk von Kuroda: eine Straßenlaterne (Bauen, Dekorationen)."
 
+msgid "A happy customer"
+msgstr "Ein glücklicher Kunde"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Ein legendärer Gast ist da: %s"
 
@@ -114,11 +120,20 @@ msgstr "Ein Setzling wächst im Obstgarten beim Bauernhaus; er trägt Früchte, 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Wieder ein Süßwarenladen! Ich bin Momo. Ich halte die Regale voll mit deinen Leckereien."
 
+msgid "A town of friends"
+msgstr "Eine Stadt voller Freunde"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Etwa zehn Minuten mit Dorfvorsteher Kuroda. Im Menü wiederholbar."
 
 msgid "Aburaage"
 msgstr "Aburaage"
+
+msgid "Achievement: %s"
+msgstr "Erfolg: %s"
+
+msgid "Achievements"
+msgstr "Erfolge"
 
 msgid "After Akko has visited 5 times"
 msgstr "Nachdem Akko fünfmal da war"
@@ -159,6 +174,9 @@ msgstr "Alle Bestellplätze sind voll: liefere zuerst eine."
 msgid "All other stalls"
 msgstr "Alle anderen Stände"
 
+msgid "All the waters"
+msgstr "Alle Gewässer"
+
 msgid "Already at its highest level."
 msgstr "Schon auf der höchsten Stufe."
 
@@ -167,6 +185,9 @@ msgstr "Amabie"
 
 msgid "An empty orchard plot"
 msgstr "Ein leeres Obstbeet"
+
+msgid "An orchard"
+msgstr "Ein Obstgarten"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Und das leere Grundstück neben mir, wo der Süßwarenladen war... jemand sollte ihn wieder bauen."
@@ -251,6 +272,9 @@ msgstr "Bestseller: noch keiner"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Groß, still, sanfter Riese des Wäldchens."
+
+msgid "Blessed"
+msgstr "Gesegnet"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Planmodus (B): kostenlos planen, später bauen"
@@ -341,6 +365,9 @@ msgstr "Gebäude kann man versetzen, aber nicht einlagern."
 
 msgid "Built"
 msgstr "Gebaut"
+
+msgid "Bustling"
+msgstr "Belebt"
 
 msgid "Buy and clear the land"
 msgstr "Land kaufen und roden"
@@ -570,6 +597,9 @@ msgstr "Hast du gehört? Die Tempelglocke hat letzte Nacht von selbst geläutet.
 msgid "Dirt path"
 msgstr "Erdweg"
 
+msgid "Done"
+msgstr "Erledigt"
+
 msgid "Done (G)"
 msgstr "Fertig (G)"
 
@@ -614,6 +644,12 @@ msgstr "Abends im Teehaus, Mondnächte"
 
 msgid "Evenings near the bridge"
 msgstr "Abends an der Brücke"
+
+msgid "Everyone has come"
+msgstr "Alle waren da"
+
+msgid "Fair"
+msgstr "Markt-Fest"
 
 msgid "Fans and kites"
 msgstr "Fächer und Drachen"
@@ -660,6 +696,9 @@ msgstr "Festlich"
 msgid "Fields"
 msgstr "Felder"
 
+msgid "Fifty orders"
+msgstr "Fünfzig Bestellungen"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "Erfülle 2 Händlerboot-Aufträge"
 
@@ -671,6 +710,12 @@ msgstr "Auftrag erfüllen"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Gute Waren, gute Leute. Ich komme jede Woche wieder!"
+
+msgid "First harvest"
+msgstr "Erste Ernte"
+
+msgid "Fisher"
+msgstr "Angler"
 
 msgid "Fishing"
 msgstr "Angeln"
@@ -785,6 +830,12 @@ msgstr "Kiesgarten"
 
 msgid "Green tea"
 msgstr "Grüner Tee"
+
+msgid "Green thumb"
+msgstr "Grüner Daumen"
+
+msgid "Green-thumbed"
+msgstr "mit grünem Daumen"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Bau Tee an und röste ihn auf dem Hof, dann öffne ich das Teehaus wieder."
@@ -1050,6 +1101,9 @@ msgstr "Laternenladen"
 msgid "Lantern string"
 msgstr "Laternenkette"
 
+msgid "Lantern-lit"
+msgstr "laternenhell"
+
 msgid "Lanterns"
 msgstr "Laternen"
 
@@ -1122,11 +1176,17 @@ msgstr "Ahornbaum"
 msgid "Market"
 msgstr "Markt"
 
+msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
+msgstr "Heute ist Markt-Fest! Mehr Kunden; verkaufe 30 Waren für den Preis."
+
 msgid "Market level"
 msgstr "Marktstufe"
 
 msgid "Market level %d!"
 msgstr "Marktstufe %d!"
+
+msgid "Market level 10"
+msgstr "Marktstufe 10"
 
 msgid "Masa"
 msgstr "Masa"
@@ -1280,6 +1340,9 @@ msgstr "Neues Land gerodet: 4 Felder mehr!"
 
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
+
+msgid "New title: %s"
+msgstr "Neuer Titel: %s"
 
 msgid "New to try:"
 msgstr "Neu zum Ausprobieren:"
@@ -1494,6 +1557,9 @@ msgstr "Früchte pflücken"
 msgid "Pick up and move (click a piece)"
 msgstr "Aufheben und bewegen (anklicken)"
 
+msgid "Picturesque"
+msgstr "malerisch"
+
 msgid "Pieces (Tab)"
 msgstr "Teile (Tab)"
 
@@ -1545,6 +1611,9 @@ msgstr "Töpferstand"
 msgid "Profit of the day"
 msgstr "Gewinn des Tages"
 
+msgid "Prosperous"
+msgstr "wohlhabend"
+
 msgid "Purin"
 msgstr "Purin"
 
@@ -1563,11 +1632,11 @@ msgstr "Regentonne"
 msgid "Rainy nights more often"
 msgstr "Öfter in Regennächten"
 
-msgid "Raise the town's atmosphere to 400"
-msgstr "Bring die Atmosphäre der Stadt auf 400"
+msgid "Raise the town's atmosphere to 220"
+msgstr "Bring die Atmosphäre der Stadt auf 220"
 
-msgid "Raise the town's atmosphere to 900"
-msgstr "Bring die Atmosphäre der Stadt auf 900"
+msgid "Raise the town's atmosphere to 450"
+msgstr "Bring die Atmosphäre der Stadt auf 450"
 
 msgid "Rare"
 msgstr "Selten"
@@ -1623,6 +1692,9 @@ msgstr "Riku"
 msgid "River nights"
 msgstr "Nächte am Fluss"
 
+msgid "Riverside"
+msgstr "am Fluss"
+
 msgid "Roadside shrine"
 msgstr "Wegschrein"
 
@@ -1631,6 +1703,9 @@ msgstr "Platz: %d von %d. Holz, Bambus und Stein gibt es an den Sammelstellen am
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "Macht Botengänge: liefert die Bestellungen der Verkäufer schneller."
+
+msgid "Rush hour"
+msgstr "Stoßzeit"
 
 msgid "Ryo"
 msgstr "Ryo"
@@ -1658,6 +1733,9 @@ msgstr "Speichern und zum Titel"
 
 msgid "Sea bream"
 msgstr "Seebrasse"
+
+msgid "Seaside"
+msgstr "am Meer"
 
 msgid "Seeds"
 msgstr "Saatgut"
@@ -1790,6 +1868,9 @@ msgstr "Sojabohnen"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "Ausgewählten rufen (oder Doppelklick)"
+
+msgid "Special ×2"
+msgstr "Spezial ×2"
 
 msgid "Speed tip"
 msgstr "Trinkgeld fürs Tempo"
@@ -1950,6 +2031,12 @@ msgstr "Teerösterei"
 msgid "Tea stall"
 msgstr "Teestand"
 
+msgid "Ten customers met"
+msgstr "Zehn Kunden getroffen"
+
+msgid "Ten thousand coins"
+msgstr "Zehntausend Münzen"
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Dieser Laden hat alle Verkäufer, die er fassen kann: verbessern für mehr."
 
@@ -1964,6 +2051,9 @@ msgstr "Der Laternenfährmann"
 
 msgid "The broken pier"
 msgstr "Der kaputte Steg"
+
+msgid "The fair's prize: %s (stored in build mode)."
+msgstr "Der Preis des Fests: %s (im Baumodus gelagert)."
 
 msgid "The first stall"
 msgstr "Der erste Stand"
@@ -2040,6 +2130,12 @@ msgstr "Dieser Tee... meine verstorbene Frau hat ihn genau so gemacht."
 msgid "This week"
 msgstr "Diese Woche"
 
+msgid "Three sets"
+msgstr "Drei Sets"
+
+msgid "Thriving"
+msgstr "blühend"
+
 msgid "Time of day"
 msgstr "Tageszeit"
 
@@ -2048,6 +2144,12 @@ msgstr "Trinkgeld"
 
 msgid "Tips"
 msgstr "Trinkgeld"
+
+msgid "Title: %s"
+msgstr "Titel: %s"
+
+msgid "Today's special: %s sells for double."
+msgstr "Spezial des Tages: %s bringt das Doppelte."
 
 msgid "Tofu"
 msgstr "Tofu"
@@ -2196,6 +2298,9 @@ msgstr "Willkommen! Zuerst ein Stand. Öffne Bauen und stell den Gemüsestand an
 msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
 msgstr "Gut gemacht. Jeder Tag endet mit einer Übersicht über Ein- und Ausgaben. Der Markt gehört jetzt dir."
 
+msgid "Well-loved"
+msgstr "beliebt"
+
 msgid "Wheat"
 msgstr "Weizen"
 
@@ -2267,6 +2372,9 @@ msgstr "Dein Schild hatte einen Fehler. Ich habe ihn verbessert. Gern geschehen.
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "Deine Süßigkeiten geben mir Kraft! Mein erstes Turnier steht bevor."
+
+msgid "Your title on the market gate: %s"
+msgstr "Dein Titel am Markttor: %s"
 
 msgid "Yui"
 msgstr "Yui"

@@ -54,6 +54,9 @@ msgstr "%s很开心！"
 msgid "%s is open!"
 msgstr "%s开放了！"
 
+msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
+msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
+
 msgid "%s joins and starts work."
 msgstr "%s加入了，开始工作。"
 
@@ -99,6 +102,9 @@ msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
 msgstr "黑田送的礼物：一盏街灯（建造 → 装饰）。"
 
+msgid "A happy customer"
+msgstr "开心的客人"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
 
@@ -114,11 +120,20 @@ msgstr "树苗种在农舍旁梯田的果园地块上；结果后会一次又一
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
+msgid "A town of friends"
+msgstr "朋友之镇"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "和黑田村长一起约十分钟。可以在菜单中重玩。"
 
 msgid "Aburaage"
 msgstr "油豆腐皮"
+
+msgid "Achievement: %s"
+msgstr "成就：%s"
+
+msgid "Achievements"
+msgstr "成就"
 
 msgid "After Akko has visited 5 times"
 msgstr "阿赤来访5次之后"
@@ -159,6 +174,9 @@ msgstr "订单栏已满：先交付一个吧。"
 msgid "All other stalls"
 msgstr "其他所有摊位"
 
+msgid "All the waters"
+msgstr "所有水域"
+
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
 
@@ -167,6 +185,9 @@ msgstr "阿玛比埃"
 
 msgid "An empty orchard plot"
 msgstr "空的果园地块"
+
+msgid "An orchard"
+msgstr "果园"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新建起来就好了。"
@@ -251,6 +272,9 @@ msgstr "最畅销：暂无"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "高大沉默、温柔的林中巨人。"
+
+msgid "Blessed"
+msgstr "受到祝福"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
@@ -341,6 +365,9 @@ msgstr "建筑可以移动，但不能收起。"
 
 msgid "Built"
 msgstr "已建"
+
+msgid "Bustling"
+msgstr "热闹的"
 
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
@@ -570,6 +597,9 @@ msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
 msgid "Dirt path"
 msgstr "土路"
 
+msgid "Done"
+msgstr "已完成"
+
 msgid "Done (G)"
 msgstr "完成 (G)"
 
@@ -614,6 +644,12 @@ msgstr "茶屋的傍晚，月夜"
 
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
+
+msgid "Everyone has come"
+msgstr "大家都来过了"
+
+msgid "Fair"
+msgstr "集市"
 
 msgid "Fans and kites"
 msgstr "团扇与风筝"
@@ -660,6 +696,9 @@ msgstr "喜庆"
 msgid "Fields"
 msgstr "田地"
 
+msgid "Fifty orders"
+msgstr "五十个订单"
+
 msgid "Fill 2 merchant boat orders"
 msgstr "完成 2 个商船订单"
 
@@ -671,6 +710,12 @@ msgstr "完成订单"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
+
+msgid "First harvest"
+msgstr "第一次收获"
+
+msgid "Fisher"
+msgstr "钓鱼人"
 
 msgid "Fishing"
 msgstr "钓鱼"
@@ -785,6 +830,12 @@ msgstr "碎石庭园"
 
 msgid "Green tea"
 msgstr "绿茶"
+
+msgid "Green thumb"
+msgstr "绿手指"
+
+msgid "Green-thumbed"
+msgstr "妙手的"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
@@ -1050,6 +1101,9 @@ msgstr "灯笼店"
 msgid "Lantern string"
 msgstr "灯笼串"
 
+msgid "Lantern-lit"
+msgstr "灯火通明的"
+
 msgid "Lanterns"
 msgstr "灯笼"
 
@@ -1122,11 +1176,17 @@ msgstr "枫树"
 msgid "Market"
 msgstr "市集"
 
+msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
+msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
+
 msgid "Market level"
 msgstr "市集等级"
 
 msgid "Market level %d!"
 msgstr "市集等级 %d！"
+
+msgid "Market level 10"
+msgstr "市集等级 10"
 
 msgid "Masa"
 msgstr "政"
@@ -1280,6 +1340,9 @@ msgstr "开垦了新土地：多了 4 块田！"
 
 msgid "New land! The market can grow here."
 msgstr "新土地！市集可以在这里扩展了。"
+
+msgid "New title: %s"
+msgstr "新称号：%s"
 
 msgid "New to try:"
 msgstr "新解锁："
@@ -1494,6 +1557,9 @@ msgstr "摘果实"
 msgid "Pick up and move (click a piece)"
 msgstr "拿起并移动（点击物件）"
 
+msgid "Picturesque"
+msgstr "如画的"
+
 msgid "Pieces (Tab)"
 msgstr "物件 (Tab)"
 
@@ -1545,6 +1611,9 @@ msgstr "陶器摊"
 msgid "Profit of the day"
 msgstr "今日利润"
 
+msgid "Prosperous"
+msgstr "繁荣的"
+
 msgid "Purin"
 msgstr "布丁"
 
@@ -1563,11 +1632,11 @@ msgstr "雨水桶"
 msgid "Rainy nights more often"
 msgstr "雨夜更常来"
 
-msgid "Raise the town's atmosphere to 400"
-msgstr "将小镇氛围提升到 400"
+msgid "Raise the town's atmosphere to 220"
+msgstr "将城镇氛围提升到 220"
 
-msgid "Raise the town's atmosphere to 900"
-msgstr "将小镇氛围提升到 900"
+msgid "Raise the town's atmosphere to 450"
+msgstr "将城镇氛围提升到 450"
 
 msgid "Rare"
 msgstr "稀有"
@@ -1623,6 +1692,9 @@ msgstr "陆"
 msgid "River nights"
 msgstr "河边的夜晚"
 
+msgid "Riverside"
+msgstr "河畔的"
+
 msgid "Roadside shrine"
 msgstr "路边小祠"
 
@@ -1631,6 +1703,9 @@ msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集�
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "跑腿：更快交付店员的订单。"
+
+msgid "Rush hour"
+msgstr "高峰时段"
 
 msgid "Ryo"
 msgstr "亮"
@@ -1658,6 +1733,9 @@ msgstr "保存并返回标题"
 
 msgid "Sea bream"
 msgstr "鲷鱼"
+
+msgid "Seaside"
+msgstr "海边的"
 
 msgid "Seeds"
 msgstr "种子"
@@ -1790,6 +1868,9 @@ msgstr "大豆"
 
 msgid "Spawn the selected (or double-click)"
 msgstr "召唤所选客人（或双击）"
+
+msgid "Special ×2"
+msgstr "特价 ×2"
 
 msgid "Speed tip"
 msgstr "快速小费"
@@ -1950,6 +2031,12 @@ msgstr "焙茶坊"
 msgid "Tea stall"
 msgstr "茶摊"
 
+msgid "Ten customers met"
+msgstr "结识十位客人"
+
+msgid "Ten thousand coins"
+msgstr "一万銭"
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
 
@@ -1964,6 +2051,9 @@ msgstr "灯守"
 
 msgid "The broken pier"
 msgstr "破旧的码头"
+
+msgid "The fair's prize: %s (stored in build mode)."
+msgstr "集市奖品：%s（已存放在建造模式中）。"
 
 msgid "The first stall"
 msgstr "第一家铺子"
@@ -2040,6 +2130,12 @@ msgstr "这茶……我过世的妻子就是这样泡的。"
 msgid "This week"
 msgstr "本周"
 
+msgid "Three sets"
+msgstr "三套装饰"
+
+msgid "Thriving"
+msgstr "兴旺的"
+
 msgid "Time of day"
 msgstr "时段"
 
@@ -2048,6 +2144,12 @@ msgstr "小费"
 
 msgid "Tips"
 msgstr "小费"
+
+msgid "Title: %s"
+msgstr "称号：%s"
+
+msgid "Today's special: %s sells for double."
+msgstr "今日特价：%s 售价翻倍。"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -2196,6 +2298,9 @@ msgstr "欢迎！先建一个摊位。打开\"建造\"，把菜摊放在大门�
 msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
 msgstr "做得好。每天结束时会收到收支记录。现在市集是你的了。"
 
+msgid "Well-loved"
+msgstr "深受喜爱的"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -2267,6 +2372,9 @@ msgstr "你的招牌有个错字，我帮你改好了。不客气。"
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "你的点心给了我力量！我的第一场比赛快到了。"
+
+msgid "Your title on the market gate: %s"
+msgstr "市集大门上的称号：%s"
 
 msgid "Yui"
 msgstr "结衣"
