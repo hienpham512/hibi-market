@@ -891,3 +891,44 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
 Nori onigiri (2 rice + 1 nori, the sweets kitchen, level 12, 40銭) and clam miso soup (2 shijimi + 1 soybeans, the tofu
 press, level 8, 70銭): the waters' catch now feeds the workshops and the market (sweets and tofu stores). More dishes
 (grilled ayu, eel bowl, sushi…) wait for their own workshops (the grill, the sushi bench: game-flow 9).
+
+## D95 — Trees redrawn after the owner's painted reference (8 Dec)
+The owner disliked D88's smooth puffs and sent a painted tree (soft clumps of small pointed leaves, sunny yellow-green
+on top, deep blue-green underneath, a twisting trunk with roots on a mossy island): "make it like it, like Hay Day's
+decoration art". Every tree is rebuilt (`tools/blender/soft_trees.py`, same file names, so every place gets them):
+- **The crown:** soft clumps, each a small dark lumpy body under a shell of painted leaf-cluster cards
+  (`tools/paint/leaf_cards.py`: leaves, blossoms, pine needles, willow strands, in light greys) that always face the
+  camera, so the crown's edge is all leaf tips from any side.
+- **Colour from vertex colours:** each clump sunny on top and deep underneath, the crown lighter toward its top.
+- **The trunk and foot:** a chunky trunk swept along a curve, twisting, flaring into roots that grip a mossy mound.
+  The willow stands on an island in a ring of water, like the reference.
+- **New material flags** (`ToonMaterials`):
+  - `__vcol` multiplies the colour by the vertex colours.
+  - `__bill` makes a camera-facing card: its four corners sit at its centre and UV2 holds their offsets. The toon
+    shader turns the card to the camera and nudges it toward the camera by its size, so it lies over the clump's body.
+  - `__plant` gives the cool plant shadow.
+- **Shadows and import settings:** the cards cast no shadow (the bodies cast the crown's shadow; card shadows
+  streaked). The trees' imports turn off LOD generation (Godot's LODs merged the tiny card quads away) and mesh
+  compression.
+- The far forests (`WorldForest`) are unchanged; they're thousands of distant trees drawn in bulk.
+
+Screenshots: `docs/screenshots/art/trees_v2/` (`compare_d88_vs_d95.jpg`).
+
+## D96 — The owner's playtest notes of 8 Dec
+- **The storehouse holds 1000 to start** (was 100: "too small, can not do anything"). Each upgrade adds 250; the rice
+  bale helper adds 100 a level.
+- **A new game starts with 1000 coins** (was 120: "too little money"), seeds for 12 daikon, 8 rice and 8 cabbage, and
+  10 rice and 6 daikon in the storehouse.
+- **Buildings place anywhere** ("why does it need the tiles? just place it normally"). A shop whose front touches no
+  path is no longer refused. A free dirt path is laid from its front to the town's paths (shortest way over free land,
+  at most 24 tiles: `MarketGrid.route_to_road`). Its cells show while placing, so customers still reach it. Blueprints
+  and moving work the same way. If there is no way through, it is placed anyway (it glows red on the overlay).
+  Undoing the building leaves its path.
+- **"Ready" markers stay at any zoom:** crops to harvest, goods made and fruit to pick. Customers' markers still fade
+  far away.
+- **Goal guides:** clicking a goal on the HUD opens the goals window, built like build mode's catalogue: the open
+  goals as tabs down the left. The chosen goal shows its progress, its reward, "How to do it" step by step (a picture
+  and a line each: `GoalGuide`), Go to the farm or market, and Claim.
+- Goal and story words changed to match: "Build the sweets store" and "Build houses wherever you like".
+
+Screenshots: `docs/screenshots/playtest_fixes/`.

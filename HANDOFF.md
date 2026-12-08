@@ -1,3 +1,8 @@
+> **8 Dec morning:** the owner's playtest notes and new trees (D95, D96) are on `feature/playtest-fixes-trees` (on top of
+> `feature/v3-dishes-from-the-catch`, which has the whole night's v3 work): goal guides, buildings placed anywhere
+> (their path laid by itself), 1000 coins and a 1000-room storehouse to start, ready markers at any zoom, every tree
+> redrawn after the owner's painted reference. `docs/progress/playtest-fixes-trees.md`. Nothing merged or pushed.
+
 > **8 Dec night:** the whole v3 plan is built through phase 8 on a chain of branches (newest:
 > `feature/v3-phase8-story-extras`); see `docs/progress/night-2026-12-08.md` for every branch, decision (D87–D93) and
 > screenshot folder. Nothing merged or pushed.
