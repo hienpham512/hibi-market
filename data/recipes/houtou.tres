@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"houtou"
+workshop = &"noodle_stall"
+inputs = {"wheat": 2, "kabocha": 1, "daikon": 1}
+output = &"houtou"
+seconds = 260
+unlock_level = 8
+output_count = 1

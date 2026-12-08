@@ -1185,6 +1185,9 @@ msgstr "我是山丘神社的茜。小镇又有生气了。"
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "我是浩！我在田里帮忙。点击田地种下，成熟了再来收。"
 
+msgid "Iburigakko"
+msgstr "烟熏腌萝卜"
+
 msgid "Ichi"
 msgstr "独眼小僧"
 
@@ -1248,6 +1251,9 @@ msgstr "洒水壶"
 msgid "Kabocha"
 msgstr "南瓜"
 
+msgid "Kabocha hōtō"
+msgstr "南瓜馎饦面"
+
 msgid "Kago"
 msgstr "篮子"
 
@@ -1298,6 +1304,9 @@ msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
 
 msgid "Kitsune statues help"
 msgstr "狐狸像有帮助"
+
+msgid "Kitsune udon"
+msgstr "狐狸乌冬面"
 
 msgid "Kitsunebi"
 msgstr "狐火"
@@ -1655,6 +1664,9 @@ msgstr "面馆"
 
 msgid "Noodle shop"
 msgstr "面馆"
+
+msgid "Noodle stall"
+msgstr "面摊"
 
 msgid "Noon (lunch break)"
 msgstr "中午（午休）"
@@ -2178,6 +2190,18 @@ msgstr "小石灯笼"
 msgid "Small tree"
 msgstr "小树"
 
+msgid "Smoked ayu"
+msgstr "烟熏香鱼"
+
+msgid "Smoked carp"
+msgstr "烟熏鲤鱼"
+
+msgid "Smoked eggs"
+msgstr "烟熏蛋"
+
+msgid "Smokehouse"
+msgstr "熏制小屋"
+
 msgid "Snow"
 msgstr "雪"
 
@@ -2610,6 +2634,9 @@ msgstr "旅人之日（渡船）"
 msgid "Trees"
 msgstr "树木"
 
+msgid "Tsukimi udon"
+msgstr "月见乌冬面"
+
 msgid "Tsukumogami"
 msgstr "付丧神"
 
@@ -2633,6 +2660,9 @@ msgstr "教程"
 
 msgid "Tōrō"
 msgstr "石灯笼"
+
+msgid "Udon"
+msgstr "乌冬面"
 
 msgid "Umbrella shop"
 msgstr "伞铺"

@@ -53,9 +53,12 @@ func _ready() -> void:
 
 func _run() -> void:
 	var folder: String = ProjectSettings.globalize_path(OUT)
+	var only: PackedStringArray = []  # (--only=a,b: just those pictures)
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--icon-out="):
 			folder = arg.trim_prefix("--icon-out=")
+		elif arg.begins_with("--only="):
+			only = arg.trim_prefix("--only=").split(",", false)
 	DirAccess.make_dir_recursive_absolute(folder)
 	_lighting.apply_now()
 	var jobs: Array = []  # [model path, picture name]
@@ -74,6 +77,8 @@ func _run() -> void:
 			jobs.append([t.levels[0], "town_" + String(t.id)])
 	jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
 	for job: Array in jobs:
+		if not only.is_empty() and not only.has(String(job[1])):
+			continue
 		if not ResourceLoader.exists(String(job[0])):
 			continue
 		var scene := load(String(job[0])) as PackedScene

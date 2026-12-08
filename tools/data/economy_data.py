@@ -50,6 +50,14 @@ PRODUCTS = [
     ("ayu_zushi", "Ayu sushi", 80, (0.70, 0.74, 0.72), 5, "fish"),
     ("tai_nigiri", "Sea bream nigiri", 110, (0.96, 0.66, 0.58), 7, "fish"),
     ("norimaki", "Norimaki", 70, (0.20, 0.30, 0.22), 6, "fish"),
+    ("udon", "Udon", 80, (0.97, 0.93, 0.82), 5, "tofu"),                    # the noodle stall's (D101)
+    ("tsukimi_udon", "Tsukimi udon", 110, (0.98, 0.86, 0.50), 6, "tofu"),
+    ("kitsune_udon", "Kitsune udon", 190, (0.88, 0.66, 0.34), 8, "tofu"),
+    ("houtou", "Kabocha hōtō", 150, (0.86, 0.62, 0.30), 8, "tofu"),
+    ("iburigakko", "Iburigakko", 45, (0.70, 0.50, 0.28), 5, "fish"),        # the smokehouse's (D101)
+    ("kunsei_tamago", "Smoked eggs", 60, (0.72, 0.50, 0.30), 5, "fish"),
+    ("smoked_ayu", "Smoked ayu", 65, (0.62, 0.42, 0.24), 6, "fish"),
+    ("smoked_carp", "Smoked carp", 85, (0.70, 0.40, 0.22), 8, "fish"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -101,7 +109,15 @@ RECIPES = [
     ("inari", "sushi_bench", {"aburaage": 1, "rice": 2}, "inari", 180, 6),
     ("ayu_zushi", "sushi_bench", {"ayu": 2, "rice": 2}, "ayu_zushi", 210, 6),
     ("tai_nigiri", "sushi_bench", {"tai": 1, "rice": 2}, "tai_nigiri", 240, 12),
-    ("norimaki", "sushi_bench", {"nori": 1, "rice": 2, "daikon": 1}, "norimaki", 200, 12),   # (the animals lay and give by themselves: D97)
+    ("norimaki", "sushi_bench", {"nori": 1, "rice": 2, "daikon": 1}, "norimaki", 200, 12),
+    ("udon", "noodle_stall", {"wheat": 3}, "udon", 180, 7),
+    ("tsukimi_udon", "noodle_stall", {"wheat": 2, "egg": 2}, "tsukimi_udon", 200, 7),
+    ("kitsune_udon", "noodle_stall", {"wheat": 2, "aburaage": 1}, "kitsune_udon", 240, 8),
+    ("houtou", "noodle_stall", {"wheat": 2, "kabocha": 1, "daikon": 1}, "houtou", 260, 8),
+    ("iburigakko", "smokehouse", {"daikon": 4}, "iburigakko", 240, 9),
+    ("kunsei_tamago", "smokehouse", {"egg": 3}, "kunsei_tamago", 240, 9),
+    ("smoked_ayu", "smokehouse", {"ayu": 3}, "smoked_ayu", 300, 9),
+    ("smoked_carp", "smokehouse", {"carp": 2}, "smoked_carp", 300, 9),   # (the animals lay and give by themselves: D97)
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),

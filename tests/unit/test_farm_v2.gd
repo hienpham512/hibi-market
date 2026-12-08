@@ -111,6 +111,26 @@ func test_fish_traps_and_sushi() -> void:
 	_teardown()
 
 
+func test_noodle_stall_and_smokehouse() -> void:
+	_setup()
+	game.level = 6
+	assert_eq(_ask(&"build_farm", {"id": "noodle_stall"}).error, &"locked", "the noodle stall waits for level 7")
+	game.level = 9
+	game.coins = 5000
+	assert_eq(_ask(&"craft", {"workshop": "noodle_stall", "recipe": "udon", "level": 1}).error, &"not_built", "built first")
+	assert_true(_ask(&"build_farm", {"id": "noodle_stall"}).accepted, "the noodle stall")
+	assert_true(_ask(&"build_farm", {"id": "smokehouse"}).accepted, "the smokehouse")
+	game.add_item(&"wheat", 2)
+	game.add_item(&"egg", 5)
+	assert_true(_ask(&"craft", {"workshop": "noodle_stall", "recipe": "tsukimi_udon", "level": 1}).accepted, "tsukimi udon")
+	assert_true(_ask(&"craft", {"workshop": "smokehouse", "recipe": "kunsei_tamago", "level": 1}).accepted, "smoked eggs")
+	clock.time += 300
+	assert_true(_ask(&"collect", {"workshop": "noodle_stall"}).accepted and game.count(&"tsukimi_udon") == 1, "the udon")
+	assert_true(_ask(&"collect", {"workshop": "smokehouse"}).accepted and game.count(&"kunsei_tamago") == 1, "the eggs")
+	assert_true(Books.entries(game, "recipes").any(func(i: ItemData) -> bool: return i.id == &"smoked_carp"), "in the Recipe Book")
+	_teardown()
+
+
 func test_the_timing_catch() -> void:
 	_setup()
 	game.level = 12

@@ -1185,6 +1185,9 @@ msgstr "Я Аканэ из храма на холме. Город снова о�
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Я Хиро! Помогаю в поле. Нажмите на поле, чтобы посадить, и возвращайтесь, когда созреет."
 
+msgid "Iburigakko"
+msgstr "Ибуригакко"
+
 msgid "Ichi"
 msgstr "Ити"
 
@@ -1248,6 +1251,9 @@ msgstr "Дзёро"
 msgid "Kabocha"
 msgstr "Кабоча"
 
+msgid "Kabocha hōtō"
+msgstr "Хото с тыквой"
+
 msgid "Kago"
 msgstr "Каго"
 
@@ -1298,6 +1304,9 @@ msgstr "Статуи кицунэ + жареный тофу в запасе + х
 
 msgid "Kitsune statues help"
 msgstr "Помогают статуи кицунэ"
+
+msgid "Kitsune udon"
+msgstr "Кицунэ-удон"
 
 msgid "Kitsunebi"
 msgstr "Кицунэби"
@@ -1654,6 +1663,9 @@ msgid "Noodle house"
 msgstr "Лапшичная"
 
 msgid "Noodle shop"
+msgstr "Лапшичная"
+
+msgid "Noodle stall"
 msgstr "Лапшичная"
 
 msgid "Noon (lunch break)"
@@ -2178,6 +2190,18 @@ msgstr "Маленький каменный фонарь"
 msgid "Small tree"
 msgstr "Деревце"
 
+msgid "Smoked ayu"
+msgstr "Копчёный аю"
+
+msgid "Smoked carp"
+msgstr "Копчёный карп"
+
+msgid "Smoked eggs"
+msgstr "Копчёные яйца"
+
+msgid "Smokehouse"
+msgstr "Коптильня"
+
 msgid "Snow"
 msgstr "Снег"
 
@@ -2610,6 +2634,9 @@ msgstr "Дни путников (паром)"
 msgid "Trees"
 msgstr "Деревья"
 
+msgid "Tsukimi udon"
+msgstr "Цукими-удон"
+
 msgid "Tsukumogami"
 msgstr "Цукумогами"
 
@@ -2633,6 +2660,9 @@ msgstr "Обучение"
 
 msgid "Tōrō"
 msgstr "Торо"
+
+msgid "Udon"
+msgstr "Удон"
 
 msgid "Umbrella shop"
 msgstr "Лавка зонтов"

@@ -1,3 +1,6 @@
+> **8 Dec, late night:** the noodle stall and the smokehouse (D101) on `feature/v3-noodles-smokehouse` (on top of
+> `feature/v3-catch-hearts`). `docs/progress/noodles-smokehouse.md`.
+
 > **8 Dec, late:** the timing catch and photo mode (D100) on `feature/v3-catch-hearts` (on top of
 > `feature/v3-traps-sushi`). `docs/progress/catch-photo.md`.
 

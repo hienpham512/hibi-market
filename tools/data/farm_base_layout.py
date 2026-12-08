@@ -27,6 +27,8 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("grill", "Charcoal grill", -37.0, 11.0, 0.0, 1, [f"{W}ws_grill_lv{n}.glb" for n in (1, 2, 3)]),  # (built at level 3: D98)
     ("sushi_bench", "Sushi bench", 5.6, 11.0, 0.0, 1, [f"{W}ws_sushi_bench_lv{n}.glb" for n in (1, 2, 3)]),  # (level 6: D99)
     ("feed_mill", "Feed mill", -0.5, 11.0, 0.0, 1, [f"{W}ws_feed_mill_lv{n}.glb" for n in (1, 2, 3)]),  # (built at level 4: D97)
+    ("noodle_stall", "Noodle stall", -22.0, 24.0, 180.0, 1, [f"{W}ws_noodle_stall_lv{n}.glb" for n in (1, 2, 3)]),  # (level 7: D101,
+    ("smokehouse", "Smokehouse", -12.0, 24.0, 180.0, 1, [f"{W}ws_smokehouse_lv{n}.glb" for n in (1, 2, 3)]),  # level 9; facing the lane)
     ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
     ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),
     ("farm_store", "Farm store", 27.0, 15.6, 0.0, 1, [W + "store_vegetable_lv1.glb"]),  # Tama's (game-flow v3 section 7)

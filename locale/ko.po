@@ -1185,6 +1185,9 @@ msgstr "언덕 신사의 아카네예요. 마을이 다시 살아난 것 같아�
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "저는 히로예요! 밭일을 도와요. 밭을 클릭해 심고, 다 자라면 다시 와요."
 
+msgid "Iburigakko"
+msgstr "이부리갓코"
+
 msgid "Ichi"
 msgstr "히토쓰메"
 
@@ -1248,6 +1251,9 @@ msgstr "조로"
 msgid "Kabocha"
 msgstr "단호박"
 
+msgid "Kabocha hōtō"
+msgstr "단호박 호토"
+
 msgid "Kago"
 msgstr "가고"
 
@@ -1298,6 +1304,9 @@ msgstr "여우 석상 + 유부 재고 + 높은 분위기"
 
 msgid "Kitsune statues help"
 msgstr "여우 석상이 도움이 됨"
+
+msgid "Kitsune udon"
+msgstr "키쓰네 우동"
 
 msgid "Kitsunebi"
 msgstr "여우불"
@@ -1655,6 +1664,9 @@ msgstr "국숫집"
 
 msgid "Noodle shop"
 msgstr "국수 가게"
+
+msgid "Noodle stall"
+msgstr "국수 노점"
 
 msgid "Noon (lunch break)"
 msgstr "정오 (점심시간)"
@@ -2178,6 +2190,18 @@ msgstr "작은 석등"
 msgid "Small tree"
 msgstr "작은 나무"
 
+msgid "Smoked ayu"
+msgstr "은어 훈제"
+
+msgid "Smoked carp"
+msgstr "잉어 훈제"
+
+msgid "Smoked eggs"
+msgstr "훈제 달걀"
+
+msgid "Smokehouse"
+msgstr "훈제 오두막"
+
 msgid "Snow"
 msgstr "눈"
 
@@ -2610,6 +2634,9 @@ msgstr "여행자의 날 (나룻배)"
 msgid "Trees"
 msgstr "나무"
 
+msgid "Tsukimi udon"
+msgstr "쓰키미 우동"
+
 msgid "Tsukumogami"
 msgstr "츠쿠모가미"
 
@@ -2633,6 +2660,9 @@ msgstr "튜토리얼"
 
 msgid "Tōrō"
 msgstr "도로"
+
+msgid "Udon"
+msgstr "우동"
 
 msgid "Umbrella shop"
 msgstr "우산 가게"

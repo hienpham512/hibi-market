@@ -550,6 +550,69 @@ def fish_trap():
     k.cyl("Rope", 0.012, 0.3, (0.12, 0, 0.36), m("Rope", STRAW), verts=6, rot=(0, 1.0, 0))
 
 
+# --- the noodle stall's and the smokehouse's (D101) --------------------------------------------------------------------
+
+def _noodle_bowl(broth):
+    bowl((0.62, 0.24, 0.22), broth, r=0.19)
+    udon_c = m("Udon", (0.98, 0.95, 0.86))
+    k.blob("NoodleNest", (0.24, 0.2, 0.04), (0, 0.01, 0.118), udon_c, subdiv=2)
+    for i in range(7):  # (thick udon strands lying side by side over the nest, gently curved)
+        y = -0.075 + i * 0.025
+        k.blob(f"Noodle{i}", (0.24 - abs(i - 3) * 0.03, 0.022, 0.022), (0.01 * ((i % 2) * 2 - 1), y + 0.01, 0.134), udon_c,
+               rot=(0, 0, 0.18 * math.sin(i)), subdiv=1)
+    k.blob("Negi", (0.04, 0.04, 0.012), (-0.08, 0.06, 0.145), m("Negi", LEAF), subdiv=1)
+
+
+def udon():
+    _noodle_bowl((0.82, 0.62, 0.38))
+    k.blob("Kamaboko", (0.07, 0.05, 0.02), (0.08, -0.05, 0.145), m("Kamaboko", (0.98, 0.78, 0.82)), subdiv=1)
+
+
+def tsukimi_udon():
+    _noodle_bowl((0.82, 0.62, 0.38))
+    k.blob("EggWhite", (0.13, 0.12, 0.025), (0.02, -0.02, 0.145), m("EggWhite", WHITE), subdiv=2)
+    ball("Yolk", 0.035, (0.02, -0.02, 0.16), (0.98, 0.70, 0.18), squash=0.6)
+
+
+def kitsune_udon():
+    _noodle_bowl((0.82, 0.62, 0.38))
+    k.box("Aburaage", (0.15, 0.12, 0.025), (0.03, -0.02, 0.15), m("Aburaage", (0.86, 0.60, 0.30)), bevel=0.02, segments=2, rot=(0, 0, 0.3))
+
+
+def houtou():
+    _noodle_bowl((0.70, 0.50, 0.30))
+    for i, (x, y) in enumerate(((0.07, -0.05), (-0.06, -0.06))):
+        k.blob(f"Kabocha{i}", (0.07, 0.05, 0.04), (x, y, 0.15), m("Kabocha", (0.96, 0.66, 0.24)), subdiv=1)
+        k.blob(f"Rind{i}", (0.07, 0.015, 0.03), (x, y + 0.025, 0.15), m("Rind", (0.30, 0.46, 0.26)), subdiv=1)
+
+
+def iburigakko():
+    plate()
+    for i in range(4):  # (smoked pickled daikon in slices, a dark smoky rind)
+        x = -0.12 + i * 0.08
+        k.cyl(f"Slice{i}", 0.05, 0.025, (x, 0, 0.05 + i * 0.004), m("Iburi", (0.92, 0.80, 0.56)), verts=14, rot=(0, 0.5, 0))
+        k.cyl(f"Rind{i}", 0.052, 0.022, (x - 0.004, 0, 0.05 + i * 0.004), m("Smoked", (0.56, 0.36, 0.20)), verts=14, rot=(0, 0.5, 0))
+
+
+def kunsei_tamago():
+    plate()
+    for i, (x, y) in enumerate(((-0.07, 0.0), (0.07, 0.02), (0.0, 0.08))):
+        k.blob(f"Egg{i}", (0.1, 0.1, 0.12), (x, y, 0.08), m("SmokedEgg", (0.74, 0.50, 0.28)), subdiv=2)
+    k.blob("Half", (0.1, 0.1, 0.04), (0.02, -0.08, 0.05), m("SmokedEgg", (0.74, 0.50, 0.28)), subdiv=2)
+    ball("HalfYolk", 0.03, (0.02, -0.08, 0.07), (0.98, 0.70, 0.22), squash=0.5)
+
+
+def smoked_ayu():
+    _skewered("SAyu", (0.62, 0.42, 0.24), (0.80, 0.62, 0.40), (0.48, 0.30, 0.18))
+
+
+def smoked_carp():
+    plate()
+    for i in range(2):
+        k.box(f"Fillet{i}", (0.28, 0.11, 0.05), (0, -0.065 + i * 0.13, 0.055), m("SmokedCarp", (0.82, 0.48, 0.26)), bevel=0.025, segments=2)
+        k.box(f"Skin{i}", (0.28, 0.11, 0.012), (0, -0.065 + i * 0.13, 0.03), m("Smoked", (0.50, 0.30, 0.18)), bevel=0.004, segments=1)
+
+
 # --- the waters' catch (phase 7, D92) ----------------------------------------------------------------------------------
 
 def _fish(name, length, body, belly, fin, z=0.08):
@@ -603,7 +666,7 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+ITEMS = {f.__name__: f for f in (udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

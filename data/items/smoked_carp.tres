@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"smoked_carp"
+display_name = "Smoked carp"
+kind = 1
+price = 85
+colour = Color(0.7, 0.4, 0.22, 1)
+xp = 8
+store = &"fish"

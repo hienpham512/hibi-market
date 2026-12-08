@@ -1185,6 +1185,9 @@ msgstr "Tôi là Akane ở đền trên đồi. Thị trấn lại tràn đầy 
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "Tôi là Hiro! Tôi phụ việc đồng áng. Bấm vào ruộng để trồng, chín rồi quay lại nhé."
 
+msgid "Iburigakko"
+msgstr "Iburigakko (củ cải hun khói)"
+
 msgid "Ichi"
 msgstr "Ichi"
 
@@ -1248,6 +1251,9 @@ msgstr "Jōro"
 msgid "Kabocha"
 msgstr "Bí đỏ"
 
+msgid "Kabocha hōtō"
+msgstr "Mì hōtō bí đỏ"
+
 msgid "Kago"
 msgstr "Kago"
 
@@ -1298,6 +1304,9 @@ msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
 
 msgid "Kitsune statues help"
 msgstr "Tượng kitsune giúp ích"
+
+msgid "Kitsune udon"
+msgstr "Udon kitsune"
 
 msgid "Kitsunebi"
 msgstr "Kitsunebi"
@@ -1655,6 +1664,9 @@ msgstr "Quán mì"
 
 msgid "Noodle shop"
 msgstr "Quán mì"
+
+msgid "Noodle stall"
+msgstr "Quầy mì"
 
 msgid "Noon (lunch break)"
 msgstr "Buổi trưa (nghỉ trưa)"
@@ -2178,6 +2190,18 @@ msgstr "Đèn đá nhỏ"
 msgid "Small tree"
 msgstr "Cây nhỏ"
 
+msgid "Smoked ayu"
+msgstr "Cá ayu hun khói"
+
+msgid "Smoked carp"
+msgstr "Cá chép hun khói"
+
+msgid "Smoked eggs"
+msgstr "Trứng hun khói"
+
+msgid "Smokehouse"
+msgstr "Lò hun khói"
+
 msgid "Snow"
 msgstr "Tuyết"
 
@@ -2610,6 +2634,9 @@ msgstr "Ngày của lữ khách (đò ngang)"
 msgid "Trees"
 msgstr "Cây"
 
+msgid "Tsukimi udon"
+msgstr "Udon tsukimi"
+
 msgid "Tsukumogami"
 msgstr "Tsukumogami"
 
@@ -2633,6 +2660,9 @@ msgstr "Hướng dẫn"
 
 msgid "Tōrō"
 msgstr "Tōrō"
+
+msgid "Udon"
+msgstr "Udon"
 
 msgid "Umbrella shop"
 msgstr "Tiệm ô"

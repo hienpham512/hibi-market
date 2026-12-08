@@ -1185,6 +1185,9 @@ msgstr "Soy Akane, del santuario de la colina. El pueblo vuelve a tener vida."
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "¡Soy Hiro! Ayudo en los campos. Haz clic en un campo para plantar y vuelve cuando esté listo."
 
+msgid "Iburigakko"
+msgstr "Iburigakko (rábano ahumado)"
+
 msgid "Ichi"
 msgstr "Ichi"
 
@@ -1248,6 +1251,9 @@ msgstr "Jōro"
 msgid "Kabocha"
 msgstr "Kabocha"
 
+msgid "Kabocha hōtō"
+msgstr "Hōtō de calabaza"
+
 msgid "Kago"
 msgstr "Kago"
 
@@ -1298,6 +1304,9 @@ msgstr "Estatuas de kitsune + tofu frito en stock + buen ambiente"
 
 msgid "Kitsune statues help"
 msgstr "Las estatuas de kitsune ayudan"
+
+msgid "Kitsune udon"
+msgstr "Udon kitsune"
 
 msgid "Kitsunebi"
 msgstr "Kitsunebi"
@@ -1655,6 +1664,9 @@ msgstr "Casa de fideos"
 
 msgid "Noodle shop"
 msgstr "Tienda de fideos"
+
+msgid "Noodle stall"
+msgstr "Puesto de fideos"
 
 msgid "Noon (lunch break)"
 msgstr "Al mediodía (hora de comer)"
@@ -2178,6 +2190,18 @@ msgstr "Farol de piedra pequeño"
 msgid "Small tree"
 msgstr "Árbol pequeño"
 
+msgid "Smoked ayu"
+msgstr "Ayu ahumado"
+
+msgid "Smoked carp"
+msgstr "Carpa ahumada"
+
+msgid "Smoked eggs"
+msgstr "Huevos ahumados"
+
+msgid "Smokehouse"
+msgstr "Ahumadero"
+
 msgid "Snow"
 msgstr "Nieve"
 
@@ -2610,6 +2634,9 @@ msgstr "Días de viajeros (transbordador)"
 msgid "Trees"
 msgstr "Árboles"
 
+msgid "Tsukimi udon"
+msgstr "Udon tsukimi"
+
 msgid "Tsukumogami"
 msgstr "Tsukumogami"
 
@@ -2633,6 +2660,9 @@ msgstr "Tutorial"
 
 msgid "Tōrō"
 msgstr "Tōrō"
+
+msgid "Udon"
+msgstr "Udon"
 
 msgid "Umbrella shop"
 msgstr "Tienda de sombrillas"

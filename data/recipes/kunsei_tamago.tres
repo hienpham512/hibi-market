@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kunsei_tamago"
+workshop = &"smokehouse"
+inputs = {"egg": 3}
+output = &"kunsei_tamago"
+seconds = 240
+unlock_level = 9
+output_count = 1

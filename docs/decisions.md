@@ -1029,3 +1029,19 @@ Screenshots: `docs/screenshots/traps_sushi/`.
   They wait for the owner's go-ahead on the writing.
 
 Screenshots: `docs/screenshots/catch_photo/`.
+
+## D101 — The noodle stall and the smokehouse (8 Dec)
+- **Two more farm buildings, built like the grill and the sushi bench** (a site until built, then three levels):
+  - **The noodle stall** (麺): level 7, 600 coins. Udon (wheat 3), tsukimi udon (wheat 2, eggs 2), kitsune udon
+    (wheat 2, aburaage 1), kabocha hōtō (wheat 2, kabocha 1, daikon 1). Sold at the tofu shop.
+  - **The smokehouse** (燻): level 9, 800 coins. Iburigakko (daikon 4), smoked eggs (eggs 3), smoked ayu (ayu 3),
+    smoked carp (carp 2). Sold at the fish stall.
+  - Each dish pays a little more than its ingredients, like the sushi.
+- **Where:** a new row south of the lower lane, at (-22, 24) and (-12, 24). They face north, toward the lane (yaw
+  180), because the workshop row on the other side of the lane was full. The farm-hands test now checks each building's
+  own front instead of assuming south.
+- Staff can keep them going (`workshop:noodle_stall`, `workshop:smokehouse`), and their dishes appear in the Recipe Book.
+- `tools/capture_icons.sh` takes a list of names (`tools/capture_icons.sh udon,houtou`) to render only those
+  pictures.
+
+Screenshots: `docs/screenshots/noodles_smokehouse/`.

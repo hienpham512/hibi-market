@@ -30,7 +30,8 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4], "grill": [250, 3], "sushi_bench": [500, 6]}
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4], "grill": [250, 3], "sushi_bench": [500, 6],
+	"noodle_stall": [600, 7], "smokehouse": [800, 9]}
 ## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
 ## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
 ## one after 25% more; `xp` a collect.
@@ -1324,7 +1325,8 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 
 const STAFF_MAX_LEVEL: int = 5
 const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
-	"workshop:tofu_press", "workshop:grill", "workshop:sushi_bench"]
+	"workshop:tofu_press", "workshop:grill", "workshop:sushi_bench",
+	"workshop:noodle_stall", "workshop:smokehouse"]
 
 
 ## Orders the player took (sellers' orders don't use the player's slots).

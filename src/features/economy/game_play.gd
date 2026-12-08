@@ -2229,11 +2229,13 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari"}
-const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench"}
+const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari",
+	"noodle_stall": "kitsune_udon", "smokehouse": "smoked_ayu"}
+const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench",
+	"noodle_stall": "Noodle stall", "smokehouse": "Smokehouse"}
 const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow"}
 const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn"}
-const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
+const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "Noodle stall", "Smokehouse", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -2823,7 +2825,8 @@ const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job",
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orchard", "animals": "Animals", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
-	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
+	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
+	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
 
 
 func open_staff() -> void:

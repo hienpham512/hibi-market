@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kunsei_tamago"
+display_name = "Smoked eggs"
+kind = 1
+price = 60
+colour = Color(0.72, 0.5, 0.3, 1)
+xp = 5
+store = &"fish"

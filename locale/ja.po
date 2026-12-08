@@ -1185,6 +1185,9 @@ msgstr "丘の神社の茜です。町がまた生き生きしてきましたね
 msgid "I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready."
 msgstr "ヒロです！畑の手伝いをしています。畑をクリックして植えて、実ったらまた来てね。"
 
+msgid "Iburigakko"
+msgstr "いぶりがっこ"
+
 msgid "Ichi"
 msgstr "一つ目小僧"
 
@@ -1248,6 +1251,9 @@ msgstr "如雨露"
 msgid "Kabocha"
 msgstr "かぼちゃ"
 
+msgid "Kabocha hōtō"
+msgstr "かぼちゃほうとう"
+
 msgid "Kago"
 msgstr "籠"
 
@@ -1298,6 +1304,9 @@ msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
 
 msgid "Kitsune statues help"
 msgstr "狐の像があると来やすい"
+
+msgid "Kitsune udon"
+msgstr "きつねうどん"
 
 msgid "Kitsunebi"
 msgstr "狐火"
@@ -1655,6 +1664,9 @@ msgstr "麺処"
 
 msgid "Noodle shop"
 msgstr "麺屋"
+
+msgid "Noodle stall"
+msgstr "うどん屋台"
 
 msgid "Noon (lunch break)"
 msgstr "お昼（昼休み）"
@@ -2178,6 +2190,18 @@ msgstr "小さな石灯籠"
 msgid "Small tree"
 msgstr "小さな木"
 
+msgid "Smoked ayu"
+msgstr "鮎の燻製"
+
+msgid "Smoked carp"
+msgstr "鯉の燻製"
+
+msgid "Smoked eggs"
+msgstr "燻製たまご"
+
+msgid "Smokehouse"
+msgstr "燻製小屋"
+
 msgid "Snow"
 msgstr "雪"
 
@@ -2610,6 +2634,9 @@ msgstr "旅人の日（渡し舟）"
 msgid "Trees"
 msgstr "木"
 
+msgid "Tsukimi udon"
+msgstr "月見うどん"
+
 msgid "Tsukumogami"
 msgstr "付喪神"
 
@@ -2633,6 +2660,9 @@ msgstr "チュートリアル"
 
 msgid "Tōrō"
 msgstr "灯籠"
+
+msgid "Udon"
+msgstr "うどん"
 
 msgid "Umbrella shop"
 msgstr "傘屋"
