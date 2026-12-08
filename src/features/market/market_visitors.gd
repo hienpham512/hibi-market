@@ -351,11 +351,57 @@ func serve(store: String) -> bool:
 	c.walk(PackedVector3Array())
 	c.face_point = queue_spot(step.queue, 0) - (step.queue as BuildingSlot).front()
 	c.play_action(&"buy")
+	celebrate(c)
 	_reline(store)
 	served.emit(step.queue, v.profile, c)
 	if market.game != null and market.play != null:
 		market.play.customer_bought(market, step.queue, v.profile, c)
 	return true
+
+
+## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.
+func celebrate(c: MarketCharacter) -> void:
+	if not is_instance_valid(c):
+		return
+	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
+	var hop := c.create_tween()
+	hop.tween_property(c, ^"position:y", 0.26, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	hop.tween_property(c, ^"position:y", 0.0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	if market != null:
+		market.float_text(c.position + Vector3(0, 2.0, 0), "♪", Color(1.0, 0.72, 0.8))
+	if c.get_node_or_null("ShoppingBag") == null:
+		var height: float = c.shadow_size / 0.42 if c.shadow_size > 0.0 else 1.2
+		var bag := Node3D.new()
+		bag.name = "ShoppingBag"
+		bag.position = Vector3(0.24, height * 0.36, 0.04)
+		bag.add_child(_bag_part(Vector3(0.17, 0.19, 0.1), Vector3.ZERO, Color(0.86, 0.70, 0.48)))
+		bag.add_child(_bag_part(Vector3(0.175, 0.035, 0.105), Vector3(0, 0.04, 0), Color(0.82, 0.26, 0.22)))
+		bag.add_child(_bag_part(Vector3(0.1, 0.06, 0.012), Vector3(0, 0.12, 0), Color(0.62, 0.46, 0.30)))
+		bag.scale = Vector3.ONE * 0.1
+		c.add_child(bag)
+		bag.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(bag, ^"scale", Vector3.ONE, 0.3)
+	get_tree().create_timer(2.5).timeout.connect(func() -> void:
+		if is_instance_valid(c):
+			c.set_expression(MarketCharacter.FaceExpression.NEUTRAL))
+
+
+static var _bag_mats: Dictionary = {}
+
+
+func _bag_part(size: Vector3, at: Vector3, colour: Color) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mi.mesh = box
+	mi.position = at
+	if not _bag_mats.has(colour):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = colour
+		mat.roughness = 1.0
+		_bag_mats[colour] = mat
+	mi.material_override = _bag_mats[colour]
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 
 ## Which store's line a customer is standing in ("" if none).
@@ -522,6 +568,7 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 		line.remove_at(i)
 		_reline(store)
 		c.play_action(&"cry")
+		c.set_expression(MarketCharacter.FaceExpression.WORRIED)
 		walked_away.emit(store, c)
 		if market.play != null:
 			market.play.customer_walked_away(market, store, c)

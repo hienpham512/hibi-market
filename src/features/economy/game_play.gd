@@ -877,15 +877,15 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 					b.action(String(item.id), "%s · %s" % [tr(item.display_name), _time(item.grow_seconds)],
 						func() -> void:
 							hold(String(item.id))
-							_plant(p, index, item, paddy), true, "×%d" % have, &"default", 46.0)
+							_plant(p, index, item, paddy), true, "×%d" % have, &"default", 46.0, true)
 				if not any:
 					b.header("seed_bag", tr("No seeds for this plot"))
-				b.action("shop", tr("Buy seeds"), func() -> void: open_farm_store(0), true, "", &"buy", 46.0)
+				b.action("shop", tr("Buy seeds"), func() -> void: open_farm_store(0), true, "", &"buy", 46.0, true)
 				return
 			if g < 1.0 and int(game.farm_items.get("fertilizer", 0)) > 0:
 				b.action("fertilizer", tr("Fertilizer: grows faster"), func() -> void:
 					hold("fertilizer")
-					use_held(p, index), true, "×%d" % int(game.farm_items.fertilizer), &"default", 46.0)
+					use_held(p, index), true, "×%d" % int(game.farm_items.fertilizer), &"default", 46.0, true)
 			var crop: ItemData = game.items.get(StringName(game.fields[key].crop)) as ItemData
 			if g < 1.0:
 				b.amounts([[String(crop.id), tr(crop.display_name)]])
@@ -893,7 +893,7 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 			else:
 				b.action("sickle", tr("Harvest"), func() -> void:
 					hold("sickle")
-					_harvest(p, index), true, "+%d" % crop.harvest, &"primary"))
+					_harvest(p, index), true, "+%d" % crop.harvest, &"primary", 52.0, true))
 
 
 ## A field's place among the big field's plots (0-based, in the layout's order), -1 for a paddy.
@@ -1327,7 +1327,7 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 					b.action(String(out.id), "%s ← %s · %s" % [tr(out.display_name), ", ".join(need),
 						_time(MarketRules.craft_seconds(recipe, slot.level))], func() -> void: _craft(p, slot, recipe),
 						have and not locked, ("Lv%d" % recipe.unlock_level) if locked else ("✓" if have else "…"), &"default", 46.0,
-						used + 1 < size)
+						used + 1 >= size)  # (the queue then full: the bubble goes)
 				_recipe_needs(b, ws)
 			b.new_row()
 			_upgrade_action(b, p, slot))
@@ -2046,7 +2046,9 @@ func _process(delta: float) -> void:
 			if node == null:
 				continue
 			var g: float = MarketRules.growth(game, field_key(i))
-			_grow_cards(node, g)
+			_grow_cards(node, -1.0)  # (the plot's own placeholder cards stay hidden: the crop's art shows instead)
+			_grow_crop(node, String(game.fields[field_key(i)].crop) if g >= 0.0 and game.fields.has(field_key(i)) else "", g,
+				piece.kind == PlacePiece.Kind.PADDY)
 			var ready_icon := ""
 			if g >= 1.0:  # (ready: the crop's picture bounces over the field; nothing over empty or growing fields)
 				ready_icon = String(game.fields[field_key(i)].crop)
@@ -2086,6 +2088,7 @@ func _process(delta: float) -> void:
 				if emblem != null:
 					top = emblem.position.y + 2.5 * emblem.scale.y
 				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
+				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(GameState.store_capacity(slot.level))))
 				if game.stock_total(slot.id) == 0:
 					_marker(node, "shop", top, "0", true)
 				elif waiting >= 2:  # (a line forming: how many wait, D102; click a waiting customer to serve)
@@ -2145,7 +2148,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		return
 	var as_line: bool = line_only or Icons.is_line(icon_id)
 	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
-	sprite.pixel_size = 0.00042 if as_line else 0.0002  # (the full art is 256 px, the line icons 128)
+	sprite.pixel_size = 0.00042 if as_line else 0.00015  # (the full art is 256 px, the line icons 128; smaller: D106)
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge
@@ -2158,6 +2161,34 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	sprite.visible = sprite.texture != null and far < 0.99
 
 
+## A field's crop in its own art (D106): sprouts, the young plant, ripe (assets/models/crops/<crop>_s<n>.glb); a
+## paddy's rice its own. A stage that changes pops in.
+const CROP_DIR: String = "res://assets/models/crops/"
+var _crop_shown: Dictionary = {}  # field node -> [key, instance]
+
+
+func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
+	var key: String = ""
+	if not crop.is_empty() and g >= 0.0:
+		var stage: int = 1 if g < 0.34 else (2 if g < 1.0 else 3)
+		key = "%s_s%d" % ["rice_paddy" if paddy else crop, stage]
+	var shown: Array = _crop_shown.get(node, ["", null])
+	if String(shown[0]) == key:
+		return
+	if shown[1] != null and is_instance_valid(shown[1]):
+		(shown[1] as Node3D).queue_free()
+	var inst: Node3D = null
+	var path: String = CROP_DIR + key + ".glb"
+	if not key.is_empty() and ResourceLoader.exists(path):
+		inst = (load(path) as PackedScene).instantiate()
+		ToonMaterials.apply(inst)
+		node.add_child(inst)
+		if not String(shown[0]).is_empty():  # (a new stage: it pops up a little)
+			inst.scale = Vector3(1, 0.6, 1)
+			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(inst, ^"scale", Vector3.ONE, 0.45)
+	_crop_shown[node] = [key, inst]
+
+
 ## The crop cards in a field grow with the crop (hidden when empty).
 func _grow_cards(node: Node3D, g: float) -> void:
 	if not _crop_cards.has(node):
@@ -2166,6 +2197,8 @@ func _grow_cards(node: Node3D, g: float) -> void:
 			var n := String(c.name)
 			if (n.begins_with("Daikon") or n.begins_with("Rice")) and c is MeshInstance3D:
 				cards.append(c as Node3D)
+			elif c is MeshInstance3D and (n.begins_with("Can") or n.begins_with("Spout") or n.begins_with("Hoe")):
+				(c as Node3D).visible = false  # (a can and a hoe on every plot read as clutter from above: D106)
 		_crop_cards[node] = cards
 	for c: Node3D in _crop_cards[node]:
 		c.visible = g >= 0.0
@@ -3058,10 +3091,10 @@ func open_orchard(p: PlaceBase, index: int) -> void:
 				var tree: TreeData = t
 				b.action(String(t.fruit), tr(t.display_name), func() -> void:
 					hold("sapling:" + String(tree.id))
-					_plant_tree(p, index, String(tree.id)), true, "×%d" % have, &"default", 46.0)
+					_plant_tree(p, index, String(tree.id)), true, "×%d" % have, &"default", 46.0, true)
 			if not any:
 				b.header("sapling", tr("An empty orchard plot"))
-			b.action("shop", tr("Buy saplings"), func() -> void: open_farm_store(1), true, "", &"buy", 46.0)
+			b.action("shop", tr("Buy saplings"), func() -> void: open_farm_store(1), true, "", &"buy", 46.0, true)
 			return
 		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
 		b.header(String(t.fruit), tr(t.display_name))
@@ -3072,7 +3105,7 @@ func open_orchard(p: PlaceBase, index: int) -> void:
 		else:
 			b.action("sickle", tr("Pick the fruit"), func() -> void:
 				hold("sickle")
-				_pick(p, index), true, "+%d" % t.fruit_count, &"primary"))
+				_pick(p, index), true, "+%d" % t.fruit_count, &"primary", 52.0, true))
 
 
 func _sorted_trees() -> Array[TreeData]:

@@ -22,6 +22,7 @@ var layout: PlaceLayout
 ## building id -> its model node.
 var building_nodes: Dictionary = {}
 var weather: Weather
+var roofs: RoofReveal
 
 
 func _ready() -> void:
@@ -38,6 +39,11 @@ func _ready() -> void:
 		weather.lighting = lighting
 		weather.camera = camera
 		add_child(weather)
+	if game != null and camera != null:  # (roofs that open when the camera comes close: D106)
+		roofs = RoofReveal.new()
+		roofs.name = "RoofReveal"
+		roofs.place = self
+		add_child(roofs)
 	if game != null and has_method(&"show_name") and not game.town_name.is_empty():  # (the player's name on the sign)
 		call_deferred(&"show_name", game.town_name)
 	if layout != null and not layout.streets.is_empty():

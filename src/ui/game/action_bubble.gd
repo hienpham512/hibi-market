@@ -15,6 +15,7 @@ var _row: GridContainer
 const PER_LINE: int = 4
 var _top: VBoxContainer
 var _refresh: float = 0.0
+var _after_action: bool = false
 
 
 func _ready() -> void:
@@ -42,6 +43,7 @@ func open(at: Vector3, _rig: Node, fill: Callable) -> void:
 func close() -> void:
 	visible = false
 	_fill = Callable()
+	_after_action = false
 
 
 func is_open() -> bool:
@@ -76,6 +78,14 @@ func _rebuild() -> void:
 	_row = null
 	if _fill.is_valid():
 		_fill.call(self)
+	if _after_action:  # (an action was just done: if nothing more can be done here, the bubble goes)
+		_after_action = false
+		var any: bool = _top.find_children("*", "Button", true, false).any(func(n: Node) -> bool: return not (n as Button).disabled)
+		if not any:
+			_top.free()
+			_top = old
+			close()
+			return
 	if old != null and is_instance_valid(old) and old.get_parent() != null and UiStyle.signature(old) == UiStyle.signature(_top):
 		_top.free()
 		_top = old
@@ -121,16 +131,19 @@ func header(icon_id: String, text: String) -> void:
 
 
 ## A round picture button in the current row.
-## `keep_open`: for actions done several times in a row (queueing a workshop's jobs); otherwise the bubble closes.
+## After an action the bubble stays (the owner, 8 Dec: "no need to close every action, it depends on the situation"):
+## it refreshes, and closes by itself only when nothing is left to do there (no button that can be pressed). `close`:
+## actions that hand the player a tool to sweep over things (a seed, the sickle) or take them somewhere else.
 func action(icon_id: String, tip: String, do: Callable, enabled: bool = true, badge: String = "",
-		button_kind: StringName = &"default", size: float = 52.0, keep_open: bool = false) -> Button:
+		button_kind: StringName = &"default", size: float = 52.0, close_after: bool = false) -> Button:
 	var b: Button = Icons.round_button(icon_id, tip, size, button_kind, badge)
 	b.disabled = not enabled
-	b.pressed.connect(func() -> void:  # (an action done: the bubble closes, the action's own feedback plays)
-		if keep_open:
-			_refresh = 0.15
-		else:
+	b.pressed.connect(func() -> void:
+		if close_after:
 			close()
+		else:
+			_refresh = 0.2
+			_after_action = true
 		do.call())
 	_ensure_row().add_child(Icons.captioned(b, tip, maxf(size + 10.0, 56.0)))
 	return b
