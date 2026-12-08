@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlaceLayout" load_steps=224 format=3]
+[gd_resource type="Resource" script_class="PlaceLayout" load_steps=238 format=3]
 
 [ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]
 [ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]
@@ -67,6 +67,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/world/fence_wood_a.glb" id="62_m"]
 [ext_resource type="PackedScene" path="res://assets/models/field_plot_a.glb" id="63_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/farm_paddy_a.glb" id="64_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_scarecrow.glb" id="65_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_hazakake.glb" id="66_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_hokora.glb" id="67_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_firewood.glb" id="68_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_cosmos.glb" id="69_m"]
 
 [sub_resource type="Resource" id="ws_sweets_kitchen"]
 script = ExtResource("s_store")
@@ -1204,10 +1209,73 @@ kind = 7
 position = Vector3(6.5, 0, 0.4)
 yaw_degrees = 0.0
 
+[sub_resource type="Resource" id="piece_145"]
+script = ExtResource("s_piece")
+model = ExtResource("65_m")
+kind = 0
+position = Vector3(-21.5, 0, -3.8)
+yaw_degrees = 15.0
+
+[sub_resource type="Resource" id="piece_146"]
+script = ExtResource("s_piece")
+model = ExtResource("66_m")
+kind = 0
+position = Vector3(6.5, 0, 2.6)
+yaw_degrees = 0.0
+
+[sub_resource type="Resource" id="piece_147"]
+script = ExtResource("s_piece")
+model = ExtResource("67_m")
+kind = 0
+position = Vector3(1.5, 0, -22.5)
+yaw_degrees = 0.0
+
+[sub_resource type="Resource" id="piece_148"]
+script = ExtResource("s_piece")
+model = ExtResource("68_m")
+kind = 0
+position = Vector3(-8.2, 0, -22.2)
+yaw_degrees = 0.0
+
+[sub_resource type="Resource" id="piece_149"]
+script = ExtResource("s_piece")
+model = ExtResource("69_m")
+kind = 0
+position = Vector3(-35.6, 0, -1.0)
+yaw_degrees = 0.0
+
+[sub_resource type="Resource" id="piece_150"]
+script = ExtResource("s_piece")
+model = ExtResource("69_m")
+kind = 0
+position = Vector3(-6.4, 0, 6.2)
+yaw_degrees = 40.0
+
+[sub_resource type="Resource" id="piece_151"]
+script = ExtResource("s_piece")
+model = ExtResource("69_m")
+kind = 0
+position = Vector3(15.2, 0, -3.2)
+yaw_degrees = 80.0
+
+[sub_resource type="Resource" id="piece_152"]
+script = ExtResource("s_piece")
+model = ExtResource("69_m")
+kind = 0
+position = Vector3(33.0, 0, -13.5)
+yaw_degrees = 120.0
+
+[sub_resource type="Resource" id="piece_153"]
+script = ExtResource("s_piece")
+model = ExtResource("69_m")
+kind = 0
+position = Vector3(-26.0, 0, 15.2)
+yaw_degrees = 200.0
+
 [resource]
 script = ExtResource("s_layout")
 buildings = Array[ExtResource("s_store")]([SubResource("ws_sweets_kitchen"), SubResource("ws_tea_roaster"), SubResource("ws_tofu_press"), SubResource("ws_grill"), SubResource("ws_sushi_bench"), SubResource("ws_feed_mill"), SubResource("ws_noodle_stall"), SubResource("ws_smokehouse"), SubResource("ws_chicken_coop"), SubResource("ws_cow_barn"), SubResource("ws_farm_store")])
-pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35"), SubResource("piece_36"), SubResource("piece_37"), SubResource("piece_38"), SubResource("piece_39"), SubResource("piece_40"), SubResource("piece_41"), SubResource("piece_42"), SubResource("piece_43"), SubResource("piece_44"), SubResource("piece_45"), SubResource("piece_46"), SubResource("piece_47"), SubResource("piece_48"), SubResource("piece_49"), SubResource("piece_50"), SubResource("piece_51"), SubResource("piece_52"), SubResource("piece_53"), SubResource("piece_54"), SubResource("piece_55"), SubResource("piece_56"), SubResource("piece_57"), SubResource("piece_58"), SubResource("piece_59"), SubResource("piece_60"), SubResource("piece_61"), SubResource("piece_62"), SubResource("piece_63"), SubResource("piece_64"), SubResource("piece_65"), SubResource("piece_66"), SubResource("piece_67"), SubResource("piece_68"), SubResource("piece_69"), SubResource("piece_70"), SubResource("piece_71"), SubResource("piece_72"), SubResource("piece_73"), SubResource("piece_74"), SubResource("piece_75"), SubResource("piece_76"), SubResource("piece_77"), SubResource("piece_78"), SubResource("piece_79"), SubResource("piece_80"), SubResource("piece_81"), SubResource("piece_82"), SubResource("piece_83"), SubResource("piece_84"), SubResource("piece_85"), SubResource("piece_86"), SubResource("piece_87"), SubResource("piece_88"), SubResource("piece_89"), SubResource("piece_90"), SubResource("piece_91"), SubResource("piece_92"), SubResource("piece_93"), SubResource("piece_94"), SubResource("piece_95"), SubResource("piece_96"), SubResource("piece_97"), SubResource("piece_98"), SubResource("piece_99"), SubResource("piece_100"), SubResource("piece_101"), SubResource("piece_102"), SubResource("piece_103"), SubResource("piece_104"), SubResource("piece_105"), SubResource("piece_106"), SubResource("piece_107"), SubResource("piece_108"), SubResource("piece_109"), SubResource("piece_110"), SubResource("piece_111"), SubResource("piece_112"), SubResource("piece_113"), SubResource("piece_114"), SubResource("piece_115"), SubResource("piece_116"), SubResource("piece_117"), SubResource("piece_118"), SubResource("piece_119"), SubResource("piece_120"), SubResource("piece_121"), SubResource("piece_122"), SubResource("piece_123"), SubResource("piece_124"), SubResource("piece_125"), SubResource("piece_126"), SubResource("piece_127"), SubResource("piece_128"), SubResource("piece_129"), SubResource("piece_130"), SubResource("piece_131"), SubResource("piece_132"), SubResource("piece_133"), SubResource("piece_134"), SubResource("piece_135"), SubResource("piece_136"), SubResource("piece_137"), SubResource("piece_138"), SubResource("piece_139"), SubResource("piece_140"), SubResource("piece_141"), SubResource("piece_142"), SubResource("piece_143"), SubResource("piece_144")])
+pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35"), SubResource("piece_36"), SubResource("piece_37"), SubResource("piece_38"), SubResource("piece_39"), SubResource("piece_40"), SubResource("piece_41"), SubResource("piece_42"), SubResource("piece_43"), SubResource("piece_44"), SubResource("piece_45"), SubResource("piece_46"), SubResource("piece_47"), SubResource("piece_48"), SubResource("piece_49"), SubResource("piece_50"), SubResource("piece_51"), SubResource("piece_52"), SubResource("piece_53"), SubResource("piece_54"), SubResource("piece_55"), SubResource("piece_56"), SubResource("piece_57"), SubResource("piece_58"), SubResource("piece_59"), SubResource("piece_60"), SubResource("piece_61"), SubResource("piece_62"), SubResource("piece_63"), SubResource("piece_64"), SubResource("piece_65"), SubResource("piece_66"), SubResource("piece_67"), SubResource("piece_68"), SubResource("piece_69"), SubResource("piece_70"), SubResource("piece_71"), SubResource("piece_72"), SubResource("piece_73"), SubResource("piece_74"), SubResource("piece_75"), SubResource("piece_76"), SubResource("piece_77"), SubResource("piece_78"), SubResource("piece_79"), SubResource("piece_80"), SubResource("piece_81"), SubResource("piece_82"), SubResource("piece_83"), SubResource("piece_84"), SubResource("piece_85"), SubResource("piece_86"), SubResource("piece_87"), SubResource("piece_88"), SubResource("piece_89"), SubResource("piece_90"), SubResource("piece_91"), SubResource("piece_92"), SubResource("piece_93"), SubResource("piece_94"), SubResource("piece_95"), SubResource("piece_96"), SubResource("piece_97"), SubResource("piece_98"), SubResource("piece_99"), SubResource("piece_100"), SubResource("piece_101"), SubResource("piece_102"), SubResource("piece_103"), SubResource("piece_104"), SubResource("piece_105"), SubResource("piece_106"), SubResource("piece_107"), SubResource("piece_108"), SubResource("piece_109"), SubResource("piece_110"), SubResource("piece_111"), SubResource("piece_112"), SubResource("piece_113"), SubResource("piece_114"), SubResource("piece_115"), SubResource("piece_116"), SubResource("piece_117"), SubResource("piece_118"), SubResource("piece_119"), SubResource("piece_120"), SubResource("piece_121"), SubResource("piece_122"), SubResource("piece_123"), SubResource("piece_124"), SubResource("piece_125"), SubResource("piece_126"), SubResource("piece_127"), SubResource("piece_128"), SubResource("piece_129"), SubResource("piece_130"), SubResource("piece_131"), SubResource("piece_132"), SubResource("piece_133"), SubResource("piece_134"), SubResource("piece_135"), SubResource("piece_136"), SubResource("piece_137"), SubResource("piece_138"), SubResource("piece_139"), SubResource("piece_140"), SubResource("piece_141"), SubResource("piece_142"), SubResource("piece_143"), SubResource("piece_144"), SubResource("piece_145"), SubResource("piece_146"), SubResource("piece_147"), SubResource("piece_148"), SubResource("piece_149"), SubResource("piece_150"), SubResource("piece_151"), SubResource("piece_152"), SubResource("piece_153")])
 street = Rect2(-38.0, 18.0, 76.0, 2.2)
 walk_z = 19.0
 gate_point = Vector3(36.0, 0, 19.0)

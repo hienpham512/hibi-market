@@ -49,7 +49,7 @@ var _roofed: Dictionary = {}  # piece node -> whether it has roof parts at all (
 
 
 ## Landmarks keep their roofs (they are solid inside: the hall, temples, gates, the pagoda, bridges, shrines).
-const KEEP: Array[String] = ["hero_", "temple_", "town_hall", "shrine", "gate", "pagoda", "bridge", "torii", "farmhouse", "kura"]
+const KEEP: Array[String] = ["hero_", "temple_", "town_hall", "shrine", "gate", "pagoda", "bridge", "torii", "farmhouse", "kura", "hokora"]
 
 
 func _has_roof(n: Node3D) -> bool:

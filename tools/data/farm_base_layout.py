@@ -123,6 +123,20 @@ for cx in FIELD_COLS:
         PIECES.append((M + "field_plot_a.glb", "FIELD", cx, rz, 0.0))
 for px, pz in PADDIES:
     PIECES.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
+# the countryside's life (D106): a scarecrow among the fields, rice drying by the paddies, a roadside shrine by the
+# bamboo, firewood by the house, cosmos along the lanes. (Last, after the fields: the fields' indices, which saves
+# use, stay the same.)
+PIECES += [
+    (W + "farm_scarecrow.glb", "DECORATION", -21.5, -3.8, 15.0),
+    (W + "farm_hazakake.glb", "DECORATION", 6.5, 2.6, 0.0),
+    (W + "farm_hokora.glb", "DECORATION", 1.5, -22.5, 0.0),
+    (W + "farm_firewood.glb", "DECORATION", -8.2, -22.2, 0.0),
+    (W + "farm_cosmos.glb", "DECORATION", -35.6, -1.0, 0.0),
+    (W + "farm_cosmos.glb", "DECORATION", -6.4, 6.2, 40.0),
+    (W + "farm_cosmos.glb", "DECORATION", 15.2, -3.2, 80.0),
+    (W + "farm_cosmos.glb", "DECORATION", 33.0, -13.5, 120.0),
+    (W + "farm_cosmos.glb", "DECORATION", -26.0, 15.2, 200.0),
+]
 PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
 
 KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8,
