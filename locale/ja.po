@@ -54,6 +54,9 @@ msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "%sの苗を手に：空いた果樹の区画をクリック。"
+
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
@@ -71,6 +74,9 @@ msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "苗は母屋そばの段々の果樹区画で育ち、実をつけ、何度でも実ります。"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
@@ -125,6 +131,9 @@ msgstr "すでに最高レベルです。"
 
 msgid "Amabie"
 msgstr "アマビエ"
+
+msgid "An empty orchard plot"
+msgstr "空いた果樹の区画"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰かまた建ててくれないかしら。"
@@ -293,6 +302,9 @@ msgstr "土地を買って開墾する"
 
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
+
+msgid "Buy saplings"
+msgstr "苗を買う"
 
 msgid "Buy seeds"
 msgstr "種を買う"
@@ -810,6 +822,9 @@ msgstr "石田"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
 
+msgid "It grows back in %s."
+msgstr "あと%sで戻ります。"
+
 msgid "It would block a path"
 msgstr "道をふさいでしまいます"
 
@@ -960,6 +975,9 @@ msgstr "Lv %d"
 msgid "Make green tea"
 msgstr "緑茶を作る"
 
+msgid "Make it bigger"
+msgstr "広くする"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"
 
@@ -1013,6 +1031,12 @@ msgstr "商い船"
 
 msgid "Midori-sensei"
 msgstr "翠先生"
+
+msgid "Mikan"
+msgstr "みかん"
+
+msgid "Mikan tree"
+msgstr "みかんの木"
 
 msgid "Mike"
 msgstr "ミケ"
@@ -1142,6 +1166,9 @@ msgstr "受けた注文はありません。注文の吹き出しがあるお客
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "苗がありません。たまの店で売っています。"
 
 msgid "No seeds for this plot"
 msgstr "この畑に植える種がありません"
@@ -1290,6 +1317,12 @@ msgstr "道"
 msgid "Persimmon tree"
 msgstr "柿の木"
 
+msgid "Persimmons"
+msgstr "柿"
+
+msgid "Pick the fruit"
+msgstr "実を摘む"
+
 msgid "Pick up and move (click a piece)"
 msgstr "持ち上げて移動（クリック）"
 
@@ -1425,6 +1458,9 @@ msgstr "川の夜"
 msgid "Roadside shrine"
 msgstr "道端の祠"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所から（クリック）。"
+
 msgid "Ryo"
 msgstr "亮"
 
@@ -1442,6 +1478,9 @@ msgstr "さくら"
 
 msgid "Sanzo"
 msgstr "三蔵"
+
+msgid "Saplings"
+msgstr "苗"
 
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
@@ -1587,6 +1626,9 @@ msgstr "飛び石"
 msgid "Stock %s (%d)"
 msgstr "%sを並べる（%d）"
 
+msgid "Stone"
+msgstr "石"
+
 msgid "Stone basin"
 msgstr "つくばい"
 
@@ -1731,8 +1773,14 @@ msgstr "古い道"
 msgid "The old temple"
 msgstr "古いお寺"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "蔵が広くなりました：%d個まで。"
+
 msgid "The storehouse is empty."
 msgstr "蔵は空っぽです。"
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "蔵がいっぱいです。売るか使うか、広くしましょう。"
 
 msgid "The tea house"
 msgstr "茶屋"
@@ -1809,6 +1857,9 @@ msgstr "町家"
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
 
+msgid "Trees"
+msgstr "木"
+
 msgid "Tsuru"
 msgstr "鶴"
 
@@ -1835,6 +1886,12 @@ msgstr "傘屋"
 
 msgid "Ume"
 msgstr "梅"
+
+msgid "Ume plums"
+msgstr "梅の実"
+
+msgid "Ume tree"
+msgstr "梅の木"
 
 msgid "Uncommon"
 msgstr "稀"
@@ -1913,6 +1970,9 @@ msgstr "風の強い夜"
 
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"
+
+msgid "Wood"
+msgstr "木材"
 
 msgid "Wooden bench"
 msgstr "木のベンチ"

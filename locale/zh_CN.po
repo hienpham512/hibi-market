@@ -54,6 +54,9 @@ msgstr "%s的订单超时了，难过地离开了。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "手里拿着%s树苗：点击空的果园地块。"
+
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
@@ -71,6 +74,9 @@ msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "树苗种在农舍旁梯田的果园地块上；结果后会一次又一次再结果。"
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
@@ -125,6 +131,9 @@ msgstr "已是最高等级。"
 
 msgid "Amabie"
 msgstr "阿玛比埃"
+
+msgid "An empty orchard plot"
+msgstr "空的果园地块"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新建起来就好了。"
@@ -293,6 +302,9 @@ msgstr "买下并开垦土地"
 
 msgid "Buy it in the shop first."
 msgstr "请先在商店购买。"
+
+msgid "Buy saplings"
+msgstr "买树苗"
 
 msgid "Buy seeds"
 msgstr "买种子"
@@ -810,6 +822,9 @@ msgstr "石田"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 
+msgid "It grows back in %s."
+msgstr "%s 后长回来。"
+
 msgid "It would block a path"
 msgstr "会挡住道路"
 
@@ -960,6 +975,9 @@ msgstr "Lv %d"
 msgid "Make green tea"
 msgstr "做绿茶"
 
+msgid "Make it bigger"
+msgstr "扩建"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "在点心坊做麻糬"
 
@@ -1013,6 +1031,12 @@ msgstr "商船"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
+
+msgid "Mikan"
+msgstr "橘子"
+
+msgid "Mikan tree"
+msgstr "橘子树"
 
 msgid "Mike"
 msgstr "三花"
@@ -1142,6 +1166,9 @@ msgstr "还没有接单：点击头上有订单气泡的客人。"
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "货架没位置了，或者没有可上架的东西。"
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "没有树苗：阿珠的商店有卖。"
 
 msgid "No seeds for this plot"
 msgstr "没有适合这块地的种子"
@@ -1290,6 +1317,12 @@ msgstr "道路"
 msgid "Persimmon tree"
 msgstr "柿子树"
 
+msgid "Persimmons"
+msgstr "柿子"
+
+msgid "Pick the fruit"
+msgstr "摘果实"
+
 msgid "Pick up and move (click a piece)"
 msgstr "拿起并移动（点击物件）"
 
@@ -1425,6 +1458,9 @@ msgstr "河边的夜晚"
 msgid "Roadside shrine"
 msgstr "路边小祠"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集点（点击它们）。"
+
 msgid "Ryo"
 msgstr "亮"
 
@@ -1442,6 +1478,9 @@ msgstr "樱"
 
 msgid "Sanzo"
 msgstr "三藏"
+
+msgid "Saplings"
+msgstr "树苗"
 
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
@@ -1587,6 +1626,9 @@ msgstr "踏脚石"
 msgid "Stock %s (%d)"
 msgstr "上架%s（%d）"
 
+msgid "Stone"
+msgstr "石头"
+
 msgid "Stone basin"
 msgstr "石水钵"
 
@@ -1731,8 +1773,14 @@ msgstr "旧路"
 msgid "The old temple"
 msgstr "旧寺庙"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "仓库扩建了：可放 %d 个。"
+
 msgid "The storehouse is empty."
 msgstr "仓库是空的。"
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "仓库满了：卖掉或用掉一些，或者扩建。"
 
 msgid "The tea house"
 msgstr "茶屋"
@@ -1809,6 +1857,9 @@ msgstr "町屋"
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
 
+msgid "Trees"
+msgstr "树木"
+
 msgid "Tsuru"
 msgstr "鹤"
 
@@ -1835,6 +1886,12 @@ msgstr "伞铺"
 
 msgid "Ume"
 msgstr "梅"
+
+msgid "Ume plums"
+msgstr "青梅"
+
+msgid "Ume tree"
+msgstr "梅树"
 
 msgid "Uncommon"
 msgstr "少见"
@@ -1913,6 +1970,9 @@ msgstr "大风的夜晚"
 
 msgid "Winter, snowy nights"
 msgstr "冬季，下雪的夜晚"
+
+msgid "Wood"
+msgstr "木材"
 
 msgid "Wooden bench"
 msgstr "木长椅"

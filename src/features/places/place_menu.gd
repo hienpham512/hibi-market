@@ -156,9 +156,10 @@ func open_book() -> void:
 	_book.debug_tools = place.game == null  # (the player's own book has no developer buttons)
 	layer.add_child(_book)
 	if hud != null:
-		var book: Node = _book
+		var ref: WeakRef = weakref(_book)
 		hud.closers.append(func() -> void:
-			if is_instance_valid(book):
+			var book := ref.get_ref() as Node
+			if book != null:
 				book.queue_free())
 
 

@@ -40,6 +40,24 @@ PRODUCTS = [
     ("matcha_latte", "Matcha latte", 85, (0.66, 0.80, 0.52), 4, "tea"),
     ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
 ]
+# The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
+FRUITS = [
+    ("ume", "Ume plums", 10, (0.74, 0.84, 0.36), 2, 3, "vegetable"),
+    ("persimmon", "Persimmons", 16, (0.98, 0.55, 0.20), 3, 4, "vegetable"),
+    ("mikan", "Mikan", 14, (1.0, 0.64, 0.18), 4, 4, "vegetable"),
+]
+# The gathering edge's materials (kind 3): id, name, price, colour
+MATERIALS = [
+    ("wood", "Wood", 4, (0.52, 0.36, 0.24)),
+    ("bamboo", "Bamboo", 4, (0.62, 0.74, 0.40)),
+    ("stone", "Stone", 4, (0.72, 0.70, 0.66)),
+]
+# Orchard trees: id, name, fruit, sapling cost, unlock, first fruit s, regrow s, fruit each time, model
+TREES = [
+    ("ume", "Ume tree", "ume", 60, 2, 300, 180, 4, "res://assets/models/world/tree_plum_a.glb"),
+    ("persimmon", "Persimmon tree", "persimmon", 90, 3, 420, 240, 4, "res://assets/models/world/tree_persimmon_a.glb"),
+    ("mikan", "Mikan tree", "mikan", 110, 4, 480, 270, 5, "res://assets/models/world/tree_mikan_a.glb"),
+]
 # id, workshop, inputs, output, seconds, unlock
 RECIPES = [
     ("mochi", "sweets_kitchen", {"rice": 3}, "mochi", 60, 1),
@@ -85,6 +103,18 @@ def main():
         write(f"data/items/{pid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{pid}"', "display_name": f'"{name}"', "kind": 1, "price": price, "colour": col(c), "xp": xp,
                "store": f'&"{store}"'})
+    for fid, name, price, c, unlock, xp, store in FRUITS:
+        write(f"data/items/{fid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
+              {"id": f'&"{fid}"', "display_name": f'"{name}"', "kind": 2, "price": price, "colour": col(c), "unlock_level": unlock,
+               "xp": xp, "store": f'&"{store}"'})
+    for mid, name, price, c in MATERIALS:
+        write(f"data/items/{mid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
+              {"id": f'&"{mid}"', "display_name": f'"{name}"', "kind": 3, "price": price, "colour": col(c), "xp": 1, "store": '&""'})
+    os.makedirs("data/orchard", exist_ok=True)
+    for tid, name, fruit, cost, unlock, first, regrow, n, model in TREES:
+        write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",
+              {"id": f'&"{tid}"', "display_name": f'"{name}"', "fruit": f'&"{fruit}"', "sapling_cost": cost, "unlock_level": unlock,
+               "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"'})
     for rid, ws, inputs, out, secs, unlock in RECIPES:
         ins = "{" + ", ".join(f'"{k}": {v}' for k, v in inputs.items()) + "}"
         write(f"data/recipes/{rid}.tres", "res://src/features/economy/recipe_data.gd", "RecipeData",

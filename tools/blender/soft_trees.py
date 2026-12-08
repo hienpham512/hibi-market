@@ -297,7 +297,44 @@ def nature_willow_a():
     return "nature_willow_a", MODELS
 
 
-ALL = [tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
+def tree_mikan_a():
+    """A mikan (satsuma) tree: low and round, glossy dark leaves hung with little orange fruit."""
+    k.reset()
+    rnd = random.Random(210)
+    foot(rnd, 0.95)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.05, 0, 0.6), (0, 0, 1.0)], [0.15, 0.12, 0.09], bark, rnd, roots=3)
+    green = (0.30, 0.52, 0.30)
+    p = [((0, 0, 1.45), (0.85, 0.82, 0.62), 0), ((-0.5, 0.1, 1.45), (0.55, 0.52, 0.45), 1), ((0.55, -0.05, 1.5), (0.55, 0.52, 0.45), 1),
+         ((0.0, 0.5, 1.5), (0.5, 0.48, 0.42), 1), ((0.05, -0.5, 1.55), (0.5, 0.48, 0.42), 1), ((0.05, 0.0, 1.95), (0.55, 0.52, 0.4), 2)]
+    crown("Leaf", p, tones(green, 0.75, 1.2), rnd)
+    fruit = k.mat("Mikan", (1.0, 0.62, 0.16))
+    for i in range(14):
+        c, sz, _ = p[1 + i % 5]
+        a = rnd.uniform(0, 2 * math.pi)
+        el = rnd.uniform(-0.3, 0.55)
+        q = Vector(c) + Vector((math.cos(a) * math.cos(el) * sz[0], math.sin(a) * math.cos(el) * sz[1], math.sin(el) * sz[2])) * 1.03
+        k.blob("Fruit", (0.13, 0.13, 0.11), tuple(q), fruit, subdiv=2)
+    return "tree_mikan_a", WORLD
+
+
+def orchard_plot_a():
+    """An orchard plot: a round soft mound of dark soil in a ring of stones, a tuft or two of grass (D89)."""
+    k.reset()
+    rnd = random.Random(211)
+    soil = k.mat("OrchardSoil", (0.50, 0.37, 0.27))
+    mound = puff("Mound", Vector((0, 0, 0.0)), (0.85, 0.85, 0.16), soil, rnd, lumps=0.08, freq=1.2)
+    for i in range(12):
+        a = i * 2 * math.pi / 12 + rnd.uniform(-0.08, 0.08)
+        k.blob("Ring", (0.2, 0.15, 0.11), (math.cos(a) * 0.92, math.sin(a) * 0.92, 0.04), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
+    g = k.mat("FootGrass", GRASS)
+    for i in range(3):
+        a = rnd.uniform(0, 2 * math.pi)
+        k.cyl("Tuft", 0.05, 0.2, (math.cos(a) * 1.05, math.sin(a) * 1.05, 0.1), g, verts=5, r2=0.0)
+    return "orchard_plot_a", WORLD
+
+
+ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
        tree_keyaki_a, nature_willow_a]
 
 

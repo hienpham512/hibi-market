@@ -1,0 +1,15 @@
+class_name TreeData
+extends Resource
+## An orchard tree (game-flow.md v3 section 6, world.md 4.2; D89): its sapling's price and level, how long until its
+## first fruit, how long it takes to bear again after each picking, how many fruit each time, its model. Data only
+## (data/orchard/<id>.tres, written by tools/data/economy_data.py).
+
+@export var id: StringName = &""
+@export var display_name: String = ""
+@export var fruit: StringName = &""
+@export var sapling_cost: int = 60
+@export var unlock_level: int = 2
+@export var first_seconds: int = 300
+@export var regrow_seconds: int = 180
+@export var fruit_count: int = 4
+@export var model: String = ""

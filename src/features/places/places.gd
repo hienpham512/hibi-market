@@ -38,7 +38,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -117,6 +117,10 @@ func _ready() -> void:
 			var test := Playtest.new()
 			add_child(test)
 			test.run.call_deferred(self, arg.trim_prefix("--playtest="))
+		if arg.begins_with("--orchard-demo="):
+			var od2 := OrchardDemo.new()
+			add_child(od2)
+			od2.run.call_deferred(self, arg.trim_prefix("--orchard-demo="))
 		if arg.begins_with("--emblem-lineup="):
 			var el := TreeLineup.new()
 			add_child(el)

@@ -54,6 +54,9 @@ msgstr "La commande de %s a expiré : partie toute triste."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Le passeur aux lanternes s'incline sans un mot. Les esprits sont revenus.)"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "Un plant de %s en main : cliquez sur une parcelle du verger vide."
+
 msgid "A cozy farm and spirit market"
 msgstr "Une ferme douillette et un marché des esprits"
 
@@ -71,6 +74,9 @@ msgstr "Une lettre d'une de mes élèves, quarante ans plus tard. Imaginez !"
 
 msgid "A random one of a tier:"
 msgstr "Au hasard dans un rang :"
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "Un plant pousse sur une parcelle du verger, près de la maison ; il donne des fruits, encore et encore."
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Une confiserie à nouveau ! Je suis Momo. Je garderai ses étagères pleines de vos douceurs."
@@ -125,6 +131,9 @@ msgstr "Déjà au niveau maximum."
 
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "An empty orchard plot"
+msgstr "Une parcelle de verger vide"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Et ce terrain vide à côté, où était la confiserie... quelqu'un devrait la reconstruire."
@@ -293,6 +302,9 @@ msgstr "Acheter et défricher"
 
 msgid "Buy it in the shop first."
 msgstr "Achetez-le d'abord à la boutique."
+
+msgid "Buy saplings"
+msgstr "Acheter des plants"
 
 msgid "Buy seeds"
 msgstr "Acheter des graines"
@@ -810,6 +822,9 @@ msgstr "Ishida"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de boutiques ouverts"
 
+msgid "It grows back in %s."
+msgstr "Repousse dans %s."
+
 msgid "It would block a path"
 msgstr "Cela bloquerait un chemin"
 
@@ -960,6 +975,9 @@ msgstr "Niv. %d"
 msgid "Make green tea"
 msgstr "Préparer du thé vert"
 
+msgid "Make it bigger"
+msgstr "L'agrandir"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "Préparer des mochi à la cuisine à douceurs"
 
@@ -1013,6 +1031,12 @@ msgstr "Bateau marchand"
 
 msgid "Midori-sensei"
 msgstr "Madame Midori"
+
+msgid "Mikan"
+msgstr "Mikan"
+
+msgid "Mikan tree"
+msgstr "Mandarinier"
 
 msgid "Mike"
 msgstr "Mike"
@@ -1142,6 +1166,9 @@ msgstr "Aucune commande prise : cliquez sur un client avec une bulle de commande
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Plus de place sur les étagères, ou rien à mettre en rayon."
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "Pas de plants : la boutique de Tama en vend."
 
 msgid "No seeds for this plot"
 msgstr "Pas de graines pour cette parcelle"
@@ -1290,6 +1317,12 @@ msgstr "Chemins"
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
 
+msgid "Persimmons"
+msgstr "Kakis"
+
+msgid "Pick the fruit"
+msgstr "Cueillir les fruits"
+
 msgid "Pick up and move (click a piece)"
 msgstr "Prendre et déplacer (cliquer)"
 
@@ -1425,6 +1458,9 @@ msgstr "Les nuits au bord de la rivière"
 msgid "Roadside shrine"
 msgstr "Petit sanctuaire"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "Place : %d sur %d. Bois, bambou et pierre viennent des coins de cueillette au bord de la ferme (cliquez-les)."
+
 msgid "Ryo"
 msgstr "Ryo"
 
@@ -1442,6 +1478,9 @@ msgstr "Sakura"
 
 msgid "Sanzo"
 msgstr "Sanzo"
+
+msgid "Saplings"
+msgstr "Plants"
 
 msgid "Save and back to the title"
 msgstr "Sauvegarder et revenir au titre"
@@ -1587,6 +1626,9 @@ msgstr "Pas japonais"
 msgid "Stock %s (%d)"
 msgstr "Mettre %s en rayon (%d)"
 
+msgid "Stone"
+msgstr "Pierre"
+
 msgid "Stone basin"
 msgstr "Vasque de pierre"
 
@@ -1731,8 +1773,14 @@ msgstr "La vieille route"
 msgid "The old temple"
 msgstr "Le vieux temple"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "L'entrepôt est plus grand : place pour %d."
+
 msgid "The storehouse is empty."
 msgstr "L'entrepôt est vide."
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "L'entrepôt est plein : vendez, utilisez ou agrandissez."
 
 msgid "The tea house"
 msgstr "La maison de thé"
@@ -1809,6 +1857,9 @@ msgstr "Maison de ville"
 msgid "Travellers' days (ferry)"
 msgstr "Les jours de voyageurs (bac)"
 
+msgid "Trees"
+msgstr "Arbres"
+
 msgid "Tsuru"
 msgstr "Tsuru"
 
@@ -1835,6 +1886,12 @@ msgstr "Boutique d'ombrelles"
 
 msgid "Ume"
 msgstr "Ume"
+
+msgid "Ume plums"
+msgstr "Prunes ume"
+
+msgid "Ume tree"
+msgstr "Prunier ume"
 
 msgid "Uncommon"
 msgstr "Peu commun"
@@ -1913,6 +1970,9 @@ msgstr "Les nuits de vent"
 
 msgid "Winter, snowy nights"
 msgstr "L'hiver, les nuits de neige"
+
+msgid "Wood"
+msgstr "Bois"
 
 msgid "Wooden bench"
 msgstr "Banc en bois"

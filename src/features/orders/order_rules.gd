@@ -55,8 +55,16 @@ static func families_built(game: GameState) -> Array[String]:
 
 ## Is the good one the player can make at their level (a crop unlocked, or a recipe for it unlocked)?
 static func can_make(game: GameState, item: ItemData) -> bool:
+	if item.kind == ItemData.Kind.MATERIAL:
+		return false
 	if item.kind == ItemData.Kind.CROP:
 		return item.unlock_level <= game.level
+	if item.kind == ItemData.Kind.FRUIT:  # (only once a tree of it grows in the orchard)
+		for o: Variant in game.orchard.values():
+			var t: TreeData = game.tree_types.get(StringName((o as Dictionary).tree)) as TreeData
+			if t != null and t.fruit == item.id:
+				return true
+		return false
 	for recipe: RecipeData in game.recipes.values():
 		if recipe.output == item.id and recipe.unlock_level <= game.level:
 			return true

@@ -384,7 +384,70 @@ def seed_bag():
     beans(5, (0.62, 0.50, 0.30), 0.02, 0.05, 0.3)
 
 
-ITEMS = {f.__name__: f for f in (rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+# --- the orchard and the gathering edge (phase 4b, D89) ---------------------------------------------------------------
+
+def _fruit(name, r, c, leaf=True, squash=0.9, dimple=None):
+    ball(name, r, (0, 0, r * squash), c, squash)
+    k.cyl(name + "Stem", 0.012, 0.05, (0, 0, r * 2 * squash + 0.015), m("Stem", WOOD_DARK), verts=6)
+    if dimple:
+        k.cyl(name + "Calyx", r * 0.38, 0.02, (0, 0, r * 2 * squash - 0.005), m("Calyx", dimple), verts=5)
+    if leaf:
+        k.blob(name + "Leaf", (0.12, 0.05, 0.015), (0.06, 0, r * 2 * squash + 0.03), m("Leaf", LEAF), rot=(0, -0.4, 0.3), subdiv=1)
+
+
+def persimmon():
+    _fruit("Kaki", 0.15, (0.98, 0.55, 0.20), leaf=False, squash=0.8, dimple=(0.36, 0.44, 0.22))
+
+
+def mikan():
+    _fruit("Mikan", 0.14, (1.0, 0.64, 0.18), squash=0.85)
+    ball("Mikan2", 0.1, (0.16, 0.06, 0.085), (1.0, 0.66, 0.2), 0.85)
+
+
+def ume():
+    for i, (x, y) in enumerate(((-0.07, 0), (0.08, 0.03), (0.0, -0.08))):
+        ball(f"Ume{i}", 0.08, (x, y, 0.075), (0.74, 0.84, 0.36), 0.95)
+    k.blob("UmeLeaf", (0.14, 0.06, 0.015), (0.02, 0.02, 0.17), m("Leaf", LEAF), rot=(0, -0.3, 0.6), subdiv=1)
+
+
+def wood():
+    for i, (y, z) in enumerate(((-0.07, 0.06), (0.07, 0.06), (0.0, 0.17))):
+        k.cyl(f"Log{i}", 0.065, 0.34, (0, y, z), m("Bark", (0.52, 0.36, 0.24)), verts=12, rot=(0, math.pi / 2, 0))
+        for side in (-1, 1):
+            k.cyl(f"Ring{i}", 0.058, 0.01, (side * 0.17, y, z), m("Ring", (0.88, 0.72, 0.48)), verts=12, rot=(0, math.pi / 2, 0))
+
+
+def bamboo():
+    for i, x in enumerate((-0.08, 0.0, 0.08)):
+        h = 0.36 - abs(x) * 0.8
+        k.cyl(f"Pole{i}", 0.032, h, (x, 0, h / 2), m("Bamboo", (0.62, 0.74, 0.40)), verts=10)
+        for j in range(1, 3):
+            k.cyl(f"Node{i}{j}", 0.036, 0.016, (x, 0, h * j / 3), m("Node", (0.50, 0.62, 0.32)), verts=10)
+    k.cyl("Tie", 0.13, 0.03, (0, 0, 0.12), m("Rope", STRAW), verts=14)
+
+
+def stone():
+    k.blob("Stone1", (0.26, 0.2, 0.15), (0, 0, 0.07), m("Stone", (0.70, 0.68, 0.64)), rot=(0, 0, 0.4))
+    k.blob("Stone2", (0.16, 0.13, 0.11), (0.1, 0.08, 0.17), m("StoneLight", (0.80, 0.78, 0.74)), rot=(0, 0, 1.0))
+
+
+def sapling():
+    k.lathe("Pot", [(0.0, 0.0), (0.09, 0.0), (0.12, 0.13), (0.13, 0.15), (0.0, 0.15)], (0, 0, 0), m("Pot", (0.80, 0.46, 0.32)))
+    k.cyl("Soil", 0.115, 0.02, (0, 0, 0.145), m("Soil", (0.42, 0.30, 0.22)), verts=16)
+    k.cyl("Stem", 0.014, 0.16, (0, 0, 0.23), m("Stem", WOOD_DARK), verts=6)
+    ball("Crown", 0.1, (0, 0, 0.36), LEAF, 0.9)
+    ball("Crown2", 0.07, (0.07, 0.02, 0.31), LEAF_DARK, 0.9)
+
+
+def fertilizer():
+    k.blob("Bag", (0.26, 0.14, 0.32), (0, 0, 0.16), m("Bag", (0.86, 0.80, 0.62)))
+    k.box("Label", (0.14, 0.01, 0.12), (0, -0.075, 0.17), m("Label", (0.52, 0.36, 0.24)), bevel=0.0)
+    k.cyl("Sprout", 0.012, 0.08, (0, 0, 0.36), m("Stem", LEAF_DARK), verts=6)
+    k.blob("SproutLeaf", (0.08, 0.04, 0.015), (0.03, 0, 0.4), m("Leaf", LEAF), rot=(0, -0.4, 0), subdiv=1)
+    k.blob("SproutLeaf2", (0.08, 0.04, 0.015), (-0.03, 0, 0.39), m("Leaf", LEAF), rot=(0, 0.4, 0), subdiv=1)
+
+
+ITEMS = {f.__name__: f for f in (persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

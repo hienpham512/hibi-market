@@ -17,6 +17,11 @@ extends RefCounted
 ##   buy_farm_item {item, count}      fertilizer and other farming items
 ##   use_farm_item {item, field}      fertilizer on a growing crop: part of its remaining time gone
 ##   sell_goods {item, count}         surplus from the storehouse at its base price (orders always pay more)
+##   buy_sapling {tree}               a fruit tree's sapling (unlocked trees) to plant
+##   plant_tree {plot, tree}          on an empty orchard plot; first fruit after its time, then again and again
+##   pick_fruit {plot}                once it bears: its fruit into the storehouse, XP
+##   gather {spot, material}          wood, bamboo or stone from a gathering spot; it grows back
+##   upgrade_storehouse {}            more room, for coins and materials
 ##   take_order {who}                 a customer's offered order into a free slot; its patience ring starts
 ##   decline_order {who}              "not today": the offer goes, nothing lost
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
@@ -44,7 +49,8 @@ func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
-			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods"]:
+			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
+			&"gather", &"upgrade_storehouse"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -95,6 +101,8 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	if growth(game, field) < 1.0:
 		return _no(&"not_ready")
 	var crop: ItemData = game.items.get(StringName(game.fields[field].crop)) as ItemData
+	if not has_room(crop.harvest):
+		return _no(&"storehouse_full")
 	game.fields.erase(field)
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
@@ -160,6 +168,9 @@ func _collect(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
 	if craft_progress(game, ws) < 1.0:
 		return _no(&"not_ready")
+	var first: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
+	if first != null and not has_room(first.output_count):
+		return _no(&"storehouse_full")
 	var recipe: RecipeData = null
 	var made: int = 0
 	while craft_progress(game, ws) >= 1.0:  # (every finished job: the front one, then each queued one already done)
@@ -870,4 +881,125 @@ func _sell_goods(r: BackendRequest) -> BackendResult:
 	game.earn("farm_sales", paid)
 	var out := _ok()
 	out.data = {"item": String(item.id), "count": n, "paid": paid}
+	return out
+
+
+# --- the orchard, the gathering edge, the storehouse's room (D89) -----------------------------------------------------
+
+const GATHER_SECONDS: int = 600
+const GATHER_MATERIALS: Array[String] = ["wood", "bamboo", "stone"]
+## Storehouse upgrades: level -> [coins, wood, bamboo, stone] to reach the next level.
+static func storehouse_upgrade_cost(at_level: int) -> Array:
+	return [80 * at_level, 2 + 2 * at_level, 1 + 2 * at_level, 2 + 2 * at_level]
+
+
+func has_room(n: int) -> bool:
+	return game.storehouse_used() + n <= GameState.storehouse_capacity(game.storehouse_level)
+
+
+## How far an orchard tree has got toward its next fruit (0..1), -1 for an empty plot.
+static func fruit_progress(state: GameState, plot: String) -> float:
+	if not state.orchard.has(plot):
+		return -1.0
+	var o: Dictionary = state.orchard[plot]
+	var t: TreeData = state.tree_types.get(StringName(o.tree)) as TreeData
+	if t == null:
+		return 1.0
+	var picked: int = int(o.get("picked_at", 0))
+	var start: int = picked if picked > 0 else int(o.planted_at)
+	var need: float = 4.0 if state.tutorial_active else float(t.regrow_seconds if picked > 0 else t.first_seconds)
+	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
+
+
+func _buy_sapling(r: BackendRequest) -> BackendResult:
+	var t: TreeData = game.tree_types.get(StringName(r.payload.get("tree", ""))) as TreeData
+	if t == null:
+		return _no(&"bad_request")
+	if t.unlock_level > game.level:
+		return _no(&"locked")
+	if game.coins < t.sapling_cost:
+		return _no(&"not_enough_coins")
+	game.coins -= t.sapling_cost
+	game.spend("trees", t.sapling_cost)
+	game.saplings[String(t.id)] = int(game.saplings.get(String(t.id), 0)) + 1
+	var out := _ok()
+	out.data = {"tree": String(t.id), "have": int(game.saplings[String(t.id)])}
+	return out
+
+
+func _plant_tree(r: BackendRequest) -> BackendResult:
+	var plot := String(r.payload.get("plot", ""))
+	var tree := String(r.payload.get("tree", ""))
+	if not plot.begins_with("orchard:") or not game.tree_types.has(StringName(tree)):
+		return _no(&"bad_request")
+	if game.orchard.has(plot):
+		return _no(&"field_busy")
+	if int(game.saplings.get(tree, 0)) <= 0:
+		return _no(&"no_saplings")
+	game.saplings[tree] = int(game.saplings[tree]) - 1
+	game.orchard[plot] = {"tree": tree, "planted_at": game.now(), "picked_at": 0}
+	game.add_xp(5)
+	game.record(&"plant_tree")
+	return _ok()
+
+
+func _pick_fruit(r: BackendRequest) -> BackendResult:
+	var plot := String(r.payload.get("plot", ""))
+	if fruit_progress(game, plot) < 1.0:
+		return _no(&"not_ready")
+	var t: TreeData = game.tree_types.get(StringName(game.orchard[plot].tree)) as TreeData
+	if not has_room(t.fruit_count):
+		return _no(&"storehouse_full")
+	game.add_item(t.fruit, t.fruit_count)
+	var fruit: ItemData = game.items.get(t.fruit) as ItemData
+	game.add_xp((fruit.xp if fruit != null else 2) * t.fruit_count)
+	game.orchard[plot]["picked_at"] = game.now()
+	game.record(&"harvest")
+	game.tally("harvests", t.fruit_count)
+	var out := _ok()
+	out.data = {"item": String(t.fruit), "count": t.fruit_count}
+	return out
+
+
+## When a gathering spot can be gathered again (0 when ready now).
+static func gather_left(state: GameState, spot: String) -> int:
+	if not state.gathered.has(spot):
+		return 0
+	return maxi(0, int(state.gathered[spot]) + GATHER_SECONDS - state.now())
+
+
+func _gather(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var material := String(r.payload.get("material", ""))
+	if not spot.begins_with("gather:") or not GATHER_MATERIALS.has(material):
+		return _no(&"bad_request")
+	if gather_left(game, spot) > 0:
+		return _no(&"not_ready")
+	var n: int = 2 + (hash(spot + str(game.now() / 60)) % 2)  # (2 or 3: the rules decide, never the client)
+	if not has_room(n):
+		return _no(&"storehouse_full")
+	game.add_item(StringName(material), n)
+	game.gathered[spot] = game.now()
+	game.add_xp(2)
+	game.record(&"gather")
+	var out := _ok()
+	out.data = {"item": material, "count": n}
+	return out
+
+
+func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
+	var cost: Array = storehouse_upgrade_cost(game.storehouse_level)
+	if game.coins < int(cost[0]):
+		return _no(&"not_enough_coins")
+	for i: int in 3:
+		if game.count(StringName(GATHER_MATERIALS[i])) < int(cost[i + 1]):
+			return _no(&"missing_ingredients")
+	game.coins -= int(cost[0])
+	game.spend("upgrades", int(cost[0]))
+	for i: int in 3:
+		game.add_item(StringName(GATHER_MATERIALS[i]), -int(cost[i + 1]))
+	game.storehouse_level += 1
+	game.add_xp(15)
+	var out := _ok()
+	out.data = {"level": game.storehouse_level, "capacity": GameState.storehouse_capacity(game.storehouse_level)}
 	return out

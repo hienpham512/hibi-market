@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"mikan"
+display_name = "Mikan"
+kind = 2
+price = 14
+colour = Color(1.0, 0.64, 0.18, 1)
+unlock_level = 4
+xp = 4
+store = &"vegetable"

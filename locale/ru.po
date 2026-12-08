@@ -54,6 +54,9 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "Саженец (%s) в руке: нажмите на пустой участок сада."
+
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
@@ -71,6 +74,9 @@ msgstr "Пришло письмо от моей ученицы, спустя с�
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "Саженец растёт в саду у дома; он плодоносит снова и снова."
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
@@ -125,6 +131,9 @@ msgstr "Уже максимальный уровень."
 
 msgid "Amabie"
 msgstr "Амабиэ"
+
+msgid "An empty orchard plot"
+msgstr "Пустой участок сада"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "А пустой участок рядом, где была кондитерская… кто-то должен её отстроить."
@@ -293,6 +302,9 @@ msgstr "Купить и расчистить"
 
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
+
+msgid "Buy saplings"
+msgstr "Купить саженцы"
 
 msgid "Buy seeds"
 msgstr "Купить семена"
@@ -810,6 +822,9 @@ msgstr "Исида"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
+msgid "It grows back in %s."
+msgstr "Отрастёт через %s."
+
 msgid "It would block a path"
 msgstr "Это перекроет дорожку"
 
@@ -960,6 +975,9 @@ msgstr "Ур. %d"
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
 
+msgid "Make it bigger"
+msgstr "Расширить"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"
 
@@ -1013,6 +1031,12 @@ msgstr "Торговая лодка"
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
+
+msgid "Mikan"
+msgstr "Мандарины"
+
+msgid "Mikan tree"
+msgstr "Мандариновое дерево"
 
 msgid "Mike"
 msgstr "Микэ"
@@ -1142,6 +1166,9 @@ msgstr "Заказов нет: нажмите на покупателя с об�
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "Нет саженцев: их продаёт лавка Тамы."
 
 msgid "No seeds for this plot"
 msgstr "Нет семян для этой грядки"
@@ -1290,6 +1317,12 @@ msgstr "Дорожки"
 msgid "Persimmon tree"
 msgstr "Хурма"
 
+msgid "Persimmons"
+msgstr "Хурма"
+
+msgid "Pick the fruit"
+msgstr "Собрать плоды"
+
 msgid "Pick up and move (click a piece)"
 msgstr "Взять и переместить (нажмите)"
 
@@ -1425,6 +1458,9 @@ msgstr "Ночи у реки"
 msgid "Roadside shrine"
 msgstr "Придорожное святилище"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "Место: %d из %d. Дерево, бамбук и камень — с мест сбора на краю фермы (нажмите на них)."
+
 msgid "Ryo"
 msgstr "Рё"
 
@@ -1442,6 +1478,9 @@ msgstr "Сакура"
 
 msgid "Sanzo"
 msgstr "Сандзо"
+
+msgid "Saplings"
+msgstr "Саженцы"
 
 msgid "Save and back to the title"
 msgstr "Сохранить и выйти в меню"
@@ -1587,6 +1626,9 @@ msgstr "Камни-ступени"
 msgid "Stock %s (%d)"
 msgstr "Выставить %s (%d)"
 
+msgid "Stone"
+msgstr "Камень"
+
 msgid "Stone basin"
 msgstr "Каменная чаша"
 
@@ -1731,8 +1773,14 @@ msgstr "Старая дорога"
 msgid "The old temple"
 msgstr "Старый храм"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "Склад больше: места на %d."
+
 msgid "The storehouse is empty."
 msgstr "Склад пуст."
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "Склад полон: продайте, используйте или расширьте."
 
 msgid "The tea house"
 msgstr "Чайный дом"
@@ -1809,6 +1857,9 @@ msgstr "Городской дом"
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
 
+msgid "Trees"
+msgstr "Деревья"
+
 msgid "Tsuru"
 msgstr "Цуру"
 
@@ -1835,6 +1886,12 @@ msgstr "Лавка зонтов"
 
 msgid "Ume"
 msgstr "Умэ"
+
+msgid "Ume plums"
+msgstr "Сливы умэ"
+
+msgid "Ume tree"
+msgstr "Дерево умэ"
 
 msgid "Uncommon"
 msgstr "Необычный"
@@ -1913,6 +1970,9 @@ msgstr "Ветреные ночи"
 
 msgid "Winter, snowy nights"
 msgstr "Зимой, в снежные ночи"
+
+msgid "Wood"
+msgstr "Дерево"
 
 msgid "Wooden bench"
 msgstr "Деревянная скамья"

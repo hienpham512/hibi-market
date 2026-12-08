@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"bamboo"
+display_name = "Bamboo"
+kind = 3
+price = 4
+colour = Color(0.62, 0.74, 0.4, 1)
+xp = 1
+store = &""

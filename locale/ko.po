@@ -54,6 +54,9 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "%s 묘목을 들었어요: 빈 과수원 자리를 클릭해요."
+
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
@@ -71,6 +74,9 @@ msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼
 
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "묘목은 농가 옆 계단밭 과수원에서 자라 열매를 맺고, 계속 다시 맺어요."
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과자로 선반을 가득 채울게요."
@@ -125,6 +131,9 @@ msgstr "이미 최고 레벨이에요."
 
 msgid "Amabie"
 msgstr "아마비에"
+
+msgid "An empty orchard plot"
+msgstr "빈 과수원 자리"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누가 다시 지어 주면 좋겠네요."
@@ -293,6 +302,9 @@ msgstr "땅을 사서 개간하기"
 
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
+
+msgid "Buy saplings"
+msgstr "묘목 사기"
 
 msgid "Buy seeds"
 msgstr "씨앗 사기"
@@ -810,6 +822,9 @@ msgstr "이시다"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
 
+msgid "It grows back in %s."
+msgstr "%s 뒤에 다시 자라요."
+
 msgid "It would block a path"
 msgstr "길을 막아요"
 
@@ -960,6 +975,9 @@ msgstr "Lv %d"
 msgid "Make green tea"
 msgstr "녹차 만들기"
 
+msgid "Make it bigger"
+msgstr "넓히기"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
 
@@ -1013,6 +1031,12 @@ msgstr "상선"
 
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
+
+msgid "Mikan"
+msgstr "귤"
+
+msgid "Mikan tree"
+msgstr "귤나무"
 
 msgid "Mike"
 msgstr "미케"
@@ -1142,6 +1166,9 @@ msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭�
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "묘목이 없어요. 타마의 가게에서 팔아요."
 
 msgid "No seeds for this plot"
 msgstr "이 밭에 심을 씨앗이 없어요"
@@ -1290,6 +1317,12 @@ msgstr "길"
 msgid "Persimmon tree"
 msgstr "감나무"
 
+msgid "Persimmons"
+msgstr "감"
+
+msgid "Pick the fruit"
+msgstr "열매 따기"
+
 msgid "Pick up and move (click a piece)"
 msgstr "들어서 이동 (클릭)"
 
@@ -1425,6 +1458,9 @@ msgstr "강가의 밤"
 msgid "Roadside shrine"
 msgstr "길가 사당"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 장소에서 (클릭)."
+
 msgid "Ryo"
 msgstr "료"
 
@@ -1442,6 +1478,9 @@ msgstr "사쿠라"
 
 msgid "Sanzo"
 msgstr "산조"
+
+msgid "Saplings"
+msgstr "묘목"
 
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
@@ -1587,6 +1626,9 @@ msgstr "징검돌"
 msgid "Stock %s (%d)"
 msgstr "%s 진열 (%d)"
 
+msgid "Stone"
+msgstr "돌"
+
 msgid "Stone basin"
 msgstr "돌 물그릇"
 
@@ -1731,8 +1773,14 @@ msgstr "옛길"
 msgid "The old temple"
 msgstr "옛 절"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "창고가 넓어졌어요: %d개까지."
+
 msgid "The storehouse is empty."
 msgstr "창고가 비었어요."
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "창고가 가득 찼어요. 팔거나 쓰거나 넓혀요."
 
 msgid "The tea house"
 msgstr "찻집"
@@ -1809,6 +1857,9 @@ msgstr "마치야"
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
 
+msgid "Trees"
+msgstr "나무"
+
 msgid "Tsuru"
 msgstr "츠루"
 
@@ -1835,6 +1886,12 @@ msgstr "우산 가게"
 
 msgid "Ume"
 msgstr "우메"
+
+msgid "Ume plums"
+msgstr "매실"
+
+msgid "Ume tree"
+msgstr "매화나무"
 
 msgid "Uncommon"
 msgstr "드묾"
@@ -1913,6 +1970,9 @@ msgstr "바람 부는 밤"
 
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"
+
+msgid "Wood"
+msgstr "나무"
 
 msgid "Wooden bench"
 msgstr "나무 벤치"

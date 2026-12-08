@@ -48,10 +48,10 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "farm_trough.glb", "DECORATION", 27.0, 11.5, 0.0),
     (W + "farm_trough.glb", "DECORATION", 20.0, -11.0, 90.0),
     (W + "farm_hay_bale.glb", "DECORATION", 31.5, -4.0, 70.0),
-    (W + "farm_debris_a.glb", "DECORATION", -36.0, 6.0, 30.0),
-    (W + "farm_debris_a.glb", "DECORATION", 35.0, -20.0, 200.0),
-    (W + "nature_rocks_a.glb", "DECORATION", 16.0, -22.0, 0.0),
-    (W + "nature_rocks_a.glb", "DECORATION", -36.0, -10.0, 140.0),
+    (W + "farm_debris_a.glb", "GATHER", -36.0, 6.0, 30.0),      # gathering spots (D89): fallen wood, rocks, bamboo
+    (W + "farm_debris_a.glb", "GATHER", 35.0, -20.0, 200.0),
+    (W + "nature_rocks_a.glb", "GATHER", 16.0, -22.0, 0.0),
+    (W + "nature_rocks_a.glb", "GATHER", -36.0, -10.0, 140.0),
     (W + "jizo_statue_a.glb", "DECORATION", 26.0, 20.5, 0.0),
     (W + "stone_lantern_small_a.glb", "LANTERN", 33.5, 20.5, 0.0),
     (W + "flowerbed_a.glb", "DECORATION", -20.5, -16.0, 0.0),
@@ -64,13 +64,14 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "barrel_pile_a.glb", "DECORATION", -4.0, 12.5, 0.0),
 ]
 # the orchard (west), trees round the edges, the bamboo grove at the back
-for x, z, m in ((-35, -24, "tree_persimmon_a"), (-30, -25, "tree_plum_a"), (-25.5, -24.5, "tree_persimmon_a"),
-                (-35, -18, "tree_plum_a"), (-30, -18.5, "tree_persimmon_a"), (-36, 18, "tree_sakura_a"),
+for x, z in ((-35.0, -24.0), (-30.5, -24.5), (-26.0, -24.0), (-35.0, -18.5), (-30.5, -18.5), (-26.0, -18.8)):
+    PIECES.append((W + "orchard_plot_a.glb", "ORCHARD", x, z, 0.0))  # the orchard terrace's plots (D89)
+for x, z, m in ((-36, 18, "tree_sakura_a"),
                 (-2, -25, "tree_maple_a"), (2, 18, "tree_small_round_a"), (36, -8, "tree_ginkgo_a"),
                 (36, 14, "tree_pine_a"), (16, 18, "tree_sakura_a"), (8, -24, "tree_pine_a")):
     PIECES.append((W + m + ".glb", "TREE", float(x), float(z), x * 13.0))
 for x in (-32.0, -26.0, -10.0, 4.0, 20.0, 28.0, 34.0):
-    PIECES.append((W + "nature_bamboo_a.glb", "TREE", x, -27.5, x * 10))
+    PIECES.append((W + "nature_bamboo_a.glb", "GATHER" if x in (-10.0, 20.0) else "TREE", x, -27.5, x * 10))
 for x in (M + "tree_keyaki_a.glb",):
     PIECES += [(x, "TREE", -37.0, -4.0, 0.0), (x, "TREE", 37.0, 2.0, 120.0)]
 for z in (-22.0, -19.6, -17.2):  # the tea terrace, east
@@ -116,7 +117,8 @@ for px, pz in PADDIES:
     PIECES.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
 PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
 
-KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8}
+KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8,
+         "ORCHARD": 9, "GATHER": 10}
 STREET = (-38.0, 18.0, 76.0, 2.2)  # the lower lane toward the market
 FLAT = (-40.0, -29.0, 80.0, 56.0)
 

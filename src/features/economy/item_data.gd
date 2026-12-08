@@ -3,7 +3,7 @@ extends Resource
 ## A crop or a product (docs/economy.md): what it is, what it sells for (coins by day; spirits pay in kitsunebi at
 ## night), and for a crop how long it grows and what its seed costs. Data only (data/items/<id>.tres).
 
-enum Kind { CROP, PRODUCT }
+enum Kind { CROP, PRODUCT, FRUIT, MATERIAL }  # (FRUIT from the orchard, MATERIAL from the gathering edge: D89)
 
 @export var id: StringName = &""
 @export var display_name: String = ""

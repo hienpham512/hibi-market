@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"persimmon"
+display_name = "Persimmon tree"
+fruit = &"persimmon"
+sapling_cost = 90
+unlock_level = 3
+first_seconds = 420
+regrow_seconds = 240
+fruit_count = 4
+model = "res://assets/models/world/tree_persimmon_a.glb"

@@ -798,3 +798,19 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   family's first good; farm workshops: their first product; Tama's store: a seed bag), the kanji brushed under it
   (菜 菓 茶 豆 麺 鮨 ゆ 宿…; TownBuildingData.emblem), red tassels, both faces painted, a gentle sway. Businesses
   without goods show their kanji large. Homes and ruins have none.
+
+## D89 — Phase 4b of game flow v3: the orchard, the gathering edge, the storehouse's room (8 Dec)
+- **The orchard:** six orchard plots on the terrace by the farmhouse (`ORCHARD` pieces, a soil mound in a stone ring).
+  Saplings from Tama's store (**Trees** tab: ume 60銭 level 2, persimmon 90銭 level 3, mikan 110銭 level 4;
+  data/orchard, TreeData) go in hand; click or hover an empty plot to plant. A sapling grows to full size until its
+  first fruit, then bears again after each picking (ume 5 min then 3, persimmon 7 then 4, mikan 8 then 4½); fruit
+  shows on the tree only when it bears, with its picture over it; pick with the sickle (hover works). New items: ume
+  plums, persimmons, mikan (kind FRUIT; orders and the merchant boat ask for a fruit only once its tree grows).
+- **The gathering edge:** fallen wood, rocks and two bamboo clumps at the farm's edge (`GATHER` pieces). A click
+  gathers 2–3 wood, stone or bamboo (kind MATERIAL; the rules roll it); the spot shrinks and grows back in 10 minutes.
+- **The storehouse's room:** 100 to start, +50 a level; harvests, workshop goods, fruit and gathering are refused
+  when it is full ("sell or use some goods, or make it bigger"). Upgraded from the storehouse window's **Make it
+  bigger** tab for coins, wood, bamboo and stone (more each level).
+- **Animals:** the coop and the barn already work as feed and collect (rice → eggs, cabbage → milk) with the
+  workshop queue (D86); building them is in the store's Animals tab.
+- New full art: wood, bamboo, stone, ume, persimmon, mikan, sapling, fertilizer; the mikan tree model.

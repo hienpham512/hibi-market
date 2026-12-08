@@ -118,8 +118,8 @@ func spots_for(round_name: String) -> Array[Dictionary]:
 			for slot: BuildingSlot in layout.buildings:
 				out.append({"go": slot.buy_spot(slot.level), "face": slot.position, "act": &"work"})
 		"debris":
-			for p: PlacePiece in layout.pieces_of(PlacePiece.Kind.DECORATION):
-				if p.model != null and p.model.resource_path.contains("debris"):
+			for p: PlacePiece in layout.pieces_of(PlacePiece.Kind.DECORATION) + layout.pieces_of(PlacePiece.Kind.GATHER):
+				if p.model != null and (p.model.resource_path.contains("debris") or p.kind == PlacePiece.Kind.GATHER):
 					out.append({"go": p.position + Vector3(0, 0, 1.1), "face": p.position, "act": &"work"})
 		"yard":  # (in front of the farmhouse)
 			for i: int in 5:

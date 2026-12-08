@@ -245,7 +245,7 @@ func _refill_orders() -> void:
 		return
 	var pool: Array[ItemData] = []
 	for item: ItemData in game.items.values():
-		if item.unlock_level <= game.level:
+		if OrderRules.can_make(game, item):  # (what the player can make now: no fruit without its tree, no materials)
 			pool.append(item)
 	if pool.is_empty():
 		return
@@ -317,7 +317,7 @@ func _refill_requests() -> void:
 			profile = pr
 	var pool: Array[ItemData] = []
 	for item: ItemData in game.items.values():
-		var unlocked: bool = item.unlock_level <= game.level if item.kind == ItemData.Kind.CROP else _recipe_unlocked(item.id)
+		var unlocked: bool = OrderRules.can_make(game, item)
 		var loved: bool = profile == null or profile.favourite_goods.is_empty() or profile.favourite_goods.has(String(item.store))
 		if unlocked and loved:
 			pool.append(item)
@@ -530,7 +530,7 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		return null
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
-		if piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
+		if piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD, PlacePiece.Kind.GATHER]:
 			if not held.is_empty() and not fits_held(p, int(hit.index)):
 				return null
 			return p.piece_nodes[int(hit.index)]
@@ -619,6 +619,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
 		use_held(p, int(hit.index))
 		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.GATHER:
+		_gather(p, int(hit.index))
+		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.ORCHARD:
+		open_orchard(p, int(hit.index))
+		return
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
@@ -682,6 +688,10 @@ func _reason(error: StringName) -> String:
 			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
+		&"storehouse_full":
+			return tr("The storehouse is full: sell or use some goods, or make it bigger.")
+		&"no_saplings":
+			return tr("No saplings: Tama's farm store sells them.")
 		&"no_seeds":
 			return tr("No seeds left: buy more at the farm store.")
 		&"queue_full":
@@ -1088,8 +1098,9 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 func open_storehouse() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Storehouse")
+	w.title = tr("Storehouse") + "  %d/%d" % [game.storehouse_used(), GameState.storehouse_capacity(game.storehouse_level)]
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
-		["category_decor", tr("Decorations"), _storehouse_decor]]
+		["category_decor", tr("Decorations"), _storehouse_decor], ["wood", tr("Make it bigger"), _storehouse_upgrade]]
 	open_window(w)
 
 
@@ -1213,6 +1224,7 @@ func _process(delta: float) -> void:
 		var h: float = p.lighting.hour()
 		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
 	if p is FarmBase:
+		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):
 			p.set_meta(&"land_shown", true)
 			_refresh_land(p)
@@ -1592,6 +1604,15 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 	if held.is_empty() or index < 0 or index >= p.layout.pieces.size() or _busy_fields.has(index):
 		return false
 	var piece: PlacePiece = p.layout.pieces[index]
+	if piece.kind == PlacePiece.Kind.ORCHARD:  # (a sapling on an empty plot; the sickle on a tree that bears)
+		var fp: float = MarketRules.fruit_progress(game, orchard_key(index))
+		if held == "sickle":
+			return fp >= 1.0
+		if held.begins_with("sapling:"):
+			return fp < 0.0 and int(game.saplings.get(held.trim_prefix("sapling:"), 0)) > 0
+		return false
+	if held.begins_with("sapling:"):
+		return false
 	if piece.kind != PlacePiece.Kind.FIELD and piece.kind != PlacePiece.Kind.PADDY:
 		return false
 	if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, index)):
@@ -1608,6 +1629,13 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 
 func use_held(p: PlaceBase, index: int) -> void:
 	_busy_fields[index] = true
+	if p.layout.pieces[index].kind == PlacePiece.Kind.ORCHARD:
+		if held == "sickle":
+			await _pick(p, index)
+		else:
+			await _plant_tree(p, index, held.trim_prefix("sapling:"))
+		_busy_fields.erase(index)
+		return
 	if held == "sickle":
 		await _harvest(p, index)
 	elif game.farm_item_types.has(StringName(held)):
@@ -1677,7 +1705,7 @@ func _show_held() -> void:
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_held_badge.add_child(words)
 	var pic: TextureRect = _held_badge.get_node("Pic") as TextureRect
-	pic.texture = Icons.best(held)
+	pic.texture = Icons.best("sapling" if held.begins_with("sapling:") else held)
 	_held_badge.visible = not held.is_empty()
 
 
@@ -1691,9 +1719,9 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const STORE_TABS: Array = [["seed_bag", "Seeds"], ["fertilizer", "Farming items"], ["egg", "Animals"],
+const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
-const _WORDS_STORE: Array = ["Seeds", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
+const _WORDS_STORE: Array = ["Seeds", "Trees", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
 const SEED_PACK: int = 5
 var _store_tab: int = 0
 
@@ -1705,7 +1733,7 @@ func open_farm_store(tab: int = -1) -> void:
 	w.title = tr("Tama's farm store")
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
-	var fills: Array[Callable] = [_store_seeds, _store_items, _store_animals, _store_workshops, _store_decor, _store_sell]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_items, _store_animals, _store_workshops, _store_decor, _store_sell]
 	for i: int in STORE_TABS.size():
 		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
 	open_window(w)
@@ -1727,9 +1755,11 @@ func open_window(w: CatalogWindow) -> void:
 			hud.overlay_open = false
 		if _store_tab >= 0 and w.title == tr("Tama's farm store"):
 			_store_tab = w.tab)
+	var ref: WeakRef = weakref(w)  # (a closer may run after the window is gone)
 	hud.closers.append(func() -> void:
-		if is_instance_valid(w):
-			w.close())
+		var win := ref.get_ref() as CatalogWindow
+		if win != null:
+			win.close())
 
 
 func close_window() -> void:
@@ -1849,3 +1879,196 @@ func _sell_goods(item: ItemData, n: int) -> void:
 	if r.accepted:
 		_sound(&"coin")
 		hud.toast(tr("Sold %d %s: +%d銭") % [n, tr(item.display_name), int(r.data.paid)])
+
+
+# --- the orchard and the gathering edge (phase 4b, D89) ---------------------------------------------------------------
+
+static func orchard_key(index: int) -> String:
+	return "orchard:%d" % index
+
+
+static func gather_key(index: int) -> String:
+	return "gather:%d" % index
+
+
+## What a gathering spot gives: its model says (fallen wood, rocks, bamboo).
+static func gather_material(piece: PlacePiece) -> String:
+	var path: String = piece.model.resource_path if piece.model != null else ""
+	if path.contains("rock"):
+		return "stone"
+	if path.contains("bamboo"):
+		return "bamboo"
+	return "wood"
+
+
+func _gather(p: PlaceBase, index: int) -> void:
+	var key := gather_key(index)
+	var left: int = MarketRules.gather_left(game, key)
+	if left > 0:
+		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
+		return
+	var material: String = gather_material(p.layout.pieces[index])
+	var r: BackendResult = await ask(&"gather", {"spot": key, "material": material})
+	if not r.accepted:
+		return
+	var item: ItemData = game.items.get(StringName(material)) as ItemData
+	_sound(&"pop")
+	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
+	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name) if item != null else material])
+	_fly_from(p, at, material, "storehouse", int(r.data.count))
+
+
+## An orchard plot's bubble: saplings owned to plant (and Buy saplings), a growing tree's time, Pick when it bears.
+func open_orchard(p: PlaceBase, index: int) -> void:
+	if fits_held(p, index):
+		use_held(p, index)
+		return
+	var key := orchard_key(index)
+	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 1.2, 0), p.camera, func(b: ActionBubble) -> void:
+		var g: float = MarketRules.fruit_progress(game, key)
+		if g < 0.0:
+			var any: bool = false
+			for t: TreeData in _sorted_trees():
+				var have: int = int(game.saplings.get(String(t.id), 0))
+				if have <= 0:
+					continue
+				any = true
+				var tree: TreeData = t
+				b.action(String(t.fruit), tr(t.display_name), func() -> void:
+					hold("sapling:" + String(tree.id))
+					_plant_tree(p, index, String(tree.id)), true, "×%d" % have, &"default", 46.0)
+			if not any:
+				b.header("sapling", tr("An empty orchard plot"))
+			b.action("shop", tr("Buy saplings"), func() -> void: open_farm_store(1), true, "", &"buy", 46.0)
+			return
+		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
+		b.header(String(t.fruit), tr(t.display_name))
+		if g < 1.0:
+			var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
+			var total: float = float(t.regrow_seconds if picked else t.first_seconds)
+			b.progress(g, _time(int(ceil((1.0 - g) * total))))
+		else:
+			b.action("sickle", tr("Pick the fruit"), func() -> void:
+				hold("sickle")
+				_pick(p, index), true, "+%d" % t.fruit_count, &"primary"))
+
+
+func _sorted_trees() -> Array[TreeData]:
+	var out: Array[TreeData] = []
+	for t: TreeData in game.tree_types.values():
+		out.append(t)
+	out.sort_custom(func(a: TreeData, b: TreeData) -> bool: return a.unlock_level < b.unlock_level)
+	return out
+
+
+func _plant_tree(p: PlaceBase, index: int, tree: String) -> void:
+	var r: BackendResult = await ask(&"plant_tree", {"plot": orchard_key(index), "tree": tree})
+	if r.accepted:
+		_sound(&"knock")
+		_show_orchard(p)
+		if int(game.saplings.get(tree, 0)) <= 0 and held.begins_with("sapling:"):
+			empty_hands()
+
+
+func _pick(p: PlaceBase, index: int) -> void:
+	var r: BackendResult = await ask(&"pick_fruit", {"plot": orchard_key(index)})
+	if not r.accepted:
+		return
+	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+	_sound(&"pop")
+	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
+	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	_show_orchard(p)
+
+
+## The trees on the orchard plots (a sapling grows to full size before its first fruit; the fruit shows only when it
+## bears), the fruit's picture over a tree that bears, and the gathering spots smaller while they grow back.
+func _show_orchard(p: PlaceBase) -> void:
+	for i: int in p.layout.pieces.size():
+		var piece: PlacePiece = p.layout.pieces[i]
+		if i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
+			continue
+		var node: Node3D = p.piece_nodes[i]
+		if piece.kind == PlacePiece.Kind.GATHER:
+			var grown: bool = MarketRules.gather_left(game, gather_key(i)) <= 0
+			node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
+			continue
+		if piece.kind != PlacePiece.Kind.ORCHARD:
+			continue
+		var key := orchard_key(i)
+		var tree_node := node.get_node_or_null("Tree") as Node3D
+		if not game.orchard.has(key):
+			if tree_node != null:
+				tree_node.queue_free()
+			_marker(node, "", 0.0, "")
+			continue
+		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
+		if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
+			if tree_node != null:
+				tree_node.queue_free()
+			var scene := load(t.model) as PackedScene
+			if scene == null:
+				continue
+			tree_node = scene.instantiate() as Node3D
+			tree_node.name = "Tree"
+			tree_node.set_meta(&"tree", String(t.id))
+			node.add_child(tree_node)
+			ToonMaterials.apply(tree_node)
+			for foot: Node in tree_node.find_children("Foot*", "", true, false):  # (the plot is its foot)
+				(foot as Node3D).visible = false
+		var g: float = MarketRules.fruit_progress(game, key)
+		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
+		var size: float = 1.0 if picked else lerpf(0.35, 1.0, clampf(g, 0.0, 1.0))
+		tree_node.scale = Vector3.ONE * size
+		var bears: bool = g >= 1.0
+		for part: Node in tree_node.find_children("*", "Node3D", true, false):
+			var n := String(part.name)
+			if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
+				(part as Node3D).visible = bears
+		_marker(node, String(t.fruit) if bears else "", 3.4 * size, "")
+
+
+func _store_trees(w: CatalogWindow) -> void:
+	for t: TreeData in _sorted_trees():
+		var locked: bool = t.unlock_level > game.level
+		var have: int = int(game.saplings.get(String(t.id), 0))
+		var tree: TreeData = t
+		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else "%d銭" % t.sapling_cost,
+			not locked and game.coins >= t.sapling_cost, func() -> void: _buy_sapling(tree))
+	w.note(tr("A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."))
+
+
+func _buy_sapling(t: TreeData) -> void:
+	var r: BackendResult = await ask(&"buy_sapling", {"tree": String(t.id)})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	close_window()
+	hold("sapling:" + String(t.id))
+	hud.toast(tr("A %s sapling in hand: click an empty orchard plot.") % tr(t.display_name))
+
+
+func _storehouse_upgrade(w: CatalogWindow) -> void:
+	var cost: Array = MarketRules.storehouse_upgrade_cost(game.storehouse_level)
+	var ok: bool = game.coins >= int(cost[0])
+	var need: PackedStringArray = []
+	for i: int in 3:
+		var id: String = MarketRules.GATHER_MATERIALS[i]
+		var have: int = game.count(StringName(id))
+		ok = ok and have >= int(cost[i + 1])
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		w.card(id, tr(item.display_name), "%d/%d" % [have, int(cost[i + 1])], true, func() -> void: pass,
+			Color("8fd694") if have >= int(cost[i + 1]) else Color("ff8a6a"))
+	w.card("storehouse", tr("Make it bigger"), "%d銭 → %d" % [int(cost[0]), GameState.storehouse_capacity(game.storehouse_level + 1)], ok,
+		func() -> void: _upgrade_storehouse())
+	w.note(tr("Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them).") % [
+		game.storehouse_used(), GameState.storehouse_capacity(game.storehouse_level)])
+
+
+func _upgrade_storehouse() -> void:
+	var r: BackendResult = await ask(&"upgrade_storehouse", {})
+	if r.accepted:
+		_sound(&"chime")
+		close_window()
+		hud.toast(tr("The storehouse is bigger: room for %d.") % int(r.data.capacity))

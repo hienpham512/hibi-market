@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"mikan"
+display_name = "Mikan tree"
+fruit = &"mikan"
+sapling_cost = 110
+unlock_level = 4
+first_seconds = 480
+regrow_seconds = 270
+fruit_count = 5
+model = "res://assets/models/world/tree_mikan_a.glb"

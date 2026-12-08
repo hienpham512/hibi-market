@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"ume"
+display_name = "Ume plums"
+kind = 2
+price = 10
+colour = Color(0.74, 0.84, 0.36, 1)
+unlock_level = 2
+xp = 3
+store = &"vegetable"

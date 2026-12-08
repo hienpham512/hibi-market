@@ -54,6 +54,9 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
+msgid "A %s sapling in hand: click an empty orchard plot."
+msgstr "Đang cầm cây giống %s: bấm vào ô vườn cây trống."
+
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
@@ -71,6 +74,9 @@ msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởn
 
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
+
+msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
+msgstr "Cây giống mọc ở vườn cây cạnh nhà; ra quả rồi lại ra quả mãi."
 
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
@@ -125,6 +131,9 @@ msgstr "Đã ở cấp cao nhất."
 
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "An empty orchard plot"
+msgstr "Ô vườn cây trống"
 
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày xưa... ai đó nên xây lại."
@@ -293,6 +302,9 @@ msgstr "Mua và khai hoang"
 
 msgid "Buy it in the shop first."
 msgstr "Hãy mua ở cửa hàng trước."
+
+msgid "Buy saplings"
+msgstr "Mua cây giống"
 
 msgid "Buy seeds"
 msgstr "Mua hạt giống"
@@ -810,6 +822,9 @@ msgstr "Ishida"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
 
+msgid "It grows back in %s."
+msgstr "Mọc lại sau %s."
+
 msgid "It would block a path"
 msgstr "Sẽ chắn mất đường"
 
@@ -960,6 +975,9 @@ msgstr "Cấp %d"
 msgid "Make green tea"
 msgstr "Làm trà xanh"
 
+msgid "Make it bigger"
+msgstr "Mở rộng"
+
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"
 
@@ -1013,6 +1031,12 @@ msgstr "Thuyền buôn"
 
 msgid "Midori-sensei"
 msgstr "Cô Midori"
+
+msgid "Mikan"
+msgstr "Quýt"
+
+msgid "Mikan tree"
+msgstr "Cây quýt"
 
 msgid "Mike"
 msgstr "Mike"
@@ -1142,6 +1166,9 @@ msgstr "Chưa nhận đơn nào: bấm vào khách có bong bóng đơn hàng."
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
+
+msgid "No saplings: Tama's farm store sells them."
+msgstr "Không có cây giống: cửa hàng của Tama có bán."
 
 msgid "No seeds for this plot"
 msgstr "Không có hạt cho ô này"
@@ -1290,6 +1317,12 @@ msgstr "Đường đi"
 msgid "Persimmon tree"
 msgstr "Cây hồng"
 
+msgid "Persimmons"
+msgstr "Hồng"
+
+msgid "Pick the fruit"
+msgstr "Hái quả"
+
 msgid "Pick up and move (click a piece)"
 msgstr "Nhấc và dời (bấm vào)"
 
@@ -1425,6 +1458,9 @@ msgstr "Những đêm bên sông"
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
 
+msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
+msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ven trang trại (bấm vào)."
+
 msgid "Ryo"
 msgstr "Ryo"
 
@@ -1442,6 +1478,9 @@ msgstr "Sakura"
 
 msgid "Sanzo"
 msgstr "Sanzo"
+
+msgid "Saplings"
+msgstr "Cây giống"
 
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
@@ -1587,6 +1626,9 @@ msgstr "Đá bước"
 msgid "Stock %s (%d)"
 msgstr "Bày %s (%d)"
 
+msgid "Stone"
+msgstr "Đá"
+
 msgid "Stone basin"
 msgstr "Chậu đá"
 
@@ -1731,8 +1773,14 @@ msgstr "Con đường cũ"
 msgid "The old temple"
 msgstr "Ngôi chùa cũ"
 
+msgid "The storehouse is bigger: room for %d."
+msgstr "Kho đã lớn hơn: chứa được %d."
+
 msgid "The storehouse is empty."
 msgstr "Kho trống."
+
+msgid "The storehouse is full: sell or use some goods, or make it bigger."
+msgstr "Kho đầy rồi: bán, dùng bớt hoặc mở rộng."
 
 msgid "The tea house"
 msgstr "Quán trà"
@@ -1809,6 +1857,9 @@ msgstr "Nhà machiya"
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
 
+msgid "Trees"
+msgstr "Cây"
+
 msgid "Tsuru"
 msgstr "Tsuru"
 
@@ -1835,6 +1886,12 @@ msgstr "Tiệm ô"
 
 msgid "Ume"
 msgstr "Ume"
+
+msgid "Ume plums"
+msgstr "Mơ ume"
+
+msgid "Ume tree"
+msgstr "Cây mơ ume"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"
@@ -1913,6 +1970,9 @@ msgstr "Những đêm gió lớn"
 
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"
+
+msgid "Wood"
+msgstr "Gỗ"
 
 msgid "Wooden bench"
 msgstr "Ghế gỗ"
