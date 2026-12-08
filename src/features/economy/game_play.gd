@@ -134,12 +134,113 @@ func _show_goals() -> void:
 			continue
 		open += 1
 		var have: int = mini(game.goal_have(g), g.target)
+		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
-			"claim": func() -> void: _claim(g)})
+			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.show_goals(shown, (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals"))
 	if open == 0 and not _story_busy and _chapter(game.chapter) != null and game.story_seen.has(game.chapter):
 		_finish_chapter()
+
+
+## The goals window (the owner, 8 Dec: "show a guide when the player clicks in to see the details"): the open goals as
+## tabs down the left; the chosen one's progress, how to do it step by step, Go there and Claim.
+func open_goal_guide(at: int = 0) -> void:
+	var open: Array[GoalData] = []
+	for g: GoalData in goals:
+		if g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
+			open.append(g)
+	if open.is_empty():
+		return
+	var w := CatalogWindow.new()
+	var ch: StoryChapter = _chapter(game.chapter)
+	w.title = (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals")
+	for g: GoalData in open:
+		w.tabs.append([goal_icon(g), tr(g.text), func(win: CatalogWindow) -> void: _fill_goal_guide(win, g)])
+	w.tab = clampi(at, 0, open.size() - 1)
+	w.tab_width = 230.0
+	open_window(w)
+
+
+func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
+	if game.goals_done.has(String(g.id)):
+		w.note(tr("Done!"))
+		return
+	var have: int = mini(game.goal_have(g), g.target)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 12)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(goal_icon(g))
+	pic.custom_minimum_size = Vector2(64, 64)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(pic)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(col)
+	var name_label: Label = UiStyle.title(tr(g.text), 14)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(name_label)
+	var parts: PackedStringArray = ["%d/%d" % [have, g.target]]
+	if g.coins > 0:
+		parts.append("+%d銭" % g.coins)
+	if g.fox > 0:
+		parts.append("+%d狐火" % g.fox)
+	if g.xp > 0:
+		parts.append("+%d XP" % g.xp)
+	var reward_text: String = "   ".join(parts)
+	var reward: Label = UiStyle.label(reward_text, 10, UiStyle.GOOD if have >= g.target else Color("ffd27a"))
+	reward.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(reward)
+	w.row(head)
+	var how: Label = UiStyle.label(tr("How to do it"), 11, Color("ffd27a"))
+	w.row(how)
+	var n: int = 0
+	for step: Array in GoalGuide.steps(g):
+		n += 1
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override(&"separation", 10)
+		var num_text: String = str(n)
+		var num: Label = UiStyle.label(num_text, 12, Color("ffd27a"))
+		num.custom_minimum_size = Vector2(18, 0)
+		num.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		line.add_child(num)
+		var icon := TextureRect.new()
+		icon.texture = Icons.best(String(step[0]))
+		if Icons.is_line(String(step[0])):
+			icon.material = Icons.glow_material(&"default")
+		icon.custom_minimum_size = Vector2(38, 38)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		line.add_child(icon)
+		var text: Label = UiStyle.label(String(step[1]), 10, UiPanel.TEXT)
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.custom_minimum_size = Vector2(440, 0)
+		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		line.add_child(text)
+		w.row(line)
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override(&"separation", 12)
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	var where: String = GoalGuide.where(g)
+	if not where.is_empty() and String(places.current) != where:
+		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else tr("Go to the market"), 11)
+		go.icon = Icons.best(where)
+		go.add_theme_constant_override(&"icon_max_width", 24)
+		go.pressed.connect(func() -> void:
+			w.close()
+			places.switch_to(StringName(where)))
+		buttons.add_child(go)
+	if have >= g.target:
+		var claim: Button = UiStyle.button(tr("Claim"), 11)
+		claim.icon = Icons.best("coin")
+		claim.add_theme_constant_override(&"icon_max_width", 24)
+		claim.pressed.connect(func() -> void:
+			_claim(g))
+		buttons.add_child(claim)
+	if buttons.get_child_count() > 0:
+		w.row(buttons)
 
 
 # --- the story ----------------------------------------------------------------------------------------------------------
@@ -1294,7 +1395,7 @@ func _process(delta: float) -> void:
 			var ready_icon := ""
 			if g >= 1.0:  # (ready: the crop's picture bounces over the field; nothing over empty or growing fields)
 				ready_icon = String(game.fields[field_key(i)].crop)
-			_marker(node, ready_icon, 1.3, "")
+			_marker(node, ready_icon, 1.3, "", false, true)
 		for slot: BuildingSlot in p.layout.buildings:
 			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
 			if node == null:
@@ -1304,7 +1405,7 @@ func _process(delta: float) -> void:
 			if prog >= 1.0:
 				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[String(slot.id)].recipe)) as RecipeData
 				made = String(recipe.output) if recipe != null else ""
-			_marker(node, made, 3.6, "")
+			_marker(node, made, 3.6, "", false, true)
 	else:
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
@@ -1337,7 +1438,9 @@ func _process(delta: float) -> void:
 
 ## A picture over a field or a building (bouncing: something to do there), or none when `icon_id` is empty; `badge`
 ## a small red number beside it. Fades out far from the camera.
-func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_only: bool = false) -> void:
+## `keep_far`: a "ready" marker (a crop to harvest, goods made, fruit to pick) stays at any zoom (the owner, 8 Dec: "when
+## zoomed out the ready-to-harvest icon is not visible").
+func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_only: bool = false, keep_far: bool = false) -> void:
 	var sprite: Sprite3D = _labels.get(node) as Sprite3D
 	if sprite == null or not is_instance_valid(sprite):
 		sprite = Sprite3D.new()
@@ -1374,7 +1477,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	var p: PlaceBase = place()
 	var far: float = 0.0
 	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
-	if cam != null:
+	if cam != null and not keep_far:
 		far = smoothstep(LABEL_NEAR, LABEL_FAR, cam.global_position.distance_to(node.global_position))
 	sprite.modulate.a = 1.0 - far
 	sprite.visible = sprite.texture != null and far < 0.99
@@ -2094,7 +2197,7 @@ func _show_orchard(p: PlaceBase) -> void:
 			var n := String(part.name)
 			if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
 				(part as Node3D).visible = bears
-		_marker(node, String(t.fruit) if bears else "", 3.4 * size, "")
+		_marker(node, String(t.fruit) if bears else "", 3.4 * size, "", false, true)
 
 
 func _store_trees(w: CatalogWindow) -> void:

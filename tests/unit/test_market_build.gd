@@ -54,12 +54,30 @@ func test_the_fixed_map_and_the_ruins() -> void:
 	game.free()
 
 
-func test_placing_needs_a_path_and_land() -> void:
+func test_placed_freely_a_path_is_laid() -> void:
+	_setup()
+	var grid: MarketGrid = rules.market_grid()
+	var near: Vector2i = Vector2i(-1, -1)
+	var net: Dictionary = grid.connected()
+	var d: BuildPieceData = MarketGrid.piece_data(&"sweets_stall")
+	for c: Vector2i in net:  # (a spot 3 cells off the road: placed there, its path is laid)
+		for at: Vector2i in [c + Vector2i(0, -5), c + Vector2i(3, -2)]:
+			if near.x < 0 and grid.check(d, at, 0) == &"no_path" and not grid.route_to_road(d, at, 0).is_empty():
+				near = at
+	assert_true(near.x >= 0, "a free spot off the paths")
+	var r: BackendResult = _ask(&"place_piece", {"id": "sweets_stall", "x": near.x, "z": near.y, "turn": 0})
+	assert_true(r.accepted, "placed without a path (the owner, 8 Dec)")
+	assert_true((r.data.path as Array).size() > 0, "a dirt path laid to it")
+	var g2: MarketGrid = rules.market_grid()
+	assert_true(g2.reaches_road(String(r.data.uid), g2.connected()), "its front joins the road")
+	game.free()
+
+
+func test_placing_needs_land() -> void:
 	_setup()
 	var grid: MarketGrid = rules.market_grid()
 	var at: Vector2i = _free_land(grid, 2, 2)
 	assert_true(at.x >= 0, "free land in the starting plot")
-	assert_eq(_ask(&"place_piece", {"id": "sweets_stall", "x": at.x, "z": at.y, "turn": 0}).error, &"no_path", "a stall's front needs a path")
 	for x: int in 2:
 		assert_true(_ask(&"place_piece", {"id": "dirt_path", "x": at.x + x, "z": at.y + 2, "turn": 0}).accepted, "a path tile")
 	var coins: int = game.coins
@@ -103,7 +121,6 @@ func test_moving_storing_undo_blueprints() -> void:
 	var spot: Vector2i = _free_land(rules.market_grid(), 2, 2)
 	var plan: BackendResult = _ask(&"place_piece", {"id": "tea_stall", "x": spot.x, "z": spot.y, "turn": 0, "blueprint": true})
 	assert_true(plan.accepted and game.coins == coins, "a blueprint costs nothing (even without its path yet)")
-	assert_eq(_ask(&"build_blueprint", {"uid": plan.data.uid}).error, &"no_path", "built only once its path is there")
 	for x: int in 2:
 		_ask(&"place_piece", {"id": "dirt_path", "x": spot.x + x, "z": spot.y + 2, "turn": 0})
 	coins = game.coins

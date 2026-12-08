@@ -216,6 +216,50 @@ func _touches_land(cells: Array[Vector2i]) -> bool:
 	return false
 
 
+## A short path for a building placed with no path at its front (the owner, 8 Dec: "why does it need the tiles? just
+## place it normally"): the free cells a dirt path can go on, from its front to the town's connected paths, shortest
+## first (BFS, at most `limit` cells). Empty when its front already touches the paths or there is no way through.
+func route_to_road(d: BuildPieceData, at: Vector2i, turn: int, limit: int = 24, ignore_uid: String = "") -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var net: Dictionary = connected()
+	if net.is_empty():
+		return out
+	var path_piece: BuildPieceData = piece_data(&"dirt_path")
+	var own: Dictionary = {}
+	for c: Vector2i in d.footprint(at, turn):
+		own[c] = true
+	var came: Dictionary = {}
+	var todo: Array[Vector2i] = []
+	for c: Vector2i in d.front_cells(at, turn):
+		if net.has(c):
+			return out
+		if not own.has(c) and check(path_piece, c, 0, ignore_uid) == &"":
+			came[c] = c
+			todo.append(c)
+	var head: int = 0
+	while head < todo.size():
+		var c: Vector2i = todo[head]
+		head += 1
+		var steps: int = 1
+		var back: Vector2i = c
+		while came[back] != back:
+			back = came[back]
+			steps += 1
+		for n: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var m: Vector2i = c + n
+			if net.has(m):  # (reached: walk back to the front)
+				var cur: Vector2i = c
+				out.append(cur)
+				while came[cur] != cur:
+					cur = came[cur]
+					out.append(cur)
+				return out
+			if steps < limit and not came.has(m) and not own.has(m) and check(path_piece, m, 0, ignore_uid) == &"":
+				came[m] = c
+				todo.append(m)
+	return out
+
+
 ## Every walkable cell reachable from the road (the town's connected paths).
 func connected() -> Dictionary:
 	var seen: Dictionary = {}

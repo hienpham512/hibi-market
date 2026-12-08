@@ -705,7 +705,10 @@ func _update_ghost() -> void:
 	var s: Vector2i = d.turned_size(turn)
 	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
 	var why: StringName = m.world.grid.check(d, at, turn, moving)
-	if blueprint and why == &"no_path":
+	var route: Array[Vector2i] = []
+	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
+		if not blueprint:
+			route = m.world.grid.route_to_road(d, at, turn, 24, moving)
 		why = &""
 	_cell = at
 	var center: Vector3 = m.world.grid.piece_center(d, at, turn)
@@ -714,7 +717,7 @@ func _update_ghost() -> void:
 		_ghost.position = center
 		_ghost.rotation_degrees.y = [0.0, -90.0, 180.0, 90.0][turn % 4]
 		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
-	_draw_cells(d.footprint(at, turn), why == &"", d.front_cells(at, turn) if d.needs_path else [])
+	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []))
 	_reason_box.visible = why != &""
 	if why != &"":
 		var r: Array = REASONS.get(why, ["close", String(why)])
@@ -786,6 +789,8 @@ func _try_place(from_click: bool) -> void:
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
 		"blueprint": blueprint})
 	if r.accepted:
+		if not (r.data.get("path", []) as Array).is_empty():
+			play.hud.toast(tr("A path to the road was laid for it"))
 		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint})
 		_redo.clear()
 		_after_change()

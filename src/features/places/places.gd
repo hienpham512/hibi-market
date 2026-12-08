@@ -38,7 +38,7 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo") or a.begins_with("--playtest-fixes-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -141,6 +141,10 @@ func _ready() -> void:
 			var el := TreeLineup.new()
 			add_child(el)
 			el.run_emblems.call_deferred(self, arg.trim_prefix("--emblem-lineup="))
+		if arg.begins_with("--playtest-fixes-demo="):
+			var pf := PlaytestFixesDemo.new()
+			add_child(pf)
+			pf.run.call_deferred(self, arg.trim_prefix("--playtest-fixes-demo="))
 		if arg.begins_with("--tree-lineup="):
 			var tl := TreeLineup.new()
 			add_child(tl)
@@ -299,10 +303,11 @@ func _process(delta: float) -> void:
 		(places[current] as PlaceBase).camera.yaw_offset += delta * 0.05
 
 
-## A new player's start: some coins, a few seeds' worth, rice and daikon to begin with.
+## A new player's start: enough coins to build the first shops and stock them (the owner, 8 Dec: "too little money,
+## can not do anything"), seeds, rice and daikon to begin with.
 func _starter_game() -> void:
-	game.coins = 120
-	game.storehouse = {"rice": 6}
+	game.coins = GameState.STARTER_COINS
+	game.storehouse = {"rice": 10, "daikon": 6}
 	game.seeds = GameState.STARTER_SEEDS.duplicate()
 	# the market built from scratch (D75): the story's ruins and the old road, the first pieces to place for free
 	MarketWorld.seed_new_game(game)

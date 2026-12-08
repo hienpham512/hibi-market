@@ -6,5 +6,5 @@
 script = ExtResource("1_c")
 number = 3
 title = "Neighbours"
-intro = PackedStringArray("x01_kuroda|Shops need customers, and customers need homes.", "x01_kuroda|Build houses on the empty lots. People will come back to live by the lake.")
+intro = PackedStringArray("x01_kuroda|Shops need customers, and customers need homes.", "x01_kuroda|Build houses wherever you like. People will come back to live by the lake.")
 outro = PackedStringArray("x01_kuroda|Listen: children laughing on the river street. It has been a long time.")

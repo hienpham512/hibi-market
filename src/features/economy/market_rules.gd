@@ -599,8 +599,13 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var blueprint: bool = bool(r.payload.get("blueprint", false))
-	var why: StringName = market_grid().check(d, at, turn)
-	if why != &"" and not (blueprint and why == &"no_path"):
+	var grid: MarketGrid = market_grid()
+	var why: StringName = grid.check(d, at, turn)
+	var route: Array[Vector2i] = []
+	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
+		route = grid.route_to_road(d, at, turn)
+		why = &""
+	if why != &"":
 		return _no(why)
 	var paid: int = 0
 	if not blueprint:
@@ -617,12 +622,24 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var uid := "p%d" % game.next_uid
 	game.next_uid += 1
 	game.market_pieces.append({"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid})
+	var laid: Array = _lay_path(route)
 	_sync_lots()
 	if not blueprint:
 		_record_built(d)
 	var out := _ok()
-	out.data = {"uid": uid}
+	out.data = {"uid": uid, "path": laid}
 	return out
+
+
+## The free dirt path to a building placed away from the paths (its cells; each piece can be moved or stored later).
+func _lay_path(route: Array[Vector2i]) -> Array:
+	var laid: Array = []
+	for c: Vector2i in route:
+		var uid := "p%d" % game.next_uid
+		game.next_uid += 1
+		game.market_pieces.append({"uid": uid, "id": "dirt_path", "x": c.x, "z": c.y, "turn": 0, "bp": false, "paid": 0})
+		laid.append(uid)
+	return laid
 
 
 func _record_built(d: BuildPieceData) -> void:
@@ -651,13 +668,20 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"fixed")
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
-	var why: StringName = market_grid().check(d, at, turn, String(p.uid))
-	if why != &"" and not (bool(p.get("bp", false)) and why == &"no_path"):
+	var grid: MarketGrid = market_grid()
+	var why: StringName = grid.check(d, at, turn, String(p.uid))
+	var route: Array[Vector2i] = []
+	if why == &"no_path":
+		route = grid.route_to_road(d, at, turn, 24, String(p.uid))
+		why = &""
+	if why != &"":
 		return _no(why)
 	p.x = at.x
 	p.z = at.y
 	p.turn = turn
-	return _ok()
+	var out := _ok()
+	out.data = {"path": _lay_path(route)}
+	return out
 
 
 ## Stored into the inventory, free (a blueprint just goes away).
@@ -686,6 +710,10 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 	var grid: MarketGrid = market_grid()
 	grid.remove(String(p.uid))
 	var why: StringName = grid.check(d, Vector2i(int(p.x), int(p.z)), int(p.turn))
+	var route: Array[Vector2i] = []
+	if why == &"no_path":
+		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), 24, String(p.uid))
+		why = &""
 	if why != &"":
 		return _no(why)
 	if int(game.build_inventory.get(String(d.id), 0)) > 0:
@@ -699,6 +727,7 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 	else:
 		return _no(&"not_enough_coins")
 	p.bp = false
+	_lay_path(route)
 	_sync_lots()
 	_record_built(d)
 	return _ok()

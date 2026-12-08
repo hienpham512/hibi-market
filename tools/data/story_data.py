@@ -28,12 +28,12 @@ CHAPTERS = [
         "s01_okane|And that empty lot beside me, where the sweets store was... someone should build it again.",
     ], [
         ("c2_sell", "Sell 5 goods to customers", "sell", 5, 40, 0, 10, False),
-        ("c2_sweets", "Build the sweets store on an empty lot", "build_sweets_store", 1, 60, 0, 15, False),
+        ("c2_sweets", "Build the sweets store", "build_sweets_store", 1, 60, 0, 15, False),
         ("c2_stock", "Have 5 goods on the shelves", "stock", 5, 30, 0, 8, False),
     ], ["s02_momo|A sweets store again! I'm Momo. I'll keep its shelves full of your treats."]),
     ("Neighbours", [
         "x01_kuroda|Shops need customers, and customers need homes.",
-        "x01_kuroda|Build houses on the empty lots. People will come back to live by the lake.",
+        "x01_kuroda|Build houses wherever you like. People will come back to live by the lake.",
     ], [
         ("c3_home", "Build a home", "build_home", 1, 50, 0, 12, False),
         ("c3_residents", "Welcome 2 new residents", "resident", 2, 60, 0, 15, False),

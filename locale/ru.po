@@ -111,6 +111,12 @@ msgstr "Прибыл легендарный гость: %s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
 
+msgid "A nicer town (atmosphere) draws them sooner."
+msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
+
+msgid "A path to the road was laid for it"
+msgstr "К нему проложена тропинка до дороги"
+
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
@@ -222,6 +228,9 @@ msgstr "Не меньше 2 букв"
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
 
+msgid "At night spirits come to the market and pay in kitsunebi."
+msgstr "Ночью на рынок приходят духи и платят кицунэби."
+
 msgid "Atmosphere"
 msgstr "Атмосфера"
 
@@ -272,6 +281,9 @@ msgstr "Хит продаж: пока нет"
 
 msgid "Big, silent, gentle giant of the woodlot."
 msgstr "Большой, молчаливый, добрый великан рощи."
+
+msgid "Bigger stalls hold more and sell faster."
+msgstr "Большие лавки вмещают больше и продают быстрее."
 
 msgid "Blessed"
 msgstr "Благословение"
@@ -339,8 +351,11 @@ msgstr "Постройте дом"
 msgid "Build all blueprints"
 msgstr "Построить все планы"
 
-msgid "Build houses on the empty lots. People will come back to live by the lake."
-msgstr "Стройте дома на пустых участках. Люди вернутся жить у озера."
+msgid "Build homes: each gives room for new residents."
+msgstr "Стройте дома: в каждом есть место для новых жителей."
+
+msgid "Build houses wherever you like. People will come back to live by the lake."
+msgstr "Стройте дома где хотите. Люди вернутся жить у озера."
 
 msgid "Build mode: click something to move it · G to finish"
 msgstr "Режим строительства: нажмите на предмет, чтобы передвинуть · G — готово"
@@ -351,8 +366,8 @@ msgstr "Построить: %s"
 msgid "Build the chicken coop"
 msgstr "Постройте курятник"
 
-msgid "Build the sweets store on an empty lot"
-msgstr "Постройте кондитерскую на пустом участке"
+msgid "Build the sweets store"
+msgstr "Построить кондитерскую"
 
 msgid "Build the tea house"
 msgstr "Постройте чайный дом"
@@ -447,6 +462,9 @@ msgstr "Тиё"
 msgid "Chochin"
 msgstr "Тётин"
 
+msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
+msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
+
 msgid "Claim"
 msgstr "Забрать"
 
@@ -477,11 +495,23 @@ msgstr "Нажмите, чтобы продолжить"
 msgid "Click to paste · Esc cancel"
 msgstr "Нажмите, чтобы вставить · Esc — отмена"
 
+msgid "Click to place it; lanterns glow at night and bring spirits."
+msgstr "Щёлкните, чтобы поставить; фонари светят ночью и привлекают духов."
+
 msgid "Click to place · R to turn · Delete to store · Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · Delete — убрать · Esc — вернуть"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
+
+msgid "Click to see how"
+msgstr "Нажмите, чтобы узнать как"
+
+msgid "Click where you want it, then stock its shelves."
+msgstr "Щёлкните где хотите, затем заполните полки."
+
+msgid "Click where you want it: it stands on its own, no lot needed."
+msgstr "Щёлкните где хотите: участок не нужен."
 
 msgid "Close"
 msgstr "Закрыть"
@@ -497,6 +527,9 @@ msgstr "Брусчатка"
 
 msgid "Coins"
 msgstr "Монеты"
+
+msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
+msgstr "Монеты приходят сами; некоторые покупатели что-то просят: нажмите на них, чтобы отдать."
 
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
@@ -542,6 +575,12 @@ msgstr "Редкость гостей"
 
 msgid "Customers"
 msgstr "Покупатели"
+
+msgid "Customers come more often for the decorations they like."
+msgstr "Покупатели чаще приходят ради любимых украшений."
+
+msgid "Customers walk by and buy what they like."
+msgstr "Покупатели проходят мимо и берут то, что нравится."
 
 msgid "Daichi"
 msgstr "Дайти"
@@ -606,6 +645,9 @@ msgstr "Готово"
 msgid "Done (G)"
 msgstr "Готово (G)"
 
+msgid "Done!"
+msgstr "Готово!"
+
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
@@ -617,6 +659,9 @@ msgstr "Сумерки: зажглись фонари, скоро на рыно�
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
+
+msgid "Each new level opens new crops, shops and decorations."
+msgstr "Каждый новый уровень открывает новые культуры, лавки и украшения."
 
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Каждая вода открывает место для рыбалки на ферме (аю; моллюски и карп; нори и морской лещ), а на рынке — причалы и лодки-лавки реки, порт и торговое судно моря."
@@ -648,8 +693,14 @@ msgstr "Вечера в чайной, лунные ночи"
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
 
+msgid "Every decoration and attraction adds atmosphere."
+msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
+
 msgid "Everyone has come"
 msgstr "Все побывали"
+
+msgid "Everything you do gives experience: growing, making, selling, orders."
+msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
 
 msgid "Fair"
 msgstr "Ярмарка"
@@ -786,6 +837,18 @@ msgstr "Девочка, дающая имя каждой курице."
 msgid "Give"
 msgstr "Отдать"
 
+msgid "Go to the farm"
+msgstr "На ферму"
+
+msgid "Go to the farm (top left)."
+msgstr "Перейдите на ферму (вверху слева)."
+
+msgid "Go to the market"
+msgstr "На рынок"
+
+msgid "Go to the market (top left)."
+msgstr "Перейдите на рынок (вверху слева)."
+
 msgid "Goal complete!"
 msgstr "Цель выполнена!"
 
@@ -800,6 +863,9 @@ msgstr "Ловля золотых рыбок"
 
 msgid "Goods"
 msgstr "Товары"
+
+msgid "Goods come from your storehouse: grow and make them at the farm."
+msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
 
 msgid "Goro"
 msgstr "Горо"
@@ -885,6 +951,9 @@ msgstr "5 товаров на полках"
 msgid "Have 8 residents"
 msgstr "8 жителей"
 
+msgid "Have the goods it asks for in your storehouse."
+msgstr "Держите на складе нужные товары."
+
 msgid "Hayate"
 msgstr "Хаятэ"
 
@@ -920,6 +989,9 @@ msgstr "Хиро"
 
 msgid "Homes"
 msgstr "Дома"
+
+msgid "How to do it"
+msgstr "Как это сделать"
 
 msgid "Hydrangea"
 msgstr "Гортензия"
@@ -987,6 +1059,9 @@ msgstr "Исида"
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
+msgid "It costs coins: sell goods at the market to earn them."
+msgstr "Это стоит монет: продавайте товары на рынке, чтобы заработать."
+
 msgid "It grows back in %s."
 msgstr "Отрастёт через %s."
 
@@ -1031,6 +1106,15 @@ msgstr "Каракаса"
 
 msgid "Kazu"
 msgstr "Кадзу"
+
+msgid "Keep playing: grow at the farm, sell at the market."
+msgstr "Играйте дальше: выращивайте на ферме, продавайте на рынке."
+
+msgid "Keep the market open and stocked."
+msgstr "Держите рынок открытым и полным товаров."
+
+msgid "Keep your stalls stocked into the evening."
+msgstr "Держите лавки полными до вечера."
 
 msgid "Keeps the sweets kitchen's queue going."
 msgstr "Держит очередь кухни сладостей в работе."
@@ -1112,6 +1196,9 @@ msgstr "Фонари"
 
 msgid "Lanterns at dusk"
 msgstr "Фонари в сумерках"
+
+msgid "Lanterns bring more of them."
+msgstr "Фонари привлекают их больше."
 
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
@@ -1224,6 +1311,9 @@ msgstr "Доска меню"
 msgid "Merchant boat"
 msgstr "Торговая лодка"
 
+msgid "Merchant boat orders give the most."
+msgstr "Больше всего дают заказы торговой лодки."
+
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
 
@@ -1277,6 +1367,12 @@ msgstr "Замшелые камни"
 
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
+
+msgid "Move it where you like and click to place it."
+msgstr "Передвиньте куда хотите и щёлкните, чтобы поставить."
+
+msgid "Move over the empty fields and click: each one is planted."
+msgstr "Ведите над пустыми грядками и щёлкайте: каждая засеется."
 
 msgid "Move: click a piece"
 msgstr "Переставить: нажмите на объект"
@@ -1343,6 +1439,9 @@ msgstr "Новая земля расчищена: ещё 4 грядки!"
 
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
+
+msgid "New residents move in by themselves when there is room."
+msgstr "Новые жители заселяются сами, когда есть место."
 
 msgid "New title: %s"
 msgstr "Новый титул: %s"
@@ -1491,6 +1590,18 @@ msgstr "Открыто"
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
 
+msgid "Open the attractions tab (shrines, bathhouse, gardens…)."
+msgstr "Откройте вкладку достопримечательностей (святилища, баня, сады…)."
+
+msgid "Open the homes tab and pick a home."
+msgstr "Откройте вкладку домов и выберите дом."
+
+msgid "Open the lanterns tab and pick one."
+msgstr "Откройте вкладку фонарей и выберите один."
+
+msgid "Open the shops tab and pick the shop."
+msgstr "Откройте вкладку лавок и выберите нужную."
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
 
@@ -1557,6 +1668,9 @@ msgstr "Хурма"
 msgid "Persimmons"
 msgstr "Хурма"
 
+msgid "Pick a decoration from the catalogue."
+msgstr "Выберите украшение в каталоге."
+
 msgid "Pick the fruit"
 msgstr "Собрать плоды"
 
@@ -1583,6 +1697,9 @@ msgstr "Поставьте 3 украшения"
 
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
+
+msgid "Place them: they raise the town's atmosphere."
+msgstr "Ставьте их: они поднимают атмосферу города."
 
 msgid "Plant 3 crops at the farm"
 msgstr "Посадите 3 растения на ферме"
@@ -1622,6 +1739,9 @@ msgstr "процветающий"
 
 msgid "Purin"
 msgstr "Пурин"
+
+msgid "Put goods on your stalls' shelves."
+msgstr "Выложите товары на полки лавок."
 
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
@@ -1688,6 +1808,9 @@ msgstr "Продолжить"
 
 msgid "Rice"
 msgstr "Рис"
+
+msgid "Right-click or Esc to empty your hand."
+msgstr "Правый щелчок или Esc — освободить руку."
 
 msgid "Right-click to put it away"
 msgstr "Правый клик — убрать"
@@ -1781,6 +1904,9 @@ msgstr "Ячменный чай с кунжутом"
 
 msgid "Sets"
 msgstr "Наборы"
+
+msgid "Sets of matching decorations give a bonus."
+msgstr "Наборы подходящих украшений дают бонус."
 
 msgid "Setsubun festival more often"
 msgstr "Чаще на празднике Сэцубун"
@@ -2013,6 +2139,36 @@ msgstr "Лавка Тамы"
 msgid "Tama-neko"
 msgstr "Тама-нэко"
 
+msgid "Tap Build (G) on the dock."
+msgstr "Нажмите «Строить (G)» на панели."
+
+msgid "Tap Build (G): lanterns, gardens, shrines, sets."
+msgstr "Нажмите «Строить (G)»: фонари, сады, святилища, наборы."
+
+msgid "Tap Fill: you get coins and experience."
+msgstr "Нажмите «Выполнить»: получите монеты и опыт."
+
+msgid "Tap Orders on the dock to see the merchant boat's orders."
+msgstr "Нажмите «Заказы» на панели, чтобы увидеть заказы лодки."
+
+msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
+msgstr "Нажмите «Лавка» и купите семена у Тамы: они окажутся в руке."
+
+msgid "Tap a ready field and take the sickle, then move over the ready fields."
+msgstr "Нажмите на созревшую грядку, возьмите серп и ведите над созревшими."
+
+msgid "Tap a stall and choose Upgrade."
+msgstr "Нажмите на лавку и выберите «Улучшить»."
+
+msgid "Tap a stall and choose goods to put on its shelves."
+msgstr "Нажмите на лавку и выберите товары для полок."
+
+msgid "Tap the empty coop plot beside the fields and build it."
+msgstr "Нажмите на пустое место курятника у грядок и постройте его."
+
+msgid "Tap the workshop that makes it (its sign shows what it makes)."
+msgstr "Нажмите на мастерскую, которая это делает (на вывеске видно, что она делает)."
+
 msgid "Tawara"
 msgstr "Тавара"
 
@@ -2066,6 +2222,9 @@ msgstr "Первая лавка"
 
 msgid "The fish are shy: try again in %s."
 msgstr "Рыба пуглива: попробуйте через %s."
+
+msgid "The harvest goes to your storehouse."
+msgstr "Урожай отправляется на склад."
 
 msgid "The homes are full: build another home."
 msgstr "Дома заполнены: постройте ещё один."
@@ -2276,6 +2435,12 @@ msgstr "Староста Курода"
 
 msgid "Visits: %d"
 msgstr "Визиты: %d"
+
+msgid "Wait for it to finish, then tap the workshop to collect."
+msgstr "Дождитесь готовности и нажмите на мастерскую, чтобы забрать."
+
+msgid "Wait until a crop's picture bounces over its field."
+msgstr "Ждите, пока над грядкой не запрыгает картинка урожая."
 
 msgid "Walk-in sales"
 msgstr "Продажи с прилавка"

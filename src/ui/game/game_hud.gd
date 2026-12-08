@@ -371,8 +371,15 @@ func _fill_goals() -> void:
 	for e: Dictionary in _goal_entries:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 8)
-		row.tooltip_text = String(e.text)
-		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.tooltip_text = String(e.text) + "\n" + tr("Click to see how")
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		if e.has("guide"):
+			var guide: Callable = e.guide
+			row.gui_input.connect(func(ev: InputEvent) -> void:
+				var mb := ev as InputEventMouseButton
+				if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+					guide.call())
 		var pic := TextureRect.new()
 		pic.texture = Icons.best(String(e.get("icon", "goals")))
 		if Icons.is_line(String(e.get("icon", "goals"))):
@@ -404,6 +411,9 @@ func _fill_goals() -> void:
 			var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
 			b.pressed.connect(func() -> void: claim.call())
 			row.add_child(b)
+		for n: Node in row.find_children("*", "Control", true, false):  # (a click anywhere on the row opens its guide)
+			if not n is Button:
+				(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
 		_goals.add_child(row)
 
 

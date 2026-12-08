@@ -85,7 +85,7 @@ func test_staff_learn_and_bonuses() -> void:
 	assert_eq(int(game.staff["h03_basket"].level), 2, "a level after 8 jobs at its favourite (2 a job)")
 	var room: int = game.storehouse_room()
 	_ask(&"hire_staff", {"who": "h06_ricebale"})
-	assert_eq(game.storehouse_room(), room + 25, "the rice bale packs the storehouse")
+	assert_eq(game.storehouse_room(), room + 100, "the rice bale packs the storehouse")
 	assert_eq(game.staff_bonus("atmosphere"), 0, "no broom yet")
 	_ask(&"hire_staff", {"who": "h01_broom"})
 	assert_eq(game.staff_bonus("atmosphere"), 6, "the broom: atmosphere")

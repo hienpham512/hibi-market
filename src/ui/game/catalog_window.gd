@@ -15,6 +15,7 @@ var title: String = ""
 var face: Texture2D = null                 # a portrait beside the title (the shopkeeper)
 var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow)]]
 var tab: int = 0
+var tab_width: float = 150.0               # (wider for long names: the goals window)
 var _grid: GridContainer
 var _rows: VBoxContainer
 var _tab_buttons: Array[Button] = []
@@ -83,7 +84,10 @@ func _ready() -> void:
 		b.add_theme_color_override(&"font_color", UiPanel.TEXT)
 		b.add_theme_color_override(&"font_pressed_color", Color("ffd27a"))
 		b.add_theme_color_override(&"font_hover_color", Color("ffe6b0"))
-		b.custom_minimum_size = Vector2(150, 34)
+		b.custom_minimum_size = Vector2(tab_width, 34)
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.clip_text = true
+		b.tooltip_text = b.text
 		var index: int = i
 		b.pressed.connect(func() -> void: show_tab(index))
 		side.add_child(b)

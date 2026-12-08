@@ -20,7 +20,8 @@ const FARM_ITEMS: String = "res://data/farm_items"
 const ORCHARD: String = "res://data/orchard"
 const STAFF: String = "res://data/staff"
 ## A new farm's seed packets (and an old save's, from before the farm store).
-const STARTER_SEEDS: Dictionary = {"daikon": 6, "rice": 4, "cabbage": 4}
+const STARTER_SEEDS: Dictionary = {"daikon": 12, "rice": 8, "cabbage": 8}
+const STARTER_COINS: int = 1000
 
 var coins: int = 80
 var fox: int = 0
@@ -280,9 +281,10 @@ func close_day(next_day: int) -> Dictionary:
 	return done
 
 
-## The storehouse's room (D89): it grows with each upgrade.
+## The storehouse's room (D89; 1000 to start, the owner 8 Dec: "100 is too small, can not do anything"): it grows with
+## each upgrade.
 static func storehouse_capacity(at_level: int) -> int:
-	return 100 + 50 * (at_level - 1)
+	return 1000 + 250 * (at_level - 1)
 
 
 ## The storehouse's room now: its level's, plus what a rice-bale helper packs in (D90).
@@ -290,13 +292,13 @@ func storehouse_room() -> int:
 	return storehouse_capacity(storehouse_level) + staff_bonus("storehouse")
 
 
-## What the tsukumogami doing one job add: atmosphere (6 a level each), storehouse room (25 a level each).
+## What the tsukumogami doing one job add: atmosphere (6 a level each), storehouse room (100 a level each).
 func staff_bonus(job: String) -> int:
 	var n: int = 0
 	for who: Variant in staff:
 		var s: Dictionary = staff[who]
 		if String(s.job) == job:
-			n += (6 if job == "atmosphere" else 25) * int(s.level)
+			n += (6 if job == "atmosphere" else 100) * int(s.level)
 	return n
 
 

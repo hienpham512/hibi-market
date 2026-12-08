@@ -6,7 +6,7 @@
 script = ExtResource("1_g")
 id = &"c2_sweets"
 order = 4
-text = "Build the sweets store on an empty lot"
+text = "Build the sweets store"
 kind = &"build_sweets_store"
 target = 1
 coins = 60
