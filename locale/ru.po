@@ -1461,6 +1461,9 @@ msgstr "Осветите город фонарями и торгуйте пос�
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Освещает дорожки в сумерках: больше атмосферы."
 
+msgid "Likely today"
+msgstr "Сегодня, вероятно"
+
 msgid "Likes: %s"
 msgstr "Любит: %s"
 
@@ -2349,6 +2352,9 @@ msgstr "Продано здесь %d · %s"
 msgid "Sold out · %s left"
 msgstr "Распродано · осталось %s"
 
+msgid "Someone new…"
+msgstr "Кто-то новый…"
+
 msgid "Something is already built here."
 msgstr "Здесь уже что-то построено."
 
@@ -2723,6 +2729,9 @@ msgstr "Вся книга"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
+
+msgid "They are waiting for a free seat: they sit, eat and pay on their own."
+msgstr "Они ждут свободного места: сядут, поедят и заплатят сами."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."

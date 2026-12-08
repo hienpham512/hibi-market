@@ -1461,6 +1461,9 @@ msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng h
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Thắp đèn đường lúc chạng vạng: thêm không khí."
 
+msgid "Likely today"
+msgstr "Có thể đến hôm nay"
+
 msgid "Likes: %s"
 msgstr "Thích: %s"
 
@@ -2349,6 +2352,9 @@ msgstr "Bán ở đây %d · %s"
 msgid "Sold out · %s left"
 msgstr "Bán hết · còn %s"
 
+msgid "Someone new…"
+msgstr "Một người mới…"
+
 msgid "Something is already built here."
 msgstr "Ở đây đã có công trình."
 
@@ -2723,6 +2729,9 @@ msgstr "Cả cuốn sổ"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."
+
+msgid "They are waiting for a free seat: they sit, eat and pay on their own."
+msgstr "Họ đang chờ chỗ trống: tự ngồi, ăn và trả tiền."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."

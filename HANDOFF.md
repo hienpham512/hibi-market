@@ -1,3 +1,6 @@
+> **9 Dec:** restaurant seats, today's likely visitors and build mode standing still (D107) on
+> `feature/v4-session-extras`. Every phase of game-flow v4 is now built. `docs/progress/session-extras.md`.
+
 > **9 Dec, early (while the owner slept):** the cozy world pass and the v4 tutorial on `feature/v4-cozy-world`
 > (D106): crops in three stages, roofs that open close up, stalls showing their stock, cute purchases, smarter
 > pop-ups, farm countryside props, lantern strings over the market, the 11-step tutorial. `docs/progress/cozy-world.md`.

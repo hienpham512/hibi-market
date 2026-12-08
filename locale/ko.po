@@ -1461,6 +1461,9 @@ msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "해질녘 길을 밝혀요: 분위기 상승."
 
+msgid "Likely today"
+msgstr "오늘 올 것 같은 손님"
+
 msgid "Likes: %s"
 msgstr "좋아하는 것: %s"
 
@@ -2349,6 +2352,9 @@ msgstr "여기서 %d개 · %s"
 msgid "Sold out · %s left"
 msgstr "매진 · %s 남음"
 
+msgid "Someone new…"
+msgstr "새로운 손님…"
+
 msgid "Something is already built here."
 msgstr "여기에는 이미 건물이 있어요."
 
@@ -2723,6 +2729,9 @@ msgstr "도감 전체"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
+
+msgid "They are waiting for a free seat: they sit, eat and pay on their own."
+msgstr "빈자리를 기다리는 중이에요. 앉아서 먹고 알아서 계산해요."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."

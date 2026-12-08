@@ -29,7 +29,8 @@ const PAY_SECONDS: float = 1.4
 const SERVE_SECONDS: float = 6.0
 ## store id -> the customers in its line, first to last.
 var queues: Dictionary = {}
-var _serve_in: Dictionary = {}  # store id -> seconds until its sellers serve the next
+var _serve_in: Dictionary = {}
+var _paused: bool = false  # store id -> seconds until its sellers serve the next
 ## A customer walked away from a line (the game counts it): store id.
 signal walked_away(store: String, c: MarketCharacter)
 ## A customer was served at a store's counter (the game sells to them): store slot, profile, character.
@@ -56,6 +57,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if market == null or market.layout == null:
+		return
+	var building: bool = market.play != null and market.play.builder != null and market.play.builder.active
+	if building != _paused:  # (build mode: everyone stands still so nothing walks through the edit, game-flow 3.2)
+		_paused = building
+		for c: MarketCharacter in walking.keys():
+			if is_instance_valid(c):
+				c.process_mode = Node.PROCESS_MODE_DISABLED if building else Node.PROCESS_MODE_INHERIT
+	if building:
 		return
 	_next_in -= delta
 	if not is_open():
@@ -141,6 +150,23 @@ func pick_profile(night: bool) -> CustomerProfile:
 		if roll <= 0.0:
 			return p
 	return pool.back() if not pool.is_empty() else null
+
+
+## Who is likely today (game-flow 3.1's preview: decorations, the moon and the visit rules decide): the most likely
+## day customers and night spirits, by their weight.
+func likely(day_count: int, night_count: int) -> Array[CustomerProfile]:
+	_measured_at = -100.0
+	_measure()
+	var boost: float = (market.atmosphere_cached if market != null else 0) / 60.0
+	var out: Array[CustomerProfile] = []
+	for night: bool in [false, true]:
+		var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool: return p.night == night and _weight(p, boost) > 0.0)
+		pool.sort_custom(func(a: CustomerProfile, b: CustomerProfile) -> bool:
+			var wa: float = _weight(a, boost) * (1.0 + 0.4 * int(a.tier.tier))  # (the rarer ones are the news)
+			var wb: float = _weight(b, boost) * (1.0 + 0.4 * int(b.tier.tier))
+			return wa > wb if wa != wb else String(a.id) < String(b.id))
+		out.append_array(pool.slice(0, night_count if night else day_count))
+	return out
 
 
 func _weight(p: CustomerProfile, boost: float) -> float:
@@ -343,6 +369,8 @@ func serve(store: String) -> bool:
 		return false
 	var v: Dictionary = walking[c]
 	var step: Dictionary = (v.plan as Array)[int(v.step)]
+	if is_restaurant(step.queue):
+		return false  # (they wait for a seat: _seat_restaurants)
 	line.pop_front()
 	v["paying"] = PAY_SECONDS
 	if market.game != null:  # (the Queue tab: how long people waited, game-flow 3.3)
@@ -415,9 +443,21 @@ func line_of(c: MarketCharacter) -> String:
 ## Everyone still in line is served (the market ends: they finish their purchase, game-flow 3.4).
 func serve_everyone() -> void:
 	for store: Variant in queues.keys():
-		while not (queues.get(store, []) as Array).is_empty():
+		var line: Array = queues.get(store, [])
+		var guard: int = 0
+		while not line.is_empty() and guard < 50:
+			guard += 1
+			var c: MarketCharacter = line[0]
+			if is_instance_valid(c) and walking.has(c):
+				var step: Dictionary = (walking[c].plan as Array)[int(walking[c].step)]
+				if step.has("queue") and is_restaurant(step.queue):  # (a restaurant's line: a quick bite to go)
+					line.pop_front()
+					if market.play != null:
+						market.play.customer_bought(market, step.queue, walking[c].profile, c)
+					continue
 			if not serve(String(store)):
-				continue
+				if not line.is_empty() and line[0] == c:
+					line.pop_front()
 
 
 ## The others step up after someone leaves the line.
@@ -431,9 +471,64 @@ func _reline(store: String) -> void:
 
 
 ## A place's sellers serve its line on their own, faster with more and better sellers.
+## Restaurants (game-flow 3.2): the first in line takes a free seat by the place, sits and eats, then pays; nobody
+## serves at a counter. Seats: 2 + the place's level.
+const RESTAURANTS: Array[String] = ["dango_cafe", "sushi", "tea_store"]
+const EAT_SECONDS: Vector2 = Vector2(6.0, 10.0)
+var _seats: Dictionary = {}  # "store:i" -> the customer sitting there
+
+
+static func is_restaurant(slot: BuildingSlot) -> bool:
+	var t := slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
+	return t != null and RESTAURANTS.has(String(t.id))
+
+
+func seats_of(slot: BuildingSlot) -> int:
+	return 2 + slot.level
+
+
+## Where seat `i` of a restaurant is: beside its front, facing it, in two little rows.
+func seat_spot(slot: BuildingSlot, i: int) -> Vector3:
+	var right: Vector3 = slot.front().cross(Vector3.UP).normalized()
+	var side: float = (1.0 if i % 2 == 0 else -1.0) * (1.4 + 0.8 * float(i / 2))
+	return _outside(slot, slot.buy_spot(slot.level)) + right * side - slot.front() * 0.2
+
+
+func _seat_restaurants() -> void:
+	for store: Variant in queues:
+		var line: Array = queues[store]
+		if line.is_empty() or not _at_counter(line[0]):
+			continue
+		var c: MarketCharacter = line[0]
+		var v: Dictionary = walking[c]
+		var slot: BuildingSlot = ((v.plan as Array)[int(v.step)] as Dictionary).queue
+		if not is_restaurant(slot):
+			continue
+		var free: int = -1
+		for i: int in seats_of(slot):
+			if not _seats.has("%s:%d" % [store, i]):
+				free = i
+				break
+		if free < 0:
+			continue
+		var key: String = "%s:%d" % [store, free]
+		_seats[key] = c
+		line.pop_front()
+		_reline(String(store))
+		var seat: Vector3 = seat_spot(slot, free)
+		var plan: Array = v.plan
+		plan.insert(int(v.step) + 1, {"go": seat})
+		plan.insert(int(v.step) + 2, {"act": &"sit", "face": seat + slot.front() * 2.0 - slot.front().cross(Vector3.UP) * 0.0,
+			"seconds": rng.randf_range(EAT_SECONDS.x, EAT_SECONDS.y), "eat_store": slot, "seat": key})
+		if market.game != null:
+			market.game.tally_in("wait_sum", String(store), int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
+			market.game.tally_in("served_at", String(store))
+
+
 func _sellers_serve(delta: float) -> void:
 	if market.game == null:
 		return
+	_seat_restaurants()
 	for store: Variant in queues:
 		var line: Array = queues[store]
 		if line.is_empty():
@@ -537,6 +632,11 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 		done = float(v.wait) <= 0.0
 		if done and step.has("bench"):
 			_benches_taken.erase(step.bench)
+		if done and step.has("eat_store"):  # (a restaurant meal eaten: they pay, the seat frees)
+			_seats.erase(step.seat)
+			if market.game != null and market.play != null:
+				market.play.customer_bought(market, step.eat_store, v.profile, c)
+				celebrate(c)
 		if done and step.has("spot"):
 			_spots_taken.erase(step.spot)
 			if step.has("slot") and market.game != null and market.play != null:
@@ -596,6 +696,9 @@ func _leave_soon(c: MarketCharacter) -> void:
 
 
 func _drop_from_lines(c: MarketCharacter) -> void:
+	for key: Variant in _seats.keys():
+		if _seats[key] == c:
+			_seats.erase(key)
 	for store: Variant in queues:
 		var line: Array = queues[store]
 		if line.has(c):

@@ -1226,3 +1226,22 @@ close after every action)… make your own decisions." What was done:
     first steps are the props, crops and lanterns above.
 
 Screenshots: `docs/screenshots/cozy_world/`, `docs/screenshots/tutorial_v4/`.
+
+## D107 — The rest of the v4 session: restaurant seats, today's likely visitors, build mode stands still (9 Dec)
+- **Restaurants** (game-flow 3.2): the dango café, the sushi bar and the tea house.
+  - Customers line up "waiting for a free seat". The first in line takes a free seat beside the front: 2 + the
+    place's level seats, in two little rows, facing it.
+  - They sit and eat for 6–10 s, then pay and smile, and the seat frees. Nobody serves at a counter, so the Serve
+    buttons are hidden there, and clicking someone in that line says so.
+  - When the market ends, those still in line get a quick bite to go and pay.
+  - Their waits count on the Queue tab like any line.
+- **Today's likely visitors** (game-flow 3.1, the preview): under the closed market's sign, "Likely today" shows the
+  three most likely day customers and one night spirit.
+  - They are weighted by the real visit rules (decorations' draw, the moon, visit limits), with rarer ones favoured
+    as the news.
+  - Each is framed in their tier's colour; customers not met yet show as silhouettes ("Someone new…").
+- **Build mode stands everyone still** (game-flow 3.2: "build mode pauses customers"): while the builder is open,
+  customers stop where they are and no one new comes. They walk on when it closes. That is simpler than pausing only
+  those near the edit, and nothing walks through a change.
+
+Screenshots: `docs/screenshots/session_extras/`.

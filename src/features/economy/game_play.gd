@@ -1478,7 +1478,7 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
-	if game.sellers_at(store).is_empty() and game.market_open_at > 0:
+	if game.sellers_at(store).is_empty() and game.market_open_at > 0 and not MarketVisitors.is_restaurant(slot):
 		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
 		serve.disabled = line.is_empty()
 		serve.pressed.connect(func() -> void: serve_line(market, store))
@@ -1581,7 +1581,7 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
-	if game.sellers_at(store).is_empty() and game.market_open_at > 0:
+	if game.sellers_at(store).is_empty() and game.market_open_at > 0 and not MarketVisitors.is_restaurant(slot):
 		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
 		serve.disabled = waiting <= 0
 		serve.pressed.connect(func() -> void: serve_line(market, store))
@@ -1850,6 +1850,10 @@ func customer_walked_away(p: MarketBase, store: String, c: MarketCharacter) -> v
 ## The player serves the first in a line (D102: stage 1, before sellers): clicking a waiting customer, or Serve.
 func serve_line(p: MarketBase, store: String) -> void:
 	if p == null or p.visitors == null:
+		return
+	var slot: BuildingSlot = p.layout.building(StringName(store)) if p.layout != null else null
+	if slot != null and MarketVisitors.is_restaurant(slot):
+		hud.toast(tr("They are waiting for a free seat: they sit, eat and pay on their own."))
 		return
 	if not p.visitors.serve(store):
 		hud.toast(tr("Wait until the first customer reaches the counter."))
@@ -2485,7 +2489,28 @@ func _show_market() -> void:
 	else:
 		text = tr("Market open · %s left") % _mmss(left)
 	var fraction: float = float(left) / MarketRules.MARKET_SECONDS if open else 0.0
+	_show_preview(open)
 	hud.set_market(open, text, sold_out or (open and left < 60), _close_armed > 0.0, fraction)
+
+
+var _preview_at: int = -1000
+
+
+## Under the closed market's sign: who is likely today (three by day, one spirit by night), unmet ones as silhouettes.
+func _show_preview(open: bool) -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if open or market == null or market.visitors == null:
+		hud.set_market_preview([])
+		return
+	if Time.get_ticks_msec() / 1000 - _preview_at < 10:
+		return
+	_preview_at = Time.get_ticks_msec() / 1000
+	var entries: Array = []
+	for pr: CustomerProfile in market.visitors.likely(3, 1):
+		var tex: Texture2D = CustomerBook.portrait(pr.id)
+		entries.append([tex if tex != null else Icons.line_texture("person"), game.met.has(String(pr.id)), tr(pr.character.display_name),
+			pr.tier.colour if pr.tier != null else Color.WHITE])
+	hud.set_market_preview(entries)
 
 
 static func _mmss(seconds: int) -> String:

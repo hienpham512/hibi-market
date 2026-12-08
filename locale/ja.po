@@ -1461,6 +1461,9 @@ msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "夕暮れに道を照らします：雰囲気アップ。"
 
+msgid "Likely today"
+msgstr "今日来そう"
+
 msgid "Likes: %s"
 msgstr "好きなもの：%s"
 
@@ -2349,6 +2352,9 @@ msgstr "ここで%d個 · %s"
 msgid "Sold out · %s left"
 msgstr "売り切れ・残り%s"
 
+msgid "Someone new…"
+msgstr "新しいお客さん…"
+
 msgid "Something is already built here."
 msgstr "ここにはもう建物があります。"
 
@@ -2723,6 +2729,9 @@ msgstr "図鑑ぜんぶ"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
+
+msgid "They are waiting for a free seat: they sit, eat and pay on their own."
+msgstr "空いた席を待っています。座って食べて、自分で払います。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"

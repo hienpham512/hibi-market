@@ -54,6 +54,8 @@ var _market_sign: UiPanel
 var _market_text: Label
 var _market_button: Button
 var _market_ring: TimeRing
+var _market_preview: HBoxContainer
+var _preview_key: String = ""
 var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
@@ -262,6 +264,9 @@ func _ready() -> void:
 	_market_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_market_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sign_row.add_child(_market_text)
+	_market_preview = HBoxContainer.new()  # (who is likely today: game-flow 3.1)
+	_market_preview.add_theme_constant_override(&"separation", 4)
+	sign_col.add_child(_market_preview)
 	_market_button = UiStyle.night_button(tr("Open market"), 12)
 	_market_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_market_button.custom_minimum_size = Vector2(190, 38)
@@ -387,6 +392,44 @@ func set_market(open: bool, text: String, glow: bool, armed: bool, fraction: flo
 		_market_button.text = tr("Press again to end") if armed else tr("End market")
 	_market_button.modulate = Color(1.0, 0.86, 0.55) if glow or not open else Color.WHITE
 	_market_text.add_theme_color_override(&"font_color", Color("ffd27a") if glow else UiPanel.TEXT)
+
+
+## Today's likely visitors under the closed market's sign: [[portrait, met, name, tier colour]] (empty: hidden).
+func set_market_preview(entries: Array) -> void:
+	if _market_preview == null:
+		return
+	var key: String = str(entries.map(func(e: Array) -> String: return "%s%s" % [e[2], e[1]]))
+	if key == _preview_key:
+		return
+	_preview_key = key
+	for c: Node in _market_preview.get_children():
+		c.queue_free()
+	if entries.is_empty():
+		_market_preview.visible = false
+		return
+	_market_preview.visible = true
+	var words: Label = UiStyle.label(tr("Likely today"), 8, Color(UiPanel.TEXT, 0.7))
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_market_preview.add_child(words)
+	for e: Array in entries:
+		var frame := PanelContainer.new()
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0, 0, 0, 0.3)
+		box.border_color = e[3]
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(16)
+		frame.add_theme_stylebox_override(&"panel", box)
+		frame.tooltip_text = String(e[2]) if bool(e[1]) else tr("Someone new…")
+		var pic := TextureRect.new()
+		pic.texture = e[0]
+		pic.custom_minimum_size = Vector2(30, 30)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not bool(e[1]):  # (not met yet: a silhouette, a little mystery)
+			pic.modulate = Color(0.08, 0.08, 0.12, 0.9)
+		frame.add_child(pic)
+		_market_preview.add_child(frame)
 
 
 ## The market sign's button (the tutorial points at it).

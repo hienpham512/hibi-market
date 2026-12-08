@@ -1461,6 +1461,9 @@ msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Erleuchtet die Wege in der Dämmerung: mehr Atmosphäre."
 
+msgid "Likely today"
+msgstr "Heute wahrscheinlich"
+
 msgid "Likes: %s"
 msgstr "Mag: %s"
 
@@ -2349,6 +2352,9 @@ msgstr "Hier verkauft %d · %s"
 msgid "Sold out · %s left"
 msgstr "Ausverkauft · noch %s"
 
+msgid "Someone new…"
+msgstr "Jemand Neues…"
+
 msgid "Something is already built here."
 msgstr "Hier steht schon etwas."
 
@@ -2723,6 +2729,9 @@ msgstr "Das ganze Buch"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Die Warteschlange ist voll: erst abholen oder verbessern."
+
+msgid "They are waiting for a free seat: they sit, eat and pay on their own."
+msgstr "Sie warten auf einen freien Platz: Sie setzen sich, essen und zahlen selbst."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Sie winken zum Abschied; du kannst sie jederzeit wieder einstellen."
