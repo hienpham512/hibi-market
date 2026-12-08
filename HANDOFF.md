@@ -1,3 +1,7 @@
+> **9 Dec, early (while the owner slept):** the cozy world pass and the v4 tutorial on `feature/v4-cozy-world`
+> (D106): crops in three stages, roofs that open close up, stalls showing their stock, cute purchases, smarter
+> pop-ups, farm countryside props, lantern strings over the market, the 11-step tutorial. `docs/progress/cozy-world.md`.
+
 > **8 Dec, late night (v4):** phase 4, the market report (highlight picture, by place, the next market, the moon),
 > is on `feature/v4-market-report` (D105). `docs/progress/market-report.md`. Phases 2–4 of v4 are done.
 

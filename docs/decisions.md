@@ -1176,3 +1176,53 @@ Screenshots: `docs/screenshots/live_view/`.
   (it is drawn by the real hour).
 
 Screenshots: `docs/screenshots/market_report/`.
+
+## D106 — The cozy world pass, and the v4 tutorial (8–9 Dec, while the owner slept)
+The owner: "the stalls and buildings don't look good: all have roofs that are not open, so open them with details
+inside visible, cute, cozy… the crops need a stage of growing each with its art… make every detail cozy like Hibi
+Town… more animation for customers buying… improve the action buttons and pop-ups so they make sense (no need to
+close after every action)… make your own decisions." What was done:
+- **Crops grow in their own art** (`tools/blender/crop_stages.py`): every crop has three stages laid on the field's
+  ridges.
+  - 1: sprouts.
+  - 2: the young plant, with its own leaves.
+  - 3: ripe, showing what it gives (white daikon shoulders, round cabbages, golden rice and wheat with nodding ears,
+    red strawberries, kabocha on their vines, tea with a bright flush…).
+  - Rice in the paddies has its own clumps.
+  - Each model is joined by material, a few meshes per field. A new stage pops up.
+  - The plot's watering can and hoe props are hidden: from above they read as clutter on every field.
+- **Roofs open** (`RoofReveal`): when the camera is close (zoom under 0.5), the roofs of the buildings within 15 m of
+  the view's middle lift up and fold away like a doll's house lid, along with upper floors and balconies. That shows
+  the counters, shelves, goods and people inside; zoomed out, they come back down.
+  - It works by part names (Roof*, Hisashi*, Gable*, Chimney*, Upper*, Balcony*…).
+  - Landmarks keep their roofs, because they are solid inside: the hall, temples, gates, pagoda, bridges, shrines,
+    the farmhouse and the kura.
+  - Roofs stay on in the front view.
+- **Stalls show their stock** (`StockDisplay`): the goods modelled on a stall (cabbages, carrots, dango, fish, tofu,
+  cups…) show the share of the shelf that is full. An empty shelf gives an empty stall, and restocked goods pop back.
+- **Buying is cute:** the served customer hops, smiles and a "♪" floats up; they carry a little paper bag off.
+  Someone who gives up waiting looks worried.
+- **Pop-ups decide by situation:** a bubble stays open after an action, refreshes, and closes by itself only when
+  nothing more can be done there. Actions that hand a tool to sweep with (seeds, the sickle, fertilizer, saplings)
+  or go elsewhere (the farm store) still close it, and so does crafting once the queue is full.
+- **The countryside's life on the farm** (`tools/blender/farm_props.py`): a scarecrow among the fields, a hazakake
+  rice rack hung with golden sheaves by the paddies, a roadside hokora with a red torii and two foxes, firewood under
+  a little roof, and cosmos along the lanes. They are appended after the fields, so saved plots keep their indices.
+- **Lantern strings over the market's streets** while it is open (`LanternStrings`): red and white chōchin on
+  sagging cords, lit at dusk and night, up when the market opens and down when it closes.
+- **The v4 tutorial** (game-flow section 0), 11 steps:
+  - grow daikon, make mochi, go to the market, build the vegetable stall;
+  - stock it, Open market, serve the first in line;
+  - look closer (sales, front view);
+  - Grandma Fumi's special request, with a level up and a lantern as gifts;
+  - End market and the report, then back at the farm.
+
+  Fumi asks for mochi, not daikon, because stocking puts all the daikon on the shelf. If the market is ended early,
+  the tutorial asks to open it again. `TutorialDemo` plays it through.
+- Not done, honestly:
+  - The town's civic buildings have no modelled interiors (they keep their roofs).
+  - No new character art.
+  - No full repaint of every model in an Oboro-like hand-painted style: a much bigger art job than one night. Its
+    first steps are the props, crops and lanterns above.
+
+Screenshots: `docs/screenshots/cozy_world/`, `docs/screenshots/tutorial_v4/`.
