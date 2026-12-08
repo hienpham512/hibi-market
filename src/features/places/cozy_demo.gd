@@ -53,6 +53,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-21, 0, -4), 0.42, 0)
 	await _wait(1.5)
 	await _shot("c01_farm_fields_all_stages")
+	await _fps("the farm, every field planted")
 	await _view(farm, Vector3(-17, 0, -2), 0.12, 0)
 	await _wait(1.2)
 	await _wait(2.0)
@@ -99,6 +100,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(market, mid, 0.25, 0)
 	await _wait(1.5)
 	await _shot("c05_market_close_roofs_open")
+	await _fps("the market open, close up")
 	await _view(market, mid + Vector3(-6, 0, -8), 0.3, 1)
 	await _wait(1.5)
 	await _shot("c06_market_close_other_corner")
@@ -110,5 +112,15 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(market, mid, 0.4, 0)
 	await _wait(2.0)
 	await _shot("c08_market_night_lantern_strings")
+	await _fps("the market at night, lantern strings and fireflies")
 	UtcClock.set_shared(null)
 	get_tree().quit()
+
+
+## Frames a second over three seconds (the Mac's own speed; a release build is faster than this editor binary).
+func _fps(where: String) -> void:
+	var frames: int = Engine.get_frames_drawn()
+	var t0: int = Time.get_ticks_msec()
+	await _wait(3.0)
+	var fps: float = float(Engine.get_frames_drawn() - frames) / (float(Time.get_ticks_msec() - t0) / 1000.0)
+	_log("FPS %s: %.0f (%d draw calls)" % [where, fps, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])

@@ -205,7 +205,9 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	model.name = node_name
 	add_child(model)
 	model.transform = at
-	return ToonMaterials.apply(model)
+	var glows: Array[Vector3] = ToonMaterials.apply(model)
+	MeshMerge.merge(model)  # (fewer draw calls: D110)
+	return glows
 
 
 ## Is it night now (spirits at the market, the farm asleep)?

@@ -154,6 +154,7 @@ func _spawn(p: Dictionary) -> void:
 		_ghostify(model, _blue)
 	else:
 		ToonMaterials.apply(model)
+		MeshMerge.merge(model)  # (fewer draw calls: D110)
 	nodes[uid] = model
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)

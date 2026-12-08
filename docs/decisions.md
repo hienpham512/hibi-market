@@ -1268,3 +1268,17 @@ Screenshots: `docs/screenshots/cozy_world/` (`c02_crops_close_butterflies`, `c05
   who was already shopping; now nobody comes twice.
 
 Screenshot: `docs/screenshots/session_extras/e02b_eating_lanterns_menu_boards.png`.
+
+## D110 — A QA pass, and fewer draw calls (9 Dec)
+- **Regression:** every v4 demo (tutorial, market day, live view, report, session extras, cozy world) runs to the end
+  with no script errors or crashes. 229 tests pass; the old character triangle-budget test still fails.
+- **Draw calls halved** (`MeshMerge`): placed models join their static parts into one mesh per material.
+  - The roof is joined separately, so it still lifts away as one.
+  - Kept apart: a stall's goods, a field's crop cards and props, nested moving groups (the water wheel) and
+    camera-facing cards.
+  - The farm went from about 2,300 to 1,300 draw calls; the market from 3,460 to 1,450 (3,660 to 1,620 at night).
+- **The frame rate in the demos stayed near 30 fps** (Mac M4, 1600×900, editor binary). With draw calls halved, the
+  limit is elsewhere. It may be the demo window running unfocused (macOS slows background windows), or the GPU side
+  (shadows, grass, the toon shader).
+- **Next, if needed:** measure in the focused game, then look at shadow distance, the grass MultiMesh density, and
+  a lower particle count.

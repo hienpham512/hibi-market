@@ -1,3 +1,5 @@
+> **9 Dec:** a QA pass over every v4 demo (all fine) and MeshMerge halving draw calls (D110) on `feature/v4-qa-pass`.
+
 > **9 Dec:** stall charm (lanterns, menu boards), eating at the seats, no customer twice (D109) on
 > `feature/v4-stall-charm`.
 
