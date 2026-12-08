@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"fox_shrine"
+display_name = "Fox shrine"
+pieces = {"inari_shrine": 1, "decor_stone_lantern_small_a": 2, "decor_gate_small_a": 1}
+atmosphere_bonus = 12
+draws = PackedStringArray("y01_kitsune_lady", "y02_kitsune_kit", "y12_komainu")

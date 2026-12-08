@@ -6,6 +6,9 @@ in the .tres files by hand (this script then overwrites them, so change the doc 
 
   python3 tools/data/customers_from_doc.py
 """
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from attraction import LIKES  # noqa: E402
 import os
 import re
 
@@ -98,7 +101,11 @@ def main():
                 cid, name, tier, hint, goods = (g.strip() for g in m.groups())
                 rows[cid] = (night, tier, hint.replace("**", ""), goods)
     os.makedirs("data/rarity", exist_ok=True)
+    # orders per tier (game-flow 3.3, D83): goods (lines), real seconds allowed, pay
+    orders = {0: ((1, 2), (180, 240), 1.0), 1: ((1, 2), (180, 300), 1.15), 2: ((2, 3), (240, 360), 1.3), 3: ((2, 3), (300, 420), 1.5),
+              4: ((3, 3), (360, 480), 1.8), 5: ((3, 4), (480, 600), 2.5)}
     for name, (enum, kanji, col, edge, glow, arrival, aura, share, spend, tip, gift) in TIERS.items():
+        og, osec, opay = orders[enum]
         e = f"Color({edge[0]}, {edge[1]}, {edge[2]}, 1)" if edge else "Color(0, 0, 0, 0)"
         open(f"data/rarity/{name.lower()}.tres", "w", encoding="utf-8").write(f'''[gd_resource type="Resource" script_class="RarityTier" load_steps=2 format=3]
 
@@ -118,6 +125,9 @@ base_share = {share}
 spend_multiplier = {spend}
 tip_chance = {tip}
 gift_chance = {gift}
+order_goods = Vector2i({og[0]}, {og[1]})
+order_seconds = Vector2({osec[0]}, {osec[1]})
+order_pay = {opay}
 ''')
     os.makedirs("data/customers", exist_ok=True)
     for cid, (night, tier_text, hint, goods) in sorted(rows.items()):
@@ -141,6 +151,8 @@ gift_chance = {gift}
                  f'book_hint = "{esc(hint[0].upper() + hint[1:])}"']
         if cid in FIRST_GIFT:
             lines.append(f'first_visit_gift = &"{FIRST_GIFT[cid]}"')
+        if cid in LIKES:  # (attraction tags it likes: D91)
+            lines.append(f"likes = {packed(LIKES[cid])}")
         text = f'''[gd_resource type="Resource" script_class="CustomerProfile" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/features/customers/customer_profile.gd" id="1_profile"]

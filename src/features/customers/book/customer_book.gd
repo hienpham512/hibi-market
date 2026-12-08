@@ -203,6 +203,10 @@ static func detail_view(profile: CustomerProfile, book_state: CustomerBookState)
 	view[&"favourites"] = favourites
 	view[&"favourites_text"] = GameLanguage.t("Favourite goods found: %d/%d") % [found_count, profile.favourite_goods.size()]
 	view[&"hint_text"] = GameLanguage.t("Hint: %s") % GameLanguage.t(profile.book_hint)
+	var likes: PackedStringArray = []  # (the attraction tags it likes, once met: D91)
+	for t: String in profile.likes:
+		likes.append(Attraction.tag_name(t))
+	view[&"likes_text"] = (GameLanguage.t("Likes: %s") % ", ".join(likes)) if met and not likes.is_empty() else ""
 	view[&"story_cards"] = story_cards(profile)
 	return view
 

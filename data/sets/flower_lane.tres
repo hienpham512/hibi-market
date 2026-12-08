@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"flower_lane"
+display_name = "Flower lane"
+pieces = {"decor_flowerbed_a": 2, "decor_hydrangea_bush_a": 2, "decor_sakura": 1}
+atmosphere_bonus = 8
+draws = PackedStringArray("c10_sakura", "c06_yui", "c01_hana")

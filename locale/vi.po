@@ -60,6 +60,15 @@ msgstr "%s gia nhập khu chợ! Chọn việc ở dưới."
 msgid "%s learned a lot: level %d!"
 msgstr "%s đã học được nhiều: cấp %d!"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%s để lại quà: %d gói hạt %s."
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%s để lại quà: %d kitsunebi."
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
+
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
 
@@ -69,8 +78,14 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
+msgid ", "
+msgstr ", "
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Đang cầm cây giống %s: bấm vào ô vườn cây trống."
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "Bộ trang trí đủ món sẽ thêm không khí và khách của nó đến gấp ba lần. Đặt các món ở đâu trong chợ cũng được."
 
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
@@ -342,6 +357,9 @@ msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
 msgid "Cabbage"
 msgstr "Bắp cải"
 
+msgid "Calm"
+msgstr "Yên tĩnh"
+
 msgid "Calm and graceful tea master."
 msgstr "Bậc thầy trà điềm tĩnh, thanh lịch."
 
@@ -359,6 +377,9 @@ msgstr "Thử nhân vật"
 
 msgid "Castella"
 msgstr "Bánh castella"
+
+msgid "Cats"
+msgstr "Mèo"
 
 msgid "Chapter %d"
 msgstr "Chương %d"
@@ -519,6 +540,9 @@ msgstr "Đắt"
 msgid "Deck tile"
 msgstr "Sàn gỗ"
 
+msgid "Decoration sets"
+msgstr "Bộ trang trí"
+
 msgid "Decorations"
 msgstr "Đồ trang trí"
 
@@ -615,6 +639,12 @@ msgstr "Phân bón: cầm và rê qua cây; mỗi lần dùng bớt một nửa 
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
 
+msgid "Festival street"
+msgstr "Phố lễ hội"
+
+msgid "Festive"
+msgstr "Lễ hội"
+
 msgid "Fields"
 msgstr "Ruộng"
 
@@ -636,6 +666,9 @@ msgstr "Hàng cá"
 msgid "Flower bed"
 msgstr "Bồn hoa"
 
+msgid "Flower lane"
+msgstr "Lối hoa"
+
 msgid "Flower planter"
 msgstr "Thùng hoa"
 
@@ -645,6 +678,9 @@ msgstr "Chậu hoa"
 msgid "Flower stall"
 msgstr "Sạp hoa"
 
+msgid "Flowers"
+msgstr "Hoa"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Sáng sương mù, bầu không khí tuyệt nhất"
 
@@ -653,6 +689,12 @@ msgstr "Quầy xin quẻ"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật của nó."
+
+msgid "Fox shrine"
+msgstr "Đền cáo"
+
+msgid "Foxes"
+msgstr "Cáo"
 
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
@@ -993,6 +1035,9 @@ msgstr "Tiệm đèn lồng"
 msgid "Lantern string"
 msgstr "Dây đèn lồng"
 
+msgid "Lanterns"
+msgstr "Đèn lồng"
+
 msgid "Lanterns at dusk"
 msgstr "Đèn lồng lúc chạng vạng"
 
@@ -1022,6 +1067,9 @@ msgstr "Hãy thắp đèn lồng khắp thị trấn và mở cửa sau hoàng h
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Thắp đèn đường lúc chạng vạng: thêm không khí."
+
+msgid "Likes: %s"
+msgstr "Thích: %s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Nghe kìa: trẻ con cười đùa trên phố ven sông. Lâu lắm rồi."
@@ -1125,6 +1173,9 @@ msgstr "Bánh mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "Moon"
+msgstr "Trăng"
+
 msgid "More tools"
 msgstr "Thêm công cụ"
 
@@ -1181,6 +1232,9 @@ msgstr "Nao"
 
 msgid "Natsu"
 msgstr "Natsu"
+
+msgid "Nature"
+msgstr "Thiên nhiên"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Cần bãi biển; mùa bão hoặc mưa"
@@ -1611,6 +1665,9 @@ msgstr "Mè"
 msgid "Sesame barley tea"
 msgstr "Trà lúa mạch mè"
 
+msgid "Sets"
+msgstr "Bộ"
+
 msgid "Setsubun festival more often"
 msgstr "Hay đến hơn vào lễ Setsubun"
 
@@ -1647,6 +1704,9 @@ msgstr "Hiện hoặc ẩn mục tiêu"
 msgid "Shrine decorations"
 msgstr "Đồ trang trí đền"
 
+msgid "Shrines"
+msgstr "Đền"
+
 msgid "Shun"
 msgstr "Shun"
 
@@ -1661,6 +1721,9 @@ msgstr "Đèn đá nhỏ"
 
 msgid "Small tree"
 msgstr "Cây nhỏ"
+
+msgid "Snow"
+msgstr "Tuyết"
 
 msgid "Snow lantern"
 msgstr "Đèn ngắm tuyết"
@@ -1791,6 +1854,9 @@ msgstr "Ngọt ngào tròn trịa, làm gì cũng nếm thử."
 msgid "Sweet potato"
 msgstr "Khoai lang"
 
+msgid "Sweets"
+msgstr "Đồ ngọt"
+
 msgid "Sweets kitchen"
 msgstr "Bếp bánh kẹo"
 
@@ -1829,6 +1895,9 @@ msgstr "Tawara"
 
 msgid "Tea bench"
 msgstr "Ghế trà"
+
+msgid "Tea garden"
+msgstr "Vườn trà"
 
 msgid "Tea hedge"
 msgstr "Hàng rào chè"
@@ -1925,6 +1994,9 @@ msgstr "Tuần này"
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
+
+msgid "Tip"
+msgstr "Tiền boa"
 
 msgid "Tips"
 msgstr "Tiền boa"
@@ -2052,8 +2124,14 @@ msgstr "Lượt ghé: %d"
 msgid "Walk-in sales"
 msgstr "Bán tại quầy"
 
+msgid "Water"
+msgstr "Nước"
+
 msgid "Water edge"
 msgstr "Mép nước"
+
+msgid "Water garden"
+msgstr "Vườn nước"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Tưới nước và thu hoạch ruộng, chậm rãi."

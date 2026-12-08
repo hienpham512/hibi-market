@@ -15,3 +15,4 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 7
 icon = "catalog_koi_pond_a"
 on_water = false
+tags = PackedStringArray("water", "calm")

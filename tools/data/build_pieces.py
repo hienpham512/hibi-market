@@ -5,6 +5,9 @@ docs/game-flow.md section 9.2). Footprints in 2 m cells, from the models' sizes.
   python3 tools/data/build_pieces.py
 """
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from attraction import piece_tags  # noqa: E402
 import re
 
 W = "res://assets/models/world/"
@@ -123,6 +126,9 @@ def main():
                  f"unlock_level = {unlock}", "cells = PackedStringArray(" + ", ".join(f'"{c}"' for c in cells) + ")"]
         for k, v in extra.items():
             lines.append(f"{k} = " + (f'&"{v}"' if k == "town" else gd(v)))
+        tags = piece_tags(pid) if cat in ("DECORATION", "SERVICE", "BRIDGE", "WATER_EDGE", "RUIN") else []
+        if tags:  # (attraction tags: D91)
+            lines.append("tags = PackedStringArray(" + ", ".join(f'"{t}"' for t in tags) + ")")
         open(f"data/build/{pid}.tres", "w").write("\n".join(lines) + "\n")
     missing = [m for p in pieces for m in p[4] if not os.path.exists(m.replace("res://", ""))]
     print(len(pieces), "build pieces; missing models:", missing)

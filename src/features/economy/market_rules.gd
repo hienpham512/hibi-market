@@ -46,7 +46,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
-	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages"]:
+	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1116,3 +1116,58 @@ func _credit(who: String, action: String, out: BackendResult) -> void:
 		s["xp"] = 0
 		s["level"] = int(s.level) + 1
 		out.data["levelled"] = who
+
+
+# --- rarity's extras: tips and gifts (rarity.md section 2; D91) --------------------------------------------------------
+
+const GIFT_EVERY: int = 600
+const LEGENDARY_GIFT_FALLBACK: String = "decor_stone_lantern_tall_a"
+
+
+## After a rare (or rarer) customer's purchase: a tip by the tier's chance (Mythic and Legendary always), a gift by
+## its chance (seed packets, kitsunebi), a Legendary's unique decoration on the first visit. Rolled here, at most once
+## every 10 minutes a customer; the client only names who.
+func _customer_extras(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	var path := "res://data/customers/%s.tres" % who
+	var profile := load(path) as CustomerProfile if ResourceLoader.exists(path) else null
+	if profile == null or profile.tier == null:
+		return _no(&"bad_request")
+	if game.now() - int(game.gifts_at.get(who, 0)) < GIFT_EVERY:
+		return _no(&"not_ready")
+	game.gifts_at[who] = game.now()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(who + str(game.now()))
+	var out := _ok()
+	out.data = {"tip": 0, "gift": "", "count": 0}
+	if rng.randf() < profile.tier.tip_chance:
+		var tip: int = int(round(8 * profile.tier.spend_multiplier)) + rng.randi_range(0, 6)
+		if profile.night:
+			game.fox += maxi(1, tip / 4)
+			game.earn("tips", 0, maxi(1, tip / 4))
+		else:
+			game.coins += tip
+			game.earn("tips", tip)
+		out.data.tip = tip
+	var first: bool = int(game.met.get(who, 0)) <= 1
+	if int(profile.tier.tier) == RarityTier.Tier.LEGENDARY and first and not game.goals_done.has("gift_" + who):
+		var piece: String = String(profile.first_visit_gift)
+		if MarketGrid.piece_data(StringName(piece)) == null:
+			piece = LEGENDARY_GIFT_FALLBACK
+		game.build_inventory[piece] = int(game.build_inventory.get(piece, 0)) + 1
+		game.goals_done.append("gift_" + who)
+		out.data.gift = piece
+		out.data.count = 1
+	elif rng.randf() < profile.tier.gift_chance:
+		if rng.randf() < 0.5:
+			var crops: Array = game.items.values().filter(func(i: ItemData) -> bool: return i.kind == ItemData.Kind.CROP and i.unlock_level <= game.level)
+			var crop: ItemData = crops[rng.randi() % crops.size()]
+			game.seeds[String(crop.id)] = int(game.seeds.get(String(crop.id), 0)) + 3
+			out.data.gift = "seeds:" + String(crop.id)
+			out.data.count = 3
+		else:
+			var n: int = rng.randi_range(2, 5)
+			game.fox += n
+			out.data.gift = "kitsunebi"
+			out.data.count = n
+	return out

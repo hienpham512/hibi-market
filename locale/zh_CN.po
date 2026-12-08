@@ -60,6 +60,15 @@ msgstr "%s加入了市集！在下面选择工作。"
 msgid "%s learned a lot: level %d!"
 msgstr "%s学到了很多：等级 %d！"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%s送你一份礼物：%d 包%s种子。"
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%s送你一份礼物：%d 狐火。"
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
+
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
 
@@ -69,8 +78,14 @@ msgstr "%s的订单超时了，难过地离开了。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
+msgid ", "
+msgstr "、"
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "手里拿着%s树苗：点击空的果园地块。"
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "集齐一套装饰会提升氛围，并让它的客人来访机率变为三倍。物件可放在市集任何地方。"
 
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
@@ -342,6 +357,9 @@ msgstr "买下后种子在手上：在空地上移动即可播种。"
 msgid "Cabbage"
 msgstr "卷心菜"
 
+msgid "Calm"
+msgstr "宁静"
+
 msgid "Calm and graceful tea master."
 msgstr "沉静优雅的茶道师傅。"
 
@@ -359,6 +377,9 @@ msgstr "角色测试"
 
 msgid "Castella"
 msgstr "长崎蛋糕"
+
+msgid "Cats"
+msgstr "猫"
 
 msgid "Chapter %d"
 msgstr "第%d章"
@@ -519,6 +540,9 @@ msgstr "昂贵"
 msgid "Deck tile"
 msgstr "木板地"
 
+msgid "Decoration sets"
+msgstr "装饰套组"
+
 msgid "Decorations"
 msgstr "装饰"
 
@@ -615,6 +639,12 @@ msgstr "肥料：拿着在生长中的作物上移动，每次减去剩余时间
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
 
+msgid "Festival street"
+msgstr "祭典街"
+
+msgid "Festive"
+msgstr "喜庆"
+
 msgid "Fields"
 msgstr "田地"
 
@@ -636,6 +666,9 @@ msgstr "鱼铺"
 msgid "Flower bed"
 msgstr "花坛"
 
+msgid "Flower lane"
+msgstr "花之小路"
+
 msgid "Flower planter"
 msgstr "花槽"
 
@@ -645,6 +678,9 @@ msgstr "花盆"
 msgid "Flower stall"
 msgstr "花摊"
 
+msgid "Flowers"
+msgstr "花卉"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "雾晨，最佳氛围"
 
@@ -653,6 +689,12 @@ msgstr "求签摊"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
+
+msgid "Fox shrine"
+msgstr "狐狸神社"
+
+msgid "Foxes"
+msgstr "狐狸"
 
 msgid "Full moon only"
 msgstr "仅限满月"
@@ -993,6 +1035,9 @@ msgstr "灯笼店"
 msgid "Lantern string"
 msgstr "灯笼串"
 
+msgid "Lanterns"
+msgstr "灯笼"
+
 msgid "Lanterns at dusk"
 msgstr "黄昏的灯笼"
 
@@ -1022,6 +1067,9 @@ msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "黄昏点亮道路：氛围更好。"
+
+msgid "Likes: %s"
+msgstr "喜欢：%s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "听，河边街上孩子们在笑。好久没听到了。"
@@ -1125,6 +1173,9 @@ msgstr "麻糬"
 msgid "Momo"
 msgstr "桃"
 
+msgid "Moon"
+msgstr "月亮"
+
 msgid "More tools"
 msgstr "更多工具"
 
@@ -1181,6 +1232,9 @@ msgstr "直"
 
 msgid "Natsu"
 msgstr "夏"
+
+msgid "Nature"
+msgstr "自然"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "需要海滩；暴风雨或雨季"
@@ -1611,6 +1665,9 @@ msgstr "芝麻"
 msgid "Sesame barley tea"
 msgstr "芝麻麦茶"
 
+msgid "Sets"
+msgstr "套组"
+
 msgid "Setsubun festival more often"
 msgstr "节分时更常来"
 
@@ -1647,6 +1704,9 @@ msgstr "显示或隐藏目标"
 msgid "Shrine decorations"
 msgstr "神社装饰"
 
+msgid "Shrines"
+msgstr "神社"
+
 msgid "Shun"
 msgstr "俊"
 
@@ -1661,6 +1721,9 @@ msgstr "小石灯笼"
 
 msgid "Small tree"
 msgstr "小树"
+
+msgid "Snow"
+msgstr "雪"
 
 msgid "Snow lantern"
 msgstr "雪见灯笼"
@@ -1791,6 +1854,9 @@ msgstr "甜美圆润，做什么都要先尝一口。"
 msgid "Sweet potato"
 msgstr "红薯"
 
+msgid "Sweets"
+msgstr "甜点"
+
 msgid "Sweets kitchen"
 msgstr "点心坊"
 
@@ -1829,6 +1895,9 @@ msgstr "米袋"
 
 msgid "Tea bench"
 msgstr "茶座长椅"
+
+msgid "Tea garden"
+msgstr "茶庭"
 
 msgid "Tea hedge"
 msgstr "茶树篱"
@@ -1925,6 +1994,9 @@ msgstr "本周"
 
 msgid "Time of day"
 msgstr "时段"
+
+msgid "Tip"
+msgstr "小费"
 
 msgid "Tips"
 msgstr "小费"
@@ -2052,8 +2124,14 @@ msgstr "来访：%d次"
 msgid "Walk-in sales"
 msgstr "门店销售"
 
+msgid "Water"
+msgstr "水"
+
 msgid "Water edge"
 msgstr "水边"
+
+msgid "Water garden"
+msgstr "水之庭"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "浇水并慢慢收获田地。"

@@ -21,3 +21,4 @@ conditions = SubResource("Conditions")
 favourite_goods = PackedStringArray("sweets_he_has_never_tried")
 visit_limit = 2
 book_hint = "Foggy mornings, top atmosphere"
+likes = PackedStringArray("sweets", "moon", "calm")

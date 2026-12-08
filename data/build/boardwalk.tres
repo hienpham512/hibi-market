@@ -16,3 +16,4 @@ walkable = true
 ground = true
 on_water = true
 icon = "catalog_tile_wood_a"
+tags = PackedStringArray("water")

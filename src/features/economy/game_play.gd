@@ -1100,6 +1100,31 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		p.float_text(c.position + Vector3(0, 1.7, 0), ("+%d狐火" if night else "+%d銭") % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
 		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
+	if r.accepted and profile != null and profile.tier != null and (profile.tier.tip_chance > 0.0 or profile.tier.gift_chance > 0.0):
+		_customer_extras(p, profile, c)
+
+
+## A rare customer's tip and gift (D91): the rules roll them; shown over the customer.
+func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacter) -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"customer_extras", {"who": String(profile.id)}))
+	if not r.accepted or not is_instance_valid(c):
+		return
+	var name_text: String = tr(profile.character.display_name)
+	if int(r.data.tip) > 0:
+		p.float_text(c.position + Vector3(0, 2.1, 0), tr("Tip") + " +%d" % int(r.data.tip), Color(1.0, 0.85, 0.4))
+	var gift := String(r.data.gift)
+	if gift.is_empty():
+		return
+	_sound(&"chime")
+	c.play_action(&"wave")
+	if gift == "kitsunebi":
+		hud.toast(tr("%s leaves you a gift: %d kitsunebi.") % [name_text, int(r.data.count)])
+	elif gift.begins_with("seeds:"):
+		var crop: ItemData = game.items.get(StringName(gift.trim_prefix("seeds:"))) as ItemData
+		hud.toast(tr("%s leaves you a gift: %d %s seeds.") % [name_text, int(r.data.count), tr(crop.display_name) if crop != null else ""])
+	else:
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(gift))
+		hud.toast(tr("%s leaves you a rare gift: %s (in build mode, stored).") % [name_text, tr(d.display_name) if d != null else gift])
 
 
 # --- the storehouse and the shop ------------------------------------------------------------------------------------
@@ -1107,7 +1132,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 func open_storehouse() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Storehouse")
-	w.title = tr("Storehouse") + "  %d/%d" % [game.storehouse_used(), GameState.storehouse_capacity(game.storehouse_level)]
+	w.title = tr("Storehouse") + "  %d/%d" % [game.storehouse_used(), game.storehouse_room()]
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
 		["category_decor", tr("Decorations"), _storehouse_decor], ["wood", tr("Make it bigger"), _storehouse_upgrade]]
 	open_window(w)
@@ -2076,7 +2101,7 @@ func _storehouse_upgrade(w: CatalogWindow) -> void:
 	w.card("storehouse", tr("Make it bigger"), "%d銭 → %d" % [int(cost[0]), GameState.storehouse_capacity(game.storehouse_level + 1)], ok,
 		func() -> void: _upgrade_storehouse())
 	w.note(tr("Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them).") % [
-		game.storehouse_used(), GameState.storehouse_capacity(game.storehouse_level)])
+		game.storehouse_used(), game.storehouse_room()])
 
 
 func _upgrade_storehouse() -> void:
@@ -2415,3 +2440,45 @@ func _show_sellers(market: MarketBase) -> void:
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		_seller_nodes[who] = c
+
+
+# --- decoration sets (D91) --------------------------------------------------------------------------------------------
+
+func open_sets() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Decoration sets")
+	w.tabs = [["category_decor", tr("Sets"), _sets_tab]]
+	open_window(w)
+
+
+func _sets_tab(w: CatalogWindow) -> void:
+	var counts: Dictionary = Attraction.piece_counts(game)
+	var market := places.places.get(&"market") as MarketBase
+	var profiles: Array[CustomerProfile] = market.visitors.profiles if market != null and market.visitors != null else []
+	for s: DecorSetData in Attraction.all_sets():
+		var row := VBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 4)
+		var done: bool = Attraction.set_done(s, counts)
+		var head: Label = UiStyle.title(tr(s.display_name) + ("  ✓" if done else ""), 12, Color("8fd694") if done else Color("ffd27a"))
+		row.add_child(head)
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override(&"separation", 12)
+		for id: Variant in s.pieces:
+			var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+			var have: int = int(counts.get(String(id), 0))
+			var need: int = int(s.pieces[id])
+			if d != null:
+				line.add_child(Icons.amount(d.icon, "%d/%d" % [mini(have, need), need], 34.0, Color("8fd694") if have >= need else Color(UiPanel.TEXT, 0.8), true))
+		line.add_child(Icons.amount("atmosphere", "+%d" % s.atmosphere_bonus, 24.0))
+		for who: String in s.draws:
+			var face := TextureRect.new()
+			var pic := "res://assets/textures/portraits/%s.png" % who
+			face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+			face.custom_minimum_size = Vector2(30, 30)
+			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			face.modulate = Color.WHITE if game.met.has(who) else Color(0.1, 0.1, 0.15, 0.9)  # (a silhouette until met)
+			line.add_child(face)
+		row.add_child(line)
+		w.row(row)
+	w.note(tr("A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."))

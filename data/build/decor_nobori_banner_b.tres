@@ -15,3 +15,4 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 2
 icon = "catalog_nobori_banner_b"
 on_water = false
+tags = PackedStringArray("festive")

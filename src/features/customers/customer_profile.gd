@@ -19,6 +19,8 @@ enum VisitLimit { NONE, ONCE_PER_GAME_DAY, ONCE_PER_REAL_DAY, ONCE_PER_REAL_WEEK
 @export var visit_limit: VisitLimit = VisitLimit.NONE
 ## The Customer Book's hint before it is met ("comes on rainy afternoons").
 @export var book_hint: String = ""
+## The attraction tags it likes (D91): the more of them in the market, the likelier it comes.
+@export var likes: PackedStringArray = PackedStringArray()
 ## A gift on its first visit (Legendary): a decoration id.
 @export var first_visit_gift: StringName = &""
 

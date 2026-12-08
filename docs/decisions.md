@@ -838,3 +838,20 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
 - New portraits for the staff who had none (portrait_capture `--portrait-cast`).
 - Not yet: staff friendship hearts and their small stories (section 4.3), helpers' rules beyond "replant the same
   crop" and "keep up to 20".
+
+## D91 — Phase 6 of game flow v3: decorations draw customers; rarity's extras (8 Dec)
+- **Attraction tags** on the market's pieces (tools/data/attraction.py → BuildPieceData.tags, 60 pieces): lantern,
+  water, flowers, shrine, fox, cats, festive, calm, sweets, nature, moon, snow. Every customer **likes** 1–3 of them
+  (CustomerProfile.likes). A customer's visit weight × (1 + 0.12 for each piece carrying a tag it likes, up to 6 a
+  tag): decorating decides who comes, on top of atmosphere shifting visits to rarer tiers.
+- **Decoration sets** (data/sets, DecorSetData): fox shrine, tea garden, festival street, water garden, flower lane.
+  Complete (their pieces anywhere in the market): +8–12 atmosphere and its customers come ×3. Build mode's More
+  tools → **Decoration sets** shows each set's pieces (have/need), its bonus and its customers (silhouettes until met).
+- **Shown clearly:** a decoration in hand shows its tags with ↑ and the faces of up to five customers it draws
+  (rarer first; silhouettes until met). The Customer Book shows a met customer's likes. The overlay shows each owned
+  district's **atmosphere stars** (★ at 8, 20, 40, 65, 100 atmosphere from what stands in it).
+- **Rarity's extras** (request customer_extras, rolled by the rules, at most every 10 minutes a customer): Rare+
+  customers tip by their tier's chance (Mythic and Legendary always), give gifts by their chance (3 seed packets or
+  2–5 kitsunebi), a Legendary's first visit leaves a unique decoration in the build inventory. **Visit limits:** Epic
+  once a game day, Mythic once a real day, Legendary once a real week.
+- customers_from_doc.py now also writes the tiers' order settings (D83) and the likes.

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"festival_street"
+display_name = "Festival street"
+pieces = {"decor_nobori_banner_a": 2, "decor_lantern_string_a": 1, "decor_daruma_stand_a": 1}
+atmosphere_bonus = 10
+draws = PackedStringArray("c21_emi", "y16_chochin", "y03_tanuki")

@@ -60,6 +60,15 @@ msgstr "%sが市の仲間に！下で仕事を選びましょう。"
 msgid "%s learned a lot: level %d!"
 msgstr "%sはたくさん覚えました：レベル%d！"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%sからの贈り物：%d袋の%sの種。"
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%sからの贈り物：狐火%d。"
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
+
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
 
@@ -69,8 +78,14 @@ msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
+msgid ", "
+msgstr "、"
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "%sの苗を手に：空いた果樹の区画をクリック。"
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "そろった飾りのセットは雰囲気を上げ、そのお客さんが3倍来やすくなります。部品は市のどこに置いてもかまいません。"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
@@ -342,6 +357,9 @@ msgstr "買うと種が手に：空いた畑の上を動かして植えます。
 msgid "Cabbage"
 msgstr "キャベツ"
 
+msgid "Calm"
+msgstr "静か"
+
 msgid "Calm and graceful tea master."
 msgstr "落ち着いて優雅な茶の師匠。"
 
@@ -359,6 +377,9 @@ msgstr "キャストテスト"
 
 msgid "Castella"
 msgstr "カステラ"
+
+msgid "Cats"
+msgstr "猫"
 
 msgid "Chapter %d"
 msgstr "第%d章"
@@ -519,6 +540,9 @@ msgstr "高く"
 msgid "Deck tile"
 msgstr "板敷き"
 
+msgid "Decoration sets"
+msgstr "飾りのセット"
+
 msgid "Decorations"
 msgstr "飾り"
 
@@ -615,6 +639,12 @@ msgstr "肥料：手に持って育つ作物の上を動かすと、残り時間
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
 
+msgid "Festival street"
+msgstr "お祭り通り"
+
+msgid "Festive"
+msgstr "にぎやか"
+
 msgid "Fields"
 msgstr "畑"
 
@@ -636,6 +666,9 @@ msgstr "魚屋"
 msgid "Flower bed"
 msgstr "花壇"
 
+msgid "Flower lane"
+msgstr "花の小道"
+
 msgid "Flower planter"
 msgstr "花のプランター"
 
@@ -645,6 +678,9 @@ msgstr "植木鉢"
 msgid "Flower stall"
 msgstr "花屋台"
 
+msgid "Flowers"
+msgstr "花"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
 
@@ -653,6 +689,12 @@ msgstr "おみくじ屋"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
+
+msgid "Fox shrine"
+msgstr "狐の社"
+
+msgid "Foxes"
+msgstr "狐"
 
 msgid "Full moon only"
 msgstr "満月の夜だけ"
@@ -993,6 +1035,9 @@ msgstr "提灯屋"
 msgid "Lantern string"
 msgstr "提灯の列"
 
+msgid "Lanterns"
+msgstr "灯り"
+
 msgid "Lanterns at dusk"
 msgstr "夕暮れの提灯"
 
@@ -1022,6 +1067,9 @@ msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "夕暮れに道を照らします：雰囲気アップ。"
+
+msgid "Likes: %s"
+msgstr "好きなもの：%s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "ほら、川沿いの通りで子どもたちが笑っている。久しぶりだな。"
@@ -1125,6 +1173,9 @@ msgstr "餅"
 msgid "Momo"
 msgstr "桃"
 
+msgid "Moon"
+msgstr "月"
+
 msgid "More tools"
 msgstr "その他の道具"
 
@@ -1181,6 +1232,9 @@ msgstr "直"
 
 msgid "Natsu"
 msgstr "夏"
+
+msgid "Nature"
+msgstr "自然"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "浜辺が必要。嵐や雨の季節"
@@ -1611,6 +1665,9 @@ msgstr "ごま"
 msgid "Sesame barley tea"
 msgstr "ごま麦茶"
 
+msgid "Sets"
+msgstr "セット"
+
 msgid "Setsubun festival more often"
 msgstr "節分によく来る"
 
@@ -1647,6 +1704,9 @@ msgstr "目標を表示/非表示"
 msgid "Shrine decorations"
 msgstr "神社の飾り"
 
+msgid "Shrines"
+msgstr "社"
+
 msgid "Shun"
 msgstr "俊"
 
@@ -1661,6 +1721,9 @@ msgstr "小さな石灯籠"
 
 msgid "Small tree"
 msgstr "小さな木"
+
+msgid "Snow"
+msgstr "雪"
 
 msgid "Snow lantern"
 msgstr "雪見灯籠"
@@ -1791,6 +1854,9 @@ msgstr "やさしくてまんまる、作ったものは全部味見。"
 msgid "Sweet potato"
 msgstr "さつまいも"
 
+msgid "Sweets"
+msgstr "甘味"
+
 msgid "Sweets kitchen"
 msgstr "菓子工房"
 
@@ -1829,6 +1895,9 @@ msgstr "俵"
 
 msgid "Tea bench"
 msgstr "茶屋の縁台"
+
+msgid "Tea garden"
+msgstr "茶庭"
 
 msgid "Tea hedge"
 msgstr "茶の生け垣"
@@ -1925,6 +1994,9 @@ msgstr "今週"
 
 msgid "Time of day"
 msgstr "時間帯"
+
+msgid "Tip"
+msgstr "チップ"
 
 msgid "Tips"
 msgstr "チップ"
@@ -2052,8 +2124,14 @@ msgstr "来店：%d回"
 msgid "Walk-in sales"
 msgstr "店頭の売り上げ"
 
+msgid "Water"
+msgstr "水"
+
 msgid "Water edge"
 msgstr "水辺"
+
+msgid "Water garden"
+msgstr "水の庭"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "畑に水をやり、ゆっくり収穫します。"

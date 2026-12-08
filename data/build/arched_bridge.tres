@@ -16,3 +16,4 @@ walkable = true
 bridge = true
 atmosphere = 4
 icon = "bridge"
+tags = PackedStringArray("water")

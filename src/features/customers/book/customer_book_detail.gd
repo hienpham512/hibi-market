@@ -160,6 +160,8 @@ func show_profile(customer: CustomerProfile, detail_view: Dictionary, picture: T
 	for entry: Array in detail_view[&"favourites"]:
 		favourites_row.add_child(_goods_chip(entry[0], entry[1]))
 	hint_label.text = detail_view[&"hint_text"]
+	if not String(detail_view.get(&"likes_text", "")).is_empty():
+		hint_label.text = String(detail_view[&"likes_text"]) + "\n" + hint_label.text
 	var stories: int = detail_view[&"story_cards"]
 	story_title.visible = stories > 0
 	story_row.visible = stories > 0

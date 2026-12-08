@@ -60,6 +60,15 @@ msgstr "¡%s se une al mercado! Elige su trabajo abajo."
 msgid "%s learned a lot: level %d!"
 msgstr "¡%s aprendió mucho: nivel %d!"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%s te deja un regalo: %d semillas de %s."
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%s te deja un regalo: %d kitsunebi."
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%s te deja un regalo raro: %s (guardado, en modo construcción)."
+
 msgid "%s moved into town!"
 msgstr "¡%s se mudó al pueblo!"
 
@@ -69,8 +78,14 @@ msgstr "El pedido de %s caducó: se fue triste."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
 
+msgid ", "
+msgstr ", "
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Un plantón de %s en la mano: haz clic en una parcela vacía del huerto."
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "Un conjunto completo suma ambiente y atrae a sus clientes tres veces más. Coloca sus piezas en cualquier lugar del mercado."
 
 msgid "A cozy farm and spirit market"
 msgstr "Una granja acogedora y un mercado de espíritus"
@@ -342,6 +357,9 @@ msgstr "Al comprar, las semillas quedan en la mano: pasa sobre parcelas vacías.
 msgid "Cabbage"
 msgstr "Repollo"
 
+msgid "Calm"
+msgstr "Calma"
+
 msgid "Calm and graceful tea master."
 msgstr "Maestra del té tranquila y elegante."
 
@@ -359,6 +377,9 @@ msgstr "Prueba de personajes"
 
 msgid "Castella"
 msgstr "Castella"
+
+msgid "Cats"
+msgstr "Gatos"
 
 msgid "Chapter %d"
 msgstr "Capítulo %d"
@@ -519,6 +540,9 @@ msgstr "Caro"
 msgid "Deck tile"
 msgstr "Tarima"
 
+msgid "Decoration sets"
+msgstr "Conjuntos de decoración"
+
 msgid "Decorations"
 msgstr "Decoraciones"
 
@@ -615,6 +639,12 @@ msgstr "Fertilizante: llévalo sobre los cultivos; cada uso quita la mitad del t
 msgid "Festival days and shrine decorations"
 msgstr "Días de fiesta y adornos de santuario"
 
+msgid "Festival street"
+msgstr "Calle de festival"
+
+msgid "Festive"
+msgstr "Festivo"
+
 msgid "Fields"
 msgstr "Campos"
 
@@ -636,6 +666,9 @@ msgstr "Pescadería"
 msgid "Flower bed"
 msgstr "Parterre"
 
+msgid "Flower lane"
+msgstr "Calle de las flores"
+
 msgid "Flower planter"
 msgstr "Jardinera"
 
@@ -645,6 +678,9 @@ msgstr "Macetas"
 msgid "Flower stall"
 msgstr "Puesto de flores"
 
+msgid "Flowers"
+msgstr "Flores"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Mañanas de niebla, ambiente máximo"
 
@@ -653,6 +689,12 @@ msgstr "Puesto de la fortuna"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Cuarenta años buscando ese señuelo. El lago guarda sus secretos."
+
+msgid "Fox shrine"
+msgstr "Santuario del zorro"
+
+msgid "Foxes"
+msgstr "Zorros"
 
 msgid "Full moon only"
 msgstr "Solo con luna llena"
@@ -993,6 +1035,9 @@ msgstr "Tienda de farolillos"
 msgid "Lantern string"
 msgstr "Guirnalda de farolillos"
 
+msgid "Lanterns"
+msgstr "Faroles"
+
 msgid "Lanterns at dusk"
 msgstr "Farolillos al anochecer"
 
@@ -1022,6 +1067,9 @@ msgstr "Ilumina el pueblo con farolillos y sigue abierto al anochecer."
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Ilumina los caminos al anochecer: más ambiente."
+
+msgid "Likes: %s"
+msgstr "Le gusta: %s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Escucha: niños riendo en la calle del río. Hacía mucho tiempo."
@@ -1125,6 +1173,9 @@ msgstr "Mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "Moon"
+msgstr "Luna"
+
 msgid "More tools"
 msgstr "Más herramientas"
 
@@ -1181,6 +1232,9 @@ msgstr "Nao"
 
 msgid "Natsu"
 msgstr "Natsu"
+
+msgid "Nature"
+msgstr "Naturaleza"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Hace falta la playa; temporadas de tormenta o lluvia"
@@ -1611,6 +1665,9 @@ msgstr "Sésamo"
 msgid "Sesame barley tea"
 msgstr "Té de cebada y sésamo"
 
+msgid "Sets"
+msgstr "Conjuntos"
+
 msgid "Setsubun festival more often"
 msgstr "Más a menudo en el festival de Setsubun"
 
@@ -1647,6 +1704,9 @@ msgstr "Mostrar u ocultar los objetivos"
 msgid "Shrine decorations"
 msgstr "Adornos de santuario"
 
+msgid "Shrines"
+msgstr "Santuarios"
+
 msgid "Shun"
 msgstr "Shun"
 
@@ -1661,6 +1721,9 @@ msgstr "Farol de piedra pequeño"
 
 msgid "Small tree"
 msgstr "Árbol pequeño"
+
+msgid "Snow"
+msgstr "Nieve"
 
 msgid "Snow lantern"
 msgstr "Farol de nieve"
@@ -1791,6 +1854,9 @@ msgstr "Dulce y redonda, prueba todo lo que hace."
 msgid "Sweet potato"
 msgstr "Boniato"
 
+msgid "Sweets"
+msgstr "Dulces"
+
 msgid "Sweets kitchen"
 msgstr "Cocina de dulces"
 
@@ -1829,6 +1895,9 @@ msgstr "Tawara"
 
 msgid "Tea bench"
 msgstr "Banco de té"
+
+msgid "Tea garden"
+msgstr "Jardín de té"
 
 msgid "Tea hedge"
 msgstr "Seto de té"
@@ -1925,6 +1994,9 @@ msgstr "Esta semana"
 
 msgid "Time of day"
 msgstr "Hora del día"
+
+msgid "Tip"
+msgstr "Propina"
 
 msgid "Tips"
 msgstr "Propinas"
@@ -2052,8 +2124,14 @@ msgstr "Visitas: %d"
 msgid "Walk-in sales"
 msgstr "Ventas en el puesto"
 
+msgid "Water"
+msgstr "Agua"
+
 msgid "Water edge"
 msgstr "Orilla"
+
+msgid "Water garden"
+msgstr "Jardín de agua"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Riega y cosecha los campos, despacio."

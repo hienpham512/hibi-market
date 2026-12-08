@@ -60,6 +60,15 @@ msgstr "%s이(가) 시장에 합류! 아래에서 일을 골라요."
 msgid "%s learned a lot: level %d!"
 msgstr "%s이(가) 많이 배웠어요: 레벨 %d!"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%s의 선물: 여우불 %d."
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
+
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
 
@@ -69,8 +78,14 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
+msgid ", "
+msgstr ", "
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "%s 묘목을 들었어요: 빈 과수원 자리를 클릭해요."
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "세트를 완성하면 분위기가 오르고 그 손님이 3배 더 자주 와요. 물건은 시장 어디에 두어도 돼요."
 
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
@@ -342,6 +357,9 @@ msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
 msgid "Cabbage"
 msgstr "양배추"
 
+msgid "Calm"
+msgstr "고요"
+
 msgid "Calm and graceful tea master."
 msgstr "차분하고 우아한 다도 선생."
 
@@ -359,6 +377,9 @@ msgstr "캐스트 테스트"
 
 msgid "Castella"
 msgstr "카스텔라"
+
+msgid "Cats"
+msgstr "고양이"
 
 msgid "Chapter %d"
 msgstr "제%d장"
@@ -519,6 +540,9 @@ msgstr "비싸게"
 msgid "Deck tile"
 msgstr "나무 데크"
 
+msgid "Decoration sets"
+msgstr "장식 세트"
+
 msgid "Decorations"
 msgstr "장식"
 
@@ -615,6 +639,12 @@ msgstr "비료: 들고 자라는 작물 위로 움직이면 남은 시간이 절
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
 
+msgid "Festival street"
+msgstr "축제 거리"
+
+msgid "Festive"
+msgstr "축제"
+
 msgid "Fields"
 msgstr "밭"
 
@@ -636,6 +666,9 @@ msgstr "생선 가게"
 msgid "Flower bed"
 msgstr "화단"
 
+msgid "Flower lane"
+msgstr "꽃길"
+
 msgid "Flower planter"
 msgstr "꽃 화분대"
 
@@ -645,6 +678,9 @@ msgstr "화분"
 msgid "Flower stall"
 msgstr "꽃 노점"
 
+msgid "Flowers"
+msgstr "꽃"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
 
@@ -653,6 +689,12 @@ msgstr "운세 부스"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
+
+msgid "Fox shrine"
+msgstr "여우 신사"
+
+msgid "Foxes"
+msgstr "여우"
 
 msgid "Full moon only"
 msgstr "보름달에만"
@@ -993,6 +1035,9 @@ msgstr "등롱 가게"
 msgid "Lantern string"
 msgstr "등불 줄"
 
+msgid "Lanterns"
+msgstr "등불"
+
 msgid "Lanterns at dusk"
 msgstr "해 질 녘의 등불"
 
@@ -1022,6 +1067,9 @@ msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "해질녘 길을 밝혀요: 분위기 상승."
+
+msgid "Likes: %s"
+msgstr "좋아하는 것: %s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말 오랜만이네요."
@@ -1125,6 +1173,9 @@ msgstr "모찌"
 msgid "Momo"
 msgstr "모모"
 
+msgid "Moon"
+msgstr "달"
+
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -1181,6 +1232,9 @@ msgstr "나오"
 
 msgid "Natsu"
 msgstr "나츠"
+
+msgid "Nature"
+msgstr "자연"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "해변 필요; 폭풍이나 비 오는 계절"
@@ -1611,6 +1665,9 @@ msgstr "참깨"
 msgid "Sesame barley tea"
 msgstr "참깨 보리차"
 
+msgid "Sets"
+msgstr "세트"
+
 msgid "Setsubun festival more often"
 msgstr "세쓰분 때 더 자주"
 
@@ -1647,6 +1704,9 @@ msgstr "목표 보이기/숨기기"
 msgid "Shrine decorations"
 msgstr "신사 장식"
 
+msgid "Shrines"
+msgstr "신사"
+
 msgid "Shun"
 msgstr "슌"
 
@@ -1661,6 +1721,9 @@ msgstr "작은 석등"
 
 msgid "Small tree"
 msgstr "작은 나무"
+
+msgid "Snow"
+msgstr "눈"
 
 msgid "Snow lantern"
 msgstr "눈 구경 석등"
@@ -1791,6 +1854,9 @@ msgstr "다정하고 동글동글, 만든 건 다 맛봐요."
 msgid "Sweet potato"
 msgstr "고구마"
 
+msgid "Sweets"
+msgstr "단것"
+
 msgid "Sweets kitchen"
 msgstr "과자 공방"
 
@@ -1829,6 +1895,9 @@ msgstr "다와라"
 
 msgid "Tea bench"
 msgstr "찻집 벤치"
+
+msgid "Tea garden"
+msgstr "다정"
 
 msgid "Tea hedge"
 msgstr "차나무 울타리"
@@ -1925,6 +1994,9 @@ msgstr "이번 주"
 
 msgid "Time of day"
 msgstr "시간대"
+
+msgid "Tip"
+msgstr "팁"
 
 msgid "Tips"
 msgstr "팁"
@@ -2052,8 +2124,14 @@ msgstr "방문: %d회"
 msgid "Walk-in sales"
 msgstr "가게 판매"
 
+msgid "Water"
+msgstr "물"
+
 msgid "Water edge"
 msgstr "물가"
+
+msgid "Water garden"
+msgstr "물의 정원"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "밭에 물을 주고 천천히 수확해요."

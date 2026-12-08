@@ -15,3 +15,4 @@ cells = PackedStringArray("land")
 walkable = true
 atmosphere = 4
 icon = "catalog_gate_small_a"
+tags = PackedStringArray("shrine", "calm")

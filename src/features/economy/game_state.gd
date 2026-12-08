@@ -38,6 +38,8 @@ var gathered: Dictionary = {}         # gathering spot key -> UTC it was last ga
 var storehouse_level: int = 1         # the storehouse's size (upgraded with wood, bamboo and stone)
 var staff: Dictionary = {}            # staff id -> {job, level, xp}: who is hired and what they do (D90)
 var field_last: Dictionary = {}       # field key -> the crop last grown there (helpers replant it)
+var last_visit: Dictionary = {}       # customer id -> UTC of their last visit (rarity's visit limits: D91)
+var gifts_at: Dictionary = {}         # customer id -> UTC of their last tip or gift
 var stock: Dictionary = {}            # store id -> {item id -> count}
 var building_levels: Dictionary = {}  # "place:building id" -> level
 var decor_owned: Dictionary = {}      # model path -> count
@@ -325,7 +327,7 @@ func notify() -> void:
 func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
@@ -352,6 +354,8 @@ func from_dict(d: Dictionary) -> void:
 	storehouse_level = int(d.get("storehouse_level", 1))
 	staff = d.get("staff", {})
 	field_last = d.get("field_last", {})
+	last_visit = _ints(d.get("last_visit", {}))
+	gifts_at = _ints(d.get("gifts_at", {}))
 	stock = {}
 	for store: String in (d.get("stock", {}) as Dictionary):
 		stock[store] = _ints(d.stock[store])

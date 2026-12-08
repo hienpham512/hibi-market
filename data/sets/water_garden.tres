@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"water_garden"
+display_name = "Water garden"
+pieces = {"decor_koi_pond_a": 1, "decor_willow": 1, "decor_rocks": 2}
+atmosphere_bonus = 10
+draws = PackedStringArray("y13_kappa", "y06_tsuru", "c15_chiyo")

@@ -114,6 +114,8 @@ var _chip: UiPanel
 var _chip_icon: TextureRect
 var _chip_name: Label
 var _chip_hint: Label
+var _chip_draws: HBoxContainer
+var _chip_for: String = ""
 var _more_rows: Dictionary = {}   # id -> Button (their words change: on / off, the blueprints' cost)
 
 
@@ -147,7 +149,8 @@ func _build_ui() -> void:
 	_more.add_child(col)
 	for t: Array in [["blueprint", func() -> void: _toggle_blueprint()], ["build", func() -> void: _build_blueprints()],
 			["copy", func() -> void: _start_copy()], ["paste", func() -> void: _start_paste()],
-			["overlay", func() -> void: _toggle_overlay()], ["daynight", func() -> void: _toggle_night()]]:
+			["overlay", func() -> void: _toggle_overlay()], ["daynight", func() -> void: _toggle_night()],
+			["category_decor", func() -> void: play.open_sets()]]:
 		var b := Button.new()
 		b.flat = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -187,6 +190,9 @@ func _build_ui() -> void:
 	_chip_hint = UiStyle.label("", 8, Color(UiPanel.TEXT, 0.65))
 	_chip_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	words.add_child(_chip_hint)
+	_chip_draws = HBoxContainer.new()  # (who it draws: their faces with ↑, D91)
+	_chip_draws.add_theme_constant_override(&"separation", 3)
+	words.add_child(_chip_draws)
 	var drop: Button = Icons.round_button("close", tr("Put it back (Esc)"), 28.0)
 	drop.pressed.connect(func() -> void: _cancel())
 	chip_row.add_child(drop)
@@ -331,6 +337,7 @@ func _refresh_more() -> void:
 	(_more_rows["paste"] as Button).disabled = clipboard.is_empty()
 	(_more_rows["overlay"] as Button).text = tr("Overlay (O): land, water, paths") + ("  ✓" if overlay else "")
 	(_more_rows["daynight"] as Button).text = tr("Day / night preview (N)") + ("  ✓" if _night_preview else "")
+	(_more_rows["category_decor"] as Button).text = tr("Decoration sets")
 
 
 func _choose_category(i: int) -> void:
@@ -426,6 +433,36 @@ func _card(d: BuildPieceData) -> Button:
 	return b
 
 
+## The customers a decoration draws (its tags, their likes): up to five faces (silhouettes until met) and the tags.
+func _show_draws(d: BuildPieceData) -> void:
+	if _chip_for == String(d.id):
+		return
+	_chip_for = String(d.id)
+	for c: Node in _chip_draws.get_children():
+		c.queue_free()
+	if d.tags.is_empty():
+		return
+	var words: PackedStringArray = []
+	for t: String in d.tags:
+		words.append(Attraction.tag_name(t))
+	var l: Label = UiStyle.label(", ".join(words) + "  ↑", 8, Color("ffd27a"))
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_chip_draws.add_child(l)
+	var m: MarketBase = market()
+	if m == null or m.visitors == null:
+		return
+	for pr: CustomerProfile in Attraction.drawn_by(d.tags, m.visitors.profiles).slice(0, 5):
+		var face := TextureRect.new()
+		var pic := "res://assets/textures/portraits/%s.png" % String(pr.id)
+		face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+		face.custom_minimum_size = Vector2(22, 22)
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		face.modulate = Color.WHITE if game.met.has(String(pr.id)) else Color(0.1, 0.1, 0.15, 0.9)
+		face.tooltip_text = tr(pr.character.display_name) if game.met.has(String(pr.id)) else "?"
+		_chip_draws.add_child(face)
+
+
 func _show_chip(icon_id: String, text: String, hint: String, tex: Texture2D = null) -> void:
 	_chip_icon.texture = tex if tex != null else Icons.line_texture(icon_id)
 	_chip_name.text = text
@@ -449,6 +486,7 @@ func _update_chip() -> void:
 		elif blueprint:
 			cost = tr("Blueprint: paid later")
 		_show_chip("", "%s · %s" % [tr(d.display_name), cost], tr("Click to place · R turn · Right-click or Esc to put back"), _art(d))
+		_show_draws(d)
 	else:
 		_chip.visible = false
 
@@ -1057,8 +1095,23 @@ func _show_overlay(on: bool) -> void:
 	_overlay_mesh.material_override = _vertex_material()
 	_overlay_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	m.add_child(_overlay_mesh)
-	for id: String in MarketGrid.PLOTS:  # (land to buy: its price over its middle)
+	var districts: Dictionary = Attraction.district_atmosphere(game)
+	for id: String in MarketGrid.PLOTS:  # (land to buy: its price over its middle; land owned: its atmosphere stars, D91)
 		if game.land_plots.has(id):
+			var star := Label3D.new()
+			star.name = "PlotPrice_%s" % id
+			star.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			star.fixed_size = true
+			star.pixel_size = 0.0009
+			star.font_size = 30
+			star.outline_size = 8
+			star.no_depth_test = true
+			star.modulate = Color("ffd27a")
+			star.outline_modulate = Color(0.1, 0.06, 0.03)
+			star.text = Attraction.stars_text(Attraction.stars(int(districts.get(id, 0))))
+			var c: Vector2 = (MarketGrid.PLOTS[id][0] as Rect2).get_center()
+			star.position = Vector3(c.x, 3.5, c.y)
+			m.add_child(star)
 			continue
 		var spec: Array = MarketGrid.PLOTS[id]
 		var r: Rect2 = spec[0]

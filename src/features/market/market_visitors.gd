@@ -73,6 +73,7 @@ func pick_profile(night: bool) -> CustomerProfile:
 	var here: Array[CustomerProfile] = []
 	for v: Dictionary in walking.values():
 		here.append(v.profile)
+	_measure()
 	var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool:
 		return p.night == night and not here.has(p) and (market == null or not market.present_ids.has(p.character.id)))  # (each once)
 	var total: float = 0.0
@@ -91,7 +92,35 @@ func _weight(p: CustomerProfile, boost: float) -> float:
 	var w: float = p.tier.base_share * (1.0 + boost * int(p.tier.tier) * 0.5)
 	if market != null and market.game != null:
 		w *= OrderRules.visit_weight(market.game, p)
+		w *= Attraction.draw(p, _tags, _sets_done)  # (decorations draw who likes them: D91)
+		if not _visit_allowed(p):
+			w = 0.0
 	return w
+
+
+## The decorations' draw, measured now and then (not each pick).
+var _tags: Dictionary = {}
+var _sets_done: Array = []
+var _measured_at: float = -100.0
+
+
+func _measure() -> void:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if now - _measured_at < 4.0 or market == null or market.game == null:
+		return
+	_measured_at = now
+	_tags = Attraction.tag_counts(market.game)
+	_sets_done = Attraction.completed_sets(market.game)
+
+
+## Rarity's visit limits (rarity.md section 2): Epic once a game day, Mythic once a real day, Legendary once a week.
+func _visit_allowed(p: CustomerProfile) -> bool:
+	var last: int = int(market.game.last_visit.get(String(p.id), 0))
+	if last <= 0:
+		return true
+	var gap: int = {CustomerProfile.VisitLimit.ONCE_PER_GAME_DAY: 1440, CustomerProfile.VisitLimit.ONCE_PER_REAL_DAY: 86400,
+		CustomerProfile.VisitLimit.ONCE_PER_REAL_WEEK: 604800}.get(p.visit_limit, 0)
+	return market.game.now() - last >= gap
 
 
 ## Some customers walk in with an order (game-flow.md section 3.1): only when a slot could take it, and never while
@@ -173,6 +202,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 			market.game.tally("book_new")
 		market.game.tally_in("served", str(int(profile.tier.tier)) if profile.tier != null else "0")
 		market.game.met[key] = int(market.game.met.get(key, 0)) + 1
+		market.game.last_visit[key] = market.game.now()
 	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
 	_maybe_offer(profile)
 	_present(profile, c)

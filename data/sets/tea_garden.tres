@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"tea_garden"
+display_name = "Tea garden"
+pieces = {"rest_pavilion": 1, "decor_tsukubai_a": 1, "decor_stepping_stones_a": 2, "decor_bamboo": 1}
+atmosphere_bonus = 10
+draws = PackedStringArray("c05_genzo", "c18_nao", "c19_midori")

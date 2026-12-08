@@ -60,6 +60,15 @@ msgstr "%s теперь на рынке! Выберите работу ниже.
 msgid "%s learned a lot: level %d!"
 msgstr "%s многому научился: уровень %d!"
 
+msgid "%s leaves you a gift: %d %s seeds."
+msgstr "%s оставляет подарок: %d пакетов семян (%s)."
+
+msgid "%s leaves you a gift: %d kitsunebi."
+msgstr "%s оставляет подарок: %d кицунэби."
+
+msgid "%s leaves you a rare gift: %s (in build mode, stored)."
+msgstr "%s оставляет редкий подарок: %s (убран, в режиме стройки)."
+
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
 
@@ -69,8 +78,14 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
+msgid ", "
+msgstr ", "
+
 msgid "A %s sapling in hand: click an empty orchard plot."
 msgstr "Саженец (%s) в руке: нажмите на пустой участок сада."
+
+msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
+msgstr "Полный набор добавляет атмосферы и в три раза чаще привлекает своих гостей. Ставьте его части где угодно на рынке."
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
@@ -342,6 +357,9 @@ msgstr "Купленные семена в руке: ведите над пус�
 msgid "Cabbage"
 msgstr "Капуста"
 
+msgid "Calm"
+msgstr "Покой"
+
 msgid "Calm and graceful tea master."
 msgstr "Спокойная и изящная мастер чая."
 
@@ -359,6 +377,9 @@ msgstr "Проверка персонажей"
 
 msgid "Castella"
 msgstr "Кастелла"
+
+msgid "Cats"
+msgstr "Кошки"
 
 msgid "Chapter %d"
 msgstr "Глава %d"
@@ -519,6 +540,9 @@ msgstr "Дорого"
 msgid "Deck tile"
 msgstr "Деревянный настил"
 
+msgid "Decoration sets"
+msgstr "Наборы украшений"
+
 msgid "Decorations"
 msgstr "Украшения"
 
@@ -615,6 +639,12 @@ msgstr "Удобрение: ведите над посевами; каждое �
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
 
+msgid "Festival street"
+msgstr "Праздничная улица"
+
+msgid "Festive"
+msgstr "Праздник"
+
 msgid "Fields"
 msgstr "Поля"
 
@@ -636,6 +666,9 @@ msgstr "Рыбная лавка"
 msgid "Flower bed"
 msgstr "Клумба"
 
+msgid "Flower lane"
+msgstr "Цветочная аллея"
+
 msgid "Flower planter"
 msgstr "Цветочный ящик"
 
@@ -645,6 +678,9 @@ msgstr "Цветочные горшки"
 msgid "Flower stall"
 msgstr "Цветочный прилавок"
 
+msgid "Flowers"
+msgstr "Цветы"
+
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
 
@@ -653,6 +689,12 @@ msgstr "Палатка гаданий"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Сорок лет ищу ту блесну. Озеро хранит свои тайны."
+
+msgid "Fox shrine"
+msgstr "Лисье святилище"
+
+msgid "Foxes"
+msgstr "Лисы"
 
 msgid "Full moon only"
 msgstr "Только в полнолуние"
@@ -993,6 +1035,9 @@ msgstr "Лавка фонарей"
 msgid "Lantern string"
 msgstr "Гирлянда фонарей"
 
+msgid "Lanterns"
+msgstr "Фонари"
+
 msgid "Lanterns at dusk"
 msgstr "Фонари в сумерках"
 
@@ -1022,6 +1067,9 @@ msgstr "Осветите город фонарями и торгуйте пос�
 
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "Освещает дорожки в сумерках: больше атмосферы."
+
+msgid "Likes: %s"
+msgstr "Любит: %s"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Слышите? На речной улице смеются дети. Давно такого не было."
@@ -1125,6 +1173,9 @@ msgstr "Моти"
 msgid "Momo"
 msgstr "Момо"
 
+msgid "Moon"
+msgstr "Луна"
+
 msgid "More tools"
 msgstr "Ещё инструменты"
 
@@ -1181,6 +1232,9 @@ msgstr "Нао"
 
 msgid "Natsu"
 msgstr "Нацу"
+
+msgid "Nature"
+msgstr "Природа"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Нужен пляж; бурные или дождливые сезоны"
@@ -1611,6 +1665,9 @@ msgstr "Кунжут"
 msgid "Sesame barley tea"
 msgstr "Ячменный чай с кунжутом"
 
+msgid "Sets"
+msgstr "Наборы"
+
 msgid "Setsubun festival more often"
 msgstr "Чаще на празднике Сэцубун"
 
@@ -1647,6 +1704,9 @@ msgstr "Показать или скрыть цели"
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
 
+msgid "Shrines"
+msgstr "Святилища"
+
 msgid "Shun"
 msgstr "Сюн"
 
@@ -1661,6 +1721,9 @@ msgstr "Маленький каменный фонарь"
 
 msgid "Small tree"
 msgstr "Деревце"
+
+msgid "Snow"
+msgstr "Снег"
 
 msgid "Snow lantern"
 msgstr "Снежный фонарь"
@@ -1791,6 +1854,9 @@ msgstr "Милая и круглая, пробует всё, что готови
 msgid "Sweet potato"
 msgstr "Батат"
 
+msgid "Sweets"
+msgstr "Сладости"
+
 msgid "Sweets kitchen"
 msgstr "Кухня сладостей"
 
@@ -1829,6 +1895,9 @@ msgstr "Тавара"
 
 msgid "Tea bench"
 msgstr "Чайная скамья"
+
+msgid "Tea garden"
+msgstr "Чайный сад"
 
 msgid "Tea hedge"
 msgstr "Чайная изгородь"
@@ -1925,6 +1994,9 @@ msgstr "Эта неделя"
 
 msgid "Time of day"
 msgstr "Время суток"
+
+msgid "Tip"
+msgstr "Чаевые"
 
 msgid "Tips"
 msgstr "Чаевые"
@@ -2052,8 +2124,14 @@ msgstr "Визиты: %d"
 msgid "Walk-in sales"
 msgstr "Продажи с прилавка"
 
+msgid "Water"
+msgstr "Вода"
+
 msgid "Water edge"
 msgstr "Кромка воды"
+
+msgid "Water garden"
+msgstr "Водный сад"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Поливает и собирает урожай, не спеша."
