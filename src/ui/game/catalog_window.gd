@@ -161,12 +161,12 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(col)
 	var pic := TextureRect.new()
-	pic.texture = Icons.best(icon_id)
+	pic.texture = (load(icon_id) as Texture2D if ResourceLoader.exists(icon_id) else null) if icon_id.begins_with("res://") else Icons.best(icon_id)  # (a portrait)
 	pic.custom_minimum_size = Vector2(0, 58)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if Icons.is_line(icon_id):
+	if not icon_id.begins_with("res://") and Icons.is_line(icon_id):
 		pic.material = Icons.glow_material(&"default")
 	if not enabled:
 		pic.modulate = Color(1, 1, 1, 0.4)

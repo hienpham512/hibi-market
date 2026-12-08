@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"f02_ume"
+display_name = "Ume"
+role = 1
+fixed_job = ""
+favourite = "fields"
+hire_cost = 400
+wage = 30
+unlock_level = 6
+description = "Steady and patient, plants rice in perfect rows."

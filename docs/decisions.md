@@ -814,3 +814,27 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
 - **Animals:** the coop and the barn already work as feed and collect (rice → eggs, cabbage → milk) with the
   workshop queue (D86); building them is in the store's Animals tab.
 - New full art: wood, bamboo, stone, ume, persimmon, mikan, sapling, fertilizer; the mikan tree model.
+
+## D90 — Phase 5 of game flow v3: staff (8 Dec)
+- **Hire** from the Staff window (a new **Staff** button on the dock; tabs: sellers, farm helpers, tsukumogami): cards
+  with portrait, hiring price and daily wage; the hired listed under them with their level, a **job** to choose and
+  **Let go**. Data: data/staff (tools/data/staff_data.py), StaffData. Unlocks: tsukumogami from level 3, sellers from
+  5, farm workers from 6 (stage 2 starts the real hiring; the small spirits come a little earlier).
+- **Sellers** (8 of the cast) work at a store (1 seller at store level 1–2, 2 at level 3, 3 at level 4). They
+  restock its shelves from the storehouse (keeping what the player's own orders need), take **Common and Uncommon**
+  customers' orders by themselves (one each, outside the player's 3 slots; rarer customers always come to the
+  player) and deliver them when the goods are in the storehouse (no speed tip). They stand beside their counter.
+- **Farm helpers** (Hiro, Ume, Kazu, Nana, Iwao): fields (harvest, replant the crop last grown there with the seeds
+  owned), orchard (pick fruit), animals (feed and collect the coop and the barn), a workshop (collect, keep its queue
+  going while under 20 of a good) or gathering. **Tsukumogami** do one fixed job, every other round: the broom and the
+  lantern add atmosphere (6 a level each), the watering can tends fields, the basket gathers, the rice tub and the
+  teapot keep the sweets kitchen and the tea roaster going, the rice bale adds 25 storehouse room a level, the geta
+  runs the sellers' deliveries.
+- **Work through the same requests** as the player, with "by": who — every job done teaches them (twice as fast at
+  their favourite: a seller's goods family, a helper's job); 8 × level jobs make a level (to 5); from level 4 they do
+  two things a round. A level up shows a toast.
+- **Wages** are paid when each day closes (request pay_wages; as much as the purse holds, never debt) and show on the
+  day's record with the hiring costs ("Staff wages", "Hiring").
+- New portraits for the staff who had none (portrait_capture `--portrait-cast`).
+- Not yet: staff friendship hearts and their small stories (section 4.3), helpers' rules beyond "replant the same
+  crop" and "keep up to 20".

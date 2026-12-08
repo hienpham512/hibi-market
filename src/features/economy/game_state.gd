@@ -18,6 +18,7 @@ const RECIPES: String = "res://data/recipes"
 const TOWN: String = "res://data/town"
 const FARM_ITEMS: String = "res://data/farm_items"
 const ORCHARD: String = "res://data/orchard"
+const STAFF: String = "res://data/staff"
 ## A new farm's seed packets (and an old save's, from before the farm store).
 const STARTER_SEEDS: Dictionary = {"daikon": 6, "rice": 4, "cabbage": 4}
 
@@ -35,6 +36,8 @@ var orchard: Dictionary = {}          # orchard plot key -> {tree, planted_at, p
 var saplings: Dictionary = {}         # tree id -> saplings bought, to plant
 var gathered: Dictionary = {}         # gathering spot key -> UTC it was last gathered (it grows back)
 var storehouse_level: int = 1         # the storehouse's size (upgraded with wood, bamboo and stone)
+var staff: Dictionary = {}            # staff id -> {job, level, xp}: who is hired and what they do (D90)
+var field_last: Dictionary = {}       # field key -> the crop last grown there (helpers replant it)
 var stock: Dictionary = {}            # store id -> {item id -> count}
 var building_levels: Dictionary = {}  # "place:building id" -> level
 var decor_owned: Dictionary = {}      # model path -> count
@@ -58,7 +61,6 @@ var market_pieces: Array = []         # the market's placed pieces (D75): {uid, 
 var build_inventory: Dictionary = {}  # piece id -> count: stored or given pieces, placed for free
 var land_plots: Array = ["west_town"] # the market's land plots owned (MarketGrid.PLOTS)
 var next_uid: int = 1
-var sellers: Dictionary = {}          # store uid -> sellers hired (phase 5: staff; none yet)
 var town_seeded: bool = false        # the market's old town placed (on its first load: MarketWorld._seed_town)
 var town_name: String = ""            # the market's and the farm's name (game-flow v3 section 0)
 var tutorial_step: int = -1           # the tutorial's step while it runs, -1 when done or skipped
@@ -83,6 +85,7 @@ var recipes: Dictionary = {}          # id -> RecipeData
 var town_types: Dictionary = {}       # id -> TownBuildingData
 var farm_item_types: Dictionary = {}  # id -> FarmItemData
 var tree_types: Dictionary = {}       # id -> TreeData
+var staff_types: Dictionary = {}      # id -> StaffData
 var _save_in: float = SAVE_EVERY
 var saving: bool = true
 
@@ -112,6 +115,10 @@ func load_data() -> void:
 		var t := load(ORCHARD.path_join(file)) as TreeData
 		if t != null:
 			tree_types[t.id] = t
+	for file: String in ResourceLoader.list_directory(STAFF):
+		var sd := load(STAFF.path_join(file)) as StaffData
+		if sd != null:
+			staff_types[sd.id] = sd
 
 
 func _process(delta: float) -> void:
@@ -269,6 +276,39 @@ static func storehouse_capacity(at_level: int) -> int:
 	return 100 + 50 * (at_level - 1)
 
 
+## The storehouse's room now: its level's, plus what a rice-bale helper packs in (D90).
+func storehouse_room() -> int:
+	return storehouse_capacity(storehouse_level) + staff_bonus("storehouse")
+
+
+## What the tsukumogami doing one job add: atmosphere (6 a level each), storehouse room (25 a level each).
+func staff_bonus(job: String) -> int:
+	var n: int = 0
+	for who: Variant in staff:
+		var s: Dictionary = staff[who]
+		if String(s.job) == job:
+			n += (6 if job == "atmosphere" else 25) * int(s.level)
+	return n
+
+
+## Who sells at a store (its uid).
+func sellers_at(store: String) -> Array[String]:
+	var out: Array[String] = []
+	for who: Variant in staff:
+		if String(staff[who].job) == "store:" + store:
+			out.append(String(who))
+	return out
+
+
+func wages() -> int:
+	var n: int = 0
+	for who: Variant in staff:
+		var d: StaffData = staff_types.get(StringName(who)) as StaffData
+		if d != null:
+			n += d.wage
+	return n
+
+
 func storehouse_used() -> int:
 	var n: int = 0
 	for id: Variant in storehouse:
@@ -285,7 +325,7 @@ func notify() -> void:
 func to_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "orchard": orchard, "saplings": saplings, "gathered": gathered,
-		"storehouse_level": storehouse_level, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
+		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
@@ -310,6 +350,8 @@ func from_dict(d: Dictionary) -> void:
 	saplings = _ints(d.get("saplings", {}))
 	gathered = _ints(d.get("gathered", {}))
 	storehouse_level = int(d.get("storehouse_level", 1))
+	staff = d.get("staff", {})
+	field_last = d.get("field_last", {})
 	stock = {}
 	for store: String in (d.get("stock", {}) as Dictionary):
 		stock[store] = _ints(d.stock[store])

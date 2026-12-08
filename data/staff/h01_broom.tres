@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"h01_broom"
+display_name = "Hōki"
+role = 2
+fixed_job = "atmosphere"
+favourite = "atmosphere"
+hire_cost = 120
+wage = 8
+unlock_level = 3
+description = "Sweeps the paths: the market's atmosphere rises."

@@ -20,13 +20,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if game == null:
 		return
-	var key: String = ",".join(game.taken.map(func(o: Variant) -> String: return String((o as Dictionary).id)))
+	var mine: Array = game.taken.filter(func(o: Variant) -> bool: return not (o as Dictionary).has("staff"))  # (sellers' orders: not on the HUD)
+	var key: String = ",".join(mine.map(func(o: Variant) -> String: return String((o as Dictionary).id)))
 	if key != _key:
 		_key = key
 		for c: Control in _chips:
 			c.queue_free()
 		_chips.clear()
-		for o: Variant in game.taken:
+		for o: Variant in mine:
 			var chip := _Chip.new()
 			chip.game = game
 			chip.order = o

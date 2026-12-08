@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"h02_teapot"
+display_name = "Kyūsu"
+role = 2
+fixed_job = "workshop:tea_roaster"
+favourite = "workshop:tea_roaster"
+hire_cost = 180
+wage = 12
+unlock_level = 4
+description = "Keeps the tea roaster's queue going."

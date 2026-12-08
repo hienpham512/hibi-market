@@ -98,7 +98,8 @@ func _weight(p: CustomerProfile, boost: float) -> float:
 ## the tutorial runs (it gives its own).
 func _maybe_offer(profile: CustomerProfile) -> void:
 	var game: GameState = market.game
-	if game == null or game.tutorial_active or game.offers.has(String(profile.id)) or game.taken.size() >= game.order_slots:
+	if game == null or game.tutorial_active or game.offers.has(String(profile.id)) \
+			or (game.rules != null and (game.rules as MarketRules).player_orders() >= game.order_slots and game.staff.is_empty()):
 		return
 	for o: Variant in game.taken:
 		if String((o as Dictionary).who) == String(profile.id):

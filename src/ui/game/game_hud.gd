@@ -11,6 +11,7 @@ signal shop_pressed
 signal build_pressed
 signal orders_pressed
 signal book_pressed
+signal staff_pressed
 signal menu_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
@@ -131,7 +132,8 @@ func _ready() -> void:
 	tools.offset_bottom = -12
 	add_child(tools)
 	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
-			["orders", tr("Orders"), orders_pressed, &"default"], ["book", tr("Customer Book"), book_pressed, &"default"],
+			["orders", tr("Orders"), orders_pressed, &"default"], ["person", tr("Staff"), staff_pressed, &"default"],
+			["book", tr("Customer Book"), book_pressed, &"default"],
 			["shop", tr("Shop"), shop_pressed, &"buy"], ["build", tr("Build (G)"), build_pressed, &"primary"]]:
 		var b: Button = Icons.round_button(entry[0], entry[1], 50.0, entry[3])
 		_dock[String(entry[0])] = b

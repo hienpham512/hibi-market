@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"s04_jiro"
+display_name = "Jiro"
+role = 0
+fixed_job = ""
+favourite = "tofu"
+hire_cost = 360
+wage = 30
+unlock_level = 6
+description = "Old tofu maker, up before dawn every day."

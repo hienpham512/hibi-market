@@ -46,12 +46,19 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
+	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages"]:
+		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
 			&"gather", &"upgrade_storehouse"]:
-		backend.register(action, Callable(self, "_" + String(action)))
+		var handler := Callable(self, "_" + String(action))
+		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
+			var out: BackendResult = handler.call(r)
+			if out.accepted and r.payload.has("by"):
+				_credit(String(r.payload.by), String(action), out)
+			return out)
 
 
 func _ok() -> BackendResult:
@@ -103,6 +110,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	var crop: ItemData = game.items.get(StringName(game.fields[field].crop)) as ItemData
 	if not has_room(crop.harvest):
 		return _no(&"storehouse_full")
+	game.field_last[field] = String(crop.id)  # (field hands replant what grew here: D90)
 	game.fields.erase(field)
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
@@ -730,7 +738,16 @@ func _take_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.offers.has(who):
 		return _no(&"bad_request")
-	if game.taken.size() >= game.order_slots:
+	var by := String(r.payload.get("by", ""))
+	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)
+		if not game.staff.has(by) or not String(game.staff[by].job).begins_with("store:"):
+			return _no(&"bad_request")
+		if int(game.offers[who].get("tier", 0)) > RarityTier.Tier.UNCOMMON:
+			return _no(&"too_rare_for_staff")
+		for o: Variant in game.taken:
+			if String((o as Dictionary).get("staff", "")) == by:
+				return _no(&"staff_busy")
+	elif player_orders() >= game.order_slots:
 		return _no(&"no_order_slot")
 	var offer: Dictionary = game.offers[who]
 	var seconds: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
@@ -738,6 +755,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 	order["id"] = "t%d_%s" % [game.now(), who]
 	order["started"] = game.now()
 	order["ends"] = game.now() + seconds
+	if not by.is_empty():
+		order["staff"] = by
 	game.taken.append(order)
 	game.offers.erase(who)
 	var out := _ok()
@@ -772,7 +791,7 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(id), -int(order.items[id]))
 	game.taken.erase(order)
 	var tip: int = 0
-	if OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
+	if not order.has("staff") and OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
 		tip = maxi(1, int(round(int(order.coins) * OrderRules.TIP_SHARE)))
 	var who := String(order.who)
 	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
@@ -894,7 +913,7 @@ static func storehouse_upgrade_cost(at_level: int) -> Array:
 
 
 func has_room(n: int) -> bool:
-	return game.storehouse_used() + n <= GameState.storehouse_capacity(game.storehouse_level)
+	return game.storehouse_used() + n <= game.storehouse_room()
 
 
 ## How far an orchard tree has got toward its next fruit (0..1), -1 for an empty plot.
@@ -1003,3 +1022,97 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"level": game.storehouse_level, "capacity": GameState.storehouse_capacity(game.storehouse_level)}
 	return out
+
+
+# --- staff (game-flow.md v3 section 4; D90) ----------------------------------------------------------------------------
+
+const STAFF_MAX_LEVEL: int = 5
+const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "workshop:sweets_kitchen", "workshop:tea_roaster",
+	"workshop:tofu_press"]
+
+
+## Orders the player took (sellers' orders don't use the player's slots).
+func player_orders() -> int:
+	var n: int = 0
+	for o: Variant in game.taken:
+		if not (o as Dictionary).has("staff"):
+			n += 1
+	return n
+
+
+## How many sellers a store holds at its level: 1 at lv1-2, 2 at lv3, 3 at lv4.
+static func sellers_allowed(store_level: int) -> int:
+	return 1 if store_level <= 2 else store_level - 1
+
+
+func _hire_staff(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	if d == null or game.staff.has(who):
+		return _no(&"bad_request")
+	if d.unlock_level > game.level:
+		return _no(&"locked")
+	if game.coins < d.hire_cost:
+		return _no(&"not_enough_coins")
+	game.coins -= d.hire_cost
+	game.spend("hiring", d.hire_cost)
+	game.staff[who] = {"job": d.fixed_job, "level": 1, "xp": 0}
+	game.record(&"hire")
+	return _ok()
+
+
+func _assign_staff(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	var job := String(r.payload.get("job", ""))
+	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	if d == null or not game.staff.has(who) or not d.fixed_job.is_empty():
+		return _no(&"bad_request")
+	if d.role == StaffData.Role.SELLER:
+		var store := job.trim_prefix("store:")
+		var t: TownBuildingData = game.lot_type(StringName(store))
+		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:
+			return _no(&"bad_request")
+		var others: int = game.sellers_at(store).filter(func(x: String) -> bool: return x != who).size()
+		if others >= sellers_allowed(game.building_level(&"market", StringName(store), 1)):
+			return _no(&"store_full_of_staff")
+	elif job != "" and not HELPER_JOBS.has(job):
+		return _no(&"bad_request")
+	game.staff[who]["job"] = job
+	return _ok()
+
+
+func _let_go(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.staff.has(who):
+		return _no(&"bad_request")
+	game.staff.erase(who)
+	for o: Variant in game.taken:  # (their order comes back to the player)
+		(o as Dictionary).erase("staff") if String((o as Dictionary).get("staff", "")) == who else null
+	return _ok()
+
+
+## The day's wages, at its close: as much as the purse holds (no debt).
+func _pay_wages(_r: BackendRequest) -> BackendResult:
+	var due: int = game.wages()
+	var paid: int = mini(due, game.coins)
+	game.coins -= paid
+	if paid > 0:
+		game.spend("wages", paid)
+	var out := _ok()
+	out.data = {"due": due, "paid": paid}
+	return out
+
+
+## A job done teaches the one who did it (twice as fast at their favourite); every 8 × level, a level.
+func _credit(who: String, action: String, out: BackendResult) -> void:
+	if not game.staff.has(who):
+		return
+	var s: Dictionary = game.staff[who]
+	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var fav: bool = d != null and not d.favourite.is_empty() and (String(s.job) == d.favourite
+		or (String(s.job).begins_with("store:") and game.family_of(String(s.job).trim_prefix("store:")) == d.favourite))
+	s["xp"] = int(s.xp) + (2 if fav else 1)
+	if int(s.level) < STAFF_MAX_LEVEL and int(s.xp) >= 8 * int(s.level):
+		s["xp"] = 0
+		s["level"] = int(s.level) + 1
+		out.data["levelled"] = who

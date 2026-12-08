@@ -12,6 +12,9 @@ msgstr "比昨天 %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
 
+msgid "%d a day"
+msgstr "每天 %d"
+
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
@@ -30,6 +33,9 @@ msgstr "已复制 %d 个：按 V 粘贴"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%d銭 · %d a day"
+msgstr "%d銭 · 每天 %d"
+
 msgid "%s Farm"
 msgstr "%s农场"
 
@@ -44,6 +50,15 @@ msgstr "%s建好了！"
 
 msgid "%s is happy!"
 msgstr "%s很开心！"
+
+msgid "%s joins and starts work."
+msgstr "%s加入了，开始工作。"
+
+msgid "%s joins the market! Choose their job below."
+msgstr "%s加入了市集！在下面选择工作。"
+
+msgid "%s learned a lot: level %d!"
+msgstr "%s学到了很多：等级 %d！"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
@@ -168,6 +183,9 @@ msgstr "至少 2 个字"
 msgid "At most 16 letters"
 msgstr "最多 16 个字"
 
+msgid "Atmosphere"
+msgstr "氛围"
+
 msgid "Atmosphere: %d"
 msgstr "氛围：%d"
 
@@ -210,6 +228,9 @@ msgstr "最畅销：%s（%d）"
 msgid "Best seller: none yet"
 msgstr "最畅销：暂无"
 
+msgid "Big, silent, gentle giant of the woodlot."
+msgstr "高大沉默、温柔的林中巨人。"
+
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
 
@@ -233,6 +254,9 @@ msgstr "船要放在水上"
 
 msgid "Bonsai pot"
 msgstr "盆景"
+
+msgid "Booming voice, best fish on the river."
+msgstr "嗓门洪亮，河边最好的鱼。"
 
 msgid "Both ends on land, water between"
 msgstr "两端在陆地，中间是水"
@@ -318,11 +342,17 @@ msgstr "买下后种子在手上：在空地上移动即可播种。"
 msgid "Cabbage"
 msgstr "卷心菜"
 
+msgid "Calm and graceful tea master."
+msgstr "沉静优雅的茶道师傅。"
+
 msgid "Can't stand here"
 msgstr "这里放不了"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
+
+msgid "Careful bookkeeper who counts everything twice."
+msgstr "什么都数两遍的细心账房。"
 
 msgid "Cast test"
 msgstr "角色测试"
@@ -540,6 +570,9 @@ msgstr "空的。去农田种作物，再到工坊做商品。"
 msgid "Epic"
 msgstr "史诗"
 
+msgid "Errands"
+msgstr "跑腿"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "茶屋的傍晚，月夜"
 
@@ -551,6 +584,9 @@ msgstr "团扇与风筝"
 
 msgid "Farm"
 msgstr "农田"
+
+msgid "Farm helpers"
+msgstr "农场帮手"
 
 msgid "Farm store"
 msgstr "农场商店"
@@ -578,6 +614,9 @@ msgstr "肥料：拿着在生长中的作物上移动，每次减去剩余时间
 
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
+
+msgid "Fields"
+msgstr "田地"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "完成 2 个商船订单"
@@ -624,11 +663,20 @@ msgstr "庭院门"
 msgid "Garden house"
 msgstr "带庭院的房子"
 
+msgid "Gathering"
+msgstr "采集"
+
+msgid "Gathers wood, bamboo and stone at the edge."
+msgstr "在边缘采集木头、竹子和石头。"
+
 msgid "Geta"
 msgstr "木屐"
 
 msgid "Ginkgo tree"
 msgstr "银杏树"
+
+msgid "Girl who names every chicken."
+msgstr "给每只鸡都起名字的女孩。"
 
 msgid "Give"
 msgstr "给予"
@@ -702,6 +750,9 @@ msgstr "小花也有订单：麻糬。接下再交付吧。"
 msgid "Handcart"
 msgstr "手推车"
 
+msgid "Hard-working young man who sings while hoeing."
+msgstr "一边锄地一边唱歌的勤劳青年。"
+
 msgid "Haru"
 msgstr "春"
 
@@ -749,6 +800,9 @@ msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
 
 msgid "Hint: %s"
 msgstr "提示：%s"
+
+msgid "Hiring"
+msgstr "雇用"
 
 msgid "Hiro"
 msgstr "浩"
@@ -867,6 +921,12 @@ msgstr "唐伞"
 msgid "Kazu"
 msgstr "和"
 
+msgid "Keeps the sweets kitchen's queue going."
+msgstr "让点心坊的队列一直运转。"
+
+msgid "Keeps the tea roaster's queue going."
+msgstr "让焙茶坊的队列一直运转。"
+
 msgid "Kenta"
 msgstr "健太"
 
@@ -948,6 +1008,9 @@ msgstr "深夜，猫咪喜欢的地方"
 msgid "Legendary"
 msgstr "传说"
 
+msgid "Let go"
+msgstr "辞退"
+
 msgid "Letters only, please"
 msgstr "请只用文字"
 
@@ -956,6 +1019,9 @@ msgstr "等级 %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "用灯笼照亮小镇，黄昏后也继续营业。"
+
+msgid "Lights the paths at dusk: more atmosphere."
+msgstr "黄昏点亮道路：氛围更好。"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "听，河边街上孩子们在笑。好久没听到了。"
@@ -968,6 +1034,9 @@ msgstr "实时"
 
 msgid "Lotus"
 msgstr "莲花"
+
+msgid "Loud, warm, gives everyone an extra daikon."
+msgstr "嗓门大又热情，给每个人多送一根萝卜。"
 
 msgid "Lv %d"
 msgstr "Lv %d"
@@ -1158,6 +1227,9 @@ msgstr "树木花草多的夜晚"
 msgid "No decorations stored."
 msgstr "没有存放的装饰。"
 
+msgid "No job"
+msgstr "无工作"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"
 
@@ -1254,6 +1326,15 @@ msgstr "老貉"
 msgid "Old Tetsu"
 msgstr "老铁"
 
+msgid "Old man who fans the charcoal and hums."
+msgstr "一边扇炭火一边哼歌的老爷爷。"
+
+msgid "Old man who talks to the persimmon trees."
+msgstr "会跟柿子树说话的老爷爷。"
+
+msgid "Old tofu maker, up before dawn every day."
+msgstr "每天天亮前就起床的老豆腐师傅。"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
 
@@ -1262,6 +1343,9 @@ msgstr "只在下雨时"
 
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
+
+msgid "Orchard"
+msgstr "果园"
 
 msgid "Order filled!"
 msgstr "订单完成！"
@@ -1286,6 +1370,9 @@ msgstr "荒地：再开垦 4 块田"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "叠加层 (O)：土地、水、道路"
+
+msgid "Packs the storehouse: more room."
+msgstr "整理仓库：空间更多。"
 
 msgid "Pampas grass"
 msgstr "芒草"
@@ -1461,6 +1548,9 @@ msgstr "路边小祠"
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集点（点击它们）。"
 
+msgid "Runs errands: delivers the sellers' orders faster."
+msgstr "跑腿：更快交付店员的订单。"
+
 msgid "Ryo"
 msgstr "亮"
 
@@ -1505,6 +1595,9 @@ msgstr "卖出 300 件商品"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
+
+msgid "Sellers"
+msgstr "店员"
 
 msgid "Senbei"
 msgstr "仙贝"
@@ -1605,6 +1698,12 @@ msgstr "快速小费"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Staff"
+msgstr "员工"
+
+msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
+msgstr "员工会自己工作，越做越熟练。工资在每天结束时支付（记在日报上）。"
+
 msgid "Staff wages"
 msgstr "员工工资"
 
@@ -1619,6 +1718,9 @@ msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
 msgid "Start playing"
 msgstr "开始游戏"
+
+msgid "Steady and patient, plants rice in perfect rows."
+msgstr "稳重耐心，把稻秧插得整整齐齐。"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
@@ -1680,6 +1782,12 @@ msgstr "向日葵花坛"
 msgid "Sushi stall"
 msgstr "寿司摊"
 
+msgid "Sweeps the paths: the market's atmosphere rises."
+msgstr "清扫道路：市集氛围提升。"
+
+msgid "Sweet and round, tastes everything she makes."
+msgstr "甜美圆润，做什么都要先尝一口。"
+
 msgid "Sweet potato"
 msgstr "红薯"
 
@@ -1736,6 +1844,9 @@ msgstr "焙茶坊"
 
 msgid "Tea stall"
 msgstr "茶摊"
+
+msgid "That store has all the sellers it can hold: upgrade it for more."
+msgstr "那家店的店员已满：升级后可以增加。"
 
 msgid "The Great Lantern Festival"
 msgstr "大灯笼节"
@@ -1800,6 +1911,9 @@ msgstr "镇上已经有一座了。"
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工坊队列已满：先领取或升级。"
 
+msgid "They wave goodbye; you can hire them again any time."
+msgstr "挥手道别；随时可以再雇用。"
+
 msgid "This is our name"
 msgstr "就用这个名字"
 
@@ -1859,6 +1973,9 @@ msgstr "旅人之日（渡船）"
 
 msgid "Trees"
 msgstr "树木"
+
+msgid "Tsukumogami"
+msgstr "付丧神"
 
 msgid "Tsuru"
 msgstr "鹤"
@@ -1938,6 +2055,9 @@ msgstr "门店销售"
 msgid "Water edge"
 msgstr "水边"
 
+msgid "Waters and harvests the fields, slowly."
+msgstr "浇水并慢慢收获田地。"
+
 msgid "Welcome 2 new residents"
 msgstr "迎来 2 位新居民"
 
@@ -2001,6 +2121,9 @@ msgstr "你记得我喜欢什么！谢谢，今天真开心。"
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "你是我在镇上最好的朋友。这个送给你。"
 
+msgid "Young cook proud of his broth."
+msgstr "为自己的高汤自豪的年轻厨师。"
+
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "第一位客人阿文奶奶有订单。点击她，然后接单。"
 
@@ -2060,6 +2183,9 @@ msgstr "蔬菜"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "游客会付一点钱，氛围 +%d"
+
+msgid "wages %d銭 a day"
+msgstr "工资每天 %d銭"
 
 msgid "·"
 msgstr "·"

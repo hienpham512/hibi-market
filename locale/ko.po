@@ -12,6 +12,9 @@ msgstr "어제보다 %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
 
+msgid "%d a day"
+msgstr "하루 %d"
+
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
@@ -30,6 +33,9 @@ msgstr "%d개 복사: V로 붙여넣기"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%d銭 · %d a day"
+msgstr "%d銭 · 하루 %d"
+
 msgid "%s Farm"
 msgstr "%s 농장"
 
@@ -44,6 +50,15 @@ msgstr "%s 완성!"
 
 msgid "%s is happy!"
 msgstr "%s 님이 기뻐해요!"
+
+msgid "%s joins and starts work."
+msgstr "%s이(가) 합류해서 일을 시작했어요."
+
+msgid "%s joins the market! Choose their job below."
+msgstr "%s이(가) 시장에 합류! 아래에서 일을 골라요."
+
+msgid "%s learned a lot: level %d!"
+msgstr "%s이(가) 많이 배웠어요: 레벨 %d!"
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
@@ -168,6 +183,9 @@ msgstr "2글자 이상"
 msgid "At most 16 letters"
 msgstr "16글자까지"
 
+msgid "Atmosphere"
+msgstr "분위기"
+
 msgid "Atmosphere: %d"
 msgstr "분위기: %d"
 
@@ -210,6 +228,9 @@ msgstr "가장 잘 팔린 것: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "가장 잘 팔린 것: 아직 없음"
 
+msgid "Big, silent, gentle giant of the woodlot."
+msgstr "크고 말없는, 숲의 다정한 거인."
+
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "설계도 모드 (B): 무료로 계획, 나중에 건설"
 
@@ -233,6 +254,9 @@ msgstr "배는 물 위에 놓아요"
 
 msgid "Bonsai pot"
 msgstr "분재"
+
+msgid "Booming voice, best fish on the river."
+msgstr "우렁찬 목소리, 강에서 제일 좋은 생선."
 
 msgid "Both ends on land, water between"
 msgstr "양 끝은 땅, 가운데는 물"
@@ -318,11 +342,17 @@ msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
 msgid "Cabbage"
 msgstr "양배추"
 
+msgid "Calm and graceful tea master."
+msgstr "차분하고 우아한 다도 선생."
+
 msgid "Can't stand here"
 msgstr "여기에는 놓을 수 없어요"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
+
+msgid "Careful bookkeeper who counts everything twice."
+msgstr "모든 걸 두 번 세는 꼼꼼한 장부 담당."
 
 msgid "Cast test"
 msgstr "캐스트 테스트"
@@ -540,6 +570,9 @@ msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드�
 msgid "Epic"
 msgstr "에픽"
 
+msgid "Errands"
+msgstr "심부름"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "찻집의 저녁, 달밤"
 
@@ -551,6 +584,9 @@ msgstr "부채와 연"
 
 msgid "Farm"
 msgstr "밭"
+
+msgid "Farm helpers"
+msgstr "농장 일꾼"
 
 msgid "Farm store"
 msgstr "농장 가게"
@@ -578,6 +614,9 @@ msgstr "비료: 들고 자라는 작물 위로 움직이면 남은 시간이 절
 
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
+
+msgid "Fields"
+msgstr "밭"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "상선 주문 2번 처리하기"
@@ -624,11 +663,20 @@ msgstr "정원 문"
 msgid "Garden house"
 msgstr "정원 있는 집"
 
+msgid "Gathering"
+msgstr "채집"
+
+msgid "Gathers wood, bamboo and stone at the edge."
+msgstr "가장자리에서 나무·대나무·돌을 모아요."
+
 msgid "Geta"
 msgstr "게타"
 
 msgid "Ginkgo tree"
 msgstr "은행나무"
+
+msgid "Girl who names every chicken."
+msgstr "닭마다 이름을 붙여 주는 소녀."
 
 msgid "Give"
 msgstr "주기"
@@ -702,6 +750,9 @@ msgstr "하나도 주문이 있어요: 모찌. 받고 배달해요."
 msgid "Handcart"
 msgstr "손수레"
 
+msgid "Hard-working young man who sings while hoeing."
+msgstr "괭이질하며 노래하는 부지런한 청년."
+
 msgid "Haru"
 msgstr "하루"
 
@@ -749,6 +800,9 @@ msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판�
 
 msgid "Hint: %s"
 msgstr "힌트: %s"
+
+msgid "Hiring"
+msgstr "고용"
 
 msgid "Hiro"
 msgstr "히로"
@@ -867,6 +921,12 @@ msgstr "가라카사"
 msgid "Kazu"
 msgstr "카즈"
 
+msgid "Keeps the sweets kitchen's queue going."
+msgstr "과자 공방 대기열을 계속 돌려요."
+
+msgid "Keeps the tea roaster's queue going."
+msgstr "차 볶는 곳 대기열을 계속 돌려요."
+
 msgid "Kenta"
 msgstr "켄타"
 
@@ -948,6 +1008,9 @@ msgstr "늦은 밤, 고양이가 좋아하는 곳"
 msgid "Legendary"
 msgstr "전설"
 
+msgid "Let go"
+msgstr "내보내기"
+
 msgid "Letters only, please"
 msgstr "글자만 써 주세요"
 
@@ -956,6 +1019,9 @@ msgstr "레벨 %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
+
+msgid "Lights the paths at dusk: more atmosphere."
+msgstr "해질녘 길을 밝혀요: 분위기 상승."
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말 오랜만이네요."
@@ -968,6 +1034,9 @@ msgstr "실시간"
 
 msgid "Lotus"
 msgstr "연꽃"
+
+msgid "Loud, warm, gives everyone an extra daikon."
+msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
 
 msgid "Lv %d"
 msgstr "Lv %d"
@@ -1158,6 +1227,9 @@ msgstr "나무와 식물이 많은 밤"
 msgid "No decorations stored."
 msgstr "보관한 장식이 없어요."
 
+msgid "No job"
+msgstr "일 없음"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 
@@ -1254,6 +1326,15 @@ msgstr "무지나 영감"
 msgid "Old Tetsu"
 msgstr "테츠 영감"
 
+msgid "Old man who fans the charcoal and hums."
+msgstr "숯불을 부치며 흥얼거리는 할아버지."
+
+msgid "Old man who talks to the persimmon trees."
+msgstr "감나무에게 말을 거는 할아버지."
+
+msgid "Old tofu maker, up before dawn every day."
+msgstr "매일 새벽 전에 일어나는 두부 장인."
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 
@@ -1262,6 +1343,9 @@ msgstr "비 올 때만"
 
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
+
+msgid "Orchard"
+msgstr "과수원"
 
 msgid "Order filled!"
 msgstr "주문 완료!"
@@ -1286,6 +1370,9 @@ msgstr "풀이 무성한 땅: 밭 4개 개간"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "오버레이 (O): 땅, 물, 길"
+
+msgid "Packs the storehouse: more room."
+msgstr "창고를 정리해요: 공간이 늘어요."
 
 msgid "Pampas grass"
 msgstr "억새"
@@ -1461,6 +1548,9 @@ msgstr "길가 사당"
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 장소에서 (클릭)."
 
+msgid "Runs errands: delivers the sellers' orders faster."
+msgstr "심부름: 판매원의 주문을 더 빨리 배달해요."
+
 msgid "Ryo"
 msgstr "료"
 
@@ -1505,6 +1595,9 @@ msgstr "물건 300개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
+
+msgid "Sellers"
+msgstr "판매원"
 
 msgid "Senbei"
 msgstr "센베이"
@@ -1605,6 +1698,12 @@ msgstr "빠른 배달 팁"
 msgid "Spending"
 msgstr "지출"
 
+msgid "Staff"
+msgstr "직원"
+
+msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
+msgstr "직원은 스스로 일하고 일하면서 배워요. 급여는 하루가 끝날 때 지급돼요 (기록에 표시)."
+
 msgid "Staff wages"
 msgstr "직원 급여"
 
@@ -1619,6 +1718,9 @@ msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 �
 
 msgid "Start playing"
 msgstr "시작하기"
+
+msgid "Steady and patient, plants rice in perfect rows."
+msgstr "꾸준하고 참을성 있게 모를 반듯하게 심어요."
 
 msgid "Stepping stones"
 msgstr "징검돌"
@@ -1680,6 +1782,12 @@ msgstr "해바라기 화단"
 msgid "Sushi stall"
 msgstr "초밥 노점"
 
+msgid "Sweeps the paths: the market's atmosphere rises."
+msgstr "길을 쓸어요: 시장 분위기가 좋아져요."
+
+msgid "Sweet and round, tastes everything she makes."
+msgstr "다정하고 동글동글, 만든 건 다 맛봐요."
+
 msgid "Sweet potato"
 msgstr "고구마"
 
@@ -1736,6 +1844,9 @@ msgstr "차 볶는 공방"
 
 msgid "Tea stall"
 msgstr "찻집 노점"
+
+msgid "That store has all the sellers it can hold: upgrade it for more."
+msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
 
 msgid "The Great Lantern Festival"
 msgstr "대등롱 축제"
@@ -1800,6 +1911,9 @@ msgstr "마을에 이미 하나 있어요."
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
 
+msgid "They wave goodbye; you can hire them again any time."
+msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."
+
 msgid "This is our name"
 msgstr "이 이름으로 할래요"
 
@@ -1859,6 +1973,9 @@ msgstr "여행자의 날 (나룻배)"
 
 msgid "Trees"
 msgstr "나무"
+
+msgid "Tsukumogami"
+msgstr "츠쿠모가미"
 
 msgid "Tsuru"
 msgstr "츠루"
@@ -1938,6 +2055,9 @@ msgstr "가게 판매"
 msgid "Water edge"
 msgstr "물가"
 
+msgid "Waters and harvests the fields, slowly."
+msgstr "밭에 물을 주고 천천히 수확해요."
+
 msgid "Welcome 2 new residents"
 msgstr "새 주민 2명 맞이하기"
 
@@ -2001,6 +2121,9 @@ msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "당신은 이 마을에서 제일 소중한 친구예요. 이거, 받아 줘요."
 
+msgid "Young cook proud of his broth."
+msgstr "자기 국물을 자랑스러워하는 젊은 요리사."
+
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "첫 손님 후미 할머니가 주문이 있어요. 클릭하고 받기를 눌러요."
 
@@ -2060,6 +2183,9 @@ msgstr "채소"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "방문객이 조금씩 내고, 분위기 +%d"
+
+msgid "wages %d銭 a day"
+msgstr "급여 하루 %d銭"
 
 msgid "·"
 msgstr "·"

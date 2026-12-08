@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"s02_momo"
+display_name = "Momo"
+role = 0
+fixed_job = ""
+favourite = "sweets"
+hire_cost = 300
+wage = 25
+unlock_level = 5
+description = "Sweet and round, tastes everything she makes."

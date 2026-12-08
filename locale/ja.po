@@ -12,6 +12,9 @@ msgstr "昨日より %+d"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
 
+msgid "%d a day"
+msgstr "1日%d"
+
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
@@ -30,6 +33,9 @@ msgstr "%d個をコピーしました：Vで貼り付け"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%d銭 · %d a day"
+msgstr "%d銭・1日%d"
+
 msgid "%s Farm"
 msgstr "%sの畑"
 
@@ -44,6 +50,15 @@ msgstr "%sが建ちました！"
 
 msgid "%s is happy!"
 msgstr "%sが喜んでいます！"
+
+msgid "%s joins and starts work."
+msgstr "%sが仲間になり、働きはじめました。"
+
+msgid "%s joins the market! Choose their job below."
+msgstr "%sが市の仲間に！下で仕事を選びましょう。"
+
+msgid "%s learned a lot: level %d!"
+msgstr "%sはたくさん覚えました：レベル%d！"
 
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
@@ -168,6 +183,9 @@ msgstr "2文字以上"
 msgid "At most 16 letters"
 msgstr "16文字まで"
 
+msgid "Atmosphere"
+msgstr "雰囲気"
+
 msgid "Atmosphere: %d"
 msgstr "雰囲気：%d"
 
@@ -210,6 +228,9 @@ msgstr "一番の売れ筋：%s（%d）"
 msgid "Best seller: none yet"
 msgstr "一番の売れ筋：まだなし"
 
+msgid "Big, silent, gentle giant of the woodlot."
+msgstr "大きくて無口な、雑木林のやさしい大男。"
+
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "設計図モード (B)：無料で計画、あとで建てる"
 
@@ -233,6 +254,9 @@ msgstr "舟は水の上に置きます"
 
 msgid "Bonsai pot"
 msgstr "盆栽"
+
+msgid "Booming voice, best fish on the river."
+msgstr "大きな声、川一番の魚。"
 
 msgid "Both ends on land, water between"
 msgstr "両端は陸、間は水に"
@@ -318,11 +342,17 @@ msgstr "買うと種が手に：空いた畑の上を動かして植えます。
 msgid "Cabbage"
 msgstr "キャベツ"
 
+msgid "Calm and graceful tea master."
+msgstr "落ち着いて優雅な茶の師匠。"
+
 msgid "Can't stand here"
 msgstr "ここには置けません"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
+
+msgid "Careful bookkeeper who counts everything twice."
+msgstr "何でも二度数える慎重な帳簿係。"
 
 msgid "Cast test"
 msgstr "キャストテスト"
@@ -540,6 +570,9 @@ msgstr "空っぽです。畑に作物を植えて、工房で品物を作りま
 msgid "Epic"
 msgstr "秘"
 
+msgid "Errands"
+msgstr "使い走り"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "茶屋の夕方、月の夜"
 
@@ -551,6 +584,9 @@ msgstr "うちわと凧"
 
 msgid "Farm"
 msgstr "畑"
+
+msgid "Farm helpers"
+msgstr "農園の手伝い"
 
 msgid "Farm store"
 msgstr "農園の店"
@@ -578,6 +614,9 @@ msgstr "肥料：手に持って育つ作物の上を動かすと、残り時間
 
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
+
+msgid "Fields"
+msgstr "畑"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "商い船の注文を2回こなす"
@@ -624,11 +663,20 @@ msgstr "庭の門"
 msgid "Garden house"
 msgstr "庭のある家"
 
+msgid "Gathering"
+msgstr "採集"
+
+msgid "Gathers wood, bamboo and stone at the edge."
+msgstr "はずれで木・竹・石を集めます。"
+
 msgid "Geta"
 msgstr "下駄"
 
 msgid "Ginkgo tree"
 msgstr "イチョウ"
+
+msgid "Girl who names every chicken."
+msgstr "鶏みんなに名前をつける女の子。"
 
 msgid "Give"
 msgstr "渡す"
@@ -702,6 +750,9 @@ msgstr "花ちゃんも注文があります：お餅。受けて、届けまし
 msgid "Handcart"
 msgstr "荷車"
 
+msgid "Hard-working young man who sings while hoeing."
+msgstr "鍬をふりながら歌う働き者の青年。"
+
 msgid "Haru"
 msgstr "春"
 
@@ -749,6 +800,9 @@ msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
+
+msgid "Hiring"
+msgstr "雇い入れ"
 
 msgid "Hiro"
 msgstr "浩"
@@ -867,6 +921,12 @@ msgstr "唐傘"
 msgid "Kazu"
 msgstr "和"
 
+msgid "Keeps the sweets kitchen's queue going."
+msgstr "菓子工房の予約を回し続けます。"
+
+msgid "Keeps the tea roaster's queue going."
+msgstr "焙炉の予約を回し続けます。"
+
 msgid "Kenta"
 msgstr "健太"
 
@@ -948,6 +1008,9 @@ msgstr "夜更け、猫のお気に入りの場所"
 msgid "Legendary"
 msgstr "伝説"
 
+msgid "Let go"
+msgstr "やめてもらう"
+
 msgid "Letters only, please"
 msgstr "文字だけにしてください"
 
@@ -956,6 +1019,9 @@ msgstr "レベル%d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "町に提灯を灯し、日が暮れても店を開けていなさい。"
+
+msgid "Lights the paths at dusk: more atmosphere."
+msgstr "夕暮れに道を照らします：雰囲気アップ。"
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "ほら、川沿いの通りで子どもたちが笑っている。久しぶりだな。"
@@ -968,6 +1034,9 @@ msgstr "実時間"
 
 msgid "Lotus"
 msgstr "ハス"
+
+msgid "Loud, warm, gives everyone an extra daikon."
+msgstr "声が大きく温かい、みんなに大根をおまけ。"
 
 msgid "Lv %d"
 msgstr "Lv %d"
@@ -1158,6 +1227,9 @@ msgstr "木や草花の多い夜"
 msgid "No decorations stored."
 msgstr "しまってある飾りはありません。"
 
+msgid "No job"
+msgstr "仕事なし"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"
 
@@ -1254,6 +1326,15 @@ msgstr "狢じいさん"
 msgid "Old Tetsu"
 msgstr "鉄じい"
 
+msgid "Old man who fans the charcoal and hums."
+msgstr "炭をあおぎながら鼻歌のおじいさん。"
+
+msgid "Old man who talks to the persimmon trees."
+msgstr "柿の木に話しかけるおじいさん。"
+
+msgid "Old tofu maker, up before dawn every day."
+msgstr "毎日夜明け前に起きる豆腐職人。"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
 
@@ -1262,6 +1343,9 @@ msgstr "雨の日だけ"
 
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
+
+msgid "Orchard"
+msgstr "果樹園"
 
 msgid "Order filled!"
 msgstr "注文完了！"
@@ -1286,6 +1370,9 @@ msgstr "草ぼうぼうの土地：畑を4つ開墾"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "重ね表示 (O)：土地、水、道"
+
+msgid "Packs the storehouse: more room."
+msgstr "蔵を詰めて整理：空きが増えます。"
 
 msgid "Pampas grass"
 msgstr "ススキ"
@@ -1461,6 +1548,9 @@ msgstr "道端の祠"
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所から（クリック）。"
 
+msgid "Runs errands: delivers the sellers' orders faster."
+msgstr "使い走り：売り子の注文を早く届けます。"
+
 msgid "Ryo"
 msgstr "亮"
 
@@ -1505,6 +1595,9 @@ msgstr "品物を300個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
+
+msgid "Sellers"
+msgstr "売り子"
 
 msgid "Senbei"
 msgstr "せんべい"
@@ -1605,6 +1698,12 @@ msgstr "早さのチップ"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Staff"
+msgstr "仲間"
+
+msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
+msgstr "仲間は自分で仕事をし、働くほど上達します。給料は一日の終わりに支払います（日報に記載）。"
+
 msgid "Staff wages"
 msgstr "給料"
 
@@ -1619,6 +1718,9 @@ msgstr "まずはここから。何か育ててごらん。町は畑の恵みで
 
 msgid "Start playing"
 msgstr "遊びはじめる"
+
+msgid "Steady and patient, plants rice in perfect rows."
+msgstr "着実で辛抱強く、きれいな列で田植えをします。"
 
 msgid "Stepping stones"
 msgstr "飛び石"
@@ -1680,6 +1782,12 @@ msgstr "ひまわり花壇"
 msgid "Sushi stall"
 msgstr "寿司屋台"
 
+msgid "Sweeps the paths: the market's atmosphere rises."
+msgstr "道を掃きます：市の雰囲気がよくなります。"
+
+msgid "Sweet and round, tastes everything she makes."
+msgstr "やさしくてまんまる、作ったものは全部味見。"
+
 msgid "Sweet potato"
 msgstr "さつまいも"
 
@@ -1736,6 +1844,9 @@ msgstr "焙じ茶工房"
 
 msgid "Tea stall"
 msgstr "お茶の屋台"
+
+msgid "That store has all the sellers it can hold: upgrade it for more."
+msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
 
 msgid "The Great Lantern Festival"
 msgstr "大灯籠祭り"
@@ -1800,6 +1911,9 @@ msgstr "町にはもうあります。"
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
 
+msgid "They wave goodbye; you can hire them again any time."
+msgstr "手を振ってお別れ。いつでもまた雇えます。"
+
 msgid "This is our name"
 msgstr "この名前にする"
 
@@ -1859,6 +1973,9 @@ msgstr "旅人の日（渡し舟）"
 
 msgid "Trees"
 msgstr "木"
+
+msgid "Tsukumogami"
+msgstr "付喪神"
 
 msgid "Tsuru"
 msgstr "鶴"
@@ -1938,6 +2055,9 @@ msgstr "店頭の売り上げ"
 msgid "Water edge"
 msgstr "水辺"
 
+msgid "Waters and harvests the fields, slowly."
+msgstr "畑に水をやり、ゆっくり収穫します。"
+
 msgid "Welcome 2 new residents"
 msgstr "新しい住民を2人迎える"
 
@@ -2001,6 +2121,9 @@ msgstr "好きなもの、覚えててくれたのね！ありがとう、うれ
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "あなたはこの町でいちばんの友だち。これ、受け取ってほしいの。"
 
+msgid "Young cook proud of his broth."
+msgstr "自慢のだしを誇る若い料理人。"
+
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "最初のお客さん、ふみおばあちゃんに注文があります。クリックして「受ける」。"
 
@@ -2060,6 +2183,9 @@ msgstr "野菜"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "来客が少しお金を落とし、雰囲気 +%d"
+
+msgid "wages %d銭 a day"
+msgstr "給料 1日%d銭"
 
 msgid "·"
 msgstr "·"

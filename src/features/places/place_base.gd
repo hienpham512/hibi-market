@@ -388,6 +388,8 @@ func atmosphere() -> int:
 		for piece: PlacePiece in layout.pieces:
 			if not piece.removed:
 				total += piece.atmosphere_value()
+	if game != null and place_id == &"market":  # (the broom and lantern spirits' work: D90)
+		total += game.staff_bonus("atmosphere")
 	return total
 
 

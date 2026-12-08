@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"h07_wateringcan"
+display_name = "Jōro"
+role = 2
+fixed_job = "fields"
+favourite = "fields"
+hire_cost = 160
+wage = 10
+unlock_level = 3
+description = "Waters and harvests the fields, slowly."

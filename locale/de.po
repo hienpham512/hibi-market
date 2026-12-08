@@ -12,6 +12,9 @@ msgstr "%+d gegenüber gestern"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d %s-Saatpäckchen in der Hand: über leere Felder fahren zum Säen."
 
+msgid "%d a day"
+msgstr "%d pro Tag"
+
 msgid "%d blueprints built"
 msgstr "%d Pläne gebaut"
 
@@ -30,6 +33,9 @@ msgstr "%d Teile kopiert: V zum Einfügen"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%d銭 · %d a day"
+msgstr "%d銭 · %d pro Tag"
+
 msgid "%s Farm"
 msgstr "%s-Hof"
 
@@ -44,6 +50,15 @@ msgstr "%s ist gebaut!"
 
 msgid "%s is happy!"
 msgstr "%s freut sich!"
+
+msgid "%s joins and starts work."
+msgstr "%s kommt dazu und legt los."
+
+msgid "%s joins the market! Choose their job below."
+msgstr "%s kommt zum Markt! Wähle unten die Arbeit."
+
+msgid "%s learned a lot: level %d!"
+msgstr "%s hat viel gelernt: Stufe %d!"
 
 msgid "%s moved into town!"
 msgstr "%s ist in die Stadt gezogen!"
@@ -168,6 +183,9 @@ msgstr "Mindestens 2 Buchstaben"
 msgid "At most 16 letters"
 msgstr "Höchstens 16 Buchstaben"
 
+msgid "Atmosphere"
+msgstr "Atmosphäre"
+
 msgid "Atmosphere: %d"
 msgstr "Atmosphäre: %d"
 
@@ -210,6 +228,9 @@ msgstr "Bestseller: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "Bestseller: noch keiner"
 
+msgid "Big, silent, gentle giant of the woodlot."
+msgstr "Groß, still, sanfter Riese des Wäldchens."
+
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Planmodus (B): kostenlos planen, später bauen"
 
@@ -233,6 +254,9 @@ msgstr "Boote gehören aufs Wasser"
 
 msgid "Bonsai pot"
 msgstr "Bonsai"
+
+msgid "Booming voice, best fish on the river."
+msgstr "Dröhnende Stimme, bester Fisch am Fluss."
 
 msgid "Both ends on land, water between"
 msgstr "Beide Enden an Land, Wasser dazwischen"
@@ -318,11 +342,17 @@ msgstr "Gekauftes Saatgut ist in der Hand: über leere Felder fahren."
 msgid "Cabbage"
 msgstr "Kohl"
 
+msgid "Calm and graceful tea master."
+msgstr "Ruhige, anmutige Teemeisterin."
+
 msgid "Can't stand here"
 msgstr "Kann hier nicht stehen"
 
 msgid "Captain Funaki"
 msgstr "Kapitän Funaki"
+
+msgid "Careful bookkeeper who counts everything twice."
+msgstr "Sorgfältiger Buchhalter, der alles zweimal zählt."
 
 msgid "Cast test"
 msgstr "Figurentest"
@@ -540,6 +570,9 @@ msgstr "Leer. Säe auf den Feldern des Hofs und stelle dann in den Werkstätten 
 msgid "Epic"
 msgstr "Episch"
 
+msgid "Errands"
+msgstr "Botengänge"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "Abends im Teehaus, Mondnächte"
 
@@ -551,6 +584,9 @@ msgstr "Fächer und Drachen"
 
 msgid "Farm"
 msgstr "Hof"
+
+msgid "Farm helpers"
+msgstr "Hofhelfer"
 
 msgid "Farm store"
 msgstr "Hofladen"
@@ -578,6 +614,9 @@ msgstr "Dünger: in der Hand über wachsende Pflanzen fahren; jede Anwendung hal
 
 msgid "Festival days and shrine decorations"
 msgstr "Festtage und Schrein-Dekorationen"
+
+msgid "Fields"
+msgstr "Felder"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "Erfülle 2 Händlerboot-Aufträge"
@@ -624,11 +663,20 @@ msgstr "Gartentor"
 msgid "Garden house"
 msgstr "Gartenhaus"
 
+msgid "Gathering"
+msgstr "Sammeln"
+
+msgid "Gathers wood, bamboo and stone at the edge."
+msgstr "Sammelt Holz, Bambus und Stein am Rand."
+
 msgid "Geta"
 msgstr "Geta"
 
 msgid "Ginkgo tree"
 msgstr "Ginkgobaum"
+
+msgid "Girl who names every chicken."
+msgstr "Mädchen, das jedem Huhn einen Namen gibt."
 
 msgid "Give"
 msgstr "Geben"
@@ -702,6 +750,9 @@ msgstr "Hana hat auch eine Bestellung: Mochi. Nimm sie an und liefere sie."
 msgid "Handcart"
 msgstr "Handkarren"
 
+msgid "Hard-working young man who sings while hoeing."
+msgstr "Fleißiger junger Mann, der beim Hacken singt."
+
 msgid "Haru"
 msgstr "Haru"
 
@@ -749,6 +800,9 @@ msgstr "Gute Stimmung; bringt dem besuchten Laden Glück (Verkaufsbonus für die
 
 msgid "Hint: %s"
 msgstr "Hinweis: %s"
+
+msgid "Hiring"
+msgstr "Einstellungen"
 
 msgid "Hiro"
 msgstr "Hiro"
@@ -867,6 +921,12 @@ msgstr "Karakasa"
 msgid "Kazu"
 msgstr "Kazu"
 
+msgid "Keeps the sweets kitchen's queue going."
+msgstr "Hält die Warteschlange der Süßwarenküche am Laufen."
+
+msgid "Keeps the tea roaster's queue going."
+msgstr "Hält die Warteschlange der Teerösterei am Laufen."
+
 msgid "Kenta"
 msgstr "Kenta"
 
@@ -948,6 +1008,9 @@ msgstr "Spät in der Nacht, Lieblingsplätze der Katzen"
 msgid "Legendary"
 msgstr "Legendär"
 
+msgid "Let go"
+msgstr "Entlassen"
+
 msgid "Letters only, please"
 msgstr "Bitte nur Buchstaben"
 
@@ -956,6 +1019,9 @@ msgstr "Stufe %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Erleuchte die Stadt mit Laternen und bleib nach der Dämmerung offen."
+
+msgid "Lights the paths at dusk: more atmosphere."
+msgstr "Erleuchtet die Wege in der Dämmerung: mehr Atmosphäre."
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Hör mal: Kinder lachen in der Flussstraße. Das ist lange her."
@@ -968,6 +1034,9 @@ msgstr "Echtzeit"
 
 msgid "Lotus"
 msgstr "Lotus"
+
+msgid "Loud, warm, gives everyone an extra daikon."
+msgstr "Laut, herzlich, schenkt jedem einen Daikon dazu."
 
 msgid "Lv %d"
 msgstr "St. %d"
@@ -1158,6 +1227,9 @@ msgstr "Nächte mit vielen Bäumen und Pflanzen"
 msgid "No decorations stored."
 msgstr "Keine Dekorationen gelagert."
 
+msgid "No job"
+msgstr "Keine Arbeit"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."
 
@@ -1254,6 +1326,15 @@ msgstr "Der alte Mujina"
 msgid "Old Tetsu"
 msgstr "Der alte Tetsu"
 
+msgid "Old man who fans the charcoal and hums."
+msgstr "Alter Mann, der die Kohlen fächelt und summt."
+
+msgid "Old man who talks to the persimmon trees."
+msgstr "Alter Mann, der mit den Kakibäumen spricht."
+
+msgid "Old tofu maker, up before dawn every day."
+msgstr "Alter Tofumacher, jeden Tag vor dem Morgengrauen auf."
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Ein Name für beide: am Markttor und am Hofschild."
 
@@ -1262,6 +1343,9 @@ msgstr "Nur wenn es regnet"
 
 msgid "Open the Customer Book (B)"
 msgstr "Gästebuch öffnen (B)"
+
+msgid "Orchard"
+msgstr "Obstgarten"
 
 msgid "Order filled!"
 msgstr "Auftrag erfüllt!"
@@ -1286,6 +1370,9 @@ msgstr "Verwildertes Land: 4 Felder roden"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Übersicht (O): Land, Wasser, Wege"
+
+msgid "Packs the storehouse: more room."
+msgstr "Packt das Lager: mehr Platz."
 
 msgid "Pampas grass"
 msgstr "Pampasgras"
@@ -1461,6 +1548,9 @@ msgstr "Wegschrein"
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Platz: %d von %d. Holz, Bambus und Stein gibt es an den Sammelstellen am Hofrand (anklicken)."
 
+msgid "Runs errands: delivers the sellers' orders faster."
+msgstr "Macht Botengänge: liefert die Bestellungen der Verkäufer schneller."
+
 msgid "Ryo"
 msgstr "Ryo"
 
@@ -1505,6 +1595,9 @@ msgstr "Verkaufe 300 Waren"
 
 msgid "Sell 5 goods to customers"
 msgstr "Verkaufe 5 Waren an Kunden"
+
+msgid "Sellers"
+msgstr "Verkäufer"
 
 msgid "Senbei"
 msgstr "Senbei"
@@ -1605,6 +1698,12 @@ msgstr "Trinkgeld fürs Tempo"
 msgid "Spending"
 msgstr "Ausgaben"
 
+msgid "Staff"
+msgstr "Personal"
+
+msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
+msgstr "Das Personal arbeitet selbst und lernt dabei. Löhne werden am Ende jedes Tages gezahlt (im Bericht)."
+
 msgid "Staff wages"
 msgstr "Löhne"
 
@@ -1619,6 +1718,9 @@ msgstr "Fang hier an. Bau etwas an. Eine Stadt lebt von dem, was ihre Felder geb
 
 msgid "Start playing"
 msgstr "Losspielen"
+
+msgid "Steady and patient, plants rice in perfect rows."
+msgstr "Ruhig und geduldig, pflanzt Reis in perfekten Reihen."
 
 msgid "Stepping stones"
 msgstr "Trittsteine"
@@ -1680,6 +1782,12 @@ msgstr "Sonnenblumenbeet"
 msgid "Sushi stall"
 msgstr "Sushistand"
 
+msgid "Sweeps the paths: the market's atmosphere rises."
+msgstr "Fegt die Wege: Die Atmosphäre des Markts steigt."
+
+msgid "Sweet and round, tastes everything she makes."
+msgstr "Süß und rund, probiert alles, was sie macht."
+
 msgid "Sweet potato"
 msgstr "Süßkartoffel"
 
@@ -1736,6 +1844,9 @@ msgstr "Teerösterei"
 
 msgid "Tea stall"
 msgstr "Teestand"
+
+msgid "That store has all the sellers it can hold: upgrade it for more."
+msgstr "Dieser Laden hat alle Verkäufer, die er fassen kann: verbessern für mehr."
 
 msgid "The Great Lantern Festival"
 msgstr "Das Große Laternenfest"
@@ -1800,6 +1911,9 @@ msgstr "Die Stadt hat schon eins."
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Die Warteschlange ist voll: erst abholen oder verbessern."
 
+msgid "They wave goodbye; you can hire them again any time."
+msgstr "Sie winken zum Abschied; du kannst sie jederzeit wieder einstellen."
+
 msgid "This is our name"
 msgstr "Das ist unser Name"
 
@@ -1859,6 +1973,9 @@ msgstr "Reisetage (Fähre)"
 
 msgid "Trees"
 msgstr "Bäume"
+
+msgid "Tsukumogami"
+msgstr "Tsukumogami"
 
 msgid "Tsuru"
 msgstr "Tsuru"
@@ -1938,6 +2055,9 @@ msgstr "Verkäufe am Stand"
 msgid "Water edge"
 msgstr "Uferrand"
 
+msgid "Waters and harvests the fields, slowly."
+msgstr "Gießt und erntet die Felder, langsam."
+
 msgid "Welcome 2 new residents"
 msgstr "Begrüße 2 neue Bewohner"
 
@@ -2001,6 +2121,9 @@ msgstr "Du hast dir gemerkt, was ich mag! Danke, das hat meinen Tag gerettet."
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Du bist mein liebster Freund in der Stadt. Hier, das sollst du haben."
 
+msgid "Young cook proud of his broth."
+msgstr "Junger Koch, stolz auf seine Brühe."
+
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "Deine erste Kundin, Oma Fumi, hat eine Bestellung. Klick sie an und nimm sie an."
 
@@ -2060,6 +2183,9 @@ msgstr "Gemüse"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "Besucher zahlen etwas, +%d Atmosphäre"
+
+msgid "wages %d銭 a day"
+msgstr "Löhne %d銭 pro Tag"
 
 msgid "·"
 msgstr "·"

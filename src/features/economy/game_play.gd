@@ -56,6 +56,7 @@ func _ready() -> void:
 		_sound(&"fanfare")
 		_level_card.call_deferred(lv))
 	hud.orders_pressed.connect(open_orders)
+	hud.staff_pressed.connect(open_staff)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
@@ -491,12 +492,18 @@ func _helpers_restock() -> void:
 	for slot: BuildingSlot in market.layout.buildings:
 		if not slot.in_menu or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
 			continue
-		if int(game.sellers.get(String(slot.id), 0)) <= 0:
+		var sellers: Array[String] = game.sellers_at(String(slot.id))
+		if sellers.is_empty():
 			continue
+		var keep: Dictionary = {}  # (what the player's own orders need stays in the storehouse)
+		for o: Variant in game.taken:
+			for id: Variant in (o as Dictionary).items:
+				keep[String(id)] = int(keep.get(String(id), 0)) + int((o as Dictionary).items[id])
 		for item: ItemData in game.items.values():
-			if String(item.store) == game.family_of(String(slot.id)) and game.count(item.id) > 0:
+			var spare: int = game.count(item.id) - int(keep.get(String(item.id), 0))
+			if String(item.store) == game.family_of(String(slot.id)) and spare > 0:
 				await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id),
-					"count": 99, "level": slot.level}))
+					"count": spare, "level": slot.level, "by": sellers[0]}))
 
 
 # --- the hover glow -------------------------------------------------------------------------------------------------------
@@ -688,6 +695,8 @@ func _reason(error: StringName) -> String:
 			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
+		&"store_full_of_staff":
+			return tr("That store has all the sellers it can hold: upgrade it for more.")
 		&"storehouse_full":
 			return tr("The storehouse is full: sell or use some goods, or make it bigger.")
 		&"no_saplings":
@@ -1208,6 +1217,7 @@ func _process(delta: float) -> void:
 	if _tick <= 0.0:
 		_tick = 4.0
 		_check_day()
+		_staff_work()
 		_refill_orders()
 		_helpers_restock()
 		_move_in()
@@ -1263,6 +1273,7 @@ func _process(delta: float) -> void:
 					top = emblem.position.y + 2.5 * emblem.scale.y
 				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", top, "0", true)
 		var market := p as MarketBase
+		_show_sellers(market)
 		var asking: Array = []
 		for who: Variant in game.offers:  # (a customer with an order: the order bubble over their head)
 			var oc := market.present_ids.get(StringName(who)) as Node3D
@@ -1412,7 +1423,7 @@ func open_offer(p: PlaceBase, who: String) -> void:
 		b.amounts(reward)
 		var secs: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
 		b.amounts([["clock", OrderRings.time_text(secs)]])
-		var full: bool = game.taken.size() >= game.order_slots
+		var full: bool = (game.rules as MarketRules).player_orders() >= game.order_slots
 		b.action("check", tr("Take") if not full else tr("All order slots are full: deliver one first."), func() -> void: _take(who), not full, "", &"primary")
 		b.action("close", tr("Not today"), func() -> void: _decline(who)))
 
@@ -1544,6 +1555,8 @@ func _check_day() -> void:
 
 func close_day(next_day: int) -> void:
 	var yesterday: Dictionary = game.records.back() if not game.records.is_empty() else {}
+	if not game.staff.is_empty():  # (the day's wages, on its record)
+		await Backend.submit(BackendRequest.new(&"pay_wages", {}))
 	var done: Dictionary = game.close_day(next_day)
 	game.save_game()
 	var scroll := DayRecordScroll.new()
@@ -2072,3 +2085,333 @@ func _upgrade_storehouse() -> void:
 		_sound(&"chime")
 		close_window()
 		hud.toast(tr("The storehouse is bigger: room for %d.") % int(r.data.capacity))
+
+
+# --- staff at work (game-flow.md v3 section 4; D90) -------------------------------------------------------------------
+# Every few seconds each hired person does one thing of their job through the same requests the player makes (with
+# "by": who, so the work teaches them): sellers take Common and Uncommon customers' orders and deliver them when the
+# goods are in the storehouse (and restock: _helpers_restock); field hands harvest and replant the crop last grown; the
+# orchard keeper picks fruit; the animal keeper feeds and collects; a workshop helper keeps its queue going (up to 20
+# of a good); the gatherer gathers. Tsukumogami work every other round. Nothing here grants anything by itself.
+
+var _staff_round: int = 0
+var _staff_busy: bool = false
+
+
+func _staff_work() -> void:
+	if _staff_busy or game.staff.is_empty() or game.tutorial_active:
+		return
+	_staff_busy = true
+	_staff_round += 1
+	var farm := places.places.get(&"farm") as FarmBase
+	for who: Variant in game.staff.keys():
+		if not game.staff.has(who):
+			continue
+		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _staff_round % 2 == 1):
+			continue
+		var job := String(game.staff[who].job)
+		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
+		for t: int in times:
+			if job.begins_with("store:"):
+				await _seller_work(String(who))
+			elif job == "errands":
+				await _deliver_staff_orders("")
+			elif farm != null and farm.layout != null:
+				await _helper_work(String(who), job, farm)
+	_staff_busy = false
+
+
+func _staff_ask(action: StringName, payload: Dictionary, who: String) -> BackendResult:
+	payload["by"] = who
+	var r: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
+	if r.accepted and r.data.has("levelled"):
+		var d: StaffData = game.staff_types.get(StringName(r.data.levelled)) as StaffData
+		_sound(&"chime")
+		hud.toast(tr("%s learned a lot: level %d!") % [tr(d.display_name) if d != null else String(r.data.levelled),
+			int(game.staff[String(r.data.levelled)].level)])
+	return r
+
+
+func _seller_work(who: String) -> void:
+	var mine: bool = false
+	for o: Variant in game.taken:
+		mine = mine or String((o as Dictionary).get("staff", "")) == who
+	if not mine:  # (a Common or Uncommon customer's order: taken for the player)
+		for c: Variant in game.offers.keys():
+			if int(game.offers[c].get("tier", 0)) <= RarityTier.Tier.UNCOMMON:
+				var r: BackendResult = await _staff_ask(&"take_order", {"who": String(c)}, who)
+				if r.accepted:
+					var character := _character(String(c))
+					if character != null:
+						character.play_action(&"wave")
+					return
+	await _deliver_staff_orders(who)
+
+
+## Sellers' orders whose goods are in the storehouse: delivered (by that seller, or any with "" for errands).
+func _deliver_staff_orders(only: String) -> void:
+	for o: Variant in game.taken.duplicate():
+		var order: Dictionary = o
+		var by := String(order.get("staff", ""))
+		if by.is_empty() or (not only.is_empty() and by != only) or not OrderRules.ready_to_deliver(game, order):
+			continue
+		var r: BackendResult = await _staff_ask(&"deliver_order", {"id": String(order.id)}, by)
+		if r.accepted:
+			_sound(&"coin")
+			return
+
+
+func _helper_work(who: String, job: String, farm: FarmBase) -> void:
+	match job:
+		"fields":
+			for i: int in farm.layout.pieces.size():
+				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
+				if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
+					continue
+				var key := field_key(i)
+				var g: float = MarketRules.growth(game, key)
+				if g >= 1.0:
+					var crop := String(game.fields[key].crop)
+					var r: BackendResult = await _staff_ask(&"harvest", {"field": key}, who)
+					if r.accepted:
+						game.field_last[key] = crop
+						_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
+						return
+				elif g < 0.0 and game.field_last.has(key) and int(game.seeds.get(String(game.field_last[key]), 0)) > 0:
+					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": String(game.field_last[key]),
+						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
+					if r2.accepted:
+						return
+		"orchard":
+			for i: int in farm.layout.pieces.size():
+				if farm.layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and MarketRules.fruit_progress(game, orchard_key(i)) >= 1.0:
+					var r: BackendResult = await _staff_ask(&"pick_fruit", {"plot": orchard_key(i)}, who)
+					if r.accepted:
+						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 2, 0), "+%d" % int(r.data.count))
+						return
+		"gather":
+			for i: int in farm.layout.pieces.size():
+				var piece: PlacePiece = farm.layout.pieces[i]
+				if piece.kind == PlacePiece.Kind.GATHER and MarketRules.gather_left(game, gather_key(i)) <= 0:
+					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i), "material": gather_material(piece)}, who)
+					if r.accepted:
+						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
+						return
+		"animals":
+			for ws: String in MarketRules.FARM_BUILD:
+				if game.farm_built.has(ws) and await _keep_workshop(who, ws, farm):
+					return
+		_:
+			if job.begins_with("workshop:"):
+				await _keep_workshop(who, job.trim_prefix("workshop:"), farm)
+
+
+## A workshop kept going: collect what is done, then queue the first recipe that can be made (while under 20 of it).
+func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
+	var slot: BuildingSlot = farm.layout.building(StringName(ws))
+	if slot == null:
+		return false
+	if MarketRules.craft_progress(game, ws) >= 1.0:
+		var r: BackendResult = await _staff_ask(&"collect", {"workshop": ws}, who)
+		if r.accepted:
+			_staff_float(farm, slot.position + Vector3(0, 3, 0), "+%d" % int(r.data.count))
+			return true
+	var used: int = (1 if game.crafting.has(ws) else 0) + MarketRules.queued(game, ws).size()
+	if used >= MarketRules.queue_size(slot.level):
+		return false
+	for recipe: RecipeData in _recipes_for(ws):
+		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20:
+			continue
+		var have: bool = true
+		for item: Variant in recipe.inputs:
+			have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
+		if have:
+			var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(recipe.id), "level": slot.level}, who)
+			return r2.accepted
+	return false
+
+
+func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
+	if place() == p:
+		p.float_text(at + Vector3(0, 1.0, 0), text, Color(0.75, 0.95, 0.8))
+
+
+# --- the staff window (D90) --------------------------------------------------------------------------------------------
+# Tabs: sellers, farm helpers, tsukumogami. Cards for who can be hired (portrait, hiring price and daily wage, the
+# level that unlocks them); under them a row for each one hired: their portrait, level, a job to choose, Let go.
+
+const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
+const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
+	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands"]  # i18n
+const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orchard", "animals": "Animals", "gather": "Gathering",
+	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
+	"atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands"}
+
+
+func open_staff() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Staff") + "  ·  " + tr("wages %d銭 a day") % game.wages()
+	for i: int in STAFF_TABS.size():
+		var role: int = i
+		w.tabs.append([String(STAFF_TABS[i][0]), tr(String(STAFF_TABS[i][1])), func(win: CatalogWindow) -> void: _staff_tab(win, role)])
+	open_window(w)
+
+
+static func staff_portrait(id: String) -> String:
+	var pic := "res://assets/textures/portraits/%s.png" % id
+	return pic if ResourceLoader.exists(pic) else "person"
+
+
+func _staff_tab(w: CatalogWindow, role: int) -> void:
+	var list: Array[StaffData] = []
+	for d: StaffData in game.staff_types.values():
+		if int(d.role) == role:
+			list.append(d)
+	list.sort_custom(func(a: StaffData, b: StaffData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
+	for d: StaffData in list:
+		if game.staff.has(String(d.id)):
+			continue
+		var locked: bool = d.unlock_level > game.level
+		var who: StaffData = d
+		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else tr("%d銭 · %d a day") % [d.hire_cost, d.wage],
+			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who))
+	for d: StaffData in list:
+		if game.staff.has(String(d.id)):
+			w.row(_staff_row(d))
+	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
+
+
+func _staff_row(d: StaffData) -> Control:
+	var who := String(d.id)
+	var s: Dictionary = game.staff[who]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	var face := TextureRect.new()
+	var pic := staff_portrait(who)
+	face.texture = load(pic) as Texture2D if pic.begins_with("res://") else Icons.best(pic)
+	face.custom_minimum_size = Vector2(44, 44)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(face)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 0)
+	col.custom_minimum_size = Vector2(170, 0)
+	var name_line: String = tr(d.display_name) + "  Lv" + str(int(s.level))
+	var n: Label = UiStyle.label(name_line, 11, UiPanel.TEXT)
+	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(n)
+	var desc: Label = UiStyle.label(tr(d.description), 8, Color(UiPanel.TEXT, 0.65))
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.custom_minimum_size = Vector2(170, 0)
+	col.add_child(desc)
+	row.add_child(col)
+	if d.fixed_job.is_empty():
+		var pick := OptionButton.new()
+		pick.custom_minimum_size = Vector2(190, 32)
+		pick.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
+		var jobs: Array[String] = _jobs_for(d)
+		for i: int in jobs.size():
+			pick.add_item(_job_name(jobs[i]), i)
+			if jobs[i] == String(s.job):
+				pick.select(i)
+		pick.item_selected.connect(func(i: int) -> void: _assign(who, jobs[i]))
+		row.add_child(pick)
+	else:
+		var job: Label = UiStyle.label(_job_name(d.fixed_job), 10, Color("ffd27a"))
+		job.custom_minimum_size = Vector2(190, 0)
+		row.add_child(job)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
+	row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
+	var go: Button = UiStyle.night_button(tr("Let go"), 9)
+	go.pressed.connect(func() -> void: _let_go(who))
+	row.add_child(go)
+	return row
+
+
+func _jobs_for(d: StaffData) -> Array[String]:
+	var out: Array[String] = [""]
+	if d.role == StaffData.Role.SELLER:
+		for slot_id: Variant in game.lots:
+			var t: TownBuildingData = game.lot_type(StringName(slot_id))
+			if t != null and t.kind == TownBuildingData.Kind.SHOP:
+				out.append("store:" + String(slot_id))
+	else:
+		out.append_array(MarketRules.HELPER_JOBS)
+	return out
+
+
+func _job_name(job: String) -> String:
+	if job.begins_with("store:"):
+		var t: TownBuildingData = game.lot_type(StringName(job.trim_prefix("store:")))
+		return tr(t.display_name) if t != null else job
+	return tr(String(JOB_NAMES.get(job, job)))
+
+
+func _hire(d: StaffData) -> void:
+	var r: BackendResult = await ask(&"hire_staff", {"who": String(d.id)})
+	if not r.accepted:
+		return
+	_sound(&"fanfare")
+	hud.toast(tr("%s joins the market! Choose their job below.") % tr(d.display_name) if d.fixed_job.is_empty()
+		else tr("%s joins and starts work.") % tr(d.display_name))
+	if d.role == StaffData.Role.SELLER:  # (first job: the first store without a seller)
+		for job: String in _jobs_for(d):
+			if job.begins_with("store:") and game.sellers_at(job.trim_prefix("store:")).is_empty():
+				await ask(&"assign_staff", {"who": String(d.id), "job": job})
+				break
+	elif d.role == StaffData.Role.HELPER and not d.favourite.is_empty():
+		await ask(&"assign_staff", {"who": String(d.id), "job": d.favourite})
+
+
+func _assign(who: String, job: String) -> void:
+	var r: BackendResult = await ask(&"assign_staff", {"who": who, "job": job})
+	if r.accepted:
+		_sound(&"knock")
+
+
+func _let_go(who: String) -> void:
+	var r: BackendResult = await ask(&"let_go", {"who": who})
+	if r.accepted:
+		hud.toast(tr("They wave goodbye; you can hire them again any time."))
+
+
+## Hired sellers stand behind their store's counter (D90).
+var _seller_nodes: Dictionary = {}  # who -> MarketCharacter
+
+
+func _show_sellers(market: MarketBase) -> void:
+	for who: Variant in _seller_nodes.keys():
+		var c := _seller_nodes[who] as MarketCharacter
+		var job := String(game.staff.get(who, {}).get("job", ""))
+		if not is_instance_valid(c) or not job.begins_with("store:") or String(c.get_meta(&"store", "")) != job:
+			if is_instance_valid(c):
+				c.queue_free()
+			_seller_nodes.erase(who)
+	var at_store: Dictionary = {}
+	for who: Variant in game.staff:
+		var job := String(game.staff[who].job)
+		if not job.begins_with("store:") or _seller_nodes.has(who):
+			continue
+		var slot: BuildingSlot = market.layout.building(StringName(job.trim_prefix("store:")))
+		var data := load("res://data/characters/%s.tres" % String(who)) as CastCharacterData
+		if slot == null or data == null or data.model == null:
+			continue
+		var n: int = int(at_store.get(job, 0))
+		at_store[job] = n + 1
+		var c := MarketCharacter.new()
+		c.name = "Seller_%s" % String(who)
+		c.model_scene = data.model
+		c.lighting = market.lighting
+		c.pause_seconds = 9999.0
+		c.shown = MarketCharacter.Shown.ALWAYS
+		c.shadow_size = 0.42 * data.height_m
+		var side: Vector3 = slot.front().cross(Vector3.UP).normalized()
+		var counter: Vector3 = slot.buy_spot(slot.level, 0.0)  # (beside the counter, toward the street: seen from above)
+		c.position = counter - slot.front() * 0.4 + side * (1.35 + 0.7 * n)
+		c.set_meta(&"store", job)
+		market.add_child(c)
+		c.face_point = c.position + slot.front() * 3.0
+		_seller_nodes[who] = c

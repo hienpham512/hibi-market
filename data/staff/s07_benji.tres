@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"s07_benji"
+display_name = "Benji"
+role = 0
+fixed_job = ""
+favourite = "tea"
+hire_cost = 480
+wage = 35
+unlock_level = 8
+description = "Old man who fans the charcoal and hums."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"h04_geta"
+display_name = "Geta"
+role = 2
+fixed_job = "errands"
+favourite = "errands"
+hire_cost = 200
+wage = 14
+unlock_level = 5
+description = "Runs errands: delivers the sellers' orders faster."

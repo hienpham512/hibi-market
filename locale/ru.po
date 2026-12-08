@@ -12,6 +12,9 @@ msgstr "%+d к вчерашнему"
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
 
+msgid "%d a day"
+msgstr "%d в день"
+
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
@@ -30,6 +33,9 @@ msgstr "Скопировано: %d. V — вставить"
 msgid "%d/%d"
 msgstr "%d/%d"
 
+msgid "%d銭 · %d a day"
+msgstr "%d銭 · %d в день"
+
 msgid "%s Farm"
 msgstr "Ферма %s"
 
@@ -44,6 +50,15 @@ msgstr "%s построено!"
 
 msgid "%s is happy!"
 msgstr "%s доволен!"
+
+msgid "%s joins and starts work."
+msgstr "%s присоединяется и начинает работу."
+
+msgid "%s joins the market! Choose their job below."
+msgstr "%s теперь на рынке! Выберите работу ниже."
+
+msgid "%s learned a lot: level %d!"
+msgstr "%s многому научился: уровень %d!"
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
@@ -168,6 +183,9 @@ msgstr "Не меньше 2 букв"
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
 
+msgid "Atmosphere"
+msgstr "Атмосфера"
+
 msgid "Atmosphere: %d"
 msgstr "Атмосфера: %d"
 
@@ -210,6 +228,9 @@ msgstr "Хит продаж: %s (%d)"
 msgid "Best seller: none yet"
 msgstr "Хит продаж: пока нет"
 
+msgid "Big, silent, gentle giant of the woodlot."
+msgstr "Большой, молчаливый, добрый великан рощи."
+
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Режим плана (B): планируйте бесплатно, стройте позже"
 
@@ -233,6 +254,9 @@ msgstr "Лодки ставят на воду"
 
 msgid "Bonsai pot"
 msgstr "Бонсай"
+
+msgid "Booming voice, best fish on the river."
+msgstr "Громкий голос, лучшая рыба на реке."
 
 msgid "Both ends on land, water between"
 msgstr "Оба конца на земле, вода между ними"
@@ -318,11 +342,17 @@ msgstr "Купленные семена в руке: ведите над пус�
 msgid "Cabbage"
 msgstr "Капуста"
 
+msgid "Calm and graceful tea master."
+msgstr "Спокойная и изящная мастер чая."
+
 msgid "Can't stand here"
 msgstr "Сюда нельзя"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
+
+msgid "Careful bookkeeper who counts everything twice."
+msgstr "Аккуратный счетовод, считает всё дважды."
 
 msgid "Cast test"
 msgstr "Проверка персонажей"
@@ -540,6 +570,9 @@ msgstr "Пусто. Посадите что-нибудь на полях фер�
 msgid "Epic"
 msgstr "Эпический"
 
+msgid "Errands"
+msgstr "Поручения"
+
 msgid "Evenings at the tea house, moon nights"
 msgstr "Вечера в чайной, лунные ночи"
 
@@ -551,6 +584,9 @@ msgstr "Веера и воздушные змеи"
 
 msgid "Farm"
 msgstr "Ферма"
+
+msgid "Farm helpers"
+msgstr "Помощники фермы"
 
 msgid "Farm store"
 msgstr "Фермерская лавка"
@@ -578,6 +614,9 @@ msgstr "Удобрение: ведите над посевами; каждое �
 
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
+
+msgid "Fields"
+msgstr "Поля"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "Выполните 2 заказа торговой лодки"
@@ -624,11 +663,20 @@ msgstr "Садовая калитка"
 msgid "Garden house"
 msgstr "Дом с садом"
 
+msgid "Gathering"
+msgstr "Сбор"
+
+msgid "Gathers wood, bamboo and stone at the edge."
+msgstr "Собирает дерево, бамбук и камень на краю."
+
 msgid "Geta"
 msgstr "Гэта"
 
 msgid "Ginkgo tree"
 msgstr "Гинкго"
+
+msgid "Girl who names every chicken."
+msgstr "Девочка, дающая имя каждой курице."
 
 msgid "Give"
 msgstr "Отдать"
@@ -702,6 +750,9 @@ msgstr "У Ханы тоже заказ: моти. Примите и выпол�
 msgid "Handcart"
 msgstr "Тележка"
 
+msgid "Hard-working young man who sings while hoeing."
+msgstr "Трудолюбивый парень, поёт за мотыгой."
+
 msgid "Haru"
 msgstr "Хару"
 
@@ -749,6 +800,9 @@ msgstr "При хорошей атмосфере; приносит удачу л
 
 msgid "Hint: %s"
 msgstr "Подсказка: %s"
+
+msgid "Hiring"
+msgstr "Найм"
 
 msgid "Hiro"
 msgstr "Хиро"
@@ -867,6 +921,12 @@ msgstr "Каракаса"
 msgid "Kazu"
 msgstr "Кадзу"
 
+msgid "Keeps the sweets kitchen's queue going."
+msgstr "Держит очередь кухни сладостей в работе."
+
+msgid "Keeps the tea roaster's queue going."
+msgstr "Держит очередь чайной обжарки в работе."
+
 msgid "Kenta"
 msgstr "Кэнта"
 
@@ -948,6 +1008,9 @@ msgstr "Поздней ночью, любимые места кошек"
 msgid "Legendary"
 msgstr "Легендарный"
 
+msgid "Let go"
+msgstr "Отпустить"
+
 msgid "Letters only, please"
 msgstr "Только буквы, пожалуйста"
 
@@ -956,6 +1019,9 @@ msgstr "Уровень %d"
 
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
+
+msgid "Lights the paths at dusk: more atmosphere."
+msgstr "Освещает дорожки в сумерках: больше атмосферы."
 
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Слышите? На речной улице смеются дети. Давно такого не было."
@@ -968,6 +1034,9 @@ msgstr "Реальное время"
 
 msgid "Lotus"
 msgstr "Лотос"
+
+msgid "Loud, warm, gives everyone an extra daikon."
+msgstr "Громкая, тёплая, всем дарит лишний дайкон."
 
 msgid "Lv %d"
 msgstr "Ур. %d"
@@ -1158,6 +1227,9 @@ msgstr "Ночи, когда много деревьев и растений"
 msgid "No decorations stored."
 msgstr "Нет убранных украшений."
 
+msgid "No job"
+msgstr "Без работы"
+
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."
 
@@ -1254,6 +1326,15 @@ msgstr "Старый Мудзина"
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
 
+msgid "Old man who fans the charcoal and hums."
+msgstr "Старик, раздувает угли и напевает."
+
+msgid "Old man who talks to the persimmon trees."
+msgstr "Старик, разговаривает с деревьями хурмы."
+
+msgid "Old tofu maker, up before dawn every day."
+msgstr "Старый мастер тофу, встаёт до рассвета."
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Одно имя для обоих: на воротах рынка и вывеске фермы."
 
@@ -1262,6 +1343,9 @@ msgstr "Только в дождь"
 
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
+
+msgid "Orchard"
+msgstr "Сад"
 
 msgid "Order filled!"
 msgstr "Заказ выполнен!"
@@ -1286,6 +1370,9 @@ msgstr "Заросшая земля: расчистить 4 грядки"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Слой (O): земля, вода, дорожки"
+
+msgid "Packs the storehouse: more room."
+msgstr "Укладывает склад: больше места."
 
 msgid "Pampas grass"
 msgstr "Пампасная трава"
@@ -1461,6 +1548,9 @@ msgstr "Придорожное святилище"
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Место: %d из %d. Дерево, бамбук и камень — с мест сбора на краю фермы (нажмите на них)."
 
+msgid "Runs errands: delivers the sellers' orders faster."
+msgstr "Бегает с поручениями: быстрее доставляет заказы продавцов."
+
 msgid "Ryo"
 msgstr "Рё"
 
@@ -1505,6 +1595,9 @@ msgstr "Продайте 300 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
+
+msgid "Sellers"
+msgstr "Продавцы"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
@@ -1605,6 +1698,12 @@ msgstr "Чаевые за скорость"
 msgid "Spending"
 msgstr "Расходы"
 
+msgid "Staff"
+msgstr "Работники"
+
+msgid "Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."
+msgstr "Работники трудятся сами и учатся в работе. Жалованье платится в конце каждого дня (в отчёте)."
+
 msgid "Staff wages"
 msgstr "Жалованье"
 
@@ -1619,6 +1718,9 @@ msgstr "Начните здесь. Вырастите что-нибудь. Го�
 
 msgid "Start playing"
 msgstr "Начать игру"
+
+msgid "Steady and patient, plants rice in perfect rows."
+msgstr "Спокойная и терпеливая, сажает рис ровными рядами."
 
 msgid "Stepping stones"
 msgstr "Камни-ступени"
@@ -1680,6 +1782,12 @@ msgstr "Клумба с подсолнухами"
 msgid "Sushi stall"
 msgstr "Прилавок суши"
 
+msgid "Sweeps the paths: the market's atmosphere rises."
+msgstr "Подметает дорожки: атмосфера рынка растёт."
+
+msgid "Sweet and round, tastes everything she makes."
+msgstr "Милая и круглая, пробует всё, что готовит."
+
 msgid "Sweet potato"
 msgstr "Батат"
 
@@ -1736,6 +1844,9 @@ msgstr "Обжарка чая"
 
 msgid "Tea stall"
 msgstr "Чайный прилавок"
+
+msgid "That store has all the sellers it can hold: upgrade it for more."
+msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
 
 msgid "The Great Lantern Festival"
 msgstr "Праздник Великого фонаря"
@@ -1800,6 +1911,9 @@ msgstr "В городе уже есть такое."
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
 
+msgid "They wave goodbye; you can hire them again any time."
+msgstr "Машут на прощание; их можно снова нанять в любое время."
+
 msgid "This is our name"
 msgstr "Это наше имя"
 
@@ -1859,6 +1973,9 @@ msgstr "Дни путников (паром)"
 
 msgid "Trees"
 msgstr "Деревья"
+
+msgid "Tsukumogami"
+msgstr "Цукумогами"
 
 msgid "Tsuru"
 msgstr "Цуру"
@@ -1938,6 +2055,9 @@ msgstr "Продажи с прилавка"
 msgid "Water edge"
 msgstr "Кромка воды"
 
+msgid "Waters and harvests the fields, slowly."
+msgstr "Поливает и собирает урожай, не спеша."
+
 msgid "Welcome 2 new residents"
 msgstr "Встретьте 2 новых жителей"
 
@@ -2001,6 +2121,9 @@ msgstr "Вы запомнили, что я люблю! Спасибо, вы сд
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Вы мой самый дорогой друг в городе. Вот, возьмите это."
 
+msgid "Young cook proud of his broth."
+msgstr "Молодой повар, гордится своим бульоном."
+
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "У первой покупательницы, бабушки Фуми, есть заказ. Нажмите на неё и примите его."
 
@@ -2060,6 +2183,9 @@ msgstr "овощи"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "гости немного платят, +%d атмосферы"
+
+msgid "wages %d銭 a day"
+msgstr "жалованье %d銭 в день"
 
 msgid "·"
 msgstr "·"
