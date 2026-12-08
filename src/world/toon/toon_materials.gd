@@ -14,6 +14,9 @@ extends RefCounted
 ##   <Name>__skin / __cloth / __hair  the characters' soft painted light (D40)
 ##   <Name>__character  a cast character: takes the sun's cast shadows at CHARACTER_SHADOW only
 ##   <Name>__noshadow  casts no shadow (a mesh casts none if all its parts say so)
+##   <Name>__vcol      its colour times the model's vertex colours (a tree crown's sun-to-shade gradient, D95)
+##   <Name>__bill      a card that turns to face the camera (corners at its centre, offsets in UV2: leaf cards, D95)
+##   <Name>__plant     the cool shadow tint of plants
 ## No outlines anywhere (the owner, D56): the models carry no outline shells.
 ## Materials are shared between models with the same look (one per key).
 
@@ -56,6 +59,9 @@ class Look extends RefCounted:
 	var pattern: String = ""
 	## A soft character look: "skin", "cloth", "hair" ("" for the crisp world look).
 	var soft: String = ""
+	var vcol: bool = false
+	var bill: bool = false
+	var plant: bool = false
 
 
 ## Reads a material name ("Wood__grain", "Card__leaves_a.001").
@@ -77,6 +83,9 @@ static func parse(material_name: String) -> Look:
 		look.glow = look.glow or flag == "glow"
 		look.shadow = look.shadow and flag != "noshadow"
 		look.character = look.character or flag == "character"
+		look.vcol = look.vcol or flag == "vcol"
+		look.bill = look.bill or flag == "bill"
+		look.plant = look.plant or flag == "plant"
 		if flag.begins_with("pattern_"):
 			look.pattern = flag.trim_prefix("pattern_")
 		if SOFT_LOOKS.has(flag):
@@ -103,6 +112,8 @@ static func apply(root: Node) -> Array[Vector3]:
 			mesh_instance.set_surface_override_material(surface, material_for(look, source))
 			casts_shadow = casts_shadow or look.shadow
 			parsed += 1
+			if look.bill:  # (camera-facing cards reach past the mesh's own bounds: don't cull them early)
+				mesh_instance.extra_cull_margin = 1.5
 			if look.glow:
 				var aabb: AABB = _surface_aabb(mesh, surface)
 				glows.append(mesh_instance.global_transform * aabb.get_center())
@@ -118,8 +129,8 @@ static func material_for(look: Look, source: Material) -> Material:
 	if source is BaseMaterial3D:
 		colour = (source as BaseMaterial3D).albedo_color
 		texture = (source as BaseMaterial3D).albedo_texture
-	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s|%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.soft, colour.to_html(),
-		texture.get_instance_id() if texture != null else 0]
+	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s%s%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.soft, colour.to_html(),
+		texture.get_instance_id() if texture != null else 0, int(look.vcol), int(look.bill), int(look.plant)]
 	if _cache.has(key):
 		return _cache[key]
 	var material := ShaderMaterial.new()
@@ -165,6 +176,14 @@ static func material_for(look: Look, source: Material) -> Material:
 			material.set_shader_parameter(&"sway_amount", CARD_SWAY)
 			material.set_shader_parameter(&"shadow_tint", PLANT_SHADOW)
 			material.render_priority = 0
+		if look.vcol:
+			material.set_shader_parameter(&"use_vertex_colour", true)
+		if look.plant:
+			material.set_shader_parameter(&"shadow_tint", PLANT_SHADOW)
+			material.set_shader_parameter(&"rim_amount", 0.0)
+		if look.bill:
+			material.set_shader_parameter(&"billboard_cards", true)
+			material.set_shader_parameter(&"sway_amount", CARD_SWAY * 0.6)
 	_cache[key] = material
 	return material
 

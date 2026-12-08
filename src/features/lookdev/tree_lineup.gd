@@ -25,6 +25,7 @@ func run(on: Places, to_folder: String) -> void:
 		var t := (load(TREES[i]) as PackedScene).instantiate() as Node3D
 		t.position = at + Vector3((i % 5) * 3.2, 0, (i / 5) * 3.6)
 		market.add_child(t)
+		ToonMaterials.apply(t)
 	await _view(market, at + Vector3(6.4, 0, 1.6), 0.36, 0)
 	await _wait(1.0)
 	await _shot("trees_day")

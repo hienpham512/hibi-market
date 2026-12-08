@@ -55,12 +55,21 @@ uniform float sway_amount : hint_range(0.0, 0.2) = 0.0;
 uniform vec3 spirit_glow : source_color = vec3(0.0);
 uniform vec3 spirit_tint : source_color = vec3(1.0);
 uniform float opacity : hint_range(0.0, 1.0) = 1.0;
+// The trees' leaf cards (D95): the colour is multiplied by the model's vertex colours (the crown's sun-to-shade
+// gradient), and a card turns to face the camera: its four corners sit at its centre, UV2 holds each corner's offset.
+uniform bool use_vertex_colour = false;
+uniform bool billboard_cards = false;
 
 varying vec3 object_pos;
 varying vec3 world_pos;
 varying vec3 object_normal;
 
 void vertex() {
+	if (billboard_cards) {
+		mat3 inv = inverse(mat3(MODELVIEW_MATRIX));
+		// (and a little toward the camera, by its size, so a card lies over the clump's body rather than through it)
+		VERTEX += normalize(inv[0]) * UV2.x + normalize(inv[1]) * UV2.y + normalize(inv[2]) * length(UV2) * 0.55;
+	}
 	object_pos = VERTEX;
 	object_normal = NORMAL;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -78,6 +87,9 @@ void fragment() {
 		discard;
 	}
 	vec3 base = colour.rgb;
+	if (use_vertex_colour) {
+		base *= COLOR.rgb;
+	}
 	if (use_pattern) {
 		vec3 w = pow(abs(normalize(object_normal)), vec3(4.0));
 		w /= (w.x + w.y + w.z);

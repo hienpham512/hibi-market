@@ -1,17 +1,20 @@
-"""Soft, cute trees (the owner, 8 Dec: "redraw the tree art... the footprint, the ground, the leaf, everything; a
-better, cuter, softer version", in the spirit of Hay Day mixed with old Japan; D88). Each tree:
+"""Painted-look trees (the owner, 8 Dec, with a painted reference: "make it like it, like Hay Day's decoration art";
+D95, replacing D88's smooth puffs). Each tree:
 
-  - a round grassy patch at its foot (a soft-edged disc, a few tufts and pebbles): it sits on the world like a piece;
-  - a chunky, gently curved trunk with root flares, a couple of short branches;
-  - a crown of soft, lumpy puffs in three tones (a darker core, the leaf colour, lighter puffs on top), smooth shaded
-    so the toon light rolls over them; seasonal accents (blossom dots, fruit, autumn colours);
-  - Japanese shapes: the pine's cloud-pruned pads (niwaki), the keyaki's broom crown, the willow's falling strands.
+  - a crown of soft leaf clumps: each clump a small lumpy body under a shell of painted leaf-cluster cards that always
+    face the camera (tools/paint/leaf_cards.py), so the crown's edge is all leaf tips from every side;
+  - the colour from the crown's vertex colours: sunny yellow-green on top of each clump, deep blue-green underneath,
+    the whole crown lighter towards its top (the reference's light); the cards carry the leaf shapes in light greys;
+  - a chunky trunk swept along a curve, twisting, flaring at its foot into roots that grip a mossy mound;
+  - Japanese shapes: the pine's cloud-pruned pads (niwaki), the keyaki's broom crown, the willow's falling strands
+    (by a ring of water), blossoms on the cherry and the plum, fruit on the persimmon and the mikan.
 
   blender -b --factory-startup --python tools/blender/soft_trees.py -- [ids]     # nothing: all
 
 Writes the same files as before (assets/models/world/tree_*_a.glb, assets/models/tree_keyaki_a.glb,
-assets/models/nature_willow_a.glb), so every place that uses them gets the new look. Pivot at the base centre,
-metres, ground z = 0, front -Y in Blender. Polygons: about 3-6k triangles a tree.
+assets/models/nature_willow_a.glb). Pivot at the base centre, metres, ground z = 0, front -Y in Blender.
+Materials: "Card__<tex>__vcol__bill__plant" (leaf cards), "<Name>__vcol__plant" (crown bodies, the mound): see
+src/world/toon/toon_materials.gd.
 """
 import math
 import os
@@ -26,316 +29,573 @@ import market_kit as k  # noqa: E402
 
 WORLD = os.path.abspath("assets/models/world")
 MODELS = os.path.abspath("assets/models")
+CARDS = os.path.abspath("assets/textures/cards")
 
-GRASS = (0.50, 0.66, 0.34)       # (a shade deeper than the world's grass: the patch reads, its edge stays soft)
-GRASS_DARK = (0.40, 0.56, 0.27)
-SOIL = (0.58, 0.44, 0.32)
-PEBBLE = (0.76, 0.72, 0.66)
-BARK = (0.52, 0.38, 0.30)
-BARK_DARK = (0.40, 0.29, 0.25)
+BARK = (0.50, 0.36, 0.28)
+BARK_DARK = (0.38, 0.27, 0.23)
+PEBBLE = (0.74, 0.71, 0.66)
+
+# Crown palettes, sRGB: (deep shade underneath, leaf, light, sun on top).
+GREEN = ((0.14, 0.33, 0.36), (0.24, 0.50, 0.26), (0.50, 0.72, 0.27), (0.90, 0.93, 0.46))
+DEEP_GREEN = ((0.10, 0.27, 0.27), (0.17, 0.42, 0.25), (0.37, 0.61, 0.28), (0.72, 0.85, 0.40))
+PINE = ((0.12, 0.30, 0.30), (0.22, 0.46, 0.30), (0.42, 0.64, 0.32), (0.70, 0.84, 0.42))
+SAKURA = ((0.80, 0.52, 0.64), (0.93, 0.64, 0.76), (0.99, 0.81, 0.87), (1.0, 0.95, 0.95))
+PLUM = ((0.74, 0.40, 0.52), (0.90, 0.52, 0.64), (0.98, 0.74, 0.80), (1.0, 0.93, 0.92))
+MAPLE = ((0.42, 0.10, 0.15), (0.84, 0.30, 0.20), (0.96, 0.53, 0.24), (1.0, 0.82, 0.42))
+GINKGO = ((0.58, 0.44, 0.14), (0.92, 0.72, 0.22), (0.98, 0.86, 0.36), (1.0, 0.96, 0.62))
+WILLOW = ((0.18, 0.34, 0.26), (0.43, 0.63, 0.32), (0.65, 0.80, 0.40), (0.88, 0.94, 0.56))
+MOSS = ((0.26, 0.38, 0.20), (0.36, 0.52, 0.25), (0.47, 0.63, 0.30), (0.60, 0.73, 0.36))
+SOIL = ((0.40, 0.29, 0.22), (0.50, 0.37, 0.27), (0.56, 0.42, 0.31), (0.62, 0.48, 0.35))
+POND = ((0.18, 0.46, 0.48), (0.30, 0.62, 0.60), (0.48, 0.76, 0.70), (0.70, 0.88, 0.80))
 
 
-def shade(colour, f):
-    return tuple(min(1.0, c * f) for c in colour)
+def ramp(pal, v):
+    v = max(0.0, min(1.0, v))
+    stops = (0.0, 0.38, 0.72, 1.0)
+    for i in range(3):
+        if v <= stops[i + 1]:
+            t = (v - stops[i]) / (stops[i + 1] - stops[i])
+            t = t * t * (3 - 2 * t)
+            return tuple(pal[i][j] * (1 - t) + pal[i + 1][j] * t for j in range(3))
+    return pal[3]
 
 
-def puff(name, centre, size, mat, rnd, lumps=0.16, freq=1.6, flat=0.82, subdiv=None):
-    """A soft lumpy puff: an icosphere pushed out by noise (rounded bumps like clustered leaves), its bottom a little
-    flatter, smooth shaded."""
+# --- materials and colours ----------------------------------------------------------------------------------------------
+
+def leaf_card_mat(tex):
+    name = f"Card__{tex}__vcol__bill__plant__noshadow"  # (the bodies cast the crown's shadow: card shadows streaked)
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(CARDS, tex + ".png"))
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(t.outputs["Alpha"], bsdf.inputs["Alpha"])
+    bsdf.inputs["Roughness"].default_value = 1.0
+    return m
+
+
+def vcol_mat(name):
+    return k.mat(name + "__vcol__plant", (1.0, 1.0, 1.0))
+
+
+def paint(obj, colour_of):
+    """Vertex colours (sRGB) from colour_of(world position, world normal) per face corner."""
+    me = obj.data
+    attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+    mw = obj.matrix_world
+    nm = mw.to_3x3()
+    normals = [Vector(n.vector) for n in me.corner_normals]
+    for li, loop in enumerate(me.loops):
+        p = mw @ me.vertices[loop.vertex_index].co
+        n = (nm @ normals[li]).normalized()
+        c = colour_of(p, n)
+        attr.data[li].color_srgb = (c[0], c[1], c[2], 1.0)
+    me.color_attributes.active_color = attr
+
+
+def _new(name):
     mesh = bpy.data.meshes.new(name)
     obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    bm = bmesh.new()
-    if subdiv is None:  # (big puffs smoother: no facets at game zoom)
-        subdiv = 3 if max(size) > 0.45 else 2
-    bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
-    seed = Vector((rnd.uniform(0, 50), rnd.uniform(0, 50), rnd.uniform(0, 50)))
-    for v in bm.verts:
-        n = v.co.normalized()
-        bump = noise.noise(n * freq + seed) * 0.5 + 0.5
-        r = 1.0 + lumps * (bump - 0.5) * 2.0
-        p = n * r
-        if p.z < 0:
-            p.z *= flat
-        v.co = Vector((p.x * size[0], p.y * size[1], p.z * size[2]))
-    bm.to_mesh(mesh)
-    bm.free()
-    obj.location = centre
-    mesh.materials.append(mat)
-    for p in mesh.polygons:
-        p.use_smooth = True
+    bpy.context.scene.collection.objects.link(obj)
     return obj
 
 
-def crown(prefix, puffs, tones, rnd, lumps=0.16):
-    """Puffs as (centre, size, layer): layer 0 the core (dark), 1 the leaf colour, 2 the light tops."""
-    for i, (c, s, layer) in enumerate(puffs):
-        puff(f"{prefix}{i}", Vector(c), s, tones[layer], rnd, lumps=lumps, freq=rnd.uniform(1.3, 2.0))
+def billboard_mesh(name, cards, mat, colour_of):
+    """Camera-facing cards: each (centre, half width, half height, roll, normal). A tiny quad at its centre (both
+    windings), the corners' offsets in the second UV map (the shader turns them to the camera), normals as given."""
+    obj = _new(name)
+    me = obj.data
+    verts, faces, uv0, uv1, normals, centres = [], [], [], [], [], []
+    for (pos, hw, hh, roll, nrm) in cards:
+        cr, sr = math.cos(roll), math.sin(roll)
+        for wind in (0, 1):
+            base = len(verts)
+            for (sx, sy) in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
+                ox, oy = sx * hw * cr - sy * hh * sr, sx * hw * sr + sy * hh * cr
+                verts.append(tuple(pos + Vector((ox, 0, oy)) * 0.01))
+                uv0.append(((sx + 1) / 2, (sy + 1) / 2))
+                uv1.append((ox, 1.0 - oy))  # (glTF flips V: Godot then reads UV2.y = oy)
+                normals.append(nrm)
+                centres.append(pos)
+            idx = [base, base + 1, base + 2, base + 3]
+            faces.append(idx if wind == 0 else list(reversed(idx)))
+    me.from_pydata(verts, [], faces)
+    l0, l1 = me.uv_layers.new(name="UVMap"), me.uv_layers.new(name="Offsets")
+    ln = []
+    for poly in me.polygons:
+        poly.use_smooth = True
+        for li in poly.loop_indices:
+            vi = me.loops[li].vertex_index
+            l0.data[li].uv, l1.data[li].uv = uv0[vi], uv1[vi]
+            ln.append(normals[vi])
+    me.normals_split_custom_set(ln)
+    me.materials.append(mat)
+    attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+    for li, loop in enumerate(me.loops):
+        vi = loop.vertex_index
+        col = colour_of(centres[vi], normals[vi])
+        attr.data[li].color_srgb = (col[0], col[1], col[2], 1.0)
+    me.color_attributes.active_color = attr
+    return obj
 
 
-def trunk(pts, radii, bark, rnd, roots=4):
-    from world_objects import limb
+# --- the crown --------------------------------------------------------------------------------------------------------
+
+class Crown:
+    """Clumps (centre, radii) and their cards, coloured by one palette over the whole crown's height."""
+
+    def __init__(self, pal, tex="leafclump_a", card=1.0, density=1.0, light_from_top=0.35, bodies=True, body_dark=0.38):
+        self.pal, self.tex, self.card, self.density, self.top, self.bodies = pal, tex, card, density, light_from_top, bodies
+        self.body_dark = body_dark
+        self.clumps = []
+
+    def add(self, centre, radii, flat_bottom=0.75, up=0.0):
+        self.clumps.append((Vector(centre), Vector(radii), flat_bottom, up))
+        return self
+
+    def value(self, p, n, zmin, zmax, jitter):
+        h = (p.z - zmin) / max(0.01, zmax - zmin)
+        side = max(0.0, min(1.0, n.z * 0.62 + 0.45))  # (each clump: sunny on top, deep underneath)
+        return (1 - self.top) * side + self.top * h + jitter
+
+    def build(self, name, rnd):
+        zmin = min(c.z - r.z for c, r, _, _ in self.clumps)
+        zmax = max(c.z + r.z for c, r, _, _ in self.clumps)
+        body_mat = vcol_mat(name + "Body")
+        card_mat = leaf_card_mat(self.tex)
+        for i, (c, r, flat, up) in enumerate(self.clumps):
+            jitter = rnd.uniform(-0.06, 0.06)
+            if self.bodies:
+                self._body(f"{name}Body{i}", c, r, flat, body_mat, rnd, zmin, zmax, jitter)
+            self._cards(f"{name}Cards{i}", c, r, flat, up, card_mat, rnd, zmin, zmax, jitter)
+
+    def _body(self, name, c, r, flat, mat, rnd, zmin, zmax, jitter):
+        obj = _new(name)
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        seed = Vector((rnd.uniform(0, 50), rnd.uniform(0, 50), rnd.uniform(0, 50)))
+        for v in bm.verts:
+            d = v.co.normalized()
+            q = d * (1.0 + 0.14 * noise.noise(d * 2.2 + seed)) * 0.74
+            if q.z < 0:
+                q.z *= flat
+            v.co = Vector((q.x * r.x, q.y * r.y, q.z * r.z))
+        for f in bm.faces:
+            f.smooth = True
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.location = c
+        obj.data.materials.append(mat)
+        bpy.context.view_layer.update()
+        paint(obj, lambda p, n: ramp(self.pal, self.value(p, n, zmin, zmax, jitter) - self.body_dark))
+
+    def _cards(self, name, c, r, flat, up, mat, rnd, zmin, zmax, jitter):
+        """Leaf cards over the clump: a Fibonacci spread (thinner underneath), normals out from the clump."""
+        area = (r.x * r.y + r.y * r.z + r.x * r.z) / 3.0
+        n_cards = max(5, int(19 * area * self.density))
+        golden = math.pi * (3 - math.sqrt(5))
+        cards = []
+        for j in range(n_cards):
+            z = 1 - 2 * (j + 0.5) / n_cards
+            if z < -0.75 and rnd.random() < 0.6:
+                continue
+            rad = math.sqrt(max(0.0, 1 - z * z))
+            th = golden * j + rnd.uniform(-0.2, 0.2)
+            d = Vector((math.cos(th) * rad, math.sin(th) * rad, z))
+            q = Vector((d.x * r.x, d.y * r.y, d.z * r.z * (flat if d.z < 0 else 1.0))) * rnd.uniform(0.78, 0.92)
+            hs = self.card * min(r.x, r.y) * rnd.uniform(0.78, 0.92)
+            cards.append((c + q, hs * rnd.choice((-1, 1)), hs, rnd.uniform(-math.pi, math.pi), (d + Vector((0, 0, up + 0.15))).normalized()))
+        billboard_mesh(name, cards, mat, lambda p, n: ramp(self.pal, self.value(p, n, zmin, zmax, jitter)))
+
+
+# --- the trunk --------------------------------------------------------------------------------------------------------
+
+def _spline(pts, per=6):
+    """Catmull-Rom through the points."""
     pts = [Vector(p) for p in pts]
-    for i in range(len(pts) - 1):
-        limb(f"Trunk{i}", pts[i], pts[i + 1], radii[i], radii[i + 1], bark)
-    for i in range(roots):  # (round root flares)
-        a = i * 2 * math.pi / roots + rnd.uniform(-0.3, 0.3)
-        k.blob("Root", (radii[0] * 1.5, radii[0] * 0.7, radii[0] * 0.6),
-               (math.cos(a) * radii[0] * 0.9, math.sin(a) * radii[0] * 0.9, 0.06), bark, rot=(0, 0, a), subdiv=2)
-    return pts
+    ext = [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]]
+    out = []
+    for i in range(1, len(ext) - 2):
+        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
+        for s in range(per):
+            t = s / per
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    out.append(pts[-1])
+    return out
 
 
-def branch(start, end, r0, r1, bark):
-    from world_objects import limb
-    limb("Branch", Vector(start), Vector(end), r0, r1, bark)
+def tube(name, pts, radii, mat, ring=10, flare=0.0, lobes=5, twist=1.6, per=6, seed=0.0):
+    """A limb swept along a smooth curve: its radius from `radii` (one per point), a gentle twist of bulges along it,
+    and at its foot (flare > 0) root lobes that spread onto the ground."""
+    path = _spline(pts, per)
+    rs = []
+    for i in range(len(path)):
+        t = i / (len(path) - 1) * (len(radii) - 1)
+        a = int(min(t, len(radii) - 2))
+        f = t - a
+        rs.append(radii[a] * (1 - f) + radii[a + 1] * f)
+    obj = _new(name)
+    bm = bmesh.new()
+    rings = []
+    normal = Vector((1, 0, 0))
+    for i, p in enumerate(path):
+        tan = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        normal = normal - tan * normal.dot(tan)
+        if normal.length < 0.3:
+            normal = tan.orthogonal()
+        normal.normalize()
+        bi = tan.cross(normal)
+        row = []
+        for j in range(ring):
+            a = 2 * math.pi * j / ring
+            r = rs[i] * (1 + 0.08 * math.sin(3 * a + twist * i / per + seed))
+            if flare > 0:
+                lobe = (0.5 + 0.5 * math.cos(lobes * a + seed)) ** 2
+                r *= 1 + flare * math.exp(-max(p.z, 0) / 0.22) * (0.35 + 0.65 * lobe)
+            v = p + normal * math.cos(a) * r + bi * math.sin(a) * r
+            if flare > 0 and i == 0:
+                v.z = -0.05
+            row.append(bm.verts.new(v))
+        rings.append(row)
+    for a_row, b_row in zip(rings, rings[1:]):
+        for j in range(ring):
+            bm.faces.new([a_row[j], a_row[(j + 1) % ring], b_row[(j + 1) % ring], b_row[j]])
+    bm.faces.new(rings[-1])
+    for f in bm.faces:
+        f.smooth = True
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(mat)
+    return obj
 
 
-def foot(rnd, radius=1.0, soil=False, flowers=None):
-    """The round patch the tree stands on: a soft grass disc (a bevelled cylinder), tufts, a pebble or two."""
-    g = k.mat("FootGrass", GRASS)
-    gd = k.mat("FootGrassDark", GRASS_DARK)
-    disc = k.cyl("Foot", radius, 0.06, (0, 0, 0.0), k.mat("FootSoil", SOIL) if soil else g, verts=28)
-    bev = disc.modifiers.new("Soft", "BEVEL")
-    bev.width, bev.segments = 0.03, 3
-    for i in range(rnd.randint(4, 6)):  # (tufts: little cone clumps)
-        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.55, radius * 0.95)
-        for j in range(3):
-            o = Vector((math.cos(a) * r + rnd.uniform(-0.06, 0.06), math.sin(a) * r + rnd.uniform(-0.06, 0.06), 0.03))
-            k.cyl("Tuft", 0.05, rnd.uniform(0.16, 0.26), (o.x, o.y, o.z + 0.1), gd if j % 2 else g, verts=5, r2=0.0,
-                  rot=(rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), 0))
-    for i in range(rnd.randint(1, 2)):
-        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.6, radius * 0.9)
-        k.blob("Pebble", (0.16, 0.12, 0.08), (math.cos(a) * r, math.sin(a) * r, 0.04), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
+def trunk(pts, radii, bark, rnd, roots=5, flare=0.9):
+    tube("Trunk", pts, radii, bark, ring=12, flare=flare, lobes=roots, seed=rnd.uniform(0, 6))
+    for i in range(roots):  # (roots gripping the mound: short tapering limbs out from the foot, into the moss)
+        a = i * 2 * math.pi / roots + rnd.uniform(-0.25, 0.25)
+        r0 = radii[0]
+        b = a + rnd.uniform(-0.3, 0.3)
+        tube("Root", [(math.cos(a) * r0 * 0.7, math.sin(a) * r0 * 0.7, 0.24), (math.cos(a) * r0 * 1.7, math.sin(a) * r0 * 1.7, 0.14),
+                      (math.cos(b) * r0 * 2.8, math.sin(b) * r0 * 2.8, 0.02)], [r0 * 0.38, r0 * 0.24, r0 * 0.08], bark, ring=7, per=4)
+    return [Vector(p) for p in pts]
+
+
+def branch(pts, r0, r1, bark):
+    return tube("Branch", pts, [r0, (r0 + r1) / 2, r1] if len(pts) == 3 else [r0, r1], bark, ring=8, per=4)
+
+
+# --- the foot ---------------------------------------------------------------------------------------------------------
+
+def mound_height(rr, radius):
+    t = min(1.0, rr / radius)
+    return 0.17 * (1 - t ** 2.2) + 0.02 - 0.06 * t ** 6
+
+
+def foot(rnd, radius=1.0, water=False, flowers=None, ferns=2, soil=False):
+    """A soft mossy mound (the reference's island), its rim darker; grass tufts and ferns; a pebble; for the willow a
+    ring of still water round it."""
+    obj = _new("Mound")
+    bm = bmesh.new()
+    rings, seg = 7, 36
+    seed = Vector((rnd.uniform(0, 9), rnd.uniform(0, 9), 0))
+    centre = bm.verts.new((0, 0, mound_height(0, radius)))
+    prev = None
+    for i in range(1, rings + 1):
+        t = i / rings
+        row = []
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            wob = 1 + 0.06 * noise.noise(Vector((math.cos(a) * 2, math.sin(a) * 2, 0)) + seed)
+            rr = radius * t * wob
+            row.append(bm.verts.new((math.cos(a) * rr, math.sin(a) * rr, mound_height(radius * t, radius))))
+        if prev is None:
+            for j in range(seg):
+                bm.faces.new([centre, row[j], row[(j + 1) % seg]])
+        else:
+            for j in range(seg):
+                bm.faces.new([prev[j], row[j], row[(j + 1) % seg], prev[(j + 1) % seg]])
+        prev = row
+    for f in bm.faces:
+        f.smooth = True
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(vcol_mat("FootSoil" if soil else "FootMoss"))
+    bpy.context.view_layer.update()
+    pal = SOIL if soil else MOSS
+    paint(obj, lambda p, n: ramp(pal, 0.85 - 0.75 * (math.hypot(p.x, p.y) / radius) ** 2 + 0.08 * noise.noise(p * 3)))
+    if water:  # (a ring of still water just under the mound's rim, like the reference's island)
+        w = _new("Water")
+        bm = bmesh.new()
+        inner, outer = [], []
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            wob = 1 + 0.05 * math.sin(3 * a + 1)
+            inner.append(bm.verts.new((math.cos(a) * radius * 0.92, math.sin(a) * radius * 0.92, 0.035)))
+            outer.append(bm.verts.new((math.cos(a) * radius * 1.32 * wob, math.sin(a) * radius * 1.32 * wob, 0.035)))
+        for j in range(seg):
+            bm.faces.new([inner[j], outer[j], outer[(j + 1) % seg], inner[(j + 1) % seg]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(w.data)
+        bm.free()
+        w.data.materials.append(vcol_mat("PondWater"))
+        bpy.context.view_layer.update()
+        paint(w, lambda p, n: ramp(POND, 1.0 - (math.hypot(p.x, p.y) - radius * 0.92) / (radius * 0.45)))
+    for i in range(rnd.randint(4, 6)):  # (grass tufts round the rim)
+        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.55, radius * 0.92)
+        k.crossed_card("Tuft", "grass_tuft", (0.36, 0.3), (math.cos(a) * r, math.sin(a) * r, mound_height(r, radius) - 0.02), yaw=rnd.uniform(0, 3))
+    for i in range(ferns):  # (ferns, like the reference's)
+        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.5, radius * 0.8)
+        k.crossed_card("Fern", "fern_a", (0.55, 0.45), (math.cos(a) * r, math.sin(a) * r, mound_height(r, radius) - 0.02), yaw=rnd.uniform(0, 3))
+    a, r = rnd.uniform(0, 2 * math.pi), radius * 0.8
+    k.blob("Pebble", (0.17, 0.13, 0.09), (math.cos(a) * r, math.sin(a) * r, mound_height(r, radius)), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
     if flowers:
         fm = k.mat("FootFlower", flowers)
-        for i in range(5):
-            a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.4, radius * 0.92)
-            k.blob("Flower", (0.07, 0.07, 0.04), (math.cos(a) * r, math.sin(a) * r, 0.07), fm, subdiv=1)
+        for i in range(6):
+            a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(radius * 0.4, radius * 0.9)
+            k.blob("Flower", (0.07, 0.07, 0.04), (math.cos(a) * r, math.sin(a) * r, mound_height(r, radius) + 0.01), fm, subdiv=1)
 
 
-def dots(prefix, puffs, mat, rnd, n, size=0.09, top_only=False):
-    """Little round accents on the puffs' surfaces (blossoms, fruit)."""
+def fallen(rnd, colour, n, radius, size=(0.09, 0.07, 0.02)):
+    m = k.mat("Fallen", colour)
     for i in range(n):
-        c, s, _ = puffs[rnd.randrange(len(puffs))]
+        a, r = rnd.uniform(0, 6.28), rnd.uniform(0.3, 0.92) * radius
+        k.blob("Fallen", size, (math.cos(a) * r, math.sin(a) * r, mound_height(r, radius) + 0.005), m, rot=(0, 0, a), subdiv=1)
+
+
+def fruits(crown, mat, rnd, n, size=0.14, calyx=None):
+    """Round fruit hung on the clumps' sides and fronts (persimmon, mikan)."""
+    for i in range(n):
+        c, r, _, _ = crown.clumps[i % len(crown.clumps)]
         a = rnd.uniform(0, 2 * math.pi)
-        el = rnd.uniform(0.0 if top_only else -0.4, 1.0)
-        d = Vector((math.cos(a) * math.cos(el) * s[0], math.sin(a) * math.cos(el) * s[1], math.sin(el) * s[2])) * 1.02
-        k.blob(f"{prefix}{i}", (size, size, size * 0.9), tuple(Vector(c) + d), mat, subdiv=1)
+        el = rnd.uniform(-0.45, 0.35)
+        q = c + Vector((math.cos(a) * math.cos(el) * r.x, math.sin(a) * math.cos(el) * r.y, math.sin(el) * r.z)) * 1.45
+        k.blob("Fruit", (size, size, size * 0.88), tuple(q), mat, subdiv=2)
+        if calyx is not None:
+            k.cyl("Calyx", size * 0.35, 0.025, (q.x, q.y, q.z + size * 0.45), calyx, verts=5)
 
 
-def tones(base, dark=0.72, light=1.18):
-    return [k.mat("CrownCore", shade(base, dark)), k.mat("Crown", base), k.mat("CrownLight", shade(base, light))]
+def finish(name, folder):
+    """Join each material's parts (fewer draw calls), then hand the file name back."""
+    by_mat = {}
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.data.materials:
+            by_mat.setdefault(o.data.materials[0].name, []).append(o)
+    for objs in by_mat.values():
+        if len(objs) < 2:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.object.convert(target="MESH")  # (modifiers applied before joining)
+        bpy.ops.object.join()
+    return name, folder
 
 
 # --- the trees --------------------------------------------------------------------------------------------------------
 
 def tree_sakura_a():
+    """A cherry: a dark twisting trunk with wide arms, a spreading crown of blossom clumps."""
     k.reset()
     rnd = random.Random(201)
     foot(rnd, 1.15, flowers=(0.98, 0.80, 0.86))
     bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.12, 0, 0.8), (0.02, 0.04, 1.45), (0.18, 0, 1.9)], [0.22, 0.17, 0.14, 0.1], bark, rnd)
-    branch((0.05, 0.03, 1.4), (-0.75, 0.15, 1.95), 0.09, 0.05, bark)
-    branch((0.12, 0, 1.6), (0.85, -0.1, 2.0), 0.08, 0.045, bark)
-    pink = (0.98, 0.76, 0.84)
-    p = [((0, 0, 2.3), (1.0, 0.95, 0.7), 0), ((-0.85, 0.1, 2.15), (0.75, 0.7, 0.55), 1), ((0.9, -0.1, 2.2), (0.75, 0.7, 0.55), 1),
-         ((0.1, 0.75, 2.25), (0.7, 0.65, 0.5), 1), ((0.05, -0.75, 2.3), (0.7, 0.65, 0.5), 1), ((-0.35, 0.2, 2.85), (0.65, 0.6, 0.45), 2),
-         ((0.4, -0.15, 2.9), (0.6, 0.55, 0.42), 2), ((0.0, 0.35, 3.05), (0.5, 0.48, 0.38), 2)]
-    crown("Blossom", p, tones(pink, 0.86, 1.06), rnd, lumps=0.2)
-    dots("Petal", p, k.mat("BlossomWhite", (1.0, 0.95, 0.96)), rnd, 26, size=0.08)
-    return "tree_sakura_a", WORLD
+    trunk([(0, 0, 0), (0.18, 0.02, 0.7), (0.0, 0.05, 1.35), (0.15, 0, 1.85)], [0.25, 0.18, 0.14, 0.1], bark, rnd)
+    branch([(0.02, 0.05, 1.3), (-0.45, 0.1, 1.65), (-0.85, 0.15, 1.95)], 0.09, 0.04, bark)
+    branch([(0.1, 0.02, 1.5), (0.5, -0.05, 1.8), (0.95, -0.1, 2.0)], 0.08, 0.04, bark)
+    c = Crown(SAKURA, "blossomclump_a", card=1.05, density=1.1)
+    c.add((0.05, 0.0, 2.35), (0.85, 0.8, 0.6)).add((-0.85, 0.12, 2.15), (0.62, 0.58, 0.45)).add((0.95, -0.1, 2.2), (0.62, 0.58, 0.45))
+    c.add((0.1, 0.72, 2.25), (0.55, 0.5, 0.42)).add((0.0, -0.72, 2.3), (0.55, 0.5, 0.42)).add((-0.3, 0.15, 2.85), (0.55, 0.5, 0.4))
+    c.add((0.45, -0.15, 2.85), (0.5, 0.46, 0.38))
+    c.build("Blossom", rnd)
+    fallen(rnd, (0.98, 0.82, 0.88), 6, 1.15, (0.06, 0.06, 0.015))
+    return finish("tree_sakura_a", WORLD)
 
 
 def tree_pine_a():
-    """A garden pine (matsu) pruned into cloud pads (niwaki): a leaning, twisting trunk and flat round pads of dark
-    green needles along its branches."""
+    """A garden pine (matsu) pruned into cloud pads (niwaki): a leaning, twisting trunk, flat round pads of needles."""
     k.reset()
     rnd = random.Random(202)
-    foot(rnd, 1.05)
-    bark = k.mat("BarkPine", (0.46, 0.34, 0.30), grain=True)
-    pts = trunk([(0, 0, 0), (0.3, 0, 0.7), (0.05, 0.05, 1.4), (0.35, 0, 2.1), (0.2, 0, 2.7)], [0.2, 0.16, 0.13, 0.1, 0.07], bark, rnd)
-    green = (0.30, 0.50, 0.34)
-    t = tones(green, 0.75, 1.22)
-    pads = [((-0.8, 0.1, 1.35), (0.7, 0.62, 0.26)), ((0.95, -0.05, 1.75), (0.66, 0.6, 0.25)), ((-0.55, -0.2, 2.25), (0.6, 0.55, 0.24)),
-            ((0.75, 0.15, 2.55), (0.55, 0.5, 0.22)), ((0.2, 0.0, 3.0), (0.55, 0.52, 0.28))]
-    for i, (c, s) in enumerate(pads):
-        branch(pts[min(len(pts) - 1, 1 + i // 2)], (c[0] * 0.8, c[1] * 0.8, c[2] - 0.1), 0.07, 0.04, bark)
-        puff(f"PadCore{i}", Vector(c) - Vector((0, 0, 0.05)), (s[0] * 0.95, s[1] * 0.95, s[2] * 0.9), t[0], rnd, lumps=0.12, freq=2.2)
-        puff(f"Pad{i}", Vector(c) + Vector((0, 0, 0.06)), s, t[1], rnd, lumps=0.14, freq=2.4)
-        puff(f"PadTop{i}", Vector(c) + Vector((0.05, -0.05, s[2] * 0.75)), (s[0] * 0.6, s[1] * 0.6, s[2] * 0.6), t[2], rnd, lumps=0.14, freq=2.4)
-    return "tree_pine_a", WORLD
+    foot(rnd, 1.05, ferns=1)
+    bark = k.mat("BarkPine", (0.46, 0.33, 0.29), grain=True)
+    pts = trunk([(0, 0, 0), (0.32, 0, 0.7), (0.02, 0.05, 1.4), (0.36, 0, 2.1), (0.18, 0, 2.75)], [0.22, 0.16, 0.13, 0.1, 0.07], bark, rnd, flare=1.0)
+    c = Crown(PINE, "needleclump_a", card=0.85, density=2.0, light_from_top=0.3, body_dark=0.5)
+    pads = [((-0.85, 0.1, 1.35), (0.68, 0.6, 0.24)), ((0.98, -0.05, 1.75), (0.64, 0.58, 0.24)), ((-0.6, -0.2, 2.25), (0.58, 0.54, 0.23)),
+            ((0.78, 0.15, 2.55), (0.54, 0.5, 0.22)), ((0.18, 0.0, 3.05), (0.56, 0.52, 0.28))]
+    for i, (pc, s) in enumerate(pads):
+        p0 = pts[min(len(pts) - 1, 1 + i // 2)]
+        branch([tuple(p0), (pc[0] * 0.5 + p0.x * 0.5, pc[1] * 0.5, pc[2] - 0.05), (pc[0] * 0.8, pc[1] * 0.8, pc[2] - 0.08)], 0.07, 0.035, bark)
+        c.add(pc, s, flat_bottom=0.5, up=0.4)
+    c.build("Pine", rnd)
+    return finish("tree_pine_a", WORLD)
 
 
 def tree_maple_a():
+    """A momiji in autumn: red to orange clumps, leaves fallen on the moss."""
     k.reset()
     rnd = random.Random(203)
     foot(rnd, 1.05)
     bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.1, 0, 0.75), (-0.04, 0.05, 1.4), (0.08, 0, 1.85)], [0.2, 0.16, 0.13, 0.1], bark, rnd)
-    branch((0.0, 0.03, 1.35), (-0.7, 0.1, 1.95), 0.08, 0.04, bark)
-    branch((0.05, 0, 1.5), (0.75, -0.05, 2.0), 0.08, 0.04, bark)
-    red, orange = (0.90, 0.36, 0.24), (0.97, 0.58, 0.26)
-    p = [((0, 0, 2.3), (0.95, 0.9, 0.7), 0), ((-0.8, 0.1, 2.2), (0.68, 0.65, 0.52), 1), ((0.85, -0.05, 2.25), (0.68, 0.65, 0.52), 1),
-         ((0.05, 0.7, 2.3), (0.62, 0.6, 0.5), 1), ((0, -0.7, 2.35), (0.62, 0.6, 0.5), 1), ((-0.3, 0.2, 2.85), (0.6, 0.55, 0.44), 2),
-         ((0.35, -0.15, 2.9), (0.55, 0.52, 0.42), 2)]
-    crown("Leaf", p, [k.mat("MapleCore", shade(red, 0.75)), k.mat("Maple", red), k.mat("MapleLight", orange)], rnd, lumps=0.2)
-    leaf = k.mat("FallenMaple", red)
-    for i in range(6):
-        a, r = rnd.uniform(0, 6.28), rnd.uniform(0.4, 0.95)
-        k.blob("Fallen", (0.09, 0.07, 0.02), (math.cos(a) * r, math.sin(a) * r, 0.07), leaf, rot=(0, 0, a), subdiv=1)
-    return "tree_maple_a", WORLD
+    trunk([(0, 0, 0), (0.12, 0, 0.7), (-0.04, 0.05, 1.35), (0.08, 0, 1.85)], [0.22, 0.16, 0.13, 0.1], bark, rnd)
+    branch([(0.0, 0.03, 1.3), (-0.4, 0.06, 1.6), (-0.72, 0.1, 1.95)], 0.08, 0.04, bark)
+    branch([(0.05, 0, 1.45), (0.4, -0.03, 1.7), (0.78, -0.05, 2.0)], 0.08, 0.04, bark)
+    c = Crown(MAPLE, density=1.05)
+    c.add((0, 0, 2.3), (0.82, 0.78, 0.6)).add((-0.8, 0.1, 2.2), (0.6, 0.56, 0.46)).add((0.85, -0.05, 2.25), (0.6, 0.56, 0.46))
+    c.add((0.05, 0.7, 2.3), (0.55, 0.52, 0.44)).add((0, -0.7, 2.35), (0.55, 0.52, 0.44)).add((-0.25, 0.2, 2.85), (0.55, 0.5, 0.4))
+    c.add((0.35, -0.15, 2.9), (0.5, 0.46, 0.38))
+    c.build("Maple", rnd)
+    fallen(rnd, (0.90, 0.36, 0.24), 7, 1.05)
+    return finish("tree_maple_a", WORLD)
 
 
 def tree_persimmon_a():
+    """A kaki tree in autumn: round leafy clumps hung with orange fruit."""
     k.reset()
     rnd = random.Random(204)
     foot(rnd, 1.0)
     bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.06, 0.02, 0.75), (-0.03, 0, 1.35), (0.03, 0, 1.75)], [0.2, 0.17, 0.14, 0.11], bark, rnd)
-    green = (0.50, 0.62, 0.30)
-    p = [((0, 0, 2.15), (0.95, 0.9, 0.72), 0), ((-0.75, 0.1, 2.05), (0.66, 0.62, 0.52), 1), ((0.8, -0.1, 2.1), (0.66, 0.62, 0.52), 1),
-         ((0.05, 0.7, 2.15), (0.62, 0.58, 0.5), 1), ((0, -0.68, 2.2), (0.6, 0.58, 0.5), 1), ((0.05, 0.05, 2.75), (0.62, 0.58, 0.46), 2)]
-    crown("Leaf", p, tones(green), rnd)
-    fruit = k.mat("Persimmon", (0.98, 0.55, 0.20))
-    calyx = k.mat("Calyx", (0.36, 0.44, 0.22))
-    for i in range(12):
-        c, s, _ = p[1 + i % 5]
-        a = rnd.uniform(0, 2 * math.pi)
-        el = rnd.uniform(-0.3, 0.5)
-        q = Vector(c) + Vector((math.cos(a) * math.cos(el) * s[0], math.sin(a) * math.cos(el) * s[1], math.sin(el) * s[2])) * 1.03
-        k.blob("Fruit", (0.15, 0.15, 0.13), tuple(q), fruit, subdiv=2)
-        k.cyl("Calyx", 0.05, 0.025, (q.x, q.y, q.z + 0.07), calyx, verts=5)
-    return "tree_persimmon_a", WORLD
+    trunk([(0, 0, 0), (0.08, 0.02, 0.7), (-0.03, 0, 1.3), (0.03, 0, 1.75)], [0.22, 0.17, 0.14, 0.11], bark, rnd)
+    c = Crown(GREEN)
+    c.add((0, 0, 2.15), (0.82, 0.78, 0.62)).add((-0.75, 0.1, 2.05), (0.58, 0.55, 0.46)).add((0.8, -0.1, 2.1), (0.58, 0.55, 0.46))
+    c.add((0.05, 0.7, 2.15), (0.55, 0.52, 0.45)).add((0, -0.68, 2.2), (0.54, 0.52, 0.45)).add((0.05, 0.05, 2.75), (0.56, 0.52, 0.42))
+    c.build("Leaf", rnd)
+    fruits(c, k.mat("Persimmon", (0.98, 0.55, 0.20)), rnd, 12, 0.17, k.mat("Calyx", (0.36, 0.44, 0.22)))
+    return finish("tree_persimmon_a", WORLD)
 
 
 def tree_ginkgo_a():
+    """An icho in autumn gold: a tall trunk, a crown taller than wide, gold leaves on the moss."""
     k.reset()
     rnd = random.Random(205)
     foot(rnd, 1.0)
     bark = k.mat("Bark", (0.56, 0.46, 0.38), grain=True)
-    trunk([(0, 0, 0), (0.04, 0, 1.2), (0, 0.03, 2.3), (0.02, 0, 3.2)], [0.2, 0.16, 0.12, 0.07], bark, rnd)
-    gold = (0.98, 0.80, 0.30)
-    p = [((0, 0, 1.75), (0.95, 0.9, 0.6), 0), ((0.3, -0.25, 2.35), (0.75, 0.7, 0.55), 1), ((-0.3, 0.2, 2.5), (0.72, 0.68, 0.55), 1),
-         ((0, 0, 3.05), (0.6, 0.56, 0.52), 1), ((0, 0, 3.6), (0.42, 0.4, 0.42), 2), ((0.25, 0.2, 2.9), (0.4, 0.38, 0.36), 2)]
-    crown("Leaf", p, tones(gold, 0.82, 1.08), rnd)
-    leaf = k.mat("FallenGinkgo", gold)
-    for i in range(9):
-        a, r = rnd.uniform(0, 6.28), rnd.uniform(0.3, 0.92)
-        k.blob("Fallen", (0.08, 0.08, 0.02), (math.cos(a) * r, math.sin(a) * r, 0.07), leaf, rot=(0, 0, a), subdiv=1)
-    return "tree_ginkgo_a", WORLD
+    trunk([(0, 0, 0), (0.05, 0, 1.2), (0, 0.03, 2.3), (0.02, 0, 3.2)], [0.22, 0.16, 0.12, 0.07], bark, rnd)
+    c = Crown(GINKGO)
+    c.add((0, 0, 1.75), (0.82, 0.78, 0.55)).add((0.3, -0.25, 2.35), (0.66, 0.62, 0.5)).add((-0.3, 0.2, 2.5), (0.64, 0.6, 0.5))
+    c.add((0, 0, 3.05), (0.55, 0.52, 0.48)).add((0, 0, 3.55), (0.4, 0.38, 0.38)).add((0.25, 0.2, 2.9), (0.4, 0.38, 0.36))
+    c.build("Ginkgo", rnd)
+    fallen(rnd, (0.98, 0.80, 0.30), 9, 1.0, (0.08, 0.08, 0.02))
+    return finish("tree_ginkgo_a", WORLD)
 
 
 def tree_plum_a():
+    """An ume in bloom: a low gnarled trunk with crooked arms, small clumps of pink blossom."""
     k.reset()
     rnd = random.Random(206)
     foot(rnd, 0.95, flowers=(1.0, 0.92, 0.94))
-    bark = k.mat("BarkDark", (0.38, 0.28, 0.25), grain=True)
-    trunk([(0, 0, 0), (0.22, 0, 0.55), (0.0, 0.08, 1.05), (0.25, 0, 1.5)], [0.17, 0.14, 0.11, 0.08], bark, rnd)
-    branch((0.0, 0.08, 1.0), (-0.7, 0.1, 1.6), 0.06, 0.035, bark)
-    branch((0.2, 0, 1.3), (0.8, -0.1, 1.75), 0.06, 0.035, bark)
-    pink = (0.97, 0.66, 0.74)
-    p = [((-0.7, 0.1, 1.75), (0.5, 0.48, 0.4), 1), ((0.8, -0.1, 1.9), (0.5, 0.48, 0.4), 1), ((0.2, 0.0, 2.05), (0.62, 0.58, 0.46), 0),
-         ((0.15, 0.5, 2.25), (0.45, 0.42, 0.36), 2), ((0.1, -0.5, 2.2), (0.45, 0.42, 0.36), 2)]
-    crown("Blossom", p, tones(pink, 0.88, 1.08), rnd, lumps=0.24)
-    dots("Bloom", p, k.mat("BloomWhite", (1.0, 0.96, 0.95)), rnd, 22, size=0.075)
-    return "tree_plum_a", WORLD
+    bark = k.mat("BarkDark", (0.36, 0.27, 0.24), grain=True)
+    trunk([(0, 0, 0), (0.25, 0, 0.5), (0.0, 0.08, 1.0), (0.25, 0, 1.45)], [0.19, 0.14, 0.11, 0.08], bark, rnd)
+    branch([(0.0, 0.08, 0.95), (-0.35, 0.05, 1.3), (-0.7, 0.1, 1.6)], 0.06, 0.03, bark)
+    branch([(0.2, 0, 1.25), (0.5, -0.1, 1.45), (0.82, -0.1, 1.75)], 0.06, 0.03, bark)
+    c = Crown(PLUM, "blossomclump_a", card=1.05, density=1.1)
+    c.add((-0.7, 0.1, 1.75), (0.46, 0.44, 0.36)).add((0.82, -0.1, 1.9), (0.46, 0.44, 0.36)).add((0.2, 0.0, 2.05), (0.58, 0.54, 0.42))
+    c.add((0.15, 0.5, 2.2), (0.42, 0.4, 0.34)).add((0.1, -0.5, 2.15), (0.42, 0.4, 0.34))
+    c.build("Plum", rnd)
+    return finish("tree_plum_a", WORLD)
 
 
 def tree_small_round_a():
+    """A small round tree in a bed of dark soil ringed with stones (a garden's young tree)."""
     k.reset()
     rnd = random.Random(207)
-    foot(rnd, 0.75, soil=True)
-    for i in range(10):  # (a ring of stones round its bed)
-        a = i * 2 * math.pi / 10
-        k.blob("Ring", (0.14, 0.11, 0.08), (math.cos(a) * 0.68, math.sin(a) * 0.68, 0.06), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
+    foot(rnd, 0.78, soil=True, ferns=0)
+    for i in range(11):
+        a = i * 2 * math.pi / 11
+        k.blob("Ring", (0.14, 0.11, 0.08), (math.cos(a) * 0.72, math.sin(a) * 0.72, 0.06), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
     bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.02, 0, 0.8), (0, 0, 1.3)], [0.12, 0.1, 0.08], bark, rnd, roots=3)
-    green = (0.46, 0.66, 0.34)
-    p = [((0, 0, 1.75), (0.7, 0.68, 0.6), 0), ((0.25, -0.2, 2.0), (0.5, 0.48, 0.42), 1), ((-0.25, 0.2, 2.05), (0.5, 0.48, 0.42), 1),
-         ((0.0, 0.0, 2.25), (0.42, 0.4, 0.36), 2)]
-    crown("Leaf", p, tones(green), rnd)
-    return "tree_small_round_a", WORLD
+    trunk([(0, 0, 0), (0.04, 0, 0.75), (0, 0, 1.3)], [0.13, 0.1, 0.08], bark, rnd, roots=4, flare=0.7)
+    c = Crown(GREEN)
+    c.add((0, 0, 1.75), (0.62, 0.6, 0.52)).add((0.25, -0.2, 2.0), (0.45, 0.43, 0.38)).add((-0.25, 0.2, 2.05), (0.45, 0.43, 0.38))
+    c.add((0.0, 0.0, 2.3), (0.4, 0.38, 0.34))
+    c.build("Leaf", rnd)
+    return finish("tree_small_round_a", WORLD)
 
 
 def tree_keyaki_a():
-    """A keyaki (zelkova): a short trunk opening into many upright limbs and a wide broom-shaped crown."""
+    """A keyaki (zelkova): a short trunk opening into upright limbs and a wide broom-shaped crown."""
     k.reset()
     rnd = random.Random(208)
     foot(rnd, 1.15)
     bark = k.mat("Bark", (0.58, 0.48, 0.40), grain=True)
-    trunk([(0, 0, 0), (0, 0, 0.9)], [0.24, 0.2], bark, rnd)
+    trunk([(0, 0, 0), (0.05, 0, 0.5), (0, 0, 0.95)], [0.26, 0.22, 0.19], bark, rnd)
     for i in range(5):
         a = i * 2 * math.pi / 5 + 0.3
-        branch((0, 0, 0.85), (math.cos(a) * 0.6, math.sin(a) * 0.6, 1.9), 0.1, 0.05, bark)
-    green = (0.42, 0.62, 0.32)
-    p = [((0, 0, 2.4), (1.15, 1.1, 0.75), 0)]
+        branch([(0, 0, 0.85), (math.cos(a) * 0.3, math.sin(a) * 0.3, 1.4), (math.cos(a) * 0.6, math.sin(a) * 0.6, 1.95)], 0.1, 0.05, bark)
+    c = Crown(GREEN)
+    c.add((0, 0, 2.4), (1.0, 0.95, 0.68))
     for i in range(6):
         a = i * 2 * math.pi / 6
-        p.append(((math.cos(a) * 0.85, math.sin(a) * 0.85, 2.35), (0.62, 0.6, 0.5), 1))
-    p += [((0.2, 0.1, 3.0), (0.7, 0.65, 0.48), 2), ((-0.35, -0.2, 2.85), (0.5, 0.48, 0.4), 2)]
-    crown("Leaf", p, tones(green), rnd)
-    return "tree_keyaki_a", MODELS
+        c.add((math.cos(a) * 0.85, math.sin(a) * 0.85, 2.3), (0.56, 0.54, 0.46))
+    c.add((0.2, 0.1, 3.0), (0.62, 0.58, 0.44)).add((-0.35, -0.2, 2.85), (0.46, 0.44, 0.38))
+    c.build("Leaf", rnd)
+    return finish("tree_keyaki_a", MODELS)
 
 
 def nature_willow_a():
-    """A willow (yanagi) by the water: a leaning trunk, a soft dome and long falling strands of pale green."""
+    """A willow (yanagi) by the water: a leaning trunk on a mossy island in a ring of water, a soft dome and long
+    falling strands (camera-facing cards too)."""
     k.reset()
     rnd = random.Random(209)
-    foot(rnd, 1.1)
+    foot(rnd, 1.0, water=True)
     bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.2, 0, 0.9), (0.1, 0, 1.8), (0.25, 0, 2.4)], [0.22, 0.17, 0.13, 0.1], bark, rnd)
-    green = (0.62, 0.76, 0.40)
-    t = tones(green, 0.8, 1.12)
-    p = [((0.2, 0, 2.95), (0.85, 0.8, 0.45), 0), ((0.25, 0.0, 3.2), (0.62, 0.6, 0.38), 2)]
-    crown("Dome", p, t, rnd, lumps=0.14)
-    for i in range(26):  # (falling strands: long thin soft capsules hanging from the dome's rim, past it)
-        a = i * 2 * math.pi / 26 + rnd.uniform(-0.1, 0.1)
-        r = rnd.uniform(0.85, 1.12)
-        length = rnd.uniform(1.4, 2.1)
-        top = Vector((0.2 + math.cos(a) * r, math.sin(a) * r, 2.95))
-        k.blob("Strand", (0.09, 0.09, length / 2), (top.x, top.y, top.z - length / 2), t[1 if i % 3 else 2], subdiv=1)
-    return "nature_willow_a", MODELS
+    trunk([(0, 0, 0), (0.22, 0, 0.85), (0.1, 0, 1.75), (0.25, 0, 2.4)], [0.23, 0.17, 0.13, 0.1], bark, rnd)
+    c = Crown(WILLOW)
+    c.add((0.2, 0, 2.95), (0.85, 0.8, 0.42)).add((0.25, 0.0, 3.25), (0.55, 0.52, 0.32))
+    c.build("Dome", rnd)
+    strands = []
+    for i in range(30):
+        a = i * 2 * math.pi / 30 + rnd.uniform(-0.08, 0.08)
+        r = rnd.uniform(0.82, 1.05)
+        length = rnd.uniform(1.3, 1.9)
+        mid = Vector((0.2 + math.cos(a) * r, math.sin(a) * r, 2.85 - length / 2))
+        strands.append((mid, 0.12, length / 2, 0.0, Vector((math.cos(a), math.sin(a), 0.2)).normalized()))
+    billboard_mesh("Strands", strands, leaf_card_mat("willowstrand_a"), lambda p, n: ramp(WILLOW, 0.45 + 0.25 * (p.z - 1.0) / 2.0))
+    return finish("nature_willow_a", MODELS)
 
 
 def tree_mikan_a():
-    """A mikan (satsuma) tree: low and round, glossy dark leaves hung with little orange fruit."""
+    """A mikan (satsuma) tree: low and round, dark glossy leaves hung with little orange fruit."""
     k.reset()
     rnd = random.Random(210)
     foot(rnd, 0.95)
     bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.05, 0, 0.6), (0, 0, 1.0)], [0.15, 0.12, 0.09], bark, rnd, roots=3)
-    green = (0.30, 0.52, 0.30)
-    p = [((0, 0, 1.45), (0.85, 0.82, 0.62), 0), ((-0.5, 0.1, 1.45), (0.55, 0.52, 0.45), 1), ((0.55, -0.05, 1.5), (0.55, 0.52, 0.45), 1),
-         ((0.0, 0.5, 1.5), (0.5, 0.48, 0.42), 1), ((0.05, -0.5, 1.55), (0.5, 0.48, 0.42), 1), ((0.05, 0.0, 1.95), (0.55, 0.52, 0.4), 2)]
-    crown("Leaf", p, tones(green, 0.75, 1.2), rnd)
-    fruit = k.mat("Mikan", (1.0, 0.62, 0.16))
-    for i in range(14):
-        c, sz, _ = p[1 + i % 5]
-        a = rnd.uniform(0, 2 * math.pi)
-        el = rnd.uniform(-0.3, 0.55)
-        q = Vector(c) + Vector((math.cos(a) * math.cos(el) * sz[0], math.sin(a) * math.cos(el) * sz[1], math.sin(el) * sz[2])) * 1.03
-        k.blob("Fruit", (0.13, 0.13, 0.11), tuple(q), fruit, subdiv=2)
-    return "tree_mikan_a", WORLD
+    trunk([(0, 0, 0), (0.06, 0, 0.55), (0, 0, 1.0)], [0.16, 0.12, 0.09], bark, rnd, roots=4, flare=0.8)
+    c = Crown(DEEP_GREEN)
+    c.add((0, 0, 1.45), (0.72, 0.7, 0.55)).add((-0.5, 0.1, 1.45), (0.5, 0.47, 0.42)).add((0.55, -0.05, 1.5), (0.5, 0.47, 0.42))
+    c.add((0.0, 0.5, 1.5), (0.46, 0.44, 0.4)).add((0.05, -0.5, 1.55), (0.46, 0.44, 0.4)).add((0.05, 0.0, 1.95), (0.5, 0.47, 0.38))
+    c.build("Leaf", rnd)
+    fruits(c, k.mat("Mikan", (1.0, 0.62, 0.16)), rnd, 14, 0.15)
+    return finish("tree_mikan_a", WORLD)
 
 
 def orchard_plot_a():
-    """An orchard plot: a round soft mound of dark soil in a ring of stones, a tuft or two of grass (D89)."""
+    """An orchard plot: a round soft mound of dark soil in a ring of stones (D89)."""
     k.reset()
     rnd = random.Random(211)
-    soil = k.mat("OrchardSoil", (0.50, 0.37, 0.27))
-    mound = puff("Mound", Vector((0, 0, 0.0)), (0.85, 0.85, 0.16), soil, rnd, lumps=0.08, freq=1.2)
+    foot(rnd, 0.92, soil=True, ferns=0)
     for i in range(12):
         a = i * 2 * math.pi / 12 + rnd.uniform(-0.08, 0.08)
-        k.blob("Ring", (0.2, 0.15, 0.11), (math.cos(a) * 0.92, math.sin(a) * 0.92, 0.04), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
-    g = k.mat("FootGrass", GRASS)
-    for i in range(3):
-        a = rnd.uniform(0, 2 * math.pi)
-        k.cyl("Tuft", 0.05, 0.2, (math.cos(a) * 1.05, math.sin(a) * 1.05, 0.1), g, verts=5, r2=0.0)
-    return "orchard_plot_a", WORLD
+        k.blob("Ring", (0.2, 0.15, 0.11), (math.cos(a) * 0.95, math.sin(a) * 0.95, 0.04), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
+    return finish("orchard_plot_a", WORLD)
 
 
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
        tree_keyaki_a, nature_willow_a]
+
+
+def export(path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_apply=True, export_yup=True, export_extras=True,
+                              export_materials="EXPORT", export_image_format="AUTO", export_vertex_color="ACTIVE",
+                              export_texcoords=True, export_normals=True)
+    print("EXPORTED", path)
 
 
 def main():
@@ -344,7 +604,7 @@ def main():
         if args and fn.__name__ not in args:
             continue
         name, folder = fn()
-        k.export(os.path.join(folder, name + ".glb"))
+        export(os.path.join(folder, name + ".glb"))
 
 
 main()
