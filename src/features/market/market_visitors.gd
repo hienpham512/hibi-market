@@ -127,9 +127,12 @@ func _crowd() -> float:
 ## A customer for now: spirits at night, humans by day, weighted by their tier's base share. By day, mostly the
 ## town's residents; travellers too, more of them with more atmosphere.
 func pick_profile(night: bool) -> CustomerProfile:
+	var shopping: Array[CustomerProfile] = []  # (everyone already in town as a customer: never twice)
+	for v: Dictionary in walking.values():
+		shopping.append(v.profile)
 	if not night and market != null and market.game != null and not market.game.residents.is_empty() and rng.randf() < 0.7:
 		var homes: Array = profiles.filter(func(p: CustomerProfile) -> bool:
-			return market.game.residents.has(String(p.id)) and not _shopping(p.character.id))
+			return market.game.residents.has(String(p.id)) and not _shopping(p.character.id) and not shopping.has(p))
 		if not homes.is_empty():
 			var home: CustomerProfile = homes[rng.randi() % homes.size()]
 			if rng.randf() < OrderRules.visit_weight(market.game, home):  # (less while away after a run-out order)
@@ -413,6 +416,53 @@ func celebrate(c: MarketCharacter) -> void:
 			c.set_expression(MarketCharacter.FaceExpression.NEUTRAL))
 
 
+## A seated customer eats: a red lacquer bowl with something steaming in it, a smile, two little notes; the bowl goes
+## when the meal is done.
+func _start_meal(c: MarketCharacter, seconds: float) -> void:
+	var height: float = c.shadow_size / 0.42 if c.shadow_size > 0.0 else 1.2
+	var bowl := Node3D.new()
+	bowl.name = "MealBowl"
+	bowl.position = Vector3(0.0, height * 0.42, 0.24)
+	var cup := MeshInstance3D.new()
+	var shape := CylinderMesh.new()
+	shape.top_radius = 0.11
+	shape.bottom_radius = 0.07
+	shape.height = 0.08
+	cup.mesh = shape
+	cup.material_override = _bowl_mat(Color(0.70, 0.18, 0.16))
+	bowl.add_child(cup)
+	var food := MeshInstance3D.new()
+	var top := CylinderMesh.new()
+	top.top_radius = 0.095
+	top.bottom_radius = 0.095
+	top.height = 0.01
+	food.mesh = top
+	food.position = Vector3(0, 0.04, 0)
+	food.material_override = _bowl_mat(Color(0.96, 0.90, 0.74))
+	bowl.add_child(food)
+	c.add_child(bowl)
+	c.set_expression(MarketCharacter.FaceExpression.HAPPY)
+	var bob := bowl.create_tween().set_loops(int(seconds / 0.8))  # (bowl up to the mouth and down)
+	bob.tween_property(bowl, ^"position:y", height * 0.5, 0.4).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(bowl, ^"position:y", height * 0.42, 0.4).set_trans(Tween.TRANS_SINE)
+	for k: int in 2:
+		get_tree().create_timer(seconds * (0.3 + 0.4 * k)).timeout.connect(func() -> void:
+			if is_instance_valid(c) and market != null:
+				market.float_text(c.position + Vector3(0, 1.8, 0), "♪", Color(1.0, 0.8, 0.6)))
+	get_tree().create_timer(seconds).timeout.connect(func() -> void:
+		if is_instance_valid(bowl):
+			bowl.queue_free())
+
+
+func _bowl_mat(colour: Color) -> StandardMaterial3D:
+	if not _bag_mats.has(colour):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = colour
+		mat.roughness = 0.6
+		_bag_mats[colour] = mat
+	return _bag_mats[colour]
+
+
 static var _bag_mats: Dictionary = {}
 
 
@@ -603,6 +653,8 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.face_point = step.face
 		c.play_action(step.act)
 		v.wait = float(step.seconds)
+		if step.has("eat_store"):  # (a meal: a bowl in hand, a happy face, a note now and then: D109)
+			_start_meal(c, float(step.seconds))
 	elif step.has("gone"):
 		_drop_from_lines(c)
 		_forget_offer(c)

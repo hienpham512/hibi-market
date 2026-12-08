@@ -2093,6 +2093,12 @@ func _process(delta: float) -> void:
 					top = emblem.position.y + 2.5 * emblem.scale.y
 				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
 				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(GameState.store_capacity(slot.level))))
+				if node.get_node_or_null("StallDressing") == null:  # (lanterns and a menu board: D109)
+					var dress := StallDressing.new()
+					dress.name = "StallDressing"
+					dress.slot = slot
+					dress.market = p as MarketBase
+					node.add_child(dress)
 				if game.stock_total(slot.id) == 0:
 					_marker(node, "shop", top, "0", true)
 				elif waiting >= 2:  # (a line forming: how many wait, D102; click a waiting customer to serve)

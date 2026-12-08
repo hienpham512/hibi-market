@@ -1256,3 +1256,15 @@ Screenshots: `docs/screenshots/session_extras/`.
 
 Screenshots: `docs/screenshots/cozy_world/` (`c02_crops_close_butterflies`, `c05b_market_steam`,
 `c08b_market_night_fireflies`).
+
+## D109 — Stall charm, eating at the seats, and nobody in town twice (9 Dec)
+- **Every stall, store and restaurant gets a little charm** (`StallDressing`):
+  - two paper lanterns on short posts at its front corners, lit at dusk and night;
+  - a wooden A-frame menu board by the path, showing the picture of what it sells right now (its first good on the
+    shelf), or a dark closed mark when the shelf is empty.
+- **Eating at a restaurant seat:** a red lacquer bowl in hand that goes up to the mouth and down, a happy face, and
+  two little notes over the meal.
+- **Fixed:** the same customer could be in town twice at once. The residents' shortcut in `pick_profile` didn't check
+  who was already shopping; now nobody comes twice.
+
+Screenshot: `docs/screenshots/session_extras/e02b_eating_lanterns_menu_boards.png`.

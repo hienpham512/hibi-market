@@ -1,3 +1,6 @@
+> **9 Dec:** stall charm (lanterns, menu boards), eating at the seats, no customer twice (D109) on
+> `feature/v4-stall-charm`.
+
 > **9 Dec:** ambient life (butterflies, fireflies, steam) on `feature/v4-ambient-life` (D108).
 
 > **9 Dec:** restaurant seats, today's likely visitors and build mode standing still (D107) on
