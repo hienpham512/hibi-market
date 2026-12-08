@@ -55,6 +55,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _shot("c01_farm_fields_all_stages")
 	await _view(farm, Vector3(-17, 0, -2), 0.12, 0)
 	await _wait(1.2)
+	await _wait(2.0)
 	await _shot("c02_crops_close")
 	await _view(farm, Vector3(6.5, 0, -4), 0.18, 0)
 	await _wait(1.2)

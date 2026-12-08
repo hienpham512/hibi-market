@@ -1,3 +1,5 @@
+> **9 Dec:** ambient life (butterflies, fireflies, steam) on `feature/v4-ambient-life` (D108).
+
 > **9 Dec:** restaurant seats, today's likely visitors and build mode standing still (D107) on
 > `feature/v4-session-extras`. Every phase of game-flow v4 is now built. `docs/progress/session-extras.md`.
 

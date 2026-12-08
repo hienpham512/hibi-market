@@ -1245,3 +1245,14 @@ Screenshots: `docs/screenshots/cozy_world/`, `docs/screenshots/tutorial_v4/`.
   those near the edit, and nothing walks through a change.
 
 Screenshots: `docs/screenshots/session_extras/`.
+
+## D108 — Ambient life: butterflies, fireflies, steam (9 Dec)
+- **The world feels lived in** (`AmbientLife`, one per place, around where the camera looks, like the weather):
+  - **Butterflies** by day: pale yellow, white and pink, drifting on the breeze. 26 at the farm, 6 at the market.
+  - **Fireflies** at night: green dots blinking low over the grass.
+  - **Steam** rising from the stalls, stores and restaurants that cook (sweets, tea, tofu, fish) while the market
+    is open.
+- A look only. Off with reduced motion.
+
+Screenshots: `docs/screenshots/cozy_world/` (`c02_crops_close_butterflies`, `c05b_market_steam`,
+`c08b_market_night_fireflies`).

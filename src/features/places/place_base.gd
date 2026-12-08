@@ -23,6 +23,7 @@ var layout: PlaceLayout
 var building_nodes: Dictionary = {}
 var weather: Weather
 var roofs: RoofReveal
+var ambient: AmbientLife
 
 
 func _ready() -> void:
@@ -44,6 +45,10 @@ func _ready() -> void:
 		roofs.name = "RoofReveal"
 		roofs.place = self
 		add_child(roofs)
+		ambient = AmbientLife.new()  # (butterflies, fireflies, steam: D108)
+		ambient.name = "AmbientLife"
+		ambient.place = self
+		add_child(ambient)
 	if game != null and has_method(&"show_name") and not game.town_name.is_empty():  # (the player's name on the sign)
 		call_deferred(&"show_name", game.town_name)
 	if layout != null and not layout.streets.is_empty():
