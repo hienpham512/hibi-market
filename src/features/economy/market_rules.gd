@@ -30,7 +30,7 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4], "grill": [250, 3]}
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4], "grill": [250, 3], "sushi_bench": [500, 6]}
 ## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
 ## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
 ## one after 25% more; `xp` a collect.
@@ -62,7 +62,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
@@ -1324,7 +1324,7 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 
 const STAFF_MAX_LEVEL: int = 5
 const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
-	"workshop:tofu_press", "workshop:grill"]
+	"workshop:tofu_press", "workshop:grill", "workshop:sushi_bench"]
 
 
 ## Orders the player took (sellers' orders don't use the player's slots).
@@ -1537,6 +1537,64 @@ func _fish(r: BackendRequest) -> BackendResult:
 	game.tally("harvests", n)
 	var out := _ok()
 	out.data = {"item": String(catch.id), "count": n}
+	return out
+
+
+## A fish trap (D99, Hay Day's way of fishing while away): set at an open water's spot (one a spot), it fills while
+## the player does other things; emptied after its wait, it gives 3 of that water's catch (a finer one a third of the
+## time) and is used up.
+const TRAP_CATCH: int = 3
+
+
+static func trap_left(state: GameState, spot: String) -> int:
+	if not state.traps.has(spot):
+		return -1
+	return maxi(0, int(state.traps[spot].ready) - state.now())
+
+
+func _set_trap(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var water := String(r.payload.get("water", ""))
+	if not spot.begins_with("fishing:") or not WATERS.has(water):
+		return _no(&"bad_request")
+	if not game.waters_open.has(water):
+		return _no(&"water_closed")
+	if game.traps.has(spot):
+		return _no(&"trap_set")
+	var trap: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
+	if trap == null or int(game.farm_items.get("fish_trap", 0)) <= 0:
+		return _no(&"no_trap")
+	game.farm_items["fish_trap"] = int(game.farm_items["fish_trap"]) - 1
+	game.traps[spot] = {"water": water, "ready": game.now() + int(trap.amount * 60.0)}
+	var out := _ok()
+	out.data = {"have": int(game.farm_items["fish_trap"])}
+	return out
+
+
+func _empty_trap(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	if trap_left(game, spot) != 0:
+		return _no(&"not_ready")
+	var water := String(game.traps[spot].water)
+	var pool: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
+			pool.append(item)
+	if pool.is_empty():
+		return _no(&"bad_request")
+	if not has_room(TRAP_CATCH):
+		return _no(&"storehouse_full")
+	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
+	var roll: int = hash("trap" + spot + str(game.traps[spot].ready))
+	var catch: ItemData = pool[0] if pool.size() == 1 or posmod(roll, 3) < 2 else pool[pool.size() - 1]
+	game.traps.erase(spot)
+	game.add_item(catch.id, TRAP_CATCH)
+	game.record(StringName("catch_" + String(catch.id)), TRAP_CATCH)
+	game.record(&"fish")
+	game.add_xp(catch.xp * TRAP_CATCH)
+	game.tally("harvests", TRAP_CATCH)
+	var out := _ok()
+	out.data = {"item": String(catch.id), "count": TRAP_CATCH}
 	return out
 
 

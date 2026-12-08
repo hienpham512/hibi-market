@@ -117,6 +117,9 @@ msgstr "ウシ"
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 
@@ -266,6 +269,9 @@ msgstr "秋"
 
 msgid "Ayu"
 msgstr "鮎"
+
+msgid "Ayu sushi"
+msgstr "鮎寿司"
 
 msgid "Azalea"
 msgstr "ツツジ"
@@ -858,6 +864,12 @@ msgstr "はじめての収穫"
 msgid "Fish Book"
 msgstr "魚図鑑"
 
+msgid "Fish trap"
+msgstr "魚わな"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "魚わな：開いた水辺の釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
+
 msgid "Fisher"
 msgstr "釣り人"
 
@@ -1166,6 +1178,9 @@ msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来
 
 msgid "Inari shrine"
 msgstr "稲荷神社"
+
+msgid "Inari sushi"
+msgstr "いなり寿司"
 
 msgid "Income"
 msgstr "収入"
@@ -1632,6 +1647,9 @@ msgstr "海苔"
 msgid "Nori onigiri"
 msgstr "海苔おにぎり"
 
+msgid "Norimaki"
+msgstr "のり巻き"
+
 msgid "Normal"
 msgstr "ふつう"
 
@@ -2016,6 +2034,9 @@ msgstr "セーブしてタイトルへ"
 msgid "Sea bream"
 msgstr "鯛"
 
+msgid "Sea bream nigiri"
+msgstr "鯛のにぎり"
+
 msgid "Seaside"
 msgstr "海辺の"
 
@@ -2253,6 +2274,9 @@ msgstr "夏"
 msgid "Sunflower bed"
 msgstr "ひまわり花壇"
 
+msgid "Sushi bench"
+msgstr "寿司台"
+
 msgid "Sushi stall"
 msgstr "寿司屋台"
 
@@ -2454,6 +2478,9 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 msgid "The town has one already."
 msgstr "町にはもうあります。"
 
+msgid "The trap is filling: %s left."
+msgstr "わなに魚が入るまで：あと%s。"
+
 msgid "The whole book"
 msgstr "図鑑ぜんぶ"
 
@@ -2537,6 +2564,9 @@ msgstr "町の井戸"
 
 msgid "Townhouse"
 msgstr "町家"
+
+msgid "Trap set"
+msgstr "わなを仕掛けた"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"

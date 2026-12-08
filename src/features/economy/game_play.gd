@@ -2065,6 +2065,9 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 		return false
 	if held.begins_with("sapling:"):
 		return false
+	if held == "fish_trap":  # (on an open water's spot without a trap: D99)
+		return piece.kind == PlacePiece.Kind.FISHING and game.waters_open.has(water_of(piece)) \
+			and MarketRules.trap_left(game, fishing_key(index)) < 0 and int(game.farm_items.get("fish_trap", 0)) > 0
 	if piece.kind != PlacePiece.Kind.FIELD and piece.kind != PlacePiece.Kind.PADDY:
 		return false
 	if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, index)):
@@ -2081,6 +2084,15 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 
 func use_held(p: PlaceBase, index: int) -> void:
 	_busy_fields[index] = true
+	if held == "fish_trap":
+		var r: BackendResult = await ask(&"set_trap", {"spot": fishing_key(index), "water": water_of(p.layout.pieces[index])})
+		if r.accepted:
+			_sound(&"knock")
+			p.float_text(p.piece_nodes[index].position + Vector3(0, 1.2, 0), tr("Trap set"), Color("b8f0a0"))
+			if int(r.data.have) <= 0:
+				empty_hands()
+		_busy_fields.erase(index)
+		return
 	if p.layout.pieces[index].kind == PlacePiece.Kind.ORCHARD:
 		if held == "sickle":
 			await _pick(p, index)
@@ -2189,11 +2201,11 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed", "grill": "grilled_ayu"}
-const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill", "grill": "Charcoal grill"}
+const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari"}
+const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench"}
 const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow"}
 const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn"}
-const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
+const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
@@ -2271,6 +2283,7 @@ func _store_items(w: CatalogWindow) -> void:
 		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else "3 · %d銭" % (f.price * 3),
 			not locked and game.coins >= f.price * 3, func() -> void: _buy_item(item))
 	w.note(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."))
+	w.note(tr("Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."))
 
 
 func _buy_item(f: FarmItemData) -> void:
@@ -2280,7 +2293,10 @@ func _buy_item(f: FarmItemData) -> void:
 	_sound(&"coin")
 	close_window()
 	hold(String(f.id))
-	hud.toast(tr("%s in hand: move over growing crops.") % tr(f.display_name))
+	if f.effect == FarmItemData.Effect.TRAP:
+		hud.toast(tr("A fish trap in hand: click a fishing spot to set it."))
+	else:
+		hud.toast(tr("%s in hand: move over growing crops.") % tr(f.display_name))
 
 
 func _store_animals(w: CatalogWindow) -> void:
@@ -2498,8 +2514,24 @@ func _show_orchard(p: PlaceBase) -> void:
 			continue
 		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)
 			var water: String = water_of(piece)
+			var trap: int = MarketRules.trap_left(game, fishing_key(i))
+			var trap_node: Node3D = node.get_node_or_null("Trap") as Node3D
+			if trap >= 0 and trap_node == null:  # (the trap itself, at the pier's end, while it is set)
+				trap_node = (load("res://assets/models/items/fish_trap.glb") as PackedScene).instantiate() as Node3D
+				trap_node.name = "Trap"
+				trap_node.scale = Vector3.ONE * 2.2
+				trap_node.position = Vector3(0.0, 0.05, 1.0)
+				trap_node.rotation_degrees = Vector3(0, 0, 70)
+				node.add_child(trap_node)
+				ToonMaterials.apply(trap_node)
+			elif trap < 0 and trap_node != null:
+				trap_node.queue_free()
 			if not game.waters_open.has(water):
 				_marker(node, "lock", 1.6, "", true)
+			elif trap == 0:  # (a full trap: its catch, at any zoom: D99)
+				_marker(node, _catch_icon(water), 1.6, "", false, true)
+			elif trap > 0:
+				_marker(node, "fish_trap", 1.6, "")
 			elif MarketRules.fish_left(game, fishing_key(i), water) <= 0:
 				_marker(node, _catch_icon(water), 1.6, "")
 			else:
@@ -2763,7 +2795,7 @@ const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job",
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orchard", "animals": "Animals", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
-	"workshop:grill": "Charcoal grill", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
+	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
 
 
 func open_staff() -> void:
@@ -3002,6 +3034,21 @@ func _fishing(p: PlaceBase, index: int) -> void:
 		open_farm_store(4)  # (the Waters tab)
 		return
 	var key := fishing_key(index)
+	var trap: int = MarketRules.trap_left(game, key)
+	if trap == 0:  # (a full trap: emptied)
+		var t: BackendResult = await ask(&"empty_trap", {"spot": key})
+		if t.accepted:
+			var caught: ItemData = game.items.get(StringName(t.data.item)) as ItemData
+			_sound(&"pop")
+			var where: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
+			p.float_text(where, "+%d %s" % [int(t.data.count), tr(caught.display_name)])
+			_fly_from(p, where, String(caught.id), "storehouse", int(t.data.count))
+		return
+	if trap > 0:
+		hud.toast(tr("The trap is filling: %s left.") % OrderRings.time_text(trap))
+	if int(game.farm_items.get("fish_trap", 0)) > 0 and trap < 0 and held != "fish_trap":
+		hold("fish_trap")  # (a trap in hand: click or move over the spots to set them)
+		hud.toast(tr("A fish trap in hand: click a fishing spot to set it."))
 	var left: int = MarketRules.fish_left(game, key, water)
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))

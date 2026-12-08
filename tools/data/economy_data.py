@@ -46,6 +46,10 @@ PRODUCTS = [
     ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "fish"),
     ("carp_kabayaki", "Carp kabayaki", 72, (0.62, 0.38, 0.22), 5, "fish"),
     ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "fish"),
+    ("inari", "Inari sushi", 95, (0.86, 0.62, 0.32), 5, "fish"),           # the sushi bench's (D99)
+    ("ayu_zushi", "Ayu sushi", 80, (0.70, 0.74, 0.72), 5, "fish"),
+    ("tai_nigiri", "Sea bream nigiri", 110, (0.96, 0.66, 0.58), 7, "fish"),
+    ("norimaki", "Norimaki", 70, (0.20, 0.30, 0.22), 6, "fish"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -93,7 +97,11 @@ RECIPES = [
     ("yaki_onigiri", "grill", {"rice": 2, "soybeans": 1}, "yaki_onigiri", 120, 4),
     ("grilled_ayu", "grill", {"ayu": 2}, "grilled_ayu", 180, 4),
     ("carp_kabayaki", "grill", {"carp": 1, "soybeans": 1}, "carp_kabayaki", 240, 8),
-    ("tai_shioyaki", "grill", {"tai": 1}, "tai_shioyaki", 240, 12),   # (the animals lay and give by themselves: D97)
+    ("tai_shioyaki", "grill", {"tai": 1}, "tai_shioyaki", 240, 12),
+    ("inari", "sushi_bench", {"aburaage": 1, "rice": 2}, "inari", 180, 6),
+    ("ayu_zushi", "sushi_bench", {"ayu": 2, "rice": 2}, "ayu_zushi", 210, 6),
+    ("tai_nigiri", "sushi_bench", {"tai": 1, "rice": 2}, "tai_nigiri", 240, 12),
+    ("norimaki", "sushi_bench", {"nori": 1, "rice": 2, "daikon": 1}, "norimaki", 200, 12),   # (the animals lay and give by themselves: D97)
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),

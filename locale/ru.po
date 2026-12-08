@@ -117,6 +117,9 @@ msgstr "Корова"
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
 
@@ -266,6 +269,9 @@ msgstr "Осень"
 
 msgid "Ayu"
 msgstr "Аю"
+
+msgid "Ayu sushi"
+msgstr "Суши с аю"
 
 msgid "Azalea"
 msgstr "Азалия"
@@ -858,6 +864,12 @@ msgstr "Первый урожай"
 msgid "Fish Book"
 msgstr "Книга рыб"
 
+msgid "Fish trap"
+msgstr "Рыбная ловушка"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Ловушка: поставьте её у места рыбалки на открытой воде; через время в ней будет 3 улова этой воды."
+
 msgid "Fisher"
 msgstr "Рыбак"
 
@@ -1166,6 +1178,9 @@ msgstr "В старину, когда зажигали фонари, ночью 
 
 msgid "Inari shrine"
 msgstr "Храм Инари"
+
+msgid "Inari sushi"
+msgstr "Инари-суши"
 
 msgid "Income"
 msgstr "Доход"
@@ -1632,6 +1647,9 @@ msgstr "Нори"
 msgid "Nori onigiri"
 msgstr "Онигири с нори"
 
+msgid "Norimaki"
+msgstr "Нори-маки"
+
 msgid "Normal"
 msgstr "Обычно"
 
@@ -2016,6 +2034,9 @@ msgstr "Сохранить и выйти в меню"
 msgid "Sea bream"
 msgstr "Морской лещ"
 
+msgid "Sea bream nigiri"
+msgstr "Нигири с дорадой"
+
 msgid "Seaside"
 msgstr "приморский"
 
@@ -2253,6 +2274,9 @@ msgstr "Лето"
 msgid "Sunflower bed"
 msgstr "Клумба с подсолнухами"
 
+msgid "Sushi bench"
+msgstr "Суши-стойка"
+
 msgid "Sushi stall"
 msgstr "Прилавок суши"
 
@@ -2454,6 +2478,9 @@ msgstr "С тех пор как прекратился праздник фона
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
 
+msgid "The trap is filling: %s left."
+msgstr "Ловушка наполняется: осталось %s."
+
 msgid "The whole book"
 msgstr "Вся книга"
 
@@ -2537,6 +2564,9 @@ msgstr "Городской колодец"
 
 msgid "Townhouse"
 msgstr "Городской дом"
+
+msgid "Trap set"
+msgstr "Ловушка поставлена"
 
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"

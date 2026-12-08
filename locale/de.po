@@ -117,6 +117,9 @@ msgstr "Eine Kuh"
 msgid "A cozy farm and spirit market"
 msgstr "Ein gemütlicher Hof und ein Geistermarkt"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "Eine Reuse in der Hand: Klicke auf eine Angelstelle, um sie aufzustellen."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Ein Geschenk von %s: eine Schneelaterne zum Aufstellen (Lager)."
 
@@ -266,6 +269,9 @@ msgstr "Herbst"
 
 msgid "Ayu"
 msgstr "Ayu"
+
+msgid "Ayu sushi"
+msgstr "Ayu-Sushi"
 
 msgid "Azalea"
 msgstr "Azalee"
@@ -858,6 +864,12 @@ msgstr "Erste Ernte"
 msgid "Fish Book"
 msgstr "Fischbuch"
 
+msgid "Fish trap"
+msgstr "Reuse"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Reuse: Stell sie an eine Angelstelle eines offenen Gewässers; nach einer Weile hält sie 3 Fänge dieses Wassers."
+
 msgid "Fisher"
 msgstr "Angler"
 
@@ -1166,6 +1178,9 @@ msgstr "Früher, wenn die Laternen brannten, kamen nachts die Geister zum Markt.
 
 msgid "Inari shrine"
 msgstr "Inari-Schrein"
+
+msgid "Inari sushi"
+msgstr "Inari-Sushi"
 
 msgid "Income"
 msgstr "Einnahmen"
@@ -1632,6 +1647,9 @@ msgstr "Nori"
 msgid "Nori onigiri"
 msgstr "Nori-Onigiri"
 
+msgid "Norimaki"
+msgstr "Norimaki"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -2016,6 +2034,9 @@ msgstr "Speichern und zum Titel"
 msgid "Sea bream"
 msgstr "Seebrasse"
 
+msgid "Sea bream nigiri"
+msgstr "Meerbrassen-Nigiri"
+
 msgid "Seaside"
 msgstr "am Meer"
 
@@ -2253,6 +2274,9 @@ msgstr "Sommer"
 msgid "Sunflower bed"
 msgstr "Sonnenblumenbeet"
 
+msgid "Sushi bench"
+msgstr "Sushi-Theke"
+
 msgid "Sushi stall"
 msgstr "Sushistand"
 
@@ -2454,6 +2478,9 @@ msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Lä
 msgid "The town has one already."
 msgstr "Die Stadt hat schon eins."
 
+msgid "The trap is filling: %s left."
+msgstr "Die Reuse füllt sich: noch %s."
+
 msgid "The whole book"
 msgstr "Das ganze Buch"
 
@@ -2537,6 +2564,9 @@ msgstr "Dorfbrunnen"
 
 msgid "Townhouse"
 msgstr "Stadthaus"
+
+msgid "Trap set"
+msgstr "Reuse aufgestellt"
 
 msgid "Travellers' days (ferry)"
 msgstr "Reisetage (Fähre)"

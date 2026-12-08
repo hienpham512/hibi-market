@@ -117,6 +117,9 @@ msgstr "소 한 마리"
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
 
@@ -266,6 +269,9 @@ msgstr "가을"
 
 msgid "Ayu"
 msgstr "은어"
+
+msgid "Ayu sushi"
+msgstr "은어 초밥"
 
 msgid "Azalea"
 msgstr "진달래"
@@ -858,6 +864,12 @@ msgstr "첫 수확"
 msgid "Fish Book"
 msgstr "물고기 도감"
 
+msgid "Fish trap"
+msgstr "통발"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "통발: 열린 물가의 낚시터에 설치하면 잠시 뒤 그 물의 물고기 3마리가 들어 있어요."
+
 msgid "Fisher"
 msgstr "낚시꾼"
 
@@ -1166,6 +1178,9 @@ msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
 msgid "Inari shrine"
 msgstr "이나리 신사"
+
+msgid "Inari sushi"
+msgstr "유부초밥"
 
 msgid "Income"
 msgstr "수입"
@@ -1632,6 +1647,9 @@ msgstr "김"
 msgid "Nori onigiri"
 msgstr "김 주먹밥"
 
+msgid "Norimaki"
+msgstr "김초밥"
+
 msgid "Normal"
 msgstr "보통"
 
@@ -2016,6 +2034,9 @@ msgstr "저장하고 타이틀로"
 msgid "Sea bream"
 msgstr "도미"
 
+msgid "Sea bream nigiri"
+msgstr "도미 초밥"
+
 msgid "Seaside"
 msgstr "바닷가의"
 
@@ -2253,6 +2274,9 @@ msgstr "여름"
 msgid "Sunflower bed"
 msgstr "해바라기 화단"
 
+msgid "Sushi bench"
+msgstr "초밥대"
+
 msgid "Sushi stall"
 msgstr "초밥 노점"
 
@@ -2454,6 +2478,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
 
+msgid "The trap is filling: %s left."
+msgstr "통발이 차는 중: %s 남았어요."
+
 msgid "The whole book"
 msgstr "도감 전체"
 
@@ -2537,6 +2564,9 @@ msgstr "마을 우물"
 
 msgid "Townhouse"
 msgstr "마치야"
+
+msgid "Trap set"
+msgstr "통발 설치"
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"

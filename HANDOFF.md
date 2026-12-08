@@ -1,3 +1,6 @@
+> **8 Dec, night:** fish traps and the sushi bench (D99) on `feature/v3-traps-sushi` (on top of
+> `feature/v3-books-workshops`). `docs/progress/traps-sushi.md`.
+
 > **8 Dec, evening:** the Books (recipes, fish, harvest), the charcoal grill and its five dishes, feeding animals by
 > hovering (D98) on `feature/v3-books-workshops` (on top of `feature/v3-polish-workshops`). `docs/progress/books-grill.md`.
 

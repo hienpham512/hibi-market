@@ -117,6 +117,9 @@ msgstr "Một con bò"
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "Đang cầm lờ cá: bấm vào chỗ câu để đặt."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 
@@ -266,6 +269,9 @@ msgstr "Mùa thu"
 
 msgid "Ayu"
 msgstr "Cá ayu"
+
+msgid "Ayu sushi"
+msgstr "Sushi cá ayu"
 
 msgid "Azalea"
 msgstr "Đỗ quyên"
@@ -858,6 +864,12 @@ msgstr "Vụ thu hoạch đầu"
 msgid "Fish Book"
 msgstr "Sổ cá"
 
+msgid "Fish trap"
+msgstr "Lờ cá"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Lờ cá: đặt ở chỗ câu của vùng nước đã mở; một lúc sau sẽ có 3 con cá của vùng nước đó."
+
 msgid "Fisher"
 msgstr "Người câu cá"
 
@@ -1166,6 +1178,9 @@ msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến ch�
 
 msgid "Inari shrine"
 msgstr "Đền Inari"
+
+msgid "Inari sushi"
+msgstr "Sushi inari"
 
 msgid "Income"
 msgstr "Thu"
@@ -1632,6 +1647,9 @@ msgstr "Rong nori"
 msgid "Nori onigiri"
 msgstr "Cơm nắm rong biển"
 
+msgid "Norimaki"
+msgstr "Cơm cuộn rong biển"
+
 msgid "Normal"
 msgstr "Bình thường"
 
@@ -2016,6 +2034,9 @@ msgstr "Lưu và về màn hình chính"
 msgid "Sea bream"
 msgstr "Cá tráp"
 
+msgid "Sea bream nigiri"
+msgstr "Nigiri cá tráp"
+
 msgid "Seaside"
 msgstr "ven biển"
 
@@ -2253,6 +2274,9 @@ msgstr "Mùa hè"
 msgid "Sunflower bed"
 msgstr "Bồn hướng dương"
 
+msgid "Sushi bench"
+msgstr "Quầy sushi"
+
 msgid "Sushi stall"
 msgstr "Sạp sushi"
 
@@ -2454,6 +2478,9 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
 
+msgid "The trap is filling: %s left."
+msgstr "Lờ đang đầy dần: còn %s."
+
 msgid "The whole book"
 msgstr "Cả cuốn sổ"
 
@@ -2537,6 +2564,9 @@ msgstr "Giếng làng"
 
 msgid "Townhouse"
 msgstr "Nhà machiya"
+
+msgid "Trap set"
+msgstr "Đã đặt lờ"
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"

@@ -117,6 +117,9 @@ msgstr "Une vache"
 msgid "A cozy farm and spirit market"
 msgstr "Une ferme douillette et un marché des esprits"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "Une nasse en main : cliquez sur un coin de pêche pour la poser."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un cadeau de %s : une lanterne de neige à poser (entrepôt)."
 
@@ -266,6 +269,9 @@ msgstr "Automne"
 
 msgid "Ayu"
 msgstr "Ayu"
+
+msgid "Ayu sushi"
+msgstr "Sushi d'ayu"
 
 msgid "Azalea"
 msgstr "Azalée"
@@ -858,6 +864,12 @@ msgstr "Première récolte"
 msgid "Fish Book"
 msgstr "Livre des poissons"
 
+msgid "Fish trap"
+msgstr "Nasse"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Nasse : posez-la à un coin de pêche d'une eau ouverte ; au bout d'un moment elle contient 3 prises de cette eau."
+
 msgid "Fisher"
 msgstr "Pêcheur"
 
@@ -1166,6 +1178,9 @@ msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au mar
 
 msgid "Inari shrine"
 msgstr "Sanctuaire Inari"
+
+msgid "Inari sushi"
+msgstr "Inari sushi"
 
 msgid "Income"
 msgstr "Recettes"
@@ -1632,6 +1647,9 @@ msgstr "Nori"
 msgid "Nori onigiri"
 msgstr "Onigiri au nori"
 
+msgid "Norimaki"
+msgstr "Norimaki"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -2016,6 +2034,9 @@ msgstr "Sauvegarder et revenir au titre"
 msgid "Sea bream"
 msgstr "Dorade"
 
+msgid "Sea bream nigiri"
+msgstr "Nigiri de daurade"
+
 msgid "Seaside"
 msgstr "en bord de mer"
 
@@ -2253,6 +2274,9 @@ msgstr "Été"
 msgid "Sunflower bed"
 msgstr "Parterre de tournesols"
 
+msgid "Sushi bench"
+msgstr "Comptoir à sushis"
+
 msgid "Sushi stall"
 msgstr "Étal de sushis"
 
@@ -2454,6 +2478,9 @@ msgstr "Depuis la fin de la fête des lanternes, la ville en bas s'est tue. Les 
 msgid "The town has one already."
 msgstr "La ville en a déjà un."
 
+msgid "The trap is filling: %s left."
+msgstr "La nasse se remplit : encore %s."
+
 msgid "The whole book"
 msgstr "Le livre entier"
 
@@ -2537,6 +2564,9 @@ msgstr "Puits du bourg"
 
 msgid "Townhouse"
 msgstr "Maison de ville"
+
+msgid "Trap set"
+msgstr "Nasse posée"
 
 msgid "Travellers' days (ferry)"
 msgstr "Les jours de voyageurs (bac)"

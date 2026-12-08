@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"inari"
+workshop = &"sushi_bench"
+inputs = {"aburaage": 1, "rice": 2}
+output = &"inari"
+seconds = 180
+unlock_level = 6
+output_count = 1

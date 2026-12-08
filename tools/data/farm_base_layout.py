@@ -25,6 +25,7 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("tea_roaster", "Tea roaster", -19.0, 11.0, 0.0, 1, [f"{W}ws_tea_roaster_lv{n}.glb" for n in (1, 2, 3)]),
     ("tofu_press", "Tofu press", -10.0, 11.0, 0.0, 1, [f"{W}ws_tofu_press_lv{n}.glb" for n in (1, 2, 3)]),
     ("grill", "Charcoal grill", -37.0, 11.0, 0.0, 1, [f"{W}ws_grill_lv{n}.glb" for n in (1, 2, 3)]),  # (built at level 3: D98)
+    ("sushi_bench", "Sushi bench", 5.6, 11.0, 0.0, 1, [f"{W}ws_sushi_bench_lv{n}.glb" for n in (1, 2, 3)]),  # (level 6: D99)
     ("feed_mill", "Feed mill", -0.5, 11.0, 0.0, 1, [f"{W}ws_feed_mill_lv{n}.glb" for n in (1, 2, 3)]),  # (built at level 4: D97)
     ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
     ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),

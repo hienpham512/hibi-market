@@ -90,3 +90,22 @@ func test_books_and_the_grill() -> void:
 	assert_true(_ask(&"claim_book", {"book": "fish", "step": "all"}).accepted and game.coins == coins + Books.ALL_COINS, "the whole Fish Book")
 	assert_eq(_ask(&"claim_book", {"book": "fish", "step": "all"}).error, &"already_claimed", "once")
 	_teardown()
+
+
+func test_fish_traps_and_sushi() -> void:
+	_setup()
+	game.level = 12
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted, "the river")
+	assert_eq(_ask(&"set_trap", {"spot": "fishing:1", "water": "river"}).error, &"no_trap", "a trap is bought first")
+	assert_true(_ask(&"buy_farm_item", {"item": "fish_trap", "count": 3}).accepted, "three traps")
+	assert_true(_ask(&"set_trap", {"spot": "fishing:1", "water": "river"}).accepted, "set")
+	assert_eq(_ask(&"set_trap", {"spot": "fishing:1", "water": "river"}).error, &"trap_set", "one a spot")
+	assert_eq(_ask(&"empty_trap", {"spot": "fishing:1"}).error, &"not_ready", "filling")
+	clock.time += 20 * 60
+	var r: BackendResult = _ask(&"empty_trap", {"spot": "fishing:1"})
+	assert_true(r.accepted and int(r.data.count) == 3 and game.count(&"ayu") == 3, "three ayu")
+	assert_false(game.traps.has("fishing:1"), "the trap is used up")
+	assert_true(_ask(&"build_farm", {"id": "sushi_bench"}).accepted, "the sushi bench")
+	game.add_item(&"rice", 2)
+	assert_true(_ask(&"craft", {"workshop": "sushi_bench", "recipe": "ayu_zushi", "level": 1}).accepted, "ayu sushi")
+	_teardown()

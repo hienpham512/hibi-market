@@ -992,3 +992,21 @@ The game stays offline (the owner: "no friend visiting for now"); next from the 
 - **The store:** unbuilt workshops are offered under Tama's Workshops tab, the pens under Animals.
 
 Screenshots: `docs/screenshots/books_grill/`.
+
+## D99 — Fish traps and the sushi bench (8 Dec)
+- **Fish traps** (Hay Day's way of fishing while away): Tama sells them under Farming items, 3 for 60, from level 4.
+  - Hold one and click or move over an open water's fishing spot to set it (one a spot). The bamboo trap shows on
+    the pier.
+  - After 20 minutes it holds 3 of that water's catch (a finer one a third of the time); clicking empties it and uses
+    it up.
+  - Its catch counts for the Fish Book and today's "catch fish" task.
+- **The sushi bench (寿司台):** a sixth farm workshop, built at level 6 for 500 (lv1 to lv3 models: a cypress
+  counter, a rice tub, nigiri on a geta, stools from lv2; sign 寿).
+  - Inari sushi: aburaage + 2 rice, level 6.
+  - Ayu sushi: 2 ayu + 2 rice, level 6.
+  - Sea bream nigiri: sea bream + 2 rice, level 12.
+  - Norimaki: nori + 2 rice + daikon, level 12.
+  - They sell at the fishmonger and sushi stall. Helpers can work it.
+- The `TRAP` farm-item effect keeps traps out of the fertilizer's hover on growing crops.
+
+Screenshots: `docs/screenshots/traps_sushi/`.

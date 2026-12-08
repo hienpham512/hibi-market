@@ -117,6 +117,9 @@ msgstr "一头牛"
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
@@ -266,6 +269,9 @@ msgstr "秋"
 
 msgid "Ayu"
 msgstr "香鱼"
+
+msgid "Ayu sushi"
+msgstr "香鱼寿司"
 
 msgid "Azalea"
 msgstr "杜鹃"
@@ -858,6 +864,12 @@ msgstr "第一次收获"
 msgid "Fish Book"
 msgstr "鱼类图鉴"
 
+msgid "Fish trap"
+msgstr "鱼笼"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "鱼笼：放在已开放水域的钓鱼点，过一会儿就会装着 3 条那里的鱼。"
+
 msgid "Fisher"
 msgstr "钓鱼人"
 
@@ -1166,6 +1178,9 @@ msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
 msgid "Inari shrine"
 msgstr "稻荷神社"
+
+msgid "Inari sushi"
+msgstr "稻荷寿司"
 
 msgid "Income"
 msgstr "收入"
@@ -1632,6 +1647,9 @@ msgstr "海苔"
 msgid "Nori onigiri"
 msgstr "海苔饭团"
 
+msgid "Norimaki"
+msgstr "紫菜卷"
+
 msgid "Normal"
 msgstr "正常"
 
@@ -2016,6 +2034,9 @@ msgstr "保存并返回标题"
 msgid "Sea bream"
 msgstr "鲷鱼"
 
+msgid "Sea bream nigiri"
+msgstr "鲷鱼握寿司"
+
 msgid "Seaside"
 msgstr "海边的"
 
@@ -2253,6 +2274,9 @@ msgstr "夏"
 msgid "Sunflower bed"
 msgstr "向日葵花坛"
 
+msgid "Sushi bench"
+msgstr "寿司台"
+
 msgid "Sushi stall"
 msgstr "寿司摊"
 
@@ -2454,6 +2478,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
 
+msgid "The trap is filling: %s left."
+msgstr "鱼笼正在装鱼：还剩 %s。"
+
 msgid "The whole book"
 msgstr "整本图鉴"
 
@@ -2537,6 +2564,9 @@ msgstr "镇上的水井"
 
 msgid "Townhouse"
 msgstr "町屋"
+
+msgid "Trap set"
+msgstr "鱼笼已放好"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"

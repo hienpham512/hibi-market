@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"tai_nigiri"
+display_name = "Sea bream nigiri"
+kind = 1
+price = 110
+colour = Color(0.96, 0.66, 0.58, 1)
+xp = 7
+store = &"fish"

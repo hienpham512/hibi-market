@@ -117,6 +117,9 @@ msgstr "Una mucca"
 msgid "A cozy farm and spirit market"
 msgstr "Una fattoria accogliente e un mercato degli spiriti"
 
+msgid "A fish trap in hand: click a fishing spot to set it."
+msgstr "Una nassa in mano: clicca un punto di pesca per posarla."
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo da %s: una lanterna da neve da posare (magazzino)."
 
@@ -266,6 +269,9 @@ msgstr "Autunno"
 
 msgid "Ayu"
 msgstr "Ayu"
+
+msgid "Ayu sushi"
+msgstr "Sushi di ayu"
 
 msgid "Azalea"
 msgstr "Azalea"
@@ -858,6 +864,12 @@ msgstr "Primo raccolto"
 msgid "Fish Book"
 msgstr "Libro dei pesci"
 
+msgid "Fish trap"
+msgstr "Nassa"
+
+msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Nassa: posala in un punto di pesca di un'acqua aperta; dopo un po' conterrà 3 pesci di quell'acqua."
+
 msgid "Fisher"
 msgstr "Pescatore"
 
@@ -1166,6 +1178,9 @@ msgstr "Un tempo, quando si accendevano le lanterne, di notte gli spiriti veniva
 
 msgid "Inari shrine"
 msgstr "Santuario Inari"
+
+msgid "Inari sushi"
+msgstr "Inari sushi"
 
 msgid "Income"
 msgstr "Entrate"
@@ -1632,6 +1647,9 @@ msgstr "Nori"
 msgid "Nori onigiri"
 msgstr "Onigiri al nori"
 
+msgid "Norimaki"
+msgstr "Norimaki"
+
 msgid "Normal"
 msgstr "Normale"
 
@@ -2016,6 +2034,9 @@ msgstr "Salva e torna al titolo"
 msgid "Sea bream"
 msgstr "Orata"
 
+msgid "Sea bream nigiri"
+msgstr "Nigiri di orata"
+
 msgid "Seaside"
 msgstr "sul mare"
 
@@ -2253,6 +2274,9 @@ msgstr "Estate"
 msgid "Sunflower bed"
 msgstr "Aiuola di girasoli"
 
+msgid "Sushi bench"
+msgstr "Banco del sushi"
+
 msgid "Sushi stall"
 msgstr "Bancarella di sushi"
 
@@ -2454,6 +2478,9 @@ msgstr "Da quando la festa delle lanterne è finita, la città è diventata sile
 msgid "The town has one already."
 msgstr "La città ne ha già uno."
 
+msgid "The trap is filling: %s left."
+msgstr "La nassa si sta riempiendo: mancano %s."
+
 msgid "The whole book"
 msgstr "Il libro intero"
 
@@ -2537,6 +2564,9 @@ msgstr "Pozzo del paese"
 
 msgid "Townhouse"
 msgstr "Casa di città"
+
+msgid "Trap set"
+msgstr "Nassa posata"
 
 msgid "Travellers' days (ferry)"
 msgstr "Giorni dei viaggiatori (traghetto)"

@@ -500,6 +500,56 @@ def tai_shioyaki():
     k.blob("Lemon", (0.06, 0.06, 0.03), (0.14, 0.1, 0.04), m("Sudachi", (0.62, 0.80, 0.30)), subdiv=1)
 
 
+# --- the sushi bench's dishes and the fish trap (D99) ------------------------------------------------------------------
+
+def _geta():
+    k.box("Geta", (0.42, 0.24, 0.04), (0, 0, 0.04), m("Geta", (0.86, 0.72, 0.50)), bevel=0.01, segments=2)
+    for x in (-0.14, 0.14):
+        k.box("GetaFoot", (0.04, 0.22, 0.03), (x, 0, 0.012), m("GetaDark", (0.62, 0.48, 0.32)), bevel=0.005, segments=1)
+
+
+def _nigiri(name, x, neta):
+    k.blob(name + "Rice", (0.12, 0.07, 0.06), (x, 0, 0.09), m("Rice", WHITE), subdiv=2)
+    k.blob(name + "Neta", (0.14, 0.08, 0.03), (x, 0, 0.13), m(name + "Neta", neta), subdiv=2)
+
+
+def inari():
+    _geta()
+    for i, x in enumerate((-0.09, 0.09)):
+        k.blob(f"Pouch{i}", (0.15, 0.1, 0.1), (x, 0, 0.11), m("Aburaage", (0.86, 0.60, 0.30)), subdiv=2)
+        k.blob(f"Top{i}", (0.1, 0.07, 0.02), (x + 0.03, 0, 0.16), m("Rice", WHITE), subdiv=1)
+
+
+def ayu_zushi():
+    _geta()
+    _nigiri("Ayu1", -0.09, (0.70, 0.76, 0.74))
+    _nigiri("Ayu2", 0.09, (0.70, 0.76, 0.74))
+
+
+def tai_nigiri():
+    _geta()
+    _nigiri("Tai1", -0.09, (0.98, 0.72, 0.64))
+    _nigiri("Tai2", 0.09, (0.98, 0.72, 0.64))
+    k.blob("Gari", (0.06, 0.05, 0.02), (0.17, 0.08, 0.07), m("Gari", (0.98, 0.78, 0.76)), subdiv=1)
+
+
+def norimaki():
+    plate()
+    for i, (x, y) in enumerate(((-0.08, -0.05), (0.08, -0.05), (0.0, 0.08))):
+        k.cyl(f"Roll{i}", 0.06, 0.07, (x, y, 0.065), m("Nori", (0.18, 0.28, 0.20)), verts=16)
+        k.cyl(f"RollRice{i}", 0.048, 0.072, (x, y, 0.066), m("Rice", WHITE), verts=14)
+        k.cyl(f"RollCore{i}", 0.017, 0.074, (x, y, 0.067), m("Takuan", (0.98, 0.86, 0.36)), verts=8)
+
+
+def fish_trap():
+    """A woven bamboo fish trap (a cone basket), a rope tied to its neck."""
+    k.lathe("Trap", [(0.0, 0.0), (0.12, 0.0), (0.15, 0.08), (0.13, 0.24), (0.07, 0.34), (0.05, 0.38), (0.0, 0.38)], (0, 0, 0),
+            m("Bamboo", (0.78, 0.66, 0.40)), verts=14)
+    for z in (0.08, 0.18, 0.28):
+        k.cyl(f"Band{z}", 0.15 - z * 0.25, 0.015, (0, 0, z), m("Weave", (0.58, 0.46, 0.26)), verts=14)
+    k.cyl("Rope", 0.012, 0.3, (0.12, 0, 0.36), m("Rope", STRAW), verts=6, rot=(0, 1.0, 0))
+
+
 # --- the waters' catch (phase 7, D92) ----------------------------------------------------------------------------------
 
 def _fish(name, length, body, belly, fin, z=0.08):
@@ -553,7 +603,7 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+ITEMS = {f.__name__: f for f in (inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

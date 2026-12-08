@@ -1038,8 +1038,8 @@ def workshop(kind, level):
     """A farm workshop: lv1 an open shed with a straw roof; lv2 a plank workshop with a board roof, an open front
     and a noren; lv3 a white-walled, tiled-roof workshop with dark beams, a chimney and a noren (object-prompts B)."""
     k.reset()
-    kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92, "feed_mill": 93, "grill": 94}[kind] * 10 + level)
-    noren_tex = {"sweets_kitchen": "noren_pink", "tea_roaster": "noren_green", "tofu_press": "noren_indigo", "feed_mill": "noren_green", "grill": "noren_indigo"}[kind]
+    kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92, "feed_mill": 93, "grill": 94, "sushi_bench": 95}[kind] * 10 + level)
+    noren_tex = {"sweets_kitchen": "noren_pink", "tea_roaster": "noren_green", "tofu_press": "noren_indigo", "feed_mill": "noren_green", "grill": "noren_indigo", "sushi_bench": "noren_indigo"}[kind]
     w, d = (2.6, 2.0) if level == 1 else (3.0, 2.4) if level == 2 else (3.4, 2.7)
     if level == 1:
         footing_and_deck(kt, w, d)
@@ -1147,6 +1147,25 @@ def workshop(kind, level):
         if level == 3:
             k.box("Hood", (1.5, 0.6, 0.08), (-0.2, y0 + 0.05, 0.19 + 1.55), kt.charred, bevel=0.02, segments=1)
             k.box("Flue", (0.3, 0.3, 0.6), (-0.2, y0 + 0.05, 0.19 + 1.9), kt.charred, bevel=0.02, segments=1)
+    elif kind == "sushi_bench":  # (D99: a pale cypress counter, a round rice tub, sushi on a wooden geta, a fish on the board)
+        hinoki = k.mat("Hinoki", (0.92, 0.82, 0.62))
+        k.box("Counter", (2.0, 0.55, 0.8), (0, y0 + 0.05, 0.19 + 0.4), hinoki, bevel=0.03, segments=2)
+        k.box("CounterTop", (2.1, 0.62, 0.05), (0, y0 + 0.05, 0.19 + 0.82), kt.light, bevel=0.015, segments=1)
+        k.lathe("Hangiri", [(0.0, 0), (0.3, 0.0), (0.32, 0.12), (0.0, 0.12)], (-0.6, y0 + 0.05, 0.19 + 0.845), kt.wood, verts=18)
+        k.cyl("HangiriBand", 0.325, 0.03, (-0.6, y0 + 0.05, 0.19 + 0.9), k.mat("Copper", (0.78, 0.46, 0.30)), verts=18)
+        k.blob("SushiRice", (0.5, 0.5, 0.08), (-0.6, y0 + 0.05, 0.19 + 0.96), k.mat("Rice", (0.98, 0.97, 0.94)), subdiv=1)
+        k.box("Geta", (0.6, 0.22, 0.05), (0.2, y0 + 0.05, 0.19 + 0.88), kt.wood, bevel=0.01, segments=1)
+        for i in range(4):
+            x = 0.0 + i * 0.13
+            k.blob("Nigiri", (0.1, 0.06, 0.05), (x, y0 + 0.05, 0.19 + 0.93), k.mat("Rice", (0.98, 0.97, 0.94)), subdiv=1)
+            k.blob("Neta", (0.11, 0.065, 0.025), (x, y0 + 0.05, 0.19 + 0.965), k.mat("Tai" if i % 2 else "Tuna", (0.96, 0.66, 0.58) if i % 2 else (0.86, 0.34, 0.32)), subdiv=1)
+        k.box("Board", (0.7, 0.35, 0.04), (0.75, d / 2 - 0.45, 0.8), kt.light, bevel=0.01, segments=1)
+        k.blob("Fish", (0.42, 0.12, 0.1), (0.75, d / 2 - 0.45, 0.85), k.mat("FishBody", (0.62, 0.72, 0.74)), subdiv=2)
+        for x in (0.45, 1.05):
+            k.box("BoardLeg", (0.06, 0.3, 0.6), (x, d / 2 - 0.45, 0.5), kt.dark, bevel=0.01, segments=1)
+        if level >= 2:
+            for i in range(3):
+                k.cyl("Stool", 0.16, 0.45, (-0.6 + i * 0.6, y0 - 0.55, 0.19 + 0.225), kt.wood, verts=10)
     else:  # tofu
         k.cyl("SoyBarrel", 0.3, 0.7, (-0.7, y0 + 0.1, 0.19 + 0.35), kt.wood, verts=12)
         for z in (0.3, 0.75):
@@ -2904,7 +2923,7 @@ OBJECTS = {f.__name__: f for f in (
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set,
     tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
-for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill"):
+for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench"):
     for _lv in (1, 2, 3):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))
 

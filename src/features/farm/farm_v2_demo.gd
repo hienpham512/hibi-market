@@ -82,6 +82,28 @@ func run(on: Places, to_folder: String) -> void:
 	await _wait(0.6)
 	await _shot("v07c_grill_recipes")
 	play.hud.bubble.close()
+	# fish traps and the sushi bench (D99)
+	await play.ask(&"open_water", {"water": "river"})
+	game.farm_items["fish_trap"] = 3
+	var river := -1
+	for i: int in farm.layout.pieces.size():
+		if farm.layout.pieces[i].kind == PlacePiece.Kind.FISHING and GamePlay.water_of(farm.layout.pieces[i]) == "river":
+			river = i
+	play.hold("fish_trap")
+	await play.use_held(farm, river)
+	play.empty_hands()
+	await _view(farm, farm.piece_nodes[river].position, 0.3, 0)
+	await _wait(0.8)
+	await _shot("v07f_trap_set")
+	clock.advance(1300)
+	await _wait(0.8)
+	await _shot("v07g_trap_full")
+	await play._fishing(farm, river)
+	_log("trap emptied: ayu %d" % game.count(&"ayu"))
+	await play._build_farm(farm, farm.layout.building(&"sushi_bench"))
+	await _view(farm, Vector3(5.6, 0, 9), 0.32, 0)
+	await _wait(1.0)
+	await _shot("v07h_sushi_bench")
 	# the books (D98)
 	play.open_books(1)
 	await _wait(0.6)
