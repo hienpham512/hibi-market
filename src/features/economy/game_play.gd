@@ -2454,10 +2454,23 @@ func market_sold_out() -> bool:
 
 
 ## The market's sign at the bottom left: closed (Open market), or open with the time left (End market).
+var _lanterns: LanternStrings
+
+
 func _show_market() -> void:
 	if game.market_always_open:  # (captures: no sign)
 		return
 	var open: bool = game.market_open_at > 0
+	var market_place := places.places.get(&"market") as MarketBase
+	if open and (_lanterns == null or not is_instance_valid(_lanterns)) and market_place != null and market_place.layout != null:
+		_lanterns = LanternStrings.new()  # (lantern strings over the streets while the market is open: D106)
+		_lanterns.name = "LanternStrings"
+		_lanterns.market = market_place
+		market_place.add_child(_lanterns)
+		_lanterns.build()
+	elif not open and _lanterns != null and is_instance_valid(_lanterns):
+		_lanterns.take_down()
+		_lanterns = null
 	var sold_out: bool = open and market_sold_out() and DayRecord.total(game.today.get("sold", {})) > 0
 	if sold_out and not _sold_out_told:
 		_sold_out_told = true
