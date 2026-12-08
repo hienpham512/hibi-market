@@ -37,7 +37,7 @@ Day customers pay coins (銭); spirits pay kitsunebi (狐火) and some coins.
 ## 3. Attracting rarer customers
 > Decorations carry **attraction tags** (lantern, water, flowers, shrine, fox, cats, festive, calm, sweets, nature,
 > moon, snow) and districts have atmosphere stars; each customer likes some tags. Placing a decoration shows which
-> customers it draws; themed **decoration sets** give a strong draw (`game-flow.md` section 11).
+> customers it draws; themed **decoration sets** give a strong draw (`game-flow.md` section 12).
 
 - **Atmosphere (雰囲気)** of the area: each level shifts 2–3% of the Common share up into the higher tiers.
 - **Favourite goods in stock:** each customer has 2–3 favourites; having them in stock raises that customer's chance.

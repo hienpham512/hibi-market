@@ -56,17 +56,17 @@ func _ready() -> void:
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
 	hud.photo_pressed.connect(open_photo)
+	hud.market_pressed.connect(_market_button)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
 			goals.append(g)
 	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
 	game.happened.connect(_on_happened)
-	GameClock.period_changed.connect(_on_period)
 	_show_goals()
 
 
-## Dusk and night: the spirits come. (The day itself closes at 06:00 with its record: _check_day.)
+## Dusk and night: the spirits come (told as the market session reaches them: _session_light).
 func _on_period(period: StringName) -> void:
 	if period == &"omagatoki":
 		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
@@ -727,6 +727,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not offering.is_empty():
 		open_offer(p, offering)
 		return
+	var line: String = _line_at(p, point)
+	if not line.is_empty():  # (a customer waiting in line: serve the first one there, D102)
+		serve_line(p as MarketBase, line)
+		return
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		open_request(p, asker)
@@ -1329,34 +1333,123 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 
 # --- the market -----------------------------------------------------------------------------------------------------
 
-func open_store(p: PlaceBase, slot: BuildingSlot) -> void:
+## A stall, store or restaurant (game-flow v4 3.1–3.3, D102): its window. Stock: the shelf (used / room), each good it
+## sells with what is on the shelf and in the storehouse, its price (lower, suggested, higher) and Stock; the line
+## waiting and Serve; the upgrade.
+func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = 0) -> void:
+	var w := CatalogWindow.new()
+	w.title = "%s  ·  %s %d" % [tr(slot.display_name), tr("Level"), slot.level]
+	w.tab_width = 120.0
+	w.tabs.append(["shop", tr("Stock"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
+	open_window(w)
+	if at_tab > 0:
+		w.show_tab(at_tab)
+
+
+func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
-	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.6, 0), p.camera,
-		func(b: ActionBubble) -> void:
-			var cap: int = GameState.store_capacity(slot.level)
-			b.header("star", "%s  %d" % [tr(slot.display_name), slot.level])
-			var shelf: Dictionary = game.stock.get(store, {})
-			var pairs: Array = [["shop", "%d/%d" % [game.stock_total(slot.id), cap], UiStyle.ERROR if shelf.is_empty() else UiStyle.TEXT]]
-			for key: String in shelf:
-				pairs.append([key, "×%d" % int(shelf[key])])
-			b.amounts(pairs)
-			var any: bool = false
-			for item: ItemData in _sorted_items(-1):  # (stock from the storehouse: one tap a kind)
-				if String(item.store) != game.family_of(store) or game.count(item.id) <= 0:
-					continue
-				any = true
-				b.action(String(item.id), tr("Stock %s (%d)") % [tr(item.display_name), game.count(item.id)],
-					func() -> void: _stock(slot, item), game.stock_total(slot.id) < cap, "%d" % game.count(item.id), &"primary", 46.0)
-			if not any:
-				b.action("storehouse", tr("Nothing for this store in the storehouse: grow or make some at the farm."),
-					func() -> void: pass, false, "0", &"default", 46.0)
-			b.new_row()
-			var setting: int = int(game.prices.get(store, 0))
-			for choice: Array in [[-1, tr("Cheap"), "¥"], [0, tr("Normal"), "¥¥"], [1, tr("Dear"), "¥¥¥"]]:
-				var v: int = choice[0]
-				b.action("coin", choice[1], func() -> void: ask(&"set_price", {"store": store, "setting": v}), setting != v,
-					choice[2], &"buy" if setting == v else &"default", 38.0)
-			_upgrade_action(b, p, slot))
+	var cap: int = GameState.store_capacity(slot.level)
+	var shelf: Dictionary = game.stock.get(store, {})
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 14)
+	head.add_child(Icons.amount("shop", tr("Shelf %d/%d") % [game.stock_total(slot.id), cap], 26.0,
+		UiStyle.ERROR if shelf.is_empty() else UiPanel.TEXT))
+	var market := p as MarketBase
+	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
+	head.add_child(Icons.amount("person", tr("%d waiting") % waiting, 26.0, Color("ffd27a") if waiting > 0 else UiPanel.TEXT))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(spacer)
+	if game.sellers_at(store).is_empty() and game.market_open_at > 0:
+		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
+		serve.disabled = waiting <= 0
+		serve.pressed.connect(func() -> void: serve_line(market, store))
+		head.add_child(serve)
+	var all: Button = UiStyle.button(tr("Restock all"), 11)
+	all.pressed.connect(func() -> void: _restock_all(slot))
+	all.disabled = game.stock_total(slot.id) >= cap
+	head.add_child(all)
+	if slot.level < slot.levels.size():
+		var cost: Dictionary = GameState.upgrade_cost(slot.level)
+		var up: Button = UiStyle.button(tr("Upgrade to level %d") % (slot.level + 1) + "  %d銭" % int(cost.coins)
+			+ ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else ""), 11)
+		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox)
+		up.pressed.connect(func() -> void:
+			close_window()
+			_upgrade(p, slot))
+		head.add_child(up)
+	w.row(head)
+	var shown: int = 0
+	for item: ItemData in _sorted_items(-1):
+		if String(item.store) != game.family_of(store) or (game.count(item.id) <= 0 and int(shelf.get(String(item.id), 0)) <= 0):
+			continue
+		shown += 1
+		w.row(_stock_row(slot, item, int(shelf.get(String(item.id), 0)), cap))
+	if shown == 0:
+		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
+	else:
+		w.note(tr("Lower prices sell surely; higher prices earn more, but some customers pass them by."))
+
+
+## One good on a place's Stock tab: its picture and name, on the shelf / in the storehouse, its price with − and +,
+## and Stock (everything from the storehouse that fits).
+func _stock_row(slot: BuildingSlot, item: ItemData, on_shelf: int, cap: int) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(String(item.id))
+	pic.custom_minimum_size = Vector2(44, 44)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(210, 0)
+	row.add_child(col)
+	var name_label: Label = UiStyle.label(tr(item.display_name), 11, UiPanel.TEXT)
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(name_label)
+	var counts: Label = UiStyle.label(tr("On the shelf %d · storehouse %d") % [on_shelf, game.count(item.id)], 9, Color(UiPanel.TEXT, 0.7))
+	counts.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	col.add_child(counts)
+	var setting: int = MarketRules.price_setting(game, String(item.id))
+	var id := String(item.id)
+	var minus_sign: String = "−"
+	var plus_sign: String = "+"
+	var down: Button = UiStyle.button(minus_sign, 12)
+	down.disabled = setting <= -1
+	down.tooltip_text = tr("Lower price: sells surely")
+	down.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting - 1}))
+	row.add_child(down)
+	var price_text: String = "%d銭" % MarketRules.price_of(game, item)
+	var price: Label = UiStyle.label(price_text, 12,
+		{-1: Color("9fd88a"), 0: UiPanel.TEXT, 1: Color("ffb36a")}[setting])
+	price.custom_minimum_size = Vector2(64, 0)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	price.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	price.tooltip_text = [tr("Lower price"), tr("Suggested price"), tr("Higher price")][setting + 1]
+	price.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_child(price)
+	var up: Button = UiStyle.button(plus_sign, 12)
+	up.disabled = setting >= 1
+	up.tooltip_text = tr("Higher price: more coins, some customers pass it by")
+	up.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting + 1}))
+	row.add_child(up)
+	var stock: Button = UiStyle.button(tr("Stock"), 11)
+	stock.icon = Icons.best("shop")
+	stock.add_theme_constant_override(&"icon_max_width", 20)
+	stock.disabled = game.count(item.id) <= 0 or game.stock_total(slot.id) >= cap
+	stock.pressed.connect(func() -> void: _stock(slot, item))
+	row.add_child(stock)
+	return row
+
+
+## Every good this place sells, from the storehouse onto the shelf while there is room (game-flow 3.1).
+func _restock_all(slot: BuildingSlot) -> void:
+	for item: ItemData in _sorted_items(-1):
+		if String(item.store) == game.family_of(String(slot.id)) and game.count(item.id) > 0 \
+				and game.stock_total(slot.id) < GameState.store_capacity(slot.level):
+			await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id), "count": 99, "level": slot.level}))
+	_sound(&"pop")
 
 
 func _stock(slot: BuildingSlot, item: ItemData) -> void:
@@ -1494,12 +1587,25 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var night: bool = p.is_night()
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
 	var r: BackendResult
-	if slot.in_menu:
-		var setting: int = int(game.prices.get(String(slot.id), 0))
-		if game.stock_total(slot.id) <= 0 or randf() > MarketRules.PRICE_BUY_CHANCE[setting + 1]:
+	if slot.in_menu:  # (served at the counter, D102: they pick one or two goods from the shelf, if the price suits them)
+		var shelf: Dictionary = game.stock.get(String(slot.id), {})
+		var picks: Array = shelf.keys().filter(func(k: Variant) -> bool:
+			return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
+		if picks.is_empty():
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
+			game.tally("too_dear")
 			return
-		r = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "night": night, "spend": spend}))
+		picks.shuffle()
+		var paid_total: int = 0
+		for k: Variant in picks.slice(0, 2 if randf() < 0.4 else 1):
+			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night, "spend": spend}))
+			if one.accepted:
+				r = one
+				paid_total += int(one.data.paid)
+				game.tally_in("sold_at", String(slot.id))
+		if r == null:
+			return
+		r.data["paid"] = paid_total
 	else:
 		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level}))
 	if r.accepted and is_instance_valid(c):
@@ -1510,6 +1616,36 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
 	if r.accepted and profile != null and profile.tier != null and (profile.tier.tip_chance > 0.0 or profile.tier.gift_chance > 0.0):
 		_customer_extras(p, profile, c)
+
+
+## A customer gave up waiting in a place's line (D102): a sad face, counted for the report.
+func customer_walked_away(p: MarketBase, store: String, c: MarketCharacter) -> void:
+	p.float_text(c.position + Vector3(0, 1.7, 0), "…", Color(0.75, 0.8, 0.95))
+	game.tally("walked_away")
+	game.tally_in("walked_at", store)
+
+
+## The player serves the first in a line (D102: stage 1, before sellers): clicking a waiting customer, or Serve.
+func serve_line(p: MarketBase, store: String) -> void:
+	if p == null or p.visitors == null:
+		return
+	if not p.visitors.serve(store):
+		hud.toast(tr("Wait until the first customer reaches the counter."))
+		return
+	_sound(&"pop")
+
+
+## A customer waiting in a line near this point: the store whose line it is ("" if none).
+func _line_at(p: PlaceBase, point: Vector3) -> String:
+	var market := p as MarketBase
+	if market == null or market.visitors == null or point == Vector3.INF:
+		return ""
+	for store: Variant in market.visitors.queues:
+		for c: Variant in market.visitors.queues[store]:
+			var ch := c as MarketCharacter
+			if ch != null and is_instance_valid(ch) and Vector2(ch.position.x - point.x, ch.position.z - point.z).length() < 0.8:
+				return String(store)
+	return ""
 
 
 ## A rare customer's tip and gift (D91): the rules roll them; shown over the customer.
@@ -1643,12 +1779,15 @@ func _buy(e: Dictionary) -> void:
 # --- labels over things ------------------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_session_light()
 	_update_hover(delta)
 	_follow_held()
 	_expire_tick -= delta
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
 		_check_expired()
+		_close_armed = maxf(0.0, _close_armed - 1.0)
+		_show_market()
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 4.0
@@ -1723,7 +1862,13 @@ func _process(delta: float) -> void:
 				var emblem := node.get_node_or_null("Emblem") as Node3D
 				if emblem != null:
 					top = emblem.position.y + 2.5 * emblem.scale.y
-				_marker(node, "shop" if game.stock_total(slot.id) == 0 else "", top, "0", true)
+				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
+				if game.stock_total(slot.id) == 0:
+					_marker(node, "shop", top, "0", true)
+				elif waiting >= 2:  # (a line forming: how many wait, D102; click a waiting customer to serve)
+					_marker(node, "person", top, str(waiting), true)
+				else:
+					_marker(node, "", top, "0", true)
 		var market := p as MarketBase
 		_show_sellers(market)
 		var asking: Array = []
@@ -1997,22 +2142,153 @@ func _check_expired() -> void:
 
 # --- the day's record (game-flow.md v3 section 5) ---------------------------------------------------------------------
 
-## At 06:00 the game day closes: its record is kept and shown as a scroll (not during the tutorial: after it).
+## The market session (game-flow v4 section 3, D102): the player prepares at the farm (no time limit), then opens the
+## market; it runs 24 real minutes at most, morning to dawn (MarketRules.session_hour), customers queue and buy; it
+## ends then, or earlier with End market (one confirm; suggested when everything is sold out); the people in line
+## finish their purchase, the market report follows, and the player is back at the farm. A fresh ledger is started
+## when there is none.
 func _check_day() -> void:
-	var key: int = DayRecord.day_key(GameClock.total_minutes())
 	if game.today.is_empty():
-		game.today = DayRecord.fresh(key)
+		game.today = DayRecord.fresh(game.market_days)
 		_start_day()
+	if game.market_open_at > 0 and MarketRules.market_left(game) <= 0 and not game.tutorial_active and not _closing \
+			and not game.market_always_open:
+		await end_market(true)
+	_show_market()
+
+
+var _closing: bool = false
+var _sold_out_told: bool = false
+var _close_armed: float = 0.0
+var _period: StringName = &""
+
+
+## The session's hour on both places' light (morning at opening, dawn at 24 minutes; a quiet morning while closed),
+## and the parts of the day told as they come. Not in photo mode (it sets its own light) nor in captures.
+func _session_light() -> void:
+	if game.market_always_open or (photo != null and is_instance_valid(photo)):
 		return
-	if key > int(game.today.day) and not game.tutorial_active:
-		close_day(key)
+	var h: float = MarketRules.session_hour(game)
+	for pl: Variant in places.places.values():
+		var place_node := pl as PlaceBase
+		if place_node != null and absf(place_node.preview_hour - h) > 0.0001:
+			place_node.preview_hour = h  # (LookDev puts it on its light each frame)
+	var period: StringName = GameClock.period_at(h)
+	if period != _period:
+		if game.market_open_at > 0 and not _period.is_empty():
+			_on_period(period)
+		_period = period
 
 
-func close_day(next_day: int) -> void:
+## Sold out (game-flow 3.4): every shelf empty, and nothing in the storehouse that the open places sell.
+func market_sold_out() -> bool:
+	if not MarketRules.sold_out(game):
+		return false
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.layout == null:
+		return true
+	var families: Dictionary = {}
+	for b: BuildingSlot in market.layout.buildings:
+		if b.in_menu:
+			families[game.family_of(String(b.id))] = true
+	for item: ItemData in game.items.values():
+		if game.count(item.id) > 0 and families.has(String(item.store)):
+			return false
+	return true
+
+
+## The market's sign at the bottom left: closed (Open market), or open with the time left (End market).
+func _show_market() -> void:
+	if game.market_always_open:  # (captures: no sign)
+		return
+	var open: bool = game.market_open_at > 0
+	var sold_out: bool = open and market_sold_out() and DayRecord.total(game.today.get("sold", {})) > 0
+	if sold_out and not _sold_out_told:
+		_sold_out_told = true
+		_sound(&"chime")
+		hud.toast(tr("Everything is sold out! End the market?"))
+	var left: int = MarketRules.market_left(game)
+	var text: String
+	if not open:
+		text = tr("Market closed")
+	elif sold_out:
+		text = tr("Sold out · %s left") % _mmss(left)
+	else:
+		text = tr("Market open · %s left") % _mmss(left)
+	var fraction: float = float(left) / MarketRules.MARKET_SECONDS if open else 0.0
+	hud.set_market(open, text, sold_out or (open and left < 60), _close_armed > 0.0, fraction)
+
+
+static func _mmss(seconds: int) -> String:
+	return "%d:%02d" % [seconds / 60, seconds % 60]
+
+
+func _market_button() -> void:
+	if game.market_open_at <= 0:
+		await open_market()
+		return
+	if _close_armed <= 0.0 and not market_sold_out():  # (one confirm while goods are left)
+		_close_armed = 4.0
+		hud.toast(tr("Customers can still buy. Press again to end the market."))
+		_show_market()
+		return
+	await end_market(false)
+
+
+## The market opens (game-flow 3.2): morning; the player goes there; today's special and the fair are told.
+func open_market() -> bool:
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.layout != null and not market.layout.buildings.any(func(b: BuildingSlot) -> bool: return b.in_menu):
+		hud.toast(tr("Build a stall first: customers buy from stalls, stores and restaurants."))
+		return false
+	var r: BackendResult = await ask(&"open_market", {})
+	if not r.accepted:
+		return false
+	_sold_out_told = false
+	_sound(&"bell")
+	if places.current != &"market":
+		places.switch_to(&"market")
+	hud.toast(tr("The market is open! Customers come and queue for 24 minutes."))
+	var item: ItemData = game.items.get(StringName(String(game.today.get("special", "")))) as ItemData
+	if item != null:
+		hud.toast(tr("Today's special: %s sells for double.") % tr(item.display_name))
+	if Extras.is_fair(int(game.today.get("day", 0))):
+		hud.toast(tr("Market fair today! More customers come; sell 30 goods for the fair's prize."))
+	if MarketRules.sold_out(game):
+		hud.toast(tr("The shelves are empty: click a stall to put goods on it."))
+	_show_market()
+	return true
+
+
+## The market ends (its time is up, or the player ended it): those in line finish their purchase, everyone goes home,
+## the report is shown; then back to the farm to prepare the next one.
+func end_market(time_up: bool) -> void:
+	if _closing:
+		return
+	_closing = true
+	_close_armed = 0.0
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.visitors != null:
+		market.visitors.serve_everyone()
+		await get_tree().create_timer(0.6).timeout
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"close_market", {}))
+	if r.accepted:
+		if market != null and market.visitors != null:
+			market.visitors.send_home()
+		if not (r.data.let_go as Array).is_empty():
+			hud.toast(tr("The market ended: orders still waiting are let go (they will come again)."))
+		if time_up:
+			hud.toast(tr("Dawn: the market day is over."))
+		await close_day()
+		if places.current != &"farm":
+			places.switch_to(&"farm")
+	_closing = false
+	_show_market()
+
+
+func close_day(next_day: int = -1) -> void:
 	var yesterday: Dictionary = game.records.back() if not game.records.is_empty() else {}
-	if not game.staff.is_empty():  # (the day's wages, on its record)
-		await Backend.submit(BackendRequest.new(&"pay_wages", {}))
-	var done: Dictionary = game.close_day(next_day)
+	var done: Dictionary = game.close_day(next_day)  # (the wages for the time open are paid on closing: close_market)
 	_start_day()
 	game.save_game()
 	var scroll := DayRecordScroll.new()
@@ -3129,12 +3405,7 @@ func _open_water(water: String) -> void:
 ## A new day: its special (a good that sells for double) and, every 7th day, the market fair.
 func _start_day() -> void:
 	var day: int = int(game.today.get("day", 0))
-	game.today["special"] = Extras.special_for(game, day)
-	var item: ItemData = game.items.get(StringName(String(game.today.special))) as ItemData
-	if item != null:
-		hud.toast(tr("Today's special: %s sells for double.") % tr(item.display_name))
-	if Extras.is_fair(day):
-		hud.toast(tr("Market fair today! More customers come; sell 30 goods for the fair's prize."))
+	game.today["special"] = Extras.special_for(game, day)  # (told when the market opens: open_market)
 
 
 func _extras_tick() -> void:

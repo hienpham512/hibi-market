@@ -1,3 +1,7 @@
+> **8 Dec, evening (v4):** the owner's game flow v4 (D102). Phase 2, the market session, is on
+> `feature/v3-market-sessions` (D103): Open/End market, the 24-minute day, queues, prices per good, the stall's Stock
+> tab. `docs/progress/market-session.md`. Phases 3 (live view, front camera) and 4 (report) are next.
+
 > **8 Dec, late night:** the noodle stall and the smokehouse (D101) on `feature/v3-noodles-smokehouse` (on top of
 > `feature/v3-catch-hearts`). `docs/progress/noodles-smokehouse.md`.
 
@@ -46,6 +50,10 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **D102: game flow v4** (`docs/game-flow.md`): farm first (no time limit), then **Open market** for a session of up to
+  24 minutes; customers **queue** at stalls, stores and restaurants; tap a building for its **sales / stock / queue /
+  staff** and a **front view camera**; **End market** early or when sold out; then the market report. Phases in
+  section 18.
 - **Game flow v3 (D77) in progress on `feature/market-build`**: phase 1's build mode (D75, painted paths D80) and
   phase 0 (new game, the name, the tutorial: D81) done; `docs/progress/v3-phase0-phase1.md`. Next: the rest of phase 1
   (copy/paste), then phase 2 (orders).

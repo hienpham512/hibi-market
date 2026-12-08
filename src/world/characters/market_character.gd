@@ -100,6 +100,8 @@ var _next: int = 0
 var _wait: float = 0.0
 var _presence: float = 1.0
 var _wanted: float = 1.0
+## Going home (the market closed: D102): fades away whatever the hour.
+var leaving: bool = false
 var _blob: MeshInstance3D
 var _faces: Array[MeshInstance3D] = []
 var _blink_in: float = 0.0
@@ -379,6 +381,8 @@ func _turn_toward(direction: Vector3, delta: float) -> void:
 
 
 func _wanted_presence() -> float:
+	if leaving:
+		return 0.0
 	if shown == Shown.ALWAYS or lighting == null or lighting.current == null:
 		return 1.0
 	var night: bool = lighting.current.lantern_glow > NIGHT_GLOW

@@ -59,7 +59,7 @@ var goals_done: Array = []            # claimed goal ids
 var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
-var prices: Dictionary = {}           # store id -> -1 cheap, 0 normal, 1 dear
+var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
 var lots: Dictionary = {}             # market slot id -> town building id (what the player built there)
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
@@ -96,6 +96,9 @@ var order_slots: int = OrderRules.SLOTS
 var today: Dictionary = {}            # the day's ledger (DayRecord.fresh): income, spending, customers, orders…
 var records: Array = []               # closed days, oldest first (the last DayRecord.RECORDS_KEPT)
 var saved_at: int = 0                 # UTC of the last save (sales while away are counted from it)
+var market_open_at: int = 0           # UTC: when the market opened (0: closed). It runs MarketRules.MARKET_SECONDS at most (D102)
+var market_days: int = 0              # market days held so far (each closes with its record)
+var market_always_open: bool = false  # (not saved: captures and older demos keep the market open, as before D102)
 
 var rules: RefCounted                 # its MarketRules (registered on the Backend)
 var items: Dictionary = {}            # id -> ItemData
@@ -272,13 +275,16 @@ func tally_in(key: String, sub: String, n: int = 1) -> void:
 
 func _today() -> Dictionary:
 	if today.is_empty():
-		today = DayRecord.fresh(DayRecord.day_key(GameClock.total_minutes()) if is_inside_tree() else 0)
+		today = DayRecord.fresh(market_days)
 	return today
 
 
 ## The day closes: today's ledger goes to the records (the atmosphere measured now); a fresh one for `next_day`.
-func close_day(next_day: int) -> Dictionary:
+func close_day(next_day: int = -1) -> Dictionary:
 	var done: Dictionary = _today()
+	market_days += 1
+	if next_day < 0:
+		next_day = market_days
 	done["atmosphere"] = atmosphere
 	records.append(done)
 	if records.size() > DayRecord.RECORDS_KEPT:
@@ -354,7 +360,8 @@ func to_dict() -> Dictionary:
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
-		"order_slots": order_slots, "today": today, "records": records}
+		"order_slots": order_slots, "today": today, "records": records,
+		"market_open_at": market_open_at, "market_days": market_days}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -397,6 +404,9 @@ func from_dict(d: Dictionary) -> void:
 	orders = d.get("orders", [])
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
+	for k: Variant in prices.keys():  # (prices were set per store before D102: those go)
+		if not items.is_empty() and not items.has(StringName(k)):
+			prices.erase(k)
 	saved_at = int(d.get("saved_at", 0))
 	lots = d.get("lots", lots)
 	residents = d.get("residents", residents)
@@ -433,6 +443,13 @@ func from_dict(d: Dictionary) -> void:
 	order_slots = int(d.get("order_slots", OrderRules.SLOTS))
 	today = d.get("today", {})
 	records = d.get("records", [])
+	market_open_at = int(d.get("market_open_at", 0))
+	if d.has("market_days"):
+		market_days = int(d.market_days)
+	else:  # (a save from before market days, D102: its days are counted again from its records)
+		market_days = records.size()
+		if not today.is_empty():
+			today["day"] = market_days
 
 
 static func _ints(d: Variant) -> Dictionary:

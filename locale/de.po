@@ -33,6 +33,9 @@ msgstr "%d Päckchen · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d Teile kopiert: V zum Einfügen"
 
+msgid "%d waiting"
+msgstr "%d warten"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -285,9 +288,6 @@ msgstr "Azukibohnen"
 msgid "Back"
 msgstr "Zurück"
 
-msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "Zurück zum Markt: Öffne Bestellungen und liefere Oma Fumis Daikon, bevor ihr Ring abläuft."
-
 msgid "Bamboo"
 msgstr "Bambus"
 
@@ -393,6 +393,9 @@ msgstr "Baue 3 Attraktionen"
 msgid "Build a home"
 msgstr "Baue ein Haus"
 
+msgid "Build a stall first: customers buy from stalls, stores and restaurants."
+msgstr "Baue zuerst einen Stand: Kunden kaufen an Ständen, Läden und Restaurants."
+
 msgid "Build all blueprints"
 msgstr "Alle Pläne bauen"
 
@@ -497,9 +500,6 @@ msgstr "Amulettladen"
 
 msgid "Charm stall"
 msgstr "Amulettstand"
-
-msgid "Cheap"
-msgstr "Günstig"
 
 msgid "Cherry tree"
 msgstr "Kirschbaum"
@@ -654,6 +654,9 @@ msgstr "Seltenheit der Gäste"
 msgid "Customers"
 msgstr "Kunden"
 
+msgid "Customers can still buy. Press again to end the market."
+msgstr "Kunden können noch kaufen. Erneut drücken, um den Markt zu beenden."
+
 msgid "Customers come more often for the decorations they like."
 msgstr "Kunden kommen öfter wegen Dekorationen, die sie mögen."
 
@@ -678,6 +681,9 @@ msgstr "Daruma-Regal"
 msgid "Dawn"
 msgstr "Morgendämmerung"
 
+msgid "Dawn: the market day is over."
+msgstr "Morgengrauen: Der Markttag ist vorbei."
+
 msgid "Day"
 msgstr "Tag"
 
@@ -692,9 +698,6 @@ msgstr "Tag / Nacht-Vorschau (N)"
 
 msgid "Day customers"
 msgstr "Gäste am Tag"
-
-msgid "Dear"
-msgstr "Teuer"
 
 msgid "Deck tile"
 msgstr "Holzdiele"
@@ -774,6 +777,9 @@ msgstr "Leeres Grundstück: Was bauen wir?"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Leer. Säe auf den Feldern des Hofs und stelle dann in den Werkstätten Waren her."
 
+msgid "End market"
+msgstr "Markt beenden"
+
 msgid "Epic"
 msgstr "Episch"
 
@@ -794,6 +800,9 @@ msgstr "Alle waren da"
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Alle, die du getroffen hast, was sie mögen und wie du die seltenen triffst."
+
+msgid "Everything is sold out! End the market?"
+msgstr "Alles ausverkauft! Markt beenden?"
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Alles, was du tust, bringt Erfahrung: anbauen, herstellen, verkaufen, Aufträge."
@@ -1131,6 +1140,12 @@ msgstr "Hibi"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Gute Stimmung; bringt dem besuchten Laden Glück (Verkaufsbonus für die Nacht)"
 
+msgid "Higher price"
+msgstr "Höherer Preis"
+
+msgid "Higher price: more coins, some customers pass it by"
+msgstr "Höherer Preis: mehr Münzen, manche Kunden gehen vorbei"
+
 msgid "Hint: %s"
 msgstr "Hinweis: %s"
 
@@ -1383,6 +1398,9 @@ msgstr "Entlassen"
 msgid "Letters only, please"
 msgstr "Bitte nur Buchstaben"
 
+msgid "Level"
+msgstr "Stufe"
+
 msgid "Level %d"
 msgstr "Stufe %d"
 
@@ -1410,6 +1428,15 @@ msgstr "Lotus"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Laut, herzlich, schenkt jedem einen Daikon dazu."
 
+msgid "Lower price"
+msgstr "Niedrigerer Preis"
+
+msgid "Lower price: sells surely"
+msgstr "Niedrigerer Preis: verkauft sich sicher"
+
+msgid "Lower prices sell surely; higher prices earn more, but some customers pass them by."
+msgstr "Niedrige Preise verkaufen sich sicher; höhere bringen mehr, aber manche Kunden gehen vorbei."
+
 msgid "Lv %d"
 msgstr "St. %d"
 
@@ -1431,6 +1458,9 @@ msgstr "Ahornbaum"
 msgid "Market"
 msgstr "Markt"
 
+msgid "Market closed"
+msgstr "Markt geschlossen"
+
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Heute ist Markt-Fest! Mehr Kunden; verkaufe 30 Waren für den Preis."
 
@@ -1442,6 +1472,9 @@ msgstr "Marktstufe %d!"
 
 msgid "Market level 10"
 msgstr "Marktstufe 10"
+
+msgid "Market open · %s left"
+msgstr "Markt offen · noch %s"
 
 msgid "Masa"
 msgstr "Masa"
@@ -1683,9 +1716,6 @@ msgstr "Nori-Onigiri"
 msgid "Norimaki"
 msgstr "Norimaki"
 
-msgid "Normal"
-msgstr "Normal"
-
 msgid "Not enough money"
 msgstr "Nicht genug Geld"
 
@@ -1713,8 +1743,8 @@ msgstr "Noch nichts kopiert: C, dann über Teile ziehen"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "Noch nichts baubar (Geld oder Weg fehlt)."
 
-msgid "Nothing for this store in the storehouse: grow or make some at the farm."
-msgstr "Nichts für diesen Laden im Lager: baue oder stelle etwas auf dem Hof her."
+msgid "Nothing for this place in the storehouse: grow or make some at the farm."
+msgstr "Nichts für diesen Ort im Lager: an der Farm anbauen oder herstellen."
 
 msgid "Nothing today"
 msgstr "Heute nichts"
@@ -1758,6 +1788,9 @@ msgstr "Alter Mann, der mit den Kakibäumen spricht."
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Alter Tofumacher, jeden Tag vor dem Morgengrauen auf."
 
+msgid "On the shelf %d · storehouse %d"
+msgstr "Im Regal %d · Lager %d"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Ein Name für beide: am Markttor und am Hofschild."
 
@@ -1766,6 +1799,12 @@ msgstr "Nur wenn es regnet"
 
 msgid "Open"
 msgstr "Offen"
+
+msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "Öffne die Aufträge und liefere Oma Fumis Daikon, bevor ihr Ring abläuft."
+
+msgid "Open market"
+msgstr "Markt öffnen"
 
 msgid "Open the Customer Book"
 msgstr "Das Kundenbuch öffnen"
@@ -1905,9 +1944,6 @@ msgstr "%d Pflanzen säen"
 msgid "Plant 3 crops at the farm"
 msgstr "Säe 3 Pflanzen auf dem Hof"
 
-msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "Säe Daikon auf einem Feld und ernte ihn. (Heute wächst er in Sekunden.)"
-
 msgid "Plaster wall"
 msgstr "Putzmauer"
 
@@ -1931,6 +1967,9 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Töpferstand"
+
+msgid "Press again to end"
+msgstr "Erneut drücken zum Beenden"
 
 msgid "Profit of the day"
 msgstr "Gewinn des Tages"
@@ -1977,6 +2016,9 @@ msgstr "Erreiche Marktstufe 4"
 msgid "Reach market level 8"
 msgstr "Erreiche Marktstufe 8"
 
+msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
+msgstr "Fertig! Drücke „Markt öffnen“: Kunden kommen, stellen sich an und kaufen bis zu 24 Minuten."
+
 msgid "Recipe Book"
 msgstr "Rezeptbuch"
 
@@ -2012,6 +2054,9 @@ msgstr "Restaurants"
 
 msgid "Resting · %s"
 msgstr "Ruht · %s"
+
+msgid "Restock all"
+msgstr "Alles auffüllen"
 
 msgid "Resume"
 msgstr "Weiter"
@@ -2115,6 +2160,9 @@ msgstr "Verkäufer"
 msgid "Senbei"
 msgstr "Senbei"
 
+msgid "Serve the next"
+msgstr "Nächsten bedienen"
+
 msgid "Services"
 msgstr "Einrichtungen"
 
@@ -2142,8 +2190,8 @@ msgstr "Sie kommt zu Besuch. Ich bringe sie zuerst auf deinen Markt."
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Sie sagte immer, der See erinnert sich an jede Laterne, die je brannte."
 
-msgid "She wants daikon, and the storehouse is empty. Go to the farm."
-msgstr "Sie möchte Daikon, und das Lager ist leer. Geh zum Hof."
+msgid "Shelf %d/%d"
+msgstr "Regal %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Pst... sag niemandem, dass ich hier bin. Ich mag einfach deinen Markt."
@@ -2217,6 +2265,9 @@ msgstr "%d %s verkauft: +%d銭"
 msgid "Sold at the farm store"
 msgstr "Im Hofladen verkauft"
 
+msgid "Sold out · %s left"
+msgstr "Ausverkauft · noch %s"
+
 msgid "Something is already built here."
 msgstr "Hier steht schon etwas."
 
@@ -2274,8 +2325,8 @@ msgstr "Ruhig und geduldig, pflanzt Reis in perfekten Reihen."
 msgid "Stepping stones"
 msgstr "Trittsteine"
 
-msgid "Stock %s (%d)"
-msgstr "%s einräumen (%d)"
+msgid "Stock"
+msgstr "Bestand"
 
 msgid "Stone"
 msgstr "Stein"
@@ -2324,6 +2375,9 @@ msgstr "Erdbeeren"
 
 msgid "Street lantern"
 msgstr "Straßenlaterne"
+
+msgid "Suggested price"
+msgstr "Empfohlener Preis"
 
 msgid "Summer"
 msgstr "Sommer"
@@ -2493,6 +2547,18 @@ msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt (市): Okane-sa
 msgid "The lake"
 msgstr "Der See"
 
+msgid "The market ended: orders still waiting are let go (they will come again)."
+msgstr "Der Markt ist vorbei: Wartende Aufträge entfallen (sie kommen wieder)."
+
+msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "Der Markt ist leer. Öffne Bauen und stelle den Gemüsestand an die alte Straße beim Tor."
+
+msgid "The market is open! Customers come and queue for 24 minutes."
+msgstr "Der Markt ist offen! 24 Minuten lang kommen Kunden und stellen sich an."
+
+msgid "The market was open %d min"
+msgstr "Markt war %d Min. offen"
+
 msgid "The merchant boat"
 msgstr "Das Händlerboot"
 
@@ -2513,6 +2579,9 @@ msgstr "Der Fluss"
 
 msgid "The sea cove"
 msgstr "Die Meeresbucht"
+
+msgid "The shelves are empty: click a stall to put goods on it."
+msgstr "Die Regale sind leer: Klicke auf einen Stand, um Waren hinzulegen."
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "Das Lager ist größer: Platz für %d."
@@ -2724,6 +2793,9 @@ msgstr "Warte, bis es fertig ist, und tippe dann auf die Werkstatt zum Abholen."
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
 
+msgid "Wait until the first customer reaches the counter."
+msgstr "Warte, bis der erste Kunde an der Theke ist."
+
 msgid "Walk-in sales"
 msgstr "Verkäufe am Stand"
 
@@ -2745,11 +2817,11 @@ msgstr "Gießt und erntet die Felder, langsam."
 msgid "Welcome 2 new residents"
 msgstr "Begrüße 2 neue Bewohner"
 
-msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "Willkommen! Zuerst ein Stand. Öffne Bauen und stell den Gemüsestand an die alte Straße beim Tor."
+msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "Willkommen auf Großmutters Hof! Baue zuerst etwas an: Pflanze Daikon auf einem Feld und ernte ihn. (Heute wächst er in Sekunden.)"
 
-msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
-msgstr "Gut gemacht. Jeder Tag endet mit einer Übersicht über Ein- und Ausgaben. Der Markt gehört jetzt dir."
+msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
+msgstr "Gut gemacht! Lege Waren an deine Stände und Kunden stellen sich zum Kaufen an. Beende den Markt, wann du willst (nach 24 Minuten endet er von selbst); dann der Marktbericht und zurück zum Hof."
 
 msgid "Well-loved"
 msgstr "beliebt"
@@ -2819,6 +2891,9 @@ msgstr "Junger Koch, stolz auf seine Brühe."
 
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "Deine erste Kundin, Oma Fumi, hat eine Bestellung. Klick sie an und nimm sie an."
+
+msgid "Your goods wait in the storehouse. Now go to the market."
+msgstr "Deine Waren warten im Lager. Geh jetzt zum Markt."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Deine Großmutter machte die besten Mochi der Stadt. Du hast ihre Hände."

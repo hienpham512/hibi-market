@@ -1,12 +1,16 @@
 class_name MarketVisitors
 extends Node
-## Demo visitors for the market base (not the Milestone 2 spawn rules): every few seconds someone comes in by the gate,
-## a human by day and a spirit by night, picked by their tier's share (rarity.md section 1) with their tier's arrival
-## (CustomerRarity); they walk the street to a store, buy, and then maybe sit on a free bench or try another store
-## before leaving by the gate. Legendary guests are kept rare.
+## The market's customers: every few seconds someone comes in, a human by day and a spirit by night, picked by their
+## tier's share (rarity.md section 1) with their tier's arrival (CustomerRarity). Customers come only while the market
+## is open (game-flow v4, D102: the player opens it, for 24 minutes at most); when it closes, everyone goes home.
+## At a place that sells the player's goods (a stall, store or restaurant) they **line up in a queue** on the path in
+## front of its counter (game-flow 3.2): the first in line is served by the place's sellers on their own, or by the
+## player (clicking a waiting customer, or Serve); served, they pay and go on. Each waits only so long (their
+## patience): too slow, and they walk away with a sad face. At the town's other businesses they just drop in. Then
+## maybe a bench, maybe a second place, and off home.
 
 const MAX_VISITORS: int = 7
-const SPAWN_EVERY: Vector2 = Vector2(3.5, 8.0)
+const SPAWN_EVERY: Vector2 = Vector2(2.0, 4.5)  # (a market session is busy: D102)
 const BUY_SECONDS: Vector2 = Vector2(3.0, 5.0)
 const SIT_SECONDS: Vector2 = Vector2(6.0, 11.0)
 const SIT_CHANCE: float = 0.4
@@ -16,6 +20,20 @@ const NEAR: float = 0.12
 const SPOTS: Array[float] = [-0.6, 0.0, 0.6]
 ## How far in front of the buy spot a customer lines up before stepping to the counter.
 const APPROACH: float = 1.6
+## The queue (D102): the space between people in line, the longest line (more go elsewhere), how long they wait
+## (seconds, more for rarer customers), how long paying takes, and a seller's pace (seconds a customer, at level 1).
+const QUEUE_GAP: float = 0.9
+const MAX_QUEUE: int = 6
+const PATIENCE: Vector2 = Vector2(30.0, 45.0)
+const PAY_SECONDS: float = 1.4
+const SERVE_SECONDS: float = 6.0
+## store id -> the customers in its line, first to last.
+var queues: Dictionary = {}
+var _serve_in: Dictionary = {}  # store id -> seconds until its sellers serve the next
+## A customer walked away from a line (the game counts it): store id.
+signal walked_away(store: String, c: MarketCharacter)
+## A customer was served at a store's counter (the game sells to them): store slot, profile, character.
+signal served(slot: BuildingSlot, profile: CustomerProfile, c: MarketCharacter)
 var _footprints: Dictionary = {}  # slot id -> its building's footprint (its own x, z)
 
 var market: MarketBase
@@ -40,7 +58,11 @@ func _process(delta: float) -> void:
 	if market == null or market.layout == null:
 		return
 	_next_in -= delta
-	if _next_in <= 0.0:
+	if not is_open():
+		if not walking.is_empty():
+			send_home()
+		_next_in = 1.0
+	elif _next_in <= 0.0:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0) / _crowd()  # (atmosphere draws more)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
@@ -51,13 +73,36 @@ func _process(delta: float) -> void:
 			walking.erase(c)
 			continue
 		_advance(c, walking[c], delta)
+	_sellers_serve(delta)
+
+
+## Is this person in town as a customer now? (Strolling townsfolk can still come shopping: they step out of the
+## stroll first.)
+func _shopping(id: StringName) -> bool:
+	var c := market.present_ids.get(id) as MarketCharacter
+	return c != null and is_instance_valid(c) and walking.has(c)
+
+
+## Is the market open (customers come)? Without a game (look-dev, captures) it always is.
+func is_open() -> bool:
+	return market == null or market.game == null or MarketRules.market_open(market.game) \
+		or (market.game.tutorial_active and market.game.market_open_at > 0)  # (the tutorial's day runs on past 24 minutes)
+
+
+## The market closed: everyone still in town fades away home.
+func send_home() -> void:
+	queues.clear()
+	for c: MarketCharacter in walking.keys():
+		if is_instance_valid(c):
+			c.leaving = true
+			_leave_soon(c)
 
 
 ## How many customers walk the town at once: more residents, more customers (game-flow.md section 2).
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	return clampi(2 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
+	return clampi(5 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
 
 
 ## Rush hours and fair days bring crowds (D93).
@@ -75,7 +120,7 @@ func _crowd() -> float:
 func pick_profile(night: bool) -> CustomerProfile:
 	if not night and market != null and market.game != null and not market.game.residents.is_empty() and rng.randf() < 0.7:
 		var homes: Array = profiles.filter(func(p: CustomerProfile) -> bool:
-			return market.game.residents.has(String(p.id)) and not market.present_ids.has(p.character.id))
+			return market.game.residents.has(String(p.id)) and not _shopping(p.character.id))
 		if not homes.is_empty():
 			var home: CustomerProfile = homes[rng.randi() % homes.size()]
 			if rng.randf() < OrderRules.visit_weight(market.game, home):  # (less while away after a run-out order)
@@ -85,7 +130,7 @@ func pick_profile(night: bool) -> CustomerProfile:
 		here.append(v.profile)
 	_measure()
 	var pool: Array[CustomerProfile] = profiles.filter(func(p: CustomerProfile) -> bool:
-		return p.night == night and not here.has(p) and (market == null or not market.present_ids.has(p.character.id)))  # (each once)
+		return p.night == night and not here.has(p) and (market == null or not _shopping(p.character.id)))  # (each once)
 	var total: float = 0.0
 	var boost: float = (market.atmosphere_cached if market != null else 0) / 60.0  # (atmosphere draws rarer guests)
 	for p: CustomerProfile in pool:
@@ -145,6 +190,9 @@ func _maybe_offer(profile: CustomerProfile) -> void:
 			return
 	if rng.randf() >= OrderRules.OFFER_CHANCE or game.offers.size() >= 3:
 		return
+	var regular: bool = game.residents.has(String(profile.id))  # (special requests: regulars and rarer customers, v4 4)
+	if not regular and (profile.tier == null or int(profile.tier.tier) < 2):
+		return
 	var offer: Dictionary = OrderRules.make(game, profile, rng)
 	if not offer.is_empty():
 		game.offers[String(profile.id)] = offer
@@ -158,6 +206,10 @@ func _forget_offer(c: MarketCharacter) -> void:
 ## Someone comes in by the gate: their plan is a store (or two), maybe a bench, and the way out.
 func spawn(profile: CustomerProfile) -> MarketCharacter:
 	var data: CastCharacterData = profile.character
+	var strolling := market.present_ids.get(data.id) as MarketCharacter
+	if strolling != null and is_instance_valid(strolling) and not walking.has(strolling) and market.town_folk != null:
+		strolling.leaving = true  # (out of the stroll, into the shops)
+		market.town_folk._leave(strolling)
 	var layout: PlaceLayout = market.layout
 	var c := MarketCharacter.new()
 	c.name = "%s_%d" % [data.id, Time.get_ticks_msec()]
@@ -185,7 +237,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		var goal := Vector2(first.position.x, first.position.z)
 		for i: int in layout.walk_points.size():
 			var d: float = layout.walk_points[i].distance_to(goal)
-			if d > 8.0 and d < 26.0:
+			if d > 6.0 and d < 16.0:
 				near.append(i)
 		if not near.is_empty():
 			var w: Vector2 = layout.walk_points[near[rng.randi() % near.size()]]
@@ -224,9 +276,9 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 ## shelves (that is where the player's goods sell); otherwise any business in town.
 func _choose_store() -> BuildingSlot:
 	var layout: PlaceLayout = market.layout
-	if market.game != null and rng.randf() < 0.6:
+	if market.game != null and rng.randf() < 0.85:  # (most come to buy the player's goods: D102)
 		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
-			return b.in_menu and market.game.stock_total(b.id) > 0)
+			return b.in_menu and market.game.stock_total(b.id) > 0 and line_length(String(b.id)) < MAX_QUEUE)
 		if not stocked.is_empty():
 			return stocked[rng.randi() % stocked.size()]
 	return layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
@@ -234,6 +286,8 @@ func _choose_store() -> BuildingSlot:
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
 func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
+	if slot.in_menu and market.game != null:
+		return _join_line(slot)
 	var free: Array[int] = []
 	for i: int in SPOTS.size():
 		if not _spots_taken.has("%s:%d" % [slot.id, i]):
@@ -252,6 +306,105 @@ func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	_last = spot
 	steps.append({"act": &"buy", "face": spot - slot.front(), "seconds": rng.randf_range(BUY_SECONDS.x, BUY_SECONDS.y), "spot": key, "slot": slot})
 	return steps
+
+
+## The legs of a queue visit (D102): along the street to the front of the place, then into its line.
+func _join_line(slot: BuildingSlot) -> Array[Dictionary]:
+	var head: Vector3 = queue_spot(slot, 0)
+	var tail: Vector3 = queue_spot(slot, MAX_QUEUE)
+	var steps: Array[Dictionary] = []
+	for p: Vector2 in market.layout.path(Vector2(_last.x, _last.z), Vector2(tail.x, tail.z)):  # (along the streets)
+		steps.append({"go": Vector3(p.x, 0, p.y)})
+	_last = head + slot.front() * 0.6
+	steps.append({"queue": slot})
+	return steps
+
+
+## Where the i-th in a place's line stands: the counter's spot, then back along its front.
+func queue_spot(slot: BuildingSlot, i: int) -> Vector3:
+	return _outside(slot, slot.buy_spot(slot.level)) + slot.front() * (QUEUE_GAP * i)
+
+
+## How many wait at a place.
+func line_length(store: String) -> int:
+	return (queues.get(store, []) as Array).size()
+
+
+## The first in line is served (by the player or a seller): false if nobody is ready at the counter.
+func serve(store: String) -> bool:
+	var line: Array = queues.get(store, [])
+	if line.is_empty():
+		return false
+	var c: MarketCharacter = line[0]
+	if not is_instance_valid(c) or not walking.has(c):
+		line.pop_front()
+		return false
+	var v: Dictionary = walking[c]
+	var step: Dictionary = (v.plan as Array)[int(v.step)]
+	line.pop_front()
+	v["paying"] = PAY_SECONDS
+	c.walk(PackedVector3Array())
+	c.face_point = queue_spot(step.queue, 0) - (step.queue as BuildingSlot).front()
+	c.play_action(&"buy")
+	_reline(store)
+	served.emit(step.queue, v.profile, c)
+	if market.game != null and market.play != null:
+		market.play.customer_bought(market, step.queue, v.profile, c)
+	return true
+
+
+## Which store's line a customer is standing in ("" if none).
+func line_of(c: MarketCharacter) -> String:
+	for store: Variant in queues:
+		if (queues[store] as Array).has(c):
+			return String(store)
+	return ""
+
+
+## Everyone still in line is served (the market ends: they finish their purchase, game-flow 3.4).
+func serve_everyone() -> void:
+	for store: Variant in queues.keys():
+		while not (queues.get(store, []) as Array).is_empty():
+			if not serve(String(store)):
+				continue
+
+
+## The others step up after someone leaves the line.
+func _reline(store: String) -> void:
+	var line: Array = queues.get(store, [])
+	for i: int in line.size():
+		var c: MarketCharacter = line[i]
+		if is_instance_valid(c) and walking.has(c):
+			var step: Dictionary = (walking[c].plan as Array)[int(walking[c].step)]
+			c.walk(PackedVector3Array([queue_spot(step.queue, i)]))
+
+
+## A place's sellers serve its line on their own, faster with more and better sellers.
+func _sellers_serve(delta: float) -> void:
+	if market.game == null:
+		return
+	for store: Variant in queues:
+		var line: Array = queues[store]
+		if line.is_empty():
+			continue
+		var sellers: Array[String] = market.game.sellers_at(String(store))
+		if sellers.is_empty():
+			continue
+		_serve_in[store] = float(_serve_in.get(store, SERVE_SECONDS)) - delta
+		if float(_serve_in[store]) > 0.0 or not _at_counter(line[0]):
+			continue
+		var levels: float = 0.0
+		for who: String in sellers:
+			levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
+		_serve_in[store] = SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
+		serve(String(store))
+
+
+## Is this customer standing at the counter (first in line and arrived)?
+func _at_counter(c: MarketCharacter) -> bool:
+	if not is_instance_valid(c) or not walking.has(c):
+		return false
+	return bool(walking[c].get("ready", false))
 
 
 func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
@@ -278,7 +431,23 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 	if int(v.step) >= plan.size():
 		return
 	var step: Dictionary = plan[int(v.step)]
-	if step.has("go"):
+	if step.has("queue"):
+		var slot: BuildingSlot = step.queue
+		var line: Array = queues.get(String(slot.id), [])
+		if line.size() >= MAX_QUEUE or market.game == null or market.game.stock_total(slot.id) <= 0:
+			v.step = int(v.step) + 1  # (too long a line, or nothing left: they walk on)
+			_start_step(c, v)
+			return
+		line.append(c)
+		queues[String(slot.id)] = line
+		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
+		v["patience"] = rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier
+		v["ready"] = false
+		v.erase("paying")
+		c.stop_action()
+		c.face_point = Vector3.INF
+		c.walk(PackedVector3Array([queue_spot(slot, line.size() - 1)]))
+	elif step.has("go"):
 		c.stop_action()
 		c.face_point = Vector3.INF
 		c.walk(PackedVector3Array([step.go]))
@@ -288,6 +457,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.play_action(step.act)
 		v.wait = float(step.seconds)
 	elif step.has("gone"):
+		_drop_from_lines(c)
 		_forget_offer(c)
 		market.present_ids.erase((walking[c].profile as CustomerProfile).character.id)
 		walking.erase(c)
@@ -303,7 +473,9 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 		return
 	var step: Dictionary = plan[int(v.step)]
 	var done: bool = false
-	if step.has("go"):
+	if step.has("queue"):
+		done = _wait_in_line(c, v, step.queue, delta)
+	elif step.has("go"):
 		var to: Vector3 = step.go
 		done = Vector2(c.position.x - to.x, c.position.z - to.z).length() <= NEAR
 	elif step.has("act"):
@@ -322,10 +494,40 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 		_start_step(c, v)
 
 
+## A customer in a line: steps up, waits at the counter, pays when served; walks away when out of patience (or when
+## the place has nothing left). True when done here.
+func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta: float) -> bool:
+	if v.has("paying"):
+		v.paying = float(v.paying) - delta
+		return float(v.paying) <= 0.0
+	var store := String(slot.id)
+	var line: Array = queues.get(store, [])
+	var i: int = line.find(c)
+	if i < 0:
+		return true
+	var spot: Vector3 = queue_spot(slot, i)
+	var here: bool = Vector2(c.position.x - spot.x, c.position.z - spot.z).length() <= NEAR * 2.0
+	if here:
+		c.face_point = spot - slot.front()
+	v.ready = here and i == 0
+	v.patience = float(v.patience) - delta
+	var empty: bool = market.game != null and market.game.stock_total(slot.id) <= 0
+	if float(v.patience) <= 0.0 or (empty and here):
+		line.remove_at(i)
+		_reline(store)
+		c.play_action(&"cry")
+		walked_away.emit(store, c)
+		if market.play != null:
+			market.play.customer_walked_away(market, store, c)
+		return true
+	return false
+
+
 ## Gone with the time of day (a spirit at dawn, a human at dusk): leaves after fading out.
 func _leave_soon(c: MarketCharacter) -> void:
 	if not walking.has(c):
 		return
+	_drop_from_lines(c)
 	for bench: PlacePiece in _benches_taken.keys():
 		if _benches_taken[bench] == c:
 			_benches_taken.erase(bench)
@@ -338,6 +540,14 @@ func _leave_soon(c: MarketCharacter) -> void:
 	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
 		if is_instance_valid(c):
 			c.queue_free())
+
+
+func _drop_from_lines(c: MarketCharacter) -> void:
+	for store: Variant in queues:
+		var line: Array = queues[store]
+		if line.has(c):
+			line.erase(c)
+			_reline(String(store))
 
 
 ## The tier's look and arrival on a customer (rarity Phase B).

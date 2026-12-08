@@ -189,6 +189,7 @@ func _stats() -> Control:
 	if served.is_empty():
 		tiers.add_child(UiStyle.label(str(0), 10, UiPanel.TEXT))
 	grid.add_child(tiers)
+	grid.add_child(_stat("clock", tr("The market was open %d min") % int(record.get("open_minutes", 0))))
 	grid.add_child(_stat("orders", tr("Orders: %d delivered, %d ran out") % [int(record.get("delivered", 0)), int(record.get("expired", 0))]))
 	grid.add_child(_stat("heart", tr("Hearts: +%d / −%d") % [int(record.get("hearts_won", 0)), int(record.get("hearts_lost", 0))]))
 	var best: String = DayRecord.best_seller(record)

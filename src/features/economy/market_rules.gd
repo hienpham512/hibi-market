@@ -9,6 +9,7 @@ extends RefCounted
 ##   collect {workshop}               once done: the product into the storehouse, XP
 ##   stock {store, item, count}       storehouse to a market store's shelf (its kind of goods, its space)
 ##   sell {store, item, night, spend} a customer buys one: coins by day, kitsunebi at night, XP
+##   set_price {item, setting}        a good's price: lower, suggested, higher (D102)
 ##   tip {spend, night}               a customer at one of the town's other businesses: a small sum
 ##   upgrade {key, level, max}        coins (and kitsunebi from level 2) for the next level
 ##   buy_decor {model, cost}          a decoration or stall into the player's inventory
@@ -26,6 +27,9 @@ extends RefCounted
 ##   decline_order {who}              "not today": the offer goes, nothing lost
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
 ##   expire_orders {}                 run-out orders: the customer loses a heart and comes less for a while
+##   open_market {}                   the market day starts: customers come for MARKET_SECONDS at most (D102)
+##   close_market {}                  the market day ends (early, or when its time is up): wages for the time open,
+##                                    orders still waiting are let go without a lost heart; the day's record follows
 
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
@@ -44,6 +48,9 @@ const ANIMALS: Dictionary = {
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
 const OPEN_PLOTS: int = 12
 const LAND_BLOCKS: Array = [[150, 2], [320, 4], [600, 6]]
+## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
+## closes with its record; the player may close it earlier.
+const MARKET_SECONDS: int = 1440
 ## And to whether a customer buys at all.
 const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
 
@@ -57,7 +64,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -250,7 +257,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 		shelf.erase(key)
 	game.stock[store] = shelf
 	var night: bool = bool(r.payload.get("night", false))
-	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[int(game.prices.get(store, 0)) + 1]
+	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1]
 	var paid: int
 	if night:
 		paid = maxi(1, int(round(item.fox_price() * spend)))
@@ -383,13 +390,28 @@ func _fill_order(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## A good's price (game-flow v4 3.1, D102): -1 lower (sells surely), 0 the suggested price, +1 higher (more coins,
+## some customers pass it by). Set per good; everywhere it is sold.
 func _set_price(r: BackendRequest) -> BackendResult:
-	var store := String(r.payload.get("store", ""))
+	var item := String(r.payload.get("item", ""))
 	var setting: int = clampi(int(r.payload.get("setting", 0)), -1, 1)
-	if store.is_empty():
+	if not game.items.has(StringName(item)):
 		return _no(&"bad_request")
-	game.prices[store] = setting
+	if setting == 0:
+		game.prices.erase(item)
+	else:
+		game.prices[item] = setting
 	return _ok()
+
+
+## A good's price setting (-1, 0, +1).
+static func price_setting(state: GameState, item: String) -> int:
+	return clampi(int(state.prices.get(item, 0)), -1, 1)
+
+
+## What a good sells for at its setting (coins, before a customer's tier).
+static func price_of(state: GameState, item: ItemData) -> int:
+	return maxi(1, int(round(item.price * PRICE_FACTOR[price_setting(state, String(item.id)) + 1])))
 
 
 ## While the game was closed: each stocked store sold one good every AWAY_SALE_SECONDS (at most AWAY_MAX_SECONDS
@@ -401,7 +423,11 @@ const AWAY_MAX_SECONDS: int = 8 * 3600
 func _away_sales(_r: BackendRequest) -> BackendResult:
 	if game.saved_at <= 0:
 		return _no(&"bad_request")
-	var away: int = clampi(game.now() - game.saved_at, 0, AWAY_MAX_SECONDS)
+	var away: int = 0  # (only while the market was open: D102)
+	if game.market_open_at > 0:
+		var from: int = maxi(game.saved_at, game.market_open_at)
+		var to: int = mini(game.now(), game.market_open_at + MARKET_SECONDS)
+		away = clampi(to - from, 0, AWAY_MAX_SECONDS)
 	game.saved_at = game.now()
 	var sold: int = 0
 	var earned: int = 0
@@ -420,7 +446,7 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 				shelf.erase(key)
 			n -= take
 			sold += take
-			earned += int(round(item.price * PRICE_FACTOR[int(game.prices.get(store, 0)) + 1])) * take
+			earned += price_of(game, item) * take
 		game.stock[store] = shelf
 	game.coins += earned
 	game.earn("sales", earned)
@@ -430,6 +456,86 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 		game.record(&"sell", sold)
 	var out := _ok()
 	out.data = {"seconds": away, "sold": sold, "earned": earned}
+	return out
+
+
+## Is the market open now (and its time not yet up)?
+static func market_open(state: GameState) -> bool:
+	if state.market_always_open:
+		return true
+	return state.market_open_at > 0 and state.now() < state.market_open_at + MARKET_SECONDS
+
+
+## Seconds left in the market day (0 when closed or up).
+static func market_left(state: GameState) -> int:
+	if state.market_open_at <= 0:
+		return 0
+	return maxi(0, state.market_open_at + MARKET_SECONDS - state.now())
+
+
+## The hour the market session has reached (game-flow 3.2): opened in the morning, ōmagatoki about minute 14, night
+## (spirits) until about minute 22, dawn at 24 minutes. A quiet CLOSED_HOUR while the market is closed (the farm has
+## no time limit). SESSION_HOURS: [real minute, hour] keyframes (hours past 24 wrap).
+const SESSION_HOURS: Array = [[0.0, 7.5], [13.5, 18.0], [15.0, 19.5], [22.0, 28.5], [24.0, 30.5]]
+const CLOSED_HOUR: float = 10.0
+
+
+static func session_hour(state: GameState) -> float:
+	if state.market_open_at <= 0:
+		return CLOSED_HOUR
+	var minute: float = clampf(float(state.now() - state.market_open_at), 0.0, float(MARKET_SECONDS)) / 60.0
+	return hour_at_minute(minute)
+
+
+static func hour_at_minute(minute: float) -> float:
+	for i: int in range(1, SESSION_HOURS.size()):
+		var a: Array = SESSION_HOURS[i - 1]
+		var b: Array = SESSION_HOURS[i]
+		if minute <= float(b[0]):
+			var t: float = (minute - float(a[0])) / (float(b[0]) - float(a[0]))
+			return fposmod(lerpf(float(a[1]), float(b[1]), t), 24.0)
+	return fposmod(float(SESSION_HOURS.back()[1]), 24.0)
+
+
+## Is every stocked store's shelf empty? (Then the player may want to close: D102.)
+static func sold_out(state: GameState) -> bool:
+	for store: Variant in state.stock:
+		if not (state.stock[store] as Dictionary).is_empty():
+			return false
+	return true
+
+
+func _open_market(_r: BackendRequest) -> BackendResult:
+	if game.market_open_at > 0:
+		return _no(&"already_open")
+	game.market_open_at = game.now()
+	game.record(&"market_open")
+	var out := _ok()
+	out.data = {"seconds": MARKET_SECONDS, "day": int(game.today.get("day", game.market_days))}
+	return out
+
+
+## The market day ends: the staff are paid for the time it was open (a full day's wage for 24 minutes), the offers
+## go and orders still waiting are let go (they come back another day; no heart lost).
+func _close_market(_r: BackendRequest) -> BackendResult:
+	if game.market_open_at <= 0:
+		return _no(&"closed")
+	var seconds: int = clampi(game.now() - game.market_open_at, 0, MARKET_SECONDS)
+	var due: int = int(ceil(game.wages() * float(seconds) / MARKET_SECONDS))
+	var paid: int = mini(due, game.coins)
+	game.coins -= paid
+	if paid > 0:
+		game.spend("wages", paid)
+	var waiting: Array = []
+	for o: Variant in game.taken:
+		waiting.append(String((o as Dictionary).who))
+	game.taken.clear()
+	game.offers.clear()
+	game.market_open_at = 0
+	game.tally("open_minutes", int(ceil(seconds / 60.0)))
+	game.tally("let_go", waiting.size())
+	var out := _ok()
+	out.data = {"seconds": seconds, "wages": paid, "let_go": waiting}
 	return out
 
 

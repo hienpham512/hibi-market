@@ -3,22 +3,23 @@ extends Node
 ## The tutorial (game-flow.md v3 section 0.4): Village head Kuroda guides the first steps from a small bubble with his
 ## portrait and a few words; a glowing ring shows the button or the place to use; each step ends when it is really
 ## done (polled), never by reading. Crops and workshops finish in seconds while it runs (GameState.tutorial_active).
-## Steps: build the vegetable stall by the gate · Grandma Fumi's first order · go to the farm · plant and harvest daikon
-## · make mochi · back to the market, deliver · a second order and a level up (a first decoration as a gift) · the
-## first day's end. Its orders are real ones (take, patience ring, deliver: phase 2) with a long time; the farm store
+## Steps (the farm first, then the market: D102): plant and harvest daikon · make mochi · go to the market · build the
+## vegetable stall by the gate · open the market · Grandma Fumi's first order · deliver it · a second order and a level
+## up (a first decoration as a gift) · stock the stalls, close the market, the day's record. Its orders are real ones (take, patience ring, deliver: phase 2) with a long time; the farm store
 ## comes with phase 4 (until then seeds are paid when planting).
 
 signal finished
 
 const STEPS: Array[String] = [
-	"Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
-	"Your first customer: Grandma Fumi has an order. Click her, then Take it.",  # i18n
-	"She wants daikon, and the storehouse is empty. Go to the farm.",  # i18n
-	"Plant daikon in a field, then harvest it. (Today it grows in seconds.)",  # i18n
+	"Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)",  # i18n
 	"Now a good: put rice in the sweets kitchen and collect the mochi.",  # i18n
-	"Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out.",  # i18n
+	"Your goods wait in the storehouse. Now go to the market.",  # i18n
+	"The market is empty. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
+	"Ready! Press Open market: customers come, queue and buy for up to 24 minutes.",  # i18n
+	"Your first customer: Grandma Fumi has an order. Click her, then Take it.",  # i18n
+	"Open Orders and deliver Grandma Fumi's daikon before her ring runs out.",  # i18n
 	"Hana has an order too: mochi. Take it, then deliver it.",  # i18n
-	"Well done. Each day ends with a record of what came in and what went out. The market is yours now.",  # i18n
+	"Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm.",  # i18n
 ]
 
 var places: Places
@@ -109,9 +110,9 @@ func _show() -> void:
 	_count.text = "%d / %d" % [step + 1, STEPS.size()]
 	_next.visible = step == STEPS.size() - 1
 	match step:
-		1:
+		5:
 			_ask_for("c04_fumi", "daikon", 3)
-		6:
+		7:
 			_ask_for("c01_hana", "mochi", 1)
 
 
@@ -161,20 +162,22 @@ func _process(delta: float) -> void:
 func _done() -> bool:
 	match step:
 		0:
+			return game.count(&"daikon") >= 3
+		1:
+			return game.count(&"mochi") >= 1
+		2:
+			return places.current == &"market"
+		3:
 			for p: Variant in game.market_pieces:
 				if String(p.id) == "vegetable_stall" and not bool(p.get("bp", false)):
 					return true
-		1:
-			return _taken("c04_fumi")
-		2:
-			return places.current == &"farm"
-		3:
-			return game.count(&"daikon") >= 3
 		4:
-			return game.count(&"mochi") >= 1
+			return game.market_open_at > 0
 		5:
-			return not _taken("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0
+			return _taken("c04_fumi")
 		6:
+			return not _taken("c04_fumi") and int(game.hearts.get("c04_fumi", 0)) > 0
+		7:
 			if not _taken("c01_hana") and int(game.hearts.get("c01_hana", 0)) > 0:
 				if game.level < 2:
 					game.add_xp(GameState.xp_for(game.level))  # (the first level up: its card shows what opens next)
@@ -188,7 +191,7 @@ func _done() -> bool:
 func _keep_customer() -> void:
 	for asked: Variant in _orders:
 		_offer(String(asked))
-	var who: String = "c04_fumi" if step == 1 else ("c01_hana" if step == 6 and not _taken("c01_hana") else "")
+	var who: String = "c04_fumi" if step == 5 else ("c01_hana" if step == 7 and not _taken("c01_hana") else "")
 	var market := places.places.get(&"market") as MarketBase
 	if who.is_empty() or market == null or market.visitors == null or places.current != &"market":
 		return
@@ -205,27 +208,34 @@ func _point() -> void:
 	var hud: GameHud = play.hud
 	match step:
 		0:
-			if play.builder == null or not play.builder.active:
-				target = hud._dock.get("build") as Control
-		1, 5, 6:
-			if (step == 5 and places.current != &"market"):
+			if places.current != &"farm":
+				target = _switch_button(&"farm")
+			else:
+				world = _first_field()
+		1:
+			var farm := places.places.get(&"farm") as FarmBase
+			world = farm.building_nodes.get(&"sweets_kitchen") as Node3D if farm != null else null
+		2:
+			target = _switch_button(&"market")
+		3:
+			if places.current != &"market":
 				target = _switch_button(&"market")
-			elif step == 5 or (step == 6 and _taken("c01_hana")):
+			elif play.builder == null or not play.builder.active:
+				target = hud._dock.get("build") as Control
+		4:
+			target = hud.market_button()
+		5, 6, 7:
+			if places.current != &"market":
+				target = _switch_button(&"market")
+			elif step == 6 or (step == 7 and _taken("c01_hana")):
 				target = hud._dock.get("orders") as Control  # (deliver from the orders)
 			else:
 				var market := places.places.get(&"market") as MarketBase
-				var who: String = "c01_hana" if step == 6 else "c04_fumi"
+				var who: String = "c01_hana" if step == 7 else "c04_fumi"
 				world = market.present_ids.get(StringName(who)) as Node3D if market != null else null
 				if world == null or not is_instance_valid(world):
 					target = hud._dock.get("orders") as Control
 					world = null
-		2:
-			target = _switch_button(&"farm")
-		3:
-			world = _first_field()
-		4:
-			var farm := places.places.get(&"farm") as FarmBase
-			world = farm.building_nodes.get(&"sweets_kitchen") as Node3D if farm != null else null
 	_ring.visible = target != null and is_instance_valid(target) and target.is_visible_in_tree()
 	if _ring.visible:
 		var r: Rect2 = target.get_global_rect().grow(8.0)

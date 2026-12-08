@@ -1045,3 +1045,65 @@ Screenshots: `docs/screenshots/catch_photo/`.
   pictures.
 
 Screenshots: `docs/screenshots/noodles_smokehouse/`.
+
+## D102 — Game flow v4: prepare at the farm, then a market session of up to 24 minutes; queues; the building live view (8 Dec)
+The owner: a new player enters the farm first, makes goods, then opens the market. The market runs at most 24
+minutes and then sends the report; the player can play the full 24 minutes or end it early, and can end it when
+everything is out of stock. While it runs, NPCs come and buy goods from the stalls, restaurants and stores, lining up
+in front of a stall until their turn. Tapping a stall, restaurant or store shows its flow (sales history) and a front
+view camera of it. `docs/game-flow.md` v4: section 2 (the loop), 3 (the market session: stocking, prices, queues,
+serving, restocking, the live view and front camera, ending early or sold out), 4 (special requests now come from
+regulars and rarer customers during the session), 6 (the market report), tutorial starts at the farm, phases in 18.
+The farm has no time limit; one market opening = one market day. (Owner, written by Claude in chat.)
+
+## D103 — Phase 2 of game flow v4: the market session, as built (8 Dec)
+- **Open market / End market:** a sign at the bottom left with a ring that empties as the 24 minutes run.
+  - `MarketRules.open_market` and `close_market` are requests; `GameState.market_open_at` is saved, so an open market
+    stays open over a reload.
+  - One market opening is one market day: `market_days` counts them, and the report's day number follows it. Older
+    saves count their days from their records.
+  - **End market** asks once ("Press again to end") while goods are left, and goes straight through when sold out.
+  - The people in line are served first. Then everyone goes home, the report is shown, and the player is back at
+    the farm.
+- **Sold out** (game-flow 3.4) means every shelf is empty and the storehouse holds nothing the open places sell. A
+  chime and a toast suggest ending; the sign glows.
+- **The session's clock drives the day** at both places: `MarketRules.session_hour` uses keyframes of
+  [real minute, hour]:
+  - morning 7:30 at opening;
+  - ōmagatoki at about minute 14;
+  - night (spirits) from about minute 15 to minute 22;
+  - dawn at minute 24.
+
+  While closed, both places rest at a quiet 10:00 (the farm has no time limit). The light is set through
+  `LookDev.preview_hour`. Photo mode still sets its own light.
+- **Customers only while open.** Away sales count only the time the market was open while the game was closed.
+- **Queues** (game-flow 3.2) at every place that sells the player's goods (`MarketVisitors`):
+  - Customers line up 0.9 m apart on the path in front of the counter, at most 6 to a line. If a line is full, they
+    go elsewhere.
+  - The first in line is served by the place's sellers on their own. Pace: 6 s a customer for one level-1 seller,
+    faster with more and better sellers.
+  - Without a seller (stage 1), the player serves by clicking a waiting customer or with **Serve the next** in the
+    stall window.
+  - A served customer picks 1–2 goods whose price suits them, pays, and goes on.
+  - Patience is 30–45 s, plus 6 s per tier. Out of patience, or when the shelf runs empty, a customer walks away with
+    a sad face. Walk-aways are counted for the report.
+  - A marker over a stall shows how many wait once a line forms.
+- **Prices per good** (game-flow 3.1): lower (×0.8, always bought), suggested, or higher (×1.3, bought 70% of the
+  time). `set_price {item, setting}`. Old per-store settings are dropped on load.
+- **The stall window** replaces the stall's bubble. Its Stock tab shows:
+  - shelf used / room, and how many wait;
+  - Serve the next, Restock all, and Upgrade;
+  - one row per good it sells: on the shelf and in the storehouse, its price with − and +, and Stock.
+
+  Phase 3 adds the Sales, Queue, Staff and Front view tabs here.
+- **Special requests** now come only from regulars (residents) and rarer customers (Rare and above), as in v4
+  section 4.
+- **When the market ends,** orders still waiting are let go without losing a heart. Wages are paid for the time
+  open (a full day's wage for 24 minutes).
+- **Captures and older demos** run with `GameState.market_always_open`, so they behave as before.
+- More customers come during a session: one every 2–4.5 s, up to 5 + residents at once. Strolling townsfolk step out
+  of their stroll to come shopping (they were using up every face before).
+- **The tutorial** now starts at the farm (v4 section 0) with an Open market step. Its full v4 version, with the
+  stock, live-view and End market steps, comes with phase 0.
+
+Screenshots: `docs/screenshots/market_session/`.

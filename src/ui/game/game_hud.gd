@@ -15,6 +15,8 @@ signal staff_pressed
 signal today_pressed
 signal menu_pressed
 signal photo_pressed
+## The market's sign: open the market, or close it (D102).
+signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
 
@@ -48,6 +50,11 @@ var overlay_open: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
 ## whoever opens them (the owner, 8 Dec: one pop-up at a time).
 var closers: Array[Callable] = []
+var _market_sign: UiPanel
+var _market_text: Label
+var _market_button: Button
+var _market_ring: TimeRing
+var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
 
@@ -234,6 +241,33 @@ func _ready() -> void:
 	_goals.add_theme_constant_override(&"separation", 6)
 	col.add_child(_goals)
 	_goals_card.visible = false
+	# --- bottom left: the market's sign (D102): closed → "Open the market"; open → the time left, "Close the market"
+	_market_sign = UiPanel.make(&"tag", Vector4(12, 8, 12, 8))
+	_market_sign.anchor_top = 1.0
+	_market_sign.anchor_bottom = 1.0
+	_market_sign.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_market_sign.offset_left = 14
+	_market_sign.offset_bottom = -16
+	add_child(_market_sign)
+	var sign_col := VBoxContainer.new()
+	sign_col.add_theme_constant_override(&"separation", 6)
+	_market_sign.add_child(sign_col)
+	var sign_row := HBoxContainer.new()
+	sign_row.add_theme_constant_override(&"separation", 8)
+	sign_col.add_child(sign_row)
+	_market_ring = TimeRing.new()  # (the time left, a ring that empties: game-flow 3.2)
+	_market_ring.custom_minimum_size = Vector2(30, 30)
+	sign_row.add_child(_market_ring)
+	_market_text = UiStyle.label("", 11, UiPanel.TEXT)
+	_market_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_market_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sign_row.add_child(_market_text)
+	_market_button = UiStyle.night_button(tr("Open market"), 12)
+	_market_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_market_button.custom_minimum_size = Vector2(190, 38)
+	_market_button.pressed.connect(func() -> void: market_pressed.emit())
+	sign_col.add_child(_market_button)
+	_market_sign.visible = false
 	bubble = ActionBubble.new()
 	add_child(bubble)
 	panel = ActionPanel.new()
@@ -332,6 +366,32 @@ func set_today(entries: Array) -> void:
 		var a: HBoxContainer = Icons.amount(String(e[0]), String(e[1]), 22.0, UiPanel.TEXT)
 		_today_row.add_child(a)
 	_today.visible = not entries.is_empty()
+
+
+## The market's sign: open or closed, its words, whether it glows (sold out, nearly over), whether a second press closes.
+func set_market(open: bool, text: String, glow: bool, armed: bool, fraction: float = 0.0) -> void:
+	if _market_sign == null:
+		return
+	_market_sign.visible = true
+	var key: String = "%s|%s|%s|%s|%.3f" % [open, text, glow, armed, fraction]
+	if key == _market_key:
+		return
+	_market_key = key
+	_market_text.text = text
+	_market_ring.fraction = fraction
+	_market_ring.lit = open
+	_market_ring.queue_redraw()
+	if not open:
+		_market_button.text = tr("Open market")
+	else:
+		_market_button.text = tr("Press again to end") if armed else tr("End market")
+	_market_button.modulate = Color(1.0, 0.86, 0.55) if glow or not open else Color.WHITE
+	_market_text.add_theme_color_override(&"font_color", Color("ffd27a") if glow else UiPanel.TEXT)
+
+
+## The market sign's button (the tutorial points at it).
+func market_button() -> Control:
+	return _market_button
 
 
 func set_weather(text: String) -> void:
@@ -469,3 +529,18 @@ func fly(icon_id: String, from: Vector2, to: String, count: int = 3) -> void:
 		t.tween_property(pic, ^"position", target - Vector2(15, 15), 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		t.parallel().tween_property(pic, ^"scale", Vector2(0.7, 0.7), 0.45)
 		t.tween_callback(pic.queue_free)
+
+
+## The market session's clock ring (D102): a warm ring that empties as the 24 minutes run; a lantern dot when closed.
+class TimeRing extends Control:
+	var fraction: float = 0.0
+	var lit: bool = false
+
+	func _draw() -> void:
+		var c: Vector2 = size / 2.0
+		var r: float = minf(size.x, size.y) / 2.0 - 3.0
+		draw_arc(c, r, 0.0, TAU, 40, Color(1, 1, 1, 0.18), 4.0, true)
+		if lit:
+			draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * clampf(fraction, 0.0, 1.0), 40,
+				Color("ffd27a") if fraction > 0.1 else Color("ff8a6a"), 4.0, true)
+		draw_circle(c, r * 0.42, Color("ffd27a") if lit else Color(1, 1, 1, 0.35))

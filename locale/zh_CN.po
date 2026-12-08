@@ -33,6 +33,9 @@ msgstr "%d 包 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
 
+msgid "%d waiting"
+msgstr "%d人排队"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -285,9 +288,6 @@ msgstr "红豆"
 msgid "Back"
 msgstr "返回"
 
-msgid "Back to the market: open Orders and deliver Grandma Fumi's daikon before her ring runs out."
-msgstr "回市集，打开\"订单\"，在圆环走完前把萝卜交给阿文奶奶。"
-
 msgid "Bamboo"
 msgstr "竹子"
 
@@ -393,6 +393,9 @@ msgstr "建造 3 个游乐摊"
 msgid "Build a home"
 msgstr "建一座房子"
 
+msgid "Build a stall first: customers buy from stalls, stores and restaurants."
+msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
+
 msgid "Build all blueprints"
 msgstr "建造所有蓝图"
 
@@ -497,9 +500,6 @@ msgstr "护身符店"
 
 msgid "Charm stall"
 msgstr "护身符摊"
-
-msgid "Cheap"
-msgstr "便宜"
 
 msgid "Cherry tree"
 msgstr "樱花树"
@@ -654,6 +654,9 @@ msgstr "客人稀有度"
 msgid "Customers"
 msgstr "客人"
 
+msgid "Customers can still buy. Press again to end the market."
+msgstr "顾客还能购物。再按一次结束市集。"
+
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
@@ -678,6 +681,9 @@ msgstr "达摩架"
 msgid "Dawn"
 msgstr "黎明"
 
+msgid "Dawn: the market day is over."
+msgstr "黎明：今天的市集结束了。"
+
 msgid "Day"
 msgstr "白天"
 
@@ -692,9 +698,6 @@ msgstr "昼夜预览 (N)"
 
 msgid "Day customers"
 msgstr "白天的客人"
-
-msgid "Dear"
-msgstr "昂贵"
 
 msgid "Deck tile"
 msgstr "木板地"
@@ -774,6 +777,9 @@ msgstr "空地：建点什么呢？"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空的。去农田种作物，再到工坊做商品。"
 
+msgid "End market"
+msgstr "结束市集"
+
 msgid "Epic"
 msgstr "史诗"
 
@@ -794,6 +800,9 @@ msgstr "大家都来过了"
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
+
+msgid "Everything is sold out! End the market?"
+msgstr "全部卖完了！结束市集吗？"
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "种植、制作、出售、订单，做什么都能获得经验。"
@@ -1131,6 +1140,12 @@ msgstr "日日"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
 
+msgid "Higher price"
+msgstr "较高价"
+
+msgid "Higher price: more coins, some customers pass it by"
+msgstr "较高价：赚得更多，但有些顾客不买"
+
 msgid "Hint: %s"
 msgstr "提示：%s"
 
@@ -1383,6 +1398,9 @@ msgstr "辞退"
 msgid "Letters only, please"
 msgstr "请只用文字"
 
+msgid "Level"
+msgstr "等级"
+
 msgid "Level %d"
 msgstr "等级 %d"
 
@@ -1410,6 +1428,15 @@ msgstr "莲花"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "嗓门大又热情，给每个人多送一根萝卜。"
 
+msgid "Lower price"
+msgstr "较低价"
+
+msgid "Lower price: sells surely"
+msgstr "较低价：一定卖得出"
+
+msgid "Lower prices sell surely; higher prices earn more, but some customers pass them by."
+msgstr "较低价一定卖得出；较高价赚得更多，但有些顾客不买。"
+
 msgid "Lv %d"
 msgstr "Lv %d"
 
@@ -1431,6 +1458,9 @@ msgstr "枫树"
 msgid "Market"
 msgstr "市集"
 
+msgid "Market closed"
+msgstr "市集已关闭"
+
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
 
@@ -1442,6 +1472,9 @@ msgstr "市集等级 %d！"
 
 msgid "Market level 10"
 msgstr "市集等级 10"
+
+msgid "Market open · %s left"
+msgstr "市集营业中・剩余%s"
 
 msgid "Masa"
 msgstr "政"
@@ -1683,9 +1716,6 @@ msgstr "海苔饭团"
 msgid "Norimaki"
 msgstr "紫菜卷"
 
-msgid "Normal"
-msgstr "正常"
-
 msgid "Not enough money"
 msgstr "钱不够"
 
@@ -1713,8 +1743,8 @@ msgstr "还没有复制：按 C 再拖动框选"
 msgid "Nothing could be built yet (money, or a path missing)."
 msgstr "还不能建造（缺钱或缺路）。"
 
-msgid "Nothing for this store in the storehouse: grow or make some at the farm."
-msgstr "仓库里没有这家店能卖的东西：去农田种或做一些吧。"
+msgid "Nothing for this place in the storehouse: grow or make some at the farm."
+msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 
 msgid "Nothing today"
 msgstr "今天没有"
@@ -1758,6 +1788,9 @@ msgstr "会跟柿子树说话的老爷爷。"
 msgid "Old tofu maker, up before dawn every day."
 msgstr "每天天亮前就起床的老豆腐师傅。"
 
+msgid "On the shelf %d · storehouse %d"
+msgstr "货架%d・仓库%d"
+
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
 
@@ -1766,6 +1799,12 @@ msgstr "只在下雨时"
 
 msgid "Open"
 msgstr "已开放"
+
+msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
+msgstr "打开订单，在圈圈耗尽前把萝卜交给阿文奶奶。"
+
+msgid "Open market"
+msgstr "开市"
 
 msgid "Open the Customer Book"
 msgstr "打开顾客图鉴"
@@ -1905,9 +1944,6 @@ msgstr "种下 %d 株作物"
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
 
-msgid "Plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "在田里种萝卜，然后收获。（今天几秒就长好）"
-
 msgid "Plaster wall"
 msgstr "白灰墙"
 
@@ -1931,6 +1967,9 @@ msgstr "阿狸吉"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Press again to end"
+msgstr "再按一次结束"
 
 msgid "Profit of the day"
 msgstr "今日利润"
@@ -1977,6 +2016,9 @@ msgstr "市集达到等级 4"
 msgid "Reach market level 8"
 msgstr "市集达到等级 8"
 
+msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
+msgstr "准备好了！按“开市”：顾客会来排队购物，最多24分钟。"
+
 msgid "Recipe Book"
 msgstr "食谱图鉴"
 
@@ -2012,6 +2054,9 @@ msgstr "餐馆"
 
 msgid "Resting · %s"
 msgstr "休息中 · %s"
+
+msgid "Restock all"
+msgstr "全部补货"
 
 msgid "Resume"
 msgstr "继续"
@@ -2115,6 +2160,9 @@ msgstr "店员"
 msgid "Senbei"
 msgstr "仙贝"
 
+msgid "Serve the next"
+msgstr "招待下一位"
+
 msgid "Services"
 msgstr "设施"
 
@@ -2142,8 +2190,8 @@ msgstr "她要来看我了。我第一个就带她来你的市集。"
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "她常说，湖会记得每一盏点亮过的灯笼。"
 
-msgid "She wants daikon, and the storehouse is empty. Go to the farm."
-msgstr "她想要萝卜，可仓库是空的。去农场吧。"
+msgid "Shelf %d/%d"
+msgstr "货架 %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
@@ -2217,6 +2265,9 @@ msgstr "卖出 %d 个%s：+%d銭"
 msgid "Sold at the farm store"
 msgstr "农场商店售出"
 
+msgid "Sold out · %s left"
+msgstr "已售罄・剩余%s"
+
 msgid "Something is already built here."
 msgstr "这里已经有建筑了。"
 
@@ -2274,8 +2325,8 @@ msgstr "稳重耐心，把稻秧插得整整齐齐。"
 msgid "Stepping stones"
 msgstr "踏脚石"
 
-msgid "Stock %s (%d)"
-msgstr "上架%s（%d）"
+msgid "Stock"
+msgstr "库存"
 
 msgid "Stone"
 msgstr "石头"
@@ -2324,6 +2375,9 @@ msgstr "草莓"
 
 msgid "Street lantern"
 msgstr "街灯"
+
+msgid "Suggested price"
+msgstr "建议价"
 
 msgid "Summer"
 msgstr "夏"
@@ -2493,6 +2547,18 @@ msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
 msgid "The lake"
 msgstr "湖"
 
+msgid "The market ended: orders still waiting are let go (they will come again)."
+msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
+
+msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
+msgstr "市集空空的。打开建造，在大门旁的旧路边放下蔬菜摊。"
+
+msgid "The market is open! Customers come and queue for 24 minutes."
+msgstr "开市了！顾客会来排队24分钟。"
+
+msgid "The market was open %d min"
+msgstr "市集营业了%d分钟"
+
 msgid "The merchant boat"
 msgstr "商船"
 
@@ -2513,6 +2579,9 @@ msgstr "河"
 
 msgid "The sea cove"
 msgstr "海湾"
+
+msgid "The shelves are empty: click a stall to put goods on it."
+msgstr "货架是空的：点击摊位摆上货物。"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "仓库扩建了：可放 %d 个。"
@@ -2724,6 +2793,9 @@ msgstr "等它做好，然后点击工坊收取。"
 msgid "Wait until a crop's picture bounces over its field."
 msgstr "等作物图标在田地上方跳动。"
 
+msgid "Wait until the first customer reaches the counter."
+msgstr "等第一位顾客走到柜台。"
+
 msgid "Walk-in sales"
 msgstr "门店销售"
 
@@ -2745,11 +2817,11 @@ msgstr "浇水并慢慢收获田地。"
 msgid "Welcome 2 new residents"
 msgstr "迎来 2 位新居民"
 
-msgid "Welcome! First, a stall. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "欢迎！先建一个摊位。打开\"建造\"，把菜摊放在大门旁的旧路边。"
+msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
+msgstr "欢迎来到奶奶的农场！先种点东西：在田里种萝卜，然后收获。（今天几秒就长好。）"
 
-msgid "Well done. Each day ends with a record of what came in and what went out. The market is yours now."
-msgstr "做得好。每天结束时会收到收支记录。现在市集是你的了。"
+msgid "Well done! Put goods on your stalls and customers queue to buy them. End market when you like (it ends by itself after 24 minutes); then the market report, and back to the farm."
+msgstr "做得好！在摊位上摆好货，顾客就会排队购买。随时可以结束市集（24分钟后自动结束）；然后是市集报告，再回到农场。"
 
 msgid "Well-loved"
 msgstr "深受喜爱的"
@@ -2819,6 +2891,9 @@ msgstr "为自己的高汤自豪的年轻厨师。"
 
 msgid "Your first customer: Grandma Fumi has an order. Click her, then Take it."
 msgstr "第一位客人阿文奶奶有订单。点击她，然后接单。"
+
+msgid "Your goods wait in the storehouse. Now go to the market."
+msgstr "货物在仓库里。现在去市集吧。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
