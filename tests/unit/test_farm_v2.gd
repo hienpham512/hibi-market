@@ -109,3 +109,15 @@ func test_fish_traps_and_sushi() -> void:
 	game.add_item(&"rice", 2)
 	assert_true(_ask(&"craft", {"workshop": "sushi_bench", "recipe": "ayu_zushi", "level": 1}).accepted, "ayu sushi")
 	_teardown()
+
+
+func test_the_timing_catch() -> void:
+	_setup()
+	game.level = 12
+	_ask(&"open_water", {"water": "river"})
+	var miss: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river", "timing": "miss"})
+	assert_true(miss.accepted and int(miss.data.count) == 1, "a miss: still a small catch")
+	clock.time += 3600
+	var perfect: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river", "timing": "perfect"})
+	assert_true(perfect.accepted and int(perfect.data.count) >= 2, "a perfect strike: more")
+	_teardown()

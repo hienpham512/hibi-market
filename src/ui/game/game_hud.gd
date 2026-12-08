@@ -14,6 +14,7 @@ signal book_pressed
 signal staff_pressed
 signal today_pressed
 signal menu_pressed
+signal photo_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
 
@@ -140,6 +141,9 @@ func _ready() -> void:
 		var dir: int = side
 		tb.pressed.connect(func() -> void: turn_pressed.emit(dir))
 		right.add_child(Icons.captioned(tb, tr("Turn"), 44.0))
+	var photo: Button = Icons.round_button("camera", tr("Photo mode (P)"), 38.0)  # (D100)
+	photo.pressed.connect(func() -> void: photo_pressed.emit())
+	right.add_child(Icons.captioned(photo, tr("Photo"), 44.0))
 	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
 	right.add_child(Icons.captioned(gear, tr("Menu"), 48.0))

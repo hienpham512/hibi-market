@@ -147,6 +147,9 @@ msgstr "按稀有度随机："
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "树苗种在农舍旁梯田的果园地块上；结果后会一次又一次再结果。"
 
+msgid "A small one"
+msgstr "钓到一条小的"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
@@ -567,6 +570,9 @@ msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
 msgid "Click to see how"
 msgstr "点击查看做法"
 
+msgid "Click when the float is in the light!"
+msgstr "浮标进入光圈时点击！"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "点击想放的位置，然后给货架上货。"
 
@@ -672,6 +678,9 @@ msgstr "达摩架"
 msgid "Dawn"
 msgstr "黎明"
 
+msgid "Day"
+msgstr "白天"
+
 msgid "Day %d"
 msgstr "第%d天"
 
@@ -717,6 +726,9 @@ msgstr "土路"
 msgid "Done"
 msgstr "已完成"
 
+msgid "Done (Esc)"
+msgstr "完成 (Esc)"
+
 msgid "Done (G)"
 msgstr "完成 (G)"
 
@@ -726,8 +738,14 @@ msgstr "完成！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
+
 msgid "Ducks"
 msgstr "鸭子"
+
+msgid "Dusk"
+msgstr "黄昏"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
@@ -974,6 +992,9 @@ msgstr "黄金时刻"
 
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
+
+msgid "Good catch"
+msgstr "钓得好"
 
 msgid "Goods"
 msgstr "商品"
@@ -1812,11 +1833,23 @@ msgstr "粘贴 (V)"
 msgid "Paths"
 msgstr "道路"
 
+msgid "Perfect!"
+msgstr "完美！"
+
 msgid "Persimmon tree"
 msgstr "柿子树"
 
 msgid "Persimmons"
 msgstr "柿子"
+
+msgid "Photo"
+msgstr "拍照"
+
+msgid "Photo mode (P)"
+msgstr "拍照模式 (P)"
+
+msgid "Photo saved: %s"
+msgstr "照片已保存：%s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "从目录中选一件装饰。"
@@ -2309,6 +2342,9 @@ msgstr "鲷鱼烧摊"
 
 msgid "Take"
 msgstr "接单"
+
+msgid "Take photo (Space)"
+msgstr "拍照 (Space)"
 
 msgid "Taken orders"
 msgstr "已接订单"

@@ -147,6 +147,9 @@ msgstr "Случайный гость ранга:"
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "Саженец растёт в саду у дома; он плодоносит снова и снова."
 
+msgid "A small one"
+msgstr "Маленькая"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
 
@@ -567,6 +570,9 @@ msgstr "Нажмите, чтобы поставить · R — повернут�
 msgid "Click to see how"
 msgstr "Нажмите, чтобы узнать как"
 
+msgid "Click when the float is in the light!"
+msgstr "Нажмите, когда поплавок в свете!"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "Щёлкните где хотите, затем заполните полки."
 
@@ -672,6 +678,9 @@ msgstr "Полка дарума"
 msgid "Dawn"
 msgstr "Рассвет"
 
+msgid "Day"
+msgstr "День"
+
 msgid "Day %d"
 msgstr "День %d"
 
@@ -717,6 +726,9 @@ msgstr "Грунтовая дорожка"
 msgid "Done"
 msgstr "Готово"
 
+msgid "Done (Esc)"
+msgstr "Готово (Esc)"
+
 msgid "Done (G)"
 msgstr "Готово (G)"
 
@@ -726,8 +738,14 @@ msgstr "Готово!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"
+
 msgid "Ducks"
 msgstr "Утки"
+
+msgid "Dusk"
+msgstr "Сумерки"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Сумерки: зажглись фонари, скоро на рынок придут духи."
@@ -974,6 +992,9 @@ msgstr "Золотой час"
 
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
+
+msgid "Good catch"
+msgstr "Хороший улов"
 
 msgid "Goods"
 msgstr "Товары"
@@ -1812,11 +1833,23 @@ msgstr "Вставить (V)"
 msgid "Paths"
 msgstr "Дорожки"
 
+msgid "Perfect!"
+msgstr "Идеально!"
+
 msgid "Persimmon tree"
 msgstr "Хурма"
 
 msgid "Persimmons"
 msgstr "Хурма"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Photo mode (P)"
+msgstr "Фоторежим (P)"
+
+msgid "Photo saved: %s"
+msgstr "Фото сохранено: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Выберите украшение в каталоге."
@@ -2309,6 +2342,9 @@ msgstr "Прилавок тайяки"
 
 msgid "Take"
 msgstr "Принять"
+
+msgid "Take photo (Space)"
+msgstr "Снимок (Пробел)"
 
 msgid "Taken orders"
 msgstr "Принятые заказы"

@@ -147,6 +147,9 @@ msgstr "Uno al azar de un rango:"
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "Un plantón crece en el huerto junto a la casa; da fruta una y otra vez."
 
+msgid "A small one"
+msgstr "Uno pequeño"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes llenos de tus delicias."
 
@@ -567,6 +570,9 @@ msgstr "Haz clic para colocar · R girar · clic derecho o Esc para devolver"
 msgid "Click to see how"
 msgstr "Haz clic para ver cómo"
 
+msgid "Click when the float is in the light!"
+msgstr "¡Haz clic cuando el flotador esté en la luz!"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "Haz clic donde quieras y luego llena sus estantes."
 
@@ -672,6 +678,9 @@ msgstr "Estante de daruma"
 msgid "Dawn"
 msgstr "Amanecer"
 
+msgid "Day"
+msgstr "Día"
+
 msgid "Day %d"
 msgstr "Día %d"
 
@@ -717,6 +726,9 @@ msgstr "Camino de tierra"
 msgid "Done"
 msgstr "Hecho"
 
+msgid "Done (Esc)"
+msgstr "Listo (Esc)"
+
 msgid "Done (G)"
 msgstr "Listo (G)"
 
@@ -726,8 +738,14 @@ msgstr "¡Hecho!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "Arrastra para mover · arrastra con clic derecho para girar e inclinar · rueda para zoom"
+
 msgid "Ducks"
 msgstr "Patos"
+
+msgid "Dusk"
+msgstr "Atardecer"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Anochecer: se encienden los farolillos, pronto llegarán los espíritus."
@@ -974,6 +992,9 @@ msgstr "Hora dorada"
 
 msgid "Goldfish scooping"
 msgstr "Pesca de peces de colores"
+
+msgid "Good catch"
+msgstr "Buena captura"
 
 msgid "Goods"
 msgstr "Productos"
@@ -1812,11 +1833,23 @@ msgstr "Pegar (V)"
 msgid "Paths"
 msgstr "Caminos"
 
+msgid "Perfect!"
+msgstr "¡Perfecto!"
+
 msgid "Persimmon tree"
 msgstr "Caqui"
 
 msgid "Persimmons"
 msgstr "Caquis"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Photo mode (P)"
+msgstr "Modo foto (P)"
+
+msgid "Photo saved: %s"
+msgstr "Foto guardada: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Elige una decoración del catálogo."
@@ -2309,6 +2342,9 @@ msgstr "Puesto de taiyaki"
 
 msgid "Take"
 msgstr "Aceptar"
+
+msgid "Take photo (Space)"
+msgstr "Hacer foto (Espacio)"
 
 msgid "Taken orders"
 msgstr "Pedidos aceptados"

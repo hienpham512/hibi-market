@@ -1525,8 +1525,13 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
 	var roll: int = hash(spot + str(game.now()))
-	var catch: ItemData = pool[0] if pool.size() == 1 or posmod(roll, 3) < 2 else pool[pool.size() - 1]  # (the finer catch a third of the time)
-	var n: int = 1 + posmod(roll >> 3, 2)
+	# (the timing catch, D100: "perfect" 2–3 and the finer catch two times in three; "good" 1–2, a third; "miss" 1, the plain)
+	var quality := String(r.payload.get("timing", "good"))
+	var finer: bool = pool.size() > 1 and (posmod(roll, 3) < 2 if quality == "perfect" else (posmod(roll, 3) == 2 if quality == "good" else false))
+	var catch: ItemData = pool[pool.size() - 1] if finer else pool[0]
+	var n: int = 1 + posmod(roll >> 3, 2) + (1 if quality == "perfect" else 0)
+	if quality == "miss":
+		n = 1
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(catch.id, n)

@@ -55,6 +55,7 @@ func _ready() -> void:
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
+	hud.photo_pressed.connect(open_photo)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
@@ -685,6 +686,14 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if photo != null and is_instance_valid(photo):
+		return  # (photo mode: the world is only looked at)
+	var pk := event as InputEventKey
+	if pk != null and pk.pressed and not pk.echo and pk.keycode == KEY_P and not (builder != null and builder.active) \
+			and get_viewport().gui_get_focus_owner() == null:
+		open_photo()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseMotion:
 		_mouse = (event as InputEventMouseMotion).position
 		_hover_farm()
@@ -924,6 +933,25 @@ func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
 		b.header(icon, tr(slot.display_name))
 		b.action(icon, tr("Build the %s") % tr(slot.display_name), func() -> void: _build_farm(p, slot),
 			game.level >= int(spec[1]) and game.coins >= int(spec[0]), ("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
+
+
+# --- photo mode (D100) -------------------------------------------------------------------------------------------------
+
+var photo: PhotoMode
+
+
+func open_photo() -> void:
+	if photo != null and is_instance_valid(photo) or place() == null:
+		return
+	hud.close_popups()
+	close_window()
+	empty_hands()
+	photo = PhotoMode.new()
+	photo.place = place()
+	photo.hud = hud
+	if places.switch_ui != null:
+		photo.hide_also.append(places.switch_ui)
+	add_child(photo)
 
 
 # --- the books (D98): customers, recipes, fish, harvest ---------------------------------------------------------------
@@ -1744,7 +1772,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		sprite.add_child(tag)
 		node.add_child(sprite)
 		_labels[node] = sprite
-	if icon_id.is_empty():
+	if icon_id.is_empty() or (photo != null and is_instance_valid(photo)):
 		sprite.visible = false
 		return
 	var as_line: bool = line_only or Icons.is_line(icon_id)
@@ -3053,9 +3081,14 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
 		return
-	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water})
+	var game_ui := FishingCatch.new()  # (the timing catch: D100)
+	add_child(game_ui)
+	var quality: String = await game_ui.finished
+	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality})
 	if not r.accepted:
 		return
+	p.float_text(p.piece_nodes[index].position + Vector3(0, 2.0, 0), {"perfect": tr("Perfect!"), "good": tr("Good catch"),
+		"miss": tr("A small one")}[quality], Color("ffe08a") if quality == "perfect" else Color("fff1d6"))
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 	_sound(&"pop")
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)

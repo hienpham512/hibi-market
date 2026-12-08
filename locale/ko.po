@@ -147,6 +147,9 @@ msgstr "등급별 무작위:"
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "묘목은 농가 옆 계단밭 과수원에서 자라 열매를 맺고, 계속 다시 맺어요."
 
+msgid "A small one"
+msgstr "작은 녀석이에요"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과자로 선반을 가득 채울게요."
 
@@ -567,6 +570,9 @@ msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
 msgid "Click to see how"
 msgstr "클릭해서 방법 보기"
 
+msgid "Click when the float is in the light!"
+msgstr "찌가 빛 안에 들어오면 클릭!"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "원하는 곳을 클릭한 뒤 선반에 물건을 채워요."
 
@@ -672,6 +678,9 @@ msgstr "다루마 선반"
 msgid "Dawn"
 msgstr "새벽"
 
+msgid "Day"
+msgstr "낮"
+
 msgid "Day %d"
 msgstr "%d일째"
 
@@ -717,6 +726,9 @@ msgstr "흙길"
 msgid "Done"
 msgstr "완료"
 
+msgid "Done (Esc)"
+msgstr "완료 (Esc)"
+
 msgid "Done (G)"
 msgstr "완료 (G)"
 
@@ -726,8 +738,14 @@ msgstr "완료!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"
+
 msgid "Ducks"
 msgstr "오리"
+
+msgid "Dusk"
+msgstr "해질녘"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
@@ -974,6 +992,9 @@ msgstr "황금빛 저녁"
 
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
+
+msgid "Good catch"
+msgstr "잘 낚았어요"
 
 msgid "Goods"
 msgstr "물건"
@@ -1812,11 +1833,23 @@ msgstr "붙여넣기 (V)"
 msgid "Paths"
 msgstr "길"
 
+msgid "Perfect!"
+msgstr "완벽해요!"
+
 msgid "Persimmon tree"
 msgstr "감나무"
 
 msgid "Persimmons"
 msgstr "감"
+
+msgid "Photo"
+msgstr "사진"
+
+msgid "Photo mode (P)"
+msgstr "사진 모드 (P)"
+
+msgid "Photo saved: %s"
+msgstr "사진 저장: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "카탈로그에서 장식을 골라요."
@@ -2309,6 +2342,9 @@ msgstr "붕어빵 노점"
 
 msgid "Take"
 msgstr "받기"
+
+msgid "Take photo (Space)"
+msgstr "찍기 (Space)"
 
 msgid "Taken orders"
 msgstr "받은 주문"

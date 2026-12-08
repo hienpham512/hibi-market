@@ -1010,3 +1010,22 @@ Screenshots: `docs/screenshots/books_grill/`.
 - The `TRAP` farm-item effect keeps traps out of the fertilizer's hover on growing crops.
 
 Screenshots: `docs/screenshots/traps_sushi/`.
+
+## D100 — The timing catch and photo mode (8 Dec)
+- **The timing catch:** fishing at a spot opens a small bar with a float gliding back and forth and a lit zone where
+  the fish bites. Click (or press Space) while the float is in it.
+  - In the zone's gold middle: "perfect", 2 or 3 fish and the finer catch two times in three.
+  - In the zone: "good", as before.
+  - Outside, or after 4 seconds: "miss", but still 1 plain fish, never nothing (no friction: D96).
+  - The client says how the strike went; the rules decide the catch. Helpers fish as "good"; traps are unchanged.
+- **Photo mode** (game-flow 13): a Photo button by the Turn buttons, or the P key.
+  - The interface, the place switch and every marker step away. The camera moves as always: drag, right-drag to turn
+    and tilt, the wheel to zoom.
+  - Day, Dusk and Night buttons set the light for the picture.
+  - Take photo (Space) saves a PNG to the player's `photos` folder (`user://photos`) with a white flash and shows the
+    path.
+  - Done or Esc gives the real hour back. Clicks never act on the world while it's open.
+- **Staff friendship stories are left for the owner:** every member's lines would need writing and 9 translations.
+  They wait for the owner's go-ahead on the writing.
+
+Screenshots: `docs/screenshots/catch_photo/`.

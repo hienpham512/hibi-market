@@ -147,6 +147,9 @@ msgstr "Ngẫu nhiên theo bậc:"
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "Cây giống mọc ở vườn cây cạnh nhà; ra quả rồi lại ra quả mãi."
 
+msgid "A small one"
+msgstr "Con nhỏ"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ đầy bánh của bạn."
 
@@ -567,6 +570,9 @@ msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất l�
 msgid "Click to see how"
 msgstr "Bấm để xem cách làm"
 
+msgid "Click when the float is in the light!"
+msgstr "Bấm khi phao vào vùng sáng!"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "Bấm vào chỗ bạn muốn, rồi bày hàng lên kệ."
 
@@ -672,6 +678,9 @@ msgstr "Kệ daruma"
 msgid "Dawn"
 msgstr "Bình minh"
 
+msgid "Day"
+msgstr "Ngày"
+
 msgid "Day %d"
 msgstr "Ngày %d"
 
@@ -717,6 +726,9 @@ msgstr "Đường đất"
 msgid "Done"
 msgstr "Xong"
 
+msgid "Done (Esc)"
+msgstr "Xong (Esc)"
+
 msgid "Done (G)"
 msgstr "Xong (G)"
 
@@ -726,8 +738,14 @@ msgstr "Xong!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"
+
 msgid "Ducks"
 msgstr "Vịt"
+
+msgid "Dusk"
+msgstr "Hoàng hôn"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
@@ -974,6 +992,9 @@ msgstr "Hoàng hôn vàng"
 
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
+
+msgid "Good catch"
+msgstr "Câu tốt"
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -1812,11 +1833,23 @@ msgstr "Dán (V)"
 msgid "Paths"
 msgstr "Đường đi"
 
+msgid "Perfect!"
+msgstr "Hoàn hảo!"
+
 msgid "Persimmon tree"
 msgstr "Cây hồng"
 
 msgid "Persimmons"
 msgstr "Hồng"
+
+msgid "Photo"
+msgstr "Ảnh"
+
+msgid "Photo mode (P)"
+msgstr "Chế độ chụp ảnh (P)"
+
+msgid "Photo saved: %s"
+msgstr "Đã lưu ảnh: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Chọn một đồ trang trí từ danh mục."
@@ -2309,6 +2342,9 @@ msgstr "Sạp taiyaki"
 
 msgid "Take"
 msgstr "Nhận"
+
+msgid "Take photo (Space)"
+msgstr "Chụp (Space)"
 
 msgid "Taken orders"
 msgstr "Đơn đã nhận"

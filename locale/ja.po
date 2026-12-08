@@ -147,6 +147,9 @@ msgstr "ランクごとにランダム："
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "苗は母屋そばの段々の果樹区画で育ち、実をつけ、何度でも実ります。"
 
+msgid "A small one"
+msgstr "小さいのが釣れた"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
 
@@ -567,6 +570,9 @@ msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
 msgid "Click to see how"
 msgstr "クリックでやり方を見る"
 
+msgid "Click when the float is in the light!"
+msgstr "浮きが光の中に入ったらクリック！"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "好きな場所をクリックして、棚に品物を並べます。"
 
@@ -672,6 +678,9 @@ msgstr "だるま棚"
 msgid "Dawn"
 msgstr "夜明け"
 
+msgid "Day"
+msgstr "昼"
+
 msgid "Day %d"
 msgstr "%d日目"
 
@@ -717,6 +726,9 @@ msgstr "土の道"
 msgid "Done"
 msgstr "達成済み"
 
+msgid "Done (Esc)"
+msgstr "終わる (Esc)"
+
 msgid "Done (G)"
 msgstr "終了 (G)"
 
@@ -726,8 +738,14 @@ msgstr "完了！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"
+
 msgid "Ducks"
 msgstr "カモ"
+
+msgid "Dusk"
+msgstr "夕方"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
@@ -974,6 +992,9 @@ msgstr "夕暮れ"
 
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
+
+msgid "Good catch"
+msgstr "いい釣り！"
 
 msgid "Goods"
 msgstr "品物"
@@ -1812,11 +1833,23 @@ msgstr "貼り付け (V)"
 msgid "Paths"
 msgstr "道"
 
+msgid "Perfect!"
+msgstr "完璧！"
+
 msgid "Persimmon tree"
 msgstr "柿の木"
 
 msgid "Persimmons"
 msgstr "柿"
+
+msgid "Photo"
+msgstr "写真"
+
+msgid "Photo mode (P)"
+msgstr "写真モード (P)"
+
+msgid "Photo saved: %s"
+msgstr "写真を保存しました：%s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "カタログから飾りを選びます。"
@@ -2309,6 +2342,9 @@ msgstr "たい焼き屋台"
 
 msgid "Take"
 msgstr "受ける"
+
+msgid "Take photo (Space)"
+msgstr "撮る (Space)"
 
 msgid "Taken orders"
 msgstr "受けた注文"

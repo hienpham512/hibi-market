@@ -135,4 +135,24 @@ func run(on: Places, to_folder: String) -> void:
 		await _wait(1.6)
 		await _shot(String(k[1]))
 	_log("weather now: %s" % Weather.label(game.now()))
+	farm.weather.forced = Weather.Kind.CLEAR
+	farm.weather._check = 0.0
+	# the timing catch (D100): its bar, then a "perfect" through the rules
+	var catch_ui := FishingCatch.new()
+	play.add_child(catch_ui)
+	await _wait(0.9)
+	await _shot("v14_timing_catch")
+	catch_ui._finish("perfect")
+	# photo mode (D100): no interface, dusk light, a photo saved
+	await _view(farm, Vector3(-20, 0, -14), 0.45, 1)
+	play.open_photo()
+	play.photo.folder = folder  # (the demo's folder, never the player's photos)
+	await _wait(0.4)
+	play.photo.place.set_hour(18.2)
+	await _wait(0.8)
+	var saved: String = await play.photo.take_photo()
+	await _wait(0.5)
+	await _shot("v15_photo_mode_dusk")
+	_log("photo saved: %s (%s)" % [saved, FileAccess.file_exists(saved)])
+	play.photo.close()
 	get_tree().quit()

@@ -147,6 +147,9 @@ msgstr "Au hasard dans un rang :"
 msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
 msgstr "Un plant pousse sur une parcelle du verger, près de la maison ; il donne des fruits, encore et encore."
 
+msgid "A small one"
+msgstr "Un petit"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Une confiserie à nouveau ! Je suis Momo. Je garderai ses étagères pleines de vos douceurs."
 
@@ -567,6 +570,9 @@ msgstr "Cliquez pour poser · R tourner · clic droit ou Échap pour reposer"
 msgid "Click to see how"
 msgstr "Cliquez pour voir comment"
 
+msgid "Click when the float is in the light!"
+msgstr "Cliquez quand le flotteur est dans la lumière !"
+
 msgid "Click where you want it, then stock its shelves."
 msgstr "Cliquez où vous voulez, puis remplissez ses étagères."
 
@@ -672,6 +678,9 @@ msgstr "Étagère à daruma"
 msgid "Dawn"
 msgstr "Aube"
 
+msgid "Day"
+msgstr "Jour"
+
 msgid "Day %d"
 msgstr "Jour %d"
 
@@ -717,6 +726,9 @@ msgstr "Chemin de terre"
 msgid "Done"
 msgstr "Fait"
 
+msgid "Done (Esc)"
+msgstr "Terminé (Échap)"
+
 msgid "Done (G)"
 msgstr "Fini (G)"
 
@@ -726,8 +738,14 @@ msgstr "Terminé !"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Glissez sur les pièces à copier · Échap annule"
 
+msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
+msgstr "Glisser pour bouger · clic droit glissé pour tourner et incliner · molette pour zoomer"
+
 msgid "Ducks"
 msgstr "Canards"
+
+msgid "Dusk"
+msgstr "Crépuscule"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Crépuscule : les lanternes s'allument, les esprits viendront bientôt au marché."
@@ -974,6 +992,9 @@ msgstr "Heure dorée"
 
 msgid "Goldfish scooping"
 msgstr "Pêche aux poissons rouges"
+
+msgid "Good catch"
+msgstr "Belle prise"
 
 msgid "Goods"
 msgstr "Produits"
@@ -1812,11 +1833,23 @@ msgstr "Coller (V)"
 msgid "Paths"
 msgstr "Chemins"
 
+msgid "Perfect!"
+msgstr "Parfait !"
+
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
 
 msgid "Persimmons"
 msgstr "Kakis"
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Photo mode (P)"
+msgstr "Mode photo (P)"
+
+msgid "Photo saved: %s"
+msgstr "Photo enregistrée : %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Choisissez une décoration dans le catalogue."
@@ -2309,6 +2342,9 @@ msgstr "Étal de taiyaki"
 
 msgid "Take"
 msgstr "Accepter"
+
+msgid "Take photo (Space)"
+msgstr "Prendre une photo (Espace)"
 
 msgid "Taken orders"
 msgstr "Commandes prises"
