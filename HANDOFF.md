@@ -1,3 +1,7 @@
+> **8 Dec night:** the whole v3 plan is built through phase 8 on a chain of branches (newest:
+> `feature/v3-phase8-story-extras`); see `docs/progress/night-2026-12-08.md` for every branch, decision (D87–D93) and
+> screenshot folder. Nothing merged or pushed.
+
 # HIBI Market — Handoff
 
 Where things stand, for the next session. Keep this current.
@@ -120,3 +124,5 @@ Where things stand, for the next session. Keep this current.
   and catalogue window. `docs/progress/ui-fixes-popups-farm-build.md`. Next: phase 4 (farm store, the farm).
 - **Phase 4a (D86) on `feature/v3-phase4-farm-store`**: Tama's farm store, seed packets, fertilizer, workshop
   queues. `docs/progress/v3-phase4a-farm-store.md`. Next: phase 4b (orchard, gathering, animals).
+- **Phases 4b–8 and the art pass (D87–D93)**: see docs/progress/night-2026-12-08.md. Next: your review; then the
+  "not done yet" list there (staff hearts, traps and boats, weather/tides, dishes, books, photo mode).
