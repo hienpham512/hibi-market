@@ -450,6 +450,9 @@ msgstr "Chochin"
 msgid "Claim"
 msgstr "Nhận"
 
+msgid "Clam miso soup"
+msgstr "Canh miso nghêu"
+
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
@@ -1400,6 +1403,9 @@ msgstr "Buổi trưa, ăn rất khỏe"
 
 msgid "Nori"
 msgstr "Rong nori"
+
+msgid "Nori onigiri"
+msgstr "Cơm nắm rong biển"
 
 msgid "Normal"
 msgstr "Bình thường"

@@ -450,6 +450,9 @@ msgstr "조친"
 msgid "Claim"
 msgstr "받기"
 
+msgid "Clam miso soup"
+msgstr "재첩 된장국"
+
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
@@ -1400,6 +1403,9 @@ msgstr "정오, 대식가"
 
 msgid "Nori"
 msgstr "김"
+
+msgid "Nori onigiri"
+msgstr "김 주먹밥"
 
 msgid "Normal"
 msgstr "보통"

@@ -450,6 +450,9 @@ msgstr "Chochin"
 msgid "Claim"
 msgstr "Ritira"
 
+msgid "Clam miso soup"
+msgstr "Zuppa di miso alle vongole"
+
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
 
@@ -1400,6 +1403,9 @@ msgstr "A mezzogiorno, grande appetito"
 
 msgid "Nori"
 msgstr "Nori"
+
+msgid "Nori onigiri"
+msgstr "Onigiri al nori"
 
 msgid "Normal"
 msgstr "Normale"

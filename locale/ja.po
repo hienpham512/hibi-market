@@ -450,6 +450,9 @@ msgstr "提灯"
 msgid "Claim"
 msgstr "受け取る"
 
+msgid "Clam miso soup"
+msgstr "しじみの味噌汁"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
 
@@ -1400,6 +1403,9 @@ msgstr "お昼、大食い"
 
 msgid "Nori"
 msgstr "海苔"
+
+msgid "Nori onigiri"
+msgstr "海苔おにぎり"
 
 msgid "Normal"
 msgstr "ふつう"

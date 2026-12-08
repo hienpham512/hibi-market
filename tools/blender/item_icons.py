@@ -485,7 +485,22 @@ def nori():
     k.box("Band", (0.06, 0.32, 0.03), (0.02, 0.02, 0.06), m("Band", (0.86, 0.32, 0.26)), bevel=0.005, rot=(0, 0, 0.1))
 
 
-ITEMS = {f.__name__: f for f in (ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+def onigiri():
+    plate()
+    for i, x in enumerate((-0.07, 0.08)):
+        k.blob(f"Rice{i}", (0.16, 0.12, 0.15), (x, 0, 0.1), m("Rice", WHITE), rot=(0, 0, 0.3 * (i - 0.5)), subdiv=2)
+        k.box(f"Nori{i}", (0.1, 0.13, 0.06), (x, 0, 0.05), m("Nori", (0.18, 0.28, 0.20)), bevel=0.01)
+
+
+def clam_soup():
+    bowl((0.44, 0.24, 0.20), (0.80, 0.62, 0.38))
+    for i in range(3):
+        a = i * 2.1
+        k.blob(f"Clam{i}", (0.06, 0.05, 0.03), (math.cos(a) * 0.07, math.sin(a) * 0.07, 0.17), m("Clam", (0.40, 0.33, 0.28)), subdiv=1)
+    k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
+
+
+ITEMS = {f.__name__: f for f in (onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

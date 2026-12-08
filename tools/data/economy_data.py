@@ -39,6 +39,8 @@ PRODUCTS = [
     ("purin", "Purin", 80, (0.96, 0.82, 0.42), 4, "sweets"),
     ("matcha_latte", "Matcha latte", 85, (0.66, 0.80, 0.52), 4, "tea"),
     ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
+    ("onigiri", "Nori onigiri", 40, (0.96, 0.95, 0.90), 5, "sweets"),     # dishes from the catch (D94)
+    ("clam_soup", "Clam miso soup", 70, (0.78, 0.62, 0.40), 7, "tofu"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -85,6 +87,8 @@ RECIPES = [
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),
+    ("onigiri", "sweets_kitchen", {"rice": 2, "nori": 1}, "onigiri", 120, 12),
+    ("clam_soup", "tofu_press", {"shijimi": 2, "soybeans": 1}, "clam_soup", 180, 8),
 ]
 
 

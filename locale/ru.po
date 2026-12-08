@@ -450,6 +450,9 @@ msgstr "Тётин"
 msgid "Claim"
 msgstr "Забрать"
 
+msgid "Clam miso soup"
+msgstr "Мисо-суп с моллюсками"
+
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
 
@@ -1400,6 +1403,9 @@ msgstr "В полдень, большой аппетит"
 
 msgid "Nori"
 msgstr "Нори"
+
+msgid "Nori onigiri"
+msgstr "Онигири с нори"
 
 msgid "Normal"
 msgstr "Обычно"

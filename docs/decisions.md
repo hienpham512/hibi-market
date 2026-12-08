@@ -886,3 +886,8 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   **title** shown under the name on the market gate ("Hibi Market / Seaside"). The game menu's **Achievements**
   opens their window.
 - Not yet: the recipe book and fish book collections, weather and tides, photo mode and the market tour, new dishes.
+
+## D94 — The first dishes from the catch (8 Dec)
+Nori onigiri (2 rice + 1 nori, the sweets kitchen, level 12, 40銭) and clam miso soup (2 shijimi + 1 soybeans, the tofu
+press, level 8, 70銭): the waters' catch now feeds the workshops and the market (sweets and tofu stores). More dishes
+(grilled ayu, eel bowl, sushi…) wait for their own workshops (the grill, the sushi bench: game-flow 9).

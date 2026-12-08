@@ -450,6 +450,9 @@ msgstr "灯笼"
 msgid "Claim"
 msgstr "领取"
 
+msgid "Clam miso soup"
+msgstr "蚬味噌汤"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
@@ -1400,6 +1403,9 @@ msgstr "中午，胃口很大"
 
 msgid "Nori"
 msgstr "海苔"
+
+msgid "Nori onigiri"
+msgstr "海苔饭团"
 
 msgid "Normal"
 msgstr "正常"
