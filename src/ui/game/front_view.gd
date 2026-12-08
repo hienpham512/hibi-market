@@ -61,13 +61,39 @@ func _ready() -> void:
 
 ## The camera's place in front of the building (turned by `_angle` around it).
 func target_transform() -> Transform3D:
-	var node := market.building_nodes.get(slot.id) as Node3D
-	var base: Vector3 = node.global_position if node != null else slot.position
-	var f: Vector3 = slot.front().rotated(Vector3.UP, _angle)
+	return transform_for(market, slot, _angle)
+
+
+static func transform_for(on: MarketBase, at: BuildingSlot, angle: float = 0.0) -> Transform3D:
+	var node := on.building_nodes.get(at.id) as Node3D
+	var base: Vector3 = node.global_position if node != null else at.position
+	var f: Vector3 = at.front().rotated(Vector3.UP, angle)
 	var side: Vector3 = f.cross(Vector3.UP).normalized()
 	var eye: Vector3 = base + f * OUT + side * SIDE + Vector3.UP * UP
-	var look: Vector3 = base + slot.front() * LOOK_OUT + Vector3.UP * LOOK_UP
+	var look: Vector3 = base + at.front() * LOOK_OUT + Vector3.UP * LOOK_UP
 	return Transform3D(Basis.looking_at(look - eye, Vector3.UP), eye)
+
+
+## A front view taken quietly, without moving the player's camera (the report's highlight, game-flow 6): a small
+## second viewport on the same world renders once from the front view's spot.
+static func capture(on: MarketBase, at: BuildingSlot, size: Vector2i = Vector2i(480, 270)) -> Image:
+	var vp := SubViewport.new()
+	vp.size = size
+	vp.world_3d = on.get_viewport().world_3d
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var cam := Camera3D.new()
+	cam.fov = FOV
+	vp.add_child(cam)
+	on.add_child(vp)
+	cam.global_transform = transform_for(on, at)
+	cam.current = true
+	for i: int in 2:
+		await RenderingServer.frame_post_draw
+	var img: Image = null
+	if is_instance_valid(vp):
+		img = vp.get_texture().get_image()
+		vp.queue_free()
+	return img
 
 
 func _process(delta: float) -> void:

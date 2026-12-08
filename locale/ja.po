@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
 
-msgid "%+d against yesterday"
-msgstr "昨日より %+d"
+msgid "%+d against the last market"
+msgstr "前回の市より%+d"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "種%d袋（%s）を手に：空いた畑の上を動かして植えましょう。"
@@ -144,6 +144,9 @@ msgstr "伝説のお客さまがいらっしゃいました：%s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる？"
 
+msgid "A market fair: more customers come"
+msgstr "市の縁日：お客さんが増えます"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
 
@@ -273,9 +276,6 @@ msgstr "夜になると妖怪が市場に来て、狐火で払います。"
 msgid "Atmosphere"
 msgstr "雰囲気"
 
-msgid "Atmosphere: %d"
-msgstr "雰囲気：%d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
 
@@ -320,6 +320,12 @@ msgstr "銭湯"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Best place: %s"
+msgstr "一番のお店：%s"
+
+msgid "Best place: none yet"
+msgstr "一番のお店：まだなし"
 
 msgid "Best seller: %s (%d)"
 msgstr "一番の売れ筋：%s（%d）"
@@ -467,6 +473,9 @@ msgstr "まずこの土地を買いましょう。"
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "買うと種が手に：空いた畑の上を動かして植えます。"
+
+msgid "By place"
+msgstr "お店ごと"
 
 msgid "Cabbage"
 msgstr "キャベツ"
@@ -672,14 +681,14 @@ msgstr "お客さま図鑑"
 msgid "Customer rarity"
 msgstr "お客さまのランク"
 
-msgid "Customers"
-msgstr "お客さん"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "まだお客さんが買えます。もう一度押すと市を終えます。"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
+
+msgid "Customers served"
+msgstr "接客したお客さん"
 
 msgid "Customers walk by and buy what they like."
 msgstr "お客さんが通りかかり、好きなものを買います。"
@@ -710,9 +719,6 @@ msgstr "昼"
 
 msgid "Day %d"
 msgstr "%d日目"
-
-msgid "Day %d record"
-msgstr "%d日目の日報"
 
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
@@ -909,6 +915,9 @@ msgstr "いい品物に、いい人たち。毎週来るよ！"
 msgid "First harvest"
 msgstr "はじめての収穫"
 
+msgid "First quarter"
+msgstr "上弦の月"
+
 msgid "Fish Book"
 msgstr "魚図鑑"
 
@@ -971,6 +980,9 @@ msgstr "お店の正面"
 
 msgid "Full"
 msgstr "満員"
+
+msgid "Full moon"
+msgstr "満月"
 
 msgid "Full moon only"
 msgstr "満月の夜だけ"
@@ -1410,6 +1422,9 @@ msgstr "提灯があるともっと来ます。"
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "水に灯 / 古き町また / 目を覚ます / 月夜の茶湯気"
 
+msgid "Last quarter"
+msgstr "下弦の月"
+
 msgid "Last: %s bought %s"
 msgstr "最後：%sが%sを買いました"
 
@@ -1490,6 +1505,9 @@ msgstr "市場"
 
 msgid "Market closed"
 msgstr "市は閉まっています"
+
+msgid "Market day %d report"
+msgstr "市の%d日目の報告"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今日は市の日！お客さんが増えます。30個売るとご褒美。"
@@ -1668,6 +1686,9 @@ msgstr "新しい土地を開墾：畑が4つ増えました！"
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
 
+msgid "New moon"
+msgstr "新月"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
 
@@ -1785,6 +1806,9 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
+msgid "Nothing sold this time"
+msgstr "今回は何も売れませんでした"
+
 msgid "Nothing today"
 msgstr "今日はなし"
 
@@ -1880,9 +1904,6 @@ msgstr "%sの注文を受けました。輪がなくなる前に届けましょ�
 
 msgid "Orders"
 msgstr "注文"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "注文：%d件届け、%d件時間切れ"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%sの種がなくなりました。たまの店にあります。"
@@ -2013,8 +2034,8 @@ msgstr "焼き物屋台"
 msgid "Press again to end"
 msgstr "もう一度押すと終了"
 
-msgid "Profit of the day"
-msgstr "今日の儲け"
+msgid "Profit of the market day"
+msgstr "市の一日のもうけ"
 
 msgid "Prosperous"
 msgstr "繁盛"
@@ -2033,6 +2054,9 @@ msgstr "行列"
 
 msgid "Queue %d/%d"
 msgstr "予約 %d/%d"
+
+msgid "Queue sales"
+msgstr "行列での売上"
 
 msgid "Quit"
 msgstr "おわる"
@@ -2337,8 +2361,17 @@ msgstr "大豆"
 msgid "Spawn the selected (or double-click)"
 msgstr "選んだお客さまを呼ぶ（ダブルクリックでも）"
 
+msgid "Special requests"
+msgstr "特別な注文"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "特別な注文：%d件届けた、%d件期限切れ"
+
 msgid "Special ×2"
 msgstr "本日の品 ×2"
+
+msgid "Special: %s sells for double"
+msgstr "おすすめ：%sが2倍で売れます"
 
 msgid "Speed tip"
 msgstr "早さのチップ"
@@ -2571,6 +2604,9 @@ msgstr "灯守"
 msgid "The broken pier"
 msgstr "壊れた桟橋"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "一番にぎわった時：%s、%d人の行列（%s）"
+
 msgid "The cat"
 msgstr "ネコ"
 
@@ -2598,6 +2634,9 @@ msgstr "台所にまたお餅の香り！市へ持って行って。お金さん
 msgid "The lake"
 msgstr "湖"
 
+msgid "The last seven markets"
+msgstr "最近7回の市"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
 
@@ -2610,11 +2649,17 @@ msgstr "市はからっぽです。建設を開いて、門のそばの古い道
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "市が開きました！24分間、お客さんが来て並びます。"
 
-msgid "The market was open %d min"
-msgstr "市の営業 %d分"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "市の営業 %d分・前回の報告からの出入り"
 
 msgid "The merchant boat"
 msgstr "商い船"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "商船が港で木箱の注文を待っています"
+
+msgid "The next market"
+msgstr "次の市"
 
 msgid "The old bridge"
 msgstr "古い橋"
@@ -2678,9 +2723,6 @@ msgstr "この名前にする"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
-
-msgid "This week"
-msgstr "今週"
 
 msgid "Three sets"
 msgstr "セット3つ"
@@ -2853,8 +2895,14 @@ msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
 msgid "Wait until the first customer reaches the counter."
 msgstr "先頭のお客さんがカウンターに着くまで待ちましょう。"
 
-msgid "Walk-in sales"
-msgstr "店頭の売り上げ"
+msgid "Walked away from a line: %d"
+msgstr "行列から帰った人：%d"
+
+msgid "Waning crescent"
+msgstr "有明月"
+
+msgid "Waning gibbous"
+msgstr "寝待月"
 
 msgid "Watch from the front"
 msgstr "正面から見る"
@@ -2876,6 +2924,15 @@ msgstr "水辺"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "畑に水をやり、ゆっくり収穫します。"
+
+msgid "Waxing crescent"
+msgstr "三日月"
+
+msgid "Waxing gibbous"
+msgstr "十三夜"
+
+msgid "Weather: %s"
+msgstr "天気：%s"
 
 msgid "Welcome 2 new residents"
 msgstr "新しい住民を2人迎える"
@@ -3002,6 +3059,9 @@ msgstr "飼料小屋で作りましょう。"
 
 msgid "sells your %s"
 msgstr "あなたの%sを売ります"
+
+msgid "sold out at %s"
+msgstr "%sに売り切れ"
 
 msgid "sweet treats"
 msgstr "お菓子"

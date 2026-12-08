@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
-msgid "%+d against yesterday"
-msgstr "어제보다 %+d"
+msgid "%+d against the last market"
+msgstr "지난 장보다 %+d"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "씨앗 %d봉지(%s)를 들었어요: 빈 밭 위로 움직여 심어요."
@@ -144,6 +144,9 @@ msgstr "전설의 손님이 찾아왔어요: %s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼요?"
 
+msgid "A market fair: more customers come"
+msgstr "장터 축제: 손님이 늘어요"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
 
@@ -273,9 +276,6 @@ msgstr "밤이 되면 요괴들이 시장에 와서 여우불로 값을 치러�
 msgid "Atmosphere"
 msgstr "분위기"
 
-msgid "Atmosphere: %d"
-msgstr "분위기: %d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
 
@@ -320,6 +320,12 @@ msgstr "목욕탕"
 
 msgid "Benji"
 msgstr "벤지"
+
+msgid "Best place: %s"
+msgstr "최고의 가게: %s"
+
+msgid "Best place: none yet"
+msgstr "최고의 가게: 아직 없음"
 
 msgid "Best seller: %s (%d)"
 msgstr "가장 잘 팔린 것: %s (%d)"
@@ -467,6 +473,9 @@ msgstr "먼저 이 땅을 사세요."
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
+
+msgid "By place"
+msgstr "가게별"
 
 msgid "Cabbage"
 msgstr "양배추"
@@ -672,14 +681,14 @@ msgstr "손님 도감"
 msgid "Customer rarity"
 msgstr "손님 등급"
 
-msgid "Customers"
-msgstr "손님"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "아직 손님이 살 수 있어요. 한 번 더 누르면 장을 마칩니다."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
+
+msgid "Customers served"
+msgstr "응대한 손님"
 
 msgid "Customers walk by and buy what they like."
 msgstr "손님들이 지나가며 좋아하는 걸 사요."
@@ -710,9 +719,6 @@ msgstr "낮"
 
 msgid "Day %d"
 msgstr "%d일째"
-
-msgid "Day %d record"
-msgstr "%d일째 기록"
 
 msgid "Day / night preview (N)"
 msgstr "낮 / 밤 미리보기 (N)"
@@ -909,6 +915,9 @@ msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 msgid "First harvest"
 msgstr "첫 수확"
 
+msgid "First quarter"
+msgstr "상현달"
+
 msgid "Fish Book"
 msgstr "물고기 도감"
 
@@ -971,6 +980,9 @@ msgstr "가게 정면"
 
 msgid "Full"
 msgstr "가득 참"
+
+msgid "Full moon"
+msgstr "보름달"
 
 msgid "Full moon only"
 msgstr "보름달에만"
@@ -1410,6 +1422,9 @@ msgstr "등불이 있으면 더 많이 와요."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "물 위의 등불 / 옛 마을 다시 깨어나 / 달빛 속 찻김"
 
+msgid "Last quarter"
+msgstr "하현달"
+
 msgid "Last: %s bought %s"
 msgstr "최근: %s 님이 %s 구매"
 
@@ -1490,6 +1505,9 @@ msgstr "시장"
 
 msgid "Market closed"
 msgstr "장 닫힘"
+
+msgid "Market day %d report"
+msgstr "%d번째 장 보고서"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요."
@@ -1668,6 +1686,9 @@ msgstr "새 땅 개간: 밭 4개 추가!"
 msgid "New land! The market can grow here."
 msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
 
+msgid "New moon"
+msgstr "삭(그믐)"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
 
@@ -1785,6 +1806,9 @@ msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
+msgid "Nothing sold this time"
+msgstr "이번엔 팔린 게 없어요"
+
 msgid "Nothing today"
 msgstr "오늘은 없음"
 
@@ -1880,9 +1904,6 @@ msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
 
 msgid "Orders"
 msgstr "주문"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "주문: %d 배달, %d 시간 초과"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
@@ -2013,8 +2034,8 @@ msgstr "도자기 노점"
 msgid "Press again to end"
 msgstr "한 번 더 누르면 종료"
 
-msgid "Profit of the day"
-msgstr "오늘의 이익"
+msgid "Profit of the market day"
+msgstr "이번 장의 이익"
 
 msgid "Prosperous"
 msgstr "번성하는"
@@ -2033,6 +2054,9 @@ msgstr "줄"
 
 msgid "Queue %d/%d"
 msgstr "대기열 %d/%d"
+
+msgid "Queue sales"
+msgstr "줄 판매"
 
 msgid "Quit"
 msgstr "종료"
@@ -2337,8 +2361,17 @@ msgstr "콩"
 msgid "Spawn the selected (or double-click)"
 msgstr "선택한 손님 부르기 (또는 더블 클릭)"
 
+msgid "Special requests"
+msgstr "특별 주문"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "특별 주문: %d건 전달, %d건 만료"
+
 msgid "Special ×2"
 msgstr "오늘의 상품 ×2"
+
+msgid "Special: %s sells for double"
+msgstr "오늘의 특선: %s 두 배 가격"
 
 msgid "Speed tip"
 msgstr "빠른 배달 팁"
@@ -2571,6 +2604,9 @@ msgstr "등불 뱃사공"
 msgid "The broken pier"
 msgstr "부서진 부두"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "가장 붐빈 순간: %s, %d명 줄 (%s)"
+
 msgid "The cat"
 msgstr "고양이"
 
@@ -2598,6 +2634,9 @@ msgstr "부엌에서 다시 모찌 냄새가 나요! 시장(市)으로 가져가
 msgid "The lake"
 msgstr "호수"
 
+msgid "The last seven markets"
+msgstr "최근 일곱 번의 장"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "장이 끝났어요. 기다리던 주문은 취소돼요(다시 올 거예요)."
 
@@ -2610,11 +2649,17 @@ msgstr "장이 비어 있어요. 건설을 열고 문 옆 옛길에 채소 노�
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "장이 열렸어요! 24분 동안 손님이 와서 줄을 서요."
 
-msgid "The market was open %d min"
-msgstr "장 영업 %d분"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "장 영업 %d분 · 지난 보고 이후의 수입과 지출"
 
 msgid "The merchant boat"
 msgstr "상선"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "상선이 항구에서 상자 주문을 기다려요"
+
+msgid "The next market"
+msgstr "다음 장"
 
 msgid "The old bridge"
 msgstr "옛 다리"
@@ -2678,9 +2723,6 @@ msgstr "이 이름으로 할래요"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."
-
-msgid "This week"
-msgstr "이번 주"
 
 msgid "Three sets"
 msgstr "세트 3개"
@@ -2853,8 +2895,14 @@ msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 msgid "Wait until the first customer reaches the counter."
 msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 
-msgid "Walk-in sales"
-msgstr "가게 판매"
+msgid "Walked away from a line: %d"
+msgstr "줄에서 떠난 손님: %d"
+
+msgid "Waning crescent"
+msgstr "그믐달"
+
+msgid "Waning gibbous"
+msgstr "기우는 달"
 
 msgid "Watch from the front"
 msgstr "정면에서 보기"
@@ -2876,6 +2924,15 @@ msgstr "물가"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "밭에 물을 주고 천천히 수확해요."
+
+msgid "Waxing crescent"
+msgstr "초승달"
+
+msgid "Waxing gibbous"
+msgstr "차오르는 달"
+
+msgid "Weather: %s"
+msgstr "날씨: %s"
 
 msgid "Welcome 2 new residents"
 msgstr "새 주민 2명 맞이하기"
@@ -3002,6 +3059,9 @@ msgstr "사료 방앗간에서 만드세요."
 
 msgid "sells your %s"
 msgstr "당신의 %s을(를) 팔아요"
+
+msgid "sold out at %s"
+msgstr "%s에 매진"
 
 msgid "sweet treats"
 msgstr "과자"

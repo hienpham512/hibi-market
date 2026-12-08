@@ -147,3 +147,28 @@ func test_sales_are_logged_for_the_live_view() -> void:
 	assert_true(MarketRules.sales_at(game, "sweets_stall").is_empty(), "each place its own")
 	assert_eq(MarketRules.hour_at_minute(0.0), 7.5, "the log's minute 0 is the morning")
 	_teardown()
+
+
+func test_the_report_by_place_and_sold_out() -> void:
+	_setup()
+	game.stock["vegetable_stall"] = {"daikon": 2}
+	game.stock["sweets_stall"] = {"mochi": 1}
+	_ask(&"open_market", {})
+	clock.time += 60
+	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c04_fumi", "tier": 0})
+	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c04_fumi", "tier": 0})
+	clock.time += 60
+	_ask(&"sell", {"store": "sweets_stall", "item": "mochi", "night": false, "spend": 1.0, "who": "c01_hana", "tier": 1})
+	var places: Dictionary = DayRecord.by_place(game.today)
+	assert_eq(int(places.vegetable_stall.sold), 2, "each place's sales")
+	assert_eq(DayRecord.best_place(game.today), "vegetable_stall" if int(places.vegetable_stall.coins) >= int(places.sweets_stall.coins) else "sweets_stall", "the best place earns most")
+	assert_eq(DayRecord.served_by_tier(game.today), {0: 1, 1: 1}, "a customer buying two counts once")
+	var out: Dictionary = game.today.sold_out_at
+	assert_true(int(out.vegetable_stall) == 60 and int(out.sweets_stall) == 120, "when each place sold out")
+	_teardown()
+
+
+func test_the_moon_follows_the_market_days() -> void:
+	assert_true(MarketRules.full_moon(4) and MarketRules.full_moon(12), "full every eighth market day")
+	assert_false(MarketRules.full_moon(5), "not every day")
+	assert_eq(MarketRules.MOON_NAMES[MarketRules.moon_phase(0)], "New moon", "a new moon to start")

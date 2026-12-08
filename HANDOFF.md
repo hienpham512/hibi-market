@@ -1,3 +1,6 @@
+> **8 Dec, late night (v4):** phase 4, the market report (highlight picture, by place, the next market, the moon),
+> is on `feature/v4-market-report` (D105). `docs/progress/market-report.md`. Phases 2–4 of v4 are done.
+
 > **8 Dec, night (v4):** phase 3, the building live view (Sales, Stock, Queue, Staff, Front view tabs) and the
 > front view camera, is on `feature/v4-live-view` (D104). `docs/progress/live-view.md`. Phase 4 (the report) is next.
 

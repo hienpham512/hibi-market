@@ -2010,6 +2010,7 @@ func _process(delta: float) -> void:
 		_check_expired()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
+		_watch_lines()
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 4.0
@@ -2467,6 +2468,7 @@ func open_market() -> bool:
 	if not r.accepted:
 		return false
 	_sold_out_told = false
+	_peaks.clear()
 	_sound(&"bell")
 	if places.current != &"market":
 		places.switch_to(&"market")
@@ -2520,11 +2522,85 @@ func close_day(next_day: int = -1) -> void:
 	if DayRecord.ends_week(game.records):
 		scroll.week = DayRecord.week_profits(game.records)
 	scroll.tomorrow = _tomorrow_hint()
+	scroll.next_market = _next_market()
+	scroll.place_names = _place_names()
+	var best: String = DayRecord.best_place(done)
+	var peak: Dictionary = _peaks.get(best, {}) if not best.is_empty() else {}
+	if not peak.has("image"):  # (the best place had no line worth a picture: the busiest one that had)
+		for store: Variant in _peaks:
+			if (_peaks[store] as Dictionary).has("image") and (peak.is_empty() or int(_peaks[store].len) > int(peak.get("len", 0))):
+				peak = _peaks[store]
+				best = String(store)
+	if peak.has("image"):
+		scroll.highlight = ImageTexture.create_from_image(peak.image)
+		scroll.highlight_caption = tr("The busiest moment: %s, %d in line at %s") % [String(scroll.place_names.get(best, best)),
+			int(peak.len), GameClock.clock_text(MarketRules.hour_at_minute(float(peak.t) / 60.0) * 60.0, GameLanguage.current())]
+	_peaks.clear()
 	scroll.item_name = func(id: String) -> String:
 		var item: ItemData = game.items.get(StringName(id)) as ItemData
 		return tr(item.display_name) if item != null else id
 	_sound(&"bell")
 	await _show_overlay(scroll, scroll.closed)
+
+
+## The market's places: id -> their name (for the report).
+func _place_names() -> Dictionary:
+	var out: Dictionary = {}
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.layout != null:
+		for b: BuildingSlot in market.layout.buildings:
+			out[String(b.id)] = tr(b.display_name)
+	return out
+
+
+## The next market (game-flow 6): the weather now, the moon, a fair, the special, the merchant ship, a new face.
+func _next_market() -> Array:
+	var day: int = int(game.today.get("day", 0))
+	var out: Array = [["daynight", tr("Weather: %s") % Weather.label(game.now())],
+		["moon", tr(MarketRules.MOON_NAMES[MarketRules.moon_phase(day)])]]
+	if Extras.is_fair(day):
+		out.append(["lantern", tr("A market fair: more customers come")])
+	var special: ItemData = game.items.get(StringName(Extras.special_for(game, day))) as ItemData
+	if special != null:
+		out.append([String(special.id), tr("Special: %s sells for double") % tr(special.display_name)])
+	if game.waters_open.has("sea"):
+		out.append(["orders", tr("The merchant ship waits in port with crate orders")])
+	var hint: String = _tomorrow_hint()
+	if not hint.is_empty():
+		out.append(["book", hint])
+	return out
+
+
+## Each place's busiest moment this market day (the report's highlight): its longest line, when, and a front-view
+## picture taken then (only while the market is on screen).
+var _peaks: Dictionary = {}
+var _capturing: bool = false
+var _captured_at: int = -100
+
+
+func _watch_lines() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null or market.layout == null or game.market_open_at <= 0 or _capturing:
+		return
+	var at: int = game.now() - game.market_open_at
+	for b: BuildingSlot in market.layout.buildings:
+		if not b.in_menu:
+			continue
+		var n: int = market.visitors.line_length(String(b.id))
+		var peak: Dictionary = _peaks.get(String(b.id), {})
+		if n < 2 or n <= int(peak.get("len", 0)):
+			continue
+		peak = {"len": n, "t": at}
+		_peaks[String(b.id)] = peak
+		var seen: bool = places.current == &"market" and market.is_inside_tree() and (photo == null or not is_instance_valid(photo))
+		if seen and Time.get_ticks_msec() / 1000 - _captured_at >= 5:
+			_capturing = true
+			_captured_at = Time.get_ticks_msec() / 1000
+			var img: Image = await FrontView.capture(market, b)
+			_capturing = false
+			if img != null:
+				peak["image"] = img
+		return  # (one a tick)
 
 
 ## A word about tomorrow: a customer not met yet (rarer ones first) and their Customer Book hint. (Weather, tide,

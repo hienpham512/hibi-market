@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
-msgid "%+d against yesterday"
-msgstr "比昨天 %+d"
+msgid "%+d against the last market"
+msgstr "比上次市集%+d"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
@@ -144,6 +144,9 @@ msgstr "传说中的客人光临了：%s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
 
+msgid "A market fair: more customers come"
+msgstr "市集庙会：顾客更多"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "小镇氛围越好，他们来得越快。"
 
@@ -273,9 +276,6 @@ msgstr "夜晚妖怪会来市场，用狐火付款。"
 msgid "Atmosphere"
 msgstr "氛围"
 
-msgid "Atmosphere: %d"
-msgstr "氛围：%d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
 
@@ -320,6 +320,12 @@ msgstr "澡堂"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Best place: %s"
+msgstr "最佳店铺：%s"
+
+msgid "Best place: none yet"
+msgstr "最佳店铺：暂无"
 
 msgid "Best seller: %s (%d)"
 msgstr "最畅销：%s（%d）"
@@ -467,6 +473,9 @@ msgstr "请先买下这块地。"
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "买下后种子在手上：在空地上移动即可播种。"
+
+msgid "By place"
+msgstr "按店铺"
 
 msgid "Cabbage"
 msgstr "卷心菜"
@@ -672,14 +681,14 @@ msgstr "客人图鉴"
 msgid "Customer rarity"
 msgstr "客人稀有度"
 
-msgid "Customers"
-msgstr "客人"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "顾客还能购物。再按一次结束市集。"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
+
+msgid "Customers served"
+msgstr "招待的顾客"
 
 msgid "Customers walk by and buy what they like."
 msgstr "顾客路过时会买他们喜欢的东西。"
@@ -710,9 +719,6 @@ msgstr "白天"
 
 msgid "Day %d"
 msgstr "第%d天"
-
-msgid "Day %d record"
-msgstr "第 %d 天日报"
 
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
@@ -909,6 +915,9 @@ msgstr "好货，好人。我每周都会来！"
 msgid "First harvest"
 msgstr "第一次收获"
 
+msgid "First quarter"
+msgstr "上弦月"
+
 msgid "Fish Book"
 msgstr "鱼类图鉴"
 
@@ -971,6 +980,9 @@ msgstr "店铺正面"
 
 msgid "Full"
 msgstr "已满"
+
+msgid "Full moon"
+msgstr "满月"
 
 msgid "Full moon only"
 msgstr "仅限满月"
@@ -1410,6 +1422,9 @@ msgstr "灯笼会引来更多。"
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "灯映水面 / 古镇重又苏醒 / 月下茶烟"
 
+msgid "Last quarter"
+msgstr "下弦月"
+
 msgid "Last: %s bought %s"
 msgstr "最近：%s买了%s"
 
@@ -1490,6 +1505,9 @@ msgstr "市集"
 
 msgid "Market closed"
 msgstr "市集已关闭"
+
+msgid "Market day %d report"
+msgstr "第%d天市集报告"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
@@ -1668,6 +1686,9 @@ msgstr "开垦了新土地：多了 4 块田！"
 msgid "New land! The market can grow here."
 msgstr "新土地！市集可以在这里扩展了。"
 
+msgid "New moon"
+msgstr "新月"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
@@ -1785,6 +1806,9 @@ msgstr "还不能建造（缺钱或缺路）。"
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 
+msgid "Nothing sold this time"
+msgstr "这次什么也没卖出"
+
 msgid "Nothing today"
 msgstr "今天没有"
 
@@ -1880,9 +1904,6 @@ msgstr "已接下%s的订单。在圆环走完前交付吧。"
 
 msgid "Orders"
 msgstr "订单"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "订单：交付 %d，超时 %d"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
@@ -2013,8 +2034,8 @@ msgstr "陶器摊"
 msgid "Press again to end"
 msgstr "再按一次结束"
 
-msgid "Profit of the day"
-msgstr "今日利润"
+msgid "Profit of the market day"
+msgstr "本次市集利润"
 
 msgid "Prosperous"
 msgstr "繁荣的"
@@ -2033,6 +2054,9 @@ msgstr "排队"
 
 msgid "Queue %d/%d"
 msgstr "队列 %d/%d"
+
+msgid "Queue sales"
+msgstr "排队销售"
 
 msgid "Quit"
 msgstr "退出"
@@ -2337,8 +2361,17 @@ msgstr "大豆"
 msgid "Spawn the selected (or double-click)"
 msgstr "召唤所选客人（或双击）"
 
+msgid "Special requests"
+msgstr "特别订单"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "特别订单：已交%d个，超时%d个"
+
 msgid "Special ×2"
 msgstr "特价 ×2"
+
+msgid "Special: %s sells for double"
+msgstr "特价：%s双倍卖出"
 
 msgid "Speed tip"
 msgstr "快速小费"
@@ -2571,6 +2604,9 @@ msgstr "灯守"
 msgid "The broken pier"
 msgstr "破旧的码头"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "最热闹的时刻：%s，%d人排队，时间%s"
+
 msgid "The cat"
 msgstr "猫咪"
 
@@ -2598,6 +2634,9 @@ msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
 msgid "The lake"
 msgstr "湖"
 
+msgid "The last seven markets"
+msgstr "最近七次市集"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
 
@@ -2610,11 +2649,17 @@ msgstr "市集空空的。打开建造，在大门旁的旧路边放下蔬菜摊
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "开市了！顾客会来排队24分钟。"
 
-msgid "The market was open %d min"
-msgstr "市集营业了%d分钟"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "市集营业%d分钟・自上次报告以来的收支"
 
 msgid "The merchant boat"
 msgstr "商船"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "商船在港口等着木箱订单"
+
+msgid "The next market"
+msgstr "下次市集"
 
 msgid "The old bridge"
 msgstr "旧桥"
@@ -2678,9 +2723,6 @@ msgstr "就用这个名字"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
-
-msgid "This week"
-msgstr "本周"
 
 msgid "Three sets"
 msgstr "三套装饰"
@@ -2853,8 +2895,14 @@ msgstr "等作物图标在田地上方跳动。"
 msgid "Wait until the first customer reaches the counter."
 msgstr "等第一位顾客走到柜台。"
 
-msgid "Walk-in sales"
-msgstr "门店销售"
+msgid "Walked away from a line: %d"
+msgstr "离开队伍的人：%d"
+
+msgid "Waning crescent"
+msgstr "残月"
+
+msgid "Waning gibbous"
+msgstr "亏凸月"
 
 msgid "Watch from the front"
 msgstr "从正面观看"
@@ -2876,6 +2924,15 @@ msgstr "水域"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "浇水并慢慢收获田地。"
+
+msgid "Waxing crescent"
+msgstr "蛾眉月"
+
+msgid "Waxing gibbous"
+msgstr "盈凸月"
+
+msgid "Weather: %s"
+msgstr "天气：%s"
 
 msgid "Welcome 2 new residents"
 msgstr "迎来 2 位新居民"
@@ -3002,6 +3059,9 @@ msgstr "去饲料磨坊制作吧。"
 
 msgid "sells your %s"
 msgstr "出售你的%s"
+
+msgid "sold out at %s"
+msgstr "%s售罄"
 
 msgid "sweet treats"
 msgstr "甜点"

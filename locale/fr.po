@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
 
-msgid "%+d against yesterday"
-msgstr "%+d par rapport à hier"
+msgid "%+d against the last market"
+msgstr "%+d par rapport au dernier marché"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d graines de %s en main : passez sur les parcelles vides pour planter."
@@ -144,6 +144,9 @@ msgstr "Un client légendaire est arrivé : %s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Une lettre d'une de mes élèves, quarante ans plus tard. Imaginez !"
 
+msgid "A market fair: more customers come"
+msgstr "Foire du marché : plus de clients"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Une ville plus agréable (ambiance) les attire plus vite."
 
@@ -273,9 +276,6 @@ msgstr "La nuit, les esprits viennent au marché et paient en kitsunebi."
 msgid "Atmosphere"
 msgstr "Ambiance"
 
-msgid "Atmosphere: %d"
-msgstr "Ambiance : %d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Ambiance : les décorations attirent plus de visiteurs, et des plus rares"
 
@@ -320,6 +320,12 @@ msgstr "Bains publics"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Best place: %s"
+msgstr "Meilleur lieu : %s"
+
+msgid "Best place: none yet"
+msgstr "Meilleur lieu : aucun pour l'instant"
 
 msgid "Best seller: %s (%d)"
 msgstr "Meilleure vente : %s (%d)"
@@ -467,6 +473,9 @@ msgstr "Achetez d'abord ce terrain."
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Acheter met les graines en main : passez sur les parcelles vides."
+
+msgid "By place"
+msgstr "Par lieu"
 
 msgid "Cabbage"
 msgstr "Chou"
@@ -672,14 +681,14 @@ msgstr "Livre des clients"
 msgid "Customer rarity"
 msgstr "Rareté des clients"
 
-msgid "Customers"
-msgstr "Clients"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "Les clients peuvent encore acheter. Appuyez de nouveau pour fermer le marché."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Les clients viennent plus souvent pour les décorations qu'ils aiment."
+
+msgid "Customers served"
+msgstr "Clients servis"
 
 msgid "Customers walk by and buy what they like."
 msgstr "Les clients passent et achètent ce qui leur plaît."
@@ -710,9 +719,6 @@ msgstr "Jour"
 
 msgid "Day %d"
 msgstr "Jour %d"
-
-msgid "Day %d record"
-msgstr "Relevé du jour %d"
 
 msgid "Day / night preview (N)"
 msgstr "Aperçu jour / nuit (N)"
@@ -909,6 +915,9 @@ msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
 msgid "First harvest"
 msgstr "Première récolte"
 
+msgid "First quarter"
+msgstr "Premier quartier"
+
 msgid "Fish Book"
 msgstr "Livre des poissons"
 
@@ -971,6 +980,9 @@ msgstr "Vues de face"
 
 msgid "Full"
 msgstr "Complet"
+
+msgid "Full moon"
+msgstr "Pleine lune"
 
 msgid "Full moon only"
 msgstr "Seulement à la pleine lune"
@@ -1410,6 +1422,9 @@ msgstr "Les lanternes en attirent davantage."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Lanternes sur l'eau / la vieille ville s'éveille / vapeur de thé sous la lune"
 
+msgid "Last quarter"
+msgstr "Dernier quartier"
+
 msgid "Last: %s bought %s"
 msgstr "Dernier : %s a acheté %s"
 
@@ -1490,6 +1505,9 @@ msgstr "Marché"
 
 msgid "Market closed"
 msgstr "Marché fermé"
+
+msgid "Market day %d report"
+msgstr "Rapport du jour de marché %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Foire au marché aujourd'hui ! Plus de clients ; vendez 30 produits pour le prix de la foire."
@@ -1668,6 +1686,9 @@ msgstr "Nouveau terrain défriché : 4 parcelles de plus !"
 msgid "New land! The market can grow here."
 msgstr "Nouveau terrain ! Le marché peut s'étendre ici."
 
+msgid "New moon"
+msgstr "Nouvelle lune"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "De nouveaux habitants s'installent seuls quand il y a de la place."
 
@@ -1785,6 +1806,9 @@ msgstr "Rien ne peut encore être construit (argent ou chemin manquant)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Rien pour ce lieu dans l'entrepôt : cultivez ou fabriquez-en à la ferme."
 
+msgid "Nothing sold this time"
+msgstr "Rien de vendu cette fois"
+
 msgid "Nothing today"
 msgstr "Rien aujourd'hui"
 
@@ -1880,9 +1904,6 @@ msgstr "Commande de %s acceptée. Livrez-la avant la fin de l'anneau."
 
 msgid "Orders"
 msgstr "Commandes"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "Commandes : %d livrées, %d expirées"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Plus de graines de %s : la boutique de Tama en a."
@@ -2013,8 +2034,8 @@ msgstr "Étal de poterie"
 msgid "Press again to end"
 msgstr "Appuyez encore pour fermer"
 
-msgid "Profit of the day"
-msgstr "Bénéfice du jour"
+msgid "Profit of the market day"
+msgstr "Bénéfice du jour de marché"
 
 msgid "Prosperous"
 msgstr "prospère"
@@ -2033,6 +2054,9 @@ msgstr "File"
 
 msgid "Queue %d/%d"
 msgstr "File %d/%d"
+
+msgid "Queue sales"
+msgstr "Ventes en file"
 
 msgid "Quit"
 msgstr "Quitter"
@@ -2337,8 +2361,17 @@ msgstr "Soja"
 msgid "Spawn the selected (or double-click)"
 msgstr "Faire venir la sélection (ou double-clic)"
 
+msgid "Special requests"
+msgstr "Demandes spéciales"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "Demandes spéciales : %d livrées, %d expirées"
+
 msgid "Special ×2"
 msgstr "Spécial ×2"
+
+msgid "Special: %s sells for double"
+msgstr "Spécialité : %s se vend le double"
 
 msgid "Speed tip"
 msgstr "Pourboire de rapidité"
@@ -2571,6 +2604,9 @@ msgstr "Le Passeur à la lanterne"
 msgid "The broken pier"
 msgstr "Le ponton brisé"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "Le moment le plus animé : %s, %d dans la file à %s"
+
 msgid "The cat"
 msgstr "Le chat"
 
@@ -2598,6 +2634,9 @@ msgstr "La cuisine sent à nouveau le mochi ! Portez-le au marché (市) : Okane
 msgid "The lake"
 msgstr "Le lac"
 
+msgid "The last seven markets"
+msgstr "Les sept derniers marchés"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Le marché est fermé : les commandes en attente sont abandonnées (ils reviendront)."
 
@@ -2610,11 +2649,17 @@ msgstr "Le marché est vide. Ouvrez Construire et placez l'échoppe de légumes 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Le marché est ouvert ! Les clients viennent faire la queue pendant 24 minutes."
 
-msgid "The market was open %d min"
-msgstr "Marché ouvert %d min"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "Marché ouvert %d min · entrées et sorties depuis le dernier rapport"
 
 msgid "The merchant boat"
 msgstr "Le bateau marchand"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "Le navire marchand attend au port avec des commandes de caisses"
+
+msgid "The next market"
+msgstr "Le prochain marché"
 
 msgid "The old bridge"
 msgstr "Le vieux pont"
@@ -2678,9 +2723,6 @@ msgstr "Ce sera notre nom"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."
-
-msgid "This week"
-msgstr "Cette semaine"
 
 msgid "Three sets"
 msgstr "Trois ensembles"
@@ -2853,8 +2895,14 @@ msgstr "Attendez que l'image de la culture saute au-dessus du champ."
 msgid "Wait until the first customer reaches the counter."
 msgstr "Attendez que le premier client arrive au comptoir."
 
-msgid "Walk-in sales"
-msgstr "Ventes au comptoir"
+msgid "Walked away from a line: %d"
+msgstr "Partis d'une file : %d"
+
+msgid "Waning crescent"
+msgstr "Dernier croissant"
+
+msgid "Waning gibbous"
+msgstr "Gibbeuse décroissante"
 
 msgid "Watch from the front"
 msgstr "Regarder de face"
@@ -2876,6 +2924,15 @@ msgstr "Eaux"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Arrose et récolte les champs, lentement."
+
+msgid "Waxing crescent"
+msgstr "Premier croissant"
+
+msgid "Waxing gibbous"
+msgstr "Gibbeuse croissante"
+
+msgid "Weather: %s"
+msgstr "Météo : %s"
 
 msgid "Welcome 2 new residents"
 msgstr "Accueillir 2 nouveaux habitants"
@@ -3002,6 +3059,9 @@ msgstr "fabriquez-en au moulin à fourrage."
 
 msgid "sells your %s"
 msgstr "vend vos %s"
+
+msgid "sold out at %s"
+msgstr "épuisé à %s"
 
 msgid "sweet treats"
 msgstr "douceurs"

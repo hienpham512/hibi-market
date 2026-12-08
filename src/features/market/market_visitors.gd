@@ -170,6 +170,8 @@ func _measure() -> void:
 
 ## Rarity's visit limits (rarity.md section 2): Epic once a game day, Mythic once a real day, Legendary once a week.
 func _visit_allowed(p: CustomerProfile) -> bool:
+	if p.conditions != null and p.conditions.moon == &"full" and not MarketRules.full_moon(int(market.game.today.get("day", 0))):
+		return false  # (full moon only: rarity.md)
 	var last: int = int(market.game.last_visit.get(String(p.id), 0))
 	if last <= 0:
 		return true

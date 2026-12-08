@@ -1141,3 +1141,38 @@ Screenshots: `docs/screenshots/market_session/`.
   walks home, and up to 7 + residents customers at once.
 
 Screenshots: `docs/screenshots/live_view/`.
+
+## D105 — Phase 4 of game flow v4: the market report (8 Dec)
+- **When it shows:** each time a market session ends, whether at 24 minutes or early. It is the same scroll as
+  before, rebuilt as v4 section 6 describes, two columns wide.
+- **Layout:**
+  - The title "Market day N report · 市の報告", and how long the market was open.
+  - Income and spending **since the last report**. Purchases made at the farm between markets land on the next
+    report. The labels are "Queue sales" and "Special requests".
+  - The profit of the market day, against the last market.
+  - **The highlight:** the busiest place at its busiest moment, seen from the front, with "The busiest moment:
+    <place>, <n> in line at <time>".
+  - **By place:** each place's sales and coins (the best one starred), when it sold out, and how many walked away.
+  - Customers served by tier (a customer who buys two goods counts once), walk-aways, special requests delivered
+    and run out, hearts, the best seller, the best place, new Book pages, harvests, and atmosphere as 0–5 stars
+    (1 star per 20).
+  - **The next market:** the weather now, the moon, a fair, the next special, the merchant ship (once the sea is
+    open), and a new face's Book hint.
+  - Every seventh market day, **the last seven markets** chart.
+  - A long report on a small screen is scaled down to fit.
+- **The highlight picture:**
+  - While the market is open, `GamePlay._watch_lines` notes each place's longest line. When a line beats its own
+    record (2 or more waiting), `FrontView.capture` renders the front view once in a small second viewport on the
+    same world. The player's camera never moves.
+  - It captures only while the market is on screen, at most once every 5 s.
+  - The report uses the best place's picture, or else the busiest place that has one.
+  - Pictures are kept in memory only, so a report after a reload has none.
+- **The data:** the rules write `today.sold_out_at` (the session second each place's shelf ran empty) beside the
+  sales log (D104). `DayRecord.by_place`, `best_place` and `served_by_tier` read them.
+- **The moon** follows the market days: an eight-day round, full on the fifth (`MarketRules.moon_phase`,
+  `full_moon`). Customers marked "full moon only" (Usagi, the moon rabbit) now wait for it. Nothing enforced that
+  condition before.
+- **No tides yet:** the game has no tide system, so the forecast leaves tides out. Weather is the current hour's
+  (it is drawn by the real hour).
+
+Screenshots: `docs/screenshots/market_report/`.

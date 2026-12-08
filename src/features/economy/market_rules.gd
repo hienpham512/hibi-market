@@ -256,6 +256,11 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if int(shelf[key]) <= 0:
 		shelf.erase(key)
 	game.stock[store] = shelf
+	if shelf.is_empty() and game.market_open_at > 0:  # (the report: when each place sold out, game-flow 6)
+		var out_at: Dictionary = game.today.get("sold_out_at", {})
+		if not out_at.has(store):
+			out_at[store] = game.now() - game.market_open_at
+			game.today["sold_out_at"] = out_at
 	var night: bool = bool(r.payload.get("night", false))
 	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1]
 	var paid: int
@@ -479,6 +484,22 @@ static func sales_at(state: GameState, store: String) -> Array:
 	var out: Array = (state.today.get("sales", []) as Array).filter(func(e: Variant) -> bool: return String((e as Dictionary).s) == store)
 	out.reverse()
 	return out
+
+
+## The moon over a market day (game-flow 6 "the next market"; rarity.md conditions): an eight-day round, full on the
+## fifth. Customers who come only under the full moon wait for it.
+const MOON_NAMES: Array[String] = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon",
+	"Waning gibbous", "Last quarter", "Waning crescent"]
+const _MOON_WORDS: Array = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon",  # i18n
+	"Waning gibbous", "Last quarter", "Waning crescent"]  # i18n
+
+
+static func moon_phase(day: int) -> int:
+	return posmod(day, 8)
+
+
+static func full_moon(day: int) -> bool:
+	return moon_phase(day) == 4
 
 
 ## Is the market open now (and its time not yet up)?

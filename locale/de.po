@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
-msgid "%+d against yesterday"
-msgstr "%+d gegenüber gestern"
+msgid "%+d against the last market"
+msgstr "%+d gegenüber dem letzten Markt"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d %s-Saatpäckchen in der Hand: über leere Felder fahren zum Säen."
@@ -144,6 +144,9 @@ msgstr "Ein legendärer Gast ist da: %s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Ein Brief von einer meiner Schülerinnen, nach vierzig Jahren. Stell dir vor!"
 
+msgid "A market fair: more customers come"
+msgstr "Markttag mit Fest: mehr Kunden"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Eine schönere Stadt (Atmosphäre) lockt sie schneller an."
 
@@ -273,9 +276,6 @@ msgstr "Nachts kommen Geister auf den Markt und zahlen mit Kitsunebi."
 msgid "Atmosphere"
 msgstr "Atmosphäre"
 
-msgid "Atmosphere: %d"
-msgstr "Atmosphäre: %d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Atmosphäre: Dekorationen locken mehr und seltenere Besucher an"
 
@@ -320,6 +320,12 @@ msgstr "Badehaus"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Best place: %s"
+msgstr "Bester Ort: %s"
+
+msgid "Best place: none yet"
+msgstr "Bester Ort: noch keiner"
 
 msgid "Best seller: %s (%d)"
 msgstr "Bestseller: %s (%d)"
@@ -467,6 +473,9 @@ msgstr "Kauf zuerst dieses Land."
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Gekauftes Saatgut ist in der Hand: über leere Felder fahren."
+
+msgid "By place"
+msgstr "Nach Ort"
 
 msgid "Cabbage"
 msgstr "Kohl"
@@ -672,14 +681,14 @@ msgstr "Gästebuch"
 msgid "Customer rarity"
 msgstr "Seltenheit der Gäste"
 
-msgid "Customers"
-msgstr "Kunden"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "Kunden können noch kaufen. Erneut drücken, um den Markt zu beenden."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Kunden kommen öfter wegen Dekorationen, die sie mögen."
+
+msgid "Customers served"
+msgstr "Bediente Kunden"
 
 msgid "Customers walk by and buy what they like."
 msgstr "Kunden kommen vorbei und kaufen, was ihnen gefällt."
@@ -710,9 +719,6 @@ msgstr "Tag"
 
 msgid "Day %d"
 msgstr "Tag %d"
-
-msgid "Day %d record"
-msgstr "Bericht von Tag %d"
 
 msgid "Day / night preview (N)"
 msgstr "Tag / Nacht-Vorschau (N)"
@@ -909,6 +915,9 @@ msgstr "Gute Waren, gute Leute. Ich komme jede Woche wieder!"
 msgid "First harvest"
 msgstr "Erste Ernte"
 
+msgid "First quarter"
+msgstr "Erstes Viertel"
+
 msgid "Fish Book"
 msgstr "Fischbuch"
 
@@ -971,6 +980,9 @@ msgstr "Vorderansichten"
 
 msgid "Full"
 msgstr "Voll"
+
+msgid "Full moon"
+msgstr "Vollmond"
 
 msgid "Full moon only"
 msgstr "Nur bei Vollmond"
@@ -1410,6 +1422,9 @@ msgstr "Laternen locken mehr von ihnen an."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Laternen im Wasser / die alte Stadt erwacht neu / Teedampf im Mondlicht"
 
+msgid "Last quarter"
+msgstr "Letztes Viertel"
+
 msgid "Last: %s bought %s"
 msgstr "Zuletzt: %s kaufte %s"
 
@@ -1490,6 +1505,9 @@ msgstr "Markt"
 
 msgid "Market closed"
 msgstr "Markt geschlossen"
+
+msgid "Market day %d report"
+msgstr "Bericht zum Markttag %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Heute ist Markt-Fest! Mehr Kunden; verkaufe 30 Waren für den Preis."
@@ -1668,6 +1686,9 @@ msgstr "Neues Land gerodet: 4 Felder mehr!"
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
 
+msgid "New moon"
+msgstr "Neumond"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "Neue Bewohner ziehen von selbst ein, wenn Platz ist."
 
@@ -1785,6 +1806,9 @@ msgstr "Noch nichts baubar (Geld oder Weg fehlt)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Nichts für diesen Ort im Lager: an der Farm anbauen oder herstellen."
 
+msgid "Nothing sold this time"
+msgstr "Diesmal nichts verkauft"
+
 msgid "Nothing today"
 msgstr "Heute nichts"
 
@@ -1880,9 +1904,6 @@ msgstr "Bestellung von %s angenommen. Liefere sie, bevor der Ring abläuft."
 
 msgid "Orders"
 msgstr "Aufträge"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "Bestellungen: %d geliefert, %d abgelaufen"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Kein %s-Saatgut mehr: Tamas Hofladen hat welches."
@@ -2013,8 +2034,8 @@ msgstr "Töpferstand"
 msgid "Press again to end"
 msgstr "Erneut drücken zum Beenden"
 
-msgid "Profit of the day"
-msgstr "Gewinn des Tages"
+msgid "Profit of the market day"
+msgstr "Gewinn des Markttags"
 
 msgid "Prosperous"
 msgstr "wohlhabend"
@@ -2033,6 +2054,9 @@ msgstr "Schlange"
 
 msgid "Queue %d/%d"
 msgstr "Warteschlange %d/%d"
+
+msgid "Queue sales"
+msgstr "Verkäufe an der Schlange"
 
 msgid "Quit"
 msgstr "Beenden"
@@ -2337,8 +2361,17 @@ msgstr "Sojabohnen"
 msgid "Spawn the selected (or double-click)"
 msgstr "Ausgewählten rufen (oder Doppelklick)"
 
+msgid "Special requests"
+msgstr "Sonderwünsche"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "Sonderwünsche: %d geliefert, %d abgelaufen"
+
 msgid "Special ×2"
 msgstr "Spezial ×2"
+
+msgid "Special: %s sells for double"
+msgstr "Spezialität: %s bringt das Doppelte"
 
 msgid "Speed tip"
 msgstr "Trinkgeld fürs Tempo"
@@ -2571,6 +2604,9 @@ msgstr "Der Laternenfährmann"
 msgid "The broken pier"
 msgstr "Der kaputte Steg"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "Der belebteste Moment: %s, %d in der Schlange um %s"
+
 msgid "The cat"
 msgstr "Die Katze"
 
@@ -2598,6 +2634,9 @@ msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt (市): Okane-sa
 msgid "The lake"
 msgstr "Der See"
 
+msgid "The last seven markets"
+msgstr "Die letzten sieben Märkte"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Der Markt ist vorbei: Wartende Aufträge entfallen (sie kommen wieder)."
 
@@ -2610,11 +2649,17 @@ msgstr "Der Markt ist leer. Öffne Bauen und stelle den Gemüsestand an die alte
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Der Markt ist offen! 24 Minuten lang kommen Kunden und stellen sich an."
 
-msgid "The market was open %d min"
-msgstr "Markt war %d Min. offen"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "Markt %d Min. offen · Ein- und Ausgaben seit dem letzten Bericht"
 
 msgid "The merchant boat"
 msgstr "Das Händlerboot"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "Das Handelsschiff wartet im Hafen mit Kistenaufträgen"
+
+msgid "The next market"
+msgstr "Der nächste Markt"
 
 msgid "The old bridge"
 msgstr "Die alte Brücke"
@@ -2678,9 +2723,6 @@ msgstr "Das ist unser Name"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Dieser Tee... meine verstorbene Frau hat ihn genau so gemacht."
-
-msgid "This week"
-msgstr "Diese Woche"
 
 msgid "Three sets"
 msgstr "Drei Sets"
@@ -2853,8 +2895,14 @@ msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
 msgid "Wait until the first customer reaches the counter."
 msgstr "Warte, bis der erste Kunde an der Theke ist."
 
-msgid "Walk-in sales"
-msgstr "Verkäufe am Stand"
+msgid "Walked away from a line: %d"
+msgstr "Aus der Schlange gegangen: %d"
+
+msgid "Waning crescent"
+msgstr "Abnehmende Sichel"
+
+msgid "Waning gibbous"
+msgstr "Abnehmender Mond"
 
 msgid "Watch from the front"
 msgstr "Von vorn ansehen"
@@ -2876,6 +2924,15 @@ msgstr "Gewässer"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Gießt und erntet die Felder, langsam."
+
+msgid "Waxing crescent"
+msgstr "Zunehmende Sichel"
+
+msgid "Waxing gibbous"
+msgstr "Zunehmender Mond"
+
+msgid "Weather: %s"
+msgstr "Wetter: %s"
 
 msgid "Welcome 2 new residents"
 msgstr "Begrüße 2 neue Bewohner"
@@ -3002,6 +3059,9 @@ msgstr "stelle es in der Futtermühle her."
 
 msgid "sells your %s"
 msgstr "verkauft deine %s"
+
+msgid "sold out at %s"
+msgstr "ausverkauft um %s"
 
 msgid "sweet treats"
 msgstr "Süßigkeiten"

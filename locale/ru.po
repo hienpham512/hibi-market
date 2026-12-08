@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
-msgid "%+d against yesterday"
-msgstr "%+d к вчерашнему"
+msgid "%+d against the last market"
+msgstr "%+d к прошлому рынку"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "В руке семена (%d, %s): ведите над пустыми грядками, чтобы посадить."
@@ -144,6 +144,9 @@ msgstr "Прибыл легендарный гость: %s"
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
 
+msgid "A market fair: more customers come"
+msgstr "Ярмарка: покупателей больше"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
 
@@ -273,9 +276,6 @@ msgstr "Ночью на рынок приходят духи и платят к�
 msgid "Atmosphere"
 msgstr "Атмосфера"
 
-msgid "Atmosphere: %d"
-msgstr "Атмосфера: %d"
-
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Атмосфера: украшения привлекают больше гостей, и более редких"
 
@@ -320,6 +320,12 @@ msgstr "Баня"
 
 msgid "Benji"
 msgstr "Бэндзи"
+
+msgid "Best place: %s"
+msgstr "Лучшее место: %s"
+
+msgid "Best place: none yet"
+msgstr "Лучшее место: пока нет"
 
 msgid "Best seller: %s (%d)"
 msgstr "Хит продаж: %s (%d)"
@@ -467,6 +473,9 @@ msgstr "Сначала купите эту землю."
 
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Купленные семена в руке: ведите над пустыми грядками."
+
+msgid "By place"
+msgstr "По местам"
 
 msgid "Cabbage"
 msgstr "Капуста"
@@ -672,14 +681,14 @@ msgstr "Книга гостей"
 msgid "Customer rarity"
 msgstr "Редкость гостей"
 
-msgid "Customers"
-msgstr "Покупатели"
-
 msgid "Customers can still buy. Press again to end the market."
 msgstr "Покупатели ещё могут купить. Нажмите ещё раз, чтобы закрыть рынок."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
+
+msgid "Customers served"
+msgstr "Обслужено покупателей"
 
 msgid "Customers walk by and buy what they like."
 msgstr "Покупатели проходят мимо и берут то, что нравится."
@@ -710,9 +719,6 @@ msgstr "День"
 
 msgid "Day %d"
 msgstr "День %d"
-
-msgid "Day %d record"
-msgstr "Отчёт за день %d"
 
 msgid "Day / night preview (N)"
 msgstr "Предпросмотр день / ночь (N)"
@@ -909,6 +915,9 @@ msgstr "Хороший товар, хорошие люди. Буду кажду�
 msgid "First harvest"
 msgstr "Первый урожай"
 
+msgid "First quarter"
+msgstr "Первая четверть"
+
 msgid "Fish Book"
 msgstr "Книга рыб"
 
@@ -971,6 +980,9 @@ msgstr "Виды спереди"
 
 msgid "Full"
 msgstr "Полно"
+
+msgid "Full moon"
+msgstr "Полнолуние"
 
 msgid "Full moon only"
 msgstr "Только в полнолуние"
@@ -1410,6 +1422,9 @@ msgstr "Фонари привлекают их больше."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
 
+msgid "Last quarter"
+msgstr "Последняя четверть"
+
 msgid "Last: %s bought %s"
 msgstr "Последний: %s купил(а) %s"
 
@@ -1490,6 +1505,9 @@ msgstr "Рынок"
 
 msgid "Market closed"
 msgstr "Рынок закрыт"
+
+msgid "Market day %d report"
+msgstr "Отчёт за рыночный день %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Сегодня ярмарка! Покупателей больше; продайте 30 товаров ради приза."
@@ -1668,6 +1686,9 @@ msgstr "Новая земля расчищена: ещё 4 грядки!"
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
 
+msgid "New moon"
+msgstr "Новолуние"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
@@ -1785,6 +1806,9 @@ msgstr "Пока ничего не построить (не хватает де�
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товара для этого места: вырастите или сделайте на ферме."
 
+msgid "Nothing sold this time"
+msgstr "В этот раз ничего не продано"
+
 msgid "Nothing today"
 msgstr "Сегодня ничего"
 
@@ -1880,9 +1904,6 @@ msgstr "Заказ принят: %s. Выполните, пока не конч�
 
 msgid "Orders"
 msgstr "Заказы"
-
-msgid "Orders: %d delivered, %d ran out"
-msgstr "Заказы: выполнено %d, истекло %d"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
@@ -2013,8 +2034,8 @@ msgstr "Прилавок керамики"
 msgid "Press again to end"
 msgstr "Нажмите ещё раз, чтобы закрыть"
 
-msgid "Profit of the day"
-msgstr "Прибыль за день"
+msgid "Profit of the market day"
+msgstr "Прибыль рыночного дня"
 
 msgid "Prosperous"
 msgstr "процветающий"
@@ -2033,6 +2054,9 @@ msgstr "Очередь"
 
 msgid "Queue %d/%d"
 msgstr "Очередь %d/%d"
+
+msgid "Queue sales"
+msgstr "Продажи в очереди"
 
 msgid "Quit"
 msgstr "Выйти"
@@ -2337,8 +2361,17 @@ msgstr "Соевые бобы"
 msgid "Spawn the selected (or double-click)"
 msgstr "Позвать выбранного (или двойной щелчок)"
 
+msgid "Special requests"
+msgstr "Особые заказы"
+
+msgid "Special requests: %d delivered, %d ran out"
+msgstr "Особые заказы: доставлено %d, просрочено %d"
+
 msgid "Special ×2"
 msgstr "Особое ×2"
+
+msgid "Special: %s sells for double"
+msgstr "Особое: %s продаётся вдвое дороже"
 
 msgid "Speed tip"
 msgstr "Чаевые за скорость"
@@ -2571,6 +2604,9 @@ msgstr "Фонарный перевозчик"
 msgid "The broken pier"
 msgstr "Сломанный причал"
 
+msgid "The busiest moment: %s, %d in line at %s"
+msgstr "Самый оживлённый момент: %s, %d в очереди в %s"
+
 msgid "The cat"
 msgstr "Кошка"
 
@@ -2598,6 +2634,9 @@ msgstr "На кухне снова пахнет моти! Несите на ры
 msgid "The lake"
 msgstr "Озеро"
 
+msgid "The last seven markets"
+msgstr "Последние семь рынков"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
 
@@ -2610,11 +2649,17 @@ msgstr "Рынок пуст. Откройте «Строить» и постав
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Рынок открыт! 24 минуты покупатели приходят и встают в очередь."
 
-msgid "The market was open %d min"
-msgstr "Рынок работал %d мин"
+msgid "The market was open %d min · money in and out since the last report"
+msgstr "Рынок работал %d мин · доходы и расходы с прошлого отчёта"
 
 msgid "The merchant boat"
 msgstr "Торговая лодка"
+
+msgid "The merchant ship waits in port with crate orders"
+msgstr "Торговый корабль ждёт в порту с заказами ящиков"
+
+msgid "The next market"
+msgstr "Следующий рынок"
 
 msgid "The old bridge"
 msgstr "Старый мост"
@@ -2678,9 +2723,6 @@ msgstr "Это наше имя"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
-
-msgid "This week"
-msgstr "Эта неделя"
 
 msgid "Three sets"
 msgstr "Три набора"
@@ -2853,8 +2895,14 @@ msgstr "Ждите, пока над грядкой не запрыгает ка�
 msgid "Wait until the first customer reaches the counter."
 msgstr "Подождите, пока первый покупатель подойдёт к прилавку."
 
-msgid "Walk-in sales"
-msgstr "Продажи с прилавка"
+msgid "Walked away from a line: %d"
+msgstr "Ушли из очереди: %d"
+
+msgid "Waning crescent"
+msgstr "Убывающий серп"
+
+msgid "Waning gibbous"
+msgstr "Убывающая луна"
 
 msgid "Watch from the front"
 msgstr "Смотреть спереди"
@@ -2876,6 +2924,15 @@ msgstr "Воды"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Поливает и собирает урожай, не спеша."
+
+msgid "Waxing crescent"
+msgstr "Растущий серп"
+
+msgid "Waxing gibbous"
+msgstr "Растущая луна"
+
+msgid "Weather: %s"
+msgstr "Погода: %s"
 
 msgid "Welcome 2 new residents"
 msgstr "Встретьте 2 новых жителей"
@@ -3002,6 +3059,9 @@ msgstr "сделайте его на кормовой мельнице."
 
 msgid "sells your %s"
 msgstr "продаёт ваши %s"
+
+msgid "sold out at %s"
+msgstr "распродано в %s"
 
 msgid "sweet treats"
 msgstr "сладости"
