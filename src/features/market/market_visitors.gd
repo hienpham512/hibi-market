@@ -13,8 +13,8 @@ const MAX_VISITORS: int = 7
 const SPAWN_EVERY: Vector2 = Vector2(2.0, 4.5)  # (a market session is busy: D102)
 const BUY_SECONDS: Vector2 = Vector2(3.0, 5.0)
 const SIT_SECONDS: Vector2 = Vector2(6.0, 11.0)
-const SIT_CHANCE: float = 0.4
-const SECOND_STORE_CHANCE: float = 0.3
+const SIT_CHANCE: float = 0.2
+const SECOND_STORE_CHANCE: float = 0.45  # (a market session: shopping more than strolling, D102)
 const NEAR: float = 0.12
 ## The places along a store's front where customers stand (metres across), one customer each.
 const SPOTS: Array[float] = [-0.6, 0.0, 0.6]
@@ -102,7 +102,7 @@ func send_home() -> void:
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	return clampi(5 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
+	return clampi(7 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
 
 
 ## Rush hours and fair days bring crowds (D93).
@@ -245,14 +245,14 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	_last = c.position
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:
-		var other: BuildingSlot = layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
+		var other: BuildingSlot = _choose_store()
 		if other != first:
 			plan.append_array(_visit_store(other, c))
 	if rng.randf() < SIT_CHANCE:
 		plan.append_array(_sit_on_a_bench(c))
 	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
 	if layout.walk_points.size() > 2:  # (off down a street nearby, as if going home)
-		out_to = layout.walk_points[layout.nearest_point(Vector2(_last.x, _last.z) + Vector2(rng.randf_range(-18, 18), rng.randf_range(-18, 18)))]
+		out_to = layout.walk_points[layout.nearest_point(Vector2(_last.x, _last.z) + Vector2(rng.randf_range(-10, 10), rng.randf_range(-10, 10)))]
 	for p: Vector2 in layout.path(Vector2(_last.x, _last.z), out_to):
 		plan.append({"go": Vector3(p.x, 0, p.y)})
 	plan.append({"gone": true})
@@ -343,6 +343,9 @@ func serve(store: String) -> bool:
 	var step: Dictionary = (v.plan as Array)[int(v.step)]
 	line.pop_front()
 	v["paying"] = PAY_SECONDS
+	if market.game != null:  # (the Queue tab: how long people waited, game-flow 3.3)
+		market.game.tally_in("wait_sum", store, int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
+		market.game.tally_in("served_at", store)
 	c.walk(PackedVector3Array())
 	c.face_point = queue_spot(step.queue, 0) - (step.queue as BuildingSlot).front()
 	c.play_action(&"buy")
@@ -442,6 +445,7 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		queues[String(slot.id)] = line
 		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
 		v["patience"] = rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier
+		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false
 		v.erase("paying")
 		c.stop_action()

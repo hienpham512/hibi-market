@@ -33,8 +33,14 @@ msgstr "%d пакетов · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
 
+msgid "%d sold"
+msgstr "продано: %d"
+
 msgid "%d waiting"
 msgstr "ждут: %d"
+
+msgid "%d walked away"
+msgstr "ушли: %d"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "Снова кондитерская! Я Момо. Полки всегд�
 msgid "A town of friends"
 msgstr "Город друзей"
 
+msgid "A visitor"
+msgstr "Гость"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Около десяти минут со старостой Куродой. Можно повторить из меню."
 
@@ -273,6 +282,9 @@ msgstr "Атмосфера: украшения привлекают больше
 msgid "Autumn"
 msgstr "Осень"
 
+msgid "Average wait %d s"
+msgstr "Среднее ожидание %d с"
+
 msgid "Ayu"
 msgstr "Аю"
 
@@ -287,6 +299,9 @@ msgstr "Фасоль адзуки"
 
 msgid "Back"
 msgstr "Назад"
+
+msgid "Back (Esc)"
+msgstr "Назад (Esc)"
 
 msgid "Bamboo"
 msgstr "Бамбук"
@@ -432,6 +447,9 @@ msgstr "Построено"
 msgid "Bustling"
 msgstr "Оживлённый"
 
+msgid "Busy: a long line"
+msgstr "Завал: длинная очередь"
+
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
@@ -500,6 +518,9 @@ msgstr "Лавка амулетов"
 
 msgid "Charm stall"
 msgstr "Прилавок амулетов"
+
+msgid "Cheerful"
+msgstr "В духе"
 
 msgid "Cherry tree"
 msgstr "Сакура"
@@ -942,6 +963,12 @@ msgstr "Лисье святилище"
 msgid "Foxes"
 msgstr "Лисы"
 
+msgid "Front view"
+msgstr "Вид спереди"
+
+msgid "Front views"
+msgstr "Виды спереди"
+
 msgid "Full"
 msgstr "Полно"
 
@@ -1383,6 +1410,9 @@ msgstr "Фонари привлекают их больше."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Фонари на воде / старый город проснулся / пар чая в луне"
 
+msgid "Last: %s bought %s"
+msgstr "Последний: %s купил(а) %s"
+
 msgid "Late night, benches placed"
 msgstr "Поздней ночью, если есть скамейки"
 
@@ -1680,6 +1710,9 @@ msgstr "Заказов нет: нажмите на покупателя с об�
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
+msgid "No sales here yet this market day."
+msgstr "Сегодня здесь ещё ничего не продано."
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "Нет саженцев: их продаёт лавка Тамы."
 
@@ -1691,6 +1724,12 @@ msgstr "Семена кончились: купите в фермерской л
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "Здесь ещё нет продавца: обслуживайте очередь сами (нажмите на ожидающего покупателя). Продавцы обслуживают сами; наймите их в «Персонале»."
+
+msgid "Nobody is waiting."
+msgstr "Никто не ждёт."
 
 msgid "Noodle house"
 msgstr "Лапшичная"
@@ -1802,6 +1841,9 @@ msgstr "Открыто"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "Откройте заказы и отдайте бабушке Фуми дайкон, пока не кончилось её кольцо."
+
+msgid "Open Staff"
+msgstr "Открыть персонал"
 
 msgid "Open market"
 msgstr "Открыть рынок"
@@ -1986,6 +2028,9 @@ msgstr "Выложите товары на полки лавок."
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
 
+msgid "Queue"
+msgstr "Очередь"
+
 msgid "Queue %d/%d"
 msgstr "Очередь %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "Прилавок сакэ"
 
 msgid "Sakura"
 msgstr "Сакура"
+
+msgid "Sales"
+msgstr "Продажи"
 
 msgid "Salt-grilled sea bream"
 msgstr "Дорада на соли"
@@ -2264,6 +2312,9 @@ msgstr "Продано %d (%s): +%d銭"
 
 msgid "Sold at the farm store"
 msgstr "Продано в лавке"
+
+msgid "Sold here %d · %s"
+msgstr "Продано здесь %d · %s"
 
 msgid "Sold out · %s left"
 msgstr "Распродано · осталось %s"
@@ -2550,6 +2601,9 @@ msgstr "Озеро"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "Рынок закрыт: откройте его, и придут покупатели."
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Рынок пуст. Откройте «Строить» и поставьте овощную лавку у старой дороги возле ворот."
 
@@ -2666,6 +2720,9 @@ msgstr "Лавка тофу"
 
 msgid "Tofu stall"
 msgstr "Прилавок тофу"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "Вместе они обслуживают около %d покупателей в минуту."
 
 msgid "Tomorrow"
 msgstr "Завтра"
@@ -2799,6 +2856,12 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Walk-in sales"
 msgstr "Продажи с прилавка"
 
+msgid "Watch from the front"
+msgstr "Смотреть спереди"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "Посмотрите на место спереди: прилавок, продавец, очередь, фонари. Оставайтесь сколько хотите; «Назад» вернёт к виду рынка."
+
 msgid "Water"
 msgstr "Вода"
 
@@ -2922,11 +2985,17 @@ msgstr "Дзасики-вараси"
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
 
+msgid "at the counter"
+msgstr "у прилавка"
+
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
 
 msgid "home for %d residents"
 msgstr "дом на %d жителей"
+
+msgid "in line"
+msgstr "в очереди"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."

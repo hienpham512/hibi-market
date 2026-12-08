@@ -1107,3 +1107,37 @@ The farm has no time limit; one market opening = one market day. (Owner, written
   stock, live-view and End market steps, comes with phase 0.
 
 Screenshots: `docs/screenshots/market_session/`.
+
+## D104 — Phase 3 of game flow v4: a building's live view and the front view (8 Dec)
+- **Clicking a stall, store or restaurant** opens its live view, a window with five tabs (game-flow 3.3):
+  - **Sales:** this market day's totals here (sold, coins, kitsunebi, best seller), then each sale, newest first:
+    the session's hour, the customer's portrait framed in their tier's colour, their name, the good, and the price.
+  - **Stock:** as built in phase 2 (D103).
+  - **Queue:** how many wait, the average wait, who walked away; each person in line with a patience bar ("in line"
+    or "at the counter"); Serve the next when there is no seller.
+  - **Staff:** the sellers working here, with portrait, level and mood (cheerful, or busy when more than 3 wait), and
+    how many customers a minute they serve together. With no seller: how serving works, and Open Staff.
+  - **Front view:** a short note and **Watch from the front**.
+
+  The window opens on Sales while the market is open and on Stock while it is closed.
+- **The sales log** is kept by the rules: every `sell` writes {place, session second, who, tier, good, paid,
+  kitsunebi?} to `today.sales`, keeping the last 300. `MarketRules.sales_at(place)` reads it. The report (phase 4)
+  will use it too.
+- **Queue stats** are kept on today's record: `wait_sum`, `served_at` and `walked_at` per place.
+- **The front view** (`FrontView`):
+  - The market's own camera glides down to eye level in front of the place: 7 m out and 4.6 m to the side, so the
+    line is seen at an angle. The interface, the place switch and the markers step away.
+  - A small bar shows the place's name, how many wait, what it sold this market day (count and coins), and the last
+    sale.
+  - Buttons: Turn (also Q/E or the arrow keys), Serve the next (only without a seller), Photo (saved like photo
+    mode's), and Back (Esc), which glides the camera back up.
+  - It borrows the market camera (its rig is paused) instead of creating a second one.
+- **Photo mode** gets **Front views**: each press puts the free camera low in front of the next place
+  (`MarketCamera.look_from_front`).
+- **Fixed:** a front view opened while the last one was still gliding back used to keep a reference to the freed
+  one, and Godot crashed (signal 11) on its next call. Now the old one finishes at once, and the reference is
+  cleared when a view closes.
+- **Shopping tuned for sessions:** fewer bench breaks (20%), more second purchases (45%, at stocked places), shorter
+  walks home, and up to 7 + residents customers at once.
+
+Screenshots: `docs/screenshots/live_view/`.

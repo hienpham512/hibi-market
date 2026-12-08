@@ -33,8 +33,14 @@ msgstr "%d paquetes · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d piezas copiadas: V para pegar"
 
+msgid "%d sold"
+msgstr "%d vendidos"
+
 msgid "%d waiting"
 msgstr "%d esperando"
+
+msgid "%d walked away"
+msgstr "%d se fueron"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes lleno
 msgid "A town of friends"
 msgstr "Un pueblo de amigos"
 
+msgid "A visitor"
+msgstr "Un visitante"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Unos diez minutos con el jefe Kuroda. Puedes repetirlo desde el menú."
 
@@ -273,6 +282,9 @@ msgstr "Ambiente: las decoraciones atraen más visitantes y más raros"
 msgid "Autumn"
 msgstr "Otoño"
 
+msgid "Average wait %d s"
+msgstr "Espera media %d s"
+
 msgid "Ayu"
 msgstr "Ayu"
 
@@ -287,6 +299,9 @@ msgstr "Judías azuki"
 
 msgid "Back"
 msgstr "Atrás"
+
+msgid "Back (Esc)"
+msgstr "Volver (Esc)"
 
 msgid "Bamboo"
 msgstr "Bambú"
@@ -432,6 +447,9 @@ msgstr "Construido"
 msgid "Bustling"
 msgstr "Bullicioso"
 
+msgid "Busy: a long line"
+msgstr "Ocupado: cola larga"
+
 msgid "Buy and clear the land"
 msgstr "Comprar y desbrozar"
 
@@ -500,6 +518,9 @@ msgstr "Tienda de amuletos"
 
 msgid "Charm stall"
 msgstr "Puesto de amuletos"
+
+msgid "Cheerful"
+msgstr "Alegre"
 
 msgid "Cherry tree"
 msgstr "Cerezo"
@@ -942,6 +963,12 @@ msgstr "Santuario del zorro"
 msgid "Foxes"
 msgstr "Zorros"
 
+msgid "Front view"
+msgstr "Vista frontal"
+
+msgid "Front views"
+msgstr "Vistas frontales"
+
 msgid "Full"
 msgstr "Lleno"
 
@@ -1383,6 +1410,9 @@ msgstr "Los farolillos atraen a más."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Farolillos en el agua / el viejo pueblo despierta / vapor de té bajo la luna"
 
+msgid "Last: %s bought %s"
+msgstr "Último: %s compró %s"
+
 msgid "Late night, benches placed"
 msgstr "A altas horas, con bancos"
 
@@ -1680,6 +1710,9 @@ msgstr "Ningún pedido aceptado: haz clic en un cliente con burbuja de pedido."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "No hay sitio en los estantes o nada que reponer."
 
+msgid "No sales here yet this market day."
+msgstr "Aún no hay ventas aquí este día de mercado."
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "Sin plantones: la tienda de Tama los vende."
 
@@ -1691,6 +1724,12 @@ msgstr "No quedan semillas: compra más en la tienda."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Sin semillas: la tienda de Tama, en la entrada, las vende."
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "Aún no trabaja ningún vendedor aquí: atiendes la cola tú (haz clic en un cliente que espera). Los vendedores atienden solos; contrátalos en Personal."
+
+msgid "Nobody is waiting."
+msgstr "Nadie espera."
 
 msgid "Noodle house"
 msgstr "Casa de fideos"
@@ -1802,6 +1841,9 @@ msgstr "Abierto"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "Abre los Pedidos y entrega el daikon de la abuela Fumi antes de que se agote su anillo."
+
+msgid "Open Staff"
+msgstr "Abrir Personal"
 
 msgid "Open market"
 msgstr "Abrir mercado"
@@ -1986,6 +2028,9 @@ msgstr "Pon productos en los estantes de tus puestos."
 msgid "Put it back (Esc)"
 msgstr "Devolver (Esc)"
 
+msgid "Queue"
+msgstr "Cola"
+
 msgid "Queue %d/%d"
 msgstr "Cola %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "Puesto de sake"
 
 msgid "Sakura"
 msgstr "Sakura"
+
+msgid "Sales"
+msgstr "Ventas"
 
 msgid "Salt-grilled sea bream"
 msgstr "Besugo a la sal"
@@ -2264,6 +2312,9 @@ msgstr "%d %s vendidos: +%d銭"
 
 msgid "Sold at the farm store"
 msgstr "Vendido en la tienda"
+
+msgid "Sold here %d · %s"
+msgstr "Vendido aquí %d · %s"
 
 msgid "Sold out · %s left"
 msgstr "Agotado · quedan %s"
@@ -2550,6 +2601,9 @@ msgstr "El lago"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "El mercado cerró: los pedidos en espera se dejan (volverán)."
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "El mercado está cerrado: ábrelo y vendrán clientes a comprar."
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "El mercado está vacío. Abre Construir y coloca el puesto de verduras junto al camino viejo, en la puerta."
 
@@ -2666,6 +2720,9 @@ msgstr "Tienda de tofu"
 
 msgid "Tofu stall"
 msgstr "Puesto de tofu"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "Juntos atienden unos %d clientes por minuto."
 
 msgid "Tomorrow"
 msgstr "Mañana"
@@ -2799,6 +2856,12 @@ msgstr "Espera a que el primer cliente llegue al mostrador."
 msgid "Walk-in sales"
 msgstr "Ventas en el puesto"
 
+msgid "Watch from the front"
+msgstr "Mirar de frente"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "Mira el lugar de frente: el mostrador, el vendedor, la cola, sus faroles. Quédate cuanto quieras; Volver regresa a la vista del mercado."
+
 msgid "Water"
 msgstr "Agua"
 
@@ -2922,11 +2985,17 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"
 
+msgid "at the counter"
+msgstr "en el mostrador"
+
 msgid "grow rice in the fields."
 msgstr "cultiva arroz en los campos."
 
 msgid "home for %d residents"
 msgstr "hogar para %d vecinos"
+
+msgid "in line"
+msgstr "en la cola"
 
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."

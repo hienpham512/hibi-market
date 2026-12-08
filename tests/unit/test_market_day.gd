@@ -130,3 +130,20 @@ func test_the_market_day_is_saved_and_counted() -> void:
 	assert_true(old.market_days == 1 and int(old.today.day) == 1, "an old save's day number follows its records")
 	old.free()
 	_teardown()
+
+
+func test_sales_are_logged_for_the_live_view() -> void:
+	_setup()
+	game.stock["vegetable_stall"] = {"daikon": 3}
+	_ask(&"open_market", {})
+	clock.time += 90
+	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c04_fumi", "tier": 0})
+	clock.time += 30
+	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c01_hana", "tier": 1})
+	var sales: Array = MarketRules.sales_at(game, "vegetable_stall")
+	assert_eq(sales.size(), 2, "both sales on the log")
+	assert_true(String(sales[0].who) == "c01_hana" and int(sales[0].t) == 120 and int(sales[0].tier) == 1, "newest first, with who, when, tier")
+	assert_true(int(sales[1].paid) > 0 and String(sales[1].item) == "daikon", "what and for how much")
+	assert_true(MarketRules.sales_at(game, "sweets_stall").is_empty(), "each place its own")
+	assert_eq(MarketRules.hour_at_minute(0.0), 7.5, "the log's minute 0 is the morning")
+	_teardown()

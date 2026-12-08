@@ -33,8 +33,14 @@ msgstr "%d 包 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
 
+msgid "%d sold"
+msgstr "已售%d件"
+
 msgid "%d waiting"
 msgstr "%d人排队"
+
+msgid "%d walked away"
+msgstr "%d人离开"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 msgid "A town of friends"
 msgstr "朋友之镇"
 
+msgid "A visitor"
+msgstr "一位旅客"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "和黑田村长一起约十分钟。可以在菜单中重玩。"
 
@@ -273,6 +282,9 @@ msgstr "氛围：装饰越多，来的客人越多、越稀有"
 msgid "Autumn"
 msgstr "秋"
 
+msgid "Average wait %d s"
+msgstr "平均等待%d秒"
+
 msgid "Ayu"
 msgstr "香鱼"
 
@@ -287,6 +299,9 @@ msgstr "红豆"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Back (Esc)"
+msgstr "返回 (Esc)"
 
 msgid "Bamboo"
 msgstr "竹子"
@@ -432,6 +447,9 @@ msgstr "已建"
 msgid "Bustling"
 msgstr "热闹的"
 
+msgid "Busy: a long line"
+msgstr "忙碌：排长队"
+
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
 
@@ -500,6 +518,9 @@ msgstr "护身符店"
 
 msgid "Charm stall"
 msgstr "护身符摊"
+
+msgid "Cheerful"
+msgstr "心情愉快"
 
 msgid "Cherry tree"
 msgstr "樱花树"
@@ -942,6 +963,12 @@ msgstr "狐狸神社"
 msgid "Foxes"
 msgstr "狐狸"
 
+msgid "Front view"
+msgstr "正面视角"
+
+msgid "Front views"
+msgstr "店铺正面"
+
 msgid "Full"
 msgstr "已满"
 
@@ -1383,6 +1410,9 @@ msgstr "灯笼会引来更多。"
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "灯映水面 / 古镇重又苏醒 / 月下茶烟"
 
+msgid "Last: %s bought %s"
+msgstr "最近：%s买了%s"
+
 msgid "Late night, benches placed"
 msgstr "深夜，摆了长椅时"
 
@@ -1680,6 +1710,9 @@ msgstr "还没有接单：点击头上有订单气泡的客人。"
 msgid "No room on the shelves, or nothing to stock."
 msgstr "货架没位置了，或者没有可上架的东西。"
 
+msgid "No sales here yet this market day."
+msgstr "这次市集这里还没卖出东西。"
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "没有树苗：阿珠的商店有卖。"
 
@@ -1691,6 +1724,12 @@ msgstr "没有种子了：去农场商店再买。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "这里还没有店员：你自己招待排队的顾客（点击等待的顾客）。店员会自己招待；在员工里雇用。"
+
+msgid "Nobody is waiting."
+msgstr "没人在排队。"
 
 msgid "Noodle house"
 msgstr "面馆"
@@ -1802,6 +1841,9 @@ msgstr "已开放"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "打开订单，在圈圈耗尽前把萝卜交给阿文奶奶。"
+
+msgid "Open Staff"
+msgstr "打开员工"
 
 msgid "Open market"
 msgstr "开市"
@@ -1986,6 +2028,9 @@ msgstr "把货物摆上摊位货架。"
 msgid "Put it back (Esc)"
 msgstr "放回 (Esc)"
 
+msgid "Queue"
+msgstr "排队"
+
 msgid "Queue %d/%d"
 msgstr "队列 %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "清酒摊"
 
 msgid "Sakura"
 msgstr "樱"
+
+msgid "Sales"
+msgstr "销售"
 
 msgid "Salt-grilled sea bream"
 msgstr "盐烤鲷鱼"
@@ -2264,6 +2312,9 @@ msgstr "卖出 %d 个%s：+%d銭"
 
 msgid "Sold at the farm store"
 msgstr "农场商店售出"
+
+msgid "Sold here %d · %s"
+msgstr "此处售出%d件 · %s"
 
 msgid "Sold out · %s left"
 msgstr "已售罄・剩余%s"
@@ -2550,6 +2601,9 @@ msgstr "湖"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "市集关着：开市后顾客就会来买。"
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "市集空空的。打开建造，在大门旁的旧路边放下蔬菜摊。"
 
@@ -2666,6 +2720,9 @@ msgstr "豆腐店"
 
 msgid "Tofu stall"
 msgstr "豆腐摊"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "他们合起来每分钟约招待%d位顾客。"
 
 msgid "Tomorrow"
 msgstr "明天"
@@ -2799,6 +2856,12 @@ msgstr "等第一位顾客走到柜台。"
 msgid "Walk-in sales"
 msgstr "门店销售"
 
+msgid "Watch from the front"
+msgstr "从正面观看"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "从正面看这家店：柜台、店员、队伍和灯笼。想看多久都行；按“返回”回到市集视角。"
+
 msgid "Water"
 msgstr "水"
 
@@ -2922,11 +2985,17 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
 
+msgid "at the counter"
+msgstr "在柜台"
+
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
 
 msgid "home for %d residents"
 msgstr "可住 %d 位居民"
+
+msgid "in line"
+msgstr "排队中"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"

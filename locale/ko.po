@@ -33,8 +33,14 @@ msgstr "%d봉지 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
 
+msgid "%d sold"
+msgstr "%d개 판매"
+
 msgid "%d waiting"
 msgstr "%d명 대기"
+
+msgid "%d walked away"
+msgstr "%d명 떠남"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과
 msgid "A town of friends"
 msgstr "친구들의 마을"
 
+msgid "A visitor"
+msgstr "방문객"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "구로다 이장과 십 분 정도. 메뉴에서 다시 볼 수 있어요."
 
@@ -273,6 +282,9 @@ msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 �
 msgid "Autumn"
 msgstr "가을"
 
+msgid "Average wait %d s"
+msgstr "평균 대기 %d초"
+
 msgid "Ayu"
 msgstr "은어"
 
@@ -287,6 +299,9 @@ msgstr "팥"
 
 msgid "Back"
 msgstr "뒤로"
+
+msgid "Back (Esc)"
+msgstr "돌아가기 (Esc)"
 
 msgid "Bamboo"
 msgstr "대나무"
@@ -432,6 +447,9 @@ msgstr "건설됨"
 msgid "Bustling"
 msgstr "북적이는"
 
+msgid "Busy: a long line"
+msgstr "바쁨: 긴 줄"
+
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
@@ -500,6 +518,9 @@ msgstr "부적 가게"
 
 msgid "Charm stall"
 msgstr "부적 노점"
+
+msgid "Cheerful"
+msgstr "기분 좋음"
 
 msgid "Cherry tree"
 msgstr "벚나무"
@@ -942,6 +963,12 @@ msgstr "여우 신사"
 msgid "Foxes"
 msgstr "여우"
 
+msgid "Front view"
+msgstr "정면 보기"
+
+msgid "Front views"
+msgstr "가게 정면"
+
 msgid "Full"
 msgstr "가득 참"
 
@@ -1383,6 +1410,9 @@ msgstr "등불이 있으면 더 많이 와요."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "물 위의 등불 / 옛 마을 다시 깨어나 / 달빛 속 찻김"
 
+msgid "Last: %s bought %s"
+msgstr "최근: %s 님이 %s 구매"
+
 msgid "Late night, benches placed"
 msgstr "늦은 밤, 벤치를 두면"
 
@@ -1680,6 +1710,9 @@ msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭�
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
+msgid "No sales here yet this market day."
+msgstr "이번 장에서는 아직 판매가 없어요."
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "묘목이 없어요. 타마의 가게에서 팔아요."
 
@@ -1691,6 +1724,12 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "아직 이곳엔 판매원이 없어요. 직접 줄을 응대하세요(기다리는 손님 클릭). 판매원은 알아서 응대해요. 직원에서 고용하세요."
+
+msgid "Nobody is waiting."
+msgstr "기다리는 사람이 없어요."
 
 msgid "Noodle house"
 msgstr "국숫집"
@@ -1802,6 +1841,9 @@ msgstr "열림"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "주문을 열고 링이 다 되기 전에 후미 할머니께 무를 전해 주세요."
+
+msgid "Open Staff"
+msgstr "직원 열기"
 
 msgid "Open market"
 msgstr "장 열기"
@@ -1986,6 +2028,9 @@ msgstr "가게 선반에 물건을 진열해요."
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
 
+msgid "Queue"
+msgstr "줄"
+
 msgid "Queue %d/%d"
 msgstr "대기열 %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "사케 노점"
 
 msgid "Sakura"
 msgstr "사쿠라"
+
+msgid "Sales"
+msgstr "판매"
 
 msgid "Salt-grilled sea bream"
 msgstr "도미 소금구이"
@@ -2264,6 +2312,9 @@ msgstr "%d개 %s 판매: +%d銭"
 
 msgid "Sold at the farm store"
 msgstr "농장 가게 판매"
+
+msgid "Sold here %d · %s"
+msgstr "여기서 %d개 · %s"
 
 msgid "Sold out · %s left"
 msgstr "매진 · %s 남음"
@@ -2550,6 +2601,9 @@ msgstr "호수"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "장이 끝났어요. 기다리던 주문은 취소돼요(다시 올 거예요)."
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "장이 닫혀 있어요. 열면 손님이 사러 와요."
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "장이 비어 있어요. 건설을 열고 문 옆 옛길에 채소 노점을 놓으세요."
 
@@ -2666,6 +2720,9 @@ msgstr "두부 가게"
 
 msgid "Tofu stall"
 msgstr "두부 노점"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "함께 1분에 약 %d명을 응대해요."
 
 msgid "Tomorrow"
 msgstr "내일"
@@ -2799,6 +2856,12 @@ msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 msgid "Walk-in sales"
 msgstr "가게 판매"
 
+msgid "Watch from the front"
+msgstr "정면에서 보기"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "가게를 정면에서 보세요. 계산대, 판매원, 줄, 등불. 원하는 만큼 머무르세요. '돌아가기'로 장 전경으로 돌아가요."
+
 msgid "Water"
 msgstr "물"
 
@@ -2922,11 +2985,17 @@ msgstr "자시키와라시"
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"
 
+msgid "at the counter"
+msgstr "계산대에서"
+
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
 
 msgid "home for %d residents"
 msgstr "주민 %d명이 사는 집"
+
+msgid "in line"
+msgstr "줄 서는 중"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."

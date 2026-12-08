@@ -1,3 +1,6 @@
+> **8 Dec, night (v4):** phase 3, the building live view (Sales, Stock, Queue, Staff, Front view tabs) and the
+> front view camera, is on `feature/v4-live-view` (D104). `docs/progress/live-view.md`. Phase 4 (the report) is next.
+
 > **8 Dec, evening (v4):** the owner's game flow v4 (D102). Phase 2, the market session, is on
 > `feature/v3-market-sessions` (D103): Open/End market, the 24-minute day, queues, prices per good, the stall's Stock
 > tab. `docs/progress/market-session.md`. Phases 3 (live view, front camera) and 4 (report) are next.

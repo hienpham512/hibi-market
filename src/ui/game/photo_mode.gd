@@ -63,6 +63,10 @@ func _ready() -> void:
 			if place != null:
 				place.set_hour(hour))
 		row.add_child(Icons.captioned(b, tr(String(h[1])), 52.0))
+	if place is MarketBase and _fronts().size() > 0:  # (the places' front views: game-flow v4 3.3)
+		var fb: Button = Icons.round_button("shop", tr("Front views"), 40.0)
+		fb.pressed.connect(next_front)
+		row.add_child(Icons.captioned(fb, tr("Front views"), 64.0))
 	var shoot: Button = Icons.round_button("camera", tr("Take photo (Space)"), 50.0, &"primary")
 	shoot.pressed.connect(take_photo)
 	row.add_child(Icons.captioned(shoot, tr("Take photo (Space)").get_slice(" (", 0), 66.0))
@@ -74,6 +78,30 @@ func _ready() -> void:
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
+
+
+var _front_index: int = -1
+
+
+## The market's places that sell (stalls, stores, restaurants), in order.
+func _fronts() -> Array[BuildingSlot]:
+	var out: Array[BuildingSlot] = []
+	if place != null and place.layout != null:
+		for b: BuildingSlot in place.layout.buildings:
+			if b.in_menu:
+				out.append(b)
+	return out
+
+
+## The camera goes low in front of the next place.
+func next_front() -> void:
+	var fronts: Array[BuildingSlot] = _fronts()
+	if fronts.is_empty():
+		return
+	_front_index = (_front_index + 1) % fronts.size()
+	var b: BuildingSlot = fronts[_front_index]
+	var node := place.building_nodes.get(b.id) as Node3D
+	place.camera.look_from_front((node.global_position if node != null else b.position) + b.front() * 1.5, b.front())
 
 
 func _unhandled_input(event: InputEvent) -> void:

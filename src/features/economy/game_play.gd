@@ -686,8 +686,8 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if photo != null and is_instance_valid(photo):
-		return  # (photo mode: the world is only looked at)
+	if (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
+		return  # (photo mode, the front view: the world is only looked at)
 	var pk := event as InputEventKey
 	if pk != null and pk.pressed and not pk.echo and pk.keycode == KEY_P and not (builder != null and builder.active) \
 			and get_viewport().gui_get_focus_owner() == null:
@@ -942,6 +942,36 @@ func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
 # --- photo mode (D100) -------------------------------------------------------------------------------------------------
 
 var photo: PhotoMode
+
+
+## The front view (game-flow 3.3): a camera at eye level in front of a place; the interface steps away; a small bar
+## with its sales; Back (Esc) returns.
+var front: FrontView
+
+
+func open_front_view(market: MarketBase, slot: BuildingSlot) -> void:
+	if market == null:
+		return
+	if front != null and is_instance_valid(front):
+		if not front.is_closing():
+			return
+		front.finish_now()  # (the last one was still gliding back)
+	front = null
+	hud.close_popups()
+	close_window()
+	empty_hands()
+	front = FrontView.new()
+	front.market = market
+	front.slot = slot
+	front.play = self
+	front.hud = hud
+	if places.switch_ui != null:
+		front.hide_also.append(places.switch_ui)
+	var this_one: FrontView = front
+	front.closed.connect(func() -> void:
+		if front == this_one:
+			front = null)
+	add_child(front)
 
 
 func open_photo() -> void:
@@ -1333,17 +1363,208 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 
 # --- the market -----------------------------------------------------------------------------------------------------
 
-## A stall, store or restaurant (game-flow v4 3.1–3.3, D102): its window. Stock: the shelf (used / room), each good it
-## sells with what is on the shelf and in the storehouse, its price (lower, suggested, higher) and Stock; the line
-## waiting and Serve; the upgrade.
-func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = 0) -> void:
+## A stall, store or restaurant (game-flow v4 3.1–3.3, D102): its live view. Sales (this market day's, newest first),
+## Stock (the shelf, prices, restock), Queue (who waits, how long, who left), Staff (its sellers), Front view (the
+## camera at eye level in front of it). Opens on Sales while the market is open, on Stock while it is closed.
+const STALL_TABS: Array = ["sales", "stock", "queue", "staff", "front"]
+
+
+func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [tr(slot.display_name), tr("Level"), slot.level]
-	w.tab_width = 120.0
+	w.tab_width = 116.0
+	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
 	w.tabs.append(["shop", tr("Stock"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
+	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
+	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
+	w.tabs.append(["camera", tr("Front view"), func(win: CatalogWindow) -> void: _fill_stall_front(win, p, slot)])
 	open_window(w)
+	if at_tab < 0:
+		at_tab = 0 if game.market_open_at > 0 else 1
 	if at_tab > 0:
 		w.show_tab(at_tab)
+
+
+## A small picture for a row: a customer's or a staff member's portrait (in a frame of `frame` colour), or an item.
+func _row_picture(tex: Texture2D, size: float, frame: Color = Color(0, 0, 0, 0)) -> Control:
+	var box := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(frame, 0.35) if frame.a > 0.0 else Color(0, 0, 0, 0)
+	style.border_color = frame
+	style.set_border_width_all(2 if frame.a > 0.0 else 0)
+	style.set_corner_radius_all(int(size / 2.0))
+	box.add_theme_stylebox_override(&"panel", style)
+	var pic := TextureRect.new()
+	pic.texture = tex
+	pic.custom_minimum_size = Vector2(size, size)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(pic)
+	return box
+
+
+func _plain(text: String, size: int, colour: Color = UiPanel.TEXT) -> Label:
+	var l: Label = UiStyle.label(text, size, colour)
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	return l
+
+
+## The Sales tab: this market day's totals here and the best seller, then each sale (newest first): the session's
+## hour, the customer's portrait in their tier's colour, what they bought and what they paid.
+func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var sales: Array = MarketRules.sales_at(game, String(slot.id))
+	var coins: int = 0
+	var fox: int = 0
+	var counts: Dictionary = {}
+	for e: Variant in sales:
+		if bool(e.fox):
+			fox += int(e.paid)
+		else:
+			coins += int(e.paid)
+		counts[String(e.item)] = int(counts.get(String(e.item), 0)) + 1
+	var best: String = ""
+	for id: Variant in counts:
+		if best.is_empty() or int(counts[id]) > int(counts[best]):
+			best = String(id)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 18)
+	head.add_child(Icons.amount("shop", tr("%d sold") % sales.size(), 26.0, UiPanel.TEXT))
+	head.add_child(Icons.amount("coin", "%d銭" % coins, 26.0, Color("ffd27a")))
+	if fox > 0:
+		head.add_child(Icons.amount("kitsunebi", "%d狐火" % fox, 26.0, Color(0.7, 0.85, 1.0)))
+	if not best.is_empty():
+		var item: ItemData = game.items.get(StringName(best)) as ItemData
+		head.add_child(Icons.amount(best, tr("Best seller: %s (%d)") % [tr(item.display_name) if item != null else best, int(counts[best])], 26.0, UiPanel.TEXT))
+	w.row(head)
+	if sales.is_empty():
+		w.note(tr("No sales here yet this market day.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
+		return
+	for e: Variant in sales.slice(0, 24):
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var hour: float = MarketRules.hour_at_minute(float(e.t) / 60.0)
+		var time_label: Label = _plain(GameClock.clock_text(hour * 60.0, GameLanguage.current()), 10, Color(UiPanel.TEXT, 0.7))
+		time_label.custom_minimum_size = Vector2(74, 0)
+		row.add_child(time_label)
+		var pr: CustomerProfile = _profile(String(e.who))
+		var tex: Texture2D = CustomerBook.portrait(StringName(String(e.who)))
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 40.0, pr.tier.colour if pr != null and pr.tier != null else Color(1, 1, 1, 0.4)))
+		var who_label: Label = _plain(tr(pr.character.display_name) if pr != null else tr("A visitor"), 11)
+		who_label.custom_minimum_size = Vector2(170, 0)
+		row.add_child(who_label)
+		var item: ItemData = game.items.get(StringName(String(e.item))) as ItemData
+		row.add_child(Icons.amount(String(e.item), tr(item.display_name) if item != null else String(e.item), 30.0, UiPanel.TEXT))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
+		row.add_child(_plain(("+%d狐火" if bool(e.fox) else "+%d銭") % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
+		w.row(row)
+
+
+## The Queue tab: how many wait, the average wait, who walked away; then each one in line with how much patience is
+## left; Serve the next (no sellers here).
+func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var market := p as MarketBase
+	var line: Array = market.visitors.queues.get(store, []) if market != null and market.visitors != null else []
+	var served: int = int((game.today.get("served_at", {}) as Dictionary).get(store, 0))
+	var waited: int = int((game.today.get("wait_sum", {}) as Dictionary).get(store, 0))
+	var left: int = int((game.today.get("walked_at", {}) as Dictionary).get(store, 0))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 18)
+	head.add_child(Icons.amount("person", tr("%d waiting") % line.size(), 26.0, Color("ffd27a") if line.size() > 0 else UiPanel.TEXT))
+	head.add_child(Icons.amount("clock", tr("Average wait %d s") % (waited / served if served > 0 else 0), 26.0, UiPanel.TEXT))
+	head.add_child(Icons.amount("heart", tr("%d walked away") % left, 26.0, UiStyle.ERROR if left > 0 else UiPanel.TEXT))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(spacer)
+	if game.sellers_at(store).is_empty() and game.market_open_at > 0:
+		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
+		serve.disabled = line.is_empty()
+		serve.pressed.connect(func() -> void: serve_line(market, store))
+		head.add_child(serve)
+	w.row(head)
+	if line.is_empty():
+		w.note(tr("Nobody is waiting.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
+		return
+	for i: int in line.size():
+		var c := line[i] as MarketCharacter
+		if c == null or not is_instance_valid(c) or not market.visitors.walking.has(c):
+			continue
+		var v: Dictionary = market.visitors.walking[c]
+		var pr: CustomerProfile = v.profile
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(_plain("%d" % (i + 1), 12, Color("ffd27a")))
+		var tex: Texture2D = CustomerBook.portrait(pr.id)
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 40.0, pr.tier.colour if pr.tier != null else Color(1, 1, 1, 0.4)))
+		var name_label: Label = _plain(tr(pr.character.display_name), 11)
+		name_label.custom_minimum_size = Vector2(190, 0)
+		row.add_child(name_label)
+		var patience: float = float(v.get("patience", 0.0))
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(160, 10)
+		bar.max_value = MarketVisitors.PATIENCE.y
+		bar.value = patience
+		bar.modulate = Color("9fd88a") if patience > 15.0 else Color("ff8a6a")
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(bar)
+		row.add_child(_plain(tr("at the counter") if bool(v.get("ready", false)) else tr("in line"), 9, Color(UiPanel.TEXT, 0.7)))
+		w.row(row)
+
+
+## The Staff tab: the sellers working here, their level, their pace and their mood; or how to get one.
+func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var sellers: Array[String] = game.sellers_at(store)
+	var market := p as MarketBase
+	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
+	if sellers.is_empty():
+		w.note(tr("No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."))
+		var b: Button = UiStyle.button(tr("Open Staff"), 11)
+		b.icon = Icons.best("person")
+		b.add_theme_constant_override(&"icon_max_width", 22)
+		b.pressed.connect(func() -> void:
+			close_window()
+			open_staff())
+		var row := HBoxContainer.new()
+		row.add_child(b)
+		w.row(row)
+		return
+	var levels: float = 0.0
+	for who: String in sellers:
+		levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
+	var seconds: float = MarketVisitors.SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
+	w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)))
+	for who: String in sellers:
+		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		var s: Dictionary = game.staff[who]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var tex: Texture2D = CustomerBook.portrait(StringName(who))
+		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
+		var col := VBoxContainer.new()
+		col.custom_minimum_size = Vector2(240, 0)
+		row.add_child(col)
+		col.add_child(_plain(tr(d.display_name) if d != null else who, 12))
+		col.add_child(_plain(tr("Level %d") % int(s.get("level", 1)), 9, Color(UiPanel.TEXT, 0.7)))
+		var busy: bool = waiting > 3
+		row.add_child(Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"), 24.0,
+			Color("ffb36a") if busy else Color("9fd88a")))
+		w.row(row)
+
+
+## The Front view tab: the camera goes down in front of the place, at eye level (game-flow 3.3).
+func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	w.note(tr("Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."))
+	var b: Button = UiStyle.button(tr("Watch from the front"), 12)
+	b.icon = Icons.line_texture("camera")
+	b.add_theme_constant_override(&"icon_max_width", 24)
+	b.pressed.connect(func() -> void: open_front_view(p as MarketBase, slot))
+	var row := HBoxContainer.new()
+	row.add_child(b)
+	w.row(row)
 
 
 func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
@@ -1598,7 +1819,8 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		picks.shuffle()
 		var paid_total: int = 0
 		for k: Variant in picks.slice(0, 2 if randf() < 0.4 else 1):
-			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night, "spend": spend}))
+			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night,
+				"spend": spend, "who": String(profile.id) if profile != null else "", "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}))
 			if one.accepted:
 				r = one
 				paid_total += int(one.data.paid)
@@ -1917,7 +2139,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		sprite.add_child(tag)
 		node.add_child(sprite)
 		_labels[node] = sprite
-	if icon_id.is_empty() or (photo != null and is_instance_valid(photo)):
+	if icon_id.is_empty() or (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
 		sprite.visible = false
 		return
 	var as_line: bool = line_only or Icons.is_line(icon_id)

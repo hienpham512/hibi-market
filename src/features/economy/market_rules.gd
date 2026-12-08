@@ -274,6 +274,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 	game.add_xp(1)
 	game.sold_today += 1
 	game.tally_in("sold", key)
+	_log_sale(store, String(r.payload.get("who", "")), int(r.payload.get("tier", 0)), key, paid, night)
 	game.record(&"sell")
 	if night:
 		game.record(&"sell_night")
@@ -456,6 +457,27 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 		game.record(&"sell", sold)
 	var out := _ok()
 	out.data = {"seconds": away, "sold": sold, "earned": earned}
+	return out
+
+
+## A sale on the market day's log (the live view's Sales tab, game-flow 3.3; the report): the place, the minute
+## of the session, who bought, their tier, what, for how much, kitsunebi or coins. The last SALES_KEPT are kept.
+const SALES_KEPT: int = 300
+
+
+func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool) -> void:
+	var entries: Array = game.today.get("sales", [])
+	var at: int = game.now() - game.market_open_at if game.market_open_at > 0 else 0
+	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "paid": paid, "fox": night})
+	if entries.size() > SALES_KEPT:
+		entries = entries.slice(entries.size() - SALES_KEPT)
+	game.today["sales"] = entries
+
+
+## A place's sales this market day, newest first.
+static func sales_at(state: GameState, store: String) -> Array:
+	var out: Array = (state.today.get("sales", []) as Array).filter(func(e: Variant) -> bool: return String((e as Dictionary).s) == store)
+	out.reverse()
 	return out
 
 

@@ -33,8 +33,14 @@ msgstr "%d gói · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
 
+msgid "%d sold"
+msgstr "Đã bán %d"
+
 msgid "%d waiting"
 msgstr "%d người chờ"
+
+msgid "%d walked away"
+msgstr "%d người bỏ đi"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ 
 msgid "A town of friends"
 msgstr "Thị trấn bạn bè"
 
+msgid "A visitor"
+msgstr "Một vị khách"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Khoảng mười phút cùng trưởng làng Kuroda. Có thể xem lại trong menu."
 
@@ -273,6 +282,9 @@ msgstr "Bầu không khí: trang trí thu hút nhiều khách hơn, cả khách 
 msgid "Autumn"
 msgstr "Mùa thu"
 
+msgid "Average wait %d s"
+msgstr "Chờ trung bình %d giây"
+
 msgid "Ayu"
 msgstr "Cá ayu"
 
@@ -287,6 +299,9 @@ msgstr "Đậu đỏ"
 
 msgid "Back"
 msgstr "Quay lại"
+
+msgid "Back (Esc)"
+msgstr "Quay lại (Esc)"
 
 msgid "Bamboo"
 msgstr "Tre"
@@ -432,6 +447,9 @@ msgstr "Đã xây"
 msgid "Bustling"
 msgstr "Nhộn nhịp"
 
+msgid "Busy: a long line"
+msgstr "Bận rộn: hàng dài"
+
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
 
@@ -500,6 +518,9 @@ msgstr "Tiệm bùa may"
 
 msgid "Charm stall"
 msgstr "Sạp bùa may"
+
+msgid "Cheerful"
+msgstr "Vui vẻ"
 
 msgid "Cherry tree"
 msgstr "Cây anh đào"
@@ -942,6 +963,12 @@ msgstr "Đền cáo"
 msgid "Foxes"
 msgstr "Cáo"
 
+msgid "Front view"
+msgstr "Nhìn trực diện"
+
+msgid "Front views"
+msgstr "Mặt tiền quầy"
+
 msgid "Full"
 msgstr "Đã đầy"
 
@@ -1383,6 +1410,9 @@ msgstr "Đèn lồng thu hút nhiều hơn."
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Đèn lồng trên nước / phố cổ lại thức giấc / khói trà dưới trăng"
 
+msgid "Last: %s bought %s"
+msgstr "Gần nhất: %s mua %s"
+
 msgid "Late night, benches placed"
 msgstr "Đêm khuya, khi có ghế dài"
 
@@ -1680,6 +1710,9 @@ msgstr "Chưa nhận đơn nào: bấm vào khách có bong bóng đơn hàng."
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
 
+msgid "No sales here yet this market day."
+msgstr "Phiên chợ này chưa bán được gì ở đây."
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "Không có cây giống: cửa hàng của Tama có bán."
 
@@ -1691,6 +1724,12 @@ msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "Chưa có người bán ở đây: bạn tự phục vụ hàng (nhấn vào khách đang chờ). Người bán tự phục vụ; thuê họ trong Nhân viên."
+
+msgid "Nobody is waiting."
+msgstr "Không ai đang chờ."
 
 msgid "Noodle house"
 msgstr "Quán mì"
@@ -1802,6 +1841,9 @@ msgstr "Đã mở"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "Mở Đơn hàng và giao củ cải cho bà Fumi trước khi vòng chờ hết."
+
+msgid "Open Staff"
+msgstr "Mở Nhân viên"
 
 msgid "Open market"
 msgstr "Mở chợ"
@@ -1986,6 +2028,9 @@ msgstr "Bày hàng lên kệ của sạp."
 msgid "Put it back (Esc)"
 msgstr "Cất lại (Esc)"
 
+msgid "Queue"
+msgstr "Hàng chờ"
+
 msgid "Queue %d/%d"
 msgstr "Hàng chờ %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "Sạp rượu sake"
 
 msgid "Sakura"
 msgstr "Sakura"
+
+msgid "Sales"
+msgstr "Doanh thu"
 
 msgid "Salt-grilled sea bream"
 msgstr "Cá tráp nướng muối"
@@ -2264,6 +2312,9 @@ msgstr "Đã bán %d %s: +%d銭"
 
 msgid "Sold at the farm store"
 msgstr "Bán ở cửa hàng trang trại"
+
+msgid "Sold here %d · %s"
+msgstr "Bán ở đây %d · %s"
 
 msgid "Sold out · %s left"
 msgstr "Bán hết · còn %s"
@@ -2550,6 +2601,9 @@ msgstr "Hồ"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Chợ đã đóng: các đơn đang chờ được bỏ (họ sẽ quay lại)."
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "Chợ đang đóng: mở chợ thì khách sẽ đến mua."
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Chợ còn trống. Mở Xây dựng và đặt quầy rau bên con đường cũ ở cổng."
 
@@ -2666,6 +2720,9 @@ msgstr "Tiệm đậu phụ"
 
 msgid "Tofu stall"
 msgstr "Sạp đậu phụ"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "Cùng nhau họ phục vụ khoảng %d khách mỗi phút."
 
 msgid "Tomorrow"
 msgstr "Ngày mai"
@@ -2799,6 +2856,12 @@ msgstr "Chờ khách đầu tiên tới quầy."
 msgid "Walk-in sales"
 msgstr "Bán tại quầy"
 
+msgid "Watch from the front"
+msgstr "Xem từ phía trước"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "Ngắm quầy từ phía trước: quầy hàng, người bán, hàng chờ, đèn lồng. Ở lại bao lâu tùy thích; Quay lại để về khung cảnh chợ."
+
 msgid "Water"
 msgstr "Nước"
 
@@ -2922,11 +2985,17 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"
 
+msgid "at the counter"
+msgstr "ở quầy"
+
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."
 
 msgid "home for %d residents"
 msgstr "nhà cho %d cư dân"
+
+msgid "in line"
+msgstr "đang xếp hàng"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."

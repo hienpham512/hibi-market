@@ -161,6 +161,16 @@ func snap() -> void:
 		_place_camera()
 
 
+## Looks at `point` from low down in front of it (`front`: the way it faces), close: the photo mode's front views
+## (game-flow v4 3.3).
+func look_from_front(point: Vector3, front: Vector3) -> void:
+	target_position = point
+	target_zoom = 0.0
+	corner = 0
+	yaw_offset = atan2(front.x, front.z) - DEFAULT_YAW
+	pitch_offset = PITCH_MIN + 4.0 - limits.pitch_near
+
+
 func target_yaw() -> float:
 	return DEFAULT_YAW + corner * PI / 2.0 + yaw_offset
 

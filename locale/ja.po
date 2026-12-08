@@ -33,8 +33,14 @@ msgstr "%d袋・%d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
 
+msgid "%d sold"
+msgstr "%d個売れた"
+
 msgid "%d waiting"
 msgstr "%d人待ち"
+
+msgid "%d walked away"
+msgstr "%d人帰った"
 
 msgid "%d/%d"
 msgstr "%d/%d"
@@ -159,6 +165,9 @@ msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓
 msgid "A town of friends"
 msgstr "仲間の町"
 
+msgid "A visitor"
+msgstr "旅のお客さん"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "黒田村長と十分ほど。メニューからもう一度見られます。"
 
@@ -273,6 +282,9 @@ msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお
 msgid "Autumn"
 msgstr "秋"
 
+msgid "Average wait %d s"
+msgstr "平均待ち時間 %d秒"
+
 msgid "Ayu"
 msgstr "鮎"
 
@@ -287,6 +299,9 @@ msgstr "小豆"
 
 msgid "Back"
 msgstr "戻る"
+
+msgid "Back (Esc)"
+msgstr "戻る (Esc)"
 
 msgid "Bamboo"
 msgstr "竹"
@@ -432,6 +447,9 @@ msgstr "建設済み"
 msgid "Bustling"
 msgstr "にぎわう"
 
+msgid "Busy: a long line"
+msgstr "大忙し：長い行列"
+
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
@@ -500,6 +518,9 @@ msgstr "お守り屋"
 
 msgid "Charm stall"
 msgstr "お守りの屋台"
+
+msgid "Cheerful"
+msgstr "ごきげん"
 
 msgid "Cherry tree"
 msgstr "桜の木"
@@ -942,6 +963,12 @@ msgstr "狐の社"
 msgid "Foxes"
 msgstr "狐"
 
+msgid "Front view"
+msgstr "正面から"
+
+msgid "Front views"
+msgstr "お店の正面"
+
 msgid "Full"
 msgstr "満員"
 
@@ -1383,6 +1410,9 @@ msgstr "提灯があるともっと来ます。"
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "水に灯 / 古き町また / 目を覚ます / 月夜の茶湯気"
 
+msgid "Last: %s bought %s"
+msgstr "最後：%sが%sを買いました"
+
 msgid "Late night, benches placed"
 msgstr "夜更け、ベンチを置くと"
 
@@ -1680,6 +1710,9 @@ msgstr "受けた注文はありません。注文の吹き出しがあるお客
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
+msgid "No sales here yet this market day."
+msgstr "この市ではまだ売れていません。"
+
 msgid "No saplings: Tama's farm store sells them."
 msgstr "苗がありません。たまの店で売っています。"
 
@@ -1691,6 +1724,12 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
+
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
+msgstr "ここにはまだ売り子がいません。行列は自分で接客します（並んでいるお客さんをクリック）。売り子は自分で接客します。スタッフで雇えます。"
+
+msgid "Nobody is waiting."
+msgstr "誰も並んでいません。"
 
 msgid "Noodle house"
 msgstr "麺処"
@@ -1802,6 +1841,9 @@ msgstr "開いている"
 
 msgid "Open Orders and deliver Grandma Fumi's daikon before her ring runs out."
 msgstr "注文を開いて、輪が消える前にふみおばあちゃんに大根を届けましょう。"
+
+msgid "Open Staff"
+msgstr "スタッフを開く"
 
 msgid "Open market"
 msgstr "市を開く"
@@ -1986,6 +2028,9 @@ msgstr "屋台の棚に品物を並べます。"
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
 
+msgid "Queue"
+msgstr "行列"
+
 msgid "Queue %d/%d"
 msgstr "予約 %d/%d"
 
@@ -2108,6 +2153,9 @@ msgstr "酒の屋台"
 
 msgid "Sakura"
 msgstr "さくら"
+
+msgid "Sales"
+msgstr "売上"
 
 msgid "Salt-grilled sea bream"
 msgstr "鯛の塩焼き"
@@ -2264,6 +2312,9 @@ msgstr "%d個の%sを売りました：+%d銭"
 
 msgid "Sold at the farm store"
 msgstr "農園の店での売り上げ"
+
+msgid "Sold here %d · %s"
+msgstr "ここで%d個 · %s"
 
 msgid "Sold out · %s left"
 msgstr "売り切れ・残り%s"
@@ -2550,6 +2601,9 @@ msgstr "湖"
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
 
+msgid "The market is closed: open it and customers come to buy."
+msgstr "市は閉まっています。開けばお客さんが買いに来ます。"
+
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "市はからっぽです。建設を開いて、門のそばの古い道に八百屋の屋台を置きましょう。"
 
@@ -2666,6 +2720,9 @@ msgstr "豆腐屋"
 
 msgid "Tofu stall"
 msgstr "豆腐の屋台"
+
+msgid "Together they serve about %d customers a minute."
+msgstr "みんなで1分に約%d人を接客します。"
 
 msgid "Tomorrow"
 msgstr "明日"
@@ -2799,6 +2856,12 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 msgid "Walk-in sales"
 msgstr "店頭の売り上げ"
 
+msgid "Watch from the front"
+msgstr "正面から見る"
+
+msgid "Watch the place from the front: the counter, the seller, the line, its lanterns. Stay as long as you like; Back returns to the market view."
+msgstr "お店を正面から眺めましょう。カウンター、売り子、行列、ちょうちん。好きなだけどうぞ。「戻る」で市の眺めに戻ります。"
+
 msgid "Water"
 msgstr "水"
 
@@ -2922,11 +2985,17 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"
 
+msgid "at the counter"
+msgstr "カウンターで"
+
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
 
 msgid "home for %d residents"
 msgstr "%d人が住める家"
+
+msgid "in line"
+msgstr "並んでいる"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
