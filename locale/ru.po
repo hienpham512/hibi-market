@@ -18,6 +18,9 @@ msgstr "%d в день"
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
+msgid "%d coins"
+msgstr "%d монет"
+
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
 
@@ -41,6 +44,9 @@ msgstr "Ферма %s"
 
 msgid "%s Market"
 msgstr "Рынок %s"
+
+msgid "%s brought you a gift: %s"
+msgstr "%s принёс вам подарок: %s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
@@ -80,6 +86,9 @@ msgstr "%s оставляет редкий подарок: %s (убран, в р
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
+
+msgid "%s · %s"
+msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
@@ -249,6 +258,9 @@ msgstr "Атмосфера: %d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Атмосфера: украшения привлекают больше гостей, и более редких"
 
+msgid "Autumn"
+msgstr "Осень"
+
 msgid "Ayu"
 msgstr "Аю"
 
@@ -302,6 +314,9 @@ msgstr "Большие лавки вмещают больше и продают 
 
 msgid "Blessed"
 msgstr "Благословение"
+
+msgid "Blossom breeze"
+msgstr "Лепестковый ветер"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Режим плана (B): планируйте бесплатно, стройте позже"
@@ -444,6 +459,9 @@ msgstr "Проверка персонажей"
 msgid "Castella"
 msgstr "Кастелла"
 
+msgid "Catch %d fish"
+msgstr "Поймать рыбы: %d"
+
 msgid "Cats"
 msgstr "Кошки"
 
@@ -483,8 +501,14 @@ msgstr "Выберите рецепт: нужны товары, показанн
 msgid "Claim"
 msgstr "Забрать"
 
+msgid "Claimed"
+msgstr "Получено"
+
 msgid "Clam miso soup"
 msgstr "Мисо-суп с моллюсками"
+
+msgid "Clear"
+msgstr "Ясно"
 
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
@@ -540,6 +564,9 @@ msgstr "Закрыть (Esc)"
 msgid "Close the day's record by itself"
 msgstr "Закрывать отчёт дня автоматически"
 
+msgid "Cloudy"
+msgstr "Облачно"
+
 msgid "Cobbles"
 msgstr "Брусчатка"
 
@@ -554,6 +581,9 @@ msgstr "Холодные или дождливые дни"
 
 msgid "Collect"
 msgstr "Забрать"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "Собрать товаров из мастерских и от животных: %d"
 
 msgid "Collect all"
 msgstr "Собрать всё"
@@ -654,6 +684,9 @@ msgstr "Глубокая вода"
 msgid "Deliver"
 msgstr "Отдать"
 
+msgid "Deliver %d orders"
+msgstr "Выполнить заказов: %d"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
 
@@ -729,6 +762,9 @@ msgstr "Всё приносит опыт: выращивание, изготов
 msgid "Fair"
 msgstr "Ярмарка"
 
+msgid "Falling leaves"
+msgstr "Листопад"
+
 msgid "Fans and kites"
 msgstr "Веера и воздушные змеи"
 
@@ -755,6 +791,9 @@ msgstr "Покормить всех"
 
 msgid "Feed mill"
 msgstr "Кормовая мельница"
+
+msgid "Feed your animals %d times"
+msgstr "Покормить животных %d раз"
 
 msgid "Fern pot"
 msgstr "Горшок с папоротником"
@@ -855,6 +894,9 @@ msgstr "Садовая калитка"
 msgid "Garden house"
 msgstr "Дом с садом"
 
+msgid "Gather materials %d times"
+msgstr "Собрать материалы %d раз"
+
 msgid "Gathering"
 msgstr "Сбор"
 
@@ -863,6 +905,9 @@ msgstr "Собирает дерево, бамбук и камень на кра�
 
 msgid "Geta"
 msgstr "Гэта"
+
+msgid "Gifts"
+msgstr "Подарки"
 
 msgid "Ginkgo tree"
 msgstr "Гинкго"
@@ -972,6 +1017,9 @@ msgstr "Хару"
 msgid "Harvest"
 msgstr "Собрать"
 
+msgid "Harvest %d fields"
+msgstr "Собрать урожай с грядок: %d"
+
 msgid "Harvest 3 fields"
 msgstr "Соберите урожай с 3 полей"
 
@@ -998,6 +1046,12 @@ msgstr "Хаято"
 
 msgid "Hearts: +%d / −%d"
 msgstr "Сердца: +%d / −%d"
+
+msgid "Heavy rain"
+msgstr "Ливень"
+
+msgid "Heavy snow"
+msgstr "Сильный снег"
 
 msgid "Hedge"
 msgstr "Живая изгородь"
@@ -1479,6 +1533,9 @@ msgstr "Новая земля! Рынок может расти здесь."
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
+msgid "New tasks every day."
+msgstr "Новые задания каждый день."
+
 msgid "New title: %s"
 msgstr "Новый титул: %s"
 
@@ -1731,6 +1788,9 @@ msgstr "Площадка причала"
 msgid "Pine tree"
 msgstr "Сосна"
 
+msgid "Place %d decorations"
+msgstr "Поставить украшений: %d"
+
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
@@ -1739,6 +1799,9 @@ msgstr "Поставьте 3 фонаря"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Ставьте их: они поднимают атмосферу города."
+
+msgid "Plant %d crops"
+msgstr "Посадить культур: %d"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Посадите 3 растения на ферме"
@@ -1791,6 +1854,9 @@ msgstr "Очередь %d/%d"
 msgid "Quit"
 msgstr "Выйти"
 
+msgid "Rain"
+msgstr "Дождь"
+
 msgid "Rain barrel"
 msgstr "Бочка для дождя"
 
@@ -1841,6 +1907,9 @@ msgstr "Беседка для отдыха"
 
 msgid "Restaurants"
 msgstr "Рестораны"
+
+msgid "Resting · %s"
+msgstr "Отдыхает · %s"
 
 msgid "Resume"
 msgstr "Продолжить"
@@ -1913,6 +1982,9 @@ msgstr "Семена"
 
 msgid "Sell"
 msgstr "Продать"
+
+msgid "Sell %d goods at the market"
+msgstr "Продать товаров на рынке: %d"
 
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
@@ -2052,6 +2124,9 @@ msgstr "Чаевые за скорость"
 msgid "Spending"
 msgstr "Расходы"
 
+msgid "Spring"
+msgstr "Весна"
+
 msgid "Staff"
 msgstr "Работники"
 
@@ -2129,6 +2204,9 @@ msgstr "Клубника"
 
 msgid "Street lantern"
 msgstr "Уличный фонарь"
+
+msgid "Summer"
+msgstr "Лето"
 
 msgid "Sunflower bed"
 msgstr "Клумба с подсолнухами"
@@ -2211,6 +2289,9 @@ msgstr "Нажмите на пустое место курятника у гря
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Нажмите на мастерскую, которая это делает (на вывеске видно, что она делает)."
 
+msgid "Task done!"
+msgstr "Задание выполнено!"
+
 msgid "Tawara"
 msgstr "Тавара"
 
@@ -2255,6 +2336,12 @@ msgstr "Фонарный перевозчик"
 
 msgid "The broken pier"
 msgstr "Сломанный причал"
+
+msgid "The cat"
+msgstr "Кошка"
+
+msgid "The dog"
+msgstr "Собака"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Приз ярмарки: %s (убран, в режиме стройки)."
@@ -2355,8 +2442,14 @@ msgstr "Чаевые"
 msgid "Title: %s"
 msgstr "Титул: %s"
 
+msgid "Today"
+msgstr "Сегодня"
+
 msgid "Today's special: %s sells for double."
 msgstr "Особое предложение: %s продаётся вдвое дороже."
+
+msgid "Today's tasks"
+msgstr "Задания на сегодня"
 
 msgid "Tofu"
 msgstr "Тофу"
@@ -2475,6 +2568,9 @@ msgstr "Овощная лавка"
 msgid "Village head Kuroda"
 msgstr "Староста Курода"
 
+msgid "Visit your farm"
+msgstr "Зайти на ферму"
+
 msgid "Visits: %d"
 msgstr "Визиты: %d"
 
@@ -2534,6 +2630,9 @@ msgstr "Колокольчики ветра"
 
 msgid "Windy nights"
 msgstr "Ветреные ночи"
+
+msgid "Winter"
+msgstr "Зима"
 
 msgid "Winter, snowy nights"
 msgstr "Зимой, в снежные ночи"

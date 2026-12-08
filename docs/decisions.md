@@ -932,3 +932,36 @@ Screenshots: `docs/screenshots/art/trees_v2/` (`compare_d88_vs_d95.jpg`).
 - Goal and story words changed to match: "Build the sweets store" and "Build houses wherever you like".
 
 Screenshots: `docs/screenshots/playtest_fixes/`.
+
+## D97 — The farm brought up to Hibi Town's (8 Dec)
+The owner: "the farm is not on the level of HIBI Town yet, add HIBI Town farm features". From Hibi Town's ranch,
+daily quests, pets and weather (its docs `ranch.md`, `pets.md`, `weather.md`, read only):
+- **Animals, one by one:** a chicken eats a rice and lays an egg (4 min); a cow eats cow feed and gives milk (8 min).
+  - Click an animal to feed it, to collect what it gives, or to see how long it has left. The coop's or barn's
+    bubble feeds and collects them all and buys one more animal.
+  - Over each animal: what it wants when hungry, its product when ready (ready markers stay at any zoom).
+  - Pens grow from 3 to 6 to 9 chickens and from 2 to 4 to 6 cows (Hibi Town's "Expand"). Each animal bought costs
+    25% more than the last (chickens 150, cows 450).
+  - The old coop and barn recipes (eggs, milk) are gone; jobs from older saves are dropped.
+  - Helpers on "Animals" collect and feed, and keep the feed mill going.
+- **The feed mill:** a fourth workshop at the farm, built at level 4 for 300 (lv1 to lv3 models: a hand millstone,
+  grain sacks, a feed trough; sign 飼). Cow feed: 2 cabbage + 1 daikon → 3, in 2 minutes.
+- **Today's tasks** (Hibi Town's daily quests, a new "Today" button on the dock, with a dot when one can be claimed):
+  - Every UTC day: "Visit your farm" and three tasks drawn from what the level and the farm allow: plant, harvest,
+    collect, sell, deliver orders, gather, place decorations, feed animals, catch fish.
+  - Targets come in a range; coins and XP grow with the target.
+  - Progress counts what happened since the task was drawn. The draw is seeded by the day.
+- **The farm cat and dog** (Hibi Town's pets, simplified): click to pet, once every half hour (a heart and 1 XP). The
+  day's first pat brings a gift: 3 seed packets, a fertilizer, or 30 coins.
+- **Seasons and weather** (a look only, never a rule, like Hibi Town's):
+  - The season follows the real calendar.
+  - Every real hour the weather is drawn from the season's odds: clear, cloudy, rain, snow, a blossom breeze, falling
+    leaves. Rain, snow, petals and leaves come light or heavy.
+  - Particles fall around the camera, rain and clouds dim the light, and each season tints the sun.
+  - The clock's pill says "Winter · Heavy snow".
+- Not taken from Hibi Town:
+  - Tilling with a hoe after every harvest: friction the owner doesn't want (D96).
+  - Farm visits and friends' help: online.
+  - Pig pens and the fish pond: we have the waters' fishing.
+
+Screenshots: `docs/screenshots/farm_v2/`.

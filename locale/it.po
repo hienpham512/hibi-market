@@ -18,6 +18,9 @@ msgstr "%d al giorno"
 msgid "%d blueprints built"
 msgstr "%d progetti costruiti"
 
+msgid "%d coins"
+msgstr "%d monete"
+
 msgid "%d of %d pasted"
 msgstr "%d di %d incollati"
 
@@ -41,6 +44,9 @@ msgstr "Fattoria di %s"
 
 msgid "%s Market"
 msgstr "Mercato di %s"
+
+msgid "%s brought you a gift: %s"
+msgstr "%s ti ha portato un regalo: %s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "%s in mano: passa sulle colture che crescono."
@@ -80,6 +86,9 @@ msgstr "%s ti lascia un regalo raro: %s (in deposito, in modalità costruzione).
 
 msgid "%s moved into town!"
 msgstr "%s si è trasferito in città!"
+
+msgid "%s · %s"
+msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "L'ordine di %s è scaduto: se n'è andato triste."
@@ -249,6 +258,9 @@ msgstr "Atmosfera: %d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Atmosfera: le decorazioni attirano più visitatori, anche rari"
 
+msgid "Autumn"
+msgstr "Autunno"
+
 msgid "Ayu"
 msgstr "Ayu"
 
@@ -302,6 +314,9 @@ msgstr "I banchi più grandi contengono di più e vendono più in fretta."
 
 msgid "Blessed"
 msgstr "Benedetto"
+
+msgid "Blossom breeze"
+msgstr "Brezza di petali"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Modalità progetto (B): pianifica gratis, costruisci dopo"
@@ -444,6 +459,9 @@ msgstr "Test dei personaggi"
 msgid "Castella"
 msgstr "Castella"
 
+msgid "Catch %d fish"
+msgstr "Pescare %d pesci"
+
 msgid "Cats"
 msgstr "Gatti"
 
@@ -483,8 +501,14 @@ msgstr "Scegli la ricetta: usa i prodotti mostrati sotto, presi dal magazzino."
 msgid "Claim"
 msgstr "Ritira"
 
+msgid "Claimed"
+msgstr "Riscosso"
+
 msgid "Clam miso soup"
 msgstr "Zuppa di miso alle vongole"
+
+msgid "Clear"
+msgstr "Sereno"
 
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
@@ -540,6 +564,9 @@ msgstr "Chiudi (Esc)"
 msgid "Close the day's record by itself"
 msgstr "Chiudi da solo il resoconto del giorno"
 
+msgid "Cloudy"
+msgstr "Nuvoloso"
+
 msgid "Cobbles"
 msgstr "Ciottoli"
 
@@ -554,6 +581,9 @@ msgstr "Giorni freddi o piovosi"
 
 msgid "Collect"
 msgstr "Ritira"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "Raccogliere %d prodotti da laboratori e animali"
 
 msgid "Collect all"
 msgstr "Raccogli tutto"
@@ -654,6 +684,9 @@ msgstr "Acqua profonda"
 msgid "Deliver"
 msgstr "Consegna"
 
+msgid "Deliver %d orders"
+msgstr "Consegnare %d ordini"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Ti ho mai parlato dell'esca che ho perso? Se l'è presa la carpa più grande del lago."
 
@@ -729,6 +762,9 @@ msgstr "Tutto ciò che fai dà esperienza: coltivare, produrre, vendere, ordini.
 msgid "Fair"
 msgstr "Fiera"
 
+msgid "Falling leaves"
+msgstr "Foglie che cadono"
+
 msgid "Fans and kites"
 msgstr "Ventagli e aquiloni"
 
@@ -755,6 +791,9 @@ msgstr "Nutri tutti"
 
 msgid "Feed mill"
 msgstr "Mulino del mangime"
+
+msgid "Feed your animals %d times"
+msgstr "Nutrire gli animali %d volte"
 
 msgid "Fern pot"
 msgstr "Vaso di felce"
@@ -855,6 +894,9 @@ msgstr "Cancello del giardino"
 msgid "Garden house"
 msgstr "Casa con giardino"
 
+msgid "Gather materials %d times"
+msgstr "Raccogliere materiali %d volte"
+
 msgid "Gathering"
 msgstr "Raccolta"
 
@@ -863,6 +905,9 @@ msgstr "Raccoglie legno, bambù e pietra ai bordi."
 
 msgid "Geta"
 msgstr "Geta"
+
+msgid "Gifts"
+msgstr "Regali"
 
 msgid "Ginkgo tree"
 msgstr "Ginkgo"
@@ -972,6 +1017,9 @@ msgstr "Haru"
 msgid "Harvest"
 msgstr "Raccogli"
 
+msgid "Harvest %d fields"
+msgstr "Raccogliere %d campi"
+
 msgid "Harvest 3 fields"
 msgstr "Raccogli 3 campi"
 
@@ -998,6 +1046,12 @@ msgstr "Hayato"
 
 msgid "Hearts: +%d / −%d"
 msgstr "Cuori: +%d / −%d"
+
+msgid "Heavy rain"
+msgstr "Pioggia forte"
+
+msgid "Heavy snow"
+msgstr "Neve fitta"
 
 msgid "Hedge"
 msgstr "Siepe"
@@ -1479,6 +1533,9 @@ msgstr "Nuovo terreno! Il mercato può crescere qui."
 msgid "New residents move in by themselves when there is room."
 msgstr "I nuovi abitanti arrivano da soli quando c'è posto."
 
+msgid "New tasks every day."
+msgstr "Nuovi compiti ogni giorno."
+
 msgid "New title: %s"
 msgstr "Nuovo titolo: %s"
 
@@ -1731,6 +1788,9 @@ msgstr "Piattaforma del pontile"
 msgid "Pine tree"
 msgstr "Pino"
 
+msgid "Place %d decorations"
+msgstr "Posare %d decorazioni"
+
 msgid "Place 3 decorations"
 msgstr "Posa 3 decorazioni"
 
@@ -1739,6 +1799,9 @@ msgstr "Posa 3 lanterne"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Posale: alzano l'atmosfera della città."
+
+msgid "Plant %d crops"
+msgstr "Piantare %d colture"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Pianta 3 colture alla fattoria"
@@ -1791,6 +1854,9 @@ msgstr "Coda %d/%d"
 msgid "Quit"
 msgstr "Esci"
 
+msgid "Rain"
+msgstr "Pioggia"
+
 msgid "Rain barrel"
 msgstr "Barile per la pioggia"
 
@@ -1841,6 +1907,9 @@ msgstr "Padiglione di riposo"
 
 msgid "Restaurants"
 msgstr "Ristoranti"
+
+msgid "Resting · %s"
+msgstr "Riposa · %s"
 
 msgid "Resume"
 msgstr "Riprendi"
@@ -1913,6 +1982,9 @@ msgstr "Semi"
 
 msgid "Sell"
 msgstr "Vendi"
+
+msgid "Sell %d goods at the market"
+msgstr "Vendere %d prodotti al mercato"
 
 msgid "Sell 1 · %d銭"
 msgstr "Vendi 1 · %d銭"
@@ -2052,6 +2124,9 @@ msgstr "Mancia per la rapidità"
 msgid "Spending"
 msgstr "Uscite"
 
+msgid "Spring"
+msgstr "Primavera"
+
 msgid "Staff"
 msgstr "Personale"
 
@@ -2129,6 +2204,9 @@ msgstr "Fragole"
 
 msgid "Street lantern"
 msgstr "Lanterna stradale"
+
+msgid "Summer"
+msgstr "Estate"
 
 msgid "Sunflower bed"
 msgstr "Aiuola di girasoli"
@@ -2211,6 +2289,9 @@ msgstr "Tocca il terreno vuoto del pollaio vicino ai campi e costruiscilo."
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Tocca il laboratorio che lo produce (l'insegna mostra cosa fa)."
 
+msgid "Task done!"
+msgstr "Compito fatto!"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -2255,6 +2336,12 @@ msgstr "Il Traghettatore della lanterna"
 
 msgid "The broken pier"
 msgstr "Il pontile rotto"
+
+msgid "The cat"
+msgstr "Il gatto"
+
+msgid "The dog"
+msgstr "Il cane"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Il premio della fiera: %s (in deposito, modalità costruzione)."
@@ -2355,8 +2442,14 @@ msgstr "Mance"
 msgid "Title: %s"
 msgstr "Titolo: %s"
 
+msgid "Today"
+msgstr "Oggi"
+
 msgid "Today's special: %s sells for double."
 msgstr "Speciale di oggi: %s si vende al doppio."
+
+msgid "Today's tasks"
+msgstr "Compiti di oggi"
 
 msgid "Tofu"
 msgstr "Tofu"
@@ -2475,6 +2568,9 @@ msgstr "Fruttivendolo"
 msgid "Village head Kuroda"
 msgstr "Capo villaggio Kuroda"
 
+msgid "Visit your farm"
+msgstr "Visitare la fattoria"
+
 msgid "Visits: %d"
 msgstr "Visite: %d"
 
@@ -2534,6 +2630,9 @@ msgstr "Campanelli a vento"
 
 msgid "Windy nights"
 msgstr "Notti di vento"
+
+msgid "Winter"
+msgstr "Inverno"
 
 msgid "Winter, snowy nights"
 msgstr "Inverno, notti di neve"

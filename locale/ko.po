@@ -18,6 +18,9 @@ msgstr "하루 %d"
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
+msgid "%d coins"
+msgstr "%d전"
+
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
 
@@ -41,6 +44,9 @@ msgstr "%s 농장"
 
 msgid "%s Market"
 msgstr "%s 시장"
+
+msgid "%s brought you a gift: %s"
+msgstr "%s이(가) 선물을 가져왔어요: %s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
@@ -80,6 +86,9 @@ msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
+
+msgid "%s · %s"
+msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
@@ -249,6 +258,9 @@ msgstr "분위기: %d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
 
+msgid "Autumn"
+msgstr "가을"
+
 msgid "Ayu"
 msgstr "은어"
 
@@ -302,6 +314,9 @@ msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
 
 msgid "Blessed"
 msgstr "축복"
+
+msgid "Blossom breeze"
+msgstr "꽃바람"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "설계도 모드 (B): 무료로 계획, 나중에 건설"
@@ -444,6 +459,9 @@ msgstr "캐스트 테스트"
 msgid "Castella"
 msgstr "카스텔라"
 
+msgid "Catch %d fish"
+msgstr "물고기 %d마리 낚기"
+
 msgid "Cats"
 msgstr "고양이"
 
@@ -483,8 +501,14 @@ msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰�
 msgid "Claim"
 msgstr "받기"
 
+msgid "Claimed"
+msgstr "받음"
+
 msgid "Clam miso soup"
 msgstr "재첩 된장국"
+
+msgid "Clear"
+msgstr "맑음"
 
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
@@ -540,6 +564,9 @@ msgstr "닫기 (Esc)"
 msgid "Close the day's record by itself"
 msgstr "일일 기록 자동으로 닫기"
 
+msgid "Cloudy"
+msgstr "흐림"
+
 msgid "Cobbles"
 msgstr "자갈 포장"
 
@@ -554,6 +581,9 @@ msgstr "춥거나 비 오는 날"
 
 msgid "Collect"
 msgstr "받기"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "공방과 동물에게서 물건 %d개 모으기"
 
 msgid "Collect all"
 msgstr "모두 모으기"
@@ -654,6 +684,9 @@ msgstr "깊은 물"
 msgid "Deliver"
 msgstr "배달"
 
+msgid "Deliver %d orders"
+msgstr "주문 %d건 배달하기"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
 
@@ -729,6 +762,9 @@ msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 �
 msgid "Fair"
 msgstr "장터"
 
+msgid "Falling leaves"
+msgstr "낙엽"
+
 msgid "Fans and kites"
 msgstr "부채와 연"
 
@@ -755,6 +791,9 @@ msgstr "모두 먹이 주기"
 
 msgid "Feed mill"
 msgstr "사료 방앗간"
+
+msgid "Feed your animals %d times"
+msgstr "동물에게 먹이 %d번 주기"
 
 msgid "Fern pot"
 msgstr "고사리 화분"
@@ -855,6 +894,9 @@ msgstr "정원 문"
 msgid "Garden house"
 msgstr "정원 있는 집"
 
+msgid "Gather materials %d times"
+msgstr "재료를 %d번 모으기"
+
 msgid "Gathering"
 msgstr "채집"
 
@@ -863,6 +905,9 @@ msgstr "가장자리에서 나무·대나무·돌을 모아요."
 
 msgid "Geta"
 msgstr "게타"
+
+msgid "Gifts"
+msgstr "선물"
 
 msgid "Ginkgo tree"
 msgstr "은행나무"
@@ -972,6 +1017,9 @@ msgstr "하루"
 msgid "Harvest"
 msgstr "수확"
 
+msgid "Harvest %d fields"
+msgstr "밭 %d곳 수확하기"
+
 msgid "Harvest 3 fields"
 msgstr "밭 3번 수확하기"
 
@@ -998,6 +1046,12 @@ msgstr "하야토"
 
 msgid "Hearts: +%d / −%d"
 msgstr "하트: +%d / −%d"
+
+msgid "Heavy rain"
+msgstr "폭우"
+
+msgid "Heavy snow"
+msgstr "폭설"
 
 msgid "Hedge"
 msgstr "산울타리"
@@ -1479,6 +1533,9 @@ msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
 
+msgid "New tasks every day."
+msgstr "매일 새 과제가 있어요."
+
 msgid "New title: %s"
 msgstr "새 칭호: %s"
 
@@ -1731,6 +1788,9 @@ msgstr "부두 광장"
 msgid "Pine tree"
 msgstr "소나무"
 
+msgid "Place %d decorations"
+msgstr "장식 %d개 놓기"
+
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
@@ -1739,6 +1799,9 @@ msgstr "등불 3개 놓기"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "놓아 보세요: 마을 분위기가 올라가요."
+
+msgid "Plant %d crops"
+msgstr "작물 %d개 심기"
 
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
@@ -1791,6 +1854,9 @@ msgstr "대기열 %d/%d"
 msgid "Quit"
 msgstr "종료"
 
+msgid "Rain"
+msgstr "비"
+
 msgid "Rain barrel"
 msgstr "빗물통"
 
@@ -1841,6 +1907,9 @@ msgstr "쉼터 정자"
 
 msgid "Restaurants"
 msgstr "식당"
+
+msgid "Resting · %s"
+msgstr "쉬는 중 · %s"
 
 msgid "Resume"
 msgstr "계속하기"
@@ -1913,6 +1982,9 @@ msgstr "씨앗"
 
 msgid "Sell"
 msgstr "팔기"
+
+msgid "Sell %d goods at the market"
+msgstr "시장에서 물건 %d개 팔기"
 
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
@@ -2052,6 +2124,9 @@ msgstr "빠른 배달 팁"
 msgid "Spending"
 msgstr "지출"
 
+msgid "Spring"
+msgstr "봄"
+
 msgid "Staff"
 msgstr "직원"
 
@@ -2129,6 +2204,9 @@ msgstr "딸기"
 
 msgid "Street lantern"
 msgstr "가로등"
+
+msgid "Summer"
+msgstr "여름"
 
 msgid "Sunflower bed"
 msgstr "해바라기 화단"
@@ -2211,6 +2289,9 @@ msgstr "밭 옆 빈터를 탭해서 닭장을 지어요."
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "그걸 만드는 공방을 탭해요 (간판에 만드는 물건이 그려져 있어요)."
 
+msgid "Task done!"
+msgstr "과제 완료!"
+
 msgid "Tawara"
 msgstr "다와라"
 
@@ -2255,6 +2336,12 @@ msgstr "등불 뱃사공"
 
 msgid "The broken pier"
 msgstr "부서진 부두"
+
+msgid "The cat"
+msgstr "고양이"
+
+msgid "The dog"
+msgstr "강아지"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "장터 상품: %s (건설 모드에 보관)."
@@ -2355,8 +2442,14 @@ msgstr "팁"
 msgid "Title: %s"
 msgstr "칭호: %s"
 
+msgid "Today"
+msgstr "오늘"
+
 msgid "Today's special: %s sells for double."
 msgstr "오늘의 상품: %s 두 배로 팔려요."
+
+msgid "Today's tasks"
+msgstr "오늘의 과제"
 
 msgid "Tofu"
 msgstr "두부"
@@ -2475,6 +2568,9 @@ msgstr "채소 가게"
 msgid "Village head Kuroda"
 msgstr "구로다 촌장"
 
+msgid "Visit your farm"
+msgstr "농장 방문하기"
+
 msgid "Visits: %d"
 msgstr "방문: %d회"
 
@@ -2534,6 +2630,9 @@ msgstr "풍경"
 
 msgid "Windy nights"
 msgstr "바람 부는 밤"
+
+msgid "Winter"
+msgstr "겨울"
 
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"

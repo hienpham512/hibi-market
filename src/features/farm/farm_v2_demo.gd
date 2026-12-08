@@ -68,4 +68,27 @@ func run(on: Places, to_folder: String) -> void:
 	await _wait(0.6)
 	await _shot("v07_store_animals_tab")
 	play.close_window()
+	# today's tasks
+	play.open_today()
+	await _wait(0.6)
+	await _shot("v08_todays_tasks")
+	play.close_window()
+	# the farm cat and dog
+	var cat: MarketCharacter = farm.life.pet_node("a04_cat")
+	if cat != null:
+		await _view(farm, cat.position, 0.22, 0)
+		await _wait(0.6)
+		await play._pet(farm, "a04_cat")
+		await _wait(0.4)
+		await _shot("v09_petting_the_cat")
+		_log("cat petted: %s" % str(game.pets.get("a04_cat", {})))
+	# seasons and weather (a look only): each kind forced for a shot
+	await _view(farm, Vector3(-18, 0, -6), 0.5, 0)
+	for k: Array in [[Weather.Kind.SNOW, "v10_weather_snow"], [Weather.Kind.RAIN, "v11_weather_rain"], [Weather.Kind.PETALS, "v12_weather_petals"],
+			[Weather.Kind.LEAVES, "v13_weather_leaves"]]:
+		farm.weather.forced = int(k[0])
+		farm.weather._check = 0.0
+		await _wait(1.6)
+		await _shot(String(k[1]))
+	_log("weather now: %s" % Weather.label(game.now()))
 	get_tree().quit()

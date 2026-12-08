@@ -18,6 +18,9 @@ msgstr "%d mỗi ngày"
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
+msgid "%d coins"
+msgstr "%d xu"
+
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
 
@@ -41,6 +44,9 @@ msgstr "Trang trại %s"
 
 msgid "%s Market"
 msgstr "Chợ %s"
+
+msgid "%s brought you a gift: %s"
+msgstr "%s mang quà cho bạn: %s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "Đang cầm %s: rê qua cây đang lớn."
@@ -80,6 +86,9 @@ msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)
 
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
+
+msgid "%s · %s"
+msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
@@ -249,6 +258,9 @@ msgstr "Không khí: %d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Bầu không khí: trang trí thu hút nhiều khách hơn, cả khách hiếm"
 
+msgid "Autumn"
+msgstr "Mùa thu"
+
 msgid "Ayu"
 msgstr "Cá ayu"
 
@@ -302,6 +314,9 @@ msgstr "Sạp lớn hơn chứa nhiều hơn và bán nhanh hơn."
 
 msgid "Blessed"
 msgstr "Được ban phước"
+
+msgid "Blossom breeze"
+msgstr "Gió hoa"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Chế độ thiết kế (B): lên kế hoạch miễn phí, xây sau"
@@ -444,6 +459,9 @@ msgstr "Thử nhân vật"
 msgid "Castella"
 msgstr "Bánh castella"
 
+msgid "Catch %d fish"
+msgstr "Câu %d con cá"
+
 msgid "Cats"
 msgstr "Mèo"
 
@@ -483,8 +501,14 @@ msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho
 msgid "Claim"
 msgstr "Nhận"
 
+msgid "Claimed"
+msgstr "Đã nhận"
+
 msgid "Clam miso soup"
 msgstr "Canh miso nghêu"
+
+msgid "Clear"
+msgstr "Trời quang"
 
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
@@ -540,6 +564,9 @@ msgstr "Đóng (Esc)"
 msgid "Close the day's record by itself"
 msgstr "Tự đóng bản ghi cuối ngày"
 
+msgid "Cloudy"
+msgstr "Nhiều mây"
+
 msgid "Cobbles"
 msgstr "Đá cuội"
 
@@ -554,6 +581,9 @@ msgstr "Những ngày lạnh hoặc mưa"
 
 msgid "Collect"
 msgstr "Nhận"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "Thu %d món từ xưởng và vật nuôi"
 
 msgid "Collect all"
 msgstr "Thu tất cả"
@@ -654,6 +684,9 @@ msgstr "Nước sâu"
 msgid "Deliver"
 msgstr "Giao"
 
+msgid "Deliver %d orders"
+msgstr "Giao %d đơn hàng"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Tôi kể chưa về cái mồi câu bị mất? Con cá chép to nhất hồ đã đớp mất."
 
@@ -729,6 +762,9 @@ msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, �
 msgid "Fair"
 msgstr "Hội chợ"
 
+msgid "Falling leaves"
+msgstr "Lá rơi"
+
 msgid "Fans and kites"
 msgstr "Quạt và diều"
 
@@ -755,6 +791,9 @@ msgstr "Cho tất cả ăn"
 
 msgid "Feed mill"
 msgstr "Cối xay thức ăn"
+
+msgid "Feed your animals %d times"
+msgstr "Cho vật nuôi ăn %d lần"
 
 msgid "Fern pot"
 msgstr "Chậu dương xỉ"
@@ -855,6 +894,9 @@ msgstr "Cổng vườn"
 msgid "Garden house"
 msgstr "Nhà có vườn"
 
+msgid "Gather materials %d times"
+msgstr "Nhặt nguyên liệu %d lần"
+
 msgid "Gathering"
 msgstr "Nhặt nhạnh"
 
@@ -863,6 +905,9 @@ msgstr "Nhặt gỗ, tre và đá ở ven trang trại."
 
 msgid "Geta"
 msgstr "Geta"
+
+msgid "Gifts"
+msgstr "Quà"
 
 msgid "Ginkgo tree"
 msgstr "Cây bạch quả"
@@ -972,6 +1017,9 @@ msgstr "Haru"
 msgid "Harvest"
 msgstr "Thu hoạch"
 
+msgid "Harvest %d fields"
+msgstr "Thu hoạch %d ô ruộng"
+
 msgid "Harvest 3 fields"
 msgstr "Thu hoạch 3 ruộng"
 
@@ -998,6 +1046,12 @@ msgstr "Hayato"
 
 msgid "Hearts: +%d / −%d"
 msgstr "Tim: +%d / −%d"
+
+msgid "Heavy rain"
+msgstr "Mưa to"
+
+msgid "Heavy snow"
+msgstr "Tuyết dày"
 
 msgid "Hedge"
 msgstr "Hàng rào cây"
@@ -1479,6 +1533,9 @@ msgstr "Đất mới! Chợ có thể mở rộng ở đây."
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
 
+msgid "New tasks every day."
+msgstr "Ngày nào cũng có việc mới."
+
 msgid "New title: %s"
 msgstr "Danh hiệu mới: %s"
 
@@ -1731,6 +1788,9 @@ msgstr "Bến cầu tàu"
 msgid "Pine tree"
 msgstr "Cây thông"
 
+msgid "Place %d decorations"
+msgstr "Đặt %d đồ trang trí"
+
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
@@ -1739,6 +1799,9 @@ msgstr "Đặt 3 chiếc đèn lồng"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
+
+msgid "Plant %d crops"
+msgstr "Gieo %d cây trồng"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
@@ -1791,6 +1854,9 @@ msgstr "Hàng chờ %d/%d"
 msgid "Quit"
 msgstr "Thoát"
 
+msgid "Rain"
+msgstr "Mưa"
+
 msgid "Rain barrel"
 msgstr "Thùng nước mưa"
 
@@ -1841,6 +1907,9 @@ msgstr "Đình nghỉ chân"
 
 msgid "Restaurants"
 msgstr "Quán ăn"
+
+msgid "Resting · %s"
+msgstr "Đang nghỉ · %s"
 
 msgid "Resume"
 msgstr "Tiếp tục"
@@ -1913,6 +1982,9 @@ msgstr "Hạt giống"
 
 msgid "Sell"
 msgstr "Bán"
+
+msgid "Sell %d goods at the market"
+msgstr "Bán %d món ở chợ"
 
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
@@ -2052,6 +2124,9 @@ msgstr "Tiền boa giao nhanh"
 msgid "Spending"
 msgstr "Chi"
 
+msgid "Spring"
+msgstr "Mùa xuân"
+
 msgid "Staff"
 msgstr "Nhân viên"
 
@@ -2129,6 +2204,9 @@ msgstr "Dâu tây"
 
 msgid "Street lantern"
 msgstr "Đèn đường"
+
+msgid "Summer"
+msgstr "Mùa hè"
 
 msgid "Sunflower bed"
 msgstr "Bồn hướng dương"
@@ -2211,6 +2289,9 @@ msgstr "Chạm khoảnh đất trống cạnh ruộng và xây chuồng gà."
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Chạm xưởng làm ra món đó (biển hiệu cho biết xưởng làm gì)."
 
+msgid "Task done!"
+msgstr "Xong việc!"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -2255,6 +2336,12 @@ msgstr "Người lái đò đèn lồng"
 
 msgid "The broken pier"
 msgstr "Cầu tàu hỏng"
+
+msgid "The cat"
+msgstr "Mèo"
+
+msgid "The dog"
+msgstr "Chó"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
@@ -2355,8 +2442,14 @@ msgstr "Tiền boa"
 msgid "Title: %s"
 msgstr "Danh hiệu: %s"
 
+msgid "Today"
+msgstr "Hôm nay"
+
 msgid "Today's special: %s sells for double."
 msgstr "Món đặc biệt hôm nay: %s bán giá gấp đôi."
+
+msgid "Today's tasks"
+msgstr "Việc hôm nay"
 
 msgid "Tofu"
 msgstr "Đậu phụ"
@@ -2475,6 +2568,9 @@ msgstr "Tiệm rau"
 msgid "Village head Kuroda"
 msgstr "Trưởng làng Kuroda"
 
+msgid "Visit your farm"
+msgstr "Ghé nông trại"
+
 msgid "Visits: %d"
 msgstr "Lượt ghé: %d"
 
@@ -2534,6 +2630,9 @@ msgstr "Chuông gió"
 
 msgid "Windy nights"
 msgstr "Những đêm gió lớn"
+
+msgid "Winter"
+msgstr "Mùa đông"
 
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"

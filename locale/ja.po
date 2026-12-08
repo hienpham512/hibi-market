@@ -18,6 +18,9 @@ msgstr "1日%d"
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
+msgid "%d coins"
+msgstr "%d銭"
+
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
 
@@ -41,6 +44,9 @@ msgstr "%sの畑"
 
 msgid "%s Market"
 msgstr "%sの市"
+
+msgid "%s brought you a gift: %s"
+msgstr "%sがおみやげを持ってきました：%s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
@@ -80,6 +86,9 @@ msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあ�
 
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
+
+msgid "%s · %s"
+msgstr "%s・%s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
@@ -249,6 +258,9 @@ msgstr "雰囲気：%d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
 
+msgid "Autumn"
+msgstr "秋"
+
 msgid "Ayu"
 msgstr "鮎"
 
@@ -302,6 +314,9 @@ msgstr "大きい屋台はたくさん置けて、早く売れます。"
 
 msgid "Blessed"
 msgstr "祝福中"
+
+msgid "Blossom breeze"
+msgstr "花吹雪"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "設計図モード (B)：無料で計画、あとで建てる"
@@ -444,6 +459,9 @@ msgstr "キャストテスト"
 msgid "Castella"
 msgstr "カステラ"
 
+msgid "Catch %d fish"
+msgstr "魚を%d匹釣る"
+
 msgid "Cats"
 msgstr "猫"
 
@@ -483,8 +501,14 @@ msgstr "レシピを選びます：下に描かれた品物が蔵から使われ
 msgid "Claim"
 msgstr "受け取る"
 
+msgid "Claimed"
+msgstr "受け取り済み"
+
 msgid "Clam miso soup"
 msgstr "しじみの味噌汁"
+
+msgid "Clear"
+msgstr "晴れ"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
@@ -540,6 +564,9 @@ msgstr "閉じる (Esc)"
 msgid "Close the day's record by itself"
 msgstr "日報を自動で閉じる"
 
+msgid "Cloudy"
+msgstr "くもり"
+
 msgid "Cobbles"
 msgstr "石畳"
 
@@ -554,6 +581,9 @@ msgstr "寒い日や雨の日"
 
 msgid "Collect"
 msgstr "受け取る"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "工房や動物から品物を%d個集める"
 
 msgid "Collect all"
 msgstr "全部集める"
@@ -654,6 +684,9 @@ msgstr "深い水"
 msgid "Deliver"
 msgstr "届ける"
 
+msgid "Deliver %d orders"
+msgstr "注文を%d件届ける"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "なくした疑似餌の話はしたかな？湖いちばんの大鯉に持っていかれたんだ。"
 
@@ -729,6 +762,9 @@ msgstr "育てる、作る、売る、注文…何をしても経験値がもら
 msgid "Fair"
 msgstr "市"
 
+msgid "Falling leaves"
+msgstr "落ち葉"
+
 msgid "Fans and kites"
 msgstr "うちわと凧"
 
@@ -755,6 +791,9 @@ msgstr "全員にエサ"
 
 msgid "Feed mill"
 msgstr "飼料小屋"
+
+msgid "Feed your animals %d times"
+msgstr "動物に%d回エサをあげる"
 
 msgid "Fern pot"
 msgstr "シダの鉢"
@@ -855,6 +894,9 @@ msgstr "庭の門"
 msgid "Garden house"
 msgstr "庭のある家"
 
+msgid "Gather materials %d times"
+msgstr "素材を%d回集める"
+
 msgid "Gathering"
 msgstr "採集"
 
@@ -863,6 +905,9 @@ msgstr "はずれで木・竹・石を集めます。"
 
 msgid "Geta"
 msgstr "下駄"
+
+msgid "Gifts"
+msgstr "おみやげ"
 
 msgid "Ginkgo tree"
 msgstr "イチョウ"
@@ -972,6 +1017,9 @@ msgstr "春"
 msgid "Harvest"
 msgstr "収穫"
 
+msgid "Harvest %d fields"
+msgstr "畑を%d枚収穫する"
+
 msgid "Harvest 3 fields"
 msgstr "畑を3回収穫する"
 
@@ -998,6 +1046,12 @@ msgstr "隼人"
 
 msgid "Hearts: +%d / −%d"
 msgstr "ハート：+%d / −%d"
+
+msgid "Heavy rain"
+msgstr "大雨"
+
+msgid "Heavy snow"
+msgstr "大雪"
 
 msgid "Hedge"
 msgstr "生け垣"
@@ -1479,6 +1533,9 @@ msgstr "新しい土地！ここにも市を広げられます。"
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
 
+msgid "New tasks every day."
+msgstr "毎日新しいお題があります。"
+
 msgid "New title: %s"
 msgstr "新しい称号：%s"
 
@@ -1731,6 +1788,9 @@ msgstr "桟橋の広場"
 msgid "Pine tree"
 msgstr "松の木"
 
+msgid "Place %d decorations"
+msgstr "飾りを%d個置く"
+
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
@@ -1739,6 +1799,9 @@ msgstr "提灯を3つ置く"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "置きましょう：町の雰囲気が上がります。"
+
+msgid "Plant %d crops"
+msgstr "作物を%d個植える"
 
 msgid "Plant 3 crops at the farm"
 msgstr "畑に作物を3つ植える"
@@ -1791,6 +1854,9 @@ msgstr "予約 %d/%d"
 msgid "Quit"
 msgstr "おわる"
 
+msgid "Rain"
+msgstr "雨"
+
 msgid "Rain barrel"
 msgstr "雨水桶"
 
@@ -1841,6 +1907,9 @@ msgstr "休憩所"
 
 msgid "Restaurants"
 msgstr "食事処"
+
+msgid "Resting · %s"
+msgstr "ひと休み中・%s"
 
 msgid "Resume"
 msgstr "つづける"
@@ -1913,6 +1982,9 @@ msgstr "種"
 
 msgid "Sell"
 msgstr "売る"
+
+msgid "Sell %d goods at the market"
+msgstr "市場で品物を%d個売る"
 
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
@@ -2052,6 +2124,9 @@ msgstr "早さのチップ"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spring"
+msgstr "春"
+
 msgid "Staff"
 msgstr "仲間"
 
@@ -2129,6 +2204,9 @@ msgstr "いちご"
 
 msgid "Street lantern"
 msgstr "街灯"
+
+msgid "Summer"
+msgstr "夏"
 
 msgid "Sunflower bed"
 msgstr "ひまわり花壇"
@@ -2211,6 +2289,9 @@ msgstr "畑のそばの空き地をタップして、鶏小屋を建てます。
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "それを作る工房をタップします（看板に作るものが描いてあります）。"
 
+msgid "Task done!"
+msgstr "お題達成！"
+
 msgid "Tawara"
 msgstr "俵"
 
@@ -2255,6 +2336,12 @@ msgstr "灯守"
 
 msgid "The broken pier"
 msgstr "壊れた桟橋"
+
+msgid "The cat"
+msgstr "ネコ"
+
+msgid "The dog"
+msgstr "イヌ"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
@@ -2355,8 +2442,14 @@ msgstr "チップ"
 msgid "Title: %s"
 msgstr "称号：%s"
 
+msgid "Today"
+msgstr "きょう"
+
 msgid "Today's special: %s sells for double."
 msgstr "本日の品：%sが2倍で売れます。"
+
+msgid "Today's tasks"
+msgstr "きょうのお題"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -2475,6 +2568,9 @@ msgstr "八百屋"
 msgid "Village head Kuroda"
 msgstr "黒田村長"
 
+msgid "Visit your farm"
+msgstr "畑に来る"
+
 msgid "Visits: %d"
 msgstr "来店：%d回"
 
@@ -2534,6 +2630,9 @@ msgstr "風鈴"
 
 msgid "Windy nights"
 msgstr "風の強い夜"
+
+msgid "Winter"
+msgstr "冬"
 
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"

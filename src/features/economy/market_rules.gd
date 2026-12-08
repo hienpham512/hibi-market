@@ -62,7 +62,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
@@ -655,6 +655,75 @@ func _expand_pen(r: BackendRequest) -> BackendResult:
 	game.record(&"upgrade")
 	var out := _ok()
 	out.data = {"capacity": pen_capacity(game, id)}
+	return out
+
+
+## The farm's cat and dog (D97, Hibi Town's pets): petted once every half hour (a heart, a little XP); the first pat of
+## the day brings a gift: seed packets of a crop, a fertilizer, or a few coins (the rules draw it, seeded by the day).
+const PETS: Array[String] = ["a04_cat", "a03_shiba"]
+const PET_EVERY: int = 1800
+
+
+func _pet(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pet", ""))
+	if not PETS.has(id):
+		return _no(&"bad_request")
+	var p: Dictionary = game.pets.get(id, {"petted": 0, "gift_day": -1, "hearts": 0})
+	var left: int = int(p.petted) + PET_EVERY - game.now()
+	if left > 0:
+		var no := _no(&"too_soon")
+		no.data = {"left": left}
+		return no
+	p["petted"] = game.now()
+	p["hearts"] = int(p.hearts) + 1
+	game.add_xp(1)
+	game.record(&"pet")
+	var out := _ok()
+	out.data = {"hearts": int(p.hearts)}
+	var day: int = game.now() / 86400
+	if int(p.gift_day) != day:
+		p["gift_day"] = day
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash("gift:%s:%d" % [id, day])
+		var roll: float = rng.randf()
+		if roll < 0.5:
+			var crops: Array[String] = []
+			for item: ItemData in game.items.values():
+				if item.kind == ItemData.Kind.CROP and item.unlock_level <= game.level:
+					crops.append(String(item.id))
+			crops.sort()
+			var crop: String = crops[rng.randi() % crops.size()] if not crops.is_empty() else "daikon"
+			game.seeds[crop] = int(game.seeds.get(crop, 0)) + 3
+			out.data["gift"] = {"kind": "seeds", "item": crop, "count": 3}
+		elif roll < 0.8:
+			game.farm_items["fertilizer"] = int(game.farm_items.get("fertilizer", 0)) + 1
+			out.data["gift"] = {"kind": "farm_item", "item": "fertilizer", "count": 1}
+		else:
+			game.coins += 30
+			game.earn("gifts", 30)
+			out.data["gift"] = {"kind": "coins", "item": "coin", "count": 30}
+	game.pets[id] = p
+	return out
+
+
+## One of today's tasks claimed (DailyQuests: done, not claimed yet): its coins and XP.
+func _claim_daily(r: BackendRequest) -> BackendResult:
+	var quests: Array = DailyQuests.draw(game).quests
+	var i: int = int(r.payload.get("index", -1))
+	if i < 0 or i >= quests.size():
+		return _no(&"bad_request")
+	var q: Dictionary = quests[i]
+	if bool(q.claimed):
+		return _no(&"already_claimed")
+	if DailyQuests.have(game, q) < int(q.target):
+		return _no(&"not_ready")
+	q["claimed"] = true
+	game.coins += int(q.coins)
+	game.earn("quests", int(q.coins))
+	game.add_xp(int(q.xp))
+	game.record(&"daily")
+	var out := _ok()
+	out.data = {"coins": int(q.coins), "xp": int(q.xp)}
 	return out
 
 

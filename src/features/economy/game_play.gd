@@ -57,6 +57,7 @@ func _ready() -> void:
 		_level_card.call_deferred(lv))
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
+	hud.today_pressed.connect(open_today)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
@@ -730,6 +731,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var farm_here := p as FarmBase
 	if farm_here != null and farm_here.life != null and point != Vector3.INF and held.is_empty():
+		var pet_id: String = farm_here.life.pet_at(point)
+		if not pet_id.is_empty():
+			hud.bubble.close()
+			_pet(farm_here, pet_id)
+			return
 		var a: Array = farm_here.life.animal_at(point)
 		if not a.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
 			hud.bubble.close()
@@ -923,6 +929,62 @@ func open_farm_site(p: PlaceBase, slot: BuildingSlot) -> void:
 			game.level >= int(spec[1]) and game.coins >= int(spec[0]), ("Lv%d" % int(spec[1])) if game.level < int(spec[1]) else str(int(spec[0])), &"buy"))
 
 
+# --- today's tasks (D97, Hibi Town's daily quests) ---------------------------------------------------------------------
+
+func open_today() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Today's tasks")
+	w.tabs.append(["goals", tr("Today"), _fill_today])
+	open_window(w)
+
+
+func _fill_today(w: CatalogWindow) -> void:
+	var quests: Array = DailyQuests.draw(game).quests
+	for i: int in quests.size():
+		var q: Dictionary = quests[i]
+		var have: int = DailyQuests.have(game, q)
+		var done: bool = have >= int(q.target)
+		var text: String = tr(String(q.text)) % int(q.target) if String(q.text).contains("%d") else tr(String(q.text))
+		var icon: String = String({"visit": "home", "plant": "seed_bag", "harvest": "sickle", "collect": "storehouse", "sell": "coin",
+			"order": "orders", "gather": "wood", "place_decor": "lantern", "feed": "egg", "fish": "ayu"}.get(String(q.kind), "goals"))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(icon)
+		pic.custom_minimum_size = Vector2(48, 48)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(pic)
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		var name_label: Label = UiStyle.label(text, 11, UiStyle.GOOD if done else UiPanel.TEXT)
+		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		col.add_child(name_label)
+		var info_text: String = "%d/%d   +%d銭   +%d XP" % [have, int(q.target), int(q.coins), int(q.xp)]
+		var info: Label = UiStyle.label(info_text, 9, Color("ffd27a"))
+		info.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		col.add_child(info)
+		if bool(q.claimed):
+			row.add_child(UiStyle.label(tr("Claimed"), 10, Color(UiPanel.TEXT, 0.6)))
+		elif done:
+			var index: int = i
+			var b: Button = UiStyle.button(tr("Claim"), 11)
+			b.icon = Icons.best("coin")
+			b.add_theme_constant_override(&"icon_max_width", 22)
+			b.pressed.connect(func() -> void: _claim_daily(index))
+			row.add_child(b)
+		w.row(row)
+	w.note(tr("New tasks every day."))
+
+
+func _claim_daily(index: int) -> void:
+	var r: BackendResult = await ask(&"claim_daily", {"index": index})
+	if r.accepted:
+		_sound(&"fanfare")
+		hud.toast(tr("Task done!") + "  +%d銭  +%d XP" % [int(r.data.coins), int(r.data.xp)])
+
+
 # --- the animals, one by one (D97, Hibi Town's ranch) -------------------------------------------------------------------
 
 ## A coop or barn: its animals (hungry, eating, ready), Feed all, Collect all, one more animal, a bigger pen.
@@ -1004,6 +1066,36 @@ func _animal_spot(p: PlaceBase, id: String, index: int) -> Vector3:
 			return c.position
 	var node: Node3D = p.building_nodes.get(StringName(id)) as Node3D
 	return node.position if node != null else Vector3.ZERO
+
+
+## The farm's cat or dog petted: hearts float up; the day's first pat brings a gift.
+func _pet(farm: FarmBase, id: String) -> void:
+	var c: MarketCharacter = farm.life.pet_node(id)
+	var at: Vector3 = c.position if c != null else Vector3.ZERO
+	var r: BackendResult = await ask(&"pet", {"pet": id})
+	if not r.accepted:
+		if r.error == &"too_soon":
+			farm.float_text(at + Vector3(0, 0.9, 0), tr("Resting · %s") % _time(int(r.data.left)), Color("fff1d6"))
+		return
+	_sound(&"chime")
+	if c != null:
+		c.play_action(&"wave")
+	farm.float_text(at + Vector3(0, 0.9, 0), "♥ %d" % int(r.data.hearts), Color("ff9db0"))
+	if r.data.has("gift"):
+		var g: Dictionary = r.data.gift
+		var what: String = tr("%d coins") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
+		hud.toast(tr("%s brought you a gift: %s") % [tr("The cat") if id == "a04_cat" else tr("The dog"), what])
+		var cam: Camera3D = farm.get_viewport().get_camera_3d()
+		if cam != null:
+			hud.fly(String(g.item) if String(g.kind) != "seeds" else "seed_bag", cam.unproject_position(at), "coin" if String(g.kind) == "coins" else "storehouse", 2)
+
+
+func _name_of(id: String) -> String:
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	if item != null:
+		return tr(item.display_name)
+	var f: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	return tr(f.display_name) if f != null else id
 
 
 ## An animal clicked: fed when hungry, its product collected when ready, else how long it has left.
@@ -1482,6 +1574,7 @@ func _process(delta: float) -> void:
 	if p.lighting != null:  # (the HUD's clock)
 		var h: float = p.lighting.hour()
 		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
+		hud.set_weather(Weather.label(game.now()))
 	if p is FarmBase:
 		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):

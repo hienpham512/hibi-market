@@ -41,6 +41,10 @@ var lantern_boost: float = 0.0:
 		lantern_boost = clampf(value, 0.0, 1.0)
 		if current != null:
 			apply(current)
+## The season's tint (sun and ambient light) and the weather's mood (Weather, D97): applied over the presets.
+var season_tint: Color = Color.WHITE
+var mood_brightness: float = 1.0
+var mood_saturation: float = 1.0
 var _lanterns: Array[OmniLight3D] = []
 var _update_left: float = 0.0
 
@@ -102,18 +106,18 @@ func apply_now() -> void:
 
 func apply(look: LightingPreset) -> void:
 	if sun != null:
-		sun.light_color = look.sun_color
-		sun.light_energy = look.sun_energy
+		sun.light_color = look.sun_color * season_tint
+		sun.light_energy = look.sun_energy * lerpf(1.0, mood_brightness, 0.8)
 		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
 		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
 	if environment != null and environment.environment != null:
 		var env: Environment = environment.environment
-		env.ambient_light_color = look.ambient_color
+		env.ambient_light_color = look.ambient_color * season_tint
 		env.ambient_light_energy = look.ambient_energy
 		env.fog_light_color = look.fog_color
 		env.fog_density = clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density
-		env.adjustment_saturation = look.saturation
-		env.adjustment_brightness = look.brightness
+		env.adjustment_saturation = look.saturation * mood_saturation
+		env.adjustment_brightness = look.brightness * mood_brightness
 		env.adjustment_contrast = look.contrast
 		if env.sky != null and env.sky.sky_material is ShaderMaterial:
 			var sky := env.sky.sky_material as ShaderMaterial

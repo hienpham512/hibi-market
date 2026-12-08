@@ -1,3 +1,7 @@
+> **8 Dec, later:** the farm brought up to Hibi Town's (D97) on `feature/v3-polish-workshops` (on top of
+> `feature/playtest-fixes-trees`): animals fed and collected one by one, the feed mill, today's tasks, petting the cat
+> and dog, seasons and weather. `docs/progress/farm-v2-hibi-town.md`. Nothing merged or pushed.
+
 > **8 Dec morning:** the owner's playtest notes and new trees (D95, D96) are on `feature/playtest-fixes-trees` (on top of
 > `feature/v3-dishes-from-the-catch`, which has the whole night's v3 work): goal guides, buildings placed anywhere
 > (their path laid by itself), 1000 coins and a 1000-room storehouse to start, ready markers at any zoom, every tree

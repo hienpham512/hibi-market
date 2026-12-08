@@ -9,14 +9,14 @@ const DAY_MINUTES: int = 1440
 const DAY_STARTS_AT_MINUTE: int = 360   # 06:00
 const RECORDS_KEPT: int = 28
 ## Income and spending kinds, in the order the scroll shows them (English keys, translated on the scroll).
-const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals", "farm_sales"]
+const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals", "quests", "gifts", "farm_sales"]
 const SPENDING: Array[String] = ["wages", "hiring", "seeds", "farm_items", "trees", "animals", "buildings", "upgrades", "decorations", "land"]
 const INCOME_NAMES: Dictionary = {"orders": "Orders", "sales": "Walk-in sales", "tips": "Tips", "requests": "Neighbours' requests",
-	"crates": "Merchant boat", "goals": "Goals", "farm_sales": "Sold at the farm store"}
+	"crates": "Merchant boat", "goals": "Goals", "quests": "Today's tasks", "gifts": "Gifts", "farm_sales": "Sold at the farm store"}
 const SPENDING_NAMES: Dictionary = {"wages": "Staff wages", "seeds": "Seeds", "buildings": "Buildings", "upgrades": "Upgrades",
 	"decorations": "Decorations", "land": "Land", "farm_items": "Farming items", "trees": "Saplings", "hiring": "Hiring", "animals": "Animals"}
 const _WORDS: Array = ["Orders", "Walk-in sales", "Tips", "Neighbours' requests", "Merchant boat", "Goals", "Staff wages",  # i18n
-	"Seeds", "Buildings", "Upgrades", "Decorations", "Land", "Sold at the farm store", "Farming items", "Saplings", "Hiring"]  # i18n
+	"Seeds", "Buildings", "Upgrades", "Decorations", "Land", "Sold at the farm store", "Farming items", "Saplings", "Hiring", "Animals", "Today's tasks", "Gifts"]  # i18n
 
 
 ## The game day a clock time belongs to (it turns at 06:00).

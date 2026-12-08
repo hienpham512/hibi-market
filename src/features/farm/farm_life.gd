@@ -101,6 +101,24 @@ func refresh_animals() -> void:
 		_penned[id] = group
 
 
+## The farm's cat or dog nearest a ground point (within `reach`): its id, or "".
+func pet_at(point: Vector3, reach: float = 1.0) -> String:
+	for c: Variant in rounds:
+		var ch := c as Node3D
+		if ch == null or not MarketRules.PETS.has(String(ch.name)):
+			continue
+		if Vector2(ch.position.x - point.x, ch.position.z - point.z).length() < reach:
+			return String(ch.name)
+	return ""
+
+
+func pet_node(id: String) -> MarketCharacter:
+	for c: Variant in rounds:
+		if c is MarketCharacter and String((c as Node).name) == id:
+			return c as MarketCharacter
+	return null
+
+
 ## A pen's animal (its index in the game's list), or null.
 func animal(id: String, index: int) -> Node3D:
 	var group: Array = _penned.get(id, [])

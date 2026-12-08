@@ -12,6 +12,7 @@ signal build_pressed
 signal orders_pressed
 signal book_pressed
 signal staff_pressed
+signal today_pressed
 signal menu_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
@@ -27,6 +28,7 @@ var _level: Label
 var _xp: ProgressBar
 var _atmos: Label
 var _clock: Label
+var _weather: Label
 var _toast: Label
 var _toast_pill: UiPanel
 var _hint: Label
@@ -37,6 +39,7 @@ var _goals_title: Label
 var _goals_folded: bool = false
 var _goal_entries: Array = []
 var _orders_badge: Control
+var _today_badge: Control
 var rings: OrderRings
 var _dock: Dictionary = {}
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
@@ -105,8 +108,16 @@ func _ready() -> void:
 	right.add_child(wallet)  # (top right: the counters, the clock, the menu)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))
 	right.add_child(clock_pill)
+	var clock_col := VBoxContainer.new()  # (the clock, and under it the season and weather: D97)
+	clock_col.add_theme_constant_override(&"separation", 0)
+	clock_pill.add_child(clock_col)
 	var clock_row := Icons.amount("clock", "", 26.0)
-	clock_pill.add_child(clock_row)
+	clock_col.add_child(clock_row)
+	_weather = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.75))
+	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_weather.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_weather.visible = false
+	clock_col.add_child(_weather)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
@@ -144,6 +155,7 @@ func _ready() -> void:
 	tools.offset_bottom = -12
 	add_child(tools)
 	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
+			["goals", tr("Today"), today_pressed, &"default"],
 			["orders", tr("Orders"), orders_pressed, &"default"], ["person", tr("Staff"), staff_pressed, &"default"],
 			["book", tr("Customer Book"), book_pressed, &"default"],
 			["shop", tr("Shop"), shop_pressed, &"buy"], ["build", tr("Build (G)"), build_pressed, &"primary"]]:
@@ -155,6 +167,9 @@ func _ready() -> void:
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
+		if entry[0] == "goals":
+			_today_badge = _dot("!")
+			b.add_child(_today_badge)
 	# --- the taken orders' patience rings, above the dock
 	rings = OrderRings.new()
 	rings.anchor_left = 0.5
@@ -280,6 +295,10 @@ func _process(delta: float) -> void:
 		_level.text = str(game.level)
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
 		_atmos.text = str(atmosphere)
+		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
+			var n: int = DailyQuests.claimable(game)
+			_today_badge.visible = n > 0
+			((_today_badge.get_child(0)) as Label).text = str(n)
 		if _orders_badge != null:
 			_orders_badge.visible = not game.orders.is_empty() or not game.taken.is_empty()
 			((_orders_badge.get_child(0)) as Label).text = str(game.orders.size() + game.taken.size())
@@ -309,6 +328,12 @@ func set_today(entries: Array) -> void:
 		var a: HBoxContainer = Icons.amount(String(e[0]), String(e[1]), 22.0, UiPanel.TEXT)
 		_today_row.add_child(a)
 	_today.visible = not entries.is_empty()
+
+
+func set_weather(text: String) -> void:
+	if _weather != null:
+		_weather.text = text
+		_weather.visible = not text.is_empty()
 
 
 func set_clock(text: String) -> void:

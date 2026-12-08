@@ -1,0 +1,72 @@
+extends "res://tests/test_case.gd"
+## The farm like Hibi Town's (D97): today's tasks (drawn once a day, counted from what happens, claimed once), the
+## farm cat and dog (petted every half hour, a gift the day's first time), seasons and weather (the same for an hour).
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 1000
+	game.level = 3
+	game.today = DayRecord.fresh(0)
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _teardown() -> void:
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func _ask(action: StringName, payload: Dictionary) -> BackendResult:
+	return backend.submit(BackendRequest.new(action, payload))
+
+
+func test_todays_tasks() -> void:
+	_setup()
+	var quests: Array = DailyQuests.draw(game).quests
+	assert_eq(quests.size(), 4, "visit the farm and three tasks")
+	assert_eq(String(quests[0].kind), "visit", "the visit first")
+	assert_eq(DailyQuests.draw(game).quests, quests, "the same all day")
+	assert_eq(DailyQuests.claimable(game), 1, "the visit is done at once")
+	var coins: int = game.coins
+	assert_true(_ask(&"claim_daily", {"index": 0}).accepted and game.coins == coins + DailyQuests.VISIT_COINS, "claimed")
+	assert_eq(_ask(&"claim_daily", {"index": 0}).error, &"already_claimed", "once")
+	var q: Dictionary = quests[1]
+	assert_eq(_ask(&"claim_daily", {"index": 1}).error, &"not_ready", "not done yet")
+	game.record(StringName(q.kind), int(q.target))
+	assert_true(_ask(&"claim_daily", {"index": 1}).accepted, "done once it happened")
+	clock.time += 86400
+	assert_false(bool(DailyQuests.draw(game).quests[0].claimed), "new tasks the next day")
+	_teardown()
+
+
+func test_petting() -> void:
+	_setup()
+	var r: BackendResult = _ask(&"pet", {"pet": "a04_cat"})
+	assert_true(r.accepted and int(r.data.hearts) == 1 and r.data.has("gift"), "a heart and the day's gift")
+	assert_eq(_ask(&"pet", {"pet": "a04_cat"}).error, &"too_soon", "resting")
+	clock.time += MarketRules.PET_EVERY
+	var again: BackendResult = _ask(&"pet", {"pet": "a04_cat"})
+	assert_true(again.accepted and not again.data.has("gift"), "petted again, no second gift today")
+	assert_eq(_ask(&"pet", {"pet": "c01_hana"}).error, &"bad_request", "only the farm's cat and dog")
+	_teardown()
+
+
+func test_weather() -> void:
+	var t: int = 1_800_000_000
+	assert_eq(Weather.draw(t), Weather.draw(t + 60), "the same within the hour")
+	assert_eq(Weather.season_of(Time.get_unix_time_from_datetime_dict({"year": 2026, "month": 12, "day": 8})), "Winter", "December: winter")
+	assert_eq(Weather.season_of(Time.get_unix_time_from_datetime_dict({"year": 2027, "month": 4, "day": 2})), "Spring", "April: spring")
+	var kinds: Dictionary = {}
+	for h: int in 200:
+		kinds[int(Weather.draw(t + h * 3600)[0])] = true
+	assert_true(kinds.size() >= 3, "the weather changes from hour to hour")

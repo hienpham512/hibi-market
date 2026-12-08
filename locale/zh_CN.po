@@ -18,6 +18,9 @@ msgstr "每天 %d"
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
+msgid "%d coins"
+msgstr "%d 钱币"
+
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
 
@@ -41,6 +44,9 @@ msgstr "%s农场"
 
 msgid "%s Market"
 msgstr "%s市集"
+
+msgid "%s brought you a gift: %s"
+msgstr "%s给你带来了礼物：%s"
 
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
@@ -80,6 +86,9 @@ msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
+
+msgid "%s · %s"
+msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
@@ -249,6 +258,9 @@ msgstr "氛围：%d"
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
 
+msgid "Autumn"
+msgstr "秋"
+
 msgid "Ayu"
 msgstr "香鱼"
 
@@ -302,6 +314,9 @@ msgstr "更大的摊位能放更多货，卖得更快。"
 
 msgid "Blessed"
 msgstr "受到祝福"
+
+msgid "Blossom breeze"
+msgstr "花瓣纷飞"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
@@ -444,6 +459,9 @@ msgstr "角色测试"
 msgid "Castella"
 msgstr "长崎蛋糕"
 
+msgid "Catch %d fish"
+msgstr "钓 %d 条鱼"
+
 msgid "Cats"
 msgstr "猫"
 
@@ -483,8 +501,14 @@ msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
 msgid "Claim"
 msgstr "领取"
 
+msgid "Claimed"
+msgstr "已领取"
+
 msgid "Clam miso soup"
 msgstr "蚬味噌汤"
+
+msgid "Clear"
+msgstr "晴"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
@@ -540,6 +564,9 @@ msgstr "关闭 (Esc)"
 msgid "Close the day's record by itself"
 msgstr "自动关闭日报"
 
+msgid "Cloudy"
+msgstr "多云"
+
 msgid "Cobbles"
 msgstr "鹅卵石路"
 
@@ -554,6 +581,9 @@ msgstr "寒冷或下雨的日子"
 
 msgid "Collect"
 msgstr "领取"
+
+msgid "Collect %d goods from workshops and animals"
+msgstr "从工坊和动物处收取 %d 件货物"
 
 msgid "Collect all"
 msgstr "全部收取"
@@ -654,6 +684,9 @@ msgstr "深水"
 msgid "Deliver"
 msgstr "交付"
 
+msgid "Deliver %d orders"
+msgstr "交付 %d 个订单"
+
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "我跟你说过我丢的那个鱼饵吗？被湖里最大的鲤鱼叼走了。"
 
@@ -729,6 +762,9 @@ msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 msgid "Fair"
 msgstr "集市"
 
+msgid "Falling leaves"
+msgstr "落叶"
+
 msgid "Fans and kites"
 msgstr "团扇与风筝"
 
@@ -755,6 +791,9 @@ msgstr "全部喂食"
 
 msgid "Feed mill"
 msgstr "饲料磨坊"
+
+msgid "Feed your animals %d times"
+msgstr "喂动物 %d 次"
 
 msgid "Fern pot"
 msgstr "蕨类盆栽"
@@ -855,6 +894,9 @@ msgstr "庭院门"
 msgid "Garden house"
 msgstr "带庭院的房子"
 
+msgid "Gather materials %d times"
+msgstr "采集材料 %d 次"
+
 msgid "Gathering"
 msgstr "采集"
 
@@ -863,6 +905,9 @@ msgstr "在边缘采集木头、竹子和石头。"
 
 msgid "Geta"
 msgstr "木屐"
+
+msgid "Gifts"
+msgstr "礼物"
 
 msgid "Ginkgo tree"
 msgstr "银杏树"
@@ -972,6 +1017,9 @@ msgstr "春"
 msgid "Harvest"
 msgstr "收获"
 
+msgid "Harvest %d fields"
+msgstr "收获 %d 块田"
+
 msgid "Harvest 3 fields"
 msgstr "收获 3 块田"
 
@@ -998,6 +1046,12 @@ msgstr "隼人"
 
 msgid "Hearts: +%d / −%d"
 msgstr "爱心：+%d / −%d"
+
+msgid "Heavy rain"
+msgstr "大雨"
+
+msgid "Heavy snow"
+msgstr "大雪"
 
 msgid "Hedge"
 msgstr "树篱"
@@ -1479,6 +1533,9 @@ msgstr "新土地！市集可以在这里扩展了。"
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
+msgid "New tasks every day."
+msgstr "每天都有新任务。"
+
 msgid "New title: %s"
 msgstr "新称号：%s"
 
@@ -1731,6 +1788,9 @@ msgstr "码头平台"
 msgid "Pine tree"
 msgstr "松树"
 
+msgid "Place %d decorations"
+msgstr "放置 %d 件装饰"
+
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
@@ -1739,6 +1799,9 @@ msgstr "放置 3 盏灯笼"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
+
+msgid "Plant %d crops"
+msgstr "种下 %d 株作物"
 
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
@@ -1791,6 +1854,9 @@ msgstr "队列 %d/%d"
 msgid "Quit"
 msgstr "退出"
 
+msgid "Rain"
+msgstr "雨"
+
 msgid "Rain barrel"
 msgstr "雨水桶"
 
@@ -1841,6 +1907,9 @@ msgstr "休息亭"
 
 msgid "Restaurants"
 msgstr "餐馆"
+
+msgid "Resting · %s"
+msgstr "休息中 · %s"
 
 msgid "Resume"
 msgstr "继续"
@@ -1913,6 +1982,9 @@ msgstr "种子"
 
 msgid "Sell"
 msgstr "出售"
+
+msgid "Sell %d goods at the market"
+msgstr "在市场卖出 %d 件货物"
 
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
@@ -2052,6 +2124,9 @@ msgstr "快速小费"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spring"
+msgstr "春"
+
 msgid "Staff"
 msgstr "员工"
 
@@ -2129,6 +2204,9 @@ msgstr "草莓"
 
 msgid "Street lantern"
 msgstr "街灯"
+
+msgid "Summer"
+msgstr "夏"
 
 msgid "Sunflower bed"
 msgstr "向日葵花坛"
@@ -2211,6 +2289,9 @@ msgstr "点击田边的空地，建造鸡舍。"
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "点击制作它的工坊（招牌上画着它做什么）。"
 
+msgid "Task done!"
+msgstr "任务完成！"
+
 msgid "Tawara"
 msgstr "米袋"
 
@@ -2255,6 +2336,12 @@ msgstr "灯守"
 
 msgid "The broken pier"
 msgstr "破旧的码头"
+
+msgid "The cat"
+msgstr "猫咪"
+
+msgid "The dog"
+msgstr "狗狗"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "集市奖品：%s（已存放在建造模式中）。"
@@ -2355,8 +2442,14 @@ msgstr "小费"
 msgid "Title: %s"
 msgstr "称号：%s"
 
+msgid "Today"
+msgstr "今日"
+
 msgid "Today's special: %s sells for double."
 msgstr "今日特价：%s 售价翻倍。"
+
+msgid "Today's tasks"
+msgstr "今日任务"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -2475,6 +2568,9 @@ msgstr "蔬菜店"
 msgid "Village head Kuroda"
 msgstr "黑田村长"
 
+msgid "Visit your farm"
+msgstr "拜访你的农场"
+
 msgid "Visits: %d"
 msgstr "来访：%d次"
 
@@ -2534,6 +2630,9 @@ msgstr "风铃"
 
 msgid "Windy nights"
 msgstr "大风的夜晚"
+
+msgid "Winter"
+msgstr "冬"
 
 msgid "Winter, snowy nights"
 msgstr "冬季，下雪的夜晚"

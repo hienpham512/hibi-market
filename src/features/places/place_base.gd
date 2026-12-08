@@ -21,6 +21,7 @@ var camera_limits_path: String = ""
 var layout: PlaceLayout
 ## building id -> its model node.
 var building_nodes: Dictionary = {}
+var weather: Weather
 
 
 func _ready() -> void:
@@ -31,6 +32,12 @@ func _ready() -> void:
 	super._ready()
 	if game != null and _hud != null:  # (in play the HUD shows the clock on glass)
 		(_hud.get_parent() as Control).visible = false
+	if game != null and lighting != null and camera != null:  # (seasons and weather: a look only, D97)
+		weather = Weather.new()
+		weather.name = "Weather"
+		weather.lighting = lighting
+		weather.camera = camera
+		add_child(weather)
 	if game != null and has_method(&"show_name") and not game.town_name.is_empty():  # (the player's name on the sign)
 		call_deferred(&"show_name", game.town_name)
 	if layout != null and not layout.streets.is_empty():
