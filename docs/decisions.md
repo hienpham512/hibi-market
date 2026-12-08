@@ -855,3 +855,19 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
   2–5 kitsunebi), a Legendary's first visit leaves a unique decoration in the build inventory. **Visit limits:** Epic
   once a game day, Mythic once a real day, Legendary once a real week.
 - customers_from_doc.py now also writes the tiers' order settings (D83) and the likes.
+
+## D92 — Phase 7 of game flow v3: the waters (8 Dec)
+- **Opening the waters** from Tama's store's new **Waters** tab (request open_water): the river (level 4, 300銭),
+  then the lake (8, 900銭), then the sea cove (12, 2000銭).
+- **Farm fishing spots** (`FISHING` pieces, little piers): one on the stream (river), one on the lake's shore, one
+  in the cove. A lock over a closed water's spot (a click opens the Waters tab); its catch's picture when it bites;
+  a click fishes (request fish: 1–2 of the water's catch, the finer one a third of the time; the spot rests 3, 5 or 7
+  minutes). Catch (kind FISH, family "fish"): ayu (river); shijimi clams, carp (lake); nori, sea bream (cove).
+  Farm helpers can be given **Fishing**.
+- **The market:** the fishmonger and the sushi stall now sell fish (SHOP, family "fish"); piers, pier platforms and
+  the lantern boat stall need the river open (BuildPieceData.needs_water; the catalogue card says "Needs: The
+  river"); the port's land needs the sea. Customers order fish once its water is open.
+- **The merchant ship:** with the sea open, 40% of the merchant's orders are **ship crates** (two more goods,
+  ×2.2 pay, 3–6 kitsunebi, more EXP), marked in the orders window.
+- Not yet (written in game-flow 9 for later): traps, nets, seaweed lines, oyster rafts, salt pans, the fishing boat,
+  ship stalls, the one-tap timing catch, tides and weather in fishing, new dishes from the catch.

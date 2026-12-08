@@ -15,4 +15,5 @@ cells = PackedStringArray("shore", "shallow", "deep")
 walkable = true
 on_water = true
 icon = "pier"
+needs_water = "river"
 tags = PackedStringArray("water")

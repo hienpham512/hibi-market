@@ -36,8 +36,8 @@ B = [
     ("masks", "Mask stall", "ATTRACTION", lv("stall_masks", 3), 240, 4, "", 0, 4, "", "", 0),
     ("umbrella", "Umbrella shop", "ATTRACTION", lv("store_umbrella", 3), 240, 4, "", 0, 3, "s08_kiku", "", 0),
     ("noodle", "Noodle shop", "ATTRACTION", lv("town_noodle_shop", 3), 300, 4, "", 0, 4, "s05_ryo", "", 0),
-    ("fishmonger", "Fishmonger", "ATTRACTION", lv("store_fishmonger", 3), 220, 3, "", 0, 3, "s06_masa", "", 0),
-    ("sushi", "Sushi stall", "ATTRACTION", lv("stall_sushi", 3), 320, 5, "", 0, 4, "", "", 0),
+    ("fishmonger", "Fishmonger", "SHOP", lv("store_fishmonger", 3), 220, 3, "fish", 0, 3, "s06_masa", "", 0),  # (sells the waters' catch: D92)
+    ("sushi", "Sushi stall", "SHOP", lv("stall_sushi", 3), 320, 5, "fish", 0, 4, "", "", 0),
     ("fans_kites", "Fans and kites", "ATTRACTION", lv("stall_fans_kites", 3), 300, 5, "", 0, 4, "", "", 0),
     ("lantern_shop", "Lantern shop", "ATTRACTION", lv("store_lantern", 3), 340, 6, "", 0, 6, "s10_sanzo", "", 0),
     ("sake", "Sake shop", "ATTRACTION", lv("stall_sake", 3), 360, 6, "", 0, 4, "", "", 0),

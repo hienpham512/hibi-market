@@ -29,7 +29,7 @@ func run(on: Places, to_folder: String) -> void:
 	for tab: int in [0, 1, 2, 3]:
 		play.open_farm_store(tab)
 		await _wait(0.6)
-		await _shot("s0%d_store_tab_%s" % [tab + 2, ["seeds", "farming_items", "animals", "workshops"][tab]])
+		await _shot("s0%d_store_tab_%s" % [tab + 2, ["seeds", "trees", "farming_items", "animals"][tab]])
 	# seeds bought: in hand, planted by hovering
 	play.open_farm_store(0)
 	await _wait(0.3)
@@ -68,7 +68,7 @@ func run(on: Places, to_folder: String) -> void:
 	# selling surplus
 	game.add_item(&"daikon", 8)
 	game.add_item(&"cabbage", 5)
-	play.open_farm_store(5)
+	play.open_farm_store(7)
 	await _wait(0.5)
 	await _shot("s08_store_sell_surplus")
 	await play._sell_goods(game.items[&"daikon"] as ItemData, 3)

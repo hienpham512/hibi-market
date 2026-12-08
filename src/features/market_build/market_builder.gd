@@ -386,7 +386,8 @@ func _art(d: BuildPieceData) -> Texture2D:
 
 func _card(d: BuildPieceData) -> Button:
 	var have: int = int(game.build_inventory.get(String(d.id), 0))
-	var locked: bool = d.unlock_level > game.level
+	var water_closed: bool = not d.needs_water.is_empty() and not game.waters_open.has(d.needs_water)
+	var locked: bool = d.unlock_level > game.level or water_closed
 	var b := Button.new()
 	b.custom_minimum_size = CARD
 	b.tooltip_text = "%s · %s" % [tr(d.display_name), _size_text(d)]
@@ -422,7 +423,9 @@ func _card(d: BuildPieceData) -> Button:
 	name_label.custom_minimum_size = Vector2(CARD.x - 12, 0)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(name_label)
-	var price: String = (tr("Level %d") % d.unlock_level) if locked else ((tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost))
+	var price: String = (tr("Level %d") % d.unlock_level) if d.unlock_level > game.level else ((tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost))
+	if water_closed:
+		price = tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water)))
 	var price_label: Label = UiStyle.label(price, 9, Color("ffd27a") if not locked else Color(UiPanel.TEXT, 0.5))
 	price_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

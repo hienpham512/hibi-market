@@ -1,0 +1,64 @@
+extends "res://tests/test_case.gd"
+## Phase 7 (D92): the waters open in order, at their level, for coins; fishing spots give their water's catch and
+## rest; piers and boat stalls need the river, the port the sea; orders ask for fish once its water is open.
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 5000
+	game.level = 12
+	game.today = DayRecord.fresh(0)
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _teardown() -> void:
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func _ask(action: StringName, payload: Dictionary) -> BackendResult:
+	return backend.submit(BackendRequest.new(action, payload))
+
+
+func test_waters_open_in_order() -> void:
+	_setup()
+	assert_eq(_ask(&"open_water", {"water": "lake"}).error, &"water_closed", "the river first")
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 5000 - 300, "the river")
+	assert_true(_ask(&"open_water", {"water": "lake"}).accepted, "then the lake")
+	game.level = 10
+	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 12")
+	_teardown()
+
+
+func test_fishing() -> void:
+	_setup()
+	assert_eq(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).error, &"water_closed", "not before it opens")
+	_ask(&"open_water", {"water": "river"})
+	var r: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river"})
+	assert_true(r.accepted and String(r.data.item) == "ayu" and game.count(&"ayu") >= 1, "ayu from the river")
+	assert_eq(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).error, &"not_ready", "the spot rests")
+	clock.time += int(MarketRules.FISH_SECONDS["river"])
+	assert_true(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).accepted, "then bites again")
+	assert_true(OrderRules.can_make(game, game.items[&"ayu"]), "orders may ask for ayu")
+	assert_false(OrderRules.can_make(game, game.items[&"tai"]), "not for sea bream yet")
+	_teardown()
+
+
+func test_the_market_needs_its_waters() -> void:
+	_setup()
+	game.land_plots = MarketGrid.PLOTS.keys()
+	var r: BackendResult = _ask(&"place_piece", {"id": "lantern_boat_stall", "x": 30, "z": 30, "turn": 0})
+	assert_eq(r.error, &"water_closed", "boat stalls need the river")
+	game.land_plots = ["west_town"]
+	assert_eq(_ask(&"buy_plot", {"plot": "port"}).error, &"water_closed", "the port needs the sea")
+	_teardown()

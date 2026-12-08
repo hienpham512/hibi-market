@@ -52,6 +52,14 @@ MATERIALS = [
     ("bamboo", "Bamboo", 4, (0.62, 0.74, 0.40)),
     ("stone", "Stone", 4, (0.72, 0.70, 0.66)),
 ]
+# The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
+CATCH = [
+    ("ayu", "Ayu", 14, (0.62, 0.72, 0.70), 4, 4, "river"),
+    ("shijimi", "Shijimi clams", 18, (0.36, 0.30, 0.26), 8, 5, "lake"),
+    ("carp", "Carp", 24, (0.86, 0.56, 0.30), 8, 6, "lake"),
+    ("nori", "Nori", 20, (0.20, 0.30, 0.22), 12, 6, "sea"),
+    ("tai", "Sea bream", 42, (0.94, 0.48, 0.44), 12, 9, "sea"),
+]
 # Orchard trees: id, name, fruit, sapling cost, unlock, first fruit s, regrow s, fruit each time, model
 TREES = [
     ("ume", "Ume tree", "ume", 60, 2, 300, 180, 4, "res://assets/models/world/tree_plum_a.glb"),
@@ -110,6 +118,10 @@ def main():
     for mid, name, price, c in MATERIALS:
         write(f"data/items/{mid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{mid}"', "display_name": f'"{name}"', "kind": 3, "price": price, "colour": col(c), "xp": 1, "store": '&""'})
+    for cid, name, price, c, unlock, xp, water in CATCH:
+        write(f"data/items/{cid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
+              {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 4, "price": price, "colour": col(c), "unlock_level": unlock,
+               "xp": xp, "store": '&"fish"', "water": f'&"{water}"'})
     os.makedirs("data/orchard", exist_ok=True)
     for tid, name, fruit, cost, unlock, first, regrow, n, model in TREES:
         write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",

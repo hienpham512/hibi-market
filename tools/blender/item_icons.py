@@ -447,7 +447,45 @@ def fertilizer():
     k.blob("SproutLeaf2", (0.08, 0.04, 0.015), (-0.03, 0, 0.39), m("Leaf", LEAF), rot=(0, 0.4, 0), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+# --- the waters' catch (phase 7, D92) ----------------------------------------------------------------------------------
+
+def _fish(name, length, body, belly, fin, z=0.08):
+    k.blob(name + "Body", (length, length * 0.32, length * 0.38), (0, 0, z), m(name + "Body", body), subdiv=2)
+    k.blob(name + "Belly", (length * 0.7, length * 0.26, length * 0.16), (0.01, 0, z - length * 0.1), m(name + "Belly", belly), subdiv=2)
+    for side in (-1, 1):  # (a forked tail, joined to the body)
+        k.blob(name + "Tail", (length * 0.22, 0.03, length * 0.1), (-length * 0.55, 0, z + side * length * 0.08), m(name + "Fin", fin),
+               rot=(0, side * 0.6, 0), subdiv=1)
+    k.blob(name + "Root", (length * 0.16, length * 0.14, length * 0.16), (-length * 0.44, 0, z), m(name + "Body", body), subdiv=2)
+    k.blob(name + "Fin", (length * 0.22, 0.02, length * 0.12), (-0.02, 0, z + length * 0.2), m(name + "Fin", fin), subdiv=1)
+    ball(name + "Eye", 0.018, (length * 0.38, -length * 0.13, z + length * 0.06), (0.1, 0.08, 0.08))
+
+
+def ayu():
+    _fish("Ayu", 0.36, (0.56, 0.66, 0.66), (0.92, 0.92, 0.86), (0.86, 0.78, 0.40))
+
+
+def carp():
+    _fish("Carp", 0.38, (0.92, 0.52, 0.24), (0.98, 0.92, 0.82), (0.96, 0.40, 0.22), z=0.09)
+    k.blob("CarpSpot", (0.1, 0.12, 0.06), (0.02, -0.05, 0.14), m("CarpSpot", WHITE), subdiv=1)
+
+
+def tai():
+    _fish("Tai", 0.38, (0.94, 0.46, 0.44), (0.99, 0.86, 0.80), (0.86, 0.30, 0.32), z=0.1)
+
+
+def shijimi():
+    for i, (x, y) in enumerate(((-0.07, 0.0), (0.07, 0.03), (0.0, -0.07), (0.02, 0.08))):
+        k.blob(f"Shell{i}", (0.12, 0.1, 0.06), (x, y, 0.035 + i * 0.012), m("Shell", (0.36, 0.30, 0.26) if i % 2 else (0.50, 0.42, 0.34)),
+               rot=(0, 0, i * 0.8), subdiv=2)
+
+
+def nori():
+    k.box("Sheet", (0.3, 0.3, 0.02), (0, 0, 0.03), m("Nori", (0.18, 0.28, 0.20)), bevel=0.01, rot=(0, 0, 0.3))
+    k.box("Sheet2", (0.28, 0.28, 0.02), (0.02, 0.02, 0.055), m("Nori2", (0.22, 0.34, 0.24)), bevel=0.01, rot=(0, 0, 0.1))
+    k.box("Band", (0.06, 0.32, 0.03), (0.02, 0.02, 0.06), m("Band", (0.86, 0.32, 0.26)), bevel=0.005, rot=(0, 0, 0.1))
+
+
+ITEMS = {f.__name__: f for f in (ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

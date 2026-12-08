@@ -51,6 +51,9 @@ msgstr "%s建好了！"
 msgid "%s is happy!"
 msgstr "%s很开心！"
 
+msgid "%s is open!"
+msgstr "%s开放了！"
+
 msgid "%s joins and starts work."
 msgstr "%s加入了，开始工作。"
 
@@ -206,6 +209,9 @@ msgstr "氛围：%d"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "氛围：装饰越多，来的客人越多、越稀有"
+
+msgid "Ayu"
+msgstr "香鱼"
 
 msgid "Azalea"
 msgstr "杜鹃"
@@ -371,6 +377,9 @@ msgstr "船木船长"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "什么都数两遍的细心账房。"
+
+msgid "Carp"
+msgstr "鲤鱼"
 
 msgid "Cast test"
 msgstr "角色测试"
@@ -576,6 +585,9 @@ msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 msgid "Each level: one more place in the queue and faster work."
 msgstr "每升一级：队列多一格，工作更快。"
 
+msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
+msgstr "每片水域都会在农场开放钓点（香鱼；蚬与鲤鱼；海苔与鲷鱼），在市集开放河的栈桥与船摊，以及海的港口与商船。"
+
 msgid "Edging stones"
 msgstr "路缘石"
 
@@ -659,6 +671,9 @@ msgstr "完成订单"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
+
+msgid "Fishing"
+msgstr "钓鱼"
 
 msgid "Fishmonger"
 msgstr "鱼铺"
@@ -1245,6 +1260,9 @@ msgstr "需要鱼铺"
 msgid "Needs the pier"
 msgstr "需要码头"
 
+msgid "Needs: %s"
+msgstr "需要：%s"
+
 msgid "Neighbours"
 msgstr "邻居们"
 
@@ -1316,6 +1334,9 @@ msgstr "中午（午休）"
 
 msgid "Noon, big appetite"
 msgstr "中午，胃口很大"
+
+msgid "Nori"
+msgstr "海苔"
 
 msgid "Normal"
 msgstr "正常"
@@ -1395,8 +1416,14 @@ msgstr "一个名字两处用：市集大门和农场招牌。"
 msgid "Only when it rains"
 msgstr "只在下雨时"
 
+msgid "Open"
+msgstr "已开放"
+
 msgid "Open the Customer Book (B)"
 msgstr "打开客人图鉴（B）"
+
+msgid "Open this water first (Tama's farm store, Waters)."
+msgstr "请先开放这片水域（阿珠的商店，水域）。"
 
 msgid "Orchard"
 msgstr "果园"
@@ -1629,6 +1656,9 @@ msgstr "树苗"
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
 
+msgid "Sea bream"
+msgstr "鲷鱼"
+
 msgid "Seeds"
 msgstr "种子"
 
@@ -1685,6 +1715,12 @@ msgstr "她想要萝卜，可仓库是空的。去农场吧。"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "嘘……别告诉别人我在这儿。我只是喜欢你的市集。"
+
+msgid "Shijimi clams"
+msgstr "蚬"
+
+msgid "Ship crate"
+msgstr "商船货箱"
 
 msgid "Shizu"
 msgstr "静"
@@ -1932,11 +1968,17 @@ msgstr "破旧的码头"
 msgid "The first stall"
 msgstr "第一家铺子"
 
+msgid "The fish are shy: try again in %s."
+msgstr "鱼儿很害羞：%s 后再试。"
+
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
 
 msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
 msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
+
+msgid "The lake"
+msgstr "湖"
 
 msgid "The merchant boat"
 msgstr "商船"
@@ -1952,6 +1994,12 @@ msgstr "旧路"
 
 msgid "The old temple"
 msgstr "旧寺庙"
+
+msgid "The river"
+msgstr "河"
+
+msgid "The sea cove"
+msgstr "海湾"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "仓库扩建了：可放 %d 个。"
@@ -2132,6 +2180,9 @@ msgstr "水边"
 
 msgid "Water garden"
 msgstr "水之庭"
+
+msgid "Waters"
+msgstr "水域"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "浇水并慢慢收获田地。"

@@ -57,6 +57,8 @@ static func families_built(game: GameState) -> Array[String]:
 static func can_make(game: GameState, item: ItemData) -> bool:
 	if item.kind == ItemData.Kind.MATERIAL:
 		return false
+	if item.kind == ItemData.Kind.FISH:  # (once its water is open: D92)
+		return game.waters_open.has(String(item.water))
 	if item.kind == ItemData.Kind.CROP:
 		return item.unlock_level <= game.level
 	if item.kind == ItemData.Kind.FRUIT:  # (only once a tree of it grows in the orchard)

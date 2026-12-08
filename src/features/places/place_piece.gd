@@ -4,7 +4,7 @@ extends Resource
 ## wheel): what, where, which way.
 ## Content, not code (architecture rule 2): new pieces are new entries in a PlaceLayout.
 
-enum Kind { DECORATION, BENCH, RAILING, LANTERN, GATE, TREE, FIELD, PADDY, WHEEL, ORCHARD, GATHER }  # (ORCHARD, GATHER: D89)
+enum Kind { DECORATION, BENCH, RAILING, LANTERN, GATE, TREE, FIELD, PADDY, WHEEL, ORCHARD, GATHER, FISHING }  # (ORCHARD, GATHER: D89; FISHING: D92)
 
 @export var model: PackedScene
 @export var kind: Kind = Kind.DECORATION

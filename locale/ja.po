@@ -51,6 +51,9 @@ msgstr "%sが建ちました！"
 msgid "%s is happy!"
 msgstr "%sが喜んでいます！"
 
+msgid "%s is open!"
+msgstr "%sが開かれました！"
+
 msgid "%s joins and starts work."
 msgstr "%sが仲間になり、働きはじめました。"
 
@@ -206,6 +209,9 @@ msgstr "雰囲気：%d"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "雰囲気：飾りがあるほど、お客さんが増え、珍しいお客さんも来ます"
+
+msgid "Ayu"
+msgstr "鮎"
 
 msgid "Azalea"
 msgstr "ツツジ"
@@ -371,6 +377,9 @@ msgstr "船木船長"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "何でも二度数える慎重な帳簿係。"
+
+msgid "Carp"
+msgstr "鯉"
 
 msgid "Cast test"
 msgstr "キャストテスト"
@@ -576,6 +585,9 @@ msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやっ
 msgid "Each level: one more place in the queue and faster work."
 msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
 
+msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
+msgstr "水辺を開くと農園に釣り場ができ（鮎、しじみと鯉、海苔と鯛）、市では川の桟橋と舟屋台、海の港と商船が使えます。"
+
 msgid "Edging stones"
 msgstr "縁石"
 
@@ -659,6 +671,9 @@ msgstr "注文に応える"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
+
+msgid "Fishing"
+msgstr "釣り"
 
 msgid "Fishmonger"
 msgstr "魚屋"
@@ -1245,6 +1260,9 @@ msgstr "魚屋が必要"
 msgid "Needs the pier"
 msgstr "桟橋が必要"
 
+msgid "Needs: %s"
+msgstr "必要：%s"
+
 msgid "Neighbours"
 msgstr "ご近所さん"
 
@@ -1316,6 +1334,9 @@ msgstr "お昼（昼休み）"
 
 msgid "Noon, big appetite"
 msgstr "お昼、大食い"
+
+msgid "Nori"
+msgstr "海苔"
 
 msgid "Normal"
 msgstr "ふつう"
@@ -1395,8 +1416,14 @@ msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
 msgid "Only when it rains"
 msgstr "雨の日だけ"
 
+msgid "Open"
+msgstr "開いている"
+
 msgid "Open the Customer Book (B)"
 msgstr "お客さま図鑑を開く（B）"
+
+msgid "Open this water first (Tama's farm store, Waters)."
+msgstr "まずこの水辺を開きましょう（たまの店の「水辺」）。"
 
 msgid "Orchard"
 msgstr "果樹園"
@@ -1629,6 +1656,9 @@ msgstr "苗"
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
 
+msgid "Sea bream"
+msgstr "鯛"
+
 msgid "Seeds"
 msgstr "種"
 
@@ -1685,6 +1715,12 @@ msgstr "大根が欲しいそうですが、蔵は空っぽ。畑へ行きまし
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "しーっ…僕がここにいるって誰にも言わないで。ただこの市が好きなんだ。"
+
+msgid "Shijimi clams"
+msgstr "しじみ"
+
+msgid "Ship crate"
+msgstr "商船の木箱"
 
 msgid "Shizu"
 msgstr "静"
@@ -1932,11 +1968,17 @@ msgstr "壊れた桟橋"
 msgid "The first stall"
 msgstr "最初の店"
 
+msgid "The fish are shy: try again in %s."
+msgstr "魚は警戒中：%s後にまた。"
+
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"
 
 msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
+
+msgid "The lake"
+msgstr "湖"
 
 msgid "The merchant boat"
 msgstr "商い船"
@@ -1952,6 +1994,12 @@ msgstr "古い道"
 
 msgid "The old temple"
 msgstr "古いお寺"
+
+msgid "The river"
+msgstr "川"
+
+msgid "The sea cove"
+msgstr "入り江"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "蔵が広くなりました：%d個まで。"
@@ -2132,6 +2180,9 @@ msgstr "水辺"
 
 msgid "Water garden"
 msgstr "水の庭"
+
+msgid "Waters"
+msgstr "水辺"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "畑に水をやり、ゆっくり収穫します。"

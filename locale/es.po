@@ -51,6 +51,9 @@ msgstr "¡%s construido!"
 msgid "%s is happy!"
 msgstr "¡%s está feliz!"
 
+msgid "%s is open!"
+msgstr "¡%s está abierto!"
+
 msgid "%s joins and starts work."
 msgstr "%s se une y empieza a trabajar."
 
@@ -206,6 +209,9 @@ msgstr "Ambiente: %d"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "Ambiente: las decoraciones atraen más visitantes y más raros"
+
+msgid "Ayu"
+msgstr "Ayu"
 
 msgid "Azalea"
 msgstr "Azalea"
@@ -371,6 +377,9 @@ msgstr "Capitán Funaki"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Contable cuidadoso que lo cuenta todo dos veces."
+
+msgid "Carp"
+msgstr "Carpa"
 
 msgid "Cast test"
 msgstr "Prueba de personajes"
@@ -576,6 +585,9 @@ msgstr "Anochecer: se encienden los farolillos, pronto llegarán los espíritus.
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Cada nivel: un hueco más en la cola y trabajo más rápido."
 
+msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
+msgstr "Cada agua abre su lugar de pesca en la granja (ayu; almejas y carpa; nori y besugo) y, en el mercado, los muelles y puestos-barca del río, el puerto y el barco mercante del mar."
+
 msgid "Edging stones"
 msgstr "Piedras de borde"
 
@@ -659,6 +671,9 @@ msgstr "Completar el pedido"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buenos productos, buena gente. ¡Volveré cada semana!"
+
+msgid "Fishing"
+msgstr "Pesca"
 
 msgid "Fishmonger"
 msgstr "Pescadería"
@@ -1245,6 +1260,9 @@ msgstr "Hace falta la pescadería"
 msgid "Needs the pier"
 msgstr "Hace falta el muelle"
 
+msgid "Needs: %s"
+msgstr "Necesita: %s"
+
 msgid "Neighbours"
 msgstr "Vecinos"
 
@@ -1316,6 +1334,9 @@ msgstr "Al mediodía (hora de comer)"
 
 msgid "Noon, big appetite"
 msgstr "Al mediodía, mucho apetito"
+
+msgid "Nori"
+msgstr "Nori"
 
 msgid "Normal"
 msgstr "Normal"
@@ -1395,8 +1416,14 @@ msgstr "Un nombre para ambos: en la puerta del mercado y el letrero de la granja
 msgid "Only when it rains"
 msgstr "Solo cuando llueve"
 
+msgid "Open"
+msgstr "Abierto"
+
 msgid "Open the Customer Book (B)"
 msgstr "Abrir el libro de clientes (B)"
+
+msgid "Open this water first (Tama's farm store, Waters)."
+msgstr "Abre primero esta agua (tienda de Tama, Aguas)."
 
 msgid "Orchard"
 msgstr "Huerto"
@@ -1629,6 +1656,9 @@ msgstr "Plantones"
 msgid "Save and back to the title"
 msgstr "Guardar y volver al título"
 
+msgid "Sea bream"
+msgstr "Besugo"
+
 msgid "Seeds"
 msgstr "Semillas"
 
@@ -1685,6 +1715,12 @@ msgstr "Quiere daikon y el almacén está vacío. Ve a la granja."
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Shh... no le digas a nadie que estoy aquí. Solo me gusta tu mercado."
+
+msgid "Shijimi clams"
+msgstr "Almejas shijimi"
+
+msgid "Ship crate"
+msgstr "Caja del barco"
 
 msgid "Shizu"
 msgstr "Shizu"
@@ -1932,11 +1968,17 @@ msgstr "El muelle roto"
 msgid "The first stall"
 msgstr "El primer puesto"
 
+msgid "The fish are shy: try again in %s."
+msgstr "Los peces están tímidos: inténtalo en %s."
+
 msgid "The homes are full: build another home."
 msgstr "Las casas están llenas: construye otra."
 
 msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
 msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado (市): Okane-san te espera."
+
+msgid "The lake"
+msgstr "El lago"
 
 msgid "The merchant boat"
 msgstr "El barco mercante"
@@ -1952,6 +1994,12 @@ msgstr "El camino viejo"
 
 msgid "The old temple"
 msgstr "El templo viejo"
+
+msgid "The river"
+msgstr "El río"
+
+msgid "The sea cove"
+msgstr "La cala"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "El almacén es más grande: espacio para %d."
@@ -2132,6 +2180,9 @@ msgstr "Orilla"
 
 msgid "Water garden"
 msgstr "Jardín de agua"
+
+msgid "Waters"
+msgstr "Aguas"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "Riega y cosecha los campos, despacio."

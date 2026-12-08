@@ -259,8 +259,16 @@ func _refill_orders() -> void:
 		var n: int = rng.randi_range(2, 4 + game.level) if item.kind == ItemData.Kind.CROP else rng.randi_range(1, 2 + game.level / 2)
 		items[String(item.id)] = int(items.get(String(item.id), 0)) + n
 		value += item.price * n
-	game.orders.append({"id": "o%d" % rng.randi(), "items": items, "coins": int(value * 1.6) + 10,
-		"xp": maxi(5, value / 4), "fox": rng.randi_range(1, 3) if rng.randf() < 0.35 else 0})
+	var ship: bool = game.waters_open.has("sea") and rng.randf() < 0.4  # (the merchant ship's crates, once the sea is open: D92)
+	if ship:
+		for i: int in 2:
+			var extra: ItemData = pool[rng.randi() % pool.size()]
+			var k: int = rng.randi_range(2, 4)
+			items[String(extra.id)] = int(items.get(String(extra.id), 0)) + k
+			value += extra.price * k
+	game.orders.append({"id": "o%d" % rng.randi(), "items": items, "coins": int(value * (2.2 if ship else 1.6)) + 10,
+		"xp": maxi(5, value / (2 if ship else 4)), "fox": rng.randi_range(3, 6) if ship else (rng.randi_range(1, 3) if rng.randf() < 0.35 else 0),
+		"ship": ship})
 	game.next_order_at = game.now() + 20
 	game.notify()
 
@@ -456,6 +464,8 @@ func open_orders() -> void:
 			var have: bool = true
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override(&"separation", 10)
+			if bool(order.get("ship", false)):  # (a crate for the merchant ship: bigger, pays more, D92)
+				row.add_child(UiStyle.label(tr("Ship crate"), 9, Color("ffd27a")))
 			for item: Variant in order.items:
 				var n: int = game.count(StringName(item))
 				var need: int = int(order.items[item])
@@ -537,7 +547,7 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		return null
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
-		if piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD, PlacePiece.Kind.GATHER]:
+		if piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD, PlacePiece.Kind.GATHER, PlacePiece.Kind.FISHING]:
 			if not held.is_empty() and not fits_held(p, int(hit.index)):
 				return null
 			return p.piece_nodes[int(hit.index)]
@@ -629,6 +639,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.GATHER:
 		_gather(p, int(hit.index))
 		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.FISHING:
+		_fishing(p, int(hit.index))
+		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.ORCHARD:
 		open_orchard(p, int(hit.index))
 		return
@@ -695,6 +708,8 @@ func _reason(error: StringName) -> String:
 			return tr("Buy this land first.")
 		&"no_room":
 			return tr("The homes are full: build another home.")
+		&"water_closed":
+			return tr("Open this water first (Tama's farm store, Waters).")
 		&"store_full_of_staff":
 			return tr("That store has all the sellers it can hold: upgrade it for more.")
 		&"storehouse_full":
@@ -1757,9 +1772,9 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"],
+const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
-const _WORDS_STORE: Array = ["Seeds", "Trees", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
+const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
 const SEED_PACK: int = 5
 var _store_tab: int = 0
 
@@ -1771,7 +1786,7 @@ func open_farm_store(tab: int = -1) -> void:
 	w.title = tr("Tama's farm store")
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_items, _store_animals, _store_workshops, _store_decor, _store_sell]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_items, _store_animals, _store_waters, _store_workshops, _store_decor, _store_sell]
 	for i: int in STORE_TABS.size():
 		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
 	open_window(w)
@@ -2032,6 +2047,15 @@ func _show_orchard(p: PlaceBase) -> void:
 			var grown: bool = MarketRules.gather_left(game, gather_key(i)) <= 0
 			node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
 			continue
+		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)
+			var water: String = water_of(piece)
+			if not game.waters_open.has(water):
+				_marker(node, "lock", 1.6, "", true)
+			elif MarketRules.fish_left(game, fishing_key(i), water) <= 0:
+				_marker(node, _catch_icon(water), 1.6, "")
+			else:
+				_marker(node, "", 0.0, "")
+			continue
 		if piece.kind != PlacePiece.Kind.ORCHARD:
 			continue
 		var key := orchard_key(i)
@@ -2215,6 +2239,15 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 2, 0), "+%d" % int(r.data.count))
 						return
+		"fishing":
+			for i: int in farm.layout.pieces.size():
+				var fp: PlacePiece = farm.layout.pieces[i]
+				var w: String = water_of(fp)
+				if fp.kind == PlacePiece.Kind.FISHING and game.waters_open.has(w) and MarketRules.fish_left(game, fishing_key(i), w) <= 0:
+					var r3: BackendResult = await _staff_ask(&"fish", {"spot": fishing_key(i), "water": w}, who)
+					if r3.accepted:
+						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r3.data.count))
+						return
 		"gather":
 			for i: int in farm.layout.pieces.size():
 				var piece: PlacePiece = farm.layout.pieces[i]
@@ -2268,10 +2301,10 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 
 const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
-	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands"]  # i18n
+	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orchard", "animals": "Animals", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
-	"atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands"}
+	"atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
 
 
 func open_staff() -> void:
@@ -2482,3 +2515,68 @@ func _sets_tab(w: CatalogWindow) -> void:
 		row.add_child(line)
 		w.row(row)
 	w.note(tr("A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."))
+
+
+# --- the waters (D92) -------------------------------------------------------------------------------------------------
+
+static func fishing_key(index: int) -> String:
+	return "fishing:%d" % index
+
+
+## Which water a fishing spot is on: the stream is the river; the lower shore the lake (west) and the cove (east).
+static func water_of(piece: PlacePiece) -> String:
+	if piece.position.z < 30.0:
+		return "river"
+	return "lake" if piece.position.x < 0.0 else "sea"
+
+
+func _catch_icon(water: String) -> String:
+	for item: ItemData in _sorted_items(ItemData.Kind.FISH):
+		if String(item.water) == water:
+			return String(item.id)
+	return "fish"
+
+
+func _fishing(p: PlaceBase, index: int) -> void:
+	var water: String = water_of(p.layout.pieces[index])
+	if not game.waters_open.has(water):
+		open_farm_store(4)  # (the Waters tab)
+		return
+	var key := fishing_key(index)
+	var left: int = MarketRules.fish_left(game, key, water)
+	if left > 0:
+		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
+		return
+	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water})
+	if not r.accepted:
+		return
+	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+	_sound(&"pop")
+	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
+	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+
+
+const WATER_NAMES: Dictionary = {"river": "The river", "lake": "The lake", "sea": "The sea cove"}
+const _WORDS_WATERS: Array = ["The river", "The lake", "The sea cove", "Waters", "Fishing"]  # i18n
+
+
+func _store_waters(w: CatalogWindow) -> void:
+	for water: String in MarketRules.WATER_ORDER:
+		var spec: Array = MarketRules.WATERS[water]
+		var open: bool = game.waters_open.has(water)
+		var before: int = MarketRules.WATER_ORDER.find(water) - 1
+		var ready: bool = before < 0 or game.waters_open.has(MarketRules.WATER_ORDER[before])
+		var sub: String = tr("Open") if open else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else "%d銭" % int(spec[1]))
+		var which := water
+		w.card(_catch_icon(water), tr(String(WATER_NAMES[water])), sub, not open and ready and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
+			func() -> void: _open_water(which), Color("8fd694") if open else Color("ffd27a"))
+	w.note(tr("Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."))
+
+
+func _open_water(water: String) -> void:
+	var r: BackendResult = await ask(&"open_water", {"water": water})
+	if r.accepted:
+		_sound(&"fanfare")
+		close_window()
+		hud.toast(tr("%s is open!") % tr(String(WATER_NAMES[water])))

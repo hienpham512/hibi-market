@@ -30,6 +30,8 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 @export var atmosphere: int = 0
 ## Attraction tags (D91): lantern, water, flowers, shrine, fox, cats, festive, calm, sweets, nature, moon, snow.
 @export var tags: PackedStringArray = PackedStringArray()
+## A water that must be open first (river, lake, sea: D92), "" none.
+@export var needs_water: String = ""
 @export var icon: String = ""
 ## Placed by the game (the story's ruins, the old road): never moved or stored.
 @export var fixed: bool = false

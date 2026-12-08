@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"shijimi"
+display_name = "Shijimi clams"
+kind = 4
+price = 18
+colour = Color(0.36, 0.3, 0.26, 1)
+unlock_level = 8
+xp = 5
+store = &"fish"
+water = &"lake"

@@ -51,6 +51,9 @@ msgstr "%s 완성!"
 msgid "%s is happy!"
 msgstr "%s 님이 기뻐해요!"
 
+msgid "%s is open!"
+msgstr "%s이(가) 열렸어요!"
+
 msgid "%s joins and starts work."
 msgstr "%s이(가) 합류해서 일을 시작했어요."
 
@@ -206,6 +209,9 @@ msgstr "분위기: %d"
 
 msgid "Atmosphere: decorations bring more and rarer visitors"
 msgstr "분위기: 장식이 많을수록 손님이 늘고 희귀한 손님도 와요"
+
+msgid "Ayu"
+msgstr "은어"
 
 msgid "Azalea"
 msgstr "진달래"
@@ -371,6 +377,9 @@ msgstr "후나키 선장"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "모든 걸 두 번 세는 꼼꼼한 장부 담당."
+
+msgid "Carp"
+msgstr "잉어"
 
 msgid "Cast test"
 msgstr "캐스트 테스트"
@@ -576,6 +585,9 @@ msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 msgid "Each level: one more place in the queue and faster work."
 msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
 
+msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
+msgstr "물가를 열면 농장에 낚시터가 생기고 (은어, 재첩과 잉어, 김과 도미), 시장에서는 강의 부두와 배 노점, 바다의 항구와 상선을 쓸 수 있어요."
+
 msgid "Edging stones"
 msgstr "경계석"
 
@@ -659,6 +671,9 @@ msgstr "주문 처리"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
+
+msgid "Fishing"
+msgstr "낚시"
 
 msgid "Fishmonger"
 msgstr "생선 가게"
@@ -1245,6 +1260,9 @@ msgstr "생선 가게 필요"
 msgid "Needs the pier"
 msgstr "부두 필요"
 
+msgid "Needs: %s"
+msgstr "필요: %s"
+
 msgid "Neighbours"
 msgstr "이웃"
 
@@ -1316,6 +1334,9 @@ msgstr "정오 (점심시간)"
 
 msgid "Noon, big appetite"
 msgstr "정오, 대식가"
+
+msgid "Nori"
+msgstr "김"
 
 msgid "Normal"
 msgstr "보통"
@@ -1395,8 +1416,14 @@ msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
 msgid "Only when it rains"
 msgstr "비 올 때만"
 
+msgid "Open"
+msgstr "열림"
+
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
+
+msgid "Open this water first (Tama's farm store, Waters)."
+msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
 
 msgid "Orchard"
 msgstr "과수원"
@@ -1629,6 +1656,9 @@ msgstr "묘목"
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
 
+msgid "Sea bream"
+msgstr "도미"
+
 msgid "Seeds"
 msgstr "씨앗"
 
@@ -1685,6 +1715,12 @@ msgstr "무가 필요한데 창고가 비었어요. 농장으로 가요."
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그냥 이 시장이 좋아서요."
+
+msgid "Shijimi clams"
+msgstr "재첩"
+
+msgid "Ship crate"
+msgstr "상선 상자"
 
 msgid "Shizu"
 msgstr "시즈"
@@ -1932,11 +1968,17 @@ msgstr "부서진 부두"
 msgid "The first stall"
 msgstr "첫 번째 가게"
 
+msgid "The fish are shy: try again in %s."
+msgstr "물고기가 숨었어요: %s 뒤에 다시."
+
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 
 msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장(市)으로 가져가요. 오카네 씨가 기다려요."
+
+msgid "The lake"
+msgstr "호수"
 
 msgid "The merchant boat"
 msgstr "상선"
@@ -1952,6 +1994,12 @@ msgstr "옛길"
 
 msgid "The old temple"
 msgstr "옛 절"
+
+msgid "The river"
+msgstr "강"
+
+msgid "The sea cove"
+msgstr "바다 만"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "창고가 넓어졌어요: %d개까지."
@@ -2132,6 +2180,9 @@ msgstr "물가"
 
 msgid "Water garden"
 msgstr "물의 정원"
+
+msgid "Waters"
+msgstr "물가"
 
 msgid "Waters and harvests the fields, slowly."
 msgstr "밭에 물을 주고 천천히 수확해요."

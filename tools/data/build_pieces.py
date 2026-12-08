@@ -32,8 +32,8 @@ P = [
     # water-edge tiles: only on shore and shallow water, and touching land
     ("boardwalk", "Boardwalk", "WATER_EDGE", (1, 1), [W + "tile_wood_a.glb"], 6, 1, [LAND, SHORE, SHALLOW], dict(walkable=True, ground=True, on_water=True, icon="catalog_tile_wood_a")),
     ("stepping_stones", "Stepping stones", "WATER_EDGE", (1, 1), [W + "stepping_stones_a.glb"], 4, 1, [SHORE, SHALLOW], dict(walkable=True, on_water=True, icon="catalog_stepping_stones_a")),
-    ("pier", "Pier", "WATER_EDGE", (1, 4), [W + "pier_straight_a.glb"], 30, 2, [SHORE, SHALLOW, DEEP], dict(walkable=True, on_water=True, icon="pier")),
-    ("pier_platform", "Pier platform", "WATER_EDGE", (3, 3), [W + "pier_end_platform.glb"], 60, 3, [SHORE, SHALLOW, DEEP], dict(walkable=True, on_water=True, icon="pier")),
+    ("pier", "Pier", "WATER_EDGE", (1, 4), [W + "pier_straight_a.glb"], 30, 2, [SHORE, SHALLOW, DEEP], dict(walkable=True, on_water=True, icon="pier", needs_water="river")),
+    ("pier_platform", "Pier platform", "WATER_EDGE", (3, 3), [W + "pier_end_platform.glb"], 60, 3, [SHORE, SHALLOW, DEEP], dict(walkable=True, on_water=True, icon="pier", needs_water="river")),
     # bridges: both ends on land, the middle over water
     ("stone_bridge", "Stone bridge", "BRIDGE", (2, 4), [W + "town_stone_bridge.glb"], 80, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, icon="bridge")),
     ("arched_bridge", "Arched taiko bridge", "BRIDGE", (2, 5), [W + "hero_arched_bridge.glb"], 160, 4, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, atmosphere=4, icon="bridge")),
@@ -64,7 +64,7 @@ P = [
     ("dango_cafe", "Dango café", "RESTAURANT", (4, 4), lv("town_dango_shop", 3), 320, 3, [LAND], dict(needs_path=True, town="dango_cafe", icon="town_dango_cafe")),
     ("izakaya", "Izakaya", "RESTAURANT", (4, 4), lv("town_izakaya", 3), 420, 7, [LAND], dict(needs_path=True, town="izakaya", icon="town_izakaya")),
     # boat stalls 2x3 on water, moored by a pier or the bank
-    ("lantern_boat_stall", "Lantern boat stall", "BOAT", (2, 3), [W + "boat_lantern_a.glb"], 260, 7, [SHALLOW, DEEP], dict(needs_path=True, on_water=True, town="sushi", icon="boat_stall")),
+    ("lantern_boat_stall", "Lantern boat stall", "BOAT", (2, 3), [W + "boat_lantern_a.glb"], 260, 7, [SHALLOW, DEEP], dict(needs_path=True, on_water=True, town="sushi", icon="boat_stall", needs_water="river")),
     # homes: residents are the daily customers
     ("townhouse", "Townhouse", "HOME", (2, 3), [W + "town_machiya_a.glb"], 80, 1, [LAND], dict(needs_path=True, town="home_machiya_a", icon="home")),
     ("shop_house", "Shop-house", "HOME", (2, 3), [W + "town_machiya_b.glb"], 110, 1, [LAND], dict(needs_path=True, town="home_machiya_b", icon="home")),

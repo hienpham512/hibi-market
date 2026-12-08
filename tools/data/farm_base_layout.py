@@ -48,6 +48,9 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "farm_trough.glb", "DECORATION", 27.0, 11.5, 0.0),
     (W + "farm_trough.glb", "DECORATION", 20.0, -11.0, 90.0),
     (W + "farm_hay_bale.glb", "DECORATION", 31.5, -4.0, 70.0),
+    (W + "pier_straight_a.glb", "FISHING", STREAM_X + 2.2, -6.0, 90.0),   # fishing spots (D92): the river,
+    (W + "pier_straight_a.glb", "FISHING", -6.0, 46.5, 0.0),              # the lake shore,
+    (W + "pier_straight_a.glb", "FISHING", 9.0, 47.0, 0.0),               # the cove
     (W + "farm_debris_a.glb", "GATHER", -36.0, 6.0, 30.0),      # gathering spots (D89): fallen wood, rocks, bamboo
     (W + "farm_debris_a.glb", "GATHER", 35.0, -20.0, 200.0),
     (W + "nature_rocks_a.glb", "GATHER", 16.0, -22.0, 0.0),
@@ -118,7 +121,7 @@ for px, pz in PADDIES:
 PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
 
 KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8,
-         "ORCHARD": 9, "GATHER": 10}
+         "ORCHARD": 9, "GATHER": 10, "FISHING": 11}
 STREET = (-38.0, 18.0, 76.0, 2.2)  # the lower lane toward the market
 FLAT = (-40.0, -29.0, 80.0, 56.0)
 

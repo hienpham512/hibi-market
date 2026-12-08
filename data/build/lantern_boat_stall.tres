@@ -16,3 +16,4 @@ needs_path = true
 on_water = true
 town = &"sushi"
 icon = "boat_stall"
+needs_water = "river"

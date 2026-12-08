@@ -46,13 +46,13 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
-	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras"]:
+	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse"]:
+			&"gather", &"upgrade_storehouse", &"fish"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
@@ -589,6 +589,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if d.unlock_level > game.level:
 		return _no(&"locked")
+	if not d.needs_water.is_empty() and not game.waters_open.has(d.needs_water):
+		return _no(&"water_closed")
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var blueprint: bool = bool(r.payload.get("blueprint", false))
@@ -723,6 +725,8 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	var spec: Array = MarketGrid.PLOTS[id]
 	if game.level < int(spec[2]):
 		return _no(&"locked")
+	if id == "port" and not game.waters_open.has("sea"):  # (the port needs the sea open: D92)
+		return _no(&"water_closed")
 	if game.coins < int(spec[1]):
 		return _no(&"not_enough_coins")
 	game.coins -= int(spec[1])
@@ -1027,7 +1031,7 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 # --- staff (game-flow.md v3 section 4; D90) ----------------------------------------------------------------------------
 
 const STAFF_MAX_LEVEL: int = 5
-const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "workshop:sweets_kitchen", "workshop:tea_roaster",
+const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
 	"workshop:tofu_press"]
 
 
@@ -1170,4 +1174,70 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 			game.fox += n
 			out.data.gift = "kitsunebi"
 			out.data.count = n
+	return out
+
+
+# --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
+
+## river, lake, sea: [level, coins], each after the one before.
+const WATERS: Dictionary = {"river": [4, 300], "lake": [8, 900], "sea": [12, 2000]}
+const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
+## How long a fishing spot rests after a catch (seconds).
+const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}
+
+
+func _open_water(r: BackendRequest) -> BackendResult:
+	var water := String(r.payload.get("water", ""))
+	if not WATERS.has(water) or game.waters_open.has(water):
+		return _no(&"bad_request")
+	var before: int = WATER_ORDER.find(water) - 1
+	if before >= 0 and not game.waters_open.has(WATER_ORDER[before]):
+		return _no(&"water_closed")
+	if game.level < int(WATERS[water][0]):
+		return _no(&"locked")
+	if game.coins < int(WATERS[water][1]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(WATERS[water][1])
+	game.spend("land", int(WATERS[water][1]))
+	game.waters_open.append(water)
+	game.add_xp(30)
+	game.record(&"open_water")
+	return _ok()
+
+
+static func fish_left(state: GameState, spot: String, water: String) -> int:
+	if not state.fished.has(spot):
+		return 0
+	return maxi(0, int(state.fished[spot]) + int(FISH_SECONDS.get(water, 300)) - state.now())
+
+
+## A catch from an open water's spot: 1–2 of what lives there (the rules choose), XP; the spot rests.
+func _fish(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var water := String(r.payload.get("water", ""))
+	if not spot.begins_with("fishing:") or not WATERS.has(water):
+		return _no(&"bad_request")
+	if not game.waters_open.has(water):
+		return _no(&"water_closed")
+	if fish_left(game, spot, water) > 0:
+		return _no(&"not_ready")
+	var pool: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if item.kind == ItemData.Kind.FISH and String(item.water) == water:
+			pool.append(item)
+	if pool.is_empty():
+		return _no(&"bad_request")
+	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price < b.price)
+	var roll: int = hash(spot + str(game.now()))
+	var catch: ItemData = pool[0] if pool.size() == 1 or posmod(roll, 3) < 2 else pool[pool.size() - 1]  # (the finer catch a third of the time)
+	var n: int = 1 + posmod(roll >> 3, 2)
+	if not has_room(n):
+		return _no(&"storehouse_full")
+	game.add_item(catch.id, n)
+	game.fished[spot] = game.now()
+	game.add_xp(catch.xp * n)
+	game.record(&"fish")
+	game.tally("harvests", n)
+	var out := _ok()
+	out.data = {"item": String(catch.id), "count": n}
 	return out
