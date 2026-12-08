@@ -87,6 +87,9 @@ msgstr "%s оставляет редкий подарок: %s (убран, в р
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
 
+msgid "%s reward!"
+msgstr "Награда: %s!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -342,6 +345,9 @@ msgstr "Лодки ставят на воду"
 msgid "Bonsai pot"
 msgstr "Бонсай"
 
+msgid "Books"
+msgstr "Книги"
+
 msgid "Booming voice, best fish on the river."
 msgstr "Громкий голос, лучшая рыба на реке."
 
@@ -453,6 +459,9 @@ msgstr "Аккуратный счетовод, считает всё дважд�
 msgid "Carp"
 msgstr "Карп"
 
+msgid "Carp kabayaki"
+msgstr "Карп кабаяки"
+
 msgid "Cast test"
 msgstr "Проверка персонажей"
 
@@ -470,6 +479,9 @@ msgstr "Глава %d"
 
 msgid "Characters"
 msgstr "Персонажи"
+
+msgid "Charcoal grill"
+msgstr "Угольный гриль"
 
 msgid "Charm shop"
 msgstr "Лавка амулетов"
@@ -756,6 +768,9 @@ msgstr "Каждое украшение и достопримечательно�
 msgid "Everyone has come"
 msgstr "Все побывали"
 
+msgid "Everyone you have met, their likes and how to meet the rare ones."
+msgstr "Все, кого вы встретили, что им нравится и как встретить редких."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
 
@@ -840,6 +855,9 @@ msgstr "Хороший товар, хорошие люди. Буду кажду�
 msgid "First harvest"
 msgstr "Первый урожай"
 
+msgid "Fish Book"
+msgstr "Книга рыб"
+
 msgid "Fisher"
 msgstr "Рыбак"
 
@@ -875,6 +893,9 @@ msgstr "Палатка гаданий"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Сорок лет ищу ту блесну. Озеро хранит свои тайны."
+
+msgid "Found %d of %d"
+msgstr "Найдено %d из %d"
 
 msgid "Fox shrine"
 msgstr "Лисье святилище"
@@ -987,6 +1008,9 @@ msgstr "Зелёные руки"
 msgid "Green-thumbed"
 msgstr "с зелёными руками"
 
+msgid "Grilled ayu"
+msgstr "Жареный аю"
+
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
 
@@ -998,6 +1022,9 @@ msgstr "H скрывает это меню"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Торгуется; помогает статуя тануки"
+
+msgid "Half the book"
+msgstr "Половина книги"
 
 msgid "Hana"
 msgstr "Хана"
@@ -1022,6 +1049,9 @@ msgstr "Собрать урожай с грядок: %d"
 
 msgid "Harvest 3 fields"
 msgstr "Соберите урожай с 3 полей"
+
+msgid "Harvest Book"
+msgstr "Книга урожая"
 
 msgid "Harvested: %d"
 msgstr "Собрано: %d"
@@ -1620,6 +1650,9 @@ msgstr "Сейчас нельзя."
 msgid "Not today"
 msgstr "Не сегодня"
 
+msgid "Not yet"
+msgstr "Ещё нет"
+
 msgid "Not your land yet"
 msgstr "Это ещё не ваша земля"
 
@@ -1682,6 +1715,9 @@ msgstr "Только в дождь"
 
 msgid "Open"
 msgstr "Открыто"
+
+msgid "Open the Customer Book"
+msgstr "Открыть книгу покупателей"
 
 msgid "Open the Customer Book (B)"
 msgstr "Открыть книгу гостей (B)"
@@ -1878,6 +1914,9 @@ msgstr "Достигните 4-го уровня рынка"
 msgid "Reach market level 8"
 msgstr "Достигните 8-го уровня рынка"
 
+msgid "Recipe Book"
+msgstr "Книга рецептов"
+
 msgid "Red banner"
 msgstr "Красное знамя"
 
@@ -1961,6 +2000,9 @@ msgstr "Прилавок сакэ"
 
 msgid "Sakura"
 msgstr "Сакура"
+
+msgid "Salt-grilled sea bream"
+msgstr "Дорада на соли"
 
 msgid "Sanzo"
 msgstr "Сандзо"
@@ -2259,6 +2301,9 @@ msgstr "Лавка Тамы"
 msgid "Tama-neko"
 msgstr "Тама-нэко"
 
+msgid "Tamagoyaki"
+msgstr "Тамагояки"
+
 msgid "Tap Build (G) on the dock."
 msgstr "Нажмите «Строить (G)» на панели."
 
@@ -2408,6 +2453,9 @@ msgstr "С тех пор как прекратился праздник фона
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
+
+msgid "The whole book"
+msgstr "Вся книга"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
@@ -2651,6 +2699,9 @@ msgstr "Уровни мастерских (предпросмотр)"
 
 msgid "Workshops"
 msgstr "Мастерские"
+
+msgid "Yaki onigiri"
+msgstr "Жареный онигири"
 
 msgid "Yakitori stall"
 msgstr "Прилавок якитори"

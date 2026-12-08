@@ -1,3 +1,6 @@
+> **8 Dec, evening:** the Books (recipes, fish, harvest), the charcoal grill and its five dishes, feeding animals by
+> hovering (D98) on `feature/v3-books-workshops` (on top of `feature/v3-polish-workshops`). `docs/progress/books-grill.md`.
+
 > **8 Dec, later:** the farm brought up to Hibi Town's (D97) on `feature/v3-polish-workshops` (on top of
 > `feature/playtest-fixes-trees`): animals fed and collected one by one, the feed mill, today's tasks, petting the cat
 > and dog, seasons and weather. `docs/progress/farm-v2-hibi-town.md`. Nothing merged or pushed.

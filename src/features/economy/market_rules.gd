@@ -30,7 +30,7 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4]}
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "feed_mill": [300, 4], "grill": [250, 3]}
 ## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
 ## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
 ## one after 25% more; `xp` a collect.
@@ -62,7 +62,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
@@ -127,6 +127,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
 	game.record(&"harvest")
+	game.record(StringName("grow_" + String(crop.id)), crop.harvest)  # (the Harvest Book: D98)
 	game.tally("harvests", crop.harvest)
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": crop.harvest}
@@ -143,6 +144,8 @@ func _craft(r: BackendRequest) -> BackendResult:
 	var recipe: RecipeData = game.recipes.get(StringName(r.payload.get("recipe", ""))) as RecipeData
 	if recipe == null or String(recipe.workshop) != ws:
 		return _no(&"bad_request")
+	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
+		return _no(&"not_built")
 	var at_level: int = int(r.payload.get("level", 1))
 	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
 		return _no(&"queue_full")
@@ -655,6 +658,31 @@ func _expand_pen(r: BackendRequest) -> BackendResult:
 	game.record(&"upgrade")
 	var out := _ok()
 	out.data = {"capacity": pen_capacity(game, id)}
+	return out
+
+
+## A book's reward (Books, D98): half found, then all found, each once.
+func _claim_book(r: BackendRequest) -> BackendResult:
+	var book := String(r.payload.get("book", ""))
+	var step := String(r.payload.get("step", ""))
+	if not Books.BOOKS.has(book) or not step in ["half", "all"]:
+		return _no(&"bad_request")
+	var key: String = book + ":" + step
+	if game.books_claimed.has(key):
+		return _no(&"already_claimed")
+	var found: int = Books.found(game, book)
+	var total: int = Books.entries(game, book).size()
+	if found < (total if step == "all" else int(ceil(total / 2.0))):
+		return _no(&"not_ready")
+	game.books_claimed[key] = true
+	var coins: int = Books.HALF_COINS if step == "half" else Books.ALL_COINS
+	var fox: int = 0 if step == "half" else Books.ALL_FOX
+	game.coins += coins
+	game.fox += fox
+	game.earn("goals", coins, fox)
+	game.add_xp(10 if step == "half" else 30)
+	var out := _ok()
+	out.data = {"coins": coins, "fox": fox}
 	return out
 
 
@@ -1239,6 +1267,7 @@ func _pick_fruit(r: BackendRequest) -> BackendResult:
 	game.add_item(t.fruit, t.fruit_count)
 	var fruit: ItemData = game.items.get(t.fruit) as ItemData
 	game.add_xp((fruit.xp if fruit != null else 2) * t.fruit_count)
+	game.record(StringName("grow_" + String(t.fruit)), t.fruit_count)
 	game.orchard[plot]["picked_at"] = game.now()
 	game.record(&"harvest")
 	game.tally("harvests", t.fruit_count)
@@ -1295,7 +1324,7 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 
 const STAFF_MAX_LEVEL: int = 5
 const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
-	"workshop:tofu_press"]
+	"workshop:tofu_press", "workshop:grill"]
 
 
 ## Orders the player took (sellers' orders don't use the player's slots).
@@ -1501,6 +1530,7 @@ func _fish(r: BackendRequest) -> BackendResult:
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(catch.id, n)
+	game.record(StringName("catch_" + String(catch.id)), n)  # (the Fish Book: D98)
 	game.fished[spot] = game.now()
 	game.add_xp(catch.xp * n)
 	game.record(&"fish")

@@ -87,6 +87,9 @@ msgstr "%s te deja un regalo raro: %s (guardado, en modo construcción)."
 msgid "%s moved into town!"
 msgstr "¡%s se mudó al pueblo!"
 
+msgid "%s reward!"
+msgstr "¡Recompensa del %s!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -342,6 +345,9 @@ msgstr "Las barcas van en el agua"
 msgid "Bonsai pot"
 msgstr "Bonsái"
 
+msgid "Books"
+msgstr "Libros"
+
 msgid "Booming voice, best fish on the river."
 msgstr "Voz potente, el mejor pescado del río."
 
@@ -453,6 +459,9 @@ msgstr "Contable cuidadoso que lo cuenta todo dos veces."
 msgid "Carp"
 msgstr "Carpa"
 
+msgid "Carp kabayaki"
+msgstr "Carpa kabayaki"
+
 msgid "Cast test"
 msgstr "Prueba de personajes"
 
@@ -470,6 +479,9 @@ msgstr "Capítulo %d"
 
 msgid "Characters"
 msgstr "Personajes"
+
+msgid "Charcoal grill"
+msgstr "Parrilla de carbón"
 
 msgid "Charm shop"
 msgstr "Tienda de amuletos"
@@ -756,6 +768,9 @@ msgstr "Cada decoración y atracción suma ambiente."
 msgid "Everyone has come"
 msgstr "Han venido todos"
 
+msgid "Everyone you have met, their likes and how to meet the rare ones."
+msgstr "Todos los que has conocido, sus gustos y cómo conocer a los raros."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Todo lo que haces da experiencia: cultivar, fabricar, vender, pedidos."
 
@@ -840,6 +855,9 @@ msgstr "Buenos productos, buena gente. ¡Volveré cada semana!"
 msgid "First harvest"
 msgstr "Primera cosecha"
 
+msgid "Fish Book"
+msgstr "Libro de peces"
+
 msgid "Fisher"
 msgstr "Pescador"
 
@@ -875,6 +893,9 @@ msgstr "Puesto de la fortuna"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "Cuarenta años buscando ese señuelo. El lago guarda sus secretos."
+
+msgid "Found %d of %d"
+msgstr "%d de %d encontrados"
 
 msgid "Fox shrine"
 msgstr "Santuario del zorro"
@@ -987,6 +1008,9 @@ msgstr "Mano verde"
 msgid "Green-thumbed"
 msgstr "de mano verde"
 
+msgid "Grilled ayu"
+msgstr "Ayu a la parrilla"
+
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultiva hojas de té y tuéstalas en la granja, y volveré a abrir la casa de té."
 
@@ -998,6 +1022,9 @@ msgstr "H oculta este menú"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Regatea; una estatua de tanuki ayuda"
+
+msgid "Half the book"
+msgstr "La mitad del libro"
 
 msgid "Hana"
 msgstr "Hana"
@@ -1022,6 +1049,9 @@ msgstr "Cosechar %d campos"
 
 msgid "Harvest 3 fields"
 msgstr "Cosecha 3 campos"
+
+msgid "Harvest Book"
+msgstr "Libro de cosechas"
 
 msgid "Harvested: %d"
 msgstr "Cosechado: %d"
@@ -1620,6 +1650,9 @@ msgstr "Ahora no es posible."
 msgid "Not today"
 msgstr "Hoy no"
 
+msgid "Not yet"
+msgstr "Aún no"
+
 msgid "Not your land yet"
 msgstr "Aún no es tu terreno"
 
@@ -1682,6 +1715,9 @@ msgstr "Solo cuando llueve"
 
 msgid "Open"
 msgstr "Abierto"
+
+msgid "Open the Customer Book"
+msgstr "Abrir el libro de clientes"
 
 msgid "Open the Customer Book (B)"
 msgstr "Abrir el libro de clientes (B)"
@@ -1878,6 +1914,9 @@ msgstr "Alcanza el nivel de mercado 4"
 msgid "Reach market level 8"
 msgstr "Alcanza el nivel de mercado 8"
 
+msgid "Recipe Book"
+msgstr "Libro de recetas"
+
 msgid "Red banner"
 msgstr "Estandarte rojo"
 
@@ -1961,6 +2000,9 @@ msgstr "Puesto de sake"
 
 msgid "Sakura"
 msgstr "Sakura"
+
+msgid "Salt-grilled sea bream"
+msgstr "Besugo a la sal"
 
 msgid "Sanzo"
 msgstr "Sanzo"
@@ -2259,6 +2301,9 @@ msgstr "La tienda de Tama"
 msgid "Tama-neko"
 msgstr "Tama-neko"
 
+msgid "Tamagoyaki"
+msgstr "Tamagoyaki"
+
 msgid "Tap Build (G) on the dock."
 msgstr "Toca Construir (G) en la barra."
 
@@ -2408,6 +2453,9 @@ msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en s
 
 msgid "The town has one already."
 msgstr "El pueblo ya tiene uno."
+
+msgid "The whole book"
+msgstr "El libro entero"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "La cola del taller está llena: recoge primero o mejóralo."
@@ -2651,6 +2699,9 @@ msgstr "Niveles de los talleres (vista previa)"
 
 msgid "Workshops"
 msgstr "Talleres"
+
+msgid "Yaki onigiri"
+msgstr "Onigiri a la parrilla"
 
 msgid "Yakitori stall"
 msgstr "Puesto de yakitori"

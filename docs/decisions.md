@@ -965,3 +965,30 @@ daily quests, pets and weather (its docs `ranch.md`, `pets.md`, `weather.md`, re
   - Pig pens and the fish pond: we have the waters' fishing.
 
 Screenshots: `docs/screenshots/farm_v2/`.
+
+## D98 — The books, the charcoal grill, feeding by hovering (8 Dec)
+The game stays offline (the owner: "no friend visiting for now"); next from the not-done list:
+- **Feeding by hovering:** clicking a hungry animal feeds it and keeps the feed in hand; moving over the other hungry
+  ones feeds them too, until the feed runs out. Clicking a ready one gives a basket that collects from the others.
+  Right-click empties the hand, like seeds over fields.
+- **The Books** (game-flow 13 "Collections"): the dock's Customer Book button is now Books, with four tabs.
+  - **Customer Book:** opens the book as before.
+  - **Recipe Book:** every good made in a workshop, plus eggs and milk.
+  - **Fish Book:** every catch.
+  - **Harvest Book:** every crop and fruit.
+  - An entry is found the first time it happens; unfound entries show only a dark shape.
+  - Half a book pays 150 coins; the whole book pays 500 coins and 10 kitsunebi; each once.
+  - Counted from new records: `grow_<id>` on harvests and picking, `catch_<id>` when fishing, and the existing
+    `make_<id>`.
+- **The charcoal grill (炭火焼き場):** a fifth farm workshop, built at level 3 for 250 (lv1 to lv3 models: a long
+  hearth, ayu leaning over the coals, a hibachi, a smoke hood at lv3; sign 焼).
+  - Tamagoyaki: 3 eggs, level 3.
+  - Yaki onigiri: 2 rice + 1 soybeans, level 4.
+  - Grilled ayu: 2 ayu, level 4.
+  - Carp kabayaki: carp + soybeans, level 8.
+  - Salt-grilled sea bream: 1 sea bream, level 12.
+  - The egg and rice dishes sell at the sweets stores; the fish dishes at the fishmonger and sushi stall.
+  - Helpers can work it. The feed mill and the grill take no jobs until built.
+- **The store:** unbuilt workshops are offered under Tama's Workshops tab, the pens under Animals.
+
+Screenshots: `docs/screenshots/books_grill/`.

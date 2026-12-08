@@ -70,3 +70,23 @@ func test_weather() -> void:
 	for h: int in 200:
 		kinds[int(Weather.draw(t + h * 3600)[0])] = true
 	assert_true(kinds.size() >= 3, "the weather changes from hour to hour")
+
+
+func test_books_and_the_grill() -> void:
+	_setup()
+	game.level = 12
+	game.add_item(&"egg", 3)
+	assert_eq(_ask(&"craft", {"workshop": "grill", "recipe": "tamagoyaki", "level": 1}).error, &"not_built", "the grill is built first")
+	assert_true(_ask(&"build_farm", {"id": "grill"}).accepted, "the grill")
+	assert_true(_ask(&"craft", {"workshop": "grill", "recipe": "tamagoyaki", "level": 1}).accepted, "tamagoyaki from eggs")
+	clock.time += 200
+	var before: int = Books.found(game, "recipes")
+	assert_true(_ask(&"collect", {"workshop": "grill"}).accepted, "cooked")
+	assert_eq(Books.found(game, "recipes"), before + 1, "a new page in the Recipe Book")
+	assert_eq(_ask(&"claim_book", {"book": "fish", "step": "half"}).error, &"not_ready", "the Fish Book empty")
+	for item: ItemData in Books.entries(game, "fish"):
+		game.record(StringName("catch_" + String(item.id)))
+	var coins: int = game.coins
+	assert_true(_ask(&"claim_book", {"book": "fish", "step": "all"}).accepted and game.coins == coins + Books.ALL_COINS, "the whole Fish Book")
+	assert_eq(_ask(&"claim_book", {"book": "fish", "step": "all"}).error, &"already_claimed", "once")
+	_teardown()

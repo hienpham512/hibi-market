@@ -157,7 +157,7 @@ func _ready() -> void:
 	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
 			["goals", tr("Today"), today_pressed, &"default"],
 			["orders", tr("Orders"), orders_pressed, &"default"], ["person", tr("Staff"), staff_pressed, &"default"],
-			["book", tr("Customer Book"), book_pressed, &"default"],
+			["book", tr("Books"), book_pressed, &"default"],
 			["shop", tr("Shop"), shop_pressed, &"buy"], ["build", tr("Build (G)"), build_pressed, &"primary"]]:
 		var b: Button = Icons.round_button(entry[0], entry[1], 50.0, entry[3])
 		_dock[String(entry[0])] = b

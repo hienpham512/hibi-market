@@ -87,6 +87,9 @@ msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
 
+msgid "%s reward!"
+msgstr "%s 보상!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -342,6 +345,9 @@ msgstr "배는 물 위에 놓아요"
 msgid "Bonsai pot"
 msgstr "분재"
 
+msgid "Books"
+msgstr "도감"
+
 msgid "Booming voice, best fish on the river."
 msgstr "우렁찬 목소리, 강에서 제일 좋은 생선."
 
@@ -453,6 +459,9 @@ msgstr "모든 걸 두 번 세는 꼼꼼한 장부 담당."
 msgid "Carp"
 msgstr "잉어"
 
+msgid "Carp kabayaki"
+msgstr "잉어 가바야키"
+
 msgid "Cast test"
 msgstr "캐스트 테스트"
 
@@ -470,6 +479,9 @@ msgstr "제%d장"
 
 msgid "Characters"
 msgstr "캐릭터"
+
+msgid "Charcoal grill"
+msgstr "숯불 구이터"
 
 msgid "Charm shop"
 msgstr "부적 가게"
@@ -756,6 +768,9 @@ msgstr "장식과 명소는 모두 분위기를 올려요."
 msgid "Everyone has come"
 msgstr "모두가 왔어요"
 
+msgid "Everyone you have met, their likes and how to meet the rare ones."
+msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
+
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 얻어요."
 
@@ -840,6 +855,9 @@ msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 msgid "First harvest"
 msgstr "첫 수확"
 
+msgid "Fish Book"
+msgstr "물고기 도감"
+
 msgid "Fisher"
 msgstr "낚시꾼"
 
@@ -875,6 +893,9 @@ msgstr "운세 부스"
 
 msgid "Forty years I've looked for that lure. The lake keeps its secrets."
 msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
+
+msgid "Found %d of %d"
+msgstr "%d / %d 발견"
 
 msgid "Fox shrine"
 msgstr "여우 신사"
@@ -987,6 +1008,9 @@ msgstr "초록 손"
 msgid "Green-thumbed"
 msgstr "솜씨 좋은"
 
+msgid "Grilled ayu"
+msgstr "은어 소금구이"
+
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
 
@@ -998,6 +1022,9 @@ msgstr "H 키로 이 메뉴 숨기기"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "흥정함; 너구리 석상이 도움이 됨"
+
+msgid "Half the book"
+msgstr "도감의 절반"
 
 msgid "Hana"
 msgstr "하나"
@@ -1022,6 +1049,9 @@ msgstr "밭 %d곳 수확하기"
 
 msgid "Harvest 3 fields"
 msgstr "밭 3번 수확하기"
+
+msgid "Harvest Book"
+msgstr "수확 도감"
 
 msgid "Harvested: %d"
 msgstr "수확: %d"
@@ -1620,6 +1650,9 @@ msgstr "지금은 할 수 없어요."
 msgid "Not today"
 msgstr "오늘은 안 돼요"
 
+msgid "Not yet"
+msgstr "아직"
+
 msgid "Not your land yet"
 msgstr "아직 당신 땅이 아니에요"
 
@@ -1682,6 +1715,9 @@ msgstr "비 올 때만"
 
 msgid "Open"
 msgstr "열림"
+
+msgid "Open the Customer Book"
+msgstr "손님 도감 열기"
 
 msgid "Open the Customer Book (B)"
 msgstr "손님 도감 열기 (B)"
@@ -1878,6 +1914,9 @@ msgstr "시장 레벨 4 달성"
 msgid "Reach market level 8"
 msgstr "시장 레벨 8 달성"
 
+msgid "Recipe Book"
+msgstr "레시피 도감"
+
 msgid "Red banner"
 msgstr "붉은 깃발"
 
@@ -1961,6 +2000,9 @@ msgstr "사케 노점"
 
 msgid "Sakura"
 msgstr "사쿠라"
+
+msgid "Salt-grilled sea bream"
+msgstr "도미 소금구이"
 
 msgid "Sanzo"
 msgstr "산조"
@@ -2259,6 +2301,9 @@ msgstr "타마의 농장 가게"
 msgid "Tama-neko"
 msgstr "타마네코"
 
+msgid "Tamagoyaki"
+msgstr "다마고야키"
+
 msgid "Tap Build (G) on the dock."
 msgstr "아래 바의 '건설 (G)'를 탭해요."
 
@@ -2408,6 +2453,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
+
+msgid "The whole book"
+msgstr "도감 전체"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
@@ -2651,6 +2699,9 @@ msgstr "공방 레벨 (미리보기)"
 
 msgid "Workshops"
 msgstr "공방"
+
+msgid "Yaki onigiri"
+msgstr "구운 주먹밥"
 
 msgid "Yakitori stall"
 msgstr "야키토리 노점"

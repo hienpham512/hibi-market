@@ -456,6 +456,50 @@ def cow_feed():
     k.cyl("Tie", 0.12, 0.025, (0, 0, 0.26), m("Rope", STRAW), verts=14)
 
 
+# --- the charcoal grill's dishes (D98) ---------------------------------------------------------------------------------
+
+def tamagoyaki():
+    plate()
+    for i in range(3):  # (the rolled omelette in slices, the spiral of layers on the cut faces)
+        x = -0.1 + i * 0.1
+        k.box(f"Slice{i}", (0.085, 0.16, 0.1), (x, 0, 0.08), m("Egg", (0.98, 0.84, 0.40)), bevel=0.025, segments=3)
+        k.box(f"Layer{i}", (0.088, 0.12, 0.012), (x, 0, 0.09), m("EggDark", (0.92, 0.70, 0.30)), bevel=0.004, segments=1)
+    k.blob("Daikon", (0.07, 0.06, 0.04), (0.14, 0.08, 0.05), m("Daikon", WHITE), subdiv=1)
+
+
+def yaki_onigiri():
+    plate()
+    for i, x in enumerate((-0.07, 0.08)):
+        k.blob(f"Rice{i}", (0.16, 0.12, 0.15), (x, 0, 0.1), m("GrilledRice", (0.84, 0.62, 0.36)), rot=(0, 0, 0.3 * (i - 0.5)), subdiv=2)
+        k.blob(f"Char{i}", (0.1, 0.08, 0.03), (x, -0.03, 0.17), m("Char", (0.58, 0.36, 0.20)), subdiv=1)
+
+
+def _skewered(name, body, belly, fin):
+    plate(0.22)
+    _fish(name, 0.34, body, belly, fin, z=0.07)
+    k.cyl("Skewer", 0.008, 0.46, (0, 0, 0.09), m("Skewer", STRAW), verts=6, rot=(0, math.pi / 2, 0))
+
+
+def grilled_ayu():
+    _skewered("GAyu", (0.66, 0.60, 0.48), (0.90, 0.86, 0.74), (0.58, 0.46, 0.30))
+    for i in range(4):
+        k.blob(f"Salt{i}", (0.015, 0.015, 0.01), (-0.08 + i * 0.05, -0.03, 0.135), m("Salt", WHITE), subdiv=1)
+
+
+def carp_kabayaki():
+    plate()
+    for i in range(2):
+        k.box(f"Fillet{i}", (0.3, 0.1, 0.04), (0, -0.06 + i * 0.12, 0.05), m("Kabayaki", (0.62, 0.36, 0.20)), bevel=0.02, segments=2)
+        for j in range(3):
+            k.box(f"Mark{i}{j}", (0.02, 0.1, 0.005), (-0.08 + j * 0.08, -0.06 + i * 0.12, 0.072), m("Grill", (0.36, 0.20, 0.12)), bevel=0.002, segments=1)
+        k.cyl(f"Skewer{i}", 0.006, 0.4, (0, -0.06 + i * 0.12, 0.05), m("Skewer", STRAW), verts=6, rot=(0, math.pi / 2, 0))
+
+
+def tai_shioyaki():
+    _skewered("GTai", (0.92, 0.58, 0.50), (0.98, 0.86, 0.80), (0.82, 0.36, 0.34))
+    k.blob("Lemon", (0.06, 0.06, 0.03), (0.14, 0.1, 0.04), m("Sudachi", (0.62, 0.80, 0.30)), subdiv=1)
+
+
 # --- the waters' catch (phase 7, D92) ----------------------------------------------------------------------------------
 
 def _fish(name, length, body, belly, fin, z=0.08):
@@ -509,7 +553,7 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+ITEMS = {f.__name__: f for f in (tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

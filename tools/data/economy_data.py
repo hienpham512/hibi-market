@@ -41,6 +41,11 @@ PRODUCTS = [
     ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
     ("onigiri", "Nori onigiri", 40, (0.96, 0.95, 0.90), 5, "sweets"),     # dishes from the catch (D94)
     ("clam_soup", "Clam miso soup", 70, (0.78, 0.62, 0.40), 7, "tofu"),
+    ("tamagoyaki", "Tamagoyaki", 55, (0.98, 0.84, 0.40), 3, "sweets"),      # the charcoal grill's (D98)
+    ("yaki_onigiri", "Yaki onigiri", 42, (0.86, 0.66, 0.40), 3, "sweets"),
+    ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "fish"),
+    ("carp_kabayaki", "Carp kabayaki", 72, (0.62, 0.38, 0.22), 5, "fish"),
+    ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "fish"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -83,7 +88,12 @@ RECIPES = [
     ("taiyaki", "sweets_kitchen", {"wheat": 2, "azuki": 1}, "taiyaki", 240, 7),
     ("sesame_tea", "tea_roaster", {"sesame": 2, "wheat": 2}, "sesame_tea", 270, 8),
     ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "rice": 2, "azuki": 1}, "ichigo_daifuku", 300, 9),
-    ("cow_feed", "feed_mill", {"cabbage": 2, "daikon": 1}, "cow_feed", 120, 4),   # (the animals lay and give by themselves: D97)
+    ("cow_feed", "feed_mill", {"cabbage": 2, "daikon": 1}, "cow_feed", 120, 4),
+    ("tamagoyaki", "grill", {"egg": 3}, "tamagoyaki", 150, 3),
+    ("yaki_onigiri", "grill", {"rice": 2, "soybeans": 1}, "yaki_onigiri", 120, 4),
+    ("grilled_ayu", "grill", {"ayu": 2}, "grilled_ayu", 180, 4),
+    ("carp_kabayaki", "grill", {"carp": 1, "soybeans": 1}, "carp_kabayaki", 240, 8),
+    ("tai_shioyaki", "grill", {"tai": 1}, "tai_shioyaki", 240, 12),   # (the animals lay and give by themselves: D97)
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),

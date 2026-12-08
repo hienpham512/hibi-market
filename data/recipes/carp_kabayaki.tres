@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"carp_kabayaki"
+workshop = &"grill"
+inputs = {"carp": 1, "soybeans": 1}
+output = &"carp_kabayaki"
+seconds = 240
+unlock_level = 8
+output_count = 1

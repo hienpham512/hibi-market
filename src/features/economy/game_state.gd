@@ -69,6 +69,7 @@ var farm_built: Dictionary = {}       # farm building id -> true (the chicken co
 ## time its product is ready. pen_size: pen id -> its capacity step (0, 1, 2); animals_bought: pen id -> how many bought.
 var animals: Dictionary = {}
 var daily: Dictionary = {}                 # today's tasks (DailyQuests, D97)
+var books_claimed: Dictionary = {}         # "recipes:half" -> true (Books, D98)
 var pets: Dictionary = {}                  # the farm cat and dog (D97): id -> {petted: UTC, gift_day, hearts}
 var pen_size: Dictionary = {}
 var animals_bought: Dictionary = {}
@@ -348,7 +349,7 @@ func to_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
-		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets,
+		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
@@ -410,6 +411,7 @@ func from_dict(d: Dictionary) -> void:
 	pen_size = _ints(d.get("pen_size", {}))
 	daily = d.get("daily", {})
 	pets = d.get("pets", {})
+	books_claimed = d.get("books_claimed", {})
 	animals_bought = _ints(d.get("animals_bought", {}))
 	chapter = int(d.get("chapter", 1))
 	story_seen = d.get("story_seen", [])
