@@ -2189,3 +2189,20 @@ The owner: "for the trees that have fruit, show three times more fruit".
 - The fruit is still named `Fruit*`, shown only when the tree bears in the orchard.
 - The tree lineup takes close shots of the fruit trees.
 - Screenshot: `docs/screenshots/trees/fruit_x3.jpg`.
+
+## D165 — Realistic grass: modelled blades and wild flowers (9 Dec)
+The owner: "I really like this realistic style, apply it to all the other art (buildings, houses, crops, grass,
+water, flowers…)". The order: grass and flowers first (the same idea as the trees), then crops, buildings, water,
+each shown before it goes everywhere.
+- **The ground grass** (`lookdev.gd` `_build_grass`, `REAL_GRASS`) is a tuft of 14 modelled blades instead of the
+  painted tuft on crossed cards:
+  - Each blade is a thin tapering strip curving out from the root, with its own green and now and then a dry one.
+  - Dark at the root, light at the tip.
+  - About 40 triangles a tuft, scattered by the same MultiMesh rules.
+- **Wild flowers** (`_build_wild_flowers`): about one tuft in six gets a clump of three small flowers on thin stems.
+  Each has five petals round a yellow eye, tinted per clump (white, yellow, pink or violet) through the instance's
+  custom colour.
+- **Shader:** `src/world/toon/grass_blades.gdshader` takes vertex colours and keeps the old shader's wind sway and
+  ground-matched light. Vertex alpha marks the petals.
+- **Cost:** the farm is at 1.84M triangles and measured 58 fps.
+- Screenshots: `docs/screenshots/realistic/grass_before_after.jpg` (before | after).

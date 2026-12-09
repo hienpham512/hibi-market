@@ -36,6 +36,8 @@ const SPIRIT_FOX_ANIMAL: String = "res://assets/models/spirit_kitsune_fox_placeh
 const CHIBI_SCALE: float = 0.5
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
+const BLADES_SHADER: Shader = preload("res://src/world/toon/grass_blades.gdshader")
+const REAL_GRASS: bool = true  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
 const GRASS_COUNT: int = 6500
 ## The river (docs/world.md "River street"): the near bank's top edge, the far
@@ -443,14 +445,21 @@ func _place(path: String, at: Vector3, yaw: float) -> Array[Vector3]:
 
 
 func _build_grass() -> void:
-	var tuft := load(GRASS_TUFT.replace(".png", "_soft.png") if ToonMaterials.soft_world else GRASS_TUFT) as Texture2D  # (fine blades: D117)
+	var mesh: ArrayMesh
 	var material := ShaderMaterial.new()
-	material.shader = GRASS_SHADER
-	material.set_shader_parameter(&"tuft", tuft)
-	if ToonMaterials.soft_world:  # (deeper tufts to sit in the soft ground: D115)
-		material.set_shader_parameter(&"tint_a", Color(0.78, 0.8, 0.68))
-		material.set_shader_parameter(&"tint_b", Color(0.58, 0.64, 0.52))
-	var mesh := _crossed_quads(Vector2(0.42, 0.3))
+	if REAL_GRASS:  # (D165: modelled blades, no painted card)
+		material.shader = BLADES_SHADER
+		material.set_shader_parameter(&"tint_a", Color(0.66, 0.74, 0.52))
+		material.set_shader_parameter(&"tint_b", Color(0.5, 0.62, 0.42))
+		mesh = _blade_tuft()
+	else:
+		var tuft := load(GRASS_TUFT.replace(".png", "_soft.png") if ToonMaterials.soft_world else GRASS_TUFT) as Texture2D  # (fine blades: D117)
+		material.shader = GRASS_SHADER
+		material.set_shader_parameter(&"tuft", tuft)
+		if ToonMaterials.soft_world:  # (deeper tufts to sit in the soft ground: D115)
+			material.set_shader_parameter(&"tint_a", Color(0.78, 0.8, 0.68))
+			material.set_shader_parameter(&"tint_b", Color(0.58, 0.64, 0.52))
+		mesh = _crossed_quads(Vector2(0.42, 0.3))
 	mesh.surface_set_material(0, material)
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -483,6 +492,8 @@ func _build_grass() -> void:
 	grass.multimesh = multimesh
 	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grass)
+	if REAL_GRASS:
+		_build_wild_flowers(transforms, material)
 	if ToonMaterials.soft_world and terrain != null:
 		_build_shore(area, no_grass)
 
@@ -547,6 +558,122 @@ func _multimesh(node_name: String, mesh: Mesh, at: Array[Transform3D], shadows: 
 
 
 ## Two quads crossed at 90°, standing on the ground (UV y = 0 at the top).
+## D165: wild flowers among the grass: a clump of three on thin stems at one in eight tufts, white, yellow, pink or
+## violet (the instance's custom colour tints the petals).
+func _build_wild_flowers(spots: Array[Transform3D], material: ShaderMaterial) -> void:
+	var mesh := _flower_clump()
+	mesh.surface_set_material(0, material)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 23
+	var colours: Array[Color] = [Color(0.97, 0.96, 0.92), Color(0.97, 0.96, 0.92), Color(1.0, 0.86, 0.32),
+		Color(0.98, 0.66, 0.78), Color(0.72, 0.6, 0.92)]
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = mesh
+	var picked: Array[Transform3D] = []
+	for t: Transform3D in spots:
+		if rng.randf() < 0.18:
+			picked.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), t.origin + Vector3(rng.randf_range(-0.1, 0.1), 0, rng.randf_range(-0.1, 0.1))))
+	mm.instance_count = picked.size()
+	for i: int in picked.size():
+		mm.set_instance_transform(i, picked[i])
+		mm.set_instance_custom_data(i, colours[rng.randi() % colours.size()])
+	var flowers := MultiMeshInstance3D.new()
+	flowers.name = "WildFlowers"
+	flowers.multimesh = mm
+	flowers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(flowers)
+
+
+## D165: a grass tuft of single blades: ten thin tapering blades curving out from the root, each its own green
+## (now and then a dry one), dark at the root and light at the tip (UV.y: 1 root .. 0 tip, for the sway).
+static func _blade_tuft() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var greens: Array[Color] = [Color(0.22, 0.46, 0.10), Color(0.30, 0.54, 0.12), Color(0.40, 0.62, 0.16), Color(0.18, 0.40, 0.14)]
+	for b: int in 14:
+		var a: float = rng.randf() * TAU
+		var dir := Vector3(cos(a), 0, sin(a))
+		var side := Vector3(-dir.z, 0, dir.x).rotated(Vector3.UP, rng.randf_range(-0.5, 0.5))
+		var root := dir * rng.randf_range(0.0, 0.07)
+		var h: float = rng.randf_range(0.2, 0.42)
+		var lean: float = rng.randf_range(0.04, 0.15)
+		var w: float = rng.randf_range(0.02, 0.032)
+		var base: Color = Color(0.6, 0.58, 0.32) if rng.randf() < 0.08 else greens[rng.randi() % greens.size()]
+		var rows: Array[float] = [0.0, 0.4, 0.75, 1.0]
+		var pts: Array[Vector3] = []
+		for t: float in rows:
+			pts.append(root + dir * lean * t * t + Vector3.UP * h * t)
+		for r: int in 3:
+			var t0: float = rows[r]
+			var t1: float = rows[r + 1]
+			var w0: float = w * pow(1.0 - t0, 0.7)
+			var w1: float = w * pow(1.0 - t1, 0.7)
+			var quad: Array[Vector3] = [pts[r] - side * w0, pts[r] + side * w0, pts[r + 1] + side * w1, pts[r + 1] - side * w1]
+			var ts: Array[float] = [t0, t0, t1, t1]
+			var order: Array[int] = [0, 1, 2, 0, 2, 3]
+			if r == 2:
+				order = [0, 1, 2]  # (the tip: one triangle)
+			for index: int in order:
+				var t: float = ts[index]
+				var c: Color = base * lerpf(0.42, 1.08, t)
+				c.a = 0.0
+				st.set_color(c)
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(0.5, 1.0 - t))
+				st.add_vertex(quad[index])
+	return st.commit()
+
+
+## D165: a clump of three small flowers: a thin stem each and a head of five petals round a yellow eye; petals carry
+## vertex alpha 1 (tinted per flower).
+static func _flower_clump() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	for f: int in 3:
+		var a: float = f * TAU / 3.0 + rng.randf_range(-0.4, 0.4)
+		var root := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.02, 0.07)
+		var h: float = rng.randf_range(0.2, 0.32)
+		var head := root + Vector3(cos(a) * 0.03, h, sin(a) * 0.03)
+		var side := Vector3(-sin(a), 0, cos(a)) * 0.006
+		var stem: Array[Vector3] = [root - side, root + side, head + side, head - side]
+		var sts: Array[float] = [0.0, 0.0, 1.0, 1.0]
+		for index: int in [0, 1, 2, 0, 2, 3]:
+			st.set_color(Color(0.3, 0.48, 0.18, 0.0) * lerpf(0.6, 1.0, sts[index]))
+			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(0.5, 1.0 - sts[index]))
+			st.add_vertex(stem[index])
+		var pr: float = rng.randf_range(0.034, 0.05)
+		var rot: float = rng.randf() * TAU
+		for k: int in 5:
+			var pa: float = rot + k * TAU / 5.0
+			var d := Vector3(cos(pa), 0.25, sin(pa)).normalized()
+			var s := Vector3(-sin(pa), 0, cos(pa)) * pr * 0.42
+			var tip := head + d * pr * 1.6
+			var mid := head + d * pr * 0.9
+			var petal: Array[Vector3] = [head, mid + s, tip, mid - s]
+			for index: int in [0, 1, 2, 0, 2, 3]:
+				var c := Color(1, 1, 1, 1.0) * (0.86 if index == 0 else 1.0)
+				c.a = 1.0
+				st.set_color(c)
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(0.5, 0.0))
+				st.add_vertex(petal[index])
+		var e: float = pr * 0.45
+		var eye: Array[Vector3] = [head + Vector3(-e, 0.004, -e), head + Vector3(e, 0.004, -e), head + Vector3(e, 0.004, e), head + Vector3(-e, 0.004, e)]
+		for index: int in [0, 1, 2, 0, 2, 3]:
+			st.set_color(Color(0.95, 0.72, 0.18, 0.0))
+			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(0.5, 0.0))
+			st.add_vertex(eye[index])
+	return st.commit()
+
+
 static func _crossed_quads(size: Vector2) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
