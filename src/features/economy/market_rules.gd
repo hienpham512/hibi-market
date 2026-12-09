@@ -1545,13 +1545,38 @@ func _buy_sapling(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Trees planted anywhere on the farm (D129, like Hibi Town: "trees can be planted anywhere"): their key is
+## "tree:<x>:<z>" in decimetres; inside the farm's meadow, and this far from any other tree.
+const FREE_TREE_AREA: Rect2 = Rect2(-40.0, -29.0, 80.0, 56.0)
+const FREE_TREE_SPACING: float = 2.0
+
+
+static func free_tree_key(at: Vector3) -> String:
+	return "tree:%d:%d" % [roundi(at.x * 10.0), roundi(at.z * 10.0)]
+
+
+static func free_tree_position(key: String) -> Vector3:
+	var parts: PackedStringArray = key.split(":")
+	if parts.size() != 3:
+		return Vector3.INF
+	return Vector3(float(parts[1]) / 10.0, 0.0, float(parts[2]) / 10.0)
+
+
 func _plant_tree(r: BackendRequest) -> BackendResult:
 	var plot := String(r.payload.get("plot", ""))
 	var tree := String(r.payload.get("tree", ""))
-	if not plot.begins_with("orchard:") or not game.tree_types.has(StringName(tree)):
+	if not (plot.begins_with("orchard:") or plot.begins_with("tree:")) or not game.tree_types.has(StringName(tree)):
 		return _no(&"bad_request")
 	if game.orchard.has(plot):
 		return _no(&"field_busy")
+	if plot.begins_with("tree:"):  # (free ground: in the meadow, room round it)
+		var at: Vector3 = free_tree_position(plot)
+		if at == Vector3.INF or not FREE_TREE_AREA.has_point(Vector2(at.x, at.z)):
+			return _no(&"not_here")
+		for other: String in game.orchard:
+			var o: Vector3 = free_tree_position(other) if other.begins_with("tree:") else Vector3.INF
+			if o != Vector3.INF and Vector2(o.x - at.x, o.z - at.z).length() < FREE_TREE_SPACING:
+				return _no(&"too_close")
 	if int(game.saplings.get(tree, 0)) <= 0:
 		return _no(&"no_saplings")
 	game.saplings[tree] = int(game.saplings[tree]) - 1

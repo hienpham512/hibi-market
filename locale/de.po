@@ -114,8 +114,8 @@ msgstr "(Der Laternenfährmann verneigt sich wortlos. Die Geister sind heimgekeh
 msgid ", "
 msgstr ", "
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "Ein %s-Setzling in der Hand: Klick auf ein leeres Obstbeet."
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "Ein %s-Setzling in der Hand: Klicke auf freies Gras, um ihn zu pflanzen."
 
 msgid "A chicken"
 msgstr "Ein Huhn"
@@ -159,9 +159,6 @@ msgstr "Ein Weg zur Straße wurde angelegt"
 msgid "A random one of a tier:"
 msgstr "Zufällig aus einem Rang:"
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "Ein Setzling wächst im Obstgarten beim Bauernhaus; er trägt Früchte, immer wieder."
-
 msgid "A small one"
 msgstr "Ein kleiner"
 
@@ -173,6 +170,9 @@ msgstr "Wieder ein Süßwarenladen! Ich bin Momo. Ich halte die Regale voll mit 
 
 msgid "A town of friends"
 msgstr "Eine Stadt voller Freunde"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "Hier kann kein Baum wachsen: Wähle freies Gras."
 
 msgid "A visitor"
 msgstr "Ein Besucher"
@@ -2058,6 +2058,9 @@ msgstr "%d Pflanzen säen"
 msgid "Plant 3 crops at the farm"
 msgstr "Säe 3 Pflanzen auf dem Hof"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "Pflanze einen Setzling auf jedes freie Gras des Hofs (oder ein Obstgartenbeet): Er wächst und trägt dann immer wieder Früchte."
+
 msgid "Plaster wall"
 msgstr "Putzmauer"
 
@@ -2864,6 +2867,9 @@ msgstr "Zusammen bedienen sie etwa %d Kunden pro Minute."
 
 msgid "Tomorrow"
 msgstr "Morgen"
+
+msgid "Too close to another tree."
+msgstr "Zu nah an einem anderen Baum."
 
 msgid "Too late: that order ran out."
 msgstr "Zu spät: Die Bestellung ist abgelaufen."

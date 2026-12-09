@@ -114,8 +114,8 @@ msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 msgid ", "
 msgstr "、"
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "手里拿着%s树苗：点击空的果园地块。"
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "手里拿着%s树苗：点击空草地种下。"
 
 msgid "A chicken"
 msgstr "一只鸡"
@@ -159,9 +159,6 @@ msgstr "已为它铺好通往道路的小路"
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "树苗种在农舍旁梯田的果园地块上；结果后会一次又一次再结果。"
-
 msgid "A small one"
 msgstr "钓到一条小的"
 
@@ -173,6 +170,9 @@ msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 
 msgid "A town of friends"
 msgstr "朋友之镇"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "这里不能种树：请选择空草地。"
 
 msgid "A visitor"
 msgstr "一位旅客"
@@ -2058,6 +2058,9 @@ msgstr "种下 %d 株作物"
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "树苗可以种在农场任何空草地（或果园地块）上：长大后会一次又一次结果。"
+
 msgid "Plaster wall"
 msgstr "白灰墙"
 
@@ -2864,6 +2867,9 @@ msgstr "他们合起来每分钟约招待%d位顾客。"
 
 msgid "Tomorrow"
 msgstr "明天"
+
+msgid "Too close to another tree."
+msgstr "离另一棵树太近了。"
 
 msgid "Too late: that order ran out."
 msgstr "太晚了：订单已超时。"

@@ -114,8 +114,8 @@ msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってき
 msgid ", "
 msgstr "、"
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "%sの苗を手に：空いた果樹の区画をクリック。"
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "%sの苗を持っています：草地をクリックして植えましょう。"
 
 msgid "A chicken"
 msgstr "ニワトリ"
@@ -159,9 +159,6 @@ msgstr "道までの小道を敷きました"
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "苗は母屋そばの段々の果樹区画で育ち、実をつけ、何度でも実ります。"
-
 msgid "A small one"
 msgstr "小さいのが釣れた"
 
@@ -173,6 +170,9 @@ msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓
 
 msgid "A town of friends"
 msgstr "仲間の町"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "ここには木を植えられません：空いた草地を選んでください。"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
@@ -2058,6 +2058,9 @@ msgstr "作物を%d個植える"
 msgid "Plant 3 crops at the farm"
 msgstr "畑に作物を3つ植える"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "苗は農場の空いた草地（または果樹園の区画）ならどこにでも植えられます：育つと何度も実をつけます。"
+
 msgid "Plaster wall"
 msgstr "漆喰の塀"
 
@@ -2864,6 +2867,9 @@ msgstr "みんなで1分に約%d人を接客します。"
 
 msgid "Tomorrow"
 msgstr "明日"
+
+msgid "Too close to another tree."
+msgstr "ほかの木に近すぎます。"
 
 msgid "Too late: that order ran out."
 msgstr "間に合いませんでした。注文は時間切れです。"

@@ -114,8 +114,8 @@ msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồ
 msgid ", "
 msgstr ", "
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "Đang cầm cây giống %s: bấm vào ô vườn cây trống."
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "Đang cầm cây giống %s: bấm vào bãi cỏ trống để trồng."
 
 msgid "A chicken"
 msgstr "Một con gà"
@@ -159,9 +159,6 @@ msgstr "Đã lát lối đi ra tới đường"
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "Cây giống mọc ở vườn cây cạnh nhà; ra quả rồi lại ra quả mãi."
-
 msgid "A small one"
 msgstr "Con nhỏ"
 
@@ -173,6 +170,9 @@ msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ 
 
 msgid "A town of friends"
 msgstr "Thị trấn bạn bè"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "Cây không mọc được ở đây: hãy chọn bãi cỏ trống."
 
 msgid "A visitor"
 msgstr "Một vị khách"
@@ -2058,6 +2058,9 @@ msgstr "Gieo %d cây trồng"
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "Trồng cây giống trên bất kỳ bãi cỏ trống nào của nông trại (hoặc ô vườn cây): cây lớn lên rồi ra quả hết lần này đến lần khác."
+
 msgid "Plaster wall"
 msgstr "Tường vữa"
 
@@ -2864,6 +2867,9 @@ msgstr "Cùng nhau họ phục vụ khoảng %d khách mỗi phút."
 
 msgid "Tomorrow"
 msgstr "Ngày mai"
+
+msgid "Too close to another tree."
+msgstr "Quá gần một cây khác."
 
 msgid "Too late: that order ran out."
 msgstr "Muộn rồi: đơn đã hết giờ."

@@ -114,8 +114,8 @@ msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아�
 msgid ", "
 msgstr ", "
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "%s 묘목을 들었어요: 빈 과수원 자리를 클릭해요."
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "%s 묘목을 들고 있어요: 빈 풀밭을 클릭해 심으세요."
 
 msgid "A chicken"
 msgstr "닭 한 마리"
@@ -159,9 +159,6 @@ msgstr "길까지 이어지는 길을 깔았어요"
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "묘목은 농가 옆 계단밭 과수원에서 자라 열매를 맺고, 계속 다시 맺어요."
-
 msgid "A small one"
 msgstr "작은 녀석이에요"
 
@@ -173,6 +170,9 @@ msgstr "과자 가게가 다시 생겼어요! 저는 모모예요. 당신의 과
 
 msgid "A town of friends"
 msgstr "친구들의 마을"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "여기에는 나무를 심을 수 없어요: 빈 풀밭을 고르세요."
 
 msgid "A visitor"
 msgstr "방문객"
@@ -2058,6 +2058,9 @@ msgstr "작물 %d개 심기"
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "묘목은 농장의 빈 풀밭(또는 과수원 칸) 어디에나 심을 수 있어요: 자라면 계속 열매를 맺어요."
+
 msgid "Plaster wall"
 msgstr "회벽 담"
 
@@ -2864,6 +2867,9 @@ msgstr "함께 1분에 약 %d명을 응대해요."
 
 msgid "Tomorrow"
 msgstr "내일"
+
+msgid "Too close to another tree."
+msgstr "다른 나무와 너무 가까워요."
 
 msgid "Too late: that order ran out."
 msgstr "늦었어요: 주문 시간이 끝났어요."

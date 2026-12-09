@@ -1667,3 +1667,20 @@ X-braced doors.
   - A cleated ramp up to the door, round straw-basket nests with an egg, a sack of rice, greenery.
 - Both use `softened()` and `greenery()` (now sized per building) from `world_objects.py`.
 - Screenshots: `docs/screenshots/animals/`.
+
+## D129 — Trees planted anywhere on the farm (9 Dec)
+The owner: "trees can be planted anywhere, like Hibi Town".
+- **Rules** (`MarketRules._plant_tree`): besides the orchard plots, a sapling can be planted on free ground.
+  - Its key is `tree:<x>:<z>` in decimetres (`free_tree_key` / `free_tree_position`).
+  - It must be inside the farm's meadow (`FREE_TREE_AREA`) and at least 2 m from another tree. The refusals are
+    `not_here` and `too_close`.
+  - It bears like an orchard tree (the same `orchard` dictionary and timers), so saves need no change.
+- **Planting:** with a sapling in hand, clicking open grass plants it. The game first checks the spot isn't water,
+  near a building, on a field, paddy or orchard plot, by a tree or on a path (`free_ground`); otherwise a toast says
+  why.
+- **Growing:** the trees grow in Hibi Town's three stages (50%, 75%, then full size), keep their own mossy mound and
+  show their fruit's picture when they bear.
+- **Tapping a tree:** a ripe one is picked; otherwise a bubble shows its time.
+- **The orchard helper** picks these trees first.
+- The store's note and the toast now say "click open grass".
+- Tests: `test_trees_planted_anywhere`. Screenshot: `docs/screenshots/trees/planted_anywhere.png`.

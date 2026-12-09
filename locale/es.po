@@ -114,8 +114,8 @@ msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus
 msgid ", "
 msgstr ", "
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "Un plantón de %s en la mano: haz clic en una parcela vacía del huerto."
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "Tienes un plantón de %s: haz clic en hierba libre para plantarlo."
 
 msgid "A chicken"
 msgstr "Una gallina"
@@ -159,9 +159,6 @@ msgstr "Se ha trazado un camino hasta la calle"
 msgid "A random one of a tier:"
 msgstr "Uno al azar de un rango:"
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "Un plantón crece en el huerto junto a la casa; da fruta una y otra vez."
-
 msgid "A small one"
 msgstr "Uno pequeño"
 
@@ -173,6 +170,9 @@ msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes lleno
 
 msgid "A town of friends"
 msgstr "Un pueblo de amigos"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "Aquí no puede crecer un árbol: elige hierba libre."
 
 msgid "A visitor"
 msgstr "Un visitante"
@@ -2058,6 +2058,9 @@ msgstr "Plantar %d cultivos"
 msgid "Plant 3 crops at the farm"
 msgstr "Planta 3 cultivos en la granja"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "Planta un plantón en cualquier hierba libre de la granja (o una parcela del huerto): crece y luego da fruta una y otra vez."
+
 msgid "Plaster wall"
 msgstr "Muro de yeso"
 
@@ -2864,6 +2867,9 @@ msgstr "Juntos atienden unos %d clientes por minuto."
 
 msgid "Tomorrow"
 msgstr "Mañana"
+
+msgid "Too close to another tree."
+msgstr "Demasiado cerca de otro árbol."
 
 msgid "Too late: that order ran out."
 msgstr "Demasiado tarde: el pedido caducó."

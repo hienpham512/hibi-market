@@ -53,6 +53,31 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
 	await _wait(1.2)
 	await _shot("f3b_workshops_%s" % tag)
+	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)
+		for t: String in ["persimmon", "mikan", "ume"]:
+			if game.tree_types.has(StringName(t)):
+				game.saplings[t] = 3
+		var spots: Array[Vector3] = [Vector3(-5.5, 0, -6.0), Vector3(-2.8, 0, -5.0), Vector3(-0.3, 0, -6.5), Vector3(-4.6, 0, -1.8), Vector3(-1.6, 0, -2.0)]
+		var kinds: Array[String] = ["persimmon", "mikan", "ume", "persimmon", "mikan"]
+		var planted: int = 0
+		for i: int in spots.size():
+			places.play.hold("sapling:" + kinds[i])
+			_log("spot %s: %s" % [spots[i], places.play.free_ground(farm, spots[i])])
+			var before: int = game.orchard.size()
+			await places.play._plant_free(farm, spots[i])
+			planted += game.orchard.size() - before
+			clock.advance(int((game.tree_types[StringName(kinds[i])] as TreeData).first_seconds * 0.3))
+		_log("planted %d of %d on open grass" % [planted, spots.size()])
+		places.play._show_orchard(farm)
+		await _view(farm, Vector3(-3, 0, -4), 0.16, 0)
+		await _wait(1.0)
+		await _shot("p_planted_stages")
+		clock.advance(3600)
+		places.play._show_orchard(farm)
+		await _wait(1.0)
+		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--trees"):  # (D126: the trees close, their limbs into the leaves)
 		var spots: Array = [[Vector3(-36, 0, 18), "sakura"], [Vector3(-2, 0, -25), "maple"], [Vector3(2, 0, 18), "small_round"],
 			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"]]

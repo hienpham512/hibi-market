@@ -758,6 +758,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			click_animal(p, String(a[0]), int(a[1]))
 			return
 	var hit: Dictionary = p.pick_at(point, true)
+	if p is FarmBase and point != Vector3.INF:  # (trees on free ground, D129: tap one; plant a sapling in hand on grass)
+		var tree_key: String = free_tree_at(point)
+		if not tree_key.is_empty():
+			open_free_tree(p, tree_key)
+			return
+		if held.begins_with("sapling:") and (hit.is_empty() or String(hit.get("type", "")) == "ground"):
+			hud.bubble.close()
+			_plant_free(p, point)
+			return
 	hud.bubble.close()
 	if hit.is_empty():
 		hud.panel.hide_panel()
@@ -858,6 +867,10 @@ func _reason(error: StringName) -> String:
 			return tr("All order slots are full: deliver one first.")
 		&"order_ran_out":
 			return tr("Too late: that order ran out.")
+		&"too_close":
+			return tr("Too close to another tree.")
+		&"not_here":
+			return tr("A tree can't grow here: choose open grass.")
 	return tr("Not possible right now.")
 
 
@@ -3483,6 +3496,138 @@ func open_orchard(p: PlaceBase, index: int) -> void:
 				_pick(p, index), true, "+%d" % t.fruit_count, &"primary", 52.0, true))
 
 
+## The planted tree on free ground nearest the point (within a tree's reach), or "".
+func free_tree_at(point: Vector3) -> String:
+	var best: String = ""
+	var best_d: float = 1.4
+	for key: String in game.orchard:
+		if not key.begins_with("tree:"):
+			continue
+		var at: Vector3 = MarketRules.free_tree_position(key)
+		var d: float = Vector2(at.x - point.x, at.z - point.z).length()
+		if d < best_d:
+			best_d = d
+			best = key
+	return best
+
+
+## Why a tree can't be planted at a point of the farm (&"" when it can): not on water, a building, a field or a path.
+func free_ground(p: PlaceBase, point: Vector3) -> StringName:
+	if p.terrain != null and p.terrain.height(point.x, point.z) < -0.25:
+		return &"not_here"
+	for slot: BuildingSlot in p.layout.buildings:
+		if Vector2(slot.position.x - point.x, slot.position.z - point.z).length() < 3.8:
+			return &"not_here"
+	for piece: PlacePiece in p.layout.pieces:
+		var reach: float = 2.6 if piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD, PlacePiece.Kind.WHEEL] \
+			else (1.6 if piece.kind == PlacePiece.Kind.TREE else 1.0)
+		if Vector2(piece.position.x - point.x, piece.position.z - point.z).length() < reach:
+			return &"not_here"
+	var pts: PackedVector2Array = p.layout.walk_points
+	var links: PackedInt32Array = p.layout.walk_links
+	for i: int in range(0, links.size() - 1, 2):
+		var a: Vector2 = pts[links[i]]
+		var b: Vector2 = pts[links[i + 1]]
+		if Geometry2D.get_closest_point_to_segment(Vector2(point.x, point.z), a, b).distance_to(Vector2(point.x, point.z)) < 1.5:
+			return &"not_here"
+	return &""
+
+
+func _plant_free(p: PlaceBase, point: Vector3) -> void:
+	var tree: String = held.trim_prefix("sapling:")
+	var why: StringName = free_ground(p, point)
+	if why != &"":
+		hud.toast(_reason(why))
+		return
+	var r: BackendResult = await ask(&"plant_tree", {"plot": MarketRules.free_tree_key(point), "tree": tree})
+	if r.accepted:
+		_sound(&"knock")
+		_show_orchard(p)
+		if int(game.saplings.get(tree, 0)) <= 0 and held.begins_with("sapling:"):
+			empty_hands()
+
+
+## A tree on free ground: its fruit to pick, or how long it has left.
+func open_free_tree(p: PlaceBase, key: String) -> void:
+	var holder: Node3D = _free_tree_node(p, key)
+	if holder == null:
+		return
+	if MarketRules.fruit_progress(game, key) >= 1.0:
+		_pick_key(p, key, holder.position + Vector3(0, 2.2, 0))
+		return
+	hud.bubble.open(holder.position + Vector3(0, 2.4, 0), p.camera, func(b: ActionBubble) -> void:
+		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
+		b.header(String(t.fruit), tr(t.display_name))
+		var g: float = MarketRules.fruit_progress(game, key)
+		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
+		var total: float = float(t.regrow_seconds if picked else t.first_seconds)
+		b.progress(g, _time(int(ceil((1.0 - g) * total)))))
+
+
+func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
+	var r: BackendResult = await ask(&"pick_fruit", {"plot": key})
+	if not r.accepted:
+		return
+	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
+	_sound(&"pop")
+	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
+	_show_orchard(p)
+
+
+## The holder node of a tree on free ground (made on first need), under the farm's "FreeTrees".
+func _free_tree_node(p: PlaceBase, key: String) -> Node3D:
+	var box: Node3D = p.get_node_or_null("FreeTrees") as Node3D
+	if box == null:
+		box = Node3D.new()
+		box.name = "FreeTrees"
+		p.add_child(box)
+	var node_name: String = key.replace(":", "_").replace("-", "m")
+	var holder: Node3D = box.get_node_or_null(node_name) as Node3D
+	if holder == null and game.orchard.has(key):
+		holder = Node3D.new()
+		holder.name = node_name
+		var at: Vector3 = MarketRules.free_tree_position(key)
+		at.y = p.terrain.height(at.x, at.z) if p.terrain != null else 0.0
+		holder.position = at
+		holder.rotation.y = float(hash(key) % 628) / 100.0
+		box.add_child(holder)
+	return holder
+
+
+## A tree in its holder: the right model, its size as it grows (a sapling to full size before its first fruit), its
+## fruit and the fruit's picture when it bears (D89; free ground too, D129).
+func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
+	var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
+	if t == null:
+		return
+	var tree_node := holder.get_node_or_null("Tree") as Node3D
+	if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
+		if tree_node != null:
+			tree_node.queue_free()
+		var scene := load(t.model) as PackedScene
+		if scene == null:
+			return
+		tree_node = scene.instantiate() as Node3D
+		tree_node.name = "Tree"
+		tree_node.set_meta(&"tree", String(t.id))
+		holder.add_child(tree_node)
+		ToonMaterials.apply(tree_node)
+		if hide_foot:
+			for foot: Node in tree_node.find_children("Foot*", "", true, false):  # (the plot is its foot)
+				(foot as Node3D).visible = false
+	var g: float = MarketRules.fruit_progress(game, key)
+	var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
+	var size: float = 1.0 if picked else (0.5 if g < 0.34 else (0.75 if g < 0.67 else 1.0))  # (Hibi Town's three stages)
+	tree_node.scale = Vector3.ONE * size
+	var bears: bool = g >= 1.0
+	for part: Node in tree_node.find_children("*", "Node3D", true, false):
+		var n := String(part.name)
+		if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
+			(part as Node3D).visible = bears
+	_marker(holder, String(t.fruit) if bears else "", 3.4 * size, "", false, true)
+
+
 func _sorted_trees() -> Array[TreeData]:
 	var out: Array[TreeData] = []
 	for t: TreeData in game.tree_types.values():
@@ -3552,36 +3697,29 @@ func _show_orchard(p: PlaceBase) -> void:
 		if piece.kind != PlacePiece.Kind.ORCHARD:
 			continue
 		var key := orchard_key(i)
-		var tree_node := node.get_node_or_null("Tree") as Node3D
 		if not game.orchard.has(key):
-			if tree_node != null:
-				tree_node.queue_free()
+			var gone := node.get_node_or_null("Tree") as Node3D
+			if gone != null:
+				gone.queue_free()
 			_marker(node, "", 0.0, "")
 			continue
-		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
-		if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
-			if tree_node != null:
-				tree_node.queue_free()
-			var scene := load(t.model) as PackedScene
-			if scene == null:
-				continue
-			tree_node = scene.instantiate() as Node3D
-			tree_node.name = "Tree"
-			tree_node.set_meta(&"tree", String(t.id))
-			node.add_child(tree_node)
-			ToonMaterials.apply(tree_node)
-			for foot: Node in tree_node.find_children("Foot*", "", true, false):  # (the plot is its foot)
-				(foot as Node3D).visible = false
-		var g: float = MarketRules.fruit_progress(game, key)
-		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
-		var size: float = 1.0 if picked else lerpf(0.35, 1.0, clampf(g, 0.0, 1.0))
-		tree_node.scale = Vector3.ONE * size
-		var bears: bool = g >= 1.0
-		for part: Node in tree_node.find_children("*", "Node3D", true, false):
-			var n := String(part.name)
-			if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
-				(part as Node3D).visible = bears
-		_marker(node, String(t.fruit) if bears else "", 3.4 * size, "", false, true)
+		_grow_tree(node, key, true)
+	if p is FarmBase:  # (the trees on free ground, D129; their own mound shows)
+		for key: String in game.orchard:
+			if key.begins_with("tree:"):
+				var holder: Node3D = _free_tree_node(p, key)
+				if holder != null:
+					_grow_tree(holder, key, false)
+		var box: Node3D = p.get_node_or_null("FreeTrees") as Node3D
+		if box != null:
+			for child: Node in box.get_children():
+				var key: String = _free_key_of(String(child.name))
+				if not game.orchard.has(key):
+					child.queue_free()
+
+
+static func _free_key_of(node_name: String) -> String:
+	return node_name.replace("m", "-").replace("_", ":")
 
 
 func _store_trees(w: CatalogWindow) -> void:
@@ -3591,7 +3729,7 @@ func _store_trees(w: CatalogWindow) -> void:
 		var tree: TreeData = t
 		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
 			not locked and game.coins >= t.sapling_cost, func() -> void: _buy_sapling(tree))
-	w.note(tr("A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."))
+	w.note(tr("Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."))
 
 
 func _buy_sapling(t: TreeData) -> void:
@@ -3601,7 +3739,7 @@ func _buy_sapling(t: TreeData) -> void:
 	_sound(&"coin")
 	close_window()
 	hold("sapling:" + String(t.id))
-	hud.toast(tr("A %s sapling in hand: click an empty orchard plot.") % tr(t.display_name))
+	hud.toast(tr("A %s sapling in hand: click open grass to plant it.") % tr(t.display_name))
 
 
 func _storehouse_upgrade(w: CatalogWindow) -> void:
@@ -3726,6 +3864,12 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r2.accepted:
 						return
 		"orchard":
+			for key: String in game.orchard.keys():  # (the trees on free ground first, D129)
+				if key.begins_with("tree:") and MarketRules.fruit_progress(game, key) >= 1.0:
+					var rf: BackendResult = await _staff_ask(&"pick_fruit", {"plot": key}, who)
+					if rf.accepted:
+						_staff_float(farm, MarketRules.free_tree_position(key) + Vector3(0, 2, 0), "+%d" % int(rf.data.count))
+						return
 			for i: int in farm.layout.pieces.size():
 				if farm.layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and MarketRules.fruit_progress(game, orchard_key(i)) >= 1.0:
 					var r: BackendResult = await _staff_ask(&"pick_fruit", {"plot": orchard_key(i)}, who)

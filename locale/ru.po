@@ -114,8 +114,8 @@ msgstr "(Фонарный перевозчик молча кланяется. Д
 msgid ", "
 msgstr ", "
 
-msgid "A %s sapling in hand: click an empty orchard plot."
-msgstr "Саженец (%s) в руке: нажмите на пустой участок сада."
+msgid "A %s sapling in hand: click open grass to plant it."
+msgstr "Саженец (%s) в руках: нажмите на свободную траву, чтобы посадить."
 
 msgid "A chicken"
 msgstr "Курица"
@@ -159,9 +159,6 @@ msgstr "К нему проложена тропинка до дороги"
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
-msgid "A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."
-msgstr "Саженец растёт в саду у дома; он плодоносит снова и снова."
-
 msgid "A small one"
 msgstr "Маленькая"
 
@@ -173,6 +170,9 @@ msgstr "Снова кондитерская! Я Момо. Полки всегд�
 
 msgid "A town of friends"
 msgstr "Город друзей"
+
+msgid "A tree can't grow here: choose open grass."
+msgstr "Здесь дерево не вырастет: выберите свободную траву."
 
 msgid "A visitor"
 msgstr "Гость"
@@ -2058,6 +2058,9 @@ msgstr "Посадить культур: %d"
 msgid "Plant 3 crops at the farm"
 msgstr "Посадите 3 растения на ферме"
 
+msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
+msgstr "Сажайте саженец на любую свободную траву фермы (или участок сада): он вырастет и будет плодоносить снова и снова."
+
 msgid "Plaster wall"
 msgstr "Оштукатуренная стена"
 
@@ -2864,6 +2867,9 @@ msgstr "Вместе они обслуживают около %d покупат�
 
 msgid "Tomorrow"
 msgstr "Завтра"
+
+msgid "Too close to another tree."
+msgstr "Слишком близко к другому дереву."
 
 msgid "Too late: that order ran out."
 msgstr "Поздно: заказ истёк."
