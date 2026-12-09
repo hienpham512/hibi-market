@@ -1118,28 +1118,28 @@ yaw_degrees = 0.0
 script = ExtResource("s_piece")
 model = ExtResource("65_m")
 kind = 7
-position = Vector3(6.5, 0, -8.0)
+position = Vector3(5.05, 0, -4.15)
 yaw_degrees = 0.0
 
 [sub_resource type="Resource" id="piece_130"]
 script = ExtResource("s_piece")
 model = ExtResource("65_m")
 kind = 7
-position = Vector3(6.5, 0, -5.2)
+position = Vector3(7.95, 0, -4.15)
 yaw_degrees = 0.0
 
 [sub_resource type="Resource" id="piece_131"]
 script = ExtResource("s_piece")
 model = ExtResource("65_m")
 kind = 7
-position = Vector3(6.5, 0, -2.4)
+position = Vector3(5.05, 0, -2.25)
 yaw_degrees = 0.0
 
 [sub_resource type="Resource" id="piece_132"]
 script = ExtResource("s_piece")
 model = ExtResource("65_m")
 kind = 7
-position = Vector3(6.5, 0, 0.4)
+position = Vector3(7.95, 0, -2.25)
 yaw_degrees = 0.0
 
 [sub_resource type="Resource" id="piece_133"]

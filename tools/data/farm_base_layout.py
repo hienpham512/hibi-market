@@ -41,7 +41,7 @@ FIELD_COLS = [round(-30.5 + c * 1.42, 2) for c in range(10)]  # (D154: small 1.2
 FIELD_ROWS = [round(-7.6 + r * 1.42, 2) for r in range(5)]
 PLOT = M + "field_plot_small.glb"
 FIELD_CELLS = [(cx, rz) for cx in FIELD_COLS for rz in FIELD_ROWS]  # (column by column: the opening order)
-PADDIES = [(6.5, z) for z in (-8.0, -5.2, -2.4, 0.4)]
+PADDIES = [(5.05, -4.15), (7.95, -4.15), (5.05, -2.25), (7.95, -2.25)]  # (D155: one block, bank to bank, not a column with gaps)
 COOP_PEN = (17.5, -12.5, 9.0, 6.0)    # x, z, width, depth (the paddock in front of the coop)
 BARN_PEN = (19.0, 6.5, 12.0, 7.0)
 

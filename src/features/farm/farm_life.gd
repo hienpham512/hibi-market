@@ -152,8 +152,8 @@ func spots_for(round_name: String) -> Array[Dictionary]:
 				out.append({"go": p.position + Vector3(rng.randf_range(-0.8, 0.8), 0, 1.25), "face": p.position, "act": &"work"})
 		"paddies":
 			for p: PlacePiece in layout.pieces_of(PlacePiece.Kind.PADDY):
-				for dx: float in [-1.8, 1.8]:
-					out.append({"go": p.position + Vector3(dx, 0, 0.2), "face": p.position, "act": &"work"})
+				for dz: float in [-1.05, 1.05]:  # (on the banks in front and behind: the paddies share their side banks, D155)
+					out.append({"go": p.position + Vector3(0.3, 0, dz), "face": p.position, "act": &"work"})
 		"trees":
 			for p: PlacePiece in layout.pieces_of(PlacePiece.Kind.TREE):
 				out.append({"go": p.position + Vector3(0.9, 0, 1.0), "face": p.position + Vector3(0, 1.5, 0), "act": &"look"})

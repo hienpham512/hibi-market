@@ -2034,3 +2034,11 @@ small, so it looks full".
 
 - Ripe sparkles and the overgrown-land thicket are sized for the small plot.
 - Screenshots: `docs/screenshots/hibi_farm/small_plots_filled.png`, `small_plots_field.png`.
+
+## D155 — The rice paddies in one block (9 Dec)
+The owner: "why are the rice plots separated?". They stood in a column 2.8 m apart (each 2 m deep), with gaps
+between. They are now one 2 × 2 block, bank to bank (`PADDIES` in `farm_base_layout.py`), like real paddies sharing
+their banks.
+- Only their positions changed (saves keep their indices).
+- Ume works them from the front and back banks.
+- Screenshot: `docs/screenshots/hibi_farm/paddies_joined.png`.
