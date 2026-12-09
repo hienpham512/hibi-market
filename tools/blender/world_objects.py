@@ -251,10 +251,23 @@ def straw_roof(kt, name, width, depth, rise, loc, overhang=0.3, thickness=0.22):
         tilt = -side * s
         centre = ridge + down * (length / 2)
         k.box(name + "Thatch", (width + overhang * 2, length, thickness), tuple(centre), kt.straw[1], bevel=0.08, rot=(tilt, 0, 0), segments=3)
-        for f in (0.35, 0.7):  # a few bundles' edges, a shade darker
-            at = ridge + down * (length * f) + Vector((0, side * math.sin(s), math.cos(s))) * (thickness / 2)
-            k.box(name + "Band", (width + overhang * 2 + 0.02, 0.06, 0.03), tuple(at), kt.straw[0], bevel=0.015, rot=(tilt, 0, 0), segments=1)
+        normal = Vector((0, side * math.sin(s), math.cos(s)))
+        courses = 6  # (D119: layered courses of straw, each lapping the one below, in three tones)
+        for i in range(courses):
+            f = 0.08 + 0.84 * i / courses
+            at = ridge + down * (length * f) + normal * (thickness / 2 + 0.025 - 0.003 * i)
+            k.box(name + "Course", (width + overhang * 2 + 0.01, length / courses + 0.05, 0.06), tuple(at), kt.straw[(i * 2) % 3],
+                  bevel=0.03, rot=(tilt, 0, 0), segments=2)
+        cut = ridge + down * (length - 0.04)  # (the thick cut edge at the eave, darker)
+        k.box(name + "StrawCut", (width + overhang * 2 + 0.04, 0.1, thickness + 0.05), tuple(cut), k.mat("StrawCut", (0.58, 0.47, 0.30)),
+              bevel=0.03, rot=(tilt, 0, 0), segments=1)
     k.cyl(name + "Ridge", 0.13, width + overhang * 2 + 0.1, (loc[0], loc[1], ridge.z + thickness * 0.4), k.mat("StrawDark", STRAW_DARK), verts=10, rot=(0, math.pi / 2, 0))
+    k.blob(name + "RidgeMoss", ((width + overhang * 2) * 0.42, 0.2, 0.08), (loc[0], loc[1], ridge.z + thickness * 0.4 + 0.12),
+           k.mat("Moss", (0.40, 0.48, 0.26)), subdiv=1)
+    for i in range(4):  # (ferns and grass seeded on the old ridge)
+        x = loc[0] + (-0.45 + 0.3 * i) * width + kt.rnd.uniform(-0.1, 0.1)
+        k.crossed_card(name + "RidgeFern", "fern_a" if i % 2 else "grass_tuft", (0.45, 0.36), (x, loc[1], ridge.z + thickness * 0.4 + 0.08),
+                       yaw=kt.rnd.uniform(0, 3))
     for x in (-0.6, 0.0, 0.6):
         k.cyl(name + "RidgeTie", 0.15, 0.06, (loc[0] + x * width / 2, loc[1], ridge.z + thickness * 0.4), kt.dark, verts=10, rot=(0, math.pi / 2, 0))
 

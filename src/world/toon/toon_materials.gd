@@ -121,7 +121,7 @@ static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.resource_name = "Soft_" + look.base
 	material.shader = SOFT_SHADER
-	var grade: Color = Color(0.84, 0.8, 0.74) if fam == "straw" else (Color(0.42, 0.55, 0.52) if fam == "water" else Color.WHITE)  # (thatch: less glaring; still water: deep and glossy)
+	var grade: Color = Color(0.70, 0.63, 0.54) if fam == "straw" else (Color(0.42, 0.55, 0.52) if fam == "water" else Color.WHITE)  # (thatch: less glaring; still water: deep and glossy)
 	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
 	var tex: String = "plain" if fam == "food" or fam == "water" else fam
 	material.set_shader_parameter(&"detail_map", load(DETAIL_DIR + tex + "_detail.png"))

@@ -1477,3 +1477,23 @@ Screenshots: `docs/screenshots/soft_style/ground_water/`.
 
 Screenshots: `docs/screenshots/soft_style/farm/`; before/after in `compare/`. The "before" pictures already include
 the new greenery: they compare the look, not the layout.
+
+## D119 — Bridges cross the water; aged layered thatch (9 Dec)
+The owner: "why does no bridge cross the river?"
+- **The cause:** the bridge models are long along their X axis, but a bridge piece's footprint is long along the
+  grid's Z (2 × 4 or 2 × 5 cells, its ends on the banks). Every placed bridge, the old bridge of a new game included,
+  was drawn a quarter turn off its footprint, along the water.
+  - The fix: `MarketWorld.model_yaw(d, turn)` turns a bridge's model a quarter more, both placed and as the build
+    ghost.
+  - The farm's stone bridge was placed at yaw 90; it's now 0, across the stream. Grass no longer grows on the farm's
+    bridges.
+  - The town layout's own bridges (`market_town.py`) were already right.
+- **Thatch** (`world_objects.straw_roof`, used by the farmhouse, the farm workshops, the thatched stalls and the dango
+  shop):
+  - six lapping courses of straw in three tones;
+  - a thick, darker cut edge at the eave;
+  - a mossy ridge with ferns and grass seeded on it.
+  - In the soft style straw is graded to an aged grey-brown.
+  - Rebuilt: the farmhouse, all 24 workshop models, the 36 stall models and the dango shop.
+
+Screenshots: `docs/screenshots/soft_style/bridges_thatch/`.
