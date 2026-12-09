@@ -1589,21 +1589,20 @@ Choices (the owner, by question):
 
 Screenshots: `docs/screenshots/factories/`.
 
-**Factory designs (D123, part 2):**
-- Each factory has its own roof at levels 2–3:
-  - Tiles in its own colour: the sweets kitchen slate, the tofu press grey, the grill black, the sushi bench teal,
-    the noodle stall green.
-  - The tea roaster is thatched; the feed mill and the smokehouse have wooden board roofs.
-- Each also has one big signature piece on its right (the side the farm camera sees), which grows with its level.
-  See `workshop_signature` in `tools/blender/world_objects.py`:
+**Factory designs (D123, part 2, redone).** The owner: "they don't all need to look like a house; they can be
+outdoor. Check Hibi Town's farm and mirror it." In Hibi Town each building's shape is its product: a windmill on the
+feed mill, a loaf for the bakery's roof, a pier for the fish pond. Ours follow that, with three looks each that
+grow (`FACTORY_BUILDERS` in `tools/blender/world_objects.py`):
 
-  | Factory | Signature |
-  | --- | --- |
-  | Sweets kitchen | a tower of bamboo steamers on a hearth, and a mochi usu with its mallet |
-  | Tea roaster | drying racks of tea leaves, and a tea jar |
-  | Tofu press | a lever press with a stone weight, and barrels |
-  | Feed mill | millstones with a crank, and sacks |
-  | Grill | a charcoal grill with skewers, a smoke hood, a chimney and red lanterns |
-  | Sushi bench | a pole of fish banners |
-  | Noodle stall | a curtain of drying noodles, and a broth cauldron |
-  | Smokehouse | a smoke tower with fish hung before it |
+| Factory | Kind | Look, levels 1 → 3 |
+| --- | --- | --- |
+| Sweets kitchen | house | A wagashi house with a **giant dango skewer** on its ridge (its "loaf roof"): a straw shed, then a plank house, then a plaster house with a sakura-pink tiled roof. A steamer tower and a mochi usu beside it. |
+| Feed mill | house | A mill hut with a **water wheel** on its side over a water race (its "windmill"); the wheel grows each level. Millstones and sacks inside. |
+| Tea roaster | outdoor | A terrace: a roasting stove under a cloth, then a board pavilion, then a thatched one. Drying racks and clipped tea bushes behind. |
+| Tofu press | outdoor | A lever press with a stone weight, soaking tubs and a tofu tank; a well from level 2, roofed at 3. |
+| Grill | outdoor | A robata hearth with fish on skewers over the coals, a red lantern and a bench; an awning at 2, a chimney at 3. |
+| Sushi bench | outdoor | A cypress counter under a red parasol, then a red cloth roof; an ice box, stools, and koi banners from level 2. |
+| Noodle stall | outdoor | A yatai cart with its own roof and pot, plus a rack of drying noodles per level and a bench. |
+| Smokehouse | outdoor | A smoke tower that grows each level (on a stone base at 3), with fish hung on poles before it and a log stack. |
+
+Outdoor factories stand on a packed-earth yard: edged with stones from level 2, with a lantern post at level 3.
