@@ -36,7 +36,7 @@ BARK_DARK = (0.38, 0.27, 0.23)
 PEBBLE = (0.74, 0.71, 0.66)
 
 # Crown palettes, sRGB: (deep shade underneath, leaf, light, sun on top).
-GREEN = ((0.12, 0.30, 0.24), (0.24, 0.52, 0.24), (0.56, 0.78, 0.26), (0.92, 0.95, 0.42))  # (D142: the owner's tree ref)
+GREEN = ((0.08, 0.22, 0.17), (0.17, 0.40, 0.20), (0.36, 0.62, 0.20), (0.84, 0.90, 0.34))  # (D157: deeper; the yellow only on the lit tops)
 DEEP_GREEN = ((0.10, 0.27, 0.27), (0.17, 0.42, 0.25), (0.37, 0.61, 0.28), (0.72, 0.85, 0.40))
 PINE = ((0.12, 0.30, 0.30), (0.22, 0.46, 0.30), (0.42, 0.64, 0.32), (0.70, 0.84, 0.42))
 SAKURA = ((0.80, 0.52, 0.64), (0.93, 0.64, 0.76), (0.99, 0.81, 0.87), (1.0, 0.95, 0.95))
@@ -175,11 +175,30 @@ class Crown:
         card_mat = leaf_card_mat(self.tex)
         if TRUNK:
             self._limbs(rnd)
+        self._split(rnd)  # (D157: each big clump a cluster of smaller ones, after the limbs grew into the big ones)
         for i, (c, r, flat, up) in enumerate(self.clumps):
             jitter = rnd.uniform(-0.06, 0.06)
             if self.bodies:
                 self._body(f"{name}Body{i}", c, r, flat, body_mat, rnd, zmin, zmax, jitter)
             self._cards(f"{name}Cards{i}", c, r, flat, up, card_mat, rnd, zmin, zmax, jitter)
+
+    def _split(self, rnd):
+        """D157, the owner's tree reference: a crown is a cluster of many small rounded clumps with little gaps (the
+        branches showing between), not a few big ones. Each big clump becomes a smaller centre and three or four
+        satellites round its upper half."""
+        out = []
+        for (c, r, flat, up) in self.clumps:
+            if min(r.x, r.y) < 0.42:
+                out.append((c, r, flat, up))
+                continue
+            out.append((c, r * 0.6, flat, up))
+            n = 4 if min(r.x, r.y) > 0.65 else 3
+            for q in range(n):
+                a = q * math.tau / n + rnd.uniform(-0.4, 0.4)
+                el = rnd.uniform(-0.15, 0.55)
+                off = Vector((math.cos(a) * math.cos(el) * r.x, math.sin(a) * math.cos(el) * r.y, math.sin(el) * r.z)) * 0.78
+                out.append((c + off, r * rnd.uniform(0.44, 0.52), flat, up))
+        self.clumps = out
 
     def _limbs(self, rnd):
         """D126 (the owner: "the leaves need a link to the branches; it looks separate"): every clump is held by a limb
@@ -206,7 +225,7 @@ class Crown:
     def _body(self, name, c, r, flat, mat, rnd, zmin, zmax, jitter):
         obj = _new(name)
         bm = bmesh.new()
-        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        bmesh.ops.create_icosphere(bm, subdivisions=2 if min(r.x, r.y) > 0.5 else 1, radius=1.0)  # (small clumps: a lighter core, D157)
         seed = Vector((rnd.uniform(0, 50), rnd.uniform(0, 50), rnd.uniform(0, 50)))
         for v in bm.verts:
             d = v.co.normalized()
@@ -239,7 +258,10 @@ class Crown:
             q = Vector((d.x * r.x, d.y * r.y, d.z * r.z * (flat if d.z < 0 else 1.0))) * rnd.uniform(0.78, 0.92)
             hs = self.card * min(r.x, r.y) * rnd.uniform(0.78, 0.92)
             cards.append((c + q, hs * rnd.choice((-1, 1)), hs, rnd.uniform(-math.pi, math.pi), (d + Vector((0, 0, up + 0.15))).normalized()))
-        billboard_mesh(name, cards, mat, lambda p, n: ramp(self.pal, self.value(p, n, zmin, zmax, jitter)))
+        def colour_of(p, n):  # (D157: each leaf card its own little brightness: the lit side sparkles, like the reference)
+            speck = ((hash((round(p.x, 2), round(p.y, 2), round(p.z, 2))) % 1000) / 1000.0 - 0.5) * 0.22
+            return ramp(self.pal, self.value(p, n, zmin, zmax, jitter) + speck)
+        billboard_mesh(name, cards, mat, colour_of)
 
 
 # --- the trunk --------------------------------------------------------------------------------------------------------

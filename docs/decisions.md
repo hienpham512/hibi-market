@@ -2065,3 +2065,15 @@ The owner: "all the art looks hard, not round, not cute; redraw it all".
   trees the same").
 - The farm went from 817k to 900k triangles. The fps can't be measured while the editor is open.
 - Screenshots: `docs/screenshots/cute_pass/`.
+
+## D157 — Trees redrawn after the owner's tree reference (9 Dec)
+The owner: "redraw the trees like the reference I sent" (the stylized trees: clusters of many small leafy clumps
+with dark gaps, deep greens with yellow light only on the sunny tops, a slender trunk branching through).
+- `soft_trees.py`:
+  - `Crown._split()` turns each big clump, after its limb has grown into it, into a smaller centre and three or four
+    satellites round its upper half, spread apart, so gaps show between them.
+  - Each leaf card gets its own little brightness (±0.11), so the lit side sparkles.
+  - The green palette is deeper, the yellow kept for the lit tops.
+  - Small clumps get a lighter core (an icosphere of level 1), so the keyaki stays within its 6,000-triangle budget.
+- Built with `PYTHONHASHSEED=0` so the sparkle is the same on every build.
+- Screenshot: `docs/screenshots/trees/trees_clustered.jpg`.
