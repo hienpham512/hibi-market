@@ -33,6 +33,13 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(market, at + Vector3(3.2, 0, 0.4), 0.2, 0)
 	await _wait(0.6)
 	await _shot("trees_close")
+	for i: int in TREES.size():  # (each tree close: D164 the fruit trees' fruit)
+		var tag := TREES[i].get_file().get_basename()
+		if not (tag.contains("persimmon") or tag.contains("mikan") or tag.contains("bush_")):
+			continue
+		await _view(market, at + Vector3((i % 5) * 6.5, 0, (i / 5) * 7.0), 0.15, 0)
+		await _wait(0.6)
+		await _shot("close_" + tag)
 	market.set_hour(18.6)
 	await _view(market, at + Vector3(13.0, 0, 7.0), 0.6, 0)
 	await _wait(1.2)

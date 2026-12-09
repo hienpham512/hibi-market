@@ -647,11 +647,13 @@ def real_fruits(twigs, mat, rnd, n, size=0.14, calyx=None):
     centre, _ = crown_frame(twigs)
     tips = sorted((t[2] for t in twigs), key=lambda p: -((p - centre).length + 0.3 * (p.z - centre.z)))
     pick = rnd.sample(tips[: max(n, len(tips) // 2)], min(n, len(tips)))
+    size *= 1.6  # (D164: fruit sized to the doubled crowns)
+    push = 0.62 * 0.21 * LEAF_SCALE  # (D164: out past the leaves round the tip, so the fruit shows on the crown)
     for p in pick:
         out = (p - centre)
-        out.z = 0
+        out.z *= 0.5
         out = out.normalized() if out.length > 0.01 else Vector((1, 0, 0))
-        q = p + out * size * 0.8 - Vector((0, 0, size * 0.9))
+        q = p + out * (push + size * 0.5) - Vector((0, 0, size * 0.4))
         k.blob("Fruit", (size, size, size * 0.88), tuple(q), mat, subdiv=2)
         if calyx is not None:
             k.cyl("Calyx", size * 0.35, 0.025, (q.x, q.y, q.z + size * 0.45), calyx, verts=5)
@@ -708,7 +710,7 @@ def tree_persimmon_a():
     trunk([(0, 0, 0), (0.08, 0.02, 0.65), (-0.03, 0, 1.15), (0.03, 0, 1.45)], [0.22, 0.17, 0.14, 0.11], bark, rnd)
     tw = real_branches(rnd, Vector((0.03, 0, 1.4)), limbs=6, reach=1.05)
     leaves("Leaf", tw, GREEN, rnd, 20, 0.21, cells=(0, 0, 1, 2, 2))
-    real_fruits(tw, k.mat("Persimmon", (0.98, 0.55, 0.20)), rnd, 12, 0.17, k.mat("Calyx", (0.36, 0.44, 0.22)))
+    real_fruits(tw, k.mat("Persimmon", (0.98, 0.55, 0.20)), rnd, 36, 0.17, k.mat("Calyx", (0.36, 0.44, 0.22)))
     return finish("tree_persimmon_a", WORLD)
 
 
@@ -762,7 +764,7 @@ def tree_mikan_a():
     trunk([(0, 0, 0), (0.06, 0, 0.5), (0, 0, 0.85)], [0.16, 0.12, 0.09], bark, rnd, roots=4, flare=0.8)
     tw = real_branches(rnd, Vector((0, 0, 0.8)), limbs=6, reach=0.85, tilt=(0.7, 1.0))
     leaves("Leaf", tw, DEEP_GREEN, rnd, 20, 0.17, cells=(1, 1, 0))
-    real_fruits(tw, k.mat("Mikan", (1.0, 0.62, 0.16)), rnd, 14, 0.15)
+    real_fruits(tw, k.mat("Mikan", (1.0, 0.62, 0.16)), rnd, 42, 0.15)
     return finish("tree_mikan_a", WORLD)
 
 
@@ -831,7 +833,7 @@ def bush_berries(name, rnd, berry, foot_r=0.75):
     trunk([(0, 0, 0), (0.04, 0, 0.2), (0, 0, 0.32)], [0.09, 0.07, 0.05], bark, rnd, roots=3, flare=0.5)
     tw = real_branches(rnd, Vector((0, 0, 0.28)), limbs=6, reach=0.6, tilt=(0.6, 1.1), sub=(2, 3), r0=0.04)
     leaves("Bush", tw, GREEN, rnd, 16, 0.13, cells=(0, 1, 1))
-    real_fruits(tw, k.mat("Berry", berry), rnd, 16, 0.07)
+    real_fruits(tw, k.mat("Berry", berry), rnd, 48, 0.07)
     return finish(name, WORLD)
 
 
@@ -842,7 +844,7 @@ def bush_yusura_a():
 
 def bush_kuwa_a():
     """A kuwa (mulberry) bush: dark purple berries."""
-    return bush_berries("bush_kuwa_a", random.Random(210), (0.34, 0.12, 0.26))
+    return bush_berries("bush_kuwa_a", random.Random(210), (0.46, 0.14, 0.38))  # (D164: a little brighter, to show on the leaves)
 
 
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,

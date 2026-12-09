@@ -2178,3 +2178,14 @@ down. And all the trees with a canopy twice the size."
 - **Cost:** the farm is at 1.5M triangles and measured 60 fps. Budgets: keyaki 32k, willow 40k.
 - The tree lineup is spaced 6.5 m apart for the bigger crowns.
 - Screenshots: `docs/screenshots/trees/trees_canopy_x2.png` and `farm_canopy_x2.png`.
+
+## D164 — Three times the fruit on the fruit trees (9 Dec)
+The owner: "for the trees that have fruit, show three times more fruit".
+- Fruit counts: persimmon 36 (was 12), mikan 42 (was 14), each berry bush 48 (was 16).
+- **Placement:** `real_fruits` sets the fruit on the crown's outer surface, pushed out from the crown's centre past
+  the leaves round each outer twig tip. It was hidden under the D163 bigger leaves.
+- **Size:** fruit is 1.6× larger to match the doubled crowns, and the mulberries are a brighter purple so they show on
+  the leaves.
+- The fruit is still named `Fruit*`, shown only when the tree bears in the orchard.
+- The tree lineup takes close shots of the fruit trees.
+- Screenshot: `docs/screenshots/trees/fruit_x3.jpg`.
