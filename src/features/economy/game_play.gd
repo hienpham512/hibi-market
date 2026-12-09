@@ -1308,7 +1308,7 @@ func _refresh_land(p: PlaceBase) -> void:
 			if scene != null:
 				thicket = scene.instantiate()
 				thicket.name = "Overgrown"
-				thicket.scale = Vector3.ONE * 0.55  # (a small plot: D135)
+				thicket.scale = Vector3.ONE * 0.38  # (a small plot: D135, D154)
 				node.add_child(thicket)
 				ToonMaterials.apply(thicket)
 		elif open and thicket != null:
@@ -2538,7 +2538,7 @@ const CROP_ON_SMALL_PLOT: Vector3 = Vector3(0.62, 0.72, 0.72)
 ## D138, Hibi Town's crop art: each field plot holds four plants painted in its style (tools/paint/crops), standing up to
 ## face the camera, lit by the world's light and casting their own shadows, in its four stages.
 const CROP_ART: String = "res://assets/textures/crops/"
-const CROP_SPOTS: Array[Vector2] = [Vector2(-0.42, -0.2), Vector2(0.44, 0.22)]  # (D148: two big plants a plot, like Hibi Town's one)
+const CROP_SPOTS: Array[Vector2] = [Vector2(0.0, 0.0)]  # (D154: one plant filling its small plot, like Hibi Town's)
 const CROP_PLANT_HEIGHT: float = 1.75  # (metres for a normal frame; tall crops are 4/3 of it)
 var _crop_tex: Dictionary = {}
 
@@ -2557,7 +2557,10 @@ func _crop_texture(crop: String, stage: int) -> Texture2D:
 ## D139 (the owner: "it looks 2D, make it 3D"): the plot's four plants in 3D (tools/blender/crop_plants.py, the
 ## paintings' four stages modelled: curved thick leaves, round fruit, light painted in), each turned its own way.
 const CROP_3D: String = "res://assets/models/crops3d/"
-const CROP_3D_SCALE: float = 2.1
+const CROP_3D_SCALE: float = 2.3
+## Each crop sized to fill its plot about evenly (D154): the small ones up, the cabbage a little down.
+const CROP_FILL: Dictionary = {"soybeans": 1.45, "azuki": 1.45, "sesame": 1.3, "sweet_potato": 1.4, "strawberry": 1.25,
+	"tea_leaves": 1.1, "cabbage": 0.85, "kabocha": 1.05}
 var _crop_scenes: Dictionary = {}
 
 
@@ -2609,10 +2612,10 @@ func _grow_3d(node: Node3D, crop: String, g: float, paddy: bool = false) -> bool
 	var spots: Array[Vector2] = PADDY_SPOTS if paddy else CROP_SPOTS
 	for i: int in spots.size():
 		var plant: Node3D = scene.instantiate()
-		var at: Vector2 = spots[i] + Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04))
+		var at: Vector2 = spots[i] + (Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04)) if paddy else Vector2.ZERO)
 		plant.position = Vector3(at.x, 0.1 if paddy else 0.16, at.y)
 		plant.rotation.y = randf_range(0.0, TAU)
-		plant.scale = Vector3.ONE * (1.5 if paddy else CROP_3D_SCALE) * randf_range(0.9, 1.08)
+		plant.scale = Vector3.ONE * (1.5 if paddy else CROP_3D_SCALE * float(CROP_FILL.get(crop, 1.0))) * randf_range(0.94, 1.06)
 		holder.add_child(plant)
 		ToonMaterials.apply(plant)
 	if grew:  # (a new stage: it pops up a little)

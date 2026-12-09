@@ -2014,3 +2014,23 @@ The owner: "every other crop has too much leaf, so it can't show what it is; red
 - `item_icons.py` `toy_smooth()` clears the kit's sharp edges (its 40° rule) on every goods model. On a subdivided
   ball they showed as creases (the persimmon, mikan and kabocha looked faceted).
 - Every goods picture is rendered again.
+
+## D154 — Small plots, each filled by its plant, like Hibi Town's (9 Dec)
+The owner: "the crops look odd because their quantity is too small for the plot size; in Hibi Town the plot is
+small, so it looks full".
+- **Plots:** `field_plot_small` is a 1.2 m square with three soft furrows. The field keeps its 50 plots (10 × 5),
+  1.42 m apart, its fence drawn round them; saves are unchanged.
+- **Plants:** one plant per plot, centred, 2.3×, sized to fill it (`CROP_FILL`):
+
+  | Crop | Size |
+  | --- | --- |
+  | Soybeans, azuki | 1.45 |
+  | Sweet potato | 1.4 |
+  | Sesame | 1.3 |
+  | Strawberry | 1.25 |
+  | Tea | 1.1 |
+  | Kabocha | 1.05 |
+  | Cabbage | 0.85 |
+
+- Ripe sparkles and the overgrown-land thicket are sized for the small plot.
+- Screenshots: `docs/screenshots/hibi_farm/small_plots_filled.png`, `small_plots_field.png`.

@@ -4,7 +4,7 @@ extends Node3D
 ## four little stars over the plot, each flashing on its own beat (ripe_sparkle.gdshader). Shown while the crop is ripe.
 
 const SHADER: Shader = preload("res://src/world/farm/ripe_sparkle.gdshader")
-const SPOTS: Array[Vector3] = [Vector3(-0.45, 0.85, -0.2), Vector3(0.4, 1.05, 0.15), Vector3(0.05, 0.7, 0.3), Vector3(-0.15, 1.2, -0.05)]
+const SPOTS: Array[Vector3] = [Vector3(-0.3, 0.8, -0.15), Vector3(0.28, 1.0, 0.1), Vector3(0.05, 0.65, 0.25), Vector3(-0.1, 1.15, -0.05)]
 static var _mesh: QuadMesh
 
 

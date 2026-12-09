@@ -37,8 +37,8 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
 # D135, like Hibi Town's field: 10 columns x 5 rows of small plots (50), opened column by column from the west (13 at
 # first, then land in pieces of 6, 6, 5, 10, 10). The first 24 keep their old places in the piece list (saves use them),
 # the other 26 come last.
-FIELD_COLS = [round(-32.0 + c * 2.15, 2) for c in range(10)]
-FIELD_ROWS = [round(-8.4 + r * 1.75, 2) for r in range(5)]
+FIELD_COLS = [round(-30.5 + c * 1.42, 2) for c in range(10)]  # (D154: small 1.2 m plots, one plant filling each)
+FIELD_ROWS = [round(-7.6 + r * 1.42, 2) for r in range(5)]
 PLOT = M + "field_plot_small.glb"
 FIELD_CELLS = [(cx, rz) for cx in FIELD_COLS for rz in FIELD_ROWS]  # (column by column: the opening order)
 PADDIES = [(6.5, z) for z in (-8.0, -5.2, -2.4, 0.4)]
@@ -91,8 +91,8 @@ for x in (M + "tree_keyaki_a.glb",):
 for z in (-22.0, -19.6, -17.2):  # the tea terrace, east
     PIECES.append((W + "nature_tea_row_a.glb", "DECORATION", 31.0, z, 0.0))
 # fences: bamboo round the big field; wooden paddocks round the animals
-fx0, fx1 = FIELD_COLS[0] - 1.6, FIELD_COLS[-1] + 1.6
-fz0, fz1 = FIELD_ROWS[0] - 1.4, FIELD_ROWS[-1] + 1.4
+fx0, fx1 = FIELD_COLS[0] - 1.3, FIELD_COLS[-1] + 1.3
+fz0, fz1 = FIELD_ROWS[0] - 1.2, FIELD_ROWS[-1] + 1.2
 x = fx0 + 1.0
 while x < fx1:
     PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", round(x, 2), fz0, 0.0))

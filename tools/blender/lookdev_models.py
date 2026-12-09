@@ -413,15 +413,15 @@ def field_plot_small():
     soil = k.mat("Soil", SOIL)
     ridge = k.mat("SoilRidge", (0.60, 0.42, 0.28))
     plank = k.mat("Plank", WOOD, grain=True)
-    w, d = 1.86, 1.42
+    w, d = 1.2, 1.2  # (D154, the owner: "the plot is small in Hibi Town, so the crop fills it")
     k.box("Bed", (w, d, 0.14), (0, 0, 0.07), soil, bevel=0.06)
     for x, y, sx, sy in ((0, -d / 2, w + 0.12, 0.12), (0, d / 2, w + 0.12, 0.12), (-w / 2, 0, 0.12, d), (w / 2, 0, 0.12, d)):
         k.box("Edge", (sx, sy, 0.2), (x, y, 0.1), plank, bevel=0.05)
     for x in (-w / 2, w / 2):
         for y in (-d / 2, d / 2):
             k.box("EdgePost", (0.16, 0.16, 0.26), (x, y, 0.13), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.06)
-    for r in range(4):
-        k.blob("Ridge", (w - 0.3, 0.24, 0.03), (0, -0.5 + r * 0.33, 0.14), ridge, subdiv=2)  # (D148: low, soft furrows)
+    for r in range(3):
+        k.blob("Ridge", (w - 0.26, 0.22, 0.03), (0, -0.34 + r * 0.34, 0.14), ridge, subdiv=2)  # (D148: low, soft furrows)
     k.export(os.path.join(OUT, "field_plot_small.glb"))
 
 
