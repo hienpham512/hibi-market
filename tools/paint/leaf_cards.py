@@ -379,6 +379,74 @@ def _bigleaf_clump(name, seed, count=64, size_range=(0.15, 0.22), rim=0.31):
     print("wrote", name)
 
 
+def _lobed_leaf(cx, cy, length, angle, lobes=3, n=90):
+    """D161: a momiji-like leaf (three or five pointed lobes, toothed), its base at (cx, cy), pointing along `angle`."""
+    pts = []
+    for i in range(n):
+        th = -math.pi + 2 * math.pi * i / n  # (round the leaf; 0 = towards the tip)
+        k = lobes
+        lobe = abs(math.cos(th * k / 2)) ** 3  # (peaks at the lobe tips)
+        r = length * (0.32 + 0.68 * lobe) * (0.55 + 0.45 * math.cos(th * 0.5) ** 2)
+        r *= 1.0 + 0.05 * ((i * 7) % 3 - 1)  # (teeth)
+        if abs(th) > math.pi * 0.86:
+            r *= 0.25  # (the notch at the stalk)
+        x, y = math.cos(th) * r, math.sin(th) * r
+        ca, sa = math.cos(angle), math.sin(angle)
+        ox, oy = cx + length * 0.42 * ca, cy + length * 0.42 * sa
+        pts.append((ox + x * ca - y * sa, oy + x * sa + y * ca))
+    return pts
+
+
+def leaf_atlas(name="leafatlas_a"):
+    """D161, the owner: "a tree with the most detail, realistic": the texture for leaves modelled one by one. A 2x2
+    atlas of single leaves pointing up (stalk at the bottom of each cell): two broad toothed leaves, two lobed ones.
+    Light greys (the vertex colours give the hue), a lighter and a darker half, a midrib and veins."""
+    S = 1024
+    val = Image.new("L", (S, S), 0)
+    alpha = Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    cell = S // 2
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.95
+        up = -math.pi / 2
+        L = cell * 0.86
+        if q < 3:
+            poly = _serrated_leaf(bx, by, L * (1.0 if q < 2 else 0.86), L * (0.62, 0.5, 0.74)[q], up, teeth=11, n=60)
+        else:  # (three-pointed: a centre lobe and two shorter side lobes, toothed)
+            for side in (-1, 1):
+                sp = _serrated_leaf(bx, by - L * 0.12, L * 0.5, L * 0.32, up + side * 0.62, teeth=8, n=40)
+                dv.polygon(sp, fill=int(255 * (0.95 if side > 0 else 0.84)))
+                da.polygon(sp, fill=255)
+            poly = _serrated_leaf(bx, by, L * 0.92, L * 0.46, up, teeth=10, n=60)
+        dv.polygon(poly, fill=int(255 * 0.86))
+        da.polygon(poly, fill=255)
+        right = [pt for pt in poly if pt[0] >= bx]
+        if len(right) > 2:
+            dv.polygon(right + [(bx, by)], fill=int(255 * 0.95))  # (the lit half of the fold)
+        vein = int(255 * 0.68)
+        top = min(pt[1] for pt in poly)
+        dv.line([(bx, by), (bx, top + 6)], fill=vein, width=5)
+        dv.line([(bx, by), (bx, by + cell * 0.04)], fill=int(255 * 0.55), width=7)  # (the stalk)
+        da.line([(bx, by), (bx, by + cell * 0.04)], fill=255, width=7)
+        for kk in range(1, 7):
+            t = kk / 7.5
+            py = by - (by - top) * t
+            for side in (1, -1):
+                ln = cell * 0.22 * (1 - t * 0.7) * (1.2 if q == 2 else 1.0)
+                dv.line([(bx, py), (bx + side * ln, py - ln * 0.75)], fill=vein, width=3)
+        # (only inside the leaf: clip the veins with the alpha)
+    v = np.asarray(val, dtype=np.float32) / 255.0
+    al = np.asarray(alpha, dtype=np.float32) / 255.0
+    edge = np.asarray(alpha.filter(ImageFilter.GaussianBlur(4)), dtype=np.float32) / 255.0
+    v *= 1.0 - 0.18 * np.clip(1.0 - edge * 1.4, 0, 1)  # (a darker rim)
+    rgb = np.stack([v, v * 0.99, v * 0.95], -1)
+    img = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -480,6 +548,9 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--atlas" in sys.argv:
+        leaf_atlas()
+        raise SystemExit
     if "--anime" in sys.argv:
         _bigleaf_clump("leafclump_a_soft", 21)
         raise SystemExit

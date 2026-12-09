@@ -693,6 +693,144 @@ def bush_kuwa_a():
     return bush_berries("bush_kuwa_a", random.Random(210), (0.34, 0.12, 0.26))
 
 
+# --- D161: a tree modelled leaf by leaf (a test, beside the painted trees) -----------------------------------------
+
+def real_leaf_mat():
+    name = "Card__leafatlas_a__vcol__plant"  # (fixed leaves, cut out, both sides, swaying; they cast dappled shade)
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(CARDS, "leafatlas_a.png"))
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(t.outputs["Alpha"], bsdf.inputs["Alpha"])
+    bsdf.inputs["Roughness"].default_value = 1.0
+    return m
+
+
+def _grow(pts_out, start, direction, length, r0, depth, rnd, twigs):
+    """One branch: a gently curving limb from `start` along `direction`, its side branches (depth > 0) along it, and
+    at the last depth its twigs handed to `twigs` (where leaves grow)."""
+    d = direction.normalized()
+    side = d.cross(Vector((0, 0, 1)))
+    if side.length < 0.01:
+        side = Vector((1, 0, 0))
+    side.normalize()
+    bend = Vector((rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), 0.18))
+    p1 = start + d * length * 0.5 + bend * length * 0.3
+    p2 = start + (d + bend * 0.6).normalized() * length
+    pts_out.append(([tuple(start), tuple(p1), tuple(p2)], [r0, r0 * 0.7, r0 * 0.42], depth))
+    if depth == 0:
+        twigs.append((start, p1, p2))
+        return
+    n = rnd.randint(3, 4)
+    for i in range(n):
+        t = 0.35 + 0.55 * i / max(1, n - 1) + rnd.uniform(-0.05, 0.05)
+        at = start.lerp(p1, min(1, t * 2)) if t < 0.5 else p1.lerp(p2, (t - 0.5) * 2)
+        a = rnd.uniform(0, 2 * math.pi)
+        out = (d + (side * math.cos(a) + d.cross(side) * math.sin(a)) * rnd.uniform(0.7, 1.1) + Vector((0, 0, 0.25))).normalized()
+        _grow(pts_out, at, out, length * rnd.uniform(0.45, 0.6), r0 * 0.55, depth - 1, rnd, twigs)
+    _grow(pts_out, p2, (p2 - p1).normalized() + Vector((0, 0, 0.2)), length * 0.45, r0 * 0.45, depth - 1, rnd, twigs)
+
+
+def real_crown(pal, rnd, base, limbs, reach, leaves_per_twig=22, leaf=0.17):
+    """D161: limbs from the trunk's top, side branches, twigs, and single leaves (a folded quad each, one of four
+    painted leaves) along the twigs, each turned its own way. Each leaf coloured by where it sits: the sunny outer
+    upper side light, deep inside the crown dark (the shade of the leaves round it), and its own shift along the
+    palette, so a maple mixes red, orange and yellow leaf by leaf."""
+    bark = TRUNK["bark"]
+    branches, twigs = [], []
+    for i in range(limbs):
+        a = i * math.tau / limbs + rnd.uniform(-0.25, 0.25)
+        tilt = rnd.uniform(0.6, 0.9)
+        d = Vector((math.cos(a) * math.sin(tilt), math.sin(a) * math.sin(tilt), math.cos(tilt)))
+        start = base + Vector((0, 0, rnd.uniform(-0.35, 0.0)))
+        _grow(branches, start, d, reach * rnd.uniform(0.9, 1.0), TRUNK["radii"][-1] * 0.8, 2, rnd, twigs)
+    _grow(branches, base, Vector((0.05, 0, 1)), reach * 0.8, TRUNK["radii"][-1] * 0.8, 2, rnd, twigs)  # (the leader)
+    for j, (pts, radii, depth) in enumerate(branches):
+        ring = (4, 5, 7)[depth]
+        tube(f"RBranch{j}", pts, radii, bark, ring=ring, per=2 if depth == 0 else 3, seed=j)
+    # the crown's centre and size, for the light
+    tips = [t[2] for t in twigs]
+    centre = sum(tips, Vector()) / len(tips)
+    size = max((p - centre).length for p in tips)
+    sun = Vector((-0.45, -0.55, 0.7)).normalized()
+    verts, faces, uvs, cols = [], [], [], []
+    for (s0, s1, s2) in twigs:
+        for q in range(leaves_per_twig):
+            t = 0.25 + 0.75 * rnd.random()
+            at = s0.lerp(s1, t * 2) if t < 0.5 else s1.lerp(s2, (t - 0.5) * 2)
+            at = at + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * leaf * 0.35
+            out = (at - centre)
+            out = out.normalized() if out.length > 0.01 else Vector((0, 0, 1))
+            dirv = (out * 0.6 + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.4)))).normalized()
+            dirv.z -= 0.25  # (leaves hang a little)
+            dirv.normalize()
+            w = dirv.cross(Vector((0, 0, 1)))
+            if w.length < 0.05:
+                w = Vector((1, 0, 0))
+            w.normalize()
+            roll = rnd.uniform(-0.7, 0.7)
+            nrm = w.cross(dirv).normalized()
+            w = (w * math.cos(roll) + nrm * math.sin(roll)).normalized()
+            nrm = w.cross(dirv).normalized()
+            if nrm.z < 0:
+                nrm = -nrm
+            L = leaf * rnd.uniform(0.8, 1.2)
+            W = L * 0.5
+            fold = nrm * L * 0.12  # (the midrib raised: the leaf cupped)
+            base_p = at
+            tip = at + dirv * L - nrm * L * 0.1
+            mid = at + dirv * L * 0.5 + fold
+            left, right = mid - w * W - fold * 0.8, mid + w * W - fold * 0.8
+            cell = rnd.choice((0, 0, 1, 1, 2, 3))
+            u0, v0 = (cell % 2) * 0.5, (1 - cell // 2) * 0.5 - 0.5 + 0.5  # (glTF V flipped below)
+            u0, v0 = (cell % 2) * 0.5, 0.5 - (cell // 2) * 0.5
+            b = len(verts)
+            verts += [tuple(base_p), tuple(left), tuple(mid), tuple(right), tuple(tip)]
+            uvs += [(u0 + 0.25, v0 + 0.02), (u0 + 0.02, v0 + 0.25), (u0 + 0.25, v0 + 0.25), (u0 + 0.48, v0 + 0.25), (u0 + 0.25, v0 + 0.48)]
+            faces += [(b, b + 2, b + 1), (b, b + 3, b + 2), (b + 1, b + 2, b + 4), (b + 2, b + 3, b + 4)]
+            rel = (at - centre) / max(0.01, size)
+            lit = max(0.0, min(1.0, rel.normalized().dot(sun) * 0.5 + 0.5)) if rel.length > 0.01 else 0.5
+            depth = max(0.0, min(1.0, rel.length))  # (0 deep inside .. 1 at the edge)
+            v = 0.1 + 0.62 * lit * (0.3 + 0.7 * depth) + 0.3 * depth ** 1.5 + 0.12 * max(0.0, rel.z) + rnd.uniform(-0.28, 0.28)
+            cols += [ramp(pal, v)] * 5
+    obj = _new("RealLeaves")
+    me = obj.data
+    me.from_pydata(verts, [], faces)
+    uvl = me.uv_layers.new(name="UVMap")
+    for poly in me.polygons:
+        poly.use_smooth = True
+        for li in poly.loop_indices:
+            uvl.data[li].uv = uvs[me.loops[li].vertex_index]
+    attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+    for li, loop in enumerate(me.loops):
+        c = cols[loop.vertex_index]
+        attr.data[li].color_srgb = (c[0], c[1], c[2], 1.0)
+    me.color_attributes.active_color = attr
+    me.materials.append(real_leaf_mat())
+    print("REAL LEAVES", len(verts) // 5, "leaves,", len(faces), "triangles;", len(twigs), "twigs")
+
+
+MAPLE_REAL = ((0.42, 0.08, 0.14), (0.84, 0.26, 0.34), (0.97, 0.50, 0.16), (1.0, 0.82, 0.30))  # (crimson, pink-red, orange, yellow: the reference)
+
+
+def tree_maple_real_a():
+    """D161, the owner: "a tree model with the most detail, looking realistic" (the autumn tree reference): a momiji
+    modelled branch by branch and leaf by leaf. A test beside the painted maple; not in "build all"."""
+    k.reset()
+    rnd = random.Random(303)
+    foot(rnd, 1.1)
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    trunk([(0, 0, 0), (0.06, 0, 0.6), (-0.02, 0.03, 1.15), (0.03, 0, 1.55)], [0.2, 0.15, 0.13, 0.11], bark, rnd)
+    real_crown(MAPLE_REAL, rnd, Vector((0.03, 0, 1.5)), limbs=7, reach=1.15, leaves_per_twig=34, leaf=0.2)
+    fallen(rnd, (0.90, 0.36, 0.24), 12, 1.1)
+    return finish("tree_maple_real_a", WORLD)
+
+
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
        tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a]
 
@@ -706,9 +844,12 @@ def export(path):
     print("EXPORTED", path)
 
 
+EXTRA = [tree_maple_real_a]  # (built only when named: tests)
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    for fn in ALL:
+    for fn in ALL + [f for f in EXTRA if f.__name__ in args]:
         if args and fn.__name__ not in args:
             continue
         name, folder = fn()

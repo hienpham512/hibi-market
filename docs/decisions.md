@@ -2121,3 +2121,22 @@ crown. "More branch, details leaf?"
   6,000 triangles.
 - From the game's high camera, the crowns hide most of the branch fan; it shows from low angles and in the shadows.
 - Screenshot: `docs/screenshots/trees/trees_big_leaves_branches.jpg`.
+
+## D161 — A test tree modelled leaf by leaf (9 Dec)
+The owner: "can't you make a tree model with the most detail, looking realistic?"
+- `soft_trees.py` `tree_maple_real_a` builds a momiji branch by branch and leaf by leaf, after the owner's autumn tree
+  reference. It is not in "build all": build it with `-- tree_maple_real_a`.
+- **Branches:** the trunk opens into 7 limbs and a leader. Each limb carries 3–4 side branches, each with 3–4 twigs
+  (172 twigs).
+- **Leaves:** about 5,800 single leaves, each a cupped 4-triangle leaf turned its own way.
+  - The textures are `leafatlas_a` (`leaf_cards.py --atlas`): four painted leaves, three toothed and one
+    three-pointed, with veins.
+  - Material: `Card__leafatlas_a__vcol__plant`, fixed leaves (not camera-facing) that sway and cast dappled shade.
+- **Colour:** each leaf is coloured by where it sits: lit outside and on top, dark deep inside, plus its own shift
+  along a crimson → pink-red → orange → yellow palette.
+- **Cost:** about 34,700 triangles against 5,200 for the painted maple (about 6.6×). It's fine for a few hero trees;
+  every tree on the farm would need LODs.
+- To see it: `--soft-farm-demo=<dir> --real-tree` plants it beside the painted maple and takes game-view, close and
+  side shots.
+- Screenshot: `docs/screenshots/trees/real_maple_test.jpg`.
+- Waiting for the owner's choice: keep the test only, use it as the maple, or redo every tree this way.
