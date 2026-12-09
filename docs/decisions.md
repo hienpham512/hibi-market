@@ -1859,3 +1859,14 @@ sheet of stylized low-poly 3D crops (a mood reference only: nothing copied).
   - Each flashes on its own beat: a quick twinkle, then dark a while.
   - `ripe_sparkle.gdshader` is additive and always faces the camera; it runs on the GPU, with no script per frame.
 - Screenshot: `docs/screenshots/hibi_farm/crops_lowpoly_ripe_sparkle.png`.
+
+## D142 — Trees lit like the owner's tree reference (9 Dec)
+The owner's tree reference (mood only; kept uncommitted in `art_source/ref/mood/d142/` with the crop, building and
+temple references) has crowns of separate round leafy clumps, each lit hard: a sunny yellow-green cap and a clear
+darker green shade, with gaps showing the branches.
+- `soft_trees.py`:
+  - Each clump is lit from the sun's side, not just from above, with a near two-tone split (a soft edge between),
+    painted into the crown's vertex colours.
+  - The green palette is brighter and yellower on top; the maple is a warmer orange.
+  - Clumps are 6% smaller than drawn (D126 had made them 10% bigger), so they stand apart and the limbs show.
+- Screenshot: `docs/screenshots/trees/trees_two_tone.jpg`.

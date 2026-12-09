@@ -36,12 +36,12 @@ BARK_DARK = (0.38, 0.27, 0.23)
 PEBBLE = (0.74, 0.71, 0.66)
 
 # Crown palettes, sRGB: (deep shade underneath, leaf, light, sun on top).
-GREEN = ((0.14, 0.33, 0.36), (0.24, 0.50, 0.26), (0.50, 0.72, 0.27), (0.90, 0.93, 0.46))
+GREEN = ((0.12, 0.30, 0.24), (0.24, 0.52, 0.24), (0.56, 0.78, 0.26), (0.92, 0.95, 0.42))  # (D142: the owner's tree ref)
 DEEP_GREEN = ((0.10, 0.27, 0.27), (0.17, 0.42, 0.25), (0.37, 0.61, 0.28), (0.72, 0.85, 0.40))
 PINE = ((0.12, 0.30, 0.30), (0.22, 0.46, 0.30), (0.42, 0.64, 0.32), (0.70, 0.84, 0.42))
 SAKURA = ((0.80, 0.52, 0.64), (0.93, 0.64, 0.76), (0.99, 0.81, 0.87), (1.0, 0.95, 0.95))
 PLUM = ((0.74, 0.40, 0.52), (0.90, 0.52, 0.64), (0.98, 0.74, 0.80), (1.0, 0.93, 0.92))
-MAPLE = ((0.42, 0.10, 0.15), (0.84, 0.30, 0.20), (0.96, 0.53, 0.24), (1.0, 0.82, 0.42))
+MAPLE = ((0.62, 0.22, 0.10), (0.94, 0.42, 0.12), (0.99, 0.62, 0.18), (1.0, 0.86, 0.36))
 GINKGO = ((0.58, 0.44, 0.14), (0.92, 0.72, 0.22), (0.98, 0.86, 0.36), (1.0, 0.96, 0.62))
 WILLOW = ((0.18, 0.34, 0.26), (0.43, 0.63, 0.32), (0.65, 0.80, 0.40), (0.88, 0.94, 0.56))
 MOSS = ((0.26, 0.38, 0.20), (0.36, 0.52, 0.25), (0.47, 0.63, 0.30), (0.60, 0.73, 0.36))
@@ -154,12 +154,18 @@ class Crown:
         self.clumps = []
 
     def add(self, centre, radii, flat_bottom=0.75, up=0.0):
-        self.clumps.append((Vector(centre), Vector(radii) * 1.1, flat_bottom, up))  # (a little fuller: one mass, D126)
+        self.clumps.append((Vector(centre), Vector(radii) * 0.94, flat_bottom, up))  # (D142: clumps apart, gaps show the limbs)
         return self
 
     def value(self, p, n, zmin, zmax, jitter):
         h = (p.z - zmin) / max(0.01, zmax - zmin)
-        side = max(0.0, min(1.0, n.z * 0.62 + 0.45))  # (each clump: sunny on top, deep underneath)
+        # (D142, the owner's tree reference: each clump lit hard from the sun's side, a sunny yellow-green cap and a
+        # clear darker green shade, nearly two tones with a soft edge between)
+        sun = Vector((-0.45, -0.55, 0.7)).normalized()
+        lit = max(0.0, min(1.0, n.dot(sun) * 0.9 + 0.42))
+        lit = lit * 0.25 + 0.75 * (lit * lit * (3 - 2 * lit)) ** 1.6
+        cel = max(0.0, min(1.0, (lit - 0.38) / 0.3))
+        side = 0.22 + 0.78 * cel
         return (1 - self.top) * side + self.top * h + jitter
 
     def build(self, name, rnd):
