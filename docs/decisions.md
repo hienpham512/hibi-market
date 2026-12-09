@@ -2340,3 +2340,27 @@ The owner: "the tea leaves still look weird; base each crop on the real one and 
 - **Rice:** a denser clump (14 blades, 6 drooping panicles).
 - **Cost:** 4–14k triangles a ripe plant (tea 14k).
 - Screenshots (local only): `docs/screenshots/realistic/crops_v2_close.jpg`, `crops_tea.jpg`.
+
+## D176 — Crops with branches and bending vines; leaves no longer pass through other parts (9 Dec)
+The owner: "tea leaves should be like the trees, with branches; add branches to the crops that have them, bending
+ones where the plant bends, as realistic as you can". And: "layers go through other layers, that looks weird; any
+solution that respects the layer rules?"
+- **Keep-out rule** (`keepout()`, `_keep_out()` in `rleaf`): every solid part registers its volume as an ellipsoid:
+  balls, tube bodies (spheres along the pod, tuber, capsule), the pumpkin, the daikon root. Every point of a leaf
+  built afterwards is pushed out to that surface, so leaves drape over bodies instead of cutting into them, and never
+  go under the soil.
+  - Layered plants are built from the inside out, each finished layer registering a shell. The cabbage: core, then
+    the head layers inner to outer (a shell after each), then the ring, then the outer leaves.
+- **Bending branches:** `vine()` draws a smooth curve (Catmull-Rom) as a chain of short stems; thin twigs use 5
+  sides.
+  - **Tea:** grown like a tree. Woody stems from the ground branch into 42 twigs ending on the clipped dome, with 5
+    leaves alternating along each twig (lying flatter on the top), and the flush at the top twig tips.
+  - **Soybeans and azuki:** side branches curve out and up from the stem's joints. Leaves in threes sit on stalks
+    along them; flowers and pod clusters hang at the joints.
+  - **Kabocha:** vines wind over the soil in smooth curves, with lobed leaves on upright stalks at their joints and a
+    tendril.
+  - **Sweet potato:** four purplish vines trail out in gentle curves, with heart leaves on stalks at their joints,
+    kept inside the plot.
+  - **Strawberry:** stalks arch out from the crown.
+- **Cost:** 4–18k triangles a ripe plant (tea 17k, strawberry 18k).
+- Screenshots (local only): `docs/screenshots/realistic/crops_branches.jpg`, `crops_v3_field.png`.
