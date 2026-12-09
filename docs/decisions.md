@@ -2257,3 +2257,17 @@ The owner: "OK, continue" (the realistic restyle after the grass).
     sword leaves and two flowers each, in its stone ring.
 - **Cost:** 5–21k triangles each; the farm is at 3.58M triangles.
 - Screenshot: `docs/screenshots/realistic/flowers_hedge.jpg`.
+
+## D170 — Realistic crops, a test first: the cabbage (9 Dec)
+The owner: "keep continuing" (the realistic restyle: crops next).
+- **Every crop leaf textured:** `crop_plants.py` `leaf()` now carries UVs (across, and base to tip) and the
+  `CropLeaf__vcol__plant` material. It multiplies the painted vertex colours by `leafvein_a` (`leaf_cards.py --vein`:
+  a midrib, side veins, the fold's darker half, a soft rim). On the chunky low-poly crop leaves it barely shows.
+- **The test crop, the cabbage, rebuilt with `rleaf()`:** a fine 8×7 grid leaf, both sides, cupped, with a waving rim
+  and puckers between the veins, mapped to `cabbageleaf_a` (a thick pale midrib, branching veins, mottled puckers).
+  - The outer leaves are blue-green and spread.
+  - The inner leaves curl up round the head.
+  - The pale head is wrapped in overlapping leaves.
+  - 1.3k / 4.3k / 5.3k triangles at stages 1–3 (about 1k before).
+- **Waiting for the owner:** whether to redo the other crops the same way.
+- Screenshot (local only): `docs/screenshots/realistic/crops_cabbage_test.png`.

@@ -767,6 +767,80 @@ def flower_atlases():
     _colour_save("leafatlas_iris", img, al)
 
 
+def leaf_vein(name="leafvein_a"):
+    """D170, realistic crops: the detail painted over each modelled crop leaf (opaque, light greys, mapped across the
+    leaf u 0..1 and along it v 0 base .. 1 tip, the tip at the top of the image): a light midrib, seven pairs of side
+    veins sweeping toward the tip, one half a little darker (the fold), a soft darker rim, a faint mottle. Its mean is
+    near white: it multiplies the leaf's painted vertex colours."""
+    W, H = 256, 512
+    rnd = random.Random(70)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    u = xx / (W - 1)
+    v = 1.0 - yy / (H - 1)
+    val = np.where(u < 0.5, 0.84, 0.92).astype(np.float32)
+    val *= 1.0 - 0.16 * np.clip((np.abs(u - 0.5) - 0.38) / 0.12, 0, 1)  # (the rim)
+    img = Image.fromarray((np.clip(val, 0, 1) * 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    d.line([(W / 2, H), (W / 2, 0)], fill=255, width=7)
+    for kk in range(7):
+        t = 0.1 + kk * 0.12
+        y0 = H * (1 - t)
+        for side in (-1, 1):
+            pts = []
+            for j in range(9):
+                f = j / 8
+                x = W / 2 + side * f * W * 0.46
+                y = y0 - f * H * 0.13 - f * f * H * 0.03
+                pts.append((x, y))
+            d.line(pts, fill=242 if side < 0 else 255, width=3)
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    noise = np.asarray(Image.effect_noise((W // 8, H // 8), 40).resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
+    arr *= 0.95 + 0.06 * (noise - 0.5)
+    rgb = np.stack([arr, arr, arr * 0.97], -1)
+    os.makedirs(OUT, exist_ok=True)
+    Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def cabbage_leaf(name="cabbageleaf_a"):
+    """D170, a realistic cabbage leaf's detail (opaque light greys over the leaf's vertex colours; u across, v base ..
+    tip with the tip at the top): a thick pale midrib, pale veins branching out and up to the rim and forking, the
+    leaf between them mottled with the puckers' shade, paler towards its base."""
+    W = H = 512
+    rnd = random.Random(71)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    v = 1.0 - yy / (H - 1)
+    noise = np.asarray(Image.effect_noise((W // 12, H // 12), 60).resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
+    val = (0.8 + 0.12 * noise + 0.1 * np.clip(0.3 - v, 0, 0.3) / 0.3).astype(np.float32)
+    img = Image.fromarray((np.clip(val, 0, 1) * 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    for w, y0, y1 in ((22, H, H * 0.55), (14, H * 0.55, H * 0.2), (7, H * 0.2, 0)):
+        d.line([(W / 2, y0), (W / 2, y1)], fill=250, width=int(w))
+    def vein(x, y, ang, L, w, depth):
+        pts = [(x, y)]
+        for j in range(1, 9):
+            f = j / 8
+            a = ang + 0.25 * f * (1 if math.cos(ang) > 0 else -1) * -1
+            x2, y2 = x + math.cos(a) * L * f, y + math.sin(a) * L * f
+            pts.append((x2, y2))
+        d.line(pts, fill=244, width=max(1, int(w)))
+        if depth > 0:
+            for f in (0.45, 0.75):
+                bx, by = pts[int(f * 8)]
+                for side in (-1, 1):
+                    vein(bx, by, ang + side * 0.6, L * 0.4, w * 0.55, depth - 1)
+    for kk in range(6):
+        y = H * (0.88 - kk * 0.13)
+        for side in (-1, 1):
+            ang = -math.pi / 2 + side * (1.05 - kk * 0.06)
+            vein(W / 2, y, ang, W * 0.5, 7 - kk * 0.6, 1)
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    rgb = np.stack([arr, arr, arr * 0.97], -1)
+    os.makedirs(OUT, exist_ok=True)
+    Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -868,6 +942,10 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--vein" in sys.argv:
+        leaf_vein()
+        cabbage_leaf()
+        raise SystemExit
     if "--flowers" in sys.argv:
         flower_atlases()
         raise SystemExit

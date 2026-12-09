@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import market_kit as k  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Vector, noise  # noqa: E402
 
 OUT = os.path.abspath("assets/models/crops3d")
 
@@ -53,6 +53,86 @@ def part(obj, colour):
 
 def _mat():
     return k.mat("Crop__vcol__plant", (1.0, 1.0, 1.0))
+
+
+VEIN = os.path.abspath("assets/textures/cards/leafvein_a.png")
+CARDS = os.path.abspath("assets/textures/cards")
+
+
+def _tex_mat(name, tex):
+    """A crop material: painted vertex colours times a detail texture (D170)."""
+    full = f"{name}__vcol__plant"
+    if full in bpy.data.materials:
+        return bpy.data.materials[full]
+    m = bpy.data.materials.new(full)
+    m.use_nodes = True
+    nt = m.node_tree
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(CARDS, tex + ".png"))
+    nt.links.new(t.outputs["Color"], nt.nodes.get("Principled BSDF").inputs["Base Color"])
+    return m
+
+
+def rleaf(name, base, yaw, tilt, length, width, colour, bend=0.3, cup=0.35, wave=0.12, pucker=0.012, rows=8, cols=7,
+          prof=None, tex="cabbageleaf_a", seed=0):
+    """D170, a realistic crop leaf: a fine grid along a curving axis, cupped (its edges raised), its rim waving, its
+    face puckered between the veins, both sides; mapped to a painted detail texture (u across, v base to tip)."""
+    prof = prof or (lambda t: 0.12 + 0.88 * math.sin(math.pi * min(1.0, t * 0.92 + 0.04)) ** 0.7)
+    obj = _new(name)
+    bm = bmesh.new()
+    side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
+    uvl = bm.loops.layers.uv.new("UVMap")
+    grid, uvs = [], []
+    sd = Vector((seed * 1.7, seed * 0.3, seed * 2.1))
+    for i in range(rows + 1):
+        t = i / rows
+        p, a = _axis(base, yaw, tilt, length, bend, t)
+        up = Vector((math.cos(yaw) * -math.cos(a), math.sin(yaw) * -math.cos(a), math.sin(a)))
+        hw = prof(t) * width / 2
+        row, rowuv = [], []
+        for j in range(cols + 1):
+            u = -1.0 + 2.0 * j / cols
+            q = p + side * u * hw + up * (cup * hw * u * u)
+            q += up * wave * hw * math.sin(t * 9.0 + u * 2.0 + seed) * abs(u) ** 1.5
+            q += up * pucker * noise.noise(q * 28.0 + sd) * (0.3 + 0.7 * abs(u))
+            row.append(q)
+            rowuv.append(((u + 1) / 2, t))
+        grid.append(row)
+        uvs.append(rowuv)
+    for off, flip in ((0.0, False), (-0.003, True)):
+        vs = [[bm.verts.new(q + Vector((0, 0, off))) for q in row] for row in grid]
+        for i in range(rows):
+            for j in range(cols):
+                quad = [vs[i][j], vs[i][j + 1], vs[i + 1][j + 1], vs[i + 1][j]]
+                quv = [uvs[i][j], uvs[i][j + 1], uvs[i + 1][j + 1], uvs[i + 1][j]]
+                if flip:
+                    quad, quv = quad[::-1], quv[::-1]
+                f = bm.faces.new(quad)
+                f.smooth = True
+                for lp, uv in zip(f.loops, quv):
+                    lp[uvl].uv = uv
+    bm.normal_update()
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(_tex_mat("CropLeaf_" + tex, tex))
+    obj["gradient_from"] = tuple(base)
+    obj["gradient_len"] = length
+    return part(obj, colour)
+
+
+def _leaf_mat():
+    """D170, realistic crops: the leaves' material: their painted vertex colours times the leaf-detail texture
+    (midrib, side veins, the fold's darker half, a soft rim: tools/paint/leaf_cards.py --vein)."""
+    name = "CropLeaf__vcol__plant"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(VEIN)
+    nt.links.new(t.outputs["Color"], nt.nodes.get("Principled BSDF").inputs["Base Color"])
+    return m
 
 
 def _new(name):
@@ -91,6 +171,7 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
     bm = bmesh.new()
     side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
     top, bot, ts = [], [], []
+    uv_of = {}
     for t, hw in prof:
         p, a = _axis(base, yaw, tilt, length, bend, t)
         up = Vector((math.cos(yaw) * -math.cos(a), math.sin(yaw) * -math.cos(a), math.sin(a)))
@@ -100,6 +181,7 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
             q = p + side * u * width * hw + up * (lift * abs(u))
             row_t.append(bm.verts.new(q + up * thick))
             row_b.append(bm.verts.new(q - up * thick))
+            uv_of[row_t[-1]] = uv_of[row_b[-1]] = ((u + 1) / 2, t)  # (D170: across, and base to tip)
         top.append(row_t)
         bot.append(row_b)
         ts.append(t)
@@ -115,13 +197,17 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
                 crease.append(e)
     for e in crease:
         e.smooth = False
+    uvl = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:
+        for lp in f.loops:
+            lp[uvl].uv = uv_of.get(lp.vert, (0.5, 0.5))
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces:
         f.smooth = True  # (D146, the owner: "a bit softer": smooth shading, the folded shape kept)
     bm.to_mesh(obj.data)
     bm.free()
-    obj.data.materials.append(_mat())
+    obj.data.materials.append(_leaf_mat())
     obj["gradient_from"] = tuple(base)
     obj["gradient_len"] = length
     return part(obj, colour)
@@ -218,33 +304,31 @@ def daikon(st, rnd):
 
 
 def cabbage(st, rnd):
+    """D170, realistic: broad blue-green outer leaves spreading and cupped, wavy and puckered with pale veins; a ring of
+    inner leaves curling up round the head; the pale tight head wrapped in overlapping leaves."""
     if st == 0:
         return sprout(rnd, rgb(176, 214, 120))
     mound(0.24)
     outer = (6, 9, 11)[st - 1]
-    size = (0.17, 0.24, 0.28)[st - 1]
-    for i in range(outer):  # (the outer leaves spread wide, cupped up at their edges, D150)
+    size = (0.17, 0.25, 0.29)[st - 1]
+    blue = (rgb(84, 140, 96), rgb(100, 156, 100), rgb(92, 148, 108))
+    for i in range(outer):
         yaw = i * math.tau / outer + rnd.uniform(-0.2, 0.2)
-        leaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.38 + rnd.uniform(-0.1, 0.1), size * rnd.uniform(1.0, 1.15), size * 1.1,
-             (G_MID, G_FRONT, G_MID)[i % 3], bend=0.0, fold=0.45, round_tip=0.6,
-             prof=((0.0, 0.12), (0.3, 0.5), (0.6, 0.6), (0.85, 0.52), (1.0, 0.3)))  # (D151b: round, petal-like, cupped)
-    if st >= 2:  # a second ring, more upright, round the head
-        for i in range(outer - 4):
-            yaw = (i + 0.5) * math.tau / (outer - 4)
-            leaf(f"CabbageInner{i}", (0, 0, 0.04), yaw, 1.05, size * 0.7, size * 0.8, (G_MID, G_FRONT)[i % 2], bend=0.05, fold=0.5,
-                 round_tip=0.5)
-    if st >= 2:  # the round head, pale, wrapped in its inner leaves
-        hr = 0.08 if st == 2 else 0.13
-        pale = rgb(176, 214, 120)  # (a greener head, D151b)
+        rleaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.3 + rnd.uniform(-0.12, 0.12), size * rnd.uniform(1.0, 1.15), size * 1.25,
+              blue[i % 3], bend=0.15, cup=0.45, wave=0.16, pucker=0.01, seed=i)
+    if st >= 2:
+        for i in range(outer - 3):
+            yaw = (i + 0.5) * math.tau / (outer - 3) + rnd.uniform(-0.15, 0.15)
+            rleaf(f"CabbageInner{i}", (0, 0, 0.04), yaw, 0.85, size * 0.72, size * 0.95, rgb(120, 176, 104), bend=-0.25,
+                  cup=0.7, wave=0.12, pucker=0.008, seed=20 + i)
+        hr = 0.085 if st == 2 else 0.13
+        pale = rgb(184, 216, 136)
         ball("CabbageHead", (0, 0, hr * 0.95), (hr, hr, hr * 0.92), pale)
-        for w2 in range(3):  # (inner leaves wrapping it, cupped round it)
-            yaw = w2 * math.tau / 3 + 0.3
-            leaf(f"CabbageWrap{w2}", (math.cos(yaw) * hr * 0.5, math.sin(yaw) * hr * 0.5, 0.01), yaw, 0.45, hr * 1.9, hr * 1.25,
-                 rgb(150, 200, 96), bend=-0.9, fold=0.7, round_tip=0.6, prof=((0.0, 0.15), (0.35, 0.55), (0.7, 0.6), (1.0, 0.35)))
-        for i in range(4 if st == 3 else 3):
-            yaw = i * math.tau / (4 if st == 3 else 3) + rnd.uniform(-0.2, 0.2)
-            leaf(f"CabbageWrap{i}", (math.cos(yaw) * hr * 0.4, math.sin(yaw) * hr * 0.4, 0.02), yaw, 0.35, hr * 2.0, hr * 1.5,
-                 rgb(176, 214, 128), bend=-1.4, fold=0.1, round_tip=0.5)
+        n = 5 if st == 3 else 4
+        for i in range(n):
+            yaw = i * math.tau / n + rnd.uniform(-0.2, 0.2)
+            rleaf(f"CabbageWrap{i}", (math.cos(yaw) * hr * 0.55, math.sin(yaw) * hr * 0.55, 0.015), yaw + math.pi, -0.15, hr * 2.2,
+                  hr * 1.7, rgb(170, 208, 124), bend=-2.0, cup=0.9, wave=0.06, pucker=0.004, rows=7, cols=6, seed=40 + i)
 
 
 def soybeans(st, rnd):
