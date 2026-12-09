@@ -186,6 +186,9 @@ msgstr "Достижение: %s"
 msgid "Achievements"
 msgstr "Достижения"
 
+msgid "Add from the storehouse"
+msgstr "Добавить со склада"
+
 msgid "After Akko has visited 5 times"
 msgstr "После пяти визитов Акко"
 
@@ -266,9 +269,6 @@ msgstr "Ао"
 
 msgid "Arched taiko bridge"
 msgstr "Арочный мост тайко"
-
-msgid "As many as fit (%d)"
-msgstr "Сколько поместится (%d)"
 
 msgid "At least 2 letters"
 msgstr "Не меньше 2 букв"
@@ -765,9 +765,6 @@ msgstr "Слышали? Ночью храмовый колокол зазвон�
 msgid "Dirt path"
 msgstr "Грунтовая дорожка"
 
-msgid "Dishes %d/%d · up to %d portions each"
-msgstr "Блюда %d/%d · до %d порций каждого"
-
 msgid "Done"
 msgstr "Готово"
 
@@ -815,6 +812,9 @@ msgstr "Эми"
 
 msgid "Empty lot: what shall we build?"
 msgstr "Пустой участок: что построим?"
+
+msgid "Empty place"
+msgstr "Свободное место"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Пусто. Посадите что-нибудь на полях фермы, потом сделайте товары в мастерских."
@@ -921,11 +921,11 @@ msgstr "Выполните 2 заказа торговой лодки"
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."
 
-msgid "Fill from storehouse"
-msgstr "Заполнить со склада"
-
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "Выполняйте мои заказы — заплачу щедро. И заведите кур: яйца продаются в любом порту."
+
+msgid "Fill shelf"
+msgstr "Заполнить полку"
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
@@ -935,6 +935,9 @@ msgstr "Хороший товар, хорошие люди. Буду кажду�
 
 msgid "First harvest"
 msgstr "Первый урожай"
+
+msgid "First on the shelf: sells first"
+msgstr "Первым на полке: продаётся первым"
 
 msgid "First quarter"
 msgstr "Первая четверть"
@@ -1068,9 +1071,6 @@ msgstr "Хороший улов"
 msgid "Goods"
 msgstr "Товары"
 
-msgid "Goods %d/%d · up to %d each"
-msgstr "Товары %d/%d · до %d каждого"
-
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
 
@@ -1200,9 +1200,6 @@ msgstr "Хиби"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
 
-msgid "Higher price"
-msgstr "Цена выше"
-
 msgid "Higher price: more coins, some customers pass it by"
 msgstr "Цена выше: больше монет, но некоторые проходят мимо"
 
@@ -1274,12 +1271,6 @@ msgstr "Имо ёкан"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
-
-msgid "In the storehouse"
-msgstr "На складе"
-
-msgid "In the storehouse (the shelf is full: take a good off to add another)"
-msgstr "На складе (полка полна: уберите товар, чтобы добавить другой)"
 
 msgid "Inari shrine"
 msgstr "Храм Инари"
@@ -1482,6 +1473,9 @@ msgstr "Уровень"
 msgid "Level %d"
 msgstr "Уровень %d"
 
+msgid "Level %d: %d goods, up to %d each"
+msgstr "Уровень %d: %d товаров, до %d каждого"
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Осветите город фонарями и торгуйте после заката."
 
@@ -1511,9 +1505,6 @@ msgstr "Лотос"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Громкая, тёплая, всем дарит лишний дайкон."
-
-msgid "Lower price"
-msgstr "Цена ниже"
 
 msgid "Lower price: sells surely"
 msgstr "Цена ниже: продастся наверняка"
@@ -1581,9 +1572,6 @@ msgstr "Это Мацури! Весь город говорит: пора пра
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
 
-msgid "Max"
-msgstr "Макс"
-
 msgid "Menu"
 msgstr "Меню"
 
@@ -1629,9 +1617,6 @@ msgstr "Момо"
 msgid "Moon"
 msgstr "Луна"
 
-msgid "More room: %d goods, up to %d each"
-msgstr "Больше места: %d товаров, до %d каждого"
-
 msgid "More tools"
 msgstr "Ещё инструменты"
 
@@ -1661,6 +1646,9 @@ msgstr "Передвиньте куда хотите и щёлкните, что
 
 msgid "Move over the empty fields and click: each one is planted."
 msgstr "Ведите над пустыми грядками и щёлкайте: каждая засеется."
+
+msgid "Move to the front: sell it first"
+msgstr "Переставить вперёд: продавать первым"
 
 msgid "Move: click a piece"
 msgstr "Переставить: нажмите на объект"
@@ -2091,11 +2079,14 @@ msgstr "Выложите товары на полки лавок."
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
 
-msgid "Put out fewer"
-msgstr "Выставить меньше"
+msgid "Put out %s"
+msgstr "Выставить: %s"
 
-msgid "Put out more"
-msgstr "Выставить больше"
+msgid "Put out fewer (at 0 it comes off the shelf)"
+msgstr "Выставить меньше (при 0 убирается с полки)"
+
+msgid "Put out more (up to %d)"
+msgstr "Выставить больше (до %d)"
 
 msgid "Put out what this place had at the last market, as far as the storehouse allows."
 msgstr "Выставить то же, что было здесь на прошлом рынке, насколько хватит склада."
@@ -2277,12 +2268,6 @@ msgstr "Продайте 300 товаров"
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
 
-msgid "Sell this one earlier"
-msgstr "Продавать это раньше"
-
-msgid "Sell this one later"
-msgstr "Продавать это позже"
-
 msgid "Sellers"
 msgstr "Продавцы"
 
@@ -2321,6 +2306,9 @@ msgstr "Она приедет в гости. Первым делом приве�
 
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Она говорила, что озеро помнит каждый зажжённый фонарь."
+
+msgid "Shelf %d/%d"
+msgstr "Полка %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Тсс… никому не говорите, что я здесь. Просто мне нравится ваш рынок."
@@ -2568,9 +2556,6 @@ msgstr "Прилавок тайяки"
 msgid "Take"
 msgstr "Принять"
 
-msgid "Take everything off the shelf, back to the storehouse."
-msgstr "Убрать всё с полки обратно на склад."
-
 msgid "Take photo (Space)"
 msgstr "Снимок (Пробел)"
 
@@ -2621,6 +2606,9 @@ msgstr "Нажмите на пустое место курятника у гря
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Нажмите на мастерскую, которая это делает (на вывеске видно, что она делает)."
+
+msgid "Tap to change the price"
+msgstr "Нажмите, чтобы изменить цену"
 
 msgid "Task done!"
 msgstr "Задание выполнено!"
@@ -2682,9 +2670,6 @@ msgstr "Собака"
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Приз ярмарки: %s (убран, в режиме стройки)."
 
-msgid "The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."
-msgstr "Первый товар продаётся первым. Низкие цены продают наверняка; высокие приносят больше, но некоторые покупатели проходят мимо. Непроданное после рынка возвращается на склад."
-
 msgid "The first stall"
 msgstr "Первая лавка"
 
@@ -2697,8 +2682,8 @@ msgstr "Урожай отправляется на склад."
 msgid "The homes are full: build another home."
 msgstr "Дома заполнены: постройте ещё один."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "На кухне снова пахнет моти! Несите на рынок (市): Оканэ-сан ждёт."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "На кухне снова пахнет моти! Несите на рынок: Оканэ-сан ждёт."
 
 msgid "The lake"
 msgstr "Озеро"
@@ -2747,6 +2732,9 @@ msgstr "Река"
 
 msgid "The sea cove"
 msgstr "Морская бухта"
+
+msgid "The shelf is full: lower a good to 0 to make room"
+msgstr "Полка полна: уменьшите товар до 0, чтобы освободить место"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."
@@ -2927,6 +2915,9 @@ msgstr "Откроется на более высоком уровне"
 
 msgid "Unlocks at a higher market level."
 msgstr "Откроется на более высоком уровне рынка."
+
+msgid "Upgrade"
+msgstr "Улучшить"
 
 msgid "Upgrade 5 times"
 msgstr "Улучшите 5 раз"
@@ -3114,6 +3105,9 @@ msgstr "может заглянуть новое лицо (%s)"
 msgid "at the counter"
 msgstr "у прилавка"
 
+msgid "coins"
+msgstr "монет"
+
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
 
@@ -3122,6 +3116,9 @@ msgstr "дом на %d жителей"
 
 msgid "in line"
 msgstr "в очереди"
+
+msgid "kitsunebi"
+msgstr "кицунэби"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."

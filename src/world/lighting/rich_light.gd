@@ -4,7 +4,7 @@ extends Node
 ## look. Bounce light (screen-space indirect light: nothing goes black, warm wood lights the ground beside it), deeper
 ## soft ambient occlusion in corners and under eaves, bloom on lanterns and glowing shoji, a night grade of warm
 ## lantern light against deep teal shadows, real lantern light pools around the shops near the camera (a pool of
-## lights moved to the nearest glowing parts), and a gentle tilt-shift blur at the top and bottom of the screen.
+## lights moved to the nearest glowing parts). No depth-of-field blur: the owner, 9 Dec, wants the whole view sharp.
 ## Forward+ only; `enabled` false gives the old look (a before/after comparison).
 
 ## The lights moved around the shops near the camera (on top of DayLighting's few fixed lantern lights).
@@ -13,17 +13,12 @@ const POOL_REACH: float = 28.0
 const POOL_ENERGY: float = 1.2
 const POOL_RANGE: float = 4.2
 const CHECK: float = 0.4
-## The tilt-shift: sharp around the camera's pivot, soft nearer and farther.
-const DOF_NEAR_MARGIN: float = 5.0
-const DOF_FAR_MARGIN: float = 7.0
-const DOF_AMOUNT: float = 0.07
 
 static var enabled: bool = true
 
 var place: PlaceBase
 var _pool: Array[OmniLight3D] = []
 var _check: float = 0.0
-var _attributes: CameraAttributesPractical
 var _on: bool = false
 
 
@@ -39,7 +34,6 @@ func _ready() -> void:
 		light.visible = false
 		add_child(light)
 		_pool.append(light)
-	_attributes = CameraAttributesPractical.new()
 	_switch(enabled)
 
 
@@ -48,7 +42,6 @@ func _process(delta: float) -> void:
 		_switch(enabled)
 	if not _on or place == null or place.camera == null:
 		return
-	_tilt_shift()
 	_check -= delta
 	if _check > 0.0:
 		return
@@ -56,7 +49,7 @@ func _process(delta: float) -> void:
 	_move_pool()
 
 
-## Turns the upgrade on or off (the environment, the camera's blur, the night grade, the pool).
+## Turns the upgrade on or off (the environment, the night grade, the pool).
 func _switch(on: bool) -> void:
 	_on = on
 	var env: Environment = place.world_environment.environment if place != null and place.world_environment != null else null
@@ -65,8 +58,6 @@ func _switch(on: bool) -> void:
 	if place != null and place.lighting != null:
 		place.lighting.rich = on
 		place.lighting.apply_now()
-	if place != null and place.camera != null and place.camera.camera != null:
-		place.camera.camera.attributes = _attributes if on else null
 	if not on:
 		for light: OmniLight3D in _pool:
 			light.visible = false
@@ -90,18 +81,6 @@ static func apply_environment(env: Environment, on: bool) -> void:
 		env.set_glow_level(level, (1.0 if level in [2, 3, 4, 5] else 0.0) if on else (1.0 if level in [2, 4] else 0.0))
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN if on else Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	env.volumetric_fog_enabled = false
-
-
-## The tilt-shift blur follows the camera's distance to its pivot.
-func _tilt_shift() -> void:
-	var d: float = place.camera.distance()
-	_attributes.dof_blur_far_enabled = true
-	_attributes.dof_blur_far_distance = d + DOF_FAR_MARGIN
-	_attributes.dof_blur_far_transition = d * 0.8
-	_attributes.dof_blur_near_enabled = true
-	_attributes.dof_blur_near_distance = maxf(d - DOF_NEAR_MARGIN, 1.0)
-	_attributes.dof_blur_near_transition = maxf(d - DOF_NEAR_MARGIN - 1.0, 0.5) * 0.7
-	_attributes.dof_blur_amount = DOF_AMOUNT
 
 
 ## Puts the pool's lights on the glowing parts (lanterns, shoji, lit counters) nearest the camera's pivot.

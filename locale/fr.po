@@ -186,6 +186,9 @@ msgstr "Succès : %s"
 msgid "Achievements"
 msgstr "Succès"
 
+msgid "Add from the storehouse"
+msgstr "Ajouter depuis l'entrepôt"
+
 msgid "After Akko has visited 5 times"
 msgstr "Après cinq visites d'Akko"
 
@@ -266,9 +269,6 @@ msgstr "Ao"
 
 msgid "Arched taiko bridge"
 msgstr "Pont taiko arqué"
-
-msgid "As many as fit (%d)"
-msgstr "Autant que possible (%d)"
 
 msgid "At least 2 letters"
 msgstr "Au moins 2 lettres"
@@ -765,9 +765,6 @@ msgstr "Vous avez entendu ? La cloche du temple a sonné toute seule cette nuit.
 msgid "Dirt path"
 msgstr "Chemin de terre"
 
-msgid "Dishes %d/%d · up to %d portions each"
-msgstr "Plats %d/%d · jusqu'à %d portions chacun"
-
 msgid "Done"
 msgstr "Fait"
 
@@ -815,6 +812,9 @@ msgstr "Emi"
 
 msgid "Empty lot: what shall we build?"
 msgstr "Terrain libre : que construire ?"
+
+msgid "Empty place"
+msgstr "Place libre"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vide. Plantez sur les champs de la ferme, puis fabriquez dans les ateliers."
@@ -921,11 +921,11 @@ msgstr "Honorer 2 commandes du bateau marchand"
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Remplit chaque place de l'étal avec ce qu'il y a dans l'entrepôt."
 
-msgid "Fill from storehouse"
-msgstr "Remplir depuis l'entrepôt"
-
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "Honorez mes commandes et je paierai bien. Et élevez des poules : les œufs se vendent dans tous les ports."
+
+msgid "Fill shelf"
+msgstr "Remplir l'étal"
 
 msgid "Fill the order"
 msgstr "Honorer la commande"
@@ -935,6 +935,9 @@ msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
 
 msgid "First harvest"
 msgstr "Première récolte"
+
+msgid "First on the shelf: sells first"
+msgstr "En tête de l'étal : se vend en premier"
 
 msgid "First quarter"
 msgstr "Premier quartier"
@@ -1068,9 +1071,6 @@ msgstr "Belle prise"
 msgid "Goods"
 msgstr "Produits"
 
-msgid "Goods %d/%d · up to %d each"
-msgstr "Produits %d/%d · jusqu'à %d chacun"
-
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Les produits viennent de l'entrepôt : cultivez-les et fabriquez-les à la ferme."
 
@@ -1200,9 +1200,6 @@ msgstr "Hibi"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Belle ambiance ; porte chance à la boutique qu'elle visite (ventes en bonus pour la nuit)"
 
-msgid "Higher price"
-msgstr "Prix plus élevé"
-
 msgid "Higher price: more coins, some customers pass it by"
 msgstr "Prix plus élevé : plus de pièces, certains clients passent leur chemin"
 
@@ -1274,12 +1271,6 @@ msgstr "Imo yōkan"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au marché la nuit."
-
-msgid "In the storehouse"
-msgstr "Dans l'entrepôt"
-
-msgid "In the storehouse (the shelf is full: take a good off to add another)"
-msgstr "Dans l'entrepôt (l'étal est plein : retirez un produit pour en ajouter un autre)"
 
 msgid "Inari shrine"
 msgstr "Sanctuaire Inari"
@@ -1482,6 +1473,9 @@ msgstr "Niveau"
 msgid "Level %d"
 msgstr "Niveau %d"
 
+msgid "Level %d: %d goods, up to %d each"
+msgstr "Niveau %d : %d produits, jusqu'à %d chacun"
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "Illuminez la ville de lanternes et restez ouvert après le crépuscule."
 
@@ -1511,9 +1505,6 @@ msgstr "Lotus"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Bruyante et chaleureuse, offre un daikon en plus à tous."
-
-msgid "Lower price"
-msgstr "Prix plus bas"
 
 msgid "Lower price: sells surely"
 msgstr "Prix plus bas : se vend à coup sûr"
@@ -1581,9 +1572,6 @@ msgstr "C'est Matsuri ! Toute la ville en parle : c'est l'heure de la Fête de l
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
-msgid "Max"
-msgstr "Max"
-
 msgid "Menu"
 msgstr "Menu"
 
@@ -1629,9 +1617,6 @@ msgstr "Momo"
 msgid "Moon"
 msgstr "Lune"
 
-msgid "More room: %d goods, up to %d each"
-msgstr "Plus de place : %d produits, jusqu'à %d chacun"
-
 msgid "More tools"
 msgstr "Plus d'outils"
 
@@ -1661,6 +1646,9 @@ msgstr "Déplacez-la où vous voulez et cliquez pour la placer."
 
 msgid "Move over the empty fields and click: each one is planted."
 msgstr "Passez sur les champs vides et cliquez : chacun est planté."
+
+msgid "Move to the front: sell it first"
+msgstr "Mettre devant : le vendre en premier"
 
 msgid "Move: click a piece"
 msgstr "Déplacer : cliquez sur une pièce"
@@ -2091,11 +2079,14 @@ msgstr "Mettez des produits sur les étagères de vos étals."
 msgid "Put it back (Esc)"
 msgstr "Reposer (Échap)"
 
-msgid "Put out fewer"
-msgstr "En exposer moins"
+msgid "Put out %s"
+msgstr "Exposer : %s"
 
-msgid "Put out more"
-msgstr "En exposer plus"
+msgid "Put out fewer (at 0 it comes off the shelf)"
+msgstr "En exposer moins (à 0, il quitte l'étal)"
+
+msgid "Put out more (up to %d)"
+msgstr "En exposer plus (jusqu'à %d)"
 
 msgid "Put out what this place had at the last market, as far as the storehouse allows."
 msgstr "Expose ce que cet endroit avait au dernier marché, selon ce que permet l'entrepôt."
@@ -2277,12 +2268,6 @@ msgstr "Vendre 300 articles"
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
 
-msgid "Sell this one earlier"
-msgstr "Vendre celui-ci plus tôt"
-
-msgid "Sell this one later"
-msgstr "Vendre celui-ci plus tard"
-
 msgid "Sellers"
 msgstr "Vendeurs"
 
@@ -2321,6 +2306,9 @@ msgstr "Elle vient me rendre visite. Je l'amènerai à votre marché avant tout.
 
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Elle disait que le lac se souvient de chaque lanterne jamais allumée."
+
+msgid "Shelf %d/%d"
+msgstr "Étal %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Chut... ne dites à personne que je suis là. J'aime juste votre marché."
@@ -2568,9 +2556,6 @@ msgstr "Étal de taiyaki"
 msgid "Take"
 msgstr "Accepter"
 
-msgid "Take everything off the shelf, back to the storehouse."
-msgstr "Retire tout de l'étal et le remet dans l'entrepôt."
-
 msgid "Take photo (Space)"
 msgstr "Prendre une photo (Espace)"
 
@@ -2621,6 +2606,9 @@ msgstr "Touchez le terrain vide du poulailler près des champs et construisez-le
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Touchez l'atelier qui le fabrique (son enseigne montre ce qu'il fait)."
+
+msgid "Tap to change the price"
+msgstr "Touchez pour changer le prix"
 
 msgid "Task done!"
 msgstr "Tâche terminée !"
@@ -2682,9 +2670,6 @@ msgstr "Le chien"
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Le prix de la foire : %s (rangé, en mode construction)."
 
-msgid "The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."
-msgstr "Le premier produit se vend en premier. Les prix bas vendent sûrement ; les prix hauts rapportent plus, mais certains clients passent leur chemin. Ce qui n'est pas vendu retourne à l'entrepôt après le marché."
-
 msgid "The first stall"
 msgstr "La première échoppe"
 
@@ -2697,8 +2682,8 @@ msgstr "La récolte va dans votre entrepôt."
 msgid "The homes are full: build another home."
 msgstr "Les maisons sont pleines : construisez-en une autre."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "La cuisine sent à nouveau le mochi ! Portez-le au marché (市) : Okane-san vous attend."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "La cuisine sent à nouveau le mochi ! Portez-le au marché : Okane-san vous attend."
 
 msgid "The lake"
 msgstr "Le lac"
@@ -2747,6 +2732,9 @@ msgstr "La rivière"
 
 msgid "The sea cove"
 msgstr "La crique"
+
+msgid "The shelf is full: lower a good to 0 to make room"
+msgstr "L'étal est plein : descendez un produit à 0 pour faire de la place"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Les rayons sont vides : cliquez sur une échoppe pour y mettre des marchandises."
@@ -2927,6 +2915,9 @@ msgstr "Se débloque à un niveau supérieur"
 
 msgid "Unlocks at a higher market level."
 msgstr "Se débloque à un niveau de marché plus élevé."
+
+msgid "Upgrade"
+msgstr "Améliorer"
 
 msgid "Upgrade 5 times"
 msgstr "Améliorer 5 fois"
@@ -3114,6 +3105,9 @@ msgstr "un nouveau visage pourrait venir (%s)"
 msgid "at the counter"
 msgstr "au comptoir"
 
+msgid "coins"
+msgstr "pièces"
+
 msgid "grow rice in the fields."
 msgstr "cultivez du riz dans les champs."
 
@@ -3122,6 +3116,9 @@ msgstr "logement pour %d habitants"
 
 msgid "in line"
 msgstr "dans la file"
+
+msgid "kitsunebi"
+msgstr "kitsunebi"
 
 msgid "make it at the feed mill."
 msgstr "fabriquez-en au moulin à fourrage."

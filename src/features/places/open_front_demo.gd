@@ -150,7 +150,8 @@ func _setup_card(market: MarketBase, play: GamePlay, slots: Array[BuildingSlot])
 	await _shot("s2_setup_card_filled")
 	var plan: Array = play._plan_of(String(veg.id))
 	if plan.size() >= 2:
-		await play._set_plan(veg, play._moved(plan, plan.size() - 1, -1))
+		var last_g: Array = plan[plan.size() - 1]
+		await play._set_plan(veg, [last_g] + plan.slice(0, plan.size() - 1))
 		await play.ask(&"set_price", {"item": String(plan[0][0]), "setting": 1})
 	await _wait(1.2)
 	await _shot("s3_setup_card_order_price")

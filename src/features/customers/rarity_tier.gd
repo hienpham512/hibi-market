@@ -9,6 +9,12 @@ enum Tier { COMMON, UNCOMMON, RARE, EPIC, MYTHIC, LEGENDARY }
 @export var display_name: String = ""
 ## The kanji on its badge (並, 稀, 珍, 秘, 幻, 伝説).
 @export var badge: String = ""
+
+
+## The badge as shown: its kanji in Japanese; in other languages none (the tier's colour tells it, and its name where
+## there is room: the owner, 9 Dec, no Japanese text outside Japanese).
+func shown_badge() -> String:
+	return badge if GameLanguage.current() == "ja" else ""
 ## Name plate and Customer Book card colour; `edge` for Mythic's gold edge (transparent: none).
 @export var colour: Color = Color(0.96, 0.92, 0.82)
 @export var edge: Color = Color(0, 0, 0, 0)

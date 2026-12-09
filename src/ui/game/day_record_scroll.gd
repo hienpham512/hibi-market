@@ -111,7 +111,7 @@ func _contents() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 7)
 	col.custom_minimum_size = Vector2(1080, 0)
-	var head: Label = UiStyle.title(tr("Market day %d report") % day_number + "  ·  市の報告", 18)
+	var head: Label = UiStyle.title(tr("Market day %d report") % day_number + ("  ·  市の報告" if GameLanguage.current() == "ja" else ""), 18)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
 	var since: Label = UiStyle.label(tr("The market was open %d min · money in and out since the last report") % int(record.get("open_minutes", 0)), 9, UiStyle.MUTED)
@@ -137,7 +137,7 @@ func _contents() -> Control:
 	line.add_theme_constant_override(&"separation", 14)
 	left.add_child(line)
 	line.add_child(UiStyle.label(tr("Profit of the market day"), 12, UiPanel.TEXT))
-	var profit_text: String = "%+d" % profit + "銭"
+	var profit_text: String = "%+d" % profit + Money.t("銭")
 	var p: Label = UiStyle.title(profit_text, 22, UP if profit >= 0 else DOWN)
 	p.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	line.add_child(p)
@@ -226,9 +226,9 @@ func _places() -> Control:
 	for id: Variant in ids:
 		var d: Dictionary = places[id]
 		var name_text: String = String(place_names.get(String(id), String(id)))
-		var right: String = tr("%d sold") % int(d.sold) + "  ·  %d銭" % int(d.coins)
+		var right: String = tr("%d sold") % int(d.sold) + Money.t("  ·  %d銭") % int(d.coins)
 		if int(d.fox) > 0:
-			right += "  ·  %d狐火" % int(d.fox)
+			right += Money.t("  ·  %d狐火") % int(d.fox)
 		col.add_child(_row(("★ " if String(id) == best else "") + name_text, right, GOLD if String(id) == best else UiPanel.TEXT))
 		var notes: Array[String] = []
 		if out_at.has(id):
@@ -269,12 +269,12 @@ func _ledger(title: String, amounts: Dictionary, order: Array[String], names: Di
 		if int(amounts.get(kind, 0)) == 0:
 			continue
 		any = true
-		col.add_child(_row(tr(String(names.get(kind, kind))), "%d銭" % int(amounts[kind]), UiPanel.TEXT))
+		col.add_child(_row(tr(String(names.get(kind, kind))), Money.t("%d銭") % int(amounts[kind]), UiPanel.TEXT))
 	if not any:
 		col.add_child(UiStyle.label(tr("Nothing today"), 10, UiStyle.MUTED))
-	col.add_child(_row(tr("Total"), "%d銭" % DayRecord.total(amounts), colour))
+	col.add_child(_row(tr("Total"), Money.t("%d銭") % DayRecord.total(amounts), colour))
 	if fox > 0:
-		col.add_child(_row(tr("Kitsunebi"), "%d狐火" % fox, colour))
+		col.add_child(_row(tr("Kitsunebi"), Money.t("%d狐火") % fox, colour))
 	return col
 
 
@@ -343,7 +343,7 @@ func _week() -> Control:
 	var total: int = 0
 	for v: int in week:
 		total += v
-	var t: Label = UiStyle.title(tr("The last seven markets") + "  %+d銭" % total, 13, GOLD)
+	var t: Label = UiStyle.title(tr("The last seven markets") + Money.t("  %+d銭") % total, 13, GOLD)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(t)
 	var chart := _Bars.new()

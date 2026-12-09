@@ -189,7 +189,7 @@ func _update_bar() -> void:
 	for e: Variant in sales:
 		if not bool(e.fox):
 			coins += int(e.paid)
-	_line.text = (tr("%d waiting") % waiting) + "   ·   " + (tr("Sold here %d · %s") % [sales.size(), "%d銭" % coins])
+	_line.text = (tr("%d waiting") % waiting) + "   ·   " + (tr("Sold here %d · %s") % [sales.size(), Money.t("%d銭") % coins])
 	if not sales.is_empty() and play != null:
 		var e: Dictionary = sales[0]
 		var pr: CustomerProfile = play._profile(String(e.who))

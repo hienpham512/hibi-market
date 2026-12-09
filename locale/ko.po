@@ -186,6 +186,9 @@ msgstr "업적: %s"
 msgid "Achievements"
 msgstr "업적"
 
+msgid "Add from the storehouse"
+msgstr "창고에서 진열하기"
+
 msgid "After Akko has visited 5 times"
 msgstr "앗코가 5번 온 뒤"
 
@@ -266,9 +269,6 @@ msgstr "아오"
 
 msgid "Arched taiko bridge"
 msgstr "아치형 다이코 다리"
-
-msgid "As many as fit (%d)"
-msgstr "들어가는 만큼 (%d)"
 
 msgid "At least 2 letters"
 msgstr "2글자 이상"
@@ -765,9 +765,6 @@ msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들�
 msgid "Dirt path"
 msgstr "흙길"
 
-msgid "Dishes %d/%d · up to %d portions each"
-msgstr "요리 %d/%d · 각 %d인분까지"
-
 msgid "Done"
 msgstr "완료"
 
@@ -815,6 +812,9 @@ msgstr "에미"
 
 msgid "Empty lot: what shall we build?"
 msgstr "빈 땅: 무엇을 지을까요?"
+
+msgid "Empty place"
+msgstr "빈자리"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
@@ -921,11 +921,11 @@ msgstr "상선 주문 2번 처리하기"
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "창고에 있는 물건으로 선반을 가득 채워요."
 
-msgid "Fill from storehouse"
-msgstr "창고에서 채우기"
-
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "내 주문을 채워 주면 후하게 쳐 주지. 닭도 길러 봐요. 달걀은 어느 항구에서나 팔려요."
+
+msgid "Fill shelf"
+msgstr "선반 채우기"
 
 msgid "Fill the order"
 msgstr "주문 처리"
@@ -935,6 +935,9 @@ msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
 
 msgid "First harvest"
 msgstr "첫 수확"
+
+msgid "First on the shelf: sells first"
+msgstr "선반 맨 앞: 가장 먼저 팔려요"
 
 msgid "First quarter"
 msgstr "상현달"
@@ -1068,9 +1071,6 @@ msgstr "잘 낚았어요"
 msgid "Goods"
 msgstr "물건"
 
-msgid "Goods %d/%d · up to %d each"
-msgstr "상품 %d/%d · 각 %d개까지"
-
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
 
@@ -1200,9 +1200,6 @@ msgstr "히비"
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
 
-msgid "Higher price"
-msgstr "높은 가격"
-
 msgid "Higher price: more coins, some customers pass it by"
 msgstr "높은 가격: 더 벌지만 지나치는 손님도 있어요"
 
@@ -1274,12 +1271,6 @@ msgstr "고구마 양갱"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
-
-msgid "In the storehouse"
-msgstr "창고에 있는 것"
-
-msgid "In the storehouse (the shelf is full: take a good off to add another)"
-msgstr "창고에 있는 것 (선반이 가득 찼어요: 하나를 내려야 다른 걸 놓을 수 있어요)"
 
 msgid "Inari shrine"
 msgstr "이나리 신사"
@@ -1482,6 +1473,9 @@ msgstr "레벨"
 msgid "Level %d"
 msgstr "레벨 %d"
 
+msgid "Level %d: %d goods, up to %d each"
+msgstr "레벨 %d: 상품 %d종, 각 %d개까지"
+
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
@@ -1511,9 +1505,6 @@ msgstr "연꽃"
 
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
-
-msgid "Lower price"
-msgstr "낮은 가격"
 
 msgid "Lower price: sells surely"
 msgstr "낮은 가격: 확실히 팔려요"
@@ -1581,9 +1572,6 @@ msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때�
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
 
-msgid "Max"
-msgstr "최대"
-
 msgid "Menu"
 msgstr "메뉴"
 
@@ -1629,9 +1617,6 @@ msgstr "모모"
 msgid "Moon"
 msgstr "달"
 
-msgid "More room: %d goods, up to %d each"
-msgstr "더 넓어져요: 상품 %d종, 각 %d개까지"
-
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -1661,6 +1646,9 @@ msgstr "원하는 곳으로 옮기고 클릭해서 놓아요."
 
 msgid "Move over the empty fields and click: each one is planted."
 msgstr "빈 밭 위에서 클릭하면 하나씩 심어져요."
+
+msgid "Move to the front: sell it first"
+msgstr "맨 앞으로: 먼저 팔기"
 
 msgid "Move: click a piece"
 msgstr "이동: 물건을 클릭"
@@ -2091,11 +2079,14 @@ msgstr "가게 선반에 물건을 진열해요."
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
 
-msgid "Put out fewer"
-msgstr "줄이기"
+msgid "Put out %s"
+msgstr "%s 진열하기"
 
-msgid "Put out more"
-msgstr "늘리기"
+msgid "Put out fewer (at 0 it comes off the shelf)"
+msgstr "줄이기 (0이 되면 선반에서 내려요)"
+
+msgid "Put out more (up to %d)"
+msgstr "늘리기 (%d개까지)"
 
 msgid "Put out what this place had at the last market, as far as the storehouse allows."
 msgstr "지난 장과 같은 물건을 창고에 있는 만큼 진열해요."
@@ -2277,12 +2268,6 @@ msgstr "물건 300개 팔기"
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
 
-msgid "Sell this one earlier"
-msgstr "먼저 팔기"
-
-msgid "Sell this one later"
-msgstr "나중에 팔기"
-
 msgid "Sellers"
 msgstr "판매원"
 
@@ -2321,6 +2306,9 @@ msgstr "그 아이가 찾아온대요. 제일 먼저 당신 시장에 데려올�
 
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "그녀는 호수가 켜졌던 모든 등불을 기억한다고 말하곤 했죠."
+
+msgid "Shelf %d/%d"
+msgstr "선반 %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "쉿… 제가 여기 있다고 아무에게도 말하지 마세요. 그냥 이 시장이 좋아서요."
@@ -2568,9 +2556,6 @@ msgstr "붕어빵 노점"
 msgid "Take"
 msgstr "받기"
 
-msgid "Take everything off the shelf, back to the storehouse."
-msgstr "선반의 물건을 모두 내려 창고로 돌려보내요."
-
 msgid "Take photo (Space)"
 msgstr "찍기 (Space)"
 
@@ -2622,6 +2607,9 @@ msgstr "밭 옆 빈터를 탭해서 닭장을 지어요."
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "그걸 만드는 공방을 탭해요 (간판에 만드는 물건이 그려져 있어요)."
 
+msgid "Tap to change the price"
+msgstr "눌러서 가격 바꾸기"
+
 msgid "Task done!"
 msgstr "과제 완료!"
 
@@ -2653,7 +2641,7 @@ msgid "Ten customers met"
 msgstr "손님 10명"
 
 msgid "Ten thousand coins"
-msgstr "만 銭"
+msgstr "만 전"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
@@ -2682,9 +2670,6 @@ msgstr "강아지"
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "장터 상품: %s (건설 모드에 보관)."
 
-msgid "The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."
-msgstr "첫 번째 상품부터 먼저 팔려요. 싸게 하면 확실히 팔리고, 비싸게 하면 더 벌지만 그냥 지나가는 손님도 있어요. 남은 건 장이 끝나면 창고로 돌아가요."
-
 msgid "The first stall"
 msgstr "첫 번째 가게"
 
@@ -2697,8 +2682,8 @@ msgstr "수확물은 창고로 가요."
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "부엌에서 다시 모찌 냄새가 나요! 시장(市)으로 가져가요. 오카네 씨가 기다려요."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
 
 msgid "The lake"
 msgstr "호수"
@@ -2747,6 +2732,9 @@ msgstr "강"
 
 msgid "The sea cove"
 msgstr "바다 만"
+
+msgid "The shelf is full: lower a good to 0 to make room"
+msgstr "선반이 가득 찼어요: 상품 하나를 0으로 줄이면 자리가 생겨요"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "진열대가 비었어요. 노점을 눌러 물건을 올리세요."
@@ -2927,6 +2915,9 @@ msgstr "더 높은 레벨에서 해제"
 
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
+
+msgid "Upgrade"
+msgstr "업그레이드"
 
 msgid "Upgrade 5 times"
 msgstr "5번 업그레이드하기"
@@ -3114,6 +3105,9 @@ msgstr "새 손님이 올지도 몰라요 (%s)"
 msgid "at the counter"
 msgstr "계산대에서"
 
+msgid "coins"
+msgstr "전"
+
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
 
@@ -3122,6 +3116,9 @@ msgstr "주민 %d명이 사는 집"
 
 msgid "in line"
 msgstr "줄 서는 중"
+
+msgid "kitsunebi"
+msgstr "여우불"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."

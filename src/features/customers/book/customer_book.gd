@@ -149,7 +149,7 @@ static func total(among: Array[CustomerProfile], book_state: CustomerBookState) 
 
 ## A tier's completion line: "並 Common 7/11".
 static func tier_line(tier: RarityTier, count: Vector2i) -> String:
-	return "%s %s %d/%d" % [tier.badge, GameLanguage.t(tier.display_name), count.x, count.y]
+	return ("%s %s %d/%d" % [tier.shown_badge(), GameLanguage.t(tier.display_name), count.x, count.y]).strip_edges()
 
 
 ## What a card shows: {id, discovered, name ("???" before meeting), hint (only before meeting), tier, badge,
@@ -163,7 +163,7 @@ static func card_view(profile: CustomerProfile, book_state: CustomerBookState) -
 		&"name": GameLanguage.t(profile.character.display_name) if met else UNKNOWN,
 		&"hint": "" if met else GameLanguage.t(profile.book_hint),
 		&"tier": tier_of(profile),
-		&"badge": tier.badge if tier != null else "",
+		&"badge": (tier.badge if GameLanguage.current() == "ja" else GameLanguage.t(tier.display_name)) if tier != null else "",
 		&"colour": tier.colour if tier != null else UiStyle.CREAM_DEEP,
 		&"edge": tier.edge if tier != null else Color(0, 0, 0, 0),
 		&"glow": tier.glow if tier != null else false,

@@ -182,9 +182,9 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	col.add_child(name_label)
 	var parts: PackedStringArray = ["%d/%d" % [have, g.target]]
 	if g.coins > 0:
-		parts.append("+%d銭" % g.coins)
+		parts.append(Money.t("+%d銭") % g.coins)
 	if g.fox > 0:
-		parts.append("+%d狐火" % g.fox)
+		parts.append(Money.t("+%d狐火") % g.fox)
 	if g.xp > 0:
 		parts.append("+%d XP" % g.xp)
 	var reward_text: String = "   ".join(parts)
@@ -332,9 +332,9 @@ func _claim(g: GoalData) -> void:
 		_sound(&"fanfare")
 		var parts: PackedStringArray = []
 		if int(r.data.coins) > 0:
-			parts.append("+%d銭" % int(r.data.coins))
+			parts.append(Money.t("+%d銭") % int(r.data.coins))
 		if int(r.data.fox) > 0:
-			parts.append("+%d狐火" % int(r.data.fox))
+			parts.append(Money.t("+%d狐火") % int(r.data.fox))
 		hud.toast(tr("Goal complete!") + "  " + "  ".join(parts))
 		_show_goals()
 
@@ -500,7 +500,7 @@ func _give(who: String) -> void:
 	_sound(&"fanfare")
 	var pr: CustomerProfile = _profile(who)
 	var name_text: String = tr(pr.character.display_name) if pr != null else who
-	hud.toast(tr("%s is happy!") % name_text + "  +%d銭  ♥" % int(r.data.coins))
+	hud.toast(tr("%s is happy!") % name_text + Money.t("  +%d銭  ♥") % int(r.data.coins))
 	var market := places.places.get(&"market") as MarketBase
 	var c := market.present_ids.get(StringName(who)) as MarketCharacter if market != null else null
 	if c != null and is_instance_valid(c):
@@ -589,7 +589,7 @@ func _fill(order: Dictionary) -> void:
 	if r.accepted:
 		_sound(&"bell")
 		hud.panel.hide_panel()
-		hud.toast(tr("Order filled!") + "  +%d銭" % int(r.data.coins))
+		hud.toast(tr("Order filled!") + Money.t("  +%d銭") % int(r.data.coins))
 
 
 ## Helpers (store level 3 and up) restock the shelves from the storehouse on their own.
@@ -1028,8 +1028,8 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 		var claimed: bool = game.books_claimed.has(book + ":" + step)
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 10)
-		var reward_text: String = (tr("Half the book") if step == "half" else tr("The whole book")) + "  (%d/%d)   +%d銭" % [mini(found, need), need,
-			Books.HALF_COINS if step == "half" else Books.ALL_COINS] + ("" if step == "half" else "  +%d狐火" % Books.ALL_FOX)
+		var reward_text: String = (tr("Half the book") if step == "half" else tr("The whole book")) + Money.t("  (%d/%d)   +%d銭") % [mini(found, need), need,
+			Books.HALF_COINS if step == "half" else Books.ALL_COINS] + ("" if step == "half" else Money.t("  +%d狐火") % Books.ALL_FOX)
 		var l: Label = UiStyle.label(reward_text, 10, UiPanel.TEXT)
 		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1055,7 +1055,7 @@ func _claim_book(book: String, step: String) -> void:
 	var r: BackendResult = await ask(&"claim_book", {"book": book, "step": step})
 	if r.accepted:
 		_sound(&"fanfare")
-		hud.toast(tr("%s reward!") % tr(String(Books.NAMES[book])) + "  +%d銭" % int(r.data.coins) + (" +%d狐火" % int(r.data.fox) if int(r.data.fox) > 0 else ""))
+		hud.toast(tr("%s reward!") % tr(String(Books.NAMES[book])) + Money.t("  +%d銭") % int(r.data.coins) + (Money.t(" +%d狐火") % int(r.data.fox) if int(r.data.fox) > 0 else ""))
 
 
 # --- today's tasks (D97, Hibi Town's daily quests) ---------------------------------------------------------------------
@@ -1090,7 +1090,7 @@ func _fill_today(w: CatalogWindow) -> void:
 		var name_label: Label = UiStyle.label(text, 11, UiStyle.GOOD if done else UiPanel.TEXT)
 		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		col.add_child(name_label)
-		var info_text: String = "%d/%d   +%d銭   +%d XP" % [have, int(q.target), int(q.coins), int(q.xp)]
+		var info_text: String = Money.t("%d/%d   +%d銭   +%d XP") % [have, int(q.target), int(q.coins), int(q.xp)]
 		var info: Label = UiStyle.label(info_text, 9, Color("ffd27a"))
 		info.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		col.add_child(info)
@@ -1111,7 +1111,7 @@ func _claim_daily(index: int) -> void:
 	var r: BackendResult = await ask(&"claim_daily", {"index": index})
 	if r.accepted:
 		_sound(&"fanfare")
-		hud.toast(tr("Task done!") + "  +%d銭  +%d XP" % [int(r.data.coins), int(r.data.xp)])
+		hud.toast(tr("Task done!") + Money.t("  +%d銭  +%d XP") % [int(r.data.coins), int(r.data.xp)])
 
 
 # --- the animals, one by one (D97, Hibi Town's ranch) -------------------------------------------------------------------
@@ -1142,7 +1142,7 @@ func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
 				func() -> void: _feed_animal(p, id, -1), have > 0, "×%d" % have, &"default")
 		if list.size() < cap:
 			var price: int = MarketRules.next_animal_price(game, id)
-			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, "%d銭" % price, &"buy"))
+			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, Money.t("%d銭") % price, &"buy"))
 
 
 func _feed_animal(p: PlaceBase, id: String, index: int) -> void:
@@ -1435,9 +1435,9 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 18)
 	head.add_child(Icons.amount("shop", tr("%d sold") % sales.size(), 26.0, UiPanel.TEXT))
-	head.add_child(Icons.amount("coin", "%d銭" % coins, 26.0, Color("ffd27a")))
+	head.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, Color("ffd27a")))
 	if fox > 0:
-		head.add_child(Icons.amount("kitsunebi", "%d狐火" % fox, 26.0, Color(0.7, 0.85, 1.0)))
+		head.add_child(Icons.amount("kitsunebi", Money.t("%d狐火") % fox, 26.0, Color(0.7, 0.85, 1.0)))
 	if not best.is_empty():
 		var item: ItemData = game.items.get(StringName(best)) as ItemData
 		head.add_child(Icons.amount(best, tr("Best seller: %s (%d)") % [tr(item.display_name) if item != null else best, int(counts[best])], 26.0, UiPanel.TEXT))
@@ -1463,7 +1463,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain(("+%d狐火" if bool(e.fox) else "+%d銭") % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
+		row.add_child(_plain((Money.t("+%d狐火") if bool(e.fox) else Money.t("+%d銭")) % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
 		w.row(row)
 
 
@@ -1573,14 +1573,14 @@ func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	w.row(row)
 
 
-## The Setup tab: the place's setup card (game-flow 3.1, D111). Which goods it sells this market (a restaurant: the
-## dishes on its menu), how many of each are put out (reserved from the storehouse; what isn't sold goes back after the
-## report), each good's price, and their order (the first sells first). The room grows with the level. The head says
-## what it earns if everything sells and how long the stock may last; shortcuts fill it in one tap. Works before the
-## market opens and while it runs (raise quantities or add goods). Every change is a request; the card stays open.
+## The Setup tab: the place's setup card (game-flow 3.1, D111; made simple, D114). The shelf's places as rows (as many
+## as its level allows): each good with − / + for how many are put out and its price as a chip (tap: dearer, cheaper,
+## suggested). Its number moves it to the front (the first sells first). Under it, the storehouse's goods as small
+## pictures: a tap puts one out (as many as fit). One line on top: how full, what it earns if all sells, how long it
+## lasts, and Fill shelf (or Same as last market). Goods are reserved from the storehouse; what isn't sold goes back
+## after the market. Works before and while the market runs; the card stays open.
 func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
-	var restaurant: bool = MarketRules.is_restaurant_store(game, store)
 	var space: Vector2i = MarketRules.room(game, store, slot.level)
 	var plan: Array = _plan_of(store)
 	var shelf: Dictionary = game.stock.get(store, {})
@@ -1592,144 +1592,158 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 			income += MarketRules.price_of(game, item) * int(g[1])
 			total += int(g[1])
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 16)
-	head.add_child(Icons.amount("shop", (tr("Dishes %d/%d · up to %d portions each") if restaurant else tr("Goods %d/%d · up to %d each"))
-		% [plan.size(), space.x, space.y], 26.0, UiStyle.ERROR if plan.is_empty() else UiPanel.TEXT))
-	head.add_child(Icons.amount("coin", tr("≈ %d銭 if all sells") % income, 26.0, Color("ffd27a")))
-	head.add_child(Icons.amount("clock", _lasts_text(store, total), 26.0, UiPanel.TEXT))
-	w.row(head)
-	var tools := HBoxContainer.new()
-	tools.add_theme_constant_override(&"separation", 8)
-	var last: Array = MarketRules.last_setup(game, store)
-	var same: Button = UiStyle.button(tr("Same as last market"), 11)
-	same.disabled = last.is_empty() or last == plan
-	same.tooltip_text = tr("Put out what this place had at the last market, as far as the storehouse allows.")
-	same.pressed.connect(func() -> void: _set_plan(slot, last))
-	tools.add_child(same)
-	var fill: Button = UiStyle.button(tr("Fill from storehouse"), 11)
-	fill.tooltip_text = tr("Fill every place on the shelf with what is in the storehouse.")
-	fill.pressed.connect(func() -> void: _restock_all(slot))
-	tools.add_child(fill)
-	var clear: Button = UiStyle.button(tr("Clear"), 11)
-	clear.disabled = plan.is_empty()
-	clear.tooltip_text = tr("Take everything off the shelf, back to the storehouse.")
-	clear.pressed.connect(func() -> void: _set_plan(slot, []))
-	tools.add_child(clear)
+	head.add_theme_constant_override(&"separation", 18)
+	head.add_child(Icons.amount("shop", tr("Shelf %d/%d") % [plan.size(), space.x], 26.0, UiStyle.ERROR if plan.is_empty() else UiPanel.TEXT))
+	if total > 0:
+		head.add_child(Icons.amount("coin", Money.t(tr("≈ %d銭 if all sells")) % income, 26.0, Color("ffd27a")))
+		head.add_child(_plain(_lasts_text(store, total), 10, Color(UiPanel.TEXT, 0.7)))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tools.add_child(spacer)
-	var market := p as MarketBase
-	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
-	if game.sellers_at(store).is_empty() and game.market_open_at > 0 and not MarketVisitors.is_restaurant(slot):
-		var serve: Button = UiStyle.button(tr("Serve the next") + (" (%d)" % waiting if waiting > 0 else ""), 11)
-		serve.disabled = waiting <= 0
-		serve.pressed.connect(func() -> void: serve_line(market, store))
-		tools.add_child(serve)
+	head.add_child(spacer)
+	var last: Array = MarketRules.last_setup(game, store)
+	if plan.is_empty() and not last.is_empty():
+		var same: Button = UiStyle.button(tr("Same as last market"), 12)
+		same.tooltip_text = tr("Put out what this place had at the last market, as far as the storehouse allows.")
+		same.pressed.connect(func() -> void: _set_plan(slot, last))
+		head.add_child(same)
+	var fill: Button = UiStyle.button(tr("Fill shelf"), 12)
+	fill.tooltip_text = tr("Fill every place on the shelf with what is in the storehouse.")
+	fill.disabled = not _can_fill(store, space, plan, shelf)
+	fill.pressed.connect(func() -> void: _restock_all(slot))
+	head.add_child(fill)
+	w.row(head)
+	for i: int in space.x:  # (the shelf's places: front first)
+		if i < plan.size():
+			var item: ItemData = game.items.get(StringName(String(plan[i][0]))) as ItemData
+			if item != null:
+				w.row(_setup_row(slot, item, i, plan, space, int(shelf.get(String(item.id), 0))))
+		else:
+			w.row(_empty_place(i))
+	var room_left: bool = plan.size() < space.x
+	var add := HFlowContainer.new()
+	add.add_theme_constant_override(&"h_separation", 8)
+	add.add_theme_constant_override(&"v_separation", 8)
+	for item: ItemData in _sorted_items(-1):  # (the storehouse: a tap puts it out)
+		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
+			continue
+		var have_text: String = "×%d" % game.count(item.id)
+		var b: Button = UiStyle.button(have_text, 11)
+		b.icon = Icons.best(String(item.id))
+		b.add_theme_constant_override(&"icon_max_width", 30)
+		b.tooltip_text = tr("Put out %s") % tr(item.display_name)
+		b.disabled = not room_left
+		var id := String(item.id)
+		var n: int = mini(space.y, game.count(item.id))
+		b.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, n)))
+		add.add_child(b)
+	if add.get_child_count() > 0:
+		w.row(_plain(tr("Add from the storehouse") if room_left else tr("The shelf is full: lower a good to 0 to make room"), 10, Color(UiPanel.TEXT, 0.7)))
+		w.row(add)
+	elif plan.is_empty():
+		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
 	if slot.level < slot.levels.size():
+		var next: Vector2i = MarketRules.room(game, store, slot.level + 1)
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
-		var up: Button = UiStyle.button(tr("Upgrade to level %d") % (slot.level + 1) + "  %d銭" % int(cost.coins)
-			+ ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else ""), 11)
+		var up_row := HBoxContainer.new()
+		up_row.add_theme_constant_override(&"separation", 10)
+		up_row.add_child(_plain(tr("Level %d: %d goods, up to %d each") % [slot.level + 1, next.x, next.y], 10, Color(UiPanel.TEXT, 0.7)))
+		var up: Button = UiStyle.button(tr("Upgrade") + Money.t("  %d銭") % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else ""), 10)
 		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox)
-		up.tooltip_text = tr("More room: %d goods, up to %d each") % [MarketRules.room(game, store, slot.level + 1).x, MarketRules.room(game, store, slot.level + 1).y]
 		up.pressed.connect(func() -> void:
 			close_window()
 			_upgrade(p, slot))
-		tools.add_child(up)
-	w.row(tools)
-	for i: int in plan.size():  # (what it sells, front shelf first)
-		var item: ItemData = game.items.get(StringName(String(plan[i][0]))) as ItemData
-		if item != null:
-			w.row(_setup_row(slot, item, i, plan, space, int(shelf.get(String(item.id), 0))))
-	var others: int = 0
-	for item: ItemData in _sorted_items(-1):  # (what else it could sell, from the storehouse)
-		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
-			continue
-		if others == 0:
-			w.row(_plain(tr("In the storehouse") if plan.size() < space.x else tr("In the storehouse (the shelf is full: take a good off to add another)"), 10, Color(UiPanel.TEXT, 0.7)))
-		others += 1
-		w.row(_setup_row(slot, item, -1, plan, space, 0))
-	if plan.is_empty() and others == 0:
-		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
-	else:
-		w.note(tr("The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."))
+		up_row.add_child(up)
+		w.row(up_row)
 
 
-## One good on the setup card: its picture, name and storehouse count; its order (up, down); how many are put out (−, +,
-## Max); its price (−, +). `at`: its place in the plan, or -1 (not on the shelf yet).
+## Is there anything Fill shelf would change (room on the shelf or below its most, and goods in the storehouse)?
+func _can_fill(store: String, space: Vector2i, plan: Array, shelf: Dictionary) -> bool:
+	for g: Array in plan:
+		if int(g[1]) < space.y and game.count(StringName(String(g[0]))) > 0:
+			return true
+	if plan.size() < space.x:
+		for item: ItemData in game.items.values():
+			if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
+				return true
+	return false
+
+
+## A place on the shelf with nothing on it.
+func _empty_place(i: int) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	var num: Label = _plain("%d" % (i + 1), 12, Color(UiPanel.TEXT, 0.35))
+	num.custom_minimum_size = Vector2(34, 48)
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(num)
+	row.add_child(_plain(tr("Empty place"), 11, Color(UiPanel.TEXT, 0.4)))
+	return row
+
+
+## One good on the shelf: its number (tap: sell it first), picture, name and what is left in the storehouse; − / + for
+## how many are put out; its price as a chip (tap: dearer, then cheaper, then the suggested price again).
 func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space: Vector2i, on_shelf: int) -> Control:
 	var id := String(item.id)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 8)
+	row.add_theme_constant_override(&"separation", 12)
+	var num_text: String = str(at + 1)
+	var num: Button = UiStyle.button(num_text, 12)
+	num.custom_minimum_size = Vector2(34, 0)
+	num.disabled = at <= 0
+	num.tooltip_text = tr("First on the shelf: sells first") if at == 0 else tr("Move to the front: sell it first")
+	num.pressed.connect(func() -> void:
+		var out: Array = plan.duplicate(true)
+		var g: Variant = out[at]
+		out.remove_at(at)
+		out.insert(0, g)
+		_set_plan(slot, out))
+	row.add_child(num)
 	var pic := TextureRect.new()
 	pic.texture = Icons.best(id)
-	pic.custom_minimum_size = Vector2(44, 44)
+	pic.custom_minimum_size = Vector2(48, 48)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	if at < 0:
-		pic.modulate = Color(1, 1, 1, 0.6)
 	row.add_child(pic)
 	var col := VBoxContainer.new()
-	col.custom_minimum_size = Vector2(190, 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(col)
-	col.add_child(_plain(("%d. " % (at + 1) if at >= 0 else "") + tr(item.display_name), 11))
-	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.7)))
-	var up_sign: String = "▲"
-	var down_sign: String = "▼"
-	var earlier: Button = UiStyle.button(up_sign, 10)
-	earlier.disabled = at <= 0
-	earlier.tooltip_text = tr("Sell this one earlier")
-	earlier.pressed.connect(func() -> void: _set_plan(slot, _moved(plan, at, -1)))
-	row.add_child(earlier)
-	var later: Button = UiStyle.button(down_sign, 10)
-	later.disabled = at < 0 or at >= plan.size() - 1
-	later.tooltip_text = tr("Sell this one later")
-	later.pressed.connect(func() -> void: _set_plan(slot, _moved(plan, at, 1)))
-	row.add_child(later)
-	var n: int = int(plan[at][1]) if at >= 0 else 0
+	col.add_child(_plain(tr(item.display_name), 12))
+	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.6)))
+	var n: int = int(plan[at][1])
 	var most: int = mini(space.y, on_shelf + game.count(item.id))
 	var step: int = maxi(1, space.y / 10)
 	var minus_sign: String = "−"
 	var plus_sign: String = "+"
-	var less: Button = UiStyle.button(minus_sign, 12)
-	less.disabled = n <= 0
-	less.tooltip_text = tr("Put out fewer")
+	var less: Button = UiStyle.button(minus_sign, 13)
+	less.custom_minimum_size = Vector2(40, 0)
+	less.tooltip_text = tr("Put out fewer (at 0 it comes off the shelf)")
 	less.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, n - step)))
 	row.add_child(less)
-	var count: Label = _plain("%d" % n, 13, UiPanel.TEXT if n > 0 else Color(UiPanel.TEXT, 0.5))
-	count.custom_minimum_size = Vector2(36, 0)
+	var count: Label = _plain("%d" % n, 14)
+	count.custom_minimum_size = Vector2(44, 0)
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(count)
-	var full: bool = at < 0 and plan.size() >= space.x
-	var more: Button = UiStyle.button(plus_sign, 12)
-	more.disabled = n >= most or full
-	more.tooltip_text = tr("Put out more")
+	var more: Button = UiStyle.button(plus_sign, 13)
+	more.custom_minimum_size = Vector2(40, 0)
+	more.disabled = n >= most
+	more.tooltip_text = tr("Put out more (up to %d)") % most
 	more.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, mini(n + step, most))))
 	row.add_child(more)
-	var max_b: Button = UiStyle.button(tr("Max"), 10)
-	max_b.disabled = n >= most or full
-	max_b.tooltip_text = tr("As many as fit (%d)") % most
-	max_b.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, most)))
-	row.add_child(max_b)
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(14, 0)
+	gap.custom_minimum_size = Vector2(16, 0)
 	row.add_child(gap)
 	var setting: int = MarketRules.price_setting(game, id)
-	var cheaper: Button = UiStyle.button(minus_sign, 12)
-	cheaper.disabled = setting <= -1
-	cheaper.tooltip_text = tr("Lower price: sells surely")
-	cheaper.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting - 1}))
-	row.add_child(cheaper)
-	var price: Label = _plain("%d銭" % MarketRules.price_of(game, item), 12, {-1: Color("9fd88a"), 0: UiPanel.TEXT, 1: Color("ffb36a")}[setting])
-	price.custom_minimum_size = Vector2(60, 0)
-	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	price.tooltip_text = [tr("Lower price"), tr("Suggested price"), tr("Higher price")][setting + 1]
-	price.mouse_filter = Control.MOUSE_FILTER_PASS
+	var price_text: String = str(MarketRules.price_of(game, item)) + Money.t("銭")
+	var price: Button = UiStyle.button(price_text, 12)
+	price.custom_minimum_size = Vector2(84, 0)
+	price.add_theme_color_override(&"font_color", {-1: Color("4f8a3c"), 0: Color("5a3a1e"), 1: Color("c0601c")}[setting])
+	price.tooltip_text = [tr("Lower price: sells surely"), tr("Suggested price"), tr("Higher price: more coins, some customers pass it by")][setting + 1] \
+		+ "\n" + tr("Tap to change the price")
+	var next_setting: int = {0: 1, 1: -1, -1: 0}[setting]
+	price.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": next_setting}))
 	row.add_child(price)
-	var dearer: Button = UiStyle.button(plus_sign, 12)
-	dearer.disabled = setting >= 1
-	dearer.tooltip_text = tr("Higher price: more coins, some customers pass it by")
-	dearer.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting + 1}))
-	row.add_child(dearer)
 	return row
 
 
@@ -1943,7 +1957,7 @@ func _upgrade_action(b: ActionBubble, p: PlaceBase, slot: BuildingSlot) -> void:
 	if slot.level >= slot.levels.size():
 		return
 	var cost: Dictionary = GameState.upgrade_cost(slot.level)
-	var price := "%d" % int(cost.coins) + ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else "")
+	var price := "%d" % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
 	b.action("star", tr("Upgrade to level %d") % (slot.level + 1), func() -> void: _upgrade(p, slot),
 		game.coins >= int(cost.coins) and game.fox >= int(cost.fox), price, &"buy", 46.0)
 
@@ -1997,7 +2011,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	if r.accepted and is_instance_valid(c):
 		_sound(&"coin")
 		var paid: int = int(r.data.paid)
-		p.float_text(c.position + Vector3(0, 1.7, 0), ("+%d狐火" if night else "+%d銭") % paid,
+		p.float_text(c.position + Vector3(0, 1.7, 0), (Money.t("+%d狐火") if night else Money.t("+%d銭")) % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
 		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
 	if r.accepted and profile != null and profile.tier != null and (profile.tier.tip_chance > 0.0 or profile.tier.gift_chance > 0.0):
@@ -2537,11 +2551,11 @@ func _deliver(id: String) -> void:
 		return
 	_sound(&"fanfare")
 	var who := String(r.data.who)
-	var text: String = tr("%s is happy!") % _who_name(who) + "  +%d銭" % int(r.data.coins)
+	var text: String = tr("%s is happy!") % _who_name(who) + Money.t("  +%d銭") % int(r.data.coins)
 	if int(r.data.tip) > 0:
 		text += "  " + tr("Speed tip") + " +%d" % int(r.data.tip)
 	if int(r.data.fox) > 0:
-		text += "  +%d狐火" % int(r.data.fox)
+		text += Money.t("  +%d狐火") % int(r.data.fox)
 	hud.toast(text + "  ♥")
 	hud.panel.hide_panel()
 	hold_overlays(1.4)
@@ -3127,7 +3141,7 @@ func _store_seeds(w: CatalogWindow) -> void:
 		var have: int = int(game.seeds.get(String(item.id), 0))
 		var crop: ItemData = item
 		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), have],
-			(tr("Level %d") % item.unlock_level) if locked else tr("%d packets · %d銭") % [SEED_PACK, item.seed_cost * SEED_PACK],
+			(tr("Level %d") % item.unlock_level) if locked else Money.t(tr("%d packets · %d銭")) % [SEED_PACK, item.seed_cost * SEED_PACK],
 			not locked and game.coins >= item.seed_cost * SEED_PACK, func() -> void: _buy_seeds(crop))
 	w.note(tr("Buying puts the seeds in hand: move over empty plots to plant."))
 
@@ -3147,7 +3161,7 @@ func _store_items(w: CatalogWindow) -> void:
 		var locked: bool = f.unlock_level > game.level
 		var have: int = int(game.farm_items.get(String(f.id), 0))
 		var item: FarmItemData = f
-		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else "3 · %d銭" % (f.price * 3),
+		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else Money.t("3 · %d銭") % (f.price * 3),
 			not locked and game.coins >= f.price * 3, func() -> void: _buy_item(item))
 	w.note(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."))
 	w.note(tr("Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."))
@@ -3177,13 +3191,13 @@ func _store_animals(w: CatalogWindow) -> void:
 		var have: int = MarketRules.pen(game, id).size()
 		var cap: int = MarketRules.pen_capacity(game, id)
 		var price: int = MarketRules.next_animal_price(game, id)
-		w.card(String(spec.product), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else "%d銭" % price,
+		w.card(String(spec.product), "%s  %d/%d" % [tr(String(ANIMAL_NAMES[id])), have, cap], tr("Full") if have >= cap else Money.t("%d銭") % price,
 			have < cap and game.coins >= price, func() -> void: _buy_animal(pen_id))
 		var step: int = int(game.pen_size.get(id, 0))
 		if step < (spec.expand as Array).size():
 			var e: Array = spec.expand[step]
 			w.card(String(FARM_ICONS[id]), tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
-				(tr("Level %d") % int(e[1])) if game.level < int(e[1]) else "%d銭" % int(e[0]),
+				(tr("Level %d") % int(e[1])) if game.level < int(e[1]) else Money.t("%d銭") % int(e[0]),
 				game.level >= int(e[1]) and game.coins >= int(e[0]), func() -> void: _expand_pen(pen_id))
 	w.note(tr("Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."))
 
@@ -3199,7 +3213,7 @@ func _build_cards(w: CatalogWindow, farm: FarmBase, animals: bool) -> void:
 			continue  # (a built workshop: its upgrades follow)
 		var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null else null
 		w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])),
-			tr("Built") if built else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else "%d銭" % int(spec[0])),
+			tr("Built") if built else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % int(spec[0])),
 			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
 				close_window()
 				if slot != null:
@@ -3219,7 +3233,7 @@ func _store_workshops(w: CatalogWindow) -> void:
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
 		var ws: BuildingSlot = slot
 		w.card(_workshop_icon(slot.id), "%s  Lv%d" % [tr(slot.display_name), slot.level],
-			tr("Top level") if top else "%d銭" % int(cost.coins) + (" +%d狐" % int(cost.fox) if int(cost.fox) > 0 else ""),
+			tr("Top level") if top else Money.t("%d銭") % int(cost.coins) + (Money.t(" +%d狐") % int(cost.fox) if int(cost.fox) > 0 else ""),
 			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox), func() -> void:
 				close_window()
 				await _upgrade(farm, ws))
@@ -3237,7 +3251,7 @@ func _store_decor(w: CatalogWindow) -> void:
 		if String(e.kind) != "decor":
 			continue
 		var locked: bool = int(e.unlock) > game.level
-		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else "%d銭" % int(e.cost),
+		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
 			not locked and game.coins >= int(e.cost), func() -> void:
 				close_window()
 				_buy(e))
@@ -3251,7 +3265,7 @@ func _store_sell(w: CatalogWindow) -> void:
 			continue
 		any = true
 		var it: ItemData = item
-		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), n], tr("Sell 1 · %d銭") % item.price, true,
+		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), n], Money.t(tr("Sell 1 · %d銭")) % item.price, true,
 			func() -> void: _sell_goods(it, 1))
 	if not any:
 		w.note(tr("The storehouse is empty."))
@@ -3263,7 +3277,7 @@ func _sell_goods(item: ItemData, n: int) -> void:
 	var r: BackendResult = await ask(&"sell_goods", {"item": String(item.id), "count": n})
 	if r.accepted:
 		_sound(&"coin")
-		hud.toast(tr("Sold %d %s: +%d銭") % [n, tr(item.display_name), int(r.data.paid)])
+		hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [n, tr(item.display_name), int(r.data.paid)])
 
 
 # --- the orchard and the gathering edge (phase 4b, D89) ---------------------------------------------------------------
@@ -3444,7 +3458,7 @@ func _store_trees(w: CatalogWindow) -> void:
 		var locked: bool = t.unlock_level > game.level
 		var have: int = int(game.saplings.get(String(t.id), 0))
 		var tree: TreeData = t
-		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else "%d銭" % t.sapling_cost,
+		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
 			not locked and game.coins >= t.sapling_cost, func() -> void: _buy_sapling(tree))
 	w.note(tr("A sapling grows on an orchard plot on the terrace by the farmhouse; it bears fruit, then again and again."))
 
@@ -3470,7 +3484,7 @@ func _storehouse_upgrade(w: CatalogWindow) -> void:
 		var item: ItemData = game.items.get(StringName(id)) as ItemData
 		w.card(id, tr(item.display_name), "%d/%d" % [have, int(cost[i + 1])], true, func() -> void: pass,
 			Color("8fd694") if have >= int(cost[i + 1]) else Color("ff8a6a"))
-	w.card("storehouse", tr("Make it bigger"), "%d銭 → %d" % [int(cost[0]), GameState.storehouse_capacity(game.storehouse_level + 1)], ok,
+	w.card("storehouse", tr("Make it bigger"), Money.t("%d銭 → %d") % [int(cost[0]), GameState.storehouse_capacity(game.storehouse_level + 1)], ok,
 		func() -> void: _upgrade_storehouse())
 	w.note(tr("Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them).") % [
 		game.storehouse_used(), game.storehouse_room()])
@@ -3668,7 +3682,7 @@ const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orc
 
 func open_staff() -> void:
 	var w := CatalogWindow.new()
-	w.title = tr("Staff") + "  ·  " + tr("wages %d銭 a day") % game.wages()
+	w.title = tr("Staff") + "  ·  " + Money.t(tr("wages %d銭 a day")) % game.wages()
 	for i: int in STAFF_TABS.size():
 		var role: int = i
 		w.tabs.append([String(STAFF_TABS[i][0]), tr(String(STAFF_TABS[i][1])), func(win: CatalogWindow) -> void: _staff_tab(win, role)])
@@ -3691,7 +3705,7 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 			continue
 		var locked: bool = d.unlock_level > game.level
 		var who: StaffData = d
-		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else tr("%d銭 · %d a day") % [d.hire_cost, d.wage],
+		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
 			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who))
 	for d: StaffData in list:
 		if game.staff.has(String(d.id)):
@@ -3946,7 +3960,7 @@ func _store_waters(w: CatalogWindow) -> void:
 		var open: bool = game.waters_open.has(water)
 		var before: int = MarketRules.WATER_ORDER.find(water) - 1
 		var ready: bool = before < 0 or game.waters_open.has(MarketRules.WATER_ORDER[before])
-		var sub: String = tr("Open") if open else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else "%d銭" % int(spec[1]))
+		var sub: String = tr("Open") if open else ((tr("Level %d") % int(spec[0])) if game.level < int(spec[0]) else Money.t("%d銭") % int(spec[1]))
 		var which := water
 		w.card(_catch_icon(water), tr(String(WATER_NAMES[water])), sub, not open and ready and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
 			func() -> void: _open_water(which), Color("8fd694") if open else Color("ffd27a"))

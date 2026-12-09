@@ -1362,3 +1362,27 @@ Built from D111 and game-flow 3.1. The live view's Stock tab is now **Setup**: t
 - `GameState.setups` and `last_setups` are saved. 23 new strings are translated into the 10 languages.
 
 Screenshots: `docs/screenshots/open_front/setup_card/`.
+
+## D114 — A simpler setup card, no Japanese outside Japanese, no camera blur (9 Dec)
+The owner: "the stall modal looks too complicated"; "I don't want Japanese text in the game when Japanese isn't the
+chosen language"; "I don't like the focus and blurry camera either".
+- **The setup card, simpler:**
+  - One row for each place on the shelf: its number, picture and name, − count +, and the price as one chip.
+  - The number moves a good to the front; tapping the chip cycles the price (suggested → dearer → cheaper).
+  - Empty places show as "Empty place". The storehouse's goods are small pictures; one tap puts them out.
+  - One line on top: shelf used, income, how long it lasts, and Fill shelf. "Same as last market" shows only when
+    the shelf is empty.
+  - Gone: the ▲▼ buttons, Max, Clear (lower a good to 0 instead), and Serve the next (it's on the Queue tab). The
+    upgrade is a quiet line at the bottom with what the next level holds.
+- **No Japanese outside Japanese** (`Money.t`): amounts are written "%d銭" / "%d狐火" in the code and become
+  "coins" / "kitsunebi" in every other language. The other Japanese text now shows in Japanese only:
+  - the Farm/Market switch's 畑 and 市;
+  - the report's 市の報告;
+  - the title's ひびの市;
+  - rarity badges (the tier's name instead);
+  - shop-sign kanji (the picture alone, or the shop's name when there's no picture).
+  - Also fixed: a story line's "(市)", plus "만 銭" and "一万銭" in the Korean and Chinese files. Language names
+    (日本語, 简体中文) stay as they are.
+- **The tilt-shift depth of field is removed:** the whole view stays sharp.
+
+Screenshots: `docs/screenshots/open_front/setup_card/` (before/after in `compare/`).

@@ -46,7 +46,7 @@ static func make(for_tier: RarityTier, guest_name: String, height: float) -> Rar
 
 ## The plate's text: badge and translated name.
 func plate_text() -> String:
-	return "%s  %s" % [tier.badge, tr(display_name)] if not tier.badge.is_empty() else tr(display_name)
+	return "%s  %s" % [tier.shown_badge(), tr(display_name)] if not tier.shown_badge().is_empty() else tr(display_name)
 
 
 ## The text colour that reads on the plate's colour.

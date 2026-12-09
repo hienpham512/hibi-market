@@ -290,7 +290,7 @@ func _start() -> void:
 	if game.saved_at > 0:  # (a game continued: what the shelves sold while it was closed)
 		var away: BackendResult = await play.ask(&"away_sales", {})
 		if away.accepted and int(away.data.sold) > 0:
-			hud.toast(tr("While you were away: %d sold, +%d銭") % [int(away.data.sold), int(away.data.earned)])
+			hud.toast(Money.t(tr("While you were away: %d sold, +%d銭")) % [int(away.data.sold), int(away.data.earned)])
 	if game.tutorial_step >= 0:  # (the tutorial first; the story's opening scene after it)
 		start_tutorial()
 	else:

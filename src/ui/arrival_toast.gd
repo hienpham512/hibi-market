@@ -28,7 +28,7 @@ static func show_for(message: String, tier: RarityTier, parent: Node) -> Arrival
 	toast.name = "ArrivalToast"
 	toast.text = message
 	if tier != null:
-		toast.badge = tier.badge
+		toast.badge = tier.badge if GameLanguage.current() == "ja" else GameLanguage.t(tier.display_name)
 		toast.colour = tier.colour
 	parent.add_child(toast)
 	return toast

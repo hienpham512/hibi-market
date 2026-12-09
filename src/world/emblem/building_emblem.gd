@@ -33,6 +33,8 @@ static func for_slot(slot: BuildingSlot, game: GameState) -> BuildingEmblem:
 		kanji = String(FARM[String(slot.id)])
 		if game != null:
 			icon = Icons.get_icon("seed_bag" if slot.id == &"farm_store" else _product(game, String(slot.id)))
+	if GameLanguage.current() != "ja":  # (no Japanese outside Japanese: the picture alone, or the place's name)
+		kanji = "" if icon != null else (GameLanguage.t(t.display_name) if t != null else "")
 	if kanji.is_empty() and icon == null:
 		return null
 	var e := BuildingEmblem.new()
@@ -124,7 +126,7 @@ func _build(icon: Texture2D, kanji: String) -> void:
 			var word := Label3D.new()
 			word.text = kanji
 			word.font_size = 96 if icon != null else 150
-			word.pixel_size = 0.0034 if kanji.length() == 1 else 0.0022
+			word.pixel_size = 0.0034 if kanji.length() == 1 else (0.0022 if kanji.length() <= 3 else clampf(0.0066 / kanji.length(), 0.0008, 0.0016))
 			word.modulate = INK
 			word.outline_size = 0
 			word.position = Vector3(0, word_y if icon != null else h * 0.5, 0.05)

@@ -330,7 +330,7 @@ func _refresh_more() -> void:
 			n += 1
 			cost += MarketGrid.piece_data(StringName(p.id)).cost
 	(_more_rows["blueprint"] as Button).text = tr("Blueprint mode (B): plan for free, build later") + ("  ✓" if blueprint else "")
-	(_more_rows["build"] as Button).text = tr("Build all blueprints") + (" · %d銭" % cost if n > 0 else "")
+	(_more_rows["build"] as Button).text = tr("Build all blueprints") + (Money.t(" · %d銭") % cost if n > 0 else "")
 	(_more_rows["build"] as Button).disabled = n == 0
 	(_more_rows["copy"] as Button).text = tr("Copy (C): drag over pieces")
 	(_more_rows["paste"] as Button).text = tr("Paste (V)")
@@ -423,7 +423,7 @@ func _card(d: BuildPieceData) -> Button:
 	name_label.custom_minimum_size = Vector2(CARD.x - 12, 0)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(name_label)
-	var price: String = (tr("Level %d") % d.unlock_level) if d.unlock_level > game.level else ((tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost))
+	var price: String = (tr("Level %d") % d.unlock_level) if d.unlock_level > game.level else ((tr("Stored: %d") % have) if have > 0 else (Money.t("%d銭") % d.cost))
 	if water_closed:
 		price = tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water)))
 	var price_label: Label = UiStyle.label(price, 9, Color("ffd27a") if not locked else Color(UiPanel.TEXT, 0.5))
@@ -483,7 +483,7 @@ func _update_chip() -> void:
 		_show_chip("paste", tr("Paste") + " (%d)" % clipboard.size(), tr("Click to paste · Esc cancel"))
 	elif d != null:
 		var have: int = int(game.build_inventory.get(String(d.id), 0))
-		var cost: String = (tr("Stored: %d") % have) if have > 0 else ("%d銭" % d.cost)
+		var cost: String = (tr("Stored: %d") % have) if have > 0 else (Money.t("%d銭") % d.cost)
 		if moving != "":
 			cost = tr("Moving: free")
 		elif blueprint:
@@ -1133,7 +1133,7 @@ func _show_overlay(on: bool) -> void:
 		label.no_depth_test = true
 		label.modulate = Color("ffe2a0")
 		label.outline_modulate = Color(0.1, 0.06, 0.03)
-		label.text = ("%d銭" % int(spec[1])) if game.level >= int(spec[2]) else (tr("Level %d") % int(spec[2]))
+		label.text = (Money.t("%d銭") % int(spec[1])) if game.level >= int(spec[2]) else (tr("Level %d") % int(spec[2]))
 		var mid: Vector2 = r.get_center()
 		label.position = Vector3(mid.x, 3.0, mid.y)
 		m.add_child(label)

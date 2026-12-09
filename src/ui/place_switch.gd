@@ -23,7 +23,7 @@ func _ready() -> void:
 		b.flat = true
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.custom_minimum_size = Vector2(92, 30)
-		b.text = "%s %s" % [entry[1], entry[2]]
+		b.text = "%s %s" % [entry[1], entry[2]] if GameLanguage.current() == "ja" else String(entry[2])  # (no Japanese in other languages)
 		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		b.add_theme_font_override(&"font", UiStyle.title("", 13).get_theme_font(&"font"))
 		b.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))

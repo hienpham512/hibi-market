@@ -73,7 +73,7 @@ func test_completion_counts_per_tier_and_overall() -> void:
 	assert_eq(counts[2], Vector2i(1, 1), "Rare 1/1")
 	assert_eq(counts[4], Vector2i(0, 1), "Mythic 0/1")
 	assert_eq(CustomerBook.total(_sample(), state), Vector2i(3, 8))
-	assert_eq(CustomerBook.tier_line(_tiers[0], counts[0]), "並 Common 1/2")
+	assert_eq(CustomerBook.tier_line(_tiers[0], counts[0]), "Common 1/2", "no kanji outside Japanese")
 	state.reset()
 	assert_eq(CustomerBook.total(_sample(), state), Vector2i(0, 8), "reset empties the Book")
 	assert_eq(CustomerBook.total(_sample(), CustomerBookState.everyone(_sample())), Vector2i(8, 8), "discover all")
@@ -94,7 +94,7 @@ func test_undiscovered_card_hides_name_and_face_and_shows_the_hint() -> void:
 	assert_eq(card.hint_label.text, "Comes on rainy afternoons")
 	assert_true(card.portrait.material is ShaderMaterial, "the portrait is a silhouette")
 	assert_eq((card.portrait.material as ShaderMaterial).shader, CustomerBookCard.SILHOUETTE)
-	assert_eq(card.badge_label.text, "稀", "the tier still shows")
+	assert_eq(card.badge_label.text, "Uncommon", "the tier still shows (its name outside Japanese)")
 	card.free()
 
 	state.meet(&"c01_hana")

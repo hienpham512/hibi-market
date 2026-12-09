@@ -183,7 +183,7 @@ func test_toast_text() -> void:
 	var text := toast.find_child("Text", true, false) as Label
 	assert_true(text != null and text.text == "A legendary guest has arrived: Nurarihyon")
 	var badge := toast.find_child("Badge", true, false) as Label
-	assert_true(badge != null and badge.text == "伝説", "its badge")
+	assert_true(badge != null and badge.text == "Legendary", "its badge: the tier's name outside Japanese")
 	var ref: WeakRef = weakref(toast)
 	toast = null
 	var gone: bool = await wait_until(func() -> bool: return ref.get_ref() == null, 6000)
@@ -244,7 +244,7 @@ func test_camera_hint_ends_by_itself() -> void:
 func test_plates_follow_their_tier() -> void:
 	var mythic: RarityPlate = RarityPlate.make(_tier("mythic"), "Yoshi", 1.2)
 	_character().add_child(mythic)
-	assert_eq(mythic.plate_text(), "幻  Yoshi", "badge and name")
+	assert_eq(mythic.plate_text(), "Yoshi", "the name (the kanji badge only in Japanese)")
 	assert_eq(mythic.label.modulate, RarityPlate.LIGHT_TEXT, "light text on vermilion")
 	assert_true(mythic.glow == null, "Mythic does not glow")
 	var texture := (mythic.back.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture as ImageTexture

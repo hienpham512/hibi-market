@@ -62,5 +62,5 @@ func test_the_switch_shows_the_place_in_view() -> void:
 		if b.button_pressed:
 			pressed.append(b.text)
 	assert_eq(pressed.size(), 1, "one plaque pressed")
-	assert_true(pressed[0].begins_with("畑"), "the farm's plaque")
+	assert_eq(pressed[0], "Farm", "the farm's plaque (no kanji outside Japanese)")
 	ui.queue_free()

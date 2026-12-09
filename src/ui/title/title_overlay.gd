@@ -43,6 +43,7 @@ func _ready() -> void:
 	var jp: Label = UiStyle.label("ひびの市", 14, UiStyle.MUTED)
 	jp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	jp.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	jp.visible = GameLanguage.current() == "ja"  # (the Japanese name only in Japanese)
 	col.add_child(jp)
 	_main = VBoxContainer.new()
 	_main.add_theme_constant_override(&"separation", 6)
