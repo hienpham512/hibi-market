@@ -175,12 +175,39 @@ class Crown:
         card_mat = leaf_card_mat(self.tex)
         if TRUNK:
             self._limbs(rnd)
+            self._fan(rnd)
         self._split(rnd)  # (D157: each big clump a cluster of smaller ones, after the limbs grew into the big ones)
         for i, (c, r, flat, up) in enumerate(self.clumps):
             jitter = rnd.uniform(-0.06, 0.06)
             if self.bodies:
                 self._body(f"{name}Body{i}", c, r, flat, body_mat, rnd, zmin, zmax, jitter)
             self._cards(f"{name}Cards{i}", c, r, flat, up, card_mat, rnd, zmin, zmax, jitter)
+
+    def _fan(self, rnd):
+        """D160, the owner's autumn tree reference: a fan of branches spreading from the trunk's top, out and up to the
+        crown's underside, each forking in two at its end, so the wood shows under the leaves."""
+        pts, radii, bark = TRUNK["pts"], TRUNK["radii"], TRUNK["bark"]
+        if len(pts) < 3 or self.tex == "needleclump_a":
+            return  # (a pine's tiers hold their own limbs)
+        top, j = pts[-1], len(pts) - 2
+        base = pts[j]
+        cx = sum(c.x for c, _, _, _ in self.clumps) / len(self.clumps)
+        cy = sum(c.y for c, _, _, _ in self.clumps) / len(self.clumps)
+        spread = max(max(abs(c.x - cx) + r.x, abs(c.y - cy) + r.y) for c, r, _, _ in self.clumps)
+        bottom = min(c.z - r.z * 0.6 for c, r, _, _ in self.clumps)
+        n = 6 if spread > 1.0 else 5
+        r0 = max(0.03, radii[j] * 0.42)
+        for k in range(n):
+            a = k * math.tau / n + rnd.uniform(-0.3, 0.3)
+            reach = spread * rnd.uniform(0.48, 0.65)
+            start = base.lerp(top, rnd.uniform(0.2, 0.8))
+            end = Vector((cx + math.cos(a) * reach, cy + math.sin(a) * reach, max(start.z + 0.25, bottom + rnd.uniform(0.15, 0.4))))
+            mid = start.lerp(end, 0.45) + Vector((0, 0, 0.18))
+            tube(f"Fan{k}", [tuple(start), tuple(mid), tuple(end)], [r0, r0 * 0.72, r0 * 0.45], bark, ring=5, per=2, seed=k + 20)
+            for f in (-1, 1):  # (it forks in two)
+                fa = a + f * rnd.uniform(0.35, 0.6)
+                tip = end + Vector((math.cos(fa) * reach * 0.22, math.sin(fa) * reach * 0.22, rnd.uniform(0.15, 0.35)))
+                tube(f"Fork{k}_{f}", [tuple(end), tuple(end.lerp(tip, 0.5) + Vector((0, 0, 0.05))), tuple(tip)], [r0 * 0.45, r0 * 0.32, 0.014], bark, ring=4, per=2, seed=k)
 
     def _split(self, rnd):
         """D157, the owner's tree reference: a crown is a cluster of many small rounded clumps with little gaps (the
@@ -216,11 +243,11 @@ class Crown:
             end = c - Vector((0, 0, r.z * 0.25))
             mid = start.lerp(end, 0.5) + Vector((0, 0, 0.12)) + Vector((rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08), 0))
             tube(f"Limb{i}", [tuple(start), tuple(mid), tuple(end)], [r0, r0 * 0.7, r0 * 0.45], bark, ring=7, per=3, seed=i)
-            for t in range(3 + int(min(r.x, r.y) > 0.6)):
+            for t in range(2):  # (D160: two twigs; the fan's forks do the rest)
                 a = rnd.uniform(0, 2 * math.pi)
                 tip = c + Vector((math.cos(a) * r.x * 0.85, math.sin(a) * r.y * 0.85, -r.z * rnd.uniform(0.1, 0.45)))
                 bend = end.lerp(tip, 0.5) + Vector((0, 0, 0.06))
-                tube(f"Twig{i}_{t}", [tuple(end), tuple(bend), tuple(tip)], [r0 * 0.4, r0 * 0.28, 0.012], bark, ring=5, per=2, seed=t)
+                tube(f"Twig{i}_{t}", [tuple(end), tuple(bend), tuple(tip)], [r0 * 0.4, r0 * 0.28, 0.012], bark, ring=4, per=2, seed=t)
 
     def _body(self, name, c, r, flat, mat, rnd, zmin, zmax, jitter):
         obj = _new(name)
@@ -259,7 +286,7 @@ class Crown:
             hs = self.card * min(r.x, r.y) * rnd.uniform(0.78, 0.92) * 1.12
             cards.append((c + q, hs * rnd.choice((-1, 1)), hs, rnd.uniform(-math.pi, math.pi), (d + Vector((0, 0, up + 0.15))).normalized()))
         def colour_of(p, n):  # (D157: each leaf card its own little brightness: the lit side sparkles, like the reference)
-            speck = ((hash((round(p.x, 2), round(p.y, 2), round(p.z, 2))) % 1000) / 1000.0 - 0.5) * 0.22
+            speck = ((hash((round(p.x, 2), round(p.y, 2), round(p.z, 2))) % 1000) / 1000.0 - 0.5) * 0.36  # (D160: a mix of the palette's colours, leaf by leaf)
             return ramp(self.pal, self.value(p, n, zmin, zmax, jitter) + speck)
         billboard_mesh(name, cards, mat, colour_of)
 
@@ -326,7 +353,7 @@ def tube(name, pts, radii, mat, ring=10, flare=0.0, lobes=5, twist=1.6, per=6, s
     return obj
 
 
-LEAFY = 1.7  # (D159: more leaf cards a clump)
+LEAFY = 1.0  # (D159 more leaf cards a clump; D160 fewer again: the leaves on them are big now)
 TRUNK = {}  # (the last trunk built: its points, radii and bark, so the crown can grow its limbs from it: D126)
 
 
@@ -582,9 +609,7 @@ def tree_keyaki_a():
     foot(rnd, 1.15)
     bark = k.mat("Bark", (0.58, 0.48, 0.40), grain=True)
     trunk([(0, 0, 0), (0.05, 0, 0.5), (0, 0, 0.95)], [0.26, 0.22, 0.19], bark, rnd)
-    for i in range(5):
-        a = i * 2 * math.pi / 5 + 0.3
-        branch([(0, 0, 0.85), (math.cos(a) * 0.3, math.sin(a) * 0.3, 1.4), (math.cos(a) * 0.6, math.sin(a) * 0.6, 1.95)], 0.1, 0.05, bark)
+    # (D160: its five upright limbs are now the crown's branch fan)
     c = Crown(GREEN)
     c.add((0, 0, 2.4), (1.0, 0.95, 0.68))
     for i in range(6):

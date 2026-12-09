@@ -306,6 +306,79 @@ def _anime_clump(name, seed, count=560, size_range=(0.06, 0.095), rim=0.32):
     print("wrote", name)
 
 
+def _serrated_leaf(cx, cy, length, width, angle, teeth=9, n=40):
+    """D160, the owner's autumn tree reference: a broad leaf with a pointed tip and a toothed (serrated) edge, from
+    its base at (cx, cy) along `angle`. Returns the outline."""
+    pts = []
+    ca, sa = math.cos(angle), math.sin(angle)
+    for side in (1, -1):
+        rng = range(n + 1) if side == 1 else range(n, -1, -1)
+        for i in rng:
+            t = i / n
+            w = width * 0.5 * math.sin(math.pi * t ** 0.85) ** 0.9 * (1.0 - 0.35 * t ** 2)
+            saw = (t * teeth) % 1.0
+            w *= 1.0 + 0.1 * (saw if t > 0.12 else 0.0)  # (the teeth: a saw along the edge)
+            x, y = t * length, side * w
+            pts.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
+    return pts
+
+
+def _bigleaf_clump(name, seed, count=64, size_range=(0.15, 0.22), rim=0.31):
+    """D160: a clump of big leaves you can read one by one (the reference's broad leaves): each with a toothed edge,
+    a lighter and a darker half (the midrib's fold), a midrib and side veins, its own shade, lit by where it sits on
+    the clump (sunny upper-left). A darker slightly larger copy under each leaf separates them. Gaps allowed between
+    the outer leaves, like the reference's ragged edge."""
+    rnd = random.Random(seed)
+    S = 1024
+    val = Image.new("L", (S, S), 0)
+    alpha = Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    sun = (-0.62, -0.78)
+    leaves = []
+    for _ in range(count):
+        a = rnd.uniform(0, 2 * math.pi)
+        rr = math.sqrt(rnd.random()) ** 0.8
+        r = rim * rr
+        mx, my = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.92
+        out = math.atan2(my - S / 2, mx - S / 2) if r > 0.05 else rnd.uniform(0, 2 * math.pi)
+        ang = out + rnd.uniform(-0.75, 0.75)
+        ang += 0.35 * math.cos(ang)  # (a droop: tips lean down)
+        L = S * rnd.uniform(*size_range)
+        d = math.cos(a) * rr * sun[0] + math.sin(a) * rr * sun[1]
+        t = max(0.0, min(1.0, (d + 0.2) / 0.8))
+        light = 0.55 + 0.38 * (t * t * (3 - 2 * t)) + rnd.uniform(-0.12, 0.12) - 0.06 * (1 - rr)
+        bx, by = mx - math.cos(ang) * L * 0.5, my - math.sin(ang) * L * 0.5
+        leaves.append((r, bx, by, L, L * rnd.uniform(0.55, 0.68), ang, light))
+    leaves.sort(key=lambda e: -e[0] + 0.12 * (e[2] / S))  # (rim first; the middle and the top in front)
+    for (_, x, y, L, W, ang, light) in leaves:
+        under = _serrated_leaf(x, y, L * 1.06, W * 1.14, ang)
+        dv.polygon(under, fill=int(255 * max(0.0, light * 0.62)))
+        da.polygon(under, fill=255)
+        poly = _serrated_leaf(x, y, L, W, ang)
+        dv.polygon(poly, fill=int(255 * min(1.0, light)))
+        half = poly[: len(poly) // 2] + [(x, y)]
+        lighter = math.sin(ang) < 0.2
+        dv.polygon(half, fill=int(255 * min(1.0, light * (1.08 if lighter else 0.9))))
+        ca, sa = math.cos(ang), math.sin(ang)
+        vein = int(255 * max(0.0, light * 0.74))
+        tip = (x + ca * L * 0.92, y + sa * L * 0.92)
+        dv.line([(x, y), tip], fill=vein, width=max(2, int(L * 0.025)))
+        for k in range(1, 5):  # (side veins, angled toward the tip)
+            t = k / 5.2
+            px, py = x + ca * L * t, y + sa * L * t
+            for side in (1, -1):
+                va = ang + side * 0.85
+                ln = W * 0.42 * (1 - t * 0.6)
+                dv.line([(px, py), (px + math.cos(va) * ln, py + math.sin(va) * ln)], fill=vein, width=max(1, int(L * 0.014)))
+    v = np.asarray(val, dtype=np.float32) / 255.0
+    al = np.asarray(alpha, dtype=np.float32) / 255.0
+    rgb = np.stack([v, v * 0.99, v * 0.95], -1)
+    img = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -396,7 +469,7 @@ def flower_bush_soft(name, seed, petals, floret=0.018, count=120):
 
 def soft_cards():
     """The soft style's cards (D116): used instead of the painted ones when ToonMaterials.soft_world is on."""
-    _anime_clump("leafclump_a_soft", 21)  # (D158: the anime tree reference's lit leaf ball; was _fine_clump's 700 tiny leaves)
+    _bigleaf_clump("leafclump_a_soft", 21)  # (D160: big readable leaves; D158 was: the anime tree reference's lit leaf ball; was _fine_clump's 700 tiny leaves)
     _fine_clump("blossomclump_a_soft", 22, 260, (0.04, 0.06), blossoms=110)
     bamboo_soft()
     grass_soft()
@@ -408,7 +481,7 @@ def soft_cards():
 if __name__ == "__main__":
     import sys
     if "--anime" in sys.argv:
-        _anime_clump("leafclump_a_soft", 21)
+        _bigleaf_clump("leafclump_a_soft", 21)
         raise SystemExit
     if "--soft" in sys.argv:
         soft_cards()

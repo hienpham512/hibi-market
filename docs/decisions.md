@@ -2102,3 +2102,22 @@ The owner: "make it look better, more leaf".
   off at the card's edge.
 - All models stay within their triangle budgets.
 - Screenshot: `docs/screenshots/trees/trees_leafier.jpg`.
+
+## D160 — Trees with big readable leaves and a branch fan (9 Dec)
+The owner rejected D159 ("very ugly") and sent an autumn tree reference (saved uncommitted in
+`art_source/ref/mood/d142/tree_autumn_ref.png`): big leaves you can read one by one, and a fan of branches under the
+crown. "More branch, details leaf?"
+- **Leaves:** `leaf_cards.py` `_bigleaf_clump` paints `leafclump_a_soft`:
+  - About 64 big leaves a card, each with a toothed edge, a lighter and a darker half, a midrib and four pairs of
+    side veins.
+  - Each leaf has its own shade and is lit by where it sits (sunny upper-left).
+  - Replaces D158's 560 small leaves.
+- **Colour mix:** each leaf card's brightness varies by ±0.18 along the palette, so a crown mixes its colours leaf by
+  leaf (the maple: red, orange and yellow).
+- **Branches:** `Crown._fan` grows five or six branches from the trunk's top out and up to the crown's underside,
+  each forking in two. The pine is left out (its tiers hold their own limbs), and the keyaki's five old upright limbs
+  are replaced by the fan.
+- **Within budget:** two twigs a clump (the forks do the rest), lighter tubes, `LEAFY` 1.0. The keyaki is under its
+  6,000 triangles.
+- From the game's high camera, the crowns hide most of the branch fan; it shows from low angles and in the shadows.
+- Screenshot: `docs/screenshots/trees/trees_big_leaves_branches.jpg`.
