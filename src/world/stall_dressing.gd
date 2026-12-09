@@ -22,7 +22,8 @@ func _ready() -> void:
 	base = base.rotated(Vector3.UP, -(node.global_rotation.y if node != null else 0.0))
 	var f: Vector3 = front.rotated(Vector3.UP, -(node.global_rotation.y if node != null else 0.0))
 	var r: Vector3 = right.rotated(Vector3.UP, -(node.global_rotation.y if node != null else 0.0))
-	for side: float in [-1.0, 1.0]:  # (lantern posts at the front corners)
+	var own: int = (market.glow_points.get(node, []) as Array).size() if node != null else 0
+	for side: float in ([] if own >= 3 else [-1.0, 1.0]):  # (lantern posts at the front corners, unless it has its own: D111)
 		var at: Vector3 = base - f * 0.7 + r * side * 1.25
 		_add(_box(Vector3(0.07, 1.7, 0.07), wood), at + Vector3(0, 0.85, 0))
 		_add(_box(Vector3(0.36, 0.05, 0.05), wood), at + Vector3(0, 1.66, 0) + f * 0.12)
@@ -47,7 +48,7 @@ func _ready() -> void:
 	_icon.shaded = false
 	_icon.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_icon)
-	ToonMaterials.apply(self)
+	market.glow_points[self] = ToonMaterials.apply(self)  # (the lantern light pool: RichLight)
 
 
 func _process(delta: float) -> void:

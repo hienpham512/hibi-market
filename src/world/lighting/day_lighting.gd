@@ -45,6 +45,14 @@ var lantern_boost: float = 0.0:
 var season_tint: Color = Color.WHITE
 var mood_brightness: float = 1.0
 var mood_saturation: float = 1.0
+## The lighting upgrade's night grade (RichLight, D111): warm lantern light against deep teal shadows, a softer bloom.
+var rich: bool = false
+## The night grade's shadow colour and how much of it at full night.
+const RICH_NIGHT_AMBIENT: Color = Color(0.22, 0.40, 0.50)
+const RICH_NIGHT_AMBIENT_MIX: float = 0.55
+const RICH_NIGHT_AMBIENT_ENERGY: float = 0.72
+const RICH_NIGHT_MOON: float = 0.75
+const RICH_LANTERN_LIGHT: float = 1.3
 var _lanterns: Array[OmniLight3D] = []
 var _update_left: float = 0.0
 
@@ -105,15 +113,24 @@ func apply_now() -> void:
 
 
 func apply(look: LightingPreset) -> void:
+	var night: float = clampf(look.lantern_glow, 0.0, 1.0) if rich else 0.0
 	if sun != null:
 		sun.light_color = look.sun_color * season_tint
-		sun.light_energy = look.sun_energy * lerpf(1.0, mood_brightness, 0.8)
+		sun.light_energy = look.sun_energy * lerpf(1.0, mood_brightness, 0.8) * lerpf(1.0, RICH_NIGHT_MOON, night)
 		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
 		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
 	if environment != null and environment.environment != null:
 		var env: Environment = environment.environment
-		env.ambient_light_color = look.ambient_color * season_tint
-		env.ambient_light_energy = look.ambient_energy
+		env.ambient_light_color = (look.ambient_color * season_tint).lerp(RICH_NIGHT_AMBIENT, RICH_NIGHT_AMBIENT_MIX * night)
+		env.ambient_light_energy = look.ambient_energy * lerpf(1.0, RICH_NIGHT_AMBIENT_ENERGY, night)
+		if rich:  # (bloom: lanterns and shoji glow softly at dusk and night)
+			env.glow_intensity = lerpf(0.5, 0.8, night)
+			env.glow_bloom = lerpf(0.02, 0.05, night)
+			env.glow_hdr_threshold = lerpf(1.0, 0.9, night)
+		else:
+			env.glow_intensity = 0.6
+			env.glow_bloom = 0.05
+			env.glow_hdr_threshold = 0.95
 		env.fog_light_color = look.fog_color
 		env.fog_density = clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density
 		env.adjustment_saturation = look.saturation * mood_saturation
@@ -132,5 +149,6 @@ func apply(look: LightingPreset) -> void:
 	RenderingServer.global_shader_parameter_set(&"sky_horizon_colour", look.sky_horizon)  # the water's grazing colour
 	RenderingServer.global_shader_parameter_set(&"water_tint", look.water_tint)
 	for light: OmniLight3D in _lanterns:
-		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_LIGHT)
+		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_LIGHT) \
+			* (RICH_LANTERN_LIGHT if rich else 1.0)
 		light.visible = look.lantern_glow > 0.01

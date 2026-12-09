@@ -54,8 +54,6 @@ func _ready() -> void:
 	_from_fov = _camera.fov
 	market.camera.input_enabled = false
 	market.camera.set_process(false)
-	if market.roofs != null:  # (at eye level the roofs stay on)
-		market.roofs.enabled = false
 	_glide = 0.0
 	_build_bar()
 	_update_bar()
@@ -250,8 +248,6 @@ func _finish() -> void:
 	if market.camera != null:
 		market.camera.set_process(true)
 		market.camera.input_enabled = true
-	if market.roofs != null:
-		market.roofs.enabled = true
 	if hud != null:
 		hud.visible = true
 	for n: Node in hide_also:

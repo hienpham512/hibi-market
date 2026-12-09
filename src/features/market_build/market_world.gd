@@ -153,7 +153,7 @@ func _spawn(p: Dictionary) -> void:
 	if bp:
 		_ghostify(model, _blue)
 	else:
-		ToonMaterials.apply(model)
+		market.glow_points[model] = ToonMaterials.apply(model)  # (where the lantern light pool goes: RichLight)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
 	nodes[uid] = model
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):

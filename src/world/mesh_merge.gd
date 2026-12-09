@@ -2,8 +2,7 @@ class_name MeshMerge
 extends RefCounted
 ## Fewer draw calls (D110: the market and the farm ran near 30 fps with 2,300–3,700 draw calls; a building is made of
 ## hundreds of parts): a model's static parts are joined into one mesh per material when it is placed. Kept apart:
-## the roof (joined into its own mesh per material, so it still lifts away as one: RoofReveal), the goods a stall shows
-## (StockDisplay), a field's crop cards and props, nested groups (moving parts like the water wheel) and camera-facing
+## the goods a stall shows (StockDisplay), a field's crop cards and props, nested groups (moving parts like the water wheel) and camera-facing
 ## cards. A look-neutral change: the same triangles, the same materials.
 
 const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign"]
@@ -16,7 +15,7 @@ static func _kept(n: String) -> bool:
 	return StockDisplay.is_good(n)
 
 
-## Joins `root`'s direct mesh children by (roof or not, material, shadow).
+## Joins `root`'s direct mesh children by (material, shadow).
 static func merge(root: Node3D) -> void:
 	var groups: Dictionary = {}
 	for child: Node in root.get_children():
@@ -25,10 +24,9 @@ static func merge(root: Node3D) -> void:
 				or mi.mesh.get_surface_count() != 1 or _kept(String(mi.name)):
 			continue
 		var mat: Material = mi.get_active_material(0)
-		var roof: bool = RoofReveal.is_roof(String(mi.name))
-		var key: String = "%s|%d|%d" % [roof, mat.get_instance_id() if mat != null else 0, mi.cast_shadow]
+		var key: String = "%d|%d" % [mat.get_instance_id() if mat != null else 0, mi.cast_shadow]
 		if not groups.has(key):
-			groups[key] = {"roof": roof, "mat": mat, "shadow": mi.cast_shadow, "parts": []}
+			groups[key] = {"mat": mat, "shadow": mi.cast_shadow, "parts": []}
 		(groups[key].parts as Array).append(mi)
 	var n: int = 0
 	for key: String in groups:
@@ -42,7 +40,7 @@ static func merge(root: Node3D) -> void:
 			st.append_from(mi.mesh, 0, mi.transform)
 		var merged := MeshInstance3D.new()
 		merged.mesh = st.commit()
-		merged.name = ("MergedRoof%d" if bool(g.roof) else "Merged%d") % n
+		merged.name = "Merged%d" % n
 		merged.material_override = null
 		merged.mesh.surface_set_material(0, g.mat)
 		merged.cast_shadow = g.shadow

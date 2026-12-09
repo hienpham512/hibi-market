@@ -13,6 +13,48 @@ the rules for real-time 3D. Why these rules: see `hibi-town-lessons.md` §1.
 - Mood inspiration only: Oboro no Ichi (lantern-lit spirit market, calm drifting spirits, water and boats). Never copy its art; see `inspiration-oboro.md`.
 - Where things are in the world: `world.md`.
 
+## Buildings and the look of the market (D111, 9 Dec)
+The owner: "When I said the buildings have roofs, it does not mean I want the roof removed when zooming in. I want a
+redesign, like Oboro no Ichi's design." The roof-lifting (`RoofReveal`, D106) is **removed**: **roofs are always on**.
+Goods and life must be visible **because the buildings are designed open at the front**, not by cutting them open.
+
+Oboro no Ichi is the **look target for quality and feel**; we design every building, prop and layout ourselves
+(D24: no copying its models, textures, layouts or UI, and no tracing its images).
+
+### What makes that look work (the qualities to reach)
+- **Open-fronted shops:** wide open fronts under **deep eaves**; counters pushed forward to the edge; goods on
+  **tiered shelves, racks, baskets and trays at the front and on the porch**, readable from the high camera without
+  removing anything; wooden **engawa** decks and steps; small **yatai** stalls with their own little roof and a lit
+  counter.
+- **Two-storey machiya and shops** for a dense old-town feel: dark wood frames, cream plaster and **shoji panels that
+  glow warm from inside** at night, balconies with railings, hanging noren and banners.
+- **Roofs as a feature:** heavy tiled roofs with visible tile rows, ridge caps and gentle curves, in muted
+  **teal-blue and slate**, some thatch or wood shingle for variety; deep overhangs that cast soft shadows.
+- **A dense, cozy composition:** buildings close together around small plazas and lanes; **cobbled stone paths**,
+  stepping stones, wooden boardwalks; lots of small clutter (crates, barrels, benches, parasols, potted plants,
+  signs).
+- **Lush nature between buildings:** full soft trees in yellow-greens, bamboo groves, red and purple flowers, moss,
+  stone lanterns.
+- **Light is the star:** many **paper lanterns** (on posts, hanging from eaves, in strings), warm interior light,
+  soft **bloom**, warm orange light against deep green and teal shadows; a soft bounce light so nothing is black.
+- **Small characters:** customers and spirits about a quarter of a shop's height, so the town feels big and busy.
+- **Camera:** a high three-quarter view with a gentle **tilt-shift depth of field** (soft blur at the top and bottom
+  of the screen).
+
+### How HIBI Market does it (our version)
+- Every shop type gets an **open-front design** at each level: lv1 yatai (cart or stand with a small roof), lv2 open
+  stall under a deep roof, lv3 shop with a wide open ground floor and goods spilling onto the porch, lv4 two-storey
+  shop with a lit upper floor and balcony.
+- **Goods visible from above:** front shelves tilted toward the camera, goods modelled or painted as chunky piles
+  (cards) large enough to read at the default zoom; shelves empty as stock sells.
+- **Rendering upgrade (Forward+):** keep the hand-painted textures and our palette, but move the world toward soft
+  stylized-realistic light: SDFGI or VoxelGI for bounce light, SSAO, glow/bloom on lanterns and shoji, warm emissive
+  interiors, volumetric fog light at night, tilt-shift DOF on the market camera. The toon ramp stays for characters if
+  it reads better; a look-dev comparison decides.
+- **Roofs never lift.** If something is hidden behind a building, the camera's 4-corner rotation and the front view
+  (game-flow 3.3) show it; buildings very close to the camera fade slightly (dither) only if they block the view.
+- Performance: test the lighting at night with a full market on the Windows PC (60 fps target).
+
 ## Camera
 - Default view: about 35–45° down, like Hay Day; perspective with a narrow field of view (20–30°).
 - **Zoom:** from the whole market down to close-up on one stall (about 3–4× range).

@@ -150,7 +150,7 @@ func fit_to(model: Node3D) -> void:
 		first = false
 	if first:
 		return
-	var s: float = clampf(box.size.x / 2.2, 1.1, 1.9)  # (big and readable from the game's camera, like Hay Day's signs)
+	var s: float = clampf(box.size.x / 2.6, 1.0, 1.4)  # (readable from the game's camera, like Hay Day's signs; smaller over the D111 roofs)
 	scale = Vector3.ONE * s
 	position = Vector3(box.get_center().x, box.end.y - 0.15 * s, box.get_center().z + box.size.z * 0.18)
 

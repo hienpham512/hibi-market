@@ -74,11 +74,25 @@ Chapters (each a few goals; a short illustrated scene with the cast when it open
 | **3. Running a town** (13+) | several sellers per stall and several farm helpers; planning, rare customers, the story | ship stalls, districts, the temple, legendary visitors |
 
 ## 3. The market session (up to 24 minutes)
-### 3.1 Before opening
-- **Stock the shelves:** each stall, store and restaurant has shelf slots; the player puts goods from the storehouse
-  on them (one tap fills a slot with what that place sells; "restock all" once unlocked).
-- **Prices:** each good has a suggested price; the player may set it lower (sells faster) or higher (more coins,
-  slower, picky customers skip it).
+### 3.1 Before opening: set up each stall (D111)
+Tap a stall, store or restaurant (at the farm's market view or before opening) to open its **setup card**:
+| Setting | What the player chooses |
+| --- | --- |
+| **Goods** | which goods this place sells today, from the goods its type can sell and the player has unlocked (a stall of a given type shows only its goods; restaurants pick **dishes for the menu**) |
+| **Quantity** | how many of each good to put out for this market, with a slider or − / + / Max; limited by the storehouse stock and the place's **capacity** |
+| **Price** | suggested price pre-filled; lower sells faster, higher pays more but picky customers skip it |
+| **Order** | which good goes on the front shelf (sells first) |
+
+- **Capacity by level** (data, tunable): lv1 3 goods × up to 10 each · lv2 4 × 20 · lv3 5 × 30 · lv4 6 × 40;
+  restaurants: lv1 2 dishes × 8 portions … lv4 5 × 30.
+- The chosen quantities are **reserved** from the storehouse for this market; what isn't sold goes back after the
+  report.
+- The card shows the **expected income** if everything sells, and how long the stock may last at the expected traffic.
+- **Shortcuts:** "Same as last market", "Fill from storehouse" (fills to capacity with what's in stock), "Clear".
+- While the market runs, the player (or the sellers) can **raise quantities or add goods** from the same card; sellers
+  restock only up to the quantities the player set.
+- When a place sells everything it was given, it shows a **Sold out** sign; when every place is sold out, the game
+  suggests **End market** (section 3.4).
 - A **preview** shows which customers are likely today (weather, moon, festival, decorations).
 
 ### 3.2 While the market is open

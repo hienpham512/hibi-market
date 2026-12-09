@@ -1282,3 +1282,53 @@ Screenshot: `docs/screenshots/session_extras/e02b_eating_lanterns_menu_boards.pn
   (shadows, grass, the toon shader).
 - **Next, if needed:** measure in the focused game, then look at shadow distance, the grass MultiMesh density, and
   a lower particle count.
+
+## D111 — Roofs always on: open-front building redesign in the quality of Oboro no Ichi; stall setup with goods and quantities (9 Dec)
+The owner: the roof-lifting when zooming in (D106 RoofReveal) is not what they meant; they want a redesign like Oboro
+no Ichi's buildings (shared a wallpaper of its night market). Decision: remove RoofReveal; roofs are always on;
+buildings are redesigned with **open fronts, deep eaves, goods on front shelves and porches, glowing shoji, lantern
+light, dense cobbled lanes and lush greenery**, with a rendering upgrade toward soft stylized-realistic light (GI,
+SSAO, bloom, tilt-shift DOF). Oboro no Ichi is the quality and feel target only: we design our own buildings (D24).
+Also: before and during a market, each stall/store/restaurant has a setup card to choose **which goods** and **how
+many of each** to sell, with prices, capacity by level, reserved stock and shortcuts. `docs/art-bible.md` "Buildings
+and the look of the market", `docs/game-flow.md` 3.1. (Owner, written by Claude in chat.)
+
+## D112 — Open-front stalls (vegetable, sweets, tea lv1–4) and the lighting upgrade (9 Dec)
+Built from D111.
+- **RoofReveal is gone:** roofs always stay on. MeshMerge no longer keeps roofs apart, and the front view no longer
+  switches it off.
+- **Twelve new models** (`tools/blender/open_shops.py`): the vegetable, sweets and tea shops at levels 1–4.
+  - lv1 is a yatai: a cart with its own little roof (shingle, slate tile or thatch), a tray of goods tipped toward the
+    street, and a lit andon on the counter.
+  - lv2 is an open stall under a deep roof, with the counter at the front edge and a rack of goods out on the street.
+  - lv3 is a shop with a wide open front: a three-step display tipped toward the street, lit paper panels and shelves
+    at the back, and a porch.
+  - lv4 is a two-storey machiya: a curved pent roof (hisashi), a lit upper floor with a balcony, and lanterns along
+    the hisashi.
+  - The roofs are curved: lofted slopes that sag (sori) and lift at the corners, kawara tile rows with round ends,
+    stacked ridges with end tiles, barge boards, rafters and a warm soffit under the front eave. Teal-blue and slate
+    for tile; wood shingle and thatch for the small ones.
+  - Every model fits its 4 × 4 m footprint, so shops can stand eave to eave like a real shopping street.
+- **Measured from the real market camera (40–55° down):**
+  - The first build had deep, low eaves that hid the goods.
+  - The front eaves now sit at about 2.35 m and end at the porch's front edge, and the displays sit at the very front.
+    Goods 0.5–1 m high are visible up to about 1.5 m behind the eave.
+- **Goods are chunky piles**, each joined into one object named for its kind. StockDisplay still empties the shelves
+  pile by pile.
+- **Old stall dressing:** its lantern posts step aside when a model already has three or more lit parts. The menu
+  board stays.
+- **Emblem signs** (D88) are smaller over the new roofs: scale 1.0–1.4, was 1.1–1.9.
+- **The lighting upgrade** (`RichLight` on every place, `DayLighting.rich`):
+  - Screen-space indirect light, as bounce light (SSIL rather than SDFGI: cheaper, and enough at this camera).
+  - Deeper SSAO.
+  - A wider screen-blend bloom that grows at dusk and night.
+  - A night grade: teal ambient light, a dimmer moon, and stronger lantern lights.
+  - A pool of 14 lantern lights moved to the lit parts nearest the camera. Placed models register their lit parts in
+    `PlaceBase.glow_points`.
+  - Tilt-shift depth of field that follows the camera's distance.
+  - `RichLight.enabled = false` gives the old look, for comparisons.
+- **Frame rate** at night on the Mac, focused window: about 60–90 fps with the old light and 60–68 fps with the
+  upgrade (1,400 draw calls). The Windows PC check from the art bible is still to do.
+
+Screenshots: `docs/screenshots/open_front/` (levels, close-ups) and `docs/screenshots/open_front/compare/` (night and
+day, before and after the lighting).

@@ -38,13 +38,13 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
-	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo") or a.begins_with("--playtest-fixes-demo") or a.begins_with("--farm-v2-demo") or a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo"))
+	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo") or a.begins_with("--playtest-fixes-demo") or a.begins_with("--farm-v2-demo") or a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo") or a.begins_with("--open-front-demo"))
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
 	if args.has("--new-game") or scripted or not game.load_game():
 		_starter_game()
-	game.market_always_open = scripted and not args.any(func(a: String) -> bool: return a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo"))
+	game.market_always_open = scripted and not args.any(func(a: String) -> bool: return a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo") or a.begins_with("--open-front-demo"))
 	if Backend.local() != null:
 		MarketRules.new(game).register(Backend.local())
 	places[&"farm"] = (load(FARM) as PackedScene).instantiate()
@@ -143,6 +143,10 @@ func _ready() -> void:
 			var el := TreeLineup.new()
 			add_child(el)
 			el.run_emblems.call_deferred(self, arg.trim_prefix("--emblem-lineup="))
+		if arg.begins_with("--open-front-demo="):
+			var of := OpenFrontDemo.new()
+			add_child(of)
+			of.run.call_deferred(self, arg.trim_prefix("--open-front-demo="))
 		if arg.begins_with("--session-extras-demo="):
 			var se := SessionExtrasDemo.new()
 			add_child(se)

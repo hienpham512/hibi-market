@@ -1,8 +1,8 @@
 class_name CozyDemo
 extends Playtest
 ## The cozy world pass (D106): run with -- --cozy-demo=<dir> --new-game [--only=a,b]. The farm's fields with every
-## crop at each stage of growing; the paddies; the market close up with its roofs open and the market running; far
-## away with the roofs on. Screenshots; then quits.
+## crop at each stage of growing; the paddies; the market close up and the market running; far
+## away. Screenshots; then quits. (Roofs always stay on since D111.)
 
 const CROPS: Array[String] = ["daikon", "cabbage", "soybeans", "tea_leaves", "azuki", "wheat", "sweet_potato", "sesame",
 	"kabocha", "strawberry", "rice"]
@@ -73,7 +73,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-3.0, 0, -21.5), 0.2, 0)
 	await _wait(1.2)
 	await _shot("c04d_shrine_firewood_farmhouse")
-	# the market: stalls built, the market open, close up (roofs open) and far (roofs on)
+	# the market: stalls built, the market open, close up and far
 	game.add_item(&"daikon", 30)
 	game.add_item(&"cabbage", 20)
 	game.add_item(&"mochi", 20)

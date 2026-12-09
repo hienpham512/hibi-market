@@ -24,8 +24,12 @@ var _saved_input: bool
 
 
 ## Starts a hint under `parent`; null without a camera.
+## Off while a scripted capture holds the camera (its pictures stay framed).
+static var allowed: bool = true
+
+
 static func start(on_camera: MarketCamera, at: Vector3, parent: Node) -> CameraHint:
-	if on_camera == null:
+	if on_camera == null or not allowed:
 		return null
 	var hint := CameraHint.new()
 	hint.name = "CameraHint"

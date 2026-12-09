@@ -46,7 +46,7 @@ func build() -> void:
 		used[i] = true
 		used[best] = true
 		count += _hang(pts[i], pts[best], red, white, cord, count)
-	ToonMaterials.apply(self)
+	market.glow_points[self] = ToonMaterials.apply(self)  # (the lantern light pool: RichLight)
 	scale = Vector3(1, 0.01, 1)
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(self, ^"scale", Vector3.ONE, 0.6)
 

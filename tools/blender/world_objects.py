@@ -447,44 +447,7 @@ def canopy(kt, width, depth, z, poles, cloth_colour=(0.30, 0.38, 0.58)):
         k.box("CanopyEdge", (width + 0.02, 0.04, 0.07), (0, side * (depth / 2 + 0.04), z - 0.02), edge, bevel=0.01, segments=1)
 
 
-# --- the stores -------------------------------------------------------------------------------------------------
-
-def store_vegetable_lv1():
-    """Level 1 vegetable seller: a small wooden hand cart with two big wheels, baskets of daikon, cabbages and
-    carrots, a cloth canopy on bamboo poles."""
-    k.reset()
-    kt = Kit(11)
-    top = cart(kt)
-    for x, kind in ((-0.42, "daikon"), (0.0, "cabbage"), (0.42, "carrot")):
-        basket(kt, kind, (x, -0.05, top), kt.rnd, r=0.18)
-    canopy(kt, 1.8, 1.25, 1.85, [(-0.72, -0.48), (-0.72, 0.48), (0.62, -0.48), (0.62, 0.48)], cloth_colour=(0.36, 0.52, 0.36))
-    crate(kt, "eggplant", (-1.05, -0.35, 0.0), kt.rnd)
-    basket(kt, "tomato", (-1.0, 0.25, 0.0), kt.rnd, r=0.16)
-    return "store_vegetable_lv1"
-
-
-def store_vegetable_lv2():
-    """Level 2 vegetable stall (yaoya): a wooden market stall with a slanted shingle roof, tiered shelves of
-    vegetable baskets, a sign board, a green noren."""
-    k.reset()
-    kt = Kit(12)
-    top, counter, hd = stall_frame(kt, 2.7, 1.5, roof="boards")
-    # tiered shelves rising toward the back, baskets on each
-    for i, (z, y) in enumerate(((counter + 0.04, -hd + 0.3), (counter + 0.3, -hd + 0.72), (counter + 0.56, -hd + 1.1))):
-        if i:
-            k.box("Tier", (2.3, 0.36, 0.05), (0, y, z), kt.light, bevel=0.015, segments=1)
-            k.box("TierFront", (2.3, 0.04, z - 0.2), (0, y - 0.18, (z + 0.2) / 2), kt.wood, bevel=0, segments=1)
-        kinds = (("cabbage", "daikon", "carrot", "tomato"), ("eggplant", "sweet_potato", "cabbage", "carrot"), ("daikon", "tomato", "eggplant", "cabbage"))[i]
-        for j, kind in enumerate(kinds):
-            basket(kt, kind, (-0.85 + j * 0.57, y, z + 0.03), kt.rnd, r=0.15, h=0.12)
-    noren(kt, (0, -hd - 0.08, top - 0.08), 2.2, 0.42, "noren_green")
-    sign(kt, (1.18, -hd - 0.14, 1.5), "sign_vegetable", (0.4, 0.4))
-    crate(kt, "cabbage", (-1.65, -0.35, 0.0), kt.rnd)
-    crate(kt, "carrot", (-1.62, -0.32, 0.22), kt.rnd, size=(0.36, 0.3, 0.2))
-    basket(kt, "daikon", (1.65, -0.3, 0.0), kt.rnd)
-    lantern(kt, "Lantern", (-1.02, -hd - 0.3, top - 0.55), cord=0.18)
-    return "store_vegetable_lv2"
-
+# --- the stores (the vegetable, sweets and tea shops themselves are in open_shops.py since D111) --------------------
 
 def display_steps(kt, width, y_front, z0, kinds, rows=3, step_d=0.38, step_h=0.24):
     """Stepped wooden displays rising toward the back, with baskets and crates of goods on each step."""
@@ -502,28 +465,6 @@ def display_steps(kt, width, y_front, z0, kinds, rows=3, step_d=0.38, step_h=0.2
                 basket(kt, kind, (x, y, z), kt.rnd, r=0.15, h=0.12)
 
 
-def store_vegetable_lv3():
-    """Level 3 vegetable shop: a small one-storey wooden shop with a tiled roof, an open front with stepped displays
-    of vegetables in baskets and crates, a hanging sign board, paper lanterns."""
-    k.reset()
-    kt = Kit(13)
-    w, d = 3.4, 2.6
-    top = shop_box(kt, w, d, 2.05)
-    k.gable_roof("Roof", w, d, 0.8, (0, 0, top + 0.04), kt.tile, overhang=0.34, rnd=kt.rnd)
-    for x in (-w / 2, w / 2):
-        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.78)], 0.06, (x, 0, top + 0.04), kt.plaster, bevel=0.012)
-    display_steps(kt, w - 0.5, -d / 2 + 0.2, 0.19, ("cabbage", "daikon", "carrot", "tomato", "eggplant", "sweet_potato"))
-    noren(kt, (0, -d / 2 + 0.0, top - 0.12), 1.4, 0.36, "noren_green")
-    sign(kt, (-w / 2 + 0.06, -d / 2 - 0.14, 1.5), "sign_vegetable", (0.44, 0.44))
-    for x in (-w / 2 + 0.2, w / 2 - 0.2):
-        lantern(kt, "Lantern", (x, -d / 2 - 0.3, top - 0.62), cord=0.25)
-    for x, kind in ((-1.35, "cabbage"), (-0.85, "daikon"), (0.85, "carrot"), (1.35, "tomato")):
-        crate(kt, kind, (x, -d / 2 - 0.35, 0.0), kt.rnd, size=(0.42, 0.34, 0.24))
-    k.cyl("Barrel", 0.22, 0.5, (w / 2 + 0.35, 0.4, 0.25), kt.wood, verts=12)
-    k.blob("Sack", (0.32, 0.26, 0.36), (w / 2 + 0.3, -0.25, 0.18), k.mat("Burlap", (0.80, 0.68, 0.48)), subdiv=1)
-    return "store_vegetable_lv3"
-
-
 def two_storey(kt, w, d, ground_h=2.05, upper_h=1.5, upper_front="lattice", balcony_too=False):
     """A two-storey machiya: the ground-floor shop, a tiled pent roof over its front, the upper floor and its gable.
     Returns (ground top, upper top)."""
@@ -537,47 +478,6 @@ def two_storey(kt, w, d, ground_h=2.05, upper_h=1.5, upper_front="lattice", balc
     for x in (-(w - 0.2) / 2, (w - 0.2) / 2):
         k.prism("Gable", [(-(d - 0.3) / 2, 0.0), ((d - 0.3) / 2, 0.0), (0.0, 0.72)], 0.06, (x, 0.05, z1 + 0.02), kt.plaster, bevel=0.012)
     return top, z1
-
-
-def store_vegetable_lv4():
-    """Level 4 vegetable shop: a two-storey wooden machiya, tiled roofs on both floors, an open ground-floor front
-    with abundant vegetable displays, a wooden lattice on the upper floor, lanterns and a green noren."""
-    k.reset()
-    kt = Kit(14)
-    w, d = 3.8, 3.0
-    top, z1 = two_storey(kt, w, d)
-    display_steps(kt, w - 0.5, -d / 2 + 0.2, 0.19, ("cabbage", "daikon", "carrot", "tomato", "eggplant", "sweet_potato"))
-    noren(kt, (0, -d / 2 + 0.0, top - 0.12), 1.6, 0.36, "noren_green")
-    sign(kt, (0, -d / 2 + 0.02, top + 0.95), "sign_vegetable", (0.56, 0.56))
-    for x in (-w / 2 + 0.2, w / 2 - 0.2):
-        lantern(kt, "Lantern", (x, -d / 2 - 0.3, top - 0.62), cord=0.25)
-    # stands of goods out on the street in front
-    for x in (-1.4, 1.4):
-        k.box("Stand", (0.9, 0.5, 0.06), (x, -d / 2 - 0.5, 0.42), kt.light, bevel=0.015, segments=1)
-        for dx in (-0.3, 0.3):
-            for dy in (-0.18, 0.18):
-                k.box("StandLeg", (0.05, 0.05, 0.4), (x + dx, -d / 2 - 0.5 + dy, 0.2), kt.dark, bevel=0.01, segments=1)
-        basket(kt, "cabbage" if x < 0 else "tomato", (x - 0.2, -d / 2 - 0.5, 0.45), kt.rnd, r=0.15, h=0.12)
-        basket(kt, "daikon" if x < 0 else "eggplant", (x + 0.22, -d / 2 - 0.5, 0.45), kt.rnd, r=0.15, h=0.12)
-    k.cyl("Barrel", 0.22, 0.5, (w / 2 + 0.35, 0.5, 0.25), kt.wood, verts=12)
-    k.crossed_card("PotLeaves", "leaves_c", (0.5, 0.5), (-w / 2 - 0.3, -d / 2 + 0.2, 0.24))
-    k.lathe("Pot", [(0.0, 0), (0.12, 0.0), (0.15, 0.2), (0.17, 0.24), (0.0, 0.24)], (-w / 2 - 0.3, -d / 2 + 0.2, 0.0), k.mat("Pot", (0.80, 0.46, 0.32)), verts=12)
-    return "store_vegetable_lv4"
-
-
-def store_sweets_lv1():
-    """Level 1 sweets seller: a small wooden cart with a red parasol, a tray of colourful dango skewers and mochi, a
-    little charcoal grill."""
-    k.reset()
-    kt = Kit(21)
-    top = cart(kt, length=1.2, depth=0.7)
-    mochi_tray(kt, (-0.28, -0.05, top))
-    brazier(kt, (0.3, 0.0, top), kettle=False, grill=True)
-    dango_skewers(kt, (-0.1, 0.18, top + 0.02))
-    parasol(kt, (-0.6, 0.55, 0.0), tilt=(-0.08, 0.1, 0))
-    k.box("Lacquer", (0.22, 0.22, 0.08), (-0.45, 0.2, top + 0.04), k.mat("Lacquer", (0.62, 0.22, 0.18)), bevel=0.012, segments=1)
-    stool(kt, (-1.1, -0.45, 0.0))
-    return "store_sweets_lv1"
 
 
 def display_case(kt, loc, width=1.0):
@@ -594,183 +494,10 @@ def display_case(kt, loc, width=1.0):
             k.blob("Sweet", (0.12, 0.11, 0.07), (x - width / 2 + 0.12 + i * (width - 0.24) / 4, y - 0.02, z + zz + 0.05), k.mat("Mochi", tints[(i + r) % 4]), subdiv=1)
 
 
-def store_sweets_lv2():
-    """Level 2 sweets stall (kanmidokoro): a wooden stall with a shingle roof, a display case with pastel sweets, a
-    red bench with a red parasol beside it, a pink noren."""
-    k.reset()
-    kt = Kit(22)
-    top, counter, hd = stall_frame(kt, 2.6, 1.4, roof="boards")
-    display_case(kt, (-0.45, -hd + 0.3, counter + 0.035))
-    mochi_tray(kt, (0.55, -hd + 0.25, counter + 0.035))
-    dango_skewers(kt, (0.85, -hd + 0.45, counter + 0.05))
-    noren(kt, (0, -hd - 0.08, top - 0.08), 2.1, 0.42, "noren_pink")
-    k.box("SignFrame", (0.34, 0.12, 0.42), (1.38, -hd - 0.12, 1.42), kt.dark, bevel=0.015, segments=1)
-    k.card("Sign", "sign_dango", (0.3, 0.38), (1.38, -hd - 0.185, 1.42), (math.pi / 2, 0, 0), glow=True)
-    felt_bench(kt, (-2.25, -0.5, 0.0))
-    parasol(kt, (-2.05, -0.2, 0.0))
-    lantern(kt, "Lantern", (-0.95, -hd - 0.3, top - 0.55), cord=0.18)
-    return "store_sweets_lv2"
-
-
-def store_sweets_lv3():
-    """Level 3 sweets shop: a cozy one-storey shop with a tiled roof, an open counter with trays of dango and mochi, a
-    red-felt bench in front, paper lanterns, a pink noren."""
-    k.reset()
-    kt = Kit(23)
-    w, d = 3.4, 2.6
-    top = shop_box(kt, w, d, 2.05)
-    k.gable_roof("Roof", w, d, 0.8, (0, 0, top + 0.04), kt.tile, overhang=0.34, rnd=kt.rnd)
-    for x in (-w / 2, w / 2):
-        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.78)], 0.06, (x, 0, top + 0.04), kt.plaster, bevel=0.012)
-    hd = d / 2 - 0.06
-    k.box("CounterCore", (w - 0.5, 0.6, 0.74), (0, -hd + 0.42, 0.56), kt.wood, bevel=0)
-    k.slats("Slat", -w / 2 + 0.3, w / 2 - 0.3, 0.22, 0.9, -hd + 0.12, kt.planks, kt.rnd)
-    k.box("Counter", (w - 0.36, 0.7, 0.07), (0, -hd + 0.42, 0.95), kt.light, bevel=0.025, segments=1)
-    for x in (-1.0, 0.0):
-        mochi_tray(kt, (x, -hd + 0.35, 0.985))
-    display_case(kt, (0.95, -hd + 0.5, 0.985), width=0.9)
-    dango_skewers(kt, (0.45, -hd + 0.3, 1.0))
-    # shelves of boxes on the back wall
-    for z in (1.3, 1.7):
-        k.box("BackShelf", (w - 0.6, 0.3, 0.04), (0, hd - 0.2, z), kt.light, bevel=0.01, segments=1)
-        for i in range(5):
-            k.box("Box", (0.3, 0.22, 0.14), (-1.1 + i * 0.55, hd - 0.2, z + 0.09), k.mat("Lacquer" + str(i % 2), ((0.62, 0.22, 0.18), (0.96, 0.86, 0.66))[i % 2]), bevel=0.012, segments=1)
-    noren(kt, (0, -d / 2 + 0.0, top - 0.12), 1.6, 0.4, "noren_pink")
-    k.box("SignFrame", (0.36, 0.12, 0.46), (w / 2 + 0.12, -d / 2 - 0.05, 1.3), kt.dark, bevel=0.015, segments=1)
-    k.card("Sign", "sign_dango", (0.32, 0.42), (w / 2 + 0.12, -d / 2 - 0.115, 1.3), (math.pi / 2, 0, 0), glow=True)
-    for x in (-w / 2 + 0.2, w / 2 - 0.2):
-        lantern(kt, "Lantern", (x, -d / 2 - 0.3, top - 0.62), cord=0.25)
-    felt_bench(kt, (-0.9, -d / 2 - 0.75, 0.0), length=1.2)
-    felt_bench(kt, (0.9, -d / 2 - 0.75, 0.0), length=1.2)
-    return "store_sweets_lv3"
-
-
-def store_sweets_lv4():
-    """Level 4 sweets house: a two-storey wooden sweets shop, tiled roofs, an open ground floor with display counters,
-    an upper balcony with red lanterns, a red parasol and benches outside."""
-    k.reset()
-    kt = Kit(24)
-    w, d = 3.8, 3.0
-    top, z1 = two_storey(kt, w, d, upper_front="shoji", balcony_too=True)
-    hd = d / 2 - 0.06
-    k.box("CounterCore", (w - 0.5, 0.6, 0.74), (0, -hd + 0.42, 0.56), kt.wood, bevel=0)
-    k.slats("Slat", -w / 2 + 0.3, w / 2 - 0.3, 0.22, 0.9, -hd + 0.12, kt.planks, kt.rnd)
-    k.box("Counter", (w - 0.36, 0.7, 0.07), (0, -hd + 0.42, 0.95), kt.light, bevel=0.025, segments=1)
-    display_case(kt, (-0.9, -hd + 0.5, 0.985), width=1.1)
-    display_case(kt, (0.9, -hd + 0.5, 0.985), width=1.1)
-    mochi_tray(kt, (0.0, -hd + 0.3, 0.985))
-    noren(kt, (0, -d / 2 + 0.0, top - 0.12), 1.8, 0.4, "noren_pink")
-    for x in (-1.3, -0.45, 0.45, 1.3):  # red lanterns along the balcony
-        lantern(kt, "BalconyLantern", (x, -d / 2 - 0.42, top + 0.55), scale=0.8, cord=0.0)
-    for x in (-w / 2 + 0.2, w / 2 - 0.2):
-        lantern(kt, "Lantern", (x, -d / 2 - 0.3, top - 0.62), cord=0.25)
-    felt_bench(kt, (-1.0, -d / 2 - 0.85, 0.0), length=1.2)
-    felt_bench(kt, (1.0, -d / 2 - 0.85, 0.0), length=1.2)
-    parasol(kt, (w / 2 + 0.55, -d / 2 - 0.6, 0.0))
-    k.box("SignFrame", (0.36, 0.12, 0.46), (-w / 2 - 0.12, -d / 2 - 0.05, 1.3), kt.dark, bevel=0.015, segments=1)
-    k.card("Sign", "sign_dango", (0.32, 0.42), (-w / 2 - 0.12, -d / 2 - 0.115, 1.3), (math.pi / 2, 0, 0), glow=True)
-    return "store_sweets_lv4"
-
-
-def store_tea_lv1():
-    """Level 1 tea seller: a small wooden stand with a straw roof, a kettle on a charcoal brazier, tea cups on a tray,
-    a small wooden stool."""
-    k.reset()
-    kt = Kit(31)
-    w, d, top = 1.5, 1.0, 1.85
-    for x in (-w / 2 + 0.08, w / 2 - 0.08):
-        for y in (-d / 2 + 0.08, d / 2 - 0.08):
-            post(kt, x, y, 0.0, top, size=0.09)
-    k.box("StandCounter", (w - 0.1, 0.55, 0.06), (0, -d / 2 + 0.33, 0.85), kt.light, bevel=0.02, segments=1)
-    k.slats("Slat", -w / 2 + 0.12, w / 2 - 0.12, 0.05, 0.82, -d / 2 + 0.06, kt.planks, kt.rnd)
-    for sx in (-1, 1):
-        k.slats("Slat", -d / 2 + 0.12, d / 2 - 0.12, 0.05, 0.82, sx * (w / 2 - 0.08), kt.planks, kt.rnd, face=sx, axis="Y")
-    k.box("Beam", (w, 0.1, 0.1), (0, -d / 2 + 0.08, top - 0.04), kt.dark, bevel=0.02, segments=1)
-    k.box("Beam", (w, 0.1, 0.1), (0, d / 2 - 0.08, top - 0.04), kt.dark, bevel=0.02, segments=1)
-    straw_roof(kt, "Roof", w, d, 0.4, (0, 0, top + 0.02), overhang=0.28, thickness=0.2)
-    brazier(kt, (0.35, -d / 2 + 0.33, 0.88))
-    tea_tray(kt, (-0.3, -d / 2 + 0.3, 0.88))
-    k.box("TeaBox", (0.16, 0.16, 0.2), (-0.55, -d / 2 + 0.45, 0.98), k.mat("TeaCaddy", (0.36, 0.48, 0.32)), bevel=0.015, segments=1)
-    stool(kt, (-0.95, -0.85, 0.0))
-    lantern(kt, "Lantern", (w / 2 - 0.08, -d / 2 - 0.12, top - 0.6), scale=0.8, paper=kt.paper_white, cord=0.15)
-    return "store_tea_lv1"
-
-
-def store_tea_lv2():
-    """Level 2 tea stall (chaya): a wooden stall with a shingle roof, a tatami bench (shōgi) with a red cloth, a red
-    parasol, a kettle on a brazier, a green noren."""
-    k.reset()
-    kt = Kit(32)
-    top, counter, hd = stall_frame(kt, 2.5, 1.4, roof="boards")
-    brazier(kt, (0.6, -hd + 0.3, counter + 0.035))
-    tea_tray(kt, (-0.2, -hd + 0.25, counter + 0.035))
-    for i in range(3):
-        k.box("TeaCaddy", (0.16, 0.16, 0.22), (-0.8 + i * 0.2, -hd + 0.45, counter + 0.145), k.mat("TeaCaddy" + str(i), ((0.36, 0.48, 0.32), (0.62, 0.22, 0.18), (0.80, 0.66, 0.40))[i]), bevel=0.015, segments=1)
-    noren(kt, (0, -hd - 0.08, top - 0.08), 2.0, 0.42, "noren_green")
-    sign(kt, (-1.08, -hd - 0.14, 1.5), "sign_tea", (0.4, 0.4))
-    felt_bench(kt, (-2.2, -0.45, 0.0))
-    parasol(kt, (-2.0, -0.15, 0.0))
-    lantern(kt, "Lantern", (1.0, -hd - 0.3, top - 0.55), paper=kt.paper_white, cord=0.18)
-    return "store_tea_lv2"
-
-
 def garden_stone(kt, loc, s=1.0):
     x, y, z = loc
     k.blob("GardenStone", (0.5 * s, 0.38 * s, 0.3 * s), (x, y, z + 0.12 * s), k.mat("StoneGarden", STONE_DARK), rot=(0, 0, 0.4), subdiv=2)
     k.blob("Moss", (0.3 * s, 0.22 * s, 0.06 * s), (x - 0.05 * s, y, z + 0.27 * s), k.mat("Moss", (0.56, 0.66, 0.40)), subdiv=1)
-
-
-def store_tea_lv3():
-    """Level 3 tea house: a small elegant wooden tea house with a tiled roof, sliding paper doors partly open, a wide
-    bench outside with red cloth, hanging lanterns, a small garden stone."""
-    k.reset()
-    kt = Kit(33)
-    w, d = 3.4, 2.6
-    top = shop_box(kt, w, d, 2.05)
-    hd = d / 2 - 0.06
-    k.gable_roof("Roof", w, d, 0.8, (0, 0, top + 0.04), kt.tile, overhang=0.36, rnd=kt.rnd)
-    for x in (-w / 2, w / 2):
-        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.78)], 0.06, (x, 0, top + 0.04), kt.plaster, bevel=0.012)
-    k.box("Engawa", (w + 0.1, 0.5, 0.06), (0, -hd - 0.22, 0.42), kt.light, bevel=0.015, segments=1)
-    for x in (-w / 2 + 0.1, 0, w / 2 - 0.1):
-        k.box("EngawaLeg", (0.08, 0.08, 0.42), (x, -hd - 0.4, 0.21), kt.dark, bevel=0.01, segments=1)
-    shoji(kt, "Shoji", -w / 2 + 0.12, -0.05, 0.25, top - 0.15, -hd + 0.02, panels=2, open_k=0.5)
-    shoji(kt, "Shoji", 0.05, w / 2 - 0.12, 0.25, top - 0.15, -hd + 0.02, panels=2)
-    # inside, seen through the open door: a low table, a kettle
-    k.box("Tatami", (w - 0.3, d - 0.3, 0.05), (0, 0, 0.23), k.mat("Tatami", (0.84, 0.80, 0.56)), bevel=0.01, segments=1)
-    k.box("LowTable", (0.6, 0.4, 0.05), (-0.8, 0.1, 0.5), kt.dark, bevel=0.015, segments=1)
-    brazier(kt, (-0.8, 0.5, 0.25))
-    felt_bench(kt, (0.0, -d / 2 - 0.95, 0.0), length=1.8)
-    for x in (-w / 2 + 0.25, w / 2 - 0.25):
-        lantern(kt, "Lantern", (x, -d / 2 - 0.4, top - 0.65), paper=kt.paper_white, cord=0.28)
-    garden_stone(kt, (w / 2 + 0.4, -d / 2 - 0.4, 0.0))
-    sign(kt, (w / 2 - 0.06, -d / 2 - 0.14, 1.5), "sign_tea", (0.44, 0.44))
-    return "store_tea_lv3"
-
-
-def store_tea_lv4():
-    """Level 4 tea house: a two-storey wooden tea house, tiled roofs, a balcony with a railing, sliding paper doors,
-    lanterns along the eaves, red benches and parasols in front."""
-    k.reset()
-    kt = Kit(34)
-    w, d = 3.8, 3.0
-    top, z1 = two_storey(kt, w, d, upper_front="shoji", balcony_too=True)
-    hd = d / 2 - 0.06
-    shoji(kt, "Shoji", -w / 2 + 0.12, -0.05, 0.25, top - 0.15, -hd + 0.02, panels=2, open_k=0.5)
-    shoji(kt, "Shoji", 0.05, w / 2 - 0.12, 0.25, top - 0.15, -hd + 0.02, panels=2, open_k=0.0)
-    k.box("Tatami", (w - 0.3, d - 0.3, 0.05), (0, 0, 0.23), k.mat("Tatami", (0.84, 0.80, 0.56)), bevel=0.01, segments=1)
-    k.box("Engawa", (w + 0.1, 0.5, 0.06), (0, -hd - 0.22, 0.42), kt.light, bevel=0.015, segments=1)
-    for x in (-w / 2 + 0.1, 0, w / 2 - 0.1):
-        k.box("EngawaLeg", (0.08, 0.08, 0.42), (x, -hd - 0.4, 0.21), kt.dark, bevel=0.01, segments=1)
-    for x in (-1.5, -0.75, 0.0, 0.75, 1.5):  # lanterns along the eave
-        lantern(kt, "EaveLantern", (x, -d / 2 - 0.62, top + 0.02), scale=0.75, paper=kt.paper_white, cord=0.12)
-    for x in (-1.1, 1.1):
-        felt_bench(kt, (x, -d / 2 - 1.05, 0.0), length=1.2)
-    parasol(kt, (-w / 2 - 0.5, -d / 2 - 0.8, 0.0))
-    parasol(kt, (w / 2 + 0.5, -d / 2 - 0.8, 0.0), tilt=(0.12, 0.1, 0))
-    sign(kt, (0, -d / 2 + 0.02, top + 0.95), "sign_tea", (0.5, 0.5))
-    garden_stone(kt, (-w / 2 - 0.3, 0.6, 0.0), s=0.8)
-    return "store_tea_lv4"
 
 
 # --- the market street ------------------------------------------------------------------------------------------
@@ -2969,9 +2696,6 @@ C4_OBJECTS = (hero_arched_bridge, hero_tea_house_stilts, hero_islet_shrine, hero
 
 
 OBJECTS = {f.__name__: f for f in (
-    store_vegetable_lv1, store_vegetable_lv2, store_vegetable_lv3, store_vegetable_lv4,
-    store_sweets_lv1, store_sweets_lv2, store_sweets_lv3, store_sweets_lv4,
-    store_tea_lv1, store_tea_lv2, store_tea_lv3, store_tea_lv4,
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set,
     tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,

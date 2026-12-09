@@ -22,8 +22,10 @@ var layout: PlaceLayout
 ## building id -> its model node.
 var building_nodes: Dictionary = {}
 var weather: Weather
-var roofs: RoofReveal
 var ambient: AmbientLife
+## Glowing parts of the placed models (node -> world points): where RichLight's lantern lights go.
+var glow_points: Dictionary = {}
+var rich_light: RichLight
 
 
 func _ready() -> void:
@@ -40,11 +42,11 @@ func _ready() -> void:
 		weather.lighting = lighting
 		weather.camera = camera
 		add_child(weather)
-	if game != null and camera != null:  # (roofs that open when the camera comes close: D106)
-		roofs = RoofReveal.new()
-		roofs.name = "RoofReveal"
-		roofs.place = self
-		add_child(roofs)
+	if game != null and camera != null:  # (the lighting upgrade: D111; roofs always stay on)
+		rich_light = RichLight.new()
+		rich_light.name = "RichLight"
+		rich_light.place = self
+		add_child(rich_light)
 		ambient = AmbientLife.new()  # (butterflies, fireflies, steam: D108)
 		ambient.name = "AmbientLife"
 		ambient.place = self
@@ -207,6 +209,7 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	model.transform = at
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
+	glow_points[model] = glows
 	return glows
 
 
