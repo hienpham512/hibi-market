@@ -29,16 +29,19 @@ def rgb(r, g, b):
 
 
 # Hibi Town's crop palette (tools/paint/crops/crops.py)
-G_BACK = rgb(92, 150, 78)
-G_MID = rgb(122, 182, 86)
-G_FRONT = rgb(156, 204, 98)
+# D141 (the owner's reference: stylized low-poly crops): bright yellow-greens, each leaf greener at its stem and
+# yellower at its tip
+G_BACK = rgb(96, 156, 62)
+G_MID = rgb(132, 186, 72)
+G_FRONT = rgb(168, 204, 84)
+TIP_YELLOW = rgb(206, 222, 104)
 GREENS = (G_BACK, G_MID, G_FRONT)
 STEM = rgb(112, 168, 80)
 EARTH = rgb(176, 122, 82)  # (the plot's own soil: the mound reads as earth heaped round the plant, not a hole)
 WHITE = rgb(255, 253, 246)
 
 PARTS = []  # (object, colour) of the plant being built
-CHUBBY_LEAF = 1.45
+CHUBBY_LEAF = 1.3
 CHUBBY_STEM = 2.2
 
 
@@ -75,59 +78,73 @@ def _axis(base, yaw, tilt, length, bend, t):
 
 
 def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fold=0.25, round_tip=0.22, prof=None):
-    """A chubby rounded leaf: a curved blade (the paintings' profile: wide middle, soft round tip) with a little
-    thickness, folded along its raised midrib, bending out from `base`."""
-    prof = prof or ((0.0, 0.10), (0.22, 0.40), (0.52, 0.50), (0.8, 0.40), (0.95, round_tip), (1.0, 0.0))
-    # (D139b, the owner: "all the art cute, chunky, round, soft": every leaf wider, a little shorter, puffy-thick)
+    """D141, the reference's leaf: a simple pointed leaf (wide middle, a point at its tip), folded into a V along its
+    midrib, few polygons and flat-shaded so its facets catch the light; a thin double-sided blade; coloured from the
+    plant's green at its stem to yellow-green at its tip. (`round_tip` > 0.3 keeps a rounder end.)"""
+    tip_w = 0.0 if round_tip <= 0.3 else round_tip * 0.6
+    prof = prof or ((0.0, 0.08), (0.28, 0.44), (0.58, 0.5), (0.84, 0.3), (1.0, tip_w))
     width *= CHUBBY_LEAF
-    length *= 0.9
-    thick = max(thick, 0.022)
+    length *= 0.92
+    thick = max(thick, 0.008)
     obj = _new(name)
     bm = bmesh.new()
-    across = 5
     side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
-    top, bot = [], []
+    top, bot, ts = [], [], []
     for t, hw in prof:
         p, a = _axis(base, yaw, tilt, length, bend, t)
-        up = Vector((math.cos(yaw) * -math.cos(a), math.sin(yaw) * -math.cos(a), math.sin(a)))  # (the blade's normal)
-        rt, rb = [], []
-        for j in range(across):
-            u = (j / (across - 1)) * 2 - 1  # -1 .. 1 across
-            lift = (1 - abs(u)) * fold * width * hw  # (folded: the midrib stands up)
-            q = p + side * u * width * hw + up * lift
-            th = thick * (1 - 0.6 * abs(u)) * (1 - t * 0.5)
-            rt.append(bm.verts.new(q + up * th))
-            rb.append(bm.verts.new(q - up * th))
-        top.append(rt)
-        bot.append(rb)
+        up = Vector((math.cos(yaw) * -math.cos(a), math.sin(yaw) * -math.cos(a), math.sin(a)))
+        lift = fold * width * hw * 1.4  # (the V: the midrib low, the edges raised)
+        row_t, row_b = [], []
+        for u in (-1.0, 0.0, 1.0):
+            q = p + side * u * width * hw + up * (lift * abs(u))
+            row_t.append(bm.verts.new(q + up * thick))
+            row_b.append(bm.verts.new(q - up * thick))
+        top.append(row_t)
+        bot.append(row_b)
+        ts.append(t)
     for i in range(len(prof) - 1):
-        for j in range(across - 1):
+        for j in range(2):
             bm.faces.new([top[i][j], top[i][j + 1], top[i + 1][j + 1], top[i + 1][j]])
             bm.faces.new([bot[i][j], bot[i + 1][j], bot[i + 1][j + 1], bot[i][j + 1]])
-        for j in (0, across - 1):  # (the edges)
-            a, b = (top, bot) if j == 0 else (bot, top)
-            bm.faces.new([a[i][j], b[i][j], b[i + 1][j], a[i + 1][j]] if j == 0 else [top[i][j], top[i + 1][j], bot[i + 1][j], bot[i][j]])
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces:
-        f.smooth = True
+        f.smooth = False  # (faceted, like the reference)
     bm.to_mesh(obj.data)
     bm.free()
     obj.data.materials.append(_mat())
+    obj["gradient_from"] = tuple(base)
+    obj["gradient_len"] = length
     return part(obj, colour)
 
 
 def ball(name, centre, radii, colour, subdiv=2):
-    if max(radii) < 0.045:  # (small parts, grains, beans, petals: rounded less, a light field)
-        subdiv = min(subdiv, 1)
-    o = k.blob(name, radii, centre, _mat(), subdiv=subdiv)
+    """D141: a faceted round body (a low-poly sphere, flat-shaded), like the reference's fruit."""
+    small = max(radii) < 0.045
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=7 if small else 10, ring_count=5 if small else 7, radius=1.0, location=centre)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = radii
+    bpy.ops.object.transform_apply(scale=True)
+    for poly in o.data.polygons:
+        poly.use_smooth = False
+    o.data.materials.append(_mat())
     return part(o, colour)
 
 
-def stem(name, a, b, r0, r1, colour=STEM, verts=6):
+def stem(name, a, b, r0, r1, colour=STEM, verts=6, curve=True):
     r0, r1 = max(r0 * CHUBBY_STEM, 0.012), max(r1 * CHUBBY_STEM, 0.009)  # (chunky stems, D139b)
-    verts = max(verts, 8)
+    verts = max(verts, 7)
     a, b = Vector(a), Vector(b)
+    if curve and (b - a).length > 0.08:  # (D141: a gentle curve, two segments)
+        d = b - a
+        sideways = d.cross(Vector((0, 0, 1)))
+        if sideways.length < 1e-4:
+            sideways = Vector((1, 0, 0))
+        mid = a + d * 0.5 + sideways.normalized() * d.length * 0.08
+        rm = (r0 + r1) / 2 / CHUBBY_STEM
+        stem(name + "A", a, mid, r0 / CHUBBY_STEM, rm, colour, verts, False)
+        return stem(name + "B", mid, b, rm, r1 / CHUBBY_STEM, colour, verts, False)
     d = b - a
     o = k.cyl(name, r0, d.length, tuple((a + b) / 2), _mat(), verts=verts, r2=r1)
     o.rotation_mode = "QUATERNION"
@@ -136,7 +153,8 @@ def stem(name, a, b, r0, r1, colour=STEM, verts=6):
 
 
 def mound(w=0.22):
-    part(k.blob("Mound", (w * 1.7, w * 1.4, 0.05), (0, 0, 0.0), _mat(), subdiv=2), EARTH)
+    """D141: no mound (the reference's plants stand straight in the plot's soil)."""
+    return
 
 
 def rosette(name, rnd, n, length, width, tilt, bend=0.5, base=(0, 0, 0.03), colours=GREENS, round_tip=0.22):
@@ -433,11 +451,12 @@ def finish(height):
             p = mw @ me.vertices[loop.vertex_index].co
             n = (nm @ normals[li]).normalized()
             h = max(0.0, min(1.0, p.z / max(0.05, height)))
-            if o.name.startswith("Mound"):  # (the soil: lit like the bed, a little shade at the plant's foot)
-                r = math.hypot(p.x, p.y)
-                c = base * (0.86 + 0.14 * min(1.0, r / 0.25))
+            light = (0.84 + 0.26 * h ** 0.8) * (0.86 + 0.2 * max(-0.5, n.z))
+            if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip yellow-green, D141)
+                f = Vector(o["gradient_from"])
+                t = max(0.0, min(1.0, (p - f).length / max(0.01, float(o["gradient_len"]))))
+                c = base.lerp(Vector(TIP_YELLOW), t ** 1.3 * 0.75) * light
             else:
-                light = (0.82 + 0.32 * h ** 0.8) * (0.88 + 0.16 * n.z)
                 c = base * light
             attr.data[li].color_srgb = (min(1.0, c.x), min(1.0, c.y), min(1.0, c.z), 1.0)
         me.color_attributes.active_color = attr

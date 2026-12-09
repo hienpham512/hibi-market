@@ -2573,6 +2573,9 @@ func _grow_3d(node: Node3D, crop: String, g: float) -> bool:
 	if crop.is_empty() or g < 0.0:
 		if holder != null:
 			holder.visible = false
+		var gone := node.get_node_or_null("RipeSparkle") as Node3D
+		if gone != null:
+			gone.visible = false
 		return true
 	var stage: int = crop_stage(g)
 	var scene: PackedScene = _crop_scene(crop, stage)
@@ -2584,6 +2587,13 @@ func _grow_3d(node: Node3D, crop: String, g: float) -> bool:
 		holder.name = "Plants3D"
 		node.add_child(holder)
 	holder.visible = true
+	var sparkle := node.get_node_or_null("RipeSparkle") as RipeSparkle  # (D141: ripe, it twinkles, like Hibi Town)
+	if stage == 3 and sparkle == null:
+		sparkle = RipeSparkle.new()
+		sparkle.name = "RipeSparkle"
+		node.add_child(sparkle)
+	if sparkle != null:
+		sparkle.visible = stage == 3
 	if String(holder.get_meta(&"shown", "")) == key:
 		return true
 	var grew: bool = not String(holder.get_meta(&"shown", "")).is_empty()

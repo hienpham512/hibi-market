@@ -1838,3 +1838,24 @@ fence were thin sticks.
   big rope ties. 1,800 triangles.
 - **`fence_wood_a`:** fat square posts with round caps, two thick rails, seven plump round-topped pickets. 3,600
   triangles.
+
+## D141 — Crops in the owner's reference style; ripe crops twinkle like Hibi Town's (9 Dec)
+The owner: "redraw the crops, cute, Ghibli style, more detail, blinking when ready like Hibi Town", with a reference
+sheet of stylized low-poly 3D crops (a mood reference only: nothing copied).
+- **The reference's look:**
+  - Simple pointed leaves folded into a V along the midrib, few polygons and flat-shaded so their facets catch the
+    light.
+  - Bright yellow-greens, each leaf greener at its stem and yellower at its tip.
+  - Faceted round fruit and gently curving stems that hold every leaf.
+  - No soil mounds.
+- **`crop_plants.py`:** its shared parts are redrawn in that look, so every crop changes:
+  - `leaf()` is pointed, V-folded, double-sided and flat-shaded, with the gradient painted in.
+  - `ball()` is a low-poly faceted sphere.
+  - `stem()` bends in two segments.
+  - `mound()` draws nothing.
+- About 700 triangles a plant on average.
+- **Ripe crops twinkle** (Hibi Town's `RipeSparkle`, in 3D): `src/world/farm/ripe_sparkle.gd` puts four little stars
+  over a ripe plot.
+  - Each flashes on its own beat: a quick twinkle, then dark a while.
+  - `ripe_sparkle.gdshader` is additive and always faces the camera; it runs on the GPU, with no script per frame.
+- Screenshot: `docs/screenshots/hibi_farm/crops_lowpoly_ripe_sparkle.png`.
