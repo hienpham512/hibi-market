@@ -8,6 +8,7 @@ the approved look-dev stall (tools/blender/lookdev_models.py), no outlines (D56)
 Writes assets/models/world/<id>.glb. Fronts face -Y in Blender (+Z in Godot), pivot at the base centre, metres.
 The cast stands about 1.0-1.3 m tall; counters sit at ~0.95 m, eaves at ~2.0-2.3 m (the look-dev stall's scale).
 """
+import contextlib
 import math
 import os
 import random
@@ -821,13 +822,97 @@ def workshop(kind, level):
     robata hearth, the sushi bench's counter under a parasol, the noodle stall's yatai cart, the smokehouse's tower."""
     k.reset()
     kt = Kit({"sweets_kitchen": 90, "tea_roaster": 91, "tofu_press": 92, "feed_mill": 93, "grill": 94, "sushi_bench": 95, "noodle_stall": 96, "smokehouse": 97}[kind] * 10 + level)
-    FACTORY_BUILDERS[kind](kt, level)
+    with softened():
+        FACTORY_BUILDERS[kind](kt, level)
+    greenery(kt, kind, level)
     return f"ws_{kind}_lv{level}"
+
+
+@contextlib.contextmanager
+def softened():
+    """D124 (the owner: "softer, cuter, like the reference"): every box and cylinder built inside is rounded off
+    like a pillow (a bevel a fifth of its thinnest side, three segments, smooth), so posts, planks, counters and
+    roofs read soft and plump instead of cut."""
+    box0, cyl0 = k.box, k.cyl
+
+    def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), segments=3):
+        size = plump(name, size)
+        round_by = min(0.11, 0.22 * min(size))
+        return box0(name, size, loc, material, bevel=max(bevel, round_by), rot=rot, segments=max(segments, 3))
+
+    def cyl(name, r, depth, loc, material, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0):
+        if r < 0.09 and depth > 5 * r and not any(t in name for t in THIN_KEEP):  # (a pole: a chunky one)
+            grow = max(1.0, min(2.2, 0.075 / r))
+            r, r2 = r * grow, (r2 * grow if r2 is not None else None)
+        round_by = min(0.07, 0.3 * min(r if r2 is None else min(r, max(r2, 0.04)), depth / 2))
+        return cyl0(name, r, depth, loc, material, verts=max(verts, 10), r2=r2, rot=rot, bevel=max(bevel, round_by))
+
+    k.box, k.cyl = box, cyl
+    try:
+        yield
+    finally:
+        k.box, k.cyl = box0, cyl0
+
+
+GREEN_CARDS = ["grass_tuft", "grass_tuft", "fern_a", "fern_a", "hydrangea_a", "azalea_a",
+               "flower_cosmos", "flower_kiku", "flower_iris", "hydrangea_b"]  # (the game swaps in the _soft paintings itself)
+THIN_KEEP = ("Skewer", "Noodle", "Strand", "Rope", "Cord", "Fish", "Spoke", "Paddle", "Band", "Water", "Coals", "Glow", "Tray")
+
+
+def plump(name, size):
+    """D124 (the owner: "still odd, like sticks; thicker and cuter"): a long thin part (a post, beam, leg, rail) grows
+    across to at least 0.17 m, up to twice as thick, so the frames read chunky like toys."""
+    if any(t in name for t in THIN_KEEP):
+        return size
+    dims = sorted(range(3), key=lambda i: size[i])
+    a, b, c = (size[i] for i in dims)
+    if c > 3.0 * b and b < 0.17:
+        grow = min(2.0, 0.17 / max(b, 0.01))
+        out = list(size)
+        out[dims[0]] = a * grow if a * grow <= 0.17 else max(a, 0.17)
+        out[dims[1]] = b * grow
+        return tuple(out)
+    return size
+
+
+def greenery(kt, kind, level):
+    """D124: the reference's lushness: grass, ferns, flowering bushes and flowers bunched round a factory's back and
+    sides (the front, where the work shows, left clear), more each level."""
+    rnd = random.Random(sum(map(ord, kind)) * 10 + level)  # (not hash(): it changes per run)
+    w, d = 3.4, 2.8
+    spots = []
+    for i in range(7 + 3 * level):
+        side = rnd.random()
+        if side < 0.45:  # (behind)
+            spots.append((rnd.uniform(-w / 2 - 0.3, w / 2 + 0.3), d / 2 + rnd.uniform(0.05, 0.45)))
+        elif side < 0.75:  # (left)
+            spots.append((-w / 2 - rnd.uniform(0.05, 0.4), rnd.uniform(-d / 2, d / 2 + 0.3)))
+        else:  # (the front corners)
+            sx = rnd.choice((-1, 1))
+            spots.append((sx * (w / 2 + rnd.uniform(-0.1, 0.35)), -d / 2 - rnd.uniform(0.0, 0.35)))
+    for i, (x, y) in enumerate(spots):
+        tex = GREEN_CARDS[rnd.randrange(len(GREEN_CARDS))]
+        big = "hydrangea" in tex or "azalea" in tex
+        sz = rnd.uniform(0.95, 1.3) if big else rnd.uniform(0.55, 0.85)
+        k.crossed_card(f"Green{i}", tex, (sz, sz), (x, y, 0.0), yaw=rnd.uniform(0, 3.1), normal_up=0.5)
+    bushes = [(-w / 2 - 0.45, d / 2 + 0.2), (w / 2 + 0.35, d / 2 + 0.35), (-w / 2 - 0.5, -0.4)][:1 + level]
+    for i, (x, y) in enumerate(bushes):  # (plump leafy bushes: the mass of green the reference wraps buildings in)
+        r = 0.55 + 0.12 * level + rnd.uniform(-0.05, 0.1)
+        crown(f"Bush{i}", (x, y, r * 0.75), (r, r, r * 0.8), 9 + 2 * level, ["leaves_a", "leaves_b", "azalea_a"] if i == 1 else ["leaves_a", "leaves_b"],
+              rnd, size=(0.75, 1.0), lift=0.3)
+
+
+def thatch_hat(name, r, h, loc, mat, eave_mat):
+    """A soft, round thatched roof like a straw hat (the tea pavilion's): a plump dome with a rolled eave."""
+    x, y, z = loc
+    k.lathe(name, [(0.0, -0.06), (r - 0.18, -0.12), (r + 0.06, -0.04), (r + 0.1, 0.06), (r - 0.05, 0.2), (r * 0.62, h * 0.55),
+                   (r * 0.3, h * 0.88), (0.0, h)], (x, y, z), mat, verts=20)
+    k.lathe(name + "Ridge", [(0.0, 0.0), (0.2, 0.0), (0.16, 0.14), (0.0, 0.2)], (x, y, z + h - 0.04), eave_mat, verts=12)
 
 
 def yard(kt, w, d, level):
     """An outdoor factory's packed-earth yard with a stone edge from level 2, a straw mat and a lantern post."""
-    k.box("Yard", (w, d, 0.05), (0, 0, 0.025), k.mat("YardEarth", (0.66, 0.56, 0.42)), bevel=0.02, segments=1)
+    k.blob("Yard", (w + 0.2, d + 0.2, 0.08), (0, 0, 0.0), k.mat("YardEarth", (0.70, 0.60, 0.46)), subdiv=2)  # (a soft-edged patch)
     if level >= 2:
         for i in range(int(w / 0.34)):
             x = -w / 2 + 0.17 + i * 0.34
@@ -841,8 +926,12 @@ def yard(kt, w, d, level):
 
 
 def pavilion_roof(kt, w, d, z, kind="thatch"):
-    """A four-sided pyramid roof (an azumaya's): thatch, or boards."""
-    mat = k.mat("StrawPyramid", (0.80, 0.68, 0.44)) if kind == "thatch" else kt.dark
+    """An azumaya's roof: a round straw hat (thatch), or a four-sided board one."""
+    if kind == "thatch":
+        thatch_hat("PavilionThatch", max(w, d) / 2 * 1.3 + 0.2, 1.1, (0, 0, z), k.mat("StrawHat", (0.84, 0.72, 0.46)),
+                   k.mat("Moss", (0.52, 0.62, 0.36)))
+        return
+    mat = kt.dark
     r = max(w, d) / 2 * 1.42 + 0.25
     k.cyl("PyramidRoof", r, 0.9, (0, 0, z + 0.45), mat, verts=4, r2=0.08, rot=(0, 0, math.pi / 4))
     k.cyl("PyramidEave", r + 0.02, 0.12, (0, 0, z + 0.04), kt.charred if kind != "thatch" else k.mat("StrawCut", (0.62, 0.52, 0.34)), verts=4, rot=(0, 0, math.pi / 4))
@@ -1110,34 +1199,39 @@ def fac_noodle_stall(kt, level):
 
 
 def fac_smokehouse(kt, level):
-    """A smoke tower (taller each level, on a stone base at 3) with a louvered top, fish hung on poles before it, a
-    stack of cherry-wood logs."""
+    """A round clay smoke-kiln (taller each level, on a stone base at 3) with bands of rope, a little door and a straw
+    hat with a smoke hole; fish hung on poles before it; a stack of cherry-wood logs."""
     w, d = 3.0, 2.6
     yard(kt, w, d, level)
-    h = 1.9 + 0.45 * level
-    tw = 1.1 + 0.1 * level
+    h = 1.6 + 0.4 * level
+    r = 0.62 + 0.06 * level
     base = 0.0
     if level == 3:
-        k.box("StoneBase", (tw + 0.3, tw + 0.3, 0.5), (0, 0.3, 0.3), k.mat("StoneHearth", STONE_DARK), bevel=0.05, segments=2)
-        base = 0.5
-    k.box("SmokeTower", (tw, tw, h), (0, 0.3, base + h / 2 + 0.05), kt.charred, bevel=0.03, segments=1)
-    for i in range(int(h / 0.32)):
-        k.box("TowerBoard", (tw + 0.02, 0.04, 0.05), (0, 0.3 - tw / 2 - 0.01, base + 0.2 + i * 0.32), kt.dark, bevel=0, segments=1)
-    k.box("TowerDoor", (0.5, 0.05, 0.8), (0, 0.3 - tw / 2 - 0.03, base + 0.45), kt.dark, bevel=0.01, segments=1)
-    top = base + h + 0.05
-    k.box("Louver", (tw * 0.7, tw * 0.7, 0.35), (0, 0.3, top + 0.17), kt.dark, bevel=0.02, segments=1)
-    k.prism("LouverRoof", [(-tw * 0.62, 0.0), (tw * 0.62, 0.0), (0.0, 0.4)], tw * 1.1, (0, 0.3, top + 0.34), kt.charred, bevel=0.02)
+        k.cyl("StoneBase", r + 0.22, 0.4, (0, 0.35, 0.2), k.mat("StoneHearth", STONE_DARK), verts=16)
+        base = 0.4
+    clay = k.mat("KilnClay", (0.78, 0.58, 0.44))
+    k.lathe("Kiln", [(0.0, 0.0), (r, 0.0), (r * 1.04, h * 0.3), (r * 0.96, h * 0.7), (r * 0.78, h * 0.95), (r * 0.6, h), (0.0, h)],
+            (0, 0.35, base), clay, verts=20)
+    for z in (h * 0.35, h * 0.7):
+        k.lathe("KilnBand", [(0.0, 0.0), (r * 1.06 - z / h * 0.08, 0.0), (r * 1.06 - z / h * 0.08, 0.08), (0.0, 0.08)], (0, 0.35, base + z),
+                k.mat("Rope", (0.62, 0.50, 0.32)), verts=20)
+    k.box("KilnDoor", (0.42, 0.12, 0.6), (0, 0.35 - r + 0.02, base + 0.35), kt.dark, bevel=0.06, segments=3)
+    k.box("KilnGlow", (0.26, 0.05, 0.12), (0, 0.35 - r - 0.04, base + 0.18), k.mat("Coals", (0.96, 0.44, 0.22), glow=True), bevel=0.02)
+    thatch_hat("KilnHat", r + 0.25, 0.75, (0, 0.35, base + h + 0.12), k.mat("StrawHat", (0.84, 0.72, 0.46)), kt.charred)
+    for a in range(4):
+        x, y = math.cos(a * math.pi / 2 + 0.6) * r * 0.55, math.sin(a * math.pi / 2 + 0.6) * r * 0.55
+        k.cyl("HatPost", 0.035, 0.2, (x, 0.35 + y, base + h + 0.06), kt.dark, verts=8)
     fish = k.mat("SmokedFish", (0.62, 0.40, 0.24))
-    for r in range(1 + (level >= 2)):
-        y = -0.7 - r * 0.45
+    for row in range(1 + (level >= 2)):
+        y = -0.8 - row * 0.45
         for x in (-1.05, 1.05):
-            post(kt, x, y, 0.05, 1.6, size=0.06)
-        k.cyl("FishPole", 0.025, 2.2, (0, y, 1.55), kt.bamboo, verts=6, rot=(0, math.pi / 2, 0))
+            post(kt, x, y, 0.05, 1.5, size=0.07)
+        k.cyl("FishPole", 0.025, 2.2, (0, y, 1.45), kt.bamboo, verts=8, rot=(0, math.pi / 2, 0))
         for i in range(3 + 2 * level):
-            k.blob("HangingFish", (0.08, 0.05, 0.3), (-0.9 + i * 1.8 / (2 + 2 * level), y, 1.3), fish, subdiv=1)
+            k.blob("HangingFish", (0.09, 0.06, 0.3), (-0.9 + i * 1.8 / (2 + 2 * level), y, 1.2), fish, subdiv=1)
     for row in range(level):
         for i in range(4 - row):
-            k.cyl("Log", 0.08, 0.6, (w / 2 - 0.35, 0.2 + i * 0.17 + 0.085 * row, 0.13 + row * 0.15), kt.wood, verts=6, rot=(math.pi / 2, 0, 0))
+            k.cyl("Log", 0.08, 0.6, (w / 2 - 0.35, 0.2 + i * 0.17 + 0.085 * row, 0.13 + row * 0.15), kt.wood, verts=8, rot=(math.pi / 2, 0, 0))
 
 
 FACTORY_BUILDERS = {"sweets_kitchen": fac_sweets_kitchen, "feed_mill": fac_feed_mill, "tea_roaster": fac_tea_roaster,

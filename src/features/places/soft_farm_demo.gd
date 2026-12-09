@@ -53,6 +53,31 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
 	await _wait(1.2)
 	await _shot("f3b_workshops_%s" % tag)
+	if OS.get_cmdline_user_args().has("--factories"):  # (D124: each factory close, at each look)
+		for kind: String in MarketRules.FACTORY_PRICE:
+			if not game.farm_built.has(kind):
+				game.farm_built[kind] = true
+				var site: BuildingSlot = farm.layout.building(StringName(kind))
+				if site != null and site.has_meta(&"site"):
+					farm.build_on_site(site.id)
+		await _wait(1.0)
+		for lv: int in [1, 3]:
+			for kind: String in MarketRules.FACTORY_PRICE:
+				var ws: BuildingSlot = farm.layout.building(StringName(kind))
+				if ws == null or not farm.building_nodes.has(ws.id):
+					_log("no %s" % kind)
+					continue
+				farm.set_building_level(ws.id, lv)
+			await _wait(UpgradeEffect.SECONDS + 1.0)
+			for kind: String in MarketRules.FACTORY_PRICE:
+				var ws: BuildingSlot = farm.layout.building(StringName(kind))
+				if ws == null or not farm.building_nodes.has(ws.id):
+					continue
+				await _view(farm, (farm.building_nodes[ws.id] as Node3D).global_position, 0.13, 0)
+				await _wait(0.8)
+				await _shot("g_%s_lv%d" % [kind, lv])
+		get_tree().quit()
+		return
 	await _view(farm, Vector3(-6, 0, -19), 0.22, 0)
 	await _wait(1.0)
 	await _shot("f3c_storehouse_%s" % tag)

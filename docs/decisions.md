@@ -1606,3 +1606,18 @@ grow (`FACTORY_BUILDERS` in `tools/blender/world_objects.py`):
 | Smokehouse | outdoor | A smoke tower that grows each level (on a stone base at 3), with fish hung on poles before it and a log stack. |
 
 Outdoor factories stand on a packed-earth yard: edged with stones from level 2, with a lantern post at level 3.
+
+## D124 — Softer, cuter, chunkier factories (9 Dec)
+The owner: "make the factories softer and cuter, like the Oboro reference", then "still odd, like sticks; thicker and
+cuter".
+- Every factory part is built inside `softened()` (`tools/blender/world_objects.py`):
+  - Boxes and cylinders are rounded like pillows.
+  - `plump()` thickens every long thin part (posts, beams, legs, poles) to at least 0.17 m.
+  - Skewers, noodles, ropes, spokes and the like stay fine.
+- The tea pavilion has a round straw-hat roof (`thatch_hat`). The smokehouse is a round clay kiln with rope bands
+  and a straw hat. Outdoor yards are soft-edged earth patches.
+- `greenery()`: grass, ferns, hydrangea, azalea and flowers, plus plump leafy bushes, round each factory's back and
+  sides; more at each level.
+  - Bushes use the green `leaves_a` / `leaves_b` cards; `leafclump_a` is a grey card meant for tinting.
+  - Cards are named without `_soft`, because the game swaps in the soft paintings itself.
+- In-game check: `--soft-farm-demo=<dir> --factories` shoots each factory at levels 1 and 3.
