@@ -665,7 +665,7 @@ def farm_farmhouse():
     for x in (-w / 2 + 0.9, 0.0, w / 2 - 0.9):  # (paper lanterns under the hisashi)
         lantern(kt, "Lantern", (x, -hd - 0.72, top - 0.55), scale=0.8, paper=kt.paper_white, cord=0.18)
     # life on the veranda: baskets of the harvest, straw bundles, potted plants, sandals at the step
-    for i, kind in enumerate(("daikon", "cabbage", "sweet_potato")):
+    for i, kind in enumerate(("tomato", "cabbage", "sweet_potato")):  # (no leaf cards: no extra textures)
         basket(kt, kind, (-w / 2 + 0.7 + i * 0.55, -hd - 0.45, z0 + 0.16), kt.rnd, r=0.17, h=0.12)
     for i in range(2):
         k.blob("StrawBundle", (0.35, 0.22, 0.26), (w / 2 - 0.6 - i * 0.45, -hd - 0.4, z0 + 0.3), kt.straw[i], rot=(0, 0, 0.3 * i), subdiv=1)
