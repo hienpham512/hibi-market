@@ -1404,7 +1404,7 @@ OBJECTS = {f.__name__: f for f in (
     gate_small_a,
     flowerbed_a, flowerbed_b, planter_wood_a, pot_plant_a, pot_plant_b, pot_cluster_a, hydrangea_bush_a, azalea_bush_a,
     grass_tall_a, lotus_patch_a,
-    tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
+    # (the trees are soft_trees.py's since D95/D126/D142: these old builders stay out of "build all", D156)
     lantern_string_a, nobori_banner_a, nobori_banner_b, nobori_banner_c, stone_lantern_small_a, stone_lantern_tall_a,
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,
     stepping_stones_a, tsukubai_a, maneki_signboard_a, daruma_stand_a, jizo_statue_a, shrine_mini_a,

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmybqhufoam5f"
-path="res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.ctex"
+path.s3tc="res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.s3tc.ctex"
+path.etc2="res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "45c5b45e0db5afce5dc40efbb7f425d8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_chicken_coop_leaves_a.png"
-dest_files=["res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.ctex"]
+dest_files=["res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.s3tc.ctex", "res://.godot/imported/farm_chicken_coop_leaves_a.png-c0f7a105f19a1d2bd2e03909b1912d5a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

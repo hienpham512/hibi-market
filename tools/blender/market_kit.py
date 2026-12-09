@@ -29,10 +29,10 @@ TILE_VERTS = 10  # sides of a round roof tile (gable_roof); the world objects us
 # The chunky pass (the owner, 7 Dec: "the art looks thin and sticky; make it thicker and rounder so it looks cute"):
 # thin parts (posts, poles, rails, bars) are thickened, and bevels are wider and rounder. Applied to every model
 # built with the kit.
-THICKEN = 1.45        # how much thinner-than-0.14 m parts grow across (posts, rails, bars)
-THICKEN_MAX = 0.07    # at most this much added
-POLE_THICKEN = 1.5    # thin cylinders (poles, rods, cords stay thin under 0.012)
-ROUND = 1.7           # bevel width multiplier
+THICKEN = 1.65        # how much thinner-than-0.14 m parts grow across (posts, rails, bars)  (D156: chunkier)
+THICKEN_MAX = 0.085   # at most this much added
+POLE_THICKEN = 1.7    # thin cylinders (poles, rods, cords stay thin under 0.012)
+ROUND = 2.1           # bevel width multiplier (D156: slightly rounder edges, the same segments)
 ROUND_MIN_SEGMENTS = 2
 SMALL_KEEP_SEGMENTS = 0.0  # builder-side switch (off by default): bevelled parts whose longest side is under this
                            # keep the segments they ask for (the extra roundness is invisible on tiny pieces)
@@ -254,7 +254,7 @@ def planks(name, width, height, loc, material, count, thickness=0.05, axis="X", 
         box(f"{name}{i}", size, world, m, bevel=0.012, rot=(rnd.uniform(-0.01, 0.01), 0, rot_z))
 
 
-def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, thickness=0.14, rnd=None):
+def gable_roof(name, width, depth, rise, loc, material, rows=6, overhang=0.18, thickness=0.19, rnd=None):
     """A gabled roof over a box `width` (X) by `depth` (Y) whose top is at loc:
     two thick sloping slabs with overhang, covered in overlapping rows of tiles
     (kawara) that follow the slope from the eave to the ridge, and a ridge."""
@@ -359,7 +359,7 @@ def prism(name, profile, length, loc, material, bevel=0.02, segments=1):
     return _finish(obj, material, bevel, segments=segments)
 
 
-def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhang=0.24, thickness=0.16):
+def board_roof(name, width, depth, rise, loc, slab_mat, board_mats, rnd, overhang=0.24, thickness=0.21):
     """A gabled roof of boards (itabuki, the soba stall reference) over a box
     `width` (X) by `depth` (Y) whose top is at loc: two thick slabs with deep
     overhang (Hibi Town's thick, tapered roofs), boards running down the slope

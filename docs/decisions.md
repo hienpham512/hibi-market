@@ -2042,3 +2042,26 @@ their banks.
 - Only their positions changed (saves keep their indices).
 - Ume works them from the front and back banks.
 - Screenshot: `docs/screenshots/hibi_farm/paddies_joined.png`.
+
+## D156 — Cuter, the detail kept (9 Dec)
+The owner: "all the art looks hard, not round, not cute; redraw it all".
+- **Tried and dropped:**
+  - Wider bevels on everything: 2–4× the triangles, hardly visible.
+  - Subdividing whole buildings into toys: about 10× the triangles.
+  - A round toy-style mock-up (puffy roof, round door): "no round, cute but still detailed like the old art".
+- **Chosen by question:** all four touches, on the existing detailed art.
+  - **Softer, warmer colours:** `ToonMaterials.warm()` on every solid world surface. Greys drawn toward a warm cream,
+    saturation eased a little, the darkest darks lifted. No rebuild needed.
+  - **Chunkier proportions** (market kit): thin parts grow more (`THICKEN` 1.65, poles 1.7) and roofs are thicker by
+    default (gable 0.19 m, boards 0.21 m).
+  - **Slightly rounded edges:** `ROUND` 2.1 (wider bevels, the same segments: no more triangles).
+  - **Friendly little details** (`world_objects.cat`, `flower_box`):
+    - A cat dozing on the farmhouse veranda, by each level-3 factory house, and on the shops (by the door at
+      level 2, on the roof's edge from level 3), in ginger, white, grey or black.
+    - Flower window boxes on the farmhouse, the factory houses and every shop.
+- **Every building and prop rebuilt.** The old tree builders in `world_objects.py` (`tree_sakura`, `tree_pine`,
+  `bamboo_clump`) and `decor_objects.py` (`tree_maple_a`…`tree_small_round_a`) are out of "build all": a full
+  rebuild had overwritten the soft trees (D126, D142). The trees are back as they were, as the owner asked ("keep the
+  trees the same").
+- The farm went from 817k to 900k triangles. The fps can't be measured while the editor is open.
+- Screenshots: `docs/screenshots/cute_pass/`.

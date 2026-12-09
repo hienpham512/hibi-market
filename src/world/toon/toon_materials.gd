@@ -125,7 +125,10 @@ static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	material.resource_name = "Soft_" + look.base
 	material.shader = SOFT_SHADER
 	var grade: Color = Color(0.70, 0.63, 0.54) if fam == "straw" else (Color(0.42, 0.55, 0.52) if fam == "water" else Color.WHITE)  # (thatch: less glaring; still water: deep and glossy)
-	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
+	var c := Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a)
+	if fam != "water" and fam != "food":
+		c = warm(c)
+	material.set_shader_parameter(&"albedo", c)
 	var tex: String = "plain" if fam == "food" or fam == "water" else fam
 	material.set_shader_parameter(&"detail_map", load(DETAIL_DIR + tex + "_detail.png"))
 	material.set_shader_parameter(&"detail_normal", load(DETAIL_DIR + tex + "_normal.png"))
@@ -139,6 +142,21 @@ static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	if look.glow:
 		material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT * (1.8 if fam == "paper" else 1.3))
 	return material
+
+
+## D156 (the owner: cuter, "softer, warmer colours", details kept): every solid world surface a little warmer and
+## softer: greys drawn toward a warm cream, a touch lighter, the deepest darks lifted, saturation eased a little.
+const WARM_TINT: Color = Color(1.0, 0.93, 0.82)
+const WARM_MIX: float = 0.12
+
+
+static func warm(c: Color) -> Color:
+	var lum: float = c.r * 0.3 + c.g * 0.59 + c.b * 0.11
+	var grey := Color(lum, lum, lum)
+	var out: Color = c.lerp(grey, 0.08)  # (a little less saturated: pastel)
+	out = out.lerp(Color(WARM_TINT.r * lum * 1.15, WARM_TINT.g * lum * 1.15, WARM_TINT.b * lum * 1.15), WARM_MIX)  # (warmer)
+	out = Color(0.04 + out.r * 0.98, 0.035 + out.g * 0.98, 0.03 + out.b * 0.98, c.a)  # (the darkest darks lifted, softer)
+	return out
 
 
 ## A model's look, by material name: flags and the base name.

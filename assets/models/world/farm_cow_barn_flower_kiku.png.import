@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dplabycm731qr"
-path="res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.ctex"
+path.s3tc="res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.s3tc.ctex"
+path.etc2="res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "40c595b069ec8e768ebdc353f3503e83"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cow_barn_flower_kiku.png"
-dest_files=["res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.ctex"]
+dest_files=["res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.s3tc.ctex", "res://.godot/imported/farm_cow_barn_flower_kiku.png-7190010848a4ac2d59ac42d3ad75a298.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

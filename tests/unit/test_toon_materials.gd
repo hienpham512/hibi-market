@@ -38,7 +38,7 @@ func test_toon_material_keeps_the_painted_colour() -> void:
 func test_soft_style_picks_a_family() -> void:
 	var m := ToonMaterials.material_for(ToonMaterials.parse("TileSlate"), _source("TileSlate", Color(0.4, 0.45, 0.5))) as ShaderMaterial
 	assert_eq(m.shader, ToonMaterials.SOFT_SHADER, "the soft style (D115)")
-	assert_eq(m.get_shader_parameter(&"albedo"), Color(0.4, 0.45, 0.5), "the painted colour kept")
+	assert_eq(m.get_shader_parameter(&"albedo"), ToonMaterials.warm(Color(0.4, 0.45, 0.5)), "the painted colour, warmed a little (D156)")
 	assert_eq(ToonMaterials.family_of("Plank1", false), "wood")
 	assert_eq(ToonMaterials.family_of("Plaster", false), "plaster")
 	assert_eq(ToonMaterials.family_of("Shoji", false), "paper")

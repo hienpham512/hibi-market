@@ -1031,6 +1031,13 @@ def dress(name):
         k.box("Crate", (0.42, 0.34, 0.28), (lo.x - 0.1 + (i % 2) * 0.06, lo.y + 0.5, 0.14 + 0.29 * i), k.mat("CrateWood", (0.72, 0.54, 0.34)), bevel=0.03)
     if level >= 3:
         wo.parasol(kt, (hi.x + 0.6, front - 0.9, 0.0))
+    wo.flower_box(kt, (hi.x - 0.6, lo.y + 0.05, 0.95), 0.7)  # (D156: friendly little details)
+    if level >= 2:  # a cat dozing on the roof's edge, or by the door
+        coat = ("ginger", "white", "grey", "black")[(level + len(kind)) % 4]
+        if level >= 3:
+            wo.cat(kt, (lo.x + 0.6, (lo.y + hi.y) / 2 - 0.4, hi.z * 0.62), yaw=1.2, s=0.9, coat=coat)
+        else:
+            wo.cat(kt, (hi.x - 0.3, front - 0.15, 0.0), yaw=0.6, s=0.8, coat=coat)
 
 
 def build(name):

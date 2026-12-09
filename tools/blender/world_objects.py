@@ -685,6 +685,9 @@ def farm_farmhouse():
     k.box("Woodpile", (0.9, 0.4, 0.5), (w / 2 + 0.5, 0.8, 0.25), kt.light, bevel=0.04, segments=1)
     for i in range(6):
         k.cyl("Log", 0.07, 0.42, (w / 2 + 0.2 + (i % 3) * 0.28, 0.6, 0.55 + (i // 3) * 0.13), kt.wood, verts=8, rot=(math.pi / 2, 0, 0))
+    cat(kt, (1.2, -2.4, 0.62), yaw=0.2, s=0.9, coat="white")  # (D156: a cat dozing on the veranda, flowers at the windows)
+    for x in (-1.8, 1.0):
+        flower_box(kt, (x, -2.2, 1.1), 0.7)
     return "farm_farmhouse"
 
 
@@ -978,6 +981,8 @@ def house_shell(kt, w, d, level, roof_mat=None, noren_tex="noren_pink"):
         k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.73)], 0.06, (x, 0, top + 0.04), kt.plaster, bevel=0.012)
     noren(kt, (0, -hd - 0.08, top - 0.15), 1.7, 0.42, noren_tex)
     k.box("Interior", (w - 0.4, 0.03, 1.1), (0, hd - 0.1, 0.19 + 1.3), k.mat("Interior", (1.0, 0.86, 0.62), glow=True), bevel=0)
+    flower_box(kt, (w / 2 - 0.55, -hd - 0.16, 0.95), 0.7)  # (D156: friendly little details)
+    cat(kt, (-w / 2 + 0.55, -hd - 0.35, 0.19), yaw=0.4, s=0.9, coat="ginger")
     for sx in (-1, 1):
         lantern(kt, "Lantern", (sx * (w / 2 - 0.12), -hd - 0.3, 1.45), scale=0.75, cord=0.25)
     return top + 0.75
@@ -3154,6 +3159,38 @@ def farm_order_board():
     return "farm_order_board"
 
 
+def cat(kt, loc, yaw=0.0, s=1.0, coat="ginger"):
+    """D156, a friendly little detail: a cat dozing in a loaf, its head on its paws, ears up, tail curled round,
+    eyes closed."""
+    x, y, z = loc
+    fur = {"ginger": (0.92, 0.60, 0.30), "white": (0.97, 0.95, 0.92), "grey": (0.62, 0.62, 0.64), "black": (0.24, 0.22, 0.24)}[coat]
+    m_fur = k.mat("CatFur" + coat, fur)
+    c, sn = math.cos(yaw), math.sin(yaw)
+
+    def at(dx, dy, dz):
+        return (x + dx * c - dy * sn, y + dx * sn + dy * c, z + dz)
+    k.blob("CatBody", (0.42 * s, 0.26 * s, 0.2 * s), at(0, 0, 0.1 * s), m_fur, rot=(0, 0, yaw), subdiv=2)
+    k.blob("CatHead", (0.22 * s, 0.22 * s, 0.19 * s), at(-0.22 * s, 0, 0.17 * s), m_fur, rot=(0, 0, yaw), subdiv=2)
+    for e in (-1, 1):
+        k.cyl("CatEar", 0.045 * s, 0.08 * s, at(-0.24 * s, e * 0.07 * s, 0.28 * s), m_fur, verts=4, r2=0.0, rot=(0, 0, yaw))
+        k.box("CatEye", (0.012 * s, 0.04 * s, 0.008 * s), at(-0.33 * s, e * 0.045 * s, 0.19 * s), k.mat("CatInk", (0.18, 0.12, 0.12)), bevel=0, rot=(0, 0, yaw))
+    k.blob("CatTail", (0.36 * s, 0.07 * s, 0.07 * s), at(0.05 * s, -0.14 * s, 0.05 * s), m_fur, rot=(0, 0, yaw - 0.5), subdiv=1)
+
+
+def flower_box(kt, loc, width=0.8, yaw=0.0):
+    """D156: a little wooden window box of flowers and leaves."""
+    x, y, z = loc
+    k.box("FlowerBox", (width, 0.2, 0.16), (x, y, z), kt.light, bevel=0.03, rot=(0, 0, yaw))
+    colours = [k.mat("BoxFlowerPink", (0.96, 0.56, 0.68)), k.mat("BoxFlowerWhite", (0.98, 0.96, 0.92)), k.mat("BoxFlowerYellow", (0.98, 0.84, 0.40))]
+    leaf = k.mat("BoxLeaf", (0.42, 0.64, 0.32))
+    n = max(3, int(width / 0.14))
+    for i in range(n):
+        dx = -width / 2 + 0.07 + i * (width - 0.14) / (n - 1)
+        px, py = x + dx * math.cos(yaw), y + dx * math.sin(yaw)
+        k.blob("BoxLeaves", (0.14, 0.12, 0.08), (px, py, z + 0.1), leaf, subdiv=1)
+        k.blob("BoxFlower", (0.08, 0.08, 0.06), (px, py, z + 0.16), colours[i % 3], subdiv=1)
+
+
 def bpy_scale(name_prefix, sx, sy):
     """Stretches the newest object named `name_prefix` across X and Y (a round part made oval)."""
     import bpy
@@ -3167,10 +3204,11 @@ def bpy_scale(name_prefix, sx, sy):
     bpy.ops.object.transform_apply(scale=True)
 
 
+# (tree_sakura, tree_pine, bamboo_clump are replaced by soft_trees.py and the bamboo's own model: out of "build all", D156)
 OBJECTS = {f.__name__: f for f in (
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_fish_pond, farm_order_board, farm_signpost, paddy_plot, terrace_wall, debris_set,
-    tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
+    tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):
     for _lv in (1, 2, 3):
