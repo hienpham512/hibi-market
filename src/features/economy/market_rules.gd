@@ -72,7 +72,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"setup_stall"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"setup_stall", &"upgrade_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -151,8 +151,67 @@ func _harvest(r: BackendRequest) -> BackendResult:
 
 
 ## A recipe's time at a workshop level (each level a quarter faster).
-static func craft_seconds(recipe: RecipeData, at_level: int) -> int:
-	return maxi(5, int(recipe.seconds / (1.0 + 0.25 * (at_level - 1))))
+## A factory's upgrades, like Hibi Town's feed mill and bakery (D123, the owner: "the upgrade and function of all
+## factories like Hibi Town"): step 1 as built, then seven upgrades, each [queue places, % faster, coins, player level].
+## The coins are scaled by FACTORY_PRICE per factory. Tunable.
+const FACTORY_STEPS: Array = [[3, 0, 0, 1], [4, 10, 400, 3], [5, 20, 900, 5], [6, 30, 1800, 7], [7, 35, 3200, 9],
+	[8, 40, 5000, 11], [9, 45, 7500, 13], [10, 50, 11000, 15]]
+const FACTORY_PRICE: Dictionary = {"sweets_kitchen": 1.0, "tea_roaster": 1.0, "tofu_press": 1.1, "feed_mill": 1.0,
+	"grill": 1.4, "sushi_bench": 1.6, "noodle_stall": 1.5, "smokehouse": 1.7}
+
+
+## A factory's upgrade step (1 as built .. FACTORY_STEPS.size()).
+static func factory_step(state: GameState, ws: String) -> int:
+	return clampi(int(state.factory_steps.get(ws, 1)), 1, FACTORY_STEPS.size())
+
+
+## The building's look for a step: level 1 for steps 1-2, 2 for 3-5, 3 from 6.
+static func step_model_level(step: int) -> int:
+	return 1 + int(step >= 3) + int(step >= 6)
+
+
+## The next upgrade of a factory: {queue, faster, coins, level}, or {} when fully upgraded.
+static func next_factory_step(state: GameState, ws: String) -> Dictionary:
+	var step: int = factory_step(state, ws)
+	if step >= FACTORY_STEPS.size():
+		return {}
+	var n: Array = FACTORY_STEPS[step]
+	return {"queue": int(n[0]), "faster": int(n[1]), "coins": int(round(float(n[2]) * float(FACTORY_PRICE.get(ws, 1.0)) / 10.0)) * 10,
+		"level": int(n[3])}
+
+
+## How long a recipe takes at a factory's step (its speed-up taken off).
+static func craft_seconds(recipe: RecipeData, step: int) -> int:
+	var faster: int = int(FACTORY_STEPS[clampi(step, 1, FACTORY_STEPS.size()) - 1][1])
+	return maxi(5, int(round(recipe.seconds * (100 - faster) / 100.0)))
+
+
+## One upgrade of a factory: a longer queue and faster recipes (those started after it), for coins at a player level.
+## payload: {workshop}
+func _upgrade_factory(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	if not FACTORY_PRICE.has(ws):
+		return _no(&"bad_request")
+	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):
+		return _no(&"not_built")
+	var next: Dictionary = next_factory_step(game, ws)
+	if next.is_empty():
+		return _no(&"fully_upgraded")
+	if game.level < int(next.level):
+		return _no(&"locked")
+	if game.coins < int(next.coins):
+		return _no(&"not_enough_coins")
+	game.coins -= int(next.coins)
+	game.spend("upgrades", int(next.coins))
+	var step: int = factory_step(game, ws) + 1
+	game.factory_steps[ws] = step
+	var was: int = game.building_level(&"farm", StringName(ws), 1)
+	game.building_levels["farm:" + ws] = step_model_level(step)
+	game.add_xp(10 * step)
+	game.record(&"upgrade")
+	var out := _ok()
+	out.data = {"step": step, "model_level": step_model_level(step), "new_look": step_model_level(step) > was}
+	return out
 
 
 func _craft(r: BackendRequest) -> BackendResult:
@@ -162,7 +221,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
-	var at_level: int = int(r.payload.get("level", 1))
+	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
 	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
 		return _no(&"queue_full")
 	if recipe.unlock_level > game.level:
@@ -185,9 +244,9 @@ func _craft(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
-## How many jobs a workshop holds at once (the one working and those waiting): more with each level.
-static func queue_size(at_level: int) -> int:
-	return 1 + at_level
+## How many jobs a factory holds at once (the one working and those waiting) at an upgrade step (D123).
+static func queue_size(step: int) -> int:
+	return int(FACTORY_STEPS[clampi(step, 1, FACTORY_STEPS.size()) - 1][0])
 
 
 ## Jobs waiting behind the front one.

@@ -1296,47 +1296,179 @@ func _harvest(p: PlaceBase, index: int) -> void:
 		_fly_from(p, p.piece_nodes[index].position + Vector3(0, 0.6, 0), String(item.id), "storehouse", int(r.data.count))
 
 
+## A factory's window, like Hibi Town's factories (D123): Make (the queue as places with their timers and Collect all;
+## each recipe a row with what it needs, have / need, its time and Make) and Upgrade (the next step: one more place in
+## the queue and faster recipes, its price and level; every step). The window stays open while you work.
 func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 	var ws := String(slot.id)
-	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.2, 0), p.camera,
-		func(b: ActionBubble) -> void:
-			b.header("star", "%s  %d" % [tr(slot.display_name), slot.level])
-			var prog: float = MarketRules.craft_progress(game, ws)
-			var waiting: Array = MarketRules.queued(game, ws)
-			if prog >= 0.0:  # (the job at the front: its progress, or Collect for everything finished)
-				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
-				var out: ItemData = game.items.get(recipe.output) as ItemData
-				if prog < 1.0:
-					b.amounts([[String(out.id), tr(out.display_name)]])
-					b.progress(prog, _time(int(ceil((1.0 - prog) * float(game.crafting[ws].seconds)))))
-				else:
-					b.action(String(out.id), tr("Collect"), func() -> void: _collect(p, slot), true, "+%d" % recipe.output_count, &"primary")
-			var used: int = (1 if prog >= 0.0 else 0) + waiting.size()
-			var size: int = MarketRules.queue_size(slot.level)
-			if prog >= 0.0:  # (the queue: what waits, and the free places)
-				var line: Array = [["clock", tr("Queue %d/%d") % [used, size]]]
-				for job: Variant in waiting:
-					var jr: RecipeData = game.recipes.get(StringName((job as Dictionary).recipe)) as RecipeData
-					line.append([String(jr.output), ""])
-				b.amounts(line)
-			if used < size:  # (each recipe a picture; its tooltip says what it needs; the badge shows if it can be made now)
-				b.new_row()
-				for recipe: RecipeData in _recipes_for(ws):
-					var out: ItemData = game.items.get(recipe.output) as ItemData
-					var need: PackedStringArray = []
-					var have: bool = true
-					for item: Variant in recipe.inputs:
-						var it: ItemData = game.items.get(StringName(item)) as ItemData
-						need.append("%s %d/%d" % [tr(it.display_name), game.count(StringName(item)), int(recipe.inputs[item])])
-						have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
-					var locked: bool = recipe.unlock_level > game.level
-					b.action(String(out.id), "%s ← %s · %s" % [tr(out.display_name), ", ".join(need),
-						_time(MarketRules.craft_seconds(recipe, slot.level))], func() -> void: _craft(p, slot, recipe),
-						have and not locked, ("Lv%d" % recipe.unlock_level) if locked else ("✓" if have else "…"), &"default", 46.0,
-						used + 1 >= size)  # (the queue then full: the bubble goes)
-				_recipe_needs(b, ws)
-			b.new_row()
-			_upgrade_action(b, p, slot))
+	var w := CatalogWindow.new()
+	w.title = tr(slot.display_name)
+	w.tab_width = 116.0
+	w.tabs.append(["star", tr("Make"), func(win: CatalogWindow) -> void: _fill_factory_make(win, p, slot)])
+	w.tabs.append(["shop", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_factory_upgrade(win, p, slot)])
+	open_window(w)
+
+
+func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var ws := String(slot.id)
+	var step: int = MarketRules.factory_step(game, ws)
+	var size: int = MarketRules.queue_size(step)
+	var jobs: Array = []
+	if game.crafting.has(ws):
+		jobs.append(game.crafting[ws])
+	jobs.append_array(MarketRules.queued(game, ws))
+	var ready: int = 0
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 16)
+	head.add_child(Icons.amount("clock", tr("Queue %d/%d") % [jobs.size(), size], 26.0, UiPanel.TEXT))
+	var faster: int = int(MarketRules.FACTORY_STEPS[step - 1][1])
+	if faster > 0:
+		head.add_child(_plain(tr("%d%% faster") % faster, 10, Color(UiPanel.TEXT, 0.7)))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(spacer)
+	for job: Variant in jobs:
+		if game.now() >= int(job.start) + int(job.seconds):
+			ready += 1
+	var collect: Button = UiStyle.button(tr("Collect all") + (" (%d)" % ready if ready > 0 else ""), 12)
+	UiStyle.kind(collect, &"primary")
+	collect.disabled = ready <= 0
+	collect.tooltip_text = tr("Nothing is finished yet") if ready <= 0 else ""
+	collect.pressed.connect(func() -> void: _collect(p, slot))
+	head.add_child(collect)
+	w.row(head)
+	var places := HBoxContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
+	places.add_theme_constant_override(&"separation", 8)
+	for i: int in size:
+		var box := PanelContainer.new()
+		box.custom_minimum_size = Vector2(64, 70)
+		var style := StyleBoxFlat.new()
+		style.set_corner_radius_all(10)
+		style.bg_color = Color(UiPanel.NIGHT, 0.5)
+		style.border_color = Color(UiPanel.GLOW, 0.5 if i < jobs.size() else 0.15)
+		style.set_border_width_all(2)
+		box.add_theme_stylebox_override(&"panel", style)
+		var col := VBoxContainer.new()
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		box.add_child(col)
+		if i < jobs.size():
+			var job: Dictionary = jobs[i]
+			var recipe: RecipeData = game.recipes.get(StringName(String(job.recipe))) as RecipeData
+			var pic := TextureRect.new()
+			pic.texture = Icons.best(String(recipe.output)) if recipe != null else null
+			pic.custom_minimum_size = Vector2(36, 36)
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			col.add_child(pic)
+			var left: int = int(job.start) + int(job.seconds) - game.now()
+			var started: bool = game.now() >= int(job.start)
+			var t: Label = _plain(tr("Ready") if left <= 0 else (_time(left) if started else tr("Waiting")), 9,
+				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
+			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			col.add_child(t)
+		places.add_child(box)
+	w.row(places)
+	var full: bool = jobs.size() >= size
+	for recipe: RecipeData in _recipes_for(ws):
+		w.row(_recipe_row(p, slot, recipe, step, full))
+	w.note(tr("Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."))
+
+
+## One recipe on a factory's Make tab: its picture and name, what it needs (have / need, red when short), its time,
+## and Make (disabled with its reason).
+func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int, full: bool) -> Control:
+	var out: ItemData = game.items.get(recipe.output) as ItemData
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(String(recipe.output))
+	pic.custom_minimum_size = Vector2(48, 48)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(170, 0)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(_plain(tr(out.display_name) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
+	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)), 9, Color(UiPanel.TEXT, 0.65)))
+	row.add_child(col)
+	var needs := HBoxContainer.new()
+	needs.add_theme_constant_override(&"separation", 10)
+	needs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var have: bool = true
+	var short: String = ""
+	for item: Variant in recipe.inputs:
+		var n: int = game.count(StringName(item))
+		var want: int = int(recipe.inputs[item])
+		have = have and n >= want
+		if n < want and short.is_empty():
+			var it: ItemData = game.items.get(StringName(item)) as ItemData
+			short = tr("Need %d more %s") % [want - n, tr(it.display_name) if it != null else String(item)]
+		var have_text: String = "%d/%d" % [n, want]
+		needs.add_child(Icons.amount(String(item), have_text, 30.0, UiStyle.GOOD if n >= want else UiStyle.ERROR))
+	row.add_child(needs)
+	var locked: bool = recipe.unlock_level > game.level
+	var make: Button = UiStyle.button(tr("Make"), 12)
+	UiStyle.kind(make, &"primary")
+	make.custom_minimum_size = Vector2(92, 0)
+	make.disabled = locked or full or not have
+	make.tooltip_text = (tr("Unlocks at level %d") % recipe.unlock_level) if locked else (tr("The queue is full") if full else short)
+	if locked:
+		make.text = "Lv%d" % recipe.unlock_level
+	make.pressed.connect(func() -> void:
+		await _craft(p, slot, recipe)
+		_sound(&"pop"))
+	row.add_child(make)
+	return row
+
+
+func _fill_factory_upgrade(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var ws := String(slot.id)
+	var step: int = MarketRules.factory_step(game, ws)
+	var now_row := HBoxContainer.new()
+	now_row.add_theme_constant_override(&"separation", 16)
+	now_row.add_child(Icons.amount("star", tr("Step %d/%d") % [step, MarketRules.FACTORY_STEPS.size()], 26.0, UiPanel.TEXT))
+	now_row.add_child(Icons.amount("clock", tr("Queue %d") % MarketRules.queue_size(step), 26.0, UiPanel.TEXT))
+	if int(MarketRules.FACTORY_STEPS[step - 1][1]) > 0:
+		now_row.add_child(_plain(tr("%d%% faster") % int(MarketRules.FACTORY_STEPS[step - 1][1]), 11))
+	w.row(now_row)
+	var next: Dictionary = MarketRules.next_factory_step(game, ws)
+	if next.is_empty():
+		w.note(tr("Fully upgraded: the longest queue and the fastest work."))
+	else:
+		var up_row := HBoxContainer.new()
+		up_row.add_theme_constant_override(&"separation", 14)
+		up_row.add_child(_plain(tr("Next: %d places in the queue, %d%% faster") % [int(next.queue), int(next.faster)], 12))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		up_row.add_child(spacer)
+		var price_text: String = Money.t("%d銭") % int(next.coins)
+		var up: Button = UiStyle.button(tr("Upgrade") + "  " + price_text, 12)
+		UiStyle.kind(up, &"buy")
+		var too_low: bool = game.level < int(next.level)
+		up.disabled = too_low or game.coins < int(next.coins)
+		up.tooltip_text = (tr("Unlocks at level %d") % int(next.level)) if too_low else (tr("Not enough money yet.") if game.coins < int(next.coins) else "")
+		up.pressed.connect(func() -> void: _upgrade_factory(p, slot))
+		up_row.add_child(up)
+		w.row(up_row)
+	for i: int in range(1, MarketRules.FACTORY_STEPS.size()):  # (the ladder: every step, done ones ticked)
+		var st: Array = MarketRules.FACTORY_STEPS[i]
+		var done: bool = step > i
+		var line: String = tr("Step %d: %d places, %d%% faster · level %d") % [i + 1, int(st[0]), int(st[1]), int(st[3])]
+		w.row(_plain(("✓  " if done else "·  ") + line, 10, UiStyle.GOOD if done else Color(UiPanel.TEXT, 0.7)))
+
+
+func _upgrade_factory(p: PlaceBase, slot: BuildingSlot) -> void:
+	var r: BackendResult = await ask(&"upgrade_factory", {"workshop": String(slot.id)})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	hud.toast(tr("Upgraded! %d places in the queue.") % MarketRules.queue_size(int(r.data.step)))
+	if bool(r.data.new_look):  # (a new look at steps 3 and 6: the building springs up in its light)
+		close_window()
+		hud.close_popups()
+		p.set_building_level(slot.id, int(r.data.model_level))
+		hold_overlays(UpgradeEffect.SECONDS)
 
 
 ## Under a workshop's recipes: what the first recipe that can't be made yet still needs, as icons.
@@ -1355,7 +1487,7 @@ func _recipe_needs(b: ActionBubble, ws: String) -> void:
 
 
 func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
-	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id), "level": slot.level})
+	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id)})
 
 
 func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -3647,7 +3779,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 			_staff_float(farm, slot.position + Vector3(0, 3, 0), "+%d" % int(r.data.count))
 			return true
 	var used: int = (1 if game.crafting.has(ws) else 0) + MarketRules.queued(game, ws).size()
-	if used >= MarketRules.queue_size(slot.level):
+	if used >= MarketRules.queue_size(MarketRules.factory_step(game, ws)):
 		return false
 	for recipe: RecipeData in _recipes_for(ws):
 		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20:

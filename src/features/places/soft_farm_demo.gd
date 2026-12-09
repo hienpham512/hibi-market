@@ -59,6 +59,25 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(14, 0, 2), 0.35, 1)
 	await _wait(1.2)
 	await _shot("f4_stream_bridge_%s" % tag)
+	if _want_window():  # (the factory window, D123: Make with the queue, then Upgrade)
+		var kitchen: BuildingSlot = farm.layout.building(&"sweets_kitchen")
+		game.add_item(&"rice", 12)
+		game.coins = 5000
+		game.level = 6
+		for i: int in 2:
+			await places.play._craft(farm, kitchen, game.recipes[&"mochi"])
+		clock.advance(int((game.crafting["sweets_kitchen"] as Dictionary).seconds) + 1)
+		places.hud.visible = true
+		await _view(farm, kitchen.position + Vector3(0, 0, 4), 0.3, 0)
+		places.play.open_workshop(farm, kitchen)
+		await _wait(1.2)
+		await _shot("w1_factory_make")
+		if places.play._window != null:
+			places.play._window.show_tab(1)
+		await _wait(1.0)
+		await _shot("w2_factory_upgrade")
+		places.play.close_window()
+		places.hud.visible = false
 	await _view(farm, Vector3(-12, 0, -30), 1.0, 0)  # (the hills and their forest behind the farm)
 	farm.camera.pitch_offset = -14.0
 	farm.camera.snap()
@@ -66,6 +85,10 @@ func run(on: Places, to_folder: String) -> void:
 	await _shot("f5_hills_forest_%s" % tag)
 	UtcClock.set_shared(null)
 	get_tree().quit()
+
+
+func _want_window() -> bool:
+	return true
 
 
 func _fps(where: String) -> void:

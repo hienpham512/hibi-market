@@ -74,17 +74,49 @@ func test_selling_surplus() -> void:
 
 func test_workshop_queue() -> void:
 	_setup()
-	game.add_item(&"rice", 12)
-	for i: int in 2:
-		assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 1}).accepted, "queued %d" % i)
-	assert_eq(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 1}).error, &"queue_full", "two at level 1")
-	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi", "level": 2}).accepted, "three at level 2")
+	game.add_item(&"rice", 15)
+	for i: int in 3:
+		assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "queued %d" % i)
+	assert_eq(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).error, &"queue_full", "three places as built (Hibi Town)")
+	game.coins = 1000
+	game.level = 3
+	var up: BackendResult = _ask(&"upgrade_factory", {"workshop": "sweets_kitchen"})
+	assert_true(up.accepted and int(up.data.step) == 2, "the first upgrade")
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "a fourth place")
 	var job: Dictionary = game.crafting["sweets_kitchen"]
 	var second: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
 	assert_eq(int(second.start), int(job.start) + int(job.seconds), "the next starts when the one before ends")
 	clock.time += int(job.seconds) + int(second.seconds) + 1
 	var r: BackendResult = _ask(&"collect", {"workshop": "sweets_kitchen"})
 	assert_true(r.accepted and int(r.data.count) == 2 and game.count(&"mochi") == 2, "both finished jobs collected at once")
-	assert_eq(MarketRules.queued(game, "sweets_kitchen").size(), 0, "the third is now at the front")
+	assert_eq(MarketRules.queued(game, "sweets_kitchen").size(), 1, "two still waiting")
 	assert_true(game.crafting.has("sweets_kitchen"), "still working on it")
 	_teardown()
+
+
+func test_factory_upgrades_like_hibi_town() -> void:
+	_setup()
+	var recipe: RecipeData = game.recipes[&"mochi"]
+	assert_eq(MarketRules.queue_size(1), 3, "three places as built")
+	assert_eq(MarketRules.queue_size(8), 10, "ten fully upgraded")
+	assert_true(MarketRules.craft_seconds(recipe, 8) < MarketRules.craft_seconds(recipe, 1), "faster when upgraded")
+	game.coins = 0
+	game.level = 1
+	assert_eq(_ask(&"upgrade_factory", {"workshop": "sweets_kitchen"}).error, &"locked", "a player level first")
+	game.level = 20
+	assert_eq(_ask(&"upgrade_factory", {"workshop": "sweets_kitchen"}).error, &"not_enough_coins", "then its price")
+	game.coins = 100000
+	var looks: Array = []
+	for i: int in 7:
+		var r: BackendResult = _ask(&"upgrade_factory", {"workshop": "sweets_kitchen"})
+		assert_true(r.accepted, "upgrade %d" % (i + 2))
+		looks.append(int(r.data.model_level))
+	assert_eq(looks, [1, 2, 2, 2, 3, 3, 3], "a new look at steps 3 and 6")
+	assert_eq(_ask(&"upgrade_factory", {"workshop": "sweets_kitchen"}).error, &"fully_upgraded", "seven upgrades")
+	var old := GameState.new()  # (a save from before D123: the look level becomes a step)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(game.to_dict()))
+	d.erase("factory_steps")
+	d.building_levels["farm:tea_roaster"] = 3
+	old.from_dict(d)
+	assert_eq(MarketRules.factory_step(old, "tea_roaster"), 6, "level 3 became step 6")
+	old.free()

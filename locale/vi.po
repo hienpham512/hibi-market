@@ -42,6 +42,9 @@ msgstr "%d người chờ"
 msgid "%d walked away"
 msgstr "%d người bỏ đi"
 
+msgid "%d%% faster"
+msgstr "nhanh hơn %d%%"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "Tiền tự vào; vài khách sẽ xin một món: chạm vào họ đ�
 msgid "Cold or rainy days"
 msgstr "Những ngày lạnh hoặc mưa"
 
-msgid "Collect"
-msgstr "Nhận"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "Thu %d món từ xưởng và vật nuôi"
 
@@ -1011,6 +1011,9 @@ msgstr "Trăng tròn"
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "Đã nâng cấp tối đa: hàng chờ dài nhất và làm nhanh nhất."
+
 msgid "Garden gate"
 msgstr "Cổng vườn"
 
@@ -1317,6 +1320,9 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Tượng Jizō"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "Việc chờ trong hàng và lần lượt bắt đầu, kể cả khi bạn vắng mặt. Nâng cấp để có thêm chỗ và làm nhanh hơn."
+
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -1512,6 +1518,9 @@ msgstr "Giá thấp hơn: chắc chắn bán được"
 msgid "Lv %d"
 msgstr "Cấp %d"
 
+msgid "Make"
+msgstr "Làm"
+
 msgid "Make green tea"
 msgstr "Làm trà xanh"
 
@@ -1686,6 +1695,9 @@ msgstr "Natsu"
 msgid "Nature"
 msgstr "Thiên nhiên"
 
+msgid "Need %d more %s"
+msgstr "Cần thêm %d %s"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Cần bãi biển; mùa bão hoặc mưa"
 
@@ -1730,6 +1742,9 @@ msgstr "Danh hiệu mới: %s"
 
 msgid "New to try:"
 msgstr "Mới mở khóa:"
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
 msgid "Night"
 msgstr "Ban đêm"
@@ -1835,6 +1850,9 @@ msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông trại."
+
+msgid "Nothing is finished yet"
+msgstr "Chưa có gì xong"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn hàng để bán, hoặc dùng Như phiên chợ trước."
@@ -2094,6 +2112,9 @@ msgstr "Bày như phiên chợ trước, trong chừng mực kho còn hàng."
 msgid "Queue"
 msgstr "Hàng chờ"
 
+msgid "Queue %d"
+msgstr "Hàng chờ %d"
+
 msgid "Queue %d/%d"
 msgstr "Hàng chờ %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "Đưa chợ lên cấp 4"
 
 msgid "Reach market level 8"
 msgstr "Đưa chợ lên cấp 8"
+
+msgid "Ready"
+msgstr "Xong"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "Sẵn sàng! Nhấn Mở chợ: khách sẽ đến, xếp hàng và mua trong tối đa 24 phút."
@@ -2454,6 +2478,12 @@ msgstr "Bắt đầu chơi"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Vững vàng và kiên nhẫn, cấy lúa thẳng hàng."
 
+msgid "Step %d/%d"
+msgstr "Bậc %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
+
 msgid "Stepping stones"
 msgstr "Đá bước"
 
@@ -2727,6 +2757,9 @@ msgstr "Con đường cũ"
 msgid "The old temple"
 msgstr "Ngôi chùa cũ"
 
+msgid "The queue is full"
+msgstr "Hàng chờ đã đầy"
+
 msgid "The river"
 msgstr "Sông"
 
@@ -2916,6 +2949,9 @@ msgstr "Mở khóa ở cấp cao hơn"
 msgid "Unlocks at a higher market level."
 msgstr "Mở khi chợ lên cấp cao hơn."
 
+msgid "Unlocks at level %d"
+msgstr "Mở khóa ở cấp %d"
+
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
@@ -2927,6 +2963,9 @@ msgstr "Nâng lên cấp %d"
 
 msgid "Upgraded!"
 msgstr "Đã nâng cấp!"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "Đã nâng cấp! Hàng chờ có %d chỗ."
 
 msgid "Upgrades"
 msgstr "Nâng cấp"
@@ -2957,6 +2996,9 @@ msgstr "Đợi tới khi hình cây trồng nhảy trên ô ruộng."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Chờ khách đầu tiên tới quầy."
+
+msgid "Waiting"
+msgstr "Đang chờ"
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"

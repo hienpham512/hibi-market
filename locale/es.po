@@ -42,6 +42,9 @@ msgstr "%d esperando"
 msgid "%d walked away"
 msgstr "%d se fueron"
 
+msgid "%d%% faster"
+msgstr "%d%% más rápido"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "Las monedas llegan solas; algunos clientes piden algo: tócalos para dá
 msgid "Cold or rainy days"
 msgstr "Días fríos o lluviosos"
 
-msgid "Collect"
-msgstr "Recoger"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "Recoger %d productos de talleres y animales"
 
@@ -1011,6 +1011,9 @@ msgstr "Luna llena"
 msgid "Full moon only"
 msgstr "Solo con luna llena"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "Mejorado al máximo: la cola más larga y el trabajo más rápido."
+
 msgid "Garden gate"
 msgstr "Puerta del jardín"
 
@@ -1317,6 +1320,9 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Estatua de Jizō"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "Los trabajos esperan en la cola y empiezan uno tras otro, incluso si no estás. Mejora para tener más huecos y trabajar más rápido."
+
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -1512,6 +1518,9 @@ msgstr "Precio más bajo: se vende seguro"
 msgid "Lv %d"
 msgstr "Nv. %d"
 
+msgid "Make"
+msgstr "Hacer"
+
 msgid "Make green tea"
 msgstr "Prepara té verde"
 
@@ -1686,6 +1695,9 @@ msgstr "Natsu"
 msgid "Nature"
 msgstr "Naturaleza"
 
+msgid "Need %d more %s"
+msgstr "Faltan %d %s"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Hace falta la playa; temporadas de tormenta o lluvia"
 
@@ -1730,6 +1742,9 @@ msgstr "Nuevo título: %s"
 
 msgid "New to try:"
 msgstr "Novedades:"
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
 msgid "Night"
 msgstr "Noche"
@@ -1835,6 +1850,9 @@ msgstr "Aún no se puede construir nada (falta dinero o un camino)."
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Nada para este lugar en el almacén: cultiva o prepara algo en la granja."
+
+msgid "Nothing is finished yet"
+msgstr "Todavía no hay nada listo"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "Aún no hay nada expuesto: toca un puesto y elige qué vender, o usa Igual que el último mercado."
@@ -2094,6 +2112,9 @@ msgstr "Expone lo que este lugar tenía en el último mercado, hasta donde alcan
 msgid "Queue"
 msgstr "Cola"
 
+msgid "Queue %d"
+msgstr "Cola %d"
+
 msgid "Queue %d/%d"
 msgstr "Cola %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "Alcanza el nivel de mercado 4"
 
 msgid "Reach market level 8"
 msgstr "Alcanza el nivel de mercado 8"
+
+msgid "Ready"
+msgstr "Listo"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "¡Listo! Pulsa Abrir mercado: los clientes vienen, hacen cola y compran hasta 24 minutos."
@@ -2454,6 +2478,12 @@ msgstr "Empezar a jugar"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Constante y paciente, planta arroz en filas perfectas."
 
+msgid "Step %d/%d"
+msgstr "Paso %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "Paso %d: %d huecos, %d%% más rápido · nivel %d"
+
 msgid "Stepping stones"
 msgstr "Piedras de paso"
 
@@ -2727,6 +2757,9 @@ msgstr "El camino viejo"
 msgid "The old temple"
 msgstr "El templo viejo"
 
+msgid "The queue is full"
+msgstr "La cola está llena"
+
 msgid "The river"
 msgstr "El río"
 
@@ -2916,6 +2949,9 @@ msgstr "Se desbloquea en un nivel superior"
 msgid "Unlocks at a higher market level."
 msgstr "Se desbloquea con un nivel de mercado más alto."
 
+msgid "Unlocks at level %d"
+msgstr "Se desbloquea en el nivel %d"
+
 msgid "Upgrade"
 msgstr "Mejorar"
 
@@ -2927,6 +2963,9 @@ msgstr "Mejorar al nivel %d"
 
 msgid "Upgraded!"
 msgstr "¡Mejorado!"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "¡Mejorado! %d huecos en la cola."
 
 msgid "Upgrades"
 msgstr "Mejoras"
@@ -2957,6 +2996,9 @@ msgstr "Espera a que el dibujo del cultivo salte sobre su campo."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Espera a que el primer cliente llegue al mostrador."
+
+msgid "Waiting"
+msgstr "En espera"
 
 msgid "Walked away from a line: %d"
 msgstr "Se fueron de una cola: %d"

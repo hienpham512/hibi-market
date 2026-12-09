@@ -42,6 +42,9 @@ msgstr "%d人待ち"
 msgid "%d walked away"
 msgstr "%d人帰った"
 
+msgid "%d%% faster"
+msgstr "%d%%速い"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "お金は自然に入ります。何かを頼むお客さんもいます
 msgid "Cold or rainy days"
 msgstr "寒い日や雨の日"
 
-msgid "Collect"
-msgstr "受け取る"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "工房や動物から品物を%d個集める"
 
@@ -1011,6 +1011,9 @@ msgstr "満月"
 msgid "Full moon only"
 msgstr "満月の夜だけ"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "最大まで強化済み：いちばん長い列といちばん速い仕事です。"
+
 msgid "Garden gate"
 msgstr "庭の門"
 
@@ -1317,6 +1320,9 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "お地蔵さま"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "仕事は列に並び、留守のあいだも順番に始まります。強化すると列が増え、仕事が速くなります。"
+
 msgid "Jōro"
 msgstr "如雨露"
 
@@ -1512,6 +1518,9 @@ msgstr "安め：確実に売れます"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Make"
+msgstr "作る"
+
 msgid "Make green tea"
 msgstr "緑茶を作る"
 
@@ -1686,6 +1695,9 @@ msgstr "夏"
 msgid "Nature"
 msgstr "自然"
 
+msgid "Need %d more %s"
+msgstr "あと%d個の%sが必要"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "浜辺が必要。嵐や雨の季節"
 
@@ -1730,6 +1742,9 @@ msgstr "新しい称号：%s"
 
 msgid "New to try:"
 msgstr "新しく試せるもの："
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "次：列に%d枠、%d%%速く"
 
 msgid "Night"
 msgstr "夜"
@@ -1835,6 +1850,9 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
+
+msgid "Nothing is finished yet"
+msgstr "まだできあがっていません"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "まだ何も並べていません。屋台をタップして売る品を選ぶか、「前回と同じ」を使いましょう。"
@@ -2094,6 +2112,9 @@ msgstr "前回の市と同じ品を、倉庫にある分だけ並べます。"
 msgid "Queue"
 msgstr "行列"
 
+msgid "Queue %d"
+msgstr "列 %d"
+
 msgid "Queue %d/%d"
 msgstr "予約 %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "市場レベル4にする"
 
 msgid "Reach market level 8"
 msgstr "市場レベル8にする"
+
+msgid "Ready"
+msgstr "できあがり"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "準備完了！「市を開く」を押しましょう。お客さんが来て並び、最大24分間買い物をします。"
@@ -2454,6 +2478,12 @@ msgstr "遊びはじめる"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "着実で辛抱強く、きれいな列で田植えをします。"
 
+msgid "Step %d/%d"
+msgstr "段階 %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "段階%d：%d枠、%d%%速い・レベル%d"
+
 msgid "Stepping stones"
 msgstr "飛び石"
 
@@ -2727,6 +2757,9 @@ msgstr "古い道"
 msgid "The old temple"
 msgstr "古いお寺"
 
+msgid "The queue is full"
+msgstr "列がいっぱいです"
+
 msgid "The river"
 msgstr "川"
 
@@ -2916,6 +2949,9 @@ msgstr "もっと高いレベルで解放"
 msgid "Unlocks at a higher market level."
 msgstr "市場レベルが上がると解放されます。"
 
+msgid "Unlocks at level %d"
+msgstr "レベル%dで解放"
+
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -2927,6 +2963,9 @@ msgstr "レベル%dに強化"
 
 msgid "Upgraded!"
 msgstr "強化しました！"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "強化しました！列は%d枠です。"
 
 msgid "Upgrades"
 msgstr "改良"
@@ -2957,6 +2996,9 @@ msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "先頭のお客さんがカウンターに着くまで待ちましょう。"
+
+msgid "Waiting"
+msgstr "待ち"
 
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"

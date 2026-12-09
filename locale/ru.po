@@ -42,6 +42,9 @@ msgstr "ждут: %d"
 msgid "%d walked away"
 msgstr "ушли: %d"
 
+msgid "%d%% faster"
+msgstr "на %d%% быстрее"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "Монеты приходят сами; некоторые покупа�
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
 
-msgid "Collect"
-msgstr "Забрать"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "Собрать товаров из мастерских и от животных: %d"
 
@@ -1011,6 +1011,9 @@ msgstr "Полнолуние"
 msgid "Full moon only"
 msgstr "Только в полнолуние"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "Полностью улучшено: самая длинная очередь и самая быстрая работа."
+
 msgid "Garden gate"
 msgstr "Садовая калитка"
 
@@ -1317,6 +1320,9 @@ msgstr "Дзиро"
 msgid "Jizo statue"
 msgstr "Статуя Дзидзо"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "Задания ждут в очереди и начинаются одно за другим, даже когда вас нет. Улучшайте ради мест и скорости."
+
 msgid "Jōro"
 msgstr "Дзёро"
 
@@ -1512,6 +1518,9 @@ msgstr "Цена ниже: продастся наверняка"
 msgid "Lv %d"
 msgstr "Ур. %d"
 
+msgid "Make"
+msgstr "Сделать"
+
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
 
@@ -1686,6 +1695,9 @@ msgstr "Нацу"
 msgid "Nature"
 msgstr "Природа"
 
+msgid "Need %d more %s"
+msgstr "Нужно ещё %d: %s"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Нужен пляж; бурные или дождливые сезоны"
 
@@ -1730,6 +1742,9 @@ msgstr "Новый титул: %s"
 
 msgid "New to try:"
 msgstr "Новое:"
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
 msgid "Night"
 msgstr "Ночь"
@@ -1835,6 +1850,9 @@ msgstr "Пока ничего не построить (не хватает де�
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товара для этого места: вырастите или сделайте на ферме."
+
+msgid "Nothing is finished yet"
+msgstr "Пока ничего не готово"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "Пока ничего не выставлено: нажмите на прилавок и выберите, что продавать, или нажмите «Как в прошлый раз»."
@@ -2094,6 +2112,9 @@ msgstr "Выставить то же, что было здесь на прошл
 msgid "Queue"
 msgstr "Очередь"
 
+msgid "Queue %d"
+msgstr "Очередь %d"
+
 msgid "Queue %d/%d"
 msgstr "Очередь %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "Достигните 4-го уровня рынка"
 
 msgid "Reach market level 8"
 msgstr "Достигните 8-го уровня рынка"
+
+msgid "Ready"
+msgstr "Готово"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "Готово! Нажмите «Открыть рынок»: покупатели придут, встанут в очередь и будут покупать до 24 минут."
@@ -2454,6 +2478,12 @@ msgstr "Начать игру"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Спокойная и терпеливая, сажает рис ровными рядами."
 
+msgid "Step %d/%d"
+msgstr "Ступень %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "Ступень %d: %d мест, на %d%% быстрее · уровень %d"
+
 msgid "Stepping stones"
 msgstr "Камни-ступени"
 
@@ -2727,6 +2757,9 @@ msgstr "Старая дорога"
 msgid "The old temple"
 msgstr "Старый храм"
 
+msgid "The queue is full"
+msgstr "Очередь заполнена"
+
 msgid "The river"
 msgstr "Река"
 
@@ -2916,6 +2949,9 @@ msgstr "Откроется на более высоком уровне"
 msgid "Unlocks at a higher market level."
 msgstr "Откроется на более высоком уровне рынка."
 
+msgid "Unlocks at level %d"
+msgstr "Открывается на уровне %d"
+
 msgid "Upgrade"
 msgstr "Улучшить"
 
@@ -2927,6 +2963,9 @@ msgstr "Улучшить до уровня %d"
 
 msgid "Upgraded!"
 msgstr "Улучшено!"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "Улучшено! %d мест в очереди."
 
 msgid "Upgrades"
 msgstr "Улучшения"
@@ -2957,6 +2996,9 @@ msgstr "Ждите, пока над грядкой не запрыгает ка�
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Подождите, пока первый покупатель подойдёт к прилавку."
+
+msgid "Waiting"
+msgstr "Ждёт"
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"

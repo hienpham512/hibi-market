@@ -42,6 +42,9 @@ msgstr "%d명 대기"
 msgid "%d walked away"
 msgstr "%d명 떠남"
 
+msgid "%d%% faster"
+msgstr "%d%% 빠름"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "돈은 저절로 들어와요. 무언가를 부탁하는 손님도 있�
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
 
-msgid "Collect"
-msgstr "받기"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "공방과 동물에게서 물건 %d개 모으기"
 
@@ -1011,6 +1011,9 @@ msgstr "보름달"
 msgid "Full moon only"
 msgstr "보름달에만"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "최대 업그레이드: 가장 긴 대기열과 가장 빠른 작업이에요."
+
 msgid "Garden gate"
 msgstr "정원 문"
 
@@ -1317,6 +1320,9 @@ msgstr "지로"
 msgid "Jizo statue"
 msgstr "지장보살상"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "작업은 대기열에서 차례로 시작되고, 자리를 비워도 진행돼요. 업그레이드하면 자리가 늘고 더 빨라져요."
+
 msgid "Jōro"
 msgstr "조로"
 
@@ -1512,6 +1518,9 @@ msgstr "낮은 가격: 확실히 팔려요"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Make"
+msgstr "만들기"
+
 msgid "Make green tea"
 msgstr "녹차 만들기"
 
@@ -1686,6 +1695,9 @@ msgstr "나츠"
 msgid "Nature"
 msgstr "자연"
 
+msgid "Need %d more %s"
+msgstr "%d개 더 필요해요: %s"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "해변 필요; 폭풍이나 비 오는 계절"
 
@@ -1730,6 +1742,9 @@ msgstr "새 칭호: %s"
 
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
 msgid "Night"
 msgstr "밤"
@@ -1835,6 +1850,9 @@ msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
+
+msgid "Nothing is finished yet"
+msgstr "아직 완성된 게 없어요"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "아직 아무것도 진열하지 않았어요. 가게를 눌러 팔 물건을 고르거나 '지난번과 같이'를 쓰세요."
@@ -2094,6 +2112,9 @@ msgstr "지난 장과 같은 물건을 창고에 있는 만큼 진열해요."
 msgid "Queue"
 msgstr "줄"
 
+msgid "Queue %d"
+msgstr "대기열 %d"
+
 msgid "Queue %d/%d"
 msgstr "대기열 %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "시장 레벨 4 달성"
 
 msgid "Reach market level 8"
 msgstr "시장 레벨 8 달성"
+
+msgid "Ready"
+msgstr "완성"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "준비 완료! '장 열기'를 누르세요. 손님이 와서 줄을 서고 최대 24분 동안 삽니다."
@@ -2454,6 +2478,12 @@ msgstr "시작하기"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "꾸준하고 참을성 있게 모를 반듯하게 심어요."
 
+msgid "Step %d/%d"
+msgstr "단계 %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "%d단계: %d칸, %d%% 빠름 · 레벨 %d"
+
 msgid "Stepping stones"
 msgstr "징검돌"
 
@@ -2727,6 +2757,9 @@ msgstr "옛길"
 msgid "The old temple"
 msgstr "옛 절"
 
+msgid "The queue is full"
+msgstr "대기열이 가득 찼어요"
+
 msgid "The river"
 msgstr "강"
 
@@ -2916,6 +2949,9 @@ msgstr "더 높은 레벨에서 해제"
 msgid "Unlocks at a higher market level."
 msgstr "시장 레벨이 오르면 열려요."
 
+msgid "Unlocks at level %d"
+msgstr "레벨 %d에 열려요"
+
 msgid "Upgrade"
 msgstr "업그레이드"
 
@@ -2927,6 +2963,9 @@ msgstr "레벨 %d로 업그레이드"
 
 msgid "Upgraded!"
 msgstr "업그레이드 완료!"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "업그레이드! 대기열이 %d칸이에요."
 
 msgid "Upgrades"
 msgstr "업그레이드"
@@ -2957,6 +2996,9 @@ msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
+
+msgid "Waiting"
+msgstr "대기 중"
 
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"

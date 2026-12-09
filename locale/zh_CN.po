@@ -42,6 +42,9 @@ msgstr "%d人排队"
 msgid "%d walked away"
 msgstr "%d人离开"
 
+msgid "%d%% faster"
+msgstr "快 %d%%"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "钱币会自动进账；有些顾客会要东西：点击他们交给他
 msgid "Cold or rainy days"
 msgstr "寒冷或下雨的日子"
 
-msgid "Collect"
-msgstr "领取"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "从工坊和动物处收取 %d 件货物"
 
@@ -1011,6 +1011,9 @@ msgstr "满月"
 msgid "Full moon only"
 msgstr "仅限满月"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "已升到满级：队列最长，速度最快。"
+
 msgid "Garden gate"
 msgstr "庭院门"
 
@@ -1317,6 +1320,9 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "地藏像"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "任务在队列里依次开始，你不在时也会进行。升级可增加队列位置并加快速度。"
+
 msgid "Jōro"
 msgstr "洒水壶"
 
@@ -1512,6 +1518,9 @@ msgstr "较低价：一定卖得出"
 msgid "Lv %d"
 msgstr "Lv %d"
 
+msgid "Make"
+msgstr "制作"
+
 msgid "Make green tea"
 msgstr "做绿茶"
 
@@ -1686,6 +1695,9 @@ msgstr "夏"
 msgid "Nature"
 msgstr "自然"
 
+msgid "Need %d more %s"
+msgstr "还需要 %d 个%s"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "需要海滩；暴风雨或雨季"
 
@@ -1730,6 +1742,9 @@ msgstr "新称号：%s"
 
 msgid "New to try:"
 msgstr "新解锁："
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "下一级：队列 %d 个位置，快 %d%%"
 
 msgid "Night"
 msgstr "夜晚"
@@ -1835,6 +1850,9 @@ msgstr "还不能建造（缺钱或缺路）。"
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
+
+msgid "Nothing is finished yet"
+msgstr "还没有完成的"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "还没摆出任何东西：点一下摊位选择要卖的东西，或者用「和上次一样」。"
@@ -2094,6 +2112,9 @@ msgstr "按上次市集的样子摆货，仓库里有多少摆多少。"
 msgid "Queue"
 msgstr "排队"
 
+msgid "Queue %d"
+msgstr "队列 %d"
+
 msgid "Queue %d/%d"
 msgstr "队列 %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "市集达到等级 4"
 
 msgid "Reach market level 8"
 msgstr "市集达到等级 8"
+
+msgid "Ready"
+msgstr "完成"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "准备好了！按“开市”：顾客会来排队购物，最多24分钟。"
@@ -2454,6 +2478,12 @@ msgstr "开始游戏"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "稳重耐心，把稻秧插得整整齐齐。"
 
+msgid "Step %d/%d"
+msgstr "阶段 %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
+
 msgid "Stepping stones"
 msgstr "踏脚石"
 
@@ -2727,6 +2757,9 @@ msgstr "旧路"
 msgid "The old temple"
 msgstr "旧寺庙"
 
+msgid "The queue is full"
+msgstr "队列已满"
+
 msgid "The river"
 msgstr "河"
 
@@ -2916,6 +2949,9 @@ msgstr "更高等级解锁"
 msgid "Unlocks at a higher market level."
 msgstr "市集等级更高时解锁。"
 
+msgid "Unlocks at level %d"
+msgstr "等级 %d 解锁"
+
 msgid "Upgrade"
 msgstr "升级"
 
@@ -2927,6 +2963,9 @@ msgstr "升级到等级 %d"
 
 msgid "Upgraded!"
 msgstr "升级完成！"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "升级了！队列有 %d 个位置。"
 
 msgid "Upgrades"
 msgstr "升级"
@@ -2957,6 +2996,9 @@ msgstr "等作物图标在田地上方跳动。"
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "等第一位顾客走到柜台。"
+
+msgid "Waiting"
+msgstr "等待中"
 
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"

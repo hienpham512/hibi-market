@@ -42,6 +42,9 @@ msgstr "%d en attente"
 msgid "%d walked away"
 msgstr "%d partis"
 
+msgid "%d%% faster"
+msgstr "%d%% plus rapide"
+
 msgid "%d/%d"
 msgstr "%d/%d"
 
@@ -642,9 +645,6 @@ msgstr "Les pièces arrivent toutes seules ; certains clients demandent un objet
 msgid "Cold or rainy days"
 msgstr "Les jours froids ou pluvieux"
 
-msgid "Collect"
-msgstr "Récupérer"
-
 msgid "Collect %d goods from workshops and animals"
 msgstr "Récolter %d produits des ateliers et des animaux"
 
@@ -1011,6 +1011,9 @@ msgstr "Pleine lune"
 msgid "Full moon only"
 msgstr "Seulement à la pleine lune"
 
+msgid "Fully upgraded: the longest queue and the fastest work."
+msgstr "Entièrement amélioré : la plus longue file et le travail le plus rapide."
+
 msgid "Garden gate"
 msgstr "Portail de jardin"
 
@@ -1317,6 +1320,9 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Statue de Jizō"
 
+msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
+msgstr "Les tâches attendent dans la file et commencent l'une après l'autre, même en votre absence. Améliorez pour plus de places et un travail plus rapide."
+
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -1512,6 +1518,9 @@ msgstr "Prix plus bas : se vend à coup sûr"
 msgid "Lv %d"
 msgstr "Niv. %d"
 
+msgid "Make"
+msgstr "Fabriquer"
+
 msgid "Make green tea"
 msgstr "Préparer du thé vert"
 
@@ -1686,6 +1695,9 @@ msgstr "Natsu"
 msgid "Nature"
 msgstr "Nature"
 
+msgid "Need %d more %s"
+msgstr "Encore %d %s nécessaires"
+
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Il faut la plage ; saisons d'orages ou de pluie"
 
@@ -1730,6 +1742,9 @@ msgstr "Nouveau titre : %s"
 
 msgid "New to try:"
 msgstr "À essayer :"
+
+msgid "Next: %d places in the queue, %d%% faster"
+msgstr "Suivant : %d places dans la file, %d%% plus rapide"
 
 msgid "Night"
 msgstr "Nuit"
@@ -1835,6 +1850,9 @@ msgstr "Rien ne peut encore être construit (argent ou chemin manquant)."
 
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Rien pour ce lieu dans l'entrepôt : cultivez ou fabriquez-en à la ferme."
+
+msgid "Nothing is finished yet"
+msgstr "Rien n'est encore prêt"
 
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
 msgstr "Rien n'est encore exposé : touchez un étal et choisissez quoi vendre, ou utilisez Comme au dernier marché."
@@ -2094,6 +2112,9 @@ msgstr "Expose ce que cet endroit avait au dernier marché, selon ce que permet 
 msgid "Queue"
 msgstr "File"
 
+msgid "Queue %d"
+msgstr "File %d"
+
 msgid "Queue %d/%d"
 msgstr "File %d/%d"
 
@@ -2126,6 +2147,9 @@ msgstr "Atteindre le niveau de marché 4"
 
 msgid "Reach market level 8"
 msgstr "Atteindre le niveau de marché 8"
+
+msgid "Ready"
+msgstr "Prêt"
 
 msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
 msgstr "Prêt ! Appuyez sur Ouvrir le marché : les clients viennent, font la queue et achètent jusqu'à 24 minutes."
@@ -2454,6 +2478,12 @@ msgstr "Commencer à jouer"
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Posée et patiente, plante le riz en rangs parfaits."
 
+msgid "Step %d/%d"
+msgstr "Étape %d/%d"
+
+msgid "Step %d: %d places, %d%% faster · level %d"
+msgstr "Étape %d : %d places, %d%% plus rapide · niveau %d"
+
 msgid "Stepping stones"
 msgstr "Pas japonais"
 
@@ -2727,6 +2757,9 @@ msgstr "La vieille route"
 msgid "The old temple"
 msgstr "Le vieux temple"
 
+msgid "The queue is full"
+msgstr "La file est pleine"
+
 msgid "The river"
 msgstr "La rivière"
 
@@ -2916,6 +2949,9 @@ msgstr "Se débloque à un niveau supérieur"
 msgid "Unlocks at a higher market level."
 msgstr "Se débloque à un niveau de marché plus élevé."
 
+msgid "Unlocks at level %d"
+msgstr "Débloqué au niveau %d"
+
 msgid "Upgrade"
 msgstr "Améliorer"
 
@@ -2927,6 +2963,9 @@ msgstr "Améliorer au niveau %d"
 
 msgid "Upgraded!"
 msgstr "Amélioré !"
+
+msgid "Upgraded! %d places in the queue."
+msgstr "Amélioré ! %d places dans la file."
 
 msgid "Upgrades"
 msgstr "Améliorations"
@@ -2957,6 +2996,9 @@ msgstr "Attendez que l'image de la culture saute au-dessus du champ."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Attendez que le premier client arrive au comptoir."
+
+msgid "Waiting"
+msgstr "En attente"
 
 msgid "Walked away from a line: %d"
 msgstr "Partis d'une file : %d"

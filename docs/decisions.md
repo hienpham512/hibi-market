@@ -1549,3 +1549,42 @@ Screenshots: `docs/screenshots/soft_style/farmhouse/` (before, after).
 - The soft farm demo now also shoots the workshop row (after their upgrade light) and the storehouse.
 
 Screenshots: `docs/screenshots/soft_style/kura_workshops/`.
+
+## D123 — The farm mirrors Hibi Town's core; factories first (9 Dec)
+The owner:
+- "All the factories in the farm need to be open, with their own iconic design like Hibi Town; fix their modal to be
+  clear like Hibi Town."
+- "The farm needs a fish pond; remove fishing in the river."
+- "The upgrade and function of all factories like Hibi Town; trees can be planted anywhere. Mirror the whole farm
+  core and game flow of Hibi Town."
+- "The market is just a place to sell goods to get money."
+
+Choices (the owner, by question):
+- **The market:** it keeps its stalls and customers buying from them. The farm features move to match Hibi Town.
+- **The UI:** the first answer was Hibi Town's cream-and-wood UI. On seeing it the owner said to keep the
+  lantern-night theme, so it was reverted. "Clear like Hibi Town" means clear layouts and roles, not its colours.
+- **Order:** factories, then the fish pond, then trees anywhere, then the market.
+
+**Factories, rules and window (this part):**
+- **Upgrades** (`MarketRules.FACTORY_STEPS`), like Hibi Town's feed mill and bakery:
+  - A factory starts at step 1 with 3 queue places. Seven upgrades add one place each (up to 10) and make recipes
+    10–50% faster.
+  - Each upgrade has a coin price (scaled by factory) and a player level: 400 coins at level 3, up to 11,000 at
+    level 15.
+  - A new look comes at steps 3 and 6 (look levels 2 and 3).
+  - `upgrade_factory` request; `GameState.factory_steps`. Old saves map look level 1/2/3 to step 1/3/6.
+- **Queue rules:** a craft uses the factory's own step, not a level sent by the game. Collect takes every finished
+  job.
+- **The factory window** (`open_workshop`, Hibi Town's RanchWindow, in our lantern-night theme). It stays open while
+  you work.
+  - **Make:** the queue size and speed, then Collect all (n). The queue shows as places (each job's picture with
+    Ready, its timer or Waiting; free places empty). Each recipe is a row: picture, name, time, what it needs as
+    have / need (green or red), and Make. Make is disabled with its reason: level, queue full, or what's still
+    needed.
+  - **Upgrade:** the current step, queue and speed; the next upgrade with its price (disabled with its reason); the
+    whole ladder, done steps ticked.
+- Tests: `test_workshop_queue` (3 places as built, one more after an upgrade) and
+  `test_factory_upgrades_like_hibi_town` (the level, then the price, the looks at steps 3 and 6, seven upgrades, the
+  old-save migration).
+
+Screenshots: `docs/screenshots/factories/`.
