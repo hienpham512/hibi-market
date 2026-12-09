@@ -1534,3 +1534,18 @@ after.
   the size. In the soft-style pictures, flakes passing right in front of the lens had shown as big white discs.
 
 Screenshots: `docs/screenshots/soft_style/farmhouse/` (before, after).
+
+## D122 — The storehouse and the farm workshops in the layered style (9 Dec)
+- **Kura** (`farm_kura_storehouse`):
+  - namako walls, with white grout in a diamond lattice over the dark base tiles;
+  - a little tiled roof over the door on brackets;
+  - a white crest on each gable (a plain mark, no text);
+  - two barrels by the door.
+- **Workshops** (`workshop_life`, for all 8 kinds at all 3 levels):
+  - paper lanterns at the front corners from level 2 (red at level 3);
+  - a warm-lit back wall at level 3, which reads at night;
+  - sacks and a stack of firewood at one side, a potted shrub at the other, a straw mat at the way in.
+  - About 8,000 triangles at level 3.
+- The soft farm demo now also shoots the workshop row (after their upgrade light) and the storehouse.
+
+Screenshots: `docs/screenshots/soft_style/kura_workshops/`.

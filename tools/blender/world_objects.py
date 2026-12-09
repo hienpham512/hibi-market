@@ -708,6 +708,26 @@ def farm_kura_storehouse():
             k.cyl("Stud", 0.03, 0.03, (x, -d / 2 - 0.19, z0 + z), stud, verts=8, rot=(math.pi / 2, 0, 0))
     k.box("WindowShutter", (0.5, 0.1, 0.42), (0, -d / 2 - 0.04, z0 + 2.45), kt.charred, bevel=0.02, segments=1)
     k.box("WindowSill", (0.62, 0.16, 0.06), (0, -d / 2 - 0.06, z0 + 2.2), kt.dark, bevel=0.01, segments=1)
+    # D122: namako walls (white grout in a diamond lattice over the dark base tiles), a little tiled roof over the
+    # door on brackets, a white crest on the gable, barrels by the door
+    grout = k.mat("Grout", (0.92, 0.90, 0.86))
+    with k.unchunked():
+        for face_y, sgn in ((-d / 2 - 0.04, -1), (d / 2 + 0.04, 1)):
+            for i in range(-4, 5):
+                for tilt in (0.785, -0.785):
+                    k.box("Namako", (0.035, 0.02, 0.85), (i * 0.3, face_y, z0 + 0.4), grout, bevel=0, rot=(0, tilt, 0))
+        for face_x in (-w / 2 - 0.04, w / 2 + 0.04):
+            for i in range(-4, 5):
+                for tilt in (0.785, -0.785):
+                    k.box("Namako", (0.02, 0.035, 0.85), (face_x, i * 0.35, z0 + 0.4), grout, bevel=0, rot=(tilt, 0, 0))
+    pent_roof(kt, "DoorRoof", 1.7, -d / 2 - 0.02, z0 + 2.2, 0.6, 0.22, kt.rnd, material=k.mat("TileGrey", TILE_GREY))
+    for x in (-0.7, 0.7):
+        k.box("DoorBracket", (0.08, 0.5, 0.08), (x, -d / 2 - 0.25, z0 + 2.05), kt.charred, bevel=0.01, rot=(0.6, 0, 0), segments=1)
+    for sx in (-1, 1):
+        k.cyl("Crest", 0.32, 0.03, (sx * (w / 2 + 0.06), 0, z0 + wall + 0.35), k.mat("Grout", (0.92, 0.90, 0.86)), verts=16, rot=(0, math.pi / 2, 0))
+        k.cyl("CrestRing", 0.22, 0.035, (sx * (w / 2 + 0.065), 0, z0 + wall + 0.35), kt.charred, verts=16, rot=(0, math.pi / 2, 0))
+    barrel(kt, (-w / 2 - 0.45, -d / 2 + 0.3, 0.0))
+    barrel(kt, (-w / 2 - 0.45, -d / 2 + 0.85, 0.0), s=0.85)
     roof_mat = k.mat("TileGrey", TILE_GREY)
     k.gable_roof("Roof", w, d, 0.95, (0, 0, z0 + wall + 0.02), roof_mat, overhang=0.32, rnd=kt.rnd)
     for x in (-w / 2, w / 2):
@@ -994,7 +1014,30 @@ def workshop(kind, level):
         if level == 3:
             for i in range(4):
                 k.box("Mould", (0.36, 0.26, 0.1), (1.0, -0.1, 0.24 + i * 0.11), kt.light, bevel=0.012, segments=1)
+    workshop_life(kt, level, w, d)
     return f"ws_{kind}_lv{level}"
+
+
+def workshop_life(kt, level, w, d):
+    """D122: a working place's life round it, like the reference's busy fronts: paper lanterns at the front corners
+    (lit at night; from level 2), a warm-lit back wall to read inside at night (level 3), sacks and a stack of firewood
+    at one side, a potted plant at the other, a straw mat at the way in."""
+    hd = d / 2 - 0.06
+    if level >= 2:
+        for sx in (-1, 1):
+            lantern(kt, "Lantern", (sx * (w / 2 - 0.12), -hd - 0.3, 1.45), scale=0.75, paper=kt.paper if level == 3 else kt.paper_white, cord=0.25)
+    if level == 3:
+        k.box("Interior", (w - 0.4, 0.03, 1.1), (0, hd - 0.1, 0.19 + 1.3), k.mat("Interior", (1.0, 0.86, 0.62), glow=True), bevel=0)
+    side = 1 if kt.rnd.random() < 0.5 else -1
+    for i in range(2):
+        k.blob("Sack", (0.32, 0.26, 0.38), (side * (w / 2 + 0.3), -0.2 + i * 0.42, 0.19), k.mat("Burlap", (0.74, 0.62, 0.44)), rot=(0, 0, 0.4 * i), subdiv=1)
+    for row in range(2):
+        for i in range(3):
+            k.cyl("Log", 0.07, 0.5, (side * (w / 2 + 0.3), 0.55 + i * 0.15 + 0.07 * row, 0.07 + row * 0.13), kt.wood, verts=6, rot=(0, math.pi / 2, 0))
+    k.lathe("Pot", [(0.0, 0), (0.12, 0.0), (0.15, 0.22), (0.17, 0.25), (0.0, 0.25)], (-side * (w / 2 + 0.25), -d / 2 - 0.2, 0.0),
+            k.mat("Pot", (0.70, 0.42, 0.30)), verts=8)
+    k.blob("PotShrub", (0.36, 0.36, 0.3), (-side * (w / 2 + 0.25), -d / 2 - 0.2, 0.42), k.mat("Shrub", (0.36, 0.50, 0.26)), subdiv=1)
+    k.box("StrawMat", (0.9, 0.5, 0.02), (0, -d / 2 - 0.3, 0.01), kt.straw[0], bevel=0.005, segments=1)
 
 
 def paddy_plot():
