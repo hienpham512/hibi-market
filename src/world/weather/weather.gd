@@ -134,10 +134,10 @@ func _change(kind: int, heavy: bool) -> void:
 			pm.initial_velocity_max = 2.0
 			pm.turbulence_enabled = true
 			pm.turbulence_noise_strength = 0.6
-			pm.color = Color(1, 1, 1, 0.9)
+			pm.color = Color(1, 1, 1, 0.75)
 			pm.scale_min = 0.7
 			pm.scale_max = 1.3
-			mesh.size = Vector2(0.2, 0.2)
+			mesh.size = Vector2(0.09, 0.09)  # (D147: seen from the high camera, 0.2 m flakes read as big white discs)
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 			mat.albedo_texture = _dot_texture()
 		_:  # petals and leaves: drifting, turning
@@ -161,7 +161,7 @@ func _change(kind: int, heavy: bool) -> void:
 			var gt := GradientTexture1D.new()
 			gt.gradient = ramp
 			pm.color_initial_ramp = gt
-			mesh.size = Vector2(0.5, 0.34) if kind == Kind.PETALS else Vector2(0.6, 0.42)
+			mesh.size = Vector2(0.3, 0.2) if kind == Kind.PETALS else Vector2(0.36, 0.25)
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 			mat.albedo_texture = _dot_texture()
 	mesh.material = mat

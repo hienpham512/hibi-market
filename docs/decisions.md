@@ -1914,3 +1914,22 @@ The owner: "make the crops a bit softer".
 - The fruit is a smoother, smooth-shaded sphere (14 × 9 segments, small parts 9 × 6).
 - About 850 triangles a plant on average.
 - Screenshot: `docs/screenshots/hibi_farm/crops_softer.png`.
+
+## D147 — The market's temple after the owner's temple reference; smaller snow (9 Dec)
+The owner's temple reference (mood only): a white temple hall on a stone base under curved red tiled roofs,
+lanterns at the eave corners, a red gate with its own roof, red fences, stone lanterns and blossom trees on a lawn.
+- **`temple_hall_a`** (`world_objects.py`):
+  - A battered stone base with stones standing out and a big banded wooden door.
+  - A white plaster storey with red-framed barred windows, red vents and red rafter ends all round.
+  - A curved red-tiled hipped roof with upswept corners, a gable on top with stone faces and ridge finials, white
+    paper lanterns hung from the eave corners.
+  - A red gate with its own tiled roof and lanterns, standing in the fence's gap.
+  - Low red fences, four stone lanterns, two benches, flowers in the grass.
+  - Chunky frames (`softened`). About 45k triangles.
+- **In the market:** it replaces the old main hall as the `ruin_temple` piece's model (same 8 × 8 footprint), so
+  the old-town temple on its hill is now this one.
+  - A new market also gets two cherries and a maple round it (`MarketWorld.STARTING`). These are the game's own tree
+    pieces: merged into a model, the trees' camera-facing leaf cards break.
+- **Snow:** 0.09 m flakes, a little see-through (they were 0.2 m, which read as big white discs from the high
+  camera). Petals and leaves are smaller too.
+- Screenshots: `docs/screenshots/temple/`. Demo: `--soft-street-demo=<dir> --temple`.

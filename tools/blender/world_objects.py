@@ -2905,6 +2905,114 @@ def hero_pagoda_a():
     return "hero_pagoda_a"
 
 
+def temple_hall_a():
+    """D147, after the owner's temple reference (mood only): a temple hall on its own flowery lawn. A battered stone
+    base with a big wooden double door, a white plaster storey with red window frames, red vents and red rafter ends
+    under the eave, curved red-tiled hipped roofs with upswept corners (a gable on top), paper lanterns hung from the
+    eave corners; a red gate with its own little tiled roof and lanterns in front, low red fences round the lawn, four
+    stone lanterns, two benches, flowers in the grass (its cherry and maple trees are separate pieces). Chunky and round (D124)."""
+    k.reset()
+    kt = Kit(247)
+    red = k.mat("TempleRed", (0.80, 0.18, 0.14))
+    red_tile = k.mat("TileRed", (0.62, 0.15, 0.13))
+    stone = kt.stones
+    white = k.mat("TemplePlaster", (0.95, 0.93, 0.88))
+    W, D = 14.0, 13.0
+    with softened(frame_only=True):
+        # (no lawn slab: the compound stands on the land's own grass, its flowers in it)
+        # the stone base, battered (wider at its foot), a big door
+        hx, hy, hz = 2.7, 2.4, 1.7
+        for i in range(4):
+            f = 1.0 - 0.035 * i
+            k.box("StoneBase", (hx * 2 * f + 0.3, hy * 2 * f + 0.3, hz / 4 + 0.02), (0, 0.0, hz / 8 + i * hz / 4), stone[i % len(stone)], bevel=0.08, segments=2)
+        for i in range(26):  # (stones standing out of its faces)
+            side = kt.rnd.choice((-1, 1))
+            if kt.rnd.random() < 0.5:
+                x, y = kt.rnd.uniform(-hx, hx), side * (hy + 0.12)
+            else:
+                x, y = side * (hx + 0.12), kt.rnd.uniform(-hy, hy)
+            k.blob("WallStone", (kt.rnd.uniform(0.35, 0.6), 0.18, kt.rnd.uniform(0.22, 0.36)), (x, y, kt.rnd.uniform(0.2, hz - 0.2)),
+                   kt.rnd.choice(stone), rot=(0, 0, 0 if abs(y) > hy else math.pi / 2), subdiv=1)
+        k.box("Door", (1.5, 0.12, 1.45), (0, -hy - 0.2, 0.75), kt.wood, bevel=0.04)
+        for x in (-0.38, 0.38):
+            k.box("DoorBand", (0.06, 0.14, 1.4), (x, -hy - 0.24, 0.75), kt.charred, bevel=0.02)
+        k.box("DoorBand", (1.5, 0.14, 0.07), (0, -hy - 0.24, 0.9), kt.charred, bevel=0.02)
+        # the white storey
+        bx, by, bz = 2.4, 2.1, 3.4
+        z0 = hz
+        k.box("Storey", (bx * 2, by * 2, bz), (0, 0.0, z0 + bz / 2), white, bevel=0.05)
+        for x in (-1.5, -0.5, 0.5, 1.5):  # red-framed barred windows on its front
+            fx = x * 1.05
+            k.box("WinFrame", (0.62, 0.1, 0.95), (fx, -by - 0.03, z0 + 1.55), red, bevel=0.06, segments=2)
+            k.box("WinDark", (0.44, 0.1, 0.75), (fx, -by - 0.06, z0 + 1.52), kt.charred, bevel=0.02)
+            for b in (-0.12, 0.0, 0.12):
+                k.box("WinBar", (0.04, 0.12, 0.72), (fx + b, -by - 0.07, z0 + 1.52), red, bevel=0.01)
+        for x in (-1.7, 1.7):
+            k.box("Vent", (0.34, 0.08, 0.3), (x, -by - 0.03, z0 + 2.75), red, bevel=0.04)
+        for i in range(13):  # red rafter ends under the eave, front and back
+            x = -bx + 0.2 + i * (bx * 2 - 0.4) / 12
+            for y in (-by - 0.2, by + 0.2):
+                k.box("RafterEnd", (0.14, 0.42, 0.16), (x, y, z0 + bz - 0.12), red, bevel=0.04)
+        for i in range(11):
+            y = -by + 0.2 + i * (by * 2 - 0.4) / 10
+            for x in (-bx - 0.2, bx + 0.2):
+                k.box("RafterEnd", (0.42, 0.14, 0.16), (x, y, z0 + bz - 0.12), red, bevel=0.04)
+    ze = z0 + bz + 0.05
+    hip_roof("TempleRoof", 1.5, 3.3, ze, ze + 1.1, red_tile, upturn=0.55, flare=0.4, sag=0.16, thick=0.22, n=8, ribs=12)
+    with softened(frame_only=True):
+        k.box("RoofTop", (3.1, 3.1, 0.3), (0, 0.0, ze + 1.15), red_tile, bevel=0.08)
+    k.gable_roof("TopGable", 2.8, 3.2, 1.2, (0, 0.0, ze + 1.25), red_tile, overhang=0.3, rnd=kt.rnd)
+    for x in (-1.4, 1.4):
+        k.prism("GableFace", [(-1.6, 0.0), (1.6, 0.0), (0.0, 1.15)], 0.08, (x, 0.0, ze + 1.25), k.mat("GableStone", (0.62, 0.60, 0.58)), bevel=0.02)
+    for x in (-1.1, 1.1):  # little ornaments at the ridge ends
+        k.cyl("RidgeFinial", 0.06, 0.35, (x * 1.25, 0.0, ze + 2.55), red, verts=8)
+    for sx in (-1, 1):  # paper lanterns hung from the eave corners
+        for sy in (-1, 1):
+            lamp(kt, "EaveLamp", (sx * 3.0, sy * 3.0, ze - 0.05), s=1.8, paper=kt.paper_white, cord=0.5, frame=red)
+    # the red gate with its own little roof, in front
+    gy = -D / 2 + 1.0  # (in the fence's gap, well before the hall, like the reference)
+    with softened(frame_only=True):
+        for x in (-1.7, 1.7):
+            k.cyl("GatePost", 0.2, 3.3, (x, gy, 1.65), red, verts=16)
+            k.cyl("GatePostFoot", 0.26, 0.2, (x, gy, 0.1), k.mat("StoneFoot", STONE_DARK), verts=16)
+        k.box("GateBeam", (4.2, 0.3, 0.3), (0, gy, 3.1), red, bevel=0.08)
+        k.box("GateTie", (3.8, 0.2, 0.2), (0, gy, 2.55), red, bevel=0.06)
+    k.gable_roof("GateRoof", 4.9, 1.6, 0.5, (0, gy, 3.25), red_tile, overhang=0.25, rnd=kt.rnd)
+    for x in (-1.3, 1.3):
+        lamp(kt, "GateLamp", (x, gy - 0.1, 2.5), s=1.4, paper=kt.paper_white, cord=0.5, frame=red)
+    # low red fences round the lawn's front and sides, a gap at the gate
+    with softened(frame_only=True):
+        def fence_run(x0, y0, x1, y1):
+            n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 1.3))
+            for i in range(n + 1):
+                t = i / n
+                k.cyl("FencePost", 0.08, 0.75, (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 0.38), red, verts=10)
+            ang = math.atan2(y1 - y0, x1 - x0)
+            for z in (0.35, 0.6):
+                k.box("FenceRail", (math.hypot(x1 - x0, y1 - y0), 0.08, 0.08), ((x0 + x1) / 2, (y0 + y1) / 2, z), red, bevel=0.03, rot=(0, 0, ang))
+        fx, fy = W / 2 - 1.0, D / 2 - 1.0
+        fence_run(-fx, -fy, -2.4, -fy)
+        fence_run(2.4, -fy, fx, -fy)
+        fence_run(-fx, -fy, -fx, fy - 1.5)
+        fence_run(fx, -fy, fx, fy - 1.5)
+    for (x, y) in ((-3.0, gy + 0.9), (3.0, gy + 0.9), (-fx + 0.6, 2.6), (fx - 0.6, 2.6)):
+        stone_lantern(kt, (x, y, 0.0), s=1.4)
+    for x in (-2.6, 2.6):  # benches before the hall
+        with softened(frame_only=True):
+            k.box("BenchSeat", (1.4, 0.42, 0.1), (x, -1.6, 0.48), kt.light, bevel=0.04)
+            for dx in (-0.55, 0.55):
+                k.box("BenchLeg", (0.1, 0.38, 0.44), (x + dx, -1.6, 0.22), kt.charred, bevel=0.03)
+            k.box("BenchBack", (1.4, 0.08, 0.36), (x, -1.4, 0.78), kt.light, bevel=0.03)
+    # (its trees are the market's own tree pieces placed round it: MarketWorld.STARTING, D147)
+    flowers = [k.mat("FlowerPink", (0.92, 0.36, 0.72)), k.mat("FlowerWhite", (0.98, 0.96, 0.92))]
+    for i in range(70):
+        x, y = kt.rnd.uniform(-W / 2 + 0.8, W / 2 - 0.8), kt.rnd.uniform(-D / 2 + 0.8, D / 2 - 0.8)
+        if abs(x) < 3.2 and -2.2 < y < 3.4:
+            continue
+        k.blob("Flower", (0.12, 0.12, 0.06), (x, y, 0.08), flowers[i % 2], subdiv=1)
+    return "temple_hall_a"
+
+
 def shrine_torii_path_a():
     """A short tunnel path of five small vermilion torii (senbon-torii, ~6 m along Y), stone slabs underneath, a pair of
     stone lanterns at the entrance (front, -Y)."""
@@ -2971,7 +3079,7 @@ def temple_bell_tower_a():
 C4_OBJECTS = (hero_arched_bridge, hero_tea_house_stilts, hero_islet_shrine, hero_water_torii, pier_straight_a, pier_end_platform,
               boardwalk_a, port_quay_a, port_bollard_a, store_warehouse_tonya, port_lighthouse_a, boat_ferry_a, boat_merchant_a,
               boat_yakatabune_a, boat_fishing_a, ship_sengoku_a, store_beach_stall_lv2, beach_parasol_a, beach_driftwood_a,
-              hero_pagoda_a, shrine_torii_path_a, temple_bell_tower_a)
+              hero_pagoda_a, shrine_torii_path_a, temple_bell_tower_a, temple_hall_a)
 
 
 def farm_fish_pond():

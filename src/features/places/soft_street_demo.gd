@@ -80,6 +80,18 @@ func run(on: Places, to_folder: String) -> void:
 	await _look(market, mid + Vector3(6, 0, -9), 0.3, face)  # (the river beside the street)
 	await _wait(1.2)
 	await _shot("t5_water_day_%s" % tag)
+	if OS.get_cmdline_user_args().has("--temple"):  # (D147: the temple on its hill)
+		var tc: Vector3 = market.world.grid.piece_center(MarketGrid.piece_data(&"ruin_temple"), Vector2i(36, 2), 0)
+		await _look(market, tc, 0.32, face)
+		await _wait(1.5)
+		await _shot("t8_temple_day")
+		clock.advance(11 * 60)
+		await _wait(5.0)
+		await _look(market, tc, 0.32, face)
+		await _wait(1.5)
+		await _shot("t9_temple_night")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--water-only"):  # (a quick look at the river by day)
 		get_tree().quit()
 		return
