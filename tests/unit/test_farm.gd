@@ -27,8 +27,8 @@ func test_farm_layout_is_the_big_farm() -> void:
 		ids.append(slot.id)
 		if not MarketRules.ANIMALS.has(String(slot.id)) and slot.id != &"farm_store":  # (the store: one stand)
 			assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
-	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"grill", &"sushi_bench", &"feed_mill", &"noodle_stall", &"smokehouse", &"chicken_coop", &"cow_barn", &"farm_store"] as Array[StringName],
-		"the workshops, the feed mill, the coop and the barn (game-flow.md 3, D97)")
+	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"grill", &"sushi_bench", &"feed_mill", &"noodle_stall", &"smokehouse", &"chicken_coop", &"cow_barn", &"farm_store", &"fish_pond"] as Array[StringName],
+		"the workshops, the feed mill, the coop, the barn and the fish pond (game-flow.md 3, D97, D127)")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.OPEN_PLOTS + MarketRules.LAND_BLOCKS.size() * 4,
 		"the big field: the open plots and the land to buy")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 4, "four rice paddies by the stream")
@@ -43,7 +43,7 @@ func test_farm_hands_have_their_rounds() -> void:
 	life.farm = farm
 	assert_eq(life.spots_for("fields").size(), 24, "Hiro tends every field")
 	assert_eq(life.spots_for("paddies").size(), 8, "Ume works the paddies from both ends")
-	assert_eq(life.spots_for("workshops").size(), 11, "Tama goes between the farm's buildings (and her store)")
+	assert_eq(life.spots_for("workshops").size(), 12, "Tama goes between the farm's buildings (and her store)")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
 	var spots: Array[Dictionary] = life.spots_for("workshops")
 	for i: int in spots.size():  # (the noodle stall and the smokehouse face north, toward the lane: D101)
@@ -64,3 +64,10 @@ func test_the_switch_shows_the_place_in_view() -> void:
 	assert_eq(pressed.size(), 1, "one plaque pressed")
 	assert_eq(pressed[0], "Farm", "the farm's plaque (no kanji outside Japanese)")
 	ui.queue_free()
+
+
+func test_fish_pond_like_hibi_town() -> void:
+	var layout := load("res://data/farm/farm_base.tres") as PlaceLayout
+	assert_true(layout.building(&"fish_pond") != null, "the farm has its fish pond (D127)")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.FISHING).size(), 0, "no fishing spots on the farm: its fish come from the pond")
+	assert_eq(String(MarketRules.ANIMALS["fish_pond"].product), "ayu", "the pond's fish feed the grill and the sushi bench")

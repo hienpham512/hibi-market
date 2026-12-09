@@ -945,6 +945,9 @@ msgstr "上弦の月"
 msgid "Fish Book"
 msgstr "魚図鑑"
 
+msgid "Fish pond"
+msgstr "釣り池"
+
 msgid "Fish trap"
 msgstr "魚わな"
 

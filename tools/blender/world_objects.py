@@ -2968,9 +2968,71 @@ C4_OBJECTS = (hero_arched_bridge, hero_tea_house_stilts, hero_islet_shrine, hero
               hero_pagoda_a, shrine_torii_path_a, temple_bell_tower_a)
 
 
+def farm_fish_pond():
+    """D127 (the owner: "the farm needs a fish pond, like Hibi Town's"): a round pond ringed with soft stones, koi near
+    the surface, lily pads with a flower, a little wooden deck at the front with a fish basket and a pail of feed,
+    reeds and greenery behind."""
+    k.reset()
+    kt = Kit(85)
+    rx, ry = 2.3, 1.8
+    with softened():
+        k.cyl("PondBed", 1.0, 0.1, (0, 0.15, -0.02), k.mat("PondBed", (0.28, 0.34, 0.30)), verts=24)
+        bpy_scale("PondBed", rx * 1.02, ry * 1.02)
+        k.cyl("PondWater", 1.0, 0.06, (0, 0.15, 0.1), k.mat("PondWater", (0.40, 0.60, 0.60)), verts=28)
+        bpy_scale("PondWater", rx, ry)
+        n = 22
+        for i in range(n):  # (the stone rim)
+            a = i * 2 * math.pi / n
+            s = kt.rnd.uniform(0.85, 1.2)
+            k.blob("RimStone", (0.5 * s, 0.38 * s, 0.26 * s), (math.cos(a) * (rx + 0.12), 0.15 + math.sin(a) * (ry + 0.12), 0.1),
+                   kt.rnd.choice(kt.stones), rot=(0, 0, a + kt.rnd.uniform(-0.3, 0.3)), subdiv=2)
+        koi = [((0.95, 0.46, 0.20), (0.98, 0.96, 0.92)), ((0.98, 0.96, 0.92), (0.90, 0.32, 0.20)), ((0.96, 0.62, 0.22), (0.96, 0.62, 0.22))]
+        for i, (body, patch) in enumerate(koi):  # (koi at the surface)
+            a = i * 2.1 + 0.4
+            x, y = math.cos(a) * 1.1, 0.15 + math.sin(a) * 0.8
+            k.blob("Koi", (0.62, 0.22, 0.1), (x, y, 0.15), k.mat(f"Koi{i}", body), rot=(0, 0, a + 1.6), subdiv=2)
+            k.blob("KoiPatch", (0.24, 0.17, 0.06), (x + math.cos(a + 1.6) * 0.08, y + math.sin(a + 1.6) * 0.08, 0.18), k.mat(f"KoiPatch{i}", patch),
+                   rot=(0, 0, a + 1.6), subdiv=1)
+            k.blob("KoiTail", (0.2, 0.18, 0.04), (x - math.cos(a + 1.6) * 0.36, y - math.sin(a + 1.6) * 0.36, 0.15), k.mat(f"Koi{i}", body),
+                   rot=(0, 0, a + 1.6), subdiv=1)
+        pad = k.mat("LilyPad", (0.36, 0.56, 0.30))
+        for i, (x, y, r) in enumerate(((-1.2, 0.9, 0.3), (-0.8, 1.2, 0.22), (1.3, 0.8, 0.26), (-1.5, 0.2, 0.2))):
+            k.cyl("LilyPad", r, 0.03, (x, y, 0.15), pad, verts=12)
+            if i % 2 == 0:
+                k.blob("LilyFlower", (0.14, 0.14, 0.1), (x + 0.05, y, 0.2), k.mat("Lotus", (0.98, 0.74, 0.82)), subdiv=2)
+        # the little deck at the front, on posts into the water
+        for i in range(5):
+            k.box("DeckPlank", (0.24, 1.2, 0.08), (0.7 + i * 0.26, -ry + 0.25, 0.3), kt.rnd.choice(kt.planks), bevel=0.02, segments=2)
+        for x in (0.62, 1.78):
+            for y in (-ry - 0.25, -ry + 0.75):
+                post(kt, x, y, -0.05, 0.28, size=0.12)
+        k.lathe("FishBasket", [(0, 0), (0.18, 0), (0.24, 0.16), (0.2, 0.3), (0.12, 0.34), (0, 0.34)], (1.0, -ry + 0.05, 0.34), kt.basket, verts=12)
+        k.lathe("FeedPail", [(0, 0), (0.15, 0), (0.18, 0.24), (0, 0.24)], (1.55, -ry + 0.35, 0.34), kt.wood, verts=12)
+        k.blob("Feed", (0.28, 0.28, 0.05), (1.55, -ry + 0.35, 0.58), k.mat("Soybeans", (0.92, 0.82, 0.52)), subdiv=1)
+    for i in range(7):  # (reeds and grasses behind the pond)
+        a = math.pi * (0.15 + 0.7 * i / 6)
+        k.crossed_card(f"Reed{i}", "pampas_a" if i % 3 == 0 else "grass_tuft", (0.7, 0.9) if i % 3 == 0 else (0.55, 0.55),
+                       (math.cos(a) * (rx + 0.55), 0.15 + math.sin(a) * (ry + 0.55), 0.0), yaw=i, normal_up=0.5)
+    greenery(kt, "fish_pond", 2)
+    return "farm_fish_pond"
+
+
+def bpy_scale(name_prefix, sx, sy):
+    """Stretches the newest object named `name_prefix` across X and Y (a round part made oval)."""
+    import bpy
+    objs = [o for o in bpy.data.objects if o.name.startswith(name_prefix)]
+    o = objs[-1]
+    o.scale = (o.scale.x * sx, o.scale.y * sy, o.scale.z)
+    bpy.context.view_layer.objects.active = o
+    for other in bpy.context.selected_objects:
+        other.select_set(False)
+    o.select_set(True)
+    bpy.ops.object.transform_apply(scale=True)
+
+
 OBJECTS = {f.__name__: f for f in (
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
-    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_signpost, paddy_plot, terrace_wall, debris_set,
+    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_fish_pond, farm_signpost, paddy_plot, terrace_wall, debris_set,
     tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):

@@ -945,6 +945,9 @@ msgstr "Erstes Viertel"
 msgid "Fish Book"
 msgstr "Fischbuch"
 
+msgid "Fish pond"
+msgstr "Fischteich"
+
 msgid "Fish trap"
 msgstr "Reuse"
 

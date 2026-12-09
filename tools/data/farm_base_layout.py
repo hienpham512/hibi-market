@@ -32,6 +32,7 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("chicken_coop", "Chicken coop", 22.0, -15.0, 0.0, 1, [W + "farm_chicken_coop.glb"]),
     ("cow_barn", "Cow barn", 25.0, 3.0, 0.0, 1, [W + "farm_cow_barn.glb"]),
     ("farm_store", "Farm store", 27.0, 15.6, 0.0, 1, [W + "store_vegetable_lv1.glb"]),  # Tama's (game-flow v3 section 7)
+    ("fish_pond", "Fish pond", 3.0, 25.0, 0.0, 1, [W + "farm_fish_pond.glb"]),  # (D127: Hibi Town's fish pond, south-east of the field)
 ]
 FIELD_COLS = [-31.0, -27.2, -23.4, -19.6, -15.8, -12.0]
 FIELD_ROWS = [-8.0, -5.2, -2.4, 0.4]
@@ -53,9 +54,9 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "farm_trough.glb", "DECORATION", 27.0, 11.5, 0.0),
     (W + "farm_trough.glb", "DECORATION", 20.0, -11.0, 90.0),
     (W + "farm_hay_bale.glb", "DECORATION", 31.5, -4.0, 70.0),
-    (W + "pier_straight_a.glb", "FISHING", STREAM_X + 2.2, -6.0, 90.0),   # fishing spots (D92): the river,
-    (W + "pier_straight_a.glb", "FISHING", -6.0, 46.5, 0.0),              # the lake shore,
-    (W + "pier_straight_a.glb", "FISHING", 9.0, 47.0, 0.0),               # the cove
+    (W + "pier_straight_a.glb", "DECORATION", STREAM_X + 2.2, -6.0, 90.0),   # (D127: the farm's fish come from its pond now;
+    (W + "pier_straight_a.glb", "DECORATION", -6.0, 46.5, 0.0),              # the piers stay, as decoration, and keep their
+    (W + "pier_straight_a.glb", "DECORATION", 9.0, 47.0, 0.0),               # places in the list: saves use the indices)
     (W + "farm_debris_a.glb", "GATHER", -36.0, 6.0, 30.0),      # gathering spots (D89): fallen wood, rocks, bamboo
     (W + "farm_debris_a.glb", "GATHER", 35.0, -20.0, 200.0),
     (W + "nature_rocks_a.glb", "GATHER", 16.0, -22.0, 0.0),
@@ -303,7 +304,7 @@ def main():
     pieces = ", ".join(f'SubResource("piece_{i}")' for i in range(len(PIECES)))
     no_grass = [(STREAM_X - 4.3, 2.2, 8.6, 3.6), (STREAM_X - 1.5, -8.5, 7.5, 5.0), (-24.0, -24.0, 24.0, 7.0), (fx0, fz0, fx1 - fx0, fz1 - fz0), (3.5, -10.0, 6.0, 12.5), (STREAM_X - 1.6, -30.0, 3.2, 60.0),
                 (-32.0, 8.0, 26.0, 5.5), (COOP_PEN[0], COOP_PEN[1] - 4.0, COOP_PEN[2], COOP_PEN[3] + 4.0),
-                (BARN_PEN[0], BARN_PEN[1] - 4.0, BARN_PEN[2], BARN_PEN[3] + 4.0), (STREET[0], STREET[1] - 0.8, STREET[2], STREET[3] + 1.6)]
+                (BARN_PEN[0], BARN_PEN[1] - 4.0, BARN_PEN[2], BARN_PEN[3] + 4.0), (STREET[0], STREET[1] - 0.8, STREET[2], STREET[3] + 1.6), (-0.5, 21.5, 7.0, 7.0)]
     nog = ", ".join(f"Rect2({a}, {b}, {c}, {d})" for a, b, c, d in no_grass)
     points, links = walk_network()
     pts = ", ".join(f"{x}, {z}" for x, z in points)

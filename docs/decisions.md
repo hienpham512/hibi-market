@@ -1639,3 +1639,17 @@ looks separate".
   Clumps are 10% fuller, so a crown reads as one mass.
 - The limbs are light (7-sided limbs, 5-sided twigs), so the keyaki stays within its 6,000-triangle budget.
 - Check in game: `--soft-farm-demo=<dir> --trees`. Screenshot: `docs/screenshots/trees/trees_with_limbs.jpg`.
+
+## D127 — The farm's fish pond; no more fishing on the farm (9 Dec)
+The owner: "the farm needs a fish pond; remove fishing in the river", and "mirror Hibi Town's farm".
+- **The pond** works like Hibi Town's: a third animal building beside the coop and the barn
+  (`MarketRules.ANIMALS.fish_pond`, `FARM_BUILD` 250 coins at level 4).
+  - It starts with 3 fish, then 5 and 7 with Bigger pond.
+  - Each fish eats 1 soybean and gives 1 ayu after 10 minutes. The ayu feeds the grill and the sushi bench.
+- **Its model** (`farm_fish_pond`): soft stones round the rim, koi at the surface, lily pads with lotus, a little
+  deck with a fish basket and a pail of feed, reeds and greenery. It sits south-east of the field by the lane, like
+  Hibi Town's.
+- **Fishing on the farm:** the three farm fishing spots (the river and two on the lake) are now decoration piers.
+  They keep their places in the piece list, so saves are unchanged. The fishing rules stay for the market's waters.
+- Tests: `test_fish_pond_like_hibi_town`; the farm's building list now includes the pond.
+- Screenshots: `docs/screenshots/fish_pond/`.

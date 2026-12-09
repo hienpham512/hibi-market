@@ -945,6 +945,9 @@ msgstr "상현달"
 msgid "Fish Book"
 msgstr "물고기 도감"
 
+msgid "Fish pond"
+msgstr "연못"
+
 msgid "Fish trap"
 msgstr "통발"
 

@@ -945,6 +945,9 @@ msgstr "Premier quartier"
 msgid "Fish Book"
 msgstr "Livre des poissons"
 
+msgid "Fish pond"
+msgstr "Étang à poissons"
+
 msgid "Fish trap"
 msgstr "Nasse"
 

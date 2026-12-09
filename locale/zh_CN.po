@@ -945,6 +945,9 @@ msgstr "上弦月"
 msgid "Fish Book"
 msgstr "鱼类图鉴"
 
+msgid "Fish pond"
+msgstr "鱼塘"
+
 msgid "Fish trap"
 msgstr "鱼笼"
 

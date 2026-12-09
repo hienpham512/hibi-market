@@ -945,6 +945,9 @@ msgstr "Первая четверть"
 msgid "Fish Book"
 msgstr "Книга рыб"
 
+msgid "Fish pond"
+msgstr "Пруд с рыбой"
+
 msgid "Fish trap"
 msgstr "Рыбная ловушка"
 

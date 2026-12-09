@@ -945,6 +945,9 @@ msgstr "Cuarto creciente"
 msgid "Fish Book"
 msgstr "Libro de peces"
 
+msgid "Fish pond"
+msgstr "Estanque de peces"
+
 msgid "Fish trap"
 msgstr "Nasa"
 

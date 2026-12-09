@@ -945,6 +945,9 @@ msgstr "Trăng thượng huyền"
 msgid "Fish Book"
 msgstr "Sổ cá"
 
+msgid "Fish pond"
+msgstr "Ao cá"
+
 msgid "Fish trap"
 msgstr "Lờ cá"
 

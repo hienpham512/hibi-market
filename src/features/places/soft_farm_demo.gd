@@ -63,13 +63,22 @@ func run(on: Places, to_folder: String) -> void:
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--factories"):  # (D124: each factory close, at each look)
-		for kind: String in MarketRules.FACTORY_PRICE:
+		for kind: String in MarketRules.FACTORY_PRICE.keys() + ["fish_pond", "chicken_coop", "cow_barn"]:
 			if not game.farm_built.has(kind):
 				game.farm_built[kind] = true
 				var site: BuildingSlot = farm.layout.building(StringName(kind))
 				if site != null and site.has_meta(&"site"):
 					farm.build_on_site(site.id)
 		await _wait(1.0)
+		await _wait(1.5)
+		var pond: BuildingSlot = farm.layout.building(&"fish_pond")
+		if pond != null and farm.building_nodes.has(pond.id):
+			await _view(farm, (farm.building_nodes[pond.id] as Node3D).global_position, 0.13, 0)
+			await _wait(1.0)
+			await _shot("g_fish_pond")
+			await _view(farm, (farm.building_nodes[pond.id] as Node3D).global_position + Vector3(4, 0, -12), 0.55, 0)
+			await _wait(1.0)
+			await _shot("g_farm_south")
 		for lv: int in [1, 3]:
 			for kind: String in MarketRules.FACTORY_PRICE:
 				var ws: BuildingSlot = farm.layout.building(StringName(kind))

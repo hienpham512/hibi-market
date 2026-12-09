@@ -3211,12 +3211,12 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari",
+const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "fish_pond": "ayu", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari",
 	"noodle_stall": "kitsune_udon", "smokehouse": "smoked_ayu"}
-const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench",
+const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "fish_pond": "Fish pond", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench",
 	"noodle_stall": "Noodle stall", "smokehouse": "Smokehouse"}
-const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow"}
-const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn"}
+const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow", "fish_pond": "A fish"}
+const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn", "fish_pond": "Bigger pond"}
 const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "Noodle stall", "Smokehouse", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
 const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
 	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]

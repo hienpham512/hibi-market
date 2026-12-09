@@ -945,6 +945,9 @@ msgstr "Primo quarto"
 msgid "Fish Book"
 msgstr "Libro dei pesci"
 
+msgid "Fish pond"
+msgstr "Laghetto dei pesci"
+
 msgid "Fish trap"
 msgstr "Nassa"
 
