@@ -69,6 +69,7 @@ const FOODS: Array[String] = ["cabbage", "carrot", "daikon", "eggplant", "tomato
 const CARDS_DIR: String = "res://assets/textures/cards/"
 const PLANT_GRADE: Color = Color(0.80, 0.83, 0.70)
 const MOUND_GRADE: Color = Color(0.46, 0.47, 0.36)
+const CROP_GRADE: Color = Color(0.94, 0.97, 0.94)
 
 
 static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -> void:
@@ -79,6 +80,8 @@ static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -
 	material.set_shader_parameter(&"rim_amount", 0.0)
 	material.set_shader_parameter(&"noise_amount", 0.06)
 	var grade: Color = PLANT_GRADE if not look.card.is_empty() else MOUND_GRADE  # (mounds and crown bodies: deeper, mossy)
+	if look.base.begins_with("Crop"):  # (D144: the crops keep their fresh painted greens; the mound grade made them olive)
+		grade = CROP_GRADE
 	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
 
 

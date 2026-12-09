@@ -31,12 +31,12 @@ def rgb(r, g, b):
 # Hibi Town's crop palette (tools/paint/crops/crops.py)
 # D141 (the owner's reference: stylized low-poly crops): bright yellow-greens, each leaf greener at its stem and
 # yellower at its tip
-G_BACK = rgb(96, 156, 62)
-G_MID = rgb(132, 186, 72)
-G_FRONT = rgb(168, 204, 84)
-TIP_YELLOW = rgb(206, 222, 104)
+G_BACK = rgb(52, 138, 66)     # (D144: fresher, more saturated greens, a little cool in the shade)
+G_MID = rgb(86, 170, 64)
+G_FRONT = rgb(128, 196, 70)
+TIP_YELLOW = rgb(184, 222, 92)
 GREENS = (G_BACK, G_MID, G_FRONT)
-STEM = rgb(112, 168, 80)
+STEM = rgb(92, 156, 70)
 EARTH = rgb(176, 122, 82)  # (the plot's own soil: the mound reads as earth heaped round the plant, not a hole)
 WHITE = rgb(255, 253, 246)
 

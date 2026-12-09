@@ -1884,3 +1884,12 @@ and ends crowding its front. `open_shops.py` `dress()` gives every shop the same
   red parasol from level 3.
 - About 20–30k triangles a shop at levels 3–4; the test street stays at 60 fps.
 - Screenshots: `docs/screenshots/shops_dressed/`.
+
+## D144 — The crops' greens made fresh (9 Dec)
+The owner: "the crops' green colour doesn't look good".
+- The cause: the crops' material (`Crop__vcol__plant`, no card) took the soft style's mound grade (0.46, 0.47, 0.36),
+  which is meant for the deep mossy tree crown bodies. It darkened the crops and drained their blue into olive.
+- Crops now have their own `CROP_GRADE` (0.94, 0.97, 0.94) in `ToonMaterials`.
+- The palette is fresher and more saturated: greens from (52, 138, 66) in shade to (128, 196, 70), tips (184, 222,
+  92), stems (92, 156, 70).
+- Screenshot: `docs/screenshots/hibi_farm/crops_fresh_greens.png`.
