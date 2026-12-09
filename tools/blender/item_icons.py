@@ -200,10 +200,20 @@ def aburaage():
 
 
 def taiyaki():
-    k.blob("Body", (0.3, 0.07, 0.18), (0, 0, 0.13), m("Taiyaki", (0.80, 0.52, 0.24)), rot=(math.pi / 2, 0, 0))
-    tail = k.cyl("Tail", 0.09, 0.12, (0.18, 0, 0.13), m("Taiyaki", (0.80, 0.52, 0.24)), r2=0.0, verts=4, rot=(0, math.pi / 2, 0))
-    tail.scale = (1.0, 0.35, 1.0)
-    ball("Eye", 0.015, (-0.09, -0.04, 0.16), (0.30, 0.18, 0.10))
+    """A plump fish-shaped cake lying on its paper: a golden body, a two-lobed tail, a fin, scales pressed in, a
+    darker baked rim, a little eye and smile."""
+    gold, edge = m("Taiyaki", (0.88, 0.60, 0.30)), m("TaiyakiEdge", (0.72, 0.44, 0.20))
+    k.box("Paper", (0.5, 0.36, 0.012), (0.03, 0, 0.006), m("Paper", CREAM), bevel=0.004)
+    k.blob("Rim", (0.38, 0.25, 0.07), (0, 0, 0.045), edge, subdiv=2)
+    k.blob("Body", (0.34, 0.22, 0.1), (0, 0, 0.065), gold, subdiv=2)
+    for sy in (-1, 1):  # (the tail: two round lobes fanning out)
+        k.blob("Tail", (0.12, 0.08, 0.07), (0.21, sy * 0.05, 0.055), gold, rot=(0, 0, sy * 0.6), subdiv=2)
+    k.blob("Fin", (0.1, 0.05, 0.05), (0.02, 0.12, 0.06), gold, rot=(0, 0, 0.3), subdiv=2)
+    for i in range(3):  # (scales pressed into its top)
+        for j in range(2):
+            k.blob("Scale", (0.04, 0.035, 0.012), (0.0 + i * 0.05, -0.03 + j * 0.06, 0.115), edge, subdiv=1)
+    ball("Eye", 0.017, (-0.11, -0.03, 0.11), (0.30, 0.18, 0.10))
+    k.blob("Mouth", (0.035, 0.012, 0.01), (-0.165, 0.01, 0.085), edge, rot=(0, 0, 0.4), subdiv=1)
 
 
 def sesame_tea():
@@ -700,6 +710,27 @@ ITEMS = {f.__name__: f for f in (udon, tsukimi_udon, kitsune_udon, houtou, iburi
                                  seed_bag)}
 
 
+def toy_smooth():
+    """D145, the owner's goods reference: every part rounded into a plump, smooth toy (one more level of
+    subdivision, smooth shading). The goods' models only make their pictures, so they may be fine."""
+    import bpy
+    for o in bpy.data.objects:
+        if o.type != "MESH" or len(o.data.polygons) < 2:
+            continue
+        if any(md.type == "SUBSURF" for md in o.modifiers):
+            continue
+        if not any(md.type == "BEVEL" for md in o.modifiers):  # (hold the outline: a soft bevel on every hard edge first)
+            bv = o.modifiers.new("ToyEdge", "BEVEL")
+            bv.width = max(0.002, min(d for d in o.dimensions if d > 0.0005) * 0.14) if any(d > 0.0005 for d in o.dimensions) else 0.002
+            bv.segments = 2
+            bv.limit_method = "ANGLE"
+            bv.use_clamp_overlap = True
+        md = o.modifiers.new("Toy", "SUBSURF")
+        md.levels = md.render_levels = 1
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+
+
 def main(ids):
     for name, make in ITEMS.items():
         if ids and name not in ids:
@@ -707,6 +738,7 @@ def main(ids):
         k.reset()
         with k.unchunked():
             make()
+        toy_smooth()
         k.export(os.path.join(OUT, name + ".glb"))
 
 

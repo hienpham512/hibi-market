@@ -1893,3 +1893,17 @@ The owner: "the crops' green colour doesn't look good".
 - The palette is fresher and more saturated: greens from (52, 138, 66) in shade to (128, 196, 70), tips (184, 222,
   92), stems (92, 156, 70).
 - Screenshot: `docs/screenshots/hibi_farm/crops_fresh_greens.png`.
+
+## D145 — Goods like the owner's goods reference: smooth glossy toys (9 Dec)
+The owner's goods reference (mood only) shows Japanese food as smooth, glossy, toy-like 3D: plump rounded shapes,
+chunky rims, pastel colours, soft shine, a warm key light and a cool fill.
+- **`item_icons.py`** `toy_smooth()`: every goods model is rounded like a toy. A soft bevel on each hard edge holds
+  its outline, then one level of subdivision smooths it. The models only make the goods' pictures (and the fish
+  trap), so they may be fine.
+  - The taiyaki is remodelled: a plump fish-shaped cake lying on its paper, with a two-lobed tail, a fin, pressed
+    scales, a baked rim, an eye and a smile.
+- **`icon_capture.gd`:** goods are drawn as glossy toys:
+  - Each surface keeps its colour, with roughness 0.32, a soft rim light and Burley diffuse.
+  - A slightly stronger warm key light and a cool fill from the other side.
+  - Shop and catalogue pictures keep the world's materials.
+- All 81 goods pictures are re-rendered. Screenshots: `docs/screenshots/goods/`.

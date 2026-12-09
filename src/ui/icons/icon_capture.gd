@@ -17,6 +17,9 @@ const PITCH_DEG: float = 30.0
 var _viewport: SubViewport
 var _camera: Camera3D
 var _lighting: DayLighting
+var _sun: DirectionalLight3D
+var _fill: DirectionalLight3D
+var _sun_energy: float = 1.0
 
 
 func _ready() -> void:
@@ -38,6 +41,13 @@ func _ready() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.shadow_enabled = false
 	_viewport.add_child(sun)
+	_sun = sun
+	_fill = DirectionalLight3D.new()  # (the goods' cool fill from the other side, D145)
+	_fill.light_color = Color(0.78, 0.86, 1.0)
+	_fill.light_energy = 0.45
+	_fill.rotation = Vector3(deg_to_rad(-25.0), deg_to_rad(YAW_DEG + 150.0), 0.0)
+	_fill.visible = false
+	_viewport.add_child(_fill)
 	_lighting = DayLighting.new()
 	_lighting.sun = sun
 	_lighting.environment = world
@@ -61,6 +71,7 @@ func _run() -> void:
 			only = arg.trim_prefix("--only=").split(",", false)
 	DirAccess.make_dir_recursive_absolute(folder)
 	_lighting.apply_now()
+	_sun_energy = _sun.light_energy
 	var jobs: Array = []  # [model path, picture name]
 	for file: String in ResourceLoader.list_directory(SOURCE):
 		if file.ends_with(".glb"):
@@ -86,7 +97,13 @@ func _run() -> void:
 			continue
 		var model: Node3D = scene.instantiate()
 		_viewport.add_child(model)
-		ToonMaterials.apply(model, false)
+		var goods: bool = String(job[0]).begins_with(SOURCE)
+		if goods:  # (D145, the owner's goods reference: smooth glossy toy-like food, a warm key and a cool fill)
+			_glossy(model)
+		else:
+			ToonMaterials.apply(model, false)
+		_fill.visible = goods
+		_sun.light_energy = _sun_energy * (1.15 if goods else 1.0)
 		var box: AABB = _bounds(model)
 		var centre: Vector3 = box.get_center()
 		var radius: float = box.size.length() * 0.5
@@ -107,6 +124,28 @@ func _run() -> void:
 		_viewport.remove_child(model)
 		model.queue_free()
 	get_tree().quit()
+
+
+## D145: the goods as smooth glossy toys (the owner's reference): each surface's own colour, soft shine, a gentle
+## rim of light round its edge, a little warm bounce in the shadows.
+static func _glossy(root: Node3D) -> void:
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		for i: int in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(i) as BaseMaterial3D
+			var m := StandardMaterial3D.new()
+			m.albedo_color = src.albedo_color if src != null else Color.WHITE
+			if src != null and src.albedo_texture != null:
+				m.albedo_texture = src.albedo_texture
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			m.vertex_color_use_as_albedo = src != null and src.vertex_color_use_as_albedo
+			m.roughness = 0.32
+			m.metallic_specular = 0.65
+			m.rim_enabled = true
+			m.rim = 0.35
+			m.rim_tint = 0.6
+			m.diffuse_mode = BaseMaterial3D.DIFFUSE_BURLEY
+			mi.set_surface_override_material(i, m)
 
 
 static func _bounds(root: Node3D) -> AABB:
