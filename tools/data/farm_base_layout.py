@@ -44,7 +44,7 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "farm_well.glb", "DECORATION", -10.5, -17.5, 0.0),
     (W + "farm_kura_storehouse.glb", "DECORATION", -4.0, -20.5, 0.0),
     (W + "farm_water_wheel.glb", "WHEEL", STREAM_X - 1.45, -13.0, 0.0),
-    (W + "town_stone_bridge.glb", "DECORATION", STREAM_X, 4.0, 90.0),
+    (W + "town_stone_bridge.glb", "DECORATION", STREAM_X, 4.0, 0.0),  # (the model is long along X: across the stream)
     (W + "farm_signpost.glb", "DECORATION", 30.0, 21.0, 20.0),
     (W + "bench_wood_a.glb", "BENCH", -12.0, -15.6, 180.0),
     (M + "prop_toro_a.glb", "LANTERN", -13.5, -16.5, 0.0),
@@ -301,7 +301,7 @@ def main():
                   f"kind = {KINDS[kind]}", f"position = Vector3({x}, 0, {z})", f"yaw_degrees = {yaw}", ""]
     buildings = ", ".join(f'SubResource("ws_{w[0]}")' for w in WORKSHOPS)
     pieces = ", ".join(f'SubResource("piece_{i}")' for i in range(len(PIECES)))
-    no_grass = [(-24.0, -24.0, 24.0, 7.0), (fx0, fz0, fx1 - fx0, fz1 - fz0), (3.5, -10.0, 6.0, 12.5), (STREAM_X - 1.6, -30.0, 3.2, 60.0),
+    no_grass = [(STREAM_X - 4.3, 2.2, 8.6, 3.6), (STREAM_X - 1.5, -8.5, 7.5, 5.0), (-24.0, -24.0, 24.0, 7.0), (fx0, fz0, fx1 - fx0, fz1 - fz0), (3.5, -10.0, 6.0, 12.5), (STREAM_X - 1.6, -30.0, 3.2, 60.0),
                 (-32.0, 8.0, 26.0, 5.5), (COOP_PEN[0], COOP_PEN[1] - 4.0, COOP_PEN[2], COOP_PEN[3] + 4.0),
                 (BARN_PEN[0], BARN_PEN[1] - 4.0, BARN_PEN[2], BARN_PEN[3] + 4.0), (STREET[0], STREET[1] - 0.8, STREET[2], STREET[3] + 1.6)]
     nog = ", ".join(f"Rect2({a}, {b}, {c}, {d})" for a, b, c, d in no_grass)

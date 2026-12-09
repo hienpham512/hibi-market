@@ -114,7 +114,7 @@ func _spawn(p: Dictionary) -> void:
 	grid.add(uid, d, at, turn, bp)
 	var center: Vector3 = grid.piece_center(d, at, turn)
 	center.y = _floor_height(d, center)
-	var yaw: float = [0.0, -90.0, 180.0, 90.0][turn % 4]
+	var yaw: float = model_yaw(d, turn)
 	var town: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
 	if town != null and not bp:  # (a building of the town: a BuildingSlot the game's systems know)
 		var slot := BuildingSlot.new()
@@ -166,6 +166,13 @@ func _spawn(p: Dictionary) -> void:
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)
 		_pieces[uid] = piece
+
+
+## A piece's model turn (degrees) for its grid turn. A bridge's model is long along its X but its footprint is long
+## along the grid's Z (its ends on the banks, MarketGrid.check): it is turned a quarter more, so it crosses the water
+## its footprint crosses (the owner, 9 Dec: "why do the bridges not cross the river?").
+static func model_yaw(d: BuildPieceData, turn: int) -> float:
+	return [0.0, -90.0, 180.0, 90.0][turn % 4] + (90.0 if d.bridge else 0.0)
 
 
 func _despawn(uid: String) -> void:

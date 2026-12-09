@@ -715,7 +715,7 @@ func _update_ghost() -> void:
 	center.y = m.world._floor_height(d, center)
 	if _ghost != null:
 		_ghost.position = center
-		_ghost.rotation_degrees.y = [0.0, -90.0, 180.0, 90.0][turn % 4]
+		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn)
 		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
 	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []))
 	_reason_box.visible = why != &""
