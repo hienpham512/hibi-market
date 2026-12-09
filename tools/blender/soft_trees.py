@@ -872,4 +872,5 @@ def main():
         export(os.path.join(folder, name + ".glb"))
 
 
-main()
+if __name__ == "__main__":  # (D169: importable, its leaf-by-leaf helpers shared with decor_objects)
+    main()

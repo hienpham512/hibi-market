@@ -24,6 +24,7 @@ import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import market_kit as k  # noqa: E402
 import world_objects as wo  # noqa: E402
+import soft_trees as st  # noqa: E402  (D169: the trees' leaf-by-leaf helpers)
 from mathutils import Matrix, Vector  # noqa: E402
 
 OUT = os.path.abspath("assets/models/world")
@@ -395,40 +396,6 @@ def fence_plaster_wall_a():
     return "fence_plaster_wall_a"
 
 
-def hedge_box_a():
-    """A clipped hedge module: a long rounded green body covered in leaf cards; cards on its ends show when it stands
-    alone and hide inside the next hedge when tiled."""
-    k.reset()
-    kt = DKit(306)
-    rnd = random.Random(306)
-    prof = []
-    for i in range(18):
-        a = -math.pi / 2 + 2 * math.pi * i / 18
-        c, s = math.cos(a), math.sin(a)
-        y = 0.26 * math.copysign(abs(c) ** 0.6, c)
-        z = 0.38 + 0.32 * math.copysign(abs(s) ** 0.6, s)
-        prof.append((y, max(0.0, z)))
-    k.prism("Hedge", prof, 2.0, (0, 0, 0), kt.core, bevel=0)
-    tex = ["hedge_a", "hedge_a", "tea_a"]
-    i = 0
-    for ix in range(7):
-        x = -0.86 + ix * 0.287
-        for a in (-1.35, -0.8, -0.25, 0.3, 0.85, 1.4):
-            a += rnd.uniform(-0.12, 0.12)
-            n = Vector((0, math.sin(a), math.cos(a)))
-            pos = Vector((x + rnd.uniform(-0.05, 0.05), 0.31 * math.sin(a), 0.38 + 0.37 * math.cos(a)))
-            rot = n.to_track_quat("Z", "Y").to_euler()
-            rot.z += rnd.uniform(-0.5, 0.5)
-            s = rnd.uniform(0.38, 0.46)
-            k.card(f"Leaf{i}", tex[i % 3], (s, s), tuple(pos), tuple(rot), normal_from=(pos.x, 0, 0.25), shadow=False)
-            i += 1
-    for x in (-1.03, 1.03):
-        for (y, z) in ((-0.15, 0.26), (0.15, 0.26), (0.0, 0.52)):
-            k.card("EndLeaf", "hedge_a", (0.42, 0.42), (x, y, z), (rnd.uniform(0, 3), math.copysign(math.pi / 2, x), 0),
-                   normal_from=(0, y, 0.3), shadow=False)
-    return "hedge_box_a"
-
-
 def border_stones_a():
     """A row of eight round edging stones, half sunk, in a few greys."""
     k.reset()
@@ -484,25 +451,6 @@ def stone_ring_rect(kt, w, d, rnd, step=0.24, size=0.2):
     for i, (x, y) in enumerate(per):
         pebble("BedStone", (size * rnd.uniform(0.9, 1.1), size * 0.85, size * rnd.uniform(0.8, 1.0)), (x, y, 0.05), mats[i % 3],
                yaw=rnd.uniform(-0.3, 0.3))
-
-
-def flowerbed_a():
-    """A flower bed edged with round stones: tall pink cosmos at the back, blue hydrangea in the middle, purple iris
-    at the front."""
-    k.reset()
-    kt = DKit(311)
-    rnd = random.Random(311)
-    k.box("Soil", (1.5, 0.8, 0.12), (0, 0, 0.06), kt.soil, bevel=0.03, segments=2)
-    stone_ring_rect(kt, 1.6, 0.9, rnd)
-    for i, x in enumerate((-0.48, 0.02, 0.5)):
-        tuft("Cosmos", "flower_cosmos", (0.55, 0.72), (x, 0.2, 0.1), yaw=0.4 + i)
-    for i, x in enumerate((-0.3, 0.32)):
-        tuft("Hydrangea", "hydrangea_a" if i == 0 else "hydrangea_b", (0.6, 0.56), (x, 0.0, 0.08), yaw=0.7 + i)
-    for i, x in enumerate((-0.55, -0.05, 0.25, 0.58)):
-        tuft("Iris", "flower_iris", (0.36, 0.46), (x, -0.22, 0.1), yaw=0.3 + i * 0.5)
-    for i, x in enumerate((-0.62, 0.0, 0.6)):
-        tuft("Leaves", "leaves_c", (0.3, 0.2), (x + 0.1, -0.05, 0.1), yaw=i)
-    return "flowerbed_a"
 
 
 def sunflower(kt, loc, h, lean=0.1):
@@ -630,24 +578,6 @@ def pot_cluster_a():
 def bush(name, kt, rnd, w, h, textures, count, size, core_col):
     k.blob(name + "Core", (w * 0.92, w * 0.9, h * 0.95), (0, 0, h * 0.44), k.mat(name + "Core", core_col), subdiv=2)
     crown(name, (0, 0, h * 0.5), (w * 0.5, w * 0.48, h * 0.5), count, textures, rnd, size=size, lift=0.2, min_z=0.08)
-
-
-def hydrangea_bush_a():
-    """A round hydrangea bush (ajisai) heavy with blue and lilac flower heads among broad leaves."""
-    k.reset()
-    kt = DKit(317)
-    rnd = random.Random(317)
-    bush("Hydrangea", kt, rnd, 1.05, 0.9, ["hydrangea_a", "leaves_c", "hydrangea_a", "hydrangea_a"], 56, (0.5, 0.64), (0.30, 0.46, 0.34))
-    return "hydrangea_bush_a"
-
-
-def azalea_bush_a():
-    """A clipped round azalea (tsutsuji) dome covered in pink flowers."""
-    k.reset()
-    kt = DKit(318)
-    rnd = random.Random(318)
-    bush("Azalea", kt, rnd, 1.0, 0.72, ["azalea_a"], 54, (0.44, 0.58), (0.34, 0.50, 0.32))
-    return "azalea_bush_a"
 
 
 def grass_tall_a():
@@ -1399,6 +1329,160 @@ def tile_gravel_a():
     return "tile_gravel_a"
 
 
+# --- D169: the realistic plants (the trees' way: twigs and single painted leaves and flowers) -------------------------
+
+FLOWER_SHADE = ((0.5, 0.5, 0.5), (0.7, 0.7, 0.7), (0.88, 0.88, 0.88), (1.0, 1.0, 1.0))  # (full-colour flowers: shade only)
+REAL_PLANTS = {"hedge_box_a", "flowerbed_a", "hydrangea_bush_a", "azalea_bush_a"}  # (exported with their vertex colours)
+
+
+def _shell_twigs(rnd, n, centre, radii, inner=0.65, min_z=0.04, upper=True):
+    """Short twigs from inside an ellipsoid out to its surface (a clipped shape's leaves), none below min_z."""
+    out = []
+    c = Vector(centre)
+    for _ in range(n):
+        a = rnd.uniform(0, 2 * math.pi)
+        z = rnd.uniform(-0.35 if upper else -1.0, 1.0)
+        rr = math.sqrt(max(0.0, 1 - z * z))
+        d = Vector((math.cos(a) * rr, math.sin(a) * rr, z))
+        surf = c + Vector((d.x * radii[0], d.y * radii[1], d.z * radii[2]))
+        if surf.z < min_z:
+            continue
+        ins = c + (surf - c) * inner
+        out.append((ins, ins.lerp(surf, 0.5), surf))
+    return out
+
+
+def _head_twigs(tip, rnd, n=7, length=0.07):
+    """A flower head's florets: short twigs fanning out from a twig tip."""
+    out = []
+    for _ in range(n):
+        a = rnd.uniform(0, 2 * math.pi)
+        z = rnd.uniform(-0.2, 1.0)
+        rr = math.sqrt(max(0.0, 1 - z * z))
+        e = tip + Vector((math.cos(a) * rr, math.sin(a) * rr, z)) * length
+        out.append((tip, tip.lerp(e, 0.5), e))
+    return out
+
+
+def _stem(name, base, top, r, mat, bend=0.05, rnd=None):
+    mid = Vector(base).lerp(Vector(top), 0.5) + Vector((rnd.uniform(-bend, bend), rnd.uniform(-bend, bend), 0)) if rnd else Vector(base).lerp(Vector(top), 0.5)
+    st.tube(name, [tuple(base), tuple(mid), tuple(top)], [r, r * 0.85, r * 0.7], mat, ring=4, per=2)
+    return (Vector(base), mid, Vector(top))
+
+
+def hedge_box_a():
+    """A clipped hedge module (D169, realistic): a long rounded dark core under hundreds of small single leaves on
+    short twigs, sunny on top and the lit side, deep in its hollows; leaves on its ends too."""
+    k.reset()
+    kt = DKit(306)
+    rnd = random.Random(306)
+    prof = []
+    for i in range(18):
+        a = -math.pi / 2 + 2 * math.pi * i / 18
+        c, s_ = math.cos(a), math.sin(a)
+        y = 0.24 * math.copysign(abs(c) ** 0.6, c)
+        z = 0.38 + 0.3 * math.copysign(abs(s_) ** 0.6, s_)
+        prof.append((y, max(0.0, z)))
+    k.prism("Hedge", prof, 1.96, (0, 0, 0), k.mat("HedgeCore", (0.12, 0.22, 0.1)), bevel=0)
+    for seg in range(8):
+        x0 = -1.0 + seg * 0.25
+        tw = []
+        for _ in range(70):
+            x = x0 + rnd.uniform(0, 0.25)
+            a = rnd.uniform(-math.pi * 0.62, math.pi * 0.62)
+            surf = Vector((x, 0.27 * math.sin(a), 0.38 + 0.34 * math.cos(a)))
+            ins = Vector((x, 0.12 * math.sin(a), 0.38 + 0.16 * math.cos(a)))
+            tw.append((ins, ins.lerp(surf, 0.5), surf))
+        if seg in (0, 7):
+            sx = -1.0 if seg == 0 else 1.0
+            for _ in range(14):
+                surf = Vector((sx * 1.0, rnd.uniform(-0.22, 0.22), rnd.uniform(0.1, 0.68)))
+                ins = Vector((sx * 0.86, surf.y * 0.5, 0.38 + (surf.z - 0.38) * 0.5))
+                tw.append((ins, ins.lerp(surf, 0.5), surf))
+        st.leaves(f"HedgeLeaves{seg}", tw, st.DEEP_GREEN, rnd, 6, 0.09, cells=(0, 1, 1, 2), droop=0.1,
+                  frame=(Vector((x0 + 0.125, 0, 0.36)), 0.42))
+    return st.finish("hedge_box_a", OUT)[0]
+
+
+def hydrangea_bush_a():
+    """A round hydrangea bush (ajisai, D169 realistic): short stems branching into twigs of broad leaves, round heads
+    of small four-petal florets at the twig tips, blue and lilac."""
+    k.reset()
+    rnd = random.Random(317)
+    bark = k.mat("Stem", (0.42, 0.40, 0.28))
+    st.trunk([(0, 0, 0), (0.02, 0, 0.1), (0, 0, 0.18)], [0.035, 0.03, 0.025], bark, rnd, roots=0, flare=0.0)
+    k.blob("BushCore", (0.62, 0.6, 0.4), (0, 0, 0.36), k.mat("BushCore", (0.12, 0.22, 0.12)), subdiv=2)
+    tw = st.real_branches(rnd, Vector((0, 0, 0.16)), limbs=7, reach=0.3, tilt=(0.45, 1.05), sub=(2, 3), r0=0.02)
+    st.leaves("HydrangeaLeaves", tw, st.GREEN, rnd, 7, 0.13, cells=(0, 1, 2, 2), droop=0.35)
+    centre, _ = st.crown_frame(tw)
+    tips = sorted((t[2] for t in tw), key=lambda p: -((p - centre).length + 0.6 * p.z))[:26]
+    blue, lilac = [], []
+    for i, p in enumerate(tips):
+        (blue if i % 3 else lilac).extend(_head_twigs(p + (p - centre).normalized() * 0.06, rnd, 12, 0.11))
+    st.leaves("HydrangeaBlue", blue, FLOWER_SHADE, rnd, 3, 0.085, "leafatlas_hydrangea", (0, 0, 2), droop=-0.4, lift=0.15)
+    st.leaves("HydrangeaLilac", lilac, FLOWER_SHADE, rnd, 3, 0.085, "leafatlas_hydrangea", (1, 1, 3), droop=-0.4, lift=0.15)
+    return st.finish("hydrangea_bush_a", OUT)[0]
+
+
+def azalea_bush_a():
+    """A clipped azalea dome (tsutsuji, D169 realistic): small glossy leaves all over a rounded dome, covered in pink
+    five-petal flowers with freckled throats."""
+    k.reset()
+    rnd = random.Random(318)
+    k.blob("BushCore", (0.9, 0.86, 0.6), (0, 0, 0.32), k.mat("BushCore", (0.12, 0.22, 0.12)), subdiv=2)
+    tw = _shell_twigs(rnd, 260, (0, 0, 0.3), (0.52, 0.5, 0.4))
+    st.leaves("AzaleaLeaves", tw, st.DEEP_GREEN, rnd, 5, 0.06, cells=(1, 1, 0), droop=0.0, frame=(Vector((0, 0, 0.3)), 0.55))
+    fl = [t for t in tw if rnd.random() < 0.7]
+    st.leaves("AzaleaFlowers", fl, FLOWER_SHADE, rnd, 1, 0.1, "leafatlas_azalea", (0, 1, 2, 3), droop=-0.5,
+              along=(0.92, 1.0), lift=0.2, frame=(Vector((0, 0, 0.3)), 0.55))
+    return st.finish("azalea_bush_a", OUT)[0]
+
+
+def flowerbed_a():
+    """A flower bed edged with round stones (D169 realistic): tall pink and white cosmos on thin stems with feathery
+    leaves at the back, two small hydrangea heads in the middle, purple iris with sword leaves at the front."""
+    k.reset()
+    kt = DKit(311)
+    rnd = random.Random(311)
+    k.box("Soil", (1.5, 0.8, 0.12), (0, 0, 0.06), kt.soil, bevel=0.03, segments=2)
+    stone_ring_rect(kt, 1.6, 0.9, rnd)
+    stem = k.mat("Stem", (0.36, 0.52, 0.24))
+    cos_stems, cos_leaf = [], []
+    for cx in (-0.48, 0.02, 0.5):
+        for j in range(10):
+            base = Vector((cx + rnd.uniform(-0.12, 0.12), 0.2 + rnd.uniform(-0.08, 0.08), 0.12))
+            top = base + Vector((rnd.uniform(-0.1, 0.1), rnd.uniform(-0.06, 0.06), rnd.uniform(0.45, 0.72)))
+            t = _stem("CosmosStem", base, top, 0.008, stem, 0.06, rnd)
+            cos_stems.append(t)
+            cos_leaf.append((t[0], t[0].lerp(t[2], 0.3), t[0].lerp(t[2], 0.6)))
+    st.leaves("CosmosLeaves", cos_leaf, st.GREEN, rnd, 6, 0.12, "leafatlas_needle", (0, 1, 2, 3), droop=-0.3, frame=(Vector((0, 0.2, 0.4)), 0.6))
+    st.leaves("Cosmos", cos_stems, FLOWER_SHADE, rnd, 1, 0.14, "leafatlas_cosmos", (0, 0, 1, 2, 3), droop=-0.7,
+              along=(0.97, 1.0), lift=0.2, frame=(Vector((0, 0.2, 0.4)), 0.6))
+    hy_leaf, hy_head = [], []
+    for cx in (-0.3, 0.32):
+        for j in range(4):
+            base = Vector((cx + rnd.uniform(-0.08, 0.08), rnd.uniform(-0.06, 0.06), 0.12))
+            top = base + Vector((rnd.uniform(-0.12, 0.12), rnd.uniform(-0.1, 0.1), rnd.uniform(0.2, 0.32)))
+            t = _stem("HyStem", base, top, 0.01, stem, 0.04, rnd)
+            hy_leaf.append(t)
+        hy_head += _head_twigs(Vector((cx, 0.0, 0.42)), rnd, 16, 0.1)
+    st.leaves("HyLeaves", hy_leaf, st.GREEN, rnd, 6, 0.12, cells=(0, 2), droop=0.3, frame=(Vector((0, 0, 0.25)), 0.5))
+    st.leaves("HyHeads", hy_head, FLOWER_SHADE, rnd, 3, 0.08, "leafatlas_hydrangea", (0, 1, 2, 3), droop=-0.4, lift=0.2)
+    ir_leaf, ir_flower = [], []
+    for cx in (-0.55, -0.05, 0.25, 0.58):
+        base = Vector((cx, -0.24, 0.12))
+        for j in range(7):
+            ir_leaf.append((base, base + Vector((0, 0, 0.04)), base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.03, 0.03), 0.08))))
+        for j in range(2):
+            top = base + Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.03, 0.03), rnd.uniform(0.34, 0.48)))
+            ir_flower.append(_stem("IrisStem", base, top, 0.007, stem, 0.02, rnd))
+    st.leaves("IrisLeaves", ir_leaf, FLOWER_SHADE, rnd, 3, 0.22, "leafatlas_iris", (2, 3), droop=-1.4, along=(0.0, 0.3),
+              frame=(Vector((0, -0.24, 0.3)), 0.6))
+    st.leaves("Iris", ir_flower, FLOWER_SHADE, rnd, 1, 0.16, "leafatlas_iris", (0, 1), droop=-0.6, along=(0.97, 1.0), lift=0.2,
+              frame=(Vector((0, -0.24, 0.3)), 0.6))
+    return st.finish("flowerbed_a", OUT)[0]
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
@@ -1426,7 +1510,7 @@ def build(name):
                 lo = Vector(map(min, lo, w))
                 hi = Vector(map(max, hi, w))
             ev.to_mesh_clear()
-    k.export(os.path.join(OUT, out_id + ".glb"))
+    (st.export if out_id in REAL_PLANTS else k.export)(os.path.join(OUT, out_id + ".glb"))
     size = hi - lo
     mod = f" module {MODULES[out_id]} m" if out_id in MODULES else ""
     print(f"OBJECT {out_id} triangles {tris} size {size.x:.2f} x {size.y:.2f} x {size.z:.2f} "

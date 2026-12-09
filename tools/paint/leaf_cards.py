@@ -623,6 +623,150 @@ def lawn(name="lawn_a", seed=31):
     print("wrote", name)
 
 
+def _colour_save(name, img, alpha):
+    """Saves a full-colour atlas (the flowers carry their own colours; the vertex colours only shade them)."""
+    a = np.asarray(alpha, dtype=np.float32) / 255.0
+    edge = np.asarray(alpha.filter(ImageFilter.GaussianBlur(3)), dtype=np.float32) / 255.0
+    rgb = np.asarray(img, dtype=np.float32) / 255.0
+    rgb *= (1.0 - 0.14 * np.clip(1.0 - edge * 1.4, 0, 1))[..., None]
+    out = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    out.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def _shade(c, f):
+    return tuple(max(0, min(255, int(v * f))) for v in c)
+
+
+def flower_atlases():
+    """D169, the realistic flowers (2x2 atlases, stalk at the bottom of each cell, full colour):
+    leafatlas_hydrangea (mounds of four-petal florets: blue, lilac, blue-violet, mauve), leafatlas_azalea (five-petal
+    trumpets with freckles and stamens), leafatlas_cosmos (eight notched petals round a yellow eye; a bud),
+    leafatlas_iris (the flower: three falls with a yellow signal and three standards; sword leaves)."""
+    S, cell = 1024, 512
+    rnd = random.Random(44)
+
+    # hydrangea
+    img, al = Image.new("RGB", (S, S), (0, 0, 0)), Image.new("L", (S, S), 0)
+    d, da = ImageDraw.Draw(img), ImageDraw.Draw(al)
+    hues = [[(108, 140, 214), (128, 160, 226), (92, 124, 200)], [(170, 140, 214), (188, 160, 226), (150, 124, 200)],
+            [(120, 130, 220), (160, 140, 220), (100, 150, 214)], [(206, 150, 196), (220, 170, 206), (190, 130, 184)]]
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        d.line([(bx, by), (bx, oy + cell * 0.55)], fill=(70, 104, 50), width=10)
+        da.line([(bx, by), (bx, oy + cell * 0.55)], fill=255, width=10)
+        for _ in range(16):
+            fx, fy = bx + rnd.uniform(-0.3, 0.3) * cell, oy + cell * rnd.uniform(0.18, 0.62)
+            fr = cell * rnd.uniform(0.07, 0.1)
+            col = rnd.choice(hues[q])
+            rot = rnd.uniform(0, math.pi / 2)
+            for kk in range(4):
+                pa = rot + kk * math.pi / 2
+                px, py = fx + math.cos(pa) * fr * 0.55, fy + math.sin(pa) * fr * 0.55
+                pr = fr * 0.52
+                d.ellipse((px - pr, py - pr, px + pr, py + pr), fill=_shade(col, rnd.uniform(0.9, 1.08)), outline=_shade(col, 0.72))
+                da.ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+            d.ellipse((fx - fr * 0.14, fy - fr * 0.14, fx + fr * 0.14, fy + fr * 0.14), fill=_shade(col, 0.6))
+    _colour_save("leafatlas_hydrangea", img, al)
+
+    # azalea
+    img, al = Image.new("RGB", (S, S), (0, 0, 0)), Image.new("L", (S, S), 0)
+    d, da = ImageDraw.Draw(img), ImageDraw.Draw(al)
+    pinks = [(232, 92, 140), (240, 120, 160), (246, 160, 190), (226, 80, 128)]
+    def azalea(fx, fy, fr, col):
+        rot = -math.pi / 2
+        for kk in range(5):
+            pa = rot + kk * 2 * math.pi / 5
+            px, py = fx + math.cos(pa) * fr * 0.55, fy + math.sin(pa) * fr * 0.55
+            pr = fr * 0.56
+            d.ellipse((px - pr, py - pr, px + pr, py + pr), fill=_shade(col, 1.0 if kk else 1.06), outline=_shade(col, 0.78))
+            da.ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+            if kk == 0:
+                for _ in range(9):
+                    sx, sy = px + rnd.uniform(-0.3, 0.3) * fr, py + rnd.uniform(-0.1, 0.35) * fr
+                    d.ellipse((sx - 4, sy - 4, sx + 4, sy + 4), fill=_shade(col, 0.55))
+        d.ellipse((fx - fr * 0.28, fy - fr * 0.28, fx + fr * 0.28, fy + fr * 0.28), fill=(250, 220, 228))
+        for kk in range(6):
+            a = math.pi / 2 + (kk - 2.5) * 0.18
+            ex, ey = fx + math.cos(a) * fr * 0.95, fy - math.sin(a) * fr * 0.95
+            d.line([(fx, fy), (ex, ey)], fill=_shade(col, 0.8), width=3)
+            d.ellipse((ex - 5, ey - 5, ex + 5, ey + 5), fill=(120, 60, 50))
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        d.line([(bx, by), (bx, oy + cell * 0.7)], fill=(70, 100, 50), width=8)
+        da.line([(bx, by), (bx, oy + cell * 0.7)], fill=255, width=8)
+        if q < 3:
+            azalea(bx, oy + cell * 0.42, cell * 0.33, pinks[q])
+        else:
+            azalea(bx - cell * 0.18, oy + cell * 0.36, cell * 0.24, pinks[3])
+            azalea(bx + cell * 0.18, oy + cell * 0.5, cell * 0.24, pinks[1])
+    _colour_save("leafatlas_azalea", img, al)
+
+    # cosmos
+    img, al = Image.new("RGB", (S, S), (0, 0, 0)), Image.new("L", (S, S), 0)
+    d, da = ImageDraw.Draw(img), ImageDraw.Draw(al)
+    cols = [(240, 140, 180), (248, 226, 236), (214, 70, 140), (240, 150, 190)]
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        d.line([(bx, by), (bx, oy + cell * 0.5)], fill=(80, 120, 52), width=7)
+        da.line([(bx, by), (bx, oy + cell * 0.5)], fill=255, width=7)
+        fx, fy, fr = bx, oy + cell * 0.38, cell * 0.34
+        col = cols[q]
+        if q == 3:  # (a bud)
+            d.ellipse((fx - fr * 0.25, fy - fr * 0.1, fx + fr * 0.25, fy + fr * 0.55), fill=col, outline=_shade(col, 0.75))
+            da.ellipse((fx - fr * 0.25, fy - fr * 0.1, fx + fr * 0.25, fy + fr * 0.55), fill=255)
+            continue
+        for kk in range(8):
+            pa = kk * 2 * math.pi / 8 + 0.2
+            ca, sa = math.cos(pa), math.sin(pa)
+            nx, ny = -sa, ca
+            w = fr * 0.22
+            pts = [(fx + nx * w * 0.4, fy + ny * w * 0.4), (fx + ca * fr + nx * w, fy + sa * fr + ny * w),
+                   (fx + ca * fr * 0.9, fy + sa * fr * 0.9), (fx + ca * fr - nx * w, fy + sa * fr - ny * w), (fx - nx * w * 0.4, fy - ny * w * 0.4)]
+            d.polygon(pts, fill=_shade(col, rnd.uniform(0.92, 1.05)), outline=_shade(col, 0.8))
+            da.polygon(pts, fill=255)
+            d.line([(fx, fy), (fx + ca * fr * 0.8, fy + sa * fr * 0.8)], fill=_shade(col, 0.86), width=2)
+        d.ellipse((fx - fr * 0.2, fy - fr * 0.2, fx + fr * 0.2, fy + fr * 0.2), fill=(240, 196, 50), outline=(200, 140, 30))
+        da.ellipse((fx - fr * 0.2, fy - fr * 0.2, fx + fr * 0.2, fy + fr * 0.2), fill=255)
+        for _ in range(30):
+            sx, sy = fx + rnd.uniform(-0.15, 0.15) * fr, fy + rnd.uniform(-0.15, 0.15) * fr
+            d.ellipse((sx - 3, sy - 3, sx + 3, sy + 3), fill=(210, 150, 30))
+    _colour_save("leafatlas_cosmos", img, al)
+
+    # iris
+    img, al = Image.new("RGB", (S, S), (0, 0, 0)), Image.new("L", (S, S), 0)
+    d, da = ImageDraw.Draw(img), ImageDraw.Draw(al)
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        if q >= 2:  # (sword leaves)
+            for j, a in enumerate((-math.pi / 2 - 0.12, -math.pi / 2 + 0.06, -math.pi / 2 + 0.2)[: 2 + (q == 3)]):
+                poly = _serrated_leaf(bx, by, cell * 0.95, cell * 0.12, a, teeth=1, n=30)
+                d.polygon(poly, fill=(74, 122, 58) if j % 2 == 0 else (90, 140, 66))
+                da.polygon(poly, fill=255)
+                d.line([(bx, by), (bx + math.cos(a) * cell * 0.9, by + math.sin(a) * cell * 0.9)], fill=(60, 100, 48), width=3)
+            continue
+        d.line([(bx, by), (bx, oy + cell * 0.5)], fill=(80, 120, 60), width=8)
+        da.line([(bx, by), (bx, oy + cell * 0.5)], fill=255, width=8)
+        fx, fy, fr = bx, oy + cell * 0.4, cell * 0.36
+        purple = (110, 70, 190) if q == 0 else (150, 100, 210)
+        for kk, a in enumerate((math.pi / 2 + 1.2, math.pi / 2, math.pi / 2 - 1.2)):  # (the falls, hanging)
+            ex, ey = fx + math.cos(a) * fr * 0.55, fy + math.sin(a) * fr * 0.55
+            d.ellipse((ex - fr * 0.3, ey - fr * 0.42, ex + fr * 0.3, ey + fr * 0.42), fill=purple, outline=_shade(purple, 0.7))
+            da.ellipse((ex - fr * 0.3, ey - fr * 0.42, ex + fr * 0.3, ey + fr * 0.42), fill=255)
+            d.ellipse((ex - fr * 0.07, ey - fr * 0.2, ex + fr * 0.07, ey + fr * 0.05), fill=(246, 200, 60))
+        for a in (-math.pi / 2 - 0.5, -math.pi / 2, -math.pi / 2 + 0.5):  # (the standards, upright)
+            ex, ey = fx + math.cos(a) * fr * 0.45, fy + math.sin(a) * fr * 0.45
+            c2 = _shade(purple, 1.15)
+            d.ellipse((ex - fr * 0.17, ey - fr * 0.32, ex + fr * 0.17, ey + fr * 0.32), fill=c2, outline=_shade(purple, 0.8))
+            da.ellipse((ex - fr * 0.17, ey - fr * 0.32, ex + fr * 0.17, ey + fr * 0.32), fill=255)
+    _colour_save("leafatlas_iris", img, al)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -724,6 +868,9 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--flowers" in sys.argv:
+        flower_atlases()
+        raise SystemExit
     if "--lawn" in sys.argv:
         lawn()
         raise SystemExit

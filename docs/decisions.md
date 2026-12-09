@@ -2238,3 +2238,22 @@ The owner: "full, 100%, no space, in the realistic style we made for the trees".
 - **Frame rate:** the measurements are noisy while the editor is open. The same scene read 15–54 fps across runs,
   and switching the lawn off read lower, not higher. The farm stays at 3.28M triangles.
 - Screenshots: `docs/screenshots/realistic/lawn_*.png|jpg`.
+
+## D169 — Realistic hedge, hydrangea, azalea and flower bed (9 Dec)
+The owner: "OK, continue" (the realistic restyle after the grass).
+- **Shared helpers:** `soft_trees.py` is importable now (`main()` only as a script), and `decor_objects.py` uses its
+  helpers (`leaves`, `real_branches`, `trunk`, `tube`, `finish`, `export`). The realistic plants export with their
+  vertex colours (`REAL_PLANTS`).
+- **Flower sheets in full colour** (`leaf_cards.py --flowers`): `leafatlas_hydrangea` (four-petal florets: blue,
+  lilac, mauve), `leafatlas_azalea` (five-petal flowers with freckles and stamens), `leafatlas_cosmos` (eight notched
+  petals round a yellow eye; a bud) and `leafatlas_iris` (the flower; sword leaves). Their vertex colours only shade
+  them (`FLOWER_SHADE`).
+- **The plants:**
+  - **Hedge:** a dark rounded core under some 5,000 small single leaves on short twigs, lit per 25 cm segment.
+  - **Hydrangea:** short stems branching into broad leaves, with 26 round heads of florets at the twig tips (blue and
+    lilac).
+  - **Azalea:** a clipped dome of 2,000 small leaves and about 400 pink flowers.
+  - **Flower bed:** 30 cosmos on thin stems with feathery leaves, two hydrangea heads, and four iris clumps with
+    sword leaves and two flowers each, in its stone ring.
+- **Cost:** 5–21k triangles each; the farm is at 3.58M triangles.
+- Screenshot: `docs/screenshots/realistic/flowers_hedge.jpg`.
