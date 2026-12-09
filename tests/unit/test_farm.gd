@@ -29,7 +29,7 @@ func test_farm_layout_is_the_big_farm() -> void:
 			assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
 	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"grill", &"sushi_bench", &"feed_mill", &"noodle_stall", &"smokehouse", &"chicken_coop", &"cow_barn", &"farm_store", &"fish_pond"] as Array[StringName],
 		"the workshops, the feed mill, the coop, the barn and the fish pond (game-flow.md 3, D97, D127)")
-	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.OPEN_PLOTS + MarketRules.LAND_BLOCKS.size() * 4,
+	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.all_plots(),
 		"the big field: the open plots and the land to buy")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 4, "four rice paddies by the stream")
 	assert_true(layout.walk_points.size() > 20, "the farm's paths")
@@ -41,7 +41,7 @@ func test_farm_hands_have_their_rounds() -> void:
 	farm.layout = load(LAYOUT) as PlaceLayout
 	var life := FarmLife.new()
 	life.farm = farm
-	assert_eq(life.spots_for("fields").size(), 24, "Hiro tends every field")
+	assert_eq(life.spots_for("fields").size(), MarketRules.all_plots(), "Hiro tends every plot of the field")
 	assert_eq(life.spots_for("paddies").size(), 8, "Ume works the paddies from both ends")
 	assert_eq(life.spots_for("workshops").size(), 12, "Tama goes between the farm's buildings (and her store)")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")

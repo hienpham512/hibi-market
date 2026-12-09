@@ -939,7 +939,7 @@ func field_ordinal(p: PlaceBase, index: int) -> int:
 	return -1
 
 
-## Overgrown land not yet bought: buy the next block (4 plots) for its price.
+## Overgrown land not yet bought: buy the next piece of land (its plots) for its price.
 func open_land(p: PlaceBase, index: int) -> void:
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera, func(b: ActionBubble) -> void:
 		var block: int = game.farm_land
@@ -947,7 +947,7 @@ func open_land(p: PlaceBase, index: int) -> void:
 			return
 		var cost: int = int(MarketRules.LAND_BLOCKS[block][0])
 		var need: int = int(MarketRules.LAND_BLOCKS[block][1])
-		b.header("seed_bag", tr("Overgrown land: clear 4 more plots"))
+		b.header("seed_bag", tr("Overgrown land: clear %d more plots") % int(MarketRules.LAND_BLOCKS[block][2]))
 		b.action("sickle", tr("Buy and clear the land"), func() -> void: _buy_land(p, block), game.level >= need and game.coins >= cost,
 			("Lv%d" % need) if game.level < need else str(cost), &"buy"))
 
@@ -957,7 +957,7 @@ func _buy_land(p: PlaceBase, block: int) -> void:
 	if r.accepted:
 		hud.bubble.close()
 		_sound(&"chime")
-		hud.toast(tr("New land cleared: 4 more plots!"))
+		hud.toast(tr("New land cleared: %d more plots!") % int(MarketRules.LAND_BLOCKS[block][2]))
 		_refresh_land(p)
 
 
@@ -1300,7 +1300,7 @@ func _refresh_land(p: PlaceBase) -> void:
 			if scene != null:
 				thicket = scene.instantiate()
 				thicket.name = "Overgrown"
-				thicket.scale = Vector3.ONE * 0.8
+				thicket.scale = Vector3.ONE * 0.55  # (a small plot: D135)
 				node.add_child(thicket)
 				ToonMaterials.apply(thicket)
 		elif open and thicket != null:
@@ -2387,6 +2387,9 @@ func _process(delta: float) -> void:
 			var node: Node3D = p.piece_nodes[i]
 			if node == null:
 				continue
+			if piece.kind == PlacePiece.Kind.FIELD and not node.has_meta(&"small_plot") and piece.model != null \
+					and piece.model.resource_path.ends_with("field_plot_small.glb"):
+				node.set_meta(&"small_plot", true)
 			var g: float = MarketRules.growth(game, field_key(i))
 			_grow_cards(node, -1.0)  # (the plot's own placeholder cards stay hidden: the crop's art shows instead)
 			_grow_crop(node, String(game.fields[field_key(i)].crop) if g >= 0.0 and game.fields.has(field_key(i)) else "", g,
@@ -2514,6 +2517,10 @@ const CROP_DIR: String = "res://assets/models/crops/"
 var _crop_shown: Dictionary = {}  # field node -> [key, instance]
 
 
+## A crop's stage models are drawn for the old big bed (2.9 x 1.9 m); on Hibi Town's small plots (D135) they shrink.
+const CROP_ON_SMALL_PLOT: Vector3 = Vector3(0.62, 0.72, 0.72)
+
+
 func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
 	var key: String = ""
 	if not crop.is_empty() and g >= 0.0:
@@ -2530,9 +2537,11 @@ func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
 		inst = (load(path) as PackedScene).instantiate()
 		ToonMaterials.apply(inst)
 		node.add_child(inst)
+		var fit: Vector3 = CROP_ON_SMALL_PLOT if not paddy and node.has_meta(&"small_plot") else Vector3.ONE
+		inst.scale = fit
 		if not String(shown[0]).is_empty():  # (a new stage: it pops up a little)
-			inst.scale = Vector3(1, 0.6, 1)
-			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(inst, ^"scale", Vector3.ONE, 0.45)
+			inst.scale = fit * Vector3(1, 0.6, 1)
+			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(inst, ^"scale", fit, 0.45)
 	_crop_shown[node] = [key, inst]
 
 

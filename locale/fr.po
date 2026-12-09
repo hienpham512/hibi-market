@@ -1725,8 +1725,8 @@ msgstr "Nouvelles pages du carnet : %d"
 msgid "New game"
 msgstr "Nouvelle partie"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Nouveau terrain défriché : 4 parcelles de plus !"
+msgid "New land cleared: %d more plots!"
+msgstr "Nouvelle terre défrichée : %d parcelles de plus !"
 
 msgid "New land! The market can grow here."
 msgstr "Nouveau terrain ! Le marché peut s'étendre ici."
@@ -1962,8 +1962,8 @@ msgstr "Plus de graines de %s : la boutique de Tama en a."
 msgid "Outside the map"
 msgstr "Hors de la carte"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Terrain en friche : 4 parcelles à défricher"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Terre en friche : défrichez %d parcelles de plus"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Aperçu (O) : terrain, eau, chemins"

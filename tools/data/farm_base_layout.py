@@ -34,8 +34,13 @@ WORKSHOPS = [  # id, name, x, z, yaw, start level, models
     ("farm_store", "Farm store", 27.0, 15.6, 0.0, 1, [W + "store_vegetable_lv1.glb"]),  # Tama's (game-flow v3 section 7)
     ("fish_pond", "Fish pond", 3.0, 25.0, 0.0, 1, [W + "farm_fish_pond.glb"]),  # (D127: Hibi Town's fish pond, south-east of the field)
 ]
-FIELD_COLS = [-31.0, -27.2, -23.4, -19.6, -15.8, -12.0]
-FIELD_ROWS = [-8.0, -5.2, -2.4, 0.4]
+# D135, like Hibi Town's field: 10 columns x 5 rows of small plots (50), opened column by column from the west (13 at
+# first, then land in pieces of 6, 6, 5, 10, 10). The first 24 keep their old places in the piece list (saves use them),
+# the other 26 come last.
+FIELD_COLS = [round(-32.0 + c * 2.15, 2) for c in range(10)]
+FIELD_ROWS = [round(-8.4 + r * 1.75, 2) for r in range(5)]
+PLOT = M + "field_plot_small.glb"
+FIELD_CELLS = [(cx, rz) for cx in FIELD_COLS for rz in FIELD_ROWS]  # (column by column: the opening order)
 PADDIES = [(6.5, z) for z in (-8.0, -5.2, -2.4, 0.4)]
 COOP_PEN = (17.5, -12.5, 9.0, 6.0)    # x, z, width, depth (the paddock in front of the coop)
 BARN_PEN = (19.0, 6.5, 12.0, 7.0)
@@ -86,8 +91,8 @@ for x in (M + "tree_keyaki_a.glb",):
 for z in (-22.0, -19.6, -17.2):  # the tea terrace, east
     PIECES.append((W + "nature_tea_row_a.glb", "DECORATION", 31.0, z, 0.0))
 # fences: bamboo round the big field; wooden paddocks round the animals
-fx0, fx1 = FIELD_COLS[0] - 2.4, FIELD_COLS[-1] + 2.4
-fz0, fz1 = FIELD_ROWS[0] - 2.0, FIELD_ROWS[-1] + 2.0
+fx0, fx1 = FIELD_COLS[0] - 1.6, FIELD_COLS[-1] + 1.6
+fz0, fz1 = FIELD_ROWS[0] - 1.4, FIELD_ROWS[-1] + 1.4
 x = fx0 + 1.0
 while x < fx1:
     PIECES.append((W + "fence_bamboo_a.glb", "DECORATION", round(x, 2), fz0, 0.0))
@@ -118,10 +123,9 @@ def pen(x0, z0, w, d, gate_side=1):
 
 
 PIECES += pen(*COOP_PEN) + pen(*BARN_PEN)
-# the fields and paddies last, in order: fields col by col (the first 12 open, then the three blocks of land to buy)
-for cx in FIELD_COLS:
-    for rz in FIELD_ROWS:
-        PIECES.append((M + "field_plot_a.glb", "FIELD", cx, rz, 0.0))
+# the fields and paddies last, in order: the first 24 plots of the field (column by column)
+for cx, rz in FIELD_CELLS[:24]:
+    PIECES.append((PLOT, "FIELD", cx, rz, 0.0))
 for px, pz in PADDIES:
     PIECES.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
 # the countryside's life (D106): a scarecrow among the fields, rice drying by the paddies, a roadside shrine by the
@@ -277,6 +281,8 @@ def main():
     global PIECES
     PIECES = PIECES + greenery()  # (after every older piece: their indices stay)
     PIECES.append((W + "farm_order_board.glb", "DECORATION", -4.4, -11.6, 0.0))  # (D131: Hibi Town's order board, by the path)
+    for cx, rz in FIELD_CELLS[24:]:  # (D135: the field's other 26 plots, last: every older index stays)
+        PIECES.append((PLOT, "FIELD", cx, rz, 0.0))
     paths = []
     for w in WORKSHOPS:
         for m in w[6]:

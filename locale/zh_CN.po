@@ -1725,8 +1725,8 @@ msgstr "客人图鉴新页：%d"
 msgid "New game"
 msgstr "新游戏"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "开垦了新土地：多了 4 块田！"
+msgid "New land cleared: %d more plots!"
+msgstr "新土地开垦好了：多了 %d 块地！"
 
 msgid "New land! The market can grow here."
 msgstr "新土地！市集可以在这里扩展了。"
@@ -1962,8 +1962,8 @@ msgstr "%s种子用完了：阿珠的商店还有。"
 msgid "Outside the map"
 msgstr "在地图外"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "荒地：再开垦 4 块田"
+msgid "Overgrown land: clear %d more plots"
+msgstr "荒地：再开垦 %d 块地"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "叠加层 (O)：土地、水、道路"

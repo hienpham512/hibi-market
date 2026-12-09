@@ -1725,8 +1725,8 @@ msgstr "Páginas nuevas del libro: %d"
 msgid "New game"
 msgstr "Partida nueva"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Terreno desbrozado: ¡4 parcelas más!"
+msgid "New land cleared: %d more plots!"
+msgstr "¡Tierra nueva despejada: %d parcelas más!"
 
 msgid "New land! The market can grow here."
 msgstr "¡Terreno nuevo! El mercado puede crecer aquí."
@@ -1962,8 +1962,8 @@ msgstr "Sin semillas de %s: la tienda de Tama tiene más."
 msgid "Outside the map"
 msgstr "Fuera del mapa"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Terreno salvaje: desbroza 4 parcelas"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Tierra salvaje: despeja %d parcelas más"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Capa (O): terreno, agua, caminos"

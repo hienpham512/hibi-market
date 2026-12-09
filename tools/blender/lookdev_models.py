@@ -405,7 +405,27 @@ def willow():
     k.export(os.path.join(OUT, "nature_willow_a.glb"))
 
 
-MODELS = {"stall": stall_sweets, "field": field_plot, "tree": tree_keyaki, "toro": toro_stone,
+def field_plot_small():
+    """D135 (the owner: "mirror Hibi Town's farm, even the plots"): one small square plot of Hibi Town's big field (10 x
+    5 of them): a soft raised soil bed with four ridges, a rounded wooden edge with chunky corner posts. No crop of its
+    own (the crop's stages are drawn on it, 0.64 x 0.75 of field_plot_a's)."""
+    k.reset()
+    soil = k.mat("Soil", SOIL)
+    ridge = k.mat("SoilRidge", SOIL_DARK)
+    plank = k.mat("Plank", WOOD, grain=True)
+    w, d = 1.86, 1.42
+    k.box("Bed", (w, d, 0.14), (0, 0, 0.07), soil, bevel=0.06)
+    for x, y, sx, sy in ((0, -d / 2, w + 0.12, 0.12), (0, d / 2, w + 0.12, 0.12), (-w / 2, 0, 0.12, d), (w / 2, 0, 0.12, d)):
+        k.box("Edge", (sx, sy, 0.2), (x, y, 0.1), plank, bevel=0.05)
+    for x in (-w / 2, w / 2):
+        for y in (-d / 2, d / 2):
+            k.box("EdgePost", (0.16, 0.16, 0.26), (x, y, 0.13), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.06)
+    for r in range(4):
+        k.blob("Ridge", (w - 0.24, 0.22, 0.1), (0, -0.5 + r * 0.33, 0.15), ridge, subdiv=2)
+    k.export(os.path.join(OUT, "field_plot_small.glb"))
+
+
+MODELS = {"stall": stall_sweets, "field": field_plot, "field_small": field_plot_small, "tree": tree_keyaki, "toro": toro_stone,
           "embankment": embankment, "embankment_steps": embankment_steps, "far_bank": far_bank, "willow": willow}
 
 if __name__ == "__main__":

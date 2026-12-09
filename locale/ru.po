@@ -1725,8 +1725,8 @@ msgstr "Новые страницы книги гостей: %d"
 msgid "New game"
 msgstr "Новая игра"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Новая земля расчищена: ещё 4 грядки!"
+msgid "New land cleared: %d more plots!"
+msgstr "Новая земля расчищена: ещё %d грядок!"
 
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
@@ -1962,8 +1962,8 @@ msgstr "Семена закончились (%s): у Тамы в лавке ес
 msgid "Outside the map"
 msgstr "За пределами карты"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Заросшая земля: расчистить 4 грядки"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Заросшая земля: расчистите ещё %d грядок"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Слой (O): земля, вода, дорожки"

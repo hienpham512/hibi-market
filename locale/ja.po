@@ -1725,8 +1725,8 @@ msgstr "お客さん帳の新しいページ：%d"
 msgid "New game"
 msgstr "はじめから"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "新しい土地を開墾：畑が4つ増えました！"
+msgid "New land cleared: %d more plots!"
+msgstr "新しい土地を開きました：区画が%d増えました！"
 
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
@@ -1962,8 +1962,8 @@ msgstr "%sの種がなくなりました。たまの店にあります。"
 msgid "Outside the map"
 msgstr "地図の外です"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "草ぼうぼうの土地：畑を4つ開墾"
+msgid "Overgrown land: clear %d more plots"
+msgstr "荒れた土地：あと%d区画を開く"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "重ね表示 (O)：土地、水、道"

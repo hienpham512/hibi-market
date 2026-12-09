@@ -50,8 +50,9 @@ const ANIMALS: Dictionary = {
 		"price": 200, "xp": 3},
 }
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
-const OPEN_PLOTS: int = 12
-const LAND_BLOCKS: Array = [[150, 2], [320, 4], [600, 6]]
+## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
+const OPEN_PLOTS: int = 13
+const LAND_BLOCKS: Array = [[150, 2, 6], [450, 4, 6], [1000, 6, 5], [1800, 8, 10], [3000, 10, 10]]
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440
@@ -1061,7 +1062,23 @@ func _claim_daily(r: BackendRequest) -> BackendResult:
 
 ## Is a field (its place among the big field's plots, 0-based) open to plant?
 static func plot_open(state: GameState, ordinal: int) -> bool:
-	return ordinal < OPEN_PLOTS + state.farm_land * 4
+	return ordinal < open_plots(state)
+
+
+## How many plots of the field are open: the first ones, and each piece of land bought.
+static func open_plots(state: GameState) -> int:
+	var n: int = OPEN_PLOTS
+	for b: int in mini(state.farm_land, LAND_BLOCKS.size()):
+		n += int(LAND_BLOCKS[b][2])
+	return n
+
+
+## Every plot of the field (open or not).
+static func all_plots() -> int:
+	var n: int = OPEN_PLOTS
+	for b: Array in LAND_BLOCKS:
+		n += int(b[2])
+	return n
 
 
 ## The story moves on once every goal of the chapter is claimed.

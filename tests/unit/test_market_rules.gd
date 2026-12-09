@@ -157,11 +157,11 @@ func test_building_the_town() -> void:
 func test_the_farm_grows() -> void:
 	_setup()
 	game.coins = 2000
-	assert_true(MarketRules.plot_open(game, 11) and not MarketRules.plot_open(game, 12), "twelve plots open")
-	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 12}).error, &"land_not_bought", "not on land not bought")
+	assert_true(MarketRules.plot_open(game, 12) and not MarketRules.plot_open(game, 13), "thirteen plots open (Hibi Town's field, D135)")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 13}).error, &"land_not_bought", "not on land not bought")
 	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"locked", "the first land at level 2")
 	game.level = 2
-	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 15), "four more plots")
+	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 18) and not MarketRules.plot_open(game, 19), "six more plots")
 	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each block once, in order")
 	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "the chicken coop")
 	assert_eq(_ask(&"build_farm", {"id": "cow_barn"}).error, &"locked", "the barn at level 4")

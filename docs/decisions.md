@@ -1726,3 +1726,26 @@ The owner: "redraw everything like that style". The farmhouse, kura, well, water
 - 12–20% more triangles per shop (the vegetable shop at level 4 went from 22.6k to 26.4k); the test street stays at
   60 fps by night.
 - Screenshots: `docs/screenshots/soft_style/market_frames/`.
+
+## D135 — Hibi Town's field: 50 small plots (9 Dec)
+The owner: "keep mirroring Hibi Town's farm, even the plots, crops, trees".
+- **The field:** one big field of 10 columns × 5 rows of small square plots, 50 in all, inside its bamboo fence.
+  - Each plot is `field_plot_small` (1.86 × 1.42 m): a soft soil bed with ridges, a rounded wooden edge and chunky
+    corner posts.
+  - Crop stage models are scaled to fit (`CROP_ON_SMALL_PLOT`).
+- **Land:** plots open column by column from the west, 13 at first. Then land in pieces at Hibi Town's prices and
+  levels (`LAND_BLOCKS` = [coins, level, plots]):
+
+  | Piece | Coins | Level | Plots |
+  | --- | --- | --- | --- |
+  | 1 | 150 | 2 | 6 |
+  | 2 | 450 | 4 | 6 |
+  | 3 | 1,000 | 6 | 5 |
+  | 4 | 1,800 | 8 | 10 |
+  | 5 | 3,000 | 10 | 10 |
+
+  The buy bubble and the toast say how many plots a piece opens.
+- **Saves:** the old 24 plots keep their places in the piece list (saves key fields by index) and move into the new
+  grid; the other 26 are added last. An old save's bought land now opens a little more.
+- Tests: the field has `MarketRules.all_plots()` plots, 13 open, then 6 more.
+- Screenshot: `docs/screenshots/hibi_farm/field_50_plots.png`.

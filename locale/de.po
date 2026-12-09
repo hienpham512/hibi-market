@@ -1725,8 +1725,8 @@ msgstr "Neue Seiten im Kundenbuch: %d"
 msgid "New game"
 msgstr "Neues Spiel"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Neues Land gerodet: 4 Felder mehr!"
+msgid "New land cleared: %d more plots!"
+msgstr "Neues Land gerodet: %d Beete mehr!"
 
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
@@ -1962,8 +1962,8 @@ msgstr "Kein %s-Saatgut mehr: Tamas Hofladen hat welches."
 msgid "Outside the map"
 msgstr "Außerhalb der Karte"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Verwildertes Land: 4 Felder roden"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Verwildertes Land: %d Beete mehr roden"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Übersicht (O): Land, Wasser, Wege"

@@ -125,7 +125,7 @@ func run(on: Places, to_folder: String) -> void:
 	await play._build_farm(farm, coop)
 	await _wait(2.0)
 	await _shot("t08e_coop_built")
-	_log("land bought: %s (plots open: %d); coop built: %s" % [land.accepted, MarketRules.OPEN_PLOTS + game.farm_land * 4, game.farm_built.has("chicken_coop")])
+	_log("land bought: %s (plots open: %d); coop built: %s" % [land.accepted, MarketRules.open_plots(game), game.farm_built.has("chicken_coop")])
 	# the market: stock the stores, customers buy
 	places.switch_to(&"market")
 	await places.curtain.finished

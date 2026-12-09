@@ -1725,8 +1725,8 @@ msgstr "손님 도감 새 페이지: %d"
 msgid "New game"
 msgstr "새 게임"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "새 땅 개간: 밭 4개 추가!"
+msgid "New land cleared: %d more plots!"
+msgstr "새 땅을 개간했어요: 밭 %d칸이 늘었어요!"
 
 msgid "New land! The market can grow here."
 msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
@@ -1962,8 +1962,8 @@ msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
 msgid "Outside the map"
 msgstr "지도 밖이에요"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "풀이 무성한 땅: 밭 4개 개간"
+msgid "Overgrown land: clear %d more plots"
+msgstr "황무지: 밭 %d칸을 더 개간해요"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "오버레이 (O): 땅, 물, 길"

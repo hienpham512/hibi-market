@@ -1725,8 +1725,8 @@ msgstr "Nuove pagine del libro clienti: %d"
 msgid "New game"
 msgstr "Nuova partita"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Nuovo terreno dissodato: 4 campi in più!"
+msgid "New land cleared: %d more plots!"
+msgstr "Nuova terra dissodata: %d appezzamenti in più!"
 
 msgid "New land! The market can grow here."
 msgstr "Nuovo terreno! Il mercato può crescere qui."
@@ -1962,8 +1962,8 @@ msgstr "Semi di %s finiti: il negozio di Tama ne ha."
 msgid "Outside the map"
 msgstr "Fuori dalla mappa"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Terreno incolto: dissoda 4 campi"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Terra incolta: dissoda altri %d appezzamenti"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Sovrapposizione (O): terreno, acqua, sentieri"

@@ -1725,8 +1725,8 @@ msgstr "Trang mới trong sổ khách: %d"
 msgid "New game"
 msgstr "Chơi mới"
 
-msgid "New land cleared: 4 more plots!"
-msgstr "Đất mới đã khai hoang: thêm 4 ô ruộng!"
+msgid "New land cleared: %d more plots!"
+msgstr "Đã khai hoang đất mới: thêm %d ô ruộng!"
 
 msgid "New land! The market can grow here."
 msgstr "Đất mới! Chợ có thể mở rộng ở đây."
@@ -1962,8 +1962,8 @@ msgstr "Hết hạt %s: cửa hàng của Tama còn."
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
 
-msgid "Overgrown land: clear 4 more plots"
-msgstr "Đất hoang: khai hoang thêm 4 ô"
+msgid "Overgrown land: clear %d more plots"
+msgstr "Đất hoang: khai hoang thêm %d ô ruộng"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Lớp phủ (O): đất, nước, đường"
