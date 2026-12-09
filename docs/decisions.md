@@ -1621,3 +1621,12 @@ cuter".
   - Bushes use the green `leaves_a` / `leaves_b` cards; `leafclump_a` is a grey card meant for tinting.
   - Cards are named without `_soft`, because the game swaps in the soft paintings itself.
 - In-game check: `--soft-farm-demo=<dir> --factories` shoots each factory at levels 1 and 3.
+
+## D125 — Lanterns light their ground at every zoom (9 Dec)
+The owner: "the light should always be on, not just when zoomed in". Real lights followed only the 8 glowing parts
+nearest the camera, within 28 m, so zoomed out the lanterns glowed but lit nothing.
+- `RichLight` now keeps 12 real lights, and their reach grows to 3× (84 m) as the camera pulls back.
+- Every glowing part also lays a soft warm disc on the ground beneath it at night (`ground_glow.gdshader`, one
+  MultiMesh of up to 600, additive, no shadows). The disc brightens with the night.
+- The points are merged again only when the lanterns change.
+- Screenshot: `docs/screenshots/lights/night_wide_lit.png`.

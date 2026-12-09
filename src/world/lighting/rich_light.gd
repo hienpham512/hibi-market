@@ -8,8 +8,12 @@ extends Node
 ## Forward+ only; `enabled` false gives the old look (a before/after comparison).
 
 ## The lights moved around the shops near the camera (on top of DayLighting's few fixed lantern lights).
-const POOL: int = 8
-const POOL_REACH: float = 28.0
+const POOL: int = 12
+const POOL_REACH: float = 28.0  # (close in; it grows as the camera pulls back: D125)
+## Every glowing part beyond the pool still lights its ground: a soft warm disc (ground_glow.gdshader), at any zoom.
+const GROUND_GLOW_SHADER: Shader = preload("res://src/world/lighting/ground_glow.gdshader")
+const GROUND_GLOW_SIZE: float = 4.2
+const GROUND_GLOW_MAX: int = 600
 const POOL_ENERGY: float = 1.9
 const POOL_RANGE: float = 5.0
 const CHECK: float = 0.4
@@ -20,6 +24,9 @@ var place: PlaceBase
 var _pool: Array[OmniLight3D] = []
 var _check: float = 0.0
 var _on: bool = false
+var _discs: MultiMeshInstance3D
+var _disc_points: Array[Vector3] = []
+var _disc_source: int = -1
 
 
 func _ready() -> void:
@@ -34,6 +41,21 @@ func _ready() -> void:
 		light.visible = false
 		add_child(light)
 		_pool.append(light)
+	_discs = MultiMeshInstance3D.new()
+	_discs.name = "GroundGlow"
+	_discs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	var quad := PlaneMesh.new()
+	quad.size = Vector2(GROUND_GLOW_SIZE, GROUND_GLOW_SIZE)
+	var mat := ShaderMaterial.new()
+	mat.shader = GROUND_GLOW_SHADER
+	quad.material = mat
+	mm.mesh = quad
+	_discs.multimesh = mm
+	_discs.visible = false
+	add_child(_discs)
 	_switch(enabled)
 
 
@@ -61,6 +83,8 @@ func _switch(on: bool) -> void:
 	if not on:
 		for light: OmniLight3D in _pool:
 			light.visible = false
+		if _discs != null:
+			_discs.visible = false
 
 
 ## Half-resolution, low-quality screen-space light (D120: the owner asked for a lighter game).
@@ -100,17 +124,25 @@ func _move_pool() -> void:
 	if glow <= 0.01:
 		for light: OmniLight3D in _pool:
 			light.visible = false
+		_discs.visible = false
 		return
 	var at: Vector3 = place.camera.target_position
+	var reach: float = lerpf(POOL_REACH, POOL_REACH * 3.0, clampf(place.camera.target_zoom, 0.0, 1.0))  # (wider when far out)
 	var near: Array[Vector3] = []
+	var every: Array[Vector3] = []
 	for node: Variant in place.glow_points.keys():
 		if not is_instance_valid(node) or not (node as Node3D).is_inside_tree():
 			place.glow_points.erase(node)
 			continue
 		for p: Vector3 in place.glow_points[node]:
-			if Vector2(p.x - at.x, p.z - at.z).length() < POOL_REACH:
+			every.append(p)
+			if Vector2(p.x - at.x, p.z - at.z).length() < reach:
 				near.append(p)
 	near = LookDev.merge_points(near, 1.2)
+	if every.size() != _disc_source:  # (merged again only when the lanterns change: placing, removing, upgrading)
+		_disc_source = every.size()
+		_disc_points = LookDev.merge_points(every, 1.5)
+	_lay_discs(_disc_points, glow)
 	near.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(at) < b.distance_squared_to(at))
 	for i: int in _pool.size():
 		var light := _pool[i]
@@ -118,3 +150,19 @@ func _move_pool() -> void:
 		if light.visible:
 			light.global_position = near[i] + Vector3(0, -0.15, 0)
 			light.light_energy = POOL_ENERGY * (1.7 if ToonMaterials.soft_world else 1.0) * glow * (1.0 + place.lighting.lantern_boost * DayLighting.LANTERN_BOOST_LIGHT)
+
+
+## The warm discs on the ground under every glowing part (D125), brighter as the night deepens.
+func _lay_discs(points: Array[Vector3], glow: float) -> void:
+	var mm: MultiMesh = _discs.multimesh
+	var n: int = mini(points.size(), GROUND_GLOW_MAX)
+	if mm.instance_count != n:
+		mm.instance_count = n
+	var ground: Callable = place.camera.ground_height
+	for i: int in n:
+		var p: Vector3 = points[i]
+		var y: float = float(ground.call(p.x, p.z)) if ground.is_valid() else p.y - 1.4
+		y = minf(y, p.y - 0.2) + 0.06
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(p.x, y, p.z)))
+		mm.set_instance_custom_data(i, Color(clampf(glow, 0.0, 1.0), 0, 0, 0))
+	_discs.visible = n > 0
