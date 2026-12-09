@@ -24,7 +24,12 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	clears_grass = REAL_GRASS
 	super._ready()
+	if clears_grass:  # (D166: the full grass kept off everything standing on the farm)
+		for node: Variant in building_nodes.values() + piece_nodes:
+			if node is Node3D:
+				clear_grass_under(node as Node3D)
 	if layout != null:
 		var r: Rect2 = layout.street
 		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
@@ -72,6 +77,15 @@ func _shape_backdrop(backdrop: WorldBackdrop) -> void:
 
 func _ground_strips() -> Array[Vector2]:
 	return [Vector2(-46.0, 46.0)]
+
+
+## D166, the owner: "full ground grass": modelled grass patches over the whole farm.
+func _grass_area() -> Rect2:
+	return Rect2(-46, -46, 92, 92) if REAL_GRASS else super()
+
+
+func _grass_count() -> int:
+	return 27000 if REAL_GRASS else super()
 
 
 ## The stream (world.md 4.1): from the forest at the back down past the water wheel toward the market, a ribbon of

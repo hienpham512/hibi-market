@@ -37,6 +37,9 @@ const CHIBI_SCALE: float = 0.5
 const GROUND_SHADER: Shader = preload("res://src/world/toon/ground.gdshader")
 const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
 const BLADES_SHADER: Shader = preload("res://src/world/toon/grass_blades.gdshader")
+const FLOWER_SHARE: float = 0.025  # (D166/D167: of the grass patches, those with a clump of small wild flowers)
+const TALL_SHARE: float = 0.04  # (D167: those with a tall tuft among the short grass)
+const MUSHROOM_SHARE: float = 0.022  # (D167: those with a few little mushrooms)
 const REAL_GRASS: bool = true  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
 const GRASS_COUNT: int = 6500
@@ -493,7 +496,7 @@ func _build_grass() -> void:
 	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grass)
 	if REAL_GRASS:
-		_build_wild_flowers(transforms, material)
+		_build_extras(transforms, material)
 	if ToonMaterials.soft_world and terrain != null:
 		_build_shore(area, no_grass)
 
@@ -558,56 +561,117 @@ func _multimesh(node_name: String, mesh: Mesh, at: Array[Transform3D], shadows: 
 
 
 ## Two quads crossed at 90°, standing on the ground (UV y = 0 at the top).
-## D165: wild flowers among the grass: a clump of three on thin stems at one in eight tufts, white, yellow, pink or
-## violet (the instance's custom colour tints the petals).
-func _build_wild_flowers(spots: Array[Transform3D], material: ShaderMaterial) -> void:
-	var mesh := _flower_clump()
-	mesh.surface_set_material(0, material)
+## D165/D167: among the short grass, a few tall tufts, clumps of small wild flowers (white, yellow, pink or violet:
+## the instance's custom colour tints the petals) and little mushrooms.
+func _build_extras(spots: Array[Transform3D], material: ShaderMaterial) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 23
 	var colours: Array[Color] = [Color(0.97, 0.96, 0.92), Color(0.97, 0.96, 0.92), Color(1.0, 0.86, 0.32),
 		Color(0.98, 0.66, 0.78), Color(0.72, 0.6, 0.92)]
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_custom_data = true
-	mm.mesh = mesh
-	var picked: Array[Transform3D] = []
-	for t: Transform3D in spots:
-		if rng.randf() < 0.18:
-			picked.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), t.origin + Vector3(rng.randf_range(-0.1, 0.1), 0, rng.randf_range(-0.1, 0.1))))
-	mm.instance_count = picked.size()
-	for i: int in picked.size():
-		mm.set_instance_transform(i, picked[i])
-		mm.set_instance_custom_data(i, colours[rng.randi() % colours.size()])
-	var flowers := MultiMeshInstance3D.new()
-	flowers.name = "WildFlowers"
-	flowers.multimesh = mm
-	flowers.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(flowers)
+	var sets: Array = [["LongGrass", _blade_tuft(true), TALL_SHARE], ["WildFlowers", _flower_clump(), FLOWER_SHARE],
+		["Mushrooms", _mushroom_clump(), MUSHROOM_SHARE]]
+	for entry: Array in sets:
+		var mesh: ArrayMesh = entry[1]
+		mesh.surface_set_material(0, material)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = mesh
+		var picked: Array[Transform3D] = []
+		for t: Transform3D in spots:
+			if rng.randf() < float(entry[2]):
+				var s: float = rng.randf_range(0.8, 1.2)
+				picked.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s), t.origin + Vector3(rng.randf_range(-0.15, 0.15), 0, rng.randf_range(-0.15, 0.15))))
+		mm.instance_count = picked.size()
+		for i: int in picked.size():
+			mm.set_instance_transform(i, picked[i])
+			mm.set_instance_custom_data(i, colours[rng.randi() % colours.size()])
+		var node := MultiMeshInstance3D.new()
+		node.name = String(entry[0])
+		node.multimesh = mm
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+
+
+## D167: a clump of two or three little mushrooms: a pale stem and a domed cap (brown, or now and then red with white
+## spots), still (UV.y 1: no sway).
+static func _mushroom_clump() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 13
+	for f: int in 3:
+		var a: float = f * TAU / 3.0 + rng.randf_range(-0.5, 0.5)
+		var at := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.0, 0.06)
+		var h: float = rng.randf_range(0.05, 0.09)
+		var cr: float = rng.randf_range(0.04, 0.065)
+		var red: bool = f == 0 and rng.randf() < 0.4
+		var cap: Color = Color(0.85, 0.22, 0.16) if red else [Color(0.62, 0.42, 0.26), Color(0.74, 0.56, 0.36)][rng.randi() % 2]
+		var seg: int = 8
+		for k: int in seg:  # (the stem: a short tube)
+			var a0: float = k * TAU / seg
+			var a1: float = (k + 1) * TAU / seg
+			var sr: float = cr * 0.32
+			var q: Array[Vector3] = [at + Vector3(cos(a0), 0, sin(a0)) * sr, at + Vector3(cos(a1), 0, sin(a1)) * sr,
+				at + Vector3(cos(a1) * sr, h, sin(a1) * sr), at + Vector3(cos(a0) * sr, h, sin(a0) * sr)]
+			for index: int in [0, 1, 2, 0, 2, 3]:
+				st.set_color(Color(0.9, 0.86, 0.76, 0.0) * (0.8 if index < 2 else 1.0))
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(0.5, 1.0))
+				st.add_vertex(q[index])
+		var top := at + Vector3(0, h + cr * 0.7, 0)
+		for k: int in seg:  # (the cap: a low dome over a dark gill ring)
+			var a0: float = k * TAU / seg
+			var a1: float = (k + 1) * TAU / seg
+			var r0 := at + Vector3(cos(a0) * cr, h, sin(a0) * cr)
+			var r1 := at + Vector3(cos(a1) * cr, h, sin(a1) * cr)
+			var m0 := at + Vector3(cos(a0) * cr * 0.7, h + cr * 0.5, sin(a0) * cr * 0.7)
+			var m1 := at + Vector3(cos(a1) * cr * 0.7, h + cr * 0.5, sin(a1) * cr * 0.7)
+			for tri: Array in [[r0, r1, m1, 0.9], [r0, m1, m0, 0.9], [m0, m1, top, 1.05]]:
+				for v: int in 3:
+					var c: Color = cap * float(tri[3])
+					if red and v == 2 and rng.randf() < 0.3:
+						c = Color(0.98, 0.96, 0.9)  # (white spots)
+					c.a = 0.0
+					st.set_color(c)
+					st.set_normal(Vector3.UP)
+					st.set_uv(Vector2(0.5, 1.0))
+					st.add_vertex(tri[v])
+			var under: Array[Vector3] = [r1, r0, at + Vector3(0, h, 0)]
+			for v: Vector3 in under:
+				st.set_color(Color(0.5, 0.4, 0.32, 0.0))
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(0.5, 1.0))
+				st.add_vertex(v)
+	return st.commit()
 
 
 ## D165: a grass tuft of single blades: ten thin tapering blades curving out from the root, each its own green
 ## (now and then a dry one), dark at the root and light at the tip (UV.y: 1 root .. 0 tip, for the sway).
-static func _blade_tuft() -> ArrayMesh:
+static func _blade_tuft(tall: bool = false) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 5
+	rng.seed = 5 if not tall else 6
+	var blades: int = 16 if tall else 20  # (D167: short lawn patches, dense; now and then a tall tuft)
+	var spread: float = 0.08 if tall else 0.26
+	var hmin: float = 0.22 if tall else 0.05
+	var hmax: float = 0.44 if tall else 0.11
 	var greens: Array[Color] = [Color(0.22, 0.46, 0.10), Color(0.30, 0.54, 0.12), Color(0.40, 0.62, 0.16), Color(0.18, 0.40, 0.14)]
-	for b: int in 14:
+	for b: int in blades:
 		var a: float = rng.randf() * TAU
 		var dir := Vector3(cos(a), 0, sin(a))
 		var side := Vector3(-dir.z, 0, dir.x).rotated(Vector3.UP, rng.randf_range(-0.5, 0.5))
-		var root := dir * rng.randf_range(0.0, 0.07)
-		var h: float = rng.randf_range(0.2, 0.42)
-		var lean: float = rng.randf_range(0.04, 0.15)
+		var root := dir * rng.randf_range(0.0, spread)  # (D166: a patch half a metre wide, for full ground cover)
+		var h: float = rng.randf_range(hmin, hmax)
+		var lean: float = rng.randf_range(0.04, 0.15) * (1.0 if tall else 0.5)
 		var w: float = rng.randf_range(0.02, 0.032)
 		var base: Color = Color(0.6, 0.58, 0.32) if rng.randf() < 0.08 else greens[rng.randi() % greens.size()]
-		var rows: Array[float] = [0.0, 0.4, 0.75, 1.0]
+		var rows: Array[float] = [0.0, 0.55, 1.0]  # (D166: one quad and the tip: 3 triangles a blade)
 		var pts: Array[Vector3] = []
 		for t: float in rows:
 			pts.append(root + dir * lean * t * t + Vector3.UP * h * t)
-		for r: int in 3:
+		for r: int in 2:
 			var t0: float = rows[r]
 			var t1: float = rows[r + 1]
 			var w0: float = w * pow(1.0 - t0, 0.7)
@@ -615,7 +679,7 @@ static func _blade_tuft() -> ArrayMesh:
 			var quad: Array[Vector3] = [pts[r] - side * w0, pts[r] + side * w0, pts[r + 1] + side * w1, pts[r + 1] - side * w1]
 			var ts: Array[float] = [t0, t0, t1, t1]
 			var order: Array[int] = [0, 1, 2, 0, 2, 3]
-			if r == 2:
+			if r == 1:
 				order = [0, 1, 2]  # (the tip: one triangle)
 			for index: int in order:
 				var t: float = ts[index]
@@ -638,7 +702,7 @@ static func _flower_clump() -> ArrayMesh:
 	for f: int in 3:
 		var a: float = f * TAU / 3.0 + rng.randf_range(-0.4, 0.4)
 		var root := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.02, 0.07)
-		var h: float = rng.randf_range(0.2, 0.32)
+		var h: float = rng.randf_range(0.12, 0.22)
 		var head := root + Vector3(cos(a) * 0.03, h, sin(a) * 0.03)
 		var side := Vector3(-sin(a), 0, cos(a)) * 0.006
 		var stem: Array[Vector3] = [root - side, root + side, head + side, head - side]
@@ -648,7 +712,7 @@ static func _flower_clump() -> ArrayMesh:
 			st.set_normal(Vector3.UP)
 			st.set_uv(Vector2(0.5, 1.0 - sts[index]))
 			st.add_vertex(stem[index])
-		var pr: float = rng.randf_range(0.034, 0.05)
+		var pr: float = rng.randf_range(0.024, 0.036)
 		var rot: float = rng.randf() * TAU
 		for k: int in 5:
 			var pa: float = rot + k * TAU / 5.0

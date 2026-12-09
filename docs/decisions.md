@@ -2206,3 +2206,22 @@ each shown before it goes everywhere.
   ground-matched light. Vertex alpha marks the petals.
 - **Cost:** the farm is at 1.84M triangles and measured 58 fps.
 - Screenshots: `docs/screenshots/realistic/grass_before_after.jpg` (before | after).
+
+## D166–D167 — Full ground grass: short, with a few tall tufts, small flowers and mushrooms (9 Dec)
+The owner: "can we try full ground grass?", then "too long; make it shorter so it feels like ground grass, only a few
+random long ones, with small flowers and mushrooms".
+- **The whole farm is grassed** (`farm_base.gd`): the area is 92 × 92 m, with 27,000 short grass patches.
+  - Each patch is 20 blades 5–11 cm tall, spread over about half a metre.
+  - Each blade is 3 triangles (one quad and the tip).
+- **Among the short grass** (`lookdev.gd` `_build_extras`):
+  - Tall tufts (16 blades, 22–44 cm) at 4 % of spots.
+  - Small wild-flower clumps at 2.5 %.
+  - Mushroom clumps (`_mushroom_clump`: 2–3 pale stems with domed caps, brown or now and then red with white spots)
+    at 2.2 %.
+  - Each is its own MultiMesh (`LongGrass`, `WildFlowers`, `Mushrooms`).
+- **Kept off what stands on the ground:** `PlaceBase.clear_grass_under` (on when `clears_grass`, the farm only) hides
+  the patches under each building's and piece's ground-reaching meshes, grown 0.2 m. It runs once the farm is built
+  and on every building built or upgraded (`_build_building`). Fields, paths and water stay clear through `no_grass`
+  as before.
+- **Cost:** the farm is at 3.28M triangles and measured 54 fps.
+- Screenshots: `docs/screenshots/realistic/ground_grass_*.png|jpg`.

@@ -21,6 +21,8 @@ var camera_limits_path: String = ""
 var layout: PlaceLayout
 ## building id -> its model node.
 var building_nodes: Dictionary = {}
+var clears_grass: bool = false  # (D166: the farm keeps its full grass off what stands on it)
+var _grass_index: Dictionary = {}  # MultiMesh -> {Vector2i cell: PackedInt32Array instances}
 var weather: Weather
 var ambient: AmbientLife
 ## Glowing parts of the placed models (node -> world points): where RichLight's lantern lights go.
@@ -211,6 +213,46 @@ func ground_contact(model: Node3D, path: String) -> void:
 	model.add_child(disc)
 
 
+## D166: hides the grass patches (and wild flowers) under what stands on the ground: the footprint of each of the
+## node's meshes that reach down near the ground (walls, floors, decks, trunks, mounds; not roofs or leaves), grown a
+## little so leaning blades stay out of it. The ground-contact shade is left out (it is wider than the thing).
+func clear_grass_under(node: Node3D) -> void:
+	if node == null:
+		return
+	for mmi_name: String in ["Grass", "WildFlowers", "LongGrass", "Mushrooms"]:
+		var g := get_node_or_null(mmi_name) as MultiMeshInstance3D
+		if g == null or g.multimesh == null:
+			continue
+		var mm: MultiMesh = g.multimesh
+		if not _grass_index.has(mm):
+			var idx: Dictionary = {}
+			for i: int in mm.instance_count:
+				var o: Vector3 = mm.get_instance_transform(i).origin
+				var c := Vector2i(floori(o.x), floori(o.z))
+				if not idx.has(c):
+					idx[c] = PackedInt32Array()
+				(idx[c] as PackedInt32Array).append(i)
+			_grass_index[mm] = idx
+		var cells: Dictionary = _grass_index[mm]
+		for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+			var mi := m as MeshInstance3D
+			if mi.name == "Contact" or mi.mesh == null:
+				continue
+			var box: AABB = mi.global_transform * mi.get_aabb()
+			if box.position.y > 0.5 or maxf(box.size.x, box.size.z) > 24.0:
+				continue
+			var r := Rect2(box.position.x - 0.2, box.position.z - 0.2, box.size.x + 0.4, box.size.z + 0.4)
+			for cx: int in range(floori(r.position.x), floori(r.end.x) + 1):
+				for cz: int in range(floori(r.position.y), floori(r.end.y) + 1):
+					var list: Variant = cells.get(Vector2i(cx, cz))
+					if list == null:
+						continue
+					for i: int in list as PackedInt32Array:
+						var t: Transform3D = mm.get_instance_transform(i)
+						if r.has_point(Vector2(t.origin.x, t.origin.z)):
+							mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+
+
 ## A model's size (its meshes' bounds, world units).
 static func _size_of(node: Node3D) -> Vector3:
 	var box := AABB()
@@ -230,6 +272,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	ground_contact(model, "")
+	if clears_grass:
+		clear_grass_under(model)
 	if model != null:  # (its own iconic sign over the roof: D88)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
