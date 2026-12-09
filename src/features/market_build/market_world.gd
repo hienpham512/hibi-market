@@ -10,7 +10,6 @@ extends Node3D
 const STARTING: Array = [
 	["old_bridge", 10, 36, 1], ["ruin_gate", 18, 35, 1], ["ruin_pier", 25, 36, 3],
 	["ruin_temple", 36, 2, 0], ["ruin_temple_gate", 37, 13, 0],
-	["decor_sakura", 44, 7, 0], ["decor_tree_maple_a", 34, 6, 0], ["decor_sakura", 35, 9, 0],  # (D147: the temple's trees)
 ]
 const ROAD_CELLS: Array = [[0, 9, 36], [15, 17, 36], [19, 21, 36]]  # (x from, x to, z): the old road's tiles
 ## The pieces a new player is given to place for free (the first stall, a home, some path).

@@ -1659,7 +1659,7 @@ def temple_main_hall():
         for y in (-hy - 0.55, hy + 0.55):
             k.box("Masu", (0.32, 0.32, 0.18), (x, y, ztop + 0.12), kt.dark, bevel=0.02, segments=1)
     k.box("Bracket", (2 * hx + 2.4, 2 * hy + 2.4, 0.2), (0, 0, ztop + 0.66), kt.charred, bevel=0.03, segments=1)
-    ridge = irimoya(kt, "Roof", (hx + 2.4, hy + 2.3), (hx - 0.6, hy - 1.4), ztop + 0.7, ztop + 2.6, 2.0, kt.tile_dark,
+    ridge = irimoya(kt, "Roof", (hx + 2.4, hy + 2.3), (hx - 0.6, hy - 1.4), ztop + 0.7, ztop + 2.6, 2.0, k.mat("TileRed", (0.66, 0.16, 0.13)),  # (D148: red)
                     upturn=0.75, flare=0.6, sag=0.25, thick=0.28, rib_step=0.62)
     ridge_mat = k.mat("Ridge", (0.36, 0.40, 0.44))
     k.box("RidgeBig", (2 * (hx - 0.6) + 0.8, 0.4, 0.4), (0, 0, ridge + 0.3), ridge_mat, bevel=0.06, segments=1)

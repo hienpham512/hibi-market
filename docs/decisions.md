@@ -1933,3 +1933,11 @@ lanterns at the eave corners, a red gate with its own roof, red fences, stone la
 - **Snow:** 0.09 m flakes, a little see-through (they were 0.2 m, which read as big white discs from the high
   camera). Petals and leaves are smaller too.
 - Screenshots: `docs/screenshots/temple/`. Demo: `--soft-street-demo=<dir> --temple`.
+
+## D148 — The old temple back, with a red roof (9 Dec)
+The owner: "I like the old temple more, just change the roof colour to red".
+- `ruin_temple` is the old `temple_main_hall` again, and its roof is red tile (0.66, 0.16, 0.13). The ridge stays
+  grey, with gold crests.
+- D147's trees round the temple are taken out of `MarketWorld.STARTING`. `temple_hall_a` stays built but unused.
+- The smaller snow from D147 stays.
+- Screenshot: `docs/screenshots/temple/old_temple_red_roof.png`.
