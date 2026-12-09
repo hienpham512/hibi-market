@@ -2091,3 +2091,14 @@ marked NoAI, so it is never downloaded or used).
 - Every tree using leaf clumps changes; the models are unchanged.
 - Repaint with `python3 tools/paint/leaf_cards.py --anime`.
 - Screenshot: `docs/screenshots/trees/trees_anime_leaves.jpg`.
+
+## D159 — Leafier tree crowns (9 Dec)
+The owner: "make it look better, more leaf".
+- `soft_trees.py`:
+  - `LEAFY` 1.7 gives each clump 1.7× the leaf cards (at least 7), each 12 % bigger.
+  - The split clumps sit closer (0.7 of the radius) and are bigger (0.5–0.58), so the crowns read full with only
+    small gaps.
+- `leaf_cards.py` `_anime_clump`: the leaf ball is drawn smaller inside its card (radius 0.32), so no leaves are cut
+  off at the card's edge.
+- All models stay within their triangle budgets.
+- Screenshot: `docs/screenshots/trees/trees_leafier.jpg`.

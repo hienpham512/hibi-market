@@ -196,8 +196,8 @@ class Crown:
             for q in range(n):
                 a = q * math.tau / n + rnd.uniform(-0.4, 0.4)
                 el = rnd.uniform(-0.15, 0.55)
-                off = Vector((math.cos(a) * math.cos(el) * r.x, math.sin(a) * math.cos(el) * r.y, math.sin(el) * r.z)) * 0.78
-                out.append((c + off, r * rnd.uniform(0.44, 0.52), flat, up))
+                off = Vector((math.cos(a) * math.cos(el) * r.x, math.sin(a) * math.cos(el) * r.y, math.sin(el) * r.z)) * 0.7
+                out.append((c + off, r * rnd.uniform(0.5, 0.58), flat, up))
         self.clumps = out
 
     def _limbs(self, rnd):
@@ -245,7 +245,7 @@ class Crown:
     def _cards(self, name, c, r, flat, up, mat, rnd, zmin, zmax, jitter):
         """Leaf cards over the clump: a Fibonacci spread (thinner underneath), normals out from the clump."""
         area = (r.x * r.y + r.y * r.z + r.x * r.z) / 3.0
-        n_cards = max(5, int(19 * area * self.density))
+        n_cards = max(7, int(19 * area * self.density * LEAFY))  # (D159, the owner: "more leaf")
         golden = math.pi * (3 - math.sqrt(5))
         cards = []
         for j in range(n_cards):
@@ -256,7 +256,7 @@ class Crown:
             th = golden * j + rnd.uniform(-0.2, 0.2)
             d = Vector((math.cos(th) * rad, math.sin(th) * rad, z))
             q = Vector((d.x * r.x, d.y * r.y, d.z * r.z * (flat if d.z < 0 else 1.0))) * rnd.uniform(0.78, 0.92)
-            hs = self.card * min(r.x, r.y) * rnd.uniform(0.78, 0.92)
+            hs = self.card * min(r.x, r.y) * rnd.uniform(0.78, 0.92) * 1.12
             cards.append((c + q, hs * rnd.choice((-1, 1)), hs, rnd.uniform(-math.pi, math.pi), (d + Vector((0, 0, up + 0.15))).normalized()))
         def colour_of(p, n):  # (D157: each leaf card its own little brightness: the lit side sparkles, like the reference)
             speck = ((hash((round(p.x, 2), round(p.y, 2), round(p.z, 2))) % 1000) / 1000.0 - 0.5) * 0.22
@@ -326,6 +326,7 @@ def tube(name, pts, radii, mat, ring=10, flare=0.0, lobes=5, twist=1.6, per=6, s
     return obj
 
 
+LEAFY = 1.7  # (D159: more leaf cards a clump)
 TRUNK = {}  # (the last trunk built: its points, radii and bark, so the crown can grow its limbs from it: D126)
 
 

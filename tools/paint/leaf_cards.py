@@ -251,7 +251,7 @@ def _fine_clump(name, seed, count, size_range, rim=0.40, blossoms=0):
     print("wrote", name)
 
 
-def _anime_clump(name, seed, count=560, size_range=(0.065, 0.105), rim=0.40):
+def _anime_clump(name, seed, count=560, size_range=(0.06, 0.095), rim=0.32):
     """D158, the owner's anime tree reference: a leaf clump that reads as a lit ball. Medium pointed leaves with crisp
     tips round a ragged outline; each leaf's brightness set by where it sits on the ball (sunny upper-left, deep
     lower-right, a soft step between, like cel light); a darker, slightly larger copy under each leaf for the gap
