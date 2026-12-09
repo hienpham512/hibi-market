@@ -717,6 +717,13 @@ def toy_smooth():
     for o in bpy.data.objects:
         if o.type != "MESH" or len(o.data.polygons) < 2:
             continue
+        # (D153: no sharp edges left from the kit's 40-degree rule: on a subdivided ball they showed as creases)
+        if "sharp_edge" in o.data.attributes:
+            o.data.attributes.remove(o.data.attributes["sharp_edge"])
+        if "sharp_face" in o.data.attributes:
+            o.data.attributes.remove(o.data.attributes["sharp_face"])
+        for poly in o.data.polygons:
+            poly.use_smooth = True
         if any(md.type == "SUBSURF" for md in o.modifiers):
             continue
         if not any(md.type == "BEVEL" for md in o.modifiers):  # (hold the outline: a soft bevel on every hard edge first)

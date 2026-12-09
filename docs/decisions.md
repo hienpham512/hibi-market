@@ -2009,3 +2009,8 @@ The owner: "every other crop has too much leaf, so it can't show what it is; red
   drooping when ripe.
   - Each paddy shows 12 clumps in 3 rows (`GamePlay.PADDY_SPOTS`, 1.5×) in place of the old whole-paddy rice model.
 - Screenshots: `docs/screenshots/hibi_farm/paddy_rice.png`, `crops_close_all.png`.
+
+## D153b — Smooth goods: no creases (9 Dec)
+- `item_icons.py` `toy_smooth()` clears the kit's sharp edges (its 40° rule) on every goods model. On a subdivided
+  ball they showed as creases (the persimmon, mikan and kabocha looked faceted).
+- Every goods picture is rendered again.
