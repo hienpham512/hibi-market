@@ -7,6 +7,8 @@ extends Playtest
 
 const KINDS: Array[String] = ["vegetable_stall", "sweets_stall", "tea_stall"]
 var _first: String = ""
+## How far round from straight in front the camera looks (degrees).
+var look_angle: float = 25.0
 var only: PackedStringArray = []
 
 
@@ -222,7 +224,7 @@ func _corner_facing(front: Vector3) -> int:
 func _look(market: MarketBase, at: Vector3, zoom: float, corner: int) -> void:
 	await _view(market, at, zoom, corner)
 	var front: Vector3 = market.layout.building(StringName(_first)).front() if not _first.is_empty() else Vector3.BACK
-	var want: float = atan2(front.x, front.z) + deg_to_rad(25.0)
+	var want: float = atan2(front.x, front.z) + deg_to_rad(look_angle)
 	market.camera.yaw_offset = wrapf(want - (MarketCamera.DEFAULT_YAW + corner * PI / 2.0), -PI, PI)
 	market.camera.snap()
 	await _wait(0.2)

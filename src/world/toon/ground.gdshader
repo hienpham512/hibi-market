@@ -45,6 +45,9 @@ uniform vec3 rock_warm : source_color = vec3(0.58, 0.60, 0.54);
 uniform vec3 forest_floor : source_color = vec3(0.30, 0.46, 0.32);
 uniform vec3 peak : source_color = vec3(0.56, 0.62, 0.66);
 
+// The soft style (D115): deeper grass, darker stone with mossy joints and depth on each stone, in plain soft light.
+uniform bool soft = false;
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 
@@ -70,9 +73,14 @@ vec3 cells(vec2 p) {
 // A paving's colour at p (kind 1 stone, 2 brick, 3 cobbles), its grout darker.
 vec3 paving(int kind, vec2 p, vec3 earth_colour) {
 	if (kind == 1) {
-		vec3 c = cells(p * 1.35);
-		float grout = 1.0 - smoothstep(0.03, 0.09, c.y - c.x);
+		vec3 c = cells(p * (soft ? 2.2 : 1.35));
+		float grout = 1.0 - smoothstep(0.03, soft ? 0.12 : 0.09, c.y - c.x);
 		vec3 stone = stone_colour * (0.9 + 0.18 * c.z);
+		if (soft) {
+			stone = mix(vec3(0.40, 0.39, 0.36), vec3(0.52, 0.50, 0.45), c.z) * (0.86 + 0.2 * fbm(vec3(p * 6.0, 0.0)));
+			stone *= 0.78 + 0.22 * smoothstep(0.0, 0.35, c.y - c.x);  // (each stone rounded: darker toward its edge)
+			return mix(stone, vec3(0.26, 0.31, 0.20), grout);  // (moss in the joints)
+		}
 		return mix(stone, grout_colour, grout);
 	}
 	if (kind == 2) {
@@ -87,6 +95,10 @@ vec3 paving(int kind, vec2 p, vec3 earth_colour) {
 		vec3 c = cells(p * 3.4);
 		float gap = 1.0 - smoothstep(0.05, 0.16, c.y - c.x);
 		vec3 cobble = mix(stone_colour * 0.92, vec3(0.70, 0.66, 0.60), c.z);
+		if (soft) {
+			cobble = mix(vec3(0.46, 0.45, 0.42), vec3(0.60, 0.58, 0.53), c.z) * (0.74 + 0.26 * smoothstep(0.0, 0.3, c.y - c.x));
+			return mix(cobble, vec3(0.25, 0.30, 0.19), gap);
+		}
 		return mix(cobble, earth_colour * 0.8, gap);
 	}
 	if (kind == 4) {
@@ -116,6 +128,11 @@ void fragment() {
 	float patches = fbm(p * 0.32);
 	vec3 grass = mix(grass_dark, grass_light, smoothstep(0.35, 0.7, patches));
 	grass *= painted_variation(p, 0.05, 1.3);
+	if (soft) {  // (deep olive and yellow-green, darker in hollows, fine blades)
+		grass = mix(vec3(0.20, 0.30, 0.15), vec3(0.42, 0.50, 0.22), smoothstep(0.25, 0.8, patches));
+		grass = mix(grass, vec3(0.50, 0.52, 0.24), smoothstep(0.6, 0.9, fbm(p * 1.7)) * 0.35);
+		grass *= 0.82 + 0.3 * fbm(p * 9.0);
+	}
 	vec2 d = (p.xz - plaza.xy) / plaza.zw;
 	float edge_noise = (fbm(p * 1.6) - 0.5) * 0.22;
 	float in_plaza = 1.0 - smoothstep(0.95, 0.99, length(d) + edge_noise);
@@ -152,6 +169,9 @@ void fragment() {
 		}
 	}
 	vec3 ground = mix(earth_dark, earth, smoothstep(0.3, 0.7, fbm(p * 0.6)));
+	if (soft) {
+		ground = mix(vec3(0.42, 0.36, 0.28), vec3(0.54, 0.47, 0.37), smoothstep(0.3, 0.7, fbm(p * 0.6)));
+	}
 	ground *= painted_variation(p, 0.04, 3.0);
 	ground = paving(kind, p.xz, ground);
 	ground *= 1.0 - path_edge * 0.18;  // (a soft darker rim where the path meets the grass)
@@ -166,7 +186,8 @@ void fragment() {
 		float steep = smoothstep(0.62, 0.45, world_normal.y + wobble * 0.15);
 		colour = mix(colour, mix(rock, rock_warm, fbm(p * 0.3)) * painted_variation(p, 0.05, 2.0), steep);
 		// the shore: pale sand just above the water, wet sand below it
-		float beach = 1.0 - smoothstep(water_level + 0.35, water_level + 0.9, h + wobble);
+		float beach = soft ? 1.0 - smoothstep(water_level + 0.08, water_level + 0.3, h + wobble * 0.4)
+			: 1.0 - smoothstep(water_level + 0.35, water_level + 0.9, h + wobble);
 		colour = mix(colour, sand * painted_variation(p, 0.04, 2.5), beach * (1.0 - steep * 0.6));
 		colour = mix(colour, sand_wet, smoothstep(water_level + 0.05, water_level - 0.6, h));
 	}
@@ -174,5 +195,9 @@ void fragment() {
 }
 
 void light() {
-	DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, ATTENUATION, LIGHT_IS_DIRECTIONAL, shadow_tint);
+	if (soft) {
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION;
+	} else {
+		DIFFUSE_LIGHT += toon_light(NORMAL, LIGHT, LIGHT_COLOR, ATTENUATION, LIGHT_IS_DIRECTIONAL, shadow_tint);
+	}
 }

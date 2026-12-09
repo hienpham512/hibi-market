@@ -191,7 +191,7 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	if model != null:  # (its own iconic sign over the roof: D88)
-		var emblem: BuildingEmblem = BuildingEmblem.for_slot(slot, game)
+		var emblem: BuildingEmblem = null if (ToonMaterials.soft_world and model.has_meta(&"own_sign")) else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
 			emblem.name = "Emblem"
 			model.add_child(emblem)
@@ -205,6 +205,8 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 		return []
 	var model: Node3D = scene.instantiate()
 	model.name = node_name
+	if model.find_child("Kanban*", true, false) != null:  # (it has its own shop sign: D115)
+		model.set_meta(&"own_sign", true)
 	add_child(model)
 	model.transform = at
 	var glows: Array[Vector3] = ToonMaterials.apply(model)

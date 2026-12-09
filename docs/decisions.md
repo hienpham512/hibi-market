@@ -1386,3 +1386,29 @@ chosen language"; "I don't like the focus and blurry camera either".
 - **The tilt-shift depth of field is removed:** the whole view stays sharp.
 
 Screenshots: `docs/screenshots/open_front/setup_card/` (before/after in `compare/`).
+
+## D115 — The soft style: art direction changed, a test street first (9 Dec)
+The owner shared a screenshot of Oboro no Ichi's night market: "all art needs to be redrawn following this art style,
+the farm too". They confirmed it replaces the "match Hibi Town" rule (CLAUDE.md and the art bible are updated). It is
+the quality and feel target only; the designs stay our own (D24).
+- **Materials** (`src/world/toon/soft.gdshader`): Godot's own soft light (Burley diffuse, a little specular, real
+  shadows, SSAO and SSIL) on every solid surface of the world.
+  - Each material family lays a detail map and a normal map over its painted colour: roof tile courses, wood grain,
+    plaster mottling, cobbles, straw fibres, paper and a plain fallback. They're projected from three sides in the
+    model's own space, with darker dust at the foot of each surface.
+  - The textures are made by `tools/textures/world_detail.py`, into `assets/textures/detail/`.
+  - `ToonMaterials` picks the family from the material's name. Characters, leaf cards, plants and item icons keep
+    the toon look for now.
+- **Ground** (`ground.gdshader`, `soft`): deep olive grass, darker stone with mossy joints and rounded stones, and
+  sand only at the water's edge. Grass tufts are deeper too.
+- **Light:**
+  - Filmic tonemapping.
+  - The night is darker and greener: teal ambient, a green-teal moon.
+  - Lantern lights and the pool are stronger, and shoji glow more.
+- **Shop signs:** shops with their own hanging sign (the open-front models) no longer get the big sign on poles over
+  the roof (D88) in the soft style.
+- **Test street** (`--soft-street-demo=<dir> --new-game [--toon-world]`): a stone street with seven open-front shops
+  facing it, trees, bamboo, shrubs and flowers behind, lanterns. Day and night, wide and close, before and after.
+  It runs at 60 fps on the Mac.
+- **Still to do:** the trees and plants (still toon cards), moss and vines on roofs, the other shop types, the farm,
+  and then characters (their own decision).

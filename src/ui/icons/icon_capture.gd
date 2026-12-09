@@ -86,7 +86,7 @@ func _run() -> void:
 			continue
 		var model: Node3D = scene.instantiate()
 		_viewport.add_child(model)
-		ToonMaterials.apply(model)
+		ToonMaterials.apply(model, false)
 		var box: AABB = _bounds(model)
 		var centre: Vector3 = box.get_center()
 		var radius: float = box.size.length() * 0.5

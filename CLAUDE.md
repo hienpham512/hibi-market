@@ -8,7 +8,8 @@ No character customization and no walking avatar.
 
 - Premium, buy once. No real-money currency, no gacha, no betting, no pay-to-win.
 - Japanese-styled UI; 10 languages: English, Japanese, Simplified Chinese, Korean, French, German, Spanish, Italian, Russian, Vietnamese.
-- Art, sound and feel match Hibi Town (Ghibli-like, hand-painted).
+- Sound and feel match Hibi Town. Art (D115, the owner 9 Dec): soft stylized-realistic 3D — textured materials, warm
+  layered light, lush plants — at the quality of the owner's Oboro no Ichi reference (never copied); see `docs/art-bible.md`.
 
 ## Read the right doc before each kind of task
 | Task | Read first |

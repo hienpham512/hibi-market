@@ -10,8 +10,8 @@ extends Node
 ## The lights moved around the shops near the camera (on top of DayLighting's few fixed lantern lights).
 const POOL: int = 14
 const POOL_REACH: float = 28.0
-const POOL_ENERGY: float = 1.2
-const POOL_RANGE: float = 4.2
+const POOL_ENERGY: float = 1.9
+const POOL_RANGE: float = 5.0
 const CHECK: float = 0.4
 
 static var enabled: bool = true
@@ -81,6 +81,10 @@ static func apply_environment(env: Environment, on: bool) -> void:
 		env.set_glow_level(level, (1.0 if level in [2, 3, 4, 5] else 0.0) if on else (1.0 if level in [2, 4] else 0.0))
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN if on else Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	env.volumetric_fog_enabled = false
+	# (filmic contrast: deep shadows, warm highlights that roll off softly instead of clipping)
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC if on else Environment.TONE_MAPPER_LINEAR
+	env.tonemap_exposure = 1.15 if on else 1.0
+	env.tonemap_white = 5.0 if on else 1.0
 
 
 ## Puts the pool's lights on the glowing parts (lanterns, shoji, lit counters) nearest the camera's pivot.
@@ -106,4 +110,4 @@ func _move_pool() -> void:
 		light.visible = i < near.size()
 		if light.visible:
 			light.global_position = near[i] + Vector3(0, -0.15, 0)
-			light.light_energy = POOL_ENERGY * glow * (1.0 + place.lighting.lantern_boost * DayLighting.LANTERN_BOOST_LIGHT)
+			light.light_energy = POOL_ENERGY * (1.7 if ToonMaterials.soft_world else 1.0) * glow * (1.0 + place.lighting.lantern_boost * DayLighting.LANTERN_BOOST_LIGHT)

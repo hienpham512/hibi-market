@@ -27,10 +27,22 @@ func _source(material_name: String, colour: Color) -> StandardMaterial3D:
 
 
 func test_toon_material_keeps_the_painted_colour() -> void:
+	ToonMaterials.soft_world = false
 	var m := ToonMaterials.material_for(ToonMaterials.parse("Wood__grain"), _source("Wood__grain", Color(0.7, 0.5, 0.3))) as ShaderMaterial
 	assert_eq(m.shader, ToonMaterials.TOON_SHADER)
 	assert_eq(m.get_shader_parameter(&"albedo"), Color(0.7, 0.5, 0.3))
 	assert_true(float(m.get_shader_parameter(&"grain_amount")) > 0.0)
+	ToonMaterials.soft_world = true
+
+
+func test_soft_style_picks_a_family() -> void:
+	var m := ToonMaterials.material_for(ToonMaterials.parse("TileSlate"), _source("TileSlate", Color(0.4, 0.45, 0.5))) as ShaderMaterial
+	assert_eq(m.shader, ToonMaterials.SOFT_SHADER, "the soft style (D115)")
+	assert_eq(m.get_shader_parameter(&"albedo"), Color(0.4, 0.45, 0.5), "the painted colour kept")
+	assert_eq(ToonMaterials.family_of("Plank1", false), "wood")
+	assert_eq(ToonMaterials.family_of("Plaster", false), "plaster")
+	assert_eq(ToonMaterials.family_of("Shoji", false), "paper")
+	assert_eq(ToonMaterials.family_of("Felt", false), "plain")
 
 
 func test_glow_and_card_looks() -> void:

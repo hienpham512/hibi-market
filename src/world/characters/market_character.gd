@@ -271,7 +271,7 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	form.model.name = form_name
 	form.size = size
 	add_child(form.model)
-	ToonMaterials.apply(form.model)
+	ToonMaterials.apply(form.model, false)
 	for node: Node in form.model.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
 		for surface: int in mesh_instance.mesh.get_surface_count():

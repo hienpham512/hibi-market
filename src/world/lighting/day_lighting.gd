@@ -48,11 +48,12 @@ var mood_saturation: float = 1.0
 ## The lighting upgrade's night grade (RichLight, D111): warm lantern light against deep teal shadows, a softer bloom.
 var rich: bool = false
 ## The night grade's shadow colour and how much of it at full night.
-const RICH_NIGHT_AMBIENT: Color = Color(0.22, 0.40, 0.50)
-const RICH_NIGHT_AMBIENT_MIX: float = 0.55
-const RICH_NIGHT_AMBIENT_ENERGY: float = 0.72
-const RICH_NIGHT_MOON: float = 0.75
-const RICH_LANTERN_LIGHT: float = 1.3
+const RICH_NIGHT_AMBIENT: Color = Color(0.14, 0.30, 0.30)
+const RICH_NIGHT_AMBIENT_MIX: float = 0.85
+const RICH_NIGHT_AMBIENT_ENERGY: float = 0.5
+const RICH_NIGHT_MOON: float = 0.4
+const RICH_NIGHT_MOON_COLOUR: Color = Color(0.52, 0.74, 0.70)  # (a green-teal moon, not violet)
+const RICH_LANTERN_LIGHT: float = 1.8
 var _lanterns: Array[OmniLight3D] = []
 var _update_left: float = 0.0
 
@@ -115,7 +116,7 @@ func apply_now() -> void:
 func apply(look: LightingPreset) -> void:
 	var night: float = clampf(look.lantern_glow, 0.0, 1.0) if rich else 0.0
 	if sun != null:
-		sun.light_color = look.sun_color * season_tint
+		sun.light_color = (look.sun_color * season_tint).lerp(RICH_NIGHT_MOON_COLOUR, night)
 		sun.light_energy = look.sun_energy * lerpf(1.0, mood_brightness, 0.8) * lerpf(1.0, RICH_NIGHT_MOON, night)
 		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
 		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
@@ -150,5 +151,5 @@ func apply(look: LightingPreset) -> void:
 	RenderingServer.global_shader_parameter_set(&"water_tint", look.water_tint)
 	for light: OmniLight3D in _lanterns:
 		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_LIGHT) \
-			* (RICH_LANTERN_LIGHT if rich else 1.0)
+			* (RICH_LANTERN_LIGHT * (1.6 if ToonMaterials.soft_world else 1.0) if rich else 1.0)
 		light.visible = look.lantern_glow > 0.01

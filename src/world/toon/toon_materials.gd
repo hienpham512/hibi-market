@@ -43,6 +43,77 @@ const SOFT_LOOKS: Dictionary[String, Array] = {
 
 static var _cache: Dictionary[String, Material] = {}
 
+## The soft style (D115): the world's solid surfaces (not characters, cards or plants) in soft.gdshader with detail
+## textures by family. Off: the old toon look everywhere (comparisons).
+static var soft_world: bool = true
+const SOFT_SHADER: Shader = preload("res://src/world/toon/soft.gdshader")
+const DETAIL_DIR: String = "res://assets/textures/detail/"
+## family -> [metres a repeat, detail strength, bump strength, roughness, specular]
+const FAMILIES: Dictionary[String, Array] = {
+	"tile": [2.6, 0.55, 0.6, 0.6, 0.42],
+	"wood": [1.4, 0.6, 0.45, 0.82, 0.25],
+	"plaster": [2.2, 0.9, 0.5, 0.92, 0.2],
+	"stone": [1.4, 0.9, 1.0, 0.9, 0.25],
+	"straw": [1.2, 0.7, 0.6, 0.95, 0.15],
+	"paper": [1.0, 0.8, 0.3, 0.9, 0.15],
+	"plain": [1.5, 0.7, 0.5, 0.75, 0.3],
+	"food": [0.6, 0.35, 0.3, 0.55, 0.4],
+}
+const FOODS: Array[String] = ["cabbage", "carrot", "daikon", "eggplant", "tomato", "sweetpotato", "mochi", "dango", "sweet",
+	"tea", "cup", "fruit", "calyx", "leaf", "bloom", "head", "tops", "root"]
+
+
+## The detail family of a solid surface, by its material's base name.
+static func family_of(base: String, grain: bool) -> String:
+	var n: String = base.to_lower()
+	for k: String in ["tile", "ridge", "oni", "hisashi", "slate", "kawara"]:
+		if n.contains(k):
+			return "tile"
+	for k: String in ["shoji", "interior", "paper", "andon", "lantern"]:
+		if n.contains(k):
+			return "paper"
+	for k: String in ["plaster", "gable", "upperbody", "clay"]:
+		if n.contains(k):
+			return "plaster"
+	for k: String in ["stone", "footing", "rock", "pebble", "cobble"]:
+		if n.contains(k):
+			return "stone"
+	for k: String in ["straw", "thatch", "basket", "zaru", "sheaf", "tawara", "hay", "burlap", "rope"]:
+		if n.contains(k):
+			return "straw"
+	for k: String in FOODS:
+		if n.contains(k):
+			return "food"
+	if grain:
+		return "wood"
+	for k: String in ["wood", "plank", "post", "beam", "shingle", "board", "barge", "rafter", "soffit", "counter", "deck",
+			"floor", "porch", "rail", "log", "bamboo", "crate", "barrel", "step", "bench", "cart", "wheel"]:
+		if n.contains(k):
+			return "wood"
+	return "plain"
+
+
+static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
+	var fam: String = family_of(look.base, look.grain)
+	var f: Array = FAMILIES[fam]
+	var material := ShaderMaterial.new()
+	material.resource_name = "Soft_" + look.base
+	material.shader = SOFT_SHADER
+	material.set_shader_parameter(&"albedo", colour)
+	var tex: String = "plain" if fam == "food" else fam
+	material.set_shader_parameter(&"detail_map", load(DETAIL_DIR + tex + "_detail.png"))
+	material.set_shader_parameter(&"detail_normal", load(DETAIL_DIR + tex + "_normal.png"))
+	material.set_shader_parameter(&"detail_size", f[0])
+	material.set_shader_parameter(&"detail_strength", f[1])
+	material.set_shader_parameter(&"bump_strength", f[2])
+	material.set_shader_parameter(&"roughness_value", f[3])
+	material.set_shader_parameter(&"specular_value", f[4])
+	if fam == "food" or fam == "paper":
+		material.set_shader_parameter(&"foot_amount", 0.0)
+	if look.glow:
+		material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT * (1.8 if fam == "paper" else 1.3))
+	return material
+
 
 ## A model's look, by material name: flags and the base name.
 class Look extends RefCounted:
@@ -95,7 +166,9 @@ static func parse(material_name: String) -> Look:
 
 ## Replaces every material under `root`. Returns the world positions of
 ## glowing parts (where lantern lights go).
-static func apply(root: Node) -> Array[Vector3]:
+static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
+	var was: bool = soft_world
+	soft_world = soft_world and allow_soft  # (characters and item icons keep the toon look: D115)
 	var glows: Array[Vector3] = []
 	for node: Node in [root] + root.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
@@ -119,6 +192,7 @@ static func apply(root: Node) -> Array[Vector3]:
 				glows.append(mesh_instance.global_transform * aabb.get_center())
 		if parsed > 0 and not casts_shadow:
 			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	soft_world = was
 	return glows
 
 
@@ -129,10 +203,15 @@ static func material_for(look: Look, source: Material) -> Material:
 	if source is BaseMaterial3D:
 		colour = (source as BaseMaterial3D).albedo_color
 		texture = (source as BaseMaterial3D).albedo_texture
-	var key: String = "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s%s%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.soft, colour.to_html(),
+	var key: String = ("soft|" if soft_world else "") + "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s%s%s" % [look.base, look.grain, look.glow, look.card, look.face, look.pattern, look.soft, colour.to_html(),
 		texture.get_instance_id() if texture != null else 0, int(look.vcol), int(look.bill), int(look.plant)]
 	if _cache.has(key):
 		return _cache[key]
+	if soft_world and look.face.is_empty() and look.card.is_empty() and look.soft.is_empty() and not look.character \
+			and look.pattern.is_empty() and not look.vcol and not look.bill and not look.plant and texture == null:
+		var soft: ShaderMaterial = _soft_material(look, colour)
+		_cache[key] = soft
+		return soft
 	var material := ShaderMaterial.new()
 	material.resource_name = "Toon_" + look.base
 	if not look.face.is_empty():
