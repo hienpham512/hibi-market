@@ -1453,3 +1453,27 @@ bridge, flowers, grasses also need to be redrawn to match the reference."
 - **Bridge:** it picks up the soft materials (wood grain, real light) with no model change.
 
 Screenshots: `docs/screenshots/soft_style/ground_water/`.
+
+## D118 — Soft style, the farm and the hill forest (9 Dec)
+- **The farm's countryside** (`tools/data/farm_base_layout.py` `greenery()`): about 100 trees, bamboo, shrubs
+  (azalea, hydrangea, hedge), cosmos, flower beds and rocks, in clumps.
+  - Dense round the farm's edges, lighter between its parts. Never on a field, a path, the stream, a pen, the
+    orchard or a building.
+  - They're appended after every older piece, so saved field indices don't change. All are decorations.
+- **The hill forest** (`forest_soft.gdshader`, `WorldForest.conifer_cards` / `broadleaf_cards`): in the soft style
+  each tree is a trunk with a crown of leaf cards.
+  - Firs are four tiers of needle cards tipped down and out like branches; broadleaves are 16 leaf-mass cards facing
+    out round a ball.
+  - Each tree keeps its own green, lighter toward the top, under a wrapped soft light. The same MultiMeshes are used,
+    and the farm still runs at 60 fps.
+- **Still water** (`ToonMaterials` family `water`): paddy and basin water are deep, glossy green-teal instead of
+  pale panes.
+- **Rock faces** (`ground.gdshader`, soft): layered dark stone with seams along the strata, cracks, and moss where the
+  face leans back.
+- **Tuning:** the soft grass is darker, the tufts deeper, thatch and straw less glaring, and the reeds come in
+  sparser clumps (1,200 at most).
+- `--soft-farm-demo=<dir> --new-game [--toon-world]` takes the farm on a summer day: wide, fields, the farmhouse
+  yard, the stream and bridges, the hills.
+
+Screenshots: `docs/screenshots/soft_style/farm/`; before/after in `compare/`. The "before" pictures already include
+the new greenery: they compare the look, not the layout.

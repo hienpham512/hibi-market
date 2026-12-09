@@ -1,0 +1,66 @@
+class_name SoftFarmDemo
+extends Playtest
+## The farm in the soft style (D118): run with -- --soft-farm-demo=<dir> --new-game [--toon-world]. A summer day (the
+## season tints the light), every field planted: the whole farm with the hills' forest, the fields among the new
+## greenery, the farmhouse yard, then dusk and night. Pictures; then quits.
+
+func run(on: Places, to_folder: String) -> void:
+	places = on
+	folder = to_folder
+	DirAccess.make_dir_recursive_absolute(folder)
+	clock = FixedUtcClock.new(1781517600)  # (15 June 2026, 10:00 UTC: summer)
+	UtcClock.set_shared(clock)
+	CameraHint.allowed = false
+	var game: GameState = places.game
+	await _wait(1.0)
+	for scene: Node in places.play.get_children():
+		if scene is StoryScene:
+			scene.queue_free()
+	places.hud.visible = false
+	var farm := places.places[&"farm"] as FarmBase
+	if farm.weather != null:
+		farm.weather.forced = Weather.Kind.CLEAR
+		farm.weather._check = 0.0
+	for b: int in MarketRules.LAND_BLOCKS.size():
+		game.farm_land = maxi(game.farm_land, b + 1)
+	var crops: Array[String] = ["daikon", "cabbage", "soybeans", "tea_leaves", "azuki", "wheat", "sweet_potato", "kabocha"]
+	var n: int = 0
+	for i: int in farm.layout.pieces.size():
+		if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD:
+			var item: ItemData = game.items[StringName(crops[n % crops.size()])]
+			game.fields[GamePlay.field_key(i)] = {"crop": crops[n % crops.size()], "planted_at": game.now() - int(item.grow_seconds * [0.3, 0.7, 1.0][n % 3])}
+			n += 1
+	game.notify()
+	farm.remove_meta(&"land_shown")
+	places.play._refresh_land(farm)
+	var tag: String = "before" if not ToonMaterials.soft_world else "after"
+	farm.set_hour(10.5)
+	await _wait(2.0)
+	await _view(farm, Vector3(-4, 0, -2), 1.0, 0)
+	await _wait(1.5)
+	await _shot("f1_farm_wide_%s" % tag)
+	await _fps("the whole farm (%s)" % tag)
+	await _view(farm, Vector3(-20, 0, -4), 0.42, 0)
+	await _wait(1.2)
+	await _shot("f2_fields_%s" % tag)
+	await _view(farm, Vector3(-14, 0, -18), 0.25, 0)
+	await _wait(1.2)
+	await _shot("f3_farmhouse_yard_%s" % tag)
+	await _view(farm, Vector3(14, 0, 2), 0.35, 1)
+	await _wait(1.2)
+	await _shot("f4_stream_bridge_%s" % tag)
+	await _view(farm, Vector3(-12, 0, -30), 1.0, 0)  # (the hills and their forest behind the farm)
+	farm.camera.pitch_offset = -14.0
+	farm.camera.snap()
+	await _wait(1.5)
+	await _shot("f5_hills_forest_%s" % tag)
+	UtcClock.set_shared(null)
+	get_tree().quit()
+
+
+func _fps(where: String) -> void:
+	var frames: int = Engine.get_frames_drawn()
+	var t0: int = Time.get_ticks_msec()
+	await _wait(3.0)
+	var fps: float = float(Engine.get_frames_drawn() - frames) / (float(Time.get_ticks_msec() - t0) / 1000.0)
+	_log("FPS %s: %.0f (%d draw calls)" % [where, fps, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])

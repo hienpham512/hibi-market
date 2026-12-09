@@ -58,6 +58,7 @@ const FAMILIES: Dictionary[String, Array] = {
 	"paper": [1.0, 0.8, 0.3, 0.9, 0.15],
 	"plain": [1.5, 0.7, 0.5, 0.75, 0.3],
 	"food": [0.6, 0.35, 0.3, 0.55, 0.4],
+	"water": [1.2, 0.3, 0.25, 0.08, 0.7],
 }
 const FOODS: Array[String] = ["cabbage", "carrot", "daikon", "eggplant", "tomato", "sweetpotato", "mochi", "dango", "sweet",
 	"tea", "cup", "fruit", "calyx", "leaf", "bloom", "head", "tops", "root"]
@@ -84,6 +85,9 @@ static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -
 ## The detail family of a solid surface, by its material's base name.
 static func family_of(base: String, grain: bool) -> String:
 	var n: String = base.to_lower()
+	for k: String in ["water", "pond", "basin"]:
+		if n.contains(k):
+			return "water"
 	for k: String in ["tile", "ridge", "oni", "hisashi", "slate", "kawara"]:
 		if n.contains(k):
 			return "tile"
@@ -117,8 +121,9 @@ static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.resource_name = "Soft_" + look.base
 	material.shader = SOFT_SHADER
-	material.set_shader_parameter(&"albedo", colour)
-	var tex: String = "plain" if fam == "food" else fam
+	var grade: Color = Color(0.84, 0.8, 0.74) if fam == "straw" else (Color(0.42, 0.55, 0.52) if fam == "water" else Color.WHITE)  # (thatch: less glaring; still water: deep and glossy)
+	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
+	var tex: String = "plain" if fam == "food" or fam == "water" else fam
 	material.set_shader_parameter(&"detail_map", load(DETAIL_DIR + tex + "_detail.png"))
 	material.set_shader_parameter(&"detail_normal", load(DETAIL_DIR + tex + "_normal.png"))
 	material.set_shader_parameter(&"detail_size", f[0])
@@ -126,7 +131,7 @@ static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	material.set_shader_parameter(&"bump_strength", f[2])
 	material.set_shader_parameter(&"roughness_value", f[3])
 	material.set_shader_parameter(&"specular_value", f[4])
-	if fam == "food" or fam == "paper":
+	if fam == "food" or fam == "paper" or fam == "water":
 		material.set_shader_parameter(&"foot_amount", 0.0)
 	if look.glow:
 		material.set_shader_parameter(&"glow_amount", GLOW_AMOUNT * (1.8 if fam == "paper" else 1.3))

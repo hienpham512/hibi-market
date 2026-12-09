@@ -446,8 +446,8 @@ func _build_grass() -> void:
 	material.shader = GRASS_SHADER
 	material.set_shader_parameter(&"tuft", tuft)
 	if ToonMaterials.soft_world:  # (deeper tufts to sit in the soft ground: D115)
-		material.set_shader_parameter(&"tint_a", Color(0.95, 0.95, 0.9))
-		material.set_shader_parameter(&"tint_b", Color(0.75, 0.8, 0.7))
+		material.set_shader_parameter(&"tint_a", Color(0.78, 0.8, 0.68))
+		material.set_shader_parameter(&"tint_b", Color(0.58, 0.64, 0.52))
 	var mesh := _crossed_quads(Vector2(0.42, 0.3))
 	mesh.surface_set_material(0, material)
 	var multimesh := MultiMesh.new()
@@ -492,14 +492,14 @@ func _build_shore(area: Rect2, no_grass: Array[Rect2]) -> void:
 	var reeds: Array[Transform3D] = []
 	var stones: Array[Transform3D] = []
 	var tries: int = 0
-	while (reeds.size() < 2600 or stones.size() < 500) and tries < 200000:
+	while (reeds.size() < 1200 or stones.size() < 400) and tries < 200000:
 		tries += 1
 		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 		var y: float = terrain.height(p.x, p.y)
 		if y < WATER_LEVEL - 0.12 or y > WATER_LEVEL + 0.4 or no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
 			continue
-		if rng.randf() < 0.82 and reeds.size() < 2600:
-			for k: int in rng.randi_range(2, 5):  # (a clump)
+		if rng.randf() < 0.3 and reeds.size() < 1200:
+			for k: int in rng.randi_range(2, 4):  # (a clump, with gaps between clumps)
 				var q: Vector2 = p + Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.35, 0.35))
 				var sc: float = rng.randf_range(0.8, 1.4)
 				var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(1.6, 2.6), sc))

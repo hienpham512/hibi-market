@@ -150,9 +150,9 @@ void fragment() {
 	grass *= painted_variation(p, 0.05, 1.3);
 	if (soft) {  // (deep olive and yellow-green, darker in hollows, fine blades, clover and tiny wild flowers)
 		grass = mix(vec3(0.15, 0.25, 0.12), vec3(0.34, 0.43, 0.18), smoothstep(0.25, 0.8, patches));
-		grass = mix(grass, vec3(0.46, 0.48, 0.20), smoothstep(0.62, 0.9, fbm(p * 1.7)) * 0.4);
+		grass = mix(grass, vec3(0.40, 0.44, 0.19), smoothstep(0.62, 0.9, fbm(p * 1.7)) * 0.35);
 		grass = mix(grass, vec3(0.22, 0.34, 0.16), smoothstep(0.55, 0.8, fbm(p * 3.1 + 11.0)) * 0.5);  // (clover)
-		grass *= 0.78 + 0.34 * fbm(p * 9.0);
+		grass *= (0.78 + 0.34 * fbm(p * 9.0)) * 0.74;
 		vec3 fl = cells(p.xz * 5.0);
 		float bloom = step(0.86, fl.z) * (1.0 - smoothstep(0.04, 0.07, fl.x)) * smoothstep(0.45, 0.6, fbm(p * 0.5));
 		vec3 petal = fl.z > 0.95 ? vec3(0.95, 0.92, 0.84) : (fl.z > 0.9 ? vec3(0.95, 0.80, 0.36) : vec3(0.86, 0.62, 0.74));
@@ -209,7 +209,14 @@ void fragment() {
 		colour = mix(colour, peak * painted_variation(p, 0.05, 0.5), smoothstep(26.0, 45.0, h + wobble * 10.0));
 		// steep slopes: rock
 		float steep = smoothstep(0.62, 0.45, world_normal.y + wobble * 0.15);
-		colour = mix(colour, mix(rock, rock_warm, fbm(p * 0.3)) * painted_variation(p, 0.05, 2.0), steep);
+		vec3 rock_c = mix(rock, rock_warm, fbm(p * 0.3)) * painted_variation(p, 0.05, 2.0);
+		if (soft) {  // (layered stone: dark seams along the strata, cracks, moss where it leans back)
+			float strata = 0.5 + 0.5 * sin(p.y * 2.6 + fbm(p * 0.8) * 5.0);
+			float crack = smoothstep(0.62, 0.7, fbm(p * vec3(2.5, 0.6, 2.5)));
+			rock_c = mix(vec3(0.24, 0.25, 0.23), vec3(0.38, 0.37, 0.33), fbm(p * 1.3)) * (0.78 + 0.25 * strata) * (1.0 - 0.35 * crack);
+			rock_c = mix(rock_c, vec3(0.24, 0.32, 0.18), smoothstep(0.55, 0.75, world_normal.y + (fbm(p * 2.0) - 0.5) * 0.5) * 0.7);
+		}
+		colour = mix(colour, rock_c, steep);
 		// the shore: pale sand just above the water, wet sand below it
 		float beach = soft ? 1.0 - smoothstep(water_level + 0.08, water_level + 0.3, h + wobble * 0.4)
 			: 1.0 - smoothstep(water_level + 0.35, water_level + 0.9, h + wobble);

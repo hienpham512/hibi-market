@@ -139,6 +139,63 @@ PIECES += [
 ]
 PIECES = [p for p in PIECES if os.path.exists(p[0].replace("res://", ""))]
 
+
+def greenery():
+    """The soft style's countryside (D118, the owner: "the farm too: make it match the reference"): trees, bamboo,
+    shrubs, flowers and rocks in clumps around the farm's edges and between its parts, never on a field, a path, the
+    stream, a pen or a building. Last in the list, so every older piece keeps its index (saves use them)."""
+    import random
+    rnd = random.Random(118)
+    busy = [(w[2], w[3], 5.2) for w in WORKSHOPS]
+    for path, kind, x, z, _ in PIECES:
+        r = {"FIELD": 2.6, "PADDY": 2.6, "ORCHARD": 2.6, "TREE": 2.4, "FISHING": 2.0}.get(kind, 1.2 if "fence" in path else 2.0)
+        if "farmhouse" in path or "kura" in path or "bridge" in path:
+            r = 6.0
+        busy.append((x, z, r))
+    rects = [(fx0 - 0.8, fz0 - 0.8, fx1 + 0.8, fz1 + 0.8), (COOP_PEN[0] - 1, COOP_PEN[1] - 5, COOP_PEN[0] + COOP_PEN[2] + 1, COOP_PEN[1] + COOP_PEN[3] + 1),
+             (BARN_PEN[0] - 1, BARN_PEN[1] - 5, BARN_PEN[0] + BARN_PEN[2] + 1, BARN_PEN[1] + BARN_PEN[3] + 1), (STREAM_X - 3.4, -32.0, STREAM_X + 3.4, 30.0),
+             (STREET[0], STREET[1] - 1.8, STREET[0] + STREET[2], STREET[1] + STREET[3] + 1.8), (3.0, -11.0, 10.5, 3.5), (-38.0, -27.0, -23.0, -16.0)]
+    points, links = walk_network()
+
+    def near_path(x, z):
+        for a, b in links:
+            (ax, az), (bx, bz) = points[a], points[b]
+            dx, dz = bx - ax, bz - az
+            t = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / max(dx * dx + dz * dz, 1e-6)))
+            if math.dist((x, z), (ax + t * dx, az + t * dz)) < 2.0:
+                return True
+        return False
+    trees = ["tree_small_round_a", "tree_maple_a", "tree_persimmon_a", "tree_plum_a", "tree_pine_a", "tree_ginkgo_a", "tree_sakura_a"]
+    bushes = ["azalea_bush_a", "hydrangea_bush_a", "hedge_box_a", "azalea_bush_a", "hydrangea_bush_a"]
+    out = []
+    x0, z0, w, d = FLAT
+    z = z0 + 1.0
+    while z < z0 + d - 1.0:
+        x = x0 + 1.0
+        while x < x0 + w - 1.0:
+            px, pz = x + rnd.uniform(-0.9, 0.9), z + rnd.uniform(-0.9, 0.9)
+            x += 2.0
+            edge = min(px - x0, x0 + w - px, pz - z0, z0 + d - pz)
+            if any(a <= px <= c and b <= pz <= dd for a, b, c, dd in rects) or near_path(px, pz):
+                continue
+            if any(math.dist((px, pz), (bx, bz)) < br + 0.8 for bx, bz, br in busy + [(o[2], o[3], 0.9) for o in out]):
+                continue
+            clump = 0.5 + 0.5 * math.sin(px * 0.37 + 1.3) * math.cos(pz * 0.29 - 0.4)
+            chance = (1.0 if edge < 8 else 0.75) * (0.55 + 0.75 * clump)
+            if rnd.random() > chance:
+                continue
+            roll = rnd.random()
+            if edge < 7:
+                m = rnd.choice(trees) if roll < 0.42 else ("nature_bamboo_a" if roll < 0.55 else (rnd.choice(bushes) if roll < 0.85 else
+                    ("nature_rocks_a" if roll < 0.93 else "farm_cosmos")))
+            else:
+                m = rnd.choice(bushes) if roll < 0.45 else ("farm_cosmos" if roll < 0.68 else (rnd.choice(trees) if roll < 0.8 else
+                    ("nature_rocks_a" if roll < 0.9 else "flowerbed_a")))
+            out.append((W + m + ".glb", "DECORATION", round(px, 2), round(pz, 2), round(rnd.uniform(0, 360), 1)))
+        z += 2.0
+    return [o for o in out if os.path.exists(o[0].replace("res://", ""))]
+
+
 KINDS = {"DECORATION": 0, "BENCH": 1, "RAILING": 2, "LANTERN": 3, "GATE": 4, "TREE": 5, "FIELD": 6, "PADDY": 7, "WHEEL": 8,
          "ORCHARD": 9, "GATHER": 10, "FISHING": 11}
 STREET = (-38.0, 18.0, 76.0, 2.2)  # the lower lane toward the market
@@ -216,6 +273,8 @@ bounds = Rect2(-46, -36, 92, 70)
 
 
 def main():
+    global PIECES
+    PIECES = PIECES + greenery()  # (after every older piece: their indices stay)
     paths = []
     for w in WORKSHOPS:
         for m in w[6]:

@@ -5,6 +5,10 @@ extends Node3D
 ## thinning toward the playable flats, never in the water or on cliffs; each tree its own green.
 
 const SHADER: Shader = preload("res://src/world/terrain/forest.gdshader")
+## The soft style's forest (D118): crowns of leaf cards.
+const SOFT_SHADER: Shader = preload("res://src/world/terrain/forest_soft.gdshader")
+const NEEDLES: String = "res://assets/textures/cards/needleclump_a.png"
+const LEAVES: String = "res://assets/textures/cards/leafclump_a_soft.png"
 const GREENS: Array[Color] = [Color(0.24, 0.46, 0.28), Color(0.32, 0.54, 0.30), Color(0.20, 0.40, 0.28),
 	Color(0.38, 0.58, 0.30), Color(0.26, 0.44, 0.34)]
 
@@ -46,14 +50,20 @@ func grow(terrain: WorldTerrain, water_level: float) -> void:
 		else:
 			broad.append(t)
 			broad_colours.append(colour.lightened(0.05))
-	_add("Conifers", conifer_mesh(), conifers, conifer_colours)
-	_add("Broadleaves", broadleaf_mesh(), broad, broad_colours)
+	if ToonMaterials.soft_world:
+		_add("Conifers", conifer_cards(), conifers, conifer_colours, NEEDLES)
+		_add("Broadleaves", broadleaf_cards(), broad, broad_colours, LEAVES)
+	else:
+		_add("Conifers", conifer_mesh(), conifers, conifer_colours)
+		_add("Broadleaves", broadleaf_mesh(), broad, broad_colours)
 
 
-func _add(node_name: String, mesh: Mesh, at: Array[Transform3D], colours: Array[Color]) -> void:
+func _add(node_name: String, mesh: Mesh, at: Array[Transform3D], colours: Array[Color], leaves: String = "") -> void:
 	var material := ShaderMaterial.new()
-	material.shader = SHADER
+	material.shader = SHADER if leaves.is_empty() else SOFT_SHADER
 	material.set_shader_parameter(&"soft", ToonMaterials.soft_world)  # (the soft style: D116)
+	if not leaves.is_empty():
+		material.set_shader_parameter(&"leaves", load(leaves))
 	mesh.surface_set_material(0, material)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -128,3 +138,67 @@ static func _blob(st: SurfaceTool, c: Vector3, r: Vector3, v0: float, v1: float)
 			for idx: int in [0, 1, 2, 0, 2, 3]:
 				st.set_uv(Vector2(0, lerpf(v0, v1, (q[idx].y - c.y + r.y) / (2.0 * r.y))))
 				st.add_vertex(q[idx])
+
+
+## The soft style's conifer (D118): a trunk and four tiers of needle cards, each a ring of cards tipped down and out
+## like a fir's branches, smaller toward the top, and one card standing at the tip.
+static func conifer_cards() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_trunk(st, 1.4, 0.2)
+	var tiers: Array[Vector3] = [Vector3(1.2, 1.75, 7), Vector3(2.2, 1.45, 7), Vector3(3.1, 1.1, 6), Vector3(3.9, 0.75, 5)]
+	for i: int in tiers.size():
+		var t: Vector3 = tiers[i]
+		for k: int in int(t.z):
+			var a: float = TAU * (k + 0.5 * i) / t.z
+			var out := Vector3(cos(a), 0, sin(a))
+			var centre := Vector3(0, t.x, 0) + out * t.y * 0.45
+			_card(st, centre, out.cross(Vector3.UP).normalized(), (Vector3.UP * 0.8 - out * 0.6).normalized(), t.y * 1.25, t.x / 4.6)
+	_card(st, Vector3(0, 4.5, 0), Vector3.RIGHT, Vector3.UP, 0.9, 1.0)
+	_card(st, Vector3(0, 4.5, 0), Vector3.BACK, Vector3.UP, 0.9, 1.0)
+	st.generate_normals()
+	return st.commit()
+
+
+## The soft style's broadleaf (D118): a trunk and a round crown of leaf-mass cards facing out all round it.
+static func broadleaf_cards() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_trunk(st, 1.8, 0.18)
+	var n: int = 16
+	for k: int in n:  # (a Fibonacci spread over the crown, cards facing out)
+		var y: float = 1.0 - 2.0 * (k + 0.5) / n
+		var r: float = sqrt(1.0 - y * y)
+		var a: float = k * 2.39996
+		var out := Vector3(cos(a) * r, y * 0.8, sin(a) * r).normalized()
+		var centre := Vector3(0, 2.7, 0) + Vector3(out.x * 1.25, out.y * 1.0, out.z * 1.25)
+		var side: Vector3 = out.cross(Vector3.UP).normalized() if absf(out.y) < 0.95 else Vector3.RIGHT
+		var up: Vector3 = side.cross(out).normalized()
+		_card(st, centre, side, up, 1.6, clampf((centre.y - 1.2) / 2.8, 0.0, 1.0))
+	st.generate_normals()
+	return st.commit()
+
+
+static func _trunk(st: SurfaceTool, height: float, r: float) -> void:
+	for i: int in 5:
+		var a0: float = TAU * i / 5.0
+		var a1: float = TAU * (i + 1) / 5.0
+		var b0 := Vector3(cos(a0) * r, 0, sin(a0) * r)
+		var b1 := Vector3(cos(a1) * r, 0, sin(a1) * r)
+		var t0 := Vector3(cos(a0) * r * 0.6, height, sin(a0) * r * 0.6)
+		var t1 := Vector3(cos(a1) * r * 0.6, height, sin(a1) * r * 0.6)
+		for p: Vector3 in [b0, b1, t1, b0, t1, t0]:
+			st.set_uv(Vector2.ZERO)
+			st.set_uv2(Vector2(p.y / 5.0, 0.0))
+			st.add_vertex(p)
+
+
+## One leaf card: a square of `size` at `centre`, spanned by `side` and `up`; `height` (0..1) for the crown's light.
+static func _card(st: SurfaceTool, centre: Vector3, side: Vector3, up: Vector3, size: float, height: float) -> void:
+	var h: float = size * 0.5
+	var corners: Array[Vector3] = [centre - side * h - up * h, centre + side * h - up * h, centre + side * h + up * h, centre - side * h + up * h]
+	var uvs: Array[Vector2] = [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]
+	for idx: int in [0, 1, 2, 0, 2, 3]:
+		st.set_uv(uvs[idx])
+		st.set_uv2(Vector2(height, 1.0))
+		st.add_vertex(corners[idx])
