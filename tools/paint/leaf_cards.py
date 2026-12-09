@@ -251,6 +251,61 @@ def _fine_clump(name, seed, count, size_range, rim=0.40, blossoms=0):
     print("wrote", name)
 
 
+def _anime_clump(name, seed, count=560, size_range=(0.065, 0.105), rim=0.40):
+    """D158, the owner's anime tree reference: a leaf clump that reads as a lit ball. Medium pointed leaves with crisp
+    tips round a ragged outline; each leaf's brightness set by where it sits on the ball (sunny upper-left, deep
+    lower-right, a soft step between, like cel light); a darker, slightly larger copy under each leaf for the gap
+    between them; a few bright little leaves on the lit rim (the painted highlights)."""
+    rnd = random.Random(seed)
+    S = 1024
+    val = Image.new("L", (S, S), 0)
+    alpha = Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    radius = _ragged_radius(rnd)
+    sun = (-0.62, -0.78)  # (image coords: up and to the left)
+    core = [(S / 2 + math.cos(q * math.tau / 64) * rim * 0.82 * radius(q * math.tau / 64) * S,
+             S / 2 + math.sin(q * math.tau / 64) * rim * 0.82 * radius(q * math.tau / 64) * S * 0.94) for q in range(64)]
+    dv.polygon(core, fill=int(255 * 0.5))  # (a solid core under the leaves: no holes through the clump)
+    da.polygon(core, fill=255)
+    leaves = []
+    for _ in range(count):
+        a = rnd.uniform(0, 2 * math.pi)
+        rr = math.sqrt(rnd.random()) ** 0.7
+        r = rim * radius(a) * rr
+        mx, my = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.94
+        out = math.atan2(my - S / 2, mx - S / 2) if r > 0.04 else rnd.uniform(0, 2 * math.pi)
+        ang = out + rnd.uniform(-0.7, 0.7) + 0.2 * math.cos(out)
+        L = S * rnd.uniform(*size_range)
+        nx, ny = math.cos(a) * rr, math.sin(a) * rr
+        d = nx * sun[0] + ny * sun[1]  # (-1 .. 1: where it faces)
+        t = max(0.0, min(1.0, (d + 0.15) / 0.7))
+        cel = t * t * (3 - 2 * t)
+        light = 0.5 + 0.48 * cel + rnd.uniform(-0.04, 0.04) - 0.08 * (1 - rr)
+        leaves.append((r, mx - math.cos(ang) * L * 0.45, my - math.sin(ang) * L * 0.45, L, L * rnd.uniform(0.44, 0.56), ang, light))
+    leaves.sort(key=lambda e: -e[0] + 0.12 * (e[2] / S))  # (rim first; the middle and the top in front)
+    for (_, x, y, L, W, ang, light) in leaves:
+        dv.polygon(leaf_poly(x, y, L * 1.1, W * 1.22, ang, 8), fill=int(255 * max(0.0, light * 0.82)))  # (a soft gap, not an ink line)
+        da.polygon(leaf_poly(x, y, L * 1.1, W * 1.22, ang, 8), fill=255)
+        dv.polygon(leaf_poly(x, y, L, W, ang, 8), fill=int(255 * min(1.0, light)))
+        half = leaf_poly(x, y, L, W, ang, 8)[: 9]
+        dv.polygon(half + [(x, y)], fill=int(255 * min(1.0, light * 1.07)))
+    for _ in range(26):  # (the painted highlights: small bright leaves on the lit rim)
+        a = math.atan2(sun[1], sun[0]) + rnd.uniform(-0.9, 0.9)
+        r = rim * radius(a) * rnd.uniform(0.55, 0.95)
+        mx, my = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.94
+        L = S * rnd.uniform(0.035, 0.055)
+        ang = a + rnd.uniform(-0.8, 0.8)
+        dv.polygon(leaf_poly(mx, my, L, L * 0.5, ang, 6), fill=255)
+        da.polygon(leaf_poly(mx, my, L, L * 0.5, ang, 6), fill=255)
+    v = np.asarray(val, dtype=np.float32) / 255.0
+    al = np.asarray(alpha, dtype=np.float32) / 255.0
+    rgb = np.stack([v, v * 0.99, v * 0.95], -1)
+    img = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -341,7 +396,7 @@ def flower_bush_soft(name, seed, petals, floret=0.018, count=120):
 
 def soft_cards():
     """The soft style's cards (D116): used instead of the painted ones when ToonMaterials.soft_world is on."""
-    _fine_clump("leafclump_a_soft", 21, 700, (0.045, 0.07))
+    _anime_clump("leafclump_a_soft", 21)  # (D158: the anime tree reference's lit leaf ball; was _fine_clump's 700 tiny leaves)
     _fine_clump("blossomclump_a_soft", 22, 260, (0.04, 0.06), blossoms=110)
     bamboo_soft()
     grass_soft()
@@ -352,6 +407,9 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--anime" in sys.argv:
+        _anime_clump("leafclump_a_soft", 21)
+        raise SystemExit
     if "--soft" in sys.argv:
         soft_cards()
         raise SystemExit

@@ -2077,3 +2077,17 @@ with dark gaps, deep greens with yellow light only on the sunny tops, a slender 
   - Small clumps get a lighter core (an icosphere of level 1), so the keyaki stays within its 6,000-triangle budget.
 - Built with `PYTHONHASHSEED=0` so the sparkle is the same on every build.
 - Screenshot: `docs/screenshots/trees/trees_clustered.jpg`.
+
+## D158 — The trees' leaves painted like the anime tree reference (9 Dec)
+The owner: "build the tree" (our own, toward the stylized anime tree pack they showed; the pack itself is paid and
+marked NoAI, so it is never downloaded or used).
+- `tools/paint/leaf_cards.py` `_anime_clump` paints the soft style's leaf card (`leafclump_a_soft`) as a lit leaf
+  ball:
+  - A solid core, then 560 medium pointed leaves with crisp tips round a ragged outline.
+  - Each leaf is lit by where it sits on the ball: sunny upper-left, deep lower-right, a soft cel step between.
+  - A slightly darker copy under each leaf makes the gap between leaves (not an ink line).
+  - A few small bright leaves on the lit rim are the painted highlights.
+  - It replaces the 700 tiny leaves (D116) that read as fuzz.
+- Every tree using leaf clumps changes; the models are unchanged.
+- Repaint with `python3 tools/paint/leaf_cards.py --anime`.
+- Screenshot: `docs/screenshots/trees/trees_anime_leaves.jpg`.
