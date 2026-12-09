@@ -107,6 +107,14 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
         for j in range(2):
             bm.faces.new([top[i][j], top[i][j + 1], top[i + 1][j + 1], top[i + 1][j]])
             bm.faces.new([bot[i][j], bot[i + 1][j], bot[i + 1][j + 1], bot[i][j + 1]])
+    crease = []  # (D150, the owner's reference: a crisp fold along the midrib, one half lit, one in shade)
+    for rows in (top, bot):
+        for i in range(len(rows) - 1):
+            e = bm.edges.get([rows[i][1], rows[i + 1][1]])
+            if e is not None:
+                crease.append(e)
+    for e in crease:
+        e.smooth = False
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces:
@@ -213,9 +221,17 @@ def cabbage(st, rnd):
     if st == 0:
         return sprout(rnd, rgb(176, 214, 120))
     mound(0.24)
-    outer = (5, 7, 8)[st - 1]
-    size = (0.17, 0.24, 0.27)[st - 1]
-    rosette("CabbageOuter", rnd, outer, size, size * 0.85, 1.05, bend=0.55, round_tip=0.42, colours=(G_BACK, G_MID))
+    outer = (6, 9, 11)[st - 1]
+    size = (0.17, 0.24, 0.28)[st - 1]
+    for i in range(outer):  # (the outer leaves spread wide, cupped up at their edges, D150)
+        yaw = i * math.tau / outer + rnd.uniform(-0.2, 0.2)
+        leaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.2 + rnd.uniform(-0.1, 0.1), size * rnd.uniform(0.9, 1.05), size * 0.95,
+             (G_BACK, G_MID, G_FRONT)[i % 3], bend=0.12, fold=0.5, round_tip=0.45)
+    if st >= 2:  # a second ring, more upright, round the head
+        for i in range(outer - 4):
+            yaw = (i + 0.5) * math.tau / (outer - 4)
+            leaf(f"CabbageInner{i}", (0, 0, 0.04), yaw, 0.85, size * 0.62, size * 0.75, (G_MID, G_FRONT)[i % 2], bend=0.1, fold=0.55,
+                 round_tip=0.5)
     if st >= 2:  # the round head, pale, wrapped in its inner leaves
         hr = 0.08 if st == 2 else 0.13
         pale = rgb(196, 226, 150)
@@ -318,11 +334,15 @@ def wheat(st, rnd):
         stem(f"WheatStalk{i}", foot, top, 0.009, 0.007, stalk)
         if st >= 2:  # a plump head of stacked round grains
             lean = (top - foot).normalized()
-            for g in range(3):
+            for g in range(5):  # (D150: a head of pointed kernels, alternating, each with its whisker)
                 for s2 in (-1, 1):
-                    side = Vector((-math.sin(a), math.cos(a), 0)) * s2 * 0.022
-                    fruit(f"Grain{i}_{g}_{s2}", tuple(top + side + lean * (0.026 + g * 0.042)), 0.03, head, 1.2)
-            fruit(f"HeadTip{i}", tuple(top + lean * 0.16), 0.026, head, 1.3)
+                    side = Vector((-math.sin(a), math.cos(a), 0)) * s2 * 0.018
+                    at = top + side + lean * (0.02 + g * 0.03 + (0.015 if s2 > 0 else 0.0))
+                    o = k.blob(f"Kernel{i}_{g}_{s2}", (0.026, 0.02, 0.044), tuple(at), _mat(), rot=(0, s2 * 0.45, a), subdiv=1)
+                    part(o, head)
+                    if st == 3:
+                        stem(f"Awn{i}_{g}_{s2}", tuple(at), tuple(at + lean * 0.06 + side * 1.6), 0.0015, 0.001, rgb(230, 196, 104), verts=3, curve=False)
+            fruit(f"HeadTip{i}", tuple(top + lean * 0.18), 0.02, head, 1.4)
 
 
 def strawberry(st, rnd):
@@ -414,16 +434,41 @@ def _squash(name, r, colour, ribs=8, stripe=None):
     stem(name + "Stem", (0, 0, r * 1.2), (0.02, 0.01, r * 1.42), 0.022, 0.016, rgb(150, 128, 76))
 
 
+def tendril(name, at, r, turns, colour=rgb(140, 176, 80)):
+    """A curling tendril: a little spiral of thin stem."""
+    pts = []
+    for q in range(10):
+        t = q / 9
+        a = t * turns * math.tau
+        rr = r * (1 - 0.6 * t)
+        pts.append(Vector((at[0] + math.cos(a) * rr, at[1] + math.sin(a) * rr, at[2] + t * r * 1.2)))
+    for q in range(len(pts) - 1):
+        stem(f"{name}{q}", tuple(pts[q]), tuple(pts[q + 1]), 0.0026, 0.0022, colour, verts=4, curve=False)
+
+
 def kabocha(st, rnd):
+    """A kabocha vine (D150, the owner's reference): three vines trailing over the soil, big round lobed leaves on
+    stalks along them, curling tendrils; a squat ribbed squash with its stem when it grows."""
     if st == 0:
         return sprout(rnd)
-    mound(0.28)
-    n = (3, 5, 6)[st - 1]
     lobed = ((0.0, 0.1), (0.2, 0.55), (0.45, 0.7), (0.7, 0.6), (0.9, 0.3), (1.0, 0.0))
-    for i in range(n):  # broad vine leaves
-        yaw = i * math.tau / n + rnd.uniform(-0.2, 0.2)
-        ln = (0.15, 0.2, 0.22)[st - 1]
-        leaf(f"VineLeaf{i}", (0, 0, 0.03), yaw, 1.05, ln, ln * 0.95, GREENS[[0, 1, 2, 1, 0, 2][i % 6]], bend=0.4, round_tip=0.3, prof=lobed)
+    vines = (2, 3, 3)[st - 1]
+    length = (0.16, 0.3, 0.36)[st - 1]
+    for v in range(vines):
+        yaw = v * math.tau / vines + rnd.uniform(-0.3, 0.3)
+        prev = Vector((0, 0, 0.02))
+        for seg in range(3):
+            t = (seg + 1) / 3
+            nxt = Vector((math.cos(yaw + 0.25 * seg) * length * t, math.sin(yaw + 0.25 * seg) * length * t, 0.02))
+            stem(f"Vine{v}_{seg}", tuple(prev), tuple(nxt), 0.006, 0.005, rgb(120, 160, 70), curve=False)
+            ln = (0.1, 0.13, 0.15)[st - 1] * (1.1 - 0.15 * seg)
+            stalk_top = nxt + Vector((0, 0, 0.06))
+            stem(f"LeafStalk{v}_{seg}", tuple(nxt), tuple(stalk_top), 0.004, 0.004, rgb(120, 160, 70), curve=False)
+            leaf(f"VineLeaf{v}_{seg}", tuple(stalk_top), yaw + rnd.uniform(-0.8, 0.8), 1.25, ln, ln * 0.95, GREENS[(v + seg) % 3],
+                 bend=0.2, round_tip=0.32, prof=lobed)
+            if seg == 1 and st >= 2:
+                tendril(f"Tendril{v}", tuple(nxt + Vector((0.02, 0.02, 0.0))), 0.025, 2.2)
+            prev = nxt
     if st >= 2:
         r = 0.07 if st == 2 else 0.15
         col = rgb(170, 206, 102) if st == 2 else rgb(58, 100, 62)
@@ -460,7 +505,8 @@ def finish(height):
             # (D148, depth: the plant's inside and foot in its own shade, its outer and upper leaves in the light; the
             # sun from above-left catches the faces turned to it)
             occl = 0.58 + 0.42 * min(1.0, 0.45 * out + 0.75 * h)
-            sun = 0.82 + 0.3 * max(0.0, n.dot(Vector((-0.4, -0.5, 0.77))))
+            d = n.dot(Vector((-0.4, -0.5, 0.77)))
+            sun = 0.74 + 0.42 * max(0.0, min(1.0, d * 1.4 + 0.25))  # (D150: a clearer lit side and shade side)
             light = occl * sun
             if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip a lighter yellow-green, D141)
                 f = Vector(o["gradient_from"])

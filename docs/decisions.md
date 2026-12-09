@@ -1959,3 +1959,16 @@ The owner: "the crops still don't look good, make them better". Close up, they w
   like Hibi Town's one plant a plot.
 - **Furrows:** low and soft, coloured like the bed.
 - Screenshots: `docs/screenshots/hibi_farm/crops_bigger_depth*.png`.
+
+## D150 — Crop details after the owner's reference (9 Dec)
+The owner: "make the crops look like this, more details" (the same stylized crop sheet, sharper; mood only).
+- **Leaves:** a crisp fold along every leaf's midrib (sharp edges there, smooth elsewhere), so one half catches the
+  light and the other is in shade, as in the reference.
+- **Light:** a clearer lit side and shade side.
+- **Cabbage:** a full rosette of big leaves spread wide and cupped up at their edges, an upright inner ring, the pale
+  head in the middle.
+- **Kabocha:** vines trailing over the soil, big lobed leaves on stalks along them, curling tendrils, the ribbed
+  squash.
+- **Wheat:** heads of alternating pointed kernels, each with a whisker when ripe.
+- About 1,000 triangles a plant on average, at most 6,200.
+- Screenshots: `docs/screenshots/hibi_farm/crops_detail*.png`.
