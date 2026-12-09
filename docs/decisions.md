@@ -1718,3 +1718,11 @@ The owner: "redraw everything like that style". The farmhouse, kura, well, water
   pillow-rounded. Their many tiles, planks and roof courses are left as they were.
 - Rounding every part made them 3–4× heavier (the farmhouse went from about 19k to 95k triangles), against D120's
   lighter game. With frame-only, the farmhouse is 18k, the kura unchanged, the well 2k.
+
+## D134 — The market's shops get chunky frames too (9 Dec)
+`open_shops.py` builds every open-front shop (vegetable, sweets and tea, levels 1–4) inside
+`softened(frame_only=True)`, like the farm's buildings (D133).
+- Posts, beams and rails are thicker and rounded.
+- 12–20% more triangles per shop (the vegetable shop at level 4 went from 22.6k to 26.4k); the test street stays at
+  60 fps by night.
+- Screenshots: `docs/screenshots/soft_style/market_frames/`.

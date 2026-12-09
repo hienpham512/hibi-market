@@ -938,7 +938,8 @@ SHOPS = {f.__name__: f for f in (
 
 
 def build(name):
-    out_id = SHOPS[name]()
+    with wo.softened(frame_only=True):  # (D134: chunky, rounded frames like the farm's: posts, beams, rails)
+        out_id = SHOPS[name]()
     wo.chunky_tile_ends()
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()
