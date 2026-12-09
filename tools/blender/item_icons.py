@@ -130,7 +130,7 @@ def sesame():
 def kabocha():
     for i in range(8):
         a = 2 * math.pi * i / 8
-        k.blob(f"Rib{i}", (0.18, 0.12, 0.2), (math.cos(a) * 0.09, math.sin(a) * 0.09, 0.11), m("Kabocha", (0.30, 0.46, 0.28)),
+        k.blob(f"Rib{i}", (0.18, 0.12, 0.2), (math.cos(a) * 0.09, math.sin(a) * 0.09, 0.11), m("Kabocha", (0.92, 0.50, 0.17)),
                rot=(0, 0, a))
     k.cyl("Stem", 0.025, 0.07, (0, 0, 0.24), m("Stem", (0.56, 0.48, 0.30)), r2=0.018)
 

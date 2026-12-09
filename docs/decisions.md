@@ -1972,3 +1972,32 @@ The owner: "make the crops look like this, more details" (the same stylized crop
 - **Wheat:** heads of alternating pointed kernels, each with a whisker when ripe.
 - About 1,000 triangles a plant on average, at most 6,200.
 - Screenshots: `docs/screenshots/hibi_farm/crops_detail*.png`.
+
+## D151 — Tea, wheat, pumpkin, strawberry and cabbage after the owner's close references (9 Dec)
+The owner sent a close reference for each crop (mood only, in `art_source/ref/mood/d142/`) and said the tea "doesn't
+look like tea at all".
+- **Tea:** a clipped dome of small glossy dark-green oval leaves with pointed tips, set densely over woody twigs. When
+  grown, pale new shoots on top, each two leaves and a bud.
+- **Wheat:** a few thick stalks, each topped by a plump head of overlapping kernel scales (a third of the stalk, no
+  whiskers), long ribbon leaves curving out. Green, then all golden.
+- **Pumpkin:** a big orange, deeply ribbed pumpkin with a thick six-sided stem. A vine arches off the stem with round
+  leaves on stalks and curling tendrils; two more vines trail over the soil.
+  - The kabocha is orange now, like the reference (kabocha is also Japanese for pumpkin). Its item colour and goods
+    picture changed too.
+- **Strawberry:** a low bush of small oval leaflets on thin stalks, cone-shaped red berries with green caps tucked
+  round it.
+- **Cabbage:** round, petal-like outer leaves spread open and cupped at their edges, an inner ring, three inner leaves
+  wrapping a greener head.
+
+## D152 — The crop shows, not the leaves (9 Dec)
+The owner: "every other crop has too much leaf, so it can't show what it is; redraw them".
+- **Soybeans:** a short plant with three trefoils; when ripe, four clusters of big fat pods with their beans showing
+  as bumps.
+- **Azuki:** a small plant with three round leaves; when ripe, a bunch of long brown pods and a heap of shiny red
+  beans at its foot.
+- **Sesame:** a slim upright stem with four long leaves at its foot, bell flowers, then six big ribbed pods up the
+  stem.
+- **Sweet potato:** a few heart leaves on a short vine; when ripe, three big purple-red tubers lying out of the soil.
+- **Strawberry:** fewer leaves, nine bigger berries.
+- About 1,100 triangles a plant on average.
+- Screenshots: `docs/screenshots/hibi_farm/crops_iconic.png`, `crops_refs_four.jpg`, `tea_bush.png`.

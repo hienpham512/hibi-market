@@ -89,6 +89,19 @@ func run(on: Places, to_folder: String) -> void:
 		await _view(farm, Vector3(-27, 0, -7), 0.05, 0)
 		await _wait(1.0)
 		await _shot("k_crops_macro")
+		for i: int in farm.layout.pieces.size():  # (D151: a close look at the tea)
+			if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD and String(game.fields.get(GamePlay.field_key(i), {}).get("crop", "")) == "tea_leaves":
+				await _view(farm, farm.piece_nodes[i].global_position, 0.02, 0)
+				await _wait(1.0)
+				await _shot("k_tea")
+				break
+		for want: String in ["wheat", "kabocha", "strawberry", "cabbage"]:  # (D151: the wheat and the pumpkin close)
+			for i: int in farm.layout.pieces.size():
+				if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD and String(game.fields.get(GamePlay.field_key(i), {}).get("crop", "")) == want:
+					await _view(farm, farm.piece_nodes[i].global_position, 0.02, 0)
+					await _wait(1.0)
+					await _shot("k_" + want)
+					break
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)

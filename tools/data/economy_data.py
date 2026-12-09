@@ -18,7 +18,7 @@ CROPS = [
     ("wheat", "Wheat", 20, (0.92, 0.80, 0.48), 200, 4, 3, False, 4, 7, "vegetable"),
     ("sweet_potato", "Sweet potato", 30, (0.72, 0.36, 0.48), 270, 5, 3, False, 5, 10, "vegetable"),
     ("sesame", "Sesame", 36, (0.95, 0.90, 0.78), 300, 6, 3, False, 6, 12, "vegetable"),
-    ("kabocha", "Kabocha", 46, (0.36, 0.52, 0.30), 360, 8, 3, False, 7, 15, "vegetable"),
+    ("kabocha", "Kabocha", 46, (0.92, 0.50, 0.17), 360, 8, 3, False, 7, 15, "vegetable"),
     ("strawberry", "Strawberries", 58, (0.90, 0.28, 0.30), 420, 10, 3, False, 8, 19, "vegetable"),
 ]
 PRODUCTS = [
