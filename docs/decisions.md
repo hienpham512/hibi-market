@@ -2421,3 +2421,13 @@ The owner: "OK, all good, move on to the next" (buildings and houses after the c
 - **Waiting for the owner:** whether to rebuild the other thatched buildings, then the plaster, wood and tile
   buildings.
 - Screenshots (local only): `docs/screenshots/realistic/farmhouse_front.png`, `farmhouse_back.png`.
+
+## D180 — The realistic thatch on every thatched building (10 Dec)
+The owner on the D179 farmhouse: "looks good, continue".
+- Rebuilt every model built with `straw_roof` (directly, or through `stall_frame` and `house_shell`): all of
+  `world_objects`, `stall_levels`, `town_objects` and `farm_animals`, 157 models. That covers the workshops' houses,
+  the thatched stalls and yatai, the dango shop, the coop and the barn.
+- All buildings already carry the D179 detail textures (wood, plaster, stone, kawara).
+- The trees are untouched (their old builders stay out of "build all", D156).
+- **Cost:** the farm is at 3.72M triangles (measured 49 fps), the street at 2.03M (55 fps).
+- Screenshots (local only): `docs/screenshots/realistic/buildings_*.png`.
