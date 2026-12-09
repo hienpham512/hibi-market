@@ -1588,3 +1588,22 @@ Choices (the owner, by question):
   old-save migration).
 
 Screenshots: `docs/screenshots/factories/`.
+
+**Factory designs (D123, part 2):**
+- Each factory has its own roof at levels 2–3:
+  - Tiles in its own colour: the sweets kitchen slate, the tofu press grey, the grill black, the sushi bench teal,
+    the noodle stall green.
+  - The tea roaster is thatched; the feed mill and the smokehouse have wooden board roofs.
+- Each also has one big signature piece on its right (the side the farm camera sees), which grows with its level.
+  See `workshop_signature` in `tools/blender/world_objects.py`:
+
+  | Factory | Signature |
+  | --- | --- |
+  | Sweets kitchen | a tower of bamboo steamers on a hearth, and a mochi usu with its mallet |
+  | Tea roaster | drying racks of tea leaves, and a tea jar |
+  | Tofu press | a lever press with a stone weight, and barrels |
+  | Feed mill | millstones with a crank, and sacks |
+  | Grill | a charcoal grill with skewers, a smoke hood, a chimney and red lanterns |
+  | Sushi bench | a pole of fish banners |
+  | Noodle stall | a curtain of drying noodles, and a broth cauldron |
+  | Smokehouse | a smoke tower with fish hung before it |
