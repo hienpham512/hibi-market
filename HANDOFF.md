@@ -1,3 +1,14 @@
+> **9 Dec, night (D135–D137, "keep mirroring Hibi Town's farm, even plots, crops, trees"):** on
+> `feature/d123-factories`. Nothing merged or pushed.
+> - **The field (D135):** Hibi Town's 50 small plots, 10 × 5. 13 are open, then land pieces of 6/6/5/10/10 at
+>   150/450/1000/1800/3000 coins and levels 2/4/6/8/10.
+> - **Farming (D136):** till, plant, grow, harvest; after a harvest the plot is bare soil and the hoe tills it. The
+>   farm's tool bar holds the hoe, the sickle, the seeds and the saplings.
+> - **Trees (D137):** yusura and mulberry bushes join the ume, persimmon and mikan trees, on Hibi Town's timers
+>   (30/15 min for trees, 20/10 for bushes).
+>
+> Screenshots: `docs/screenshots/hibi_farm/`. Tests: 237 pass (the one failure is the owner's character models).
+
 > **9 Dec, evening into the night (D114–D133; the owner napping, "keep working, take your own decisions"):** on
 > `feature/d123-factories` (on top of the soft-style work). Nothing merged or pushed.
 > - **Soft style (D114–D122):**
