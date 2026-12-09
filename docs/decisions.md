@@ -1710,3 +1710,11 @@ customers, and drop the extras.
   - **Empty lots** build shops only: no homes (so no residents) and no attractions.
   - **The Books** keep recipes, fish and harvest; the Customer Book tab is hidden.
 - Customers still come to the stalls and buy, with their prices, setups and the day-end record.
+
+## D133 — The farm's buildings get chunky frames too (9 Dec)
+The owner: "redraw everything like that style". The farmhouse, kura, well, water wheel and signpost are built inside
+`softened(frame_only=True)`.
+- Only their frame parts (posts, beams, legs, rails, poles, lintels, braces, stilts, pillars) are thickened and
+  pillow-rounded. Their many tiles, planks and roof courses are left as they were.
+- Rounding every part made them 3–4× heavier (the farmhouse went from about 19k to 95k triangles), against D120's
+  lighter game. With frame-only, the farmhouse is 18k, the kura unchanged, the well 2k.

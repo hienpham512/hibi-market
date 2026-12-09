@@ -828,20 +828,27 @@ def workshop(kind, level):
     return f"ws_{kind}_lv{level}"
 
 
+FRAME_PARTS = ("Post", "Beam", "Leg", "Rail", "Pole", "Lever", "Shaft", "Axle", "Lintel", "Brace", "Stilt", "Pillar")
+
+
 @contextlib.contextmanager
-def softened():
+def softened(frame_only=False):
     """D124 (the owner: "softer, cuter, like the reference"): every box and cylinder built inside is rounded off
     like a pillow (a bevel a fifth of its thinnest side, three segments, smooth), so posts, planks, counters and
     roofs read soft and plump instead of cut."""
     box0, cyl0 = k.box, k.cyl
 
     def box(name, size, loc, material, bevel=0.03, rot=(0, 0, 0), segments=3):
+        if frame_only and not any(t in name for t in FRAME_PARTS):  # (a building: only its frame changes; its many
+            return box0(name, size, loc, material, bevel=bevel, rot=rot, segments=segments)  # tiles stay light: D120)
         size = plump(name, size)
         round_by = min(0.11, 0.22 * min(size))
         return box0(name, size, loc, material, bevel=max(bevel, round_by), rot=rot, segments=max(segments, 3))
 
     def cyl(name, r, depth, loc, material, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0):
-        if r < 0.09 and depth > 5 * r and not any(t in name for t in THIN_KEEP):  # (a pole: a chunky one)
+        if frame_only and not any(t in name for t in FRAME_PARTS):
+            return cyl0(name, r, depth, loc, material, verts=verts, r2=r2, rot=rot, bevel=bevel)
+        if r < 0.09 and depth > 5 * r and not any(t in name for t in THIN_KEEP):
             grow = max(1.0, min(2.2, 0.075 / r))
             r, r2 = r * grow, (r2 * grow if r2 is not None else None)
         round_by = min(0.07, 0.3 * min(r if r2 is None else min(r, max(r2, 0.04)), depth / 2))
@@ -3071,8 +3078,15 @@ def chunky_tile_ends():
             o.scale = (o.scale.x * k.POLE_THICKEN, o.scale.y * k.POLE_THICKEN, o.scale.z)
 
 
+SOFT_BUILDINGS = ("farm_farmhouse", "farm_kura_storehouse", "farm_well", "farm_water_wheel", "farm_signpost")
+
+
 def build(name):
-    out_id = OBJECTS[name]()
+    if name in SOFT_BUILDINGS:  # (D133: the farm's buildings rounded and their frames chunky, like the factories)
+        with softened(frame_only=True):
+            out_id = OBJECTS[name]()
+    else:
+        out_id = OBJECTS[name]()
     chunky_tile_ends()
     import bpy
     tris = 0
