@@ -86,6 +86,9 @@ func run(on: Places, to_folder: String) -> void:
 		game.notify()
 		await _wait(1.5)
 		await _shot("k_crops_ripe")
+		await _view(farm, Vector3(-27, 0, -7), 0.05, 0)
+		await _wait(1.0)
+		await _shot("k_crops_macro")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)

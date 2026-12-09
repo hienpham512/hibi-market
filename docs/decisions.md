@@ -1941,3 +1941,21 @@ The owner: "I like the old temple more, just change the roof colour to red".
 - D147's trees round the temple are taken out of `MarketWorld.STARTING`. `temple_hall_a` stays built but unused.
 - The smaller snow from D147 stays.
 - Screenshot: `docs/screenshots/temple/old_temple_red_roof.png`.
+
+## D149 — Better crops: depth, bigger plants, bushier shapes (9 Dec)
+The owner: "the crops still don't look good, make them better". Close up, they were one flat bright yellow-green
+(plastic), small on big bare plots, and the furrows read like loaves; soybeans and sesame were stacks of blobs.
+- **Depth painted in** (`crop_plants.py` `finish`):
+  - Each plant's inside and foot sit in its own shade (by distance from its stem and by height), while its outer
+    and upper leaves are lit.
+  - Faces turned to the sun (above-left) catch more light.
+  - Each leaf gets its own shade of the green.
+- **Colour:** deeper, fresher greens, (46, 124, 62) to (112, 184, 68). Tips only a little lighter (45%, was 75%).
+- **Shapes:**
+  - Soybeans are a round bush of trefoils on stalks, with fat pods hanging under them.
+  - Sesame is three leafy stems with bells, then fat pods.
+  - Sweet potato leaves are flatter.
+- **On the field:** two big plants a plot (2.1×, set diagonally), not four small ones, so a plot reads at a glance,
+  like Hibi Town's one plant a plot.
+- **Furrows:** low and soft, coloured like the bed.
+- Screenshots: `docs/screenshots/hibi_farm/crops_bigger_depth*.png`.

@@ -2538,7 +2538,7 @@ const CROP_ON_SMALL_PLOT: Vector3 = Vector3(0.62, 0.72, 0.72)
 ## D138, Hibi Town's crop art: each field plot holds four plants painted in its style (tools/paint/crops), standing up to
 ## face the camera, lit by the world's light and casting their own shadows, in its four stages.
 const CROP_ART: String = "res://assets/textures/crops/"
-const CROP_SPOTS: Array[Vector2] = [Vector2(-0.45, -0.3), Vector2(0.45, -0.32), Vector2(-0.43, 0.3), Vector2(0.47, 0.28)]
+const CROP_SPOTS: Array[Vector2] = [Vector2(-0.42, -0.2), Vector2(0.44, 0.22)]  # (D148: two big plants a plot, like Hibi Town's one)
 const CROP_PLANT_HEIGHT: float = 1.75  # (metres for a normal frame; tall crops are 4/3 of it)
 var _crop_tex: Dictionary = {}
 
@@ -2557,7 +2557,7 @@ func _crop_texture(crop: String, stage: int) -> Texture2D:
 ## D139 (the owner: "it looks 2D, make it 3D"): the plot's four plants in 3D (tools/blender/crop_plants.py, the
 ## paintings' four stages modelled: curved thick leaves, round fruit, light painted in), each turned its own way.
 const CROP_3D: String = "res://assets/models/crops3d/"
-const CROP_3D_SCALE: float = 1.45
+const CROP_3D_SCALE: float = 2.1
 var _crop_scenes: Dictionary = {}
 
 

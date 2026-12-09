@@ -31,10 +31,10 @@ def rgb(r, g, b):
 # Hibi Town's crop palette (tools/paint/crops/crops.py)
 # D141 (the owner's reference: stylized low-poly crops): bright yellow-greens, each leaf greener at its stem and
 # yellower at its tip
-G_BACK = rgb(52, 138, 66)     # (D144: fresher, more saturated greens, a little cool in the shade)
-G_MID = rgb(86, 170, 64)
-G_FRONT = rgb(128, 196, 70)
-TIP_YELLOW = rgb(184, 222, 92)
+G_BACK = rgb(46, 124, 62)     # (D148: deeper, fresher greens; the tips only a little lighter)
+G_MID = rgb(74, 156, 62)
+G_FRONT = rgb(112, 184, 68)
+TIP_YELLOW = rgb(168, 212, 88)
 GREENS = (G_BACK, G_MID, G_FRONT)
 STEM = rgb(92, 156, 70)
 EARTH = rgb(176, 122, 82)  # (the plot's own soil: the mound reads as earth heaped round the plant, not a hole)
@@ -42,6 +42,7 @@ WHITE = rgb(255, 253, 246)
 
 PARTS = []  # (object, colour) of the plant being built
 CHUBBY_LEAF = 1.3
+RADIUS = [0.2]  # (the plant being built: its reach, for the shade inside it)
 CHUBBY_STEM = 2.2
 
 
@@ -226,27 +227,28 @@ def cabbage(st, rnd):
 
 
 def soybeans(st, rnd):
+    """A bushy soybean plant (D148): a round bush of trefoil leaves on short stalks from a low stem, lilac flowers,
+    then fat fuzzy pods hanging under the leaves."""
     if st == 0:
         return sprout(rnd)
-    mound(0.18)
-    h = (0.16, 0.28, 0.33)[st - 1]
-    stem("SoyStem", (0, 0, 0.02), (0.01, 0, h), 0.012, 0.008)
-    n = 2 + st * 2
+    h = (0.12, 0.2, 0.24)[st - 1]
+    stem("SoyStem", (0, 0, 0.0), (0.0, 0.0, h * 0.6), 0.012, 0.009)
+    n = (4, 7, 9)[st - 1]
     for j in range(n):
-        z = 0.06 + j * (h - 0.06) / n
         yaw = j * 2.4 + rnd.uniform(-0.2, 0.2)
-        out = Vector((math.cos(yaw), math.sin(yaw), 0)) * 0.05
-        stem(f"SoyStalk{j}", (0, 0, z), (out.x, out.y, z + 0.05), 0.005, 0.004)
-        trefoil(f"SoyLeaf{j}", (out.x, out.y, z + 0.05), yaw, 0.075 + st * 0.008, GREENS[(j + 1) % 3])
+        z = h * (0.45 + 0.55 * (j % 3) / 2)
+        reach = (0.05, 0.08, 0.09)[st - 1]
+        tip = (math.cos(yaw) * reach, math.sin(yaw) * reach, z + 0.03)
+        stem(f"SoyStalk{j}", (0, 0, h * 0.5), tip, 0.006, 0.005)
+        trefoil(f"SoyLeaf{j}", tip, yaw, (0.06, 0.075, 0.08)[st - 1], GREENS[(j + 1) % 3], tilt=1.0)
     if st == 2:
-        for j, (x, y) in enumerate(((-0.04, 0.03), (0.05, -0.02))):
-            flower(f"SoyFlower{j}", (x, y, h * 0.6), 0.018, rgb(232, 190, 236), rgb(250, 230, 120), 4)
-    if st == 3:  # fuzzy pods hanging round the stem
-        for j in range(6):
-            yaw = j * 1.1
-            z = h * (0.3 + 0.1 * (j % 4))
-            o = k.blob(f"SoyPod{j}", (0.035, 0.03, 0.09), (math.cos(yaw) * 0.04, math.sin(yaw) * 0.04, z), _mat(), rot=(0.5, 0, yaw), subdiv=2)
-            part(o, rgb(168, 196, 104))
+        for j, a in enumerate((0.5, 2.6, 4.4)):
+            flower(f"SoyFlower{j}", (math.cos(a) * 0.05, math.sin(a) * 0.05, h * 0.75), 0.014, rgb(214, 170, 230), rgb(250, 230, 120), 4)
+    if st == 3:  # fat fuzzy pods hanging round, under the leaves
+        for j in range(7):
+            yaw = j * 0.9 + 0.3
+            o = k.blob(f"SoyPod{j}", (0.04, 0.032, 0.1), (math.cos(yaw) * 0.08, math.sin(yaw) * 0.08, h * 0.5), _mat(), rot=(0.6, 0, yaw), subdiv=2)
+            part(o, rgb(176, 198, 112))
 
 
 def tea_leaves(st, rnd):
@@ -361,7 +363,7 @@ def sweet_potato(st, rnd):
         ring = 0.03 + 0.05 * (i % 2)
         at = (math.cos(yaw) * ring, math.sin(yaw) * ring, 0.03 + 0.03 * (i % 3))
         ln = (0.11, 0.14, 0.16)[st - 1]
-        leaf(f"Heart{i}", at, yaw, 0.95 - 0.25 * (i % 2), ln, ln * 0.85, GREENS[[0, 2, 1][i % 3]], bend=0.35, round_tip=0.3, prof=heart)
+        leaf(f"Heart{i}", at, yaw, 1.15 - 0.2 * (i % 2), ln, ln * 0.85, GREENS[[0, 2, 1][i % 3]], bend=0.2, fold=0.12, round_tip=0.3, prof=heart)
     if st == 3:  # purple-red tubers peeking out of the soil
         for j, a in enumerate((0.4, 2.5, 4.4)):
             o = k.blob(f"Tuber{j}", (0.08, 0.05, 0.05), (math.cos(a) * 0.15, math.sin(a) * 0.12, 0.025), _mat(), rot=(0, 0.2, a), subdiv=2)
@@ -369,27 +371,29 @@ def sweet_potato(st, rnd):
 
 
 def sesame(st, rnd):
+    """A sesame plant (D148): three leafy stems from the foot, soft long leaves all the way up, pale bell flowers,
+    then fat upright pods."""
     if st == 0:
         return sprout(rnd)
-    mound(0.16)
-    h = (0.22, 0.5, 0.62)[st - 1]
-    stem("SesameStem", (0, 0, 0.02), (0.01, 0, h), 0.012, 0.007)
-    n = 2 + st * 2
-    for j in range(n):  # long soft leaves in pairs
-        z = 0.05 + j * (h - 0.08) / n
-        yaw = j * 1.6
-        for s in (0, math.pi):
-            leaf(f"SesameLeaf{j}_{int(s)}", (0, 0, z), yaw + s, 1.2, 0.13 - j * 0.006, 0.045, GREENS[(j + (s > 0)) % 3], bend=0.5)
-    if st >= 2:  # pale bell flowers, then upright pods
-        for j in range(4 if st == 2 else 5):
-            z = h * (0.55 + 0.09 * j)
-            a = j * 2.2
-            p = (math.cos(a) * 0.025, math.sin(a) * 0.025, z)
-            if st == 2:
-                fruit(f"Bell{j}", p, 0.026, rgb(250, 232, 240), 1.3)
-            else:
-                o = k.blob(f"Pod{j}", (0.022, 0.022, 0.06), p, _mat(), rot=(0.15, 0, a), subdiv=2)
-                part(o, rgb(150, 186, 96))
+    h = (0.18, 0.36, 0.44)[st - 1]
+    for si in range(3):
+        a = si * math.tau / 3 + 0.4
+        top = (math.cos(a) * 0.06, math.sin(a) * 0.06, h * (1.0 - 0.12 * si))
+        stem(f"SesameStem{si}", (0, 0, 0.0), top, 0.01, 0.007)
+        n = 2 + st
+        for j in range(n):
+            t = 0.3 + 0.65 * j / max(1, n - 1)
+            at = (top[0] * t, top[1] * t, top[2] * t)
+            yaw = a + (j % 2) * math.pi * 0.8 - 0.4
+            leaf(f"SesameLeaf{si}_{j}", at, yaw, 1.1, 0.11 - j * 0.008, 0.045, GREENS[(j + si) % 3], bend=0.45)
+        if st >= 2:
+            for j in range(2):
+                p = (top[0] * (0.8 + 0.1 * j), top[1] * (0.8 + 0.1 * j), top[2] * (0.82 + 0.1 * j))
+                if st == 2:
+                    fruit(f"Bell{si}_{j}", p, 0.026, rgb(250, 232, 240), 1.3)
+                else:
+                    o = k.blob(f"Pod{si}_{j}", (0.026, 0.026, 0.07), p, _mat(), rot=(0.15, 0, a), subdiv=2)
+                    part(o, rgb(160, 192, 100))
 
 
 def _squash(name, r, colour, ribs=8, stripe=None):
@@ -447,15 +451,21 @@ def finish(height):
         mw, nm = o.matrix_world, o.matrix_world.to_3x3()
         normals = [Vector(n.vector) for n in me.corner_normals]
         base = Vector(colour)
+        vary = 0.92 + 0.16 * ((hash(o.name) % 97) / 97.0)  # (each leaf its own shade of the green, D148)
         for li, loop in enumerate(me.loops):
             p = mw @ me.vertices[loop.vertex_index].co
             n = (nm @ normals[li]).normalized()
             h = max(0.0, min(1.0, p.z / max(0.05, height)))
-            light = (0.84 + 0.26 * h ** 0.8) * (0.86 + 0.2 * max(-0.5, n.z))
-            if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip yellow-green, D141)
+            out = min(1.0, math.hypot(p.x, p.y) / max(0.06, RADIUS[0]))
+            # (D148, depth: the plant's inside and foot in its own shade, its outer and upper leaves in the light; the
+            # sun from above-left catches the faces turned to it)
+            occl = 0.58 + 0.42 * min(1.0, 0.45 * out + 0.75 * h)
+            sun = 0.82 + 0.3 * max(0.0, n.dot(Vector((-0.4, -0.5, 0.77))))
+            light = occl * sun
+            if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip a lighter yellow-green, D141)
                 f = Vector(o["gradient_from"])
                 t = max(0.0, min(1.0, (p - f).length / max(0.01, float(o["gradient_len"]))))
-                c = base.lerp(Vector(TIP_YELLOW), t ** 1.3 * 0.75) * light
+                c = base.lerp(Vector(TIP_YELLOW), t ** 1.5 * 0.45) * light * vary
             else:
                 c = base * light
             attr.data[li].color_srgb = (min(1.0, c.x), min(1.0, c.y), min(1.0, c.z), 1.0)
@@ -470,6 +480,7 @@ def build(crop, st):
     rnd = random.Random(zlib.crc32(f"{crop}:{st}".encode()))
     CROPS[crop](st, rnd)
     height = max((o.location.z + o.dimensions.z / 2) for o, _ in PARTS) if PARTS else 0.3
+    RADIUS[0] = max(0.08, max(max(abs(o.location.x) + o.dimensions.x / 2, abs(o.location.y) + o.dimensions.y / 2) for o, _ in PARTS))
     finish(height)
     tris = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons)
     os.makedirs(OUT, exist_ok=True)

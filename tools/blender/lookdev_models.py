@@ -411,7 +411,7 @@ def field_plot_small():
     own (the crop's stages are drawn on it, 0.64 x 0.75 of field_plot_a's)."""
     k.reset()
     soil = k.mat("Soil", SOIL)
-    ridge = k.mat("SoilRidge", SOIL_DARK)
+    ridge = k.mat("SoilRidge", (0.60, 0.42, 0.28))
     plank = k.mat("Plank", WOOD, grain=True)
     w, d = 1.86, 1.42
     k.box("Bed", (w, d, 0.14), (0, 0, 0.07), soil, bevel=0.06)
@@ -421,7 +421,7 @@ def field_plot_small():
         for y in (-d / 2, d / 2):
             k.box("EdgePost", (0.16, 0.16, 0.26), (x, y, 0.13), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.06)
     for r in range(4):
-        k.blob("Ridge", (w - 0.24, 0.22, 0.1), (0, -0.5 + r * 0.33, 0.15), ridge, subdiv=2)
+        k.blob("Ridge", (w - 0.3, 0.24, 0.03), (0, -0.5 + r * 0.33, 0.14), ridge, subdiv=2)  # (D148: low, soft furrows)
     k.export(os.path.join(OUT, "field_plot_small.glb"))
 
 
