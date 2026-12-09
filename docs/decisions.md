@@ -1332,3 +1332,33 @@ Built from D111.
 
 Screenshots: `docs/screenshots/open_front/` (levels, close-ups) and `docs/screenshots/open_front/compare/` (night and
 day, before and after the lighting).
+
+## D113 — The stall setup card (9 Dec)
+Built from D111 and game-flow 3.1. The live view's Stock tab is now **Setup**: the place's setup card.
+- **Goods:** what the place sells this market, from what its type sells and the storehouse holds. A restaurant's
+  card calls them dishes on the menu.
+- **Quantity:** − / + / Max for each good, up to the room and to what there is. The step is a tenth of the room per
+  good. There is no slider, because the window rebuilds itself while open and would break a drag.
+- **Price:** − / + as before (lower, suggested, higher).
+- **Order:** ▲ / ▼. The first good sells first: 70% of customers take goods in the card's order, the rest at random.
+- **Room by level** (`MarketRules.SHELF_ROOM` / `MENU_ROOM`, tunable):
+  - stalls and stores: lv1 3 goods × 10, lv2 4 × 20, lv3 5 × 30, lv4 6 × 40;
+  - restaurants: lv1 2 dishes × 8 portions, lv2 3 × 14, lv3 4 × 22, lv4 5 × 30.
+  - `GameState.store_capacity` follows the stall table.
+- **Reserved:** the `setup_stall` request moves goods between the storehouse and the shelf to match the card. It
+  works before the market and while it runs.
+- **Back after the market:** at the close, everything unsold goes back to the storehouse (the result's `returned`).
+  The setups are kept in `last_setups`.
+- **Head of the card:** goods used / room, the income if everything sells, and how long the stock may last. That
+  uses today's pace at this place after 3 sales, otherwise a guess of 2.5 a minute; it says "lasts the whole market"
+  when it will.
+- **Shortcuts:** Same as last market, Fill from storehouse (the goods already out first, then the most plentiful),
+  and Clear.
+- **Sellers:** they restock only while the market is open, and only what the card asks for, up to its quantity. At
+  the open they put their places' setups out at once.
+- **Open market with nothing put out:** if no shelf has goods and no seller has a setup, the market doesn't open. A
+  toast says why and the first stall's setup card opens.
+- **Sold out:** the existing signs and the End market suggestion stay as they were (D102/D109).
+- `GameState.setups` and `last_setups` are saved. 23 new strings are translated into the 10 languages.
+
+Screenshots: `docs/screenshots/open_front/setup_card/`.

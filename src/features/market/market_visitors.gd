@@ -523,7 +523,7 @@ func _reline(store: String) -> void:
 ## A place's sellers serve its line on their own, faster with more and better sellers.
 ## Restaurants (game-flow 3.2): the first in line takes a free seat by the place, sits and eats, then pays; nobody
 ## serves at a counter. Seats: 2 + the place's level.
-const RESTAURANTS: Array[String] = ["dango_cafe", "sushi", "tea_store"]
+const RESTAURANTS: Array[String] = MarketRules.RESTAURANTS
 const EAT_SECONDS: Vector2 = Vector2(6.0, 10.0)
 var _seats: Dictionary = {}  # "store:i" -> the customer sitting there
 

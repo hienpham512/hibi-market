@@ -267,6 +267,9 @@ msgstr "青鬼"
 msgid "Arched taiko bridge"
 msgstr "太鼓橋"
 
+msgid "As many as fit (%d)"
+msgstr "入るだけ（%d）"
+
 msgid "At least 2 letters"
 msgstr "2文字以上"
 
@@ -762,6 +765,9 @@ msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。
 msgid "Dirt path"
 msgstr "土の道"
 
+msgid "Dishes %d/%d · up to %d portions each"
+msgstr "料理 %d/%d・各%d人前まで"
+
 msgid "Done"
 msgstr "達成済み"
 
@@ -912,6 +918,12 @@ msgstr "注文50件"
 msgid "Fill 2 merchant boat orders"
 msgstr "商い船の注文を2回こなす"
 
+msgid "Fill every place on the shelf with what is in the storehouse."
+msgstr "倉庫にある品で棚をいっぱいにします。"
+
+msgid "Fill from storehouse"
+msgstr "倉庫から並べる"
+
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "注文に応えてくれたら、たっぷり払うよ。それに鶏を飼うといい。卵はどの港でも売れる。"
 
@@ -1055,6 +1067,9 @@ msgstr "いい釣り！"
 
 msgid "Goods"
 msgstr "品物"
+
+msgid "Goods %d/%d · up to %d each"
+msgstr "品物 %d/%d・各%d個まで"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
@@ -1260,6 +1275,12 @@ msgstr "芋ようかん"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
+msgid "In the storehouse"
+msgstr "倉庫にあるもの"
+
+msgid "In the storehouse (the shelf is full: take a good off to add another)"
+msgstr "倉庫にあるもの（棚がいっぱい：ほかを並べるには一つ下げてください）"
+
 msgid "Inari shrine"
 msgstr "稲荷神社"
 
@@ -1434,6 +1455,12 @@ msgstr "下弦の月"
 msgid "Last: %s bought %s"
 msgstr "最後：%sが%sを買いました"
 
+msgid "Lasts about %d min"
+msgstr "約%d分もちます"
+
+msgid "Lasts the whole market"
+msgstr "市が終わるまでもちます"
+
 msgid "Late night, benches placed"
 msgstr "夜更け、ベンチを置くと"
 
@@ -1490,9 +1517,6 @@ msgstr "安め"
 
 msgid "Lower price: sells surely"
 msgstr "安め：確実に売れます"
-
-msgid "Lower prices sell surely; higher prices earn more, but some customers pass them by."
-msgstr "安めは確実に売れ、高めはもうけが増えますが、買わないお客さんもいます。"
 
 msgid "Lv %d"
 msgstr "Lv %d"
@@ -1557,6 +1581,9 @@ msgstr "祭だよ！町じゅうが噂してる。大灯籠祭りの時が来た
 msgid "Matsuri-san"
 msgstr "祭さん"
 
+msgid "Max"
+msgstr "最大"
+
 msgid "Menu"
 msgstr "メニュー"
 
@@ -1601,6 +1628,9 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月"
+
+msgid "More room: %d goods, up to %d each"
+msgstr "広くなります：品物%d種、各%d個まで"
 
 msgid "More tools"
 msgstr "その他の道具"
@@ -1818,6 +1848,12 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
+msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
+msgstr "まだ何も並べていません。屋台をタップして売る品を選ぶか、「前回と同じ」を使いましょう。"
+
+msgid "Nothing put out"
+msgstr "何も並べていません"
+
 msgid "Nothing sold this time"
 msgstr "今回は何も売れませんでした"
 
@@ -1862,9 +1898,6 @@ msgstr "柿の木に話しかけるおじいさん。"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "毎日夜明け前に起きる豆腐職人。"
-
-msgid "On the shelf %d · storehouse %d"
-msgstr "棚に%d・倉庫に%d"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
@@ -2058,6 +2091,15 @@ msgstr "屋台の棚に品物を並べます。"
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
 
+msgid "Put out fewer"
+msgstr "減らす"
+
+msgid "Put out more"
+msgstr "増やす"
+
+msgid "Put out what this place had at the last market, as far as the storehouse allows."
+msgstr "前回の市と同じ品を、倉庫にある分だけ並べます。"
+
 msgid "Queue"
 msgstr "行列"
 
@@ -2133,9 +2175,6 @@ msgstr "食事処"
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
 
-msgid "Restock all"
-msgstr "すべて補充"
-
 msgid "Resume"
 msgstr "つづける"
 
@@ -2193,6 +2232,9 @@ msgstr "売上"
 msgid "Salt-grilled sea bream"
 msgstr "鯛の塩焼き"
 
+msgid "Same as last market"
+msgstr "前回と同じ"
+
 msgid "Sanzo"
 msgstr "三蔵"
 
@@ -2235,6 +2277,12 @@ msgstr "品物を300個売る"
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
 
+msgid "Sell this one earlier"
+msgstr "先に売る"
+
+msgid "Sell this one later"
+msgstr "後で売る"
+
 msgid "Sellers"
 msgstr "売り子"
 
@@ -2265,14 +2313,14 @@ msgstr "節分によく来る"
 msgid "Settings"
 msgstr "設定"
 
+msgid "Setup"
+msgstr "準備"
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "その子が訪ねてくるの。真っ先にあなたの市へ連れてくるわ。"
 
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "あの人はね、湖は灯された提灯をみんな覚えてるって言ってたのよ。"
-
-msgid "Shelf %d/%d"
-msgstr "棚 %d/%d"
 
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "しーっ…僕がここにいるって誰にも言わないで。ただこの市が好きなんだ。"
@@ -2421,9 +2469,6 @@ msgstr "着実で辛抱強く、きれいな列で田植えをします。"
 msgid "Stepping stones"
 msgstr "飛び石"
 
-msgid "Stock"
-msgstr "在庫"
-
 msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
 msgstr "品を並べましょう：屋台をクリックして大根を棚に置きます。値段はおすすめが入っています。"
 
@@ -2462,6 +2507,9 @@ msgstr "保管：%d"
 
 msgid "Storehouse"
 msgstr "蔵"
+
+msgid "Storehouse %d"
+msgstr "倉庫 %d"
 
 msgid "Stores"
 msgstr "店"
@@ -2519,6 +2567,9 @@ msgstr "たい焼き屋台"
 
 msgid "Take"
 msgstr "受ける"
+
+msgid "Take everything off the shelf, back to the storehouse."
+msgstr "棚の品をすべて下げて倉庫に戻します。"
 
 msgid "Take photo (Space)"
 msgstr "撮る (Space)"
@@ -2630,6 +2681,9 @@ msgstr "イヌ"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
+
+msgid "The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."
+msgstr "一番上の品から先に売れます。安くすれば確実に売れ、高くすればもうかりますが、素通りするお客さんもいます。売れ残りは市のあとで倉庫に戻ります。"
 
 msgid "The first stall"
 msgstr "最初の店"
@@ -3113,6 +3167,9 @@ msgstr "·"
 
 msgid "Ōmagatoki"
 msgstr "逢魔時"
+
+msgid "≈ %d銭 if all sells"
+msgstr "全部売れたら約%d銭"
 
 msgid "▶"
 msgstr "▶"

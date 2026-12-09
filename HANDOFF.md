@@ -1,3 +1,12 @@
+> **9 Dec (D111–D113):** on `feature/d111-open-front`:
+> - Roofs always stay on (RoofReveal removed).
+> - Open-front vegetable, sweets and tea shops at lv1–4 (`tools/blender/open_shops.py`).
+> - The lighting upgrade (`RichLight`: bounce light, SSAO, bloom, lantern light pool, night grade, tilt-shift).
+> - The stall setup card: goods, quantities, prices, order, room by level, reserved and returned.
+>
+> `docs/progress/d111-open-front.md`. Next: the other shop types in the open-front style, and the 60 fps check on the
+> Windows PC.
+
 > **9 Dec:** a QA pass over every v4 demo (all fine) and MeshMerge halving draw calls (D110) on `feature/v4-qa-pass`.
 
 > **9 Dec:** stall charm (lanterns, menu boards), eating at the seats, no customer twice (D109) on
@@ -70,6 +79,9 @@ Where things stand, for the next session. Keep this current.
   faces at the same eye size, clean skin, Daichi's scar off.
 
 ## Next
+- **D111:** remove RoofReveal (roofs always on); redesign the market buildings with open fronts, deep eaves and goods
+  on front shelves, plus the lighting upgrade (art-bible "Buildings and the look of the market"); add the stall setup
+  card with goods and quantities (game-flow 3.1).
 - **D102: game flow v4** (`docs/game-flow.md`): farm first (no time limit), then **Open market** for a session of up to
   24 minutes; customers **queue** at stalls, stores and restaurants; tap a building for its **sales / stock / queue /
   staff** and a **front view camera**; **End market** early or when sold out; then the market report. Phases in

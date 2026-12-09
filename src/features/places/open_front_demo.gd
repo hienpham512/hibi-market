@@ -54,9 +54,30 @@ func run(on: Places, to_folder: String) -> void:
 	var mid := Vector3.ZERO  # (the models' own positions: they stand on the land's height)
 	for s: BuildingSlot in slots:
 		mid += (market.building_nodes[s.id] as Node3D).global_position / slots.size()
+	if _want("card"):
+		await _setup_card(market, play, slots)
 	for s: BuildingSlot in slots:
-		await play._restock_all(s)
+		if game.stock_total(s.id) <= 0:
+			await play._restock_all(s)
 	await play.open_market()
+	if _want("card"):  # (while the market runs: raise a quantity, the sales and how long it lasts)
+		play.close_window()
+		var veg: BuildingSlot = slots[0]
+		market.set_building_level(veg.id, 3)  # (more room at level 3: five goods, thirty of each)
+		await _wait(1.0)
+		await play._restock_all(veg)
+		var who: Array[String] = ["c04_fumi", "c01_hana", "c02_kenta", "c03_yui"]
+		for i: int in 14:  # (a few minutes of customers: the card counts down and paces itself on today's sales)
+			clock.advance(15)
+			var item: String = ["daikon", "daikon", "sweet_potato", "cabbage", "daikon", "kabocha", "cabbage"][i % 7]
+			await Backend.submit(BackendRequest.new(&"sell", {"store": String(veg.id), "item": item, "night": false, "spend": 1.0,
+				"who": who[i % who.size()], "tier": 0}))
+		await _wait(2.0)
+		await _look(market, mid + slots[0].front() * 3.0, 0.3, _corner_facing(slots[0].front()))
+		play.open_store(market, veg, 1)
+		await _wait(1.2)
+		await _shot("s4_setup_card_during_market")
+		play.close_window()
 	play.hud.visible = false  # (clean pictures of the buildings)
 	var face: int = _corner_facing(slots[0].front())
 	clock.advance(6 * 60)  # (six minutes into the session: about noon)
@@ -108,6 +129,38 @@ func run(on: Places, to_folder: String) -> void:
 		RichLight.enabled = true
 	UtcClock.set_shared(null)
 	get_tree().quit()
+
+
+## The setup card (game-flow 3.1): the nudge when nothing is put out, the card before anything is chosen, after Fill
+## from storehouse, after a change of order and price, and a restaurant-less sweets stall set up from a short plan.
+func _setup_card(market: MarketBase, play: GamePlay, slots: Array[BuildingSlot]) -> void:
+	var game: GameState = places.game
+	var veg: BuildingSlot = slots[0]
+	var face: int = _corner_facing(veg.front())
+	await _look(market, _at(market, veg) + veg.front() * 3.0, 0.3, face)
+	await play.open_market()  # (nothing put out: a nudge, and the first stall's card opens)
+	await _wait(1.2)
+	await _shot("s0_nothing_put_out")
+	play.close_window()
+	play.open_store(market, veg, 1)
+	await _wait(1.0)
+	await _shot("s1_setup_card_empty")
+	await play._restock_all(veg)
+	await _wait(1.2)
+	await _shot("s2_setup_card_filled")
+	var plan: Array = play._plan_of(String(veg.id))
+	if plan.size() >= 2:
+		await play._set_plan(veg, play._moved(plan, plan.size() - 1, -1))
+		await play.ask(&"set_price", {"item": String(plan[0][0]), "setting": 1})
+	await _wait(1.2)
+	await _shot("s3_setup_card_order_price")
+	play.close_window()
+	var sweets: BuildingSlot = slots[1]
+	var goods: Array = []
+	for item: ItemData in play._sorted_items(-1):
+		if String(item.store) == game.family_of(String(sweets.id)) and game.count(item.id) > 0 and goods.size() < 2:
+			goods.append([String(item.id), 6])
+	await play._set_plan(sweets, goods)
 
 
 ## A street of its own: a stone path and the three stalls side by side along it, facing it (turn 0: fronts to +Z).

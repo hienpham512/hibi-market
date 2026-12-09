@@ -172,3 +172,43 @@ func test_the_moon_follows_the_market_days() -> void:
 	assert_true(MarketRules.full_moon(4) and MarketRules.full_moon(12), "full every eighth market day")
 	assert_false(MarketRules.full_moon(5), "not every day")
 	assert_eq(MarketRules.MOON_NAMES[MarketRules.moon_phase(0)], "New moon", "a new moon to start")
+
+
+func test_the_setup_card() -> void:
+	_setup()
+	game.add_item(&"daikon", 25)
+	game.add_item(&"cabbage", 4)
+	assert_eq(MarketRules.room(game, "vegetable", 1), Vector2i(3, 10), "lv1: three goods, ten of each")
+	assert_eq(MarketRules.room(game, "vegetable", 4), Vector2i(6, 40), "lv4: six goods, forty of each")
+	var r: BackendResult = _ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["cabbage", 8], ["daikon", 15]]})
+	assert_true(r.accepted, "set up")
+	assert_eq(game.stock.vegetable, {"cabbage": 4, "daikon": 10}, "as many as there are, at most ten each")
+	assert_true(game.count(&"cabbage") == 0 and game.count(&"daikon") == 15, "reserved from the storehouse")
+	assert_eq(game.setups.vegetable.order, ["cabbage", "daikon"], "the order kept: cabbage sells first")
+	assert_eq(_ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["mochi", 1]]}).error, &"wrong_store", "mochi is not a vegetable")
+	assert_eq(_ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["daikon", 1], ["cabbage", 1], ["kabocha", 1], ["rice", 1]]}).error,
+		&"too_many_goods", "no more goods than the room")
+	_ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["daikon", 6]]})
+	assert_eq(game.stock.vegetable, {"daikon": 6}, "lowered and taken off")
+	assert_true(game.count(&"cabbage") == 4 and game.count(&"daikon") == 19, "back to the storehouse")
+	_ask(&"open_market", {})
+	_ask(&"sell", {"store": "vegetable", "item": "daikon", "night": false, "spend": 1.0})
+	assert_true(_ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["daikon", 9]]}).accepted, "raised while open")
+	assert_eq(int(game.stock.vegetable.daikon), 9, "nine out")
+	var out: BackendResult = _ask(&"close_market", {})
+	assert_eq(int(out.data.returned), 9, "what wasn't sold goes back after the market")
+	assert_true(game.stock.is_empty() and game.count(&"daikon") == 24, "the shelves are empty, the storehouse has it")
+	assert_eq(MarketRules.last_setup(game, "vegetable"), [["daikon", 9]], "Same as last market remembers")
+	_teardown()
+
+
+func test_sellers_restock_only_up_to_the_setup() -> void:
+	_setup()
+	game.add_item(&"daikon", 30)
+	_ask(&"setup_stall", {"store": "vegetable", "level": 2, "goods": [["daikon", 5]]})
+	_ask(&"sell", {"store": "vegetable", "item": "daikon", "night": false, "spend": 1.0})
+	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 30, "level": 2, "by": "s01"})
+	assert_eq(int(game.stock.vegetable.daikon), 5, "a seller refills to the five asked for")
+	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 30, "level": 2})
+	assert_eq(int(game.stock.vegetable.daikon), 20, "the player may still put out more, up to the room")
+	_teardown()

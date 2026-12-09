@@ -53,6 +53,14 @@ const LAND_BLOCKS: Array = [[150, 2], [320, 4], [600, 6]]
 const MARKET_SECONDS: int = 1440
 ## And to whether a customer buys at all.
 const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
+## A place's room by level (game-flow 3.1, D111): [how many goods, how many of each] for stalls and stores, and
+## [dishes, portions of each] for restaurants. Tunable.
+const SHELF_ROOM: Array = [[3, 10], [4, 20], [5, 30], [6, 40]]
+const MENU_ROOM: Array = [[2, 8], [3, 14], [4, 22], [5, 30]]
+## The places where customers sit to eat (the town's building types).
+const RESTAURANTS: Array[String] = ["dango_cafe", "sushi", "tea_store"]
+## A place's sales a minute when no sale has been seen yet today (the setup card's "lasts about"): a guess, tunable.
+const EXPECTED_SALES_A_MINUTE: float = 2.5
 
 var game: GameState
 
@@ -64,7 +72,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"setup_stall"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -232,7 +240,15 @@ func _stock(r: BackendRequest) -> BackendResult:
 	if item == null or String(item.store) != game.family_of(store) or n <= 0:
 		return _no(&"wrong_store")
 	n = mini(n, game.count(item.id))
-	n = mini(n, GameState.store_capacity(store_level) - game.stock_total(StringName(store)))
+	var space: Vector2i = room(game, store, store_level)
+	var shelf_now: Dictionary = game.stock.get(store, {})
+	if not shelf_now.has(String(item.id)) and shelf_now.size() >= space.x:
+		return _no(&"no_space_or_goods")  # (every good's place on the shelf is taken)
+	var cap: int = space.y
+	var planned: Dictionary = (game.setups.get(store, {}) as Dictionary).get("qty", {})
+	if int(planned.get(String(item.id), 0)) > 0 and r.payload.has("by"):  # (sellers restock only up to the setup: D111)
+		cap = mini(cap, int(planned[String(item.id)]))
+	n = mini(n, cap - int(shelf_now.get(String(item.id), 0)))
 	if n <= 0:
 		return _no(&"no_space_or_goods")
 	game.add_item(item.id, -n)
@@ -577,8 +593,83 @@ func _close_market(_r: BackendRequest) -> BackendResult:
 	game.market_open_at = 0
 	game.tally("open_minutes", int(ceil(seconds / 60.0)))
 	game.tally("let_go", waiting.size())
+	var returned: int = 0  # (what wasn't sold goes back to the storehouse; the setups stay for "Same as last market")
+	for store: Variant in game.stock.keys():
+		for id: Variant in (game.stock[store] as Dictionary):
+			game.add_item(StringName(String(id)), int(game.stock[store][id]))
+			returned += int(game.stock[store][id])
+	game.stock.clear()
+	game.last_setups = game.setups.duplicate(true)
 	var out := _ok()
-	out.data = {"seconds": seconds, "wages": paid, "let_go": waiting}
+	out.data = {"seconds": seconds, "wages": paid, "let_go": waiting, "returned": returned}
+	return out
+
+
+## Is this place a restaurant (customers sit and eat; its setup is a menu)?
+static func is_restaurant_store(state: GameState, store: String) -> bool:
+	var t: TownBuildingData = state.lot_type(StringName(store)) if state != null else null
+	return t != null and RESTAURANTS.has(String(t.id))
+
+
+## A place's room at a level: x goods (or dishes), y of each.
+static func room(state: GameState, store: String, level: int) -> Vector2i:
+	var table: Array = MENU_ROOM if is_restaurant_store(state, store) else SHELF_ROOM
+	var r: Array = table[clampi(level, 1, table.size()) - 1]
+	return Vector2i(int(r[0]), int(r[1]))
+
+
+## A place's setup for the market (game-flow 3.1, D111): which goods, in what order (the first sells first), how many
+## of each. The shelves are filled from the storehouse (reserved for this market) or emptied back into it to match. At
+## most `room` goods, each up to its most and to what there is. Allowed before and while the market is open.
+## payload: {store, level, goods: [[item id, count], ...]}
+func _setup_stall(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var space: Vector2i = room(game, store, int(r.payload.get("level", 1)))
+	var goods: Array = r.payload.get("goods", [])
+	if store.is_empty():
+		return _no(&"bad_request")
+	if goods.size() > space.x:
+		return _no(&"too_many_goods")
+	var shelf: Dictionary = game.stock.get(store, {})
+	var want: Dictionary = {}
+	var order: Array = []
+	for g: Variant in goods:
+		var id := String((g as Array)[0])
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		if item == null or String(item.store) != game.family_of(store) or want.has(id):
+			return _no(&"wrong_store")
+		want[id] = mini(clampi(int((g as Array)[1]), 0, space.y), int(shelf.get(id, 0)) + game.count(item.id))
+		order.append(id)
+	var put: int = 0
+	for id: Variant in shelf:  # (lowered or taken off: back to the storehouse)
+		var back: int = int(shelf[id]) - int(want.get(String(id), 0))
+		if back > 0:
+			game.add_item(StringName(String(id)), back)
+	var fresh: Dictionary = {}
+	for id: String in order:
+		var more: int = int(want[id]) - int(shelf.get(id, 0))
+		if more > 0:
+			game.add_item(StringName(id), -more)
+			put += more
+		if int(want[id]) > 0:
+			fresh[id] = int(want[id])
+	game.stock[store] = fresh
+	game.setups[store] = {"order": order, "qty": want}
+	if put > 0:
+		game.record(&"stock", put)
+	var out := _ok()
+	out.data = {"shelf": fresh, "put": put}
+	return out
+
+
+## The setup a place had at the last market (the "Same as last market" shortcut): [[item, count], ...] in order.
+static func last_setup(state: GameState, store: String) -> Array:
+	var s: Dictionary = state.last_setups.get(store, state.setups.get(store, {}))
+	var out: Array = []
+	for id: Variant in s.get("order", []):
+		var n: int = int((s.get("qty", {}) as Dictionary).get(String(id), 0))
+		if n > 0:
+			out.append([String(id), n])
 	return out
 
 

@@ -60,6 +60,8 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
+var setups: Dictionary = {}           # store id -> {order: [good ids], qty: {good id -> count}}: its setup card (D111)
+var last_setups: Dictionary = {}      # the setups at the last market's close ("Same as last market")
 var lots: Dictionary = {}             # market slot id -> town building id (what the player built there)
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
@@ -191,9 +193,10 @@ func building_level(place: StringName, id: StringName, default_level: int) -> in
 	return int(building_levels.get("%s:%s" % [place, id], default_level))
 
 
-## How full a store may be: its shelf space by level.
+## How full a stall may be at a level: its goods times how many of each (MarketRules.room, D111).
 static func store_capacity(at_level: int) -> int:
-	return 6 + at_level * 4
+	var r: Array = MarketRules.SHELF_ROOM[clampi(at_level, 1, MarketRules.SHELF_ROOM.size()) - 1]
+	return int(r[0]) * int(r[1])
 
 
 func stock_total(store: StringName) -> int:
@@ -354,7 +357,7 @@ func to_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "setups": setups, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -404,6 +407,8 @@ func from_dict(d: Dictionary) -> void:
 	orders = d.get("orders", [])
 	next_order_at = int(d.get("next_order_at", 0))
 	prices = _ints(d.get("prices", {}))
+	setups = d.get("setups", {})
+	last_setups = d.get("last_setups", {})
 	for k: Variant in prices.keys():  # (prices were set per store before D102: those go)
 		if not items.is_empty() and not items.has(StringName(k)):
 			prices.erase(k)

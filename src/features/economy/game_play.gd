@@ -597,23 +597,29 @@ func _fill(order: Dictionary) -> void:
 ## sellers are hired later, phase 5: GameState.sellers). Without one, the storehouse stays the player's.
 func _helpers_restock() -> void:
 	var market := places.places.get(&"market") as MarketBase
-	if market == null or market.layout == null:
-		return
+	if market == null or market.layout == null or game.market_open_at <= 0:
+		return  # (sellers put the setup out while the market is open; it goes back to the storehouse at the close)
 	for slot: BuildingSlot in market.layout.buildings:
-		if not slot.in_menu or game.stock_total(slot.id) >= GameState.store_capacity(slot.level):
+		if not slot.in_menu:
 			continue
 		var sellers: Array[String] = game.sellers_at(String(slot.id))
 		if sellers.is_empty():
 			continue
+		var planned: Dictionary = (game.setups.get(String(slot.id), {}) as Dictionary).get("qty", {})
+		var shelf: Dictionary = game.stock.get(String(slot.id), {})
 		var keep: Dictionary = {}  # (what the player's own orders need stays in the storehouse)
 		for o: Variant in game.taken:
 			for id: Variant in (o as Dictionary).items:
 				keep[String(id)] = int(keep.get(String(id), 0)) + int((o as Dictionary).items[id])
 		for item: ItemData in game.items.values():
-			var spare: int = game.count(item.id) - int(keep.get(String(item.id), 0))
-			if String(item.store) == game.family_of(String(slot.id)) and spare > 0:
-				await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id),
-					"count": spare, "level": slot.level, "by": sellers[0]}))
+			var id := String(item.id)
+			var spare: int = game.count(item.id) - int(keep.get(id, 0))
+			if String(item.store) != game.family_of(String(slot.id)) or spare <= 0:
+				continue
+			if not planned.is_empty() and int(planned.get(id, 0)) <= int(shelf.get(id, 0)):
+				continue  # (sellers restock only what the setup card asks for, up to its quantity: D111)
+			await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": id,
+				"count": spare, "level": slot.level, "by": sellers[0]}))
 
 
 # --- the hover glow -------------------------------------------------------------------------------------------------------
@@ -1374,7 +1380,7 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	w.title = "%s  ·  %s %d" % [tr(slot.display_name), tr("Level"), slot.level]
 	w.tab_width = 116.0
 	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
-	w.tabs.append(["shop", tr("Stock"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
+	w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
 	w.tabs.append(["camera", tr("Front view"), func(win: CatalogWindow) -> void: _fill_stall_front(win, p, slot)])
@@ -1567,114 +1573,265 @@ func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	w.row(row)
 
 
+## The Setup tab: the place's setup card (game-flow 3.1, D111). Which goods it sells this market (a restaurant: the
+## dishes on its menu), how many of each are put out (reserved from the storehouse; what isn't sold goes back after the
+## report), each good's price, and their order (the first sells first). The room grows with the level. The head says
+## what it earns if everything sells and how long the stock may last; shortcuts fill it in one tap. Works before the
+## market opens and while it runs (raise quantities or add goods). Every change is a request; the card stays open.
 func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
-	var cap: int = GameState.store_capacity(slot.level)
+	var restaurant: bool = MarketRules.is_restaurant_store(game, store)
+	var space: Vector2i = MarketRules.room(game, store, slot.level)
+	var plan: Array = _plan_of(store)
 	var shelf: Dictionary = game.stock.get(store, {})
+	var income: int = 0
+	var total: int = 0
+	for g: Array in plan:
+		var item: ItemData = game.items.get(StringName(String(g[0]))) as ItemData
+		if item != null:
+			income += MarketRules.price_of(game, item) * int(g[1])
+			total += int(g[1])
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 14)
-	head.add_child(Icons.amount("shop", tr("Shelf %d/%d") % [game.stock_total(slot.id), cap], 26.0,
-		UiStyle.ERROR if shelf.is_empty() else UiPanel.TEXT))
-	var market := p as MarketBase
-	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
-	head.add_child(Icons.amount("person", tr("%d waiting") % waiting, 26.0, Color("ffd27a") if waiting > 0 else UiPanel.TEXT))
+	head.add_theme_constant_override(&"separation", 16)
+	head.add_child(Icons.amount("shop", (tr("Dishes %d/%d · up to %d portions each") if restaurant else tr("Goods %d/%d · up to %d each"))
+		% [plan.size(), space.x, space.y], 26.0, UiStyle.ERROR if plan.is_empty() else UiPanel.TEXT))
+	head.add_child(Icons.amount("coin", tr("≈ %d銭 if all sells") % income, 26.0, Color("ffd27a")))
+	head.add_child(Icons.amount("clock", _lasts_text(store, total), 26.0, UiPanel.TEXT))
+	w.row(head)
+	var tools := HBoxContainer.new()
+	tools.add_theme_constant_override(&"separation", 8)
+	var last: Array = MarketRules.last_setup(game, store)
+	var same: Button = UiStyle.button(tr("Same as last market"), 11)
+	same.disabled = last.is_empty() or last == plan
+	same.tooltip_text = tr("Put out what this place had at the last market, as far as the storehouse allows.")
+	same.pressed.connect(func() -> void: _set_plan(slot, last))
+	tools.add_child(same)
+	var fill: Button = UiStyle.button(tr("Fill from storehouse"), 11)
+	fill.tooltip_text = tr("Fill every place on the shelf with what is in the storehouse.")
+	fill.pressed.connect(func() -> void: _restock_all(slot))
+	tools.add_child(fill)
+	var clear: Button = UiStyle.button(tr("Clear"), 11)
+	clear.disabled = plan.is_empty()
+	clear.tooltip_text = tr("Take everything off the shelf, back to the storehouse.")
+	clear.pressed.connect(func() -> void: _set_plan(slot, []))
+	tools.add_child(clear)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(spacer)
+	tools.add_child(spacer)
+	var market := p as MarketBase
+	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
 	if game.sellers_at(store).is_empty() and game.market_open_at > 0 and not MarketVisitors.is_restaurant(slot):
-		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
+		var serve: Button = UiStyle.button(tr("Serve the next") + (" (%d)" % waiting if waiting > 0 else ""), 11)
 		serve.disabled = waiting <= 0
 		serve.pressed.connect(func() -> void: serve_line(market, store))
-		head.add_child(serve)
-	var all: Button = UiStyle.button(tr("Restock all"), 11)
-	all.pressed.connect(func() -> void: _restock_all(slot))
-	all.disabled = game.stock_total(slot.id) >= cap
-	head.add_child(all)
+		tools.add_child(serve)
 	if slot.level < slot.levels.size():
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
 		var up: Button = UiStyle.button(tr("Upgrade to level %d") % (slot.level + 1) + "  %d銭" % int(cost.coins)
 			+ ("+%d狐" % int(cost.fox) if int(cost.fox) > 0 else ""), 11)
 		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox)
+		up.tooltip_text = tr("More room: %d goods, up to %d each") % [MarketRules.room(game, store, slot.level + 1).x, MarketRules.room(game, store, slot.level + 1).y]
 		up.pressed.connect(func() -> void:
 			close_window()
 			_upgrade(p, slot))
-		head.add_child(up)
-	w.row(head)
-	var shown: int = 0
-	for item: ItemData in _sorted_items(-1):
-		if String(item.store) != game.family_of(store) or (game.count(item.id) <= 0 and int(shelf.get(String(item.id), 0)) <= 0):
+		tools.add_child(up)
+	w.row(tools)
+	for i: int in plan.size():  # (what it sells, front shelf first)
+		var item: ItemData = game.items.get(StringName(String(plan[i][0]))) as ItemData
+		if item != null:
+			w.row(_setup_row(slot, item, i, plan, space, int(shelf.get(String(item.id), 0))))
+	var others: int = 0
+	for item: ItemData in _sorted_items(-1):  # (what else it could sell, from the storehouse)
+		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
 			continue
-		shown += 1
-		w.row(_stock_row(slot, item, int(shelf.get(String(item.id), 0)), cap))
-	if shown == 0:
+		if others == 0:
+			w.row(_plain(tr("In the storehouse") if plan.size() < space.x else tr("In the storehouse (the shelf is full: take a good off to add another)"), 10, Color(UiPanel.TEXT, 0.7)))
+		others += 1
+		w.row(_setup_row(slot, item, -1, plan, space, 0))
+	if plan.is_empty() and others == 0:
 		w.note(tr("Nothing for this place in the storehouse: grow or make some at the farm."))
 	else:
-		w.note(tr("Lower prices sell surely; higher prices earn more, but some customers pass them by."))
+		w.note(tr("The first good sells first. Lower prices sell surely; higher prices earn more, but some customers pass them by. What isn't sold goes back to the storehouse after the market."))
 
 
-## One good on a place's Stock tab: its picture and name, on the shelf / in the storehouse, its price with − and +,
-## and Stock (everything from the storehouse that fits).
-func _stock_row(slot: BuildingSlot, item: ItemData, on_shelf: int, cap: int) -> Control:
+## One good on the setup card: its picture, name and storehouse count; its order (up, down); how many are put out (−, +,
+## Max); its price (−, +). `at`: its place in the plan, or -1 (not on the shelf yet).
+func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space: Vector2i, on_shelf: int) -> Control:
+	var id := String(item.id)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 10)
+	row.add_theme_constant_override(&"separation", 8)
 	var pic := TextureRect.new()
-	pic.texture = Icons.best(String(item.id))
+	pic.texture = Icons.best(id)
 	pic.custom_minimum_size = Vector2(44, 44)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if at < 0:
+		pic.modulate = Color(1, 1, 1, 0.6)
 	row.add_child(pic)
 	var col := VBoxContainer.new()
-	col.custom_minimum_size = Vector2(210, 0)
+	col.custom_minimum_size = Vector2(190, 0)
 	row.add_child(col)
-	var name_label: Label = UiStyle.label(tr(item.display_name), 11, UiPanel.TEXT)
-	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	col.add_child(name_label)
-	var counts: Label = UiStyle.label(tr("On the shelf %d · storehouse %d") % [on_shelf, game.count(item.id)], 9, Color(UiPanel.TEXT, 0.7))
-	counts.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	col.add_child(counts)
-	var setting: int = MarketRules.price_setting(game, String(item.id))
-	var id := String(item.id)
+	col.add_child(_plain(("%d. " % (at + 1) if at >= 0 else "") + tr(item.display_name), 11))
+	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.7)))
+	var up_sign: String = "▲"
+	var down_sign: String = "▼"
+	var earlier: Button = UiStyle.button(up_sign, 10)
+	earlier.disabled = at <= 0
+	earlier.tooltip_text = tr("Sell this one earlier")
+	earlier.pressed.connect(func() -> void: _set_plan(slot, _moved(plan, at, -1)))
+	row.add_child(earlier)
+	var later: Button = UiStyle.button(down_sign, 10)
+	later.disabled = at < 0 or at >= plan.size() - 1
+	later.tooltip_text = tr("Sell this one later")
+	later.pressed.connect(func() -> void: _set_plan(slot, _moved(plan, at, 1)))
+	row.add_child(later)
+	var n: int = int(plan[at][1]) if at >= 0 else 0
+	var most: int = mini(space.y, on_shelf + game.count(item.id))
+	var step: int = maxi(1, space.y / 10)
 	var minus_sign: String = "−"
 	var plus_sign: String = "+"
-	var down: Button = UiStyle.button(minus_sign, 12)
-	down.disabled = setting <= -1
-	down.tooltip_text = tr("Lower price: sells surely")
-	down.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting - 1}))
-	row.add_child(down)
-	var price_text: String = "%d銭" % MarketRules.price_of(game, item)
-	var price: Label = UiStyle.label(price_text, 12,
-		{-1: Color("9fd88a"), 0: UiPanel.TEXT, 1: Color("ffb36a")}[setting])
-	price.custom_minimum_size = Vector2(64, 0)
+	var less: Button = UiStyle.button(minus_sign, 12)
+	less.disabled = n <= 0
+	less.tooltip_text = tr("Put out fewer")
+	less.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, n - step)))
+	row.add_child(less)
+	var count: Label = _plain("%d" % n, 13, UiPanel.TEXT if n > 0 else Color(UiPanel.TEXT, 0.5))
+	count.custom_minimum_size = Vector2(36, 0)
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_child(count)
+	var full: bool = at < 0 and plan.size() >= space.x
+	var more: Button = UiStyle.button(plus_sign, 12)
+	more.disabled = n >= most or full
+	more.tooltip_text = tr("Put out more")
+	more.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, mini(n + step, most))))
+	row.add_child(more)
+	var max_b: Button = UiStyle.button(tr("Max"), 10)
+	max_b.disabled = n >= most or full
+	max_b.tooltip_text = tr("As many as fit (%d)") % most
+	max_b.pressed.connect(func() -> void: _set_plan(slot, _with(plan, id, most)))
+	row.add_child(max_b)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(14, 0)
+	row.add_child(gap)
+	var setting: int = MarketRules.price_setting(game, id)
+	var cheaper: Button = UiStyle.button(minus_sign, 12)
+	cheaper.disabled = setting <= -1
+	cheaper.tooltip_text = tr("Lower price: sells surely")
+	cheaper.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting - 1}))
+	row.add_child(cheaper)
+	var price: Label = _plain("%d銭" % MarketRules.price_of(game, item), 12, {-1: Color("9fd88a"), 0: UiPanel.TEXT, 1: Color("ffb36a")}[setting])
+	price.custom_minimum_size = Vector2(60, 0)
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	price.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	price.tooltip_text = [tr("Lower price"), tr("Suggested price"), tr("Higher price")][setting + 1]
 	price.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_child(price)
-	var up: Button = UiStyle.button(plus_sign, 12)
-	up.disabled = setting >= 1
-	up.tooltip_text = tr("Higher price: more coins, some customers pass it by")
-	up.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting + 1}))
-	row.add_child(up)
-	var stock: Button = UiStyle.button(tr("Stock"), 11)
-	stock.icon = Icons.best("shop")
-	stock.add_theme_constant_override(&"icon_max_width", 20)
-	stock.disabled = game.count(item.id) <= 0 or game.stock_total(slot.id) >= cap
-	stock.pressed.connect(func() -> void: _stock(slot, item))
-	row.add_child(stock)
+	var dearer: Button = UiStyle.button(plus_sign, 12)
+	dearer.disabled = setting >= 1
+	dearer.tooltip_text = tr("Higher price: more coins, some customers pass it by")
+	dearer.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": setting + 1}))
+	row.add_child(dearer)
 	return row
 
 
-## Every good this place sells, from the storehouse onto the shelf while there is room (game-flow 3.1).
+## How many goods a place's setup puts out in all (its room when it has no setup yet): a full shelf shows full.
+func _planned_total(slot: BuildingSlot) -> int:
+	var total: int = 0
+	for n: Variant in ((game.setups.get(String(slot.id), {}) as Dictionary).get("qty", {}) as Dictionary).values():
+		total += int(n)
+	if total <= 0:
+		var space: Vector2i = MarketRules.room(game, String(slot.id), slot.level)
+		total = space.x * space.y
+	return total
+
+
+## A place's setup now: [[good id, count], ...] in order, from its shelf (what is put out right now).
+func _plan_of(store: String) -> Array:
+	var shelf: Dictionary = game.stock.get(store, {})
+	var out: Array = []
+	for id: Variant in (game.setups.get(store, {}) as Dictionary).get("order", []):
+		if int(shelf.get(String(id), 0)) > 0:
+			out.append([String(id), int(shelf[String(id)])])
+	for id: Variant in shelf:  # (goods put out before the setup card: after the planned ones)
+		if _plan_index(out, String(id)) < 0 and int(shelf[id]) > 0:
+			out.append([String(id), int(shelf[id])])
+	return out
+
+
+func _plan_index(plan: Array, id: String) -> int:
+	for i: int in plan.size():
+		if String(plan[i][0]) == id:
+			return i
+	return -1
+
+
+## The plan with one good's count changed (added at the end when new; taken off at 0).
+func _with(plan: Array, id: String, n: int) -> Array:
+	var out: Array = plan.duplicate(true)
+	var i: int = _plan_index(out, id)
+	if i < 0 and n > 0:
+		out.append([id, n])
+	elif i >= 0 and n <= 0:
+		out.remove_at(i)
+	elif i >= 0:
+		out[i][1] = n
+	return out
+
+
+func _moved(plan: Array, at: int, by: int) -> Array:
+	var out: Array = plan.duplicate(true)
+	var to: int = at + by
+	if at < 0 or to < 0 or to >= out.size():
+		return out
+	var g: Variant = out[at]
+	out[at] = out[to]
+	out[to] = g
+	return out
+
+
+func _set_plan(slot: BuildingSlot, plan: Array) -> void:
+	var r: BackendResult = await ask(&"setup_stall", {"store": String(slot.id), "level": slot.level, "goods": plan})
+	if r.accepted:
+		_sound(&"pop")
+
+
+## How long the stock may last: today's own pace at this place once it has sold, else a guess.
+func _lasts_text(store: String, total: int) -> String:
+	if total <= 0:
+		return tr("Nothing put out")
+	var rate: float = MarketRules.EXPECTED_SALES_A_MINUTE
+	if game.market_open_at > 0:
+		var minutes: float = maxf(1.0, float(game.now() - game.market_open_at) / 60.0)
+		var sold: int = MarketRules.sales_at(game, store).size()
+		if sold >= 3:
+			rate = float(sold) / minutes
+	var left: float = float(total) / maxf(rate, 0.1)
+	var market_left: float = float(MarketRules.MARKET_SECONDS) / 60.0
+	if game.market_open_at > 0:
+		market_left = float(MarketRules.market_left(game)) / 60.0
+	if left >= market_left:
+		return tr("Lasts the whole market")
+	return tr("Lasts about %d min") % maxi(1, int(round(left)))
+
+
+## "Fill from storehouse" (game-flow 3.1): the goods already out first, then the most plentiful in the storehouse, up
+## to the room; each as many as fit.
 func _restock_all(slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var space: Vector2i = MarketRules.room(game, store, slot.level)
+	var shelf: Dictionary = game.stock.get(store, {})
+	var plan: Array = _plan_of(store)
+	var extra: Array[ItemData] = []
 	for item: ItemData in _sorted_items(-1):
-		if String(item.store) == game.family_of(String(slot.id)) and game.count(item.id) > 0 \
-				and game.stock_total(slot.id) < GameState.store_capacity(slot.level):
-			await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(item.id), "count": 99, "level": slot.level}))
-	_sound(&"pop")
-
-
-func _stock(slot: BuildingSlot, item: ItemData) -> void:
-	await ask(&"stock", {"store": String(slot.id), "item": String(item.id), "count": 99, "level": slot.level})
+		if String(item.store) == game.family_of(store) and game.count(item.id) > 0 and _plan_index(plan, String(item.id)) < 0:
+			extra.append(item)
+	extra.sort_custom(func(a: ItemData, b: ItemData) -> bool: return game.count(a.id) > game.count(b.id))
+	for item: ItemData in extra:
+		if plan.size() >= space.x:
+			break
+		plan.append([String(item.id), 0])
+	for g: Array in plan:
+		g[1] = mini(space.y, int(shelf.get(String(g[0]), 0)) + game.count(StringName(String(g[0]))))
+	await _set_plan(slot, plan)
 
 
 # --- the town: lots, homes, residents ---------------------------------------------------------------------------------
@@ -1816,7 +1973,14 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
 			game.tally("too_dear")
 			return
-		picks.shuffle()
+		if randf() < 0.7:  # (most take from the front shelf first: the setup card's order, D111)
+			var order: Array = (game.setups.get(String(slot.id), {}) as Dictionary).get("order", [])
+			picks.sort_custom(func(a: Variant, b: Variant) -> bool:
+				var ia: int = order.find(String(a))
+				var ib: int = order.find(String(b))
+				return (ia if ia >= 0 else 99) < (ib if ib >= 0 else 99))
+		else:
+			picks.shuffle()
 		var paid_total: int = 0
 		for k: Variant in picks.slice(0, 2 if randf() < 0.4 else 1):
 			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night,
@@ -2092,7 +2256,7 @@ func _process(delta: float) -> void:
 				if emblem != null:
 					top = emblem.position.y + 2.5 * emblem.scale.y
 				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
-				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(GameState.store_capacity(slot.level))))
+				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(_planned_total(slot))))
 				if node.get_node_or_null("StallDressing") == null:  # (lanterns and a menu board: D109)
 					var dress := StallDressing.new()
 					dress.name = "StallDressing"
@@ -2535,15 +2699,37 @@ func _market_button() -> void:
 	await end_market(false)
 
 
+## Nothing on any shelf, and no seller with a setup to put out: opening would bring customers to empty stalls.
+func _nothing_to_sell(market: MarketBase) -> bool:
+	for slot: BuildingSlot in market.layout.buildings:
+		if not slot.in_menu:
+			continue
+		if game.stock_total(slot.id) > 0:
+			return false
+		if not game.sellers_at(String(slot.id)).is_empty() and not MarketRules.last_setup(game, String(slot.id)).is_empty():
+			return false
+	return true
+
+
 ## The market opens (game-flow 3.2): morning; the player goes there; today's special and the fair are told.
 func open_market() -> bool:
 	var market := places.places.get(&"market") as MarketBase
 	if market != null and market.layout != null and not market.layout.buildings.any(func(b: BuildingSlot) -> bool: return b.in_menu):
 		hud.toast(tr("Build a stall first: customers buy from stalls, stores and restaurants."))
 		return false
+	if market != null and market.layout != null and _nothing_to_sell(market):  # (set up a stall first: D111)
+		hud.toast(tr("Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."))
+		for slot: BuildingSlot in market.layout.buildings:
+			if slot.in_menu:
+				if places.current != &"market":
+					places.switch_to(&"market")
+				open_store(market, slot, 1)
+				break
+		return false
 	var r: BackendResult = await ask(&"open_market", {})
 	if not r.accepted:
 		return false
+	_helpers_restock()  # (sellers put their places' setups out at once)
 	_sold_out_told = false
 	_peaks.clear()
 	_sound(&"bell")
