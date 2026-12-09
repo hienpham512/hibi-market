@@ -2364,3 +2364,25 @@ solution that respects the layer rules?"
   - **Strawberry:** stalks arch out from the crown.
 - **Cost:** 4–18k triangles a ripe plant (tea 17k, strawberry 18k).
 - Screenshots (local only): `docs/screenshots/realistic/crops_branches.jpg`, `crops_v3_field.png`.
+
+## D177 — Crop fixes: no ball in the tea, real strawberries, varied sizes, pumpkin shading, sesame, sweet potato, rice (10 Dec)
+The owner: "why does the tea still have a round ball in the middle, it should be branches like a tree; the
+strawberry is too smooth; the pieces of crops with many (strawberry, potato, beans…) should each be a different
+size; more shade on the pumpkin to show its shape; the sesame looks weird; the potato leaves don't look real,
+shouldn't it have branches?" Then: "the rice doesn't look realistic and is too small".
+- **Tea:** the core ball is gone. Leaves deeper in along the main stems, and 50 twigs, fill the bush like a shrub.
+- **Strawberry:**
+  - Every berry has its own size (0.68–1.22) and fatness, its skin uneven and dimpled, with 40 seeds sunk into it
+    (two tones) and an 8-sepal cap.
+  - The leaflets are round with toothed rims (`rleaf(teeth=…)`: the width saw-toothed along the leaf).
+- **Varied sizes:** soy pods (2 or 3 beans by size), azuki pods and beans, tubers, sesame capsules and rice grains
+  each get their own size, and colour varies a little too.
+- **Pumpkin:** shade painted into the grooves between the ribs and round its foot and stem dimple, with light on the
+  lobes' crests (`ribs` in `finish`).
+- **Sesame:** 2–3 tall stems. Big broad leaves low down hang on stalks, smaller and narrower up the stem. Flowers
+  hang in the joints, then upright four-ribbed capsules stand pressed round the upper stem in clusters.
+- **Sweet potato:** real heart-shaped leaves (`heart_leaf`: a pointed blade and two round basal lobes) on long
+  stalks, on purplish vines that trail in curves and branch; 3–4 tubers of different sizes.
+- **Rice:** a real clump, about 80 % taller: 9 stems with long arching blades, each topped by a panicle (a curving
+  axis with six fine branches of grains), bowed right over and golden when ripe, the blades straw-yellow.
+- Screenshots (local only): `docs/screenshots/realistic/crops_v4_fixes.jpg`, `crops_rice.png`.
