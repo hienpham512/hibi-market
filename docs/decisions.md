@@ -2386,3 +2386,16 @@ shouldn't it have branches?" Then: "the rice doesn't look realistic and is too s
 - **Rice:** a real clump, about 80 % taller: 9 stems with long arching blades, each topped by a panicle (a curving
   axis with six fine branches of grains), bowed right over and golden when ripe, the blades straw-yellow.
 - Screenshots (local only): `docs/screenshots/realistic/crops_v4_fixes.jpg`, `crops_rice.png`.
+
+## D178 — A real strawberry plant; thicker rice (10 Dec)
+The owner: "the rice doesn't look realistic, make it thicker. The strawberry still doesn't look like a real one, and
+the varied sizes all look the same?"
+- **Strawberry:** a real plant now.
+  - Before, the berries were tomato-sized round balls standing up in a bunch, hiding the leaves.
+  - Now it's a low leafy mound of 12 stalks with three round toothed leaflets each.
+  - Nine berries hang out over its edges on thin arching stems, tips down and out. Each is cone-shaped, widest at the
+    shoulder under its leafy cap, with a pointed tip, uneven and dimpled, glossy deep red with bright yellow seeds.
+  - Their sizes are set apart on purpose (0.55, 0.62, 0.7 … 1.3, shuffled), and two are still pale and unripe.
+- **Rice, thicker:** 14 stems, wider blades, thicker stalks, and fuller heads (7 branches, plump grains in two rows
+  a branch). Grains are 4-sided to keep the cost down: 13k triangles a clump (48 clumps in the paddies).
+- Screenshots (local only): `docs/screenshots/realistic/strawberry_v5.jpg`, `rice_v3.jpg`.
