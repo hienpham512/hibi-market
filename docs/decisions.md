@@ -2431,3 +2431,31 @@ The owner on the D179 farmhouse: "looks good, continue".
 - The trees are untouched (their old builders stay out of "build all", D156).
 - **Cost:** the farm is at 3.72M triangles (measured 49 fps), the street at 2.03M (55 fps).
 - Screenshots (local only): `docs/screenshots/realistic/buildings_*.png`.
+
+## D181 — A real fish pond: clear water, lotus at every stage, weeds, koi swimming (10 Dec)
+The owner: "redraw the fish pond to look like a real one, with water, lotus, plants under the water, fish swimming;
+don't worry about triangles". Then: "too small; the water must be see-through to show the plants and fish; the lotus
+doesn't look real and each should have its own size and state (like the trees and crops; remember this for all the
+next art); the screenshots should show only what we need".
+- **`tools/blender/real_pond.py` builds the pond** (it replaces the old builder, now out of `world_objects`'
+  build-all), half as big again: 3.4 × 2.7 m half sizes.
+  - **Bed:** a bowl ~0.45 m deep, sandy in the shallows to dark silt in the deep, its rim under the ground, with 130
+    pebbles of mixed sizes and 48 waterweed fronds.
+  - **Rim:** lumpy stones of mixed sizes, half in the water, the odd small one, a little moss sunk in.
+  - **Lotus:** 26 pads of every size (some curling, some yellowing), big leaves standing on stalks, and 7 flowers each
+    its own size and stage (opening, half, open, fading with fallen petals floating), plus closed buds. The petals are
+    broad and pink-tipped.
+  - **Edge:** reed clumps with cattails; the deck.
+  - **Markers:** `PondWater` (the surface) and `PondArea` (where the koi swim).
+- **Three koi** (`koi_a/b/c`: kohaku, ogon, showa): lofted bodies with fins, forked tails and eyes, in vertex
+  colours.
+- **In the game:**
+  - `PondLife` (added by `PlaceBase` to any model with a `PondArea`) gives the water `pond_water.gdshader`. It's
+    see-through and refracted by its ripples, closing into dark green with depth, catches the sky at grazing angles,
+    glints in the sun, and is dimmed at night.
+  - It swims 11 koi (each its own size, depth and pace) in slow wandering loops; `koi_swim.gdshader` bends their
+    bodies in a travelling wave.
+  - The ground shader gets holes (`holes`, `hole_yaw`) over ponds, so the bed below shows through the water.
+- `ToonMaterials`: materials named `Real…` keep their true colours (no mossy grade), like `Crop…`.
+- `--soft-farm-demo=… --pond`: the pond close, without the HUD or the place switch.
+- Screenshots (local only): `docs/screenshots/realistic/pond_close.jpg`, `pond_mid.jpg`.

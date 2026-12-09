@@ -862,6 +862,58 @@ def thatch_fringe(name="thatch_fringe"):
     print("wrote", name)
 
 
+def lotus_pad(name="lotuspad_a"):
+    """D181, a lotus pad's face (opaque light greys over its vertex colours; u, v across the round pad, its centre at
+    the middle): veins radiating from the centre and forking towards the rim, a pale navel, a soft waxy mottle."""
+    S = 512
+    rnd = random.Random(81)
+    noise = np.asarray(Image.effect_noise((S // 10, S // 10), 50).resize((S, S), Image.BICUBIC), dtype=np.float32) / 255.0
+    img = Image.fromarray((np.clip(0.82 + 0.1 * (noise - 0.5), 0, 1) * 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    c = S / 2
+    for k in range(22):
+        a = k * 2 * math.pi / 22 + rnd.uniform(-0.05, 0.05)
+        pts = [(c, c)]
+        for j in range(1, 10):
+            f = j / 9
+            aa = a + 0.08 * math.sin(f * 5 + k)
+            pts.append((c + math.cos(aa) * f * S * 0.5, c + math.sin(aa) * f * S * 0.5))
+        d.line(pts, fill=246, width=4)
+        for f in (0.55, 0.78):
+            bx, by = pts[int(f * 9)]
+            for sd in (-1, 1):
+                aa = a + sd * 0.35
+                d.line([(bx, by), (bx + math.cos(aa) * S * 0.12, by + math.sin(aa) * S * 0.12)], fill=238, width=2)
+    d.ellipse((c - 14, c - 14, c + 14, c + 14), fill=252)
+    img.convert("RGB").save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def waterweed(name="waterweed_a"):
+    """D181: underwater weed for a pond's bed: long wavy ribbon fronds in dark and olive greens rising from the bottom
+    of the card (full colour, cut out; also _soft)."""
+    rnd = random.Random(82)
+    W, H = 512, 1024
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for _ in range(26):
+        x = rnd.uniform(60, W - 60)
+        L = H * rnd.uniform(0.5, 0.95)
+        ph = rnd.uniform(0, 6.3)
+        col = rnd.choice([(46, 92, 48), (60, 108, 52), (78, 118, 56), (38, 80, 50)])
+        prev = (x, H)
+        for j in range(1, 30):
+            f = j / 29
+            nx = x + math.sin(f * 7 + ph) * 22 * f
+            ny = H - L * f
+            w = int(max(2, 12 * (1 - f * 0.8)))
+            d.line([prev, (nx, ny)], fill=col + (255,), width=w)
+            prev = (nx, ny)
+    img.save(os.path.join(OUT, name + ".png"))
+    img.save(os.path.join(OUT, name + "_soft.png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -963,6 +1015,10 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--pond" in sys.argv:
+        lotus_pad()
+        waterweed()
+        raise SystemExit
     if "--thatch" in sys.argv:
         thatch_fringe()
         raise SystemExit

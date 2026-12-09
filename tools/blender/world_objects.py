@@ -3238,7 +3238,8 @@ def bpy_scale(name_prefix, sx, sy):
 # (tree_sakura, tree_pine, bamboo_clump are replaced by soft_trees.py and the bamboo's own model: out of "build all", D156)
 OBJECTS = {f.__name__: f for f in (
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
-    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_fish_pond, farm_order_board, farm_signpost, paddy_plot, terrace_wall, debris_set,
+    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_order_board,  # (farm_fish_pond: real_pond.py, D181)
+    farm_signpost, paddy_plot, terrace_wall, debris_set,
     tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):

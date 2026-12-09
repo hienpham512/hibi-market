@@ -138,6 +138,28 @@ func run(on: Places, to_folder: String) -> void:
 		await _shot("p_planted_bearing")
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--pond"):  # (D181: the real fish pond close, its koi swimming)
+		if not game.farm_built.has("fish_pond"):
+			game.farm_built["fish_pond"] = true
+			var site: BuildingSlot = farm.layout.building(&"fish_pond")
+			if site != null and site.has_meta(&"site"):
+				farm.build_on_site(site.id)
+		await _wait(5.0)
+		places.hud.visible = false  # (the shot only the pond: the owner, D181)
+		if places.switch_ui != null:
+			places.switch_ui.visible = false
+		var pond: BuildingSlot = farm.layout.building(&"fish_pond")
+		if pond != null and farm.building_nodes.has(pond.id):
+			var at: Vector3 = (farm.building_nodes[pond.id] as Node3D).global_position
+			for c: int in [0, 2]:
+				await _view(farm, at + Vector3(0, 0, 0.3), 0.045, c)
+				await _wait(1.5)
+				await _shot("pond_close_%d" % c)
+			await _view(farm, at, 0.07, 0)
+			await _wait(1.0)
+			await _shot("pond_mid")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--house"):  # (D179: the farmhouse close, its surfaces)
 		for i: int in farm.layout.pieces.size():
 			var piece: PlacePiece = farm.layout.pieces[i]

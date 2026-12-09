@@ -81,7 +81,7 @@ static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -
 	material.set_shader_parameter(&"rim_amount", 0.0)
 	material.set_shader_parameter(&"noise_amount", 0.06)
 	var grade: Color = PLANT_GRADE if not look.card.is_empty() else MOUND_GRADE  # (mounds and crown bodies: deeper, mossy)
-	if look.base.begins_with("Crop"):  # (D144: the crops keep their fresh painted greens; the mound grade made them olive)
+	if look.base.begins_with("Crop") or look.base.begins_with("Real"):  # (D144 crops, D181 the realistic pieces: their true painted colours)
 		grade = CROP_GRADE
 	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
 

@@ -50,6 +50,10 @@ uniform bool soft = false;
 // D168: the grass as a dense lawn (a painted texture of blades seen from above, two samples blended to hide the
 // repeat), under the modelled blades.
 uniform bool use_lawn = false;
+// D181: holes in the ground where ponds are (their beds lie below it): (centre x, centre z, half x, half z), and yaw.
+uniform vec4 holes[4];
+uniform float hole_yaw[4];
+uniform int hole_count = 0;
 uniform sampler2D lawn : source_color, filter_linear_mipmap, repeat_enable;
 uniform float lawn_tile = 1.5;
 
@@ -150,6 +154,15 @@ void vertex() {
 
 void fragment() {
 	vec3 p = world_pos;
+	for (int i = 0; i < hole_count; i++) {
+		vec2 d = p.xz - holes[i].xy;
+		float c = cos(hole_yaw[i]);
+		float s = sin(hole_yaw[i]);
+		vec2 q = vec2(c * d.x - s * d.y, s * d.x + c * d.y) / holes[i].zw;
+		if (dot(q, q) < 1.0) {
+			discard;
+		}
+	}
 	float patches = fbm(p * 0.32);
 	vec3 grass = mix(grass_dark, grass_light, smoothstep(0.35, 0.7, patches));
 	grass *= painted_variation(p, 0.05, 1.3);

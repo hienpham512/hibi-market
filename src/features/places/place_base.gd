@@ -272,6 +272,11 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	ground_contact(model, "")
+	if model != null and model.find_child("PondArea", true, false) != null:  # (D181: a real pond's koi and clear water)
+		var life := PondLife.new()
+		life.name = "PondLife"
+		model.add_child(life)
+		life.setup(model, ground_material)
 	if clears_grass:
 		clear_grass_under(model)
 	if model != null:  # (its own iconic sign over the roof: D88)
