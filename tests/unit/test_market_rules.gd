@@ -207,3 +207,18 @@ func test_friends() -> void:
 	assert_true(bool(r.data.gift) and int(game.decor_owned.get(MarketRules.FRIEND_GIFT, 0)) == 1, "ten hearts: a gift")
 	assert_eq(FriendStory.words("c05_genzo", 0), "This tea... my late wife made it just like this.", "Genzo's own words")
 	game.free()
+
+
+func test_till_plant_harvest_like_hibi_town() -> void:  # (D136)
+	_setup()
+	game.seeds["daikon"] = 3
+	var item: ItemData = game.items[&"daikon"]
+	assert_true(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "a new plot starts tilled")
+	clock.time += item.grow_seconds
+	assert_true(_ask(&"harvest", {"field": "farm:40"}).accepted, "harvested")
+	assert_true(game.untilled.has("farm:40"), "bare soil after the harvest")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).error, &"not_tilled", "the hoe first")
+	assert_true(_ask(&"till", {"field": "farm:40", "ordinal": 0}).accepted, "tilled")
+	assert_eq(_ask(&"till", {"field": "farm:40", "ordinal": 0}).error, &"already_tilled", "once")
+	assert_true(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "then the seed")
+	game.free()

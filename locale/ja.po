@@ -324,6 +324,12 @@ msgstr "竹垣"
 msgid "Bamboo screen"
 msgstr "竹すだれ"
 
+msgid "Bare soil"
+msgstr "むき出しの土"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "むき出しの土：まずくわで耕しましょう。"
+
 msgid "Barrels"
 msgstr "樽"
 
@@ -1217,6 +1223,9 @@ msgstr "雇い入れ"
 
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Hoe"
+msgstr "くわ"
 
 msgid "Homes"
 msgstr "家"
@@ -2373,6 +2382,9 @@ msgstr "社"
 msgid "Shun"
 msgstr "俊"
 
+msgid "Sickle"
+msgstr "かま"
+
 msgid "Skip"
 msgstr "スキップ"
 
@@ -2828,6 +2840,12 @@ msgstr "セット3つ"
 
 msgid "Thriving"
 msgstr "栄える"
+
+msgid "Till with the hoe"
+msgstr "くわで耕す"
+
+msgid "Tilled"
+msgstr "耕しました"
 
 msgid "Time of day"
 msgstr "時間帯"

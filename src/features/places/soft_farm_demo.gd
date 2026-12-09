@@ -53,6 +53,26 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
 	await _wait(1.2)
 	await _shot("f3b_workshops_%s" % tag)
+	if OS.get_cmdline_user_args().has("--kit"):  # (D136: the tool bar, bare soil and the hoe)
+		for crop: String in ["daikon", "cabbage", "soybeans", "wheat"]:
+			game.seeds[crop] = 6
+		game.saplings["persimmon"] = 2
+		var plot_n: int = 0
+		for i: int in farm.layout.pieces.size():
+			if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD:
+				var key: String = GamePlay.field_key(i)
+				if plot_n % 3 == 0:
+					game.fields.erase(key)
+					game.untilled[key] = true
+				plot_n += 1
+		game.notify()
+		places.hud.visible = true
+		places.play.hold("hoe")
+		await _view(farm, Vector3(-22, 0, -4.5), 0.3, 0)
+		await _wait(1.5)
+		await _shot("k_tool_bar_bare_soil")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)
 		for t: String in ["persimmon", "mikan", "ume"]:
 			if game.tree_types.has(StringName(t)):

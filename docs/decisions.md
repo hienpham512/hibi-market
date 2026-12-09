@@ -1749,3 +1749,20 @@ The owner: "keep mirroring Hibi Town's farm, even the plots, crops, trees".
   grid; the other 26 are added last. An old save's bought land now opens a little more.
 - Tests: the field has `MarketRules.all_plots()` plots, 13 open, then 6 more.
 - Screenshot: `docs/screenshots/hibi_farm/field_50_plots.png`.
+
+## D136 — Till, plant, grow, harvest; the farm's tool bar (9 Dec)
+Hibi Town's farming loop (its `farming.md`): till, plant, grow, harvest, and the plot is bare soil again.
+- **Rules:**
+  - After a harvest a field plot is bare soil (`GameState.untilled`). `till` (the hoe) makes it ready, and `plant`
+    refuses bare soil (`not_tilled`).
+  - Paddies need no hoe. Nor does the tutorial (its harvest leaves the plot tilled).
+  - Plots start tilled (D96: no friction at the start). Old saves have no bare soil.
+- **Playing:**
+  - The hoe in hand tills every bare plot the mouse passes over (like seeds and the sickle).
+  - A bare plot's bubble says "Bare soil" with Till with the hoe. Bare soil is flat; a tilled plot shows its ridges.
+  - The field hand tills before replanting.
+- **The tool bar** (`src/ui/game/farm_kit.gd`, Hibi Town's hotbar): round picture buttons above the dock, on the
+  farm only. Sections: the hoe and the sickle, then each seed packet owned (with how many), then each sapling owned.
+  A click puts it in hand, a second click puts it away, and the one in hand glows.
+- Tests: `test_till_plant_harvest_like_hibi_town`.
+- Screenshot: `docs/screenshots/hibi_farm/tool_bar_bare_soil.png`.

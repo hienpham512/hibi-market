@@ -324,6 +324,12 @@ msgstr "Clôture en bambou"
 msgid "Bamboo screen"
 msgstr "Paravent en bambou"
 
+msgid "Bare soil"
+msgstr "Terre nue"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Terre nue : labourez-la d'abord avec la houe."
+
 msgid "Barrels"
 msgstr "Tonneaux"
 
@@ -1217,6 +1223,9 @@ msgstr "Embauches"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hoe"
+msgstr "Houe"
 
 msgid "Homes"
 msgstr "Maisons"
@@ -2373,6 +2382,9 @@ msgstr "Sanctuaires"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sickle"
+msgstr "Faucille"
+
 msgid "Skip"
 msgstr "Passer"
 
@@ -2828,6 +2840,12 @@ msgstr "Trois ensembles"
 
 msgid "Thriving"
 msgstr "florissant"
+
+msgid "Till with the hoe"
+msgstr "Labourer à la houe"
+
+msgid "Tilled"
+msgstr "Labouré"
 
 msgid "Time of day"
 msgstr "Moment de la journée"

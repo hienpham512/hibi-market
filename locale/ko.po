@@ -324,6 +324,12 @@ msgstr "대나무 울타리"
 msgid "Bamboo screen"
 msgstr "대나무 발"
 
+msgid "Bare soil"
+msgstr "맨흙"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "맨흙이에요: 먼저 괭이로 갈아요."
+
 msgid "Barrels"
 msgstr "술통"
 
@@ -1217,6 +1223,9 @@ msgstr "고용"
 
 msgid "Hiro"
 msgstr "히로"
+
+msgid "Hoe"
+msgstr "괭이"
 
 msgid "Homes"
 msgstr "집"
@@ -2373,6 +2382,9 @@ msgstr "신사"
 msgid "Shun"
 msgstr "슌"
 
+msgid "Sickle"
+msgstr "낫"
+
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -2828,6 +2840,12 @@ msgstr "세트 3개"
 
 msgid "Thriving"
 msgstr "번창하는"
+
+msgid "Till with the hoe"
+msgstr "괭이로 갈기"
+
+msgid "Tilled"
+msgstr "갈았어요"
 
 msgid "Time of day"
 msgstr "시간대"

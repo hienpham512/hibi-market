@@ -60,6 +60,7 @@ var met: Dictionary = {}              # customer profile id -> visits
 var orders: Array = []                # [{id, items: {item: count}, coins, xp, fox}]
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
+var untilled: Dictionary = {}         # field key -> true: bare soil after a harvest, to hoe (D136)
 var factory_steps: Dictionary = {}    # factory id -> its upgrade step (MarketRules.FACTORY_STEPS, D123)
 var setups: Dictionary = {}           # store id -> {order: [good ids], qty: {good id -> count}}: its setup card (D111)
 var last_setups: Dictionary = {}      # the setups at the last market's close ("Same as last market")
@@ -358,7 +359,7 @@ func to_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -410,6 +411,7 @@ func from_dict(d: Dictionary) -> void:
 	prices = _ints(d.get("prices", {}))
 	setups = d.get("setups", {})
 	factory_steps = _ints(d.get("factory_steps", {}))
+	untilled = d.get("untilled", {})
 	if not d.has("factory_steps"):  # (before D123: a factory's look level 1-3 becomes its upgrade step 1, 3, 6)
 		for ws: String in MarketRules.FACTORY_PRICE:
 			var lv: int = int(building_levels.get("farm:" + ws, 1))

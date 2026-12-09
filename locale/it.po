@@ -324,6 +324,12 @@ msgstr "Recinto di bambù"
 msgid "Bamboo screen"
 msgstr "Paravento di bambù"
 
+msgid "Bare soil"
+msgstr "Terra nuda"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Terra nuda: prima zappala."
+
 msgid "Barrels"
 msgstr "Barili"
 
@@ -1217,6 +1223,9 @@ msgstr "Assunzioni"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hoe"
+msgstr "Zappa"
 
 msgid "Homes"
 msgstr "Case"
@@ -2373,6 +2382,9 @@ msgstr "Santuari"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sickle"
+msgstr "Falce"
+
 msgid "Skip"
 msgstr "Salta"
 
@@ -2828,6 +2840,12 @@ msgstr "Tre set"
 
 msgid "Thriving"
 msgstr "fiorente"
+
+msgid "Till with the hoe"
+msgstr "Zappare"
+
+msgid "Tilled"
+msgstr "Zappato"
 
 msgid "Time of day"
 msgstr "Ora del giorno"

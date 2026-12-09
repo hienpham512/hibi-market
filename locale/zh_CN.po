@@ -324,6 +324,12 @@ msgstr "竹篱笆"
 msgid "Bamboo screen"
 msgstr "竹帘"
 
+msgid "Bare soil"
+msgstr "裸露的土地"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "裸露的土地：先用锄头翻地。"
+
 msgid "Barrels"
 msgstr "木桶"
 
@@ -1217,6 +1223,9 @@ msgstr "雇用"
 
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Hoe"
+msgstr "锄头"
 
 msgid "Homes"
 msgstr "住宅"
@@ -2373,6 +2382,9 @@ msgstr "神社"
 msgid "Shun"
 msgstr "俊"
 
+msgid "Sickle"
+msgstr "镰刀"
+
 msgid "Skip"
 msgstr "跳过"
 
@@ -2828,6 +2840,12 @@ msgstr "三套装饰"
 
 msgid "Thriving"
 msgstr "兴旺的"
+
+msgid "Till with the hoe"
+msgstr "用锄头翻地"
+
+msgid "Tilled"
+msgstr "翻好了"
 
 msgid "Time of day"
 msgstr "时段"

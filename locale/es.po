@@ -324,6 +324,12 @@ msgstr "Valla de bambú"
 msgid "Bamboo screen"
 msgstr "Biombo de bambú"
 
+msgid "Bare soil"
+msgstr "Tierra desnuda"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Tierra desnuda: primero lábrala con la azada."
+
 msgid "Barrels"
 msgstr "Barriles"
 
@@ -1217,6 +1223,9 @@ msgstr "Contrataciones"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hoe"
+msgstr "Azada"
 
 msgid "Homes"
 msgstr "Casas"
@@ -2373,6 +2382,9 @@ msgstr "Santuarios"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sickle"
+msgstr "Hoz"
+
 msgid "Skip"
 msgstr "Saltar"
 
@@ -2828,6 +2840,12 @@ msgstr "Tres conjuntos"
 
 msgid "Thriving"
 msgstr "floreciente"
+
+msgid "Till with the hoe"
+msgstr "Labrar con la azada"
+
+msgid "Tilled"
+msgstr "Labrado"
 
 msgid "Time of day"
 msgstr "Hora del día"

@@ -324,6 +324,12 @@ msgstr "Бамбуковая изгородь"
 msgid "Bamboo screen"
 msgstr "Бамбуковая ширма"
 
+msgid "Bare soil"
+msgstr "Голая земля"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Голая земля: сначала вскопайте её мотыгой."
+
 msgid "Barrels"
 msgstr "Бочки"
 
@@ -1217,6 +1223,9 @@ msgstr "Найм"
 
 msgid "Hiro"
 msgstr "Хиро"
+
+msgid "Hoe"
+msgstr "Мотыга"
 
 msgid "Homes"
 msgstr "Дома"
@@ -2373,6 +2382,9 @@ msgstr "Святилища"
 msgid "Shun"
 msgstr "Сюн"
 
+msgid "Sickle"
+msgstr "Серп"
+
 msgid "Skip"
 msgstr "Пропустить"
 
@@ -2828,6 +2840,12 @@ msgstr "Три набора"
 
 msgid "Thriving"
 msgstr "цветущий"
+
+msgid "Till with the hoe"
+msgstr "Вскопать мотыгой"
+
+msgid "Tilled"
+msgstr "Вскопано"
 
 msgid "Time of day"
 msgstr "Время суток"

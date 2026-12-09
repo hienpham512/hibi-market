@@ -882,6 +882,8 @@ func _reason(error: StringName) -> String:
 			return tr("Too late: that order ran out.")
 		&"too_close":
 			return tr("Too close to another tree.")
+		&"not_tilled":
+			return tr("Bare soil: till it with the hoe first.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
 	return tr("Not possible right now.")
@@ -899,6 +901,12 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera,
 		func(b: ActionBubble) -> void:
 			var g: float = MarketRules.growth(game, key)
+			if g < 0.0 and not paddy and game.untilled.has(key):  # (bare soil: the hoe, D136)
+				b.header("hoe", tr("Bare soil"))
+				b.action("hoe", tr("Till with the hoe"), func() -> void:
+					hold("hoe")
+					use_held(p, index), true, "", &"primary", 52.0, true)
+				return
 			if g < 0.0:  # (empty: the seed packets owned, with how many; Buy seeds opens the farm store)
 				var any: bool = false
 				for item: ItemData in _sorted_items(ItemData.Kind.CROP):
@@ -1312,6 +1320,13 @@ func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
 		"ordinal": field_ordinal(p, index) if not paddy else 0})
 	if r.accepted:
 		_sound(&"knock")
+
+
+func _till(p: PlaceBase, index: int) -> void:
+	var r: BackendResult = await ask(&"till", {"field": field_key(index), "ordinal": field_ordinal(p, index)})
+	if r.accepted:
+		_sound(&"knock")
+		p.float_text(p.piece_nodes[index].position + Vector3(0, 0.8, 0), tr("Tilled"), Color("e8c890"))
 
 
 func _harvest(p: PlaceBase, index: int) -> void:
@@ -2375,6 +2390,7 @@ func _process(delta: float) -> void:
 		var h: float = p.lighting.hour()
 		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
 		hud.set_weather(Weather.label(game.now()))
+	_show_kit(p)
 	if p is FarmBase:
 		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):
@@ -2391,6 +2407,7 @@ func _process(delta: float) -> void:
 					and piece.model.resource_path.ends_with("field_plot_small.glb"):
 				node.set_meta(&"small_plot", true)
 			var g: float = MarketRules.growth(game, field_key(i))
+			_show_tilled(node, not game.untilled.has(field_key(i)))
 			_grow_cards(node, -1.0)  # (the plot's own placeholder cards stay hidden: the crop's art shows instead)
 			_grow_crop(node, String(game.fields[field_key(i)].crop) if g >= 0.0 and game.fields.has(field_key(i)) else "", g,
 				piece.kind == PlacePiece.Kind.PADDY)
@@ -2543,6 +2560,15 @@ func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
 			inst.scale = fit * Vector3(1, 0.6, 1)
 			create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(inst, ^"scale", fit, 0.45)
 	_crop_shown[node] = [key, inst]
+
+
+## A plot's ridges show when it is tilled; bare soil after a harvest is flat (D136).
+func _show_tilled(node: Node3D, tilled: bool) -> void:
+	if bool(node.get_meta(&"tilled", true)) == tilled:
+		return
+	node.set_meta(&"tilled", tilled)
+	for c: Node in node.find_children("Ridge*", "MeshInstance3D", true, false):
+		(c as Node3D).visible = tilled
 
 
 ## The crop cards in a field grow with the crop (hidden when empty).
@@ -3085,6 +3111,8 @@ func hold(what: String) -> void:
 func _held_icon() -> String:
 	if held.begins_with("sapling:"):
 		return "sapling"
+	if held == "hoe":
+		return "hoe"
 	if held.begins_with("feed:"):
 		return String(MarketRules.ANIMALS[held.trim_prefix("feed:")].feed)
 	if held == "basket":
@@ -3124,6 +3152,10 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 	var g: float = MarketRules.growth(game, field_key(index))
 	if held == "sickle":
 		return g >= 1.0
+	if held == "hoe":  # (D136: bare soil after a harvest)
+		return piece.kind == PlacePiece.Kind.FIELD and g < 0.0 and game.untilled.has(field_key(index))
+	if piece.kind == PlacePiece.Kind.FIELD and game.untilled.has(field_key(index)):
+		return false  # (a seed waits for the hoe)
 	if game.farm_item_types.has(StringName(held)):  # (fertilizer: on a growing crop)
 		return g >= 0.0 and g < 1.0 and int(game.farm_items.get(held, 0)) > 0
 	var crop: ItemData = game.items.get(StringName(held)) as ItemData
@@ -3151,6 +3183,8 @@ func use_held(p: PlaceBase, index: int) -> void:
 		return
 	if held == "sickle":
 		await _harvest(p, index)
+	elif held == "hoe":
+		await _till(p, index)
 	elif game.farm_item_types.has(StringName(held)):
 		var item := String(held)
 		var r: BackendResult = await ask(&"use_farm_item", {"item": item, "field": field_key(index)})
@@ -3204,6 +3238,43 @@ func _hover_farm() -> void:
 
 
 var _ring: MeshInstance3D
+var _kit: FarmKit
+
+
+## The farm's tool bar (D136, Hibi Town's hotbar): the hoe and the sickle, the seeds owned, the saplings owned.
+func _show_kit(p: PlaceBase) -> void:
+	if _kit == null or not is_instance_valid(_kit):
+		_kit = FarmKit.new()
+		_kit.anchor_left = 0.5
+		_kit.anchor_right = 0.5
+		_kit.anchor_top = 1.0
+		_kit.anchor_bottom = 1.0
+		_kit.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		_kit.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_kit.offset_bottom = -112
+		_kit.picked.connect(func(id: String) -> void:
+			if held == id:
+				empty_hands()
+			else:
+				hold(id))
+		hud.add_child(_kit)
+	_kit.visible = p is FarmBase and not hud.overlay_open and (build == null or not build.active)
+	if not _kit.visible:
+		return
+	var entries: Array = [["hoe", "hoe", tr("Hoe"), "", held == "hoe"], ["sickle", "sickle", tr("Sickle"), "", held == "sickle"], []]
+	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		var n: int = int(game.seeds.get(String(item.id), 0))
+		if n > 0:
+			entries.append([String(item.id), String(item.id), tr(item.display_name), "×%d" % n, held == String(item.id)])
+	var first_tree: bool = true
+	for t: TreeData in _sorted_trees():
+		var n: int = int(game.saplings.get(String(t.id), 0))
+		if n > 0:
+			if first_tree:
+				entries.append([])
+				first_tree = false
+			entries.append(["sapling:" + String(t.id), String(t.fruit), tr(t.display_name), "×%d" % n, held == "sapling:" + String(t.id)])
+	_kit.show_entries(entries)
 
 
 ## Plant mode's ring (D129): where a sapling in hand would go, green when the ground is free, red when not.
@@ -3919,6 +3990,10 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r.accepted:
 						game.field_last[key] = crop
 						_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
+						return
+				elif g < 0.0 and k == PlacePiece.Kind.FIELD and game.untilled.has(key) and MarketRules.plot_open(game, field_ordinal(farm, i)):
+					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
+					if rt.accepted:
 						return
 				elif g < 0.0 and game.field_last.has(key) and int(game.seeds.get(String(game.field_last[key]), 0)) > 0:
 					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": String(game.field_last[key]),

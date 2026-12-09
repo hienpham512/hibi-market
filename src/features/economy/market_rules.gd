@@ -79,7 +79,7 @@ func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
 			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"setup_stall", &"upgrade_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
-	for action: StringName in [&"plant", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
+	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
@@ -114,11 +114,31 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
 		return _no(&"land_not_bought")
+	if not crop.paddy and game.untilled.has(field):  # (bare soil after a harvest: the hoe first, like Hibi Town: D136)
+		return _no(&"not_tilled")
 	if int(game.seeds.get(String(crop.id), 0)) <= 0:  # (a seed packet from the farm store, game-flow v3 section 7)
 		return _no(&"no_seeds")
 	game.seeds[String(crop.id)] = int(game.seeds[String(crop.id)]) - 1
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
+	return _ok()
+
+
+## The hoe on bare soil (D136, Hibi Town's farming: till, plant, grow, harvest, then bare soil again).
+## payload: {field, ordinal}
+func _till(r: BackendRequest) -> BackendResult:
+	var field := String(r.payload.get("field", ""))
+	if not field.begins_with("farm:"):
+		return _no(&"bad_request")
+	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
+		return _no(&"land_not_bought")
+	if game.fields.has(field):
+		return _no(&"field_busy")
+	if not game.untilled.has(field):
+		return _no(&"already_tilled")
+	game.untilled.erase(field)
+	game.add_xp(1)
+	game.record(&"till")
 	return _ok()
 
 
@@ -145,6 +165,8 @@ func _harvest(r: BackendRequest) -> BackendResult:
 		return _no(&"storehouse_full")
 	game.field_last[field] = String(crop.id)  # (field hands replant what grew here: D90)
 	game.fields.erase(field)
+	if not crop.paddy and not game.tutorial_active:  # (the plot is bare soil again: hoe it before the next seed, D136)
+		game.untilled[field] = true
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
 	game.record(&"harvest")

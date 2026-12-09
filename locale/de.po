@@ -324,6 +324,12 @@ msgstr "Bambuszaun"
 msgid "Bamboo screen"
 msgstr "Bambusschirm"
 
+msgid "Bare soil"
+msgstr "Nackte Erde"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Nackte Erde: Erst mit der Hacke umgraben."
+
 msgid "Barrels"
 msgstr "Fässer"
 
@@ -1217,6 +1223,9 @@ msgstr "Einstellungen"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hoe"
+msgstr "Hacke"
 
 msgid "Homes"
 msgstr "Häuser"
@@ -2373,6 +2382,9 @@ msgstr "Schreine"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sickle"
+msgstr "Sichel"
+
 msgid "Skip"
 msgstr "Überspringen"
 
@@ -2828,6 +2840,12 @@ msgstr "Drei Sets"
 
 msgid "Thriving"
 msgstr "blühend"
+
+msgid "Till with the hoe"
+msgstr "Mit der Hacke umgraben"
+
+msgid "Tilled"
+msgstr "Umgegraben"
 
 msgid "Time of day"
 msgstr "Tageszeit"

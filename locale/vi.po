@@ -324,6 +324,12 @@ msgstr "Hàng rào tre"
 msgid "Bamboo screen"
 msgstr "Mành tre"
 
+msgid "Bare soil"
+msgstr "Đất trống"
+
+msgid "Bare soil: till it with the hoe first."
+msgstr "Đất trống: hãy xới bằng cuốc trước."
+
 msgid "Barrels"
 msgstr "Thùng gỗ"
 
@@ -1217,6 +1223,9 @@ msgstr "Thuê người"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Hoe"
+msgstr "Cuốc"
 
 msgid "Homes"
 msgstr "Nhà"
@@ -2373,6 +2382,9 @@ msgstr "Đền"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Sickle"
+msgstr "Liềm"
+
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -2828,6 +2840,12 @@ msgstr "Ba bộ"
 
 msgid "Thriving"
 msgstr "phát đạt"
+
+msgid "Till with the hoe"
+msgstr "Xới bằng cuốc"
+
+msgid "Tilled"
+msgstr "Đã xới"
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
