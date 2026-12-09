@@ -18,7 +18,28 @@ Branch `feature/d123-factories`.
 Open the farm and tap any factory: Make, Collect all, then the Upgrade tab. Upgrade twice to see the new look at
 step 3.
 
-## Still to do (D123 plan)
-1. A fish pond on the farm; remove fishing in the river.
-2. Trees planted anywhere, with growth stages and picking.
-3. Market trim: keep the stalls and customers; drop town lots, homes, residents and market orders.
+## Then (the owner napping: "keep working, take your own decisions")
+- **D124:** softer, chunkier, greener factories (`softened()`, `plump()`, `greenery()`).
+- **D125:** lanterns light their ground at every zoom (ground glow discs, wider real-light reach).
+- **D126:** trees' leaves held by limbs and twigs from the trunk.
+- **D127:** the fish pond (soybeans → ayu); the farm's fishing spots became decoration.
+- **D128:** an old-Japan coop and barn.
+- **D129:** trees planted anywhere on open grass, plant mode's ring, three growth stages.
+- **D130:** contact shading under buildings and props.
+- **D131:** the farm's order board.
+- **D132:** the market trimmed to selling (`MARKET_EXTRAS = false`).
+- **D133:** chunky frames for the farm's buildings.
+
+## How to check
+- **Demos:**
+  - `--soft-farm-demo=<dir>` takes the farm pictures.
+  - Add `--factories` for each factory, the pond, the coop and the barn close; `--trees` for the trees and the
+    order board; `--plant` for trees planted on open grass.
+  - `--soft-street-demo=<dir>` gives the market by day and night, including the zoomed-out night view.
+- **In game:** buy a sapling at Tama's farm store (Trees), then move over the grass: the ring is green where it can
+  grow. Tap the order board for the orders.
+
+## Still open
+- The market's open-front shops could get the same chunky frames (`open_shops.py`), keeping D120's triangle budget.
+- The swimming koi and fish in the pond are part of the model (no animation yet).
+- A clean fps check with the editor closed.

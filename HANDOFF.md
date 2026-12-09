@@ -1,3 +1,31 @@
+> **9 Dec, evening into the night (D114–D133; the owner napping, "keep working, take your own decisions"):** on
+> `feature/d123-factories` (on top of the soft-style work). Nothing merged or pushed.
+> - **Soft style (D114–D122):**
+>   - The textured soft look for the market and the farm, with no depth-of-field blur.
+>   - Redrawn ground, water, bridges, plants and forest trees.
+>   - Bridges cross the river; about 3.5× lighter (D120).
+>   - Thatch upgrades, the farmhouse, the kura and the workshops dressed (D121–D122).
+>   - Japanese text only in Japanese (D113).
+> - **Factories like Hibi Town's (D123):**
+>   - A 3-place queue and seven upgrades (queue and speed), with a clear Make / Upgrade window in the lantern-night
+>     theme.
+>   - Each factory is shaped by what it makes; six are outdoor.
+> - **Softer, chunkier, greener factories (D124):** rounded parts, thick posts, bushes and flowers.
+> - **Lights (D125):** lanterns light their ground at every zoom.
+> - **Trees (D126):** a limb from the trunk into every leaf clump, and twigs under the leaves.
+> - **The farm's fish pond (D127),** like Hibi Town's (soybeans → ayu); the farm's fishing spots became decoration.
+> - **Old-Japan coop and barn (D128):** a thatched hen-house on stilts, a thatched ushi-goya cow stable.
+> - **Trees planted anywhere (D129):** saplings on open grass, a green/red ring in plant mode, three growth stages.
+> - **Ground contact (D130):** a soft shaded patch under buildings and big props.
+> - **The farm's order board (D131),** a kōsatsu by the path that opens the orders.
+> - **The market trimmed to selling (D132):** one switch, `MARKET_EXTRAS`. Orders are on the farm, lots build shops
+>   only, the Customer Book is hidden.
+> - **Chunky frames (D133)** for the farmhouse, the kura, the well and the water wheel.
+>
+> Progress: `docs/progress/d123-factories.md`. Screenshots: `docs/screenshots/{factories,lights,trees,fish_pond,animals,order_board}/`.
+> Tests: 236 pass. The one failure, `test_placeholders_within_budget`, is the owner's character models, as before.
+> Owed: a clean fps check with the editor closed, and the 60 fps check on the Windows PC.
+
 > **9 Dec (D111–D113):** on `feature/d111-open-front`:
 > - Roofs always stay on (RoofReveal removed).
 > - Open-front vegetable, sweets and tea shops at lv1–4 (`tools/blender/open_shops.py`).
