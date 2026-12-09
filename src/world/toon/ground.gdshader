@@ -128,10 +128,15 @@ void fragment() {
 	float patches = fbm(p * 0.32);
 	vec3 grass = mix(grass_dark, grass_light, smoothstep(0.35, 0.7, patches));
 	grass *= painted_variation(p, 0.05, 1.3);
-	if (soft) {  // (deep olive and yellow-green, darker in hollows, fine blades)
-		grass = mix(vec3(0.20, 0.30, 0.15), vec3(0.42, 0.50, 0.22), smoothstep(0.25, 0.8, patches));
-		grass = mix(grass, vec3(0.50, 0.52, 0.24), smoothstep(0.6, 0.9, fbm(p * 1.7)) * 0.35);
-		grass *= 0.82 + 0.3 * fbm(p * 9.0);
+	if (soft) {  // (deep olive and yellow-green, darker in hollows, fine blades, clover and tiny wild flowers)
+		grass = mix(vec3(0.15, 0.25, 0.12), vec3(0.34, 0.43, 0.18), smoothstep(0.25, 0.8, patches));
+		grass = mix(grass, vec3(0.46, 0.48, 0.20), smoothstep(0.62, 0.9, fbm(p * 1.7)) * 0.4);
+		grass = mix(grass, vec3(0.22, 0.34, 0.16), smoothstep(0.55, 0.8, fbm(p * 3.1 + 11.0)) * 0.5);  // (clover)
+		grass *= 0.78 + 0.34 * fbm(p * 9.0);
+		vec3 fl = cells(p.xz * 5.0);
+		float bloom = step(0.86, fl.z) * (1.0 - smoothstep(0.04, 0.07, fl.x)) * smoothstep(0.45, 0.6, fbm(p * 0.5));
+		vec3 petal = fl.z > 0.95 ? vec3(0.95, 0.92, 0.84) : (fl.z > 0.9 ? vec3(0.95, 0.80, 0.36) : vec3(0.86, 0.62, 0.74));
+		grass = mix(grass, petal, bloom);
 	}
 	vec2 d = (p.xz - plaza.xy) / plaza.zw;
 	float edge_noise = (fbm(p * 1.6) - 0.5) * 0.22;

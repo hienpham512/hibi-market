@@ -438,8 +438,8 @@ func _build_grass() -> void:
 	material.shader = GRASS_SHADER
 	material.set_shader_parameter(&"tuft", tuft)
 	if ToonMaterials.soft_world:  # (deeper tufts to sit in the soft ground: D115)
-		material.set_shader_parameter(&"tint_a", Color(0.62, 0.66, 0.42))
-		material.set_shader_parameter(&"tint_b", Color(0.46, 0.54, 0.34))
+		material.set_shader_parameter(&"tint_a", Color(0.48, 0.54, 0.32))
+		material.set_shader_parameter(&"tint_b", Color(0.36, 0.44, 0.26))
 	var mesh := _crossed_quads(Vector2(0.42, 0.3))
 	mesh.surface_set_material(0, material)
 	var multimesh := MultiMesh.new()

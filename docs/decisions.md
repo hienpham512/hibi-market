@@ -1412,3 +1412,21 @@ the quality and feel target only; the designs stay our own (D24).
   It runs at 60 fps on the Mac.
 - **Still to do:** the trees and plants (still toon cards), moss and vines on roofs, the other shop types, the farm,
   and then characters (their own decision).
+
+## D116 — Soft style, round 2: plants, roof greenery, the forest, the grass (9 Dec)
+- **Leaf cards** (`tools/paint/leaf_cards.py --soft`): `leafclump_a_soft` (700 small leaves in a ragged clump, shade
+  deep inside, no dark outlines), `blossomclump_a_soft` (small five-petal flowers over leaves) and `bamboo_a_soft`
+  (sprays of long narrow leaves). In the soft style, a card's `<name>_soft.png` replaces it when there is one.
+- **Plants' light:** cards, crown bodies and mounds get wrapped soft light, no rim, and a deeper, less saturated
+  grade. The mossy mounds under trees are graded deepest, so they stop reading as bright cartoon lumps.
+- **Roof greenery** (`open_shops.py`): ferns and grass growing on the old tiles along the ridge and low on the slope,
+  and ivy trailing from an eave corner, all as leaf cards. A first try with flat moss blobs read as green pancakes
+  and was dropped.
+- **Hill forest** (`forest.gdshader`, `soft`): crowns broken into leafy clumps by noise, deeper greens, wrapped
+  light. The faceted low-poly look is gone.
+- **Grass:** in the soft style, the ground grass is deeper olive with clover patches and tiny white, yellow and pink
+  wild flowers. The grass tufts are deeper too.
+- **Day grade:** exposure 1.0 and a little more saturation in the soft style (the first pass looked washed out).
+
+Screenshots: `docs/screenshots/soft_style/plants/`; before/after in `compare/` (plants_*, market_night,
+farm_fields).

@@ -193,7 +193,105 @@ def willowstrand(seed=3):
     c.save("willowstrand_a")
 
 
+def _ragged_radius(rnd):
+    """A clump's outline: a circle broken by a few lobes and dents (never a clean disc)."""
+    lobes = [(rnd.uniform(0.08, 0.16), rnd.randint(3, 7), rnd.uniform(0, 6.3)) for _ in range(3)]
+    return lambda a: 1.0 + sum(amp * math.sin(k * a + ph) for amp, k, ph in lobes)
+
+
+def _fine_clump(name, seed, count, size_range, rim=0.40, blossoms=0):
+    """The soft style's leaf mass (D116): hundreds of small leaves in a ragged clump, each laid over a slightly larger,
+    darker copy of itself (the gap and shade between leaves), lighter towards the top, darker deep inside. Drawn with
+    PIL per leaf (fast), then a soft inner shade over the whole clump. blossoms: small five-petal flowers on top."""
+    rnd = random.Random(seed)
+    S = 1024
+    val = Image.new("L", (S, S), 0)
+    alpha = Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    radius = _ragged_radius(rnd)
+    leaves = []
+    for _ in range(count):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rim * radius(a) * math.sqrt(rnd.random()) ** 0.8
+        mx, my = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.92
+        out = math.atan2(my - S / 2, mx - S / 2) if r > 0.04 else rnd.uniform(0, 2 * math.pi)
+        ang = out + rnd.uniform(-0.9, 0.9) + 0.25 * math.cos(out)
+        L = S * rnd.uniform(*size_range)
+        top = 0.5 - (my / S - 0.5) * 1.7
+        light = 0.74 + 0.24 * max(0.0, min(1.0, top)) + rnd.uniform(-0.06, 0.06) - 0.1 * (1 - r / rim)
+        leaves.append((r, mx - math.cos(ang) * L * 0.45, my - math.sin(ang) * L * 0.45, L, L * rnd.uniform(0.42, 0.56), ang, light))
+    leaves.sort(key=lambda e: -e[0] + 0.15 * (e[2] / S))  # (rim first; the middle and the top in front)
+    for (_, x, y, L, W, ang, light) in leaves:
+        dv.polygon(leaf_poly(x, y, L * 1.12, W * 1.25, ang, 8), fill=int(255 * max(0.0, light * 0.8)))
+        da.polygon(leaf_poly(x, y, L * 1.12, W * 1.25, ang, 8), fill=255)
+        dv.polygon(leaf_poly(x, y, L, W, ang, 8), fill=int(255 * min(1.0, light)))
+        half = leaf_poly(x, y, L, W, ang, 8)[: 9]  # (one half a shade lighter: the midrib's crease)
+        dv.polygon(half + [(x, y)], fill=int(255 * min(1.0, light * 1.08)))
+    for _ in range(blossoms):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rim * 0.9 * math.sqrt(rnd.random())
+        fx, fy = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.92
+        fr = S * rnd.uniform(0.026, 0.04)
+        rot = rnd.uniform(0, 2 * math.pi)
+        for k in range(5):
+            pa = rot + k * 2 * math.pi / 5
+            px, py = fx + math.cos(pa) * fr * 0.6, fy + math.sin(pa) * fr * 0.6
+            box = (px - fr * 0.55, py - fr * 0.55, px + fr * 0.55, py + fr * 0.55)
+            dv.ellipse(box, fill=int(255 * rnd.uniform(0.9, 1.0)))
+            da.ellipse(box, fill=255)
+        dv.ellipse((fx - fr * 0.25, fy - fr * 0.25, fx + fr * 0.25, fy + fr * 0.25), fill=180)
+    v = np.asarray(val, dtype=np.float32) / 255.0
+    al = np.asarray(alpha, dtype=np.float32) / 255.0
+    inner = np.asarray(alpha.filter(ImageFilter.GaussianBlur(40)), dtype=np.float32) / 255.0
+    v *= 1.0 - 0.18 * np.clip((inner - 0.55) / 0.45, 0, 1)  # (deep inside the clump: shade)
+    rgb = np.stack([v, v * 0.99, v * 0.95], -1)
+    img = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def bamboo_soft(seed=31):
+    """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
+    from deep to sunlit (a coloured card, like the painted bamboo_a)."""
+    rnd = random.Random(seed)
+    S = 1024
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    greens = [(52, 86, 40), (74, 112, 48), (98, 136, 58), (132, 160, 70), (160, 178, 84)]
+    sprays = []
+    for _ in range(34):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = 0.3 * math.sqrt(rnd.random())
+        sprays.append((S / 2 + math.cos(a) * r * S, S * 0.42 + math.sin(a) * r * S * 0.8))
+    sprays.sort(key=lambda p: p[1])
+    for (sx, sy) in sprays:
+        base = rnd.uniform(-0.5, 0.5) + math.pi / 2  # (hanging down)
+        top = 0.5 - (sy / S - 0.45) * 1.8
+        for k in range(rnd.randint(4, 7)):
+            ang = base + rnd.uniform(-1.1, 1.1)
+            L = S * rnd.uniform(0.09, 0.14)
+            shade = max(0, min(len(greens) - 1, int(top * 3 + rnd.uniform(0, 2))))
+            d.polygon(leaf_poly(sx, sy, L * 1.06, L * 0.2, ang, 8), fill=(28, 46, 24, 255))
+            d.polygon(leaf_poly(sx, sy, L, L * 0.16, ang, 8), fill=greens[shade] + (255,))
+        d.line((sx, sy - S * 0.03, sx, sy), fill=(70, 80, 40, 255), width=3)
+    img = img.resize((512, 512), Image.LANCZOS)
+    img.save(os.path.join(OUT, "bamboo_a_soft.png"))
+    print("wrote bamboo_a_soft")
+
+
+def soft_cards():
+    """The soft style's cards (D116): used instead of the painted ones when ToonMaterials.soft_world is on."""
+    _fine_clump("leafclump_a_soft", 21, 700, (0.045, 0.07))
+    _fine_clump("blossomclump_a_soft", 22, 260, (0.04, 0.06), blossoms=110)
+    bamboo_soft()
+
+
 if __name__ == "__main__":
+    import sys
+    if "--soft" in sys.argv:
+        soft_cards()
+        raise SystemExit
     leafclump()
     blossomclump()
     needleclump()

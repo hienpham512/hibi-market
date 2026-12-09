@@ -83,8 +83,8 @@ static func apply_environment(env: Environment, on: bool) -> void:
 	env.volumetric_fog_enabled = false
 	# (filmic contrast: deep shadows, warm highlights that roll off softly instead of clipping)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC if on else Environment.TONE_MAPPER_LINEAR
-	env.tonemap_exposure = 1.15 if on else 1.0
-	env.tonemap_white = 5.0 if on else 1.0
+	env.tonemap_exposure = 1.0 if on else 1.0
+	env.tonemap_white = 4.0 if on else 1.0
 
 
 ## Puts the pool's lights on the glowing parts (lanterns, shoji, lit counters) nearest the camera's pivot.

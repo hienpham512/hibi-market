@@ -53,6 +53,7 @@ func grow(terrain: WorldTerrain, water_level: float) -> void:
 func _add(node_name: String, mesh: Mesh, at: Array[Transform3D], colours: Array[Color]) -> void:
 	var material := ShaderMaterial.new()
 	material.shader = SHADER
+	material.set_shader_parameter(&"soft", ToonMaterials.soft_world)  # (the soft style: D116)
 	mesh.surface_set_material(0, material)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

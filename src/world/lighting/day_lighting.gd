@@ -134,7 +134,7 @@ func apply(look: LightingPreset) -> void:
 			env.glow_hdr_threshold = 0.95
 		env.fog_light_color = look.fog_color
 		env.fog_density = clampf(look.fog_density * DEPTH_FOG_SCALE, 0.0, 0.85) if depth_fog else look.fog_density
-		env.adjustment_saturation = look.saturation * mood_saturation
+		env.adjustment_saturation = look.saturation * mood_saturation * (1.12 if rich and ToonMaterials.soft_world else 1.0)
 		env.adjustment_brightness = look.brightness * mood_brightness
 		env.adjustment_contrast = look.contrast
 		if env.sky != null and env.sky.sky_material is ShaderMaterial:

@@ -63,6 +63,24 @@ const FOODS: Array[String] = ["cabbage", "carrot", "daikon", "eggplant", "tomato
 	"tea", "cup", "fruit", "calyx", "leaf", "bloom", "head", "tops", "root"]
 
 
+## The soft style's plants (D116): the fine leaf cards (<card>_soft.png) where there are some, a gentle wrapped light
+## instead of the three steps, no rim, and a deeper, less saturated colour that sits with the textured world.
+const CARDS_DIR: String = "res://assets/textures/cards/"
+const PLANT_GRADE: Color = Color(0.80, 0.83, 0.70)
+const MOUND_GRADE: Color = Color(0.46, 0.47, 0.36)
+
+
+static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -> void:
+	if not look.card.is_empty() and ResourceLoader.exists(CARDS_DIR + look.card + "_soft.png"):
+		material.set_shader_parameter(&"albedo_texture", load(CARDS_DIR + look.card + "_soft.png"))
+		material.set_shader_parameter(&"use_texture", true)
+	material.set_shader_parameter(&"softness", 1.0)
+	material.set_shader_parameter(&"rim_amount", 0.0)
+	material.set_shader_parameter(&"noise_amount", 0.06)
+	var grade: Color = PLANT_GRADE if not look.card.is_empty() else MOUND_GRADE  # (mounds and crown bodies: deeper, mossy)
+	material.set_shader_parameter(&"albedo", Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a))
+
+
 ## The detail family of a solid surface, by its material's base name.
 static func family_of(base: String, grain: bool) -> String:
 	var n: String = base.to_lower()
@@ -263,6 +281,8 @@ static func material_for(look: Look, source: Material) -> Material:
 		if look.bill:
 			material.set_shader_parameter(&"billboard_cards", true)
 			material.set_shader_parameter(&"sway_amount", CARD_SWAY * 0.6)
+		if soft_world and (look.plant or look.vcol or not look.card.is_empty()) and look.face.is_empty() and look.soft.is_empty():
+			_soften_plant(material, look, colour)
 	_cache[key] = material
 	return material
 

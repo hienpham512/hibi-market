@@ -313,6 +313,20 @@ def kawara_roof(kt, name, half_w, y_front, y_back, z_front, z_back, y_ridge, z_r
             for p in pts:
                 p.x = x
             wo.sweep(name + "Barge", pts, 0.07, 0.2, kt.charred)
+    if style == "tile":  # (ferns and grass growing on the old tiles, along the ridge and low on the slope: D116)
+        for i in range(kt.rnd.randint(7, 11)):
+            front = kt.rnd.random() < 0.6
+            x = kt.rnd.uniform(-half_w + 0.3, half_w - 0.3)
+            u = kt.rnd.choice((kt.rnd.uniform(0.04, 0.2), kt.rnd.uniform(0.9, 0.97)))
+            at = P(x, u, front) + Vector((0, 0, thick / 2 + 0.06))
+            sz = kt.rnd.uniform(0.4, 0.65)
+            k.crossed_card("RoofFern", kt.rnd.choice(("fern_a", "grass_tuft", "fern_a")), (sz, sz * 0.8), tuple(at), yaw=kt.rnd.uniform(0, 3))
+        for sx in ([kt.rnd.choice((-1, 1))] if kt.rnd.random() < 0.8 else []):  # (ivy trailing from an eave corner)
+            corner = P(sx * (half_w - 0.12), 0.02, True)
+            for j in range(kt.rnd.randint(4, 6)):
+                sz = 0.42 - j * 0.04
+                k.card("RoofIvy", "hedge_a", (sz, sz), (corner.x + kt.rnd.uniform(-0.05, 0.05), corner.y - 0.04, corner.z - 0.1 - j * 0.24),
+                       (math.pi / 2, kt.rnd.uniform(-0.3, 0.3), 0), shadow=False)
     top = z_ridge + thick / 2
     span = 2 * half_w
     if style == "tile":
