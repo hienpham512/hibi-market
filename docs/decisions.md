@@ -2299,3 +2299,25 @@ The owner: "the green is too dark, make it a real cabbage green".
 - The gradient now runs from a fresh, slightly bluish sage green (112, 158, 112) on the outer leaves to a pale
   cream-green heart (218, 234, 174). The smooth outside-to-inside gradient (D172) is kept.
 - Screenshot (local only): `docs/screenshots/realistic/cabbage_v4.jpg`.
+
+## D174 — The other crops in the realistic style (9 Dec)
+The owner: "OK, better now; move on to the others, and remember what we have discussed" (the rules are saved in
+memory: built from real parts, not blobs; veined leaves; real colours; smooth gradients).
+- **Every crop leaf** (`leaf()`) is now built by `rleaf`: a fine grid, gently cupped, a little wavy and puckered, both
+  sides, with the vein texture, its tip only a touch lighter (`tip_mix` 0.18).
+- **Stems are natural:** `CHUBBY_STEM` 1.15 (was 2.2, which gave hexagonal pillars) and 10 sides.
+- **Produce made of real parts** (new helpers: `tube_body`, `spindle`, `grain`, `pinnate`, `bell_flower`, `vgrad` in
+  `finish`):
+  - **Daikon:** a smooth tapering root shading from white to a pale green shoulder, under a rosette of 10 long lobed
+    leaves (pairs of leaflets along a midrib).
+  - **Strawberry:** heart-shaped cone berries, deep red at the tip and lighter at the cap, with 26 golden seeds and a
+    star cap, on a fuller plant.
+  - **Wheat:** 7 straw stalks with flat ears of grains in two alternating rows (no whiskers, D151), in a warm
+    golden tan.
+  - **Soybeans:** curved, flattened pods hanging in clusters, bumpy with three beans each.
+  - **Azuki:** long thin brown pods with bean bumps, and a heap of oval red beans.
+  - **Sweet potato:** tapering, slightly uneven purple-red tubers, lighter at their tops, half in the soil.
+  - **Sesame:** pale pink trumpet flowers, then four-ribbed capsules up the stems.
+  - **Rice:** drooping panicles of small grains on fine branches.
+- **Cost:** about 1.7k–16k triangles a ripe plant; the strawberry is the heaviest, with its seeds.
+- Screenshots (local only): `docs/screenshots/realistic/crops_*.png`.

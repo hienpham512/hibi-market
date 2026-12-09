@@ -43,7 +43,7 @@ WHITE = rgb(255, 253, 246)
 PARTS = []  # (object, colour) of the plant being built
 CHUBBY_LEAF = 1.3
 RADIUS = [0.2]  # (the plant being built: its reach, for the shade inside it)
-CHUBBY_STEM = 2.2
+CHUBBY_STEM = 1.15  # (D174, realistic: natural stems; 2.2 made chunky hexagonal pillars)
 
 
 def part(obj, colour):
@@ -167,58 +167,23 @@ def _axis(base, yaw, tilt, length, bend, t):
 
 
 def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fold=0.25, round_tip=0.22, prof=None):
-    """D141, the reference's leaf: a simple pointed leaf (wide middle, a point at its tip), folded into a V along its
-    midrib, few polygons and flat-shaded so its facets catch the light; a thin double-sided blade; coloured from the
-    plant's green at its stem to yellow-green at its tip. (`round_tip` > 0.3 keeps a rounder end.)"""
-    tip_w = 0.07 if round_tip <= 0.3 else round_tip * 0.6  # (D146: a softer, slightly rounded point)
+    """D141's leaf shape (wide middle, a point or a round tip, folded along its midrib), D174 realistic: built by
+    `rleaf` as a fine grid, gently cupped, its rim a little wavy and its face puckered, both sides, with the vein
+    texture; its tip only a touch lighter (the owner: real colours)."""
+    tip_w = 0.07 if round_tip <= 0.3 else round_tip * 0.6
     prof = prof or ((0.0, 0.08), (0.28, 0.44), (0.58, 0.5), (0.84, 0.3), (1.0, tip_w))
-    width *= CHUBBY_LEAF
-    length *= 0.92
-    thick = max(thick, 0.008)
-    obj = _new(name)
-    bm = bmesh.new()
-    side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
-    top, bot, ts = [], [], []
-    uv_of = {}
-    for t, hw in prof:
-        p, a = _axis(base, yaw, tilt, length, bend, t)
-        up = Vector((math.cos(yaw) * -math.cos(a), math.sin(yaw) * -math.cos(a), math.sin(a)))
-        lift = fold * width * hw * 1.4  # (the V: the midrib low, the edges raised)
-        row_t, row_b = [], []
-        for u in (-1.0, 0.0, 1.0):
-            q = p + side * u * width * hw + up * (lift * abs(u))
-            row_t.append(bm.verts.new(q + up * thick))
-            row_b.append(bm.verts.new(q - up * thick))
-            uv_of[row_t[-1]] = uv_of[row_b[-1]] = ((u + 1) / 2, t)  # (D170: across, and base to tip)
-        top.append(row_t)
-        bot.append(row_b)
-        ts.append(t)
-    for i in range(len(prof) - 1):
-        for j in range(2):
-            bm.faces.new([top[i][j], top[i][j + 1], top[i + 1][j + 1], top[i + 1][j]])
-            bm.faces.new([bot[i][j], bot[i + 1][j], bot[i + 1][j + 1], bot[i][j + 1]])
-    crease = []  # (D150, the owner's reference: a crisp fold along the midrib, one half lit, one in shade)
-    for rows in (top, bot):
-        for i in range(len(rows) - 1):
-            e = bm.edges.get([rows[i][1], rows[i + 1][1]])
-            if e is not None:
-                crease.append(e)
-    for e in crease:
-        e.smooth = False
-    uvl = bm.loops.layers.uv.new("UVMap")
-    for f in bm.faces:
-        for lp in f.loops:
-            lp[uvl].uv = uv_of.get(lp.vert, (0.5, 0.5))
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    for f in bm.faces:
-        f.smooth = True  # (D146, the owner: "a bit softer": smooth shading, the folded shape kept)
-    bm.to_mesh(obj.data)
-    bm.free()
-    obj.data.materials.append(_leaf_mat())
-    obj["gradient_from"] = tuple(base)
-    obj["gradient_len"] = length
-    return part(obj, colour)
+
+    def width_at(t):
+        for (t0, w0), (t1, w1) in zip(prof, prof[1:]):
+            if t <= t1:
+                f = (t - t0) / max(1e-6, t1 - t0)
+                f = f * f * (3 - 2 * f)
+                return 2.0 * (w0 + (w1 - w0) * f)
+        return 2.0 * prof[-1][1]
+    small = length < 0.075
+    return rleaf(name, base, yaw, tilt, length * 0.92, width * CHUBBY_LEAF, colour, bend=bend, cup=fold * 1.6,
+                 wave=0.05 if small else 0.08, pucker=0.002 if small else 0.004, rows=5 if small else 8,
+                 cols=4 if small or width < 0.03 else 6, prof=width_at, tex="leafvein_a", seed=hash(name) % 97, tip_mix=0.18)
 
 
 def ball(name, centre, radii, colour, subdiv=2):
@@ -236,8 +201,8 @@ def ball(name, centre, radii, colour, subdiv=2):
 
 
 def stem(name, a, b, r0, r1, colour=STEM, verts=6, curve=True):
-    r0, r1 = max(r0 * CHUBBY_STEM, 0.012), max(r1 * CHUBBY_STEM, 0.009)  # (chunky stems, D139b)
-    verts = max(verts, 7)
+    r0, r1 = max(r0 * CHUBBY_STEM, 0.005), max(r1 * CHUBBY_STEM, 0.004)  # (D174: natural, no longer chunky)
+    verts = max(verts, 10)
     a, b = Vector(a), Vector(b)
     if curve and (b - a).length > 0.08:  # (D141: a gentle curve, two segments)
         d = b - a
@@ -289,6 +254,104 @@ def flower(name, at, r, petal=WHITE, middle=rgb(250, 200, 70), n=5):
     ball(f"{name}M", (at[0], at[1], at[2] + r * 0.1), (r * 0.35, r * 0.35, r * 0.25), middle, 1)
 
 
+def grain(name, at, direction, length, width, colour):
+    """D174: one small grain / glume: a slim six-sided spindle along `direction` (12 triangles)."""
+    d = Vector(direction).normalized()
+    side = d.cross(Vector((0, 0, 1)))
+    if side.length < 0.01:
+        side = Vector((1, 0, 0))
+    side.normalize()
+    up = side.cross(d).normalized()
+    obj = _new(name)
+    bm = bmesh.new()
+    a = bm.verts.new(Vector(at))
+    b = bm.verts.new(Vector(at) + d * length)
+    ring = []
+    for q in range(6):
+        ang = q * math.tau / 6
+        ring.append(bm.verts.new(Vector(at) + d * length * 0.45 + (side * math.cos(ang) + up * math.sin(ang) * 0.7) * width))
+    for q in range(6):
+        bm.faces.new([a, ring[(q + 1) % 6], ring[q]])
+        bm.faces.new([b, ring[q], ring[(q + 1) % 6]])
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(_mat())
+    return part(obj, colour)
+
+
+def pinnate(name, base, yaw, tilt, length, colour, bend=0.6, pairs=5, rnd=None):
+    """D174: a daikon leaf: a curving midrib with pairs of lobed leaflets growing larger toward a big round end
+    leaflet."""
+    pts = [(_axis(base, yaw, tilt, length, bend, t)[0]) for t in (0.0, 0.35, 0.7, 1.0)]
+    stem(name + "Rib", tuple(pts[0]), tuple(pts[-1]), 0.006, 0.003, rgb(150, 190, 110))
+    side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
+    for j in range(pairs):
+        t = 0.3 + 0.62 * j / max(1, pairs - 1)
+        at, a = _axis(base, yaw, tilt, length, bend, t)
+        ln = length * (0.16 + 0.16 * t)
+        for sd in (-1, 1):
+            ly = yaw + sd * 1.1 + (rnd.uniform(-0.15, 0.15) if rnd else 0)
+            rleaf(f"{name}L{j}_{sd}", tuple(at), ly, a + 0.3, ln, ln * 0.75, colour, bend=0.4, cup=0.35, wave=0.14, pucker=0.003,
+                  rows=5, cols=4, prof=_round_leaf, tex="leafvein_a", seed=j * 3 + (sd > 0), tip_mix=0.1)
+    at, a = _axis(base, yaw, tilt, length, bend, 0.92)
+    rleaf(name + "End", tuple(at), yaw, a, length * 0.32, length * 0.24, colour, bend=0.5, cup=0.4, wave=0.16, pucker=0.004,
+          rows=6, cols=5, prof=_round_leaf, tex="leafvein_a", seed=11, tip_mix=0.12)
+
+
+def tube_body(name, base, direction, length, radius_at, colour, ring=8, segs=10, flat=1.0, curve=0.0, ribs=0, rib_amt=0.0,
+              bumps=0, bump_amt=0.0, droop=None):
+    """D174: a body swept along a gently curving axis: radius_at(t) its profile, flattened sideways by `flat`, ribbed
+    (`ribs` round it) or bumpy along it (`bumps`: a pod's beans), closed at both ends."""
+    d = Vector(direction).normalized()
+    side = d.cross(Vector((0, 0, 1)))
+    if side.length < 0.01:
+        side = Vector((1, 0, 0))
+    side.normalize()
+    up = side.cross(d).normalized()
+    bend_dir = Vector(droop) if droop is not None else -up
+    obj = _new(name)
+    bm = bmesh.new()
+    rows = []
+    for i in range(segs + 1):
+        t = i / segs
+        c = Vector(base) + d * length * t + bend_dir * curve * length * t * t
+        r = radius_at(t)
+        if bumps:
+            r *= 1.0 + bump_amt * (0.5 + 0.5 * math.cos(t * bumps * math.tau - math.pi))
+        row = []
+        for q in range(ring):
+            a = q * math.tau / ring
+            rr = r * (1.0 + rib_amt * math.cos(a * ribs)) if ribs else r
+            row.append(bm.verts.new(c + side * math.cos(a) * rr * flat + up * math.sin(a) * rr))
+        rows.append(row)
+    for i in range(segs):
+        for q in range(ring):
+            bm.faces.new([rows[i][q], rows[i][(q + 1) % ring], rows[i + 1][(q + 1) % ring], rows[i + 1][q]])
+    a = bm.verts.new(Vector(base) - d * 0.001)
+    b = bm.verts.new(Vector(base) + d * length + bend_dir * curve * length + d * 0.001)
+    for q in range(ring):
+        bm.faces.new([a, rows[0][(q + 1) % ring], rows[0][q]])
+        bm.faces.new([b, rows[-1][q], rows[-1][(q + 1) % ring]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.materials.append(_mat())
+    return part(obj, colour)
+
+
+def spindle(t):
+    return math.sin(math.pi * max(0.02, min(0.98, t))) ** 0.6
+
+
+def bell_flower(name, at, size, colour, facing=(0, 0, -1)):
+    """A small trumpet flower (sesame, soy, azuki): a flared bell along `facing`."""
+    return tube_body(name, at, facing, size * 1.4, lambda t: size * (0.25 + 0.75 * t ** 1.8), colour, ring=8, segs=4)
+
+
 def fruit(name, at, r, colour, squash=1.0):
     return ball(name, at, (r, r, r * squash), colour)
 
@@ -296,19 +359,24 @@ def fruit(name, at, r, colour, squash=1.0):
 # --- the crops (the paintings' stages, in 3D) -------------------------------------------------------------------------
 
 def daikon(st, rnd):
+    """D174, realistic: a smooth tapering white root, its shoulder out of the soil going pale green at the top; a
+    rosette of long deeply-lobed leaves (pairs of leaflets along a midrib), fresh green."""
     if st == 0:
         return sprout(rnd)
-    mound(0.2)
-    if st >= 2:  # the white shoulder out of the soil, pale green at its top
-        w, h = (0.08, 0.09) if st == 2 else (0.12, 0.18)
-        o = k.lathe("DaikonRoot", [(0.0, -0.02), (w, -0.02), (w * 1.02, h * 0.6), (w * 0.85, h * 0.95), (w * 0.4, h * 1.08), (0.0, h * 1.1)],
-                    (0, 0, 0), _mat(), verts=14)
+    if st >= 2:
+        w, h = (0.07, 0.09) if st == 2 else (0.1, 0.17)
+        prof = [(0.0, -0.03), (w * 0.7, -0.03), (w * 0.95, h * 0.2), (w, h * 0.55), (w * 0.96, h * 0.85), (w * 0.8, h * 1.0),
+                (w * 0.45, h * 1.08), (0.0, h * 1.1)]
+        o = k.lathe("DaikonRoot", prof, (0, 0, 0), _mat(), verts=20)
+        o["vgrad"] = [*rgb(246, 244, 232), *rgb(170, 204, 130), h * 0.45, h * 1.05]
         part(o, WHITE)
-        part(k.lathe("DaikonTop", [(0.0, h * 0.85), (w * 0.9, h * 0.85), (w * 0.5, h * 1.08), (0.0, h * 1.12)], (0, 0, 0.002), _mat(), verts=14),
-             rgb(196, 222, 150))
-    n, ln = (4, 0.2) if st == 1 else ((6, 0.3) if st == 2 else (7, 0.36))
+    n, ln = (4, 0.2) if st == 1 else ((7, 0.3) if st == 2 else (10, 0.36))
     z = 0.04 if st == 1 else (0.08 if st == 2 else 0.15)
-    rosette("DaikonLeaf", rnd, n, ln, 0.1, 0.45, bend=0.7, base=(0, 0, z))
+    greens = (rgb(72, 136, 66), rgb(84, 148, 70), rgb(64, 126, 62))
+    for i in range(n):
+        yaw = i * math.tau / n * 1.4 + rnd.uniform(-0.2, 0.2)
+        pinnate(f"DaikonLeaf{i}", (0, 0, z), yaw, 0.4 + rnd.uniform(-0.12, 0.15), ln * rnd.uniform(0.85, 1.05), greens[i % 3],
+                bend=0.8, pairs=4 if st == 1 else 5, rnd=rnd)
 
 
 def cabbage(st, rnd):
@@ -371,11 +439,9 @@ def soybeans(st, rnd):
             for q in range(3):
                 yaw = a + (q - 1) * 0.35
                 at = Vector((math.cos(yaw) * 0.085, math.sin(yaw) * 0.085, h * 0.55 + 0.01 * q))
-                o = k.blob(f"SoyPod{c}_{q}", (0.05, 0.036, 0.12), tuple(at), _mat(), rot=(0.75, 0, yaw + math.pi / 2), subdiv=2)
-                part(o, pod)
-                for b in range(3):
-                    off = (b - 1) * 0.03
-                    fruit(f"SoyBean{c}_{q}_{b}", tuple(at + Vector((math.cos(yaw) * 0.012, math.sin(yaw) * 0.012, off))), 0.02, rgb(196, 214, 120))
+                d = Vector((math.cos(yaw) * 0.45, math.sin(yaw) * 0.45, -0.9))  # (D174: real pods hanging, bumpy with 3 beans)
+                tube_body(f"SoyPod{c}_{q}", tuple(at), tuple(d), 0.075, lambda t: 0.016 * spindle(t), rgb(170, 186, 104),
+                          flat=0.6, curve=0.18, bumps=3, bump_amt=0.35, droop=(math.cos(yaw), math.sin(yaw), 0))
 
 
 def tea_leaves(st, rnd):
@@ -430,56 +496,63 @@ def azuki(st, rnd):
         leaf(f"AzukiLeaf{j}", (0, 0, h * (0.6 + 0.2 * j)), yaw, 1.05, 0.085, 0.07, GREENS[(j + 2) % 3], bend=0.3, round_tip=0.45)
     if st == 2:
         for j, a in enumerate((0.5, 2.6, 4.4)):
-            flower(f"AzukiFlower{j}", (math.cos(a) * 0.05, math.sin(a) * 0.05, h * 0.9), 0.016, rgb(250, 226, 90), rgb(240, 190, 60), 4)
+            flower(f"AzukiFlower{j}", (math.cos(a) * 0.05, math.sin(a) * 0.05, h * 0.9), 0.016, rgb(246, 222, 96), rgb(232, 182, 60), 4)
     if st == 3:
         brown = rgb(176, 132, 82)
         for q in range(6):  # long pods hanging in a bunch
             yaw = q * math.tau / 6
             at = (math.cos(yaw) * 0.05, math.sin(yaw) * 0.05, h * 0.6)
-            o = k.blob(f"AzukiPod{q}", (0.03, 0.026, 0.15), at, _mat(), rot=(0.55, 0, yaw + math.pi / 2), subdiv=2)
-            part(o, brown)
+            d = Vector((math.cos(yaw) * 0.6, math.sin(yaw) * 0.6, -0.8))  # (D174: long thin pods, beans showing as bumps)
+            tube_body(f"AzukiPod{q}", at, tuple(d), 0.13, lambda t: 0.009 * spindle(t), brown, ring=6, segs=12, bumps=7, bump_amt=0.25,
+                      curve=0.15, droop=(math.cos(yaw), math.sin(yaw), 0))
         red = rgb(172, 38, 46)
         for b in range(16):  # the heap of red beans
             a = b * 2.4
             rr = 0.03 * math.sqrt(b)
-            fruit(f"AzukiBean{b}", (0.12 + math.cos(a) * rr * 0.6, -0.06 + math.sin(a) * rr * 0.6, 0.02 + 0.016 * (b < 5)), 0.022, red, 0.75)
+            bx, by = 0.12 + math.cos(a) * rr * 0.6, -0.06 + math.sin(a) * rr * 0.6
+            tube_body(f"AzukiBean{b}", (bx - 0.012, by, 0.012 + 0.012 * (b < 5)), (1, 0.3 * math.sin(b), 0), 0.026,
+                      lambda t: 0.011 * spindle(t) ** 0.5, red, ring=8, segs=5, flat=0.8)  # (D174: oval beans)
 
 
 def wheat(st, rnd):
-    """Wheat after the owner's reference (D151): a few thick stalks, each topped by a plump head of overlapping kernel
-    scales (no whiskers), long ribbon leaves curving out from them; green, then all golden."""
+    """D174, realistic: several straw stalks, long ribbon leaves curving from them, each topped by a flat ear of small
+    grains in two alternating rows up the stem (no whiskers: the owner's reference, D151); green, then golden tan."""
     if st == 0:
         return sprout(rnd)
-    h = (0.2, 0.34, 0.42)[st - 1]
+    h = (0.2, 0.36, 0.44)[st - 1]
     gold = st == 3
-    stalk = rgb(206, 186, 74) if gold else rgb(132, 182, 80)
-    head = rgb(244, 198, 64) if gold else rgb(160, 200, 96)
-    blade = rgb(214, 190, 80) if gold else G_MID
-    count = (3, 4, 5)[st - 1]
+    stalk = rgb(200, 164, 86) if gold else rgb(128, 176, 84)
+    head = rgb(210, 158, 64) if gold else rgb(150, 192, 98)
+    blade = rgb(190, 156, 82) if gold else rgb(90, 150, 70)
+    count = (3, 6, 7)[st - 1]
     for i in range(count):
         a = i * math.tau / count + rnd.uniform(-0.25, 0.25)
-        rr = 0.0 if i == 0 else 0.03
+        rr = 0.0 if i == 0 else rnd.uniform(0.02, 0.045)
         foot = Vector((math.cos(a) * rr, math.sin(a) * rr, 0.0))
         hh = h * rnd.uniform(0.86, 1.04)
-        top = foot + Vector((math.cos(a) * hh * 0.14, math.sin(a) * hh * 0.14, hh))
-        stem(f"WheatStalk{i}", foot, top, 0.011, 0.009, stalk)
-        for b in range(2):  # long ribbon leaves curving out from the stalk
-            z = hh * (0.25 + 0.3 * b)
+        top = foot + Vector((math.cos(a) * hh * 0.12, math.sin(a) * hh * 0.12, hh))
+        stem(f"WheatStalk{i}", foot, top, 0.007, 0.005, stalk)
+        for b in range(2):
+            z = hh * (0.2 + 0.28 * b)
             at = foot + (top - foot) * (z / hh)
-            leaf(f"WheatBlade{i}_{b}", tuple(at), a + (0.9 if b else -0.9) + rnd.uniform(-0.3, 0.3), 0.55, h * 0.55, 0.026, blade,
-                 bend=0.9, fold=0.2, round_tip=0.1)
-        if st >= 2:  # the plump head: rings of three overlapping kernel scales, the rings turning, tapering to its tip
+            leaf(f"WheatBlade{i}_{b}", tuple(at), a + (0.9 if b else -0.9) + rnd.uniform(-0.3, 0.3), 0.55, h * 0.6, 0.02, blade,
+                 bend=1.0, fold=0.15, round_tip=0.1)
+        if st >= 2:
             lean = (top - foot).normalized()
-            rings = 5
-            for g in range(rings):  # (D151b: a big plump head, a third of the stalk, like the reference's)
-                taper = 1.0 - 0.4 * (g / (rings - 1)) ** 1.5
-                for q in range(3):
-                    ang = a + q * math.tau / 3 + g * 0.6
-                    out = Vector((math.cos(ang), math.sin(ang), 0.0)) * 0.026 * taper
-                    at = top + lean * (0.02 + g * 0.036) + out
-                    o = k.blob(f"Kernel{i}_{g}_{q}", (0.048 * taper, 0.04 * taper, 0.062 * taper), tuple(at), _mat(), rot=(0.4, 0, ang + math.pi / 2), subdiv=1)
-                    part(o, head)
-            fruit(f"HeadTip{i}", tuple(top + lean * (0.02 + rings * 0.036)), 0.024, head, 1.4)
+            flat = Vector((-math.sin(a), math.cos(a), 0.0))
+            n = 10
+            ear_len = hh * 0.3
+            for g in range(n):
+                t = g / (n - 1)
+                taper = 1.0 - 0.45 * t ** 1.4
+                at = top + lean * (ear_len * t)
+                for sd in (-1, 1):
+                    off = flat * sd * 0.016 * taper
+                    d = (lean * 1.0 + flat * sd * 0.55).normalized()
+                    for q, (fw, lift) in enumerate(((0.0, 0.0), (0.006, 0.004))):
+                        grain(f"Grain{i}_{g}_{sd}_{q}", tuple(at + off + lean * (lift + (0.006 if sd > 0 else 0))),
+                              tuple(d), 0.038 * taper, 0.012 * taper, head)
+            grain(f"EarTip{i}", tuple(top + lean * ear_len), tuple(lean), 0.022, 0.006, head)
 
 
 def strawberry(st, rnd):
@@ -488,7 +561,7 @@ def strawberry(st, rnd):
     if st == 0:
         return sprout(rnd)
     oval = ((0.0, 0.06), (0.3, 0.42), (0.6, 0.48), (0.85, 0.32), (1.0, 0.0))
-    n = (5, 7, 7)[st - 1]  # (D152: fewer leaves, the berries show)
+    n = (6, 9, 10)[st - 1]  # (D152: fewer leaves, the berries show; D174 a fuller plant again, the berries still out front)
     for i in range(n):
         yaw = i * math.tau / n * 1.5 + rnd.uniform(-0.25, 0.25)
         ln = (0.08, 0.11, 0.13)[st - 1] * rnd.uniform(0.8, 1.05)
@@ -501,16 +574,33 @@ def strawberry(st, rnd):
         for j, a in enumerate((0.6, 2.5, 4.4)):
             flower(f"StrawFlower{j}", (math.cos(a) * 0.06, math.sin(a) * 0.06, 0.07), 0.018)
     if st == 3:
-        for j in range(9):  # (cone berries hanging out from among the leaves)
+        for j in range(9):  # (D174: heart-shaped cone berries, deep red at the tip, lighter at the cap, golden seeds)
             a = j * 0.9 + 0.2
             rr = 0.08 + 0.04 * (j % 2)
-            p = (math.cos(a) * rr, math.sin(a) * rr, 0.035 + 0.015 * (j % 3))
-            o = k.lathe(f"Berry{j}", [(0.0, 0.0), (0.03, 0.015), (0.044, 0.05), (0.038, 0.074), (0.0, 0.082)], (0, 0, 0), _mat(), verts=12)
+            p = Vector((math.cos(a) * rr, math.sin(a) * rr, 0.035 + 0.015 * (j % 3)))
+            prof = [(0.0, 0.0), (0.012, 0.004), (0.028, 0.018), (0.042, 0.044), (0.046, 0.064), (0.04, 0.078), (0.022, 0.086),
+                    (0.0, 0.088)]
+            o = k.lathe(f"Berry{j}", prof, (0, 0, 0), _mat(), verts=16)
             o.rotation_euler = (math.pi - 0.5, 0, a + math.pi / 2)
-            o.location = (p[0], p[1], p[2] + 0.06)
-            part(o, rgb(232, 52, 66))
-            for c in range(4):
-                leaf(f"BerryCap{j}_{c}", (p[0], p[1], p[2] + 0.062), c * math.tau / 4, 1.3, 0.02, 0.012, G_MID, bend=0.2)
+            o.location = (p.x, p.y, p.z + 0.06)
+            o["vgrad"] = [*rgb(196, 28, 44), *rgb(236, 92, 84), p.z - 0.01, p.z + 0.06]
+            part(o, rgb(224, 48, 60))
+            bpy.context.view_layer.update()
+            mw = o.matrix_world
+            axis = (mw @ Vector((0, 0, 0.088)) - mw @ Vector((0, 0, 0))).normalized()
+            tipp = mw @ Vector((0, 0, 0))
+            for q in range(26):  # (the seeds: tiny golden grains over the skin)
+                t = rnd.uniform(0.12, 0.85)
+                ang = rnd.uniform(0, math.tau)
+                rad = 0.046 * math.sin(math.pi * min(1.0, t * 1.05)) ** 0.8
+                side = axis.cross(Vector((0, 0, 1)))
+                side = side.normalized() if side.length > 0.01 else Vector((1, 0, 0))
+                up = side.cross(axis).normalized()
+                c = tipp + axis * (0.088 * t) + (side * math.cos(ang) + up * math.sin(ang)) * rad * 1.02
+                grain(f"Seed{j}_{q}", tuple(c), tuple(axis), 0.006, 0.0022, rgb(232, 200, 90))
+            cap = tipp + axis * 0.09
+            for c in range(7):  # (the star-shaped green cap)
+                leaf(f"BerryCap{j}_{c}", tuple(cap), c * math.tau / 7, 1.45, 0.028, 0.012, rgb(88, 146, 70), bend=0.3)
 
 
 def sweet_potato(st, rnd):
@@ -528,8 +618,10 @@ def sweet_potato(st, rnd):
         leaf(f"Heart{i}", at, yaw, 0.9, ln, ln * 0.85, GREENS[[0, 2, 1][i % 3]], bend=0.25, fold=0.25, round_tip=0.3, prof=heart)
     if st == 3:
         for j, a in enumerate((0.5, 2.6, 4.6)):
-            o = k.blob(f"Tuber{j}", (0.13, 0.07, 0.07), (math.cos(a) * 0.12, math.sin(a) * 0.1, 0.03), _mat(), rot=(0, 0.25, a), subdiv=2)
-            part(o, rgb(180, 66, 100))
+            cx, cy = math.cos(a) * 0.06, math.sin(a) * 0.05  # (D174: tapering spindle tubers, uneven, half in the soil)
+            o = tube_body(f"Tuber{j}", (cx, cy, 0.02), (math.cos(a), math.sin(a), -0.08), 0.2,
+                          lambda t: 0.042 * spindle(t) ** 0.8, rgb(168, 60, 92), ring=10, segs=12, flat=0.9, bumps=2, bump_amt=0.12, curve=0.1)
+            o["vgrad"] = [*rgb(150, 48, 82), *rgb(196, 92, 118), -0.01, 0.07]
 
 
 def sesame(st, rnd):
@@ -550,11 +642,11 @@ def sesame(st, rnd):
                 p = (foot[0] + (top[0] - foot[0]) * t, foot[1] + (top[1] - foot[1]) * t, top[2] * t)
                 ang = a + j * 1.6
                 out = (p[0] + math.cos(ang) * 0.02, p[1] + math.sin(ang) * 0.02, p[2])
-                if st == 2:
-                    fruit(f"Bell{si}_{j}", out, 0.03, rgb(252, 226, 236), 1.35)
-                else:
-                    o = k.blob(f"Pod{si}_{j}", (0.042, 0.042, 0.1), out, _mat(), rot=(0.2, 0, ang), subdiv=2)
-                    part(o, rgb(184, 202, 110))
+                if st == 2:  # (D174: pale pink trumpets, hanging out and down)
+                    bell_flower(f"Bell{si}_{j}", out, 0.022, rgb(250, 226, 234), (math.cos(ang) * 0.7, math.sin(ang) * 0.7, -0.5))
+                else:  # (D174: four-ribbed capsules up the stem)
+                    tube_body(f"Pod{si}_{j}", (out[0], out[1], out[2] - 0.03), (math.cos(ang) * 0.15, math.sin(ang) * 0.15, 1), 0.075,
+                              lambda t: 0.018 * spindle(t) ** 0.5, rgb(160, 186, 96), ring=12, segs=6, ribs=4, rib_amt=0.22)
 
 
 def _squash(name, r, colour, ribs=10):
@@ -649,9 +741,14 @@ def rice(st, rnd):
             top = Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, h * 1.05))
             stem(f"RiceStalk{i}", (0, 0, 0.0), tuple(top), 0.005, 0.004, blade)
             droop = Vector((math.cos(a) * 0.05, math.sin(a) * 0.05, -0.03 if ripe else 0.01))
-            for g in range(4):
-                t = (g + 1) / 4
-                fruit(f"RiceGrain{i}_{g}", tuple(top + droop * t), 0.016, head, 1.3)
+            for br in range(4):  # (D174: a drooping panicle: fine branches of small grains)
+                ba = a + (br - 1.5) * 0.35
+                bdir = Vector((math.cos(ba) * 0.05, math.sin(ba) * 0.05, -0.03 if ripe else 0.01))
+                for g in range(6):
+                    t = (g + 1) / 6
+                    at = top + droop * (0.3 + 0.3 * br / 3) + bdir * t
+                    grain(f"RiceGrain{i}_{br}_{g}", tuple(at), tuple(bdir.normalized() + Vector((0, 0, -0.3 if ripe else 0.2))),
+                          0.016, 0.0055, head)
 
 
 CROPS = {"daikon": daikon, "cabbage": cabbage, "soybeans": soybeans, "tea_leaves": tea_leaves, "azuki": azuki,
@@ -687,7 +784,12 @@ def finish(height):
             d = n.dot(Vector((-0.4, -0.5, 0.77)))
             sun = 0.74 + 0.42 * max(0.0, min(1.0, d * 1.4 + 0.25))  # (D150: a clearer lit side and shade side)
             light = occl * sun
-            if "grad_dark" in o:  # (D172: one smooth gradient over the whole plant, dark outside to pale in the middle)
+            if "vgrad" in o:  # (D174: a smooth colour up a part: a daikon white below, pale green at its shoulder)
+                vg = list(o["vgrad"])
+                c0, c1, z0, z1 = vg[0:3], vg[3:6], vg[6], vg[7]
+                f = max(0.0, min(1.0, (p.z - z0) / max(1e-4, z1 - z0)))
+                c = Vector(c0).lerp(Vector(c1), f * f * (3 - 2 * f)) * (0.82 + 0.18 * light)
+            elif "grad_dark" in o:  # (D172: one smooth gradient over the whole plant, dark outside to pale in the middle)
                 rr = min(1.0, math.hypot(p.x, p.y) / max(0.06, RADIUS[0]))
                 g = Vector(o["grad_light"]).lerp(Vector(o["grad_dark"]), rr ** 1.6)
                 c = g * light * (0.97 + 0.06 * (vary - 0.92) / 0.16)
