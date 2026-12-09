@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3nmqht0q80ht"
-path.s3tc="res://.godot/imported/tree_maple_real_a_leafatlas_a.png-03c4b9d04de221aecd374591a0cdddb0.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_maple_real_a_leafatlas_a.png-03c4b9d04de221aecd374591a0cdddb0.etc2.ctex"
+uid="uid://cguodr07vtlol"
+path.s3tc="res://.godot/imported/tree_persimmon_a_leafatlas_a.png-bdc7cb71270dd19308f167e5dad28913.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_persimmon_a_leafatlas_a.png-bdc7cb71270dd19308f167e5dad28913.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/world/tree_maple_real_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/tree_maple_real_a_leafatlas_a.png-03c4b9d04de221aecd374591a0cdddb0.s3tc.ctex", "res://.godot/imported/tree_maple_real_a_leafatlas_a.png-03c4b9d04de221aecd374591a0cdddb0.etc2.ctex"]
+source_file="res://assets/models/world/tree_persimmon_a_leafatlas_a.png"
+dest_files=["res://.godot/imported/tree_persimmon_a_leafatlas_a.png-bdc7cb71270dd19308f167e5dad28913.s3tc.ctex", "res://.godot/imported/tree_persimmon_a_leafatlas_a.png-bdc7cb71270dd19308f167e5dad28913.etc2.ctex"]
 
 [params]
 

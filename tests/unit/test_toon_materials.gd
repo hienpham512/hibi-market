@@ -147,8 +147,8 @@ func test_field_crops_cast_no_shadow() -> void:
 const BUDGETS: Dictionary[String, int] = {  # (×1.5–1.7 for the chunky pass, the owner 7 Dec: rounder bevels, D67)
 	"res://assets/models/stall_sweets_lv1.glb": 8500,        # stall lv1-lv2: 1.5-5k, chunky
 	"res://assets/models/prop_toro_a.glb": 1300,             # small prop: 100-800, chunky
-	"res://assets/models/tree_keyaki_a.glb": 6000,           # tree: soft puffs and a grassy foot (D88), 3-6k
-	"res://assets/models/nature_willow_a.glb": 6000,         # tree: soft dome, falling strands, grassy foot (D88)
+	"res://assets/models/tree_keyaki_a.glb": 24000,          # tree modelled leaf by leaf (D162), ~21k
+	"res://assets/models/nature_willow_a.glb": 14000,        # willow leaf by leaf, hanging strands (D162), ~11k
 	"res://assets/models/water_embankment_a.glb": 5000,      # bridge / pier piece: 500-3,000, chunky
 	"res://assets/models/water_embankment_steps_a.glb": 5000,
 	"res://assets/models/water_bank_far_a.glb": 4500,

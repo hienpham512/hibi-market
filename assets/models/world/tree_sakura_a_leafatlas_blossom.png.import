@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhfcclt0g2hg2"
-path.s3tc="res://.godot/imported/tree_maple_real_a_fern_a.png-1f9d49b0ea7bef1efba2a82917c1616a.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_maple_real_a_fern_a.png-1f9d49b0ea7bef1efba2a82917c1616a.etc2.ctex"
+uid="uid://cj6u6tahcwb8i"
+path.s3tc="res://.godot/imported/tree_sakura_a_leafatlas_blossom.png-8c2e421aa82385c8dd963edb2b8458a0.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_sakura_a_leafatlas_blossom.png-8c2e421aa82385c8dd963edb2b8458a0.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "1f66b026084a4d655d1d3c6396f1e8c7"
+"md5": "0cbec9d783660183e794e2f0e3732053"
 }
 
 [deps]
 
-source_file="res://assets/models/world/tree_maple_real_a_fern_a.png"
-dest_files=["res://.godot/imported/tree_maple_real_a_fern_a.png-1f9d49b0ea7bef1efba2a82917c1616a.s3tc.ctex", "res://.godot/imported/tree_maple_real_a_fern_a.png-1f9d49b0ea7bef1efba2a82917c1616a.etc2.ctex"]
+source_file="res://assets/models/world/tree_sakura_a_leafatlas_blossom.png"
+dest_files=["res://.godot/imported/tree_sakura_a_leafatlas_blossom.png-8c2e421aa82385c8dd963edb2b8458a0.s3tc.ctex", "res://.godot/imported/tree_sakura_a_leafatlas_blossom.png-8c2e421aa82385c8dd963edb2b8458a0.etc2.ctex"]
 
 [params]
 

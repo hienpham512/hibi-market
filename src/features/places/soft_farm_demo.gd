@@ -138,29 +138,6 @@ func run(on: Places, to_folder: String) -> void:
 		await _shot("p_planted_bearing")
 		get_tree().quit()
 		return
-	if OS.get_cmdline_user_args().has("--real-tree"):  # (D161: the leaf-by-leaf test maple beside the painted one)
-		var scene: PackedScene = load("res://assets/models/world/tree_maple_real_a.glb")
-		var real: Node3D = scene.instantiate()
-		farm.add_child(real)
-		ToonMaterials.apply(real)
-		real.global_position = Vector3(2.5, 0, -25)
-		await _wait(0.5)
-		await _view(farm, Vector3(0.2, 0, -25), 0.1, 0)
-		await _wait(0.8)
-		await _shot("rt_game_view")
-		await _view(farm, Vector3(2.5, 0, -25), 0.04, 0)
-		await _wait(0.8)
-		await _shot("rt_close")
-		var side := Camera3D.new()
-		farm.add_child(side)
-		side.fov = 40.0
-		side.global_position = Vector3(0.2, 1.6, -15.5)
-		side.look_at(Vector3(0.2, 1.8, -25))
-		side.make_current()
-		await _wait(0.8)
-		await _shot("rt_side")
-		get_tree().quit()
-		return
 	if OS.get_cmdline_user_args().has("--trees"):  # (D126: the trees close, their limbs into the leaves)
 		var spots: Array = [[Vector3(-36, 0, 18), "sakura"], [Vector3(-2, 0, -25), "maple"], [Vector3(2, 0, 18), "small_round"],
 			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"], [Vector3(-4.4, 0, -11.6), "order_board"]]

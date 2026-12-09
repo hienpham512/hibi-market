@@ -447,6 +447,130 @@ def leaf_atlas(name="leafatlas_a"):
     print("wrote", name)
 
 
+def _atlas_save(name, val, alpha, rim=0.16):
+    v = np.asarray(val, dtype=np.float32) / 255.0
+    al = np.asarray(alpha, dtype=np.float32) / 255.0
+    edge = np.asarray(alpha.filter(ImageFilter.GaussianBlur(4)), dtype=np.float32) / 255.0
+    v *= 1.0 - rim * np.clip(1.0 - edge * 1.4, 0, 1)
+    rgb = np.stack([v, v * 0.99, v * 0.95], -1)
+    img = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def ginkgo_atlas(name="leafatlas_ginkgo"):
+    """D162: ginkgo fans (2x2, stalk at the bottom of each cell): a fan with a notch at the top, a wavy rim and veins
+    radiating from the stalk; one cell a pair of fans."""
+    S, cell = 1024, 512
+    val, alpha = Image.new("L", (S, S), 0), Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    rnd = random.Random(5)
+    def fan(bx, by, L, ang, spread=1.0):
+        pts = [(bx, by)]
+        n = 40
+        for i in range(n + 1):
+            t = i / n
+            th = ang + (-0.95 + 1.9 * t) * spread
+            r = L * (1.0 + 0.04 * math.sin(t * 40)) * (0.82 if abs(t - 0.5) < 0.05 else 1.0)  # (wavy; the notch)
+            pts.append((bx + math.cos(th) * r * 0.55 + math.cos(ang) * L * 0.42, by + math.sin(th) * r * 0.55 + math.sin(ang) * L * 0.42))
+        dv.line([(bx, by), (bx + math.cos(ang) * L * 0.42, by + math.sin(ang) * L * 0.42)], fill=140, width=7)
+        da.line([(bx, by), (bx + math.cos(ang) * L * 0.42, by + math.sin(ang) * L * 0.42)], fill=255, width=7)
+        dv.polygon(pts[1:] + [(bx + math.cos(ang) * L * 0.42, by + math.sin(ang) * L * 0.42)], fill=int(255 * 0.9))
+        da.polygon(pts[1:] + [(bx + math.cos(ang) * L * 0.42, by + math.sin(ang) * L * 0.42)], fill=255)
+        cx, cy = bx + math.cos(ang) * L * 0.42, by + math.sin(ang) * L * 0.42
+        for i in range(12):
+            th = ang + (-0.85 + 1.7 * i / 11) * spread
+            dv.line([(cx, cy), (cx + math.cos(th) * L * 0.5, cy + math.sin(th) * L * 0.5)], fill=int(255 * 0.78), width=3)
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        if q < 3:
+            fan(bx, by, cell * (0.9, 0.8, 0.85)[q], -math.pi / 2, (1.0, 0.85, 1.1)[q])
+        else:
+            fan(bx, by, cell * 0.62, -math.pi / 2 - 0.5)
+            fan(bx, by, cell * 0.62, -math.pi / 2 + 0.5)
+    _atlas_save(name, val, alpha)
+
+
+def blossom_atlas(name="leafatlas_blossom"):
+    """D162: cherry / plum blossom clusters (2x2): five-petal flowers with notched petals and a darker eye, three to
+    five in a bunch on a short stalk; one cell a single open flower."""
+    S, cell = 1024, 512
+    val, alpha = Image.new("L", (S, S), 0), Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    rnd = random.Random(8)
+    def flower(fx, fy, fr, light):
+        rot = rnd.uniform(0, 2 * math.pi)
+        for kk in range(5):
+            pa = rot + kk * 2 * math.pi / 5
+            px, py = fx + math.cos(pa) * fr * 0.55, fy + math.sin(pa) * fr * 0.55
+            pr = fr * 0.5
+            dv.ellipse((px - pr, py - pr, px + pr, py + pr), fill=int(255 * light * rnd.uniform(0.92, 1.0)))
+            da.ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+            nx, ny = fx + math.cos(pa) * fr * 1.02, fy + math.sin(pa) * fr * 1.02  # (the notch at the petal's tip)
+            dv.ellipse((nx - fr * 0.1, ny - fr * 0.1, nx + fr * 0.1, ny + fr * 0.1), fill=0)
+            da.ellipse((nx - fr * 0.1, ny - fr * 0.1, nx + fr * 0.1, ny + fr * 0.1), fill=0)
+        dv.ellipse((fx - fr * 0.28, fy - fr * 0.28, fx + fr * 0.28, fy + fr * 0.28), fill=int(255 * light * 0.62))
+        for kk in range(7):
+            a = kk * 2 * math.pi / 7
+            dv.line([(fx, fy), (fx + math.cos(a) * fr * 0.42, fy + math.sin(a) * fr * 0.42)], fill=int(255 * 0.5), width=3)
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        dv.line([(bx, by), (bx, by - cell * 0.3)], fill=110, width=8)
+        da.line([(bx, by), (bx, by - cell * 0.3)], fill=255, width=8)
+        if q == 3:
+            flower(bx, oy + cell * 0.45, cell * 0.36, 0.98)
+            continue
+        n = (5, 4, 3)[q]
+        for kk in range(n):
+            fx = bx + rnd.uniform(-0.26, 0.26) * cell
+            fy = oy + cell * rnd.uniform(0.2, 0.62)
+            flower(fx, fy, cell * rnd.uniform(0.15, 0.2), rnd.uniform(0.86, 1.0))
+    _atlas_save(name, val, alpha, rim=0.1)
+
+
+def needle_atlas(name="leafatlas_needle"):
+    """D162: pine needle tufts (2x2): thirty-odd fine needles fanning up from a short shoot, lighter tips."""
+    S, cell = 1024, 512
+    val, alpha = Image.new("L", (S, S), 0), Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    rnd = random.Random(12)
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        top = (bx, by - cell * 0.35)
+        dv.line([(bx, by), top], fill=100, width=10)
+        da.line([(bx, by), top], fill=255, width=10)
+        for i in range(46):
+            a = -math.pi / 2 + rnd.uniform(-0.95, 0.95)
+            st = (bx, by - cell * rnd.uniform(0.15, 0.4))
+            L = cell * rnd.uniform(0.35, 0.58)
+            en = (st[0] + math.cos(a) * L, st[1] + math.sin(a) * L)
+            light = rnd.uniform(0.72, 1.0)
+            dv.line([st, en], fill=int(255 * light), width=5)
+            da.line([st, en], fill=255, width=5)
+    _atlas_save(name, val, alpha, rim=0.05)
+
+
+def willow_atlas(name="leafatlas_willow"):
+    """D162: willow leaves (2x2): long narrow pointed leaves, one, two or three to a cell, a midrib each."""
+    S, cell = 1024, 512
+    val, alpha = Image.new("L", (S, S), 0), Image.new("L", (S, S), 0)
+    dv, da = ImageDraw.Draw(val), ImageDraw.Draw(alpha)
+    for q in range(4):
+        ox, oy = (q % 2) * cell, (q // 2) * cell
+        bx, by = ox + cell / 2, oy + cell * 0.97
+        angs = ([-math.pi / 2], [-math.pi / 2 - 0.2, -math.pi / 2 + 0.2], [-math.pi / 2 - 0.3, -math.pi / 2, -math.pi / 2 + 0.3], [-math.pi / 2 + 0.12])[q]
+        for j, a in enumerate(angs):
+            poly = _serrated_leaf(bx, by, cell * 0.92, cell * 0.2, a, teeth=20, n=40)
+            dv.polygon(poly, fill=int(255 * (0.9 if j % 2 == 0 else 0.82)))
+            da.polygon(poly, fill=255)
+            dv.line([(bx, by), (bx + math.cos(a) * cell * 0.85, by + math.sin(a) * cell * 0.85)], fill=int(255 * 0.7), width=3)
+    _atlas_save(name, val, alpha)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -550,6 +674,10 @@ if __name__ == "__main__":
     import sys
     if "--atlas" in sys.argv:
         leaf_atlas()
+        ginkgo_atlas()
+        blossom_atlas()
+        needle_atlas()
+        willow_atlas()
         raise SystemExit
     if "--anime" in sys.argv:
         _bigleaf_clump("leafclump_a_soft", 21)

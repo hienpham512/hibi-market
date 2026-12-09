@@ -6,7 +6,8 @@ extends Playtest
 const TREES: Array[String] = ["res://assets/models/world/tree_sakura_a.glb", "res://assets/models/world/tree_pine_a.glb",
 	"res://assets/models/world/tree_maple_a.glb", "res://assets/models/world/tree_persimmon_a.glb",
 	"res://assets/models/world/tree_ginkgo_a.glb", "res://assets/models/world/tree_plum_a.glb",
-	"res://assets/models/world/tree_small_round_a.glb", "res://assets/models/tree_keyaki_a.glb", "res://assets/models/nature_willow_a.glb"]
+	"res://assets/models/world/tree_small_round_a.glb", "res://assets/models/tree_keyaki_a.glb", "res://assets/models/nature_willow_a.glb",
+	"res://assets/models/world/tree_mikan_a.glb", "res://assets/models/world/bush_yusura_a.glb", "res://assets/models/world/bush_kuwa_a.glb"]
 
 
 func run(on: Places, to_folder: String) -> void:

@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkg16xyqxkuwb"
-path.s3tc="res://.godot/imported/tree_maple_real_a_grass_tuft.png-99a0a8b797470ec347dfda7601f8ea9b.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_maple_real_a_grass_tuft.png-99a0a8b797470ec347dfda7601f8ea9b.etc2.ctex"
+uid="uid://5no1l3b2boqe"
+path.s3tc="res://.godot/imported/bush_yusura_a_leafatlas_a.png-21044011568af71c9677d5871f8f280f.s3tc.ctex"
+path.etc2="res://.godot/imported/bush_yusura_a_leafatlas_a.png-21044011568af71c9677d5871f8f280f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "5cb6ff73249b5a1cb1f7594a58611825"
+"md5": "64dc95ea2382b547581b9d80ef830b47"
 }
 
 [deps]
 
-source_file="res://assets/models/world/tree_maple_real_a_grass_tuft.png"
-dest_files=["res://.godot/imported/tree_maple_real_a_grass_tuft.png-99a0a8b797470ec347dfda7601f8ea9b.s3tc.ctex", "res://.godot/imported/tree_maple_real_a_grass_tuft.png-99a0a8b797470ec347dfda7601f8ea9b.etc2.ctex"]
+source_file="res://assets/models/world/bush_yusura_a_leafatlas_a.png"
+dest_files=["res://.godot/imported/bush_yusura_a_leafatlas_a.png-21044011568af71c9677d5871f8f280f.s3tc.ctex", "res://.godot/imported/bush_yusura_a_leafatlas_a.png-21044011568af71c9677d5871f8f280f.etc2.ctex"]
 
 [params]
 

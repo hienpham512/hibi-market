@@ -485,178 +485,6 @@ def finish(name, folder):
 
 # --- the trees --------------------------------------------------------------------------------------------------------
 
-def tree_sakura_a():
-    """A cherry: a dark twisting trunk with wide arms, a spreading crown of blossom clumps."""
-    k.reset()
-    rnd = random.Random(201)
-    foot(rnd, 1.15, flowers=(0.98, 0.80, 0.86))
-    bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.18, 0.02, 0.7), (0.0, 0.05, 1.35), (0.15, 0, 1.85)], [0.25, 0.18, 0.14, 0.1], bark, rnd)
-    branch([(0.02, 0.05, 1.3), (-0.45, 0.1, 1.65), (-0.85, 0.15, 1.95)], 0.09, 0.04, bark)
-    branch([(0.1, 0.02, 1.5), (0.5, -0.05, 1.8), (0.95, -0.1, 2.0)], 0.08, 0.04, bark)
-    c = Crown(SAKURA, "blossomclump_a", card=1.05, density=1.1)
-    c.add((0.05, 0.0, 2.35), (0.85, 0.8, 0.6)).add((-0.85, 0.12, 2.15), (0.62, 0.58, 0.45)).add((0.95, -0.1, 2.2), (0.62, 0.58, 0.45))
-    c.add((0.1, 0.72, 2.25), (0.55, 0.5, 0.42)).add((0.0, -0.72, 2.3), (0.55, 0.5, 0.42)).add((-0.3, 0.15, 2.85), (0.55, 0.5, 0.4))
-    c.add((0.45, -0.15, 2.85), (0.5, 0.46, 0.38))
-    c.build("Blossom", rnd)
-    fallen(rnd, (0.98, 0.82, 0.88), 6, 1.15, (0.06, 0.06, 0.015))
-    return finish("tree_sakura_a", WORLD)
-
-
-def tree_pine_a():
-    """A garden pine (matsu) pruned into cloud pads (niwaki): a leaning, twisting trunk, flat round pads of needles."""
-    k.reset()
-    rnd = random.Random(202)
-    foot(rnd, 1.05, ferns=1)
-    bark = k.mat("BarkPine", (0.46, 0.33, 0.29), grain=True)
-    pts = trunk([(0, 0, 0), (0.32, 0, 0.7), (0.02, 0.05, 1.4), (0.36, 0, 2.1), (0.18, 0, 2.75)], [0.22, 0.16, 0.13, 0.1, 0.07], bark, rnd, flare=1.0)
-    c = Crown(PINE, "needleclump_a", card=0.85, density=2.0, light_from_top=0.3, body_dark=0.5)
-    pads = [((-0.85, 0.1, 1.35), (0.68, 0.6, 0.24)), ((0.98, -0.05, 1.75), (0.64, 0.58, 0.24)), ((-0.6, -0.2, 2.25), (0.58, 0.54, 0.23)),
-            ((0.78, 0.15, 2.55), (0.54, 0.5, 0.22)), ((0.18, 0.0, 3.05), (0.56, 0.52, 0.28))]
-    for i, (pc, s) in enumerate(pads):
-        p0 = pts[min(len(pts) - 1, 1 + i // 2)]
-        branch([tuple(p0), (pc[0] * 0.5 + p0.x * 0.5, pc[1] * 0.5, pc[2] - 0.05), (pc[0] * 0.8, pc[1] * 0.8, pc[2] - 0.08)], 0.07, 0.035, bark)
-        c.add(pc, s, flat_bottom=0.5, up=0.4)
-    c.build("Pine", rnd)
-    return finish("tree_pine_a", WORLD)
-
-
-def tree_maple_a():
-    """A momiji in autumn: red to orange clumps, leaves fallen on the moss."""
-    k.reset()
-    rnd = random.Random(203)
-    foot(rnd, 1.05)
-    bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.12, 0, 0.7), (-0.04, 0.05, 1.35), (0.08, 0, 1.85)], [0.22, 0.16, 0.13, 0.1], bark, rnd)
-    branch([(0.0, 0.03, 1.3), (-0.4, 0.06, 1.6), (-0.72, 0.1, 1.95)], 0.08, 0.04, bark)
-    branch([(0.05, 0, 1.45), (0.4, -0.03, 1.7), (0.78, -0.05, 2.0)], 0.08, 0.04, bark)
-    c = Crown(MAPLE, density=1.05)
-    c.add((0, 0, 2.3), (0.82, 0.78, 0.6)).add((-0.8, 0.1, 2.2), (0.6, 0.56, 0.46)).add((0.85, -0.05, 2.25), (0.6, 0.56, 0.46))
-    c.add((0.05, 0.7, 2.3), (0.55, 0.52, 0.44)).add((0, -0.7, 2.35), (0.55, 0.52, 0.44)).add((-0.25, 0.2, 2.85), (0.55, 0.5, 0.4))
-    c.add((0.35, -0.15, 2.9), (0.5, 0.46, 0.38))
-    c.build("Maple", rnd)
-    fallen(rnd, (0.90, 0.36, 0.24), 7, 1.05)
-    return finish("tree_maple_a", WORLD)
-
-
-def tree_persimmon_a():
-    """A kaki tree in autumn: round leafy clumps hung with orange fruit."""
-    k.reset()
-    rnd = random.Random(204)
-    foot(rnd, 1.0)
-    bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.08, 0.02, 0.7), (-0.03, 0, 1.3), (0.03, 0, 1.75)], [0.22, 0.17, 0.14, 0.11], bark, rnd)
-    c = Crown(GREEN)
-    c.add((0, 0, 2.15), (0.82, 0.78, 0.62)).add((-0.75, 0.1, 2.05), (0.58, 0.55, 0.46)).add((0.8, -0.1, 2.1), (0.58, 0.55, 0.46))
-    c.add((0.05, 0.7, 2.15), (0.55, 0.52, 0.45)).add((0, -0.68, 2.2), (0.54, 0.52, 0.45)).add((0.05, 0.05, 2.75), (0.56, 0.52, 0.42))
-    c.build("Leaf", rnd)
-    fruits(c, k.mat("Persimmon", (0.98, 0.55, 0.20)), rnd, 12, 0.17, k.mat("Calyx", (0.36, 0.44, 0.22)))
-    return finish("tree_persimmon_a", WORLD)
-
-
-def tree_ginkgo_a():
-    """An icho in autumn gold: a tall trunk, a crown taller than wide, gold leaves on the moss."""
-    k.reset()
-    rnd = random.Random(205)
-    foot(rnd, 1.0)
-    bark = k.mat("Bark", (0.56, 0.46, 0.38), grain=True)
-    trunk([(0, 0, 0), (0.05, 0, 1.2), (0, 0.03, 2.3), (0.02, 0, 3.2)], [0.22, 0.16, 0.12, 0.07], bark, rnd)
-    c = Crown(GINKGO)
-    c.add((0, 0, 1.75), (0.82, 0.78, 0.55)).add((0.3, -0.25, 2.35), (0.66, 0.62, 0.5)).add((-0.3, 0.2, 2.5), (0.64, 0.6, 0.5))
-    c.add((0, 0, 3.05), (0.55, 0.52, 0.48)).add((0, 0, 3.55), (0.4, 0.38, 0.38)).add((0.25, 0.2, 2.9), (0.4, 0.38, 0.36))
-    c.build("Ginkgo", rnd)
-    fallen(rnd, (0.98, 0.80, 0.30), 9, 1.0, (0.08, 0.08, 0.02))
-    return finish("tree_ginkgo_a", WORLD)
-
-
-def tree_plum_a():
-    """An ume in bloom: a low gnarled trunk with crooked arms, small clumps of pink blossom."""
-    k.reset()
-    rnd = random.Random(206)
-    foot(rnd, 0.95, flowers=(1.0, 0.92, 0.94))
-    bark = k.mat("BarkDark", (0.36, 0.27, 0.24), grain=True)
-    trunk([(0, 0, 0), (0.25, 0, 0.5), (0.0, 0.08, 1.0), (0.25, 0, 1.45)], [0.19, 0.14, 0.11, 0.08], bark, rnd)
-    branch([(0.0, 0.08, 0.95), (-0.35, 0.05, 1.3), (-0.7, 0.1, 1.6)], 0.06, 0.03, bark)
-    branch([(0.2, 0, 1.25), (0.5, -0.1, 1.45), (0.82, -0.1, 1.75)], 0.06, 0.03, bark)
-    c = Crown(PLUM, "blossomclump_a", card=1.05, density=1.1)
-    c.add((-0.7, 0.1, 1.75), (0.46, 0.44, 0.36)).add((0.82, -0.1, 1.9), (0.46, 0.44, 0.36)).add((0.2, 0.0, 2.05), (0.58, 0.54, 0.42))
-    c.add((0.15, 0.5, 2.2), (0.42, 0.4, 0.34)).add((0.1, -0.5, 2.15), (0.42, 0.4, 0.34))
-    c.build("Plum", rnd)
-    return finish("tree_plum_a", WORLD)
-
-
-def tree_small_round_a():
-    """A small round tree in a bed of dark soil ringed with stones (a garden's young tree)."""
-    k.reset()
-    rnd = random.Random(207)
-    foot(rnd, 0.78, soil=True, ferns=0)
-    for i in range(11):
-        a = i * 2 * math.pi / 11
-        k.blob("Ring", (0.14, 0.11, 0.08), (math.cos(a) * 0.72, math.sin(a) * 0.72, 0.06), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
-    bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.04, 0, 0.75), (0, 0, 1.3)], [0.13, 0.1, 0.08], bark, rnd, roots=4, flare=0.7)
-    c = Crown(GREEN)
-    c.add((0, 0, 1.75), (0.62, 0.6, 0.52)).add((0.25, -0.2, 2.0), (0.45, 0.43, 0.38)).add((-0.25, 0.2, 2.05), (0.45, 0.43, 0.38))
-    c.add((0.0, 0.0, 2.3), (0.4, 0.38, 0.34))
-    c.build("Leaf", rnd)
-    return finish("tree_small_round_a", WORLD)
-
-
-def tree_keyaki_a():
-    """A keyaki (zelkova): a short trunk opening into upright limbs and a wide broom-shaped crown."""
-    k.reset()
-    rnd = random.Random(208)
-    foot(rnd, 1.15)
-    bark = k.mat("Bark", (0.58, 0.48, 0.40), grain=True)
-    trunk([(0, 0, 0), (0.05, 0, 0.5), (0, 0, 0.95)], [0.26, 0.22, 0.19], bark, rnd)
-    # (D160: its five upright limbs are now the crown's branch fan)
-    c = Crown(GREEN)
-    c.add((0, 0, 2.4), (1.0, 0.95, 0.68))
-    for i in range(6):
-        a = i * 2 * math.pi / 6
-        c.add((math.cos(a) * 0.85, math.sin(a) * 0.85, 2.3), (0.56, 0.54, 0.46))
-    c.add((0.2, 0.1, 3.0), (0.62, 0.58, 0.44)).add((-0.35, -0.2, 2.85), (0.46, 0.44, 0.38))
-    c.build("Leaf", rnd)
-    return finish("tree_keyaki_a", MODELS)
-
-
-def nature_willow_a():
-    """A willow (yanagi) by the water: a leaning trunk on a mossy island in a ring of water, a soft dome and long
-    falling strands (camera-facing cards too)."""
-    k.reset()
-    rnd = random.Random(209)
-    foot(rnd, 1.0, water=True)
-    bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.22, 0, 0.85), (0.1, 0, 1.75), (0.25, 0, 2.4)], [0.23, 0.17, 0.13, 0.1], bark, rnd)
-    c = Crown(WILLOW)
-    c.add((0.2, 0, 2.95), (0.85, 0.8, 0.42)).add((0.25, 0.0, 3.25), (0.55, 0.52, 0.32))
-    c.build("Dome", rnd)
-    strands = []
-    for i in range(30):
-        a = i * 2 * math.pi / 30 + rnd.uniform(-0.08, 0.08)
-        r = rnd.uniform(0.82, 1.05)
-        length = rnd.uniform(1.3, 1.9)
-        mid = Vector((0.2 + math.cos(a) * r, math.sin(a) * r, 2.85 - length / 2))
-        strands.append((mid, 0.12, length / 2, 0.0, Vector((math.cos(a), math.sin(a), 0.2)).normalized()))
-    billboard_mesh("Strands", strands, leaf_card_mat("willowstrand_a"), lambda p, n: ramp(WILLOW, 0.45 + 0.25 * (p.z - 1.0) / 2.0))
-    return finish("nature_willow_a", MODELS)
-
-
-def tree_mikan_a():
-    """A mikan (satsuma) tree: low and round, dark glossy leaves hung with little orange fruit."""
-    k.reset()
-    rnd = random.Random(210)
-    foot(rnd, 0.95)
-    bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.06, 0, 0.55), (0, 0, 1.0)], [0.16, 0.12, 0.09], bark, rnd, roots=4, flare=0.8)
-    c = Crown(DEEP_GREEN)
-    c.add((0, 0, 1.45), (0.72, 0.7, 0.55)).add((-0.5, 0.1, 1.45), (0.5, 0.47, 0.42)).add((0.55, -0.05, 1.5), (0.5, 0.47, 0.42))
-    c.add((0.0, 0.5, 1.5), (0.46, 0.44, 0.4)).add((0.05, -0.5, 1.55), (0.46, 0.44, 0.4)).add((0.05, 0.0, 1.95), (0.5, 0.47, 0.38))
-    c.build("Leaf", rnd)
-    fruits(c, k.mat("Mikan", (1.0, 0.62, 0.16)), rnd, 14, 0.15)
-    return finish("tree_mikan_a", WORLD)
-
-
 def orchard_plot_a():
     """An orchard plot: a round soft mound of dark soil in a ring of stones (D89)."""
     k.reset()
@@ -668,35 +496,13 @@ def orchard_plot_a():
     return finish("orchard_plot_a", WORLD)
 
 
-def bush_berries(name, rnd, berry, foot_r=0.75):
-    """D137 (Hibi Town's berry bushes): a low round bush on a mossy mound, three short stems into its clumps, berries
-    (Fruit*: shown when it bears) in bunches on its sides."""
-    k.reset()
-    foot(rnd, foot_r, ferns=1)
-    bark = k.mat("Bark", BARK, grain=True)
-    trunk([(0, 0, 0), (0.04, 0, 0.25), (0, 0, 0.45)], [0.09, 0.07, 0.05], bark, rnd, roots=3, flare=0.5)
-    c = Crown(GREEN, card=1.6, density=4.0, body_dark=0.3)  # (small clumps: bigger, denser leaf cards to read leafy)
-    c.add((0, 0, 0.75), (0.6, 0.58, 0.42)).add((0.4, -0.15, 0.62), (0.42, 0.4, 0.34)).add((-0.38, 0.18, 0.64), (0.42, 0.4, 0.34))
-    c.add((0.05, 0.35, 0.68), (0.38, 0.36, 0.3)).add((0.0, -0.36, 0.66), (0.38, 0.36, 0.3))
-    c.build("Bush", rnd)
-    fruits(c, k.mat("Berry", berry), rnd, 16, 0.07)
-    return finish(name, WORLD)
+# --- D161/D162: trees modelled branch by branch and leaf by leaf ----------------------------------------------------
+# (D161 the owner: "a tree with the most detail, realistic" — the test maple; D162 "look so much better, do the same
+# for other trees". Each tree: a trunk, limbs, side branches and twigs as tubes; single painted leaves (or blossom
+# clusters, needle tufts) along the twigs, each turned its own way, coloured by where it sits in the crown.)
 
-
-def bush_yusura_a():
-    """A yusura-ume (Nanking cherry) bush: bright red little cherries."""
-    return bush_berries("bush_yusura_a", random.Random(209), (0.90, 0.16, 0.18))
-
-
-def bush_kuwa_a():
-    """A kuwa (mulberry) bush: dark purple berries."""
-    return bush_berries("bush_kuwa_a", random.Random(210), (0.34, 0.12, 0.26))
-
-
-# --- D161: a tree modelled leaf by leaf (a test, beside the painted trees) -----------------------------------------
-
-def real_leaf_mat():
-    name = "Card__leafatlas_a__vcol__plant"  # (fixed leaves, cut out, both sides, swaying; they cast dappled shade)
+def real_leaf_mat(atlas="leafatlas_a"):
+    name = f"Card__{atlas}__vcol__plant"  # (fixed leaves, cut out, both sides, swaying; they cast dappled shade)
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     m = bpy.data.materials.new(name)
@@ -704,14 +510,14 @@ def real_leaf_mat():
     nt = m.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     t = nt.nodes.new("ShaderNodeTexImage")
-    t.image = bpy.data.images.load(os.path.join(CARDS, "leafatlas_a.png"))
+    t.image = bpy.data.images.load(os.path.join(CARDS, atlas + ".png"))
     nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(t.outputs["Alpha"], bsdf.inputs["Alpha"])
     bsdf.inputs["Roughness"].default_value = 1.0
     return m
 
 
-def _grow(pts_out, start, direction, length, r0, depth, rnd, twigs):
+def _grow(pts_out, start, direction, length, r0, depth, rnd, twigs, sub=(3, 4), spread=(0.7, 1.1), rise=0.25):
     """One branch: a gently curving limb from `start` along `direction`, its side branches (depth > 0) along it, and
     at the last depth its twigs handed to `twigs` (where leaves grow)."""
     d = direction.normalized()
@@ -726,48 +532,61 @@ def _grow(pts_out, start, direction, length, r0, depth, rnd, twigs):
     if depth == 0:
         twigs.append((start, p1, p2))
         return
-    n = rnd.randint(3, 4)
+    n = rnd.randint(*sub)
     for i in range(n):
         t = 0.35 + 0.55 * i / max(1, n - 1) + rnd.uniform(-0.05, 0.05)
         at = start.lerp(p1, min(1, t * 2)) if t < 0.5 else p1.lerp(p2, (t - 0.5) * 2)
         a = rnd.uniform(0, 2 * math.pi)
-        out = (d + (side * math.cos(a) + d.cross(side) * math.sin(a)) * rnd.uniform(0.7, 1.1) + Vector((0, 0, 0.25))).normalized()
-        _grow(pts_out, at, out, length * rnd.uniform(0.45, 0.6), r0 * 0.55, depth - 1, rnd, twigs)
-    _grow(pts_out, p2, (p2 - p1).normalized() + Vector((0, 0, 0.2)), length * 0.45, r0 * 0.45, depth - 1, rnd, twigs)
+        out = (d + (side * math.cos(a) + d.cross(side) * math.sin(a)) * rnd.uniform(*spread) + Vector((0, 0, rise))).normalized()
+        _grow(pts_out, at, out, length * rnd.uniform(0.45, 0.6), r0 * 0.55, depth - 1, rnd, twigs, sub, spread, rise)
+    _grow(pts_out, p2, (p2 - p1).normalized() + Vector((0, 0, 0.2)), length * 0.45, r0 * 0.45, depth - 1, rnd, twigs, sub, spread, rise)
 
 
-def real_crown(pal, rnd, base, limbs, reach, leaves_per_twig=22, leaf=0.17):
-    """D161: limbs from the trunk's top, side branches, twigs, and single leaves (a folded quad each, one of four
-    painted leaves) along the twigs, each turned its own way. Each leaf coloured by where it sits: the sunny outer
-    upper side light, deep inside the crown dark (the shade of the leaves round it), and its own shift along the
-    palette, so a maple mixes red, orange and yellow leaf by leaf."""
-    bark = TRUNK["bark"]
+def real_branches(rnd, base, limbs, reach, tilt=(0.6, 0.9), sub=(3, 4), leader=True, r0=None, spread=(0.7, 1.1), rise=0.25):
+    """Limbs from the trunk's top (`limbs` round it, `tilt` from upright), side branches, twigs. Returns the twigs."""
     branches, twigs = [], []
+    r0 = r0 or TRUNK["radii"][-1] * 0.8
     for i in range(limbs):
         a = i * math.tau / limbs + rnd.uniform(-0.25, 0.25)
-        tilt = rnd.uniform(0.6, 0.9)
-        d = Vector((math.cos(a) * math.sin(tilt), math.sin(a) * math.sin(tilt), math.cos(tilt)))
+        tl = rnd.uniform(*tilt)
+        d = Vector((math.cos(a) * math.sin(tl), math.sin(a) * math.sin(tl), math.cos(tl)))
         start = base + Vector((0, 0, rnd.uniform(-0.35, 0.0)))
-        _grow(branches, start, d, reach * rnd.uniform(0.9, 1.0), TRUNK["radii"][-1] * 0.8, 2, rnd, twigs)
-    _grow(branches, base, Vector((0.05, 0, 1)), reach * 0.8, TRUNK["radii"][-1] * 0.8, 2, rnd, twigs)  # (the leader)
+        _grow(branches, start, d, reach * rnd.uniform(0.9, 1.0), r0, 2, rnd, twigs, sub, spread, rise)
+    if leader:
+        _grow(branches, base, Vector((0.05, 0, 1)), reach * 0.8, r0, 2, rnd, twigs, sub, spread, rise)
+    tubes(branches)
+    return twigs
+
+
+def tubes(branches):
+    bark = TRUNK["bark"]
     for j, (pts, radii, depth) in enumerate(branches):
-        ring = (4, 5, 7)[depth]
-        tube(f"RBranch{j}", pts, radii, bark, ring=ring, per=2 if depth == 0 else 3, seed=j)
-    # the crown's centre and size, for the light
+        tube(f"RBranch{j}", pts, radii, bark, ring=(3, 4, 6)[depth], per=2 if depth < 2 else 3, seed=j)
+
+
+def crown_frame(twigs):
     tips = [t[2] for t in twigs]
     centre = sum(tips, Vector()) / len(tips)
-    size = max((p - centre).length for p in tips)
+    return centre, max((p - centre).length for p in tips)
+
+
+def leaves(name, twigs, pal, rnd, per_twig, leaf, atlas="leafatlas_a", cells=(0, 0, 1, 1, 2, 3), droop=0.25, frame=None,
+           lift=0.0, shade=1.0, along=(0.25, 1.0)):
+    """Single leaves along the twigs: each a quad folded along its midrib (6 verts, 4 triangles) mapped to one cell
+    of the 2x2 atlas, turned its own way, tips hanging by `droop` (negative: pointing up). Coloured by where it sits:
+    the sunny outer upper side light, deep inside dark, plus its own shift along the palette."""
+    centre, size = frame or crown_frame(twigs)
     sun = Vector((-0.45, -0.55, 0.7)).normalized()
     verts, faces, uvs, cols = [], [], [], []
     for (s0, s1, s2) in twigs:
-        for q in range(leaves_per_twig):
-            t = 0.25 + 0.75 * rnd.random()
+        for q in range(per_twig):
+            t = rnd.uniform(*along)
             at = s0.lerp(s1, t * 2) if t < 0.5 else s1.lerp(s2, (t - 0.5) * 2)
             at = at + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * leaf * 0.35
-            out = (at - centre)
+            out = at - centre
             out = out.normalized() if out.length > 0.01 else Vector((0, 0, 1))
             dirv = (out * 0.6 + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.4)))).normalized()
-            dirv.z -= 0.25  # (leaves hang a little)
+            dirv.z -= droop
             dirv.normalize()
             w = dirv.cross(Vector((0, 0, 1)))
             if w.length < 0.05:
@@ -780,25 +599,26 @@ def real_crown(pal, rnd, base, limbs, reach, leaves_per_twig=22, leaf=0.17):
             if nrm.z < 0:
                 nrm = -nrm
             L = leaf * rnd.uniform(0.8, 1.2)
-            W = L * 0.5
-            fold = nrm * L * 0.12  # (the midrib raised: the leaf cupped)
-            base_p = at
-            tip = at + dirv * L - nrm * L * 0.1
-            mid = at + dirv * L * 0.5 + fold
-            left, right = mid - w * W - fold * 0.8, mid + w * W - fold * 0.8
-            cell = rnd.choice((0, 0, 1, 1, 2, 3))
-            u0, v0 = (cell % 2) * 0.5, (1 - cell // 2) * 0.5 - 0.5 + 0.5  # (glTF V flipped below)
+            hw = L * 0.5
+            fold = nrm * L * 0.1  # (the midrib raised: the leaf cupped)
+            tipv = dirv * L - nrm * L * 0.08
+            b0, b2 = at - w * hw - fold * 0.3, at + w * hw - fold * 0.3
+            b1 = at + fold * 0.2
+            t0, t2 = at + tipv - w * hw - fold * 0.3, at + tipv + w * hw - fold * 0.3
+            t1 = at + tipv + fold * 0.2
+            cell = rnd.choice(cells)
             u0, v0 = (cell % 2) * 0.5, 0.5 - (cell // 2) * 0.5
             b = len(verts)
-            verts += [tuple(base_p), tuple(left), tuple(mid), tuple(right), tuple(tip)]
-            uvs += [(u0 + 0.25, v0 + 0.02), (u0 + 0.02, v0 + 0.25), (u0 + 0.25, v0 + 0.25), (u0 + 0.48, v0 + 0.25), (u0 + 0.25, v0 + 0.48)]
-            faces += [(b, b + 2, b + 1), (b, b + 3, b + 2), (b + 1, b + 2, b + 4), (b + 2, b + 3, b + 4)]
+            verts += [tuple(b0), tuple(b1), tuple(b2), tuple(t0), tuple(t1), tuple(t2)]
+            uvs += [(u0, v0), (u0 + 0.25, v0), (u0 + 0.5, v0), (u0, v0 + 0.5), (u0 + 0.25, v0 + 0.5), (u0 + 0.5, v0 + 0.5)]
+            faces += [(b, b + 1, b + 4), (b, b + 4, b + 3), (b + 1, b + 2, b + 5), (b + 1, b + 5, b + 4)]
             rel = (at - centre) / max(0.01, size)
             lit = max(0.0, min(1.0, rel.normalized().dot(sun) * 0.5 + 0.5)) if rel.length > 0.01 else 0.5
             depth = max(0.0, min(1.0, rel.length))  # (0 deep inside .. 1 at the edge)
-            v = 0.1 + 0.62 * lit * (0.3 + 0.7 * depth) + 0.3 * depth ** 1.5 + 0.12 * max(0.0, rel.z) + rnd.uniform(-0.28, 0.28)
-            cols += [ramp(pal, v)] * 5
-    obj = _new("RealLeaves")
+            v = 0.1 + 0.62 * lit * (0.3 + 0.7 * depth) + 0.3 * depth ** 1.5 + 0.12 * max(0.0, rel.z) + lift
+            v = v * shade + (1 - shade) * 0.6 + rnd.uniform(-0.28, 0.28) * shade
+            cols += [ramp(pal, v)] * 6
+    obj = _new(name)
     me = obj.data
     me.from_pydata(verts, [], faces)
     uvl = me.uv_layers.new(name="UVMap")
@@ -811,24 +631,205 @@ def real_crown(pal, rnd, base, limbs, reach, leaves_per_twig=22, leaf=0.17):
         c = cols[loop.vertex_index]
         attr.data[li].color_srgb = (c[0], c[1], c[2], 1.0)
     me.color_attributes.active_color = attr
-    me.materials.append(real_leaf_mat())
-    print("REAL LEAVES", len(verts) // 5, "leaves,", len(faces), "triangles;", len(twigs), "twigs")
+    me.materials.append(real_leaf_mat(atlas))
+    print(name, len(verts) // 6, "leaves,", len(faces), "triangles;", len(twigs), "twigs")
+
+
+def real_fruits(twigs, mat, rnd, n, size=0.14, calyx=None):
+    """Fruit hung under the outer twig tips (named Fruit*: shown when the tree bears)."""
+    centre, _ = crown_frame(twigs)
+    tips = sorted((t[2] for t in twigs), key=lambda p: -((p - centre).length + 0.3 * (p.z - centre.z)))
+    pick = rnd.sample(tips[: max(n, len(tips) // 2)], min(n, len(tips)))
+    for p in pick:
+        out = (p - centre)
+        out.z = 0
+        out = out.normalized() if out.length > 0.01 else Vector((1, 0, 0))
+        q = p + out * size * 0.8 - Vector((0, 0, size * 0.9))
+        k.blob("Fruit", (size, size, size * 0.88), tuple(q), mat, subdiv=2)
+        if calyx is not None:
+            k.cyl("Calyx", size * 0.35, 0.025, (q.x, q.y, q.z + size * 0.45), calyx, verts=5)
 
 
 MAPLE_REAL = ((0.42, 0.08, 0.14), (0.84, 0.26, 0.34), (0.97, 0.50, 0.16), (1.0, 0.82, 0.30))  # (crimson, pink-red, orange, yellow: the reference)
 
 
-def tree_maple_real_a():
-    """D161, the owner: "a tree model with the most detail, looking realistic" (the autumn tree reference): a momiji
-    modelled branch by branch and leaf by leaf. A test beside the painted maple; not in "build all"."""
+def tree_maple_a():
+    """A momiji in autumn (D161, the owner's autumn tree reference): seven limbs and a leader, single toothed and
+    three-pointed leaves mixing crimson, pink-red, orange and yellow; leaves fallen on the moss."""
     k.reset()
     rnd = random.Random(303)
     foot(rnd, 1.1)
     bark = k.mat("BarkDark", BARK_DARK, grain=True)
     trunk([(0, 0, 0), (0.06, 0, 0.6), (-0.02, 0.03, 1.15), (0.03, 0, 1.55)], [0.2, 0.15, 0.13, 0.11], bark, rnd)
-    real_crown(MAPLE_REAL, rnd, Vector((0.03, 0, 1.5)), limbs=7, reach=1.15, leaves_per_twig=34, leaf=0.2)
+    tw = real_branches(rnd, Vector((0.03, 0, 1.5)), limbs=7, reach=1.15)
+    leaves("MapleLeaves", tw, MAPLE_REAL, rnd, 26, 0.22)
     fallen(rnd, (0.90, 0.36, 0.24), 12, 1.1)
-    return finish("tree_maple_real_a", WORLD)
+    return finish("tree_maple_a", WORLD)
+
+
+def tree_sakura_a():
+    """A cherry in bloom: a dark twisting trunk opening into wide low arms, clusters of pale pink blossom."""
+    k.reset()
+    rnd = random.Random(201)
+    foot(rnd, 1.15, flowers=(0.98, 0.80, 0.86))
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    trunk([(0, 0, 0), (0.18, 0.02, 0.7), (0.0, 0.05, 1.25), (0.1, 0, 1.5)], [0.25, 0.18, 0.15, 0.12], bark, rnd)
+    tw = real_branches(rnd, Vector((0.1, 0, 1.45)), limbs=7, reach=1.25, tilt=(0.65, 1.05), rise=0.15)
+    leaves("Blossom", tw, SAKURA, rnd, 20, 0.22, "leafatlas_blossom", (0, 0, 1, 1, 2, 3), droop=0.0, shade=0.8)
+    fallen(rnd, (0.98, 0.82, 0.88), 10, 1.15, (0.06, 0.06, 0.015))
+    return finish("tree_sakura_a", WORLD)
+
+
+def tree_plum_a():
+    """An ume in bloom: a low gnarled trunk with crooked arms, small bunches of pink blossom along bare twigs."""
+    k.reset()
+    rnd = random.Random(206)
+    foot(rnd, 0.95, flowers=(1.0, 0.92, 0.94))
+    bark = k.mat("BarkDark", (0.36, 0.27, 0.24), grain=True)
+    trunk([(0, 0, 0), (0.25, 0, 0.5), (0.0, 0.08, 0.95), (0.18, 0, 1.2)], [0.19, 0.14, 0.11, 0.09], bark, rnd)
+    tw = real_branches(rnd, Vector((0.18, 0, 1.15)), limbs=6, reach=1.0, tilt=(0.7, 1.1), spread=(0.9, 1.4), rise=0.1)
+    leaves("Plum", tw, PLUM, rnd, 13, 0.18, "leafatlas_blossom", (0, 1, 2, 3, 3), droop=0.0, shade=0.8)
+    return finish("tree_plum_a", WORLD)
+
+
+def tree_persimmon_a():
+    """A kaki tree in autumn: a round leafy crown of deep green going gold, hung with orange fruit."""
+    k.reset()
+    rnd = random.Random(204)
+    foot(rnd, 1.0)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.08, 0.02, 0.65), (-0.03, 0, 1.15), (0.03, 0, 1.45)], [0.22, 0.17, 0.14, 0.11], bark, rnd)
+    tw = real_branches(rnd, Vector((0.03, 0, 1.4)), limbs=6, reach=1.05)
+    leaves("Leaf", tw, GREEN, rnd, 20, 0.21, cells=(0, 0, 1, 2, 2))
+    real_fruits(tw, k.mat("Persimmon", (0.98, 0.55, 0.20)), rnd, 12, 0.17, k.mat("Calyx", (0.36, 0.44, 0.22)))
+    return finish("tree_persimmon_a", WORLD)
+
+
+def tree_ginkgo_a():
+    """An icho in autumn gold: a tall straight trunk, upswept limbs, a crown taller than wide of golden fans."""
+    k.reset()
+    rnd = random.Random(205)
+    foot(rnd, 1.0)
+    bark = k.mat("Bark", (0.56, 0.46, 0.38), grain=True)
+    trunk([(0, 0, 0), (0.05, 0, 1.0), (0, 0.03, 1.9), (0.02, 0, 2.5)], [0.22, 0.16, 0.13, 0.1], bark, rnd)
+    tw = real_branches(rnd, Vector((0.02, 0, 1.2)), limbs=6, reach=1.0, tilt=(0.45, 0.75))
+    tw += real_branches(rnd, Vector((0.02, 0, 2.3)), limbs=4, reach=0.9, tilt=(0.3, 0.6), leader=True)
+    leaves("Ginkgo", tw, GINKGO, rnd, 15, 0.21, "leafatlas_ginkgo", (0, 0, 1, 2, 3))
+    fallen(rnd, (0.98, 0.80, 0.30), 12, 1.0, (0.08, 0.08, 0.02))
+    return finish("tree_ginkgo_a", WORLD)
+
+
+def tree_small_round_a():
+    """A small round tree in a bed of dark soil ringed with stones (a garden's young tree)."""
+    k.reset()
+    rnd = random.Random(207)
+    foot(rnd, 0.78, soil=True, ferns=0)
+    for i in range(11):
+        a = i * 2 * math.pi / 11
+        k.blob("Ring", (0.14, 0.11, 0.08), (math.cos(a) * 0.72, math.sin(a) * 0.72, 0.06), k.mat("Pebble", PEBBLE), rot=(0, 0, a), subdiv=2)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.04, 0, 0.7), (0, 0, 1.1)], [0.13, 0.1, 0.08], bark, rnd, roots=4, flare=0.7)
+    tw = real_branches(rnd, Vector((0, 0, 1.05)), limbs=5, reach=0.75, sub=(3, 3))
+    leaves("Leaf", tw, GREEN, rnd, 22, 0.17, cells=(0, 1, 1, 2))
+    return finish("tree_small_round_a", WORLD)
+
+
+def tree_keyaki_a():
+    """A keyaki (zelkova): a short trunk opening into many upright limbs, a wide broom-shaped crown of fine leaves."""
+    k.reset()
+    rnd = random.Random(208)
+    foot(rnd, 1.15)
+    bark = k.mat("Bark", (0.58, 0.48, 0.40), grain=True)
+    trunk([(0, 0, 0), (0.05, 0, 0.5), (0, 0, 0.95)], [0.26, 0.22, 0.19], bark, rnd)
+    tw = real_branches(rnd, Vector((0, 0, 0.9)), limbs=8, reach=1.55, tilt=(0.5, 0.8), r0=0.1)
+    leaves("Leaf", tw, GREEN, rnd, 18, 0.2, cells=(1, 1, 0, 2))
+    return finish("tree_keyaki_a", MODELS)
+
+
+def tree_mikan_a():
+    """A mikan (satsuma) tree: low and round, dense dark glossy leaves hung with little orange fruit."""
+    k.reset()
+    rnd = random.Random(210)
+    foot(rnd, 0.95)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.06, 0, 0.5), (0, 0, 0.85)], [0.16, 0.12, 0.09], bark, rnd, roots=4, flare=0.8)
+    tw = real_branches(rnd, Vector((0, 0, 0.8)), limbs=6, reach=0.85, tilt=(0.7, 1.0))
+    leaves("Leaf", tw, DEEP_GREEN, rnd, 20, 0.17, cells=(1, 1, 0))
+    real_fruits(tw, k.mat("Mikan", (1.0, 0.62, 0.16)), rnd, 14, 0.15)
+    return finish("tree_mikan_a", WORLD)
+
+
+def tree_pine_a():
+    """A garden pine (matsu) pruned into cloud pads (niwaki): a leaning, twisting trunk; each pad a limb opening into
+    flat twigs crowded with upright needle tufts."""
+    k.reset()
+    rnd = random.Random(202)
+    foot(rnd, 1.05, ferns=1)
+    bark = k.mat("BarkPine", (0.46, 0.33, 0.29), grain=True)
+    pts = trunk([(0, 0, 0), (0.32, 0, 0.7), (0.02, 0.05, 1.4), (0.36, 0, 2.1), (0.18, 0, 2.75)], [0.22, 0.16, 0.13, 0.1, 0.07], bark, rnd, flare=1.0)
+    pads = [((-0.85, 0.1, 1.35), 0.68), ((0.98, -0.05, 1.75), 0.64), ((-0.6, -0.2, 2.25), 0.58), ((0.78, 0.15, 2.55), 0.54), ((0.18, 0.0, 3.05), 0.56)]
+    branches, twigs = [], []
+    for i, (pc, rad) in enumerate(pads):
+        pc = Vector(pc)
+        p0 = pts[min(len(pts) - 1, 1 + i // 2)]
+        branches.append(([tuple(p0), tuple(p0.lerp(pc, 0.5) + Vector((0, 0, 0.05))), tuple(pc)], [0.07, 0.05, 0.035], 1))
+        for j in range(11):
+            a = j * math.tau / 11 + rnd.uniform(-0.2, 0.2)
+            e = pc + Vector((math.cos(a) * rad * rnd.uniform(0.75, 0.95), math.sin(a) * rad * rnd.uniform(0.75, 0.95), rnd.uniform(-0.04, 0.06)))
+            twigs.append((pc, pc.lerp(e, 0.5) + Vector((0, 0, 0.03)), e))
+            branches.append(([tuple(pc), tuple(pc.lerp(e, 0.5) + Vector((0, 0, 0.03))), tuple(e)], [0.03, 0.02, 0.01], 0))
+    tubes(branches)
+    leaves("Pine", twigs, PINE, rnd, 48, 0.27, "leafatlas_needle", (0, 1, 2, 3), droop=-0.9, along=(0.0, 1.0))
+    return finish("tree_pine_a", WORLD)
+
+
+def nature_willow_a():
+    """A willow (yanagi) by the water: a leaning trunk on a mossy island in a ring of water, arching limbs and long
+    strands of narrow leaves falling from their ends."""
+    k.reset()
+    rnd = random.Random(209)
+    foot(rnd, 1.0, water=True)
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    trunk([(0, 0, 0), (0.22, 0, 0.85), (0.1, 0, 1.75), (0.25, 0, 2.4)], [0.23, 0.17, 0.13, 0.1], bark, rnd)
+    tw = real_branches(rnd, Vector((0.25, 0, 2.35)), limbs=6, reach=1.0, tilt=(0.9, 1.25), sub=(2, 3), rise=0.05)
+    centre, _ = crown_frame(tw)
+    leaves("Dome", tw, WILLOW, rnd, 8, 0.2, "leafatlas_willow", (0, 1, 2, 3), droop=0.6)
+    strands, sbr = [], []
+    tips = sorted((t[2] for t in tw), key=lambda p: -Vector((p.x - centre.x, p.y - centre.y)).length)
+    for p in tips[:44]:
+        out = Vector((p.x - centre.x, p.y - centre.y, 0))
+        out = out.normalized() if out.length > 0.01 else Vector((1, 0, 0))
+        length = rnd.uniform(1.2, 1.9)
+        e = p + out * 0.25 + Vector((0, 0, -length))
+        m = p + out * 0.22 + Vector((0, 0, -length * 0.4))
+        strands.append((p, m, e))
+        sbr.append(([tuple(p), tuple(m), tuple(e)], [0.012, 0.009, 0.006], 0))
+    tubes(sbr)
+    leaves("Strands", strands, WILLOW, rnd, 16, 0.2, "leafatlas_willow", (0, 1, 2, 3), droop=1.6, along=(0.0, 1.0), lift=0.1)
+    return finish("nature_willow_a", MODELS)
+
+
+def bush_berries(name, rnd, berry, foot_r=0.75):
+    """D137 (Hibi Town's berry bushes), D162 leaf by leaf: a low round bush, short stems branching into twigs of
+    single leaves, berries (Fruit*: shown when it bears) under the outer twigs."""
+    k.reset()
+    foot(rnd, foot_r, ferns=1)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.04, 0, 0.2), (0, 0, 0.32)], [0.09, 0.07, 0.05], bark, rnd, roots=3, flare=0.5)
+    tw = real_branches(rnd, Vector((0, 0, 0.28)), limbs=6, reach=0.6, tilt=(0.6, 1.1), sub=(2, 3), r0=0.04)
+    leaves("Bush", tw, GREEN, rnd, 16, 0.13, cells=(0, 1, 1))
+    real_fruits(tw, k.mat("Berry", berry), rnd, 16, 0.07)
+    return finish(name, WORLD)
+
+
+def bush_yusura_a():
+    """A yusura-ume (Nanking cherry) bush: bright red little cherries."""
+    return bush_berries("bush_yusura_a", random.Random(209), (0.90, 0.16, 0.18))
+
+
+def bush_kuwa_a():
+    """A kuwa (mulberry) bush: dark purple berries."""
+    return bush_berries("bush_kuwa_a", random.Random(210), (0.34, 0.12, 0.26))
 
 
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
@@ -844,7 +845,7 @@ def export(path):
     print("EXPORTED", path)
 
 
-EXTRA = [tree_maple_real_a]  # (built only when named: tests)
+EXTRA = []  # (built only when named: tests)
 
 
 def main():

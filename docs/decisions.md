@@ -2140,3 +2140,24 @@ The owner: "can't you make a tree model with the most detail, looking realistic?
   side shots.
 - Screenshot: `docs/screenshots/trees/real_maple_test.jpg`.
 - Waiting for the owner's choice: keep the test only, use it as the maple, or redo every tree this way.
+
+## D162 — Every tree modelled leaf by leaf (9 Dec)
+The owner, on the D161 test maple: "looks so much better, do the same for other trees".
+- **All trees rebuilt** in `soft_trees.py` with the shared helpers `real_branches`, `leaves` and `real_fruits`: the
+  maple, sakura, plum, persimmon, ginkgo, small round tree, keyaki, mikan, pine, willow and both berry bushes. The
+  old painted-clump builders are gone (kept in git).
+- **Leaf sheets** (`leaf_cards.py --atlas`), each 2×2:
+  - `leafatlas_a`: toothed and three-pointed leaves.
+  - `leafatlas_ginkgo`: fans.
+  - `leafatlas_blossom`: five-petal blossom clusters, for the sakura and plum.
+  - `leafatlas_needle`: pine needle tufts.
+  - `leafatlas_willow`: long narrow leaves.
+- **Leaves:** each leaf is a quad folded along its midrib (4 triangles) covering a full atlas cell.
+- **Each tree's character:**
+  - The pine's cloud pads are flat twigs crowded with upright needle tufts.
+  - The willow's arching limbs drop 44 strands of narrow leaves.
+  - Fruit hangs under the outer twig tips (still named `Fruit*` for the orchard).
+- **Cost:** about 8–26k triangles a tree; the farm went from 0.9M to 1.27M triangles and measured 48 fps. The budget
+  test allows the keyaki 24k and the willow 14k.
+- The D161 test maple and its `--real-tree` demo are removed: the real maple is now `tree_maple_a`.
+- Screenshots: `docs/screenshots/trees/all_trees_leaf_by_leaf.png` and `farm_trees_leaf_by_leaf.jpg`.
