@@ -811,7 +811,7 @@ def cabbage_leaf(name="cabbageleaf_a"):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     v = 1.0 - yy / (H - 1)
     noise = np.asarray(Image.effect_noise((W // 12, H // 12), 60).resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
-    val = (0.8 + 0.12 * noise + 0.1 * np.clip(0.3 - v, 0, 0.3) / 0.3).astype(np.float32)
+    val = (0.66 + 0.14 * noise + 0.12 * np.clip(0.3 - v, 0, 0.3) / 0.3).astype(np.float32)  # (D171: veins stand out more)
     img = Image.fromarray((np.clip(val, 0, 1) * 255).astype(np.uint8))
     d = ImageDraw.Draw(img)
     for w, y0, y1 in ((22, H, H * 0.55), (14, H * 0.55, H * 0.2), (7, H * 0.2, 0)):

@@ -74,7 +74,7 @@ def _tex_mat(name, tex):
 
 
 def rleaf(name, base, yaw, tilt, length, width, colour, bend=0.3, cup=0.35, wave=0.12, pucker=0.012, rows=8, cols=7,
-          prof=None, tex="cabbageleaf_a", seed=0):
+          prof=None, tex="cabbageleaf_a", seed=0, tip_mix=0.45):
     """D170, a realistic crop leaf: a fine grid along a curving axis, cupped (its edges raised), its rim waving, its
     face puckered between the veins, both sides; mapped to a painted detail texture (u across, v base to tip)."""
     prof = prof or (lambda t: 0.12 + 0.88 * math.sin(math.pi * min(1.0, t * 0.92 + 0.04)) ** 0.7)
@@ -117,7 +117,13 @@ def rleaf(name, base, yaw, tilt, length, width, colour, bend=0.3, cup=0.35, wave
     obj.data.materials.append(_tex_mat("CropLeaf_" + tex, tex))
     obj["gradient_from"] = tuple(base)
     obj["gradient_len"] = length
+    obj["tip_mix"] = tip_mix
     return part(obj, colour)
+
+
+def _round_leaf(t):
+    """A round leaf's width along it (a narrow stalk end, round all the way to a round tip)."""
+    return max(0.0, 0.18 + 0.82 * math.sqrt(max(0.0, 1.0 - (2.0 * t - 1.0) ** 2))) * (0.5 + 0.5 * min(1.0, t * 4)) if t < 1.0 else 0.05
 
 
 def _leaf_mat():
@@ -304,31 +310,38 @@ def daikon(st, rnd):
 
 
 def cabbage(st, rnd):
-    """D170, realistic: broad blue-green outer leaves spreading and cupped, wavy and puckered with pale veins; a ring of
-    inner leaves curling up round the head; the pale tight head wrapped in overlapping leaves."""
+    """D171, the owner: "why a round ball in the middle? the leaves don't look real; a real cabbage is darker
+    outside": big round dark blue-green outer leaves spreading, wavy, puckered, with pale veins; a medium-green ring
+    half-upright round the head; the head itself all leaves: four layers of cupped leaves rising and curling over its
+    top, each smaller and paler, overlapping (only a small hidden core under them)."""
     if st == 0:
-        return sprout(rnd, rgb(176, 214, 120))
+        return sprout(rnd, rgb(120, 170, 110))
     mound(0.24)
     outer = (6, 9, 11)[st - 1]
-    size = (0.17, 0.25, 0.29)[st - 1]
-    blue = (rgb(84, 140, 96), rgb(100, 156, 100), rgb(92, 148, 108))
+    size = (0.17, 0.26, 0.3)[st - 1]
+    dark = (rgb(48, 92, 70), rgb(58, 104, 78), rgb(44, 86, 72), rgb(54, 98, 84))
     for i in range(outer):
         yaw = i * math.tau / outer + rnd.uniform(-0.2, 0.2)
-        rleaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.3 + rnd.uniform(-0.12, 0.12), size * rnd.uniform(1.0, 1.15), size * 1.25,
-              blue[i % 3], bend=0.15, cup=0.45, wave=0.16, pucker=0.01, seed=i)
-    if st >= 2:
-        for i in range(outer - 3):
-            yaw = (i + 0.5) * math.tau / (outer - 3) + rnd.uniform(-0.15, 0.15)
-            rleaf(f"CabbageInner{i}", (0, 0, 0.04), yaw, 0.85, size * 0.72, size * 0.95, rgb(120, 176, 104), bend=-0.25,
-                  cup=0.7, wave=0.12, pucker=0.008, seed=20 + i)
-        hr = 0.085 if st == 2 else 0.13
-        pale = rgb(184, 216, 136)
-        ball("CabbageHead", (0, 0, hr * 0.95), (hr, hr, hr * 0.92), pale)
-        n = 5 if st == 3 else 4
+        rleaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.32 + rnd.uniform(-0.12, 0.1), size * rnd.uniform(1.0, 1.15), size * 1.15,
+              dark[i % 4], bend=0.2, cup=0.5, wave=0.2, pucker=0.012, rows=10, cols=9, prof=_round_leaf, seed=i, tip_mix=0.05)
+    if st == 1:
+        return
+    mid = outer - 3
+    for i in range(mid):
+        yaw = (i + 0.5) * math.tau / mid + rnd.uniform(-0.15, 0.15)
+        rleaf(f"CabbageRing{i}", (0, 0, 0.035), yaw, 0.95, size * 0.75, size * 0.95, (rgb(84, 134, 92), rgb(96, 146, 98))[i % 2],
+              bend=-0.35, cup=0.75, wave=0.16, pucker=0.01, rows=10, cols=9, prof=_round_leaf, seed=20 + i, tip_mix=0.08)
+    hr = 0.09 if st == 2 else 0.13
+    ball("CabbageCore", (0, 0, hr * 0.85), (hr * 0.78, hr * 0.78, hr * 0.74), rgb(170, 204, 130))
+    layers = ((5, 2.5, 0.75, rgb(128, 176, 108)), (5, 2.25, 0.6, rgb(150, 192, 118)), (4, 2.0, 0.42, rgb(172, 206, 132)),
+              (3, 1.7, 0.25, rgb(192, 218, 148)))
+    for L, (n, ln, tilt, col) in enumerate(layers):
         for i in range(n):
-            yaw = i * math.tau / n + rnd.uniform(-0.2, 0.2)
-            rleaf(f"CabbageWrap{i}", (math.cos(yaw) * hr * 0.55, math.sin(yaw) * hr * 0.55, 0.015), yaw + math.pi, -0.15, hr * 2.2,
-                  hr * 1.7, rgb(170, 208, 124), bend=-2.0, cup=0.9, wave=0.06, pucker=0.004, rows=7, cols=6, seed=40 + i)
+            yaw = i * math.tau / n + L * 0.6 + rnd.uniform(-0.15, 0.15)
+            r0 = hr * (0.55 - L * 0.1)
+            rleaf(f"CabbageHead{L}_{i}", (math.cos(yaw) * r0, math.sin(yaw) * r0, 0.02), yaw, tilt, hr * ln, hr * (1.9 - L * 0.2),
+                  col, bend=-2.3 + L * 0.15, cup=1.1, wave=0.05, pucker=0.005, rows=8, cols=6, prof=_round_leaf, seed=40 + L * 7 + i,
+                  tip_mix=0.04)
 
 
 def soybeans(st, rnd):
@@ -673,7 +686,7 @@ def finish(height):
             if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip a lighter yellow-green, D141)
                 f = Vector(o["gradient_from"])
                 t = max(0.0, min(1.0, (p - f).length / max(0.01, float(o["gradient_len"]))))
-                c = base.lerp(Vector(TIP_YELLOW), t ** 1.5 * 0.45) * light * vary
+                c = base.lerp(Vector(TIP_YELLOW), t ** 1.5 * float(o.get("tip_mix", 0.45))) * light * vary
             else:
                 c = base * light
             attr.data[li].color_srgb = (min(1.0, c.x), min(1.0, c.y), min(1.0, c.z), 1.0)

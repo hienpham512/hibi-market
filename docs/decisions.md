@@ -2271,3 +2271,17 @@ The owner: "keep continuing" (the realistic restyle: crops next).
   - 1.3k / 4.3k / 5.3k triangles at stages 1–3 (about 1k before).
 - **Waiting for the owner:** whether to redo the other crops the same way.
 - Screenshot (local only): `docs/screenshots/realistic/crops_cabbage_test.png`.
+
+## D171 — The cabbage redone: a head of leaves, darker outside (9 Dec)
+The owner on D170: "still not like the trees' realistic style. Why a round ball in the middle? The leaves don't look
+real: a real cabbage is darker outside."
+- **The head is all leaves now:** four layers of 5, 5, 4 and 3 round, strongly cupped leaves rise from round the stem
+  and curl over the top, each layer smaller, more upright and paler, overlapping. Only a small core is left, hidden
+  under them.
+- **Colours like a real cabbage:** dark blue-green outer leaves, a medium-green ring half-upright round the head, and
+  a head going pale yellow-green inwards. No yellow tips on the outer leaves (`rleaf(tip_mix=…)`, `finish` honours
+  it).
+- **Leaf shape:** round (`_round_leaf`), wavy rim and puckers, with stronger pale veins (`cabbageleaf_a`, darker
+  between the veins).
+- **Cost:** 2.2k / 8.9k / 10.3k triangles at stages 1–3.
+- Screenshot (local only): `docs/screenshots/realistic/cabbage_v2.jpg`.
