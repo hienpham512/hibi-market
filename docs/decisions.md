@@ -2321,3 +2321,22 @@ memory: built from real parts, not blobs; veined leaves; real colours; smooth gr
   - **Rice:** drooping panicles of small grains on fine branches.
 - **Cost:** about 1.7k–16k triangles a ripe plant; the strawberry is the heaviest, with its seeds.
 - Screenshots (local only): `docs/screenshots/realistic/crops_*.png`.
+
+## D175 — Each crop redrawn after the real plant (9 Dec)
+The owner: "the tea leaves still look weird; base each crop on the real one and redraw them all".
+- **Tea:** a real clipped Japanese tea bush, rebuilt.
+  - Up to 150 glossy elliptic pointed leaves cover the dome; low down they point out, and on the clipped top they lie
+    flat and overlapping any way.
+  - Deep green below shading smoothly to fresh green on top.
+  - Woody stems at the foot.
+  - Grown, the pale new flush on top: two leaves and a bud.
+- **Kabocha:** big dark palmate leaves (`lobed()`: five overlapping lobes with a wavy rim and pale veins), not small
+  round light ones.
+- **Sesame:** three tall slender stems, pairs of narrow pointed leaves at each joint (bigger low down), trumpet
+  flowers, then slim ribbed capsules standing up in the joints, not crowded into pillars.
+- **Soybeans and azuki:** real bushy plants: a stem with leaves in threes on stalks (`trefoil_real`), flowers at the
+  joints. Ripe, they carry clusters of curved bumpy pods along the stem (azuki: long slender straw-brown ones), and
+  azuki keeps a small heap of oval red beans.
+- **Rice:** a denser clump (14 blades, 6 drooping panicles).
+- **Cost:** 4–14k triangles a ripe plant (tea 14k).
+- Screenshots (local only): `docs/screenshots/realistic/crops_v2_close.jpg`, `crops_tea.jpg`.
