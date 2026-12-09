@@ -79,6 +79,12 @@ func run(on: Places, to_folder: String) -> void:
 			await _view(farm, (farm.building_nodes[pond.id] as Node3D).global_position + Vector3(4, 0, -12), 0.55, 0)
 			await _wait(1.0)
 			await _shot("g_farm_south")
+		for id: String in ["chicken_coop", "cow_barn"]:
+			var pen: BuildingSlot = farm.layout.building(StringName(id))
+			if pen != null and farm.building_nodes.has(pen.id):
+				await _view(farm, (farm.building_nodes[pen.id] as Node3D).global_position + Vector3(0, 0, 2), 0.16, 0)
+				await _wait(1.0)
+				await _shot("g_%s" % id)
 		for lv: int in [1, 3]:
 			for kind: String in MarketRules.FACTORY_PRICE:
 				var ws: BuildingSlot = farm.layout.building(StringName(kind))

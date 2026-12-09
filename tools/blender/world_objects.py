@@ -856,7 +856,7 @@ def softened():
 
 GREEN_CARDS = ["grass_tuft", "grass_tuft", "fern_a", "fern_a", "hydrangea_a", "azalea_a",
                "flower_cosmos", "flower_kiku", "flower_iris", "hydrangea_b"]  # (the game swaps in the _soft paintings itself)
-THIN_KEEP = ("Skewer", "Noodle", "Strand", "Rope", "Cord", "Fish", "Spoke", "Paddle", "Band", "Water", "Coals", "Glow", "Tray")
+THIN_KEEP = ("Skewer", "Noodle", "Strand", "Rope", "Cord", "Fish", "Spoke", "Paddle", "Band", "Water", "Coals", "Glow", "Tray", "Cleat")
 
 
 def plump(name, size):
@@ -875,11 +875,10 @@ def plump(name, size):
     return size
 
 
-def greenery(kt, kind, level):
+def greenery(kt, kind, level, w=3.4, d=2.8):
     """D124: the reference's lushness: grass, ferns, flowering bushes and flowers bunched round a factory's back and
     sides (the front, where the work shows, left clear), more each level."""
     rnd = random.Random(sum(map(ord, kind)) * 10 + level)  # (not hash(): it changes per run)
-    w, d = 3.4, 2.8
     spots = []
     for i in range(7 + 3 * level):
         side = rnd.random()

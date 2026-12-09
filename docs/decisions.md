@@ -1653,3 +1653,17 @@ The owner: "the farm needs a fish pond; remove fishing in the river", and "mirro
   They keep their places in the piece list, so saves are unchanged. The fishing rules stay for the market's waters.
 - Tests: `test_fish_pond_like_hibi_town`; the farm's building list now includes the pond.
 - Screenshots: `docs/screenshots/fish_pond/`.
+
+## D128 — The coop and the barn in old-Japan style (9 Dec)
+The owner: "cozy and cute like Hibi Town, but in ancient Japanese style". The cow barn was a red Western barn with
+X-braced doors.
+- **Cow barn:** now a Japanese cow stable (ushi-goya):
+  - A stone footing and a dark timber frame, with plank lower walls and white plaster above.
+  - A big puffy thatched roof with a mossy, ferny ridge.
+  - The front open over a wooden rail, with straw-mat curtains rolled up under the beam.
+  - Hay in the loft and bales beside it, a water tub, a lantern, flowers and bushes.
+- **Chicken coop:** now a little thatched hen-house (toya) on chunky stilts:
+  - A bamboo-lattice front and plaster back.
+  - A cleated ramp up to the door, round straw-basket nests with an egg, a sack of rice, greenery.
+- Both use `softened()` and `greenery()` (now sized per building) from `world_objects.py`.
+- Screenshots: `docs/screenshots/animals/`.

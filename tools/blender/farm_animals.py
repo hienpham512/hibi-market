@@ -24,48 +24,73 @@ RED_WOOD = (0.70, 0.34, 0.24)
 
 
 def chicken_coop():
-    wood, dark = k.mat("Wood", wo.WOOD), k.mat("WoodDark", wo.WOOD_DARK)
-    for x in (-0.9, 0.9):
-        for y in (-0.7, 0.7):
-            k.box(f"Leg{x}{y}", (0.14, 0.14, 0.7), (x, y, 0.35), dark, bevel=0.03)
-    k.box("Floor", (2.1, 1.7, 0.12), (0, 0, 0.72), wood, bevel=0.03)
-    k.planks("WallBack", 2.0, 1.0, (0, 0.78, 1.28), wood, 7, axis="X")
-    k.box("WallL", (0.1, 1.5, 1.0), (-0.98, 0, 1.28), wood, bevel=0.02)
-    k.box("WallR", (0.1, 1.5, 1.0), (0.98, 0, 1.28), wood, bevel=0.02)
-    k.box("WallFrontL", (0.6, 0.1, 1.0), (-0.7, -0.78, 1.28), wood, bevel=0.02)
-    k.box("WallFrontR", (0.6, 0.1, 1.0), (0.7, -0.78, 1.28), wood, bevel=0.02)
-    k.box("Lintel", (0.9, 0.1, 0.3), (0, -0.78, 1.65), wood, bevel=0.02)
-    k.box("Door", (0.62, 0.04, 0.62), (0, -0.82, 1.08), k.mat("Dark", (0.30, 0.22, 0.18)), bevel=0.0, segments=1)
-    k.box("Ramp", (0.5, 1.3, 0.06), (0, -1.35, 0.42), wood, bevel=0.02, rot=(-0.55, 0, 0))
-    for i in range(5):
-        k.box(f"Step{i}", (0.5, 0.05, 0.04), (0, -1.0 - i * 0.2, 0.64 - i * 0.12), dark, bevel=0.0, segments=1)
-    k.gable_roof("Roof", 2.6, 2.2, 0.7, (0, 0, 1.78), k.mat("Thatch", wo.STRAW), rnd=R)
-    for i, x in enumerate((-0.5, 0.5)):  # nest boxes on the side
-        k.box(f"Nest{i}", (0.42, 0.4, 0.34), (1.22, -0.2 + i * 0.5, 1.0), wood, bevel=0.03)
-        k.blob(f"Straw{i}", (0.34, 0.32, 0.12), (1.22, -0.2 + i * 0.5, 1.18), k.mat("Hay", HAY))
+    """D128 (the owner: "cozy and cute like Hibi Town, but old Japan"): a little thatched hen-house (toya) on chunky
+    stilts, a bamboo-lattice front, round straw-basket nests at its side, a ramp, a sack of rice for the hens and
+    flowers round its feet."""
+    kt = wo.Kit(301)
+    with wo.softened():
+        for x in (-0.95, 0.95):
+            for y in (-0.7, 0.7):
+                wo.post(kt, x, y, 0.0, 0.8, size=0.16)
+        k.box("Floor", (2.2, 1.8, 0.14), (0, 0, 0.82), kt.light, bevel=0.04)
+        k.box("WallBack", (2.0, 0.12, 1.05), (0, 0.78, 1.42), kt.plaster, bevel=0.04)
+        for sx in (-1, 1):
+            k.box("WallSide", (0.12, 1.5, 1.05), (sx * 0.98, 0, 1.42), kt.wood, bevel=0.04)
+            k.box("WallBeam", (0.16, 1.6, 0.14), (sx * 0.98, 0, 1.95), kt.dark, bevel=0.04)
+        wo.lattice(kt, "Bamboo", -0.92, -0.2, 0.9, 1.9, -0.8, bar=0.06, gap=0.09)
+        wo.lattice(kt, "Bamboo", 0.2, 0.92, 0.9, 1.9, -0.8, bar=0.06, gap=0.09)
+        k.box("Door", (0.4, 0.06, 0.55), (0.0, -0.82, 1.18), k.mat("Dark", (0.30, 0.22, 0.18)), bevel=0.03)
+        k.box("Ramp", (0.5, 1.15, 0.08), (0, -1.22, 0.43), kt.light, bevel=0.03, rot=(0.83, 0, 0))  # (ground to the door)
+        for i in range(4):  # (cleats for little feet)
+            k.box("Cleat", (0.5, 0.05, 0.05), (0, -1.5 + i * 0.2, 0.15 + i * 0.22), kt.dark, bevel=0.015, rot=(0.83, 0, 0))
+        for i in range(2):  # (round straw-basket nests at the side, an egg in one)
+            y = -0.3 + i * 0.6
+            k.lathe("Nest", [(0, 0), (0.2, 0), (0.26, 0.14), (0.22, 0.24), (0, 0.18)], (1.3, y, 0.86), kt.basket, verts=12)
+            k.blob("NestStraw", (0.36, 0.36, 0.1), (1.3, y, 1.08), k.mat("Hay", HAY), subdiv=1)
+        k.blob("Egg", (0.1, 0.1, 0.12), (1.3, -0.3, 1.16), k.mat("Egg", (0.98, 0.95, 0.88)), subdiv=2)
+        k.box("NestShelf", (0.6, 1.3, 0.08), (1.3, 0.0, 0.82), kt.light, bevel=0.03)
+        k.blob("RiceSack", (0.42, 0.34, 0.5), (-1.45, -0.5, 0.25), k.mat("Burlap", (0.80, 0.70, 0.50)), subdiv=2)
+    wo.straw_roof(kt, "Roof", 2.3, 1.9, 0.75, (0, 0, 2.0), overhang=0.32, thickness=0.26)
+    wo.greenery(kt, "chicken_coop", 2, 3.2, 2.4)
     k.export(os.path.join(OUT, "farm_chicken_coop.glb"))
 
 
 def cow_barn():
-    wall, trim = k.mat("Barn", RED_WOOD), k.mat("Trim", wo.CREAM)
-    dark = k.mat("WoodDark", wo.WOOD_DARK)
-    k.box("Base", (5.2, 4.0, 0.25), (0, 0, 0.12), k.mat("Stone", wo.STONE), bevel=0.04)
-    k.planks("Front", 5.0, 2.6, (0, -1.9, 1.55), wall, 12, axis="X")
-    k.planks("Back", 5.0, 2.6, (0, 1.9, 1.55), wall, 12, axis="X")
-    k.box("SideL", (0.14, 3.8, 2.6), (-2.5, 0, 1.55), wall, bevel=0.03)
-    k.box("SideR", (0.14, 3.8, 2.6), (2.5, 0, 1.55), wall, bevel=0.03)
-    k.box("DoorFrame", (2.0, 0.12, 2.0), (0, -1.98, 1.25), trim, bevel=0.03)
-    k.box("Door", (1.8, 0.1, 1.85), (0, -2.02, 1.2), k.mat("Dark", (0.28, 0.20, 0.16)), bevel=0.02)
-    for s in (-1, 1):  # the door's white cross braces
-        k.box(f"Brace{s}", (0.1, 0.06, 2.4), (0, -2.08, 1.2), trim, bevel=0.0, rot=(0, s * 0.75, 0))
-    k.box("Loft", (1.0, 0.1, 0.7), (0, -1.98, 3.2), trim, bevel=0.02)
-    k.box("LoftDoor", (0.8, 0.08, 0.55), (0, -2.02, 3.2), dark, bevel=0.0, segments=1)
-    k.blob("LoftHay", (0.7, 0.3, 0.3), (0, -2.0, 2.95), k.mat("Hay", HAY))
-    k.gable_roof("Roof", 5.8, 4.6, 1.6, (0, 0, 2.85), k.mat("Tile", wo.TILE_GREY), rnd=R)
-    k.prism("GableF", [(-2.5, 0.0), (2.5, 0.0), (0.0, 1.55)], 0.12, (0, -1.92, 2.85), wall)
-    k.prism("GableB", [(-2.5, 0.0), (2.5, 0.0), (0.0, 1.55)], 0.12, (0, 1.92, 2.85), wall)
-    for x in (-2.0, 2.0):
-        k.box(f"Window{x}", (0.7, 0.08, 0.6), (x * 0.9, -1.98, 1.9), trim, bevel=0.02)
+    """D128: a Japanese cow stable (ushi-goya) like a farmhouse's: a stone footing, a dark timber frame, plank lower
+    walls and white plaster above, a big puffy thatched roof, the front open over a wooden rail with straw-mat
+    curtains rolled up, a hay loft under the gable, a lantern, hay and a water tub."""
+    kt = wo.Kit(302)
+    w, d, top = 4.8, 3.6, 2.5
+    with wo.softened():
+        k.box("Footing", (w + 0.3, d + 0.3, 0.3), (0, 0, 0.15), k.mat("StoneFooting", wo.STONE_DARK), bevel=0.06)
+        hw, hd = w / 2, d / 2
+        for x in (-hw, -hw / 3, hw / 3, hw):
+            wo.post(kt, x, -hd, 0.3, top, size=0.2, mat=kt.charred)
+            wo.post(kt, x, hd, 0.3, top, size=0.2, mat=kt.charred)
+        k.box("BeamFront", (w + 0.2, 0.2, 0.22), (0, -hd, top - 0.1), kt.charred, bevel=0.05)
+        k.box("BeamBack", (w + 0.2, 0.2, 0.22), (0, hd, top - 0.1), kt.charred, bevel=0.05)
+        k.box("WallBackLow", (w, 0.14, 1.0), (0, hd, 0.8), kt.wood, bevel=0.04)
+        k.box("WallBackHigh", (w, 0.12, top - 1.4), (0, hd, 1.3 + (top - 1.4) / 2), kt.plaster, bevel=0.04)
+        for sx in (-1, 1):
+            k.box("WallSideLow", (0.14, d, 1.0), (sx * hw, 0, 0.8), kt.wood, bevel=0.04)
+            k.box("WallSideHigh", (0.12, d, top - 1.4), (sx * hw, 0, 1.3 + (top - 1.4) / 2), kt.plaster, bevel=0.04)
+        for z in (0.75, 1.15):  # (the open front's rail)
+            k.box("Rail", (w - 0.2, 0.14, 0.14), (0, -hd - 0.05, z), kt.light, bevel=0.04)
+        for x in (-1.4, 1.4):  # (straw-mat curtains rolled up under the beam)
+            k.cyl("MatRoll", 0.14, 1.2, (x, -hd - 0.12, top - 0.35), k.mat("Mushiro", (0.82, 0.70, 0.46)), verts=12, rot=(0, math.pi / 2, 0))
+        k.box("Interior", (w - 0.4, 0.04, 1.2), (0, hd - 0.12, 1.0), k.mat("Interior", (1.0, 0.86, 0.62), glow=True), bevel=0)
+        k.box("Loft", (w - 0.3, d - 0.3, 0.12), (0, 0, top - 0.25), kt.light, bevel=0.04)
+        for i in range(3):
+            k.box("LoftHay", (0.9, 0.6, 0.45), (-1.3 + i * 1.3, 0.3, top + 0.06), k.mat("Hay", HAY), bevel=0.15)
+        k.lathe("WaterTub", [(0, 0), (0.35, 0), (0.4, 0.38), (0, 0.38)], (hw + 0.55, -hd + 0.3, 0.0), kt.wood, verts=14)
+        k.cyl("TubWater", 0.36, 0.02, (hw + 0.55, -hd + 0.3, 0.37), k.mat("ClearWater", (0.62, 0.78, 0.80)), verts=14)
+        for i in range(2):
+            k.box("Bale", (0.9, 0.55, 0.5), (-hw - 0.6, -0.6 + i * 0.7, 0.25 + 0.0 * i), k.mat("Hay", HAY), bevel=0.15, rot=(0, 0, 0.2 * i))
+    wo.lantern(kt, "Lantern", (hw - 0.1, -hd - 0.3, top - 0.4), scale=0.9, cord=0.2)
+    wo.straw_roof(kt, "Roof", w + 0.2, d + 0.2, 1.5, (0, 0, top + 0.05), overhang=0.5, thickness=0.34)
+    for x in (-w / 2 - 0.12, w / 2 + 0.12):
+        k.prism("Gable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 1.45)], 0.08, (x, 0, top + 0.05), kt.charred, bevel=0.02)
+    wo.greenery(kt, "cow_barn", 3, w + 0.9, d + 0.9)
     k.export(os.path.join(OUT, "farm_cow_barn.glb"))
 
 
