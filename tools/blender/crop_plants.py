@@ -322,7 +322,7 @@ def cabbage(st, rnd):
     outer = (6, 9, 11)[st - 1]
     size = (0.17, 0.26, 0.3)[st - 1]
     dark = (rgb(48, 92, 70), rgb(58, 104, 78), rgb(44, 86, 72), rgb(54, 98, 84))
-    grad = (rgb(40, 82, 66), rgb(204, 224, 156))  # (D172: the owner: "lighter green from the outside to the inside")
+    grad = (rgb(112, 158, 112), rgb(218, 234, 174))  # (D173: a real cabbage's sage green outside, cream-green heart; D172: the owner: "lighter green from the outside to the inside")
     for i in range(outer):
         yaw = i * math.tau / outer + rnd.uniform(-0.2, 0.2)
         rleaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.32 + rnd.uniform(-0.12, 0.1), size * rnd.uniform(1.0, 1.15), size * 1.15,

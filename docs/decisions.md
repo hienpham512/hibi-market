@@ -2293,3 +2293,9 @@ The owner: "better, but the layers of leaves should be a gradient, lighter green
   heart (`rr ** 1.6`, so the light reaches out through the head and the ring).
 - The leaves still carry their light (sun, inner shade) and only a faint shade of their own each.
 - Screenshot (local only): `docs/screenshots/realistic/cabbage_v3.jpg`.
+
+## D173 — Real cabbage green (9 Dec)
+The owner: "the green is too dark, make it a real cabbage green".
+- The gradient now runs from a fresh, slightly bluish sage green (112, 158, 112) on the outer leaves to a pale
+  cream-green heart (218, 234, 174). The smooth outside-to-inside gradient (D172) is kept.
+- Screenshot (local only): `docs/screenshots/realistic/cabbage_v4.jpg`.
