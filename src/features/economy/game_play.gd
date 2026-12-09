@@ -373,7 +373,16 @@ func _refill_orders() -> void:
 	game.notify()
 
 
+## D132 (the owner: "the market is just a place to sell goods to get money"; chosen: keep the stalls and their
+## customers): the market's extras step aside. Orders live on the farm (its order board and the HUD's Orders), not on
+## the merchant boat; an empty lot builds shops only (no homes, residents or attractions); the Books keep the
+## recipes, fish and harvest, not the Customer Book. The code stays: false brings them back.
+const MARKET_EXTRAS: bool = false
+
+
 func _merchant_boat() -> Node3D:
+	if not MARKET_EXTRAS:
+		return null
 	var market := place() as MarketBase
 	if market == null or market.water_life == null:
 		return null
@@ -1016,7 +1025,8 @@ func open_photo() -> void:
 func open_books(tab: int = 0) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Books")
-	w.tabs.append(["book", tr("Customer Book"), _fill_customers_book])
+	if MARKET_EXTRAS:
+		w.tabs.append(["book", tr("Customer Book"), _fill_customers_book])
 	for book: String in ["recipes", "fish", "harvest"]:
 		var b: String = book
 		w.tabs.append([{"recipes": "mochi", "fish": "ayu", "harvest": "daikon"}[book], tr(String(Books.NAMES[book])),
@@ -2005,7 +2015,8 @@ func open_lot(p: PlaceBase, slot: BuildingSlot) -> void:
 	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 1.6, 0), p.camera,
 		func(b: ActionBubble) -> void:
 			b.header("town_lot", tr("Empty lot: what shall we build?"))
-			for kind: int in [TownBuildingData.Kind.SHOP, TownBuildingData.Kind.HOME, TownBuildingData.Kind.ATTRACTION]:
+			for kind: int in ([TownBuildingData.Kind.SHOP, TownBuildingData.Kind.HOME, TownBuildingData.Kind.ATTRACTION] if MARKET_EXTRAS
+					else [TownBuildingData.Kind.SHOP]):
 				var shown: int = 0
 				for t: TownBuildingData in _town_types(kind):
 					if t.unlock_level > game.level + 1 or shown >= 7:

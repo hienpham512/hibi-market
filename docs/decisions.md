@@ -1700,3 +1700,13 @@ Hibi Town has an order board by the farm's path. Ours is a kōsatsu notice board
 - Paper orders pinned up with red seals, a stone step, a lantern and flowers.
 - It stands by the path junction below the farmhouse. Tapping it opens the orders, like the HUD's Orders button.
 - It is added last in the farm's piece list, so older indices stay.
+
+## D132 — The market: a place to sell (9 Dec)
+The owner: "the market is just a place to sell goods to get money". Chosen by question: keep the stalls and their
+customers, and drop the extras.
+- One switch, `GamePlay.MARKET_EXTRAS = false`. The code stays, so true brings everything back.
+  - **Orders** live on the farm (its order board, D131, and the HUD's Orders), not on the merchant boat. The boat
+    sails on as scenery.
+  - **Empty lots** build shops only: no homes (so no residents) and no attractions.
+  - **The Books** keep recipes, fish and harvest; the Customer Book tab is hidden.
+- Customers still come to the stalls and buy, with their prices, setups and the day-end record.
