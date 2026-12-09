@@ -353,11 +353,15 @@ def tube(name, pts, radii, mat, ring=10, flare=0.0, lobes=5, twist=1.6, per=6, s
     return obj
 
 
+CANOPY = 2.0  # (D163, the owner: "all the trees with a canopy twice the size")
+LEAF_SCALE = 1.5  # (bigger leaves and more of them, so the bigger crowns stay full)
+TRUNK_SCALE = 1.3  # (a stouter trunk to carry them)
 LEAFY = 1.0  # (D159 more leaf cards a clump; D160 fewer again: the leaves on them are big now)
 TRUNK = {}  # (the last trunk built: its points, radii and bark, so the crown can grow its limbs from it: D126)
 
 
 def trunk(pts, radii, bark, rnd, roots=5, flare=0.9):
+    radii = [r * TRUNK_SCALE for r in radii]
     TRUNK.clear()
     TRUNK.update({"pts": [Vector(p) for p in pts], "radii": list(radii), "bark": bark})
     tube("Trunk", pts, radii, bark, ring=12, flare=flare, lobes=roots, seed=rnd.uniform(0, 6))
@@ -545,7 +549,8 @@ def _grow(pts_out, start, direction, length, r0, depth, rnd, twigs, sub=(3, 4), 
 def real_branches(rnd, base, limbs, reach, tilt=(0.6, 0.9), sub=(3, 4), leader=True, r0=None, spread=(0.7, 1.1), rise=0.25):
     """Limbs from the trunk's top (`limbs` round it, `tilt` from upright), side branches, twigs. Returns the twigs."""
     branches, twigs = [], []
-    r0 = r0 or TRUNK["radii"][-1] * 0.8
+    reach *= CANOPY
+    r0 = (r0 * TRUNK_SCALE if r0 else None) or TRUNK["radii"][-1] * 0.8
     for i in range(limbs):
         a = i * math.tau / limbs + rnd.uniform(-0.25, 0.25)
         tl = rnd.uniform(*tilt)
@@ -578,6 +583,8 @@ def leaves(name, twigs, pal, rnd, per_twig, leaf, atlas="leafatlas_a", cells=(0,
     centre, size = frame or crown_frame(twigs)
     sun = Vector((-0.45, -0.55, 0.7)).normalized()
     verts, faces, uvs, cols = [], [], [], []
+    leaf *= LEAF_SCALE
+    per_twig = int(round(per_twig * 1.5))
     for (s0, s1, s2) in twigs:
         for q in range(per_twig):
             t = rnd.uniform(*along)
@@ -770,7 +777,8 @@ def tree_pine_a():
     pads = [((-0.85, 0.1, 1.35), 0.68), ((0.98, -0.05, 1.75), 0.64), ((-0.6, -0.2, 2.25), 0.58), ((0.78, 0.15, 2.55), 0.54), ((0.18, 0.0, 3.05), 0.56)]
     branches, twigs = [], []
     for i, (pc, rad) in enumerate(pads):
-        pc = Vector(pc)
+        pc = Vector((pc[0] * 1.6, pc[1] * 1.6, pc[2]))
+        rad *= 1.7
         p0 = pts[min(len(pts) - 1, 1 + i // 2)]
         branches.append(([tuple(p0), tuple(p0.lerp(pc, 0.5) + Vector((0, 0, 0.05))), tuple(pc)], [0.07, 0.05, 0.035], 1))
         for j in range(11):
@@ -784,28 +792,33 @@ def tree_pine_a():
 
 
 def nature_willow_a():
-    """A willow (yanagi) by the water: a leaning trunk on a mossy island in a ring of water, arching limbs and long
-    strands of narrow leaves falling from their ends."""
+    """A willow (yanagi) by the water (D163, the owner: "a big canopy, more branches and leaves, long and short
+    strands falling down"): a leaning trunk on a mossy island in a ring of water, many arching limbs, and some 130
+    strands of narrow leaves falling from the twig tips and along the branches, long and short, stopping above the
+    ground."""
     k.reset()
     rnd = random.Random(209)
     foot(rnd, 1.0, water=True)
     bark = k.mat("BarkDark", BARK_DARK, grain=True)
-    trunk([(0, 0, 0), (0.22, 0, 0.85), (0.1, 0, 1.75), (0.25, 0, 2.4)], [0.23, 0.17, 0.13, 0.1], bark, rnd)
-    tw = real_branches(rnd, Vector((0.25, 0, 2.35)), limbs=6, reach=1.0, tilt=(0.9, 1.25), sub=(2, 3), rise=0.05)
+    trunk([(0, 0, 0), (0.22, 0, 0.85), (0.1, 0, 1.75), (0.25, 0, 2.5)], [0.25, 0.19, 0.15, 0.12], bark, rnd)
+    tw = real_branches(rnd, Vector((0.25, 0, 2.45)), limbs=9, reach=1.1, tilt=(0.85, 1.3), sub=(3, 4), rise=0.05)
     centre, _ = crown_frame(tw)
-    leaves("Dome", tw, WILLOW, rnd, 8, 0.2, "leafatlas_willow", (0, 1, 2, 3), droop=0.6)
+    leaves("Dome", tw, WILLOW, rnd, 7, 0.18, "leafatlas_willow", (0, 1, 2, 3), droop=0.7)
+    starts = [t[2] for t in tw] + [t[1] for t in rnd.sample(tw, min(len(tw), 50))]
     strands, sbr = [], []
-    tips = sorted((t[2] for t in tw), key=lambda p: -Vector((p.x - centre.x, p.y - centre.y)).length)
-    for p in tips[:44]:
+    for p in starts:
         out = Vector((p.x - centre.x, p.y - centre.y, 0))
         out = out.normalized() if out.length > 0.01 else Vector((1, 0, 0))
-        length = rnd.uniform(1.2, 1.9)
-        e = p + out * 0.25 + Vector((0, 0, -length))
-        m = p + out * 0.22 + Vector((0, 0, -length * 0.4))
+        room = p.z - 0.35
+        if room < 0.4:
+            continue
+        length = min(room, rnd.choice((rnd.uniform(0.5, 1.1), rnd.uniform(1.2, 2.0), rnd.uniform(2.0, 3.2))))
+        e = p + out * rnd.uniform(0.1, 0.3) + Vector((0, 0, -length))
+        m = p + out * rnd.uniform(0.15, 0.3) + Vector((0, 0, -length * 0.35))
         strands.append((p, m, e))
         sbr.append(([tuple(p), tuple(m), tuple(e)], [0.012, 0.009, 0.006], 0))
     tubes(sbr)
-    leaves("Strands", strands, WILLOW, rnd, 16, 0.2, "leafatlas_willow", (0, 1, 2, 3), droop=1.6, along=(0.0, 1.0), lift=0.1)
+    leaves("Strands", strands, WILLOW, rnd, 9, 0.17, "leafatlas_willow", (0, 1, 2, 3), droop=1.6, along=(0.0, 1.0), lift=0.1)
     return finish("nature_willow_a", MODELS)
 
 

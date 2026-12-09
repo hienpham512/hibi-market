@@ -2161,3 +2161,20 @@ The owner, on the D161 test maple: "looks so much better, do the same for other 
   test allows the keyaki 24k and the willow 14k.
 - The D161 test maple and its `--real-tree` demo are removed: the real maple is now `tree_maple_a`.
 - Screenshots: `docs/screenshots/trees/all_trees_leaf_by_leaf.png` and `farm_trees_leaf_by_leaf.jpg`.
+
+## D163 — Canopies twice the size; a fuller willow (9 Dec)
+The owner: "the willow: more branches and leaves; a real willow has a big canopy and long and short branches falling
+down. And all the trees with a canopy twice the size."
+- **Bigger crowns** (`soft_trees.py`):
+  - `CANOPY` 2.0 doubles every crown's reach.
+  - `LEAF_SCALE` 1.5 makes leaves bigger and 1.5× as many a twig, so the crowns stay full.
+  - `TRUNK_SCALE` 1.3 thickens trunks and limbs to carry them.
+  - The pine's cloud pads sit 1.6× further out and are 1.7× wider.
+- **The willow:**
+  - Nine arching limbs with more side branches.
+  - About 240 hanging strands, from every twig tip and from 50 points along the branches.
+  - Strand lengths are a random mix of short (0.5–1.1 m), medium (1.2–2 m) and long (2–3.2 m), always ending above
+    the ground.
+- **Cost:** the farm is at 1.5M triangles and measured 60 fps. Budgets: keyaki 32k, willow 40k.
+- The tree lineup is spaced 6.5 m apart for the bigger crowns.
+- Screenshots: `docs/screenshots/trees/trees_canopy_x2.png` and `farm_canopy_x2.png`.
