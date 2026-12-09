@@ -2,4 +2,6 @@
 graphify-out/
 .godot/
 __pycache__/
-docs/screenshots/cast_test/_raw/
+
+# Screenshots stay local, never committed (the owner, 9 Dec)
+docs/screenshots/
