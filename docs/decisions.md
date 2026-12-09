@@ -2225,3 +2225,16 @@ random long ones, with small flowers and mushrooms".
   as before.
 - **Cost:** the farm is at 3.28M triangles and measured 54 fps.
 - Screenshots: `docs/screenshots/realistic/ground_grass_*.png|jpg`.
+
+## D168 — 100% grass: the ground painted as a dense lawn under the blades (9 Dec)
+The owner: "full, 100%, no space, in the realistic style we made for the trees".
+- **The lawn texture:** `assets/textures/ground/lawn_a.png` (`leaf_cards.py --lawn`) is a tileable lawn seen from
+  above, 1.5 m a tile. It has deep shade between the blades, some 12,000 short blades in mixed greens (each with a
+  darker half along its midrib and a sunlit tip) and a little clover. Imported with mipmaps.
+- **In the ground shader:** `ground.gdshader` `use_lawn` (set in `lookdev.gd` when `REAL_GRASS` and the soft style
+  are on) replaces the flat painted grass with the lawn. It blends two samples at different scales and angles to
+  hide the repeat, varied by the large colour patches, and a touch less vivid.
+- **The blades:** each 3D blade now has one half lit and one in shade, like a leaf's fold (the trees' style).
+- **Frame rate:** the measurements are noisy while the editor is open. The same scene read 15–54 fps across runs,
+  and switching the lawn off read lower, not higher. The farm stays at 3.28M triangles.
+- Screenshots: `docs/screenshots/realistic/lawn_*.png|jpg`.

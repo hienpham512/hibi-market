@@ -47,6 +47,11 @@ uniform vec3 peak : source_color = vec3(0.56, 0.62, 0.66);
 
 // The soft style (D115): deeper grass, darker stone with mossy joints and depth on each stone, in plain soft light.
 uniform bool soft = false;
+// D168: the grass as a dense lawn (a painted texture of blades seen from above, two samples blended to hide the
+// repeat), under the modelled blades.
+uniform bool use_lawn = false;
+uniform sampler2D lawn : source_color, filter_linear_mipmap, repeat_enable;
+uniform float lawn_tile = 1.5;
 
 varying vec3 world_pos;
 varying vec3 world_normal;
@@ -157,6 +162,13 @@ void fragment() {
 		float bloom = step(0.86, fl.z) * (1.0 - smoothstep(0.04, 0.07, fl.x)) * smoothstep(0.45, 0.6, fbm(p * 0.5));
 		vec3 petal = fl.z > 0.95 ? vec3(0.95, 0.92, 0.84) : (fl.z > 0.9 ? vec3(0.95, 0.80, 0.36) : vec3(0.86, 0.62, 0.74));
 		grass = mix(grass, petal, bloom);
+		if (use_lawn) {
+			vec2 q = p.xz / lawn_tile;
+			vec2 r = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p.xz / (lawn_tile * 2.3) + vec2(0.37, 0.71);
+			vec3 l = mix(texture(lawn, q).rgb, texture(lawn, r).rgb, 0.45);
+			l = mix(l, vec3(dot(l, vec3(0.3, 0.55, 0.15))), 0.18);  // (a touch less vivid)
+			grass = l * mix(0.7, 1.0, smoothstep(0.25, 0.8, patches)) * (0.86 + 0.22 * fbm(p * 0.7)) * 0.74;
+		}
 	}
 	vec2 d = (p.xz - plaza.xy) / plaza.zw;
 	float edge_noise = (fbm(p * 1.6) - 0.5) * 0.22;

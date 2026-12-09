@@ -40,6 +40,7 @@ const BLADES_SHADER: Shader = preload("res://src/world/toon/grass_blades.gdshade
 const FLOWER_SHARE: float = 0.025  # (D166/D167: of the grass patches, those with a clump of small wild flowers)
 const TALL_SHARE: float = 0.04  # (D167: those with a tall tuft among the short grass)
 const MUSHROOM_SHARE: float = 0.022  # (D167: those with a few little mushrooms)
+const LAWN_TEXTURE: String = "res://assets/textures/ground/lawn_a.png"
 const REAL_GRASS: bool = true  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
 const GRASS_COUNT: int = 6500
@@ -282,6 +283,9 @@ func _build_ground() -> void:
 	material.shader = GROUND_SHADER
 	ground_material = material
 	material.set_shader_parameter(&"soft", ToonMaterials.soft_world)  # (the soft style: D115)
+	if REAL_GRASS and ToonMaterials.soft_world:  # (D168: the ground itself a dense lawn under the modelled blades)
+		material.set_shader_parameter(&"use_lawn", true)
+		material.set_shader_parameter(&"lawn", load(LAWN_TEXTURE))
 	terrain = _terrain()
 	if terrain != null:
 		_build_terrain(material)
@@ -683,7 +687,7 @@ static func _blade_tuft(tall: bool = false) -> ArrayMesh:
 				order = [0, 1, 2]  # (the tip: one triangle)
 			for index: int in order:
 				var t: float = ts[index]
-				var c: Color = base * lerpf(0.42, 1.08, t)
+				var c: Color = base * lerpf(0.42, 1.08, t) * (1.1 if index == 0 or index == 3 else 0.86)  # (D168: one half lit, one in shade, like a leaf's fold)
 				c.a = 0.0
 				st.set_color(c)
 				st.set_normal(Vector3.UP)

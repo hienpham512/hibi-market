@@ -571,6 +571,58 @@ def willow_atlas(name="leafatlas_willow"):
     _atlas_save(name, val, alpha)
 
 
+def lawn(name="lawn_a", seed=31):
+    """D168, the owner: "full 100% grass, no space, in the realistic tree style": a tileable lawn seen from above (1.5 m
+    a tile, 1024 px): deep shade between the blades, some twelve thousand short blades in mixed greens, each tapering
+    to a sunlit yellow-green tip with a darker half along its midrib, now and then a clover leaf. Drawn wrapped so
+    the edges meet. Written to assets/textures/ground/."""
+    rnd = random.Random(seed)
+    S = 1024
+    img = Image.new("RGB", (S, S), (34, 58, 22))
+    d = ImageDraw.Draw(img)
+    for _ in range(9000):  # (the shade below: darker short strokes)
+        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
+        a = rnd.uniform(0, 2 * math.pi)
+        L = rnd.uniform(20, 45)
+        c = (rnd.randint(30, 48), rnd.randint(56, 78), rnd.randint(18, 30))
+        for ox in (-S, 0, S):
+            for oy in (-S, 0, S):
+                d.line([(x + ox, y + oy), (x + ox + math.cos(a) * L, y + oy + math.sin(a) * L)], fill=c, width=4)
+    greens = [(70, 118, 34), (88, 136, 40), (104, 150, 46), (62, 104, 34), (120, 160, 56), (134, 150, 60)]
+    for _ in range(12000):
+        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
+        a = rnd.uniform(0, 2 * math.pi)
+        L = rnd.uniform(34, 72)
+        w = rnd.uniform(4, 7)
+        base = rnd.choice(greens)
+        tip = tuple(min(255, int(v * 1.35 + (18 if i == 0 else 10 if i == 1 else 0))) for i, v in enumerate(base))
+        dark = tuple(int(v * 0.55) for v in base)
+        ca, sa = math.cos(a), math.sin(a)
+        nx, ny = -sa, ca
+        for ox in (-S, 0, S):
+            for oy in (-S, 0, S):
+                bx, by = x + ox, y + oy
+                if bx < -80 or by < -80 or bx > S + 80 or by > S + 80:
+                    continue
+                pts = [(bx + nx * w / 2, by + ny * w / 2), (bx + ca * L, by + sa * L), (bx - nx * w / 2, by - ny * w / 2)]
+                d.polygon(pts, fill=dark)  # (its shade, a little wider)
+                pts = [(bx + nx * w * 0.42, by + ny * w * 0.42), (bx + ca * L * 0.96, by + sa * L * 0.96), (bx - nx * w * 0.42, by - ny * w * 0.42)]
+                d.polygon(pts, fill=base)
+                d.polygon([(bx, by), (bx + ca * L * 0.96, by + sa * L * 0.96), (bx + nx * w * 0.42, by + ny * w * 0.42)], fill=tuple(int(v * 0.86) for v in base))
+                d.line([(bx + ca * L * 0.55, by + sa * L * 0.55), (bx + ca * L * 0.95, by + sa * L * 0.95)], fill=tip, width=2)
+    for _ in range(140):  # (clover)
+        x, y = rnd.uniform(0, S), rnd.uniform(0, S)
+        for k in range(3):
+            aa = k * 2 * math.pi / 3 + rnd.uniform(-0.2, 0.2)
+            cx, cy = x + math.cos(aa) * 7, y + math.sin(aa) * 7
+            for ox in (-S, 0, S):
+                for oy in (-S, 0, S):
+                    d.ellipse((cx + ox - 7, cy + oy - 7, cx + ox + 7, cy + oy + 7), fill=(58, 104, 40))
+    os.makedirs("assets/textures/ground", exist_ok=True)
+    img.save(os.path.join("assets/textures/ground", name + ".png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -672,6 +724,9 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--lawn" in sys.argv:
+        lawn()
+        raise SystemExit
     if "--atlas" in sys.argv:
         leaf_atlas()
         ginkgo_atlas()
