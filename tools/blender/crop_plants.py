@@ -74,7 +74,7 @@ def _tex_mat(name, tex):
 
 
 def rleaf(name, base, yaw, tilt, length, width, colour, bend=0.3, cup=0.35, wave=0.12, pucker=0.012, rows=8, cols=7,
-          prof=None, tex="cabbageleaf_a", seed=0, tip_mix=0.45):
+          prof=None, tex="cabbageleaf_a", seed=0, tip_mix=0.45, grad=None):
     """D170, a realistic crop leaf: a fine grid along a curving axis, cupped (its edges raised), its rim waving, its
     face puckered between the veins, both sides; mapped to a painted detail texture (u across, v base to tip)."""
     prof = prof or (lambda t: 0.12 + 0.88 * math.sin(math.pi * min(1.0, t * 0.92 + 0.04)) ** 0.7)
@@ -118,6 +118,8 @@ def rleaf(name, base, yaw, tilt, length, width, colour, bend=0.3, cup=0.35, wave
     obj["gradient_from"] = tuple(base)
     obj["gradient_len"] = length
     obj["tip_mix"] = tip_mix
+    if grad:
+        obj["grad_dark"], obj["grad_light"] = grad
     return part(obj, colour)
 
 
@@ -320,19 +322,21 @@ def cabbage(st, rnd):
     outer = (6, 9, 11)[st - 1]
     size = (0.17, 0.26, 0.3)[st - 1]
     dark = (rgb(48, 92, 70), rgb(58, 104, 78), rgb(44, 86, 72), rgb(54, 98, 84))
+    grad = (rgb(40, 82, 66), rgb(204, 224, 156))  # (D172: the owner: "lighter green from the outside to the inside")
     for i in range(outer):
         yaw = i * math.tau / outer + rnd.uniform(-0.2, 0.2)
         rleaf(f"CabbageOuter{i}", (0, 0, 0.03), yaw, 1.32 + rnd.uniform(-0.12, 0.1), size * rnd.uniform(1.0, 1.15), size * 1.15,
-              dark[i % 4], bend=0.2, cup=0.5, wave=0.2, pucker=0.012, rows=10, cols=9, prof=_round_leaf, seed=i, tip_mix=0.05)
+              dark[i % 4], bend=0.2, cup=0.5, wave=0.2, pucker=0.012, rows=10, cols=9, prof=_round_leaf, seed=i, tip_mix=0.05, grad=grad)
     if st == 1:
         return
     mid = outer - 3
     for i in range(mid):
         yaw = (i + 0.5) * math.tau / mid + rnd.uniform(-0.15, 0.15)
         rleaf(f"CabbageRing{i}", (0, 0, 0.035), yaw, 0.95, size * 0.75, size * 0.95, (rgb(84, 134, 92), rgb(96, 146, 98))[i % 2],
-              bend=-0.35, cup=0.75, wave=0.16, pucker=0.01, rows=10, cols=9, prof=_round_leaf, seed=20 + i, tip_mix=0.08)
+              bend=-0.35, cup=0.75, wave=0.16, pucker=0.01, rows=10, cols=9, prof=_round_leaf, seed=20 + i, tip_mix=0.08, grad=grad)
     hr = 0.09 if st == 2 else 0.13
-    ball("CabbageCore", (0, 0, hr * 0.85), (hr * 0.78, hr * 0.78, hr * 0.74), rgb(170, 204, 130))
+    core = ball("CabbageCore", (0, 0, hr * 0.85), (hr * 0.78, hr * 0.78, hr * 0.74), rgb(170, 204, 130))
+    core["grad_dark"], core["grad_light"] = grad
     layers = ((5, 2.5, 0.75, rgb(128, 176, 108)), (5, 2.25, 0.6, rgb(150, 192, 118)), (4, 2.0, 0.42, rgb(172, 206, 132)),
               (3, 1.7, 0.25, rgb(192, 218, 148)))
     for L, (n, ln, tilt, col) in enumerate(layers):
@@ -341,7 +345,7 @@ def cabbage(st, rnd):
             r0 = hr * (0.55 - L * 0.1)
             rleaf(f"CabbageHead{L}_{i}", (math.cos(yaw) * r0, math.sin(yaw) * r0, 0.02), yaw, tilt, hr * ln, hr * (1.9 - L * 0.2),
                   col, bend=-2.3 + L * 0.15, cup=1.1, wave=0.05, pucker=0.005, rows=8, cols=6, prof=_round_leaf, seed=40 + L * 7 + i,
-                  tip_mix=0.04)
+                  tip_mix=0.04, grad=grad)
 
 
 def soybeans(st, rnd):
@@ -683,7 +687,11 @@ def finish(height):
             d = n.dot(Vector((-0.4, -0.5, 0.77)))
             sun = 0.74 + 0.42 * max(0.0, min(1.0, d * 1.4 + 0.25))  # (D150: a clearer lit side and shade side)
             light = occl * sun
-            if "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip a lighter yellow-green, D141)
+            if "grad_dark" in o:  # (D172: one smooth gradient over the whole plant, dark outside to pale in the middle)
+                rr = min(1.0, math.hypot(p.x, p.y) / max(0.06, RADIUS[0]))
+                g = Vector(o["grad_light"]).lerp(Vector(o["grad_dark"]), rr ** 1.6)
+                c = g * light * (0.97 + 0.06 * (vary - 0.92) / 0.16)
+            elif "gradient_from" in o:  # (a leaf: its stem end the plant's green, its tip a lighter yellow-green, D141)
                 f = Vector(o["gradient_from"])
                 t = max(0.0, min(1.0, (p - f).length / max(0.01, float(o["gradient_len"]))))
                 c = base.lerp(Vector(TIP_YELLOW), t ** 1.5 * float(o.get("tip_mix", 0.45))) * light * vary

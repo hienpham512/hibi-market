@@ -2285,3 +2285,11 @@ real: a real cabbage is darker outside."
   between the veins).
 - **Cost:** 2.2k / 8.9k / 10.3k triangles at stages 1–3.
 - Screenshot (local only): `docs/screenshots/realistic/cabbage_v2.jpg`.
+
+## D172 — The cabbage's colour one smooth gradient, outside to inside (9 Dec)
+The owner: "better, but the layers of leaves should be a gradient, lighter green from the outside to the inside".
+- No colour per layer any more: each leaf point is coloured by its distance from the plant's axis (`rleaf(grad=…)`,
+  `finish`). It runs from dark blue-green (40, 82, 66) at the outer rims to pale yellow-green (204, 224, 156) at the
+  heart (`rr ** 1.6`, so the light reaches out through the head and the ring).
+- The leaves still carry their light (sun, inner shade) and only a faint shade of their own each.
+- Screenshot (local only): `docs/screenshots/realistic/cabbage_v3.jpg`.
