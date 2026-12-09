@@ -53,6 +53,15 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
 	await _wait(1.2)
 	await _shot("f3b_workshops_%s" % tag)
+	if OS.get_cmdline_user_args().has("--trees"):  # (D126: the trees close, their limbs into the leaves)
+		var spots: Array = [[Vector3(-36, 0, 18), "sakura"], [Vector3(-2, 0, -25), "maple"], [Vector3(2, 0, 18), "small_round"],
+			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"]]
+		for spot: Array in spots:
+			await _view(farm, spot[0], 0.1, 0)
+			await _wait(0.8)
+			await _shot("t_%s" % spot[1])
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--factories"):  # (D124: each factory close, at each look)
 		for kind: String in MarketRules.FACTORY_PRICE:
 			if not game.farm_built.has(kind):

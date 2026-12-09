@@ -1630,3 +1630,12 @@ nearest the camera, within 28 m, so zoomed out the lanterns glowed but lit nothi
   MultiMesh of up to 600, additive, no shadows). The disc brightens with the night.
 - The points are merged again only when the lanterns change.
 - Screenshot: `docs/screenshots/lights/night_wide_lit.png`.
+
+## D126 — Trees: leaves held by their branches (9 Dec)
+The owner: "the tree leaves need to be more realistic, with a link between leaves and branches; right now everything
+looks separate".
+- `soft_trees.py`: `trunk()` remembers its curve. `Crown.build` grows a limb from the trunk point just under each
+  leaf clump, bending up into it, and splits its end into 3–4 twigs that reach under the leaves to the clump's edge.
+  Clumps are 10% fuller, so a crown reads as one mass.
+- The limbs are light (7-sided limbs, 5-sided twigs), so the keyaki stays within its 6,000-triangle budget.
+- Check in game: `--soft-farm-demo=<dir> --trees`. Screenshot: `docs/screenshots/trees/trees_with_limbs.jpg`.

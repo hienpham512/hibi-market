@@ -154,7 +154,7 @@ class Crown:
         self.clumps = []
 
     def add(self, centre, radii, flat_bottom=0.75, up=0.0):
-        self.clumps.append((Vector(centre), Vector(radii), flat_bottom, up))
+        self.clumps.append((Vector(centre), Vector(radii) * 1.1, flat_bottom, up))  # (a little fuller: one mass, D126)
         return self
 
     def value(self, p, n, zmin, zmax, jitter):
@@ -167,11 +167,35 @@ class Crown:
         zmax = max(c.z + r.z for c, r, _, _ in self.clumps)
         body_mat = vcol_mat(name + "Body")
         card_mat = leaf_card_mat(self.tex)
+        if TRUNK:
+            self._limbs(rnd)
         for i, (c, r, flat, up) in enumerate(self.clumps):
             jitter = rnd.uniform(-0.06, 0.06)
             if self.bodies:
                 self._body(f"{name}Body{i}", c, r, flat, body_mat, rnd, zmin, zmax, jitter)
             self._cards(f"{name}Cards{i}", c, r, flat, up, card_mat, rnd, zmin, zmax, jitter)
+
+    def _limbs(self, rnd):
+        """D126 (the owner: "the leaves need a link to the branches; it looks separate"): every clump is held by a limb
+        grown from the trunk (from the trunk point just under it), bending up into the clump, and the limb's end
+        splits into twigs that reach out under the leaves to the clump's edge, so the leaves sit on wood."""
+        pts, radii, bark = TRUNK["pts"], TRUNK["radii"], TRUNK["bark"]
+        top = pts[-1]
+        for i, (c, r, flat, up) in enumerate(self.clumps):
+            if (Vector((c.x, c.y)) - Vector((top.x, top.y))).length < 0.25 and c.z - top.z < r.z:
+                continue  # (sitting right on the trunk's top: the trunk holds it)
+            want = c.z - r.z * 0.9
+            j = max(1, min(len(pts) - 1, min(range(len(pts)), key=lambda n: abs(pts[n].z - want))))
+            start = pts[j] + (pts[j - 1] - pts[j]) * 0.25
+            r0 = max(0.035, radii[j] * 0.55)
+            end = c - Vector((0, 0, r.z * 0.25))
+            mid = start.lerp(end, 0.5) + Vector((0, 0, 0.12)) + Vector((rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08), 0))
+            tube(f"Limb{i}", [tuple(start), tuple(mid), tuple(end)], [r0, r0 * 0.7, r0 * 0.45], bark, ring=7, per=3, seed=i)
+            for t in range(3 + int(min(r.x, r.y) > 0.6)):
+                a = rnd.uniform(0, 2 * math.pi)
+                tip = c + Vector((math.cos(a) * r.x * 0.85, math.sin(a) * r.y * 0.85, -r.z * rnd.uniform(0.1, 0.45)))
+                bend = end.lerp(tip, 0.5) + Vector((0, 0, 0.06))
+                tube(f"Twig{i}_{t}", [tuple(end), tuple(bend), tuple(tip)], [r0 * 0.4, r0 * 0.28, 0.012], bark, ring=5, per=2, seed=t)
 
     def _body(self, name, c, r, flat, mat, rnd, zmin, zmax, jitter):
         obj = _new(name)
@@ -274,7 +298,12 @@ def tube(name, pts, radii, mat, ring=10, flare=0.0, lobes=5, twist=1.6, per=6, s
     return obj
 
 
+TRUNK = {}  # (the last trunk built: its points, radii and bark, so the crown can grow its limbs from it: D126)
+
+
 def trunk(pts, radii, bark, rnd, roots=5, flare=0.9):
+    TRUNK.clear()
+    TRUNK.update({"pts": [Vector(p) for p in pts], "radii": list(radii), "bark": bark})
     tube("Trunk", pts, radii, bark, ring=12, flare=flare, lobes=roots, seed=rnd.uniform(0, 6))
     for i in range(roots):  # (roots gripping the mound: short tapering limbs out from the foot, into the moss)
         a = i * 2 * math.pi / roots + rnd.uniform(-0.25, 0.25)
