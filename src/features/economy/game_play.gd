@@ -3069,6 +3069,8 @@ func _held_icon() -> String:
 
 
 func empty_hands() -> void:
+	if _ring != null and is_instance_valid(_ring):
+		_ring.visible = false
 	held = ""
 	_passed = -1
 	_show_held()
@@ -3166,6 +3168,8 @@ func _hover_farm() -> void:
 		elif held == "feed:" + String(a[0]) and st == "hungry":
 			_feed_animal(p, String(a[0]), int(a[1]))
 		return
+	if held.begins_with("sapling:"):  # (plant mode, like Hibi Town's: a ring under the mouse, green where it can grow)
+		_plant_ring(p, point)
 	var hit: Dictionary = p.pick_at(point, true) if point != Vector3.INF else {}
 	var index: int = int(hit.index) if not hit.is_empty() and hit.type == "piece" else -1
 	if index == _passed:
@@ -3173,6 +3177,40 @@ func _hover_farm() -> void:
 	_passed = index
 	if index >= 0 and fits_held(p, index):
 		use_held(p, index)
+
+
+var _ring: MeshInstance3D
+
+
+## Plant mode's ring (D129): where a sapling in hand would go, green when the ground is free, red when not.
+func _plant_ring(p: PlaceBase, point: Vector3) -> void:
+	if _ring == null or not is_instance_valid(_ring):
+		_ring = MeshInstance3D.new()
+		var disc := CylinderMesh.new()
+		disc.top_radius = 1.0
+		disc.bottom_radius = 1.0
+		disc.height = 0.04
+		disc.radial_segments = 32
+		_ring.mesh = disc
+		_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_ring.material_override = m
+	if _ring.get_parent() != p:
+		if _ring.get_parent() != null:
+			_ring.get_parent().remove_child(_ring)
+		p.add_child(_ring)
+	_ring.visible = point != Vector3.INF and held.begins_with("sapling:")
+	if not _ring.visible:
+		return
+	var ok: bool = free_ground(p, point) == &"" and free_tree_at(point).is_empty()
+	for key: String in game.orchard:
+		if ok and key.begins_with("tree:"):
+			var at: Vector3 = MarketRules.free_tree_position(key)
+			ok = Vector2(at.x - point.x, at.z - point.z).length() >= MarketRules.FREE_TREE_SPACING
+	(_ring.material_override as StandardMaterial3D).albedo_color = Color(0.55, 0.95, 0.5, 0.42) if ok else Color(1.0, 0.4, 0.35, 0.42)
+	_ring.global_position = point + Vector3(0, 0.05, 0)
 
 
 ## The item in hand beside the mouse (its picture in a glowing ring) with "right-click to put it away".
