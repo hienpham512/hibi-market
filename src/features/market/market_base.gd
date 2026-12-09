@@ -94,7 +94,7 @@ func _grass_area() -> Rect2:
 
 
 func _grass_count() -> int:
-	return 15000
+	return 9000 if ToonMaterials.soft_world else 15000  # (D120: lighter)
 
 
 func _process(delta: float) -> void:

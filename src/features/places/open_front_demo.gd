@@ -249,4 +249,5 @@ func _fps(where: String) -> void:
 	var t0: int = Time.get_ticks_msec()
 	await _wait(3.0)
 	var fps: float = float(Engine.get_frames_drawn() - frames) / (float(Time.get_ticks_msec() - t0) / 1000.0)
-	_log("FPS %s: %.0f (%d draw calls)" % [where, fps, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+	_log("FPS %s: %.0f (%d draw calls, %d k triangles, %d MB video)" % [where, fps, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576])

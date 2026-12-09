@@ -181,16 +181,16 @@ def greenery():
             if any(math.dist((px, pz), (bx, bz)) < br + 0.8 for bx, bz, br in busy + [(o[2], o[3], 0.9) for o in out]):
                 continue
             clump = 0.5 + 0.5 * math.sin(px * 0.37 + 1.3) * math.cos(pz * 0.29 - 0.4)
-            chance = (1.0 if edge < 8 else 0.75) * (0.55 + 0.75 * clump)
+            chance = (0.75 if edge < 8 else 0.4) * (0.5 + 0.7 * clump)  # (D120: lighter)
             if rnd.random() > chance:
                 continue
             roll = rnd.random()
             if edge < 7:
                 m = rnd.choice(trees) if roll < 0.42 else ("nature_bamboo_a" if roll < 0.55 else (rnd.choice(bushes) if roll < 0.85 else
-                    ("nature_rocks_a" if roll < 0.93 else "farm_cosmos")))
+                    ("nature_rocks_a" if roll < 0.93 else "azalea_bush_a")))
             else:
-                m = rnd.choice(bushes) if roll < 0.45 else ("farm_cosmos" if roll < 0.68 else (rnd.choice(trees) if roll < 0.8 else
-                    ("nature_rocks_a" if roll < 0.9 else "flowerbed_a")))
+                m = rnd.choice(bushes) if roll < 0.68 else (rnd.choice(trees) if roll < 0.8 else
+                    ("nature_rocks_a" if roll < 0.9 else "flowerbed_a"))
             out.append((W + m + ".glb", "DECORATION", round(px, 2), round(pz, 2), round(rnd.uniform(0, 360), 1)))
         z += 2.0
     return [o for o in out if os.path.exists(o[0].replace("res://", ""))]

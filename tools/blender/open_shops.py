@@ -98,8 +98,8 @@ def tilted(pivot, angle):
 def zaru(kt, loc, r=0.22, h=0.08):
     """A wide shallow bamboo basket (zaru): goods heap on it."""
     x, y, z = loc
-    k.cyl("Zaru", r * 0.78, h, (x, y, z + h / 2), kt.basket, verts=12, r2=r)
-    k.cyl("ZaruRim", r + 0.012, 0.03, (x, y, z + h), kt.dark, verts=12)
+    k.cyl("Zaru", r * 0.78, h, (x, y, z + h / 2), kt.basket, verts=8, r2=r)
+    k.cyl("ZaruRim", r + 0.012, 0.03, (x, y, z + h), kt.dark, verts=8)
     return z + h - 0.01
 
 
@@ -107,12 +107,13 @@ def cabbages(kt, loc, s=1.0):
     x, y, z = loc
     greens = (M("Cabbage", (0.66, 0.82, 0.46)), M("Cabbage2", (0.56, 0.74, 0.38)))
     with good("Cabbage"):
-        for i, (dx, dy, dz) in enumerate(((-0.1, -0.06, 0), (0.1, -0.06, 0), (0.0, 0.09, 0), (0.0, -0.01, 0.12))):
-            k.blob("Head", (0.21 * s, 0.2 * s, 0.17 * s), (x + dx * s, y + dy * s, z + 0.08 * s + dz * s), greens[i % 2], rot=(0, 0, i), subdiv=1)
-            k.blob("Leaf", (0.14 * s, 0.12 * s, 0.04 * s), (x + dx * s, y + dy * s - 0.02, z + 0.16 * s + dz * s), M("CabbageLeaf", (0.80, 0.90, 0.60)), subdiv=1)
+        for i, (dx, dy, dz) in enumerate(((-0.1, -0.05, 0), (0.1, -0.05, 0), (0.0, 0.07, 0.06))):
+            k.blob("Head", (0.23 * s, 0.22 * s, 0.18 * s), (x + dx * s, y + dy * s, z + 0.08 * s + dz * s), greens[i % 2], rot=(0, 0, i), subdiv=1)
+            if i == 2:
+                k.blob("Leaf", (0.15 * s, 0.13 * s, 0.04 * s), (x + dx * s, y + dy * s - 0.02, z + 0.17 * s + dz * s), M("CabbageLeaf", (0.80, 0.90, 0.60)), subdiv=1)
 
 
-def daikon(kt, loc, s=1.0, n=4, yaw=0.0):
+def daikon(kt, loc, s=1.0, n=3, yaw=0.0):
     x, y, z = loc
     white, leaf = M("Daikon", (0.98, 0.96, 0.90)), M("DaikonLeaf", (0.44, 0.66, 0.30))
     c, sn = math.cos(yaw), math.sin(yaw)
@@ -128,9 +129,9 @@ def carrots(kt, loc, s=1.0):
     x, y, z = loc
     orange, top = M("Carrot", (0.96, 0.52, 0.20)), M("CarrotTop", (0.46, 0.70, 0.30))
     with good("Carrot"):
-        for i in range(7):
-            a = -0.6 + i * 0.2
-            k.cyl("Root", 0.035 * s, 0.26 * s, (x + math.sin(a) * 0.08 * s, y - 0.04 * s + (i % 2) * 0.05 * s, z + 0.04 * s + (i % 3) * 0.02),
+        for i in range(4):
+            a = -0.6 + i * 0.4
+            k.cyl("Root", 0.04 * s, 0.26 * s, (x + math.sin(a) * 0.08 * s, y - 0.04 * s + (i % 2) * 0.05 * s, z + 0.04 * s + (i % 3) * 0.02),
                   orange, verts=6, r2=0.006, rot=(PI / 2 - 0.15, 0, a))
         k.blob("Tops", (0.3 * s, 0.14 * s, 0.1 * s), (x, y + 0.14 * s, z + 0.08 * s), top, subdiv=1)
 
@@ -142,12 +143,12 @@ def heap(kt, kind, loc, s=1.0):
     size = {"eggplant": (0.15, 0.08, 0.08), "tomato": (0.1, 0.1, 0.09), "sweet_potato": (0.17, 0.08, 0.075)}[kind]
     m = M(kind.title().replace("_", ""), colour)
     cap = M("Calyx", (0.36, 0.56, 0.28))
-    spots = ((-0.09, -0.06, 0), (0.09, -0.06, 0), (0.0, 0.07, 0), (-0.1, 0.07, 0), (0.1, 0.06, 0), (0.0, -0.01, 0.07), (-0.05, 0.03, 0.12), (0.06, 0.02, 0.1))
+    spots = ((-0.09, -0.05, 0), (0.09, -0.05, 0), (0.0, 0.07, 0), (0.0, 0.0, 0.08))  # (D120: four, chunkier)
     with good(kind):
         for i, (dx, dy, dz) in enumerate(spots):
             at = (x + dx * s, y + dy * s, z + size[2] * s / 2 + dz * s)
-            k.blob("Fruit", tuple(v * s for v in size), at, m, rot=(0, 0, 0.7 * i), subdiv=1)
-            if kind != "sweet_potato" and i % 2 == 0:
+            k.blob("Fruit", tuple(v * s * 1.25 for v in size), at, m, rot=(0, 0, 0.7 * i), subdiv=1)
+            if kind != "sweet_potato" and i == 3:
                 k.blob("Cap", (0.04 * s, 0.04 * s, 0.02 * s), (at[0], at[1], at[2] + size[2] * s / 2), cap, subdiv=1)
 
 
@@ -276,15 +277,15 @@ def kawara_roof(kt, name, half_w, y_front, y_back, z_front, z_back, y_ridge, z_r
         corner = (abs(x) / half_w) ** 4
         return Vector((x, ye + (y_ridge - ye) * u, ze + (z_ridge - ze) * u - sag * math.sin(PI * u) + upturn * corner * (1 - u) ** 2))
 
-    us = (0.0, 0.12, 0.3, 0.5, 0.72, 1.0)
-    xs = [-half_w + 2 * half_w * i / 10 for i in range(11)]
+    us = (0.0, 0.2, 0.5, 1.0)  # (D120: lighter roofs)
+    xs = [-half_w + 2 * half_w * i / 6 for i in range(7)]
     lift = Vector((0, 0, thick / 2))
     for front in (True, False):
         wo.loft(name + ("Front" if front else "Back"), [[P(x, u, front) for x in xs] for u in us], [mat], solid=thick)
         if style == "tile":
             base = mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value
             tones = [M(mat.name + f"R{i}", tuple(min(1.0, (c ** (1 / 2.2)) * f) for c in base[:3])) for i, f in enumerate((0.9, 1.0, 1.08))]
-            cols = max(6, int(2 * half_w / 0.21))
+            cols = max(5, int(2 * half_w / 0.3))
             for c in range(cols):
                 x = -half_w + 0.08 + (2 * half_w - 0.16) * (c + 0.5) / cols
                 tm = tones[(c * 7) % 3]
@@ -591,7 +592,7 @@ def two_storey_shop(kt, main_mat, hisashi_mat, w=3.8, d=3.0, ground=2.35, upper=
     wo.loft("Hisashi", [[hisashi_pts(x, u) for x in xs] for u in us], [hisashi_mat], solid=0.1)
     base = hisashi_mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value
     tones = [M(hisashi_mat.name + f"R{i}", tuple(min(1.0, (c ** (1 / 2.2)) * f) for c in base[:3])) for i, f in enumerate((0.9, 1.0, 1.08))]
-    cols = int(2 * hx / 0.21)
+    cols = int(2 * hx / 0.3)
     for c in range(cols):
         x = -hx + 0.08 + (2 * hx - 0.16) * (c + 0.5) / cols
         pts = [hisashi_pts(x, u) + Vector((0, 0, 0.08)) for u in us]

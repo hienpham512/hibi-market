@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlaceLayout" load_steps=340 format=3]
+[gd_resource type="Resource" script_class="PlaceLayout" load_steps=316 format=3]
 
 [ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]
 [ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]
@@ -72,10 +72,10 @@
 [ext_resource type="PackedScene" path="res://assets/models/world/farm_hokora.glb" id="67_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/farm_firewood.glb" id="68_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/farm_cosmos.glb" id="69_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/azalea_bush_a.glb" id="70_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/tree_plum_a.glb" id="71_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/hedge_box_a.glb" id="70_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/azalea_bush_a.glb" id="71_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/tree_persimmon_a.glb" id="72_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/hedge_box_a.glb" id="73_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/tree_plum_a.glb" id="73_m"]
 
 [sub_resource type="Resource" id="ws_sweets_kitchen"]
 script = ExtResource("s_store")
@@ -1287,685 +1287,517 @@ yaw_degrees = 6.5
 script = ExtResource("s_piece")
 model = ExtResource("70_m")
 kind = 0
-position = Vector3(-22.34, 0, -28.39)
-yaw_degrees = 200.3
+position = Vector3(-20.78, 0, -27.28)
+yaw_degrees = 315.5
 
 [sub_resource type="Resource" id="piece_156"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("53_m")
 kind = 0
-position = Vector3(-20.43, 0, -28.25)
-yaw_degrees = 31.0
+position = Vector3(-18.52, 0, -28.08)
+yaw_degrees = 301.1
 
 [sub_resource type="Resource" id="piece_157"]
 script = ExtResource("s_piece")
-model = ExtResource("58_m")
+model = ExtResource("54_m")
 kind = 0
-position = Vector3(-7.4, 0, -28.75)
-yaw_degrees = 277.1
+position = Vector3(-15.05, 0, -28.07)
+yaw_degrees = 129.9
 
 [sub_resource type="Resource" id="piece_158"]
 script = ExtResource("s_piece")
-model = ExtResource("53_m")
+model = ExtResource("41_m")
 kind = 0
-position = Vector3(-4.34, 0, -27.73)
-yaw_degrees = 338.5
+position = Vector3(-6.34, 0, -27.97)
+yaw_degrees = 233.7
 
 [sub_resource type="Resource" id="piece_159"]
 script = ExtResource("s_piece")
-model = ExtResource("71_m")
+model = ExtResource("53_m")
 kind = 0
-position = Vector3(-0.92, 0, -28.41)
-yaw_degrees = 46.5
+position = Vector3(8.28, 0, -27.94)
+yaw_degrees = 280.6
 
 [sub_resource type="Resource" id="piece_160"]
 script = ExtResource("s_piece")
 model = ExtResource("56_m")
 kind = 0
-position = Vector3(8.21, 0, -28.7)
-yaw_degrees = 160.5
+position = Vector3(15.43, 0, -28.54)
+yaw_degrees = 126.9
 
 [sub_resource type="Resource" id="piece_161"]
 script = ExtResource("s_piece")
-model = ExtResource("72_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(16.8, 0, -27.64)
-yaw_degrees = 251.9
+position = Vector3(24.37, 0, -28.8)
+yaw_degrees = 11.8
 
 [sub_resource type="Resource" id="piece_162"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("58_m")
 kind = 0
-position = Vector3(23.73, 0, -28.03)
-yaw_degrees = 112.6
+position = Vector3(-38.34, 0, -26.24)
+yaw_degrees = 187.5
 
 [sub_resource type="Resource" id="piece_163"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(37.21, 0, -27.14)
-yaw_degrees = 52.5
+position = Vector3(-22.56, 0, -26.38)
+yaw_degrees = 229.1
 
 [sub_resource type="Resource" id="piece_164"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(-38.93, 0, -25.44)
-yaw_degrees = 227.7
+position = Vector3(-39.78, 0, -24.32)
+yaw_degrees = 337.6
 
 [sub_resource type="Resource" id="piece_165"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("41_m")
 kind = 0
-position = Vector3(15.51, 0, -26.38)
-yaw_degrees = 138.0
+position = Vector3(20.44, 0, -23.14)
+yaw_degrees = 148.9
 
 [sub_resource type="Resource" id="piece_166"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("55_m")
 kind = 0
-position = Vector3(23.52, 0, -26.23)
-yaw_degrees = 263.2
+position = Vector3(27.47, 0, -23.18)
+yaw_degrees = 307.5
 
 [sub_resource type="Resource" id="piece_167"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("41_m")
 kind = 0
-position = Vector3(36.56, 0, -25.24)
-yaw_degrees = 358.9
+position = Vector3(36.42, 0, -23.61)
+yaw_degrees = 186.0
 
 [sub_resource type="Resource" id="piece_168"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(19.09, 0, -23.41)
-yaw_degrees = 96.8
+position = Vector3(-38.69, 0, -22.6)
+yaw_degrees = 7.1
 
 [sub_resource type="Resource" id="piece_169"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("54_m")
 kind = 0
-position = Vector3(22.71, 0, -24.11)
-yaw_degrees = 277.2
+position = Vector3(19.6, 0, -21.54)
+yaw_degrees = 302.6
 
 [sub_resource type="Resource" id="piece_170"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("54_m")
 kind = 0
-position = Vector3(24.54, 0, -23.38)
-yaw_degrees = 335.1
+position = Vector3(37.85, 0, -21.8)
+yaw_degrees = 145.2
 
 [sub_resource type="Resource" id="piece_171"]
 script = ExtResource("s_piece")
-model = ExtResource("56_m")
+model = ExtResource("41_m")
 kind = 0
-position = Vector3(26.8, 0, -23.77)
-yaw_degrees = 59.4
+position = Vector3(-39.25, 0, -20.71)
+yaw_degrees = 326.0
 
 [sub_resource type="Resource" id="piece_172"]
 script = ExtResource("s_piece")
-model = ExtResource("58_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(30.88, 0, -24.9)
-yaw_degrees = 17.7
+position = Vector3(4.44, 0, -19.44)
+yaw_degrees = 58.7
 
 [sub_resource type="Resource" id="piece_173"]
 script = ExtResource("s_piece")
-model = ExtResource("71_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(34.51, 0, -23.78)
-yaw_degrees = 245.9
+position = Vector3(-38.37, 0, -17.49)
+yaw_degrees = 88.3
 
 [sub_resource type="Resource" id="piece_174"]
 script = ExtResource("s_piece")
-model = ExtResource("56_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-39.51, 0, -22.36)
-yaw_degrees = 44.4
+position = Vector3(37.63, 0, -18.85)
+yaw_degrees = 173.2
 
 [sub_resource type="Resource" id="piece_175"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("57_m")
 kind = 0
-position = Vector3(21.13, 0, -21.5)
-yaw_degrees = 219.9
+position = Vector3(33.72, 0, -16.31)
+yaw_degrees = 249.2
 
 [sub_resource type="Resource" id="piece_176"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(37.02, 0, -22.47)
-yaw_degrees = 281.9
+position = Vector3(-39.5, 0, -13.66)
+yaw_degrees = 140.4
 
 [sub_resource type="Resource" id="piece_177"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(4.35, 0, -20.14)
-yaw_degrees = 285.8
+position = Vector3(29.05, 0, -14.83)
+yaw_degrees = 336.2
 
 [sub_resource type="Resource" id="piece_178"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(7.78, 0, -19.88)
-yaw_degrees = 227.4
+position = Vector3(37.81, 0, -14.08)
+yaw_degrees = 85.6
 
 [sub_resource type="Resource" id="piece_179"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("55_m")
 kind = 0
-position = Vector3(26.64, 0, -19.81)
-yaw_degrees = 233.1
+position = Vector3(-39.15, 0, -11.52)
+yaw_degrees = 311.5
 
 [sub_resource type="Resource" id="piece_180"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(3.75, 0, -18.15)
-yaw_degrees = 296.2
+position = Vector3(-4.75, 0, -11.75)
+yaw_degrees = 218.2
 
 [sub_resource type="Resource" id="piece_181"]
 script = ExtResource("s_piece")
-model = ExtResource("58_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(36.93, 0, -17.61)
-yaw_degrees = 358.3
+position = Vector3(29.39, 0, -12.28)
+yaw_degrees = 3.9
 
 [sub_resource type="Resource" id="piece_182"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("53_m")
 kind = 0
-position = Vector3(-38.69, 0, -15.93)
-yaw_degrees = 265.2
+position = Vector3(35.43, 0, -12.1)
+yaw_degrees = 324.8
 
 [sub_resource type="Resource" id="piece_183"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(3.28, 0, -16.26)
-yaw_degrees = 35.5
+position = Vector3(-6.13, 0, -9.1)
+yaw_degrees = 57.2
 
 [sub_resource type="Resource" id="piece_184"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-37.5, 0, -13.79)
-yaw_degrees = 336.7
+position = Vector3(28.89, 0, -10.31)
+yaw_degrees = 357.6
 
 [sub_resource type="Resource" id="piece_185"]
 script = ExtResource("s_piece")
-model = ExtResource("56_m")
+model = ExtResource("73_m")
 kind = 0
-position = Vector3(37.66, 0, -13.46)
-yaw_degrees = 265.7
+position = Vector3(-39.56, 0, -7.18)
+yaw_degrees = 11.5
 
 [sub_resource type="Resource" id="piece_186"]
 script = ExtResource("s_piece")
-model = ExtResource("56_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-39.28, 0, -11.42)
-yaw_degrees = 234.7
+position = Vector3(-4.49, 0, -7.52)
+yaw_degrees = 113.2
 
 [sub_resource type="Resource" id="piece_187"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-21.41, 0, -11.82)
-yaw_degrees = 28.2
+position = Vector3(-1.59, 0, -6.56)
+yaw_degrees = 319.2
 
 [sub_resource type="Resource" id="piece_188"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(5.38, 0, -11.33)
-yaw_degrees = 319.3
+position = Vector3(21.81, 0, -4.71)
+yaw_degrees = 125.2
 
 [sub_resource type="Resource" id="piece_189"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(28.81, 0, -11.28)
-yaw_degrees = 315.8
+position = Vector3(26.5, 0, -3.75)
+yaw_degrees = 59.6
 
 [sub_resource type="Resource" id="piece_190"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("53_m")
 kind = 0
-position = Vector3(-38.91, 0, -9.68)
-yaw_degrees = 164.8
+position = Vector3(28.41, 0, -4.53)
+yaw_degrees = 79.2
 
 [sub_resource type="Resource" id="piece_191"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(-4.18, 0, -10.73)
-yaw_degrees = 173.2
+position = Vector3(35.89, 0, -4.53)
+yaw_degrees = 96.2
 
 [sub_resource type="Resource" id="piece_192"]
 script = ExtResource("s_piece")
 model = ExtResource("71_m")
 kind = 0
-position = Vector3(-0.47, 0, -9.7)
-yaw_degrees = 356.4
+position = Vector3(-39.31, 0, -1.57)
+yaw_degrees = 303.5
 
 [sub_resource type="Resource" id="piece_193"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(29.82, 0, -9.52)
-yaw_degrees = 243.8
+position = Vector3(-5.8, 0, -2.07)
+yaw_degrees = 301.6
 
 [sub_resource type="Resource" id="piece_194"]
 script = ExtResource("s_piece")
 model = ExtResource("49_m")
 kind = 0
-position = Vector3(32.45, 0, -9.31)
-yaw_degrees = 352.8
+position = Vector3(-0.57, 0, -2.17)
+yaw_degrees = 335.6
 
 [sub_resource type="Resource" id="piece_195"]
 script = ExtResource("s_piece")
 model = ExtResource("49_m")
 kind = 0
-position = Vector3(-38.76, 0, -7.71)
-yaw_degrees = 109.3
+position = Vector3(36.15, 0, -1.25)
+yaw_degrees = 50.8
 
 [sub_resource type="Resource" id="piece_196"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-6.12, 0, -8.25)
-yaw_degrees = 315.2
+position = Vector3(-2.76, 0, 0.68)
+yaw_degrees = 101.3
 
 [sub_resource type="Resource" id="piece_197"]
 script = ExtResource("s_piece")
 model = ExtResource("41_m")
 kind = 0
-position = Vector3(-3.36, 0, -8.11)
-yaw_degrees = 93.3
+position = Vector3(0.37, 0, -0.59)
+yaw_degrees = 187.5
 
 [sub_resource type="Resource" id="piece_198"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(31.3, 0, -7.55)
-yaw_degrees = 190.7
+position = Vector3(30.86, 0, -0.08)
+yaw_degrees = 117.5
 
 [sub_resource type="Resource" id="piece_199"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("57_m")
 kind = 0
-position = Vector3(-4.65, 0, -5.48)
-yaw_degrees = 148.6
+position = Vector3(33.37, 0, -0.46)
+yaw_degrees = 231.0
 
 [sub_resource type="Resource" id="piece_200"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(-0.49, 0, -6.82)
-yaw_degrees = 294.7
+position = Vector3(0.25, 0, 1.56)
+yaw_degrees = 173.6
 
 [sub_resource type="Resource" id="piece_201"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("44_m")
 kind = 0
-position = Vector3(27.42, 0, -5.17)
-yaw_degrees = 106.8
+position = Vector3(32.17, 0, 2.59)
+yaw_degrees = 336.6
 
 [sub_resource type="Resource" id="piece_202"]
 script = ExtResource("s_piece")
-model = ExtResource("53_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(29.38, 0, -6.65)
-yaw_degrees = 116.0
+position = Vector3(-38.74, 0, 3.61)
+yaw_degrees = 337.5
 
 [sub_resource type="Resource" id="piece_203"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-0.69, 0, -4.43)
-yaw_degrees = 103.2
+position = Vector3(-31.65, 0, 4.35)
+yaw_degrees = 63.1
 
 [sub_resource type="Resource" id="piece_204"]
 script = ExtResource("s_piece")
-model = ExtResource("56_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(19.43, 0, -3.49)
-yaw_degrees = 265.7
+position = Vector3(-2.85, 0, 4.0)
+yaw_degrees = 13.1
 
 [sub_resource type="Resource" id="piece_205"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(25.27, 0, -4.32)
-yaw_degrees = 61.2
+position = Vector3(34.18, 0, 4.65)
+yaw_degrees = 188.6
 
 [sub_resource type="Resource" id="piece_206"]
 script = ExtResource("s_piece")
-model = ExtResource("54_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(35.66, 0, -3.63)
-yaw_degrees = 148.8
+position = Vector3(33.66, 0, 6.49)
+yaw_degrees = 338.9
 
 [sub_resource type="Resource" id="piece_207"]
 script = ExtResource("s_piece")
-model = ExtResource("49_m")
+model = ExtResource("41_m")
 kind = 0
-position = Vector3(37.73, 0, -3.76)
-yaw_degrees = 147.5
+position = Vector3(36.33, 0, 5.38)
+yaw_degrees = 338.2
 
 [sub_resource type="Resource" id="piece_208"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("57_m")
 kind = 0
-position = Vector3(-3.5, 0, -1.78)
-yaw_degrees = 281.4
+position = Vector3(34.9, 0, 8.39)
+yaw_degrees = 98.7
 
 [sub_resource type="Resource" id="piece_209"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("73_m")
 kind = 0
-position = Vector3(-0.95, 0, -2.17)
-yaw_degrees = 255.2
+position = Vector3(37.74, 0, 7.65)
+yaw_degrees = 264.4
 
 [sub_resource type="Resource" id="piece_210"]
 script = ExtResource("s_piece")
-model = ExtResource("41_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(33.3, 0, -1.24)
-yaw_degrees = 77.3
+position = Vector3(36.84, 0, 9.12)
+yaw_degrees = 130.2
 
 [sub_resource type="Resource" id="piece_211"]
 script = ExtResource("s_piece")
 model = ExtResource("70_m")
 kind = 0
-position = Vector3(36.97, 0, -1.26)
-yaw_degrees = 169.7
+position = Vector3(33.08, 0, 11.93)
+yaw_degrees = 214.8
 
 [sub_resource type="Resource" id="piece_212"]
 script = ExtResource("s_piece")
 model = ExtResource("56_m")
 kind = 0
-position = Vector3(-38.72, 0, -0.06)
-yaw_degrees = 40.3
+position = Vector3(33.09, 0, 15.63)
+yaw_degrees = 146.2
 
 [sub_resource type="Resource" id="piece_213"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(-5.66, 0, -0.71)
-yaw_degrees = 49.0
+position = Vector3(-4.94, 0, 22.19)
+yaw_degrees = 345.6
 
 [sub_resource type="Resource" id="piece_214"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("58_m")
 kind = 0
-position = Vector3(-2.27, 0, -0.36)
-yaw_degrees = 6.0
+position = Vector3(4.42, 0, 22.82)
+yaw_degrees = 3.4
 
 [sub_resource type="Resource" id="piece_215"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(0.76, 0, 0.74)
-yaw_degrees = 4.0
+position = Vector3(37.11, 0, 22.4)
+yaw_degrees = 284.7
 
 [sub_resource type="Resource" id="piece_216"]
 script = ExtResource("s_piece")
 model = ExtResource("49_m")
 kind = 0
-position = Vector3(19.01, 0, -0.33)
-yaw_degrees = 149.1
+position = Vector3(-38.9, 0, 24.26)
+yaw_degrees = 237.6
 
 [sub_resource type="Resource" id="piece_217"]
 script = ExtResource("s_piece")
-model = ExtResource("71_m")
+model = ExtResource("55_m")
 kind = 0
-position = Vector3(31.22, 0, -0.59)
-yaw_degrees = 194.7
+position = Vector3(-33.13, 0, 24.69)
+yaw_degrees = 261.8
 
 [sub_resource type="Resource" id="piece_218"]
 script = ExtResource("s_piece")
-model = ExtResource("58_m")
+model = ExtResource("70_m")
 kind = 0
-position = Vector3(-39.24, 0, 2.52)
-yaw_degrees = 343.5
+position = Vector3(-30.78, 0, 24.2)
+yaw_degrees = 161.0
 
 [sub_resource type="Resource" id="piece_219"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-4.41, 0, 2.59)
-yaw_degrees = 231.7
+position = Vector3(-5.63, 0, 24.86)
+yaw_degrees = 303.2
 
 [sub_resource type="Resource" id="piece_220"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(-3.09, 0, 1.3)
-yaw_degrees = 250.6
+position = Vector3(-3.06, 0, 24.47)
+yaw_degrees = 316.7
 
 [sub_resource type="Resource" id="piece_221"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("73_m")
 kind = 0
-position = Vector3(32.13, 0, 2.05)
-yaw_degrees = 350.5
+position = Vector3(1.15, 0, 24.35)
+yaw_degrees = 104.7
 
 [sub_resource type="Resource" id="piece_222"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(-32.91, 0, 4.35)
-yaw_degrees = 297.1
+position = Vector3(3.5, 0, 24.58)
+yaw_degrees = 240.0
 
 [sub_resource type="Resource" id="piece_223"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(-20.3, 0, 4.19)
-yaw_degrees = 320.1
+position = Vector3(7.04, 0, 23.12)
+yaw_degrees = 352.5
 
 [sub_resource type="Resource" id="piece_224"]
 script = ExtResource("s_piece")
-model = ExtResource("44_m")
+model = ExtResource("49_m")
 kind = 0
-position = Vector3(-14.9, 0, 4.83)
-yaw_degrees = 336.1
+position = Vector3(28.89, 0, 24.32)
+yaw_degrees = 71.3
 
 [sub_resource type="Resource" id="piece_225"]
 script = ExtResource("s_piece")
-model = ExtResource("70_m")
+model = ExtResource("72_m")
 kind = 0
-position = Vector3(-3.88, 0, 4.37)
-yaw_degrees = 190.5
+position = Vector3(33.53, 0, 23.56)
+yaw_degrees = 89.8
 
 [sub_resource type="Resource" id="piece_226"]
 script = ExtResource("s_piece")
-model = ExtResource("69_m")
+model = ExtResource("71_m")
 kind = 0
-position = Vector3(-0.61, 0, 3.83)
-yaw_degrees = 131.6
+position = Vector3(35.65, 0, 23.44)
+yaw_degrees = 42.4
 
 [sub_resource type="Resource" id="piece_227"]
 script = ExtResource("s_piece")
-model = ExtResource("55_m")
-kind = 0
-position = Vector3(33.68, 0, 3.18)
-yaw_degrees = 244.6
-
-[sub_resource type="Resource" id="piece_228"]
-script = ExtResource("s_piece")
-model = ExtResource("69_m")
-kind = 0
-position = Vector3(-26.29, 0, 5.16)
-yaw_degrees = 151.7
-
-[sub_resource type="Resource" id="piece_229"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(-12.81, 0, 5.14)
-yaw_degrees = 130.5
-
-[sub_resource type="Resource" id="piece_230"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(34.24, 0, 6.55)
-yaw_degrees = 344.3
-
-[sub_resource type="Resource" id="piece_231"]
-script = ExtResource("s_piece")
-model = ExtResource("58_m")
-kind = 0
-position = Vector3(37.84, 0, 5.8)
-yaw_degrees = 289.5
-
-[sub_resource type="Resource" id="piece_232"]
-script = ExtResource("s_piece")
-model = ExtResource("72_m")
-kind = 0
-position = Vector3(35.27, 0, 8.84)
-yaw_degrees = 57.3
-
-[sub_resource type="Resource" id="piece_233"]
-script = ExtResource("s_piece")
-model = ExtResource("69_m")
-kind = 0
-position = Vector3(36.7, 0, 7.89)
-yaw_degrees = 95.0
-
-[sub_resource type="Resource" id="piece_234"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(32.86, 0, 10.33)
-yaw_degrees = 88.9
-
-[sub_resource type="Resource" id="piece_235"]
-script = ExtResource("s_piece")
-model = ExtResource("57_m")
-kind = 0
-position = Vector3(-29.25, 0, 22.55)
-yaw_degrees = 64.0
-
-[sub_resource type="Resource" id="piece_236"]
-script = ExtResource("s_piece")
-model = ExtResource("57_m")
-kind = 0
-position = Vector3(-0.92, 0, 22.05)
-yaw_degrees = 275.4
-
-[sub_resource type="Resource" id="piece_237"]
-script = ExtResource("s_piece")
-model = ExtResource("73_m")
-kind = 0
-position = Vector3(2.28, 0, 22.76)
-yaw_degrees = 299.7
-
-[sub_resource type="Resource" id="piece_238"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(5.34, 0, 22.52)
-yaw_degrees = 81.9
-
-[sub_resource type="Resource" id="piece_239"]
-script = ExtResource("s_piece")
-model = ExtResource("57_m")
-kind = 0
-position = Vector3(36.12, 0, 22.23)
-yaw_degrees = 251.5
-
-[sub_resource type="Resource" id="piece_240"]
-script = ExtResource("s_piece")
-model = ExtResource("58_m")
-kind = 0
-position = Vector3(-30.84, 0, 23.66)
-yaw_degrees = 274.2
-
-[sub_resource type="Resource" id="piece_241"]
-script = ExtResource("s_piece")
 model = ExtResource("56_m")
 kind = 0
-position = Vector3(-29.06, 0, 24.5)
-yaw_degrees = 230.5
-
-[sub_resource type="Resource" id="piece_242"]
-script = ExtResource("s_piece")
-model = ExtResource("54_m")
-kind = 0
-position = Vector3(-2.75, 0, 24.47)
-yaw_degrees = 173.7
-
-[sub_resource type="Resource" id="piece_243"]
-script = ExtResource("s_piece")
-model = ExtResource("72_m")
-kind = 0
-position = Vector3(-1.0, 0, 23.91)
-yaw_degrees = 127.9
-
-[sub_resource type="Resource" id="piece_244"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(0.95, 0, 24.31)
-yaw_degrees = 265.5
-
-[sub_resource type="Resource" id="piece_245"]
-script = ExtResource("s_piece")
-model = ExtResource("70_m")
-kind = 0
-position = Vector3(3.06, 0, 24.45)
-yaw_degrees = 223.0
-
-[sub_resource type="Resource" id="piece_246"]
-script = ExtResource("s_piece")
-model = ExtResource("54_m")
-kind = 0
-position = Vector3(8.56, 0, 24.57)
-yaw_degrees = 309.0
-
-[sub_resource type="Resource" id="piece_247"]
-script = ExtResource("s_piece")
-model = ExtResource("53_m")
-kind = 0
-position = Vector3(19.37, 0, 24.35)
-yaw_degrees = 277.2
-
-[sub_resource type="Resource" id="piece_248"]
-script = ExtResource("s_piece")
-model = ExtResource("56_m")
-kind = 0
-position = Vector3(21.21, 0, 23.69)
-yaw_degrees = 255.9
-
-[sub_resource type="Resource" id="piece_249"]
-script = ExtResource("s_piece")
-model = ExtResource("41_m")
-kind = 0
-position = Vector3(25.57, 0, 24.61)
-yaw_degrees = 272.3
-
-[sub_resource type="Resource" id="piece_250"]
-script = ExtResource("s_piece")
-model = ExtResource("69_m")
-kind = 0
-position = Vector3(29.86, 0, 23.96)
-yaw_degrees = 201.7
-
-[sub_resource type="Resource" id="piece_251"]
-script = ExtResource("s_piece")
-model = ExtResource("58_m")
-kind = 0
-position = Vector3(34.96, 0, 24.28)
-yaw_degrees = 118.5
+position = Vector3(37.65, 0, 24.03)
+yaw_degrees = 223.8
 
 [resource]
 script = ExtResource("s_layout")
 buildings = Array[ExtResource("s_store")]([SubResource("ws_sweets_kitchen"), SubResource("ws_tea_roaster"), SubResource("ws_tofu_press"), SubResource("ws_grill"), SubResource("ws_sushi_bench"), SubResource("ws_feed_mill"), SubResource("ws_noodle_stall"), SubResource("ws_smokehouse"), SubResource("ws_chicken_coop"), SubResource("ws_cow_barn"), SubResource("ws_farm_store")])
-pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35"), SubResource("piece_36"), SubResource("piece_37"), SubResource("piece_38"), SubResource("piece_39"), SubResource("piece_40"), SubResource("piece_41"), SubResource("piece_42"), SubResource("piece_43"), SubResource("piece_44"), SubResource("piece_45"), SubResource("piece_46"), SubResource("piece_47"), SubResource("piece_48"), SubResource("piece_49"), SubResource("piece_50"), SubResource("piece_51"), SubResource("piece_52"), SubResource("piece_53"), SubResource("piece_54"), SubResource("piece_55"), SubResource("piece_56"), SubResource("piece_57"), SubResource("piece_58"), SubResource("piece_59"), SubResource("piece_60"), SubResource("piece_61"), SubResource("piece_62"), SubResource("piece_63"), SubResource("piece_64"), SubResource("piece_65"), SubResource("piece_66"), SubResource("piece_67"), SubResource("piece_68"), SubResource("piece_69"), SubResource("piece_70"), SubResource("piece_71"), SubResource("piece_72"), SubResource("piece_73"), SubResource("piece_74"), SubResource("piece_75"), SubResource("piece_76"), SubResource("piece_77"), SubResource("piece_78"), SubResource("piece_79"), SubResource("piece_80"), SubResource("piece_81"), SubResource("piece_82"), SubResource("piece_83"), SubResource("piece_84"), SubResource("piece_85"), SubResource("piece_86"), SubResource("piece_87"), SubResource("piece_88"), SubResource("piece_89"), SubResource("piece_90"), SubResource("piece_91"), SubResource("piece_92"), SubResource("piece_93"), SubResource("piece_94"), SubResource("piece_95"), SubResource("piece_96"), SubResource("piece_97"), SubResource("piece_98"), SubResource("piece_99"), SubResource("piece_100"), SubResource("piece_101"), SubResource("piece_102"), SubResource("piece_103"), SubResource("piece_104"), SubResource("piece_105"), SubResource("piece_106"), SubResource("piece_107"), SubResource("piece_108"), SubResource("piece_109"), SubResource("piece_110"), SubResource("piece_111"), SubResource("piece_112"), SubResource("piece_113"), SubResource("piece_114"), SubResource("piece_115"), SubResource("piece_116"), SubResource("piece_117"), SubResource("piece_118"), SubResource("piece_119"), SubResource("piece_120"), SubResource("piece_121"), SubResource("piece_122"), SubResource("piece_123"), SubResource("piece_124"), SubResource("piece_125"), SubResource("piece_126"), SubResource("piece_127"), SubResource("piece_128"), SubResource("piece_129"), SubResource("piece_130"), SubResource("piece_131"), SubResource("piece_132"), SubResource("piece_133"), SubResource("piece_134"), SubResource("piece_135"), SubResource("piece_136"), SubResource("piece_137"), SubResource("piece_138"), SubResource("piece_139"), SubResource("piece_140"), SubResource("piece_141"), SubResource("piece_142"), SubResource("piece_143"), SubResource("piece_144"), SubResource("piece_145"), SubResource("piece_146"), SubResource("piece_147"), SubResource("piece_148"), SubResource("piece_149"), SubResource("piece_150"), SubResource("piece_151"), SubResource("piece_152"), SubResource("piece_153"), SubResource("piece_154"), SubResource("piece_155"), SubResource("piece_156"), SubResource("piece_157"), SubResource("piece_158"), SubResource("piece_159"), SubResource("piece_160"), SubResource("piece_161"), SubResource("piece_162"), SubResource("piece_163"), SubResource("piece_164"), SubResource("piece_165"), SubResource("piece_166"), SubResource("piece_167"), SubResource("piece_168"), SubResource("piece_169"), SubResource("piece_170"), SubResource("piece_171"), SubResource("piece_172"), SubResource("piece_173"), SubResource("piece_174"), SubResource("piece_175"), SubResource("piece_176"), SubResource("piece_177"), SubResource("piece_178"), SubResource("piece_179"), SubResource("piece_180"), SubResource("piece_181"), SubResource("piece_182"), SubResource("piece_183"), SubResource("piece_184"), SubResource("piece_185"), SubResource("piece_186"), SubResource("piece_187"), SubResource("piece_188"), SubResource("piece_189"), SubResource("piece_190"), SubResource("piece_191"), SubResource("piece_192"), SubResource("piece_193"), SubResource("piece_194"), SubResource("piece_195"), SubResource("piece_196"), SubResource("piece_197"), SubResource("piece_198"), SubResource("piece_199"), SubResource("piece_200"), SubResource("piece_201"), SubResource("piece_202"), SubResource("piece_203"), SubResource("piece_204"), SubResource("piece_205"), SubResource("piece_206"), SubResource("piece_207"), SubResource("piece_208"), SubResource("piece_209"), SubResource("piece_210"), SubResource("piece_211"), SubResource("piece_212"), SubResource("piece_213"), SubResource("piece_214"), SubResource("piece_215"), SubResource("piece_216"), SubResource("piece_217"), SubResource("piece_218"), SubResource("piece_219"), SubResource("piece_220"), SubResource("piece_221"), SubResource("piece_222"), SubResource("piece_223"), SubResource("piece_224"), SubResource("piece_225"), SubResource("piece_226"), SubResource("piece_227"), SubResource("piece_228"), SubResource("piece_229"), SubResource("piece_230"), SubResource("piece_231"), SubResource("piece_232"), SubResource("piece_233"), SubResource("piece_234"), SubResource("piece_235"), SubResource("piece_236"), SubResource("piece_237"), SubResource("piece_238"), SubResource("piece_239"), SubResource("piece_240"), SubResource("piece_241"), SubResource("piece_242"), SubResource("piece_243"), SubResource("piece_244"), SubResource("piece_245"), SubResource("piece_246"), SubResource("piece_247"), SubResource("piece_248"), SubResource("piece_249"), SubResource("piece_250"), SubResource("piece_251")])
+pieces = Array[ExtResource("s_piece")]([SubResource("piece_0"), SubResource("piece_1"), SubResource("piece_2"), SubResource("piece_3"), SubResource("piece_4"), SubResource("piece_5"), SubResource("piece_6"), SubResource("piece_7"), SubResource("piece_8"), SubResource("piece_9"), SubResource("piece_10"), SubResource("piece_11"), SubResource("piece_12"), SubResource("piece_13"), SubResource("piece_14"), SubResource("piece_15"), SubResource("piece_16"), SubResource("piece_17"), SubResource("piece_18"), SubResource("piece_19"), SubResource("piece_20"), SubResource("piece_21"), SubResource("piece_22"), SubResource("piece_23"), SubResource("piece_24"), SubResource("piece_25"), SubResource("piece_26"), SubResource("piece_27"), SubResource("piece_28"), SubResource("piece_29"), SubResource("piece_30"), SubResource("piece_31"), SubResource("piece_32"), SubResource("piece_33"), SubResource("piece_34"), SubResource("piece_35"), SubResource("piece_36"), SubResource("piece_37"), SubResource("piece_38"), SubResource("piece_39"), SubResource("piece_40"), SubResource("piece_41"), SubResource("piece_42"), SubResource("piece_43"), SubResource("piece_44"), SubResource("piece_45"), SubResource("piece_46"), SubResource("piece_47"), SubResource("piece_48"), SubResource("piece_49"), SubResource("piece_50"), SubResource("piece_51"), SubResource("piece_52"), SubResource("piece_53"), SubResource("piece_54"), SubResource("piece_55"), SubResource("piece_56"), SubResource("piece_57"), SubResource("piece_58"), SubResource("piece_59"), SubResource("piece_60"), SubResource("piece_61"), SubResource("piece_62"), SubResource("piece_63"), SubResource("piece_64"), SubResource("piece_65"), SubResource("piece_66"), SubResource("piece_67"), SubResource("piece_68"), SubResource("piece_69"), SubResource("piece_70"), SubResource("piece_71"), SubResource("piece_72"), SubResource("piece_73"), SubResource("piece_74"), SubResource("piece_75"), SubResource("piece_76"), SubResource("piece_77"), SubResource("piece_78"), SubResource("piece_79"), SubResource("piece_80"), SubResource("piece_81"), SubResource("piece_82"), SubResource("piece_83"), SubResource("piece_84"), SubResource("piece_85"), SubResource("piece_86"), SubResource("piece_87"), SubResource("piece_88"), SubResource("piece_89"), SubResource("piece_90"), SubResource("piece_91"), SubResource("piece_92"), SubResource("piece_93"), SubResource("piece_94"), SubResource("piece_95"), SubResource("piece_96"), SubResource("piece_97"), SubResource("piece_98"), SubResource("piece_99"), SubResource("piece_100"), SubResource("piece_101"), SubResource("piece_102"), SubResource("piece_103"), SubResource("piece_104"), SubResource("piece_105"), SubResource("piece_106"), SubResource("piece_107"), SubResource("piece_108"), SubResource("piece_109"), SubResource("piece_110"), SubResource("piece_111"), SubResource("piece_112"), SubResource("piece_113"), SubResource("piece_114"), SubResource("piece_115"), SubResource("piece_116"), SubResource("piece_117"), SubResource("piece_118"), SubResource("piece_119"), SubResource("piece_120"), SubResource("piece_121"), SubResource("piece_122"), SubResource("piece_123"), SubResource("piece_124"), SubResource("piece_125"), SubResource("piece_126"), SubResource("piece_127"), SubResource("piece_128"), SubResource("piece_129"), SubResource("piece_130"), SubResource("piece_131"), SubResource("piece_132"), SubResource("piece_133"), SubResource("piece_134"), SubResource("piece_135"), SubResource("piece_136"), SubResource("piece_137"), SubResource("piece_138"), SubResource("piece_139"), SubResource("piece_140"), SubResource("piece_141"), SubResource("piece_142"), SubResource("piece_143"), SubResource("piece_144"), SubResource("piece_145"), SubResource("piece_146"), SubResource("piece_147"), SubResource("piece_148"), SubResource("piece_149"), SubResource("piece_150"), SubResource("piece_151"), SubResource("piece_152"), SubResource("piece_153"), SubResource("piece_154"), SubResource("piece_155"), SubResource("piece_156"), SubResource("piece_157"), SubResource("piece_158"), SubResource("piece_159"), SubResource("piece_160"), SubResource("piece_161"), SubResource("piece_162"), SubResource("piece_163"), SubResource("piece_164"), SubResource("piece_165"), SubResource("piece_166"), SubResource("piece_167"), SubResource("piece_168"), SubResource("piece_169"), SubResource("piece_170"), SubResource("piece_171"), SubResource("piece_172"), SubResource("piece_173"), SubResource("piece_174"), SubResource("piece_175"), SubResource("piece_176"), SubResource("piece_177"), SubResource("piece_178"), SubResource("piece_179"), SubResource("piece_180"), SubResource("piece_181"), SubResource("piece_182"), SubResource("piece_183"), SubResource("piece_184"), SubResource("piece_185"), SubResource("piece_186"), SubResource("piece_187"), SubResource("piece_188"), SubResource("piece_189"), SubResource("piece_190"), SubResource("piece_191"), SubResource("piece_192"), SubResource("piece_193"), SubResource("piece_194"), SubResource("piece_195"), SubResource("piece_196"), SubResource("piece_197"), SubResource("piece_198"), SubResource("piece_199"), SubResource("piece_200"), SubResource("piece_201"), SubResource("piece_202"), SubResource("piece_203"), SubResource("piece_204"), SubResource("piece_205"), SubResource("piece_206"), SubResource("piece_207"), SubResource("piece_208"), SubResource("piece_209"), SubResource("piece_210"), SubResource("piece_211"), SubResource("piece_212"), SubResource("piece_213"), SubResource("piece_214"), SubResource("piece_215"), SubResource("piece_216"), SubResource("piece_217"), SubResource("piece_218"), SubResource("piece_219"), SubResource("piece_220"), SubResource("piece_221"), SubResource("piece_222"), SubResource("piece_223"), SubResource("piece_224"), SubResource("piece_225"), SubResource("piece_226"), SubResource("piece_227")])
 street = Rect2(-38.0, 18.0, 76.0, 2.2)
 walk_z = 19.0
 gate_point = Vector3(36.0, 0, 19.0)

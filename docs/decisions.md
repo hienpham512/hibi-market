@@ -1497,3 +1497,28 @@ The owner: "why does no bridge cross the river?"
   - Rebuilt: the farmhouse, all 24 workshop models, the 36 stall models and the dango shop.
 
 Screenshots: `docs/screenshots/soft_style/bridges_thatch/`.
+
+## D120 — A lighter game: about 3.5x fewer triangles (9 Dec)
+The owner: "reduce the art ratio, it is too heavy now, reduce ~3x." Measured with the soft demos' frame logs (they
+now print draw calls, triangles and video memory):
+| View | Before | After |
+| --- | --- | --- |
+| Farm, whole | 2,649 k triangles, 1,132 draw calls | 762 k, 1,052 |
+| Market test street at night | 3,349 k triangles, 2,401 draw calls | 924 k, 1,598 |
+
+What changed:
+- **Hill forest:** 40% as many trees, each 30% larger. Firs have 3 tiers of 5/5/4 needle cards, broadleaves 10
+  larger leaf cards (was 16). The far trees cast no shadow.
+- **Sun shadows:** two cascades instead of four, out to 45 m (was 60), with the medium soft filter.
+- **Screen-space light:** SSIL and SSAO run at half resolution, low quality. The lantern pool is 8 lights (was 14).
+- **Grass and banks:**
+  - grass tufts at 70% on the farm, and 9,000 in the market (was 15,000);
+  - reeds at most 500, bank stones 150.
+- **Farm greenery:** lighter, and the cosmos patches (2,800 triangles each) are swapped for bushes.
+- **Shops** (`open_shops.py`): curved roofs have fewer loft rows and tile ribs. Goods piles are fewer, chunkier
+  pieces (heaps 4, cabbages 3, carrots 4, daikon 3), and baskets have 8 sides. That's 15–25% fewer triangles per
+  shop.
+
+The frame rate couldn't be compared fairly: the owner was running the game from the editor during the measurements.
+The large white discs in the night street pictures are the winter snowfall (the real date), present before and
+after.

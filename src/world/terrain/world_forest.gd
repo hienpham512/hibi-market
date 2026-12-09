@@ -18,6 +18,8 @@ const GREENS: Array[Color] = [Color(0.24, 0.46, 0.28), Color(0.32, 0.54, 0.30), 
 
 ## Scatters the trees over the terrain.
 func grow(terrain: WorldTerrain, water_level: float) -> void:
+	if ToonMaterials.soft_world:  # (D120, the owner: "too heavy, reduce ~3x": fewer, bigger trees)
+		count = int(count * 0.4)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = terrain.seed + 3
 	var conifers: Array[Transform3D] = []
@@ -40,7 +42,7 @@ func grow(terrain: WorldTerrain, water_level: float) -> void:
 		var density: float = clampf((h - 0.5) / 6.0, 0.15, 1.0)
 		if rng.randf() > density:
 			continue
-		var s: float = rng.randf_range(0.55, 1.05) * (1.0 + clampf(h / 40.0, 0.0, 0.5))
+		var s: float = rng.randf_range(0.55, 1.05) * (1.0 + clampf(h / 40.0, 0.0, 0.5)) * (1.3 if ToonMaterials.soft_world else 1.0)
 		var t := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.25), s)), Vector3(x, h - 0.2, z))
 		var colour: Color = GREENS[rng.randi() % GREENS.size()]
 		colour = colour.lerp(Color(0.40, 0.52, 0.56), clampf((h - 20.0) / 50.0, 0.0, 0.5))  # (cooler high up)
@@ -76,6 +78,7 @@ func _add(node_name: String, mesh: Mesh, at: Array[Transform3D], colours: Array[
 	var node := MultiMeshInstance3D.new()
 	node.name = node_name
 	node.multimesh = mm
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # (far hills: no shadow pass for thousands of trees, D120)
 	add_child(node)
 
 
@@ -146,7 +149,7 @@ static func conifer_cards() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_trunk(st, 1.4, 0.2)
-	var tiers: Array[Vector3] = [Vector3(1.2, 1.75, 7), Vector3(2.2, 1.45, 7), Vector3(3.1, 1.1, 6), Vector3(3.9, 0.75, 5)]
+	var tiers: Array[Vector3] = [Vector3(1.3, 1.8, 5), Vector3(2.5, 1.35, 5), Vector3(3.6, 0.9, 4)]
 	for i: int in tiers.size():
 		var t: Vector3 = tiers[i]
 		for k: int in int(t.z):
@@ -165,7 +168,7 @@ static func broadleaf_cards() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_trunk(st, 1.8, 0.18)
-	var n: int = 16
+	var n: int = 10
 	for k: int in n:  # (a Fibonacci spread over the crown, cards facing out)
 		var y: float = 1.0 - 2.0 * (k + 0.5) / n
 		var r: float = sqrt(1.0 - y * y)
@@ -174,7 +177,7 @@ static func broadleaf_cards() -> ArrayMesh:
 		var centre := Vector3(0, 2.7, 0) + Vector3(out.x * 1.25, out.y * 1.0, out.z * 1.25)
 		var side: Vector3 = out.cross(Vector3.UP).normalized() if absf(out.y) < 0.95 else Vector3.RIGHT
 		var up: Vector3 = side.cross(out).normalized()
-		_card(st, centre, side, up, 1.6, clampf((centre.y - 1.2) / 2.8, 0.0, 1.0))
+		_card(st, centre, side, up, 1.9, clampf((centre.y - 1.2) / 2.8, 0.0, 1.0))
 	st.generate_normals()
 	return st.commit()
 

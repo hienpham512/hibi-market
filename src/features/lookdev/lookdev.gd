@@ -140,7 +140,7 @@ func _grass_area() -> Rect2:
 
 
 func _grass_count() -> int:
-	return GRASS_COUNT
+	return int(GRASS_COUNT * (0.7 if ToonMaterials.soft_world else 1.0))
 
 
 ## The ground's strips along Z (from, to): this side of the river and the far bank (the farm has no river).
@@ -251,8 +251,10 @@ func _build_environment() -> void:
 	sun.shadow_normal_bias = 2.5
 	sun.shadow_bias = 0.04
 	# more filter taps: the default soft-shadow filter dithers into visible grain on close-ups
-	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
-	sun.directional_shadow_max_distance = 60.0
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if ToonMaterials.soft_world else RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	sun.directional_shadow_max_distance = 45.0 if ToonMaterials.soft_world else 60.0
+	if ToonMaterials.soft_world:  # (two cascades, not four: half the shadow passes, D120)
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.light_angular_distance = 1.0
 	add_child(sun)
 	lighting = DayLighting.new()
@@ -492,19 +494,19 @@ func _build_shore(area: Rect2, no_grass: Array[Rect2]) -> void:
 	var reeds: Array[Transform3D] = []
 	var stones: Array[Transform3D] = []
 	var tries: int = 0
-	while (reeds.size() < 1200 or stones.size() < 400) and tries < 200000:
+	while (reeds.size() < 500 or stones.size() < 150) and tries < 200000:
 		tries += 1
 		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
 		var y: float = terrain.height(p.x, p.y)
 		if y < WATER_LEVEL - 0.12 or y > WATER_LEVEL + 0.4 or no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
 			continue
-		if rng.randf() < 0.3 and reeds.size() < 1200:
+		if rng.randf() < 0.3 and reeds.size() < 500:
 			for k: int in rng.randi_range(2, 4):  # (a clump, with gaps between clumps)
 				var q: Vector2 = p + Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.35, 0.35))
 				var sc: float = rng.randf_range(0.8, 1.4)
 				var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(1.6, 2.6), sc))
 				reeds.append(Transform3D(basis, Vector3(q.x, maxf(terrain.height(q.x, q.y), WATER_LEVEL - 0.05), q.y)))
-		elif stones.size() < 500:
+		elif stones.size() < 150:
 			var sc: float = rng.randf_range(0.18, 0.45)
 			var basis := Basis(Vector3(rng.randf(), 1.0, rng.randf()).normalized(), rng.randf() * TAU).scaled(Vector3(sc * 1.4, sc * 0.6, sc))
 			stones.append(Transform3D(basis, Vector3(p.x, y - sc * 0.15, p.y)))

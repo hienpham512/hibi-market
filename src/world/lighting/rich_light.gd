@@ -8,7 +8,7 @@ extends Node
 ## Forward+ only; `enabled` false gives the old look (a before/after comparison).
 
 ## The lights moved around the shops near the camera (on top of DayLighting's few fixed lantern lights).
-const POOL: int = 14
+const POOL: int = 8
 const POOL_REACH: float = 28.0
 const POOL_ENERGY: float = 1.9
 const POOL_RANGE: float = 5.0
@@ -63,8 +63,15 @@ func _switch(on: bool) -> void:
 			light.visible = false
 
 
+## Half-resolution, low-quality screen-space light (D120: the owner asked for a lighter game).
+static func _light_quality() -> void:
+	RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 50.0, 300.0)
+	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 50.0, 300.0)
+
+
 ## The environment's steady settings for the rich look (the hour's changes are DayLighting's: its night grade).
 static func apply_environment(env: Environment, on: bool) -> void:
+	_light_quality()
 	env.ssil_enabled = on  # (bounce light)
 	env.ssil_radius = 3.0
 	env.ssil_intensity = 1.1
