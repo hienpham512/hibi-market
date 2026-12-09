@@ -276,6 +276,7 @@ bounds = Rect2(-46, -36, 92, 70)
 def main():
     global PIECES
     PIECES = PIECES + greenery()  # (after every older piece: their indices stay)
+    PIECES.append((W + "farm_order_board.glb", "DECORATION", -4.4, -11.6, 0.0))  # (D131: Hibi Town's order board, by the path)
     paths = []
     for w in WORKSHOPS:
         for m in w[6]:

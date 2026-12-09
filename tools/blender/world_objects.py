@@ -3016,6 +3016,29 @@ def farm_fish_pond():
     return "farm_fish_pond"
 
 
+def farm_order_board():
+    """D131 (Hibi Town's order board, by the farm's path): a kōsatsu notice board, two chunky posts, a little tiled
+    roof, paper orders pinned to its boards with red seals, a lantern at its side, flowers at its feet."""
+    k.reset()
+    kt = Kit(86)
+    with softened():
+        for x in (-0.85, 0.85):
+            post(kt, x, 0, 0.0, 2.0, size=0.16, mat=kt.charred)
+        k.box("Board", (1.7, 0.1, 1.0), (0, 0, 1.25), kt.light, bevel=0.03)
+        k.box("BoardFrame", (1.82, 0.14, 0.12), (0, 0, 1.78), kt.dark, bevel=0.03)
+        k.box("BoardFrame", (1.82, 0.14, 0.12), (0, 0, 0.72), kt.dark, bevel=0.03)
+        paper = k.mat("OrderPaper", (0.98, 0.95, 0.88))
+        seal = k.mat("OrderSeal", (0.86, 0.26, 0.20))
+        for i, (x, z, rz) in enumerate(((-0.55, 1.42, 0.05), (0.0, 1.3, -0.04), (0.55, 1.45, 0.03), (-0.3, 0.98, -0.06), (0.35, 0.98, 0.05))):
+            k.box("Order", (0.36, 0.03, 0.42), (x, -0.07, z), paper, bevel=0.01, rot=(0, rz, 0))
+            k.cyl("Seal", 0.05, 0.02, (x + 0.08, -0.09, z - 0.12), seal, verts=10, rot=(math.pi / 2, 0, 0))
+        k.board_roof("Roof", 2.1, 0.7, 0.3, (0, 0, 2.0), kt.dark, kt.planks, kt.rnd, overhang=0.15, thickness=0.08)
+        k.box("Step", (1.2, 0.5, 0.12), (0, -0.45, 0.06), k.mat("StoneStep", STONE), bevel=0.05)
+    lantern(kt, "Lantern", (1.05, -0.15, 1.6), scale=0.7, cord=0.15)
+    greenery(kt, "order_board", 1, 2.2, 1.2)
+    return "farm_order_board"
+
+
 def bpy_scale(name_prefix, sx, sy):
     """Stretches the newest object named `name_prefix` across X and Y (a round part made oval)."""
     import bpy
@@ -3031,7 +3054,7 @@ def bpy_scale(name_prefix, sx, sy):
 
 OBJECTS = {f.__name__: f for f in (
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
-    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_fish_pond, farm_signpost, paddy_plot, terrace_wall, debris_set,
+    farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_fish_pond, farm_order_board, farm_signpost, paddy_plot, terrace_wall, debris_set,
     tree_sakura, tree_pine, bamboo_clump, tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
     mooring_post) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):

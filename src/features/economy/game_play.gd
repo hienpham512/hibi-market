@@ -784,6 +784,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.ORCHARD:
 		open_orchard(p, int(hit.index))
 		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
+			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
+		open_orders()
+		return
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):

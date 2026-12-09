@@ -80,7 +80,7 @@ func run(on: Places, to_folder: String) -> void:
 		return
 	if OS.get_cmdline_user_args().has("--trees"):  # (D126: the trees close, their limbs into the leaves)
 		var spots: Array = [[Vector3(-36, 0, 18), "sakura"], [Vector3(-2, 0, -25), "maple"], [Vector3(2, 0, 18), "small_round"],
-			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"]]
+			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"], [Vector3(-4.4, 0, -11.6), "order_board"]]
 		for spot: Array in spots:
 			await _view(farm, spot[0], 0.1, 0)
 			await _wait(0.8)

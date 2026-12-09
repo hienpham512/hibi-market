@@ -1693,3 +1693,10 @@ The owner: "all the art looks separate, not realistic".
   - It is a child of the model, so it turns and moves with it.
   - Fences, bridges, piers, boats, water, paths, fields, paddies, railings and lots are skipped.
 - It works with the SSAO and the trees' and buildings' own mounds and greenery (D124, D126).
+
+## D131 — The farm's order board (9 Dec)
+Hibi Town has an order board by the farm's path. Ours is a kōsatsu notice board (`farm_order_board`):
+- Two chunky posts and a little board roof.
+- Paper orders pinned up with red seals, a stone step, a lantern and flowers.
+- It stands by the path junction below the farmhouse. Tapping it opens the orders, like the HUD's Orders button.
+- It is added last in the farm's piece list, so older indices stay.
