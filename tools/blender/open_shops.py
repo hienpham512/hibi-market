@@ -937,9 +937,106 @@ SHOPS = {f.__name__: f for f in (
     store_tea_lv1, store_tea_lv2, store_tea_lv3, store_tea_lv4)}
 
 
+# --- D143, the owner's diorama reference (a lived-in corner stall, mood only): a giant cute food mascot on the roof,
+# tall nobori banners, a menu board, stools and crates crowding the front -----------------------------------------
+
+def _bounds():
+    lo, hi = Vector((1e9, 1e9, 1e9)), Vector((-1e9, -1e9, -1e9))
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            for c in o.bound_box:
+                w = o.matrix_world @ Vector(c)
+                lo = Vector(map(min, lo, w))
+                hi = Vector(map(max, hi, w))
+    return lo, hi
+
+
+def face(kt, at, r, look=(0, -1, 0)):
+    """A happy little face on a mascot's front: closed smiling eyes, pink cheeks, a small open smile."""
+    x, y, z = at
+    ink = k.mat("MascotInk", (0.16, 0.10, 0.10))
+    for sx in (-1, 1):
+        eye = k.cyl("MascotEye", r * 0.11, r * 0.05, (x + sx * r * 0.32, y, z + r * 0.1), ink, verts=10, r2=r * 0.02, rot=(math.pi / 2 + 0.6, 0, 0))
+        eye.scale = (1.6, 1.0, 0.7)
+        k.blob("MascotCheek", (r * 0.22, r * 0.06, r * 0.13), (x + sx * r * 0.5, y + r * 0.01, z - r * 0.1), k.mat("MascotCheek", (0.98, 0.58, 0.60)), subdiv=1)
+    k.blob("MascotMouth", (r * 0.16, r * 0.06, r * 0.12), (x, y, z - r * 0.2), k.mat("MascotMouth", (0.70, 0.22, 0.24)), subdiv=1)
+
+
+def mascot(kt, kind, base, s):
+    """The shop's giant cute food on its roof, smiling."""
+    x, y, z = base
+    if kind == "vegetable":  # a plump daikon with its leafy top
+        k.lathe("MascotDaikon", [(0.0, 0.0), (0.16 * s, 0.05 * s), (0.36 * s, 0.4 * s), (0.42 * s, 0.75 * s), (0.36 * s, 1.0 * s), (0.0, 1.08 * s)],
+                (x, y, z), k.mat("MascotWhite", (0.99, 0.97, 0.92)), verts=20)
+        k.lathe("MascotDaikonTop", [(0.0, 0.9 * s), (0.37 * s, 0.9 * s), (0.25 * s, 1.06 * s), (0.0, 1.1 * s)], (x, y, z), k.mat("MascotPaleGreen", (0.74, 0.88, 0.56)), verts=20)
+        for i in range(5):
+            a = -0.9 + 0.45 * i
+            k.blob("MascotLeaf", (0.16 * s, 0.07 * s, 0.4 * s), (x + math.sin(a) * 0.2 * s, y + 0.05 * s, z + 1.38 * s + math.cos(a) * 0.05 * s),
+                   k.mat("MascotLeafGreen", (0.42, 0.68, 0.30)), rot=(0.25, a * 0.9, 0), subdiv=2)
+        face(kt, (x, y - 0.4 * s, z + 0.62 * s), 0.42 * s)
+    elif kind == "sweets":  # a dango skewer, the middle ball smiling
+        k.cyl("MascotStick", 0.035 * s, 1.7 * s, (x, y, z + 0.75 * s), k.mat("MascotStick", (0.86, 0.72, 0.48)), verts=8)
+        for i, c in enumerate(((0.62, 0.82, 0.46), (0.99, 0.97, 0.92), (0.96, 0.64, 0.72))):
+            k.blob(f"MascotDango{i}", (0.6 * s, 0.6 * s, 0.56 * s), (x, y, z + (0.34 + 0.52 * i) * s), k.mat(f"MascotDango{i}", c), subdiv=2)
+        face(kt, (x, y - 0.29 * s, z + 0.86 * s), 0.3 * s)
+    else:  # tea: a round teacup, green tea and curls of steam
+        k.lathe("MascotCup", [(0.0, 0.0), (0.26 * s, 0.0), (0.44 * s, 0.2 * s), (0.5 * s, 0.62 * s), (0.46 * s, 0.66 * s), (0.4 * s, 0.6 * s), (0.0, 0.58 * s)],
+                (x, y, z), k.mat("MascotCupGlaze", (0.48, 0.62, 0.52)), verts=20)
+        k.cyl("MascotTea", 0.41 * s, 0.02 * s, (x, y, z + 0.6 * s), k.mat("MascotTea", (0.62, 0.80, 0.36)), verts=20)
+        for i in range(3):
+            k.blob("MascotSteam", (0.12 * s, 0.12 * s, 0.12 * s), (x + (i - 1) * 0.14 * s, y, z + (0.85 + 0.2 * i) * s), k.mat("MascotSteam", (0.98, 0.98, 0.96)), subdiv=2)
+        face(kt, (x, y - 0.47 * s, z + 0.32 * s), 0.34 * s)
+
+
+def nobori(kt, x, y, h, colour, emblem=(0.98, 0.96, 0.9)):
+    """A tall shop banner on a bamboo pole: a long cloth with a white circle mark."""
+    k.cyl("NoboriPole", 0.035, h, (x, y, h / 2), kt.bam if hasattr(kt, "bam") else k.mat("Bamboo", (0.78, 0.70, 0.42)), verts=8)
+    k.box("NoboriBar", (0.5, 0.04, 0.04), (x + 0.25, y, h - 0.08), k.mat("NoboriBar", (0.72, 0.62, 0.38)), bevel=0.01)
+    k.box("Nobori", (0.44, 0.03, h * 0.62), (x + 0.25, y, h - 0.1 - h * 0.31), k.mat("NoboriCloth", colour), bevel=0.01)
+    k.cyl("NoboriMark", 0.13, 0.035, (x + 0.25, y - 0.01, h - 0.5), k.mat("NoboriMark", emblem), verts=14, rot=(math.pi / 2, 0, 0))
+
+
+def menu_board(kt, x, y, yaw=0.3):
+    """An A-frame menu board: a dark slate face in a wooden frame, little cards pinned on it."""
+    wood = k.mat("MenuWood", (0.62, 0.44, 0.28))
+    for s2 in (-1, 1):
+        k.box("MenuLeg", (0.07, 0.07, 0.9), (x + s2 * 0.25, y, 0.42), wood, bevel=0.02, rot=(0.18, 0, yaw))
+    k.box("MenuFace", (0.5, 0.05, 0.62), (x, y - 0.06, 0.55), k.mat("MenuSlate", (0.20, 0.22, 0.20)), bevel=0.02, rot=(0.18, 0, yaw))
+    for i in range(3):
+        k.box("MenuCard", (0.12, 0.02, 0.1), (x - 0.12 + i * 0.12, y - 0.1, 0.62 - (i % 2) * 0.15), k.mat("MenuCard", (0.98, 0.94, 0.84)), bevel=0.005, rot=(0.18, 0, yaw))
+
+
+DRESS = {"vegetable": ((0.30, 0.52, 0.30), (0.86, 0.36, 0.24)), "sweets": ((0.90, 0.56, 0.64), (0.98, 0.84, 0.40)),
+         "tea": ((0.32, 0.50, 0.36), (0.40, 0.48, 0.70))}
+
+
+def dress(name):
+    """D143: the shop's mascot, banners and the clutter of a busy front, from its kind and level."""
+    kind = name.split("_")[1]
+    level = int(name[-1])
+    kt = kit(900 + level)
+    lo, hi = _bounds()
+    cols = DRESS.get(kind, DRESS["vegetable"])
+    front = lo.y - 0.25
+    if level >= 2:
+        mascot(kt, kind, (0.0, (lo.y + hi.y) / 2 + 0.1, hi.z - 0.12), 0.75 + 0.15 * level)
+    nobori(kt, hi.x + 0.25, front + 0.1, 2.3 + 0.2 * level, cols[0])
+    if level >= 3:
+        nobori(kt, lo.x - 0.25, front + 0.1, 2.3 + 0.2 * level, cols[1])
+    menu_board(kt, lo.x + 0.35, front - 0.35, yaw=0.35)
+    for i in range(1 + level // 2):  # stools for a sitter or two
+        k.cyl("Stool", 0.17, 0.42, (hi.x - 0.5 - i * 0.45, front - 0.5, 0.21), k.mat("StoolWood", (0.66, 0.46, 0.30)), verts=12)
+        k.cyl("StoolSeat", 0.2, 0.05, (hi.x - 0.5 - i * 0.45, front - 0.5, 0.44), k.mat("StoolSeat", (0.82, 0.30, 0.26)), verts=12)
+    for i in range(2 + (level >= 3)):  # stacked wooden crates
+        k.box("Crate", (0.42, 0.34, 0.28), (lo.x - 0.1 + (i % 2) * 0.06, lo.y + 0.5, 0.14 + 0.29 * i), k.mat("CrateWood", (0.72, 0.54, 0.34)), bevel=0.03)
+    if level >= 3:
+        wo.parasol(kt, (hi.x + 0.6, front - 0.9, 0.0))
+
+
 def build(name):
     with wo.softened(frame_only=True):  # (D134: chunky, rounded frames like the farm's: posts, beams, rails)
         out_id = SHOPS[name]()
+    dress(name)
     wo.chunky_tile_ends()
     tris = 0
     dg = bpy.context.evaluated_depsgraph_get()

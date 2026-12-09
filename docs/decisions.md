@@ -1870,3 +1870,17 @@ darker green shade, with gaps showing the branches.
   - The green palette is brighter and yellower on top; the maple is a warmer orange.
   - Clumps are 6% smaller than drawn (D126 had made them 10% bigger), so they stand apart and the limbs show.
 - Screenshot: `docs/screenshots/trees/trees_two_tone.jpg`.
+
+## D143 — Shops dressed like the owner's diorama reference (9 Dec)
+The owner: "for all the buildings, take this as a ref". The reference is a lived-in corner food stall (mood only):
+a giant cute food mascot on the roof, banners and signboards, lanterns, a warm interior, crates, stools and odds
+and ends crowding its front. `open_shops.py` `dress()` gives every shop the same busy life, from its kind and level:
+- **A roof mascot** from level 2: the shop's food, giant and smiling (closed happy eyes, pink cheeks, a small open
+  mouth). A plump daikon with its leafy top for the vegetable shop, a dango skewer for the sweets shop, a teacup with
+  green tea and curls of steam for the tea shop.
+- **Nobori banners:** one, or two from level 3, in the shop's colours, each with a white circle mark (no text, so
+  nothing shows in a language not chosen).
+- **The front:** an A-frame menu board with cards, stools for sitters (more with the level), stacked crates, and a
+  red parasol from level 3.
+- About 20–30k triangles a shop at levels 3–4; the test street stays at 60 fps.
+- Screenshots: `docs/screenshots/shops_dressed/`.
