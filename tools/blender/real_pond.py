@@ -120,10 +120,20 @@ def bed(rnd):
 
 
 def water():
-    seg = 64
-    verts = [Vector((0, CY, WATER_Z))] + [Vector((math.cos(j * math.tau / seg) * RX * 1.03, CY + math.sin(j * math.tau / seg) * RY * 1.03, WATER_Z))
-                                          for j in range(seg)]
-    faces = [(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)]
+    """The water surface: a fine elliptical grid (rings of vertices) so the game's little waves can move it."""
+    rings, seg = 24, 72
+    verts, faces = [Vector((0, CY, WATER_Z))], []
+    for i in range(1, rings + 1):
+        t = i / rings * 1.03
+        for j in range(seg):
+            a = j * math.tau / seg
+            verts.append(Vector((math.cos(a) * RX * t, CY + math.sin(a) * RY * t, WATER_Z)))
+    for j in range(seg):
+        faces.append((0, 1 + j, 1 + (j + 1) % seg))
+    for i in range(rings - 1):
+        a0, a1 = 1 + i * seg, 1 + (i + 1) * seg
+        for j in range(seg):
+            faces.append((a0 + j, a1 + j, a1 + (j + 1) % seg, a0 + (j + 1) % seg))
     mesh_obj("PondWater", verts, faces, k.mat("PondWater", (0.30, 0.42, 0.36)))
     area = bpy.data.objects.new("PondArea", None)  # (where the koi swim: its scale the half sizes)
     bpy.context.scene.collection.objects.link(area)
@@ -158,22 +168,34 @@ def rim(rnd):
 
 # --- lotus -------------------------------------------------------------------------------------------------------------
 
-def lotus_pad(name, centre, radius, yaw, rnd, z=None, cup=0.0, age=0.0, curl=0.0):
-    """A round pad with its notch, its rim a little wavy and turned up, veins radiating from its navel, deep green
-    shading lighter towards its middle."""
-    rings, seg = 6, 28
-    notch = 0.32
+PAD_GREENS = (  # (D181: each pad its own green: (middle, rim))
+    (rgb(116, 156, 74), rgb(66, 108, 54)),   # fresh
+    (rgb(104, 150, 98), rgb(56, 100, 76)),   # blue-green
+    (rgb(138, 170, 76), rgb(86, 128, 52)),   # young yellow-green
+    (rgb(92, 130, 62), rgb(48, 86, 44)),     # deep
+)
+
+
+def lotus_pad(name, centre, radius, yaw, rnd, z=None, cup=0.0, age=0.0, curl=0.0, greens=None):
+    """D181, a detailed lotus pad: a fine round sheet with its notch, raised veins radiating from its pale navel, its
+    rim wavy and a little turned up, a waxy face; its own green (lighter in the middle, deeper at the rim), an old one
+    yellowing and browning from its rim."""
+    rings, seg = 12, 48
+    notch = rnd.uniform(0.22, 0.4)
     cz = centre[2] if z is None else z
-    verts, faces, cols, uvs = [Vector((centre[0], centre[1], cz + 0.004))], [], [rgb(110, 150, 72)], [(0.5, 0.5)]
+    mid, rim_c = greens or rnd.choice(PAD_GREENS)
+    verts, faces, cols, uvs = [Vector((centre[0], centre[1], cz + 0.006))], [], [tuple(Vector(mid) * 1.12)], [(0.5, 0.5)]
     for i in range(1, rings + 1):
         t = i / rings
         for j in range(seg + 1):
             a = yaw + notch / 2 + (math.tau - notch) * j / seg
-            r = radius * t * (1 + 0.035 * math.sin(a * 7 + yaw))
+            r = radius * t * (1 + 0.04 * math.sin(a * 9 + yaw) * t)
+            vein = 0.005 * max(0.0, math.cos((a - yaw) * 11)) ** 6 * t  # (the veins standing up from the face)
             lift = (0.025 * t ** 3 + cup * t * t + curl * max(0.0, t - 0.75) * 4.0 * (0.5 + 0.5 * math.sin(a * 3 + yaw))) * radius / 0.25
+            lift += vein + 0.004 * math.sin(a * 17 + t * 9) * t ** 2  # (a little rippling of the rim)
             verts.append(Vector((centre[0] + math.cos(a) * r, centre[1] + math.sin(a) * r, cz + lift)))
-            c = Vector(rgb(108, 148, 70)).lerp(Vector(rgb(64, 104, 52)), t ** 1.4)
-            if age > 0:  # (an old pad yellowing and browning from its rim)
+            c = Vector(mid).lerp(Vector(rim_c), t ** 1.3) * (1.06 if vein > 0.002 else 1.0)
+            if age > 0:
                 c = c.lerp(Vector(rgb(176, 156, 70)), age * t ** 2).lerp(Vector(rgb(120, 90, 50)), age * max(0.0, t - 0.85) * 4)
             cols.append(tuple(c))
             uvs.append((0.5 + math.cos(a) * 0.5 * t, 0.5 + math.sin(a) * 0.5 * t))
@@ -188,28 +210,58 @@ def lotus_pad(name, centre, radius, yaw, rnd, z=None, cup=0.0, age=0.0, curl=0.0
     mesh_obj(name, v2, f2, tex_mat("LotusPad", "lotuspad_a"), c2, u2)
 
 
-def petal(name, base, yaw, tilt, length, width, cup, base_col, tip_col, rows=6, cols=5):
-    """A lotus petal: boat-shaped, cupped, pointed at its tip, white at its base going pink to its tip."""
+def lotus_scroll(name, at, height, width, rnd, unroll=0.0):
+    """D181, a young lotus leaf rising from the water still rolled up (a scroll, its two halves curled in to the
+    midrib), or half unrolled (`unroll` 0..1): a fresh pale yellow-green, on its stalk."""
+    x, y = at[0], at[1]
+    k.cyl(name + "Stalk", 0.009, height + 0.45, (x, y, WATER_Z + height / 2 - 0.22), k.mat("RealLotusStalk", rgb(110, 140, 70)), verts=8)
+    rows, cols = 10, 12
+    verts, faces, colours = [], [], []
+    base = Vector((x, y, WATER_Z + height))
+    for i in range(rows + 1):
+        t = i / rows  # (along the leaf, upward)
+        hw = width * math.sin(math.pi * min(1.0, t * 0.9 + 0.1)) ** 0.7
+        for j in range(cols + 1):
+            u = -1 + 2 * j / cols
+            turns = (1.0 - unroll) * 1.6 + 0.15
+            ang = u * turns * math.pi
+            rad = hw * (0.18 + 0.82 * (1 - abs(u) * (1 - unroll) * 0.7)) * (0.35 + 0.65 * unroll)
+            p = base + Vector((math.sin(ang) * rad, (1 - math.cos(ang)) * rad * 0.6, t * width * 2.2 * (1 - 0.4 * unroll)))
+            verts.append(p)
+            colours.append(tuple(Vector(rgb(150, 182, 86)).lerp(Vector(rgb(110, 150, 70)), abs(u)) * (0.9 + 0.12 * t)))
+    for i in range(rows):
+        for j in range(cols):
+            a0 = i * (cols + 1) + j
+            faces.append((a0, a0 + 1, a0 + cols + 2, a0 + cols + 1))
+    v2, f2, c2, _ = double_sided(verts, faces, colours, None, Vector((0.0, 0.0, 0.0)) + Vector((0.002, 0, 0)))
+    mesh_obj(name, v2, f2, vmat("LotusYoungLeaf"), c2)
+
+def petal(name, base, yaw, tilt, length, width, cup, base_col, tip_col, rows=10, cols=8):
+    """D181, a detailed lotus petal: broad, boat-shaped and cupped, its tip curling a little outward, white at its base
+    flushing pink to its tip, fine darker veins running along it."""
     side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
     out = Vector((math.cos(yaw), math.sin(yaw), 0.0))
     verts, faces, colours = [], [], []
+    vein_col = Vector(tip_col) * 0.82
     for i in range(rows + 1):
         t = i / rows
-        a = tilt * (0.4 + 0.6 * t)
+        a = tilt * (0.4 + 0.6 * t) + 0.25 * max(0.0, t - 0.75) * 4  # (the tip curling outward)
         axis = Vector(base) + out * math.sin(a) * length * t + Vector((0, 0, math.cos(a) * length * t))
         normal = (out * math.cos(a) - Vector((0, 0, math.sin(a)))).normalized()
-        hw = width / 2 * math.sin(math.pi * min(1.0, t * 0.82 + 0.1)) ** 0.55  # (broad, rounded to its tip)
+        hw = width / 2 * math.sin(math.pi * min(1.0, t * 0.82 + 0.1)) ** 0.55
         for j in range(cols + 1):
             u = -1 + 2 * j / cols
             verts.append(axis + side * u * hw - normal * cup * hw * (1 - u * u) * -1)
-            colours.append(tuple(Vector(base_col).lerp(Vector(tip_col), min(1.0, t ** 0.9 * 1.15)) * (0.92 + 0.08 * (1 - abs(u)))))
+            c = Vector(base_col).lerp(Vector(tip_col), min(1.0, t ** 0.85 * 1.15))
+            if abs(math.sin(u * math.pi * 3.5)) < 0.25 and t > 0.2:  # (the veins)
+                c = c.lerp(vein_col, 0.35 * t)
+            colours.append(tuple(c * (0.92 + 0.08 * (1 - abs(u)))))
     for i in range(rows):
         for j in range(cols):
             a0 = i * (cols + 1) + j
             faces.append((a0, a0 + 1, a0 + cols + 2, a0 + cols + 1))
     v2, f2, c2, _ = double_sided(verts, faces, colours, None, Vector((0, 0, 0.0)) + out * 0.002)
     mesh_obj(name, v2, f2, vmat("LotusPetal"), c2)
-
 
 def lotus_flower(name, at, size, rnd, state="open"):
     """A lotus flower in its stage: "opening" (petals still cupped up round the pod), "half", "open" (three rings of
@@ -231,10 +283,15 @@ def lotus_flower(name, at, size, rnd, state="open"):
     pod_r = (0.06 if state == "fading" else 0.045) * size
     pod_col = rgb(150, 150, 70) if state == "fading" else rgb(220, 200, 80)
     k.cyl(name + "Pod", pod_r, 0.05 * size, (at[0], at[1], top.z + 0.05 * size), k.mat("RealSeedPod__vcol", pod_col), verts=14, r2=pod_r * 1.35)
+    for j in range(9):  # (the seeds set in the pod's flat top)
+        a = j * math.tau / 8
+        rr = 0.0 if j == 8 else pod_r * 0.85
+        k.cyl(name + "Seed", pod_r * 0.18, 0.008, (at[0] + math.cos(a) * rr, at[1] + math.sin(a) * rr, top.z + 0.076 * size),
+              k.mat("RealPodSeed", rgb(150, 140, 60) if state != "fading" else rgb(70, 60, 40)), verts=6)
     if state != "fading":
-        for j in range(16):
-            a = j * math.tau / 16
-            k.cyl(name + "Stamen", 0.004, 0.04 * size, (at[0] + math.cos(a) * 0.06 * size, at[1] + math.sin(a) * 0.06 * size, top.z + 0.04 * size),
+        for j in range(32):
+            a = j * math.tau / 32
+            k.cyl(name + "Stamen", 0.0035, 0.04 * size, (at[0] + math.cos(a) * 0.06 * size, at[1] + math.sin(a) * 0.06 * size, top.z + 0.04 * size),
                   k.mat("RealStamen__vcol", rgb(246, 214, 96)), verts=4)
     else:
         for j in range(3):  # (fallen petals floating)
@@ -279,6 +336,17 @@ def lotus(rnd):
         ox, oy = x + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.1, 0.1)
         k.cyl(f"LeafStalk{i}", 0.012, h + 0.5, (ox, oy, WATER_Z + h / 2 - 0.25), k.mat("RealLotusStalk", rgb(96, 128, 64)), verts=8)
         lotus_pad(f"StandingLeaf{i}", (ox, oy, WATER_Z + h), r * rnd.uniform(0.9, 1.2), rnd.uniform(0, math.tau), rnd, cup=rnd.uniform(0.08, 0.16))
+    for i in range(5):  # (young leaves: rolled scrolls rising, and half-unrolled funnels)
+        a = rnd.uniform(0.0, math.pi)
+        r = rnd.uniform(0.3, 0.85)
+        x, y = math.cos(a) * RX * r, CY + math.sin(a) * RY * r
+        if i < 3:
+            lotus_scroll(f"Scroll{i}", (x, y), rnd.uniform(0.12, 0.3), rnd.uniform(0.04, 0.06), rnd, unroll=rnd.uniform(0.0, 0.25))
+        else:
+            h = rnd.uniform(0.2, 0.4)
+            k.cyl(f"FunnelStalk{i}", 0.01, h + 0.45, (x, y, WATER_Z + h / 2 - 0.22), k.mat("RealLotusStalk", rgb(100, 134, 66)), verts=8)
+            lotus_pad(f"Funnel{i}", (x, y, WATER_Z + h), rnd.uniform(0.14, 0.22), rnd.uniform(0, math.tau), rnd, cup=0.42,
+                      greens=PAD_GREENS[2])
     states = ["open", "open", "half", "opening", "fading", "open", "half"]
     rnd.shuffle(states)
     spots = [p for p in placed if p not in stand]

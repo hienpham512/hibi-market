@@ -2459,3 +2459,28 @@ next art); the screenshots should show only what we need".
 - `ToonMaterials`: materials named `Real…` keep their true colours (no mossy grade), like `Crop…`.
 - `--soft-farm-demo=… --pond`: the pond close, without the HUD or the place switch.
 - Screenshots (local only): `docs/screenshots/realistic/pond_close.jpg`, `pond_mid.jpg`.
+
+## D182 — The pond alive: lotus and weeds moving, little waves, sun and lamp reflections; a detailed lotus (10 Dec)
+The owner: "add animation to the lotus and the plants under the water; the water should reflect the light from the
+sun and the lights, plus a little wave". Then: "make the lotus leaves and flowers more detailed and realistic, like
+the trees and crops; the leaves with growing stages and different greens". And: "the screenshots still show unneeded
+parts; focus only on what we need".
+- **Moving plants** (`PondLife._move_plants`): each piece moves in its own time.
+  - Floating pads bob on the water and turn a touch.
+  - Flowers, buds, standing leaves, young scrolls and funnels sway from where their stalk meets the water.
+  - Weeds sway slowly and widely from the bed.
+- **Waves and reflections** (`pond_water.gdshader`):
+  - The surface is now a fine elliptical grid (24 rings × 72) carrying four travelling swells.
+  - Its own `light()` gives sharp glints, plus a soft sheen, for the sun and for every lantern or lamp.
+  - A cooler green-blue tint: real pond water, not the sandy bed's yellow.
+- **A detailed lotus** (`real_pond.py`):
+  - Pads: a finer sheet (12 × 48) with raised radial veins and a rippling rim, each in its own green (`PAD_GREENS`:
+    fresh, blue-green, young yellow-green, deep) and its own notch.
+  - Growing stages: young leaves rising rolled up like scrolls (`lotus_scroll`), half-unrolled funnels, mature pads,
+    old yellowing ones.
+  - Petals: finer (10 × 8), their tips curling outward, fine darker veins along them.
+  - Seed pods with nine seeds set in their tops, and 32 stamens.
+- **Focused captures:** a demo run for one subject (`--pond`, `--house`, `--trees`, `--kit`, `--plant`,
+  `--factories`) skips the general farm tour. The pond run goes straight to the pond, and the place switch is hidden
+  in every capture.
+- Screenshot (local only): `docs/screenshots/realistic/pond_lotus_detail.jpg`.

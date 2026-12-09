@@ -35,24 +35,31 @@ func run(on: Places, to_folder: String) -> void:
 	places.play._refresh_land(farm)
 	var tag: String = "before" if not ToonMaterials.soft_world else "after"
 	farm.set_hour(10.5)
-	await _wait(2.0)
-	await _view(farm, Vector3(-4, 0, -2), 1.0, 0)
-	await _wait(1.5)
-	await _shot("f1_farm_wide_%s" % tag)
-	await _fps("the whole farm (%s)" % tag)
-	await _view(farm, Vector3(-20, 0, -4), 0.42, 0)
-	await _wait(1.2)
-	await _shot("f2_fields_%s" % tag)
-	await _view(farm, Vector3(-14, 0, -18), 0.25, 0)
-	await _wait(1.2)
-	await _shot("f3_farmhouse_yard_%s" % tag)
-	for ws: BuildingSlot in farm.layout.buildings:  # (the workshops at their top level: the richest look)
-		if ws.levels.size() >= 3:
-			farm.set_building_level(ws.id, 3 if ws.position.x < -15.0 else 2)
-	await _wait(UpgradeEffect.SECONDS + 1.5)  # (after the upgrade's light)
-	await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
-	await _wait(1.2)
-	await _shot("f3b_workshops_%s" % tag)
+	if places.switch_ui != null:  # (the shots: only what is being worked on, never the place switch: the owner, D181)
+		places.switch_ui.visible = false
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var focused: bool = false
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories"]:
+		focused = focused or args.has(flag)
+	if not focused:  # (the general tour only when no single subject was asked for)
+		await _wait(2.0)
+		await _view(farm, Vector3(-4, 0, -2), 1.0, 0)
+		await _wait(1.5)
+		await _shot("f1_farm_wide_%s" % tag)
+		await _fps("the whole farm (%s)" % tag)
+		await _view(farm, Vector3(-20, 0, -4), 0.42, 0)
+		await _wait(1.2)
+		await _shot("f2_fields_%s" % tag)
+		await _view(farm, Vector3(-14, 0, -18), 0.25, 0)
+		await _wait(1.2)
+		await _shot("f3_farmhouse_yard_%s" % tag)
+		for ws: BuildingSlot in farm.layout.buildings:  # (the workshops at their top level: the richest look)
+			if ws.levels.size() >= 3:
+				farm.set_building_level(ws.id, 3 if ws.position.x < -15.0 else 2)
+		await _wait(UpgradeEffect.SECONDS + 1.5)  # (after the upgrade's light)
+		await _view(farm, Vector3(-20, 0, 13), 0.3, 0)
+		await _wait(1.2)
+		await _shot("f3b_workshops_%s" % tag)
 	if OS.get_cmdline_user_args().has("--kit"):  # (D136: the tool bar, bare soil and the hoe)
 		for crop: String in ["daikon", "cabbage", "soybeans", "wheat"]:
 			game.seeds[crop] = 6
@@ -139,6 +146,9 @@ func run(on: Places, to_folder: String) -> void:
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--pond"):  # (D181: the real fish pond close, its koi swimming)
+		var pond_slot: BuildingSlot = farm.layout.building(&"fish_pond")
+		if pond_slot != null:  # (straight to the pond: nothing else shown)
+			await _view(farm, pond_slot.position + Vector3(0, 0, 0.3), 0.045, 0)
 		if not game.farm_built.has("fish_pond"):
 			game.farm_built["fish_pond"] = true
 			var site: BuildingSlot = farm.layout.building(&"fish_pond")
