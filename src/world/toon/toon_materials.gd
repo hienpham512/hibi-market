@@ -50,11 +50,12 @@ const SOFT_SHADER: Shader = preload("res://src/world/toon/soft.gdshader")
 const DETAIL_DIR: String = "res://assets/textures/detail/"
 ## family -> [metres a repeat, detail strength, bump strength, roughness, specular]
 const FAMILIES: Dictionary[String, Array] = {
-	"tile": [2.6, 0.55, 0.6, 0.6, 0.42],
-	"wood": [1.4, 0.6, 0.45, 0.82, 0.25],
+	"tile": [2.6, 0.7, 0.85, 0.6, 0.42],  # (D179: realistic detail, deeper relief)
+	"wood": [1.4, 0.8, 0.6, 0.82, 0.25],
 	"plaster": [2.2, 0.9, 0.5, 0.92, 0.2],
 	"stone": [1.4, 0.9, 1.0, 0.9, 0.25],
-	"straw": [1.2, 0.7, 0.6, 0.95, 0.15],
+	"straw": [1.6, 0.95, 1.0, 0.95, 0.15],
+	"strawend": [0.6, 0.9, 0.9, 0.95, 0.1],
 	"paper": [1.0, 0.8, 0.3, 0.9, 0.15],
 	"plain": [1.5, 0.7, 0.5, 0.75, 0.3],
 	"food": [0.6, 0.35, 0.3, 0.55, 0.4],
@@ -103,6 +104,9 @@ static func family_of(base: String, grain: bool) -> String:
 	for k: String in ["stone", "footing", "rock", "pebble", "cobble"]:
 		if n.contains(k):
 			return "stone"
+	for k: String in ["strawcut", "strawend"]:  # (D179: a thatch's cut eave, straw ends on)
+		if n.contains(k):
+			return "strawend"
 	for k: String in ["straw", "thatch", "basket", "zaru", "sheaf", "tawara", "hay", "burlap", "rope"]:
 		if n.contains(k):
 			return "straw"

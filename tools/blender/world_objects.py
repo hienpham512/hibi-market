@@ -15,6 +15,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import bpy  # noqa: E402
 import market_kit as k  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -242,35 +243,65 @@ def stool(kt, loc):
         k.box("StoolLeg", (0.04, 0.04, 0.4), (x + 0.1 * math.cos(ang), y + 0.1 * math.sin(ang), z + 0.2), kt.dark, bevel=0.01, segments=1)
 
 
+THATCH = (0.66, 0.53, 0.34)  # (D179: weathered thatch, golden-brown going grey; baskets keep STRAW)
+
+
+def lumpy(obj, strength=0.04, size=0.35, levels=2):
+    """D179: an uneven, lumpy surface (a thatch's mass): a simple subdivision then a cloud-noise displacement along
+    the normals, applied at export."""
+    sub = obj.modifiers.new("Sub", "SUBSURF")
+    sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = levels
+    tex = bpy.data.textures.get("LumpyClouds") or bpy.data.textures.new("LumpyClouds", "CLOUDS")
+    tex.noise_scale = size
+    dis = obj.modifiers.new("Lumps", "DISPLACE")
+    dis.texture = tex
+    dis.texture_coords = "GLOBAL"
+    dis.strength = strength
+    dis.mid_level = 0.5
+    return obj
+
+
 def straw_roof(kt, name, width, depth, rise, loc, overhang=0.3, thickness=0.22):
-    """A thick thatched gable (kayabuki, chunky): two rounded straw slabs in a few tones, a bound ridge."""
+    """A thick thatched gable (kayabuki). D179, realistic: a thick rounded mass of weathered golden-brown straw laid in
+    soft courses (each lapping the one below), the eave cut into a deep neat face of packed straw ends, a fringe of
+    loose straw hanging from it, the bound ridge with moss and ferns."""
+    thickness *= 1.35
+    tones = k.tones("Thatch", THATCH, spread=0.07)
     s = math.atan2(rise, depth / 2)
     length = (depth / 2 + overhang) / math.cos(s)
     ridge = Vector((loc[0], loc[1], loc[2] + rise))
+    W = width + overhang * 2
     for side in (-1, 1):
         down = Vector((0, side * math.cos(s), -math.sin(s)))
         tilt = -side * s
         centre = ridge + down * (length / 2)
-        k.box(name + "Thatch", (width + overhang * 2, length, thickness), tuple(centre), kt.straw[1], bevel=0.08, rot=(tilt, 0, 0), segments=3)
+        lumpy(k.box(name + "Thatch", (W, length, thickness), tuple(centre), tones[1], bevel=0.14, rot=(tilt, 0, 0), segments=4), 0.06, 0.4)
         normal = Vector((0, side * math.sin(s), math.cos(s)))
-        courses = 6  # (D119: layered courses of straw, each lapping the one below, in three tones)
+        courses = 7
         for i in range(courses):
-            f = 0.08 + 0.84 * i / courses
-            at = ridge + down * (length * f) + normal * (thickness / 2 + 0.025 - 0.003 * i)
-            k.box(name + "Course", (width + overhang * 2 + 0.01, length / courses + 0.05, 0.06), tuple(at), kt.straw[(i * 2) % 3],
-                  bevel=0.03, rot=(tilt, 0, 0), segments=2)
-        cut = ridge + down * (length - 0.04)  # (the thick cut edge at the eave, darker)
-        k.box(name + "StrawCut", (width + overhang * 2 + 0.04, 0.1, thickness + 0.05), tuple(cut), k.mat("StrawCut", (0.58, 0.47, 0.30)),
-              bevel=0.03, rot=(tilt, 0, 0), segments=1)
-    k.cyl(name + "Ridge", 0.13, width + overhang * 2 + 0.1, (loc[0], loc[1], ridge.z + thickness * 0.4), k.mat("StrawDark", STRAW_DARK), verts=10, rot=(0, math.pi / 2, 0))
-    k.blob(name + "RidgeMoss", ((width + overhang * 2) * 0.42, 0.2, 0.08), (loc[0], loc[1], ridge.z + thickness * 0.4 + 0.12),
+            f = 0.06 + 0.86 * i / courses
+            at = ridge + down * (length * f) + normal * (thickness / 2 + 0.02 - 0.002 * i)
+            lumpy(k.box(name + "ThatchCourse", (W + 0.02, length / courses + 0.06, 0.08), tuple(at), tones[(i * 2) % 3],
+                        bevel=0.035, rot=(tilt, 0, 0), segments=1), 0.05, 0.3, levels=1)
+        cut = ridge + down * (length - 0.03)
+        k.box(name + "StrawCut", (W + 0.05, 0.14, thickness + 0.08), tuple(cut), k.mat("StrawCut", (0.6, 0.48, 0.3)),
+              bevel=0.04, rot=(tilt, 0, 0), segments=2)
+        edge = ridge + down * (length + 0.02) + normal * (-thickness * 0.15)
+        n_cards = max(2, int(W / 0.55))
+        for c in range(n_cards):  # (the loose straw hanging at the eave)
+            x = -W / 2 + (c + 0.5) * W / n_cards
+            at = edge + Vector((x + kt.rnd.uniform(-0.05, 0.05), 0, -0.06))
+            k.card(name + "Fringe", "thatch_fringe", (W / n_cards * 1.3, 0.38), tuple(at + Vector((0, 0, -0.06))), (math.pi / 2 - side * 0.3, 0, 0), shadow=False)
+    k.cyl(name + "Ridge", 0.15, W + 0.1, (loc[0], loc[1], ridge.z + thickness * 0.4), k.mat("StrawDark", STRAW_DARK), verts=12, rot=(0, math.pi / 2, 0))
+    k.blob(name + "RidgeMoss", (W * 0.42, 0.22, 0.09), (loc[0], loc[1], ridge.z + thickness * 0.4 + 0.13),
            k.mat("Moss", (0.40, 0.48, 0.26)), subdiv=1)
-    for i in range(4):  # (ferns and grass seeded on the old ridge)
+    for i in range(4):
         x = loc[0] + (-0.45 + 0.3 * i) * width + kt.rnd.uniform(-0.1, 0.1)
         k.crossed_card(name + "RidgeFern", "fern_a" if i % 2 else "grass_tuft", (0.45, 0.36), (x, loc[1], ridge.z + thickness * 0.4 + 0.08),
                        yaw=kt.rnd.uniform(0, 3))
     for x in (-0.6, 0.0, 0.6):
-        k.cyl(name + "RidgeTie", 0.15, 0.06, (loc[0] + x * width / 2, loc[1], ridge.z + thickness * 0.4), kt.dark, verts=10, rot=(0, math.pi / 2, 0))
+        k.cyl(name + "RidgeTie", 0.17, 0.06, (loc[0] + x * width / 2, loc[1], ridge.z + thickness * 0.4), kt.dark, verts=12, rot=(0, math.pi / 2, 0))
 
 
 def pent_roof(kt, name, width, y_back, z_back, depth, drop, rnd, thickness=0.08, material=None):

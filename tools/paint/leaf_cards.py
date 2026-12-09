@@ -841,6 +841,27 @@ def cabbage_leaf(name="cabbageleaf_a"):
     print("wrote", name)
 
 
+def thatch_fringe(name="thatch_fringe"):
+    """D179: the loose straw hanging at a thatched roof's eave: hundreds of fine strands, golden-brown, a little
+    ragged at their lower ends, denser at the top (2:1, the top edge on the eave). Full colour; written also as
+    _soft."""
+    rnd = random.Random(91)
+    W, H = 1024, 512
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for _ in range(2600):
+        x = rnd.uniform(-20, W + 20)
+        L = H * rnd.uniform(0.35, 0.95) * (1.0 if rnd.random() < 0.7 else 0.6)
+        a = math.pi / 2 + rnd.uniform(-0.12, 0.12)
+        c = rnd.choice([(176, 140, 84), (160, 124, 74), (196, 160, 98), (140, 110, 70), (186, 152, 96)])
+        c = tuple(int(v * rnd.uniform(0.85, 1.1)) for v in c)
+        d.line([(x, 0), (x + math.cos(a) * L, math.sin(a) * L)], fill=c + (255,), width=int(rnd.uniform(2, 5)))
+    os.makedirs(OUT, exist_ok=True)
+    img.save(os.path.join(OUT, name + ".png"))
+    img.save(os.path.join(OUT, name + "_soft.png"))
+    print("wrote", name)
+
+
 def bamboo_soft(seed=31):
     """Bamboo leaves for the soft style (D116): sprays of long narrow leaves fanning down from thin twigs, in greens
     from deep to sunlit (a coloured card, like the painted bamboo_a)."""
@@ -942,6 +963,9 @@ def soft_cards():
 
 if __name__ == "__main__":
     import sys
+    if "--thatch" in sys.argv:
+        thatch_fringe()
+        raise SystemExit
     if "--vein" in sys.argv:
         leaf_vein()
         cabbage_leaf()

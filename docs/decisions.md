@@ -2399,3 +2399,25 @@ the varied sizes all look the same?"
 - **Rice, thicker:** 14 stems, wider blades, thicker stalks, and fuller heads (7 branches, plump grains in two rows
   a branch). Grains are 4-sided to keep the cost down: 13k triangles a clump (48 clumps in the paddies).
 - Screenshots (local only): `docs/screenshots/realistic/strawberry_v5.jpg`, `rice_v3.jpg`.
+
+## D179 — Realistic buildings, the test: real surface detail and a real thatched roof (10 Dec)
+The owner: "OK, all good, move on to the next" (buildings and houses after the crops).
+- **Real detail textures for every building surface** (`tools/textures/world_detail.py`, 1024 px, used by the soft
+  shader's projected detail and bump maps):
+  - Wood: planks of different tones with flowing grain lines bent round knots, pores and dark seams.
+  - Plaster: trowel sweeps, mottle, speckle, hairline cracks, rain stains running down.
+  - Stone: rounded stones of mixed sizes, pitted, lit above and shaded below, in deep mortar.
+  - Thatch: long coarse straws down the slope in clumps, with patchy weathering.
+  - Roof tiles: real kawara, wavy columns rounded and hollow by turns, courses overlapping with a shadowed lip.
+  - New `strawend`: a thatch's cut eave, packed straw ends.
+  - Stronger detail and relief for tile, wood and thatch (`FAMILIES`).
+- **A real thatched roof** (`straw_roof`, shared by 10 builders; only the farmhouse is rebuilt so far):
+  - Weathered golden-brown (its own `THATCH` tones; baskets keep the brighter straw).
+  - A thicker mass and soft courses, both made lumpy (`lumpy()`: a subdivision plus cloud-noise displacement).
+  - A deep neatly cut eave of straw ends, and a fringe of loose straw hanging from the eaves (`thatch_fringe` cards).
+  - The bound ridge with moss and ferns.
+- The farmhouse is now 33.6k triangles (was 21k). `world_objects.py` imports `bpy` (needed by `lumpy`).
+- `--soft-farm-demo=… --house` takes the farmhouse close from two sides.
+- **Waiting for the owner:** whether to rebuild the other thatched buildings, then the plaster, wood and tile
+  buildings.
+- Screenshots (local only): `docs/screenshots/realistic/farmhouse_front.png`, `farmhouse_back.png`.

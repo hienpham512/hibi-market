@@ -138,6 +138,17 @@ func run(on: Places, to_folder: String) -> void:
 		await _shot("p_planted_bearing")
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--house"):  # (D179: the farmhouse close, its surfaces)
+		for i: int in farm.layout.pieces.size():
+			var piece: PlacePiece = farm.layout.pieces[i]
+			if piece.model != null and piece.model.resource_path.contains("farm_farmhouse") and farm.piece_nodes[i] != null:
+				for c: int in [0, 1]:
+					await _view(farm, farm.piece_nodes[i].global_position, 0.07, c)
+					await _wait(1.0)
+					await _shot("h_farmhouse_%d" % c)
+				break
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--trees"):  # (D126: the trees close, their limbs into the leaves)
 		var spots: Array = [[Vector3(-36, 0, 18), "sakura"], [Vector3(-2, 0, -25), "maple"], [Vector3(2, 0, 18), "small_round"],
 			[Vector3(36, 0, -8), "ginkgo"], [Vector3(36, 0, 14), "pine"], [Vector3(-37, 0, -4), "keyaki"], [Vector3(-30.5, 0, -21), "orchard"], [Vector3(-4.4, 0, -11.6), "order_board"]]
