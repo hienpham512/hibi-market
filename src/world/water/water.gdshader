@@ -46,6 +46,9 @@ uniform float night_amount : hint_range(0.0, 1.0) = 0.75;
 uniform float fill : hint_range(0.0, 1.0) = 0.42;
 uniform float shallow_alpha : hint_range(0.0, 1.0) = 0.6;
 uniform float deep_alpha : hint_range(0.0, 1.0) = 0.94;
+// The soft style (D117): deep green-teal water with real ripples (a moving normal), soft light glinting on them, the
+// sky mirrored more at grazing angles, and only a thin soft edge where it meets the shore (no painted foam rings).
+uniform bool soft = false;
 
 varying vec3 world_pos;
 varying float glint_mask;
@@ -72,8 +75,22 @@ void fragment() {
 
 	// painted colour bands
 	float d = through + wobble;
-	vec3 colour = mix(shallow_colour, mid_colour, smoothstep(mid_depth - band_softness, mid_depth + band_softness, d));
-	colour = mix(colour, deep_colour, smoothstep(deep_depth - band_softness, deep_depth + band_softness, d));
+	vec3 c_shallow = soft ? vec3(0.20, 0.34, 0.28) : shallow_colour;
+	vec3 c_mid = soft ? vec3(0.09, 0.22, 0.22) : mid_colour;
+	vec3 c_deep = soft ? vec3(0.04, 0.12, 0.14) : deep_colour;
+	float soft_band = soft ? 0.35 : band_softness;  // (soft: depth fades, not bands)
+	vec3 colour = mix(c_shallow, c_mid, smoothstep(mid_depth - soft_band, mid_depth + soft_band, d));
+	colour = mix(colour, c_deep, smoothstep(deep_depth - soft_band, deep_depth + soft_band * 2.0, d));
+	if (soft) {  // ripples: a moving normal from two layers of noise
+		vec2 q = world_pos.xz;
+		float e = 0.06;
+		float t = TIME;
+		float h0 = fbm(vec3(q * 1.3 - drift * 0.8, t * 0.1)) + 0.5 * fbm(vec3(q * 3.7 + drift.yx * 0.5, t * 0.17));
+		float hx = fbm(vec3((q + vec2(e, 0.0)) * 1.3 - drift * 0.8, t * 0.1)) + 0.5 * fbm(vec3((q + vec2(e, 0.0)) * 3.7 + drift.yx * 0.5, t * 0.17));
+		float hz = fbm(vec3((q + vec2(0.0, e)) * 1.3 - drift * 0.8, t * 0.1)) + 0.5 * fbm(vec3((q + vec2(0.0, e)) * 3.7 + drift.yx * 0.5, t * 0.17));
+		vec3 n = normalize(vec3(-(hx - h0) / e * 0.18, 1.0, -(hz - h0) / e * 0.18));
+		NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	}
 	colour *= painted_variation(vec3(p * 0.5, 0.0), 0.04, 1.5);
 
 	// highlight streaks drifting with the flow (long and thin along it)
@@ -82,38 +99,44 @@ void fragment() {
 	// more streaks when the hour tints the water: the sun's path, gold at golden hour
 	streak = smoothstep(0.36 - 0.12 * water_tint.a, 0.5 - 0.1 * water_tint.a, streak) * streak_amount;
 	// the hour's tint touches the water's body lightly and mostly lives in the sparkle
-	colour = mix(colour, mix(colour * 1.1, water_tint.rgb, 0.5), water_tint.a * 0.6 * tint_strength);
+	colour = mix(colour, mix(colour * 1.1, water_tint.rgb, 0.5), water_tint.a * 0.6 * tint_strength * (soft ? 0.4 : 1.0));
+	if (soft) { streak *= 0.25; }
 	vec3 sparkle = mix(foam_colour, water_tint.rgb, min(water_tint.a * 1.6, 1.0));
 	colour = mix(colour, sparkle, clamp(streak * (0.6 + 1.2 * water_tint.a), 0.0, 1.0));
 	sparkle_glow = sparkle * streak * water_tint.a;
 	glint_mask = streak;
 
-	colour = mix(colour, night_colour, night_glow * night_amount);
+	colour = mix(colour, soft ? vec3(0.03, 0.09, 0.10) : night_colour, night_glow * night_amount);
 	// the sky's horizon colour: a little everywhere, more at grazing angles, so the
 	// water's colour tells the time of day (warm at golden hour, dark at night)
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0);
-	colour = mix(colour, sky_horizon_colour.rgb, clamp(sky_amount * (0.15 + fresnel), 0.0, 1.0));
+	colour = mix(colour, sky_horizon_colour.rgb, clamp((soft ? 0.3 : sky_amount) * (0.15 + fresnel), 0.0, 1.0) * (soft ? mix(1.0, 0.35, night_glow) : 1.0));
 
 	// foam where the water meets anything (shore, wall, steps, posts)
 	float foam_noise = (fbm(vec3(world_pos.xz * 2.2 - drift * 0.6, TIME * 0.15)) - 0.5) * 0.08;
 	float foam = 1.0 - smoothstep(foam_width * 0.55, foam_width, through + foam_noise);
 	float ring = foam_width * (2.1 + 0.25 * sin(TIME * 0.9));
 	float line = (1.0 - smoothstep(0.0, 0.035, abs(through + foam_noise - ring))) * foam_line_amount;
-	foam = max(foam, line * step(0.0, through - foam_width));
-	colour = mix(colour, foam_colour, foam);
+	foam = max(foam, line * step(0.0, through - foam_width) * (soft ? 0.0 : 1.0));
+	if (soft) { foam *= 0.35; }  // (a thin soft edge only)
+	colour = mix(colour, soft ? mix(colour, vec3(0.75, 0.78, 0.72), 0.6) : foam_colour, foam);
 
 	ALBEDO = colour;
-	EMISSION = colour * fill * mix(1.0, 0.7, night_glow) + sparkle_glow * 1.4;
-	ALPHA = max(mix(shallow_alpha, deep_alpha, smoothstep(0.0, deep_depth, through)), foam);
+	EMISSION = colour * (soft ? fill * 0.55 : fill) * mix(1.0, 0.7, night_glow) + sparkle_glow * 1.4;
+	ALPHA = max(mix(soft ? 0.93 : shallow_alpha, soft ? 0.99 : deep_alpha, smoothstep(0.0, deep_depth, through)), foam);
 }
 
 void light() {
 	// flat, painterly light: the light's colour, barely shaded by the swell
 	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * reach * (0.8 + 0.2 * ndl);
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * reach * (0.8 + 0.2 * ndl) * (soft ? 0.45 : 1.0);  // (soft: deep water takes the light in)
 	// glints in the light's own colour, on the streaks facing the light
 	vec3 h = normalize(LIGHT + VIEW);
 	float spec = pow(clamp(dot(NORMAL, h), 0.0, 1.0), 24.0);
-	DIFFUSE_LIGHT += LIGHT_COLOR * reach * spec * glint_mask * glint_amount / max(ALBEDO, vec3(0.1));
+	DIFFUSE_LIGHT += LIGHT_COLOR * reach * spec * glint_mask * glint_amount / max(ALBEDO, vec3(0.1)) * (soft ? 0.0 : 1.0);
+	if (soft) {  // (light glinting on the ripples: lanterns on the water at night)
+		float sharp = pow(clamp(dot(NORMAL, h), 0.0, 1.0), LIGHT_IS_DIRECTIONAL ? 400.0 : 120.0);
+		DIFFUSE_LIGHT += LIGHT_COLOR * reach * sharp * (LIGHT_IS_DIRECTIONAL ? 0.6 : 2.0) / max(ALBEDO, vec3(0.05));
+	}
 }

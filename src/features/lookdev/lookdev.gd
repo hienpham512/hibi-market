@@ -262,6 +262,14 @@ func _build_environment() -> void:
 	add_child(lighting)
 
 
+## A body of water's material, in the soft style when it is on (D117).
+static func _water(path: String) -> Material:
+	var m := load(path) as ShaderMaterial
+	if m != null:
+		m.set_shader_parameter(&"soft", ToonMaterials.soft_world)
+	return m
+
+
 func _build_ground() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = GROUND_SHADER
@@ -314,7 +322,7 @@ func _build_river() -> void:
 	surface.subdivide_width = 56
 	surface.subdivide_depth = 8
 	water.mesh = surface
-	water.material_override = load(RIVER_MATERIAL) as Material
+	water.material_override = _water(RIVER_MATERIAL)
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water.position = Vector3(0, WATER_LEVEL, (RIVER_NEAR_Z + RIVER_FAR_Z) / 2.0)
 	add_child(water)
@@ -330,7 +338,7 @@ func _build_terrain(material: ShaderMaterial) -> void:
 	land.mesh = terrain.build_mesh()
 	land.material_override = material
 	add_child(land)
-	var lake_material := load(LAKE_MATERIAL) as Material
+	var lake_material := _water(LAKE_MATERIAL)
 	var x0: float = terrain.centre.x - terrain.size.x / 2.0
 	var x1: float = terrain.centre.x + terrain.size.x / 2.0
 	var z0: float = terrain.centre.y - terrain.size.y / 2.0
@@ -353,7 +361,7 @@ func _build_terrain(material: ShaderMaterial) -> void:
 		[Rect2(x0, river.position.y, river.position.x - x0, river.size.y), lake_material],
 		[Rect2(river.end.x, river.position.y, x1 - river.end.x, river.size.y), lake_material]]
 	if river.has_area():
-		pieces.append([river, load(RIVER_MATERIAL) as Material])
+		pieces.append([river, _water(RIVER_MATERIAL)])
 	for piece: Array in pieces:
 		var r: Rect2 = piece[0]
 		if not r.has_area():
@@ -433,13 +441,13 @@ func _place(path: String, at: Vector3, yaw: float) -> Array[Vector3]:
 
 
 func _build_grass() -> void:
-	var tuft := load(GRASS_TUFT) as Texture2D
+	var tuft := load(GRASS_TUFT.replace(".png", "_soft.png") if ToonMaterials.soft_world else GRASS_TUFT) as Texture2D  # (fine blades: D117)
 	var material := ShaderMaterial.new()
 	material.shader = GRASS_SHADER
 	material.set_shader_parameter(&"tuft", tuft)
 	if ToonMaterials.soft_world:  # (deeper tufts to sit in the soft ground: D115)
-		material.set_shader_parameter(&"tint_a", Color(0.48, 0.54, 0.32))
-		material.set_shader_parameter(&"tint_b", Color(0.36, 0.44, 0.26))
+		material.set_shader_parameter(&"tint_a", Color(0.95, 0.95, 0.9))
+		material.set_shader_parameter(&"tint_b", Color(0.75, 0.8, 0.7))
 	var mesh := _crossed_quads(Vector2(0.42, 0.3))
 	mesh.surface_set_material(0, material)
 	var multimesh := MultiMesh.new()
@@ -473,6 +481,67 @@ func _build_grass() -> void:
 	grass.multimesh = multimesh
 	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grass)
+	if ToonMaterials.soft_world and terrain != null:
+		_build_shore(area, no_grass)
+
+
+## The soft style's banks (D117): tall reeds in clumps where the land meets the water, and mossy stones half in it.
+func _build_shore(area: Rect2, no_grass: Array[Rect2]) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 17
+	var reeds: Array[Transform3D] = []
+	var stones: Array[Transform3D] = []
+	var tries: int = 0
+	while (reeds.size() < 2600 or stones.size() < 500) and tries < 200000:
+		tries += 1
+		var p := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
+		var y: float = terrain.height(p.x, p.y)
+		if y < WATER_LEVEL - 0.12 or y > WATER_LEVEL + 0.4 or no_grass.any(func(r: Rect2) -> bool: return r.has_point(p)):
+			continue
+		if rng.randf() < 0.82 and reeds.size() < 2600:
+			for k: int in rng.randi_range(2, 5):  # (a clump)
+				var q: Vector2 = p + Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.35, 0.35))
+				var sc: float = rng.randf_range(0.8, 1.4)
+				var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(1.6, 2.6), sc))
+				reeds.append(Transform3D(basis, Vector3(q.x, maxf(terrain.height(q.x, q.y), WATER_LEVEL - 0.05), q.y)))
+		elif stones.size() < 500:
+			var sc: float = rng.randf_range(0.18, 0.45)
+			var basis := Basis(Vector3(rng.randf(), 1.0, rng.randf()).normalized(), rng.randf() * TAU).scaled(Vector3(sc * 1.4, sc * 0.6, sc))
+			stones.append(Transform3D(basis, Vector3(p.x, y - sc * 0.15, p.y)))
+	var reed_mat := ShaderMaterial.new()
+	reed_mat.shader = GRASS_SHADER
+	reed_mat.set_shader_parameter(&"tuft", load(GRASS_TUFT.replace(".png", "_soft.png")))
+	reed_mat.set_shader_parameter(&"tint_a", Color(0.66, 0.66, 0.5))
+	reed_mat.set_shader_parameter(&"tint_b", Color(0.48, 0.55, 0.4))
+	var reed_mesh := _crossed_quads(Vector2(0.5, 0.55))
+	reed_mesh.surface_set_material(0, reed_mat)
+	_multimesh("Reeds", reed_mesh, reeds, false)
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radial_segments = 10
+	stone_mesh.rings = 6
+	var stone_mat := ToonMaterials.material_for(ToonMaterials.parse("StoneBank"), _plain_source(Color(0.46, 0.46, 0.40)))
+	stone_mesh.material = stone_mat
+	_multimesh("BankStones", stone_mesh, stones, true)
+
+
+static func _plain_source(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	return m
+
+
+func _multimesh(node_name: String, mesh: Mesh, at: Array[Transform3D], shadows: bool) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = at.size()
+	for i: int in at.size():
+		mm.set_instance_transform(i, at[i])
+	var node := MultiMeshInstance3D.new()
+	node.name = node_name
+	node.multimesh = mm
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
 
 
 ## Two quads crossed at 90°, standing on the ground (UV y = 0 at the top).

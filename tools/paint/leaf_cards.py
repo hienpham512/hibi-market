@@ -280,11 +280,74 @@ def bamboo_soft(seed=31):
     print("wrote bamboo_a_soft")
 
 
+def _coloured(name, size, draw):
+    S = size * 2
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    draw(ImageDraw.Draw(img), S)
+    img.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
+    print("wrote", name)
+
+
+def grass_soft(seed=41):
+    """A tuft of many thin blades, dark at the foot and sunlit at the tips (D117)."""
+    rnd = random.Random(seed)
+
+    def draw(d, S):
+        for i in range(70):
+            x0 = S / 2 + rnd.gauss(0, S * 0.09)
+            lean = rnd.uniform(-0.45, 0.45)
+            h = S * rnd.uniform(0.45, 0.9)
+            w = S * rnd.uniform(0.012, 0.022)
+            tone = rnd.random()
+            base = (int(46 + 20 * tone), int(70 + 24 * tone), int(30 + 10 * tone), 255)
+            tip = (int(120 + 50 * tone), int(150 + 40 * tone), int(60 + 20 * tone), 255)
+            steps = 6
+            for k in range(steps):
+                t0, t1 = k / steps, (k + 1) / steps
+                y0, y1 = S - t0 * h, S - t1 * h
+                xa = x0 + lean * h * t0 ** 1.6
+                xb = x0 + lean * h * t1 ** 1.6
+                wa, wb = w * (1 - t0), w * (1 - t1)
+                col = tuple(int(base[c] + (tip[c] - base[c]) * t1) for c in range(3)) + (255,)
+                d.polygon([(xa - wa, y0), (xa + wa, y0), (xb + wb, y1), (xb - wb, y1)], fill=col)
+    _coloured("grass_tuft_soft", 256, draw)
+
+
+def flower_bush_soft(name, seed, petals, floret=0.018, count=120):
+    """A bush of small leaves under many small florets (hydrangea and azalea, D117)."""
+    rnd = random.Random(seed)
+
+    def draw(d, S):
+        radius = _ragged_radius(rnd)
+        for i in range(380):
+            a = rnd.uniform(0, 2 * math.pi)
+            r = 0.4 * radius(a) * math.sqrt(rnd.random())
+            x, y = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.9
+            L = S * rnd.uniform(0.04, 0.065)
+            g = rnd.uniform(0.7, 1.15) * (0.75 + 0.4 * (1 - y / S))
+            d.polygon(leaf_poly(x, y, L, L * 0.5, rnd.uniform(0, 6.3), 8), fill=(int(52 * g), int(88 * g), int(42 * g), 255))
+        for i in range(count):
+            a = rnd.uniform(0, 2 * math.pi)
+            r = 0.34 * radius(a) * math.sqrt(rnd.random())
+            cx, cy = S / 2 + math.cos(a) * r * S, S / 2 + math.sin(a) * r * S * 0.9 - S * 0.03
+            base = rnd.choice(petals)
+            for k in range(rnd.randint(5, 9)):  # (a head of tiny florets)
+                fx, fy = cx + rnd.gauss(0, S * 0.018), cy + rnd.gauss(0, S * 0.016)
+                fr = S * floret * rnd.uniform(0.7, 1.2)
+                v = rnd.uniform(0.8, 1.1) * (0.85 + 0.3 * (1 - fy / S))
+                d.ellipse((fx - fr, fy - fr, fx + fr, fy + fr), fill=tuple(min(255, int(c * v)) for c in base) + (255,))
+    _coloured(name, 512, draw)
+
+
 def soft_cards():
     """The soft style's cards (D116): used instead of the painted ones when ToonMaterials.soft_world is on."""
     _fine_clump("leafclump_a_soft", 21, 700, (0.045, 0.07))
     _fine_clump("blossomclump_a_soft", 22, 260, (0.04, 0.06), blossoms=110)
     bamboo_soft()
+    grass_soft()
+    flower_bush_soft("hydrangea_a_soft", 51, [(120, 140, 214), (150, 130, 210), (104, 150, 220)], count=65)
+    flower_bush_soft("hydrangea_b_soft", 52, [(220, 150, 190), (200, 130, 186), (232, 176, 206)], count=65)
+    flower_bush_soft("azalea_a_soft", 53, [(226, 96, 128), (240, 130, 150), (214, 80, 112)], floret=0.022, count=55)
 
 
 if __name__ == "__main__":

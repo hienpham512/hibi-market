@@ -1430,3 +1430,26 @@ the quality and feel target only; the designs stay our own (D24).
 
 Screenshots: `docs/screenshots/soft_style/plants/`; before/after in `compare/` (plants_*, market_night,
 farm_fields).
+
+## D117 — Hanging shop signs; the ground, water, banks, flowers and grass in the soft style (9 Dec)
+The owner: "remove the banner on top, just a banner like a real ancient Japanese store; the ground, water, river,
+bridge, flowers, grasses also need to be redrawn to match the reference."
+- **Shop signs:** the sign on posts above the roof (D88) is now a kakekanban. It's a board with its picture (kanji
+  only in Japanese) under a little roof, hanging on two cords from under the front eave, to one side of the way in,
+  at about half the old size. Shops with their own hanging sign (the open-front models) get none. The stall markers
+  now sit above the building's real height.
+- **Water** (`water.gdshader`, `soft`): deep green-teal by depth with soft fades instead of bands, and real ripples (a
+  moving normal). Sharp glints of lantern and sun light on the ripples, the sky mirrored at grazing angles, only a
+  thin soft edge at the shore (no painted foam rings), less see-through. At night it settles to a deep green-black.
+- **Banks** (`LookDev._build_shore`): clumps of tall reeds along every waterline and mossy stones half in the
+  water. They are MultiMeshes, about 2,600 reeds and 500 stones.
+- **Paths:** every kind has a soft version. Gravel is small stones packed in dark earth, slabs are worn with mossy
+  joints, and packed earth has a scatter of pebbles (stone and cobbles were done in D115).
+- **Grass and flowers:**
+  - `grass_tuft_soft`: about 70 thin blades, dark at the foot and sunlit at the tips. It's used for the field grass
+    and the reeds.
+  - `hydrangea_a/b_soft` and `azalea_a_soft`: small leaves under heads of tiny florets. All are made by
+    `tools/paint/leaf_cards.py --soft`.
+- **Bridge:** it picks up the soft materials (wood grain, real light) with no model change.
+
+Screenshots: `docs/screenshots/soft_style/ground_water/`.

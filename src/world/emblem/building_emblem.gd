@@ -64,7 +64,7 @@ static func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
 	m.roughness = 1.0
-	m.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+	m.diffuse_mode = BaseMaterial3D.DIFFUSE_BURLEY if ToonMaterials.soft_world else BaseMaterial3D.DIFFUSE_TOON
 	m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	return m
 
@@ -81,10 +81,7 @@ static func _box(size: Vector3, at: Vector3, c: Color) -> MeshInstance3D:
 
 func _build(icon: Texture2D, kanji: String) -> void:
 	_phase = randf() * TAU
-	for x: float in [-0.42, 0.42]:  # (two thin posts down to the roof)
-		add_child(_box(Vector3(0.06, 0.7, 0.06), Vector3(x, 0.35, 0), WOOD_DARK))
-	_sway = Node3D.new()
-	_sway.position = Vector3(0, 0.62, 0)
+	_sway = Node3D.new()  # (D117: a kakekanban hanging from the eave on two cords, not a sign on posts over the roof)
 	add_child(_sway)
 	var h: float = 1.25 if icon != null else 0.9
 	_sway.add_child(_box(Vector3(1.0, h, 0.09), Vector3(0, h / 2.0, 0), WOOD))  # (the board)
@@ -135,9 +132,14 @@ func _build(icon: Texture2D, kanji: String) -> void:
 
 	for x: float in [-0.44, 0.44]:  # (red tassels at the foot)
 		_sway.add_child(_box(Vector3(0.05, 0.2, 0.05), Vector3(x, -0.1, 0.02), TASSEL))
+	var drop: float = h + 0.26 + 0.34  # (everything hangs below the pivot: the cords' top)
+	for c: Node in _sway.get_children():
+		(c as Node3D).position.y -= drop
+	for x: float in [-0.34, 0.34]:  # (the two cords up to the eave)
+		_sway.add_child(_box(Vector3(0.025, 0.36, 0.025), Vector3(x, -0.18, 0), WOOD_DARK))
 
 
-## Over a building: on its roof's top, toward its front, sized to its width.
+## On a building's front, hanging from under its eave to one side of the way in (an old shop's kakekanban, D117).
 func fit_to(model: Node3D) -> void:
 	var box := AABB()
 	var first: bool = true
@@ -152,9 +154,10 @@ func fit_to(model: Node3D) -> void:
 		first = false
 	if first:
 		return
-	var s: float = clampf(box.size.x / 2.6, 1.0, 1.4)  # (readable from the game's camera, like Hay Day's signs; smaller over the D111 roofs)
+	var s: float = clampf(box.size.x / 6.0, 0.45, 0.6)  # (a shop sign's size: readable, never over the roof)
 	scale = Vector3.ONE * s
-	position = Vector3(box.get_center().x, box.end.y - 0.15 * s, box.get_center().z + box.size.z * 0.18)
+	var top: float = minf(box.position.y + 2.35, box.position.y + box.size.y * 0.62)  # (just under a ground-floor eave)
+	position = Vector3(box.get_center().x - box.size.x * 0.3, top, box.end.z - box.size.z * 0.12)
 
 
 static func _relative(root: Node3D, n: Node3D) -> Transform3D:

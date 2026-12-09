@@ -2265,10 +2265,9 @@ func _process(delta: float) -> void:
 				continue
 			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
 			if node != null:  # (an empty shelf: a small glowing shop line over the signboard, with a red 0)
-				var top: float = 3.8
-				var emblem := node.get_node_or_null("Emblem") as Node3D
-				if emblem != null:
-					top = emblem.position.y + 2.5 * emblem.scale.y
+				if not node.has_meta(&"marker_top"):  # (over the roof: the sign hangs at the front now, D117)
+					node.set_meta(&"marker_top", maxf(3.8, PlaceBase._size_of(node).y + 0.5))
+				var top: float = float(node.get_meta(&"marker_top"))
 				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
 				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(_planned_total(slot))))
 				if node.get_node_or_null("StallDressing") == null:  # (lanterns and a menu board: D109)

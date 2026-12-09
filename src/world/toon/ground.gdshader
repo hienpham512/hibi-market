@@ -101,6 +101,26 @@ vec3 paving(int kind, vec2 p, vec3 earth_colour) {
 		}
 		return mix(cobble, earth_colour * 0.8, gap);
 	}
+	if (kind == 4 && soft) {  // (gravel: small grey stones packed in dark earth)
+		vec3 c = cells(p * 9.0);
+		float pebble = smoothstep(0.36, 0.2, c.x);
+		vec3 g = mix(vec3(0.30, 0.27, 0.22), vec3(0.50, 0.48, 0.44), c.z);
+		return mix(vec3(0.27, 0.24, 0.19), g * (0.8 + 0.2 * smoothstep(0.35, 0.1, c.x)), pebble);
+	}
+	if (kind == 5 && soft) {  // (big stone slabs, worn and mossy at the joints)
+		vec2 b = p;
+		b.x += step(1.0, mod(floor(b.y), 2.0)) * 0.5;
+		vec2 f = fract(b);
+		float joint = 1.0 - smoothstep(0.0, 0.06, min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)));
+		vec3 slab = mix(vec3(0.42, 0.41, 0.38), vec3(0.54, 0.52, 0.47), hash31(vec3(floor(b), 5.0))) * (0.85 + 0.2 * fbm(vec3(p * 5.0, 1.0)));
+		slab *= 0.8 + 0.2 * smoothstep(0.0, 0.2, min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)));
+		return mix(slab, vec3(0.24, 0.30, 0.18), joint);
+	}
+	if (kind == 0 && soft) {  // (packed earth with a scatter of pebbles)
+		vec3 c = cells(p * 6.0);
+		float pebble = smoothstep(0.16, 0.08, c.x) * step(0.55, c.z);
+		return mix(earth_colour, vec3(0.50, 0.48, 0.44) * (0.8 + 0.3 * c.z), pebble);
+	}
 	if (kind == 4) {
 		vec3 c = cells(p * 7.0);
 		float pebble = smoothstep(0.32, 0.18, c.x);

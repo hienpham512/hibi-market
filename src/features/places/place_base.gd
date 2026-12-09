@@ -191,7 +191,7 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	if model != null:  # (its own iconic sign over the roof: D88)
-		var emblem: BuildingEmblem = null if (ToonMaterials.soft_world and model.has_meta(&"own_sign")) else BuildingEmblem.for_slot(slot, game)
+		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
 			emblem.name = "Emblem"
 			model.add_child(emblem)
