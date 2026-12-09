@@ -1780,3 +1780,32 @@ Hibi Town has two fruit trees and two berry bushes, planted anywhere (its `farm_
   every 10. Each picking gives 4 to 5 fruit.
 - Saplings for all five come from Tama's farm store and appear on the tool bar.
 - Screenshot: `docs/screenshots/hibi_farm/trees_and_bushes.png`.
+
+## D138 — Hibi Town's crop art; no floating ready icon; more shade and shadow (9 Dec)
+The owner: "for crops use the same art as Hibi Town; what is missing, generate in the same style; remove the floating
+icon when a crop is ready", then "add more shade and shadow, make it look more realistic".
+- **The painter:** `tools/paint/crops/` is a copy of Hibi Town's `tools/art_pass_3/paint_crops.py`, `paint_lib.py`
+  and `paint_pets_vector.py`. Hibi Town itself is read, never changed.
+  - Its style: chibi Ghibli plants with soft round shapes, flat warm colours and a thin outline in each colour's
+    darker tone. Each crop has four stages (sprout, young, growing, ripe) in a 32 × 48 frame (32 × 64 for tall
+    crops), painted at 8×.
+  - Hibi Town's wheat and strawberry are painted as they are.
+  - Ours are added in the same hand:
+    - **Daikon:** a white shoulder out of the soil under upright leaves.
+    - **Cabbage:** open outer leaves round a pale layered head.
+    - **Soybeans:** trefoils, lilac flowers, fuzzy pods.
+    - **Tea:** a clipped round bush with a bright first flush.
+    - **Azuki:** yellow flowers, brown pods and red beans.
+    - **Sweet potato:** heart leaves on vines, purple tubers.
+    - **Sesame:** tall, with pale bell flowers, then pods.
+    - **Kabocha:** Hibi Town's pumpkin vine with a squat dark green striped squash.
+  - Pictures: `assets/textures/crops/<crop>_<0..3>.png`.
+- **More shade (the paintings):** each piece's shade is deeper (0.72, was 0.84). A light pass lights each plant from
+  above (top brighter, foot darker) and pools its own shade just above the soil.
+- **On the field:** each plot holds four painted plants (2 × 2, 1.75 m frames) that stand upright facing the camera.
+  - They take the world's light and cast real shadows; the stage is chosen from the growth (0 / 1 / 2 / ripe).
+  - Rice in the paddies keeps its 3D stages.
+- **No floating icon** over a ripe crop: the ripe art shows it.
+- **More shadow (the world):** in the rich look by day the sun is 12% stronger (shadow opacity 1) and the shade's
+  fill light 22% weaker. SSAO is deeper (intensity 2.1, power 1.6).
+- Screenshots: `docs/screenshots/hibi_farm/crops_hibi_art.png`, `crop_paintings_sheet.jpg`, `deeper_shadows.png`.

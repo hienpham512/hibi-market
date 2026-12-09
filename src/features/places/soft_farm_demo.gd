@@ -71,6 +71,10 @@ func run(on: Places, to_folder: String) -> void:
 		await _view(farm, Vector3(-22, 0, -4.5), 0.3, 0)
 		await _wait(1.5)
 		await _shot("k_tool_bar_bare_soil")
+		places.hud.visible = false
+		await _view(farm, Vector3(-26, 0, -6), 0.12, 0)
+		await _wait(1.2)
+		await _shot("k_crops_close")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)

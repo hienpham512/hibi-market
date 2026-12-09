@@ -108,6 +108,11 @@ func add_lantern(at: Vector3, colour: Color = Color(1.0, 0.64, 0.36), energy: fl
 	return light
 
 
+## D138: by day in the rich look the sun is a little stronger and the shade's fill light weaker (deeper shadows).
+const RICH_DAY_SUN: float = 1.12
+const RICH_DAY_AMBIENT: float = 0.78
+
+
 func apply_now() -> void:
 	current = LightingPreset.at(presets, hour())
 	apply(current)
@@ -118,12 +123,17 @@ func apply(look: LightingPreset) -> void:
 	if sun != null:
 		sun.light_color = (look.sun_color * season_tint).lerp(RICH_NIGHT_MOON_COLOUR, night)
 		sun.light_energy = look.sun_energy * lerpf(1.0, mood_brightness, 0.8) * lerpf(1.0, RICH_NIGHT_MOON, night)
+		if rich:  # (D138, the owner: "more shade and shadow": a stronger sun by day, so shadows read deeper)
+			sun.light_energy *= lerpf(RICH_DAY_SUN, 1.0, night)
+			sun.shadow_opacity = 1.0
 		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
 		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
 	if environment != null and environment.environment != null:
 		var env: Environment = environment.environment
 		env.ambient_light_color = (look.ambient_color * season_tint).lerp(RICH_NIGHT_AMBIENT, RICH_NIGHT_AMBIENT_MIX * night)
 		env.ambient_light_energy = look.ambient_energy * lerpf(1.0, RICH_NIGHT_AMBIENT_ENERGY, night)
+		if rich:  # (and less fill light in the shade by day: more contrast, a more real light)
+			env.ambient_light_energy *= lerpf(RICH_DAY_AMBIENT, 1.0, night)
 		if rich:  # (bloom: lanterns and shoji glow softly at dusk and night)
 			env.glow_intensity = lerpf(0.5, 0.8, night)
 			env.glow_bloom = lerpf(0.02, 0.05, night)

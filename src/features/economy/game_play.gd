@@ -2411,10 +2411,7 @@ func _process(delta: float) -> void:
 			_grow_cards(node, -1.0)  # (the plot's own placeholder cards stay hidden: the crop's art shows instead)
 			_grow_crop(node, String(game.fields[field_key(i)].crop) if g >= 0.0 and game.fields.has(field_key(i)) else "", g,
 				piece.kind == PlacePiece.Kind.PADDY)
-			var ready_icon := ""
-			if g >= 1.0:  # (ready: the crop's picture bounces over the field; nothing over empty or growing fields)
-				ready_icon = String(game.fields[field_key(i)].crop)
-			_marker(node, ready_icon, 1.3, "", false, true)
+			_marker(node, "", 1.3, "", false, true)  # (D138, the owner: no floating icon over a ripe crop: its art shows it)
 		for slot: BuildingSlot in p.layout.buildings:
 			var node: Node3D = p.building_nodes.get(slot.id) as Node3D
 			if node == null:
@@ -2538,7 +2535,79 @@ var _crop_shown: Dictionary = {}  # field node -> [key, instance]
 const CROP_ON_SMALL_PLOT: Vector3 = Vector3(0.62, 0.72, 0.72)
 
 
+## D138, Hibi Town's crop art: each field plot holds four plants painted in its style (tools/paint/crops), standing up to
+## face the camera, lit by the world's light and casting their own shadows, in its four stages.
+const CROP_ART: String = "res://assets/textures/crops/"
+const CROP_SPOTS: Array[Vector2] = [Vector2(-0.45, -0.3), Vector2(0.45, -0.32), Vector2(-0.43, 0.3), Vector2(0.47, 0.28)]
+const CROP_PLANT_HEIGHT: float = 1.75  # (metres for a normal frame; tall crops are 4/3 of it)
+var _crop_tex: Dictionary = {}
+
+
+static func crop_stage(g: float) -> int:
+	return 0 if g < 0.25 else (1 if g < 0.6 else (2 if g < 1.0 else 3))
+
+
+func _crop_texture(crop: String, stage: int) -> Texture2D:
+	var path: String = "%s%s_%d.png" % [CROP_ART, crop, stage]
+	if not _crop_tex.has(path):
+		_crop_tex[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _crop_tex[path]
+
+
+## The plot's painted plants (made once, their picture swapped as the crop grows); false if the crop has no art.
+func _grow_painted(node: Node3D, crop: String, g: float) -> bool:
+	var holder := node.get_node_or_null("Plants") as Node3D
+	if crop.is_empty() or g < 0.0:
+		if holder != null:
+			holder.visible = false
+		return true
+	var stage: int = crop_stage(g)
+	var tex: Texture2D = _crop_texture(crop, stage)
+	if tex == null:
+		if holder != null:
+			holder.visible = false
+		return false
+	var key: String = "%s_%d" % [crop, stage]
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Plants"
+		node.add_child(holder)
+		for i: int in CROP_SPOTS.size():
+			var sp := Sprite3D.new()
+			sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			sp.shaded = true
+			sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+			sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			var at: Vector2 = CROP_SPOTS[i] + Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04))
+			sp.position = Vector3(at.x, 0.17, at.y)
+			sp.flip_h = i % 2 == 1
+			sp.modulate = Color(1.12, 1.12, 1.08)  # (lit like the soil beside it: an upright card catches less sun)
+			holder.add_child(sp)
+	holder.visible = true
+	if String(holder.get_meta(&"shown", "")) == key:
+		return true
+	var grew: bool = not String(holder.get_meta(&"shown", "")).is_empty()
+	holder.set_meta(&"shown", key)
+	var tall: bool = tex.get_height() > tex.get_width() * 1.75
+	for c: Node in holder.get_children():
+		var sp := c as Sprite3D
+		sp.texture = tex
+		sp.pixel_size = CROP_PLANT_HEIGHT * (4.0 / 3.0 if tall else 1.0) / float(tex.get_height())
+		sp.offset = Vector2(0, tex.get_height() * 0.5 - tex.get_height() * (4.0 / (64.0 if tall else 48.0)))  # (its soil line on the bed)
+	if grew:  # (a new stage: it pops up a little)
+		holder.scale = Vector3(1, 0.6, 1)
+		create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(holder, ^"scale", Vector3.ONE, 0.45)
+	return true
+
+
 func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
+	if not paddy and _grow_painted(node, crop, g):  # (D138: painted plants; a crop without art keeps its 3D stages)
+		var old: Array = _crop_shown.get(node, ["", null])
+		if old[1] != null and is_instance_valid(old[1]):
+			(old[1] as Node3D).queue_free()
+		_crop_shown.erase(node)
+		return
 	var key: String = ""
 	if not crop.is_empty() and g >= 0.0:
 		var stage: int = 1 if g < 0.34 else (2 if g < 1.0 else 3)

@@ -102,8 +102,8 @@ static func apply_environment(env: Environment, on: bool) -> void:
 	env.ssil_sharpness = 0.9
 	env.ssil_normal_rejection = 1.0
 	env.ssao_radius = 0.9 if on else 0.6
-	env.ssao_intensity = 1.6 if on else 1.2
-	env.ssao_power = 1.4 if on else 1.5
+	env.ssao_intensity = 2.1 if on else 1.2  # (D138: deeper contact shade in corners and under eaves)
+	env.ssao_power = 1.6 if on else 1.5
 	env.ssao_detail = 0.6
 	env.ssao_light_affect = 0.15 if on else 0.0
 	env.glow_enabled = true
