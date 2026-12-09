@@ -651,11 +651,29 @@ def farm_farmhouse():
     for x in [-w / 2 + i * w / 5 for i in range(6)]:
         k.box("EngawaPost", (0.1, 0.1, z0 + 0.1), (x, -hd - 0.82, (z0 + 0.1) / 2), kt.dark, bevel=0.012, segments=1)
     k.box("Step", (0.7, 0.4, 0.16), (0.3, -hd - 1.05, 0.08), k.mat("StoneStep", STONE), bevel=0.04, segments=1)
-    # the thatched roof: thick, steep, deep eaves; a smoke vent on the ridge
+    # the thatched roof, raised over a dark board band (D121: a kominka's layered roofs), a smoke vent on the ridge
     top = z0 + wall
-    straw_roof(kt, "Roof", w, d, 1.7, (0, 0, top), overhang=0.75, thickness=0.42)
-    k.box("Vent", (0.7, 0.5, 0.35), (0, 0, top + 1.95), kt.charred, bevel=0.03, segments=1)
-    k.prism("VentRoof", [(-0.4, 0.0), (0.4, 0.0), (0.0, 0.22)], 0.9, (0, 0, top + 2.12), kt.straw[0], bevel=0.02)
+    lift = 0.6
+    k.box("RoofBand", (w - 0.1, d - 0.1, lift), (0, 0, top + lift / 2), kt.charred, bevel=0.02, segments=1)
+    straw_roof(kt, "Roof", w, d, 1.7, (0, 0, top + lift), overhang=0.6, thickness=0.42)
+    k.box("Vent", (0.7, 0.5, 0.35), (0, 0, top + lift + 1.95), kt.charred, bevel=0.03, segments=1)
+    k.prism("VentRoof", [(-0.4, 0.0), (0.4, 0.0), (0.0, 0.22)], 0.9, (0, 0, top + lift + 2.12), kt.straw[0], bevel=0.02)
+    # a tiled skirt roof (hisashi) over the veranda, on posts at its edge
+    pent_roof(kt, "Hisashi", w + 0.5, -hd + 0.02, top + 0.4, 1.05, 0.5, kt.rnd, material=k.mat("TileSlate", (0.42, 0.46, 0.54)))
+    for x in [-w / 2 + 0.1 + i * (w - 0.2) / 4 for i in range(5)]:
+        post(kt, x, -hd - 0.82, z0 + 0.12, top - 0.05, size=0.1)
+    for x in (-w / 2 + 0.9, 0.0, w / 2 - 0.9):  # (paper lanterns under the hisashi)
+        lantern(kt, "Lantern", (x, -hd - 0.72, top - 0.55), scale=0.8, paper=kt.paper_white, cord=0.18)
+    # life on the veranda: baskets of the harvest, straw bundles, potted plants, sandals at the step
+    for i, kind in enumerate(("daikon", "cabbage", "sweet_potato")):
+        basket(kt, kind, (-w / 2 + 0.7 + i * 0.55, -hd - 0.45, z0 + 0.16), kt.rnd, r=0.17, h=0.12)
+    for i in range(2):
+        k.blob("StrawBundle", (0.35, 0.22, 0.26), (w / 2 - 0.6 - i * 0.45, -hd - 0.4, z0 + 0.3), kt.straw[i], rot=(0, 0, 0.3 * i), subdiv=1)
+    for x in (-w / 2 - 0.35, w / 2 + 0.35):
+        k.lathe("Pot", [(0.0, 0), (0.14, 0.0), (0.17, 0.24), (0.19, 0.28), (0.0, 0.28)], (x, -hd - 0.9, 0.0), k.mat("Pot", (0.70, 0.42, 0.30)), verts=8)
+        k.blob("PotShrub", (0.4, 0.4, 0.34), (x, -hd - 0.9, 0.46), k.mat("Shrub", (0.36, 0.50, 0.26)), subdiv=1)
+    for dx in (-0.12, 0.12):
+        k.box("Geta", (0.1, 0.22, 0.04), (0.3 + dx, -hd - 1.05, 0.18), kt.dark, bevel=0.01, segments=1)
     # dried persimmons hanging at the front right corner
     for i in range(3):
         x = hw - 0.25 - i * 0.22

@@ -113,6 +113,11 @@ func _change(kind: int, heavy: bool) -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.vertex_color_use_as_albedo = true
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# (D121: nothing falls right in front of the lens: flakes, drops and petals fade out within a few metres of the
+	# camera, so they never cover the view as big blurry discs)
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	mat.distance_fade_min_distance = 4.0
+	mat.distance_fade_max_distance = 9.0
 	match kind:
 		Kind.RAIN:
 			pm.direction = Vector3(0.15, -1, 0)
@@ -132,7 +137,7 @@ func _change(kind: int, heavy: bool) -> void:
 			pm.color = Color(1, 1, 1, 0.9)
 			pm.scale_min = 0.7
 			pm.scale_max = 1.3
-			mesh.size = Vector2(0.38, 0.38)
+			mesh.size = Vector2(0.2, 0.2)
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 			mat.albedo_texture = _dot_texture()
 		_:  # petals and leaves: drifting, turning

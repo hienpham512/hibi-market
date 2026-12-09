@@ -1522,3 +1522,15 @@ What changed:
 The frame rate couldn't be compared fairly: the owner was running the game from the editor during the measurements.
 The large white discs in the night street pictures are the winter snowfall (the real date), present before and
 after.
+
+## D121 — The farmhouse's layered roofs and veranda; no weather in front of the lens (9 Dec)
+- **Farmhouse** (`world_objects.farm_farmhouse`), like a real kominka:
+  - the thatch is raised over a dark board band;
+  - a tiled skirt roof (hisashi) runs over the veranda on a row of posts, with three white paper lanterns under it;
+  - the veranda carries baskets of daikon, cabbage and sweet potato, straw bundles, potted shrubs at its ends, and
+    geta by the step.
+  - It's now 14,300 triangles (was 9,800).
+- **Weather:** snowflakes, raindrops, petals and leaves fade out within 4–9 m of the camera. Snowflakes are half
+  the size. In the soft-style pictures, flakes passing right in front of the lens had shown as big white discs.
+
+Screenshots: `docs/screenshots/soft_style/farmhouse/` (before, after).
