@@ -2001,3 +2001,11 @@ The owner: "every other crop has too much leaf, so it can't show what it is; red
 - **Strawberry:** fewer leaves, nine bigger berries.
 - About 1,100 triangles a plant on average.
 - Screenshots: `docs/screenshots/hibi_farm/crops_iconic.png`, `crops_refs_four.jpg`, `tea_bush.png`.
+
+## D153 — Sturdier sesame; the paddies' rice in the new style (9 Dec)
+- **Sesame:** three sturdy stems in a little clump, a long leaf low on each, pink-white bells, then fat ribbed pods
+  crowded up the stems.
+- **Rice** (`crop_plants.py` `rice`): a tuft of long thin blades. Then grain heads on stalks, green, then golden and
+  drooping when ripe.
+  - Each paddy shows 12 clumps in 3 rows (`GamePlay.PADDY_SPOTS`, 1.5×) in place of the old whole-paddy rice model.
+- Screenshots: `docs/screenshots/hibi_farm/paddy_rice.png`, `crops_close_all.png`.

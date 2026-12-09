@@ -1,3 +1,20 @@
+> **9 Dec, late (D138–D153; the owner's art references, all mood only in `art_source/ref/mood/d142/`, not
+> committed):** on `feature/d123-factories`. Nothing merged or pushed.
+> - **Crops (D138–D141, D144, D146, D149–D153):** 3D plants (`tools/blender/crop_plants.py`, one mesh a plant, light
+>   painted in).
+>   - Shaped after the owner's crop references and Hibi Town's four stages.
+>   - The produce shows first: two big plants a plot, fresh greens with a crisp midrib fold.
+>   - Ripe crops twinkle like Hibi Town's (`src/world/farm/ripe_sparkle.gd`). The paddies' rice is in the same style.
+>   - The kabocha is an orange pumpkin now.
+> - **Trees (D142):** two-tone clumps, lit like the owner's tree reference.
+> - **Shops (D143):** giant smiling food mascots on the roofs, nobori banners, menu boards, stools, crates.
+> - **Goods (D145):** smooth glossy toy-like pictures, like the owner's goods reference.
+> - **Temple (D148):** the old temple, with a red roof (the owner preferred it to D147's new hall). Smaller snow.
+>
+> Tests: 237 pass (the one failure is the owner's character models).
+> Open: shrine and bell-tower dressing only if the owner asks (they preferred the old temple), and the goods'
+> persimmon and kabocha smoothing.
+
 > **9 Dec, night (D135–D137, "keep mirroring Hibi Town's farm, even plots, crops, trees"):** on
 > `feature/d123-factories`. Nothing merged or pushed.
 > - **The field (D135):** Hibi Town's 50 small plots, 10 × 5. 13 are open, then land pieces of 6/6/5/10/10 at

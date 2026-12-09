@@ -432,25 +432,28 @@ def sweet_potato(st, rnd):
 
 
 def sesame(st, rnd):
-    """Sesame (D152): a slim upright plant, a few long leaves at its foot, pale bell flowers up its stem, then big
-    upright four-ribbed pods along it."""
+    """Sesame (D153): three sturdy upright stems in a little clump, a few long leaves low down, pale pink-white bell
+    flowers up the stems, then fat four-ribbed pods crowded along them, plump at the top."""
     if st == 0:
         return sprout(rnd)
-    h = (0.18, 0.36, 0.42)[st - 1]
-    stem("SesameStem", (0, 0, 0.0), (0.0, 0.0, h), 0.012, 0.008)
-    for j in range(4):
-        yaw = j * math.tau / 4 + 0.4
-        leaf(f"SesameLeaf{j}", (0, 0, 0.03 + 0.03 * (j % 2)), yaw, 1.15, 0.12, 0.045, GREENS[j % 3], bend=0.5)
-    if st >= 2:
-        for j in range(6):
-            z = h * (0.45 + 0.09 * j)
-            a = j * 2.2
-            p = (math.cos(a) * 0.03, math.sin(a) * 0.03, z)
-            if st == 2:
-                fruit(f"Bell{j}", p, 0.03, rgb(250, 232, 240), 1.3)
-            else:
-                o = k.blob(f"Pod{j}", (0.036, 0.036, 0.09), p, _mat(), rot=(0.25, 0, a), subdiv=2)
-                part(o, rgb(176, 196, 106))
+    h = (0.18, 0.32, 0.36)[st - 1]
+    for si in range(3):
+        a = si * math.tau / 3 + 0.5
+        foot = (math.cos(a) * 0.025, math.sin(a) * 0.025, 0.0)
+        top = (math.cos(a) * 0.05, math.sin(a) * 0.05, h * (1.0 - 0.1 * si))
+        stem(f"SesameStem{si}", foot, top, 0.014, 0.01, rgb(120, 164, 74))
+        leaf(f"SesameLeaf{si}", (foot[0], foot[1], 0.05), a, 1.1, 0.11, 0.05, GREENS[si % 3], bend=0.5)
+        if st >= 2:
+            for j in range(4):
+                t = 0.45 + 0.16 * j
+                p = (foot[0] + (top[0] - foot[0]) * t, foot[1] + (top[1] - foot[1]) * t, top[2] * t)
+                ang = a + j * 1.6
+                out = (p[0] + math.cos(ang) * 0.02, p[1] + math.sin(ang) * 0.02, p[2])
+                if st == 2:
+                    fruit(f"Bell{si}_{j}", out, 0.03, rgb(252, 226, 236), 1.35)
+                else:
+                    o = k.blob(f"Pod{si}_{j}", (0.042, 0.042, 0.1), out, _mat(), rot=(0.2, 0, ang), subdiv=2)
+                    part(o, rgb(184, 202, 110))
 
 
 def _squash(name, r, colour, ribs=10):
@@ -525,8 +528,33 @@ def kabocha(st, rnd):
         prev = pnt
 
 
+def rice(st, rnd):
+    """A rice clump for the paddies (D153): a tuft of long thin blades from the water; ripe, golden with plump
+    drooping grain heads."""
+    if st == 0:
+        for i in range(4):
+            leaf(f"RiceShoot{i}", (0, 0, 0.0), i * math.tau / 4, 0.35, 0.08, 0.016, G_FRONT, bend=0.4, round_tip=0.1)
+        return
+    h = (0.16, 0.26, 0.3)[st - 1]
+    ripe = st == 3
+    blade = rgb(212, 188, 84) if ripe else (G_MID if st == 2 else G_FRONT)
+    for i in range(7):
+        a = i * math.tau / 7 + rnd.uniform(-0.2, 0.2)
+        leaf(f"RiceBlade{i}", (0, 0, 0.0), a, 0.3 + 0.15 * (i % 2), h * rnd.uniform(0.85, 1.05), 0.022, blade, bend=0.7, fold=0.2, round_tip=0.1)
+    if st >= 2:
+        head = rgb(244, 204, 90) if ripe else rgb(176, 206, 110)
+        for i in range(4):  # grain heads on stalks, drooping as they ripen
+            a = i * math.tau / 4 + 0.3
+            top = Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, h * 1.05))
+            stem(f"RiceStalk{i}", (0, 0, 0.0), tuple(top), 0.005, 0.004, blade)
+            droop = Vector((math.cos(a) * 0.05, math.sin(a) * 0.05, -0.03 if ripe else 0.01))
+            for g in range(4):
+                t = (g + 1) / 4
+                fruit(f"RiceGrain{i}_{g}", tuple(top + droop * t), 0.016, head, 1.3)
+
+
 CROPS = {"daikon": daikon, "cabbage": cabbage, "soybeans": soybeans, "tea_leaves": tea_leaves, "azuki": azuki,
-         "wheat": wheat, "strawberry": strawberry, "sweet_potato": sweet_potato, "sesame": sesame, "kabocha": kabocha}
+         "wheat": wheat, "strawberry": strawberry, "rice": rice, "sweet_potato": sweet_potato, "sesame": sesame, "kabocha": kabocha}
 
 
 # --- the light painted in, one mesh -----------------------------------------------------------------------------------

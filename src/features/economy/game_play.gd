@@ -2568,7 +2568,13 @@ func _crop_scene(crop: String, stage: int) -> PackedScene:
 	return _crop_scenes[path]
 
 
-func _grow_3d(node: Node3D, crop: String, g: float) -> bool:
+## D153: a paddy's rice clumps (3 rows of 4) in the new crops' style.
+const PADDY_SPOTS: Array[Vector2] = [Vector2(-1.05, -0.62), Vector2(-0.35, -0.62), Vector2(0.35, -0.62), Vector2(1.05, -0.62),
+	Vector2(-1.05, 0.0), Vector2(-0.35, 0.0), Vector2(0.35, 0.0), Vector2(1.05, 0.0),
+	Vector2(-1.05, 0.62), Vector2(-0.35, 0.62), Vector2(0.35, 0.62), Vector2(1.05, 0.62)]
+
+
+func _grow_3d(node: Node3D, crop: String, g: float, paddy: bool = false) -> bool:
 	var holder := node.get_node_or_null("Plants3D") as Node3D
 	if crop.is_empty() or g < 0.0:
 		if holder != null:
@@ -2600,12 +2606,13 @@ func _grow_3d(node: Node3D, crop: String, g: float) -> bool:
 	holder.set_meta(&"shown", key)
 	for c: Node in holder.get_children():
 		c.queue_free()
-	for i: int in CROP_SPOTS.size():
+	var spots: Array[Vector2] = PADDY_SPOTS if paddy else CROP_SPOTS
+	for i: int in spots.size():
 		var plant: Node3D = scene.instantiate()
-		var at: Vector2 = CROP_SPOTS[i] + Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04))
-		plant.position = Vector3(at.x, 0.16, at.y)
+		var at: Vector2 = spots[i] + Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04))
+		plant.position = Vector3(at.x, 0.1 if paddy else 0.16, at.y)
 		plant.rotation.y = randf_range(0.0, TAU)
-		plant.scale = Vector3.ONE * CROP_3D_SCALE * randf_range(0.9, 1.08)
+		plant.scale = Vector3.ONE * (1.5 if paddy else CROP_3D_SCALE) * randf_range(0.9, 1.08)
 		holder.add_child(plant)
 		ToonMaterials.apply(plant)
 	if grew:  # (a new stage: it pops up a little)
@@ -2667,6 +2674,12 @@ func _grow_painted(node: Node3D, crop: String, g: float) -> bool:
 
 
 func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
+	if paddy and _grow_3d(node, crop, g, true):  # (D153: the paddies' rice in the new style)
+		var old_p: Array = _crop_shown.get(node, ["", null])
+		if old_p[1] != null and is_instance_valid(old_p[1]):
+			(old_p[1] as Node3D).queue_free()
+		_crop_shown.erase(node)
+		return
 	if not paddy and _grow_painted(node, crop, g):  # (D138: painted plants; a crop without art keeps its 3D stages)
 		var old: Array = _crop_shown.get(node, ["", null])
 		if old[1] != null and is_instance_valid(old[1]):
