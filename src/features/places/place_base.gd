@@ -94,6 +94,8 @@ func _build_props() -> Array[Vector3]:
 				at.origin.y = ground
 		glows.append_array(_place_scene(piece.model, at, "Piece"))
 		piece_nodes.append(get_child(get_child_count() - 1) as Node3D)
+		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
+			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
 	for slot: BuildingSlot in layout.buildings:
 		glows.append_array(_build_building(slot))
 	return glows
@@ -172,6 +174,43 @@ func set_building_level(id: StringName, at_level: int) -> int:
 	return slot.level
 
 
+const CONTACT_SHADER: Shader = preload("res://src/world/lighting/contact_shadow.gdshader")
+const CONTACT_SKIP: Array[String] = ["fence", "bridge", "pier", "boat", "water", "path", "field", "paddy", "railing", "lot_"]
+static var _contact_material: ShaderMaterial
+
+
+## D130: a soft shaded patch of ground under a building or a big prop (not fences, bridges, water things), so it sits
+## in the land. A child of the model: it turns and goes with it.
+func ground_contact(model: Node3D, path: String) -> void:
+	if model == null or model.get_node_or_null("Contact") != null:
+		return
+	var file: String = path.get_file().to_lower()
+	for word: String in CONTACT_SKIP:
+		if file.contains(word):
+			return
+	var box := AABB()
+	var first: bool = true
+	for m: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := m as MeshInstance3D
+		var b: AABB = model.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if first or maxf(box.size.x, box.size.z) < 0.9 or maxf(box.size.x, box.size.z) > 14.0:
+		return
+	if _contact_material == null:
+		_contact_material = ShaderMaterial.new()
+		_contact_material.shader = CONTACT_SHADER
+	var disc := MeshInstance3D.new()
+	disc.name = "Contact"
+	var quad := PlaneMesh.new()
+	quad.size = Vector2(box.size.x * 1.35 + 0.6, box.size.z * 1.35 + 0.6)
+	disc.mesh = quad
+	disc.material_override = _contact_material
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	disc.position = Vector3(box.get_center().x, 0.04, box.get_center().z)
+	model.add_child(disc)
+
+
 ## A model's size (its meshes' bounds, world units).
 static func _size_of(node: Node3D) -> Vector3:
 	var box := AABB()
@@ -190,6 +229,7 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var glows: Array[Vector3] = _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
+	ground_contact(model, "")
 	if model != null:  # (its own iconic sign over the roof: D88)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:

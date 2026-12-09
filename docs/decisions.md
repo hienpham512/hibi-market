@@ -1684,3 +1684,12 @@ The owner: "trees can be planted anywhere, like Hibi Town".
 - **The orchard helper** picks these trees first.
 - The store's note and the toast now say "click open grass".
 - Tests: `test_trees_planted_anywhere`. Screenshot: `docs/screenshots/trees/planted_anywhere.png`.
+
+## D130 — Buildings sit in the ground (9 Dec)
+The owner: "all the art looks separate, not realistic".
+- Every building, and each big prop (decoration, tree, water wheel, gathering spot from 0.9 m to 14 m across), gets a
+  soft shaded patch of ground under it (`PlaceBase.ground_contact`, `contact_shadow.gdshader`).
+  - It is an ellipse 1.35× its footprint, multiplied over the ground in a shaded green-brown, darkest in the middle.
+  - It is a child of the model, so it turns and moves with it.
+  - Fences, bridges, piers, boats, water, paths, fields, paddies, railings and lots are skipped.
+- It works with the SSAO and the trees' and buildings' own mounds and greenery (D124, D126).
