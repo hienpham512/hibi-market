@@ -1907,3 +1907,10 @@ chunky rims, pastel colours, soft shine, a warm key light and a cool fill.
   - A slightly stronger warm key light and a cool fill from the other side.
   - Shop and catalogue pictures keep the world's materials.
 - All 81 goods pictures are re-rendered. Screenshots: `docs/screenshots/goods/`.
+
+## D146 — The crops a bit softer (9 Dec)
+The owner: "make the crops a bit softer".
+- The leaves keep their pointed V-folded shape but are smooth-shaded, with a slightly rounded point.
+- The fruit is a smoother, smooth-shaded sphere (14 × 9 segments, small parts 9 × 6).
+- About 850 triangles a plant on average.
+- Screenshot: `docs/screenshots/hibi_farm/crops_softer.png`.

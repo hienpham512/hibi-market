@@ -81,7 +81,7 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
     """D141, the reference's leaf: a simple pointed leaf (wide middle, a point at its tip), folded into a V along its
     midrib, few polygons and flat-shaded so its facets catch the light; a thin double-sided blade; coloured from the
     plant's green at its stem to yellow-green at its tip. (`round_tip` > 0.3 keeps a rounder end.)"""
-    tip_w = 0.0 if round_tip <= 0.3 else round_tip * 0.6
+    tip_w = 0.07 if round_tip <= 0.3 else round_tip * 0.6  # (D146: a softer, slightly rounded point)
     prof = prof or ((0.0, 0.08), (0.28, 0.44), (0.58, 0.5), (0.84, 0.3), (1.0, tip_w))
     width *= CHUBBY_LEAF
     length *= 0.92
@@ -109,7 +109,7 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     for f in bm.faces:
-        f.smooth = False  # (faceted, like the reference)
+        f.smooth = True  # (D146, the owner: "a bit softer": smooth shading, the folded shape kept)
     bm.to_mesh(obj.data)
     bm.free()
     obj.data.materials.append(_mat())
@@ -121,13 +121,13 @@ def leaf(name, base, yaw, tilt, length, width, colour, bend=0.5, thick=0.012, fo
 def ball(name, centre, radii, colour, subdiv=2):
     """D141: a faceted round body (a low-poly sphere, flat-shaded), like the reference's fruit."""
     small = max(radii) < 0.045
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=7 if small else 10, ring_count=5 if small else 7, radius=1.0, location=centre)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=9 if small else 14, ring_count=6 if small else 9, radius=1.0, location=centre)
     o = bpy.context.active_object
     o.name = name
     o.scale = radii
     bpy.ops.object.transform_apply(scale=True)
     for poly in o.data.polygons:
-        poly.use_smooth = False
+        poly.use_smooth = True  # (D146: soft round fruit)
     o.data.materials.append(_mat())
     return part(o, colour)
 
