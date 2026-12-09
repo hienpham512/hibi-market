@@ -2554,8 +2554,63 @@ func _crop_texture(crop: String, stage: int) -> Texture2D:
 	return _crop_tex[path]
 
 
+## D139 (the owner: "it looks 2D, make it 3D"): the plot's four plants in 3D (tools/blender/crop_plants.py, the
+## paintings' four stages modelled: curved thick leaves, round fruit, light painted in), each turned its own way.
+const CROP_3D: String = "res://assets/models/crops3d/"
+const CROP_3D_SCALE: float = 1.45
+var _crop_scenes: Dictionary = {}
+
+
+func _crop_scene(crop: String, stage: int) -> PackedScene:
+	var path: String = "%s%s_%d.glb" % [CROP_3D, crop, stage]
+	if not _crop_scenes.has(path):
+		_crop_scenes[path] = load(path) as PackedScene if ResourceLoader.exists(path) else null
+	return _crop_scenes[path]
+
+
+func _grow_3d(node: Node3D, crop: String, g: float) -> bool:
+	var holder := node.get_node_or_null("Plants3D") as Node3D
+	if crop.is_empty() or g < 0.0:
+		if holder != null:
+			holder.visible = false
+		return true
+	var stage: int = crop_stage(g)
+	var scene: PackedScene = _crop_scene(crop, stage)
+	if scene == null:
+		return false
+	var key: String = "%s_%d" % [crop, stage]
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Plants3D"
+		node.add_child(holder)
+	holder.visible = true
+	if String(holder.get_meta(&"shown", "")) == key:
+		return true
+	var grew: bool = not String(holder.get_meta(&"shown", "")).is_empty()
+	holder.set_meta(&"shown", key)
+	for c: Node in holder.get_children():
+		c.queue_free()
+	for i: int in CROP_SPOTS.size():
+		var plant: Node3D = scene.instantiate()
+		var at: Vector2 = CROP_SPOTS[i] + Vector2(randf_range(-0.05, 0.05), randf_range(-0.04, 0.04))
+		plant.position = Vector3(at.x, 0.16, at.y)
+		plant.rotation.y = randf_range(0.0, TAU)
+		plant.scale = Vector3.ONE * CROP_3D_SCALE * randf_range(0.9, 1.08)
+		holder.add_child(plant)
+		ToonMaterials.apply(plant)
+	if grew:  # (a new stage: it pops up a little)
+		holder.scale = Vector3(1, 0.6, 1)
+		create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(holder, ^"scale", Vector3.ONE, 0.45)
+	return true
+
+
 ## The plot's painted plants (made once, their picture swapped as the crop grows); false if the crop has no art.
 func _grow_painted(node: Node3D, crop: String, g: float) -> bool:
+	if _grow_3d(node, crop, g):  # (3D first, D139; the paintings stay for a crop without a model)
+		var flat := node.get_node_or_null("Plants") as Node3D
+		if flat != null:
+			flat.visible = false
+		return true
 	var holder := node.get_node_or_null("Plants") as Node3D
 	if crop.is_empty() or g < 0.0:
 		if holder != null:

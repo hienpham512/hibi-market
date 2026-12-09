@@ -75,6 +75,17 @@ func run(on: Places, to_folder: String) -> void:
 		await _view(farm, Vector3(-26, 0, -6), 0.12, 0)
 		await _wait(1.2)
 		await _shot("k_crops_close")
+		var ripe_crops: Array[String] = ["daikon", "cabbage", "soybeans", "tea_leaves", "azuki", "wheat", "sweet_potato", "sesame", "kabocha", "strawberry"]
+		var ri: int = 0
+		for i: int in farm.layout.pieces.size():  # (every plot ripe: each crop's last stage)
+			if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD:
+				var key: String = GamePlay.field_key(i)
+				game.untilled.erase(key)
+				game.fields[key] = {"crop": ripe_crops[ri % ripe_crops.size()], "planted_at": game.now() - 100000}
+				ri += 1
+		game.notify()
+		await _wait(1.5)
+		await _shot("k_crops_ripe")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)

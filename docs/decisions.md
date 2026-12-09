@@ -1809,3 +1809,24 @@ icon when a crop is ready", then "add more shade and shadow, make it look more r
 - **More shadow (the world):** in the rich look by day the sun is 12% stronger (shadow opacity 1) and the shade's
   fill light 22% weaker. SSAO is deeper (intensity 2.1, power 1.6).
 - Screenshots: `docs/screenshots/hibi_farm/crops_hibi_art.png`, `crop_paintings_sheet.jpg`, `deeper_shadows.png`.
+
+## D139 — The crops in 3D, chunky and round (9 Dec)
+The owner on D138's painted plants: "it looks 2D, make it 3D", then "all the art needs to be cute, chunky, round, soft".
+- `tools/blender/crop_plants.py` models each crop's four painted stages (D138) as one 3D plant:
+  - Curved, thick, puffy leaves, each folded along a raised midrib, in the paintings' round-tipped profile, 1.45×
+    wider than drawn.
+  - Stems 2.2× thicker, round fruit, and a soft soil mound in the plot's own soil colour.
+  - Hibi Town's greens.
+  - The light is painted into the vertex colours: the top brighter, the undersides in shade, a little shade on the
+    soil round the foot.
+- The ripe looks:
+  - Daikon: white shoulders. Cabbage: wrapped heads. Soybeans: fuzzy pods.
+  - Tea: a clipped bush with its first flush. Azuki: pods and red beans. Wheat: a sheaf with plump golden heads.
+  - Strawberry: red berries. Sweet potato: a mound of round heart leaves and purple tubers.
+  - Sesame: bells, then pods. Kabocha: a big ribbed dark green squash.
+- Each plant is one mesh with one vertex-coloured material (`Crop__vcol__plant`), so one draw call per plant. About
+  1,470 triangles on average, at most 4,800.
+- On the field each plot holds four plants (`GamePlay._grow_3d`), each turned its own way and sized a little
+  differently (1.45× with ±10%). They cast shadows and pop up at each new stage.
+  - The D138 paintings stay as the fallback for a crop without a model. The paddies keep their rice.
+- Screenshots: `docs/screenshots/hibi_farm/crops_3d_ripe.png`, `crops_3d_growing.png`.
