@@ -614,8 +614,33 @@ def orchard_plot_a():
     return finish("orchard_plot_a", WORLD)
 
 
+def bush_berries(name, rnd, berry, foot_r=0.75):
+    """D137 (Hibi Town's berry bushes): a low round bush on a mossy mound, three short stems into its clumps, berries
+    (Fruit*: shown when it bears) in bunches on its sides."""
+    k.reset()
+    foot(rnd, foot_r, ferns=1)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.04, 0, 0.25), (0, 0, 0.45)], [0.09, 0.07, 0.05], bark, rnd, roots=3, flare=0.5)
+    c = Crown(GREEN, card=1.6, density=4.0, body_dark=0.3)  # (small clumps: bigger, denser leaf cards to read leafy)
+    c.add((0, 0, 0.75), (0.6, 0.58, 0.42)).add((0.4, -0.15, 0.62), (0.42, 0.4, 0.34)).add((-0.38, 0.18, 0.64), (0.42, 0.4, 0.34))
+    c.add((0.05, 0.35, 0.68), (0.38, 0.36, 0.3)).add((0.0, -0.36, 0.66), (0.38, 0.36, 0.3))
+    c.build("Bush", rnd)
+    fruits(c, k.mat("Berry", berry), rnd, 16, 0.07)
+    return finish(name, WORLD)
+
+
+def bush_yusura_a():
+    """A yusura-ume (Nanking cherry) bush: bright red little cherries."""
+    return bush_berries("bush_yusura_a", random.Random(209), (0.90, 0.16, 0.18))
+
+
+def bush_kuwa_a():
+    """A kuwa (mulberry) bush: dark purple berries."""
+    return bush_berries("bush_kuwa_a", random.Random(210), (0.34, 0.12, 0.26))
+
+
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
-       tree_keyaki_a, nature_willow_a]
+       tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a]
 
 
 def export(path):

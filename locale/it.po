@@ -1677,6 +1677,12 @@ msgstr "Sposta: clicca un pezzo"
 msgid "Moving: free"
 msgstr "Spostare: gratis"
 
+msgid "Mulberries"
+msgstr "More di gelso"
+
+msgid "Mulberry bush"
+msgstr "Gelso"
+
 msgid "Music"
 msgstr "Musica"
 
@@ -3164,6 +3170,12 @@ msgstr "Yui"
 
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yusura bush"
+msgstr "Ciliegio di Nanchino"
+
+msgid "Yusura cherries"
+msgstr "Ciliegie di Nanchino"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

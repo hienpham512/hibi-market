@@ -64,6 +64,8 @@ FRUITS = [
     ("ume", "Ume plums", 10, (0.74, 0.84, 0.36), 2, 3, "vegetable"),
     ("persimmon", "Persimmons", 16, (0.98, 0.55, 0.20), 3, 4, "vegetable"),
     ("mikan", "Mikan", 14, (1.0, 0.64, 0.18), 4, 4, "vegetable"),
+    ("yusura", "Yusura cherries", 12, (0.90, 0.16, 0.18), 3, 3, "vegetable"),   # (D137: Hibi Town's berry bushes)
+    ("kuwa", "Mulberries", 15, (0.34, 0.12, 0.26), 5, 4, "vegetable"),
 ]
 # The gathering edge's materials (kind 3): id, name, price, colour
 MATERIALS = [
@@ -82,9 +84,13 @@ CATCH = [
 ]
 # Orchard trees: id, name, fruit, sapling cost, unlock, first fruit s, regrow s, fruit each time, model
 TREES = [
-    ("ume", "Ume tree", "ume", 60, 2, 300, 180, 4, "res://assets/models/world/tree_plum_a.glb"),
-    ("persimmon", "Persimmon tree", "persimmon", 90, 3, 420, 240, 4, "res://assets/models/world/tree_persimmon_a.glb"),
-    ("mikan", "Mikan tree", "mikan", 110, 4, 480, 270, 5, "res://assets/models/world/tree_mikan_a.glb"),
+    # (D137, Hibi Town's fruit trees and bushes: a tree's first fruit 30 min after planting, then every 15; a bush's 20,
+    # then every 10; a little more fruit a picking)
+    ("ume", "Ume tree", "ume", 60, 2, 1800, 900, 4, "res://assets/models/world/tree_plum_a.glb"),
+    ("persimmon", "Persimmon tree", "persimmon", 90, 3, 1800, 900, 4, "res://assets/models/world/tree_persimmon_a.glb"),
+    ("mikan", "Mikan tree", "mikan", 110, 4, 1800, 900, 5, "res://assets/models/world/tree_mikan_a.glb"),
+    ("yusura", "Yusura bush", "yusura", 50, 3, 1200, 600, 4, "res://assets/models/world/bush_yusura_a.glb"),
+    ("kuwa", "Mulberry bush", "kuwa", 70, 5, 1200, 600, 4, "res://assets/models/world/bush_kuwa_a.glb"),
 ]
 # id, workshop, inputs, output, seconds, unlock
 RECIPES = [

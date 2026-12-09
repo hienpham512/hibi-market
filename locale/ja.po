@@ -1677,6 +1677,12 @@ msgstr "動かす：クリックで持ち上げ"
 msgid "Moving: free"
 msgstr "移動：無料"
 
+msgid "Mulberries"
+msgstr "桑の実"
+
+msgid "Mulberry bush"
+msgstr "桑の木"
+
 msgid "Music"
 msgstr "音楽"
 
@@ -3164,6 +3170,12 @@ msgstr "結衣"
 
 msgid "Yuki"
 msgstr "雪"
+
+msgid "Yusura bush"
+msgstr "ゆすらうめの木"
+
+msgid "Yusura cherries"
+msgstr "ゆすらうめ"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"

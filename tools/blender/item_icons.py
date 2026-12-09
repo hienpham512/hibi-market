@@ -404,6 +404,32 @@ def mikan():
     ball("Mikan2", 0.1, (0.16, 0.06, 0.085), (1.0, 0.66, 0.2), 0.85)
 
 
+def yusura():
+    for i, (x, y) in enumerate(((-0.06, 0.0), (0.06, 0.02), (0.0, -0.07), (0.02, 0.08))):
+        ball(f"Yusura{i}", 0.06, (x, y, 0.06), (0.90, 0.16, 0.18), 0.95)
+        k.cyl(f"YusuraStem{i}", 0.006, 0.08, (x * 0.6, y * 0.6, 0.15), m("Stem", WOOD_DARK), verts=5, rot=(0.3, 0.2, 0))
+    k.blob("YusuraLeaf", (0.13, 0.05, 0.015), (0.0, 0.03, 0.2), m("Leaf", LEAF), rot=(0, -0.3, 0.6), subdiv=1)
+
+
+def kuwa():
+    """Mulberries: three plump oval berries studded with little drupelets, on a big leaf."""
+    import random as _r
+    rnd = _r.Random(7)
+    k.blob("KuwaLeaf", (0.3, 0.17, 0.015), (0.0, 0.04, 0.03), m("Leaf", LEAF), rot=(0, 0, 0.5), subdiv=1)
+    dark, light = m("Mulberry", (0.30, 0.10, 0.22)), m("MulberryHi", (0.50, 0.18, 0.36))
+    for i, (x, y, tilt) in enumerate(((-0.07, -0.01, 0.5), (0.06, 0.03, -0.4), (0.0, -0.08, 0.1))):
+        cz = 0.11
+        k.blob(f"Kuwa{i}", (0.075, 0.075, 0.12), (x, y, cz), dark, rot=(tilt, 0, 0), subdiv=2)
+        for j in range(14):
+            a = rnd.uniform(0, 2 * math.pi)
+            h = rnd.uniform(-0.05, 0.05)
+            px = x + math.cos(a) * 0.036
+            py = y + math.sin(a) * 0.036 * math.cos(tilt) - h * math.sin(tilt)
+            pz = cz + h * math.cos(tilt) + math.sin(a) * 0.036 * math.sin(tilt)
+            k.blob(f"Drupe{i}_{j}", (0.026, 0.026, 0.026), (px, py, pz), light if j % 3 == 0 else dark, subdiv=1)
+        k.cyl(f"KuwaStem{i}", 0.007, 0.05, (x, y + 0.04 * math.sin(tilt), cz + 0.075), m("Stem", (0.40, 0.56, 0.26)), verts=5, rot=(tilt, 0, 0))
+
+
 def ume():
     for i, (x, y) in enumerate(((-0.07, 0), (0.08, 0.03), (0.0, -0.08))):
         ball(f"Ume{i}", 0.08, (x, y, 0.075), (0.74, 0.84, 0.36), 0.95)
@@ -666,7 +692,7 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+ITEMS = {f.__name__: f for f in (udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

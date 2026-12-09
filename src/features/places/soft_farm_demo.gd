@@ -74,11 +74,11 @@ func run(on: Places, to_folder: String) -> void:
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--plant"):  # (D129: saplings planted on open grass, at their three stages)
-		for t: String in ["persimmon", "mikan", "ume"]:
+		for t: String in ["persimmon", "mikan", "ume", "yusura", "kuwa"]:
 			if game.tree_types.has(StringName(t)):
 				game.saplings[t] = 3
 		var spots: Array[Vector3] = [Vector3(-5.5, 0, -6.0), Vector3(-2.8, 0, -5.0), Vector3(-0.3, 0, -6.5), Vector3(-4.6, 0, -1.8), Vector3(-1.6, 0, -2.0)]
-		var kinds: Array[String] = ["persimmon", "mikan", "ume", "persimmon", "mikan"]
+		var kinds: Array[String] = ["persimmon", "yusura", "ume", "kuwa", "mikan"]
 		var planted: int = 0
 		for i: int in spots.size():
 			places.play.hold("sapling:" + kinds[i])

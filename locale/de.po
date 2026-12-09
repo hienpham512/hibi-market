@@ -1677,6 +1677,12 @@ msgstr "Bewegen: Teil anklicken"
 msgid "Moving: free"
 msgstr "Bewegen: kostenlos"
 
+msgid "Mulberries"
+msgstr "Maulbeeren"
+
+msgid "Mulberry bush"
+msgstr "Maulbeerstrauch"
+
 msgid "Music"
 msgstr "Musik"
 
@@ -3164,6 +3170,12 @@ msgstr "Yui"
 
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yusura bush"
+msgstr "Nanking-Kirschstrauch"
+
+msgid "Yusura cherries"
+msgstr "Nanking-Kirschen"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

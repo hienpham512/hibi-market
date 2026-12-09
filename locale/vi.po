@@ -1677,6 +1677,12 @@ msgstr "Di chuyển: bấm vào một món"
 msgid "Moving: free"
 msgstr "Di chuyển: miễn phí"
 
+msgid "Mulberries"
+msgstr "Dâu tằm"
+
+msgid "Mulberry bush"
+msgstr "Bụi dâu tằm"
+
 msgid "Music"
 msgstr "Nhạc"
 
@@ -3164,6 +3170,12 @@ msgstr "Yui"
 
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yusura bush"
+msgstr "Bụi anh đào yusura"
+
+msgid "Yusura cherries"
+msgstr "Anh đào yusura"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

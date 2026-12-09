@@ -1677,6 +1677,12 @@ msgstr "이동: 물건을 클릭"
 msgid "Moving: free"
 msgstr "이동: 무료"
 
+msgid "Mulberries"
+msgstr "오디"
+
+msgid "Mulberry bush"
+msgstr "뽕나무"
+
 msgid "Music"
 msgstr "음악"
 
@@ -3164,6 +3170,12 @@ msgstr "유이"
 
 msgid "Yuki"
 msgstr "유키"
+
+msgid "Yusura bush"
+msgstr "앵두나무"
+
+msgid "Yusura cherries"
+msgstr "앵두"
 
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"

@@ -1677,6 +1677,12 @@ msgstr "移动：点击物件"
 msgid "Moving: free"
 msgstr "移动：免费"
 
+msgid "Mulberries"
+msgstr "桑葚"
+
+msgid "Mulberry bush"
+msgstr "桑树丛"
+
 msgid "Music"
 msgstr "音乐"
 
@@ -3164,6 +3170,12 @@ msgstr "结衣"
 
 msgid "Yuki"
 msgstr "雪"
+
+msgid "Yusura bush"
+msgstr "毛樱桃丛"
+
+msgid "Yusura cherries"
+msgstr "毛樱桃"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"

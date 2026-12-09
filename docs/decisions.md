@@ -1766,3 +1766,17 @@ Hibi Town's farming loop (its `farming.md`): till, plant, grow, harvest, and the
   A click puts it in hand, a second click puts it away, and the one in hand glows.
 - Tests: `test_till_plant_harvest_like_hibi_town`.
 - Screenshot: `docs/screenshots/hibi_farm/tool_bar_bare_soil.png`.
+
+## D137 — Hibi Town's fruit trees and berry bushes (9 Dec)
+Hibi Town has two fruit trees and two berry bushes, planted anywhere (its `farm_trees.md`). Ours, in Japanese kinds:
+- **Three trees:** ume, persimmon, mikan.
+- **Two new berry bushes:**
+  - **Yusura** (Nanking cherry, red cherries), level 3.
+  - **Kuwa** (mulberry, dark berries), level 5.
+  - Each is a low leafy bush on a mossy mound (`bush_yusura_a`, `bush_kuwa_a`), with its berries showing when it
+    bears.
+  - Each has its fruit item, full-art icon and line icon.
+- **Hibi Town's timings:** a tree's first fruit 30 minutes after planting, then every 15 minutes. A bush's 20, then
+  every 10. Each picking gives 4 to 5 fruit.
+- Saplings for all five come from Tama's farm store and appear on the tool bar.
+- Screenshot: `docs/screenshots/hibi_farm/trees_and_bushes.png`.

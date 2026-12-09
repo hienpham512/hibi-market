@@ -1677,6 +1677,12 @@ msgstr "Mover: haz clic en una pieza"
 msgid "Moving: free"
 msgstr "Mover: gratis"
 
+msgid "Mulberries"
+msgstr "Moras"
+
+msgid "Mulberry bush"
+msgstr "Arbusto de moras"
+
 msgid "Music"
 msgstr "Música"
 
@@ -3164,6 +3170,12 @@ msgstr "Yui"
 
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yusura bush"
+msgstr "Arbusto de yusura"
+
+msgid "Yusura cherries"
+msgstr "Cerezas yusura"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

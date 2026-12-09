@@ -1677,6 +1677,12 @@ msgstr "Переставить: нажмите на объект"
 msgid "Moving: free"
 msgstr "Перестановка: бесплатно"
 
+msgid "Mulberries"
+msgstr "Шелковица"
+
+msgid "Mulberry bush"
+msgstr "Куст шелковицы"
+
 msgid "Music"
 msgstr "Музыка"
 
@@ -3164,6 +3170,12 @@ msgstr "Юи"
 
 msgid "Yuki"
 msgstr "Юки"
+
+msgid "Yusura bush"
+msgstr "Куст войлочной вишни"
+
+msgid "Yusura cherries"
+msgstr "Войлочная вишня"
 
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"
