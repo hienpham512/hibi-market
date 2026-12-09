@@ -1830,3 +1830,11 @@ The owner on D138's painted plants: "it looks 2D, make it 3D", then "all the art
   differently (1.45× with ±10%). They cast shadows and pop up at each new stage.
   - The D138 paintings stay as the fallback for a crop without a model. The paddies keep their rice.
 - Screenshots: `docs/screenshots/hibi_farm/crops_3d_ripe.png`, `crops_3d_growing.png`.
+
+## D140 — Chunky, round fences (9 Dec)
+The owner: "all the art needs to be cute, chunky, round, soft". The field's bamboo fence and the paddocks' wooden
+fence were thin sticks.
+- **`fence_bamboo_a`:** fat bamboo posts (0.1 m) with round caps, two thick rails, five plump canes with round tops,
+  big rope ties. 1,800 triangles.
+- **`fence_wood_a`:** fat square posts with round caps, two thick rails, seven plump round-topped pickets. 3,600
+  triangles.

@@ -261,28 +261,27 @@ def slat_crate(kt, loc, size=(0.6, 0.46, 0.42), yaw=0.0, open_top=False):
 # --- fences and borders (modules 2 m along X) ---------------------------------------------------------------------
 
 def fence_bamboo_a():
-    """A low four-eyed bamboo fence (yotsume-gaki): two thick bamboo end posts, three rails, canes alternating in
-    front of and behind them, tied with black palm rope at every crossing."""
+    """A low four-eyed bamboo fence (yotsume-gaki), chunky and round (D140, the owner: "all the art cute, chunky,
+    round, soft"): two fat bamboo end posts with round caps, two thick rails, five plump canes alternating in front
+    of and behind them, big black rope ties."""
     k.reset()
     kt = DKit(301)
     for x in (-1.0, 1.0):
-        ecyl("Post", 0.065, 0.98, (x, 0, 0.49), kt.bam, verts=10)
-        for z in (0.32, 0.7):
-            ecyl("PostNode", 0.071, 0.03, (x, 0, z), kt.bam_node, verts=10)
-        k.cyl("PostTop", 0.068, 0.02, (x, 0, 0.98), kt.bam_node, verts=10)
-    rails = (0.3, 0.58, 0.86)
+        ecyl("Post", 0.1, 0.82, (x, 0, 0.41), kt.bam, verts=12)
+        for z in (0.3, 0.6):
+            ecyl("PostNode", 0.108, 0.04, (x, 0, z), kt.bam_node, verts=12)
+        k.blob("PostCap", (0.2, 0.2, 0.1), (x, 0, 0.83), kt.bam_node, subdiv=2)
+    rails = (0.3, 0.62)
     for z in rails:
-        rod_x("Rail", 0.026, -1.0, 1.0, 0.0, z, kt.bam, verts=8)
-        for x in (-0.5, 0.5):
-            ecyl("RailNode", 0.03, 0.025, (x, 0, z), kt.bam_node, verts=8, rot=(0, math.pi / 2, 0))
-    for i in range(7):
-        x = -0.75 + 0.25 * i
-        y = -0.05 if i % 2 == 0 else 0.05
-        ecyl("Cane", 0.022, 0.94, (x, y, 0.47), kt.bam, verts=8)
-        ecyl("CaneNode", 0.026, 0.02, (x, y, 0.45), kt.bam_node, verts=8)
-        k.cyl("CaneTop", 0.024, 0.015, (x, y, 0.94), kt.bam_node, verts=8)
+        rod_x("Rail", 0.045, -1.0, 1.0, 0.0, z, kt.bam, verts=10)
+    for i in range(5):
+        x = -0.66 + 0.33 * i
+        y = -0.07 if i % 2 == 0 else 0.07
+        ecyl("Cane", 0.042, 0.74, (x, y, 0.37), kt.bam, verts=10)
+        ecyl("CaneNode", 0.048, 0.03, (x, y, 0.45), kt.bam_node, verts=10)
+        k.blob("CaneCap", (0.09, 0.09, 0.05), (x, y, 0.75), kt.bam_node, subdiv=1)
         for z in rails:
-            k.box("Tie", (0.06, 0.12, 0.05), (x, y * 0.5, z), kt.tie, bevel=0)
+            k.blob("Tie", (0.09, 0.15, 0.07), (x, y * 0.5, z), kt.tie, subdiv=1)
     return "fence_bamboo_a"
 
 
@@ -308,17 +307,20 @@ def fence_bamboo_tall_a():
 
 
 def fence_wood_a():
-    """A low wooden picket fence: square end posts with caps, two rails behind, nine round-topped pickets."""
+    """A low wooden picket fence, chunky and round (D140): fat square end posts with round caps, two thick rails,
+    seven plump pickets with round tops."""
     k.reset()
     kt = DKit(303)
     for x in (-1.0, 1.0):
-        end_post_square(kt, x, 0.78, 0.12, kt.wood, kt.dark)
-    for z in (0.2, 0.52):
-        ebox("Rail", (2.0, 0.05, 0.08), (0, 0.04, z), kt.wood, bevel=0.012)
-    for i in range(9):
-        x = -0.8 + 0.2 * i
-        h = 0.64 if i % 2 == 0 else 0.6
-        ebox("Picket", (0.11, 0.04, h), (x, -0.005, h / 2 + 0.02), kt.pale[i % 3], bevel=0.035, segments=2)
+        k.box("Post", (0.18, 0.18, 0.74), (x, 0, 0.37), kt.wood, bevel=0.06, segments=3)
+        k.blob("PostCap", (0.24, 0.24, 0.12), (x, 0, 0.76), kt.dark, subdiv=2)
+    for z in (0.2, 0.5):
+        k.box("Rail", (2.0, 0.08, 0.11), (0, 0.06, z), kt.wood, bevel=0.035, segments=2)
+    for i in range(7):
+        x = -0.72 + 0.24 * i
+        h = 0.6 if i % 2 == 0 else 0.56
+        k.box("Picket", (0.16, 0.07, h - 0.08), (x, -0.01, (h - 0.08) / 2 + 0.02), kt.pale[i % 3], bevel=0.05, segments=3)
+        k.blob("PicketTop", (0.16, 0.07, 0.14), (x, -0.01, h - 0.06), kt.pale[i % 3], subdiv=2)
     return "fence_wood_a"
 
 
