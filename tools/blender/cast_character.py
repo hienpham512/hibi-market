@@ -1456,50 +1456,142 @@ def face_material(cid):
 
 
 def erase_painted_face(tex, region, path):
-    """D194: a model with a face Tripo painted on (the new Hana): the painted eyes, brows and mouth painted over in the
-    skin colour, so only the layered face card shows. Seen from the front, inside the bare skin's outline row by row:
-    a point not skin-coloured is a painted mark when it lies on the skin's own surface; a fringe strand is a surface
-    in front of the skin (skin a little way behind it), so it keeps its colour. Saves the texture to `path`."""
+    """D194, redone D199 (the owner: "Hana face is not good removing the face, and it scratches the hair too"): a model
+    with a face Tripo painted on (the new Hana). The painted eyes, brows and mouth go, so only the layered face card
+    shows; the hair is never touched.
+    Tripo's texture keeps the face in many scattered pieces, so the face is read where it is whole: seen from the
+    front, on a fine grid. There every mark that is not skin is grouped with the marks it touches:
+    - a group that runs out past the bare skin's outline (the fringe, its strands, the hair at the sides) is hair and
+      stays;
+    - a group wholly inside it (an eye, a brow, the mouth, a freckle) is erased: first the marks not of the hair's
+      colour, then any mark on its own, then the dark lines hugging what went (lashes touching the fringe).
+    Only the texels under the erased points change, to the colour of the skin round them (no blocks).
+    Saves the texture to `path`; returns how many points were erased."""
     skin = np.asarray(region.get("skin_flat", region["skin_ref"]))
-    H, hw, cx, chin = region["head_height"], region["head_width"], region["cx"], region["chin"]
+    H, chin = region["head_height"], region["chin"]
     rows = sorted(region.get("rows") or [])
     if not rows:
         return None
-    px = tex.px.copy()
-    step = H / 320.0
-    painted = 0
-    zs = np.array([r[0] for r in rows])
-    x_lo, x_hi = min(r[1] for r in rows), max(r[2] for r in rows)
-    z_top = chin + 0.85 * H
-    # column by column from the top down: the hair (a fringe, painted on the forehead or modelled in front of it)
-    # runs down from the hairline unbroken; a mark is anything not skin-coloured with skin above it in its column
-    for xx in np.arange(x_lo + 0.02 * hw, x_hi - 0.02 * hw, step):
-        in_hair = True
-        for zz in np.arange(z_top, rows[0][0], -step):
-            k = int(np.argmin(np.abs(zs - zz)))
-            if not (rows[k][1] + 0.02 * hw < xx < rows[k][2] - 0.02 * hw):
-                continue
-            hs = tex.hits(Vector((xx, -50.0, zz)), Vector((0, 1, 0)), most=4)
+    zs_rows = np.array([r[0] for r in rows])
+    x_lo, x_hi = min(r[1] for r in rows) - 0.06 * H, max(r[2] for r in rows) + 0.06 * H
+    z_lo, z_hi = rows[0][0] - 0.03 * H, chin + 0.9 * H
+    step = H / 900.0  # (fine enough that every texel of a mark is under a point)
+    gx = np.arange(x_lo, x_hi, step)
+    gz = np.arange(z_lo, z_hi, step)
+    h, w = len(gz), len(gx)
+    col = np.zeros((h, w, 3))
+    uvs = np.full((h, w, 2), -1.0)
+    valid = np.zeros((h, w), dtype=bool)
+    inside = np.zeros((h, w), dtype=bool)
+    # each row as wide as the widest within a band round it (a painted eye cut its row short: the outline then ran
+    # through the eye)
+    band = 0.12 * H
+    lefts = np.array([min(r2[1] for r2 in rows if abs(r2[0] - r[0]) < band) for r in rows])
+    rights = np.array([max(r2[2] for r2 in rows if abs(r2[0] - r[0]) < band) for r in rows])
+    for j, zz in enumerate(gz):
+        # the outline between the measured rows (the painted eyes broke some rows: no gaps where they are)
+        left, right = float(np.interp(zz, zs_rows, lefts)), float(np.interp(zz, zs_rows, rights))
+        for i, xx in enumerate(gx):
+            hs = tex.hits(Vector((xx, -50.0, zz)), Vector((0, 1, 0)), most=1)
             if not hs:
                 continue
-            loc, idx = hs[0]
-            u, v = tex.uv_at(idx, loc)
-            c = tex.colour(u, v)
-            if float(np.abs(c - skin).max()) < 0.14:
-                in_hair = False
-                continue
-            behind = [h for h in hs[1:] if (h[0] - loc).length < 0.15 * hw]
-            if in_hair or any(float(np.abs(tex.colour(*tex.uv_at(i, l)) - skin).max()) < 0.2 for l, i in behind):
-                continue  # (the fringe: unbroken from the hairline, or a strand in front of the skin)
-            X, Y = int(u * tex.w), int(v * tex.h)
-            px[max(0, Y - 2):Y + 3, max(0, X - 2):X + 3, :3] = skin
-            painted += 1
+            u, v = tex.uv_at(hs[0][1], hs[0][0])
+            uvs[j, i] = (u, v)
+            col[j, i] = tex.colour(u, v)
+            valid[j, i] = True
+            inside[j, i] = left < xx < right and rows[0][0] < zz < chin + 0.85 * H
+    mark = valid & (np.abs(col - skin).max(axis=2) > 0.14)
+    outer = mark & ~inside
+    hair = np.median(col[outer], axis=0) if outer.any() else np.array([0.15, 0.1, 0.08])
+    hairish = mark & (np.abs(col - hair).max(axis=2) < 0.16)
+
+    def groups(of):
+        seen = np.zeros_like(of)
+        found = []
+        for sy in range(h):
+            for sx in range(w):
+                if not of[sy, sx] or seen[sy, sx] or not inside[sy, sx]:
+                    continue
+                group, stack, out = [], [(sy, sx)], False
+                seen[sy, sx] = True
+                while stack:
+                    y, x = stack.pop()
+                    group.append((y, x))
+                    if not inside[y, x] or y in (0, h - 1) or x in (0, w - 1):
+                        out = True
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            ny, nx = y + dy, x + dx
+                            if 0 <= ny < h and 0 <= nx < w and of[ny, nx] and not seen[ny, nx]:
+                                seen[ny, nx] = True
+                                stack.append((ny, nx))
+                found.append((group, out))
+        return found
+
+    # the cells next to the hair's colour (a group lying mostly along them is the hair's soft edge, not a mark)
+    by_hair = hairish.copy()
+    by_hair[1:, :] |= hairish[:-1, :]; by_hair[:-1, :] |= hairish[1:, :]
+    by_hair[:, 1:] |= hairish[:, :-1]; by_hair[:, :-1] |= hairish[:, 1:]
+    by_hair &= ~hairish
+    erase = np.zeros_like(mark)
+    for group, out in groups(mark & ~hairish):
+        if out:
+            continue
+        edge = sum(1 for y, x in group if by_hair[y, x]) / len(group)
+        if edge > 0.6:
+            continue  # (the soft edge of a strand: the fringe keeps its outline)
+        for y, x in group:
+            erase[y, x] = True
+    for group, out in groups(mark):
+        if not out:
+            for y, x in group:
+                erase[y, x] = True
+    near = erase.copy()
+    for _ in range(4):
+        g = near.copy()
+        g[1:, :] |= near[:-1, :]; g[:-1, :] |= near[1:, :]; g[:, 1:] |= near[:, :-1]; g[:, :-1] |= near[:, 1:]
+        near = g & (mark | erase) & inside
+    erase |= near
+    # the skin round each erased point, spread in from the edges (in the front view, where the face is whole)
+    known = valid & ~erase & ~mark
+    fill = col.copy()
+    for _ in range(80):
+        todo = erase & ~known
+        if not todo.any():
+            break
+        acc = np.zeros_like(fill)
+        n = np.zeros((h, w))
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            acc += np.roll(np.roll(fill * known[..., None], dy, 0), dx, 1)
+            n += np.roll(np.roll(known, dy, 0), dx, 1)
+        got = todo & (n > 0)
+        fill[got] = acc[got] / n[got][:, None]
+        known = known | got
+    fill[erase & ~known] = skin
+    px = tex.px.copy()
+    if os.environ.get("ERASE_DEBUG"):  # (the front view: the face's outline blue, marks green, erased red)
+        dbg = np.zeros((h, w, 4)); dbg[..., 3] = 1
+        dbg[..., :3] = col * 0.6
+        dbg[inside, 2] += 0.3
+        dbg[mark, 1] = 0.7
+        dbg[erase, 0] = 1.0
+        di = bpy.data.images.new("dbg", w, h, alpha=True); di.pixels = np.clip(dbg, 0, 1).ravel()
+        di.filepath_raw = os.environ["ERASE_DEBUG"]; di.file_format = "PNG"; di.save()
+    W, Ht = tex.w, tex.h
+    for y, x in zip(*np.nonzero(erase)):
+        u, v = uvs[y, x]
+        X, Y = min(W - 1, int(u * W)), min(Ht - 1, int(v * Ht))
+        c = fill[y, x]
+        px[Y, X, :3] = c  # (only the texel under the point: its neighbours in the texture may be another piece)
     img = bpy.data.images.new("erased", tex.w, tex.h, alpha=True)
     img.pixels = px.ravel()
     img.filepath_raw = path
     img.file_format = "PNG"
     img.save()
-    return painted
+    # where the painted face was, seen from the front: smooth_face smooths the carvings there and nowhere else
+    ey, ex = np.nonzero(erase)
+    region["erased_points"] = [(float(gx[x]), float(gz[y])) for y, x in zip(ey[::2], ex[::2])]
+    return int(erase.sum())
 
 
 def smooth_face(body, tex, region, rounds=40):
@@ -1521,16 +1613,38 @@ def smooth_face(body, tex, region, rounds=40):
     co = np.array([vv.co for vv in body.data.vertices])
     crown = co[:, 2] > co[:, 2].max() - 0.04 * H
     hair = np.median(col[crown & (np.abs(co[:, 0] - region["cx"]) < 0.3 * hw)], axis=0) if crown.any() else None
-    # everything but the hair (a fringe modelled over the forehead keeps its shape)
-    ok = np.ones(len(co), dtype=bool) if hair is None else np.abs(col - hair).max(1) > 0.1
+    # D199 (the owner: "it scratches the hair too"): only the skin, never the hair. The painted face is already
+    # erased to skin here, so skin-coloured means face; every point a ring away from anything else (a fringe strand,
+    # its edge) stays too, so the sculpted fringe keeps its shape.
+    ok = np.abs(col - skin).max(1) < 0.12
     bm = _bm.new()
     bm.from_mesh(body.data)
     bm.verts.ensure_lookup_table()
+    # every point within a short distance of the hair (seen from the front) stays as it is: smoothing pushed the
+    # skin out over the fringe's tips
+    from mathutils.kdtree import KDTree as _KD
+    hair_pts = [vt for vt in bm.verts if not ok[vt.index] and chin < vt.co.z < chin + H and vt.normal.y < 0.3]
+    hair_tree = _KD(max(1, len(hair_pts)))
+    for n, vt in enumerate(hair_pts):
+        hair_tree.insert(Vector((vt.co.x, vt.co.z, 0.0)), n)
+    hair_tree.balance()
+    near_hair = {vt.index for vt in bm.verts if hair_pts and hair_tree.find(Vector((vt.co.x, vt.co.z, 0.0)))[2] < 0.035 * H}
+    marks = None
+    reach = 0.05 * H
+    if region.get("erased_points"):
+        from mathutils.kdtree import KDTree
+        marks = KDTree(len(region["erased_points"]))
+        for n, (mx, mz) in enumerate(region["erased_points"]):
+            marks.insert(Vector((mx, mz, 0.0)), n)
+        marks.balance()
     pick = []
     for vt in bm.verts:
         x, y, z = vt.co
-        low = z < chin + 0.6 * H  # (below the fringe: everything; above it, all but the hair)
-        if not (chin + 0.06 * H < z < chin + 0.9 * H) or vt.normal.y > 0.3 or not (low or ok[vt.index]):
+        # (only round the painted face that was erased, where its eyes, nose and mouth are carved: the forehead stays
+        # as sculpted; smoothing it pushed the skin out over the fringe's strands)
+        if not (chin + 0.06 * H < z < chin + 0.9 * H) or vt.normal.y > 0.3 or not ok[vt.index] or vt.index in near_hair:
+            continue
+        if marks is not None and marks.find(Vector((x, z, 0.0)))[2] > reach:
             continue
         k = int(np.argmin(np.abs(zs - z)))
         if rows[k][1] + 0.04 * hw < x < rows[k][2] - 0.04 * hw:
@@ -2512,11 +2626,14 @@ def build(cid):
         # the face measured again on the clean skin (the painted eyes broke its rows: the card sat under the fringe),
         # then its carved eyes smoothed away, then measured once more on the smooth face
         skin_flat = region.get("skin_flat")
+        erased_points = region.get("erased_points")
         for _ in range(2):
             region = face_region(tex, j, s, cfg.get("chin")) or region
             head_size(body, region, j, s, cfg.get("crown"))
             if skin_flat:
                 region["skin_flat"] = skin_flat
+            if erased_points:
+                region["erased_points"] = erased_points
             if "smoothed_face_vertices" not in rep:
                 rep["smoothed_face_vertices"] = smooth_face(body, tex, region)
                 tex = Texels(body, img)

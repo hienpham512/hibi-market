@@ -2756,3 +2756,19 @@ missing parts, options to select instead of drawing… also adjust the size". Th
 - **Styles:** a grid of every different drawing of that part in the cast. A click puts it on this face (eyes bring
   their eye-position flag), which also adds a missing part. None removes it.
 - Drawing by hand stays below, for touch-ups. Undo covers everything.
+
+## D199 — Hana's painted face erased without touching her hair (10 Dec)
+
+The owner, 10 Dec: "Hana face is not good removing the face, and it scratches the hair too".
+`erase_painted_face` and `smooth_face` are redone.
+- **The face is read in a front view on a fine grid.** Tripo keeps the face in many scattered pieces of the
+  texture, so grouping marks in the texture could not tell an eye from the fringe.
+- **Which marks go:** a group of non-skin marks that runs out past the face's outline is hair and stays. A group
+  wholly inside is erased.
+  - The outline at each height is the widest within a band, because a painted eye cut its row short.
+  - A group of in-between colour lying mostly along the hair is a strand's soft edge and stays. Peeling those edges
+    off is what thinned and scratched the fringe.
+- **Only the exact texel under each erased point changes**, to the skin round it. Its neighbours in the texture can
+  belong to another piece, such as the fringe.
+- **Smoothing** (her carved eyes, nose and mouth) only happens near the erased marks and on skin, never within a
+  short distance of hair. Smoothing the forehead had pushed the skin out over the fringe's strands.
