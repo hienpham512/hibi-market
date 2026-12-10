@@ -272,11 +272,15 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	form.size = size
 	add_child(form.model)
 	ToonMaterials.apply(form.model, false)
+	var id: String = CharacterFixes.id_of(scene)
+	var own_face: Texture2D = CharacterFixes.face(id)  # (D196: the face as painted in the Character Studio)
 	for node: Node in form.model.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := node as MeshInstance3D
 		for surface: int in mesh_instance.mesh.get_surface_count():
 			var material := mesh_instance.get_active_material(surface) as ShaderMaterial
 			if material != null and material.shader in [ToonMaterials.FACE_SHADER, ToonMaterials.FACE_LAYERS_SHADER]:
+				if own_face != null and material.shader == ToonMaterials.FACE_LAYERS_SHADER:
+					material.set_shader_parameter(&"atlas", own_face)
 				_faces.append(mesh_instance)
 				break
 	_dress(form.model)
@@ -284,6 +288,11 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 	if form.player != null:
 		for animation_name: StringName in form.player.get_animation_list():
 			form.player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+		var fix: CharacterAnimationFix = CharacterFixes.animation_fix(id)  # (D196: the Character Studio's fixes)
+		var skeletons: Array[Node] = form.model.find_children("*", "Skeleton3D", true, false)
+		CharacterFixes.apply_animation_fix(form.player, skeletons[0] as Skeleton3D if not skeletons.is_empty() else null, fix)
+		if fix != null and form_name == "Model":
+			walk_speed *= fix.speed("walk")  # (a slower walk steps slower: the feet stay planted)
 		form.tree = _build_animation_tree(form.player)
 	return form
 

@@ -1,3 +1,17 @@
+> **10 Dec, morning (D195–D196; the owner: "the game is too heavy… I don't like the new character generate, help me
+> create an app where I can fix the rigs, animation and draw face myself"):** on `feature/d123-factories`. Nothing
+> merged or pushed.
+> - **Characters:** everyone but Hana is back to the version from before D192. The files come from
+>   `art_source/backup_20261210_characters/`; they are the owner's art and stay uncommitted. The new Hana is rebuilt
+>   at 15k triangles and 1024 px. The cast went from 1.4 GB to 218 MB. The Hana face style is opt-in (only Hana).
+> - **Graphics setting:** Settings > Graphics: Low, Medium (the default) or High. The 3D is drawn at 60%, 75% or 100%
+>   and upscaled with FSR.
+> - **Character Studio (D196):** open `src/features/lookdev/studio/character_studio.tscn` and press F6. It has Face
+>   painting, Animation fixes per bone and clip, and a Rig tab (drag joints, owner balls, Re-rig in Blender). Saved
+>   faces and animation fixes show in the game at once. A re-rigged model needs the editor to import it (click into
+>   the editor).
+> - Tests: 244 pass (the one failure is the old placeholder budget).
+
 > **10 Dec, overnight (D154–D186+; the owner asleep: "keep redrawing everything left, realistic and detailed, every
 > piece its own size and state, care about shape, curve and real colour, don't worry about triangles, animate where
 > it helps; clear water with life in the market and farm; Hibi Town's farm functions; fewer buttons; a Hibi Town-like

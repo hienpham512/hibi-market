@@ -2697,3 +2697,33 @@ the new character generate, help me create an app where I can fix the rigs, anim
 - **Graphics setting** (Settings > Graphics, `GraphicsQuality`): the 3D is drawn at 60%, 75% (the default) or 100%
   and upscaled with FSR. Low also halves the shadow map. The UI always stays sharp.
 - The owner fixes rigs, animation and faces in the Character Studio (D196).
+
+## D196 — The Character Studio: the owner fixes faces, animation and rigs (10 Dec)
+
+The owner, 10 Dec: "help me create an app where I can fix the rigs, animation and draw face myself to character".
+A Godot tool scene, `src/features/lookdev/studio/character_studio.tscn` (run it with F6 from the editor). It is the
+cast viewer with three workshops on the right.
+- **Face** (`FaceCanvas`): paint any of the 14 layers of the face atlas on a big canvas, with the neutral face shown
+  faintly underneath. Brush, eraser and colour picker, size, strength and hardness. Mirror (on by default), undo
+  (Ctrl+Z, 40 steps), and copy one layer or a whole face from another character. A wide-set eyes (Hana) switch.
+  - The 3D face updates while painting.
+  - Save writes `assets/models/characters/<id>/face_<id>.png`. The game now uses this file instead of the copy
+    embedded in the model (`CharacterFixes.face`), so a painted face shows without rebuilding the model.
+- **Animation** (`CharacterAnimationFix`, `data/characters/animation_fixes/<id>.tres`): for each clip, a speed. For
+  each bone, a turn about its own X, Y and Z, and how much of its own motion it keeps (0–2×). Mirror to the
+  .l/.r twin.
+  - `CharacterFixes.apply_animation_fix` rebuilds each shared clip from its untouched copy (meta `hibi_original`),
+    so applying again never adds up. A slower or faster walk changes the walking speed with it, so the feet stay
+    planted.
+- **Rig:** the character stands in its rest pose with a dot on every joint. Drag the dots (Mirror moves the twin).
+  Owner balls: click the body to say "this skin belongs to that bone". Save writes
+  `art_source/characters/<id>/rig_fix.json`.
+  - Re-rig runs `tools/blender/rerig_character.py` in Blender. It works from the exported model, not the raw Tripo
+    one: the mesh, texture, face card and clips are kept. Each bone keeps its own axes (import `FORTUNE`), so clips
+    and animation fixes mean the same turns.
+  - The joints move, and the skin weights are made again (bone heat, after welding the UV-seam splits, which
+    otherwise tear open in motion) or kept. Then the owner balls apply.
+  - The old model is backed up to `art_source/characters/<id>/work/` first. The new model is shown at once, loaded
+    with `GLTFDocument`, and the editor imports it when it gets the focus.
+- Every save backs up what it replaces. Checked: a round trip with no changes gives the same clips, materials and
+  joints. Hana with her elbows 3 cm lower walks cleanly.

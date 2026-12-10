@@ -42,6 +42,8 @@ const VIEW_FACE: Vector3 = Vector3(0.0, 4.0, 1.0)
 ## The groups to load (CastTest.load_cast: id first letters or ids; "" everyone). Tests load a few.
 @export var groups: String = ""
 
+## The left panel's heading (the Character Studio has its own).
+var heading_text: String = "Cast viewer"
 ## Every character's data, in id order.
 var cast: Array[CastCharacterData] = []
 var selected: CastCharacterData
@@ -574,7 +576,7 @@ func _build_list_panel() -> void:
 	box.add_theme_constant_override(&"separation", 5)
 	_left.add_child(box)
 	var heading: Label = UiStyle.title("", 14)
-	heading.text = "Cast viewer"
+	heading.text = heading_text
 	box.add_child(heading)
 	_search = LineEdit.new()
 	_search.placeholder_text = "Search name, id or role"
