@@ -59,8 +59,8 @@ func _route(from: Vector3, to: Vector3) -> PackedVector3Array:
 
 
 ## The animals in their pens (once the coop or the barn is built): chickens peck about, cows graze.
-const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 3, Rect2(18.5, -11.5, 7.0, 4.0)],
-	"cow_barn": [&"a02_cow", 2, Rect2(20.5, 7.5, 9.0, 5.0)]}
+const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 3, Rect2(20.5, -12.5, 3.0, 2.0)],  # (D214: the snug pens)
+	"cow_barn": [&"a02_cow", 2, Rect2(22.7, 6.0, 4.6, 2.0)]}
 var _penned: Dictionary = {}  # building id -> [characters]
 
 

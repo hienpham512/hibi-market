@@ -42,8 +42,14 @@ FIELD_ROWS = [round(-7.6 + r * 1.42, 2) for r in range(5)]
 PLOT = M + "field_plot_small.glb"
 FIELD_CELLS = [(cx, rz) for cx in FIELD_COLS for rz in FIELD_ROWS]  # (column by column: the opening order)
 PADDIES = [(5.05, -4.15), (7.95, -4.15), (5.05, -2.25), (7.95, -2.25)]  # (D155: one block, bank to bank, not a column with gaps)
-COOP_PEN = (17.5, -12.5, 9.0, 6.0)    # x, z, width, depth (the paddock in front of the coop)
-BARN_PEN = (19.0, 6.5, 12.0, 7.0)
+# D214 (the owner: "the ground of the cow and chicken is too large, make it close"): snug pens right in front of the
+# coop and the barn, fenced with 1 m segments. The number of fence pieces is the same as the old big pens' (12 and 16)
+# so every later piece keeps its index (saves use them). The old sizes still keep the countryside's greenery where it
+# was (OLD_*), so those pieces stay the same too.
+COOP_PEN = (20.0, -13.0, 4.0, 3.0)    # x, z, width, depth (the paddock in front of the coop)
+BARN_PEN = (22.0, 5.5, 6.0, 3.0)
+OLD_COOP_PEN = (17.5, -12.5, 9.0, 6.0)
+OLD_BARN_PEN = (19.0, 6.5, 12.0, 7.0)
 
 PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "farm_farmhouse.glb", "DECORATION", -17.0, -20.5, 0.0),
@@ -55,9 +61,9 @@ PIECES = [  # model, kind, x, z, yaw (degrees)
     (W + "bench_wood_a.glb", "BENCH", -12.0, -15.6, 180.0),
     (M + "prop_toro_a.glb", "LANTERN", -13.5, -16.5, 0.0),
     (W + "prop_andon_a.glb", "LANTERN", -6.0, 15.0, 0.0),
-    (W + "farm_hay_bale.glb", "DECORATION", 22.5, 9.5, 20.0),
-    (W + "farm_trough.glb", "DECORATION", 27.0, 11.5, 0.0),
-    (W + "farm_trough.glb", "DECORATION", 20.0, -11.0, 90.0),
+    (W + "farm_hay_bale.glb", "DECORATION", 23.0, 7.3, 20.0),    # (D214: inside the snug pens)
+    (W + "farm_trough.glb", "DECORATION", 26.6, 7.4, 0.0),
+    (W + "farm_trough.glb", "DECORATION", 20.8, -11.6, 90.0),
     (W + "farm_hay_bale.glb", "DECORATION", 31.5, -4.0, 70.0),
     (W + "pier_straight_a.glb", "DECORATION", STREAM_X + 2.2, -6.0, 90.0),   # (D127: the farm's fish come from its pond now;
     (W + "pier_straight_a.glb", "DECORATION", -6.0, 46.5, 0.0),              # the piers stay, as decoration, and keep their
@@ -106,12 +112,31 @@ while z < fz1:
     z += 2.0
 
 
-def pen(x0, z0, w, d, gate_side=1):
+def pen(x0, z0, w, d, seg=1.0):
+    """A paddock of 1 m fence segments with a 2 m gate in the middle of its far side."""
+    out = []
+    fence = W + "fence_wood_short_a.glb"
+    x = x0 + seg / 2
+    while x < x0 + w:
+        out.append((fence, "DECORATION", round(x, 2), z0, 0.0))
+        if abs(x - (x0 + w / 2)) > seg:
+            out.append((fence, "DECORATION", round(x, 2), z0 + d, 0.0))
+        x += seg
+    z = z0 + seg / 2
+    while z < z0 + d:
+        out.append((fence, "DECORATION", x0, round(z, 2), 90.0))
+        out.append((fence, "DECORATION", x0 + w, round(z, 2), 90.0))
+        z += seg
+    return out
+
+
+def old_pen(x0, z0, w, d):
+    """The big paddocks before D214 (2 m segments): only so the countryside's greenery is laid out exactly as before."""
     out = []
     x = x0 + 1.0
     while x < x0 + w:
         out.append((W + "fence_wood_a.glb", "DECORATION", round(x, 2), z0, 0.0))
-        if abs(x - (x0 + w / 2)) > 1.6 or gate_side != 1:
+        if abs(x - (x0 + w / 2)) > 1.6:
             out.append((W + "fence_wood_a.glb", "DECORATION", round(x, 2), z0 + d, 0.0))
         x += 2.0
     z = z0 + 1.0
@@ -122,7 +147,13 @@ def pen(x0, z0, w, d, gate_side=1):
     return out
 
 
+PEN_START = len(PIECES)
+OLD_PENS = old_pen(*OLD_COOP_PEN) + old_pen(*OLD_BARN_PEN)
+# the hay bale and troughs' places before D214 (by their index), for the greenery as before
+OLD_AT = {i: (p[0], p[1], ox, oz, p[4]) for i, p in enumerate(PIECES) for (nx, nz, ox, oz) in
+          ((23.0, 7.3, 22.5, 9.5), (26.6, 7.4, 27.0, 11.5), (20.8, -11.6, 20.0, -11.0)) if (p[2], p[3]) == (nx, nz)}
 PIECES += pen(*COOP_PEN) + pen(*BARN_PEN)
+assert len(pen(*COOP_PEN)) == 12 and len(pen(*BARN_PEN)) == 16, "the pens keep their piece counts (saves)"
 # the fields and paddies last, in order: the first 24 plots of the field (column by column)
 for cx, rz in FIELD_CELLS[:24]:
     PIECES.append((PLOT, "FIELD", cx, rz, 0.0))
@@ -152,13 +183,15 @@ def greenery():
     import random
     rnd = random.Random(118)
     busy = [(w[2], w[3], 5.2) for w in WORKSHOPS]
-    for path, kind, x, z, _ in PIECES:
+    before = [OLD_AT.get(i, p) for i, p in enumerate(PIECES)]  # (D214: as the layout stood before the snug pens)
+    before[PEN_START:PEN_START + len(OLD_PENS)] = OLD_PENS
+    for path, kind, x, z, _ in before:
         r = {"FIELD": 2.6, "PADDY": 2.6, "ORCHARD": 2.6, "TREE": 2.4, "FISHING": 2.0}.get(kind, 1.2 if "fence" in path else 2.0)
         if "farmhouse" in path or "kura" in path or "bridge" in path:
             r = 6.0
         busy.append((x, z, r))
-    rects = [(fx0 - 0.8, fz0 - 0.8, fx1 + 0.8, fz1 + 0.8), (COOP_PEN[0] - 1, COOP_PEN[1] - 5, COOP_PEN[0] + COOP_PEN[2] + 1, COOP_PEN[1] + COOP_PEN[3] + 1),
-             (BARN_PEN[0] - 1, BARN_PEN[1] - 5, BARN_PEN[0] + BARN_PEN[2] + 1, BARN_PEN[1] + BARN_PEN[3] + 1), (STREAM_X - 3.4, -32.0, STREAM_X + 3.4, 30.0),
+    rects = [(fx0 - 0.8, fz0 - 0.8, fx1 + 0.8, fz1 + 0.8), (OLD_COOP_PEN[0] - 1, OLD_COOP_PEN[1] - 5, OLD_COOP_PEN[0] + OLD_COOP_PEN[2] + 1, OLD_COOP_PEN[1] + OLD_COOP_PEN[3] + 1),
+             (OLD_BARN_PEN[0] - 1, OLD_BARN_PEN[1] - 5, OLD_BARN_PEN[0] + OLD_BARN_PEN[2] + 1, OLD_BARN_PEN[1] + OLD_BARN_PEN[3] + 1), (STREAM_X - 3.4, -32.0, STREAM_X + 3.4, 30.0),
              (STREET[0], STREET[1] - 1.8, STREET[0] + STREET[2], STREET[1] + STREET[3] + 1.8), (3.0, -11.0, 10.5, 3.5), (-38.0, -27.0, -23.0, -16.0)]
     points, links = walk_network()
 

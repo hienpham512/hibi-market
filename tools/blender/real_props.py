@@ -1297,6 +1297,25 @@ def fence_wood_a():
     return finish("fence_wood_a")
 
 
+def fence_wood_short_a():
+    """D214: the same wooden fence a metre long (posts at both ends), for the coop's and barn's snug pens (the owner:
+    "the ground of the cow and chicken is too large, make it close")."""
+    k.reset()
+    rnd = random.Random(452)
+    wood = shades("PlankFence", WOOD_OLD, rnd, 4, 0.06)
+    for sx in (-0.52, 0.52):
+        plank("PostFence", (0.08, 0.08, 0.82), (sx, 0.02, 0.41), wood, rnd)
+    for z in (0.22, 0.6):
+        plank("BeamFence", (1.12, 0.05, 0.07), (0, 0.05, z), wood, rnd)
+    x = -0.5
+    while x < 0.48:
+        w = rnd.uniform(0.09, 0.13)
+        h = rnd.uniform(0.7, 0.76)
+        plank("PlankFence", (w, 0.022, h), (x + w / 2, -0.0, h / 2 + 0.02), wood, rnd)
+        x += w + rnd.uniform(0.008, 0.02)
+    return finish("fence_wood_short_a")
+
+
 def fence_bamboo(name, seed, tall):
     """A bamboo fence (yotsume-gaki / tall: misu-gaki): bamboo posts, horizontal bamboo rails, uprights lashed at each
     crossing with black twine knots."""
@@ -1972,7 +1991,7 @@ def finish(name, vertex_colours=False):
     return name
 
 
-PROPS = {f.__name__: f for f in (farm_hay_bale, farm_trough, farm_firewood, farm_hazakake, farm_scarecrow, farm_well,
+PROPS = {f.__name__: f for f in (fence_wood_short_a, farm_hay_bale, farm_trough, farm_firewood, farm_hazakake, farm_scarecrow, farm_well,
                                   farm_signpost, farm_debris_a, farm_hokora,
                                   nature_rocks_a, border_stones_a, stepping_stones_a, farm_terrace_wall_a, farm_paddy_a,
                                   orchard_plot_a, nature_tea_row_a, duck_a, weed_clump_a, weed_clump_b, planter_wood_a,

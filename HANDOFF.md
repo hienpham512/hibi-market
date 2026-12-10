@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D213; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D214; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -12,6 +12,8 @@
 >   - Walkers stand on the ground or a bridge deck, and the townsfolk never cross water without one (D211).
 >   - Snow, rain and autumn leaves lie on roofs, tiles, ground and water (D212). Made real (D213): nothing lands
 >     under roofs (`WeatherShelter`), goods stay clean, there is less snow and rain, and drops land and splash.
+> - **D214:** hover only a bit brighter (own colours and shadows, no outline); snug coop and barn pens (same piece
+>   count, so saves are safe); farm build sites at 60%; at most 3 plants, against the walls.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
 > - **Open:**
 >   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.

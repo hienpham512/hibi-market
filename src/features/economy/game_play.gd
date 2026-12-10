@@ -641,7 +641,6 @@ func _helpers_restock() -> void:
 # --- the hover glow -------------------------------------------------------------------------------------------------------
 
 const HOVER_GLOW: Shader = preload("res://src/features/economy/hover_glow.gdshader")
-const HOVER_OUTLINE: Shader = preload("res://src/features/economy/hover_outline.gdshader")
 var _hover_node: Node3D = null
 var _hover_material: ShaderMaterial
 var _hover_wait: float = 0.0
@@ -756,10 +755,7 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 	var node := target as Node3D
 	if _hover_material == null:
 		_hover_material = ShaderMaterial.new()
-		_hover_material.shader = HOVER_GLOW
-		var rim := ShaderMaterial.new()
-		rim.shader = HOVER_OUTLINE
-		_hover_material.next_pass = rim
+		_hover_material.shader = HOVER_GLOW  # (D214: only a little brighter, colours and shadows kept; no outline)
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 		if _glows(m as MeshInstance3D, node):
 			(m as MeshInstance3D).material_overlay = _hover_material if on else null

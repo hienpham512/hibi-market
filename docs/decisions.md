@@ -3002,3 +3002,19 @@ weather needs to look real, because later players will walk the market and the f
   that follows the camera in 6 m steps. Each raindrop makes a small splash. Nothing fades in front of the lens until
   within 1–3 m (near enough for a walking view later).
 - Measured: 60 fps (the cap) in clear weather, rain and snow at the market.
+
+## D214 — Hover only a bit brighter; snug pens, small sites, plants against the walls (10 Dec)
+
+- **Hover** (the owner: "I don't like the new hovering effect; keep the object's original colour and shadow, just a
+  bit brighter"): the hover pass reads what is already drawn on the object (lit and shadowed) and adds 35% of it back,
+  about 12% brighter on screen. It has no outline, tint or light of its own; `hover_outline.gdshader` is gone. A
+  multiply pass was tried first, but it could not go above 1 and came out darker.
+- **The ground of the factories, coop, barn and pond** (the owner: "too large, make it close"):
+  - **Pens:** the coop's pen is 4 × 3 m (was 9 × 6) and the barn's 6 × 3 m (was 12 × 7), right in front of them,
+    fenced with a new 1 m segment (`fence_wood_short_a`, `real_props.py`). The pens use exactly as many fence pieces
+    as before (12 and 16), and the countryside's greenery is laid out from the old pen sizes. Only the 28 fences, the
+    hay bale and two troughs (moved inside) change: every piece keeps its index, so saves are unaffected. The animals
+    roam the new pens (`FarmLife.PENS`); the no-long-grass areas follow the pens.
+  - **Build sites:** a farm building's site (the market's 5 × 4.4 m lot) is drawn at 60%, 3 × 2.6 m.
+  - **Plants by a building:** at most 3 (was 4). They are the nearest ones (it was the furthest), each pulled in to
+    stand about 0.35 m from the building's walls, and at most full size.

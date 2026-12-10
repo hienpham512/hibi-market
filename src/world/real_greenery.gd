@@ -18,8 +18,8 @@ const SWAPS: Array[Array] = [
 ]
 const BUSH_PLANTS: Array[String] = ["azalea_bush_a", "hydrangea_bush_a"]
 const BUSH_WIDTH: float = 0.95
-## At most this many plants a model (D209).
-const MOST: int = 4
+## At most this many plants a model (D209; D214: 3, hugging the walls).
+const MOST: int = 3
 
 static var _scenes: Dictionary = {}
 static var _card_re: RegEx
@@ -105,17 +105,33 @@ static func swap(model: Node3D) -> int:
 		plans.append([plant, Vector3(box.get_center().x, box.position.y, box.get_center().z), maxf(box.size.x, box.size.z) / BUSH_WIDTH * 0.8, hash(key)])
 		_drop(cards)
 	# D209 (the owner: "too many flower bushes next to the buildings and factories, they go through and cover everything"):
-	# none inside the building's body, at most MOST a model (the ones furthest out), a little smaller
+	# none inside the building's body, at most MOST a model, a little smaller. D214 (the owner: "the ground of the
+	# factories is too large, make it close"): the ones nearest the building, each pulled in to stand against its walls
 	var outside: Array = plans.filter(func(pl: Array) -> bool:
 		var at: Vector3 = pl[1]
 		return core.size == Vector3.ZERO or not core.grow(0.25).has_point(Vector3(at.x, core.get_center().y, at.z)))
 	var centre: Vector3 = core.get_center()
 	outside.sort_custom(func(a: Array, b: Array) -> bool:
-		return Vector2(a[1].x - centre.x, a[1].z - centre.z).length() > Vector2(b[1].x - centre.x, b[1].z - centre.z).length())
+		return Vector2(a[1].x - centre.x, a[1].z - centre.z).length() < Vector2(b[1].x - centre.x, b[1].z - centre.z).length())
 	for pl: Array in outside.slice(0, MOST):
-		if _add(model, pl[0], pl[1], pl[2] * 0.8, pl[3]):
+		var s: float = clampf(pl[2] * 0.8, 0.35, 1.0)
+		var at: Vector3 = _hug(core, pl[1], 0.35 * s) if core.size != Vector3.ZERO else pl[1]
+		if _add(model, pl[0], at, s, pl[3]):
 			added += 1
 	return added
+
+
+## A point outside the body's box moved in along its way from the middle, to stand `gap` metres out from the box's
+## side (D214).
+static func _hug(core: AABB, at: Vector3, gap: float) -> Vector3:
+	var c: Vector3 = core.get_center()
+	var d := Vector2(at.x - c.x, at.z - c.z)
+	if d.length() < 0.01:
+		return at
+	var half := Vector2(core.size.x * 0.5 + gap, core.size.z * 0.5 + gap)
+	var t: float = minf(half.x / maxf(absf(d.x), 0.001), half.y / maxf(absf(d.y), 0.001))  # (where the way meets the side)
+	t = minf(t, 1.0)
+	return Vector3(c.x + d.x * t, at.y, c.z + d.y * t)
 
 
 ## The model's own solid body in its space: its meshes that are not greenery, not flat ground, not tiny.

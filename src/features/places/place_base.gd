@@ -277,6 +277,8 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	var glows: Array[Vector3] = _place_scene(slot.model_for(slot.level), slot.transform_for(slot.level), "Building_%s" % slot.id)
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
+	if place_id == &"farm" and slot.has_meta(&"site") and model != null:
+		model.scale = Vector3.ONE * FARM_SITE_SCALE  # (D214: a farm building's site only as big as what goes there)
 	ground_contact(model, "")
 	if model != null and game != null and MarketRules.FACTORY_PRICE.has(String(slot.id)):  # (D190: a workshop at work)
 		var life_ws := WorkshopLife.new()
@@ -394,6 +396,9 @@ func _apply_game() -> void:
 
 
 const LOT_MODEL: String = "res://assets/models/world/town_lot.glb"
+## D214 (the owner: "the ground of the factories is too large, make it close"): the market's lot (5 x 4.4 m) drawn at
+## this size as a farm building's site (3 x 2.6 m), about the building's own body.
+const FARM_SITE_SCALE: float = 0.6
 
 
 ## A market slot as the player has it: the town building they chose there (its models, name, a store if it is a
