@@ -21,6 +21,12 @@ msgstr "Đã xây %d bản thiết kế"
 msgid "%d coins"
 msgstr "%d xu"
 
+msgid "%d h"
+msgstr "%d giờ"
+
+msgid "%d min"
+msgstr "%d phút"
+
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
 
@@ -47,6 +53,12 @@ msgstr "nhanh hơn %d%%"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "%d銭 một cây giống"
+
+msgid "%d銭 each"
+msgstr "%d銭 mỗi cái"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
@@ -111,6 +123,9 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
+msgid "(not enough coins)"
+msgstr "(không đủ tiền)"
+
 msgid ", "
 msgstr ", "
 
@@ -152,6 +167,9 @@ msgstr "Hội chợ: nhiều khách hơn"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Thị trấn đẹp hơn (bầu không khí) sẽ thu hút họ sớm hơn."
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "Một gói %d hạt giống · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "Đã lát lối đi ra tới đường"
@@ -474,6 +492,9 @@ msgstr "Nhộn nhịp"
 msgid "Busy: a long line"
 msgstr "Bận rộn: hàng dài"
 
+msgid "Buy"
+msgstr "Mua"
+
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
 
@@ -506,6 +527,9 @@ msgstr "Bậc thầy trà điềm tĩnh, thanh lịch."
 
 msgid "Can't stand here"
 msgstr "Không đặt ở đây được"
+
+msgid "Cancel"
+msgstr "Hủy"
 
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
@@ -1134,6 +1158,9 @@ msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán t
 msgid "Grows faster!"
 msgstr "Lớn nhanh hơn!"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "Lớn trong %s; mỗi ô cho %d để bán hoặc nấu."
+
 msgid "H hides this menu"
 msgstr "Nhấn H để ẩn menu này"
 
@@ -1592,6 +1619,9 @@ msgstr "Matsuri đây! Cả thị trấn đang bàn tán: đã đến Đại l�
 
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
+
+msgid "Max"
+msgstr "Tối đa"
 
 msgid "Menu"
 msgstr "Menu"
@@ -2079,6 +2109,9 @@ msgstr "Trồng 3 cây ở trang trại"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "Trồng cây giống trên bất kỳ bãi cỏ trống nào của nông trại (hoặc ô vườn cây): cây lớn lên rồi ra quả hết lần này đến lần khác."
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
+
 msgid "Plaster wall"
 msgstr "Tường vữa"
 
@@ -2333,6 +2366,9 @@ msgstr "Mè"
 
 msgid "Sesame barley tea"
 msgstr "Trà lúa mạch mè"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Đặt ở chỗ câu cá; một lúc sau sẽ có 3 con cá của vùng nước đó."
 
 msgid "Sets"
 msgstr "Bộ"
@@ -2618,6 +2654,9 @@ msgstr "Chụp (Space)"
 
 msgid "Taken orders"
 msgstr "Đơn đã nhận"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "Giảm một nửa thời gian còn lại của cây đang lớn."
 
 msgid "Takoyaki stall"
 msgstr "Sạp takoyaki"
@@ -2916,6 +2955,9 @@ msgstr "Toshi"
 msgid "Total"
 msgstr "Tổng"
 
+msgid "Total: %d銭"
+msgstr "Tổng: %d銭"
+
 msgid "Town hall"
 msgstr "Tòa thị chính"
 
@@ -3143,6 +3185,9 @@ msgstr "Có, chỉ tôi nhé"
 
 msgid "Yoshi"
 msgstr "Yoshi"
+
+msgid "You have %d"
+msgstr "Bạn có %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Bạn nhớ món tôi thích! Cảm ơn nhé, hôm nay vui hẳn."

@@ -21,6 +21,12 @@ msgstr "已建造 %d 个蓝图"
 msgid "%d coins"
 msgstr "%d 钱币"
 
+msgid "%d h"
+msgstr "%d小时"
+
+msgid "%d min"
+msgstr "%d分钟"
+
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
 
@@ -47,6 +53,12 @@ msgstr "快 %d%%"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "每株树苗 %d銭"
+
+msgid "%d銭 each"
+msgstr "每个 %d銭"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 每天 %d"
@@ -111,6 +123,9 @@ msgstr "%s的订单超时了，难过地离开了。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
+msgid "(not enough coins)"
+msgstr "（钱不够）"
+
 msgid ", "
 msgstr "、"
 
@@ -152,6 +167,9 @@ msgstr "市集庙会：顾客更多"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "小镇氛围越好，他们来得越快。"
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "一包%d粒种子 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
@@ -474,6 +492,9 @@ msgstr "热闹的"
 msgid "Busy: a long line"
 msgstr "忙碌：排长队"
 
+msgid "Buy"
+msgstr "购买"
+
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
 
@@ -506,6 +527,9 @@ msgstr "沉静优雅的茶道师傅。"
 
 msgid "Can't stand here"
 msgstr "这里放不了"
+
+msgid "Cancel"
+msgstr "取消"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
@@ -1134,6 +1158,9 @@ msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
 msgid "Grows faster!"
 msgstr "长得更快！"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "%s长成；每块地收获%d个，可卖可做菜。"
+
 msgid "H hides this menu"
 msgstr "按 H 隐藏此菜单"
 
@@ -1592,6 +1619,9 @@ msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
 
 msgid "Matsuri-san"
 msgstr "祭先生"
+
+msgid "Max"
+msgstr "最多"
 
 msgid "Menu"
 msgstr "菜单"
@@ -2079,6 +2109,9 @@ msgstr "在农田种 3 次作物"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "树苗可以种在农场任何空草地（或果园地块）上：长大后会一次又一次结果。"
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
+
 msgid "Plaster wall"
 msgstr "白灰墙"
 
@@ -2333,6 +2366,9 @@ msgstr "芝麻"
 
 msgid "Sesame barley tea"
 msgstr "芝麻麦茶"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "放在钓鱼点；过一会儿会捕到3条那片水里的鱼。"
 
 msgid "Sets"
 msgstr "套组"
@@ -2618,6 +2654,9 @@ msgstr "拍照 (Space)"
 
 msgid "Taken orders"
 msgstr "已接订单"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "让正在生长的作物剩余时间减半。"
 
 msgid "Takoyaki stall"
 msgstr "章鱼烧摊"
@@ -2916,6 +2955,9 @@ msgstr "俊"
 msgid "Total"
 msgstr "合计"
 
+msgid "Total: %d銭"
+msgstr "合计：%d銭"
+
 msgid "Town hall"
 msgstr "镇公所"
 
@@ -3143,6 +3185,9 @@ msgstr "好，教我吧"
 
 msgid "Yoshi"
 msgstr "义"
+
+msgid "You have %d"
+msgstr "已有 %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "你记得我喜欢什么！谢谢，今天真开心。"

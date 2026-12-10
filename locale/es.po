@@ -21,6 +21,12 @@ msgstr "%d planos construidos"
 msgid "%d coins"
 msgstr "%d monedas"
 
+msgid "%d h"
+msgstr "%d h"
+
+msgid "%d min"
+msgstr "%d min"
+
 msgid "%d of %d pasted"
 msgstr "%d de %d pegados"
 
@@ -47,6 +53,12 @@ msgstr "%d%% más rápido"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "%d銭 el plantón"
+
+msgid "%d銭 each"
+msgstr "%d銭 cada uno"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d al día"
@@ -111,6 +123,9 @@ msgstr "El pedido de %s caducó: se fue triste."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
 
+msgid "(not enough coins)"
+msgstr "(no hay monedas suficientes)"
+
 msgid ", "
 msgstr ", "
 
@@ -152,6 +167,9 @@ msgstr "Feria del mercado: vienen más clientes"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Un pueblo más bonito (ambiente) los atrae antes."
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "Un sobre de %d semillas · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "Se ha trazado un camino hasta la calle"
@@ -474,6 +492,9 @@ msgstr "Bullicioso"
 msgid "Busy: a long line"
 msgstr "Ocupado: cola larga"
 
+msgid "Buy"
+msgstr "Comprar"
+
 msgid "Buy and clear the land"
 msgstr "Comprar y desbrozar"
 
@@ -506,6 +527,9 @@ msgstr "Maestra del té tranquila y elegante."
 
 msgid "Can't stand here"
 msgstr "No cabe aquí"
+
+msgid "Cancel"
+msgstr "Cancelar"
 
 msgid "Captain Funaki"
 msgstr "Capitán Funaki"
@@ -1134,6 +1158,9 @@ msgstr "Cultiva hojas de té y tuéstalas en la granja, y volveré a abrir la ca
 msgid "Grows faster!"
 msgstr "¡Crece más rápido!"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "Crece en %s; cada parcela da %d para vender o cocinar."
+
 msgid "H hides this menu"
 msgstr "H oculta este menú"
 
@@ -1592,6 +1619,9 @@ msgstr "¡Aquí Matsuri! Todo el pueblo lo comenta: ¡llega el Gran Festival de 
 
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
+
+msgid "Max"
+msgstr "Máx."
 
 msgid "Menu"
 msgstr "Menú"
@@ -2079,6 +2109,9 @@ msgstr "Planta 3 cultivos en la granja"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "Planta un plantón en cualquier hierba libre de la granja (o una parcela del huerto): crece y luego da fruta una y otra vez."
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "Plántalo en cualquier hierba libre: primer fruto en %s, luego %d frutos cada %s."
+
 msgid "Plaster wall"
 msgstr "Muro de yeso"
 
@@ -2333,6 +2366,9 @@ msgstr "Sésamo"
 
 msgid "Sesame barley tea"
 msgstr "Té de cebada y sésamo"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Colócala en un lugar de pesca; al rato tendrá 3 capturas de esa agua."
 
 msgid "Sets"
 msgstr "Conjuntos"
@@ -2618,6 +2654,9 @@ msgstr "Hacer foto (Espacio)"
 
 msgid "Taken orders"
 msgstr "Pedidos aceptados"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "Quita la mitad del tiempo restante a un cultivo."
 
 msgid "Takoyaki stall"
 msgstr "Puesto de takoyaki"
@@ -2916,6 +2955,9 @@ msgstr "Toshi"
 msgid "Total"
 msgstr "Total"
 
+msgid "Total: %d銭"
+msgstr "Total: %d銭"
+
 msgid "Town hall"
 msgstr "Ayuntamiento"
 
@@ -3143,6 +3185,9 @@ msgstr "Sí, enséñame"
 
 msgid "Yoshi"
 msgstr "Yoshi"
+
+msgid "You have %d"
+msgstr "Tienes %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "¡Recordaste lo que me gusta! Gracias, me alegraste el día."

@@ -39,7 +39,7 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
-	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud"]:
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
 		await _wait(2.0)
@@ -143,6 +143,19 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--store"):  # (D188: the store and its buy window)
+		places.hud.visible = true
+		places.play.open_farm_store(0)
+		await _wait(1.0)
+		await _shot("store_seeds")
+		var crop: ItemData = game.items[&"cabbage"]
+		BuyPopup.ask(places.hud, {"icon": "cabbage", "title": tr(crop.display_name), "owned": 2, "price": crop.seed_cost * GamePlay.SEED_PACK,
+			"coins": game.coins, "most": 20, "unit": "A packet of %d seeds · %d銭" % [GamePlay.SEED_PACK, crop.seed_cost * GamePlay.SEED_PACK],
+			"note": "Grows in 5 min; each plot gives 3 to sell or cook."}, func(_n: int) -> void: pass)
+		await _wait(1.6)
+		await _shot("store_buy_window")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--hud"):  # (D187: the play screen with its buttons, to judge the layout)

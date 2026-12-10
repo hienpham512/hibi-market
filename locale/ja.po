@@ -21,6 +21,12 @@ msgstr "設計図を%d件建てました"
 msgid "%d coins"
 msgstr "%d銭"
 
+msgid "%d h"
+msgstr "%d時間"
+
+msgid "%d min"
+msgstr "%d分"
+
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
 
@@ -47,6 +53,12 @@ msgstr "%d%%速い"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "苗木1本 %d銭"
+
+msgid "%d銭 each"
+msgstr "1つ %d銭"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
@@ -111,6 +123,9 @@ msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
+msgid "(not enough coins)"
+msgstr "（お金が足りません）"
+
 msgid ", "
 msgstr "、"
 
@@ -152,6 +167,9 @@ msgstr "市の縁日：お客さんが増えます"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "種%d粒入り1袋 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "道までの小道を敷きました"
@@ -474,6 +492,9 @@ msgstr "にぎわう"
 msgid "Busy: a long line"
 msgstr "大忙し：長い行列"
 
+msgid "Buy"
+msgstr "買う"
+
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
@@ -506,6 +527,9 @@ msgstr "落ち着いて優雅な茶の師匠。"
 
 msgid "Can't stand here"
 msgstr "ここには置けません"
+
+msgid "Cancel"
+msgstr "やめる"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
@@ -1134,6 +1158,9 @@ msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きま
 msgid "Grows faster!"
 msgstr "早く育つ！"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
+
 msgid "H hides this menu"
 msgstr "H でこのメニューを隠す"
 
@@ -1592,6 +1619,9 @@ msgstr "祭だよ！町じゅうが噂してる。大灯籠祭りの時が来た
 
 msgid "Matsuri-san"
 msgstr "祭さん"
+
+msgid "Max"
+msgstr "最大"
 
 msgid "Menu"
 msgstr "メニュー"
@@ -2079,6 +2109,9 @@ msgstr "畑に作物を3つ植える"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "苗は農場の空いた草地（または果樹園の区画）ならどこにでも植えられます：育つと何度も実をつけます。"
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "空いている草地ならどこでも植えられます。%sで最初の実がなり、その後は%d個ずつ%sごとになります。"
+
 msgid "Plaster wall"
 msgstr "漆喰の塀"
 
@@ -2333,6 +2366,9 @@ msgstr "ごま"
 
 msgid "Sesame barley tea"
 msgstr "ごま麦茶"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
 
 msgid "Sets"
 msgstr "セット"
@@ -2618,6 +2654,9 @@ msgstr "撮る (Space)"
 
 msgid "Taken orders"
 msgstr "受けた注文"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "育っている作物の残り時間を半分にします。"
 
 msgid "Takoyaki stall"
 msgstr "たこ焼き屋台"
@@ -2916,6 +2955,9 @@ msgstr "俊"
 msgid "Total"
 msgstr "合計"
 
+msgid "Total: %d銭"
+msgstr "合計: %d銭"
+
 msgid "Town hall"
 msgstr "町役場"
 
@@ -3143,6 +3185,9 @@ msgstr "はい、教えて"
 
 msgid "Yoshi"
 msgstr "義"
+
+msgid "You have %d"
+msgstr "持っている数: %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "好きなもの、覚えててくれたのね！ありがとう、うれしい一日になったわ。"

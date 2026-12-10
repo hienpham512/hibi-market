@@ -21,6 +21,12 @@ msgstr "Построено по планам: %d"
 msgid "%d coins"
 msgstr "%d монет"
 
+msgid "%d h"
+msgstr "%d ч"
+
+msgid "%d min"
+msgstr "%d мин"
+
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
 
@@ -47,6 +53,12 @@ msgstr "на %d%% быстрее"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "%d銭 за саженец"
+
+msgid "%d銭 each"
+msgstr "%d銭 за штуку"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
@@ -111,6 +123,9 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
+msgid "(not enough coins)"
+msgstr "(не хватает монет)"
+
 msgid ", "
 msgstr ", "
 
@@ -152,6 +167,9 @@ msgstr "Ярмарка: покупателей больше"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "Пакетик из %d семян · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "К нему проложена тропинка до дороги"
@@ -474,6 +492,9 @@ msgstr "Оживлённый"
 msgid "Busy: a long line"
 msgstr "Завал: длинная очередь"
 
+msgid "Buy"
+msgstr "Купить"
+
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
@@ -506,6 +527,9 @@ msgstr "Спокойная и изящная мастер чая."
 
 msgid "Can't stand here"
 msgstr "Сюда нельзя"
+
+msgid "Cancel"
+msgstr "Отмена"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
@@ -1134,6 +1158,9 @@ msgstr "Вырастите и обжарьте чай на ферме — и я 
 msgid "Grows faster!"
 msgstr "Растёт быстрее!"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
+
 msgid "H hides this menu"
 msgstr "H скрывает это меню"
 
@@ -1592,6 +1619,9 @@ msgstr "Это Мацури! Весь город говорит: пора пра
 
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
+
+msgid "Max"
+msgstr "Макс."
 
 msgid "Menu"
 msgstr "Меню"
@@ -2079,6 +2109,9 @@ msgstr "Посадите 3 растения на ферме"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "Сажайте саженец на любую свободную траву фермы (или участок сада): он вырастет и будет плодоносить снова и снова."
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
+
 msgid "Plaster wall"
 msgstr "Оштукатуренная стена"
 
@@ -2333,6 +2366,9 @@ msgstr "Кунжут"
 
 msgid "Sesame barley tea"
 msgstr "Ячменный чай с кунжутом"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "Поставьте у места рыбалки; вскоре в ней будет 3 улова этой воды."
 
 msgid "Sets"
 msgstr "Наборы"
@@ -2618,6 +2654,9 @@ msgstr "Снимок (Пробел)"
 
 msgid "Taken orders"
 msgstr "Принятые заказы"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "Сокращает оставшееся время роста вдвое."
 
 msgid "Takoyaki stall"
 msgstr "Прилавок такояки"
@@ -2916,6 +2955,9 @@ msgstr "Тоси"
 msgid "Total"
 msgstr "Итого"
 
+msgid "Total: %d銭"
+msgstr "Итого: %d銭"
+
 msgid "Town hall"
 msgstr "Ратуша"
 
@@ -3143,6 +3185,9 @@ msgstr "Да, покажите"
 
 msgid "Yoshi"
 msgstr "Ёси"
+
+msgid "You have %d"
+msgstr "У вас %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Вы запомнили, что я люблю! Спасибо, вы сделали мой день."

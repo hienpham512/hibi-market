@@ -21,6 +21,12 @@ msgstr "설계도 %d개 완성"
 msgid "%d coins"
 msgstr "%d전"
 
+msgid "%d h"
+msgstr "%d시간"
+
+msgid "%d min"
+msgstr "%d분"
+
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
 
@@ -47,6 +53,12 @@ msgstr "%d%% 빠름"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d銭 a sapling"
+msgstr "묘목 1그루 %d銭"
+
+msgid "%d銭 each"
+msgstr "개당 %d銭"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
@@ -111,6 +123,9 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
+msgid "(not enough coins)"
+msgstr "(돈이 부족해요)"
+
 msgid ", "
 msgstr ", "
 
@@ -152,6 +167,9 @@ msgstr "장터 축제: 손님이 늘어요"
 
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
+
+msgid "A packet of %d seeds · %d銭"
+msgstr "씨앗 %d개 한 봉지 · %d銭"
 
 msgid "A path to the road was laid for it"
 msgstr "길까지 이어지는 길을 깔았어요"
@@ -474,6 +492,9 @@ msgstr "북적이는"
 msgid "Busy: a long line"
 msgstr "바쁨: 긴 줄"
 
+msgid "Buy"
+msgstr "사기"
+
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
@@ -506,6 +527,9 @@ msgstr "차분하고 우아한 다도 선생."
 
 msgid "Can't stand here"
 msgstr "여기에는 놓을 수 없어요"
+
+msgid "Cancel"
+msgstr "취소"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -1134,6 +1158,9 @@ msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요.
 msgid "Grows faster!"
 msgstr "더 빨리 자라요!"
 
+msgid "Grows in %s; each plot gives %d to sell or cook."
+msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
+
 msgid "H hides this menu"
 msgstr "H 키로 이 메뉴 숨기기"
 
@@ -1592,6 +1619,9 @@ msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때�
 
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
+
+msgid "Max"
+msgstr "최대"
 
 msgid "Menu"
 msgstr "메뉴"
@@ -2079,6 +2109,9 @@ msgstr "농장에 작물 3개 심기"
 msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
 msgstr "묘목은 농장의 빈 풀밭(또는 과수원 칸) 어디에나 심을 수 있어요: 자라면 계속 열매를 맺어요."
 
+msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
+msgstr "빈 풀밭 어디에나 심을 수 있어요. %s 후 첫 열매, 그 뒤로 %d개씩 %s마다 열려요."
+
 msgid "Plaster wall"
 msgstr "회벽 담"
 
@@ -2333,6 +2366,9 @@ msgstr "참깨"
 
 msgid "Sesame barley tea"
 msgstr "참깨 보리차"
+
+msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
+msgstr "낚시터에 놓아두면 잠시 후 그 물의 물고기가 3마리 들어 있어요."
 
 msgid "Sets"
 msgstr "세트"
@@ -2618,6 +2654,9 @@ msgstr "찍기 (Space)"
 
 msgid "Taken orders"
 msgstr "받은 주문"
+
+msgid "Takes away half of a growing crop's time left."
+msgstr "자라는 작물의 남은 시간을 절반으로 줄여요."
 
 msgid "Takoyaki stall"
 msgstr "타코야키 노점"
@@ -2916,6 +2955,9 @@ msgstr "토시"
 msgid "Total"
 msgstr "합계"
 
+msgid "Total: %d銭"
+msgstr "합계: %d銭"
+
 msgid "Town hall"
 msgstr "마을 회관"
 
@@ -3143,6 +3185,9 @@ msgstr "네, 알려 줘요"
 
 msgid "Yoshi"
 msgstr "요시"
+
+msgid "You have %d"
+msgstr "보유: %d"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루가 즐거워졌어요."

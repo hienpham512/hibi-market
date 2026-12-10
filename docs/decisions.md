@@ -2548,3 +2548,18 @@ The owner: "too many buttons on the screen, can we minimise them?"
 - "Tools" and "More" are translated into the nine languages.
 - `--soft-farm-demo=… --hud`: the play screen with its buttons.
 - Screenshot (local only): `docs/screenshots/realistic/hud_fewer_buttons.png`.
+
+## D188 — The store's buy window, like Hibi Town's (10 Dec)
+The owner: "improve the store, make it like Hibi Town's store modal and buy, with details and action buttons (add
+quantity…)".
+- `BuyPopup` (`src/ui/game/buy_popup.gd`), after Hibi Town's (one way to buy from an item card), in the lantern-night
+  look. It opens on its own top layer, over the store's window.
+  - The item's picture, its name, how many the player has, the unit and price, and what it is (grow time and
+    harvest; what an item does; when a tree bears).
+  - How many: −, the count, +, Max (as many as the coins allow).
+  - The total, red with "not enough coins" when short; Buy is disabled then.
+  - Cancel and Buy; the shade or Esc cancels.
+- The store's seeds (by the packet, up to 20), farming items (up to 30) and saplings (up to 10) open it instead of
+  buying on the card. The requests carry the count; saplings take one request each, the server deciding each.
+- Its texts are in the nine languages.
+- `--soft-farm-demo=… --store`.

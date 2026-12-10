@@ -3579,12 +3579,17 @@ func _store_seeds(w: CatalogWindow) -> void:
 		var crop: ItemData = item
 		w.card(String(item.id), "%s  ×%d" % [tr(item.display_name), have],
 			(tr("Level %d") % item.unlock_level) if locked else Money.t(tr("%d packets · %d銭")) % [SEED_PACK, item.seed_cost * SEED_PACK],
-			not locked and game.coins >= item.seed_cost * SEED_PACK, func() -> void: _buy_seeds(crop))
+			not locked and game.coins >= item.seed_cost * SEED_PACK, func() -> void:  # (D188: Hibi Town's buy window: how many, then Buy)
+				BuyPopup.ask(hud, {"icon": String(crop.id), "title": tr(crop.display_name), "owned": int(game.seeds.get(String(crop.id), 0)),
+					"price": crop.seed_cost * SEED_PACK, "coins": game.coins, "most": 20,
+					"unit": Money.t(tr("A packet of %d seeds · %d銭")) % [SEED_PACK, crop.seed_cost * SEED_PACK],
+					"note": tr("Grows in %s; each plot gives %d to sell or cook.") % [_time_words(crop.grow_seconds), crop.harvest]},
+					func(n: int) -> void: _buy_seeds(crop, n)))
 	w.note(tr("Buying puts the seeds in hand: move over empty plots to plant."))
 
 
-func _buy_seeds(crop: ItemData) -> void:
-	var r: BackendResult = await ask(&"buy_seeds", {"crop": String(crop.id), "count": SEED_PACK})
+func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
+	var r: BackendResult = await ask(&"buy_seeds", {"crop": String(crop.id), "count": SEED_PACK * maxi(1, packets)})
 	if not r.accepted:
 		return
 	_sound(&"coin")
@@ -3598,14 +3603,18 @@ func _store_items(w: CatalogWindow) -> void:
 		var locked: bool = f.unlock_level > game.level
 		var have: int = int(game.farm_items.get(String(f.id), 0))
 		var item: FarmItemData = f
-		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else Money.t("3 · %d銭") % (f.price * 3),
-			not locked and game.coins >= f.price * 3, func() -> void: _buy_item(item))
+		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else Money.t("%d銭") % f.price,
+			not locked and game.coins >= f.price, func() -> void:  # (D188: how many, then Buy)
+				BuyPopup.ask(hud, {"icon": item.icon, "title": tr(item.display_name), "owned": int(game.farm_items.get(String(item.id), 0)),
+					"price": item.price, "coins": game.coins, "most": 30, "unit": Money.t(tr("%d銭 each")) % item.price,
+					"note": tr("Takes away half of a growing crop's time left.") if item.effect != FarmItemData.Effect.TRAP else tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.")},
+					func(n: int) -> void: _buy_item(item, n)))
 	w.note(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."))
 	w.note(tr("Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."))
 
 
-func _buy_item(f: FarmItemData) -> void:
-	var r: BackendResult = await ask(&"buy_farm_item", {"item": String(f.id), "count": 3})
+func _buy_item(f: FarmItemData, n: int = 3) -> void:
+	var r: BackendResult = await ask(&"buy_farm_item", {"item": String(f.id), "count": maxi(1, n)})
 	if not r.accepted:
 		return
 	_sound(&"coin")
@@ -4021,8 +4030,31 @@ func _store_trees(w: CatalogWindow) -> void:
 		var have: int = int(game.saplings.get(String(t.id), 0))
 		var tree: TreeData = t
 		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
-			not locked and game.coins >= t.sapling_cost, func() -> void: _buy_sapling(tree))
+			not locked and game.coins >= t.sapling_cost, func() -> void:  # (D188: how many, then Buy)
+				BuyPopup.ask(hud, {"icon": String(tree.fruit), "title": tr(tree.display_name), "owned": int(game.saplings.get(String(tree.id), 0)),
+					"price": tree.sapling_cost, "coins": game.coins, "most": 10, "unit": Money.t(tr("%d銭 a sapling")) % tree.sapling_cost,
+					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
+					func(n: int) -> void: _buy_saplings(tree, n)))
 	w.note(tr("Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."))
+
+
+## D188: several saplings, one request each (the server decides each).
+func _buy_saplings(t: TreeData, n: int) -> void:
+	for i: int in maxi(1, n):
+		var r: BackendResult = await ask(&"buy_sapling", {"tree": String(t.id)})
+		if not r.accepted:
+			break
+	_sound(&"coin")
+	close_window()
+	hold("sapling:" + String(t.id))
+	hud.toast(tr("A %s sapling in hand: click open grass to plant it.") % tr(t.display_name))
+
+
+## Words for a duration ("5 min", "2 h").
+func _time_words(seconds: int) -> String:
+	if seconds >= 3600:
+		return tr("%d h") % int(round(seconds / 3600.0))
+	return tr("%d min") % maxi(1, int(round(seconds / 60.0)))
 
 
 func _buy_sapling(t: TreeData) -> void:
