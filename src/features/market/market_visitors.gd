@@ -324,8 +324,21 @@ func _choose_store() -> BuildingSlot:
 	if market.game != null and rng.randf() < 0.85:  # (most come to buy the player's goods: D102)
 		var stocked: Array[BuildingSlot] = layout.buildings.filter(func(b: BuildingSlot) -> bool:
 			return b.in_menu and market.game.stock_total(b.id) > 0 and line_length(String(b.id)) < MAX_QUEUE)
-		if not stocked.is_empty():
-			return stocked[rng.randi() % stocked.size()]
+		if not stocked.is_empty():  # (D221: the places holding what the weather calls for draw three times the people)
+			var wanted: Array[String] = Demand.wanted(market.game.now())
+			var weights: Array[float] = []
+			var total: float = 0.0
+			for b: BuildingSlot in stocked:
+				var shelf: Dictionary = market.game.stock.get(String(b.id), {})
+				var w: float = 3.0 if shelf.keys().any(func(k: Variant) -> bool: return wanted.has(String(k))) else 1.0
+				weights.append(w)
+				total += w
+			var roll: float = rng.randf() * total
+			for i: int in stocked.size():
+				roll -= weights[i]
+				if roll <= 0.0:
+					return stocked[i]
+			return stocked.back()
 	return layout.buildings[rng.randi() % maxi(1, layout.buildings.size())]
 
 

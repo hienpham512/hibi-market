@@ -114,6 +114,9 @@ msgstr "%s si è trasferito in città!"
 msgid "%s reward!"
 msgstr "Premio del %s!"
 
+msgid "%s sell for more today."
+msgstr "%s si vendono a più oggi."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -768,6 +771,9 @@ msgstr "Anteprima giorno / notte (N)"
 msgid "Day customers"
 msgstr "Clienti del giorno"
 
+msgid "Day report"
+msgstr "Resoconto del giorno"
+
 msgid "Deck tile"
 msgstr "Pedana in legno"
 
@@ -854,9 +860,6 @@ msgstr "Posto libero"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vuoto. Pianta nei campi della fattoria, poi prepara prodotti nei laboratori."
-
-msgid "End market"
-msgstr "Chiudi mercato"
 
 msgid "Epic"
 msgstr "Epico"
@@ -1818,6 +1821,9 @@ msgstr "Nuovo titolo: %s"
 msgid "New to try:"
 msgstr "Da provare:"
 
+msgid "Next hour: %s"
+msgstr "Prossima ora: %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Prossimo: %d posti in coda, %d%% più veloce"
 
@@ -1992,9 +1998,6 @@ msgstr "Aperto"
 msgid "Open Staff"
 msgstr "Apri Personale"
 
-msgid "Open market"
-msgstr "Apri mercato"
-
 msgid "Open the Customer Book"
 msgstr "Apri il libro dei clienti"
 
@@ -2162,9 +2165,6 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Bancarella di ceramiche"
-
-msgid "Press again to end"
-msgstr "Premi di nuovo per chiudere"
 
 msgid "Profit of the market day"
 msgstr "Guadagno della giornata di mercato"
@@ -3134,6 +3134,9 @@ msgstr "Falce calante"
 
 msgid "Waning gibbous"
 msgstr "Gibbosa calante"
+
+msgid "Wanted: %s"
+msgstr "Richiesto: %s"
 
 msgid "Watch from the front"
 msgstr "Guarda di fronte"

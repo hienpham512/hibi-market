@@ -365,7 +365,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 			out_at[store] = game.now() - game.market_open_at
 			game.today["sold_out_at"] = out_at
 	var night: bool = bool(r.payload.get("night", false))
-	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1]
+	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1] \
+		* Demand.bonus(game.now(), key)  # (D221: wanted in this weather or season: it sells for more)
 	var paid: int
 	if night:
 		paid = maxi(1, int(round(item.fox_price() * spend)))
@@ -393,7 +394,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 
 func _tip(r: BackendRequest) -> BackendResult:
 	var night: bool = bool(r.payload.get("night", false))
-	var spend: float = float(r.payload.get("spend", 1.0)) * float(r.payload.get("level", 1))
+	var spend: float = float(r.payload.get("spend", 1.0)) * float(r.payload.get("level", 1)) \
+		* Demand.town_bonus(game.now(), String(r.payload.get("town", "")))  # (D221: an umbrella shop in the rain…)
 	var paid: int = maxi(1, int(round((1.0 if night else 3.0) * spend)))
 	if night:
 		game.fox += paid

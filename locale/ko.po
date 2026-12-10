@@ -114,6 +114,9 @@ msgstr "%s 님이 마을로 이사 왔어요!"
 msgid "%s reward!"
 msgstr "%s 보상!"
 
+msgid "%s sell for more today."
+msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -768,6 +771,9 @@ msgstr "낮 / 밤 미리보기 (N)"
 msgid "Day customers"
 msgstr "낮 손님"
 
+msgid "Day report"
+msgstr "하루 보고서"
+
 msgid "Deck tile"
 msgstr "나무 데크"
 
@@ -854,9 +860,6 @@ msgstr "빈자리"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
-
-msgid "End market"
-msgstr "장 마치기"
 
 msgid "Epic"
 msgstr "에픽"
@@ -1818,6 +1821,9 @@ msgstr "새 칭호: %s"
 msgid "New to try:"
 msgstr "새로 해 볼 것:"
 
+msgid "Next hour: %s"
+msgstr "다음 한 시간: %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
@@ -1992,9 +1998,6 @@ msgstr "열림"
 msgid "Open Staff"
 msgstr "직원 열기"
 
-msgid "Open market"
-msgstr "장 열기"
-
 msgid "Open the Customer Book"
 msgstr "손님 도감 열기"
 
@@ -2162,9 +2165,6 @@ msgstr "폰키치"
 
 msgid "Pottery stall"
 msgstr "도자기 노점"
-
-msgid "Press again to end"
-msgstr "한 번 더 누르면 종료"
 
 msgid "Profit of the market day"
 msgstr "이번 장의 이익"
@@ -3134,6 +3134,9 @@ msgstr "그믐달"
 
 msgid "Waning gibbous"
 msgstr "기우는 달"
+
+msgid "Wanted: %s"
+msgstr "인기: %s"
 
 msgid "Watch from the front"
 msgstr "정면에서 보기"

@@ -1888,6 +1888,14 @@ func _fill_stall_front(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 ## after the market. Works before and while the market runs; the card stays open.
 func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	var store := String(slot.id)
+	var family: String = game.family_of(store)
+	var wanted_here: Array[String] = []  # (D221: what this weather and season call for, among this place's goods)
+	for id: String in Demand.wanted(game.now()):
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		if it != null and String(it.store) == family:
+			wanted_here.append(tr(it.display_name))
+	if not wanted_here.is_empty():
+		w.note(tr("%s sell for more today.") % ", ".join(wanted_here))
 	var space: Vector2i = MarketRules.room(game, store, slot.level)
 	var plan: Array = _plan_of(store)
 	var shelf: Dictionary = game.stock.get(store, {})
@@ -2295,7 +2303,10 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
 			game.tally("too_dear")
 			return
-		if randf() < 0.7:  # (most take from the front shelf first: the setup card's order, D111)
+		var wanted: Array[String] = Demand.wanted(game.now())
+		if picks.any(func(k: Variant) -> bool: return wanted.has(String(k))) and randf() < 0.8:  # (D221: what the weather calls for, first)
+			picks.sort_custom(func(a: Variant, b: Variant) -> bool: return wanted.has(String(a)) and not wanted.has(String(b)))
+		elif randf() < 0.7:  # (most take from the front shelf first: the setup card's order, D111)
 			var order: Array = (game.setups.get(String(slot.id), {}) as Dictionary).get("order", [])
 			picks.sort_custom(func(a: Variant, b: Variant) -> bool:
 				var ia: int = order.find(String(a))
@@ -2315,7 +2326,9 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			return
 		r.data["paid"] = paid_total
 	else:
-		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level}))
+		var town := slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
+		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level,
+			"town": String(town.id) if town != null else ""}))
 	if r.accepted and is_instance_valid(c):
 		_sound(&"coin")
 		var paid: int = int(r.data.paid)
@@ -2520,7 +2533,10 @@ func _process(delta: float) -> void:
 	if p.lighting != null:  # (the HUD's clock)
 		var h: float = p.lighting.hour()
 		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
-		hud.set_weather(Weather.label(game.now()))
+		var tip: String = Demand.tip(game.now(), func(id: String) -> String:  # (D221: the weather tips: what to prepare)
+			var item: ItemData = game.items.get(StringName(id)) as ItemData
+			return tr(item.display_name) if item != null else id)
+		hud.set_weather(Weather.label(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
 	_show_kit(p)
 	if p is FarmBase:
 		_show_orchard(p)
@@ -3179,7 +3195,7 @@ func _show_market() -> void:
 	elif not sold_out:
 		_sold_out_told = false
 	# v5 (D219): the sign shows the day and its time; the market is always open
-	var day: int = MarketRules.game_day(game.now())
+	var day: int = int(game.today.get("day", game.market_days)) + 1  # (the player's own market days, from day 1)
 	var text: String = tr("Day %d · %s") % [day, GameClock.clock_text(MarketRules.hour_of(game.now()) * 60.0, GameLanguage.current())]
 	if sold_out:
 		text += " · " + tr("Sold out")

@@ -114,6 +114,9 @@ msgstr "%sが町に引っ越してきました！"
 msgid "%s reward!"
 msgstr "%sのごほうび！"
 
+msgid "%s sell for more today."
+msgstr "今日は%sが高く売れます。"
+
 msgid "%s · %s"
 msgstr "%s・%s"
 
@@ -768,6 +771,9 @@ msgstr "昼 / 夜の確認 (N)"
 msgid "Day customers"
 msgstr "昼のお客さま"
 
+msgid "Day report"
+msgstr "一日の報告"
+
 msgid "Deck tile"
 msgstr "板敷き"
 
@@ -854,9 +860,6 @@ msgstr "空き"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空っぽです。畑に作物を植えて、工房で品物を作りましょう。"
-
-msgid "End market"
-msgstr "市を終える"
 
 msgid "Epic"
 msgstr "秘"
@@ -1818,6 +1821,9 @@ msgstr "新しい称号：%s"
 msgid "New to try:"
 msgstr "新しく試せるもの："
 
+msgid "Next hour: %s"
+msgstr "次の1時間：%s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
 
@@ -1992,9 +1998,6 @@ msgstr "開いている"
 msgid "Open Staff"
 msgstr "スタッフを開く"
 
-msgid "Open market"
-msgstr "市を開く"
-
 msgid "Open the Customer Book"
 msgstr "お客さん図鑑を開く"
 
@@ -2162,9 +2165,6 @@ msgstr "ぽん吉"
 
 msgid "Pottery stall"
 msgstr "焼き物屋台"
-
-msgid "Press again to end"
-msgstr "もう一度押すと終了"
 
 msgid "Profit of the market day"
 msgstr "市の一日のもうけ"
@@ -3134,6 +3134,9 @@ msgstr "有明月"
 
 msgid "Waning gibbous"
 msgstr "寝待月"
+
+msgid "Wanted: %s"
+msgstr "人気：%s"
 
 msgid "Watch from the front"
 msgstr "正面から見る"

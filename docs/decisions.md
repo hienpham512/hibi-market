@@ -3139,3 +3139,25 @@ The owner: "only hired sellers serve" (no stall serves on its own at any level).
 - Orders are still taken by hand (or by a seller).
 - **Phase C** needed no new rule: with the market always open, the Setup tab (goods, quantities, prices: lower,
   suggested, higher) works at any moment, and the shelves are filled from the storehouse whenever the player likes.
+
+## D221 — Game flow v5, phase D: weather and season decide what sells; weather tips (10 Dec)
+
+The owner: "the customers' needs depend on the weather and the season (rain: umbrellas); the weather tips tell the
+player what to prepare". `Demand` (pure functions of UTC: the weather is drawn per real hour, known in advance):
+- **Wanted goods:** each weather has its list (rain: hot udon, hōtō, clam soup, tea; snow: hōtō, udon, hōjicha, imo
+  yōkan, sweet potato; blossom: dango, strawberry daifuku, matcha, onigiri; falling leaves: sweet potato, kabocha,
+  persimmon, senbei, mikan), and so does each season.
+  - Wanted goods sell for 25% more (`sell`).
+  - Customers pick them first.
+  - Stalls holding them draw three times the customers (`MarketVisitors._choose_store`).
+- **Town businesses** in their weather earn double tips (`tip` gets the business's id): the umbrella shop, bathhouse
+  and noodle shop in the rain; oden, bathhouse, izakaya and sake in the snow; dango café, sake and flowers in the
+  blossom; yakitori, tea and pottery among falling leaves; fans and kites, goldfish and masks on clear summer days.
+- **Weather tips:** the HUD's clock shows the season and weather, "Wanted: …" (three goods), and "Next hour: …" when
+  the weather will change. A stall's Setup tab says which of its goods sell for more today.
+- There is no "home goods" family yet (umbrellas are the umbrella shop's business, not stock). Goods to stock for it
+  would come with its own workshop.
+- **The market sign:** "Day N" counts the player's own market days from 1, and its button reads **Day report** (it
+  opens the last day's report).
+- Tests: `test_demand.gd` (rain wants hot soups; a wanted good fetches more; double tips; the next hour told). The
+  special and price tests multiply by the weather's factor.

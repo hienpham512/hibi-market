@@ -114,6 +114,9 @@ msgstr "¡%s se mudó al pueblo!"
 msgid "%s reward!"
 msgstr "¡Recompensa del %s!"
 
+msgid "%s sell for more today."
+msgstr "%s se venden más caros hoy."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -768,6 +771,9 @@ msgstr "Vista día / noche (N)"
 msgid "Day customers"
 msgstr "Clientes de día"
 
+msgid "Day report"
+msgstr "Informe del día"
+
 msgid "Deck tile"
 msgstr "Tarima"
 
@@ -854,9 +860,6 @@ msgstr "Hueco libre"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vacío. Planta en los campos de la granja y luego prepara productos en los talleres."
-
-msgid "End market"
-msgstr "Cerrar mercado"
 
 msgid "Epic"
 msgstr "Épico"
@@ -1818,6 +1821,9 @@ msgstr "Nuevo título: %s"
 msgid "New to try:"
 msgstr "Novedades:"
 
+msgid "Next hour: %s"
+msgstr "Próxima hora: %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
@@ -1992,9 +1998,6 @@ msgstr "Abierto"
 msgid "Open Staff"
 msgstr "Abrir Personal"
 
-msgid "Open market"
-msgstr "Abrir mercado"
-
 msgid "Open the Customer Book"
 msgstr "Abrir el libro de clientes"
 
@@ -2162,9 +2165,6 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
-
-msgid "Press again to end"
-msgstr "Pulsa otra vez para cerrar"
 
 msgid "Profit of the market day"
 msgstr "Beneficio del día de mercado"
@@ -3134,6 +3134,9 @@ msgstr "Luna menguante"
 
 msgid "Waning gibbous"
 msgstr "Gibosa menguante"
+
+msgid "Wanted: %s"
+msgstr "Se busca: %s"
 
 msgid "Watch from the front"
 msgstr "Mirar de frente"

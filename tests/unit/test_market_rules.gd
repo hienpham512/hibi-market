@@ -109,7 +109,7 @@ func test_goals_orders_and_prices() -> void:
 	coins = game.coins
 	var dear: BackendResult = _ask(&"sell", {"store": "vegetable", "night": false, "spend": 1.0})
 	var price: int = (game.items[&"daikon"] as ItemData).price
-	assert_eq(int(dear.data.paid), int(round(price * 1.3)), "dear prices: more each")
+	assert_eq(int(dear.data.paid), int(round(price * 1.3 * Demand.bonus(game.now(), "daikon"))), "dear prices: more each (times the weather's factor, D221)")
 	var back := GameState.new()
 	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
 	assert_true(back.goals_done.has("c1_plant") and int(back.prices["daikon"]) == 1 and back.chapter == 2, "goals, prices, the chapter are saved")

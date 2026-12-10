@@ -299,7 +299,7 @@ func _ready() -> void:
 	_market_preview = HBoxContainer.new()  # (who is likely today: game-flow 3.1)
 	_market_preview.add_theme_constant_override(&"separation", 4)
 	sign_col.add_child(_market_preview)
-	_market_button = UiStyle.night_button(tr("Open market"), 12)
+	_market_button = UiStyle.night_button(tr("Day report"), 12)  # (v5, D219: the market never closes)
 	_market_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_market_button.custom_minimum_size = Vector2(150, 32)  # (D187: smaller)
 	_market_button.pressed.connect(func() -> void: market_pressed.emit())
@@ -420,10 +420,7 @@ func set_market(open: bool, text: String, glow: bool, armed: bool, fraction: flo
 	_market_ring.fraction = fraction
 	_market_ring.lit = open
 	_market_ring.queue_redraw()
-	if not open:
-		_market_button.text = tr("Open market")
-	else:
-		_market_button.text = tr("Press again to end") if armed else tr("End market")
+	_market_button.text = tr("Day report")  # (v5, D219: it opens the last day's report; the market never closes)
 	_market_button.modulate = Color(1.0, 0.86, 0.55) if glow or not open else Color.WHITE
 	_market_text.add_theme_color_override(&"font_color", Color("ffd27a") if glow else UiPanel.TEXT)
 

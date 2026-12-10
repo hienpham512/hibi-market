@@ -114,6 +114,9 @@ msgstr "%s đã chuyển đến thị trấn!"
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
 
+msgid "%s sell for more today."
+msgstr "Hôm nay %s bán được giá hơn."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -768,6 +771,9 @@ msgstr "Xem ngày / đêm (N)"
 msgid "Day customers"
 msgstr "Khách ban ngày"
 
+msgid "Day report"
+msgstr "Báo cáo ngày"
+
 msgid "Deck tile"
 msgstr "Sàn gỗ"
 
@@ -854,9 +860,6 @@ msgstr "Chỗ trống"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Trống. Hãy trồng trên ruộng ở trang trại, rồi làm hàng trong xưởng."
-
-msgid "End market"
-msgstr "Kết thúc chợ"
 
 msgid "Epic"
 msgstr "Sử thi"
@@ -1818,6 +1821,9 @@ msgstr "Danh hiệu mới: %s"
 msgid "New to try:"
 msgstr "Mới mở khóa:"
 
+msgid "Next hour: %s"
+msgstr "Giờ tới: %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
@@ -1992,9 +1998,6 @@ msgstr "Đã mở"
 msgid "Open Staff"
 msgstr "Mở Nhân viên"
 
-msgid "Open market"
-msgstr "Mở chợ"
-
 msgid "Open the Customer Book"
 msgstr "Mở sổ khách hàng"
 
@@ -2162,9 +2165,6 @@ msgstr "Ponkichi"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
-
-msgid "Press again to end"
-msgstr "Nhấn lần nữa để kết thúc"
 
 msgid "Profit of the market day"
 msgstr "Lãi của phiên chợ"
@@ -3134,6 +3134,9 @@ msgstr "Trăng lưỡi liềm cuối tháng"
 
 msgid "Waning gibbous"
 msgstr "Trăng khuyết cuối tháng"
+
+msgid "Wanted: %s"
+msgstr "Đang được chuộng: %s"
 
 msgid "Watch from the front"
 msgstr "Xem từ phía trước"

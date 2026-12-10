@@ -34,7 +34,8 @@ func test_special_doubles_and_fair() -> void:
 	game.stock["p1"] = {"daikon": 4}
 	game.today["special"] = "daikon"
 	var r: BackendResult = _ask(&"sell", {"store": "p1", "item": "daikon", "night": false, "spend": 1.0})
-	assert_eq(int(r.data.paid), (game.items[&"daikon"] as ItemData).price * 2, "today's special: double")
+	assert_eq(int(r.data.paid), int(round((game.items[&"daikon"] as ItemData).price * Demand.bonus(game.now(), "daikon"))) * 2,
+		"today's special: double (times the weather's own factor, D221)")
 	assert_true(Extras.is_fair(6) and not Extras.is_fair(5), "every 7th day is a fair")
 	assert_eq(_ask(&"fair_prize", {}).error, &"not_ready", "30 sales first")
 	game.today["sold"] = {"daikon": 30}

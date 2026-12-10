@@ -114,6 +114,9 @@ msgstr "%s переехал(а) в город!"
 msgid "%s reward!"
 msgstr "Награда: %s!"
 
+msgid "%s sell for more today."
+msgstr "%s сегодня продаются дороже."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -768,6 +771,9 @@ msgstr "Предпросмотр день / ночь (N)"
 msgid "Day customers"
 msgstr "Дневные гости"
 
+msgid "Day report"
+msgstr "Отчёт за день"
+
 msgid "Deck tile"
 msgstr "Деревянный настил"
 
@@ -854,9 +860,6 @@ msgstr "Свободное место"
 
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Пусто. Посадите что-нибудь на полях фермы, потом сделайте товары в мастерских."
-
-msgid "End market"
-msgstr "Закрыть рынок"
 
 msgid "Epic"
 msgstr "Эпический"
@@ -1818,6 +1821,9 @@ msgstr "Новый титул: %s"
 msgid "New to try:"
 msgstr "Новое:"
 
+msgid "Next hour: %s"
+msgstr "Следующий час: %s"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -1992,9 +1998,6 @@ msgstr "Открыто"
 msgid "Open Staff"
 msgstr "Открыть персонал"
 
-msgid "Open market"
-msgstr "Открыть рынок"
-
 msgid "Open the Customer Book"
 msgstr "Открыть книгу покупателей"
 
@@ -2162,9 +2165,6 @@ msgstr "Понкити"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
-
-msgid "Press again to end"
-msgstr "Нажмите ещё раз, чтобы закрыть"
 
 msgid "Profit of the market day"
 msgstr "Прибыль рыночного дня"
@@ -3134,6 +3134,9 @@ msgstr "Убывающий серп"
 
 msgid "Waning gibbous"
 msgstr "Убывающая луна"
+
+msgid "Wanted: %s"
+msgstr "Спрос: %s"
 
 msgid "Watch from the front"
 msgstr "Смотреть спереди"
