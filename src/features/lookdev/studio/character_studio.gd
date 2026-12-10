@@ -108,6 +108,9 @@ func _build_controls_panel() -> void:
 	_tabs.add_child(_build_animation_tab())
 	_tabs.add_child(_build_rig_tab())
 	_tabs.tab_changed.connect(func(i: int) -> void: _enter_workshop(i as Workshop))
+	var reload: Button = _small_button("Reload this character from its files (F5)", func() -> void: reload_from_file())
+	reload.tooltip_text = "After a re-rig, or a change to the model, face or animation files made outside the studio"
+	box.add_child(reload)
 	_status = UiStyle.label("", 9, UiStyle.MUTED)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_status)
@@ -120,6 +123,8 @@ func show_character(data: CastCharacterData) -> void:
 	_face_dirty = false
 	_anim_dirty = false
 	_load_face()
+	if FileAccess.file_exists(ProjectSettings.globalize_path(CharacterFixes.face_path(String(data.id)))):
+		_preview_face()  # (the face file as it is on disk now, even before the editor imports it)
 	_load_animation_fix()
 	_load_rig()
 	_enter_workshop(workshop)
@@ -822,6 +827,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F5:
+		reload_from_file()
+		get_viewport().set_input_as_handled()
+		return
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_Z and (key.ctrl_pressed or key.meta_pressed):
 		if workshop == Workshop.FACE:
 			_undo_face()
@@ -912,19 +921,25 @@ func _rerig() -> void:
 
 ## Shows the re-rigged model straight from its new file (the editor imports it again when it gets the focus).
 func _rerig_finished() -> void:
-	var data: CastCharacterData = null
 	for d: CastCharacterData in cast:
 		if String(d.id) == _rerig_id:
-			data = d
+			if reload_from_file(d):
+				_say("Re-rigged %s. The old model is in art_source/characters/%s/work. Click into the Godot editor so it imports the new file." % [_rerig_id, _rerig_id])
+
+
+## Reload (F5, the Reload button): the shown character again from its files on disk: its model (read straight from
+## the .glb, so a re-rig or a change made outside shows without restarting), its face and its animation fixes.
+func reload_from_file(data: CastCharacterData = null) -> bool:
+	data = data if data != null else selected
 	if data == null or data.model == null:
-		return
+		return false
 	var path: String = data.model.resource_path
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	var err: Error = doc.append_from_file(ProjectSettings.globalize_path(path), state)
 	if err != OK:
-		_say("Re-rig finished, but the new model could not be read (%s)." % error_string(err))
-		return
+		_say("Could not read %s (%s)." % [path, error_string(err)])
+		return false
 	var root: Node = doc.generate_scene(state)
 	for n: Node in root.find_children("*", "", true, false):
 		n.owner = root
@@ -933,9 +948,14 @@ func _rerig_finished() -> void:
 	root.free()
 	scene.take_over_path(path)
 	data.model = scene
+	var fix_path: String = CharacterFixes.animation_fix_path(String(data.id))
+	if ResourceLoader.exists(fix_path):
+		ResourceLoader.load(fix_path, "", ResourceLoader.CACHE_MODE_REPLACE)
+	_face_dirty = false
+	_anim_dirty = false
 	show_character(data)
-	_say("Re-rigged %s. The old model is in art_source/characters/%s/work. Click into the Godot editor so it imports the new file." % [_rerig_id, _rerig_id])
-
+	_say("Reloaded %s from its files." % String(data.id))
+	return true
 
 ## Checks the layout from a synced copy (never the main folder while the editor is open), nothing saved:
 ##   godot --path <copy> res://src/features/lookdev/studio/character_studio.tscn -- --studio-demo=<folder> [--viewer-id=c01_hana]
