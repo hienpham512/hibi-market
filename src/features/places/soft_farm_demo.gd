@@ -39,7 +39,7 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
-	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store", "--windows"]:
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store", "--windows", "--workshops"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
 		await _wait(2.0)
@@ -143,6 +143,27 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--workshops"):  # (D190: each workshop at work, close)
+		for ws: BuildingSlot in farm.layout.buildings:
+			if not MarketRules.FACTORY_PRICE.has(String(ws.id)):
+				continue
+			game.farm_built[String(ws.id)] = true
+			if ws.has_meta(&"site"):
+				farm.build_on_site(ws.id)
+			farm.set_building_level(ws.id, 3)
+			for r: RecipeData in game.recipes.values():
+				if String(r.workshop) == String(ws.id):
+					game.crafting[String(ws.id)] = {"recipe": String(r.id), "start": game.now() - 2, "seconds": 3600}
+					break
+		await _wait(UpgradeEffect.SECONDS + 2.0)
+		for ws: BuildingSlot in farm.layout.buildings:
+			if not MarketRules.FACTORY_PRICE.has(String(ws.id)) or not farm.building_nodes.has(ws.id):
+				continue
+			await _view(farm, (farm.building_nodes[ws.id] as Node3D).global_position, 0.09, 0)
+			await _wait(1.6)
+			await _shot("ws_" + String(ws.id))
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--windows"):  # (D189: the game's windows in the night look)

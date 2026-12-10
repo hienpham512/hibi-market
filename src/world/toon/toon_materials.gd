@@ -98,16 +98,16 @@ static func family_of(base: String, grain: bool) -> String:
 	for k: String in ["shoji", "interior", "paper", "andon", "lantern"]:
 		if n.contains(k):
 			return "paper"
-	for k: String in ["plaster", "gable", "upperbody", "clay"]:
+	for k: String in ["plaster", "gable", "upperbody", "clay", "kiln"]:
 		if n.contains(k):
 			return "plaster"
-	for k: String in ["stone", "footing", "rock", "pebble", "cobble"]:
+	for k: String in ["stone", "footing", "rock", "pebble", "cobble", "hearth", "stove", "firebox", "millbed", "millstone"]:
 		if n.contains(k):
 			return "stone"
 	for k: String in ["strawcut", "strawend"]:  # (D179: a thatch's cut eave, straw ends on)
 		if n.contains(k):
 			return "strawend"
-	for k: String in ["straw", "thatch", "basket", "zaru", "sheaf", "tawara", "hay", "burlap", "rope"]:
+	for k: String in ["straw", "thatch", "basket", "zaru", "sheaf", "tawara", "hay", "burlap", "rope", "steamer", "hoiro", "tray"]:
 		if n.contains(k):
 			return "straw"
 	for k: String in FOODS:
@@ -116,7 +116,7 @@ static func family_of(base: String, grain: bool) -> String:
 	if grain:
 		return "wood"
 	for k: String in ["wood", "plank", "post", "beam", "shingle", "board", "barge", "rafter", "soffit", "counter", "deck",
-			"floor", "porch", "rail", "log", "bamboo", "crate", "barrel", "step", "bench", "cart", "wheel"]:
+			"floor", "porch", "rail", "log", "bamboo", "crate", "barrel", "step", "bench", "cart", "wheel", "tub", "bucket", "usu", "kine", "press", "lever", "counter"]:
 		if n.contains(k):
 			return "wood"
 	return "plain"

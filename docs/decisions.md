@@ -2575,3 +2575,20 @@ The owner: "a lot of places still use Hibi Town's button layout, which doesn't f
 - The labels already turned light on night (`ink`), and the frames were already night.
 - `--soft-farm-demo=… --windows`: the storehouse, today's tasks, orders, staff and books.
 - Screenshot (local only): `docs/screenshots/realistic/windows_night.jpg`.
+
+## D190 — The workshops at work: moving parts, smoke, steam and fire (10 Dec)
+The owner: "the workshops need animation while they are working".
+- `WorkshopLife` (`src/world/farm/workshop_life.gd`), added by `PlaceBase` to every farm workshop's model, works
+  while the workshop has a job in hand (`game.crafting`, started and not finished). Idle, everything stands still and
+  the smoke, steam and glow die away.
+  - The sweets kitchen's mallet pounds the mochi.
+  - The feed mill's water wheel turns and its millstone grinds round.
+  - The tofu press's lever presses down and up.
+  - The sushi bench's banner sways.
+  - Steam rises from the steamers, pots, tofu tank and tea trays.
+  - Smoke rises from the chimney, the kiln and the tea stove.
+  - A warm flickering firelight sits on the grill's coals, the kiln and the firebox.
+- More surfaces take the real detail textures (`family_of`): kiln (plaster); hearth, stove, firebox, millstones
+  (stone); steamers, drying trays (straw weave); tubs, buckets, the mortar and mallet, the press, counters (wood).
+- `--soft-farm-demo=… --workshops`: every workshop at work, close.
+- Screenshot (local only): `docs/screenshots/realistic/workshops_working.jpg`.

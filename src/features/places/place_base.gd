@@ -272,6 +272,11 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 	model = get_child(get_child_count() - 1) as Node3D
 	building_nodes[slot.id] = model
 	ground_contact(model, "")
+	if model != null and game != null and MarketRules.FACTORY_PRICE.has(String(slot.id)):  # (D190: a workshop at work)
+		var life_ws := WorkshopLife.new()
+		life_ws.name = "WorkshopLife"
+		model.add_child(life_ws)
+		life_ws.setup(model, game, String(slot.id))
 	if model != null and model.find_child("PondArea", true, false) != null:  # (D181: a real pond's koi and clear water)
 		var life := PondLife.new()
 		life.name = "PondLife"
