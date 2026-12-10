@@ -4,3 +4,16 @@
 
 [resource]
 script = ExtResource("1_lib")
+music = Dictionary[StringName, String]({
+&"market_morning": "res://assets/audio/music/market_morning.ogg",
+&"market_day": "res://assets/audio/music/market_day.ogg",
+&"market_night": "res://assets/audio/music/market_night.ogg",
+&"farm_day": "res://assets/audio/music/farm_day.ogg",
+&"farm_night": "res://assets/audio/music/farm_night.ogg"
+})
+placeholder_music = Array[StringName]([&"market_morning", &"market_day", &"market_night", &"farm_day", &"farm_night"])
+ambient = Dictionary[StringName, String]({
+&"night_insects": "res://assets/audio/ambient/night_insects.ogg",
+&"rain": "res://assets/audio/ambient/rain.ogg",
+&"wind_chimes": "res://assets/audio/ambient/wind_chimes.ogg"
+})

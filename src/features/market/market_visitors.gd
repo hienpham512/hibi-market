@@ -259,6 +259,7 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 	var layout: PlaceLayout = market.layout
 	var c := MarketCharacter.new()
 	c.name = "%s_%d" % [data.id, Time.get_ticks_msec()]
+	c.set_meta(&"voice_id", data.id)
 	c.model_scene = data.model
 	c.lighting = market.lighting
 	c.walk_speed = data.walk_speed_m_s
@@ -748,6 +749,9 @@ func _wait_in_line(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, delta:
 	var here: bool = Vector2(c.position.x - spot.x, c.position.z - spot.z).length() <= NEAR * 2.0
 	if here:
 		c.face_point = spot - slot.front()
+	if here and i == 0 and not bool(v.get("ready", false)) and market.play != null and market.play.audio != null \
+			and rng.randf() < 0.35:  # (D231: at the counter: これください！)
+		market.play.audio.say(c, StringName(String(c.get_meta(&"voice_id", ""))), "buy")
 	v.ready = here and i == 0
 	v.patience = float(v.patience) - delta
 	var empty: bool = market.game != null and market.game.stock_total(slot.id) <= 0

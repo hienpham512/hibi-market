@@ -15,6 +15,7 @@ var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
 var sounds: GameSounds
+var audio: GameAudio  # (D231: music, ambient, voices)
 var builder: MarketBuilder
 ## A resident's order was looked at (the tutorial waits for it).
 signal request_opened(who: String)
@@ -487,6 +488,8 @@ func _profile(who: String) -> CustomerProfile:
 func open_request(p: PlaceBase, who: String) -> void:
 	request_opened.emit(who)
 	var c := (p as MarketBase).present_ids.get(StringName(who)) as Node3D
+	if audio != null:
+		audio.say(c, StringName(who), "order")  # (D231: お願いします！)
 	hud.bubble.open(c.position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
 		var ask: Dictionary = game.requests.get(who, {})
 		var pr: CustomerProfile = _profile(who)
@@ -2652,6 +2655,9 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			"town": String(town.id) if town != null else ""}))
 	if r.accepted and is_instance_valid(c):
 		_sound(&"coin")
+		if audio != null and profile != null and randf() < 0.45:  # (D231: ありがとう！ or, for a wanted good, わあ、おいしそう！)
+			var wanted_one: bool = slot.in_menu and Demand.is_wanted(game.now(), String(r.data.get("item", "")))
+			audio.say(c, profile.character.id, "yum" if wanted_one else "thanks")
 		var paid: int = int(r.data.paid)
 		p.float_text(c.position + Vector3(0, 1.7, 0), (Money.t("+%d狐火") if night else Money.t("+%d銭")) % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
@@ -3378,6 +3384,8 @@ func _deliver(id: String) -> void:
 	var c := _character(who)
 	if c != null:
 		c.play_action(&"cheer")
+		if audio != null:
+			audio.say(c, StringName(who), "yay")  # (D231: やったー！)
 		_fly_from(places.places[&"market"] as MarketBase, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
 
 

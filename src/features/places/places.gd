@@ -65,9 +65,14 @@ func _ready() -> void:
 	var sounds := GameSounds.new()
 	sounds.name = "GameSounds"
 	add_child(sounds)
+	var game_audio := GameAudio.new()  # (D231: music, ambient and voices)
+	game_audio.name = "GameAudio"
+	game_audio.places = self
+	add_child(game_audio)
 	play = GamePlay.new()
 	play.name = "GamePlay"
 	play.sounds = sounds
+	play.audio = game_audio
 	play.game = game
 	play.hud = hud
 	play.places = self

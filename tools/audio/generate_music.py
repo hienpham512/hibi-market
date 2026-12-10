@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""HIBI Market's placeholder music and ambient loops (D231; docs/music-sound.md: "in-house generated placeholder music
+until the composer's tracks exist"). Everything is synthesized here from math, no samples or recordings:
+  koto        plucked zither: decaying harmonics, the higher ones fading faster, a soft attack click
+  shamisen    brighter, shorter pluck with a little sawari buzz
+  shakuhachi  breathy bamboo flute: a slow swell, vibrato that grows, breath noise
+  shinobue    the festival flute: higher and brighter
+  taiko       a deep drum: a falling sine and a thump of noise
+  kane / rin  temple bells: inharmonic partials ringing long
+  pad         soft held chords for the night
+Melodies are built from short motifs in Japanese scales (yo by day, miyako-bushi at night), four phrases a track, over
+drones and koto arpeggios, then put in a small room (convolution reverb) and made to loop without a seam.
+Deterministic (fixed seeds): the same files every run.
+
+  python3 tools/audio/generate_music.py            (everything)
+  python3 tools/audio/generate_music.py market_day farm_night
+Writes assets/audio/music/<id>.ogg and assets/audio/ambient/<id>.ogg (needs ffmpeg).
+"""
+import os
+import subprocess
+import sys
+import wave
+
+import numpy as np
+
+RATE = 32000
+MUSIC_DIR = "assets/audio/music"
+AMBIENT_DIR = "assets/audio/ambient"
+
+YO = [0, 2, 5, 7, 9]          # Japanese "yo" (bright, folk)
+MIYAKO = [0, 1, 5, 7, 8]      # "miyako-bushi" (in scale: dusky, mysterious)
+
+
+def hz(midi):
+    return 440.0 * 2 ** ((midi - 69) / 12.0)
+
+
+def t_axis(seconds):
+    return np.arange(int(seconds * RATE)) / RATE
+
+
+# --- instruments ---------------------------------------------------------------------------------------------------
+
+def koto(f, dur, vel=1.0, bright=1.0, bend=0.0):
+    t = t_axis(dur + 1.6)
+    out = np.zeros_like(t)
+    pitch = f * (1.0 + bend * np.exp(-t * 18.0))  # (oshide: the string pressed, easing back)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    for n in range(1, 11):
+        amp = (1.0 / n ** (1.35 / bright)) * (0.6 if n == 2 else 1.0)
+        decay = 2.2 + 1.1 * n
+        out += amp * np.sin(phase * n * (1 + 0.0007 * n * n)) * np.exp(-t * decay)
+    click = np.random.default_rng(int(f * 10)).normal(0, 1, len(t)) * np.exp(-t * 900) * 0.25
+    out = (out + click) * np.minimum(1.0, t * 600)
+    return out * vel * 0.32
+
+
+def shamisen(f, dur, vel=1.0):
+    t = t_axis(dur + 0.8)
+    out = np.zeros_like(t)
+    for n in range(1, 14):
+        amp = 1.0 / n ** 0.8
+        out += amp * np.sin(2 * np.pi * f * n * t) * np.exp(-t * (5.0 + 1.6 * n))
+    buzz = np.sin(2 * np.pi * f * 3 * t + 0.6 * np.sin(2 * np.pi * f * 0.5 * t)) * np.exp(-t * 9) * 0.25  # (sawari)
+    return (out + buzz) * np.minimum(1.0, t * 900) * vel * 0.22
+
+
+def breath(n, seed, lo=0.02, hi=0.25):
+    """Band-limited noise (FFT mask): lo..hi as fractions of the Nyquist frequency."""
+    x = np.random.default_rng(seed).normal(0, 1, n)
+    spec = np.fft.rfft(x)
+    freqs = np.linspace(0, 1, len(spec))
+    spec *= (freqs > lo) & (freqs < hi)
+    return np.fft.irfft(spec, n)
+
+
+def flute(f, dur, vel=1.0, kind="shakuhachi"):
+    t = t_axis(dur + 0.3)
+    attack = 0.14 if kind == "shakuhachi" else 0.05
+    env = np.minimum(1.0, t / attack) * np.clip((dur + 0.25 - t) / 0.25, 0, 1)
+    vib = 1 + (0.006 if kind == "shakuhachi" else 0.004) * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t / 0.5)
+    phase = 2 * np.pi * np.cumsum(f * vib) / RATE
+    if kind == "shakuhachi":
+        tone = np.sin(phase) + 0.28 * np.sin(2 * phase) + 0.08 * np.sin(3 * phase)
+        air = breath(len(t), int(f), 0.01, 0.12) * 0.10
+    else:
+        tone = np.sin(phase) + 0.18 * np.sin(2 * phase) + 0.12 * np.sin(3 * phase)
+        air = breath(len(t), int(f) + 7, 0.05, 0.3) * 0.05
+    return (tone + air * (1.5 - env)) * env * vel * 0.22
+
+
+def taiko(dur=0.9, vel=1.0, high=False):
+    t = t_axis(dur)
+    f0, f1 = (190.0, 110.0) if high else (110.0, 52.0)
+    sweep = f1 + (f0 - f1) * np.exp(-t * 18)
+    body = np.sin(2 * np.pi * np.cumsum(sweep) / RATE) * np.exp(-t * (7 if high else 4.5))
+    thump = breath(len(t), 3 if high else 5, 0.0, 0.05) * np.exp(-t * 30) * 0.6
+    return (body + thump) * vel * 0.5
+
+
+def bell(f, dur=4.0, vel=1.0):
+    t = t_axis(dur)
+    out = np.zeros_like(t)
+    for ratio, amp, decay in ((1.0, 1.0, 0.7), (2.76, 0.45, 1.3), (5.40, 0.25, 2.2), (8.93, 0.12, 3.5), (0.5, 0.2, 0.5)):
+        out += amp * np.sin(2 * np.pi * f * ratio * t) * np.exp(-t * decay)
+    return out * np.minimum(1, t * 800) * vel * 0.18
+
+
+def pad(fs, dur, vel=1.0):
+    t = t_axis(dur)
+    env = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.2)
+    out = np.zeros_like(t)
+    for f in fs:
+        for det in (-0.12, 0.0, 0.11):
+            ff = f * 2 ** (det / 12)
+            out += np.sin(2 * np.pi * ff * t) + 0.2 * np.sin(4 * np.pi * ff * t)
+    return out * env * vel * 0.04 / max(1, len(fs))
+
+
+# --- the mixer -----------------------------------------------------------------------------------------------------
+
+class Track:
+    def __init__(self, seconds):
+        self.n = int(seconds * RATE)
+        self.buf = np.zeros(self.n + RATE * 6)
+
+    def add(self, at, sound, pan=0.0):
+        i = int(at * RATE)
+        j = min(len(self.buf), i + len(sound))
+        self.buf[i:j] += sound[: j - i]
+
+
+def reverb(x, seconds=2.2, wet=0.28, seed=11):
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    ir = np.random.default_rng(seed).normal(0, 1, n) * np.exp(-t * 3.2)
+    ir[0] = 0
+    size = 1 << int(np.ceil(np.log2(len(x) + n)))
+    y = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x)]
+    y /= max(1e-9, np.max(np.abs(y))) / max(1e-9, np.max(np.abs(x)))
+    return x * (1 - wet) + y * wet
+
+
+def finish(track, loop_seconds):
+    """A seamless loop: what rings past the end is laid back over the start; then a soft limiter."""
+    n = int(loop_seconds * RATE)
+    x = reverb(track.buf)
+    loop = x[:n].copy()
+    tail = x[n:]
+    loop[: len(tail)] += tail[: n]
+    peak = np.max(np.abs(loop))
+    loop = np.tanh(loop / peak * 1.4) / np.tanh(1.4) * 0.85
+    return loop
+
+
+def write_ogg(path, samples):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    wav = path[:-4] + ".tmp.wav"
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes((np.clip(samples, -1, 1) * 32000).astype("<i2").tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ac", "2", "-c:a", "vorbis", "-strict", "-2", "-q:a", "5", path], check=True)
+    os.remove(wav)
+    print("WROTE", path, "%.1f s" % (len(samples) / RATE))
+
+
+# --- composing -----------------------------------------------------------------------------------------------------
+
+RHYTHMS = [[1, 0.5, 0.5, 1, 1], [0.5, 0.5, 1, 2], [1.5, 0.5, 1, 1], [1, 1, 2], [0.5, 0.5, 0.5, 0.5, 2], [2, 1, 1]]
+
+
+def degree(root, scale, d):
+    octave, step = divmod(d, len(scale))
+    return root + 12 * octave + scale[step]
+
+
+def phrase(rng, length_bars, start_deg, end_deg):
+    """Notes of a phrase: [(beat offset, beats, degree)], motif-based, ending on end_deg."""
+    notes = []
+    beat = 0.0
+    motif = RHYTHMS[rng.integers(len(RHYTHMS))]
+    contour = [int(x) for x in rng.integers(-2, 3, len(motif))]
+    d = start_deg
+    for bar in range(length_bars):
+        rhythm = motif if bar % 2 == 0 else RHYTHMS[rng.integers(len(RHYTHMS))]
+        for k, dur in enumerate(rhythm):
+            if bar == length_bars - 1 and k == len(rhythm) - 1:
+                d = end_deg
+            elif bar % 2 == 0 and k < len(contour):
+                d = max(-2, min(9, d + contour[k]))
+            else:
+                d = max(-2, min(9, d + int(rng.integers(-2, 3))))
+            notes.append((beat, dur, d))
+            beat += dur
+    return notes
+
+
+def compose(name, spec):
+    rng = np.random.default_rng(spec["seed"])
+    bpm, root, scale, bars = spec["bpm"], spec["root"], spec["scale"], spec["bars"]
+    beat_s = 60.0 / bpm
+    total = bars * 4 * beat_s
+    tr = Track(total)
+    roots = spec["roots"]  # (the drone's scale degree for each phrase's two-bar step)
+    lead = spec["lead"]
+    # four phrases of bars/4 bars: A A' B A''
+    q = bars // 4
+    a = phrase(rng, q, 2, 0)
+    b = phrase(rng, q, 4, 1)
+    plan = [a, [(o, l, d + (1 if i % 5 == 2 else 0)) for i, (o, l, d) in enumerate(a)], b, a]
+    for p_i, notes in enumerate(plan):
+        base = p_i * q * 4 * beat_s
+        voice = lead[p_i % len(lead)]
+        for off, dur, d in notes:
+            m = degree(root + 12, scale, d)
+            at = base + off * beat_s
+            length = dur * beat_s
+            if voice == "koto":
+                tr.add(at, koto(hz(m), length, 0.9, bend=0.03 if dur >= 2 and rng.random() < 0.5 else 0.0))
+            elif voice == "shamisen":
+                tr.add(at, shamisen(hz(m), length, 0.9))
+            else:
+                tr.add(at, flute(hz(m + (12 if voice == "shinobue" else 0)), length * 0.95, 0.9, voice))
+    # the accompaniment, bar by bar
+    for bar in range(bars):
+        at = bar * 4 * beat_s
+        r = roots[(bar // 2) % len(roots)]
+        drone = degree(root - 12, scale, r)
+        tr.add(at, koto(hz(drone), 4 * beat_s, 0.7, bright=0.7))
+        if spec.get("arp"):
+            pattern = [0, 2, 3, 5, 3, 2, 5, 3] if spec["arp"] == "eighths" else [0, 3, 5, 3]
+            step = 0.5 if spec["arp"] == "eighths" else 1.0
+            for k, deg_off in enumerate(pattern):
+                m = degree(root, scale, r + deg_off)
+                tr.add(at + k * step * beat_s, koto(hz(m), step * beat_s, 0.35, bright=0.8))
+        if spec.get("shamisen"):  # (chin-ton-shan off the beat)
+            for k in (0.5, 1.5, 2.5, 3.5):
+                tr.add(at + k * beat_s, shamisen(hz(degree(root, scale, r + 3)), 0.4 * beat_s, 0.3))
+        if spec.get("taiko"):
+            tr.add(at, taiko(vel=0.7))
+            tr.add(at + 2 * beat_s, taiko(vel=0.5))
+            if bar % 4 == 3:
+                for k in (3.0, 3.5):
+                    tr.add(at + k * beat_s, taiko(0.4, 0.35, high=True))
+        if spec.get("pad") and bar % 2 == 0:
+            fs = [hz(degree(root, scale, r + x)) for x in (0, 2, 4)]
+            tr.add(at, pad(fs, 8 * beat_s + 1.0, 1.0))
+        if spec.get("bells") and bar % 8 == 0:
+            tr.add(at, bell(hz(degree(root + 24, scale, r)), 5.0, 0.8))
+    write_ogg(os.path.join(MUSIC_DIR, name + ".ogg"), finish(tr, total))
+
+
+TRACKS = {
+    # the market by day: shamisen rhythm, koto and festival flute, soft taiko
+    "market_day": {"seed": 31, "bpm": 104, "root": 62, "scale": YO, "bars": 32, "roots": [0, 2, 3, 0],
+                   "lead": ["koto", "shinobue", "koto", "shinobue"], "arp": "eighths", "shamisen": True, "taiko": True, "bells": True},
+    # the market in the morning: fresh, koto and flute, no drums
+    "market_morning": {"seed": 32, "bpm": 92, "root": 67, "scale": YO, "bars": 32, "roots": [0, 3, 2, 0],
+                       "lead": ["koto", "koto", "shinobue", "koto"], "arp": "quarters", "bells": True},
+    # the market at night: the spirits' market, shakuhachi over a dusky koto
+    "market_night": {"seed": 33, "bpm": 70, "root": 64, "scale": MIYAKO, "bars": 24, "roots": [0, 3, 2, 0],
+                     "lead": ["shakuhachi", "koto", "shakuhachi", "shakuhachi"], "arp": "quarters", "pad": True, "bells": True},
+    # the farm by day: calm and warm
+    "farm_day": {"seed": 34, "bpm": 86, "root": 60, "scale": YO, "bars": 32, "roots": [0, 2, 0, 3],
+                 "lead": ["koto", "shinobue", "koto", "koto"], "arp": "quarters", "bells": False},
+    # the farm at night: very quiet
+    "farm_night": {"seed": 35, "bpm": 62, "root": 57, "scale": MIYAKO, "bars": 20, "roots": [0, 2, 3, 0],
+                   "lead": ["shakuhachi", "shakuhachi", "koto", "shakuhachi"], "arp": None, "pad": True, "bells": True},
+}
+
+
+# --- ambient loops -------------------------------------------------------------------------------------------------
+
+def ambient_night_insects(seconds=30.0):
+    rng = np.random.default_rng(41)
+    tr = Track(seconds)
+    t = 0.0
+    while t < seconds:  # (suzumushi: bell crickets, little trills)
+        f = rng.uniform(4200, 4800)
+        dur = rng.uniform(0.25, 0.6)
+        tt = t_axis(dur)
+        trill = np.sin(2 * np.pi * f * tt) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * tt))) * np.sin(np.pi * tt / dur)
+        tr.add(t, trill * 0.05)
+        t += rng.uniform(0.15, 0.9)
+    tr.buf += breath(len(tr.buf), 42, 0.0, 0.03) * 0.03
+    return finish_ambient(tr, seconds)
+
+
+def ambient_rain(seconds=30.0):
+    rng = np.random.default_rng(43)
+    tr = Track(seconds)
+    tr.buf += breath(len(tr.buf), 44, 0.02, 0.45) * 0.10
+    for _ in range(int(seconds * 25)):  # (drops on leaves and roofs)
+        f = rng.uniform(900, 2600)
+        tt = t_axis(0.04)
+        tr.add(rng.uniform(0, seconds), np.sin(2 * np.pi * f * tt) * np.exp(-tt * 120) * rng.uniform(0.01, 0.05))
+    return finish_ambient(tr, seconds)
+
+
+def ambient_wind_chimes(seconds=30.0):
+    rng = np.random.default_rng(45)
+    tr = Track(seconds)
+    tr.buf += breath(len(tr.buf), 46, 0.0, 0.02) * 0.05  # (a soft breeze)
+    t = 0.0
+    while t < seconds:  # (fūrin: glass bells now and then)
+        for k in range(int(rng.integers(1, 4))):
+            tr.add(t + k * rng.uniform(0.08, 0.25), bell(rng.choice([2093, 2349, 2637, 3136]), 2.5, 0.25))
+        t += rng.uniform(2.5, 7.0)
+    return finish_ambient(tr, seconds)
+
+
+def finish_ambient(tr, seconds):
+    n = int(seconds * RATE)
+    x = tr.buf
+    loop = x[:n].copy()
+    loop[: len(x) - n] += x[n:][:n]
+    fade = int(1.0 * RATE)  # (a crossfade over the seam)
+    loop[:fade] = loop[:fade] * np.linspace(0, 1, fade) + loop[-fade:] * np.linspace(1, 0, fade)
+    loop = loop[:-fade]
+    return loop / max(1e-9, np.max(np.abs(loop))) * 0.6
+
+
+AMBIENT = {"night_insects": ambient_night_insects, "rain": ambient_rain, "wind_chimes": ambient_wind_chimes}
+
+
+def main(names):
+    for name, spec in TRACKS.items():
+        if not names or name in names:
+            compose(name, spec)
+    for name, make in AMBIENT.items():
+        if not names or name in names:
+            write_ogg(os.path.join(AMBIENT_DIR, name + ".ogg"), make())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -3285,3 +3285,33 @@ a window (it was a bubble):
   - A line says what each eats and gives, and how often.
 - **Upgrade:** the pen's room now, and the bigger pen's card with its price (or the level it opens at).
 - Screenshot: `docs/screenshots/pen_window.png`.
+
+## D231 — Music, ambient sound and Japanese voices (placeholders) (10 Dec)
+
+The owner: "still no music or character voices? Add them: a Japanese-market music theme, and Japanese voices".
+- **Music** (`tools/audio/generate_music.py`): synthesized here from math, no samples (docs/music-sound.md: generated
+  placeholders until the composer's tracks exist).
+  - Instruments modelled in code: koto, shamisen (with sawari buzz), shakuhachi (breath, vibrato), shinobue, taiko,
+    temple bells, soft pads.
+  - Composed from motifs in the yo scale by day and miyako-bushi at night, in a reverb room, looping without a seam.
+  - Five tracks (74–89 s, Vorbis): market_morning, market_day (shamisen rhythm, festival flute, soft taiko),
+    market_night (shakuhachi), farm_day, farm_night.
+- **Ambient loops:** rain, night insects (bell crickets), wind chimes (fūrin).
+- **What plays** (`GameAudio`, crossfaded by `Audio`, never restarted):
+  - the market's morning track (5–11), day track (11–18) and night track;
+  - the farm's day track (5–19) and night track;
+  - ambient: rain in the rain, insects at night, wind chimes at the market by day.
+- **Voices** (`tools/audio/generate_voices.py`): 12 voice sets × 8 lines (こんにちは！, いらっしゃいませ！, これください！,
+  ありがとう！, わあ、おいしそう！, お願いします！, やったー！, またね！).
+  - Spoken by the macOS Japanese voices: children pitched up, elders in Grandma/Grandpa's voices, night spirits lower
+    with an echo.
+  - Each character's set comes from their cast entry (`tools/audio/voice_cast.py` → `data/audio/voice_cast.tres`, 72
+    characters).
+  - Spoken from where the character stands (3D), at most one line every 0.9 s and one per person every 6 s:
+    - at the counter: これください (1 in 3);
+    - after paying: ありがとう, or わあ、おいしそう for a wanted good (45%);
+    - opening their order: お願いします;
+    - an order delivered: やったー.
+- **Licensing:** the music and ambient are ours, made from math. **The voices are placeholders:** Apple's system
+  voices are not licensed for a sold game, so they must be replaced by recorded voice actors before release. The
+  composer's tracks replace the music the same way (same ids in `data/audio/sound_library.tres`).
