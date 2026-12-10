@@ -1,6 +1,6 @@
 class_name TutorialDemo
 extends Playtest
-## The v4 tutorial played through (D106): run with -- --tutorial-demo=<dir> --new-game. Each step done the way a player
+## The tutorial played through (D106; v5 D236: the market always open, the stall selling by itself): run with -- --tutorial-demo=<dir> --new-game. Each step done the way a player
 ## would (through the game's own calls), a picture of Kuroda's bubble at each; ends when the tutorial finishes.
 
 func run(on: Places, to_folder: String) -> void:
@@ -54,13 +54,11 @@ func run(on: Places, to_folder: String) -> void:
 	await play._restock_all(stall)
 	await _wait(0.6)
 	play.close_window()
-	await _step(tut, 5, "t05_open_market")
-	await play.open_market()
-	await _step(tut, 6, "t06_serve_the_line", 3.0)
-	for i: int in 40:
+	await _step(tut, 5, "t05_the_market_is_open")  # (v5: always open, D219)
+	await _step(tut, 6, "t06_the_stall_sells", 3.0)
+	for i: int in 60:  # (D236: the stall sells by itself: wait for the first sale)
 		if tut.step > 6:
 			break
-		play.serve_line(market, String(stall.id))
 		await _wait(1.0)
 	await _step(tut, 7, "t07_look_closer")
 	play.open_store(market, stall)
@@ -76,21 +74,13 @@ func run(on: Places, to_folder: String) -> void:
 	for o: Variant in game.taken:
 		if String(o.who) == "c04_fumi":
 			await play._deliver(String(o.id))
-	await _step(tut, 9, "t09_end_market")
-	game.stock[String(stall.id)] = {}
-	play._market_button()
-	await _wait(0.3)
-	play._market_button()  # (the one confirm: goods still in the storehouse)
-	await _wait(1.5)
-	for n: Node in play.get_children():  # (the level-up card first: a click, then the report shows)
+	await _step(tut, 9, "t09_back_to_the_farm")
+	for n: Node in play.get_children():  # (the level-up card: a click)
 		if n is LevelUpCard:
 			(n as LevelUpCard)._close()
-	await _wait(2.5)
-	await _shot("t10_the_report")
-	for n: Node in play.get_children():
-		if n is DayRecordScroll:
-			(n as DayRecordScroll)._close()
-	await _step(tut, 10, "t11_back_at_the_farm", 4.0)
+	places.switch_to(&"farm")  # (D236: the day ends by itself; back to the farm to go on)
+	await places.curtain.finished
+	await _step(tut, 10, "t10_its_yours", 4.0)
 	_log("tutorial at step %d of %d, at %s" % [tut.step, Tutorial.STEPS.size(), places.current])
 	tut._end()
 	await _wait(0.5)

@@ -738,8 +738,8 @@ msgstr "Редкость гостей"
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "Покупатели встают в очередь у лавки. Нажмите на первого, чтобы обслужить."
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "Покупатели встают в очередь к вашему прилавку, и он продаёт сам. Посмотрите на первую продажу!"
 
 msgid "Customers served"
 msgstr "Обслужено покупателей"
@@ -842,6 +842,9 @@ msgstr "Сумерки"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Сумерки: зажглись фонари, скоро на рынок придут духи."
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "Каждый день заканчивается сам в полночь: нажмите на табличку дня внизу слева, чтобы увидеть отчёт. А теперь возвращайтесь на ферму."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
@@ -3242,9 +3245,6 @@ msgstr "Пшеница"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "Когда полки опустеют, нажмите «Закрыть рынок». Отчёт покажет, как прошёл день."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Пока вас не было: продано %d, +%d銭"

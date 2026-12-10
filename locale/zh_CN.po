@@ -738,8 +738,8 @@ msgstr "客人稀有度"
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "顾客在你的摊位前排队。点击排在第一的顾客来招待。"
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第一笔生意吧！"
 
 msgid "Customers served"
 msgstr "招待的顾客"
@@ -842,6 +842,9 @@ msgstr "黄昏"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "每天在午夜自动结束：点左下角的日期牌查看报告。现在回农场吧。"
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "每升一级：队列多一格，工作更快。"
@@ -3242,9 +3245,6 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "货架空了就按“结束市集”。市集报告会告诉你这一天如何。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "你不在时：卖出 %d 件，+%d銭"

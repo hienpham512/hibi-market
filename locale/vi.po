@@ -738,8 +738,8 @@ msgstr "Độ hiếm của khách"
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "Khách xếp hàng ở quầy của bạn. Nhấn vào người đầu hàng để phục vụ."
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hãy xem lần bán đầu tiên nhé!"
 
 msgid "Customers served"
 msgstr "Khách đã phục vụ"
@@ -842,6 +842,9 @@ msgstr "Hoàng hôn"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "Mỗi ngày tự kết thúc lúc nửa đêm: chạm vào biển ngày ở góc dưới bên trái để xem báo cáo. Giờ hãy quay về nông trại."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
@@ -3242,9 +3245,6 @@ msgstr "Lúa mì"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "Khi kệ trống, nhấn Kết thúc chợ. Báo cáo chợ cho biết một ngày thế nào."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Khi bạn vắng mặt: bán %d món, +%d銭"

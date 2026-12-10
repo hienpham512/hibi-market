@@ -476,7 +476,7 @@ func set_market_preview(entries: Array) -> void:
 
 ## The market sign's button (the tutorial points at it).
 func market_button() -> Control:
-	return _market_button
+	return _market_sign  # (D222, D236: the day sign is the button now)
 
 
 func set_weather(text: String) -> void:

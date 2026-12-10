@@ -738,8 +738,8 @@ msgstr "お客さまのランク"
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "お客さんが屋台に並びます。先頭のお客さんをクリックして接客しましょう。"
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "お客さんがお店に並びます。お店はひとりでに売ってくれます。最初の売り上げを見てみましょう！"
 
 msgid "Customers served"
 msgstr "接客したお客さん"
@@ -842,6 +842,9 @@ msgstr "夕方"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "一日は真夜中にひとりでに終わります。左下の日付の札をタップすると報告が見られます。さあ、畑に戻りましょう。"
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
@@ -3242,9 +3245,6 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "棚がからっぽになったら「市を終える」を押しましょう。市の報告で一日の様子がわかります。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "留守の間に：%d個売れて +%d銭"

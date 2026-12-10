@@ -738,8 +738,8 @@ msgstr "손님 등급"
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "손님들이 노점에 줄을 서요. 맨 앞 손님을 눌러 응대하세요."
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "손님들이 가게 앞에 줄을 서요. 가게는 알아서 팔아요. 첫 판매를 지켜보세요!"
 
 msgid "Customers served"
 msgstr "응대한 손님"
@@ -842,6 +842,9 @@ msgstr "해질녘"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "하루는 자정에 저절로 끝나요. 왼쪽 아래 날짜 표시를 누르면 보고서를 볼 수 있어요. 이제 농장으로 돌아가요."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
@@ -3242,9 +3245,6 @@ msgstr "밀"
 
 msgid "When the bridge is open (travellers)"
 msgstr "다리가 열렸을 때 (여행자)"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "진열대가 비면 '장 마치기'를 누르세요. 장 보고서가 하루를 보여 줘요."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "자리를 비운 동안: %d개 판매, +%d銭"

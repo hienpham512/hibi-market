@@ -18,10 +18,10 @@ const STEPS: Array[String] = [
 	"The market is empty. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
 	"Stock it: click the stall and put your daikon on its shelves. The prices are already suggested.",  # i18n
 	"Ready! The market is open day and night: customers come, queue and buy.",  # i18n
-	"Customers line up at your stall. Click the first one in line to serve them.",  # i18n
+	"Customers line up at your stall, and it sells by itself. Watch your first sale!",  # i18n
 	"Look closer: click your stall to see its sales, then try Front view to watch it from the street.",  # i18n
 	"A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders.",  # i18n
-	"When the shelves are empty, press End market. The market report shows how the day went.",  # i18n
+	"Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm.",  # i18n
 	"Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!",  # i18n
 ]
 
@@ -195,8 +195,8 @@ func _done() -> bool:
 				game.build_inventory["decor_lantern_post"] = int(game.build_inventory.get("decor_lantern_post", 0)) + 1
 				play.hud.toast(tr("A gift from Kuroda: a street lantern to place (Build, Decorations)."))
 				return true
-		9:
-			return _records_at >= 0 and game.records.size() > _records_at and places.current == &"farm"
+		9:  # (D236: the market never closes; the day's report is on the day sign: back to the farm to go on)
+			return places.current == &"farm"
 	return false
 
 

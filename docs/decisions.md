@@ -3367,3 +3367,13 @@ missing file.
 - Three the game already asked for, which were silent: **wind_chime** (glass chimes), **rin** (a temple bowl) and
   **legendary** (a deep gong and a shimmer, for a legendary guest).
 - Volumes per sound: a click soft (−10 dB), the gong a little louder.
+
+## D236 — The tutorial for the self-selling market (10 Dec)
+
+Two tutorial steps still described the old flow:
+- **Step 6** said "click the first one in line to serve them". It now says "Customers line up at your stall, and it
+  sells by itself. Watch your first sale!" (it still waits for the first sale).
+- **Step 9** said "press End market" and waited for a day's record, which could take up to 24 real minutes, pointing
+  at a hidden button. It now says the day ends at midnight by itself and its report is on the day sign, and it is done
+  when the player goes back to the farm. The pointer shows the day sign.
+- `TutorialDemo` follows the new flow. Played through: all 10 steps reached, the tutorial finished, back at the farm.

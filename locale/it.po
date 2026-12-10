@@ -738,8 +738,8 @@ msgstr "Rarità dei clienti"
 msgid "Customers come more often for the decorations they like."
 msgstr "I clienti vengono più spesso per le decorazioni che amano."
 
-msgid "Customers line up at your stall. Click the first one in line to serve them."
-msgstr "I clienti fanno la fila alla tua bancarella. Clicca il primo della fila per servirlo."
+msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
+msgstr "I clienti fanno la fila alla tua bancarella, che vende da sola. Guarda la tua prima vendita!"
 
 msgid "Customers served"
 msgstr "Clienti serviti"
@@ -842,6 +842,9 @@ msgstr "Crepuscolo"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Crepuscolo: le lanterne si accendono, presto gli spiriti verranno al mercato."
+
+msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
+msgstr "Ogni giorno finisce da solo a mezzanotte: tocca l'insegna del giorno in basso a sinistra per il resoconto. Ora torna alla fattoria."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Ogni livello: un posto in più in coda e lavoro più veloce."
@@ -3242,9 +3245,6 @@ msgstr "Grano"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Quando il ponte è aperto (viaggiatori)"
-
-msgid "When the shelves are empty, press End market. The market report shows how the day went."
-msgstr "Quando gli scaffali sono vuoti, premi Chiudi mercato. Il resoconto mostra com'è andata la giornata."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Mentre eri via: %d vendite, +%d銭"
