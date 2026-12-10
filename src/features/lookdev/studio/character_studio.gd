@@ -72,6 +72,7 @@ var _owner_radius: HSlider
 var _weights_pick: OptionButton
 var _rerig_pid: int = -1
 var _rerig_id: String = ""
+var _rerig_model_time: int = 0  # (the model file's time before the re-rig: unchanged after it = Blender failed)
 var _overlay: MeshInstance3D
 var _overlay_mesh: ImmediateMesh
 var _dot_material: StandardMaterial3D
@@ -152,6 +153,8 @@ func _say(text: String) -> void:
 
 
 func _enter_workshop(value: Workshop) -> void:
+	if workshop == Workshop.RIG and value != Workshop.RIG and _joints_moved() > 0 and _rerig_pid <= 0:
+		_say("%d joints moved but not applied yet: the model and its animations change only after \"Apply: re-rig in Blender\"." % _joints_moved())
 	workshop = value
 	var rig: bool = workshop == Workshop.RIG
 	if character != null and character.animation_tree != null:
@@ -618,8 +621,12 @@ func _build_rig_tab() -> Control:
 	_weights_pick.add_item("Keep the skin weights (move joints only)")
 	box.add_child(_weights_pick)
 	var go := _flow()
-	go.add_child(_small_button("Save rig fix", func() -> void: _save_rig()))
-	go.add_child(_small_button("Re-rig in Blender", _rerig))
+	var apply: Button = _small_button("Apply: re-rig in Blender", _rerig)
+	apply.tooltip_text = "Saves the joints and balls, then rebuilds the model with them (about half a minute)"
+	go.add_child(apply)
+	var only_save: Button = _small_button("Only save (no re-rig yet)", func() -> void: _save_rig())
+	only_save.tooltip_text = "Keeps the joints and balls for later; the model and its animations do not change"
+	go.add_child(only_save)
 	box.add_child(go)
 	return parts[0]
 
@@ -682,6 +689,7 @@ func _load_rig() -> void:
 		add_child(dot)
 		_joint_dots[bone_name] = dot
 	joints = _rest_joints.duplicate()
+	var _pending_joints: Dictionary = {}
 	var path: String = ProjectSettings.globalize_path("res://art_source/characters/%s/rig_fix.json" % String(selected.id))
 	if FileAccess.file_exists(path):
 		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -691,6 +699,15 @@ func _load_rig() -> void:
 				var at: Array = d.get("at", [0, 0, 0])
 				owners.append({"bone": str(d.get("bone", "")), "at": Vector3(at[0], at[1], at[2]), "radius": float(d.get("radius", 0.04))})
 			_weights_pick.select(1 if str((saved as Dictionary).get("weights", "auto")) == "keep" else 0)
+			var saved_joints: Dictionary = (saved as Dictionary).get("joints", {})
+			for bone_name: String in saved_joints:  # (saved but maybe not applied yet: shown where they were left)
+				var at: Array = saved_joints[bone_name]
+				if joints.has(bone_name) or _rest_joints.has(bone_name):
+					_pending_joints[bone_name] = Vector3(at[0], at[1], at[2])
+	for bone_name: String in _pending_joints:
+		joints[bone_name] = _pending_joints[bone_name]
+	if _joints_moved() > 0:
+		_say("%d saved joints are not applied to the model yet (Apply: re-rig in Blender)." % _joints_moved())
 	_place_dots()
 	_place_owner_balls()
 
@@ -866,6 +883,15 @@ func _drag_joint(screen: Vector2) -> void:
 	_say("%s at %s (moved %.1f cm)" % [_picked_joint, _fmt(at), (at - (_rest_joints[_picked_joint] as Vector3)).length() * 100.0])
 
 
+## How many joints are away from where the model has them.
+func _joints_moved() -> int:
+	var n: int = 0
+	for bone_name: String in joints:
+		if (joints[bone_name] as Vector3).distance_to(_rest_joints.get(bone_name, joints[bone_name])) > 0.0005:
+			n += 1
+	return n
+
+
 static func _fmt(v: Vector3) -> String:
 	return "(%.3f, %.3f, %.3f)" % [v.x, v.y, v.z]
 
@@ -915,12 +941,17 @@ func _rerig() -> void:
 		return
 	_rerig_id = String(selected.id)
 	var script: String = ProjectSettings.globalize_path("res://tools/blender/rerig_character.py")
+	_rerig_model_time = FileAccess.get_modified_time(ProjectSettings.globalize_path(selected.model.resource_path))
 	_rerig_pid = OS.create_process(blender, ["-b", "--factory-startup", "--python", script, "--", _rerig_id])
 	_say("Re-rigging %s in Blender… (about half a minute)" % _rerig_id if _rerig_pid > 0 else "Could not start Blender.")
 
 
 ## Shows the re-rigged model straight from its new file (the editor imports it again when it gets the focus).
 func _rerig_finished() -> void:
+	for d: CastCharacterData in cast:
+		if String(d.id) == _rerig_id and FileAccess.get_modified_time(ProjectSettings.globalize_path(d.model.resource_path)) == _rerig_model_time:
+			_say("The re-rig of %s failed (the model did not change). Run it in a terminal to see why:\nblender -b --factory-startup --python tools/blender/rerig_character.py -- %s" % [_rerig_id, _rerig_id])
+			return
 	for d: CastCharacterData in cast:
 		if String(d.id) == _rerig_id:
 			if reload_from_file(d):
