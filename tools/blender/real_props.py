@@ -1451,6 +1451,85 @@ def water_mooring_post_a():
     return finish("water_mooring_post_a")
 
 
+# --- D206: the lawn's scattered plants (MultiMesh in the game: each very light) --------------------------------------
+
+def lawn_flowers_a():
+    """A small clump of lawn wild flowers: white daisies with yellow hearts, two pink clover heads, a violet, their
+    leaves low among the grass (light: it is scattered hundreds of times)."""
+    k.reset()
+    rnd = random.Random(460)
+    stem = k.mat("Stem", (0.36, 0.52, 0.24))
+    heads = []
+    for i in range(5):
+        base = Vector((rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08), 0.0))
+        top = base + Vector((rnd.uniform(-0.02, 0.02), rnd.uniform(-0.02, 0.02), rnd.uniform(0.07, 0.14)))
+        st.tube("Stem", [tuple(base), tuple(top)], [0.0025, 0.002], stem, ring=3, per=1)
+        heads.append((base, base.lerp(top, 0.5), top))
+    st.leaves("Flowers", heads, do.FLOWER_SHADE, rnd, 1, 0.045, "leafatlas_cosmos", (0, 1, 2, 3), droop=-0.8, along=(0.98, 1.0),
+              lift=0.1, frame=(Vector((0, 0, 0.08)), 0.15))
+    low = []
+    for i in range(6):
+        base = Vector((rnd.uniform(-0.09, 0.09), rnd.uniform(-0.09, 0.09), 0.0))
+        low.append((base, base + Vector((0, 0, 0.01)), base + Vector((rnd.uniform(-0.03, 0.03), rnd.uniform(-0.03, 0.03), 0.03))))
+    st.leaves("FlowerLeaves", low, st.GREEN, rnd, 1, 0.05, cells=(0, 2), droop=0.6, frame=(Vector((0, 0, 0.02)), 0.15))
+    return finish("lawn_flowers_a", vertex_colours=True)
+
+
+def mushroom(rnd, loc, h, cap_r, cap_mat, gill_mat, stem_mat, spots=None):
+    """A mushroom: a slightly bulging stem, a domed cap with a rolled rim, the gills underneath, maybe white spots."""
+    x, y, z = loc
+    lean = (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15))
+    k.lathe("MushroomStem", [(0.0, 0.0), (cap_r * 0.32, 0.0), (cap_r * 0.26, h * 0.5), (cap_r * 0.22, h), (0.0, h)], (x, y, z), stem_mat, verts=6)
+    k.lathe("MushroomGill", [(cap_r * 0.22, 0.0), (cap_r * 0.95, -cap_r * 0.08), (0.0, 0.0)], (x, y, z + h), gill_mat, verts=8)
+    k.lathe("MushroomCap", [(cap_r * 0.95, -cap_r * 0.08), (cap_r * 1.0, 0.0), (cap_r * 0.8, cap_r * 0.42), (cap_r * 0.4, cap_r * 0.62), (0.0, cap_r * 0.66)],
+            (x, y, z + h), cap_mat, verts=8)
+    if spots:
+        for i in range(3):
+            a = rnd.uniform(0, math.tau)
+            r = cap_r * rnd.uniform(0.3, 0.7)
+            k.blob("MushroomSpot", (cap_r * 0.18, cap_r * 0.18, cap_r * 0.06), (x + math.cos(a) * r, y + math.sin(a) * r, z + h + cap_r * (0.66 - 0.5 * (r / cap_r) ** 2)), spots, subdiv=0)
+
+
+def lawn_mushrooms_a():
+    """A little group of mushrooms in the lawn: two brown ones of different ages (one still a closed button) and a red
+    fly agaric with white spots."""
+    k.reset()
+    rnd = random.Random(461)
+    gill = k.mat("MushroomGill", (0.86, 0.78, 0.66))
+    stem = k.mat("MushroomStem", (0.94, 0.90, 0.82))
+    brown = k.mat("MushroomCap", (0.56, 0.38, 0.24))
+    mushroom(rnd, (0.0, 0.0, 0), 0.07, 0.045, brown, gill, stem)
+    mushroom(rnd, (0.05, 0.03, 0), 0.035, 0.025, k.mat("MushroomCapDark", (0.46, 0.30, 0.18)), gill, stem)
+    mushroom(rnd, (-0.05, 0.04, 0), 0.06, 0.035, k.mat("MushroomRed", (0.82, 0.18, 0.12)), gill, stem, spots=k.mat("MushroomSpot", (0.97, 0.95, 0.90)))
+    return finish("lawn_mushrooms_a")
+
+
+def lawn_reeds_a():
+    """A reed clump at a bank (light): a fan of sword blades bending over at the tips, one cattail."""
+    k.reset()
+    rnd = random.Random(462)
+    blades = []
+    for i in range(7):
+        base = Vector((rnd.uniform(-0.08, 0.08), rnd.uniform(-0.06, 0.06), 0.0))
+        h = rnd.uniform(0.4, 0.7)
+        lean = Vector((rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), 0))
+        blades.append((base, base + lean * 0.3 + Vector((0, 0, h * 0.5)), base + lean + Vector((0, 0, h))))
+    st.leaves("ReedBlades", blades, st.GREEN, rnd, 2, 0.26, "leafatlas_iris", (2, 3), droop=-1.2, along=(0.0, 0.3),
+              frame=(Vector((0, 0, 0.3)), 0.4))
+    top = Vector((0.02, 0.0, 0.72))
+    st.tube("ReedStem", [(0.02, 0.0, 0.0), tuple(top)], [0.004, 0.003], k.mat("ReedStem", (0.46, 0.56, 0.30)), ring=3, per=1)
+    do.ecyl("ReedHead", 0.013, 0.09, tuple(top - Vector((0, 0, 0.07))), k.mat("ReedHead", (0.42, 0.28, 0.18)), verts=6)
+    return finish("lawn_reeds_a", vertex_colours=True)
+
+
+def lawn_stone_a():
+    """A bank stone half in the water (light): one faceted natural stone with a moss cap."""
+    k.reset()
+    rnd = random.Random(463)
+    rock("StoneBank", (1.0, 0.8, 0.55), (0, 0, 0), k.mat("StoneBank", STONES), rnd, sink=0.3, detail=2)
+    return finish("lawn_stone_a")
+
+
 def finish(name, vertex_colours=False):
     st.finish(name, OUT)
     path = os.path.join(OUT, name + ".glb")
@@ -1470,7 +1549,7 @@ PROPS = {f.__name__: f for f in (farm_hay_bale, farm_trough, farm_firewood, farm
                                   stone_lantern_tall_a, prop_andon_a, lantern_string_a, nobori_banner_a, nobori_banner_b,
                                   nobori_banner_c, wind_chime_stand_a, fence_wood_a, fence_bamboo_a, fence_bamboo_tall_a,
                                   beach_driftwood_a, daruma_stand_a, maneki_signboard_a, water_floating_lantern_a,
-                                  water_mooring_post_a)}
+                                  water_mooring_post_a, lawn_flowers_a, lawn_mushrooms_a, lawn_reeds_a, lawn_stone_a)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

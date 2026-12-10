@@ -39,6 +39,10 @@ const GRASS_SHADER: Shader = preload("res://src/world/toon/grass.gdshader")
 const BLADES_SHADER: Shader = preload("res://src/world/toon/grass_blades.gdshader")
 const FLOWER_SHARE: float = 0.025  # (D166/D167: of the grass patches, those with a clump of small wild flowers)
 const TALL_SHARE: float = 0.04  # (D167: those with a tall tuft among the short grass)
+const LAWN_FLOWERS: String = "res://assets/models/world/lawn_flowers_a.glb"
+const LAWN_MUSHROOMS: String = "res://assets/models/world/lawn_mushrooms_a.glb"
+const LAWN_REEDS: String = "res://assets/models/world/lawn_reeds_a.glb"
+const LAWN_STONE: String = "res://assets/models/world/lawn_stone_a.glb"
 const MUSHROOM_SHARE: float = 0.022  # (D167: those with a few little mushrooms)
 const LAWN_TEXTURE: String = "res://assets/textures/ground/lawn_a.png"
 const REAL_GRASS: bool = true
@@ -552,15 +556,64 @@ func _build_shore(area: Rect2, no_grass: Array[Rect2]) -> void:
 	reed_mat.set_shader_parameter(&"tuft", load(GRASS_TUFT.replace(".png", "_soft.png")))
 	reed_mat.set_shader_parameter(&"tint_a", Color(0.66, 0.66, 0.5))
 	reed_mat.set_shader_parameter(&"tint_b", Color(0.48, 0.55, 0.4))
-	var reed_mesh := _crossed_quads(Vector2(0.5, 0.55))
-	reed_mesh.surface_set_material(0, reed_mat)
+	var reed_mesh: Mesh = scene_mesh(LAWN_REEDS)  # (D206: realistic reeds, not crossed cards)
+	if reed_mesh == null:
+		reed_mesh = _crossed_quads(Vector2(0.5, 0.55))
+		reed_mesh.surface_set_material(0, reed_mat)
 	_multimesh("Reeds", reed_mesh, reeds, false)
-	var stone_mesh := SphereMesh.new()
-	stone_mesh.radial_segments = 10
-	stone_mesh.rings = 6
-	var stone_mat := ToonMaterials.material_for(ToonMaterials.parse("StoneBank"), _plain_source(Color(0.46, 0.46, 0.40)))
-	stone_mesh.material = stone_mat
+	var stone_mesh: Mesh = scene_mesh(LAWN_STONE)  # (D206: faceted natural stones, not spheres)
+	if stone_mesh == null:
+		stone_mesh = SphereMesh.new()
+		stone_mesh.material = ToonMaterials.material_for(ToonMaterials.parse("StoneBank"), _plain_source(Color(0.46, 0.46, 0.40)))
 	_multimesh("BankStones", stone_mesh, stones, true)
+
+
+## D206: a realistic model (a .glb from tools/blender/real_props.py) as one mesh for a MultiMesh: its parts joined,
+## one surface per material, the world's materials on them (ToonMaterials), levels of detail made so the far copies
+## draw light. Shared: the same model is made once.
+static var _scene_meshes: Dictionary = {}
+
+
+static func scene_mesh(path: String) -> ArrayMesh:
+	if _scene_meshes.has(path):
+		return _scene_meshes[path]
+	var scene := load(path) as PackedScene if ResourceLoader.exists(path) else null
+	if scene == null:
+		_scene_meshes[path] = null
+		return null
+	var root: Node3D = scene.instantiate()
+	ToonMaterials.apply(root, true)
+	var by_mat: Dictionary = {}  # material -> SurfaceTool
+	var mats: Dictionary = {}
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var t: Transform3D = Transform3D()
+		var p: Node = mi
+		while p != null and p != root:
+			if p is Node3D:
+				t = (p as Node3D).transform * t
+			p = p.get_parent()
+		for sidx: int in mi.mesh.get_surface_count():
+			var mat: Material = mi.get_active_material(sidx)
+			var key: int = mat.get_instance_id() if mat != null else 0
+			if not by_mat.has(key):
+				var st := SurfaceTool.new()
+				st.begin(Mesh.PRIMITIVE_TRIANGLES)
+				by_mat[key] = st
+				mats[key] = mat
+			(by_mat[key] as SurfaceTool).append_from(mi.mesh, sidx, t)
+	var im := ImporterMesh.new()
+	for key: int in by_mat:
+		var st: SurfaceTool = by_mat[key]
+		st.index()
+		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, st.commit_to_arrays(), [], {}, mats[key])
+	im.generate_lods(25.0, 60.0, [])
+	var mesh: ArrayMesh = im.get_mesh()
+	root.free()
+	_scene_meshes[path] = mesh
+	return mesh
 
 
 static func _plain_source(c: Color) -> StandardMaterial3D:
@@ -591,11 +644,16 @@ func _build_extras(spots: Array[Transform3D], material: ShaderMaterial) -> void:
 	rng.seed = 23
 	var colours: Array[Color] = [Color(0.97, 0.96, 0.92), Color(0.97, 0.96, 0.92), Color(1.0, 0.86, 0.32),
 		Color(0.98, 0.66, 0.78), Color(0.72, 0.6, 0.92)]
-	var sets: Array = [["LongGrass", _blade_tuft(true), TALL_SHARE], ["WildFlowers", _flower_clump(), FLOWER_SHARE],
-		["Mushrooms", _mushroom_clump(), MUSHROOM_SHARE]]
+	# D206: the wild flowers and mushrooms are realistic models (real_props.py lawn_*), their own materials
+	var sets: Array = [["LongGrass", _blade_tuft(true), TALL_SHARE],
+		["WildFlowers", scene_mesh(LAWN_FLOWERS), FLOWER_SHARE * 1.6],
+		["Mushrooms", scene_mesh(LAWN_MUSHROOMS), MUSHROOM_SHARE * 0.45]]
 	for entry: Array in sets:
 		var mesh: ArrayMesh = entry[1]
-		mesh.surface_set_material(0, material)
+		if mesh == null:
+			continue
+		if entry[0] == "LongGrass":
+			mesh.surface_set_material(0, material)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true

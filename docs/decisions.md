@@ -2867,3 +2867,16 @@ In `tools/blender/real_props.py` (exact sizes; colours vary in lightness only), 
 - **Still in the old style:** the larger structures (the water wheel, storehouse, order board, gate, piers and
   boardwalk, the plaster and stone walls, the komainu pair) and the lawn's generated wild flowers, mushrooms, reeds
   and bank stones.
+
+## D206 — The lawn's scattered plants, realistic (phase 5 of D202, 10 Dec)
+
+The lawn's wild flowers, mushrooms, bank reeds and bank stones were shapes made in code (`lookdev.gd`). They are now
+four light realistic models from `real_props.py`, scattered by MultiMesh:
+- `lawn_flowers_a` (daisies, clover, a violet; 123 triangles).
+- `lawn_mushrooms_a` (two brown mushrooms of different ages with gills, a spotted fly agaric; 564 triangles; so fewer
+  are scattered).
+- `lawn_reeds_a` (sword blades and a cattail; 111 triangles).
+- `lawn_stone_a` (a faceted stone; 80 triangles).
+
+`Lookdev.scene_mesh` turns a model into one MultiMesh mesh, one surface per material with the world's materials, and
+builds its levels of detail. Each model is made once.
