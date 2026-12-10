@@ -168,11 +168,11 @@ def rim(rnd):
 
 # --- lotus -------------------------------------------------------------------------------------------------------------
 
-PAD_GREENS = (  # (D181: each pad its own green: (middle, rim))
-    (rgb(116, 156, 74), rgb(66, 108, 54)),   # fresh
-    (rgb(104, 150, 98), rgb(56, 100, 76)),   # blue-green
-    (rgb(138, 170, 76), rgb(86, 128, 52)),   # young yellow-green
-    (rgb(92, 130, 62), rgb(48, 86, 44)),     # deep
+PAD_GREENS = (  # (D181/D184: each leaf its own green: (middle, rim); a real lotus leaf's light, fresh, waxy greens)
+    (rgb(162, 190, 104), rgb(118, 156, 78)),   # fresh
+    (rgb(150, 180, 132), rgb(110, 150, 104)),  # bluish bloom
+    (rgb(178, 198, 108), rgb(136, 170, 82)),   # young yellow-green
+    (rgb(136, 170, 92), rgb(96, 136, 70)),     # deeper
 )
 
 
@@ -307,7 +307,7 @@ def curved_stalk(name, base, top, bow, r=0.011, col=None):
     verts += [bottom + (verts[j] - pts[0]) for j in range(ring)]
     for j in range(ring):
         faces.append((len(verts) - ring + j, j, (j + 1) % ring, len(verts) - ring + (j + 1) % ring))
-    mesh_obj(name, verts, faces, k.mat("RealLotusStalk", col or rgb(118, 158, 80)))
+    mesh_obj(name, verts, faces, k.mat("RealLotusStalk", col or rgb(138, 170, 92)))
     return (pts[-1] - pts[-3]).normalized()
 
 

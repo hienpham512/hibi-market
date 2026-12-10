@@ -2505,3 +2505,8 @@ lotus reference, "the lotus should all look like this". The reference is saved u
 - **Clearance:** every standing thing is placed only where its stalk clears every floating leaf (and the other
   standing things), so no stalk passes through a pad.
 - Screenshot (local only): `docs/screenshots/realistic/lotus_v3.jpg`.
+
+## D184 — The lotus leaves in a real lotus green (10 Dec)
+The owner: "looks good, just make the green better".
+- `PAD_GREENS` now holds a real lotus leaf's light, fresh, waxy greens: fresh, bluish bloom, young yellow-green and
+  a little deeper (all lighter than before). The stalks are a lighter green to match.
