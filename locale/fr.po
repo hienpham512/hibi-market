@@ -330,9 +330,6 @@ msgstr "Retour"
 msgid "Back (Esc)"
 msgstr "Retour (Échap)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "De retour à la ferme : cultivez, fabriquez, et rouvrez le marché quand vous êtes prêt. Tout est à vous !"
-
 msgid "Bamboo"
 msgstr "Bambou"
 
@@ -720,9 +717,6 @@ msgstr "Livre des clients"
 msgid "Customer rarity"
 msgstr "Rareté des clients"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "Les clients peuvent encore acheter. Appuyez de nouveau pour fermer le marché."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Les clients viennent plus souvent pour les décorations qu'ils aiment."
 
@@ -761,6 +755,12 @@ msgstr "Jour"
 
 msgid "Day %d"
 msgstr "Jour %d"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "Le jour %d est terminé : %s gagnés, %d ventes, %s de salaires. Touchez l'enseigne du marché pour le rapport."
+
+msgid "Day %d · %s"
+msgstr "Jour %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Aperçu jour / nuit (N)"
@@ -879,8 +879,8 @@ msgstr "Tout le monde est venu"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tous ceux que vous avez rencontrés, leurs goûts et comment voir les plus rares."
 
-msgid "Everything is sold out! End the market?"
-msgstr "Tout est vendu ! Fermer le marché ?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "Tout est vendu ! Remplissez vos étals depuis la réserve."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Tout ce que vous faites rapporte de l'expérience : cultiver, fabriquer, vendre, commandes."
@@ -1160,6 +1160,9 @@ msgstr "aux mains vertes"
 
 msgid "Grilled ayu"
 msgstr "Ayu grillé"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "Cultivez et fabriquez à la ferme, et remplissez vos étals quand vous voulez : le marché ne ferme jamais. Il est à vous !"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultivez du thé et torréfiez-le à la ferme, et je rouvrirai la maison de thé."
@@ -1599,9 +1602,6 @@ msgstr "Érable"
 msgid "Market"
 msgstr "Marché"
 
-msgid "Market closed"
-msgstr "Marché fermé"
-
 msgid "Market day %d report"
 msgstr "Rapport du jour de marché %d"
 
@@ -1616,9 +1616,6 @@ msgstr "Niveau du marché %d !"
 
 msgid "Market level 10"
 msgstr "Marché niveau 10"
-
-msgid "Market open · %s left"
-msgstr "Marché ouvert · encore %s"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2235,8 +2232,8 @@ msgstr "Atteindre le niveau de marché 8"
 msgid "Ready"
 msgstr "Prêt"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "Prêt ! Appuyez sur Ouvrir le marché : les clients viennent, font la queue et achètent jusqu'à 24 minutes."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "Prêt ! Le marché est ouvert jour et nuit : les clients viennent, font la queue et achètent."
 
 msgid "Recipe Book"
 msgstr "Livre des recettes"
@@ -2502,8 +2499,8 @@ msgstr "Vendu à la boutique de la ferme"
 msgid "Sold here %d · %s"
 msgstr "Vendu ici %d · %s"
 
-msgid "Sold out · %s left"
-msgstr "Épuisé · encore %s"
+msgid "Sold out"
+msgstr "Épuisé"
 
 msgid "Someone new…"
 msgstr "Quelqu'un de nouveau…"
@@ -2834,6 +2831,9 @@ msgstr "Le marché est fermé : ouvrez-le et les clients viendront acheter."
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Le marché est vide. Ouvrez Construire et placez l'échoppe de légumes près de la vieille route, à la porte."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "Le marché est ouvert jour et nuit. Le premier rapport arrive à minuit."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Le marché est ouvert ! Les clients viennent faire la queue pendant 24 minutes."

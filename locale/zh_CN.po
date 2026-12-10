@@ -330,9 +330,6 @@ msgstr "返回"
 msgid "Back (Esc)"
 msgstr "返回 (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "回到农场：种植、制作，准备好了就再开市吧。这里是你的了！"
-
 msgid "Bamboo"
 msgstr "竹子"
 
@@ -720,9 +717,6 @@ msgstr "客人图鉴"
 msgid "Customer rarity"
 msgstr "客人稀有度"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "顾客还能购物。再按一次结束市集。"
-
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
@@ -761,6 +755,12 @@ msgstr "白天"
 
 msgid "Day %d"
 msgstr "第%d天"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "第%d天结束了：收入 %s，售出 %d 件，工钱 %s。点击市集招牌查看报告。"
+
+msgid "Day %d · %s"
+msgstr "第%d天 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
@@ -879,8 +879,8 @@ msgstr "大家都来过了"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
 
-msgid "Everything is sold out! End the market?"
-msgstr "全部卖完了！结束市集吗？"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "全部卖光了！从仓库给摊位补货吧。"
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "种植、制作、出售、订单，做什么都能获得经验。"
@@ -1160,6 +1160,9 @@ msgstr "妙手的"
 
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "在农场种植、制作商品，随时给摊位补货：市集从不打烊。从现在起它是你的了！"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
@@ -1599,9 +1602,6 @@ msgstr "枫树"
 msgid "Market"
 msgstr "市集"
 
-msgid "Market closed"
-msgstr "市集已关闭"
-
 msgid "Market day %d report"
 msgstr "第%d天市集报告"
 
@@ -1616,9 +1616,6 @@ msgstr "市集等级 %d！"
 
 msgid "Market level 10"
 msgstr "市集等级 10"
-
-msgid "Market open · %s left"
-msgstr "市集营业中・剩余%s"
 
 msgid "Masa"
 msgstr "政"
@@ -2235,8 +2232,8 @@ msgstr "市集达到等级 8"
 msgid "Ready"
 msgstr "完成"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "准备好了！按“开市”：顾客会来排队购物，最多24分钟。"
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "准备好了！市集日夜开放：顾客会来排队购买。"
 
 msgid "Recipe Book"
 msgstr "食谱图鉴"
@@ -2502,8 +2499,8 @@ msgstr "农场商店售出"
 msgid "Sold here %d · %s"
 msgstr "此处售出%d件 · %s"
 
-msgid "Sold out · %s left"
-msgstr "已售罄・剩余%s"
+msgid "Sold out"
+msgstr "售罄"
 
 msgid "Someone new…"
 msgstr "新面孔…"
@@ -2834,6 +2831,9 @@ msgstr "市集关着：开市后顾客就会来买。"
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "市集空空的。打开建造，在大门旁的旧路边放下蔬菜摊。"
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "市集日夜开放。第一天的报告会在午夜送到。"
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "开市了！顾客会来排队24分钟。"

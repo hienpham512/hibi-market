@@ -122,7 +122,7 @@ func test_sales_while_away() -> void:
 	game.add_item(&"daikon", 10)
 	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 10, "level": 1})
 	game.saved_at = clock.time - 5 * MarketRules.AWAY_SALE_SECONDS
-	game.market_open_at = game.saved_at  # (only while the market is open: D102)
+	game.staff[String(game.staff_types.keys()[0])] = {"job": "store:vegetable", "level": 1, "xp": 0}  # (v5: only with a seller)
 	var coins: int = game.coins
 	var r: BackendResult = _ask(&"away_sales", {})
 	assert_eq(int(r.data.sold), 5, "one good every %d s while away" % MarketRules.AWAY_SALE_SECONDS)

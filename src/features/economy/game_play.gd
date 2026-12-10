@@ -3080,10 +3080,43 @@ func _check_day() -> void:
 	if game.today.is_empty():
 		game.today = DayRecord.fresh(game.market_days)
 		_start_day()
-	if game.market_open_at > 0 and MarketRules.market_left(game) <= 0 and not game.tutorial_active and not _closing \
-			and not game.market_always_open:
-		await end_market(true)
+	if game.market_open_at <= 0 and not _closing:  # (v5, D219: the market is never closed; its day starts by itself)
+		await Backend.submit(BackendRequest.new(&"open_market", {}))
+	elif not _closing and MarketRules.game_day(game.market_open_at) < MarketRules.game_day(game.now()):
+		await _end_days()
 	_show_market()
+
+
+## v5 (D219, the owner: "the market keeps open day and night"): the game day is over by itself: the sellers' wages,
+## the day's record kept and a fresh one started, a short toast (the full report from the market's sign). Days missed
+## while the game was closed are closed one by one (at most DAYS_KEPT records; the rest only pay their wages).
+const DAYS_KEPT: int = 3
+
+
+func _end_days() -> void:
+	_closing = true
+	var behind: int = MarketRules.game_day(game.now()) - MarketRules.game_day(game.market_open_at)
+	var last: Dictionary = {}
+	var wages: int = 0
+	for i: int in behind:
+		var r: BackendResult = await Backend.submit(BackendRequest.new(&"end_day", {}))
+		if not r.accepted:
+			break
+		wages += int(r.data.wages)
+		if i >= behind - DAYS_KEPT:
+			last = game.close_day()
+			_start_day()
+	game.save_game()
+	_closing = false
+	if not last.is_empty():
+		last_report = last
+		hud.toast(tr("Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report.") % [int(last.day) + 1,
+			Money.t("%d銭") % DayRecord.income(last), DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
+		_sound(&"chime")
+
+
+## The last finished day's record (the market sign opens its report).
+var last_report: Dictionary = {}
 
 
 var _closing: bool = false
@@ -3092,16 +3125,12 @@ var _close_armed: float = 0.0
 var _period: StringName = &""
 
 
-## The session's hour on both places' light (morning at opening, dawn at 24 minutes; a quiet morning while closed),
-## and the parts of the day told as they come. Not in photo mode (it sets its own light) nor in captures.
+## The light follows the running game clock (v5, D219: no more session hour); the parts of the day are told as they
+## come. Not in photo mode (it sets its own light) nor in captures.
 func _session_light() -> void:
 	if game.market_always_open or (photo != null and is_instance_valid(photo)):
 		return
-	var h: float = MarketRules.session_hour(game)
-	for pl: Variant in places.places.values():
-		var place_node := pl as PlaceBase
-		if place_node != null and absf(place_node.preview_hour - h) > 0.0001:
-			place_node.preview_hour = h  # (LookDev puts it on its light each frame)
+	var h: float = GameClock.hour()  # (the places' light follows the clock by itself: preview_hour -1)
 	var period: StringName = GameClock.period_at(h)
 	if period != _period:
 		if game.market_open_at > 0 and not _period.is_empty():
@@ -3148,18 +3177,17 @@ func _show_market() -> void:
 	if sold_out and not _sold_out_told:
 		_sold_out_told = true
 		_sound(&"chime")
-		hud.toast(tr("Everything is sold out! End the market?"))
-	var left: int = MarketRules.market_left(game)
-	var text: String
-	if not open:
-		text = tr("Market closed")
-	elif sold_out:
-		text = tr("Sold out · %s left") % _mmss(left)
-	else:
-		text = tr("Market open · %s left") % _mmss(left)
-	var fraction: float = float(left) / MarketRules.MARKET_SECONDS if open else 0.0
-	_show_preview(open)
-	hud.set_market(open, text, sold_out or (open and left < 60), _close_armed > 0.0, fraction)
+		hud.toast(tr("Everything is sold out! Fill your stalls from the storehouse."))
+	elif not sold_out:
+		_sold_out_told = false
+	# v5 (D219): the sign shows the day and its time; the market is always open
+	var day: int = MarketRules.game_day(game.now())
+	var text: String = tr("Day %d · %s") % [day, GameClock.clock_text(MarketRules.hour_of(game.now()) * 60.0, GameLanguage.current())]
+	if sold_out:
+		text += " · " + tr("Sold out")
+	var fraction: float = 1.0 - float(MarketRules.market_left(game)) / MarketRules.MARKET_SECONDS
+	hud.set_market_preview([])
+	hud.set_market(true, text, sold_out, false, fraction)
 
 
 var _preview_at: int = -1000
@@ -3186,16 +3214,12 @@ static func _mmss(seconds: int) -> String:
 	return "%d:%02d" % [seconds / 60, seconds % 60]
 
 
+## v5 (D219): the market's sign opens the last finished day's report (the market itself never closes).
 func _market_button() -> void:
-	if game.market_open_at <= 0:
-		await open_market()
+	if last_report.is_empty():
+		hud.toast(tr("The market is open day and night. The first day's report comes at midnight."))
 		return
-	if _close_armed <= 0.0 and not market_sold_out():  # (one confirm while goods are left)
-		_close_armed = 4.0
-		hud.toast(tr("Customers can still buy. Press again to end the market."))
-		_show_market()
-		return
-	await end_market(false)
+	await _show_report(last_report)
 
 
 ## Nothing on any shelf, and no seller with a setup to put out: opening would bring customers to empty stalls.
@@ -3273,10 +3297,16 @@ func end_market(time_up: bool) -> void:
 
 
 func close_day(next_day: int = -1) -> void:
-	var yesterday: Dictionary = game.records.back() if not game.records.is_empty() else {}
 	var done: Dictionary = game.close_day(next_day)  # (the wages for the time open are paid on closing: close_market)
 	_start_day()
 	game.save_game()
+	await _show_report(done)
+
+
+## A finished day's report (the scroll): its takings, the day before for comparison, the week, what comes next.
+func _show_report(done: Dictionary) -> void:
+	var at: int = game.records.find(done)
+	var yesterday: Dictionary = game.records[at - 1] if at > 0 else {}
 	var scroll := DayRecordScroll.new()
 	scroll.record = done
 	scroll.yesterday = yesterday

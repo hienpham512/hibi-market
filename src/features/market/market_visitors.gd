@@ -10,7 +10,7 @@ extends Node
 ## maybe a bench, maybe a second place, and off home.
 
 const MAX_VISITORS: int = 7
-const SPAWN_EVERY: Vector2 = Vector2(2.0, 4.5)  # (a market session is busy: D102)
+const SPAWN_EVERY: Vector2 = Vector2(2.0, 4.5)  # (seconds between arrivals for a town of pull 12: D219)
 const BUY_SECONDS: Vector2 = Vector2(3.0, 5.0)
 const SIT_SECONDS: Vector2 = Vector2(6.0, 11.0)
 const SIT_CHANCE: float = 0.2
@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 			send_home()
 		_next_in = 1.0
 	elif _next_in <= 0.0:
-		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) / (1.0 + market.atmosphere_cached / 80.0) / _crowd()  # (atmosphere draws more)
+		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) * 3.0 / (1.0 + pull() / 6.0) / _crowd()  # (v5: a bigger town draws more, more often)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
 			if profile != null:
@@ -110,10 +110,22 @@ func send_home() -> void:
 
 
 ## How many customers walk the town at once: more residents, more customers (game-flow.md section 2).
+## v5 (D219, the owner: "the more homes, stalls and decorations, the more customers come"): the town's pull is its
+## places to buy (stalls, stores, restaurants), its residents and its atmosphere; the crowd and how often people come
+## grow with it.
 func max_visitors() -> int:
 	if market == null or market.game == null:
 		return MAX_VISITORS
-	return clampi(7 + market.game.residents.size() + (3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0), 2, 19)
+	var fair: int = 3 if Extras.is_fair(int(market.game.today.get("day", 0))) else 0
+	return clampi(2 + roundi(pull()) + fair, 2, 30)
+
+
+## The town's pull: each place to buy 1.5, each resident 1, each 15 atmosphere 1.
+func pull() -> float:
+	if market == null or market.game == null or market.layout == null:
+		return 5.0
+	var shops: int = market.layout.buildings.filter(func(b: BuildingSlot) -> bool: return b.in_menu).size()
+	return 1.5 * shops + market.game.residents.size() + market.atmosphere_cached / 15.0
 
 
 ## Rush hours and fair days bring crowds (D93).

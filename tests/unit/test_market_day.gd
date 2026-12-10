@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
-## The market day (D102): opened by the player, 24 real minutes at most, closed early or when its time is up; wages for
-## the time open; orders still waiting let go without a lost heart; sales while away only while it was open; saved.
+## The market day, v5 (D219): always open; its day is the game clock's (24 real minutes from midnight) and ends by itself
+## with the sellers' wages, the goods staying on the shelves; sales while away only with sellers; saved.
 
 var clock: FixedUtcClock
 var game: GameState
@@ -30,81 +30,65 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 	return backend.submit(BackendRequest.new(action, payload))
 
 
-func test_open_and_close_the_market() -> void:
+func test_the_market_is_always_open() -> void:
 	_setup()
-	assert_false(MarketRules.market_open(game), "a new game's market is closed")
-	assert_eq(_ask(&"close_market", {}).error, &"closed", "nothing to close")
-	assert_true(_ask(&"open_market", {}).accepted, "opened")
+	assert_true(MarketRules.market_open(game), "v5: the market never closes")
+	assert_true(_ask(&"open_market", {}).accepted, "today's market day starts")
+	assert_eq(game.market_open_at, MarketRules.day_start(MarketRules.game_day(game.now())), "from today's midnight")
 	assert_eq(_ask(&"open_market", {}).error, &"already_open", "once")
-	assert_eq(MarketRules.market_left(game), MarketRules.MARKET_SECONDS, "24 minutes")
-	clock.time += 600
-	assert_true(MarketRules.market_open(game) and MarketRules.market_left(game) == 840, "14 minutes left")
-	var r: BackendResult = _ask(&"close_market", {})
-	assert_true(r.accepted and int(r.data.seconds) == 600, "closed early, after 10 minutes")
-	assert_false(MarketRules.market_open(game), "closed")
-	assert_eq(int(game.today.open_minutes), 10, "the record knows how long it was open")
+	assert_eq(MarketRules.market_left(game), MarketRules.day_start(MarketRules.game_day(game.now()) + 1) - game.now(), "until midnight")
 	_teardown()
 
 
-func test_the_session_runs_morning_to_dawn() -> void:
+func test_the_days_follow_the_clock() -> void:
 	_setup()
-	assert_eq(MarketRules.session_hour(game), MarketRules.CLOSED_HOUR, "a quiet morning while closed")
-	_ask(&"open_market", {})
-	assert_eq(GameClock.period_at(MarketRules.session_hour(game)), &"morning", "opened in the morning")
-	clock.time += 14 * 60
-	assert_eq(GameClock.period_at(MarketRules.session_hour(game)), &"omagatoki", "ōmagatoki about minute 14")
-	clock.time += 4 * 60
-	assert_eq(GameClock.period_at(MarketRules.session_hour(game)), &"night", "then night: the spirits")
-	clock.time += 6 * 60
-	assert_eq(GameClock.period_at(MarketRules.session_hour(game)), &"dawn", "dawn at 24 minutes")
+	var t: int = game.now()
+	var day: int = MarketRules.game_day(t)
+	var start: int = MarketRules.day_start(day)
+	assert_true(start <= t and t < start + MarketRules.MARKET_SECONDS, "a day is 24 real minutes from its midnight")
+	assert_eq(MarketRules.hour_of(start), 0.0, "midnight")
+	assert_eq(MarketRules.hour_of(start + 7 * 60), 7.0, "a real minute is a game hour")
+	var minutes: float = float(t - GameClock.DEFAULT_EPOCH) + GameClock.DEFAULT_START_MINUTE
+	assert_eq(day, int(floor(minutes / 1440.0)) + 1, "the same day as the game clock")
+	assert_eq(MarketRules.game_day(start + MarketRules.MARKET_SECONDS), day + 1, "the next day at the next midnight")
 	_teardown()
 
 
-func test_the_time_runs_out() -> void:
-	_setup()
-	_ask(&"open_market", {})
-	clock.time += MarketRules.MARKET_SECONDS + 30
-	assert_false(MarketRules.market_open(game), "its 24 minutes are up")
-	assert_eq(MarketRules.market_left(game), 0, "no time left")
-	var r: BackendResult = _ask(&"close_market", {})
-	assert_true(r.accepted and int(r.data.seconds) == MarketRules.MARKET_SECONDS, "counted up to 24 minutes, no more")
-	_teardown()
-
-
-func test_wages_for_the_time_open_and_orders_let_go() -> void:
+func test_the_day_ends_by_itself_with_wages() -> void:
 	_setup()
 	var who: String = String(game.staff_types.keys()[0])
 	game.staff[who] = {"job": "", "level": 1, "xp": 0}
 	var wage: int = game.wages()
+	game.stock["vegetable_stall"] = {"daikon": 5}
 	_ask(&"open_market", {})
-	var fumi: CustomerProfile = load("res://data/customers/c04_fumi.tres")
-	game.offers["c04_fumi"] = OrderRules.priced(game, fumi, {"daikon": 2}, 900)
-	assert_true(_ask(&"take_order", {"who": "c04_fumi"}).accepted, "an order taken")
-	var hearts: int = int(game.hearts.get("c04_fumi", 0))
-	clock.time += MarketRules.MARKET_SECONDS / 2
+	assert_eq(_ask(&"end_day", {}).error, &"not_yet", "the day isn't over")
+	var day: int = MarketRules.game_day(game.now())
+	clock.time = MarketRules.day_start(day + 1) + 30
 	var coins: int = game.coins
-	var r: BackendResult = _ask(&"close_market", {})
-	assert_eq(int(r.data.wages), int(ceil(wage / 2.0)), "half a day open: half a day's wages")
-	assert_eq(game.coins, coins - int(r.data.wages), "paid")
-	assert_true(game.taken.is_empty() and game.offers.is_empty(), "orders still waiting are let go")
-	assert_eq(int(game.hearts.get("c04_fumi", 0)), hearts, "no heart lost for it")
+	var r: BackendResult = _ask(&"end_day", {})
+	assert_true(r.accepted and int(r.data.day) == day, "the day closed")
+	assert_eq(int(r.data.wages), wage, "a full day's wages")
+	assert_eq(game.coins, coins - wage, "paid")
+	assert_eq(game.market_open_at, MarketRules.day_start(day + 1), "the next day started at its midnight")
+	assert_eq(int(game.stock.vegetable_stall.daikon), 5, "the goods stay on the shelves")
+	assert_true(MarketRules.market_open(game), "still open")
 	_teardown()
 
 
-func test_customers_buy_only_while_open() -> void:
+func test_sales_while_away_only_with_sellers() -> void:
 	_setup()
 	game.stock["vegetable_stall"] = {"daikon": 5}
-	assert_false(MarketRules.sold_out(game), "goods on a shelf")
-	game.saved_at = game.now()
-	clock.time += 3600
-	var r: BackendResult = _ask(&"away_sales", {})
-	assert_eq(int(r.data.sold), 0, "a closed market sells nothing while you are away")
 	_ask(&"open_market", {})
 	game.saved_at = game.now()
 	clock.time += 3600
+	var r: BackendResult = _ask(&"away_sales", {})
+	assert_eq(int(r.data.sold), 0, "no seller: the stall waits for the player")
+	var who: String = String(game.staff_types.keys()[0])
+	game.staff[who] = {"job": "store:vegetable_stall", "level": 1, "xp": 0}
+	game.saved_at = game.now()
+	clock.time += 3600
 	r = _ask(&"away_sales", {})
-	assert_eq(int(r.data.seconds), MarketRules.MARKET_SECONDS, "only the 24 minutes it was open count")
-	assert_true(int(r.data.sold) > 0, "sold while open")
+	assert_true(int(r.data.sold) > 0, "a seller sells while the game is closed")
 	game.stock["vegetable_stall"] = {}
 	assert_true(MarketRules.sold_out(game), "every shelf empty: sold out")
 	_teardown()
@@ -135,6 +119,7 @@ func test_the_market_day_is_saved_and_counted() -> void:
 func test_sales_are_logged_for_the_live_view() -> void:
 	_setup()
 	game.stock["vegetable_stall"] = {"daikon": 3}
+	clock.time = MarketRules.day_start(MarketRules.game_day(game.now()))
 	_ask(&"open_market", {})
 	clock.time += 90
 	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c04_fumi", "tier": 0})
@@ -145,7 +130,6 @@ func test_sales_are_logged_for_the_live_view() -> void:
 	assert_true(String(sales[0].who) == "c01_hana" and int(sales[0].t) == 120 and int(sales[0].tier) == 1, "newest first, with who, when, tier")
 	assert_true(int(sales[1].paid) > 0 and String(sales[1].item) == "daikon", "what and for how much")
 	assert_true(MarketRules.sales_at(game, "sweets_stall").is_empty(), "each place its own")
-	assert_eq(MarketRules.hour_at_minute(0.0), 7.5, "the log's minute 0 is the morning")
 	_teardown()
 
 
@@ -153,6 +137,7 @@ func test_the_report_by_place_and_sold_out() -> void:
 	_setup()
 	game.stock["vegetable_stall"] = {"daikon": 2}
 	game.stock["sweets_stall"] = {"mochi": 1}
+	clock.time = MarketRules.day_start(MarketRules.game_day(game.now()))
 	_ask(&"open_market", {})
 	clock.time += 60
 	_ask(&"sell", {"store": "vegetable_stall", "item": "daikon", "night": false, "spend": 1.0, "who": "c04_fumi", "tier": 0})
@@ -195,9 +180,9 @@ func test_the_setup_card() -> void:
 	_ask(&"sell", {"store": "vegetable", "item": "daikon", "night": false, "spend": 1.0})
 	assert_true(_ask(&"setup_stall", {"store": "vegetable", "level": 1, "goods": [["daikon", 9]]}).accepted, "raised while open")
 	assert_eq(int(game.stock.vegetable.daikon), 9, "nine out")
-	var out: BackendResult = _ask(&"close_market", {})
-	assert_eq(int(out.data.returned), 9, "what wasn't sold goes back after the market")
-	assert_true(game.stock.is_empty() and game.count(&"daikon") == 24, "the shelves are empty, the storehouse has it")
+	clock.time = MarketRules.day_start(MarketRules.game_day(game.now()) + 1) + 5
+	assert_true(_ask(&"end_day", {}).accepted, "a day ends")
+	assert_eq(int(game.stock.vegetable.daikon), 9, "v5: the goods stay out over the night")
 	assert_eq(MarketRules.last_setup(game, "vegetable"), [["daikon", 9]], "Same as last market remembers")
 	_teardown()
 

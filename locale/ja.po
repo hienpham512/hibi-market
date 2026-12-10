@@ -330,9 +330,6 @@ msgstr "戻る"
 msgid "Back (Esc)"
 msgstr "戻る (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "畑に戻りました。育てて、作って、準備ができたらまた市を開きましょう。ここはもうあなたの場所です！"
-
 msgid "Bamboo"
 msgstr "竹"
 
@@ -720,9 +717,6 @@ msgstr "お客さま図鑑"
 msgid "Customer rarity"
 msgstr "お客さまのランク"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "まだお客さんが買えます。もう一度押すと市を終えます。"
-
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
@@ -761,6 +755,12 @@ msgstr "昼"
 
 msgid "Day %d"
 msgstr "%d日目"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "%d日目が終わりました：売上 %s、販売 %d 個、給金 %s。市の看板をタップすると報告が見られます。"
+
+msgid "Day %d · %s"
+msgstr "%d日目 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
@@ -879,8 +879,8 @@ msgstr "みんなが来た"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "出会ったお客さん、好きなもの、珍しいお客さんに会う方法。"
 
-msgid "Everything is sold out! End the market?"
-msgstr "すべて売り切れ！市を終えますか？"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "全部売り切れ！蔵から店に品物を並べましょう。"
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "育てる、作る、売る、注文…何をしても経験値がもらえます。"
@@ -1160,6 +1160,9 @@ msgstr "緑の手の"
 
 msgid "Grilled ayu"
 msgstr "鮎の塩焼き"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "畑で育てて品物を作り、いつでも店に並べましょう。市は閉まりません。ここはもうあなたの市です！"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
@@ -1599,9 +1602,6 @@ msgstr "カエデ"
 msgid "Market"
 msgstr "市場"
 
-msgid "Market closed"
-msgstr "市は閉まっています"
-
 msgid "Market day %d report"
 msgstr "市の%d日目の報告"
 
@@ -1616,9 +1616,6 @@ msgstr "市場レベル %d！"
 
 msgid "Market level 10"
 msgstr "市のレベル10"
-
-msgid "Market open · %s left"
-msgstr "市は営業中・残り%s"
 
 msgid "Masa"
 msgstr "政"
@@ -2235,8 +2232,8 @@ msgstr "市場レベル8にする"
 msgid "Ready"
 msgstr "できあがり"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "準備完了！「市を開く」を押しましょう。お客さんが来て並び、最大24分間買い物をします。"
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "準備完了！市は昼も夜も開いています。お客さんが来て、並んで、買っていきます。"
 
 msgid "Recipe Book"
 msgstr "レシピ図鑑"
@@ -2502,8 +2499,8 @@ msgstr "農園の店での売り上げ"
 msgid "Sold here %d · %s"
 msgstr "ここで%d個 · %s"
 
-msgid "Sold out · %s left"
-msgstr "売り切れ・残り%s"
+msgid "Sold out"
+msgstr "売り切れ"
 
 msgid "Someone new…"
 msgstr "新しいお客さん…"
@@ -2834,6 +2831,9 @@ msgstr "市は閉まっています。開けばお客さんが買いに来ます
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "市はからっぽです。建設を開いて、門のそばの古い道に八百屋の屋台を置きましょう。"
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "市は昼も夜も開いています。最初の報告は真夜中に届きます。"
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "市が開きました！24分間、お客さんが来て並びます。"

@@ -1,0 +1,72 @@
+# Game flow v5: the market that never closes (10 Dec)
+
+The owner (10 Dec): "the market will keep open day and night, not opened by the player; the time in the game keeps
+running; the customers in the market depend on the stalls, the homes, the decorations — the more, the more customers
+come. The player takes orders by hand or serves customers at a stall by hand until they upgrade or hire a seller, who
+is paid every day. In stalls, stores and restaurants, set the price and quantity, and fill them any time. What
+customers want depends on the weather and the season (rain: umbrellas), and the weather tips tell the player what to
+prepare. Materials are collected like Hay Day. The player's flow: on the farm make crops and goods, sell them in the
+market, take the money to upgrade, open more stores, rent more land, build more, open the boats and the sea, add
+decorations — like Sim and Hay Day."
+
+Decisions the owner made (10 Dec):
+- A game day stays **24 real minutes** (GameClock: one real second is one game minute).
+- **While the game is closed**, the market sells only through **hired sellers** (from their stalls' stock, and they
+  are paid their wages). Without sellers the stalls wait for the player.
+- **Materials like Hay Day:** random drops, clearing obstacles with tools, and the gathering spots kept.
+- **At each day's end** a small summary toast (earned, sold, wages) with the full report in the ledger. Play never
+  stops.
+
+Replaces the market sessions of v4 (D102: the player opened the market for 24 minutes, then the report, then back to
+the farm).
+
+## The loop
+
+Farm (crops, animals, workshops) → goods in the storehouse → stalls, stores and restaurants stocked → customers buy
+(by hand, or by sellers) → coins → upgrades, new buildings, land, waters and boats, decorations → more customers.
+
+## Phases
+
+**A. The market never closes (first).**
+- A market day is the game clock's day (midnight to midnight, 24 real minutes). It starts by itself; there is no
+  Open or End market button. The sign at the bottom left shows the day and the time.
+- At each day's end, by itself:
+  - the sellers' wages are paid (as much as the purse holds, no debt);
+  - the day's record is kept and a fresh one starts;
+  - a toast tells the day's takings, sales and wages, with the report one tap away.
+  - Goods stay on the shelves (nothing goes back to the storehouse); orders run on their own timers.
+- Days missed while the game was closed are closed one by one (at most 3 records), with the away sales: only stores
+  with sellers sell, and the sellers' wages are paid.
+- The light follows the running clock (no more session hour).
+- **How many customers:** the crowd and how often people arrive grow with the town:
+  - homes (residents);
+  - stalls, stores and restaurants;
+  - decorations (atmosphere).
+- The tutorial's "open the market" step passes by itself.
+
+**B. Serving.**
+- Without a seller, customers queue and the player serves them (tap the line), as now. Orders are taken by hand.
+- A hired seller serves by themselves and is paid every day.
+- Open question for the owner: should a stall's top level also serve slowly on its own ("till upgrade")?
+
+**C. Shops any time.**
+- Price (lower, suggested, higher) and setup (which goods, how many) can be changed at any moment, from the building's
+  window. The shelves are filled from the storehouse whenever the player likes.
+
+**D. Weather and season decide what sells.**
+- Each family of goods has a demand that rises or falls with the weather (rain: umbrellas, hot noodles and oden;
+  snow: oden, sake, charms; clear summer days: fans and kites, goldfish; blossom: dango and sake; autumn leaves:
+  sweet potato and tea) and the season.
+- Customers choose the wanted goods first and pay a little more for them.
+- **Weather tips:** the next hours' weather (drawn per real hour, so it can be told in advance) and what will be
+  wanted, shown on the HUD and in the store windows.
+
+**E. Materials, Hay Day style.**
+- **Random drops:** harvesting, making goods and serving customers sometimes drop a material (planks, nails, rope,
+  stone; land deeds for renting land), more for longer jobs.
+- **Obstacles:** new land has rocks, logs and bamboo clumps. Clearing one takes a tool (axe, saw, pickaxe), dropped
+  or bought, and gives materials and a little XP.
+- **Uses:** the storehouse, stall and building upgrades, and land rent, need materials as well as coins.
+- **Gathering spots** stay as they are (they grow back).
+
+Each phase is recorded in `docs/decisions.md` when it is built.

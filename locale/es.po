@@ -330,9 +330,6 @@ msgstr "Atrás"
 msgid "Back (Esc)"
 msgstr "Volver (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "De vuelta en la granja: cultiva, prepara productos y abre el mercado cuando estés listo. ¡Ahora es tuyo!"
-
 msgid "Bamboo"
 msgstr "Bambú"
 
@@ -720,9 +717,6 @@ msgstr "Libro de clientes"
 msgid "Customer rarity"
 msgstr "Rareza de los clientes"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "Los clientes aún pueden comprar. Pulsa otra vez para cerrar el mercado."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Los clientes vienen más a menudo por las decoraciones que les gustan."
 
@@ -761,6 +755,12 @@ msgstr "Día"
 
 msgid "Day %d"
 msgstr "Día %d"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "El día %d ha terminado: %s ganados, %d vendidos, %s en sueldos. Toca el letrero del mercado para ver el informe."
+
+msgid "Day %d · %s"
+msgstr "Día %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Vista día / noche (N)"
@@ -879,8 +879,8 @@ msgstr "Han venido todos"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Todos los que has conocido, sus gustos y cómo conocer a los raros."
 
-msgid "Everything is sold out! End the market?"
-msgstr "¡Todo vendido! ¿Cerrar el mercado?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "¡Todo vendido! Llena tus puestos desde el almacén."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Todo lo que haces da experiencia: cultivar, fabricar, vender, pedidos."
@@ -1160,6 +1160,9 @@ msgstr "de mano verde"
 
 msgid "Grilled ayu"
 msgstr "Ayu a la parrilla"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "Cultiva y elabora en la granja, y llena tus puestos cuando quieras: el mercado nunca cierra. ¡Ahora es tuyo!"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultiva hojas de té y tuéstalas en la granja, y volveré a abrir la casa de té."
@@ -1599,9 +1602,6 @@ msgstr "Arce"
 msgid "Market"
 msgstr "Mercado"
 
-msgid "Market closed"
-msgstr "Mercado cerrado"
-
 msgid "Market day %d report"
 msgstr "Informe del día de mercado %d"
 
@@ -1616,9 +1616,6 @@ msgstr "¡Nivel del mercado %d!"
 
 msgid "Market level 10"
 msgstr "Mercado nivel 10"
-
-msgid "Market open · %s left"
-msgstr "Mercado abierto · quedan %s"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2235,8 +2232,8 @@ msgstr "Alcanza el nivel de mercado 8"
 msgid "Ready"
 msgstr "Listo"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "¡Listo! Pulsa Abrir mercado: los clientes vienen, hacen cola y compran hasta 24 minutos."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "¡Listo! El mercado abre día y noche: los clientes vienen, hacen cola y compran."
 
 msgid "Recipe Book"
 msgstr "Libro de recetas"
@@ -2502,8 +2499,8 @@ msgstr "Vendido en la tienda"
 msgid "Sold here %d · %s"
 msgstr "Vendido aquí %d · %s"
 
-msgid "Sold out · %s left"
-msgstr "Agotado · quedan %s"
+msgid "Sold out"
+msgstr "Agotado"
 
 msgid "Someone new…"
 msgstr "Alguien nuevo…"
@@ -2834,6 +2831,9 @@ msgstr "El mercado está cerrado: ábrelo y vendrán clientes a comprar."
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "El mercado está vacío. Abre Construir y coloca el puesto de verduras junto al camino viejo, en la puerta."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "El mercado abre día y noche. El primer informe llega a medianoche."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "¡El mercado está abierto! Los clientes vienen y hacen cola durante 24 minutos."

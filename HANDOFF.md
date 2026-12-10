@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D217; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D219; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -19,6 +19,10 @@
 > - **D216:** farm fence and gates, no orchard plots or default fruit trees; land to rent on 貸地 signboards (click to
 >   rent); a pharmacy, a terakoya school and 20 more town decorations, seeded once into every game.
 >   Midori-sensei is the doctor: she keeps the pharmacy by day (D217).
+> - **D218:** bridges stand on built-up banks; markers are a size in the world (smaller when zoomed out).
+> - **Game flow v5** (`docs/game-flow-v5.md`): phase A done (D219: the market never closes, days follow the clock,
+>   wages at midnight, crowd from homes + stalls + decorations). Next: B serving, C shops any time, D weather demand
+>   and tips, E Hay Day materials. Open: should a stall's top level serve on its own?
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
 > - **Open:**
 >   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.

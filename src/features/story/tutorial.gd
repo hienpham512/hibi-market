@@ -4,7 +4,7 @@ extends Node
 ## portrait and a few words; a glowing ring shows the button or the place to use; each step ends when it is really
 ## done (polled), never by reading. Crops and workshops finish in seconds while it runs (GameState.tutorial_active).
 ## Steps (game-flow v4 section 0, D102): grow daikon at Grandmother's farm · make mochi · go to the market · build the
-## vegetable stall · stock it · Open market · serve the first in line · look closer (the stall's sales, its front view)
+## vegetable stall · stock it · the market is open (v5: always) · serve the first in line · look closer (the stall's sales, its front view)
 ## · Grandma Fumi's special request (mochi; a level up and a first decoration as a gift) · End market and the report ·
 ## back at the farm. Its order is a real one (take, patience ring, deliver) with a long time. If the market is ended
 ## before the special request, the tutorial asks to open it again.
@@ -17,12 +17,12 @@ const STEPS: Array[String] = [
 	"Your goods wait in the storehouse. Now go to the market.",  # i18n
 	"The market is empty. Open Build and place the vegetable stall by the old road at the gate.",  # i18n
 	"Stock it: click the stall and put your daikon on its shelves. The prices are already suggested.",  # i18n
-	"Ready! Press Open market: customers come, queue and buy for up to 24 minutes.",  # i18n
+	"Ready! The market is open day and night: customers come, queue and buy.",  # i18n
 	"Customers line up at your stall. Click the first one in line to serve them.",  # i18n
 	"Look closer: click your stall to see its sales, then try Front view to watch it from the street.",  # i18n
 	"A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders.",  # i18n
 	"When the shelves are empty, press End market. The market report shows how the day went.",  # i18n
-	"Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!",  # i18n
+	"Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!",  # i18n
 ]
 
 var places: Places

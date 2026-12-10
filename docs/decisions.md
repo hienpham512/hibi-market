@@ -3102,3 +3102,26 @@ The owner, on who the pharmacy's doctor is: "it is the sensei" (Midori-sensei, `
   order sign, the land-rent signs and the build overlay's plot prices are now a size in the world. That is the size
   they had on screen at the usual camera distance (`GamePlay.MARKER_AT`, 36.8 m), so they shrink as the camera zooms
   out. The tutorial's pointer stays fixed so it is never lost.
+
+## D219 — Game flow v5, phase A: the market never closes (10 Dec)
+
+The owner: "the market will keep open day and night, not opened by the player; the time in the game keeps running; the
+customers depend on the stalls, the homes and the decorations". The plan for all five phases is in
+`docs/game-flow-v5.md`, with the owner's choices: 24-minute days; while away, sales only with sellers; Hay Day
+materials (drops, tools for obstacles, gathering spots kept); a toast at each day's end.
+- **The market's day is the game clock's** (`MarketRules.game_day` / `day_start` / `hour_of`, pure functions of UTC
+  matching GameClock). It starts by itself (no Open or End market). The sign shows "Day N · time" and fills as the day
+  goes; tapping it opens the last finished day's report.
+- **At midnight, by itself** (`end_day`, `GamePlay._end_days`):
+  - the sellers' wages are paid (a full day's, no debt);
+  - the record is kept and a fresh one started;
+  - a toast gives the day's takings, sales and wages.
+  - The goods stay on the shelves; orders keep their own timers.
+  - Days missed while the game was closed close one by one (the last 3 keep records).
+- **While the game is closed**, only stores with a seller sell (from their stock).
+- **The light follows the running clock** (no session hour); the place menu's hour preview still works.
+- **The crowd grows with the town** (`MarketVisitors.pull`): each place to buy counts 1.5, each resident 1, each 15
+  atmosphere 1. At most 2 + pull people (3 more on fair days, 30 at most), arriving more often as the pull grows.
+- **Tutorial:** the "open the market" step passes by itself; its words now say the market is open day and night.
+- **Tests:** `test_market_day.gd` rewritten for v5 (always open, the days follow the clock, wages at the day's end,
+  goods kept, away sales only with sellers).

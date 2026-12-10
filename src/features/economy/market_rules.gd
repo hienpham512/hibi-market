@@ -28,6 +28,7 @@ extends RefCounted
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
 ##   expire_orders {}                 run-out orders: the customer loses a heart and comes less for a while
 ##   open_market {}                   the market day starts: customers come for MARKET_SECONDS at most (D102)
+##   end_day {}                       v5 (D219): the game day is over: the sellers' wages, the next day starts by itself
 ##   close_market {}                  the market day ends (early, or when its time is up): wages for the time open,
 ##                                    orders still waiting are let go without a lost heart; the day's record follows
 
@@ -77,7 +78,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"setup_stall", &"upgrade_factory"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"setup_stall", &"upgrade_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -531,15 +532,15 @@ const AWAY_MAX_SECONDS: int = 8 * 3600
 func _away_sales(_r: BackendRequest) -> BackendResult:
 	if game.saved_at <= 0:
 		return _no(&"bad_request")
-	var away: int = 0  # (only while the market was open: D102)
-	if game.market_open_at > 0:
-		var from: int = maxi(game.saved_at, game.market_open_at)
-		var to: int = mini(game.now(), game.market_open_at + MARKET_SECONDS)
-		away = clampi(to - from, 0, AWAY_MAX_SECONDS)
+	# v5 (D219, the owner: "only with sellers"): the market never closes, and while the game was closed only the
+	# stores with a seller sold
+	var away: int = clampi(game.now() - game.saved_at, 0, AWAY_MAX_SECONDS)
 	game.saved_at = game.now()
 	var sold: int = 0
 	var earned: int = 0
 	for store: Variant in game.stock.keys():
+		if game.sellers_at(String(store)).is_empty():
+			continue
 		var shelf: Dictionary = game.stock[store]
 		var n: int = away / AWAY_SALE_SECONDS
 		for key: Variant in shelf.keys():
@@ -604,18 +605,31 @@ static func full_moon(day: int) -> bool:
 	return moon_phase(day) == 4
 
 
-## Is the market open now (and its time not yet up)?
-static func market_open(state: GameState) -> bool:
-	if state.market_always_open:
-		return true
-	return state.market_open_at > 0 and state.now() < state.market_open_at + MARKET_SECONDS
+## Game flow v5 (D219, docs/game-flow-v5.md: "the market keeps open day and night, not opened by the player"): the
+## market's day is the game clock's day (GameClock: one real second a game minute; the day starts at midnight).
+## These are pure functions of UTC, like the clock (the rules never read the clock's node).
+static func game_day(unix: int) -> int:
+	return int(floor(float(unix - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE) / float(MARKET_SECONDS))) + 1
 
 
-## Seconds left in the market day (0 when closed or up).
+## When a game day began (UTC).
+static func day_start(day: int) -> int:
+	return GameClock.DEFAULT_EPOCH - GameClock.DEFAULT_START_MINUTE + (day - 1) * MARKET_SECONDS
+
+
+## The hour of the game day at `unix` (0..24).
+static func hour_of(unix: int) -> float:
+	return float(posmod(unix - GameClock.DEFAULT_EPOCH + GameClock.DEFAULT_START_MINUTE, MARKET_SECONDS)) / 60.0
+
+
+## The market is always open (v5). (Before v5 the player opened it for MARKET_SECONDS.)
+static func market_open(_state: GameState) -> bool:
+	return true
+
+
+## Seconds left in today's market day (to midnight).
 static func market_left(state: GameState) -> int:
-	if state.market_open_at <= 0:
-		return 0
-	return maxi(0, state.market_open_at + MARKET_SECONDS - state.now())
+	return maxi(0, day_start(game_day(state.now()) + 1) - state.now())
 
 
 ## The hour the market session has reached (game-flow 3.2): opened in the morning, ōmagatoki about minute 14, night
@@ -626,10 +640,7 @@ const CLOSED_HOUR: float = 10.0
 
 
 static func session_hour(state: GameState) -> float:
-	if state.market_open_at <= 0:
-		return CLOSED_HOUR
-	var minute: float = clampf(float(state.now() - state.market_open_at), 0.0, float(MARKET_SECONDS)) / 60.0
-	return hour_at_minute(minute)
+	return hour_of(state.now())  # (v5: the running clock's hour)
 
 
 static func hour_at_minute(minute: float) -> float:
@@ -653,7 +664,7 @@ static func sold_out(state: GameState) -> bool:
 func _open_market(_r: BackendRequest) -> BackendResult:
 	if game.market_open_at > 0:
 		return _no(&"already_open")
-	game.market_open_at = game.now()
+	game.market_open_at = day_start(game_day(game.now()))  # (v5: today's market day, from midnight)
 	game.record(&"market_open")
 	var out := _ok()
 	out.data = {"seconds": MARKET_SECONDS, "day": int(game.today.get("day", game.market_days))}
@@ -688,6 +699,27 @@ func _close_market(_r: BackendRequest) -> BackendResult:
 	game.last_setups = game.setups.duplicate(true)
 	var out := _ok()
 	out.data = {"seconds": seconds, "wages": paid, "let_go": waiting, "returned": returned}
+	return out
+
+
+## v5 (D219): a game day is over (the next has begun): the sellers are paid a day's wages (as much as the purse holds,
+## no debt); the goods stay on the shelves and the orders keep their own timers; the next day starts at its midnight.
+## payload: {} (one day at a time; days missed while away are closed one by one by the game)
+func _end_day(_r: BackendRequest) -> BackendResult:
+	if game.market_open_at <= 0:
+		return _no(&"closed")
+	var ending: int = game_day(game.market_open_at)
+	if ending >= game_day(game.now()):
+		return _no(&"not_yet")
+	var paid: int = mini(game.wages(), game.coins)
+	game.coins -= paid
+	if paid > 0:
+		game.spend("wages", paid)
+	game.tally("open_minutes", MARKET_SECONDS / 60)
+	game.last_setups = game.setups.duplicate(true)
+	game.market_open_at = day_start(ending + 1)
+	var out := _ok()
+	out.data = {"day": ending, "wages": paid}
 	return out
 
 

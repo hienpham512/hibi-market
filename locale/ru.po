@@ -330,9 +330,6 @@ msgstr "Назад"
 msgid "Back (Esc)"
 msgstr "Назад (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "Снова на ферме: выращивайте, готовьте и открывайте рынок, когда будете готовы. Теперь всё ваше!"
-
 msgid "Bamboo"
 msgstr "Бамбук"
 
@@ -720,9 +717,6 @@ msgstr "Книга гостей"
 msgid "Customer rarity"
 msgstr "Редкость гостей"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "Покупатели ещё могут купить. Нажмите ещё раз, чтобы закрыть рынок."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
@@ -761,6 +755,12 @@ msgstr "День"
 
 msgid "Day %d"
 msgstr "День %d"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "День %d окончен: заработано %s, продано %d, жалованье %s. Нажмите на вывеску рынка, чтобы увидеть отчёт."
+
+msgid "Day %d · %s"
+msgstr "День %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Предпросмотр день / ночь (N)"
@@ -879,8 +879,8 @@ msgstr "Все побывали"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Все, кого вы встретили, что им нравится и как встретить редких."
 
-msgid "Everything is sold out! End the market?"
-msgstr "Всё распродано! Закрыть рынок?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "Всё распродано! Заполните прилавки со склада."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
@@ -1160,6 +1160,9 @@ msgstr "с зелёными руками"
 
 msgid "Grilled ayu"
 msgstr "Жареный аю"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "Выращивайте и делайте товары на ферме и заполняйте прилавки когда угодно: рынок никогда не закрывается. Теперь он ваш!"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
@@ -1599,9 +1602,6 @@ msgstr "Клён"
 msgid "Market"
 msgstr "Рынок"
 
-msgid "Market closed"
-msgstr "Рынок закрыт"
-
 msgid "Market day %d report"
 msgstr "Отчёт за рыночный день %d"
 
@@ -1616,9 +1616,6 @@ msgstr "Уровень рынка %d!"
 
 msgid "Market level 10"
 msgstr "Рынок, уровень 10"
-
-msgid "Market open · %s left"
-msgstr "Рынок открыт · осталось %s"
 
 msgid "Masa"
 msgstr "Маса"
@@ -2235,8 +2232,8 @@ msgstr "Достигните 8-го уровня рынка"
 msgid "Ready"
 msgstr "Готово"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "Готово! Нажмите «Открыть рынок»: покупатели придут, встанут в очередь и будут покупать до 24 минут."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "Готово! Рынок открыт днём и ночью: покупатели приходят, встают в очередь и покупают."
 
 msgid "Recipe Book"
 msgstr "Книга рецептов"
@@ -2502,8 +2499,8 @@ msgstr "Продано в лавке"
 msgid "Sold here %d · %s"
 msgstr "Продано здесь %d · %s"
 
-msgid "Sold out · %s left"
-msgstr "Распродано · осталось %s"
+msgid "Sold out"
+msgstr "Распродано"
 
 msgid "Someone new…"
 msgstr "Кто-то новый…"
@@ -2834,6 +2831,9 @@ msgstr "Рынок закрыт: откройте его, и придут пок
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Рынок пуст. Откройте «Строить» и поставьте овощную лавку у старой дороги возле ворот."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "Рынок открыт днём и ночью. Первый отчёт придёт в полночь."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Рынок открыт! 24 минуты покупатели приходят и встают в очередь."

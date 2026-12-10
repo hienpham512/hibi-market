@@ -330,9 +330,6 @@ msgstr "Quay lại"
 msgid "Back (Esc)"
 msgstr "Quay lại (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "Về lại nông trại: trồng trọt, làm hàng và mở chợ khi bạn sẵn sàng. Giờ tất cả là của bạn!"
-
 msgid "Bamboo"
 msgstr "Tre"
 
@@ -720,9 +717,6 @@ msgstr "Sổ tay khách hàng"
 msgid "Customer rarity"
 msgstr "Độ hiếm của khách"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "Khách vẫn còn mua được. Nhấn lần nữa để kết thúc phiên chợ."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
 
@@ -761,6 +755,12 @@ msgstr "Ngày"
 
 msgid "Day %d"
 msgstr "Ngày %d"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "Ngày %d đã kết thúc: thu %s, bán %d món, tiền công %s. Chạm vào biển chợ để xem báo cáo."
+
+msgid "Day %d · %s"
+msgstr "Ngày %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Xem ngày / đêm (N)"
@@ -879,8 +879,8 @@ msgstr "Mọi người đều đã đến"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Những người bạn đã gặp, sở thích của họ và cách gặp người hiếm."
 
-msgid "Everything is sold out! End the market?"
-msgstr "Bán hết rồi! Kết thúc phiên chợ?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, đơn hàng."
@@ -1160,6 +1160,9 @@ msgstr "khéo trồng"
 
 msgid "Grilled ayu"
 msgstr "Cá ayu nướng"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "Trồng trọt và làm hàng ở nông trại, bày hàng lên sạp bất cứ lúc nào: chợ không bao giờ đóng cửa. Giờ chợ là của bạn!"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
@@ -1599,9 +1602,6 @@ msgstr "Cây phong"
 msgid "Market"
 msgstr "Chợ"
 
-msgid "Market closed"
-msgstr "Chợ đã đóng"
-
 msgid "Market day %d report"
 msgstr "Báo cáo phiên chợ thứ %d"
 
@@ -1616,9 +1616,6 @@ msgstr "Cấp chợ %d!"
 
 msgid "Market level 10"
 msgstr "Chợ cấp 10"
-
-msgid "Market open · %s left"
-msgstr "Chợ đang mở · còn %s"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2235,8 +2232,8 @@ msgstr "Đưa chợ lên cấp 8"
 msgid "Ready"
 msgstr "Xong"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "Sẵn sàng! Nhấn Mở chợ: khách sẽ đến, xếp hàng và mua trong tối đa 24 phút."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "Xong rồi! Chợ mở cả ngày lẫn đêm: khách đến, xếp hàng và mua."
 
 msgid "Recipe Book"
 msgstr "Sổ công thức"
@@ -2502,8 +2499,8 @@ msgstr "Bán ở cửa hàng trang trại"
 msgid "Sold here %d · %s"
 msgstr "Bán ở đây %d · %s"
 
-msgid "Sold out · %s left"
-msgstr "Bán hết · còn %s"
+msgid "Sold out"
+msgstr "Hết hàng"
 
 msgid "Someone new…"
 msgstr "Một người mới…"
@@ -2834,6 +2831,9 @@ msgstr "Chợ đang đóng: mở chợ thì khách sẽ đến mua."
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Chợ còn trống. Mở Xây dựng và đặt quầy rau bên con đường cũ ở cổng."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "Chợ mở cả ngày lẫn đêm. Báo cáo ngày đầu tiên sẽ có lúc nửa đêm."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Chợ đã mở! Khách sẽ đến xếp hàng trong 24 phút."

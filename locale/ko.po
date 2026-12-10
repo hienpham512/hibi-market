@@ -330,9 +330,6 @@ msgstr "뒤로"
 msgid "Back (Esc)"
 msgstr "돌아가기 (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "농장으로 돌아왔어요. 기르고 만들고, 준비되면 언제든 다시 장을 여세요. 이제 당신의 것이에요!"
-
 msgid "Bamboo"
 msgstr "대나무"
 
@@ -720,9 +717,6 @@ msgstr "손님 도감"
 msgid "Customer rarity"
 msgstr "손님 등급"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "아직 손님이 살 수 있어요. 한 번 더 누르면 장을 마칩니다."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 
@@ -761,6 +755,12 @@ msgstr "낮"
 
 msgid "Day %d"
 msgstr "%d일째"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "%d일째가 끝났어요: 수입 %s, 판매 %d개, 급료 %s. 시장 간판을 누르면 보고서를 볼 수 있어요."
+
+msgid "Day %d · %s"
+msgstr "%d일째 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "낮 / 밤 미리보기 (N)"
@@ -879,8 +879,8 @@ msgstr "모두가 왔어요"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
 
-msgid "Everything is sold out! End the market?"
-msgstr "전부 매진! 장을 마칠까요?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 얻어요."
@@ -1160,6 +1160,9 @@ msgstr "솜씨 좋은"
 
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "농장에서 키우고 물건을 만들어 언제든 가게를 채우세요. 시장은 문을 닫지 않아요. 이제 당신의 시장이에요!"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
@@ -1599,9 +1602,6 @@ msgstr "단풍나무"
 msgid "Market"
 msgstr "시장"
 
-msgid "Market closed"
-msgstr "장 닫힘"
-
 msgid "Market day %d report"
 msgstr "%d번째 장 보고서"
 
@@ -1616,9 +1616,6 @@ msgstr "시장 레벨 %d!"
 
 msgid "Market level 10"
 msgstr "시장 레벨 10"
-
-msgid "Market open · %s left"
-msgstr "장 영업 중 · %s 남음"
 
 msgid "Masa"
 msgstr "마사"
@@ -2235,8 +2232,8 @@ msgstr "시장 레벨 8 달성"
 msgid "Ready"
 msgstr "완성"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "준비 완료! '장 열기'를 누르세요. 손님이 와서 줄을 서고 최대 24분 동안 삽니다."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "준비 완료! 시장은 밤낮으로 열려 있어요. 손님이 와서 줄을 서고 사 가요."
 
 msgid "Recipe Book"
 msgstr "레시피 도감"
@@ -2502,8 +2499,8 @@ msgstr "농장 가게 판매"
 msgid "Sold here %d · %s"
 msgstr "여기서 %d개 · %s"
 
-msgid "Sold out · %s left"
-msgstr "매진 · %s 남음"
+msgid "Sold out"
+msgstr "품절"
 
 msgid "Someone new…"
 msgstr "새로운 손님…"
@@ -2834,6 +2831,9 @@ msgstr "장이 닫혀 있어요. 열면 손님이 사러 와요."
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "장이 비어 있어요. 건설을 열고 문 옆 옛길에 채소 노점을 놓으세요."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "시장은 밤낮으로 열려 있어요. 첫날 보고서는 자정에 나와요."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "장이 열렸어요! 24분 동안 손님이 와서 줄을 서요."

@@ -330,9 +330,6 @@ msgstr "Indietro"
 msgid "Back (Esc)"
 msgstr "Indietro (Esc)"
 
-msgid "Back at the farm: grow, make goods, and open the market again whenever you are ready. It's yours now!"
-msgstr "Di nuovo alla fattoria: coltiva, prepara e riapri il mercato quando sei pronto. Ora è tutto tuo!"
-
 msgid "Bamboo"
 msgstr "Bambù"
 
@@ -720,9 +717,6 @@ msgstr "Libro dei clienti"
 msgid "Customer rarity"
 msgstr "Rarità dei clienti"
 
-msgid "Customers can still buy. Press again to end the market."
-msgstr "I clienti possono ancora comprare. Premi di nuovo per chiudere il mercato."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "I clienti vengono più spesso per le decorazioni che amano."
 
@@ -761,6 +755,12 @@ msgstr "Giorno"
 
 msgid "Day %d"
 msgstr "Giorno %d"
+
+msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
+msgstr "Il giorno %d è finito: %s guadagnati, %d venduti, %s di paghe. Tocca l'insegna del mercato per il resoconto."
+
+msgid "Day %d · %s"
+msgstr "Giorno %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Anteprima giorno / notte (N)"
@@ -879,8 +879,8 @@ msgstr "Sono venuti tutti"
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tutti quelli che hai incontrato, i loro gusti e come incontrare i più rari."
 
-msgid "Everything is sold out! End the market?"
-msgstr "Tutto esaurito! Chiudere il mercato?"
+msgid "Everything is sold out! Fill your stalls from the storehouse."
+msgstr "Tutto esaurito! Riempi le bancarelle dal magazzino."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Tutto ciò che fai dà esperienza: coltivare, produrre, vendere, ordini."
@@ -1160,6 +1160,9 @@ msgstr "dal pollice verde"
 
 msgid "Grilled ayu"
 msgstr "Ayu alla griglia"
+
+msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
+msgstr "Coltiva e produci alla fattoria, e riempi le bancarelle quando vuoi: il mercato non chiude mai. Ora è tuo!"
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Coltiva il tè e tostalo alla fattoria, e riaprirò la casa da tè."
@@ -1599,9 +1602,6 @@ msgstr "Acero"
 msgid "Market"
 msgstr "Mercato"
 
-msgid "Market closed"
-msgstr "Mercato chiuso"
-
 msgid "Market day %d report"
 msgstr "Resoconto della giornata di mercato %d"
 
@@ -1616,9 +1616,6 @@ msgstr "Livello del mercato %d!"
 
 msgid "Market level 10"
 msgstr "Mercato livello 10"
-
-msgid "Market open · %s left"
-msgstr "Mercato aperto · restano %s"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2235,8 +2232,8 @@ msgstr "Raggiungi il livello di mercato 8"
 msgid "Ready"
 msgstr "Pronto"
 
-msgid "Ready! Press Open market: customers come, queue and buy for up to 24 minutes."
-msgstr "Pronto! Premi Apri mercato: i clienti arrivano, fanno la fila e comprano per un massimo di 24 minuti."
+msgid "Ready! The market is open day and night: customers come, queue and buy."
+msgstr "Pronto! Il mercato è aperto giorno e notte: i clienti arrivano, fanno la fila e comprano."
 
 msgid "Recipe Book"
 msgstr "Libro delle ricette"
@@ -2502,8 +2499,8 @@ msgstr "Venduto al negozio"
 msgid "Sold here %d · %s"
 msgstr "Venduto qui %d · %s"
 
-msgid "Sold out · %s left"
-msgstr "Esaurito · restano %s"
+msgid "Sold out"
+msgstr "Esaurito"
 
 msgid "Someone new…"
 msgstr "Qualcuno di nuovo…"
@@ -2834,6 +2831,9 @@ msgstr "Il mercato è chiuso: aprilo e i clienti verranno a comprare."
 
 msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
 msgstr "Il mercato è vuoto. Apri Costruisci e metti la bancarella delle verdure sulla vecchia strada, vicino alla porta."
+
+msgid "The market is open day and night. The first day's report comes at midnight."
+msgstr "Il mercato è aperto giorno e notte. Il primo resoconto arriva a mezzanotte."
 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Il mercato è aperto! Per 24 minuti i clienti arrivano e fanno la fila."
