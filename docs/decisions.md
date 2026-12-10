@@ -2899,3 +2899,19 @@ In `real_props.py`, writing the same files as before:
   tiles read as a comb.
 - **The komainu pair stays as it was.** Built from rounded shapes it read as a poodle, not a carved stone guardian; it
   needs a sculpted model (Tripo, like the cast).
+
+## D208 — The buildings: their remaining cards made real (phase 7 of D202, 10 Dec)
+
+The buildings already had real round tiles, thatch courses with cut straw ends, and wood, tile and thatch detail
+textures (D179–D180). What was left was flat cards:
+- **Plant cards:** `RealGreenery.swap` now swaps any plant card in any model (ferns and grass on the ridges, flowers
+  round shops and stalls, gardens), whatever its node's name. Cards standing at one spot are one plant. Loose
+  `leaves` cards stay, because they can be a small tree's canopy. Card bushes become an azalea only where they had
+  azalea flowers, otherwise a hydrangea or a big fern, and are capped at 1.35×. All-azalea looked repetitive.
+- **Thatch fringe:** each thatched eave's painted fringe card becomes `thatch_fringe_strip` (52 real straw strands,
+  built in a card's own frame), at the card's exact place, tilt and size.
+- **Rebuilding:** both happen when a model is placed, so every building gets them without rebuilding. Rebuilding
+  all of `world_objects.py` would also overwrite the realistic well, storehouse, water wheel and order board it
+  still has builders for.
+- **The chunky pass on posts and beams stays** (the owner asked for chunkier frames in D124). It is the one
+  remaining toy-like trait, to be asked about separately.

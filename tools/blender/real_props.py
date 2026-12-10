@@ -1946,6 +1946,23 @@ def shrine_komainu_pair():
     return finish("shrine_komainu_pair")
 
 
+def thatch_fringe_strip():
+    """D208: the loose straw hanging at a thatched eave, real strands in place of the painted fringe card. Built in a
+    card's own frame (a 1 x 1 plane in X-Y, +Y up, Z out of it) so the game puts it exactly where each card hung:
+    strands from the top edge down to different lengths, splaying a little, bowing outward, a few shorter tufts."""
+    k.reset()
+    rnd = random.Random(480)
+    mats = [k.mat("StrawFringe", c) for c in ((0.78, 0.64, 0.40), (0.70, 0.56, 0.34), (0.84, 0.72, 0.48))]
+    for i in range(52):
+        x = rnd.uniform(-0.5, 0.5)
+        length = rnd.uniform(0.55, 1.0)
+        top = Vector((x, 0.5, rnd.uniform(-0.02, 0.02)))
+        bot = top + Vector((rnd.uniform(-0.06, 0.06), -length, rnd.uniform(0.02, 0.08)))
+        mid = top.lerp(bot, 0.5) + Vector((0, 0, 0.04))
+        st.tube("StrawFringe", [tuple(top), tuple(mid), tuple(bot)], [0.007, 0.006, 0.003], rnd.choice(mats), ring=3, per=1)
+    return finish("thatch_fringe_strip")
+
+
 def finish(name, vertex_colours=False):
     st.finish(name, OUT)
     path = os.path.join(OUT, name + ".glb")
@@ -1967,7 +1984,8 @@ PROPS = {f.__name__: f for f in (farm_hay_bale, farm_trough, farm_firewood, farm
                                   beach_driftwood_a, daruma_stand_a, maneki_signboard_a, water_floating_lantern_a,
                                   water_mooring_post_a, lawn_flowers_a, lawn_mushrooms_a, lawn_reeds_a, lawn_stone_a,
                                   farm_kura_storehouse, farm_water_wheel, farm_order_board, gate_small_a, boardwalk_a,
-                                  pier_straight_a, pier_end_platform, fence_plaster_wall_a, fence_stone_wall_a)}
+                                  pier_straight_a, pier_end_platform, fence_plaster_wall_a, fence_stone_wall_a,
+                                  thatch_fringe_strip)}
 # (shrine_komainu_pair is not built: made of blobs it read as a poodle, not a carved guardian; it needs a sculpted
 # model, D207. The function stays as a start.)
 

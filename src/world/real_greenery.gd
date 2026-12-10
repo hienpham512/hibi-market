@@ -7,6 +7,8 @@ extends RefCounted
 ##   fern cards -> fern_clump_a; hydrangea -> hydrangea_bush_a; azalea -> azalea_bush_a; cosmos, kiku, iris ->
 ##   flower_clump_a; grass tufts -> nothing (the real lawn grows there); a card bush -> an azalea or hydrangea bush.
 ## Before ToonMaterials.apply and MeshMerge.merge, so the plants get the same look and are merged with the rest.
+## D208: any plant card in any model is swapped, whatever its node's name (a ridge's ferns, a stall's flower pots,
+## a house's garden): the cards of one plant are found by standing at the same spot (a crossed card is two quads).
 
 const WORLD: String = "res://assets/models/world/"
 ## card painting (start of the name) -> [plant model, the plant's own width in metres at scale 1]
@@ -20,6 +22,14 @@ const BUSH_WIDTH: float = 0.95
 static var _scenes: Dictionary = {}
 static var _card_re: RegEx
 static var _name_re: RegEx
+
+
+## The paintings of plants (the rest, like the thatch fringe or a noren, stay cards).
+static func _is_plant(kind: String) -> bool:
+	for p: String in ["fern", "hydrangea", "azalea", "flower", "leaves", "grass"]:
+		if kind.begins_with(p):
+			return true
+	return false
 
 
 static func _scene(id: String) -> PackedScene:
@@ -50,15 +60,23 @@ static func swap(model: Node3D) -> int:
 	var bushes: Dictionary = {}
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
-		var m: RegExMatch = _name_re.search(String(mi.name))
-		if m == null or painting(mi).is_empty():
+		var kind: String = painting(mi)
+		if kind.is_empty() or not _is_plant(kind):
 			continue
-		var into: Dictionary = greens if m.get_string(1) == "Green" else bushes
-		var key: String = String(mi.get_parent().get_path()) + m.get_string(2)
+		var m: RegExMatch = _name_re.search(String(mi.name))
+		if m == null and kind.begins_with("leaves"):
+			continue  # (loose leaf cards can be a little tree's canopy: only a card bush's go)
+		var into: Dictionary = bushes if m != null and m.get_string(1) == "Bush" else greens
+		var key: String
+		if m != null:
+			key = String(mi.get_parent().get_path()) + m.get_string(1) + m.get_string(2)
+		else:  # (a card named otherwise: the plant is the cards standing at this spot)
+			var at: Vector3 = (_to_model(mi, model) * mi.get_aabb()).get_center()
+			key = "%s|%d|%d" % [kind, roundi(at.x * 10.0), roundi(at.z * 10.0)]
 		if not into.has(key):
 			into[key] = []
 		(into[key] as Array).append(mi)
-	var added: int = 0
+	var added: int = _fringes(model)
 	var inv: Transform3D = model.global_transform.affine_inverse() if model.is_inside_tree() else Transform3D()
 	for key: String in greens:
 		var cards: Array = greens[key]
@@ -80,7 +98,7 @@ static func swap(model: Node3D) -> int:
 		var cards: Array = bushes[key]
 		var box: AABB = _box(cards, model)
 		var flowering: bool = cards.any(func(c: MeshInstance3D) -> bool: return painting(c).begins_with("azalea"))
-		var plant: String = "azalea_bush_a" if flowering or n % 2 == 0 else "hydrangea_bush_a"
+		var plant: String = "azalea_bush_a" if flowering else ("hydrangea_bush_a" if n % 2 == 0 else "fern_clump_a")
 		n += 1
 		if _add(model, plant, Vector3(box.get_center().x, box.position.y, box.get_center().z),
 				maxf(box.size.x, box.size.z) / BUSH_WIDTH, hash(key)):
@@ -120,7 +138,7 @@ static func _add(model: Node3D, plant: String, at: Vector3, scale: float, seed_v
 	model.add_child(node)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
-	var s: float = clampf(scale, 0.35, 1.8) * rng.randf_range(0.9, 1.1)
+	var s: float = clampf(scale, 0.35, 1.35) * rng.randf_range(0.85, 1.1)
 	node.transform = Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(at.x, maxf(at.y, 0.0), at.z))
 	return true
 
@@ -129,3 +147,25 @@ static func _drop(cards: Array) -> void:
 	for mi: MeshInstance3D in cards:
 		mi.get_parent().remove_child(mi)
 		mi.queue_free()
+
+
+## D208: a thatched eave's painted fringe card -> real hanging straw strands (thatch_fringe_strip, built in a card's own
+## frame: the plane X by -Z in the game, up being -Z), at the card's exact place, tilt and size.
+static func _fringes(model: Node3D) -> int:
+	var scene: PackedScene = _scene("thatch_fringe_strip")
+	if scene == null:
+		return 0
+	var n: int = 0
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if painting(mi) != "thatch_fringe":
+			continue
+		var box: AABB = mi.get_aabb()
+		var strip: Node3D = scene.instantiate()
+		strip.name = "Real_fringe"
+		model.add_child(strip)
+		strip.transform = _to_model(mi, model) * Transform3D(Basis.from_scale(Vector3(box.size.x, 1.0, box.size.z)), box.get_center())
+		mi.get_parent().remove_child(mi)
+		mi.queue_free()
+		n += 1
+	return n
