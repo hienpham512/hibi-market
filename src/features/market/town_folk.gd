@@ -52,6 +52,8 @@ func _read_network() -> void:
 	for k: int in range(0, layout.walk_links.size() - 1, 2):
 		var a: int = layout.walk_links[k]
 		var b: int = layout.walk_links[k + 1]
+		if _wet(layout.walk_points[a], layout.walk_points[b]):
+			continue  # (D211: never a way across water without a bridge)
 		_neighbours[a].append(b)
 		_neighbours[b].append(a)
 	for c: Variant in folk.keys():
@@ -133,11 +135,9 @@ func _walk(c: MarketCharacter, f: Dictionary, delta: float) -> void:
 			if next.is_empty():
 				return
 			f.to = next[rng.randi() % next.size()]
-			var p: Vector2 = market.layout.walk_points[int(f.to)]
-			c.walk(PackedVector3Array([Vector3(p.x + float(f.side), 0, p.y + float(f.side) * 0.6)]))
+			c.walk(PackedVector3Array([_beside(market.layout.walk_points[int(f.to)], float(f.side))]))
 		return
-	var p: Vector2 = market.layout.walk_points[int(f.to)]
-	var target := Vector3(p.x + float(f.side), 0, p.y + float(f.side) * 0.6)
+	var target: Vector3 = _beside(market.layout.walk_points[int(f.to)], float(f.side))
 	if Vector2(c.position.x - target.x, c.position.z - target.z).length() <= NEAR:
 		f.at = f.to
 		c.walk(PackedVector3Array())
@@ -157,3 +157,26 @@ func _leave(c: MarketCharacter) -> void:
 	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:
 		if is_instance_valid(c):
 			c.queue_free())
+
+
+
+## D211: whether the straight way from a to b crosses water where there is no bridge or pier deck to walk on.
+func _wet(a: Vector2, b: Vector2) -> bool:
+	if market == null or market.terrain == null:
+		return false
+	var steps: int = maxi(1, ceili(a.distance_to(b) / 0.5))
+	for i: int in steps + 1:
+		var p: Vector2 = a.lerp(b, float(i) / float(steps))
+		if market.walk_height(p.x, p.y) < LookDev.WATER_LEVEL + 0.02:
+			return true
+	return false
+
+
+
+## A walk point, a little to the folk's own side of the street line; on the line itself where the side would be wet
+## (D211: a bank's edge).
+func _beside(p: Vector2, side: float) -> Vector3:
+	var q := Vector2(p.x + side, p.y + side * 0.6)
+	if market != null and market.terrain != null and market.walk_height(q.x, q.y) < LookDev.WATER_LEVEL + 0.05:
+		q = p
+	return Vector3(q.x, 0, q.y)

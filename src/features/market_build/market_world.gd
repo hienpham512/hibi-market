@@ -154,6 +154,7 @@ func _spawn(p: Dictionary) -> void:
 		_ghostify(model, _blue)
 	else:
 		RealGreenery.swap(model)  # (D202: its flat greenery made real)
+		market.decks_changed()  # (D211)
 		market.glow_points[model] = ToonMaterials.apply(model)  # (where the lantern light pool goes: RichLight)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
 	nodes[uid] = model

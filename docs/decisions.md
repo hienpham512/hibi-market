@@ -2949,3 +2949,16 @@ textures (D179–D180). What was left was flat cards:
 - **Fish in the market's river and lake:** 90 koi (was 40), 1.4–2.4× as big, swimming 12–28 cm under the surface
   within 9 m of a bank, where the camera sees them through the clear water. They used to sit deep and spread over
   the open sea.
+
+## D211 — People walk on the ground and over the bridges (10 Dec)
+
+The owner: "characters walk on the water or under the ground; they must walk on the ground and on the bridges instead
+of going through them (except spirits that don't walk)". A character used to keep the height it appeared at.
+- **Each step,** a walker stands on `PlaceBase.walk_height(x, z)`: the terrain, or a bridge's, pier's or boardwalk's
+  deck where there is one, eased over a few frames. A spirit's hover rides on top.
+- **The decks** are a 25 cm grid of the near-level upward faces of models named for bridges, piers, boardwalks,
+  decks, jetties or quays. It is built when first asked and again after anything is placed.
+- **The market's townsfolk** never take a link of the walk network that crosses water without a deck (checked every
+  50 cm). They keep to the line where their usual side step would land in water.
+- **Measured** over a minute of the market: 0 samples in water (one before), and 9 of 5,975 briefly off the surface
+  while stepping onto a deck.

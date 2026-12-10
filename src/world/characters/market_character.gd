@@ -254,6 +254,7 @@ func _process(delta: float) -> void:
 			moving = true
 			var step: float = minf(walk_speed * delta, to_target.length())
 			position += to_target.normalized() * step
+			_stand_on_ground(delta)
 			_turn_toward(to_target, delta)
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
@@ -530,3 +531,22 @@ static func _contact_shadow(width: float) -> MeshInstance3D:
 	blob.position = Vector3(0, 0.02, 0)
 	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return blob
+
+
+
+## D211: a walker stands on what is under it (the ground, or a bridge's deck: PlaceBase.walk_height); a spirit that
+## floats keeps its hover on top. In local space of the place the character walks in.
+var _place_ref: Node = null
+
+
+func _stand_on_ground(delta: float) -> void:
+	if _place_ref == null or not is_instance_valid(_place_ref):
+		_place_ref = get_parent()
+		while _place_ref != null and not _place_ref.has_method("walk_height"):
+			_place_ref = _place_ref.get_parent()
+		if _place_ref == null:
+			return
+	var world: Vector3 = global_position
+	var h: float = _place_ref.call("walk_height", world.x, world.z)
+	var local_y: float = (get_parent() as Node3D).to_local(Vector3(world.x, h, world.z)).y if get_parent() is Node3D else h
+	position.y = lerpf(position.y, local_y, minf(1.0, delta * 12.0))

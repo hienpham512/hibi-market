@@ -317,6 +317,7 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	add_child(model)
 	model.transform = at
 	RealGreenery.swap(model)  # (D202: its flat greenery made real)
+	decks_changed()  # (D211: a new bridge or pier to walk on)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	glow_points[model] = glows
@@ -622,3 +623,87 @@ func _sign_box(parent: Node3D, size: Vector3, at: Vector3, mat: Material) -> voi
 	mi.material_override = mat
 	mi.position = at
 	parent.add_child(mi)
+
+
+# --- D211: where people stand ----------------------------------------------------------------------------------------
+## The owner: "fix the bugs: characters walk on the water or under the ground; they must walk on the ground, and on the
+## bridges instead of going through them (except the spirits that don't walk)". The height of the walkable surface at
+## (x, z): the ground, or a bridge's, pier's or boardwalk's deck where one is (their upward faces, gathered into a grid).
+
+const DECK_WORDS: Array[String] = ["bridge", "pier", "boardwalk", "deck", "jetty", "quay"]
+const DECK_CELL: float = 0.25
+var _decks: Dictionary = {}  # Vector2i cell -> deck height
+var _decks_dirty: bool = true
+
+
+func walk_height(x: float, z: float) -> float:
+	if _decks_dirty:
+		_build_decks()
+	var ground: float = terrain.height(x, z) if terrain != null else 0.0
+	var cell := Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL))
+	var deck: Variant = _decks.get(cell)
+	return maxf(ground, float(deck)) if deck != null else ground
+
+
+## Something was placed or removed: the decks are gathered again when next asked.
+func decks_changed() -> void:
+	_decks_dirty = true
+
+
+func _build_decks() -> void:
+	_decks_dirty = false
+	_decks.clear()
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
+			continue
+		var t: Transform3D = mi.global_transform
+		var faces: PackedVector3Array = mi.mesh.get_faces()
+		for i: int in range(0, faces.size(), 3):
+			var a: Vector3 = t * faces[i]
+			var b: Vector3 = t * faces[i + 1]
+			var c: Vector3 = t * faces[i + 2]
+			var n: Vector3 = (b - a).cross(c - a)
+			if n.length() < 0.00001 or absf(n.normalized().y) < 0.6:
+				continue  # (only the walkable, near-level faces)
+			_rasterise(a, b, c)
+
+
+func _is_deck(mi: MeshInstance3D) -> bool:
+	var p: Node = mi
+	while p != null and p != self:
+		var n: String = String(p.name).to_lower()
+		var path: String = p.scene_file_path.to_lower() if p.scene_file_path != "" else ""
+		for w: String in DECK_WORDS:
+			if n.contains(w) or path.contains(w):
+				return true
+		p = p.get_parent()
+	return false
+
+
+func _rasterise(a: Vector3, b: Vector3, c: Vector3) -> void:
+	var lo := Vector2(minf(a.x, minf(b.x, c.x)), minf(a.z, minf(b.z, c.z)))
+	var hi := Vector2(maxf(a.x, maxf(b.x, c.x)), maxf(a.z, maxf(b.z, c.z)))
+	for cx: int in range(floori(lo.x / DECK_CELL), floori(hi.x / DECK_CELL) + 1):
+		for cz: int in range(floori(lo.y / DECK_CELL), floori(hi.y / DECK_CELL) + 1):
+			var px: float = (cx + 0.5) * DECK_CELL
+			var pz: float = (cz + 0.5) * DECK_CELL
+			var y: Variant = _height_in(a, b, c, px, pz)
+			if y == null:
+				continue
+			var cell := Vector2i(cx, cz)
+			if not _decks.has(cell) or float(y) > float(_decks[cell]):
+				_decks[cell] = y
+
+
+## The triangle's height at (x, z), null outside it.
+static func _height_in(a: Vector3, b: Vector3, c: Vector3, x: float, z: float) -> Variant:
+	var d: float = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+	if absf(d) < 0.000001:
+		return null
+	var l1: float = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / d
+	var l2: float = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / d
+	var l3: float = 1.0 - l1 - l2
+	if l1 < -0.05 or l2 < -0.05 or l3 < -0.05:
+		return null
+	return l1 * a.y + l2 * b.y + l3 * c.y
