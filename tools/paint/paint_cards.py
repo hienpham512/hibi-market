@@ -707,7 +707,7 @@ FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_
              "cat_mouth": False}
 CAST_FACES = {
     # Hana, the bright schoolgirl: big warm eyes with two lashes, soft brown brows, rosy cheeks
-    "c01_hana": {"ew": 0.096, "eh": 0.078, "iris": (140, 82, 50), "iris_dark": (90, 50, 32), "iris_r": 0.072, "lashes": 2,
+    "c01_hana": {"ew": 0.096, "eh": 0.078, "iris": (104, 66, 52), "iris_dark": (56, 34, 30), "iris_r": 0.072, "lashes": 2,
                  "brow": (96, 62, 44), "brow_w": 0.018, "brow_arch": 0.12, "blush": 0.6, "mouth_w": 0.04, "marks": ("freckles",)},
     # Kenta, the energetic boy: round dark eyes, no flick, bold straight brows, a wide grin
     "c02_kenta": {"ew": 0.088, "eh": 0.072, "iris": (74, 46, 34), "iris_dark": (42, 26, 22), "iris_r": 0.066, "flick": False,
@@ -993,15 +993,48 @@ def cute(st):
     return st
 
 
+# D194, the owner (10 Dec): "the face will be this new Hana style too" (art_source/characters/_reference/hana_new.glb,
+# her face painted by Tripo): big rounded almond eyes set wide apart and fairly low, a thick dark upper lash line
+# that thickens to the outer corner and ends in three small spiky lashes, a thin full lower line, white showing on
+# both sides of a tall brown iris (darker at the top, a soft pupil, one small sparkle); thin short brows arched a
+# little, high; a tiny soft nose; a small thin smile well below the eyes. Every face with the usual pair of eyes gets
+# it; each keeps its own colours, lids, marks and (softened) eye size, so they stay themselves.
+HANA = {"ex": 0.235, "ew": 0.114, "eh": 0.117, "iris_rx": 0.076, "iris_ry": 0.108, "lash_w": (0.016, 0.03),
+        "lower_w": 0.007, "brow_w": 0.017, "brow_len": 0.19, "brow_arch": 0.05, "brow_y": 0.31, "mouth_w": 0.058,
+        "mouth_curve": 0.007, "mouth_y": 0.75, "blush": 0.38, "white": (238, 240, 244), "lip": (186, 108, 90), "line": (44, 30, 30),
+        "under": (98, 66, 60)}
+HANA_MOUTH_DROP = HANA["mouth_y"] - 0.5  # (cast_character.py MOUTH_DROP: the card is sized so the mouth stays on the face)
+
+
+def hana_style(st):
+    """The Hana look over a character's own face (see HANA)."""
+    if st["eyes"] != 2 or st["glow_only"] or st["no_eyes"] or st.get("old_style"):
+        return st
+    st = dict(st)
+    own = (st["ew"] / FACE_BASE["ew"]) ** 0.5, (st["eh"] / FACE_BASE["eh"]) ** 0.4  # (softened: still their own)
+    st["hana"] = True
+    st["ex"] = HANA["ex"]
+    st["ew"], st["eh"] = HANA["ew"] * own[0], HANA["eh"] * own[1]
+    st["iris_rx"], st["iris_ry"] = HANA["iris_rx"] * own[0], HANA["iris_ry"] * own[1]
+    for key in ("brow_w", "brow_len", "brow_arch", "mouth_curve"):
+        st[key] = HANA[key]
+    st["brow_y"] = HANA["brow_y"] - st["brow_raise"][0] * 0.0
+    st["mouth_w"] = HANA["mouth_w"] * (1.25 if st["grin"] else 1.0)
+    st["blush"] = max(HANA["blush"], st["blush"] * 0.6)
+    st["lip"] = HANA["lip"]
+    return st
+
+
 def face_layer(layer, look, size=256):
     """One layer of a cast face (the owner's reference style, see FACE_LAYERS; `look` from CAST_FACES)."""
     st = dict(FACE_BASE, **look)
     st = cute(st)
+    st = hana_style(st)
     if st["no_eyes"] and layer in ("eye_white", "iris", "eye_lid", "eyes_closed", "eyes_happy", "eyes_sleepy"):
         return Image.new("RGBA", (size, size), (0, 0, 0, 0))
     c = Canvas(size)
     s = c.w
-    ex, ey, ew, eh = 0.19, 0.5, st["ew"], st["eh"]  # eye centre offset, centre height, half width, half height
+    ex, ey, ew, eh = st.get("ex", 0.19), 0.5, st["ew"], st["eh"]  # eye centre offset, centre height, half width, half height
     top = 1.0 - 1.6 * st["lid"]  # how high the top of the eye still reaches (1 = fully open)
     eyes = st["eyes"]
     if eyes == 1:  # one big eye sits a little higher, so the mouth has room under it
@@ -1072,6 +1105,9 @@ def face_layer(layer, look, size=256):
             elif layer == "eyes_sleepy":
                 line([(cx - r * 1.2, ey + r * 0.3), (cx + r * 1.2, ey + r * 0.3)], 0.02, LASH)
             continue  # (no lash line over dot eyes)
+        if st.get("hana") and layer in ("eye_white", "iris", "eye_lid"):
+            hana_eye(c, layer, st, cx, ey, ew, eh, out, top, oval, stroke, line)
+            continue
         if layer == "eye_white":  # an almond: rounder at the top, flatter at the bottom ("low")
             pts = []
             for i in range(41):
@@ -1276,11 +1312,77 @@ def face_layer(layer, look, size=256):
             oval([0.5 - mw * 0.5, 0.672, 0.5 + mw * 0.5, 0.672 + mw * 1.25], (150, 70, 66))
     elif layer == "mouth_wavy":
         line([(0.5 - mw, 0.69), (0.5 - mw / 2, 0.682), (0.5, 0.69), (0.5 + mw / 2, 0.682), (0.5 + mw, 0.69)], 0.011, lip)
-    if layer.startswith("mouth_"):  # the mouth closer under the eyes (CUTE)
-        dy = int(round(CUTE_MOUTH_UP * c.h))
+    if layer.startswith("mouth_"):  # the mouth closer under the eyes (CUTE); Hana's lower down (HANA mouth_y)
+        dy = int(round((0.684 - HANA["mouth_y"] if st.get("hana") else CUTE_MOUTH_UP) * c.h))
         c.rgb = np.roll(c.rgb, -dy, axis=0)
         c.a = np.roll(c.a, -dy, axis=0)
     return finish({"blush": (240, 150, 140), "eye_white": WHITE, "iris": st["iris"], "brows": st["brow"]}.get(layer, LASH))
+
+
+def hana_eye(c, layer, st, cx, ey, ew, eh, out, top, oval, stroke, line):
+    """One eye in the Hana style (see HANA): `out` the outer corner's side, `top` how open the upper lid is."""
+    s = c.w
+
+    def outline(k=1.0, lid=True):  # the eye's rim: rounder over the top, flatter underneath; the outer corner a
+        pts = []                    # little higher than the inner one
+        for i in range(48):
+            t = math.tau * i / 48
+            x, y = math.cos(t), -math.sin(t)
+            if y < 0:  # (the top)
+                y = max(y * 1.0, -top) if lid else y
+            else:
+                y = y * 0.82
+            y -= 0.12 * x * out  # (the outer corner up a touch)
+            pts.append((cx + x * ew * k, ey + y * eh * k))
+        return pts
+
+    if layer == "eye_white":
+        pts = outline()
+        c.put(c.mask(lambda d: d.polygon([(x * s, y * s) for x, y in pts], fill=255)), HANA["white"])
+        # a soft shade under the upper lid
+        m = c.blur(c.mask(lambda d: d.ellipse([(cx - ew) * s, (ey - eh * 1.2) * s, (cx + ew) * s, (ey - eh * 0.25) * s], fill=255)), 4)
+        inside = c.mask(lambda d: d.polygon([(x * s, y * s) for x, y in pts], fill=255))
+        c.rgb = np.where((m * inside)[..., None] > 0.05, c.rgb * (1 - 0.14 * m[..., None]) + np.array((150, 160, 186)) / 255.0 * 0.14 * m[..., None], c.rgb)
+    elif layer == "iris":
+        rx, ry = st["iris_rx"], st["iris_ry"]
+        icx, icy = cx - out * ew * 0.06 + st["iris_at"][0], ey + eh * 0.04 + st["iris_at"][1]
+        dark, mid = np.array(st["iris_dark"], float), np.array(st["iris"], float)
+        light = np.minimum(255, mid * 1.3 + 14)
+        # the iris: a tall oval, dark at the top, its own colour, lighter low down (a smooth blend, no steps)
+        yy, xx = np.mgrid[0:c.h, 0:c.w] / float(c.w)
+        e = ((xx - icx) / rx) ** 2 + ((yy - icy) / ry) ** 2
+        disc = np.clip((1.0 - e) * 60.0, 0, 1)
+        f = np.clip((yy - (icy - ry)) / (2 * ry), 0, 1)[..., None]
+        col = np.where(f < 0.45, dark + (mid - dark) * (f / 0.45), mid + (light - mid) * ((f - 0.45) / 0.55))
+        ring = np.clip((e - 0.78) * 6, 0, 1)[..., None]  # a darker rim
+        col = col * (1 - ring) + dark * 0.85 * ring
+        pup = np.clip((1.0 - (((xx - icx) / (rx * 0.42)) ** 2 + ((yy - icy + ry * 0.05) / (ry * 0.46)) ** 2)) * 8, 0, 1)[..., None]
+        col = col * (1 - 0.55 * pup) + dark * 0.6 * 0.55 * pup  # (a soft pupil, not a hard dot)
+        c.rgb = np.where(disc[..., None] > 0, col / 255.0, c.rgb)
+        c.a = np.maximum(c.a, disc)
+        oval([icx - rx * 0.5, icy - ry * 0.62, icx - rx * 0.16, icy - ry * 0.3], SHINE)  # the sparkle
+        oval([icx + rx * 0.24, icy + ry * 0.4, icx + rx * 0.38, icy + ry * 0.54], SHINE)
+    elif layer == "eye_lid":
+        pts = outline(1.02)
+        # the upper line: from the inner corner over the top to the outer corner and a little past it, thickening out
+        upper = [p for p in pts if p[1] <= ey + 0.02 * eh]
+        upper.sort(key=lambda p: (p[0] - cx) * out)  # (inner corner first)
+        tail = (cx + out * ew * 1.16, ey - eh * 0.02)
+        upper.append(tail)
+        n = len(upper) - 1
+        w0, w1 = HANA["lash_w"]
+        stroke(upper, [w0 + (w1 - w0) * math.sin(math.pi * 0.5 * min(1.0, i / (0.8 * n))) for i in range(n)], HANA["line"])
+        # three small spiky lashes off the outer corner, fanning out
+        for k, (ang, ln) in enumerate(((-38, 0.034), (-12, 0.036), (14, 0.03))):
+            bx, by = upper[-2 - k * 2]
+            a = math.radians(ang)
+            line([(bx, by), (bx + out * math.cos(a) * ln, by + math.sin(a) * ln)], 0.007, HANA["line"])
+        # the lower line: thin, all along the bottom, a little stronger toward the outer corner
+        lower = [p for p in pts if p[1] > ey + 0.02 * eh]
+        lower.sort(key=lambda p: (p[0] - cx) * out)
+        if len(lower) > 2:
+            m = len(lower) - 1
+            stroke(lower, [HANA["lower_w"] * (0.6 + 0.6 * i / m) for i in range(m)], HANA["under"])
 
 
 def face_layers_atlas(name, look, size=256, folder=FACES):

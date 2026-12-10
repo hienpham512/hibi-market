@@ -41,7 +41,7 @@ WORK = "art_source/characters/{id}/work"  # cleaned texture and the fitted-skele
 FACE_ATLAS = "face_{id}"  # each character its own painted face (tools/paint/paint_cards.py CAST_FACES)
 FACE_PNG = "assets/models/characters/{id}/face_{id}.png"  # (docs/faces.md: next to the model)
 CHARACTER_DATA = "data/characters/{id}.tres"  # CastCharacterData, read by the game
-TEXTURE_SIZE = 1024
+TEXTURE_SIZE = 2048  # (D194: the new Tripo models' detail kept)
 
 # Proportion classes (docs/cast.md): heads tall and the height in the game (the owner, 7 Dec: scale each character to
 # its class height; on 6 Dec it was "keep the original size").
@@ -50,24 +50,89 @@ CLASSES = {"small_child": (3.5, 0.85), "child": (3.8, 1.0), "teen": (4.0, 1.2), 
            # the helpers and animals (Phase A3: chibi creatures standing on two legs; cast.md gives them no class)
            "helper": (2.0, 0.55), "pet": (2.3, 0.6), "animal": (2.5, 0.85)}
 HEAD_LIMIT = 0.15  # the head bone may scale the head by at most this much either way (D43)
-# D192, the owner: "regenerate all characters with the same head size (it is different now and it is the main cause of
-# the different face renders)": every person's head the same height in the world, whatever their class (the class
-# keeps the body's height); the helpers and animals keep their class proportions.
-SAME_HEAD_M = 0.42  # (the chibi cast: their own big heads, now one size for all)
-SAME_HEAD_LIMIT = (0.5, 2.5)  # (wide enough that every head comes out the same size)
 NOT_PEOPLE = ("helper", "pet", "animal")
-# D192, the owner: "don't worry about triangles, you can increase them to 100,000-500,000": no reduction below the raw
-# model, then smoothed by subdivision (after the weights, so the skin follows) at export.
+# D194, the owner (10 Dec): "take Hana (the new model) as the standard size; scale each head by the character's height,
+# weight and age from cast.md". The new Hana measures exactly her class's 4 heads (crown 0.93 of her height, her
+# ribbon left out), so the class table (age and height) stands as written, anchored on her; the build in cast.md's
+# "Character:" line nudges it (a heavier, rounder build a fuller head; a thin or wiry one a little smaller). The head
+# bone reaches its target whatever the model's own head (no +-15% hold-back, which left heads all sizes: D192's cause).
+HANA_HEADS = 3.97  # the new Hana's own heads tall (measured, crown 0.93), against her class's 4.0
+HEAD_RANGE = (0.45, 1.8)
+BUILD_HEAD = ((r"\b(very big|very sturdy|stocky|round|plump|chubby|jolly|sturdy|broad|big|soft)\b", 1.04),
+              (r"\b(thin|wiry|slim|slender|graceful)\b", 0.97))
+# D192/D194: "don't worry about triangles, you can increase them to 100,000-500,000": no reduction below the raw
+# model, then smoothed by subdivision (before the armature, so the skin follows) at export: two levels for the ~10k
+# models, one for the dense new ones (Hana, 50k).
 SUBDIVIDE_LEVELS = 2
+DENSE_RAW = 25000
 
 
-def same_head_correction(j, crown, height):
-    """The head bone's scale that makes the head SAME_HEAD_M tall in the world: with chin a, head b (fractions of the
-    raw height), the world scale height / (a + b k) gives a head b k height / (a + b k) = T, so k = T a / (b (height - T))."""
-    a = j["neck_z"]
-    b = (crown if crown is not None else j["top"]) - a
-    want = SAME_HEAD_M * a / (b * (height - SAME_HEAD_M))
-    return float(np.clip(want, *SAME_HEAD_LIMIT)), float(want)
+def resize_head(body, img, j, s, region, k):
+    """D194: the head brought to its class size in the mesh itself, before the skeleton goes on (a head bone scaled to
+    half left the hair below the chin, bound to the chest, full size: wings by Kenta's neck, Akane's hair bigger than
+    her head). Everything above the chin scales about the chin; hair hanging below it (the hair's colour, out past the
+    neck or behind it) scales with it across and down but keeps its depth (so it stays clear of the back and chest);
+    the neck blends from the head's scale to none over a short band. Returns how many vertices moved."""
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = body.data.uv_layers.active.data
+    col = np.zeros((len(body.data.vertices), 3), dtype=np.float32)
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        col[loop.vertex_index] = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
+    co = np.array([vv.co for vv in body.data.vertices])
+    chin, cx, H = region["chin"], region["cx"], region.get("head_height", 0.3 * s)
+    neck = co[(np.abs(co[:, 2] - chin) < 0.02 * s) & (np.abs(co[:, 0] - cx) < 0.05 * s)]
+    ny = float(np.median(neck[:, 1])) if len(neck) else 0.0
+    nx = float(np.ptp(neck[:, 0]) / 2) if len(neck) else 0.04 * s
+    top = (j.get("crown_at") or j["top"]) * s
+    crown = (co[:, 2] > top - 0.05 * s) & (co[:, 2] < top + 0.01 * s) & (np.abs(co[:, 0] - cx) < 0.08 * s)
+    hair = np.median(col[crown], axis=0) if crown.sum() > 5 else None
+    band = 0.06 * H
+    torso = j.get("torso_x", j["shoulder_x"]) * s
+    t, az, ay, tip = j["arm_thick"] * s, j["arm_z"] * s, j.get("arm_y", 0.0) * s, j["tip"] * s
+    arm_top = az + 0.75 * t
+    # the arm's depth front to back along it (hair hanging beside it, behind or in front, is still the head's)
+    bins = np.linspace(torso, tip, 11)
+    inband = np.abs(co[:, 2] - az) < 0.6 * t
+    depth = []
+    for b0, b1 in zip(bins[:-1], bins[1:]):
+        m = inband & (np.abs(co[:, 0]) >= b0) & (np.abs(co[:, 0]) < b1)
+        depth.append(1.4 * float(np.median(np.abs(co[m, 1] - ay))) if m.sum() > 8 else 0.6 * t)
+    moved = 0
+    for i, vv in enumerate(body.data.vertices):
+        x, y, z = co[i]
+        if abs(x - cx) > 1.05 * torso and z < arm_top:  # (the T-posed arms, level with a chibi's chin: never)
+            hairy_here = hair is not None and float(np.abs(col[i] - hair).max()) < 0.12
+            kb = int(np.clip(np.searchsorted(bins, abs(x)) - 1, 0, len(depth) - 1))
+            outside = abs(y - ay) > max(0.6 * t, depth[kb]) or z < az - 1.2 * t
+            if not (hairy_here and outside and abs(x) < 0.7 * tip and z > j["hip_z"] * s):
+                continue
+        if z >= chin:
+            kk, keep_y = k, False
+        elif (hair is not None and float(np.abs(col[i] - hair).max()) < 0.12 and z > j["hip_z"] * s
+              and (abs(x - cx) > 1.3 * nx or y > ny + 0.02 * s)):
+            kk, keep_y = k, True
+        elif z > chin - band:
+            kk, keep_y = 1.0 + (k - 1.0) * (z - (chin - band)) / band, False
+        else:
+            continue
+        nxv = cx + (x - cx) * kk
+        nyv = y if keep_y else ny + (y - ny) * kk
+        nzv = chin + (z - chin) * kk
+        vv.co = Vector((nxv, nyv, nzv))
+        moved += 1
+    body.data.update()
+    return moved
+
+
+def class_head_correction(j, crown, heads, build=1.0):
+    """The head bone's scale that brings the head to the class's heads tall (anchored on Hana), a fuller head for a
+    heavier build: k = chin / ((heads - 1) H), heads divided by the build factor."""
+    heads = heads * (HANA_HEADS / 4.0) / build
+    head = (crown if crown is not None else j["top"]) - j["neck_z"]
+    want = j["neck_z"] / ((heads - 1.0) * head)
+    return float(np.clip(want, *HEAD_RANGE)), float(want)
 
 
 def cast_md():
@@ -85,7 +150,13 @@ def cast_md():
             out[cid] = {"name": m.group(2).strip(), "name_ja": (m.group(3) or "").strip()}
         m = re.search(r"Character: ([^.]*)", line)
         if m and cid and "female" not in out[cid] and "{who}" not in m.group(1):
-            out[cid]["female"] = bool(re.search(r"\b(girl|schoolgirl|woman|maiden)\b", m.group(1)))
+            out[cid]["female"] = bool(re.search(r"\b(girl|schoolgirl|woman|maiden|lady)\b", m.group(1)))
+            build = 1.0  # (D194: the head nudged by the build)
+            for pattern, k in BUILD_HEAD:
+                if re.search(pattern, m.group(1)):
+                    build = k
+                    break
+            out[cid]["build"] = build
         m = re.search(r"Proportion class: \*\*([a-z_]+)\*\*", line)
         if m and cid:
             out[cid]["class"] = m.group(1)
@@ -115,7 +186,7 @@ def cast_md():
 #   no_face: no painted face card; the model keeps the face Tripo painted (the owner, 7 Dec: Tetsu).
 #   face: the face card's size and height on the bare face (fractions of the face's width; 1, 0 = as measured).
 TUNE = {
-    "c01_hana": {"narrow": 0.55},  # (her round-4 size cut, 0.82, is not needed with the face sized from the skin)
+    "c01_hana": {"narrow": 0.55, "crown": 0.93, "painted_face": True},  # (D194: the new Hana, the standard; her ribbon left out of the head)
     "c02_kenta": {"triangles": 4500},
     "c03_mio": {"narrow": 0.55, "triangles": 4500},
     "c04_fumi": {"waist_shoulder": True, "narrow": 0.55, "flatten": "lines"},
@@ -180,7 +251,7 @@ TUNE = {
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
 for _cfg in CAST.values():  # (D192: the raw model kept whole; detail comes from the subdivision at export)
-    _cfg["triangles"] = 40000
+    _cfg["triangles"] = 60000
 
 
 def out_path(cid):
@@ -1017,7 +1088,11 @@ def measure(co, tree, arms_below=None, arms_front=False, shoulder=None, waist_sh
     if waist_shoulder and hands.sum() > 5 and mid.sum() > 5:  # (the specials and spirits only)
         slope = (float(np.median(z[hands])) - float(np.median(z[mid]))) / (0.365 * tip)
         slope = float(slope) if 0.3 < abs(slope) < 1.2 else 0.0
-    return {"tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "arm_slope": slope, "shoulder_x": float(shoulder_x), "torso_x": torso_x, "wrist_x": float(wrist_x),
+    # D194: the arm's own centre line front to back (the bones laid along it, not on the body's middle plane)
+    on_arm = (np.abs(x) > 0.62 * tip) & (np.abs(x) < 0.85 * tip) & (np.abs(z - arm_z) < 0.6 * t_arm)
+    arm_y = float(np.median(y[on_arm])) if on_arm.sum() > 10 else 0.0
+    arm_y = float(np.clip(arm_y, -0.04, 0.04))
+    return {"arm_y": arm_y, "tip": float(tip), "arm_z": arm_z, "arm_thick": float(t_arm), "arm_slope": slope, "shoulder_x": float(shoulder_x), "torso_x": torso_x, "wrist_x": float(wrist_x),
             "neck_z": neck_z, "hip_z": hip_z, "crotch": crotch, "foot_x": foot_x, "toe_y": toe_y,
             "top": float(z.max()), "arm_drop_deg": round(drop, 1)}
 
@@ -1043,10 +1118,11 @@ def fit_rig(rig, j, s):
         up = max(0.0, min(SHOULDER_UP * j["arm_thick"], 0.035, j["neck_z"] - 0.03 - az))
         zf = lambda xx: az + up + sl * (xx - 0.62 * tip)  # (the arm's height at a distance out: flat unless sloped)
         hx = wr + 0.3 * (tip - wr)
-        bones.update({f"upperarm.{side}": (V(sg * sh, 0, zf(sh)), V(sg * el, 0, zf(el))),
-                      f"lowerarm.{side}": (V(sg * el, 0, zf(el)), V(sg * wr, 0, zf(wr))),
-                      f"wrist.{side}": (V(sg * wr, 0, zf(wr)), V(sg * hx, 0, zf(hx))),
-                      f"hand.{side}": (V(sg * hx, 0, zf(hx)), V(sg * tip, 0, zf(tip))),
+        ay = j.get("arm_y", 0.0)  # (D194: along the arm's own centre, front to back)
+        bones.update({f"upperarm.{side}": (V(sg * sh, ay * 0.5, zf(sh)), V(sg * el, ay, zf(el))),
+                      f"lowerarm.{side}": (V(sg * el, ay, zf(el)), V(sg * wr, ay, zf(wr))),
+                      f"wrist.{side}": (V(sg * wr, ay, zf(wr)), V(sg * hx, ay, zf(hx))),
+                      f"hand.{side}": (V(sg * hx, ay, zf(hx)), V(sg * tip, ay, zf(tip))),
                       f"upperleg.{side}": (V(sg * hip_x, 0, j["hip_z"]), V(sg * j["foot_x"], -0.005, knee_z)),
                       f"lowerleg.{side}": (V(sg * j["foot_x"], -0.005, knee_z), V(sg * j["foot_x"], 0, ank)),
                       f"foot.{side}": (V(sg * j["foot_x"], 0, ank), V(sg * j["foot_x"], j["toe_y"] * 0.6, 0.02)),
@@ -1166,10 +1242,10 @@ EYE_IN_SKIN = 0.42      # the eyes this far up the bare face (chin to hairline)
 EYE_LOW, EYE_HIGH = 0.22, 0.33  # in head heights above the chin (the owner, 7 Dec: lower on big round heads, higher
 # on long faces: the bare face's own height decides within these)
 EYE_FLOOR = 0.19        # the eyes go no lower than this to clear a low fringe
-EYE_X = 0.19            # each eye's centre from the middle, in card widths (paint_cards: ex)
-EYE_REACH = 0.11        # the top of an eye with its lashes above the eye line, in card widths
+EYE_X = 0.235           # (D194, the Hana style) each eye's centre from the middle, in card widths (paint_cards: ex)
+EYE_REACH = 0.135       # the top of an eye with its lashes above the eye line, in card widths
 WRAP_DEPTH = 0.75       # the card's wrapping axis this far (head widths) behind the front of the face
-MOUTH_DROP = 0.16       # the mouth below the eye line, in card widths (paint_cards: y 0.654 on the card)
+MOUTH_DROP = 0.25       # the mouth below the eye line, in card widths (paint_cards: y 0.654 on the card)
 EYE_LINE = 0.27         # the eyes' height above the chin, in head heights (the owner, 7 Dec: "lower on the head, anime look")
 
 
@@ -1245,6 +1321,8 @@ def lay_face(cid, body, rig, tex, region, size_k, lift_k, on_front=False, keep_e
         # (never smaller: the face keeps its 80%; the fringe mask never hides the eyes)
     if not fixed and on_front:  # the mouth stays above the chin (glasses faces; the others keep their 80%)
         w = max(min(w, (cz - chin - 0.02 * H) / MOUTH_DROP), 0.9 * w if lift_k < 0 else 0.0)
+    elif not fixed:  # (D194: the Hana mouth sits lower: the card no wider than keeps it on the face, at least 75%)
+        w = max(min(w, (cz - chin - 0.03 * H) / MOUTH_DROP), 0.75 * w)
     # the head's centre: behind the front of the face at eye level by about half the head's width
     hs = tex.hits(Vector((cx, -50.0, cz)), Vector((0, 1, 0)), most=1)
     front_y = hs[0][0].y if hs else 0.0
@@ -1376,6 +1454,94 @@ def face_material(cid):
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
     return m
+
+
+def erase_painted_face(tex, region, path):
+    """D194: a model with a face Tripo painted on (the new Hana): the painted eyes, brows and mouth painted over in the
+    skin colour, so only the layered face card shows. Seen from the front, inside the bare skin's outline row by row:
+    a point not skin-coloured is a painted mark when it lies on the skin's own surface; a fringe strand is a surface
+    in front of the skin (skin a little way behind it), so it keeps its colour. Saves the texture to `path`."""
+    skin = np.asarray(region.get("skin_flat", region["skin_ref"]))
+    H, hw, cx, chin = region["head_height"], region["head_width"], region["cx"], region["chin"]
+    rows = sorted(region.get("rows") or [])
+    if not rows:
+        return None
+    px = tex.px.copy()
+    step = H / 320.0
+    painted = 0
+    zs = np.array([r[0] for r in rows])
+    x_lo, x_hi = min(r[1] for r in rows), max(r[2] for r in rows)
+    z_top = chin + 0.85 * H
+    # column by column from the top down: the hair (a fringe, painted on the forehead or modelled in front of it)
+    # runs down from the hairline unbroken; a mark is anything not skin-coloured with skin above it in its column
+    for xx in np.arange(x_lo + 0.02 * hw, x_hi - 0.02 * hw, step):
+        in_hair = True
+        for zz in np.arange(z_top, rows[0][0], -step):
+            k = int(np.argmin(np.abs(zs - zz)))
+            if not (rows[k][1] + 0.02 * hw < xx < rows[k][2] - 0.02 * hw):
+                continue
+            hs = tex.hits(Vector((xx, -50.0, zz)), Vector((0, 1, 0)), most=4)
+            if not hs:
+                continue
+            loc, idx = hs[0]
+            u, v = tex.uv_at(idx, loc)
+            c = tex.colour(u, v)
+            if float(np.abs(c - skin).max()) < 0.14:
+                in_hair = False
+                continue
+            behind = [h for h in hs[1:] if (h[0] - loc).length < 0.15 * hw]
+            if in_hair or any(float(np.abs(tex.colour(*tex.uv_at(i, l)) - skin).max()) < 0.2 for l, i in behind):
+                continue  # (the fringe: unbroken from the hairline, or a strand in front of the skin)
+            X, Y = int(u * tex.w), int(v * tex.h)
+            px[max(0, Y - 2):Y + 3, max(0, X - 2):X + 3, :3] = skin
+            painted += 1
+    img = bpy.data.images.new("erased", tex.w, tex.h, alpha=True)
+    img.pixels = px.ravel()
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    return painted
+
+
+def smooth_face(body, tex, region, rounds=40):
+    """D194: a model with its eyes, brows and mouth carved into the face (the new Hana): the bare skin facing front,
+    inside the face's outline, relaxed smooth (its edge held, so it blends into the cheeks and the hairline), or the
+    lit carvings show round the card's eyes. Returns how many vertices were smoothed."""
+    import bmesh as _bm
+    skin = np.asarray(region.get("skin_flat", region["skin_ref"]))
+    H, hw, chin = region["head_height"], region["head_width"], region["chin"]
+    rows = sorted(region.get("rows") or [])
+    if not rows:
+        return 0
+    zs = np.array([r[0] for r in rows])
+    uv = body.data.uv_layers.active.data
+    col = np.zeros((len(body.data.vertices), 3))
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        col[loop.vertex_index] = tex.colour(u, v)
+    co = np.array([vv.co for vv in body.data.vertices])
+    crown = co[:, 2] > co[:, 2].max() - 0.04 * H
+    hair = np.median(col[crown & (np.abs(co[:, 0] - region["cx"]) < 0.3 * hw)], axis=0) if crown.any() else None
+    # everything but the hair (a fringe modelled over the forehead keeps its shape)
+    ok = np.ones(len(co), dtype=bool) if hair is None else np.abs(col - hair).max(1) > 0.1
+    bm = _bm.new()
+    bm.from_mesh(body.data)
+    bm.verts.ensure_lookup_table()
+    pick = []
+    for vt in bm.verts:
+        x, y, z = vt.co
+        low = z < chin + 0.6 * H  # (below the fringe: everything; above it, all but the hair)
+        if not (chin + 0.06 * H < z < chin + 0.9 * H) or vt.normal.y > 0.3 or not (low or ok[vt.index]):
+            continue
+        k = int(np.argmin(np.abs(zs - z)))
+        if rows[k][1] + 0.04 * hw < x < rows[k][2] - 0.04 * hw:
+            pick.append(vt)
+    for _ in range(rounds):
+        _bm.ops.smooth_vert(bm, verts=pick, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    return len(pick)
 
 
 def flatten_face(body, tex, region, path, mode="face"):
@@ -1570,7 +1736,13 @@ def smooth(t):
 # close to the body, the elbows softly bent with the hands in toward the front of the thighs, the shoulders turning
 # less. (swing, elbow bend at rest, extra bend coming forward, upper arm out, forearm out, shoulder turn share)
 ARMS_MALE = (24.0, 22.0, 28.0, 0.2, 0.12, 1.0)
-ARMS_FEMALE = (10.0, 26.0, 30.0, 0.04, -0.1, 0.55)
+ARMS_FEMALE = (9.0, 24.0, 22.0, 0.03, -0.14, 0.45)
+# D194, the owner (10 Dec): "change the walk of the female characters, make it look better": a shorter, lighter
+# step, the feet set down almost on one line (one in front of the other), a softer bounce, the hips swaying and
+# rolling gently over the standing leg (the free side dipping), the shoulders nearly still, the head level.
+# (stride in legs, lift, bob, sway, hip turn in degrees, hip roll in degrees, the feet's share of their stance apart)
+GAIT_MALE = (1.4, 0.12, 0.035, 0.025, 7.0, 0.0, 1.0)
+GAIT_FEMALE = (1.12, 0.085, 0.022, 0.04, 9.0, 4.0, 0.3)
 
 
 def natural_walk(rig, female=False):
@@ -1590,9 +1762,11 @@ def natural_walk(rig, female=False):
     bones = rig.data.bones
     hip_h = bones["upperleg.r"].head_local.z
     L = hip_h - bones["foot.r"].head_local.z          # the leg, hip to ankle
-    stride = 1.4 * L                                   # the body's travel per cycle (two steps)
+    g_stride, g_lift, g_bob, g_sway, g_turn, g_roll, g_line = GAIT_FEMALE if female else GAIT_MALE
+    stride = g_stride * L                              # the body's travel per cycle (two steps)
     reach = STANCE * stride / 2                        # a planted foot goes from +reach (front) to -reach (back)
-    lift, bob, sway, turn = 0.12 * L, 0.035 * L, 0.025 * L, math.radians(7)
+    lift, bob, sway, turn = g_lift * L, g_bob * L, g_sway * L, math.radians(g_turn)
+    roll = math.radians(g_roll)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="POSE")
     act = hb._new_action(rig, "walk")
@@ -1613,9 +1787,13 @@ def natural_walk(rig, female=False):
         yaw = turn * math.cos(2 * math.pi * t)             # the right hip forward with the right foot
         hips = rig.pose.bones["hips"]
         hips.location = (side, up, 0.0)                    # (hips: local X = X, Y = up, Z = forward)
-        hips.rotation_quaternion = Matrix.Rotation(yaw, 4, "Y").to_quaternion()
+        # (the hips roll over the standing leg: its side up, the free side dipping; D194, the women)
+        tilt = roll * math.cos(2 * math.pi * (t - 0.3))
+        hips.rotation_quaternion = (Matrix.Rotation(yaw, 4, "Y") @ Matrix.Rotation(tilt, 4, "Z")).to_quaternion()
         for name, k in (("spine", -0.8 * shoulder_k), ("chest", -0.9 * shoulder_k), ("head", 0.7 + 0.2 * (1 - shoulder_k))):
-            rig.pose.bones[name].rotation_quaternion = Matrix.Rotation(yaw * k, 4, "Y").to_quaternion()
+            # (the spine takes the hips' roll back, so the shoulders and head stay level)
+            back = -tilt * (0.7 if name == "spine" else 0.3 if name == "chest" else 0.0)
+            rig.pose.bones[name].rotation_quaternion = (Matrix.Rotation(yaw * k, 4, "Y") @ Matrix.Rotation(back, 4, "Z")).to_quaternion()
         bpy.context.view_layer.update()
         for side_name, sg, phase in (("r", -1, 0.0), ("l", 1, 0.5)):
             p = (t - phase) % 1.0
@@ -1631,7 +1809,9 @@ def natural_walk(rig, female=False):
                 h = lift * math.sin(math.pi * min(1.0, q / 0.85)) ** 1.2
                 pitch = -math.radians(32) * (1 - smooth(q / 0.5)) + math.radians(10) * smooth((q - 0.5) / 0.5)
             raise_heel = toe0.length * math.sin(-pitch) * 0.85 if pitch < 0 else 0.0
-            ankle = Vector((ankle0.x * STANCE_NARROW[0], ankle0.y - y, ankle0.z + h + raise_heel))
+            apart = max(STANCE_NARROW[0] * g_line, 0.4) if female else STANCE_NARROW[0]
+            pass_out = 0.3 * math.sin(math.pi * (p - STANCE) / (1 - STANCE)) if (female and p >= STANCE) else 0.0
+            ankle = Vector((ankle0.x * (apart + pass_out), ankle0.y - y, ankle0.z + h + raise_heel))
             hip = rig.pose.bones[f"upperleg.{side_name}"].head.copy()
             a, b = bones[f"upperleg.{side_name}"].length, bones[f"lowerleg.{side_name}"].length
             d_vec = ankle - hip
@@ -2033,6 +2213,63 @@ def move_prop(body, prop, j, s):
     return bone
 
 
+def off_arm_follows_body(body, j, s, img):
+    """D194, for everyone (the owner, 10 Dec: "re-rig all characters, it does not look right: where are the hands,
+    arms, shoulders"): bone heat gives the arms whatever lies near them in the T-pose, so long hair, hair locks on
+    the shoulders, a cape or a bag strap swung out with the arm. A vertex keeps its arm weights only inside the arm's
+    tube (the arm and its sleeve, hanging below it included); out of it, it follows the chest (or the spine below):
+      - out past the torso: behind or in front of the arm (more than 0.6 of its thickness from its centre line), or
+        above it in the hair's colour (a lock resting on the shoulder);
+      - over the torso, under the armpit: in the hair's colour (hair hanging down the back or the front);
+    the hair's colour read at the crown. Returns how many vertices changed."""
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    uv = body.data.uv_layers.active.data
+    col = np.zeros((len(body.data.vertices), 3), dtype=np.float32)
+    for loop in body.data.loops:
+        u, v = uv[loop.index].uv
+        col[loop.vertex_index] = px[min(h - 1, max(0, int(v * h))), min(w - 1, max(0, int(u * w))), :3]
+    co = np.array([vv.co for vv in body.data.vertices])
+    top = (j.get("crown_at") or j["top"]) * s
+    crown = (co[:, 2] > top - 0.05 * s) & (co[:, 2] < top + 0.01 * s) & (np.abs(co[:, 0]) < 0.08 * s)
+    hair = np.median(col[crown], axis=0) if crown.sum() > 5 else None
+    t, az, ay = j["arm_thick"] * s, j["arm_z"] * s, j.get("arm_y", 0.0) * s
+    torso, chin, hip, tip = j.get("torso_x", j["shoulder_x"]) * s, j["neck_z"] * s, j["hip_z"] * s, j["tip"] * s
+    chest_z = (j["hip_z"] + 0.62 * (j["arm_z"] - j["hip_z"])) * s
+    arm_ids = {body.vertex_groups[f"{b}.{sd}"].index for b in ARM_BONES for sd in ("l", "r") if f"{b}.{sd}" in body.vertex_groups}
+    chest, spine = body.vertex_groups.get("chest"), body.vertex_groups.get("spine")
+    # the arm's own depth (front to back) along it: a deep sleeve is still arm (a jinbei's sleeve kept up as a flap
+    # when only the arm's height was the measure: Kenta)
+    bins = np.linspace(torso, 0.6 * tip, 9)
+    band = np.abs(co[:, 2] - az) < 0.6 * t
+    depth = []
+    for b0, b1 in zip(bins[:-1], bins[1:]):
+        m = band & (np.abs(co[:, 0]) >= b0) & (np.abs(co[:, 0]) < b1)
+        depth.append(1.4 * float(np.median(np.abs(co[m, 1] - ay))) if m.sum() > 8 else 0.6 * t)
+    changed = 0
+    for vv in body.data.vertices:
+        x, y, z = abs(vv.co.x), vv.co.y, vv.co.z
+        if not (hip + 0.03 * s < z < chin) or x > 0.6 * tip:
+            continue
+        armw = sum(g.weight for g in vv.groups if g.group in arm_ids)
+        if armw < 0.05:
+            continue
+        hairy = hair is not None and float(np.abs(col[vv.index] - hair).max()) < 0.12
+        if not hairy:  # (only the hair: clothes stay with the arm)
+            continue
+        # (out past the torso the hair is left with the arm: hair lying along a sleeve in the T-pose stuck straight
+        # out when bound to the chest, Akane; with the head resized in the mesh, little hair reaches the arms)
+        off = x <= torso and z < az - 0.8 * t
+        if not off:
+            continue
+        for gi in [g.group for g in vv.groups if g.group in arm_ids]:
+            body.vertex_groups[gi].remove([vv.index])
+        if not any(g.weight > 0.01 for g in vv.groups):
+            (chest if z > chest_z else spine).add([vv.index], 1.0, "REPLACE")
+        changed += 1
+    return changed
+
+
 def hair_follows_chest(body, j, s, img):
     """Long locks over the shoulders (Akane, the owner, 7 Dec: the hair broke near her shoulders when the arms went
     down): dark hair below the chin and inside the sleeves' reach follows the chest, not the arms."""
@@ -2118,7 +2355,7 @@ def scale_head(rig, k):
     pb.scale = (k, k, k)
 
 
-def repaint(img, path, colours=20, keep=0.3):
+def repaint(img, path, colours=28, keep=0.6):  # (D194: more of the model's own colour and painting kept)
     """The generated texture repainted as flat fills (asset-pipeline 5.3 step 7): its colours grouped into a few flat
     ones (k-means), each nudged into the art bible's palette (no pure white or black, no full saturation), with a
     little of the original left in (`keep`) so it still looks hand-painted; Tripo's soft baked shading goes."""
@@ -2240,6 +2477,23 @@ def build(cid):
     region = face_region(tex, j, s, cfg.get("chin"))
     if region:
         head_size(body, region, j, s, cfg.get("crown"))
+    # D194: the head brought to its class's size (anchored on Hana) in the mesh, then everything measured again
+    head_k = 1.0
+    if region and cfg["class"] not in NOT_PEOPLE and not cfg.get("keep_head"):
+        heads_c, _h = CLASSES[cfg["class"]]
+        head_k, rep["head_wanted"] = class_head_correction(j, cfg.get("crown"), heads_c, cfg.get("build", 1.0))
+        if abs(head_k - 1.0) > 0.02:
+            rep["head_resized_vertices"] = resize_head(body, img, j, s, region, head_k)
+            nz = j["neck_z"]
+            j["top"] = nz + (j["top"] - nz) * head_k
+            if cfg.get("crown") is not None:
+                cfg["crown"] = nz + (cfg["crown"] - nz) * head_k
+                j["crown_at"] = cfg["crown"]
+            tex = Texels(body, img)
+            region = face_region(tex, j, s, cfg.get("chin"))
+            if region:
+                head_size(body, region, j, s, cfg.get("crown"))
+    rep["head_mesh_scale"] = round(head_k, 3)
     rep["face_region"] = {key: (round(val, 4) if isinstance(val, float) else val) for key, val in region.items()
                           if key != "rows"} if region else None
     if region is None and cfg.get("chin"):
@@ -2251,6 +2505,22 @@ def build(cid):
     path = os.path.abspath(os.path.join(WORK.format(id=cid), f"{cid}_colour_flat.png"))
     img, rep["palette"] = repaint(img, path)
     tex = Texels(body, img)
+    if cfg.get("painted_face") and region:  # (D194: Tripo painted this face: painted over, the card shows alone)
+        rep["painted_face_points"] = erase_painted_face(tex, region, path)
+        img = bpy.data.images.load(path)
+        img.reload()
+        tex = Texels(body, img)
+        # the face measured again on the clean skin (the painted eyes broke its rows: the card sat under the fringe),
+        # then its carved eyes smoothed away, then measured once more on the smooth face
+        skin_flat = region.get("skin_flat")
+        for _ in range(2):
+            region = face_region(tex, j, s, cfg.get("chin")) or region
+            head_size(body, region, j, s, cfg.get("crown"))
+            if skin_flat:
+                region["skin_flat"] = skin_flat
+            if "smoothed_face_vertices" not in rep:
+                rep["smoothed_face_vertices"] = smooth_face(body, tex, region)
+                tex = Texels(body, img)
     if cfg["flatten"] and region:
         flatten_face(body, tex, region, path, cfg["flatten"])
         img = bpy.data.images.load(path)
@@ -2287,6 +2557,8 @@ def build(cid):
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     rep["head_fixed_vertices"] = head_owns_above_chin(body, j["neck_z"] * s, j, s)
+    if not cfg.get("sleeves") and not cfg.get("wings") and not os.environ.get("NO_OFF_ARM"):  # (D194: for everyone; the sleeve and wing fixes own theirs)
+        rep["off_arm_vertices"] = off_arm_follows_body(body, j, s, img)
     if cfg.get("wings"):
         rep["wing_vertices"] = wings_follow_chest(body, j, s, img)
     if cfg.get("sleeves"):
@@ -2321,8 +2593,8 @@ def build(cid):
     # the head to its class's size (head bone, within +-15%), then the whole character to its class height
     heads, height = CLASSES[cfg["class"]]
     hk, want = head_correction(j, crown, heads)
-    if cfg["class"] not in NOT_PEOPLE:  # (D192: the same head size for everyone)
-        hk, want = same_head_correction(j, crown, height)
+    if cfg["class"] not in NOT_PEOPLE:  # (D194: the head already resized in the mesh: resize_head)
+        hk, want = 1.0, head_k
     if cfg.get("keep_head"):  # (the model's own proportions kept: the owner, 7 Dec, Koma and Kappa-kun)
         hk = 1.0
     scale_head(rig, hk)
@@ -2343,7 +2615,7 @@ def build(cid):
     rig.scale = (world, world, world)  # its height in the world (the poses' hip offsets scale with it)
     if SUBDIVIDE_LEVELS > 0:  # (D192: smoother, finer: subdivided before the armature, applied at export, weights carried)
         sub = body.modifiers.new("Smooth", "SUBSURF")
-        sub.levels = sub.render_levels = SUBDIVIDE_LEVELS
+        sub.levels = sub.render_levels = 1 if rep["raw"]["triangles"] > DENSE_RAW else SUBDIVIDE_LEVELS
         sub.uv_smooth = "PRESERVE_CORNERS"
         while body.modifiers.find("Smooth") > 0:
             bpy.ops.object.select_all(action="DESELECT")

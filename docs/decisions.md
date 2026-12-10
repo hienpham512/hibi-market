@@ -2636,3 +2636,49 @@ already (it differs now, and that is the main cause of the different face render
   their own.
 - The cast test was re-rendered (local only: `docs/screenshots/cast_regen/`): the faces render alike on everyone. In
   the line-up shot, the cast test scene's willow (twice as big since D163) stands in front of the front row.
+
+## D194 — The cast regenerated on the new Hana: class heads, Hana-style faces, a cleaner rig, a gentler walk (10 Dec)
+The owner (10 Dec): "this is Hana (`art_source/characters/_reference/hana_new.glb`); regenerate all characters with
+Hana as the standard size; read docs/cast.md and scale each head by height, weight and age; the face in this new Hana
+style too; re-rig all of them (hands, arms, shoulders do not look right); make the female walk look better."
+Supersedes D192's one head size for everyone.
+- **The new Hana** is her raw model now (`art_source/characters/c01_hana/raw/c01_hana_raw.glb`; the old one backed
+  up in `art_source/backup_20261210_characters/raw_c01_hana/`).
+  - She measures exactly her class's 4 heads with her ribbon left out (crown 0.93), so cast.md's class table (age and
+    height) stands as written, anchored on her.
+  - Tripo painted her face and carved it into the mesh. The pipeline paints the marks over in skin colour
+    (`erase_painted_face`, column by column from the hairline, so the fringe keeps its paint) and relaxes the carved
+    face smooth (`smooth_face`). Only the layered face card shows.
+- **Heads by class and build:**
+  - Each person's head is brought to its class's heads tall (`class_head_correction`).
+  - cast.md's "Character:" build nudges it: a round, sturdy, broad or big build ×1.04; a thin, wiry or slim one ×0.97.
+  - The head is resized **in the mesh, before rigging** (`resize_head`), not by the head bone. The Tripo heads are
+    2.4–2.8 heads tall against classes of 3.8–4.25, so a bone scaled to half left the hair below the chin full size.
+  - The resize: above the chin scales about the chin. Hair hanging below it scales across and down but keeps its
+    depth, so it stays clear of the body. The T-posed arms (level with a chibi's chin) are never touched. The neck
+    blends.
+  - The helpers, pets, animals and `keep_head` characters keep their own heads.
+- **Faces in the Hana style** (`paint_cards.py` HANA, `hana_style`):
+  - Eyes: big rounded almond eyes set wide apart, and a thick upper lash line ending in three small spiky lashes.
+    Also a thin full lower line, and a tall iris, darker at the top, with a soft pupil and a small sparkle.
+  - Brows, mouth and colour: thin short arched brows, a small wide smile lower down, a warm lip.
+  - Every two-eyed face gets it. Each keeps its own iris and brow colours, lids, marks and a softened version of its
+    own eye size.
+  - The face card is placed to match (`EYE_X` 0.235, `EYE_REACH`, `MOUTH_DROP` 0.25, with the card narrowed so the
+    mouth stays on the face). The shader's eye centres moved to 0.265 / 0.735.
+- **Rig:**
+  - The arm bones lie along each arm's measured centre line front to back (`arm_y`).
+  - Hair hanging over the torso below the armpit follows the chest, not the arms (`off_arm_follows_body`, the hair's
+    colour read at the crown).
+  - Hair lying along a sleeve stays with the arm: bound to the chest it stuck straight out (Akane). Clothes are
+    never moved: a jinbei sleeve kept up as a flap (Kenta).
+- **Detail:**
+  - Textures are kept at 2048 px, with more of the model's own colour (the repaint keeps 60%, 28 colours).
+  - No reduction below 60k triangles.
+  - The subdivision is one level for dense models like the new Hana (about 200k triangles) and two for the ~10k
+    ones.
+- **The female walk** (`GAIT_FEMALE`): a shorter, lighter step (stride 1.12 legs) with the feet set down almost on one
+  line, the swinging foot passing a little out. A softer bounce, the hips swaying and rolling 4° over the standing
+  leg. The spine takes the roll back, so the shoulders and head stay level. The arms swing small and close.
+- All character files are the owner's art and stay uncommitted. Only the pipeline, the painter and the shader are
+  committed.
