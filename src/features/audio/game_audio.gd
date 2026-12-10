@@ -46,10 +46,39 @@ func _process(delta: float) -> void:
 		Audio.play_music(id)
 	var night: bool = h < 5.0 or h >= 19.0
 	var kind: int = int(Weather.draw(UtcClock.shared().now())[0])
-	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"night_insects" if night else (&"wind_chimes" if place == &"market" else &""))
+	# (D234, the owner: "happier, a crowded market": the market by day is busy: its crowd, with chimes in it)
+	var amb: StringName = &"rain" if kind == Weather.Kind.RAIN else (&"night_insects" if night else (&"market_crowd" if place == &"market" else &""))
 	if amb != _ambient:
 		_ambient = amb
 		Audio.play_ambient(amb)
+	if place == &"market" and not night:
+		_call_in -= 1.0
+		if _call_in <= 0.0:
+			_call_in = randf_range(6.0, 12.0)
+			_stall_call()
+
+
+## D234: now and then a seller or a shopkeeper calls out いらっしゃいませ from their stall.
+var _call_in: float = 4.0
+
+
+func _stall_call() -> void:
+	var callers: Array = []
+	if places.play != null:
+		for who: Variant in places.play._seller_nodes:
+			var c := places.play._seller_nodes[who] as Node3D
+			if c != null and is_instance_valid(c) and c.visible:
+				callers.append([c, StringName(String(who))])
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.world != null:
+		for k: Variant in market.world._keepers.values():
+			var n := k as Node3D
+			if n != null and is_instance_valid(n) and n.visible:
+				callers.append([n, StringName(String(n.get_meta(&"keeper", "")))])
+	if callers.is_empty():
+		return
+	var pick: Array = callers[randi() % callers.size()]
+	say(pick[0], pick[1], "welcome")
 
 
 ## The voice set a character speaks with ("" none).

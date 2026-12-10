@@ -116,6 +116,15 @@ def music_box(f, dur, vel=1.0):
     return out * np.minimum(1, t * 1500) * vel * 0.20
 
 
+def chanchiki(dur=0.3, vel=1.0):
+    """D234: the festival's little hand gong (atarigane): a bright metallic ting."""
+    t = t_axis(dur)
+    out = np.zeros_like(t)
+    for ratio, amp in ((1.0, 1.0), (2.41, 0.6), (3.87, 0.4), (5.13, 0.25)):
+        out += amp * np.sin(2 * np.pi * 1850.0 * ratio * t)
+    return out * np.exp(-t * 26) * np.minimum(1, t * 3000) * vel * 0.10
+
+
 def pad(fs, dur, vel=1.0):
     t = t_axis(dur)
     env = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.2)
@@ -253,9 +262,15 @@ def compose(name, spec):
         if spec.get("taiko"):
             tr.add(at, taiko(vel=0.7))
             tr.add(at + 2 * beat_s, taiko(vel=0.5))
+            if spec.get("festival"):  # (D234: a livelier matsuri beat: don-don, ka-ka)
+                tr.add(at + 1.5 * beat_s, taiko(0.4, 0.3, high=True))
+                tr.add(at + 3.0 * beat_s, taiko(0.5, 0.45))
             if bar % 4 == 3:
                 for k in (3.0, 3.5):
                     tr.add(at + k * beat_s, taiko(0.4, 0.35, high=True))
+        if spec.get("festival"):  # (the chanchiki gong on the off-beats: chan-chiki, chan-chiki)
+            for k in (0.5, 1.0, 1.5, 2.5, 3.0, 3.5):
+                tr.add(at + k * beat_s, chanchiki(0.3, 0.9 if k in (1.0, 3.0) else 0.55))
         if spec.get("pad") and bar % 2 == 0:
             fs = [hz(degree(root, scale, r + x)) for x in (0, 2, 4)]
             tr.add(at, pad(fs, 8 * beat_s + 1.0, 1.0))
@@ -266,10 +281,12 @@ def compose(name, spec):
 
 TRACKS = {
     # the market by day: shamisen rhythm, koto and festival flute, soft taiko
-    "market_day": {"seed": 31, "bpm": 104, "root": 62, "scale": YO, "bars": 32, "roots": [0, 2, 3, 0],
-                   "lead": ["koto", "shinobue", "koto", "shinobue"], "arp": "eighths", "shamisen": True, "taiko": True, "bells": True},
+    # D234 (the owner: "happier, a crowded market"): quicker, the festival flute leading, matsuri drums and chanchiki
+    "market_day": {"seed": 38, "bpm": 118, "root": 62, "scale": YO, "bars": 40, "roots": [0, 2, 3, 0],
+                   "lead": ["shinobue", "koto", "shinobue", "shinobue"], "arp": "eighths", "shamisen": True, "taiko": True,
+                   "festival": True, "bells": True},
     # the market in the morning: fresh, koto and flute, no drums
-    "market_morning": {"seed": 32, "bpm": 92, "root": 67, "scale": YO, "bars": 32, "roots": [0, 3, 2, 0],
+    "market_morning": {"seed": 32, "bpm": 100, "root": 67, "scale": YO, "bars": 32, "roots": [0, 3, 2, 0],
                        "lead": ["koto", "koto", "shinobue", "koto"], "arp": "quarters", "bells": True},
     # the market at night (D233, the owner: "the night music is creepy: make it cute, still Japanese"): a lullaby for
     # the lantern-lit spirits' market: music box and koto in the bright yo scale, a soft flute, warm chords
@@ -336,7 +353,65 @@ def finish_ambient(tr, seconds):
     return loop / max(1e-9, np.max(np.abs(loop))) * 0.6
 
 
-AMBIENT = {"night_insects": ambient_night_insects, "rain": ambient_rain, "wind_chimes": ambient_wind_chimes}
+def _load_voice(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype="<i2").astype(float) / 32768.0
+
+
+def _lowpass(x, cut):
+    spec = np.fft.rfft(x)
+    spec[int(len(spec) * cut):] = 0
+    return np.fft.irfft(spec, len(x))
+
+
+def ambient_market_crowd(seconds=40.0):
+    """D234 (the owner: "happier, a crowded market"): a busy market by day. A murmur of many voices (our own voice
+    lines, played backwards, pitched and blurred so no words come through), wooden geta on stone, a few clear calls
+    of いらっしゃいませ and こんにちは from the stalls, wind chimes now and then."""
+    rng = np.random.default_rng(47)
+    tr = Track(seconds)
+    voice_dir = "assets/audio/voice"
+    clips = []
+    for vset in sorted(os.listdir(voice_dir)):
+        if vset.startswith("spirit"):
+            continue
+        for line in ("hello", "thanks", "yum", "buy", "yay", "bye", "order"):
+            path = os.path.join(voice_dir, vset, line + ".ogg")
+            if os.path.exists(path):
+                clips.append(_load_voice(path))
+    murmur = np.zeros(len(tr.buf))
+    for _ in range(int(seconds * 7)):  # (the murmur: backwards, a little lower or higher, muffled)
+        c = clips[rng.integers(len(clips))][::-1]
+        rate = rng.uniform(0.85, 1.15)
+        idx = np.arange(0, len(c) - 1, rate).astype(int)
+        c = c[idx] * rng.uniform(0.25, 0.7)
+        at = int(rng.uniform(0, seconds) * RATE)
+        j = min(len(murmur), at + len(c))
+        murmur[at:j] += c[: j - at]
+    tr.buf += _lowpass(murmur, 0.12) * 0.55
+    for _ in range(int(seconds * 3.5)):  # (geta: two-tone wooden clacks on stone)
+        tt = t_axis(0.05)
+        f = rng.uniform(900, 1500)
+        clack = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.3 * tt)) * np.exp(-tt * 140)
+        at = rng.uniform(0, seconds)
+        tr.add(at, clack * rng.uniform(0.04, 0.09))
+        tr.add(at + rng.uniform(0.25, 0.4), clack * rng.uniform(0.03, 0.07))
+    calls = [p for p in (os.path.join(voice_dir, v, "welcome.ogg") for v in ("woman_a", "man_b", "woman_c", "man_a"))
+             if os.path.exists(p)]
+    for k in range(5):  # (clear calls from the stalls)
+        if calls:
+            tr.add(rng.uniform(1, seconds - 3), _lowpass(_load_voice(calls[k % len(calls)]), 0.35) * 0.35)
+    t = 2.0
+    while t < seconds:
+        tr.add(t, bell(rng.choice([2093, 2349, 2637, 3136]), 2.5, 0.15))
+        t += rng.uniform(5.0, 11.0)
+    tr.buf = reverb(tr.buf, 1.4, 0.3, 48)
+    return finish_ambient(tr, seconds)
+
+
+AMBIENT = {"night_insects": ambient_night_insects, "rain": ambient_rain, "wind_chimes": ambient_wind_chimes,
+           "market_crowd": ambient_market_crowd}
 
 
 def main(names):

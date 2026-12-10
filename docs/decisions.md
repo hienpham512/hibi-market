@@ -3338,3 +3338,16 @@ The owner: "I don't like the night music, it is creepy; make it cute, still Japa
 - **Play-test** (a stall placed and stocked in a new game, 100 s at night): it sold by itself to 7 customers, 3 of
   them buying several goods (one sales line each); 10 goods left the shelf, with 3 more in line; 15 voice lines
   played; night sales paid kitsunebi, as spirits do.
+
+## D234 — A happier, crowded market sound (10 Dec)
+
+The owner: "make the sound a happier, crowded market".
+- **The crowd** (`market_crowd`, 39 s loop, the market's ambient by day, about 8 dB under the music):
+  - a murmur of many voices, made from our own voice lines played backwards, pitched and muffled so no words come
+    through;
+  - wooden geta clacking on stone;
+  - a few clear いらっしゃいませ calls from the stalls, and wind chimes now and then.
+- **The day music** is happier: 118 bpm (was 104), the festival flute leading, a matsuri drum beat (don-don, ka-ka)
+  and the chanchiki gong on the off-beats. The morning track goes up to 100 bpm.
+- **Live calls:** every 6–12 s at the market by day, a hired seller or a shopkeeper (Midori-sensei at the pharmacy)
+  calls いらっしゃいませ from their stall. Townsfolk who stop to chat say こんにちは (within the voice limits, D231).

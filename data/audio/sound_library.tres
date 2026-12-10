@@ -15,5 +15,6 @@ placeholder_music = Array[StringName]([&"market_morning", &"market_day", &"marke
 ambient = Dictionary[StringName, String]({
 &"night_insects": "res://assets/audio/ambient/night_insects.ogg",
 &"rain": "res://assets/audio/ambient/rain.ogg",
-&"wind_chimes": "res://assets/audio/ambient/wind_chimes.ogg"
+&"wind_chimes": "res://assets/audio/ambient/wind_chimes.ogg",
+&"market_crowd": "res://assets/audio/ambient/market_crowd.ogg"
 })

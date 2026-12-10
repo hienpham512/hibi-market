@@ -234,6 +234,8 @@ func _chat(c: MarketCharacter, f: Dictionary) -> bool:
 		o.face_point = c.position
 		c.play_action(&"wave")
 		o.play_action(&"look" if rng.randf() < 0.5 else &"wave")
+		if market.play != null and market.play.audio != null:  # (D234: こんにちは！)
+			market.play.audio.say(c, StringName(String(f.id)), "hello")
 		return true
 	return false
 
