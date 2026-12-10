@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D238; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D239; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 255 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -46,6 +46,9 @@
 >   Stalls over 40 ms went from 12 to 2–4 per 40 s.
 > - **D238:** character textures import at 512 px (the owner's yes): the cast's video memory 463 → 118 MB. A test
 >   keeps new characters at 512. The test copy now syncs `assets/models/characters/` (it was stale; see D238).
+> - **D239:** a market day's end play-tested (works). Fixed: same-named buildings are numbered in the report; the
+>   day-end toast counts kitsunebi; the night light pool no longer logs an error every frame. Re-measure stutter
+>   when the Mac is quiet.
 > - **Play-tested:** a stocked stall sells by itself (7 customers in 100 s, 3 buying several goods); renting land
 >   and clearing an obstacle work.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
