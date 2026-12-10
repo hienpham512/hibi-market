@@ -6,7 +6,8 @@ Reads art_source/characters/<id>/rig_fix.json (written by the Character Studio's
   {"joints": {bone: [x, y, z]},           where each bone starts, in the model's own space (glTF, Y up, metres)
    "weights": "auto" | "keep",             auto: the skin weights made again from the new joints; keep: the old ones
    "owners": [{"bone": name, "at": [x, y, z], "radius": r}, ...],   painted spheres: the skin inside belongs to bone
-   "face_card": {"scale": s, "up": m},     the painted face card made `s` times as big and moved up `m` metres
+   "face_card": {"scale": s, "up": m, "side": m},   the painted face card made `s` times as big and moved up and
+                                           sideways (the model's own left +) by metres
                                            (laid on the head again, as far in front of it as before); used once:
                                            the file forgets it after the re-rig
    "hair_locks": true}                     hair hanging over the chest (a braid, long locks) follows the chest, not
@@ -268,7 +269,7 @@ def hair_locks(rig, bodies):
     return done
 
 
-def resize_face_card(faces, bodies, scale, up):
+def resize_face_card(faces, bodies, scale, up, side=0.0):
     """The face card bigger or smaller about its middle (seen from the front) and moved up, each point laid on the
     head again at the distance in front of it it had (the card stays wrapped on the face)."""
     from mathutils.bvhtree import BVHTree
@@ -301,7 +302,7 @@ def resize_face_card(faces, bodies, scale, up):
         known = [g for g in gaps if g is not None]
         gap = sorted(known)[len(known) // 2] if known else 0.003
         for v, p, g in zip(face.data.vertices, ws, gaps):
-            x = cx + (p.x - cx) * scale
+            x = cx + (p.x - cx) * scale + side
             z = cz + (p.z - cz) * scale + up
             sy = surface_y(x, z)
             y = (sy - (g if g is not None else gap)) if sy is not None else p.y
@@ -343,7 +344,8 @@ def rerig(cid):
     card_points = 0
     if card:
         faces = [o for o in meshes if is_face(o)]
-        card_points = resize_face_card(faces, bodies, float(card.get("scale", 1.0)), float(card.get("up", 0.0)))
+        card_points = resize_face_card(faces, bodies, float(card.get("scale", 1.0)), float(card.get("up", 0.0)),
+                                       float(card.get("side", 0.0)))
     if fix.get("weights", "auto") == "auto":
         auto_weights(rig, bodies)
     above = head_above_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("head_above_neck", True) else 0

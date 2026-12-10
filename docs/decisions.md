@@ -2782,3 +2782,6 @@ only move and size things inside the face card. Tsuru's card had been laid at ab
   option is used once: the file forgets it after the re-rig.
 - The studio's Face tab has a "Face on the head" section: Face size (0.4–4×), Face up / down, and Apply (Blender).
 - Tsuru's card is now 3× its size.
+- Yuki-onna's card had been laid at 1.4 cm, off-centre (her white hair is close to her skin colour, which confused
+  the face measurement). It is now 12.5× its size, 3.2 cm to the side and 8 cm up. The face card can be moved
+  sideways too ("side"; the studio's Face left / right), and Face size goes up to 15×.

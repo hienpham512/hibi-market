@@ -56,6 +56,7 @@ var _style_note: Label
 var _atlas_cache: Dictionary = {}  # id -> Image (every character's face, for the styles)
 var _card_size: HSlider  # (the face card on the head: applied by Blender, rerig_character.py "face_card")
 var _card_up: HSlider
+var _card_side: HSlider
 
 # animation
 var fix: CharacterAnimationFix
@@ -345,12 +346,14 @@ func _build_card(box: VBoxContainer) -> void:
 	note.text = "The whole face (the card it is painted on) bigger or smaller on the head, higher or lower. Blender lays it on the head again (about half a minute)."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(note)
-	_card_size = _slider(0.4, 4.0, 0.05, 1.0)
+	_card_size = _slider(0.4, 15.0, 0.05, 1.0)
 	box.add_child(_slider_row("Face size", _card_size, func(_v: float) -> void: pass, "%.2fx"))
 	_card_up = _slider(-0.08, 0.08, 0.002, 0.0)
 	box.add_child(_slider_row("Face up / down", _card_up, func(_v: float) -> void: pass, "%.3f m"))
+	_card_side = _slider(-0.08, 0.08, 0.002, 0.0)
+	box.add_child(_slider_row("Face left / right", _card_side, func(_v: float) -> void: pass, "%.3f m"))
 	box.add_child(_small_button("Apply the face size (Blender)", func() -> void:
-		if is_equal_approx(_card_size.value, 1.0) and is_zero_approx(_card_up.value):
+		if is_equal_approx(_card_size.value, 1.0) and is_zero_approx(_card_up.value) and is_zero_approx(_card_side.value):
 			_say("Move Face size or Face up / down first.")
 			return
 		_rerig()))
@@ -1090,8 +1093,9 @@ func _save_rig() -> bool:
 		balls.append({"bone": o["bone"], "at": [at.x, at.y, at.z], "radius": o["radius"]})
 	var out: Dictionary = {"joints": moved, "weights": "keep" if _weights_pick.selected == 1 else "auto", "owners": balls,
 		"hair_locks": _hair_locks.button_pressed}
-	if _card_size != null and (not is_equal_approx(_card_size.value, 1.0) or not is_zero_approx(_card_up.value)):
-		out["face_card"] = {"scale": _card_size.value, "up": _card_up.value}  # (used once by the re-rig)
+	if _card_size != null and (not is_equal_approx(_card_size.value, 1.0) or not is_zero_approx(_card_up.value)
+			or not is_zero_approx(_card_side.value)):
+		out["face_card"] = {"scale": _card_size.value, "up": _card_up.value, "side": _card_side.value}  # (used once by the re-rig)
 	var folder: String = ProjectSettings.globalize_path("res://art_source/characters/%s" % String(selected.id))
 	DirAccess.make_dir_recursive_absolute(folder)
 	var file := FileAccess.open(folder.path_join("rig_fix.json"), FileAccess.WRITE)
@@ -1133,6 +1137,7 @@ func _rerig_finished() -> void:
 	if _card_size != null:  # (the card is now that size: the sliders start again from it)
 		_card_size.value = 1.0
 		_card_up.value = 0.0
+		_card_side.value = 0.0
 	for d: CastCharacterData in cast:
 		if String(d.id) == _rerig_id and FileAccess.get_modified_time(ProjectSettings.globalize_path(d.model.resource_path)) == _rerig_model_time:
 			_say("The re-rig of %s failed (the model did not change). Run it in a terminal to see why:\nblender -b --factory-startup --python tools/blender/rerig_character.py -- %s" % [_rerig_id, _rerig_id])
