@@ -168,6 +168,9 @@ func run(on: Places, to_folder: String) -> void:
 			await _view(farm, at, 0.07, 0)
 			await _wait(1.0)
 			await _shot("pond_mid")
+			await _view(farm, at + Vector3(1.6, 0, -1.0), 0.018, 0)  # (the blossoms close)
+			await _wait(1.0)
+			await _shot("pond_blossoms")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--house"):  # (D179: the farmhouse close, its surfaces)

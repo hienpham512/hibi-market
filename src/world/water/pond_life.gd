@@ -92,7 +92,7 @@ func _gather_plants(model: Node3D, water_y: float) -> void:
 			_plants.append([mi, mi.transform, Vector3(box.get_center().x, box.position.y, box.get_center().z), 2, rng.randf() * TAU])
 		else:
 			var key: String = ""
-			for prefix: String in ["StandingLeaf", "LeafStalk", "Bud", "Lotus", "Scroll", "FunnelStalk", "Funnel"]:
+			for prefix: String in ["StandingLeaf", "LeafStalk", "Bud", "Lotus", "Scroll", "FunnelStalk", "Funnel", "SeedStalk", "SeedHead", "SeedHole"]:
 				if nm.begins_with(prefix):
 					var rest: String = nm.substr(prefix.length())
 					var digits: String = ""
@@ -102,7 +102,7 @@ func _gather_plants(model: Node3D, water_y: float) -> void:
 						else:
 							break
 					if not digits.is_empty():
-						key = ("Leaf" if prefix in ["StandingLeaf", "LeafStalk"] else ("Funnel" if prefix.begins_with("Funnel") else prefix)) + digits
+						key = ("Leaf" if prefix in ["StandingLeaf", "LeafStalk"] else ("Funnel" if prefix.begins_with("Funnel") else ("Seed" if prefix.begins_with("Seed") else prefix))) + digits
 					break
 			if key.is_empty():
 				continue

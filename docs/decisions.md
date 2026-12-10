@@ -2484,3 +2484,24 @@ parts; focus only on what we need".
   `--factories`) skips the general farm tour. The pond run goes straight to the pond, and the place switch is hidden
   in every capture.
 - Screenshot (local only): `docs/screenshots/realistic/pond_lotus_detail.jpg`.
+
+## D183 — The lotus after the owner's reference; no stalk through a floating leaf (10 Dec)
+The owner: "the lotus blossom doesn't look realistic"; "many lotus stalks grow through the leaves on the water"; and a
+lotus reference, "the lotus should all look like this". The reference is saved uncommitted in
+`art_source/ref/mood/d181/lotus_ref.png`, taken as a mood, never copied.
+- **Leaves:** round with no notch (that is a water lily's; a lotus leaf has its stalk under its middle).
+  - 16 float flat on the water.
+  - 7 are raised high (0.35–0.85 m) on tall curving stalks, tilted every way, their rims ruffled, a fresh light
+    green.
+- **Curving stalks** (`curved_stalk`): a cubic curve bowed sideways, a little thicker at the water, under every
+  raised leaf, flower, bud and seed head.
+- **Flowers:**
+  - A bowl of broad petals drawing to a point, in three whorls (7, 6, 5): the inner near upright, the outer opening
+    wider.
+  - A saturated pink, paler at the base, with fine veins.
+  - The flat-topped seed head ringed by a fluffy collar of 60 stamens.
+  - Each its own size and stage (opening, half, open, fading), one floating low on the water.
+  - Pointed teardrop buds, and green seed heads nodding on their stalks.
+- **Clearance:** every standing thing is placed only where its stalk clears every floating leaf (and the other
+  standing things), so no stalk passes through a pad.
+- Screenshot (local only): `docs/screenshots/realistic/lotus_v3.jpg`.
