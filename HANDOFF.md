@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D240; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D241; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 255 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -52,6 +52,8 @@
 > - **D240:** `tools/smoke_play.sh` plays ~45 s and fails on any error (run after `tools/run_tests.sh`). Fixed the
 >   market's lighting asking for the clock while off the tree. Frame times swing with the Mac's load (9 to 92 slow
 >   frames in identical runs): judge stutter on a quiet Mac or the Windows PC.
+> - **D241:** staff play-tested (a seller restocks, Geta delivers, wages at midnight): works. The report says
+>   "Tomorrow", "Profit of the day", "Same as yesterday".
 > - **Play-tested:** a stocked stall sells by itself (7 customers in 100 s, 3 buying several goods); renting land
 >   and clearing an obstacle work.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
