@@ -1271,7 +1271,18 @@ func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
 				func() -> void: _feed_animal(p, id, -1), have > 0, "×%d" % have, &"default")
 		if list.size() < cap:
 			var price: int = MarketRules.next_animal_price(game, id)
-			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, Money.t("%d銭") % price, &"buy"))
+			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, Money.t("%d銭") % price, &"buy")
+		# D210 (the owner: "the cows and chickens need to be upgradable in their own window, like Hibi Town"): the pen's
+		# next size right here, its price, or the level it opens at
+		var step: int = int(game.pen_size.get(id, 0))
+		if step < (spec.expand as Array).size():
+			var e: Array = spec.expand[step]
+			var open_now: bool = game.level >= int(e[1])
+			b.action("star", tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
+				func() -> void:
+					hud.bubble.close()
+					_expand_pen(id),
+				open_now and game.coins >= int(e[0]), (Money.t("%d銭") % int(e[0])) if open_now else (tr("Level %d") % int(e[1])), &"buy", 46.0))
 
 
 func _feed_animal(p: PlaceBase, id: String, index: int) -> void:

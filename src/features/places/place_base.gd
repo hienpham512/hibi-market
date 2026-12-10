@@ -545,22 +545,80 @@ func float_text(at: Vector3, text: String, colour: Color = Color(1.0, 0.92, 0.55
 	t.chain().tween_callback(label.queue_free)
 
 
-## The player's name for the market and the farm on this place's sign (game-flow v3 section 0): a painted wooden sign
-## board with the name, over `at` (the market's old gate, the farm's signpost).
-func show_sign(sign_text: String, at: Node3D, height: float) -> void:
+## The player's name for the market and the farm on this place's sign (game-flow v3 section 0), over `at` (the market's
+## old gate, the farm's signpost). D210 (the owner: "the market's name on the gate should be a design attached to the
+## art, in a Japanese-style font"): a carved wooden signboard (kanban) hung under the beam by two cords: a dark
+## lacquered board in a wooden frame, the name brushed on it in gold (Yuji Syuku, a brush font; other scripts fall back
+## to the body font), readable from both sides.
+const SIGN_FONT: String = "res://assets/fonts/sign/YujiSyuku-Regular.ttf"
+const SIGN_FONT_SIZE: int = 72
+const SIGN_PIXEL: float = 0.0062
+
+
+func show_sign(sign_text: String, at: Node3D, height: float, forward: float = 0.0) -> void:
 	if at == null or not is_instance_valid(at) or sign_text.strip_edges().is_empty():
 		return
-	var label := at.get_node_or_null("NameSign") as Label3D
-	if label == null:
-		label = Label3D.new()
-		label.name = "NameSign"
-		label.font_size = 64
-		label.pixel_size = 0.009
-		label.outline_size = 14
-		label.modulate = Color("fff1d0")
-		label.outline_modulate = Color(0.32, 0.16, 0.08)
-		label.double_sided = true
-		label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-		at.add_child(label)
-	label.text = sign_text
-	label.position = Vector3(0, height, 0)
+	var old: Node = at.get_node_or_null("NameSign")
+	if old != null:
+		old.free()
+	var sign := Node3D.new()
+	sign.name = "NameSign"
+	at.add_child(sign)
+	sign.position = Vector3(0, height, forward)
+	var font: Font = _sign_font()
+	var size: Vector2 = font.get_multiline_string_size(sign_text, HORIZONTAL_ALIGNMENT_CENTER, -1, SIGN_FONT_SIZE)
+	var w: float = size.x * SIGN_PIXEL + 0.5
+	var h: float = size.y * SIGN_PIXEL + 0.34
+	var lacquer: Material = _sign_material("PlankSignLacquer__grain", Color(0.24, 0.15, 0.11))
+	var frame: Material = _sign_material("BeamSignFrame__grain", Color(0.52, 0.36, 0.22))
+	_sign_box(sign, Vector3(w, h, 0.07), Vector3.ZERO, lacquer)
+	for sy: float in [-1.0, 1.0]:
+		_sign_box(sign, Vector3(w + 0.14, 0.09, 0.11), Vector3(0, sy * (h / 2.0 + 0.02), 0), frame)
+	for sx: float in [-1.0, 1.0]:
+		_sign_box(sign, Vector3(0.09, h + 0.14, 0.11), Vector3(sx * (w / 2.0 + 0.02), 0, 0), frame)
+		_sign_box(sign, Vector3(0.025, 0.45, 0.025), Vector3(sx * (w / 2.0 - 0.15), h / 2.0 + 0.27, 0), _sign_material("RopeSign", Color(0.70, 0.56, 0.36)))
+	for side: float in [1.0, -1.0]:  # (brushed in gold on both faces)
+		var label := Label3D.new()
+		label.text = sign_text
+		label.font = font
+		label.font_size = SIGN_FONT_SIZE
+		label.pixel_size = SIGN_PIXEL
+		label.modulate = Color(0.98, 0.84, 0.50)
+		label.outline_size = 0
+		label.shaded = false
+		label.double_sided = false
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.position = Vector3(0, 0, side * 0.04)
+		label.rotation.y = 0.0 if side > 0 else PI
+		sign.add_child(label)
+
+
+static var _font_cache: Font = null
+
+
+static func _sign_font() -> Font:
+	if _font_cache == null:
+		var f := load(SIGN_FONT) as FontFile
+		var body := load("res://assets/fonts/ui/nunito.ttf") as FontFile
+		var v := FontVariation.new()
+		v.base_font = f
+		if body != null:
+			v.fallbacks = [body]
+		_font_cache = v
+	return _font_cache
+
+
+func _sign_material(name_with_look: String, colour: Color) -> Material:
+	var src := StandardMaterial3D.new()
+	src.albedo_color = colour
+	return ToonMaterials.material_for(ToonMaterials.parse(name_with_look), src)
+
+
+func _sign_box(parent: Node3D, size: Vector3, at: Vector3, mat: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mi.mesh = box
+	mi.material_override = mat
+	mi.position = at
+	parent.add_child(mi)

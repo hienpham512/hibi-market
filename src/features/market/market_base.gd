@@ -165,4 +165,4 @@ func show_name(town_name: String) -> void:
 	for uid: String in world.grid.pieces:
 		if (world.grid.pieces[uid].data as BuildPieceData).id == &"ruin_gate":
 			var t: String = Extras.title(game) if game != null else ""  # (the best title earned, under the name: D93)
-			show_sign(NameScreen.sign_texts(town_name)[0] + ("\n" + tr(t) if not t.is_empty() else ""), world.nodes.get(uid) as Node3D, 4.3)
+			show_sign(NameScreen.sign_texts(town_name)[0] + ("\n" + tr(t) if not t.is_empty() else ""), world.nodes.get(uid) as Node3D, 2.75, 0.32)  # (D210: hung in front of the gate's lintel)

@@ -11,6 +11,8 @@ extends Node3D
 ##   - the smokehouse's kiln (Kiln*) glows, thick smoke rising from its top;
 ##   - the sushi bench: its banner sways (BannerPole*).
 ## Idle, everything stands still and the smoke, steam and glow die away. A view only: it reads the game's queues.
+## D210 (the owner: "add animation when the factories are working, like Hay Day"): while working, the whole building also
+## breathes in a steady beat (a soft squash and stretch from its base), easing in and out when work starts and stops.
 
 var game: GameState
 var ws_id: String = ""
@@ -22,10 +24,13 @@ var _lights: Array[OmniLight3D] = []
 var _working: bool = false
 var _time: float = 0.0
 var _check: float = 0.0
+var _rest_scale: Vector3 = Vector3.ONE
+var _beat: float = 0.0  # (0 idle .. 1 working: the squash eases in and out)
 
 
 func setup(model: Node3D, state: GameState, id: String) -> void:
 	_model = model
+	_rest_scale = model.scale
 	game = state
 	ws_id = id
 	var rules: Dictionary = {
@@ -173,6 +178,10 @@ func _process(delta: float) -> void:
 	for l: OmniLight3D in _lights:
 		var target: float = (0.9 + 0.35 * sin(_time * 13.0) * sin(_time * 7.3)) if _working else 0.0
 		l.light_energy = lerpf(l.light_energy, target, minf(1.0, delta * 6.0))
+	_beat = move_toward(_beat, 1.0 if _working else 0.0, delta * 2.0)
+	if _model != null and is_instance_valid(_model):
+		var w: float = sin(_time * 5.2) * _beat  # (about one beat a second and a bit)
+		_model.scale = _rest_scale * Vector3(1.0 + 0.018 * w, 1.0 - 0.03 * w, 1.0 + 0.018 * w)
 	if not _working:
 		return
 	for part: Array in _parts:

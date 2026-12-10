@@ -2933,3 +2933,19 @@ textures (D179–D180). What was left was flat cards:
 - **Farm banners:** no signboard over the farm's roofs and no banner pole. The market keeps its shop signs.
 - **Place buttons:** buttons that only work in one place show only there (`GameHud.ONLY_IN`: the Tools on the farm).
 - **Markers:** the floating icons over fields and buildings stay fixed-size and are a third smaller.
+
+## D210 — The owner's list, part 2: pen upgrades, working beat, gate sign, market fish (10 Dec)
+
+- **Pen upgrades** (the owner: "upgrade the cows and chickens in their own window, like Hibi Town"): the coop's and
+  barn's window offers the next size (→ 6 / 9 hens, → 4 / 6 cows) with its price, or the level it opens at. It uses
+  the same request as the shop window's card.
+- **Working beat** (like Hay Day): while a workshop works, the whole building breathes in a steady soft squash and
+  stretch from its base (about one beat a second), easing in and out, on top of its moving parts, steam, smoke and
+  glow (D190).
+- **The market's name** (the owner: "a design attached to the art, in a Japanese-style font"): a carved signboard
+  hung by cords in front of the gate's lintel, under its roof. It is a dark lacquered board in a wooden frame with
+  the name and status brushed in gold, in Yuji Syuku (Google Fonts, OFL, `assets/fonts/sign/`), with Nunito as the
+  fallback for other scripts. Readable from both sides.
+- **Fish in the market's river and lake:** 90 koi (was 40), 1.4–2.4× as big, swimming 12–28 cm under the surface
+  within 9 m of a bank, where the camera sees them through the clear water. They used to sit deep and spread over
+  the open sea.

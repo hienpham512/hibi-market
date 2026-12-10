@@ -17,7 +17,7 @@ const KOI_SHADER: Shader = preload("res://src/world/water/koi_swim.gdshader")
 
 var terrain: WorldTerrain
 var water_level: float = -0.75
-var fish_count: int = 40
+var fish_count: int = 90  # (D210, the owner: "there should be fish in the market's rivers and lake": more, nearer)
 var lotus_count: int = 28
 var weed_count: int = 120
 var duck_count: int = 10
@@ -42,7 +42,7 @@ func _ready() -> void:
 	var weed_n: int = 0
 	var fish_n: int = 0
 	var duck_n: int = 0
-	for attempt: int in 40000:
+	for attempt: int in 90000:
 		if lotus_n >= lotus_count and weed_n >= weed_count and fish_n >= fish_count and duck_n >= duck_count:
 			break
 		var x: float = x0 + rng.randf() * terrain.size.x
@@ -58,8 +58,9 @@ func _ready() -> void:
 		elif weed_n < weed_count and depth > 0.3 and depth < 1.6:
 			_place_plant(WEEDS[weed_n % WEEDS.size()], Vector3(x, terrain.height(x, z), z), rng.randf_range(0.8, 1.6), rng)
 			weed_n += 1
-		elif fish_n < fish_count and depth > 0.8 and _deep_around(x, z, 2.0, 0.55):
-			_add_swimmer(KOI[fish_n % KOI.size()], Vector3(x, water_level, z), rng.randf_range(1.5, 3.0), rng, -rng.randf_range(0.25, 0.5), false)
+		elif fish_n < fish_count and depth > 0.45 and _deep_around(x, z, 1.4, 0.3) and _near_shore(x, z, 9.0):
+			# (D210: where the camera looks, by the banks, just under the surface: seen through the clear water)
+			_add_swimmer(KOI[fish_n % KOI.size()], Vector3(x, water_level, z), rng.randf_range(1.2, 2.6), rng, -rng.randf_range(0.12, 0.28), false)
 			fish_spots.append(Vector3(x, water_level, z))
 			fish_n += 1
 		elif duck_n < duck_count and depth > 0.3 and _near_shore(x, z, 4.0) and _deep_around(x, z, 2.5, 0.2):
@@ -111,7 +112,7 @@ func _add_swimmer(path: String, anchor: Vector3, radius: float, rng: RandomNumbe
 		return
 	var f: Node3D = scene.instantiate()
 	add_child(f)
-	f.scale = Vector3.ONE * (rng.randf_range(0.85, 1.15) if is_duck else rng.randf_range(0.8, 1.5))
+	f.scale = Vector3.ONE * (rng.randf_range(0.85, 1.15) if is_duck else rng.randf_range(1.4, 2.4))  # (koi a bit bigger: D210)
 	if is_duck:
 		ToonMaterials.apply(f)
 	else:
