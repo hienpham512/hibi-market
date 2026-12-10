@@ -855,8 +855,8 @@ msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 msgid "Each one eats %s and gives %s every %s."
 msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "물가를 열면 농장에 낚시터가 생기고 (은어, 재첩과 잉어, 김과 도미), 시장에서는 강의 부두와 배 노점, 바다의 항구와 상선을 쓸 수 있어요."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
 
 msgid "East hill"
 msgstr "동쪽 언덕"
@@ -2037,6 +2037,9 @@ msgstr "비 올 때만"
 msgid "Open"
 msgstr "열림"
 
+msgid "Open %s first (Waters)"
+msgstr "먼저 %s을(를) 여세요 (물가)"
+
 msgid "Open Staff"
 msgstr "직원 열기"
 
@@ -2267,6 +2270,9 @@ msgstr "마을 분위기를 220까지"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "마을 분위기를 450까지"
+
+msgid "Raise:"
+msgstr "키울 물고기:"
 
 msgid "Rare"
 msgstr "희귀"
@@ -3353,6 +3359,9 @@ msgstr "전"
 
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
+
+msgid "grow soybeans in the fields."
+msgstr "밭에서 콩을 키우세요."
 
 msgid "home for %d residents"
 msgstr "주민 %d명이 사는 집"

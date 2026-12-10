@@ -78,6 +78,10 @@ var traps: Dictionary = {}                 # fishing spot -> {water, ready: UTC}
 var books_claimed: Dictionary = {}         # "recipes:half" -> true (Books, D98)
 var pets: Dictionary = {}                  # the farm cat and dog (D97): id -> {petted: UTC, gift_day, hearts}
 var pen_size: Dictionary = {}
+## D242: what the fish pond raises from now on (MarketRules.POND_FISH), and each fed fish's kind (slot index as
+## text -> fish).
+var pond_fish: String = "ayu"
+var pond_raising: Dictionary = {}
 var animals_bought: Dictionary = {}
 var chapter: int = 1                  # the story's chapter (StoryChapter.number)
 var market_pieces: Array = []         # the market's placed pieces (D75): {uid, id, x, z, turn, bp, paid}
@@ -363,7 +367,7 @@ func to_dict() -> Dictionary:
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
-		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
+		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
@@ -437,6 +441,8 @@ func from_dict(d: Dictionary) -> void:
 			list.append(int(v))
 		animals[String(pen)] = list
 	pen_size = _ints(d.get("pen_size", {}))
+	pond_fish = String(d.get("pond_fish", "ayu"))
+	pond_raising = (d.get("pond_raising", {}) as Dictionary).duplicate()
 	daily = d.get("daily", {})
 	pets = d.get("pets", {})
 	books_claimed = d.get("books_claimed", {})

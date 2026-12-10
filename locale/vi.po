@@ -855,8 +855,8 @@ msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang t
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "Mỗi vùng nước mở một chỗ câu ở trang trại (cá ayu; nghêu và cá chép; rong nori và cá tráp) và ở chợ là bến và quầy thuyền của sông, cảng và tàu buôn của biển."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ có cá chép và nghêu shijimi, biển có rong nori và cá tráp. Sông còn mở bến tàu của chợ và sạp thuyền đèn lồng, biển mở khu đất cảng."
 
 msgid "East hill"
 msgstr "Đồi phía đông"
@@ -2037,6 +2037,9 @@ msgstr "Chỉ khi trời mưa"
 msgid "Open"
 msgstr "Đã mở"
 
+msgid "Open %s first (Waters)"
+msgstr "Hãy mở %s trước (Vùng nước)"
+
 msgid "Open Staff"
 msgstr "Mở Nhân viên"
 
@@ -2267,6 +2270,9 @@ msgstr "Nâng không khí thị trấn lên 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "Nâng không khí thị trấn lên 450"
+
+msgid "Raise:"
+msgstr "Nuôi:"
 
 msgid "Rare"
 msgstr "Hiếm"
@@ -3353,6 +3359,9 @@ msgstr "xu"
 
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."
+
+msgid "grow soybeans in the fields."
+msgstr "hãy trồng đậu nành ngoài ruộng."
 
 msgid "home for %d residents"
 msgstr "nhà cho %d cư dân"

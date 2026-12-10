@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## Phase 7 (D92): the waters open in order, at their level, for coins; fishing spots give their water's catch and
-## rest; piers and boat stalls need the river, the port the sea; orders ask for fish once its water is open.
+## rest; piers and boat stalls need the river, the port the sea; orders ask for fish the pond can raise (D242).
 
 var clock: FixedUtcClock
 var game: GameState
@@ -49,6 +49,8 @@ func test_fishing() -> void:
 	assert_eq(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).error, &"not_ready", "the spot rests")
 	clock.time += int(MarketRules.FISH_SECONDS["river"])
 	assert_true(_ask(&"fish", {"spot": "fishing:1", "water": "river"}).accepted, "then bites again")
+	assert_false(OrderRules.can_make(game, game.items[&"ayu"]), "orders wait for the fish pond (D242)")
+	game.farm_built["fish_pond"] = true
 	assert_true(OrderRules.can_make(game, game.items[&"ayu"]), "orders may ask for ayu")
 	assert_false(OrderRules.can_make(game, game.items[&"tai"]), "not for sea bream yet")
 	_teardown()

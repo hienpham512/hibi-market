@@ -855,8 +855,8 @@ msgstr "Jede neue Stufe schaltet neue Pflanzen, Läden und Dekorationen frei."
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Jedes frisst %s und gibt %s, alle %s."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "Jedes Gewässer öffnet seinen Angelplatz am Hof (Ayu; Muscheln und Karpfen; Nori und Seebrasse) und am Markt die Stege und Bootsstände des Flusses, den Hafen und das Handelsschiff des Meeres."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "Jedes Gewässer lässt den Fischteich seine Fische züchten: der See Karpfen und Shijimi-Muscheln, das Meer Nori und Meerbrasse. Der Fluss öffnet auch die Stege des Markts und den Laternenboot-Stand, das Meer das Land am Hafen."
 
 msgid "East hill"
 msgstr "Osthügel"
@@ -2037,6 +2037,9 @@ msgstr "Nur wenn es regnet"
 msgid "Open"
 msgstr "Offen"
 
+msgid "Open %s first (Waters)"
+msgstr "Erst %s öffnen (Gewässer)"
+
 msgid "Open Staff"
 msgstr "Personal öffnen"
 
@@ -2267,6 +2270,9 @@ msgstr "Bring die Atmosphäre der Stadt auf 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "Bring die Atmosphäre der Stadt auf 450"
+
+msgid "Raise:"
+msgstr "Züchten:"
 
 msgid "Rare"
 msgstr "Selten"
@@ -3353,6 +3359,9 @@ msgstr "Münzen"
 
 msgid "grow rice in the fields."
 msgstr "baue Reis auf den Feldern an."
+
+msgid "grow soybeans in the fields."
+msgstr "baue Sojabohnen auf den Feldern an."
 
 msgid "home for %d residents"
 msgstr "Zuhause für %d Bewohner"

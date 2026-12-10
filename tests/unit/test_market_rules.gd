@@ -224,3 +224,33 @@ func test_till_plant_harvest_like_hibi_town() -> void:  # (D136)
 	assert_eq(_ask(&"till", {"field": "farm:40", "ordinal": 0}).error, &"already_tilled", "once")
 	assert_true(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "then the seed")
 	game.free()
+
+
+## D242 (the owner: "the pond raises them"): the fish pond raises the fish of each open water, chosen by the player;
+## a fish fed raises the choice of that moment; orders and recipes wait for a fish the pond can raise.
+func test_the_pond_raises_each_open_waters_fish() -> void:
+	_setup()
+	game.farm_built["fish_pond"] = true
+	game.level = 12
+	game.coins = 5000
+	game.add_item(&"soybeans", 10)
+	var nori: ItemData = game.items[&"nori"]
+	var onigiri: ItemData = game.items[&"onigiri"]
+	assert_false(OrderRules.can_make(game, nori), "no nori before the sea is open")
+	assert_false(OrderRules.can_make(game, onigiri), "no onigiri without nori")
+	assert_eq(_ask(&"set_pond_fish", {"fish": "carp"}).error, &"water_closed", "carp waits for the lake")
+	assert_true(_ask(&"feed_animal", {"pen": "fish_pond", "index": 0}).accepted, "ayu by default")
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted and _ask(&"open_water", {"water": "lake"}).accepted, "the lake opens")
+	assert_true(_ask(&"set_pond_fish", {"fish": "carp"}).accepted, "now carp")
+	assert_true(_ask(&"feed_animal", {"pen": "fish_pond", "index": 1}).accepted, "a carp fed")
+	assert_eq(MarketRules.animal_seconds(game, "fish_pond", 1), 900, "a carp takes longer than an ayu")
+	clock.time += 900
+	var r: BackendResult = _ask(&"collect_animal", {"pen": "fish_pond", "index": -1})
+	assert_true(r.accepted, "both collected")
+	assert_eq(int(r.data.items.get("ayu", 0)), 1, "the first still an ayu (fed before the choice)")
+	assert_eq(int(r.data.items.get("carp", 0)), 1, "the second a carp")
+	assert_eq(game.count(&"carp"), 1, "a carp in the storehouse")
+	assert_true(_ask(&"open_water", {"water": "sea"}).accepted, "the sea opens")
+	assert_true(OrderRules.can_make(game, nori) and OrderRules.can_make(game, onigiri), "nori and onigiri, now")
+	var saved: Dictionary = game.to_dict()
+	assert_eq(String(saved.pond_fish), "carp", "the choice is saved")

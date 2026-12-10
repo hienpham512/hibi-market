@@ -3482,3 +3482,28 @@ the clock ran past midnight:
   - the stall's "Same as last market" → "Same as yesterday".
   - All 9 languages filled. The v4 session code (open/close market, "Dawn: the market day is over") no longer runs,
     and its texts were left as they are.
+
+## D242 — The fish pond raises each open water's fish (10 Dec)
+
+Found in play: since D127 (the farm's fishing spots became decoration) nothing gave carp, shijimi clams, nori or sea
+bream.
+- Six recipes couldn't be made (onigiri, norimaki, clam soup, carp kabayaki, smoked carp, tai nigiri), yet orders
+  and the weather tips asked for them.
+- Opening the lake (900) or the sea (2,000) gave nothing but the sea's port land.
+
+The owner chose: "the pond raises them".
+- **What the pond raises** (`MarketRules.POND_FISH`), all fed soybeans:
+  - ayu, always (10 min);
+  - carp and shijimi clams once the lake is open (15 min);
+  - nori and sea bream once the sea is open (20 min).
+- **Choosing:** the pond window has a "Raise:" row, the chosen fish in a gold frame and the locked ones greyed with
+  "Open the lake first". The choice is a request (`set_pond_fish`).
+  - Each fish fed raises the choice of that moment (`GameState.pond_raising`, slot → fish). Collecting gives each
+    its own fish. The choice and the slots are saved.
+- **Orders and recipes:** `OrderRules.can_make` asks for a fish only once the pond is built and can raise it, and a
+  recipe only once its fish can be raised (onigiri waits for nori).
+- **Smaller fixes:**
+  - The Waters tab's note now says what each water gives (it promised a port and merchant ship that D132 had
+    switched off).
+  - Out of soybeans, the hint says to grow them (it said "make it at the feed mill").
+- **Tests:** `test_the_pond_raises_each_open_waters_fish`; `test_waters` updated (ayu orders need the pond).

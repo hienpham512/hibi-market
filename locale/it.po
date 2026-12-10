@@ -855,8 +855,8 @@ msgstr "Ogni nuovo livello sblocca nuove colture, negozi e decorazioni."
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Ognuno mangia %s e dà %s ogni %s."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "Ogni acqua apre il suo posto di pesca alla fattoria (ayu; vongole e carpa; nori e orata) e, al mercato, i pontili e le bancarelle-barca del fiume, il porto e la nave mercantile del mare."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "Ogni acqua aperta permette allo stagno di allevare i suoi pesci: il lago carpe e vongole shijimi, il mare nori e orata. Il fiume apre anche i pontili del mercato e la bancarella sulla barca delle lanterne, il mare il terreno del porto."
 
 msgid "East hill"
 msgstr "Collina est"
@@ -2037,6 +2037,9 @@ msgstr "Solo quando piove"
 msgid "Open"
 msgstr "Aperto"
 
+msgid "Open %s first (Waters)"
+msgstr "Apri prima %s (Acque)"
+
 msgid "Open Staff"
 msgstr "Apri Personale"
 
@@ -2267,6 +2270,9 @@ msgstr "Porta l'atmosfera della città a 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "Porta l'atmosfera della città a 450"
+
+msgid "Raise:"
+msgstr "Allevare:"
 
 msgid "Rare"
 msgstr "Raro"
@@ -3353,6 +3359,9 @@ msgstr "monete"
 
 msgid "grow rice in the fields."
 msgstr "coltiva riso nei campi."
+
+msgid "grow soybeans in the fields."
+msgstr "coltiva la soia nei campi."
 
 msgid "home for %d residents"
 msgstr "casa per %d abitanti"

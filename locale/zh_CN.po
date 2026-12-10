@@ -855,8 +855,8 @@ msgstr "每升一级都会解锁新作物、商店和装饰。"
 msgid "Each one eats %s and gives %s every %s."
 msgstr "每只吃%s，产出%s（每%s一次）。"
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "每片水域都会在农场开放钓点（香鱼；蚬与鲤鱼；海苔与鲷鱼），在市集开放河的栈桥与船摊，以及海的港口与商船。"
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
 
 msgid "East hill"
 msgstr "东丘"
@@ -2037,6 +2037,9 @@ msgstr "只在下雨时"
 msgid "Open"
 msgstr "已开放"
 
+msgid "Open %s first (Waters)"
+msgstr "请先开放%s（水域）"
+
 msgid "Open Staff"
 msgstr "打开员工"
 
@@ -2267,6 +2270,9 @@ msgstr "将城镇氛围提升到 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "将城镇氛围提升到 450"
+
+msgid "Raise:"
+msgstr "养殖："
 
 msgid "Rare"
 msgstr "稀有"
@@ -3353,6 +3359,9 @@ msgstr "铜钱"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
+
+msgid "grow soybeans in the fields."
+msgstr "去田里种大豆吧。"
 
 msgid "home for %d residents"
 msgstr "可住 %d 位居民"

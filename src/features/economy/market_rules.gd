@@ -52,6 +52,10 @@ const ANIMALS: Dictionary = {
 	"fish_pond": {"feed": "soybeans", "product": "ayu", "seconds": 600, "caps": [3, 5, 7], "expand": [[900, 6], [2000, 9]],
 		"price": 200, "xp": 3},
 }
+## D242 (the owner: "the pond raises them"): what the fish pond can raise, all fed soybeans: fish -> [the water to
+## open first ("" none), seconds]. The player chooses (set_pond_fish); each fish fed raises the choice of that moment.
+const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi": ["lake", 900], "nori": ["sea", 1200],
+	"tai": ["sea", 1200]}
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
 ## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
 const OPEN_PLOTS: int = 13
@@ -84,7 +88,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -984,6 +988,25 @@ static func pen(state: GameState, id: String) -> Array:
 
 
 ## An animal: "hungry", "eating" or "ready".
+## Can the pond raise `fish` now (its water open)?
+static func pond_can_raise(state: GameState, fish: String) -> bool:
+	return POND_FISH.has(fish) and (String(POND_FISH[fish][0]).is_empty() or state.waters_open.has(String(POND_FISH[fish][0])))
+
+
+## What animal i of a pen gives: the pond's fish as it was fed (the current choice while hungry).
+static func animal_product(state: GameState, id: String, i: int) -> String:
+	if id == "fish_pond":
+		return String(state.pond_raising.get(str(i), state.pond_fish))
+	return String(ANIMALS[id].product)
+
+
+## How long animal i of a pen takes (the pond: by its fish).
+static func animal_seconds(state: GameState, id: String, i: int) -> int:
+	if id == "fish_pond":
+		return int(POND_FISH.get(animal_product(state, id, i), POND_FISH.ayu)[1])
+	return int(ANIMALS[id].seconds)
+
+
 static func animal_state(state: GameState, id: String, i: int) -> String:
 	var list: Array = pen(state, id)
 	if i < 0 or i >= list.size() or int(list[i]) == 0:
@@ -996,7 +1019,7 @@ static func animal_progress(state: GameState, id: String, i: int) -> float:
 	var list: Array = pen(state, id)
 	if i < 0 or i >= list.size() or int(list[i]) == 0:
 		return -1.0
-	var secs: int = int(ANIMALS[id].seconds)
+	var secs: int = animal_seconds(state, id, i)
 	return clampf(1.0 - float(int(list[i]) - state.now()) / float(secs), 0.0, 1.0)
 
 
@@ -1016,6 +1039,9 @@ func _feed_animal(r: BackendRequest) -> BackendResult:
 	var spec: Dictionary = ANIMALS[id]
 	var list: Array = pen(game, id)
 	var index: int = int(r.payload.get("index", -1))
+	var fish := String(r.payload.get("fish", game.pond_fish))
+	if id == "fish_pond" and not pond_can_raise(game, fish):
+		return _no(&"water_closed")
 	var fed: int = 0
 	var any_hungry: bool = false
 	for i: int in list.size():
@@ -1025,7 +1051,9 @@ func _feed_animal(r: BackendRequest) -> BackendResult:
 		if game.count(StringName(spec.feed)) <= 0:
 			break
 		game.add_item(StringName(spec.feed), -1)
-		list[i] = game.now() + int(spec.seconds)
+		if id == "fish_pond":
+			game.pond_raising[str(i)] = fish
+		list[i] = game.now() + animal_seconds(game, id, i)
 		fed += 1
 	if not any_hungry:
 		return _no(&"not_hungry")
@@ -1057,16 +1085,30 @@ func _collect_animal(r: BackendRequest) -> BackendResult:
 	if room <= 0:
 		return _no(&"storehouse_full")
 	var n: int = mini(ready.size(), room)
+	var got: Dictionary = {}  # (product -> count: the pond's fish can differ, D242)
 	for k: int in n:
+		var product: String = animal_product(game, id, ready[k])
+		got[product] = int(got.get(product, 0)) + 1
 		list[ready[k]] = 0
-	game.add_item(StringName(spec.product), n)
-	game.add_xp(int(spec.xp) * n)
-	for k: int in n:
+		game.pond_raising.erase(str(ready[k]))
+		game.add_item(StringName(product), 1)
 		game.record(&"collect")
-		game.record(StringName("make_" + String(spec.product)))
+		game.record(StringName("make_" + product))
+	game.add_xp(int(spec.xp) * n)
 	var out := _ok()
-	out.data = {"item": String(spec.product), "count": n}
+	out.data = {"item": String(got.keys()[0]), "count": n, "items": got}
 	return out
+
+
+## D242: the fish the pond raises from now on (each fish fed takes it).
+func _set_pond_fish(r: BackendRequest) -> BackendResult:
+	var fish := String(r.payload.get("fish", ""))
+	if not POND_FISH.has(fish):
+		return _no(&"bad_request")
+	if not pond_can_raise(game, fish):
+		return _no(&"water_closed")
+	game.pond_fish = fish
+	return _ok()
 
 
 ## One more animal (hungry), up to the pen's size; each costs more than the last.

@@ -855,8 +855,8 @@ msgstr "Chaque niveau débloque de nouvelles cultures, boutiques et décorations
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Chacun mange du %s et donne du %s toutes les %s."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "Chaque eau ouvre son coin de pêche à la ferme (ayu ; palourdes et carpe ; nori et dorade) et, au marché, les pontons et étals-bateaux de la rivière, le port et le navire marchand de la mer."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "Chaque eau ouverte permet au bassin d'élever ses poissons : le lac, carpes et palourdes shijimi ; la mer, nori et daurade. La rivière ouvre aussi les pontons du marché et l'étal-bateau à lanternes, la mer le terrain du port."
 
 msgid "East hill"
 msgstr "Colline est"
@@ -2037,6 +2037,9 @@ msgstr "Seulement quand il pleut"
 msgid "Open"
 msgstr "Ouvert"
 
+msgid "Open %s first (Waters)"
+msgstr "Ouvrez d'abord %s (Eaux)"
+
 msgid "Open Staff"
 msgstr "Ouvrir Personnel"
 
@@ -2267,6 +2270,9 @@ msgstr "Porter l'ambiance de la ville à 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "Porter l'ambiance de la ville à 450"
+
+msgid "Raise:"
+msgstr "Élever :"
 
 msgid "Rare"
 msgstr "Rare"
@@ -3353,6 +3359,9 @@ msgstr "pièces"
 
 msgid "grow rice in the fields."
 msgstr "cultivez du riz dans les champs."
+
+msgid "grow soybeans in the fields."
+msgstr "cultivez du soja dans les champs."
 
 msgid "home for %d residents"
 msgstr "logement pour %d habitants"

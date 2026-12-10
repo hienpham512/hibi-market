@@ -855,8 +855,8 @@ msgstr "レベルが上がるたびに新しい作物、店、飾りが開きま
 msgid "Each one eats %s and gives %s every %s."
 msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "水辺を開くと農園に釣り場ができ（鮎、しじみと鯉、海苔と鯛）、市では川の桟橋と舟屋台、海の港と商船が使えます。"
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は鯉としじみ、海は海苔と鯛。川は市場の桟橋と提灯舟の屋台も、海は港の土地も開きます。"
 
 msgid "East hill"
 msgstr "東の丘"
@@ -2037,6 +2037,9 @@ msgstr "雨の日だけ"
 msgid "Open"
 msgstr "開いている"
 
+msgid "Open %s first (Waters)"
+msgstr "先に%sを開きましょう（水辺）"
+
 msgid "Open Staff"
 msgstr "スタッフを開く"
 
@@ -2267,6 +2270,9 @@ msgstr "町の雰囲気を220に"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "町の雰囲気を450に"
+
+msgid "Raise:"
+msgstr "育てる魚："
 
 msgid "Rare"
 msgstr "珍"
@@ -3353,6 +3359,9 @@ msgstr "銭"
 
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
+
+msgid "grow soybeans in the fields."
+msgstr "畑で大豆を育てましょう。"
 
 msgid "home for %d residents"
 msgstr "%d人が住める家"

@@ -855,8 +855,8 @@ msgstr "Каждый новый уровень открывает новые к�
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Каждый ест %s и даёт %s каждые %s."
 
-msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
-msgstr "Каждая вода открывает место для рыбалки на ферме (аю; моллюски и карп; нори и морской лещ), а на рынке — причалы и лодки-лавки реки, порт и торговое судно моря."
+msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
+msgstr "Каждый открытый водоём позволяет пруду разводить его рыбу: озеро — карпов и моллюсков сидзими, море — нори и морского леща. Река также открывает причалы рынка и лавку на лодке с фонарями, море — землю у порта."
 
 msgid "East hill"
 msgstr "Восточный холм"
@@ -2037,6 +2037,9 @@ msgstr "Только в дождь"
 msgid "Open"
 msgstr "Открыто"
 
+msgid "Open %s first (Waters)"
+msgstr "Сначала откройте: %s (Воды)"
+
 msgid "Open Staff"
 msgstr "Открыть персонал"
 
@@ -2267,6 +2270,9 @@ msgstr "Поднимите атмосферу города до 220"
 
 msgid "Raise the town's atmosphere to 450"
 msgstr "Поднимите атмосферу города до 450"
+
+msgid "Raise:"
+msgstr "Разводить:"
 
 msgid "Rare"
 msgstr "Редкий"
@@ -3353,6 +3359,9 @@ msgstr "монет"
 
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
+
+msgid "grow soybeans in the fields."
+msgstr "вырастите сою на полях."
 
 msgid "home for %d residents"
 msgstr "дом на %d жителей"

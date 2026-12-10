@@ -1462,7 +1462,7 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 		hungry += 1 if st == "hungry" else 0
 		ready += 1 if st == "ready" else 0
 	var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
-	var product: ItemData = game.items.get(StringName(String(spec.product))) as ItemData
+	var product: ItemData = game.items.get(StringName(MarketRules.animal_product(game, id, -1))) as ItemData
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 14)
 	head.add_child(Icons.amount(String(FARM_ICONS[id]), "%d/%d" % [list.size(), cap], 26.0, UiPanel.TEXT))
@@ -1481,6 +1481,8 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 	collect.pressed.connect(func() -> void: _collect_animal(p, id, -1))
 	head.add_child(collect)
 	w.row(head)
+	if id == "fish_pond":
+		w.row(_pond_choice())
 	var places := HBoxContainer.new()  # (a place for each animal the pen holds: its state and time; the next free one: buy)
 	places.add_theme_constant_override(&"separation", 8)
 	for i: int in cap:
@@ -1506,12 +1508,12 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 				pic.texture = Icons.best(String(spec.feed))
 				words = tr("Hungry")
 			elif st == "ready":
-				pic.texture = Icons.best(String(spec.product))
+				pic.texture = Icons.best(MarketRules.animal_product(game, id, i))
 				words = tr("Ready")
 			else:
-				pic.texture = Icons.best(String(spec.product))
+				pic.texture = Icons.best(MarketRules.animal_product(game, id, i))
 				pic.modulate = Color(1, 1, 1, 0.45)
-				var left: float = (1.0 - MarketRules.animal_progress(game, id, i)) * float(spec.seconds)
+				var left: float = (1.0 - MarketRules.animal_progress(game, id, i)) * float(MarketRules.animal_seconds(game, id, i))
 				words = _time(int(ceil(left)))
 		elif i == list.size():
 			pic.texture = Icons.best("coin")
@@ -1531,7 +1533,45 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 		places.add_child(box)
 	w.row(places)
 	w.note(tr("Each one eats %s and gives %s every %s.") % [tr(feed.display_name) if feed != null else "",
-		tr(product.display_name) if product != null else "", _time(int(spec.seconds))])
+		tr(product.display_name) if product != null else "", _time(MarketRules.animal_seconds(game, id, -1))])
+
+
+## D242: the fish the pond raises (each fish fed from now on): ayu always, the lake's and the sea's once open.
+func _pond_choice() -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 6)
+	row.add_child(_plain(tr("Raise:"), 11, UiPanel.TEXT))
+	for fish: String in MarketRules.POND_FISH:
+		var item: ItemData = game.items.get(StringName(fish)) as ItemData
+		var water := String(MarketRules.POND_FISH[fish][0])
+		var can: bool = MarketRules.pond_can_raise(game, fish)
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_pressed = game.pond_fish == fish
+		b.icon = Icons.best(fish)
+		b.expand_icon = true
+		b.custom_minimum_size = Vector2(44, 40)
+		b.disabled = not can
+		b.modulate = Color(1, 1, 1, 0.4) if not can else (Color.WHITE if game.pond_fish == fish else Color(0.72, 0.72, 0.72))
+		var holder: Control = b
+		if game.pond_fish == fish:  # (the fish being raised: a glowing frame round its button, the picture kept clear)
+			var frame := PanelContainer.new()
+			var glow := StyleBoxFlat.new()
+			glow.bg_color = Color(0, 0, 0, 0)
+			glow.border_color = UiPanel.GLOW
+			glow.set_border_width_all(3)
+			glow.set_corner_radius_all(12)
+			glow.set_content_margin_all(2)
+			frame.add_theme_stylebox_override(&"panel", glow)
+			frame.add_child(b)
+			holder = frame
+		b.tooltip_text = (tr(item.display_name) if item != null else fish) + ("" if can else "  ·  " + tr("Open %s first (Waters)") % tr(String(WATER_NAMES.get(water, water))))
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"set_pond_fish", {"fish": fish})
+			if r.accepted:
+				_sound(&"click"))
+		row.add_child(holder)
+	return row
 
 
 func _fill_pen_upgrade(w: CatalogWindow, id: String) -> void:
@@ -1560,7 +1600,8 @@ func _feed_animal(p: PlaceBase, id: String, index: int) -> void:
 	elif r.error == &"missing_ingredients":
 		var feed: ItemData = game.items.get(StringName(MarketRules.ANIMALS[id].feed)) as ItemData
 		hud.toast(tr("No %s to feed them: %s") % [tr(feed.display_name) if feed != null else "",
-			tr("grow rice in the fields.") if String(MarketRules.ANIMALS[id].feed) == "rice" else tr("make it at the feed mill.")])
+			tr("grow rice in the fields.") if String(MarketRules.ANIMALS[id].feed) == "rice" else (tr("grow soybeans in the fields.")
+				if feed != null and feed.kind == ItemData.Kind.CROP else tr("make it at the feed mill."))])
 
 
 func _collect_animal(p: PlaceBase, id: String, index: int) -> void:
@@ -1572,7 +1613,9 @@ func _collect_animal(p: PlaceBase, id: String, index: int) -> void:
 		p.float_text(at + Vector3(0, 1.2, 0), "+%d" % int(r.data.count), Color("fff1d6"))
 		var cam: Camera3D = p.get_viewport().get_camera_3d()
 		if cam != null:
-			hud.fly(String(r.data.item), cam.unproject_position(at), "storehouse", int(r.data.count))
+			var got: Dictionary = r.data.get("items", {String(r.data.item): int(r.data.count)})
+			for item_id: Variant in got:  # (the pond's fish can differ: each kind flies, D242)
+				hud.fly(String(item_id), cam.unproject_position(at), "storehouse", int(got[item_id]))
 
 
 func _buy_animal(id: String) -> void:
@@ -2905,7 +2948,7 @@ func _process(delta: float) -> void:
 					if c == null:
 						continue
 					var st: String = MarketRules.animal_state(game, id, i)
-					var icon: String = String(MarketRules.ANIMALS[id].product) if st == "ready" else (String(MarketRules.ANIMALS[id].feed) if st == "hungry" else "")
+					var icon: String = MarketRules.animal_product(game, id, i) if st == "ready" else (String(MarketRules.ANIMALS[id].feed) if st == "hungry" else "")
 					_marker(c, icon, 1.4 if id == "cow_barn" else 0.9, "", false, st == "ready")
 					var mark: Sprite3D = _labels.get(c) as Sprite3D
 					if mark != null and mark.visible:
@@ -5091,7 +5134,7 @@ func _store_waters(w: CatalogWindow) -> void:
 		var which := water
 		w.card(_catch_icon(water), tr(String(WATER_NAMES[water])), sub, not open and ready and game.level >= int(spec[0]) and game.coins >= int(spec[1]),
 			func() -> void: _open_water(which), Color("8fd694") if open else Color("ffd27a"))
-	w.note(tr("Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."))
+	w.note(tr("Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."))
 
 
 func _open_water(water: String) -> void:

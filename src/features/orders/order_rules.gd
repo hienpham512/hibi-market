@@ -57,8 +57,8 @@ static func families_built(game: GameState) -> Array[String]:
 static func can_make(game: GameState, item: ItemData) -> bool:
 	if item.kind == ItemData.Kind.MATERIAL:
 		return false
-	if item.kind == ItemData.Kind.FISH:  # (once its water is open: D92)
-		return game.waters_open.has(String(item.water))
+	if item.kind == ItemData.Kind.FISH:  # (D242: the fish pond raises it, once built and its water open)
+		return game.farm_built.has("fish_pond") and MarketRules.pond_can_raise(game, String(item.id))
 	if item.kind == ItemData.Kind.CROP:
 		return item.unlock_level <= game.level
 	if item.kind == ItemData.Kind.FRUIT:  # (only once a tree of it grows in the orchard)
@@ -68,9 +68,18 @@ static func can_make(game: GameState, item: ItemData) -> bool:
 				return true
 		return false
 	for recipe: RecipeData in game.recipes.values():
-		if recipe.output == item.id and recipe.unlock_level <= game.level:
+		if recipe.output == item.id and recipe.unlock_level <= game.level and _fish_in_reach(game, recipe):
 			return true
 	return false
+
+
+## D242: a recipe's fish can be raised by the pond (onigiri waits for nori, from the sea).
+static func _fish_in_reach(game: GameState, recipe: RecipeData) -> bool:
+	for id: Variant in recipe.inputs:
+		var input: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if input != null and input.kind == ItemData.Kind.FISH and not can_make(game, input):
+			return false
+	return true
 
 
 ## The goods an order may ask for now: made at this level and sold by a stall that is built.
