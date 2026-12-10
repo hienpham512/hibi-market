@@ -2631,3 +2631,8 @@ already (it differs now, and that is the main cause of the different face render
 - **Sunflowers** (D193, same bed): a sturdy stem with big heart leaves drooping from it; a head facing out and a
   little up, with 70 seeds in the golden-angle spiral (darkest at the heart), green bracts, and two rings of pointed
   petals in mixed yellows; each flower its own size and tilt.
+- (D192, after the run) The head's range is widened to 0.5–2.5× so no head is held back: 15 characters were
+  re-run. Every person's head is now exactly 0.42 m; only the three kept on purpose (bakeneko, komainu, kappa) keep
+  their own.
+- The cast test was re-rendered (local only: `docs/screenshots/cast_regen/`): the faces render alike on everyone. In
+  the line-up shot, the cast test scene's willow (twice as big since D163) stands in front of the front row.

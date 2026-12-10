@@ -54,7 +54,7 @@ HEAD_LIMIT = 0.15  # the head bone may scale the head by at most this much eithe
 # the different face renders)": every person's head the same height in the world, whatever their class (the class
 # keeps the body's height); the helpers and animals keep their class proportions.
 SAME_HEAD_M = 0.42  # (the chibi cast: their own big heads, now one size for all)
-SAME_HEAD_LIMIT = (0.7, 1.4)
+SAME_HEAD_LIMIT = (0.5, 2.5)  # (wide enough that every head comes out the same size)
 NOT_PEOPLE = ("helper", "pet", "animal")
 # D192, the owner: "don't worry about triangles, you can increase them to 100,000-500,000": no reduction below the raw
 # model, then smoothed by subdivision (after the weights, so the skin follows) at export.
