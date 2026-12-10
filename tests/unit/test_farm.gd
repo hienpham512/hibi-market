@@ -31,7 +31,7 @@ func test_farm_layout_is_the_big_farm() -> void:
 		"the workshops, the feed mill, the coop, the barn and the fish pond (game-flow.md 3, D97, D127)")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.all_plots(),
 		"the big field: the open plots and the land to buy")
-	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 4, "four rice paddies by the stream")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 8, "four rice paddies by the stream, four more to buy (D228)")
 	assert_true(layout.walk_points.size() > 20, "the farm's paths")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.WHEEL).size(), 1, "the water wheel on the stream")
 
@@ -42,7 +42,7 @@ func test_farm_hands_have_their_rounds() -> void:
 	var life := FarmLife.new()
 	life.farm = farm
 	assert_eq(life.spots_for("fields").size(), MarketRules.all_plots(), "Hiro tends every plot of the field")
-	assert_eq(life.spots_for("paddies").size(), 8, "Ume works the paddies from both ends")
+	assert_eq(life.spots_for("paddies").size(), 16, "Ume works the paddies from both ends (eight paddies: D228)")
 	assert_eq(life.spots_for("workshops").size(), 12, "Tama goes between the farm's buildings (and her store)")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
 	var spots: Array[Dictionary] = life.spots_for("workshops")

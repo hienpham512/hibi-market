@@ -504,6 +504,9 @@ msgstr "Купить"
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
+msgid "Buy and flood the paddies"
+msgstr "Купить и залить рисовые поля"
+
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
 
@@ -1503,6 +1506,9 @@ msgstr "Купчая на землю"
 msgid "Land for rent"
 msgstr "Земля в аренду"
 
+msgid "Land for sale"
+msgstr "Земля на продажу"
+
 msgid "Language"
 msgstr "Язык"
 
@@ -1826,6 +1832,9 @@ msgstr "Новолуние"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
+
+msgid "New rice paddies: %d more!"
+msgstr "Новые рисовые поля: ещё %d!"
 
 msgid "New tasks every day."
 msgstr "Новые задания каждый день."
@@ -2306,6 +2315,12 @@ msgstr "Продолжить"
 
 msgid "Rice"
 msgstr "Рис"
+
+msgid "Rice paddies for sale"
+msgstr "Рисовые поля на продажу"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "Рисовые поля на продажу: ещё %d"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Правый щелчок или Esc — освободить руку."

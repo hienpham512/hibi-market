@@ -504,6 +504,9 @@ msgstr "Comprar"
 msgid "Buy and clear the land"
 msgstr "Comprar y desbrozar"
 
+msgid "Buy and flood the paddies"
+msgstr "Comprar e inundar los arrozales"
+
 msgid "Buy it in the shop first."
 msgstr "Cómpralo primero en la tienda."
 
@@ -1503,6 +1506,9 @@ msgstr "Escritura"
 msgid "Land for rent"
 msgstr "Terreno en alquiler"
 
+msgid "Land for sale"
+msgstr "Terreno en venta"
+
 msgid "Language"
 msgstr "Idioma"
 
@@ -1826,6 +1832,9 @@ msgstr "Luna nueva"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Los nuevos vecinos se mudan solos cuando hay sitio."
+
+msgid "New rice paddies: %d more!"
+msgstr "¡Nuevos arrozales: %d más!"
 
 msgid "New tasks every day."
 msgstr "Tareas nuevas cada día."
@@ -2306,6 +2315,12 @@ msgstr "Reanudar"
 
 msgid "Rice"
 msgstr "Arroz"
+
+msgid "Rice paddies for sale"
+msgstr "Arrozales en venta"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "Arrozales en venta: %d más"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Clic derecho o Esc para vaciar la mano."

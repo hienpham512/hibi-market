@@ -3249,3 +3249,14 @@ order is ready to deliver".
   - each light keeps its lantern as long as that lantern stays among the nearest (no re-sorting as the camera moves);
   - lights fade in and out over a third of a second instead of popping.
   - Every lantern farther away still lights the ground with its warm disc (D125).
+
+## D228 — Rice paddies to buy; 売地 boards on the farm (10 Dec)
+
+The owner: "show the buy-more-land sign for more plots, for rice and for normal plots".
+- **Rice paddies:** four more paddies below the first four, added at the end of the farm's layout (every older piece
+  keeps its index). They are locked and overgrown until bought, two at a time (300 coins at level 3, then 800 at level
+  6: `MarketRules.PADDY_BLOCKS`, `buy_paddy`, `GameState.paddy_land`).
+  - Planting checks the paddy is bought (`paddy_ordinal`). Clicking a locked paddy opens "Rice paddies for sale".
+- **Boards:** a 売地 notice board (the land-rent board's model) stands on the first plot and the first paddy still to
+  buy, with the price brushed on it (or the level it opens at) and "Land for sale" / "Rice paddies for sale" over it.
+  It moves on as land is bought; clicking the plot or the board buys it.

@@ -56,6 +56,10 @@ const ANIMALS: Dictionary = {
 ## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
 const OPEN_PLOTS: int = 13
 const LAND_BLOCKS: Array = [[150, 2, 6], [450, 4, 6], [1000, 6, 5], [1800, 8, 10], [3000, 10, 10]]
+## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
+## level, paddies] opens more.
+const PADDIES_OPEN: int = 4
+const PADDY_BLOCKS: Array = [[300, 3, 2], [800, 6, 2]]
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440
@@ -83,7 +87,7 @@ func register(backend: LocalBackend) -> void:
 			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
-			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
+			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
 			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
@@ -117,6 +121,8 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
 		return _no(&"land_not_bought")
+	if r.payload.has("paddy_ordinal") and not paddy_open(game, int(r.payload.paddy_ordinal)):
+		return _no(&"land_not_bought")  # (D228)
 	if not crop.paddy and game.untilled.has(field):  # (bare soil after a harvest: the hoe first, like Hibi Town: D136)
 		return _no(&"not_tilled")
 	if int(game.seeds.get(String(crop.id), 0)) <= 0:  # (a seed packet from the farm store, game-flow v3 section 7)
@@ -916,6 +922,30 @@ func _buy_land(r: BackendRequest) -> BackendResult:
 	game.farm_land += 1
 	game.add_xp(15)
 	return _ok()
+
+
+## D228: the next block of rice paddies.
+func _buy_paddy(r: BackendRequest) -> BackendResult:
+	var block: int = int(r.payload.get("block", -1))
+	if block != game.paddy_land or block >= PADDY_BLOCKS.size():
+		return _no(&"bad_request")
+	var cost: int = int(PADDY_BLOCKS[block][0])
+	if game.level < int(PADDY_BLOCKS[block][1]):
+		return _no(&"locked")
+	if game.coins < cost:
+		return _no(&"not_enough_coins")
+	game.coins -= cost
+	game.spend("land", cost)
+	game.paddy_land += 1
+	game.add_xp(15)
+	return _ok()
+
+
+static func paddy_open(state: GameState, ordinal: int) -> bool:
+	var n: int = PADDIES_OPEN
+	for b: int in mini(state.paddy_land, PADDY_BLOCKS.size()):
+		n += int(PADDY_BLOCKS[b][2])
+	return ordinal < n
 
 
 ## The chicken coop or the cow barn, built once.

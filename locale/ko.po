@@ -504,6 +504,9 @@ msgstr "사기"
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
+msgid "Buy and flood the paddies"
+msgstr "논을 사서 물 대기"
+
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
 
@@ -1503,6 +1506,9 @@ msgstr "땅문서"
 msgid "Land for rent"
 msgstr "임대 토지"
 
+msgid "Land for sale"
+msgstr "땅 매물"
+
 msgid "Language"
 msgstr "언어"
 
@@ -1826,6 +1832,9 @@ msgstr "삭(그믐)"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
+
+msgid "New rice paddies: %d more!"
+msgstr "새 논이 %d개 늘었어요!"
 
 msgid "New tasks every day."
 msgstr "매일 새 과제가 있어요."
@@ -2306,6 +2315,12 @@ msgstr "계속하기"
 
 msgid "Rice"
 msgstr "쌀"
+
+msgid "Rice paddies for sale"
+msgstr "논 매물"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "논 매물: %d개 더"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "우클릭이나 Esc로 손을 비워요."

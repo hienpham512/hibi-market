@@ -504,6 +504,9 @@ msgstr "Mua"
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
 
+msgid "Buy and flood the paddies"
+msgstr "Mua và dẫn nước vào ruộng"
+
 msgid "Buy it in the shop first."
 msgstr "Hãy mua ở cửa hàng trước."
 
@@ -1503,6 +1506,9 @@ msgstr "Giấy đất"
 msgid "Land for rent"
 msgstr "Đất cho thuê"
 
+msgid "Land for sale"
+msgstr "Đất bán"
+
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -1826,6 +1832,9 @@ msgstr "Trăng non"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
+
+msgid "New rice paddies: %d more!"
+msgstr "Ruộng lúa mới: thêm %d thửa!"
 
 msgid "New tasks every day."
 msgstr "Ngày nào cũng có việc mới."
@@ -2306,6 +2315,12 @@ msgstr "Tiếp tục"
 
 msgid "Rice"
 msgstr "Lúa gạo"
+
+msgid "Rice paddies for sale"
+msgstr "Ruộng lúa bán"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "Ruộng lúa bán: thêm %d thửa"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Chuột phải hoặc Esc để bỏ đồ trên tay."

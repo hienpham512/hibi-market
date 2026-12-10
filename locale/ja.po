@@ -504,6 +504,9 @@ msgstr "買う"
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
+msgid "Buy and flood the paddies"
+msgstr "田んぼを買って水を張る"
+
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
 
@@ -1503,6 +1506,9 @@ msgstr "土地の証文"
 msgid "Land for rent"
 msgstr "貸地"
 
+msgid "Land for sale"
+msgstr "売地"
+
 msgid "Language"
 msgstr "言語"
 
@@ -1826,6 +1832,9 @@ msgstr "新月"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
+
+msgid "New rice paddies: %d more!"
+msgstr "新しい田んぼが%d枚増えました！"
 
 msgid "New tasks every day."
 msgstr "毎日新しいお題があります。"
@@ -2306,6 +2315,12 @@ msgstr "つづける"
 
 msgid "Rice"
 msgstr "米"
+
+msgid "Rice paddies for sale"
+msgstr "田んぼ売ります"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "田んぼ売ります：あと%d枚"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右クリックかEscで手を空にします。"

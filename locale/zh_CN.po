@@ -504,6 +504,9 @@ msgstr "购买"
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
 
+msgid "Buy and flood the paddies"
+msgstr "买下并灌水成稻田"
+
 msgid "Buy it in the shop first."
 msgstr "请先在商店购买。"
 
@@ -1503,6 +1506,9 @@ msgstr "地契"
 msgid "Land for rent"
 msgstr "土地出租"
 
+msgid "Land for sale"
+msgstr "土地出售"
+
 msgid "Language"
 msgstr "语言"
 
@@ -1826,6 +1832,9 @@ msgstr "新月"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
+
+msgid "New rice paddies: %d more!"
+msgstr "新稻田：又多了%d块！"
 
 msgid "New tasks every day."
 msgstr "每天都有新任务。"
@@ -2306,6 +2315,12 @@ msgstr "继续"
 
 msgid "Rice"
 msgstr "稻米"
+
+msgid "Rice paddies for sale"
+msgstr "稻田出售"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "稻田出售：再%d块"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右键或按 Esc 放下手中物品。"

@@ -897,6 +897,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
 			open_land(p, int(hit.index))
+		elif piece.kind == PlacePiece.Kind.PADDY and not MarketRules.paddy_open(game, paddy_ordinal(p, int(hit.index))):
+			open_paddy_land(p, int(hit.index))  # (D228)
 		elif piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
 			open_field(p, int(hit.index), piece)
 		return
@@ -1041,6 +1043,39 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 
 
 ## A field's place among the big field's plots (0-based, in the layout's order), -1 for a paddy.
+## D228: which paddy this is (0 = the first), -1 if it isn't one.
+func paddy_ordinal(p: PlaceBase, index: int) -> int:
+	var n: int = 0
+	for i: int in p.layout.pieces.size():
+		if p.layout.pieces[i].kind == PlacePiece.Kind.PADDY:
+			if i == index:
+				return n
+			n += 1
+	return -1
+
+
+## D228: a locked rice paddy: buy the next ones.
+func open_paddy_land(p: PlaceBase, index: int) -> void:
+	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera, func(b: ActionBubble) -> void:
+		var block: int = game.paddy_land
+		if block >= MarketRules.PADDY_BLOCKS.size():
+			return
+		var cost: int = int(MarketRules.PADDY_BLOCKS[block][0])
+		var need: int = int(MarketRules.PADDY_BLOCKS[block][1])
+		b.header("rice", tr("Rice paddies for sale: %d more") % int(MarketRules.PADDY_BLOCKS[block][2]))
+		b.action("sickle", tr("Buy and flood the paddies"), func() -> void: _buy_paddy(p, block), game.level >= need and game.coins >= cost,
+			("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy"))
+
+
+func _buy_paddy(p: PlaceBase, block: int) -> void:
+	var r: BackendResult = await ask(&"buy_paddy", {"block": block})
+	if r.accepted:
+		hud.bubble.close()
+		_sound(&"chime")
+		hud.toast(tr("New rice paddies: %d more!") % int(MarketRules.PADDY_BLOCKS[block][2]))
+		_refresh_land(p)
+
+
 func field_ordinal(p: PlaceBase, index: int) -> int:
 	var n: int = 0
 	for i: int in p.layout.pieces.size():
@@ -1508,28 +1543,101 @@ func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
 ## Land not yet bought looks overgrown (a thicket over the plot); bought land is clear.
 func _refresh_land(p: PlaceBase) -> void:
 	var n: int = 0
+	var paddies: int = 0
 	for i: int in p.layout.pieces.size():
-		if p.layout.pieces[i].kind != PlacePiece.Kind.FIELD or i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
+		var kind: PlacePiece.Kind = p.layout.pieces[i].kind
+		if (kind != PlacePiece.Kind.FIELD and kind != PlacePiece.Kind.PADDY) or i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
 			continue
 		var node: Node3D = p.piece_nodes[i]
-		var open: bool = MarketRules.plot_open(game, n)
-		n += 1
+		var open: bool
+		if kind == PlacePiece.Kind.PADDY:  # (D228: locked paddies are overgrown too)
+			open = MarketRules.paddy_open(game, paddies)
+			paddies += 1
+		else:
+			open = MarketRules.plot_open(game, n)
+			n += 1
 		var thicket := node.get_node_or_null("Overgrown") as Node3D
 		if not open and thicket == null:
 			var scene := load("res://assets/models/world/farm_debris_a.glb") as PackedScene
 			if scene != null:
 				thicket = scene.instantiate()
 				thicket.name = "Overgrown"
-				thicket.scale = Vector3.ONE * 0.38  # (a small plot: D135, D154)
+				thicket.scale = Vector3.ONE * (0.75 if kind == PlacePiece.Kind.PADDY else 0.38)  # (a small plot: D135, D154)
 				node.add_child(thicket)
 				ToonMaterials.apply(thicket)
 		elif open and thicket != null:
 			thicket.queue_free()
+		# D228 (the owner: "show the buy-more-land sign for more plots, rice and normal"): a 売地 notice board on the
+		# first plot and the first paddy still to buy, with its price; clicking the plot (or the board) buys it
+		var first_locked: bool = not open and ((kind == PlacePiece.Kind.FIELD and n - 1 == MarketRules.open_plots(game))
+			or (kind == PlacePiece.Kind.PADDY and paddies - 1 == _paddies_open()))
+		_sale_sign(node, first_locked, kind == PlacePiece.Kind.PADDY)
+
+
+func _paddies_open() -> int:
+	var n: int = MarketRules.PADDIES_OPEN
+	for blk: int in mini(game.paddy_land, MarketRules.PADDY_BLOCKS.size()):
+		n += int(MarketRules.PADDY_BLOCKS[blk][2])
+	return n
+
+
+## The 売地 board beside a plot or paddy (D228): shown on the next one to buy, with its price or the level it opens at.
+func _sale_sign(node: Node3D, shown: bool, paddy: bool) -> void:
+	var sign := node.get_node_or_null("SaleSign") as Node3D
+	if not shown:
+		if sign != null:
+			sign.queue_free()
+		return
+	var spec: Array = (MarketRules.PADDY_BLOCKS[game.paddy_land] if game.paddy_land < MarketRules.PADDY_BLOCKS.size() else []) if paddy \
+		else (MarketRules.LAND_BLOCKS[game.farm_land] if game.farm_land < MarketRules.LAND_BLOCKS.size() else [])
+	if spec.is_empty():
+		if sign != null:
+			sign.queue_free()
+		return
+	if sign == null:
+		var scene := load(LandSigns.MODEL) as PackedScene
+		if scene == null:
+			return
+		sign = scene.instantiate()
+		sign.name = "SaleSign"
+		sign.scale = Vector3.ONE * 0.8
+		sign.position = Vector3(-1.3 if paddy else -0.9, 0, 0.6)
+		node.add_child(sign)
+		ToonMaterials.apply(sign)
+	for old: Node in sign.find_children("Words*", "Label3D", false, false):
+		old.free()
+	var open_now: bool = game.level >= int(spec[1])
+	var font: Font = PlaceBase._sign_font()
+	for line: Array in [["売地", 1.38, 64], [(Money.t("%d銭") % int(spec[0])) if open_now else (tr("Level %d") % int(spec[1])), 1.12, 40]]:
+		var l := Label3D.new()
+		l.name = "Words%d" % int(line[2])
+		l.text = String(line[0])
+		l.font = font
+		l.font_size = int(line[2])
+		l.pixel_size = 0.0042
+		l.modulate = Color(0.16, 0.1, 0.08)
+		l.position = Vector3(0, float(line[1]), 0.06)
+		sign.add_child(l)
+	var tag := Label3D.new()
+	tag.name = "WordsTag"
+	tag.text = tr("Rice paddies for sale") if paddy else tr("Land for sale")
+	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tag.pixel_size = 0.00055 * MARKER_AT
+	tag.font_size = 26
+	tag.outline_size = 8
+	tag.modulate = Color("ffe2a0")
+	tag.outline_modulate = Color(0.1, 0.06, 0.03)
+	tag.position = Vector3(0, 2.3, 0)
+	sign.add_child(tag)
 
 
 func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
-	var r: BackendResult = await ask(&"plant", {"field": field_key(index), "crop": String(crop.id), "paddy": paddy,
-		"ordinal": field_ordinal(p, index) if not paddy else 0})
+	var payload: Dictionary = {"field": field_key(index), "crop": String(crop.id), "paddy": paddy}
+	if paddy:
+		payload["paddy_ordinal"] = paddy_ordinal(p, index)  # (D228: bought paddies only)
+	else:
+		payload["ordinal"] = field_ordinal(p, index)
+	var r: BackendResult = await ask(&"plant", payload)
 	if r.accepted:
 		_sound(&"knock")
 
@@ -3574,6 +3682,8 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 		return false
 	if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, index)):
 		return false
+	if piece.kind == PlacePiece.Kind.PADDY and not MarketRules.paddy_open(game, paddy_ordinal(p, index)):
+		return false  # (D228)
 	var g: float = MarketRules.growth(game, field_key(index))
 	if held == "sickle":
 		return g >= 1.0

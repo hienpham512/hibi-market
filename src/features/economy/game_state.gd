@@ -68,6 +68,7 @@ var lots: Dictionary = {}             # market slot id -> town building id (what
 var residents: Array = []             # customer profile ids who live in the town's homes
 var next_move_in: int = 0             # UTC: when the next resident may move in
 var farm_land: int = 0                # blocks of the big field bought (each opens 4 more plots)
+var paddy_land: int = 0               # blocks of rice paddies bought (D228: each opens two more)
 var farm_built: Dictionary = {}       # farm building id -> true (the chicken coop, the cow barn, the feed mill)
 ## The animals, one by one (D97, Hibi Town's ranch): pen id -> Array of ints, each animal 0 when hungry, else the UTC
 ## time its product is ready. pen_size: pen id -> its capacity step (0, 1, 2); animals_bought: pen id -> how many bought.
@@ -361,7 +362,7 @@ func to_dict() -> Dictionary:
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
 		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
-		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
+		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
 		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "town_extras": town_extras, "requests": requests, "hearts": hearts,
@@ -427,6 +428,7 @@ func from_dict(d: Dictionary) -> void:
 	residents = d.get("residents", residents)
 	next_move_in = int(d.get("next_move_in", 0))
 	farm_land = int(d.get("farm_land", 0))
+	paddy_land = int(d.get("paddy_land", 0))
 	farm_built = d.get("farm_built", {})
 	animals = {}
 	for pen: Variant in d.get("animals", {}):

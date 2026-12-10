@@ -504,6 +504,9 @@ msgstr "Kaufen"
 msgid "Buy and clear the land"
 msgstr "Land kaufen und roden"
 
+msgid "Buy and flood the paddies"
+msgstr "Reisfelder kaufen und fluten"
+
 msgid "Buy it in the shop first."
 msgstr "Kaufe es zuerst im Laden."
 
@@ -1503,6 +1506,9 @@ msgstr "Grundbrief"
 msgid "Land for rent"
 msgstr "Land zu vermieten"
 
+msgid "Land for sale"
+msgstr "Land zu verkaufen"
+
 msgid "Language"
 msgstr "Sprache"
 
@@ -1826,6 +1832,9 @@ msgstr "Neumond"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Neue Bewohner ziehen von selbst ein, wenn Platz ist."
+
+msgid "New rice paddies: %d more!"
+msgstr "Neue Reisfelder: %d mehr!"
 
 msgid "New tasks every day."
 msgstr "Jeden Tag neue Aufgaben."
@@ -2306,6 +2315,12 @@ msgstr "Weiter"
 
 msgid "Rice"
 msgstr "Reis"
+
+msgid "Rice paddies for sale"
+msgstr "Reisfelder zu verkaufen"
+
+msgid "Rice paddies for sale: %d more"
+msgstr "Reisfelder zu verkaufen: %d mehr"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Rechtsklick oder Esc, um die Hand zu leeren."
