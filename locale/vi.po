@@ -315,6 +315,9 @@ msgstr "Mùa thu"
 msgid "Average wait %d s"
 msgstr "Chờ trung bình %d giây"
 
+msgid "Axe"
+msgstr "Rìu"
+
 msgid "Ayu"
 msgstr "Cá ayu"
 
@@ -341,6 +344,9 @@ msgstr "Hàng rào tre"
 
 msgid "Bamboo screen"
 msgstr "Mành tre"
+
+msgid "Bamboo thicket"
+msgstr "Bụi tre"
 
 msgid "Bare soil"
 msgstr "Đất trống"
@@ -605,6 +611,9 @@ msgstr "Trời quang"
 
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
+
+msgid "Clear it"
+msgstr "Dọn đi"
 
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
@@ -894,6 +903,9 @@ msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, �
 msgid "Fair"
 msgstr "Hội chợ"
 
+msgid "Fallen logs"
+msgstr "Khúc gỗ đổ"
+
 msgid "Falling leaves"
 msgstr "Lá rơi"
 
@@ -1034,6 +1046,9 @@ msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật c
 
 msgid "Found %d of %d"
 msgstr "Đã tìm %d / %d"
+
+msgid "Found: %s!"
+msgstr "Tìm thấy: %s!"
 
 msgid "Fox shrine"
 msgstr "Đền cáo"
@@ -1482,6 +1497,9 @@ msgstr "Bờ hồ, phía bắc"
 msgid "Land"
 msgstr "Đất"
 
+msgid "Land deed"
+msgstr "Giấy đất"
+
 msgid "Land for rent"
 msgstr "Đất cho thuê"
 
@@ -1752,6 +1770,9 @@ msgstr "Bài thơ cuối tôi dành cho trăng. Còn bài này, cho bạn."
 msgid "Mythic"
 msgstr "Huyền thoại"
 
+msgid "Nails"
+msgstr "Đinh"
+
 msgid "Name your market and farm"
 msgstr "Đặt tên cho chợ và trang trại"
 
@@ -1895,6 +1916,12 @@ msgstr "Cơm nắm rong biển"
 
 msgid "Norimaki"
 msgstr "Cơm cuộn rong biển"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "Không đủ giấy đất: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "Không đủ vật liệu: ván, đinh và dây thừng có được từ thu hoạch, xưởng và khách hàng."
 
 msgid "Not enough money"
 msgstr "Không đủ tiền"
@@ -2094,6 +2121,9 @@ msgstr "Hái quả"
 msgid "Pick up and move (click a piece)"
 msgstr "Nhấc và dời (bấm vào)"
 
+msgid "Pickaxe"
+msgstr "Cuốc chim"
+
 msgid "Picturesque"
 msgstr "đẹp như tranh"
 
@@ -2120,6 +2150,9 @@ msgstr "Đặt 3 chiếc đèn lồng"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
+
+msgid "Plank"
+msgstr "Ván gỗ"
 
 msgid "Plant %d crops"
 msgstr "Gieo %d cây trồng"
@@ -2256,6 +2289,9 @@ msgstr "Ren"
 msgid "Rent this land"
 msgstr "Thuê mảnh đất này"
 
+msgid "Rent this land first."
+msgstr "Hãy thuê mảnh đất này trước."
+
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
 
@@ -2292,11 +2328,17 @@ msgstr "ven sông"
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
 
+msgid "Rocks"
+msgstr "Đá"
+
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ven trang trại (bấm vào)."
+
+msgid "Rope"
+msgstr "Dây thừng"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "Chạy việc vặt: giao đơn của người bán nhanh hơn."
@@ -2336,6 +2378,9 @@ msgstr "Cây giống"
 
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
+
+msgid "Saw"
+msgstr "Cưa"
 
 msgid "Sea bream"
 msgstr "Cá tráp"
@@ -3221,6 +3266,9 @@ msgstr "Yoshi"
 
 msgid "You have %d"
 msgstr "Bạn có %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Bạn nhớ món tôi thích! Cảm ơn nhé, hôm nay vui hẳn."

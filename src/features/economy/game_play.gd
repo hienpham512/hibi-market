@@ -880,6 +880,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
 		use_held(p, int(hit.index))
 		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"obstacle"):  # (D223: a log, rock or bamboo to clear)
+		open_obstacle(p as MarketBase, String((hit.piece as PlacePiece).get_meta(&"obstacle")), p.piece_nodes[int(hit.index)] as Node3D)
+		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.GATHER:
 		_gather(p, int(hit.index))
 		return
@@ -982,6 +985,14 @@ func _reason(error: StringName) -> String:
 			return tr("Bare soil: till it with the hoe first.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
+		&"not_enough_materials":
+			return tr("Not enough materials: planks, nails and rope come from harvests, workshops and customers.")
+		&"not_enough_deeds":
+			return tr("Not enough land deeds: they turn up now and then while you farm and sell.")
+		&"needs_tool":
+			return tr("You need the right tool: it turns up now and then while you farm and sell.")
+		&"not_your_land":
+			return tr("Rent this land first.")
 	return tr("Not possible right now.")
 
 
@@ -1247,6 +1258,74 @@ func _claim_daily(index: int) -> void:
 
 # --- the animals, one by one (D97, Hibi Town's ranch) -------------------------------------------------------------------
 
+## D223: materials as words ("Plank 1/2 · Nails 0/1": what the storehouse has of what is needed).
+func _materials_text(mats: Dictionary) -> String:
+	var parts: Array[String] = []
+	for id: Variant in mats:
+		var item: ItemData = game.items.get(StringName(String(id))) as ItemData
+		parts.append("%s %d/%d" % [tr(item.display_name) if item != null else String(id), game.count(StringName(String(id))), int(mats[id])])
+	return " · ".join(parts)
+
+
+## D223: an obstacle on the land (a log, rocks, a bamboo thicket): which tool clears it and what it gives; cleared on
+## the player's own land with the tool in the storehouse.
+func open_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
+	var piece: Dictionary = {}
+	for pc: Variant in game.market_pieces:
+		if String(pc.uid) == uid:
+			piece = pc
+	if piece.is_empty() or node == null:
+		return
+	var spec: Array = Materials.OBSTACLES[String(piece.id)]
+	var tool := String(spec[0])
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(String(piece.id)))
+	var mine: bool = game.land_plots.has(m.world.grid.plot_at(node.global_position)) if m.world != null else false
+	hud.bubble.open(node.global_position + Vector3(0, 2.0, 0), m.camera, func(b: ActionBubble) -> void:
+		b.header(tool, tr(d.display_name) if d != null else "")
+		var gains: Array = []
+		for g: Array in spec[1]:
+			gains.append([String(g[0]), "×%d" % int(g[1])])
+		b.amounts(gains)
+		if not mine:
+			b.action("land", tr("Rent this land first."), func() -> void: pass, false)
+			return
+		var have: int = game.count(StringName(tool))
+		var tool_item: ItemData = game.items.get(StringName(tool)) as ItemData
+		b.action(tool, tr("Clear it") + " · " + (tr(tool_item.display_name) if tool_item != null else tool), func() -> void:
+			hud.bubble.close()
+			_clear_obstacle(m, uid, node),
+			have > 0, "×%d" % have, &"primary"))
+
+
+func _clear_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
+	var at: Vector3 = node.global_position if is_instance_valid(node) else Vector3.ZERO
+	var r: BackendResult = await ask(&"clear_obstacle", {"uid": uid})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	for g: Variant in r.data.gain:
+		_fly_from(m, at + Vector3(0, 1.0, 0), String(g[0]), "storehouse", int(g[1]))
+	m.float_text(at + Vector3(0, 1.8, 0), "+%d XP" % int(r.data.xp), Color(1.0, 0.9, 0.6))
+	if m.world != null:
+		m.world.sync()
+	_show_drop(r)
+
+
+## D223: a material or a tool found (a harvest, a workshop's goods, a customer, gathering): it flies to the storehouse
+## with a short note.
+func _show_drop(r: BackendResult) -> void:
+	if r == null or not r.accepted or not (r.data as Dictionary).has("drop"):
+		return
+	var id := String(r.data.drop)
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	hud.toast(tr("Found: %s!") % (tr(item.display_name) if item != null else id))
+	var p: PlaceBase = place()
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	if p != null and cam != null:
+		var target: Vector3 = p.camera.target_position if p.camera != null else Vector3.ZERO
+		_fly_from(p, target + Vector3(0, 1.5, 0), id, "storehouse", 1)
+
+
 ## D216: the window of a plot of land to rent (from its notice board): its name, its price or the level it opens at.
 func open_rent(m: MarketBase, plot: String) -> void:
 	var spec: Array = MarketGrid.PLOTS[plot]
@@ -1256,10 +1335,13 @@ func open_rent(m: MarketBase, plot: String) -> void:
 	hud.bubble.open(board.global_position + Vector3(0, 2.4, 0), m.camera, func(b: ActionBubble) -> void:
 		b.header("land", tr("Land for rent") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
 		var open_now: bool = game.level >= int(spec[2])
+		var deeds: int = Materials.deeds_for(plot)  # (D223: land deeds, like Hay Day's)
+		b.amounts([["land_deed", "%d/%d" % [game.count(&"land_deed"), deeds]]])
 		b.action("land", tr("Rent this land"), func() -> void:
 			hud.bubble.close()
 			_rent_land(m, plot),
-			open_now and game.coins >= int(spec[1]), (Money.t("%d銭") % int(spec[1])) if open_now else (tr("Level %d") % int(spec[2])), &"buy"))
+			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds,
+			(Money.t("%d銭") % int(spec[1])) if open_now else (tr("Level %d") % int(spec[2])), &"buy"))
 
 
 func _rent_land(m: MarketBase, plot: String) -> void:
@@ -1464,6 +1546,7 @@ func _till(p: PlaceBase, index: int) -> void:
 
 func _harvest(p: PlaceBase, index: int) -> void:
 	var r: BackendResult = await ask(&"harvest", {"field": field_key(index)})
+	_show_drop(r)  # (D223: a material or tool found)
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
@@ -1667,6 +1750,7 @@ func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
 
 func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 	var r: BackendResult = await ask(&"collect", {"workshop": String(slot.id)})
+	_show_drop(r)  # (D223: a material or tool found)
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 		p.float_text((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
@@ -1962,8 +2046,10 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		var up_row := HBoxContainer.new()
 		up_row.add_theme_constant_override(&"separation", 10)
 		up_row.add_child(_plain(tr("Level %d: %d goods, up to %d each") % [slot.level + 1, next.x, next.y], 10, Color(UiPanel.TEXT, 0.7)))
-		var up: Button = UiStyle.button(tr("Upgrade") + Money.t("  %d銭") % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else ""), 10)
-		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox)
+		var mats: Dictionary = Materials.upgrade_items(slot.level)
+		var up: Button = UiStyle.button(tr("Upgrade") + Money.t("  %d銭") % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
+			+ "  " + _materials_text(mats), 10)
+		up.disabled = game.coins < int(cost.coins) or game.fox < int(cost.fox) or not Materials.has_all(game, mats)
 		up.pressed.connect(func() -> void:
 			close_window()
 			_upgrade(p, slot))
@@ -2274,8 +2360,13 @@ func _upgrade_action(b: ActionBubble, p: PlaceBase, slot: BuildingSlot) -> void:
 		return
 	var cost: Dictionary = GameState.upgrade_cost(slot.level)
 	var price := "%d" % int(cost.coins) + (Money.t("+%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
+	var mats: Dictionary = Materials.upgrade_items(slot.level)  # (D223: the materials it takes, with what the storehouse has)
+	var line: Array = []
+	for id: Variant in mats:
+		line.append([String(id), "%d/%d" % [game.count(StringName(String(id))), int(mats[id])]])
+	b.amounts(line)
 	b.action("star", tr("Upgrade to level %d") % (slot.level + 1), func() -> void: _upgrade(p, slot),
-		game.coins >= int(cost.coins) and game.fox >= int(cost.fox), price, &"buy", 46.0)
+		game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats), price, &"buy", 46.0)
 
 
 func _upgrade(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -2320,6 +2411,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 				"spend": spend, "who": String(profile.id) if profile != null else "", "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}))
 			if one.accepted:
 				r = one
+				_show_drop(one)  # (D223)
 				paid_total += int(one.data.paid)
 				game.tally_in("sold_at", String(slot.id))
 		if r == null:
@@ -3854,9 +3946,11 @@ func _store_workshops(w: CatalogWindow) -> void:
 		var top: bool = slot.level >= slot.levels.size()
 		var cost: Dictionary = GameState.upgrade_cost(slot.level)
 		var ws: BuildingSlot = slot
+		var mats: Dictionary = Materials.upgrade_items(slot.level)
 		w.card(_workshop_icon(slot.id), "%s  Lv%d" % [tr(slot.display_name), slot.level],
-			tr("Top level") if top else Money.t("%d銭") % int(cost.coins) + (Money.t(" +%d狐") % int(cost.fox) if int(cost.fox) > 0 else ""),
-			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox), func() -> void:
+			tr("Top level") if top else Money.t("%d銭") % int(cost.coins) + (Money.t(" +%d狐") % int(cost.fox) if int(cost.fox) > 0 else "")
+				+ "  " + _materials_text(mats),
+			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats), func() -> void:
 				close_window()
 				await _upgrade(farm, ws))
 	w.note(tr("Each level: one more place in the queue and faster work."))
@@ -3930,6 +4024,7 @@ func _gather(p: PlaceBase, index: int) -> void:
 		return
 	var material: String = gather_material(p.layout.pieces[index])
 	var r: BackendResult = await ask(&"gather", {"spot": key, "material": material})
+	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
 		return
 	var item: ItemData = game.items.get(StringName(material)) as ItemData

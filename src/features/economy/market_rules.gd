@@ -28,6 +28,8 @@ extends RefCounted
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
 ##   expire_orders {}                 run-out orders: the customer loses a heart and comes less for a while
 ##   open_market {}                   the market day starts: customers come for MARKET_SECONDS at most (D102)
+##   clear_obstacle {uid}             v5 (D223): a log, rock or bamboo thicket on the player's land, with its tool:
+##                                    the tool used up, wood / stone / bamboo and XP, the piece gone
 ##   end_day {}                       v5 (D219): the game day is over: the sellers' wages, the next day starts by itself
 ##   close_market {}                  the market day ends (early, or when its time is up): wages for the time open,
 ##                                    orders still waiting are let go without a lost heart; the day's record follows
@@ -78,7 +80,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"setup_stall", &"upgrade_factory"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -175,6 +177,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.tally("harvests", crop.harvest)
 	var out := _ok()
 	out.data = {"item": String(crop.id), "count": crop.harvest}
+	_drop(out, "harvest", r)
 	return out
 
 
@@ -316,6 +319,7 @@ func _collect(r: BackendRequest) -> BackendResult:
 			game.queues[ws] = queue
 	var out := _ok()
 	out.data = {"item": String(recipe.output), "count": made}
+	_drop(out, "collect", r)
 	return out
 
 
@@ -389,6 +393,7 @@ func _sell(r: BackendRequest) -> BackendResult:
 		game.record(&"sell_night")
 	var out := _ok()
 	out.data = {"item": key, "paid": paid, "night": night}
+	_drop(out, "serve", r)
 	return out
 
 
@@ -416,6 +421,10 @@ func _upgrade(r: BackendRequest) -> BackendResult:
 	var cost: Dictionary = GameState.upgrade_cost(at)
 	if game.coins < int(cost.coins) or game.fox < int(cost.fox):
 		return _no(&"not_enough")
+	var items: Dictionary = Materials.upgrade_items(at)  # (D223: planks, nails and rope too, like Hay Day)
+	if not Materials.has_all(game, items):
+		return _no(&"not_enough_materials")
+	Materials.take(game, items)
 	game.coins -= int(cost.coins)
 	game.fox -= int(cost.fox)
 	game.spend("upgrades", int(cost.coins), int(cost.fox))
@@ -722,6 +731,48 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 	game.market_open_at = day_start(ending + 1)
 	var out := _ok()
 	out.data = {"day": ending, "wages": paid}
+	return out
+
+
+## D223: something done (harvest, collect, serve, gather) may drop a material or a tool (Materials.roll, seeded by the
+## request): into the storehouse when there is room, told in the answer's data ("drop").
+func _drop(out: BackendResult, done: String, r: BackendRequest) -> void:
+	var id: String = Materials.roll(done, "%s:%d" % [r.request_id, game.now()])
+	if id.is_empty() or not has_room(1):
+		return
+	game.add_item(StringName(id), 1)
+	game.tally("drops")
+	out.data["drop"] = id
+
+
+## D223: clearing an obstacle on the player's own land with its tool: the tool is used up; its materials and XP.
+func _clear_obstacle(r: BackendRequest) -> BackendResult:
+	var uid := String(r.payload.get("uid", ""))
+	var p: Dictionary = _find_piece(uid)
+	if p.is_empty() or not Materials.OBSTACLES.has(String(p.id)):
+		return _no(&"bad_request")
+	var grid: MarketGrid = market_grid()
+	var c: Vector2 = grid.center(Vector2i(int(p.x), int(p.z)))
+	if not game.land_plots.has(grid.plot_at(Vector3(c.x, 0, c.y))):
+		return _no(&"not_your_land")
+	var spec: Array = Materials.OBSTACLES[String(p.id)]
+	var tool := StringName(String(spec[0]))
+	if game.count(tool) < 1:
+		return _no(&"needs_tool")
+	var gain: int = 0
+	for g: Array in spec[1]:
+		gain += int(g[1])
+	if not has_room(gain):
+		return _no(&"storehouse_full")
+	game.add_item(tool, -1)
+	for g: Array in spec[1]:
+		game.add_item(StringName(String(g[0])), int(g[1]))
+	game.market_pieces.erase(p)
+	game.add_xp(int(spec[2]))
+	game.record(&"clear_obstacle")
+	var out := _ok()
+	out.data = {"gain": spec[1], "xp": int(spec[2]), "tool": String(tool)}
+	_drop(out, "gather", r)
 	return out
 
 
@@ -1397,6 +1448,10 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 		return _no(&"water_closed")
 	if game.coins < int(spec[1]):
 		return _no(&"not_enough_coins")
+	var deeds: int = Materials.deeds_for(id)  # (D223: land deeds, like Hay Day's)
+	if game.count(&"land_deed") < deeds:
+		return _no(&"not_enough_deeds")
+	game.add_item(&"land_deed", -deeds)
 	game.coins -= int(spec[1])
 	game.spend("land", int(spec[1]))
 	game.land_plots.append(id)
@@ -1701,6 +1756,7 @@ func _gather(r: BackendRequest) -> BackendResult:
 	game.record(&"gather")
 	var out := _ok()
 	out.data = {"item": material, "count": n}
+	_drop(out, "gather", r)
 	return out
 
 

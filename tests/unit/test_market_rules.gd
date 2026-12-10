@@ -51,6 +51,8 @@ func test_the_whole_loop() -> void:
 	_ask(&"stock", {"store": "sweets", "item": "mochi", "count": 1, "level": 1})
 	assert_true(_ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0}).accepted and game.fox == 2, "a spirit pays kitsunebi")
 	game.coins = 500
+	game.add_item(&"plank", 1)  # (D223: upgrades take materials too)
+	game.add_item(&"nail", 1)
 	assert_true(_ask(&"upgrade", {"key": "market:sweets", "level": 1, "max": 4}).accepted, "upgraded")
 	assert_eq(game.building_level(&"market", &"sweets", 1), 2, "level 2 kept")
 	assert_eq(_ask(&"upgrade", {"key": "market:sweets", "level": 4, "max": 4}).error, &"max_level", "no level past the last")

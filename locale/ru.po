@@ -315,6 +315,9 @@ msgstr "Осень"
 msgid "Average wait %d s"
 msgstr "Среднее ожидание %d с"
 
+msgid "Axe"
+msgstr "Топор"
+
 msgid "Ayu"
 msgstr "Аю"
 
@@ -341,6 +344,9 @@ msgstr "Бамбуковая изгородь"
 
 msgid "Bamboo screen"
 msgstr "Бамбуковая ширма"
+
+msgid "Bamboo thicket"
+msgstr "Бамбуковые заросли"
 
 msgid "Bare soil"
 msgstr "Голая земля"
@@ -605,6 +611,9 @@ msgstr "Ясно"
 
 msgid "Clear cold nights by the lake"
 msgstr "Ясные холодные ночи у озера"
+
+msgid "Clear it"
+msgstr "Расчистить"
 
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
@@ -894,6 +903,9 @@ msgstr "Всё приносит опыт: выращивание, изготов
 msgid "Fair"
 msgstr "Ярмарка"
 
+msgid "Fallen logs"
+msgstr "Упавшие брёвна"
+
 msgid "Falling leaves"
 msgstr "Листопад"
 
@@ -1034,6 +1046,9 @@ msgstr "Сорок лет ищу ту блесну. Озеро хранит св
 
 msgid "Found %d of %d"
 msgstr "Найдено %d из %d"
+
+msgid "Found: %s!"
+msgstr "Найдено: %s!"
 
 msgid "Fox shrine"
 msgstr "Лисье святилище"
@@ -1482,6 +1497,9 @@ msgstr "Берег озера, север"
 msgid "Land"
 msgstr "Земля"
 
+msgid "Land deed"
+msgstr "Купчая на землю"
+
 msgid "Land for rent"
 msgstr "Земля в аренду"
 
@@ -1752,6 +1770,9 @@ msgstr "Последнее стихотворение — луне. А это �
 msgid "Mythic"
 msgstr "Мифический"
 
+msgid "Nails"
+msgstr "Гвозди"
+
 msgid "Name your market and farm"
 msgstr "Назовите рынок и ферму"
 
@@ -1895,6 +1916,12 @@ msgstr "Онигири с нори"
 
 msgid "Norimaki"
 msgstr "Нори-маки"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "Не хватает купчих: они иногда попадаются, пока вы работаете на ферме и торгуете."
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "Не хватает материалов: доски, гвозди и верёвка добываются при сборе урожая, в мастерских и от покупателей."
 
 msgid "Not enough money"
 msgstr "Не хватает денег"
@@ -2094,6 +2121,9 @@ msgstr "Собрать плоды"
 msgid "Pick up and move (click a piece)"
 msgstr "Взять и переместить (нажмите)"
 
+msgid "Pickaxe"
+msgstr "Кирка"
+
 msgid "Picturesque"
 msgstr "живописный"
 
@@ -2120,6 +2150,9 @@ msgstr "Поставьте 3 фонаря"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Ставьте их: они поднимают атмосферу города."
+
+msgid "Plank"
+msgstr "Доска"
 
 msgid "Plant %d crops"
 msgstr "Посадить культур: %d"
@@ -2256,6 +2289,9 @@ msgstr "Рэн"
 msgid "Rent this land"
 msgstr "Арендовать эту землю"
 
+msgid "Rent this land first."
+msgstr "Сначала арендуйте эту землю."
+
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
 
@@ -2292,11 +2328,17 @@ msgstr "у реки"
 msgid "Roadside shrine"
 msgstr "Придорожное святилище"
 
+msgid "Rocks"
+msgstr "Камни"
+
 msgid "Room for %d now"
 msgstr "Теперь места на %d"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Место: %d из %d. Дерево, бамбук и камень — с мест сбора на краю фермы (нажмите на них)."
+
+msgid "Rope"
+msgstr "Верёвка"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "Бегает с поручениями: быстрее доставляет заказы продавцов."
@@ -2336,6 +2378,9 @@ msgstr "Саженцы"
 
 msgid "Save and back to the title"
 msgstr "Сохранить и выйти в меню"
+
+msgid "Saw"
+msgstr "Пила"
 
 msgid "Sea bream"
 msgstr "Морской лещ"
@@ -3221,6 +3266,9 @@ msgstr "Ёси"
 
 msgid "You have %d"
 msgstr "У вас %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Вы запомнили, что я люблю! Спасибо, вы сделали мой день."

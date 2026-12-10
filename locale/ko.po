@@ -315,6 +315,9 @@ msgstr "가을"
 msgid "Average wait %d s"
 msgstr "평균 대기 %d초"
 
+msgid "Axe"
+msgstr "도끼"
+
 msgid "Ayu"
 msgstr "은어"
 
@@ -341,6 +344,9 @@ msgstr "대나무 울타리"
 
 msgid "Bamboo screen"
 msgstr "대나무 발"
+
+msgid "Bamboo thicket"
+msgstr "대나무 덤불"
 
 msgid "Bare soil"
 msgstr "맨흙"
@@ -605,6 +611,9 @@ msgstr "맑음"
 
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
+
+msgid "Clear it"
+msgstr "치우기"
 
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
@@ -894,6 +903,9 @@ msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 �
 msgid "Fair"
 msgstr "장터"
 
+msgid "Fallen logs"
+msgstr "쓰러진 통나무"
+
 msgid "Falling leaves"
 msgstr "낙엽"
 
@@ -1034,6 +1046,9 @@ msgstr "사십 년을 찾았지. 호수는 비밀을 잘 지킨다네."
 
 msgid "Found %d of %d"
 msgstr "%d / %d 발견"
+
+msgid "Found: %s!"
+msgstr "%s 발견!"
 
 msgid "Fox shrine"
 msgstr "여우 신사"
@@ -1482,6 +1497,9 @@ msgstr "호숫가 (북쪽)"
 msgid "Land"
 msgstr "토지"
 
+msgid "Land deed"
+msgstr "땅문서"
+
 msgid "Land for rent"
 msgstr "임대 토지"
 
@@ -1752,6 +1770,9 @@ msgstr "마지막 시는 달에게. 그리고 이 시는 당신에게."
 msgid "Mythic"
 msgstr "신화"
 
+msgid "Nails"
+msgstr "못"
+
 msgid "Name your market and farm"
 msgstr "시장과 농장의 이름을 지어요"
 
@@ -1895,6 +1916,12 @@ msgstr "김 주먹밥"
 
 msgid "Norimaki"
 msgstr "김초밥"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "땅문서가 부족해요. 농사짓고 장사하다 보면 가끔 나와요."
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "재료가 부족해요. 판자·못·밧줄은 수확, 공방, 손님에게서 얻어요."
 
 msgid "Not enough money"
 msgstr "돈이 부족해요"
@@ -2094,6 +2121,9 @@ msgstr "열매 따기"
 msgid "Pick up and move (click a piece)"
 msgstr "들어서 이동 (클릭)"
 
+msgid "Pickaxe"
+msgstr "곡괭이"
+
 msgid "Picturesque"
 msgstr "그림 같은"
 
@@ -2120,6 +2150,9 @@ msgstr "등불 3개 놓기"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "놓아 보세요: 마을 분위기가 올라가요."
+
+msgid "Plank"
+msgstr "판자"
 
 msgid "Plant %d crops"
 msgstr "작물 %d개 심기"
@@ -2256,6 +2289,9 @@ msgstr "렌"
 msgid "Rent this land"
 msgstr "이 땅을 빌리기"
 
+msgid "Rent this land first."
+msgstr "먼저 이 땅을 빌리세요."
+
 msgid "Requests and orders"
 msgstr "부탁과 주문"
 
@@ -2292,11 +2328,17 @@ msgstr "강변의"
 msgid "Roadside shrine"
 msgstr "길가 사당"
 
+msgid "Rocks"
+msgstr "바위"
+
 msgid "Room for %d now"
 msgstr "이제 %d마리까지 들어가요"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 장소에서 (클릭)."
+
+msgid "Rope"
+msgstr "밧줄"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "심부름: 판매원의 주문을 더 빨리 배달해요."
@@ -2336,6 +2378,9 @@ msgstr "묘목"
 
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
+
+msgid "Saw"
+msgstr "톱"
 
 msgid "Sea bream"
 msgstr "도미"
@@ -3221,6 +3266,9 @@ msgstr "요시"
 
 msgid "You have %d"
 msgstr "보유: %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루가 즐거워졌어요."

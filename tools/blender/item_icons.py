@@ -702,7 +702,71 @@ def clam_soup():
     k.blob("Scallion", (0.03, 0.03, 0.01), (0.02, 0.03, 0.185), m("Scallion", LEAF), subdiv=1)
 
 
-ITEMS = {f.__name__: f for f in (udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+# --- D223: Hay Day-style materials and tools (drops; tools clear obstacles) -------------------------------------------
+def plank():
+    """Three sawn boards stacked crosswise, grain-coloured, one a shade lighter."""
+    for i, (z, yaw, c) in enumerate(((0.035, 0.0, (0.72, 0.52, 0.32)), (0.1, 0.25, (0.80, 0.60, 0.38)), (0.165, -0.15, (0.68, 0.48, 0.28)))):
+        k.box(f"Board{i}", (0.38, 0.11, 0.05), (0, 0, z), m(f"Board{i}", c), bevel=0.01, rot=(0, 0, yaw))
+        k.box(f"Grain{i}", (0.3, 0.012, 0.004), (0, -0.02, z + 0.027), m("Grain", (0.55, 0.36, 0.20)), bevel=0.0, rot=(0, 0, yaw))
+
+
+def nail():
+    """Three big square-headed iron nails (wakugi), lying crossed."""
+    iron = m("Iron", (0.42, 0.42, 0.44))
+    for i, (yaw, y) in enumerate(((0.3, -0.05), (-0.25, 0.04), (0.9, 0.0))):
+        k.cyl(f"Shank{i}", 0.018, 0.3, (0, y, 0.03 + i * 0.035), iron, verts=8, r2=0.006, rot=(0, math.pi / 2, yaw))
+        k.box(f"Head{i}", (0.03, 0.06, 0.06), (-0.15 * math.cos(yaw), y - 0.15 * math.sin(yaw), 0.03 + i * 0.035), m("IronHead", (0.36, 0.36, 0.38)),
+              bevel=0.006, rot=(0, 0, yaw))
+
+
+def rope():
+    """A coil of straw rope: three stacked turns and a loose end."""
+    straw = m("Rope", STRAW)
+    for i in range(3):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.12 - i * 0.012, minor_radius=0.03, location=(0, 0, 0.035 + i * 0.05),
+                                         major_segments=24, minor_segments=8)
+        o = bpy.context.active_object
+        o.name = f"Coil{i}"
+        o.data.materials.append(straw)
+    k.cyl("RopeEnd", 0.028, 0.16, (0.16, -0.05, 0.03), straw, verts=8, rot=(0, math.pi / 2, -0.5))
+
+
+def land_deed():
+    """A land deed: a rolled paper scroll with a red seal and a cord."""
+    k.cyl("Scroll", 0.06, 0.32, (0, 0, 0.06), m("Paper", CREAM), verts=16, rot=(0, math.pi / 2, 0))
+    for side in (-1, 1):
+        k.cyl(f"Rod{side}", 0.022, 0.04, (side * 0.18, 0, 0.06), m("RodWood", WOOD_DARK), verts=10, rot=(0, math.pi / 2, 0))
+    k.box("Sheet", (0.26, 0.16, 0.008), (0, -0.1, 0.012), m("Paper", CREAM), bevel=0.002, rot=(0.0, 0, 0.05))
+    k.cyl("Seal", 0.04, 0.012, (0.06, -0.12, 0.02), m("Seal", RED), verts=14)
+    k.cyl("Cord", 0.064, 0.025, (-0.04, 0, 0.06), m("Cord", RED), verts=16, rot=(0, math.pi / 2, 0))
+
+
+def axe():
+    """A woodcutter's axe: a long wooden handle and a heavy steel head."""
+    k.cyl("Handle", 0.022, 0.42, (0, 0, 0.03), m("Handle", WOOD), verts=10, rot=(0, math.pi / 2, 0.15))
+    k.box("Head", (0.1, 0.18, 0.05), (0.17, 0.07, 0.04), m("Steel", (0.62, 0.64, 0.68)), bevel=0.012, rot=(0, 0.0, 0.15))
+    k.box("Edge", (0.13, 0.04, 0.052), (0.17, 0.16, 0.04), m("SteelEdge", (0.84, 0.86, 0.90)), bevel=0.008, rot=(0, 0, 0.15))
+
+
+def saw():
+    """A Japanese pull saw (nokogiri): a cane-wrapped handle and a long thin blade with teeth."""
+    k.cyl("Grip", 0.022, 0.16, (-0.14, 0, 0.025), m("Cane", (0.66, 0.48, 0.30)), verts=10, rot=(0, math.pi / 2, 0))
+    k.box("Blade", (0.3, 0.07, 0.006), (0.08, 0, 0.012), m("Blade", (0.74, 0.76, 0.80)), bevel=0.002)
+    for i in range(12):
+        k.box(f"Tooth{i}", (0.014, 0.014, 0.006), (-0.05 + i * 0.024, -0.04, 0.012), m("Blade", (0.74, 0.76, 0.80)), bevel=0.0,
+              rot=(0, 0, math.pi / 4))
+
+
+def pickaxe():
+    """A pickaxe: a wooden handle and a curved two-pointed iron head."""
+    k.cyl("Handle", 0.022, 0.42, (0, 0, 0.03), m("Handle", WOOD), verts=10, rot=(0, math.pi / 2, -0.1))
+    for side in (-1, 1):
+        k.cyl(f"Pick{side}", 0.03, 0.15, (0.19, side * 0.075, 0.05), m("Iron", (0.50, 0.50, 0.54)), verts=8, r2=0.006,
+              rot=(-side * math.pi / 2 + side * 0.25, 0, 0))
+    k.box("Socket", (0.06, 0.06, 0.06), (0.19, 0, 0.05), m("Iron", (0.50, 0.50, 0.54)), bevel=0.01)
+
+
+ITEMS = {f.__name__: f for f in (plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

@@ -315,6 +315,9 @@ msgstr "Autunno"
 msgid "Average wait %d s"
 msgstr "Attesa media %d s"
 
+msgid "Axe"
+msgstr "Ascia"
+
 msgid "Ayu"
 msgstr "Ayu"
 
@@ -341,6 +344,9 @@ msgstr "Recinto di bambù"
 
 msgid "Bamboo screen"
 msgstr "Paravento di bambù"
+
+msgid "Bamboo thicket"
+msgstr "Boschetto di bambù"
 
 msgid "Bare soil"
 msgstr "Terra nuda"
@@ -605,6 +611,9 @@ msgstr "Sereno"
 
 msgid "Clear cold nights by the lake"
 msgstr "Notti limpide e fredde vicino al lago"
+
+msgid "Clear it"
+msgstr "Sgombra"
 
 msgid "Clear weather, river views"
 msgstr "Bel tempo, vista sul fiume"
@@ -894,6 +903,9 @@ msgstr "Tutto ciò che fai dà esperienza: coltivare, produrre, vendere, ordini.
 msgid "Fair"
 msgstr "Fiera"
 
+msgid "Fallen logs"
+msgstr "Tronchi caduti"
+
 msgid "Falling leaves"
 msgstr "Foglie che cadono"
 
@@ -1034,6 +1046,9 @@ msgstr "Quarant'anni che cerco quell'esca. Il lago custodisce i suoi segreti."
 
 msgid "Found %d of %d"
 msgstr "%d su %d trovati"
+
+msgid "Found: %s!"
+msgstr "Trovato: %s!"
 
 msgid "Fox shrine"
 msgstr "Santuario della volpe"
@@ -1482,6 +1497,9 @@ msgstr "Riva del lago, nord"
 msgid "Land"
 msgstr "Terreno"
 
+msgid "Land deed"
+msgstr "Atto fondiario"
+
 msgid "Land for rent"
 msgstr "Terreno in affitto"
 
@@ -1752,6 +1770,9 @@ msgstr "La mia ultima poesia è per la luna. E questa, per te."
 msgid "Mythic"
 msgstr "Mitico"
 
+msgid "Nails"
+msgstr "Chiodi"
+
 msgid "Name your market and farm"
 msgstr "Dai un nome al mercato e alla fattoria"
 
@@ -1895,6 +1916,12 @@ msgstr "Onigiri al nori"
 
 msgid "Norimaki"
 msgstr "Norimaki"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "Non hai abbastanza atti fondiari: saltano fuori di tanto in tanto coltivando e vendendo."
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "Materiali insufficienti: assi, chiodi e corda arrivano da raccolti, laboratori e clienti."
 
 msgid "Not enough money"
 msgstr "Soldi insufficienti"
@@ -2094,6 +2121,9 @@ msgstr "Raccogli i frutti"
 msgid "Pick up and move (click a piece)"
 msgstr "Prendi e sposta (clic)"
 
+msgid "Pickaxe"
+msgstr "Piccone"
+
 msgid "Picturesque"
 msgstr "pittoresco"
 
@@ -2120,6 +2150,9 @@ msgstr "Posa 3 lanterne"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Posale: alzano l'atmosfera della città."
+
+msgid "Plank"
+msgstr "Asse"
 
 msgid "Plant %d crops"
 msgstr "Piantare %d colture"
@@ -2256,6 +2289,9 @@ msgstr "Ren"
 msgid "Rent this land"
 msgstr "Affitta questo terreno"
 
+msgid "Rent this land first."
+msgstr "Prima affitta questo terreno."
+
 msgid "Requests and orders"
 msgstr "Richieste e ordini"
 
@@ -2292,11 +2328,17 @@ msgstr "sul fiume"
 msgid "Roadside shrine"
 msgstr "Edicola votiva"
 
+msgid "Rocks"
+msgstr "Rocce"
+
 msgid "Room for %d now"
 msgstr "Ora c'è posto per %d"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "Spazio: %d di %d. Legno, bambù e pietra vengono dai punti di raccolta ai bordi della fattoria (cliccali)."
+
+msgid "Rope"
+msgstr "Corda"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "Fa commissioni: consegna prima gli ordini dei venditori."
@@ -2336,6 +2378,9 @@ msgstr "Alberelli"
 
 msgid "Save and back to the title"
 msgstr "Salva e torna al titolo"
+
+msgid "Saw"
+msgstr "Sega"
 
 msgid "Sea bream"
 msgstr "Orata"
@@ -3221,6 +3266,9 @@ msgstr "Yoshi"
 
 msgid "You have %d"
 msgstr "Ne hai %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "Ti serve l'attrezzo giusto: salta fuori di tanto in tanto coltivando e vendendo."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Ti sei ricordato di cosa mi piace! Grazie, mi hai rallegrato la giornata."

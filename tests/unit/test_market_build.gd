@@ -133,6 +133,7 @@ func test_moving_storing_undo_blueprints() -> void:
 
 func test_land_and_the_walk_network() -> void:
 	_setup()
+	game.add_item(&"land_deed", 1)  # (D223: land takes a deed)
 	assert_true(_ask(&"buy_plot", {"plot": "east_town"}).accepted and game.land_plots.has("east_town"), "more land")
 	var grid: MarketGrid = rules.market_grid()
 	var net: Array = grid.walk_network()

@@ -164,8 +164,12 @@ func _spawn(p: Dictionary) -> void:
 		if d.bridge:
 			market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
-	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):
+	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE
+			or Materials.OBSTACLES.has(String(d.id))):  # (D223: obstacles are clicked too)
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)
+		if Materials.OBSTACLES.has(String(d.id)):
+			piece.set_meta(&"obstacle", uid)
+			piece.atmosphere = 0
 		piece.model = scene
 		piece.position = center
 		piece.yaw_degrees = yaw
@@ -384,10 +388,44 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 1
+const TOWN_EXTRAS: int = 2
 
 
 func _seed_extras() -> void:
+	if game.town_extras < 1:
+		_seed_extras_1()
+	if game.town_extras < 2:
+		_seed_obstacles()
+
+
+## D223 (Hay Day-style): the land to rent is overgrown: fallen logs, rocks and bamboo thickets on each plot the player
+## doesn't own yet, cleared with an axe, a pickaxe or a saw once the land is theirs (Materials.OBSTACLES).
+const OBSTACLES_PER_PLOT: int = 7
+
+
+func _seed_obstacles() -> void:
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	var kinds: Array = Materials.OBSTACLES.keys()
+	for id: String in MarketGrid.PLOTS:
+		if game.land_plots.has(id):
+			continue
+		var r: Rect2 = MarketGrid.PLOTS[id][0]
+		var a: Vector2i = grid.cell_of(Vector3(r.position.x, 0, r.position.y))
+		var b: Vector2i = grid.cell_of(Vector3(r.end.x, 0, r.end.y))
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash("obstacles:" + id)
+		var placed: int = 0
+		for attempt: int in 200:
+			if placed >= OBSTACLES_PER_PLOT:
+				break
+			var c := Vector2i(rng.randi_range(a.x + 1, b.x - 2), rng.randi_range(a.y + 1, b.y - 2))
+			if _seed_at(String(kinds[rng.randi() % kinds.size()]), c, rng.randi() % 4):
+				placed += 1
+	grid.owned = owned_before
+
+
+func _seed_extras_1() -> void:
 	var owned_before: Array = grid.owned
 	grid.owned = MarketGrid.PLOTS.keys()
 	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)

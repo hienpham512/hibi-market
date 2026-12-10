@@ -3175,3 +3175,26 @@ complicated".
 - **Bottom left:** the day sign is small ("Day N · time" and its ring). Tapping it opens the day's report; the
   separate button is gone.
 - Screenshot: `docs/screenshots/hud_clean.jpg`.
+
+## D223 — Game flow v5, phase E: Hay Day-style materials (10 Dec)
+
+The owner: "collect materials the way Hay Day does"; they chose random drops, obstacles cleared with tools, and the
+gathering spots kept (`Materials`).
+- **New items** (kind MATERIAL; 3D icons and line icons): plank, nails, rope (building), land deed, and the axe, saw
+  and pickaxe (tools).
+- **Drops:** the rules roll them, seeded by the request (never made up by the game), from:
+  - a harvest 8%, a workshop's goods collected 12%, a customer served 4%, gathering 10%;
+  - weights: plank 30, nails 26, rope 20, axe 8, saw 6, pickaxe 6, deed 6.
+  - The answer carries "drop"; the item flies to the storehouse with "Found: …!".
+- **Upgrades** of buildings (market and farm) take materials as well as coins: Lv1→2 a plank and a nail; →3 3 planks,
+  2 nails, a rope; →4 5, 4, 3; →5 8, 6, 5. The bubble shows them as icons with have/need; the stall window and the
+  workshops list show them as words.
+- **Land** takes deeds: east town 1, lakeside 2, far bank 2, east hill 3, temple hill 3, port 4. The rent window shows
+  them.
+- **Obstacles:** each plot not yet rented has 7 fallen logs, rocks or bamboo thickets. They are seeded once in every
+  game (`TOWN_EXTRAS` 2) and are fixed pieces. Clicking one shows its tool and what it gives. On the player's own
+  land, `clear_obstacle` uses up the tool and gives wood, stone or bamboo ×3 and 6 XP (and may drop more).
+- **Kept:** the farm's gathering spots (wood, bamboo, stone that grow back).
+- **Refusals** explain themselves: not enough materials, not enough deeds, the right tool needed, rent the land first.
+- Tests: `test_materials.gd` (drops rolled by the rules, upgrades take materials, deeds for land, obstacles need their
+  tool and your land); the loop and land tests give the materials they now need.

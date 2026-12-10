@@ -69,4 +69,4 @@ Farm (crops, animals, workshops) → goods in the storehouse → stalls, stores 
 - **Uses:** the storehouse, stall and building upgrades, and land rent, need materials as well as coins.
 - **Gathering spots** stay as they are (they grow back).
 
-Each phase is recorded in `docs/decisions.md` when it is built.
+Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alongside (D222).

@@ -84,6 +84,10 @@ P = [
     ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(on_water=True, icon="pier")),
     ("ruin_temple", "The old temple", "RUIN", (8, 8), [W + "temple_main_hall.glb"], 0, 1, [LAND], dict(atmosphere=10, icon="catalog_shrine_mini_a")),
     ("ruin_temple_gate", "The temple gate", "RUIN", (6, 3), [W + "temple_gate.glb"], 0, 1, [LAND], dict(walkable=True, atmosphere=4, icon="catalog_gate_small_a")),
+    # D223 (Hay Day-style obstacles on the land to rent: cleared with a tool, Materials.OBSTACLES)
+    ("obstacle_log", "Fallen logs", "RUIN", (1, 1), [W + "farm_debris_a.glb"], 0, 1, [LAND], dict(fixed=True, icon="axe")),
+    ("obstacle_rock", "Rocks", "RUIN", (1, 1), [W + "nature_rocks_a.glb"], 0, 1, [LAND], dict(fixed=True, icon="pickaxe")),
+    ("obstacle_bamboo", "Bamboo thicket", "RUIN", (1, 1), [W + "nature_bamboo_a.glb"], 0, 1, [LAND], dict(fixed=True, icon="saw")),
     ("old_bridge", "The old bridge", "RUIN", (2, 5), [W + "hero_arched_bridge.glb"], 0, 1, [LAND, SHORE, SHALLOW, DEEP], dict(walkable=True, bridge=True, fixed=True, icon="bridge")),
     ("old_road", "The old road", "RUIN", (1, 1), [W + "tile_dirt_a.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, ground=True, fixed=True, icon="road", paint=0)),
 ]

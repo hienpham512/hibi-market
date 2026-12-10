@@ -315,6 +315,9 @@ msgstr "秋"
 msgid "Average wait %d s"
 msgstr "平均待ち時間 %d秒"
 
+msgid "Axe"
+msgstr "斧"
+
 msgid "Ayu"
 msgstr "鮎"
 
@@ -341,6 +344,9 @@ msgstr "竹垣"
 
 msgid "Bamboo screen"
 msgstr "竹すだれ"
+
+msgid "Bamboo thicket"
+msgstr "竹やぶ"
 
 msgid "Bare soil"
 msgstr "むき出しの土"
@@ -605,6 +611,9 @@ msgstr "晴れ"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖のそばの晴れた寒い夜"
+
+msgid "Clear it"
+msgstr "片付ける"
 
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
@@ -894,6 +903,9 @@ msgstr "育てる、作る、売る、注文…何をしても経験値がもら
 msgid "Fair"
 msgstr "市"
 
+msgid "Fallen logs"
+msgstr "倒木"
+
 msgid "Falling leaves"
 msgstr "落ち葉"
 
@@ -1034,6 +1046,9 @@ msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
 
 msgid "Found %d of %d"
 msgstr "%d / %d 発見"
+
+msgid "Found: %s!"
+msgstr "%sを見つけた！"
 
 msgid "Fox shrine"
 msgstr "狐の社"
@@ -1482,6 +1497,9 @@ msgstr "湖畔（北）"
 msgid "Land"
 msgstr "土地"
 
+msgid "Land deed"
+msgstr "土地の証文"
+
 msgid "Land for rent"
 msgstr "貸地"
 
@@ -1752,6 +1770,9 @@ msgstr "最後の句は月に。そしてこの句は、あなたに。"
 msgid "Mythic"
 msgstr "幻"
 
+msgid "Nails"
+msgstr "釘"
+
 msgid "Name your market and farm"
 msgstr "市と畑に名前をつけよう"
 
@@ -1895,6 +1916,12 @@ msgstr "海苔おにぎり"
 
 msgid "Norimaki"
 msgstr "のり巻き"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "土地の証文が足りません。畑仕事や商いの中で時々見つかります。"
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "材料が足りません。板・釘・縄は収穫や工房、お客さんから手に入ります。"
 
 msgid "Not enough money"
 msgstr "お金が足りません"
@@ -2094,6 +2121,9 @@ msgstr "実を摘む"
 msgid "Pick up and move (click a piece)"
 msgstr "持ち上げて移動（クリック）"
 
+msgid "Pickaxe"
+msgstr "つるはし"
+
 msgid "Picturesque"
 msgstr "絵のような"
 
@@ -2120,6 +2150,9 @@ msgstr "提灯を3つ置く"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "置きましょう：町の雰囲気が上がります。"
+
+msgid "Plank"
+msgstr "板"
 
 msgid "Plant %d crops"
 msgstr "作物を%d個植える"
@@ -2256,6 +2289,9 @@ msgstr "蓮"
 msgid "Rent this land"
 msgstr "この土地を借りる"
 
+msgid "Rent this land first."
+msgstr "まずこの土地を借りましょう。"
+
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
 
@@ -2292,11 +2328,17 @@ msgstr "川辺の"
 msgid "Roadside shrine"
 msgstr "道端の祠"
 
+msgid "Rocks"
+msgstr "岩"
+
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所から（クリック）。"
+
+msgid "Rope"
+msgstr "縄"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "使い走り：売り子の注文を早く届けます。"
@@ -2336,6 +2378,9 @@ msgstr "苗"
 
 msgid "Save and back to the title"
 msgstr "セーブしてタイトルへ"
+
+msgid "Saw"
+msgstr "のこぎり"
 
 msgid "Sea bream"
 msgstr "鯛"
@@ -3221,6 +3266,9 @@ msgstr "義"
 
 msgid "You have %d"
 msgstr "持っている数: %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "好きなもの、覚えててくれたのね！ありがとう、うれしい一日になったわ。"

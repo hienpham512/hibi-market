@@ -73,6 +73,14 @@ MATERIALS = [
     ("bamboo", "Bamboo", 4, (0.62, 0.74, 0.40)),
     ("stone", "Stone", 4, (0.72, 0.70, 0.66)),
     ("cow_feed", "Cow feed", 6, (0.80, 0.70, 0.42)),   # (the feed mill's: D97)
+    # D223 (Hay Day-style): building materials and tools, dropped by harvests, workshops and customers (Materials)
+    ("plank", "Plank", 12, (0.74, 0.54, 0.32)),
+    ("nail", "Nails", 12, (0.44, 0.44, 0.46)),
+    ("rope", "Rope", 12, (0.88, 0.76, 0.46)),
+    ("land_deed", "Land deed", 30, (0.96, 0.92, 0.82)),
+    ("axe", "Axe", 20, (0.62, 0.64, 0.68)),
+    ("saw", "Saw", 20, (0.74, 0.76, 0.80)),
+    ("pickaxe", "Pickaxe", 20, (0.50, 0.50, 0.54)),
 ]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
 CATCH = [

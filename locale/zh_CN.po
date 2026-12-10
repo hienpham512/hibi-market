@@ -315,6 +315,9 @@ msgstr "秋"
 msgid "Average wait %d s"
 msgstr "平均等待%d秒"
 
+msgid "Axe"
+msgstr "斧头"
+
 msgid "Ayu"
 msgstr "香鱼"
 
@@ -341,6 +344,9 @@ msgstr "竹篱笆"
 
 msgid "Bamboo screen"
 msgstr "竹帘"
+
+msgid "Bamboo thicket"
+msgstr "竹丛"
 
 msgid "Bare soil"
 msgstr "裸露的土地"
@@ -605,6 +611,9 @@ msgstr "晴"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
+
+msgid "Clear it"
+msgstr "清除"
 
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
@@ -894,6 +903,9 @@ msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 msgid "Fair"
 msgstr "集市"
 
+msgid "Fallen logs"
+msgstr "倒下的木头"
+
 msgid "Falling leaves"
 msgstr "落叶"
 
@@ -1034,6 +1046,9 @@ msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
 
 msgid "Found %d of %d"
 msgstr "已发现 %d / %d"
+
+msgid "Found: %s!"
+msgstr "找到了：%s！"
 
 msgid "Fox shrine"
 msgstr "狐狸神社"
@@ -1482,6 +1497,9 @@ msgstr "湖畔（北）"
 msgid "Land"
 msgstr "土地"
 
+msgid "Land deed"
+msgstr "地契"
+
 msgid "Land for rent"
 msgstr "土地出租"
 
@@ -1752,6 +1770,9 @@ msgstr "我最后一首诗献给月亮。而这一首，献给你。"
 msgid "Mythic"
 msgstr "神话"
 
+msgid "Nails"
+msgstr "钉子"
+
 msgid "Name your market and farm"
 msgstr "为你的市集和农场取名"
 
@@ -1895,6 +1916,12 @@ msgstr "海苔饭团"
 
 msgid "Norimaki"
 msgstr "紫菜卷"
+
+msgid "Not enough land deeds: they turn up now and then while you farm and sell."
+msgstr "地契不够：种地和卖货时偶尔会得到。"
+
+msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
+msgstr "材料不够：木板、钉子和绳子来自收获、作坊和顾客。"
 
 msgid "Not enough money"
 msgstr "钱不够"
@@ -2094,6 +2121,9 @@ msgstr "摘果实"
 msgid "Pick up and move (click a piece)"
 msgstr "拿起并移动（点击物件）"
 
+msgid "Pickaxe"
+msgstr "十字镐"
+
 msgid "Picturesque"
 msgstr "如画的"
 
@@ -2120,6 +2150,9 @@ msgstr "放置 3 盏灯笼"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
+
+msgid "Plank"
+msgstr "木板"
 
 msgid "Plant %d crops"
 msgstr "种下 %d 株作物"
@@ -2256,6 +2289,9 @@ msgstr "莲"
 msgid "Rent this land"
 msgstr "租下这块地"
 
+msgid "Rent this land first."
+msgstr "先租下这块地。"
+
 msgid "Requests and orders"
 msgstr "请求与订单"
 
@@ -2292,11 +2328,17 @@ msgstr "河畔的"
 msgid "Roadside shrine"
 msgstr "路边小祠"
 
+msgid "Rocks"
+msgstr "岩石"
+
 msgid "Room for %d now"
 msgstr "现在可容纳 %d 只"
 
 msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
 msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集点（点击它们）。"
+
+msgid "Rope"
+msgstr "绳子"
 
 msgid "Runs errands: delivers the sellers' orders faster."
 msgstr "跑腿：更快交付店员的订单。"
@@ -2336,6 +2378,9 @@ msgstr "树苗"
 
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
+
+msgid "Saw"
+msgstr "锯子"
 
 msgid "Sea bream"
 msgstr "鲷鱼"
@@ -3221,6 +3266,9 @@ msgstr "义"
 
 msgid "You have %d"
 msgstr "已有 %d"
+
+msgid "You need the right tool: it turns up now and then while you farm and sell."
+msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "你记得我喜欢什么！谢谢，今天真开心。"
