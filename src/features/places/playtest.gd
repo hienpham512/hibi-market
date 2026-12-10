@@ -187,7 +187,7 @@ func run(on: Places, to_folder: String) -> void:
 		boat.visible = true
 		await _view(market, boat.position, 0.6, 0)
 		await _shot("t13a_merchant_boat")
-		_log("merchant boat at %s, sign %s" % [boat.position, (boat.get_node("OrderSign") as Label3D).text])
+		_log("merchant boat at %s" % boat.position)
 	for item: Variant in (game.orders[0] as Dictionary).items:
 		game.add_item(StringName(item), int(game.orders[0].items[item]))
 	play.open_orders()

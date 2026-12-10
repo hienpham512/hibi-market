@@ -71,18 +71,8 @@ func _write(board: Node3D, id: String) -> void:
 		l.shaded = true
 		l.position = Vector3(0, float(line[1]), 0.06)
 		board.add_child(l)
-	var tag := Label3D.new()  # (for every language: what the board is, over it)
-	tag.name = "WordsTag"
-	tag.text = tr("Land for rent") + " · " + tr(String(NAMES.get(id, id)))
-	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.fixed_size = false  # (D218: one size in the world)
-	tag.pixel_size = 0.0008 * GamePlay.MARKER_AT
-	tag.font_size = 26
-	tag.outline_size = 8
-	tag.modulate = Color("ffe2a0")
-	tag.outline_modulate = Color(0.1, 0.06, 0.03)
-	tag.position = Vector3(0, 2.3, 0)
-	board.add_child(tag)
+	# (D247: no floating tag over the board; the tooltip says what it is)
+	board.set_meta(&"tooltip", tr("Land for rent") + " · " + tr(String(NAMES.get(id, id))))
 
 
 func _town_centre() -> Vector2:

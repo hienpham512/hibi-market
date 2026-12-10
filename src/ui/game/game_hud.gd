@@ -20,6 +20,11 @@ signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
 signal tools_pressed  # (D187: the farm's tool bar, on demand)
+signal bell_pressed  # (D247: the notification list)
+signal achievements_pressed  # (D247: the achievements book)
+signal news_pressed  # (D247: the town news board)
+## D247: Hide UI on (the eye button or H): everything but the notifications is hidden; the world still takes clicks.
+signal hidden_ui_changed(hidden: bool)
 
 
 var game: GameState
@@ -64,6 +69,14 @@ var _preview_key: String = ""
 var _market_key: String = ""
 var _shown_coins: float = -1.0
 var _shown_fox: float = -1.0
+var _corner: HBoxContainer
+var _bell: Button
+var _bell_badge: Control
+var _eye: Button
+var _dock_row: HBoxContainer
+## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
+var hidden_ui: bool = false
+var _show_again: Button
 
 
 func _ready() -> void:
@@ -104,25 +117,19 @@ func _ready() -> void:
 	lv_col.add_child(lv_name)
 	_xp = _bar(84.0)
 	lv_col.add_child(_xp)
+	# D247 (the owner: "fix the HUD buttons so they make sense and take less screen"): the counters and the clock in
+	# one compact strip top left; the bell, Hide UI and Settings top right; one small row of line icons at the bottom.
 	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 16, 6))
+	top.add_child(wallet)
+	top.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var counters := HBoxContainer.new()
-	counters.add_theme_constant_override(&"separation", 16)
+	counters.add_theme_constant_override(&"separation", 14)
 	wallet.add_child(counters)
 	_coins = _counter(counters, "coin", tr("Coins"))
-	_fox = _counter(counters, "kitsunebi", tr("Kitsunebi (from spirits at night)"))
+	_fox = _counter(counters, "kokorozuke", tr("Kokorozuke: tips customers leave you"))
 	_atmos = _counter(counters, "lantern", tr("Atmosphere: decorations bring more and rarer visitors"))
-	# --- top right: the clock, the menu
-	var right := HBoxContainer.new()
-	right.anchor_left = 1.0
-	right.anchor_right = 1.0
-	right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	right.offset_right = -14
-	right.offset_top = 12
-	right.add_theme_constant_override(&"separation", 8)
-	add_child(right)
-	right.add_child(wallet)  # (top right: the counters, the clock, the menu)
 	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))
-	right.add_child(clock_pill)
+	top.add_child(clock_pill)
 	var clock_col := VBoxContainer.new()  # (the clock, and under it the season and weather: D97)
 	clock_col.add_theme_constant_override(&"separation", 0)
 	clock_pill.add_child(clock_col)
@@ -130,29 +137,47 @@ func _ready() -> void:
 	clock_col.add_child(clock_row)
 	_weather = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.75))
 	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_weather.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_weather.visible = false
 	clock_col.add_child(_weather)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
+	# --- top right: the notification bell, Hide UI, Settings
+	_corner = HBoxContainer.new()
+	_corner.anchor_left = 1.0
+	_corner.anchor_right = 1.0
+	_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_corner.offset_right = -14
+	_corner.offset_top = 12
+	_corner.add_theme_constant_override(&"separation", 8)
+	add_child(_corner)
+	_bell = Icons.round_button("bell", tr("Notifications"), 40.0, &"default", "", "", false, true)
+	_bell.pressed.connect(func() -> void: bell_pressed.emit())
+	_corner.add_child(_bell)
+	_bell_badge = _dot("0")
+	_bell.add_child(_bell_badge)
+	_bell_badge.visible = false
+	_eye = Icons.round_button("eye", tr("Hide the interface (H)"), 40.0, &"default", "", "", false, true)
+	_eye.pressed.connect(func() -> void: set_hidden_ui(true))
+	_corner.add_child(_eye)
+	var gear: Button = Icons.round_button("settings", tr("Settings"), 40.0, &"default", "", "", false, true)
+	gear.pressed.connect(func() -> void:
+		close_popups()
+		menu_pressed.emit())
+	_corner.add_child(gear)
+	_dock["settings"] = gear
 	_today = UiPanel.make(&"tag", Vector4(10, 4, 12, 4))  # (today's special, the fair, a blessing: D93)
-	_today.anchor_left = 1.0
-	_today.anchor_right = 1.0
-	_today.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_today.offset_right = -12
-	_today.offset_top = 122  # (under the top-right buttons: clear of the messages)
 	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_today)
+	top.add_child(_today)  # (D247: in the strip, after the clock)
+	for c: Node in top.get_children():  # (each piece its own height: the strip stays one slim line)
+		(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_today_row = HBoxContainer.new()
 	_today_row.add_theme_constant_override(&"separation", 8)
 	_today.add_child(_today_row)
 	_today.visible = false
-	# (D222, the owner: "too many buttons, not professional, too complicated": the top right keeps only the clock and
-	# the weather tip. The view turns with Q / E or a right-drag; Photo and Settings are in the dock's Menu.)
-	# --- bottom centre: a slim row of small buttons, nothing behind them
+	# --- bottom centre: one small row of line icons, names as tooltips (D247)
 	var tools := HBoxContainer.new()
-	tools.add_theme_constant_override(&"separation", 12)
+	tools.add_theme_constant_override(&"separation", 10)
 	tools.anchor_left = 0.5
 	tools.anchor_right = 0.5
 	tools.anchor_top = 1.0
@@ -161,34 +186,37 @@ func _ready() -> void:
 	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	tools.offset_bottom = -12
 	add_child(tools)
-	# (D187, D222: the dock keeps the four main ones; everything else is in one tidy Menu card above it)
-	_more_card = UiPanel.make(&"small", Vector4(16, 14, 16, 12))
+	_dock_row = tools
+	_more_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
 	_more_card.anchor_left = 0.5
 	_more_card.anchor_right = 0.5
 	_more_card.anchor_top = 1.0
 	_more_card.anchor_bottom = 1.0
 	_more_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_more_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_more_card.offset_bottom = -100
+	_more_card.offset_bottom = -70
 	_more_card.visible = false
 	add_child(_more_card)
 	_more_row = GridContainer.new()
-	_more_row.columns = 3
-	_more_row.add_theme_constant_override(&"h_separation", 14)
+	_more_row.columns = 4
+	_more_row.add_theme_constant_override(&"h_separation", 12)
 	_more_row.add_theme_constant_override(&"v_separation", 8)
 	_more_card.add_child(_more_row)
 	for entry: Array in [["hoe", tr("Tools"), tools_pressed, &"default", false],
+			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", false],
 			["orders", tr("Orders"), orders_pressed, &"default", false],
-			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", true],
-			["goals", tr("Today"), today_pressed, &"default", true],
+			["shop", tr("Shop"), shop_pressed, &"buy", false],
+			["build", tr("Build (G)"), build_pressed, &"primary", false],
+			["book", tr("Books"), book_pressed, &"default", false],
+			["goals", tr("Today"), today_pressed, &"default", false],
+			["menu", tr("More"), Signal(), &"default", false],
 			["person", tr("Staff"), staff_pressed, &"default", true],
-			["book", tr("Books"), book_pressed, &"default", true],
+			["medal", tr("Achievements"), achievements_pressed, &"default", true],
 			["camera", tr("Photo"), photo_pressed, &"default", true],
-			["settings", tr("Settings"), menu_pressed, &"default", true],
-			["menu", tr("Menu"), Signal(), &"default", false],
-			["shop", tr("Shop"), shop_pressed, &"buy", false], ["build", tr("Build (G)"), build_pressed, &"primary", false]]:
+			["news", tr("Town news"), news_pressed, &"default", true]]:
 		var in_more: bool = entry[4]
-		var b: Button = Icons.round_button(entry[0], entry[1], 44.0 if in_more else 50.0, entry[3])
+		var b: Button = Icons.round_button(entry[0], entry[1], 42.0 if in_more else (48.0 if entry[0] == "build" else 44.0),
+			entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
 		if entry[0] == "menu":
 			_more_button = b
@@ -198,7 +226,10 @@ func _ready() -> void:
 			b.pressed.connect(func() -> void:
 				_more_card.visible = false
 				sig.emit())
-		(_more_row if in_more else tools).add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 60.0 if in_more else 66.0))
+		if in_more:
+			_more_row.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 58.0))
+		else:
+			tools.add_child(b)
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
@@ -217,7 +248,7 @@ func _ready() -> void:
 	rings.anchor_bottom = 1.0
 	rings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	rings.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	rings.offset_bottom = -104
+	rings.offset_bottom = -70
 	rings.alignment = BoxContainer.ALIGNMENT_CENTER
 	rings.opened.connect(func() -> void: orders_pressed.emit())
 	add_child(rings)
@@ -226,7 +257,7 @@ func _ready() -> void:
 	_toast_pill.anchor_left = 0.5
 	_toast_pill.anchor_right = 0.5
 	_toast_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_toast_pill.offset_top = 66
+	_toast_pill.offset_top = 70
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_pill)
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
@@ -245,7 +276,7 @@ func _ready() -> void:
 	add_child(_hint)
 	# --- left: the chapter's goals
 	_goals_card = UiPanel.make(&"small", Vector4(16, 12, 16, 14))
-	_goals_card.position = Vector2(10, 108)
+	_goals_card.position = Vector2(10, 112)
 	add_child(_goals_card)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
@@ -391,11 +422,11 @@ func _process(delta: float) -> void:
 			_orders_badge.visible = ready > 0
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
-		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open
+		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
-		_toast_pill.visible = _toast_t > 0.0
+		_toast_pill.visible = _toast_t > 0.0 and not hidden_ui
 
 
 ## The clock's words (period · time).
@@ -415,14 +446,14 @@ func set_today(entries: Array) -> void:
 	for e: Array in entries:
 		var a: HBoxContainer = Icons.amount(String(e[0]), String(e[1]), 22.0, UiPanel.TEXT)
 		_today_row.add_child(a)
-	_today.visible = not entries.is_empty()
+	_today.visible = not entries.is_empty() and not hidden_ui
 
 
 ## The market's sign: open or closed, its words, whether it glows (sold out, nearly over), whether a second press closes.
 func set_market(open: bool, text: String, glow: bool, armed: bool, fraction: float = 0.0) -> void:
 	if _market_sign == null:
 		return
-	_market_sign.visible = true
+	_market_sign.visible = not hidden_ui
 	var key: String = "%s|%s|%s|%s|%.3f" % [open, text, glow, armed, fraction]
 	if key == _market_key:
 		return
@@ -480,9 +511,10 @@ func market_button() -> Control:
 
 
 func set_weather(text: String) -> void:
-	if _weather != null:
-		_weather.text = text
+	if _weather != null:  # (D247: one line under the clock; the rest, the wanted goods and the next hour, as its tooltip)
+		_weather.text = text.get_slice("\n", 0)
 		_weather.visible = not text.is_empty()
+		(_weather.get_parent().get_parent() as Control).tooltip_text = text
 
 
 func set_clock(text: String) -> void:
@@ -495,7 +527,7 @@ func counter_spot(id: String) -> Vector2:
 	match id:
 		"coin":
 			return _coins.get_global_rect().get_center() + Vector2(-26, 0)
-		"kitsunebi":
+		"kitsunebi", "kokorozuke":
 			return _fox.get_global_rect().get_center() + Vector2(-26, 0)
 	if _dock.has(id):
 		return (_dock[id] as Control).get_global_rect().get_center()
@@ -515,6 +547,27 @@ func close_popups(keep: Object = null) -> void:
 		if c.is_valid():
 			c.call()
 	closers.clear()
+
+
+## D247: a small tooltip by the mouse naming what it is over in the world ("" hides it). Words live here, never
+## floating over objects.
+var _tip: UiPanel
+var _tip_text: Label
+
+
+func world_tip(text: String) -> void:
+	if _tip == null:
+		_tip = UiPanel.make(&"tag", Vector4(10, 4, 10, 5))
+		_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_tip)
+		_tip_text = UiStyle.label("", 10, UiPanel.TEXT)
+		_tip_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_tip.add_child(_tip_text)
+	_tip.visible = not text.is_empty() and not hidden_ui
+	if _tip.visible:
+		_tip_text.text = text
+		_tip.reset_size()
+		_tip.position = get_viewport().get_mouse_position() + Vector2(18, 14)
 
 
 func toast(text: String) -> void:
@@ -640,8 +693,55 @@ const ONLY_IN: Dictionary = {"hoe": &"farm"}
 
 func set_place(place: StringName) -> void:
 	for icon: String in ONLY_IN:
-		if not _dock.has(icon):
-			continue
-		var b: Control = _dock[icon]
-		var column: Control = b.get_parent().get_parent() as Control if b.get_parent() != null else null  # (captioned: column > centre > button)
-		(column if column != null else b).visible = ONLY_IN[icon] == place
+		if _dock.has(icon):
+			(_dock[icon] as Control).visible = ONLY_IN[icon] == place
+
+
+## D247 Hide UI: hides everything but the notifications (and a faint eye to bring it back); H toggles it. Clicks on the
+## world keep working.
+func set_hidden_ui(on: bool) -> void:
+	if hidden_ui == on:
+		return
+	hidden_ui = on
+	close_popups()
+	for c: Node in get_children():
+		if c is Control and c != _show_again and not c.is_in_group(&"keep_when_hidden"):
+			if on:
+				c.set_meta(&"was_visible", (c as Control).visible)
+				(c as Control).visible = false
+			elif c.has_meta(&"was_visible"):
+				(c as Control).visible = bool(c.get_meta(&"was_visible"))
+				c.remove_meta(&"was_visible")
+	if _show_again == null:
+		_show_again = Icons.round_button("eye_off", tr("Show the interface (H)"), 34.0, &"default", "", "", false, true)
+		_show_again.anchor_left = 1.0
+		_show_again.anchor_right = 1.0
+		_show_again.offset_left = -48
+		_show_again.offset_top = 12
+		_show_again.modulate.a = 0.55
+		_show_again.pressed.connect(func() -> void: set_hidden_ui(false))
+		add_child(_show_again)
+	_show_again.visible = on
+	hidden_ui_changed.emit(on)
+
+
+## The bottom row shown or hidden (build mode hides it).
+func set_dock_visible(on: bool) -> void:
+	if _dock_row != null:
+		_dock_row.visible = on and not hidden_ui
+	if not on and _more_card != null:
+		_more_card.visible = false
+
+
+## The bell's badge: how many notifications wait unread (0 hides it).
+func set_unread(n: int) -> void:
+	if _bell_badge != null:
+		_bell_badge.visible = n > 0
+		((_bell_badge.get_child(0)) as Label).text = str(mini(n, 99))
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k != null and k.pressed and not k.echo and k.keycode == KEY_H and not k.ctrl_pressed and not k.meta_pressed:
+		set_hidden_ui(not hidden_ui)
+		get_viewport().set_input_as_handled()

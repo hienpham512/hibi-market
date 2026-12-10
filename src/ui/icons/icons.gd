@@ -34,7 +34,7 @@ static func is_line(id: String) -> bool:
 ## for the main action, gold for buying), an optional small badge (a price, a count, a time) at its foot;
 ## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.
 static func round_button(id: String, tip: String, size: float = 54.0, button_kind: StringName = &"default",
-		badge: String = "", fallback: String = "", art: bool = false) -> Button:
+		badge: String = "", fallback: String = "", art: bool = false, line_only: bool = false) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(size, size)
 	b.focus_mode = Control.FOCUS_NONE
@@ -71,7 +71,7 @@ static func round_button(id: String, tip: String, size: float = 54.0, button_kin
 		b.add_theme_stylebox_override(state, box)
 	# (the full art first, everywhere it exists: the owner, 8 Dec, D87; the glowing line icon for the controls that have
 	# no picture: undo, turn, close…)
-	var tex: Texture2D = get_icon(id)
+	var tex: Texture2D = null if line_only and line_texture(id) != null else get_icon(id)  # (D247: the HUD in line icons)
 	art = tex != null
 	if tex == null:
 		tex = line_texture(id)

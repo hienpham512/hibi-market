@@ -303,3 +303,15 @@ func test_chime_sounds() -> void:
 	assert_true(RarityChime.play(&"boom", _holder) == null)
 	var played: RarityChime = RarityChime.play(&"chime", _holder)
 	assert_true(played != null and played.get_child_count() == 2, "two notes")
+
+
+## D247: a plate fits its text: long names shrink a step, then are cut; the plate is never narrower than the text.
+func test_plates_fit_long_names() -> void:
+	var short: Array = RarityPlate.fit_text("Hana", UiStyle.BODY_FONT)
+	assert_eq(int(short[1]), RarityPlate.FONT_SIZE, "a short name keeps its size")
+	var long_name: String = "Великая госпожа Бякко из северного леса у горы"
+	var fitted: Array = RarityPlate.fit_text(long_name, UiStyle.BODY_FONT)
+	assert_true((fitted[2] as Vector2).x <= RarityPlate.MAX_TEXT_PX + 0.5, "never wider than the plate allows")
+	assert_true(int(fitted[1]) >= RarityPlate.MIN_FONT_SIZE, "shrinks no smaller than the minimum")
+	var cjk: Array = RarityPlate.fit_text("伝  白狐様の大いなる北の森の守り神さま", UiStyle.BODY_FONT)
+	assert_true((cjk[2] as Vector2).x <= RarityPlate.MAX_TEXT_PX + 0.5, "CJK names fit too")

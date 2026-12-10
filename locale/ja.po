@@ -180,9 +180,6 @@ msgstr "道までの小道を敷きました"
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
 
-msgid "A small one"
-msgstr "小さいのが釣れた"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
 
@@ -939,9 +936,6 @@ msgstr "農具・資材"
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
-msgid "Fed ×%d"
-msgstr "エサやり ×%d"
-
 msgid "Feed all"
 msgstr "全員にエサ"
 
@@ -1140,9 +1134,6 @@ msgstr "夕暮れ"
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
 
-msgid "Good catch"
-msgstr "いい釣り！"
-
 msgid "Goods"
 msgstr "品物"
 
@@ -1199,9 +1190,6 @@ msgstr "畑で育てて品物を作り、いつでも店に並べましょう。
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
-
-msgid "Grows faster!"
-msgstr "早く育つ！"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
@@ -1280,6 +1268,9 @@ msgstr "サギ"
 
 msgid "Hibi"
 msgstr "ひび"
+
+msgid "Hide the interface (H)"
+msgstr "画面の表示を隠す（H）"
 
 msgid "High"
 msgstr "高"
@@ -1479,14 +1470,14 @@ msgstr "きつねうどん"
 msgid "Kitsunebi"
 msgstr "狐火"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "狐火（夜の妖怪から）"
-
 msgid "Kodama"
 msgstr "木霊"
 
 msgid "Koi pond"
 msgstr "鯉の池"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "心付け：お客さんが置いていくお礼"
 
 msgid "Koma"
 msgstr "狛"
@@ -1689,9 +1680,6 @@ msgstr "最大"
 msgid "Medium"
 msgstr "中"
 
-msgid "Menu"
-msgstr "メニュー"
-
 msgid "Menu board"
 msgstr "お品書き"
 
@@ -1730,6 +1718,9 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月"
+
+msgid "More"
+msgstr "その他"
 
 msgid "More tools"
 msgstr "その他の道具"
@@ -1992,6 +1983,9 @@ msgstr "今日はなし"
 msgid "Notice board"
 msgstr "掲示板"
 
+msgid "Notifications"
+msgstr "お知らせ"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "次は品物づくり：菓子工房にお米を入れて、お餅を受け取りましょう。"
 
@@ -2117,9 +2111,6 @@ msgstr "貼り付け (V)"
 
 msgid "Paths"
 msgstr "道"
-
-msgid "Perfect!"
-msgstr "完璧！"
 
 msgid "Persimmon tree"
 msgstr "柿の木"
@@ -2519,6 +2510,9 @@ msgstr "店にはお客が要る。お客には家が要る。"
 
 msgid "Show or hide the goals"
 msgstr "目標を表示/非表示"
+
+msgid "Show the interface (H)"
+msgstr "画面の表示を戻す（H）"
 
 msgid "Shrine decorations"
 msgstr "神社の飾り"
@@ -3009,14 +3003,8 @@ msgstr "栄える"
 msgid "Till with the hoe"
 msgstr "くわで耕す"
 
-msgid "Tilled"
-msgstr "耕しました"
-
 msgid "Time of day"
 msgstr "時間帯"
-
-msgid "Tip"
-msgstr "チップ"
 
 msgid "Tips"
 msgstr "チップ"
@@ -3078,14 +3066,14 @@ msgstr "合計: %d銭"
 msgid "Town hall"
 msgstr "町役場"
 
+msgid "Town news"
+msgstr "町のかわら版"
+
 msgid "Town well"
 msgstr "町の井戸"
 
 msgid "Townhouse"
 msgstr "町家"
-
-msgid "Trap set"
-msgstr "わなを仕掛けた"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"

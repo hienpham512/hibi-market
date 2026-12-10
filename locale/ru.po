@@ -180,9 +180,6 @@ msgstr "К нему проложена тропинка до дороги"
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
-msgid "A small one"
-msgstr "Маленькая"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Особый заказ: бабушка Фуми хочет моти. Нажмите на неё, примите заказ и отдайте его через «Заказы»."
 
@@ -939,9 +936,6 @@ msgstr "Товары для фермы"
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
-msgid "Fed ×%d"
-msgstr "Накормлено ×%d"
-
 msgid "Feed all"
 msgstr "Покормить всех"
 
@@ -1140,9 +1134,6 @@ msgstr "Золотой час"
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
 
-msgid "Good catch"
-msgstr "Хороший улов"
-
 msgid "Goods"
 msgstr "Товары"
 
@@ -1199,9 +1190,6 @@ msgstr "Выращивайте и делайте товары на ферме и
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
-
-msgid "Grows faster!"
-msgstr "Растёт быстрее!"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
@@ -1280,6 +1268,9 @@ msgstr "Цапля"
 
 msgid "Hibi"
 msgstr "Хиби"
+
+msgid "Hide the interface (H)"
+msgstr "Скрыть интерфейс (H)"
 
 msgid "High"
 msgstr "Высокое"
@@ -1479,14 +1470,14 @@ msgstr "Кицунэ-удон"
 msgid "Kitsunebi"
 msgstr "Кицунэби"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "Кицунэби (от духов ночью)"
-
 msgid "Kodama"
 msgstr "Кодама"
 
 msgid "Koi pond"
 msgstr "Пруд с карпами кои"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "Кокородзукэ: чаевые от покупателей"
 
 msgid "Koma"
 msgstr "Кома"
@@ -1689,9 +1680,6 @@ msgstr "Макс."
 msgid "Medium"
 msgstr "Среднее"
 
-msgid "Menu"
-msgstr "Меню"
-
 msgid "Menu board"
 msgstr "Доска меню"
 
@@ -1730,6 +1718,9 @@ msgstr "Момо"
 
 msgid "Moon"
 msgstr "Луна"
+
+msgid "More"
+msgstr "Ещё"
 
 msgid "More tools"
 msgstr "Ещё инструменты"
@@ -1992,6 +1983,9 @@ msgstr "Сегодня ничего"
 msgid "Notice board"
 msgstr "Доска объявлений"
 
+msgid "Notifications"
+msgstr "Уведомления"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "Теперь товар: положите рис на кухню сладостей и заберите моти."
 
@@ -2117,9 +2111,6 @@ msgstr "Вставить (V)"
 
 msgid "Paths"
 msgstr "Дорожки"
-
-msgid "Perfect!"
-msgstr "Идеально!"
 
 msgid "Persimmon tree"
 msgstr "Хурма"
@@ -2519,6 +2510,9 @@ msgstr "Лавкам нужны покупатели, а покупателям 
 
 msgid "Show or hide the goals"
 msgstr "Показать или скрыть цели"
+
+msgid "Show the interface (H)"
+msgstr "Показать интерфейс (H)"
 
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
@@ -3009,14 +3003,8 @@ msgstr "цветущий"
 msgid "Till with the hoe"
 msgstr "Вскопать мотыгой"
 
-msgid "Tilled"
-msgstr "Вскопано"
-
 msgid "Time of day"
 msgstr "Время суток"
-
-msgid "Tip"
-msgstr "Чаевые"
 
 msgid "Tips"
 msgstr "Чаевые"
@@ -3078,14 +3066,14 @@ msgstr "Итого: %d銭"
 msgid "Town hall"
 msgstr "Ратуша"
 
+msgid "Town news"
+msgstr "Городские новости"
+
 msgid "Town well"
 msgstr "Городской колодец"
 
 msgid "Townhouse"
 msgstr "Городской дом"
-
-msgid "Trap set"
-msgstr "Ловушка поставлена"
 
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"

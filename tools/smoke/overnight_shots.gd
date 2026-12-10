@@ -1,0 +1,77 @@
+extends SceneTree
+## D247: pictures for the overnight list (tools/overnight_shots.sh): a new game, then each named scene set up and
+## saved to docs/screenshots/overnight/<name>.jpg. Untyped on purpose (a -s script can't name the game's classes).
+##   -- --out=<dir> --only=hud_market,hud_farm
+
+var frame: int = 0
+var out: String = ""
+var only: Array = []
+var shots: Array = []
+var idx: int = -1
+var wait: int = 0
+var pl
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):
+			out = a.substr(6)
+		elif a.begins_with("--only="):
+			only = a.substr(7).split(",")
+	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land",
+		"stall_recipes", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse",
+		"achievements", "news"]
+	if not only.is_empty():
+		shots = shots.filter(func(s): return only.has(s))
+	change_scene_to_file("res://src/features/places/places.tscn")
+
+
+func _process(_delta: float) -> bool:
+	frame += 1
+	pl = current_scene
+	if pl == null or not ("places" in pl):
+		return false
+	if frame == 30:
+		if pl.title != null:
+			pl.title.queue_free()
+		pl.game.tutorial_active = false
+		pl.game.story_seen.append(pl.game.chapter)  # (no intro scene over the pictures)
+		pl._start()
+	if frame < 200:
+		return false
+	if wait > 0:
+		wait -= 1
+		if wait == 0:
+			_save(shots[idx])
+		return false
+	idx += 1
+	if idx >= shots.size():
+		print("SHOTS done")
+		return true
+	_setup(shots[idx])
+	wait = 90
+	return false
+
+
+func _setup(name: String) -> void:
+	var hud = pl.hud
+	hud.close_popups()
+	if hud.hidden_ui:
+		hud.set_hidden_ui(false)
+	var play = pl.play
+	match name:
+		"hud_market":
+			pl.switch_to(&"market")
+		"hud_hidden":
+			hud.set_hidden_ui(true)
+		"hud_farm":
+			pl.switch_to(&"farm")
+		_:
+			if play.has_method("overnight_shot"):
+				play.overnight_shot(name)
+
+
+func _save(name: String) -> void:
+	var img: Image = root.get_texture().get_image()
+	img.save_jpg(out.path_join(name + ".jpg"), 0.85)
+	print("SHOT ", name)

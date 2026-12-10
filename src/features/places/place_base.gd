@@ -538,7 +538,51 @@ func atmosphere() -> int:
 	return total
 
 
-## A floating word over something (a sale's coins, a harvest), rising and fading (shown after an accepted answer).
+## D247 (the owner: "remove all floating text over objects, it looks bad"): what a harvest, a sale or a tip gives pops
+## up as its picture with a small number beside it (no words), rising and fading (after an accepted answer: rule 7).
+## `amount` may be "" (the picture alone).
+func float_pop(at: Vector3, icon_id: String, amount: String = "", colour: Color = Color(1.0, 0.95, 0.85)) -> void:
+	var tex: Texture2D = Icons.best(icon_id)
+	if tex == null:
+		if not amount.is_empty():
+			float_text(at, amount, colour)
+		return
+	var pop := Node3D.new()
+	add_child(pop)
+	pop.position = at
+	var pic := Sprite3D.new()
+	pic.texture = tex
+	pic.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	pic.no_depth_test = true
+	pic.render_priority = 4
+	pic.pixel_size = 0.55 / maxf(1.0, float(tex.get_width()))
+	if Icons.is_line(icon_id):
+		pic.modulate = Color("fff1d6")
+	pop.add_child(pic)
+	if not amount.is_empty():
+		var num := Label3D.new()
+		num.text = amount
+		num.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		num.pixel_size = 0.0045
+		num.font_size = 44
+		num.outline_size = 12
+		num.modulate = colour
+		num.outline_modulate = Color(0.25, 0.14, 0.08)
+		num.no_depth_test = true
+		num.render_priority = 5
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		num.offset = Vector2(70, 0)
+		pop.add_child(num)
+	var t := create_tween().set_parallel()
+	t.tween_property(pop, ^"position:y", at.y + 1.2, 1.3).set_ease(Tween.EASE_OUT)
+	t.tween_property(pic, ^"modulate:a", 0.0, 0.9).set_delay(0.5)
+	for n: Node in pop.get_children():
+		if n is Label3D:
+			t.tween_property(n, ^"modulate:a", 0.0, 0.9).set_delay(0.5)
+	t.chain().tween_callback(pop.queue_free)
+
+
+## A floating mark over something (a number, ♪, ♥, …): never words (D247), rising and fading.
 func float_text(at: Vector3, text: String, colour: Color = Color(1.0, 0.92, 0.55)) -> void:
 	var label := Label3D.new()
 	label.text = text

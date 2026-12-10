@@ -536,10 +536,7 @@ func toggle() -> void:
 
 
 func _set_dock(on: bool) -> void:
-	for k: String in hud._dock:
-		var holder: Control = (hud._dock[k] as Control).get_parent().get_parent() as Control
-		holder.get_parent().visible = on
-		break
+	hud.set_dock_visible(on)
 
 
 # --- input --------------------------------------------------------------------------------------------------------------
@@ -1105,22 +1102,4 @@ func _show_overlay(on: bool) -> void:
 	_overlay_mesh.material_override = _vertex_material()
 	_overlay_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	m.add_child(_overlay_mesh)
-	for id: String in MarketGrid.PLOTS:  # (land to buy: its price over its middle; land owned: its atmosphere stars, D91)
-		if game.land_plots.has(id):
-			continue  # (D224, the owner: "remove the five stars on the market": owned land shows nothing over it)
-		var spec: Array = MarketGrid.PLOTS[id]
-		var r: Rect2 = spec[0]
-		var label := Label3D.new()
-		label.name = "PlotPrice_%s" % id
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.fixed_size = false
-		label.pixel_size = 0.0009 * GamePlay.MARKER_AT
-		label.font_size = 28
-		label.outline_size = 8
-		label.no_depth_test = true
-		label.modulate = Color("ffe2a0")
-		label.outline_modulate = Color(0.1, 0.06, 0.03)
-		label.text = (Money.t("%d銭") % int(spec[1])) if game.level >= int(spec[2]) else (tr("Level %d") % int(spec[2]))
-		var mid: Vector2 = r.get_center()
-		label.position = Vector3(mid.x, 3.0, mid.y)
-		m.add_child(label)
+	# (D247: no floating prices over land: the 貸地 boards and the land office show them)

@@ -180,9 +180,6 @@ msgstr "已为它铺好通往道路的小路"
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
-msgid "A small one"
-msgstr "钓到一条小的"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
 
@@ -939,9 +936,6 @@ msgstr "农用品"
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
-msgid "Fed ×%d"
-msgstr "已喂 ×%d"
-
 msgid "Feed all"
 msgstr "全部喂食"
 
@@ -1140,9 +1134,6 @@ msgstr "黄金时刻"
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
 
-msgid "Good catch"
-msgstr "钓得好"
-
 msgid "Goods"
 msgstr "商品"
 
@@ -1199,9 +1190,6 @@ msgstr "在农场种植、制作商品，随时给摊位补货：市集从不打
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
-
-msgid "Grows faster!"
-msgstr "长得更快！"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s长成；每块地收获%d个，可卖可做菜。"
@@ -1280,6 +1268,9 @@ msgstr "鹭"
 
 msgid "Hibi"
 msgstr "日日"
+
+msgid "Hide the interface (H)"
+msgstr "隐藏界面（H）"
 
 msgid "High"
 msgstr "高"
@@ -1479,14 +1470,14 @@ msgstr "狐狸乌冬面"
 msgid "Kitsunebi"
 msgstr "狐火"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "狐火（来自夜里的妖怪）"
-
 msgid "Kodama"
 msgstr "木灵"
 
 msgid "Koi pond"
 msgstr "锦鲤池"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "心付（小费）：客人留给你的谢礼"
 
 msgid "Koma"
 msgstr "狛"
@@ -1689,9 +1680,6 @@ msgstr "最多"
 msgid "Medium"
 msgstr "中"
 
-msgid "Menu"
-msgstr "菜单"
-
 msgid "Menu board"
 msgstr "菜单板"
 
@@ -1730,6 +1718,9 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月亮"
+
+msgid "More"
+msgstr "更多"
 
 msgid "More tools"
 msgstr "更多工具"
@@ -1992,6 +1983,9 @@ msgstr "今天没有"
 msgid "Notice board"
 msgstr "告示牌"
 
+msgid "Notifications"
+msgstr "通知"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "现在做商品：把米放进点心坊，再领取麻糬。"
 
@@ -2117,9 +2111,6 @@ msgstr "粘贴 (V)"
 
 msgid "Paths"
 msgstr "道路"
-
-msgid "Perfect!"
-msgstr "完美！"
 
 msgid "Persimmon tree"
 msgstr "柿子树"
@@ -2519,6 +2510,9 @@ msgstr "店铺需要客人，客人需要住处。"
 
 msgid "Show or hide the goals"
 msgstr "显示或隐藏目标"
+
+msgid "Show the interface (H)"
+msgstr "显示界面（H）"
 
 msgid "Shrine decorations"
 msgstr "神社装饰"
@@ -3009,14 +3003,8 @@ msgstr "兴旺的"
 msgid "Till with the hoe"
 msgstr "用锄头翻地"
 
-msgid "Tilled"
-msgstr "翻好了"
-
 msgid "Time of day"
 msgstr "时段"
-
-msgid "Tip"
-msgstr "小费"
 
 msgid "Tips"
 msgstr "小费"
@@ -3078,14 +3066,14 @@ msgstr "合计：%d銭"
 msgid "Town hall"
 msgstr "镇公所"
 
+msgid "Town news"
+msgstr "城镇新闻"
+
 msgid "Town well"
 msgstr "镇上的水井"
 
 msgid "Townhouse"
 msgstr "町屋"
-
-msgid "Trap set"
-msgstr "鱼笼已放好"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"

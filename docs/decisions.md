@@ -3550,3 +3550,27 @@ placeable plots, rotation, farmhouse interior, ponds, land expansion, seasonal a
 orders, grass ground, NPCs off water, tree bases, lake lamps, home move-in cards, pharmacy, the bansho guard post and
 lost items, NPC fishermen, the boat store, ship schedules with notifications, the land office run by Ishida). Brief,
 decisions and priorities: docs/requests/2026-12-10-owner-overnight-list.md. (Owner, written by Claude in chat.)
+
+## D247 — No floating words over the world (10–11 Dec, overnight list item 1)
+The owner: "remove all floating text over objects, it looks bad". Decision (Claude): what a harvest, sale, tip or
+pick gives pops up as **its picture with a small number** (`PlaceBase.float_pop`), never words; marks like ♪, ♥ and
+"…" stay. The billboard tags are gone: the merchant boat's "Orders (n)" is the orders line icon with its count, the
+売地/貸地 boards lose their floating tags (the carved words on the boards stay: they are the board's art), and the
+market's plot prices are no longer floated over the land (the boards and the land office show them). Words moved to
+a **small tooltip by the mouse** (`GameHud.world_tip`): a building's name, a board's purpose, a customer's name, the
+boat's order count. "Resting" and similar states go to the toast.
+
+## D248 — Name plates fit their text (11 Dec, item 2)
+`RarityPlate.fit_text` measures with a `TextLine` (the shaping a Label3D uses, fallback fonts included), sizes the
+plate to the text plus padding, shrinks 28 → 24 → 20 px for long names, then cuts with an ellipsis past 420 px. Test:
+Russian and CJK long names fit.
+
+## D249 — HUD layout and Hide UI (11 Dec, item 7)
+Top left, one slim strip: level, coins / kokorozuke / atmosphere, the clock with one weather line (the wanted goods
+and next hour in its tooltip), today's special. Top right: the notification bell, the Hide UI eye, Settings. Bottom
+centre: one row of line icons with tooltips (Tools on the farm only, Storehouse, Orders, Shop, Build, Books, Today,
+More); More holds Staff, Achievements, Photo, Town news. The place switch sits under the strip. **Hide UI**: the eye
+or `H` hides everything except notifications, leaving a faint eye to bring it back; clicks on the world still work.
+Build mode hides the row through `GameHud.set_dock_visible` (no more reaching into the dock's parents).
+`Icons.round_button(..., line_only)` draws the line icon even when full art exists (the HUD only; D87's full art
+stays everywhere else).

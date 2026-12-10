@@ -180,9 +180,6 @@ msgstr "Un chemin jusqu'à la route a été posé"
 msgid "A random one of a tier:"
 msgstr "Au hasard dans un rang :"
 
-msgid "A small one"
-msgstr "Un petit"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Une demande spéciale : Mamie Fumi veut des mochi. Cliquez sur elle, acceptez, puis livrez depuis les Commandes."
 
@@ -939,9 +936,6 @@ msgstr "Articles agricoles"
 msgid "Favourite goods found: %d/%d"
 msgstr "Produits préférés trouvés : %d/%d"
 
-msgid "Fed ×%d"
-msgstr "Nourri ×%d"
-
 msgid "Feed all"
 msgstr "Tout nourrir"
 
@@ -1140,9 +1134,6 @@ msgstr "Heure dorée"
 msgid "Goldfish scooping"
 msgstr "Pêche aux poissons rouges"
 
-msgid "Good catch"
-msgstr "Belle prise"
-
 msgid "Goods"
 msgstr "Produits"
 
@@ -1199,9 +1190,6 @@ msgstr "Cultivez et fabriquez à la ferme, et remplissez vos étals quand vous v
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultivez du thé et torréfiez-le à la ferme, et je rouvrirai la maison de thé."
-
-msgid "Grows faster!"
-msgstr "Pousse plus vite !"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Pousse en %s ; chaque parcelle donne %d à vendre ou cuisiner."
@@ -1280,6 +1268,9 @@ msgstr "Héron"
 
 msgid "Hibi"
 msgstr "Hibi"
+
+msgid "Hide the interface (H)"
+msgstr "Masquer l'interface (H)"
 
 msgid "High"
 msgstr "Élevé"
@@ -1479,14 +1470,14 @@ msgstr "Udon kitsune"
 msgid "Kitsunebi"
 msgstr "Kitsunebi"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "Kitsunebi (des esprits la nuit)"
-
 msgid "Kodama"
 msgstr "Kodama"
 
 msgid "Koi pond"
 msgstr "Bassin à koï"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "Kokorozuke : les pourboires des clients"
 
 msgid "Koma"
 msgstr "Koma"
@@ -1689,9 +1680,6 @@ msgstr "Max"
 msgid "Medium"
 msgstr "Moyen"
 
-msgid "Menu"
-msgstr "Menu"
-
 msgid "Menu board"
 msgstr "Ardoise du menu"
 
@@ -1730,6 +1718,9 @@ msgstr "Momo"
 
 msgid "Moon"
 msgstr "Lune"
+
+msgid "More"
+msgstr "Plus"
 
 msgid "More tools"
 msgstr "Plus d'outils"
@@ -1992,6 +1983,9 @@ msgstr "Rien aujourd'hui"
 msgid "Notice board"
 msgstr "Panneau d'affichage"
 
+msgid "Notifications"
+msgstr "Notifications"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "Maintenant un produit : mettez du riz dans la cuisine à douceurs et récupérez les mochi."
 
@@ -2117,9 +2111,6 @@ msgstr "Coller (V)"
 
 msgid "Paths"
 msgstr "Chemins"
-
-msgid "Perfect!"
-msgstr "Parfait !"
 
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
@@ -2519,6 +2510,9 @@ msgstr "Les boutiques ont besoin de clients, et les clients de maisons."
 
 msgid "Show or hide the goals"
 msgstr "Afficher ou masquer les objectifs"
+
+msgid "Show the interface (H)"
+msgstr "Afficher l'interface (H)"
 
 msgid "Shrine decorations"
 msgstr "Les décorations de sanctuaire"
@@ -3009,14 +3003,8 @@ msgstr "florissant"
 msgid "Till with the hoe"
 msgstr "Labourer à la houe"
 
-msgid "Tilled"
-msgstr "Labouré"
-
 msgid "Time of day"
 msgstr "Moment de la journée"
-
-msgid "Tip"
-msgstr "Pourboire"
 
 msgid "Tips"
 msgstr "Pourboires"
@@ -3078,14 +3066,14 @@ msgstr "Total : %d銭"
 msgid "Town hall"
 msgstr "Mairie"
 
+msgid "Town news"
+msgstr "Nouvelles du bourg"
+
 msgid "Town well"
 msgstr "Puits du bourg"
 
 msgid "Townhouse"
 msgstr "Maison de ville"
-
-msgid "Trap set"
-msgstr "Nasse posée"
 
 msgid "Travellers' days (ferry)"
 msgstr "Les jours de voyageurs (bac)"

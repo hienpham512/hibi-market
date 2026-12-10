@@ -180,9 +180,6 @@ msgstr "Đã lát lối đi ra tới đường"
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
 
-msgid "A small one"
-msgstr "Con nhỏ"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
 
@@ -939,9 +936,6 @@ msgstr "Đồ làm nông"
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
-msgid "Fed ×%d"
-msgstr "Đã cho ăn ×%d"
-
 msgid "Feed all"
 msgstr "Cho tất cả ăn"
 
@@ -1140,9 +1134,6 @@ msgstr "Hoàng hôn vàng"
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
 
-msgid "Good catch"
-msgstr "Câu tốt"
-
 msgid "Goods"
 msgstr "Hàng hóa"
 
@@ -1199,9 +1190,6 @@ msgstr "Trồng trọt và làm hàng ở nông trại, bày hàng lên sạp b�
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
-
-msgid "Grows faster!"
-msgstr "Lớn nhanh hơn!"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Lớn trong %s; mỗi ô cho %d để bán hoặc nấu."
@@ -1280,6 +1268,9 @@ msgstr "Diệc"
 
 msgid "Hibi"
 msgstr "Hibi"
+
+msgid "Hide the interface (H)"
+msgstr "Ẩn giao diện (H)"
 
 msgid "High"
 msgstr "Cao"
@@ -1479,14 +1470,14 @@ msgstr "Udon kitsune"
 msgid "Kitsunebi"
 msgstr "Kitsunebi"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "Hồ hỏa (từ yêu quái ban đêm)"
-
 msgid "Kodama"
 msgstr "Kodama"
 
 msgid "Koi pond"
 msgstr "Ao cá koi"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "Kokorozuke: tiền boa khách để lại"
 
 msgid "Koma"
 msgstr "Koma"
@@ -1689,9 +1680,6 @@ msgstr "Tối đa"
 msgid "Medium"
 msgstr "Trung bình"
 
-msgid "Menu"
-msgstr "Menu"
-
 msgid "Menu board"
 msgstr "Bảng thực đơn"
 
@@ -1730,6 +1718,9 @@ msgstr "Momo"
 
 msgid "Moon"
 msgstr "Trăng"
+
+msgid "More"
+msgstr "Thêm"
 
 msgid "More tools"
 msgstr "Thêm công cụ"
@@ -1992,6 +1983,9 @@ msgstr "Hôm nay không có"
 msgid "Notice board"
 msgstr "Bảng tin"
 
+msgid "Notifications"
+msgstr "Thông báo"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "Giờ làm hàng: cho gạo vào bếp bánh kẹo rồi lấy mochi."
 
@@ -2117,9 +2111,6 @@ msgstr "Dán (V)"
 
 msgid "Paths"
 msgstr "Đường đi"
-
-msgid "Perfect!"
-msgstr "Hoàn hảo!"
 
 msgid "Persimmon tree"
 msgstr "Cây hồng"
@@ -2519,6 +2510,9 @@ msgstr "Cửa hàng cần khách, còn khách cần nhà ở."
 
 msgid "Show or hide the goals"
 msgstr "Hiện hoặc ẩn mục tiêu"
+
+msgid "Show the interface (H)"
+msgstr "Hiện giao diện (H)"
 
 msgid "Shrine decorations"
 msgstr "Đồ trang trí đền"
@@ -3009,14 +3003,8 @@ msgstr "phát đạt"
 msgid "Till with the hoe"
 msgstr "Xới bằng cuốc"
 
-msgid "Tilled"
-msgstr "Đã xới"
-
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"
-
-msgid "Tip"
-msgstr "Tiền boa"
 
 msgid "Tips"
 msgstr "Tiền boa"
@@ -3078,14 +3066,14 @@ msgstr "Tổng: %d銭"
 msgid "Town hall"
 msgstr "Tòa thị chính"
 
+msgid "Town news"
+msgstr "Tin tức thị trấn"
+
 msgid "Town well"
 msgstr "Giếng làng"
 
 msgid "Townhouse"
 msgstr "Nhà machiya"
-
-msgid "Trap set"
-msgstr "Đã đặt lờ"
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"

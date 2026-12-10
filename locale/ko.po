@@ -180,9 +180,6 @@ msgstr "길까지 이어지는 길을 깔았어요"
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
 
-msgid "A small one"
-msgstr "작은 녀석이에요"
-
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "특별 주문: 후미 할머니가 떡을 원해요. 할머니를 눌러 받은 뒤 주문에서 전달하세요."
 
@@ -939,9 +936,6 @@ msgstr "농사 용품"
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
-msgid "Fed ×%d"
-msgstr "먹이 ×%d"
-
 msgid "Feed all"
 msgstr "모두 먹이 주기"
 
@@ -1140,9 +1134,6 @@ msgstr "황금빛 저녁"
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
 
-msgid "Good catch"
-msgstr "잘 낚았어요"
-
 msgid "Goods"
 msgstr "물건"
 
@@ -1199,9 +1190,6 @@ msgstr "농장에서 키우고 물건을 만들어 언제든 가게를 채우세
 
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
-
-msgid "Grows faster!"
-msgstr "더 빨리 자라요!"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
@@ -1280,6 +1268,9 @@ msgstr "왜가리"
 
 msgid "Hibi"
 msgstr "히비"
+
+msgid "Hide the interface (H)"
+msgstr "인터페이스 숨기기 (H)"
 
 msgid "High"
 msgstr "높음"
@@ -1479,14 +1470,14 @@ msgstr "키쓰네 우동"
 msgid "Kitsunebi"
 msgstr "여우불"
 
-msgid "Kitsunebi (from spirits at night)"
-msgstr "여우불 (밤의 요괴에게서)"
-
 msgid "Kodama"
 msgstr "고다마"
 
 msgid "Koi pond"
 msgstr "잉어 연못"
+
+msgid "Kokorozuke: tips customers leave you"
+msgstr "고코로즈케: 손님이 두고 가는 팁"
 
 msgid "Koma"
 msgstr "코마"
@@ -1689,9 +1680,6 @@ msgstr "최대"
 msgid "Medium"
 msgstr "보통"
 
-msgid "Menu"
-msgstr "메뉴"
-
 msgid "Menu board"
 msgstr "메뉴판"
 
@@ -1730,6 +1718,9 @@ msgstr "모모"
 
 msgid "Moon"
 msgstr "달"
+
+msgid "More"
+msgstr "더 보기"
 
 msgid "More tools"
 msgstr "도구 더 보기"
@@ -1992,6 +1983,9 @@ msgstr "오늘은 없음"
 msgid "Notice board"
 msgstr "게시판"
 
+msgid "Notifications"
+msgstr "알림"
+
 msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
 msgstr "이제 물건 만들기: 과자 공방에 쌀을 넣고 모찌를 받아요."
 
@@ -2117,9 +2111,6 @@ msgstr "붙여넣기 (V)"
 
 msgid "Paths"
 msgstr "길"
-
-msgid "Perfect!"
-msgstr "완벽해요!"
 
 msgid "Persimmon tree"
 msgstr "감나무"
@@ -2519,6 +2510,9 @@ msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 
 msgid "Show or hide the goals"
 msgstr "목표 보이기/숨기기"
+
+msgid "Show the interface (H)"
+msgstr "인터페이스 보이기 (H)"
 
 msgid "Shrine decorations"
 msgstr "신사 장식"
@@ -3009,14 +3003,8 @@ msgstr "번창하는"
 msgid "Till with the hoe"
 msgstr "괭이로 갈기"
 
-msgid "Tilled"
-msgstr "갈았어요"
-
 msgid "Time of day"
 msgstr "시간대"
-
-msgid "Tip"
-msgstr "팁"
 
 msgid "Tips"
 msgstr "팁"
@@ -3078,14 +3066,14 @@ msgstr "합계: %d銭"
 msgid "Town hall"
 msgstr "마을 회관"
 
+msgid "Town news"
+msgstr "마을 소식"
+
 msgid "Town well"
 msgstr "마을 우물"
 
 msgid "Townhouse"
 msgstr "마치야"
-
-msgid "Trap set"
-msgstr "통발 설치"
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"

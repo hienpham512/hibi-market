@@ -11,6 +11,10 @@ const PIXEL_SIZE: float = 0.0032
 const PAD_X: int = 18
 const PAD_Y: int = 8
 const RADIUS: int = 16
+## D247 (the owner: "the plate must fit the text; long names in every language must fit"): the widest the text may be;
+## a longer name shrinks a step at a time to MIN_FONT_SIZE, then is cut with an ellipsis.
+const MAX_TEXT_PX: float = 420.0
+const MIN_FONT_SIZE: int = 20
 ## Above the head (the name tags' place: height x 1.08 + 0.12).
 const HEIGHT_FACTOR: float = 1.08
 const HEIGHT_OFFSET: float = 0.12
@@ -49,6 +53,30 @@ func plate_text() -> String:
 	return "%s  %s" % [tier.shown_badge(), tr(display_name)] if not tier.shown_badge().is_empty() else tr(display_name)
 
 
+## The plate's text fitted (D247): [text, font size, its size in px], measured with the same shaping a Label3D uses
+## (fallback fonts included): shrinks a step at a time down to MIN_FONT_SIZE, then cuts with an ellipsis.
+static func fit_text(text: String, font: Font) -> Array:
+	var size: int = FONT_SIZE
+	while true:
+		var px: Vector2 = _shaped(text, font, size)
+		if px.x <= MAX_TEXT_PX:
+			return [text, size, px]
+		if size <= MIN_FONT_SIZE:
+			break
+		size -= 4
+	var cut: String = text
+	while cut.length() > 1 and _shaped(cut + "…", font, size).x > MAX_TEXT_PX:
+		cut = cut.left(cut.length() - 1)
+	cut = cut.strip_edges() + "…"
+	return [cut, size, _shaped(cut, font, size)]
+
+
+static func _shaped(text: String, font: Font, size: int) -> Vector2:
+	var line := TextLine.new()
+	line.add_string(text, font, size)
+	return line.get_size()
+
+
 ## The text colour that reads on the plate's colour.
 static func text_colour(plate_colour: Color) -> Color:
 	return DARK_TEXT if plate_colour.get_luminance() > 0.55 else LIGHT_TEXT
@@ -61,9 +89,10 @@ func _ready() -> void:
 	position = Vector3(0, _rest_y, 0)
 	label = Label3D.new()
 	label.name = "Label"
-	label.text = plate_text()
+	var fit: Array = fit_text(plate_text(), UiStyle.BODY_FONT)
+	label.text = String(fit[0])
 	label.font = UiStyle.BODY_FONT  # (has the CJK fallbacks for the badge)
-	label.font_size = FONT_SIZE
+	label.font_size = int(fit[1])
 	label.pixel_size = PIXEL_SIZE
 	label.outline_size = 0
 	label.modulate = text_colour(tier.colour)
@@ -71,8 +100,10 @@ func _ready() -> void:
 	label.no_depth_test = true
 	label.render_priority = 3
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (translated in plate_text)
-	var text_px: Vector2 = UiStyle.BODY_FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE)
-	var size_px := Vector2i(int(text_px.x) + PAD_X * 2, int(maxf(text_px.y, FONT_SIZE * 1.2)) + PAD_Y * 2)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var text_px: Vector2 = fit[2]
+	var size_px := Vector2i(int(ceil(text_px.x)) + PAD_X * 2, int(ceil(maxf(text_px.y, int(fit[1]) * 1.2))) + PAD_Y * 2)
 	var edge: Color = tier.edge if tier.edge.a > 0.0 else tier.colour.darkened(0.22)
 	var edge_px: int = 4 if tier.edge.a > 0.0 else 2
 	back = _quad("Back", Vector2(size_px) * PIXEL_SIZE, plate_texture(size_px, tier.colour, edge, edge_px), Color.WHITE, 2)

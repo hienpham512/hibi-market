@@ -65,6 +65,11 @@ func _ready() -> void:
 			_show_kit(p))
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
+	hud.achievements_pressed.connect(open_achievements)
+	hud.hidden_ui_changed.connect(func(on: bool) -> void:
+		hud.world_tip("")
+		if places != null and places.switch_ui != null:
+			places.switch_ui.visible = not on)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
@@ -397,27 +402,16 @@ func _merchant_boat() -> Node3D:
 	return market.water_life.boat("Merchant")
 
 
-## A sign over the merchant boat while orders wait (click the boat for them).
+## The orders line icon over the merchant boat while orders wait, with their count (click the boat for them). D247: an
+## icon, never floating words.
 func _boat_sign() -> void:
 	var boat: Node3D = _merchant_boat()
 	if boat == null:
 		return
-	var sign := boat.get_node_or_null("OrderSign") as Label3D
-	if sign == null:
-		sign = Label3D.new()
-		sign.name = "OrderSign"
-		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sign.fixed_size = false  # (D218: one size in the world)
-		sign.pixel_size = 0.0009 * MARKER_AT
-		sign.font_size = 30
-		sign.outline_size = 10
-		sign.modulate = Color(1.0, 0.92, 0.6)
-		sign.outline_modulate = Color(0.25, 0.15, 0.08)
-		sign.no_depth_test = true
-		sign.position = Vector3(0, 4.0, 0)
-		boat.add_child(sign)
-	sign.text = tr("Orders") + " (%d)" % game.orders.size()
-	sign.visible = not game.orders.is_empty()
+	var old: Node = boat.get_node_or_null("OrderSign")
+	if old != null:
+		old.free()
+	_marker(boat, "orders" if not game.orders.is_empty() else "", 4.0, str(game.orders.size()), true)
 
 
 # --- residents' requests and friendship --------------------------------------------------------------------------------
@@ -750,6 +744,30 @@ func _update_hover(delta: float) -> void:
 	_hover_node = target
 	_set_glow(target, true)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if target != null else Input.CURSOR_ARROW)
+	hud.world_tip(_hover_words(p, target))
+
+
+## D247: the words for what the mouse is over (a tooltip by the mouse: no floating words in the world): a board's own
+## tooltip, a building's name, a field's kind; "" for nothing.
+func _hover_words(p: PlaceBase, target: Node3D) -> String:
+	if target == null or p == null:
+		return ""
+	for n: Node in [target, target.get_node_or_null("SaleSign")]:
+		if n != null and n.has_meta(&"tooltip"):
+			return String(n.get_meta(&"tooltip"))
+	if target == _merchant_boat():
+		return tr("Orders") + " (%d)" % game.orders.size()
+	if target is MarketCharacter and p is MarketBase:
+		for who: Variant in (p as MarketBase).present_ids:
+			if (p as MarketBase).present_ids[who] == target:
+				return _who_name(String(who))
+		return ""
+	if p.layout != null:
+		for slot: BuildingSlot in p.layout.buildings:
+			if p.building_nodes.get(slot.id) == target:
+				var base: String = String(slot.id)
+				return tr(String(FARM_NAMES[base])) if FARM_NAMES.has(base) else business_name(slot)
+	return ""
 
 
 func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may arrive and is skipped)
@@ -1343,7 +1361,7 @@ func _clear_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
 	_sound(&"chime")
 	for g: Variant in r.data.gain:
 		_fly_from(m, at + Vector3(0, 1.0, 0), String(g[0]), "storehouse", int(g[1]))
-	m.float_text(at + Vector3(0, 1.8, 0), "+%d XP" % int(r.data.xp), Color(1.0, 0.9, 0.6))
+	m.float_pop(at + Vector3(0, 1.8, 0), "star", "+%d" % int(r.data.xp), Color(1.0, 0.9, 0.6))
 	if m.world != null:
 		m.world.sync()
 	_show_drop(r)
@@ -1596,7 +1614,7 @@ func _feed_animal(p: PlaceBase, id: String, index: int) -> void:
 	if r.accepted:
 		_sound(&"knock")
 		var at: Vector3 = _animal_spot(p, id, index)
-		p.float_text(at + Vector3(0, 1.2, 0), tr("Fed ×%d") % int(r.data.count), Color("ffe0a0"))
+		p.float_pop(at + Vector3(0, 1.2, 0), "heart", "×%d" % int(r.data.count), Color("ffe0a0"))
 	elif r.error == &"missing_ingredients":
 		var feed: ItemData = game.items.get(StringName(MarketRules.ANIMALS[id].feed)) as ItemData
 		hud.toast(tr("No %s to feed them: %s") % [tr(feed.display_name) if feed != null else "",
@@ -1653,7 +1671,7 @@ func _pet(farm: FarmBase, id: String) -> void:
 	var r: BackendResult = await ask(&"pet", {"pet": id})
 	if not r.accepted:
 		if r.error == &"too_soon":
-			farm.float_text(at + Vector3(0, 0.9, 0), tr("Resting · %s") % _time(int(r.data.left)), Color("fff1d6"))
+			hud.toast(tr("Resting · %s") % _time(int(r.data.left)))
 		return
 	_sound(&"chime")
 	if c != null:
@@ -1690,7 +1708,7 @@ func click_animal(p: PlaceBase, id: String, index: int) -> void:
 			_passed_animal = "%s:%d" % [id, index]
 		_:
 			var left: int = int(MarketRules.pen(game, id)[index]) - game.now()
-			p.float_text(_animal_spot(p, id, index) + Vector3(0, 1.2, 0), _time(maxi(left, 0)), Color("fff1d6"))
+			p.float_pop(_animal_spot(p, id, index) + Vector3(0, 1.2, 0), "clock", _time(maxi(left, 0)), Color("fff1d6"))
 
 
 func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -1783,17 +1801,8 @@ func _sale_sign(node: Node3D, shown: bool, paddy: bool) -> void:
 		l.modulate = Color(0.16, 0.1, 0.08)
 		l.position = Vector3(0, float(line[1]), 0.06)
 		sign.add_child(l)
-	var tag := Label3D.new()
-	tag.name = "WordsTag"
-	tag.text = tr("Rice paddies for sale") if paddy else tr("Land for sale")
-	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.pixel_size = 0.00055 * MARKER_AT
-	tag.font_size = 26
-	tag.outline_size = 8
-	tag.modulate = Color("ffe2a0")
-	tag.outline_modulate = Color(0.1, 0.06, 0.03)
-	tag.position = Vector3(0, 2.3, 0)
-	sign.add_child(tag)
+	# (D247: no floating tag over the board; its tooltip and card say what it is)
+	sign.set_meta(&"tooltip", tr("Rice paddies for sale") if paddy else tr("Land for sale"))
 
 
 func _plant(p: PlaceBase, index: int, crop: ItemData, paddy: bool) -> void:
@@ -1811,7 +1820,7 @@ func _till(p: PlaceBase, index: int) -> void:
 	var r: BackendResult = await ask(&"till", {"field": field_key(index), "ordinal": field_ordinal(p, index)})
 	if r.accepted:
 		_sound(&"knock")
-		p.float_text(p.piece_nodes[index].position + Vector3(0, 0.8, 0), tr("Tilled"), Color("e8c890"))
+		p.float_pop(p.piece_nodes[index].position + Vector3(0, 0.8, 0), "hoe")
 
 
 func _harvest(p: PlaceBase, index: int) -> void:
@@ -1819,7 +1828,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 	_show_drop(r)  # (D223: a material or tool found)
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-		p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+		p.float_pop(p.piece_nodes[index].position + Vector3(0, 1.0, 0), String(item.id), "+%d" % int(r.data.count))
 		_sound(&"pop")
 		_fly_from(p, p.piece_nodes[index].position + Vector3(0, 0.6, 0), String(item.id), "storehouse", int(r.data.count))
 
@@ -2023,7 +2032,7 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 	_show_drop(r)  # (D223: a material or tool found)
 	if r.accepted:
 		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-		p.float_text((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), "+%d %s" % [int(r.data.count), tr(item.display_name)])
+		p.float_pop((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), String(item.id), "+%d" % int(r.data.count))
 		_sound(&"pop")
 		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), String(item.id), "storehouse", int(r.data.count))
 
@@ -2702,7 +2711,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			var wanted_one: bool = slot.in_menu and Demand.is_wanted(game.now(), String(r.data.get("item", "")))
 			audio.say(c, profile.character.id, "yum" if wanted_one else "thanks")
 		var paid: int = int(r.data.paid)
-		p.float_text(c.position + Vector3(0, 1.7, 0), (Money.t("+%d狐火") if night else Money.t("+%d銭")) % paid,
+		p.float_pop(c.position + Vector3(0, 1.7, 0), "kitsunebi" if night else "coin", "+%d" % paid,
 			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
 		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
 	if r.accepted and profile != null and profile.tier != null and (profile.tier.tip_chance > 0.0 or profile.tier.gift_chance > 0.0):
@@ -2751,7 +2760,7 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		_sound(&"fanfare")
 		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
-		p.float_text(c.position + Vector3(0, 2.1, 0), tr("Tip") + " +%d" % int(r.data.tip), Color(1.0, 0.85, 0.4))
+		p.float_pop(c.position + Vector3(0, 2.1, 0), "kitsunebi", "+%d" % int(r.data.tip), Color(1.0, 0.85, 0.4))
 	var gift := String(r.data.gift)
 	if gift.is_empty():
 		return
@@ -3889,7 +3898,7 @@ func use_held(p: PlaceBase, index: int) -> void:
 		var r: BackendResult = await ask(&"set_trap", {"spot": fishing_key(index), "water": water_of(p.layout.pieces[index])})
 		if r.accepted:
 			_sound(&"knock")
-			p.float_text(p.piece_nodes[index].position + Vector3(0, 1.2, 0), tr("Trap set"), Color("b8f0a0"))
+			p.float_pop(p.piece_nodes[index].position + Vector3(0, 1.2, 0), "fish_trap")
 			if int(r.data.have) <= 0:
 				empty_hands()
 		_busy_fields.erase(index)
@@ -3910,7 +3919,7 @@ func use_held(p: PlaceBase, index: int) -> void:
 		var r: BackendResult = await ask(&"use_farm_item", {"item": item, "field": field_key(index)})
 		if r.accepted:
 			_sound(&"chime")
-			p.float_text(p.piece_nodes[index].position + Vector3(0, 1.0, 0), tr("Grows faster!"), Color("b8f0a0"))
+			p.float_pop(p.piece_nodes[index].position + Vector3(0, 1.0, 0), "fertilizer")
 			if int(r.data.have) <= 0:
 				empty_hands()
 	else:
@@ -4323,7 +4332,7 @@ func _gather(p: PlaceBase, index: int) -> void:
 	var item: ItemData = game.items.get(StringName(material)) as ItemData
 	_sound(&"pop")
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
-	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name) if item != null else material])
+	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
 
 
@@ -4436,7 +4445,7 @@ func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
 		return
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 	_sound(&"pop")
-	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
 	_show_orchard(p)
 
@@ -4518,7 +4527,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 	_sound(&"pop")
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 2.2, 0)
-	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
 	_show_orchard(p)
 
@@ -5093,7 +5102,7 @@ func _fishing(p: PlaceBase, index: int) -> void:
 			var caught: ItemData = game.items.get(StringName(t.data.item)) as ItemData
 			_sound(&"pop")
 			var where: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
-			p.float_text(where, "+%d %s" % [int(t.data.count), tr(caught.display_name)])
+			p.float_pop(where, String(caught.id), "+%d" % int(t.data.count))
 			_fly_from(p, where, String(caught.id), "storehouse", int(t.data.count))
 		return
 	if trap > 0:
@@ -5111,12 +5120,12 @@ func _fishing(p: PlaceBase, index: int) -> void:
 	var r: BackendResult = await ask(&"fish", {"spot": key, "water": water, "timing": quality})
 	if not r.accepted:
 		return
-	p.float_text(p.piece_nodes[index].position + Vector3(0, 2.0, 0), {"perfect": tr("Perfect!"), "good": tr("Good catch"),
-		"miss": tr("A small one")}[quality], Color("ffe08a") if quality == "perfect" else Color("fff1d6"))
+	if quality == "perfect":  # (D247: no floating words; the stars say it)
+		p.float_pop(p.piece_nodes[index].position + Vector3(0, 2.0, 0), "star", "★★★", Color("ffe08a"))
 	var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
 	_sound(&"pop")
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.4, 0)
-	p.float_text(at, "+%d %s" % [int(r.data.count), tr(item.display_name)])
+	p.float_pop(at, String(item.id), "+%d" % int(r.data.count))
 	_fly_from(p, at, String(item.id), "storehouse", int(r.data.count))
 
 

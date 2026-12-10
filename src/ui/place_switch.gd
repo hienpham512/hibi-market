@@ -11,7 +11,7 @@ var _buttons: Dictionary = {}
 func _ready() -> void:
 	layer = 20
 	var tag: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-	tag.position = Vector2(14, 64)  # (top left, under the level)
+	tag.position = Vector2(14, 66)  # (top left, under the counters' strip: D247)
 	add_child(tag)
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override(&"separation", 2)

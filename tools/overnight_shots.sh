@@ -1,0 +1,13 @@
+#!/bin/sh
+# D247: pictures of the overnight list's items (docs/screenshots/overnight/, local only). Run tools/run_tests.sh first
+# (it syncs and imports the copy).   tools/overnight_shots.sh [hud_market,hud_farm,...]
+set -eu
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
+COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
+OUT="$ROOT/docs/screenshots/overnight"
+mkdir -p "$OUT"
+rsync -a "$ROOT/tools/smoke/" "$COPY/tools/smoke/"
+ONLY=${1:-}
+"$GODOT" --path "$COPY" --resolution 1600x900 -s tools/smoke/overnight_shots.gd -- --out="$OUT" ${ONLY:+--only=$ONLY} 2>&1 \
+	| grep -E "SHOT|SCRIPT ERROR|^ERROR" | grep -vE "fence|AudioOutputUnitStart|leaked|still in use" | head -40
