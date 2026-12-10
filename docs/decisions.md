@@ -3228,3 +3228,12 @@ The owner: "characters can sit down where there are chairs, do some random thing
   other waves or looks, for 3–6 s.
 - Standing characters now turn to whatever they look at (`face_point`), not only while walking.
 - Checked in a minute of play: people sat down and stood up again, and waves happened (29 samples).
+
+## D226 — The orders window stays open; its badge means "ready to deliver" (10 Dec)
+
+The owner: "keep the orders window open until the player closes it"; "only show a notice on the Orders button when an
+order is ready to deliver".
+- The orders window (`ActionPanel.sticky`) stays open through deliveries, gifts to neighbours, clicks on the world
+  and other bubbles. It refreshes itself every half second; only its close or Esc closes it.
+- The red badge on **Orders** counts only taken orders whose goods are all in the storehouse, and neighbours' wishes
+  you can give now. Otherwise there is no badge.

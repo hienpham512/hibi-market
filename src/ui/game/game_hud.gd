@@ -379,8 +379,17 @@ func _process(delta: float) -> void:
 				_more_badge.visible = n > 0
 			((_today_badge.get_child(0)) as Label).text = str(n)
 		if _orders_badge != null:
-			_orders_badge.visible = not game.orders.is_empty() or not game.taken.is_empty()
-			((_orders_badge.get_child(0)) as Label).text = str(game.orders.size() + game.taken.size())
+			# (D226, the owner: "only show the notice when an order is ready to deliver")
+			var ready: int = 0
+			for o: Variant in game.taken:
+				if OrderRules.ready_to_deliver(game, o):
+					ready += 1
+			for who: Variant in game.requests:
+				var ask: Dictionary = game.requests[who]
+				if game.count(StringName(String(ask.get("item", "")))) >= int(ask.get("count", 1)):
+					ready += 1
+			_orders_badge.visible = ready > 0
+			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open
 	if _toast_t > 0.0:
@@ -500,7 +509,7 @@ func close_popups(keep: Object = null) -> void:
 		_more_card.visible = false
 	if bubble != null and bubble != keep:
 		bubble.close()
-	if panel != null and panel != keep:
+	if panel != null and panel != keep and not panel.sticky:
 		panel.hide_panel()
 	for c: Callable in closers.duplicate():
 		if c.is_valid():

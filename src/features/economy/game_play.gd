@@ -511,8 +511,7 @@ func _give(who: String) -> void:
 	var r: BackendResult = await ask(&"give_request", {"resident": who})
 	if not r.accepted:
 		return
-	hud.bubble.close()
-	hud.panel.hide_panel()
+	hud.bubble.close()  # (D226: the orders window stays open)
 	_sound(&"fanfare")
 	var pr: CustomerProfile = _profile(who)
 	var name_text: String = tr(pr.character.display_name) if pr != null else who
@@ -533,6 +532,7 @@ func open_orders() -> void:
 	for who: Variant in game.requests:
 		request_opened.emit(String(who))
 	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
+		panel.sticky = true  # (D226: open until the player closes it)
 		panel.ribbon(tr("Taken orders") + "  %d/%d" % [game.taken.size(), game.order_slots])
 		if game.taken.is_empty():
 			panel.line(tr("No orders taken: click a customer with an order bubble."), UiStyle.MUTED, 9)
@@ -870,10 +870,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_plant_free(p, point)
 			return
 	hud.bubble.close()
-	if hit.is_empty():
+	if not hud.panel.sticky:  # (D226: the orders window stays until closed)
 		hud.panel.hide_panel()
+	if hit.is_empty():
 		return
-	hud.panel.hide_panel()
 	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
 		use_held(p, int(hit.index))
 		return
@@ -3146,8 +3146,7 @@ func _deliver(id: String) -> void:
 		text += "  " + tr("Speed tip") + " +%d" % int(r.data.tip)
 	if int(r.data.fox) > 0:
 		text += Money.t("  +%d狐火") % int(r.data.fox)
-	hud.toast(text + "  ♥")
-	hud.panel.hide_panel()
+	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
 	hold_overlays(1.4)
 	var c := _character(who)
 	if c != null:

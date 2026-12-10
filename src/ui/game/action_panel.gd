@@ -7,6 +7,9 @@ extends UiPanel
 signal closed
 
 var _fill: Callable
+## D226 (the owner: "keep the orders window open until the player closes it"): world clicks and other pop-ups leave a
+## sticky panel open; only its own close (or Esc) closes it.
+var sticky: bool = false
 var _box: VBoxContainer
 var _title: Label
 var _refresh: float = 0.0
@@ -53,6 +56,7 @@ func _ready() -> void:
 
 ## Opens with a title and a filler (called now and every half second with this panel to add its rows).
 func open(title: String, fill: Callable) -> void:
+	sticky = false  # (the fill sets it again for the orders window: D226)
 	if _scroll != null and _title.text != title:
 		_scroll.scroll_vertical = 0
 	_title.text = title
@@ -65,6 +69,7 @@ func open(title: String, fill: Callable) -> void:
 
 
 func hide_panel() -> void:
+	sticky = false
 	if visible:
 		visible = false
 		_fill = Callable()
