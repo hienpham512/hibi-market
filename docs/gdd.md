@@ -19,7 +19,7 @@ Both keep running when not on screen. Full description: `world.md`.
 > Current flow (v4, D102; v3 D77; v2 D74): prepare at the farm, then run a market session of up to 24 minutes with
 > customers queueing at the stalls; previously: farm and waters → storehouse → customers' **timed orders** at the market → coins, EXP,
 > kitsunebi → farm upgrades, stalls, boat stalls, ships, homes, **decorations that draw rarer customers**; every
-> 24-minute game day ends with the **day-end report**. Full description: `game-flow.md` (it overrides the older
+> 24-minute game day ends with the **day-end report**. Full description: `game-flow-v5.md` (it overrides the older
 > loop below where they differ).
 
 1. **Farm (畑)** — plant → wait → harvest.
