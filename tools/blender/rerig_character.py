@@ -5,7 +5,10 @@
 Reads art_source/characters/<id>/rig_fix.json (written by the Character Studio's Rig tab):
   {"joints": {bone: [x, y, z]},           where each bone starts, in the model's own space (glTF, Y up, metres)
    "weights": "auto" | "keep",             auto: the skin weights made again from the new joints; keep: the old ones
-   "owners": [{"bone": name, "at": [x, y, z], "radius": r}, ...]}   painted spheres: the skin inside belongs to bone
+   "owners": [{"bone": name, "at": [x, y, z], "radius": r}, ...],   painted spheres: the skin inside belongs to bone
+   "hair_locks": true}                     hair hanging over the chest (a braid, long locks) follows the chest, not
+                                           the arms: hair-coloured skin below the neck over the torso, fading into
+                                           the head where it starts
 and rebuilds assets/models/characters/<id>/char_<kind>_<id>.glb from the exported model itself (not the raw Tripo
 model): the mesh, its texture, the face card and every animation are kept; only the joints move and the weights
 change. Each bone keeps its own axes, so the clips (and the studio's animation fixes) mean the same turns. The model
@@ -128,6 +131,68 @@ def apply_owners(rig, bodies, owners):
     return done
 
 
+def vertex_colours(body):
+    """Each vertex's colour in its texture (the mean over its corners)."""
+    img = next((n.image for sl in body.material_slots if sl.material and sl.material.node_tree
+                for n in sl.material.node_tree.nodes if n.type == "TEX_IMAGE" and n.image), None)
+    if img is None:
+        return {}
+    w, h = img.size
+    px = list(img.pixels[:])
+    uv = body.data.uv_layers.active.data
+    sums = {}
+    for poly in body.data.polygons:
+        for li, vi in zip(poly.loop_indices, poly.vertices):
+            u, v = uv[li].uv
+            i = (min(h - 1, max(0, int(v * h))) * w + min(w - 1, max(0, int(u * w)))) * 4
+            c = sums.setdefault(vi, [0.0, 0.0, 0.0, 0])
+            c[0] += px[i]; c[1] += px[i + 1]; c[2] += px[i + 2]; c[3] += 1
+    return {vi: (c[0] / c[3], c[1] / c[3], c[2] / c[3]) for vi, c in sums.items()}
+
+
+def hair_locks(rig, bodies):
+    """Hair hanging over the chest follows the chest (the cast pipeline's hair_follows_chest, by colour: the hair's
+    colour is read on the crown); within a few centimetres under the neck it fades into the head."""
+    bones = rig.data.bones
+    if not all(b in bones for b in ("head", "chest", "upperarm.l")):
+        return 0
+    m = rig.matrix_world
+    neck = (m @ bones["head"].head_local).z
+    shoulder = abs((m @ bones["upperarm.l"].head_local).x)
+    fade = 0.05
+    done = 0
+    for body in bodies:
+        col = vertex_colours(body)
+        if not col:
+            continue
+        mw = body.matrix_world
+        ws = {v.index: mw @ v.co for v in body.data.vertices}
+        top = max(p.z for p in ws.values())
+        crown = [col[i] for i, p in ws.items() if p.z > neck + (top - neck) * 0.75 and i in col]
+        if not crown:
+            continue
+        hair = tuple(sorted(c[k] for c in crown)[len(crown) // 2] for k in range(3))
+        head = body.vertex_groups.get("head") or body.vertex_groups.new(name="head")
+        chest = body.vertex_groups.get("chest") or body.vertex_groups.new(name="chest")
+        deform = {g.index for g in body.vertex_groups if g.name in bones}
+        for v in body.data.vertices:
+            p = ws[v.index]
+            if p.z >= neck or abs(p.x) > shoulder * 1.7 or v.index not in col:
+                continue
+            c = col[v.index]
+            if max(abs(c[k] - hair[k]) for k in range(3)) > 0.12:
+                continue
+            t = min(1.0, (neck - p.z) / fade)  # (0 at the neck: all head; 1 lower: all chest)
+            for g in list(v.groups):
+                if g.group in deform:
+                    body.vertex_groups[g.group].remove([v.index])
+            if t < 1.0:
+                head.add([v.index], 1.0 - t, "REPLACE")
+            chest.add([v.index], max(t, 0.0001), "REPLACE")
+            done += 1
+    return done
+
+
 def normalise(rig, bodies):
     deform_names = {b.name for b in rig.data.bones if b.use_deform}
     for body in bodies:
@@ -158,11 +223,12 @@ def rerig(cid):
     moved = move_joints(rig, fix.get("joints", {}))
     if fix.get("weights", "auto") == "auto":
         auto_weights(rig, bodies)
+    locks = hair_locks(rig, bodies) if fix.get("hair_locks") else 0
     owned = apply_owners(rig, bodies, fix.get("owners", []))
     normalise(rig, bodies)
     rig.data.pose_position = "POSE"
     k.export(path)
-    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned,
+    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "hair_lock_vertices": locks,
                                     "backup": os.path.relpath(backup, ROOT)}))
 
 
