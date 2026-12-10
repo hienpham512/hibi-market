@@ -406,22 +406,51 @@ def willow():
 
 
 def field_plot_small():
-    """D135 (the owner: "mirror Hibi Town's farm, even the plots"): one small square plot of Hibi Town's big field (10 x
-    5 of them): a soft raised soil bed with four ridges, a rounded wooden edge with chunky corner posts. No crop of its
-    own (the crop's stages are drawn on it, 0.64 x 0.75 of field_plot_a's)."""
+    """D135 (the owner: "mirror Hibi Town's farm, even the plots"): one small square plot of Hibi Town's big field.
+    D185, realistic (the owner: "why does the tilled plot look the same as the untilled one?"): a raised bed in a frame
+    of rough planks of different widths with stakes at its corners;
+      - tilled ("Ridge*", shown when tilled): four deep rounded furrows of dark moist freshly turned soil, lumpy, with
+        clods on them;
+      - untilled ("Untilled*", shown when not): a flat hard pale dry crust, lumpy, small stones and a few weed tufts."""
+    import random as _r
+    import world_objects as wo
     k.reset()
+    rnd = _r.Random(185)
     soil = k.mat("Soil", SOIL)
-    ridge = k.mat("SoilRidge", (0.60, 0.42, 0.28))
-    plank = k.mat("Plank", WOOD, grain=True)
-    w, d = 1.2, 1.2  # (D154, the owner: "the plot is small in Hibi Town, so the crop fills it")
-    k.box("Bed", (w, d, 0.14), (0, 0, 0.07), soil, bevel=0.06)
-    for x, y, sx, sy in ((0, -d / 2, w + 0.12, 0.12), (0, d / 2, w + 0.12, 0.12), (-w / 2, 0, 0.12, d), (w / 2, 0, 0.12, d)):
-        k.box("Edge", (sx, sy, 0.2), (x, y, 0.1), plank, bevel=0.05)
+    w, d = 1.2, 1.2
+    k.box("Bed", (w, d, 0.12), (0, 0, 0.06), soil, bevel=0.05)
+    planks = [k.mat(f"Plank{i}", tuple(c * f for c in WOOD), grain=True) for i, f in enumerate((0.92, 1.0, 1.08))]
+    for side, (x, y, horiz) in enumerate(((0, -d / 2, True), (0, d / 2, True), (-w / 2, 0, False), (w / 2, 0, False))):
+        pos = -0.66
+        while pos < 0.62:  # (rough planks of different widths along each side)
+            ln = rnd.uniform(0.3, 0.55)
+            ln = min(ln, 0.66 - pos)
+            c = pos + ln / 2
+            h = rnd.uniform(0.17, 0.22)
+            size = (ln - 0.01, 0.1, h) if horiz else (0.1, ln - 0.01, h)
+            loc = (c, y, h / 2) if horiz else (x, c, h / 2)
+            k.box("Edge", size, loc, rnd.choice(planks), bevel=0.025, rot=(0, 0, rnd.uniform(-0.03, 0.03)), segments=2)
+            pos += ln
     for x in (-w / 2, w / 2):
         for y in (-d / 2, d / 2):
-            k.box("EdgePost", (0.16, 0.16, 0.26), (x, y, 0.13), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.06)
-    for r in range(3):
-        k.blob("Ridge", (w - 0.26, 0.22, 0.03), (0, -0.34 + r * 0.34, 0.14), ridge, subdiv=2)  # (D148: low, soft furrows)
+            k.box("EdgePost", (0.13, 0.13, rnd.uniform(0.26, 0.32)), (x, y, 0.14), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.04,
+                  rot=(0, 0, rnd.uniform(-0.2, 0.2)))
+    moist = [k.mat(f"SoilTurned{i}", c) for i, c in enumerate(((0.36, 0.24, 0.16), (0.32, 0.21, 0.14), (0.40, 0.27, 0.18)))]
+    for r in range(4):  # (tilled: deep furrows)
+        o = k.blob("Ridge", (w - 0.2, 0.26, 0.09), (0, -0.39 + r * 0.26, 0.13), moist[r % 3], subdiv=3)
+        wo.lumpy(o, 0.025, 0.12, levels=1)
+        for c in range(6):
+            k.blob("RidgeClod", (rnd.uniform(0.03, 0.06),) * 2 + (0.03,), (rnd.uniform(-0.48, 0.48), -0.39 + r * 0.26 + rnd.uniform(-0.06, 0.06), 0.19),
+                   moist[rnd.randrange(3)], rot=(0, 0, rnd.uniform(0, 3)), subdiv=1)
+    crust = k.mat("SoilCrust", (0.62, 0.50, 0.36))
+    o = k.box("UntilledCrust", (w - 0.08, d - 0.08, 0.05), (0, 0, 0.13), crust, bevel=0.02, segments=2)
+    wo.lumpy(o, 0.018, 0.1, levels=3)
+    for i in range(10):
+        k.blob("UntilledStone", (rnd.uniform(0.03, 0.07),) * 2 + (0.03,), (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0.16),
+               k.mat("UntilledPebble", (0.66, 0.62, 0.56)), rot=(0, 0, rnd.uniform(0, 3)), subdiv=2)
+    for i in range(4):
+        k.crossed_card(f"UntilledWeed{i}", "grass_tuft", (0.22, 0.16), (rnd.uniform(-0.45, 0.45), rnd.uniform(-0.45, 0.45), 0.14),
+                       yaw=rnd.uniform(0, 3))
     k.export(os.path.join(OUT, "field_plot_small.glb"))
 
 

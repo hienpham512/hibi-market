@@ -2510,3 +2510,11 @@ lotus reference, "the lotus should all look like this". The reference is saved u
 The owner: "looks good, just make the green better".
 - `PAD_GREENS` now holds a real lotus leaf's light, fresh, waxy greens: fresh, bluish bloom, young yellow-green and
   a little deeper (all lighter than before). The stalks are a lighter green to match.
+
+## D185 — Tilled and untilled plots look different (10 Dec)
+The owner: "why does the tilled plot look the same as the untilled one?" (the ridges were 3 cm high).
+- `field_plot_small` (`lookdev_models.py`), realistic:
+  - A frame of rough planks of different widths and heights, with stakes at the corners.
+  - Tilled (`Ridge*`): four deep rounded furrows of dark, moist, freshly turned soil, lumpy, with clods.
+  - Untilled (`Untilled*`): a flat, hard, pale, dry crust, lumpy, with small stones and a few weed tufts.
+- `GamePlay._show_tilled` shows one or the other, and always sets them the first time.

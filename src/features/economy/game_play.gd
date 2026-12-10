@@ -2714,11 +2714,13 @@ func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
 
 ## A plot's ridges show when it is tilled; bare soil after a harvest is flat (D136).
 func _show_tilled(node: Node3D, tilled: bool) -> void:
-	if bool(node.get_meta(&"tilled", true)) == tilled:
+	if node.has_meta(&"tilled") and bool(node.get_meta(&"tilled")) == tilled:  # (D185: always set the first time: the crust starts shown)
 		return
 	node.set_meta(&"tilled", tilled)
 	for c: Node in node.find_children("Ridge*", "MeshInstance3D", true, false):
 		(c as Node3D).visible = tilled
+	for c: Node in node.find_children("Untilled*", "MeshInstance3D", true, false):  # (D185: the hard dry crust, until it is tilled)
+		(c as Node3D).visible = not tilled
 
 
 ## The crop cards in a field grow with the crop (hidden when empty).
