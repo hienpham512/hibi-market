@@ -257,6 +257,8 @@ func _process(delta: float) -> void:
 			position += to_target.normalized() * step
 			_stand_on_ground(delta)
 			_turn_toward(to_target, delta)
+	elif waypoints.is_empty() and face_point != Vector3.INF and _presence > 0.0:  # (D225: standing still: turn to look)
+		_turn_toward(face_point - position, delta)
 	if walk_as_animal and _morph <= 0.0:
 		transform_to(moving)
 	if moving or walk_in_place:

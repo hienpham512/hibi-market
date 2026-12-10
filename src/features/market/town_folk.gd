@@ -127,6 +127,9 @@ func _spawn(id: StringName, night: bool) -> void:
 
 
 func _walk(c: MarketCharacter, f: Dictionary, delta: float) -> void:
+	if f.has("seat"):  # (D225: on the way to a bench, or sitting on it)
+		_to_bench(c, f, delta)
+		return
 	if float(f.wait) > 0.0:
 		f.wait = float(f.wait) - delta
 		if float(f.wait) <= 0.0:
@@ -143,15 +146,103 @@ func _walk(c: MarketCharacter, f: Dictionary, delta: float) -> void:
 		c.walk(PackedVector3Array())
 		var roll: float = rng.randf()
 		f.wait = rng.randf_range(PAUSE.x, PAUSE.y) * (1.0 if roll < 0.35 else 0.1)
+		if roll < SIT_CHANCE and _sit_down(c, f):
+			return
+		if roll < SIT_CHANCE + CHAT_CHANCE and _chat(c, f):
+			return
 		if roll < 0.12:
 			c.play_action(&"look")
 		elif roll < 0.18:
 			c.play_action(&"wave")
 
 
+# --- D225 (the owner: "characters sit down where there are chairs, do some random things, interact with each other") ---
+const SIT_CHANCE: float = 0.2
+const CHAT_CHANCE: float = 0.18
+const BENCH_REACH: float = 40.0
+const SIT_SECONDS: Vector2 = Vector2(8.0, 18.0)
+const CHAT_SECONDS: Vector2 = Vector2(3.0, 6.0)
+
+
+## A free bench near by: they walk over and sit a while (benches are shared with the shoppers: MarketVisitors).
+func _sit_down(c: MarketCharacter, f: Dictionary) -> bool:
+	if market.visitors == null:
+		return false
+	var taken: Dictionary = market.visitors._benches_taken
+	var best: PlacePiece = null
+	for bench: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
+		if taken.has(bench) or bench.removed:
+			continue
+		var d: float = Vector2(bench.position.x - c.position.x, bench.position.z - c.position.z).length()
+		if d < BENCH_REACH and (best == null or d < Vector2(best.position.x - c.position.x, best.position.z - c.position.z).length()):
+			best = bench
+	if best == null:
+		return false
+	taken[best] = c
+	var front: Vector3 = best.transform().basis * Vector3.BACK
+	var seat: Vector3 = best.position + best.transform().basis * Vector3(rng.randf_range(-0.3, 0.3), 0, 0.05)
+	var route := PackedVector3Array()
+	for p: Vector2 in market.layout.path(Vector2(c.position.x, c.position.z), Vector2(seat.x + front.x * 0.45, seat.z + front.z * 0.45)):
+		route.append(Vector3(p.x, 0, p.y))
+	route.append(seat)
+	f["seat"] = seat
+	f["front"] = front
+	f["bench"] = best
+	f["sitting"] = -1.0
+	c.walk(route)
+	return true
+
+
+func _to_bench(c: MarketCharacter, f: Dictionary, delta: float) -> void:
+	var seat: Vector3 = f.seat
+	if float(f.sitting) < 0.0:  # (walking over)
+		if Vector2(c.position.x - seat.x, c.position.z - seat.z).length() <= 0.2:
+			c.walk(PackedVector3Array())
+			c.face_point = seat + (f.front as Vector3) * 2.0
+			c.play_action(&"sit")
+			f.sitting = rng.randf_range(SIT_SECONDS.x, SIT_SECONDS.y)
+		return
+	f.sitting = float(f.sitting) - delta
+	if float(f.sitting) <= 0.0:  # (up again, back onto the street)
+		c.stop_action()
+		if market.visitors != null:
+			market.visitors._benches_taken.erase(f.bench)
+		f.erase("seat")
+		f.erase("bench")
+		f.erase("front")
+		f.erase("sitting")
+		f.at = market.layout.nearest_point(Vector2(c.position.x, c.position.z))
+		f.to = f.at
+		f.wait = 0.01
+
+
+## Someone else standing about near by: they turn to each other, wave and chat a moment.
+func _chat(c: MarketCharacter, f: Dictionary) -> bool:
+	for other: Variant in folk.keys():
+		if other == c or not is_instance_valid(other):
+			continue
+		var o := other as MarketCharacter
+		var of: Dictionary = folk[o]
+		if of.has("seat") or float(of.wait) <= 0.0 or not o.visible:
+			continue
+		if Vector2(o.position.x - c.position.x, o.position.z - c.position.z).length() > 2.6:
+			continue
+		var t: float = rng.randf_range(CHAT_SECONDS.x, CHAT_SECONDS.y)
+		f.wait = t
+		of.wait = maxf(float(of.wait), t)
+		c.face_point = o.position
+		o.face_point = c.position
+		c.play_action(&"wave")
+		o.play_action(&"look" if rng.randf() < 0.5 else &"wave")
+		return true
+	return false
+
+
 func _leave(c: MarketCharacter) -> void:
 	if not folk.has(c):
 		return
+	if (folk[c] as Dictionary).has("bench") and market.visitors != null:  # (D225: the bench frees)
+		market.visitors._benches_taken.erase(folk[c].bench)
 	market.present_ids.erase(folk[c].id)
 	folk.erase(c)
 	get_tree().create_timer(MarketCharacter.PRESENCE_SECONDS + 0.2).timeout.connect(func() -> void:

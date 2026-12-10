@@ -3217,3 +3217,14 @@ sellers serve".
   - The day's report counts every good.
 - **Times on the logs** are the game clock's (the market's day starts at midnight); the old session hours are gone.
 - **The district stars** ("★★★☆☆" over the land the player owns, in build mode) are removed.
+
+## D225 — Townsfolk sit on benches and chat (10 Dec)
+
+The owner: "characters can sit down where there are chairs, do some random things and interact with each other".
+- **Benches:** when a townsperson pauses, 1 time in 5 they walk to the nearest free bench within 40 m and sit 8–18 s,
+  then go back to the street. Benches are shared with the shoppers (`MarketVisitors._benches_taken`), so nobody sits on
+  someone.
+- **Chats:** about 1 time in 5, if someone else is standing within 2.6 m, the two turn to each other; one waves, the
+  other waves or looks, for 3–6 s.
+- Standing characters now turn to whatever they look at (`face_point`), not only while walking.
+- Checked in a minute of play: people sat down and stood up again, and waves happened (29 samples).
