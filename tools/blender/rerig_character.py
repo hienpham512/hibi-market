@@ -150,6 +150,78 @@ def vertex_colours(body):
     return {vi: (c[0] / c[3], c[1] / c[3], c[2] / c[3]) for vi, c in sums.items()}
 
 
+def head_above_neck(rig, bodies):
+    """Everything above the neck across the head's width belongs to the head alone (the cast pipeline's
+    head_owns_above_chin): bone heat shares a big chibi head's lower cheeks with the shoulders right under them, and
+    the arms coming down from the T-pose dragged the face. A short fade under the neck joins it to the chest."""
+    bones = rig.data.bones
+    if "head" not in bones:
+        return 0
+    neck = (rig.matrix_world @ bones["head"].head_local).z
+    fade = 0.02
+    done = 0
+    for body in bodies:
+        mw = body.matrix_world
+        head = body.vertex_groups.get("head") or body.vertex_groups.new(name="head")
+        deform = {g.index for g in body.vertex_groups if g.name in bones}
+        ws = {v.index: mw @ v.co for v in body.data.vertices}
+        xs = sorted(abs(ws[v.index].x) for v in body.data.vertices if ws[v.index].z > neck + 0.05
+                    and any(g.group == head.index and g.weight > 0.5 for g in v.groups))
+        if not xs:
+            continue
+        half = xs[int(len(xs) * 0.97)] * 1.1  # (the head's half width: wings and raised arms lie further out)
+        # only the head's own colours (its skin and its hair, read above the neck), never the clothes: a collar or a
+        # sleeve top right under a wide head stays with the body
+        col = vertex_colours(body)
+        own = [col[i] for i, p in ws.items() if p.z > neck + 0.05 and i in col]
+        palette = []
+        for c in sorted(own, key=lambda c: sum(c)):
+            if all(max(abs(c[k] - q[k]) for k in range(3)) > 0.1 for q in palette):
+                palette.append(c)
+        counts = [sum(1 for c in own if max(abs(c[k] - q[k]) for k in range(3)) <= 0.1) for q in palette]
+        palette = [q for q, n in zip(palette, counts) if n >= len(own) * 0.06]  # (its main colours, not specks)
+        for v in body.data.vertices:
+            p = ws[v.index]
+            if p.z <= neck - fade or abs(p.x) > half:
+                continue
+            c = col.get(v.index)
+            if c is not None and palette and min(max(abs(c[k] - q[k]) for k in range(3)) for q in palette) > 0.12:
+                continue  # (a clothes colour)
+            t = min(1.0, (p.z - (neck - fade)) / fade)  # (1 above the neck: all head)
+            others = [(g.group, g.weight) for g in v.groups if g.group in deform and g.group != head.index]
+            old = next((g.weight for g in v.groups if g.group == head.index), 0.0)
+            for gi, w in others:
+                body.vertex_groups[gi].add([v.index], w * (1.0 - t), "REPLACE")
+            head.add([v.index], old + (1.0 - old) * t, "REPLACE")
+            done += 1
+    return done
+
+
+def smooth_neck(rig, bodies, below=0.1, above=0.08, repeat=10):
+    """Blends the weights in a band round the neck (where the head, the hair, the chest and the shoulders meet), so
+    the seams the rules above leave turn into soft folds, not torn edges."""
+    bones = rig.data.bones
+    if "head" not in bones:
+        return 0
+    neck = (rig.matrix_world @ bones["head"].head_local).z
+    n = 0
+    for body in bodies:
+        mw = body.matrix_world
+        for v in body.data.vertices:
+            z = (mw @ v.co).z
+            v.select = neck - below < z < neck + above
+            n += v.select
+        bpy.ops.object.select_all(action="DESELECT")
+        body.select_set(True)
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.mode_set(mode="WEIGHT_PAINT")
+        body.data.use_paint_mask_vertex = True
+        bpy.ops.object.vertex_group_smooth(group_select_mode="BONE_DEFORM", factor=0.5, repeat=repeat)
+        body.data.use_paint_mask_vertex = False
+        bpy.ops.object.mode_set(mode="OBJECT")
+    return n
+
+
 def hair_locks(rig, bodies):
     """Hair hanging over the chest follows the chest (the cast pipeline's hair_follows_chest, by colour: the hair's
     colour is read on the crown); within a few centimetres under the neck it fades into the head."""
@@ -223,12 +295,14 @@ def rerig(cid):
     moved = move_joints(rig, fix.get("joints", {}))
     if fix.get("weights", "auto") == "auto":
         auto_weights(rig, bodies)
+    above = head_above_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("head_above_neck", True) else 0
     locks = hair_locks(rig, bodies) if fix.get("hair_locks") else 0
+    smoothed = smooth_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("smooth_neck", True) else 0
     owned = apply_owners(rig, bodies, fix.get("owners", []))
     normalise(rig, bodies)
     rig.data.pose_position = "POSE"
     k.export(path)
-    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "hair_lock_vertices": locks,
+    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "hair_lock_vertices": locks, "head_above_neck_vertices": above, "smoothed_vertices": smoothed,
                                     "backup": os.path.relpath(backup, ROOT)}))
 
 
