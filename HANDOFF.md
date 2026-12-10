@@ -1,4 +1,63 @@
-> **10 Dec, evening (D201–D241; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+# HANDOFF — start here
+
+**State (10 Dec, night, D236–D243):** branch `feature/d123-factories`. Nothing merged or pushed (waiting for the
+owner's yes). Unit tests: 256 pass; the one known failure is `test_placeholders_within_budget` (the owner's
+modified placeholder models are over the triangle budget: the owner's call). `tools/smoke_play.sh`: no errors.
+
+**The game now (v5 flow, `docs/game-flow-v5.md`):**
+- The market never closes. Days follow the clock (24 real minutes), and each ends at midnight by itself, with a
+  toast and a report on the day sign.
+- Stalls sell by themselves. A hired seller sells faster and restocks; wages are paid at midnight. Orders are taken
+  by hand, and Geta delivers ready ones.
+- What sells depends on the weather and the season. Hay Day-style materials gate upgrades, land and obstacles.
+- The fish pond raises each open water's fish (ayu; carp and clams with the lake; nori and sea bream with the sea).
+- **Sound:** music, a market crowd, Japanese sound effects, and placeholder Japanese voices (macOS voices: replace
+  with voice actors before release).
+
+**This session (D236–D243):**
+- **D236:** the tutorial follows the self-selling market; `TutorialDemo` plays it through.
+- **D237:** townsfolk models load on a background thread, and spirit effect shaders are warmed at start: fewer
+  hitches.
+- **D238:** character textures import at 512 px. The cast's video memory 463 → 118 MB; a test keeps new characters
+  at 512.
+- **D239:** a market day's end, play-tested. Fixed:
+  - same-named buildings numbered in the report;
+  - the day-end toast counts kitsunebi;
+  - the night light pool logged an error every frame.
+- **D240:** `tools/smoke_play.sh`, a ~45 s play that fails on any logged error. Fixed the off-tree clock lookup in
+  `DayLighting`.
+- **D241:** staff play-tested (seller restocks, Geta delivers, wages at midnight). The report speaks of days
+  ("Tomorrow", "Same as yesterday").
+- **D242:** the fish pond raises lake and sea fish, chosen in its window. Onigiri, norimaki, clam soup, carp and tai
+  dishes can be made again, and orders only ask for fish the pond can raise.
+- **D243:** no memory leak (5 min of play: memory, objects and resources flat). The game now caps at 60 fps and
+  drops to 10 fps when another app is in front (64% → 19% of a CPU core).
+
+**Performance notes (the owner: "my Mac is laggy when the game is on"):**
+- The game uses ~1.2 GB of shared memory and 55–75% of a core at 60 fps, and much less in the background now.
+- During the check the Mac (16 GB) had ~12.5 GB wired and ~110 MB free. A virtual machine
+  (`com.apple.Virtualization`) was running; check Activity Monitor → Memory for its app. The Godot editor and the
+  game both open also add up.
+- Frame times on this Mac swing with what else runs (9 to 92 slow frames in identical runs). Judge stutter on a
+  quiet Mac or the Windows PC.
+
+**How to test:**
+- `tools/run_tests.sh`: syncs to `~/.cache/hibi-market-test-copy`, imports, runs the unit tests.
+- `tools/smoke_play.sh`: after the tests, plays ~45 s in a window and fails on any error.
+- Never import or run headless in the main folder while the editor is open (CLAUDE.md workflow 6).
+- After D238 the editor reimports the 243 character textures once, on focus.
+
+**Waiting on the owner:**
+- Chunky building posts (THICKEN 1.65): thin them or keep them?
+- `test_placeholders_within_budget`: raise the budget, or leave it failing?
+- The komainu needs a Tripo sculpt.
+- Balance: drop chances, materials, deeds, prices and pond times are first guesses.
+- Online (Nakama) trading and visits: later; everything is behind the Backend interface.
+- Play-check by eye: the pond's Raise row in a real game, the 売地 board click, and the D233–D235 sounds.
+
+The dated blocks below are the history, newest first.
+
+> **10 Dec, evening (D201–D235; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 255 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -40,27 +99,8 @@
 >   - night music remade as cute music-box lullabies;
 >   - a busy market crowd by day and festival day music; sellers call いらっしゃいませ;
 >   - ten Japanese-style sound effects (coins, pon, koto, hyōshigi, taiko, fūrin, rin, gong).
-> - **D236:** the tutorial follows the self-selling market (watch the first sale; the day ends by itself). The demo
->   plays it through.
-> - **D237 (hitches):** townsfolk models load on a background thread, and spirit effect shaders are warmed at start.
->   Stalls over 40 ms went from 12 to 2–4 per 40 s.
-> - **D238:** character textures import at 512 px (the owner's yes): the cast's video memory 463 → 118 MB. A test
->   keeps new characters at 512. The test copy now syncs `assets/models/characters/` (it was stale; see D238).
-> - **D239:** a market day's end play-tested (works). Fixed: same-named buildings are numbered in the report; the
->   day-end toast counts kitsunebi; the night light pool no longer logs an error every frame. Re-measure stutter
->   when the Mac is quiet.
-> - **D240:** `tools/smoke_play.sh` plays ~45 s and fails on any error (run after `tools/run_tests.sh`). Fixed the
->   market's lighting asking for the clock while off the tree. Frame times swing with the Mac's load (9 to 92 slow
->   frames in identical runs): judge stutter on a quiet Mac or the Windows PC.
-> - **D241:** staff play-tested (a seller restocks, Geta delivers, wages at midnight): works. The report says
->   "Tomorrow", "Profit of the day", "Same as yesterday".
-> - **Play-tested:** a stocked stall sells by itself (7 customers in 100 s, 3 buying several goods); renting land
->   and clearing an obstacle work.
+> - D236–D243: see **Start here** above.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
-> - **Open:**
->   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.
->   - The komainu needs a Tripo sculpt.
->   - The WorkshopLife beat and the pen upgrade were not checked by eye in the game.
 
 > **10 Dec, midday (D197–D200; the owner fixing characters in the Character Studio):** on `feature/d123-factories`.
 > Nothing merged or pushed. The character files are the owner's art and stay uncommitted. Backups are in each
@@ -335,6 +375,7 @@ Where things stand, for the next session. Keep this current.
 - Milestone 2 (core loop, offline) only after the owner approves the look.
 
 ## Waiting on the owner
+- See **Start here** at the top for the current list (posts, the placeholder budget, the komainu, balance).
 - Backend: Nakama + Go + PostgreSQL (reuse Hibi Town) — final yes. Until then, `LocalBackend`.
 - Shipped fonts for Japanese, Chinese, Korean and Russian titles (system fonts until then).
 - UI base size 960×540 (decisions D2) and the period hours (D4): fine to tune in look-dev.
