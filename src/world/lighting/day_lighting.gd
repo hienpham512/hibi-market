@@ -44,6 +44,10 @@ var lantern_boost: float = 0.0:
 ## The season's tint (sun and ambient light) and the weather's mood (Weather, D97): applied over the presets.
 var season_tint: Color = Color.WHITE
 var mood_brightness: float = 1.0
+## D227 (the owner: "more light on the farm: it is too dark at night"): the moonlight and the fill light are this many
+## times stronger at night (1: as the presets say). The farm, with few lanterns, uses NIGHT_LIFT_FARM.
+var night_lift: float = 1.0
+const NIGHT_LIFT_FARM: float = 2.6
 var mood_saturation: float = 1.0
 ## The lighting upgrade's night grade (RichLight, D111): warm lantern light against deep teal shadows, a softer bloom.
 var rich: bool = false
@@ -126,6 +130,7 @@ func apply(look: LightingPreset) -> void:
 		if rich:  # (D138, the owner: "more shade and shadow": a stronger sun by day, so shadows read deeper)
 			sun.light_energy *= lerpf(RICH_DAY_SUN, 1.0, night)
 			sun.shadow_opacity = 1.0
+		sun.light_energy *= lerpf(1.0, night_lift, clampf(look.lantern_glow, 0.0, 1.0))  # (D227: a brighter moon)
 		var turn: float = camera_yaw - MarketCamera.DEFAULT_YAW if follow_camera else 0.0
 		sun.rotation = Vector3(-deg_to_rad(maxf(look.sun_elevation, 2.0)), deg_to_rad(look.sun_azimuth) + turn, 0.0)
 	if environment != null and environment.environment != null:
@@ -134,6 +139,7 @@ func apply(look: LightingPreset) -> void:
 		env.ambient_light_energy = look.ambient_energy * lerpf(1.0, RICH_NIGHT_AMBIENT_ENERGY, night)
 		if rich:  # (and less fill light in the shade by day: more contrast, a more real light)
 			env.ambient_light_energy *= lerpf(RICH_DAY_AMBIENT, 1.0, night)
+		env.ambient_light_energy *= lerpf(1.0, night_lift, clampf(look.lantern_glow, 0.0, 1.0))  # (D227: more fill at night)
 		if rich:  # (bloom: lanterns and shoji glow softly at dusk and night)
 			env.glow_intensity = lerpf(0.5, 0.8, night)
 			env.glow_bloom = lerpf(0.02, 0.05, night)

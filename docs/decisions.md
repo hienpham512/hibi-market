@@ -3237,3 +3237,15 @@ order is ready to deliver".
   and other bubbles. It refreshes itself every half second; only its close or Esc closes it.
 - The red badge on **Orders** counts only taken orders whose goods are all in the storehouse, and neighbours' wishes
   you can give now. Otherwise there is no badge.
+
+## D227 — A lighter farm at night; lantern lights that stay on (10 Dec)
+
+- **The farm at night** (the owner: "too dark at night"): the moonlight and the fill light grow up to 2.6× as night
+  falls on the farm (`DayLighting.night_lift`; the market keeps 1). The fields, paths and buildings read at night,
+  still blue and dark. Screenshot: `docs/screenshots/farm_night_lift.jpg` (left before, right after).
+- **Lantern lights** (the owner: "keep the lights on even when the camera isn't there"):
+  - the pool of real lantern lights is 32 (was 12), reaching 45 m from the camera's centre (more as it pulls back;
+    was 28);
+  - each light keeps its lantern as long as that lantern stays among the nearest (no re-sorting as the camera moves);
+  - lights fade in and out over a third of a second instead of popping.
+  - Every lantern farther away still lights the ground with its warm disc (D125).

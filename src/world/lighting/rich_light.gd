@@ -8,8 +8,9 @@ extends Node
 ## Forward+ only; `enabled` false gives the old look (a before/after comparison).
 
 ## The lights moved around the shops near the camera (on top of DayLighting's few fixed lantern lights).
-const POOL: int = 12
-const POOL_REACH: float = 28.0  # (close in; it grows as the camera pulls back: D125)
+const POOL: int = 32  # (D227, the owner: "keep the lights on even when the camera isn't there": more lights, held)
+const POOL_REACH: float = 45.0  # (close in; it grows as the camera pulls back: D125)
+const POOL_FADE: float = 3.0  # (a light comes on or goes out over a third of a second, never pops)
 ## Every glowing part beyond the pool still lights its ground: a soft warm disc (ground_glow.gdshader), at any zoom.
 const GROUND_GLOW_SHADER: Shader = preload("res://src/world/lighting/ground_glow.gdshader")
 const GROUND_GLOW_SIZE: float = 4.2
@@ -22,6 +23,7 @@ static var enabled: bool = true
 
 var place: PlaceBase
 var _pool: Array[OmniLight3D] = []
+var _target_energy: float = 0.0
 var _check: float = 0.0
 var _on: bool = false
 var _discs: MultiMeshInstance3D
@@ -64,6 +66,10 @@ func _process(delta: float) -> void:
 		_switch(enabled)
 	if not _on or place == null or place.camera == null:
 		return
+	for light: OmniLight3D in _pool:  # (D227: each light fades toward on (its lantern held) or off)
+		var goal: float = _target_energy if light.get_meta(&"at", null) != null else 0.0
+		light.light_energy = move_toward(light.light_energy, goal, maxf(_target_energy, 0.1) * POOL_FADE * delta)
+		light.visible = light.light_energy > 0.01
 	_check -= delta
 	if _check > 0.0:
 		return
@@ -125,7 +131,8 @@ func _move_pool() -> void:
 	var glow: float = place.lighting.current.lantern_glow if place.lighting != null and place.lighting.current != null else 0.0
 	if glow <= 0.01:
 		for light: OmniLight3D in _pool:
-			light.visible = false
+			light.set_meta(&"at", null)  # (they fade out: _process)
+		_target_energy = 0.0
 		_discs.visible = false
 		return
 	var at: Vector3 = place.camera.target_position
@@ -146,12 +153,27 @@ func _move_pool() -> void:
 		_disc_points = LookDev.merge_points(every, 1.5)
 	_lay_discs(_disc_points, glow)
 	near.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(at) < b.distance_squared_to(at))
-	for i: int in _pool.size():
-		var light := _pool[i]
-		light.visible = i < near.size()
-		if light.visible:
-			light.global_position = near[i] + Vector3(0, -0.15, 0)
-			light.light_energy = POOL_ENERGY * (1.7 if ToonMaterials.soft_world else 1.0) * glow * (1.0 + place.lighting.lantern_boost * DayLighting.LANTERN_BOOST_LIGHT)
+	near = near.slice(0, _pool.size())
+	# (D227: each light keeps its lantern while that lantern stays among the nearest: no shuffling as the camera moves)
+	var wanted: Dictionary = {}
+	for p: Vector3 in near:
+		wanted[p] = true
+	var free: Array[OmniLight3D] = []
+	for light: OmniLight3D in _pool:
+		var held: Variant = light.get_meta(&"at", null)
+		if held != null and wanted.has(held):
+			wanted.erase(held)
+		else:
+			light.set_meta(&"at", null)
+			free.append(light)
+	for p: Variant in wanted:
+		if free.is_empty():
+			break
+		var light: OmniLight3D = free.pop_back()
+		light.set_meta(&"at", p)
+		light.global_position = (p as Vector3) + Vector3(0, -0.15, 0)
+		light.light_energy = 0.0
+	_target_energy = POOL_ENERGY * (1.7 if ToonMaterials.soft_world else 1.0) * glow * (1.0 + place.lighting.lantern_boost * DayLighting.LANTERN_BOOST_LIGHT)
 
 
 ## The warm discs on the ground under every glowing part (D125), brighter as the night deepens.

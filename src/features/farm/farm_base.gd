@@ -44,6 +44,8 @@ func _ready() -> void:
 	menu.show_book = false
 	add_child(menu)
 	_build_boundary()
+	if lighting != null:
+		lighting.night_lift = DayLighting.NIGHT_LIFT_FARM  # (D227: the farm, with few lanterns, is lighter at night)
 	if building_nodes.has(&"farm_store"):  # (Tama's store at the gate: its name over it)
 		show_sign(tr("Tama's farm store"), building_nodes[&"farm_store"] as Node3D, 5.4)  # (over its signboard)
 
