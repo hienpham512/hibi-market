@@ -46,7 +46,8 @@ var _orders_badge: Control
 var _today_badge: Control
 var rings: OrderRings
 var _dock: Dictionary = {}
-var _more_row: HBoxContainer
+var _more_row: GridContainer
+var _more_card: UiPanel
 var _more_button: Button
 var _more_badge: Control
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
@@ -147,21 +148,8 @@ func _ready() -> void:
 	_today_row.add_theme_constant_override(&"separation", 8)
 	_today.add_child(_today_row)
 	_today.visible = false
-	for side: int in [-1, 1]:  # (turn the view: these, right-drag sideways, or Q / E; all the way round)
-		var tb: Button = Icons.round_button("rotate", tr("Turn the view left (Q)") if side < 0 else tr("Turn the view right (E)"), 30.0)
-		if side < 0:
-			(tb.get_child(0) as TextureRect).flip_h = true
-		var dir: int = side
-		tb.pressed.connect(func() -> void: turn_pressed.emit(dir))
-		tb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		right.add_child(tb)  # (D187: small, no caption: the tooltip says what it does)
-	var photo: Button = Icons.round_button("camera", tr("Photo mode (P)"), 30.0)  # (D100)
-	photo.pressed.connect(func() -> void: photo_pressed.emit())
-	photo.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	right.add_child(photo)
-	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
-	gear.pressed.connect(func() -> void: menu_pressed.emit())
-	right.add_child(Icons.captioned(gear, tr("Menu"), 48.0))
+	# (D222, the owner: "too many buttons, not professional, too complicated": the top right keeps only the clock and
+	# the weather tip. The view turns with Q / E or a right-drag; Photo and Settings are in the dock's Menu.)
 	# --- bottom centre: a slim row of small buttons, nothing behind them
 	var tools := HBoxContainer.new()
 	tools.add_theme_constant_override(&"separation", 12)
@@ -173,36 +161,42 @@ func _ready() -> void:
 	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	tools.offset_bottom = -12
 	add_child(tools)
-	# (D187, the owner: "too many buttons on the screen": the dock keeps the main ones; the rest open from "More")
-	_more_row = HBoxContainer.new()
-	_more_row.add_theme_constant_override(&"separation", 10)
-	_more_row.anchor_left = 0.5
-	_more_row.anchor_right = 0.5
-	_more_row.anchor_top = 1.0
-	_more_row.anchor_bottom = 1.0
-	_more_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_more_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_more_row.offset_bottom = -96
-	_more_row.visible = false
-	add_child(_more_row)
+	# (D187, D222: the dock keeps the four main ones; everything else is in one tidy Menu card above it)
+	_more_card = UiPanel.make(&"small", Vector4(16, 14, 16, 12))
+	_more_card.anchor_left = 0.5
+	_more_card.anchor_right = 0.5
+	_more_card.anchor_top = 1.0
+	_more_card.anchor_bottom = 1.0
+	_more_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_more_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_more_card.offset_bottom = -100
+	_more_card.visible = false
+	add_child(_more_card)
+	_more_row = GridContainer.new()
+	_more_row.columns = 3
+	_more_row.add_theme_constant_override(&"h_separation", 14)
+	_more_row.add_theme_constant_override(&"v_separation", 8)
+	_more_card.add_child(_more_row)
 	for entry: Array in [["hoe", tr("Tools"), tools_pressed, &"default", false],
 			["orders", tr("Orders"), orders_pressed, &"default", false],
 			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", true],
 			["goals", tr("Today"), today_pressed, &"default", true],
 			["person", tr("Staff"), staff_pressed, &"default", true],
 			["book", tr("Books"), book_pressed, &"default", true],
-			["menu", tr("More"), Signal(), &"default", false],
+			["camera", tr("Photo"), photo_pressed, &"default", true],
+			["settings", tr("Settings"), menu_pressed, &"default", true],
+			["menu", tr("Menu"), Signal(), &"default", false],
 			["shop", tr("Shop"), shop_pressed, &"buy", false], ["build", tr("Build (G)"), build_pressed, &"primary", false]]:
 		var in_more: bool = entry[4]
 		var b: Button = Icons.round_button(entry[0], entry[1], 44.0 if in_more else 50.0, entry[3])
 		_dock[String(entry[0])] = b
 		if entry[0] == "menu":
 			_more_button = b
-			b.pressed.connect(func() -> void: _more_row.visible = not _more_row.visible)
+			b.pressed.connect(func() -> void: _more_card.visible = not _more_card.visible)
 		else:
 			var sig: Signal = entry[2]
 			b.pressed.connect(func() -> void:
-				_more_row.visible = false
+				_more_card.visible = false
 				sig.emit())
 		(_more_row if in_more else tools).add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 60.0 if in_more else 66.0))
 		if entry[0] == "orders":
@@ -304,6 +298,14 @@ func _ready() -> void:
 	_market_button.custom_minimum_size = Vector2(150, 32)  # (D187: smaller)
 	_market_button.pressed.connect(func() -> void: market_pressed.emit())
 	sign_col.add_child(_market_button)
+	_market_button.visible = false  # (D222: the sign itself is the button: tap it for the day's report)
+	_market_sign.mouse_filter = Control.MOUSE_FILTER_STOP
+	_market_sign.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_market_sign.tooltip_text = tr("Day report")
+	_market_sign.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			market_pressed.emit())
 	_market_sign.visible = false
 	bubble = ActionBubble.new()
 	add_child(bubble)
@@ -494,6 +496,8 @@ func counter_spot(id: String) -> Vector2:
 ## A short message at the top (a refusal's reason, a level up).
 ## Close every pop-up (the bubble, the window and the registered others), except `keep`.
 func close_popups(keep: Object = null) -> void:
+	if _more_card != null and _more_card != keep:
+		_more_card.visible = false
 	if bubble != null and bubble != keep:
 		bubble.close()
 	if panel != null and panel != keep:

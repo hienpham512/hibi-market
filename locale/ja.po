@@ -1653,9 +1653,6 @@ msgstr "中"
 msgid "Menu"
 msgstr "メニュー"
 
-msgid "Menu (Esc)"
-msgstr "メニュー (Esc)"
-
 msgid "Menu board"
 msgstr "お品書き"
 
@@ -1694,9 +1691,6 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月"
-
-msgid "More"
-msgstr "もっと"
 
 msgid "More tools"
 msgstr "その他の道具"
@@ -2087,9 +2081,6 @@ msgstr "薬屋"
 
 msgid "Photo"
 msgstr "写真"
-
-msgid "Photo mode (P)"
-msgstr "写真モード (P)"
 
 msgid "Photo saved: %s"
 msgstr "写真を保存しました：%s"
@@ -3035,12 +3026,6 @@ msgstr "回す"
 
 msgid "Turn (R)"
 msgstr "回す (R)"
-
-msgid "Turn the view left (Q)"
-msgstr "視点を左に回す (Q)"
-
-msgid "Turn the view right (E)"
-msgstr "視点を右に回す (E)"
 
 msgid "Tutorial"
 msgstr "チュートリアル"

@@ -1653,9 +1653,6 @@ msgstr "Mittel"
 msgid "Menu"
 msgstr "Menü"
 
-msgid "Menu (Esc)"
-msgstr "Menü (Esc)"
-
 msgid "Menu board"
 msgstr "Menütafel"
 
@@ -1694,9 +1691,6 @@ msgstr "Momo"
 
 msgid "Moon"
 msgstr "Mond"
-
-msgid "More"
-msgstr "Mehr"
 
 msgid "More tools"
 msgstr "Weitere Werkzeuge"
@@ -2087,9 +2081,6 @@ msgstr "Apotheke"
 
 msgid "Photo"
 msgstr "Foto"
-
-msgid "Photo mode (P)"
-msgstr "Fotomodus (P)"
 
 msgid "Photo saved: %s"
 msgstr "Foto gespeichert: %s"
@@ -3035,12 +3026,6 @@ msgstr "Drehen"
 
 msgid "Turn (R)"
 msgstr "Drehen (R)"
-
-msgid "Turn the view left (Q)"
-msgstr "Ansicht nach links drehen (Q)"
-
-msgid "Turn the view right (E)"
-msgstr "Ansicht nach rechts drehen (E)"
 
 msgid "Tutorial"
 msgstr "Tutorial"

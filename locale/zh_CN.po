@@ -1653,9 +1653,6 @@ msgstr "中"
 msgid "Menu"
 msgstr "菜单"
 
-msgid "Menu (Esc)"
-msgstr "菜单 (Esc)"
-
 msgid "Menu board"
 msgstr "菜单板"
 
@@ -1694,9 +1691,6 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月亮"
-
-msgid "More"
-msgstr "更多"
 
 msgid "More tools"
 msgstr "更多工具"
@@ -2087,9 +2081,6 @@ msgstr "药铺"
 
 msgid "Photo"
 msgstr "拍照"
-
-msgid "Photo mode (P)"
-msgstr "拍照模式 (P)"
 
 msgid "Photo saved: %s"
 msgstr "照片已保存：%s"
@@ -3035,12 +3026,6 @@ msgstr "旋转"
 
 msgid "Turn (R)"
 msgstr "旋转 (R)"
-
-msgid "Turn the view left (Q)"
-msgstr "视角向左转 (Q)"
-
-msgid "Turn the view right (E)"
-msgstr "视角向右转 (E)"
 
 msgid "Tutorial"
 msgstr "教程"

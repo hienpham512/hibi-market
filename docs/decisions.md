@@ -3161,3 +3161,17 @@ player what to prepare". `Demand` (pure functions of UTC: the weather is drawn p
   opens the last day's report).
 - Tests: `test_demand.gd` (rain wants hot soups; a wanted good fetches more; double tips; the next hour told). The
   special and price tests multiply by the weather's factor.
+
+## D222 — A calmer HUD: four buttons and one Menu (10 Dec)
+
+The owner: "improve the buttons and the menu: there are too many buttons; it isn't professional at all, too
+complicated".
+- **Top right:** only the clock pill (time, season and weather, the weather tip) and today's tags under it. The two
+  turn buttons and the photo button are gone (the view turns with Q / E or a right-drag; Photo is in the Menu), and
+  so is the gear.
+- **Bottom centre:** the dock keeps **Orders · Menu · Shop · Build** (and Tools on the farm). **Menu** opens one tidy
+  card (a 3 × 2 grid): Storehouse, Today, Staff, Books, Photo, Settings. It closes with any other pop-up; Esc still
+  opens the settings.
+- **Bottom left:** the day sign is small ("Day N · time" and its ring). Tapping it opens the day's report; the
+  separate button is gone.
+- Screenshot: `docs/screenshots/hud_clean.jpg`.
