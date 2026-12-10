@@ -91,7 +91,9 @@ static func load_presets() -> Array[LightingPreset]:
 func hour() -> float:
 	if fixed_hour >= 0.0:
 		return fixed_hour
-	var clock: Node = get_node_or_null(^"/root/GameClock")
+	# (D240: through the main loop, so a place off the tree, the market while the farm shows, still has the hour)
+	var tree := Engine.get_main_loop() as SceneTree
+	var clock: Node = tree.root.get_node_or_null(^"GameClock") if tree != null else null
 	return clock.hour() if clock != null else 12.0
 
 

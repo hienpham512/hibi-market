@@ -3447,3 +3447,20 @@ the clock ran past midnight:
   - Now `has_meta`. The same pattern is fixed in `open_front_demo.gd`.
   - The stutter it caused couldn't be measured afterwards: the Mac's load was ~14 at that moment (the editor
     reimporting the D238 textures). To re-measure when the Mac is quiet.
+
+## D240 — A play smoke test; DayLighting's clock off the tree (10 Dec)
+
+- **Fixed:** `DayLighting.hour()` looked up `/root/GameClock` from its own node. A place off the scene tree (the
+  market while the farm shows) is asked for its hour by the visitors and the rush check, which logged "Can't use
+  get_node() with absolute paths from outside the active scene tree". It now goes through the main loop's root.
+- **`tools/smoke_play.sh`** (with `tools/smoke/smoke_play.gd`): a new game played ~45 s in a window in the test copy:
+  the market with the camera panning, then the farm. It fails if the game logs any error on the way, leaving out
+  engine noise (Metal fence waits in the first frames, the audio device, what is held at exit). It also prints
+  frame times.
+  - Unit tests can't see errors that only happen while playing. D239's light pool and this clock error went
+    unnoticed for hours. Run it after `tools/run_tests.sh`.
+  - Now: no errors.
+- **Frame times can't be trusted on the Mac while other things run.** Identical runs gave 9 and 92 frames over
+  40 ms (load average 5–8 with Cursor, a virtual machine and the editor open). The median stays 11–14 ms.
+  - Stutter is to be judged on a quiet Mac, or on the Windows PC.
+  - D237's and D239's gains were measured, but the absolute numbers swing with the load.
