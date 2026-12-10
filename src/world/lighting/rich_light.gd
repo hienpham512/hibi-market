@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 	if not _on or place == null or place.camera == null:
 		return
 	for light: OmniLight3D in _pool:  # (D227: each light fades toward on (its lantern held) or off)
-		var goal: float = _target_energy if light.get_meta(&"at", null) != null else 0.0
+		var goal: float = _target_energy if light.has_meta(&"at") else 0.0  # (D239: has_meta; a get_meta default of null still errors)
 		light.light_energy = move_toward(light.light_energy, goal, maxf(_target_energy, 0.1) * POOL_FADE * delta)
 		light.visible = light.light_energy > 0.01
 	_check -= delta
@@ -160,7 +160,7 @@ func _move_pool() -> void:
 		wanted[p] = true
 	var free: Array[OmniLight3D] = []
 	for light: OmniLight3D in _pool:
-		var held: Variant = light.get_meta(&"at", null)
+		var held: Variant = light.get_meta(&"at") if light.has_meta(&"at") else null
 		if held != null and wanted.has(held):
 			wanted.erase(held)
 		else:

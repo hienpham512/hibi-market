@@ -3436,6 +3436,14 @@ the clock ran past midnight:
     window title uses the same name.
   - **The day-end toast** counted coins only. The day ends at midnight, in the spirits' hours, so a night of
     kitsunebi read "0 coins earned". It now adds the kitsunebi ("120 coins + 31 kitsunebi earned").
-- **Not confirmed:** clicking the 売地 board through a simulated mouse click (the window didn't open in the probe;
-  the click's screen position under the window's stretch is the likely cause, not the game). Worth one real click
-  by the owner.
+- **Clicking a 売地 board** (a simulated click at the board's screen point) opens the buy window: header "Rice
+  paddies for sale: 2 more" and the buy button. A first try missed because the probe sent game coordinates as window
+  coordinates.
+- **Fixed, found on the way: the light pool logged an error every frame at night** (`rich_light.gd`, D227).
+  - `get_meta(&"at", null)` still raises an error when the key is missing (Godot treats a null default as none),
+    and a freed light has no "at" (`set_meta(..., null)` removes it).
+  - So every idle light of the 32 printed an error with a backtrace, every frame, while the evening and night
+    lights were on: console noise, and slow.
+  - Now `has_meta`. The same pattern is fixed in `open_front_demo.gd`.
+  - The stutter it caused couldn't be measured afterwards: the Mac's load was ~14 at that moment (the editor
+    reimporting the D238 textures). To re-measure when the Mac is quiet.

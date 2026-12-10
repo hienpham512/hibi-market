@@ -240,7 +240,7 @@ func _want(shot: String) -> bool:
 
 
 func _kind(market: MarketBase, s: BuildingSlot) -> String:
-	var d: Variant = s.get_meta(&"piece", null)
+	var d: Variant = s.get_meta(&"piece") if s.has_meta(&"piece") else null
 	return String((d as BuildPieceData).id) if d is BuildPieceData else String(s.id)
 
 
