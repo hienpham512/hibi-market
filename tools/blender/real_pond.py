@@ -601,6 +601,124 @@ def koi(name, pattern, seed):
     return name
 
 
+# --- D186: life for the rivers and lakes (placed by src/world/water/river_life.gd) ----------------------------------
+
+def lotus_cluster(name, seed):
+    """A clump of lotus for a river's or lake's shallows, its centre at the water's surface (z 0): floating pads and
+    raised leaves of every size, flowers at random stages, buds, a seed head; every piece its own."""
+    global WATER_Z
+    k.reset()
+    rnd = random.Random(seed)
+    old = WATER_Z
+    WATER_Z = 0.0
+    placed = []
+    for i in range(rnd.randint(8, 14)):
+        for _ in range(80):
+            a, r = rnd.uniform(0, math.tau), rnd.uniform(0.0, 1.25)
+            x, y = math.cos(a) * r, math.sin(a) * r
+            rad = rnd.uniform(0.12, 0.36)
+            if all((Vector((x, y)) - Vector((px, py))).length > (rad + pr) * 0.9 for px, py, pr in placed):
+                placed.append((x, y, rad))
+                lotus_pad(f"LotusPad{i}", (x, y, 0.008), rad, rnd.uniform(0, math.tau), rnd, age=rnd.choice((0.0, 0.0, rnd.uniform(0.3, 0.7))),
+                          ruffle=rnd.uniform(0.0, 0.03))
+                break
+    spots = []
+    for _ in range(200):
+        a, r = rnd.uniform(0, math.tau), rnd.uniform(0.1, 1.0)
+        x, y = math.cos(a) * r, math.sin(a) * r
+        if all((Vector((x, y)) - Vector((px, py))).length > pr + 0.05 for px, py, pr in placed) and all(
+                (Vector((x, y)) - Vector(q)).length > 0.2 for q in spots):
+            spots.append((x, y))
+    rnd.shuffle(spots)
+    n = 0
+
+    def bow():
+        a = rnd.uniform(0, math.tau)
+        m = rnd.uniform(0.05, 0.16)
+        return (math.cos(a) * m, math.sin(a) * m)
+
+    for i in range(rnd.randint(1, 3)):
+        if n >= len(spots):
+            break
+        x, y = spots[n]; n += 1
+        b = bow()
+        h = rnd.uniform(0.3, 0.75)
+        top = (x + b[0] * 0.6, y + b[1] * 0.6, h)
+        curved_stalk(f"LeafStalk{i}", (x, y, 0.0), top, b, 0.012)
+        lotus_pad(f"StandingLeaf{i}", top, rnd.uniform(0.2, 0.34), rnd.uniform(0, math.tau), rnd, cup=rnd.uniform(0.04, 0.14),
+                  greens=rnd.choice(PAD_GREENS[:3]), ruffle=rnd.uniform(0.04, 0.09), tilt=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6)))
+    for i in range(rnd.randint(1, 3)):
+        if n >= len(spots):
+            break
+        x, y = spots[n]; n += 1
+        b = bow()
+        lotus_flower(f"Lotus{i}", (x + b[0] * 0.6, y + b[1] * 0.6, rnd.uniform(0.18, 0.5)), rnd.uniform(1.0, 1.6), rnd,
+                     rnd.choice(("open", "open", "half", "opening", "fading")), b)
+    for i in range(rnd.randint(0, 2)):
+        if n >= len(spots):
+            break
+        x, y = spots[n]; n += 1
+        b = bow()
+        lotus_bud(f"Bud{i}", (x + b[0] * 0.6, y + b[1] * 0.6, rnd.uniform(0.25, 0.5)), rnd.uniform(0.9, 1.3), b)
+    WATER_Z = old
+    return name
+
+
+def weed_clump(name, seed):
+    """Waterweed for a river's or lake's bed: fronds of every height, crossed cards, rising from z 0."""
+    k.reset()
+    rnd = random.Random(seed)
+    for i in range(rnd.randint(4, 7)):
+        a, r = rnd.uniform(0, math.tau), rnd.uniform(0, 0.35)
+        k.crossed_card(f"Weed{i}", "waterweed_a", (rnd.uniform(0.3, 0.55), rnd.uniform(0.3, 0.7)), (math.cos(a) * r, math.sin(a) * r, 0.0),
+                       yaw=rnd.uniform(0, 3), normal_up=0.2)
+    return name
+
+
+def duck(name, seed):
+    """A spot-billed duck (karugamo), its head to +X, floating with its waterline at z 0: a boat-shaped body of
+    mottled browns, paler cheeks with a dark eye stripe, a black bill with a yellow tip, a blue wing patch, a short
+    tail; painted in vertex colours."""
+    k.reset()
+    rnd = random.Random(seed)
+    ring, segs = 14, 16
+    L = 0.42
+    verts, faces, cols = [], [], []
+    sd = Vector((seed, seed * 0.5, 1.0))
+    for i in range(segs + 1):
+        t = i / segs
+        x = L / 2 - L * t
+        r = 0.11 * math.sin(math.pi * min(1.0, 0.12 + t * 0.85)) ** 0.6 + 0.01
+        for j in range(ring):
+            a = j * math.tau / ring
+            y, z = math.cos(a) * r * 0.85, math.sin(a) * r * (0.7 if math.sin(a) > 0 else 0.55) + 0.02
+            p = Vector((x, y, z))
+            verts.append(p)
+            n = noise.noise(p * 40.0 + sd)
+            c = Vector(rgb(118, 96, 70)).lerp(Vector(rgb(70, 56, 44)), 0.5 + 0.5 * n)
+            if abs(y) > r * 0.6 and 0.45 < t < 0.65 and z > 0.04:
+                c = Vector(rgb(60, 80, 150))  # (the blue speculum)
+            if z < 0.0:
+                c = c * 0.8
+            cols.append(tuple(c))
+    for i in range(segs):
+        for j in range(ring):
+            a0 = i * ring + j
+            faces.append((a0, a0 + ring, i * ring + ring + (j + 1) % ring, i * ring + (j + 1) % ring))
+    mesh_obj("DuckBody", verts, faces, vmat("DuckBody"), cols)
+    hx = L / 2 - 0.02
+    k.blob("DuckNeck", (0.07, 0.06, 0.12), (hx, 0, 0.12), k.mat("RealDuckNeck", rgb(104, 86, 64)), subdiv=2)
+    head = k.blob("DuckHead", (0.1, 0.075, 0.085), (hx + 0.03, 0, 0.2), k.mat("RealDuckHead", rgb(190, 176, 150)), subdiv=2)
+    k.blob("DuckCap", (0.09, 0.06, 0.03), (hx + 0.02, 0, 0.235), k.mat("RealDuckCap", rgb(62, 50, 40)), subdiv=2)
+    for s_ in (-1, 1):
+        k.blob(f"DuckStripe{s_}", (0.06, 0.006, 0.012), (hx + 0.04, s_ * 0.037, 0.2), k.mat("RealDuckStripe", rgb(50, 40, 34)), subdiv=1)
+        k.blob(f"DuckEye{s_}", (0.008, 0.005, 0.008), (hx + 0.05, s_ * 0.036, 0.205), k.mat("RealDuckEye", rgb(16, 14, 14)), subdiv=1)
+    k.blob("DuckBill", (0.07, 0.03, 0.016), (hx + 0.1, 0, 0.19), k.mat("RealDuckBill", rgb(36, 34, 32)), subdiv=2)
+    k.blob("DuckBillTip", (0.02, 0.024, 0.012), (hx + 0.135, 0, 0.19), k.mat("RealDuckBillTip", rgb(232, 196, 60)), subdiv=1)
+    k.blob("DuckTail", (0.07, 0.05, 0.03), (-L / 2 - 0.02, 0, 0.08), k.mat("RealDuckTail", rgb(56, 46, 38)), rot=(0, -0.4, 0), subdiv=2)
+    return name
+
+
 def export(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")
@@ -617,3 +735,7 @@ if __name__ == "__main__":
     for name, pattern, seed in (("koi_a", "kohaku", 1), ("koi_b", "ogon", 2), ("koi_c", "showa", 3)):
         if not args or name in args:
             export(os.path.join(OUT, koi(name, pattern, seed) + ".glb"))
+    for name, fn, seed in (("lotus_cluster_a", lotus_cluster, 11), ("lotus_cluster_b", lotus_cluster, 12), ("lotus_cluster_c", lotus_cluster, 13),
+                           ("weed_clump_a", weed_clump, 21), ("weed_clump_b", weed_clump, 22), ("duck_a", duck, 31)):
+        if not args or name in args:
+            export(os.path.join(OUT, fn(name, seed) + ".glb"))

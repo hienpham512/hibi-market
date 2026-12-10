@@ -78,6 +78,11 @@ func setup(model: Node3D, ground: ShaderMaterial = null) -> void:
 		_ways.append(Vector4(rng.randf_range(0.11, 0.19), rng.randf_range(0.14, 0.24), rng.randf() * TAU, rng.randf_range(0.8, 1.25)))
 
 
+## D186: only the plants of a model move (a lotus clump or weeds in a river), no water, no koi.
+func animate_only(model: Node3D, water_y: float) -> void:
+	_gather_plants(model, water_y)
+
+
 func _gather_plants(model: Node3D, water_y: float) -> void:
 	var groups: Dictionary = {}  # stalk group name -> nodes
 	var rng := RandomNumberGenerator.new()

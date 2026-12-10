@@ -41,7 +41,8 @@ const FLOWER_SHARE: float = 0.025  # (D166/D167: of the grass patches, those wit
 const TALL_SHARE: float = 0.04  # (D167: those with a tall tuft among the short grass)
 const MUSHROOM_SHARE: float = 0.022  # (D167: those with a few little mushrooms)
 const LAWN_TEXTURE: String = "res://assets/textures/ground/lawn_a.png"
-const REAL_GRASS: bool = true  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
+const REAL_GRASS: bool = true
+const CLEAR_WATER_SHADER: Shader = preload("res://src/world/water/clear_water.gdshader")  # (D165: modelled grass blades and wild flowers instead of painted tuft cards)
 const SKY_SHADER: Shader = preload("res://src/world/lighting/painted_sky.gdshader")
 const GRASS_COUNT: int = 6500
 ## The river (docs/world.md "River street"): the near bank's top edge, the far
@@ -275,6 +276,17 @@ static func _water(path: String) -> Material:
 	var m := load(path) as ShaderMaterial
 	if m != null:
 		m.set_shader_parameter(&"soft", ToonMaterials.soft_world)
+	if m != null and REAL_GRASS and ToonMaterials.soft_world:  # (D186: clear see-through water, like the fish pond's)
+		var clear := ShaderMaterial.new()
+		clear.shader = CLEAR_WATER_SHADER
+		var speed: Variant = m.get_shader_parameter(&"flow_speed")
+		var dir: Variant = m.get_shader_parameter(&"flow_direction")
+		clear.set_shader_parameter(&"flow_speed", float(speed) * 0.6 if speed != null else 0.0)
+		if dir != null:
+			clear.set_shader_parameter(&"flow_direction", dir)
+		clear.set_shader_parameter(&"murk", 0.75 if path.contains("lake") else 0.95)
+		clear.set_shader_parameter(&"deep_colour", Color(0.10, 0.22, 0.24) if path.contains("lake") else Color(0.11, 0.24, 0.2))
+		return clear
 	return m
 
 
@@ -388,6 +400,12 @@ func _build_terrain(material: ShaderMaterial) -> void:
 		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		water.position = Vector3(r.get_center().x, WATER_LEVEL, r.get_center().y)
 		add_child(water)
+	if REAL_GRASS and ToonMaterials.soft_world:  # (D186: fish, lotus, weeds and ducks in the rivers and lakes)
+		var life := RiverLife.new()
+		life.name = "RiverLife"
+		life.terrain = terrain
+		life.water_level = WATER_LEVEL
+		add_child(life)
 
 
 ## Where the river's flowing water is (x, z rectangle); none for a place without the river street.

@@ -2518,3 +2518,19 @@ The owner: "why does the tilled plot look the same as the untilled one?" (the ri
   - Tilled (`Ridge*`): four deep rounded furrows of dark, moist, freshly turned soil, lumpy, with clods.
   - Untilled (`Untilled*`): a flat, hard, pale, dry crust, lumpy, with small stones and a few weed tufts.
 - `GamePlay._show_tilled` shows one or the other, and always sets them the first time.
+
+## D186 — Clear water with life in the rivers and lakes (10 Dec)
+The owner: "update the water in the market and the farm: clear and see-through like the fish pond, with fish, water
+animals, plants, lotus".
+- **Clear water:** `clear_water.gdshader` is the pond's water plus ripples drifting with the flow and a soft foam line
+  at the shore.
+  - `LookDev._water()` gives it to every river and lake (and the far water) when the realistic look is on.
+  - It takes the river's flow from its material; the lake's water is deeper and closes in more slowly.
+- **Life** (`RiverLife`, added after the terrain's water, placed from the terrain's depth below the water level):
+  - 40 koi wander slow loops in the deeper water.
+  - 28 lotus clumps sit in the shallows by the banks (`lotus_cluster_a/b/c`: 8–14 pads of every size, raised leaves,
+    flowers at random stages, buds; each clump turned and sized its own way; pads bob, flowers sway).
+  - 120 waterweed clumps grow on the bed (`weed_clump_a/b`), swaying.
+  - 10 spot-billed ducks (`duck_a`, karugamo: mottled browns, a yellow-tipped bill, a blue wing patch) paddle and bob.
+- `--soft-farm-demo=… --water`: the water and its life, only.
+- Screenshots (local only): `docs/screenshots/realistic/water_*.png`.

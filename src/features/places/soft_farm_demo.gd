@@ -39,7 +39,7 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
-	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories"]:
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
 		await _wait(2.0)
@@ -143,6 +143,16 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--water"):  # (D186: the clear water and its life, only)
+		var life := farm.get_node_or_null("RiverLife") as RiverLife
+		if life != null:
+			var spots: Array[Vector3] = life.lotus_spots.slice(0, 2) + life.fish_spots.slice(0, 1)
+			for i: int in spots.size():
+				await _view(farm, spots[i], 0.06, i % 4)
+				await _wait(1.5)
+				await _shot("water_%d" % i)
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--pond"):  # (D181: the real fish pond close, its koi swimming)
