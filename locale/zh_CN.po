@@ -1128,6 +1128,9 @@ msgstr "源藏爷爷"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "源藏爷爷今早来喝茶了。他说是从前的味道。"
 
+msgid "Graphics"
+msgstr "画质"
+
 msgid "Grass"
 msgstr "草地"
 
@@ -1235,6 +1238,9 @@ msgstr "鹭"
 
 msgid "Hibi"
 msgstr "日日"
+
+msgid "High"
+msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
@@ -1551,6 +1557,9 @@ msgstr "莲花"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "嗓门大又热情，给每个人多送一根萝卜。"
 
+msgid "Low"
+msgstr "低"
+
 msgid "Lower price: sells surely"
 msgstr "较低价：一定卖得出"
 
@@ -1622,6 +1631,9 @@ msgstr "祭先生"
 
 msgid "Max"
 msgstr "最多"
+
+msgid "Medium"
+msgstr "中"
 
 msgid "Menu"
 msgstr "菜单"

@@ -1128,6 +1128,9 @@ msgstr "Дедушка Гэндзо"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Дедушка Гэндзо пришёл утром за чашкой. Говорит, вкус как в старые времена."
 
+msgid "Graphics"
+msgstr "Графика"
+
 msgid "Grass"
 msgstr "Трава"
 
@@ -1235,6 +1238,9 @@ msgstr "Цапля"
 
 msgid "Hibi"
 msgstr "Хиби"
+
+msgid "High"
+msgstr "Высокое"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
@@ -1551,6 +1557,9 @@ msgstr "Лотос"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Громкая, тёплая, всем дарит лишний дайкон."
 
+msgid "Low"
+msgstr "Низкое"
+
 msgid "Lower price: sells surely"
 msgstr "Цена ниже: продастся наверняка"
 
@@ -1622,6 +1631,9 @@ msgstr "Мацури-сан"
 
 msgid "Max"
 msgstr "Макс."
+
+msgid "Medium"
+msgstr "Среднее"
 
 msgid "Menu"
 msgstr "Меню"

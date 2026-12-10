@@ -84,7 +84,9 @@ void fragment() {
 		vec4 white = cell(EYE_WHITE, UV);
 		c = over(c, white);
 		bool one_eye = cell(ONE_EYE_FLAG, vec2(0.02)).a > 0.5;
-		vec2 eye_centre = one_eye ? ONE_EYE_CENTRE : vec2(UV.x < 0.5 ? 0.265 : 0.735, 0.5)  /* (D194: the Hana-style eyes, paint_cards HANA ex) */;
+		// D195: an opaque top-right corner of cell 14 marks a Hana-style face (paint_cards HANA ex: eyes wider apart)
+		float eye_x = cell(ONE_EYE_FLAG, vec2(0.98, 0.02)).a > 0.5 ? 0.265 : 0.31;
+		vec2 eye_centre = one_eye ? ONE_EYE_CENTRE : vec2(UV.x < 0.5 ? eye_x : 1.0 - eye_x, 0.5);
 		vec2 uv = eye_centre + (UV - eye_centre) / iris_size[e] - look * look_reach;
 		vec4 iris = cell(IRIS, uv);
 		iris.a *= white.a;

@@ -2682,3 +2682,18 @@ Supersedes D192's one head size for everyone.
   leg. The spine takes the roll back, so the shoulders and head stay level. The arms swing small and close.
 - All character files are the owner's art and stay uncommitted. Only the pipeline, the painter and the shader are
   committed.
+
+## D195 — The older cast restored, new Hana kept, lighter game (10 Dec)
+
+The owner, 10 Dec: "The game is too heavy because of the load characters, can we reduce the resolution… I don't like
+the new character generate, help me create an app where I can fix the rigs, animation and draw face myself."
+- **Characters:** every character except Hana is back to the version from before D192 (the backup in
+  `art_source/backup_20261210_characters/`). The cast went from 1.4 GB to 218 MB. Hana keeps her new model, rebuilt
+  lighter: 15k triangles, a 1024 px texture, no subdivision (2 MB, was 21 MB).
+- **Pipeline defaults:** no subdivision (`SUBDIVIDE_LEVELS = 0`), 1024 px textures. D192's 60k triangle floor is
+  gone, so each character uses its own budget again.
+- **Faces:** the Hana style is opt-in (`"hana_style": True` in `CAST_FACES`; only Hana). Her atlas carries a flag in
+  cell 14's top-right corner, so `face_layers.gdshader` puts her eyes at x 0.265. The other faces keep 0.31.
+- **Graphics setting** (Settings > Graphics, `GraphicsQuality`): the 3D is drawn at 60%, 75% (the default) or 100%
+  and upscaled with FSR. Low also halves the shadow map. The UI always stays sharp.
+- The owner fixes rigs, animation and faces in the Character Studio (D196).

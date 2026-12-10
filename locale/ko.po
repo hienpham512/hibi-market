@@ -1128,6 +1128,9 @@ msgstr "겐조 할아버지"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "겐조 할아버지가 오늘 아침 한 잔 하러 오셨어요. 옛날 맛이 난대요."
 
+msgid "Graphics"
+msgstr "그래픽"
+
 msgid "Grass"
 msgstr "잔디"
 
@@ -1235,6 +1238,9 @@ msgstr "왜가리"
 
 msgid "Hibi"
 msgstr "히비"
+
+msgid "High"
+msgstr "높음"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
@@ -1551,6 +1557,9 @@ msgstr "연꽃"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
 
+msgid "Low"
+msgstr "낮음"
+
 msgid "Lower price: sells surely"
 msgstr "낮은 가격: 확실히 팔려요"
 
@@ -1622,6 +1631,9 @@ msgstr "마쓰리 씨"
 
 msgid "Max"
 msgstr "최대"
+
+msgid "Medium"
+msgstr "보통"
 
 msgid "Menu"
 msgstr "메뉴"

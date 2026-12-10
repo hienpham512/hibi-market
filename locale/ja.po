@@ -1128,6 +1128,9 @@ msgstr "源蔵おじいちゃん"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "源蔵じいさんが今朝、一杯飲みに来ました。昔の味がするって。"
 
+msgid "Graphics"
+msgstr "画質"
+
 msgid "Grass"
 msgstr "草地"
 
@@ -1235,6 +1238,9 @@ msgstr "サギ"
 
 msgid "Hibi"
 msgstr "ひび"
+
+msgid "High"
+msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
@@ -1551,6 +1557,9 @@ msgstr "ハス"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "声が大きく温かい、みんなに大根をおまけ。"
 
+msgid "Low"
+msgstr "低"
+
 msgid "Lower price: sells surely"
 msgstr "安め：確実に売れます"
 
@@ -1622,6 +1631,9 @@ msgstr "祭さん"
 
 msgid "Max"
 msgstr "最大"
+
+msgid "Medium"
+msgstr "中"
 
 msgid "Menu"
 msgstr "メニュー"

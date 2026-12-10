@@ -97,6 +97,13 @@ func _build_settings() -> void:
 		var bus: StringName = pair[1]
 		s.value_changed.connect(func(v: float) -> void: Audio.set_volume(bus, v))
 		_settings.add_child(s)
+	_settings.add_child(UiStyle.label(tr("Graphics"), 10, UiStyle.MUTED))
+	var quality := OptionButton.new()
+	for n: String in [tr("Low"), tr("Medium"), tr("High")]:
+		quality.add_item(n)
+	quality.select(GraphicsQuality.current())
+	quality.item_selected.connect(func(i: int) -> void: GraphicsQuality.set_level(i as GraphicsQuality.Level, get_viewport()))
+	_settings.add_child(quality)
 	var motion := CheckBox.new()
 	motion.text = tr("Reduce motion")
 	motion.button_pressed = UiMotion.is_reduced()

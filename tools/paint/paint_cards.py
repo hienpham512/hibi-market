@@ -707,7 +707,7 @@ FACE_BASE = {"ew": 0.092, "eh": 0.07, "low": 0.85, "iris": (122, 72, 46), "iris_
              "cat_mouth": False}
 CAST_FACES = {
     # Hana, the bright schoolgirl: big warm eyes with two lashes, soft brown brows, rosy cheeks
-    "c01_hana": {"ew": 0.096, "eh": 0.078, "iris": (104, 66, 52), "iris_dark": (56, 34, 30), "iris_r": 0.072, "lashes": 2,
+    "c01_hana": {"hana_style": True, "ew": 0.096, "eh": 0.078, "iris": (104, 66, 52), "iris_dark": (56, 34, 30), "iris_r": 0.072, "lashes": 2,
                  "brow": (96, 62, 44), "brow_w": 0.018, "brow_arch": 0.12, "blush": 0.6, "mouth_w": 0.04, "marks": ("freckles",)},
     # Kenta, the energetic boy: round dark eyes, no flick, bold straight brows, a wide grin
     "c02_kenta": {"ew": 0.088, "eh": 0.072, "iris": (74, 46, 34), "iris_dark": (42, 26, 22), "iris_r": 0.066, "flick": False,
@@ -1008,8 +1008,8 @@ HANA_MOUTH_DROP = HANA["mouth_y"] - 0.5  # (cast_character.py MOUTH_DROP: the ca
 
 def hana_style(st):
     """The Hana look over a character's own face (see HANA)."""
-    if st["eyes"] != 2 or st["glow_only"] or st["no_eyes"] or st.get("old_style"):
-        return st
+    if not st.get("hana_style") or st["eyes"] != 2 or st["glow_only"] or st["no_eyes"] or st.get("old_style"):
+        return st  # (D195: only faces that ask for it; the owner kept the older faces for the rest)
     st = dict(st)
     own = (st["ew"] / FACE_BASE["ew"]) ** 0.5, (st["eh"] / FACE_BASE["eh"]) ** 0.4  # (softened: still their own)
     st["hana"] = True
@@ -1392,6 +1392,8 @@ def face_layers_atlas(name, look, size=256, folder=FACES):
     if dict(FACE_BASE, **look)["eyes"] == 1:  # a flag for face_layers.gdshader (ONE_EYE_FLAG): one centred eye, so
         # the iris scales about the middle of the face (cell 14's top-left corner, opaque)
         ImageDraw.Draw(atlas).rectangle([2 * size, 3 * size, 2 * size + size // 16, 3 * size + size // 16], fill=(255, 255, 255, 255))
+    if look.get("hana_style"):  # a flag for face_layers.gdshader (HANA_FLAG): the eyes sit at HANA["ex"] (cell 14's top-right corner)
+        ImageDraw.Draw(atlas).rectangle([3 * size - size // 16, 3 * size, 3 * size - 1, 3 * size + size // 16], fill=(255, 255, 255, 255))
     os.makedirs(folder, exist_ok=True)
     atlas.save(os.path.join(folder, name + ".png"))
     print("wrote", os.path.join(folder, name + ".png"))

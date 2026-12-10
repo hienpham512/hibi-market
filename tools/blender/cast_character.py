@@ -41,7 +41,7 @@ WORK = "art_source/characters/{id}/work"  # cleaned texture and the fitted-skele
 FACE_ATLAS = "face_{id}"  # each character its own painted face (tools/paint/paint_cards.py CAST_FACES)
 FACE_PNG = "assets/models/characters/{id}/face_{id}.png"  # (docs/faces.md: next to the model)
 CHARACTER_DATA = "data/characters/{id}.tres"  # CastCharacterData, read by the game
-TEXTURE_SIZE = 2048  # (D194: the new Tripo models' detail kept)
+TEXTURE_SIZE = 1024  # (D195: back from 2048, the owner found the game too heavy)
 
 # Proportion classes (docs/cast.md): heads tall and the height in the game (the owner, 7 Dec: scale each character to
 # its class height; on 6 Dec it was "keep the original size").
@@ -63,7 +63,7 @@ BUILD_HEAD = ((r"\b(very big|very sturdy|stocky|round|plump|chubby|jolly|sturdy|
 # D192/D194: "don't worry about triangles, you can increase them to 100,000-500,000": no reduction below the raw
 # model, then smoothed by subdivision (before the armature, so the skin follows) at export: two levels for the ~10k
 # models, one for the dense new ones (Hana, 50k).
-SUBDIVIDE_LEVELS = 2
+SUBDIVIDE_LEVELS = 0  # (D195: off; D192 made every character ~20 MB)
 DENSE_RAW = 25000
 
 
@@ -250,8 +250,7 @@ TUNE = {
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
-for _cfg in CAST.values():  # (D192: the raw model kept whole; detail comes from the subdivision at export)
-    _cfg["triangles"] = 60000
+CAST["c01_hana"]["triangles"] = 15000  # (D195: the new Hana model, light enough for the game; D192's 60000 was too heavy)
 
 
 def out_path(cid):

@@ -1128,6 +1128,9 @@ msgstr "Abuelo Genzo"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "El abuelo Genzo vino esta mañana por su taza. Dice que sabe como antes."
 
+msgid "Graphics"
+msgstr "Gráficos"
+
 msgid "Grass"
 msgstr "Hierba"
 
@@ -1235,6 +1238,9 @@ msgstr "Garza"
 
 msgid "Hibi"
 msgstr "Hibi"
+
+msgid "High"
+msgstr "Alto"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Buen ambiente; trae suerte a la tienda que visita (ventas extra esa noche)"
@@ -1551,6 +1557,9 @@ msgstr "Loto"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Ruidosa y cálida, regala un daikon extra a todos."
 
+msgid "Low"
+msgstr "Bajo"
+
 msgid "Lower price: sells surely"
 msgstr "Precio más bajo: se vende seguro"
 
@@ -1622,6 +1631,9 @@ msgstr "Matsuri-san"
 
 msgid "Max"
 msgstr "Máx."
+
+msgid "Medium"
+msgstr "Medio"
 
 msgid "Menu"
 msgstr "Menú"

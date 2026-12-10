@@ -1128,6 +1128,9 @@ msgstr "Ông Genzo"
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Sáng nay ông Genzo ghé uống trà. Ông bảo vị như ngày xưa."
 
+msgid "Graphics"
+msgstr "Đồ họa"
+
 msgid "Grass"
 msgstr "Cỏ"
 
@@ -1235,6 +1238,9 @@ msgstr "Diệc"
 
 msgid "Hibi"
 msgstr "Hibi"
+
+msgid "High"
+msgstr "Cao"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
@@ -1551,6 +1557,9 @@ msgstr "Hoa sen"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Ồn ào, ấm áp, tặng ai cũng thêm một củ cải."
 
+msgid "Low"
+msgstr "Thấp"
+
 msgid "Lower price: sells surely"
 msgstr "Giá thấp hơn: chắc chắn bán được"
 
@@ -1622,6 +1631,9 @@ msgstr "Matsuri-san"
 
 msgid "Max"
 msgstr "Tối đa"
+
+msgid "Medium"
+msgstr "Trung bình"
 
 msgid "Menu"
 msgstr "Menu"
