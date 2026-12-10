@@ -3377,3 +3377,25 @@ Two tutorial steps still described the old flow:
   at a hidden button. It now says the day ends at midnight by itself and its report is on the day sign, and it is done
   when the player goes back to the farm. The pointer shows the day sign.
 - `TutorialDemo` follows the new flow. Played through: all 10 steps reached, the tutorial finished, back at the farm.
+
+## D237 — Fewer hitches: background loading for walkers, a warm-up for spirit effects (10 Dec)
+
+Following the owner's "the game is laggy" (D215 raised the frame rate). About 1–2% of frames still stalled for
+40–140 ms. Measured in a window:
+- Rendering stayed flat (~10 ms); the stalls were scripts, in the frames where a character first appeared.
+- **The townsfolk** read a new walker's model from disk on the main thread (20–75 ms) and topped up to three at once:
+  the 100–140 ms stalls.
+  - Now `TownFolk._top_up` runs every 0.5 s (was 1.5 s). It asks for the next walker's model on a background
+    thread (`ResourceLoader.load_threaded_request`) and builds one walker per check once the model is in. Customers
+    already arrive with their models loaded (through their profiles).
+- **Spirits:** the first spirit of each kind of effects stalled ~25–75 ms while its effect shaders compiled.
+  - Now `EffectWarmup` builds one spirit per set of effects, tiny (2%) at the camera's focus, for four frames at
+    start (behind the title), then removes them. Seven sets: glow, + foxfire, translucent, frost, float,
+    lantern_glow, hood_glow.
+  - Spirit arrivals measured 23–75 ms before, 11–23 ms after.
+- **Tried and dropped:** loading all 86 characters in the background at start. It took 1.2 s, but added ~920 MB of
+  video memory (three 1024 px textures each), worse for the Mac.
+  - Shrinking the character textures on disk (import size limit 512) would save load time and memory, but means
+    reimporting ~260 textures in the owner's character folders. Left for the owner to decide.
+- **Result** (40 s of panning, market then farm, the place switch left out): stalls over 40 ms went from 12 to 2–4,
+  and the worst from 139 ms to ~61 ms. Median 11 ms, p99 ~22 ms.

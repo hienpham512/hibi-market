@@ -101,6 +101,10 @@ func _ready() -> void:
 	# (the farm first, to make goods; the market when it is open: D102)
 	var first: StringName = &"farm" if OS.get_cmdline_user_args().has("--farm") or fresh or (game.market_open_at <= 0 and not game.market_always_open) else &"market"
 	_show(first)
+	if not scripted:  # (D237: the spirits' effect shaders compiled now, not when the first one appears)
+		var warmup := EffectWarmup.new()
+		warmup.place = places[first]
+		add_child(warmup)
 	if not scripted and not skip_title:
 		title = TitleOverlay.new()
 		title.has_save = had_save

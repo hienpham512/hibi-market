@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 		_read_network()
 	_check -= delta
 	if _check <= 0.0:
-		_check = 1.5
+		_check = 0.5
 		_top_up()
 	for c: MarketCharacter in folk.keys():
 		if not is_instance_valid(c):
@@ -83,24 +83,50 @@ func _process(delta: float) -> void:
 		_walk(c, folk[c], delta)
 
 
-## Keeps the streets full: a few more walkers each check until the crowd for the hour is out.
+## Keeps the streets full: one more walker each check until the crowd for the hour is out. D237 (the owner: "the game
+## is laggy"): a walker's model is read from disk on a background thread first, and they step out once it is in, one
+## walker built per check. Before, up to three were read and built in one frame: a 60–140 ms stall.
 func _top_up() -> void:
 	var night: bool = market.is_night()
+	for id: StringName in _loading.keys():
+		var path: String = _path_of(id)
+		var status := ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		var for_night: bool = bool(_loading[id])
+		_loading.erase(id)
+		var data := ResourceLoader.load_threaded_get(path) as CastCharacterData if status == ResourceLoader.THREAD_LOAD_LOADED else null
+		if data != null and for_night == night and not market.present_ids.has(id):
+			_spawn(id, night, data)
+			return
 	var wanted: int = NIGHT_COUNT if night else DAY_COUNT
-	var out: int = 0
+	var out: int = _loading.size()
 	for c: MarketCharacter in folk.keys():
 		if is_instance_valid(c) and c.shown == (MarketCharacter.Shown.NIGHT if night else MarketCharacter.Shown.DAY):
 			out += 1
-	for i: int in mini(3, wanted - out):
-		var pool: Array[StringName] = (_night_ids if night else _day_ids).filter(func(id: StringName) -> bool:
-			return not market.present_ids.has(id))
-		if pool.is_empty():
-			return
-		_spawn(pool[rng.randi() % pool.size()], night)
+	if out >= wanted:
+		return
+	var pool: Array[StringName] = (_night_ids if night else _day_ids).filter(func(id: StringName) -> bool:
+		return not market.present_ids.has(id) and not _loading.has(id))
+	if pool.is_empty():
+		return
+	var pick: StringName = pool[rng.randi() % pool.size()]
+	if ResourceLoader.has_cached(_path_of(pick)):
+		_spawn(pick, night)
+	elif ResourceLoader.load_threaded_request(_path_of(pick), "", true) == OK:
+		_loading[pick] = night
 
 
-func _spawn(id: StringName, night: bool) -> void:
-	var data := load(CHARACTERS.path_join(String(id) + ".tres")) as CastCharacterData
+## walker id -> for the night (their model being read in the background)
+var _loading: Dictionary = {}
+
+
+func _path_of(id: StringName) -> String:
+	return CHARACTERS.path_join(String(id) + ".tres")
+
+
+func _spawn(id: StringName, night: bool, loaded: CastCharacterData = null) -> void:
+	var data: CastCharacterData = loaded if loaded != null else load(_path_of(id)) as CastCharacterData
 	if data == null or data.model == null:
 		return
 	var points: PackedVector2Array = market.layout.walk_points
