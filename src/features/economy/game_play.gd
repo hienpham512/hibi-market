@@ -66,6 +66,12 @@ func _ready() -> void:
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
+	notes = Notifications.new(game)
+	var stack := NotificationStack.new()
+	hud.add_child(stack)
+	stack.bind(notes)
+	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
+	hud.bell_pressed.connect(open_notifications)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
 		hud.world_tip("")
 		if places != null and places.switch_ui != null:
@@ -84,7 +90,7 @@ func _on_period(period: StringName) -> void:
 	if period == &"omagatoki":
 		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
 	elif period == &"night":
-		hud.toast(tr("Night: spirits shop now and pay in kitsunebi."))
+		hud.toast(tr("Night: spirits come to shop, and they tip a little more often."))
 
 
 ## The new level's card: what it unlocks, as pictures.
@@ -197,7 +203,7 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 	if g.coins > 0:
 		parts.append(Money.t("+%d銭") % g.coins)
 	if g.fox > 0:
-		parts.append(Money.t("+%d狐火") % g.fox)
+		parts.append(Money.t("+%d心付") % g.fox)
 	if g.xp > 0:
 		parts.append("+%d XP" % g.xp)
 	var reward_text: String = "   ".join(parts)
@@ -332,7 +338,7 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
-	return String({"plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "kitsunebi",
+	return String({"plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
@@ -347,7 +353,7 @@ func _claim(g: GoalData) -> void:
 		if int(r.data.coins) > 0:
 			parts.append(Money.t("+%d銭") % int(r.data.coins))
 		if int(r.data.fox) > 0:
-			parts.append(Money.t("+%d狐火") % int(r.data.fox))
+			parts.append(Money.t("+%d心付") % int(r.data.fox))
 		hud.toast(tr("Goal complete!") + "  " + "  ".join(parts))
 		_show_goals()
 
@@ -589,7 +595,7 @@ func open_orders() -> void:
 			row.add_child(spacer)
 			row.add_child(Icons.amount("coin", str(int(order.coins)), 26.0))
 			if int(order.fox) > 0:
-				row.add_child(Icons.amount("kitsunebi", str(int(order.fox)), 26.0))
+				row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
 			var b: Button = Icons.round_button("orders", tr("Fill the order"), 46.0, &"primary")
 			b.disabled = not have
 			b.pressed.connect(func() -> void: _fill(order))
@@ -1227,7 +1233,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 10)
 		var reward_text: String = (tr("Half the book") if step == "half" else tr("The whole book")) + Money.t("  (%d/%d)   +%d銭") % [mini(found, need), need,
-			Books.HALF_COINS if step == "half" else Books.ALL_COINS] + ("" if step == "half" else Money.t("  +%d狐火") % Books.ALL_FOX)
+			Books.HALF_COINS if step == "half" else Books.ALL_COINS] + ("" if step == "half" else Money.t("  +%d心付") % Books.ALL_FOX)
 		var l: Label = UiStyle.label(reward_text, 10, UiPanel.TEXT)
 		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1253,7 +1259,7 @@ func _claim_book(book: String, step: String) -> void:
 	var r: BackendResult = await ask(&"claim_book", {"book": book, "step": step})
 	if r.accepted:
 		_sound(&"fanfare")
-		hud.toast(tr("%s reward!") % tr(String(Books.NAMES[book])) + Money.t("  +%d銭") % int(r.data.coins) + (Money.t(" +%d狐火") % int(r.data.fox) if int(r.data.fox) > 0 else ""))
+		hud.toast(tr("%s reward!") % tr(String(Books.NAMES[book])) + Money.t("  +%d銭") % int(r.data.coins) + (Money.t(" +%d心付") % int(r.data.fox) if int(r.data.fox) > 0 else ""))
 
 
 # --- today's tasks (D97, Hibi Town's daily quests) ---------------------------------------------------------------------
@@ -2111,7 +2117,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 	head.add_child(Icons.amount("shop", tr("%d sold") % goods, 26.0, UiPanel.TEXT))
 	head.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, Color("ffd27a")))
 	if fox > 0:
-		head.add_child(Icons.amount("kitsunebi", Money.t("%d狐火") % fox, 26.0, Color(0.7, 0.85, 1.0)))
+		head.add_child(Icons.amount("kokorozuke", Money.t("%d心付") % fox, 26.0, Color(0.7, 0.85, 1.0)))
 	if not best.is_empty():
 		var item: ItemData = game.items.get(StringName(best)) as ItemData
 		head.add_child(Icons.amount(best, tr("Best seller: %s (%d)") % [tr(item.display_name) if item != null else best, int(counts[best])], 26.0, UiPanel.TEXT))
@@ -2141,7 +2147,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
-		row.add_child(_plain((Money.t("+%d狐火") if bool(e.fox) else Money.t("+%d銭")) % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
+		row.add_child(_plain((Money.t("+%d心付") if bool(e.fox) else Money.t("+%d銭")) % int(e.paid), 12, Color(0.7, 0.85, 1.0) if bool(e.fox) else Color("ffd27a")))
 		w.row(row)
 
 
@@ -2613,7 +2619,7 @@ func _move_in() -> void:
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"move_in", {"profile": String(pick.id)}))
 	if r.accepted:
 		_sound(&"bell")
-		hud.toast(tr("%s moved into town!") % tr(pick.character.display_name))
+		moved_in(pick)
 
 
 func open_business(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -2689,6 +2695,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		else:
 			picks.shuffle()
 		var paid_total: int = 0
+		var tips_total: int = 0
 		var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)  # (D224: one customer, often several goods)
 		for k: Variant in picks.slice(0, take):
 			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night,
@@ -2697,10 +2704,12 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 				r = one
 				_show_drop(one)  # (D223)
 				paid_total += int(one.data.paid)
+				tips_total += int(one.data.get("kokorozuke", 0))
 				game.tally_in("sold_at", String(slot.id))
 		if r == null:
 			return
 		r.data["paid"] = paid_total
+		r.data["kokorozuke"] = tips_total
 	else:
 		var town := slot.get_meta(&"type") as TownBuildingData if slot.has_meta(&"type") else null
 		r = await Backend.submit(BackendRequest.new(&"tip", {"night": night, "spend": spend, "level": slot.level,
@@ -2711,9 +2720,10 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			var wanted_one: bool = slot.in_menu and Demand.is_wanted(game.now(), String(r.data.get("item", "")))
 			audio.say(c, profile.character.id, "yum" if wanted_one else "thanks")
 		var paid: int = int(r.data.paid)
-		p.float_pop(c.position + Vector3(0, 1.7, 0), "kitsunebi" if night else "coin", "+%d" % paid,
-			Color(0.7, 0.85, 1.0) if night else Color(1.0, 0.9, 0.5))
-		_fly_from(p, c.position + Vector3(0, 1.4, 0), "kitsunebi" if night else "coin", "kitsunebi" if night else "coin", 2)
+		p.float_pop(c.position + Vector3(0, 1.7, 0), "coin", "+%d" % paid, Color(1.0, 0.9, 0.5))
+		_fly_from(p, c.position + Vector3(0, 1.4, 0), "coin", "coin", 2)
+		if int(r.data.get("kokorozuke", 0)) > 0:  # (D250: a tip of kokorozuke, told as a notification)
+			_kokorozuke_tip(p, c, profile, int(r.data.kokorozuke))
 	if r.accepted and profile != null and profile.tier != null and (profile.tier.tip_chance > 0.0 or profile.tier.gift_chance > 0.0):
 		_customer_extras(p, profile, c)
 
@@ -2760,14 +2770,14 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		_sound(&"fanfare")
 		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
-		p.float_pop(c.position + Vector3(0, 2.1, 0), "kitsunebi", "+%d" % int(r.data.tip), Color(1.0, 0.85, 0.4))
+		_kokorozuke_tip(p, c, profile, int(r.data.tip))
 	var gift := String(r.data.gift)
 	if gift.is_empty():
 		return
 	_sound(&"chime")
 	c.play_action(&"wave")
-	if gift == "kitsunebi":
-		hud.toast(tr("%s leaves you a gift: %d kitsunebi.") % [name_text, int(r.data.count)])
+	if gift == "kokorozuke":
+		notify("tip", tr("%s leaves you a gift: %d kokorozuke.") % [name_text, int(r.data.count)])
 	elif gift.begins_with("seeds:"):
 		var crop: ItemData = game.items.get(StringName(gift.trim_prefix("seeds:"))) as ItemData
 		hud.toast(tr("%s leaves you a gift: %d %s seeds.") % [name_text, int(r.data.count), tr(crop.display_name) if crop != null else ""])
@@ -2888,6 +2898,7 @@ func _process(delta: float) -> void:
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
 		_check_expired()
+		_notify_tick()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -3337,7 +3348,7 @@ func open_offer(p: PlaceBase, who: String) -> void:
 		b.amounts(goods)
 		var reward: Array = [["coin", "+%d" % int(offer.coins)], ["star", "+%d" % int(offer.xp)], ["heart", "+1"]]
 		if int(offer.fox) > 0:
-			reward.insert(1, ["kitsunebi", "+%d" % int(offer.fox)])
+			reward.insert(1, ["kokorozuke", "+%d" % int(offer.fox)])
 		b.amounts(reward)
 		var secs: int = int(offer.seconds) * (2 if OrderRules.relaxed() else 1)
 		b.amounts([["clock", OrderRings.time_text(secs)]])
@@ -3411,7 +3422,7 @@ func _taken_row(o: Dictionary) -> Control:
 	row.add_child(spacer)
 	row.add_child(Icons.amount("coin", str(int(o.coins)), 26.0))
 	if int(o.fox) > 0:
-		row.add_child(Icons.amount("kitsunebi", str(int(o.fox)), 26.0))
+		row.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 26.0))
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
 	b.disabled = not OrderRules.ready_to_deliver(game, o)
 	var id_text := String(o.id)
@@ -3430,7 +3441,7 @@ func _deliver(id: String) -> void:
 	if int(r.data.tip) > 0:
 		text += "  " + tr("Speed tip") + " +%d" % int(r.data.tip)
 	if int(r.data.fox) > 0:
-		text += Money.t("  +%d狐火") % int(r.data.fox)
+		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
 	hold_overlays(1.4)
 	var c := _character(who)
@@ -3452,7 +3463,7 @@ func _check_expired() -> void:
 	if not r.accepted:
 		return
 	for who: Variant in r.data.gone:
-		hud.toast(tr("%s's order ran out: they left sad.") % _who_name(String(who)))
+		notify("order_expiring", tr("%s's order ran out: they left sad.") % _who_name(String(who)), open_orders)
 		var c := _character(String(who))
 		if c != null:
 			c.play_action(&"cry")
@@ -3503,7 +3514,7 @@ func _end_days() -> void:
 		last_report = last
 		var earned: String = Money.t("%d銭") % DayRecord.income(last)
 		if int(last.get("fox_in", 0)) > 0:  # (D239: the night's spirits pay in kitsunebi, counted too)
-			earned += " + " + Money.t("%d狐火") % int(last.fox_in)
+			earned += " + " + Money.t("%d心付") % int(last.fox_in)
 		hud.toast(tr("Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report.") % [int(last.day) + 1,
 			earned, DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
 		_sound(&"chime")
@@ -5221,3 +5232,128 @@ func _achievements_tab(w: CatalogWindow) -> void:
 		w.card("star" if done else "goals", tr(String(a[1])), sub, done, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
 	var t: String = Extras.title(game)
 	w.note(tr("Your title on the market gate: %s") % (tr(t) if not t.is_empty() else "—"))
+
+
+# --- notifications (D251) -----------------------------------------------------------------------------------------------
+
+var notes: Notifications
+var _warned_orders: Dictionary = {}  # order id -> true once "about to run out" was told
+var _ready_told: Dictionary = {}     # workshop or field key -> true once "ready" was told
+
+
+## Tell the player something (a notification, top right). `target` is called when it is tapped.
+func notify(type: String, text: String, target: Variant = null, merge_text: String = "", icon: String = "") -> void:
+	if notes == null:
+		hud.toast(text)
+		return
+	var note: Dictionary = notes.post(type, text, target, icon, merge_text)
+	if not note.is_empty() and notes.os_alerts() and type in ["ship", "ready"] \
+			and not DisplayServer.window_is_focused():
+		DisplayServer.window_request_attention()  # (the Dock icon bounces: the closest a desktop game gets, D251)
+
+
+## A tip of kokorozuke from a customer (D250): its picture over them and a notification.
+func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) -> void:
+	if n <= 0:
+		return
+	if is_instance_valid(c):
+		p.float_pop(c.position + Vector3(0, 2.1, 0), "kokorozuke", "+%d" % n, Color(1.0, 0.85, 0.4))
+	var who: String = tr(profile.character.display_name) if profile != null and profile.character != null else tr("A customer")
+	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, tr("%d tips today"))
+
+
+## A Rare (or rarer) customer has come to the market (D251): told, and a tap flies the camera to them.
+func rare_arrived(profile: CustomerProfile, c: Node3D) -> void:
+	var tier_name: String = tr(profile.tier.display_name)
+	notify("rare_customer", tr("%s has come to the market") % tr(profile.character.display_name) + (" (%s)" % tier_name if not tier_name.is_empty() else ""),
+		func() -> void: _look_at(c), "", "tier_%s" % String(RarityTier.Tier.keys()[int(profile.tier.tier)]).to_lower())
+
+
+## Someone has moved into a home (D251, D255): a notification and their welcome card.
+func moved_in(pick: CustomerProfile) -> void:
+	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)))
+	open_resident_card(String(pick.id))
+
+
+## The camera goes to a node in the place shown (a notification tapped).
+func _look_at(node: Variant) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	var p: PlaceBase = place()
+	if p != null and p.camera != null and node is Node3D:
+		p.camera.target_position = (node as Node3D).global_position
+
+
+## Watches what the player would want told: orders with under a minute left, workshops done (D251). Called each second.
+func _notify_tick() -> void:
+	for o: Variant in game.taken:
+		var order: Dictionary = o
+		var left: int = int(order.ends) - game.now()
+		var id: String = str(order.get("id", ""))
+		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
+			_warned_orders[id] = true
+			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders)
+	for ws: Variant in game.crafting:
+		var job: Dictionary = game.crafting[ws]
+		var key: String = "%s:%d" % [ws, int(job.get("start", 0))]
+		if int(job.get("start", 0)) + int(job.get("seconds", 0)) <= game.now():
+			if not _ready_told.has(key):
+				_ready_told[key] = true
+				var recipe: String = String(job.get("recipe", ""))
+				var item: ItemData = game.items.get(StringName(recipe)) as ItemData
+				notify("ready", tr("%s is ready to collect") % (tr(item.display_name) if item != null else tr("Your goods")),
+					func() -> void: places.switch_to(&"farm"), tr("%d things ready to collect"), recipe)
+
+
+## The bell's list: every notification, newest first (tap one to go there), and their settings.
+func open_notifications() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Notifications")
+	w.tabs = [["bell", tr("Notifications"), _notifications_tab], ["settings", tr("Settings"), _notification_settings]]
+	open_window(w)
+	notes.mark_all_read()
+
+
+func _notifications_tab(w: CatalogWindow) -> void:
+	if notes.list.is_empty():
+		w.note(tr("Nothing new. Tips, rare customers, ships and ready goods are told here."))
+		return
+	for n: Dictionary in notes.list:
+		var note: Dictionary = n
+		var ago: int = maxi(0, game.now() - int(note.at))
+		var when: String = tr("just now") if ago < 60 else (_time(ago) + " " + tr("ago"))
+		w.card(String(note.icon), String(note.text), when, true, func() -> void:
+			close_window()
+			notes.open(note))
+
+
+func _notification_settings(w: CatalogWindow) -> void:
+	var dnd: bool = notes.dnd()
+	w.card("eye_off" if dnd else "bell", tr("Do not disturb"), tr("On") if dnd else tr("Off"), true, func() -> void:
+		notes.set_dnd(not notes.dnd()), Color("ff9a8a") if dnd else Color("8fd694"))
+	var os_on: bool = notes.os_alerts()
+	w.card("ship", tr("Alert me in the background (ships, ready goods)"), tr("On") if os_on else tr("Off"), true, func() -> void:
+		notes.set_os_alerts(not notes.os_alerts()), Color("8fd694") if os_on else Color("ffd27a"))
+	for type: String in Notifications.TYPES:
+		var on: bool = notes.is_on(type)
+		var t: String = type
+		w.card(String(Notifications.TYPES[type][0]), tr(String(Notifications.TYPES[type][1])), tr("On") if on else tr("Off"), true,
+			func() -> void: notes.set_on(t, not notes.is_on(t)), Color("8fd694") if on else Color("ff9a8a"))
+
+
+## A resident's welcome card (D255): filled in with the Customer Book's portrait; placeholder until D255 lands.
+func open_resident_card(who: String) -> void:
+	hud.toast(tr("%s moved into town!") % _who_name(who))
+
+
+## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
+func overnight_shot(name: String) -> void:
+	match name:
+		"notifications":
+			places.switch_to(&"market")
+			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, tr("%d tips today"))
+			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "tier_legendary")
+			notify("ready", tr("%s is ready to collect") % tr("Mochi"), null, "", "mochi")
+			hud.set_unread(notes.unread())
+		"plate":
+			places.switch_to(&"market")

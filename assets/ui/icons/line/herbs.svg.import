@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/herbs.svg-new.ctex"
+path="res://.godot/imported/herbs.svg-5b82d47887f59bbad2db1bb86ec6f96e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -10,7 +10,7 @@ metadata={
 [deps]
 
 source_file="res://assets/ui/icons/line/herbs.svg"
-dest_files=["res://.godot/imported/herbs.svg-new.ctex"]
+dest_files=["res://.godot/imported/herbs.svg-5b82d47887f59bbad2db1bb86ec6f96e.ctex"]
 
 [params]
 

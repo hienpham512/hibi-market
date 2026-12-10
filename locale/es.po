@@ -42,6 +42,12 @@ msgstr "%d piezas copiadas: V para pegar"
 msgid "%d sold"
 msgstr "%d vendidos"
 
+msgid "%d things ready to collect"
+msgstr "%d cosas listas para recoger"
+
+msgid "%d tips today"
+msgstr "%d propinas hoy"
+
 msgid "%d waiting"
 msgstr "%d esperando"
 
@@ -72,6 +78,9 @@ msgstr "Mercado de %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s te ha traído un regalo: %s"
 
+msgid "%s has come to the market"
+msgstr "%s ha llegado al mercado"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s en la mano: pasa sobre los cultivos que crecen."
 
@@ -83,6 +92,9 @@ msgstr "¡%s está feliz!"
 
 msgid "%s is open!"
 msgstr "¡%s está abierto!"
+
+msgid "%s is ready to collect"
+msgstr "%s está listo para recoger"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s está tan feliz que bendice tu granja: hasta la mañana los cultivos crecen más rápido y los peces pican antes."
@@ -102,11 +114,14 @@ msgstr "¡%s aprendió mucho: nivel %d!"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s te deja un regalo: %d semillas de %s."
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%s te deja un regalo: %d kitsunebi."
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%s te deja un regalo: %d kokorozuke."
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s te deja un regalo raro: %s (guardado, en modo construcción)."
+
+msgid "%s left you %d心付"
+msgstr "%s te ha dejado %d心付"
 
 msgid "%s moved into town!"
 msgstr "¡%s se mudó al pueblo!"
@@ -122,6 +137,9 @@ msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "El pedido de %s caducó: se fue triste."
+
+msgid "%s's order runs out in a minute"
+msgstr "El pedido de %s caduca en un minuto"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
@@ -146,6 +164,9 @@ msgstr "Una vaca"
 
 msgid "A cozy farm and spirit market"
 msgstr "Una granja acogedora y un mercado de espíritus"
+
+msgid "A customer"
+msgstr "Un cliente"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Una nasa en la mano: haz clic en un lugar de pesca para ponerla."
@@ -237,6 +258,9 @@ msgstr "Akane"
 msgid "Akko"
 msgstr "Akko"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "Avisarme en segundo plano (barcos, productos listos)"
+
 msgid "All"
 msgstr "Todos"
 
@@ -299,9 +323,6 @@ msgstr "Al menos 2 letras"
 
 msgid "At most 16 letters"
 msgstr "16 letras como máximo"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "De noche los espíritus vienen al mercado y pagan con kitsunebi."
 
 msgid "Atmosphere"
 msgstr "Ambiente"
@@ -741,6 +762,9 @@ msgstr "Los clientes hacen cola en tu puesto, que vende solo. ¡Mira tu primera 
 msgid "Customers served"
 msgstr "Clientes atendidos"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "Los clientes a veces dejan kokorozuke, una propina: más a menudo los raros y los espíritus nocturnos."
+
 msgid "Customers walk by and buy what they like."
 msgstr "Los clientes pasan y compran lo que les gusta."
 
@@ -812,6 +836,9 @@ msgstr "¿Lo oíste? Anoche la campana del templo sonó sola. Los espíritus est
 
 msgid "Dirt path"
 msgstr "Camino de tierra"
+
+msgid "Do not disturb"
+msgstr "No molestar"
 
 msgid "Done"
 msgstr "Hecho"
@@ -1140,6 +1167,9 @@ msgstr "Productos"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Los productos salen de tu almacén: cultívalos y fabrícalos en la granja."
 
+msgid "Goods ready"
+msgstr "Productos listos"
+
 msgid "Goro"
 msgstr "Goro"
 
@@ -1467,14 +1497,14 @@ msgstr "Las estatuas de kitsune ayudan"
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
 
-msgid "Kitsunebi"
-msgstr "Kitsunebi"
-
 msgid "Kodama"
 msgstr "Kodama"
 
 msgid "Koi pond"
 msgstr "Estanque de koi"
+
+msgid "Kokorozuke"
+msgstr "Kokorozuke"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "Kokorozuke: propinas de tus clientes"
@@ -1601,6 +1631,9 @@ msgstr "Hora real"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Mira más de cerca: haz clic en tu puesto para ver sus ventas y prueba la Vista frontal desde la calle."
+
+msgid "Lost items"
+msgstr "Objetos perdidos"
 
 msgid "Lotus"
 msgstr "Loto"
@@ -1836,6 +1869,9 @@ msgstr "¡Terreno nuevo! El mercado puede crecer aquí."
 msgid "New moon"
 msgstr "Luna nueva"
 
+msgid "New residents"
+msgstr "Nuevos vecinos"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "Los nuevos vecinos se mudan solos cuando hay sitio."
 
@@ -1863,8 +1899,8 @@ msgstr "Noche"
 msgid "Night customers"
 msgstr "Clientes de noche"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "Noche: los espíritus compran y pagan en kitsunebi."
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "Noche: los espíritus vienen de compras y dan propina un poco más."
 
 msgid "Nights with many trees/plants"
 msgstr "Noches con muchos árboles y plantas"
@@ -1971,6 +2007,9 @@ msgstr "Todavía no hay nada listo"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Todavía no hay nada a la venta: toca un puesto y elige qué vender, o usa Igual que ayer."
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "Nada nuevo. Aquí verás propinas, clientes raros, barcos y productos listos."
+
 msgid "Nothing put out"
 msgstr "Nada expuesto"
 
@@ -1994,6 +2033,9 @@ msgstr "Nurarihyon"
 
 msgid "Oden stall"
 msgstr "Puesto de oden"
+
+msgid "Off"
+msgstr "No"
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "¡Oh! ¿Eres el nuevo granjero? He mantenido mi verdulería abierta todos estos años."
@@ -2021,6 +2063,9 @@ msgstr "Anciano que habla con los caquis."
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Viejo tofuero, en pie antes del alba."
+
+msgid "On"
+msgstr "Sí"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Un nombre para ambos: en la puerta del mercado y el letrero de la granja."
@@ -2069,6 +2114,9 @@ msgstr "Pedido de %s aceptado. Entrégalo antes de que se acabe el anillo."
 
 msgid "Orders"
 msgstr "Pedidos"
+
+msgid "Orders running out"
+msgstr "Pedidos por caducar"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Sin semillas de %s: la tienda de Tama tiene más."
@@ -2267,6 +2315,9 @@ msgstr "Criar:"
 
 msgid "Rare"
 msgstr "Raro"
+
+msgid "Rare customers"
+msgstr "Clientes raros"
 
 msgid "Reach market level 4"
 msgstr "Alcanza el nivel de mercado 4"
@@ -2496,6 +2547,9 @@ msgstr "Almejas shijimi"
 msgid "Ship crate"
 msgstr "Caja del barco"
 
+msgid "Ships"
+msgstr "Barcos"
+
 msgid "Shizu"
 msgstr "Shizu"
 
@@ -2690,6 +2744,9 @@ msgstr "Almacén %d"
 
 msgid "Stores"
 msgstr "Tiendas"
+
+msgid "Stories"
+msgstr "Historias"
 
 msgid "Story cards"
 msgstr "Cartas de historia"
@@ -3300,6 +3357,9 @@ msgstr "Eres mi mejor amigo en el pueblo. Toma, quiero que tengas esto."
 msgid "Young cook proud of his broth."
 msgstr "Joven cocinero orgulloso de su caldo."
 
+msgid "Your goods"
+msgstr "Tus productos"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Tus productos esperan en el almacén. Ahora ve al mercado."
 
@@ -3339,6 +3399,9 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"
 
+msgid "ago"
+msgstr "atrás"
+
 msgid "at the counter"
 msgstr "en el mostrador"
 
@@ -3357,8 +3420,11 @@ msgstr "hogar para %d vecinos"
 msgid "in line"
 msgstr "en la cola"
 
-msgid "kitsunebi"
-msgstr "kitsunebi"
+msgid "just now"
+msgstr "ahora mismo"
+
+msgid "kokorozuke"
+msgstr "kokorozuke"
 
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."

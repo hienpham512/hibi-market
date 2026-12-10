@@ -100,7 +100,7 @@ static func amount_for(item: ItemData, rng: RandomNumberGenerator) -> int:
 
 
 ## An order a customer of this profile would offer now ({} when nothing can be asked for). Rarer customers ask for
-## more goods (products first), allow more time and pay more; spirits pay mostly in kitsunebi.
+## more goods (products first), allow more time and pay more (coins; kokorozuke tips at random, D250).
 static func make(game: GameState, profile: CustomerProfile, rng: RandomNumberGenerator) -> Dictionary:
 	var pool: Array[ItemData] = goods_pool(game)
 	if pool.is_empty() or profile == null or profile.tier == null:
@@ -129,10 +129,7 @@ static func priced(game: GameState, profile: CustomerProfile, items: Dictionary,
 			xp += item.xp * int(items[id])
 	var pay: float = profile.tier.order_pay if profile != null and profile.tier != null else 1.0
 	var coins: int = int(round(value * PAY_FACTOR * pay)) + PAY_BONUS
-	var fox: int = 0
-	if profile != null and profile.night:  # (spirits pay kitsunebi and some coins)
-		fox = maxi(1, ceili(coins / 10.0))
-		coins = int(coins * 0.4)
+	var fox: int = 0  # (D250: kokorozuke only as a tip; Rare and rarer long orders add some: D253)
 	return {"who": String(profile.id) if profile != null else "", "items": items, "coins": coins, "xp": xp, "fox": fox,
 		"seconds": int(round(seconds)), "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}
 

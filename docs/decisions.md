@@ -3574,3 +3574,23 @@ or `H` hides everything except notifications, leaving a faint eye to bring it ba
 Build mode hides the row through `GameHud.set_dock_visible` (no more reaching into the dock's parents).
 `Icons.round_button(..., line_only)` draws the line icon even when full art exists (the HUD only; D87's full art
 stays everywhere else).
+
+## D250 — Kokorozuke in the rules (11 Dec, item 3; applies D244)
+Every sale pays **coins**, by day and by night (spirits too); town buildings' tips are coins. A customer may leave
+**kokorozuke** at random on a sale or a delivered order: chance by tier Common 2% · Uncommon 4% · Rare 8% · Epic 14% ·
+Mythic 25% · Legendary 40%, ×1.5 at night (spirits); 1 to 2 + tier/2 each (**first guesses**). Rare customers'
+extras tip kokorozuke, and their gift can be kokorozuke. Upgrades now cost coins only (kokorozuke is for rare
+things). The wallet stays saved under the old key `fox` (`GameState.kokorozuke` reads and writes it), so saved
+kitsunebi convert 1:1 by themselves. Amounts in code read `%d心付`; `Money.t` shows 心付け in Japanese and the
+language's word elsewhere (the old 狐火 marks too). New line icon `kokorozuke` (a tip envelope, pochibukuro).
+
+## D251 — Notifications (11 Dec, item 4)
+`Notifications` (data: types, merging within 20 s, settings in `game.prefs.notify`, Do-not-disturb, a list of 40)
+and `NotificationStack` (view: three pooled cards top right under the bell, 5 s each, tap to jump; stays when the UI
+is hidden). The bell opens the list (tap a note to go there) and a Settings tab (each type on or off,
+Do-not-disturb, background alerts). Posting now: kokorozuke tips ("3 tips today" when merged), Rare+ customers
+arriving (tap: the camera goes to them), an order with a minute left and one that ran out, workshop goods ready,
+new residents; ships, lost items and achievements post as they land (D258–D261). **Background alerts**: Godot has no
+desktop notification API, so "Alert me in the background" bounces the Dock icon / flashes the taskbar
+(`DisplayServer.window_request_attention`), off by default. GameState gained `EXTRA_DEFAULTS`: newer state saved by
+name with a default for older saves.

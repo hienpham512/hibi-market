@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/eye_off.svg-new.ctex"
+path="res://.godot/imported/eye_off.svg-4cfedeb40e0b6b28a0dcfa960ea85443.ctex"
 metadata={
 "vram_texture": false
 }
@@ -10,7 +10,7 @@ metadata={
 [deps]
 
 source_file="res://assets/ui/icons/line/eye_off.svg"
-dest_files=["res://.godot/imported/eye_off.svg-new.ctex"]
+dest_files=["res://.godot/imported/eye_off.svg-4cfedeb40e0b6b28a0dcfa960ea85443.ctex"]
 
 [params]
 

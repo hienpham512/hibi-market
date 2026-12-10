@@ -381,19 +381,14 @@ func _sell(r: BackendRequest) -> BackendResult:
 	var night: bool = bool(r.payload.get("night", false))
 	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1] \
 		* Demand.bonus(game.now(), key)  # (D221: wanted in this weather or season: it sells for more)
-	var paid: int
-	if night:
-		paid = maxi(1, int(round(item.fox_price() * spend)))
-		game.fox += paid
-		game.earn("sales", 0, paid)
-		game.fox_today += paid
-	else:
-		paid = maxi(1, int(round(item.price * spend)))
-		if String(game.today.get("special", "")) == key:  # (today's special sells for double: D93)
-			paid *= 2
-		game.coins += paid
-		game.earn("sales", paid)
-		game.earned_today += paid
+	# D250 (D244): every sale pays coins, by day and by night; a customer may leave kokorozuke as a tip.
+	var paid: int = maxi(1, int(round(item.price * spend)))
+	if String(game.today.get("special", "")) == key:  # (today's special sells for double: D93)
+		paid *= 2
+	game.coins += paid
+	game.earn("sales", paid)
+	game.earned_today += paid
+	var tipped: int = _roll_kokorozuke(int(r.payload.get("tier", 0)), night, String(r.payload.get("who", "")) + key)
 	game.add_xp(1)
 	game.sold_today += 1
 	game.tally_in("sold", key)
@@ -402,22 +397,37 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if night:
 		game.record(&"sell_night")
 	var out := _ok()
-	out.data = {"item": key, "paid": paid, "night": night}
+	out.data = {"item": key, "paid": paid, "night": night, "kokorozuke": tipped}
 	_drop(out, "serve", r)
 	return out
+
+
+## D250: a tip of kokorozuke at random (0 most of the time): Common rarely, rarer tiers more often, spirits at night
+## a little more. Added to the wallet here; the amount is returned.
+const KOKOROZUKE_CHANCE: Array[float] = [0.02, 0.04, 0.08, 0.14, 0.25, 0.4]  # Common … Legendary
+const KOKOROZUKE_NIGHT: float = 1.5
+
+
+func _roll_kokorozuke(tier: int, night: bool, salt: String) -> int:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(salt + str(game.now()) + str(game.sold_today) + str(game.coins))
+	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0)
+	if rng.randf() >= chance:
+		return 0
+	var n: int = 1 + rng.randi_range(0, 1 + tier / 2)
+	game.kokorozuke += n
+	game.earn("tips", 0, n)
+	game.fox_today += n
+	return n
 
 
 func _tip(r: BackendRequest) -> BackendResult:
 	var night: bool = bool(r.payload.get("night", false))
 	var spend: float = float(r.payload.get("spend", 1.0)) * float(r.payload.get("level", 1)) \
 		* Demand.town_bonus(game.now(), String(r.payload.get("town", "")))  # (D221: an umbrella shop in the rain…)
-	var paid: int = maxi(1, int(round((1.0 if night else 3.0) * spend)))
-	if night:
-		game.fox += paid
-		game.earn("tips", 0, paid)
-	else:
-		game.coins += paid
-		game.earn("tips", paid)
+	var paid: int = maxi(1, int(round(3.0 * spend)))  # (D250: coins by night too)
+	game.coins += paid
+	game.earn("tips", paid)
 	var out := _ok()
 	out.data = {"paid": paid, "night": night}
 	return out
@@ -1614,11 +1624,18 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	game.tally("hearts_won")
 	game.earned_today += int(order.coins) + tip
 	game.fox_today += int(order.fox)
+	var kz: int = _roll_kokorozuke(int(order.get("tier", 0)), _is_night_guest(who), "order" + str(order.get("id", "")))
 	game.add_xp(int(order.xp))
 	game.record(&"order")
 	var out := _ok()
-	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox), "xp": int(order.xp), "hearts": hearts, "who": who}
+	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox) + kz, "xp": int(order.xp), "hearts": hearts, "who": who}
 	return out
+
+
+func _is_night_guest(who: String) -> bool:
+	var path := "res://data/customers/%s.tres" % who
+	var profile := load(path) as CustomerProfile if not who.is_empty() and ResourceLoader.exists(path) else null
+	return profile != null and profile.night
 
 
 func _expire_orders(_r: BackendRequest) -> BackendResult:
@@ -1982,13 +1999,10 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 		out.data["blessing"] = true
 	if rng.randf() < profile.tier.tip_chance:
 		var tip: int = int(round(8 * profile.tier.spend_multiplier)) + rng.randi_range(0, 6)
-		if profile.night:
-			game.fox += maxi(1, tip / 4)
-			game.earn("tips", 0, maxi(1, tip / 4))
-		else:
-			game.coins += tip
-			game.earn("tips", tip)
-		out.data.tip = tip
+		var kz: int = maxi(1, tip / (3 if profile.night else 4))  # (D250: a rare customer's tip is kokorozuke)
+		game.kokorozuke += kz
+		game.earn("tips", 0, kz)
+		out.data.tip = kz
 	var first: bool = int(game.met.get(who, 0)) <= 1
 	if int(profile.tier.tier) == RarityTier.Tier.LEGENDARY and first and not game.goals_done.has("gift_" + who):
 		var piece: String = String(profile.first_visit_gift)
@@ -2007,8 +2021,8 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 			out.data.count = 3
 		else:
 			var n: int = rng.randi_range(2, 5)
-			game.fox += n
-			out.data.gift = "kitsunebi"
+			game.kokorozuke += n
+			out.data.gift = "kokorozuke"
 			out.data.count = n
 	return out
 

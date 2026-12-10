@@ -42,6 +42,12 @@ msgstr "Скопировано: %d. V — вставить"
 msgid "%d sold"
 msgstr "продано: %d"
 
+msgid "%d things ready to collect"
+msgstr "Готово к сбору: %d"
+
+msgid "%d tips today"
+msgstr "Чаевых сегодня: %d"
+
 msgid "%d waiting"
 msgstr "ждут: %d"
 
@@ -72,6 +78,9 @@ msgstr "Рынок %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
 
+msgid "%s has come to the market"
+msgstr "%s пришёл на рынок"
+
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
 
@@ -83,6 +92,9 @@ msgstr "%s доволен!"
 
 msgid "%s is open!"
 msgstr "%s открыт!"
+
+msgid "%s is ready to collect"
+msgstr "%s готово к сбору"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
@@ -102,11 +114,14 @@ msgstr "%s многому научился: уровень %d!"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s оставляет подарок: %d пакетов семян (%s)."
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%s оставляет подарок: %d кицунэби."
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%s оставляет подарок: %d кокородзукэ."
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s оставляет редкий подарок: %s (убран, в режиме стройки)."
+
+msgid "%s left you %d心付"
+msgstr "%s оставил вам %d心付"
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
@@ -122,6 +137,9 @@ msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
+
+msgid "%s's order runs out in a minute"
+msgstr "Заказ %s истекает через минуту"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
@@ -146,6 +164,9 @@ msgstr "Корова"
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
+
+msgid "A customer"
+msgstr "Покупатель"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
@@ -237,6 +258,9 @@ msgstr "Аканэ"
 msgid "Akko"
 msgstr "Акко"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "Оповещать в фоне (корабли, готовые товары)"
+
 msgid "All"
 msgstr "Все"
 
@@ -299,9 +323,6 @@ msgstr "Не меньше 2 букв"
 
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "Ночью на рынок приходят духи и платят кицунэби."
 
 msgid "Atmosphere"
 msgstr "Атмосфера"
@@ -741,6 +762,9 @@ msgstr "Покупатели встают в очередь к вашему пр
 msgid "Customers served"
 msgstr "Обслужено покупателей"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "Покупатели иногда оставляют кокородзукэ — чаевые; редкие гости и ночные духи чаще."
+
 msgid "Customers walk by and buy what they like."
 msgstr "Покупатели проходят мимо и берут то, что нравится."
 
@@ -812,6 +836,9 @@ msgstr "Слышали? Ночью храмовый колокол зазвон�
 
 msgid "Dirt path"
 msgstr "Грунтовая дорожка"
+
+msgid "Do not disturb"
+msgstr "Не беспокоить"
 
 msgid "Done"
 msgstr "Готово"
@@ -1140,6 +1167,9 @@ msgstr "Товары"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
 
+msgid "Goods ready"
+msgstr "Готовые товары"
+
 msgid "Goro"
 msgstr "Горо"
 
@@ -1467,14 +1497,14 @@ msgstr "Помогают статуи кицунэ"
 msgid "Kitsune udon"
 msgstr "Кицунэ-удон"
 
-msgid "Kitsunebi"
-msgstr "Кицунэби"
-
 msgid "Kodama"
 msgstr "Кодама"
 
 msgid "Koi pond"
 msgstr "Пруд с карпами кои"
+
+msgid "Kokorozuke"
+msgstr "Кокородзукэ"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "Кокородзукэ: чаевые от покупателей"
@@ -1601,6 +1631,9 @@ msgstr "Реальное время"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Посмотрите поближе: нажмите на лавку, чтобы увидеть продажи, и попробуйте «Вид спереди» с улицы."
+
+msgid "Lost items"
+msgstr "Потерянные вещи"
 
 msgid "Lotus"
 msgstr "Лотос"
@@ -1836,6 +1869,9 @@ msgstr "Новая земля! Рынок может расти здесь."
 msgid "New moon"
 msgstr "Новолуние"
 
+msgid "New residents"
+msgstr "Новые жители"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
@@ -1863,8 +1899,8 @@ msgstr "Ночь"
 msgid "Night customers"
 msgstr "Ночные гости"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "Ночь: духи делают покупки и платят кицунэби."
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "Ночь: духи приходят за покупками и чуть чаще оставляют чаевые."
 
 msgid "Nights with many trees/plants"
 msgstr "Ночи, когда много деревьев и растений"
@@ -1971,6 +2007,9 @@ msgstr "Пока ничего не готово"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Пока ничего не выложено: нажмите на прилавок и выберите товар или используйте «Как вчера»."
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "Ничего нового. Здесь появляются чаевые, редкие гости, корабли и готовые товары."
+
 msgid "Nothing put out"
 msgstr "Ничего не выставлено"
 
@@ -1994,6 +2033,9 @@ msgstr "Нурарихён"
 
 msgid "Oden stall"
 msgstr "Прилавок одэн"
+
+msgid "Off"
+msgstr "Выкл."
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "О! Вы новый фермер? Я все эти годы держала овощную лавку открытой."
@@ -2021,6 +2063,9 @@ msgstr "Старик, разговаривает с деревьями хурм�
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Старый мастер тофу, встаёт до рассвета."
+
+msgid "On"
+msgstr "Вкл."
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Одно имя для обоих: на воротах рынка и вывеске фермы."
@@ -2069,6 +2114,9 @@ msgstr "Заказ принят: %s. Выполните, пока не конч�
 
 msgid "Orders"
 msgstr "Заказы"
+
+msgid "Orders running out"
+msgstr "Истекающие заказы"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
@@ -2267,6 +2315,9 @@ msgstr "Разводить:"
 
 msgid "Rare"
 msgstr "Редкий"
+
+msgid "Rare customers"
+msgstr "Редкие гости"
 
 msgid "Reach market level 4"
 msgstr "Достигните 4-го уровня рынка"
@@ -2496,6 +2547,9 @@ msgstr "Моллюски сидзими"
 msgid "Ship crate"
 msgstr "Ящик для судна"
 
+msgid "Ships"
+msgstr "Корабли"
+
 msgid "Shizu"
 msgstr "Сидзу"
 
@@ -2690,6 +2744,9 @@ msgstr "Склад %d"
 
 msgid "Stores"
 msgstr "Лавки"
+
+msgid "Stories"
+msgstr "Истории"
 
 msgid "Story cards"
 msgstr "Карточки историй"
@@ -3300,6 +3357,9 @@ msgstr "Вы мой самый дорогой друг в городе. Вот, 
 msgid "Young cook proud of his broth."
 msgstr "Молодой повар, гордится своим бульоном."
 
+msgid "Your goods"
+msgstr "Ваши товары"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Товар ждёт на складе. Теперь идите на рынок."
 
@@ -3339,6 +3399,9 @@ msgstr "Дзасики-вараси"
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
 
+msgid "ago"
+msgstr "назад"
+
 msgid "at the counter"
 msgstr "у прилавка"
 
@@ -3357,8 +3420,11 @@ msgstr "дом на %d жителей"
 msgid "in line"
 msgstr "в очереди"
 
-msgid "kitsunebi"
-msgstr "кицунэби"
+msgid "just now"
+msgstr "только что"
+
+msgid "kokorozuke"
+msgstr "кокородзукэ"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."

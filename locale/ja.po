@@ -42,6 +42,12 @@ msgstr "%d個をコピーしました：Vで貼り付け"
 msgid "%d sold"
 msgstr "%d個売れた"
 
+msgid "%d things ready to collect"
+msgstr "受け取れる品が%d件あります"
+
+msgid "%d tips today"
+msgstr "今日の心付け%d回"
+
 msgid "%d waiting"
 msgstr "%d人待ち"
 
@@ -72,6 +78,9 @@ msgstr "%sの市"
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
 
+msgid "%s has come to the market"
+msgstr "%sが市に来ました"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
@@ -83,6 +92,9 @@ msgstr "%sが喜んでいます！"
 
 msgid "%s is open!"
 msgstr "%sが開かれました！"
+
+msgid "%s is ready to collect"
+msgstr "%sができました"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
@@ -102,11 +114,14 @@ msgstr "%sはたくさん覚えました：レベル%d！"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%sからの贈り物：%d袋の%sの種。"
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%sからの贈り物：狐火%d。"
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%sからの贈り物：心付け%d"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
+
+msgid "%s left you %d心付"
+msgstr "%sが%d心付を置いていきました"
 
 msgid "%s moved into town!"
 msgstr "%sが町に引っ越してきました！"
@@ -122,6 +137,9 @@ msgstr "%s・%s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
+
+msgid "%s's order runs out in a minute"
+msgstr "%sの注文はあと1分で期限です"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
@@ -146,6 +164,9 @@ msgstr "ウシ"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
+
+msgid "A customer"
+msgstr "お客さん"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
@@ -237,6 +258,9 @@ msgstr "茜"
 msgid "Akko"
 msgstr "赤鬼"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "裏で動いている時も知らせる（船・完成品）"
+
 msgid "All"
 msgstr "すべて"
 
@@ -299,9 +323,6 @@ msgstr "2文字以上"
 
 msgid "At most 16 letters"
 msgstr "16文字まで"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "夜になると妖怪が市場に来て、狐火で払います。"
 
 msgid "Atmosphere"
 msgstr "雰囲気"
@@ -741,6 +762,9 @@ msgstr "お客さんがお店に並びます。お店はひとりでに売って
 msgid "Customers served"
 msgstr "接客したお客さん"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "お客さんはときどき心付け（お礼）を置いていきます。珍しいお客さんや夜の妖怪ほど多めです。"
+
 msgid "Customers walk by and buy what they like."
 msgstr "お客さんが通りかかり、好きなものを買います。"
 
@@ -812,6 +836,9 @@ msgstr "聞いた？昨日の夜、お寺の鐘がひとりでに鳴ったの。
 
 msgid "Dirt path"
 msgstr "土の道"
+
+msgid "Do not disturb"
+msgstr "おやすみモード"
 
 msgid "Done"
 msgstr "達成済み"
@@ -1140,6 +1167,9 @@ msgstr "品物"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
 
+msgid "Goods ready"
+msgstr "完成品"
+
 msgid "Goro"
 msgstr "吾郎"
 
@@ -1467,14 +1497,14 @@ msgstr "狐の像があると来やすい"
 msgid "Kitsune udon"
 msgstr "きつねうどん"
 
-msgid "Kitsunebi"
-msgstr "狐火"
-
 msgid "Kodama"
 msgstr "木霊"
 
 msgid "Koi pond"
 msgstr "鯉の池"
+
+msgid "Kokorozuke"
+msgstr "心付け"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "心付け：お客さんが置いていくお礼"
@@ -1601,6 +1631,9 @@ msgstr "実時間"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "近くで見てみましょう：屋台をクリックして売上を見て、「正面から」で通りから眺めてみましょう。"
+
+msgid "Lost items"
+msgstr "落とし物"
 
 msgid "Lotus"
 msgstr "ハス"
@@ -1836,6 +1869,9 @@ msgstr "新しい土地！ここにも市を広げられます。"
 msgid "New moon"
 msgstr "新月"
 
+msgid "New residents"
+msgstr "新しい住人"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
 
@@ -1863,8 +1899,8 @@ msgstr "夜"
 msgid "Night customers"
 msgstr "夜のお客さま"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "夜：妖怪たちが買い物をし、狐火で払います。"
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "夜：妖怪たちが買い物に来ます。心付けも少し多めです。"
 
 msgid "Nights with many trees/plants"
 msgstr "木や草花の多い夜"
@@ -1971,6 +2007,9 @@ msgstr "まだできあがっていません"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "新しいお知らせはありません。心付け、珍しいお客さん、船、完成品をここでお知らせします。"
+
 msgid "Nothing put out"
 msgstr "何も並べていません"
 
@@ -1994,6 +2033,9 @@ msgstr "ぬらりひょん"
 
 msgid "Oden stall"
 msgstr "おでん屋台"
+
+msgid "Off"
+msgstr "オフ"
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "あら！新しいお百姓さん？私はずっとこの八百屋を開けてきたのよ。"
@@ -2021,6 +2063,9 @@ msgstr "柿の木に話しかけるおじいさん。"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "毎日夜明け前に起きる豆腐職人。"
+
+msgid "On"
+msgstr "オン"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "ひとつの名前が、市の門と畑の看板に入ります。"
@@ -2069,6 +2114,9 @@ msgstr "%sの注文を受けました。輪がなくなる前に届けましょ�
 
 msgid "Orders"
 msgstr "注文"
+
+msgid "Orders running out"
+msgstr "期限が近い注文"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%sの種がなくなりました。たまの店にあります。"
@@ -2267,6 +2315,9 @@ msgstr "育てる魚："
 
 msgid "Rare"
 msgstr "珍"
+
+msgid "Rare customers"
+msgstr "珍しいお客さん"
 
 msgid "Reach market level 4"
 msgstr "市場レベル4にする"
@@ -2496,6 +2547,9 @@ msgstr "しじみ"
 msgid "Ship crate"
 msgstr "商船の木箱"
 
+msgid "Ships"
+msgstr "船"
+
 msgid "Shizu"
 msgstr "静"
 
@@ -2690,6 +2744,9 @@ msgstr "倉庫 %d"
 
 msgid "Stores"
 msgstr "店"
+
+msgid "Stories"
+msgstr "物語"
 
 msgid "Story cards"
 msgstr "ストーリーカード"
@@ -3300,6 +3357,9 @@ msgstr "あなたはこの町でいちばんの友だち。これ、受け取っ
 msgid "Young cook proud of his broth."
 msgstr "自慢のだしを誇る若い料理人。"
 
+msgid "Your goods"
+msgstr "品物"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "品物は倉庫にあります。さあ、市へ行きましょう。"
 
@@ -3339,6 +3399,9 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"
 
+msgid "ago"
+msgstr "前"
+
 msgid "at the counter"
 msgstr "カウンターで"
 
@@ -3357,8 +3420,11 @@ msgstr "%d人が住める家"
 msgid "in line"
 msgstr "並んでいる"
 
-msgid "kitsunebi"
-msgstr "狐火"
+msgid "just now"
+msgstr "たった今"
+
+msgid "kokorozuke"
+msgstr "心付け"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"

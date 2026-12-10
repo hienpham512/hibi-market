@@ -42,6 +42,12 @@ msgstr "%d개 복사: V로 붙여넣기"
 msgid "%d sold"
 msgstr "%d개 판매"
 
+msgid "%d things ready to collect"
+msgstr "받을 물건이 %d개 있어요"
+
+msgid "%d tips today"
+msgstr "오늘 받은 팁 %d번"
+
 msgid "%d waiting"
 msgstr "%d명 대기"
 
@@ -72,6 +78,9 @@ msgstr "%s 시장"
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
 
+msgid "%s has come to the market"
+msgstr "%s님이 시장에 왔어요"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 
@@ -83,6 +92,9 @@ msgstr "%s 님이 기뻐해요!"
 
 msgid "%s is open!"
 msgstr "%s이(가) 열렸어요!"
+
+msgid "%s is ready to collect"
+msgstr "%s 완성! 받으러 가요"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."
@@ -102,11 +114,14 @@ msgstr "%s이(가) 많이 배웠어요: 레벨 %d!"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%s의 선물: 여우불 %d."
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%s님의 선물: 고코로즈케 %d"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
+
+msgid "%s left you %d心付"
+msgstr "%s님이 %d心付를 두고 갔어요"
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
@@ -122,6 +137,9 @@ msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
+
+msgid "%s's order runs out in a minute"
+msgstr "%s님의 주문이 1분 후에 끝나요"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
@@ -146,6 +164,9 @@ msgstr "소 한 마리"
 
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
+
+msgid "A customer"
+msgstr "손님"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
@@ -237,6 +258,9 @@ msgstr "아카네"
 msgid "Akko"
 msgstr "앗코"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "백그라운드에서도 알림 (배, 완성품)"
+
 msgid "All"
 msgstr "전체"
 
@@ -299,9 +323,6 @@ msgstr "2글자 이상"
 
 msgid "At most 16 letters"
 msgstr "16글자까지"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "밤이 되면 요괴들이 시장에 와서 여우불로 값을 치러요."
 
 msgid "Atmosphere"
 msgstr "분위기"
@@ -741,6 +762,9 @@ msgstr "손님들이 가게 앞에 줄을 서요. 가게는 알아서 팔아요.
 msgid "Customers served"
 msgstr "응대한 손님"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "손님은 가끔 고코로즈케(팁)를 두고 가요. 희귀한 손님과 밤의 요괴일수록 자주 줘요."
+
 msgid "Customers walk by and buy what they like."
 msgstr "손님들이 지나가며 좋아하는 걸 사요."
 
@@ -812,6 +836,9 @@ msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들�
 
 msgid "Dirt path"
 msgstr "흙길"
+
+msgid "Do not disturb"
+msgstr "방해 금지"
 
 msgid "Done"
 msgstr "완료"
@@ -1140,6 +1167,9 @@ msgstr "물건"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
 
+msgid "Goods ready"
+msgstr "완성품"
+
 msgid "Goro"
 msgstr "고로"
 
@@ -1467,14 +1497,14 @@ msgstr "여우 석상이 도움이 됨"
 msgid "Kitsune udon"
 msgstr "키쓰네 우동"
 
-msgid "Kitsunebi"
-msgstr "여우불"
-
 msgid "Kodama"
 msgstr "고다마"
 
 msgid "Koi pond"
 msgstr "잉어 연못"
+
+msgid "Kokorozuke"
+msgstr "고코로즈케"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "고코로즈케: 손님이 두고 가는 팁"
@@ -1601,6 +1631,9 @@ msgstr "실시간"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "가까이 보기: 노점을 눌러 판매를 보고, '정면 보기'로 거리에서 바라보세요."
+
+msgid "Lost items"
+msgstr "분실물"
 
 msgid "Lotus"
 msgstr "연꽃"
@@ -1836,6 +1869,9 @@ msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
 msgid "New moon"
 msgstr "삭(그믐)"
 
+msgid "New residents"
+msgstr "새 주민"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
 
@@ -1863,8 +1899,8 @@ msgstr "밤"
 msgid "Night customers"
 msgstr "밤 손님"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "밤: 요괴들이 장을 보고 여우불로 값을 치러요."
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "밤: 요괴들이 장을 보러 와요. 팁도 조금 더 자주 줘요."
 
 msgid "Nights with many trees/plants"
 msgstr "나무와 식물이 많은 밤"
@@ -1971,6 +2007,9 @@ msgstr "아직 완성된 게 없어요"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "아직 아무것도 내놓지 않았어요. 가게를 눌러 팔 것을 고르거나 '어제와 같게'를 쓰세요."
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "새 소식이 없어요. 팁, 희귀 손님, 배, 완성품을 여기서 알려 드려요."
+
 msgid "Nothing put out"
 msgstr "아무것도 진열하지 않았어요"
 
@@ -1994,6 +2033,9 @@ msgstr "누라리횬"
 
 msgid "Oden stall"
 msgstr "오뎅 노점"
+
+msgid "Off"
+msgstr "끔"
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "어머! 새 농부예요? 저는 이 채소 가게를 여태껏 열어 왔어요."
@@ -2021,6 +2063,9 @@ msgstr "감나무에게 말을 거는 할아버지."
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "매일 새벽 전에 일어나는 두부 장인."
+
+msgid "On"
+msgstr "켬"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
@@ -2069,6 +2114,9 @@ msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
 
 msgid "Orders"
 msgstr "주문"
+
+msgid "Orders running out"
+msgstr "곧 끝나는 주문"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
@@ -2267,6 +2315,9 @@ msgstr "키울 물고기:"
 
 msgid "Rare"
 msgstr "희귀"
+
+msgid "Rare customers"
+msgstr "희귀 손님"
 
 msgid "Reach market level 4"
 msgstr "시장 레벨 4 달성"
@@ -2496,6 +2547,9 @@ msgstr "재첩"
 msgid "Ship crate"
 msgstr "상선 상자"
 
+msgid "Ships"
+msgstr "배"
+
 msgid "Shizu"
 msgstr "시즈"
 
@@ -2690,6 +2744,9 @@ msgstr "창고 %d"
 
 msgid "Stores"
 msgstr "가게"
+
+msgid "Stories"
+msgstr "이야기"
 
 msgid "Story cards"
 msgstr "스토리 카드"
@@ -3300,6 +3357,9 @@ msgstr "당신은 이 마을에서 제일 소중한 친구예요. 이거, 받아
 msgid "Young cook proud of his broth."
 msgstr "자기 국물을 자랑스러워하는 젊은 요리사."
 
+msgid "Your goods"
+msgstr "물건"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "물건은 창고에 있어요. 이제 장으로 가요."
 
@@ -3339,6 +3399,9 @@ msgstr "자시키와라시"
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"
 
+msgid "ago"
+msgstr "전"
+
 msgid "at the counter"
 msgstr "계산대에서"
 
@@ -3357,8 +3420,11 @@ msgstr "주민 %d명이 사는 집"
 msgid "in line"
 msgstr "줄 서는 중"
 
-msgid "kitsunebi"
-msgstr "여우불"
+msgid "just now"
+msgstr "방금"
+
+msgid "kokorozuke"
+msgstr "고코로즈케"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."

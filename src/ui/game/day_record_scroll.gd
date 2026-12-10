@@ -228,7 +228,7 @@ func _places() -> Control:
 		var name_text: String = String(place_names.get(String(id), String(id)))
 		var right: String = tr("%d sold") % int(d.sold) + Money.t("  ·  %d銭") % int(d.coins)
 		if int(d.fox) > 0:
-			right += Money.t("  ·  %d狐火") % int(d.fox)
+			right += Money.t("  ·  %d心付") % int(d.fox)
 		col.add_child(_row(("★ " if String(id) == best else "") + name_text, right, GOLD if String(id) == best else UiPanel.TEXT))
 		var notes: Array[String] = []
 		if out_at.has(id):
@@ -274,7 +274,7 @@ func _ledger(title: String, amounts: Dictionary, order: Array[String], names: Di
 		col.add_child(UiStyle.label(tr("Nothing today"), 10, UiStyle.MUTED))
 	col.add_child(_row(tr("Total"), Money.t("%d銭") % DayRecord.total(amounts), colour))
 	if fox > 0:
-		col.add_child(_row(tr("Kitsunebi"), Money.t("%d狐火") % fox, colour))
+		col.add_child(_row(tr("Kokorozuke"), Money.t("%d心付") % fox, colour))
 	return col
 
 

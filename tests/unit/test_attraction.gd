@@ -75,9 +75,9 @@ func test_district_stars() -> void:
 
 func test_rare_customers_tip_and_gift() -> void:
 	_setup()
-	var coins: int = game.coins
+	var tips: int = game.kokorozuke
 	var r: BackendResult = backend.submit(BackendRequest.new(&"customer_extras", {"who": "c24_yoshi"}))
-	assert_true(r.accepted and int(r.data.tip) > 0 and game.coins > coins, "a Mythic customer always tips")
+	assert_true(r.accepted and int(r.data.tip) > 0 and game.kokorozuke > tips, "a Mythic customer always tips (kokorozuke, D250)")
 	assert_eq(backend.submit(BackendRequest.new(&"customer_extras", {"who": "c24_yoshi"})).error, &"not_ready", "once a while")
 	game.met["y24_nurarihyon"] = 1
 	r = backend.submit(BackendRequest.new(&"customer_extras", {"who": "y24_nurarihyon"}))

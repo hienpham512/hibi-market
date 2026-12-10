@@ -42,6 +42,12 @@ msgstr "已复制 %d 个：按 V 粘贴"
 msgid "%d sold"
 msgstr "已售%d件"
 
+msgid "%d things ready to collect"
+msgstr "有%d件物品可以领取"
+
+msgid "%d tips today"
+msgstr "今天收到%d次心付"
+
 msgid "%d waiting"
 msgstr "%d人排队"
 
@@ -72,6 +78,9 @@ msgstr "%s市集"
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
 
+msgid "%s has come to the market"
+msgstr "%s来到了集市"
+
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
 
@@ -83,6 +92,9 @@ msgstr "%s很开心！"
 
 msgid "%s is open!"
 msgstr "%s开放了！"
+
+msgid "%s is ready to collect"
+msgstr "%s可以领取了"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
@@ -102,11 +114,14 @@ msgstr "%s学到了很多：等级 %d！"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s送你一份礼物：%d 包%s种子。"
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%s送你一份礼物：%d 狐火。"
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%s送你一份礼物：心付%d"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
+
+msgid "%s left you %d心付"
+msgstr "%s留下了%d心付"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
@@ -122,6 +137,9 @@ msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
+
+msgid "%s's order runs out in a minute"
+msgstr "%s的订单还有1分钟到期"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
@@ -146,6 +164,9 @@ msgstr "一头牛"
 
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
+
+msgid "A customer"
+msgstr "一位客人"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
@@ -237,6 +258,9 @@ msgstr "茜"
 msgid "Akko"
 msgstr "赤鬼"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "后台运行时也提醒（船只、完成品）"
+
 msgid "All"
 msgstr "全部"
 
@@ -299,9 +323,6 @@ msgstr "至少 2 个字"
 
 msgid "At most 16 letters"
 msgstr "最多 16 个字"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "夜晚妖怪会来市场，用狐火付款。"
 
 msgid "Atmosphere"
 msgstr "氛围"
@@ -741,6 +762,9 @@ msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第
 msgid "Customers served"
 msgstr "招待的顾客"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "客人有时会留下心付（小费）：越稀有的客人和夜晚的妖怪越常给。"
+
 msgid "Customers walk by and buy what they like."
 msgstr "顾客路过时会买他们喜欢的东西。"
 
@@ -812,6 +836,9 @@ msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
 
 msgid "Dirt path"
 msgstr "土路"
+
+msgid "Do not disturb"
+msgstr "勿扰模式"
 
 msgid "Done"
 msgstr "已完成"
@@ -1140,6 +1167,9 @@ msgstr "商品"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "货物来自仓库：在农场种植和制作。"
 
+msgid "Goods ready"
+msgstr "完成品"
+
 msgid "Goro"
 msgstr "吾郎"
 
@@ -1467,14 +1497,14 @@ msgstr "狐狸像有帮助"
 msgid "Kitsune udon"
 msgstr "狐狸乌冬面"
 
-msgid "Kitsunebi"
-msgstr "狐火"
-
 msgid "Kodama"
 msgstr "木灵"
 
 msgid "Koi pond"
 msgstr "锦鲤池"
+
+msgid "Kokorozuke"
+msgstr "心付"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "心付（小费）：客人留给你的谢礼"
@@ -1601,6 +1631,9 @@ msgstr "实时"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "仔细看看：点击摊位查看销售，再试试“正面视角”从街上观看。"
+
+msgid "Lost items"
+msgstr "失物"
 
 msgid "Lotus"
 msgstr "莲花"
@@ -1836,6 +1869,9 @@ msgstr "新土地！市集可以在这里扩展了。"
 msgid "New moon"
 msgstr "新月"
 
+msgid "New residents"
+msgstr "新居民"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
@@ -1863,8 +1899,8 @@ msgstr "夜晚"
 msgid "Night customers"
 msgstr "夜晚的客人"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "夜晚：妖怪们来买东西，用狐火付款。"
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "夜晚：妖怪来购物了，给小费也更勤一些。"
 
 msgid "Nights with many trees/plants"
 msgstr "树木花草多的夜晚"
@@ -1971,6 +2007,9 @@ msgstr "还没有完成的"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "暂无新消息。小费、稀有客人、船只和完成品都会在这里通知。"
+
 msgid "Nothing put out"
 msgstr "还没摆东西"
 
@@ -1994,6 +2033,9 @@ msgstr "滑瓢"
 
 msgid "Oden stall"
 msgstr "关东煮摊"
+
+msgid "Off"
+msgstr "关"
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "哎呀！你是新来的农夫？这些年我一直开着这家菜铺。"
@@ -2021,6 +2063,9 @@ msgstr "会跟柿子树说话的老爷爷。"
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "每天天亮前就起床的老豆腐师傅。"
+
+msgid "On"
+msgstr "开"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
@@ -2069,6 +2114,9 @@ msgstr "已接下%s的订单。在圆环走完前交付吧。"
 
 msgid "Orders"
 msgstr "订单"
+
+msgid "Orders running out"
+msgstr "即将到期的订单"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
@@ -2267,6 +2315,9 @@ msgstr "养殖："
 
 msgid "Rare"
 msgstr "稀有"
+
+msgid "Rare customers"
+msgstr "稀有客人"
 
 msgid "Reach market level 4"
 msgstr "市集达到等级 4"
@@ -2496,6 +2547,9 @@ msgstr "蚬"
 msgid "Ship crate"
 msgstr "商船货箱"
 
+msgid "Ships"
+msgstr "船只"
+
 msgid "Shizu"
 msgstr "静"
 
@@ -2690,6 +2744,9 @@ msgstr "仓库 %d"
 
 msgid "Stores"
 msgstr "商店"
+
+msgid "Stories"
+msgstr "故事"
 
 msgid "Story cards"
 msgstr "故事卡"
@@ -3300,6 +3357,9 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
 
+msgid "Your goods"
+msgstr "你的物品"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "货物在仓库里。现在去市集吧。"
 
@@ -3339,6 +3399,9 @@ msgstr "座敷童子"
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
 
+msgid "ago"
+msgstr "前"
+
 msgid "at the counter"
 msgstr "在柜台"
 
@@ -3357,8 +3420,11 @@ msgstr "可住 %d 位居民"
 msgid "in line"
 msgstr "排队中"
 
-msgid "kitsunebi"
-msgstr "狐火"
+msgid "just now"
+msgstr "刚刚"
+
+msgid "kokorozuke"
+msgstr "心付"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"

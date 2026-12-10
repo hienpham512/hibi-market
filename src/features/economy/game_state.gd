@@ -24,7 +24,28 @@ const STARTER_SEEDS: Dictionary = {"daikon": 12, "rice": 8, "cabbage": 8}
 const STARTER_COINS: int = 1000
 
 var coins: int = 80
+## D250: the kokorozuke 心付け wallet (tips from customers). Saved under its old key "fox" (it was kitsunebi before
+## D244), so a save's kitsunebi convert 1:1 by themselves. Read and write it as `kokorozuke`.
 var fox: int = 0
+var prefs: Dictionary = {}
+var rare_seeds: Dictionary = {}
+var lost_items: Array = []
+var story_chapters: Dictionary = {}
+var rented: Dictionary = {}
+var ships: Dictionary = {}
+var house_rooms: Dictionary = {}
+var farm_areas: Array = []
+var ponds: Array = []
+var extra_plots: Array = []
+var rotations: Dictionary = {}
+var achieved_at: Dictionary = {}
+var fishermen: Dictionary = {}
+var herbal: Dictionary = {}
+var kokorozuke: int:
+	get:
+		return fox
+	set(v):
+		fox = v
 var xp: int = 0
 var level: int = 1
 var storehouse: Dictionary = {}       # item id -> count
@@ -216,7 +237,7 @@ func stock_total(store: StringName) -> int:
 
 ## What an upgrade to the next level costs: {coins, fox}.
 static func upgrade_cost(at_level: int) -> Dictionary:
-	return {"coins": int(60 * pow(at_level, 1.8)), "fox": 0 if at_level < 2 else at_level * 2}
+	return {"coins": int(60 * pow(at_level, 1.8)), "fox": 0}  # (D250: upgrades cost coins only; kokorozuke buys rare things)
 
 
 ## What was built on a lot (null: still empty).
@@ -359,7 +380,33 @@ func notify() -> void:
 
 # --- saving -------------------------------------------------------------------------------------------------------
 
+## D247 onward (the overnight list): newer state, saved by name, each with its default for older saves.
+const EXTRA_DEFAULTS: Dictionary = {
+	"prefs": {},            # player preferences kept with the game (notification settings…)
+	"rare_seeds": {},       # rare seed or sapling id -> count (D254)
+	"lost_items": [],       # [{id, owner, item, x, z, place, at}] belongings dropped on the map (D258)
+	"story_chapters": {},   # cast id -> chapters read (D256)
+	"rented": {},           # land office plot id -> {since, rent} (D257)
+	"ships": {},            # ship id -> {state, until} (D259)
+	"house_rooms": {},      # farmhouse room id -> [{piece, x, z, r}] (D260)
+	"farm_areas": [],       # farm land areas bought (D260)
+	"ponds": [],            # extra ponds placed on the farm [{x, z, r}] (D260)
+	"extra_plots": [],      # field plots bought past the fenced 25, placed freely [{x, z, r}] (D252)
+	"rotations": {},        # placed piece key -> its turn in degrees (D252)
+	"achieved_at": {},      # achievement id -> UTC (D261)
+	"fishermen": {},        # fisherman id -> {fish, count, until} today's catch for sale (D258)
+	"herbal": {},           # the pharmacy's herbal request {item, count, until} (D258)
+}
+
+
 func to_dict() -> Dictionary:
+	var d: Dictionary = _base_dict()
+	for k: String in EXTRA_DEFAULTS:
+		d[k] = get(k)
+	return d
+
+
+func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
 		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "orchard": orchard, "saplings": saplings, "gathered": gathered,
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
@@ -376,6 +423,8 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
+	for k: String in EXTRA_DEFAULTS:
+		set(k, d[k] if d.has(k) else EXTRA_DEFAULTS[k].duplicate(true))
 	coins = int(d.get("coins", coins))
 	fox = int(d.get("fox", fox))
 	xp = int(d.get("xp", xp))

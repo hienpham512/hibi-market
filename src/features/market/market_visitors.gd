@@ -806,6 +806,8 @@ func _present(profile: CustomerProfile, c: MarketCharacter) -> void:
 	var ctx := ArrivalContext.for_profile(profile, crowd, market.lighting, market.camera)
 	ctx.ui_parent = market.menu.layer if market.menu != null else null
 	CustomerRarity.present(profile, c, ctx)
+	if market.play != null and profile.tier != null and int(profile.tier.tier) >= RarityTier.Tier.RARE:  # (D251)
+		market.play.rare_arrived(profile, c)
 
 
 ## A buy spot moved out in front of the building's footprint when it lies inside it (bigger levels, wide counters).

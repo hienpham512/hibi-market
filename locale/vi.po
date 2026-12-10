@@ -42,6 +42,12 @@ msgstr "Đã sao chép %d món: V để dán"
 msgid "%d sold"
 msgstr "Đã bán %d"
 
+msgid "%d things ready to collect"
+msgstr "%d món sẵn sàng để nhận"
+
+msgid "%d tips today"
+msgstr "%d lần boa hôm nay"
+
 msgid "%d waiting"
 msgstr "%d người chờ"
 
@@ -72,6 +78,9 @@ msgstr "Chợ %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
 
+msgid "%s has come to the market"
+msgstr "%s đã đến chợ"
+
 msgid "%s in hand: move over growing crops."
 msgstr "Đang cầm %s: rê qua cây đang lớn."
 
@@ -83,6 +92,9 @@ msgstr "%s rất vui!"
 
 msgid "%s is open!"
 msgstr "%s đã mở!"
+
+msgid "%s is ready to collect"
+msgstr "%s đã sẵn sàng để nhận"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
@@ -102,11 +114,14 @@ msgstr "%s đã học được nhiều: cấp %d!"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s để lại quà: %d gói hạt %s."
 
-msgid "%s leaves you a gift: %d kitsunebi."
-msgstr "%s để lại quà: %d kitsunebi."
+msgid "%s leaves you a gift: %d kokorozuke."
+msgstr "%s để lại quà: %d kokorozuke."
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
+
+msgid "%s left you %d心付"
+msgstr "%s để lại cho bạn %d心付"
 
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
@@ -122,6 +137,9 @@ msgstr "%s · %s"
 
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
+
+msgid "%s's order runs out in a minute"
+msgstr "Đơn của %s còn một phút nữa là hết hạn"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
@@ -146,6 +164,9 @@ msgstr "Một con bò"
 
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
+
+msgid "A customer"
+msgstr "Một vị khách"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Đang cầm lờ cá: bấm vào chỗ câu để đặt."
@@ -237,6 +258,9 @@ msgstr "Akane"
 msgid "Akko"
 msgstr "Akko"
 
+msgid "Alert me in the background (ships, ready goods)"
+msgstr "Báo khi chạy nền (tàu, hàng xong)"
+
 msgid "All"
 msgstr "Tất cả"
 
@@ -299,9 +323,6 @@ msgstr "Ít nhất 2 chữ"
 
 msgid "At most 16 letters"
 msgstr "Tối đa 16 chữ"
-
-msgid "At night spirits come to the market and pay in kitsunebi."
-msgstr "Ban đêm, yêu quái đến chợ và trả bằng hồ hỏa."
 
 msgid "Atmosphere"
 msgstr "Không khí"
@@ -741,6 +762,9 @@ msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hã
 msgid "Customers served"
 msgstr "Khách đã phục vụ"
 
+msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
+msgstr "Khách đôi khi để lại kokorozuke, tiền boa: khách hiếm và yêu quái ban đêm thường hơn."
+
 msgid "Customers walk by and buy what they like."
 msgstr "Khách đi ngang và mua món họ thích."
 
@@ -812,6 +836,9 @@ msgstr "Nghe chưa? Đêm qua chuông chùa tự ngân lên. Các linh hồn đa
 
 msgid "Dirt path"
 msgstr "Đường đất"
+
+msgid "Do not disturb"
+msgstr "Không làm phiền"
 
 msgid "Done"
 msgstr "Xong"
@@ -1140,6 +1167,9 @@ msgstr "Hàng hóa"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
 
+msgid "Goods ready"
+msgstr "Hàng đã xong"
+
 msgid "Goro"
 msgstr "Goro"
 
@@ -1467,14 +1497,14 @@ msgstr "Tượng kitsune giúp ích"
 msgid "Kitsune udon"
 msgstr "Udon kitsune"
 
-msgid "Kitsunebi"
-msgstr "Kitsunebi"
-
 msgid "Kodama"
 msgstr "Kodama"
 
 msgid "Koi pond"
 msgstr "Ao cá koi"
+
+msgid "Kokorozuke"
+msgstr "Kokorozuke"
 
 msgid "Kokorozuke: tips customers leave you"
 msgstr "Kokorozuke: tiền boa khách để lại"
@@ -1601,6 +1631,9 @@ msgstr "Giờ thật"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Nhìn kỹ hơn: nhấn vào quầy để xem doanh thu, rồi thử Nhìn trực diện từ ngoài phố."
+
+msgid "Lost items"
+msgstr "Đồ thất lạc"
 
 msgid "Lotus"
 msgstr "Hoa sen"
@@ -1836,6 +1869,9 @@ msgstr "Đất mới! Chợ có thể mở rộng ở đây."
 msgid "New moon"
 msgstr "Trăng non"
 
+msgid "New residents"
+msgstr "Cư dân mới"
+
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
 
@@ -1863,8 +1899,8 @@ msgstr "Ban đêm"
 msgid "Night customers"
 msgstr "Khách ban đêm"
 
-msgid "Night: spirits shop now and pay in kitsunebi."
-msgstr "Đêm: yêu quái đi chợ và trả bằng hồ hỏa."
+msgid "Night: spirits come to shop, and they tip a little more often."
+msgstr "Đêm: yêu quái đến mua sắm và boa thường hơn một chút."
 
 msgid "Nights with many trees/plants"
 msgstr "Những đêm có nhiều cây cối"
@@ -1971,6 +2007,9 @@ msgstr "Chưa có gì xong"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
+msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
+msgstr "Chưa có gì mới. Tiền boa, khách hiếm, tàu và hàng xong sẽ báo ở đây."
+
 msgid "Nothing put out"
 msgstr "Chưa bày gì"
 
@@ -1994,6 +2033,9 @@ msgstr "Nurarihyon"
 
 msgid "Oden stall"
 msgstr "Sạp oden"
+
+msgid "Off"
+msgstr "Tắt"
 
 msgid "Oh! You're the new farmer? I've kept my vegetable store open all these years."
 msgstr "Ồ! Bạn là người làm nông mới à? Tôi vẫn giữ tiệm rau mở suốt bao năm nay."
@@ -2021,6 +2063,9 @@ msgstr "Ông lão nói chuyện với cây hồng."
 
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Ông thợ đậu phụ già, dậy trước bình minh."
+
+msgid "On"
+msgstr "Bật"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
@@ -2069,6 +2114,9 @@ msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 
 msgid "Orders"
 msgstr "Đơn hàng"
+
+msgid "Orders running out"
+msgstr "Đơn sắp hết hạn"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Hết hạt %s: cửa hàng của Tama còn."
@@ -2267,6 +2315,9 @@ msgstr "Nuôi:"
 
 msgid "Rare"
 msgstr "Hiếm"
+
+msgid "Rare customers"
+msgstr "Khách hiếm"
 
 msgid "Reach market level 4"
 msgstr "Đưa chợ lên cấp 4"
@@ -2496,6 +2547,9 @@ msgstr "Nghêu shijimi"
 msgid "Ship crate"
 msgstr "Thùng hàng tàu"
 
+msgid "Ships"
+msgstr "Tàu"
+
 msgid "Shizu"
 msgstr "Shizu"
 
@@ -2690,6 +2744,9 @@ msgstr "Kho %d"
 
 msgid "Stores"
 msgstr "Cửa hàng"
+
+msgid "Stories"
+msgstr "Câu chuyện"
 
 msgid "Story cards"
 msgstr "Thẻ câu chuyện"
@@ -3300,6 +3357,9 @@ msgstr "Bạn là người bạn thân nhất của tôi ở thị trấn này. 
 msgid "Young cook proud of his broth."
 msgstr "Đầu bếp trẻ tự hào về nồi nước dùng."
 
+msgid "Your goods"
+msgstr "Hàng của bạn"
+
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Hàng đang chờ trong kho. Giờ hãy ra chợ."
 
@@ -3339,6 +3399,9 @@ msgstr "Zashiki-warashi"
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"
 
+msgid "ago"
+msgstr "trước"
+
 msgid "at the counter"
 msgstr "ở quầy"
 
@@ -3357,8 +3420,11 @@ msgstr "nhà cho %d cư dân"
 msgid "in line"
 msgstr "đang xếp hàng"
 
-msgid "kitsunebi"
-msgstr "kitsunebi"
+msgid "just now"
+msgstr "vừa xong"
+
+msgid "kokorozuke"
+msgstr "kokorozuke"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."

@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## The first playable's core loop (MarketRules on a LocalBackend with a fixed clock): plant → wait → harvest → craft
-## → collect → stock → sell (coins by day, kitsunebi at night) → upgrade → buy and place a decoration; refusals for
+## → collect → stock → sell (coins, kokorozuke tips at random: D250) → upgrade → buy and place a decoration; refusals for
 ## what isn't allowed; a request id applied once.
 
 var clock: FixedUtcClock
@@ -49,7 +49,10 @@ func test_the_whole_loop() -> void:
 	assert_eq(_ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0}).error, &"sold_out", "nothing left")
 	game.add_item(&"mochi", 1)
 	_ask(&"stock", {"store": "sweets", "item": "mochi", "count": 1, "level": 1})
-	assert_true(_ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0}).accepted and game.fox == 2, "a spirit pays kitsunebi")
+	var before: int = game.coins
+	var night_sale: BackendResult = _ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0})
+	assert_true(night_sale.accepted and game.coins == before + 15, "a spirit pays coins too (D250)")
+	assert_eq(game.kokorozuke, int(night_sale.data.kokorozuke), "any kokorozuke tip goes in the wallet")
 	game.coins = 500
 	game.add_item(&"plank", 1)  # (D223: upgrades take materials too)
 	game.add_item(&"nail", 1)

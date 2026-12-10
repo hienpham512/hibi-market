@@ -48,7 +48,7 @@ static func steps(g: GoalData) -> Array:
 				["coin", GameLanguage.t("Coins come in by themselves; some customers ask for a thing: tap them to give it.")]]
 		"sell_night":
 			return [["shop", GameLanguage.t("Keep your stalls stocked into the evening.")],
-				["kitsunebi", GameLanguage.t("At night spirits come to the market and pay in kitsunebi.")],
+				["kokorozuke", GameLanguage.t("Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often.")],
 				["lantern", GameLanguage.t("Lanterns bring more of them.")]]
 		"upgrade":
 			return [["market", GameLanguage.t("Go to the market (top left).")],
