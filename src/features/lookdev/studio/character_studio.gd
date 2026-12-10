@@ -581,6 +581,10 @@ func _build_rig_tab() -> Control:
 	help.text = "The character stands in its rest pose. Drag a dot to where that joint really is (turn the camera with the right button to check from the side). Then Re-rig: Blender moves the joints and makes the skin weights again."
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(help)
+	var guide: Label = UiStyle.label("", 9)
+	guide.text = "Each dot is where that bone turns:\n  head: top of the neck, just under the chin (not the middle of the head)\n  chest: middle of the back   ·   hips: the belt\n  upperarm: the shoulder   ·   lowerarm: the elbow   ·   wrist / hand: the wrist, the palm\n  upperleg: the hip joint   ·   lowerleg: the knee   ·   foot: the ankle   ·   toes: the ball of the foot"
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(guide)
 	_rig_mirror = CheckBox.new()
 	_rig_mirror.text = "Mirror: move the other side too"
 	_rig_mirror.button_pressed = true
