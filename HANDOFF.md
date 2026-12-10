@@ -10,10 +10,13 @@
 >   - The fish pond: clear water, koi, lotus at every stage, weeds, waves and glints (D181–D184).
 >   - Tilled vs untilled plots (D185).
 >   - Clear water with koi, lotus, weeds and ducks in the rivers and lakes (D186).
-> - **Still to do (in order):** fewer buttons on screen; the store like Hibi Town's (modal, details, quantity); the
->   game's own button layout everywhere; buying more plots and planting trees anywhere checked; the workshops redrawn
->   with working animations; animals and props redrawn; the market's buildings and stalls detailed; then the
->   characters (one head size, faces).
+> - **Done overnight, after that:** fewer buttons (More fan, tools on demand; D187); the store's buy window like
+>   Hibi Town's (D188); the game's night look on every button and panel (D189); workshops at work (pounding,
+>   turning, pressing, steam, smoke, firelight; D190); realistic bamboo (D191); the last decor plants (D193); the cast
+>   regenerated with one head size and ~220k smooth triangles (D192: the character files are the owner's art,
+>   uncommitted; backup in `art_source/backup_20261210_characters/`).
+> - **Still open:** the market's shops and stalls detailed further; the farm animals (chickens, cows) and small props
+>   (well, carts, lanterns) in the realistic style; the sunflowers; the character colours (what looks wrong?).
 > - Screenshots are local only (`docs/screenshots/` is ignored). Focused captures: `--soft-farm-demo=<dir> --pond |
 >   --water | --house | --trees | --kit | --factories`.
 
