@@ -12,7 +12,7 @@ COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
 LOG="$COPY/.smoke.log"
 
 rsync -a "$ROOT/tools/smoke/" "$COPY/tools/smoke/"
-"$GODOT" --path "$COPY" --resolution 1280x720 -s tools/smoke/smoke_play.gd -- --new-game >"$LOG" 2>&1 || true
+"$GODOT" --path "$COPY" --resolution 1280x720 -s tools/smoke/smoke_play.gd -- --new-game --keep-speed >"$LOG" 2>&1 || true
 grep '^SMOKE frames' "$LOG" || true
 # Engine noise that is not the game's: Metal waiting on the first frames' work, the audio device in a test run, and
 # what is still held at exit.

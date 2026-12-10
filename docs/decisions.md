@@ -3507,3 +3507,27 @@ The owner chose: "the pond raises them".
     switched off).
   - Out of soybeans, the hint says to grow them (it said "make it at the feed mill").
 - **Tests:** `test_the_pond_raises_each_open_waters_fish`; `test_waters` updated (ayu orders need the pond).
+
+## D243 — No memory leak; the game slows down in the background and caps at 60 fps (10 Dec)
+
+The owner: "my Mac is so laggy when the game is on, the game lags too; check for a memory leak".
+- **No leak.** Five minutes of play in a window, switching market ↔ farm every minute, sampled every 20 s:
+  - game memory 688 → 695 MB, video memory 548 → 547 MB, objects ~57,900 → ~59,300, resources flat;
+  - one step at minute 4 that didn't grow again;
+  - ~11–13k "orphan" nodes: the hidden place, kept off the tree for fast switching (steady).
+- **The real load:**
+  - ~1.2 GB of the Mac's shared memory (game + video) and 55–75% of a CPU core at 60 fps;
+  - the game never slowed down behind other apps, and nothing capped its frame rate (a 120 Hz screen drew twice
+    the frames).
+- **Now** (`Places`):
+  - 60 fps cap while playing (`PLAY_FPS`);
+  - 10 fps while another app is in front (`BACKGROUND_FPS`, on `NOTIFICATION_APPLICATION_FOCUS_OUT`). Timers are
+    real time and the music plays: only drawing slows.
+  - Measured: 64% → 19% of a core in the background (and falling), 6× fewer frames for the GPU; back to 60 on
+    focus.
+  - Test runs and scripted captures pass or imply `--keep-speed` (their windows are usually behind).
+    `tools/smoke_play.sh` passes it.
+- **The Mac itself:** 16 GB, with ~12.5 GB wired and ~110 MB free during the check. A virtual machine
+  (`com.apple.Virtualization`) was running earlier, and a VM's memory is wired. With the editor and the game both
+  open as well, macOS has little room left and compresses and swaps. Worth checking Activity Monitor → Memory for
+  the VM's app.

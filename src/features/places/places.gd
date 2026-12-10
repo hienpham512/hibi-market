@@ -26,6 +26,11 @@ var _discard: bool = false
 var _menu: TitleOverlay
 ## How much bigger than real scale people look in the places (game-flow.md section 5).
 const WORLD_CHARACTER_SCALE: float = 1.55
+## D243 (the owner: "my Mac is so laggy when the game is on"): frames per second while playing, and while another app
+## is in front (the game keeps running: timers are real time, the music plays, only drawing slows). A test run passes
+## --keep-speed (its window is usually behind).
+const PLAY_FPS: int = 60
+const BACKGROUND_FPS: int = 10
 var switch_ui: PlaceSwitch
 var curtain: NorenCurtain
 var _switching: bool = false
@@ -40,9 +45,14 @@ func _ready() -> void:
 	game.name = "GameState"
 	add_child(game)
 	var args: Array = Array(OS.get_cmdline_user_args())
+	_keep_speed = args.has("--keep-speed")
+	Engine.max_fps = 0 if _keep_speed else PLAY_FPS
 	if args.has("--toon-world"):  # (the old toon look on every surface: before/after pictures, D115)
 		ToonMaterials.soft_world = false
 	var scripted: bool = args.has("--places-capture") or args.any(func(a: String) -> bool: return a.begins_with("--playtest") or a.begins_with("--places-capture") or a.begins_with("--walk-check") or a.begins_with("--build-demo") or a.begins_with("--phase0-demo") or a.begins_with("--orders-demo") or a.begins_with("--day-record-demo") or a.begins_with("--ui-fixes-demo") or a.begins_with("--farm-store-demo") or a.begins_with("--tree-lineup") or a.begins_with("--emblem-lineup") or a.begins_with("--orchard-demo") or a.begins_with("--staff-demo") or a.begins_with("--attraction-demo") or a.begins_with("--waters-demo") or a.begins_with("--extras-demo") or a.begins_with("--playtest-fixes-demo") or a.begins_with("--farm-v2-demo") or a.begins_with("--market-day-demo") or a.begins_with("--live-view-demo") or a.begins_with("--report-demo") or a.begins_with("--cozy-demo") or a.begins_with("--tutorial-demo") or a.begins_with("--session-extras-demo") or a.begins_with("--open-front-demo") or a.begins_with("--soft-street-demo") or a.begins_with("--soft-farm-demo"))
+	if scripted:  # (captures and demos time their own frames: D243's caps stay off)
+		_keep_speed = true
+		Engine.max_fps = 0
 	if scripted:  # (captures and playtests never touch the player's own save: the test copy shares its folder)
 		SaveSystem.save_dir = "user://test_saves/"
 	var had_save: bool = SaveSystem.has_slot(SaveSystem.MAIN_SLOT)
@@ -370,12 +380,20 @@ func _starter_game() -> void:
 	game.residents = ["c04_fumi", "c01_hana"]
 
 
+var _keep_speed: bool = false
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and game != null and not _discard:
 		game.save_game()
+	if not _keep_speed and what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		Engine.max_fps = BACKGROUND_FPS
+	elif not _keep_speed and what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		Engine.max_fps = PLAY_FPS
 
 
 func _exit_tree() -> void:
+	Engine.max_fps = 0
 	MarketCharacter.world_scale = 1.0
 	UiStyle.night = false
 	if game != null and not _discard and not OS.get_cmdline_user_args().has("--new-game"):
