@@ -3325,3 +3325,16 @@ The owner: "sellers stop taking orders, only by hand".
 - **Geta (errands)**, whose job was delivering the sellers' orders, now delivers the player's own taken orders once
   their goods are all in the storehouse.
 - The stall's Staff tab says so ("Orders are yours to take").
+
+## D233 — Cute night music (10 Dec)
+
+The owner: "I don't like the night music, it is creepy; make it cute, still Japanese style".
+- Both night tracks are remade as gentle lullabies in the bright yo scale, instead of miyako-bushi with shakuhachi
+  breath and low drones:
+  - **market_night**: 78 bpm, a music-box melody (a toy-celesta tine, new in the generator) with koto and a soft
+    shinobue, warm chords, a few bells;
+  - **farm_night**: 70 bpm, a slower music-box lullaby over soft koto.
+- Same loudness as the day tracks.
+- **Play-test** (a stall placed and stocked in a new game, 100 s at night): it sold by itself to 7 customers, 3 of
+  them buying several goods (one sales line each); 10 goods left the shelf, with 3 more in line; 15 voice lines
+  played; night sales paid kitsunebi, as spirits do.

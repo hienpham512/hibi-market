@@ -8,7 +8,8 @@ until the composer's tracks exist"). Everything is synthesized here from math, n
   taiko       a deep drum: a falling sine and a thump of noise
   kane / rin  temple bells: inharmonic partials ringing long
   pad         soft held chords for the night
-Melodies are built from short motifs in Japanese scales (yo by day, miyako-bushi at night), four phrases a track, over
+  music box   a toy celesta's bright tine, for the night lullabies (D233)
+Melodies are built from short motifs in Japanese scales (the bright yo; the night tracks are cute lullabies too, D233), four phrases a track, over
 drones and koto arpeggios, then put in a small room (convolution reverb) and made to loop without a seam.
 Deterministic (fixed seeds): the same files every run.
 
@@ -104,6 +105,15 @@ def bell(f, dur=4.0, vel=1.0):
     for ratio, amp, decay in ((1.0, 1.0, 0.7), (2.76, 0.45, 1.3), (5.40, 0.25, 2.2), (8.93, 0.12, 3.5), (0.5, 0.2, 0.5)):
         out += amp * np.sin(2 * np.pi * f * ratio * t) * np.exp(-t * decay)
     return out * np.minimum(1, t * 800) * vel * 0.18
+
+
+def music_box(f, dur, vel=1.0):
+    """D233: a music box / toy celesta: a bright tine, its octave and a little shimmer, ringing out softly."""
+    t = t_axis(dur + 2.0)
+    out = np.zeros_like(t)
+    for ratio, amp, decay in ((1.0, 1.0, 1.8), (2.0, 0.45, 2.6), (3.0, 0.18, 3.8), (4.2, 0.10, 5.5), (6.27, 0.05, 8.0)):
+        out += amp * np.sin(2 * np.pi * f * ratio * t) * np.exp(-t * decay)
+    return out * np.minimum(1, t * 1500) * vel * 0.20
 
 
 def pad(fs, dur, vel=1.0):
@@ -217,7 +227,9 @@ def compose(name, spec):
             m = degree(root + 12, scale, d)
             at = base + off * beat_s
             length = dur * beat_s
-            if voice == "koto":
+            if voice == "musicbox":
+                tr.add(at, music_box(hz(m + 12), length, 0.9))
+            elif voice == "koto":
                 tr.add(at, koto(hz(m), length, 0.9, bend=0.03 if dur >= 2 and rng.random() < 0.5 else 0.0))
             elif voice == "shamisen":
                 tr.add(at, shamisen(hz(m), length, 0.9))
@@ -259,15 +271,17 @@ TRACKS = {
     # the market in the morning: fresh, koto and flute, no drums
     "market_morning": {"seed": 32, "bpm": 92, "root": 67, "scale": YO, "bars": 32, "roots": [0, 3, 2, 0],
                        "lead": ["koto", "koto", "shinobue", "koto"], "arp": "quarters", "bells": True},
-    # the market at night: the spirits' market, shakuhachi over a dusky koto
-    "market_night": {"seed": 33, "bpm": 70, "root": 64, "scale": MIYAKO, "bars": 24, "roots": [0, 3, 2, 0],
-                     "lead": ["shakuhachi", "koto", "shakuhachi", "shakuhachi"], "arp": "quarters", "pad": True, "bells": True},
+    # the market at night (D233, the owner: "the night music is creepy: make it cute, still Japanese"): a lullaby for
+    # the lantern-lit spirits' market: music box and koto in the bright yo scale, a soft flute, warm chords
+    "market_night": {"seed": 36, "bpm": 78, "root": 65, "scale": YO, "bars": 32, "roots": [0, 2, 3, 0],
+                     "lead": ["musicbox", "koto", "shinobue", "musicbox"], "arp": "quarters", "pad": True, "bells": True},
     # the farm by day: calm and warm
     "farm_day": {"seed": 34, "bpm": 86, "root": 60, "scale": YO, "bars": 32, "roots": [0, 2, 0, 3],
                  "lead": ["koto", "shinobue", "koto", "koto"], "arp": "quarters", "bells": False},
     # the farm at night: very quiet
-    "farm_night": {"seed": 35, "bpm": 62, "root": 57, "scale": MIYAKO, "bars": 20, "roots": [0, 2, 3, 0],
-                   "lead": ["shakuhachi", "shakuhachi", "koto", "shakuhachi"], "arp": None, "pad": True, "bells": True},
+    # the farm at night (D233: cute, not creepy): a slow music-box lullaby over a soft koto, the yo scale
+    "farm_night": {"seed": 37, "bpm": 70, "root": 60, "scale": YO, "bars": 24, "roots": [0, 3, 2, 0],
+                   "lead": ["musicbox", "musicbox", "koto", "musicbox"], "arp": "quarters", "pad": True, "bells": False},
 }
 
 
