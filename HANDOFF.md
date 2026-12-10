@@ -1,3 +1,21 @@
+> **10 Dec, midday (D197–D200; the owner fixing characters in the Character Studio):** on `feature/d123-factories`.
+> Nothing merged or pushed. The character files are the owner's art and stay uncommitted. Backups are in each
+> `art_source/characters/<id>/work/`.
+> - **Rigs (D197):** 67 characters re-rigged with automatic weights (`rerig_character.py`), each compared before
+>   and after.
+>   - Kept as before: Toshi, plus the lantern, umbrella, cloth and kodama spirits.
+>   - New re-rig rules: the head owns its own skin and hair above the neck, the weights round the neck are smoothed,
+>     and an optional rule (`hair_locks`) makes long hair and braids follow the body instead of the arms.
+>   - Fixed one by one: Genzo, Sakura, Kiku, Tama-neko.
+> - **Face parts (D198):** the studio's Face tab can move, space and size (width and height too) the eyes, brows,
+>   mouth, nose and blush; pick any style from the cast; or remove a part.
+> - **Hana (D199):** her Tripo-painted face is erased in a front view, so the fringe keeps every strand. Only her
+>   carved eyes, nose and mouth are smoothed.
+> - **Face card size (D200):** "Face on the head" (size up to 15×, up/down, left/right; Blender lays the card on
+>   the head again). Tsuru is 3×. Yuki-onna's card was 1.4 cm wide, now 12.5×, centred and raised.
+> - **Open:** the ferryman's face card is small, maybe on purpose (his face is in the hood's shadow). Toshi's rig was
+>   not rebuilt.
+
 > **10 Dec, morning (D195–D196; the owner: "the game is too heavy… I don't like the new character generate, help me
 > create an app where I can fix the rigs, animation and draw face myself"):** on `feature/d123-factories`. Nothing
 > merged or pushed.
