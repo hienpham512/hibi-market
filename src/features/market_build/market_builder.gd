@@ -1111,8 +1111,8 @@ func _show_overlay(on: bool) -> void:
 			var star := Label3D.new()
 			star.name = "PlotPrice_%s" % id
 			star.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			star.fixed_size = true
-			star.pixel_size = 0.0009
+			star.fixed_size = false  # (D218: one size in the world)
+			star.pixel_size = 0.0009 * GamePlay.MARKER_AT
 			star.font_size = 30
 			star.outline_size = 8
 			star.no_depth_test = true
@@ -1128,8 +1128,8 @@ func _show_overlay(on: bool) -> void:
 		var label := Label3D.new()
 		label.name = "PlotPrice_%s" % id
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.fixed_size = true
-		label.pixel_size = 0.0009
+		label.fixed_size = false
+		label.pixel_size = 0.0009 * GamePlay.MARKER_AT
 		label.font_size = 28
 		label.outline_size = 8
 		label.no_depth_test = true

@@ -406,8 +406,8 @@ func _boat_sign() -> void:
 		sign = Label3D.new()
 		sign.name = "OrderSign"
 		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sign.fixed_size = true
-		sign.pixel_size = 0.0009
+		sign.fixed_size = false  # (D218: one size in the world)
+		sign.pixel_size = 0.0009 * MARKER_AT
 		sign.font_size = 30
 		sign.outline_size = 10
 		sign.modulate = Color(1.0, 0.92, 0.6)
@@ -2611,6 +2611,12 @@ func _process(delta: float) -> void:
 		_asking = asking
 
 
+## D218 (the owner: "the text and the icons are a fixed size when zooming in and out; make them one size: smaller when
+## zoomed out"): markers, badges and signs are a size in the world, the size they had on screen at the camera's usual
+## distance (this many metres: zoom 0.4 between 8 and 80 m).
+const MARKER_AT: float = 36.8
+
+
 ## A picture over a field or a building (bouncing: something to do there), or none when `icon_id` is empty; `badge`
 ## a small red number beside it. Fades out far from the camera.
 ## `keep_far`: a "ready" marker (a crop to harvest, goods made, fruit to pick) stays at any zoom (the owner, 8 Dec: "when
@@ -2620,15 +2626,15 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	if sprite == null or not is_instance_valid(sprite):
 		sprite = Sprite3D.new()
 		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sprite.fixed_size = true  # (D209: the same small size on screen at every zoom)
-		sprite.pixel_size = 0.00028
+		sprite.fixed_size = false  # (D218: one size in the world: smaller on screen as the camera zooms out)
+		sprite.pixel_size = 0.00028 * MARKER_AT
 		sprite.no_depth_test = true
 		sprite.render_priority = 2
 		var tag := Label3D.new()
 		tag.name = "Badge"
 		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		tag.fixed_size = true
-		tag.pixel_size = 0.00055
+		tag.fixed_size = false
+		tag.pixel_size = 0.00055 * MARKER_AT
 		tag.font_size = 26
 		tag.outline_size = 9
 		tag.modulate = Color(1, 0.95, 0.9)
@@ -2645,7 +2651,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		return
 	var as_line: bool = line_only or Icons.is_line(icon_id)
 	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
-	sprite.pixel_size = 0.00028 if as_line else 0.0001  # (the full art is 256 px, the line icons 128; smaller: D106, D209)
+	sprite.pixel_size = (0.00028 if as_line else 0.0001) * MARKER_AT  # (the full art is 256 px, the line icons 128; smaller: D106, D209)
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge

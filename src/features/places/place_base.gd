@@ -323,6 +323,8 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	glow_points[model] = glows
+	if scene.resource_path.get_file().contains("bridge"):
+		bank_bridge(model)  # (D218: its ends meet the land)
 	return glows
 
 
@@ -718,3 +720,79 @@ static func _height_in(a: Vector3, b: Vector3, c: Vector3, x: float, z: float) -
 	if l1 < -0.05 or l2 < -0.05 or l3 < -0.05:
 		return null
 	return l1 * a.y + l2 * b.y + l3 * c.y
+
+
+# --- D218: bridges meet the land ----------------------------------------------------------------------------------
+## The owner: "fix the land at the bridge's two ends: make it look connected, like a real bridge". At each end of a
+## bridge whose deck stands above the land there, the bank is built up: the land itself rises to the deck's end along a
+## strip as wide as the bridge and a few metres long, easing back into the ground round it (WorldTerrain.banks), so
+## grass and paths run right up onto the bridge. The land is redrawn once after the bridges are in.
+const BANK_LENGTH: float = 3.0
+var _land_dirty: bool = false
+
+
+func bank_bridge(model: Node3D) -> void:
+	if model == null or terrain == null:
+		return
+	var inv: Transform3D = model.global_transform.affine_inverse()
+	var box := AABB()
+	var first := true
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null or mi.name == "Contact":
+			continue
+		var b: AABB = inv * mi.global_transform * mi.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if first:
+		return
+	decks_changed()
+	var half_width: float = box.size.z * 0.5 + 0.3
+	for sx: float in [-1.0, 1.0]:
+		# where the deck really ends (the model's box also holds its end stones and piers): walk out from the middle
+		# while there is deck above the land
+		var centre := Vector3(box.get_center().x, 0.0, box.get_center().z)
+		var last: float = -1.0
+		var deck: float = 0.0
+		var d: float = 0.0
+		while d <= box.size.x * 0.5 + 0.5:
+			var p: Vector3 = model.global_transform * (centre + Vector3(sx * d, 0, 0))
+			var h: float = _deck_at(p.x, p.z)
+			if h - terrain.height_without_banks(p.x, p.z) > 0.06:
+				last = d
+				deck = h
+			elif last >= 0.0 and d - last > 0.6:
+				break
+			d += 0.25
+		if last < 0.0:
+			continue
+		var end_world: Vector3 = model.global_transform * (centre + Vector3(sx * last, 0, 0))
+		var key: String = "%d:%d:%d" % [roundi(model.global_position.x * 10.0), roundi(model.global_position.z * 10.0), int(sx)]
+		terrain.banks.erase(key)
+		_land_dirty = true
+		if deck - terrain.height_without_banks(end_world.x, end_world.z) < 0.08:
+			continue  # (already on the land)
+		var out_dir: Vector3 = (model.global_transform.basis * Vector3(sx, 0, 0)).normalized()
+		var a := Vector2(end_world.x, end_world.z) - Vector2(out_dir.x, out_dir.z) * 0.4
+		var b := Vector2(end_world.x, end_world.z) + Vector2(out_dir.x, out_dir.z) * BANK_LENGTH
+		terrain.banks[key] = [a, b, half_width, deck - 0.04]
+	if _land_dirty:
+		decks_changed()
+		_redraw_land.call_deferred()
+
+
+## The deck's own height at (x, z) (a bridge's, pier's or boardwalk's walkable top), -INF where there is none.
+func _deck_at(x: float, z: float) -> float:
+	if _decks_dirty:
+		_build_decks()
+	var deck: Variant = _decks.get(Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL)))
+	return float(deck) if deck != null else -INF
+
+
+func _redraw_land() -> void:
+	if not _land_dirty:
+		return
+	_land_dirty = false
+	var land := get_node_or_null("Terrain") as MeshInstance3D
+	if land != null and terrain != null:
+		land.mesh = terrain.build_mesh()

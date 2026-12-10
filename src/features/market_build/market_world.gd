@@ -161,6 +161,8 @@ func _spawn(p: Dictionary) -> void:
 		market.decks_changed()  # (D211)
 		market.glow_points[model] = ToonMaterials.apply(model)  # (where the lantern light pool goes: RichLight)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
+		if d.bridge:
+			market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
 	if not bp and (d.category == BuildPieceData.Category.DECORATION or d.category == BuildPieceData.Category.SERVICE):
 		var piece := PlacePiece.new()  # (atmosphere and benches: the market's pieces list)

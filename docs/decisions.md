@@ -3084,3 +3084,21 @@ The owner, on who the pharmacy's doctor is: "it is the sensei" (Midori-sensei, `
 - **Only one of her:** she is counted as present, so she doesn't also stroll with the townsfolk or come shopping as a
   customer while she is at work (`MarketVisitors._shopping`). She keeps her customer story.
 - `docs/cast.md` notes her as the town's doctor.
+
+## D218 — Bridges stand on built-up banks; markers are a size in the world (10 Dec)
+
+- **Bridge ends** (the owner: "fix the land at the bridge's two ends, make it look connected like a real bridge"):
+  - At each end of a bridge whose deck stands above the land, the bank is built up in the land itself
+    (`WorldTerrain.banks`, from `PlaceBase.bank_bridge`). The land rises to the deck's end height along a strip as
+    wide as the bridge and 3 m long, then eases back into the ground over 3.2 m. Grass and paths run up onto the
+    bridge; the land is redrawn once after.
+  - The deck's real end is found by walking out from the middle while there is deck above the land as made. The
+    bridge's box is not used, since it includes the end stones and piers. Each bank is keyed by its bridge, so
+    rebuilding never adds up.
+  - Works for the market's bridges, placed or built, and the farm's. A first try with stone-walled slabs looked like
+    concrete and was dropped.
+- **Markers and signs** (the owner: "the text and icons are a fixed size when zooming; make them one size: smaller
+  when zoomed out"; D209 had made them fixed): the markers over fields and buildings, their red badges, the boat's
+  order sign, the land-rent signs and the build overlay's plot prices are now a size in the world. That is the size
+  they had on screen at the usual camera distance (`GamePlay.MARKER_AT`, 36.8 m), so they shrink as the camera zooms
+  out. The tutorial's pointer stays fixed so it is never lost.

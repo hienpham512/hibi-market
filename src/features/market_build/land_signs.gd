@@ -75,8 +75,8 @@ func _write(board: Node3D, id: String) -> void:
 	tag.name = "WordsTag"
 	tag.text = tr("Land for rent") + " · " + tr(String(NAMES.get(id, id)))
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.fixed_size = true
-	tag.pixel_size = 0.0008
+	tag.fixed_size = false  # (D218: one size in the world)
+	tag.pixel_size = 0.0008 * GamePlay.MARKER_AT
 	tag.font_size = 26
 	tag.outline_size = 8
 	tag.modulate = Color("ffe2a0")

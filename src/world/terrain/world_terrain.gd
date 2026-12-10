@@ -31,6 +31,10 @@ const SHORE: float = -1.0       # just under the water: the land at a lake's edg
 @export var seed: int = 7
 
 var _noise: FastNoiseLite
+## D218: banks built up at bridge ends (PlaceBase.bank_bridge): key -> [from (Vector2), to (Vector2), half width,
+## height]. The land rises to the height along the strip and eases back into the ground over BANK_EASE metres.
+var banks: Dictionary = {}
+const BANK_EASE: float = 3.2
 
 
 func _noise_at(x: float, z: float) -> float:
@@ -53,6 +57,15 @@ func flatness(x: float, z: float) -> float:
 
 
 ## The land's height at (x, z).
+## The land as made, without the banks built up at bridge ends (D218).
+func height_without_banks(x: float, z: float) -> float:
+	var kept: Dictionary = banks
+	banks = {}
+	var h: float = height(x, z)
+	banks = kept
+	return h
+
+
 func height(x: float, z: float) -> float:
 	var h: float = (_noise_at(x, z) * 0.5 + 0.5) * hills
 	for m: Vector4 in mountains:
@@ -88,6 +101,12 @@ func height(x: float, z: float) -> float:
 	if carve < INF:
 		var keep: float = flat * 0.0
 		h = lerpf(minf(h, carve), h, keep)
+	for key: Variant in banks:
+		var bk: Array = banks[key]
+		var d: float = _distance_to_line(Vector2(x, z), PackedVector2Array([bk[0], bk[1]]))
+		var hw: float = float(bk[2])
+		if d < hw + BANK_EASE and h < float(bk[3]):
+			h = lerpf(h, float(bk[3]), 1.0 - smoothstep(hw, hw + BANK_EASE, d))
 	return h
 
 
