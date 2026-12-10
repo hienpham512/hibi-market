@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_CN\n"
 
-msgid "%+d against the last market"
-msgstr "比上次市集%+d"
+msgid "%+d against the day before"
+msgstr "比前一天 %+d"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "手里有 %d 包%s种子：在空地上移动即可播种。"
@@ -1977,8 +1977,8 @@ msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 msgid "Nothing is finished yet"
 msgstr "还没有完成的"
 
-msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
-msgstr "还没摆出任何东西：点一下摊位选择要卖的东西，或者用「和上次一样」。"
+msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
+msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
 
 msgid "Nothing put out"
 msgstr "还没摆东西"
@@ -2211,8 +2211,8 @@ msgstr "阿狸吉"
 msgid "Pottery stall"
 msgstr "陶器摊"
 
-msgid "Profit of the market day"
-msgstr "本次市集利润"
+msgid "Profit of the day"
+msgstr "当天利润"
 
 msgid "Prosperous"
 msgstr "繁荣的"
@@ -2235,8 +2235,8 @@ msgstr "少摆一些（减到 0 就撤下）"
 msgid "Put out more (up to %d)"
 msgstr "多摆一些（最多 %d 个）"
 
-msgid "Put out what this place had at the last market, as far as the storehouse allows."
-msgstr "按上次市集的样子摆货，仓库里有多少摆多少。"
+msgid "Put out what this place had yesterday, as far as the storehouse allows."
+msgstr "按仓库里的存货，摆出这家店昨天卖的东西。"
 
 msgid "Queue"
 msgstr "排队"
@@ -2397,8 +2397,8 @@ msgstr "销售"
 msgid "Salt-grilled sea bream"
 msgstr "盐烤鲷鱼"
 
-msgid "Same as last market"
-msgstr "和上次一样"
+msgid "Same as yesterday"
+msgstr "和昨天一样"
 
 msgid "Sanzo"
 msgstr "三藏"
@@ -2907,17 +2907,11 @@ msgstr "市集日夜开放。第一天的报告会在午夜送到。"
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "开市了！顾客会来排队24分钟。"
 
-msgid "The market was open %d min · money in and out since the last report"
-msgstr "市集营业%d分钟・自上次报告以来的收支"
-
 msgid "The merchant boat"
 msgstr "商船"
 
 msgid "The merchant ship waits in port with crate orders"
 msgstr "商船在港口等着木箱订单"
-
-msgid "The next market"
-msgstr "下次市集"
 
 msgid "The old bridge"
 msgstr "旧桥"
@@ -2978,6 +2972,9 @@ msgstr "鱼笼正在装鱼：还剩 %s。"
 
 msgid "The whole book"
 msgstr "整本图鉴"
+
+msgid "The whole day, midnight to midnight: money in and out"
+msgstr "一整天，从午夜到午夜：收入与支出"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工坊队列已满：先领取或升级。"

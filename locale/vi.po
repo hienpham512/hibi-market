@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi\n"
 
-msgid "%+d against the last market"
-msgstr "%+d so với phiên chợ trước"
+msgid "%+d against the day before"
+msgstr "%+d so với hôm trước"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "Đang cầm %d gói hạt %s: rê qua ô đất trống để gieo."
@@ -1977,8 +1977,8 @@ msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông 
 msgid "Nothing is finished yet"
 msgstr "Chưa có gì xong"
 
-msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
-msgstr "Chưa bày gì cả: chạm vào một sạp và chọn hàng để bán, hoặc dùng Như phiên chợ trước."
+msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
+msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
 msgid "Nothing put out"
 msgstr "Chưa bày gì"
@@ -2211,8 +2211,8 @@ msgstr "Ponkichi"
 msgid "Pottery stall"
 msgstr "Sạp gốm"
 
-msgid "Profit of the market day"
-msgstr "Lãi của phiên chợ"
+msgid "Profit of the day"
+msgstr "Lợi nhuận trong ngày"
 
 msgid "Prosperous"
 msgstr "thịnh vượng"
@@ -2235,8 +2235,8 @@ msgstr "Bày ít hơn (về 0 thì cất khỏi kệ)"
 msgid "Put out more (up to %d)"
 msgstr "Bày nhiều hơn (tối đa %d)"
 
-msgid "Put out what this place had at the last market, as far as the storehouse allows."
-msgstr "Bày như phiên chợ trước, trong chừng mực kho còn hàng."
+msgid "Put out what this place had yesterday, as far as the storehouse allows."
+msgstr "Bày ra những gì nơi này có hôm qua, trong phạm vi kho cho phép."
 
 msgid "Queue"
 msgstr "Hàng chờ"
@@ -2397,8 +2397,8 @@ msgstr "Doanh thu"
 msgid "Salt-grilled sea bream"
 msgstr "Cá tráp nướng muối"
 
-msgid "Same as last market"
-msgstr "Như phiên chợ trước"
+msgid "Same as yesterday"
+msgstr "Giống hôm qua"
 
 msgid "Sanzo"
 msgstr "Sanzo"
@@ -2907,17 +2907,11 @@ msgstr "Chợ mở cả ngày lẫn đêm. Báo cáo ngày đầu tiên sẽ có
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Chợ đã mở! Khách sẽ đến xếp hàng trong 24 phút."
 
-msgid "The market was open %d min · money in and out since the last report"
-msgstr "Chợ mở %d phút · thu chi từ báo cáo trước"
-
 msgid "The merchant boat"
 msgstr "Thuyền buôn"
 
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
-
-msgid "The next market"
-msgstr "Phiên chợ tới"
 
 msgid "The old bridge"
 msgstr "Cây cầu cũ"
@@ -2978,6 +2972,9 @@ msgstr "Lờ đang đầy dần: còn %s."
 
 msgid "The whole book"
 msgstr "Cả cuốn sổ"
+
+msgid "The whole day, midnight to midnight: money in and out"
+msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền ra"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."

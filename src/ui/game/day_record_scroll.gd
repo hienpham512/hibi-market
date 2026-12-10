@@ -114,7 +114,7 @@ func _contents() -> Control:
 	var head: Label = UiStyle.title(tr("Market day %d report") % day_number + ("  ·  市の報告" if GameLanguage.current() == "ja" else ""), 18)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
-	var since: Label = UiStyle.label(tr("The market was open %d min · money in and out since the last report") % int(record.get("open_minutes", 0)), 9, UiStyle.MUTED)
+	var since: Label = UiStyle.label(tr("The whole day, midnight to midnight: money in and out"), 9, UiStyle.MUTED)
 	since.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	since.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(since)
@@ -136,14 +136,14 @@ func _contents() -> Control:
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	line.add_theme_constant_override(&"separation", 14)
 	left.add_child(line)
-	line.add_child(UiStyle.label(tr("Profit of the market day"), 12, UiPanel.TEXT))
+	line.add_child(UiStyle.label(tr("Profit of the day"), 12, UiPanel.TEXT))
 	var profit_text: String = "%+d" % profit + Money.t("銭")
 	var p: Label = UiStyle.title(profit_text, 22, UP if profit >= 0 else DOWN)
 	p.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	line.add_child(p)
 	if not yesterday.is_empty():
 		var diff: int = profit - DayRecord.profit(yesterday)
-		var d: Label = UiStyle.label(tr("%+d against the last market") % diff, 10, UP if diff >= 0 else DOWN)
+		var d: Label = UiStyle.label(tr("%+d against the day before") % diff, 10, UP if diff >= 0 else DOWN)
 		d.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		line.add_child(d)
 	if highlight != null:
@@ -247,7 +247,7 @@ func _places() -> Control:
 func _next() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 4)
-	col.add_child(UiStyle.title(tr("The next market"), 13, GOLD))
+	col.add_child(UiStyle.title(tr("Tomorrow"), 13, GOLD))
 	var grid := GridContainer.new()
 	grid.columns = 1 if not week.is_empty() else 2
 	grid.add_theme_constant_override(&"h_separation", 28)

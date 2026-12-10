@@ -3464,3 +3464,21 @@ the clock ran past midnight:
   40 ms (load average 5–8 with Cursor, a virtual machine and the editor open). The median stays 11–14 ms.
   - Stutter is to be judged on a quiet Mac, or on the Windows PC.
   - D237's and D239's gains were measured, but the absolute numbers swing with the load.
+
+## D241 — Staff play-tested; the report speaks of days, not market sessions (10 Dec)
+
+- **Play-tested, in a window, across midnight:** a vegetable stall with a small setup (3 daikon, 3 cabbage), Okane
+  hired and assigned to it, Geta hired, and Fumi's order taken by hand with its goods in the storehouse.
+  - Geta delivered the order within ~15 s.
+  - Okane kept the shelf topped up to the setup from the storehouse while the stall sold every few seconds.
+  - At midnight the wages were paid (25 + 14 = 39 coins), shown in the report's spending (with the hiring) and in
+    the toast.
+  - Nothing to fix.
+- **Wording (v5: the market never closes):**
+  - "The next market" → "Tomorrow";
+  - "Profit of the market day" → "Profit of the day";
+  - "against the last market" → "against the day before";
+  - "The market was open 24 min · since the last report" → "The whole day, midnight to midnight: money in and out";
+  - the stall's "Same as last market" → "Same as yesterday".
+  - All 9 languages filled. The v4 session code (open/close market, "Dawn: the market day is over") no longer runs,
+    and its texts were left as they are.

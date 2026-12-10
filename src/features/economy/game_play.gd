@@ -2232,8 +2232,8 @@ func _fill_stall_stock(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	head.add_child(spacer)
 	var last: Array = MarketRules.last_setup(game, store)
 	if plan.is_empty() and not last.is_empty():
-		var same: Button = UiStyle.button(tr("Same as last market"), 12)
-		same.tooltip_text = tr("Put out what this place had at the last market, as far as the storehouse allows.")
+		var same: Button = UiStyle.button(tr("Same as yesterday"), 12)
+		same.tooltip_text = tr("Put out what this place had yesterday, as far as the storehouse allows.")
 		same.pressed.connect(func() -> void: _set_plan(slot, last))
 		head.add_child(same)
 	var fill: Button = UiStyle.button(tr("Fill shelf"), 12)
@@ -3583,7 +3583,7 @@ func open_market() -> bool:
 		hud.toast(tr("Build a stall first: customers buy from stalls, stores and restaurants."))
 		return false
 	if market != null and market.layout != null and _nothing_to_sell(market):  # (set up a stall first: D111)
-		hud.toast(tr("Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."))
+		hud.toast(tr("Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."))
 		for slot: BuildingSlot in market.layout.buildings:
 			if slot.in_menu:
 				if places.current != &"market":

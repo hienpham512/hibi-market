@@ -6,8 +6,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
-msgid "%+d against the last market"
-msgstr "%+d respecto al último mercado"
+msgid "%+d against the day before"
+msgstr "%+d respecto al día anterior"
 
 msgid "%d %s seeds in hand: move over empty plots to plant."
 msgstr "%d semillas de %s en la mano: pasa sobre parcelas vacías para plantar."
@@ -1977,8 +1977,8 @@ msgstr "Nada para este lugar en el almacén: cultiva o prepara algo en la granja
 msgid "Nothing is finished yet"
 msgstr "Todavía no hay nada listo"
 
-msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as last market."
-msgstr "Aún no hay nada expuesto: toca un puesto y elige qué vender, o usa Igual que el último mercado."
+msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
+msgstr "Todavía no hay nada a la venta: toca un puesto y elige qué vender, o usa Igual que ayer."
 
 msgid "Nothing put out"
 msgstr "Nada expuesto"
@@ -2211,8 +2211,8 @@ msgstr "Ponkichi"
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
 
-msgid "Profit of the market day"
-msgstr "Beneficio del día de mercado"
+msgid "Profit of the day"
+msgstr "Ganancia del día"
 
 msgid "Prosperous"
 msgstr "próspero"
@@ -2235,8 +2235,8 @@ msgstr "Exponer menos (en 0 sale del estante)"
 msgid "Put out more (up to %d)"
 msgstr "Exponer más (hasta %d)"
 
-msgid "Put out what this place had at the last market, as far as the storehouse allows."
-msgstr "Expone lo que este lugar tenía en el último mercado, hasta donde alcance el almacén."
+msgid "Put out what this place had yesterday, as far as the storehouse allows."
+msgstr "Coloca lo que este lugar tenía ayer, hasta donde alcance el almacén."
 
 msgid "Queue"
 msgstr "Cola"
@@ -2397,8 +2397,8 @@ msgstr "Ventas"
 msgid "Salt-grilled sea bream"
 msgstr "Besugo a la sal"
 
-msgid "Same as last market"
-msgstr "Igual que el último mercado"
+msgid "Same as yesterday"
+msgstr "Igual que ayer"
 
 msgid "Sanzo"
 msgstr "Sanzo"
@@ -2907,17 +2907,11 @@ msgstr "El mercado abre día y noche. El primer informe llega a medianoche."
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "¡El mercado está abierto! Los clientes vienen y hacen cola durante 24 minutos."
 
-msgid "The market was open %d min · money in and out since the last report"
-msgstr "Mercado abierto %d min · ingresos y gastos desde el último informe"
-
 msgid "The merchant boat"
 msgstr "El barco mercante"
 
 msgid "The merchant ship waits in port with crate orders"
 msgstr "El barco mercante espera en el puerto con pedidos de cajas"
-
-msgid "The next market"
-msgstr "El próximo mercado"
 
 msgid "The old bridge"
 msgstr "El puente viejo"
@@ -2978,6 +2972,9 @@ msgstr "La nasa se está llenando: faltan %s."
 
 msgid "The whole book"
 msgstr "El libro entero"
+
+msgid "The whole day, midnight to midnight: money in and out"
+msgstr "Todo el día, de medianoche a medianoche: el dinero que entra y sale"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "La cola del taller está llena: recoge primero o mejóralo."
