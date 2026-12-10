@@ -188,6 +188,9 @@ geometry doesn't get in the way; the real face is added here.)
 - An import script assigns the project's toon materials and the face material, sets shadows
   (face plane off), builds the AnimationLibrary, and checks budgets (tris, bones, texture size) and fails loudly.
 - `MarketCharacter` (`src/world/characters/`) reads the character data and drives the face atlas.
+- **Textures are imported at 512 px** (D238): every `.png.import` in `assets/models/characters/<id>/` sets
+  `process/size_limit=512`. Paint and export at 1024, which stays in `art_source/` and the `.png`; the game uses 512.
+  `test_character_textures_import_at_512` fails for a new character until its imports are set.
 - LOD: lower-poly mesh or fewer animated bones at far zoom; animation paused off screen.
 - A test per character: loads, has the required animations, within budget, face parameter works.
 

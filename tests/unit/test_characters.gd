@@ -209,3 +209,19 @@ func test_body_base_wears_old_japanese_outfits() -> void:
 	for node: Node in character.model.find_children("Body_*", "MeshInstance3D", true, false):
 		assert_true((node as MeshInstance3D).visible, "undressed, the whole body shows")
 	character.free()
+
+
+## D238: every character picture is imported at most 512 px (process/size_limit), so a new or re-exported character
+## doesn't come back at 1024 (four times the memory, slower to load).
+func test_character_textures_import_at_512() -> void:
+	var root := "res://assets/models/characters"
+	var checked: int = 0
+	for folder: String in DirAccess.get_directories_at(root):
+		for file: String in DirAccess.get_files_at(root.path_join(folder)):
+			if not file.ends_with(".png.import"):
+				continue
+			var config := ConfigFile.new()
+			assert_eq(config.load(root.path_join(folder).path_join(file)), OK, "reads %s" % file)
+			assert_eq(int(config.get_value("params", "process/size_limit", 0)), 512, "%s/%s imports at 512 px" % [folder, file])
+			checked += 1
+	assert_true(checked > 0, "found the characters' pictures")

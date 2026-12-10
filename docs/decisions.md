@@ -3399,3 +3399,23 @@ Following the owner's "the game is laggy" (D215 raised the frame rate). About 1�
     reimporting ~260 textures in the owner's character folders. Left for the owner to decide.
 - **Result** (40 s of panning, market then farm, the place switch left out): stalls over 40 ms went from 12 to 2–4,
   and the worst from 139 ms to ~61 ms. Median 11 ms, p99 ~22 ms.
+
+## D238 — Character textures imported at 512 px (10 Dec)
+
+The owner: "yes, shrink the textures to 512" (asked after D237).
+- **The change:** all 243 character pictures in `assets/models/characters/*/` (body colour, face, the Character
+  Studio faces) now import with `process/size_limit=512`. The source PNGs, the `.glb` files and `art_source/` stay
+  full size; only the imported textures are smaller.
+- **Measured** with the real character files, all 86 characters loaded:
+  - video memory 463 MB → 118 MB;
+  - a character's load 17 ms → 9 ms (median).
+  - A close-up at the nearest zoom still shows clean faces, eyes, patterns and the kitsune's mask.
+  - At Medium the game already shrank them to 512 after loading (D215), so Medium looks the same. High loses its
+    1024 characters.
+- **Kept:** `test_character_textures_import_at_512` fails for any character picture not set to 512 (a new character,
+  or a re-export with fresh .import files). The rule is in `docs/asset-pipeline.md` section 8.
+- **A correction to D237:** the test copy's character folders were stale (they were left out of the sync). Its
+  textures were packed in the models, uncompressed, which inflated D237's memory figure (~920 MB). The sync now
+  includes them for this test. With the real files, some 40–90 ms frames remain while panning. They come with no new
+  objects or scripts: rendering stalls that vary a lot between runs while the Mac is busy (load average ~6.8 with
+  the editor open). Not chased further.
