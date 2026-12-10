@@ -2743,3 +2743,16 @@ to all the rest of characters".
   - The lantern, umbrella, cloth and kodama spirits are skipped (their whole body follows the hips).
   - Kenta's and Genzo's head joints are back under the chin, and the owner's other joint moves are kept.
 - Backups: `art_source/characters/<id>/work/*.before_auto_*.glb`.
+
+## D198 — Face parts in the Character Studio (10 Dec)
+
+The owner, 10 Dec: "I should be able to adjust the position of the face parts like eyes, eyebrows, mouth, add
+missing parts, options to select instead of drawing… also adjust the size". The Face tab has a Parts section
+(`FaceParts`).
+- **Pick a part:** Eyes (white, iris, lid, closed, happy and sleepy eyes together), Brows, Mouth (every mouth shape),
+  Nose or Blush.
+- **Sliders:** Up/down, Spacing (eyes, brows and blush, mirrored), Size, Width and Height. Every move starts again
+  from the part as it was, so it never blurs.
+- **Styles:** a grid of every different drawing of that part in the cast. A click puts it on this face (eyes bring
+  their eye-position flag), which also adds a missing part. None removes it.
+- Drawing by hand stays below, for touch-ups. Undo covers everything.

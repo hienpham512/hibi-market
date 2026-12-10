@@ -103,3 +103,31 @@ func test_graphics_levels() -> void:
 	assert_near(viewport.scaling_3d_scale, 1.0, 0.001)
 	viewport.free()
 	GraphicsQuality.settings_path = DeviceSettings.DEFAULT_PATH
+
+
+func test_face_part_moves_spaces_and_sizes_from_its_snapshot() -> void:
+	var atlas := Image.create_empty(1024, 1024, false, Image.FORMAT_RGBA8)
+	var brows: Rect2i = FaceParts.cell_rect(atlas, 4)
+	atlas.fill_rect(Rect2i(brows.position + Vector2i(60, 100), Vector2i(20, 10)), Color.BLACK)  # (the right brow)
+	atlas.fill_rect(Rect2i(brows.position + Vector2i(176, 100), Vector2i(20, 10)), Color.BLACK)  # (the left brow)
+	var shots: Dictionary = FaceParts.snapshot(atlas, "Brows")
+	FaceParts.place(atlas, "Brows", shots, 0.1, 0.05, 1.0)
+	var used: Rect2i = atlas.get_region(brows).get_used_rect()
+	assert_near(float(used.position.y), 100.0 - 25.6, 1.5, "moved up a tenth of the cell")
+	assert_near(float(used.position.x), 60.0 - 12.8, 1.5, "and spaced apart")
+	FaceParts.place(atlas, "Brows", shots, 0.0, 0.0, 1.0)
+	assert_eq(atlas.get_region(brows).get_used_rect(), Rect2i(60, 100, 136, 10), "back from the snapshot, never drifting")
+	FaceParts.place(atlas, "Brows", shots, 0.0, 0.0, 1.5)
+	assert_near(float(atlas.get_region(brows).get_used_rect().size.y), 15.0, 1.0, "bigger")
+
+
+func test_face_part_copy_and_clear() -> void:
+	var atlas := Image.create_empty(1024, 1024, false, Image.FORMAT_RGBA8)
+	var other := Image.create_empty(1024, 1024, false, Image.FORMAT_RGBA8)
+	other.fill_rect(FaceParts.cell_rect(other, 10), Color.RED)
+	assert_false(FaceParts.has_part(atlas, "Nose"))
+	FaceParts.copy_part(atlas, other, "Nose")
+	assert_true(FaceParts.has_part(atlas, "Nose"), "a missing part added")
+	assert_eq(FaceParts.key(atlas, "Nose"), FaceParts.key(other, "Nose"))
+	FaceParts.clear_part(atlas, "Nose")
+	assert_false(FaceParts.has_part(atlas, "Nose"))

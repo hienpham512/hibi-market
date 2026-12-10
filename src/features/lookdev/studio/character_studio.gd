@@ -45,6 +45,15 @@ var _wide_eyes: CheckBox
 var _colour_button: ColorPickerButton
 var _tool_buttons: Array[Button] = []
 var _face_dirty: bool = false
+# face parts (D198): move, space and size a part, or pick another character's
+var _part: String = "Eyes"
+var _part_pick: OptionButton
+var _part_shots: Dictionary = {}  # (the part's cells when the sliders started moving it)
+var _part_sliders: Array[HSlider] = []  # (up, spacing, size, width, height)
+var _spacing_row: Control
+var _style_grid: GridContainer
+var _style_note: Label
+var _atlas_cache: Dictionary = {}  # id -> Image (every character's face, for the styles)
 
 # animation
 var fix: CharacterAnimationFix
@@ -245,14 +254,18 @@ func _build_face_tab() -> Control:
 	_cell_pick.item_selected.connect(_choose_cell)
 	box.add_child(_row("Layer", _cell_pick, 50))
 	_canvas = FaceCanvas.new()
-	_canvas.custom_minimum_size = Vector2(340, 340)
+	_canvas.custom_minimum_size = Vector2(260, 260)
 	_canvas.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_canvas.stroke_started.connect(_push_undo)
+	_canvas.stroke_started.connect(func() -> void:
+		_settle_part()
+		_push_undo())
 	_canvas.painted.connect(func() -> void:
 		_face_dirty = true
 		_preview_face())
 	_canvas.colour_picked.connect(func(c: Color) -> void: _colour_button.color = c)
 	box.add_child(_canvas)
+	_build_parts(box)
+	box.add_child(_heading("Draw by hand"))
 	var tools := _flow()
 	for entry: Array in [["Brush", FaceCanvas.Tool.BRUSH], ["Eraser", FaceCanvas.Tool.ERASER], ["Pick colour", FaceCanvas.Tool.PICKER]]:
 		var t: FaceCanvas.Tool = entry[1]
@@ -322,6 +335,130 @@ func _build_face_tab() -> Control:
 	return parts[0]
 
 
+func _build_parts(box: VBoxContainer) -> void:
+	box.add_child(_heading("Parts"))
+	_part_pick = OptionButton.new()
+	for n: String in FaceParts.NAMES:
+		_part_pick.add_item(n)
+	_part_pick.item_selected.connect(func(i: int) -> void: _choose_part(FaceParts.NAMES[i]))
+	box.add_child(_row("Part", _part_pick, 50))
+	var entries: Array = [["Up / down", -0.2, 0.2, 0.005, 0.0], ["Spacing", -0.12, 0.12, 0.004, 0.0], ["Size", 0.5, 1.6, 0.02, 1.0],
+		["Width", 0.5, 1.6, 0.02, 1.0], ["Height", 0.5, 1.6, 0.02, 1.0]]
+	for e: Array in entries:
+		var sl: HSlider = _slider(e[1], e[2], e[3], e[4])
+		_part_sliders.append(sl)
+		var row: HBoxContainer = _slider_row(e[0], sl, func(_v: float) -> void: _move_part(), "%.2fx" if e[0] in ["Size", "Width", "Height"] else "%.2f")
+		box.add_child(row)
+		if e[0] == "Spacing":
+			_spacing_row = row
+	var buttons := _flow()
+	buttons.add_child(_small_button("Reset sliders", func() -> void:
+		if not _part_shots.is_empty():
+			_set_part_sliders(0.0, 0.0, 1.0)
+			_move_part()))
+	buttons.add_child(_small_button("None (remove this part)", func() -> void:
+		_settle_part()
+		_push_undo()
+		FaceParts.clear_part(_canvas.atlas, _part)
+		_face_changed()
+		_say("Removed the %s (Undo brings them back)." % _part.to_lower())))
+	box.add_child(buttons)
+	_style_note = UiStyle.label("", 9, UiStyle.MUTED)
+	_style_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_style_note)
+	_style_grid = GridContainer.new()
+	_style_grid.columns = 4
+	_style_grid.add_theme_constant_override(&"h_separation", 4)
+	_style_grid.add_theme_constant_override(&"v_separation", 4)
+	box.add_child(_style_grid)
+
+
+func _choose_part(part: String) -> void:
+	_settle_part()
+	_part = part
+	_spacing_row.visible = FaceParts.mirrored(part)
+	var first: int = FaceParts.PARTS[part][2][0]
+	_cell_pick.select(first)
+	_choose_cell(first)
+	_build_styles()
+
+
+## The sliders' move becomes part of the face (they start again from 0 for the next move).
+func _settle_part() -> void:
+	_part_shots.clear()
+	_set_part_sliders(0.0, 0.0, 1.0)
+
+
+func _set_part_sliders(up: float, spacing: float, size: float) -> void:
+	_syncing = true
+	_part_sliders[0].value = up
+	_part_sliders[1].value = spacing
+	_part_sliders[2].value = size
+	_part_sliders[3].value = 1.0
+	_part_sliders[4].value = 1.0
+	_syncing = false
+
+
+func _move_part() -> void:
+	if _syncing or _canvas.atlas == null:
+		return
+	if _part_shots.is_empty():
+		_push_undo()
+		_part_shots = FaceParts.snapshot(_canvas.atlas, _part)
+	FaceParts.place(_canvas.atlas, _part, _part_shots, _part_sliders[0].value, _part_sliders[1].value, _part_sliders[2].value,
+		_part_sliders[3].value, _part_sliders[4].value)
+	_face_changed()
+
+
+## Every different drawing of the part in the cast, as buttons: a click puts it on this face.
+func _build_styles() -> void:
+	for child: Node in _style_grid.get_children():
+		child.queue_free()
+	if selected == null:
+		return
+	var seen: Dictionary = {}
+	var shown: int = 0
+	for data: CastCharacterData in cast:
+		var id: String = String(data.id)
+		if not _atlas_cache.has(id):
+			var path: String = ProjectSettings.globalize_path(CharacterFixes.face_path(id))
+			var img: Image = Image.load_from_file(path) if FileAccess.file_exists(path) else null
+			if img != null:
+				img.convert(Image.FORMAT_RGBA8)
+				if img.get_width() != 1024:
+					img.resize(1024, 1024)
+			_atlas_cache[id] = img
+		var atlas: Image = _atlas_cache[id]
+		if atlas == null or not FaceParts.has_part(atlas, _part):
+			continue
+		var k: String = FaceParts.key(atlas, _part)
+		if seen.has(k):
+			seen[k].tooltip_text += ", " + tr(data.display_name)
+			continue
+		var b := TextureButton.new()
+		b.texture_normal = ImageTexture.create_from_image(FaceParts.thumbnail(atlas, _part, _canvas.skin, 80))
+		b.tooltip_text = "From " + tr(data.display_name)
+		b.custom_minimum_size = Vector2(80, 80)
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		var from: Image = atlas
+		var from_name: String = tr(data.display_name)
+		b.pressed.connect(func() -> void: _use_style(from, from_name))
+		_style_grid.add_child(b)
+		seen[k] = b
+		shown += 1
+	_style_note.text = "%d %s styles in the cast. Click one to use it here (it adds the part if this face has none)." % [shown, _part.to_lower()]
+
+
+func _use_style(from: Image, from_name: String) -> void:
+	_settle_part()
+	_push_undo()
+	FaceParts.copy_part(_canvas.atlas, from, _part)
+	_load_flag_check()
+	_face_changed()
+	_say("The %s from %s (not saved yet; Undo takes it back)." % [_part.to_lower(), from_name])
+
+
 func _choose_cell(i: int) -> void:
 	_canvas.cell = i
 	_canvas.queue_redraw()
@@ -349,6 +486,11 @@ func _load_face() -> void:
 			_copy_from.add_item("%s  (%s)" % [tr(data.display_name), String(data.id)])
 			_copy_from.set_item_metadata(_copy_from.item_count - 1, String(data.id))
 	_choose_cell(_canvas.cell)
+	_part_shots.clear()
+	if _style_grid != null:
+		_set_part_sliders(0.0, 0.0, 1.0)
+		_spacing_row.visible = FaceParts.mirrored(_part)
+		_build_styles()
 	_face_dirty = false
 
 
@@ -361,6 +503,8 @@ func _push_undo() -> void:
 func _undo_face() -> void:
 	if _undo.is_empty():
 		return
+	_part_shots.clear()
+	_set_part_sliders(0.0, 0.0, 1.0)
 	_canvas.setup(_undo.pop_back())
 	_face_changed()
 
@@ -392,6 +536,7 @@ func _set_wide_eyes(on: bool) -> void:
 
 
 func _copy_face(whole: bool) -> void:
+	_settle_part()
 	var from_id: String = str(_copy_from.get_item_metadata(_copy_from.selected)) if _copy_from.selected >= 0 else ""
 	var path: String = ProjectSettings.globalize_path(CharacterFixes.face_path(from_id))
 	if from_id.is_empty() or not FileAccess.file_exists(path):
@@ -427,7 +572,9 @@ func _save_face() -> void:
 	var path: String = ProjectSettings.globalize_path(CharacterFixes.face_path(id))
 	if FileAccess.file_exists(path):
 		DirAccess.copy_absolute(path, _backup_folder(id).path_join("face_%s.before_%s.png" % [id, _stamp()]))
+	_settle_part()
 	var err: Error = _canvas.atlas.save_png(path)
+	_atlas_cache[id] = _canvas.atlas.duplicate()
 	_face_dirty = err != OK
 	_say("Saved %s's face (the old one is in art_source/characters/%s/work)." % [id, id] if err == OK else "Could not save: %s" % error_string(err))
 
@@ -626,8 +773,8 @@ func _build_rig_tab() -> Control:
 	_weights_pick.add_item("Keep the skin weights (move joints only)")
 	box.add_child(_weights_pick)
 	_hair_locks = CheckBox.new()
-	_hair_locks.text = "Long hair over the chest follows the chest (braids, long locks)"
-	_hair_locks.tooltip_text = "Hair-coloured parts hanging below the neck over the body move with the chest, not the arms"
+	_hair_locks.text = "Long hair follows the body, not the arms (front and back: braids, long locks)"
+	_hair_locks.tooltip_text = "Hair-coloured parts hanging below the neck, in front or down the back, move with the chest, not the arms"
 	box.add_child(_hair_locks)
 	var go := _flow()
 	var apply: Button = _small_button("Apply: re-rig in Blender", _rerig)
@@ -1015,6 +1162,12 @@ func _demo(folder: String) -> void:
 			_cell_pick.select(4)
 			_choose_cell(4)
 			set_view(VIEW_FACE)],
+		["parts", func() -> void:
+			_tabs.current_tab = Workshop.FACE
+			_part_pick.select(0)
+			_choose_part("Eyes")
+			_part_sliders[1].value = 0.04
+			_part_sliders[2].value = 1.15],
 		["animation", func() -> void:
 			_tabs.current_tab = Workshop.ANIMATION
 			play_animation(&"walk")
