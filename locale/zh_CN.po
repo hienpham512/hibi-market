@@ -2367,8 +2367,8 @@ msgstr "容量：%d / %d。木头、竹子和石头来自农场边缘的采集�
 msgid "Rope"
 msgstr "绳子"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "跑腿：更快交付店员的订单。"
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "跑腿：货备齐后帮你送订单。"
 
 msgid "Rush hour"
 msgstr "高峰时段"
@@ -2988,8 +2988,8 @@ msgstr "就用这个名字"
 msgid "This land is yours."
 msgstr "这块地是你的。"
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "这家店会自己接待顾客。雇来的店员接待更快，还会补货和接单，每天午夜领工钱；在“员工”里雇用。"
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货，每天午夜领工钱；在“员工”里雇用。订单由你亲自接。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"

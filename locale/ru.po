@@ -2367,8 +2367,8 @@ msgstr "Место: %d из %d. Дерево, бамбук и камень — �
 msgid "Rope"
 msgstr "Верёвка"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "Бегает с поручениями: быстрее доставляет заказы продавцов."
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "Бегает по поручениям: доставляет ваши заказы, как только товар готов."
 
 msgid "Rush hour"
 msgstr "Час пик"
@@ -2988,8 +2988,8 @@ msgstr "Это наше имя"
 msgid "This land is yours."
 msgstr "Эта земля ваша."
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее, пополняет товар и принимает заказы и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал»."
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее и пополняет товар и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал». Заказы принимаете вы сами."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."

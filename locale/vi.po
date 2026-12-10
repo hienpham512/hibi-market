@@ -2367,8 +2367,8 @@ msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ve
 msgid "Rope"
 msgstr "Dây thừng"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "Chạy việc vặt: giao đơn của người bán nhanh hơn."
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "Chạy việc vặt: giao đơn hàng của bạn khi hàng đã đủ."
 
 msgid "Rush hour"
 msgstr "Giờ cao điểm"
@@ -2988,8 +2988,8 @@ msgstr "Đây là tên của chúng ta"
 msgid "This land is yours."
 msgstr "Mảnh đất này là của bạn."
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn, bày thêm hàng và nhận đơn, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên."
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn và bày thêm hàng, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên. Đơn hàng do bạn tự nhận."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Trà này... người vợ quá cố của tôi pha y hệt thế này."

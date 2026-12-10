@@ -2367,8 +2367,8 @@ msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 �
 msgid "Rope"
 msgstr "밧줄"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "심부름: 판매원의 주문을 더 빨리 배달해요."
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "심부름꾼: 물건이 다 모인 주문을 대신 배달해 줘요."
 
 msgid "Rush hour"
 msgstr "붐비는 시간"
@@ -2988,8 +2988,8 @@ msgstr "이 이름으로 할래요"
 msgid "This land is yours."
 msgstr "이 땅은 당신 거예요."
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우고 주문도 받으며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요."
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요. 주문은 직접 받으세요."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."

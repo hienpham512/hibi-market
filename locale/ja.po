@@ -2367,8 +2367,8 @@ msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所�
 msgid "Rope"
 msgstr "縄"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "使い走り：売り子の注文を早く届けます。"
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "おつかい係：品物がそろった注文を届けてくれます。"
 
 msgid "Rush hour"
 msgstr "混雑時"
@@ -2988,8 +2988,8 @@ msgstr "この名前にする"
 msgid "This land is yours."
 msgstr "この土地はあなたのものです。"
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客し、品出しや注文受けもして、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。"
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客して品出しもし、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。注文を受けるのはあなたです。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"

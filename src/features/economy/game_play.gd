@@ -2149,7 +2149,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var market := p as MarketBase
 	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
 	if sellers.is_empty():
-		w.note(tr("This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."))
+		w.note(tr("This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."))
 		var b: Button = UiStyle.button(tr("Open Staff"), 11)
 		b.icon = Icons.best("person")
 		b.add_theme_constant_override(&"icon_max_width", 22)
@@ -4627,7 +4627,7 @@ func _staff_work() -> void:
 			if job.begins_with("store:"):
 				await _seller_work(String(who))
 			elif job == "errands":
-				await _deliver_staff_orders("")
+				await _run_errands(String(who))  # (D232: your orders, once their goods are ready)
 			elif farm != null and farm.layout != null:
 				await _helper_work(String(who), job, farm)
 	_staff_busy = false
@@ -4644,20 +4644,22 @@ func _staff_ask(action: StringName, payload: Dictionary, who: String) -> Backend
 	return r
 
 
+## D232 (the owner: "sellers stop taking orders: only by hand"): a seller serves and restocks; customers' orders are
+## taken by the player only. (Orders a seller took in an older save are still delivered by them.)
 func _seller_work(who: String) -> void:
-	var mine: bool = false
-	for o: Variant in game.taken:
-		mine = mine or String((o as Dictionary).get("staff", "")) == who
-	if not mine:  # (a Common or Uncommon customer's order: taken for the player)
-		for c: Variant in game.offers.keys():
-			if int(game.offers[c].get("tier", 0)) <= RarityTier.Tier.UNCOMMON:
-				var r: BackendResult = await _staff_ask(&"take_order", {"who": String(c)}, who)
-				if r.accepted:
-					var character := _character(String(c))
-					if character != null:
-						character.play_action(&"wave")
-					return
 	await _deliver_staff_orders(who)
+
+
+## D232: an errand runner delivers one of the player's taken orders whose goods are all in the storehouse.
+func _run_errands(who: String) -> void:
+	for o: Variant in game.taken.duplicate():
+		var order: Dictionary = o
+		if not OrderRules.ready_to_deliver(game, order):
+			continue
+		var r: BackendResult = await _staff_ask(&"deliver_order", {"id": String(order.id)}, who)
+		if r.accepted:
+			_sound(&"coin")
+			return
 
 
 ## Sellers' orders whose goods are in the storehouse: delivered (by that seller, or any with "" for errands).

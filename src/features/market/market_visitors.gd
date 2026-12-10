@@ -620,7 +620,7 @@ func _sellers_serve(delta: float) -> void:
 		if line.is_empty():
 			continue
 		# D224 (the owner: "the stall sells itself"): every place serves its line by itself at SELF_SERVE_SECONDS a
-		# customer; hired sellers make it quicker (and restock and take orders: D90)
+		# customer; hired sellers make it quicker (and restock: D90; orders are taken by hand only: D232)
 		var sellers: Array[String] = market.game.sellers_at(String(store))
 		_serve_in[store] = float(_serve_in.get(store, SELF_SERVE_SECONDS)) - delta
 		if float(_serve_in[store]) > 0.0 or not _at_counter(line[0]):

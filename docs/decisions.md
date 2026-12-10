@@ -3315,3 +3315,13 @@ The owner: "still no music or character voices? Add them: a Japanese-market musi
 - **Licensing:** the music and ambient are ours, made from math. **The voices are placeholders:** Apple's system
   voices are not licensed for a sold game, so they must be replaced by recorded voice actors before release. The
   composer's tracks replace the music the same way (same ids in `data/audio/sound_library.tres`).
+
+## D232 — Orders are taken by hand only (10 Dec)
+
+The owner: "sellers stop taking orders, only by hand".
+- A hired seller no longer takes customers' orders (it used to take Common and Uncommon ones for the player). Sellers
+  serve faster and restock; every order over a customer's head is taken by the player. Orders a seller took in an
+  older save are still delivered by them.
+- **Geta (errands)**, whose job was delivering the sellers' orders, now delivers the player's own taken orders once
+  their goods are all in the storehouse.
+- The stall's Staff tab says so ("Orders are yours to take").

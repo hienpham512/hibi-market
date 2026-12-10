@@ -28,7 +28,7 @@ STAFF = [
     ("h08_ricetub", "Ohitsu", "TSUKUMOGAMI", "workshop:sweets_kitchen", "workshop:sweets_kitchen", 180, 12, 4, "Keeps the sweets kitchen's queue going."),
     ("h02_teapot", "Kyūsu", "TSUKUMOGAMI", "workshop:tea_roaster", "workshop:tea_roaster", 180, 12, 4, "Keeps the tea roaster's queue going."),
     ("h06_ricebale", "Tawara", "TSUKUMOGAMI", "storehouse", "storehouse", 200, 12, 5, "Packs the storehouse: more room."),
-    ("h04_geta", "Geta", "TSUKUMOGAMI", "errands", "errands", 200, 14, 5, "Runs errands: delivers the sellers' orders faster."),
+    ("h04_geta", "Geta", "TSUKUMOGAMI", "errands", "errands", 200, 14, 5, "Runs errands: delivers your orders once their goods are ready."),
 ]
 
 

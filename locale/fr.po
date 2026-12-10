@@ -2367,8 +2367,8 @@ msgstr "Place : %d sur %d. Bois, bambou et pierre viennent des coins de cueillet
 msgid "Rope"
 msgstr "Corde"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "Fait les courses : livre plus vite les commandes des vendeurs."
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "Fait les courses : livre vos commandes dès que les produits sont prêts."
 
 msgid "Rush hour"
 msgstr "Heure de pointe"
@@ -2988,8 +2988,8 @@ msgstr "Ce sera notre nom"
 msgid "This land is yours."
 msgstr "Ce terrain est à vous."
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite, réapprovisionne et prend les commandes, et il est payé chaque jour à minuit ; embauchez-le dans Personnel."
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite et réapprovisionne, et il est payé chaque jour à minuit ; embauchez-le dans Personnel. C'est à vous de prendre les commandes."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."

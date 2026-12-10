@@ -2367,8 +2367,8 @@ msgstr "Espacio: %d de %d. Madera, bambú y piedra salen de los puntos de recole
 msgid "Rope"
 msgstr "Cuerda"
 
-msgid "Runs errands: delivers the sellers' orders faster."
-msgstr "Hace recados: entrega antes los pedidos de los vendedores."
+msgid "Runs errands: delivers your orders once their goods are ready."
+msgstr "Hace recados: entrega tus pedidos en cuanto los productos están listos."
 
 msgid "Rush hour"
 msgstr "Hora punta"
@@ -2988,8 +2988,8 @@ msgstr "Este es nuestro nombre"
 msgid "This land is yours."
 msgstr "Este terreno es tuyo."
 
-msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
-msgstr "Este lugar atiende solo a sus clientes. Un vendedor contratado atiende más rápido, repone y toma pedidos, y cobra cada día a medianoche; contrátalo en Personal."
+msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
+msgstr "Este lugar atiende solo a sus clientes. Un vendedor contratado atiende más rápido y repone, y cobra cada día a medianoche; contrátalo en Personal. Los pedidos los tomas tú."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Este té... mi difunta esposa lo hacía justo así."
