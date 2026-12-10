@@ -96,7 +96,9 @@ static func _light_quality() -> void:
 ## The environment's steady settings for the rich look (the hour's changes are DayLighting's: its night grade).
 static func apply_environment(env: Environment, on: bool) -> void:
 	_light_quality()
-	env.ssil_enabled = on  # (bounce light)
+	env.ssil_enabled = on and GraphicsQuality.bounce_light()  # (bounce light; D215: on High only)
+	if not GraphicsQuality.corner_shade():
+		env.ssao_enabled = false  # (D215: Low)
 	env.ssil_radius = 3.0
 	env.ssil_intensity = 1.1
 	env.ssil_sharpness = 0.9

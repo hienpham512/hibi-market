@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D214; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D215; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -14,6 +14,8 @@
 >     under roofs (`WeatherShelter`), goods stay clean, there is less snow and rain, and drops land and splash.
 > - **D214:** hover only a bit brighter (own colours and shadows, no outline); snug coop and barn pens (same piece
 >   count, so saves are safe); farm build sites at 60%; at most 3 plants, against the walls.
+> - **D215 lighter art:** characters' pictures at 256 / 512 / 1024 px by graphics level (`TextureBudget`), a lighter
+>   pond, lighter Low and Medium (shadows, grass, no bounce light): Medium 52–54 → 83–84 fps on this Mac.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
 > - **Open:**
 >   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.

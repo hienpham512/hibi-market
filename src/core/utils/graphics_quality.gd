@@ -9,6 +9,11 @@ extends RefCounted
 ##   detail   how coarse a far or small model may be drawn (the viewport's mesh_lod_threshold, in pixels): 12 / 6 / 2
 ##   grass    how many grass tufts the lawns grow: 45% / 70% / 100% (the next time a place is built)
 ##   shadows  small plants (bushes, flowers, crops) cast their own shadows only on High (the next time a place is built)
+## D215 (the owner: "still very laggy because of the HD art; reduce the resolution of the art"), also:
+##   pictures the characters' painted colours and faces drawn at 256 / 512 / 1024 px (TextureBudget)
+##   shadows  the sun's shadow map 1024 / 2048 / 4096
+##   grass    30% / 50% / 100%
+##   bounce   the bounce light between surfaces (SSIL) only on High; the soft corner shade (SSAO) off on Low
 ## Saved on this device (DeviceSettings).
 
 enum Level { LOW, MEDIUM, HIGH }
@@ -16,9 +21,10 @@ enum Level { LOW, MEDIUM, HIGH }
 const SECTION: String = "graphics"
 const KEY: String = "quality"
 const SCALES: Array[float] = [0.6, 0.75, 1.0]
-const SHADOWS: Array[int] = [2048, 4096, 4096]
+const SHADOWS: Array[int] = [1024, 2048, 4096]
 const LOD_PIXELS: Array[float] = [12.0, 6.0, 2.0]
-const GRASS: Array[float] = [0.45, 0.7, 1.0]
+const GRASS: Array[float] = [0.3, 0.5, 1.0]
+const TEXTURE_SIDES: Array[int] = [256, 512, 1024]
 
 static var settings_path: String = DeviceSettings.DEFAULT_PATH
 
@@ -30,6 +36,7 @@ static func current() -> Level:
 static func set_level(level: Level, viewport: Viewport) -> void:
 	DeviceSettings.set_value(settings_path, SECTION, KEY, int(level))
 	apply(viewport)
+	TextureBudget.clear()
 
 
 ## Sets the window's viewport to the saved level (on start and when changed).
@@ -42,6 +49,21 @@ static func apply(viewport: Viewport) -> void:
 	viewport.scaling_3d_scale = scale
 	RenderingServer.directional_shadow_atlas_set_size(SHADOWS[level], true)
 	viewport.mesh_lod_threshold = LOD_PIXELS[level]
+
+
+## The longest side a character's picture is drawn at (TextureBudget).
+static func texture_side() -> int:
+	return TEXTURE_SIDES[current()]
+
+
+## Whether light bounces between surfaces (SSIL: only on High).
+static func bounce_light() -> bool:
+	return current() == Level.HIGH
+
+
+## Whether corners get their soft shade (SSAO: not on Low).
+static func corner_shade() -> bool:
+	return current() != Level.LOW
 
 
 ## How much of a lawn's grass grows (1 = all of it).

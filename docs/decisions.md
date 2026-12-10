@@ -3018,3 +3018,26 @@ weather needs to look real, because later players will walk the market and the f
   - **Build sites:** a farm building's site (the market's 5 × 4.4 m lot) is drawn at 60%, 3 × 2.6 m.
   - **Plants by a building:** at most 3 (was 4). They are the nearest ones (it was the furthest), each pulled in to
     stand about 0.35 m from the building's walls, and at most full size.
+
+## D215 — Lighter art: characters' pictures at the level's size, lighter pond, lighter Low and Medium (10 Dec)
+
+The owner: "the game is still very laggy because of the high quality HD art; reduce the resolution of the art". What
+was measured (Medium, 1600 × 900, this Mac):
+- 52–54 fps; game scripts cost about 1 ms of the frame, drawing the 3D world 12–14 ms.
+- 1–2% of frames took 40–150 ms.
+- Textures in use: 426 MB, about 350 MB of them the characters' pictures (1024 px, uncompressed, 4 MB each).
+- The fish pond alone: 335,000 triangles, 150,000 of them its 49 rim stones.
+Done:
+- **Characters' pictures** (`TextureBudget`, in play only; the studio keeps full size): their painted colours and face
+  atlases are drawn at 256 px on Low, 512 on Medium, 1024 on High. A picture inside a model is shrunk in place, so the
+  full one leaves memory. Textures in use: 426 → 115 MB; video memory at the market 1.37 → 1.10 GB, farm 540 → 432 MB.
+- **Fish pond:** the rim stones have 2 subdivisions (was 3) and the pebbles 1 (was 2); they look the same from the
+  farm camera.
+- **Water plants** in the market's river cast no shadow (118 shadow draws, under water anyway).
+- **Low / Medium / High:**
+  - Sun shadow map 1024 / 2048 / 4096 (was 2048 / 4096 / 4096).
+  - Grass 30% / 50% / 100% (was 45 / 70 / 100).
+  - Bounce light (SSIL) only on High; no corner shade (SSAO) on Low.
+- **Result at Medium:** the farm went from 52 to 83 fps, the market from 54 to 84 fps.
+- Running from the editor costs more: the editor draws its own 3D view at the same time. For the real feel, close
+  the 3D scene tabs, or run the exported game.

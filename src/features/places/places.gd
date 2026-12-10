@@ -35,6 +35,7 @@ func _ready() -> void:
 	MarketCharacter.world_scale = WORLD_CHARACTER_SCALE
 	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
 	GraphicsQuality.apply(get_viewport())  # (D195: the 3D drawn smaller and upscaled, Settings > Graphics)
+	TextureBudget.enabled = true  # (D215: characters' pictures at the graphics level's size)
 	game = GameState.new()
 	game.name = "GameState"
 	add_child(game)

@@ -116,7 +116,7 @@ def bed(rnd):
         x, y = math.cos(a) * RX * r, CY + math.sin(a) * RY * r
         z = -0.45 * max(0.0, 1 - r * r) ** 0.7
         s = rnd.uniform(0.03, 0.11)
-        o = k.blob("Pebble", (s * 1.3, s, s * 0.6), (x, y, z + s * 0.2), k.mat(f"PebbleStone{i % 4}", stones[i % 4]), rot=(0, 0, a), subdiv=2)
+        o = k.blob("Pebble", (s * 1.3, s, s * 0.6), (x, y, z + s * 0.2), k.mat(f"PebbleStone{i % 4}", stones[i % 4]), rot=(0, 0, a), subdiv=1)  # (D215: lighter)
 
 
 def water():
@@ -152,7 +152,7 @@ def rim(rnd):
         s = rnd.uniform(0.75, 1.35)
         x, y = math.cos(a) * (RX + 0.1), CY + math.sin(a) * (RY + 0.1)
         o = k.blob(f"RimStone{i}", (0.42 * s, 0.34 * s, 0.24 * s), (x, y, 0.04 + 0.04 * s), k.mat(f"RimStoneRock{i % 4}", tones[i % 4]),
-                   rot=(rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), a + rnd.uniform(-0.4, 0.4)), subdiv=3)
+                   rot=(rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), a + rnd.uniform(-0.4, 0.4)), subdiv=2)  # (D215: was 3, 3,000 triangles a stone)
         wo.lumpy(o, 0.05 * s, 0.25, levels=1)
         if rnd.random() < 0.3:  # (a little moss, sunk into the stone's top)
             o2 = k.blob(f"Moss{i}", (0.24 * s, 0.18 * s, 0.07), (x, y, 0.04 + 0.04 * s + 0.17 * s), k.mat("MossPatch", rgb(70, 96, 52)),

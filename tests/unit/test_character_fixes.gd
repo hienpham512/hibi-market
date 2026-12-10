@@ -131,3 +131,20 @@ func test_face_part_copy_and_clear() -> void:
 	assert_eq(FaceParts.key(atlas, "Nose"), FaceParts.key(other, "Nose"))
 	FaceParts.clear_part(atlas, "Nose")
 	assert_false(FaceParts.has_part(atlas, "Nose"))
+
+
+func test_texture_budget_shrinks_only_in_play() -> void:
+	GraphicsQuality.settings_path = "user://test_graphics.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GraphicsQuality.settings_path))
+	var big := ImageTexture.create_from_image(Image.create_empty(1024, 1024, false, Image.FORMAT_RGBA8))
+	TextureBudget.enabled = false
+	assert_eq(TextureBudget.fit(big).get_width(), 1024, "off: as it is")
+	TextureBudget.enabled = true
+	var small: Texture2D = TextureBudget.fit(big)
+	assert_eq(small.get_width(), 512, "Medium: 512 px")
+	assert_true(small == big, "a model's own picture is made smaller in place")
+	var tiny := ImageTexture.create_from_image(Image.create_empty(128, 128, false, Image.FORMAT_RGBA8))
+	assert_true(TextureBudget.fit(tiny) == tiny, "small ones untouched")
+	TextureBudget.enabled = false
+	TextureBudget.clear()
+	GraphicsQuality.settings_path = DeviceSettings.DEFAULT_PATH

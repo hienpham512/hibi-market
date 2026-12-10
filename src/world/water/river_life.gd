@@ -101,6 +101,8 @@ func _place_plant(path: String, at: Vector3, s: float, rng: RandomNumberGenerato
 	n.rotation.y = rng.randf() * TAU
 	n.scale = Vector3.ONE * s
 	ToonMaterials.apply(n)
+	for g: Node in n.find_children("*", "GeometryInstance3D", true, false):  # (D215: water plants cast no shadow)
+		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var life := PondLife.new()
 	n.add_child(life)
 	life.animate_only(n, 0.0)

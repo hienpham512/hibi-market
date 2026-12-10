@@ -286,6 +286,7 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 				_faces.append(mesh_instance)
 				break
 	_dress(form.model)
+	TextureBudget.fit_node(form.model)  # (D215: its pictures at the graphics level's size)
 	form.player = form.model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if form.player != null:
 		for animation_name: StringName in form.player.get_animation_list():
