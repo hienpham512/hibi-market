@@ -3198,3 +3198,22 @@ gathering spots kept (`Materials`).
 - **Refusals** explain themselves: not enough materials, not enough deeds, the right tool needed, rent the land first.
 - Tests: `test_materials.gd` (drops rolled by the rules, upgrades take materials, deeds for land, obstacles need their
   tool and your land); the loop and land tests give the materials they now need.
+
+## D224 — Places sell by themselves; one line per customer; no district stars (10 Dec)
+
+The owner: "remove the five stars on the market"; "when goods are on the stall, it sells by itself (depending on the
+weather, decorations and customers), no selling by hand, but still show the day's sales history; one customer can buy
+several goods"; "the only thing taken by hand is the orders over the NPCs' heads". This replaces D220's "only hired
+sellers serve".
+- **Every stall, store and restaurant serves its own line,** one customer every 8 s. A hired seller makes it quicker
+  (6 s, faster with more and better sellers), restocks and takes orders, and is paid every day. Restaurants seat their
+  guests by themselves.
+  - There is no clicking a line, no Serve or Seat button and no "serve" marker. Clicking someone still takes the order
+    over their head.
+  - How much sells depends on how many come (stalls, homes, decorations: D219) and what they want (weather and
+    season: D221).
+- **One customer, several goods:** a customer takes one good, often two, sometimes three (the wanted ones first).
+  - The sales log keeps a customer's goods as one line: who, when, each good with its count, the total paid.
+  - The day's report counts every good.
+- **Times on the logs** are the game clock's (the market's day starts at midnight); the old session hours are gone.
+- **The district stars** ("★★★☆☆" over the land the player owns, in build mode) are removed.

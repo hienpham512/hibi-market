@@ -1887,9 +1887,6 @@ msgstr "Plus de graines : achetez-en à la boutique de la ferme."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
-msgstr "Aucun vendeur ici pour l'instant : vous servez la file vous-même (cliquez sur un client qui attend). Un vendeur embauché sert tout seul et est payé chaque jour à minuit ; embauchez-le dans Personnel."
-
 msgid "Nobody is waiting."
 msgstr "Personne n'attend."
 
@@ -2390,9 +2387,6 @@ msgstr "Nigiri de daurade"
 
 msgid "Seaside"
 msgstr "en bord de mer"
-
-msgid "Seat the next"
-msgstr "Placer le suivant"
 
 msgid "Seeds"
 msgstr "Graines"
@@ -2960,6 +2954,9 @@ msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
 
 msgid "This is our name"
 msgstr "Ce sera notre nom"
+
+msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
+msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite, réapprovisionne et prend les commandes, et il est payé chaque jour à minuit ; embauchez-le dans Personnel."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."

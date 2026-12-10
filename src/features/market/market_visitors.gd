@@ -27,6 +27,7 @@ const MAX_QUEUE: int = 6
 const PATIENCE: Vector2 = Vector2(30.0, 45.0)
 const PAY_SECONDS: float = 1.4
 const SERVE_SECONDS: float = 6.0
+const SELF_SERVE_SECONDS: float = 8.0  # (D224: a place serving its own line, without a seller)
 ## store id -> the customers in its line, first to last.
 var queues: Dictionary = {}
 var _serve_in: Dictionary = {}
@@ -571,12 +572,9 @@ func seat_spot(slot: BuildingSlot, i: int) -> Vector3:
 	return _outside(slot, slot.buy_spot(slot.level)) + right * side - slot.front() * 0.2
 
 
-## v5 (D220, the owner: "only hired sellers serve"): a restaurant seats its guests by itself only when a seller works
-## there; otherwise the player seats the first in line (serve -> seat_first).
+## D224 (the owner: "the stall sells itself, no need to sell by hand"): restaurants seat their guests by themselves.
 func _seat_restaurants() -> void:
 	for store: Variant in queues:
-		if market.game != null and market.game.sellers_at(String(store)).is_empty():
-			continue
 		seat_first(String(store))
 
 
@@ -620,16 +618,16 @@ func _sellers_serve(delta: float) -> void:
 		var line: Array = queues[store]
 		if line.is_empty():
 			continue
+		# D224 (the owner: "the stall sells itself"): every place serves its line by itself at SELF_SERVE_SECONDS a
+		# customer; hired sellers make it quicker (and restock and take orders: D90)
 		var sellers: Array[String] = market.game.sellers_at(String(store))
-		if sellers.is_empty():
-			continue
-		_serve_in[store] = float(_serve_in.get(store, SERVE_SECONDS)) - delta
+		_serve_in[store] = float(_serve_in.get(store, SELF_SERVE_SECONDS)) - delta
 		if float(_serve_in[store]) > 0.0 or not _at_counter(line[0]):
 			continue
 		var levels: float = 0.0
 		for who: String in sellers:
 			levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
-		_serve_in[store] = SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
+		_serve_in[store] = SELF_SERVE_SECONDS if sellers.is_empty() else SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
 		serve(String(store))
 
 

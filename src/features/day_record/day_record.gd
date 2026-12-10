@@ -89,7 +89,7 @@ static func by_place(record: Dictionary) -> Dictionary:
 	for e: Variant in record.get("sales", []):
 		var s := String((e as Dictionary).s)
 		var d: Dictionary = out.get(s, {"sold": 0, "coins": 0, "fox": 0})
-		d.sold = int(d.sold) + 1
+		d.sold = int(d.sold) + ((e as Dictionary).get("items", [0]) as Array).size()  # (D224: a customer's goods, each counted)
 		if bool(e.fox):
 			d.fox = int(d.fox) + int(e.paid)
 		else:

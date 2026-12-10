@@ -232,7 +232,7 @@ func _places() -> Control:
 		col.add_child(_row(("★ " if String(id) == best else "") + name_text, right, GOLD if String(id) == best else UiPanel.TEXT))
 		var notes: Array[String] = []
 		if out_at.has(id):
-			notes.append(tr("sold out at %s") % GameClock.clock_text(MarketRules.hour_at_minute(float(out_at[id]) / 60.0) * 60.0, GameLanguage.current()))
+			notes.append(tr("sold out at %s") % GameClock.clock_text((float(out_at[id]) / 60.0) * 60.0, GameLanguage.current()))
 		if int(walked.get(id, 0)) > 0:
 			notes.append(tr("%d walked away") % int(walked[id]))
 		if not notes.is_empty():

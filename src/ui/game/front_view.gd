@@ -198,7 +198,7 @@ func _update_bar() -> void:
 	else:
 		_last.text = ""
 	if _serve != null:
-		var by_hand: bool = game != null and game.sellers_at(store).is_empty()  # (v5, D220: restaurants too)
+		var by_hand: bool = false  # (D224: places serve themselves)
 		_serve_box.visible = by_hand
 		_serve.disabled = waiting <= 0
 

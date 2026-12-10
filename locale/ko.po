@@ -1887,9 +1887,6 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
-msgstr "아직 판매원이 없어요. 줄 선 손님은 직접 응대하세요(기다리는 손님을 클릭). 고용한 판매원은 스스로 응대하고 매일 자정에 급료를 받아요. '직원'에서 고용하세요."
-
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
 
@@ -2390,9 +2387,6 @@ msgstr "도미 초밥"
 
 msgid "Seaside"
 msgstr "바닷가의"
-
-msgid "Seat the next"
-msgstr "다음 손님 안내"
 
 msgid "Seeds"
 msgstr "씨앗"
@@ -2960,6 +2954,9 @@ msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요.
 
 msgid "This is our name"
 msgstr "이 이름으로 할래요"
+
+msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
+msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우고 주문도 받으며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "이 차는… 세상 떠난 아내가 꼭 이렇게 끓여 줬지요."

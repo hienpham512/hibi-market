@@ -832,10 +832,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not offering.is_empty():
 		open_offer(p, offering)
 		return
-	var line: String = _line_at(p, point)
-	if not line.is_empty():  # (a customer waiting in line: serve the first one there, D102)
-		serve_line(p as MarketBase, line)
-		return
+	# (D224: no serving by hand; the only thing taken by hand is an order over someone's head)
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		open_request(p, asker)
@@ -1818,14 +1815,18 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 			fox += int(e.paid)
 		else:
 			coins += int(e.paid)
-		counts[String(e.item)] = int(counts.get(String(e.item), 0)) + 1
+		for id: Variant in (e as Dictionary).get("items", [e.item]):
+			counts[String(id)] = int(counts.get(String(id), 0)) + 1
 	var best: String = ""
 	for id: Variant in counts:
 		if best.is_empty() or int(counts[id]) > int(counts[best]):
 			best = String(id)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 18)
-	head.add_child(Icons.amount("shop", tr("%d sold") % sales.size(), 26.0, UiPanel.TEXT))
+	var goods: int = 0
+	for n: Variant in counts.values():
+		goods += int(n)
+	head.add_child(Icons.amount("shop", tr("%d sold") % goods, 26.0, UiPanel.TEXT))
 	head.add_child(Icons.amount("coin", Money.t("%d銭") % coins, 26.0, Color("ffd27a")))
 	if fox > 0:
 		head.add_child(Icons.amount("kitsunebi", Money.t("%d狐火") % fox, 26.0, Color(0.7, 0.85, 1.0)))
@@ -1839,7 +1840,7 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 	for e: Variant in sales.slice(0, 24):
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
-		var hour: float = MarketRules.hour_at_minute(float(e.t) / 60.0)
+		var hour: float = (float(e.t) / 60.0)
 		var time_label: Label = _plain(GameClock.clock_text(hour * 60.0, GameLanguage.current()), 10, Color(UiPanel.TEXT, 0.7))
 		time_label.custom_minimum_size = Vector2(74, 0)
 		row.add_child(time_label)
@@ -1849,8 +1850,12 @@ func _fill_stall_sales(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var who_label: Label = _plain(tr(pr.character.display_name) if pr != null else tr("A visitor"), 11)
 		who_label.custom_minimum_size = Vector2(170, 0)
 		row.add_child(who_label)
-		var item: ItemData = game.items.get(StringName(String(e.item))) as ItemData
-		row.add_child(Icons.amount(String(e.item), tr(item.display_name) if item != null else String(e.item), 30.0, UiPanel.TEXT))
+		var bought: Dictionary = {}  # (D224: everything one customer took, with how many of each)
+		for id: Variant in (e as Dictionary).get("items", [e.item]):
+			bought[String(id)] = int(bought.get(String(id), 0)) + 1
+		for id: String in bought:
+			var item: ItemData = game.items.get(StringName(id)) as ItemData
+			row.add_child(Icons.amount(id, (tr(item.display_name) if item != null else id) + (" ×%d" % int(bought[id]) if int(bought[id]) > 1 else ""), 30.0, UiPanel.TEXT))
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
@@ -1875,11 +1880,7 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
-	if game.sellers_at(store).is_empty():  # (v5, D220: restaurants too: the player seats the next)
-		var serve: Button = UiStyle.button(tr("Seat the next") if MarketVisitors.is_restaurant(slot) else tr("Serve the next"), 11)
-		serve.disabled = line.is_empty()
-		serve.pressed.connect(func() -> void: serve_line(market, store))
-		head.add_child(serve)
+	# (D224: places serve themselves: no Serve button)
 	w.row(head)
 	if line.is_empty():
 		w.note(tr("Nobody is waiting.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
@@ -1918,7 +1919,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var market := p as MarketBase
 	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
 	if sellers.is_empty():
-		w.note(tr("No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."))
+		w.note(tr("This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."))
 		var b: Button = UiStyle.button(tr("Open Staff"), 11)
 		b.icon = Icons.best("person")
 		b.add_theme_constant_override(&"icon_max_width", 22)
@@ -2406,7 +2407,8 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		else:
 			picks.shuffle()
 		var paid_total: int = 0
-		for k: Variant in picks.slice(0, 2 if randf() < 0.4 else 1):
+		var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)  # (D224: one customer, often several goods)
+		for k: Variant in picks.slice(0, take):
 			var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": String(slot.id), "item": String(k), "night": night,
 				"spend": spend, "who": String(profile.id) if profile != null else "", "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}))
 			if one.accepted:
@@ -2684,7 +2686,6 @@ func _process(delta: float) -> void:
 				if not node.has_meta(&"marker_top"):  # (over the roof: the sign hangs at the front now, D117)
 					node.set_meta(&"marker_top", maxf(3.8, PlaceBase._size_of(node).y + 0.5))
 				var top: float = float(node.get_meta(&"marker_top"))
-				var waiting: int = (p as MarketBase).visitors.line_length(String(slot.id)) if (p as MarketBase).visitors != null else 0
 				StockDisplay.show(node, float(game.stock_total(slot.id)) / maxf(1.0, float(_planned_total(slot))))
 				if node.get_node_or_null("StallDressing") == null:  # (lanterns and a menu board: D109)
 					var dress := StallDressing.new()
@@ -2694,9 +2695,7 @@ func _process(delta: float) -> void:
 					node.add_child(dress)
 				if game.stock_total(slot.id) == 0:
 					_marker(node, "shop", top, "0", true)
-				elif waiting >= 1 and game.sellers_at(String(slot.id)).is_empty():  # (v5, D220: someone to serve, and no seller to do it)
-					_marker(node, "person", top, str(waiting), true)
-				else:
+				else:  # (D224: places serve themselves: no "serve" marker)
 					_marker(node, "", top, "0", true)
 		var market := p as MarketBase
 		_show_sellers(market)
@@ -3432,7 +3431,7 @@ func _show_report(done: Dictionary) -> void:
 	if peak.has("image"):
 		scroll.highlight = ImageTexture.create_from_image(peak.image)
 		scroll.highlight_caption = tr("The busiest moment: %s, %d in line at %s") % [String(scroll.place_names.get(best, best)),
-			int(peak.len), GameClock.clock_text(MarketRules.hour_at_minute(float(peak.t) / 60.0) * 60.0, GameLanguage.current())]
+			int(peak.len), GameClock.clock_text((float(peak.t) / 60.0) * 60.0, GameLanguage.current())]
 	_peaks.clear()
 	scroll.item_name = func(id: String) -> String:
 		var item: ItemData = game.items.get(StringName(id)) as ItemData

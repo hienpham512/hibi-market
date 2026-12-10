@@ -1887,9 +1887,6 @@ msgstr "Семена кончились: купите в фермерской л
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
-msgstr "Здесь ещё нет продавца: вы сами обслуживаете очередь (нажмите на ждущего покупателя). Нанятый продавец обслуживает сам и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал»."
-
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
 
@@ -2390,9 +2387,6 @@ msgstr "Нигири с дорадой"
 
 msgid "Seaside"
 msgstr "приморский"
-
-msgid "Seat the next"
-msgstr "Посадить следующего"
 
 msgid "Seeds"
 msgstr "Семена"
@@ -2960,6 +2954,9 @@ msgstr "Машут на прощание; их можно снова нанят�
 
 msgid "This is our name"
 msgstr "Это наше имя"
+
+msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
+msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее, пополняет товар и принимает заказы и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал»."
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."

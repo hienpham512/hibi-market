@@ -587,7 +587,17 @@ const SALES_KEPT: int = 300
 func _log_sale(store: String, who: String, tier: int, item: String, paid: int, night: bool) -> void:
 	var entries: Array = game.today.get("sales", [])
 	var at: int = game.now() - game.market_open_at if game.market_open_at > 0 else 0
-	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "paid": paid, "fox": night})
+	var last: Dictionary = entries.back() if not entries.is_empty() else {}
+	if not who.is_empty() and String(last.get("who", "")) == who and String(last.get("s", "")) == store \
+			and at - int(last.get("t", -99)) <= 3 and bool(last.get("fox", false)) == night:
+		# (D224, the owner: "one customer, multi goods": a customer's goods are one line on the log)
+		var items: Array = last.get("items", [String(last.item)])
+		items.append(item)
+		last["items"] = items
+		last["paid"] = int(last.paid) + paid
+		game.today["sales"] = entries
+		return
+	entries.append({"s": store, "t": at, "who": who, "tier": tier, "item": item, "items": [item], "paid": paid, "fox": night})
 	if entries.size() > SALES_KEPT:
 		entries = entries.slice(entries.size() - SALES_KEPT)
 	game.today["sales"] = entries

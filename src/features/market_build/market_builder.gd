@@ -1105,24 +1105,9 @@ func _show_overlay(on: bool) -> void:
 	_overlay_mesh.material_override = _vertex_material()
 	_overlay_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	m.add_child(_overlay_mesh)
-	var districts: Dictionary = Attraction.district_atmosphere(game)
 	for id: String in MarketGrid.PLOTS:  # (land to buy: its price over its middle; land owned: its atmosphere stars, D91)
 		if game.land_plots.has(id):
-			var star := Label3D.new()
-			star.name = "PlotPrice_%s" % id
-			star.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			star.fixed_size = false  # (D218: one size in the world)
-			star.pixel_size = 0.0009 * GamePlay.MARKER_AT
-			star.font_size = 30
-			star.outline_size = 8
-			star.no_depth_test = true
-			star.modulate = Color("ffd27a")
-			star.outline_modulate = Color(0.1, 0.06, 0.03)
-			star.text = Attraction.stars_text(Attraction.stars(int(districts.get(id, 0))))
-			var c: Vector2 = (MarketGrid.PLOTS[id][0] as Rect2).get_center()
-			star.position = Vector3(c.x, 3.5, c.y)
-			m.add_child(star)
-			continue
+			continue  # (D224, the owner: "remove the five stars on the market": owned land shows nothing over it)
 		var spec: Array = MarketGrid.PLOTS[id]
 		var r: Rect2 = spec[0]
 		var label := Label3D.new()

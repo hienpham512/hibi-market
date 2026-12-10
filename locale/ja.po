@@ -1887,9 +1887,6 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
-msgstr "まだ売り子がいません。並んでいるお客さんはあなたが接客します（待っているお客さんをクリック）。雇った売り子は自分で接客し、毎日真夜中に給金が支払われます。売り子は「スタッフ」で雇えます。"
-
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
 
@@ -2390,9 +2387,6 @@ msgstr "鯛のにぎり"
 
 msgid "Seaside"
 msgstr "海辺の"
-
-msgid "Seat the next"
-msgstr "次の方を案内"
 
 msgid "Seeds"
 msgstr "種"
@@ -2960,6 +2954,9 @@ msgstr "手を振ってお別れ。いつでもまた雇えます。"
 
 msgid "This is our name"
 msgstr "この名前にする"
+
+msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
+msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客し、品出しや注文受けもして、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。"
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
