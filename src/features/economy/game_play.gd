@@ -1437,42 +1437,113 @@ func _rent_land(m: MarketBase, plot: String) -> void:
 
 ## A coop or barn: its animals (hungry, eating, ready), Feed all, Collect all, one more animal, a bigger pen.
 func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
+	# D230 (the owner: "make the cow, chicken and fish windows like the factories', with details and everything"): a
+	# window with the animals' places (each one's state and time), Feed all, Collect all, one more; and an Upgrade tab
 	var id := String(slot.id)
+	var w := CatalogWindow.new()
+	w.title = tr(String(FARM_NAMES[id]))
+	w.tab_width = 116.0
+	w.tabs.append([String(FARM_ICONS[id]), tr("Animals"), func(win: CatalogWindow) -> void: _fill_pen(win, p, id)])
+	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_pen_upgrade(win, id)])
+	open_window(w)
+
+
+func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 	var spec: Dictionary = MarketRules.ANIMALS[id]
-	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.6, 0), p.camera, func(b: ActionBubble) -> void:
-		var list: Array = MarketRules.pen(game, id)
-		var cap: int = MarketRules.pen_capacity(game, id)
-		b.header(String(FARM_ICONS[id]), "%s  %d/%d" % [tr(String(FARM_NAMES[id])), list.size(), cap])
-		var hungry: int = 0
-		var ready: int = 0
-		var line: Array = []
-		for i: int in list.size():
+	var list: Array = MarketRules.pen(game, id)
+	var cap: int = MarketRules.pen_capacity(game, id)
+	var hungry: int = 0
+	var ready: int = 0
+	for i: int in list.size():
+		var st: String = MarketRules.animal_state(game, id, i)
+		hungry += 1 if st == "hungry" else 0
+		ready += 1 if st == "ready" else 0
+	var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
+	var product: ItemData = game.items.get(StringName(String(spec.product))) as ItemData
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 14)
+	head.add_child(Icons.amount(String(FARM_ICONS[id]), "%d/%d" % [list.size(), cap], 26.0, UiPanel.TEXT))
+	head.add_child(Icons.amount(String(spec.feed), "%s: %d" % [tr(feed.display_name) if feed != null else "", game.count(StringName(String(spec.feed)))], 26.0,
+		UiPanel.TEXT if game.count(StringName(String(spec.feed))) > 0 else UiStyle.ERROR))
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(spacer)
+	var feed_all: Button = UiStyle.button(tr("Feed all") + (" (%d)" % hungry if hungry > 0 else ""), 12)
+	feed_all.disabled = hungry <= 0 or game.count(StringName(String(spec.feed))) <= 0
+	feed_all.pressed.connect(func() -> void: _feed_animal(p, id, -1))
+	head.add_child(feed_all)
+	var collect: Button = UiStyle.button(tr("Collect all") + (" (%d)" % ready if ready > 0 else ""), 12)
+	UiStyle.kind(collect, &"primary")
+	collect.disabled = ready <= 0
+	collect.pressed.connect(func() -> void: _collect_animal(p, id, -1))
+	head.add_child(collect)
+	w.row(head)
+	var places := HBoxContainer.new()  # (a place for each animal the pen holds: its state and time; the next free one: buy)
+	places.add_theme_constant_override(&"separation", 8)
+	for i: int in cap:
+		var box := PanelContainer.new()
+		box.custom_minimum_size = Vector2(70, 84)
+		var style := StyleBoxFlat.new()
+		style.set_corner_radius_all(10)
+		style.bg_color = Color(UiPanel.NIGHT, 0.5)
+		style.border_color = Color(UiPanel.GLOW, 0.5 if i < list.size() else 0.15)
+		style.set_border_width_all(2)
+		box.add_theme_stylebox_override(&"panel", style)
+		var col := VBoxContainer.new()
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		box.add_child(col)
+		var pic := TextureRect.new()
+		pic.custom_minimum_size = Vector2(36, 36)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var words: String = ""
+		if i < list.size():
 			var st: String = MarketRules.animal_state(game, id, i)
-			hungry += 1 if st == "hungry" else 0
-			ready += 1 if st == "ready" else 0
-			line.append([String(spec.feed) if st == "hungry" else (String(spec.product) if st == "ready" else "clock"), ""])
-		b.amounts(line)
-		if ready > 0:
-			b.action(String(spec.product), tr("Collect all"), func() -> void: _collect_animal(p, id, -1), true, "+%d" % ready, &"primary")
-		if hungry > 0:
-			var feed: ItemData = game.items.get(StringName(spec.feed)) as ItemData
-			var have: int = game.count(StringName(spec.feed))
-			b.action(String(spec.feed), tr("Feed all") + " · " + (tr(feed.display_name) if feed != null else ""),
-				func() -> void: _feed_animal(p, id, -1), have > 0, "×%d" % have, &"default")
-		if list.size() < cap:
-			var price: int = MarketRules.next_animal_price(game, id)
-			b.action(String(spec.product), tr(String(ANIMAL_NAMES[id])), func() -> void: _buy_animal(id), game.coins >= price, Money.t("%d銭") % price, &"buy")
-		# D210 (the owner: "the cows and chickens need to be upgradable in their own window, like Hibi Town"): the pen's
-		# next size right here, its price, or the level it opens at
-		var step: int = int(game.pen_size.get(id, 0))
-		if step < (spec.expand as Array).size():
-			var e: Array = spec.expand[step]
-			var open_now: bool = game.level >= int(e[1])
-			b.action("star", tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
-				func() -> void:
-					hud.bubble.close()
-					_expand_pen(id),
-				open_now and game.coins >= int(e[0]), (Money.t("%d銭") % int(e[0])) if open_now else (tr("Level %d") % int(e[1])), &"buy", 46.0))
+			if st == "hungry":
+				pic.texture = Icons.best(String(spec.feed))
+				words = tr("Hungry")
+			elif st == "ready":
+				pic.texture = Icons.best(String(spec.product))
+				words = tr("Ready")
+			else:
+				pic.texture = Icons.best(String(spec.product))
+				pic.modulate = Color(1, 1, 1, 0.45)
+				var left: float = (1.0 - MarketRules.animal_progress(game, id, i)) * float(spec.seconds)
+				words = _time(int(ceil(left)))
+		elif i == list.size():
+			pic.texture = Icons.best("coin")
+			words = Money.t("%d銭") % MarketRules.next_animal_price(game, id)
+		col.add_child(pic)
+		var l: Label = _plain(words, 9, UiPanel.TEXT)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(l)
+		if i == list.size():  # (the next free place: buy one more here)
+			var buy := Button.new()
+			buy.flat = true
+			buy.set_anchors_preset(Control.PRESET_FULL_RECT)
+			buy.tooltip_text = tr(String(ANIMAL_NAMES[id]))
+			buy.disabled = game.coins < MarketRules.next_animal_price(game, id)
+			buy.pressed.connect(func() -> void: _buy_animal(id))
+			box.add_child(buy)
+		places.add_child(box)
+	w.row(places)
+	w.note(tr("Each one eats %s and gives %s every %s.") % [tr(feed.display_name) if feed != null else "",
+		tr(product.display_name) if product != null else "", _time(int(spec.seconds))])
+
+
+func _fill_pen_upgrade(w: CatalogWindow, id: String) -> void:
+	var spec: Dictionary = MarketRules.ANIMALS[id]
+	var step: int = int(game.pen_size.get(id, 0))
+	var caps: Array = spec.caps
+	w.row(Icons.amount(String(FARM_ICONS[id]), tr("Room for %d") % int(caps[step]), 26.0, UiPanel.TEXT))
+	if step >= (spec.expand as Array).size():
+		w.note(tr("Top level"))
+		return
+	var e: Array = spec.expand[step]
+	var open_now: bool = game.level >= int(e[1])
+	w.card("star", tr(String(BIGGER[id])) + " → %d" % int(caps[step + 1]),
+		(Money.t("%d銭") % int(e[0])) if open_now else (tr("Level %d") % int(e[1])),
+		open_now and game.coins >= int(e[0]), func() -> void: _expand_pen(id))
 
 
 func _feed_animal(p: PlaceBase, id: String, index: int) -> void:

@@ -849,6 +849,9 @@ msgstr "Jede Stufe: ein Platz mehr in der Warteschlange und schnellere Arbeit."
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Jede neue Stufe schaltet neue Pflanzen, Läden und Dekorationen frei."
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "Jedes frisst %s und gibt %s, alle %s."
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Jedes Gewässer öffnet seinen Angelplatz am Hof (Ayu; Muscheln und Karpfen; Nori und Seebrasse) und am Markt die Stege und Bootsstände des Flusses, den Hafen und das Handelsschiff des Meeres."
 
@@ -1301,6 +1304,9 @@ msgstr "Häuser"
 
 msgid "How to do it"
 msgstr "So geht's"
+
+msgid "Hungry"
+msgstr "Hungrig"
 
 msgid "Hydrangea"
 msgstr "Hortensie"
@@ -2348,6 +2354,9 @@ msgstr "Wegschrein"
 
 msgid "Rocks"
 msgstr "Felsen"
+
+msgid "Room for %d"
+msgstr "Platz für %d"
 
 msgid "Room for %d now"
 msgstr "Jetzt Platz für %d"

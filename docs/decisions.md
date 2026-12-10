@@ -3272,3 +3272,16 @@ The owner: "a land rent building where the player can rent with the map, so they
   - clicking a plot selects it, and below the map are its price, deeds (have/need) and level, and **Rent this land**.
   - The plot boards on the land itself (D216) stay too.
 - Screenshot: `docs/screenshots/land_office.png`.
+
+## D230 — The coop, barn and fish pond windows like the factories' (10 Dec)
+
+The owner: "make the cow, chicken and fish windows like the factories', with details and everything". `open_pen` is now
+a window (it was a bubble):
+- **Animals:**
+  - a row with how many / room, the feed in the storehouse (red when none), **Feed all (n)** and **Collect all (n)**;
+  - a place for each animal the pen holds, showing its feed when hungry, its product when ready, or the product faded
+    with the time left;
+  - the next free place shows the price of one more; click it to buy.
+  - A line says what each eats and gives, and how often.
+- **Upgrade:** the pen's room now, and the bigger pen's card with its price (or the level it opens at).
+- Screenshot: `docs/screenshots/pen_window.png`.

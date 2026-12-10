@@ -849,6 +849,9 @@ msgstr "Chaque niveau : une place de plus dans la file et un travail plus rapide
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Chaque niveau débloque de nouvelles cultures, boutiques et décorations."
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "Chacun mange du %s et donne du %s toutes les %s."
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Chaque eau ouvre son coin de pêche à la ferme (ayu ; palourdes et carpe ; nori et dorade) et, au marché, les pontons et étals-bateaux de la rivière, le port et le navire marchand de la mer."
 
@@ -1301,6 +1304,9 @@ msgstr "Maisons"
 
 msgid "How to do it"
 msgstr "Comment faire"
+
+msgid "Hungry"
+msgstr "A faim"
 
 msgid "Hydrangea"
 msgstr "Hortensia"
@@ -2348,6 +2354,9 @@ msgstr "Petit sanctuaire"
 
 msgid "Rocks"
 msgstr "Rochers"
+
+msgid "Room for %d"
+msgstr "Place pour %d"
 
 msgid "Room for %d now"
 msgstr "Place pour %d maintenant"

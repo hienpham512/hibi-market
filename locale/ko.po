@@ -849,6 +849,9 @@ msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "물가를 열면 농장에 낚시터가 생기고 (은어, 재첩과 잉어, 김과 도미), 시장에서는 강의 부두와 배 노점, 바다의 항구와 상선을 쓸 수 있어요."
 
@@ -1301,6 +1304,9 @@ msgstr "집"
 
 msgid "How to do it"
 msgstr "방법"
+
+msgid "Hungry"
+msgstr "배고파요"
 
 msgid "Hydrangea"
 msgstr "수국"
@@ -2348,6 +2354,9 @@ msgstr "길가 사당"
 
 msgid "Rocks"
 msgstr "바위"
+
+msgid "Room for %d"
+msgstr "%d마리까지"
 
 msgid "Room for %d now"
 msgstr "이제 %d마리까지 들어가요"

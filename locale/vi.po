@@ -849,6 +849,9 @@ msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang trí."
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Mỗi vùng nước mở một chỗ câu ở trang trại (cá ayu; nghêu và cá chép; rong nori và cá tráp) và ở chợ là bến và quầy thuyền của sông, cảng và tàu buôn của biển."
 
@@ -1301,6 +1304,9 @@ msgstr "Nhà"
 
 msgid "How to do it"
 msgstr "Cách làm"
+
+msgid "Hungry"
+msgstr "Đói"
 
 msgid "Hydrangea"
 msgstr "Cẩm tú cầu"
@@ -2348,6 +2354,9 @@ msgstr "Miếu ven đường"
 
 msgid "Rocks"
 msgstr "Đá"
+
+msgid "Room for %d"
+msgstr "Chứa được %d con"
 
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"

@@ -849,6 +849,9 @@ msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "レベルが上がるたびに新しい作物、店、飾りが開きます。"
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "水辺を開くと農園に釣り場ができ（鮎、しじみと鯉、海苔と鯛）、市では川の桟橋と舟屋台、海の港と商船が使えます。"
 
@@ -1301,6 +1304,9 @@ msgstr "家"
 
 msgid "How to do it"
 msgstr "やり方"
+
+msgid "Hungry"
+msgstr "お腹ぺこぺこ"
 
 msgid "Hydrangea"
 msgstr "アジサイ"
@@ -2348,6 +2354,9 @@ msgstr "道端の祠"
 
 msgid "Rocks"
 msgstr "岩"
+
+msgid "Room for %d"
+msgstr "%d匹まで"
 
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"

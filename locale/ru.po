@@ -849,6 +849,9 @@ msgstr "Каждый уровень: ещё одно место в очеред�
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Каждый новый уровень открывает новые культуры, лавки и украшения."
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "Каждый ест %s и даёт %s каждые %s."
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Каждая вода открывает место для рыбалки на ферме (аю; моллюски и карп; нори и морской лещ), а на рынке — причалы и лодки-лавки реки, порт и торговое судно моря."
 
@@ -1301,6 +1304,9 @@ msgstr "Дома"
 
 msgid "How to do it"
 msgstr "Как это сделать"
+
+msgid "Hungry"
+msgstr "Голоден"
 
 msgid "Hydrangea"
 msgstr "Гортензия"
@@ -2348,6 +2354,9 @@ msgstr "Придорожное святилище"
 
 msgid "Rocks"
 msgstr "Камни"
+
+msgid "Room for %d"
+msgstr "Места на %d"
 
 msgid "Room for %d now"
 msgstr "Теперь места на %d"

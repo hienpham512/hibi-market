@@ -849,6 +849,9 @@ msgstr "每升一级：队列多一格，工作更快。"
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "每升一级都会解锁新作物、商店和装饰。"
 
+msgid "Each one eats %s and gives %s every %s."
+msgstr "每只吃%s，产出%s（每%s一次）。"
+
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "每片水域都会在农场开放钓点（香鱼；蚬与鲤鱼；海苔与鲷鱼），在市集开放河的栈桥与船摊，以及海的港口与商船。"
 
@@ -1301,6 +1304,9 @@ msgstr "住宅"
 
 msgid "How to do it"
 msgstr "做法"
+
+msgid "Hungry"
+msgstr "饿了"
 
 msgid "Hydrangea"
 msgstr "绣球花"
@@ -2348,6 +2354,9 @@ msgstr "路边小祠"
 
 msgid "Rocks"
 msgstr "岩石"
+
+msgid "Room for %d"
+msgstr "可容纳%d只"
 
 msgid "Room for %d now"
 msgstr "现在可容纳 %d 只"
