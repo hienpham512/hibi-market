@@ -2727,3 +2727,19 @@ cast viewer with three workshops on the right.
     with `GLTFDocument`, and the editor imports it when it gets the focus.
 - Every save backs up what it replaces. Checked: a round trip with no changes gives the same clips, materials and
   joints. Hana with her elbows 3 cm lower walks cleanly.
+
+## D197 — The cast re-rigged with automatic weights (10 Dec)
+
+The owner, 10 Dec: Genzo's face was pulled down to his shoulders, Sakura's hair pulled down, and "fix this problem
+to all the rest of characters".
+- **The cause:** the older rigs bind big-head pieces (cheeks, side hair, hat brims) to the chest and upper arms. When
+  the arms come down from the T-pose, those pieces stretch.
+- **What didn't work:** patching single regions to the head with owner balls made boxy jaws and spiky shoulders.
+- **The fix** (`rerig_character.py`, weights "auto"): the joints right (the head joint at the top of the neck, under
+  the chin), then Blender's bone heat after welding the UV seams.
+- **Applied:** 67 characters. Each was compared before and after, in idle from the studio's angle and in look, wave
+  and walk.
+  - Toshi stays as he was (a prop piece came loose).
+  - The lantern, umbrella, cloth and kodama spirits are skipped (their whole body follows the hips).
+  - Kenta's and Genzo's head joints are back under the chin, and the owner's other joint moves are kept.
+- Backups: `art_source/characters/<id>/work/*.before_auto_*.glb`.
