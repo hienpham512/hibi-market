@@ -1,5 +1,5 @@
-> **10 Dec, evening (D201–D237; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
-> Nothing merged or pushed. Tests: 254 pass; the known failure is `test_placeholders_within_budget`.
+> **10 Dec, evening (D201–D238; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> Nothing merged or pushed. Tests: 255 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
 >   thatch-fringe card in the buildings are swapped for real models (`tools/blender/real_props.py`, `RealGreenery`).
@@ -44,8 +44,8 @@
 >   plays it through.
 > - **D237 (hitches):** townsfolk models load on a background thread, and spirit effect shaders are warmed at start.
 >   Stalls over 40 ms went from 12 to 2–4 per 40 s.
->   - Owner's call: shrinking character textures on disk (import size limit 512) would cut load and memory more,
->     but reimports ~260 textures in the character folders.
+> - **D238:** character textures import at 512 px (the owner's yes): the cast's video memory 463 → 118 MB. A test
+>   keeps new characters at 512. The test copy now syncs `assets/models/characters/` (it was stale; see D238).
 > - **Play-tested:** a stocked stall sells by itself (7 customers in 100 s, 3 buying several goods); renting land
 >   and clearing an obstacle work.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
