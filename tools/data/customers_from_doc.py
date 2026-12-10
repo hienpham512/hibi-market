@@ -102,8 +102,10 @@ def main():
                 rows[cid] = (night, tier, hint.replace("**", ""), goods)
     os.makedirs("data/rarity", exist_ok=True)
     # orders per tier (game-flow 3.3, D83): goods (lines), real seconds allowed, pay
-    orders = {0: ((1, 2), (180, 240), 1.0), 1: ((1, 2), (180, 300), 1.15), 2: ((2, 3), (240, 360), 1.3), 3: ((2, 3), (300, 420), 1.5),
-              4: ((3, 3), (360, 480), 1.8), 5: ((3, 4), (480, 600), 2.5)}
+    # D254 (the owner: "rare customers always bring a long order with a bigger benefit"): Rare and rarer, 3-6 goods,
+    # more time, more pay (kokorozuke and a rare seed chance on top: OrderRules.rare_extras)
+    orders = {0: ((1, 2), (180, 240), 1.0), 1: ((1, 2), (180, 300), 1.15), 2: ((3, 4), (420, 600), 1.6), 3: ((3, 5), (480, 720), 1.9),
+              4: ((4, 6), (600, 840), 2.3), 5: ((5, 6), (720, 960), 3.0)}
     for name, (enum, kanji, col, edge, glow, arrival, aura, share, spend, tip, gift) in TIERS.items():
         og, osec, opay = orders[enum]
         e = f"Color({edge[0]}, {edge[1]}, {edge[2]}, 1)" if edge else "Color(0, 0, 0, 0)"

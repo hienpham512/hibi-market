@@ -120,6 +120,12 @@ msgstr "%s님의 선물: 고코로즈케 %d"
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%s님이 희귀한 묘목을 두고 갔어요: %s (건설 모드에 보관)"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%s님이 희귀한 씨앗을 두고 갔어요: %s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%s님이 %d心付를 두고 갔어요"
 
@@ -297,6 +303,9 @@ msgstr "빈 과수원 자리"
 msgid "An orchard"
 msgstr "과수원"
 
+msgid "Ancient tea"
+msgstr "고차"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누가 다시 지어 주면 좋겠네요."
 
@@ -372,6 +381,9 @@ msgstr "대나무 울타리"
 msgid "Bamboo screen"
 msgstr "대나무 발"
 
+msgid "Bamboo shoots"
+msgstr "죽순"
+
 msgid "Bamboo thicket"
 msgstr "대나무 덤불"
 
@@ -413,6 +425,9 @@ msgstr "닭장 넓히기"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
+
+msgid "Black soybeans"
+msgstr "검은콩"
 
 msgid "Blessed"
 msgstr "축복"
@@ -612,6 +627,9 @@ msgstr "기분 좋음"
 msgid "Cherry tree"
 msgstr "벚나무"
 
+msgid "Chestnuts"
+msgstr "밤"
+
 msgid "Chicken coop"
 msgstr "닭장"
 
@@ -768,6 +786,9 @@ msgstr "소 사료"
 msgid "Crates"
 msgstr "나무 상자"
 
+msgid "Cucumbers"
+msgstr "오이"
+
 msgid "Customer Book"
 msgstr "손님 도감"
 
@@ -912,8 +933,14 @@ msgstr "동쪽 언덕"
 msgid "East town"
 msgstr "동쪽 마을"
 
+msgid "Edamame"
+msgstr "풋콩"
+
 msgid "Edging stones"
 msgstr "경계석"
+
+msgid "Eggplants"
+msgstr "가지"
 
 msgid "Eggs"
 msgstr "달걀"
@@ -1182,6 +1209,9 @@ msgstr "목표"
 msgid "Golden hour"
 msgstr "황금빛 저녁"
 
+msgid "Golden rice"
+msgstr "황금쌀"
+
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
 
@@ -1413,6 +1443,9 @@ msgstr "딸기 다이후쿠"
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
 
+msgid "In %s"
+msgstr "%s에"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
@@ -1556,6 +1589,9 @@ msgstr "코타로"
 
 msgid "Kurobane"
 msgstr "구로바네"
+
+msgid "Kyoto purple carrot"
+msgstr "교토 보라 당근"
 
 msgid "Kyūsu"
 msgstr "큐스"
@@ -1743,6 +1779,9 @@ msgstr "마츠리예요! 온 마을이 떠들썩해요. 대등롱 축제의 때�
 msgid "Matsuri-san"
 msgstr "마쓰리 씨"
 
+msgid "Matsutake"
+msgstr "송이버섯"
+
 msgid "Max"
 msgstr "최대"
 
@@ -1865,6 +1904,9 @@ msgstr "나나"
 
 msgid "Nao"
 msgstr "나오"
+
+msgid "Napa cabbage"
+msgstr "배추"
 
 msgid "Natsu"
 msgstr "나츠"
@@ -2018,6 +2060,9 @@ msgstr "돈이 부족해요"
 
 msgid "Not enough money yet."
 msgstr "아직 돈이 부족해요."
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "제철이 아니에요: 해당 계절에만 심을 수 있어요."
 
 msgid "Not met yet"
 msgstr "아직 만나지 못함"
@@ -2501,6 +2546,9 @@ msgstr "사케 노점"
 
 msgid "Sakura"
 msgstr "사쿠라"
+
+msgid "Sakura leaves"
+msgstr "벚잎"
 
 msgid "Sales"
 msgstr "판매"
@@ -3348,6 +3396,9 @@ msgstr "물가"
 msgid "Water garden"
 msgstr "물의 정원"
 
+msgid "Watermelon"
+msgstr "수박"
+
 msgid "Waters"
 msgstr "물가"
 
@@ -3383,6 +3434,9 @@ msgstr "자리를 비운 동안: %d개 판매, +%d銭"
 
 msgid "White banner"
 msgstr "흰 깃발"
+
+msgid "White strawberries"
+msgstr "흰 딸기"
 
 msgid "Willow"
 msgstr "버드나무"
@@ -3476,6 +3530,9 @@ msgstr "앵두나무"
 
 msgid "Yusura cherries"
 msgstr "앵두"
+
+msgid "Yuzu"
+msgstr "유자"
 
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"

@@ -131,6 +131,8 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"wrong_plot")
 	if crop.unlock_level > game.level:
 		return _no(&"locked")
+	if crop.season != &"" and Weather.season_of(game.now()).to_lower() != String(crop.season):  # (D254: only in its season)
+		return _no(&"out_of_season")
 	if r.payload.has("ordinal") and not plot_open(game, int(r.payload.ordinal)):
 		return _no(&"land_not_bought")
 	if r.payload.has("paddy_ordinal") and not paddy_open(game, int(r.payload.paddy_ordinal)):
@@ -1638,8 +1640,10 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	var kz: int = _roll_kokorozuke(int(order.get("tier", 0)), _is_night_guest(who), "order" + str(order.get("id", "")))
 	game.add_xp(int(order.xp))
 	game.record(&"order")
+	var rare: Dictionary = RareSeeds.roll(game, int(order.get("tier", 0)), true, "rare" + str(order.get("id", "")))  # (D254)
 	var out := _ok()
-	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox) + kz, "xp": int(order.xp), "hearts": hearts, "who": who}
+	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox) + kz, "xp": int(order.xp), "hearts": hearts, "who": who,
+		"rare": rare}
 	return out
 
 
@@ -2013,6 +2017,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 		game.kokorozuke += kz
 		game.earn("tips", 0, kz)
 		out.data.tip = kz
+	out.data["rare"] = RareSeeds.roll(game, int(profile.tier.tier), false, "visit" + who)  # (D254)
 	var first: bool = int(game.met.get(who, 0)) <= 1
 	if int(profile.tier.tier) == RarityTier.Tier.LEGENDARY and first and not game.goals_done.has("gift_" + who):
 		var piece: String = String(profile.first_visit_gift)

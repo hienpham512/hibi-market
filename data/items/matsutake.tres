@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"matsutake"
+display_name = "Matsutake"
+kind = 0
+price = 90
+colour = Color(0.56, 0.38, 0.26, 1)
+grow_seconds = 420
+seed_cost = 12
+harvest = 2
+paddy = false
+unlock_level = 6
+xp = 20
+store = &"vegetable"
+season = &"autumn"

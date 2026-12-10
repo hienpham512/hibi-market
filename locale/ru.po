@@ -120,6 +120,12 @@ msgstr "%s оставляет подарок: %d кокородзукэ."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s оставляет редкий подарок: %s (убран, в режиме стройки)."
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%s оставил редкий саженец: %s (в режиме строительства)"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%s оставил редкие семена: %s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%s оставил вам %d心付"
 
@@ -297,6 +303,9 @@ msgstr "Пустой участок сада"
 msgid "An orchard"
 msgstr "Сад"
 
+msgid "Ancient tea"
+msgstr "Древний чай"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "А пустой участок рядом, где была кондитерская… кто-то должен её отстроить."
 
@@ -372,6 +381,9 @@ msgstr "Бамбуковая изгородь"
 msgid "Bamboo screen"
 msgstr "Бамбуковая ширма"
 
+msgid "Bamboo shoots"
+msgstr "Побеги бамбука"
+
 msgid "Bamboo thicket"
 msgstr "Бамбуковые заросли"
 
@@ -413,6 +425,9 @@ msgstr "Расширить курятник"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Большие лавки вмещают больше и продают быстрее."
+
+msgid "Black soybeans"
+msgstr "Чёрная соя"
 
 msgid "Blessed"
 msgstr "Благословение"
@@ -612,6 +627,9 @@ msgstr "В духе"
 msgid "Cherry tree"
 msgstr "Сакура"
 
+msgid "Chestnuts"
+msgstr "Каштаны"
+
 msgid "Chicken coop"
 msgstr "Курятник"
 
@@ -768,6 +786,9 @@ msgstr "Корм для коров"
 msgid "Crates"
 msgstr "Ящики"
 
+msgid "Cucumbers"
+msgstr "Огурцы"
+
 msgid "Customer Book"
 msgstr "Книга гостей"
 
@@ -912,8 +933,14 @@ msgstr "Восточный холм"
 msgid "East town"
 msgstr "Восточный квартал"
 
+msgid "Edamame"
+msgstr "Эдамамэ"
+
 msgid "Edging stones"
 msgstr "Бордюрные камни"
+
+msgid "Eggplants"
+msgstr "Баклажаны"
 
 msgid "Eggs"
 msgstr "Яйца"
@@ -1182,6 +1209,9 @@ msgstr "Цели"
 msgid "Golden hour"
 msgstr "Золотой час"
 
+msgid "Golden rice"
+msgstr "Золотой рис"
+
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
 
@@ -1413,6 +1443,9 @@ msgstr "Итиго дайфуку"
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
 
+msgid "In %s"
+msgstr "Сезон: %s"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
@@ -1556,6 +1589,9 @@ msgstr "Котаро"
 
 msgid "Kurobane"
 msgstr "Куробанэ"
+
+msgid "Kyoto purple carrot"
+msgstr "Фиолетовая морковь Киото"
 
 msgid "Kyūsu"
 msgstr "Кюсу"
@@ -1743,6 +1779,9 @@ msgstr "Это Мацури! Весь город говорит: пора пра
 msgid "Matsuri-san"
 msgstr "Мацури-сан"
 
+msgid "Matsutake"
+msgstr "Мацутакэ"
+
 msgid "Max"
 msgstr "Макс."
 
@@ -1865,6 +1904,9 @@ msgstr "Нана"
 
 msgid "Nao"
 msgstr "Нао"
+
+msgid "Napa cabbage"
+msgstr "Пекинская капуста"
 
 msgid "Natsu"
 msgstr "Нацу"
@@ -2018,6 +2060,9 @@ msgstr "Не хватает денег"
 
 msgid "Not enough money yet."
 msgstr "Пока не хватает денег."
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "Не сезон: сажать можно только в свой сезон."
 
 msgid "Not met yet"
 msgstr "Ещё не встречались"
@@ -2501,6 +2546,9 @@ msgstr "Прилавок сакэ"
 
 msgid "Sakura"
 msgstr "Сакура"
+
+msgid "Sakura leaves"
+msgstr "Листья сакуры"
 
 msgid "Sales"
 msgstr "Продажи"
@@ -3348,6 +3396,9 @@ msgstr "Кромка воды"
 msgid "Water garden"
 msgstr "Водный сад"
 
+msgid "Watermelon"
+msgstr "Арбуз"
+
 msgid "Waters"
 msgstr "Воды"
 
@@ -3383,6 +3434,9 @@ msgstr "Пока вас не было: продано %d, +%d銭"
 
 msgid "White banner"
 msgstr "Белое знамя"
+
+msgid "White strawberries"
+msgstr "Белая клубника"
 
 msgid "Willow"
 msgstr "Ива"
@@ -3476,6 +3530,9 @@ msgstr "Куст войлочной вишни"
 
 msgid "Yusura cherries"
 msgstr "Войлочная вишня"
+
+msgid "Yuzu"
+msgstr "Юдзу"
 
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"

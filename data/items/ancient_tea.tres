@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"ancient_tea"
+display_name = "Ancient tea"
+kind = 0
+price = 110
+colour = Color(0.24, 0.4, 0.26, 1)
+grow_seconds = 360
+seed_cost = 0
+harvest = 3
+paddy = false
+unlock_level = 1
+xp = 22
+store = &"vegetable"
+rare = true

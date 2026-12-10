@@ -120,6 +120,12 @@ msgstr "%s vous laisse un cadeau : %d kokorozuke."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s vous laisse un cadeau rare : %s (rangé, en mode construction)."
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%s a laissé un jeune arbre rare : %s (rangé dans le mode construction)"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%s a laissé une graine rare : %s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%s vous a laissé %d心付"
 
@@ -297,6 +303,9 @@ msgstr "Une parcelle de verger vide"
 msgid "An orchard"
 msgstr "Un verger"
 
+msgid "Ancient tea"
+msgstr "Thé ancien"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Et ce terrain vide à côté, où était la confiserie... quelqu'un devrait la reconstruire."
 
@@ -372,6 +381,9 @@ msgstr "Clôture en bambou"
 msgid "Bamboo screen"
 msgstr "Paravent en bambou"
 
+msgid "Bamboo shoots"
+msgstr "Pousses de bambou"
+
 msgid "Bamboo thicket"
 msgstr "Fourré de bambous"
 
@@ -413,6 +425,9 @@ msgstr "Agrandir le poulailler"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Les étals plus grands contiennent plus et vendent plus vite."
+
+msgid "Black soybeans"
+msgstr "Haricots de soja noirs"
 
 msgid "Blessed"
 msgstr "Béni"
@@ -612,6 +627,9 @@ msgstr "Joyeux"
 msgid "Cherry tree"
 msgstr "Cerisier"
 
+msgid "Chestnuts"
+msgstr "Châtaignes"
+
 msgid "Chicken coop"
 msgstr "Poulailler"
 
@@ -768,6 +786,9 @@ msgstr "Fourrage"
 msgid "Crates"
 msgstr "Caisses"
 
+msgid "Cucumbers"
+msgstr "Concombres"
+
 msgid "Customer Book"
 msgstr "Livre des clients"
 
@@ -912,8 +933,14 @@ msgstr "Colline est"
 msgid "East town"
 msgstr "Ville est"
 
+msgid "Edamame"
+msgstr "Edamame"
+
 msgid "Edging stones"
 msgstr "Bordures en pierre"
+
+msgid "Eggplants"
+msgstr "Aubergines"
 
 msgid "Eggs"
 msgstr "Œufs"
@@ -1182,6 +1209,9 @@ msgstr "Objectifs"
 msgid "Golden hour"
 msgstr "Heure dorée"
 
+msgid "Golden rice"
+msgstr "Riz doré"
+
 msgid "Goldfish scooping"
 msgstr "Pêche aux poissons rouges"
 
@@ -1413,6 +1443,9 @@ msgstr "Ichigo daifuku"
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
 
+msgid "In %s"
+msgstr "En %s"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au marché la nuit."
 
@@ -1556,6 +1589,9 @@ msgstr "Kotaro"
 
 msgid "Kurobane"
 msgstr "Kurobane"
+
+msgid "Kyoto purple carrot"
+msgstr "Carotte violette de Kyoto"
 
 msgid "Kyūsu"
 msgstr "Kyūsu"
@@ -1743,6 +1779,9 @@ msgstr "C'est Matsuri ! Toute la ville en parle : c'est l'heure de la Fête de l
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
+msgid "Matsutake"
+msgstr "Matsutake"
+
 msgid "Max"
 msgstr "Max"
 
@@ -1865,6 +1904,9 @@ msgstr "Nana"
 
 msgid "Nao"
 msgstr "Nao"
+
+msgid "Napa cabbage"
+msgstr "Chou chinois"
 
 msgid "Natsu"
 msgstr "Natsu"
@@ -2018,6 +2060,9 @@ msgstr "Pas assez d'argent"
 
 msgid "Not enough money yet."
 msgstr "Pas encore assez d'argent."
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "Hors saison : il ne se plante qu'en sa saison."
 
 msgid "Not met yet"
 msgstr "Pas encore rencontré"
@@ -2501,6 +2546,9 @@ msgstr "Étal de saké"
 
 msgid "Sakura"
 msgstr "Sakura"
+
+msgid "Sakura leaves"
+msgstr "Feuilles de cerisier"
 
 msgid "Sales"
 msgstr "Ventes"
@@ -3348,6 +3396,9 @@ msgstr "Bord de l'eau"
 msgid "Water garden"
 msgstr "Jardin d'eau"
 
+msgid "Watermelon"
+msgstr "Pastèque"
+
 msgid "Waters"
 msgstr "Eaux"
 
@@ -3383,6 +3434,9 @@ msgstr "Pendant votre absence : %d ventes, +%d銭"
 
 msgid "White banner"
 msgstr "Bannière blanche"
+
+msgid "White strawberries"
+msgstr "Fraises blanches"
 
 msgid "Willow"
 msgstr "Saule"
@@ -3476,6 +3530,9 @@ msgstr "Cerisier de Nankin"
 
 msgid "Yusura cherries"
 msgstr "Cerises de Nankin"
+
+msgid "Yuzu"
+msgstr "Yuzu"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

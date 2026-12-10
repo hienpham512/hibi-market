@@ -120,6 +120,12 @@ msgstr "%sからの贈り物：心付け%d"
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%sが珍しい苗木を置いていきました：%s（建築モードに保管）"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%sが珍しい種を置いていきました：%s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%sが%d心付を置いていきました"
 
@@ -297,6 +303,9 @@ msgstr "空いた果樹の区画"
 msgid "An orchard"
 msgstr "果樹園"
 
+msgid "Ancient tea"
+msgstr "古茶"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰かまた建ててくれないかしら。"
 
@@ -372,6 +381,9 @@ msgstr "竹垣"
 msgid "Bamboo screen"
 msgstr "竹すだれ"
 
+msgid "Bamboo shoots"
+msgstr "たけのこ"
+
 msgid "Bamboo thicket"
 msgstr "竹やぶ"
 
@@ -413,6 +425,9 @@ msgstr "鶏小屋を広げる"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "大きい屋台はたくさん置けて、早く売れます。"
+
+msgid "Black soybeans"
+msgstr "黒豆"
 
 msgid "Blessed"
 msgstr "祝福中"
@@ -612,6 +627,9 @@ msgstr "ごきげん"
 msgid "Cherry tree"
 msgstr "桜の木"
 
+msgid "Chestnuts"
+msgstr "栗"
+
 msgid "Chicken coop"
 msgstr "鶏小屋"
 
@@ -768,6 +786,9 @@ msgstr "牛のエサ"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Cucumbers"
+msgstr "きゅうり"
+
 msgid "Customer Book"
 msgstr "お客さま図鑑"
 
@@ -912,8 +933,14 @@ msgstr "東の丘"
 msgid "East town"
 msgstr "東町"
 
+msgid "Edamame"
+msgstr "枝豆"
+
 msgid "Edging stones"
 msgstr "縁石"
+
+msgid "Eggplants"
+msgstr "なす"
 
 msgid "Eggs"
 msgstr "卵"
@@ -1182,6 +1209,9 @@ msgstr "目標"
 msgid "Golden hour"
 msgstr "夕暮れ"
 
+msgid "Golden rice"
+msgstr "黄金米"
+
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
 
@@ -1413,6 +1443,9 @@ msgstr "いちご大福"
 msgid "Imo yōkan"
 msgstr "芋ようかん"
 
+msgid "In %s"
+msgstr "%sに"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
@@ -1556,6 +1589,9 @@ msgstr "小太郎"
 
 msgid "Kurobane"
 msgstr "黒羽"
+
+msgid "Kyoto purple carrot"
+msgstr "京紫にんじん"
 
 msgid "Kyūsu"
 msgstr "急須"
@@ -1743,6 +1779,9 @@ msgstr "祭だよ！町じゅうが噂してる。大灯籠祭りの時が来た
 msgid "Matsuri-san"
 msgstr "祭さん"
 
+msgid "Matsutake"
+msgstr "松茸"
+
 msgid "Max"
 msgstr "最大"
 
@@ -1865,6 +1904,9 @@ msgstr "奈々"
 
 msgid "Nao"
 msgstr "直"
+
+msgid "Napa cabbage"
+msgstr "白菜"
 
 msgid "Natsu"
 msgstr "夏"
@@ -2018,6 +2060,9 @@ msgstr "お金が足りません"
 
 msgid "Not enough money yet."
 msgstr "まだお金が足りません。"
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "季節外れです：その季節にしか植えられません。"
 
 msgid "Not met yet"
 msgstr "まだ会っていない"
@@ -2501,6 +2546,9 @@ msgstr "酒の屋台"
 
 msgid "Sakura"
 msgstr "さくら"
+
+msgid "Sakura leaves"
+msgstr "桜の葉"
 
 msgid "Sales"
 msgstr "売上"
@@ -3348,6 +3396,9 @@ msgstr "水辺"
 msgid "Water garden"
 msgstr "水の庭"
 
+msgid "Watermelon"
+msgstr "すいか"
+
 msgid "Waters"
 msgstr "水辺"
 
@@ -3383,6 +3434,9 @@ msgstr "留守の間に：%d個売れて +%d銭"
 
 msgid "White banner"
 msgstr "白ののぼり"
+
+msgid "White strawberries"
+msgstr "白いちご"
 
 msgid "Willow"
 msgstr "柳"
@@ -3476,6 +3530,9 @@ msgstr "ゆすらうめの木"
 
 msgid "Yusura cherries"
 msgstr "ゆすらうめ"
+
+msgid "Yuzu"
+msgstr "柚子"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"

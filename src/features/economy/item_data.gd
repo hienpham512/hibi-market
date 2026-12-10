@@ -23,6 +23,10 @@ enum Kind { CROP, PRODUCT, FRUIT, MATERIAL, FISH }  # (FRUIT from the orchard, M
 @export var store: StringName = &""
 ## A catch: the water it comes from (river, lake, sea: D92).
 @export var water: StringName = &""
+## D254: a seasonal crop's season (spring, summer, autumn, winter): planted only then; "" for any season.
+@export var season: StringName = &""
+## D254: a rare seed: never in the seed shop; it drops from orders and customers (the trader ship sells some).
+@export var rare: bool = false
 
 
 ## What a spirit pays at night.

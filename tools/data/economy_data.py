@@ -20,7 +20,27 @@ CROPS = [
     ("sesame", "Sesame", 36, (0.95, 0.90, 0.78), 300, 6, 3, False, 6, 12, "vegetable"),
     ("kabocha", "Kabocha", 46, (0.92, 0.50, 0.17), 360, 8, 3, False, 7, 15, "vegetable"),
     ("strawberry", "Strawberries", 58, (0.90, 0.28, 0.30), 420, 10, 3, False, 8, 19, "vegetable"),
+    # D254: seasonal crops (planted only in their season; already planted ones finish)
+    ("bamboo_shoot", "Bamboo shoots", 26, (0.70, 0.52, 0.30), 200, 4, 3, False, 2, 6, "vegetable"),
+    ("sakura_leaf", "Sakura leaves", 18, (0.50, 0.66, 0.36), 150, 3, 3, False, 2, 5, "vegetable"),
+    ("edamame", "Edamame", 16, (0.50, 0.74, 0.32), 120, 3, 3, False, 2, 4, "vegetable"),
+    ("cucumber", "Cucumbers", 14, (0.30, 0.52, 0.26), 100, 2, 3, False, 1, 3, "vegetable"),
+    ("eggplant", "Eggplants", 24, (0.30, 0.16, 0.38), 180, 4, 3, False, 3, 6, "vegetable"),
+    ("watermelon", "Watermelon", 70, (0.24, 0.50, 0.26), 480, 10, 2, False, 5, 18, "vegetable"),
+    ("chestnut", "Chestnuts", 40, (0.48, 0.28, 0.16), 300, 6, 3, False, 4, 10, "vegetable"),
+    ("matsutake", "Matsutake", 90, (0.56, 0.38, 0.26), 420, 12, 2, False, 6, 20, "vegetable"),
+    ("napa_cabbage", "Napa cabbage", 12, (0.84, 0.90, 0.64), 100, 2, 3, False, 1, 3, "vegetable"),
+    ("yuzu", "Yuzu", 34, (0.96, 0.80, 0.24), 260, 6, 3, False, 3, 8, "vegetable"),
+    # D254: rare seeds (never in the seed shop: they drop from orders and customers, or the trader ship sells them)
+    ("golden_rice", "Golden rice", 30, (0.98, 0.80, 0.24), 120, 0, 3, True, 1, 8, "vegetable"),
+    ("black_soybean", "Black soybeans", 60, (0.24, 0.20, 0.20), 200, 0, 3, False, 1, 12, "vegetable"),
+    ("white_strawberry", "White strawberries", 180, (0.98, 0.94, 0.88), 420, 0, 3, False, 1, 30, "vegetable"),
+    ("purple_carrot", "Kyoto purple carrot", 45, (0.50, 0.22, 0.48), 180, 0, 3, False, 1, 10, "vegetable"),
+    ("ancient_tea", "Ancient tea", 110, (0.24, 0.40, 0.26), 360, 0, 3, False, 1, 22, "vegetable"),
 ]
+SEASON = {"bamboo_shoot": "spring", "sakura_leaf": "spring", "edamame": "summer", "cucumber": "summer", "eggplant": "summer",
+          "watermelon": "summer", "chestnut": "autumn", "matsutake": "autumn", "napa_cabbage": "winter", "yuzu": "winter"}
+RARE = {"golden_rice", "black_soybean", "white_strawberry", "purple_carrot", "ancient_tea"}
 PRODUCTS = [
     ("mochi", "Mochi", 15, (0.98, 0.95, 0.90), 1, "sweets"),
     ("dango", "Dango", 45, (0.95, 0.75, 0.80), 3, "sweets"),
@@ -187,10 +207,14 @@ def main():
     os.makedirs("data/recipes", exist_ok=True)
     col = lambda c: f"Color({c[0]}, {c[1]}, {c[2]}, 1)"
     for cid, name, price, c, grow, seed, harvest, paddy, unlock, xp, store in CROPS:
-        write(f"data/items/{cid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
-              {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 0, "price": price, "colour": col(c), "grow_seconds": grow,
-               "seed_cost": seed, "harvest": harvest, "paddy": "true" if paddy else "false", "unlock_level": unlock, "xp": xp,
-               "store": f'&"{store}"'})
+        fields = {"id": f'&"{cid}"', "display_name": f'"{name}"', "kind": 0, "price": price, "colour": col(c), "grow_seconds": grow,
+                  "seed_cost": seed, "harvest": harvest, "paddy": "true" if paddy else "false", "unlock_level": unlock, "xp": xp,
+                  "store": f'&"{store}"'}
+        if cid in SEASON:
+            fields["season"] = f'&"{SEASON[cid]}"'
+        if cid in RARE:
+            fields["rare"] = "true"
+        write(f"data/items/{cid}.tres", "res://src/features/economy/item_data.gd", "ItemData", fields)
     for pid, name, price, c, xp, store in PRODUCTS:
         write(f"data/items/{pid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{pid}"', "display_name": f'"{name}"', "kind": 1, "price": price, "colour": col(c), "xp": xp,

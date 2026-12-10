@@ -971,7 +971,218 @@ def rice(st, rnd):
                               0.019 * sz, 0.0065 * sz, head_c[(g + q + sd2) % 2], sides=4)
                 prev = nxt
 
-CROPS = {"daikon": daikon, "cabbage": cabbage, "soybeans": soybeans, "tea_leaves": tea_leaves, "azuki": azuki,
+# --- D254: the seasonal crops (overnight list 2.3) ---------------------------------------------------------------------
+
+def _recolour(prefix, colour):
+    """Parts whose name starts with `prefix` take another colour (a plant built like another, its own fruit)."""
+    for i, (o, c) in enumerate(PARTS):
+        if o.name.startswith(prefix):
+            PARTS[i] = (o, colour)
+
+
+def _recolour_plain(prefix, colour):
+    """As _recolour, and drops any painted gradient on those parts (their colour is the new one, lit as usual)."""
+    for i, (o, c) in enumerate(PARTS):
+        if o.name.startswith(prefix):
+            for key in ("vgrad", "grad_dark", "grad_light", "gradient_from"):
+                if key in o:
+                    del o[key]
+            PARTS[i] = (o, colour)
+
+
+# D254: rare seeds (they drop from orders and customers): another crop's plant in its own colours
+def golden_rice(st, rnd):
+    rice(st, rnd)
+    if st >= 2:
+        _recolour_plain("RiceGrain", rgb(250, 206, 60))
+
+
+def black_soybean(st, rnd):
+    soybeans(st, rnd)
+    _recolour_plain("SoyPod", rgb(70, 60, 56))
+
+
+def white_strawberry(st, rnd):
+    strawberry(st, rnd)
+    _recolour_plain("Berry", rgb(250, 240, 226))
+    _recolour_plain("Seed", rgb(230, 120, 120))
+
+
+def purple_carrot(st, rnd):
+    daikon(st, rnd)
+    for o, c in PARTS:
+        if o.name.startswith("DaikonRoot"):
+            o["vgrad"] = [*rgb(120, 52, 120), *rgb(170, 90, 160), 0.0, 0.2]
+
+
+def ancient_tea(st, rnd):
+    tea_leaves(st, rnd)
+    _recolour_plain("TeaLeaf", rgb(46, 96, 58))
+
+
+def edamame(st, rnd):
+    """Summer: a soybean plant picked young, its fuzzy pods bright green."""
+    soybeans(st, rnd)
+    _recolour("SoyPod", rgb(120, 182, 76))
+
+
+def napa_cabbage(st, rnd):
+    """Winter: a tall napa cabbage, its pale crinkled head standing upright."""
+    cabbage(st, rnd)
+    for o, _ in PARTS:
+        o.scale.z *= 1.5
+        o.location.z *= 1.5
+    _recolour("CabbageHead", rgb(214, 228, 170))
+
+
+def _vine_plant(st, rnd, name, fruit_at):
+    """A trailing vine over the soil, round leaves on stalks, curling tendrils (kabocha's vines), and its fruit."""
+    if st == 0:
+        return sprout(rnd)
+    vine_col = rgb(132, 176, 72)
+    for v in range(3):
+        yaw = v * math.tau / 3 + 0.4 + rnd.uniform(-0.3, 0.3)
+        length = (0.14, 0.22, 0.26)[st - 1]
+        pts = [Vector((math.cos(yaw) * length * t - math.sin(yaw) * math.sin(t * 3 + v) * 0.04 * t,
+                       math.sin(yaw) * length * t + math.cos(yaw) * math.sin(t * 3 + v) * 0.04 * t, 0.015)) for t in (0, 0.25, 0.5, 0.75, 1.0)]
+        path = vine(f"{name}Vine{v}", pts, 0.006, 0.004, vine_col, per=3)
+        for q, t in enumerate((0.4, 0.9)):
+            at = path[int(t * (len(path) - 1))]
+            top = at + Vector((0, 0, 0.05))
+            stem(f"{name}Stalk{v}_{q}", tuple(at), tuple(top), 0.0035, 0.003, vine_col)
+            lobed(f"{name}Leaf{v}_{q}", tuple(top), yaw + rnd.uniform(-0.6, 0.6), (0.08, 0.11, 0.12)[st - 1] * 1.2,
+                  (rgb(64, 122, 60), rgb(74, 132, 62))[(v + q) % 2], rnd=rnd)
+            if q == 0:
+                tendril(f"{name}Curl{v}", tuple(at + Vector((0, 0, 0.01))), 0.015, 2.0, vine_col)
+    if st >= 2:
+        fruit_at(st)
+
+
+def cucumber(st, rnd):
+    """Summer: cucumber vines, small yellow flowers, then long bumpy green cucumbers lying on the soil."""
+    def fruits(st):
+        if st == 2:
+            for i in range(3):
+                flower(f"CukeFlower{i}", (0.06 * math.cos(i * 2.1), 0.06 * math.sin(i * 2.1), 0.07), 0.016, rgb(248, 220, 80))
+            return
+        for i in range(3):
+            yaw = i * 2.1 + 0.3
+            tube_body(f"Cuke{i}", (math.cos(yaw) * 0.05, math.sin(yaw) * 0.05, 0.03), (math.cos(yaw), math.sin(yaw), -0.05), 0.15,
+                      lambda t: 0.022 * spindle(t) ** 0.4, rgb(70, 128, 62), bumps=4, bump_amt=0.15)
+    _vine_plant(st, rnd, "Cuke", fruits)
+
+
+def watermelon(st, rnd):
+    """Summer: watermelon vines and one big round striped melon."""
+    def fruits(st):
+        r = 0.07 if st == 2 else 0.15
+        o = fruit("Melon", (0.02, 0.0, r * 0.95), r, rgb(52, 120, 62) if st == 3 else rgb(110, 170, 90), squash=0.92)
+        keepout((0.02, 0, r), (r, r, r))
+    _vine_plant(st, rnd, "Melon", fruits)
+
+
+def eggplant(st, rnd):
+    """Summer: an upright eggplant bush, big soft leaves, purple flowers, glossy deep-purple eggplants hanging."""
+    if st == 0:
+        return sprout(rnd)
+    h = (0.12, 0.2, 0.24)[st - 1]
+    stem("EggStem", (0, 0, 0), (0, 0, h), 0.008, 0.005, rgb(96, 80, 110))
+    for i in range((4, 6, 7)[st - 1]):
+        yaw = i * 2.3 + rnd.uniform(-0.2, 0.2)
+        z = h * (0.35 + 0.1 * i % (h * 3 + 1))
+        rleaf(f"EggLeaf{i}", (0, 0, min(h, 0.05 + i * h / 8)), yaw, 1.0 + rnd.uniform(-0.15, 0.15), 0.11, 0.08,
+              (rgb(66, 118, 66), rgb(78, 130, 70))[i % 2], bend=0.4, cup=0.4, wave=0.15, prof=_round_leaf, seed=i)
+    if st == 2:
+        for i in range(2):
+            flower(f"EggFlower{i}", (0.03 * (i * 2 - 1), 0.02, h * 0.7), 0.015, rgb(178, 132, 210), rgb(250, 210, 80))
+    if st == 3:
+        for i in range(3):
+            yaw = i * 2.1 + 0.5
+            tube_body(f"Eggplant{i}", (math.cos(yaw) * 0.05, math.sin(yaw) * 0.05, h * 0.65), (math.cos(yaw) * 0.3, math.sin(yaw) * 0.3, -1.0), 0.12,
+                      lambda t: 0.028 * (0.4 + 0.6 * t) * spindle(t) ** 0.3, rgb(70, 36, 92))
+
+
+def bamboo_shoot(st, rnd):
+    """Spring: bamboo shoots pushing out of the soil, pointed and wrapped in brown husk, a green tip."""
+    mound(0.2)
+    n = (1, 2, 3, 3)[st]
+    for i in range(n):
+        yaw = i * 2.2 + 0.4
+        at = (math.cos(yaw) * 0.05 * (i > 0), math.sin(yaw) * 0.05 * (i > 0), 0.0)
+        hgt = (0.05, 0.1, 0.16, 0.22)[st] * (1.0 - 0.2 * i)
+        tube_body(f"Shoot{i}", at, (0.05 * math.cos(yaw), 0.05 * math.sin(yaw), 1.0), hgt,
+                  lambda t, hgt=hgt: hgt * 0.32 * (1.0 - t) ** 0.8, rgb(170, 128, 70), ribs=6, rib_amt=0.08)
+        fruit(f"ShootTip{i}", (at[0], at[1], hgt * 0.95), 0.012, rgb(140, 170, 80))
+
+
+def sakura_leaf(st, rnd):
+    """Spring: a young sakura sapling grown for its leaves (to wrap sakura mochi), a few pink blossoms ripe."""
+    if st == 0:
+        return sprout(rnd, rgb(130, 170, 100))
+    h = (0.14, 0.22, 0.28)[st - 1]
+    stem("SakuraStem", (0, 0, 0), (0.01, 0, h), 0.008, 0.005, rgb(110, 70, 60))
+    for i in range((4, 7, 9)[st - 1]):
+        yaw = i * 2.4
+        z = 0.05 + (h - 0.05) * i / 9
+        rleaf(f"SakuraLeaf{i}", (0, 0, z), yaw, 1.1, 0.08, 0.05, (rgb(96, 150, 72), rgb(120, 160, 84))[i % 2], bend=0.35, cup=0.3,
+              wave=0.1, seed=i)
+    if st == 3:
+        for i in range(4):
+            flower(f"SakuraFlower{i}", (0.03 * math.cos(i * 1.6), 0.03 * math.sin(i * 1.6), h * 0.9), 0.016, rgb(250, 196, 210),
+                   rgb(240, 150, 170))
+
+
+def chestnut(st, rnd):
+    """Autumn: a young chestnut bush, long toothed leaves, spiky green burrs splitting to show brown nuts."""
+    if st == 0:
+        return sprout(rnd)
+    h = (0.12, 0.2, 0.24)[st - 1]
+    stem("ChestStem", (0, 0, 0), (0, 0, h), 0.009, 0.006, rgb(110, 82, 60))
+    rosette("ChestLeaf", rnd, (5, 8, 9)[st - 1], 0.13, 0.05, 0.9, base=(0, 0, h * 0.6))
+    if st >= 2:
+        for i in range(3 if st == 3 else 2):
+            yaw = i * 2.1
+            at = (math.cos(yaw) * 0.06, math.sin(yaw) * 0.06, h * 0.75)
+            fruit(f"Burr{i}", at, 0.03, rgb(150, 176, 80) if st == 2 else rgb(170, 150, 80))
+            if st == 3:
+                fruit(f"Nut{i}", (at[0], at[1], at[2] + 0.022), 0.018, rgb(120, 70, 40), squash=0.8)
+
+
+def matsutake(st, rnd):
+    """Autumn: matsutake mushrooms rising from fallen pine needles, thick pale stems, brown caps."""
+    mound(0.2)
+    for i in range(10):  # (pine needles on the soil)
+        yaw = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0.02, 0.14)
+        stem(f"Needle{i}", (math.cos(yaw) * d, math.sin(yaw) * d, 0.012), (math.cos(yaw) * d + 0.04, math.sin(yaw) * d + 0.01, 0.014),
+             0.002, 0.002, rgb(150, 110, 60), verts=4, curve=False)
+    n = (1, 2, 3, 3)[st]
+    for i in range(n):
+        yaw = i * 2.2 + 0.3
+        at = (math.cos(yaw) * 0.05 * (i > 0), math.sin(yaw) * 0.05 * (i > 0), 0.0)
+        hgt = (0.03, 0.07, 0.11, 0.14)[st] * (1.0 - 0.15 * i)
+        stem(f"MStem{i}", at, (at[0], at[1], hgt), 0.016, 0.012, rgb(236, 224, 200), verts=10, curve=False)
+        ball(f"MCap{i}", (at[0], at[1], hgt), (0.034, 0.034, 0.02 if st < 3 else 0.026), rgb(126, 84, 56))
+
+
+def yuzu(st, rnd):
+    """Winter: a small yuzu bush, glossy dark leaves and knobbly yellow fruit."""
+    if st == 0:
+        return sprout(rnd, rgb(80, 130, 70))
+    h = (0.12, 0.2, 0.24)[st - 1]
+    stem("YuzuStem", (0, 0, 0), (0, 0, h), 0.009, 0.006, rgb(110, 90, 60))
+    rosette("YuzuLeaf", rnd, (5, 8, 10)[st - 1], 0.1, 0.05, 0.8, base=(0, 0, h * 0.55), colours=(rgb(46, 100, 56), rgb(58, 112, 60), rgb(52, 106, 58)))
+    if st >= 2:
+        for i in range(3 if st == 3 else 2):
+            yaw = i * 2.1 + 0.4
+            fruit(f"Yuzu{i}", (math.cos(yaw) * 0.07, math.sin(yaw) * 0.07, h * 0.8), 0.032,
+                  rgb(130, 170, 70) if st == 2 else rgb(246, 206, 60), squash=0.9)
+
+
+CROPS = {"golden_rice": golden_rice, "black_soybean": black_soybean, "white_strawberry": white_strawberry, "purple_carrot": purple_carrot,
+         "ancient_tea": ancient_tea, "edamame": edamame, "napa_cabbage": napa_cabbage, "cucumber": cucumber, "watermelon": watermelon, "eggplant": eggplant,
+         "bamboo_shoot": bamboo_shoot, "sakura_leaf": sakura_leaf, "chestnut": chestnut, "matsutake": matsutake, "yuzu": yuzu,
+         "daikon": daikon, "cabbage": cabbage, "soybeans": soybeans, "tea_leaves": tea_leaves, "azuki": azuki,
          "wheat": wheat, "strawberry": strawberry, "rice": rice, "sweet_potato": sweet_potato, "sesame": sesame, "kabocha": kabocha}
 
 

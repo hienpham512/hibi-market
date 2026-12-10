@@ -120,6 +120,12 @@ msgstr "%s送你一份礼物：心付%d"
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%s留下了一棵稀有树苗：%s（存放在建造模式中）"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%s留下了稀有种子：%s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%s留下了%d心付"
 
@@ -297,6 +303,9 @@ msgstr "空的果园地块"
 msgid "An orchard"
 msgstr "果园"
 
+msgid "Ancient tea"
+msgstr "古树茶"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新建起来就好了。"
 
@@ -372,6 +381,9 @@ msgstr "竹篱笆"
 msgid "Bamboo screen"
 msgstr "竹帘"
 
+msgid "Bamboo shoots"
+msgstr "竹笋"
+
 msgid "Bamboo thicket"
 msgstr "竹丛"
 
@@ -413,6 +425,9 @@ msgstr "扩建鸡舍"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "更大的摊位能放更多货，卖得更快。"
+
+msgid "Black soybeans"
+msgstr "黑豆"
 
 msgid "Blessed"
 msgstr "受到祝福"
@@ -612,6 +627,9 @@ msgstr "心情愉快"
 msgid "Cherry tree"
 msgstr "樱花树"
 
+msgid "Chestnuts"
+msgstr "栗子"
+
 msgid "Chicken coop"
 msgstr "鸡舍"
 
@@ -768,6 +786,9 @@ msgstr "牛饲料"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Cucumbers"
+msgstr "黄瓜"
+
 msgid "Customer Book"
 msgstr "客人图鉴"
 
@@ -912,8 +933,14 @@ msgstr "东丘"
 msgid "East town"
 msgstr "东町"
 
+msgid "Edamame"
+msgstr "毛豆"
+
 msgid "Edging stones"
 msgstr "路缘石"
+
+msgid "Eggplants"
+msgstr "茄子"
 
 msgid "Eggs"
 msgstr "鸡蛋"
@@ -1182,6 +1209,9 @@ msgstr "目标"
 msgid "Golden hour"
 msgstr "黄金时刻"
 
+msgid "Golden rice"
+msgstr "黄金米"
+
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
 
@@ -1413,6 +1443,9 @@ msgstr "草莓大福"
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
 
+msgid "In %s"
+msgstr "%s可种"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
@@ -1556,6 +1589,9 @@ msgstr "小太郎"
 
 msgid "Kurobane"
 msgstr "黑羽"
+
+msgid "Kyoto purple carrot"
+msgstr "京都紫胡萝卜"
 
 msgid "Kyūsu"
 msgstr "急须"
@@ -1743,6 +1779,9 @@ msgstr "我是祭！全镇都在说：大灯笼节的时候到了！"
 msgid "Matsuri-san"
 msgstr "祭先生"
 
+msgid "Matsutake"
+msgstr "松茸"
+
 msgid "Max"
 msgstr "最多"
 
@@ -1865,6 +1904,9 @@ msgstr "奈奈"
 
 msgid "Nao"
 msgstr "直"
+
+msgid "Napa cabbage"
+msgstr "白菜"
 
 msgid "Natsu"
 msgstr "夏"
@@ -2018,6 +2060,9 @@ msgstr "钱不够"
 
 msgid "Not enough money yet."
 msgstr "钱还不够。"
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "不是当季：只能在对应季节种植。"
 
 msgid "Not met yet"
 msgstr "尚未相遇"
@@ -2501,6 +2546,9 @@ msgstr "清酒摊"
 
 msgid "Sakura"
 msgstr "樱"
+
+msgid "Sakura leaves"
+msgstr "樱花叶"
 
 msgid "Sales"
 msgstr "销售"
@@ -3348,6 +3396,9 @@ msgstr "水边"
 msgid "Water garden"
 msgstr "水之庭"
 
+msgid "Watermelon"
+msgstr "西瓜"
+
 msgid "Waters"
 msgstr "水域"
 
@@ -3383,6 +3434,9 @@ msgstr "你不在时：卖出 %d 件，+%d銭"
 
 msgid "White banner"
 msgstr "白旗"
+
+msgid "White strawberries"
+msgstr "白草莓"
 
 msgid "Willow"
 msgstr "柳树"
@@ -3476,6 +3530,9 @@ msgstr "毛樱桃丛"
 
 msgid "Yusura cherries"
 msgstr "毛樱桃"
+
+msgid "Yuzu"
+msgstr "柚子"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"

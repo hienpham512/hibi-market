@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"purple_carrot"
+display_name = "Kyoto purple carrot"
+kind = 0
+price = 45
+colour = Color(0.5, 0.22, 0.48, 1)
+grow_seconds = 180
+seed_cost = 0
+harvest = 3
+paddy = false
+unlock_level = 1
+xp = 10
+store = &"vegetable"
+rare = true

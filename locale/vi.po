@@ -120,6 +120,12 @@ msgstr "%s để lại quà: %d kokorozuke."
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
 
+msgid "%s left a rare sapling: %s (stored in build mode)"
+msgstr "%s để lại một cây giống hiếm: %s (cất trong chế độ xây dựng)"
+
+msgid "%s left a rare seed: %s ×%d"
+msgstr "%s để lại hạt giống hiếm: %s ×%d"
+
 msgid "%s left you %d心付"
 msgstr "%s để lại cho bạn %d心付"
 
@@ -297,6 +303,9 @@ msgstr "Ô vườn cây trống"
 msgid "An orchard"
 msgstr "Một vườn cây"
 
+msgid "Ancient tea"
+msgstr "Trà cổ thụ"
+
 msgid "And that empty lot beside me, where the sweets store was... someone should build it again."
 msgstr "Còn mảnh đất trống bên cạnh, chỗ tiệm bánh kẹo ngày xưa... ai đó nên xây lại."
 
@@ -372,6 +381,9 @@ msgstr "Hàng rào tre"
 msgid "Bamboo screen"
 msgstr "Mành tre"
 
+msgid "Bamboo shoots"
+msgstr "Măng tre"
+
 msgid "Bamboo thicket"
 msgstr "Bụi tre"
 
@@ -413,6 +425,9 @@ msgstr "Mở rộng chuồng gà"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Sạp lớn hơn chứa nhiều hơn và bán nhanh hơn."
+
+msgid "Black soybeans"
+msgstr "Đậu nành đen"
 
 msgid "Blessed"
 msgstr "Được ban phước"
@@ -612,6 +627,9 @@ msgstr "Vui vẻ"
 msgid "Cherry tree"
 msgstr "Cây anh đào"
 
+msgid "Chestnuts"
+msgstr "Hạt dẻ"
+
 msgid "Chicken coop"
 msgstr "Chuồng gà"
 
@@ -768,6 +786,9 @@ msgstr "Thức ăn cho bò"
 msgid "Crates"
 msgstr "Thùng thưa"
 
+msgid "Cucumbers"
+msgstr "Dưa chuột"
+
 msgid "Customer Book"
 msgstr "Sổ tay khách hàng"
 
@@ -912,8 +933,14 @@ msgstr "Đồi phía đông"
 msgid "East town"
 msgstr "Phố phía đông"
 
+msgid "Edamame"
+msgstr "Đậu nành non"
+
 msgid "Edging stones"
 msgstr "Đá viền"
+
+msgid "Eggplants"
+msgstr "Cà tím"
 
 msgid "Eggs"
 msgstr "Trứng"
@@ -1182,6 +1209,9 @@ msgstr "Mục tiêu"
 msgid "Golden hour"
 msgstr "Hoàng hôn vàng"
 
+msgid "Golden rice"
+msgstr "Gạo vàng"
+
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
 
@@ -1413,6 +1443,9 @@ msgstr "Daifuku dâu"
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
 
+msgid "In %s"
+msgstr "Vào %s"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
 
@@ -1556,6 +1589,9 @@ msgstr "Kotaro"
 
 msgid "Kurobane"
 msgstr "Kurobane"
+
+msgid "Kyoto purple carrot"
+msgstr "Cà rốt tím Kyoto"
 
 msgid "Kyūsu"
 msgstr "Kyūsu"
@@ -1743,6 +1779,9 @@ msgstr "Matsuri đây! Cả thị trấn đang bàn tán: đã đến Đại l�
 msgid "Matsuri-san"
 msgstr "Matsuri-san"
 
+msgid "Matsutake"
+msgstr "Nấm matsutake"
+
 msgid "Max"
 msgstr "Tối đa"
 
@@ -1865,6 +1904,9 @@ msgstr "Nana"
 
 msgid "Nao"
 msgstr "Nao"
+
+msgid "Napa cabbage"
+msgstr "Cải thảo"
 
 msgid "Natsu"
 msgstr "Natsu"
@@ -2018,6 +2060,9 @@ msgstr "Không đủ tiền"
 
 msgid "Not enough money yet."
 msgstr "Chưa đủ tiền."
+
+msgid "Not in season: it can only be planted in its season."
+msgstr "Trái mùa: chỉ trồng được vào mùa của nó."
 
 msgid "Not met yet"
 msgstr "Chưa gặp"
@@ -2501,6 +2546,9 @@ msgstr "Sạp rượu sake"
 
 msgid "Sakura"
 msgstr "Sakura"
+
+msgid "Sakura leaves"
+msgstr "Lá anh đào"
 
 msgid "Sales"
 msgstr "Doanh thu"
@@ -3348,6 +3396,9 @@ msgstr "Mép nước"
 msgid "Water garden"
 msgstr "Vườn nước"
 
+msgid "Watermelon"
+msgstr "Dưa hấu"
+
 msgid "Waters"
 msgstr "Vùng nước"
 
@@ -3383,6 +3434,9 @@ msgstr "Khi bạn vắng mặt: bán %d món, +%d銭"
 
 msgid "White banner"
 msgstr "Cờ trắng"
+
+msgid "White strawberries"
+msgstr "Dâu tây trắng"
 
 msgid "Willow"
 msgstr "Cây liễu"
@@ -3476,6 +3530,9 @@ msgstr "Bụi anh đào yusura"
 
 msgid "Yusura cherries"
 msgstr "Anh đào yusura"
+
+msgid "Yuzu"
+msgstr "Quả yuzu"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"

@@ -1014,6 +1014,8 @@ func _reason(error: StringName) -> String:
 			return tr("No saplings: Tama's farm store sells them.")
 		&"no_seeds":
 			return tr("No seeds left: buy more at the farm store.")
+		&"out_of_season":
+			return tr("Not in season: it can only be planted in its season.")
 		&"queue_full":
 			return tr("The workshop's queue is full: collect first or upgrade it.")
 		&"not_growing":
@@ -2789,6 +2791,7 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 		hud.toast(tr("%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning.") % name_text)
 	if int(r.data.tip) > 0:
 		_kokorozuke_tip(p, c, profile, int(r.data.tip))
+	_rare_found(r.data.get("rare", {}), name_text)
 	var gift := String(r.data.gift)
 	if gift.is_empty():
 		return
@@ -3462,6 +3465,7 @@ func _deliver(id: String) -> void:
 	if int(r.data.fox) > 0:
 		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
+	_rare_found(r.data.get("rare", {}), _who_name(who))
 	hold_overlays(1.4)
 	var c := _character(who)
 	if c != null:
@@ -4179,7 +4183,14 @@ func close_window() -> void:
 
 
 func _store_seeds(w: CatalogWindow) -> void:
+	var season: String = Weather.season_of(game.now()).to_lower()
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		if item.rare:
+			continue  # (D254: rare seeds only drop, or come by the trader ship)
+		if item.season != &"" and String(item.season) != season:
+			w.card(String(item.id), tr(item.display_name), tr("In %s") % tr(String(item.season).capitalize()), false, func() -> void: pass,
+				Color(UiPanel.TEXT, 0.5))
+			continue
 		var locked: bool = item.unlock_level > game.level
 		var have: int = int(game.seeds.get(String(item.id), 0))
 		var crop: ItemData = item
@@ -5397,6 +5408,23 @@ func overnight_shot(name: String) -> void:
 				pick.in_menu = true
 				game.lots["shot_noodle"] = "noodle"
 				open_store(m, pick, 1))
+		"seasonal":
+			places.switch_to(&"farm")
+			var crops: Array[String] = ["bamboo_shoot", "sakura_leaf", "edamame", "cucumber", "eggplant", "watermelon", "chestnut",
+				"matsutake", "napa_cabbage", "yuzu", "black_soybean", "white_strawberry", "purple_carrot", "ancient_tea"]
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var f: PlaceBase = places.places[&"farm"]
+				var n: int = 0
+				for i: int in f.layout.pieces.size():
+					if f.layout.pieces[i].kind == PlacePiece.Kind.FIELD and n < crops.size():
+						game.fields[field_key(i)] = {"crop": crops[n], "planted_at": game.now() - 99999}
+						game.untilled.erase(field_key(i))
+						if n == 0:
+							f.camera.target_position = f.piece_nodes[i].position + Vector3(2.5, 0, 1.5)
+						n += 1
+				if f.has_method("set_hour"):
+					f.set_hour(11.0)
+				f.camera.target_zoom = 0.12)
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -5710,3 +5738,20 @@ func _plate_ready() -> void:
 				_plate(market, slot)
 			else:
 				ask(&"plate", {"store": store})
+
+
+
+## D254: a rare seed or tree came with a customer: a notification (tap: the storehouse's seeds, or build mode).
+func _rare_found(drop: Variant, from: String) -> void:
+	if not (drop is Dictionary) or (drop as Dictionary).is_empty():
+		return
+	var d: Dictionary = drop
+	_sound(&"chime")
+	if String(d.kind) == "seed":
+		var crop: ItemData = game.items.get(StringName(String(d.id))) as ItemData
+		notify("rare_customer", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
+			open_storehouse, "", "seed_rare")
+	else:
+		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
+		notify("rare_customer", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
+			null, "", "sapling")

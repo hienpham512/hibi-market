@@ -43,3 +43,27 @@ func test_free_turns_are_kept() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"rotate_piece", {"key": "f12", "degrees": 375.0})).accepted, "turned")
 	assert_near(float(game.rotations["f12"]), 15.0, 0.001, "wrapped to 15°")
 	UtcClock.set_shared(null)
+
+
+## D254: seasonal crops only in their season; rare seeds drop and are remembered; rare customers' long orders.
+func test_seasons_rare_seeds_and_long_orders() -> void:
+	_setup()
+	game.level = 10
+	game.seeds = {"cucumber": 2, "napa_cabbage": 2}
+	var winter: bool = Weather.season_of(game.now()).to_lower() == "winter"
+	var out_crop: String = "cucumber" if winter else "napa_cabbage"
+	var in_crop: String = "napa_cabbage" if winter else ""
+	assert_eq(backend.submit(BackendRequest.new(&"plant", {"field": "farm:1", "crop": out_crop, "paddy": false})).error, &"out_of_season", "out of season")
+	if not in_crop.is_empty():
+		assert_true(backend.submit(BackendRequest.new(&"plant", {"field": "farm:2", "crop": in_crop, "paddy": false})).accepted, "in season")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var found: Dictionary = {}
+	for i: int in 20:
+		var d: Dictionary = RareSeeds.grant(game, rng)
+		found[String(d.get("id", ""))] = true
+	assert_true(found.size() >= 3, "several rare things drop")
+	assert_false(game.rare_seeds.is_empty(), "remembered for the Collections")
+	var rare_tier := load("res://data/rarity/legendary.tres") as RarityTier
+	assert_true(rare_tier.order_goods.x >= 5, "a Legendary brings a long order")
+	UtcClock.set_shared(null)

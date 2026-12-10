@@ -3634,3 +3634,21 @@ name with a default for older saves.
 - Orders ask for a stall dish only once a stall that cooks it stands in the town. The vegetable stall sells produce.
 - Art: 13 new goods modelled with the item kit (`tools/blender/item_icons.py`) and rendered to full art; line icons
   for each; four new stall icons. Cook times and recipes are **first guesses**.
+
+## D254 — Rare customers' long orders, rare seeds and trees, seasonal crops (11 Dec, items 16–17)
+- **Long orders:** Rare 3–4 goods (7–10 min, ×1.6 pay), Epic 3–5 (8–12 min, ×1.9), Mythic 4–6 (10–14 min, ×2.3),
+  Legendary 5–6 (12–16 min, ×3.0), and kokorozuke on top (2 / 3 / 5 / 8). A Legendary order takes one good from each
+  place it can (a crop or fruit, a catch, a stall dish), then the rest. (`customers_from_doc.py`, `OrderRules`.)
+- **Rare seeds and trees** (`RareSeeds`): a delivered order or a customer's visit may drop one: chance by tier 1 /
+  2 / 5 / 8 / 12 / 20 %, +5 % on a Rare+ long order. 3 in 4 drops are a packet of a rare crop (golden rice, black
+  soybeans, white strawberries, Kyoto purple carrot, ancient tea: never in the seed shop, sell for more); 1 in 4 is a
+  rare tree for the market (crimson maple, sakura) in the build inventory. Told as a notification; remembered in
+  `game.rare_seeds` (Collections, achievements). The trader ship (D259) sells some for kokorozuke.
+- **Seasonal crops:** spring bamboo shoots, sakura leaves · summer edamame, cucumbers, eggplants, watermelon ·
+  autumn chestnuts, matsutake · winter napa cabbage, yuzu. Planted only in their season (`out_of_season`); planted
+  ones finish. The seed shop shows them greyed "In Spring" out of season. **Decision:** the crops that already
+  existed (daikon, strawberries, sweet potato, kabocha) stay year-round, so a new game's first crops are never locked
+  out by the calendar.
+- Art: 15 crop plants in 3D (`crop_plants.py`; the rare ones are their base crop in their own colours), item models
+  and full art, line icons. Prices, odds and grow times are **first guesses**; the watermelon icon's slice and the
+  golden rice sack want the owner's eye.

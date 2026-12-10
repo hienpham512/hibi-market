@@ -888,7 +888,109 @@ def kakigori():
     k.cyl("Spoon", 0.008, 0.18, (0.08, -0.04, 0.25), m("Spoon", (0.80, 0.80, 0.82)), verts=6, rot=(0.5, 0.5, 0))
 
 
-ITEMS = {f.__name__: f for f in (miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+# --- D254: seasonal crops and rare seeds ------------------------------------------------------------------------------
+
+def bamboo_shoot():
+    for i, (x, y, h) in enumerate(((-0.06, 0.0, 0.3), (0.08, 0.03, 0.22))):
+        k.lathe(f"Shoot{i}", [(0.0, 0.0), (0.07, 0.0), (0.075, 0.04), (0.06, h * 0.5), (0.03, h * 0.85), (0.0, h)], (x, y, 0),
+                m("Husk", (0.66, 0.48, 0.28)), verts=12)
+        ball(f"Tip{i}", 0.018, (x, y, h - 0.01), (0.56, 0.66, 0.30))
+
+
+def sakura_leaf():
+    plate(0.18)
+    for i in range(3):
+        k.blob(f"Leaf{i}", (0.12, 0.24, 0.02), (-0.06 + i * 0.06, 0.0, 0.05 + i * 0.01), m("SakuraLeaf", (0.46, 0.62, 0.34)), rot=(0, 0, -0.4 + i * 0.4), subdiv=2)
+    ball("Blossom", 0.04, (0.08, -0.08, 0.09), (0.98, 0.78, 0.84), squash=0.6)
+
+
+def edamame():
+    bowl(CREAM, None, r=0.17)
+    for i in range(7):
+        a = i * 0.9
+        k.blob(f"Pod{i}", (0.14, 0.05, 0.035), (math.cos(a) * 0.06, math.sin(a) * 0.06, 0.12 + (i % 2) * 0.02), m("Pod", (0.46, 0.70, 0.30)),
+               rot=(0, 0, a + 0.8), subdiv=2)
+
+
+def cucumber():
+    for i, x in enumerate((-0.05, 0.06)):
+        k.blob(f"Cuke{i}", (0.08, 0.36, 0.08), (x, 0.0, 0.05), m("Cuke", (0.26, 0.48, 0.24)), rot=(0, 0, 0.2 * (i * 2 - 1)), subdiv=2)
+    leaves(2, (0.0, 0.16, 0.06), LEAF, 0.1)
+
+
+def eggplant():
+    for i, x in enumerate((-0.07, 0.07)):
+        k.blob(f"Egg{i}", (0.13, 0.26, 0.13), (x, 0.0, 0.07), m("Nasu", (0.30, 0.16, 0.38)), rot=(0, 0, 0.3 * (i * 2 - 1)), subdiv=2)
+        k.blob(f"Cap{i}", (0.08, 0.06, 0.06), (x + 0.03 * (i * 2 - 1), 0.12, 0.08), m("Calyx", (0.30, 0.42, 0.24)), subdiv=1)
+
+
+def watermelon():
+    ball("Melon", 0.17, (0.0, 0.03, 0.16), (0.22, 0.48, 0.24))
+    k.box("Wedge", (0.16, 0.06, 0.1), (0.12, -0.13, 0.05), m("Flesh", (0.92, 0.30, 0.32)), bevel=0.02, rot=(0, 0, 0.4))
+
+
+def chestnut():
+    for i, (x, y) in enumerate(((-0.07, -0.02), (0.07, -0.02), (0.0, 0.08))):
+        ball(f"Nut{i}", 0.07, (x, y, 0.06), (0.46, 0.26, 0.14), squash=0.8)
+        k.blob(f"Base{i}", (0.08, 0.08, 0.03), (x, y, 0.025), m("NutBase", (0.82, 0.70, 0.52)), subdiv=1)
+
+
+def matsutake():
+    for i, (x, h) in enumerate(((-0.06, 0.26), (0.07, 0.2))):
+        k.cyl(f"Stem{i}", 0.04, h, (x, 0, h / 2), m("MStem", (0.94, 0.90, 0.80)), verts=14)
+        ball(f"Cap{i}", 0.07, (x, 0, h), (0.50, 0.34, 0.22), squash=0.55)
+    leaves(3, (0.0, 0.0, 0.0), (0.42, 0.56, 0.30), 0.12)
+
+
+def napa_cabbage():
+    k.blob("Head", (0.2, 0.2, 0.36), (0, 0, 0.18), m("Napa", (0.86, 0.92, 0.66)), subdiv=2)
+    for i in range(4):
+        a = i * math.pi / 2
+        k.blob(f"Outer{i}", (0.14, 0.05, 0.3), (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.17), m("NapaLeaf", (0.56, 0.74, 0.40)),
+               rot=(0.15 * math.sin(a), -0.15 * math.cos(a), a + math.pi / 2), subdiv=2)
+
+
+def yuzu():
+    for i, (x, y) in enumerate(((-0.07, 0.0), (0.08, 0.02))):
+        ball(f"Yuzu{i}", 0.09, (x, y, 0.09), (0.96, 0.80, 0.24), squash=0.9)
+    leaves(2, (0.0, 0.0, 0.17), (0.30, 0.50, 0.28), 0.1)
+
+
+def golden_rice():
+    k.blob("Sack", (0.3, 0.26, 0.3), (0, 0, 0.15), m("Sack", STRAW))
+    k.cyl("Tie", 0.07, 0.04, (0, 0, 0.31), m("Tie", RED), verts=16)
+    k.blob("Top", (0.16, 0.14, 0.08), (0, 0, 0.36), m("Gold", GOLD))
+    beans(9, GOLD, 0.022, 0.08, 0.38)
+
+
+def black_soybean():
+    bowl(CREAM, None, r=0.17)
+    beans(16, (0.16, 0.14, 0.14), 0.03, 0.11, 0.11)
+
+
+def white_strawberry():
+    plate(0.18)
+    for i, (x, y) in enumerate(((-0.06, -0.02), (0.06, -0.02), (0.0, 0.07))):
+        strawberry_one(f"W{i}", (x, y, 0.05), 1.0)
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith("W") and o.active_material and "Leaf" not in o.active_material.name:
+            o.active_material = m("WhiteBerry", (0.98, 0.94, 0.90))
+
+
+def purple_carrot():
+    for i, x in enumerate((-0.05, 0.06)):
+        k.cyl(f"Root{i}", 0.05, 0.3, (x, 0.0, 0.06), m("Purple", (0.46, 0.18, 0.44)), verts=14, r2=0.01, rot=(math.pi / 2 - 0.15, 0, 0.2 * (i * 2 - 1)))
+    leaves(3, (0.0, 0.15, 0.05), LEAF, 0.1)
+
+
+def ancient_tea():
+    k.lathe("Jar", [(0.0, 0.0), (0.11, 0.0), (0.13, 0.08), (0.12, 0.22), (0.07, 0.26), (0.0, 0.26)], (0, 0, 0), m("Jar", (0.26, 0.20, 0.18)))
+    k.cyl("Seal", 0.075, 0.03, (0, 0, 0.27), m("Seal", GOLD), verts=18)
+    leaves(3, (0.0, -0.06, 0.2), (0.22, 0.38, 0.24), 0.1)
+
+
+ITEMS = {f.__name__: f for f in (bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
+                                 golden_rice, black_soybean, white_strawberry, purple_carrot, ancient_tea, miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

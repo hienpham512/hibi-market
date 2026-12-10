@@ -74,6 +74,14 @@ static func can_make(game: GameState, item: ItemData) -> bool:
 	return false
 
 
+## Is the good cooked at a stall (D253)?
+static func _stall_dish(game: GameState, item: ItemData) -> bool:
+	for r: RecipeData in game.recipes.values():
+		if r.output == item.id and r.stall != &"":
+			return true
+	return false
+
+
 ## D253: a stall dish can be asked for once a stall that cooks it stands in the town.
 static func _stall_built(game: GameState, town_type: StringName) -> bool:
 	for slot_id: Variant in game.lots:
@@ -121,6 +129,15 @@ static func make(game: GameState, profile: CustomerProfile, rng: RandomNumberGen
 		choices.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.price > b.price)
 		choices = choices.slice(0, maxi(lines, ceili(choices.size() / 2.0)))
 	var items: Dictionary = {}
+	if int(tier.tier) == RarityTier.Tier.LEGENDARY:  # (D254: a Legendary order needs goods from several places)
+		for group: Callable in [func(i: ItemData) -> bool: return i.kind == ItemData.Kind.CROP or i.kind == ItemData.Kind.FRUIT,
+				func(i: ItemData) -> bool: return i.kind == ItemData.Kind.FISH,
+				func(i: ItemData) -> bool: return _stall_dish(game, i)]:
+			var some: Array = pool.filter(group)
+			if not some.is_empty() and items.size() < lines:
+				var pick: ItemData = some[rng.randi() % some.size()]
+				items[String(pick.id)] = amount_for(pick, rng)
+				choices.erase(pick)
 	while items.size() < lines and not choices.is_empty():
 		var item: ItemData = choices.pop_at(rng.randi() % choices.size())
 		items[String(item.id)] = amount_for(item, rng)
@@ -138,7 +155,9 @@ static func priced(game: GameState, profile: CustomerProfile, items: Dictionary,
 			xp += item.xp * int(items[id])
 	var pay: float = profile.tier.order_pay if profile != null and profile.tier != null else 1.0
 	var coins: int = int(round(value * PAY_FACTOR * pay)) + PAY_BONUS
-	var fox: int = 0  # (D250: kokorozuke only as a tip; Rare and rarer long orders add some: D253)
+	var fox: int = 0  # (D250: kokorozuke otherwise only as a tip)
+	if profile != null and profile.tier != null:  # (D254: a Rare or rarer customer's long order pays kokorozuke too)
+		fox = [0, 0, 2, 3, 5, 8][clampi(int(profile.tier.tier), 0, 5)]
 	return {"who": String(profile.id) if profile != null else "", "items": items, "coins": coins, "xp": xp, "fox": fox,
 		"seconds": int(round(seconds)), "tier": int(profile.tier.tier) if profile != null and profile.tier != null else 0}
 
