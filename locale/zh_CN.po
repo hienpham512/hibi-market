@@ -252,6 +252,9 @@ msgstr "订单栏已满：先交付一个吧。"
 msgid "All other stalls"
 msgstr "其他所有摊位"
 
+msgid "All the land is yours."
+msgstr "所有土地都是你的了。"
+
 msgid "All the waters"
 msgstr "所有水域"
 
@@ -1508,6 +1511,9 @@ msgstr "土地出租"
 
 msgid "Land for sale"
 msgstr "土地出售"
+
+msgid "Land office"
+msgstr "土地告示处"
 
 msgid "Language"
 msgstr "语言"
@@ -2970,6 +2976,9 @@ msgstr "挥手道别；随时可以再雇用。"
 msgid "This is our name"
 msgstr "就用这个名字"
 
+msgid "This land is yours."
+msgstr "这块地是你的。"
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "这家店会自己接待顾客。雇来的店员接待更快，还会补货和接单，每天午夜领工钱；在“员工”里雇用。"
 
@@ -3308,6 +3317,9 @@ msgstr "你的点心给了我力量！我的第一场比赛快到了。"
 
 msgid "Your title on the market gate: %s"
 msgstr "市集大门上的称号：%s"
+
+msgid "Your town"
+msgstr "你的小镇"
 
 msgid "Yui"
 msgstr "结衣"

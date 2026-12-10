@@ -252,6 +252,9 @@ msgstr "주문 칸이 가득 찼어요. 먼저 하나를 배달해요."
 msgid "All other stalls"
 msgstr "다른 모든 노점"
 
+msgid "All the land is yours."
+msgstr "모든 땅이 당신 거예요."
+
 msgid "All the waters"
 msgstr "모든 물가"
 
@@ -1508,6 +1511,9 @@ msgstr "임대 토지"
 
 msgid "Land for sale"
 msgstr "땅 매물"
+
+msgid "Land office"
+msgstr "토지 게시판"
 
 msgid "Language"
 msgstr "언어"
@@ -2970,6 +2976,9 @@ msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요.
 msgid "This is our name"
 msgstr "이 이름으로 할래요"
 
+msgid "This land is yours."
+msgstr "이 땅은 당신 거예요."
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우고 주문도 받으며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요."
 
@@ -3308,6 +3317,9 @@ msgstr "당신 과자가 힘이 돼요! 곧 첫 대회예요."
 
 msgid "Your title on the market gate: %s"
 msgstr "시장 문의 칭호: %s"
+
+msgid "Your town"
+msgstr "당신의 마을"
 
 msgid "Yui"
 msgstr "유이"

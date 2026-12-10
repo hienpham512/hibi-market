@@ -3260,3 +3260,15 @@ The owner: "show the buy-more-land sign for more plots, for rice and for normal 
 - **Boards:** a 売地 notice board (the land-rent board's model) stands on the first plot and the first paddy still to
   buy, with the price brushed on it (or the level it opens at) and "Land for sale" / "Rice paddies for sale" over it.
   It moves on as land is bought; clicking the plot or the board buys it.
+
+## D229 — The land office: rent land from a map (10 Dec)
+
+The owner: "a land rent building where the player can rent with the map, so they don't need to search for the sign".
+- **The land office:** a kōsatsu notice board (the town notice board's model; build piece `land_office`, fixed) stands
+  on the main street by the gate. It is placed once in every game (`TOWN_EXTRAS` 3).
+- **Clicking it** opens the land office window (open until closed):
+  - a map of every land plot from above: yours in green, for rent now in gold, not yet in grey, each with its name
+    (`LandMap`);
+  - clicking a plot selects it, and below the map are its price, deeds (have/need) and level, and **Rent this land**.
+  - The plot boards on the land itself (D216) stay too.
+- Screenshot: `docs/screenshots/land_office.png`.

@@ -252,6 +252,9 @@ msgstr "Tous les emplacements sont pris : livrez d'abord une commande."
 msgid "All other stalls"
 msgstr "Tous les autres étals"
 
+msgid "All the land is yours."
+msgstr "Toutes les terres sont à vous."
+
 msgid "All the waters"
 msgstr "Toutes les eaux"
 
@@ -1508,6 +1511,9 @@ msgstr "Terrain à louer"
 
 msgid "Land for sale"
 msgstr "Terrain à vendre"
+
+msgid "Land office"
+msgstr "Bureau foncier"
 
 msgid "Language"
 msgstr "Langue"
@@ -2970,6 +2976,9 @@ msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
 msgid "This is our name"
 msgstr "Ce sera notre nom"
 
+msgid "This land is yours."
+msgstr "Ce terrain est à vous."
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite, réapprovisionne et prend les commandes, et il est payé chaque jour à minuit ; embauchez-le dans Personnel."
 
@@ -3308,6 +3317,9 @@ msgstr "Vos douceurs me donnent de la force ! Mon premier tournoi approche."
 
 msgid "Your title on the market gate: %s"
 msgstr "Votre titre sur la porte du marché : %s"
+
+msgid "Your town"
+msgstr "Votre ville"
 
 msgid "Yui"
 msgstr "Yui"

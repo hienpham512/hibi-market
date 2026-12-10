@@ -252,6 +252,9 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
+msgid "All the land is yours."
+msgstr "土地はすべてあなたのものです。"
+
 msgid "All the waters"
 msgstr "すべての水辺"
 
@@ -1508,6 +1511,9 @@ msgstr "貸地"
 
 msgid "Land for sale"
 msgstr "売地"
+
+msgid "Land office"
+msgstr "土地の高札場"
 
 msgid "Language"
 msgstr "言語"
@@ -2970,6 +2976,9 @@ msgstr "手を振ってお別れ。いつでもまた雇えます。"
 msgid "This is our name"
 msgstr "この名前にする"
 
+msgid "This land is yours."
+msgstr "この土地はあなたのものです。"
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客し、品出しや注文受けもして、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。"
 
@@ -3308,6 +3317,9 @@ msgstr "あなたのお菓子で力が出るよ！もうすぐ初めての場所
 
 msgid "Your title on the market gate: %s"
 msgstr "市の門の称号：%s"
+
+msgid "Your town"
+msgstr "あなたの町"
 
 msgid "Yui"
 msgstr "結衣"

@@ -252,6 +252,9 @@ msgstr "Hết chỗ nhận đơn: giao một đơn trước đã."
 msgid "All other stalls"
 msgstr "Tất cả quầy khác"
 
+msgid "All the land is yours."
+msgstr "Toàn bộ đất đã là của bạn."
+
 msgid "All the waters"
 msgstr "Mọi vùng nước"
 
@@ -1508,6 +1511,9 @@ msgstr "Đất cho thuê"
 
 msgid "Land for sale"
 msgstr "Đất bán"
+
+msgid "Land office"
+msgstr "Văn phòng đất đai"
 
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -2970,6 +2976,9 @@ msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
 msgid "This is our name"
 msgstr "Đây là tên của chúng ta"
 
+msgid "This land is yours."
+msgstr "Mảnh đất này là của bạn."
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn, bày thêm hàng và nhận đơn, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên."
 
@@ -3308,6 +3317,9 @@ msgstr "Bánh kẹo của bạn cho tôi sức mạnh! Giải đấu đầu tiê
 
 msgid "Your title on the market gate: %s"
 msgstr "Danh hiệu trên cổng chợ: %s"
+
+msgid "Your town"
+msgstr "Thị trấn của bạn"
 
 msgid "Yui"
 msgstr "Yui"

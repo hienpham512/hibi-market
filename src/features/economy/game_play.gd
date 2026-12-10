@@ -877,6 +877,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
 		use_held(p, int(hit.index))
 		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"land_office"):  # (D229: the land office: the map)
+		open_land_office(p as MarketBase)
+		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"obstacle"):  # (D223: a log, rock or bamboo to clear)
 		open_obstacle(p as MarketBase, String((hit.piece as PlacePiece).get_meta(&"obstacle")), p.piece_nodes[int(hit.index)] as Node3D)
 		return
@@ -1356,6 +1359,51 @@ func _show_drop(r: BackendResult) -> void:
 	if p != null and cam != null:
 		var target: Vector3 = p.camera.target_position if p.camera != null else Vector3.ZERO
 		_fly_from(p, target + Vector3(0, 1.5, 0), id, "storehouse", 1)
+
+
+## D229 (the owner: "a land rent building where the player rents with the map, so they don't search for the signs"):
+## the land office's window: the map of every plot (yours, for rent, not yet), and the chosen one's price, deeds and
+## Rent. Open until closed.
+var _office_pick: String = ""
+
+
+func open_land_office(m: MarketBase) -> void:
+	if _office_pick.is_empty() or game.land_plots.has(_office_pick):
+		for id: String in MarketGrid.PLOTS:
+			if not game.land_plots.has(id):
+				_office_pick = id
+				break
+	hud.panel.open(tr("Land office"), func(panel: ActionPanel) -> void:
+		panel.sticky = true
+		var map := LandMap.new()
+		map.game = game
+		map.selected = _office_pick
+		for id: String in MarketGrid.PLOTS:
+			map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
+		map.picked.connect(func(id: String) -> void:
+			_office_pick = id
+			open_land_office(m))
+		panel.add_row(map)
+		if _office_pick.is_empty():
+			panel.line(tr("All the land is yours."), UiStyle.MUTED, 10)
+			return
+		var spec: Array = MarketGrid.PLOTS[_office_pick]
+		var deeds: int = Materials.deeds_for(_office_pick)
+		panel.ribbon(tr(String(LandSigns.NAMES.get(_office_pick, _office_pick))))
+		if game.land_plots.has(_office_pick):
+			panel.line(tr("This land is yours."), UiStyle.MUTED, 10)
+			return
+		var open_now: bool = game.level >= int(spec[2])
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 16)
+		row.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 26.0, Color("ffd27a")))
+		row.add_child(Icons.amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds], 26.0, UiPanel.TEXT))
+		if not open_now:
+			row.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
+		panel.add_row(row)
+		var plot: String = _office_pick
+		panel.button(tr("Rent this land"), func() -> void: _rent_land(m, plot),
+			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds))
 
 
 ## D216: the window of a plot of land to rent (from its notice board): its name, its price or the level it opens at.

@@ -252,6 +252,9 @@ msgstr "Все места для заказов заняты: сначала в�
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
+msgid "All the land is yours."
+msgstr "Вся земля ваша."
+
 msgid "All the waters"
 msgstr "Все воды"
 
@@ -1508,6 +1511,9 @@ msgstr "Земля в аренду"
 
 msgid "Land for sale"
 msgstr "Земля на продажу"
+
+msgid "Land office"
+msgstr "Земельная контора"
 
 msgid "Language"
 msgstr "Язык"
@@ -2970,6 +2976,9 @@ msgstr "Машут на прощание; их можно снова нанят�
 msgid "This is our name"
 msgstr "Это наше имя"
 
+msgid "This land is yours."
+msgstr "Эта земля ваша."
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее, пополняет товар и принимает заказы и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал»."
 
@@ -3308,6 +3317,9 @@ msgstr "Ваши сладости дают мне силы! Скоро мой п
 
 msgid "Your title on the market gate: %s"
 msgstr "Ваш титул на воротах рынка: %s"
+
+msgid "Your town"
+msgstr "Ваш город"
 
 msgid "Yui"
 msgstr "Юи"

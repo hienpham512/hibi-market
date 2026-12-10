@@ -252,6 +252,9 @@ msgstr "Tutti gli slot sono pieni: consegnane prima uno."
 msgid "All other stalls"
 msgstr "Tutte le altre bancarelle"
 
+msgid "All the land is yours."
+msgstr "Tutta la terra è tua."
+
 msgid "All the waters"
 msgstr "Tutte le acque"
 
@@ -1508,6 +1511,9 @@ msgstr "Terreno in affitto"
 
 msgid "Land for sale"
 msgstr "Terreno in vendita"
+
+msgid "Land office"
+msgstr "Ufficio terreni"
 
 msgid "Language"
 msgstr "Lingua"
@@ -2970,6 +2976,9 @@ msgstr "Salutano con la mano; puoi riassumerli quando vuoi."
 msgid "This is our name"
 msgstr "Questo è il nostro nome"
 
+msgid "This land is yours."
+msgstr "Questo terreno è tuo."
+
 msgid "This place serves its customers by itself. A hired seller serves faster, restocks and takes orders, and is paid every day at midnight; hire them in Staff."
 msgstr "Questo posto serve da solo i suoi clienti. Un venditore assunto serve più in fretta, rifornisce e prende ordini, ed è pagato ogni giorno a mezzanotte; assumilo in Personale."
 
@@ -3308,6 +3317,9 @@ msgstr "I tuoi dolci mi danno forza! Il mio primo torneo si avvicina."
 
 msgid "Your title on the market gate: %s"
 msgstr "Il tuo titolo sulla porta del mercato: %s"
+
+msgid "Your town"
+msgstr "La tua città"
 
 msgid "Yui"
 msgstr "Yui"

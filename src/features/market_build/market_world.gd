@@ -170,6 +170,8 @@ func _spawn(p: Dictionary) -> void:
 		if Materials.OBSTACLES.has(String(d.id)):
 			piece.set_meta(&"obstacle", uid)
 			piece.atmosphere = 0
+		if d.id == &"land_office":
+			piece.set_meta(&"land_office", true)
 		piece.model = scene
 		piece.position = center
 		piece.yaw_degrees = yaw
@@ -388,7 +390,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 2
+const TOWN_EXTRAS: int = 3
 
 
 func _seed_extras() -> void:
@@ -396,6 +398,11 @@ func _seed_extras() -> void:
 		_seed_extras_1()
 	if game.town_extras < 2:
 		_seed_obstacles()
+	if game.town_extras < 3:  # (D229: the land office's board on the main street, by the gate)
+		var owned_before: Array = grid.owned
+		grid.owned = MarketGrid.PLOTS.keys()
+		_seed_near("land_office", Vector2i(22, 31), 8)
+		grid.owned = owned_before
 
 
 ## D223 (Hay Day-style): the land to rent is overgrown: fallen logs, rocks and bamboo thickets on each plot the player

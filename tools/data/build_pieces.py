@@ -77,6 +77,8 @@ P = [
     ("bathhouse", "Bathhouse", "SERVICE", (4, 6), [W + "town_sento.glb"], 500, 8, [LAND], dict(needs_path=True, town="sento", icon="town_sento")),
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
     # D216 (the owner: "more default buildings in the market: a pharmacy for the doctor, a school…")
+    # D229 (the owner: "a land rent building where the player rents with the map"): the land office's notice board
+    ("land_office", "Land office", "SERVICE", (2, 1), [W + "town_notice_board.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=2, icon="land", fixed=True)),
     ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service", keeper="c19_midori")),
     ("school", "Terakoya school", "SERVICE", (5, 5), [W + "town_terakoya.glb"], 550, 5, [LAND], dict(needs_path=True, atmosphere=6, icon="category_service")),
     # the story's ruins and the old road (placed by the game, never moved)
