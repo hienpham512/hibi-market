@@ -95,6 +95,8 @@ static func text_size(size: int) -> int:
 
 ## A card or section inside a window: deeper cream, a thin honey border.
 static func panel(background: Color = CREAM_DEEP, radius: int = 10, margin: float = 8.0) -> StyleBoxFlat:
+	if night:  # (D189: no cream left in the game: the lantern-night panel)
+		return UiPanel.style(&"small", Vector4(margin + 2, margin, margin + 2, margin))
 	var style := StyleBoxFlat.new()
 	style.bg_color = background
 	style.border_color = HONEY
@@ -211,6 +213,8 @@ static func style_button(node: Button, margin: float = 6.0, button_kind: StringN
 	if button_kind == &"":
 		button_kind = node.get_meta(&"ui_kind", &"default")
 	node.set_meta(&"ui_kind", button_kind)
+	if night:  # (D189, the owner: "many places still use Hibi Town's button layout": the game's own night button)
+		return _night_style(node, button_kind)
 	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
 		node.add_theme_stylebox_override(state, button_box(state, margin, button_kind))
 	node.add_theme_stylebox_override(&"hover_pressed", button_box(&"pressed", margin, button_kind))
@@ -261,8 +265,40 @@ static func button(text: String, size: int = 11) -> Button:
 	return node
 
 
+## D189: a button in the lantern-night look, its kind showing as a warm edge (primary, buy) or a red one (danger).
+static func _night_style(node: Button, button_kind: StringName) -> Button:
+	var edge: Color = Color(UiPanel.GLOW, 0.95) if button_kind in [&"primary", &"buy"] else (Color("ff8a72") if button_kind == &"danger" else Color(UiPanel.GLOW, 0.45))
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
+		var box: StyleBoxFlat = UiPanel.style(&"tag", Vector4(14, 6, 14, 7))
+		box.border_color = edge
+		if button_kind in [&"primary", &"buy"]:
+			box.bg_color = Color(0.32, 0.18, 0.08, 0.78)
+		if state == &"hover":
+			box.border_color = Color(UiPanel.GLOW, 1.0)
+			box.shadow_color = Color(UiPanel.GLOW, 0.4)
+			box.shadow_size = 12
+		elif state == &"pressed" or state == &"hover_pressed":
+			box.bg_color = Color(UiPanel.NIGHT, 0.85)
+		elif state == &"disabled":
+			box.bg_color = Color(UiPanel.NIGHT, 0.3)
+			box.border_color = Color(UiPanel.GLOW, 0.15)
+		elif state == &"focus":
+			box.draw_center = false
+			box.shadow_size = 0
+		node.add_theme_stylebox_override(state, box)
+	for colour: StringName in [&"font_color", &"font_pressed_color", &"font_hover_pressed_color", &"font_focus_color"]:
+		node.add_theme_color_override(colour, UiPanel.TEXT)
+	node.add_theme_color_override(&"font_hover_color", Color("ffe2b0"))
+	node.add_theme_color_override(&"font_disabled_color", Color(UiPanel.TEXT, 0.4))
+	node.add_theme_constant_override(&"outline_size", 0)
+	node.add_theme_font_override(&"font", TITLE_FONT)
+	return node
+
+
 ## The round red close button (✕) for windows.
 static func close_button() -> Button:
+	if night:  # (D189: the night seal's close)
+		return seal_close()
 	var node := Button.new()
 	node.text = "✕"
 	node.tooltip_text = "Close"  # i18n

@@ -39,7 +39,7 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
-	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store"]:
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store", "--windows"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
 		await _wait(2.0)
@@ -143,6 +143,18 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--windows"):  # (D189: the game's windows in the night look)
+		places.hud.visible = true
+		for entry: Array in [["storehouse", places.hud.storehouse_pressed], ["today", places.hud.today_pressed],
+				["orders", places.hud.orders_pressed], ["staff", places.hud.staff_pressed], ["books", places.hud.book_pressed]]:
+			(entry[1] as Signal).emit()
+			await _wait(1.2)
+			await _shot("win_" + String(entry[0]))
+			places.play.close_window()
+			places.hud.close_popups()
+			await _wait(0.4)
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--store"):  # (D188: the store and its buy window)

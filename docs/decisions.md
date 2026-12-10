@@ -2563,3 +2563,15 @@ quantity…)".
   buying on the card. The requests carry the count; saplings take one request each, the server deciding each.
 - Its texts are in the nine languages.
 - `--soft-farm-demo=… --store`.
+
+## D189 — No Hibi Town cream buttons left: the game's own look everywhere (10 Dec)
+The owner: "a lot of places still use Hibi Town's button layout, which doesn't fit the game's theme; change it".
+- With the game's lantern-night look on (`UiStyle.night`, set by Places), the old cream helpers draw the game's own
+  look, so every window, panel and button follows at once:
+  - `UiStyle.button` and `style_button`: a night tag with cream words, glowing warm on hover. Its kind shows as a
+    warm gold edge and a darker amber fill (primary, buy) or a red edge (danger).
+  - `UiStyle.panel`: the night "small" panel.
+  - `UiStyle.close_button`: the night seal's ✕.
+- The labels already turned light on night (`ink`), and the frames were already night.
+- `--soft-farm-demo=… --windows`: the storehouse, today's tasks, orders, staff and books.
+- Screenshot (local only): `docs/screenshots/realistic/windows_night.jpg`.
