@@ -142,7 +142,7 @@ def cosmos():
         k.blob("Leaves", (0.3, 0.2, 0.14), (math.cos(a) * 0.45, math.sin(a) * 0.3, 0.07), m("CosmosLeaf", (0.46, 0.66, 0.32)), subdiv=1)
 
 
-PROPS = {"scarecrow": scarecrow, "hazakake": hazakake, "hokora": hokora, "firewood": firewood, "cosmos": cosmos}
+PROPS = {"scarecrow": scarecrow, "hazakake": hazakake, "hokora": hokora, "firewood": firewood}  # (D202: the cosmos patch is decor_objects.farm_cosmos, realistic)
 
 
 if __name__ == "__main__":

@@ -303,6 +303,7 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 		model.set_meta(&"own_sign", true)
 	add_child(model)
 	model.transform = at
+	RealGreenery.swap(model)  # (D202: its flat greenery made real)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
 	glow_points[model] = glows

@@ -1445,7 +1445,7 @@ def tile_gravel_a():
 
 FLOWER_SHADE = ((0.5, 0.5, 0.5), (0.7, 0.7, 0.7), (0.88, 0.88, 0.88), (1.0, 1.0, 1.0))  # (full-colour flowers: shade only)
 REAL_PLANTS = {"hedge_box_a", "flowerbed_a", "hydrangea_bush_a", "azalea_bush_a", "flowerbed_b", "grass_tall_a", "pot_plant_b",
-               "pot_cluster_a"}  # (exported with their vertex colours)
+               "pot_cluster_a", "fern_clump_a", "flower_clump_a", "farm_cosmos"}  # (exported with their vertex colours)
 
 
 def _shell_twigs(rnd, n, centre, radii, inner=0.65, min_z=0.04, upper=True):
@@ -1596,11 +1596,103 @@ def flowerbed_a():
     return st.finish("flowerbed_a", OUT)[0]
 
 
+def _fern_fronds(rnd, centre, n, reach=(0.3, 0.5), lift=0.0):
+    """Fern fronds round a crown: narrow leaflets along arching midribs (pot_plant_b's, D193), each its own length."""
+    fronds = []
+    for i in range(n):
+        a = i * math.tau / n + rnd.uniform(-0.25, 0.25)
+        out = Vector((math.cos(a), math.sin(a), 0.0))
+        ln = rnd.uniform(*reach)
+        base = Vector(centre) + Vector((0, 0, lift))
+        rise = rnd.uniform(0.35, 0.55)
+        fronds.append((base, base + out * ln * 0.4 + Vector((0, 0, ln * rise)), base + out * ln + Vector((0, 0, ln * rise * 0.3))))
+        st.tube("FernRib", [tuple(t) for t in fronds[-1]], [0.004, 0.003, 0.0015], k.mat("FernRib", (0.32, 0.46, 0.20)), ring=4, per=3)
+    return fronds
+
+
+def fern_clump_a():
+    """D202 (the owner: "objects still flat… redraw all of them like the trees, crops, fish pond"): a free-standing
+    fern clump for the edges of buildings and paths, in place of the old flat fern card: fourteen arching fronds of
+    narrow leaflets from one crown, the young ones shorter and lighter."""
+    k.reset()
+    rnd = random.Random(331)
+    fronds = _fern_fronds(rnd, (0, 0, 0.02), 18, (0.28, 0.52))
+    young = _fern_fronds(rnd, (0, 0, 0.02), 6, (0.14, 0.24))
+    st.leaves("FernLeaflets", fronds, st.GREEN, rnd, 26, 0.042, "leafatlas_willow", (0, 3), droop=0.5, along=(0.12, 1.0),
+              frame=(Vector((0, 0, 0.2)), 0.5))
+    st.leaves("FernYoung", young, st.GREEN, rnd, 16, 0.035, "leafatlas_willow",
+              (0, 3), droop=0.3, along=(0.15, 1.0), frame=(Vector((0, 0, 0.15)), 0.4))
+    return st.finish("fern_clump_a", OUT)[0]
+
+
+def flower_clump_a():
+    """D202: a free-standing clump of garden flowers in place of the old flat flower cards: pink and white cosmos on
+    thin stems with feathery leaves, a few chrysanthemums, and purple iris with sword leaves, each flower its own
+    height and stage."""
+    k.reset()
+    rnd = random.Random(332)
+    stem = k.mat("Stem", (0.36, 0.52, 0.24))
+    cos_stems, cos_leaf = [], []
+    for j in range(9):
+        base = Vector((rnd.uniform(-0.16, 0.16), rnd.uniform(-0.12, 0.12), 0.0))
+        top = base + Vector((rnd.uniform(-0.1, 0.1), rnd.uniform(-0.08, 0.08), rnd.uniform(0.32, 0.55)))
+        t = _stem("CosmosStem", base, top, 0.007, stem, 0.06, rnd)
+        cos_stems.append(t)
+        cos_leaf.append((t[0], t[0].lerp(t[2], 0.3), t[0].lerp(t[2], 0.6)))
+    st.leaves("CosmosLeaves", cos_leaf, st.GREEN, rnd, 6, 0.1, "leafatlas_needle", (0, 1, 2, 3), droop=-0.3, frame=(Vector((0, 0, 0.25)), 0.5))
+    st.leaves("Cosmos", cos_stems, FLOWER_SHADE, rnd, 1, 0.12, "leafatlas_cosmos", (0, 0, 2, 3), droop=-0.7,
+              along=(0.97, 1.0), lift=0.2, frame=(Vector((0, 0, 0.3)), 0.5))
+    kiku = []
+    for j in range(5):
+        base = Vector((rnd.uniform(-0.12, 0.12), rnd.uniform(-0.14, -0.02), 0.0))
+        top = base + Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.05, 0.05), rnd.uniform(0.18, 0.3)))
+        kiku.append(_stem("KikuStem", base, top, 0.008, stem, 0.03, rnd))
+    st.leaves("KikuLeaves", kiku, st.GREEN, rnd, 4, 0.06, cells=(0, 2), droop=0.2, along=(0.1, 0.7), frame=(Vector((0, -0.08, 0.12)), 0.3))
+    st.leaves("Kiku", kiku, FLOWER_SHADE, rnd, 1, 0.1, "leafatlas_cosmos", (1, 1), droop=-0.6, along=(0.97, 1.0), lift=0.2,
+              frame=(Vector((0, -0.08, 0.2)), 0.3))
+    ir_leaf, ir_flower = [], []
+    for cx in (-0.14, 0.15):
+        base = Vector((cx, 0.12, 0.0))
+        for j in range(6):
+            ir_leaf.append((base, base + Vector((0, 0, 0.04)), base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.03, 0.03), 0.08))))
+        top = base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.03, 0.03), rnd.uniform(0.32, 0.44)))
+        ir_flower.append(_stem("IrisStem", base, top, 0.007, stem, 0.02, rnd))
+    st.leaves("IrisLeaves", ir_leaf, FLOWER_SHADE, rnd, 3, 0.2, "leafatlas_iris", (2, 3), droop=-1.4, along=(0.0, 0.3),
+              frame=(Vector((0, 0.12, 0.25)), 0.5))
+    st.leaves("Iris", ir_flower, FLOWER_SHADE, rnd, 1, 0.15, "leafatlas_iris", (0, 1), droop=-0.6, along=(0.97, 1.0), lift=0.2,
+              frame=(Vector((0, 0.12, 0.3)), 0.5))
+    return st.finish("flower_clump_a", OUT)[0]
+
+
+def farm_cosmos():
+    """D202 (the owner's screenshot: flat paddle leaves under the flowers): the farm's patch of cosmos, real: some
+    forty stems of different heights with feathery needle leaves, pink, white and deep-rose flowers, buds and a few
+    fading ones, in a loose drift about a metre and a half across."""
+    k.reset()
+    rnd = random.Random(333)
+    stem = k.mat("Stem", (0.36, 0.52, 0.24))
+    stems, leaves = [], []
+    for j in range(42):
+        r = 0.72 * math.sqrt(rnd.random())
+        a = rnd.uniform(0, math.tau)
+        base = Vector((r * math.cos(a) * 1.1, r * math.sin(a) * 0.8, 0.0))
+        h = rnd.uniform(0.45, 0.85) * (1.0 - 0.3 * r)
+        top = base + Vector((rnd.uniform(-0.12, 0.12), rnd.uniform(-0.1, 0.1), h))
+        t = _stem("CosmosStem", base, top, 0.008, stem, 0.07, rnd)
+        stems.append(t)
+        leaves.append((t[0], t[0].lerp(t[2], 0.3), t[0].lerp(t[2], 0.65)))
+    st.leaves("CosmosLeaves", leaves, st.GREEN, rnd, 8, 0.13, "leafatlas_needle", (0, 1, 2, 3), droop=-0.3,
+              frame=(Vector((0, 0, 0.35)), 0.9))
+    st.leaves("Cosmos", stems, FLOWER_SHADE, rnd, 1, 0.15, "leafatlas_cosmos", (0, 0, 1, 2, 3), droop=-0.7,
+              along=(0.97, 1.0), lift=0.2, frame=(Vector((0, 0, 0.5)), 0.9))
+    return st.finish("farm_cosmos", OUT)[0]
+
+
 OBJECTS = {f.__name__: f for f in (
     fence_bamboo_a, fence_bamboo_tall_a, fence_wood_a, fence_stone_wall_a, fence_plaster_wall_a, hedge_box_a, border_stones_a,
     gate_small_a,
     flowerbed_a, flowerbed_b, planter_wood_a, pot_plant_a, pot_plant_b, pot_cluster_a, hydrangea_bush_a, azalea_bush_a,
-    grass_tall_a, lotus_patch_a,
+    grass_tall_a, lotus_patch_a, fern_clump_a, flower_clump_a, farm_cosmos,
     # (the trees are soft_trees.py's since D95/D126/D142: these old builders stay out of "build all", D156)
     lantern_string_a, nobori_banner_a, nobori_banner_b, nobori_banner_c, stone_lantern_small_a, stone_lantern_tall_a,
     wind_chime_stand_a, rain_barrel_a, crate_pile_a, barrel_pile_a, handcart_a, bench_stone_a, bench_shogi_red_a, koi_pond_a,

@@ -2801,3 +2801,24 @@ The owner, 10 Dec: "The game is so laggy now… the render of the new realistic 
 - **Result, Medium:** farm about 13–16 ms (62–74 fps), market about 13–18 ms (54–74 fps), and the pictures look
   nearly the same as High. Low is about 11–12 ms. The grass and shadow choices take effect the next time a place is
   built; the detail threshold takes effect at once.
+
+## D202 — Everything left flat redrawn in the realistic style, phase 1: plants (10 Dec)
+
+The owner, 10 Dec, with screenshots of blob bushes, flat card flowers and a cosmos patch with paddle leaves: "objects in
+the game that are flat and not redrawn in the realistic style, redraw all of them like the trees, crops, fish pond;
+remember this for the next task; find every object not redrawn and redraw them all".
+- **Inventory** (every world model rendered, `docs/screenshots/inventory_*.jpg`, local):
+  - Already realistic: the trees, the crops, the pond and lotus, bamboo, grass, and the eight `REAL_PLANTS` decor
+    models.
+  - Still flat: the greenery built into the older buildings (`world_objects.greenery`: crossed picture cards and
+    card bushes); the cosmos patch, card planters and pots, the weed and orchard cards, rocks and stepping stones, the
+    duck, the farm props (hay bales, scarecrow, drying rack, shrine, firewood, trough, well, water wheel, signpost,
+    storehouse), the town props (benches, barrels, crates, carts, fences, lanterns, banners, piers, basins, statues);
+    and the lawn's generated wild flowers, mushrooms, reeds and bank stones.
+- **Phase 1, the plants:**
+  - New realistic models in `decor_objects.py`: `fern_clump_a`, `flower_clump_a` (cosmos, chrysanthemum, iris) and
+    `farm_cosmos` (forty cosmos stems with needle leaves, in place of the paddle-leaf patch).
+  - `RealGreenery.swap` (when a model is placed): a building's flat greenery cards and card bushes become these
+    plants and the realistic azalea and hydrangea bushes, at the same spot and size. Grass cards go; the lawn grows
+    there.
+- Next phases: the farm props, then the town props, then the lawn's generated flowers, mushrooms and stones.
