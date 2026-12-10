@@ -2822,3 +2822,25 @@ remember this for the next task; find every object not redrawn and redraw them a
     plants and the realistic azalea and hydrangea bushes, at the same spot and size. Grass cards go; the lawn grows
     there.
 - Next phases: the farm props, then the town props, then the lawn's generated flowers, mushrooms and stones.
+
+## D203 — The farm props redrawn in the realistic style (phase 2 of D202, 10 Dec)
+
+A new `tools/blender/real_props.py` (exact sizes: no "plump" pass, no thickened poles) writes the same files the
+old chunky props used:
+- **Hay bales:** three pressed rice-straw bales, each its own shade, with loose strands, twine and straw on the
+  ground.
+- **Trough:** single planks with slanted sides, notched ends, splayed legs, iron straps, straw and grain in it.
+- **Firewood:** split logs with bark and pale end grain under a plank roof, a chopping block with an axe, chips.
+- **Rice-drying rack (hazakake):** crossed bamboo legs with nodes, a bamboo bar tied with rope, full rice sheaves
+  with drooping grain heads.
+- **Scarecrow:** a straw head tied at the neck, a cloth face, a woven kasa, an indigo kimono with a patch, straw
+  from the sleeves.
+- **Well:** a ring of stones one by one with a ledge and moss, a plank gable roof, a pulley, rope and a stave
+  bucket.
+- **Signpost:** a weathered post with a little roof, two pegged boards with brush strokes.
+- **Debris:** a stump with roots and rings, a branch with twigs, rocks, weeds.
+- **Shrine (hokora):** stone blocks, a latticed wooden shrine with a tiled roof, a red torii, two stone foxes with
+  bibs, offerings.
+
+Colours vary piece by piece in lightness, never in hue: stones stay grey, wood stays brown. Materials are named for
+the game's wood, straw and stone detail textures.
