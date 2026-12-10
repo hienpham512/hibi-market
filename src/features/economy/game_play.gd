@@ -1995,7 +1995,7 @@ const STALL_TABS: Array = ["sales", "stock", "queue", "staff", "front"]
 
 func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	var w := CatalogWindow.new()
-	w.title = "%s  ·  %s %d" % [tr(slot.display_name), tr("Level"), slot.level]
+	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
 	w.tab_width = 116.0
 	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
 	w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
@@ -3449,8 +3449,11 @@ func _end_days() -> void:
 	_closing = false
 	if not last.is_empty():
 		last_report = last
+		var earned: String = Money.t("%d銭") % DayRecord.income(last)
+		if int(last.get("fox_in", 0)) > 0:  # (D239: the night's spirits pay in kitsunebi, counted too)
+			earned += " + " + Money.t("%d狐火") % int(last.fox_in)
 		hud.toast(tr("Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report.") % [int(last.day) + 1,
-			Money.t("%d銭") % DayRecord.income(last), DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
+			earned, DayRecord.total(last.get("sold", {})), Money.t("%d銭") % wages])
 		_sound(&"chime")
 
 
@@ -3675,12 +3678,24 @@ func _show_report(done: Dictionary) -> void:
 
 
 ## The market's places: id -> their name (for the report).
+## D239: two of the same building are told apart ("Vegetable stall", "Vegetable stall 2"), in the order they stand
+## in the market's layout.
 func _place_names() -> Dictionary:
 	var out: Dictionary = {}
 	var market := places.places.get(&"market") as MarketBase
-	if market != null and market.layout != null:
-		for b: BuildingSlot in market.layout.buildings:
-			out[String(b.id)] = tr(b.display_name)
+	if market == null or market.layout == null:
+		return out
+	var count: Dictionary = {}
+	for b: BuildingSlot in market.layout.buildings:
+		count[b.display_name] = int(count.get(b.display_name, 0)) + 1
+	var seen: Dictionary = {}
+	for b: BuildingSlot in market.layout.buildings:
+		var name_text: String = tr(b.display_name)
+		if int(count[b.display_name]) > 1:
+			seen[b.display_name] = int(seen.get(b.display_name, 0)) + 1
+			if int(seen[b.display_name]) > 1:
+				name_text = "%s %d" % [name_text, int(seen[b.display_name])]
+		out[String(b.id)] = name_text
 	return out
 
 

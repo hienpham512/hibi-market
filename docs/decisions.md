@@ -3419,3 +3419,23 @@ The owner: "yes, shrink the textures to 512" (asked after D237).
   includes them for this test. With the real files, some 40–90 ms frames remain while panning. They come with no new
   objects or scripts: rendering stalls that vary a lot between runs while the Mac is busy (load average ~6.8 with
   the editor open). Not chased further.
+
+## D239 — Play-test of a market day's end; two fixes (10 Dec)
+
+Played in a window with the clock moved to just before midnight. A stall was stocked, sold through the evening, and
+the clock ran past midnight:
+- **Works:**
+  - the day closes by itself: the 11 sales go into its report and the new day starts empty;
+  - the goods stay on the shelves;
+  - the toast shows for ~7 s;
+  - the report opens after the level-up card (one pop-up at a time);
+  - a 売地 board's purchase floods the next paddies (300 coins, `paddy_land` 0 → 1).
+- **Fixed:**
+  - **Two of the same building** (two vegetable stalls) showed as two identical "Vegetable stall" rows in the
+    report. `_place_names` now numbers them in layout order ("Vegetable stall", "Vegetable stall 2"); the stall's
+    window title uses the same name.
+  - **The day-end toast** counted coins only. The day ends at midnight, in the spirits' hours, so a night of
+    kitsunebi read "0 coins earned". It now adds the kitsunebi ("120 coins + 31 kitsunebi earned").
+- **Not confirmed:** clicking the 売地 board through a simulated mouse click (the window didn't open in the probe;
+  the click's screen position under the window's stretch is the likely cause, not the game). Worth one real click
+  by the owner.
