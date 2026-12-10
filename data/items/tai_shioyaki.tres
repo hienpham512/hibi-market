@@ -10,4 +10,4 @@ kind = 1
 price = 88
 colour = Color(0.94, 0.62, 0.52, 1)
 xp = 6
-store = &"fish"
+store = &"grill"

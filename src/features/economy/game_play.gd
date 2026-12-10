@@ -2070,13 +2070,17 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
 	w.tab_width = 116.0
 	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
+	var town := game.lot_type(slot.id)
+	var cooks: bool = town != null and not StallKitchen.recipes_for(game, town.id).is_empty()
+	if cooks:  # (D253: a food stall cooks its dishes from the farm's ingredients)
+		w.tabs.append(["build", tr("Cook"), func(win: CatalogWindow) -> void: _fill_stall_cook(win, p, slot)])
 	w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
 	w.tabs.append(["camera", tr("Front view"), func(win: CatalogWindow) -> void: _fill_stall_front(win, p, slot)])
 	open_window(w)
 	if at_tab < 0:
-		at_tab = 0 if game.market_open_at > 0 else 1
+		at_tab = 1  # (the cooking, or the setup)
 	if at_tab > 0:
 		w.show_tab(at_tab)
 
@@ -2913,6 +2917,7 @@ func _process(delta: float) -> void:
 		_expire_tick = 1.0
 		_check_expired()
 		_notify_tick()
+		_plate_ready()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -5314,6 +5319,8 @@ func _notify_tick() -> void:
 			_warned_orders[id] = true
 			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders)
 	for ws: Variant in game.crafting:
+		if String(ws).begins_with(StallKitchen.COOKING):
+			continue  # (stall batches are plated by themselves: _plate_ready)
 		var job: Dictionary = game.crafting[ws]
 		var key: String = "%s:%d" % [ws, int(job.get("start", 0))]
 		if int(job.get("start", 0)) + int(job.get("seconds", 0)) <= game.now():
@@ -5377,6 +5384,19 @@ func overnight_shot(name: String) -> void:
 			hud.set_unread(notes.unread())
 		"plate":
 			places.switch_to(&"market")
+		"stall_recipes":
+			places.switch_to(&"market")
+			game.level = 8
+			for id: String in ["noodle_dough", "soy_sauce", "egg", "aburaage", "miso", "kabocha", "shijimi"]:
+				game.add_item(StringName(id), 12)
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				var pick := BuildingSlot.new()  # (the picture only, in a test save: a noodle shop's window)
+				pick.id = &"shot_noodle"
+				pick.display_name = "Noodle shop"
+				pick.in_menu = true
+				game.lots["shot_noodle"] = "noodle"
+				open_store(m, pick, 1))
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -5585,3 +5605,108 @@ func _spawn_extra_plot(p: PlaceBase, e: Dictionary) -> void:
 	p.piece_nodes.append(p.get_child(p.get_child_count() - 1) as Node3D)
 	if p.clears_grass:
 		p.clear_grass_under(p.piece_nodes[-1])
+
+
+# --- stall cooking (D253) -----------------------------------------------------------------------------------------------
+
+var _portions: Dictionary = {}  # store -> portions chosen in its Cook tab
+
+
+## A food stall's Cook tab: what is cooking (its time, or plate it), then each recipe with its ingredients from the
+## storehouse, how many portions (−/+) and Cook. Cooked portions go straight onto the shelf.
+func _fill_stall_cook(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var town := game.lot_type(slot.id)
+	var job: Dictionary = StallKitchen.job(game, store)
+	if not job.is_empty():
+		var item: ItemData = game.items.get(StringName(String(job.recipe))) as ItemData
+		var left: int = int(job.start) + int(job.seconds) - game.now()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		row.add_child(_row_picture(Icons.best(String(job.recipe)), 44.0))
+		row.add_child(_plain("%s ×%d" % [tr(item.display_name) if item != null else String(job.recipe), int(job.portions)], 12))
+		if left > 0:
+			row.add_child(_plain(tr("Cooking… %s") % _time(left), 11, Color("ffd27a")))
+		else:
+			var plate: Button = UiStyle.button(tr("Put on the shelf"), 12)
+			UiStyle.kind(plate, &"primary")
+			plate.pressed.connect(func() -> void: _plate(p, slot))
+			row.add_child(plate)
+		w.row(row)
+	else:
+		w.note(tr("Cook dishes from your storehouse's ingredients: they go straight onto the shelf."))
+	var n: int = int(_portions.get(store, 5))
+	for recipe: RecipeData in StallKitchen.recipes_for(game, town.id):
+		w.row(_cook_row(p, slot, recipe, n, not job.is_empty()))
+	var pick := HBoxContainer.new()
+	pick.add_theme_constant_override(&"separation", 8)
+	pick.add_child(_plain(tr("Portions"), 11))
+	for k: int in [1, 5, 10, 20]:
+		var b: Button = UiStyle.button(str(k), 11)
+		b.toggle_mode = true
+		b.button_pressed = k == n
+		b.custom_minimum_size = Vector2(44, 0)
+		var kk: int = k
+		b.pressed.connect(func() -> void: _portions[store] = kk)
+		pick.add_child(b)
+	w.row(pick)
+
+
+func _cook_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, portions: int, busy: bool) -> Control:
+	var out: ItemData = game.items.get(recipe.output) as ItemData
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	row.add_child(_row_picture(Icons.best(String(recipe.output)), 44.0))
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(160, 0)
+	col.add_child(_plain(tr(out.display_name) if out != null else String(recipe.output), 12))
+	col.add_child(_plain(_time(StallKitchen.batch_seconds(recipe, portions, slot.level)), 9, Color(UiPanel.TEXT, 0.65)))
+	row.add_child(col)
+	var needs := HBoxContainer.new()
+	needs.add_theme_constant_override(&"separation", 10)
+	needs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var have: bool = true
+	for item: Variant in recipe.inputs:
+		var n: int = game.count(StringName(item))
+		var want: int = int(recipe.inputs[item]) * portions
+		have = have and n >= want
+		needs.add_child(Icons.amount(String(item), "%d/%d" % [n, want], 28.0, UiStyle.GOOD if n >= want else UiStyle.ERROR))
+	row.add_child(needs)
+	var locked: bool = recipe.unlock_level > game.level
+	var cook: Button = UiStyle.button(tr("Cook") if not locked else "Lv%d" % recipe.unlock_level, 12)
+	UiStyle.kind(cook, &"primary")
+	cook.custom_minimum_size = Vector2(84, 0)
+	cook.disabled = locked or busy or not have
+	cook.tooltip_text = tr("The stall is cooking") if busy else ""
+	cook.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"cook", {"store": String(slot.id), "recipe": String(recipe.id), "portions": portions, "level": slot.level})
+		if r.accepted:
+			_sound(&"pop"))
+	row.add_child(cook)
+	return row
+
+
+func _plate(p: PlaceBase, slot: BuildingSlot) -> void:
+	var r: BackendResult = await ask(&"plate", {"store": String(slot.id)})
+	if r.accepted:
+		_sound(&"pop")
+		var node: Node3D = p.building_nodes.get(slot.id) as Node3D if p != null else null
+		if node != null and place() == p:
+			p.float_pop(node.position + Vector3(0, 3.0, 0), String(r.data.item), "+%d" % int(r.data.count))
+
+
+## Finished batches go onto their shelves by themselves (the stall's keeper plates them): each second.
+func _plate_ready() -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return
+	for key: Variant in game.crafting.keys():
+		if not String(key).begins_with(StallKitchen.COOKING):
+			continue
+		var store: String = String(key).trim_prefix(StallKitchen.COOKING)
+		if StallKitchen.is_done(game, store):
+			var slot: BuildingSlot = market.layout.building(StringName(store))
+			if slot != null:
+				_plate(market, slot)
+			else:
+				ask(&"plate", {"store": store})

@@ -72,16 +72,19 @@ func test_weather() -> void:
 	assert_true(kinds.size() >= 3, "the weather changes from hour to hour")
 
 
-func test_books_and_the_grill() -> void:
+func test_books_and_the_stall_kitchen() -> void:
 	_setup()
 	game.level = 12
-	game.add_item(&"egg", 3)
-	assert_eq(_ask(&"craft", {"workshop": "grill", "recipe": "tamagoyaki", "level": 1}).error, &"not_built", "the grill is built first")
-	assert_true(_ask(&"build_farm", {"id": "grill"}).accepted, "the grill")
-	assert_true(_ask(&"craft", {"workshop": "grill", "recipe": "tamagoyaki", "level": 1}).accepted, "tamagoyaki from eggs")
+	game.add_item(&"egg", 6)
+	game.lots["sushi_1"] = "sushi"
+	assert_eq(_ask(&"cook", {"store": "sushi_1", "recipe": "grilled_ayu", "portions": 1}).error, &"bad_request", "the sushi stall doesn't grill fish")
+	assert_true(_ask(&"cook", {"store": "sushi_1", "recipe": "tamagoyaki", "portions": 2}).accepted, "tamagoyaki at the sushi stall (D253)")
+	assert_eq(game.count(&"egg"), 0, "two portions' eggs used")
+	assert_eq(_ask(&"plate", {"store": "sushi_1"}).error, &"not_ready", "still cooking")
 	clock.time += 200
 	var before: int = Books.found(game, "recipes")
-	assert_true(_ask(&"collect", {"workshop": "grill"}).accepted, "cooked")
+	assert_true(_ask(&"plate", {"store": "sushi_1"}).accepted, "cooked")
+	assert_eq(int((game.stock["sushi_1"] as Dictionary).tamagoyaki), 2, "straight onto the stall's shelf")
 	assert_eq(Books.found(game, "recipes"), before + 1, "a new page in the Recipe Book")
 	assert_eq(_ask(&"claim_book", {"book": "fish", "step": "half"}).error, &"not_ready", "the Fish Book empty")
 	for item: ItemData in Books.entries(game, "fish"):
@@ -105,27 +108,26 @@ func test_fish_traps_and_sushi() -> void:
 	var r: BackendResult = _ask(&"empty_trap", {"spot": "fishing:1"})
 	assert_true(r.accepted and int(r.data.count) == 3 and game.count(&"ayu") == 3, "three ayu")
 	assert_false(game.traps.has("fishing:1"), "the trap is used up")
-	assert_true(_ask(&"build_farm", {"id": "sushi_bench"}).accepted, "the sushi bench")
+	assert_eq(_ask(&"build_farm", {"id": "sushi_bench"}).error, &"bad_request", "no sushi bench on the farm now (D253)")
 	game.add_item(&"rice", 2)
-	assert_true(_ask(&"craft", {"workshop": "sushi_bench", "recipe": "ayu_zushi", "level": 1}).accepted, "ayu sushi")
+	game.lots["sushi_1"] = "sushi"
+	assert_true(_ask(&"cook", {"store": "sushi_1", "recipe": "ayu_zushi", "portions": 1}).accepted, "ayu sushi at the sushi stall")
 	_teardown()
 
 
 func test_noodle_stall_and_smokehouse() -> void:
 	_setup()
-	game.level = 6
-	assert_eq(_ask(&"build_farm", {"id": "noodle_stall"}).error, &"locked", "the noodle stall waits for level 7")
 	game.level = 9
 	game.coins = 5000
-	assert_eq(_ask(&"craft", {"workshop": "noodle_stall", "recipe": "udon", "level": 1}).error, &"not_built", "built first")
-	assert_true(_ask(&"build_farm", {"id": "noodle_stall"}).accepted, "the noodle stall")
 	assert_true(_ask(&"build_farm", {"id": "smokehouse"}).accepted, "the smokehouse")
 	game.add_item(&"wheat", 2)
 	game.add_item(&"egg", 5)
-	assert_true(_ask(&"craft", {"workshop": "noodle_stall", "recipe": "tsukimi_udon", "level": 1}).accepted, "tsukimi udon")
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "noodle_dough", "level": 1}).accepted, "noodle dough at the farm (D253)")
 	assert_true(_ask(&"craft", {"workshop": "smokehouse", "recipe": "kunsei_tamago", "level": 1}).accepted, "smoked eggs")
 	clock.time += 300
-	assert_true(_ask(&"collect", {"workshop": "noodle_stall"}).accepted and game.count(&"tsukimi_udon") == 1, "the udon")
+	assert_true(_ask(&"collect", {"workshop": "sweets_kitchen"}).accepted and game.count(&"noodle_dough") == 1, "the dough")
+	game.lots["noodle_1"] = "noodle"
+	assert_true(_ask(&"cook", {"store": "noodle_1", "recipe": "tsukimi_udon", "portions": 1}).accepted, "tsukimi udon at the noodle shop")
 	assert_true(_ask(&"collect", {"workshop": "smokehouse"}).accepted and game.count(&"kunsei_tamago") == 1, "the eggs")
 	assert_true(Books.entries(game, "recipes").any(func(i: ItemData) -> bool: return i.id == &"smoked_carp"), "in the Recipe Book")
 	_teardown()

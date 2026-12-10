@@ -6,11 +6,11 @@
 script = ExtResource("1_t")
 id = &"noodle"
 display_name = "Noodle shop"
-kind = 2
+kind = 0
 levels = PackedStringArray("res://assets/models/world/town_noodle_shop_lv1.glb", "res://assets/models/world/town_noodle_shop_lv2.glb", "res://assets/models/world/town_noodle_shop_lv3.glb")
 cost = 300
 unlock_level = 4
-sells = &""
+sells = &"noodle"
 residents = 0
 appeal = 4
 keeper = &"s05_ryo"

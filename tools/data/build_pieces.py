@@ -46,6 +46,11 @@ P = [
     ("yakitori_stall", "Yakitori stall", "STALL", (2, 2), lv("stall_yakitori", 3), 150, 1, [LAND], dict(needs_path=True, town="yakitori", icon="town_yakitori")),
     ("takoyaki_stall", "Takoyaki stall", "STALL", (2, 2), lv("stall_takoyaki", 3), 150, 2, [LAND], dict(needs_path=True, town="takoyaki", icon="town_takoyaki")),
     ("oden_stall", "Oden stall", "STALL", (2, 2), lv("stall_oden", 3), 180, 2, [LAND], dict(needs_path=True, town="oden", icon="town_oden")),
+    # D253: the new food stalls (placeholder models: an existing stall's)
+    ("gyoza_stall", "Gyoza stall", "STALL", (2, 2), lv("stall_takoyaki", 3), 200, 4, [LAND], dict(needs_path=True, town="gyoza", icon="town_takoyaki")),
+    ("okonomiyaki_stall", "Okonomiyaki stall", "STALL", (2, 2), lv("stall_yakitori", 3), 260, 5, [LAND], dict(needs_path=True, town="okonomiyaki", icon="town_yakitori")),
+    ("tempura_stall", "Tempura stall", "STALL", (2, 2), lv("stall_oden", 3), 300, 6, [LAND], dict(needs_path=True, town="tempura", icon="town_oden")),
+    ("kakigori_stand", "Kakigōri stand", "STALL", (2, 2), lv("stall_goldfish", 3), 160, 3, [LAND], dict(needs_path=True, town="kakigori", icon="town_goldfish")),
     ("goldfish_stall", "Goldfish scooping", "STALL", (2, 2), lv("stall_goldfish", 3), 220, 3, [LAND], dict(needs_path=True, town="goldfish", icon="town_goldfish")),
     ("flower_stall", "Flower stall", "STALL", (2, 2), lv("stall_flowers", 3), 180, 3, [LAND], dict(needs_path=True, town="flowers", icon="town_flowers")),
     ("mask_stall", "Mask stall", "STALL", (2, 2), lv("stall_masks", 3), 240, 4, [LAND], dict(needs_path=True, town="masks", icon="town_masks")),

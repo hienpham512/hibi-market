@@ -735,6 +735,15 @@ msgstr "Thường"
 msgid "Continue"
 msgstr "Tiếp tục"
 
+msgid "Cook"
+msgstr "Nấu"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "Nấu món từ nguyên liệu trong kho: món xong sẽ lên kệ ngay."
+
+msgid "Cooking… %s"
+msgstr "Đang nấu… %s"
+
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -794,6 +803,9 @@ msgstr "Quán dango"
 
 msgid "Daruma shelf"
 msgstr "Kệ daruma"
+
+msgid "Dashi stock"
+msgstr "Nước dùng dashi"
 
 msgid "Dawn"
 msgstr "Bình minh"
@@ -1236,6 +1248,12 @@ msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán t
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Lớn trong %s; mỗi ô cho %d để bán hoặc nấu."
 
+msgid "Gyoza"
+msgstr "Gyoza"
+
+msgid "Gyoza stall"
+msgstr "Quầy gyoza"
+
 msgid "H hides this menu"
 msgstr "Nhấn H để ẩn menu này"
 
@@ -1460,6 +1478,12 @@ msgstr "Kago"
 
 msgid "Kaito"
 msgstr "Kaito"
+
+msgid "Kakigōri"
+msgstr "Kakigōri"
+
+msgid "Kakigōri stand"
+msgstr "Quầy kakigōri"
 
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
@@ -1752,6 +1776,9 @@ msgstr "Sữa"
 msgid "Mio"
 msgstr "Mio"
 
+msgid "Miso"
+msgstr "Miso"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "Kho thiếu nguyên liệu."
 
@@ -1953,6 +1980,9 @@ msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bá
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
 
+msgid "Noodle dough"
+msgstr "Bột mì sợi"
+
 msgid "Noodle house"
 msgstr "Quán mì"
 
@@ -2046,6 +2076,12 @@ msgstr "Giờ làm hàng: cho gạo vào bếp bánh kẹo rồi lấy mochi."
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
+msgid "Octopus"
+msgstr "Bạch tuộc"
+
+msgid "Oden"
+msgstr "Oden"
+
 msgid "Oden stall"
 msgstr "Sạp oden"
 
@@ -2060,6 +2096,12 @@ msgstr "Ohitsu"
 
 msgid "Okane-san"
 msgstr "Okane-san"
+
+msgid "Okonomiyaki"
+msgstr "Okonomiyaki"
+
+msgid "Okonomiyaki stall"
+msgstr "Quầy okonomiyaki"
 
 msgid "Old Mother Nekomata"
 msgstr "Bà Nekomata"
@@ -2265,6 +2307,9 @@ msgstr "Pochi"
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Portions"
+msgstr "Phần"
+
 msgid "Pottery stall"
 msgstr "Sạp gốm"
 
@@ -2282,6 +2327,9 @@ msgstr "Bày hàng lên kệ của sạp."
 
 msgid "Put it back (Esc)"
 msgstr "Cất lại (Esc)"
+
+msgid "Put on the shelf"
+msgstr "Bày lên kệ"
 
 msgid "Put out %s"
 msgstr "Bày %s"
@@ -2655,6 +2703,9 @@ msgstr "Sota"
 msgid "Sounds"
 msgstr "Âm thanh"
 
+msgid "Soy sauce"
+msgstr "Nước tương"
+
 msgid "Soybeans"
 msgstr "Đậu nành"
 
@@ -2793,6 +2844,9 @@ msgstr "Quét đường: không khí khu chợ tăng lên."
 msgid "Sweet and round, tastes everything she makes."
 msgstr "Ngọt ngào tròn trịa, làm gì cũng nếm thử."
 
+msgid "Sweet bean paste"
+msgstr "Nhân đậu đỏ"
+
 msgid "Sweet potato"
 msgstr "Khoai lang"
 
@@ -2825,6 +2879,9 @@ msgstr "Đơn đã nhận"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Giảm một nửa thời gian còn lại của cây đang lớn."
+
+msgid "Takoyaki"
+msgstr "Takoyaki"
 
 msgid "Takoyaki stall"
 msgstr "Sạp takoyaki"
@@ -2903,6 +2960,12 @@ msgstr "Sạp trà"
 
 msgid "Temple hill"
 msgstr "Đồi chùa"
+
+msgid "Tempura"
+msgstr "Tempura"
+
+msgid "Tempura stall"
+msgstr "Quầy tempura"
 
 msgid "Ten customers met"
 msgstr "Gặp mười vị khách"
@@ -3014,6 +3077,9 @@ msgstr "Kệ đã đầy: giảm một món về 0 để có chỗ"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Kệ đang trống: nhấn vào quầy để bày hàng."
+
+msgid "The stall is cooking"
+msgstr "Quầy đang nấu"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "Kho đã lớn hơn: chứa được %d."
@@ -3188,6 +3254,9 @@ msgstr "Mơ ume"
 
 msgid "Ume tree"
 msgstr "Cây mơ ume"
+
+msgid "Umeboshi"
+msgstr "Umeboshi"
 
 msgid "Uncommon"
 msgstr "Hiếm gặp"

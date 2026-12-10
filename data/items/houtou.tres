@@ -10,4 +10,4 @@ kind = 1
 price = 150
 colour = Color(0.86, 0.62, 0.3, 1)
 xp = 8
-store = &"tofu"
+store = &"noodle"

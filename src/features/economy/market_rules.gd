@@ -37,8 +37,8 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "fish_pond": [250, 4], "feed_mill": [300, 4], "grill": [250, 3], "sushi_bench": [500, 6],
-	"noodle_stall": [600, 7], "smokehouse": [800, 9]}
+const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "fish_pond": [250, 4], "feed_mill": [300, 4],
+	"smokehouse": [800, 9]}  # (D253: the grill, sushi bench and noodle stall are gone: their dishes are cooked at stalls)
 ## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
 ## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
 ## one after 25% more; `xp` a collect.
@@ -91,7 +91,8 @@ var feature_rules: Array = []
 
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
-	for extra: Variant in [FarmLandRules.new(game)]:
+	StallKitchen.retire_workshops(game)  # (D253)
+	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -1891,8 +1892,7 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 
 const STAFF_MAX_LEVEL: int = 5
 const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
-	"workshop:tofu_press", "workshop:grill", "workshop:sushi_bench",
-	"workshop:noodle_stall", "workshop:smokehouse"]
+	"workshop:tofu_press", "workshop:smokehouse"]  # (D253: the grill, sushi bench and noodle stall are gone)
 
 
 ## Orders the player took (sellers' orders don't use the player's slots).

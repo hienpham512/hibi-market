@@ -1,0 +1,113 @@
+class_name StallKitchen
+extends RefCounted
+## D253 (overnight list 2.2; the owner: "ramen, sushi, takoyaki, gyoza… are cooked at their stalls from the farm's
+## ingredients"): a food stall's recipe list and its cooking, as rules (rule 6: requests, validated here).
+##   cook {store, recipe, portions}  the ingredients for that many portions leave the storehouse; the stall cooks them
+##                                   (one batch at a time, `seconds` a portion, a little faster at higher levels)
+##   plate {store}                   a finished batch goes straight onto the stall's shelf (the seller or a tap)
+## A stall's recipes are the RecipeData whose `stall` is its town building type.
+
+const COOKING: String = "cook:"   # game.crafting key prefix: "cook:<store slot id>"
+const MAX_PORTIONS: int = 20
+
+var game: GameState
+
+
+func _init(state: GameState) -> void:
+	game = state
+
+
+func register(backend: LocalBackend) -> void:
+	for action: StringName in [&"cook", &"plate"]:
+		backend.register(action, Callable(self, "_" + String(action)))
+
+
+## The recipes a stall of this town type cooks, unlocked first then by level.
+static func recipes_for(state: GameState, town_type: StringName) -> Array[RecipeData]:
+	var out: Array[RecipeData] = []
+	if town_type == &"":
+		return out
+	for r: RecipeData in state.recipes.values():
+		if r.stall == town_type:
+			out.append(r)
+	out.sort_custom(func(a: RecipeData, b: RecipeData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
+	return out
+
+
+## Seconds for a batch: each portion `recipe.seconds`, 15% faster a stall level past the first.
+static func batch_seconds(recipe: RecipeData, portions: int, stall_level: int) -> int:
+	return maxi(5, int(round(recipe.seconds * portions * pow(0.85, maxi(0, stall_level - 1)))))
+
+
+## The job cooking at a stall now ({} if none): {recipe, portions, start, seconds}.
+static func job(state: GameState, store: String) -> Dictionary:
+	return state.crafting.get(COOKING + store, {})
+
+
+static func is_done(state: GameState, store: String) -> bool:
+	var j: Dictionary = job(state, store)
+	return not j.is_empty() and int(j.start) + int(j.seconds) <= state.now()
+
+
+func _cook(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	var recipe: RecipeData = game.recipes.get(StringName(String(r.payload.get("recipe", "")))) as RecipeData
+	var portions: int = clampi(int(r.payload.get("portions", 1)), 1, MAX_PORTIONS)
+	var t: TownBuildingData = game.lot_type(StringName(store))
+	if recipe == null or t == null or recipe.stall != t.id:
+		return BackendResult.refuse("", &"bad_request")
+	if recipe.unlock_level > game.level:
+		return BackendResult.refuse("", &"locked")
+	if not job(game, store).is_empty():
+		return BackendResult.refuse("", &"queue_full")
+	for item: Variant in recipe.inputs:
+		if game.count(StringName(item)) < int(recipe.inputs[item]) * portions:
+			return BackendResult.refuse("", &"missing_ingredients")
+	for item: Variant in recipe.inputs:
+		game.add_item(StringName(item), -int(recipe.inputs[item]) * portions)
+	var level: int = int(r.payload.get("level", 1))
+	game.crafting[COOKING + store] = {"recipe": String(recipe.id), "portions": portions, "start": game.now(),
+		"seconds": 3 if game.tutorial_active else batch_seconds(recipe, portions, level)}
+	game.notify()
+	return BackendResult.accept("", {"seconds": int(game.crafting[COOKING + store].seconds)})
+
+
+func _plate(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if not is_done(game, store):
+		return BackendResult.refuse("", &"not_ready")
+	var j: Dictionary = job(game, store)
+	var recipe: RecipeData = game.recipes.get(StringName(String(j.recipe))) as RecipeData
+	game.crafting.erase(COOKING + store)
+	if recipe == null:
+		return BackendResult.refuse("", &"bad_request")
+	var n: int = int(j.portions) * recipe.output_count
+	var shelf: Dictionary = game.stock.get(store, {})
+	shelf[String(recipe.output)] = int(shelf.get(String(recipe.output), 0)) + n
+	game.stock[store] = shelf
+	game.add_xp(maxi(1, n / 2))
+	game.record(&"stock", n)
+	game.record(&"collect")
+	game.record(StringName("make_" + String(recipe.output)))  # (the Recipe Book's page)
+	game.notify()
+	return BackendResult.accept("", {"item": String(recipe.output), "count": n})
+
+
+## D253: the factories that cooked counter food are gone from the farm; a save's jobs there are finished into the
+## storehouse (generous: nothing is lost), and their dishes stay sellable.
+const RETIRED_WORKSHOPS: Array[String] = ["grill", "sushi_bench", "noodle_stall"]
+
+
+static func retire_workshops(state: GameState) -> void:
+	for ws: String in RETIRED_WORKSHOPS:
+		var jobs: Array = []
+		if state.crafting.has(ws):
+			jobs.append(state.crafting[ws])
+		jobs.append_array(state.queues.get(ws, []))
+		for j: Variant in jobs:
+			var recipe: RecipeData = state.recipes.get(StringName(String((j as Dictionary).get("recipe", "")))) as RecipeData
+			if recipe != null:
+				state.add_item(recipe.output, recipe.output_count)
+		state.crafting.erase(ws)
+		state.queues.erase(ws)
+		state.farm_built.erase(ws)

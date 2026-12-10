@@ -39,25 +39,41 @@ PRODUCTS = [
     ("purin", "Purin", 80, (0.96, 0.82, 0.42), 4, "sweets"),
     ("matcha_latte", "Matcha latte", 85, (0.66, 0.80, 0.52), 4, "tea"),
     ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
-    ("onigiri", "Nori onigiri", 40, (0.96, 0.95, 0.90), 5, "sweets"),     # dishes from the catch (D94)
-    ("clam_soup", "Clam miso soup", 70, (0.78, 0.62, 0.40), 7, "tofu"),
-    ("tamagoyaki", "Tamagoyaki", 55, (0.98, 0.84, 0.40), 3, "sweets"),      # the charcoal grill's (D98)
-    ("yaki_onigiri", "Yaki onigiri", 42, (0.86, 0.66, 0.40), 3, "sweets"),
-    ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "fish"),
-    ("carp_kabayaki", "Carp kabayaki", 72, (0.62, 0.38, 0.22), 5, "fish"),
-    ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "fish"),
+    # D253 (the owner: dishes eaten hot or fresh are cooked at their stalls; the farm makes ingredients): the stores
+    # below are the stall's family (TownBuildingData.sells): sushi stall "fish", noodle shop "noodle", yakitori "grill"
+    ("onigiri", "Nori onigiri", 40, (0.96, 0.95, 0.90), 5, "fish"),       # the sushi stall's
+    ("clam_soup", "Clam miso soup", 70, (0.78, 0.62, 0.40), 7, "noodle"),
+    ("tamagoyaki", "Tamagoyaki", 55, (0.98, 0.84, 0.40), 3, "fish"),
+    ("yaki_onigiri", "Yaki onigiri", 42, (0.86, 0.66, 0.40), 3, "grill"),  # the yakitori stall's charcoal grill
+    ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "grill"),
+    ("carp_kabayaki", "Carp kabayaki", 72, (0.62, 0.38, 0.22), 5, "grill"),
+    ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "grill"),
     ("inari", "Inari sushi", 95, (0.86, 0.62, 0.32), 5, "fish"),           # the sushi bench's (D99)
     ("ayu_zushi", "Ayu sushi", 80, (0.70, 0.74, 0.72), 5, "fish"),
     ("tai_nigiri", "Sea bream nigiri", 110, (0.96, 0.66, 0.58), 7, "fish"),
     ("norimaki", "Norimaki", 70, (0.20, 0.30, 0.22), 6, "fish"),
-    ("udon", "Udon", 80, (0.97, 0.93, 0.82), 5, "tofu"),                    # the noodle stall's (D101)
-    ("tsukimi_udon", "Tsukimi udon", 110, (0.98, 0.86, 0.50), 6, "tofu"),
-    ("kitsune_udon", "Kitsune udon", 190, (0.88, 0.66, 0.34), 8, "tofu"),
-    ("houtou", "Kabocha hōtō", 150, (0.86, 0.62, 0.30), 8, "tofu"),
+    ("udon", "Udon", 80, (0.97, 0.93, 0.82), 5, "noodle"),                  # the noodle shop's (D253)
+    ("tsukimi_udon", "Tsukimi udon", 110, (0.98, 0.86, 0.50), 6, "noodle"),
+    ("kitsune_udon", "Kitsune udon", 190, (0.88, 0.66, 0.34), 8, "noodle"),
+    ("houtou", "Kabocha hōtō", 150, (0.86, 0.62, 0.30), 8, "noodle"),
     ("iburigakko", "Iburigakko", 45, (0.70, 0.50, 0.28), 5, "fish"),        # the smokehouse's (D101)
     ("kunsei_tamago", "Smoked eggs", 60, (0.72, 0.50, 0.30), 5, "fish"),
     ("smoked_ayu", "Smoked ayu", 65, (0.62, 0.42, 0.24), 6, "fish"),
     ("smoked_carp", "Smoked carp", 85, (0.70, 0.40, 0.22), 8, "fish"),
+    # D253: the farm's new ingredients (they keep; some are sold as they are)
+    ("miso", "Miso", 40, (0.72, 0.52, 0.30), 3, "tofu"),
+    ("soy_sauce", "Soy sauce", 45, (0.30, 0.18, 0.12), 3, "tofu"),
+    ("anko", "Sweet bean paste", 50, (0.42, 0.18, 0.18), 3, "sweets"),
+    ("noodle_dough", "Noodle dough", 45, (0.96, 0.92, 0.80), 3, ""),
+    ("umeboshi", "Umeboshi", 55, (0.80, 0.24, 0.26), 4, "fish"),
+    ("dashi", "Dashi stock", 90, (0.86, 0.72, 0.46), 5, ""),
+    # D253: the new stalls' dishes (cooked at their stall)
+    ("takoyaki", "Takoyaki", 85, (0.80, 0.56, 0.30), 5, "takoyaki"),
+    ("oden", "Oden", 95, (0.86, 0.70, 0.46), 6, "oden"),
+    ("gyoza", "Gyoza", 80, (0.92, 0.80, 0.58), 5, "gyoza"),
+    ("okonomiyaki", "Okonomiyaki", 110, (0.72, 0.46, 0.28), 6, "okonomiyaki"),
+    ("tempura", "Tempura", 120, (0.96, 0.80, 0.46), 6, "tempura"),
+    ("kakigori", "Kakigōri", 60, (0.96, 0.62, 0.40), 4, "kakigori"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store
 FRUITS = [
@@ -89,6 +105,7 @@ CATCH = [
     ("carp", "Carp", 24, (0.86, 0.56, 0.30), 8, 6, "lake"),
     ("nori", "Nori", 20, (0.20, 0.30, 0.22), 12, 6, "sea"),
     ("tai", "Sea bream", 42, (0.94, 0.48, 0.44), 12, 9, "sea"),
+    ("tako", "Octopus", 30, (0.80, 0.36, 0.34), 6, 6, "sea"),   # (D253: the fishermen sell it; the takoyaki stand's)
 ]
 # Orchard trees: id, name, fruit, sapling cost, unlock, first fruit s, regrow s, fruit each time, model
 TREES = [
@@ -100,34 +117,20 @@ TREES = [
     ("yusura", "Yusura bush", "yusura", 50, 3, 1200, 600, 4, "res://assets/models/world/bush_yusura_a.glb"),
     ("kuwa", "Mulberry bush", "kuwa", 70, 5, 1200, 600, 4, "res://assets/models/world/bush_kuwa_a.glb"),
 ]
-# id, workshop, inputs, output, seconds, unlock
+# id, workshop, inputs, output, seconds, unlock[, stall]: a stall recipe (D253) has no workshop and names the town
+# building type that cooks it; it is cooked at that stall, straight onto its shelf
 RECIPES = [
     ("mochi", "sweets_kitchen", {"rice": 3}, "mochi", 60, 1),
-    ("dango", "sweets_kitchen", {"rice": 2, "azuki": 1}, "dango", 120, 3),
     ("green_tea", "tea_roaster", {"tea_leaves": 2}, "green_tea", 90, 2),
     ("matcha", "tea_roaster", {"tea_leaves": 4}, "matcha", 240, 4),
     ("tofu", "tofu_press", {"soybeans": 3}, "tofu", 150, 2),
     ("senbei", "sweets_kitchen", {"rice": 3, "soybeans": 1}, "senbei", 150, 4),
     ("hojicha", "tea_roaster", {"tea_leaves": 3}, "hojicha", 180, 5),
-    ("imo_yokan", "sweets_kitchen", {"sweet_potato": 2, "azuki": 1}, "imo_yokan", 210, 5),
+    ("imo_yokan", "sweets_kitchen", {"sweet_potato": 2, "anko": 1}, "imo_yokan", 210, 5),
     ("aburaage", "tofu_press", {"soybeans": 3, "sesame": 1}, "aburaage", 200, 6),
-    ("taiyaki", "sweets_kitchen", {"wheat": 2, "azuki": 1}, "taiyaki", 240, 7),
     ("sesame_tea", "tea_roaster", {"sesame": 2, "wheat": 2}, "sesame_tea", 270, 8),
-    ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "rice": 2, "azuki": 1}, "ichigo_daifuku", 300, 9),
+    ("ichigo_daifuku", "sweets_kitchen", {"strawberry": 2, "mochi": 1, "anko": 1}, "ichigo_daifuku", 300, 9),
     ("cow_feed", "feed_mill", {"cabbage": 2, "daikon": 1}, "cow_feed", 120, 4),
-    ("tamagoyaki", "grill", {"egg": 3}, "tamagoyaki", 150, 3),
-    ("yaki_onigiri", "grill", {"rice": 2, "soybeans": 1}, "yaki_onigiri", 120, 4),
-    ("grilled_ayu", "grill", {"ayu": 2}, "grilled_ayu", 180, 4),
-    ("carp_kabayaki", "grill", {"carp": 1, "soybeans": 1}, "carp_kabayaki", 240, 8),
-    ("tai_shioyaki", "grill", {"tai": 1}, "tai_shioyaki", 240, 12),
-    ("inari", "sushi_bench", {"aburaage": 1, "rice": 2}, "inari", 180, 6),
-    ("ayu_zushi", "sushi_bench", {"ayu": 2, "rice": 2}, "ayu_zushi", 210, 6),
-    ("tai_nigiri", "sushi_bench", {"tai": 1, "rice": 2}, "tai_nigiri", 240, 12),
-    ("norimaki", "sushi_bench", {"nori": 1, "rice": 2, "daikon": 1}, "norimaki", 200, 12),
-    ("udon", "noodle_stall", {"wheat": 3}, "udon", 180, 7),
-    ("tsukimi_udon", "noodle_stall", {"wheat": 2, "egg": 2}, "tsukimi_udon", 200, 7),
-    ("kitsune_udon", "noodle_stall", {"wheat": 2, "aburaage": 1}, "kitsune_udon", 240, 8),
-    ("houtou", "noodle_stall", {"wheat": 2, "kabocha": 1, "daikon": 1}, "houtou", 260, 8),
     ("iburigakko", "smokehouse", {"daikon": 4}, "iburigakko", 240, 9),
     ("kunsei_tamago", "smokehouse", {"egg": 3}, "kunsei_tamago", 240, 9),
     ("smoked_ayu", "smokehouse", {"ayu": 3}, "smoked_ayu", 300, 9),
@@ -135,8 +138,37 @@ RECIPES = [
     ("purin", "sweets_kitchen", {"milk": 1, "egg": 2}, "purin", 180, 4),
     ("matcha_latte", "tea_roaster", {"tea_leaves": 2, "milk": 1}, "matcha_latte", 200, 4),
     ("castella", "sweets_kitchen", {"egg": 2, "wheat": 2}, "castella", 240, 5),
-    ("onigiri", "sweets_kitchen", {"rice": 2, "nori": 1}, "onigiri", 120, 12),
-    ("clam_soup", "tofu_press", {"shijimi": 2, "soybeans": 1}, "clam_soup", 180, 8),
+    # D253: the farm's new ingredients
+    ("miso", "tofu_press", {"soybeans": 3, "rice": 1}, "miso", 200, 3),
+    ("soy_sauce", "tofu_press", {"soybeans": 2, "wheat": 1}, "soy_sauce", 220, 4),
+    ("anko", "sweets_kitchen", {"azuki": 2}, "anko", 120, 3),
+    ("noodle_dough", "sweets_kitchen", {"wheat": 2}, "noodle_dough", 90, 4),
+    ("umeboshi", "smokehouse", {"ume": 3}, "umeboshi", 240, 9),
+    ("dashi", "smokehouse", {"nori": 1, "smoked_ayu": 1}, "dashi", 240, 12),
+    # D253: cooked at the stalls (short: a stall cooks while it sells)
+    ("dango", "", {"rice": 2, "anko": 1}, "dango", 40, 3, "dango_cafe"),
+    ("taiyaki", "", {"wheat": 2, "anko": 1}, "taiyaki", 60, 4, "taiyaki_stall"),
+    ("onigiri", "", {"rice": 2, "nori": 1}, "onigiri", 30, 5, "sushi"),
+    ("tamagoyaki", "", {"egg": 3}, "tamagoyaki", 40, 5, "sushi"),
+    ("inari", "", {"aburaage": 1, "rice": 2}, "inari", 50, 6, "sushi"),
+    ("ayu_zushi", "", {"ayu": 2, "rice": 2}, "ayu_zushi", 60, 6, "sushi"),
+    ("tai_nigiri", "", {"tai": 1, "rice": 2}, "tai_nigiri", 60, 12, "sushi"),
+    ("norimaki", "", {"nori": 1, "rice": 2, "daikon": 1}, "norimaki", 50, 12, "sushi"),
+    ("yaki_onigiri", "", {"rice": 2, "soy_sauce": 1}, "yaki_onigiri", 30, 2, "yakitori"),
+    ("grilled_ayu", "", {"ayu": 2}, "grilled_ayu", 45, 4, "yakitori"),
+    ("carp_kabayaki", "", {"carp": 1, "soy_sauce": 1}, "carp_kabayaki", 60, 8, "yakitori"),
+    ("tai_shioyaki", "", {"tai": 1}, "tai_shioyaki", 60, 12, "yakitori"),
+    ("udon", "", {"noodle_dough": 1, "soy_sauce": 1}, "udon", 45, 4, "noodle"),
+    ("tsukimi_udon", "", {"noodle_dough": 1, "egg": 2}, "tsukimi_udon", 50, 5, "noodle"),
+    ("kitsune_udon", "", {"noodle_dough": 1, "aburaage": 1}, "kitsune_udon", 60, 6, "noodle"),
+    ("houtou", "", {"noodle_dough": 1, "kabocha": 1, "miso": 1}, "houtou", 60, 7, "noodle"),
+    ("clam_soup", "", {"shijimi": 2, "miso": 1}, "clam_soup", 45, 8, "noodle"),
+    ("takoyaki", "", {"wheat": 1, "egg": 1, "tako": 1}, "takoyaki", 45, 6, "takoyaki"),
+    ("oden", "", {"daikon": 2, "egg": 1, "tofu": 1}, "oden", 60, 3, "oden"),
+    ("gyoza", "", {"noodle_dough": 1, "cabbage": 2}, "gyoza", 45, 5, "gyoza"),
+    ("okonomiyaki", "", {"wheat": 2, "cabbage": 2, "egg": 1}, "okonomiyaki", 50, 6, "okonomiyaki"),
+    ("tempura", "", {"wheat": 1, "egg": 1, "sweet_potato": 1, "kabocha": 1}, "tempura", 60, 7, "tempura"),
+    ("kakigori", "", {"mikan": 2}, "kakigori", 20, 4, "kakigori"),
 ]
 
 
@@ -179,11 +211,17 @@ def main():
         write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",
               {"id": f'&"{tid}"', "display_name": f'"{name}"', "fruit": f'&"{fruit}"', "sapling_cost": cost, "unlock_level": unlock,
                "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"'})
-    for rid, ws, inputs, out, secs, unlock in RECIPES:
+    for f in os.listdir("data/recipes"):  # (recipes taken out, D253, go)
+        if f.endswith(".tres"):
+            os.remove(os.path.join("data/recipes", f))
+    for rec in RECIPES:
+        rid, ws, inputs, out, secs, unlock = rec[:6]
         ins = "{" + ", ".join(f'"{k}": {v}' for k, v in inputs.items()) + "}"
-        write(f"data/recipes/{rid}.tres", "res://src/features/economy/recipe_data.gd", "RecipeData",
-              {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock,
-               "output_count": OUT_COUNT.get(rid, 1)})
+        fields = {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock,
+                  "output_count": OUT_COUNT.get(rid, 1)}
+        if len(rec) > 6:
+            fields["stall"] = f'&"{rec[6]}"'
+        write(f"data/recipes/{rid}.tres", "res://src/features/economy/recipe_data.gd", "RecipeData", fields)
     print(len(CROPS) + len(PRODUCTS), "items,", len(RECIPES), "recipes")
 
 

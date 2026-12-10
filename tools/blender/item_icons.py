@@ -766,7 +766,129 @@ def pickaxe():
     k.box("Socket", (0.06, 0.06, 0.06), (0.19, 0, 0.05), m("Iron", (0.50, 0.50, 0.54)), bevel=0.01)
 
 
-ITEMS = {f.__name__: f for f in (plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
+# --- D253: the farm's new ingredients and the new stalls' dishes ------------------------------------------------------
+
+def miso():
+    """A small wooden tub of miso, the paste heaped and smoothed with a wooden paddle."""
+    k.lathe("Tub", [(0.15, 0.0), (0.16, 0.02), (0.17, 0.16), (0.155, 0.165), (0.15, 0.03)], (0, 0, 0), m("Tub", WOOD))
+    for z in (0.04, 0.13):
+        k.cyl(f"Hoop{z}", 0.172, 0.015, (0, 0, z), m("Hoop", WOOD_DARK), verts=28)
+    k.blob("Miso", (0.27, 0.27, 0.08), (0, 0, 0.17), m("Miso", (0.72, 0.50, 0.28)), subdiv=2)
+    k.box("Paddle", (0.04, 0.2, 0.012), (0.06, -0.04, 0.22), m("Paddle", (0.86, 0.72, 0.50)), bevel=0.005, rot=(0.5, 0, 0.4))
+
+
+def soy_sauce():
+    """A soy sauce bottle: dark glass, a red cap, a paper label."""
+    k.lathe("Bottle", [(0.0, 0.0), (0.09, 0.0), (0.1, 0.02), (0.1, 0.2), (0.07, 0.26), (0.035, 0.3), (0.035, 0.33), (0.0, 0.33)],
+            (0, 0, 0), m("Shoyu", (0.24, 0.13, 0.08)))
+    k.cyl("Cap", 0.042, 0.04, (0, 0, 0.35), m("Cap", RED), verts=16)
+    k.cyl("Label", 0.103, 0.09, (0, 0, 0.11), m("Label", CREAM), verts=24)
+
+
+def anko():
+    """A bowl of sweet bean paste, a few whole beans on top."""
+    bowl(CREAM, None, r=0.17)
+    k.blob("Anko", (0.26, 0.26, 0.09), (0, 0, 0.11), m("Anko", (0.36, 0.14, 0.14)), subdiv=2)
+    beans(4, (0.48, 0.16, 0.16), 0.022, 0.06, 0.155)
+
+
+def noodle_dough():
+    """A ball of noodle dough on a wooden board, a rolling pin beside it."""
+    k.box("Board", (0.4, 0.3, 0.03), (0, 0, 0.015), m("Board", (0.80, 0.62, 0.40)), bevel=0.01)
+    k.blob("Dough", (0.2, 0.18, 0.1), (-0.03, 0.01, 0.08), m("Dough", (0.97, 0.93, 0.82)), subdiv=2)
+    k.cyl("Pin", 0.022, 0.36, (0.1, -0.08, 0.055), m("Pin", WOOD), verts=12, rot=(0, math.pi / 2, 0.3))
+
+
+def umeboshi():
+    """Three wrinkled red pickled plums on a small dish, a shiso leaf under them."""
+    plate(0.17)
+    k.blob("Shiso", (0.2, 0.12, 0.01), (0, 0.02, 0.035), m("Shiso", (0.46, 0.20, 0.30)), subdiv=1)
+    for i, (x, y) in enumerate(((-0.06, -0.02), (0.06, -0.02), (0.0, 0.06))):
+        ball(f"Ume{i}", 0.055, (x, y, 0.08), (0.80, 0.22, 0.24), squash=0.85)
+
+
+def dashi():
+    """A bowl of golden dashi stock, a strip of kombu and bonito flakes beside it."""
+    bowl(CERAMIC, (0.90, 0.72, 0.40), r=0.17)
+    k.blob("Kombu", (0.22, 0.06, 0.012), (0.02, 0.17, 0.02), m("Kombu", (0.20, 0.26, 0.18)), subdiv=1)
+    for i in range(5):
+        k.blob(f"Flake{i}", (0.04, 0.03, 0.006), (-0.14 + i * 0.02, -0.15, 0.02 + i * 0.004), m("Bonito", (0.86, 0.62, 0.48)), subdiv=1)
+
+
+def tako():
+    """An octopus, round head and curling legs, a soft red."""
+    red = (0.84, 0.36, 0.34)
+    ball("Head", 0.1, (0, 0.02, 0.2), red, squash=1.15)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        k.blob(f"Leg{i}", (0.05, 0.17, 0.04), (math.cos(a) * 0.075, math.sin(a) * 0.075, 0.07), m("Tako", red),
+               rot=(-0.5 * math.sin(a), 0.5 * math.cos(a), a + math.pi / 2), subdiv=2)
+    for x in (-0.035, 0.035):
+        ball(f"Eye{x}", 0.016, (x, -0.075, 0.21), (0.16, 0.10, 0.08))
+
+
+def takoyaki():
+    """Six takoyaki in a boat-shaped tray, sauce, mayonnaise and green nori on top, a toothpick."""
+    k.box("Tray", (0.36, 0.22, 0.04), (0, 0, 0.02), m("Tray", (0.86, 0.72, 0.50)), bevel=0.01)
+    for i in range(6):
+        x, y = -0.11 + (i % 3) * 0.11, -0.05 + (i // 3) * 0.1
+        ball(f"Ball{i}", 0.048, (x, y, 0.08), (0.78, 0.52, 0.26))
+        k.blob(f"Sauce{i}", (0.07, 0.07, 0.015), (x, y, 0.118), m("Sauce", (0.36, 0.18, 0.10)), subdiv=1)
+        k.blob(f"Aonori{i}", (0.02, 0.02, 0.006), (x + 0.01, y, 0.128), m("Aonori", LEAF), subdiv=1)
+    k.cyl("Pick", 0.004, 0.16, (0.0, 0.05, 0.16), m("Pick", (0.86, 0.72, 0.50)), verts=6, rot=(0.4, 0, 0))
+
+
+def oden():
+    """A bowl of oden: a round of daikon, an egg, a triangle of konnyaku, and a skewer."""
+    bowl((0.50, 0.30, 0.20), (0.86, 0.70, 0.44), r=0.18)
+    k.cyl("Daikon", 0.06, 0.05, (-0.06, 0.02, 0.13), m("Daikon", (0.96, 0.86, 0.62)), verts=18)
+    ball("Egg", 0.045, (0.06, 0.04, 0.13), (0.82, 0.62, 0.38), squash=1.2)
+    k.box("Konnyaku", (0.07, 0.07, 0.03), (0.02, -0.07, 0.13), m("Konnyaku", (0.46, 0.42, 0.40)), bevel=0.008, rot=(0, 0, 0.6))
+    k.cyl("Skewer", 0.005, 0.3, (0.0, 0.0, 0.22), m("Skewer", (0.86, 0.72, 0.50)), verts=6, rot=(0.6, 0.3, 0))
+
+
+def gyoza():
+    """Five pan-fried gyoza side by side on a plate, browned on one side, a little dish of sauce."""
+    plate(0.2)
+    for i in range(5):
+        x = -0.12 + i * 0.06
+        k.blob(f"Gyoza{i}", (0.06, 0.13, 0.05), (x, 0.0, 0.06), m("Gyoza", (0.96, 0.88, 0.70)), rot=(0, 0.25, 0), subdiv=2)
+        k.blob(f"Crisp{i}", (0.055, 0.12, 0.012), (x - 0.006, 0.0, 0.035), m("Crisp", (0.74, 0.50, 0.26)), subdiv=1)
+    k.cyl("Dish", 0.04, 0.02, (0.12, 0.12, 0.04), m("Dish", WHITE), verts=16)
+    k.cyl("Tare", 0.032, 0.006, (0.12, 0.12, 0.05), m("Tare", (0.30, 0.16, 0.10)), verts=16)
+
+
+def okonomiyaki():
+    """An okonomiyaki on a plate: a thick round pancake, dark sauce, mayonnaise lines, bonito flakes."""
+    plate(0.21)
+    k.cyl("Pancake", 0.17, 0.05, (0, 0, 0.06), m("Pancake", (0.82, 0.58, 0.32)), verts=28, bevel=0.015)
+    k.cyl("Sauce", 0.155, 0.01, (0, 0, 0.088), m("Sauce", (0.36, 0.18, 0.10)), verts=28)
+    for i in range(4):
+        k.box(f"Mayo{i}", (0.26 - abs(i - 1.5) * 0.06, 0.012, 0.008), (0, -0.07 + i * 0.045, 0.096), m("Mayo", (0.98, 0.94, 0.80)),
+              bevel=0.003, rot=(0, 0, 0.5))
+    for i in range(4):
+        k.blob(f"Flake{i}", (0.035, 0.025, 0.006), (-0.05 + i * 0.03, 0.04 - i * 0.02, 0.102), m("Bonito", (0.86, 0.62, 0.48)), subdiv=1)
+
+
+def tempura():
+    """Tempura on a paper-lined plate: two prawns and a slice of sweet potato in golden batter."""
+    plate(0.2)
+    k.box("Paper", (0.26, 0.22, 0.005), (0, 0, 0.033), m("Paper", WHITE), bevel=0.002, rot=(0, 0, 0.3))
+    for i, y in enumerate((-0.05, 0.04)):
+        k.blob(f"Prawn{i}", (0.26, 0.06, 0.055), (0.0, y, 0.07), m("Batter", (0.96, 0.78, 0.40)), rot=(0, 0, 0.4), subdiv=2)
+        k.blob(f"Tail{i}", (0.04, 0.04, 0.02), (0.12, y + 0.05, 0.08), m("Tail", (0.90, 0.36, 0.30)), rot=(0, 0, 0.4), subdiv=1)
+    k.cyl("Imo", 0.05, 0.025, (-0.1, 0.1, 0.06), m("Imo", (0.96, 0.82, 0.40)), verts=16)
+
+
+def kakigori():
+    """A bowl of shaved ice heaped high, orange mikan syrup over it, a little spoon."""
+    k.lathe("Glass", [(0.06, 0.0), (0.08, 0.02), (0.15, 0.12), (0.14, 0.125), (0.07, 0.03)], (0, 0, 0), m("Glass", (0.70, 0.84, 0.90)))
+    k.blob("Ice", (0.26, 0.26, 0.2), (0, 0, 0.19), m("Ice", (0.97, 0.98, 1.0)), subdiv=2)
+    k.blob("Syrup", (0.2, 0.2, 0.06), (0, 0, 0.27), m("Syrup", (0.98, 0.58, 0.24)), subdiv=2)
+    k.cyl("Spoon", 0.008, 0.18, (0.08, -0.04, 0.25), m("Spoon", (0.80, 0.80, 0.82)), verts=6, rot=(0.5, 0.5, 0))
+
+
+ITEMS = {f.__name__: f for f in (miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,
                                  castella, coin, kitsunebi, storehouse, shop, build,

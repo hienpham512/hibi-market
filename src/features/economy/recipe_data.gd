@@ -10,3 +10,6 @@ extends Resource
 @export var output_count: int = 1
 @export var seconds: int = 60
 @export var unlock_level: int = 1
+## D253: a stall recipe names the town building type that cooks it (its workshop is empty): cooked at the stall from the
+## storehouse's ingredients, straight onto its shelf.
+@export var stall: StringName = &""

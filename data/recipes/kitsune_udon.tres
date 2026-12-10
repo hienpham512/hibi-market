@@ -5,9 +5,10 @@
 [resource]
 script = ExtResource("1_s")
 id = &"kitsune_udon"
-workshop = &"noodle_stall"
-inputs = {"wheat": 2, "aburaage": 1}
+workshop = &""
+inputs = {"noodle_dough": 1, "aburaage": 1}
 output = &"kitsune_udon"
-seconds = 240
-unlock_level = 8
+seconds = 60
+unlock_level = 6
 output_count = 1
+stall = &"noodle"

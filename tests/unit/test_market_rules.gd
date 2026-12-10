@@ -239,6 +239,7 @@ func test_the_pond_raises_each_open_waters_fish() -> void:
 	game.add_item(&"soybeans", 10)
 	var nori: ItemData = game.items[&"nori"]
 	var onigiri: ItemData = game.items[&"onigiri"]
+	game.lots["sushi_1"] = "sushi"  # (D253: onigiri is the sushi stall's)
 	assert_false(OrderRules.can_make(game, nori), "no nori before the sea is open")
 	assert_false(OrderRules.can_make(game, onigiri), "no onigiri without nori")
 	assert_eq(_ask(&"set_pond_fish", {"fish": "carp"}).error, &"water_closed", "carp waits for the lake")

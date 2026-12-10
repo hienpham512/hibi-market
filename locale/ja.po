@@ -735,6 +735,15 @@ msgstr "並"
 msgid "Continue"
 msgstr "つづきから"
 
+msgid "Cook"
+msgstr "調理"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "蔵の材料で料理を作ります。できたら棚に並びます。"
+
+msgid "Cooking… %s"
+msgstr "調理中… %s"
+
 msgid "Copy"
 msgstr "コピー"
 
@@ -794,6 +803,9 @@ msgstr "団子茶屋"
 
 msgid "Daruma shelf"
 msgstr "だるま棚"
+
+msgid "Dashi stock"
+msgstr "だし"
 
 msgid "Dawn"
 msgstr "夜明け"
@@ -1236,6 +1248,12 @@ msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きま
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
 
+msgid "Gyoza"
+msgstr "餃子"
+
+msgid "Gyoza stall"
+msgstr "餃子屋台"
+
 msgid "H hides this menu"
 msgstr "H でこのメニューを隠す"
 
@@ -1460,6 +1478,12 @@ msgstr "籠"
 
 msgid "Kaito"
 msgstr "海斗"
+
+msgid "Kakigōri"
+msgstr "かき氷"
+
+msgid "Kakigōri stand"
+msgstr "かき氷屋"
 
 msgid "Kappa-kun"
 msgstr "河童くん"
@@ -1752,6 +1776,9 @@ msgstr "牛乳"
 msgid "Mio"
 msgstr "美緒"
 
+msgid "Miso"
+msgstr "味噌"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "蔵に材料が足りません。"
 
@@ -1953,6 +1980,9 @@ msgstr "種がありません。農園の入口のたまの店で売っていま
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
 
+msgid "Noodle dough"
+msgstr "麺の生地"
+
 msgid "Noodle house"
 msgstr "麺処"
 
@@ -2046,6 +2076,12 @@ msgstr "次は品物づくり：菓子工房にお米を入れて、お餅を受
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
 
+msgid "Octopus"
+msgstr "たこ"
+
+msgid "Oden"
+msgstr "おでん"
+
 msgid "Oden stall"
 msgstr "おでん屋台"
 
@@ -2060,6 +2096,12 @@ msgstr "お櫃"
 
 msgid "Okane-san"
 msgstr "お金さん"
+
+msgid "Okonomiyaki"
+msgstr "お好み焼き"
+
+msgid "Okonomiyaki stall"
+msgstr "お好み焼き屋台"
 
 msgid "Old Mother Nekomata"
 msgstr "猫又のおばば"
@@ -2265,6 +2307,9 @@ msgstr "ポチ"
 msgid "Ponkichi"
 msgstr "ぽん吉"
 
+msgid "Portions"
+msgstr "人前"
+
 msgid "Pottery stall"
 msgstr "焼き物屋台"
 
@@ -2282,6 +2327,9 @@ msgstr "屋台の棚に品物を並べます。"
 
 msgid "Put it back (Esc)"
 msgstr "戻す (Esc)"
+
+msgid "Put on the shelf"
+msgstr "棚に並べる"
 
 msgid "Put out %s"
 msgstr "%sを並べる"
@@ -2655,6 +2703,9 @@ msgstr "颯太"
 msgid "Sounds"
 msgstr "効果音"
 
+msgid "Soy sauce"
+msgstr "醤油"
+
 msgid "Soybeans"
 msgstr "大豆"
 
@@ -2793,6 +2844,9 @@ msgstr "道を掃きます：市の雰囲気がよくなります。"
 msgid "Sweet and round, tastes everything she makes."
 msgstr "やさしくてまんまる、作ったものは全部味見。"
 
+msgid "Sweet bean paste"
+msgstr "あんこ"
+
 msgid "Sweet potato"
 msgstr "さつまいも"
 
@@ -2825,6 +2879,9 @@ msgstr "受けた注文"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "育っている作物の残り時間を半分にします。"
+
+msgid "Takoyaki"
+msgstr "たこ焼き"
 
 msgid "Takoyaki stall"
 msgstr "たこ焼き屋台"
@@ -2903,6 +2960,12 @@ msgstr "お茶の屋台"
 
 msgid "Temple hill"
 msgstr "寺の丘"
+
+msgid "Tempura"
+msgstr "天ぷら"
+
+msgid "Tempura stall"
+msgstr "天ぷら屋台"
 
 msgid "Ten customers met"
 msgstr "お客さん10人"
@@ -3014,6 +3077,9 @@ msgstr "棚がいっぱいです：品物を0にすると空きができます"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "棚がからっぽです。屋台をクリックして品を並べましょう。"
+
+msgid "The stall is cooking"
+msgstr "調理中です"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "蔵が広くなりました：%d個まで。"
@@ -3188,6 +3254,9 @@ msgstr "梅の実"
 
 msgid "Ume tree"
 msgstr "梅の木"
+
+msgid "Umeboshi"
+msgstr "梅干し"
 
 msgid "Uncommon"
 msgstr "稀"

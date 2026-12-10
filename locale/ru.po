@@ -735,6 +735,15 @@ msgstr "Обычный"
 msgid "Continue"
 msgstr "Продолжить"
 
+msgid "Cook"
+msgstr "Готовить"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "Готовьте из продуктов со склада: блюда сразу попадают на прилавок."
+
+msgid "Cooking… %s"
+msgstr "Готовится… %s"
+
 msgid "Copy"
 msgstr "Копировать"
 
@@ -794,6 +803,9 @@ msgstr "Кафе данго"
 
 msgid "Daruma shelf"
 msgstr "Полка дарума"
+
+msgid "Dashi stock"
+msgstr "Бульон даси"
 
 msgid "Dawn"
 msgstr "Рассвет"
@@ -1236,6 +1248,12 @@ msgstr "Вырастите и обжарьте чай на ферме — и я 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
 
+msgid "Gyoza"
+msgstr "Гёдза"
+
+msgid "Gyoza stall"
+msgstr "Лавка гёдза"
+
 msgid "H hides this menu"
 msgstr "H скрывает это меню"
 
@@ -1460,6 +1478,12 @@ msgstr "Каго"
 
 msgid "Kaito"
 msgstr "Кайто"
+
+msgid "Kakigōri"
+msgstr "Какигори"
+
+msgid "Kakigōri stand"
+msgstr "Лавка какигори"
 
 msgid "Kappa-kun"
 msgstr "Каппа-кун"
@@ -1752,6 +1776,9 @@ msgstr "Молоко"
 msgid "Mio"
 msgstr "Мио"
 
+msgid "Miso"
+msgstr "Мисо"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "На складе не хватает продуктов."
 
@@ -1953,6 +1980,9 @@ msgstr "Нет семян: их продаёт лавка Тамы у ворот
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
 
+msgid "Noodle dough"
+msgstr "Тесто для лапши"
+
 msgid "Noodle house"
 msgstr "Лапшичная"
 
@@ -2046,6 +2076,12 @@ msgstr "Теперь товар: положите рис на кухню сла�
 msgid "Nurarihyon"
 msgstr "Нурарихён"
 
+msgid "Octopus"
+msgstr "Осьминог"
+
+msgid "Oden"
+msgstr "Одэн"
+
 msgid "Oden stall"
 msgstr "Прилавок одэн"
 
@@ -2060,6 +2096,12 @@ msgstr "Охицу"
 
 msgid "Okane-san"
 msgstr "Оканэ-сан"
+
+msgid "Okonomiyaki"
+msgstr "Окономияки"
+
+msgid "Okonomiyaki stall"
+msgstr "Лавка окономияки"
 
 msgid "Old Mother Nekomata"
 msgstr "Старая матушка Нэкомата"
@@ -2265,6 +2307,9 @@ msgstr "Поти"
 msgid "Ponkichi"
 msgstr "Понкити"
 
+msgid "Portions"
+msgstr "Порции"
+
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
 
@@ -2282,6 +2327,9 @@ msgstr "Выложите товары на полки лавок."
 
 msgid "Put it back (Esc)"
 msgstr "Убрать (Esc)"
+
+msgid "Put on the shelf"
+msgstr "Выставить на прилавок"
 
 msgid "Put out %s"
 msgstr "Выставить: %s"
@@ -2655,6 +2703,9 @@ msgstr "Сота"
 msgid "Sounds"
 msgstr "Звуки"
 
+msgid "Soy sauce"
+msgstr "Соевый соус"
+
 msgid "Soybeans"
 msgstr "Соевые бобы"
 
@@ -2793,6 +2844,9 @@ msgstr "Подметает дорожки: атмосфера рынка рас�
 msgid "Sweet and round, tastes everything she makes."
 msgstr "Милая и круглая, пробует всё, что готовит."
 
+msgid "Sweet bean paste"
+msgstr "Сладкая бобовая паста"
+
 msgid "Sweet potato"
 msgstr "Батат"
 
@@ -2825,6 +2879,9 @@ msgstr "Принятые заказы"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Сокращает оставшееся время роста вдвое."
+
+msgid "Takoyaki"
+msgstr "Такояки"
 
 msgid "Takoyaki stall"
 msgstr "Прилавок такояки"
@@ -2903,6 +2960,12 @@ msgstr "Чайный прилавок"
 
 msgid "Temple hill"
 msgstr "Храмовый холм"
+
+msgid "Tempura"
+msgstr "Темпура"
+
+msgid "Tempura stall"
+msgstr "Лавка темпуры"
 
 msgid "Ten customers met"
 msgstr "Десять гостей"
@@ -3014,6 +3077,9 @@ msgstr "Полка полна: уменьшите товар до 0, чтобы 
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."
+
+msgid "The stall is cooking"
+msgstr "Лавка готовит"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "Склад больше: места на %d."
@@ -3188,6 +3254,9 @@ msgstr "Сливы умэ"
 
 msgid "Ume tree"
 msgstr "Дерево умэ"
+
+msgid "Umeboshi"
+msgstr "Умэбоси"
 
 msgid "Uncommon"
 msgstr "Необычный"

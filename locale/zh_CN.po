@@ -735,6 +735,15 @@ msgstr "普通"
 msgid "Continue"
 msgstr "继续"
 
+msgid "Cook"
+msgstr "烹饪"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "用仓库里的食材烹饪菜品，做好后直接摆上货架。"
+
+msgid "Cooking… %s"
+msgstr "烹饪中… %s"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -794,6 +803,9 @@ msgstr "团子茶屋"
 
 msgid "Daruma shelf"
 msgstr "达摩架"
+
+msgid "Dashi stock"
+msgstr "高汤"
 
 msgid "Dawn"
 msgstr "黎明"
@@ -1236,6 +1248,12 @@ msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s长成；每块地收获%d个，可卖可做菜。"
 
+msgid "Gyoza"
+msgstr "饺子"
+
+msgid "Gyoza stall"
+msgstr "饺子摊"
+
 msgid "H hides this menu"
 msgstr "按 H 隐藏此菜单"
 
@@ -1460,6 +1478,12 @@ msgstr "篮子"
 
 msgid "Kaito"
 msgstr "海斗"
+
+msgid "Kakigōri"
+msgstr "刨冰"
+
+msgid "Kakigōri stand"
+msgstr "刨冰摊"
 
 msgid "Kappa-kun"
 msgstr "小河童"
@@ -1752,6 +1776,9 @@ msgstr "牛奶"
 msgid "Mio"
 msgstr "美绪"
 
+msgid "Miso"
+msgstr "味噌"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
 
@@ -1953,6 +1980,9 @@ msgstr "没有种子：农场门口阿珠的商店有卖。"
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
 
+msgid "Noodle dough"
+msgstr "面团"
+
 msgid "Noodle house"
 msgstr "面馆"
 
@@ -2046,6 +2076,12 @@ msgstr "现在做商品：把米放进点心坊，再领取麻糬。"
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
+msgid "Octopus"
+msgstr "章鱼"
+
+msgid "Oden"
+msgstr "关东煮"
+
 msgid "Oden stall"
 msgstr "关东煮摊"
 
@@ -2060,6 +2096,12 @@ msgstr "饭桶"
 
 msgid "Okane-san"
 msgstr "阿金"
+
+msgid "Okonomiyaki"
+msgstr "大阪烧"
+
+msgid "Okonomiyaki stall"
+msgstr "大阪烧摊"
 
 msgid "Old Mother Nekomata"
 msgstr "猫又婆婆"
@@ -2265,6 +2307,9 @@ msgstr "波奇"
 msgid "Ponkichi"
 msgstr "阿狸吉"
 
+msgid "Portions"
+msgstr "份数"
+
 msgid "Pottery stall"
 msgstr "陶器摊"
 
@@ -2282,6 +2327,9 @@ msgstr "把货物摆上摊位货架。"
 
 msgid "Put it back (Esc)"
 msgstr "放回 (Esc)"
+
+msgid "Put on the shelf"
+msgstr "摆上货架"
 
 msgid "Put out %s"
 msgstr "摆上%s"
@@ -2655,6 +2703,9 @@ msgstr "飒太"
 msgid "Sounds"
 msgstr "音效"
 
+msgid "Soy sauce"
+msgstr "酱油"
+
 msgid "Soybeans"
 msgstr "大豆"
 
@@ -2793,6 +2844,9 @@ msgstr "清扫道路：市集氛围提升。"
 msgid "Sweet and round, tastes everything she makes."
 msgstr "甜美圆润，做什么都要先尝一口。"
 
+msgid "Sweet bean paste"
+msgstr "红豆沙"
+
 msgid "Sweet potato"
 msgstr "红薯"
 
@@ -2825,6 +2879,9 @@ msgstr "已接订单"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "让正在生长的作物剩余时间减半。"
+
+msgid "Takoyaki"
+msgstr "章鱼烧"
 
 msgid "Takoyaki stall"
 msgstr "章鱼烧摊"
@@ -2903,6 +2960,12 @@ msgstr "茶摊"
 
 msgid "Temple hill"
 msgstr "寺丘"
+
+msgid "Tempura"
+msgstr "天妇罗"
+
+msgid "Tempura stall"
+msgstr "天妇罗摊"
 
 msgid "Ten customers met"
 msgstr "结识十位客人"
@@ -3014,6 +3077,9 @@ msgstr "货架满了：把一样商品减到 0 就能腾出位置"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "货架是空的：点击摊位摆上货物。"
+
+msgid "The stall is cooking"
+msgstr "正在烹饪"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "仓库扩建了：可放 %d 个。"
@@ -3188,6 +3254,9 @@ msgstr "青梅"
 
 msgid "Ume tree"
 msgstr "梅树"
+
+msgid "Umeboshi"
+msgstr "梅干"
 
 msgid "Uncommon"
 msgstr "少见"

@@ -735,6 +735,15 @@ msgstr "Comune"
 msgid "Continue"
 msgstr "Continua"
 
+msgid "Cook"
+msgstr "Cucina"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "Cucina con gli ingredienti del magazzino: i piatti vanno dritti sul banco."
+
+msgid "Cooking… %s"
+msgstr "In cottura… %s"
+
 msgid "Copy"
 msgstr "Copia"
 
@@ -794,6 +803,9 @@ msgstr "Caffè dei dango"
 
 msgid "Daruma shelf"
 msgstr "Scaffale di daruma"
+
+msgid "Dashi stock"
+msgstr "Brodo dashi"
 
 msgid "Dawn"
 msgstr "Alba"
@@ -1236,6 +1248,12 @@ msgstr "Coltiva il tè e tostalo alla fattoria, e riaprirò la casa da tè."
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Cresce in %s; ogni lotto dà %d da vendere o cucinare."
 
+msgid "Gyoza"
+msgstr "Gyoza"
+
+msgid "Gyoza stall"
+msgstr "Banco dei gyoza"
+
 msgid "H hides this menu"
 msgstr "H nasconde questo menu"
 
@@ -1460,6 +1478,12 @@ msgstr "Kago"
 
 msgid "Kaito"
 msgstr "Kaito"
+
+msgid "Kakigōri"
+msgstr "Kakigōri"
+
+msgid "Kakigōri stand"
+msgstr "Banco del kakigōri"
 
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
@@ -1752,6 +1776,9 @@ msgstr "Latte"
 msgid "Mio"
 msgstr "Mio"
 
+msgid "Miso"
+msgstr "Miso"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "Mancano ingredienti nel magazzino."
 
@@ -1953,6 +1980,9 @@ msgstr "Niente semi: il negozio di Tama all'ingresso li vende."
 msgid "Nobody is waiting."
 msgstr "Nessuno è in attesa."
 
+msgid "Noodle dough"
+msgstr "Impasto per noodle"
+
 msgid "Noodle house"
 msgstr "Casa dei noodle"
 
@@ -2046,6 +2076,12 @@ msgstr "Ora un prodotto: metti il riso nella cucina dei dolci e ritira i mochi."
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
+msgid "Octopus"
+msgstr "Polpo"
+
+msgid "Oden"
+msgstr "Oden"
+
 msgid "Oden stall"
 msgstr "Bancarella di oden"
 
@@ -2060,6 +2096,12 @@ msgstr "Ohitsu"
 
 msgid "Okane-san"
 msgstr "Okane-san"
+
+msgid "Okonomiyaki"
+msgstr "Okonomiyaki"
+
+msgid "Okonomiyaki stall"
+msgstr "Banco dell'okonomiyaki"
 
 msgid "Old Mother Nekomata"
 msgstr "Madre Nekomata"
@@ -2265,6 +2307,9 @@ msgstr "Pochi"
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Portions"
+msgstr "Porzioni"
+
 msgid "Pottery stall"
 msgstr "Bancarella di ceramiche"
 
@@ -2282,6 +2327,9 @@ msgstr "Metti i prodotti sugli scaffali dei banchi."
 
 msgid "Put it back (Esc)"
 msgstr "Rimetti (Esc)"
+
+msgid "Put on the shelf"
+msgstr "Metti sul banco"
 
 msgid "Put out %s"
 msgstr "Esponi: %s"
@@ -2655,6 +2703,9 @@ msgstr "Sota"
 msgid "Sounds"
 msgstr "Suoni"
 
+msgid "Soy sauce"
+msgstr "Salsa di soia"
+
 msgid "Soybeans"
 msgstr "Soia"
 
@@ -2793,6 +2844,9 @@ msgstr "Spazza i sentieri: l'atmosfera del mercato sale."
 msgid "Sweet and round, tastes everything she makes."
 msgstr "Dolce e rotonda, assaggia tutto ciò che fa."
 
+msgid "Sweet bean paste"
+msgstr "Pasta di fagioli dolci"
+
 msgid "Sweet potato"
 msgstr "Patata dolce"
 
@@ -2825,6 +2879,9 @@ msgstr "Ordini accettati"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Toglie metà del tempo rimasto a un raccolto."
+
+msgid "Takoyaki"
+msgstr "Takoyaki"
 
 msgid "Takoyaki stall"
 msgstr "Bancarella di takoyaki"
@@ -2903,6 +2960,12 @@ msgstr "Bancarella del tè"
 
 msgid "Temple hill"
 msgstr "Collina del tempio"
+
+msgid "Tempura"
+msgstr "Tempura"
+
+msgid "Tempura stall"
+msgstr "Banco della tempura"
 
 msgid "Ten customers met"
 msgstr "Dieci clienti"
@@ -3014,6 +3077,9 @@ msgstr "Lo scaffale è pieno: porta una merce a 0 per fare spazio"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Gli scaffali sono vuoti: clicca su una bancarella per metterci la merce."
+
+msgid "The stall is cooking"
+msgstr "Il banco sta cucinando"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "Il magazzino è più grande: spazio per %d."
@@ -3188,6 +3254,9 @@ msgstr "Prugne ume"
 
 msgid "Ume tree"
 msgstr "Albero di ume"
+
+msgid "Umeboshi"
+msgstr "Umeboshi"
 
 msgid "Uncommon"
 msgstr "Non comune"

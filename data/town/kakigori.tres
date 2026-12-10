@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TownBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/town/town_building_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"kakigori"
+display_name = "Kakigōri stand"
+kind = 0
+levels = PackedStringArray("res://assets/models/world/stall_goldfish_lv1.glb", "res://assets/models/world/stall_goldfish_lv2.glb", "res://assets/models/world/stall_goldfish_lv3.glb")
+cost = 160
+unlock_level = 3
+sells = &"kakigori"
+residents = 0
+appeal = 3
+keeper = &""
+icon = "town_kakigori"
+limit = 0
+emblem = "氷"

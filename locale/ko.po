@@ -735,6 +735,15 @@ msgstr "일반"
 msgid "Continue"
 msgstr "이어하기"
 
+msgid "Cook"
+msgstr "요리"
+
+msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
+msgstr "창고의 재료로 요리해요. 다 되면 바로 진열대에 올라가요."
+
+msgid "Cooking… %s"
+msgstr "요리 중… %s"
+
 msgid "Copy"
 msgstr "복사"
 
@@ -794,6 +803,9 @@ msgstr "당고 찻집"
 
 msgid "Daruma shelf"
 msgstr "다루마 선반"
+
+msgid "Dashi stock"
+msgstr "다시 육수"
 
 msgid "Dawn"
 msgstr "새벽"
@@ -1236,6 +1248,12 @@ msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요.
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
 
+msgid "Gyoza"
+msgstr "교자"
+
+msgid "Gyoza stall"
+msgstr "교자 노점"
+
 msgid "H hides this menu"
 msgstr "H 키로 이 메뉴 숨기기"
 
@@ -1460,6 +1478,12 @@ msgstr "가고"
 
 msgid "Kaito"
 msgstr "카이토"
+
+msgid "Kakigōri"
+msgstr "빙수"
+
+msgid "Kakigōri stand"
+msgstr "빙수 가게"
 
 msgid "Kappa-kun"
 msgstr "갓파 군"
@@ -1752,6 +1776,9 @@ msgstr "우유"
 msgid "Mio"
 msgstr "미오"
 
+msgid "Miso"
+msgstr "된장"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "창고에 재료가 부족해요."
 
@@ -1953,6 +1980,9 @@ msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
 
+msgid "Noodle dough"
+msgstr "면 반죽"
+
 msgid "Noodle house"
 msgstr "국숫집"
 
@@ -2046,6 +2076,12 @@ msgstr "이제 물건 만들기: 과자 공방에 쌀을 넣고 모찌를 받아
 msgid "Nurarihyon"
 msgstr "누라리횬"
 
+msgid "Octopus"
+msgstr "문어"
+
+msgid "Oden"
+msgstr "오뎅"
+
 msgid "Oden stall"
 msgstr "오뎅 노점"
 
@@ -2060,6 +2096,12 @@ msgstr "오히쓰"
 
 msgid "Okane-san"
 msgstr "오카네 씨"
+
+msgid "Okonomiyaki"
+msgstr "오코노미야키"
+
+msgid "Okonomiyaki stall"
+msgstr "오코노미야키 노점"
 
 msgid "Old Mother Nekomata"
 msgstr "네코마타 할멈"
@@ -2265,6 +2307,9 @@ msgstr "포치"
 msgid "Ponkichi"
 msgstr "폰키치"
 
+msgid "Portions"
+msgstr "인분"
+
 msgid "Pottery stall"
 msgstr "도자기 노점"
 
@@ -2282,6 +2327,9 @@ msgstr "가게 선반에 물건을 진열해요."
 
 msgid "Put it back (Esc)"
 msgstr "되돌리기 (Esc)"
+
+msgid "Put on the shelf"
+msgstr "진열대에 올리기"
 
 msgid "Put out %s"
 msgstr "%s 진열하기"
@@ -2655,6 +2703,9 @@ msgstr "소타"
 msgid "Sounds"
 msgstr "효과음"
 
+msgid "Soy sauce"
+msgstr "간장"
+
 msgid "Soybeans"
 msgstr "콩"
 
@@ -2793,6 +2844,9 @@ msgstr "길을 쓸어요: 시장 분위기가 좋아져요."
 msgid "Sweet and round, tastes everything she makes."
 msgstr "다정하고 동글동글, 만든 건 다 맛봐요."
 
+msgid "Sweet bean paste"
+msgstr "팥앙금"
+
 msgid "Sweet potato"
 msgstr "고구마"
 
@@ -2825,6 +2879,9 @@ msgstr "받은 주문"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "자라는 작물의 남은 시간을 절반으로 줄여요."
+
+msgid "Takoyaki"
+msgstr "타코야키"
 
 msgid "Takoyaki stall"
 msgstr "타코야키 노점"
@@ -2903,6 +2960,12 @@ msgstr "찻집 노점"
 
 msgid "Temple hill"
 msgstr "절 언덕"
+
+msgid "Tempura"
+msgstr "튀김"
+
+msgid "Tempura stall"
+msgstr "튀김 노점"
 
 msgid "Ten customers met"
 msgstr "손님 10명"
@@ -3014,6 +3077,9 @@ msgstr "선반이 가득 찼어요: 상품 하나를 0으로 줄이면 자리가
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "진열대가 비었어요. 노점을 눌러 물건을 올리세요."
+
+msgid "The stall is cooking"
+msgstr "요리 중이에요"
 
 msgid "The storehouse is bigger: room for %d."
 msgstr "창고가 넓어졌어요: %d개까지."
@@ -3188,6 +3254,9 @@ msgstr "매실"
 
 msgid "Ume tree"
 msgstr "매화나무"
+
+msgid "Umeboshi"
+msgstr "우메보시"
 
 msgid "Uncommon"
 msgstr "드묾"

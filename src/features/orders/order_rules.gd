@@ -68,7 +68,16 @@ static func can_make(game: GameState, item: ItemData) -> bool:
 				return true
 		return false
 	for recipe: RecipeData in game.recipes.values():
-		if recipe.output == item.id and recipe.unlock_level <= game.level and _fish_in_reach(game, recipe):
+		if recipe.output == item.id and recipe.unlock_level <= game.level and _fish_in_reach(game, recipe) \
+				and (recipe.stall == &"" or _stall_built(game, recipe.stall)):
+			return true
+	return false
+
+
+## D253: a stall dish can be asked for once a stall that cooks it stands in the town.
+static func _stall_built(game: GameState, town_type: StringName) -> bool:
+	for slot_id: Variant in game.lots:
+		if String(game.lots[slot_id]) == String(town_type):
 			return true
 	return false
 

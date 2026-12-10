@@ -3614,3 +3614,23 @@ name with a default for older saves.
 - **Free rotation:** farm decorations turn 15° a press (Shift: 1°), buildings a quarter; market decorations turn 15°
   (Shift: 1°) within their grid quarter and on round, the extra angle saved per piece (`game.rotations`,
   `rotate_piece`). Footprints stay on the grid.
+
+## D253 — Food stalls cook their dishes; the farm makes ingredients (11 Dec, items 12–13; applies D245)
+- **Stall recipes:** `RecipeData.stall` names the town building type that cooks a dish (its workshop is empty).
+  A food stall's window has a **Cook** tab: each dish with its ingredients from the storehouse for the chosen
+  portions (1 / 5 / 10 / 20), the batch time, and Cook. One batch at a time; it goes **straight onto the stall's
+  shelf** (plated by itself when done, or "Put on the shelf"); 15% faster a stall level. Rules: `StallKitchen`
+  (`cook`, `plate`), validated against the stall's town type (`game.lots`). Plating writes the Recipe Book page.
+- **Who cooks what:** sushi stall: onigiri, tamagoyaki, inari, ayu sushi, sea bream nigiri, norimaki · noodle shop
+  (now a shop, family "noodle"): udon, tsukimi, kitsune, hōtō, clam miso soup · yakitori stall (shop, "grill"):
+  yaki onigiri, grilled ayu, carp kabayaki, salt-grilled sea bream · dango café: dango · taiyaki stall: taiyaki ·
+  takoyaki stand: takoyaki · oden stall: oden · **new stalls:** gyoza, okonomiyaki, tempura, kakigōri (placeholder
+  models: an existing stall's with its own signboard kanji; the owner's eye).
+- **Gone from the farm:** the charcoal grill, sushi bench and noodle stall (`StallKitchen.RETIRED_WORKSHOPS`): taken
+  out of the farm layout at load; a save's jobs there are finished into the storehouse; saved dishes stay sellable.
+- **New farm ingredients:** miso, soy sauce (tofu press), sweet bean paste, noodle dough (kitchen), umeboshi, dashi
+  (smokehouse), octopus (a sea catch; the fishermen sell it, D258). Dango, taiyaki, imo yōkan and ichigo daifuku now
+  use sweet bean paste; udon dishes use noodle dough.
+- Orders ask for a stall dish only once a stall that cooks it stands in the town. The vegetable stall sells produce.
+- Art: 13 new goods modelled with the item kit (`tools/blender/item_icons.py`) and rendered to full art; line icons
+  for each; four new stall icons. Cook times and recipes are **first guesses**.

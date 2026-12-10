@@ -28,14 +28,20 @@ B = [
     ("home_machiya_d", "Corner house", "HOME", [W + "town_machiya_d.glb"], 200, 3, "", 3, 2, "", "", 0),
     ("ryokan", "Ryokan inn", "HOME", [W + "town_ryokan.glb"], 600, 6, "", 6, 5, "", "", 1),
     # attractions: a little from every visitor, and atmosphere
-    ("yakitori", "Yakitori stall", "ATTRACTION", lv("stall_yakitori", 3), 150, 1, "", 0, 3, "", "", 0),
-    ("takoyaki", "Takoyaki stall", "ATTRACTION", lv("stall_takoyaki", 3), 150, 2, "", 0, 3, "", "", 0),
-    ("oden", "Oden stall", "ATTRACTION", lv("stall_oden", 3), 180, 2, "", 0, 3, "", "", 0),
+    # D253: food stalls cook their dishes from the farm's ingredients (stall recipes) and sell them
+    ("yakitori", "Yakitori stall", "SHOP", lv("stall_yakitori", 3), 150, 1, "grill", 0, 3, "", "", 0),
+    ("takoyaki", "Takoyaki stall", "SHOP", lv("stall_takoyaki", 3), 150, 2, "takoyaki", 0, 3, "", "", 0),
+    ("oden", "Oden stall", "SHOP", lv("stall_oden", 3), 180, 2, "oden", 0, 3, "", "", 0),
+    # D253: new stalls (placeholder art: an existing stall's models with their own signboard; the owner's eye)
+    ("gyoza", "Gyoza stall", "SHOP", lv("stall_takoyaki", 3), 200, 4, "gyoza", 0, 3, "", "", 0),
+    ("okonomiyaki", "Okonomiyaki stall", "SHOP", lv("stall_yakitori", 3), 260, 5, "okonomiyaki", 0, 3, "", "", 0),
+    ("tempura", "Tempura stall", "SHOP", lv("stall_oden", 3), 300, 6, "tempura", 0, 4, "", "", 0),
+    ("kakigori", "Kakigōri stand", "SHOP", lv("stall_goldfish", 3), 160, 3, "kakigori", 0, 3, "", "", 0),
     ("goldfish", "Goldfish scooping", "ATTRACTION", lv("stall_goldfish", 3), 220, 3, "", 0, 4, "", "", 0),
     ("flowers", "Flower stall", "ATTRACTION", lv("stall_flowers", 3), 180, 3, "", 0, 4, "", "", 0),
     ("masks", "Mask stall", "ATTRACTION", lv("stall_masks", 3), 240, 4, "", 0, 4, "", "", 0),
     ("umbrella", "Umbrella shop", "ATTRACTION", lv("store_umbrella", 3), 240, 4, "", 0, 3, "s08_kiku", "", 0),
-    ("noodle", "Noodle shop", "ATTRACTION", lv("town_noodle_shop", 3), 300, 4, "", 0, 4, "s05_ryo", "", 0),
+    ("noodle", "Noodle shop", "SHOP", lv("town_noodle_shop", 3), 300, 4, "noodle", 0, 4, "s05_ryo", "", 0),
     ("fishmonger", "Fishmonger", "SHOP", lv("store_fishmonger", 3), 220, 3, "fish", 0, 3, "s06_masa", "", 0),  # (sells the waters' catch: D92)
     ("sushi", "Sushi stall", "SHOP", lv("stall_sushi", 3), 320, 5, "fish", 0, 4, "", "", 0),
     ("fans_kites", "Fans and kites", "ATTRACTION", lv("stall_fans_kites", 3), 300, 5, "", 0, 4, "", "", 0),
@@ -53,7 +59,8 @@ B = [
 EMBLEMS = {"vegetable_store": "菜", "sweets_store": "菓", "tea_store": "茶", "tofu_shop": "豆", "dango_cafe": "団", "taiyaki_stall": "鯛",
            "fans_kites": "凧", "charm_shop": "守", "fortune": "占", "fishmonger": "魚", "flowers": "花", "goldfish": "金", "masks": "面",
            "lantern_shop": "灯", "noodle": "麺", "izakaya": "酒", "pottery": "陶", "sake": "酒", "sushi": "鮨", "oden": "おでん", "sento": "ゆ",
-           "takoyaki": "たこ", "umbrella": "傘", "yakitori": "焼", "ryokan": "宿"}
+           "takoyaki": "たこ", "umbrella": "傘", "yakitori": "焼", "ryokan": "宿",
+           "gyoza": "餃", "okonomiyaki": "お好", "tempura": "天", "kakigori": "氷"}
 
 
 def main():

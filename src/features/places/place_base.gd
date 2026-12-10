@@ -34,6 +34,9 @@ func _ready() -> void:
 	layout = load(layout_path) as PlaceLayout if not layout_path.is_empty() else null
 	if layout != null:
 		layout = layout.duplicate(true)  # (the player's own copy: their changes never touch the shipped layout)
+		for i: int in range(layout.buildings.size() - 1, -1, -1):  # (D253: the counter-food factories are gone)
+			if StallKitchen.RETIRED_WORKSHOPS.has(String(layout.buildings[i].id)):
+				layout.buildings.remove_at(i)
 		_apply_game()
 	super._ready()
 	if game != null and _hud != null:  # (in play the HUD shows the clock on glass)

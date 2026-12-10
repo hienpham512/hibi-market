@@ -6,7 +6,7 @@
 script = ExtResource("1_s")
 id = &"ichigo_daifuku"
 workshop = &"sweets_kitchen"
-inputs = {"strawberry": 2, "rice": 2, "azuki": 1}
+inputs = {"strawberry": 2, "mochi": 1, "anko": 1}
 output = &"ichigo_daifuku"
 seconds = 300
 unlock_level = 9
