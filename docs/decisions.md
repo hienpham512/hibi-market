@@ -2844,3 +2844,26 @@ old chunky props used:
 
 Colours vary piece by piece in lightness, never in hue: stones stay grey, wood stays brown. Materials are named for
 the game's wood, straw and stone detail textures.
+
+## D204–D205 — The rest of the farm props and the town props, realistic (phases 3–4 of D202, 10 Dec)
+
+In `tools/blender/real_props.py` (exact sizes; colours vary in lightness only), writing the same files as before.
+- **D204, farm and nature:**
+  - Stones: field rocks (noise-shaped faceted stones, never smooth blobs), border stones, stepping stones with
+    walked flat tops, a dry-stone terrace wall.
+  - Fields and garden: a rice paddy with seedling rows, an orchard mound with a stone ring and straw mulch, a dense
+    clipped tea hedge with the new flush on top.
+  - Water and pots: a mallard, sedge and cattail clumps, a plank planter of flowers, a bonsai pine on a stand.
+- **D205, the town:**
+  - Seating: plank, stone and red-felt benches, a teahouse corner with a ribbed paper parasol.
+  - Goods and carts: straw-wrapped sake barrels with labels and a stave barrel, slatted crates of mikan and daikon,
+    a daihachi handcart with spoked wheels and iron tyres, a rain barrel with a lid and ladle.
+  - Stone and statues: a tsukubai with a bamboo spout, Jizo with a red cap and bib under a little roof, stone
+    lanterns with lit windows and upturned roof corners.
+  - Lights and banners: an andon, a sagging string of chochin, three nobori with stitched loops and brushed
+    characters, glass wind chimes with paper strips.
+  - Fences: plank, low bamboo with knots, tall bamboo blind.
+  - Smaller pieces: driftwood with shells, a daruma shelf, an A-frame signboard, a floating lantern, a mooring post.
+- **Still in the old style:** the larger structures (the water wheel, storehouse, order board, gate, piers and
+  boardwalk, the plaster and stone walls, the komainu pair) and the lawn's generated wild flowers, mushrooms, reeds
+  and bank stones.
