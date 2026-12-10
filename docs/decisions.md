@@ -2785,3 +2785,19 @@ only move and size things inside the face card. Tsuru's card had been laid at ab
 - Yuki-onna's card had been laid at 1.4 cm, off-centre (her white hair is close to her skin colour, which confused
   the face measurement). It is now 12.5× its size, 3.2 cm to the side and 8 cm up. The face card can be moved
   sideways too ("side"; the studio's Face left / right), and Face size goes up to 15×.
+
+## D201 — Lighter rendering of the realistic art (10 Dec)
+
+The owner, 10 Dec: "The game is so laggy now… the render of the new realistic art is too heavy, can we reduce it?"
+- **Measured** (1600×900, Medium): the farm drew 4.7M triangles at 21–35 fps, the market 3.1M.
+  - The grass alone was 27,000 tufts × 60 triangles (1.6M).
+  - The merged plant and building meshes were 1.1M, and had no levels of detail: `MeshMerge` rebuilt them without
+    the ones the glTF importer had made.
+- **The fixes:**
+  - `MeshMerge` builds levels of detail for each merged mesh (`ImporterMesh.generate_lods`) and shares it between
+    every copy of the same model, so loading is no slower.
+  - Graphics (`GraphicsQuality`) now also sets: the detail threshold (`mesh_lod_threshold`, 12 / 6 / 2 px), the
+    grass grown (45% / 70% / 100%), small plants' own shadows (High only) and, on Low, a cheaper soft-shadow filter.
+- **Result, Medium:** farm about 13–16 ms (62–74 fps), market about 13–18 ms (54–74 fps), and the pictures look
+  nearly the same as High. Low is about 11–12 ms. The grass and shadow choices take effect the next time a place is
+  built; the detail threshold takes effect at once.

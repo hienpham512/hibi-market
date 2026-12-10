@@ -258,7 +258,8 @@ func _build_environment() -> void:
 	sun.shadow_normal_bias = 2.5
 	sun.shadow_bias = 0.04
 	# more filter taps: the default soft-shadow filter dithers into visible grain on close-ups
-	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if ToonMaterials.soft_world else RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW if GraphicsQuality.current() == GraphicsQuality.Level.LOW
+		else RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if ToonMaterials.soft_world else RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
 	sun.directional_shadow_max_distance = 45.0 if ToonMaterials.soft_world else 60.0
 	if ToonMaterials.soft_world:  # (two cascades, not four: half the shadow passes, D120)
 		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -494,7 +495,7 @@ func _build_grass() -> void:
 	var transforms: Array[Transform3D] = []
 	var no_grass: Array[Rect2] = _no_grass()
 	var area: Rect2 = _grass_area()
-	var wanted: int = _grass_count()
+	var wanted: int = int(_grass_count() * GraphicsQuality.grass_share())  # (D201: fewer on Medium and Low)
 	var tries: int = 0
 	while transforms.size() < wanted and tries < wanted * 6:
 		tries += 1
