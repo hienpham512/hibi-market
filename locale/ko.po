@@ -873,6 +873,9 @@ msgstr "다리 근처의 저녁"
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "장식과 명소는 모두 분위기를 올려요."
 
+msgid "Every seat is taken: wait for a table to free up."
+msgstr "자리가 모두 찼어요. 테이블이 빌 때까지 기다려 주세요."
+
 msgid "Everyone has come"
 msgstr "모두가 왔어요"
 
@@ -1863,8 +1866,8 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
-msgstr "아직 이곳엔 판매원이 없어요. 직접 줄을 응대하세요(기다리는 손님 클릭). 판매원은 알아서 응대해요. 직원에서 고용하세요."
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
+msgstr "아직 판매원이 없어요. 줄 선 손님은 직접 응대하세요(기다리는 손님을 클릭). 고용한 판매원은 스스로 응대하고 매일 자정에 급료를 받아요. '직원'에서 고용하세요."
 
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
@@ -2351,6 +2354,9 @@ msgstr "도미 초밥"
 
 msgid "Seaside"
 msgstr "바닷가의"
+
+msgid "Seat the next"
+msgstr "다음 손님 안내"
 
 msgid "Seeds"
 msgstr "씨앗"
@@ -2912,9 +2918,6 @@ msgstr "도감 전체"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
-
-msgid "They are waiting for a free seat: they sit, eat and pay on their own."
-msgstr "빈자리를 기다리는 중이에요. 앉아서 먹고 알아서 계산해요."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."

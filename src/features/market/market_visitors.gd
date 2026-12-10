@@ -387,7 +387,7 @@ func serve(store: String) -> bool:
 	var v: Dictionary = walking[c]
 	var step: Dictionary = (v.plan as Array)[int(v.step)]
 	if is_restaurant(step.queue):
-		return false  # (they wait for a seat: _seat_restaurants)
+		return seat_first(store)  # (v5, D220: the player seats them; they eat and pay at their table)
 	line.pop_front()
 	v["paying"] = PAY_SECONDS
 	if market.game != null:  # (the Queue tab: how long people waited, game-flow 3.3)
@@ -558,35 +558,45 @@ func seat_spot(slot: BuildingSlot, i: int) -> Vector3:
 	return _outside(slot, slot.buy_spot(slot.level)) + right * side - slot.front() * 0.2
 
 
+## v5 (D220, the owner: "only hired sellers serve"): a restaurant seats its guests by itself only when a seller works
+## there; otherwise the player seats the first in line (serve -> seat_first).
 func _seat_restaurants() -> void:
 	for store: Variant in queues:
-		var line: Array = queues[store]
-		if line.is_empty() or not _at_counter(line[0]):
+		if market.game != null and market.game.sellers_at(String(store)).is_empty():
 			continue
-		var c: MarketCharacter = line[0]
-		var v: Dictionary = walking[c]
-		var slot: BuildingSlot = ((v.plan as Array)[int(v.step)] as Dictionary).queue
-		if not is_restaurant(slot):
-			continue
-		var free: int = -1
-		for i: int in seats_of(slot):
-			if not _seats.has("%s:%d" % [store, i]):
-				free = i
-				break
-		if free < 0:
-			continue
-		var key: String = "%s:%d" % [store, free]
-		_seats[key] = c
-		line.pop_front()
-		_reline(String(store))
-		var seat: Vector3 = seat_spot(slot, free)
-		var plan: Array = v.plan
-		plan.insert(int(v.step) + 1, {"go": seat})
-		plan.insert(int(v.step) + 2, {"act": &"sit", "face": seat + slot.front() * 2.0 - slot.front().cross(Vector3.UP) * 0.0,
-			"seconds": rng.randf_range(EAT_SECONDS.x, EAT_SECONDS.y), "eat_store": slot, "seat": key})
-		if market.game != null:
-			market.game.tally_in("wait_sum", String(store), int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
-			market.game.tally_in("served_at", String(store))
+		seat_first(String(store))
+
+
+## The first in a restaurant's line takes a free seat (true), or there is none free / nobody at the counter (false).
+func seat_first(store: String) -> bool:
+	var line: Array = queues.get(store, [])
+	if line.is_empty() or not _at_counter(line[0]):
+		return false
+	var c: MarketCharacter = line[0]
+	var v: Dictionary = walking[c]
+	var slot: BuildingSlot = ((v.plan as Array)[int(v.step)] as Dictionary).queue
+	if not is_restaurant(slot):
+		return false
+	var free: int = -1
+	for i: int in seats_of(slot):
+		if not _seats.has("%s:%d" % [store, i]):
+			free = i
+			break
+	if free < 0:
+		return false
+	var key: String = "%s:%d" % [store, free]
+	_seats[key] = c
+	line.pop_front()
+	_reline(store)
+	var seat: Vector3 = seat_spot(slot, free)
+	var plan: Array = v.plan
+	plan.insert(int(v.step) + 1, {"go": seat})
+	plan.insert(int(v.step) + 2, {"act": &"sit", "face": seat + slot.front() * 2.0,
+		"seconds": rng.randf_range(EAT_SECONDS.x, EAT_SECONDS.y), "eat_store": slot, "seat": key})
+	if market.game != null:
+		market.game.tally_in("wait_sum", store, int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
+		market.game.tally_in("served_at", store)
+	return true
 
 
 func _sellers_serve(delta: float) -> void:

@@ -873,6 +873,9 @@ msgstr "桥边的傍晚"
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "每件装饰和景点都会增加氛围。"
 
+msgid "Every seat is taken: wait for a table to free up."
+msgstr "座位都满了：等有空桌吧。"
+
 msgid "Everyone has come"
 msgstr "大家都来过了"
 
@@ -1863,8 +1866,8 @@ msgstr "没有种子了：去农场商店再买。"
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
-msgstr "这里还没有店员：你自己招待排队的顾客（点击等待的顾客）。店员会自己招待；在员工里雇用。"
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
+msgstr "这里还没有店员：排队的顾客由你亲自接待（点击等待的顾客）。雇来的店员会自己接待，每天午夜领工钱；在“员工”里雇用。"
 
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
@@ -2351,6 +2354,9 @@ msgstr "鲷鱼握寿司"
 
 msgid "Seaside"
 msgstr "海边的"
+
+msgid "Seat the next"
+msgstr "引下一位入座"
 
 msgid "Seeds"
 msgstr "种子"
@@ -2912,9 +2918,6 @@ msgstr "整本图鉴"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工坊队列已满：先领取或升级。"
-
-msgid "They are waiting for a free seat: they sit, eat and pay on their own."
-msgstr "他们在等空位：会自己坐下、吃饭、付钱。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"

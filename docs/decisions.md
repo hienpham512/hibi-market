@@ -3125,3 +3125,17 @@ materials (drops, tools for obstacles, gathering spots kept); a toast at each da
 - **Tutorial:** the "open the market" step passes by itself; its words now say the market is open day and night.
 - **Tests:** `test_market_day.gd` rewritten for v5 (always open, the days follow the clock, wages at the day's end,
   goods kept, away sales only with sellers).
+
+## D220 — Game flow v5, phases B and C: only hired sellers serve; shops any time (10 Dec)
+
+The owner: "only hired sellers serve" (no stall serves on its own at any level).
+- **Without a seller** the player serves every line by hand: click a waiting customer, or "Serve the next" in the
+  stall's Queue tab.
+  - Restaurants too: they used to seat their guests by themselves. Now the player seats the next ("Seat the next");
+    the guest eats and pays at the table. With a seller, a restaurant seats by itself (`MarketVisitors.seat_first`).
+  - The person marker over a stall now shows only when someone waits and there is no seller to serve them.
+- **Hired sellers** serve, restock to the setup and take orders by themselves, and are paid every day at midnight
+  (D219). The Staff tab says so.
+- Orders are still taken by hand (or by a seller).
+- **Phase C** needed no new rule: with the market always open, the Setup tab (goods, quantities, prices: lower,
+  suggested, higher) works at any moment, and the shelves are filled from the storehouse whenever the player likes.

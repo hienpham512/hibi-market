@@ -873,6 +873,9 @@ msgstr "Вечера у моста"
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
 
+msgid "Every seat is taken: wait for a table to free up."
+msgstr "Все места заняты: подождите, пока освободится столик."
+
 msgid "Everyone has come"
 msgstr "Все побывали"
 
@@ -1863,8 +1866,8 @@ msgstr "Семена кончились: купите в фермерской л
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
-msgstr "Здесь ещё нет продавца: обслуживайте очередь сами (нажмите на ожидающего покупателя). Продавцы обслуживают сами; наймите их в «Персонале»."
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
+msgstr "Здесь ещё нет продавца: вы сами обслуживаете очередь (нажмите на ждущего покупателя). Нанятый продавец обслуживает сам и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал»."
 
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
@@ -2351,6 +2354,9 @@ msgstr "Нигири с дорадой"
 
 msgid "Seaside"
 msgstr "приморский"
+
+msgid "Seat the next"
+msgstr "Посадить следующего"
 
 msgid "Seeds"
 msgstr "Семена"
@@ -2912,9 +2918,6 @@ msgstr "Вся книга"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
-
-msgid "They are waiting for a free seat: they sit, eat and pay on their own."
-msgstr "Они ждут свободного места: сядут, поедят и заплатят сами."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."

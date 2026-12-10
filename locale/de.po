@@ -873,6 +873,9 @@ msgstr "Abends an der Brücke"
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Jede Dekoration und Attraktion steigert die Atmosphäre."
 
+msgid "Every seat is taken: wait for a table to free up."
+msgstr "Alle Plätze sind besetzt: warte, bis ein Tisch frei wird."
+
 msgid "Everyone has come"
 msgstr "Alle waren da"
 
@@ -1863,8 +1866,8 @@ msgstr "Kein Saatgut mehr: Kauf welches im Hofladen."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Kein Saatgut: Tamas Hofladen am Tor verkauft welches."
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
-msgstr "Hier arbeitet noch kein Verkäufer: Du bedienst die Schlange selbst (klicke auf einen wartenden Kunden). Verkäufer bedienen selbst; stelle sie unter Personal ein."
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
+msgstr "Hier arbeitet noch kein Verkäufer: Du bedienst die Schlange selbst (klicke auf einen wartenden Kunden). Ein eingestellter Verkäufer bedient selbst und wird jeden Tag um Mitternacht bezahlt; stelle ihn unter Personal ein."
 
 msgid "Nobody is waiting."
 msgstr "Niemand wartet."
@@ -2351,6 +2354,9 @@ msgstr "Meerbrassen-Nigiri"
 
 msgid "Seaside"
 msgstr "am Meer"
+
+msgid "Seat the next"
+msgstr "Nächsten platzieren"
 
 msgid "Seeds"
 msgstr "Saatgut"
@@ -2912,9 +2918,6 @@ msgstr "Das ganze Buch"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Die Warteschlange ist voll: erst abholen oder verbessern."
-
-msgid "They are waiting for a free seat: they sit, eat and pay on their own."
-msgstr "Sie warten auf einen freien Platz: Sie setzen sich, essen und zahlen selbst."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Sie winken zum Abschied; du kannst sie jederzeit wieder einstellen."

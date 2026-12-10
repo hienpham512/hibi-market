@@ -873,6 +873,9 @@ msgstr "橋のそばの夕方"
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
 
+msgid "Every seat is taken: wait for a table to free up."
+msgstr "席がいっぱいです。空くまで待ちましょう。"
+
 msgid "Everyone has come"
 msgstr "みんなが来た"
 
@@ -1863,8 +1866,8 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
 
-msgid "No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."
-msgstr "ここにはまだ売り子がいません。行列は自分で接客します（並んでいるお客さんをクリック）。売り子は自分で接客します。スタッフで雇えます。"
+msgid "No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."
+msgstr "まだ売り子がいません。並んでいるお客さんはあなたが接客します（待っているお客さんをクリック）。雇った売り子は自分で接客し、毎日真夜中に給金が支払われます。売り子は「スタッフ」で雇えます。"
 
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
@@ -2351,6 +2354,9 @@ msgstr "鯛のにぎり"
 
 msgid "Seaside"
 msgstr "海辺の"
+
+msgid "Seat the next"
+msgstr "次の方を案内"
 
 msgid "Seeds"
 msgstr "種"
@@ -2912,9 +2918,6 @@ msgstr "図鑑ぜんぶ"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
-
-msgid "They are waiting for a free seat: they sit, eat and pay on their own."
-msgstr "空いた席を待っています。座って食べて、自分で払います。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"

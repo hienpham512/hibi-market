@@ -1791,8 +1791,8 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
-	if game.sellers_at(store).is_empty() and game.market_open_at > 0 and not MarketVisitors.is_restaurant(slot):
-		var serve: Button = UiStyle.button(tr("Serve the next"), 11)
+	if game.sellers_at(store).is_empty():  # (v5, D220: restaurants too: the player seats the next)
+		var serve: Button = UiStyle.button(tr("Seat the next") if MarketVisitors.is_restaurant(slot) else tr("Serve the next"), 11)
 		serve.disabled = line.is_empty()
 		serve.pressed.connect(func() -> void: serve_line(market, store))
 		head.add_child(serve)
@@ -1834,7 +1834,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var market := p as MarketBase
 	var waiting: int = market.visitors.line_length(store) if market != null and market.visitors != null else 0
 	if sellers.is_empty():
-		w.note(tr("No seller works here yet: you serve the line yourself (click a waiting customer). Sellers serve on their own; hire them in Staff."))
+		w.note(tr("No seller works here yet: you serve the line yourself (click a waiting customer). A hired seller serves on their own and is paid every day at midnight; hire them in Staff."))
 		var b: Button = UiStyle.button(tr("Open Staff"), 11)
 		b.icon = Icons.best("person")
 		b.add_theme_constant_override(&"icon_max_width", 22)
@@ -2338,11 +2338,9 @@ func serve_line(p: MarketBase, store: String) -> void:
 	if p == null or p.visitors == null:
 		return
 	var slot: BuildingSlot = p.layout.building(StringName(store)) if p.layout != null else null
-	if slot != null and MarketVisitors.is_restaurant(slot):
-		hud.toast(tr("They are waiting for a free seat: they sit, eat and pay on their own."))
-		return
 	if not p.visitors.serve(store):
-		hud.toast(tr("Wait until the first customer reaches the counter."))
+		var full: bool = slot != null and MarketVisitors.is_restaurant(slot)
+		hud.toast(tr("Every seat is taken: wait for a table to free up.") if full else tr("Wait until the first customer reaches the counter."))
 		return
 	_sound(&"pop")
 
@@ -2588,7 +2586,7 @@ func _process(delta: float) -> void:
 					node.add_child(dress)
 				if game.stock_total(slot.id) == 0:
 					_marker(node, "shop", top, "0", true)
-				elif waiting >= 2:  # (a line forming: how many wait, D102; click a waiting customer to serve)
+				elif waiting >= 1 and game.sellers_at(String(slot.id)).is_empty():  # (v5, D220: someone to serve, and no seller to do it)
 					_marker(node, "person", top, str(waiting), true)
 				else:
 					_marker(node, "", top, "0", true)
