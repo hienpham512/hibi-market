@@ -1,6 +1,7 @@
 // The ground: painted grass with soft colour patches, an earth plaza under the
 // market with a soft painted edge, cool landscape shadows (art bible "Palette").
 shader_type spatial;
+#include "res://src/world/toon/weather_cover.gdshaderinc"
 render_mode diffuse_lambert, specular_disabled;
 
 #include "res://src/world/toon/toon_common.gdshaderinc"
@@ -248,7 +249,13 @@ void fragment() {
 		colour = mix(colour, sand * painted_variation(p, 0.04, 2.5), beach * (1.0 - steep * 0.6));
 		colour = mix(colour, sand_wet, smoothstep(water_level + 0.05, water_level - 0.6, h));
 	}
+	// D212: the weather on the ground: leaves, then rain (darker, puddles that mirror a little), then snow over all
+	colour = ground_leaves(colour, world_pos);
+	float pool = puddle(world_pos, world_normal);
+	colour = mix(wet_on(colour), colour * 0.4 + vec3(0.02, 0.03, 0.05), pool);
+	colour = snow_on(colour, world_normal, world_pos);
 	ALBEDO = colour;
+	ROUGHNESS = mix(0.95, 0.35, pool);
 }
 
 void light() {

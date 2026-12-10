@@ -2962,3 +2962,20 @@ of going through them (except spirits that don't walk)". A character used to kee
   50 cm). They keep to the line where their usual side step would land in water.
 - **Measured** over a minute of the market: 0 samples in water (one before), and 9 of 5,975 briefly off the surface
   while stepping onto a deck.
+
+## D212 — The weather lies on the world (10 Dec)
+
+The owner: "when the weather happens, buildings, tiles, rivers, lake, sea, ground need that look too, like snowing,
+raining, leaves falling, like Hay Day". Three global shader values (`snow_cover`, `wetness`, `leaf_cover`, 0..1) are
+eased by `Weather._cover`, and read by `src/world/toon/weather_cover.gdshaderinc` in the soft, toon, ground,
+grass-blade and both water shaders.
+- **Snow** settles over about 2½ minutes and melts over about 7. It whitens what faces up: roofs, ground, paths, tiles,
+  decks and ledges. It starts patchy, then lies thick. Plants and crops take a light dusting only (`snow_take` 0.35),
+  lawn blades whiten from the tips down, and water turns colder and greyer.
+- **Rain** wets things in about 20 s and dries over about 2 min. Surfaces darken and grow glossy, a few small dark
+  puddles form on flat ground, and rings spread on rivers, the lake and the sea where drops land.
+- **Autumn leaves:** fallen leaves gather on the ground and in the lawn (red, orange, gold and brown, thicker in some
+  places). The falling leaves and sakura petals are now real shapes (a veined pointed leaf, a notched petal) instead
+  of round discs.
+- **Never on characters or item icons** (`snow_take` 0 when built without the soft world): they stay dry and clean.
+- Forced weather (captures) sets the cover at once.

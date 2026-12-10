@@ -14,6 +14,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_d
 #include "res://src/world/toon/toon_common.gdshaderinc"
 
 global uniform vec4 sky_horizon_colour;
+#include "res://src/world/toon/weather_cover.gdshaderinc"
 global uniform vec4 water_tint;  // the hour's water colour (alpha = amount), from the lighting presets
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
@@ -120,6 +121,7 @@ void fragment() {
 	foam = max(foam, line * step(0.0, through - foam_width) * (soft ? 0.0 : 1.0));
 	if (soft) { foam *= 0.35; }  // (a thin soft edge only)
 	colour = mix(colour, soft ? mix(colour, vec3(0.75, 0.78, 0.72), 0.6) : foam_colour, foam);
+	colour = mix(snowy_water(colour), vec3(0.86, 0.9, 0.92), rain_rings(world_pos.xz, TIME) * 0.55);  // (D212: the weather on the water)
 
 	ALBEDO = colour;
 	EMISSION = colour * (soft ? fill * 0.55 : fill) * mix(1.0, 0.7, night_glow) + sparkle_glow * 1.4;

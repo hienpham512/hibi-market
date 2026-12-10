@@ -78,6 +78,7 @@ static func _soften_plant(material: ShaderMaterial, look: Look, colour: Color) -
 		material.set_shader_parameter(&"albedo_texture", load(CARDS_DIR + look.card + "_soft.png"))
 		material.set_shader_parameter(&"use_texture", true)
 	material.set_shader_parameter(&"softness", 1.0)
+	material.set_shader_parameter(&"snow_take", 0.35)  # (D212: a plant takes a dusting of snow, never white over)
 	material.set_shader_parameter(&"rim_amount", 0.0)
 	material.set_shader_parameter(&"noise_amount", 0.06)
 	var grade: Color = PLANT_GRADE if not look.card.is_empty() else MOUND_GRADE  # (mounds and crown bodies: deeper, mossy)
@@ -269,6 +270,8 @@ static func material_for(look: Look, source: Material) -> Material:
 		material.shader = TOON_SHADER
 		material.set_shader_parameter(&"albedo", colour)
 		material.set_shader_parameter(&"shadow_tint", OBJECT_SHADOW)
+		if not soft_world or look.character:
+			material.set_shader_parameter(&"snow_take", 0.0)  # (D212: characters and item icons stay dry and clean)
 		if look.grain:
 			material.set_shader_parameter(&"grain_amount", 0.12)
 		if look.character:

@@ -8,8 +8,10 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
 global uniform float night_glow;
+#include "res://src/world/toon/weather_cover.gdshaderinc"
 
 uniform vec4 albedo : source_color = vec4(0.8, 0.6, 0.4, 1.0);
+uniform float snow_take = 1.0;  // (D212: how much snow it holds: plants a dusting)
 uniform sampler2D detail_map : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 // How many metres one repeat of the detail covers, and how strongly it shows.
@@ -73,8 +75,11 @@ void fragment() {
 	tz = vec3(tz.xy + n.xy, abs(tz.z) * n.z);
 	vec3 bumped = normalize(tx.zyx * w.x + ty.xzy * w.y + tz.xyz * w.z);
 	NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(bumped, 0.0))).xyz);
+	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	base = snow_on_part(wet_on(base), wn, wp, snow_take);  // (D212: the weather on it)
 	ALBEDO = base;
-	ROUGHNESS = roughness_value;
+	ROUGHNESS = wet_roughness(roughness_value, wn);
 	SPECULAR = specular_value;
 	EMISSION = mix(base, glow_colour, 0.5) * glow_amount * night_glow;
 }

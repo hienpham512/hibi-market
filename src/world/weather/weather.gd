@@ -81,6 +81,7 @@ func _process(delta: float) -> void:
 			lighting.season_tint = TINTS[season_of(now)]
 	if _particles != null and camera != null:
 		_particles.global_position = camera.target_position + Vector3(0, AREA.y * 0.5, 0)
+	_cover(delta)
 
 
 func _change(kind: int, heavy: bool) -> void:
@@ -155,15 +156,17 @@ func _change(kind: int, heavy: bool) -> void:
 			if kind == Kind.PETALS:
 				ramp.set_color(0, Color(1.0, 0.82, 0.88))
 				ramp.set_color(1, Color(1.0, 0.94, 0.96))
-			else:
-				ramp.set_color(0, Color(0.95, 0.45, 0.2))
-				ramp.set_color(1, Color(0.98, 0.78, 0.3))
+			else:  # (D212: maple red, orange, gold and a dry brown, each leaf its own)
+				ramp.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+				ramp.colors = PackedColorArray([Color(0.78, 0.2, 0.12), Color(0.93, 0.45, 0.14), Color(0.95, 0.72, 0.24), Color(0.6, 0.38, 0.2)])
 			var gt := GradientTexture1D.new()
 			gt.gradient = ramp
 			pm.color_initial_ramp = gt
-			mesh.size = Vector2(0.3, 0.2) if kind == Kind.PETALS else Vector2(0.36, 0.25)
+			mesh.size = Vector2(0.2, 0.2) if kind == Kind.PETALS else Vector2(0.26, 0.26)
+			pm.scale_min = 0.7
+			pm.scale_max = 1.25
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-			mat.albedo_texture = _dot_texture()
+			mat.albedo_texture = _petal_texture() if kind == Kind.PETALS else _leaf_texture()  # (D212: real shapes, never discs)
 	mesh.material = mat
 	_particles.process_material = pm
 	_particles.draw_pass_1 = mesh
@@ -182,3 +185,70 @@ static func _dot_texture() -> Texture2D:
 				img.set_pixel(x, y, Color(1, 1, 1, clampf((1.0 - d) * 2.2, 0.0, 1.0)))
 		_dot = ImageTexture.create_from_image(img)
 	return _dot
+
+
+
+# --- D212: what the weather leaves on the world (weather_cover.gdshaderinc) ------------------------------------------
+## Snow settles over a few minutes and melts more slowly; rain wets things at once and dries over a minute or two;
+## leaves gather in autumn while they fall. Captures can force them (forced weather sets them at once).
+var cover_snow: float = 0.0
+var cover_wet: float = 0.0
+var cover_leaves: float = 0.0
+
+
+func _cover(delta: float) -> void:
+	var snowing: bool = _kind == Kind.SNOW
+	var raining: bool = _kind == Kind.RAIN
+	var autumn_leaves: bool = _kind == Kind.LEAVES
+	var rate: float = 1.0 if forced < 0 else 50.0
+	cover_snow = move_toward(cover_snow, (1.0 if _heavy else 0.7) if snowing else 0.0, delta * rate * (1.0 / 150.0 if snowing else 1.0 / 400.0))
+	cover_wet = move_toward(cover_wet, (1.0 if _heavy else 0.75) if raining else 0.0, delta * rate * (1.0 / 20.0 if raining else 1.0 / 120.0))
+	cover_leaves = move_toward(cover_leaves, (0.8 if _heavy else 0.55) if autumn_leaves else 0.0, delta * rate * (1.0 / 200.0 if autumn_leaves else 1.0 / 600.0))
+	RenderingServer.global_shader_parameter_set(&"snow_cover", cover_snow)
+	RenderingServer.global_shader_parameter_set(&"wetness", cover_wet)
+	RenderingServer.global_shader_parameter_set(&"leaf_cover", cover_leaves)
+
+
+
+static var _leaf: Texture2D
+static var _petal: Texture2D
+
+
+## D212: a falling leaf: pointed oval on a slant with a darker midrib, side veins and a stalk (white, tinted by the
+## particle's colour).
+static func _leaf_texture() -> Texture2D:
+	if _leaf == null:
+		var n: int = 64
+		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+		for y: int in n:
+			for x: int in n:
+				var u: float = (float(x) - 31.5) / 31.5
+				var v: float = (float(y) - 31.5) / 31.5
+				var a: Vector2 = Vector2(u, v).rotated(-PI / 4.0)  # (along the leaf: a.y from tip -1 to base 1)
+				var half: float = 0.42 * sqrt(maxf(0.0, 1.0 - a.y * a.y)) * (1.0 - 0.35 * maxf(0.0, -a.y))
+				var inside: float = clampf((half - absf(a.x)) * 30.0, 0.0, 1.0) * clampf((0.92 - absf(a.y)) * 30.0, 0.0, 1.0)
+				var stalk: float = clampf((0.03 - absf(a.x)) * 60.0, 0.0, 1.0) * clampf((a.y - 0.85) * 30.0, 0.0, 1.0) * clampf((1.0 - a.y) * 30.0, 0.0, 1.0)
+				var rib: float = clampf(1.0 - absf(a.x) / 0.025, 0.0, 1.0)
+				var vein: float = clampf(1.0 - absf(fposmod(a.y + absf(a.x) * 0.9, 0.22) - 0.11) / 0.02, 0.0, 1.0) * float(absf(a.x) < half * 0.9)
+				var shade: float = 1.0 - 0.22 * rib - 0.12 * vein - 0.12 * float(a.x > 0.0)
+				img.set_pixel(x, y, Color(shade, shade, shade, maxf(inside, stalk)))
+		_leaf = ImageTexture.create_from_image(img)
+	return _leaf
+
+
+## A sakura petal: rounded, with the notch at its tip, paler towards the base.
+static func _petal_texture() -> Texture2D:
+	if _petal == null:
+		var n: int = 64
+		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+		for y: int in n:
+			for x: int in n:
+				var u: float = (float(x) - 31.5) / 31.5
+				var v: float = (float(y) - 31.5) / 31.5
+				var r: float = Vector2(u / 0.62, (v + 0.1) / 0.85).length()
+				var notch: float = clampf((Vector2(u, v + 0.95).length() - 0.2) * 20.0, 0.0, 1.0)
+				var a: float = clampf((1.0 - r) * 14.0, 0.0, 1.0) * notch
+				var shade: float = 0.9 + 0.1 * clampf(v, 0.0, 1.0)
+				img.set_pixel(x, y, Color(shade, shade, shade, a))
+		_petal = ImageTexture.create_from_image(img)
+	return _petal

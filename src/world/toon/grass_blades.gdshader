@@ -6,6 +6,7 @@ shader_type spatial;
 render_mode diffuse_lambert, specular_disabled, cull_disabled;
 
 #include "res://src/world/toon/toon_common.gdshaderinc"
+#include "res://src/world/toon/weather_cover.gdshaderinc"
 
 uniform vec3 tint_a : source_color = vec3(1.0, 1.0, 1.0);
 uniform vec3 tint_b : source_color = vec3(0.84, 0.92, 0.78);
@@ -28,6 +29,10 @@ void vertex() {
 void fragment() {
 	float n = fbm(world_pos * 0.25);
 	ALBEDO = col * mix(mix(tint_a, tint_b, n), vec3(1.0), petal);
+	// D212: snow settles on the blades from the tips down; rain darkens them
+	vec3 wpos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ALBEDO = grass_leaves(ALBEDO, wpos);
+	ALBEDO = mix(wet_on(ALBEDO), vec3(0.92, 0.94, 0.98), clamp(snow_cover * 1.1 - UV.y * 0.8, 0.0, 1.0) * snow_cover * 0.85);
 	NORMAL = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 }
 

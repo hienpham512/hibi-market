@@ -51,6 +51,19 @@ textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
+snow_cover={
+"type": "float",
+"value": 0.0
+}
+wetness={
+"type": "float",
+"value": 0.0
+}
+leaf_cover={
+"type": "float",
+"value": 0.0
+}
+
 night_glow={
 "type": "float",
 "value": 0.0
