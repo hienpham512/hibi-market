@@ -2772,3 +2772,13 @@ The owner, 10 Dec: "Hana face is not good removing the face, and it scratches th
   belong to another piece, such as the fringe.
 - **Smoothing** (her carved eyes, nose and mouth) only happens near the erased marks and on skin, never within a
   short distance of hair. Smoothing the forehead had pushed the skin out over the fringe's strands.
+
+## D200 — The face card's size on the head (10 Dec)
+
+The owner, 10 Dec: "Why is Tsuru's face too small for her head, even when I max everything?" The parts' sliders
+only move and size things inside the face card. Tsuru's card had been laid at about an eighth of her face.
+- `rerig_character.py` has a new option, `"face_card": {"scale", "up"}`. The card is resized about its middle (seen
+  from the front), moved, and each point is laid on the head again at the distance it had in front of it. The
+  option is used once: the file forgets it after the re-rig.
+- The studio's Face tab has a "Face on the head" section: Face size (0.4–4×), Face up / down, and Apply (Blender).
+- Tsuru's card is now 3× its size.

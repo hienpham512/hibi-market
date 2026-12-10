@@ -6,6 +6,9 @@ Reads art_source/characters/<id>/rig_fix.json (written by the Character Studio's
   {"joints": {bone: [x, y, z]},           where each bone starts, in the model's own space (glTF, Y up, metres)
    "weights": "auto" | "keep",             auto: the skin weights made again from the new joints; keep: the old ones
    "owners": [{"bone": name, "at": [x, y, z], "radius": r}, ...],   painted spheres: the skin inside belongs to bone
+   "face_card": {"scale": s, "up": m},     the painted face card made `s` times as big and moved up `m` metres
+                                           (laid on the head again, as far in front of it as before); used once:
+                                           the file forgets it after the re-rig
    "hair_locks": true}                     hair hanging over the chest (a braid, long locks) follows the chest, not
                                            the arms: hair-coloured skin below the neck over the torso, fading into
                                            the head where it starts
@@ -265,6 +268,49 @@ def hair_locks(rig, bodies):
     return done
 
 
+def resize_face_card(faces, bodies, scale, up):
+    """The face card bigger or smaller about its middle (seen from the front) and moved up, each point laid on the
+    head again at the distance in front of it it had (the card stays wrapped on the face)."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(b, dg) for b in bodies]
+    mws = [b.matrix_world for b in bodies]
+    invs = [m.inverted() for m in mws]
+
+    def surface_y(x, z):
+        best = None
+        for tree, mw, inv in zip(trees, mws, invs):
+            start = inv @ Vector((x, -10.0, z))
+            d = (inv.to_3x3() @ Vector((0.0, 1.0, 0.0))).normalized()
+            hit = tree.ray_cast(start, d)
+            if hit[0] is not None:
+                y = (mw @ hit[0]).y
+                best = y if best is None else min(best, y)
+        return best  # (the front is -Y: the nearest surface has the smallest y)
+
+    moved = 0
+    for face in faces:
+        mw, inv = face.matrix_world, face.matrix_world.inverted()
+        ws = [mw @ v.co for v in face.data.vertices]
+        cx = sum(p.x for p in ws) / len(ws)
+        cz = sum(p.z for p in ws) / len(ws)
+        gaps = []
+        for p in ws:
+            sy = surface_y(p.x, p.z)
+            gaps.append(sy - p.y if sy is not None else None)
+        known = [g for g in gaps if g is not None]
+        gap = sorted(known)[len(known) // 2] if known else 0.003
+        for v, p, g in zip(face.data.vertices, ws, gaps):
+            x = cx + (p.x - cx) * scale
+            z = cz + (p.z - cz) * scale + up
+            sy = surface_y(x, z)
+            y = (sy - (g if g is not None else gap)) if sy is not None else p.y
+            v.co = inv @ Vector((x, y, z))
+            moved += 1
+        face.data.update()
+    return moved
+
+
 def normalise(rig, bodies):
     deform_names = {b.name for b in rig.data.bones if b.use_deform}
     for body in bodies:
@@ -293,6 +339,11 @@ def rerig(cid):
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     bodies = [o for o in meshes if not is_face(o) and len(o.data.vertices) > 50]
     moved = move_joints(rig, fix.get("joints", {}))
+    card = fix.get("face_card")
+    card_points = 0
+    if card:
+        faces = [o for o in meshes if is_face(o)]
+        card_points = resize_face_card(faces, bodies, float(card.get("scale", 1.0)), float(card.get("up", 0.0)))
     if fix.get("weights", "auto") == "auto":
         auto_weights(rig, bodies)
     above = head_above_neck(rig, bodies) if fix.get("weights", "auto") == "auto" and fix.get("head_above_neck", True) else 0
@@ -302,7 +353,11 @@ def rerig(cid):
     normalise(rig, bodies)
     rig.data.pose_position = "POSE"
     k.export(path)
-    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "hair_lock_vertices": locks, "head_above_neck_vertices": above, "smoothed_vertices": smoothed,
+    if card:  # (used once: the card is now that size; the next re-rig starts from it)
+        fix.pop("face_card", None)
+        with open(fix_path, "w") as f:
+            json.dump(fix, f, indent=1)
+    print("RERIG", cid, json.dumps({"joints_moved": moved, "weights": fix.get("weights", "auto"), "owned_vertices": owned, "face_card_points": card_points, "hair_lock_vertices": locks, "head_above_neck_vertices": above, "smoothed_vertices": smoothed,
                                     "backup": os.path.relpath(backup, ROOT)}))
 
 
