@@ -2600,3 +2600,21 @@ The owner: "the workshops need animation while they are working".
   - From the upper nodes, twig sprays of narrow pointed leaves (3,360 leaves).
   - Young shoots (takenoko) and fallen leaves at the foot.
 - `--soft-farm-demo=… --piece=<model name>`: one placed piece close, from two corners (checking any redrawn piece).
+
+## D192 — The cast regenerated: one head size for everyone, smooth and detailed (10 Dec)
+The owner: "fix the characters in Blender, redraw them; don't worry about triangles, increase them to 100,000–500,000
+(right now ~10,000); make the colour right; or regenerate all characters with the same head size, with the face render
+already (it differs now, and that is the main cause of the different face renders)".
+- **Same head size** (`cast_character.py`): every person's head is now `SAME_HEAD_M` = 0.42 m tall in the world,
+  whatever their class.
+  - The head bone's scale is solved from the model's own chin and crown (`same_head_correction`, 0.7–1.4×).
+  - The class still sets the body's height.
+  - The helpers, pets and animals keep their class proportions, as do characters marked `keep_head`.
+  - So the painted face card, sized from the head, renders the same on everyone.
+- **Detail:** no reduction below the raw Tripo model (~10k triangles), and the body is smoothed by two levels of
+  subdivision before the armature (applied at export, the weights carried through): about 220k triangles a
+  character.
+- The pipeline was re-run for the whole two-legged cast (86 with raw models).
+- The regenerated files are the owner's art: not committed. A full backup of the previous files is in
+  `art_source/backup_20261210_characters/` (uncommitted).
+- Colour is not changed yet: the pipeline's flat repaint is kept, pending the owner's word on what looks wrong.

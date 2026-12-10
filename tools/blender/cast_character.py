@@ -50,6 +50,24 @@ CLASSES = {"small_child": (3.5, 0.85), "child": (3.8, 1.0), "teen": (4.0, 1.2), 
            # the helpers and animals (Phase A3: chibi creatures standing on two legs; cast.md gives them no class)
            "helper": (2.0, 0.55), "pet": (2.3, 0.6), "animal": (2.5, 0.85)}
 HEAD_LIMIT = 0.15  # the head bone may scale the head by at most this much either way (D43)
+# D192, the owner: "regenerate all characters with the same head size (it is different now and it is the main cause of
+# the different face renders)": every person's head the same height in the world, whatever their class (the class
+# keeps the body's height); the helpers and animals keep their class proportions.
+SAME_HEAD_M = 0.42  # (the chibi cast: their own big heads, now one size for all)
+SAME_HEAD_LIMIT = (0.7, 1.4)
+NOT_PEOPLE = ("helper", "pet", "animal")
+# D192, the owner: "don't worry about triangles, you can increase them to 100,000-500,000": no reduction below the raw
+# model, then smoothed by subdivision (after the weights, so the skin follows) at export.
+SUBDIVIDE_LEVELS = 2
+
+
+def same_head_correction(j, crown, height):
+    """The head bone's scale that makes the head SAME_HEAD_M tall in the world: with chin a, head b (fractions of the
+    raw height), the world scale height / (a + b k) gives a head b k height / (a + b k) = T, so k = T a / (b (height - T))."""
+    a = j["neck_z"]
+    b = (crown if crown is not None else j["top"]) - a
+    want = SAME_HEAD_M * a / (b * (height - SAME_HEAD_M))
+    return float(np.clip(want, *SAME_HEAD_LIMIT)), float(want)
 
 
 def cast_md():
@@ -161,6 +179,8 @@ TUNE = {
 }
 CAST = {cid: dict({"narrow": 1.0, "triangles": 5000, "flatten": False, "face": (1.0, 0.0)}, **v, **TUNE.get(cid, {}))
         for cid, v in cast_md().items() if v.get("class") or TUNE.get(cid, {}).get("class")}  # (the two-legged cast)
+for _cfg in CAST.values():  # (D192: the raw model kept whole; detail comes from the subdivision at export)
+    _cfg["triangles"] = 40000
 
 
 def out_path(cid):
@@ -2301,6 +2321,8 @@ def build(cid):
     # the head to its class's size (head bone, within +-15%), then the whole character to its class height
     heads, height = CLASSES[cfg["class"]]
     hk, want = head_correction(j, crown, heads)
+    if cfg["class"] not in NOT_PEOPLE:  # (D192: the same head size for everyone)
+        hk, want = same_head_correction(j, crown, height)
     if cfg.get("keep_head"):  # (the model's own proportions kept: the owner, 7 Dec, Koma and Kappa-kun)
         hk = 1.0
     scale_head(rig, hk)
@@ -2319,6 +2341,15 @@ def build(cid):
     rep["checks"]["walk_feet"]["speed_m_s"] = round(rep["walk_planned_speed_units"] * world, 3)
     rep["bone_pictures"] = overlay(body, rig, cid, j, s)
     rig.scale = (world, world, world)  # its height in the world (the poses' hip offsets scale with it)
+    if SUBDIVIDE_LEVELS > 0:  # (D192: smoother, finer: subdivided before the armature, applied at export, weights carried)
+        sub = body.modifiers.new("Smooth", "SUBSURF")
+        sub.levels = sub.render_levels = SUBDIVIDE_LEVELS
+        sub.uv_smooth = "PRESERVE_CORNERS"
+        while body.modifiers.find("Smooth") > 0:
+            bpy.ops.object.select_all(action="DESELECT")
+            body.select_set(True)
+            bpy.context.view_layer.objects.active = body
+            bpy.ops.object.modifier_move_up(modifier="Smooth")
     bpy.context.view_layer.update()
     out = os.path.abspath(out_path(cid))
     k.export(out)
