@@ -70,6 +70,7 @@ var _owner_mode: CheckBox
 var _owner_bone: OptionButton
 var _owner_radius: HSlider
 var _weights_pick: OptionButton
+var _hair_locks: CheckBox
 var _rerig_pid: int = -1
 var _rerig_id: String = ""
 var _rerig_model_time: int = 0  # (the model file's time before the re-rig: unchanged after it = Blender failed)
@@ -624,6 +625,10 @@ func _build_rig_tab() -> Control:
 	_weights_pick.add_item("Make the skin weights again (auto)")
 	_weights_pick.add_item("Keep the skin weights (move joints only)")
 	box.add_child(_weights_pick)
+	_hair_locks = CheckBox.new()
+	_hair_locks.text = "Long hair over the chest follows the chest (braids, long locks)"
+	_hair_locks.tooltip_text = "Hair-coloured parts hanging below the neck over the body move with the chest, not the arms"
+	box.add_child(_hair_locks)
 	var go := _flow()
 	var apply: Button = _small_button("Apply: re-rig in Blender", _rerig)
 	apply.tooltip_text = "Saves the joints and balls, then rebuilds the model with them (about half a minute)"
@@ -694,6 +699,7 @@ func _load_rig() -> void:
 		_joint_dots[bone_name] = dot
 	joints = _rest_joints.duplicate()
 	var _pending_joints: Dictionary = {}
+	_hair_locks.button_pressed = false
 	var path: String = ProjectSettings.globalize_path("res://art_source/characters/%s/rig_fix.json" % String(selected.id))
 	if FileAccess.file_exists(path):
 		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -703,6 +709,7 @@ func _load_rig() -> void:
 				var at: Array = d.get("at", [0, 0, 0])
 				owners.append({"bone": str(d.get("bone", "")), "at": Vector3(at[0], at[1], at[2]), "radius": float(d.get("radius", 0.04))})
 			_weights_pick.select(1 if str((saved as Dictionary).get("weights", "auto")) == "keep" else 0)
+			_hair_locks.button_pressed = bool((saved as Dictionary).get("hair_locks", false))
 			var saved_joints: Dictionary = (saved as Dictionary).get("joints", {})
 			for bone_name: String in saved_joints:  # (saved but maybe not applied yet: shown where they were left)
 				var at: Array = saved_joints[bone_name]
@@ -913,7 +920,8 @@ func _save_rig() -> bool:
 	for o: Dictionary in owners:
 		var at: Vector3 = o["at"]
 		balls.append({"bone": o["bone"], "at": [at.x, at.y, at.z], "radius": o["radius"]})
-	var out: Dictionary = {"joints": moved, "weights": "keep" if _weights_pick.selected == 1 else "auto", "owners": balls}
+	var out: Dictionary = {"joints": moved, "weights": "keep" if _weights_pick.selected == 1 else "auto", "owners": balls,
+		"hair_locks": _hair_locks.button_pressed}
 	var folder: String = ProjectSettings.globalize_path("res://art_source/characters/%s" % String(selected.id))
 	DirAccess.make_dir_recursive_absolute(folder)
 	var file := FileAccess.open(folder.path_join("rig_fix.json"), FileAccess.WRITE)
