@@ -1,5 +1,5 @@
-> **10 Dec, evening (D201–D231; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
-> Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
+> **10 Dec, evening (D201–D237; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> Nothing merged or pushed. Tests: 254 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
 >   thatch-fringe card in the buildings are swapped for real models (`tools/blender/real_props.py`, `RealGreenery`).
@@ -35,6 +35,19 @@
 > - **D231:** generated Japanese-market music (5 tracks), ambient loops, and Japanese voices (macOS voices:
 >   PLACEHOLDERS, to be replaced by voice actors before release). Online (Nakama) only when trading and visits are
 >   built: the Backend interface is ready.
+> - **D232:** orders are taken by hand only; sellers serve and restock, and Geta delivers ready orders.
+> - **D233–D235 (sound):**
+>   - night music remade as cute music-box lullabies;
+>   - a busy market crowd by day and festival day music; sellers call いらっしゃいませ;
+>   - ten Japanese-style sound effects (coins, pon, koto, hyōshigi, taiko, fūrin, rin, gong).
+> - **D236:** the tutorial follows the self-selling market (watch the first sale; the day ends by itself). The demo
+>   plays it through.
+> - **D237 (hitches):** townsfolk models load on a background thread, and spirit effect shaders are warmed at start.
+>   Stalls over 40 ms went from 12 to 2–4 per 40 s.
+>   - Owner's call: shrinking character textures on disk (import size limit 512) would cut load and memory more,
+>     but reimports ~260 textures in the character folders.
+> - **Play-tested:** a stocked stall sells by itself (7 customers in 100 s, 3 buying several goods); renting land
+>   and clearing an obstacle work.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
 > - **Open:**
 >   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.
