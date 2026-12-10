@@ -3351,3 +3351,19 @@ The owner: "make the sound a happier, crowded market".
   and the chanchiki gong on the off-beats. The morning track goes up to 100 bpm.
 - **Live calls:** every 6–12 s at the market by day, a hired seller or a shopkeeper (Midori-sensei at the pharmacy)
   calls いらっしゃいませ from their stall. Townsfolk who stop to chat say こんにちは (within the voice limits, D231).
+
+## D235 — Japanese-style sound effects (10 Dec)
+
+The owner: "now change the sound effects too". Ten effects made by `tools/audio/generate_music.py sfx` (from math, ours
+to use; `assets/audio/sfx/*.wav`) replace the code tones in `GameSounds`. The tones remain only as the fallback for a
+missing file.
+- **coin** (a sale): gold koban coins clinking.
+- **pop** (a harvest): a wooden "pon" with a leaf rustle.
+- **chime** (an upgrade): a rising koto run, then a bell.
+- **knock** (placing): hyōshigi clappers.
+- **fanfare** (a goal or an order): taiko "don!", a festival-flute flourish and the chanchiki.
+- **click**: a soft wooden tick.
+- **bell**: a small fūrin.
+- Three the game already asked for, which were silent: **wind_chime** (glass chimes), **rin** (a temple bowl) and
+  **legendary** (a deep gong and a shimmer, for a legendary guest).
+- Volumes per sound: a click soft (−10 dB), the gong a little louder.

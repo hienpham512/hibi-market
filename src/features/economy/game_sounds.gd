@@ -5,6 +5,9 @@ extends Node
 ## goal or an order, a click for a panel. Played on the SFX bus, only after an accepted answer (rule 7).
 
 const RATE: int = 22050
+const SFX_DIR: String = "res://assets/audio/sfx/"
+## Per-sound volume (dB): a click stays soft, the big moments a little louder.
+const VOLUME_DB: Dictionary = {&"click": -10.0, &"knock": -4.0, &"coin": -3.0, &"pop": -3.0, &"legendary": 1.0}
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
 var _next: int = 0
@@ -18,6 +21,12 @@ func _ready() -> void:
 	_streams[&"fanfare"] = _tones([[523.0, 0.0, 0.25], [659.0, 0.12, 0.25], [784.0, 0.24, 0.45], [1047.0, 0.36, 0.6]], 0.3)
 	_streams[&"click"] = _tones([[1200.0, 0.0, 0.03]], 0.25, 30.0)
 	_streams[&"bell"] = _tones([[880.0, 0.0, 1.0], [1320.0, 0.0, 0.8]], 0.25, 2.0)
+	# D235 (the owner: "change the sound effects too"): the Japanese-style effects made by tools/audio/generate_music.py
+	# (koban coins, a wooden pon, a koto run, hyoshigi, taiko and festival flute, furin, rin, a gong) replace the tones
+	for id: StringName in [&"coin", &"pop", &"chime", &"knock", &"fanfare", &"click", &"bell", &"wind_chime", &"rin", &"legendary"]:
+		var path: String = SFX_DIR + String(id) + ".wav"
+		if ResourceLoader.exists(path):
+			_streams[id] = load(path)
 	for i: int in 6:
 		var p := AudioStreamPlayer.new()
 		p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
@@ -31,6 +40,7 @@ func play(id: StringName) -> void:
 	var p: AudioStreamPlayer = _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = _streams[id]
+	p.volume_db = float(VOLUME_DB.get(id, -2.0))
 	p.play()
 
 

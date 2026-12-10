@@ -414,7 +414,132 @@ AMBIENT = {"night_insects": ambient_night_insects, "rain": ambient_rain, "wind_c
            "market_crowd": ambient_market_crowd}
 
 
+# --- sound effects (D235, the owner: "change the sound effects too") -------------------------------------------------
+SFX_DIR = "assets/audio/sfx"
+
+
+def _trim(x, seconds):
+    n = int(seconds * RATE)
+    x = x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
+    fade = int(0.02 * RATE)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    return x
+
+
+def sfx_coin():  # (koban coins: two bright clinks and a little shimmer)
+    out = np.zeros(int(0.6 * RATE))
+    for at, f in ((0.0, 2600.0), (0.07, 3300.0)):
+        t = t_axis(0.5)
+        clink = sum(a * np.sin(2 * np.pi * f * r * t) for r, a in ((1, 1.0), (2.76, 0.5), (5.4, 0.25))) * np.exp(-t * 14)
+        i = int(at * RATE)
+        out[i:i + len(clink)] += clink[: len(out) - i] * 0.3
+    return out
+
+
+def sfx_pop():  # (a harvest: a wooden "pon" and a rustle of leaves)
+    t = t_axis(0.35)
+    pon = np.sin(2 * np.pi * (520 + 300 * np.exp(-t * 30)) * t) * np.exp(-t * 16) * 0.6
+    rustle = breath(len(t), 61, 0.15, 0.5) * np.exp(-t * 12) * 0.15
+    return pon + rustle
+
+
+def sfx_chime():  # (an upgrade: a rising koto run in the yo scale, then a bell)
+    out = np.zeros(int(1.8 * RATE))
+    for k, d in enumerate([0, 2, 4, 5, 7]):
+        n = koto(hz(degree(74, YO, d)), 0.4, 0.8)
+        i = int(k * 0.08 * RATE)
+        out[i:i + len(n)] += n[: len(out) - i]
+    b = bell(hz(98), 1.6, 0.9)
+    i = int(0.42 * RATE)
+    out[i:i + len(b)] += b[: len(out) - i]
+    return out
+
+
+def sfx_knock():  # (placing: hyoshigi, two wooden clappers)
+    out = np.zeros(int(0.35 * RATE))
+    for at in (0.0, 0.11):
+        t = t_axis(0.12)
+        clap = (np.sin(2 * np.pi * 1350 * t) + 0.6 * np.sin(2 * np.pi * 2900 * t)) * np.exp(-t * 70)
+        clap += breath(len(t), 62, 0.2, 0.6) * np.exp(-t * 120) * 0.4
+        i = int(at * RATE)
+        out[i:i + len(clap)] += clap * (0.5 if at else 0.4)
+    return out
+
+
+def sfx_fanfare():  # (a goal or an order done: taiko "don!", then a festival-flute flourish)
+    out = np.zeros(int(1.6 * RATE))
+    d = taiko(0.8, 0.9)
+    out[: len(d)] += d
+    for k, (deg, ln) in enumerate([(4, 0.12), (5, 0.12), (7, 0.5)]):
+        f = flute(hz(degree(79, YO, deg)), ln, 0.9, "shinobue")
+        i = int((0.12 + k * 0.13) * RATE)
+        out[i:i + len(f)] += f[: len(out) - i]
+    c = chanchiki(0.3, 1.0)
+    out[int(0.5 * RATE):int(0.5 * RATE) + len(c)] += c
+    return out
+
+
+def sfx_click():  # (a soft wooden tick)
+    t = t_axis(0.06)
+    return (np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 160)) * 0.35
+
+
+def sfx_bell():  # (a small furin bell)
+    return bell(hz(93), 1.6, 0.9)
+
+
+def sfx_wind_chime():  # (glass wind chimes, a few touching)
+    out = np.zeros(int(2.2 * RATE))
+    rng = np.random.default_rng(63)
+    for k in range(4):
+        b = bell(float(rng.choice([2093, 2349, 2637, 3136])), 1.8, 0.5)
+        i = int(k * rng.uniform(0.07, 0.16) * RATE)
+        out[i:i + len(b)] += b[: len(out) - i]
+    return out
+
+
+def sfx_rin():  # (a temple rin bowl: a long, soft ring)
+    t = t_axis(3.0)
+    out = sum(a * np.sin(2 * np.pi * 880.0 * r * t + 0.002 * np.sin(2 * np.pi * 4 * t)) * np.exp(-t * dcy)
+              for r, a, dcy in ((1, 1.0, 0.9), (2.71, 0.4, 1.5), (5.0, 0.15, 2.6)))
+    return out * np.minimum(1, t * 600) * 0.22
+
+
+def sfx_legendary():  # (a legendary guest: a deep gong swelling, and a shimmer of bells)
+    t = t_axis(3.5)
+    gong = sum(a * np.sin(2 * np.pi * 110.0 * r * t) * np.exp(-t * dcy) for r, a, dcy in ((1, 1.0, 0.6), (1.48, 0.6, 0.8), (2.33, 0.4, 1.1), (3.1, 0.2, 1.6)))
+    gong *= np.minimum(1, t * 30) * 0.35
+    rng = np.random.default_rng(64)
+    for k in range(6):
+        b = bell(float(rng.choice([1568, 2093, 2637, 3136])), 2.0, 0.4)
+        i = int((0.6 + k * 0.18) * RATE)
+        gong[i:i + len(b)] += b[: len(gong) - i]
+    return gong
+
+
+SFX = {"coin": (sfx_coin, 0.6), "pop": (sfx_pop, 0.35), "chime": (sfx_chime, 1.8), "knock": (sfx_knock, 0.35),
+       "fanfare": (sfx_fanfare, 1.6), "click": (sfx_click, 0.06), "bell": (sfx_bell, 1.6), "wind_chime": (sfx_wind_chime, 2.2),
+       "rin": (sfx_rin, 3.0), "legendary": (sfx_legendary, 3.5)}
+
+
+def write_wav(path, x):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    peak = max(1e-9, np.max(np.abs(x)))
+    x = x / peak * 0.8
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes((x * 32000).astype("<i2").tobytes())
+    print("WROTE", path)
+
+
 def main(names):
+    for name, (make, length) in SFX.items():
+        if not names or name in names or "sfx" in names:
+            write_wav(os.path.join(SFX_DIR, name + ".wav"), _trim(make(), length))
+    if names == ["sfx"]:
+        return
     for name, spec in TRACKS.items():
         if not names or name in names:
             compose(name, spec)
