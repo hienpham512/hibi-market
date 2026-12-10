@@ -49,13 +49,34 @@ func _ready() -> void:
 
 
 ## The way to a spot along the farm's paths (never across the stream or through a building), then to the spot.
+## D252 (the owner: "NPCs walk on water at the farm"): links over water with no bridge are skipped, and a last leg
+## that would cross water ends at the path instead.
 func _route(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
+	var last := Vector2(from.x, from.z)
 	if farm.layout != null and not farm.layout.walk_points.is_empty():
-		for p: Vector2 in farm.layout.path(Vector2(from.x, from.z), Vector2(to.x, to.z)):
-			out.append(Vector3(p.x, 0, p.y))
-	out.append(to)
+		for p: Vector2 in farm.layout.path(Vector2(from.x, from.z), Vector2(to.x, to.z), _wet_link):
+			if not farm.crosses_water(last, p):
+				out.append(Vector3(p.x, 0, p.y))
+				last = p
+	elif farm.crosses_water(last, Vector2(to.x, to.z)):
+		return out
+	if out.size() > 0 and Vector2(out[-1].x, out[-1].z).is_equal_approx(Vector2(to.x, to.z)):
+		return out
+	if not farm.crosses_water(last, Vector2(to.x, to.z)):
+		out.append(to)
 	return out
+
+
+var _wet_links: Dictionary = {}  # (a * n + b) -> crosses water (cached; the farm's water doesn't move)
+
+
+func _wet_link(a: int, b: int) -> bool:
+	var pts: PackedVector2Array = farm.layout.walk_points
+	var key: int = mini(a, b) * pts.size() + maxi(a, b)
+	if not _wet_links.has(key):
+		_wet_links[key] = farm.crosses_water(pts[a], pts[b])
+	return bool(_wet_links[key])
 
 
 ## The animals in their pens (once the coop or the barn is built): chickens peck about, cows graze.
@@ -168,7 +189,12 @@ func spots_for(round_name: String) -> Array[Dictionary]:
 			for i: int in 5:
 				var at := Vector3(rng.randf_range(-20.0, -6.0), 0, rng.randf_range(-15.5, -13.0))
 				out.append({"go": at, "face": at + Vector3(rng.randf_range(-1, 1), 0, 1), "act": &"idle"})
-	return out
+	var dry: Array[Dictionary] = []
+	for s: Dictionary in out:  # (D252: never a spot standing in water)
+		var g: Vector3 = s.go
+		if s.has("pen") or farm.walk_height(g.x, g.z) >= LookDev.WATER_LEVEL + 0.05:
+			dry.append(s)
+	return dry
 
 
 func _process(delta: float) -> void:

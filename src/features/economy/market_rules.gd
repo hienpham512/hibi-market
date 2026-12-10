@@ -85,8 +85,15 @@ func _init(state: GameState) -> void:
 	game = state
 
 
+## D252 onward: the overnight list's own rules, each in its feature folder, registered with these.
+var feature_rules: Array = []
+
+
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
+	for extra: Variant in [FarmLandRules.new(game)]:
+		feature_rules.append(extra)
+		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
 			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
@@ -957,9 +964,12 @@ func _buy_paddy(r: BackendRequest) -> BackendResult:
 
 static func paddy_open(state: GameState, ordinal: int) -> bool:
 	var n: int = PADDIES_OPEN
+	var every: int = PADDIES_OPEN
 	for b: int in mini(state.paddy_land, PADDY_BLOCKS.size()):
 		n += int(PADDY_BLOCKS[b][2])
-	return ordinal < n
+	for blk: Array in PADDY_BLOCKS:
+		every += int(blk[2])
+	return ordinal < n or ordinal >= every  # (D252: paddies placed past the fenced ones are open)
 
 
 ## The chicken coop or the cow barn, built once.
@@ -1261,7 +1271,7 @@ func _claim_daily(r: BackendRequest) -> BackendResult:
 
 ## Is a field (its place among the big field's plots, 0-based) open to plant?
 static func plot_open(state: GameState, ordinal: int) -> bool:
-	return ordinal < open_plots(state)
+	return ordinal < open_plots(state) or ordinal >= all_plots()  # (D252: plots placed past the field are open)
 
 
 ## How many plots of the field are open: the first ones, and each piece of land bought.

@@ -189,6 +189,12 @@ msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởn
 msgid "A market fair: more customers come"
 msgstr "Hội chợ: nhiều khách hơn"
 
+msgid "A new plot, anywhere on the farm"
+msgstr "Một luống mới, đặt ở đâu trong trang trại cũng được"
+
+msgid "A new rice paddy, anywhere on the farm"
+msgstr "Một ruộng lúa mới, đặt ở đâu trong trang trại cũng được"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Thị trấn đẹp hơn (bầu không khí) sẽ thu hút họ sớm hơn."
 
@@ -621,6 +627,9 @@ msgstr "Chochin"
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
 
+msgid "Choose where (R turns it)"
+msgstr "Chọn chỗ (R để xoay)"
+
 msgid "Claim"
 msgstr "Nhận"
 
@@ -650,6 +659,9 @@ msgstr "Bấm vào một khu đất trên bản đồ để mua"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Bấm vào con vật để cho ăn hoặc thu sản phẩm; bấm vào chuồng để cho ăn và thu tất cả."
+
+msgid "Click free grass to place it · R turns it · right-click to stop"
+msgstr "Nhấp vào bãi cỏ trống để đặt · R để xoay · nhấp phải để dừng"
 
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
@@ -1982,6 +1994,9 @@ msgstr "Chưa gặp"
 
 msgid "Not possible right now."
 msgstr "Hiện chưa làm được."
+
+msgid "Not there: choose free grass, away from water and buildings."
+msgstr "Không được: hãy chọn bãi cỏ trống, xa nước và nhà cửa."
 
 msgid "Not today"
 msgstr "Hôm nay thôi"

@@ -189,6 +189,12 @@ msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼
 msgid "A market fair: more customers come"
 msgstr "장터 축제: 손님이 늘어요"
 
+msgid "A new plot, anywhere on the farm"
+msgstr "새 밭, 농장 어디에나"
+
+msgid "A new rice paddy, anywhere on the farm"
+msgstr "새 논, 농장 어디에나"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
 
@@ -621,6 +627,9 @@ msgstr "조친"
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰여요."
 
+msgid "Choose where (R turns it)"
+msgstr "위치 고르기 (R로 회전)"
+
 msgid "Claim"
 msgstr "받기"
 
@@ -650,6 +659,9 @@ msgstr "지도에서 구역을 클릭해 구입해요"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "동물을 클릭하면 먹이를 주거나 수확해요. 우리를 클릭하면 모두 한꺼번에 할 수 있어요."
+
+msgid "Click free grass to place it · R turns it · right-click to stop"
+msgstr "빈 풀밭을 클릭해 놓기 · R 회전 · 우클릭으로 그만"
 
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
@@ -1982,6 +1994,9 @@ msgstr "아직 만나지 못함"
 
 msgid "Not possible right now."
 msgstr "지금은 할 수 없어요."
+
+msgid "Not there: choose free grass, away from water and buildings."
+msgstr "거기는 안 돼요: 물과 건물에서 떨어진 빈 풀밭을 고르세요."
 
 msgid "Not today"
 msgstr "오늘은 안 돼요"

@@ -1,0 +1,45 @@
+extends "res://tests/test_case.gd"
+## D252: plots and paddies placed anywhere once the fenced land is all bought; free turns kept.
+
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	var clock := FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func test_extra_plots_after_the_fenced_land() -> void:
+	_setup()
+	game.coins = 5000
+	game.level = 12
+	var ask := func(x: float, z: float) -> BackendResult:
+		return backend.submit(BackendRequest.new(&"place_extra_plot", {"x": x, "z": z, "r": 30.0, "paddy": false}))
+	assert_eq((ask.call(10.0, 10.0) as BackendResult).error, &"locked", "not before every block is bought")
+	game.farm_land = MarketRules.LAND_BLOCKS.size()
+	var r: BackendResult = ask.call(10.0, 10.0)
+	assert_true(r.accepted, "placed on free farm land")
+	assert_eq(game.coins, 5000 - FarmLandRules.EXTRA_FIELD[0], "paid its price")
+	assert_eq((ask.call(10.5, 10.5) as BackendResult).error, &"no_room", "not on top of another")
+	assert_eq((ask.call(-25.0, -4.0) as BackendResult).error, &"no_room", "not inside the fenced field")
+	assert_true(MarketRules.plot_open(game, MarketRules.all_plots()), "a placed plot is open")
+	assert_eq(FarmLandRules.price(game, false).x, FarmLandRules.EXTRA_FIELD[0] + FarmLandRules.EXTRA_FIELD[1], "the next costs more")
+	var copy := GameState.new()
+	copy.saving = false
+	copy.from_dict(game.to_dict())
+	assert_eq(copy.extra_plots.size(), 1, "saved")
+	UtcClock.set_shared(null)
+
+
+func test_free_turns_are_kept() -> void:
+	_setup()
+	assert_true(backend.submit(BackendRequest.new(&"rotate_piece", {"key": "f12", "degrees": 375.0})).accepted, "turned")
+	assert_near(float(game.rotations["f12"]), 15.0, 0.001, "wrapped to 15°")
+	UtcClock.set_shared(null)

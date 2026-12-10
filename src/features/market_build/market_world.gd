@@ -118,7 +118,7 @@ func _spawn(p: Dictionary) -> void:
 	grid.add(uid, d, at, turn, bp)
 	var center: Vector3 = grid.piece_center(d, at, turn)
 	center.y = _floor_height(d, center)
-	var yaw: float = model_yaw(d, turn)
+	var yaw: float = model_yaw(d, turn) - float(game.rotations.get(uid, 0.0))  # (D252: a decoration's free turn)
 	var town: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
 	if town != null and not bp:  # (a building of the town: a BuildingSlot the game's systems know)
 		var slot := BuildingSlot.new()

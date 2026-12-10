@@ -40,7 +40,7 @@ func pieces_of(kind: PlacePiece.Kind) -> Array[PlacePiece]:
 
 ## The shortest way along the walking network from one place to another (x, z): the nearest network point to each,
 ## the points between (Dijkstra over the links), and the destination itself. A straight line without a network.
-func path(from: Vector2, to: Vector2) -> PackedVector2Array:
+func path(from: Vector2, to: Vector2, skip: Callable = Callable()) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	if walk_points.is_empty():
 		out.append(to)
@@ -69,10 +69,15 @@ func path(from: Vector2, to: Vector2) -> PackedVector2Array:
 			break
 		done[u] = 1
 		for v: int in neighbours[u]:
+			if skip.is_valid() and bool(skip.call(u, v)):  # (D252: a link the caller can't walk, e.g. across water)
+				continue
 			var d: float = dist[u] + walk_points[u].distance_to(walk_points[v])
 			if d < dist[v]:
 				dist[v] = d
 				prev[v] = u
+	if dist[b] == INF:  # (D252: no dry way there: stay at the start's point)
+		out.append(walk_points[a])
+		return out
 	var chain: Array[int] = []
 	var at: int = b
 	while at >= 0:

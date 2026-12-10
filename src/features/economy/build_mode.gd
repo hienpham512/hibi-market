@@ -298,7 +298,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle()
 		KEY_R:
 			if active and not held.is_empty():
-				var step: float = 90.0 if held.type == "building" else 45.0
+				# (D252: decorations and trees turn 15° a press, 1° with Shift; buildings a quarter)
+				var step: float = 90.0 if held.type == "building" else (1.0 if key.shift_pressed else 15.0)
 				held.yaw = fposmod(float(held.yaw) + step, 360.0)
 		KEY_DELETE, KEY_BACKSPACE, KEY_X:
 			if active:

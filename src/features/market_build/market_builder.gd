@@ -52,6 +52,9 @@ var category: int = 0
 var selected: BuildPieceData = null    # the piece being placed
 var moving: String = ""                # the uid being moved
 var turn: int = 0
+## D252: a decoration's turn past its quarter (degrees, 0–89), kept per piece in game.rotations.
+var fine: float = 0.0
+var _ghost_data: BuildPieceData = null
 var _layer: CanvasLayer
 var _reason: Label
 var _reason_icon: TextureRect
@@ -564,7 +567,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_TAB:
 				open_catalogue()
 			KEY_R:
-				_turn()
+				_turn(key.shift_pressed)
 			KEY_B:
 				_toggle_blueprint()
 			KEY_O:
@@ -645,6 +648,7 @@ func _click() -> void:
 			return
 		moving = uid
 		turn = int(p.turn)
+		fine = float(game.rotations.get(uid, 0.0))
 		_make_ghost(p.data, true)
 		var n: Node3D = m.world.nodes.get(uid) as Node3D
 		if n != null:
@@ -667,6 +671,9 @@ func _process(_delta: float) -> void:
 # --- the ghost -------------------------------------------------------------------------------------------------------
 
 func _make_ghost(d: BuildPieceData, keep_turn: bool) -> void:
+	_ghost_data = d
+	if not keep_turn:
+		fine = 0.0
 	_clear_ghost()
 	if not keep_turn and d.ground:
 		turn = 0
@@ -712,7 +719,7 @@ func _update_ghost() -> void:
 	center.y = m.world._floor_height(d, center)
 	if _ghost != null:
 		_ghost.position = center
-		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn)
+		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn) - fine
 		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
 	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []))
 	_reason_box.visible = why != &""
@@ -786,6 +793,7 @@ func _try_place(from_click: bool) -> void:
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
 		"blueprint": blueprint})
 	if r.accepted:
+		await _keep_fine(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
 		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint})
@@ -807,12 +815,25 @@ func _drop() -> void:
 	var from_turn: int = int(p.turn)
 	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn})
 	if r.accepted:
+		await _keep_fine(uid)
 		_undo.append({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "to": _cell, "turn": turn})
 		_redo.clear()
 		play._sound(&"knock")
 	moving = ""
 	_clear_ghost()
 	_after_change()
+
+
+## D252: the decoration's turn past its quarter, saved for the piece and shown on its model.
+func _keep_fine(uid: String) -> void:
+	if is_zero_approx(fine) and not game.rotations.has(uid):
+		return
+	await play.ask(&"rotate_piece", {"key": uid, "degrees": fine})
+	var m: MarketBase = market()
+	var n: Node3D = m.world.nodes.get(uid) as Node3D if m != null else null
+	var p: Dictionary = m.world.grid.pieces.get(uid, {}) if m != null else {}
+	if n != null and not p.is_empty():
+		n.rotation_degrees.y = MarketWorld.model_yaw(p.data, int(p.turn)) - fine
 
 
 func _store_hovered() -> void:
@@ -1015,7 +1036,16 @@ func _cancel() -> void:
 		category = 0
 
 
-func _turn() -> void:
+func _turn(fine_step: bool = false) -> void:
+	# D252 (the owner: "every decoration and tree can turn 360° when placing, 15° steps, free with a modifier"): a
+	# decoration turns 15° a press (1° with Shift) within its quarter, then on to the next quarter; others a quarter.
+	if _ghost_data != null and _ghost_data.category == BuildPieceData.Category.DECORATION:
+		fine += 1.0 if fine_step else 15.0
+		if fine >= 89.9:
+			fine = 0.0
+			turn = (turn + 1) % 4
+		return
+	fine = 0.0
 	turn = (turn + 1) % 4
 
 

@@ -250,6 +250,10 @@ static func apply(root: Node, allow_soft: bool = true) -> Array[Vector3]:
 			if source == null:
 				continue
 			var look: Look = parse(source.resource_name)
+			if look.base == "FootMoss" or look.base == "FootSoil":  # (D252: no green circles under trees)
+				mesh_instance.set_surface_override_material(surface, natural_base())
+				parsed += 1
+				continue
 			mesh_instance.set_surface_override_material(surface, material_for(look, source))
 			casts_shadow = casts_shadow or look.shadow
 			parsed += 1
@@ -337,6 +341,18 @@ static func material_for(look: Look, source: Material) -> Material:
 			_soften_plant(material, look, colour)
 	_cache[key] = material
 	return material
+
+
+## D252: the soft soil-and-moss foot under trees, fading into the grass (shared by every tree).
+static var _natural_base: ShaderMaterial = null
+
+
+static func natural_base() -> ShaderMaterial:
+	if _natural_base == null:
+		_natural_base = ShaderMaterial.new()
+		_natural_base.resource_name = "NaturalBase"
+		_natural_base.shader = load("res://src/world/toon/natural_base.gdshader") as Shader
+	return _natural_base
 
 
 ## Forgets cached materials (tests).

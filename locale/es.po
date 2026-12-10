@@ -189,6 +189,12 @@ msgstr "Me llegó una carta de una alumna, cuarenta años después. ¡Imagínate
 msgid "A market fair: more customers come"
 msgstr "Feria del mercado: vienen más clientes"
 
+msgid "A new plot, anywhere on the farm"
+msgstr "Una parcela nueva, en cualquier lugar de la granja"
+
+msgid "A new rice paddy, anywhere on the farm"
+msgstr "Un arrozal nuevo, en cualquier lugar de la granja"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Un pueblo más bonito (ambiente) los atrae antes."
 
@@ -621,6 +627,9 @@ msgstr "Chochin"
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Elige la receta: usa los productos que aparecen debajo, de tu almacén."
 
+msgid "Choose where (R turns it)"
+msgstr "Elegir dónde (R para girar)"
+
 msgid "Claim"
 msgstr "Reclamar"
 
@@ -650,6 +659,9 @@ msgstr "Haz clic en una parcela del mapa para comprarla"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Haz clic en un animal para alimentarlo o recoger lo que da; haz clic en su gallinero o establo para alimentarlos y recogerlo todo."
+
+msgid "Click free grass to place it · R turns it · right-click to stop"
+msgstr "Haz clic en hierba libre para colocarla · R para girar · clic derecho para parar"
 
 msgid "Click one to take it in hand."
 msgstr "Haz clic para tomarlo en la mano."
@@ -1982,6 +1994,9 @@ msgstr "Aún no conocido"
 
 msgid "Not possible right now."
 msgstr "Ahora no es posible."
+
+msgid "Not there: choose free grass, away from water and buildings."
+msgstr "Ahí no: elige hierba libre, lejos del agua y los edificios."
 
 msgid "Not today"
 msgstr "Hoy no"

@@ -3594,3 +3594,23 @@ new residents; ships, lost items and achievements post as they land (D258–D261
 desktop notification API, so "Alert me in the background" bounces the Dock icon / flashes the taskbar
 (`DisplayServer.window_request_attention`), off by default. GameState gained `EXTRA_DEFAULTS`: newer state saved by
 name with a default for older saves.
+
+## D252 — Farm fixes: grass, water, tree bases, land boards, plots anywhere, free turns (11 Dec, items 8–10, 18–20)
+- **Grass everywhere:** the workshops' earth yards, edge stones and banner poles are taken off *before* the model's
+  parts are merged (D209 removed them after the merge, so the merged yard stayed); the earth yard by the farmhouse is
+  gone (the ground's plaza moved off the map). Buildings cover only their own footprint.
+- **No walking on water:** `PlaceBase.crosses_water(a, b)` (D211's check, shared); the farm hands' routes skip links
+  over water with no bridge (`PlaceLayout.path(..., skip)`), a last leg that would cross water ends on the path, and
+  no work spot stands in water.
+- **Tree bases:** every tree model's mossy Mound (the green circle) gets a shared `natural_base` shader: soil by the
+  trunk crumbling into moss, a few root streaks and fallen-leaf flecks, fading out into the grass (no edge). One
+  material for all trees, in `ToonMaterials.apply` (FootMoss / FootSoil), so farm and market both change.
+- **Land boards:** one 売地 board outside the field's fence (south-west corner) and one by the paddies; tapping it
+  buys the next block inside (as before). Once every block is bought, it sells **a new plot (or paddy) to place
+  anywhere free on the farm**: a ghost follows the mouse, R turns it 15° (Shift+R 1°), click to place; the rules
+  check the farm's bounds, the fenced field and spacing (`FarmLandRules.place_extra_plot`); price 400 + 100 each
+  (paddies 700 + 150), level 10 (**first guesses**). Placed plots are always open and keep their keys after the
+  layout's own pieces.
+- **Free rotation:** farm decorations turn 15° a press (Shift: 1°), buildings a quarter; market decorations turn 15°
+  (Shift: 1°) within their grid quarter and on round, the extra angle saved per piece (`game.rotations`,
+  `rotate_piece`). Footprints stay on the grid.

@@ -831,6 +831,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hover_farm()
 	if builder != null and builder.active:
 		return
+	if held.begins_with("place_plot:"):  # (D252: R turns the plot 15°; with Shift, 1° at a time)
+		var rk := event as InputEventKey
+		if rk != null and rk.pressed and rk.keycode == KEY_R:
+			_plot_turn = fposmod(_plot_turn + (1.0 if rk.shift_pressed else 15.0), 360.0)
+			get_viewport().set_input_as_handled()
+			return
 	if not held.is_empty():
 		var key := event as InputEventKey
 		var rb := event as InputEventMouseButton
@@ -875,6 +881,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			open_rent(market_here, plot)
 			return
 	var farm_here := p as FarmBase
+	if farm_here != null and point != Vector3.INF and held.begins_with("place_plot:"):  # (D252: a new plot placed)
+		_place_extra_plot(farm_here, point)
+		return
+	if farm_here != null and point != Vector3.INF and held.is_empty():
+		var board: String = _land_board_at(farm_here, point)
+		if not board.is_empty():
+			open_land_board(farm_here, board == "paddy")
+			return
 	if farm_here != null and farm_here.life != null and point != Vector3.INF and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		var pet_id: String = farm_here.life.pet_at(point)
 		if not pet_id.is_empty():
@@ -1731,6 +1745,7 @@ func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
 
 ## Land not yet bought looks overgrown (a thicket over the plot); bought land is clear.
 func _refresh_land(p: PlaceBase) -> void:
+	_restore_extra_plots(p)
 	var n: int = 0
 	var paddies: int = 0
 	for i: int in p.layout.pieces.size():
@@ -1758,9 +1773,8 @@ func _refresh_land(p: PlaceBase) -> void:
 			thicket.queue_free()
 		# D228 (the owner: "show the buy-more-land sign for more plots, rice and normal"): a 売地 notice board on the
 		# first plot and the first paddy still to buy, with its price; clicking the plot (or the board) buys it
-		var first_locked: bool = not open and ((kind == PlacePiece.Kind.FIELD and n - 1 == MarketRules.open_plots(game))
-			or (kind == PlacePiece.Kind.PADDY and paddies - 1 == _paddies_open()))
-		_sale_sign(node, first_locked, kind == PlacePiece.Kind.PADDY)
+		_sale_sign(node, false, kind == PlacePiece.Kind.PADDY)  # (D252: the boards stand outside the fences now)
+	_land_boards(p)
 
 
 func _paddies_open() -> int:
@@ -3861,6 +3875,8 @@ func _held_icon() -> String:
 func empty_hands() -> void:
 	if _ring != null and is_instance_valid(_ring):
 		_ring.visible = false
+	if held.begins_with("place_plot:"):
+		hud.hint("")
 	held = ""
 	_passed = -1
 	_show_held()
@@ -4089,6 +4105,10 @@ func _show_held() -> void:
 
 
 func _follow_held() -> void:
+	if held.begins_with("place_plot:") or _plot_ghost != null:
+		var here: PlaceBase = place()
+		if here != null:
+			_show_plot_ghost(here)
 	if _held_badge != null and _held_badge.visible:
 		_held_badge.position = get_viewport().get_mouse_position() + Vector2(18, 14)
 
@@ -5357,3 +5377,211 @@ func overnight_shot(name: String) -> void:
 			hud.set_unread(notes.unread())
 		"plate":
 			places.switch_to(&"market")
+		"farm_ground":
+			places.switch_to(&"farm")
+			var f: PlaceBase = places.places[&"farm"]
+			f.camera.target_position = Vector3(16, 0, 2)
+			if f.has_method("set_hour"):
+				f.set_hour(11.0)
+		"farm_land":
+			places.switch_to(&"farm")
+			var f2: PlaceBase = places.places[&"farm"]
+			_refresh_land(f2)
+			var bd: Node3D = f2.get_meta(&"field_board") if f2.has_meta(&"field_board") else null
+			print("SHOT board ", bd.global_position if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
+			f2.camera.target_position = bd.global_position if bd != null else Vector3(-26, 0, -3)
+			if f2.has_method("set_hour"):
+				f2.set_hour(11.0)
+
+
+# --- the farm's land boards and extra plots (D252) ----------------------------------------------------------------------
+
+## The two 売地 boards, outside the field's fence and beside the paddies (D252, the owner: "the sign to buy plots stands
+## outside the field's fence and buys plots inside it"). Built once; their words follow what is for sale.
+func _land_boards(p: PlaceBase) -> void:
+	for paddy: bool in [false, true]:
+		var key: StringName = &"paddy_board" if paddy else &"field_board"
+		var board := p.get_meta(key) as Node3D if p.has_meta(key) else null
+		if board == null or not is_instance_valid(board):
+			var scene := load(LandSigns.MODEL) as PackedScene
+			if scene == null:
+				return
+			board = scene.instantiate()
+			board.name = "PaddyBoard" if paddy else "FieldBoard"
+			board.scale = Vector3.ONE * 1.15
+			p.add_child(board)
+			var at: Vector3 = _board_spot(p, paddy)
+			if p.terrain != null:
+				at.y = p.terrain.height(at.x, at.z)
+			board.position = at
+			board.rotation.y = 0.35 if paddy else -0.35
+			ToonMaterials.apply(board)
+			p.set_meta(key, board)
+		for old: Node in board.find_children("Words*", "Label3D", false, false):
+			old.free()
+		var font: Font = PlaceBase._sign_font()
+		var blocks: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
+		var bought: int = game.paddy_land if paddy else game.farm_land
+		var line2: String
+		if bought < blocks.size():
+			var spec: Array = blocks[bought]
+			line2 = (Money.t("%d銭") % int(spec[0])) if game.level >= int(spec[1]) else (tr("Level %d") % int(spec[1]))
+		else:
+			var pr: Vector2i = FarmLandRules.price(game, paddy)
+			line2 = (Money.t("%d銭") % pr.x) if game.level >= pr.y else (tr("Level %d") % pr.y)
+		for line: Array in [["売地", 1.38, 64], [line2, 1.12, 40]]:
+			var l := Label3D.new()
+			l.name = "Words%d" % int(line[2])
+			l.text = String(line[0])
+			l.font = font
+			l.font_size = int(line[2])
+			l.pixel_size = 0.0042
+			l.modulate = Color(0.16, 0.1, 0.08)
+			l.outline_size = 0
+			l.position = Vector3(0, float(line[1]), 0.06)
+			board.add_child(l)
+		board.set_meta(&"tooltip", tr("Rice paddies for sale") if paddy else tr("Land for sale"))
+
+
+## Outside the fence: by the field's south-west corner, or the paddies' west side.
+func _board_spot(p: PlaceBase, paddy: bool) -> Vector3:
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	var n: int = 0
+	for piece: PlacePiece in p.layout.pieces:
+		if piece.has_meta(&"extra") or piece.kind != (PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD):
+			continue
+		lo = Vector2(minf(lo.x, piece.position.x), minf(lo.y, piece.position.z))
+		hi = Vector2(maxf(hi.x, piece.position.x), maxf(hi.y, piece.position.z))
+		n += 1
+	if n == 0:
+		return Vector3.ZERO
+	return Vector3(lo.x - 2.6, 0, hi.y + 1.0) if paddy else Vector3(lo.x - 2.2, 0, hi.y + 2.4)
+
+
+func _land_board_at(p: PlaceBase, point: Vector3) -> String:
+	for paddy: bool in [false, true]:
+		var key: StringName = &"paddy_board" if paddy else &"field_board"
+		var board := p.get_meta(key) as Node3D if p.has_meta(key) else null
+		if board != null and is_instance_valid(board) and Vector2(point.x - board.position.x, point.z - board.position.z).length() < 1.4:
+			return "paddy" if paddy else "field"
+	return ""
+
+
+## The board's card: the next block of the fenced land; once all is bought, a new plot to place anywhere on the farm.
+func open_land_board(p: FarmBase, paddy: bool) -> void:
+	var key: StringName = &"paddy_board" if paddy else &"field_board"
+	var board: Node3D = p.get_meta(key)
+	hud.bubble.open(board.position + Vector3(0, 2.0, 0), p.camera, func(b: ActionBubble) -> void:
+		var blocks: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
+		var bought: int = game.paddy_land if paddy else game.farm_land
+		if bought < blocks.size():
+			var spec: Array = blocks[bought]
+			var cost: int = int(spec[0])
+			var need: int = int(spec[1])
+			if paddy:
+				b.header("rice", tr("Rice paddies for sale: %d more") % int(spec[2]))
+				b.action("sickle", tr("Buy and flood the paddies"), func() -> void: _buy_paddy(p, bought), game.level >= need and game.coins >= cost,
+					("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy")
+			else:
+				b.header("seed_bag", tr("Overgrown land: clear %d more plots") % int(spec[2]))
+				b.action("sickle", tr("Buy and clear the land"), func() -> void: _buy_land(p, bought), game.level >= need and game.coins >= cost,
+					("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy")
+			return
+		var pr: Vector2i = FarmLandRules.price(game, paddy)
+		b.header("rice" if paddy else "seed_bag", tr("A new rice paddy, anywhere on the farm") if paddy else tr("A new plot, anywhere on the farm"))
+		b.action("plus", tr("Choose where (R turns it)"), func() -> void:
+			hud.bubble.close()
+			hold("place_plot:%d" % (1 if paddy else 0))
+			hud.hint(tr("Click free grass to place it · R turns it · right-click to stop")),
+			game.level >= pr.y and game.coins >= pr.x, ("Lv%d" % pr.y) if game.level < pr.y else Money.t("%d銭") % pr.x, &"buy"))
+
+
+var _plot_turn: float = 0.0
+var _plot_ghost: Node3D = null
+
+
+## The ghost of the plot being placed follows the mouse (D252).
+func _show_plot_ghost(p: PlaceBase) -> void:
+	if not held.begins_with("place_plot:"):
+		if _plot_ghost != null and is_instance_valid(_plot_ghost):
+			_plot_ghost.queue_free()
+		_plot_ghost = null
+		return
+	var paddy: bool = held.ends_with(":1")
+	if _plot_ghost == null or not is_instance_valid(_plot_ghost) or bool(_plot_ghost.get_meta(&"paddy", false)) != paddy:
+		if _plot_ghost != null and is_instance_valid(_plot_ghost):
+			_plot_ghost.queue_free()
+		var model: PackedScene = _plot_model(p, paddy)
+		if model == null:
+			return
+		_plot_ghost = model.instantiate()
+		_plot_ghost.set_meta(&"paddy", paddy)
+		p.add_child(_plot_ghost)
+		ToonMaterials.apply(_plot_ghost)
+		for m: Node in _plot_ghost.find_children("*", "MeshInstance3D", true, false):
+			(m as MeshInstance3D).transparency = 0.45
+	var point: Vector3 = p.ground_point(_mouse)
+	_plot_ghost.visible = point != Vector3.INF
+	if point != Vector3.INF:
+		point.y = p.walk_height(point.x, point.z)
+		_plot_ghost.position = point
+		_plot_ghost.rotation.y = deg_to_rad(_plot_turn)
+
+
+func _plot_model(p: PlaceBase, paddy: bool) -> PackedScene:
+	for piece: PlacePiece in p.layout.pieces:
+		if piece.kind == (PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD) and piece.model != null:
+			return piece.model
+	return null
+
+
+func _place_extra_plot(p: FarmBase, point: Vector3) -> void:
+	var paddy: bool = held.ends_with(":1")
+	var at := Vector2(point.x, point.z)
+	var clear: bool = not p.crosses_water(at + Vector2(-1, -1), at + Vector2(1, 1)) and not p.crosses_water(at + Vector2(-1, 1), at + Vector2(1, -1))
+	if clear:
+		var hit: Dictionary = p.pick_at(point, true, 1.6)
+		clear = hit.is_empty() and free_tree_at(point).is_empty()
+	if not clear:
+		hud.toast(tr("Not there: choose free grass, away from water and buildings."))
+		return
+	var r: BackendResult = await ask(&"place_extra_plot", {"x": point.x, "z": point.z, "r": _plot_turn, "paddy": paddy})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	_spawn_extra_plot(p, r.data.entry)
+	p.float_pop(point + Vector3(0, 1.0, 0), "rice" if paddy else "seed_bag", "+1")
+	_land_boards(p)
+	if not FarmLandRules.can_place_more(game, paddy) or game.coins < FarmLandRules.price(game, paddy).x:
+		empty_hands()
+
+
+## The extra plots of the save, put on the farm once (after the layout's own pieces: their keys never move).
+func _restore_extra_plots(p: PlaceBase) -> void:
+	if p.has_meta(&"extras_restored"):
+		return
+	p.set_meta(&"extras_restored", true)
+	for e: Variant in game.extra_plots:
+		_spawn_extra_plot(p, e)
+
+
+func _spawn_extra_plot(p: PlaceBase, e: Dictionary) -> void:
+	var paddy: bool = bool(e.get("paddy", false))
+	var model: PackedScene = _plot_model(p, paddy)
+	if model == null:
+		return
+	var piece := PlacePiece.new()
+	piece.model = model
+	piece.kind = PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD
+	piece.position = Vector3(float(e.x), 0, float(e.z))
+	piece.yaw_degrees = float(e.get("r", 0.0))
+	piece.set_meta(&"extra", true)
+	p.layout.pieces.append(piece)
+	var at: Transform3D = piece.transform()
+	if p.terrain != null:
+		at.origin.y = p.terrain.height(at.origin.x, at.origin.z)
+	p._place_scene(model, at, "Piece")
+	p.piece_nodes.append(p.get_child(p.get_child_count() - 1) as Node3D)
+	if p.clears_grass:
+		p.clear_grass_under(p.piece_nodes[-1])

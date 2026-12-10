@@ -189,6 +189,12 @@ msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる
 msgid "A market fair: more customers come"
 msgstr "市の縁日：お客さんが増えます"
 
+msgid "A new plot, anywhere on the farm"
+msgstr "新しい畑を農場のどこにでも"
+
+msgid "A new rice paddy, anywhere on the farm"
+msgstr "新しい田んぼを農場のどこにでも"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
 
@@ -621,6 +627,9 @@ msgstr "提灯"
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に描かれた品物が蔵から使われます。"
 
+msgid "Choose where (R turns it)"
+msgstr "場所を選ぶ（Rで回転）"
+
 msgid "Claim"
 msgstr "受け取る"
 
@@ -650,6 +659,9 @@ msgstr "地図の区画をクリックして買う"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "動物をクリックするとエサやりや収穫ができます。小屋をクリックすると全員まとめてできます。"
+
+msgid "Click free grass to place it · R turns it · right-click to stop"
+msgstr "空いた草地をクリックして置く・Rで回転・右クリックでやめる"
 
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
@@ -1982,6 +1994,9 @@ msgstr "まだ会っていない"
 
 msgid "Not possible right now."
 msgstr "今はできません。"
+
+msgid "Not there: choose free grass, away from water and buildings."
+msgstr "そこには置けません：水や建物から離れた空いた草地を選んでください。"
 
 msgid "Not today"
 msgstr "今日はやめておく"

@@ -33,7 +33,7 @@ func _ready() -> void:
 	if layout != null:
 		var r: Rect2 = layout.street
 		ground_material.set_shader_parameter(&"street", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
-		ground_material.set_shader_parameter(&"plaza", Vector4(-1.5, -4.6, 3.2, 1.6))  # (the yard by the farmhouse)
+		ground_material.set_shader_parameter(&"plaza", Vector4(9999.0, 9999.0, 0.01, 0.01))  # (D252: no earth yard: grass everywhere)
 	for node: Node in find_children("WaterWheel", "", true, false):
 		_wheels.append(node as Node3D)
 	menu = PlaceMenu.new()

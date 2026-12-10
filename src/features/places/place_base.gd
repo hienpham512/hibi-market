@@ -318,6 +318,11 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 		model.set_meta(&"own_sign", true)
 	add_child(model)
 	model.transform = at
+	if self is FarmBase:  # (D252: taken off before the parts are merged, else the merge keeps them: grass up to the walls)
+		for n: Node in model.find_children("Yard*", "", true, false) + model.find_children("EdgeStone*", "", true, false) \
+				+ model.find_children("BannerPole*", "", true, false):
+			n.get_parent().remove_child(n)
+			n.free()
 	RealGreenery.swap(model)  # (D202: its flat greenery made real)
 	decks_changed()  # (D211: a new bridge or pier to walk on)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
@@ -698,6 +703,18 @@ func walk_height(x: float, z: float) -> float:
 	var cell := Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL))
 	var deck: Variant = _decks.get(cell)
 	return maxf(ground, float(deck)) if deck != null else ground
+
+
+## D211, D252: whether the straight way from a to b (x, z) crosses water with no bridge or pier deck over it.
+func crosses_water(a: Vector2, b: Vector2) -> bool:
+	if terrain == null:
+		return false
+	var steps: int = maxi(1, ceili(a.distance_to(b) / 0.5))
+	for i: int in steps + 1:
+		var p: Vector2 = a.lerp(b, float(i) / float(steps))
+		if walk_height(p.x, p.y) < LookDev.WATER_LEVEL + 0.02:
+			return true
+	return false
 
 
 ## Something was placed or removed: the decks are gathered again when next asked.
