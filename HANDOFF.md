@@ -1,3 +1,22 @@
+> **10 Dec, overnight (D154–D186+; the owner asleep: "keep redrawing everything left, realistic and detailed, every
+> piece its own size and state, care about shape, curve and real colour, don't worry about triangles, animate where
+> it helps; clear water with life in the market and farm; Hibi Town's farm functions; fewer buttons; a Hibi Town-like
+> store with quantity; the game's own button layout everywhere; then the characters"):** on `feature/d123-factories`.
+> Nothing merged or pushed. Rules learned are in memory (`realistic-style-rules`).
+> - **Done so far:**
+>   - The realistic style: trees leaf by leaf (D161–D164), 100 % grass lawn with blades, flowers and mushrooms
+>     (D165–D168), the hedge and flower bushes (D169), every crop rebuilt after the real plant (D170–D178), real
+>     detail textures and thatch on every building (D179–D180).
+>   - The fish pond: clear water, koi, lotus at every stage, weeds, waves and glints (D181–D184).
+>   - Tilled vs untilled plots (D185).
+>   - Clear water with koi, lotus, weeds and ducks in the rivers and lakes (D186).
+> - **Still to do (in order):** fewer buttons on screen; the store like Hibi Town's (modal, details, quantity); the
+>   game's own button layout everywhere; buying more plots and planting trees anywhere checked; the workshops redrawn
+>   with working animations; animals and props redrawn; the market's buildings and stalls detailed; then the
+>   characters (one head size, faces).
+> - Screenshots are local only (`docs/screenshots/` is ignored). Focused captures: `--soft-farm-demo=<dir> --pond |
+>   --water | --house | --trees | --kit | --factories`.
+
 > **9 Dec, late (D138–D153; the owner's art references, all mood only in `art_source/ref/mood/d142/`, not
 > committed):** on `feature/d123-factories`. Nothing merged or pushed.
 > - **Crops (D138–D141, D144, D146, D149–D153):** 3D plants (`tools/blender/crop_plants.py`, one mesh a plant, light
