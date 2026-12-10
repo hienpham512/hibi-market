@@ -1600,6 +1600,27 @@ def small_tile_roof(rnd, w, ridge_z, half, slope, tiles, ridge_r=0.08):
     do.ecyl("TileRoof", ridge_r, w + 0.05, (0, 0, ridge_z + 0.03), tiles[0], verts=8, rot=(0, math.pi / 2, 0))
 
 
+def tatefuda_rent_a():
+    """D216: a tatefuda (a notice board on a stake) standing on land the player can rent: a weathered post, a pale
+    cypress board (blank: the game writes 貸地 and the price on it), a little tiled roof, a stone at its foot and a red
+    tasselled cord. Front: -Y."""
+    k.reset()
+    rnd = random.Random(481)
+    wood = shades("PostSign", WOOD_OLD, rnd, 3, 0.05)
+    plank("PostSign", (0.1, 0.1, 1.75), (0, 0.04, 0.85), wood, rnd)
+    board = k.mat("PlankSignBoard", (0.86, 0.78, 0.62))
+    do.ebox("PlankSignBoard", (0.86, 0.035, 0.56), (0, -0.03, 1.3), board, bevel=0.012)
+    for z in (1.02, 1.58):
+        plank("BeamSign", (0.94, 0.05, 0.045), (0, -0.04, z), wood, rnd)
+    tiles = shades("TileRoof", TILE, rnd, 3, 0.04)
+    small_tile_roof(rnd, 1.04, 1.78, 0.2, 0.5, tiles, ridge_r=0.04)
+    rock("StoneFoot", (0.36, 0.3, 0.16), (0.12, 0.1, 0), k.mat("StoneFoot", STONES), rnd, sink=0.35, yaw=0.4)
+    cord = k.mat("RopeCordRed", (0.72, 0.16, 0.12))
+    st.tube("RopeCordRed", [(-0.4, -0.06, 1.56), (-0.44, -0.07, 1.3), (-0.42, -0.07, 1.16)], [0.008, 0.008, 0.008], cord, ring=4, per=2)
+    do.ecyl("RopeTassel", 0.02, 0.09, (-0.42, -0.07, 1.1), cord, verts=8)
+    return finish("tatefuda_rent_a")
+
+
 def farm_kura_storehouse():
     """A kura storehouse: a footing of stones one by one, thick white plaster walls, namako tiles (grey squares with
     raised white joints) round the base, a tiled gable roof, a heavy door with iron studs under a little tiled roof, a
@@ -1991,7 +2012,7 @@ def finish(name, vertex_colours=False):
     return name
 
 
-PROPS = {f.__name__: f for f in (fence_wood_short_a, farm_hay_bale, farm_trough, farm_firewood, farm_hazakake, farm_scarecrow, farm_well,
+PROPS = {f.__name__: f for f in (tatefuda_rent_a, fence_wood_short_a, farm_hay_bale, farm_trough, farm_firewood, farm_hazakake, farm_scarecrow, farm_well,
                                   farm_signpost, farm_debris_a, farm_hokora,
                                   nature_rocks_a, border_stones_a, stepping_stones_a, farm_terrace_wall_a, farm_paddy_a,
                                   orchard_plot_a, nature_tea_row_a, duck_a, weed_clump_a, weed_clump_b, planter_wood_a,

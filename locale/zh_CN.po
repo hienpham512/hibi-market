@@ -831,6 +831,12 @@ msgstr "每升一级都会解锁新作物、商店和装饰。"
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "每片水域都会在农场开放钓点（香鱼；蚬与鲤鱼；海苔与鲷鱼），在市集开放河的栈桥与船摊，以及海的港口与商船。"
 
+msgid "East hill"
+msgstr "东丘"
+
+msgid "East town"
+msgstr "东町"
+
 msgid "Edging stones"
 msgstr "路缘石"
 
@@ -1461,8 +1467,14 @@ msgstr "急须"
 msgid "Lady Byakko"
 msgstr "白狐夫人"
 
+msgid "Lakeside, north"
+msgstr "湖畔（北）"
+
 msgid "Land"
 msgstr "土地"
+
+msgid "Land for rent"
+msgstr "土地出租"
 
 msgid "Language"
 msgstr "语言"
@@ -2067,6 +2079,9 @@ msgstr "柿子树"
 msgid "Persimmons"
 msgstr "柿子"
 
+msgid "Pharmacy"
+msgstr "药铺"
+
 msgid "Photo"
 msgstr "拍照"
 
@@ -2246,6 +2261,9 @@ msgstr "悠闲订单（时间加倍）"
 
 msgid "Ren"
 msgstr "莲"
+
+msgid "Rent this land"
+msgstr "租下这块地"
 
 msgid "Requests and orders"
 msgstr "请求与订单"
@@ -2745,11 +2763,17 @@ msgstr "焙茶坊"
 msgid "Tea stall"
 msgstr "茶摊"
 
+msgid "Temple hill"
+msgstr "寺丘"
+
 msgid "Ten customers met"
 msgstr "结识十位客人"
 
 msgid "Ten thousand coins"
 msgstr "一万钱"
+
+msgid "Terakoya school"
+msgstr "寺子屋学堂"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
@@ -2777,6 +2801,9 @@ msgstr "狗狗"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "集市奖品：%s（已存放在建造模式中）。"
+
+msgid "The far bank"
+msgstr "对岸"
 
 msgid "The first stall"
 msgstr "第一家铺子"
@@ -2834,6 +2861,9 @@ msgstr "旧路"
 
 msgid "The old temple"
 msgstr "旧寺庙"
+
+msgid "The port"
+msgstr "港口"
 
 msgid "The queue is full"
 msgstr "队列已满"

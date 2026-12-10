@@ -203,7 +203,9 @@ def greenery():
             if math.dist((x, z), (ax + t * dx, az + t * dz)) < 2.0:
                 return True
         return False
-    trees = ["tree_small_round_a", "tree_maple_a", "tree_persimmon_a", "tree_plum_a", "tree_pine_a", "tree_ginkgo_a", "tree_sakura_a"]
+    # D216 (the owner: "the farm's default trees can't be fruit trees: those are planted by the player"): the
+    # persimmon and plum places hold a ginkgo and a pine instead (same list length: the same layout)
+    trees = ["tree_small_round_a", "tree_maple_a", "tree_ginkgo_a", "tree_pine_a", "tree_pine_a", "tree_ginkgo_a", "tree_sakura_a"]
     bushes = ["azalea_bush_a", "hydrangea_bush_a", "hedge_box_a", "azalea_bush_a", "hydrangea_bush_a"]
     out = []
     x0, z0, w, d = FLAT

@@ -831,6 +831,12 @@ msgstr "Cada nivel nuevo abre cultivos, tiendas y decoraciones nuevas."
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Cada agua abre su lugar de pesca en la granja (ayu; almejas y carpa; nori y besugo) y, en el mercado, los muelles y puestos-barca del río, el puerto y el barco mercante del mar."
 
+msgid "East hill"
+msgstr "Colina este"
+
+msgid "East town"
+msgstr "Barrio este"
+
 msgid "Edging stones"
 msgstr "Piedras de borde"
 
@@ -1461,8 +1467,14 @@ msgstr "Kyūsu"
 msgid "Lady Byakko"
 msgstr "Dama Byakko"
 
+msgid "Lakeside, north"
+msgstr "Orilla del lago, norte"
+
 msgid "Land"
 msgstr "Terreno"
+
+msgid "Land for rent"
+msgstr "Terreno en alquiler"
 
 msgid "Language"
 msgstr "Idioma"
@@ -2067,6 +2079,9 @@ msgstr "Caqui"
 msgid "Persimmons"
 msgstr "Caquis"
 
+msgid "Pharmacy"
+msgstr "Botica"
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -2246,6 +2261,9 @@ msgstr "Pedidos relajados (el doble de tiempo)"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rent this land"
+msgstr "Alquilar este terreno"
 
 msgid "Requests and orders"
 msgstr "Peticiones y pedidos"
@@ -2745,11 +2763,17 @@ msgstr "Tostador de té"
 msgid "Tea stall"
 msgstr "Puesto de té"
 
+msgid "Temple hill"
+msgstr "Colina del templo"
+
 msgid "Ten customers met"
 msgstr "Diez clientes"
 
 msgid "Ten thousand coins"
 msgstr "Diez mil monedas"
+
+msgid "Terakoya school"
+msgstr "Escuela terakoya"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Esa tienda tiene todos los vendedores que caben: mejórala para más."
@@ -2777,6 +2801,9 @@ msgstr "El perro"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "El premio de la feria: %s (guardado en modo construcción)."
+
+msgid "The far bank"
+msgstr "La otra orilla"
 
 msgid "The first stall"
 msgstr "El primer puesto"
@@ -2834,6 +2861,9 @@ msgstr "El camino viejo"
 
 msgid "The old temple"
 msgstr "El templo viejo"
+
+msgid "The port"
+msgstr "El puerto"
 
 msgid "The queue is full"
 msgstr "La cola está llena"

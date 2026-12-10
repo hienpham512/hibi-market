@@ -359,6 +359,10 @@ func _apply_game() -> void:
 		layout.pieces[i].position = Vector3(float(v[0]), layout.pieces[i].position.y, float(v[1]))
 		layout.pieces[i].yaw_degrees = float(v[2])
 		layout.pieces[i].removed = bool(v[3]) if v.size() > 3 else false
+	if place_id == &"farm":  # (D216: the old orchard plots go; trees are planted anywhere now, D129. A plot with a tree keeps it)
+		for i: int in layout.pieces.size():
+			if layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and not game.orchard.has("orchard:%d" % i):
+				layout.pieces[i].removed = true
 	for a: Variant in e.added:
 		var d: Dictionary = a
 		var scene := load(String(d.model)) as PackedScene

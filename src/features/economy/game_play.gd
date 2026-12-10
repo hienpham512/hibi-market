@@ -844,6 +844,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
 		open_orders()
 		return
+	var market_here := p as MarketBase
+	if market_here != null and market_here.land_signs != null and point != Vector3.INF:  # (D216: a board on land to rent)
+		var plot: String = market_here.land_signs.sign_at(point)
+		if not plot.is_empty():
+			open_rent(market_here, plot)
+			return
 	var farm_here := p as FarmBase
 	if farm_here != null and farm_here.life != null and point != Vector3.INF and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		var pet_id: String = farm_here.life.pet_at(point)
@@ -1240,6 +1246,32 @@ func _claim_daily(index: int) -> void:
 
 
 # --- the animals, one by one (D97, Hibi Town's ranch) -------------------------------------------------------------------
+
+## D216: the window of a plot of land to rent (from its notice board): its name, its price or the level it opens at.
+func open_rent(m: MarketBase, plot: String) -> void:
+	var spec: Array = MarketGrid.PLOTS[plot]
+	var board := m.land_signs.signs.get(plot) as Node3D
+	if board == null:
+		return
+	hud.bubble.open(board.global_position + Vector3(0, 2.4, 0), m.camera, func(b: ActionBubble) -> void:
+		b.header("land", tr("Land for rent") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
+		var open_now: bool = game.level >= int(spec[2])
+		b.action("land", tr("Rent this land"), func() -> void:
+			hud.bubble.close()
+			_rent_land(m, plot),
+			open_now and game.coins >= int(spec[1]), (Money.t("%d銭") % int(spec[1])) if open_now else (tr("Level %d") % int(spec[2])), &"buy"))
+
+
+func _rent_land(m: MarketBase, plot: String) -> void:
+	var r: BackendResult = await ask(&"buy_plot", {"plot": plot})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	hud.toast(tr("New land! The market can grow here."))
+	if m.world != null:
+		m.world.sync()
+	m.land_signs.refresh()
+
 
 ## A coop or barn: its animals (hungry, eating, ready), Feed all, Collect all, one more animal, a bigger pen.
 func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:

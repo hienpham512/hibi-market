@@ -831,6 +831,12 @@ msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang t
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Mỗi vùng nước mở một chỗ câu ở trang trại (cá ayu; nghêu và cá chép; rong nori và cá tráp) và ở chợ là bến và quầy thuyền của sông, cảng và tàu buôn của biển."
 
+msgid "East hill"
+msgstr "Đồi phía đông"
+
+msgid "East town"
+msgstr "Phố phía đông"
+
 msgid "Edging stones"
 msgstr "Đá viền"
 
@@ -1461,8 +1467,14 @@ msgstr "Kyūsu"
 msgid "Lady Byakko"
 msgstr "Bạch Hồ phu nhân"
 
+msgid "Lakeside, north"
+msgstr "Bờ hồ, phía bắc"
+
 msgid "Land"
 msgstr "Đất"
+
+msgid "Land for rent"
+msgstr "Đất cho thuê"
 
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -2067,6 +2079,9 @@ msgstr "Cây hồng"
 msgid "Persimmons"
 msgstr "Hồng"
 
+msgid "Pharmacy"
+msgstr "Tiệm thuốc"
+
 msgid "Photo"
 msgstr "Ảnh"
 
@@ -2246,6 +2261,9 @@ msgstr "Đơn thong thả (gấp đôi thời gian)"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rent this land"
+msgstr "Thuê mảnh đất này"
 
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
@@ -2745,11 +2763,17 @@ msgstr "Xưởng sao trà"
 msgid "Tea stall"
 msgstr "Sạp trà"
 
+msgid "Temple hill"
+msgstr "Đồi chùa"
+
 msgid "Ten customers met"
 msgstr "Gặp mười vị khách"
 
 msgid "Ten thousand coins"
 msgstr "Mười nghìn xu"
+
+msgid "Terakoya school"
+msgstr "Trường terakoya"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
@@ -2777,6 +2801,9 @@ msgstr "Chó"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
+
+msgid "The far bank"
+msgstr "Bờ bên kia"
 
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"
@@ -2834,6 +2861,9 @@ msgstr "Con đường cũ"
 
 msgid "The old temple"
 msgstr "Ngôi chùa cũ"
+
+msgid "The port"
+msgstr "Bến cảng"
 
 msgid "The queue is full"
 msgstr "Hàng chờ đã đầy"

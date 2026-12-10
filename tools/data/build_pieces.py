@@ -76,6 +76,9 @@ P = [
     ("inn", "Ryokan inn", "SERVICE", (5, 5), [W + "town_ryokan.glb"], 600, 6, [LAND], dict(needs_path=True, town="ryokan", icon="town_ryokan")),
     ("bathhouse", "Bathhouse", "SERVICE", (4, 6), [W + "town_sento.glb"], 500, 8, [LAND], dict(needs_path=True, town="sento", icon="town_sento")),
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
+    # D216 (the owner: "more default buildings in the market: a pharmacy for the doctor, a school…")
+    ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service")),
+    ("school", "Terakoya school", "SERVICE", (5, 5), [W + "town_terakoya.glb"], 550, 5, [LAND], dict(needs_path=True, atmosphere=6, icon="category_service")),
     # the story's ruins and the old road (placed by the game, never moved)
     ("ruin_gate", "The old market gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
     ("ruin_pier", "The broken pier", "RUIN", (1, 4), [W + "pier_straight_a.glb"], 0, 1, [SHORE, SHALLOW, DEEP], dict(on_water=True, icon="pier")),

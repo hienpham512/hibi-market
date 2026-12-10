@@ -49,6 +49,7 @@ func _ready() -> void:
 var water_life: WaterLife
 ## The market as the player built it (D75).
 var world: MarketWorld
+var land_signs: LandSigns
 const TERRAIN: String = "res://data/terrain/market_world.tres"
 const W: String = "res://assets/models/world/"
 ## The boats' routes on the water (x, z points; ping-pong unless loop): the ferry across the lake, fishing boats, the
@@ -120,6 +121,12 @@ func _build_place() -> Array[Vector3]:
 		world.market = self
 		world.game = game
 		add_child(world)
+		land_signs = LandSigns.new()  # (D216: a notice board on each plot of land to rent)
+		land_signs.name = "LandSigns"
+		land_signs.market = self
+		land_signs.game = game
+		add_child(land_signs)
+		land_signs.call_deferred(&"refresh")
 	return []
 
 

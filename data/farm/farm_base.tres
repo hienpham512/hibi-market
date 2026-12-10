@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlaceLayout" load_steps=337 format=3]
+[gd_resource type="Resource" script_class="PlaceLayout" load_steps=335 format=3]
 
 [ext_resource type="Script" path="res://src/features/places/place_layout.gd" id="s_layout"]
 [ext_resource type="Script" path="res://src/features/places/building_slot.gd" id="s_store"]
@@ -75,9 +75,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/world/farm_cosmos.glb" id="70_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/hedge_box_a.glb" id="71_m"]
 [ext_resource type="PackedScene" path="res://assets/models/world/azalea_bush_a.glb" id="72_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/tree_persimmon_a.glb" id="73_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/tree_plum_a.glb" id="74_m"]
-[ext_resource type="PackedScene" path="res://assets/models/world/farm_order_board.glb" id="75_m"]
+[ext_resource type="PackedScene" path="res://assets/models/world/farm_order_board.glb" id="73_m"]
 
 [sub_resource type="Resource" id="ws_sweets_kitchen"]
 script = ExtResource("s_store")
@@ -1277,7 +1275,7 @@ yaw_degrees = 229.1
 
 [sub_resource type="Resource" id="piece_152"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("57_m")
 kind = 0
 position = Vector3(-39.78, 0, -24.32)
 yaw_degrees = 337.6
@@ -1403,7 +1401,7 @@ yaw_degrees = 249.1
 
 [sub_resource type="Resource" id="piece_170"]
 script = ExtResource("s_piece")
-model = ExtResource("74_m")
+model = ExtResource("58_m")
 kind = 0
 position = Vector3(36.83, 0, -12.2)
 yaw_degrees = 226.8
@@ -1501,7 +1499,7 @@ yaw_degrees = 240.7
 
 [sub_resource type="Resource" id="piece_184"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("57_m")
 kind = 0
 position = Vector3(-5.11, 0, -1.39)
 yaw_degrees = 136.6
@@ -1522,14 +1520,14 @@ yaw_degrees = 136.6
 
 [sub_resource type="Resource" id="piece_187"]
 script = ExtResource("s_piece")
-model = ExtResource("74_m")
+model = ExtResource("58_m")
 kind = 0
 position = Vector3(34.98, 0, -2.48)
 yaw_degrees = 132.1
 
 [sub_resource type="Resource" id="piece_188"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("57_m")
 kind = 0
 position = Vector3(-39.51, 0, 0.43)
 yaw_degrees = 167.7
@@ -1599,7 +1597,7 @@ yaw_degrees = 171.4
 
 [sub_resource type="Resource" id="piece_198"]
 script = ExtResource("s_piece")
-model = ExtResource("74_m")
+model = ExtResource("58_m")
 kind = 0
 position = Vector3(-38.85, 0, 4.0)
 yaw_degrees = 13.1
@@ -1641,7 +1639,7 @@ yaw_degrees = 276.3
 
 [sub_resource type="Resource" id="piece_204"]
 script = ExtResource("s_piece")
-model = ExtResource("74_m")
+model = ExtResource("58_m")
 kind = 0
 position = Vector3(-32.17, 0, 6.16)
 yaw_degrees = 150.8
@@ -1662,7 +1660,7 @@ yaw_degrees = 277.1
 
 [sub_resource type="Resource" id="piece_207"]
 script = ExtResource("s_piece")
-model = ExtResource("74_m")
+model = ExtResource("58_m")
 kind = 0
 position = Vector3(33.75, 0, 8.35)
 yaw_degrees = 27.2
@@ -1725,7 +1723,7 @@ yaw_degrees = 221.1
 
 [sub_resource type="Resource" id="piece_216"]
 script = ExtResource("s_piece")
-model = ExtResource("73_m")
+model = ExtResource("57_m")
 kind = 0
 position = Vector3(30.27, 0, 24.4)
 yaw_degrees = 289.8
@@ -1746,7 +1744,7 @@ yaw_degrees = 201.7
 
 [sub_resource type="Resource" id="piece_219"]
 script = ExtResource("s_piece")
-model = ExtResource("75_m")
+model = ExtResource("73_m")
 kind = 0
 position = Vector3(-4.4, 0, -11.6)
 yaw_degrees = 0.0

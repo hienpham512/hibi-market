@@ -831,6 +831,12 @@ msgstr "Каждый новый уровень открывает новые к�
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Каждая вода открывает место для рыбалки на ферме (аю; моллюски и карп; нори и морской лещ), а на рынке — причалы и лодки-лавки реки, порт и торговое судно моря."
 
+msgid "East hill"
+msgstr "Восточный холм"
+
+msgid "East town"
+msgstr "Восточный квартал"
+
 msgid "Edging stones"
 msgstr "Бордюрные камни"
 
@@ -1461,8 +1467,14 @@ msgstr "Кюсу"
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
 
+msgid "Lakeside, north"
+msgstr "Берег озера, север"
+
 msgid "Land"
 msgstr "Земля"
+
+msgid "Land for rent"
+msgstr "Земля в аренду"
 
 msgid "Language"
 msgstr "Язык"
@@ -2067,6 +2079,9 @@ msgstr "Хурма"
 msgid "Persimmons"
 msgstr "Хурма"
 
+msgid "Pharmacy"
+msgstr "Аптека"
+
 msgid "Photo"
 msgstr "Фото"
 
@@ -2246,6 +2261,9 @@ msgstr "Спокойные заказы (вдвое больше времени)
 
 msgid "Ren"
 msgstr "Рэн"
+
+msgid "Rent this land"
+msgstr "Арендовать эту землю"
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
@@ -2745,11 +2763,17 @@ msgstr "Обжарка чая"
 msgid "Tea stall"
 msgstr "Чайный прилавок"
 
+msgid "Temple hill"
+msgstr "Храмовый холм"
+
 msgid "Ten customers met"
 msgstr "Десять гостей"
 
 msgid "Ten thousand coins"
 msgstr "Десять тысяч монет"
+
+msgid "Terakoya school"
+msgstr "Школа тэракоя"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
@@ -2777,6 +2801,9 @@ msgstr "Собака"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Приз ярмарки: %s (убран, в режиме стройки)."
+
+msgid "The far bank"
+msgstr "Дальний берег"
 
 msgid "The first stall"
 msgstr "Первая лавка"
@@ -2834,6 +2861,9 @@ msgstr "Старая дорога"
 
 msgid "The old temple"
 msgstr "Старый храм"
+
+msgid "The port"
+msgstr "Порт"
 
 msgid "The queue is full"
 msgstr "Очередь заполнена"

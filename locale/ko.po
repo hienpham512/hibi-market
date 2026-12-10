@@ -831,6 +831,12 @@ msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "물가를 열면 농장에 낚시터가 생기고 (은어, 재첩과 잉어, 김과 도미), 시장에서는 강의 부두와 배 노점, 바다의 항구와 상선을 쓸 수 있어요."
 
+msgid "East hill"
+msgstr "동쪽 언덕"
+
+msgid "East town"
+msgstr "동쪽 마을"
+
 msgid "Edging stones"
 msgstr "경계석"
 
@@ -1461,8 +1467,14 @@ msgstr "큐스"
 msgid "Lady Byakko"
 msgstr "뱌코 님"
 
+msgid "Lakeside, north"
+msgstr "호숫가 (북쪽)"
+
 msgid "Land"
 msgstr "토지"
+
+msgid "Land for rent"
+msgstr "임대 토지"
 
 msgid "Language"
 msgstr "언어"
@@ -2067,6 +2079,9 @@ msgstr "감나무"
 msgid "Persimmons"
 msgstr "감"
 
+msgid "Pharmacy"
+msgstr "약방"
+
 msgid "Photo"
 msgstr "사진"
 
@@ -2246,6 +2261,9 @@ msgstr "여유로운 주문 (시간 2배)"
 
 msgid "Ren"
 msgstr "렌"
+
+msgid "Rent this land"
+msgstr "이 땅을 빌리기"
 
 msgid "Requests and orders"
 msgstr "부탁과 주문"
@@ -2745,11 +2763,17 @@ msgstr "차 볶는 공방"
 msgid "Tea stall"
 msgstr "찻집 노점"
 
+msgid "Temple hill"
+msgstr "절 언덕"
+
 msgid "Ten customers met"
 msgstr "손님 10명"
 
 msgid "Ten thousand coins"
 msgstr "만 전"
+
+msgid "Terakoya school"
+msgstr "데라코야 서당"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
@@ -2777,6 +2801,9 @@ msgstr "강아지"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "장터 상품: %s (건설 모드에 보관)."
+
+msgid "The far bank"
+msgstr "건너편 강가"
 
 msgid "The first stall"
 msgstr "첫 번째 가게"
@@ -2834,6 +2861,9 @@ msgstr "옛길"
 
 msgid "The old temple"
 msgstr "옛 절"
+
+msgid "The port"
+msgstr "항구"
 
 msgid "The queue is full"
 msgstr "대기열이 가득 찼어요"

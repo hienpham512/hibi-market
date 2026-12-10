@@ -69,6 +69,10 @@ func _ready() -> void:
 		_seed_town()
 		game.town_seeded = true
 		rebuild_all()
+	if game.town_extras < TOWN_EXTRAS:  # (D216: what the town gained later, added once to every game where there is room)
+		_seed_extras()
+		game.town_extras = TOWN_EXTRAS
+		rebuild_all()
 
 
 # --- the whole market ------------------------------------------------------------------------------------------------
@@ -326,12 +330,38 @@ func _seed_town() -> void:
 	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
 			["decor_willow", Vector2i(24, 31)], ["decor_willow", Vector2i(26, 42)], ["decor_keyaki", Vector2i(13, 33)],
 			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
-			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_plum_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
+			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_small_round_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
 			["decor_lantern_post", Vector2i(20, 30)], ["decor_lantern_post", Vector2i(22, 41)], ["decor_lantern_post", Vector2i(20, 45)],
 			["decor_toro", Vector2i(25, 37)], ["decor_toro", Vector2i(17, 45)], ["decor_bench_wood", Vector2i(25, 40)],
 			["decor_bench_felt", Vector2i(22, 37)], ["decor_flowerbed_a", Vector2i(20, 38)], ["decor_flowerbed_b", Vector2i(22, 43)],
 			["decor_well", Vector2i(18, 38)], ["decor_stone_lantern_small_a", Vector2i(22, 27)], ["decor_hydrangea_bush_a", Vector2i(20, 47)],
 			["decor_rocks", Vector2i(26, 33)], ["decor_nobori_banner_a", Vector2i(20, 27)]]:
+		_seed_near(String(entry[0]), entry[1], 4)
+	grid.owned = owned_before
+
+
+## D216 (the owner: "add more default decorations and buildings to the market, like a pharmacy for the doctor, a
+## school… make it beautiful"): the terakoya school on the open ground by the dirt lane, the pharmacy (kusuriya) beside
+## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
+## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
+## (never on what the player built); what doesn't fit is left out.
+const TOWN_EXTRAS: int = 1
+
+
+func _seed_extras() -> void:
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)
+	_seed_near("pharmacy", Vector2i(24, 23), 4)  # (beside the town hall, on the main street's head)
+	for entry: Array in [["decor_lantern_post", Vector2i(23, 34)], ["decor_lantern_post", Vector2i(28, 34)],
+			["decor_bench_shogi_red_a", Vector2i(22, 31)], ["decor_wind_chime_stand_a", Vector2i(23, 32)],
+			["decor_planter_wood_a", Vector2i(20, 33)], ["decor_pot_cluster_a", Vector2i(20, 29)],
+			["decor_nobori_banner_b", Vector2i(22, 26)], ["decor_nobori_banner_c", Vector2i(20, 35)],
+			["decor_stone_lantern_tall_a", Vector2i(21, 38)], ["decor_tsukubai_a", Vector2i(25, 41)],
+			["decor_jizo_statue_a", Vector2i(18, 47)], ["decor_azalea_bush_a", Vector2i(23, 39)],
+			["decor_hydrangea_bush_a", Vector2i(19, 36)], ["decor_sakura", Vector2i(29, 36)], ["decor_tree_maple_a", Vector2i(30, 31)],
+			["decor_pot_plant_a", Vector2i(24, 38)], ["decor_bench_stone_a", Vector2i(19, 43)], ["decor_daruma_stand_a", Vector2i(22, 45)],
+			["decor_lantern_string_a", Vector2i(21, 41)], ["decor_flowerbed_b", Vector2i(27, 30)]]:
 		_seed_near(String(entry[0]), entry[1], 4)
 	grid.owned = owned_before
 

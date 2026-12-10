@@ -2871,6 +2871,145 @@ def _alias(fn, new_id):
     return f
 
 
+def town_kusuriya():
+    """D216: a pharmacy (kusuriya), the town doctor's medicine shop, 6 x 5: an open front under a deep tiled street
+    roof, a wall of a hundred little herb drawers (hyakumi-dansu) behind the counter with brass pulls, a big gilded
+    gourd hanging from the eave (the medicine sellers' sign: its signature), a green noren, a stone grinding mortar
+    (yagen) and ceramic jars on the counter, flat baskets of drying herbs on a rack outside, a lantern each side."""
+    k.reset()
+    kt = TKit(341)
+    w, d = 6.0, 5.0
+    top = wo.shop_box(kt, w, d, 2.35)
+    hw, hd = w / 2 - 0.06, d / 2 - 0.06
+    ridge = street_roof(kt, w + 0.5, d, top + 0.02, 1.5, eave=0.75, gx=w / 2 - 0.05)
+    k.box("Fascia", (w + 0.04, 0.12, 0.16), (0, -hd, top + 0.06), kt.dark, bevel=0.02, segments=1)
+    # the wall of herb drawers behind the counter
+    cab = k.mat("WoodCabinet", (0.50, 0.32, 0.20), grain=True)
+    brass = k.mat("Brass", (0.82, 0.64, 0.30))
+    k.box("CabinetBody", (4.6, 0.5, 2.0), (0, hd - 0.4, 0.19 + 1.0), cab, bevel=0.02, segments=1)
+    for row in range(8):
+        for col in range(12):
+            x = -2.2 + col * 0.4
+            z = 0.36 + row * 0.24
+            k.box("Drawer", (0.36, 0.03, 0.2), (x, hd - 0.66, z), kt.rnd.choice(kt.planks), bevel=0.008, segments=1)
+            k.cyl("DrawerPull", 0.018, 0.03, (x, hd - 0.69, z), brass, verts=6, rot=(math.pi / 2, 0, 0))
+            if kt.rnd.random() < 0.3:
+                k.box("DrawerLabel", (0.14, 0.005, 0.07), (x, hd - 0.685, z + 0.05), kt.paper_white, bevel=0)
+    # the counter, the mortar, jars, paper packets, scales
+    k.box("Counter", (4.2, 0.7, 0.85), (0, -0.4, 0.19 + 0.425), kt.dark, bevel=0.03, segments=2)
+    k.box("CounterTop", (4.4, 0.8, 0.06), (0, -0.4, 1.07), kt.light, bevel=0.015, segments=1)
+    stone = k.mat("StoneMortar", (0.58, 0.56, 0.52))
+    k.box("YagenBoat", (0.6, 0.18, 0.14), (-1.2, -0.45, 1.17), stone, bevel=0.04, segments=2)
+    k.cyl("YagenWheel", 0.11, 0.03, (-1.2, -0.45, 1.3), kt.iron, verts=14, rot=(0, math.pi / 2, 0))
+    k.cyl("YagenAxle", 0.012, 0.4, (-1.2, -0.45, 1.3), kt.wood, verts=6, rot=(0, math.pi / 2, 0))
+    jars = [k.mat("JarGlaze0", (0.30, 0.42, 0.36)), k.mat("JarGlaze1", (0.62, 0.48, 0.34)), k.mat("JarGlaze2", (0.88, 0.86, 0.80))]
+    for i, x in enumerate((0.2, 0.55, 0.9, 1.25)):
+        r = kt.rnd.uniform(0.09, 0.13)
+        k.lathe("HerbJar", [(0, 0), (r, 0), (r * 1.15, r * 1.2), (r * 0.6, r * 2.0), (r * 0.65, r * 2.2), (0, r * 2.2)], (x, -0.4, 1.1), jars[i % 3], verts=12)
+        k.cyl("JarLid", r * 0.7, 0.04, (x, -0.4, 1.1 + r * 2.2 + 0.02), kt.wood, verts=10)
+    for i in range(5):
+        k.box("PaperPacket", (0.12, 0.09, 0.03), (1.6 + (i % 3) * 0.14, -0.55 + (i // 3) * 0.12, 1.12), kt.paper_white, bevel=0.005, rot=(0, 0, kt.rnd.uniform(-0.3, 0.3)))
+    k.cyl("ScaleBeam", 0.01, 0.6, (-0.4, -0.35, 1.5), brass, verts=6, rot=(0, math.pi / 2, 0))
+    k.cyl("ScalePost", 0.015, 0.4, (-0.4, -0.35, 1.3), kt.dark, verts=6)
+    for sx in (-1, 1):
+        k.cyl("ScalePan", 0.08, 0.015, (-0.4 + sx * 0.28, -0.35, 1.36), brass, verts=10)
+    # the gourd sign (hyotan) hanging from the eave: two bulbs, a waist cord, gold leaf
+    gold = k.mat("GourdGold", (0.92, 0.70, 0.26))
+    gx, gy = 1.9, -hd - 0.5
+    k.box("GourdArm", (0.08, 0.9, 0.08), (gx, -hd - 0.15, top + 0.25), kt.charred, bevel=0.01, segments=1)
+    k.cyl("GourdCord", 0.012, 0.3, (gx, gy, top + 0.08), kt.rope, verts=4)
+    k.blob("GourdTop", (0.26, 0.26, 0.28), (gx, gy, top - 0.26), gold, subdiv=2)
+    k.cyl("GourdWaist", 0.12, 0.08, (gx, gy, top - 0.48), k.mat("RopeRed", (0.72, 0.16, 0.12)), verts=12)
+    k.blob("GourdBottom", (0.38, 0.38, 0.4), (gx, gy, top - 0.82), gold, subdiv=2)
+    k.box("GourdPlate", (0.22, 0.02, 0.26), (gx, gy - 0.2, top - 0.84), kt.dark, bevel=0.01, segments=1)
+    wo.noren(kt, (-1.2, -hd - 0.08, top - 0.05), 2.2, 0.95, "noren_green")
+    # a rack of flat baskets with drying herbs beside the front
+    herbs = [k.mat("HerbDry0", (0.52, 0.60, 0.34)), k.mat("HerbDry1", (0.70, 0.56, 0.30)), k.mat("HerbDry2", (0.62, 0.30, 0.22))]
+    rx = -hw - 0.55
+    for sy in (-1, 1):
+        k.box("RackLeg", (0.06, 0.06, 1.1), (rx, -hd + 0.4 + sy * 0.5, 0.55), kt.dark, bevel=0.01, segments=1)
+    for i, z in enumerate((0.4, 0.75, 1.08)):
+        k.cyl("HerbBasket", 0.42, 0.05, (rx, -hd + 0.4, z), kt.basket, verts=16)
+        for j in range(9):
+            a = kt.rnd.uniform(0, math.tau)
+            rr = kt.rnd.uniform(0, 0.3)
+            k.blob("HerbLeaf", (0.07, 0.05, 0.012), (rx + math.cos(a) * rr, -hd + 0.4 + math.sin(a) * rr, z + 0.035), herbs[(i + j) % 3], rot=(0, 0, a), subdiv=1)
+    for sx in (-1, 1):
+        wo.lantern(kt, "FrontLantern", (sx * (hw - 0.15), -hd - 0.25, top - 0.55), scale=0.9, paper=kt.paper_white, cord=0.3)
+    k.box("Bench", (1.2, 0.36, 0.06), (2.0, -hd - 0.9, 0.45), kt.light, bevel=0.015, segments=1)
+    for dx in (-0.5, 0.5):
+        k.box("BenchLeg", (0.06, 0.3, 0.42), (2.0 + dx, -hd - 0.9, 0.21), kt.dark, bevel=0.01, segments=1)
+    return "town_kusuriya"
+
+
+def town_terakoya():
+    """D216: the town school (terakoya), 8 x 5.5: a long low hall on a raised floor with a veranda (engawa) along the
+    front, its shoji slid open on low writing desks, an inkstone and brush on each; a hip-and-gable tiled roof; a
+    school bell hanging in a little frame by the steps (its signature) and a wooden signboard; a sandy yard edge with a
+    willow-pattern fence of stakes, a stone lantern."""
+    k.reset()
+    kt = TKit(342)
+    w, d = 8.0, 5.5
+    floor_z = 0.55
+    k.stone_band("Footing", (w + 0.2, d + 0.2, floor_z - 0.05), (0, 0, 0), kt.stones, kt.rnd, course=0.22)
+    k.box("FloorDeck", (w, d, 0.1), (0, 0, floor_z), kt.light, bevel=0.02, segments=1)
+    hw, hd = w / 2 - 0.08, d / 2 - 0.08
+    wall_top = floor_z + 2.2
+    wo.plank_wall(kt, "WallBack", -hw, hw, floor_z, wall_top, hd)
+    for sx in (-1, 1):
+        wo.plank_wall(kt, "WallSide", -hd + 0.9, hd, floor_z, wall_top, sx * hw, axis="Y")
+    front = -hd + 0.9
+    for x in [-hw + i * (2 * hw) / 4 for i in range(5)]:
+        wo.post(kt, x, front, floor_z, wall_top, size=0.14)
+        wo.post(kt, x, -hd, 0.0, wall_top - 0.1, size=0.12)
+    for i in range(4):  # shoji panels, slid half open
+        x0 = -hw + i * (2 * hw) / 4
+        wo.shoji(kt, "Shoji", x0 + 0.06, x0 + (2 * hw) / 8, floor_z + 0.05, wall_top - 0.3, front - 0.02, panels=2)
+    k.box("Lintel", (w, 0.14, 0.16), (0, front, wall_top - 0.22), kt.dark, bevel=0.02, segments=1)
+    k.box("Engawa", (w, 0.9, 0.08), (0, -hd + 0.45, floor_z - 0.02), kt.light, bevel=0.015, segments=1)
+    for x in [-hw + i * (2 * hw) / 6 for i in range(7)]:
+        k.box("EngawaLeg", (0.1, 0.1, floor_z), (x, -hd + 0.1, floor_z / 2), kt.dark, bevel=0.01, segments=1)
+    steps(kt, 1.4, -hd - 0.05, floor_z, 2)
+    # the desks inside, an inkstone and a brush on each, a teacher's desk at the back
+    for row in range(2):
+        for col in range(5):
+            x = -2.8 + col * 1.4
+            y = front + 0.9 + row * 1.2
+            k.box("Desk", (0.9, 0.4, 0.05), (x, y, floor_z + 0.34), kt.wood, bevel=0.012, segments=1)
+            for sx in (-1, 1):
+                k.box("DeskLeg", (0.05, 0.36, 0.3), (x + sx * 0.4, y, floor_z + 0.18), kt.dark, bevel=0.008, segments=1)
+            k.box("Inkstone", (0.12, 0.18, 0.03), (x + 0.3, y, floor_z + 0.38), kt.charred, bevel=0.01, segments=1)
+            k.box("Paper", (0.26, 0.34, 0.005), (x - 0.12, y, floor_z + 0.37), kt.paper_white, bevel=0)
+            k.cyl("Brush", 0.008, 0.22, (x + 0.12, y - 0.12, floor_z + 0.38), kt.bamboo, verts=5, rot=(0, math.pi / 2, 0.3))
+            k.box("Cushion", (0.4, 0.4, 0.06), (x, y - 0.4, floor_z + 0.08), kt.indigo, bevel=0.03, segments=2)
+    k.box("TeacherDesk", (1.4, 0.55, 0.06), (0, hd - 0.7, floor_z + 0.38), kt.dark, bevel=0.015, segments=1)
+    k.box("Scroll", (1.2, 0.02, 0.9), (0, hd - 0.12, floor_z + 1.3), kt.paper_white, bevel=0.005, segments=1)
+    for l in range(4):
+        k.box("Ink", (0.03, 0.005, 0.6), (-0.3 + l * 0.2, hd - 0.135, floor_z + 1.3), k.mat("Ink", (0.1, 0.08, 0.08)), bevel=0)
+    # the roof
+    irimoya(kt, "Roof", (w / 2 + 0.7, d / 2 + 0.7), (w / 2 - 1.0, d / 2 - 1.2), wall_top + 0.05, wall_top + 1.1, 1.0, kt.tile)
+    # the school bell in a little frame by the steps, a signboard
+    bx = 2.6
+    for sx in (-1, 1):
+        wo.post(kt, bx + sx * 0.4, -hd - 1.0, 0.0, 2.0, size=0.1)
+    k.box("BellBeam", (1.0, 0.12, 0.12), (bx, -hd - 1.0, 2.0), kt.charred, bevel=0.015, segments=1)
+    tiled_gable("BellRoof", 1.1, 0.6, 0.25, (bx, -hd - 1.0, 2.08), kt.tile, overhang=0.15, rnd=kt.rnd)
+    k.lathe("Bell", [(0, 0), (0.2, 0), (0.18, 0.05), (0.15, 0.32), (0.08, 0.4), (0, 0.42)], (bx, -hd - 1.0, 1.4), kt.bronze, verts=14)
+    k.cyl("BellRope", 0.012, 0.9, (bx + 0.05, -hd - 1.05, 0.95), kt.rope, verts=4)
+    k.box("SignPost", (0.1, 0.1, 1.9), (-2.8, -hd - 0.9, 0.95), kt.charred, bevel=0.01, segments=1)
+    k.box("SignBoard", (0.32, 0.05, 1.3), (-2.8, -hd - 0.96, 1.2), kt.light, bevel=0.01, segments=1)
+    for l in range(3):
+        k.box("Ink", (0.14, 0.006, 0.12), (-2.8, -hd - 0.99, 1.6 - l * 0.32), k.mat("Ink", (0.1, 0.08, 0.08)), bevel=0)
+    for x in [-hw + i * (2 * hw) / 13 for i in range(14)]:
+        if abs(x) < 1.0:
+            continue
+        k.box("Stake", (0.06, 0.06, 0.55), (x, -hd - 1.8, 0.27), kt.wood, bevel=0.01, rot=kt.lean(0.02), segments=1)
+    k.box("StakeRail", (w, 0.04, 0.04), (0, -hd - 1.82, 0.45), kt.dark, bevel=0, segments=1)
+    for sx in (-1, 1):
+        wo.lantern(kt, "EaveLantern", (sx * (hw - 0.3), -hd - 0.1, wall_top - 0.4), scale=0.85, paper=kt.paper_white, cord=0.3)
+    return "town_terakoya"
+
+
 OBJECTS = {f.__name__: f for f in (
     town_machiya_a, town_machiya_b, town_machiya_c, town_machiya_d,
     town_noodle_shop, town_izakaya, town_dango_shop, town_yatai_noodle, town_yatai_grill,
@@ -2883,7 +3022,7 @@ OBJECTS = {f.__name__: f for f in (
     town_dango_shop_lv1, _alias(town_dango_shop, "town_dango_shop_lv2"), town_dango_shop_lv3,
     store_umbrella_lv1, store_umbrella_lv3, store_charm_lv1, store_charm_lv3, store_lantern_lv1, store_lantern_lv3,
     store_fishmonger_lv1, store_fishmonger_lv3, store_tofu_lv1, store_tofu_lv3,
-    town_hall, temple_small_hall, shrine_inari)}
+    town_hall, temple_small_hall, shrine_inari, town_kusuriya, town_terakoya)}
 
 
 def build(name):

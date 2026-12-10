@@ -3041,3 +3041,36 @@ Done:
 - **Result at Medium:** the farm went from 52 to 83 fps, the market from 54 to 84 fps.
 - Running from the editor costs more: the editor draws its own 3D view at the same time. For the real feel, close
   the 3D scene tabs, or run the exported game.
+
+## D216 — Farm fence, no orchard plots or default fruit trees; land to rent on signboards; pharmacy, school, more town life (10 Dec)
+
+- **Orchard plots gone** (the owner: "remove this", pointing at the empty dirt circles): since D129 trees are planted
+  on any free grass, so the six orchard plots are hidden unless one already has a tree (that one stays with its tree).
+  The pieces stay in the layout, so saves are untouched.
+- **No fruit trees among the farm's default trees** (the owner: "they can be planted by the player"): the default
+  greenery's persimmons became ginkgos and its plums pines, in the same nine places. The market's seeded plum is a small
+  round tree in new games.
+- **The farm's fence** (the owner: "add fences around the farm to separate it from the outside"): a wooden fence round
+  the meadow at the foot of the hills, garden gates where the lane leaves at each end, and gaps where the stream runs
+  through. It is part of the land (`FarmBase._build_boundary`), not a piece, and merged into one model.
+- **Renting land** (the owner: "how do I rent new land?"): renting used to be only in Build > Land.
+  - Every plot of land the player doesn't own now has a tatefuda notice board (`tatefuda_rent_a`). It stands at the
+    plot's side nearest the town, facing it, with 貸地 and the price (or the level) brushed on in Yuji Syuku, and
+    "Land for rent · <name>" over it.
+  - Clicking the board opens a small window: **Rent this land**, the same `buy_plot` request. The board goes once
+    the land is rented (`LandSigns`, `GamePlay.open_rent`).
+- **New town buildings** (the owner: "add more default decorations and buildings to the market, like a pharmacy where
+  the doctor is, schools… make it look beautiful"), both Services in the build menu:
+  - **Pharmacy (kusuriya)** (`town_kusuriya`, 4 × 4 cells, 450 coins, level 4): a wall of a hundred herb drawers with
+    brass pulls, a counter with a stone grinding mortar, jars, paper packets and scales, a gilded gourd sign hanging
+    from the eave, a green noren and a rack of drying herb baskets.
+  - **Terakoya school** (`town_terakoya`, 5 × 5, 550 coins, level 5): a raised hall with a veranda, rows of low
+    desks with inkstones and brushes behind open shoji, a teacher's desk under a scroll, a hip-and-gable roof, a
+    school bell in a little roofed frame and a signboard.
+  - **Seeding:** once in every game (`GameState.town_extras`, `MarketWorld._seed_extras`), new and old, where there
+    is room and never on what the player built:
+    - the school on the open ground by the dirt lane, the pharmacy beside the town hall;
+    - 20 more decorations along the streets and round the plaza: lanterns, a lantern string, red tea and stone
+      benches, wind chimes, a planter and flower pots, banners, a tall stone lantern, a stone basin, a jizo, a daruma
+      shelf, an azalea, a hydrangea, a sakura and a maple.
+- **Open:** the cast has no doctor yet; the owner is asked which character it is.

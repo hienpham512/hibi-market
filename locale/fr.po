@@ -831,6 +831,12 @@ msgstr "Chaque niveau débloque de nouvelles cultures, boutiques et décorations
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "Chaque eau ouvre son coin de pêche à la ferme (ayu ; palourdes et carpe ; nori et dorade) et, au marché, les pontons et étals-bateaux de la rivière, le port et le navire marchand de la mer."
 
+msgid "East hill"
+msgstr "Colline est"
+
+msgid "East town"
+msgstr "Ville est"
+
 msgid "Edging stones"
 msgstr "Bordures en pierre"
 
@@ -1461,8 +1467,14 @@ msgstr "Kyūsu"
 msgid "Lady Byakko"
 msgstr "Dame Byakko"
 
+msgid "Lakeside, north"
+msgstr "Rive du lac, nord"
+
 msgid "Land"
 msgstr "Terrain"
+
+msgid "Land for rent"
+msgstr "Terrain à louer"
 
 msgid "Language"
 msgstr "Langue"
@@ -2067,6 +2079,9 @@ msgstr "Plaqueminier"
 msgid "Persimmons"
 msgstr "Kakis"
 
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
 msgid "Photo"
 msgstr "Photo"
 
@@ -2246,6 +2261,9 @@ msgstr "Commandes détendues (deux fois plus de temps)"
 
 msgid "Ren"
 msgstr "Ren"
+
+msgid "Rent this land"
+msgstr "Louer ce terrain"
 
 msgid "Requests and orders"
 msgstr "Demandes et commandes"
@@ -2745,11 +2763,17 @@ msgstr "Torréfacteur de thé"
 msgid "Tea stall"
 msgstr "Étal de thé"
 
+msgid "Temple hill"
+msgstr "Colline du temple"
+
 msgid "Ten customers met"
 msgstr "Dix clients rencontrés"
 
 msgid "Ten thousand coins"
 msgstr "Dix mille pièces"
+
+msgid "Terakoya school"
+msgstr "École terakoya"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Ce magasin a tous les vendeurs possibles : améliorez-le pour en avoir plus."
@@ -2777,6 +2801,9 @@ msgstr "Le chien"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Le prix de la foire : %s (rangé, en mode construction)."
+
+msgid "The far bank"
+msgstr "L'autre rive"
 
 msgid "The first stall"
 msgstr "La première échoppe"
@@ -2834,6 +2861,9 @@ msgstr "La vieille route"
 
 msgid "The old temple"
 msgstr "Le vieux temple"
+
+msgid "The port"
+msgstr "Le port"
 
 msgid "The queue is full"
 msgstr "La file est pleine"

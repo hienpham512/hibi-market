@@ -84,6 +84,7 @@ var build_inventory: Dictionary = {}  # piece id -> count: stored or given piece
 var land_plots: Array = ["west_town"] # the market's land plots owned (MarketGrid.PLOTS)
 var next_uid: int = 1
 var town_seeded: bool = false        # the market's old town placed (on its first load: MarketWorld._seed_town)
+var town_extras: int = 0             # what the town gained later, added once (MarketWorld.TOWN_EXTRAS, D216)
 var town_name: String = ""            # the market's and the farm's name (game-flow v3 section 0)
 var tutorial_step: int = -1           # the tutorial's step while it runs, -1 when done or skipped
 var tutorial_active: bool = false     # (not saved: crops and workshops finish in seconds while the tutorial runs)
@@ -363,7 +364,7 @@ func to_dict() -> Dictionary:
 		"next_move_in": next_move_in, "farm_land": farm_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
-		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "requests": requests, "hearts": hearts,
+		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
 		"order_slots": order_slots, "today": today, "records": records,
 		"market_open_at": market_open_at, "market_days": market_days}
@@ -447,6 +448,7 @@ func from_dict(d: Dictionary) -> void:
 	next_uid = int(d.get("next_uid", next_uid))
 	town_name = String(d.get("town_name", town_name))
 	town_seeded = bool(d.get("town_seeded", true))
+	town_extras = int(d.get("town_extras", 0))
 	tutorial_step = int(d.get("tutorial_step", -1))
 	requests = d.get("requests", {})
 	hearts = _ints(d.get("hearts", {}))

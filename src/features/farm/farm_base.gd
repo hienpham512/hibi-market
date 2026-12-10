@@ -43,6 +43,7 @@ func _ready() -> void:
 	menu.levels_text = tr("Workshop levels (preview)")
 	menu.show_book = false
 	add_child(menu)
+	_build_boundary()
 	if building_nodes.has(&"farm_store"):  # (Tama's store at the gate: its name over it)
 		show_sign(tr("Tama's farm store"), building_nodes[&"farm_store"] as Node3D, 5.4)  # (over its signboard)
 
@@ -164,3 +165,55 @@ func show_name(town_name: String) -> void:
 		var piece: PlacePiece = layout.pieces[i]
 		if piece.model != null and piece.model.resource_path.contains("signpost") and i < piece_nodes.size():
 			show_sign(NameScreen.sign_texts(town_name)[1], piece_nodes[i], 2.8)
+
+
+
+# --- D216: the farm's boundary -------------------------------------------------------------------------------------
+## The owner: "add fences around the farm to separate it from the outside". A wooden fence round the meadow's edge, at
+## the foot of the hills, with a garden gate where the lane leaves at each end and gaps where the stream runs through.
+## Part of the land (not a piece: it can't be picked up, and saves are untouched), merged into one model.
+const BOUNDARY: Rect2 = Rect2(-42.5, -32.5, 84.0, 63.0)  # (x, z of the west-north corner; width, depth)
+const BOUNDARY_FENCE: String = "res://assets/models/world/fence_wood_a.glb"
+const BOUNDARY_GATE: String = "res://assets/models/world/gate_small_a.glb"
+const BOUNDARY_SEGMENT: float = 2.0
+const LANE_GAP: Vector2 = Vector2(16.6, 21.6)  # (z: where the lane leaves on the west and east)
+const STREAM_GAP: Vector2 = Vector2(9.6, 14.4)  # (x: where the stream runs out north and south)
+
+
+func _build_boundary() -> void:
+	var fence := load(BOUNDARY_FENCE) as PackedScene
+	if fence == null:
+		return
+	var root := Node3D.new()
+	root.name = "Boundary"
+	add_child(root)
+	var r: Rect2 = BOUNDARY
+	var x: float = r.position.x + BOUNDARY_SEGMENT / 2.0
+	while x < r.end.x:  # (north and south)
+		if x < STREAM_GAP.x or x > STREAM_GAP.y:
+			for z: float in [r.position.y, r.end.y]:
+				_boundary_piece(root, fence, Vector3(x, 0, z), 0.0)
+		x += BOUNDARY_SEGMENT
+	var z: float = r.position.y + BOUNDARY_SEGMENT / 2.0
+	while z < r.end.y:  # (west and east)
+		if z < LANE_GAP.x or z > LANE_GAP.y:
+			for xs: float in [r.position.x, r.end.x]:
+				_boundary_piece(root, fence, Vector3(xs, 0, z), 90.0)
+		z += BOUNDARY_SEGMENT
+	var gate := load(BOUNDARY_GATE) as PackedScene
+	if gate != null:
+		for xs: float in [r.position.x, r.end.x]:
+			_boundary_piece(root, gate, Vector3(xs, 0, (LANE_GAP.x + LANE_GAP.y) / 2.0), 90.0)
+	ToonMaterials.apply(root)
+	MeshMerge.merge(root)
+
+
+func _boundary_piece(root: Node3D, scene: PackedScene, at: Vector3, yaw: float) -> void:
+	if terrain != null:
+		var h: float = terrain.height(at.x, at.z)
+		if h < LookDev.WATER_LEVEL + 0.05:
+			return  # (never in the water)
+		at.y = h
+	var n: Node3D = scene.instantiate()
+	root.add_child(n)
+	n.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(yaw)), at)

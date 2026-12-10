@@ -861,6 +861,8 @@ func _buy_plot(id: String) -> void:
 		play._sound(&"chime")
 		hud.toast(tr("New land! The market can grow here."))
 		_after_change()
+		if market() != null and market().land_signs != null:
+			market().land_signs.refresh()  # (D216: its notice board goes)
 
 
 func undo() -> void:

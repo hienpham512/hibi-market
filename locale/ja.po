@@ -831,6 +831,12 @@ msgstr "レベルが上がるたびに新しい作物、店、飾りが開きま
 msgid "Each water opens its fishing spot at the farm (ayu; clams and carp; nori and sea bream) and, at the market, the river's piers and boat stalls and the sea's port and merchant ship."
 msgstr "水辺を開くと農園に釣り場ができ（鮎、しじみと鯉、海苔と鯛）、市では川の桟橋と舟屋台、海の港と商船が使えます。"
 
+msgid "East hill"
+msgstr "東の丘"
+
+msgid "East town"
+msgstr "東町"
+
 msgid "Edging stones"
 msgstr "縁石"
 
@@ -1461,8 +1467,14 @@ msgstr "急須"
 msgid "Lady Byakko"
 msgstr "白狐さま"
 
+msgid "Lakeside, north"
+msgstr "湖畔（北）"
+
 msgid "Land"
 msgstr "土地"
+
+msgid "Land for rent"
+msgstr "貸地"
 
 msgid "Language"
 msgstr "言語"
@@ -2067,6 +2079,9 @@ msgstr "柿の木"
 msgid "Persimmons"
 msgstr "柿"
 
+msgid "Pharmacy"
+msgstr "薬屋"
+
 msgid "Photo"
 msgstr "写真"
 
@@ -2246,6 +2261,9 @@ msgstr "のんびり注文（時間2倍）"
 
 msgid "Ren"
 msgstr "蓮"
+
+msgid "Rent this land"
+msgstr "この土地を借りる"
 
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
@@ -2745,11 +2763,17 @@ msgstr "焙じ茶工房"
 msgid "Tea stall"
 msgstr "お茶の屋台"
 
+msgid "Temple hill"
+msgstr "寺の丘"
+
 msgid "Ten customers met"
 msgstr "お客さん10人"
 
 msgid "Ten thousand coins"
 msgstr "一万钱"
+
+msgid "Terakoya school"
+msgstr "寺子屋"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
@@ -2777,6 +2801,9 @@ msgstr "イヌ"
 
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
+
+msgid "The far bank"
+msgstr "向こう岸"
 
 msgid "The first stall"
 msgstr "最初の店"
@@ -2834,6 +2861,9 @@ msgstr "古い道"
 
 msgid "The old temple"
 msgstr "古いお寺"
+
+msgid "The port"
+msgstr "港"
 
 msgid "The queue is full"
 msgstr "列がいっぱいです"
