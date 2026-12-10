@@ -39,7 +39,7 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
-	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water"]:
+	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
 		await _wait(2.0)
@@ -143,6 +143,15 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--hud"):  # (D187: the play screen with its buttons, to judge the layout)
+		places.hud.visible = true
+		if places.switch_ui != null:
+			places.switch_ui.visible = true
+		await _view(farm, Vector3(-14, 0, -12), 0.3, 0)
+		await _wait(2.0)
+		await _shot("hud_farm")
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--water"):  # (D186: the clear water and its life, only)

@@ -1638,6 +1638,9 @@ msgstr "Momo"
 msgid "Moon"
 msgstr "Lune"
 
+msgid "More"
+msgstr "Plus"
+
 msgid "More tools"
 msgstr "Plus d'outils"
 
@@ -2900,6 +2903,9 @@ msgstr "Trop tard : cette commande a expiré."
 
 msgid "Too steep"
 msgstr "Trop raide"
+
+msgid "Tools"
+msgstr "Outils"
 
 msgid "Top level"
 msgstr "Niveau max"

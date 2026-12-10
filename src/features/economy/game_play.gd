@@ -55,6 +55,13 @@ func _ready() -> void:
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
+	hud.tools_pressed.connect(func() -> void:  # (D187: the farm's tool bar, opened and closed from the dock)
+		kit_open = not kit_open
+		if not kit_open:
+			empty_hands()
+		var p: PlaceBase = place()
+		if p != null:
+			_show_kit(p))
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
 	for file: String in ResourceLoader.list_directory("res://data/goals"):
@@ -3391,6 +3398,7 @@ func _hover_farm() -> void:
 
 var _ring: MeshInstance3D
 var _kit: FarmKit
+var kit_open: bool = false  # (D187: the tool bar opened from the dock's Tools)
 
 
 ## The farm's tool bar (D136, Hibi Town's hotbar): the hoe and the sickle, the seeds owned, the saplings owned.
@@ -3410,7 +3418,7 @@ func _show_kit(p: PlaceBase) -> void:
 			else:
 				hold(id))
 		hud.add_child(_kit)
-	_kit.visible = p is FarmBase and not hud.overlay_open and (build == null or not build.active)
+	_kit.visible = p is FarmBase and not hud.overlay_open and (build == null or not build.active) and (kit_open or held != "")  # (D187: on demand)
 	if not _kit.visible:
 		return
 	var entries: Array = [["hoe", "hoe", tr("Hoe"), "", held == "hoe"], ["sickle", "sickle", tr("Sickle"), "", held == "sickle"], []]

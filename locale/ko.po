@@ -1638,6 +1638,9 @@ msgstr "모모"
 msgid "Moon"
 msgstr "달"
 
+msgid "More"
+msgstr "더 보기"
+
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -2900,6 +2903,9 @@ msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
+
+msgid "Tools"
+msgstr "도구"
 
 msgid "Top level"
 msgstr "최고 레벨"

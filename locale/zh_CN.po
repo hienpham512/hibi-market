@@ -1638,6 +1638,9 @@ msgstr "桃"
 msgid "Moon"
 msgstr "月亮"
 
+msgid "More"
+msgstr "更多"
+
 msgid "More tools"
 msgstr "更多工具"
 
@@ -2900,6 +2903,9 @@ msgstr "太晚了：订单已超时。"
 
 msgid "Too steep"
 msgstr "太陡了"
+
+msgid "Tools"
+msgstr "工具"
 
 msgid "Top level"
 msgstr "最高级"

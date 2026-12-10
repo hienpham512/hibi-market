@@ -2534,3 +2534,17 @@ animals, plants, lotus".
   - 10 spot-billed ducks (`duck_a`, karugamo: mottled browns, a yellow-tipped bill, a blue wing patch) paddle and bob.
 - `--soft-farm-demo=… --water`: the water and its life, only.
 - Screenshots (local only): `docs/screenshots/realistic/water_*.png`.
+
+## D187 — Fewer buttons on the screen (10 Dec)
+The owner: "too many buttons on the screen, can we minimise them?"
+- **Dock:** it keeps the main five (Tools, Orders, More, Shop, Build).
+  - Storehouse, Today, Staff and Books open from **More** (a row above the dock, closed again by any choice).
+  - More shows a dot when something waits inside (today's tasks).
+- **Farm tool bar:** on demand. Tools opens and closes it, and it stays while something is in hand
+  (`GamePlay.kit_open`). Closing it empties the hands.
+- **Top right:** Turn left/right and Photo are small and caption-free (their tooltips say what they do); Menu stays.
+- **Chapter goals:** folded to their title until opened.
+- **Market button:** smaller.
+- "Tools" and "More" are translated into the nine languages.
+- `--soft-farm-demo=… --hud`: the play screen with its buttons.
+- Screenshot (local only): `docs/screenshots/realistic/hud_fewer_buttons.png`.

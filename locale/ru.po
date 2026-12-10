@@ -1638,6 +1638,9 @@ msgstr "Момо"
 msgid "Moon"
 msgstr "Луна"
 
+msgid "More"
+msgstr "Ещё"
+
 msgid "More tools"
 msgstr "Ещё инструменты"
 
@@ -2900,6 +2903,9 @@ msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
+
+msgid "Tools"
+msgstr "Инструменты"
 
 msgid "Top level"
 msgstr "Макс. уровень"

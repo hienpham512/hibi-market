@@ -1638,6 +1638,9 @@ msgstr "Momo"
 msgid "Moon"
 msgstr "Trăng"
 
+msgid "More"
+msgstr "Thêm"
+
 msgid "More tools"
 msgstr "Thêm công cụ"
 
@@ -2900,6 +2903,9 @@ msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
+
+msgid "Tools"
+msgstr "Dụng cụ"
 
 msgid "Top level"
 msgstr "Cấp cao nhất"

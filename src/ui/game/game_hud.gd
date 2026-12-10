@@ -19,6 +19,7 @@ signal photo_pressed
 signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
+signal tools_pressed  # (D187: the farm's tool bar, on demand)
 
 
 var game: GameState
@@ -39,12 +40,15 @@ var _toast_t: float = 0.0
 var _goals_card: UiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
-var _goals_folded: bool = false
+var _goals_folded: bool = true  # (D187: folded to its title until opened: fewer things on the screen)
 var _goal_entries: Array = []
 var _orders_badge: Control
 var _today_badge: Control
 var rings: OrderRings
 var _dock: Dictionary = {}
+var _more_row: HBoxContainer
+var _more_button: Button
+var _more_badge: Control
 ## A scene or a card is over the game (GamePlay sets it): the side pieces step aside.
 var overlay_open: bool = false
 ## Other pop-ups that close when another opens (the Customer Book, the build catalogue…): callables, registered by
@@ -144,15 +148,17 @@ func _ready() -> void:
 	_today.add_child(_today_row)
 	_today.visible = false
 	for side: int in [-1, 1]:  # (turn the view: these, right-drag sideways, or Q / E; all the way round)
-		var tb: Button = Icons.round_button("rotate", tr("Turn the view left (Q)") if side < 0 else tr("Turn the view right (E)"), 38.0)
+		var tb: Button = Icons.round_button("rotate", tr("Turn the view left (Q)") if side < 0 else tr("Turn the view right (E)"), 30.0)
 		if side < 0:
 			(tb.get_child(0) as TextureRect).flip_h = true
 		var dir: int = side
 		tb.pressed.connect(func() -> void: turn_pressed.emit(dir))
-		right.add_child(Icons.captioned(tb, tr("Turn"), 44.0))
-	var photo: Button = Icons.round_button("camera", tr("Photo mode (P)"), 38.0)  # (D100)
+		tb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		right.add_child(tb)  # (D187: small, no caption: the tooltip says what it does)
+	var photo: Button = Icons.round_button("camera", tr("Photo mode (P)"), 30.0)  # (D100)
 	photo.pressed.connect(func() -> void: photo_pressed.emit())
-	right.add_child(Icons.captioned(photo, tr("Photo"), 44.0))
+	photo.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	right.add_child(photo)
 	var gear: Button = Icons.round_button("settings", tr("Menu (Esc)"), 42.0)
 	gear.pressed.connect(func() -> void: menu_pressed.emit())
 	right.add_child(Icons.captioned(gear, tr("Menu"), 48.0))
@@ -167,22 +173,48 @@ func _ready() -> void:
 	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	tools.offset_bottom = -12
 	add_child(tools)
-	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
-			["goals", tr("Today"), today_pressed, &"default"],
-			["orders", tr("Orders"), orders_pressed, &"default"], ["person", tr("Staff"), staff_pressed, &"default"],
-			["book", tr("Books"), book_pressed, &"default"],
-			["shop", tr("Shop"), shop_pressed, &"buy"], ["build", tr("Build (G)"), build_pressed, &"primary"]]:
-		var b: Button = Icons.round_button(entry[0], entry[1], 50.0, entry[3])
+	# (D187, the owner: "too many buttons on the screen": the dock keeps the main ones; the rest open from "More")
+	_more_row = HBoxContainer.new()
+	_more_row.add_theme_constant_override(&"separation", 10)
+	_more_row.anchor_left = 0.5
+	_more_row.anchor_right = 0.5
+	_more_row.anchor_top = 1.0
+	_more_row.anchor_bottom = 1.0
+	_more_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_more_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_more_row.offset_bottom = -96
+	_more_row.visible = false
+	add_child(_more_row)
+	for entry: Array in [["hoe", tr("Tools"), tools_pressed, &"default", false],
+			["orders", tr("Orders"), orders_pressed, &"default", false],
+			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", true],
+			["goals", tr("Today"), today_pressed, &"default", true],
+			["person", tr("Staff"), staff_pressed, &"default", true],
+			["book", tr("Books"), book_pressed, &"default", true],
+			["menu", tr("More"), Signal(), &"default", false],
+			["shop", tr("Shop"), shop_pressed, &"buy", false], ["build", tr("Build (G)"), build_pressed, &"primary", false]]:
+		var in_more: bool = entry[4]
+		var b: Button = Icons.round_button(entry[0], entry[1], 44.0 if in_more else 50.0, entry[3])
 		_dock[String(entry[0])] = b
-		var sig: Signal = entry[2]
-		b.pressed.connect(func() -> void: sig.emit())
-		tools.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 66.0))
+		if entry[0] == "menu":
+			_more_button = b
+			b.pressed.connect(func() -> void: _more_row.visible = not _more_row.visible)
+		else:
+			var sig: Signal = entry[2]
+			b.pressed.connect(func() -> void:
+				_more_row.visible = false
+				sig.emit())
+		(_more_row if in_more else tools).add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 60.0 if in_more else 66.0))
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 		if entry[0] == "goals":
 			_today_badge = _dot("!")
 			b.add_child(_today_badge)
+		if entry[0] == "menu":
+			_more_badge = _dot("!")  # (something waits inside "More")
+			b.add_child(_more_badge)
+			_more_badge.visible = false
 	# --- the taken orders' patience rings, above the dock
 	rings = OrderRings.new()
 	rings.anchor_left = 0.5
@@ -269,7 +301,7 @@ func _ready() -> void:
 	sign_col.add_child(_market_preview)
 	_market_button = UiStyle.night_button(tr("Open market"), 12)
 	_market_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_market_button.custom_minimum_size = Vector2(190, 38)
+	_market_button.custom_minimum_size = Vector2(150, 32)  # (D187: smaller)
 	_market_button.pressed.connect(func() -> void: market_pressed.emit())
 	sign_col.add_child(_market_button)
 	_market_sign.visible = false
@@ -341,6 +373,8 @@ func _process(delta: float) -> void:
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
 			_today_badge.visible = n > 0
+			if _more_badge != null:
+				_more_badge.visible = n > 0
 			((_today_badge.get_child(0)) as Label).text = str(n)
 		if _orders_badge != null:
 			_orders_badge.visible = not game.orders.is_empty() or not game.taken.is_empty()
