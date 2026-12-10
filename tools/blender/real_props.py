@@ -1530,6 +1530,422 @@ def lawn_stone_a():
     return finish("lawn_stone_a")
 
 
+# --- D207: the larger structures ------------------------------------------------------------------------------------
+
+PLASTER = (0.93, 0.91, 0.86)
+TILE = (0.40, 0.42, 0.46)
+
+
+def plank_wall(rnd, x0, x1, y, z0, z1, mats, axis="x", width=(0.16, 0.24), name="PlankWall"):
+    """A wall of upright boards, each its own width and shade, the seams showing."""
+    u = x0
+    while u < x1 - 0.02:
+        w = min(rnd.uniform(*width), x1 - u)
+        if axis == "x":
+            plank(name, (w - 0.006, 0.03, z1 - z0), (u + w / 2, y, (z0 + z1) / 2), mats, rnd)
+        else:
+            plank(name, (0.03, w - 0.006, z1 - z0), (y, u + w / 2, (z0 + z1) / 2), mats, rnd)
+        u += w
+
+
+def tile_roof(rnd, name, w, d, rise, z, mats, overhang=0.3, ridge=None):
+    """A gable roof of real tiles: rows of round-backed tiles (half cylinders) running down each slope, a ridge."""
+    half = d / 2 + overhang
+    slope = math.atan2(rise, d / 2)
+    length = math.hypot(half, rise * half / (d / 2))
+    n = int((w + 2 * overhang) / 0.2)
+    for sy in (-1, 1):
+        for i in range(n):
+            x = -w / 2 - overhang + (i + 0.5) * (w + 2 * overhang) / n
+            cy = sy * half / 2
+            cz = z + rise - rise * (half / 2) / (d / 2)
+            do.ecyl(name, 0.085, length, (x, cy, cz + 0.03), rnd.choice(mats), verts=6, rot=(math.pi / 2 - sy * slope, 0, 0) if False else (sy * (math.pi / 2 - slope), 0, 0))
+    do.ecyl(ridge or name, 0.12, w + 2 * overhang, (0, 0, z + rise + 0.06), mats[0], verts=8, rot=(0, math.pi / 2, 0))
+    for sy in (-1, 1):  # (the roof boards under the tiles)
+        do.ebox("PlankRoofBoard", (w + 2 * overhang, length, 0.03), (0, sy * half / 2, z + rise - rise * (half / 2) / (d / 2)), k.mat("PlankRoofBoard", WOOD_DARK),
+                rot=(-sy * slope, 0, 0))
+
+
+def small_tile_roof(rnd, w, ridge_z, half, slope, tiles, ridge_r=0.08):
+    """A little gable roof of tiles: roof boards under, round-backed tiles side by side (touching) down each slope,
+    a ridge along the top."""
+    length = half / math.cos(slope)
+    drop = half * math.tan(slope)
+    n = max(2, int(w / 0.19))
+    for sy in (-1, 1):
+        cy, cz = sy * half / 2, ridge_z - drop / 2
+        do.ebox("PlankRoofBoard", (w, length, 0.025), (0, cy, cz - 0.05), k.mat("PlankRoofBoard", WOOD_DARK), rot=(-sy * slope, 0, 0))
+        for i in range(n):
+            x = -w / 2 + (i + 0.5) * w / n
+            do.ecyl("TileRoof", w / n * 0.55, length, (x, cy, cz), rnd.choice(tiles), verts=6, rot=(sy * (math.pi / 2 - slope), 0, 0))
+    do.ecyl("TileRoof", ridge_r, w + 0.05, (0, 0, ridge_z + 0.03), tiles[0], verts=8, rot=(0, math.pi / 2, 0))
+
+
+def farm_kura_storehouse():
+    """A kura storehouse: a footing of stones one by one, thick white plaster walls, namako tiles (grey squares with
+    raised white joints) round the base, a tiled gable roof, a heavy door with iron studs under a little tiled roof, a
+    shuttered window, straw bales and a barrel by the door."""
+    k.reset()
+    rnd = random.Random(470)
+    w, d, wall = 3.0, 3.4, 3.0
+    stones = shades("StoneFooting", STONES, rnd, 4, 0.05)
+    for sy, (sx0, sx1, yy) in enumerate(((-w / 2 - 0.15, w / 2 + 0.15, -d / 2 - 0.08), (-w / 2 - 0.15, w / 2 + 0.15, d / 2 + 0.08))):
+        x = sx0
+        while x < sx1:
+            bw = rnd.uniform(0.3, 0.5)
+            rock("StoneFooting", (bw, 0.3, 0.36), (x + bw / 2, yy, 0), rnd.choice(stones), rnd, sink=0.05, yaw=0.0)
+            x += bw * 0.95
+    for xx in (-w / 2 - 0.08, w / 2 + 0.08):
+        y = -d / 2
+        while y < d / 2:
+            bw = rnd.uniform(0.3, 0.5)
+            rock("StoneFooting", (0.3, bw, 0.36), (xx, y + bw / 2, 0), rnd.choice(stones), rnd, sink=0.05, yaw=0.0)
+            y += bw * 0.95
+    z0 = 0.32
+    do.ebox("PlasterWall", (w, d, wall), (0, 0, z0 + wall / 2), k.mat("PlasterWall", PLASTER), bevel=0.02)
+    tile = k.mat("TileNamako", (0.36, 0.37, 0.40))
+    grout = k.mat("PlasterGrout", (0.95, 0.94, 0.90))
+    for face, (along, fixed) in (("y", (w, -d / 2 - 0.02)), ("y2", (w, d / 2 + 0.02)), ("x", (d, -w / 2 - 0.02)), ("x2", (d, w / 2 + 0.02))):
+        n = int(along / 0.25)
+        for i in range(n):
+            for j in range(3):
+                u = -along / 2 + (i + 0.5) * along / n
+                zz = z0 + 0.15 + j * 0.25
+                if face.startswith("y"):
+                    do.ebox("TileNamako", (0.22, 0.02, 0.22), (u, fixed, zz), tile, rot=(0, 0.785, 0))
+                    do.ebox("PlasterGrout", (0.035, 0.03, 0.3), (u + 0.125, fixed, zz), grout, rot=(0, 0.785, 0))
+                else:
+                    do.ebox("TileNamako", (0.02, 0.22, 0.22), (fixed, u, zz), tile, rot=(0.785, 0, 0))
+                    do.ebox("PlasterGrout", (0.03, 0.035, 0.3), (fixed, u + 0.125, zz), grout, rot=(0.785, 0, 0))
+    dark = shades("WoodCharred", (0.18, 0.15, 0.13), rnd, 2, 0.03)
+    plank_wall(rnd, -0.5, 0.5, -d / 2 - 0.1, z0, z0 + 1.85, dark, width=(0.2, 0.26), name="PlankDoor")
+    for x in (-0.36, -0.12, 0.12, 0.36):
+        for z in (0.35, 0.95, 1.55):
+            do.ecyl("IronStud", 0.025, 0.03, (x, -d / 2 - 0.13, z0 + z), k.mat("IronStud", IRON), verts=8, rot=(math.pi / 2, 0, 0))
+    plank("WoodShutter", (0.5, 0.08, 0.42), (0, -d / 2 - 0.04, z0 + 2.45), dark, rnd)
+    tiles = shades("TileRoof", TILE, rnd, 3, 0.04)
+    tile_roof(rnd, "TileRoof", w, d, 0.95, z0 + wall, tiles, overhang=0.32)
+    for x in (-w / 2, w / 2):
+        k.prism("PlasterGable", [(-d / 2, 0.0), (d / 2, 0.0), (0.0, 0.93)], 0.05, (x, 0, z0 + wall), k.mat("PlasterWall", PLASTER), bevel=0.01)
+    for sy in (-1,):  # (the little roof over the door)
+        for i in range(8):
+            do.ecyl("TileRoof", 0.06, 0.6, (-0.7 + i * 0.2, -d / 2 - 0.3, z0 + 2.12), rnd.choice(tiles), verts=6, rot=(math.pi / 2 - 0.5, 0, 0))
+    straw_mats = [k.mat("StrawBale", c) for c in (STRAW, STRAW_PALE, STRAW_OLD)]
+    straw_bale(rnd, (w / 2 + 0.6, -0.9, 0.0), (0.9, 0.44, 0.4), 0.1, straw_mats, k.mat("StrawLoose", STRAW_PALE), k.mat("RopeTwine", (0.62, 0.48, 0.30)))
+    staves = shades("BarrelStave", WOOD, rnd, 3, 0.05)
+    barrel(rnd, (-w / 2 - 0.45, -d / 2 + 0.4, 0.0), 0.24, 0.62, staves, k.mat("IronHoop", IRON))
+    return finish("farm_kura_storehouse")
+
+
+def farm_water_wheel():
+    """A water wheel (suisha) on a small mill hut: a hut of upright boards with a plank roof, a big wheel of two rims,
+    sixteen spokes and paddle boards (grouped under "WaterWheel" on the axle so the game turns it), a wooden channel on
+    posts carrying water to its top, moss and drips."""
+    k.reset()
+    rnd = random.Random(471)
+    w, d, wall = 2.2, 2.0, 1.9
+    stones = shades("StoneFooting", STONES, rnd, 3, 0.05)
+    for (x, y) in ((-w / 2, -d / 2), (w / 2, -d / 2), (-w / 2, d / 2), (w / 2, d / 2)):
+        rock("StoneFooting", (0.3, 0.3, 0.22), (x, y, 0), rnd.choice(stones), rnd, sink=0.2)
+    planks = shades("PlankHut", WOOD_OLD, rnd, 4, 0.05)
+    plank_wall(rnd, -w / 2, w / 2, -d / 2, 0.18, wall, planks)
+    plank_wall(rnd, -w / 2, w / 2, d / 2, 0.18, wall, planks)
+    plank_wall(rnd, -d / 2, d / 2, -w / 2, 0.18, wall, planks, axis="y")
+    plank_wall(rnd, -d / 2, d / 2, w / 2, 0.18, wall, planks, axis="y")
+    posts = shades("PostHut", WOOD_DARK, rnd, 2, 0.04)
+    for (x, y) in ((-w / 2, -d / 2), (w / 2, -d / 2), (-w / 2, d / 2), (w / 2, d / 2)):
+        plank("PostHut", (0.12, 0.12, wall + 0.1), (x, y, (wall + 0.1) / 2 + 0.1), posts, rnd)
+    roof = shades("PlankRoof", WOOD_DARK, rnd, 3, 0.05)
+    for sy in (-1, 1):
+        for i in range(8):
+            yy = sy * (0.07 + i * 0.16)
+            plank("PlankRoof", (w + 0.6, 0.17, 0.03), (0, yy, wall + 0.55 - abs(yy) * 0.42), roof, rnd, rot=(-sy * 0.4, 0, 0))
+    plank_wall(rnd, -0.65, 0.05, -d / 2 - 0.03, 0.2, 1.5, shades("PlankDoor", (0.26, 0.20, 0.16), rnd, 2, 0.03), width=(0.14, 0.2), name="PlankDoor")
+    before = {o.name for o in bpy.data.objects}
+    r, ax, az = 1.25, w / 2 + 0.35, 1.25
+    wheel = shades("WheelWood", (0.50, 0.38, 0.28), rnd, 3, 0.05)
+    for dx in (-0.17, 0.17):
+        pts = [(ax + dx, math.cos(i / 32 * math.tau) * r, az + math.sin(i / 32 * math.tau) * r) for i in range(33)]
+        st.tube("WheelRim", pts, [0.05] * 33, wheel[0], ring=6, per=1)
+    do.ecyl("WheelHub", 0.17, 0.5, (ax, 0, az), wheel[1], verts=12, rot=(0, math.pi / 2, 0))
+    for i in range(16):
+        a = i / 16 * math.tau
+        for dx in (-0.17, 0.17):
+            st.tube("WheelSpoke", [(ax + dx * 0.6, math.cos(a) * 0.15, az + math.sin(a) * 0.15), (ax + dx, math.cos(a) * (r - 0.03), az + math.sin(a) * (r - 0.03))],
+                    [0.03, 0.025], wheel[2], ring=5, per=1)
+        y, z = math.cos(a) * (r - 0.02), math.sin(a) * (r - 0.02)
+        do.ebox("WheelPaddle", (0.42, 0.03, 0.3), (ax, y, az + z), rnd.choice(wheel), rot=(a + math.pi / 2, 0, 0))
+    wheel_parts = [o for o in bpy.data.objects if o.name not in before]
+    do.ecyl("WoodAxle", 0.07, 0.9, (w / 2 + 0.1, 0, az), posts[0], verts=10, rot=(0, math.pi / 2, 0))
+    for y in (-0.9, -2.0, -3.1):
+        plank("PostChannel", (0.1, 0.1, az + r + 0.05), (ax, y, (az + r + 0.05) / 2), posts, rnd)
+    chan = shades("PlankChannel", WOOD_OLD, rnd, 3, 0.05)
+    plank("PlankChannel", (0.32, 3.0, 0.04), (ax, -1.9, az + r + 0.1), chan, rnd, rot=(0.04, 0, 0))
+    for dx in (-0.16, 0.16):
+        plank("PlankChannel", (0.03, 3.0, 0.16), (ax + dx, -1.9, az + r + 0.18), chan, rnd, rot=(0.04, 0, 0))
+    do.ebox("WaterChannel", (0.28, 2.95, 0.02), (ax, -1.9, az + r + 0.15), k.mat("WaterChannel", (0.50, 0.66, 0.70)), rot=(0.04, 0, 0))
+    moss = k.mat("MossWood", MOSS)
+    for i in range(6):
+        k.blob("MossWood", (0.12, 0.3, 0.025), (ax + rnd.uniform(-0.12, 0.12), rnd.uniform(-3.0, -0.8), az + r + 0.13), moss, subdiv=1)
+    st.finish("farm_water_wheel", OUT)
+    empty = bpy.data.objects.new("WaterWheel", None)
+    bpy.context.scene.collection.objects.link(empty)
+    empty.location = (ax, 0, az)
+    bpy.context.view_layer.update()
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith("WheelWood"):
+            mw = o.matrix_world.copy()
+            o.parent = empty
+            o.matrix_world = mw
+    k.export(os.path.join(OUT, "farm_water_wheel.glb"))
+    print("PROP farm_water_wheel triangles", sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons))
+    return "farm_water_wheel"
+
+
+def farm_order_board():
+    """The farm's order board (kosatsu): two weathered posts, a board of planks with paper orders pinned on it (red
+    seals, brushed lines), a little tiled roof, a stone step, a hanging lantern."""
+    k.reset()
+    rnd = random.Random(472)
+    posts = shades("PostBoard", WOOD_DARK, rnd, 2, 0.04)
+    for x in (-0.85, 0.85):
+        plank("PostBoard", (0.14, 0.14, 2.05), (x, 0, 1.025), posts, rnd)
+    boards = shades("PlankBoard", (0.70, 0.58, 0.42), rnd, 3, 0.05)
+    for j in range(6):
+        plank("PlankBoard", (1.66, 0.04, 0.17), (0, 0, 0.82 + j * 0.172), boards, rnd)
+    for z in (0.72, 1.86):
+        plank("BeamBoard", (1.86, 0.08, 0.08), (0, 0, z), posts, rnd)
+    paper = k.mat("PaperOrder", (0.98, 0.95, 0.88))
+    seal = k.mat("PaintSeal", (0.86, 0.26, 0.20))
+    ink = k.mat("Ink", (0.1, 0.08, 0.08))
+    for (x, z, rz) in ((-0.55, 1.42, 0.05), (0.0, 1.3, -0.04), (0.55, 1.45, 0.03), (-0.3, 0.98, -0.06), (0.35, 0.98, 0.05)):
+        do.ebox("PaperOrder", (0.34, 0.006, 0.42), (x, -0.025, z), paper, rot=(0, rz, 0))
+        do.ecyl("PaintSeal", 0.035, 0.004, (x + 0.08, -0.03, z - 0.13), seal, verts=10, rot=(math.pi / 2, 0, 0))
+        for l in range(4):
+            do.ebox("Ink", (0.012, 0.004, 0.24), (x - 0.1 + l * 0.06, -0.03, z + 0.03), ink, rot=(0, rz, 0))
+        do.ecyl("WoodPeg", 0.012, 0.03, (x, -0.035, z + 0.19), posts[0], verts=6, rot=(math.pi / 2, 0, 0))
+    tiles = shades("TileRoof", TILE, rnd, 3, 0.04)
+    small_tile_roof(rnd, 2.3, 2.32, 0.42, 0.5, tiles)
+    rock("StoneStep", (1.2, 0.5, 0.14), (0, -0.45, 0), k.mat("StoneStep", STONES), rnd, sink=0.4, yaw=0.0)
+    chochin(rnd, (1.05, -0.12, 1.55), 0.1, 0.24, k.mat("PaperLantern", (0.86, 0.22, 0.16), glow=True), k.mat("LacquerCap", (0.12, 0.1, 0.1)))
+    return finish("farm_order_board")
+
+
+def gate_small_a():
+    """A small garden gate (kabuki-mon style): two posts on stone footings, a tie beam, a little tiled roof, a pair of
+    lattice doors of thin slats, one ajar."""
+    k.reset()
+    rnd = random.Random(473)
+    posts = shades("PostGate", WOOD_DARK, rnd, 2, 0.04)
+    for x in (-1.0, 1.0):
+        rock("StoneFooting", (0.3, 0.3, 0.16), (x, 0, 0), k.mat("StoneFooting", STONES), rnd, sink=0.3)
+        plank("PostGate", (0.13, 0.13, 2.25), (x, 0, 1.13), posts, rnd)
+    plank("BeamGate", (2.3, 0.12, 0.14), (0, 0, 2.2), posts, rnd)
+    plank("BeamGate", (2.1, 0.08, 0.08), (0, 0, 1.95), posts, rnd)
+    tiles = shades("TileRoof", TILE, rnd, 3, 0.04)
+    small_tile_roof(rnd, 2.6, 2.56, 0.5, 0.45, tiles)
+    slat = shades("WoodSlat", WOOD, rnd, 2, 0.04)
+    for side, (x0, yaw) in enumerate(((-0.93, 0.0), (0.93, 2.6))):
+        for i in range(8):
+            u = 0.05 + i * 0.11
+            x = x0 + (u if side == 0 else -u * math.cos(0.55))
+            y = 0 if side == 0 else -u * math.sin(0.55)
+            do.ebox("WoodSlat", (0.025, 0.025, 1.6), (x, y, 0.95), rnd.choice(slat))
+        for z in (0.3, 1.0, 1.65):
+            mid = (x0 + 0.45, 0) if side == 0 else (x0 - 0.45 * math.cos(0.55), -0.45 * math.sin(0.55))
+            do.ebox("WoodSlat", (0.9, 0.03, 0.04), (mid[0], mid[1], z), slat[0], rot=(0, 0, 0 if side == 0 else -0.55))
+    do.ebox("StoneSill", (1.9, 0.3, 0.06), (0, 0, 0.03), k.mat("StoneSill", STONES), bevel=0.01)
+    return finish("gate_small_a")
+
+
+def pile(name, x, y, top, bottom, r, mat):
+    do.ecyl(name, r, top - bottom, (x, y, (top + bottom) / 2), mat, verts=10)
+
+
+def deck(rnd, x0, x1, y0, y1, z, mats, along="y"):
+    """Deck boards with gaps, each its own width and shade, nail heads at the joists."""
+    if along == "y":
+        x = x0
+        while x < x1 - 0.02:
+            bw = rnd.uniform(0.15, 0.22)
+            plank("PlankDeck", (bw - 0.012, y1 - y0, 0.04), (x + bw / 2, (y0 + y1) / 2, z), mats, rnd)
+            x += bw
+    else:
+        y = y0
+        while y < y1 - 0.02:
+            bw = rnd.uniform(0.15, 0.22)
+            plank("PlankDeck", (x1 - x0, bw - 0.012, 0.04), ((x0 + x1) / 2, y + bw / 2, z), mats, rnd)
+            y += bw
+
+
+def boardwalk_a():
+    """A low boardwalk over the shallows: deck boards on joists and round piles going down into the water, cross
+    bracing, weed at the waterline."""
+    k.reset()
+    rnd = random.Random(474)
+    piles = k.mat("LogPile", WOOD_OLD)
+    for x in (-1.8, 0.0, 1.8):
+        for y in (-1.2, 1.2):
+            pile("LogPile", x, y, 0.66, -2.5, 0.08, piles)
+    joist = shades("BeamJoist", WOOD_DARK, rnd, 2, 0.04)
+    for x in (-1.8, 0.0, 1.8):
+        plank("BeamJoist", (0.12, 2.6, 0.12), (x, 0, 0.62), joist, rnd)
+    deck(rnd, -2.0, 2.0, -1.35, 1.35, 0.7, shades("PlankDeck", WOOD_OLD, rnd, 4, 0.06), along="x")
+    for x in (-0.9, 0.9):
+        do.ebox("BeamBrace", (1.9, 0.06, 0.08), (x, 1.2, 0.0), joist[0], rot=(0, 0.7, 0))
+    slime = k.mat("WeedSlime", (0.30, 0.40, 0.24))
+    for x in (-1.8, 0.0, 1.8):
+        for y in (-1.2, 1.2):
+            do.ecyl("WeedSlime", 0.088, 0.14, (x, y, -0.02), slime, verts=10)
+    return finish("boardwalk_a")
+
+
+def pier_straight_a():
+    """A straight pier: deck boards across joists on pairs of round piles, a low railing of posts and a rope, cleats."""
+    k.reset()
+    rnd = random.Random(475)
+    piles = k.mat("LogPile", WOOD_OLD)
+    joist = shades("BeamJoist", WOOD_DARK, rnd, 2, 0.04)
+    for y in (-3.6, -1.2, 1.2, 3.6):
+        for x in (-1.05, 1.05):
+            pile("LogPile", x, y, 0.62, -2.5, 0.09, piles)
+        plank("BeamJoist", (2.3, 0.12, 0.12), (0, y, 0.6), joist, rnd)
+    for x in (-1.05, 1.05):
+        plank("BeamJoist", (0.1, 8.0, 0.1), (x, 0, 0.5), joist, rnd)
+    deck(rnd, -1.2, 1.2, -4.0, 4.0, 0.7, shades("PlankDeck", WOOD_OLD, rnd, 4, 0.06), along="x")
+    rope = k.mat("RopeRail", (0.62, 0.50, 0.32))
+    for x in (-1.15,):
+        for y in (-3.6, -1.2, 1.2, 3.6):
+            plank("PostRail", (0.08, 0.08, 0.6), (x, y, 1.0), joist, rnd)
+        st.tube("RopeRail", [(x, -3.6, 1.25), (x, -2.4, 1.15), (x, -1.2, 1.25), (x, 0.0, 1.15), (x, 1.2, 1.25), (x, 2.4, 1.15), (x, 3.6, 1.25)],
+                [0.012] * 7, rope, ring=4, per=3)
+    for y in (-2.4, 2.4):
+        do.ebox("IronCleat", (0.18, 0.05, 0.05), (1.1, y, 0.75), k.mat("IronCleat", IRON))
+    return finish("pier_straight_a")
+
+
+def pier_end_platform():
+    """The pier's end: a square platform of deck boards on piles, a railing of posts and rails round three sides, a
+    lantern post, a bench, coiled rope and a mooring post."""
+    k.reset()
+    rnd = random.Random(476)
+    piles = k.mat("LogPile", WOOD_OLD)
+    joist = shades("BeamJoist", WOOD_DARK, rnd, 2, 0.04)
+    for x in (-2.3, -0.8, 0.8, 2.3):
+        for y in (-2.3, -0.8, 0.8, 2.3):
+            if abs(x) < 2 and abs(y) < 2 and rnd.random() < 0.5:
+                continue
+            pile("LogPile", x, y, 0.62, -2.5, 0.1, piles)
+    for y in (-2.3, -0.8, 0.8, 2.3):
+        plank("BeamJoist", (4.9, 0.12, 0.12), (0, y, 0.6), joist, rnd)
+    deck(rnd, -2.5, 2.5, -2.5, 2.5, 0.7, shades("PlankDeck", WOOD_OLD, rnd, 4, 0.06), along="y")
+    rail = shades("PlankRail", WOOD_DARK, rnd, 2, 0.04)
+    for (a, b) in (((-2.4, -2.4), (-2.4, 2.4)), ((-2.4, 2.4), (2.4, 2.4)), ((2.4, 2.4), (2.4, -2.4))):
+        a, b = Vector((a[0], a[1], 0)), Vector((b[0], b[1], 0))
+        n = 5
+        for i in range(n + 1):
+            p = a.lerp(b, i / n)
+            plank("PostRail", (0.08, 0.08, 0.75), (p.x, p.y, 1.07), rail, rnd)
+        mid = a.lerp(b, 0.5)
+        horiz = abs(b.x - a.x) > abs(b.y - a.y)
+        for z in (1.0, 1.4):
+            plank("PlankRail", ((b - a).length if horiz else 0.05, 0.05 if horiz else (b - a).length, 0.06), (mid.x, mid.y, z), rail, rnd)
+    plank("PostLantern", (0.1, 0.1, 2.2), (-2.4, -2.4, 1.8), rail, rnd)
+    chochin(rnd, (-2.2, -2.4, 2.6), 0.13, 0.32, k.mat("PaperLantern", (0.96, 0.90, 0.78), glow=True), k.mat("LacquerCap", (0.12, 0.1, 0.1)))
+    for i in range(3):
+        rope_ring("RopeCoil", (1.6, -1.6, 0.74 + i * 0.025), 0.22 - i * 0.04, 0.02, k.mat("RopeCoil", (0.62, 0.50, 0.32)))
+    return finish("pier_end_platform")
+
+
+def fence_plaster_wall_a():
+    """A plastered garden wall (tsuiji-bei): a footing of stones, a white plaster wall with a darker band of exposed
+    timber, a little tiled coping roof along its top."""
+    k.reset()
+    rnd = random.Random(477)
+    stones = shades("StoneFooting", STONES, rnd, 4, 0.05)
+    x = -1.0
+    while x < 1.0:
+        bw = rnd.uniform(0.25, 0.4)
+        rock("StoneFooting", (bw, 0.5, 0.3), (x + bw / 2, 0, 0), rnd.choice(stones), rnd, sink=0.05, yaw=0.0)
+        x += bw * 0.92
+    do.ebox("PlasterWall", (2.0, 0.42, 1.0), (0, 0, 0.78), k.mat("PlasterWall", PLASTER), bevel=0.02)
+    for x in (-0.98, 0.0, 0.98):
+        do.ebox("PostWall", (0.1, 0.44, 1.02), (x, 0, 0.78), k.mat("PostWall", WOOD_DARK))
+    do.ebox("BeamWall", (2.0, 0.44, 0.08), (0, 0, 1.25), k.mat("PostWall", WOOD_DARK))
+    tiles = shades("TileRoof", TILE, rnd, 3, 0.04)
+    small_tile_roof(rnd, 2.1, 1.5, 0.34, 0.45, tiles, ridge_r=0.07)
+    return finish("fence_plaster_wall_a")
+
+
+def fence_stone_wall_a():
+    """A low garden wall of fitted natural stones, moss and ferns on its top."""
+    k.reset()
+    rnd = random.Random(478)
+    mats = shades("StoneWall", STONES, rnd, 5, 0.06)
+    for row in range(4):
+        x = -1.05 + rnd.uniform(0, 0.1)
+        while x < 1.05:
+            w = rnd.uniform(0.2, 0.34)
+            h = rnd.uniform(0.16, 0.22)
+            rock("StoneWall", (w, 0.48, h), (x + w / 2, rnd.uniform(-0.02, 0.02), row * 0.19), rnd.choice(mats), rnd, sink=0.0, yaw=rnd.uniform(-0.06, 0.06))
+            x += w * 0.92
+    moss = k.mat("MossStone", MOSS)
+    for i in range(10):
+        k.blob("MossStone", (rnd.uniform(0.12, 0.25), 0.3, 0.03), (rnd.uniform(-0.95, 0.95), rnd.uniform(-0.05, 0.05), 0.8), moss, subdiv=1)
+    fronds = do._fern_fronds(rnd, (0.5, 0.0, 0.8), 7, (0.15, 0.25))
+    st.leaves("FernLeaflets", fronds, st.GREEN, rnd, 12, 0.03, "leafatlas_willow", (0, 3), droop=0.5, along=(0.12, 1.0),
+              frame=(Vector((0.5, 0, 0.9)), 0.3))
+    return finish("fence_stone_wall_a", vertex_colours=True)
+
+
+def komainu(rnd, loc, yaw, open_mouth, stone, plinth_mats):
+    """A komainu guardian dog in stone, seated on a tall plinth: a muscular chest, the curly mane in rows of round
+    curls, a broad head (one mouth open, one shut), front legs straight, a curled tail of curls, moss in the hollows."""
+    x, y, z = loc
+    c, s = math.cos(yaw), math.sin(yaw)
+    P = lambda dx, dy, dz: (x + dx * c - dy * s, y + dx * s + dy * c, z + dz)
+    k.box("StonePlinth", (0.55, 0.55, 0.9), P(0, 0, 0.45), plinth_mats[0], bevel=0.03, rot=(0, 0, yaw), segments=1)
+    k.box("StonePlinth", (0.65, 0.65, 0.12), P(0, 0, 0.96), plinth_mats[1], bevel=0.03, rot=(0, 0, yaw), segments=1)
+    zb = 1.02
+    k.blob("StoneKomainu", (0.34, 0.42, 0.3), P(0, 0.05, zb + 0.16), stone, rot=(0, 0, yaw), subdiv=2)
+    k.blob("StoneKomainu", (0.3, 0.26, 0.4), P(0, -0.1, zb + 0.38), stone, rot=(0.25, 0, yaw), subdiv=2)
+    for sx in (-0.09, 0.09):
+        do.ecyl("StoneKomainu", 0.05, 0.36, P(sx, -0.18, zb + 0.18), stone, verts=8)
+        k.blob("StoneKomainu", (0.08, 0.1, 0.05), P(sx, -0.21, zb + 0.02), stone, rot=(0, 0, yaw), subdiv=1)
+    k.blob("StoneKomainu", (0.3, 0.26, 0.26), P(0, -0.2, zb + 0.66), stone, rot=(0, 0, yaw), subdiv=2)
+    k.blob("StoneKomainu", (0.16, 0.1, 0.1), P(0, -0.34, zb + 0.61), stone, rot=(0, 0, yaw), subdiv=1)  # (the muzzle)
+    if open_mouth:
+        k.blob("StoneShadow", (0.1, 0.03, 0.04), P(0, -0.39, zb + 0.57), k.mat("StoneShadow", (0.30, 0.29, 0.27)), rot=(0, 0, yaw), subdiv=1)
+    for sx in (-0.07, 0.07):
+        k.blob("StoneShadow", (0.035, 0.02, 0.025), P(sx, -0.32, zb + 0.7), k.mat("StoneShadow", (0.30, 0.29, 0.27)), rot=(0, 0, yaw), subdiv=1)
+    for i in range(18):  # (the mane: rows of round curls round the head and down the back)
+        a = i / 18 * math.tau
+        k.blob("StoneCurl", (0.07, 0.07, 0.07), P(math.cos(a) * 0.16, -0.12 + math.sin(a) * 0.12, zb + 0.6 + math.sin(a * 2) * 0.05), stone, subdiv=1)
+    for i in range(6):  # (the tail: a cluster of curls against the back)
+        k.blob("StoneCurl", (0.09, 0.07, 0.09), P(rnd.uniform(-0.09, 0.09), 0.24, zb + 0.18 + rnd.uniform(0, 0.16)), stone, subdiv=1)
+    moss = k.mat("MossStone", MOSS)
+    for i in range(4):
+        k.blob("MossStone", (0.1, 0.08, 0.02), P(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.2, 0.2), 0.9), moss, subdiv=1)
+
+
+def shrine_komainu_pair():
+    """The shrine's pair of komainu facing each other across the path, one mouth open (a), one closed (un)."""
+    k.reset()
+    rnd = random.Random(479)
+    stone = k.mat("StoneKomainu", (0.70, 0.69, 0.64))
+    plinths = shades("StonePlinth", STONES, rnd, 2, 0.04)
+    komainu(rnd, (-1.75, 0, 0), -math.pi / 2 + math.pi, True, stone, plinths)
+    komainu(rnd, (1.75, 0, 0), math.pi / 2 + math.pi, False, stone, plinths)
+    for o in bpy.data.objects:  # (the dogs half again as big on their plinths: they read at the shrine's scale)
+        if o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith(("StoneKomainu", "StoneCurl", "StoneShadow")):
+            for v in o.data.vertices:
+                w = o.matrix_world @ v.co
+                cx = -1.75 if w.x < 0 else 1.75
+                nw = Vector((cx + (w.x - cx) * 1.5, w.y * 1.5, 1.02 + (w.z - 1.02) * 1.5))
+                v.co = o.matrix_world.inverted() @ nw
+    return finish("shrine_komainu_pair")
+
+
 def finish(name, vertex_colours=False):
     st.finish(name, OUT)
     path = os.path.join(OUT, name + ".glb")
@@ -1549,7 +1965,11 @@ PROPS = {f.__name__: f for f in (farm_hay_bale, farm_trough, farm_firewood, farm
                                   stone_lantern_tall_a, prop_andon_a, lantern_string_a, nobori_banner_a, nobori_banner_b,
                                   nobori_banner_c, wind_chime_stand_a, fence_wood_a, fence_bamboo_a, fence_bamboo_tall_a,
                                   beach_driftwood_a, daruma_stand_a, maneki_signboard_a, water_floating_lantern_a,
-                                  water_mooring_post_a, lawn_flowers_a, lawn_mushrooms_a, lawn_reeds_a, lawn_stone_a)}
+                                  water_mooring_post_a, lawn_flowers_a, lawn_mushrooms_a, lawn_reeds_a, lawn_stone_a,
+                                  farm_kura_storehouse, farm_water_wheel, farm_order_board, gate_small_a, boardwalk_a,
+                                  pier_straight_a, pier_end_platform, fence_plaster_wall_a, fence_stone_wall_a)}
+# (shrine_komainu_pair is not built: made of blobs it read as a poodle, not a carved guardian; it needs a sculpted
+# model, D207. The function stays as a start.)
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

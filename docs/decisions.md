@@ -2880,3 +2880,22 @@ four light realistic models from `real_props.py`, scattered by MultiMesh:
 
 `Lookdev.scene_mesh` turns a model into one MultiMesh mesh, one surface per material with the world's materials, and
 builds its levels of detail. Each model is made once.
+
+## D207 — The larger structures, realistic (phase 6 of D202, 10 Dec)
+
+In `real_props.py`, writing the same files as before:
+- **Storehouse (kura):** a footing of stones one by one, plaster walls, a namako base of grey tiles with raised white
+  joints, a tiled gable on roof boards, a studded plank door under a little tiled roof, a straw bale and a barrel.
+- **Water wheel:** a board hut on stones with a plank roof. The wheel has two tube rims, sixteen spokes a side and
+  paddles; its parts are named "WheelWood" so they stay under the "WaterWheel" pivot the game turns. A wooden
+  channel with water runs on posts, with moss.
+- **Order board:** weathered posts, a board of planks with pegged paper orders (red seals, brushed lines), a tiled
+  roof, a stone step, a red lantern.
+- **Small gate:** posts on footings, tie beams, a tiled roof, two slat doors (one ajar), a stone sill.
+- **Boardwalk and piers:** deck boards with gaps on joists, round piles into the water, bracing, a rope railing,
+  cleats, and on the pier's end a railed platform, a lantern post and coiled rope.
+- **Walls:** a plastered tsuiji wall with a timber band and a tiled coping; a fitted stone wall with moss and a fern.
+- Small roofs use `small_tile_roof`: boards under touching round-backed tiles. With gaps and nothing under them, the
+  tiles read as a comb.
+- **The komainu pair stays as it was.** Built from rounded shapes it read as a poodle, not a carved stone guardian; it
+  needs a sculpted model (Tripo, like the cast).
