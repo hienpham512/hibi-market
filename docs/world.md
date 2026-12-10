@@ -78,7 +78,7 @@ Related docs: `gdd.md` (loop, stores, customers), `economy.md` (numbers), `art-b
 ### 4.1 Layout
 > Update (D74): the farm land now reaches down from the hills to a **river bend, the lake shore and a sea cove**, for
 > fishing, traps, clam raking, lotus plots, seaweed lines, oyster rafts, salt pans and a fishing boat
-> (`game-flow.md` section 6).
+> (`game-flow.md` sections 9–10).
 
 A terraced hillside facing the lake, built in steps from the top (forest edge) down to the lower path toward
 the market.
@@ -203,7 +203,7 @@ market tour).
 ### 5.1 Setting
 > Update (D75): the terrain below is fixed, but the **market is built by the player from scratch** on a grid: ground
 > tiles, paths, piers, bridges, stalls, stores, restaurants, homes, services and decorations. The zones in 5.2 are
-> where land and water allow building, not pre-placed buildings (`game-flow.md` section 9).
+> where land and water allow building, not pre-placed buildings (`game-flow.md` section 11).
 
 The market lies where the **firefly river** *(working name: 蛍川 Hotaru-gawa)* meets the **mirror lake**
 *(working name: 鏡湖 Kagami-ko)*, beside a small crescent **beach** *(working name: 小春浜 Koharu-hama)*. Willow
