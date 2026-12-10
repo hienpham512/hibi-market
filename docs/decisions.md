@@ -2915,3 +2915,21 @@ textures (D179–D180). What was left was flat cards:
   still has builders for.
 - **The chunky pass on posts and beams stays** (the owner asked for chunkier frames in D124). It is the one
   remaining toy-like trait, to be asked about separately.
+
+## D209 — The owner's list, part 1: hover, plants by buildings, footprints, farm banners, place buttons, marker size (10 Dec)
+
+- **Hover:**
+  - What is under the mouse is found by its own model: the mouse ray against each building's and field's meshes,
+    boxes first, then triangles. It used to be the nearest centre within 2.6 m of the ground point. Clicks use the
+    same pick, so what is highlighted is what is clicked.
+  - The look is a steady soft lift of the object's own colours plus a cream outline round its silhouette (a second
+    pass pushed out along the normals, 2.5 px at any zoom), on its solid parts only. No more pulsing orange rim.
+- **Plants by buildings** (the owner: "too many flower bushes, they go through and cover everything"): the swap
+  (D202, D208) puts at most four plants a model, the ones furthest out, none inside the building's solid body, 20%
+  smaller.
+- **Footprints** (the owner: "like Hay Day, just what is needed"): the ground shade follows the building's solid
+  body (1.08× plus 25 cm, was the whole model's 1.35× plus 60 cm). The grass grows up to the walls and round the
+  plants. The farm's workshops lose their packed-earth yards and edge stones.
+- **Farm banners:** no signboard over the farm's roofs and no banner pole. The market keeps its shop signs.
+- **Place buttons:** buttons that only work in one place show only there (`GameHud.ONLY_IN`: the Tools on the farm).
+- **Markers:** the floating icons over fields and buildings stay fixed-size and are a third smaller.

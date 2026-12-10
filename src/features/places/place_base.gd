@@ -190,13 +190,10 @@ func ground_contact(model: Node3D, path: String) -> void:
 	for word: String in CONTACT_SKIP:
 		if file.contains(word):
 			return
-	var box := AABB()
-	var first: bool = true
-	for m: Node in model.find_children("*", "MeshInstance3D", true, false):
-		var mesh := m as MeshInstance3D
-		var b: AABB = model.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
-		box = b if first else box.merge(b)
-		first = false
+	# D209 (the owner: "the footprint ground of the factories, coop and barn is too big; like Hay Day, only what is
+	# needed"): the shade follows the building's own solid body, not its plants or yard
+	var box: AABB = RealGreenery._core_box(model)
+	var first: bool = box.size == Vector3.ZERO
 	if first or maxf(box.size.x, box.size.z) < 0.9 or maxf(box.size.x, box.size.z) > 14.0:
 		return
 	if _contact_material == null:
@@ -205,7 +202,7 @@ func ground_contact(model: Node3D, path: String) -> void:
 	var disc := MeshInstance3D.new()
 	disc.name = "Contact"
 	var quad := PlaneMesh.new()
-	quad.size = Vector2(box.size.x * 1.35 + 0.6, box.size.z * 1.35 + 0.6)
+	quad.size = Vector2(box.size.x * 1.08 + 0.25, box.size.z * 1.08 + 0.25)
 	disc.mesh = quad
 	disc.material_override = _contact_material
 	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -236,8 +233,8 @@ func clear_grass_under(node: Node3D) -> void:
 		var cells: Dictionary = _grass_index[mm]
 		for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 			var mi := m as MeshInstance3D
-			if mi.name == "Contact" or mi.mesh == null:
-				continue
+			if mi.name == "Contact" or mi.mesh == null or String(mi.name).begins_with("Yard") or _in_plant(mi, node):
+				continue  # (D209: the grass stays round the building's plants and up to its walls)
 			var box: AABB = mi.global_transform * mi.get_aabb()
 			if box.position.y > 0.5 or maxf(box.size.x, box.size.z) > 24.0:
 				continue
@@ -251,6 +248,15 @@ func clear_grass_under(node: Node3D) -> void:
 						var t: Transform3D = mm.get_instance_transform(i)
 						if r.has_point(Vector2(t.origin.x, t.origin.z)):
 							mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+
+
+static func _in_plant(mi: Node, top: Node) -> bool:
+	var p: Node = mi
+	while p != null and p != top:
+		if String(p.name).begins_with("Real_"):
+			return true
+		p = p.get_parent()
+	return false
 
 
 ## A model's size (its meshes' bounds, world units).
@@ -284,7 +290,14 @@ func _build_building(slot: BuildingSlot) -> Array[Vector3]:
 		life.setup(model, ground_material)
 	if clears_grass:
 		clear_grass_under(model)
-	if model != null:  # (its own iconic sign over the roof: D88)
+	if model != null and self is FarmBase:  # (D209, the owner: "remove the banners of the buildings and factories in the farm")
+		for banner: Node in model.find_children("BannerPole*", "", true, false):
+			banner.queue_free()
+		for yard: Node in model.find_children("Yard*", "", true, false):  # (D209: no big earth patch: the grass comes up to it)
+			yard.queue_free()
+		for edge: Node in model.find_children("EdgeStone*", "", true, false):
+			edge.queue_free()
+	if model != null and not (self is FarmBase):  # (its own iconic sign over the roof: D88; the market's only, D209)
 		var emblem: BuildingEmblem = null if model.has_meta(&"own_sign") else BuildingEmblem.for_slot(slot, game)
 		if emblem != null:
 			emblem.name = "Emblem"

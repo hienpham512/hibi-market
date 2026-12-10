@@ -251,6 +251,7 @@ func _show(place: StringName) -> void:
 	move_child(places[place], 0)
 	switch_ui.show_place(place)
 	if hud != null:
+		hud.set_place(place)
 		hud.atmosphere = (places[&"market"] as PlaceBase).atmosphere() if (places[&"market"] as PlaceBase).layout != null else 0
 		hud.panel.hide_panel()
 

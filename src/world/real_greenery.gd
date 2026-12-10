@@ -18,6 +18,8 @@ const SWAPS: Array[Array] = [
 ]
 const BUSH_PLANTS: Array[String] = ["azalea_bush_a", "hydrangea_bush_a"]
 const BUSH_WIDTH: float = 0.95
+## At most this many plants a model (D209).
+const MOST: int = 4
 
 static var _scenes: Dictionary = {}
 static var _card_re: RegEx
@@ -77,7 +79,8 @@ static func swap(model: Node3D) -> int:
 			into[key] = []
 		(into[key] as Array).append(mi)
 	var added: int = _fringes(model)
-	var inv: Transform3D = model.global_transform.affine_inverse() if model.is_inside_tree() else Transform3D()
+	var core: AABB = _core_box(model)  # (D209: the building's own solid body; plants never stand inside it)
+	var plans: Array = []  # [plant, at, scale, seed]
 	for key: String in greens:
 		var cards: Array = greens[key]
 		var box: AABB = _box(cards, model)
@@ -89,9 +92,8 @@ static func swap(model: Node3D) -> int:
 				plant = s[1]
 				own = s[2]
 				break
-		if not plant.is_empty() and _add(model, plant, Vector3(box.get_center().x, box.position.y, box.get_center().z),
-				maxf(box.size.x, box.size.z) / own, hash(key)):
-			added += 1
+		if not plant.is_empty():
+			plans.append([plant, Vector3(box.get_center().x, box.position.y, box.get_center().z), maxf(box.size.x, box.size.z) / own, hash(key)])
 		_drop(cards)
 	var n: int = 0
 	for key: String in bushes:
@@ -100,11 +102,37 @@ static func swap(model: Node3D) -> int:
 		var flowering: bool = cards.any(func(c: MeshInstance3D) -> bool: return painting(c).begins_with("azalea"))
 		var plant: String = "azalea_bush_a" if flowering else ("hydrangea_bush_a" if n % 2 == 0 else "fern_clump_a")
 		n += 1
-		if _add(model, plant, Vector3(box.get_center().x, box.position.y, box.get_center().z),
-				maxf(box.size.x, box.size.z) / BUSH_WIDTH, hash(key)):
-			added += 1
+		plans.append([plant, Vector3(box.get_center().x, box.position.y, box.get_center().z), maxf(box.size.x, box.size.z) / BUSH_WIDTH * 0.8, hash(key)])
 		_drop(cards)
+	# D209 (the owner: "too many flower bushes next to the buildings and factories, they go through and cover everything"):
+	# none inside the building's body, at most MOST a model (the ones furthest out), a little smaller
+	var outside: Array = plans.filter(func(pl: Array) -> bool:
+		var at: Vector3 = pl[1]
+		return core.size == Vector3.ZERO or not core.grow(0.25).has_point(Vector3(at.x, core.get_center().y, at.z)))
+	var centre: Vector3 = core.get_center()
+	outside.sort_custom(func(a: Array, b: Array) -> bool:
+		return Vector2(a[1].x - centre.x, a[1].z - centre.z).length() > Vector2(b[1].x - centre.x, b[1].z - centre.z).length())
+	for pl: Array in outside.slice(0, MOST):
+		if _add(model, pl[0], pl[1], pl[2] * 0.8, pl[3]):
+			added += 1
 	return added
+
+
+## The model's own solid body in its space: its meshes that are not greenery, not flat ground, not tiny.
+static func _core_box(model: Node3D) -> AABB:
+	var box := AABB()
+	var first := true
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var nm := String(mi.name)
+		if mi.mesh == null or nm.begins_with("Green") or nm.begins_with("Bush") or nm == "Contact" or not painting(mi).is_empty():
+			continue
+		var b: AABB = _to_model(mi, model) * mi.get_aabb()
+		if b.size.y < 0.15 or b.size.length() < 0.3:
+			continue
+		box = b if first else box.merge(b)
+		first = false
+	return box if not first else AABB()
 
 
 ## The cards' box in the model's own space.

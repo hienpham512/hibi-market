@@ -641,6 +641,7 @@ func _helpers_restock() -> void:
 # --- the hover glow -------------------------------------------------------------------------------------------------------
 
 const HOVER_GLOW: Shader = preload("res://src/features/economy/hover_glow.gdshader")
+const HOVER_OUTLINE: Shader = preload("res://src/features/economy/hover_outline.gdshader")
 var _hover_node: Node3D = null
 var _hover_material: ShaderMaterial
 var _hover_wait: float = 0.0
@@ -664,7 +665,7 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
 		return boat
-	var hit: Dictionary = p.pick_at(point, true)
+	var hit: Dictionary = _object_under(p, at)  # (D209: the object itself under the mouse, not its footprint)
 	if hit.is_empty():
 		return null
 	if hit.type == "piece":
@@ -675,6 +676,61 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			return p.piece_nodes[int(hit.index)]
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
+
+
+## D209 (the owner: "hovering should be detected by the object, not the footprint"): the building or field whose own
+## model the mouse ray meets first (each mesh's box, then its triangles), as pick_at gives it; {} for none.
+func _object_under(p: PlaceBase, at: Vector2) -> Dictionary:
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	if cam == null:
+		return {}
+	var from: Vector3 = cam.project_ray_origin(at)
+	var dir: Vector3 = cam.project_ray_normal(at)
+	var best: Dictionary = {}
+	var best_d: float = INF
+	if p.layout == null:
+		return {}
+	for slot: BuildingSlot in p.layout.buildings:
+		var node: Node3D = p.building_nodes.get(slot.id) as Node3D
+		if node == null or not is_instance_valid(node) or not node.is_visible_in_tree():
+			continue
+		var d: float = _ray_hits(node, from, dir)
+		if d < best_d:
+			best_d = d
+			best = {"type": "building", "slot": slot}
+	for i: int in p.layout.pieces.size():
+		var piece: PlacePiece = p.layout.pieces[i]
+		if piece.removed or i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
+			continue
+		var d: float = _ray_hits(p.piece_nodes[i], from, dir)
+		if d < best_d:
+			best_d = d
+			best = {"type": "piece", "index": i, "piece": piece}
+	return best
+
+
+## How far along the ray it first meets the node's meshes (INF if it misses): boxes first, triangles for the near ones.
+func _ray_hits(node: Node3D, from: Vector3, dir: Vector3) -> float:
+	var best: float = INF
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree() or mi.name == "Contact":
+			continue
+		var gt: Transform3D = mi.global_transform
+		var box: AABB = gt * mi.get_aabb()
+		if box.intersects_ray(from, dir) == null:
+			continue
+		var tri: TriangleMesh = mi.get_meta(&"tri") if mi.has_meta(&"tri") else null
+		if tri == null:
+			tri = mi.mesh.generate_triangle_mesh()
+			mi.set_meta(&"tri", tri)
+		var inv: Transform3D = gt.affine_inverse()
+		var hit: Dictionary = tri.intersect_ray(inv * from, (inv.basis * dir).normalized())
+		if hit.is_empty():
+			continue
+		var d: float = from.distance_to(gt * (hit["position"] as Vector3))
+		best = minf(best, d)
+	return best
 
 
 func _update_hover(delta: float) -> void:
@@ -701,10 +757,41 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 	if _hover_material == null:
 		_hover_material = ShaderMaterial.new()
 		_hover_material.shader = HOVER_GLOW
+		var rim := ShaderMaterial.new()
+		rim.shader = HOVER_OUTLINE
+		_hover_material.next_pass = rim
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
-		(m as MeshInstance3D).material_overlay = _hover_material if on else null
+		if _glows(m as MeshInstance3D, node):
+			(m as MeshInstance3D).material_overlay = _hover_material if on else null
 	if node is MeshInstance3D:
 		(node as MeshInstance3D).material_overlay = _hover_material if on else null
+
+
+## D209: the hover look goes on the object's solid parts only: not its ground shade, flat yard or path, nor its plants
+## (leaves are see-through cards: an outline round them drew pale blobs).
+func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
+	if mi.mesh == null or mi.name == "Contact":
+		return false
+	if (mi.get_aabb().size * mi.global_transform.basis.get_scale()).y < 0.06:
+		return false
+	var p: Node = mi
+	while p != null and p != owner_node:
+		if String(p.name).begins_with("Real_"):
+			return false
+		p = p.get_parent()
+	var mat: Material = mi.get_active_material(0)
+	if mat is ShaderMaterial:
+		var sh: Shader = (mat as ShaderMaterial).shader
+		if sh != null and (sh.resource_path.contains("leaf") or sh.resource_path.contains("card") or sh.resource_path.contains("grass") or sh.resource_path.contains("foliage")):
+			return false
+	if mat is ShaderMaterial:  # (a leaf atlas or a painted card: see-through)
+		for param: StringName in [&"albedo_texture", &"card", &"tuft", &"atlas"]:
+			var tex: Variant = (mat as ShaderMaterial).get_shader_parameter(param)
+			if tex is Texture2D and ((tex as Texture2D).resource_path.contains("leaf") or (tex as Texture2D).resource_path.contains("/cards/")):
+				return false
+	if mat is BaseMaterial3D and (mat as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		return false
+	return true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -773,7 +860,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.bubble.close()
 			click_animal(p, String(a[0]), int(a[1]))
 			return
-	var hit: Dictionary = p.pick_at(point, true)
+	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if p is FarmBase and point != Vector3.INF:  # (trees on free ground, D129: tap one; plant a sapling in hand on grass)
 		var tree_key: String = free_tree_at(point)
 		if not tree_key.is_empty():
@@ -2494,15 +2581,15 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	if sprite == null or not is_instance_valid(sprite):
 		sprite = Sprite3D.new()
 		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		sprite.fixed_size = true
-		sprite.pixel_size = 0.00042
+		sprite.fixed_size = true  # (D209: the same small size on screen at every zoom)
+		sprite.pixel_size = 0.00028
 		sprite.no_depth_test = true
 		sprite.render_priority = 2
 		var tag := Label3D.new()
 		tag.name = "Badge"
 		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		tag.fixed_size = true
-		tag.pixel_size = 0.0008
+		tag.pixel_size = 0.00055
 		tag.font_size = 26
 		tag.outline_size = 9
 		tag.modulate = Color(1, 0.95, 0.9)
@@ -2510,7 +2597,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		tag.no_depth_test = true
 		tag.render_priority = 3
 		tag.position = Vector3(0.0, -0.0, 0.0)
-		tag.offset = Vector2(34, -22)
+		tag.offset = Vector2(26, -16)
 		sprite.add_child(tag)
 		node.add_child(sprite)
 		_labels[node] = sprite
@@ -2519,7 +2606,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		return
 	var as_line: bool = line_only or Icons.is_line(icon_id)
 	sprite.texture = Icons.line_texture(icon_id) if as_line else Icons.best(icon_id)
-	sprite.pixel_size = 0.00042 if as_line else 0.00015  # (the full art is 256 px, the line icons 128; smaller: D106)
+	sprite.pixel_size = 0.00028 if as_line else 0.0001  # (the full art is 256 px, the line icons 128; smaller: D106, D209)
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge

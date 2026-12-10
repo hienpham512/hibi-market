@@ -621,3 +621,17 @@ class TimeRing extends Control:
 			draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * clampf(fraction, 0.0, 1.0), 40,
 				Color("ffd27a") if fraction > 0.1 else Color("ff8a6a"), 4.0, true)
 		draw_circle(c, r * 0.42, Color("ffd27a") if lit else Color(1, 1, 1, 0.35))
+
+
+## D209 (the owner: "what is only available in the farm or the market, only show its button there, e.g. the tools"):
+## the dock's buttons for one place shown only in that place.
+const ONLY_IN: Dictionary = {"hoe": &"farm"}
+
+
+func set_place(place: StringName) -> void:
+	for icon: String in ONLY_IN:
+		if not _dock.has(icon):
+			continue
+		var b: Control = _dock[icon]
+		var column: Control = b.get_parent().get_parent() as Control if b.get_parent() != null else null  # (captioned: column > centre > button)
+		(column if column != null else b).visible = ONLY_IN[icon] == place
