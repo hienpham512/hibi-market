@@ -123,12 +123,31 @@ static func family_of(base: String, grain: bool) -> String:
 	return "plain"
 
 
+## D213 (the owner: "keep the stall goods clean from snow"): food, fish and wares (bowls, plates, cups, jars, pots,
+## bottles) never take snow, even on an open shelf.
+const GOODS_WORDS: Array[String] = ["goods", "fish", "bowl", "plate", "dish", "cup", "jar", "pot", "bottle", "sake",
+	"tea", "food", "fruit", "ware", "sauce", "egg", "rice", "bun", "cake", "candy", "pickle", "tofu", "noodle", "item"]
+
+
+static func is_goods(base: String) -> bool:
+	var n: String = base.to_lower()
+	for k: String in FOODS:
+		if n.contains(k):
+			return true
+	for k: String in GOODS_WORDS:
+		if n.contains(k):
+			return true
+	return false
+
+
 static func _soft_material(look: Look, colour: Color) -> ShaderMaterial:
 	var fam: String = family_of(look.base, look.grain)
 	var f: Array = FAMILIES[fam]
 	var material := ShaderMaterial.new()
 	material.resource_name = "Soft_" + look.base
 	material.shader = SOFT_SHADER
+	if fam == "food" or is_goods(look.base):
+		material.set_shader_parameter(&"snow_take", 0.0)  # (D213: goods stay clean)
 	var grade: Color = Color(0.70, 0.63, 0.54) if fam == "straw" else (Color(0.42, 0.55, 0.52) if fam == "water" else Color.WHITE)  # (thatch: less glaring; still water: deep and glossy)
 	var c := Color(colour.r * grade.r, colour.g * grade.g, colour.b * grade.b, colour.a)
 	if fam != "water" and fam != "food":
@@ -270,8 +289,8 @@ static func material_for(look: Look, source: Material) -> Material:
 		material.shader = TOON_SHADER
 		material.set_shader_parameter(&"albedo", colour)
 		material.set_shader_parameter(&"shadow_tint", OBJECT_SHADOW)
-		if not soft_world or look.character:
-			material.set_shader_parameter(&"snow_take", 0.0)  # (D212: characters and item icons stay dry and clean)
+		if not soft_world or look.character or is_goods(look.base):
+			material.set_shader_parameter(&"snow_take", 0.0)  # (D212, D213: characters, item icons and goods stay clean)
 		if look.grain:
 			material.set_shader_parameter(&"grain_amount", 0.12)
 		if look.character:

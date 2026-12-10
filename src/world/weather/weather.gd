@@ -32,6 +32,10 @@ var forced: int = -1
 var _kind: int = -2
 var _heavy: bool = false
 var _particles: GPUParticles3D
+var _splashes: GPUParticles3D
+var _floor: GPUParticlesCollisionHeightField3D
+## D213: the place seen from above, so snow and rain stay out from under roofs.
+var shelter: WeatherShelter
 var _check: float = 0.0
 
 
@@ -79,66 +83,91 @@ func _process(delta: float) -> void:
 			_change(int(w[0]), bool(w[1]))
 		if lighting != null:
 			lighting.season_tint = TINTS[season_of(now)]
-	if _particles != null and camera != null:
-		_particles.global_position = camera.target_position + Vector3(0, AREA.y * 0.5, 0)
+	_place_falling()
 	_cover(delta)
+
+
+func _ready() -> void:
+	shelter = WeatherShelter.new()  # (D213: what is under a roof stays dry and clean)
+	shelter.name = "Shelter"
+	add_child(shelter)
+	if camera != null:
+		for c: Node in camera.find_children("*", "Camera3D", true, false):
+			(c as Camera3D).cull_mask &= ~WeatherShelter.PASS_LAYER
 
 
 func _change(kind: int, heavy: bool) -> void:
 	_kind = kind
 	_heavy = heavy
-	if _particles != null:
-		_particles.queue_free()
-		_particles = null
+	for n: Node in [_particles, _splashes, _floor]:
+		if n != null:
+			n.queue_free()
+	_particles = null
+	_splashes = null
+	_floor = null
 	if lighting != null:
-		var dim: float = {Kind.RAIN: 0.84, Kind.SNOW: 0.95, Kind.CLOUDY: 0.92}.get(kind, 1.0)
+		var dim: float = {Kind.RAIN: 0.86, Kind.SNOW: 0.96, Kind.CLOUDY: 0.92}.get(kind, 1.0)
 		lighting.mood_brightness = dim
-		lighting.mood_saturation = {Kind.RAIN: 0.9, Kind.CLOUDY: 0.94}.get(kind, 1.0)
+		lighting.mood_saturation = {Kind.RAIN: 0.92, Kind.CLOUDY: 0.94}.get(kind, 1.0)
 	if kind == Kind.CLEAR or kind == Kind.CLOUDY:
 		return
 	if UiMotion.is_reduced():
 		return
+	# D213: what falls lands on what is under it (roofs, eaves, trees, the ground) instead of passing through: a
+	# height field of the area round the camera's target, drawn again only when the target moves a few metres
+	_floor = GPUParticlesCollisionHeightField3D.new()
+	_floor.size = Vector3(AREA.x, AREA.y + 12.0, AREA.z)
+	_floor.resolution = GPUParticlesCollisionHeightField3D.RESOLUTION_512
+	_floor.update_mode = GPUParticlesCollisionHeightField3D.UPDATE_MODE_WHEN_MOVED
+	_floor.heightfield_mask = 1  # (not the characters, layer 2)
+	add_child(_floor)
 	_particles = GPUParticles3D.new()
-	_particles.amount = int({Kind.RAIN: 1400, Kind.SNOW: 900, Kind.PETALS: 320, Kind.LEAVES: 260}[kind] * (1.8 if heavy else 1.0))
-	_particles.lifetime = {Kind.RAIN: 1.1, Kind.SNOW: 9.0, Kind.PETALS: 10.0, Kind.LEAVES: 10.0}[kind]
+	_particles.amount = int({Kind.RAIN: 1100, Kind.SNOW: 700, Kind.PETALS: 160, Kind.LEAVES: 140}[kind] * (1.8 if heavy else 1.0))
+	_particles.lifetime = {Kind.RAIN: 1.2, Kind.SNOW: 16.0, Kind.PETALS: 10.0, Kind.LEAVES: 10.0}[kind]
 	_particles.preprocess = _particles.lifetime
 	_particles.visibility_aabb = AABB(-AREA, AREA * 2.0)
 	_particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_particles.collision_base_size = 0.02
+	_particles.layers = 2
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	pm.emission_box_extents = Vector3(AREA.x * 0.5, AREA.y * 0.5, AREA.z * 0.5)
 	pm.gravity = Vector3.ZERO
+	pm.collision_mode = ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT
 	var mesh := QuadMesh.new()
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.vertex_color_use_as_albedo = true
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	# (D121: nothing falls right in front of the lens: flakes, drops and petals fade out within a few metres of the
-	# camera, so they never cover the view as big blurry discs)
+	# (D121, D213: nothing falls right on the lens: fades out within a few metres, near enough for a walking view)
 	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
-	mat.distance_fade_min_distance = 4.0
-	mat.distance_fade_max_distance = 9.0
+	mat.distance_fade_min_distance = 1.0
+	mat.distance_fade_max_distance = 3.0
 	match kind:
-		Kind.RAIN:
-			pm.direction = Vector3(0.15, -1, 0)
+		Kind.RAIN:  # (D213: thin, faint streaks, as rain looks; a small splash where each drop lands)
+			pm.direction = Vector3(0.12, -1, 0)
 			pm.spread = 2.0
-			pm.initial_velocity_min = 22.0
-			pm.initial_velocity_max = 26.0
-			pm.color = Color(0.86, 0.92, 1.0, 0.55)
-			mesh.size = Vector2(0.07, 1.6)
+			pm.initial_velocity_min = 16.0
+			pm.initial_velocity_max = 19.0
+			pm.color = Color(0.8, 0.84, 0.9, 0.3)
+			mesh.size = Vector2(0.022, 0.6)
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+			mat.albedo_texture = _streak_texture()
+			pm.sub_emitter_mode = ParticleProcessMaterial.SUB_EMITTER_AT_COLLISION
+			pm.sub_emitter_amount_at_collision = 1
+			_splashes = _make_splashes(heavy)
 		Kind.SNOW:
 			pm.direction = Vector3(0, -1, 0)
 			pm.spread = 25.0
-			pm.initial_velocity_min = 1.2
-			pm.initial_velocity_max = 2.0
+			pm.initial_velocity_min = 0.9
+			pm.initial_velocity_max = 1.4
 			pm.turbulence_enabled = true
-			pm.turbulence_noise_strength = 0.6
-			pm.color = Color(1, 1, 1, 0.75)
-			pm.scale_min = 0.7
+			pm.turbulence_noise_strength = 0.5
+			pm.color = Color(1, 1, 1, 0.8)
+			pm.scale_min = 0.6
 			pm.scale_max = 1.3
-			mesh.size = Vector2(0.09, 0.09)  # (D147: seen from the high camera, 0.2 m flakes read as big white discs)
+			mesh.size = Vector2(0.06, 0.06)  # (D147, D213: real flakes are small)
 			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 			mat.albedo_texture = _dot_texture()
 		_:  # petals and leaves: drifting, turning
@@ -171,6 +200,80 @@ func _change(kind: int, heavy: bool) -> void:
 	_particles.process_material = pm
 	_particles.draw_pass_1 = mesh
 	add_child(_particles)
+	if _splashes != null:
+		add_child(_splashes)
+		_particles.sub_emitter = _particles.get_path_to(_splashes)
+	_place_falling()
+
+
+## D213: a raindrop's splash: a few tiny droplets thrown up and out, gone in a quarter of a second.
+func _make_splashes(heavy: bool) -> GPUParticles3D:
+	var sp := GPUParticles3D.new()
+	sp.name = "Splashes"
+	sp.amount = 900 if heavy else 600
+	sp.lifetime = 0.25
+	sp.visibility_aabb = AABB(-AREA, AREA * 2.0)
+	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sp.layers = 2
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3.UP
+	pm.spread = 55.0
+	pm.initial_velocity_min = 0.6
+	pm.initial_velocity_max = 1.3
+	pm.gravity = Vector3(0, -9.8, 0)
+	pm.scale_min = 0.6
+	pm.scale_max = 1.0
+	var fade := Gradient.new()
+	fade.set_color(0, Color(0.88, 0.9, 0.94, 0.45))
+	fade.set_color(1, Color(0.88, 0.9, 0.94, 0.0))
+	var ft := GradientTexture1D.new()
+	ft.gradient = fade
+	pm.color_ramp = ft
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2(0.035, 0.035)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.vertex_color_use_as_albedo = true
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_texture = _dot_texture()
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	mat.distance_fade_min_distance = 0.5
+	mat.distance_fade_max_distance = 1.5
+	mesh.material = mat
+	sp.process_material = pm
+	sp.draw_pass_1 = mesh
+	return sp
+
+
+## The falling things round the camera's target; their landing field follows in steps of a few metres (each step
+## draws it again).
+func _place_falling() -> void:
+	if camera == null:
+		return
+	var t: Vector3 = camera.target_position
+	if _particles != null:
+		_particles.global_position = t + Vector3(0, AREA.y * 0.5, 0)
+	if _floor != null:
+		var snapped := Vector3(snappedf(t.x, 6.0), snappedf(t.y, 3.0) + 4.0, snappedf(t.z, 6.0))
+		if not _floor.global_position.is_equal_approx(snapped):
+			_floor.global_position = snapped
+
+
+## A rain streak: bright in the middle, fading at both ends and at the sides.
+static func _streak_texture() -> Texture2D:
+	if _streak == null:
+		var img := Image.create(8, 64, false, Image.FORMAT_RGBA8)
+		for y: int in 64:
+			for x: int in 8:
+				var along: float = sin(PI * (float(y) + 0.5) / 64.0)
+				var across: float = 1.0 - absf((float(x) + 0.5) / 4.0 - 1.0)
+				img.set_pixel(x, y, Color(1, 1, 1, clampf(along * along * across * 1.4, 0.0, 1.0)))
+		_streak = ImageTexture.create_from_image(img)
+	return _streak
+
+
+static var _streak: Texture2D
 
 
 static var _dot: Texture2D
@@ -201,8 +304,8 @@ func _cover(delta: float) -> void:
 	var raining: bool = _kind == Kind.RAIN
 	var autumn_leaves: bool = _kind == Kind.LEAVES
 	var rate: float = 1.0 if forced < 0 else 50.0
-	cover_snow = move_toward(cover_snow, (1.0 if _heavy else 0.7) if snowing else 0.0, delta * rate * (1.0 / 150.0 if snowing else 1.0 / 400.0))
-	cover_wet = move_toward(cover_wet, (1.0 if _heavy else 0.75) if raining else 0.0, delta * rate * (1.0 / 20.0 if raining else 1.0 / 120.0))
+	cover_snow = move_toward(cover_snow, (0.52 if _heavy else 0.34) if snowing else 0.0, delta * rate * (1.0 / 150.0 if snowing else 1.0 / 400.0))
+	cover_wet = move_toward(cover_wet, (0.85 if _heavy else 0.6) if raining else 0.0, delta * rate * (1.0 / 20.0 if raining else 1.0 / 120.0))
 	cover_leaves = move_toward(cover_leaves, (0.8 if _heavy else 0.55) if autumn_leaves else 0.0, delta * rate * (1.0 / 200.0 if autumn_leaves else 1.0 / 600.0))
 	RenderingServer.global_shader_parameter_set(&"snow_cover", cover_snow)
 	RenderingServer.global_shader_parameter_set(&"wetness", cover_wet)

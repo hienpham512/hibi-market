@@ -79,7 +79,7 @@ void fragment() {
 	col = mix(col, sky_horizon_colour.rgb * 0.9, fres * sky_amount);
 	float foam = (1.0 - smoothstep(0.0, foam_width, thick)) * (0.55 + 0.45 * sin(world_pos.x * 3.0 + world_pos.z * 2.0 + TIME * 1.2));
 	col = mix(col, foam_colour, clamp(foam, 0.0, 1.0) * 0.6);
-	col = mix(snowy_water(col), vec3(0.86, 0.9, 0.92), rain_rings(world_pos.xz, TIME) * 0.55);  // (D212: the weather on the water)
+	col = mix(snowy_water(col), vec3(0.86, 0.9, 0.92), rain_rings(world_pos.xz, TIME) * 0.32 * open_sky(world_pos));  // (D212: the weather on the water)
 	ALBEDO = vec3(0.0);
 	EMISSION = col * (1.0 - 0.7 * night_glow);
 	ALPHA = clamp(thick * 10.0, 0.0, 1.0);

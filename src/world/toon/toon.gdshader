@@ -122,7 +122,7 @@ void fragment() {
 	base *= spirit_tint;
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	if (snow_take > 0.0) {  // (D212: the weather on it; never on characters or icons)
-		base = snow_on_part(wet_on(base), wn, world_pos, sway_amount > 0.0 ? min(snow_take, 0.35) : snow_take);
+		base = snow_on_part(wet_on(base, world_pos), wn, world_pos, sway_amount > 0.0 ? min(snow_take, 0.35) : snow_take);
 	}
 	ALBEDO = base;
 	EMISSION = base * glow_amount * night_glow;

@@ -2979,3 +2979,26 @@ grass-blade and both water shaders.
   of round discs.
 - **Never on characters or item icons** (`snow_take` 0 when built without the soft world): they stay dry and clean.
 - Forced weather (captures) sets the cover at once.
+
+## D213 — Real weather: under roofs stays dry, less snow and rain, drops land (10 Dec)
+
+The owner, on D212: "keep the stall goods clean inside from snow; the snow is too much, the rain is too much; the
+weather needs to look real, because later players will walk the market and the farm as a character in third person".
+- **Shelter** (`WeatherShelter`): once, and again after anything is placed, the place is drawn from straight above
+  for one frame. The pass turns depth into the height of the highest thing at each spot (240 m square, about 16 cm a
+  pixel), published as the `shelter_map` global.
+  - A surface more than about 0.7 m under something (a roof, an eave, a parasol, a tree) takes no snow and no wet
+    look. Goods on shelves, floors under eaves and the ground under trees stay clean and dry.
+  - Characters are drawn on layer 2 and left out of it, and so is the weather itself.
+- **Goods never take snow,** even on an open shelf: food, fish, bowls, plates, cups, jars, pots and bottles
+  (`ToonMaterials.is_goods`).
+- **Less snow:**
+  - Patches with broken, grainy edges, where the green blades poke out of the lawn. The even white powder is gone.
+  - At most 34% cover (light) or 52% (heavy); it was 70% or 100%.
+- **Less rain:** the wet look is half as dark and glossy as before, puddles are rarer, and rings on the water are
+  smaller and fewer.
+  - The streaks are thin (2 cm), faint and fade at both ends, like real rain. They were 7 cm white bars.
+- **What falls lands:** rain and snow stop on the roofs, trees and ground under them, through a particle height field
+  that follows the camera in 6 m steps. Each raindrop makes a small splash. Nothing fades in front of the lens until
+  within 1–3 m (near enough for a walking view later).
+- Measured: 60 fps (the cap) in clear weather, rain and snow at the market.

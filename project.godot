@@ -51,6 +51,19 @@ textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
+shelter_map={
+"type": "sampler2D",
+"value": ""
+}
+shelter_rect={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+shelter_level={
+"type": "vec4",
+"value": Vector4(-5, 60, 0, 0)
+}
+
 snow_cover={
 "type": "float",
 "value": 0.0

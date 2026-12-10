@@ -648,6 +648,8 @@ func walk_height(x: float, z: float) -> float:
 ## Something was placed or removed: the decks are gathered again when next asked.
 func decks_changed() -> void:
 	_decks_dirty = true
+	if weather != null and weather.shelter != null:
+		weather.shelter.mark_dirty()  # (D213: and what is under a roof)
 
 
 func _build_decks() -> void:

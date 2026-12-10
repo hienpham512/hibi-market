@@ -121,7 +121,7 @@ void fragment() {
 	foam = max(foam, line * step(0.0, through - foam_width) * (soft ? 0.0 : 1.0));
 	if (soft) { foam *= 0.35; }  // (a thin soft edge only)
 	colour = mix(colour, soft ? mix(colour, vec3(0.75, 0.78, 0.72), 0.6) : foam_colour, foam);
-	colour = mix(snowy_water(colour), vec3(0.86, 0.9, 0.92), rain_rings(world_pos.xz, TIME) * 0.55);  // (D212: the weather on the water)
+	colour = mix(snowy_water(colour), vec3(0.86, 0.9, 0.92), rain_rings(world_pos.xz, TIME) * 0.32 * open_sky(world_pos));  // (D212: the weather on the water)
 
 	ALBEDO = colour;
 	EMISSION = colour * (soft ? fill * 0.55 : fill) * mix(1.0, 0.7, night_glow) + sparkle_glow * 1.4;

@@ -32,7 +32,9 @@ void fragment() {
 	// D212: snow settles on the blades from the tips down; rain darkens them
 	vec3 wpos = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	ALBEDO = grass_leaves(ALBEDO, wpos);
-	ALBEDO = mix(wet_on(ALBEDO), vec3(0.92, 0.94, 0.98), clamp(snow_cover * 1.1 - UV.y * 0.8, 0.0, 1.0) * snow_cover * 0.85);
+	// (D213: blades in a snow patch are buried from the root up, their tips poking out; elsewhere they stay green)
+	float buried = snow_cover > 0.001 ? snow_patch(wpos) * open_sky(wpos) : 0.0;
+	ALBEDO = mix(wet_on(ALBEDO, wpos), vec3(0.9, 0.92, 0.96), clamp(buried * 1.4 - (1.0 - UV.y) * 0.9, 0.0, 1.0));
 	NORMAL = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 }
 

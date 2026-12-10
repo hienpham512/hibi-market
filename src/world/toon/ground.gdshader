@@ -252,7 +252,7 @@ void fragment() {
 	// D212: the weather on the ground: leaves, then rain (darker, puddles that mirror a little), then snow over all
 	colour = ground_leaves(colour, world_pos);
 	float pool = puddle(world_pos, world_normal);
-	colour = mix(wet_on(colour), colour * 0.4 + vec3(0.02, 0.03, 0.05), pool);
+	colour = mix(wet_on(colour, world_pos), colour * 0.55 + vec3(0.03, 0.04, 0.05), pool);
 	colour = snow_on(colour, world_normal, world_pos);
 	ALBEDO = colour;
 	ROUGHNESS = mix(0.95, 0.35, pool);

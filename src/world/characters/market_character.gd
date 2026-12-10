@@ -137,6 +137,7 @@ func _ready() -> void:
 		add_child(_puff)
 	_use_form(0)
 	_blob = _contact_shadow(shadow_size)
+	_off_world_layer(self)
 	add_child(_blob)
 	_blink_in = randf_range(BLINK_EVERY.x, BLINK_EVERY.y)
 	_show_expression(expression)
@@ -550,3 +551,13 @@ func _stand_on_ground(delta: float) -> void:
 	var h: float = _place_ref.call("walk_height", world.x, world.z)
 	var local_y: float = (get_parent() as Node3D).to_local(Vector3(world.x, h, world.z)).y if get_parent() is Node3D else h
 	position.y = lerpf(position.y, local_y, minf(1.0, delta * 12.0))
+
+
+
+## D213: characters are drawn on layer 2 (every camera sees it), so the weather's views of the world from above (what is
+## under a roof, where rain lands) leave out whoever happens to be standing there.
+static func _off_world_layer(n: Node) -> void:
+	if n is VisualInstance3D:
+		(n as VisualInstance3D).layers = 2
+	for c: Node in n.get_children():
+		_off_world_layer(c)
