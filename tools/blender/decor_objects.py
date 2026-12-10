@@ -483,10 +483,29 @@ def flowerbed_b():
         rod_x("TrellisRail", 0.016, -0.62, 0.62, 0.24, z, kt.bam, verts=6)
     for x in (-0.3, 0.0, 0.3):
         ecyl("TrellisCane", 0.016, 1.15, (x, 0.24, 0.72), kt.bam, verts=6)
-    for i, (x, z, s) in enumerate(((-0.35, 0.62, 0.48), (0.25, 0.75, 0.5), (-0.05, 1.08, 0.46), (0.42, 1.18, 0.38), (-0.45, 1.14, 0.36))):
-        k.card("Asagao", "flower_asagao", (s, s), (x, 0.235 - 0.01 * (i % 2), z), (math.pi / 2, 0, 0.05 * (i - 2)), shadow=False)
-    for x in (-0.6, 0.0, 0.6):
-        tuft("AsagaoFoot", "leaves_c", (0.3, 0.26), (x, 0.24, 0.12), yaw=x)
+    rnd = random.Random(312)  # (D193, realistic morning glories: vines climbing the canes, heart leaves, trumpet flowers)
+    vine_twigs = []
+    stem = k.mat("VineStem", (0.40, 0.52, 0.26))
+    for cx in (-0.58, -0.3, 0.0, 0.3, 0.58):
+        prev = Vector((cx, 0.24, 0.12))
+        for j in range(9):
+            z = 0.12 + (j + 1) * 0.13
+            p = Vector((cx + 0.035 * math.cos(j * 1.9), 0.24 + 0.035 * math.sin(j * 1.9), z))
+            st.tube("Vine", [tuple(prev), tuple(prev.lerp(p, 0.5)), tuple(p)], [0.005, 0.0045, 0.004], stem, ring=4, per=2)
+            vine_twigs.append((prev, prev.lerp(p, 0.5), p))
+            prev = p
+    st.leaves("AsagaoLeaves", vine_twigs, st.GREEN, rnd, 4, 0.11, cells=(2, 2, 0), droop=0.3, frame=(Vector((0, 0.24, 0.7)), 0.8))
+    colours = [(0.30, 0.42, 0.86), (0.52, 0.34, 0.80), (0.86, 0.40, 0.66), (0.36, 0.52, 0.90)]
+    for i in range(16):  # (trumpets: each its own colour, size and turn; a white throat)
+        tw = rnd.choice(vine_twigs[4:])
+        at = tw[2] + Vector((rnd.uniform(-0.05, 0.05), -0.05, rnd.uniform(-0.04, 0.04)))
+        r = rnd.uniform(0.045, 0.07)
+        col = k.mat(f"Asagao{i % 4}", colours[i % 4])
+        o = k.lathe(f"AsagaoBloom{i}", [(0.0, 0.0), (0.012, 0.0), (0.02, r * 0.5), (r * 0.8, r * 0.9), (r, r * 1.0), (0.0, r * 0.98)],
+                    tuple(at), col, verts=14)
+        o.rotation_euler = (math.pi / 2 + rnd.uniform(-0.4, 0.2), 0, rnd.uniform(-0.6, 0.6))
+        k.cyl(f"AsagaoThroat{i}", r * 0.35, 0.004, tuple(at + Vector((0, -r * 0.95, 0))), k.mat("AsagaoThroat", (0.96, 0.95, 0.98)), verts=10,
+              rot=(math.pi / 2, 0, 0))
     for (x, h) in ((-0.45, 1.05), (0.05, 1.3), (0.5, 0.92)):
         sunflower(kt, (x, -0.12, 0.13), h)
     return "flowerbed_b"
@@ -555,7 +574,18 @@ def pot_plant_b():
     k.cyl("PotBand", 0.197, 0.04, (0, 0, 0.17), k.mat("GlazeBand", (0.36, 0.42, 0.56)), verts=14)
     k.cyl("Soil", 0.19, 0.02, (0, 0, 0.29), kt.soil, verts=12)
     for i in range(3):
-        tuft("Fern", "fern_a", (0.62, 0.5), (0, 0, 0.24), yaw=i * math.pi / 3, normal_up=0.4)
+        pass
+    rnd = random.Random(315)  # (D193: real fern fronds: narrow leaflets along arching midribs)
+    fronds = []
+    for i in range(12):
+        a = i * math.tau / 12 + rnd.uniform(-0.2, 0.2)
+        out = Vector((math.cos(a), math.sin(a), 0.0))
+        ln = rnd.uniform(0.3, 0.5)
+        base = Vector((0, 0, 0.28))
+        fronds.append((base, base + out * ln * 0.4 + Vector((0, 0, ln * 0.4)), base + out * ln + Vector((0, 0, ln * 0.15))))
+        st.tube("FernRib", [tuple(t) for t in fronds[-1]], [0.004, 0.003, 0.0015], k.mat("FernRib", (0.32, 0.46, 0.20)), ring=4, per=3)
+    st.leaves("FernLeaflets", fronds, st.GREEN, rnd, 10, 0.06, "leafatlas_willow", (0, 3), droop=0.5, along=(0.15, 1.0),
+              frame=(Vector((0, 0, 0.4)), 0.5))
     return "pot_plant_b"
 
 
@@ -571,7 +601,22 @@ def pot_cluster_a():
         k.lathe("Pot", [(0.0, 0), (0.13 * s, 0.0), (0.17 * s, 0.22 * s), (0.2 * s, 0.26 * s), (0.2 * s, 0.3 * s), (0.0, 0.3 * s)],
                 (x, y, 0), glaze, verts=12)
         k.cyl("Soil", 0.17 * s, 0.02, (x, y, 0.28 * s), kt.soil, verts=10)
-        tuft("Flowers", card, size, (x, y, 0.26 * s), yaw=i * 0.8)
+        rnd = random.Random(316 + i)  # (D193: real flowers in each pot)
+        heads = st_heads = []
+        atlas, cells = {"hydrangea_b": ("leafatlas_hydrangea", (3, 3, 1)), "flower_kiku": ("leafatlas_cosmos", (1, 1)),
+                        "flower_cosmos": ("leafatlas_cosmos", (0, 2, 3))}.get(card, ("leafatlas_cosmos", (0,)))
+        stems = []
+        for q in range(9 if card != "hydrangea_b" else 4):
+            base = Vector((x, y, 0.27 * s))
+            top = base + Vector((rnd.uniform(-0.12, 0.12) * s, rnd.uniform(-0.12, 0.12) * s, rnd.uniform(0.15, 0.3) * s))
+            stems.append((base, base.lerp(top, 0.5), top))
+        st.leaves(f"PotLeaves{i}", stems, st.GREEN, rnd, 3, 0.07 * s, cells=(0, 1), droop=0.3, frame=(Vector((x, y, 0.35 * s)), 0.3))
+        if card == "hydrangea_b":
+            for t in stems:
+                heads += _head_twigs(t[2], rnd, 10, 0.07 * s)
+            st.leaves(f"PotFlowers{i}", heads, FLOWER_SHADE, rnd, 3, 0.055 * s, atlas, cells, droop=-0.4, lift=0.2)
+        else:
+            st.leaves(f"PotFlowers{i}", stems, FLOWER_SHADE, rnd, 1, 0.09 * s, atlas, cells, droop=-0.7, along=(0.97, 1.0), lift=0.2)
     return "pot_cluster_a"
 
 
@@ -581,12 +626,35 @@ def bush(name, kt, rnd, w, h, textures, count, size, core_col):
 
 
 def grass_tall_a():
-    """A clump of tall pampas grass (susuki) with cream plumes over a low tuft."""
+    """D193, a real clump of pampas grass (susuki): long arching narrow blades from the clump, and tall stems topped by
+    silvery-beige plumes of fine strands, nodding, each stem its own height and lean."""
     k.reset()
-    for i in range(4):
-        k.card(f"Pampas{i}", "pampas_a", (0.95, 1.35), (0, 0, 0.66), (math.pi / 2, 0, i * math.pi / 4 + 0.2), normal_up=0.35, shadow=False)
-    tuft("Base", "grass_tuft", (0.7, 0.42), (0, 0, 0), yaw=0.5)
-    return "grass_tall_a"
+    rnd = random.Random(320)
+    blades = []
+    for i in range(40):
+        a = rnd.uniform(0, math.tau)
+        base = Vector((math.cos(a) * rnd.uniform(0, 0.12), math.sin(a) * rnd.uniform(0, 0.12), 0.0))
+        out = Vector((math.cos(a), math.sin(a), 0.0))
+        h = rnd.uniform(0.45, 0.95)
+        blades.append((base, base + out * h * 0.12 + Vector((0, 0, h * 0.55)), base + out * h * 0.5 + Vector((0, 0, h * 0.75))))
+    st.leaves("SusukiBlades", blades, ((0.30, 0.40, 0.20), (0.44, 0.54, 0.28), (0.60, 0.66, 0.36), (0.80, 0.80, 0.52)), rnd, 3, 0.2,
+              "leafatlas_willow", (0, 3), droop=0.2, along=(0.1, 1.0), frame=(Vector((0, 0, 0.4)), 0.6))
+    stem = k.mat("SusukiStem", (0.66, 0.62, 0.40))
+    plumes = []
+    for i in range(rnd.randint(6, 9)):
+        a = rnd.uniform(0, math.tau)
+        h = rnd.uniform(1.0, 1.5)
+        lean = Vector((math.cos(a), math.sin(a), 0.0)) * rnd.uniform(0.08, 0.25)
+        base = Vector((math.cos(a) * 0.05, math.sin(a) * 0.05, 0.0))
+        top = base + lean + Vector((0, 0, h))
+        st.tube("SusukiStem", [tuple(base), tuple(base.lerp(top, 0.5) + lean * 0.2), tuple(top)], [0.006, 0.005, 0.004], stem, ring=4, per=3)
+        for q in range(8):  # (the plume: fine strands drooping from the stem's top)
+            d = (lean.normalized() * 0.6 + Vector((rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 0.2))).normalized()
+            e = top + d * rnd.uniform(0.18, 0.3) - Vector((0, 0, rnd.uniform(0.05, 0.15)))
+            plumes.append((top - Vector((0, 0, 0.05)), top.lerp(e, 0.5) + Vector((0, 0, 0.03)), e))
+    st.leaves("SusukiPlume", plumes, FLOWER_SHADE, rnd, 4, 0.12, "leafatlas_needle", (0, 1, 2, 3), droop=0.8, along=(0.2, 1.0),
+              frame=(Vector((0, 0, 1.2)), 0.5), lift=0.25)
+    return st.finish("grass_tall_a", OUT)[0]
 
 
 def lotus_flower(kt, loc, s=1.0, rnd=None):
@@ -1332,7 +1400,8 @@ def tile_gravel_a():
 # --- D169: the realistic plants (the trees' way: twigs and single painted leaves and flowers) -------------------------
 
 FLOWER_SHADE = ((0.5, 0.5, 0.5), (0.7, 0.7, 0.7), (0.88, 0.88, 0.88), (1.0, 1.0, 1.0))  # (full-colour flowers: shade only)
-REAL_PLANTS = {"hedge_box_a", "flowerbed_a", "hydrangea_bush_a", "azalea_bush_a"}  # (exported with their vertex colours)
+REAL_PLANTS = {"hedge_box_a", "flowerbed_a", "hydrangea_bush_a", "azalea_bush_a", "flowerbed_b", "grass_tall_a", "pot_plant_b",
+               "pot_cluster_a"}  # (exported with their vertex colours)
 
 
 def _shell_twigs(rnd, n, centre, radii, inner=0.65, min_z=0.04, upper=True):

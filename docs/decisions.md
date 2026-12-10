@@ -2618,3 +2618,13 @@ already (it differs now, and that is the main cause of the different face render
 - The regenerated files are the owner's art: not committed. A full backup of the previous files is in
   `art_source/backup_20261210_characters/` (uncommitted).
 - Colour is not changed yet: the pipeline's flat repaint is kept, pending the owner's word on what looks wrong.
+
+## D193 — The last decor plants in the realistic style (10 Dec)
+- **Morning-glory bed** (`flowerbed_b`): vines spiralling up the bamboo canes, heart-shaped leaves along them, and 16
+  trumpet flowers, each its own colour (blue, violet, pink), size and turn, with a white throat (no more cards).
+- **Pampas grass** (`grass_tall_a`, susuki): 40 long arching blades, and 6–9 stems each its own height and lean,
+  topped by silvery-beige plumes of fine drooping strands.
+- **Potted fern** (`pot_plant_b`): 12 fronds of narrow leaflets along arching midribs.
+- **Flower pots** (`pot_cluster_a`): hydrangea heads of florets, white daisy-like chrysanthemums, pink cosmos, on
+  leafy stems.
+- All four export with their vertex colours (`REAL_PLANTS`).
