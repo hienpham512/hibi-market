@@ -39,6 +39,8 @@ func run(on: Places, to_folder: String) -> void:
 		places.switch_ui.visible = false
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var focused: bool = false
+	for arg: String in args:
+		focused = focused or arg.begins_with("--piece=")
 	for flag: String in ["--pond", "--house", "--trees", "--kit", "--plant", "--factories", "--water", "--hud", "--store", "--windows", "--workshops"]:
 		focused = focused or args.has(flag)
 	if not focused:  # (the general tour only when no single subject was asked for)
@@ -143,6 +145,21 @@ func run(on: Places, to_folder: String) -> void:
 		places.play._show_orchard(farm)
 		await _wait(1.0)
 		await _shot("p_planted_bearing")
+		get_tree().quit()
+		return
+	var piece_arg: String = ""
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--piece="):
+			piece_arg = arg.substr(8)
+	if not piece_arg.is_empty():  # (D191: one placed piece close, by its model's name, from two corners)
+		for i: int in farm.layout.pieces.size():
+			var pc: PlacePiece = farm.layout.pieces[i]
+			if pc.model != null and pc.model.resource_path.contains(piece_arg) and farm.piece_nodes[i] != null:
+				for c: int in [0, 2]:
+					await _view(farm, farm.piece_nodes[i].global_position, 0.06, c)
+					await _wait(1.4)
+					await _shot("piece_%s_%d" % [piece_arg, c])
+				break
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--workshops"):  # (D190: each workshop at work, close)

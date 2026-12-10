@@ -2592,3 +2592,11 @@ The owner: "the workshops need animation while they are working".
   (stone); steamers, drying trays (straw weave); tubs, buckets, the mortar and mallet, the press, counters (wood).
 - `--soft-farm-demo=… --workshops`: every workshop at work, close.
 - Screenshot (local only): `docs/screenshots/realistic/workshops_working.jpg`.
+
+## D191 — Realistic bamboo; a demo for any one piece (10 Dec)
+- `nature_bamboo_a` (`soft_trees.py`, now in its "build all"):
+  - 10–14 culms, each its own height (2.8–4.8 m), thickness, lean and green (young fresh, old yellow-olive),
+    segmented by paler swollen nodes every ~0.38 m.
+  - From the upper nodes, twig sprays of narrow pointed leaves (3,360 leaves).
+  - Young shoots (takenoko) and fallen leaves at the foot.
+- `--soft-farm-demo=… --piece=<model name>`: one placed piece close, from two corners (checking any redrawn piece).

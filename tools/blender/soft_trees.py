@@ -847,8 +847,58 @@ def bush_kuwa_a():
     return bush_berries("bush_kuwa_a", random.Random(210), (0.46, 0.14, 0.38))  # (D164: a little brighter, to show on the leaves)
 
 
+BAMBOO_LEAF = ((0.16, 0.30, 0.12), (0.28, 0.46, 0.18), (0.44, 0.62, 0.24), (0.70, 0.80, 0.40))
+
+
+def nature_bamboo_a():
+    """D191, realistic bamboo (the owner: "redraw everything left, realistic, every piece its own"): a clump of tall
+    culms, each its own height, thickness, lean and green (young ones fresh, old ones going yellow-olive), segmented by
+    paler swollen nodes; from the nodes in their upper half, short twig sprays of narrow pointed leaves; a few young
+    shoots (takenoko) and fallen leaves at the foot."""
+    k.reset()
+    rnd = random.Random(191)
+    foot(rnd, 0.9, ferns=1)
+    culm_tones = [k.mat(f"Culm{i}", c) for i, c in enumerate(((0.40, 0.58, 0.28), (0.46, 0.62, 0.30), (0.56, 0.62, 0.32), (0.62, 0.62, 0.36)))]
+    node_mat = k.mat("CulmNode", (0.70, 0.74, 0.50))
+    TRUNK.update({"pts": [Vector((0, 0, 0)), Vector((0, 0, 1))], "radii": [0.05, 0.04], "bark": culm_tones[0]})
+    twigs = []
+    for c in range(rnd.randint(10, 14)):
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.0, 0.45)
+        base = Vector((math.cos(a) * r, math.sin(a) * r, 0.0))
+        h = rnd.uniform(2.8, 4.8)
+        rad = rnd.uniform(0.032, 0.058)
+        lean = Vector((math.cos(a) * rnd.uniform(0.05, 0.25), math.sin(a) * rnd.uniform(0.05, 0.25), 0.0))
+        pts = [base + lean * (t * t) * h + Vector((0, 0, h * t)) for t in (0.0, 0.33, 0.66, 1.0)]
+        mat = rnd.choice(culm_tones)
+        tube(f"Culm{c}", [tuple(p) for p in pts], [rad, rad * 0.95, rad * 0.85, rad * 0.55], mat, ring=10, per=4)
+        nodes = int(h / 0.38)
+        for n in range(1, nodes):
+            t = n / nodes
+            p = base + lean * (t * t) * h + Vector((0, 0, h * t))
+            k.cyl(f"CulmRing{c}_{n}", rad * (1.0 - 0.4 * t) * 1.12, 0.03, tuple(p), node_mat, verts=10)
+            if t > 0.4 and rnd.random() < 0.92:  # (a twig spray from the node)
+                for q in range(rnd.randint(2, 3)):
+                    ya = rnd.uniform(0, math.tau)
+                    d = Vector((math.cos(ya), math.sin(ya), rnd.uniform(-0.1, 0.35))).normalized()
+                    ln = rnd.uniform(0.25, 0.55)
+                    e = p + d * ln
+                    m = p + d * ln * 0.5 + Vector((0, 0, 0.04))
+                    twigs.append((p, m, e))
+                    tube(f"BambooTwig{c}_{n}_{q}", [tuple(p), tuple(m), tuple(e)], [0.008, 0.006, 0.003], mat, ring=4, per=2)
+    leaves("BambooLeaves", twigs, BAMBOO_LEAF, rnd, 13, 0.16, "leafatlas_willow", (0, 0, 1, 3), droop=0.5, along=(0.25, 1.0))
+    for i in range(rnd.randint(2, 4)):  # (young shoots)
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.3, 0.7)
+        hh = rnd.uniform(0.15, 0.35)
+        k.lathe(f"Takenoko{i}", [(0, 0), (0.06, 0.0), (0.05, hh * 0.5), (0.02, hh * 0.9), (0, hh)], (math.cos(a) * r, math.sin(a) * r, 0.12),
+                k.mat("TakenokoSheath", (0.52, 0.40, 0.26)), verts=10)
+    fallen(rnd, (0.70, 0.64, 0.36), 10, 0.9, (0.1, 0.025, 0.01))
+    return finish("nature_bamboo_a", WORLD)
+
+
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
-       tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a]
+       tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a, nature_bamboo_a]
 
 
 def export(path):
