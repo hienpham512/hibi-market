@@ -1,3 +1,23 @@
+> **10 Dec, evening (D201–D212; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
+> - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
+> - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
+>   thatch-fringe card in the buildings are swapped for real models (`tools/blender/real_props.py`, `RealGreenery`).
+> - **The owner's list:**
+>   - Hover by the object's own model, with a soft lift and a cream outline (D209).
+>   - Fewer plants by buildings (at most 4, never inside them) and smaller footprints (D209).
+>   - No farm banners or yards; Tools only on the farm; smaller markers (D209).
+>   - Pen upgrades in the coop and barn window, and workshops that breathe while working (D210).
+>   - The market's name on a carved lacquer signboard in Yuji Syuku (D210); 90 koi near the banks (D210).
+>   - Walkers stand on the ground or a bridge deck, and the townsfolk never cross water without one (D211).
+>   - Snow, rain and autumn leaves lie on roofs, tiles, ground and water (D212).
+> - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
+> - **Open:**
+>   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.
+>   - The komainu needs a Tripo sculpt.
+>   - Market goods on stall shelves also take snow.
+>   - The WorkshopLife beat and the pen upgrade were not checked by eye in the game.
+
 > **10 Dec, midday (D197–D200; the owner fixing characters in the Character Studio):** on `feature/d123-factories`.
 > Nothing merged or pushed. The character files are the owner's art and stay uncommitted. Backups are in each
 > `art_source/characters/<id>/work/`.
