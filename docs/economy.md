@@ -54,3 +54,19 @@ Rule of thumb: product price ≈ ingredient value × 1.3–1.6, plus a time bonu
 - Every coin movement goes into an append-only ledger; every write has a request id; rate limit 30/min.
 - Seasonal and main markets have separate boards.
 - No betting of coins or items, ever.
+
+## Currencies (D244, 10 Dec)
+- **Coins (銭):** the main currency.
+- **心付け Kokorozuke (tips):** replaces kitsunebi. Any customer may tip at random (rarer tiers and spirits more often);
+  buys rare seeds and trees, rare decorations, trader-ship goods and a few premium upgrades. Never for real money.
+  Saved kitsunebi convert 1:1.
+
+## Farm makes vs stalls cook (D245, 10 Dec)
+If it keeps or is an ingredient, the farm makes it; if it's eaten hot or fresh at the counter, the stall cooks it from
+farm ingredients (stall recipe lists). The vegetable stall sells raw produce only. Full table:
+`docs/requests/2026-12-10-owner-overnight-list.md` section 2.2.
+
+## Rare seeds, seasonal crops, rare orders (D246, 10 Dec)
+Seasonal crops plantable only in season; rare seeds and trees drop from orders and customers (better odds from rarer
+customers; some sold by the trader ship for kokorozuke); Rare+ customers always bring long orders (3–6 items, longer
+time, bigger rewards).

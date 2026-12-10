@@ -3531,3 +3531,22 @@ The owner: "my Mac is so laggy when the game is on, the game lags too; check for
   (`com.apple.Virtualization`) was running earlier, and a VM's memory is wired. With the editor and the game both
   open as well, macOS has little room left and compresses and swaps. Worth checking Activity Monitor → Memory for
   the VM's app.
+
+## D244 — Kitsunebi becomes 心付け kokorozuke, tips from any customer (10 Dec)
+The owner asked whether to keep the night currency or turn it into random tips from any customer with a
+notification. Decision (Claude, for the owner): coins stay the main currency; kitsunebi is retired and becomes
+kokorozuke, tipped at random by any customer (rarer tiers and spirits more often), shown as a notification, spent on
+rare seeds and trees, rare decorations, trader-ship goods and a few premium upgrades; saved kitsunebi convert 1:1.
+
+## D245 — The farm makes ingredients; stalls cook counter food (10 Dec)
+The owner: ramen, sushi, takoyaki, gyoza and similar should be recipes of their stalls, not farm factories (except
+the vegetable stall). Rule: if it keeps or is an ingredient, the farm makes it; if it is eaten hot or fresh at the
+counter, the stall cooks it. Counter-food factories are removed; ingredient workshops expanded. Table in
+docs/requests/2026-12-10-owner-overnight-list.md 2.2.
+
+## D246 — The owner's overnight list (10 Dec)
+28 items (floating text, name plates, notifications, achievements, NPC stories, HUD and hide-UI, farm land signs and
+placeable plots, rotation, farmhouse interior, ponds, land expansion, seasonal and rare seeds, rare customers' long
+orders, grass ground, NPCs off water, tree bases, lake lamps, home move-in cards, pharmacy, the bansho guard post and
+lost items, NPC fishermen, the boat store, ship schedules with notifications, the land office run by Ishida). Brief,
+decisions and priorities: docs/requests/2026-12-10-owner-overnight-list.md. (Owner, written by Claude in chat.)

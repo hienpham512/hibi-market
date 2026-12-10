@@ -1,5 +1,9 @@
 # HANDOFF — start here
 
+> **NEXT (owner, 10 Dec night): work through `docs/requests/2026-12-10-owner-overnight-list.md` overnight without
+> stopping for approval, in its priority order (section 4), with the performance rules (section 5); decisions
+> D244–D246 are already taken. Update this block in the morning (section 6).**
+
 **State (10 Dec, night, D236–D243):** branch `feature/d123-factories`. Nothing merged or pushed (waiting for the
 owner's yes). Unit tests: 256 pass; the one known failure is `test_placeholders_within_budget` (the owner's
 modified placeholder models are over the triangle budget: the owner's call). `tools/smoke_play.sh`: no errors.
