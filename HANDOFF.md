@@ -1,4 +1,4 @@
-> **10 Dec, evening (D201–D223; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
+> **10 Dec, evening (D201–D230; the owner's 12-item list and the realistic redraw):** on `feature/d123-factories`.
 > Nothing merged or pushed. Tests: 246 pass; the known failure is `test_placeholders_within_budget`.
 > - **Performance (D201):** LODs for merged meshes; small things lose shadows below High. About 65–74 fps at Medium.
 > - **Realistic redraw (D202–D208):** the farm and town props, larger structures, lawn plants, and every plant or
@@ -25,6 +25,16 @@
 >   seated by hand, shops any time; D221: weather and season demand, weather tips on the HUD; D223: Hay Day
 >   materials: drops, upgrades and land need them, obstacles cleared with tools). D222: a calmer HUD (four buttons
 >   and one Menu card). Balance (drop rates, upgrade materials, deeds) is first-pass and needs play-testing.
+> - **D224–D230 (10 Dec, evening):**
+>   - places sell by themselves (sellers only speed up); one sale line per customer; no district stars;
+>   - townsfolk sit on benches and chat;
+>   - the orders window stays open, and its badge shows only orders ready to deliver;
+>   - a lighter farm at night, and lantern lights held and faded;
+>   - rice paddies to buy, with 売地 boards; the land office with a map (market);
+>   - the coop, barn and pond windows like the factories'.
+> - **Next:** music, ambient sound, UI sounds and Japanese voices. The game has no audio files yet; plan: generated
+>   placeholder music like Hibi Town's, and macOS Japanese voices as placeholders until real ones. Online (Nakama)
+>   only when trading and visits are built: the Backend interface is ready.
 > - **Shots** (local only): `docs/screenshots/gate_sign.jpg`, `weather_cover.jpg`, `weather_market.jpg`.
 > - **Open:**
 >   - Chunky building posts (THICKEN 1.65): thin them or keep them? Asked, no answer yet.
