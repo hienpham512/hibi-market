@@ -89,6 +89,8 @@ func _process(delta: float) -> void:
 ## stroll first.)
 func _shopping(id: StringName) -> bool:
 	var c := market.present_ids.get(id) as MarketCharacter
+	if c != null and is_instance_valid(c) and c.has_meta(&"keeper"):
+		return true  # (D216: at work in her shop: she doesn't come shopping meanwhile)
 	return c != null and is_instance_valid(c) and walking.has(c)
 
 

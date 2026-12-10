@@ -77,7 +77,7 @@ P = [
     ("bathhouse", "Bathhouse", "SERVICE", (4, 6), [W + "town_sento.glb"], 500, 8, [LAND], dict(needs_path=True, town="sento", icon="town_sento")),
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
     # D216 (the owner: "more default buildings in the market: a pharmacy for the doctor, a school…")
-    ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service")),
+    ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service", keeper="c19_midori")),
     ("school", "Terakoya school", "SERVICE", (5, 5), [W + "town_terakoya.glb"], 550, 5, [LAND], dict(needs_path=True, atmosphere=6, icon="category_service")),
     # the story's ruins and the old road (placed by the game, never moved)
     ("ruin_gate", "The old market gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),
@@ -128,7 +128,7 @@ def main():
                  "models = PackedStringArray(" + ", ".join(f'"{m}"' for m in models) + ")", f"cost = {cost}",
                  f"unlock_level = {unlock}", "cells = PackedStringArray(" + ", ".join(f'"{c}"' for c in cells) + ")"]
         for k, v in extra.items():
-            lines.append(f"{k} = " + (f'&"{v}"' if k == "town" else gd(v)))
+            lines.append(f"{k} = " + (f'&"{v}"' if k in ("town", "keeper") else gd(v)))
         tags = piece_tags(pid) if cat in ("DECORATION", "SERVICE", "BRIDGE", "WATER_EDGE", "RUIN") else []
         if tags:  # (attraction tags: D91)
             lines.append("tags = PackedStringArray(" + ", ".join(f'"{t}"' for t in tags) + ")")

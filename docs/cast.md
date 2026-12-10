@@ -76,7 +76,7 @@ Every prompt also ends with an "Avoid:" sentence for tools without a negative fi
 | `c16_haru` | Haru (春) | Day customer | Pilgrim passing through on a long walk. |
 | `c17_kotaro` | Kotaro (小太郎) | Regular | Gentle sumo apprentice with a huge appetite; his story is his first tournament. |
 | `c18_nao` | Nao (直) | Regular | Quiet poet who writes haiku at the tea house; his story is a poem for the moon. |
-| `c19_midori` | Midori-sensei (翠) | Regular | Retired teacher who corrects everyone's signs; her story is a letter from an old student. |
+| `c19_midori` | Midori-sensei (翠) | Regular; the town's doctor at the pharmacy (D216) | Retired teacher who corrects everyone's signs; her story is a letter from an old student. By day she keeps the pharmacy (kusuriya). |
 | `c20_riku` | Riku (陸) | Day customer | Town clerk on his lunch break. |
 | `c21_emi` | Emi (恵美) | Day customer | Young woman who never misses a festival. |
 | `c22_goro` | Goro (吾郎) | Day customer | Grumpy old woodcutter with a soft heart. |
@@ -210,7 +210,7 @@ Stylized anime chibi 3D game character for a cozy Japanese countryside market ga
 ```
 
 ### c19_midori — Midori-sensei (翠)
-*Regular.* Retired teacher who corrects everyone's signs; her story is a letter from an old student. Proportion class: **tall_elder** (4.25 heads, about 1.3 m). Polycount in Tripo: **10,000**. Save as `art_source/characters/c19_midori/raw/c19_midori_raw.glb`.
+*Regular; the town's doctor (D216: she stands at the pharmacy by day).* Retired teacher who corrects everyone's signs; her story is a letter from an old student. Proportion class: **tall_elder** (4.25 heads, about 1.3 m). Polycount in Tripo: **10,000**. Save as `art_source/characters/c19_midori/raw/c19_midori_raw.glb`.
 
 ```
 Stylized anime chibi 3D game character for a cozy Japanese countryside market game. Round head with soft rounded cheeks and a smooth blank face (no eyes, no nose, no mouth), full soft hair volume in a few large clumps, simple hands. Proportions (tall elderly person, fixed for the whole cast): exactly 4.25 heads tall; the head is about 24% of the total height; the head is narrower than the shoulders; a thin body standing fairly straight; legs about 1.6 heads long; total height about 1.3 m in a cast where an average adult is 1.35 m. Like a soft stylized collectible figure: a round head that is big but not huge, a natural small body with visible neck, simple hands with fingers. The head is never oversized or tiny for the age. Hand-painted look with soft flat colours in a warm earthy palette: cream, straw yellow, indigo, vermilion, moss green, warm brown. Clothes as simple volumes with few folds and painted patterns. Clear readable silhouette, simple soft shapes, no fine detail. T-pose with arms straight out to the sides and palms down, legs slightly apart, feet flat, empty hands, full body, front view, centred, plain background, no base, even flat lighting. Low-poly game asset. Character: a retired teacher, elderly woman, tall for a chibi. Outfit: dark green haori over a grey kimono, geta. Hair/headwear: neat white hair in a short bob. Small details: round spectacles on a cord. Mood: gentle. Avoid: realistic proportions, oversized or tiny head, square or box head, modern clothes, facial features, props held in the hands, ground or base.

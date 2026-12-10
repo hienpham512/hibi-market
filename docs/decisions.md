@@ -3074,3 +3074,13 @@ Done:
       benches, wind chimes, a planter and flower pots, banners, a tall stone lantern, a stone basin, a jizo, a daruma
       shelf, an azalea, a hydrangea, a sakura and a maple.
 - **Open:** the cast has no doctor yet; the owner is asked which character it is.
+
+## D217 — Midori-sensei keeps the pharmacy (10 Dec)
+
+The owner, on who the pharmacy's doctor is: "it is the sensei" (Midori-sensei, `c19_midori`).
+- **Keepers:** a building piece can name a keeper (`BuildPieceData.keeper`; the pharmacy's is `c19_midori`). While
+  the building stands, she is out by day at its front, beside the door and facing the street
+  (`MarketWorld._add_keeper`). She leaves when it is moved or stored.
+- **Only one of her:** she is counted as present, so she doesn't also stroll with the townsfolk or come shopping as a
+  customer while she is at work (`MarketVisitors._shopping`). She keeps her customer story.
+- `docs/cast.md` notes her as the town's doctor.

@@ -28,6 +28,8 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 ## The town building it acts as (TownBuildingData id: a shop that sells, a home with residents, an attraction).
 @export var town: StringName = &""
 @export var atmosphere: int = 0
+## D216: who works there and stands at its front by day (a cast id), &"" nobody (the pharmacy: Midori-sensei).
+@export var keeper: StringName = &""
 ## Attraction tags (D91): lantern, water, flowers, shrine, fox, cats, festive, calm, sweets, nature, moon, snow.
 @export var tags: PackedStringArray = PackedStringArray()
 ## A water that must be open first (river, lake, sea: D92), "" none.

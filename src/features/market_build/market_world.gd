@@ -172,6 +172,38 @@ func _spawn(p: Dictionary) -> void:
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)
 		_pieces[uid] = piece
+	if not bp and d.keeper != &"":
+		_add_keeper(uid, d, center, yaw)
+
+
+## D216 (the owner: the pharmacy is where the doctor works, "it is the sensei"): a building's keeper stands by its
+## front, beside the door and facing the street, by day; she is kept out of the walking crowd while she is there.
+var _keepers: Dictionary = {}  # uid -> MarketCharacter
+
+
+func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) -> void:
+	if market.present_ids.has(d.keeper):
+		return  # (already out in town: only one of her)
+	var data := load("res://data/characters/%s.tres" % String(d.keeper)) as CastCharacterData
+	if data == null or data.model == null:
+		return
+	var front := Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(yaw))
+	var side: Vector3 = front.cross(Vector3.UP).normalized()
+	var depth: float = float(d.size.y) * MarketGrid.CELL * 0.5
+	var c := MarketCharacter.new()
+	c.name = "Keeper_%s" % String(d.keeper)
+	c.model_scene = data.model
+	c.lighting = market.lighting
+	c.pause_seconds = 9999.0
+	c.shown = MarketCharacter.Shown.DAY
+	c.still_face = data.still_face
+	c.shadow_size = 0.42 * data.height_m
+	c.position = center + front * (depth + 1.1) + side * 1.2  # (out from under the eave, beside the door)
+	c.set_meta(&"keeper", d.keeper)
+	market.add_child(c)
+	c.face_point = c.position + front * 3.0
+	market.present_ids[d.keeper] = c
+	_keepers[uid] = c
 
 
 ## A piece's model turn (degrees) for its grid turn. A bridge's model is long along its X but its footprint is long
@@ -201,6 +233,11 @@ func _despawn(uid: String) -> void:
 	if n != null and is_instance_valid(n):
 		n.queue_free()
 	nodes.erase(uid)
+	var keeper := _keepers.get(uid) as Node3D
+	if keeper != null and is_instance_valid(keeper):
+		market.present_ids.erase(keeper.get_meta(&"keeper", &""))
+		keeper.queue_free()
+	_keepers.erase(uid)
 
 
 func _floor_height(d: BuildPieceData, center: Vector3) -> float:
