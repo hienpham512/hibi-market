@@ -2628,3 +2628,6 @@ already (it differs now, and that is the main cause of the different face render
 - **Flower pots** (`pot_cluster_a`): hydrangea heads of florets, white daisy-like chrysanthemums, pink cosmos, on
   leafy stems.
 - All four export with their vertex colours (`REAL_PLANTS`).
+- **Sunflowers** (D193, same bed): a sturdy stem with big heart leaves drooping from it; a head facing out and a
+  little up, with 70 seeds in the golden-angle spiral (darkest at the heart), green bracts, and two rings of pointed
+  petals in mixed yellows; each flower its own size and tilt.

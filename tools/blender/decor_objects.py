@@ -453,19 +453,63 @@ def stone_ring_rect(kt, w, d, rnd, step=0.24, size=0.2):
                yaw=rnd.uniform(-0.3, 0.3))
 
 
-def sunflower(kt, loc, h, lean=0.1):
+def sunflower(kt, loc, h, lean=0.1, rnd=None):
+    """D193, a real sunflower: a sturdy stem, big heart leaves drooping from it, a head facing out and a little up:
+    a disc of seeds set in the golden-angle spiral (darkest at the heart), green bracts, then two rings of pointed
+    golden petals in mixed yellows, each curving a little. Each flower its own size and tilt."""
+    rnd = rnd or random.Random(int(loc[0] * 100) + 7)
     x, y, z = loc
-    stem = k.mat("Stem", (0.42, 0.60, 0.30))
+    stem = k.mat("SunStem", (0.38, 0.52, 0.24))
     top = Vector((x, y - lean * h * 0.3, z + h))
-    wo.limb("Stem", (x, y, z), tuple(top), 0.028, 0.022, stem)
-    for f, yaw in ((0.35, 0.3), (0.6, 2.0)):
-        k.card("SunLeaf", "leaves_b", (0.28, 0.22), (x, y - lean * h * 0.3 * f, z + h * f), (math.pi / 2 - 0.5, 0, yaw), shadow=False)
-    rot = (math.pi / 2 - 0.35, 0, 0)  # the face looks out to -Y and a little up
-    d = Vector((0, -math.cos(0.35), math.sin(0.35)))
-    k.cyl("SunBack", 0.12, 0.04, tuple(top + d * 0.0), k.mat("SunBack", (0.46, 0.62, 0.30)), verts=12, rot=rot)
-    star_disc("SunPetals", 14, 0.23, 0.13, 0.025, tuple(top + d * 0.02), rot, k.mat("SunPetal", (0.98, 0.78, 0.22)))
-    star_disc("SunPetals2", 14, 0.19, 0.12, 0.02, tuple(top + d * 0.03), (rot[0], 0, math.pi / 14), k.mat("SunPetal2", (0.96, 0.66, 0.16)))
-    k.cyl("SunSeeds", 0.1, 0.05, tuple(top + d * 0.04), k.mat("SunSeeds", (0.48, 0.30, 0.18)), verts=12, rot=rot)
+    wo.limb("Stem", (x, y, z), tuple(top), 0.03, 0.022, stem)
+    twigs = []
+    for f in (0.3, 0.5, 0.7):
+        at = Vector((x, y - lean * h * 0.3 * f, z + h * f))
+        a = rnd.uniform(0, math.tau)
+        e = at + Vector((math.cos(a) * 0.16, math.sin(a) * 0.16, -0.02))
+        twigs.append((at, at.lerp(e, 0.5), e))
+    st.leaves("SunLeaves", twigs, st.GREEN, rnd, 2, 0.14, cells=(2, 2), droop=0.6, frame=(Vector((x, y, z + h * 0.5)), 0.4))
+    face_d = Vector((0, -math.cos(0.35), math.sin(0.35)))
+    side = face_d.cross(Vector((0, 0, 1))).normalized()
+    up = side.cross(face_d).normalized()
+    R = rnd.uniform(0.1, 0.14)
+    k.cyl("SunBack", R * 1.05, 0.05, tuple(top - face_d * 0.02), k.mat("SunBack", (0.36, 0.50, 0.24)), verts=20, rot=(math.pi / 2 - 0.35, 0, 0))
+    k.cyl("SunDisc", R, 0.03, tuple(top), k.mat("SunSeeds", (0.30, 0.18, 0.10)), verts=24, rot=(math.pi / 2 - 0.35, 0, 0))
+    golden = math.pi * (3 - math.sqrt(5))
+    for i in range(70):  # (the seeds in their spiral)
+        rr = R * 0.93 * math.sqrt((i + 0.5) / 70)
+        a = i * golden
+        p = top + face_d * 0.017 + (side * math.cos(a) + up * math.sin(a)) * rr
+        tone = (0.20, 0.12, 0.07) if rr < R * 0.5 else (0.42, 0.28, 0.14)
+        k.blob("SunSeed", (0.011, 0.011, 0.006), tuple(p), k.mat("SunSeed%d" % (rr < R * 0.5), tone), subdiv=1)
+    yellows = [k.mat(f"SunPetal{i}", c) for i, c in enumerate(((0.98, 0.78, 0.20), (0.96, 0.68, 0.14), (1.0, 0.84, 0.30)))]
+    for ring, (n, ln, off) in enumerate(((22, 1.25, 0.0), (20, 1.05, 0.14))):
+        for i in range(n):
+            a = i * math.tau / n + off + rnd.uniform(-0.05, 0.05)
+            d = (side * math.cos(a) + up * math.sin(a)).normalized()
+            base = top + face_d * (0.005 + 0.004 * ring) + d * R * 0.95
+            L = R * ln * rnd.uniform(0.85, 1.1)
+            tip = base + d * L + face_d * L * rnd.uniform(-0.1, 0.25)
+            w = R * 0.22
+            n_ = d.cross(face_d).normalized()
+            mid = base.lerp(tip, 0.45) + face_d * 0.01
+            verts = [base - n_ * w * 0.3, mid - n_ * w, tip, mid + n_ * w, base + n_ * w * 0.3]
+            me = bpy.data.meshes.new("SunPetal")
+            me.from_pydata([tuple(v) for v in verts], [], [(0, 1, 2, 3, 4), (4, 3, 2, 1, 0)])
+            o = bpy.data.objects.new("SunPetal", me)
+            bpy.context.scene.collection.objects.link(o)
+            me.materials.append(rnd.choice(yellows))
+    for i in range(14):  # (the green bracts behind)
+        a = i * math.tau / 14
+        d = side * math.cos(a) + up * math.sin(a)
+        base = top - face_d * 0.02 + d * R * 0.9
+        tip = base + d * R * 0.4 - face_d * 0.03
+        n_ = d.cross(face_d).normalized()
+        me = bpy.data.meshes.new("SunBract")
+        me.from_pydata([tuple(base - n_ * 0.012), tuple(tip), tuple(base + n_ * 0.012)], [], [(0, 1, 2), (2, 1, 0)])
+        o = bpy.data.objects.new("SunBract", me)
+        bpy.context.scene.collection.objects.link(o)
+        me.materials.append(k.mat("SunBract", (0.36, 0.52, 0.24)))
 
 
 def flowerbed_b():
