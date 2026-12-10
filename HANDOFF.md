@@ -1,8 +1,14 @@
 # HANDOFF — start here
 
-> **NEXT (owner, 10 Dec night): work through `docs/requests/2026-12-10-owner-overnight-list.md` overnight without
-> stopping for approval, in its priority order (section 4), with the performance rules (section 5); decisions
-> D244–D246 are already taken. Update this block in the morning (section 6).**
+> **OVERNIGHT (10–11 Dec), in progress on `feature/d247-overnight`** (from main; nothing pushed or merged). Working
+> through `docs/requests/2026-12-10-owner-overnight-list.md` in its priority order. Done so far:
+> - D247 no floating words (icon pops, a mouse tooltip) · D248 name plates fit · D249 slim HUD, bell, Hide UI (H)
+> - D250 kokorozuke tips (coins for every sale) · D251 notifications (bell list, settings, Do-not-disturb)
+> - D252 farm: grass to the walls, walkers off water, natural tree bases, land boards outside fences, plots anywhere,
+>   free 15° turns
+> - D253 food stalls cook their dishes (Cook tab); grill / sushi bench / noodle stall gone from the farm; new
+>   ingredients and four new stalls
+> Pictures: `docs/screenshots/overnight/` (local). Tests: all pass but the known budget test. Smoke play: no errors.
 
 **State (10 Dec, night, D236–D243):** branch `feature/d123-factories`. Nothing merged or pushed (waiting for the
 owner's yes). Unit tests: 256 pass; the one known failure is `test_placeholders_within_budget` (the owner's
