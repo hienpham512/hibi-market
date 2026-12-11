@@ -35,3 +35,15 @@ func test_the_camera_ignores_the_wheel_under_a_window() -> void:
 	cam._unhandled_input(wheel)
 	assert_true(cam.target_zoom != before or before >= 1.0, "with the window gone, it zooms")
 	cam.free()
+
+
+func test_a_card_keeps_its_hover_over_its_own_button() -> void:  # (polish-02 #15: the "i" on an item card)
+	var card := Button.new()
+	var info := Button.new()
+	card.add_child(info)
+	var other := Button.new()
+	assert_false(UiMotion.should_unhover(card, info), "over its own i button: still hovered (no shrink, no blink)")
+	assert_true(UiMotion.should_unhover(card, other), "over something else: it lets go")
+	assert_true(UiMotion.should_unhover(card, null), "over nothing: it lets go")
+	card.free()
+	other.free()

@@ -108,10 +108,21 @@ static func attach_button(button: BaseButton) -> void:
 	button.set_meta(&"ui_motion", true)
 	button.set_meta(&"ui_motion_born", Time.get_ticks_msec())
 	button.mouse_entered.connect(_button_to.bind(button, HOVER_SCALE))
-	button.mouse_exited.connect(_button_to.bind(button, Vector2.ONE))
+	button.mouse_exited.connect(func() -> void:
+		# (polish-02 #15: the mouse moving onto the card's own "i" button is still on the card: shrinking would slide
+		# the "i" out from under it, the card would grow again, and so on: the blink)
+		var vp: Viewport = button.get_viewport() if button.is_inside_tree() else null
+		if not should_unhover(button, vp.gui_get_hovered_control() if vp != null else null):
+			return
+		_button_to(button, Vector2.ONE))
 	button.button_down.connect(_button_to.bind(button, PRESS_SCALE))
 	button.button_up.connect(func() -> void:
 		_button_to(button, HOVER_SCALE if button.is_hovered() else Vector2.ONE, true))
+
+
+## Whether a button left by the mouse should lose its hover look: not while the mouse is on one of its own children.
+static func should_unhover(button: Control, hovered: Control) -> bool:
+	return hovered == null or not button.is_ancestor_of(hovered)
 
 
 static func _button_to(button: BaseButton, target: Vector2, bounce: bool = false) -> void:

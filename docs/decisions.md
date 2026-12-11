@@ -4258,3 +4258,10 @@ time in places that could be far apart. Now the save keeps which ones are bought
 `buy_land {plot}` and `buy_paddy {paddy}` open the one asked for, priced by how many were bought; paddies are sold one
 at a time (economy.md). Boards buy the first one not bought yet. Old saves keep exactly the plots and paddies they had
 open (`land_v3`). Tests: buying plot 20 changes exactly plot 20; paddy 9 exactly paddy 9; old saves unchanged.
+
+## D307 — Polish-02 #15: item cards no longer blink on hover (11 Dec 2026)
+The real cause on the item cards: polish-01 #38 put a small "i" button inside each card. Moving onto it made Godot
+send the card "mouse exited"; the card shrank back (its hover grow is pivoted at its bottom), which slid the "i" out
+from under the mouse, so the card was hovered again and grew, and so on: a hover loop. Fixed once in the shared
+button motion (`UiMotion.should_unhover`): a button keeps its hover look while the mouse is on one of its own
+children. Test: over its own "i" it stays hovered; over anything else or nothing it lets go.
