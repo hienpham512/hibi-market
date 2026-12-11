@@ -4534,3 +4534,9 @@ the day and Buy (D257's rules unchanged). Replaces the side panel's painted map 
   and painted bands, veined wings with spots (tools/blender/item_icons_real.py: `_tube`, `_segment`, `_leg2`,
   `_antenna2`, `_wing2`, the "chitin" pattern). Tests: tools needed, the UTC respawn, rarity shares, the layout's
   groups and size. Pictures `forest`, `forest_finds`.
+
+## D334 — Polish-02 #17/#19 fixed: "together" means one card (11 Dec 2026)
+The owner: "when I said put the cards together on the screen it means put them in the same card". Top left is now one
+card (Town level | coins, kokorozuke, atmosphere) and top right one card (day | time, weather, °C | today's special |
+customers in town | the bell); each part is a section of its card with a faint line before it (`GameHud._as_section`),
+no card of its own. Pictures `hud_market`, `hud_farm`.

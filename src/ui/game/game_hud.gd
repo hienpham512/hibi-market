@@ -88,10 +88,13 @@ var _show_again: Button
 func _ready() -> void:
 	layer = 15
 	# --- top left: the level badge, the counters
+	# polish-02 #17 (the owner: "together" means one card): the level and the money share one card
+	var top_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 4, 2))
+	top_card.position = Vector2(14, 12)
+	add_child(top_card)
 	var top := HBoxContainer.new()
-	top.position = Vector2(14, 12)
-	top.add_theme_constant_override(&"separation", 10)
-	add_child(top)
+	top.add_theme_constant_override(&"separation", 0)
+	top_card.add_child(top)
 	var badge: UiPanel = UiPanel.make(&"tag", Vector4(8, 5, 14, 6))
 	top.add_child(badge)
 	badge.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -153,14 +156,17 @@ func _ready() -> void:
 	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
 	# --- top right: the notification bell, Hide UI, Settings
+	var corner_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 6, 2))  # (polish-02 #19: one card, its parts inside)
+	corner_card.anchor_left = 1.0
+	corner_card.anchor_right = 1.0
+	corner_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	corner_card.offset_right = -14
+	corner_card.offset_top = 12
+	add_child(corner_card)
 	_corner = HBoxContainer.new()
-	_corner.anchor_left = 1.0
-	_corner.anchor_right = 1.0
-	_corner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_corner.offset_right = -14
-	_corner.offset_top = 12
-	_corner.add_theme_constant_override(&"separation", 8)
-	add_child(_corner)
+	_corner.add_theme_constant_override(&"separation", 0)
+	_corner.alignment = BoxContainer.ALIGNMENT_CENTER
+	corner_card.add_child(_corner)
 	# polish-02 #19 (Hibi Town's way): time and day, today's special, weather and temperature, the customers in town
 	# now and the notifications together, top right
 	_corner.add_child(clock_pill)
@@ -355,6 +361,16 @@ func _ready() -> void:
 	_corner.add_child(_market_sign)
 	_corner.move_child(_market_sign, 0)
 	_market_sign.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	# polish-02 #17/#19: the parts of the two top cards are sections of one card each, a faint line between them
+	for row: Node in [top, _corner]:
+		var first: bool = true
+		for c: Node in row.get_children():
+			if c is UiPanel:
+				_as_section(c as UiPanel, not first)
+				(c as Control).size_flags_vertical = Control.SIZE_FILL
+			elif c is Control:
+				(c as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			first = false
 	var sign_col := VBoxContainer.new()
 	sign_col.add_theme_constant_override(&"separation", 6)
 	_market_sign.add_child(sign_col)
@@ -437,6 +453,21 @@ static func _dot(text: String) -> Control:
 	pill.offset_left = -18
 	pill.offset_top = -4
 	return pill
+
+
+## A part of a shared card: no card of its own, the same inner margins, a faint line on its left (but the first).
+static func _as_section(p: UiPanel, line: bool) -> void:
+	var old := p.get_theme_stylebox(&"panel")
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0, 0, 0, 0)
+	st.content_margin_left = maxf(6.0, (old.content_margin_left if old != null else 10.0) - 2.0)
+	st.content_margin_right = maxf(6.0, (old.content_margin_right if old != null else 10.0) - 4.0)
+	st.content_margin_top = old.content_margin_top if old != null else 6.0
+	st.content_margin_bottom = old.content_margin_bottom if old != null else 6.0
+	if line:
+		st.border_width_left = 1
+		st.border_color = Color(1.0, 0.82, 0.48, 0.25)
+	p.add_theme_stylebox_override(&"panel", st)
 
 
 func _process(delta: float) -> void:
