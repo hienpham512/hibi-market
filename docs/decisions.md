@@ -4219,3 +4219,14 @@ for every time drawing arts" (kept as a standing rule: every art piece, icons to
 - The crops' own plants stay as they were (already the reference), except watermelon, bamboo shoot and matsutake,
   now harvested goods.
 - Weak spots left for the owner's eye: the rope coil reads a little like a basket; yomogi is a loose bunch.
+
+## D303 — The fish and the saw redrawn (the owner, 11 Dec 2026: "fishs, saw need to redraw")
+- **Fish** (ayu, carp, tai, and the smoked, grilled and salt-grilled ones): a new builder (`fish2`): the body lofted ring
+  by ring from each species' profile (a narrow tail stalk, the deepest point, a blunt rounded head; ayu slim, carp
+  deep, tai tall with a steep forehead), its skin painted in the fish's own frame (back to belly gradient, crescent
+  scales in offset rows, the lateral line, the gill cover's curved edge, the mouth line; ayu's yellow mark, tai's blue
+  spots, carp's bold scales), the eye set into the head (gold ring, pupil, glint), every fin a membrane on fine rays
+  (forked tail with curved lobes, dorsal, ayu's adipose fin, anal, pelvic and pectoral fans swept back; tai's spines),
+  carp's barbels at the mouth. Before: one pointed "rocket" for all, the eye floating off the snout, slab fins.
+- **Saw:** a Japanese pull saw: long thin forged blade widening to a square tip, 32 sharp teeth along its edge, a
+  polished band, the maker's stamp, a tang into a long rattan-wound handle with a ferrule and an end cap.

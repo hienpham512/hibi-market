@@ -161,6 +161,51 @@ def _pattern(c, pl, kw, nrm):
         core = Vector((0.92, 0.98, 1.0))
         edge = Vector((0.30, 0.62, 0.98))
         return core.lerp(edge, min(1.0, t * 1.2 + 0.15 * _n(pl, 40, seed)))
+    if kind == "fish":  # (D303: a real fish's skin, in the fish's own frame)
+        L, x0, zc, H = float(kw["L"]), float(kw["x0"]), float(kw["zc"]), float(kw["H"])
+        t = max(0.0, min(1.0, (pl.x - x0) / L + 0.5))  # (0 the tail's root .. 1 the snout)
+        hh = fish_h(t, kw) * H
+        top = zc + hh * float(kw.get("top", 0.55))
+        bot = zc - hh * (1.0 - float(kw.get("top", 0.55)))
+        v = max(0.0, min(1.0, (pl.z - bot) / max(1e-4, top - bot)))  # (0 the belly .. 1 the back)
+        back, mid, belly = Vector(kw["back"]), Vector(kw["mid"]), Vector(kw["belly"])
+        c = belly.lerp(mid, min(1.0, v * 1.8)) if v < 0.55 else mid.lerp(back, min(1.0, (v - 0.55) / 0.35))
+        # crescent scales in offset rows (none on the head)
+        f = float(kw.get("scale", 140.0))
+        if t < float(kw.get("gill", 0.78)):
+            u = pl.x * f
+            row = math.floor(pl.z * f * 1.15)
+            uu = u + (0.5 if row % 2 else 0.0)
+            fu = uu - math.floor(uu)
+            fv = pl.z * f * 1.15 - row
+            d = math.hypot(fu - 0.25, (fv - 0.5) * 0.9)
+            arc = max(0.0, 1.0 - abs(d - 0.48) * 9.0)
+            c = c * (1.0 - 0.22 * arc * float(kw.get("scale_dark", 1.0))) * (1.0 + 0.08 * (1.0 - min(1.0, d * 1.6)))
+        lat = zc + hh * float(kw.get("lat", 0.08))
+        if abs(pl.z - lat) < 0.0018 and t < float(kw.get("gill", 0.78)):
+            c = c * 0.75
+        g = float(kw.get("gill", 0.78))  # (the gill cover's curved edge)
+        gx = x0 + (g - 0.5) * L
+        if abs((pl.x - gx) - 0.012 * (((pl.z - zc) / max(1e-4, hh)) ** 2)) < 0.0022:
+            c = c * 0.62
+        if t > g:  # (the head: smoother, a little darker on the nose)
+            c = c * (1.0 - 0.15 * (t - g) / max(1e-4, 1.0 - g))
+        mouth_z = zc - hh * 0.05
+        if t > 0.94 and abs(pl.z - mouth_z) < 0.0016:
+            c = c * 0.45
+        mark = kw.get("mark")
+        if mark and abs(t - mark[3]) < 0.05 and abs(v - 0.6) < 0.12:
+            c = c.lerp(Vector(mark[0:3]), 0.75)
+        spots = kw.get("spots")
+        if spots and v > 0.35 and _n(pl, 160.0, seed) > 0.48:
+            c = c.lerp(Vector(spots), 0.8)
+        char = kw.get("char")
+        if char:
+            nn = _n(pl, 50.0, seed)
+            c = c * (1.0 - 0.25 * float(char)) if nn < 0 else c.lerp(Vector((0.22, 0.12, 0.06)), min(0.8, nn * 2.0 * float(char)))
+        return c * (1.0 + 0.05 * _n(pl, 220.0, seed))
+    if kind == "fin":  # (a fin: membranes paler and see-through-looking between darker rays, a pale edge)
+        return c * (1.0 + 0.06 * _n(pl, 300.0, seed))
     if kind == "none":
         return c
     amp = float(kw.get("amp", 0.07))  # mottle
@@ -2889,6 +2934,279 @@ ALL.update({"cucumber": cucumber2, "watermelon": watermelon2, "bamboo_shoot": ba
             "kunsei_tamago": kunsei_tamago2, "iburigakko": iburigakko2, "purin": purin2, "anko": anko2, "tako": tako2, "rope": rope2,
             "yomogi": yomogi2})
 PLANT_CROPS = [c for c in PLANT_CROPS if c not in ("watermelon", "bamboo_shoot", "matsutake")]
+
+
+# === D303: the fish, redrawn (the owner: "fishs, saw need to redraw") =================================================
+
+def fish_h(t, sp):
+    """The body's height along it (0 tail root .. 1 snout), from the species' profile: a narrow tail stalk, the deepest
+    point, and a blunt rounded head."""
+    deep = float(sp.get("deep", 0.5))
+    stalk = float(sp.get("stalk", 0.22))
+    if t < deep:
+        a = t / deep
+        h = stalk + (1.0 - stalk) * math.sin(a * math.pi / 2) ** float(sp.get("rear", 1.3))
+    else:
+        a = (t - deep) / (1.0 - deep)
+        h = math.cos(a * math.pi / 2) ** float(sp.get("front", 0.55))
+    return max(0.02, h)
+
+
+SPECIES = {
+    "ayu": dict(L=0.32, H=0.072, W=0.034, deep=0.55, stalk=0.2, front=0.5, top=0.55, back=rgb(92, 96, 62), mid=rgb(170, 168, 128),
+                belly=rgb(232, 230, 222), fin=rgb(180, 170, 110), fin_tip=rgb(226, 196, 90), scale=170.0, gill=0.8,
+                mark=(*rgb(232, 196, 70), 0.72), adipose=True, dorsal=(0.42, 0.6, 0.06), anal=(0.12, 0.3, 0.035)),
+    "carp": dict(L=0.36, H=0.11, W=0.055, deep=0.5, stalk=0.26, front=0.6, top=0.6, back=rgb(96, 70, 36), mid=rgb(176, 130, 66),
+                 belly=rgb(232, 206, 150), fin=rgb(150, 100, 56), fin_tip=rgb(110, 70, 40), scale=95.0, gill=0.8, scale_dark=1.6,
+                 barbels=True, dorsal=(0.2, 0.62, 0.04), anal=(0.12, 0.26, 0.04)),
+    "tai": dict(L=0.31, H=0.15, W=0.048, deep=0.55, stalk=0.18, front=0.42, top=0.62, back=rgb(206, 70, 74), mid=rgb(232, 128, 120),
+                belly=rgb(248, 214, 206), fin=rgb(220, 100, 96), fin_tip=rgb(236, 150, 140), scale=130.0, gill=0.76,
+                spots=rgb(90, 170, 220), spines=True, dorsal=(0.18, 0.74, 0.05), anal=(0.12, 0.34, 0.035)),
+}
+
+
+def _ring_point(sp, t, a, x0, zc):
+    """A point on the body's surface at t (along) and a (round it; 0 the side facing -Y, pi/2 the back)."""
+    L, H, W = sp["L"], sp["H"], sp["W"]
+    hh = fish_h(t, sp) * H
+    ww = fish_h(t, sp) ** 0.8 * W / 2
+    top = float(sp.get("top", 0.55))
+    up = math.sin(a)
+    z = zc + (hh * top * up if up > 0 else hh * (1.0 - top) * up)
+    y = -math.cos(a) * ww
+    return Vector((x0 + (t - 0.5) * L, y, z))
+
+
+def _membrane(name, root_pts, tip_pts, c, sp, spines=False):
+    """A fin: a membrane between rays (each ray from a root point to its tip), the rays darker and raised, a pale edge."""
+    verts = []
+    for r_, t_ in zip(root_pts, tip_pts):
+        verts += [tuple(r_), tuple(t_)]
+    faces = [[k * 2, k * 2 + 1, k * 2 + 3, k * 2 + 2] for k in range(len(root_pts) - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(M())
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.0025
+    sub = o.modifiers.new("S", "SUBSURF")
+    sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = 2
+    o["vgrad"] = [*c, *sp["fin_tip"], min(p.z for p in root_pts + tip_pts), max(p.z for p in root_pts + tip_pts)] \
+        if max(p.z for p in tip_pts) > max(p.z for p in root_pts) else [*sp["fin_tip"], *c, min(p.z for p in root_pts + tip_pts),
+                                                                         max(p.z for p in root_pts + tip_pts)]
+    pat(P(o, c), "fin")
+    for k, (r_, t_) in enumerate(zip(root_pts, tip_pts)):  # (fine rays inside the membrane; the bream's spines a touch out)
+        rod(f"{name}Ray{k}", tuple(r_), tuple(r_.lerp(t_, 1.06 if spines else 0.94)), 0.0012 if spines else 0.0007,
+            tuple(Vector(c) * 0.82))
+    return o
+
+
+def fish2(kind, x0=0.0, zc=0.07, extra=None, name="Fish"):
+    """D303: a real fish. A body lofted ring by ring (the species' profile: tail stalk, deepest point, blunt head), its
+    skin painted in its own frame (gradient back to belly, crescent scales in rows, lateral line, gill cover, mouth,
+    the species' marks), the eye set in the head, every fin a membrane on rays."""
+    sp = dict(SPECIES[kind])
+    if extra:
+        sp.update(extra)
+    L, H = sp["L"], sp["H"]
+    N, R = 56, 36
+    bm = bmesh.new()
+    rings = []
+    for i in range(N + 1):
+        t = i / N
+        ring = []
+        for j in range(R):
+            a = j / R * math.tau
+            ring.append(bm.verts.new(_ring_point(sp, t, a, x0, zc)))
+        rings.append(ring)
+    for i in range(N):
+        for j in range(R):
+            bm.faces.new((rings[i][j], rings[i][(j + 1) % R], rings[i + 1][(j + 1) % R], rings[i + 1][j]))
+    nose = bm.verts.new(Vector((x0 + L / 2 + 0.004, 0.0, zc - H * 0.02)))
+    for j in range(R):
+        bm.faces.new((rings[N][j], rings[N][(j + 1) % R], nose))
+    tailc = bm.verts.new(Vector((x0 - L / 2 - 0.002, 0.0, zc)))
+    for j in range(R):
+        bm.faces.new((rings[0][(j + 1) % R], rings[0][j], tailc))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    body = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(body)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(M())
+    kw = {k_: v_ for k_, v_ in sp.items() if k_ in ("L", "H", "deep", "stalk", "front", "rear", "top", "back", "mid", "belly", "scale",
+                                                     "gill", "scale_dark", "mark", "spots", "char", "lat")}
+    kw.update(x0=x0, zc=zc)
+    pat(P(body, sp["mid"]), "fish", **kw)
+    X = lambda t: x0 + (t - 0.5) * L
+    top_at = lambda t: _ring_point(sp, t, math.pi / 2, x0, zc)
+    bot_at = lambda t: _ring_point(sp, t, -math.pi / 2, x0, zc)
+    fin = sp["fin"]
+    # the tail: two lobes on rays from the stalk
+    root = [Vector((X(0.0) + 0.004, 0.0, zc + H * 0.11 * (1 - 2 * k / 10))) for k in range(11)]
+    tip = []
+    for k in range(11):
+        f_ = 1 - 2 * k / 10  # 1 top .. -1 bottom
+        fork = 0.5 + 0.5 * abs(f_) ** 1.6  # (the middle rays shorter: a forked tail with curved lobes)
+        tip.append(Vector((X(0.0) - L * 0.21 * fork, 0.0, zc + f_ * H * (0.55 + 0.1 * abs(f_)))))
+    _membrane(name + "Tail", root, tip, fin, sp)
+    d0, d1, dh = sp["dorsal"]
+    rootd = [top_at(d0 + (d1 - d0) * k / 9) - Vector((0, 0, 0.002)) for k in range(10)]
+    tipd = []
+    for k in range(10):
+        f_ = k / 9
+        hgt = dh * (0.35 + 0.65 * math.sin(math.pi * min(1.0, 0.25 + f_ * 0.9))) * (1.25 if sp.get("spines") and f_ > 0.4 else 1.0)
+        tipd.append(rootd[k] + Vector((-dh * (0.45 + 0.3 * f_), 0.0, hgt * (1.0 - 0.15 * f_))))
+    _membrane(name + "Dorsal", rootd, tipd, fin, sp, spines=bool(sp.get("spines")))
+    a0, a1, ah = sp["anal"]
+    roota = [bot_at(a0 + (a1 - a0) * k / 6) + Vector((0, 0, 0.002)) for k in range(7)]
+    tipa = [r_ + Vector((-ah * (0.6 + 0.3 * k / 6), 0.0, -ah * (0.35 + 0.65 * math.sin(math.pi * min(1.0, 0.2 + k / 7))) * (1.0 - 0.4 * k / 6)))
+            for k, r_ in enumerate(roota)]
+    _membrane(name + "Anal", roota, tipa, fin, sp)
+    for side in (-1, 1):  # (pelvic fins under the belly, pectoral fins behind the gills)
+        pv = [bot_at(0.5 + 0.015 * k) + Vector((0, side * 0.004, 0.004)) for k in range(5)]
+        _membrane(name + f"Pelvic{side}", pv, [p_ + Vector((-0.028 - 0.004 * k, side * 0.006, -0.01 + 0.002 * k)) for k, p_ in enumerate(pv)],
+                  fin, sp)
+        g = sp["gill"] - 0.03
+        pc = [_ring_point(sp, g - 0.012 * k, -0.25 - 0.05 * k, x0, zc) for k in range(5)]
+        if side > 0:
+            pc = [Vector((p_.x, -p_.y, p_.z)) for p_ in pc]
+        _membrane(name + f"Pectoral{side}", pc, [p_ + Vector((-0.022 - 0.004 * k, side * 0.012, -0.02 - 0.003 * k))
+                                                 for k, p_ in enumerate(pc)], fin, sp)
+    if sp.get("adipose"):  # (ayu: the small fleshy fin before the tail)
+        ad = [top_at(0.14 + 0.02 * k) for k in range(4)]
+        _membrane(name + "Adipose", ad, [p_ + Vector((-0.012, 0, 0.012)) for p_ in ad], sp["mid"], sp)
+    for side in (-1, 1):  # (the eye in the head: a gold ring round the dark pupil, its glint; slightly domed)
+        e = _ring_point(sp, 0.9, 0.35, x0, zc)
+        e = Vector((e.x, e.y * (1 if side < 0 else -1), e.z))
+        r_e = H * 0.09
+        out = Vector((0, -0.003 if side < 0 else 0.003, 0))
+        ball(f"{name}Iris{side}", r_e, tuple(e + out * 0.3), rgb(214, 186, 110), sc=(1.0, 0.35, 1.0))
+        ball(f"{name}Pupil{side}", r_e * 0.6, tuple(e + out), rgb(14, 12, 12), sc=(1.0, 0.4, 1.0))
+        pat(ball(f"{name}Glint{side}", r_e * 0.18, tuple(e + out * 1.4 + Vector((r_e * 0.25, 0, r_e * 0.25))), rgb(255, 255, 255)), "none")
+    if sp.get("barbels"):
+        for side in (-1, 1):
+            m_ = _ring_point(sp, 0.97, -0.2, x0, zc)
+            m_ = Vector((m_.x, m_.y * (1 if side < 0 else -1), m_.z))
+            rod(f"{name}Barbel{side}", tuple(m_), tuple(m_ + Vector((0.025, side * 0.008, -0.022))), 0.0016, rgb(170, 120, 70), curve=True)
+    return body
+
+
+def ayu3():
+    _plant_start(53)
+    fish2("ayu")
+    _plant_finish("ayu")
+
+
+def carp3():
+    _plant_start(51)
+    fish2("carp")
+    _plant_finish("carp")
+
+
+def tai3():
+    _plant_start(52)
+    fish2("tai", zc=0.1)
+    _plant_finish("tai")
+
+
+def smoked_ayu3():
+    _plant_start(115)
+    fish2("ayu", extra=dict(back=rgb(70, 40, 18), mid=rgb(140, 84, 34), belly=rgb(196, 140, 70), fin=rgb(96, 60, 28),
+                            fin_tip=rgb(60, 36, 18), mark=None, char=0.6), zc=0.08)
+    rod("String", (-0.19, 0.0, 0.08), (-0.19, 0.0, 0.22), 0.0025, rgb(196, 170, 120))
+    _plant_finish("smoked_ayu")
+
+
+def smoked_carp3():
+    _plant_start(116)
+    fish2("carp", extra=dict(back=rgb(70, 38, 16), mid=rgb(130, 72, 30), belly=rgb(190, 126, 60), fin=rgb(96, 56, 26),
+                             fin_tip=rgb(60, 34, 16), char=0.6))
+    _plant_finish("smoked_carp")
+
+
+def grilled_ayu3():
+    rnd = _plant_start(114)
+    plate(0.2, GLAZE_WHITE)
+    b = fish2("ayu", extra=dict(back=rgb(96, 82, 52), mid=rgb(170, 150, 110), belly=rgb(220, 206, 176), fin=rgb(110, 80, 50),
+                                fin_tip=rgb(80, 56, 34), char=0.7), zc=0.08)
+    skewer((-0.22, 0.0, 0.12), (0.22, 0.0, 0.04))
+    bpy.context.view_layer.update()
+    grains("Salt", [p_ for p_ in surface_points(b, 400, rnd, above=0.09) if p_.x < -0.06][:90], 0.0018, rgb(252, 252, 252), rnd,
+           jitter=0.03)
+    leaf("Haran", (0.05, 0.1, 0.02), 0.2, 0.05, 0.2, 0.06, rgb(60, 120, 60), bend=0.1)
+    pat(ball("Sudachi", 0.025, (0.14, -0.08, 0.03), rgb(110, 160, 60), sc=(1, 1, 0.8)), "speckle", f=400.0)
+    _plant_finish("grilled_ayu")
+
+
+def tai_shioyaki3():
+    rnd = _plant_start(118)
+    plate(0.21, rgb(150, 178, 190))
+    b = fish2("tai", extra=dict(back=rgb(190, 84, 66), mid=rgb(222, 140, 110), belly=rgb(240, 210, 186), char=0.5, spots=None), zc=0.11)
+    bpy.context.view_layer.update()
+    grains("Salt", surface_points(b, 160, rnd, above=0.13), 0.0022, rgb(252, 252, 252), rnd, jitter=0.03)
+    for o, _ in cp.PARTS:  # (salt-crusted fins, white at their edges: the shioyaki way)
+        if "Tail" in o.name or "Dorsal" in o.name:
+            o["vgrad"] = [*rgb(226, 140, 120), *rgb(250, 246, 240), 0.08, 0.2]
+    leaf("Haran", (0.0, 0.1, 0.02), 0.0, 0.05, 0.25, 0.08, rgb(60, 120, 60), bend=0.1)
+    _plant_finish("tai_shioyaki")
+
+
+ALL.update({"ayu": ayu3, "carp": carp3, "tai": tai3, "smoked_ayu": smoked_ayu3, "smoked_carp": smoked_carp3,
+            "grilled_ayu": grilled_ayu3, "tai_shioyaki": tai_shioyaki3})
+
+
+def saw3():
+    """A Japanese pull saw (nokogiri): a long thin steel blade widening toward its square tip, fine sharp teeth along
+    its lower edge (each set a little to one side, their points bright), a polished band above them, the dark forged
+    body with the maker's stamp; a long straight handle bound in rattan, wound turn by turn, a wooden end."""
+    rnd = _plant_start(67)
+    ang = 0.42  # (lying at a slant, the handle low left)
+    def at(x, z):  # (along the saw x, across it z) -> the world, turned
+        return Vector((math.cos(ang) * x, 0.0, 0.03 + math.sin(ang) * x + z))
+    blade_len = 0.27
+    outline = [(0.0, 0.006), (0.0, 0.028)]
+    outline += [(blade_len, 0.05), (blade_len + 0.003, 0.046), (blade_len + 0.003, -0.006)]
+    n_t = 32
+    for k in range(n_t, -1, -1):  # (the teeth: from the tip back to the neck, each a sharp triangle)
+        x = blade_len * k / n_t
+        base_z = -0.006 + 0.004 * (1 - k / n_t)
+        outline.append((x + blade_len / n_t * 0.55, base_z))
+        outline.append((x, base_z - 0.009))
+    outline.append((0.0, 0.002))
+    body = blade("SawBlade", outline, 0.0016, rgb(92, 94, 98), loc=(0.03, 0.0, 0.0), kind="metal", bevel=0.0)
+    body.location = (0.0, 0.0, 0.03)
+    body.rotation_euler = (0, -ang, 0)
+    band = blade("SawBand", [(0.0, 0.0), (blade_len, 0.004), (blade_len, 0.014), (0.0, 0.009)], 0.0018, rgb(196, 200, 206),
+                 kind="metal", bevel=0.0)
+    band.location = body.location
+    band.rotation_euler = body.rotation_euler
+    for k in range(3):  # (the maker's stamp, three marks in a small frame)
+        pat(box(f"Stamp{k}", (0.006, 0.0022, 0.004), tuple(at(0.05 + k * 0.008, 0.024) + Vector((0.0, -0.0015, 0.0))),
+                rgb(40, 40, 44), bevel=0.0005, rot=(0, -ang, 0)), "none")
+    rod("Tang", tuple(at(0.006, 0.014)), tuple(at(-0.032, 0.012)), 0.0055, rgb(70, 70, 74))
+    h0, h1 = at(-0.03, 0.012), at(-0.2, 0.0)
+    rod("Handle", tuple(h0), tuple(h1), 0.014, rgb(150, 104, 66), wood=True)
+    d = (h1 - h0).normalized()
+    for k in range(34):  # (rattan wound round it, turn by turn)
+        p_ = h0.lerp(h1, 0.06 + 0.88 * k / 33)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.0185, minor_radius=0.0028, major_segments=16, minor_segments=5, location=p_,
+                                         rotation=(0, math.pi / 2 - ang + 0.12 * (1 if k % 2 else -1) * 0.2, 0))
+        t = bpy.context.active_object
+        t.name = f"Rattan{k}"
+        t.data.materials.append(M())
+        pat(P(t, tuple(Vector(rgb(196, 160, 104)) * rnd.uniform(0.85, 1.05))), "fibre")
+    pat(cyl("Cap", 0.021, 0.014, tuple(h1 - d * 0.004), rgb(110, 76, 48), verts=20, rot=(0, math.pi / 2 - ang, 0)), "grain", axis="z")
+    pat(cyl("Ferrule", 0.021, 0.012, tuple(h0 + d * 0.003), rgb(150, 130, 90), verts=20, rot=(0, math.pi / 2 - ang, 0)), "metal",
+        patina=(0.4, 0.35, 0.2))
+    _plant_finish("saw")
+
+
+ALL["saw"] = saw3
 
 
 if __name__ == "__main__":
