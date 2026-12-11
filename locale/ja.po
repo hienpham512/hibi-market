@@ -24,6 +24,9 @@ msgstr "%d銭"
 msgid "%d h"
 msgstr "%d時間"
 
+msgid "%d left"
+msgstr "%d人帰った"
+
 msgid "%d lying about"
 msgstr "%d個が落ちています"
 
@@ -1106,6 +1109,9 @@ msgstr "レベルが上がるたびに新しい作物、店、飾りが開きま
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は鯉としじみ、海は海苔と鯛。川は市場の桟橋と提灯舟の屋台も、海は港の土地も開きます。"
@@ -3533,6 +3539,9 @@ msgstr "たい焼き屋台"
 
 msgid "Take"
 msgstr "受ける"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "棚から下ろす（倉に戻す）"
 
 msgid "Take photo (Space)"
 msgstr "撮る (Space)"

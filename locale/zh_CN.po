@@ -24,6 +24,9 @@ msgstr "%d 钱币"
 msgid "%d h"
 msgstr "%d小时"
 
+msgid "%d left"
+msgstr "%d人离开"
+
 msgid "%d lying about"
 msgstr "还有%d件散落各处"
 
@@ -1106,6 +1109,9 @@ msgstr "每升一级都会解锁新作物、商店和装饰。"
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "每只吃%s，产出%s（每%s一次）。"
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
@@ -3533,6 +3539,9 @@ msgstr "鲷鱼烧摊"
 
 msgid "Take"
 msgstr "接单"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "从货架撤下（放回仓库）"
 
 msgid "Take photo (Space)"
 msgstr "拍照 (Space)"

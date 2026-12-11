@@ -2345,6 +2345,9 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	head.add_child(spacer)
 	# (D224: places serve themselves: no Serve button)
 	w.row(head)
+	if market != null and market.visitors != null:  # (D269: how fast it sells; upgrades and sellers speed it up)
+		w.note(tr("Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place.")
+			% [String.num(market.visitors.sale_time(store), 1), slot.level])
 	if line.is_empty():
 		w.note(tr("Nobody is waiting.") if game.market_open_at > 0 else tr("The market is closed: open it and customers come to buy."))
 		return
@@ -2396,7 +2399,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	var levels: float = 0.0
 	for who: String in sellers:
 		levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
-	var seconds: float = MarketVisitors.SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
+	var seconds: float = MarketVisitors.sale_seconds(slot.level, sellers.size(), levels)
 	w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)))
 	for who: String in sellers:
 		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
@@ -2609,6 +2612,12 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	var next_setting: int = {0: 1, 1: -1, -1: 0}[setting]
 	price.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": next_setting}))
 	row.add_child(price)
+	var off: Button = Icons.round_button("close", tr("Take it off the shelf (back to the storehouse)"), 28.0)
+	off.pressed.connect(func() -> void:  # (the owner, 11 Dec: "take goods out of the list")
+		var out: Array = plan.duplicate(true)
+		out.remove_at(at)
+		_set_plan(slot, out))
+	row.add_child(off)
 	return row
 
 
@@ -3169,6 +3178,15 @@ func _process(delta: float) -> void:
 					dress.slot = slot
 					dress.market = p as MarketBase
 					node.add_child(dress)
+				var bar := node.get_node_or_null("SaleBar") as SaleBar  # (D269: the sale under way, the line, who left)
+				if bar == null:
+					bar = SaleBar.new()
+					node.add_child(bar)
+					bar.position = Vector3(0, top + 0.9, 0)
+				var mv: MarketVisitors = (p as MarketBase).visitors if p is MarketBase else null
+				if mv != null:
+					bar.show_state(mv.sale_progress(String(slot.id)), mv.line_length(String(slot.id)),
+						int((game.today.get("walked_at", {}) as Dictionary).get(String(slot.id), 0)))
 				if game.stock_total(slot.id) == 0:
 					_marker(node, "shop", top, "0", true)
 				else:  # (D224: places serve themselves: no "serve" marker)
@@ -5598,6 +5616,25 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"sale_bar":
+			places.switch_to(&"market")
+			get_tree().create_timer(6.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				var best: String = ""
+				for store: Variant in m.visitors.queues:
+					if best.is_empty() or m.visitors.line_length(String(store)) > m.visitors.line_length(best):
+						best = String(store)
+				if not best.is_empty():
+					m.camera.target_position = (m.building_nodes[StringName(best)] as Node3D).global_position
+					m.camera.target_zoom = 0.25
+					print("SHOT sale bar at ", best, " line ", m.visitors.line_length(best))
+				for k: int in 12:
+					await get_tree().create_timer(0.5).timeout
+					var line: Array = []
+					for store: Variant in m.visitors.queues:
+						if m.visitors.line_length(String(store)) > 0:
+							line.append("%s:%d@%.2f" % [store, m.visitors.line_length(String(store)), m.visitors.sale_progress(String(store))])
+					print("SHOT progress ", " ".join(line)))
 		"workshop":
 			places.switch_to(&"farm")
 			var fw := places.places.get(&"farm") as PlaceBase

@@ -3828,3 +3828,17 @@ The owner: "the slots to make goods at the farm are too few: 5 by default each, 
 - **Reorder** (`reorder_queue` {workshop, from, to}, a validated request): a waiting job moves earlier or later (◀ ▶
   under it in the Make tab, shown only the ways it can go); the waiting jobs' start times follow the new order; a job
   already being made stays. The queue shows as a grid of six per row.
+
+## D269 — Stalls sell one customer at a time with a visible sale; goods can be taken off the shelf (11 Dec 2026)
+The owner: "in stalls, be able to take items out of the list, and have a progress of selling, e.g. 4–5 s each customer;
+upgrading upgrades the speed too; when many customers wait it shows on top, like 80% (3 customers leaving), so when the
+town becomes crowded with more citizens the player needs to upgrade the stall or open more".
+- **Sale time:** each customer at the counter takes `MarketVisitors.SALE_SECONDS` = 5 s at a level-1 place, 12% less
+  per level (never under 40%: 2 s), and hired sellers speed it further (×1/(1 + 0.35 a seller + 0.1 a level above 1)).
+  The clock runs only while someone stands at the counter. (Replaces D224's flat 8 s / 6 s.) More residents bring
+  more customers (`MarketVisitors.pull`), so a fixed place's line grows and patience (30–45 s) runs out: people walk
+  away; an upgrade or a second place serves them.
+- **Over each place while people wait** (`SaleBar`): a bar filling with the sale under way, "80% · 3 waiting · 2 left"
+  (walked away today), the words turning red when the line is long and people are leaving.
+- The Queue tab says each sale's time here and what speeds it up.
+- **Take off:** each good on the Setup tab has a ✕: off the shelf, back to the storehouse (it was − down to 0 before).

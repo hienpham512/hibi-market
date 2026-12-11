@@ -24,6 +24,9 @@ msgstr "%d pièces"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d left"
+msgstr "%d partis"
+
 msgid "%d lying about"
 msgstr "%d qui traînent"
 
@@ -1106,6 +1109,9 @@ msgstr "Chaque niveau débloque de nouvelles cultures, boutiques et décorations
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Chacun mange du %s et donne du %s toutes les %s."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "Chaque vente prend %s s ici (niveau %d). Améliorer le stand ou embaucher un vendeur l'accélère ; une longue file dans une ville animée veut dire ouvrir un autre stand."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Chaque eau ouverte permet au bassin d'élever ses poissons : le lac, carpes et palourdes shijimi ; la mer, nori et daurade. La rivière ouvre aussi les pontons du marché et l'étal-bateau à lanternes, la mer le terrain du port."
@@ -3533,6 +3539,9 @@ msgstr "Étal de taiyaki"
 
 msgid "Take"
 msgstr "Accepter"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "Le retirer de l'étal (retour à l'entrepôt)"
 
 msgid "Take photo (Space)"
 msgstr "Prendre une photo (Espace)"

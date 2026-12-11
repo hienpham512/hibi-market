@@ -24,6 +24,9 @@ msgstr "%d monete"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d left"
+msgstr "%d andati via"
+
 msgid "%d lying about"
 msgstr "%d in giro"
 
@@ -1106,6 +1109,9 @@ msgstr "Ogni nuovo livello sblocca nuove colture, negozi e decorazioni."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Ognuno mangia %s e dà %s ogni %s."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "Ogni vendita richiede %s s qui (livello %d). Migliorare la bancarella o assumere un venditore la velocizza; una fila lunga in una città affollata vuol dire aprirne un'altra."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Ogni acqua aperta permette allo stagno di allevare i suoi pesci: il lago carpe e vongole shijimi, il mare nori e orata. Il fiume apre anche i pontili del mercato e la bancarella sulla barca delle lanterne, il mare il terreno del porto."
@@ -3533,6 +3539,9 @@ msgstr "Bancarella di taiyaki"
 
 msgid "Take"
 msgstr "Accetta"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "Toglilo dallo scaffale (torna in magazzino)"
 
 msgid "Take photo (Space)"
 msgstr "Scatta (Spazio)"

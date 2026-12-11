@@ -24,6 +24,9 @@ msgstr "%d전"
 msgid "%d h"
 msgstr "%d시간"
 
+msgid "%d left"
+msgstr "%d명 떠남"
+
 msgid "%d lying about"
 msgstr "%d개가 떨어져 있어요"
 
@@ -1106,6 +1109,9 @@ msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
@@ -3533,6 +3539,9 @@ msgstr "붕어빵 노점"
 
 msgid "Take"
 msgstr "받기"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "선반에서 내리기(창고로 돌려놓기)"
 
 msgid "Take photo (Space)"
 msgstr "찍기 (Space)"

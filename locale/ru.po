@@ -24,6 +24,9 @@ msgstr "%d монет"
 msgid "%d h"
 msgstr "%d ч"
 
+msgid "%d left"
+msgstr "ушли: %d"
+
 msgid "%d lying about"
 msgstr "%d лежат где-то"
 
@@ -1106,6 +1109,9 @@ msgstr "Каждый новый уровень открывает новые к�
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Каждый ест %s и даёт %s каждые %s."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Каждый открытый водоём позволяет пруду разводить его рыбу: озеро — карпов и моллюсков сидзими, море — нори и морского леща. Река также открывает причалы рынка и лавку на лодке с фонарями, море — землю у порта."
@@ -3533,6 +3539,9 @@ msgstr "Прилавок тайяки"
 
 msgid "Take"
 msgstr "Принять"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "Снять с полки (обратно на склад)"
 
 msgid "Take photo (Space)"
 msgstr "Снимок (Пробел)"

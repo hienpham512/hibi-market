@@ -24,6 +24,9 @@ msgstr "%d Münzen"
 msgid "%d h"
 msgstr "%d Std."
 
+msgid "%d left"
+msgstr "%d gegangen"
+
 msgid "%d lying about"
 msgstr "%d liegen herum"
 
@@ -1106,6 +1109,9 @@ msgstr "Jede neue Stufe schaltet neue Pflanzen, Läden und Dekorationen frei."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Jedes frisst %s und gibt %s, alle %s."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "Jeder Verkauf dauert hier %s s (Stufe %d). Ein Ausbau oder ein Verkäufer macht ihn schneller; eine lange Schlange in einer belebten Stadt heißt: einen weiteren Stand eröffnen."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Jedes Gewässer lässt den Fischteich seine Fische züchten: der See Karpfen und Shijimi-Muscheln, das Meer Nori und Meerbrasse. Der Fluss öffnet auch die Stege des Markts und den Laternenboot-Stand, das Meer das Land am Hafen."
@@ -3533,6 +3539,9 @@ msgstr "Taiyaki-Stand"
 
 msgid "Take"
 msgstr "Annehmen"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "Aus dem Regal nehmen (zurück ins Lagerhaus)"
 
 msgid "Take photo (Space)"
 msgstr "Foto machen (Leertaste)"

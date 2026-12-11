@@ -26,8 +26,11 @@ const QUEUE_GAP: float = 0.9
 const MAX_QUEUE: int = 6
 const PATIENCE: Vector2 = Vector2(30.0, 45.0)
 const PAY_SECONDS: float = 1.4
-const SERVE_SECONDS: float = 6.0
-const SELF_SERVE_SECONDS: float = 8.0  # (D224: a place serving its own line, without a seller)
+## D269 (the owner, 11 Dec: "a progress of selling, 4–5 s each customer; upgrading speeds it up; a crowded town needs
+## upgraded or more stalls"): each sale takes SALE_SECONDS at a level-1 place, 12% less a level (to 40%); hired sellers
+## make it quicker still.
+const SALE_SECONDS: float = 5.0
+var _serve_total: Dictionary = {}  # store -> this sale's full time
 ## store id -> the customers in its line, first to last.
 var queues: Dictionary = {}
 var _serve_in: Dictionary = {}
@@ -621,15 +624,40 @@ func _sellers_serve(delta: float) -> void:
 			continue
 		# D224 (the owner: "the stall sells itself"): every place serves its line by itself at SELF_SERVE_SECONDS a
 		# customer; hired sellers make it quicker (and restock: D90; orders are taken by hand only: D232)
-		var sellers: Array[String] = market.game.sellers_at(String(store))
-		_serve_in[store] = float(_serve_in.get(store, SELF_SERVE_SECONDS)) - delta
-		if float(_serve_in[store]) > 0.0 or not _at_counter(line[0]):
+		if not _at_counter(line[0]):  # (the clock runs only while someone is at the counter)
 			continue
-		var levels: float = 0.0
-		for who: String in sellers:
-			levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
-		_serve_in[store] = SELF_SERVE_SECONDS if sellers.is_empty() else SERVE_SECONDS / (sellers.size() + (levels - sellers.size()) * 0.25)
+		if not _serve_in.has(store):
+			_serve_total[store] = sale_time(String(store))
+			_serve_in[store] = _serve_total[store]
+		_serve_in[store] = float(_serve_in[store]) - delta
+		if float(_serve_in[store]) > 0.0:
+			continue
+		_serve_in.erase(store)
 		serve(String(store))
+
+
+## How long one sale takes at this place now (D269): its level, then its hired sellers.
+func sale_time(store: String) -> float:
+	var slot: BuildingSlot = market.layout.building(StringName(store)) if market.layout != null else null
+	var sellers: Array[String] = market.game.sellers_at(store) if market.game != null else []
+	var levels: float = 0.0
+	for who: String in sellers:
+		levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
+	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels)
+
+
+static func sale_seconds(level: int, sellers: int, seller_levels: float) -> float:
+	var s: float = SALE_SECONDS * maxf(0.4, 1.0 - 0.12 * float(level - 1))
+	if sellers > 0:
+		s /= 1.0 + 0.35 * float(sellers) + 0.1 * maxf(0.0, seller_levels - float(sellers))
+	return s
+
+
+## The sale under way at this place (0..1), -1 when no one is at the counter.
+func sale_progress(store: String) -> float:
+	if not _serve_in.has(store):
+		return -1.0
+	return clampf(1.0 - float(_serve_in[store]) / maxf(float(_serve_total.get(store, SALE_SECONDS)), 0.01), 0.0, 1.0)
 
 
 ## Is this customer standing at the counter (first in line and arrived)?

@@ -24,6 +24,9 @@ msgstr "%d xu"
 msgid "%d h"
 msgstr "%d giờ"
 
+msgid "%d left"
+msgstr "%d người bỏ đi"
+
 msgid "%d lying about"
 msgstr "%d món đang rơi đâu đó"
 
@@ -1106,6 +1109,9 @@ msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang t
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
+
+msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
+msgstr "Mỗi lần bán ở đây mất %s giây (cấp %d). Nâng cấp quầy hoặc thuê người bán sẽ nhanh hơn; hàng dài trong thị trấn đông đúc nghĩa là nên mở thêm quầy."
 
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ có cá chép và nghêu shijimi, biển có rong nori và cá tráp. Sông còn mở bến tàu của chợ và sạp thuyền đèn lồng, biển mở khu đất cảng."
@@ -3533,6 +3539,9 @@ msgstr "Sạp taiyaki"
 
 msgid "Take"
 msgstr "Nhận"
+
+msgid "Take it off the shelf (back to the storehouse)"
+msgstr "Lấy xuống khỏi kệ (trả về nhà kho)"
 
 msgid "Take photo (Space)"
 msgstr "Chụp (Space)"
