@@ -4588,3 +4588,15 @@ dressing. Pictures `river`, `river_b`.
   returns. This is how the sea's fish reach the player now that the pond is fresh water (#35). Test in
   test_weather_rules. Pictures `ships`, `boats`.
 - Not redrawn yet: the fishing boats' own model (an older one, D156 style).
+
+## D339 — Polish-02 #34: sea trade: imports and the Imported goods store (11 Dec 2026)
+Hibi Town's flow (ships on schedules) was already ours (D259): the cargo ship takes the player's goods abroad (export:
+its crates) and the trader ship brings rare seeds. Now the trader also brings **goods from other lands** each visit,
+for coins at 0.55× their price, a lot of 6–10 each: Chinese porcelain, silk cloth, Dutch glassware, Ryukyu brown sugar
+(`Ships.IMPORTS`, `buy_trader {index, count}`; new goods kind 1 with no recipe, so orders never ask for them). They sell
+at their full price in the new **Imported goods store** (the wholesaler's warehouse; opens at Town level 10; 4 × 4 cells,
+base 7 × 6 m), so sea trade earns from the difference. Each good drawn at the crops' detail (blue-and-white jar with
+its painted vine and flowers and a cup, a folded silk bolt with its cord and tassel, a cut-glass decanter and a goblet
+with its twisted stem, brown sugar lumps on a banana leaf), line icons, the store's pictures. Test in
+test_weather_rules. Economy note in economy.md.
+Not done: the store uses the warehouse model at every level (no upgrade look yet).

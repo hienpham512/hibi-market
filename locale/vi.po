@@ -861,6 +861,9 @@ msgstr "Chuồng gà"
 msgid "Chickens"
 msgstr "Gà"
 
+msgid "Chinese porcelain"
+msgstr "Sứ Trung Hoa"
+
 msgid "Chiyo"
 msgstr "Chiyo"
 
@@ -1238,6 +1241,9 @@ msgstr "Hoàng hôn"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
+
+msgid "Dutch glassware"
+msgstr "Đồ thủy tinh Hà Lan"
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Mỗi ngày tự kết thúc lúc nửa đêm: chạm vào biển ngày ở góc dưới bên trái để xem báo cáo. Giờ hãy quay về nông trại."
@@ -2030,6 +2036,9 @@ msgstr "Cắm hoa ikebana"
 
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
+
+msgid "Imported goods store"
+msgstr "Cửa hàng hàng ngoại"
 
 msgid "In %s"
 msgstr "Vào %s"
@@ -3522,6 +3531,9 @@ msgstr "Ryo"
 msgid "Ryokan inn"
 msgstr "Lữ quán ryokan"
 
+msgid "Ryukyu brown sugar"
+msgstr "Đường đen Ryukyu"
+
 msgid "Sake shop"
 msgstr "Tiệm rượu sake"
 
@@ -3624,6 +3636,9 @@ msgstr "Đang bán"
 msgid "Sells for"
 msgstr "Bán được"
 
+msgid "Sells in the Imported goods store."
+msgstr "Bán ở cửa hàng hàng ngoại."
+
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
 
@@ -3722,6 +3737,9 @@ msgstr "Shun"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Sư trẻ Shun ăn đậu phụ rất chậm. Thầy bảo mỗi miếng là một lần thiền nhỏ."
+
+msgid "Silk cloth"
+msgstr "Vải lụa"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."

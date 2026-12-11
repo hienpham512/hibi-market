@@ -128,6 +128,14 @@ MATERIALS = [
     ("tamamushi", "Jewel beetle", 90, (0.20, 0.62, 0.40)),
     ("oomurasaki", "Emperor butterfly", 160, (0.44, 0.34, 0.80)),
 ]
+# Polish-02 #34: goods from other lands, brought by the trader ship and sold in the Imported goods store (kind 1, no
+# recipe: never asked for by orders): id, name, price, colour, xp, store
+IMPORTS = [
+    ("porcelain", "Chinese porcelain", 95, (0.86, 0.90, 0.96), 6, "imported"),
+    ("silk", "Silk cloth", 130, (0.86, 0.36, 0.42), 7, "imported"),
+    ("glassware", "Dutch glassware", 115, (0.70, 0.86, 0.90), 7, "imported"),
+    ("kokuto", "Ryukyu brown sugar", 48, (0.36, 0.22, 0.12), 4, "imported"),
+]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
 CATCH = [
     ("ayu", "Ayu", 14, (0.62, 0.72, 0.70), 4, 4, "river"),
@@ -226,6 +234,10 @@ def main():
             fields["rare"] = "true"
         write(f"data/items/{cid}.tres", "res://src/features/economy/item_data.gd", "ItemData", fields)
     for pid, name, price, c, xp, store in PRODUCTS:
+        write(f"data/items/{pid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
+              {"id": f'&"{pid}"', "display_name": f'"{name}"', "kind": 1, "price": price, "colour": col(c), "xp": xp,
+               "store": f'&"{store}"'})
+    for pid, name, price, c, xp, store in IMPORTS:
         write(f"data/items/{pid}.tres", "res://src/features/economy/item_data.gd", "ItemData",
               {"id": f'&"{pid}"', "display_name": f'"{name}"', "kind": 1, "price": price, "colour": col(c), "xp": xp,
                "store": f'&"{store}"'})

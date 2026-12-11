@@ -7909,6 +7909,19 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 				var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(e.id)))
 				name_text = tr(piece.display_name) if piece != null else String(e.id)
 			var idx: int = i
+			if String(e.kind) == "import":  # (polish-02 #34: goods from other lands, for coins: how many, then buy)
+				var good: String = String(e.id)
+				var price: int = int(e.price)
+				var left: int = int(e.left)
+				w.card(good, Icons.name_of(good), Money.t("%d銭") % price + "  ·  ×%d" % left, left > 0 and game.coins >= price, func() -> void:
+					BuyPopup.ask(hud, {"icon": good, "title": Icons.name_of(good), "owned": game.count(StringName(good)), "price": price,
+						"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price,
+						"note": tr("Sells in the Imported goods store.")}, func(n: int) -> void:
+							var r: BackendResult = await ask(&"buy_trader", {"index": idx, "count": n, "confirmed": true})
+							if r.accepted:
+								_sound(&"chime")
+								hud.toast(tr("Bought from the trader ship: %s") % (Icons.name_of(good) + " ×%d" % n))))
+				continue
 			w.card(String(e.id) if String(e.kind) == "seed" else "sapling", name_text,
 				Money.t("%d心付") % int(e.price) + "  ·  ×%d" % int(e.left), int(e.left) > 0 and game.kokorozuke >= int(e.price), func() -> void:
 					var r: BackendResult = await ask(&"buy_trader", {"index": idx})

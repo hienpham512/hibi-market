@@ -13,6 +13,11 @@ extends RefCounted
 const SCHEDULE: Dictionary = {"cargo": [1200, 2400, 0], "trader": [900, 2700, 1500]}  # dock s, away s, offset s
 const WARN_BEFORE: int = 300
 const CRATES: int = 6
+## Polish-02 #34: what the trader ship brings from other lands each visit, and what it asks (a share of their price:
+## the Imported goods store sells them on at their full price).
+const IMPORTS: Array[String] = ["porcelain", "silk", "glassware", "kokuto"]
+const IMPORT_COST: float = 0.55
+const IMPORT_LOT: int = 6
 const CRATE_PAY: float = 1.35
 const ALL_CRATES_KOKOROZUKE: int = 3
 
@@ -127,6 +132,11 @@ static func trader_stock(state: GameState) -> Array:
 		stock.append({"kind": "seed", "id": String(crop.id), "price": 4 + crop.price / 40, "left": 3})
 	var tree: String = RareSeeds.TREES[rng.randi() % RareSeeds.TREES.size()]
 	stock.append({"kind": "tree", "id": tree, "price": 12, "left": 1})
+	for id: String in IMPORTS:  # (polish-02 #34: goods from other lands, for coins, for the Imported goods store)
+		var item: ItemData = state.items.get(StringName(id)) as ItemData
+		if item != null:
+			stock.append({"kind": "import", "id": id, "price": int(round(item.price * IMPORT_COST)), "left": IMPORT_LOT + rng.randi() % 5,
+				"coins": true})
 	state.ships["trader"] = {"visit": int(ph.visit), "stock": stock}
 	return stock
 
@@ -170,6 +180,16 @@ func _buy_trader(r: BackendRequest) -> BackendResult:
 	if i < 0 or i >= stock.size() or int(stock[i].left) <= 0:
 		return BackendResult.refuse("", &"sold_out")
 	var e: Dictionary = stock[i]
+	if String(e.kind) == "import":  # (#34: bought with coins, into the storehouse)
+		var n: int = clampi(int(r.payload.get("count", 1)), 1, int(e.left))
+		if game.coins < int(e.price) * n:
+			return BackendResult.refuse("", &"not_enough_coins")
+		game.coins -= int(e.price) * n
+		game.spend("seeds", int(e.price) * n)
+		e.left = int(e.left) - n
+		game.add_item(StringName(String(e.id)), n)
+		game.notify()
+		return BackendResult.accept("", {"kind": "import", "id": String(e.id), "count": n})
 	if game.kokorozuke < int(e.price):
 		return BackendResult.refuse("", &"not_enough")
 	game.kokorozuke -= int(e.price)

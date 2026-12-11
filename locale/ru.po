@@ -861,6 +861,9 @@ msgstr "Курятник"
 msgid "Chickens"
 msgstr "Курочки"
 
+msgid "Chinese porcelain"
+msgstr "Китайский фарфор"
+
 msgid "Chiyo"
 msgstr "Тиё"
 
@@ -1238,6 +1241,9 @@ msgstr "Сумерки"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Сумерки: зажглись фонари, скоро на рынок придут духи."
+
+msgid "Dutch glassware"
+msgstr "Голландское стекло"
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Каждый день заканчивается сам в полночь: нажмите на табличку дня внизу слева, чтобы увидеть отчёт. А теперь возвращайтесь на ферму."
@@ -2030,6 +2036,9 @@ msgstr "Икебана"
 
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
+
+msgid "Imported goods store"
+msgstr "Лавка заморских товаров"
 
 msgid "In %s"
 msgstr "Сезон: %s"
@@ -3522,6 +3531,9 @@ msgstr "Рё"
 msgid "Ryokan inn"
 msgstr "Рёкан"
 
+msgid "Ryukyu brown sugar"
+msgstr "Тростниковый сахар с Рюкю"
+
 msgid "Sake shop"
 msgstr "Лавка сакэ"
 
@@ -3624,6 +3636,9 @@ msgstr "Торгует"
 msgid "Sells for"
 msgstr "Продаётся за"
 
+msgid "Sells in the Imported goods store."
+msgstr "Продаётся в лавке заморских товаров."
+
 msgid "Senbei"
 msgstr "Сэнбэй"
 
@@ -3722,6 +3737,9 @@ msgstr "Сюн"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Сюн, молодой монах, ест тофу очень медленно. Говорит, каждый кусочек — маленькая медитация."
+
+msgid "Silk cloth"
+msgstr "Шёлковая ткань"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."

@@ -861,6 +861,9 @@ msgstr "鶏小屋"
 msgid "Chickens"
 msgstr "ニワトリ"
 
+msgid "Chinese porcelain"
+msgstr "唐物の磁器"
+
 msgid "Chiyo"
 msgstr "千代"
 
@@ -1238,6 +1241,9 @@ msgstr "夕方"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやって来ます。"
+
+msgid "Dutch glassware"
+msgstr "オランダのギヤマン"
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "一日は真夜中にひとりでに終わります。左下の日付の札をタップすると報告が見られます。さあ、畑に戻りましょう。"
@@ -2030,6 +2036,9 @@ msgstr "生け花"
 
 msgid "Imo yōkan"
 msgstr "芋ようかん"
+
+msgid "Imported goods store"
+msgstr "舶来品店"
 
 msgid "In %s"
 msgstr "%sに"
@@ -3522,6 +3531,9 @@ msgstr "亮"
 msgid "Ryokan inn"
 msgstr "旅館"
 
+msgid "Ryukyu brown sugar"
+msgstr "琉球の黒糖"
+
 msgid "Sake shop"
 msgstr "酒屋"
 
@@ -3624,6 +3636,9 @@ msgstr "販売中"
 msgid "Sells for"
 msgstr "売値"
 
+msgid "Sells in the Imported goods store."
+msgstr "舶来品店で売れます。"
+
 msgid "Senbei"
 msgstr "せんべい"
 
@@ -3722,6 +3737,9 @@ msgstr "俊"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "若いお坊さんの俊は、豆腐をとてもゆっくり食べます。ひと口ひと口が小さな瞑想なのだそうです。"
+
+msgid "Silk cloth"
+msgstr "絹織物"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"

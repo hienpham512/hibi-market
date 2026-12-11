@@ -127,3 +127,8 @@ everything finished at once.
 ## Where things are bought (polish-02 #26, D331)
 Tama's store: seeds, trees, farming items and tools (clearing tool, net), decorations. Farm build mode (Place…):
 workshops, animals, waters. Storehouse: selling. Market build mode: everything in the market.
+
+## Sea trade (polish-02 #34, D339)
+Trader ship, each visit: porcelain 95, silk 130, glassware 115, brown sugar 48 (shop prices) bought at 0.55× in lots of
+6–10; sold in the Imported goods store (Town level 10, 480 coins). Export stays the cargo ship's crates (1.35×).
+Fishing boats (#36): sea bream ×8, nori ×10 at 1.3× while the cargo ship is away.

@@ -65,6 +65,8 @@ P = [
     ("fishmonger", "Fishmonger", "STORE", (3, 3), lv("store_fishmonger", 3), 220, 3, [LAND], dict(needs_path=True, town="fishmonger", icon="town_fishmonger")),
     ("umbrella_shop", "Umbrella shop", "STORE", (3, 3), lv("store_umbrella", 3), 240, 4, [LAND], dict(needs_path=True, town="umbrella", icon="town_umbrella")),
     ("lantern_shop", "Lantern shop", "STORE", (3, 3), lv("store_lantern", 3), 340, 6, [LAND], dict(needs_path=True, town="lantern_shop", icon="town_lantern_shop")),
+    ("imported_goods", "Imported goods store", "STORE", (4, 4), ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, [LAND],
+     dict(needs_path=True, town="imported_goods", icon="town_imported_goods")),  # (polish-02 #34)
     # restaurants 4x4: customers sit and eat
     ("noodle_house", "Noodle house", "RESTAURANT", (4, 4), lv("town_noodle_shop", 3), 300, 4, [LAND], dict(needs_path=True, town="noodle", icon="town_noodle")),
     ("dango_cafe", "Dango café", "RESTAURANT", (4, 4), lv("town_dango_shop", 3), 320, 3, [LAND], dict(needs_path=True, town="dango_cafe", icon="town_dango_cafe")),

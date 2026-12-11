@@ -43,6 +43,8 @@ B = [
     ("umbrella", "Umbrella shop", "ATTRACTION", lv("store_umbrella", 3), 240, 4, "", 0, 3, "s08_kiku", "", 0),
     ("noodle", "Noodle shop", "SHOP", lv("town_noodle_shop", 3), 300, 4, "noodle", 0, 4, "s05_ryo", "", 0),
     ("fishmonger", "Fishmonger", "SHOP", lv("store_fishmonger", 3), 220, 3, "fish", 0, 3, "s06_masa", "", 0),  # (sells the waters' catch: D92)
+    # polish-02 #34: the goods the trader ship brings from other lands (the wholesaler's warehouse, by the port)
+    ("imported_goods", "Imported goods store", "SHOP", ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, "imported", 0, 4, "", "", 0),
     ("sushi", "Sushi stall", "SHOP", lv("stall_sushi", 3), 320, 5, "fish", 0, 4, "", "", 0),
     ("fans_kites", "Fans and kites", "ATTRACTION", lv("stall_fans_kites", 3), 300, 5, "", 0, 4, "", "", 0),
     ("lantern_shop", "Lantern shop", "ATTRACTION", lv("store_lantern", 3), 340, 6, "", 0, 6, "s10_sanzo", "", 0),
@@ -56,7 +58,7 @@ B = [
 
 
 ## The kanji on each building's hanging signboard (D88).
-EMBLEMS = {"vegetable_store": "菜", "sweets_store": "菓", "tea_store": "茶", "tofu_shop": "豆", "dango_cafe": "団", "taiyaki_stall": "鯛",
+EMBLEMS = {"imported_goods": "舶", "vegetable_store": "菜", "sweets_store": "菓", "tea_store": "茶", "tofu_shop": "豆", "dango_cafe": "団", "taiyaki_stall": "鯛",
            "fans_kites": "凧", "charm_shop": "守", "fortune": "占", "fishmonger": "魚", "flowers": "花", "goldfish": "金", "masks": "面",
            "lantern_shop": "灯", "noodle": "麺", "izakaya": "酒", "pottery": "陶", "sake": "酒", "sushi": "鮨", "oden": "おでん", "sento": "ゆ",
            "takoyaki": "たこ", "umbrella": "傘", "yakitori": "焼", "ryokan": "宿",

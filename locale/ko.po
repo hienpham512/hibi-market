@@ -861,6 +861,9 @@ msgstr "닭장"
 msgid "Chickens"
 msgstr "닭"
 
+msgid "Chinese porcelain"
+msgstr "중국 자기"
+
 msgid "Chiyo"
 msgstr "치요"
 
@@ -1238,6 +1241,9 @@ msgstr "해질녘"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
+
+msgid "Dutch glassware"
+msgstr "네덜란드 유리그릇"
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "하루는 자정에 저절로 끝나요. 왼쪽 아래 날짜 표시를 누르면 보고서를 볼 수 있어요. 이제 농장으로 돌아가요."
@@ -2030,6 +2036,9 @@ msgstr "꽃꽂이"
 
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
+
+msgid "Imported goods store"
+msgstr "수입품 가게"
 
 msgid "In %s"
 msgstr "%s에"
@@ -3522,6 +3531,9 @@ msgstr "료"
 msgid "Ryokan inn"
 msgstr "료칸"
 
+msgid "Ryukyu brown sugar"
+msgstr "류큐 흑설탕"
+
 msgid "Sake shop"
 msgstr "술 가게"
 
@@ -3624,6 +3636,9 @@ msgstr "판매 중"
 msgid "Sells for"
 msgstr "판매가"
 
+msgid "Sells in the Imported goods store."
+msgstr "수입품 가게에서 팔려요."
+
 msgid "Senbei"
 msgstr "센베이"
 
@@ -3722,6 +3737,9 @@ msgstr "슌"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 입이 작은 명상이래요."
+
+msgid "Silk cloth"
+msgstr "비단"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7쪽에 걸친 60개의 업적, 각각 진행도가 보여요.\n하나를 달성할 때마다 경험치와 고코로즈케를 받아요."

@@ -861,6 +861,9 @@ msgstr "Gallinero"
 msgid "Chickens"
 msgstr "Gallinas"
 
+msgid "Chinese porcelain"
+msgstr "Porcelana china"
+
 msgid "Chiyo"
 msgstr "Chiyo"
 
@@ -1238,6 +1241,9 @@ msgstr "Atardecer"
 
 msgid "Dusk: the lanterns are lit, the spirits will come to market soon."
 msgstr "Anochecer: se encienden los farolillos, pronto llegarán los espíritus."
+
+msgid "Dutch glassware"
+msgstr "Cristalería holandesa"
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Cada día termina solo a medianoche: toca el letrero del día abajo a la izquierda para ver su informe. Ahora vuelve a la granja."
@@ -2030,6 +2036,9 @@ msgstr "Ikebana"
 
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
+
+msgid "Imported goods store"
+msgstr "Tienda de importaciones"
 
 msgid "In %s"
 msgstr "En %s"
@@ -3522,6 +3531,9 @@ msgstr "Ryo"
 msgid "Ryokan inn"
 msgstr "Ryokan"
 
+msgid "Ryukyu brown sugar"
+msgstr "Azúcar moreno de Ryukyu"
+
 msgid "Sake shop"
 msgstr "Tienda de sake"
 
@@ -3624,6 +3636,9 @@ msgstr "Vendiendo"
 msgid "Sells for"
 msgstr "Se vende por"
 
+msgid "Sells in the Imported goods store."
+msgstr "Se vende en la tienda de importaciones."
+
 msgid "Senbei"
 msgstr "Senbei"
 
@@ -3722,6 +3737,9 @@ msgstr "Shun"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Shun, el joven monje, come su tofu muy despacio. Dice que cada bocado es una pequeña meditación."
+
+msgid "Silk cloth"
+msgstr "Tela de seda"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sesenta logros en siete páginas, cada uno con su progreso.\nCada uno conseguido da experiencia y kokorozuke."

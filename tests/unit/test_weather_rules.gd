@@ -72,3 +72,32 @@ func test_fishing_boats_while_the_ship_is_away() -> void:  # (polish-02 #36)
 	assert_eq(backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "nori", "count": 1})).error, &"not_ready", "gone while the ship is in")
 	game.free()
 	UtcClock.set_shared(null)
+
+
+func test_sea_trade_imports() -> void:  # (polish-02 #34)
+	var clock := FixedUtcClock.new()
+	UtcClock.set_shared(clock)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 5000
+	game.waters_open = ["river", "lake", "sea"]
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	clock.time = 1_800_000_000
+	while not bool(Ships.phase("trader", clock.time).docked):
+		clock.time += 60
+	var stock: Array = Ships.trader_stock(game)
+	var at: int = -1
+	for i: int in stock.size():
+		if String(stock[i].kind) == "import" and String(stock[i].id) == "silk":
+			at = i
+	assert_true(at >= 0, "the trader brings silk from other lands")
+	var r: BackendResult = backend.submit(BackendRequest.new(&"buy_trader", {"index": at, "count": 2}))
+	assert_true(r.accepted and game.count(&"silk") == 2, "bought for coins, into the storehouse")
+	var silk: ItemData = game.items[&"silk"]
+	assert_eq(String(silk.store), "imported", "sold in the Imported goods store")
+	assert_true(game.town_types.has(&"imported_goods"), "the store exists to build")
+	assert_false(OrderRules.can_make(game, silk), "never asked for in orders: it can't be made")
+	game.free()
+	UtcClock.set_shared(null)

@@ -3972,6 +3972,133 @@ def ship_sengoku2():
 ALL.update({"ship_sengoku_b": lambda: _world("ship_sengoku_b", ship_sengoku2)})
 
 
+# --- polish-02 #34: goods from other lands -----------------------------------------------------------------------------
+
+def porcelain2():
+    """Chinese blue-and-white porcelain: a round-shouldered jar with its lid, a glossy white glaze with cobalt painting
+    (bands at the neck and foot, scrolling leaves and flowers round the belly), a ring foot, and a small cup beside it."""
+    rnd = _plant_start(371)
+    white, blue = rgb(238, 242, 246), rgb(40, 70, 150)
+    prof = [(0.0, 0.0), (0.07, 0.0), (0.08, 0.02), (0.13, 0.09), (0.15, 0.17), (0.12, 0.25), (0.07, 0.29), (0.065, 0.32), (0.0, 0.32)]
+    jar = lath("Jar", prof, (0.03, 0.0, 0.0), white, verts=64)
+    pat(jar, "glaze", rim=0.31, rimc=(0.86, 0.9, 0.96))
+    for k_, (z, r_) in enumerate(((0.03, 0.082), (0.06, 0.1), (0.27, 0.085), (0.3, 0.07))):  # (the painted bands)
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_ + 0.003, minor_radius=0.004, major_segments=64, minor_segments=6,
+                                         location=(0.03, 0, z))
+        t = bpy.context.active_object
+        t.name = f"Band{k_}"
+        t.data.materials.append(M())
+        P(t, blue)
+    def on_belly(a, z):  # (a point just on the jar's surface at angle a, height z)
+        r_ = 0.0
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+            if z0 <= z <= z1 and z1 > z0:
+                r_ = r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+        return Vector((0.03 + math.cos(a) * (r_ + 0.002), math.sin(a) * (r_ + 0.002), z))
+    vine = [on_belly(k_ / 48 * math.tau, 0.165 + 0.035 * math.sin(k_ / 48 * math.tau * 4)) for k_ in range(49)]
+    _tube("Vine", vine, [0.0035] * len(vine), blue, ring=6, cap=False, smooth=2)  # (a scrolling vine all round)
+    for k_ in range(24):  # (flowers on its crests and leaves in its troughs, painted on the glaze)
+        a = k_ / 24 * math.tau
+        z = 0.165 + 0.035 * math.sin(a * 4)
+        p_ = on_belly(a, z)
+        nrm = Vector((math.cos(a), math.sin(a), 0.0))
+        if k_ % 3 == 0:
+            for pt in range(6):
+                b = pt / 6 * math.tau
+                q = p_ + Vector((-math.sin(a), math.cos(a), 0.0)) * math.cos(b) * 0.016 + Vector((0, 0, 1)) * math.sin(b) * 0.016
+                cyl(f"Petal{k_}{pt}", 0.009, 0.0015, tuple(q + nrm * 0.001), blue, verts=12, rot=(math.pi / 2, 0, a + math.pi / 2))
+            cyl(f"Heart{k_}", 0.006, 0.0016, tuple(p_ + nrm * 0.002), rgb(20, 40, 110), verts=12, rot=(math.pi / 2, 0, a + math.pi / 2))
+        else:
+            for sgn in (-1, 1):
+                q = on_belly(a + sgn * 0.08, z + sgn * 0.02)
+                _tube(f"Leaf{k_}{sgn}", [p_, p_.lerp(q, 0.5) + Vector((0, 0, 0.006)), q], [0.002, 0.006, 0.001], blue, ring=6, flat=0.4)
+    lid = lath("Lid", [(0.0, 0.0), (0.07, 0.0), (0.075, 0.01), (0.04, 0.03), (0.015, 0.035), (0.016, 0.05), (0.0, 0.055)], (0.03, 0, 0.32),
+               white, verts=48)
+    pat(lid, "glaze")
+    cup = lath("Cup", [(0.0, 0.0), (0.03, 0.0), (0.032, 0.008), (0.06, 0.05), (0.055, 0.05), (0.028, 0.012), (0.0, 0.012)], (-0.16, 0.08, 0.0),
+               white, verts=48)
+    pat(cup, "glaze", rim=0.048)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.058, minor_radius=0.0025, major_segments=48, minor_segments=6, location=(-0.16, 0.08, 0.044))
+    t = bpy.context.active_object
+    t.name = "CupBand"
+    t.data.materials.append(M())
+    P(t, blue)
+    _plant_finish("porcelain")
+
+
+def silk2():
+    """A bolt of silk: a long length of crimson cloth folded in soft layers over a roll, a sheen along each fold and a
+    woven gold pattern, tied with a braided cord and its tassel."""
+    rnd = _plant_start(372)
+    crimson, gold = rgb(176, 40, 56), rgb(220, 176, 80)
+    roll = _tube("Roll", [(-0.16, 0, 0.07), (0, 0, 0.07), (0.16, 0, 0.07)], [0.07, 0.072, 0.07], crimson, ring=40)
+    pat(roll, "fibre", weave=True)
+    for k_ in range(4):  # (the folds draped over it, each a little shorter and higher)
+        z = 0.13 + k_ * 0.022
+        _tube(f"Fold{k_}", [(-0.2 + k_ * 0.02, -0.02 * k_, z), (0, 0.01, z + 0.012), (0.2 - k_ * 0.02, -0.01 * k_, z)],
+              [0.03 - k_ * 0.003, 0.034 - k_ * 0.003, 0.03 - k_ * 0.003], tuple(Vector(crimson) * (1.0 + 0.06 * k_)), ring=24, flat=0.35)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+    for sgn in (-1, 1):
+        _tube(f"Cord{sgn}", [(sgn * 0.09, 0.0, -0.005), (sgn * 0.09, -0.08, 0.07), (sgn * 0.09, 0.0, 0.2), (sgn * 0.09, 0.08, 0.07),
+                             (sgn * 0.09, 0.0, -0.005)], [0.006] * 5, gold, ring=8, cap=False)
+    _tube("TasselCord", [(0.09, -0.07, 0.11), (0.12, -0.12, 0.06)], [0.004, 0.004], gold, ring=6)
+    for k_ in range(10):
+        a = k_ / 10 * math.tau
+        rod(f"Tassel{k_}", (0.12, -0.12, 0.06), (0.12 + math.cos(a) * 0.012, -0.12 + math.sin(a) * 0.012, 0.0), 0.0018, gold)
+    _plant_finish("silk")
+
+
+def glassware2():
+    """Dutch glassware (vidro): a tall clear-blue decanter with its stopper and a goblet with a twisted stem beside it,
+    pale where the glass is thin, deeper where it is thick, with white highlights and a cut-glass band."""
+    rnd = _plant_start(373)
+    glass, deep = rgb(176, 214, 226), rgb(90, 150, 176)
+    dec = lath("Decanter", [(0.0, 0.0), (0.08, 0.0), (0.095, 0.02), (0.1, 0.08), (0.075, 0.15), (0.025, 0.2), (0.022, 0.27), (0.03, 0.28),
+                            (0.0, 0.28)], (0.05, 0.0, 0.0), glass, verts=64)
+    dec["vgrad"] = [*deep, *glass, 0.0, 0.16]
+    pat(dec, "glaze")
+    for k_ in range(14):  # (the cut band: facets round the shoulder)
+        a = k_ / 14 * math.tau
+        box(f"Facet{k_}", (0.012, 0.004, 0.03), (0.05 + math.cos(a) * 0.098, math.sin(a) * 0.098, 0.06), rgb(220, 240, 246),
+            bevel=0.002, rot=(0, 0, a + math.pi / 2))
+    pat(ball("Stopper", 0.026, (0.05, 0, 0.3), glass, sc=(1, 1, 1.2)), "glaze")
+    gob = lath("Goblet", [(0.0, 0.0), (0.045, 0.0), (0.04, 0.006), (0.006, 0.012), (0.006, 0.09), (0.03, 0.11), (0.055, 0.17),
+                          (0.05, 0.17), (0.025, 0.115), (0.0, 0.105)], (-0.12, 0.06, 0.0), glass, verts=56)
+    gob["vgrad"] = [*deep, *glass, 0.0, 0.17]
+    pat(gob, "glaze")
+    for k_ in range(8):  # (the twisted stem: a spiral thread inside)
+        a = k_ * 1.2
+        rod(f"Twist{k_}", (-0.12 + math.cos(a) * 0.004, 0.06 + math.sin(a) * 0.004, 0.015 + k_ * 0.009),
+            (-0.12 + math.cos(a + 1.2) * 0.004, 0.06 + math.sin(a + 1.2) * 0.004, 0.024 + k_ * 0.009), 0.0015, rgb(240, 248, 250))
+    for k_, (x, y, z, l_) in enumerate(((0.0, -0.09, 0.08, 0.06), (0.035, -0.095, 0.12, 0.04), (-0.17, 0.02, 0.14, 0.03))):
+        rod(f"Glint{k_}", (x, y, z), (x, y, z + l_), 0.003, rgb(252, 254, 255))
+    _plant_finish("glassware")
+
+
+def kokuto2():
+    """Ryukyu brown sugar (kokutō): rough dark-brown lumps, each its own shape, crystalline and glossy where broken,
+    heaped on a dried banana leaf with its ribs."""
+    rnd = _plant_start(374)
+    leaf = _wing2("Leaf", (-0.2, 0.0), [(-0.2, 0.0), (-0.1, -0.12), (0.08, -0.14), (0.22, -0.04), (0.22, 0.04), (0.08, 0.13),
+                                        (-0.1, 0.12), (-0.2, 0.0)], rgb(170, 150, 96), 0.002, tip=rgb(130, 110, 66),
+                  veins=[(x, y) for x, y in ((-0.1, -0.12), (0.0, -0.14), (0.1, -0.12), (0.2, -0.04), (0.2, 0.04), (0.1, 0.12),
+                                             (0.0, 0.13), (-0.1, 0.12))], pattern="fibre", levels=2)
+    for k_ in range(14):
+        x, y = rnd.uniform(-0.12, 0.12), rnd.uniform(-0.08, 0.08)
+        r_ = rnd.uniform(0.022, 0.04)
+        z = 0.012 + r_ * 0.7 + (0.035 if abs(x) < 0.05 and abs(y) < 0.04 else 0.0)
+        lump = ball(f"Lump{k_}", r_, (x, y, z), rgb(78 + rnd.randint(-10, 10), 48 + rnd.randint(-6, 6), 26), sc=(rnd.uniform(0.8, 1.3),
+                    rnd.uniform(0.8, 1.2), rnd.uniform(0.6, 0.9)), bump=0.35, seed=k_)
+        pat(lump, "pores", f=300.0)
+        for g_ in range(3):  # (crystals glinting where it broke)
+            a = rnd.uniform(0, math.tau)
+            ball(f"Crystal{k_}{g_}", 0.0035, (x + math.cos(a) * r_ * 0.8, y + math.sin(a) * r_ * 0.8, z + r_ * 0.4), rgb(150, 96, 52), segs=6)
+    _plant_finish("kokuto")
+
+
+ALL.update({"porcelain": porcelain2, "silk": silk2, "glassware": glassware2, "kokuto": kokuto2})
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):
