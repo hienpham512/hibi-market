@@ -14,6 +14,7 @@ var stage: int = 0
 
 func _initialize() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	root.get_node("SaveSystem").save_dir = "user://test_saves_smoke/"  # (polish-03: never the player's own save)
 	change_scene_to_file("res://src/features/places/places.tscn")
 
 

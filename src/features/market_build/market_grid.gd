@@ -343,6 +343,43 @@ func walkable(cell: Vector2i) -> bool:
 	return false
 
 
+## Polish-03 #3: set while the town's own pieces are laid (its bridges reach the far banks, which are in no plot).
+var town_seeding: bool = false
+
+## Polish-03 #3 (the owner: "the bridge on the river must cross the river fully, bank to bank: both ends on land, no
+## gap, no part floating in water"): a bridge stands only where it really crosses running water. Both end rows are on
+## the banks (land, shore or the bank's steep side), every row between is over the water or the banks' sides (never flat
+## dry land), and the
+## water runs on to both sides of it (it crosses a river, not the corner of a pond). "" or &"bridge_ends".
+func crossing(d: BuildPieceData, at: Vector2i, turn: int) -> StringName:
+	var s: Vector2i = d.turned_size(turn)
+	var along_z: bool = turn % 2 == 0
+	var length: int = s.y if along_z else s.x
+	var width: int = s.x if along_z else s.y
+	var wet_rows: int = 0
+	var runs_on: bool = false
+	for a: int in length:
+		var wet: int = 0
+		for w: int in width:
+			var c: Vector2i = at + (Vector2i(w, a) if along_z else Vector2i(a, w))
+			var k: String = kind(c)
+			if a == 0 or a == length - 1:
+				if k != "land" and k != "shore" and k != "slope":  # (on the bank: flat, its foot, or its steep side)
+					return &"bridge_ends"
+			elif k == "land":  # (under the deck only water and the banks' sides: never across dry ground)
+				return &"bridge_ends"
+			elif k == "shallow" or k == "deep":
+				wet += 1
+		if a == 0 or a == length - 1 or wet < width:
+			continue
+		wet_rows += 1
+		var side_a: Vector2i = at + (Vector2i(-1, a) if along_z else Vector2i(a, -1))
+		var side_b: Vector2i = at + (Vector2i(width, a) if along_z else Vector2i(a, width))
+		if kind(side_a) in ["shallow", "deep"] and kind(side_b) in ["shallow", "deep"]:
+			runs_on = true
+	return &"" if wet_rows > 0 and runs_on else &"bridge_ends"
+
+
 ## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
 ## occupied, blocks_path, no_path, bridge_ends, needs_land_nearby.
 func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> StringName:
@@ -350,25 +387,18 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 		return _check_half(d, at, turn, ignore_uid, q)
 	var cells: Array[Vector2i] = d.footprint(at, turn)
 	q = -1
+	var s_len: int = d.turned_size(turn).y if turn % 2 == 0 else d.turned_size(turn).x
 	for c: Vector2i in cells:
 		if not inside(c):
 			return &"outside_map"
-		if not d.fixed and not owned_cell(c):
+		var along: int = (c - at).y if turn % 2 == 0 else (c - at).x
+		var over_water: bool = d.bridge and along > 0 and along < s_len - 1  # (polish-03 #3: the canal is no one's land)
+		if not d.fixed and not owned_cell(c) and not over_water and not town_seeding:
 			return &"outside_land"
-	if d.bridge:  # (both ends on land or shore, water somewhere under the middle)
-		var s: Vector2i = d.turned_size(turn)
-		var water_under: bool = false
-		for c: Vector2i in cells:
-			var along: int = (c - at).y if turn % 2 == 0 else (c - at).x
-			var length: int = s.y if turn % 2 == 0 else s.x
-			var k: String = kind(c)
-			if along == 0 or along == length - 1:
-				if k != "land" and k != "shore":
-					return &"bridge_ends"
-			elif k == "shallow" or k == "deep":
-				water_under = true
-		if not water_under:
-			return &"bridge_ends"
+	if d.bridge:
+		var why_not: StringName = crossing(d, at, turn)
+		if why_not != &"":
+			return why_not
 	else:
 		for c: Vector2i in cells:
 			var k: String = kind(c)

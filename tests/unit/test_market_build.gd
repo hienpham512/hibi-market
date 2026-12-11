@@ -108,6 +108,37 @@ func test_water_land_and_bridges() -> void:
 	game.free()
 
 
+## Polish-03 #3 (the owner: "the bridge must cross the river fully, bank to bank"): each town crossing has a spot where
+## a bridge stands with both ends on the banks; on the edge of the eastern river's pool (on dry land, the water only
+## under one side), as an older save had one, it does not stand; every bridge spot found crosses running water.
+func test_bridges_cross_bank_to_bank() -> void:
+	_setup()
+	var grid: MarketGrid = rules.market_grid()
+	for entry: Array in MarketWorld.TOWN_BRIDGES:
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(entry[0]))
+		var found: bool = false
+		for dy: int in range(-4, 5):
+			for dx: int in range(-4, 5):
+				for t: int in 2:
+					found = found or grid.crossing(d, entry[1] + Vector2i(dx, dy), t) == &""
+		assert_true(found, "%s crosses near %s" % [entry[0], entry[1]])
+	var stone: BuildPieceData = MarketGrid.piece_data(&"stone_bridge")
+	assert_eq(grid.crossing(stone, Vector2i(48, 50), 0), &"bridge_ends", "not beside the eastern river's pool")
+	var spots: int = 0
+	for y: int in MarketGrid.SIZE.y:
+		for x: int in MarketGrid.SIZE.x:
+			for t: int in 2:
+				if grid.crossing(stone, Vector2i(x, y), t) != &"":
+					continue
+				spots += 1
+				var s: Vector2i = stone.turned_size(t)
+				var first: Vector2i = Vector2i(x, y)
+				var last: Vector2i = Vector2i(x, y + s.y - 1) if t == 0 else Vector2i(x + s.x - 1, y)
+				assert_true(grid.kind(first) in ["land", "shore", "slope"] and grid.kind(last) in ["land", "shore", "slope"], "both ends on the banks")
+	assert_true(spots > 0, "somewhere to put a stone bridge")
+	game.free()
+
+
 func test_moving_storing_undo_blueprints() -> void:
 	_setup()
 	var grid: MarketGrid = rules.market_grid()

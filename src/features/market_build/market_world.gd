@@ -494,8 +494,9 @@ func _seed_town() -> void:
 		for x: int in range(22, 25):
 			_seed_at("plaza", Vector2i(x, y), 0)
 	for entry: Array in [["town_hall", Vector2i(14, 26), 8], ["inari_shrine", Vector2i(16, 47), 6], ["rest_pavilion", Vector2i(25, 44), 6],
-			["arched_bridge", Vector2i(40, 17), 10], ["stone_bridge", Vector2i(42, 51), 10], ["stone_bridge", Vector2i(13, 22), 10]]:
+			]:
 		_seed_near(String(entry[0]), entry[1], int(entry[2]))
+	_seed_bridges()
 	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
 			["decor_willow", Vector2i(24, 31)], ["decor_willow", Vector2i(26, 42)], ["decor_keyaki", Vector2i(13, 33)],
 			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
@@ -514,7 +515,9 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 4
+const TOWN_EXTRAS: int = 5
+## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
+const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
 
 func _seed_extras() -> void:
@@ -531,6 +534,71 @@ func _seed_extras() -> void:
 		grid.owned = MarketGrid.PLOTS.keys()
 		_seed_near("bansho", Vector2i(27, 33), 10)
 		grid.owned = owned_before4
+	if game.town_extras < 5:  # (polish-03 #3: every bridge really crosses the canal)
+		_fix_bridges()
+
+
+## Polish-03 #3 (the owner: "the bridge must cross the river fully, bank to bank"): an older save's bridges were set
+## down where the canal was before it wound and widened (one beside the eastern river's pool, on dry land). Each that
+## does not cross (MarketGrid.crossing) moves to the nearest real crossing; with none near, it goes back to the
+## inventory. Then the town's bridges are set at the crossings where none stands yet.
+func _fix_bridges() -> void:
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	grid.town_seeding = true
+	for p: Variant in game.market_pieces.duplicate():
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+		if d == null or not d.bridge or bool(p.get("bp", false)):
+			continue
+		var uid := String(p.uid)
+		var at := Vector2i(int(p.x), int(p.z))
+		if grid.check(d, at, int(p.turn), uid) == &"":
+			continue
+		var spot: Vector3i = _nearest_crossing(d, at, uid, 14)
+		if spot.z < 0:
+			game.market_pieces.erase(p)
+			grid.remove(uid)
+			game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
+			continue
+		p.x = spot.x
+		p.z = spot.y
+		p.turn = spot.z
+		grid.remove(uid)
+		grid.add(uid, d, Vector2i(spot.x, spot.y), spot.z, false)
+	grid.town_seeding = false
+	grid.owned = owned_before
+	_seed_bridges()
+
+
+## The town's bridges at their crossings, where no bridge stands within a few cells yet.
+func _seed_bridges() -> void:
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	grid.town_seeding = true
+	for entry: Array in TOWN_BRIDGES:
+		var near: Vector2i = entry[1]
+		var taken: bool = false
+		for uid: String in grid.pieces:
+			var gp: Dictionary = grid.pieces[uid]
+			if (gp.data as BuildPieceData).bridge and Vector2(gp.at).distance_to(Vector2(near)) <= 6.0:
+				taken = true
+		if not taken:
+			_seed_near(String(entry[0]), near, 4)
+	grid.town_seeding = false
+	grid.owned = owned_before
+
+
+## The nearest cell and turn where the bridge crosses (x, z, turn; turn -1: none within `radius`).
+func _nearest_crossing(d: BuildPieceData, near: Vector2i, uid: String, radius: int) -> Vector3i:
+	for dist: int in radius + 1:
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if maxi(absi(dx), absi(dy)) != dist:
+					continue
+				for t: int in 4:
+					if grid.check(d, near + Vector2i(dx, dy), t, uid) == &"":
+						return Vector3i(near.x + dx, near.y + dy, t)
+	return Vector3i(0, 0, -1)
 
 
 func _seed_extras_1() -> void:

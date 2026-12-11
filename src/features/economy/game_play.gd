@@ -6869,7 +6869,7 @@ func overnight_shot(name: String) -> void:
 			f.camera.target_position = Vector3(16, 0, 2)
 			if f.has_method("set_hour"):
 				f.set_hour(11.0)
-		"bridge_a", "bridge_b", "bridge_c":
+		"bridge_a", "bridge_b", "bridge_c", "bridge_d":
 			places.switch_to(&"market")
 			var mk := places.places.get(&"market") as MarketBase
 			for i: int in 60:
@@ -6882,7 +6882,7 @@ func overnight_shot(name: String) -> void:
 				var bd: BuildPieceData = mk.world.grid.pieces[uid].data
 				if bd != null and bd.bridge and mk.world.nodes.has(uid):
 					bridges.append(mk.world.nodes[uid] as Node3D)
-			var which: int = ["bridge_a", "bridge_b", "bridge_c"].find(name)
+			var which: int = ["bridge_a", "bridge_b", "bridge_c", "bridge_d"].find(name)
 			if which < bridges.size():
 				mk.camera.target_position = bridges[which].global_position
 				print("SHOT bridge at ", bridges[which].global_position)

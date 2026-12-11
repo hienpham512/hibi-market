@@ -8,6 +8,7 @@ var seen: Dictionary = {}
 
 
 func _initialize() -> void:
+	root.get_node("SaveSystem").save_dir = "user://test_saves_probe/"  # (polish-03: never the player's own save)
 	change_scene_to_file("res://src/features/places/places.tscn")
 
 

@@ -27,8 +27,14 @@ RING_H = (39.0, 35.85)       # half sizes (its south side is the river street's 
 RING_R = 9.0
 CANAL_W = 5.2                # half width of the cut (polish-02 #37: wider)
 # polish-02 #37: where the canal stays straight (the bridges' crossings and the stone quay by the river street)
-PINS = [(-39.0, -26.0), (-37.0, -55.0), (18.0, -62.0), (22.0, 8.0), (0.0, 9.25)]
+PINS = [(-39.0, -26.0), (-40.0, -10.0), (18.0, -63.0), (22.0, 10.0), (0.0, 9.25)]
 PIN_R = [10.0, 10.0, 10.0, 9.0, 14.0]
+# polish-03 #3 (the owner: "the bridge must cross the river fully, bank to bank"): at the four crossings the canal's
+# line runs through the bridge's middle (PINS[:4], on the market grid's lines: an odd-length bridge's middle cell, an
+# even one's middle edge) and it narrows to NARROW_W, so a 4- or 5-cell bridge stands with both ends on the banks
+BRIDGE_PINS = 4
+NARROW_W = 3.0              # (its carve half width there: about 4.6 m of open water)
+NARROW_R = 9.0
 MEANDER = 5.0               # how far it bends out between them (m)
 LAKE = (0.0, -27.5, 13.0, 10.0)
 SEA = (0.6, 0.8, 62.0, 10.0)
@@ -69,12 +75,16 @@ def meander(pts):
             if (x - cx) * nx + (z - cz) * nz < 0:
                 nx, nz = -nx, -nz
             pin = 1.0
-            for (px, pz), r in zip(PINS, PIN_R):
+            pinned = 1.0  # (where a pinned stretch runs: through its bridge's middle, else 1 m out)
+            for k_, ((px, pz), r) in enumerate(zip(PINS, PIN_R)):
                 d = math.hypot(x - px, z - pz)
-                pin = min(pin, max(0.0, min(1.0, (d - r) / 8.0)))
+                w_ = max(0.0, min(1.0, (d - r) / 8.0))
+                if w_ < pin:
+                    pin = w_
+                    pinned = ((px - x) * nx + (pz - z) * nz) if k_ < BRIDGE_PINS else 1.0
             pin = pin * pin * (3 - 2 * pin)
             b = 0.5 + 0.5 * math.sin((s + seg * u) / 9.0 + 0.7) * math.sin((s + seg * u) / 23.0 + 2.1)
-            off = 1.0 + MEANDER * b * pin  # (1 m out everywhere: wider, the town's edge where it was)
+            off = pinned + (1.0 + MEANDER * b - pinned) * pin  # (1 m out everywhere: wider, the town's edge where it was)
             out.append((x + nx * off, z + nz * off))
         s += seg
     out.append(out[0])
@@ -106,6 +116,7 @@ river_widths = PackedFloat32Array({", ".join(str(w) for w in widths)})
 river_depth = -2.4
 river_bank_noise = 0.34
 river_width_noise = 0.3
+narrows = Array[Vector4]([{", ".join(f"Vector4({x}, {z}, {NARROW_W}, {NARROW_R})" for x, z in PINS[:BRIDGE_PINS])}])
 sea = Vector4({SEA[0]}, {SEA[1]}, {SEA[2]}, {SEA[3]})
 sea_depth = -10.0
 seed = 7
