@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GuideData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/guides/guide_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"pharmacy"
+icon = "herbs"
+title = "The pharmacy"
+text = "Midori-sensei asks for herbs and goods for her remedies now and then.\nDeliver them before the time runs out for coins and her friendship. Her story opens as hearts grow."

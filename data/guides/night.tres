@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GuideData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/guides/guide_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"night"
+icon = "kitsunebi"
+title = "Night at the market"
+text = "After dusk, spirits come to shop. They pay well and tip more often.\nKeep the shelves full and the lanterns lit."

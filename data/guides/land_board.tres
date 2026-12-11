@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GuideData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/guides/guide_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"land_board"
+icon = "shop"
+title = "Land for sale"
+text = "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."

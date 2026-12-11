@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GuideData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/guides/guide_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"fisherman"
+icon = "ayu"
+title = "A fisherman"
+text = "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."

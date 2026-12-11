@@ -195,8 +195,14 @@ msgstr "温馨的农场与妖怪集市"
 msgid "A customer"
 msgstr "一位客人"
 
+msgid "A customer's card"
+msgstr "顾客卡片"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
+
+msgid "A fisherman"
+msgstr "渔夫"
 
 msgid "A fisherman's catch: %s"
 msgstr "渔夫的渔获：%s"
@@ -242,6 +248,9 @@ msgstr "市集庙会：顾客更多"
 
 msgid "A mythic visitor"
 msgstr "神话级来客"
+
+msgid "A new level"
+msgstr "新的等级"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "新田地，可放在农场任意处"
@@ -294,6 +303,9 @@ msgstr "这里不能种树：请选择空草地。"
 msgid "A visitor"
 msgstr "一位旅客"
 
+msgid "A workshop"
+msgstr "工坊"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "和黑田村长一起约十分钟。可以在菜单中重玩。"
 
@@ -314,6 +326,9 @@ msgstr "阿赤来访5次之后"
 
 msgid "After building or upgrading something"
 msgstr "建造或升级之后"
+
+msgid "After dusk, spirits come to shop. They pay well and tip more often.\nKeep the shelves full and the lanterns lit."
+msgstr "黄昏之后，妖怪们会来购物。它们出手大方，也更常给小费。\n让货架保持满满的，灯笼保持点亮。"
 
 msgid "After school"
 msgstr "放学后"
@@ -633,6 +648,9 @@ msgstr "建造你的第一家甜品店"
 msgid "Build your first tea house"
 msgstr "建造你的第一家茶屋"
 
+msgid "Building the market"
+msgstr "建造集市"
+
 msgid "Buildings"
 msgstr "建筑"
 
@@ -705,6 +723,9 @@ msgstr "船木船长"
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "什么都数两遍的细心账房。"
 
+msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
+msgstr "货船和商船按时间表往来。\n船停在港口时，可以装满货箱或与它交易。离港前5分钟会收到通知。"
+
 msgid "Carp"
 msgstr "鲤鱼"
 
@@ -768,6 +789,12 @@ msgstr "灯笼"
 msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
 msgstr "提灯为迷路的旅人照亮道路。今晚他在你的灯笼旁让火苗歇一歇。"
 
+msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
+msgstr "选择一个部件放到格子上：绿色可放，红色不可。\n店铺前面需要有道路。R 旋转部件，Esc 放回。"
+
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "选择配方并点“制作”：材料从仓库中取用。\n多件商品会排队依次制作；可用箭头调整顺序。\n收取做好的商品。升级工坊可增加队列位置并加快制作。"
+
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
 
@@ -803,6 +830,12 @@ msgstr "点击地图上的地块购买"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "点击动物喂食或收取产物；点击鸡舍或牛棚可一次全部喂食和收取。"
+
+msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
+msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或篮子时，在动物上移动即可全部完成。"
+
+msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
+msgstr "点击空地：用锄头翻土。\n点击翻好的土：选择要种的种子。\n点击生长中的作物查看剩余时间；点击成熟的作物用镰刀收获。\n手持锄头或镰刀时，在其他地块上移动即可继续。右键收起。"
 
 msgid "Click free grass to place it · R turns it · right-click to stop"
 msgstr "点击空草地放置 · R旋转 · 右键停止"
@@ -890,6 +923,9 @@ msgstr "烹饪"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "用仓库里的食材烹饪菜品，做好后直接摆上货架。"
+
+msgid "Cooking at a stall"
+msgstr "在摊位烹饪"
 
 msgid "Cooking… %s"
 msgstr "烹饪中… %s"
@@ -999,6 +1035,9 @@ msgstr "每日报告"
 msgid "Deck tile"
 msgstr "木板地"
 
+msgid "Decorating the farm"
+msgstr "装饰农场"
+
 msgid "Decoration sets"
 msgstr "装饰套组"
 
@@ -1058,6 +1097,9 @@ msgstr "每天在午夜自动结束：点左下角的日期牌查看报告。现
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "每升一级：队列多一格，工作更快。"
+
+msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "每个集市等级都会开放新的作物、配方、建筑和装饰。\n等级卡片会显示新内容：去商店和建造模式里找找看。"
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "每升一级都会解锁新作物、商店和装饰。"
@@ -1149,6 +1191,9 @@ msgstr "座位都满了：等有空桌吧。"
 msgid "Everyone has come"
 msgstr "大家都来过了"
 
+msgid "Everyone in town has a card and a story.\nFriendship grows as you serve them and fill their wishes; new chapters of their story open with it."
+msgstr "镇上每个人都有自己的卡片和故事。\n为他们服务、实现他们的愿望会增进友情，故事的新章节也会随之开启。"
+
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
 
@@ -1157,6 +1202,9 @@ msgstr "全部卖光了！从仓库给摊位补货吧。"
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "种植、制作、出售、订单，做什么都能获得经验。"
+
+msgid "Everything you harvest and make waits here. It has no limit."
+msgstr "你收获和制作的东西都存放在这里。没有容量限制。"
 
 msgid "Expand the farm: %s"
 msgstr "扩建农场：%s"
@@ -1175,6 +1223,9 @@ msgstr "团扇与风筝"
 
 msgid "Farm"
 msgstr "农田"
+
+msgid "Farm animals"
+msgstr "农场动物"
 
 msgid "Farm helpers"
 msgstr "农场帮手"
@@ -1335,6 +1386,9 @@ msgstr "折扇"
 msgid "Folding screen"
 msgstr "屏风"
 
+msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
+msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
+
 msgid "Fortune booth"
 msgstr "求签摊"
 
@@ -1454,6 +1508,9 @@ msgstr "吾郎"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "樵夫吾郎嘴上抱怨价格，可趁你不注意又在柜台上多留了一点钱。"
+
+msgid "Got it"
+msgstr "知道了"
 
 msgid "Gourmet"
 msgstr "美食家"
@@ -1763,6 +1820,9 @@ msgstr "靛蓝旗"
 
 msgid "Ishida"
 msgstr "石田"
+
+msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
+msgstr "石田管理着镇上的土地：点击地图上的地块。\n可以按天租地马上建造，也可以买下长期拥有。租金在每天结束时支付。"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
@@ -2079,6 +2139,9 @@ msgstr "集市之主"
 msgid "Lost items"
 msgstr "失物"
 
+msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
+msgstr "失物在这里归还。\n你捡到的东西会一次性还给失主：获得爱心、铜钱，有时还有小费。"
+
 msgid "Lost: %s"
 msgstr "失物：%s"
 
@@ -2183,6 +2246,9 @@ msgstr "商船订单给得最多。"
 
 msgid "Midori-sensei"
 msgstr "翠老师"
+
+msgid "Midori-sensei asks for herbs and goods for her remedies now and then.\nDeliver them before the time runs out for coins and her friendship. Her story opens as hearts grow."
+msgstr "绿老师时不时需要草药和物品来配药。\n在时限内送到可获得铜钱和她的友情。爱心增加后会开启她的故事。"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "翠老师白天经营药铺，还习惯性地纠正大家的招牌。你的价目牌通过了她的检查。"
@@ -2340,6 +2406,9 @@ msgstr "需要：%s"
 msgid "Neighbours"
 msgstr "邻居们"
 
+msgid "Neighbours ask for goods, and the merchant boat brings orders.\nFill them for coins, hearts and tips. This window stays open while you work through them."
+msgstr "邻居们会来要货，商船会带来订单。\n完成它们可获得铜钱、爱心和小费。处理期间这个窗口会一直开着。"
+
 msgid "Neighbours' requests"
 msgstr "邻居的请求"
 
@@ -2382,6 +2451,9 @@ msgstr "新称号：%s"
 msgid "New to try:"
 msgstr "新解锁："
 
+msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
+msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想要的类型，或开启勿扰模式。"
+
 msgid "Next hour: %s"
 msgstr "下一小时：%s"
 
@@ -2393,6 +2465,9 @@ msgstr "下一级：队列 %d 个位置，快 %d%%"
 
 msgid "Night"
 msgstr "夜晚"
+
+msgid "Night at the market"
+msgstr "夜晚的集市"
 
 msgid "Night customers"
 msgstr "夜晚的客人"
@@ -2733,6 +2808,9 @@ msgstr "摘果实"
 msgid "Pick up and move (click a piece)"
 msgstr "拿起并移动（点击物件）"
 
+msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
+msgstr "可以拿起农场上的任何东西移动，或放置新物品。\nR 旋转 15°（按住 Shift 为 1°）。"
+
 msgid "Pickaxe"
 msgstr "十字镐"
 
@@ -2822,6 +2900,9 @@ msgstr "繁荣的"
 
 msgid "Purin"
 msgstr "布丁"
+
+msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
+msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
 
 msgid "Put goods on your stalls' shelves."
 msgstr "把货物摆上摊位货架。"
@@ -3078,6 +3159,9 @@ msgstr "查看订单"
 msgid "Seeds"
 msgstr "种子"
 
+msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
+msgstr "种子、树苗、农具、动物和装饰都在这里。\n买下的种子会拿在手上：点击翻好的地块即可种植。"
+
 msgid "Sell"
 msgstr "出售"
 
@@ -3159,6 +3243,9 @@ msgstr "船运商"
 msgid "Ships"
 msgstr "船只"
 
+msgid "Ships at the harbour"
+msgstr "港口的船"
+
 msgid "Shizu"
 msgstr "静"
 
@@ -3191,6 +3278,9 @@ msgstr "俊"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "年轻的和尚俊吃豆腐吃得很慢。他说每一口都是一次小小的冥想。"
+
+msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
+msgstr "七页共六十个成就，每个都显示进度。\n每达成一个都会获得经验和心付。"
 
 msgid "Skip"
 msgstr "跳过"
@@ -3237,6 +3327,9 @@ msgstr "此处售出%d件 · %s"
 msgid "Sold out"
 msgstr "售罄"
 
+msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
+msgstr "这是镇上某人掉的东西。捡起来就能妥善保管。\n把它送到番所归还：失主会用爱心和一点钱来感谢你。"
+
 msgid "Someone new…"
 msgstr "新面孔…"
 
@@ -3245,6 +3338,9 @@ msgstr "这里已经有建筑了。"
 
 msgid "Something is already here"
 msgstr "这里已经有东西了"
+
+msgid "Something lost"
+msgstr "失物"
 
 msgid "Sota"
 msgstr "飒太"
@@ -3621,6 +3717,12 @@ msgstr "第一家铺子"
 msgid "The fish are shy: try again in %s."
 msgstr "鱼儿很害羞：%s 后再试。"
 
+msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
+msgstr "渔夫们每天出售一部分渔获。\n做菜需要的鱼可以在这里买；他们的渔获会随时间变化。"
+
+msgid "The guard post"
+msgstr "番所"
+
 msgid "The harvest goes to your storehouse."
 msgstr "收获会放进仓库。"
 
@@ -3635,6 +3737,9 @@ msgstr "湖"
 
 msgid "The land is yours for good: no more rent."
 msgstr "这块地永远是你的了：不用再付租金。"
+
+msgid "The land office"
+msgstr "土地事务所"
 
 msgid "The last seven markets"
 msgstr "最近七次市集"
@@ -3678,6 +3783,9 @@ msgstr "旧路"
 msgid "The old temple"
 msgstr "旧寺庙"
 
+msgid "The pharmacy"
+msgstr "药铺"
+
 msgid "The port"
 msgstr "港口"
 
@@ -3701,6 +3809,9 @@ msgstr "南边草地"
 
 msgid "The stall is cooking"
 msgstr "正在烹饪"
+
+msgid "The storehouse"
+msgstr "仓库"
 
 msgid "The storehouse is empty."
 msgstr "仓库是空的。"
@@ -3750,6 +3861,9 @@ msgstr "挥手道别；随时可以再雇用。"
 msgid "Thirty decorations"
 msgstr "三十件装饰"
 
+msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
+msgstr "这块告示牌出售你田地旁边的土地。\n在这里购买下一批地块。围起来的土地都归你之后，就可以在农场任意位置放置新地块。"
+
 msgid "This is our name"
 msgstr "就用这个名字"
 
@@ -3797,6 +3911,9 @@ msgstr "今日特价：%s 售价翻倍。"
 
 msgid "Today's tasks"
 msgstr "今日任务"
+
+msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
+msgstr "今天的天气和适合的商品、当季的节日、当季作物，以及船只的时间。"
 
 msgid "Tofu"
 msgstr "豆腐"
@@ -3990,6 +4107,9 @@ msgstr "等第一位顾客走到柜台。"
 msgid "Waiting"
 msgstr "等待中"
 
+msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
+msgstr "用箭头或旋转视角在各个房间间走动。\n点击房间里的位置，放置你拥有的家具。布置好的房间计入成就。"
+
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"
 
@@ -4137,6 +4257,12 @@ msgstr "你是我在镇上最好的朋友。这个送给你。"
 msgid "Young cook proud of his broth."
 msgstr "为自己的高汤自豪的年轻厨师。"
 
+msgid "Your farmhouse"
+msgstr "你的农舍"
+
+msgid "Your fields"
+msgstr "你的田地"
+
 msgid "Your goods"
 msgstr "你的物品"
 
@@ -4151,6 +4277,9 @@ msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "你的招牌有个错字，我帮你改好了。不客气。"
+
+msgid "Your stall"
+msgstr "你的摊位"
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "你的点心给了我力量！我的第一场比赛快到了。"

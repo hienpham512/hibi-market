@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GuideData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/guides/guide_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"farm_plots"
+icon = "hoe"
+title = "Your fields"
+text = "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."

@@ -48,11 +48,14 @@ func _ready() -> void:
 	hud.build_pressed.connect(func() -> void:
 		if place() is MarketBase:
 			builder.toggle()  # (the market is built on its grid, D75)
+			guide("build_market")
 		else:
-			build.toggle())
+			build.toggle()
+			guide("build_farm"))
 	game.levelled_up.connect(func(lv: int) -> void:
 		_sound(&"fanfare")
-		_level_card.call_deferred(lv))
+		_level_card.call_deferred(lv)
+		guide.call_deferred("first_level"))
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
@@ -85,6 +88,7 @@ func _on_period(period: StringName) -> void:
 		hud.toast(tr("Dusk: the lanterns are lit, the spirits will come to market soon."))
 	elif period == &"night":
 		hud.toast(tr("Night: spirits come to shop, and they tip a little more often."))
+		guide("night")
 
 
 ## The new level's card: what it unlocks, as pictures.
@@ -526,6 +530,7 @@ func _give(who: String) -> void:
 
 
 func open_orders() -> void:
+	guide("orders")
 	for who: Variant in game.requests:
 		request_opened.emit(String(who))
 	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
@@ -1107,6 +1112,7 @@ static func field_key(index: int) -> String:
 ## hand and harvests it (then moving over other plots keeps going, right-click puts it away); a tilled empty plot shows
 ## its seeds; a growing crop shows its details.
 func tap_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
+	guide("farm_plots")
 	var key := field_key(index)
 	var g: float = MarketRules.growth(game, key)
 	if g < 0.0 and piece.kind == PlacePiece.Kind.FIELD and game.untilled.has(key):
@@ -1488,6 +1494,7 @@ var _office_pick: String = ""
 
 
 func open_land_office(m: MarketBase) -> void:
+	guide("land_office")
 	if _office_pick.is_empty() or game.land_plots.has(_office_pick):
 		for id: String in MarketGrid.PLOTS:
 			if not game.land_plots.has(id):
@@ -1824,6 +1831,7 @@ func _name_of(id: String) -> String:
 
 ## An animal clicked: fed when hungry, its product collected when ready, else how long it has left.
 func click_animal(p: PlaceBase, id: String, index: int) -> void:
+	guide("animals")
 	match MarketRules.animal_state(game, id, index):
 		"hungry":  # (then the feed stays in hand: move over the others to feed them too)
 			await _feed_animal(p, id, index)
@@ -1970,6 +1978,7 @@ func _harvest(p: PlaceBase, index: int) -> void:
 ## each recipe a row with what it needs, have / need, its time and Make) and Upgrade (the next step: one more place in
 ## the queue and faster recipes, its price and level; every step). The window stays open while you work.
 func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
+	guide("workshop")
 	var ws := String(slot.id)
 	var w := CatalogWindow.new()
 	w.title = tr(slot.display_name)
@@ -2179,6 +2188,8 @@ const STALL_TABS: Array = ["sales", "stock", "queue", "staff", "front"]
 
 
 func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
+	if p is MarketBase:
+		guide("stall")
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
 	w.tab_width = 116.0
@@ -2923,6 +2934,7 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 # --- the storehouse and the shop ------------------------------------------------------------------------------------
 
 func open_storehouse() -> void:
+	guide("storehouse")
 	var w := CatalogWindow.new()
 	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
@@ -4217,6 +4229,7 @@ var _store_tab: int = 0
 
 
 func open_farm_store(tab: int = -1) -> void:
+	guide("farm_store")
 	if tab >= 0:
 		_store_tab = tab
 	var w := CatalogWindow.new()
@@ -5308,6 +5321,7 @@ func _earn(a: Array) -> void:
 
 
 func open_achievements() -> void:
+	guide("achievements")
 	var w := CatalogWindow.new()
 	w.title = tr("Achievements") + "  %d/%d" % [game.achievements.size(), Extras.ACHIEVEMENTS.size()]
 	w.tab_width = 140.0
@@ -5417,6 +5431,7 @@ func _notify_tick() -> void:
 
 ## The bell's list: every notification, newest first (tap one to go there), and their settings.
 func open_notifications() -> void:
+	guide("notifications")
 	var w := CatalogWindow.new()
 	w.title = tr("Notifications")
 	w.tabs = [["bell", tr("Notifications"), _notifications_tab], ["settings", tr("Settings"), _notification_settings]]
@@ -5550,6 +5565,10 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"guide":
+			places.switch_to(&"market")
+			game.guides_seen.erase("lost_item")
+			guide("lost_item")
 		"level_card":
 			places.switch_to(&"market")
 			_level_card(game.level)
@@ -5713,6 +5732,7 @@ func _board_under(p: PlaceBase, at: Vector2) -> Array:
 
 ## The board's card: the next block of the fenced land; once all is bought, a new plot to place anywhere on the farm.
 func open_land_board(p: FarmBase, paddy: bool) -> void:
+	guide("land_board")
 	var key: StringName = &"paddy_board" if paddy else &"field_board"
 	var board: Node3D = p.get_meta(key)
 	hud.bubble.open(board.position + Vector3(0, 2.0, 0), p.camera, func(b: ActionBubble) -> void:
@@ -5868,6 +5888,7 @@ var _portions: Dictionary = {}  # store -> portions chosen in its Cook tab
 ## A food stall's Cook tab: what is cooking (its time, or plate it), then each recipe with its ingredients from the
 ## storehouse, how many portions (−/+) and Cook. Cooked portions go straight onto the shelf.
 func _fill_stall_cook(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
+	guide("stall_cook")
 	var store := String(slot.id)
 	var town := game.lot_type(slot.id)
 	var job: Dictionary = StallKitchen.job(game, store)
@@ -5999,6 +6020,7 @@ func _npc_at(p: PlaceBase, point: Vector3) -> String:
 ## Someone's card (D256, the owner: "tapping any NPC shows a story line, not only orders"): portrait, name, who they
 ## are, hearts, today's little picture scene, their order if they have one; their story's chapters in a second tab.
 func open_npc_card(who: String, welcome: bool = false) -> void:
+	guide("customer_card")
 	var pr: CustomerProfile = _profile(who)
 	if pr == null:
 		return
@@ -6238,6 +6260,7 @@ func _lost_under(at: Vector2) -> String:
 
 
 func _pick_lost(market: MarketBase, id: String) -> void:
+	guide("lost_item")
 	var r: BackendResult = await ask(&"pick_lost", {"id": id})
 	if not r.accepted:
 		return
@@ -6250,6 +6273,7 @@ func _pick_lost(market: MarketBase, id: String) -> void:
 
 ## The guard post's card (the owner: "the player returns lost items here, like Hibi Town's lost and found").
 func open_bansho(market: MarketBase, node: Node3D) -> void:
+	guide("guard_post")
 	var carried: Array = game.lost_items.filter(func(e: Dictionary) -> bool: return bool(e.get("carried", false)))
 	var lying: int = game.lost_items.size() - carried.size()
 	hud.bubble.open(node.position + Vector3(0, 4.0, 0), market.camera, func(b: ActionBubble) -> void:
@@ -6275,6 +6299,7 @@ func _return_lost() -> void:
 ## The pharmacy (D258, the owner: "a story point, and the player can deliver goods to it"): Midori-sensei's herbal
 ## request (deliver it), and the newest chapter of her story.
 func open_pharmacy() -> void:
+	guide("pharmacy")
 	var w := CatalogWindow.new()
 	w.face = CustomerBook.portrait(StringName(TownServices.DOCTOR))
 	w.title = tr("Pharmacy") + "  ·  " + _who_name(TownServices.DOCTOR) + "   " + _hearts_text(TownServices.DOCTOR)
@@ -6330,6 +6355,7 @@ func _fisher_at(market: MarketBase, point: Vector3) -> String:
 
 
 func open_fisherman(market: MarketBase, who: String) -> void:
+	guide("fisherman")
 	var c := _fishers[who] as Node3D
 	var catch: Dictionary = TownServices.catch_of(game, who)
 	var item: ItemData = game.items.get(StringName(String(catch.fish))) as ItemData
@@ -6440,6 +6466,7 @@ func _ship_at(point: Vector3) -> String:
 
 
 func open_ship(ship: String) -> void:
+	guide("ship")
 	var w := CatalogWindow.new()
 	var ph: Dictionary = Ships.phase(ship, game.now())
 	w.title = tr(String(SHIP_NAMES[ship])) + "  ·  " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left))))
@@ -6498,6 +6525,7 @@ var _interior: FarmhouseInterior
 
 
 func open_farmhouse(p: PlaceBase) -> void:
+	guide("farmhouse")
 	if _interior != null and is_instance_valid(_interior):
 		return
 	hud.close_popups()
@@ -6527,6 +6555,7 @@ const _WORDS_NEWS: Array = ["Hanami: the cherry blossom festival", "Natsu matsur
 ## The town news (the owner's free additions: "a town news board listing today's weather tip, ships and festivals"):
 ## today's weather and what it calls for, the season's festival and its crops, the next fair, the ships, rare guests.
 func open_news() -> void:
+	guide("news")
 	var w := CatalogWindow.new()
 	w.title = tr("Town news")
 	w.tabs = [["news", tr("Today"), _news_tab]]
@@ -6630,3 +6659,22 @@ func _tree_nodes(p: PlaceBase) -> Dictionary:
 			if n != null:
 				out[key] = n
 	return out
+
+
+# --- first-time guides (D267) ---------------------------------------------------------------------------------------
+
+## The first time the player meets something, a short card says what to do (once ever; over whatever just opened).
+func guide(id: String) -> void:
+	if game == null or not Guides.pending(game, id) or (game.tutorial_active):
+		return
+	game.guides_seen.append(id)
+	game.save_game()
+	var g: GuideData = Guides.get_guide(id)
+	await get_tree().create_timer(0.35).timeout  # (what was clicked opens first; the guide comes over it)
+	while _overlay_busy:  # (after a level card or story scene)
+		await _overlay_done
+	var card := GuideCard.new()
+	card.icon_id = g.icon
+	card.title_text = tr(g.title)
+	card.lines = tr(g.text).split("\n")
+	add_child(card)

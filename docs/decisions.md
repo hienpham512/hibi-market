@@ -3811,3 +3811,13 @@ hovered and clicked by its art object, not its footprint".
   fishermen, the ships, the merchant boat, the farm's pets and penned animals, and trees on free ground; lost things
   by their picture on screen; sale boards by their model (D262). Buildings, fields and pieces were already (D209).
   Sweeping with feed or a tool in hand still passes over the ground (that is a sweep, not a pick).
+
+## D267 — First-time guides (11 Dec 2026)
+The owner: "the game is missing guidance when first reaching a level or something new, e.g. the first click on a lost
+item should show a card saying what to do, with a close button". A short guide card (`GuideCard`: picture, title,
+two to four lines, ✕ and "Got it") shows the first time the player meets each thing, once ever
+(`GameState.guides_seen`, saved). 24 guides as data (`data/guides`, written by `tools/data/guides_data.py`): the fields,
+a lost thing, the guard post, the pharmacy, a fisherman, the ships, the land office, the land board, the farmhouse, a
+workshop, a stall and its Cook tab, the farm store, the storehouse, orders, a customer's card, notifications,
+achievements, town news, building the market, decorating the farm, the first new level, the first night, the animals.
+None show during the tutorial; a guide waits for a level card or story scene to close first.

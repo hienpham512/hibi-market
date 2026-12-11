@@ -195,8 +195,14 @@ msgstr "Уютная ферма и рынок духов"
 msgid "A customer"
 msgstr "Покупатель"
 
+msgid "A customer's card"
+msgstr "Карточка покупателя"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
+
+msgid "A fisherman"
+msgstr "Рыбак"
 
 msgid "A fisherman's catch: %s"
 msgstr "Улов рыбака: %s"
@@ -242,6 +248,9 @@ msgstr "Ярмарка: покупателей больше"
 
 msgid "A mythic visitor"
 msgstr "Мифический гость"
+
+msgid "A new level"
+msgstr "Новый уровень"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "Новая грядка в любом месте фермы"
@@ -294,6 +303,9 @@ msgstr "Здесь дерево не вырастет: выберите своб
 msgid "A visitor"
 msgstr "Гость"
 
+msgid "A workshop"
+msgstr "Мастерская"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Около десяти минут со старостой Куродой. Можно повторить из меню."
 
@@ -314,6 +326,9 @@ msgstr "После пяти визитов Акко"
 
 msgid "After building or upgrading something"
 msgstr "После постройки или улучшения"
+
+msgid "After dusk, spirits come to shop. They pay well and tip more often.\nKeep the shelves full and the lanterns lit."
+msgstr "После сумерек за покупками приходят духи. Они хорошо платят и чаще оставляют чаевые.\nДержите полки полными, а фонари зажжёнными."
 
 msgid "After school"
 msgstr "После уроков"
@@ -633,6 +648,9 @@ msgstr "Постройте свою первую кондитерскую"
 msgid "Build your first tea house"
 msgstr "Постройте свой первый чайный домик"
 
+msgid "Building the market"
+msgstr "Строим рынок"
+
 msgid "Buildings"
 msgstr "Постройки"
 
@@ -705,6 +723,9 @@ msgstr "Капитан Фунаки"
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Аккуратный счетовод, считает всё дважды."
 
+msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
+msgstr "Грузовые и торговые корабли приходят и уходят по расписанию.\nПока корабль в порту, заполняйте его ящики или торгуйте с ним. За 5 минут до отплытия придёт уведомление."
+
 msgid "Carp"
 msgstr "Карп"
 
@@ -768,6 +789,12 @@ msgstr "Тётин"
 msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
 msgstr "Тётин освещает путь заблудившимся путникам. Сегодня ночью он даёт отдых своему огоньку у ваших фонарей."
 
+msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
+msgstr "Выберите деталь и поставьте её на сетку: зелёный — подходит, красный — нет.\nПеред лавками нужна дорожка. R поворачивает деталь, Esc убирает её обратно."
+
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Выберите рецепт и нажмите «Сделать»: ингредиенты берутся со склада.\nНесколько товаров встают в очередь и делаются по одному; меняйте порядок стрелками.\nЗабирайте готовое. Улучшайте мастерскую — больше мест в очереди и быстрее работа."
+
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
 
@@ -803,6 +830,12 @@ msgstr "Нажмите на участок на карте, чтобы купи�
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Нажмите на животное, чтобы покормить его или собрать то, что оно даёт; нажмите на курятник или коровник, чтобы покормить всех и собрать всё."
+
+msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
+msgstr "Нажмите на животное, чтобы покормить его; когда оно готово, нажмите снова, чтобы собрать.\nС кормом или корзиной в руке проведите над животными, чтобы обойти всех."
+
+msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
+msgstr "Нажмите на голую землю — мотыга её вскопает.\nНажмите на вскопанную землю — выберите семена для посадки.\nНажмите на растущий урожай, чтобы узнать, сколько осталось; на спелый — чтобы собрать его серпом.\nС мотыгой или серпом в руке проведите над другими грядками, чтобы продолжить. Правый щелчок убирает инструмент."
 
 msgid "Click free grass to place it · R turns it · right-click to stop"
 msgstr "Нажмите на свободную траву, чтобы поставить · R — повернуть · правый клик — стоп"
@@ -890,6 +923,9 @@ msgstr "Готовить"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Готовьте из продуктов со склада: блюда сразу попадают на прилавок."
+
+msgid "Cooking at a stall"
+msgstr "Готовим в лавке"
 
 msgid "Cooking… %s"
 msgstr "Готовится… %s"
@@ -999,6 +1035,9 @@ msgstr "Отчёт за день"
 msgid "Deck tile"
 msgstr "Деревянный настил"
 
+msgid "Decorating the farm"
+msgstr "Украшаем ферму"
+
 msgid "Decoration sets"
 msgstr "Наборы украшений"
 
@@ -1058,6 +1097,9 @@ msgstr "Каждый день заканчивается сам в полноч�
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
+
+msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Каждый уровень рынка открывает новые культуры, рецепты, здания и украшения.\nКарточка уровня показывает новинки: ищите их в лавках и в режиме строительства."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Каждый новый уровень открывает новые культуры, лавки и украшения."
@@ -1149,6 +1191,9 @@ msgstr "Все места заняты: подождите, пока освоб�
 msgid "Everyone has come"
 msgstr "Все побывали"
 
+msgid "Everyone in town has a card and a story.\nFriendship grows as you serve them and fill their wishes; new chapters of their story open with it."
+msgstr "У каждого в городе есть карточка и история.\nДружба растёт, когда вы обслуживаете их и исполняете желания; вместе с ней открываются новые главы их истории."
+
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Все, кого вы встретили, что им нравится и как встретить редких."
 
@@ -1157,6 +1202,9 @@ msgstr "Всё распродано! Заполните прилавки со с
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
+
+msgid "Everything you harvest and make waits here. It has no limit."
+msgstr "Всё, что вы собираете и делаете, хранится здесь. Места без ограничений."
 
 msgid "Expand the farm: %s"
 msgstr "Расширить ферму: %s"
@@ -1175,6 +1223,9 @@ msgstr "Веера и воздушные змеи"
 
 msgid "Farm"
 msgstr "Ферма"
+
+msgid "Farm animals"
+msgstr "Животные фермы"
 
 msgid "Farm helpers"
 msgstr "Помощники фермы"
@@ -1335,6 +1386,9 @@ msgstr "Веер"
 msgid "Folding screen"
 msgstr "Ширма"
 
+msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
+msgstr "Лавки с едой готовят блюда из ваших продуктов.\nВыберите число порций и нажмите «Готовить»: готовые сразу встают на полку."
+
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
 
@@ -1454,6 +1508,9 @@ msgstr "Горо"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "Лесоруб Горо ворчит на цены, а потом, пока вы не смотрите, оставляет на прилавке немного сверху."
+
+msgid "Got it"
+msgstr "Понятно"
 
 msgid "Gourmet"
 msgstr "Гурман"
@@ -1763,6 +1820,9 @@ msgstr "Синее знамя"
 
 msgid "Ishida"
 msgstr "Исида"
+
+msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
+msgstr "Исида ведает землёй города: нажмите на участок на карте.\nАрендуйте землю посуточно, чтобы строить сразу, или купите её навсегда. Аренда платится в конце каждого дня."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
@@ -2079,6 +2139,9 @@ msgstr "Хозяин рынка"
 msgid "Lost items"
 msgstr "Потерянные вещи"
 
+msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
+msgstr "Здесь возвращают потерянные вещи.\nВсё подобранное сразу возвращается владельцам: сердечки, монеты, а иногда и чаевые."
+
 msgid "Lost: %s"
 msgstr "Потеряно: %s"
 
@@ -2183,6 +2246,9 @@ msgstr "Больше всего дают заказы торговой лодк�
 
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
+
+msgid "Midori-sensei asks for herbs and goods for her remedies now and then.\nDeliver them before the time runs out for coins and her friendship. Her story opens as hearts grow."
+msgstr "Мидори-сэнсэй время от времени просит травы и товары для лекарств.\nДоставьте их вовремя — получите монеты и её дружбу. Её история открывается по мере роста сердечек."
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "Мидори-сэнсэй днём держит аптеку и по привычке исправляет всем вывески. Ваша доска с ценами прошла её проверку."
@@ -2340,6 +2406,9 @@ msgstr "Нужно: %s"
 msgid "Neighbours"
 msgstr "Соседи"
 
+msgid "Neighbours ask for goods, and the merchant boat brings orders.\nFill them for coins, hearts and tips. This window stays open while you work through them."
+msgstr "Соседи просят товары, а торговая лодка привозит заказы.\nВыполняйте их за монеты, сердечки и чаевые. Это окно остаётся открытым, пока вы с ними работаете."
+
 msgid "Neighbours' requests"
 msgstr "Просьбы соседей"
 
@@ -2382,6 +2451,9 @@ msgstr "Новый титул: %s"
 msgid "New to try:"
 msgstr "Новое:"
 
+msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
+msgstr "Здесь собираются новости с фермы и рынка.\nВыберите нужные виды в настройках или включите «Не беспокоить»."
+
 msgid "Next hour: %s"
 msgstr "Следующий час: %s"
 
@@ -2393,6 +2465,9 @@ msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
 msgid "Night"
 msgstr "Ночь"
+
+msgid "Night at the market"
+msgstr "Ночь на рынке"
 
 msgid "Night customers"
 msgstr "Ночные гости"
@@ -2733,6 +2808,9 @@ msgstr "Собрать плоды"
 msgid "Pick up and move (click a piece)"
 msgstr "Взять и переместить (нажмите)"
 
+msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
+msgstr "Поднимите любую вещь на ферме и переставьте её или поставьте что-то новое.\nR поворачивает на 15° (с Shift — на 1°)."
+
 msgid "Pickaxe"
 msgstr "Кирка"
 
@@ -2822,6 +2900,9 @@ msgstr "процветающий"
 
 msgid "Purin"
 msgstr "Пурин"
+
+msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
+msgstr "Выложите товары на полку: покупатели встают в очередь и покупают по одному.\nПолоска над лавкой показывает ход продажи. Если очередь длинная, люди уходят: улучшите лавку или откройте ещё одну."
 
 msgid "Put goods on your stalls' shelves."
 msgstr "Выложите товары на полки лавок."
@@ -3078,6 +3159,9 @@ msgstr "Посмотреть заказ"
 msgid "Seeds"
 msgstr "Семена"
 
+msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
+msgstr "Семена, саженцы, товары для фермы, животные и украшения.\nКупленные семена сразу у вас в руке: нажмите на вскопанную грядку, чтобы посадить."
+
 msgid "Sell"
 msgstr "Продать"
 
@@ -3159,6 +3243,9 @@ msgstr "Судовладелец"
 msgid "Ships"
 msgstr "Корабли"
 
+msgid "Ships at the harbour"
+msgstr "Корабли в гавани"
+
 msgid "Shizu"
 msgstr "Сидзу"
 
@@ -3191,6 +3278,9 @@ msgstr "Сюн"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Сюн, молодой монах, ест тофу очень медленно. Говорит, каждый кусочек — маленькая медитация."
+
+msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
+msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
 
 msgid "Skip"
 msgstr "Пропустить"
@@ -3237,6 +3327,9 @@ msgstr "Продано здесь %d · %s"
 msgid "Sold out"
 msgstr "Распродано"
 
+msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
+msgstr "Кто-то в городе это обронил. Подберите — и вещь будет в сохранности.\nОтнесите её на сторожевой пост и верните: владелец отблагодарит сердечком и немного деньгами."
+
 msgid "Someone new…"
 msgstr "Кто-то новый…"
 
@@ -3245,6 +3338,9 @@ msgstr "Здесь уже что-то построено."
 
 msgid "Something is already here"
 msgstr "Здесь уже что-то есть"
+
+msgid "Something lost"
+msgstr "Потерянная вещь"
 
 msgid "Sota"
 msgstr "Сота"
@@ -3621,6 +3717,12 @@ msgstr "Первая лавка"
 msgid "The fish are shy: try again in %s."
 msgstr "Рыба пуглива: попробуйте через %s."
 
+msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
+msgstr "Рыбаки каждый день продают часть улова.\nПокупайте здесь рыбу для блюд, где она нужна; улов меняется в течение дня."
+
+msgid "The guard post"
+msgstr "Сторожевой пост"
+
 msgid "The harvest goes to your storehouse."
 msgstr "Урожай отправляется на склад."
 
@@ -3635,6 +3737,9 @@ msgstr "Озеро"
 
 msgid "The land is yours for good: no more rent."
 msgstr "Земля ваша навсегда: аренды больше нет."
+
+msgid "The land office"
+msgstr "Земельная контора"
 
 msgid "The last seven markets"
 msgstr "Последние семь рынков"
@@ -3678,6 +3783,9 @@ msgstr "Старая дорога"
 msgid "The old temple"
 msgstr "Старый храм"
 
+msgid "The pharmacy"
+msgstr "Аптека"
+
 msgid "The port"
 msgstr "Порт"
 
@@ -3701,6 +3809,9 @@ msgstr "Южный луг"
 
 msgid "The stall is cooking"
 msgstr "Лавка готовит"
+
+msgid "The storehouse"
+msgstr "Склад"
 
 msgid "The storehouse is empty."
 msgstr "Склад пуст."
@@ -3750,6 +3861,9 @@ msgstr "Машут на прощание; их можно снова нанят�
 msgid "Thirty decorations"
 msgstr "Тридцать украшений"
 
+msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
+msgstr "На этой доске продаётся земля рядом с вашими полями.\nПокупайте здесь следующие участки. Когда вся огороженная земля станет вашей, новые грядки можно ставить где угодно на ферме."
+
 msgid "This is our name"
 msgstr "Это наше имя"
 
@@ -3797,6 +3911,9 @@ msgstr "Особое предложение: %s продаётся вдвое д
 
 msgid "Today's tasks"
 msgstr "Задания на сегодня"
+
+msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
+msgstr "Сегодняшняя погода и что она подсказывает, праздник сезона, сезонные культуры и расписание кораблей."
 
 msgid "Tofu"
 msgstr "Тофу"
@@ -3990,6 +4107,9 @@ msgstr "Подождите, пока первый покупатель подо�
 msgid "Waiting"
 msgstr "Ждёт"
 
+msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
+msgstr "Ходите по комнатам стрелками или поворачивая обзор.\nНажмите на место в комнате, чтобы поставить свою мебель. Обставленные комнаты засчитываются в достижения."
+
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
 
@@ -4137,6 +4257,12 @@ msgstr "Вы мой самый дорогой друг в городе. Вот, 
 msgid "Young cook proud of his broth."
 msgstr "Молодой повар, гордится своим бульоном."
 
+msgid "Your farmhouse"
+msgstr "Ваш дом"
+
+msgid "Your fields"
+msgstr "Ваши поля"
+
 msgid "Your goods"
 msgstr "Ваши товары"
 
@@ -4151,6 +4277,9 @@ msgstr "Ваши помощники нашли её в камышах? Моя с
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "На вашей вывеске была ошибка. Я исправила. Не за что."
+
+msgid "Your stall"
+msgstr "Ваша лавка"
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "Ваши сладости дают мне силы! Скоро мой первый турнир."

@@ -195,8 +195,14 @@ msgstr "Une ferme douillette et un marché des esprits"
 msgid "A customer"
 msgstr "Un client"
 
+msgid "A customer's card"
+msgstr "La fiche d'un client"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Une nasse en main : cliquez sur un coin de pêche pour la poser."
+
+msgid "A fisherman"
+msgstr "Un pêcheur"
 
 msgid "A fisherman's catch: %s"
 msgstr "La pêche du pêcheur : %s"
@@ -242,6 +248,9 @@ msgstr "Foire du marché : plus de clients"
 
 msgid "A mythic visitor"
 msgstr "Un visiteur mythique"
+
+msgid "A new level"
+msgstr "Un nouveau niveau"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "Une nouvelle parcelle, n'importe où sur la ferme"
@@ -294,6 +303,9 @@ msgstr "Un arbre ne peut pas pousser ici : choisissez de l'herbe libre."
 msgid "A visitor"
 msgstr "Un visiteur"
 
+msgid "A workshop"
+msgstr "Un atelier"
+
 msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
 msgstr "Une dizaine de minutes avec le chef Kuroda. Rejouable depuis le menu."
 
@@ -314,6 +326,9 @@ msgstr "Après cinq visites d'Akko"
 
 msgid "After building or upgrading something"
 msgstr "Après une construction ou une amélioration"
+
+msgid "After dusk, spirits come to shop. They pay well and tip more often.\nKeep the shelves full and the lanterns lit."
+msgstr "Après le crépuscule, les esprits viennent faire leurs achats. Ils paient bien et laissent plus souvent un pourboire.\nGardez les étals pleins et les lanternes allumées."
 
 msgid "After school"
 msgstr "Après l'école"
@@ -633,6 +648,9 @@ msgstr "Construisez votre première confiserie"
 msgid "Build your first tea house"
 msgstr "Construisez votre premier salon de thé"
 
+msgid "Building the market"
+msgstr "Construire le marché"
+
 msgid "Buildings"
 msgstr "Bâtiments"
 
@@ -705,6 +723,9 @@ msgstr "Capitaine Funaki"
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Comptable soigneux qui compte tout deux fois."
 
+msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
+msgstr "Les cargos et les navires marchands vont et viennent selon un horaire.\nPendant qu'un navire est au port, remplissez ses caisses ou commercez avec lui. Vous êtes prévenu 5 minutes avant son départ."
+
 msgid "Carp"
 msgstr "Carpe"
 
@@ -768,6 +789,12 @@ msgstr "Chochin"
 msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
 msgstr "Chochin éclaire le chemin des voyageurs égarés. Ce soir, il repose sa flamme près de vos lanternes."
 
+msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
+msgstr "Choisissez un élément et posez-le sur la grille : vert, il tient ; rouge, non.\nLes boutiques ont besoin d'un chemin devant elles. R fait tourner un élément ; Échap le repose."
+
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Choisissez une recette et Fabriquer : les ingrédients viennent de l'entrepôt.\nPlusieurs produits attendent leur tour et sont faits l'un après l'autre ; changez leur ordre avec les flèches.\nRécupérez ce qui est prêt. Améliorez l'atelier pour plus de places dans la file et une fabrication plus rapide."
+
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Choisissez la recette : elle utilise les produits indiqués dessous, pris dans l'entrepôt."
 
@@ -803,6 +830,12 @@ msgstr "Cliquez sur une parcelle de la carte pour l'acheter"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Cliquez sur un animal pour le nourrir ou récolter ce qu'il donne ; cliquez sur son poulailler ou son étable pour tous les nourrir et tout récolter."
+
+msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
+msgstr "Cliquez sur un animal pour le nourrir ; quand il est prêt, cliquez à nouveau pour récolter.\nAvec de la nourriture ou le panier en main, passez sur les animaux pour tous les faire."
+
+msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
+msgstr "Cliquez sur la terre nue : la houe la laboure.\nCliquez sur la terre labourée : choisissez une graine à planter.\nCliquez sur une culture qui pousse pour voir le temps restant ; sur une culture mûre pour la récolter à la faucille.\nAvec la houe ou la faucille en main, passez sur d'autres parcelles pour continuer. Clic droit pour la ranger."
 
 msgid "Click free grass to place it · R turns it · right-click to stop"
 msgstr "Cliquez sur l'herbe libre pour la poser · R pour tourner · clic droit pour arrêter"
@@ -890,6 +923,9 @@ msgstr "Cuisiner"
 
 msgid "Cook dishes from your storehouse's ingredients: they go straight onto the shelf."
 msgstr "Cuisinez avec les ingrédients de votre entrepôt : les plats vont droit sur l'étal."
+
+msgid "Cooking at a stall"
+msgstr "Cuisiner à un stand"
 
 msgid "Cooking… %s"
 msgstr "En cuisine… %s"
@@ -999,6 +1035,9 @@ msgstr "Rapport du jour"
 msgid "Deck tile"
 msgstr "Plancher"
 
+msgid "Decorating the farm"
+msgstr "Décorer la ferme"
+
 msgid "Decoration sets"
 msgstr "Ensembles de décorations"
 
@@ -1058,6 +1097,9 @@ msgstr "Chaque jour se termine tout seul à minuit : touchez l'enseigne du jour 
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Chaque niveau : une place de plus dans la file et un travail plus rapide."
+
+msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Chaque niveau du marché ouvre de nouvelles cultures, recettes, bâtiments et décorations.\nLa carte de niveau montre les nouveautés : cherchez-les dans les boutiques et en mode construction."
 
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Chaque niveau débloque de nouvelles cultures, boutiques et décorations."
@@ -1149,6 +1191,9 @@ msgstr "Toutes les places sont prises : attendez qu'une table se libère."
 msgid "Everyone has come"
 msgstr "Tout le monde est venu"
 
+msgid "Everyone in town has a card and a story.\nFriendship grows as you serve them and fill their wishes; new chapters of their story open with it."
+msgstr "Chaque habitant a sa fiche et son histoire.\nL'amitié grandit quand vous les servez et exaucez leurs souhaits ; de nouveaux chapitres de leur histoire s'ouvrent avec elle."
+
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tous ceux que vous avez rencontrés, leurs goûts et comment voir les plus rares."
 
@@ -1157,6 +1202,9 @@ msgstr "Tout est vendu ! Remplissez vos étals depuis la réserve."
 
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Tout ce que vous faites rapporte de l'expérience : cultiver, fabriquer, vendre, commandes."
+
+msgid "Everything you harvest and make waits here. It has no limit."
+msgstr "Tout ce que vous récoltez et fabriquez attend ici. Il n'a pas de limite."
 
 msgid "Expand the farm: %s"
 msgstr "Agrandir la ferme : %s"
@@ -1175,6 +1223,9 @@ msgstr "Éventails et cerfs-volants"
 
 msgid "Farm"
 msgstr "Ferme"
+
+msgid "Farm animals"
+msgstr "Les animaux de la ferme"
 
 msgid "Farm helpers"
 msgstr "Aides de la ferme"
@@ -1335,6 +1386,9 @@ msgstr "Éventail"
 msgid "Folding screen"
 msgstr "Paravent"
 
+msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
+msgstr "Les stands de nourriture cuisinent leurs plats avec vos ingrédients.\nChoisissez le nombre de portions et Cuisiner : une fois prêtes, elles vont directement sur l'étal."
+
 msgid "Fortune booth"
 msgstr "Stand de bonne aventure"
 
@@ -1454,6 +1508,9 @@ msgstr "Goro"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "Goro le bûcheron râle sur les prix, puis laisse un petit supplément sur le comptoir quand vous avez le dos tourné."
+
+msgid "Got it"
+msgstr "Compris"
 
 msgid "Gourmet"
 msgstr "Gourmet"
@@ -1763,6 +1820,9 @@ msgstr "Bannière indigo"
 
 msgid "Ishida"
 msgstr "Ishida"
+
+msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
+msgstr "Ishida s'occupe des terres de la ville : touchez une parcelle sur la carte.\nLouez une terre à la journée pour y bâtir tout de suite, ou achetez-la pour la garder. Le loyer est payé à la fin de chaque journée."
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de boutiques ouverts"
@@ -2079,6 +2139,9 @@ msgstr "Seigneur du marché"
 msgid "Lost items"
 msgstr "Objets perdus"
 
+msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
+msgstr "Les objets perdus sont rendus ici.\nTout ce que vous avez ramassé retourne d'un coup à ses propriétaires : cœurs, pièces et parfois un pourboire."
+
 msgid "Lost: %s"
 msgstr "Objet perdu : %s"
 
@@ -2183,6 +2246,9 @@ msgstr "Les commandes du bateau marchand rapportent le plus."
 
 msgid "Midori-sensei"
 msgstr "Madame Midori"
+
+msgid "Midori-sensei asks for herbs and goods for her remedies now and then.\nDeliver them before the time runs out for coins and her friendship. Her story opens as hearts grow."
+msgstr "Midori-sensei demande de temps en temps des herbes et des produits pour ses remèdes.\nLivrez-les avant la fin du temps pour des pièces et son amitié. Son histoire s'ouvre à mesure que les cœurs grandissent."
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "Midori-sensei tient la pharmacie le jour et corrige par habitude les enseignes de tout le monde. Votre tableau des prix a réussi son examen."
@@ -2340,6 +2406,9 @@ msgstr "Il faut : %s"
 msgid "Neighbours"
 msgstr "Les voisins"
 
+msgid "Neighbours ask for goods, and the merchant boat brings orders.\nFill them for coins, hearts and tips. This window stays open while you work through them."
+msgstr "Les voisins demandent des produits et le bateau marchand apporte des commandes.\nRemplissez-les pour des pièces, des cœurs et des pourboires. Cette fenêtre reste ouverte pendant que vous les traitez."
+
 msgid "Neighbours' requests"
 msgstr "Demandes des voisins"
 
@@ -2382,6 +2451,9 @@ msgstr "Nouveau titre : %s"
 msgid "New to try:"
 msgstr "À essayer :"
 
+msgid "News from the farm and the market collects here.\nChoose which kinds you want in the settings, or turn on Do not disturb."
+msgstr "Les nouvelles de la ferme et du marché s'affichent ici.\nChoisissez les types voulus dans les réglages, ou activez Ne pas déranger."
+
 msgid "Next hour: %s"
 msgstr "Heure suivante : %s"
 
@@ -2393,6 +2465,9 @@ msgstr "Suivant : %d places dans la file, %d%% plus rapide"
 
 msgid "Night"
 msgstr "Nuit"
+
+msgid "Night at the market"
+msgstr "La nuit au marché"
 
 msgid "Night customers"
 msgstr "Clients de la nuit"
@@ -2733,6 +2808,9 @@ msgstr "Cueillir les fruits"
 msgid "Pick up and move (click a piece)"
 msgstr "Prendre et déplacer (cliquer)"
 
+msgid "Pick up anything on the farm and move it, or place something new.\nR turns it 15° (with Shift, 1°)."
+msgstr "Prenez n'importe quoi sur la ferme pour le déplacer, ou placez quelque chose de nouveau.\nR le tourne de 15° (avec Maj, 1°)."
+
 msgid "Pickaxe"
 msgstr "Pioche"
 
@@ -2822,6 +2900,9 @@ msgstr "prospère"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
+msgstr "Mettez des produits sur l'étal : les clients font la queue et achètent un par un.\nLa barre au-dessus du stand montre la vente en cours. Une longue file fait partir des gens : améliorez le stand ou ouvrez-en un autre."
 
 msgid "Put goods on your stalls' shelves."
 msgstr "Mettez des produits sur les étagères de vos étals."
@@ -3078,6 +3159,9 @@ msgstr "Voir sa commande"
 msgid "Seeds"
 msgstr "Graines"
 
+msgid "Seeds, saplings, farming items, animals and decorations.\nBuying seeds puts them in hand: click a tilled plot to plant."
+msgstr "Graines, jeunes arbres, outils agricoles, animaux et décorations.\nLes graines achetées sont mises en main : cliquez sur une parcelle labourée pour planter."
+
 msgid "Sell"
 msgstr "Vendre"
 
@@ -3159,6 +3243,9 @@ msgstr "Armateur"
 msgid "Ships"
 msgstr "Navires"
 
+msgid "Ships at the harbour"
+msgstr "Les navires au port"
+
 msgid "Shizu"
 msgstr "Shizu"
 
@@ -3191,6 +3278,9 @@ msgstr "Shun"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Shun, le jeune moine, mange son tofu très lentement. Il dit que chaque bouchée est une petite méditation."
+
+msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
+msgstr "Soixante succès sur sept pages, chacun avec sa progression.\nChacun obtenu rapporte de l'expérience et des kokorozuke."
 
 msgid "Skip"
 msgstr "Passer"
@@ -3237,6 +3327,9 @@ msgstr "Vendu ici %d · %s"
 msgid "Sold out"
 msgstr "Épuisé"
 
+msgid "Someone in town dropped this. Picking it up keeps it safe.\nTake it to the guard post and return it: its owner thanks you with a heart and a little money."
+msgstr "Quelqu'un en ville a fait tomber ceci. Le ramasser le met en sécurité.\nApportez-le au poste de garde pour le rendre : son propriétaire vous remercie d'un cœur et d'un peu d'argent."
+
 msgid "Someone new…"
 msgstr "Quelqu'un de nouveau…"
 
@@ -3245,6 +3338,9 @@ msgstr "Il y a déjà quelque chose ici."
 
 msgid "Something is already here"
 msgstr "Il y a déjà quelque chose"
+
+msgid "Something lost"
+msgstr "Un objet perdu"
 
 msgid "Sota"
 msgstr "Sota"
@@ -3621,6 +3717,12 @@ msgstr "La première échoppe"
 msgid "The fish are shy: try again in %s."
 msgstr "Les poissons sont timides : réessayez dans %s."
 
+msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
+msgstr "Les pêcheurs vendent une partie de leur pêche chaque jour.\nAchetez ici le poisson des plats qui en ont besoin ; leur pêche change au fil de la journée."
+
+msgid "The guard post"
+msgstr "Le poste de garde"
+
 msgid "The harvest goes to your storehouse."
 msgstr "La récolte va dans votre entrepôt."
 
@@ -3635,6 +3737,9 @@ msgstr "Le lac"
 
 msgid "The land is yours for good: no more rent."
 msgstr "Le terrain est à vous pour de bon : plus de loyer."
+
+msgid "The land office"
+msgstr "Le bureau foncier"
 
 msgid "The last seven markets"
 msgstr "Les sept derniers marchés"
@@ -3678,6 +3783,9 @@ msgstr "La vieille route"
 msgid "The old temple"
 msgstr "Le vieux temple"
 
+msgid "The pharmacy"
+msgstr "La pharmacie"
+
 msgid "The port"
 msgstr "Le port"
 
@@ -3701,6 +3809,9 @@ msgstr "La prairie du sud"
 
 msgid "The stall is cooking"
 msgstr "L'étal est en train de cuisiner"
+
+msgid "The storehouse"
+msgstr "L'entrepôt"
 
 msgid "The storehouse is empty."
 msgstr "L'entrepôt est vide."
@@ -3750,6 +3861,9 @@ msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
 msgid "Thirty decorations"
 msgstr "Trente décorations"
 
+msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
+msgstr "Ce panneau vend des terres à côté de vos champs.\nAchetez les parcelles suivantes ici. Quand toute la terre clôturée est à vous, vous pouvez placer de nouvelles parcelles n'importe où sur la ferme."
+
 msgid "This is our name"
 msgstr "Ce sera notre nom"
 
@@ -3797,6 +3911,9 @@ msgstr "Spécial du jour : %s se vend le double."
 
 msgid "Today's tasks"
 msgstr "Tâches du jour"
+
+msgid "Today's weather and what it calls for, the season's festival, the season's crops and the ships' times."
+msgstr "La météo du jour et ce qu'elle demande, la fête de la saison, les cultures de saison et les horaires des navires."
 
 msgid "Tofu"
 msgstr "Tofu"
@@ -3990,6 +4107,9 @@ msgstr "Attendez que le premier client arrive au comptoir."
 msgid "Waiting"
 msgstr "En attente"
 
+msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
+msgstr "Parcourez les pièces avec les flèches ou en tournant la vue.\nTouchez un endroit d'une pièce pour y placer un meuble que vous possédez. Les pièces meublées comptent pour les succès."
+
 msgid "Walked away from a line: %d"
 msgstr "Partis d'une file : %d"
 
@@ -4137,6 +4257,12 @@ msgstr "Vous êtes mon plus cher ami en ville. Tenez, je veux que vous ayez ceci
 msgid "Young cook proud of his broth."
 msgstr "Jeune cuisinier fier de son bouillon."
 
+msgid "Your farmhouse"
+msgstr "Votre ferme"
+
+msgid "Your fields"
+msgstr "Vos champs"
+
 msgid "Your goods"
 msgstr "Vos produits"
 
@@ -4151,6 +4277,9 @@ msgstr "Vos aides l'ont trouvé dans les roseaux ? Mon leurre porte-bonheur ! Ve
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Votre enseigne avait une faute. Je l'ai corrigée. Je vous en prie."
+
+msgid "Your stall"
+msgstr "Votre stand"
 
 msgid "Your sweets give me strength! My first tournament is coming."
 msgstr "Vos douceurs me donnent de la force ! Mon premier tournoi approche."

@@ -41,6 +41,7 @@ var rotations: Dictionary = {}
 var achieved_at: Dictionary = {}
 var fishermen: Dictionary = {}
 var herbal: Dictionary = {}
+var guides_seen: Array = []
 var kokorozuke: int:
 	get:
 		return fox
@@ -403,6 +404,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"achieved_at": {},      # achievement id -> UTC (D261)
 	"fishermen": {},        # fisherman id -> {fish, count, until} today's catch for sale (D258)
 	"herbal": {},           # the pharmacy's herbal request {item, count, until} (D258)
+	"guides_seen": [],      # first-time guides already shown (D267)
 }
 
 
