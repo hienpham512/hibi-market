@@ -24,6 +24,9 @@ msgstr "%d monedas"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d lying about"
+msgstr "%d por ahí"
+
 msgid "%d min"
 msgstr "%d min"
 
@@ -77,6 +80,9 @@ msgstr "Mercado de %s"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s te ha traído un regalo: %s"
+
+msgid "%s dropped something: a %s. It glows where it fell."
+msgstr "%s ha perdido algo: %s. Brilla donde cayó."
 
 msgid "%s has a new story chapter"
 msgstr "%s tiene un nuevo capítulo"
@@ -182,6 +188,9 @@ msgstr "Un cliente"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Una nasa en la mano: haz clic en un lugar de pesca para ponerla."
+
+msgid "A fisherman's catch: %s"
+msgstr "La pesca del pescador: %s"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo de %s: un farol de nieve para colocar (almacén)."
@@ -564,6 +573,9 @@ msgstr "Ocupado: cola larga"
 msgid "Buy"
 msgstr "Comprar"
 
+msgid "Buy %d"
+msgstr "Comprar %d"
+
 msgid "Buy and clear the land"
 msgstr "Comprar y desbrozar"
 
@@ -573,11 +585,17 @@ msgstr "Comprar e inundar los arrozales"
 msgid "Buy it in the shop first."
 msgstr "Cómpralo primero en la tienda."
 
+msgid "Buy it outright"
+msgstr "Comprarla del todo"
+
 msgid "Buy saplings"
 msgstr "Comprar plantones"
 
 msgid "Buy seeds"
 msgstr "Comprar semillas"
+
+msgid "Buy this land"
+msgstr "Comprar este terreno"
 
 msgid "Buy this land first."
 msgstr "Compra primero este terreno."
@@ -755,6 +773,9 @@ msgstr "Nublado"
 
 msgid "Cobbles"
 msgstr "Adoquines"
+
+msgid "Coin pouch"
+msgstr "Monedero"
 
 msgid "Coins"
 msgstr "Monedas"
@@ -1158,6 +1179,9 @@ msgstr "Flores"
 msgid "Foggy mornings, top atmosphere"
 msgstr "Mañanas de niebla, ambiente máximo"
 
+msgid "Folding fan"
+msgstr "Abanico"
+
 msgid "Fortune booth"
 msgstr "Puesto de la fortuna"
 
@@ -1326,6 +1350,9 @@ msgstr "Cultiva hojas de té y tuéstalas en la granja, y volveré a abrir la ca
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Crece en %s; cada parcela da %d para vender o cocinar."
 
+msgid "Guard post"
+msgstr "Puesto de guardia"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -1337,6 +1364,9 @@ msgstr "H oculta este menú"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Regatea; una estatua de tanuki ayuda"
+
+msgid "Hair comb"
+msgstr "Peine"
 
 msgid "Half the book"
 msgstr "La mitad del libro"
@@ -1427,6 +1457,9 @@ msgstr "Seto"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Su padre está un poco mejor. Te envió una nota de agradecimiento con una letra muy temblorosa."
+
+msgid "Herbal request"
+msgstr "Encargo de hierbas"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Toma, su libro de recetas. Ahora es tuyo."
@@ -1734,6 +1767,9 @@ msgstr "Terreno en venta"
 msgid "Land office"
 msgstr "Oficina de tierras"
 
+msgid "Land rent"
+msgstr "Alquiler del terreno"
+
 msgid "Language"
 msgstr "Idioma"
 
@@ -1785,6 +1821,9 @@ msgstr "Legendario"
 msgid "Let go"
 msgstr "Despedir"
 
+msgid "Letter"
+msgstr "Carta"
+
 msgid "Letters only, please"
 msgstr "Solo letras, por favor"
 
@@ -1817,6 +1856,9 @@ msgstr "La pequeña Asa"
 
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "La pequeña Asa hace los recados de su padre enfermo. Lleva la lista con las dos manos para que el viento no se la lleve."
+
+msgid "Little bell"
+msgstr "Campanilla"
 
 msgid "Live time"
 msgstr "Hora real"
@@ -1922,6 +1964,12 @@ msgstr "Maestra Midori"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "Midori-sensei atiende la farmacia de día y, por costumbre, corrige los letreros de todos. Tu tablón de precios aprobó su examen."
+
+msgid "Midori-sensei needs %d %s for her remedies."
+msgstr "Midori-sensei necesita %d %s para sus remedios."
+
+msgid "Midori-sensei thanks you."
+msgstr "Midori-sensei te da las gracias."
 
 msgid "Mikan"
 msgstr "Mikan"
@@ -2079,6 +2127,9 @@ msgstr "¡Tierra nueva despejada: %d parcelas más!"
 msgid "New land! The market can grow here."
 msgstr "¡Terreno nuevo! El mercado puede crecer aquí."
 
+msgid "New land, rented! The market can grow here."
+msgstr "¡Terreno nuevo alquilado! Aquí puede crecer el mercado."
+
 msgid "New moon"
 msgstr "Luna nueva"
 
@@ -2132,6 +2183,9 @@ msgstr "No hay pedidos ahora: el barco traerá más pronto."
 
 msgid "No orders taken: click a customer with an order bubble."
 msgstr "Ningún pedido aceptado: haz clic en un cliente con burbuja de pedido."
+
+msgid "No request right now: Midori-sensei will need something again soon."
+msgstr "Ningún encargo ahora: Midori-sensei pronto necesitará algo."
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "No hay sitio en los estantes o nada que reponer."
@@ -2457,6 +2511,9 @@ msgstr "Plataforma del muelle"
 msgid "Pine tree"
 msgstr "Pino"
 
+msgid "Pipe"
+msgstr "Pipa"
+
 msgid "Place %d decorations"
 msgstr "Colocar %d decoraciones"
 
@@ -2622,11 +2679,23 @@ msgstr "Ren"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Ren toca la flauta junto al puente. Cuando el mercado está animado toca más rápido, y los clientes caminan al compás."
 
+msgid "Rent by the day"
+msgstr "Alquilar por días"
+
 msgid "Rent this land"
 msgstr "Alquilar este terreno"
 
 msgid "Rent this land first."
 msgstr "Primero alquila este terreno."
+
+msgid "Rented"
+msgstr "Alquilado"
+
+msgid "Rented: %s a day, paid at midnight."
+msgstr "Alquilado: %s al día, pagado a medianoche."
+
+msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
+msgstr "Alquilar no necesita escrituras: el alquiler se paga cada medianoche y puedes comprar el terreno después."
 
 msgid "Requests and orders"
 msgstr "Peticiones y pedidos"
@@ -2648,6 +2717,12 @@ msgstr "Descansando · %s"
 
 msgid "Resume"
 msgstr "Reanudar"
+
+msgid "Return what you found"
+msgstr "Devolver lo encontrado"
+
+msgid "Returned to %s: ♥ +1 each"
+msgstr "Devuelto a %s: ♥ +1 cada uno"
 
 msgid "Rice"
 msgstr "Arroz"
@@ -2741,6 +2816,9 @@ msgstr "Guardar y volver al título"
 
 msgid "Saw"
 msgstr "Sierra"
+
+msgid "Scarf"
+msgstr "Bufanda"
 
 msgid "Sea bream"
 msgstr "Besugo"
@@ -2852,6 +2930,9 @@ msgstr "Mostrar u ocultar los objetivos"
 
 msgid "Show the interface (H)"
 msgstr "Mostrar la interfaz (H)"
+
+msgid "Shrine charm"
+msgstr "Amuleto del santuario"
 
 msgid "Shrine decorations"
 msgstr "Adornos de santuario"
@@ -3263,6 +3344,9 @@ msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado: Okane-san te esp
 
 msgid "The lake"
 msgstr "El lago"
+
+msgid "The land is yours for good: no more rent."
+msgstr "El terreno es tuyo para siempre: se acabó el alquiler."
 
 msgid "The last seven markets"
 msgstr "Los últimos siete mercados"
@@ -3704,6 +3788,9 @@ msgstr "Tienes %d"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Necesitas la herramienta adecuada: aparece de vez en cuando al cultivar y vender."
+
+msgid "You picked up %s's %s. Return it at the guard post."
+msgstr "Has recogido: %s, %s. Devuélvelo en el puesto de guardia."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "¡Recordaste lo que me gusta! Gracias, me alegraste el día."

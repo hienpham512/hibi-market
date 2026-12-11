@@ -24,6 +24,9 @@ msgstr "%d전"
 msgid "%d h"
 msgstr "%d시간"
 
+msgid "%d lying about"
+msgstr "%d개가 떨어져 있어요"
+
 msgid "%d min"
 msgstr "%d분"
 
@@ -77,6 +80,9 @@ msgstr "%s 시장"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
+
+msgid "%s dropped something: a %s. It glows where it fell."
+msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
 
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
@@ -182,6 +188,9 @@ msgstr "손님"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
+
+msgid "A fisherman's catch: %s"
+msgstr "어부의 수확: %s"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
@@ -564,6 +573,9 @@ msgstr "바쁨: 긴 줄"
 msgid "Buy"
 msgstr "사기"
 
+msgid "Buy %d"
+msgstr "%d개 사기"
+
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
@@ -573,11 +585,17 @@ msgstr "논을 사서 물 대기"
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
 
+msgid "Buy it outright"
+msgstr "완전히 사기"
+
 msgid "Buy saplings"
 msgstr "묘목 사기"
 
 msgid "Buy seeds"
 msgstr "씨앗 사기"
+
+msgid "Buy this land"
+msgstr "이 땅 사기"
 
 msgid "Buy this land first."
 msgstr "먼저 이 땅을 사세요."
@@ -755,6 +773,9 @@ msgstr "흐림"
 
 msgid "Cobbles"
 msgstr "자갈 포장"
+
+msgid "Coin pouch"
+msgstr "동전 주머니"
 
 msgid "Coins"
 msgstr "동전"
@@ -1158,6 +1179,9 @@ msgstr "꽃"
 msgid "Foggy mornings, top atmosphere"
 msgstr "안개 낀 아침, 최고의 분위기"
 
+msgid "Folding fan"
+msgstr "접부채"
+
 msgid "Fortune booth"
 msgstr "운세 부스"
 
@@ -1326,6 +1350,9 @@ msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요.
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
 
+msgid "Guard post"
+msgstr "번소"
+
 msgid "Gyoza"
 msgstr "교자"
 
@@ -1337,6 +1364,9 @@ msgstr "H 키로 이 메뉴 숨기기"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "흥정함; 너구리 석상이 도움이 됨"
+
+msgid "Hair comb"
+msgstr "빗"
 
 msgid "Half the book"
 msgstr "도감의 절반"
@@ -1427,6 +1457,9 @@ msgstr "산울타리"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "아빠가 조금 나아졌어요. 아주 떨리는 글씨로 감사 편지를 보내왔어요."
+
+msgid "Herbal request"
+msgstr "약초 의뢰"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "자, 그녀의 요리책이에요. 이제 당신 거예요."
@@ -1734,6 +1767,9 @@ msgstr "땅 매물"
 msgid "Land office"
 msgstr "토지 게시판"
 
+msgid "Land rent"
+msgstr "토지 임대료"
+
 msgid "Language"
 msgstr "언어"
 
@@ -1785,6 +1821,9 @@ msgstr "전설"
 msgid "Let go"
 msgstr "내보내기"
 
+msgid "Letter"
+msgstr "편지"
+
 msgid "Letters only, please"
 msgstr "글자만 써 주세요"
 
@@ -1817,6 +1856,9 @@ msgstr "꼬마 아사"
 
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "꼬마 아사는 아픈 아빠 심부름을 해요. 바람에 날아가지 않게 쪽지를 두 손으로 꼭 쥐고 있어요."
+
+msgid "Little bell"
+msgstr "작은 방울"
 
 msgid "Live time"
 msgstr "실시간"
@@ -1922,6 +1964,12 @@ msgstr "미도리 선생님"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "미도리 선생님은 낮에는 약방을 지키고, 버릇처럼 모두의 간판을 고쳐 줘요. 당신의 가격판은 합격이었어요."
+
+msgid "Midori-sensei needs %d %s for her remedies."
+msgstr "미도리 선생님은 약을 만들려면 %s %d개가 필요해요."
+
+msgid "Midori-sensei thanks you."
+msgstr "미도리 선생님이 고마워해요."
 
 msgid "Mikan"
 msgstr "귤"
@@ -2079,6 +2127,9 @@ msgstr "새 땅을 개간했어요: 밭 %d칸이 늘었어요!"
 msgid "New land! The market can grow here."
 msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
 
+msgid "New land, rented! The market can grow here."
+msgstr "새 땅을 빌렸어요! 여기서 시장을 넓힐 수 있어요."
+
 msgid "New moon"
 msgstr "삭(그믐)"
 
@@ -2132,6 +2183,9 @@ msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."
 
 msgid "No orders taken: click a customer with an order bubble."
 msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭해요."
+
+msgid "No request right now: Midori-sensei will need something again soon."
+msgstr "지금은 의뢰가 없어요. 미도리 선생님이 곧 또 뭔가 필요할 거예요."
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
@@ -2457,6 +2511,9 @@ msgstr "부두 광장"
 msgid "Pine tree"
 msgstr "소나무"
 
+msgid "Pipe"
+msgstr "곰방대"
+
 msgid "Place %d decorations"
 msgstr "장식 %d개 놓기"
 
@@ -2622,11 +2679,23 @@ msgstr "렌"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "렌은 다리 옆에서 피리를 불어요. 시장이 붐비면 더 빨리 불고, 손님들은 그 박자에 맞춰 걸어요."
 
+msgid "Rent by the day"
+msgstr "하루 단위로 빌리기"
+
 msgid "Rent this land"
 msgstr "이 땅을 빌리기"
 
 msgid "Rent this land first."
 msgstr "먼저 이 땅을 빌리세요."
+
+msgid "Rented"
+msgstr "임대 중"
+
+msgid "Rented: %s a day, paid at midnight."
+msgstr "임대 중: 하루 %s, 자정에 지불."
+
+msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
+msgstr "임대에는 증서가 필요 없어요. 임대료는 매일 자정에 내고, 나중에 살 수도 있어요."
 
 msgid "Requests and orders"
 msgstr "부탁과 주문"
@@ -2648,6 +2717,12 @@ msgstr "쉬는 중 · %s"
 
 msgid "Resume"
 msgstr "계속하기"
+
+msgid "Return what you found"
+msgstr "주운 물건 돌려주기"
+
+msgid "Returned to %s: ♥ +1 each"
+msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
 msgid "Rice"
 msgstr "쌀"
@@ -2741,6 +2816,9 @@ msgstr "저장하고 타이틀로"
 
 msgid "Saw"
 msgstr "톱"
+
+msgid "Scarf"
+msgstr "목도리"
 
 msgid "Sea bream"
 msgstr "도미"
@@ -2852,6 +2930,9 @@ msgstr "목표 보이기/숨기기"
 
 msgid "Show the interface (H)"
 msgstr "인터페이스 보이기 (H)"
+
+msgid "Shrine charm"
+msgstr "부적"
 
 msgid "Shrine decorations"
 msgstr "신사 장식"
@@ -3263,6 +3344,9 @@ msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 
 
 msgid "The lake"
 msgstr "호수"
+
+msgid "The land is yours for good: no more rent."
+msgstr "이 땅은 이제 영원히 당신 거예요. 더 이상 임대료는 없어요."
 
 msgid "The last seven markets"
 msgstr "최근 일곱 번의 장"
@@ -3704,6 +3788,9 @@ msgstr "보유: %d"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."
+
+msgid "You picked up %s's %s. Return it at the guard post."
+msgstr "%s님의 %s을(를) 주웠어요. 번소에 돌려주세요."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루가 즐거워졌어요."

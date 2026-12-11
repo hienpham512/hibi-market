@@ -3674,3 +3674,28 @@ name with a default for older saves.
   tea bowl, Tetsu's lure, Kotaro's tournament, Nao's moon poem, Midori-sensei's letter, Asa's father, Yoshi's path).
   A new chapter opening (hearts from orders and wishes) posts a "story" notification. Translated into the nine
   languages (machine translations: a native-speaker review before launch, as for every text).
+
+## D257 — The land office: Ishida, a painted map, rent by the day (11 Dec, item 28)
+The land office (D229) is kept by **Ishida** (the careful bookkeeper; `keeper` on its build piece). Its map is now a
+painted one (washi paper, the water in soft blue, each plot inked in its state's colour: yours green, rented amber,
+for rent cream with a gold edge, not yet grey, with its price or level, names shrunk to fit). A plot can be **rented
+by the day** (6% of its price a day, at least 10 coins, no deeds; the first day now, then each midnight as "Land rent"
+in the day report; never taken back if coins run short) or **bought** (its price and deeds, as before); rented land
+can be bought outright later to stop the rent (`LandRent`: `rent_plot`, `buy_rented`). Opening any window now also
+closes the sticky list (one pop-up at a time). **Art still wanted:** the office is still the notice-board model with
+Ishida beside it; a proper 土地屋 building is on the asset list.
+
+## D258 — The guard post and lost items, the pharmacy's herbal requests, the fishermen (11 Dec, items 23–25)
+`TownServices` (rules) and their views:
+- **番所 guard post**, seeded once by the main street (the fire-watchtower model). Every 20 s while customers are
+  about there is a 25% chance one drops a belonging (fan, comb, coin pouch, charm, letter, pipe, bell, scarf: at most
+  3 lying about, one every 150 s). It lies **glowing** (a bobbing bundle icon and a soft glow, no real light) where it
+  fell; a notification says who dropped what. Tap to pick it up; tap the guard post to return everything carried:
+  +1 heart with each owner, 25 coins each, a 35% chance of a kokorozuke each.
+- **Pharmacy** (Midori-sensei): a herbal request at a time for a good the farm makes (tea leaves, umeboshi, yuzu,
+  sesame, mikan, matcha, ume, green tea, miso), 30 minutes to deliver, a new one 5 minutes after; coins, a heart
+  with her, XP. Its window is a story point: her newest chapter, and a Story tab.
+- **Fishermen:** two (river and lake), standing by the first and last lake lamps by day, reusing the generic
+  townsman model. Each sells 6 of the day's catch at 60% of its price (lake: carp, clams, ayu; once the sea is open,
+  sea fish too, including octopus for takoyaki).
+Odds and prices are **first guesses**.

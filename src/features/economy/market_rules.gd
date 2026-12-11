@@ -92,11 +92,11 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
-	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -766,11 +766,12 @@ func _end_day(_r: BackendRequest) -> BackendResult:
 	game.coins -= paid
 	if paid > 0:
 		game.spend("wages", paid)
+	var rent: Array = LandRent.charge(game)  # (D257: rented land's day)
 	game.tally("open_minutes", MARKET_SECONDS / 60)
 	game.last_setups = game.setups.duplicate(true)
 	game.market_open_at = day_start(ending + 1)
 	var out := _ok()
-	out.data = {"day": ending, "wages": paid}
+	out.data = {"day": ending, "wages": paid, "rent": int(rent[0]), "rent_owed": int(rent[1])}
 	return out
 
 
@@ -1561,6 +1562,24 @@ func _buy_plot(r: BackendRequest) -> BackendResult:
 	game.spend("land", int(spec[1]))
 	game.land_plots.append(id)
 	game.add_xp(15)
+	return _ok()
+
+
+## D257: rented land bought outright (its price and deeds): the rent ends.
+func _buy_rented(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("plot", ""))
+	if not game.rented.has(id):
+		return _no(&"bad_request")
+	var spec: Array = MarketGrid.PLOTS[id]
+	var deeds: int = Materials.deeds_for(id)
+	if game.coins < int(spec[1]):
+		return _no(&"not_enough_coins")
+	if game.count(&"land_deed") < deeds:
+		return _no(&"not_enough_deeds")
+	game.add_item(&"land_deed", -deeds)
+	game.coins -= int(spec[1])
+	game.spend("land", int(spec[1]))
+	game.rented.erase(id)
 	return _ok()
 
 

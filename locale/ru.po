@@ -24,6 +24,9 @@ msgstr "%d монет"
 msgid "%d h"
 msgstr "%d ч"
 
+msgid "%d lying about"
+msgstr "%d лежат где-то"
+
 msgid "%d min"
 msgstr "%d мин"
 
@@ -77,6 +80,9 @@ msgstr "Рынок %s"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
+
+msgid "%s dropped something: a %s. It glows where it fell."
+msgstr "%s что-то обронил: %s. Оно светится там, где упало."
 
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
@@ -182,6 +188,9 @@ msgstr "Покупатель"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
+
+msgid "A fisherman's catch: %s"
+msgstr "Улов рыбака: %s"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
@@ -564,6 +573,9 @@ msgstr "Завал: длинная очередь"
 msgid "Buy"
 msgstr "Купить"
 
+msgid "Buy %d"
+msgstr "Купить %d"
+
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
@@ -573,11 +585,17 @@ msgstr "Купить и залить рисовые поля"
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
 
+msgid "Buy it outright"
+msgstr "Выкупить"
+
 msgid "Buy saplings"
 msgstr "Купить саженцы"
 
 msgid "Buy seeds"
 msgstr "Купить семена"
+
+msgid "Buy this land"
+msgstr "Купить эту землю"
 
 msgid "Buy this land first."
 msgstr "Сначала купите эту землю."
@@ -755,6 +773,9 @@ msgstr "Облачно"
 
 msgid "Cobbles"
 msgstr "Брусчатка"
+
+msgid "Coin pouch"
+msgstr "Кошелёк"
 
 msgid "Coins"
 msgstr "Монеты"
@@ -1158,6 +1179,9 @@ msgstr "Цветы"
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
 
+msgid "Folding fan"
+msgstr "Веер"
+
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
 
@@ -1326,6 +1350,9 @@ msgstr "Вырастите и обжарьте чай на ферме — и я 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
 
+msgid "Guard post"
+msgstr "Сторожевой пост"
+
 msgid "Gyoza"
 msgstr "Гёдза"
 
@@ -1337,6 +1364,9 @@ msgstr "H скрывает это меню"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Торгуется; помогает статуя тануки"
+
+msgid "Hair comb"
+msgstr "Гребень"
 
 msgid "Half the book"
 msgstr "Половина книги"
@@ -1427,6 +1457,9 @@ msgstr "Живая изгородь"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Её отцу немного лучше. Он прислал вам благодарность, написанную очень дрожащей рукой."
+
+msgid "Herbal request"
+msgstr "Заказ трав"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Вот её книга рецептов. Теперь она ваша."
@@ -1734,6 +1767,9 @@ msgstr "Земля на продажу"
 msgid "Land office"
 msgstr "Земельная контора"
 
+msgid "Land rent"
+msgstr "Аренда земли"
+
 msgid "Language"
 msgstr "Язык"
 
@@ -1785,6 +1821,9 @@ msgstr "Легендарный"
 msgid "Let go"
 msgstr "Отпустить"
 
+msgid "Letter"
+msgstr "Письмо"
+
 msgid "Letters only, please"
 msgstr "Только буквы, пожалуйста"
 
@@ -1817,6 +1856,9 @@ msgstr "Малышка Аса"
 
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "Маленькая Аса бегает по поручениям больного отца. Она держит список двумя руками, чтобы его не унёс ветер."
+
+msgid "Little bell"
+msgstr "Колокольчик"
 
 msgid "Live time"
 msgstr "Реальное время"
@@ -1922,6 +1964,12 @@ msgstr "Мидори-сэнсэй"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "Мидори-сэнсэй днём держит аптеку и по привычке исправляет всем вывески. Ваша доска с ценами прошла её проверку."
+
+msgid "Midori-sensei needs %d %s for her remedies."
+msgstr "Мидори-сэнсэй нужно %d %s для лекарств."
+
+msgid "Midori-sensei thanks you."
+msgstr "Мидори-сэнсэй благодарит вас."
 
 msgid "Mikan"
 msgstr "Мандарины"
@@ -2079,6 +2127,9 @@ msgstr "Новая земля расчищена: ещё %d грядок!"
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
 
+msgid "New land, rented! The market can grow here."
+msgstr "Новая земля в аренде! Здесь рынок может расти."
+
 msgid "New moon"
 msgstr "Новолуние"
 
@@ -2132,6 +2183,9 @@ msgstr "Сейчас заказов нет: лодка скоро привезё
 
 msgid "No orders taken: click a customer with an order bubble."
 msgstr "Заказов нет: нажмите на покупателя с облачком заказа."
+
+msgid "No request right now: Midori-sensei will need something again soon."
+msgstr "Сейчас заказов нет: скоро Мидори-сэнсэй снова что-то понадобится."
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
@@ -2457,6 +2511,9 @@ msgstr "Площадка причала"
 msgid "Pine tree"
 msgstr "Сосна"
 
+msgid "Pipe"
+msgstr "Трубка"
+
 msgid "Place %d decorations"
 msgstr "Поставить украшений: %d"
 
@@ -2622,11 +2679,23 @@ msgstr "Рэн"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Рэн играет на флейте у моста. Когда на рынке людно, он играет быстрее, и покупатели шагают в такт."
 
+msgid "Rent by the day"
+msgstr "Арендовать посуточно"
+
 msgid "Rent this land"
 msgstr "Арендовать эту землю"
 
 msgid "Rent this land first."
 msgstr "Сначала арендуйте эту землю."
+
+msgid "Rented"
+msgstr "В аренде"
+
+msgid "Rented: %s a day, paid at midnight."
+msgstr "В аренде: %s в день, оплата в полночь."
+
+msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
+msgstr "Для аренды не нужны грамоты: плата каждую полночь, а купить землю можно позже."
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
@@ -2648,6 +2717,12 @@ msgstr "Отдыхает · %s"
 
 msgid "Resume"
 msgstr "Продолжить"
+
+msgid "Return what you found"
+msgstr "Вернуть найденное"
+
+msgid "Returned to %s: ♥ +1 each"
+msgstr "Возвращено: %s — ♥ +1 каждому"
 
 msgid "Rice"
 msgstr "Рис"
@@ -2741,6 +2816,9 @@ msgstr "Сохранить и выйти в меню"
 
 msgid "Saw"
 msgstr "Пила"
+
+msgid "Scarf"
+msgstr "Шарф"
 
 msgid "Sea bream"
 msgstr "Морской лещ"
@@ -2852,6 +2930,9 @@ msgstr "Показать или скрыть цели"
 
 msgid "Show the interface (H)"
 msgstr "Показать интерфейс (H)"
+
+msgid "Shrine charm"
+msgstr "Храмовый оберег"
 
 msgid "Shrine decorations"
 msgstr "Украшения святилища"
@@ -3263,6 +3344,9 @@ msgstr "На кухне снова пахнет моти! Несите на ры
 
 msgid "The lake"
 msgstr "Озеро"
+
+msgid "The land is yours for good: no more rent."
+msgstr "Земля ваша навсегда: аренды больше нет."
 
 msgid "The last seven markets"
 msgstr "Последние семь рынков"
@@ -3704,6 +3788,9 @@ msgstr "У вас %d"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
+
+msgid "You picked up %s's %s. Return it at the guard post."
+msgstr "Вы подобрали: %s — %s. Отнесите на сторожевой пост."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Вы запомнили, что я люблю! Спасибо, вы сделали мой день."

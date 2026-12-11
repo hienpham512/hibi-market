@@ -83,8 +83,10 @@ P = [
     ("town_hall", "Town hall", "SERVICE", (7, 6), [W + "town_hall.glb"], 800, 5, [LAND], dict(needs_path=True, atmosphere=8, icon="town_hall")),
     # D216 (the owner: "more default buildings in the market: a pharmacy for the doctor, a school…")
     # D229 (the owner: "a land rent building where the player rents with the map"): the land office's notice board
-    ("land_office", "Land office", "SERVICE", (2, 1), [W + "town_notice_board.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=2, icon="land", fixed=True)),
+    ("land_office", "Land office", "SERVICE", (2, 1), [W + "town_notice_board.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=2, icon="land", fixed=True, keeper="s12_ishida")),  # (D257: Ishida keeps it)
     ("pharmacy", "Pharmacy", "SERVICE", (4, 4), [W + "town_kusuriya.glb"], 450, 4, [LAND], dict(needs_path=True, atmosphere=5, icon="category_service", keeper="c19_midori")),
+    # D258: the guard post (番所, bansho) with its fire watchtower: lost belongings are returned here
+    ("bansho", "Guard post", "SERVICE", (2, 2), [W + "town_fire_tower.glb"], 0, 1, [LAND], dict(needs_path=True, atmosphere=3, icon="guard", fixed=True)),
     ("school", "Terakoya school", "SERVICE", (5, 5), [W + "town_terakoya.glb"], 550, 5, [LAND], dict(needs_path=True, atmosphere=6, icon="category_service")),
     # the story's ruins and the old road (placed by the game, never moved)
     ("ruin_gate", "The old market gate", "RUIN", (3, 1), [W + "hero_market_gate.glb"], 0, 1, [LAND, SHORE], dict(walkable=True, fixed=True, icon="catalog_gate_small_a")),

@@ -874,6 +874,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not asker.is_empty():
 		open_request(p, asker)
 		return
+	if p is MarketBase and point != Vector3.INF:  # (D258: a lost belonging glowing on the ground, a fisherman)
+		var lost: String = _lost_at(point)
+		if not lost.is_empty():
+			_pick_lost(p as MarketBase, lost)
+			return
+		var fisher: String = _fisher_at(p as MarketBase, point)
+		if not fisher.is_empty():
+			open_fisherman(p as MarketBase, fisher)
+			return
 	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
 	if not npc.is_empty():
 		open_npc_card(npc)
@@ -928,6 +937,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"land_office"):  # (D229: the land office: the map)
 		open_land_office(p as MarketBase)
+		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"service"):  # (D258: the guard post, the pharmacy)
+		var svc: String = String((hit.piece as PlacePiece).get_meta(&"service"))
+		if svc == "bansho":
+			open_bansho(p as MarketBase, p.piece_nodes[int(hit.index)] as Node3D)
+		else:
+			open_pharmacy()
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"obstacle"):  # (D223: a log, rock or bamboo to clear)
 		open_obstacle(p as MarketBase, String((hit.piece as PlacePiece).get_meta(&"obstacle")), p.piece_nodes[int(hit.index)] as Node3D)
@@ -1441,7 +1457,13 @@ func open_land_office(m: MarketBase) -> void:
 		var spec: Array = MarketGrid.PLOTS[_office_pick]
 		var deeds: int = Materials.deeds_for(_office_pick)
 		panel.ribbon(tr(String(LandSigns.NAMES.get(_office_pick, _office_pick))))
-		if game.land_plots.has(_office_pick):
+		var plot: String = _office_pick
+		if game.rented.has(plot):  # (D257: rented by the day: buy it to stop the rent)
+			panel.line(tr("Rented: %s a day, paid at midnight.") % (Money.t("%d銭") % int(game.rented[plot].rent)), UiStyle.MUTED, 10)
+			panel.button(tr("Buy it outright") + "  " + Money.t("%d銭") % int(spec[1]), func() -> void: _buy_rented(m, plot),
+				game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
+			return
+		if game.land_plots.has(plot):
 			panel.line(tr("This land is yours."), UiStyle.MUTED, 10)
 			return
 		var open_now: bool = game.level >= int(spec[2])
@@ -1452,9 +1474,32 @@ func open_land_office(m: MarketBase) -> void:
 		if not open_now:
 			row.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
 		panel.add_row(row)
-		var plot: String = _office_pick
-		panel.button(tr("Rent this land"), func() -> void: _rent_land(m, plot),
-			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds))
+		var rent: int = LandRent.daily(plot)
+		panel.button(tr("Rent by the day") + "  " + Money.t("%d銭") % rent, func() -> void: _rent_by_day(m, plot),
+			open_now and game.coins >= rent)
+		panel.button(tr("Buy this land"), func() -> void: _rent_land(m, plot),
+			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
+		panel.line(tr("Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."), UiStyle.MUTED, 9))
+
+
+func _rent_by_day(m: MarketBase, plot: String) -> void:
+	var r: BackendResult = await ask(&"rent_plot", {"plot": plot})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	hud.toast(tr("New land, rented! The market can grow here."))
+	if m.world != null:
+		m.world.sync()
+	m.land_signs.refresh()
+	open_land_office(m)
+
+
+func _buy_rented(m: MarketBase, plot: String) -> void:
+	var r: BackendResult = await ask(&"buy_rented", {"plot": plot})
+	if r.accepted:
+		_sound(&"fanfare")
+		hud.toast(tr("The land is yours for good: no more rent."))
+		open_land_office(m)
 
 
 ## D216: the window of a plot of land to rent (from its notice board): its name, its price or the level it opens at.
@@ -2931,6 +2976,7 @@ func _process(delta: float) -> void:
 		_check_expired()
 		_notify_tick()
 		_plate_ready()
+		_services_tick()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -4171,6 +4217,9 @@ var _window: CatalogWindow = null
 
 func open_window(w: CatalogWindow) -> void:
 	hud.close_popups()
+	if hud.panel.visible:  # (one pop-up at a time, D85: even the sticky list goes when a window opens)
+		hud.panel.sticky = false
+		hud.panel.hide_panel()
 	if _window != null and is_instance_valid(_window):
 		_window.close()
 	_window = w
@@ -5448,6 +5497,18 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
 				open_npc_card("c01_hana", true))
+		"land_office":
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_land_office(places.places[&"market"]))
+		"lost_item":
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				var at: Vector3 = m.camera.target_position + Vector3(1.5, 0, 1.0)
+				game.lost_items.append({"id": "lost_shot", "owner": "c01_hana", "item": "fan", "x": at.x, "z": at.z, "at": game.now(), "carried": false})
+				_show_lost(m)
+				m.camera.target_zoom = 0.15
+				open_pharmacy())
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -5940,3 +6001,206 @@ func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
 		w.card("person", tr(pr.character.display_name) if pr != null else who, sub, true, func() -> void:
 			close_window()
 			open_npc_card(id))
+
+
+# --- the guard post, lost items, the pharmacy, the fishermen (D258) ------------------------------------------------------
+
+var _lost_nodes: Dictionary = {}   # lost id -> Node3D (the glowing bundle)
+var _fishers: Dictionary = {}      # fisherman id -> MarketCharacter
+var _services_wait: float = 0.0
+const LOST_CHANCE: float = 0.25    # (each check, every 20 s while customers are about)
+const FISHER_MODEL: String = "res://assets/models/char_customer_male.glb"
+
+
+func _services_tick() -> void:
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or not market.is_inside_tree():
+		return
+	_show_lost(market)
+	_show_fishers(market)
+	_services_wait -= 1.0
+	if _services_wait > 0.0:
+		return
+	_services_wait = 20.0
+	if game.herbal.is_empty() or (not game.herbal.has("item") and int(game.herbal.get("next", 0)) <= game.now()):
+		Backend.submit(BackendRequest.new(&"herbal_new", {}))
+	if randf() < LOST_CHANCE and not market.present_ids.is_empty():
+		var ids: Array = market.present_ids.keys()
+		var who: String = String(ids[randi() % ids.size()])
+		var c := market.present_ids[StringName(who)] as Node3D
+		if c != null and is_instance_valid(c) and c.visible and _profile(who) != null:
+			var items: Array = TownServices.BELONGINGS.keys()
+			var item: String = String(items[randi() % items.size()])
+			var at: Vector3 = c.position + Vector3(randf_range(-0.8, 0.8), 0, randf_range(-0.8, 0.8))
+			if market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.1:
+				return
+			var r: BackendResult = await ask(&"drop_lost", {"owner": who, "item": item, "x": at.x, "z": at.z})
+			if r.accepted:
+				var e: Dictionary = r.data.entry
+				notify("lost_item", tr("%s dropped something: a %s. It glows where it fell.") % [_who_name(who), tr(String(TownServices.BELONGINGS[item])).to_lower()],
+					func() -> void: _look_at(_lost_nodes.get(String(e.id))))
+
+
+## The lost belongings lying in the market, each a softly glowing bundle that bobs (a line icon: nothing heavy).
+func _show_lost(market: MarketBase) -> void:
+	var lying: Dictionary = {}
+	for e: Dictionary in game.lost_items:
+		if not bool(e.get("carried", false)):
+			lying[String(e.id)] = e
+	for id: Variant in _lost_nodes.keys():
+		if not lying.has(id):
+			var gone: Node = _lost_nodes[id]
+			if is_instance_valid(gone):
+				gone.queue_free()
+			_lost_nodes.erase(id)
+	for id: String in lying:
+		var node: Node3D = _lost_nodes.get(id) as Node3D
+		if node == null or not is_instance_valid(node):
+			node = Node3D.new()
+			node.name = "Lost_" + id
+			market.add_child(node)
+			var e: Dictionary = lying[id]
+			node.position = Vector3(float(e.x), market.walk_height(float(e.x), float(e.z)), float(e.z))
+			var pic := Sprite3D.new()
+			pic.texture = Icons.line_texture("bundle")
+			pic.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			pic.pixel_size = 0.006
+			pic.modulate = Color(1.0, 0.86, 0.5)
+			pic.position.y = 0.6
+			pic.render_priority = 2
+			node.add_child(pic)
+			var glow := Sprite3D.new()
+			glow.texture = SpiritEffects.soft_disc()
+			glow.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			glow.pixel_size = 0.012
+			glow.modulate = Color(1.0, 0.8, 0.4, 0.55)
+			glow.position.y = 0.6
+			node.add_child(glow)
+			var t := node.create_tween().set_loops()
+			t.tween_property(pic, ^"position:y", 0.8, 0.9).set_trans(Tween.TRANS_SINE)
+			t.tween_property(pic, ^"position:y", 0.6, 0.9).set_trans(Tween.TRANS_SINE)
+			_lost_nodes[id] = node
+
+
+func _lost_at(point: Vector3) -> String:
+	for id: Variant in _lost_nodes:
+		var n := _lost_nodes[id] as Node3D
+		if n != null and is_instance_valid(n) and Vector2(n.position.x - point.x, n.position.z - point.z).length() < 1.3:
+			return String(id)
+	return ""
+
+
+func _pick_lost(market: MarketBase, id: String) -> void:
+	var r: BackendResult = await ask(&"pick_lost", {"id": id})
+	if not r.accepted:
+		return
+	_sound(&"pop")
+	var e: Dictionary = r.data.entry
+	market.float_pop(Vector3(float(e.x), 1.0, float(e.z)), "bundle")
+	hud.toast(tr("You picked up %s's %s. Return it at the guard post.") % [_who_name(String(e.owner)),
+		tr(String(TownServices.BELONGINGS.get(String(e.item), "Letter"))).to_lower()])
+
+
+## The guard post's card (the owner: "the player returns lost items here, like Hibi Town's lost and found").
+func open_bansho(market: MarketBase, node: Node3D) -> void:
+	var carried: Array = game.lost_items.filter(func(e: Dictionary) -> bool: return bool(e.get("carried", false)))
+	var lying: int = game.lost_items.size() - carried.size()
+	hud.bubble.open(node.position + Vector3(0, 4.0, 0), market.camera, func(b: ActionBubble) -> void:
+		b.header("guard", tr("Guard post"))
+		b.amounts([["bundle", "%d" % carried.size()], ["star", tr("%d lying about") % lying]])
+		b.action("heart", tr("Return what you found"), func() -> void: _return_lost(), not carried.is_empty(), "", &"primary"))
+
+
+func _return_lost() -> void:
+	var r: BackendResult = await ask(&"return_lost", {})
+	if not r.accepted:
+		return
+	hud.bubble.close()
+	_sound(&"fanfare")
+	var names: PackedStringArray = []
+	for who: Variant in r.data.owners:
+		names.append(_who_name(String(who)))
+		_check_new_chapter(String(who))
+	hud.toast(tr("Returned to %s: ♥ +1 each") % ", ".join(names) + Money.t("  +%d銭") % int(r.data.coins)
+		+ (Money.t("  +%d心付") % int(r.data.kokorozuke) if int(r.data.kokorozuke) > 0 else ""))
+
+
+## The pharmacy (D258, the owner: "a story point, and the player can deliver goods to it"): Midori-sensei's herbal
+## request (deliver it), and the newest chapter of her story.
+func open_pharmacy() -> void:
+	var w := CatalogWindow.new()
+	w.face = CustomerBook.portrait(StringName(TownServices.DOCTOR))
+	w.title = tr("Pharmacy") + "  ·  " + _who_name(TownServices.DOCTOR) + "   " + _hearts_text(TownServices.DOCTOR)
+	w.tabs = [["herbs", tr("Herbal request"), _pharmacy_tab], ["scroll", tr("Story"), func(win: CatalogWindow) -> void: _npc_story(win, TownServices.DOCTOR)]]
+	open_window(w)
+
+
+func _pharmacy_tab(w: CatalogWindow) -> void:
+	if not game.herbal.has("item"):
+		w.note(tr("No request right now: Midori-sensei will need something again soon."))
+	else:
+		var item: ItemData = game.items.get(StringName(String(game.herbal.item))) as ItemData
+		var have: int = game.count(StringName(String(game.herbal.item)))
+		var n: int = int(game.herbal.count)
+		w.note(tr("Midori-sensei needs %d %s for her remedies.") % [n, tr(item.display_name) if item != null else String(game.herbal.item)])
+		w.card(String(game.herbal.item), "%d / %d" % [have, n], Money.t("+%d銭") % int(game.herbal.coins) + "  ♥ +1", have >= n, func() -> void:
+			var r: BackendResult = await ask(&"deliver_herbal", {})
+			if r.accepted:
+				_sound(&"fanfare")
+				hud.toast(tr("Midori-sensei thanks you.") + Money.t("  +%d銭  ♥") % int(r.data.coins))
+				_check_new_chapter(TownServices.DOCTOR))
+	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(TownServices.DOCTOR))
+	var open_n: int = StoryPage.open_count(StringName(TownServices.DOCTOR), int(game.hearts.get(TownServices.DOCTOR, 0)))
+	if open_n > 0:
+		w.note(tr(pages[open_n - 1].text))
+
+
+## Two fishermen on the shore, fishing; they sell part of the day's catch cheaply. They reuse a townsperson's model.
+func _show_fishers(market: MarketBase) -> void:
+	if not _fishers.is_empty() or market.world == null or market.world.grid == null or market.lake_lamps == null:
+		return
+	var scene := load(FISHER_MODEL) as PackedScene
+	if scene == null or market.lake_lamps.lamps.size() < 2:
+		return
+	var spots: Array[Vector3] = [market.lake_lamps.lamps[0].global_position, market.lake_lamps.lamps[market.lake_lamps.lamps.size() - 1].global_position]
+	var i: int = 0
+	for id: String in TownServices.FISHERMEN:
+		var c := MarketCharacter.new()
+		c.name = id
+		c.model_scene = scene
+		c.lighting = market.lighting
+		c.pause_seconds = 0.0
+		c.shown = MarketCharacter.Shown.DAY
+		c.position = spots[i] + Vector3(1.4, 0, 0.6)
+		market.add_child(c)
+		c.play_action(&"work")
+		_fishers[id] = c
+		i += 1
+
+
+func _fisher_at(market: MarketBase, point: Vector3) -> String:
+	for id: Variant in _fishers:
+		var c := _fishers[id] as Node3D
+		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.2:
+			return String(id)
+	return ""
+
+
+func open_fisherman(market: MarketBase, who: String) -> void:
+	var c := _fishers[who] as Node3D
+	var catch: Dictionary = TownServices.catch_of(game, who)
+	var item: ItemData = game.items.get(StringName(String(catch.fish))) as ItemData
+	hud.bubble.open(c.position + Vector3(0, 2.2, 0), market.camera, func(b: ActionBubble) -> void:
+		b.header(String(catch.fish), tr("A fisherman's catch: %s") % (tr(item.display_name) if item != null else String(catch.fish)))
+		b.amounts([[String(catch.fish), "×%d" % int(catch.count)], ["coin", Money.t("%d銭") % int(catch.price)]])
+		for n: int in [1, int(catch.count)]:
+			if n <= 0:
+				continue
+			var k: int = n
+			b.action("coin", tr("Buy %d") % k, func() -> void:
+				var r: BackendResult = await ask(&"buy_fish", {"who": who, "count": k})
+				if r.accepted:
+					_sound(&"coin")
+					hud.bubble.close()
+					_fly_from(market, c.position + Vector3(0, 1.4, 0), String(r.data.fish), "storehouse", mini(4, k)),
+				game.coins >= int(catch.price) * k, Money.t("%d銭") % (int(catch.price) * k), &"buy"))

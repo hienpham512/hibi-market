@@ -172,6 +172,8 @@ func _spawn(p: Dictionary) -> void:
 			piece.atmosphere = 0
 		if d.id == &"land_office":
 			piece.set_meta(&"land_office", true)
+		if d.id == &"bansho" or d.id == &"pharmacy":  # (D258: tapped for the lost and found, the herbal requests)
+			piece.set_meta(&"service", String(d.id))
 		piece.model = scene
 		piece.position = center
 		piece.yaw_degrees = yaw
@@ -390,7 +392,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 3
+const TOWN_EXTRAS: int = 4
 
 
 func _seed_extras() -> void:
@@ -403,6 +405,11 @@ func _seed_extras() -> void:
 		grid.owned = MarketGrid.PLOTS.keys()
 		_seed_near("land_office", Vector2i(22, 31), 8)
 		grid.owned = owned_before
+	if game.town_extras < 4:  # (D258: the guard post, where lost belongings are returned, by the main street)
+		var owned_before4: Array = grid.owned
+		grid.owned = MarketGrid.PLOTS.keys()
+		_seed_near("bansho", Vector2i(27, 33), 10)
+		grid.owned = owned_before4
 
 
 ## D223 (Hay Day-style): the land to rent is overgrown: fallen logs, rocks and bamboo thickets on each plot the player

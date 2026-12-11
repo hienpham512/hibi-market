@@ -24,6 +24,9 @@ msgstr "%d銭"
 msgid "%d h"
 msgstr "%d時間"
 
+msgid "%d lying about"
+msgstr "%d個が落ちています"
+
 msgid "%d min"
 msgstr "%d分"
 
@@ -77,6 +80,9 @@ msgstr "%sの市"
 
 msgid "%s brought you a gift: %s"
 msgstr "%sがおみやげを持ってきました：%s"
+
+msgid "%s dropped something: a %s. It glows where it fell."
+msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
 
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
@@ -182,6 +188,9 @@ msgstr "お客さん"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
+
+msgid "A fisherman's catch: %s"
+msgstr "漁師の獲物：%s"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
@@ -564,6 +573,9 @@ msgstr "大忙し：長い行列"
 msgid "Buy"
 msgstr "買う"
 
+msgid "Buy %d"
+msgstr "%d個買う"
+
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
@@ -573,11 +585,17 @@ msgstr "田んぼを買って水を張る"
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
 
+msgid "Buy it outright"
+msgstr "買い取る"
+
 msgid "Buy saplings"
 msgstr "苗を買う"
 
 msgid "Buy seeds"
 msgstr "種を買う"
+
+msgid "Buy this land"
+msgstr "この土地を買う"
 
 msgid "Buy this land first."
 msgstr "まずこの土地を買いましょう。"
@@ -755,6 +773,9 @@ msgstr "くもり"
 
 msgid "Cobbles"
 msgstr "石畳"
+
+msgid "Coin pouch"
+msgstr "小銭入れ"
 
 msgid "Coins"
 msgstr "銭"
@@ -1158,6 +1179,9 @@ msgstr "花"
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
 
+msgid "Folding fan"
+msgstr "扇子"
+
 msgid "Fortune booth"
 msgstr "おみくじ屋"
 
@@ -1326,6 +1350,9 @@ msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きま
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
 
+msgid "Guard post"
+msgstr "番所"
+
 msgid "Gyoza"
 msgstr "餃子"
 
@@ -1337,6 +1364,9 @@ msgstr "H でこのメニューを隠す"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "値切る。狸の像があると来やすい"
+
+msgid "Hair comb"
+msgstr "櫛"
 
 msgid "Half the book"
 msgstr "図鑑の半分"
@@ -1427,6 +1457,9 @@ msgstr "生け垣"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "お父さんは少し良くなりました。とても震える字で、あなたにお礼の手紙をくれました。"
+
+msgid "Herbal request"
+msgstr "薬草の依頼"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "はい、あの人のレシピ帳。もうあなたのものよ。"
@@ -1734,6 +1767,9 @@ msgstr "売地"
 msgid "Land office"
 msgstr "土地の高札場"
 
+msgid "Land rent"
+msgstr "地代"
+
 msgid "Language"
 msgstr "言語"
 
@@ -1785,6 +1821,9 @@ msgstr "伝説"
 msgid "Let go"
 msgstr "やめてもらう"
 
+msgid "Letter"
+msgstr "手紙"
+
 msgid "Letters only, please"
 msgstr "文字だけにしてください"
 
@@ -1817,6 +1856,9 @@ msgstr "朝ちゃん"
 
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "小さな朝は病気のお父さんのためにお使いをします。風に飛ばされないよう、メモを両手で持っています。"
+
+msgid "Little bell"
+msgstr "小さな鈴"
 
 msgid "Live time"
 msgstr "実時間"
@@ -1922,6 +1964,12 @@ msgstr "翠先生"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "翠先生は昼間は薬屋を営み、癖でみんなの看板の字を直します。あなたの値札は合格でした。"
+
+msgid "Midori-sensei needs %d %s for her remedies."
+msgstr "翠先生は薬づくりに%sが%d個必要です。"
+
+msgid "Midori-sensei thanks you."
+msgstr "翠先生がお礼を言っています。"
 
 msgid "Mikan"
 msgstr "みかん"
@@ -2079,6 +2127,9 @@ msgstr "新しい土地を開きました：区画が%d増えました！"
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
 
+msgid "New land, rented! The market can grow here."
+msgstr "新しい土地を借りました！ここで市を広げられます。"
+
 msgid "New moon"
 msgstr "新月"
 
@@ -2132,6 +2183,9 @@ msgstr "今は注文がありません。船がまたすぐ持ってきます。
 
 msgid "No orders taken: click a customer with an order bubble."
 msgstr "受けた注文はありません。注文の吹き出しがあるお客さんをクリック。"
+
+msgid "No request right now: Midori-sensei will need something again soon."
+msgstr "今は依頼がありません。翠先生はまたすぐに何か必要になるでしょう。"
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
@@ -2457,6 +2511,9 @@ msgstr "桟橋の広場"
 msgid "Pine tree"
 msgstr "松の木"
 
+msgid "Pipe"
+msgstr "キセル"
+
 msgid "Place %d decorations"
 msgstr "飾りを%d個置く"
 
@@ -2622,11 +2679,23 @@ msgstr "蓮"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く吹き、お客さんはその拍子で歩くのです。"
 
+msgid "Rent by the day"
+msgstr "日ごとに借りる"
+
 msgid "Rent this land"
 msgstr "この土地を借りる"
 
 msgid "Rent this land first."
 msgstr "まずこの土地を借りましょう。"
+
+msgid "Rented"
+msgstr "賃借中"
+
+msgid "Rented: %s a day, paid at midnight."
+msgstr "借りています：1日%s、真夜中に支払い。"
+
+msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
+msgstr "借りるのに証文はいりません。地代は毎晩真夜中に払い、あとで買い取ることもできます。"
 
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
@@ -2648,6 +2717,12 @@ msgstr "ひと休み中・%s"
 
 msgid "Resume"
 msgstr "つづける"
+
+msgid "Return what you found"
+msgstr "拾った物を届ける"
+
+msgid "Returned to %s: ♥ +1 each"
+msgstr "%sに返しました：それぞれ♥+1"
 
 msgid "Rice"
 msgstr "米"
@@ -2741,6 +2816,9 @@ msgstr "セーブしてタイトルへ"
 
 msgid "Saw"
 msgstr "のこぎり"
+
+msgid "Scarf"
+msgstr "襟巻き"
 
 msgid "Sea bream"
 msgstr "鯛"
@@ -2852,6 +2930,9 @@ msgstr "目標を表示/非表示"
 
 msgid "Show the interface (H)"
 msgstr "画面の表示を戻す（H）"
+
+msgid "Shrine charm"
+msgstr "お守り"
 
 msgid "Shrine decorations"
 msgstr "神社の飾り"
@@ -3263,6 +3344,9 @@ msgstr "台所にまたお餅の香り！市へ持って行って。お金さん
 
 msgid "The lake"
 msgstr "湖"
+
+msgid "The land is yours for good: no more rent."
+msgstr "この土地はもうあなたのものです。地代はもういりません。"
 
 msgid "The last seven markets"
 msgstr "最近7回の市"
@@ -3704,6 +3788,9 @@ msgstr "持っている数: %d"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"
+
+msgid "You picked up %s's %s. Return it at the guard post."
+msgstr "%sの%sを拾いました。番所に届けましょう。"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "好きなもの、覚えててくれたのね！ありがとう、うれしい一日になったわ。"

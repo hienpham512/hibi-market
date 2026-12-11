@@ -24,6 +24,9 @@ msgstr "%d Münzen"
 msgid "%d h"
 msgstr "%d Std."
 
+msgid "%d lying about"
+msgstr "%d liegen herum"
+
 msgid "%d min"
 msgstr "%d Min."
 
@@ -77,6 +80,9 @@ msgstr "%s-Markt"
 
 msgid "%s brought you a gift: %s"
 msgstr "%s hat dir ein Geschenk gebracht: %s"
+
+msgid "%s dropped something: a %s. It glows where it fell."
+msgstr "%s hat etwas verloren: %s. Es leuchtet, wo es hingefallen ist."
 
 msgid "%s has a new story chapter"
 msgstr "%s hat ein neues Kapitel"
@@ -182,6 +188,9 @@ msgstr "Ein Gast"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Eine Reuse in der Hand: Klicke auf eine Angelstelle, um sie aufzustellen."
+
+msgid "A fisherman's catch: %s"
+msgstr "Der Fang des Fischers: %s"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Ein Geschenk von %s: eine Schneelaterne zum Aufstellen (Lager)."
@@ -564,6 +573,9 @@ msgstr "Viel los: lange Schlange"
 msgid "Buy"
 msgstr "Kaufen"
 
+msgid "Buy %d"
+msgstr "%d kaufen"
+
 msgid "Buy and clear the land"
 msgstr "Land kaufen und roden"
 
@@ -573,11 +585,17 @@ msgstr "Reisfelder kaufen und fluten"
 msgid "Buy it in the shop first."
 msgstr "Kaufe es zuerst im Laden."
 
+msgid "Buy it outright"
+msgstr "Ganz kaufen"
+
 msgid "Buy saplings"
 msgstr "Setzlinge kaufen"
 
 msgid "Buy seeds"
 msgstr "Saatgut kaufen"
+
+msgid "Buy this land"
+msgstr "Dieses Land kaufen"
 
 msgid "Buy this land first."
 msgstr "Kauf zuerst dieses Land."
@@ -755,6 +773,9 @@ msgstr "Bewölkt"
 
 msgid "Cobbles"
 msgstr "Kopfsteinpflaster"
+
+msgid "Coin pouch"
+msgstr "Geldbeutel"
 
 msgid "Coins"
 msgstr "Münzen"
@@ -1158,6 +1179,9 @@ msgstr "Blumen"
 msgid "Foggy mornings, top atmosphere"
 msgstr "Neblige Morgen, beste Stimmung"
 
+msgid "Folding fan"
+msgstr "Faltfächer"
+
 msgid "Fortune booth"
 msgstr "Orakelbude"
 
@@ -1326,6 +1350,9 @@ msgstr "Bau Tee an und röste ihn auf dem Hof, dann öffne ich das Teehaus wiede
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Wächst in %s; jedes Beet gibt %d zum Verkaufen oder Kochen."
 
+msgid "Guard post"
+msgstr "Wachposten"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -1337,6 +1364,9 @@ msgstr "H blendet dieses Menü aus"
 
 msgid "Haggles; tanuki statue helps"
 msgstr "Feilscht; eine Tanuki-Statue hilft"
+
+msgid "Hair comb"
+msgstr "Haarkamm"
 
 msgid "Half the book"
 msgstr "Das halbe Buch"
@@ -1427,6 +1457,9 @@ msgstr "Hecke"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Ihr Vater ist ein bisschen besser. Er hat dir ein Dankeschön geschickt, in sehr zittriger Schrift."
+
+msgid "Herbal request"
+msgstr "Kräuterbitte"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Hier, ihr Rezeptbuch. Es gehört jetzt dir."
@@ -1734,6 +1767,9 @@ msgstr "Land zu verkaufen"
 msgid "Land office"
 msgstr "Grundbuchamt"
 
+msgid "Land rent"
+msgstr "Landpacht"
+
 msgid "Language"
 msgstr "Sprache"
 
@@ -1785,6 +1821,9 @@ msgstr "Legendär"
 msgid "Let go"
 msgstr "Entlassen"
 
+msgid "Letter"
+msgstr "Brief"
+
 msgid "Letters only, please"
 msgstr "Bitte nur Buchstaben"
 
@@ -1817,6 +1856,9 @@ msgstr "Die kleine Asa"
 
 msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
 msgstr "Die kleine Asa erledigt Besorgungen für ihren kranken Vater. Sie hält die Liste mit beiden Händen, damit der Wind sie nicht holt."
+
+msgid "Little bell"
+msgstr "Glöckchen"
 
 msgid "Live time"
 msgstr "Echtzeit"
@@ -1922,6 +1964,12 @@ msgstr "Frau Midori"
 
 msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
 msgstr "Midori-sensei führt tagsüber die Apotheke und korrigiert aus Gewohnheit alle Schilder. Deine Preistafel hat ihre Prüfung bestanden."
+
+msgid "Midori-sensei needs %d %s for her remedies."
+msgstr "Midori-sensei braucht %d %s für ihre Arzneien."
+
+msgid "Midori-sensei thanks you."
+msgstr "Midori-sensei dankt dir."
 
 msgid "Mikan"
 msgstr "Mikan"
@@ -2079,6 +2127,9 @@ msgstr "Neues Land gerodet: %d Beete mehr!"
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
 
+msgid "New land, rented! The market can grow here."
+msgstr "Neues Land gepachtet! Hier kann der Markt wachsen."
+
 msgid "New moon"
 msgstr "Neumond"
 
@@ -2132,6 +2183,9 @@ msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."
 
 msgid "No orders taken: click a customer with an order bubble."
 msgstr "Keine Bestellungen angenommen: Klick auf Kunden mit einer Bestellblase."
+
+msgid "No request right now: Midori-sensei will need something again soon."
+msgstr "Gerade keine Bitte: Midori-sensei braucht bald wieder etwas."
 
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kein Platz in den Regalen oder nichts zum Einräumen."
@@ -2457,6 +2511,9 @@ msgstr "Stegplattform"
 msgid "Pine tree"
 msgstr "Kiefer"
 
+msgid "Pipe"
+msgstr "Pfeife"
+
 msgid "Place %d decorations"
 msgstr "%d Dekorationen platzieren"
 
@@ -2622,11 +2679,23 @@ msgstr "Ren"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Ren spielt Flöte an der Brücke. Ist der Markt voll, spielt er schneller, und die Kundschaft geht im Takt."
 
+msgid "Rent by the day"
+msgstr "Tageweise pachten"
+
 msgid "Rent this land"
 msgstr "Dieses Land mieten"
 
 msgid "Rent this land first."
 msgstr "Miete zuerst dieses Land."
+
+msgid "Rented"
+msgstr "Gepachtet"
+
+msgid "Rented: %s a day, paid at midnight."
+msgstr "Gepachtet: %s pro Tag, um Mitternacht bezahlt."
+
+msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
+msgstr "Pachten braucht keine Urkunden: die Pacht wird jede Mitternacht bezahlt, kaufen kannst du später."
 
 msgid "Requests and orders"
 msgstr "Wünsche und Aufträge"
@@ -2648,6 +2717,12 @@ msgstr "Ruht · %s"
 
 msgid "Resume"
 msgstr "Weiter"
+
+msgid "Return what you found"
+msgstr "Fundsachen zurückgeben"
+
+msgid "Returned to %s: ♥ +1 each"
+msgstr "Zurückgegeben an %s: je ♥ +1"
 
 msgid "Rice"
 msgstr "Reis"
@@ -2741,6 +2816,9 @@ msgstr "Speichern und zum Titel"
 
 msgid "Saw"
 msgstr "Säge"
+
+msgid "Scarf"
+msgstr "Schal"
 
 msgid "Sea bream"
 msgstr "Seebrasse"
@@ -2852,6 +2930,9 @@ msgstr "Ziele zeigen oder verbergen"
 
 msgid "Show the interface (H)"
 msgstr "Oberfläche einblenden (H)"
+
+msgid "Shrine charm"
+msgstr "Schreinamulett"
 
 msgid "Shrine decorations"
 msgstr "Schrein-Dekorationen"
@@ -3263,6 +3344,9 @@ msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt: Okane-san wart
 
 msgid "The lake"
 msgstr "Der See"
+
+msgid "The land is yours for good: no more rent."
+msgstr "Das Land gehört dir für immer: keine Pacht mehr."
 
 msgid "The last seven markets"
 msgstr "Die letzten sieben Märkte"
@@ -3704,6 +3788,9 @@ msgstr "Du hast %d"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Du brauchst das passende Werkzeug: Es taucht beim Anbauen und Verkaufen ab und zu auf."
+
+msgid "You picked up %s's %s. Return it at the guard post."
+msgstr "Du hast %ss %s aufgehoben. Bring es zum Wachposten."
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Du hast dir gemerkt, was ich mag! Danke, das hat meinen Tag gerettet."

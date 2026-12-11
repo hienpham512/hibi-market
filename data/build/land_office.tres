@@ -16,3 +16,4 @@ needs_path = true
 atmosphere = 2
 icon = "land"
 fixed = true
+keeper = &"s12_ishida"
