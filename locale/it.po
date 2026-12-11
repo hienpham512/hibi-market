@@ -2106,9 +2106,6 @@ msgstr "Produci"
 msgid "Make green tea"
 msgstr "Prepara tè verde"
 
-msgid "Make it bigger"
-msgstr "Ingrandirlo"
-
 msgid "Make mochi at the sweets kitchen"
 msgstr "Prepara mochi nella cucina dei dolci"
 
@@ -3012,9 +3009,6 @@ msgstr "Posto per %d"
 msgid "Room for %d now"
 msgstr "Ora c'è posto per %d"
 
-msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
-msgstr "Spazio: %d di %d. Legno, bambù e pietra vengono dai punti di raccolta ai bordi della fattoria (cliccali)."
-
 msgid "Rope"
 msgstr "Corda"
 
@@ -3707,9 +3701,6 @@ msgstr "Il prato a sud"
 
 msgid "The stall is cooking"
 msgstr "Il banco sta cucinando"
-
-msgid "The storehouse is bigger: room for %d."
-msgstr "Il magazzino è più grande: spazio per %d."
 
 msgid "The storehouse is empty."
 msgstr "Il magazzino è vuoto."

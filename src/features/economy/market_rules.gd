@@ -1105,10 +1105,7 @@ func _collect_animal(r: BackendRequest) -> BackendResult:
 			ready.append(i)
 	if ready.is_empty():
 		return _no(&"not_ready")
-	var room: int = game.storehouse_room() - game.storehouse_used()
-	if room <= 0:
-		return _no(&"storehouse_full")
-	var n: int = mini(ready.size(), room)
+	var n: int = ready.size()  # (11 Dec: the storehouse has no limit)
 	var got: Dictionary = {}  # (product -> count: the pond's fish can differ, D242)
 	for k: int in n:
 		var product: String = animal_product(game, id, ready[k])
@@ -1772,8 +1769,9 @@ static func storehouse_upgrade_cost(at_level: int) -> Array:
 	return [80 * at_level, 2 + 2 * at_level, 1 + 2 * at_level, 2 + 2 * at_level]
 
 
-func has_room(n: int) -> bool:
-	return game.storehouse_used() + n <= game.storehouse_room()
+## The owner (11 Dec): "the storehouse should have unlimited room": always room (the refusals stay for a later limit).
+func has_room(_n: int) -> bool:
+	return true
 
 
 ## How far an orchard tree has got toward its next fruit (0..1), -1 for an empty plot.

@@ -2106,9 +2106,6 @@ msgstr "Сделать"
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
 
-msgid "Make it bigger"
-msgstr "Расширить"
-
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"
 
@@ -3012,9 +3009,6 @@ msgstr "Места на %d"
 msgid "Room for %d now"
 msgstr "Теперь места на %d"
 
-msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
-msgstr "Место: %d из %d. Дерево, бамбук и камень — с мест сбора на краю фермы (нажмите на них)."
-
 msgid "Rope"
 msgstr "Верёвка"
 
@@ -3707,9 +3701,6 @@ msgstr "Южный луг"
 
 msgid "The stall is cooking"
 msgstr "Лавка готовит"
-
-msgid "The storehouse is bigger: room for %d."
-msgstr "Склад больше: места на %d."
 
 msgid "The storehouse is empty."
 msgstr "Склад пуст."

@@ -2106,9 +2106,6 @@ msgstr "Làm"
 msgid "Make green tea"
 msgstr "Làm trà xanh"
 
-msgid "Make it bigger"
-msgstr "Mở rộng"
-
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"
 
@@ -3012,9 +3009,6 @@ msgstr "Chứa được %d con"
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"
 
-msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
-msgstr "Chỗ chứa: %d / %d. Gỗ, tre và đá lấy ở các chỗ nhặt ven trang trại (bấm vào)."
-
 msgid "Rope"
 msgstr "Dây thừng"
 
@@ -3707,9 +3701,6 @@ msgstr "Đồng cỏ phía nam"
 
 msgid "The stall is cooking"
 msgstr "Quầy đang nấu"
-
-msgid "The storehouse is bigger: room for %d."
-msgstr "Kho đã lớn hơn: chứa được %d."
 
 msgid "The storehouse is empty."
 msgstr "Kho trống."

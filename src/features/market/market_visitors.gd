@@ -670,6 +670,10 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 			v.step = int(v.step) + 1  # (too long a line, or nothing left: they walk on)
 			_start_step(c, v)
 			return
+		if not _dry(queue_spot(slot, line.size())):  # (11 Dec: a line by the shore ends where the water begins)
+			v.step = int(v.step) + 1
+			_start_step(c, v)
+			return
 		line.append(c)
 		queues[String(slot.id)] = line
 		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
@@ -681,9 +685,14 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.face_point = Vector3.INF
 		c.walk(PackedVector3Array([queue_spot(slot, line.size() - 1)]))
 	elif step.has("go"):
+		var to: Vector3 = step.go
+		if not _dry(to) or market.crosses_water(Vector2(c.position.x, c.position.z), Vector2(to.x, to.z)):
+			v.step = int(v.step) + 1  # (11 Dec: never into the water: a spot in it, or a straight way over it, is skipped)
+			_start_step(c, v)
+			return
 		c.stop_action()
 		c.face_point = Vector3.INF
-		c.walk(PackedVector3Array([step.go]))
+		c.walk(PackedVector3Array([to]))
 	elif step.has("act"):
 		c.walk(PackedVector3Array())
 		c.face_point = step.face
@@ -700,6 +709,11 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 			if _spots_taken[key] == c:
 				_spots_taken.erase(key)
 		c.queue_free()
+
+
+## Dry ground (or a bridge or deck) at this spot.
+func _dry(at: Vector3) -> bool:
+	return market.walk_height(at.x, at.z) >= LookDev.WATER_LEVEL + 0.05
 
 
 func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:

@@ -2106,9 +2106,6 @@ msgstr "作る"
 msgid "Make green tea"
 msgstr "緑茶を作る"
 
-msgid "Make it bigger"
-msgstr "広くする"
-
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"
 
@@ -3012,9 +3009,6 @@ msgstr "%d匹まで"
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"
 
-msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
-msgstr "空き：%d / %d。木・竹・石は農園のはずれの採集場所から（クリック）。"
-
 msgid "Rope"
 msgstr "縄"
 
@@ -3707,9 +3701,6 @@ msgstr "南の野原"
 
 msgid "The stall is cooking"
 msgstr "調理中です"
-
-msgid "The storehouse is bigger: room for %d."
-msgstr "蔵が広くなりました：%d個まで。"
 
 msgid "The storehouse is empty."
 msgstr "蔵は空っぽです。"

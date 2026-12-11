@@ -59,22 +59,13 @@ func test_gathering_grows_back() -> void:
 	_teardown()
 
 
-func test_the_storehouse_room() -> void:
+func test_the_storehouse_room() -> void:  # (11 Dec: unlimited)
 	_setup()
 	game.seeds = {"daikon": 1}
-	game.add_item(&"rice", GameState.storehouse_capacity(1) - 1)
+	game.add_item(&"rice", GameState.storehouse_capacity(1) * 5)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	clock.time += 100
-	assert_eq(_ask(&"harvest", {"field": "farm:1"}).error, &"storehouse_full", "no room for 3 more")
-	assert_eq(_ask(&"upgrade_storehouse", {}).error, &"missing_ingredients", "materials needed")
-	var cost: Array = MarketRules.storehouse_upgrade_cost(1)
-	game.add_item(&"rice", -50)
-	game.add_item(&"wood", int(cost[1]))
-	game.add_item(&"bamboo", int(cost[2]))
-	game.add_item(&"stone", int(cost[3]))
-	var r: BackendResult = _ask(&"upgrade_storehouse", {})
-	assert_true(r.accepted and game.storehouse_level == 2 and game.count(&"wood") == 0, "bigger, the materials used")
-	assert_true(_ask(&"harvest", {"field": "farm:1"}).accepted, "room now")
+	assert_true(_ask(&"harvest", {"field": "farm:1"}).accepted, "always room")
 	_teardown()
 
 

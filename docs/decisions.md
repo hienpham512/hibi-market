@@ -3765,3 +3765,13 @@ The owner (11 Dec, with a picture of the farm tool bar: "this needs to be remove
   fits, red not, pale gold for the path cells in front); the farm's solid ring became a soft rounded patch.
 - **Sale boards** (the farm's 売地 boards, the market's land boards) are hovered and clicked by the board's own model,
   not the ground round it.
+
+## D263 — An unlimited storehouse; no one in the water at the market (11 Dec 2026)
+- **Storehouse** (the owner: "should have unlimited storehouse slots"): always room (`MarketRules.has_room` is true;
+  an animal pen gives everything ready). Its window has no count and no "Make it bigger" tab (the upgrade rule stays,
+  unused). This also fixes the owner's "the sickle shows on a ripe plot but it won't harvest": the harvest was refused
+  for a full storehouse.
+- **No one in the water** (the owner: "the NPCs still walk under the water at the market"; `tools/smoke/water_probe.gd`
+  runs the market fast and lists anyone standing where the ground is under water: about 40 before, 0 after). Shop
+  lines by the shore end where the water begins; a visitor's step to a spot in the water, or straight over it, is
+  skipped; townsfolk never start beside a path in the water nor sit on a bench at the water's edge.

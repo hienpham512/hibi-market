@@ -2106,9 +2106,6 @@ msgstr "만들기"
 msgid "Make green tea"
 msgstr "녹차 만들기"
 
-msgid "Make it bigger"
-msgstr "넓히기"
-
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
 
@@ -3012,9 +3009,6 @@ msgstr "%d마리까지"
 msgid "Room for %d now"
 msgstr "이제 %d마리까지 들어가요"
 
-msgid "Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them)."
-msgstr "공간: %d / %d. 나무·대나무·돌은 농장 가장자리 채집 장소에서 (클릭)."
-
 msgid "Rope"
 msgstr "밧줄"
 
@@ -3707,9 +3701,6 @@ msgstr "남쪽 초원"
 
 msgid "The stall is cooking"
 msgstr "요리 중이에요"
-
-msgid "The storehouse is bigger: room for %d."
-msgstr "창고가 넓어졌어요: %d개까지."
 
 msgid "The storehouse is empty."
 msgstr "창고가 비었어요."

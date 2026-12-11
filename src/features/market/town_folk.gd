@@ -141,7 +141,7 @@ func _spawn(id: StringName, night: bool, loaded: CastCharacterData = null) -> vo
 	c.shadow_size = 0.42 * data.height_m
 	c.shown = MarketCharacter.Shown.NIGHT if night else MarketCharacter.Shown.DAY
 	var p: Vector2 = points[at]
-	c.position = Vector3(p.x + rng.randf_range(-0.4, 0.4), 0, p.y + rng.randf_range(-0.4, 0.4))
+	c.position = _beside(p, rng.randf_range(-0.4, 0.4))  # (11 Dec: never started in the water)
 	market.add_child(c)
 	if not data.effects.is_empty():
 		c.add_child(SpiritEffects.from_data(data))
@@ -197,8 +197,8 @@ func _sit_down(c: MarketCharacter, f: Dictionary) -> bool:
 	var taken: Dictionary = market.visitors._benches_taken
 	var best: PlacePiece = null
 	for bench: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
-		if taken.has(bench) or bench.removed:
-			continue
+		if taken.has(bench) or bench.removed or market.walk_height(bench.position.x, bench.position.z) < LookDev.WATER_LEVEL + 0.05:
+			continue  # (11 Dec: a bench at the water's edge is not sat on: they'd stand in the water)
 		var d: float = Vector2(bench.position.x - c.position.x, bench.position.z - c.position.z).length()
 		if d < BENCH_REACH and (best == null or d < Vector2(best.position.x - c.position.x, best.position.z - c.position.z).length()):
 			best = bench

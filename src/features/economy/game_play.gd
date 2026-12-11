@@ -2902,10 +2902,9 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 
 func open_storehouse() -> void:
 	var w := CatalogWindow.new()
-	w.title = tr("Storehouse")
-	w.title = tr("Storehouse") + "  %d/%d" % [game.storehouse_used(), game.storehouse_room()]
+	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
-		["category_decor", tr("Decorations"), _storehouse_decor], ["wood", tr("Make it bigger"), _storehouse_upgrade]]
+		["category_decor", tr("Decorations"), _storehouse_decor]]
 	open_window(w)
 
 
@@ -4743,31 +4742,6 @@ func _buy_sapling(t: TreeData) -> void:
 	close_window()
 	hold("sapling:" + String(t.id))
 	hud.toast(tr("A %s sapling in hand: click open grass to plant it.") % tr(t.display_name))
-
-
-func _storehouse_upgrade(w: CatalogWindow) -> void:
-	var cost: Array = MarketRules.storehouse_upgrade_cost(game.storehouse_level)
-	var ok: bool = game.coins >= int(cost[0])
-	var need: PackedStringArray = []
-	for i: int in 3:
-		var id: String = MarketRules.GATHER_MATERIALS[i]
-		var have: int = game.count(StringName(id))
-		ok = ok and have >= int(cost[i + 1])
-		var item: ItemData = game.items.get(StringName(id)) as ItemData
-		w.card(id, tr(item.display_name), "%d/%d" % [have, int(cost[i + 1])], true, func() -> void: pass,
-			Color("8fd694") if have >= int(cost[i + 1]) else Color("ff8a6a"))
-	w.card("storehouse", tr("Make it bigger"), Money.t("%d銭 → %d") % [int(cost[0]), GameState.storehouse_capacity(game.storehouse_level + 1)], ok,
-		func() -> void: _upgrade_storehouse())
-	w.note(tr("Room: %d of %d. Wood, bamboo and stone come from the gathering spots at the farm's edge (click them).") % [
-		game.storehouse_used(), game.storehouse_room()])
-
-
-func _upgrade_storehouse() -> void:
-	var r: BackendResult = await ask(&"upgrade_storehouse", {})
-	if r.accepted:
-		_sound(&"chime")
-		close_window()
-		hud.toast(tr("The storehouse is bigger: room for %d.") % int(r.data.capacity))
 
 
 # --- staff at work (game-flow.md v3 section 4; D90) -------------------------------------------------------------------
