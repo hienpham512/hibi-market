@@ -4297,3 +4297,12 @@ tiles (paths, paving) still clear their cell. Pictures `grass_base` (a stall at 
 - #13: a chapter finishes by itself once all its goals are claimed (as before), so a chapter whose steps are already
   done is rewarded straight away too.
 - Test: no coop → not met; a coop standing (never recorded) → met.
+
+## D312 — Polish-02 #45: every item icon shows its name (11 Dec 2026)
+Done once in the shared widget: `Icons.amount` with an item's id now draws an item tile (`Icons.item_tile`): the
+picture, its amount tucked on the picture's bottom-right corner (×3, 2/5, in the colour it had), and the item's name
+under it in the player's language (8 pt, centred, wrapping to two lines at most, never wider than the tile, an ellipsis
+past that). Ingredients, orders, wishes, rewards in bubbles, pens, stalls, ships… all get it. Currencies and symbols
+(coin, kokorozuke, clock, star) stay pictures only (polish-01 #41). Names come from the items' and farm items' data
+(`Icons.item_names`, filled when the data loads). Item cards in catalogue windows already carry their names.
+Test: every item's tile has a visible, wrapping name and a corner amount; a coin has no name. Picture `workshop`.

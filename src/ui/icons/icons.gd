@@ -8,6 +8,16 @@ extends RefCounted
 ## Level 2, the full art (D76): the painted renders, 256 px (assets/ui/art/items, tools/capture_icons.sh).
 const FOLDER: String = "res://assets/ui/art/items/"
 static var _cache: Dictionary = {}
+## Polish-02 #45: item id -> its name (untranslated; tr() when shown), filled when the game's data loads.
+static var item_names: Dictionary = {}
+## The name under an item icon: this size, two lines at most, the tile this many times the icon wide.
+const NAME_SIZE: int = 8
+const NAME_WIDTH: float = 1.7
+
+
+## The item's name in the player's language ("" when the id is not an item: currencies, tools, symbols).
+static func name_of(id: String) -> String:
+	return TranslationServer.translate(String(item_names[id])) if item_names.has(id) else ""
 
 
 static func get_icon(id: String) -> Texture2D:
@@ -153,6 +163,8 @@ static func badge_label(text: String, colour: Color = UiStyle.TEXT) -> Control:
 
 ## An icon and a number side by side (a counter, an ingredient: "[icon] 3/5").
 static func amount(id: String, text: String, size: float = 22.0, colour: Color = UiStyle.TEXT, art: bool = false) -> HBoxContainer:
+	if not name_of(id).is_empty():
+		return item_tile(id, text, size, colour)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -172,6 +184,57 @@ static func amount(id: String, text: String, size: float = 22.0, colour: Color =
 	var l: Label = UiStyle.label(text, 10, colour)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(l)
+	return row
+
+
+## Polish-02 #45: an item as a tile: its picture, the amount tucked on its corner (×3, 2/5), its name under it in the
+## player's language, wrapping to two lines and never wider than the tile. Every item icon of the game goes through
+## here (orders, ingredients, recipes, rewards, storehouse, stalls, notes, tasks, ships, land and pens).
+static func item_tile(id: String, text: String, size: float = 36.0, colour: Color = UiStyle.TEXT) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "ItemTile"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 1)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(size, size)
+	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(holder)
+	var tex: Texture2D = get_icon(id)
+	if tex == null:
+		tex = line_texture(id)
+	if tex != null:
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(pic)
+	if not text.is_empty():  # (the amount on the picture's corner)
+		var badge := badge_label(text, colour)
+		badge.name = "Amount"
+		holder.add_child(badge)
+		badge.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)  # (tucked on the corner, over the picture's edge)
+		badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		badge.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		badge.offset_left = 0
+		badge.offset_top = 0
+		badge.offset_right = size * 0.22
+		badge.offset_bottom = 2
+	var label: Label = UiStyle.label(name_of(id), NAME_SIZE, UiStyle.TEXT)
+	label.name = "ItemName"
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.max_lines_visible = 2
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.custom_minimum_size = Vector2(maxf(size * NAME_WIDTH, 52.0), 0)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(label)
 	return row
 
 

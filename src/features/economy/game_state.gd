@@ -179,6 +179,10 @@ func load_data() -> void:
 		var sd := load(STAFF.path_join(file)) as StaffData
 		if sd != null:
 			staff_types[sd.id] = sd
+	for id: Variant in items:  # (polish-02 #45: every item icon shows its name: the names the icons use)
+		Icons.item_names[String(id)] = (items[id] as ItemData).display_name
+	for id: Variant in farm_item_types:
+		Icons.item_names[String(id)] = (farm_item_types[id] as FarmItemData).display_name
 
 
 func _process(delta: float) -> void:
