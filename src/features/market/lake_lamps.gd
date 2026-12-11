@@ -26,7 +26,7 @@ func build() -> void:
 	for y: int in MarketGrid.SIZE.y:
 		for x: int in MarketGrid.SIZE.x:
 			var cell := Vector2i(x, y)
-			if grid.kind(cell) != "land" or grid.object_at.has(cell) or grid.ground_at.has(cell):
+			if grid.kind(cell) != "land" or grid.taken(cell):
 				continue
 			var c: Vector2 = grid.center(cell)
 			if not LAKE_BOX.has_point(c) or not _by_water(grid, cell):

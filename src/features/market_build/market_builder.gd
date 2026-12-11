@@ -641,7 +641,7 @@ func _click() -> void:
 		_painting = selected.ground
 		_try_place(true)
 	else:  # (pick up what is there)
-		var uid: String = m.world.uid_at(m.world.grid.cell_of(point))
+		var uid: String = m.world.grid.uid_at_point(point)
 		if uid.is_empty():
 			return
 		var p: Dictionary = m.world.grid.pieces.get(uid, {})
@@ -701,6 +701,10 @@ func _clear_ghost() -> void:
 	_reason_box.visible = false
 
 
+## D297: the quarter of the cell the held small piece takes (-1: a whole cell).
+var _q: int = -1
+
+
 func _update_ghost() -> void:
 	var d: BuildPieceData = _held_data()
 	if d == null or _ghost_cells == null:
@@ -712,7 +716,8 @@ func _update_ghost() -> void:
 		return
 	var s: Vector2i = d.turned_size(turn)
 	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	var spot: Dictionary = m.world.grid.place_check(d, at, turn, moving)  # (polish-01 item 39: or on a host's surface)
+	_q = m.world.grid.free_quarter(d, at, turn, moving, m.world.grid.quarter_of(point))  # (D297: small things, a quarter)
+	var spot: Dictionary = m.world.grid.place_check(d, at, turn, moving, _q)  # (polish-01 item 39: or on a host's surface)
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
@@ -720,7 +725,8 @@ func _update_ghost() -> void:
 			route = m.world.grid.route_to_road(d, at, turn, 24, moving)
 		why = &""
 	_cell = at
-	var center: Vector3 = m.world.grid.piece_center(d, at, turn)
+	var host_here: bool = not String(spot.get("host", "")).is_empty()
+	var center: Vector3 = m.world.grid.piece_center(d, at, turn, -1 if host_here else _q)
 	center.y = m.world._floor_height(d, center)
 	var host: String = String(spot.get("host", ""))
 	if not host.is_empty():  # (it snaps onto the host's surface, and the host glows: green, it fits there)
@@ -730,7 +736,8 @@ func _update_ghost() -> void:
 		_ghost.position = center
 		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn) - fine
 		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
-	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []))
+	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []),
+		-1 if host_here else _q)
 	_reason_box.visible = why != &""
 	if why != &"":
 		var r: Array = REASONS.get(why, ["close", String(why)])
@@ -763,12 +770,12 @@ func _held_data() -> BuildPieceData:
 
 
 ## The footprint's cells on the ground (green or red) and its front cells (a soft gold) where a path must be.
-func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array) -> void:
+func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array, q: int = -1) -> void:
 	var mesh := ImmediateMesh.new()
 	var m: MarketBase = market()
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for c: Vector2i in cells:
-		_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12)
+		_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12, q)
 	for c: Variant in front:
 		_quad(mesh, m, c, Footprint.FRONT, 0.3)
 	mesh.surface_end()
@@ -776,13 +783,18 @@ func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array) -> void:
 	_ghost_cells.material_override = _vertex_material()
 
 
-static func _quad(mesh: ImmediateMesh, m: MarketBase, c: Vector2i, col: Color, inset: float) -> void:
+static func _quad(mesh: ImmediateMesh, m: MarketBase, c: Vector2i, col: Color, inset: float, q: int = -1) -> void:
 	var p: Vector2 = MarketGrid.ORIGIN + Vector2(c) * MarketGrid.CELL
 	var h: float = maxf(m.terrain.height(p.x + 1.0, p.y + 1.0), LookDev.WATER_LEVEL) + 0.2 if m.terrain != null else 0.2  # (above the thickest tiles)
+	var side: float = MarketGrid.CELL
+	if q >= 0:  # (D297: a small thing's quarter of the cell)
+		side = MarketGrid.CELL / 2.0
+		p += Vector2(side if q % 2 == 1 else 0.0, side if q >= 2 else 0.0)
+		inset *= 0.5
 	var a := Vector3(p.x + inset, h, p.y + inset)
-	var b := Vector3(p.x + MarketGrid.CELL - inset, h, p.y + inset)
-	var cc := Vector3(p.x + MarketGrid.CELL - inset, h, p.y + MarketGrid.CELL - inset)
-	var d := Vector3(p.x + inset, h, p.y + MarketGrid.CELL - inset)
+	var b := Vector3(p.x + side - inset, h, p.y + inset)
+	var cc := Vector3(p.x + side - inset, h, p.y + side - inset)
+	var d := Vector3(p.x + inset, h, p.y + side - inset)
 	for v: Vector3 in [a, b, cc, a, cc, d]:
 		mesh.surface_set_color(col)
 		mesh.surface_add_vertex(v)
@@ -813,15 +825,16 @@ func _try_place(from_click: bool) -> void:
 		return
 	var s: Vector2i = selected.turned_size(turn)
 	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	if not from_click and m.world.grid.place_check(selected, at, turn).why != &"":
+	var q: int = m.world.grid.free_quarter(selected, at, turn, "", m.world.grid.quarter_of(point))
+	if not from_click and m.world.grid.place_check(selected, at, turn, "", q).why != &"":
 		return  # (painting paths: silently skip cells that can't take one)
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
-		"blueprint": blueprint})
+		"blueprint": blueprint, "q": q})
 	if r.accepted:
 		await _keep_fine(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
-		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint})
+		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "q": q})
 		_redo.clear()
 		_after_change()
 		play._sound(&"knock")
@@ -838,10 +851,11 @@ func _drop() -> void:
 		return
 	var from := Vector2i(p.at)
 	var from_turn: int = int(p.turn)
-	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn})
+	var from_q: int = int(p.get("q", -1))
+	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q})
 	if r.accepted:
 		await _keep_fine(uid)
-		_undo.append({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "to": _cell, "turn": turn})
+		_undo.append({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "from_q": from_q, "to": _cell, "turn": turn, "q": _q})
 		_redo.clear()
 		play._sound(&"knock")
 	moving = ""
@@ -868,13 +882,14 @@ func _store_hovered() -> void:
 		var point: Vector3 = m.ground_point(_mouse)
 		if point == Vector3.INF:
 			return
-		uid = m.world.uid_at(m.world.grid.cell_of(point))
+		uid = m.world.grid.uid_at_point(point)
 	if uid.is_empty():
 		return
 	var p: Dictionary = m.world.grid.pieces.get(uid, {})
 	var r: BackendResult = await play.ask(&"store_piece", {"uid": uid})
 	if r.accepted:
-		_undo.append({"do": "store", "id": String((p.data as BuildPieceData).id), "x": p.at.x, "z": p.at.y, "turn": int(p.turn), "bp": bool(p.bp)})
+		_undo.append({"do": "store", "id": String((p.data as BuildPieceData).id), "x": p.at.x, "z": p.at.y, "turn": int(p.turn), "bp": bool(p.bp),
+			"q": int(p.get("q", -1))})
 		_redo.clear()
 		moving = ""
 		_clear_ghost()
@@ -892,7 +907,7 @@ func _sell_hovered() -> void:
 		var point: Vector3 = m.ground_point(_mouse)
 		if point == Vector3.INF:
 			return
-		uid = m.world.uid_at(m.world.grid.cell_of(point))
+		uid = m.world.grid.uid_at_point(point)
 	if uid.is_empty():
 		hud.toast(tr("Point at a piece first, then Sell for half."))
 		return
@@ -941,9 +956,9 @@ func undo() -> void:
 		"place":
 			ok = (await play.ask(&"undo_place", {"uid": a.uid})).accepted
 		"move":
-			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.from.x, "z": a.from.y, "turn": a.from_turn})).accepted
+			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.from.x, "z": a.from.y, "turn": a.from_turn, "q": int(a.get("from_q", -1))})).accepted
 		"store":
-			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp})
+			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1))})
 			ok = r.accepted
 			if ok:
 				a.uid = String(r.data.uid)
@@ -959,12 +974,12 @@ func redo() -> void:
 	var ok: bool = false
 	match String(a.do):
 		"place":
-			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp})
+			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1))})
 			ok = r.accepted
 			if ok:
 				a.uid = String(r.data.uid)
 		"move":
-			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.to.x, "z": a.to.y, "turn": a.turn})).accepted
+			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.to.x, "z": a.to.y, "turn": a.turn, "q": int(a.get("q", -1))})).accepted
 		"store":
 			ok = (await play.ask(&"store_piece", {"uid": a.get("uid", "")})).accepted
 	if ok:
@@ -999,7 +1014,8 @@ func _finish_copy(a: Vector2i, b: Vector2i) -> void:
 		for c: Vector2i in d.footprint(p.at, p.turn):
 			inside = inside and c.x >= lo.x and c.y >= lo.y and c.x <= hi.x and c.y <= hi.y
 		if inside:
-			clipboard.append({"id": String(d.id), "dx": (p.at as Vector2i).x - lo.x, "dz": (p.at as Vector2i).y - lo.y, "turn": int(p.turn)})
+			clipboard.append({"id": String(d.id), "dx": (p.at as Vector2i).x - lo.x, "dz": (p.at as Vector2i).y - lo.y, "turn": int(p.turn),
+				"q": int(p.get("q", -1))})
 	copying = false
 	_clear_ghost()
 	hud.toast(tr("%d pieces copied: V to paste") % clipboard.size())
@@ -1034,9 +1050,10 @@ func _update_group_ghost() -> void:
 		for e: Dictionary in clipboard:
 			var d: BuildPieceData = MarketGrid.piece_data(StringName(e.id))
 			var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
-			var ok: bool = m.world.grid.check(d, at, int(e.turn)) in [&"", &"no_path"]
+			var eq: int = int(e.get("q", -1)) if d.is_small() else -1
+			var ok: bool = m.world.grid.check(d, at, int(e.turn), "", eq) in [&"", &"no_path"]
 			for c: Vector2i in d.footprint(at, int(e.turn)):
-				_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12)
+				_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12, eq)
 	mesh.surface_end()
 	_ghost_cells.mesh = mesh
 	_ghost_cells.material_override = _vertex_material()
@@ -1057,10 +1074,11 @@ func _paste_here() -> void:
 	for e: Dictionary in order:
 		var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
 		var r: BackendResult = await Backend.submit(BackendRequest.new(&"place_piece", {"id": e.id, "x": at.x, "z": at.y,
-			"turn": int(e.turn), "blueprint": blueprint}))
+			"turn": int(e.turn), "blueprint": blueprint, "q": int(e.get("q", -1))}))
 		if r.accepted:
 			placed += 1
-			_undo.append({"do": "place", "uid": String(r.data.uid), "id": e.id, "x": at.x, "z": at.y, "turn": int(e.turn), "bp": blueprint})
+			_undo.append({"do": "place", "uid": String(r.data.uid), "id": e.id, "x": at.x, "z": at.y, "turn": int(e.turn), "bp": blueprint,
+				"q": int(e.get("q", -1))})
 	_redo.clear()
 	_after_change()
 	play._sound(&"knock")

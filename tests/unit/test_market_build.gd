@@ -35,7 +35,7 @@ func _free_land(grid: MarketGrid, w: int, d: int) -> Vector2i:
 			for yy: int in d + 1:
 				for xx: int in w:
 					var c := Vector2i(x + xx, y + yy)
-					ok = ok and grid.kind(c) == "land" and grid.owned_cell(c) and not grid.object_at.has(c) and not grid.ground_at.has(c)
+					ok = ok and grid.kind(c) == "land" and grid.owned_cell(c) and not grid.taken(c)
 			if ok:
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)

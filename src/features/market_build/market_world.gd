@@ -84,6 +84,7 @@ func rebuild_all() -> void:
 	grid.ground_at.clear()
 	grid.object_at.clear()
 	grid.on_at.clear()
+	grid.quarter_at.clear()
 	grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		_spawn(p)
@@ -100,7 +101,7 @@ func sync() -> void:
 		var have: Dictionary = grid.pieces.get(uid, {})
 		var want: Variant = wanted.get(uid)
 		if want == null or have.is_empty() or Vector2i(int(want.x), int(want.z)) != have.at or int(want.turn) != int(have.turn) \
-				or bool(want.get("bp", false)) != bool(have.bp):
+				or bool(want.get("bp", false)) != bool(have.bp) or int(want.get("q", -1)) != int(have.get("q", -1)):
 			_despawn(uid)
 	for uid: String in wanted:
 		if not nodes.has(uid):
@@ -118,8 +119,8 @@ func _spawn(p: Dictionary) -> void:
 	var bp: bool = bool(p.get("bp", false))
 	var host: String = String(p.get("on", ""))
 	var surface: String = String(p.get("surface", ""))
-	grid.add(uid, d, at, turn, bp, host, surface)
-	var center: Vector3 = grid.piece_center(d, at, turn)
+	grid.add(uid, d, at, turn, bp, host, surface, int(p.get("q", -1)))
+	var center: Vector3 = grid.piece_center(d, at, turn, int(grid.pieces[uid].q))
 	center.y = _floor_height(d, center)
 	if not host.is_empty():  # (polish-01 item 39: on its host's surface)
 		center = _on_surface(host, surface, center)
@@ -338,7 +339,7 @@ func _hide_grass() -> void:
 	if _grass == null:
 		return
 	var covered: Dictionary = {}
-	for layer: Dictionary in [grid.ground_at, grid.object_at]:
+	for layer: Dictionary in [grid.ground_at, grid.object_at, grid.quarter_at]:
 		for c: Vector2i in layer:
 			covered[c] = true
 	for i: Variant in _grass_saved.keys():  # (grass back where nothing stands now)
@@ -519,4 +520,4 @@ func _seed_near(id: String, near: Vector2i, radius: int) -> bool:
 
 ## The uid standing on a cell (objects first, then the ground tile), "" if none.
 func uid_at(cell: Vector2i) -> String:
-	return String(grid.object_at.get(cell, grid.ground_at.get(cell, "")))
+	return grid.uid_at_point(Vector3(grid.center(cell).x, 0.0, grid.center(cell).y))

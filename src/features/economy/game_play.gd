@@ -6071,6 +6071,43 @@ func overnight_shot(name: String) -> void:
 									m.camera.target_position = m.world.grid.piece_center(MarketGrid.piece_data(&"decor_koi_pond_a"), at, 0)
 									m.camera.target_zoom = 0.05
 									return)
+		"quarters":  # (D297: four small things on one market cell)
+			places.switch_to(&"market")
+			game.coins = 5000
+			game.level = 20
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				if m.has_method("set_hour"):
+					m.set_hour(11.0)
+				var grid: MarketGrid = game.rules.market_grid()
+				var centre: Vector2i = grid.cell_of(m.camera.target_position)
+				var pot: BuildPieceData = MarketGrid.piece_data(&"decor_pot_plant_a")
+				for r: int in 14:
+					for dy: int in range(-r, r + 1):
+						for dx: int in range(-r, r + 1):
+							var at: Vector2i = centre + Vector2i(dx, dy)
+							var nxt := at + Vector2i(1, 0)
+							var open_round: bool = true
+							for oy: int in range(-2, 3):
+								for ox: int in range(-2, 4):
+									open_round = open_round and not grid.taken(at + Vector2i(ox, oy))
+							if open_round and grid.check(pot, at, 0, "", 0) == &"" and grid.check(pot, nxt, 0, "", 0) == &"":
+								for q: int in 4:
+									await ask(&"place_piece", {"id": ["decor_pot_plant_a", "decor_lantern_post", "decor_pot_plant_b", "decor_stone_lantern_small_a"][q],
+										"x": at.x, "z": at.y, "turn": 0, "q": q, "confirmed": true})
+								m.world.sync()
+								m.camera.target_position = m.world.grid.piece_center(pot, at, 0) + Vector3(1.0, 0, 0)
+								m.camera.target_zoom = 0.07
+								builder.toggle()
+								builder.close_catalogue()
+								builder.selected = MarketGrid.piece_data(&"decor_bench_wood")
+								builder._make_ghost(builder.selected, false)
+								await get_tree().create_timer(0.6).timeout
+								var spot: Vector2 = grid.quarter_center(nxt, 1)
+								var screen: Vector2 = m.camera.camera.unproject_position(Vector3(spot.x, 0.2, spot.y)) if m.camera.camera != null else Vector2.ZERO
+								get_viewport().warp_mouse(screen)
+								builder._mouse = screen
+								return)
 		"pen":
 			places.switch_to(&"farm")
 			game.farm_built["chicken_coop"] = true

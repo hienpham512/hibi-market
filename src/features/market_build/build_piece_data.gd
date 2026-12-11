@@ -49,6 +49,13 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 
 
 ## The footprint's cells for a turn (0..3, 90° steps), with `at` its first corner.
+## The owner (11 Dec: "the footprint is too large: the player can place very few things"): a small decoration (one
+## cell, not a host, not a floor or path) takes a quarter of a cell, so four fit on one (MarketGrid.quarter_at).
+func is_small() -> bool:
+	return category == Category.DECORATION and size == Vector2i.ONE and surfaces.is_empty() and not ground and not walkable \
+		and not fixed and not on_water
+
+
 func footprint(at: Vector2i, turn: int) -> Array[Vector2i]:
 	var s: Vector2i = size if turn % 2 == 0 else Vector2i(size.y, size.x)
 	var out: Array[Vector2i] = []

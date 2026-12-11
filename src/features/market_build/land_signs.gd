@@ -101,7 +101,7 @@ func _spot(id: String) -> Vector3:
 			var w := Vector3(p.x, 0, p.y)
 			if grid != null:
 				var c: Vector2i = grid.cell_of(w)
-				if grid.kind(c) != "land" or grid.object_at.has(c) or grid.ground_at.has(c):
+				if grid.kind(c) != "land" or grid.taken(c):
 					continue
 			var h: float = market.terrain.height(p.x, p.y) if market.terrain != null else 0.0
 			if h < LookDev.WATER_LEVEL + 0.15:

@@ -1387,12 +1387,13 @@ func market_grid() -> MarketGrid:
 	_grid.ground_at.clear()
 	_grid.object_at.clear()
 	_grid.on_at.clear()
+	_grid.quarter_at.clear()
 	_grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 		if d != null:
 			_grid.add(String(p.uid), d, Vector2i(int(p.x), int(p.z)), int(p.turn), bool(p.get("bp", false)),
-				String(p.get("on", "")), String(p.get("surface", "")))
+				String(p.get("on", "")), String(p.get("surface", "")), int(p.get("q", -1)))
 	return _grid
 
 
@@ -1452,7 +1453,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var blueprint: bool = bool(r.payload.get("blueprint", false))
 	var grid: MarketGrid = market_grid()
-	var spot: Dictionary = grid.place_check(d, at, turn)  # (polish-01 item 39: or sitting on a host)
+	var q: int = grid.free_quarter(d, at, turn, "", clampi(int(r.payload.get("q", -1)), -1, 3))  # (D297: a quarter of the cell)
+	var spot: Dictionary = grid.place_check(d, at, turn, "", q)  # (polish-01 item 39: or sitting on a host)
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
@@ -1478,6 +1480,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	if not String(spot.get("host", "")).is_empty():
 		entry["on"] = String(spot.host)
 		entry["surface"] = String(spot.surface)
+	elif q >= 0:
+		entry["q"] = q
 	game.market_pieces.append(entry)
 	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
@@ -1527,7 +1531,8 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var grid: MarketGrid = market_grid()
-	var spot: Dictionary = grid.place_check(d, at, turn, String(p.uid))  # (polish-01 item 39)
+	var q: int = grid.free_quarter(d, at, turn, String(p.uid), clampi(int(r.payload.get("q", -1)), -1, 3))
+	var spot: Dictionary = grid.place_check(d, at, turn, String(p.uid), q)  # (polish-01 item 39)
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
@@ -1542,9 +1547,12 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	p.turn = turn
 	p.erase("on")
 	p.erase("surface")
+	p.erase("q")
 	if not String(spot.get("host", "")).is_empty():
 		p["on"] = String(spot.host)
 		p["surface"] = String(spot.surface)
+	elif q >= 0:
+		p["q"] = q
 	_carry_riders(String(p.uid), d, from, from_turn, at, turn)
 	var out := _ok()
 	out.data = {"path": _lay_path(route, String(p.uid))}

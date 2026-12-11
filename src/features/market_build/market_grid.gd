@@ -30,6 +30,9 @@ var pieces: Dictionary = {}                   # uid -> {data: BuildPieceData, at
 var ground_at: Dictionary = {}                # cell -> uid (ground tiles)
 var object_at: Dictionary = {}                # cell -> uid (everything else)
 var on_at: Dictionary = {}                    # cell -> [uids] pieces sitting on a host there (polish-01 item 39)
+## Small decorations in quarters of a cell (BuildPieceData.is_small, D297): cell -> [4 uids, "" where free]; quarter q:
+## 0 north-west, 1 north-east, 2 south-west, 3 south-east.
+var quarter_at: Dictionary = {}
 ## Polish-01 item 39: a host's surfaces, the first that suits a piece wins (a lantern on a bridge sits on its deck).
 const SURFACE_ORDER: Array[String] = ["deck", "rail", "counter", "fence_top", "rim", "wall", "water"]
 static var _data_cache: Dictionary = {}
@@ -97,8 +100,64 @@ func center(cell: Vector2i) -> Vector2:
 	return ORIGIN + (Vector2(cell) + Vector2(0.5, 0.5)) * CELL
 
 
-## The world position of a piece's middle (its footprint's centre), at ground level.
-func piece_center(d: BuildPieceData, at: Vector2i, turn: int) -> Vector3:
+## Which quarter of its cell a world point is in (0 NW, 1 NE, 2 SW, 3 SE).
+func quarter_of(world: Vector3) -> int:
+	var f: Vector2 = (Vector2(world.x, world.z) - ORIGIN) / CELL
+	return (1 if f.x - floorf(f.x) >= 0.5 else 0) + (2 if f.y - floorf(f.y) >= 0.5 else 0)
+
+
+## A quarter's centre (world x, z).
+func quarter_center(cell: Vector2i, q: int) -> Vector2:
+	return center(cell) + Vector2(-0.25 if q % 2 == 0 else 0.25, -0.25 if q < 2 else 0.25) * CELL
+
+
+## A small piece's quarter in the cell: `prefer` if it is free there, else the first free one (-1: none, or not small).
+func free_quarter(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", prefer: int = -1) -> int:
+	if not d.is_small():
+		return -1
+	var order: Array = [prefer] if prefer >= 0 else []
+	for q: int in 4:
+		if q != prefer:
+			order.append(q)
+	for q: int in order:
+		if check(d, at, turn, ignore_uid, q) in [&"", &"no_path"]:
+			return q
+	return prefer if prefer >= 0 else 0  # (none free: the preferred one, so the reason shows)
+
+
+## Whether anything stands on the cell (an object, a ground tile, or small things in its quarters).
+func taken(cell: Vector2i) -> bool:
+	return object_at.has(cell) or ground_at.has(cell) or _quarters_used(cell, "")
+
+
+func _quarters_used(cell: Vector2i, ignore_uid: String) -> bool:
+	for u: Variant in quarter_at.get(cell, []):
+		if not String(u).is_empty() and String(u) != ignore_uid:
+			return true
+	return false
+
+
+## The uid at a world point: an object, else the small thing in that quarter (else in any quarter), else the ground.
+func uid_at_point(world: Vector3) -> String:
+	var c: Vector2i = cell_of(world)
+	if object_at.has(c):
+		return String(object_at[c])
+	var qs: Array = quarter_at.get(c, [])
+	if not qs.is_empty():
+		var mine: String = String(qs[quarter_of(world)])
+		if not mine.is_empty():
+			return mine
+		for u: Variant in qs:
+			if not String(u).is_empty():
+				return String(u)
+	return String(ground_at.get(c, ""))
+
+
+## The world position of a piece's middle (its footprint's centre), at ground level; a small piece's quarter's centre.
+func piece_center(d: BuildPieceData, at: Vector2i, turn: int, q: int = -1) -> Vector3:
+	if q >= 0:
+		var qc: Vector2 = quarter_center(at, q)
+		return Vector3(qc.x, 0.0, qc.y)
 	var s: Vector2i = d.turned_size(turn)
 	var c: Vector2 = ORIGIN + (Vector2(at) + Vector2(s) * 0.5) * CELL
 	return Vector3(c.x, 0.0, c.y)
@@ -121,8 +180,15 @@ func plot_at(world: Vector3) -> String:
 
 # --- the pieces on the grid ----------------------------------------------------------------------------------------
 
-func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false, on: String = "", surface: String = "") -> void:
-	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp, "on": on, "surface": surface}
+func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false, on: String = "", surface: String = "",
+		q: int = -1) -> void:
+	q = q if on.is_empty() and d.is_small() and q >= 0 and q < 4 else -1
+	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp, "on": on, "surface": surface, "q": q}
+	if q >= 0:  # (a quarter of its cell, D297)
+		var qs: Array = quarter_at.get(at, ["", "", "", ""])
+		qs[q] = uid
+		quarter_at[at] = qs
+		return
 	if not on.is_empty():  # (sitting on a host: its own layer, the host keeps its cells)
 		for c: Vector2i in d.footprint(at, turn):
 			var list: Array = on_at.get(c, [])
@@ -144,6 +210,14 @@ func remove(uid: String) -> void:
 			(on_at.get(c, []) as Array).erase(uid)
 		pieces.erase(uid)
 		return
+	if int(p.get("q", -1)) >= 0:
+		var qs: Array = quarter_at.get(p.at, [])
+		if int(p.q) < qs.size() and String(qs[int(p.q)]) == uid:
+			qs[int(p.q)] = ""
+		if qs.all(func(u: Variant) -> bool: return String(u).is_empty()):
+			quarter_at.erase(p.at)
+		pieces.erase(uid)
+		return
 	var layer: Dictionary = ground_at if d.ground else object_at
 	for c: Vector2i in d.footprint(p.at, p.turn):
 		if layer.get(c, "") == uid:
@@ -153,6 +227,8 @@ func remove(uid: String) -> void:
 
 ## Is the cell one people walk on (a path tile, a boardwalk, a pier, a bridge, the gate)? Blueprints don't count.
 func walkable(cell: Vector2i) -> bool:
+	if _quarters_used(cell, ""):
+		return false
 	for layer: Dictionary in [object_at, ground_at]:
 		if layer.has(cell):
 			var p: Dictionary = pieces[layer[cell]]
@@ -165,8 +241,9 @@ func walkable(cell: Vector2i) -> bool:
 
 ## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
 ## occupied, blocks_path, no_path, bridge_ends, needs_land_nearby.
-func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> StringName:
+func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> StringName:
 	var cells: Array[Vector2i] = d.footprint(at, turn)
+	q = q if d.is_small() else -1
 	for c: Vector2i in cells:
 		if not inside(c):
 			return &"outside_map"
@@ -195,9 +272,15 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") 
 				if k == "slope":
 					return &"on_slope"
 				return &"not_on_water" if d.on_water and d.category == BuildPieceData.Category.BOAT else &"wrong_ground"
-	for c: Vector2i in cells:  # (one ground tile and one object a cell; nothing on a path)
+	for c: Vector2i in cells:  # (one ground tile and one object a cell, or up to four small things; nothing on a path)
 		var mine: Dictionary = ground_at if d.ground else object_at
 		if mine.has(c) and mine[c] != ignore_uid:
+			return &"occupied"
+		if q >= 0:
+			var qs: Array = quarter_at.get(c, [])
+			if not qs.is_empty() and not String(qs[q]).is_empty() and String(qs[q]) != ignore_uid:
+				return &"occupied"
+		elif (not d.ground or d.walkable) and _quarters_used(c, ignore_uid):
 			return &"occupied"
 		if not d.ground and ground_at.has(c) and ground_at[c] != ignore_uid:
 			var under: BuildPieceData = pieces[ground_at[c]].data
@@ -252,8 +335,8 @@ func attach_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String
 
 
 ## Where a piece may go: on its own ground (check), or else sitting on a host (attach_check). {why, host, surface}.
-func place_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> Dictionary:
-	var why: StringName = check(d, at, turn, ignore_uid)
+func place_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> Dictionary:
+	var why: StringName = check(d, at, turn, ignore_uid, q)
 	# (the ground below a host doesn't matter; a floor tile never sits on anything)
 	if not d.ground and why in [&"occupied", &"blocks_path", &"deep_water", &"wrong_ground", &"on_slope", &"not_on_water"] \
 			and _all_hosted(d, at, turn, ignore_uid):

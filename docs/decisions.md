@@ -4142,3 +4142,17 @@ so they are on the list too.
 - The market's grid is unchanged (2 m cells): asked the owner.
 - Tests: a tree's footprint is its trunk, a bench fits under a crown, a turned bench's footprint turns. Picture
   `foot_farm`.
+
+## D297 — Small decorations take a quarter of a market cell (the owner, 11 Dec 2026)
+The owner chose "small items share squares" for the market (its grid stays 2 m cells; a finer grid everywhere was the
+other choice). A small decoration (`BuildPieceData.is_small`: a 1×1 decoration that is not a host, a floor, a path or
+on water: lanterns, pots, benches, planters, statues, small trees…) takes one quarter of a cell, chosen by where the
+mouse is in it (or the first free one); four fit on a cell. Stalls, stores, homes, paths and hosts (koi pond…) still
+take whole cells, and need them empty of small things; nobody walks through a cell with small things on it; no path
+goes under them.
+- `MarketGrid.quarter_at` (cell → 4 uids), saved as `q` on the piece; `uid_at_point` picks the one under the mouse; the
+  builder's patch is that quarter; moving, undo/redo, copy-paste carry it; the rules pick a free quarter when none is
+  asked.
+- Old saves: pieces without `q` keep their whole cell until they are moved.
+- Tests: four in a cell and no fifth, picked by quarter, no path under them, a stored one frees its quarter, a stall
+  can't stand on a pot, old pieces keep their cell. Picture `quarters`.
