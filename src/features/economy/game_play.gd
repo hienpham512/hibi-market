@@ -7743,6 +7743,8 @@ func _show_ship(market: MarketBase, ship: String, ph: Dictionary) -> void:
 
 ## A berth in deep water near the port (each ship its own, apart).
 func _berth(market: MarketBase, ship: String) -> Vector3:
+	if market.harbour != null and market.harbour.berths.has(ship):  # (polish-02 #35: alongside the port's jetty)
+		return market.harbour.berths[ship]
 	if market.world == null or market.world.grid == null:
 		return Vector3.INF
 	var grid: MarketGrid = market.world.grid

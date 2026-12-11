@@ -3543,7 +3543,7 @@ def _antenna2(name, pts, r0, c, beads=0, club=None):
             ball(f"{name}Club{k_}", r0 * sw, tuple(pts[-1] + d * r0 * sw * 1.2 * k_), c, sc=(1.0, 0.55, 1.0), segs=14)
 
 
-def _wing2(name, root, outline, c, z, veins=(), spots=(), edge=None, tip=None, lift=0.0, pattern="mottle"):
+def _wing2(name, root, outline, c, z, veins=(), spots=(), edge=None, tip=None, lift=0.0, pattern="mottle", levels=3):
     """A wing: a smooth membrane (its outline sampled into a curve), colour flowing from root to tip, tapered raised
     veins, painted spots, an edge band; `lift` bends it up toward its tip."""
     out = []
@@ -3564,7 +3564,7 @@ def _wing2(name, root, outline, c, z, veins=(), spots=(), edge=None, tip=None, l
     o.modifiers.new("T", "SOLIDIFY").thickness = 0.0016
     sub = o.modifiers.new("S", "SUBSURF")
     sub.subdivision_type = "SIMPLE"
-    sub.levels = sub.render_levels = 3
+    sub.levels = sub.render_levels = levels
     if tip:
         ys = [v[1] for v in verts]
         o["vgrad"] = [*c, *tip, z - 0.001, z + 0.001 + lift]
@@ -3757,6 +3757,112 @@ def oomurasaki3():
 
 ALL.update({"kabutomushi": kabutomushi3, "kuwagata": kuwagata3, "hotaru": hotaru3, "tamamushi": tamamushi3,
             "suzumushi": suzumushi3, "oomurasaki": oomurasaki3})
+
+
+# --- polish-02 #35: the sea's own life (world models, real metres; exported with ICON_OUT into the world's folder) ----
+
+SPECIES["aji"] = dict(L=0.3, H=0.07, W=0.036, deep=0.5, stalk=0.16, front=0.5, top=0.58, back=rgb(70, 110, 110), mid=rgb(170, 190, 184),
+                      belly=rgb(238, 240, 236), fin=rgb(180, 176, 130), fin_tip=rgb(220, 200, 110), scale=180.0, gill=0.8,
+                      mark=(*rgb(214, 196, 90), 0.6), dorsal=(0.3, 0.7, 0.04), anal=(0.12, 0.36, 0.03))
+
+
+def _world(name, build):
+    """A world model: built without the icons' extra subdivision (it would be far too heavy in the world)."""
+    DENSIFY[0] = False
+    try:
+        build()
+    finally:
+        DENSIFY[0] = True
+
+
+def sea_kelp_a():
+    """Kelp: a holdfast of tangled roots on a stone, long swaying stipes rising, each with its gas bladders and wide
+    wavy olive-brown blades, darker at the foot, golden toward the light."""
+    rnd = _plant_start(351)
+    pat(ball("Stone", 0.18, (0, 0, 0.05), rgb(96, 96, 90), sc=(1.3, 1.1, 0.5), bump=0.15), "speckle", f=60.0)
+    for k_ in range(9):
+        a = rnd.uniform(0, math.tau)
+        _tube(f"Holdfast{k_}", [(0, 0, 0.12), (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.1), (math.cos(a) * 0.17, math.sin(a) * 0.15, 0.04)],
+              [0.012, 0.009, 0.004], rgb(70, 52, 30), ring=8)
+    for k_ in range(6):
+        a = k_ / 6 * math.tau + rnd.uniform(-0.3, 0.3)
+        h = rnd.uniform(0.9, 1.5)
+        lean = rnd.uniform(0.1, 0.35)
+        pts = [(0, 0, 0.12)]
+        for j in range(1, 6):
+            t = j / 5
+            pts.append((math.cos(a) * lean * t + 0.06 * math.sin(t * 5 + k_), math.sin(a) * lean * t + 0.05 * math.cos(t * 4 + k_),
+                        0.12 + h * t))
+        stipe = _tube(f"Stipe{k_}", pts, [0.012, 0.01, 0.009, 0.008, 0.007, 0.005], rgb(96, 76, 36), ring=8, grad=rgb(50, 40, 22))
+        for j in range(2, 6):  # (a bladder and a blade at each joint)
+            p_ = Vector(pts[j])
+            ball(f"Bladder{k_}{j}", 0.018, tuple(p_), rgb(150, 120, 56), sc=(1.0, 1.0, 1.3), segs=14)
+            side = 1 if j % 2 else -1
+            base = (p_.x, p_.y)
+            out = [(p_.x + side * 0.05 * math.cos(a + 1.5), p_.y + side * 0.05 * math.sin(a + 1.5)),
+                   (p_.x + side * 0.22 * math.cos(a + 1.2), p_.y + side * 0.22 * math.sin(a + 1.2)),
+                   (p_.x + side * 0.45 * math.cos(a + 1.0), p_.y + side * 0.45 * math.sin(a + 1.0)),
+                   (p_.x + side * 0.3 * math.cos(a + 0.7), p_.y + side * 0.3 * math.sin(a + 0.7)), base]
+            w_ = _wing2(f"Blade{k_}{j}", base, out, rgb(126, 106, 44), p_.z - 0.02, tip=rgb(178, 152, 70), lift=0.25,
+                        veins=[out[2]], levels=1)
+            w_.rotation_euler = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), 0)
+    _plant_finish("sea_kelp_a")
+
+
+def sea_eelgrass_a():
+    """Eelgrass: a meadow clump of long thin ribbon blades from a runner in the sand, arching and twisting, deep green
+    at the foot, paler and yellowing at the tips."""
+    rnd = _plant_start(352)
+    pat(ball("Sand", 0.22, (0, 0, 0.0), rgb(200, 186, 150), sc=(1.4, 1.2, 0.18), bump=0.2), "speckle", f=120.0, dark=rgb(150, 136, 104))
+    for k_ in range(34):
+        x, y = rnd.uniform(-0.2, 0.2), rnd.uniform(-0.16, 0.16)
+        h = rnd.uniform(0.35, 0.8)
+        a = rnd.uniform(0, math.tau)
+        bend = rnd.uniform(0.08, 0.3)
+        pts = [(x, y, 0.02)] + [(x + math.cos(a) * bend * (t ** 2), y + math.sin(a) * bend * (t ** 2), 0.02 + h * t - bend * 0.3 * t ** 3)
+                                for t in (0.3, 0.6, 0.85, 1.0)]
+        g = [rgb(46, 92, 50), rgb(64, 118, 60), rgb(82, 130, 62)][k_ % 3]
+        _tube(f"Blade{k_}", pts, [0.006, 0.006, 0.0055, 0.004, 0.0015], g, ring=6, flat=0.18, grad=rgb(30, 60, 34))
+        cp.PARTS[-1][0]["vgrad"] = [*g, *rgb(170, 176, 96), 0.02, 0.02 + h]
+    _plant_finish("sea_eelgrass_a")
+
+
+def wakame_rack_a():
+    """A wakame drying rack on the shore: two weathered posts, a crossbar and its braces lashed with rope, long dark-green
+    wakame fronds hanging from it in a row (each its own length, a ruffled edge), a flat basket below."""
+    rnd = _plant_start(353)
+    wood = rgb(140, 116, 86)
+    for sx in (-1, 1):
+        rod(f"Post{sx}", (sx * 1.0, 0, 0), (sx * 1.0, 0, 1.6), 0.045, wood, wood=True)
+        rod(f"Brace{sx}", (sx * 1.0, -0.35, 0), (sx * 1.0, 0, 1.0), 0.025, wood, wood=True)
+        for k_ in range(5):
+            cyl(f"Lash{sx}{k_}", 0.05, 0.012, (sx * 1.0, 0, 1.45 + k_ * 0.014), rgb(196, 170, 110), verts=12)
+    rod("Bar", (-1.1, 0, 1.52), (1.1, 0, 1.52), 0.035, wood, wood=True)
+    for k_ in range(11):
+        x = -0.9 + k_ * 0.18 + rnd.uniform(-0.03, 0.03)
+        L = rnd.uniform(0.6, 1.1)
+        pts = [(x, 0.0, 1.5)] + [(x + 0.03 * math.sin(t * 7 + k_), 0.04 * math.sin(t * 5 + k_), 1.5 - L * t) for t in (0.3, 0.6, 1.0)]
+        g = [rgb(40, 66, 34), rgb(54, 80, 40), rgb(34, 56, 30)][k_ % 3]
+        _tube(f"Wakame{k_}", pts, [0.035, 0.05, 0.045, 0.02], g, ring=12, flat=0.16)
+        pat(cp.PARTS[-1][0], "wrinkle", f=60.0)
+    pat(lath("Basket", [(0.0, 0.0), (0.4, 0.0), (0.46, 0.08), (0.0, 0.06)], (0.2, 0.3, 0.0), rgb(186, 156, 100), verts=40), "fibre", weave=True)
+    _plant_finish("wakame_rack_a")
+
+
+def sea_tai_a():
+    _plant_start(354)
+    fish2("tai", name="Tai")
+    _plant_finish("sea_tai_a")
+
+
+def sea_aji_a():
+    _plant_start(355)
+    fish2("aji", name="Aji")
+    _plant_finish("sea_aji_a")
+
+
+ALL.update({n: (lambda f=f: _world(n, f)) for n, f in (("sea_kelp_a", sea_kelp_a), ("sea_eelgrass_a", sea_eelgrass_a),
+                                                       ("wakame_rack_a", wakame_rack_a), ("sea_tai_a", sea_tai_a), ("sea_aji_a", sea_aji_a))})
 
 
 if __name__ == "__main__":

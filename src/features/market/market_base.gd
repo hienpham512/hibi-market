@@ -78,6 +78,9 @@ const BOAT_ROUTES: Array[Dictionary] = [
 ]
 
 
+var harbour: Harbour
+
+
 func _terrain() -> WorldTerrain:
 	return load(TERRAIN) as WorldTerrain
 
@@ -126,6 +129,11 @@ func _build_place() -> Array[Vector3]:
 	water.routes = BOAT_ROUTES
 	water.river_lanterns = true
 	add_child(water)
+	harbour = Harbour.new()  # (polish-02 #35: the port on the sea)
+	harbour.name = "Harbour"
+	harbour.market = self
+	add_child(harbour)
+	harbour.build()
 	if game != null:  # (the player's market, built on the grid)
 		world = MarketWorld.new()
 		world.name = "MarketWorld"

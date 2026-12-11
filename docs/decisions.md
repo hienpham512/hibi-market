@@ -4563,3 +4563,14 @@ The owner's screenshot (river-too-smooth.png: a straight channel, smooth plastic
   stays only by the steps in front of the river street (x −8..8). The water probe finds nobody in the water.
 The farm's narrow stream keeps its line (the water wheel, the bridge and the pier sit on it) and gets the same bank
 dressing. Pictures `river`, `river_b`.
+
+## D337 — Polish-02 #35: the right water for the right life, and a port (11 Dec 2026)
+- `WorldTerrain.in_sea` / `on_sea_beach` tell the sea from fresh water. RiverLife puts koi, lotus and ducks only in
+  rivers, lakes and ponds; the sea gets its own: kelp and eelgrass on its bed, sea bream and horse mackerel swimming,
+  and wakame drying racks on its beach. New world models, built the realistic way (tools/blender/item_icons_real.py,
+  `_world`: sea_kelp_a, sea_eelgrass_a, wakame_rack_a, sea_tai_a, sea_aji_a; the lofted fish of D303).
+- The fish pond is fresh water: it raises ayu, carp and shijimi only (a save set to a sea fish goes back to ayu). Nori
+  and sea bream come from the sea once it is open (orders may ask for them then; the fishing boats sell them: #36).
+- `Harbour`: the port on the sea at the port plot: a stone quay found along the real shore with bollards, the
+  wholesaler's warehouse behind it, crates and barrels, two jetties out to platforms; the cargo and trader ships lie
+  alongside them (`berths`). Picture `ships`.

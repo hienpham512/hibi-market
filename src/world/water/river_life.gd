@@ -13,6 +13,12 @@ const LOTUS: Array[String] = ["res://assets/models/world/lotus_cluster_a.glb", "
 	"res://assets/models/world/lotus_cluster_c.glb"]
 const WEEDS: Array[String] = ["res://assets/models/world/weed_clump_a.glb", "res://assets/models/world/weed_clump_b.glb"]
 const DUCK: String = "res://assets/models/world/duck_a.glb"
+## Polish-02 #35 (the owner: "the right water for the right life: no koi in the sea; lotus only in fresh water; sea
+## plants"): the sea has its own fish and weed, and wakame drying on racks along its beach.
+const SEA_FISH: Array[String] = ["res://assets/models/world/sea_tai_a.glb", "res://assets/models/world/sea_aji_a.glb"]
+const SEA_WEED: Array[String] = ["res://assets/models/world/sea_kelp_a.glb", "res://assets/models/world/sea_eelgrass_a.glb",
+	"res://assets/models/world/sea_eelgrass_a.glb"]
+const WAKAME_RACK: String = "res://assets/models/world/wakame_rack_a.glb"
 const KOI_SHADER: Shader = preload("res://src/world/water/koi_swim.gdshader")
 
 var terrain: WorldTerrain
@@ -21,6 +27,9 @@ var fish_count: int = 90  # (D210, the owner: "there should be fish in the marke
 var lotus_count: int = 28
 var weed_count: int = 120
 var duck_count: int = 10
+var sea_fish_count: int = 40
+var sea_weed_count: int = 26
+var rack_count: int = 4
 var lotus_spots: Array[Vector3] = []  # (where the lotus clumps are: for the captures)
 var fish_spots: Array[Vector3] = []
 var _swimmers: Array = []  # [node, anchor (Vector3), radius, Vector4 ways, float depth, bool duck]
@@ -42,13 +51,35 @@ func _ready() -> void:
 	var weed_n: int = 0
 	var fish_n: int = 0
 	var duck_n: int = 0
-	for attempt: int in 90000:
-		if lotus_n >= lotus_count and weed_n >= weed_count and fish_n >= fish_count and duck_n >= duck_count:
+	var sea_fish_n: int = 0
+	var sea_weed_n: int = 0
+	var rack_n: int = 0
+	var racks: Array[Vector3] = []
+	for attempt: int in 120000:
+		if lotus_n >= lotus_count and weed_n >= weed_count and fish_n >= fish_count and duck_n >= duck_count \
+				and sea_fish_n >= sea_fish_count and sea_weed_n >= sea_weed_count and rack_n >= rack_count:
 			break
 		var x: float = x0 + rng.randf() * terrain.size.x
 		var z: float = z0 + rng.randf() * terrain.size.y
 		var depth: float = water_level - terrain.height(x, z)
 		if depth <= 0.05:
+			# (#35: on the sea's beach, a few wakame racks drying the catch, each facing the water)
+			if rack_n < rack_count and depth > -0.9 and terrain.on_sea_beach(x, z) and _near_shore(x, z, 3.0) and _clear(racks, x, z, 14.0):
+				_place_plant(WAKAME_RACK, Vector3(x, terrain.height(x, z), z), 1.0, rng)
+				racks.append(Vector3(x, 0, z))
+				rack_n += 1
+			continue
+		if terrain.in_sea(x, z):  # (#35: the sea's own life only: kelp and eelgrass, sea bream and horse mackerel)
+			if sea_weed_n < sea_weed_count and depth > 0.4 and depth < 2.6 and _near_shore(x, z, 14.0) and _clear(placed, x, z, 3.0):
+				_place_plant(SEA_WEED[sea_weed_n % SEA_WEED.size()], Vector3(x, terrain.height(x, z), z),
+					rng.randf_range(0.5, 0.8) if sea_weed_n % SEA_WEED.size() == 0 else rng.randf_range(0.9, 1.4), rng)
+				placed.append(Vector3(x, 0, z))
+				sea_weed_n += 1
+			elif sea_fish_n < sea_fish_count and depth > 0.7 and _near_shore(x, z, 16.0):
+				_add_swimmer(SEA_FISH[sea_fish_n % SEA_FISH.size()], Vector3(x, water_level, z), rng.randf_range(1.5, 3.2), rng,
+					-rng.randf_range(0.2, 0.45), false)
+				fish_spots.append(Vector3(x, water_level, z))
+				sea_fish_n += 1
 			continue
 		if lotus_n < lotus_count and depth > 0.12 and depth < 0.7 and _near_shore(x, z, 2.5) and _clear(placed, x, z, 2.6):
 			_place_plant(LOTUS[lotus_n % LOTUS.size()], Vector3(x, water_level, z), rng.randf_range(0.8, 1.35), rng)

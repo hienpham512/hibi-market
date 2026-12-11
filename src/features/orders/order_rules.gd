@@ -154,6 +154,8 @@ static func can_make(game: GameState, item: ItemData) -> bool:
 	if item.kind == ItemData.Kind.MATERIAL:
 		return false
 	if item.kind == ItemData.Kind.FISH:  # (D242: the fish pond raises it, once built and its water open)
+		if MarketRules.SEA_CATCH.has(String(item.id)):  # (#35: the sea's, from the fishing boats once the sea is open)
+			return game.waters_open.has("sea")
 		return game.farm_built.has("fish_pond") and MarketRules.pond_can_raise(game, String(item.id))
 	if item.kind == ItemData.Kind.CROP:
 		return item.unlock_level <= game.level

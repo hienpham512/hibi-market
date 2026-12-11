@@ -49,8 +49,10 @@ const ANIMALS: Dictionary = {
 }
 ## D242 (the owner: "the pond raises them"): what the fish pond can raise, all fed soybeans: fish -> [the water to
 ## open first ("" none), seconds]. The player chooses (set_pond_fish); each fish fed raises the choice of that moment.
-const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi": ["lake", 900], "nori": ["sea", 1200],
-	"tai": ["sea", 1200]}
+const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi": ["lake", 900]}
+## Polish-02 #35 (the owner: "the right water for the right life"): the pond is fresh water: its own fish only. The sea's
+## (nori, sea bream) come from the sea once it is open: the fishing boats sell them (#36).
+const SEA_CATCH: Array[String] = ["nori", "tai"]
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
 ## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
 const OPEN_PLOTS: int = 12

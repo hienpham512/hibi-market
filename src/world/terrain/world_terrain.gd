@@ -121,6 +121,21 @@ func height(x: float, z: float) -> float:
 	return h
 
 
+## Polish-02 #35: is this the sea (salt water: its fish and weed), not a lake, river or pond?
+func in_sea(x: float, z: float) -> bool:
+	if sea.z == 0.0 and sea.x == 0.0 and sea.y == 0.0:
+		return false
+	return Vector2(sea.x, sea.y).normalized().dot(Vector2(x, z)) - sea.z > -sea.w * 0.6
+
+
+## The sea's beach: dry land just above the sea's edge (where the wakame racks stand).
+func on_sea_beach(x: float, z: float) -> bool:
+	if sea.z == 0.0 and sea.x == 0.0 and sea.y == 0.0:
+		return false
+	var s: float = Vector2(sea.x, sea.y).normalized().dot(Vector2(x, z)) - sea.z
+	return s > -sea.w - 10.0 and s < -sea.w * 0.6
+
+
 static func _distance_to_line(p: Vector2, line: PackedVector2Array) -> float:
 	var best: float = INF
 	for i: int in line.size() - 1:

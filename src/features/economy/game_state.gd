@@ -567,6 +567,8 @@ func from_dict(d: Dictionary) -> void:
 		animals[String(pen)] = list
 	pen_size = _ints(d.get("pen_size", {}))
 	pond_fish = String(d.get("pond_fish", "ayu"))
+	if not MarketRules.POND_FISH.has(pond_fish):  # (polish-02 #35: a sea fish set before: the pond is fresh water)
+		pond_fish = "ayu"
 	pond_raising = (d.get("pond_raising", {}) as Dictionary).duplicate()
 	daily = d.get("daily", {})
 	pets = d.get("pets", {})
