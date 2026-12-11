@@ -7161,6 +7161,17 @@ func _restore_extra_plots(p: PlaceBase) -> void:
 	if p.has_meta(&"extras_restored"):
 		return
 	p.set_meta(&"extras_restored", true)
+	if not game.extras_first:  # (polish-03 #1: an older save had them after the decorations: their field keys move)
+		var old_base: int = p.own_pieces + (game.place_edits(p.place_id).added as Array).size()
+		var moved: Dictionary = {}
+		for j: int in game.extra_plots.size():
+			var old_key: String = field_key(old_base + j)
+			if game.fields.has(old_key):
+				moved[field_key(p.own_pieces + j)] = game.fields[old_key]
+				game.fields.erase(old_key)
+		for k: String in moved:
+			game.fields[k] = moved[k]
+		game.extras_first = true
 	for e: Variant in game.extra_plots:
 		_spawn_extra_plot(p, e)
 
@@ -7177,14 +7188,27 @@ func _spawn_extra_plot(p: PlaceBase, e: Dictionary) -> void:
 	piece.position = Vector3(float(e.x), 0, float(e.z))
 	piece.yaw_degrees = float(e.get("r", 0.0))
 	piece.set_meta(&"extra", true)
-	p.layout.pieces.append(piece)
+	var saved: Dictionary = e
+	for x: Variant in game.extra_plots:  # (the save's own entry, so a move is kept)
+		if x == e:
+			saved = x
+	piece.set_meta(&"entry", saved)
+	# (polish-03 #1: right after the layout's own pieces and the extras before it, before the player's decorations: the
+	# same place in play and after loading, so its field key never changes)
+	var at_index: int = p.own_pieces
+	while at_index < p.layout.pieces.size() and p.layout.pieces[at_index].has_meta(&"extra"):
+		at_index += 1
+	p.layout.pieces.insert(at_index, piece)
 	var at: Transform3D = piece.transform()
 	if p.terrain != null:
 		at.origin.y = p.terrain.height(at.origin.x, at.origin.z)
 	p._place_scene(model, at, "Piece")
-	p.piece_nodes.append(p.get_child(p.get_child_count() - 1) as Node3D)
+	var node: Node3D = p.get_child(p.get_child_count() - 1) as Node3D
+	while p.piece_nodes.size() < at_index:
+		p.piece_nodes.append(null)
+	p.piece_nodes.insert(at_index, node)
 	if p.clears_grass:
-		p.clear_grass_under(p.piece_nodes[-1])
+		p.clear_grass_under(node)
 
 
 # --- stall cooking (D253) -----------------------------------------------------------------------------------------------

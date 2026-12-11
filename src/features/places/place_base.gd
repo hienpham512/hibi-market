@@ -14,6 +14,9 @@ var game: GameState
 var place_id: StringName = &""
 ## The node of each layout piece (null where removed), in the layout's order.
 var piece_nodes: Array[Node3D] = []
+## Polish-03 #1: how many of the layout's pieces are its own (shipped, pre-placed): saved by index; the ones after
+## them (the farm's extra plots, then the player's decorations) carry their own save entry (meta "entry").
+var own_pieces: int = 0
 
 ## The layout's path (set by the place).
 var layout_path: String = ""
@@ -402,6 +405,7 @@ func _apply_game() -> void:
 	for slot: BuildingSlot in layout.buildings:
 		slot.level = clampi(game.building_level(place_id, slot.id, slot.level), 1, maxi(1, slot.levels.size()))
 	var e: Dictionary = game.place_edits(place_id)
+	own_pieces = layout.pieces.size()
 	for key: Variant in e.pieces:
 		var i: int = int(key)
 		if i < 0 or i >= layout.pieces.size():
@@ -426,6 +430,7 @@ func _apply_game() -> void:
 		piece.yaw_degrees = float(d.yaw)
 		piece.removed = bool(d.get("removed", false))
 		piece.atmosphere = int(d.get("atmosphere", -1))
+		piece.set_meta(&"entry", d)  # (polish-03 #1: its moves are saved into its own entry, never by index)
 		layout.pieces.append(piece)
 	for st: Variant in e.stalls:
 		var d: Dictionary = st

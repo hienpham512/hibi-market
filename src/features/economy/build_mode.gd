@@ -309,6 +309,7 @@ func _put_down(p: PlaceBase) -> void:
 				var added: Dictionary = {"model": String(entry.model), "kind": int(entry.piece_kind), "x": at.x, "z": at.z,
 					"yaw": float(held.yaw), "atmosphere": int(entry.atmosphere)}
 				e.added.append(added)
+				piece.set_meta(&"entry", added)  # (polish-03 #1: its moves go into its own entry)
 				var new_node: Node3D = node
 				var undo_new := func() -> void:
 					piece.removed = true
@@ -351,16 +352,21 @@ func _put_down(p: PlaceBase) -> void:
 	_update_hint()
 
 
+## Polish-03 #1 (the owner: "moving a default object duplicates it"): a piece of the layout's own (pre-placed) is saved
+## by its index; every other piece (an extra plot, a decoration the player placed) by its own save entry, never by
+## counting from the end (the extra plots used to throw that count off: a move landed on another piece's entry).
 func _save_piece(p: PlaceBase, e: Dictionary, i: int) -> void:
 	var piece: PlacePiece = p.layout.pieces[i]
-	var base: int = p.layout.pieces.size() - e.added.size()
-	if i >= base:
-		var d: Dictionary = e.added[i - base]
+	if piece.has_meta(&"entry"):
+		var d: Dictionary = piece.get_meta(&"entry")
 		d.x = piece.position.x
 		d.z = piece.position.z
-		d.yaw = piece.yaw_degrees
-		d.removed = piece.removed
-	else:
+		if piece.has_meta(&"extra"):
+			d.r = piece.yaw_degrees
+		else:
+			d.yaw = piece.yaw_degrees
+			d.removed = piece.removed
+	elif i < p.own_pieces:
 		e.pieces[str(i)] = [piece.position.x, piece.position.z, piece.yaw_degrees, piece.removed]
 
 
@@ -391,7 +397,7 @@ func _store() -> void:
 	var i: int = int(held.index)
 	var piece: PlacePiece = p.layout.pieces[i]
 	var key := String(piece.model.resource_path)
-	if key.ends_with(GamePlay.TOOL_SHOP_MODEL):
+	if key.ends_with(GamePlay.TOOL_SHOP_MODEL) or piece.has_meta(&"extra") or piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY]:
 		hud.toast(tr("Buildings can be moved, not stored."))
 		return
 	var tree: bool = piece.kind == PlacePiece.Kind.TREE

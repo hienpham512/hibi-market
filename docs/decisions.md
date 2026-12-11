@@ -4621,3 +4621,20 @@ Its petals were single flat faces that vanished from behind (culled), so only da
 golden-angle spiral, near black at the heart to warm brown at the rim; two rings of 24 and 22 big, broad, bright-yellow
 petals; tall thick stems (1.2–1.7 m) with six big heart-shaped leaves each, alternating up the stem; the morning
 glories stay on their trellis behind. Picture: the catalogue's catalog_flowerbed_b.
+
+## D342 — Polish-03 #1: moving a pre-placed object moves it, never copies it (11 Dec 2026)
+The farm's pieces were saved by their index in the layout, and anything past the layout's own pieces by counting
+back from the end. The extra plots (fields, paddies and ponds bought past the fenced 25) were put after the player's
+decorations in play but before them on load. That threw the count off: a moved piece's place went into another
+piece's entry, or into an index the next load skipped. A plot came back at its old spot without its crop, and a
+decoration jumped onto another's spot.
+- `PlaceBase.own_pieces`: the layout's own (shipped, pre-placed) pieces, still saved by index (`edits.pieces`).
+- Every other piece carries its save entry (meta `entry`): a placed decoration its `edits.added` entry, an extra
+  plot its `extra_plots` entry. A move writes straight into that entry, never by counting.
+- Extra plots always stand right after the own pieces, in play and on load, so a plot's field key never changes. An
+  older save's field keys move there once (`GameState.extras_first`).
+- Plots and the tool shop can be moved, not stored.
+- Test: `tools/smoke/move_probe.gd` (a new game in its own save folder). On the farm it moves the farmhouse, places
+  a decoration, adds an extra plot with a crop and moves it. In the market it moves a seeded lantern post. Then it
+  saves, reloads, and checks each is there exactly once at its new spot, the crop still on its plot. The old code
+  fails it: the plot comes back at its old spot without its crop. The market already saved by uid and passed.
