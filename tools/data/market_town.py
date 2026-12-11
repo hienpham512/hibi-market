@@ -25,7 +25,11 @@ RNG = random.Random(17)
 RING_C = (0.0, -26.6)        # the ring canal: a rounded rectangle round the town
 RING_H = (39.0, 35.85)       # half sizes (its south side is the river street's canal at z = 9.25)
 RING_R = 9.0
-CANAL_W = 4.2                # half width of the cut
+CANAL_W = 5.2                # half width of the cut (polish-02 #37: wider)
+# polish-02 #37: where the canal stays straight (the bridges' crossings and the stone quay by the river street)
+PINS = [(-39.0, -26.0), (-37.0, -55.0), (18.0, -62.0), (22.0, 8.0), (0.0, 9.25)]
+PIN_R = [10.0, 10.0, 10.0, 9.0, 14.0]
+MEANDER = 5.0               # how far it bends out between them (m)
 LAKE = (0.0, -27.5, 13.0, 10.0)
 SEA = (0.6, 0.8, 62.0, 10.0)
 YAW_SEA = math.degrees(math.atan2(SEA[0], SEA[1]))  # facing the sea
@@ -48,8 +52,37 @@ def ring_points():
     return pts
 
 
+def meander(pts):
+    """The ring resampled every 2 m and bent outward in long natural curves (never into the town), straight where a
+    bridge crosses or the quay stands."""
+    cx, cz = RING_C
+    out, s = [], 0.0
+    for i in range(len(pts) - 1):
+        (ax, az), (bx, bz) = pts[i], pts[i + 1]
+        seg = math.hypot(bx - ax, bz - az)
+        n = max(1, int(seg / 2.0))
+        tx, tz = (bx - ax) / max(seg, 1e-6), (bz - az) / max(seg, 1e-6)
+        for k in range(n):
+            u = k / n
+            x, z = ax + (bx - ax) * u, az + (bz - az) * u
+            nx, nz = tz, -tx
+            if (x - cx) * nx + (z - cz) * nz < 0:
+                nx, nz = -nx, -nz
+            pin = 1.0
+            for (px, pz), r in zip(PINS, PIN_R):
+                d = math.hypot(x - px, z - pz)
+                pin = min(pin, max(0.0, min(1.0, (d - r) / 8.0)))
+            pin = pin * pin * (3 - 2 * pin)
+            b = 0.5 + 0.5 * math.sin((s + seg * u) / 9.0 + 0.7) * math.sin((s + seg * u) / 23.0 + 2.1)
+            off = 1.0 + MEANDER * b * pin  # (1 m out everywhere: wider, the town's edge where it was)
+            out.append((x + nx * off, z + nz * off))
+        s += seg
+    out.append(out[0])
+    return out
+
+
 def write_terrain():
-    ring = ring_points()
+    ring = meander(ring_points())
     rivers = [ring, [(-170, -135), (-95, -92), (-52, -62), (-39, -50)], [(37, 1), (50, 0), (64, 2), (84, 8), (102, 10)]]
     widths = [CANAL_W, 4.8, 6.0]
     pv = lambda pts: "PackedVector2Array(" + ", ".join(f"{x:.2f}, {z:.2f}" for x, z in pts) + ")"
@@ -71,6 +104,8 @@ lake_depth = -3.5
 rivers = Array[PackedVector2Array]([{", ".join(pv(r) for r in rivers)}])
 river_widths = PackedFloat32Array({", ".join(str(w) for w in widths)})
 river_depth = -2.4
+river_bank_noise = 0.34
+river_width_noise = 0.3
 sea = Vector4({SEA[0]}, {SEA[1]}, {SEA[2]}, {SEA[3]})
 sea_depth = -10.0
 seed = 7

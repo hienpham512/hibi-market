@@ -4548,3 +4548,18 @@ day-and-time card pushed right by a spacer; when the screen is too narrow for bo
 line on the right instead of covering the left one. Smaller contents: icons 26 → 22 px, counters 13 → 12, the clock
 12 → 11, the level star 34 → 28, the bell 40 → 34, the day ring 30 → 24, tighter spacing. Pictures at 1600×900 and
 1024×700 (docs/screenshots/hud_top_*.jpg).
+
+## D336 — Polish-02 #37: the market's canal redrawn natural (11 Dec 2026)
+The owner's screenshot (river-too-smooth.png: a straight channel, smooth plastic banks, a fence its whole length):
+- The ring canal is wider (half width 4.2 → 5.2 m, its line 1 m further out so the town keeps its edge) and winds:
+  resampled every 2 m and bent outward in long natural curves up to 5 m (tools/data/market_town.py `meander`), held
+  straight where the bridges cross and by the river street's quay (PINS).
+- The terrain carves rivers with ragged banks and a width that grows and narrows (WorldTerrain `river_bank_noise`,
+  `river_width_noise`: data, 0.34 and 0.3 for the market); the shallows show where it is shallow.
+- `RiverBanks` (src/world/water/river_banks.gd) finds the real shoreline along every river and dresses it: pebbles at
+  the waterline, stones and the odd boulder, reed clumps in the shallows, weeds and grass on the bank; merged per 40 m
+  tile (no frame cost measured: 18.0 ms before, 16.7 ms after, same load).
+- The smooth far-bank modules are gone (kept for the look-dev place without terrain); the stone quay with its railing
+  stays only by the steps in front of the river street (x −8..8). The water probe finds nobody in the water.
+The farm's narrow stream keeps its line (the water wheel, the bridge and the pier sit on it) and gets the same bank
+dressing. Pictures `river`, `river_b`.
