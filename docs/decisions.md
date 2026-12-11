@@ -4455,3 +4455,11 @@ Examples (old → new): goldfish stall 4×4 → 3×2 m, umbrella shop 6×6 → 3
 6×6 → 4×4 m, the well 4×4 → 4×4 (its base is big). Tests: footprints hug, side by side with no gap (and no overlap),
 fronts meet a whole path cell; the quarter and rider tests updated. Picture `hug`. The farm already used contact
 footprints (D296), so nothing changes there.
+
+## D328 — Polish-02 #3: repaint ground tiles (11 Dec 2026)
+Holding a path or ground tile (Paths category: earth, stone, brick, cobbles, gravel, plaza stones, grass) over a cell
+that has another kind now paints over it, click or drag: `place_piece` replaces the old tile (`MarketGrid.
+ground_to_replace`: a 1-cell tile of another kind, not the old town's, and the new one fits once it's gone); the old
+tile goes back to storage (free, like Store) and the result names it; undo puts it back. The painted look is the same
+path map with soft edges that paths and the ground under buildings already use (MarketWorld._paint_paths); painting
+grass over a path clears it. Test `test_repainting_a_tile`. The farm has no ground tiles, so this is the market's.

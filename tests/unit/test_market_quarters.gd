@@ -141,3 +141,17 @@ func test_lanterns_by_a_path_leave_it_walkable() -> void:  # (D300: "path" as a 
 	assert_eq(_ask(&"place_piece", {"id": "decor_flowerbed_a", "x": d.x, "z": d.y, "turn": 0, "q": 0}).error, &"blocks_path",
 		"a flowerbed never stands on a path (its data)")
 	game.free()
+
+
+func test_repainting_a_tile() -> void:  # (polish-02 #3)
+	_setup()
+	var c: Vector2i = _free_cell(rules.market_grid())
+	assert_true(_ask(&"place_piece", {"id": "dirt_path", "x": c.x, "z": c.y, "turn": 0}).accepted, "an earth path")
+	var earth_before: int = int(game.build_inventory.get("dirt_path", 0))
+	var r: BackendResult = _ask(&"place_piece", {"id": "stone_path", "x": c.x, "z": c.y, "turn": 0})
+	assert_true(r.accepted and r.data.has("replaced"), "painted over with stone")
+	var grid: MarketGrid = rules.market_grid()
+	assert_eq(String((grid.pieces[grid.ground_at[c]].data as BuildPieceData).id), "stone_path", "stone there now")
+	assert_eq(int(game.build_inventory.get("dirt_path", 0)), earth_before + 1, "the earth tile back in storage")
+	assert_eq(_ask(&"place_piece", {"id": "stone_path", "x": c.x, "z": c.y, "turn": 0}).error, &"occupied", "the same kind: nothing to repaint")
+	game.free()

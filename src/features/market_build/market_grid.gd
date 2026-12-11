@@ -595,6 +595,19 @@ func reaches_road(uid: String, net: Dictionary) -> bool:
 	return false
 
 
+## Polish-02 #3 (the owner: "the player can repaint/replace ground tiles"): the ground tile a new ground tile would
+## replace there (another kind, not the old town's, not a blueprint), "" if none, or if something else stops it.
+func ground_to_replace(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> String:
+	if not d.ground or d.size != Vector2i.ONE or not ground_at.has(at):
+		return ""
+	var old: String = String(ground_at[at])
+	var p: Dictionary = pieces.get(old, {})
+	if p.is_empty() or old == ignore_uid or (p.data as BuildPieceData).id == d.id or (p.data as BuildPieceData).fixed \
+			or (p.data as BuildPieceData).size != Vector2i.ONE:
+		return ""
+	return old if check(d, at, turn, old) == &"" else ""
+
+
 ## Empties every layer (the pieces are added again from the save).
 func clear_pieces() -> void:
 	pieces.clear()

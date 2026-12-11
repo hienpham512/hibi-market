@@ -732,6 +732,8 @@ func _update_ghost() -> void:
 	_q = int(aim[1])
 	var spot: Dictionary = m.world.grid.place_check(d, at, turn, moving, _q)  # (polish-01 item 39: or on a host's surface)
 	var why: StringName = spot.why
+	if why == &"occupied" and moving.is_empty() and not m.world.grid.ground_to_replace(d, at, turn).is_empty():
+		why = &""  # (polish-02 #3: painted over the tile there)
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
 		if not blueprint:
@@ -869,7 +871,10 @@ func _try_place(from_click: bool) -> void:
 	var aim: Array = _aim(selected, point, "")
 	var at: Vector2i = aim[0]
 	var q: int = int(aim[1])
-	if not from_click and m.world.grid.place_check(selected, at, turn, "", q).why != &"":
+	var can: StringName = m.world.grid.place_check(selected, at, turn, "", q).why
+	if can == &"occupied" and not m.world.grid.ground_to_replace(selected, at, turn).is_empty():
+		can = &""  # (polish-02 #3: repainting a tile)
+	if not from_click and can != &"":
 		return  # (painting paths: silently skip cells that can't take one)
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
 		"blueprint": blueprint, "q": q})
@@ -877,7 +882,8 @@ func _try_place(from_click: bool) -> void:
 		await _keep_fine(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
-		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "q": q})
+		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "q": q,
+			"replaced": r.data.get("replaced", {})})
 		_redo.clear()
 		_after_change()
 		play._sound(&"knock")
@@ -998,6 +1004,9 @@ func undo() -> void:
 	match String(a.do):
 		"place":
 			ok = (await play.ask(&"undo_place", {"uid": a.uid})).accepted
+			var was: Dictionary = a.get("replaced", {})
+			if ok and not was.is_empty():  # (polish-02 #3: the tile it painted over comes back, from storage)
+				await play.ask(&"place_piece", {"id": was.id, "x": was.x, "z": was.z, "turn": was.turn, "confirmed": true})
 		"move":
 			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.from.x, "z": a.from.y, "turn": a.from_turn, "q": int(a.get("from_q", -1))})).accepted
 		"store":

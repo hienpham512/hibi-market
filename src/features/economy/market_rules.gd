@@ -1499,6 +1499,12 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var spot: Dictionary = grid.place_check(d, at, turn, "", q)  # (polish-01 item 39: or sitting on a host)
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
+	var replaced: Dictionary = {}
+	if why == &"occupied":  # (polish-02 #3: a ground tile painted over another: the old one back to storage)
+		var old_uid: String = grid.ground_to_replace(d, at, turn)
+		if not old_uid.is_empty():
+			replaced = _find_piece(old_uid)
+			why = &""
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
 		route = grid.route_to_road(d, at, turn, 24, "", q)
 		why = &""
@@ -1516,6 +1522,10 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 			paid = d.cost
 		else:
 			return _no(&"not_enough_coins")
+	if not replaced.is_empty():
+		game.market_pieces.erase(replaced)
+		if not bool(replaced.get("bp", false)):
+			game.build_inventory[String(replaced.id)] = int(game.build_inventory.get(String(replaced.id), 0)) + 1
 	var uid := "p%d" % game.next_uid
 	game.next_uid += 1
 	var entry: Dictionary = {"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid}
@@ -1531,6 +1541,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 		_record_built(d)
 	var out := _ok()
 	out.data = {"uid": uid, "path": laid}
+	if not replaced.is_empty():
+		out.data["replaced"] = {"id": String(replaced.id), "x": int(replaced.x), "z": int(replaced.z), "turn": int(replaced.turn)}
 	return out
 
 
