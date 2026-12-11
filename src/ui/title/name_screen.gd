@@ -1,7 +1,8 @@
 class_name NameScreen
 extends CanvasLayer
 ## Starting a new game (game-flow.md v3 section 0): name the market and the farm (one name for both: it goes on the
-## market's old gate, the farm's sign, the day record and the market tour), then choose whether to play the tutorial.
+## market's old gate, the farm's sign, the day record and the market tour). Polish-03 #35: no tutorial question: the
+## chapters are the tutorial.
 ## Allowed: letters of every supported language (and spaces, apostrophes, dashes inside), 2 to 16 characters, a gentle
 ## word filter. A view only: it emits the choice; the main scene sets the game up.
 
@@ -75,23 +76,6 @@ func _ready() -> void:
 	_ok.custom_minimum_size = Vector2(240, 42)
 	_ok.pressed.connect(_confirm)
 	col.add_child(_centred_control(_ok))
-	_ask = _card()
-	_ask.visible = false
-	var col2: VBoxContainer = _ask.get_child(0) as VBoxContainer
-	col2.add_child(_centred(UiStyle.title(tr("Play the tutorial?"), 18)))
-	col2.add_child(_centred(UiStyle.label(tr("About ten minutes with Village head Kuroda. You can replay it from the menu."), 10, UiStyle.MUTED)))
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override(&"separation", 14)
-	col2.add_child(row)
-	var yes: Button = UiStyle.night_button(tr("Yes, show me"), 13)
-	yes.custom_minimum_size = Vector2(170, 42)
-	yes.pressed.connect(func() -> void: _finish(true))
-	row.add_child(yes)
-	var skip: Button = UiStyle.night_button(tr("Skip"), 13)
-	skip.custom_minimum_size = Vector2(120, 42)
-	skip.pressed.connect(func() -> void: _finish(false))
-	row.add_child(skip)
 	_refresh()
 	_edit.grab_focus.call_deferred()
 
@@ -141,8 +125,7 @@ func _refresh() -> void:
 func _confirm() -> void:
 	if check(_edit.text) != &"":
 		return
-	_step.visible = false
-	_ask.visible = true
+	_finish(false)  # (polish-03 #35: no separate tutorial: the chapters are the tutorial)
 
 
 func _finish(tutorial: bool) -> void:

@@ -4724,3 +4724,18 @@ places it with build mode, and Done builds it where it was put.
   - Care actions (#18) are added with that item.
 - #23: a hired staff member's card has a Details button: role, speed (`MarketRules.staff_speed`: 15% faster a
   level), hire price and daily pay, contract time left, and the last 24 minutes' work.
+
+## D348 — Polish-03 #35–36: the chapters are the tutorial, in a sensible order (11 Dec 2026)
+- The separate tutorial is gone. Removed: `Tutorial`, its demos, the new game's "Play the tutorial?" question and
+  the menu's Tutorial button. An older save's tutorial counts as over.
+- The tutorial's quick timers now belong to the first chapter: a new game has `quick_start`, and
+  `GameState.quick()` is true in chapter 1. Crops grow in 8 s, workshop jobs take 8 s, stall cooking 6 s, and a
+  harvested plot needs no hoe.
+- Chapter 1: plant 2, harvest 2, make mochi (was 3 and 3).
+- Chapter 2, reordered: place your vegetable stall (Build), put 5 goods in a stall, sell 5 goods, build your first
+  sweets store. Selling used to come first.
+- The other chapters were checked and already made sense.
+- `test_chapter_order`: walks every goal in order. Each goal kind has what must come before it (plant before
+  harvest, a stall before stocking, stocking before selling, a home before residents, decorations before
+  atmosphere, selling before orders). The test also checks that what a goal asks to build (a town building or farm
+  building) opens by the level reachable at that point.

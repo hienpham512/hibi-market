@@ -25,7 +25,8 @@ func test_the_name_and_tutorial_are_saved() -> void:
 	back.free()
 
 
-func test_the_tutorial_grows_in_seconds() -> void:
+## Polish-03 #35: the first chapter (a new game's quick start) grows in seconds; from the second, the normal time.
+func test_the_first_chapter_grows_in_seconds() -> void:
 	var clock := FixedUtcClock.new()
 	clock.time = 1_800_000_000
 	UtcClock.set_shared(clock)
@@ -36,10 +37,11 @@ func test_the_tutorial_grows_in_seconds() -> void:
 	game.coins = 100
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
-	game.tutorial_active = true
+	game.quick_start = true
+	game.chapter = 1
 	backend.submit(BackendRequest.new(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false, "ordinal": 0}))
-	clock.time += 5
-	assert_eq(MarketRules.growth(game, "farm:1"), 1.0, "daikon ready in seconds during the tutorial")
-	game.tutorial_active = false
-	assert_true(MarketRules.growth(game, "farm:1") < 1.0, "the normal time otherwise")
+	clock.time += 9
+	assert_eq(MarketRules.growth(game, "farm:1"), 1.0, "daikon ready in seconds in the first chapter")
+	game.chapter = 2
+	assert_true(MarketRules.growth(game, "farm:1") < 1.0, "the normal time from the second chapter")
 	game.free()

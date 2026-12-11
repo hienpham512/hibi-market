@@ -102,3 +102,13 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
 - Outside build mode a shop only buys into the inventory; it never opens build mode. Saplings are planted the same
   way: from Owned, with the shop opening on Trees.
 - Leaving the place closes build mode, keeping the changes and dropping the unpaid cart.
+
+## The chapters are the tutorial (polish-03 #35–36, D348)
+There is no separate tutorial (no question on a new game, no Tutorial in the menu). The chapters teach the game:
+- Chapter 1 is quick: plant 2, harvest 2, make mochi. While it lasts (a new game's `quick_start`), crops, workshop
+  jobs and stall cooking finish in seconds.
+- Chapter 2 is in a sensible order: place the vegetable stall, put 5 goods in a stall, sell 5, then build the sweets
+  store.
+- Goals already done reward at once (polish-02 #9/#13).
+- `tests/unit/test_chapter_order.gd` checks every chapter's order: no goal needs what only a later goal gives, and
+  what a goal asks to build opens by then.

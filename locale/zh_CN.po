@@ -264,9 +264,6 @@ msgstr "布置好的房间"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
-msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
-msgstr "黑田送的礼物：一盏街灯（建造 → 装饰）。"
-
 msgid "A happy customer"
 msgstr "开心的客人"
 
@@ -351,9 +348,6 @@ msgstr "那里种不了树苗。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "树苗：可种在草地任意处，会一次次结果。"
 
-msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
-msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
-
 msgid "A story begins"
 msgstr "故事开始"
 
@@ -374,9 +368,6 @@ msgstr "一位旅客"
 
 msgid "A workshop"
 msgstr "工坊"
-
-msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
-msgstr "和黑田村长一起约十分钟。可以在菜单中重玩。"
 
 msgid "Aburaage"
 msgstr "油豆腐皮"
@@ -1164,9 +1155,6 @@ msgstr "顾客会因喜欢的装饰更常光临。"
 msgid "Customers in town now"
 msgstr "现在镇上的客人"
 
-msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
-msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第一笔生意吧！"
-
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "顾客会找长椅或有顶的地方吃东西。"
 
@@ -1337,9 +1325,6 @@ msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 
 msgid "Dutch glassware"
 msgstr "荷兰玻璃器"
-
-msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
-msgstr "每天在午夜自动结束：点左下角的日期牌查看报告。现在回农场吧。"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "每项工作立即开始，与其他同时进行，你不在时也一样。升级可增加位置、加快速度。"
@@ -1914,9 +1899,6 @@ msgstr "地面"
 msgid "Grow"
 msgstr "扩充"
 
-msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
-msgstr "在农场种植、制作商品，随时给摊位补货：市集从不打烊。从现在起它是你的了！"
-
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
 
@@ -1983,8 +1965,8 @@ msgstr "收获"
 msgid "Harvest %d fields"
 msgstr "收获 %d 块田"
 
-msgid "Harvest 3 fields"
-msgstr "收获 3 块田"
+msgid "Harvest 2 fields"
+msgstr "收获2块田"
 
 msgid "Harvest Book"
 msgstr "收获图鉴"
@@ -2003,9 +1985,6 @@ msgstr "收获：%d"
 
 msgid "Have 16 residents"
 msgstr "拥有 16 位居民"
-
-msgid "Have 5 goods on the shelves"
-msgstr "货架上摆 5 件商品"
 
 msgid "Have 8 residents"
 msgstr "拥有 8 位居民"
@@ -2571,9 +2550,6 @@ msgstr "起居室"
 msgid "Loaded"
 msgstr "已装船"
 
-msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
-msgstr "仔细看看：点击摊位查看销售，再试试“正面视角”从街上观看。"
-
 msgid "Lord of the market"
 msgstr "集市之主"
 
@@ -3108,9 +3084,6 @@ msgstr "告示牌"
 msgid "Notifications"
 msgstr "通知"
 
-msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
-msgstr "现在做商品：把米放进点心坊，再领取麻糬。"
-
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
@@ -3399,6 +3372,9 @@ msgstr "放置 3 盏灯笼"
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
 
+msgid "Place your vegetable stall at the market (Build)"
+msgstr "在集市摆放你的蔬菜摊（建造）"
+
 msgid "Place..."
 msgstr "放置…"
 
@@ -3411,8 +3387,8 @@ msgstr "木板"
 msgid "Plant %d crops"
 msgstr "种下 %d 株作物"
 
-msgid "Plant 3 crops at the farm"
-msgstr "在农田种 3 次作物"
+msgid "Plant 2 crops at the farm"
+msgstr "在农场种2株作物"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
@@ -3422,9 +3398,6 @@ msgstr "种植"
 
 msgid "Plaster wall"
 msgstr "白灰墙"
-
-msgid "Play the tutorial?"
-msgstr "要玩新手教程吗？"
 
 msgid "Plaza paving"
 msgstr "广场铺石"
@@ -3476,6 +3449,9 @@ msgstr "繁荣的"
 
 msgid "Purin"
 msgstr "布丁"
+
+msgid "Put 5 goods in a stall"
+msgstr "在摊位摆上5件货品"
 
 msgid "Put back"
 msgstr "收起"
@@ -3557,9 +3533,6 @@ msgstr "完成"
 
 msgid "Ready to harvest"
 msgstr "可收获"
-
-msgid "Ready! The market is open day and night: customers come, queue and buy."
-msgstr "准备好了！市集日夜开放：顾客会来排队购买。"
 
 msgid "Recipe Book"
 msgstr "食谱图鉴"
@@ -3942,12 +3915,6 @@ msgstr "丝绸"
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "七页共六十个成就，每个都显示进度。\n每达成一个都会获得经验和心付。"
 
-msgid "Skip"
-msgstr "跳过"
-
-msgid "Skip the tutorial"
-msgstr "跳过教程"
-
 msgid "Small stone lantern"
 msgstr "小石灯笼"
 
@@ -4098,9 +4065,6 @@ msgstr "可放在"
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
-msgid "Start playing"
-msgstr "开始游戏"
-
 msgid "Started making"
 msgstr "开始制作"
 
@@ -4115,9 +4079,6 @@ msgstr "阶段 %d：%d 个位置，快 %d%% · 等级 %d"
 
 msgid "Stepping stones"
 msgstr "踏脚石"
-
-msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
-msgstr "上货：点击摊位，把萝卜摆上货架。价格已是建议价。"
 
 msgid "Stone"
 msgstr "石头"
@@ -4470,9 +4431,6 @@ msgstr "集市庙会：就在今天！"
 msgid "The market is closed: open it and customers come to buy."
 msgstr "市集关着：开市后顾客就会来买。"
 
-msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "市集空空的。打开建造，在大门旁的旧路边放下蔬菜摊。"
-
 msgid "The market is open day and night. The first day's report comes at midnight."
 msgstr "市集日夜开放。第一天的报告会在午夜送到。"
 
@@ -4764,9 +4722,6 @@ msgstr "旋转"
 msgid "Turn (R)"
 msgstr "旋转 (R)"
 
-msgid "Tutorial"
-msgstr "教程"
-
 msgid "Twenty chapters read"
 msgstr "读了二十章"
 
@@ -4938,9 +4893,6 @@ msgstr "盈凸月"
 msgid "Weather: %s"
 msgstr "天气：%s"
 
-msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "欢迎来到奶奶的农场！先种点东西：在田里种萝卜，然后收获。（今天几秒就长好。）"
-
 msgid "Welcome your first 2 residents"
 msgstr "迎来你的前2位居民"
 
@@ -5028,9 +4980,6 @@ msgstr "烤饭团"
 msgid "Yakitori stall"
 msgstr "烤鸡串摊"
 
-msgid "Yes, show me"
-msgstr "好，教我吧"
-
 msgid "Yomogi herbs"
 msgstr "艾草"
 
@@ -5081,9 +5030,6 @@ msgstr "你的农舍"
 
 msgid "Your fields"
 msgstr "你的田地"
-
-msgid "Your goods wait in the storehouse. Now go to the market."
-msgstr "货物在仓库里。现在去市集吧。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"

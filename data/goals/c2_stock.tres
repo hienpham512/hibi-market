@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c2_stock"
-order = 5
-text = "Have 5 goods on the shelves"
+order = 4
+text = "Put 5 goods in a stall"
 kind = &"stock"
 target = 5
 coins = 30

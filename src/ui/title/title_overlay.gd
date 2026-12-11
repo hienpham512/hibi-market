@@ -6,7 +6,6 @@ extends CanvasLayer
 signal continue_pressed
 signal new_game_pressed
 signal to_title_pressed
-signal tutorial_pressed
 signal achievements_pressed
 
 var has_save: bool = false
@@ -63,7 +62,6 @@ func _build_main() -> void:
 			_main.visible = false
 			_settings.visible = true))
 		_main.add_child(_big(tr("Achievements"), func() -> void: achievements_pressed.emit()))
-		_main.add_child(_big(tr("Tutorial"), func() -> void: tutorial_pressed.emit()))
 		_main.add_child(_big(tr("Save and back to the title"), func() -> void: to_title_pressed.emit()))
 		_main.add_child(_big(tr("Quit"), func() -> void:
 			get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)

@@ -22,7 +22,6 @@ var title: TitleOverlay
 static var skip_title: bool = false
 ## A new game is being started after a reload: show the naming screen.
 static var naming: bool = false
-var tutorial: Tutorial
 var _discard: bool = false
 var _menu: TitleOverlay
 ## How much bigger than real scale people look in the places (game-flow.md section 5).
@@ -185,10 +184,6 @@ func _ready() -> void:
 			var se := SessionExtrasDemo.new()
 			add_child(se)
 			se.run.call_deferred(self, arg.trim_prefix("--session-extras-demo="))
-		if arg.begins_with("--tutorial-demo="):
-			var td := TutorialDemo.new()
-			add_child(td)
-			td.run.call_deferred(self, arg.trim_prefix("--tutorial-demo="))
 		if arg.begins_with("--cozy-demo="):
 			var cz := CozyDemo.new()
 			add_child(cz)
@@ -233,10 +228,6 @@ func _ready() -> void:
 			var od := OrdersDemo.new()
 			add_child(od)
 			od.run.call_deferred(self, arg.trim_prefix("--orders-demo="))
-		if arg.begins_with("--phase0-demo="):
-			var p0 := Phase0Demo.new()
-			add_child(p0)
-			p0.run.call_deferred(self, arg.trim_prefix("--phase0-demo="))
 		if arg.begins_with("--build-demo="):
 			var demo := BuildDemo.new()
 			add_child(demo)
@@ -314,9 +305,6 @@ func _open_menu() -> void:
 	_menu.achievements_pressed.connect(func() -> void:
 		_menu.queue_free()
 		play.open_achievements())
-	_menu.tutorial_pressed.connect(func() -> void:
-		_menu.queue_free()
-		start_tutorial())
 	_menu.to_title_pressed.connect(func() -> void:
 		game.save_game()
 		get_tree().reload_current_scene())
@@ -335,10 +323,8 @@ func _start() -> void:
 		var away: BackendResult = await play.ask(&"away_sales", {})
 		if away.accepted and int(away.data.sold) > 0:
 			hud.toast(Money.t(tr("While you were away: %d sold, +%d銭")) % [int(away.data.sold), int(away.data.earned)])
-	if game.tutorial_step >= 0:  # (the tutorial first; the story's opening scene after it)
-		start_tutorial()
-	else:
-		play.play_intro()  # (the story: the current chapter's opening scene, once)
+	game.tutorial_step = -1  # (polish-03 #35: the chapters are the tutorial; an older save's tutorial is over)
+	play.play_intro()  # (the story: the current chapter's opening scene, once)
 
 
 ## A new game: name the market and farm, choose the tutorial, then play.
@@ -347,26 +333,13 @@ func _name_new_game() -> void:
 		title.visible = false
 	var screen := NameScreen.new()
 	add_child(screen)
-	screen.chosen.connect(func(town_name: String, with_tutorial: bool) -> void:
+	screen.chosen.connect(func(town_name: String, _with_tutorial: bool) -> void:
 		game.town_name = town_name
-		game.tutorial_step = 0 if with_tutorial else -1
+		game.tutorial_step = -1
+		game.quick_start = true  # (polish-03 #35: the first chapter goes quickly)
 		_show_names()
 		game.save_game()
 		_start())
-
-
-## The tutorial from its current step (also replayed from the menu).
-func start_tutorial() -> void:
-	if is_instance_valid(tutorial):
-		return
-	if game.tutorial_step < 0:
-		game.tutorial_step = 0
-	tutorial = Tutorial.new()
-	tutorial.places = self
-	tutorial.play = play
-	tutorial.game = game
-	add_child(tutorial)
-	tutorial.finished.connect(func() -> void: play.play_intro())
 
 
 ## The market's and the farm's name on their signs.
@@ -384,6 +357,7 @@ func _process(delta: float) -> void:
 ## A new player's start: enough coins to build the first shops and stock them (the owner, 8 Dec: "too little money,
 ## can not do anything"), seeds, rice and daikon to begin with.
 func _starter_game() -> void:
+	game.quick_start = true  # (polish-03 #35: the first chapter goes quickly)
 	game.coins = GameState.STARTER_COINS
 	game.storehouse = {"rice": 10, "daikon": 6}
 	game.seeds = GameState.STARTER_SEEDS.duplicate()

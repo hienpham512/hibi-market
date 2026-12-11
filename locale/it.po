@@ -264,9 +264,6 @@ msgstr "Una stanza arredata"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo da %s: una lanterna da neve da posare (magazzino)."
 
-msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
-msgstr "Un regalo da Kuroda: un lampione da posare (Costruisci, Decorazioni)."
-
 msgid "A happy customer"
 msgstr "Un cliente felice"
 
@@ -351,9 +348,6 @@ msgstr "Lì non si è potuto piantare l'alberello."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Un alberello: piantalo ovunque nel prato; dà frutti più e più volte."
 
-msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
-msgstr "Una richiesta speciale: nonna Fumi vuole dei mochi. Cliccala, accetta, poi consegna dagli Ordini."
-
 msgid "A story begins"
 msgstr "Comincia una storia"
 
@@ -374,9 +368,6 @@ msgstr "Un visitatore"
 
 msgid "A workshop"
 msgstr "Un laboratorio"
-
-msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
-msgstr "Una decina di minuti con il capo Kuroda. Ripetibile dal menu."
 
 msgid "Aburaage"
 msgstr "Aburaage"
@@ -1164,9 +1155,6 @@ msgstr "I clienti vengono più spesso per le decorazioni che amano."
 msgid "Customers in town now"
 msgstr "Clienti in città ora"
 
-msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
-msgstr "I clienti fanno la fila alla tua bancarella, che vende da sola. Guarda la tua prima vendita!"
-
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "I clienti cercano una panchina o un posto coperto per mangiare."
 
@@ -1337,9 +1325,6 @@ msgstr "Crepuscolo: le lanterne si accendono, presto gli spiriti verranno al mer
 
 msgid "Dutch glassware"
 msgstr "Vetri olandesi"
-
-msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
-msgstr "Ogni giorno finisce da solo a mezzanotte: tocca l'insegna del giorno in basso a sinistra per il resoconto. Ora torna alla fattoria."
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Ogni lavoro parte subito e procede accanto agli altri, anche quando non ci sei. Migliora per più postazioni e velocità."
@@ -1914,9 +1899,6 @@ msgstr "Il terreno"
 msgid "Grow"
 msgstr "Crescere"
 
-msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
-msgstr "Coltiva e produci alla fattoria, e riempi le bancarelle quando vuoi: il mercato non chiude mai. Ora è tuo!"
-
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Coltiva il tè e tostalo alla fattoria, e riaprirò la casa da tè."
 
@@ -1983,8 +1965,8 @@ msgstr "Raccogli"
 msgid "Harvest %d fields"
 msgstr "Raccogliere %d campi"
 
-msgid "Harvest 3 fields"
-msgstr "Raccogli 3 campi"
+msgid "Harvest 2 fields"
+msgstr "Raccogliere 2 campi"
 
 msgid "Harvest Book"
 msgstr "Libro dei raccolti"
@@ -2003,9 +1985,6 @@ msgstr "Raccolto: %d"
 
 msgid "Have 16 residents"
 msgstr "Avere 16 abitanti"
-
-msgid "Have 5 goods on the shelves"
-msgstr "Avere 5 merci sugli scaffali"
 
 msgid "Have 8 residents"
 msgstr "Avere 8 abitanti"
@@ -2571,9 +2550,6 @@ msgstr "Soggiorno"
 msgid "Loaded"
 msgstr "Caricata"
 
-msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
-msgstr "Guarda da vicino: clicca la bancarella per le vendite, poi prova la Vista frontale dalla strada."
-
 msgid "Lord of the market"
 msgstr "Signore del mercato"
 
@@ -3108,9 +3084,6 @@ msgstr "Bacheca"
 msgid "Notifications"
 msgstr "Notifiche"
 
-msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
-msgstr "Ora un prodotto: metti il riso nella cucina dei dolci e ritira i mochi."
-
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -3399,6 +3372,9 @@ msgstr "Posa 3 lanterne"
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Posale: alzano l'atmosfera della città."
 
+msgid "Place your vegetable stall at the market (Build)"
+msgstr "Posiziona il tuo banco di verdure al mercato (Costruisci)"
+
 msgid "Place..."
 msgstr "Posiziona…"
 
@@ -3411,8 +3387,8 @@ msgstr "Asse"
 msgid "Plant %d crops"
 msgstr "Piantare %d colture"
 
-msgid "Plant 3 crops at the farm"
-msgstr "Pianta 3 colture alla fattoria"
+msgid "Plant 2 crops at the farm"
+msgstr "Piantare 2 colture alla fattoria"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Piantala su qualsiasi prato libero: primi frutti in %s, poi %d frutti ogni %s."
@@ -3422,9 +3398,6 @@ msgstr "Piantato"
 
 msgid "Plaster wall"
 msgstr "Muro intonacato"
-
-msgid "Play the tutorial?"
-msgstr "Giocare il tutorial?"
 
 msgid "Plaza paving"
 msgstr "Lastricato della piazza"
@@ -3476,6 +3449,9 @@ msgstr "prospero"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Put 5 goods in a stall"
+msgstr "Mettere 5 merci in un banco"
 
 msgid "Put back"
 msgstr "Riponi"
@@ -3557,9 +3533,6 @@ msgstr "Pronto"
 
 msgid "Ready to harvest"
 msgstr "Pronto da raccogliere"
-
-msgid "Ready! The market is open day and night: customers come, queue and buy."
-msgstr "Pronto! Il mercato è aperto giorno e notte: i clienti arrivano, fanno la fila e comprano."
 
 msgid "Recipe Book"
 msgstr "Libro delle ricette"
@@ -3942,12 +3915,6 @@ msgstr "Stoffa di seta"
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sessanta obiettivi su sette pagine, ognuno con i suoi progressi.\nOgnuno ottenuto dà esperienza e kokorozuke."
 
-msgid "Skip"
-msgstr "Salta"
-
-msgid "Skip the tutorial"
-msgstr "Salta il tutorial"
-
 msgid "Small stone lantern"
 msgstr "Piccola lanterna di pietra"
 
@@ -4098,9 +4065,6 @@ msgstr "Sta su"
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Comincia da qui. Coltiva qualcosa. Una città vive di ciò che danno i suoi campi."
 
-msgid "Start playing"
-msgstr "Inizia a giocare"
-
 msgid "Started making"
 msgstr "Avviato"
 
@@ -4115,9 +4079,6 @@ msgstr "Livello %d: %d posti, %d%% più veloce · livello %d"
 
 msgid "Stepping stones"
 msgstr "Pietre di passaggio"
-
-msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
-msgstr "Riforniscila: clicca la bancarella e metti il daikon sugli scaffali. I prezzi sono già consigliati."
 
 msgid "Stone"
 msgstr "Pietra"
@@ -4470,9 +4431,6 @@ msgstr "La fiera del mercato: oggi!"
 msgid "The market is closed: open it and customers come to buy."
 msgstr "Il mercato è chiuso: aprilo e i clienti verranno a comprare."
 
-msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "Il mercato è vuoto. Apri Costruisci e metti la bancarella delle verdure sulla vecchia strada, vicino alla porta."
-
 msgid "The market is open day and night. The first day's report comes at midnight."
 msgstr "Il mercato è aperto giorno e notte. Il primo resoconto arriva a mezzanotte."
 
@@ -4764,9 +4722,6 @@ msgstr "Ruota"
 msgid "Turn (R)"
 msgstr "Ruota (R)"
 
-msgid "Tutorial"
-msgstr "Tutorial"
-
 msgid "Twenty chapters read"
 msgstr "Venti capitoli letti"
 
@@ -4938,9 +4893,6 @@ msgstr "Gibbosa crescente"
 msgid "Weather: %s"
 msgstr "Meteo: %s"
 
-msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "Benvenuto alla fattoria della nonna! Prima coltiva qualcosa: pianta il daikon in un campo, poi raccoglilo. (Oggi cresce in pochi secondi.)"
-
 msgid "Welcome your first 2 residents"
 msgstr "Accogli i tuoi primi 2 abitanti"
 
@@ -5028,9 +4980,6 @@ msgstr "Onigiri alla griglia"
 msgid "Yakitori stall"
 msgstr "Bancarella di yakitori"
 
-msgid "Yes, show me"
-msgstr "Sì, mostrami"
-
 msgid "Yomogi herbs"
 msgstr "Erbe yomogi"
 
@@ -5081,9 +5030,6 @@ msgstr "La tua casa colonica"
 
 msgid "Your fields"
 msgstr "I tuoi campi"
-
-msgid "Your goods wait in the storehouse. Now go to the market."
-msgstr "La tua merce aspetta nel magazzino. Ora vai al mercato."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Tua nonna faceva i mochi migliori della città. Hai le sue mani."

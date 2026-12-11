@@ -129,7 +129,10 @@ var extras_first: bool = true
 var town_extras: int = 0             # what the town gained later, added once (MarketWorld.TOWN_EXTRAS, D216)
 var town_name: String = ""            # the market's and the farm's name (game-flow v3 section 0)
 var tutorial_step: int = -1           # the tutorial's step while it runs, -1 when done or skipped
-var tutorial_active: bool = false     # (not saved: crops and workshops finish in seconds while the tutorial runs)
+var tutorial_active: bool = false     # (not saved: the old tutorial's quick mode; polish-03 #35: scripts only)
+## Polish-03 #35 (the owner: "the chapters are the tutorial; make them go faster: quicker steps early on"): a new
+## game's first chapter runs quick (crops, the first jobs and cooking in seconds) until its last goal is claimed.
+var quick_start: bool = false
 var story_seen: Array = []            # chapters whose opening scene was shown
 var atmosphere: int = 0               # the market's atmosphere, as last measured (story goals read it)
 var requests: Dictionary = {}         # resident id -> {item, count, coins}: what they asked for
@@ -291,6 +294,11 @@ func count_built(type_id: StringName) -> int:
 
 
 ## A goal's progress: counted from what was done, or read from the game (level, residents, atmosphere).
+## Polish-03 #35: quick timers (the old tutorial's, now the first chapter's).
+func quick() -> bool:
+	return tutorial_active or (quick_start and chapter <= 1)
+
+
 func goal_have(g: GoalData) -> int:
 	if g.state:
 		match String(g.kind):
@@ -484,7 +492,7 @@ func _base_dict() -> Dictionary:
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
-		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "town_seeded": town_seeded, "extras_first": extras_first, "town_extras": town_extras, "requests": requests, "hearts": hearts,
+		"land_plots": land_plots, "next_uid": next_uid, "town_name": town_name, "tutorial_step": tutorial_step, "quick_start": quick_start, "town_seeded": town_seeded, "extras_first": extras_first, "town_extras": town_extras, "requests": requests, "hearts": hearts,
 		"next_request_at": next_request_at, "taken": taken, "away_until": away_until, "rare_dip_until": rare_dip_until,
 		"order_slots": order_slots, "today": today, "records": records,
 		"market_open_at": market_open_at, "market_days": market_days}
@@ -598,6 +606,7 @@ func from_dict(d: Dictionary) -> void:
 	extras_first = bool(d.get("extras_first", false))
 	town_extras = int(d.get("town_extras", 0))
 	tutorial_step = int(d.get("tutorial_step", -1))
+	quick_start = bool(d.get("quick_start", false))
 	requests = d.get("requests", {})
 	hearts = _ints(d.get("hearts", {}))
 	next_request_at = int(d.get("next_request_at", 0))

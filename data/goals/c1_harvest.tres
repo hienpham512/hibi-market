@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"c1_harvest"
 order = 1
-text = "Harvest 3 fields"
+text = "Harvest 2 fields"
 kind = &"harvest"
-target = 3
+target = 2
 coins = 20
 fox = 0
 xp = 5

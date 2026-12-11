@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c5_atmosphere"
-order = 14
+order = 15
 text = "Raise the town's atmosphere to 220"
 kind = &"atmosphere"
 target = 220

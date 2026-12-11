@@ -206,7 +206,7 @@ static func growth(state: GameState, field: String) -> float:
 	var crop: ItemData = state.items.get(StringName(f.crop)) as ItemData
 	if crop == null:
 		return 1.0
-	var seconds: float = 4.0 if state.tutorial_active else float(crop.grow_seconds)  # (the tutorial: seconds)
+	var seconds: float = 8.0 if state.quick() else float(crop.grow_seconds)  # (polish-03 #35: the first chapter: seconds)
 	if Extras.blessed(state):  # (a Mythic spirit's favour: D93)
 		seconds /= Extras.BLESSING_GROWTH
 	return clampf(float(state.now() - int(f.planted_at)) / seconds, 0.0, 1.0)
@@ -221,7 +221,7 @@ func _harvest(r: BackendRequest) -> BackendResult:
 		return _no(&"storehouse_full")
 	game.field_last[field] = String(crop.id)  # (field hands replant what grew here: D90)
 	game.fields.erase(field)
-	if not crop.paddy and not game.tutorial_active:  # (the plot is bare soil again: hoe it before the next seed, D136)
+	if not crop.paddy and not game.quick():  # (the plot is bare soil again: hoe it before the next seed, D136)
 		game.untilled[field] = true
 	game.add_item(crop.id, crop.harvest)
 	game.add_xp(crop.xp * crop.harvest)
@@ -318,7 +318,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
-		"seconds": 4 if game.tutorial_active else craft_seconds(recipe, at_level)}
+		"seconds": 8 if game.quick() else craft_seconds(recipe, at_level)}
 	# polish-02 #8 (the owner: "factories: no queue order; each Make starts its own timer at once and runs in parallel;
 	# the number of parallel jobs = the factory's slots"): it starts now, beside the others; the soonest to end is kept
 	# in front (the factory's "ready" is its front job)
@@ -2220,7 +2220,7 @@ static func fruit_progress(state: GameState, plot: String) -> float:
 		return 1.0
 	var picked: int = int(o.get("picked_at", 0))
 	var start: int = picked if picked > 0 else int(o.planted_at)
-	var need: float = 4.0 if state.tutorial_active else float(t.regrow_seconds if picked > 0 else t.first_seconds)
+	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds)
 	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
 
 

@@ -264,9 +264,6 @@ msgstr "家具のある部屋"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 
-msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
-msgstr "黒田さんからの贈り物：街灯（建てる → 飾り）。"
-
 msgid "A happy customer"
 msgstr "うれしいお客さん"
 
@@ -351,9 +348,6 @@ msgstr "そこには苗木を植えられませんでした。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "苗木：草地のどこにでも植えられ、何度も実をつけます。"
 
-msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
-msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
-
 msgid "A story begins"
 msgstr "物語の始まり"
 
@@ -374,9 +368,6 @@ msgstr "旅のお客さん"
 
 msgid "A workshop"
 msgstr "工房"
-
-msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
-msgstr "黒田村長と十分ほど。メニューからもう一度見られます。"
 
 msgid "Aburaage"
 msgstr "油揚げ"
@@ -1164,9 +1155,6 @@ msgstr "お客さんは好きな飾りがあると、よく来ます。"
 msgid "Customers in town now"
 msgstr "今町にいるお客さん"
 
-msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
-msgstr "お客さんがお店に並びます。お店はひとりでに売ってくれます。最初の売り上げを見てみましょう！"
-
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "お客さんはベンチか屋根のある場所で食べたがります。"
 
@@ -1337,9 +1325,6 @@ msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやっ
 
 msgid "Dutch glassware"
 msgstr "オランダのギヤマン"
-
-msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
-msgstr "一日は真夜中にひとりでに終わります。左下の日付の札をタップすると報告が見られます。さあ、畑に戻りましょう。"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "どの仕事もすぐ始まり、ほかと同時に進みます。留守の間も。強化で場所が増え、早くなります。"
@@ -1914,9 +1899,6 @@ msgstr "地面"
 msgid "Grow"
 msgstr "増やす"
 
-msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
-msgstr "畑で育てて品物を作り、いつでも店に並べましょう。市は閉まりません。ここはもうあなたの市です！"
-
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
 
@@ -1983,8 +1965,8 @@ msgstr "収穫"
 msgid "Harvest %d fields"
 msgstr "畑を%d枚収穫する"
 
-msgid "Harvest 3 fields"
-msgstr "畑を3回収穫する"
+msgid "Harvest 2 fields"
+msgstr "畑を2つ収穫する"
 
 msgid "Harvest Book"
 msgstr "収穫図鑑"
@@ -2003,9 +1985,6 @@ msgstr "収穫：%d"
 
 msgid "Have 16 residents"
 msgstr "住民を16人にする"
-
-msgid "Have 5 goods on the shelves"
-msgstr "棚に品物を5つ並べる"
 
 msgid "Have 8 residents"
 msgstr "住民を8人にする"
@@ -2571,9 +2550,6 @@ msgstr "居間"
 msgid "Loaded"
 msgstr "積み込み済み"
 
-msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
-msgstr "近くで見てみましょう：屋台をクリックして売上を見て、「正面から」で通りから眺めてみましょう。"
-
 msgid "Lord of the market"
 msgstr "市の主"
 
@@ -3108,9 +3084,6 @@ msgstr "掲示板"
 msgid "Notifications"
 msgstr "お知らせ"
 
-msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
-msgstr "次は品物づくり：菓子工房にお米を入れて、お餅を受け取りましょう。"
-
 msgid "Nurarihyon"
 msgstr "ぬらりひょん"
 
@@ -3399,6 +3372,9 @@ msgstr "提灯を3つ置く"
 msgid "Place them: they raise the town's atmosphere."
 msgstr "置きましょう：町の雰囲気が上がります。"
 
+msgid "Place your vegetable stall at the market (Build)"
+msgstr "市場に八百屋の屋台を置く（建築）"
+
 msgid "Place..."
 msgstr "置く…"
 
@@ -3411,8 +3387,8 @@ msgstr "板"
 msgid "Plant %d crops"
 msgstr "作物を%d個植える"
 
-msgid "Plant 3 crops at the farm"
-msgstr "畑に作物を3つ植える"
+msgid "Plant 2 crops at the farm"
+msgstr "農場に作物を2つ植える"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "空いている草地ならどこでも植えられます。%sで最初の実がなり、その後は%d個ずつ%sごとになります。"
@@ -3422,9 +3398,6 @@ msgstr "植えた"
 
 msgid "Plaster wall"
 msgstr "漆喰の塀"
-
-msgid "Play the tutorial?"
-msgstr "チュートリアルを遊びますか？"
 
 msgid "Plaza paving"
 msgstr "広場の石畳"
@@ -3476,6 +3449,9 @@ msgstr "繁盛"
 
 msgid "Purin"
 msgstr "プリン"
+
+msgid "Put 5 goods in a stall"
+msgstr "屋台に品物を5つ並べる"
 
 msgid "Put back"
 msgstr "しまう"
@@ -3557,9 +3533,6 @@ msgstr "できあがり"
 
 msgid "Ready to harvest"
 msgstr "収穫できる"
-
-msgid "Ready! The market is open day and night: customers come, queue and buy."
-msgstr "準備完了！市は昼も夜も開いています。お客さんが来て、並んで、買っていきます。"
 
 msgid "Recipe Book"
 msgstr "レシピ図鑑"
@@ -3942,12 +3915,6 @@ msgstr "絹織物"
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
 
-msgid "Skip"
-msgstr "スキップ"
-
-msgid "Skip the tutorial"
-msgstr "チュートリアルを飛ばす"
-
 msgid "Small stone lantern"
 msgstr "小さな石灯籠"
 
@@ -4098,9 +4065,6 @@ msgstr "置ける場所"
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "まずはここから。何か育ててごらん。町は畑の恵みで生きるものだ。"
 
-msgid "Start playing"
-msgstr "遊びはじめる"
-
 msgid "Started making"
 msgstr "作り始めた"
 
@@ -4115,9 +4079,6 @@ msgstr "段階%d：%d枠、%d%%速い・レベル%d"
 
 msgid "Stepping stones"
 msgstr "飛び石"
-
-msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
-msgstr "品を並べましょう：屋台をクリックして大根を棚に置きます。値段はおすすめが入っています。"
 
 msgid "Stone"
 msgstr "石"
@@ -4470,9 +4431,6 @@ msgstr "市の縁日：今日です！"
 msgid "The market is closed: open it and customers come to buy."
 msgstr "市は閉まっています。開けばお客さんが買いに来ます。"
 
-msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "市はからっぽです。建設を開いて、門のそばの古い道に八百屋の屋台を置きましょう。"
-
 msgid "The market is open day and night. The first day's report comes at midnight."
 msgstr "市は昼も夜も開いています。最初の報告は真夜中に届きます。"
 
@@ -4764,9 +4722,6 @@ msgstr "回す"
 msgid "Turn (R)"
 msgstr "回す (R)"
 
-msgid "Tutorial"
-msgstr "チュートリアル"
-
 msgid "Twenty chapters read"
 msgstr "二十章を読んだ"
 
@@ -4938,9 +4893,6 @@ msgstr "十三夜"
 msgid "Weather: %s"
 msgstr "天気：%s"
 
-msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "おばあちゃんの畑へようこそ！まずは育ててみましょう。畑に大根を植えて、収穫します（今日は数秒で育ちます）。"
-
 msgid "Welcome your first 2 residents"
 msgstr "最初の住人を2人迎える"
 
@@ -5028,9 +4980,6 @@ msgstr "焼きおにぎり"
 msgid "Yakitori stall"
 msgstr "焼き鳥屋台"
 
-msgid "Yes, show me"
-msgstr "はい、教えて"
-
 msgid "Yomogi herbs"
 msgstr "よもぎ"
 
@@ -5081,9 +5030,6 @@ msgstr "あなたの農家"
 
 msgid "Your fields"
 msgstr "あなたの畑"
-
-msgid "Your goods wait in the storehouse. Now go to the market."
-msgstr "品物は倉庫にあります。さあ、市へ行きましょう。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あなたもあの人の手をしてる。"

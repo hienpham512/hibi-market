@@ -67,7 +67,7 @@ func _cook(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(item), -int(recipe.inputs[item]) * portions)
 	var level: int = int(r.payload.get("level", 1))
 	game.crafting[COOKING + store] = {"recipe": String(recipe.id), "portions": portions, "start": game.now(),
-		"seconds": 3 if game.tutorial_active else batch_seconds(recipe, portions, level)}
+		"seconds": 6 if game.quick() else batch_seconds(recipe, portions, level)}
 	game.notify()
 	return BackendResult.accept("", {"seconds": int(game.crafting[COOKING + store].seconds)})
 

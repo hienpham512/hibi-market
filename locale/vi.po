@@ -264,9 +264,6 @@ msgstr "Một căn phòng có nội thất"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 
-msgid "A gift from Kuroda: a street lantern to place (Build, Decorations)."
-msgstr "Quà của Kuroda: một cây đèn đường (Xây, Trang trí)."
-
 msgid "A happy customer"
 msgstr "Một vị khách vui vẻ"
 
@@ -351,9 +348,6 @@ msgstr "Không trồng được cây con ở đó."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Cây con: trồng ở đâu trên đồng cỏ cũng được; nó ra quả hết lần này đến lần khác."
 
-msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
-msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
-
 msgid "A story begins"
 msgstr "Câu chuyện bắt đầu"
 
@@ -374,9 +368,6 @@ msgstr "Một vị khách"
 
 msgid "A workshop"
 msgstr "Một xưởng"
-
-msgid "About ten minutes with Village head Kuroda. You can replay it from the menu."
-msgstr "Khoảng mười phút cùng trưởng làng Kuroda. Có thể xem lại trong menu."
 
 msgid "Aburaage"
 msgstr "Đậu phụ chiên"
@@ -1164,9 +1155,6 @@ msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích.
 msgid "Customers in town now"
 msgstr "Khách đang ở thị trấn"
 
-msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
-msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hãy xem lần bán đầu tiên nhé!"
-
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "Khách tìm ghế dài hoặc chỗ có mái để ăn."
 
@@ -1337,9 +1325,6 @@ msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
 msgid "Dutch glassware"
 msgstr "Đồ thủy tinh Hà Lan"
-
-msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
-msgstr "Mỗi ngày tự kết thúc lúc nửa đêm: chạm vào biển ngày ở góc dưới bên trái để xem báo cáo. Giờ hãy quay về nông trại."
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Mỗi việc bắt đầu ngay và chạy song song, kể cả khi bạn vắng mặt. Nâng cấp để thêm chỗ và nhanh hơn."
@@ -1914,9 +1899,6 @@ msgstr "Mặt đất"
 msgid "Grow"
 msgstr "Phát triển"
 
-msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
-msgstr "Trồng trọt và làm hàng ở nông trại, bày hàng lên sạp bất cứ lúc nào: chợ không bao giờ đóng cửa. Giờ chợ là của bạn!"
-
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
 
@@ -1983,8 +1965,8 @@ msgstr "Thu hoạch"
 msgid "Harvest %d fields"
 msgstr "Thu hoạch %d ô ruộng"
 
-msgid "Harvest 3 fields"
-msgstr "Thu hoạch 3 ruộng"
+msgid "Harvest 2 fields"
+msgstr "Thu hoạch 2 ô ruộng"
 
 msgid "Harvest Book"
 msgstr "Sổ thu hoạch"
@@ -2003,9 +1985,6 @@ msgstr "Thu hoạch: %d"
 
 msgid "Have 16 residents"
 msgstr "Có 16 cư dân"
-
-msgid "Have 5 goods on the shelves"
-msgstr "Có 5 món trên kệ"
 
 msgid "Have 8 residents"
 msgstr "Có 8 cư dân"
@@ -2571,9 +2550,6 @@ msgstr "Phòng khách"
 msgid "Loaded"
 msgstr "Đã chất"
 
-msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
-msgstr "Nhìn kỹ hơn: nhấn vào quầy để xem doanh thu, rồi thử Nhìn trực diện từ ngoài phố."
-
 msgid "Lord of the market"
 msgstr "Chủ nhân khu chợ"
 
@@ -3108,9 +3084,6 @@ msgstr "Bảng tin"
 msgid "Notifications"
 msgstr "Thông báo"
 
-msgid "Now a good: put rice in the sweets kitchen and collect the mochi."
-msgstr "Giờ làm hàng: cho gạo vào bếp bánh kẹo rồi lấy mochi."
-
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
@@ -3399,6 +3372,9 @@ msgstr "Đặt 3 chiếc đèn lồng"
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 
+msgid "Place your vegetable stall at the market (Build)"
+msgstr "Đặt sạp rau của bạn ở chợ (Xây dựng)"
+
 msgid "Place..."
 msgstr "Đặt…"
 
@@ -3411,8 +3387,8 @@ msgstr "Ván gỗ"
 msgid "Plant %d crops"
 msgstr "Gieo %d cây trồng"
 
-msgid "Plant 3 crops at the farm"
-msgstr "Trồng 3 cây ở trang trại"
+msgid "Plant 2 crops at the farm"
+msgstr "Trồng 2 cây ở nông trại"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
@@ -3422,9 +3398,6 @@ msgstr "Đã trồng"
 
 msgid "Plaster wall"
 msgstr "Tường vữa"
-
-msgid "Play the tutorial?"
-msgstr "Chơi phần hướng dẫn?"
 
 msgid "Plaza paving"
 msgstr "Lát quảng trường"
@@ -3476,6 +3449,9 @@ msgstr "thịnh vượng"
 
 msgid "Purin"
 msgstr "Bánh flan"
+
+msgid "Put 5 goods in a stall"
+msgstr "Bày 5 món hàng lên sạp"
 
 msgid "Put back"
 msgstr "Cất đi"
@@ -3557,9 +3533,6 @@ msgstr "Xong"
 
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
-
-msgid "Ready! The market is open day and night: customers come, queue and buy."
-msgstr "Xong rồi! Chợ mở cả ngày lẫn đêm: khách đến, xếp hàng và mua."
 
 msgid "Recipe Book"
 msgstr "Sổ công thức"
@@ -3942,12 +3915,6 @@ msgstr "Vải lụa"
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."
 
-msgid "Skip"
-msgstr "Bỏ qua"
-
-msgid "Skip the tutorial"
-msgstr "Bỏ qua hướng dẫn"
-
 msgid "Small stone lantern"
 msgstr "Đèn đá nhỏ"
 
@@ -4098,9 +4065,6 @@ msgstr "Đặt trên"
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nhờ những gì ruộng đồng mang lại."
 
-msgid "Start playing"
-msgstr "Bắt đầu chơi"
-
 msgid "Started making"
 msgstr "Bắt đầu làm"
 
@@ -4115,9 +4079,6 @@ msgstr "Bậc %d: %d chỗ, nhanh hơn %d%% · cấp %d"
 
 msgid "Stepping stones"
 msgstr "Đá bước"
-
-msgid "Stock it: click the stall and put your daikon on its shelves. The prices are already suggested."
-msgstr "Bày hàng: nhấn vào quầy và đặt củ cải lên kệ. Giá đã được gợi ý sẵn."
 
 msgid "Stone"
 msgstr "Đá"
@@ -4470,9 +4431,6 @@ msgstr "Hội chợ: hôm nay!"
 msgid "The market is closed: open it and customers come to buy."
 msgstr "Chợ đang đóng: mở chợ thì khách sẽ đến mua."
 
-msgid "The market is empty. Open Build and place the vegetable stall by the old road at the gate."
-msgstr "Chợ còn trống. Mở Xây dựng và đặt quầy rau bên con đường cũ ở cổng."
-
 msgid "The market is open day and night. The first day's report comes at midnight."
 msgstr "Chợ mở cả ngày lẫn đêm. Báo cáo ngày đầu tiên sẽ có lúc nửa đêm."
 
@@ -4764,9 +4722,6 @@ msgstr "Xoay"
 msgid "Turn (R)"
 msgstr "Xoay (R)"
 
-msgid "Tutorial"
-msgstr "Hướng dẫn"
-
 msgid "Twenty chapters read"
 msgstr "Đã đọc hai mươi chương"
 
@@ -4938,9 +4893,6 @@ msgstr "Trăng khuyết đầu tháng"
 msgid "Weather: %s"
 msgstr "Thời tiết: %s"
 
-msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
-msgstr "Chào mừng đến nông trại của bà! Trước hết hãy trồng: gieo củ cải trên ruộng rồi thu hoạch. (Hôm nay chỉ mất vài giây.)"
-
 msgid "Welcome your first 2 residents"
 msgstr "Chào đón 2 cư dân đầu tiên"
 
@@ -5028,9 +4980,6 @@ msgstr "Cơm nắm nướng"
 msgid "Yakitori stall"
 msgstr "Sạp yakitori"
 
-msgid "Yes, show me"
-msgstr "Có, chỉ tôi nhé"
-
 msgid "Yomogi herbs"
 msgstr "Ngải cứu"
 
@@ -5081,9 +5030,6 @@ msgstr "Ngôi nhà của bạn"
 
 msgid "Your fields"
 msgstr "Ruộng của bạn"
-
-msgid "Your goods wait in the storehouse. Now go to the market."
-msgstr "Hàng đang chờ trong kho. Giờ hãy ra chợ."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay của bà."

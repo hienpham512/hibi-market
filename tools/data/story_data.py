@@ -18,8 +18,10 @@ CHAPTERS = [
         "x01_kuroda|Start here. Grow something. A town lives on what its fields give.",
         "f01_hiro|I'm Hiro! I help in the fields. Click a field to plant, and come back when it's ready.",
     ], [
-        ("c1_plant", "Plant 3 crops at the farm", "plant", 3, 20, 0, 5, False),
-        ("c1_harvest", "Harvest 3 fields", "harvest", 3, 20, 0, 5, False),
+        # polish-03 #35 (the owner: "the chapters are the tutorial: fewer, quicker steps early on"): two plots, then
+        # mochi; while the first chapter lasts, crops and jobs take seconds (GameState.quick)
+        ("c1_plant", "Plant 2 crops at the farm", "plant", 2, 20, 0, 5, False),
+        ("c1_harvest", "Harvest 2 fields", "harvest", 2, 20, 0, 5, False),
         ("c1_mochi", "Make mochi at the sweets kitchen", "make_mochi", 1, 40, 0, 10, False),
     ], ["f05_tama|The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."]),
     ("The first stall", [
@@ -27,9 +29,11 @@ CHAPTERS = [
         "s01_okane|Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse.",
         "s01_okane|And that empty lot beside me, where the sweets store was... someone should build it again.",
     ], [
+        # polish-03 #36 (the owner: "'Put 5 goods in a stall' comes before 'Sell 5 goods'"): place, stock, sell, build
+        ("c2_stall", "Place your vegetable stall at the market (Build)", "build_vegetable_store", 1, 30, 0, 8, False),
+        ("c2_stock", "Put 5 goods in a stall", "stock", 5, 30, 0, 8, False),
         ("c2_sell", "Sell 5 goods to customers", "sell", 5, 40, 0, 10, False),
         ("c2_sweets", "Build your first sweets store", "build_sweets_store", 1, 60, 0, 15, False),
-        ("c2_stock", "Have 5 goods on the shelves", "stock", 5, 30, 0, 8, False),
     ], ["s02_momo|A sweets store again! I'm Momo. I'll keep its shelves full of your treats."]),
     ("Neighbours", [
         "x01_kuroda|Shops need customers, and customers need homes.",
