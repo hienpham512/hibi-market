@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c04_fumi"
+number = 1
+hearts = 0
+text = "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."

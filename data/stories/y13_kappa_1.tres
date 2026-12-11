@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"y13_kappa"
+number = 1
+hearts = 0
+text = "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."

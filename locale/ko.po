@@ -78,6 +78,9 @@ msgstr "%s 시장"
 msgid "%s brought you a gift: %s"
 msgstr "%s이(가) 선물을 가져왔어요: %s"
 
+msgid "%s has a new story chapter"
+msgstr "%s의 이야기에 새 장이 열렸어요"
+
 msgid "%s has come to the market"
 msgstr "%s님이 시장에 왔어요"
 
@@ -131,6 +134,9 @@ msgstr "%s님이 %d心付를 두고 갔어요"
 
 msgid "%s moved into town!"
 msgstr "%s 님이 마을로 이사 왔어요!"
+
+msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
+msgstr "%s님이 마을로 이사 왔어요! 주민은 매일 시장에 오고 가끔 부탁을 해요."
 
 msgid "%s reward!"
 msgstr "%s 보상!"
@@ -188,6 +194,9 @@ msgstr "기쁜 손님"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "전설의 손님이 찾아왔어요: %s"
+
+msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
+msgstr "50년 전 제자에게서 편지가 왔어요. 선생님은 점심시간마다 다시 읽어요."
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼요?"
@@ -267,8 +276,14 @@ msgstr "오후, 축제 때 더 자주"
 msgid "Akane"
 msgstr "아카네"
 
+msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
+msgstr "아카네는 언덕 신사에 바칠 과자를 사요. 문 앞 여우는 팥 과자를 제일 좋아한대요."
+
 msgid "Akko"
 msgstr "앗코"
+
+msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
+msgstr "꼬마 빨간 도깨비 앗코는 사람과 친구가 되고 싶어요. 가게 창문에 비춰 미소를 연습해요."
 
 msgid "Alert me in the background (ships, ready goods)"
 msgstr "백그라운드에서도 알림 (배, 완성품)"
@@ -296,6 +311,9 @@ msgstr "이미 최고 레벨이에요."
 
 msgid "Amabie"
 msgstr "아마비에"
+
+msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
+msgstr "아마비에는 바닷가에서 와 마을의 건강을 빌어 줘요. 아이들은 문에 그녀를 그려요."
 
 msgid "An empty orchard plot"
 msgstr "빈 과수원 자리"
@@ -329,6 +347,9 @@ msgstr "어느 밤이든, 등롱을 두면"
 
 msgid "Ao"
 msgstr "아오"
+
+msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
+msgstr "아오는 크고 다정한 도깨비라 어느 지붕 아래서든 몸을 숙여요. 덩치가 부끄러워 속삭이듯 말해요."
 
 msgid "Arched taiko bridge"
 msgstr "아치형 다이코 다리"
@@ -606,6 +627,9 @@ msgstr "물고기 %d마리 낚기"
 msgid "Cats"
 msgstr "고양이"
 
+msgid "Chapter"
+msgstr "제"
+
 msgid "Chapter %d"
 msgstr "제%d장"
 
@@ -641,6 +665,9 @@ msgstr "치요"
 
 msgid "Chochin"
 msgstr "조친"
+
+msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
+msgstr "초친은 길 잃은 나그네의 길을 밝혀요. 오늘 밤은 당신의 등불 옆에서 불꽃을 쉬게 해요."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰여요."
@@ -813,6 +840,9 @@ msgstr "손님들이 지나가며 좋아하는 걸 사요."
 msgid "Daichi"
 msgstr "다이치"
 
+msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
+msgstr "목수 다이치는 마을 지붕의 절반을 고쳤어요. 가게 들보를 똑똑 두드리고 고개를 끄덕여요."
+
 msgid "Daikon"
 msgstr "무"
 
@@ -945,8 +975,14 @@ msgstr "가지"
 msgid "Eggs"
 msgstr "달걀"
 
+msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
+msgstr "우아한 치요는 비 오는 날에만 와요. 우산 아래선 시장 소리가 더 다정하게 들린대요."
+
 msgid "Emi"
 msgstr "에미"
+
+msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
+msgstr "에미는 축제를 한 번도 놓친 적이 없어요. 인사보다 먼저 다음 축제가 언제냐고 물어요."
 
 msgid "Empty lot: what shall we build?"
 msgstr "빈 땅: 무엇을 지을까요?"
@@ -1227,11 +1263,20 @@ msgstr "완성품"
 msgid "Goro"
 msgstr "고로"
 
+msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
+msgstr "나무꾼 고로는 가격에 투덜대다가, 당신이 한눈팔면 계산대에 조금 더 놓고 가요."
+
 msgid "Grandfather Kame"
 msgstr "거북 할아버지"
 
+msgid "Grandfather Kame came up from the sea palace, very slowly. He says he started out last spring."
+msgstr "거북 할아버지는 용궁에서 아주 천천히 올라왔어요. 작년 봄에 출발했대요."
+
 msgid "Grandma Fumi"
 msgstr "후미 할머니"
+
+msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
+msgstr "후미 할머니는 모든 요리법을 알아요. 맛있는 된장의 비결은 인내와 짧은 노래래요."
 
 msgid "Grandmother's farm"
 msgstr "할머니의 농장"
@@ -1241,6 +1286,9 @@ msgstr "겐조 할아버지"
 
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "겐조 할아버지가 오늘 아침 한 잔 하러 오셨어요. 옛날 맛이 난대요."
+
+msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
+msgstr "겐조 할아버지는 매일 아침 차를 마시러 와요. 천에 싸서 들고 다니는 이 빠진 낡은 찻사발로 마셔요."
 
 msgid "Graphics"
 msgstr "그래픽"
@@ -1296,6 +1344,9 @@ msgstr "도감의 절반"
 msgid "Hana"
 msgstr "하나"
 
+msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
+msgstr "하나는 방과 후 친구들과 들러요. 남동생 생일에 당고를 사 주려고 용돈을 모으고 있어요."
+
 msgid "Handcart"
 msgstr "손수레"
 
@@ -1304,6 +1355,9 @@ msgstr "괭이질하며 노래하는 부지런한 청년."
 
 msgid "Haru"
 msgstr "하루"
+
+msgid "Haru is walking to every shrine in the land. Your market is a good place to rest his tired feet."
+msgstr "하루는 온 나라의 신사를 걸어서 순례 중이에요. 당신의 시장은 지친 발을 쉬기에 좋은 곳이에요."
 
 msgid "Harvest"
 msgstr "수확"
@@ -1335,8 +1389,29 @@ msgstr "요청한 물건을 창고에 준비해요."
 msgid "Hayate"
 msgstr "하야테"
 
+msgid "Hayate never stands still. He has bought, eaten and gone before you finish saying thank you."
+msgstr "하야테는 가만히 있지 않아요. 고맙다는 말을 끝내기도 전에 사고, 먹고, 가 버려요."
+
 msgid "Hayato"
 msgstr "하야토"
+
+msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
+msgstr "그는 사발을 가게 선반에 잘 놓아 달라고 부탁해요. 아내도 함께 시장이 깨어나는 걸 볼 수 있도록요."
+
+msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
+msgstr "그는 시합 때문에 긴장했어요. 걱정할수록 더 많이 먹는다는 걸 당신은 알아차려요."
+
+msgid "He is writing a poem for the moon, but every line he tries feels too small for her."
+msgstr "그는 달을 위한 시를 쓰는데, 어떤 구절도 달에게는 너무 작게 느껴진대요."
+
+msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
+msgstr "강이 얼었던 해, 그는 행운의 루어를 호수에서 잃어버렸어요. 그 뒤로 큰 물고기를 못 잡았대요."
+
+msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
+msgstr "그는 큰 저택을 몰래 빠져나와 여기 와요. 시장에선 아무도 그에게 절하지 않고, 그게 좋대요."
+
+msgid "Hearts come from delivered orders and wishes given."
+msgstr "하트는 주문을 배달하고 소원을 들어주면 늘어나요."
 
 msgid "Hearts: +%d / −%d"
 msgstr "하트: +%d / −%d"
@@ -1349,6 +1424,9 @@ msgstr "폭설"
 
 msgid "Hedge"
 msgstr "산울타리"
+
+msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
+msgstr "아빠가 조금 나아졌어요. 아주 떨리는 글씨로 감사 편지를 보내왔어요."
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "자, 그녀의 요리책이에요. 이제 당신 거예요."
@@ -1437,6 +1515,9 @@ msgstr "이부리갓코"
 msgid "Ichi"
 msgstr "히토쓰메"
 
+msgid "Ichi the one-eyed monk loves tofu and tricks. He tries to surprise you, then giggles when you jump."
+msgstr "외눈 동자승 이치는 두부와 장난을 좋아해요. 당신을 놀래려 하다가 깜짝 놀라면 킥킥 웃어요."
+
 msgid "Ichigo daifuku"
 msgstr "딸기 다이후쿠"
 
@@ -1482,6 +1563,9 @@ msgstr "앞에 길이 필요해요"
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
 
+msgid "Ittan-momen flutters round the stalls like a long white ribbon. He tickles the lanterns as he passes."
+msgstr "잇탄모멘은 긴 하얀 리본처럼 가게 주위를 펄럭이며 날아요. 지나가며 등불을 간질여요."
+
 msgid "Iwao"
 msgstr "이와오"
 
@@ -1512,6 +1596,9 @@ msgstr "가고"
 msgid "Kaito"
 msgstr "카이토"
 
+msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
+msgstr "떠돌이 상인 카이토는 상자째 사요. 당신의 물건이 세 마을 너머까지 소문났대요."
+
 msgid "Kakigōri"
 msgstr "빙수"
 
@@ -1521,8 +1608,14 @@ msgstr "빙수 가게"
 msgid "Kappa-kun"
 msgstr "갓파 군"
 
+msgid "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."
+msgstr "갓파 군은 머리 위 물이 쏟아질 만큼 공손하게 인사해요. 오이와 당신의 물건을 바꿔요."
+
 msgid "Karakasa"
 msgstr "가라카사"
+
+msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
+msgstr "카라카사는 외다리로 가게에서 가게로 깡충깡충 뛰어요. 비 오는 밤을 제일 좋아해요."
 
 msgid "Kazu"
 msgstr "카즈"
@@ -1544,6 +1637,9 @@ msgstr "차 볶는 곳 대기열을 계속 돌려요."
 
 msgid "Kenta"
 msgstr "켄타"
+
+msgid "Kenta runs everywhere, even to buy one rice ball. Today he is racing the river boat and says he almost won."
+msgstr "겐타는 주먹밥 하나를 사러 와도 뛰어와요. 오늘은 강배와 경주해서 거의 이길 뻔했대요."
 
 msgid "Keyaki tree"
 msgstr "느티나무"
@@ -1569,6 +1665,9 @@ msgstr "키쓰네 우동"
 msgid "Kodama"
 msgstr "고다마"
 
+msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
+msgstr "코다마는 숲 가장자리에서 온 작은 나무 정령이에요. 기쁠 때면 달그락달그락 작게 울려요."
+
 msgid "Koi pond"
 msgstr "잉어 연못"
 
@@ -1581,14 +1680,29 @@ msgstr "고코로즈케: 손님이 두고 가는 팁"
 msgid "Koma"
 msgstr "코마"
 
+msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
+msgstr "코마는 낮에는 신사 문을 지켜요. 밤에는 시장에 오지만 여전히 꼿꼿이 서 있어요."
+
 msgid "Konta"
 msgstr "콘타"
+
+msgid "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once."
+msgstr "콘타는 또 나뭇잎으로 계산하려 해요. 당신이 웃자 이번만 나뭇잎이 진짜 동전으로 변했어요."
 
 msgid "Kotaro"
 msgstr "코타로"
 
+msgid "Kotaro won his first bout! He bows to the whole market, and buys everyone a sweet."
+msgstr "고타로가 첫 판을 이겼어요! 시장 전체에 인사하고 모두에게 과자를 샀어요."
+
+msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
+msgstr "스모 견습생 고타로는 뭐든 세 개씩 주문해요. 첫 시합을 위해 튼튼해져야 한다고 스승님이 말했대요."
+
 msgid "Kurobane"
 msgstr "구로바네"
+
+msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
+msgstr "쿠로바네는 단숨에 산을 넘었다고 자랑해요. 깃털이 아직 바람에 헝클어져 있어요."
 
 msgid "Kyoto purple carrot"
 msgstr "교토 보라 당근"
@@ -1598,6 +1712,9 @@ msgstr "큐스"
 
 msgid "Lady Byakko"
 msgstr "뱌코 님"
+
+msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
+msgstr "백호 님은 이나리 신의 사자예요. 신사의 여우들을 위해 유부를 사고, 자기 몫도 조금 사요."
 
 msgid "Lakeside, north"
 msgstr "호숫가 (북쪽)"
@@ -1697,6 +1814,9 @@ msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말
 
 msgid "Little Asa"
 msgstr "꼬마 아사"
+
+msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
+msgstr "꼬마 아사는 아픈 아빠 심부름을 해요. 바람에 날아가지 않게 쪽지를 두 손으로 꼭 쥐고 있어요."
 
 msgid "Live time"
 msgstr "실시간"
@@ -1800,6 +1920,9 @@ msgstr "상선 주문이 가장 많이 줘요."
 msgid "Midori-sensei"
 msgstr "미도리 선생님"
 
+msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
+msgstr "미도리 선생님은 낮에는 약방을 지키고, 버릇처럼 모두의 간판을 고쳐 줘요. 당신의 가격판은 합격이었어요."
+
 msgid "Mikan"
 msgstr "귤"
 
@@ -1814,6 +1937,9 @@ msgstr "우유"
 
 msgid "Mio"
 msgstr "미오"
+
+msgid "Mio hides behind her mother's sleeve, but she always points at the dango. She says the pink one tastes like spring."
+msgstr "미오는 엄마 소매 뒤에 숨지만 늘 당고를 가리켜요. 분홍색은 봄 맛이 난대요."
 
 msgid "Miso"
 msgstr "된장"
@@ -1869,6 +1995,9 @@ msgstr "맨 앞으로: 먼저 팔기"
 msgid "Move: click a piece"
 msgstr "이동: 물건을 클릭"
 
+msgid "Moved in!"
+msgstr "이사 왔어요!"
+
 msgid "Moving: free"
 msgstr "이동: 무료"
 
@@ -1904,6 +2033,9 @@ msgstr "나나"
 
 msgid "Nao"
 msgstr "나오"
+
+msgid "Nao writes haiku at the tea house. He counts syllables on his fingers while his tea goes cold."
+msgstr "나오는 찻집에서 하이쿠를 써요. 손가락으로 음절을 세는 사이 차가 식어 버려요."
 
 msgid "Napa cabbage"
 msgstr "배추"
@@ -2022,6 +2154,9 @@ msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
 
+msgid "Nobody lives here yet: someone moves in soon while there is room."
+msgstr "아직 아무도 살지 않아요. 자리가 있으면 곧 누군가 이사 와요."
+
 msgid "Noodle dough"
 msgstr "면 반죽"
 
@@ -2121,6 +2256,9 @@ msgstr "이제 물건 만들기: 과자 공방에 쌀을 넣고 모찌를 받아
 msgid "Nurarihyon"
 msgstr "누라리횬"
 
+msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
+msgstr "요괴의 장로 누라리횬은 최고의 시장에만 찾아와요. 말없이 차를 홀짝이는 것이 최고의 칭찬이에요."
+
 msgid "Octopus"
 msgstr "문어"
 
@@ -2151,11 +2289,20 @@ msgstr "오코노미야키 노점"
 msgid "Old Mother Nekomata"
 msgstr "네코마타 할멈"
 
+msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "네코마타 할멈은 백 개의 시장을 봐 왔어요. 당신의 시장은 따뜻하고 좋은 냄새가 난대요."
+
 msgid "Old Mujina"
 msgstr "무지나 영감"
 
+msgid "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."
+msgstr "무지나 할아범은 가게 옆 벤치에서 낮잠을 자요. 요괴 세상에서 제일 편한 벤치래요."
+
 msgid "Old Tetsu"
 msgstr "테츠 영감"
+
+msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
+msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "숯불을 부치며 흥얼거리는 할아버지."
@@ -2168,6 +2315,9 @@ msgstr "매일 새벽 전에 일어나는 두부 장인."
 
 msgid "On"
 msgstr "켬"
+
+msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
+msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "이름 하나가 시장 문과 농장 간판에 들어가요."
@@ -2204,6 +2354,9 @@ msgstr "가게 탭을 열고 그 가게를 골라요."
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
+
+msgid "Opens at %d hearts"
+msgstr "하트 %d개에 열려요"
 
 msgid "Orchard"
 msgstr "과수원"
@@ -2352,6 +2505,9 @@ msgstr "포치"
 msgid "Ponkichi"
 msgstr "폰키치"
 
+msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
+msgstr "퐁키치는 재미로 모든 값을 깎고는 두 배를 내요. 흥정의 재미가 싸게 사는 것보다 낫대요."
+
 msgid "Portions"
 msgstr "인분"
 
@@ -2463,6 +2619,9 @@ msgstr "여유로운 주문 (시간 2배)"
 msgid "Ren"
 msgstr "렌"
 
+msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
+msgstr "렌은 다리 옆에서 피리를 불어요. 시장이 붐비면 더 빨리 불고, 손님들은 그 박자에 맞춰 걸어요."
+
 msgid "Rent this land"
 msgstr "이 땅을 빌리기"
 
@@ -2471,6 +2630,12 @@ msgstr "먼저 이 땅을 빌리세요."
 
 msgid "Requests and orders"
 msgstr "부탁과 주문"
+
+msgid "Resident"
+msgstr "주민"
+
+msgid "Residents"
+msgstr "주민"
 
 msgid "Rest pavilion"
 msgstr "쉼터 정자"
@@ -2501,6 +2666,9 @@ msgstr "우클릭으로 내려놓기"
 
 msgid "Riku"
 msgstr "리쿠"
+
+msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
+msgstr "마을 서기 리쿠는 서서 점심을 먹어요. 앉으면 서류가 자기를 그리워한대요."
 
 msgid "River nights"
 msgstr "강가의 밤"
@@ -2550,6 +2718,9 @@ msgstr "사쿠라"
 msgid "Sakura leaves"
 msgstr "벚잎"
 
+msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
+msgstr "사쿠라는 매일 강을 스케치해요. 물 위의 빛은 두 번 다시 같지 않대요."
+
 msgid "Sales"
 msgstr "판매"
 
@@ -2579,6 +2750,9 @@ msgstr "도미 초밥"
 
 msgid "Seaside"
 msgstr "바닷가의"
+
+msgid "See their order"
+msgstr "주문 보기"
 
 msgid "Seeds"
 msgstr "씨앗"
@@ -2688,6 +2862,9 @@ msgstr "신사"
 msgid "Shun"
 msgstr "슌"
 
+msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
+msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 입이 작은 명상이래요."
+
 msgid "Sickle"
 msgstr "낫"
 
@@ -2747,6 +2924,12 @@ msgstr "이미 무언가 있어요"
 
 msgid "Sota"
 msgstr "소타"
+
+msgid "Sota counts his coins twice before buying anything. He is saving for a real fishing rod, like Old Tetsu's."
+msgstr "소타는 뭘 사기 전에 동전을 두 번 세요. 테츠 할아버지 것 같은 진짜 낚싯대를 사려고 모으는 중이에요."
+
+msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
+msgstr "소타가 갈대 속에서 낡은 루어를 찾았어요. 테츠 할아버지는 한참 손에서 굴려 보더니 미소 지었어요."
 
 msgid "Sounds"
 msgstr "효과음"
@@ -2862,6 +3045,9 @@ msgstr "가게"
 msgid "Stories"
 msgstr "이야기"
 
+msgid "Story"
+msgstr "이야기"
+
 msgid "Story cards"
 msgstr "스토리 카드"
 
@@ -2942,6 +3128,9 @@ msgstr "타마의 농장 가게"
 
 msgid "Tama-neko"
 msgstr "타마네코"
+
+msgid "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in."
+msgstr "타마네코는 무엇보다 생선을 좋아해요. 생선가게 앞에서 그르렁대며 주인이 항복할 때까지 기다려요."
 
 msgid "Tamagoyaki"
 msgstr "다마고야키"
@@ -3035,6 +3224,9 @@ msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이
 
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
+
+msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
+msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
 
 msgid "The broken pier"
 msgstr "부서진 부두"
@@ -3138,6 +3330,9 @@ msgstr "창고가 비었어요."
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "창고가 가득 찼어요. 팔거나 쓰거나 넓혀요."
 
+msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
+msgstr "그 제자가 찾아온대요. 미도리 선생님은 가장 좋은 차를 주문하고 머리를 두 번이나 매만졌어요."
+
 msgid "The tea house"
 msgstr "찻집"
 
@@ -3164,6 +3359,9 @@ msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
+
+msgid "Their story will come."
+msgstr "이야기는 곧 시작돼요."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."
@@ -3200,6 +3398,9 @@ msgstr "칭호: %s"
 
 msgid "Today"
 msgstr "오늘"
+
+msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
+msgstr "오늘 아사는 아빠와 함께 천천히 걸어왔어요. 쪽지는 전혀 필요 없었어요."
 
 msgid "Today's special: %s sells for double."
 msgstr "오늘의 상품: %s 두 배로 팔려요."
@@ -3276,6 +3477,9 @@ msgstr "츠쿠모가미"
 msgid "Tsuru"
 msgstr "츠루"
 
+msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
+msgstr "츠루는 달빛 아래서 천을 짜요. 쌀에 대한 답례로 눈처럼 부드러운 작은 천을 가져왔어요."
+
 msgid "Turn"
 msgstr "회전"
 
@@ -3341,6 +3545,9 @@ msgstr "업그레이드"
 
 msgid "Usagi"
 msgstr "우사기"
+
+msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
+msgstr "우사기는 보름달 밤마다 떡을 만들 쌀을 사러 내려와요. 달의 쌀은 너무 퍼석하대요."
 
 msgid "Vegetable stall"
 msgstr "채소 노점"
@@ -3438,6 +3645,9 @@ msgstr "흰 깃발"
 msgid "White strawberries"
 msgstr "흰 딸기"
 
+msgid "Who lives here"
+msgstr "누가 사나요"
+
 msgid "Willow"
 msgstr "버드나무"
 
@@ -3468,6 +3678,9 @@ msgstr "공방 레벨 (미리보기)"
 msgid "Workshops"
 msgstr "공방"
 
+msgid "Would like: %s"
+msgstr "원하는 것: %s"
+
 msgid "Yaki onigiri"
 msgstr "구운 주먹밥"
 
@@ -3479,6 +3692,12 @@ msgstr "네, 알려 줘요"
 
 msgid "Yoshi"
 msgstr "요시"
+
+msgid "Yoshi has decided what he wants to be: a merchant, like you. He asks to help at the stall one day."
+msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. 언젠가 가게를 돕게 해 달라고 해요."
+
+msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
+msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
 
 msgid "You have %d"
 msgstr "보유: %d"
@@ -3522,8 +3741,14 @@ msgstr "당신의 마을"
 msgid "Yui"
 msgstr "유이"
 
+msgid "Yui shops with a baby on her back and a list in her hand. She laughs that the list is always longer than the day."
+msgstr "유이는 아기를 업고 쪽지를 들고 장을 봐요. 쪽지는 늘 하루보다 길다며 웃어요."
+
 msgid "Yuki"
 msgstr "유키"
+
+msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
+msgstr "눈의 정령 유키는 차가운 과자만 사요. 그녀가 선 자리엔 계산대에 작은 서리꽃이 피어요."
 
 msgid "Yusura bush"
 msgstr "앵두나무"
@@ -3536,6 +3761,9 @@ msgstr "유자"
 
 msgid "Zashiki-warashi"
 msgstr "자시키와라시"
+
+msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
+msgstr "자시키와라시는 마음에 드는 가게에 복을 가져와요. 벌써 사흘 밤째 당신 가게를 엿보고 있어요."
 
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"

@@ -78,6 +78,9 @@ msgstr "Chợ %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s mang quà cho bạn: %s"
 
+msgid "%s has a new story chapter"
+msgstr "%s có chương truyện mới"
+
 msgid "%s has come to the market"
 msgstr "%s đã đến chợ"
 
@@ -131,6 +134,9 @@ msgstr "%s để lại cho bạn %d心付"
 
 msgid "%s moved into town!"
 msgstr "%s đã chuyển đến thị trấn!"
+
+msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
+msgstr "%s đã chuyển đến thị trấn! Cư dân đến chợ mỗi ngày và thỉnh thoảng nhờ bạn vài việc."
 
 msgid "%s reward!"
 msgstr "Phần thưởng %s!"
@@ -188,6 +194,9 @@ msgstr "Một vị khách vui vẻ"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Một vị khách huyền thoại đã đến: %s"
+
+msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
+msgstr "Một lá thư đến từ người học trò cô dạy năm mươi năm trước. Cô đọc lại nó mỗi giờ nghỉ trưa."
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởng tượng xem!"
@@ -267,8 +276,14 @@ msgstr "Buổi chiều, hay đến hơn vào ngày hội"
 msgid "Akane"
 msgstr "Akane"
 
+msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
+msgstr "Akane mua bánh để dâng lên đền trên đồi. Cô bảo con cáo ở cổng thích nhất bánh nhân đậu đỏ."
+
 msgid "Akko"
 msgstr "Akko"
+
+msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
+msgstr "Akko, cô quỷ đỏ nhỏ, muốn kết bạn với con người. Cô tập cười trước cửa kính cửa hàng của bạn."
 
 msgid "Alert me in the background (ships, ready goods)"
 msgstr "Báo khi chạy nền (tàu, hàng xong)"
@@ -296,6 +311,9 @@ msgstr "Đã ở cấp cao nhất."
 
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
+msgstr "Amabie từ bãi biển đến chúc thị trấn mạnh khỏe. Lũ trẻ vẽ cô lên cửa nhà."
 
 msgid "An empty orchard plot"
 msgstr "Ô vườn cây trống"
@@ -329,6 +347,9 @@ msgstr "Bất kỳ đêm nào, khi có đèn lồng"
 
 msgid "Ao"
 msgstr "Ao"
+
+msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
+msgstr "Ao là con quỷ to lớn hiền lành, cúi người dưới mọi mái nhà. Chú ngại vóc dáng mình và nói thì thầm."
 
 msgid "Arched taiko bridge"
 msgstr "Cầu cong taiko"
@@ -606,6 +627,9 @@ msgstr "Câu %d con cá"
 msgid "Cats"
 msgstr "Mèo"
 
+msgid "Chapter"
+msgstr "Chương"
+
 msgid "Chapter %d"
 msgstr "Chương %d"
 
@@ -641,6 +665,9 @@ msgstr "Chiyo"
 
 msgid "Chochin"
 msgstr "Chochin"
+
+msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
+msgstr "Chochin soi đường cho những lữ khách lạc lối. Đêm nay chú cho ngọn lửa nghỉ bên những chiếc đèn lồng của bạn."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
@@ -813,6 +840,9 @@ msgstr "Khách đi ngang và mua món họ thích."
 msgid "Daichi"
 msgstr "Daichi"
 
+msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
+msgstr "Bác thợ mộc Daichi đã sửa nửa số mái nhà trong thị trấn. Bác gõ gõ xà quầy hàng của bạn rồi gật đầu."
+
 msgid "Daikon"
 msgstr "Củ cải trắng"
 
@@ -945,8 +975,14 @@ msgstr "Cà tím"
 msgid "Eggs"
 msgstr "Trứng"
 
+msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
+msgstr "Bà Chiyo thanh lịch chỉ đến khi trời mưa. Bà bảo dưới những chiếc ô, tiếng chợ nghe dịu dàng hơn."
+
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
+msgstr "Emi chưa bao giờ bỏ lỡ lễ hội nào. Cô hỏi lễ hội tiếp theo là khi nào trước cả khi chào hỏi."
 
 msgid "Empty lot: what shall we build?"
 msgstr "Đất trống: xây gì đây?"
@@ -1227,11 +1263,20 @@ msgstr "Hàng đã xong"
 msgid "Goro"
 msgstr "Goro"
 
+msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
+msgstr "Bác tiều phu Goro càu nhàu về giá, rồi lén để thêm chút tiền trên quầy khi bạn quay đi."
+
 msgid "Grandfather Kame"
 msgstr "Ông Kame"
 
+msgid "Grandfather Kame came up from the sea palace, very slowly. He says he started out last spring."
+msgstr "Ông Rùa từ cung điện dưới biển lên, rất chậm rãi. Ông bảo đã khởi hành từ mùa xuân năm ngoái."
+
 msgid "Grandma Fumi"
 msgstr "Bà Fumi"
+
+msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
+msgstr "Bà Fumi biết công thức của mọi món. Bà bảo bí quyết của miso ngon là kiên nhẫn, và một bài hát nho nhỏ."
 
 msgid "Grandmother's farm"
 msgstr "Trang trại của bà"
@@ -1241,6 +1286,9 @@ msgstr "Ông Genzo"
 
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Sáng nay ông Genzo ghé uống trà. Ông bảo vị như ngày xưa."
+
+msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
+msgstr "Ông Genzo đến uống trà mỗi sáng. Ông uống bằng chiếc bát cũ sứt mẻ, lúc nào cũng gói trong khăn mang theo."
 
 msgid "Graphics"
 msgstr "Đồ họa"
@@ -1296,6 +1344,9 @@ msgstr "Nửa cuốn sổ"
 msgid "Hana"
 msgstr "Hana"
 
+msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
+msgstr "Hana ghé qua sau giờ học cùng bạn bè. Cô bé đang dành dụm để mua dango tặng em trai nhân sinh nhật."
+
 msgid "Handcart"
 msgstr "Xe đẩy"
 
@@ -1304,6 +1355,9 @@ msgstr "Chàng trai chăm chỉ vừa cuốc vừa hát."
 
 msgid "Haru"
 msgstr "Haru"
+
+msgid "Haru is walking to every shrine in the land. Your market is a good place to rest his tired feet."
+msgstr "Haru đang đi bộ đến mọi ngôi đền trong xứ. Khu chợ của bạn là nơi tuyệt vời để nghỉ đôi chân mỏi."
 
 msgid "Harvest"
 msgstr "Thu hoạch"
@@ -1335,8 +1389,29 @@ msgstr "Có sẵn trong kho những món được yêu cầu."
 msgid "Hayate"
 msgstr "Hayate"
 
+msgid "Hayate never stands still. He has bought, eaten and gone before you finish saying thank you."
+msgstr "Hayate chẳng bao giờ đứng yên. Cậu đã mua, ăn và biến mất trước khi bạn kịp nói lời cảm ơn."
+
 msgid "Hayato"
 msgstr "Hayato"
+
+msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
+msgstr "Ông nhờ bạn giữ chiếc bát trên kệ, để bà có thể cùng ông ngắm khu chợ thức giấc."
+
+msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
+msgstr "Cậu đang hồi hộp vì giải đấu. Bạn để ý thấy càng lo cậu càng ăn nhiều hơn."
+
+msgid "He is writing a poem for the moon, but every line he tries feels too small for her."
+msgstr "Anh đang viết bài thơ cho vầng trăng, nhưng câu nào cũng thấy quá nhỏ bé với nàng."
+
+msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
+msgstr "Ông đánh rơi mồi câu may mắn xuống hồ vào năm sông đóng băng. Ông bảo từ đó chưa câu được con cá to nào."
+
+msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
+msgstr "Cậu lẻn khỏi dinh thự lớn để đến đây. Ở chợ chẳng ai cúi chào cậu, và cậu thích thế."
+
+msgid "Hearts come from delivered orders and wishes given."
+msgstr "Tim đến từ các đơn đã giao và những điều ước được thực hiện."
 
 msgid "Hearts: +%d / −%d"
 msgstr "Tim: +%d / −%d"
@@ -1349,6 +1424,9 @@ msgstr "Tuyết dày"
 
 msgid "Hedge"
 msgstr "Hàng rào cây"
+
+msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
+msgstr "Bố cô bé đã khá hơn một chút. Ông gửi bạn lời cảm ơn, nét chữ run run."
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Đây, cuốn sổ công thức của bà. Giờ nó thuộc về cháu."
@@ -1437,6 +1515,9 @@ msgstr "Iburigakko (củ cải hun khói)"
 msgid "Ichi"
 msgstr "Ichi"
 
+msgid "Ichi the one-eyed monk loves tofu and tricks. He tries to surprise you, then giggles when you jump."
+msgstr "Ichi, chú tiểu một mắt, mê đậu phụ và trò tinh nghịch. Chú cố hù bạn, rồi khúc khích cười khi bạn giật mình."
+
 msgid "Ichigo daifuku"
 msgstr "Daifuku dâu"
 
@@ -1482,6 +1563,9 @@ msgstr "Phía trước cần có đường"
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
 
+msgid "Ittan-momen flutters round the stalls like a long white ribbon. He tickles the lanterns as he passes."
+msgstr "Ittan-momen bay phấp phới quanh các quầy như dải ruy băng trắng dài. Chú cù những chiếc đèn lồng khi bay ngang."
+
 msgid "Iwao"
 msgstr "Iwao"
 
@@ -1512,6 +1596,9 @@ msgstr "Kago"
 msgid "Kaito"
 msgstr "Kaito"
 
+msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
+msgstr "Kaito, người buôn lưu động, mua cả thùng. Anh bảo hàng của bạn được nhắc đến tận ba thị trấn bên kia."
+
 msgid "Kakigōri"
 msgstr "Kakigōri"
 
@@ -1521,8 +1608,14 @@ msgstr "Quầy kakigōri"
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
+msgid "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."
+msgstr "Kappa-kun cúi chào lễ phép đến nỗi nước trên đầu suýt tràn. Cậu đổi dưa chuột lấy hàng của bạn."
+
 msgid "Karakasa"
 msgstr "Karakasa"
+
+msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
+msgstr "Karakasa nhảy lò cò bằng một chân từ quầy này sang quầy khác. Chú thích nhất những đêm mưa."
 
 msgid "Kazu"
 msgstr "Kazu"
@@ -1544,6 +1637,9 @@ msgstr "Giữ hàng chờ của lò sao trà luôn chạy."
 
 msgid "Kenta"
 msgstr "Kenta"
+
+msgid "Kenta runs everywhere, even to buy one rice ball. Today he is racing the river boat and says he almost won."
+msgstr "Kenta chạy khắp nơi, kể cả khi chỉ mua một nắm cơm. Hôm nay cậu chạy đua với thuyền trên sông và bảo suýt thắng."
 
 msgid "Keyaki tree"
 msgstr "Cây zelkova"
@@ -1569,6 +1665,9 @@ msgstr "Udon kitsune"
 msgid "Kodama"
 msgstr "Kodama"
 
+msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
+msgstr "Kodama là linh hồn cây bé xíu đến từ bìa rừng. Cô bé lách cách khe khẽ mỗi khi vui."
+
 msgid "Koi pond"
 msgstr "Ao cá koi"
 
@@ -1581,14 +1680,29 @@ msgstr "Kokorozuke: tiền boa khách để lại"
 msgid "Koma"
 msgstr "Koma"
 
+msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
+msgstr "Koma canh cổng đền ban ngày. Ban đêm chú đến chợ, vẫn đứng thẳng tắp."
+
 msgid "Konta"
 msgstr "Konta"
+
+msgid "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once."
+msgstr "Konta lại định trả bằng lá cây. Khi bạn mỉm cười, lá biến thành tiền thật, chỉ lần này thôi."
 
 msgid "Kotaro"
 msgstr "Kotaro"
 
+msgid "Kotaro won his first bout! He bows to the whole market, and buys everyone a sweet."
+msgstr "Kotaro thắng trận đầu tiên! Cậu cúi chào cả khu chợ và mời mọi người mỗi người một món ngọt."
+
+msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
+msgstr "Kotaro, cậu học trò sumo, món gì cũng gọi ba phần. Thầy bảo cậu phải khỏe lên cho giải đấu đầu tiên."
+
 msgid "Kurobane"
 msgstr "Kurobane"
+
+msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
+msgstr "Kurobane khoe đã bay qua núi trong một hơi. Lông cánh cậu vẫn còn rối vì gió."
 
 msgid "Kyoto purple carrot"
 msgstr "Cà rốt tím Kyoto"
@@ -1598,6 +1712,9 @@ msgstr "Kyūsu"
 
 msgid "Lady Byakko"
 msgstr "Bạch Hồ phu nhân"
+
+msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
+msgstr "Bạch Hồ phu nhân là sứ giả của thần Inari. Bà mua đậu phụ chiên cho bầy cáo ở đền, và một ít cho mình."
 
 msgid "Lakeside, north"
 msgstr "Bờ hồ, phía bắc"
@@ -1697,6 +1814,9 @@ msgstr "Nghe kìa: trẻ con cười đùa trên phố ven sông. Lâu lắm r�
 
 msgid "Little Asa"
 msgstr "Bé Asa"
+
+msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
+msgstr "Bé Asa đi chợ giúp người cha đang ốm. Cô bé cầm tờ danh sách bằng cả hai tay để gió không cuốn mất."
 
 msgid "Live time"
 msgstr "Giờ thật"
@@ -1800,6 +1920,9 @@ msgstr "Đơn của thuyền buôn cho nhiều nhất."
 msgid "Midori-sensei"
 msgstr "Cô Midori"
 
+msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
+msgstr "Cô Midori trông hiệu thuốc ban ngày và theo thói quen sửa biển hiệu của mọi người. Bảng giá của bạn đã qua được bài kiểm tra của cô."
+
 msgid "Mikan"
 msgstr "Quýt"
 
@@ -1814,6 +1937,9 @@ msgstr "Sữa"
 
 msgid "Mio"
 msgstr "Mio"
+
+msgid "Mio hides behind her mother's sleeve, but she always points at the dango. She says the pink one tastes like spring."
+msgstr "Mio nấp sau tay áo mẹ nhưng luôn chỉ vào dango. Cô bé bảo viên màu hồng có vị mùa xuân."
 
 msgid "Miso"
 msgstr "Miso"
@@ -1869,6 +1995,9 @@ msgstr "Đưa lên đầu: bán trước"
 msgid "Move: click a piece"
 msgstr "Di chuyển: bấm vào một món"
 
+msgid "Moved in!"
+msgstr "Mới chuyển đến!"
+
 msgid "Moving: free"
 msgstr "Di chuyển: miễn phí"
 
@@ -1904,6 +2033,9 @@ msgstr "Nana"
 
 msgid "Nao"
 msgstr "Nao"
+
+msgid "Nao writes haiku at the tea house. He counts syllables on his fingers while his tea goes cold."
+msgstr "Nao viết haiku ở quán trà. Anh đếm âm tiết trên ngón tay trong khi chén trà nguội dần."
 
 msgid "Napa cabbage"
 msgstr "Cải thảo"
@@ -2022,6 +2154,9 @@ msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bá
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
 
+msgid "Nobody lives here yet: someone moves in soon while there is room."
+msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
+
 msgid "Noodle dough"
 msgstr "Bột mì sợi"
 
@@ -2121,6 +2256,9 @@ msgstr "Giờ làm hàng: cho gạo vào bếp bánh kẹo rồi lấy mochi."
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
+msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
+msgstr "Nurarihyon, bậc trưởng lão của yêu quái, chỉ ghé những khu chợ tốt nhất. Ông lặng lẽ nhấp trà không nói gì, đó là lời khen cao nhất."
+
 msgid "Octopus"
 msgstr "Bạch tuộc"
 
@@ -2151,11 +2289,20 @@ msgstr "Quầy okonomiyaki"
 msgid "Old Mother Nekomata"
 msgstr "Bà Nekomata"
 
+msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "Bà mẹ Nekomata đã thấy cả trăm khu chợ. Bà bảo chợ của bạn có mùi ấm áp dễ chịu."
+
 msgid "Old Mujina"
 msgstr "Ông Mujina"
 
+msgid "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."
+msgstr "Ông lửng Mujina ngủ gật trên băng ghế cạnh quầy của bạn. Ông bảo đó là băng ghế êm nhất cõi yêu quái."
+
 msgid "Old Tetsu"
 msgstr "Lão Tetsu"
+
+msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
+msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Ông lão quạt than và ngân nga."
@@ -2168,6 +2315,9 @@ msgstr "Ông thợ đậu phụ già, dậy trước bình minh."
 
 msgid "On"
 msgstr "Bật"
+
+msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
+msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Một tên cho cả hai: trên cổng chợ và biển trang trại."
@@ -2204,6 +2354,9 @@ msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Hãy mở vùng nước này trước (cửa hàng của Tama, Vùng nước)."
+
+msgid "Opens at %d hearts"
+msgstr "Mở khi có %d tim"
 
 msgid "Orchard"
 msgstr "Vườn cây"
@@ -2352,6 +2505,9 @@ msgstr "Pochi"
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
+msgstr "Ponkichi mặc cả từng món cho vui rồi trả gấp đôi. Chú bảo mặc cả hay còn sướng hơn mua được giá hời."
+
 msgid "Portions"
 msgstr "Phần"
 
@@ -2463,6 +2619,9 @@ msgstr "Đơn thong thả (gấp đôi thời gian)"
 msgid "Ren"
 msgstr "Ren"
 
+msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
+msgstr "Ren thổi sáo bên cầu. Khi chợ đông, anh thổi nhanh hơn và khách đi theo nhịp."
+
 msgid "Rent this land"
 msgstr "Thuê mảnh đất này"
 
@@ -2471,6 +2630,12 @@ msgstr "Hãy thuê mảnh đất này trước."
 
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
+
+msgid "Resident"
+msgstr "Cư dân"
+
+msgid "Residents"
+msgstr "Cư dân"
 
 msgid "Rest pavilion"
 msgstr "Đình nghỉ chân"
@@ -2501,6 +2666,9 @@ msgstr "Chuột phải để cất đi"
 
 msgid "Riku"
 msgstr "Riku"
+
+msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
+msgstr "Riku, viên thư ký thị trấn, ăn trưa đứng. Anh bảo hễ ngồi xuống là giấy tờ nhớ anh ngay."
 
 msgid "River nights"
 msgstr "Những đêm bên sông"
@@ -2550,6 +2718,9 @@ msgstr "Sakura"
 msgid "Sakura leaves"
 msgstr "Lá anh đào"
 
+msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
+msgstr "Sakura phác họa dòng sông mỗi ngày. Cô bảo ánh sáng trên mặt nước chẳng bao giờ giống nhau."
+
 msgid "Sales"
 msgstr "Doanh thu"
 
@@ -2579,6 +2750,9 @@ msgstr "Nigiri cá tráp"
 
 msgid "Seaside"
 msgstr "ven biển"
+
+msgid "See their order"
+msgstr "Xem đơn hàng"
 
 msgid "Seeds"
 msgstr "Hạt giống"
@@ -2688,6 +2862,9 @@ msgstr "Đền"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
+msgstr "Sư trẻ Shun ăn đậu phụ rất chậm. Thầy bảo mỗi miếng là một lần thiền nhỏ."
+
 msgid "Sickle"
 msgstr "Liềm"
 
@@ -2747,6 +2924,12 @@ msgstr "Ở đây đã có đồ"
 
 msgid "Sota"
 msgstr "Sota"
+
+msgid "Sota counts his coins twice before buying anything. He is saving for a real fishing rod, like Old Tetsu's."
+msgstr "Sota đếm tiền hai lần trước khi mua bất cứ thứ gì. Cậu đang dành dụm mua một cần câu thật, giống của ông Tetsu."
+
+msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
+msgstr "Sota tìm thấy một mồi câu cũ trong đám lau. Ông Tetsu xoay nó trong tay rất lâu, rồi mỉm cười."
 
 msgid "Sounds"
 msgstr "Âm thanh"
@@ -2862,6 +3045,9 @@ msgstr "Cửa hàng"
 msgid "Stories"
 msgstr "Câu chuyện"
 
+msgid "Story"
+msgstr "Câu chuyện"
+
 msgid "Story cards"
 msgstr "Thẻ câu chuyện"
 
@@ -2942,6 +3128,9 @@ msgstr "Cửa hàng của Tama"
 
 msgid "Tama-neko"
 msgstr "Tama-neko"
+
+msgid "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in."
+msgstr "Tama-neko mê cá hơn tất cả. Cô mèo rừ rừ trước quầy cá cho đến khi ông chủ chịu thua."
 
 msgid "Tamagoyaki"
 msgstr "Trứng cuộn tamagoyaki"
@@ -3035,6 +3224,9 @@ msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ
 
 msgid "The Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
+
+msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
+msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
 
 msgid "The broken pier"
 msgstr "Cầu tàu hỏng"
@@ -3138,6 +3330,9 @@ msgstr "Kho trống."
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "Kho đầy rồi: bán, dùng bớt hoặc mở rộng."
 
+msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
+msgstr "Người học trò sắp đến thăm. Cô Midori gọi loại trà ngon nhất của bạn và chỉnh tóc hai lần."
+
 msgid "The tea house"
 msgstr "Quán trà"
 
@@ -3164,6 +3359,9 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."
+
+msgid "Their story will come."
+msgstr "Câu chuyện sẽ đến sau."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
@@ -3200,6 +3398,9 @@ msgstr "Danh hiệu: %s"
 
 msgid "Today"
 msgstr "Hôm nay"
+
+msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
+msgstr "Hôm nay Asa đến cùng bố, hai bố con chậm rãi bước bên nhau. Cô bé chẳng cần đến tờ danh sách nữa."
 
 msgid "Today's special: %s sells for double."
 msgstr "Món đặc biệt hôm nay: %s bán giá gấp đôi."
@@ -3276,6 +3477,9 @@ msgstr "Tsukumogami"
 msgid "Tsuru"
 msgstr "Tsuru"
 
+msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
+msgstr "Hạc dệt vải dưới ánh trăng. Nàng mang đến một mảnh vải nhỏ mềm như tuyết để cảm ơn bạn vì chỗ gạo."
+
 msgid "Turn"
 msgstr "Xoay"
 
@@ -3341,6 +3545,9 @@ msgstr "Nâng cấp"
 
 msgid "Usagi"
 msgstr "Usagi"
+
+msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
+msgstr "Thỏ ngọc xuống trần vào những đêm trăng tròn để mua gạo làm mochi. Cô bảo gạo trên cung trăng khô quá."
 
 msgid "Vegetable stall"
 msgstr "Sạp rau"
@@ -3438,6 +3645,9 @@ msgstr "Cờ trắng"
 msgid "White strawberries"
 msgstr "Dâu tây trắng"
 
+msgid "Who lives here"
+msgstr "Ai sống ở đây"
+
 msgid "Willow"
 msgstr "Cây liễu"
 
@@ -3468,6 +3678,9 @@ msgstr "Cấp xưởng (xem trước)"
 msgid "Workshops"
 msgstr "Xưởng"
 
+msgid "Would like: %s"
+msgstr "Muốn: %s"
+
 msgid "Yaki onigiri"
 msgstr "Cơm nắm nướng"
 
@@ -3479,6 +3692,12 @@ msgstr "Có, chỉ tôi nhé"
 
 msgid "Yoshi"
 msgstr "Yoshi"
+
+msgid "Yoshi has decided what he wants to be: a merchant, like you. He asks to help at the stall one day."
+msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, giống như bạn. Cậu xin một ngày được phụ giúp ở quầy."
+
+msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
+msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
 
 msgid "You have %d"
 msgstr "Bạn có %d"
@@ -3522,8 +3741,14 @@ msgstr "Thị trấn của bạn"
 msgid "Yui"
 msgstr "Yui"
 
+msgid "Yui shops with a baby on her back and a list in her hand. She laughs that the list is always longer than the day."
+msgstr "Yui đi chợ với em bé trên lưng và tờ danh sách trên tay. Cô cười bảo danh sách lúc nào cũng dài hơn cả ngày."
+
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
+msgstr "Yuki, linh hồn tuyết, chỉ mua đồ ngọt lạnh. Cô đứng đâu, trên quầy lại nở những bông sương nhỏ."
 
 msgid "Yusura bush"
 msgstr "Bụi anh đào yusura"
@@ -3536,6 +3761,9 @@ msgstr "Quả yuzu"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
+msgstr "Zashiki-warashi mang may mắn đến những cửa hàng cô bé thích. Đã ba đêm cô bé lén nhìn cửa hàng của bạn."
 
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"

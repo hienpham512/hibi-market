@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c18_nao"
+number = 3
+hearts = 6
+text = "On the night of the full moon he reads you the poem. It is about your lanterns on the water."

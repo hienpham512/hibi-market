@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"y10_mujina"
+number = 1
+hearts = 0
+text = "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."

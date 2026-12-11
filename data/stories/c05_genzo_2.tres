@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c05_genzo"
+number = 2
+hearts = 3
+text = "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."

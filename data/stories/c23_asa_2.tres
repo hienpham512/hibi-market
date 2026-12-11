@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c23_asa"
+number = 2
+hearts = 3
+text = "Her father is a little better. He sent you a thank-you, written in a very shaky hand."

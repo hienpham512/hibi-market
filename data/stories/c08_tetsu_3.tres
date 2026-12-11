@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c08_tetsu"
+number = 3
+hearts = 6
+text = "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."

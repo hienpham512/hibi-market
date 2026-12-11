@@ -27,6 +27,9 @@ func _init() -> void:
 	place_id = &"market"
 
 
+var lake_lamps: LakeLamps
+
+
 func _ready() -> void:
 	super._ready()
 	if layout != null:
@@ -127,6 +130,11 @@ func _build_place() -> Array[Vector3]:
 		land_signs.game = game
 		add_child(land_signs)
 		land_signs.call_deferred(&"refresh")
+		lake_lamps = LakeLamps.new()  # (D255: lanterns along the lake)
+		lake_lamps.name = "LakeLamps"
+		lake_lamps.market = self
+		add_child(lake_lamps)
+		lake_lamps.call_deferred(&"build")
 	return []
 
 

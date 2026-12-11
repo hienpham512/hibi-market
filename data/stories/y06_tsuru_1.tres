@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"y06_tsuru"
+number = 1
+hearts = 0
+text = "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."

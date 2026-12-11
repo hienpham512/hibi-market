@@ -78,6 +78,9 @@ msgstr "%s市集"
 msgid "%s brought you a gift: %s"
 msgstr "%s给你带来了礼物：%s"
 
+msgid "%s has a new story chapter"
+msgstr "%s的故事有了新章节"
+
 msgid "%s has come to the market"
 msgstr "%s来到了集市"
 
@@ -131,6 +134,9 @@ msgstr "%s留下了%d心付"
 
 msgid "%s moved into town!"
 msgstr "%s搬进了小镇！"
+
+msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
+msgstr "%s搬进了小镇！居民每天都会来集市，偶尔还会拜托你一些事。"
 
 msgid "%s reward!"
 msgstr "%s奖励！"
@@ -188,6 +194,9 @@ msgstr "开心的客人"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
+
+msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
+msgstr "一封信来自她五十年前教过的学生。她每天午休都要重读一遍。"
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
@@ -267,8 +276,14 @@ msgstr "下午，节日时更常来"
 msgid "Akane"
 msgstr "茜"
 
+msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
+msgstr "茜买点心供奉山上的神社。她说门口的狐狸最喜欢红豆馅的。"
+
 msgid "Akko"
 msgstr "赤鬼"
+
+msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
+msgstr "小红鬼阿子想和人类交朋友。她在你的店窗前练习微笑。"
 
 msgid "Alert me in the background (ships, ready goods)"
 msgstr "后台运行时也提醒（船只、完成品）"
@@ -296,6 +311,9 @@ msgstr "已是最高等级。"
 
 msgid "Amabie"
 msgstr "阿玛比埃"
+
+msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
+msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她画在门上。"
 
 msgid "An empty orchard plot"
 msgstr "空的果园地块"
@@ -329,6 +347,9 @@ msgstr "任何夜晚，摆了灯笼时"
 
 msgid "Ao"
 msgstr "青鬼"
+
+msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
+msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自己的块头很害羞，说话轻声细语。"
 
 msgid "Arched taiko bridge"
 msgstr "拱形太鼓桥"
@@ -606,6 +627,9 @@ msgstr "钓 %d 条鱼"
 msgid "Cats"
 msgstr "猫"
 
+msgid "Chapter"
+msgstr "第章"
+
 msgid "Chapter %d"
 msgstr "第%d章"
 
@@ -641,6 +665,9 @@ msgstr "千代"
 
 msgid "Chochin"
 msgstr "灯笼"
+
+msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
+msgstr "提灯为迷路的旅人照亮道路。今晚他在你的灯笼旁让火苗歇一歇。"
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
@@ -813,6 +840,9 @@ msgstr "顾客路过时会买他们喜欢的东西。"
 msgid "Daichi"
 msgstr "大地"
 
+msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
+msgstr "木匠大地修过镇上一半的屋顶。他敲了敲你摊位的横梁，点了点头。"
+
 msgid "Daikon"
 msgstr "白萝卜"
 
@@ -945,8 +975,14 @@ msgstr "茄子"
 msgid "Eggs"
 msgstr "鸡蛋"
 
+msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
+msgstr "优雅的千代只在下雨天来。她说在伞下，集市的声音听起来更温柔。"
+
 msgid "Emi"
 msgstr "惠美"
+
+msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
+msgstr "惠美从不错过任何祭典。她还没打招呼就先问下一场是什么时候。"
 
 msgid "Empty lot: what shall we build?"
 msgstr "空地：建点什么呢？"
@@ -1227,11 +1263,20 @@ msgstr "完成品"
 msgid "Goro"
 msgstr "吾郎"
 
+msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
+msgstr "樵夫吾郎嘴上抱怨价格，可趁你不注意又在柜台上多留了一点钱。"
+
 msgid "Grandfather Kame"
 msgstr "龟爷爷"
 
+msgid "Grandfather Kame came up from the sea palace, very slowly. He says he started out last spring."
+msgstr "乌龟爷爷从龙宫慢慢地上来了。他说他去年春天就出发了。"
+
 msgid "Grandma Fumi"
 msgstr "富美奶奶"
+
+msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
+msgstr "文奶奶什么菜都会做。她告诉你，好味噌的秘诀是耐心，再加一首小曲。"
 
 msgid "Grandmother's farm"
 msgstr "奶奶的农田"
@@ -1241,6 +1286,9 @@ msgstr "源藏爷爷"
 
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "源藏爷爷今早来喝茶了。他说是从前的味道。"
+
+msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
+msgstr "源藏爷爷每天早上都来喝茶。他用一只有缺口的旧茶碗，平时用布包着随身带。"
 
 msgid "Graphics"
 msgstr "画质"
@@ -1296,6 +1344,9 @@ msgstr "图鉴的一半"
 msgid "Hana"
 msgstr "花"
 
+msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
+msgstr "花放学后和朋友们一起来逛。她在存钱，想在弟弟生日时给他买串团子。"
+
 msgid "Handcart"
 msgstr "手推车"
 
@@ -1304,6 +1355,9 @@ msgstr "一边锄地一边唱歌的勤劳青年。"
 
 msgid "Haru"
 msgstr "春"
+
+msgid "Haru is walking to every shrine in the land. Your market is a good place to rest his tired feet."
+msgstr "春正在徒步走遍全国的神社。你的集市正是他歇歇脚的好地方。"
 
 msgid "Harvest"
 msgstr "收获"
@@ -1335,8 +1389,29 @@ msgstr "在仓库里备好所需的货物。"
 msgid "Hayate"
 msgstr "疾风"
 
+msgid "Hayate never stands still. He has bought, eaten and gone before you finish saying thank you."
+msgstr "疾风从不停下。你还没说完\"谢谢\"，他就已经买完、吃完、走了。"
+
 msgid "Hayato"
 msgstr "隼人"
+
+msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
+msgstr "他请你把碗好好放在你的货架上，这样她就能和他一起看着集市醒来。"
+
+msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
+msgstr "他对比赛很紧张。你发现他越担心吃得越多。"
+
+msgid "He is writing a poem for the moon, but every line he tries feels too small for her."
+msgstr "他在为月亮写一首诗，可每一句都觉得配不上她。"
+
+msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
+msgstr "河水结冰那年，他把幸运鱼饵丢在了湖里。他说从那以后再没钓到大鱼。"
+
+msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
+msgstr "他从大宅子里偷偷溜出来。在集市上没人向他鞠躬，他很喜欢这样。"
+
+msgid "Hearts come from delivered orders and wishes given."
+msgstr "完成订单和满足心愿可以获得爱心。"
 
 msgid "Hearts: +%d / −%d"
 msgstr "爱心：+%d / −%d"
@@ -1349,6 +1424,9 @@ msgstr "大雪"
 
 msgid "Hedge"
 msgstr "树篱"
+
+msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
+msgstr "她爸爸好些了。他托她带来一张感谢的字条，字迹抖得厉害。"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "给你，她的食谱本。现在它属于你了。"
@@ -1437,6 +1515,9 @@ msgstr "烟熏腌萝卜"
 msgid "Ichi"
 msgstr "独眼小僧"
 
+msgid "Ichi the one-eyed monk loves tofu and tricks. He tries to surprise you, then giggles when you jump."
+msgstr "独眼小和尚阿一最爱豆腐和恶作剧。他想吓你一跳，你一跳他就咯咯笑。"
+
 msgid "Ichigo daifuku"
 msgstr "草莓大福"
 
@@ -1482,6 +1563,9 @@ msgstr "正面需要道路"
 msgid "Ittan-momen"
 msgstr "一反木绵"
 
+msgid "Ittan-momen flutters round the stalls like a long white ribbon. He tickles the lanterns as he passes."
+msgstr "一反木绵像一条长长的白丝带在摊位间飘舞，经过时还会挠挠灯笼。"
+
 msgid "Iwao"
 msgstr "岩"
 
@@ -1512,6 +1596,9 @@ msgstr "篮子"
 msgid "Kaito"
 msgstr "海斗"
 
+msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
+msgstr "行商海斗总是整箱地买。他说三个镇子外都有人在谈论你的货。"
+
 msgid "Kakigōri"
 msgstr "刨冰"
 
@@ -1521,8 +1608,14 @@ msgstr "刨冰摊"
 msgid "Kappa-kun"
 msgstr "小河童"
 
+msgid "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."
+msgstr "河童君鞠躬鞠得太客气，头顶的水都快洒出来了。他用黄瓜换你的货。"
+
 msgid "Karakasa"
 msgstr "唐伞"
+
+msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
+msgstr "唐伞用一条腿从这个摊跳到那个摊。他最喜欢下雨的夜晚。"
 
 msgid "Kazu"
 msgstr "和"
@@ -1544,6 +1637,9 @@ msgstr "让焙茶坊的队列一直运转。"
 
 msgid "Kenta"
 msgstr "健太"
+
+msgid "Kenta runs everywhere, even to buy one rice ball. Today he is racing the river boat and says he almost won."
+msgstr "健太去哪儿都用跑的，哪怕只买一个饭团。今天他和河上的船赛跑，说差一点就赢了。"
 
 msgid "Keyaki tree"
 msgstr "榉树"
@@ -1569,6 +1665,9 @@ msgstr "狐狸乌冬面"
 msgid "Kodama"
 msgstr "木灵"
 
+msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
+msgstr "木灵是来自森林边缘的小小树精。她开心时会轻轻地咔啦作响。"
+
 msgid "Koi pond"
 msgstr "锦鲤池"
 
@@ -1581,14 +1680,29 @@ msgstr "心付（小费）：客人留给你的谢礼"
 msgid "Koma"
 msgstr "狛"
 
+msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
+msgstr "狛白天守护神社大门。夜里他来集市，依旧站得笔直。"
+
 msgid "Konta"
 msgstr "小狐太"
+
+msgid "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once."
+msgstr "小狐狸康太又想用树叶付钱。你一笑，树叶竟变成了真钱，就这一次。"
 
 msgid "Kotaro"
 msgstr "小太郎"
 
+msgid "Kotaro won his first bout! He bows to the whole market, and buys everyone a sweet."
+msgstr "小太郎赢了第一场！他向整个集市鞠躬，还请大家每人吃一份点心。"
+
+msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
+msgstr "相扑学徒小太郎什么都要三份。他师父说，为了第一次比赛他必须变得更强壮。"
+
 msgid "Kurobane"
 msgstr "黑羽"
+
+msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
+msgstr "黑羽吹嘘自己一口气飞过了群山。他的羽毛还被风吹得乱糟糟的。"
 
 msgid "Kyoto purple carrot"
 msgstr "京都紫胡萝卜"
@@ -1598,6 +1712,9 @@ msgstr "急须"
 
 msgid "Lady Byakko"
 msgstr "白狐夫人"
+
+msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
+msgstr "白狐大人是稻荷神的使者。她为神社的狐狸们买油豆腐，也给自己留一点。"
 
 msgid "Lakeside, north"
 msgstr "湖畔（北）"
@@ -1697,6 +1814,9 @@ msgstr "听，河边街上孩子们在笑。好久没听到了。"
 
 msgid "Little Asa"
 msgstr "小朝"
+
+msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
+msgstr "小朝替生病的爸爸跑腿。她双手捧着清单，免得被风吹走。"
 
 msgid "Live time"
 msgstr "实时"
@@ -1800,6 +1920,9 @@ msgstr "商船订单给得最多。"
 msgid "Midori-sensei"
 msgstr "翠老师"
 
+msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
+msgstr "翠老师白天经营药铺，还习惯性地纠正大家的招牌。你的价目牌通过了她的检查。"
+
 msgid "Mikan"
 msgstr "橘子"
 
@@ -1814,6 +1937,9 @@ msgstr "牛奶"
 
 msgid "Mio"
 msgstr "美绪"
+
+msgid "Mio hides behind her mother's sleeve, but she always points at the dango. She says the pink one tastes like spring."
+msgstr "美绪总躲在妈妈袖子后面，却总会指着团子。她说粉色的那串有春天的味道。"
 
 msgid "Miso"
 msgstr "味噌"
@@ -1869,6 +1995,9 @@ msgstr "移到最前：先卖"
 msgid "Move: click a piece"
 msgstr "移动：点击物件"
 
+msgid "Moved in!"
+msgstr "搬来啦！"
+
 msgid "Moving: free"
 msgstr "移动：免费"
 
@@ -1904,6 +2033,9 @@ msgstr "奈奈"
 
 msgid "Nao"
 msgstr "直"
+
+msgid "Nao writes haiku at the tea house. He counts syllables on his fingers while his tea goes cold."
+msgstr "直在茶屋写俳句。他掰着手指数音节，茶都凉了。"
 
 msgid "Napa cabbage"
 msgstr "白菜"
@@ -2022,6 +2154,9 @@ msgstr "没有种子：农场门口阿珠的商店有卖。"
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
 
+msgid "Nobody lives here yet: someone moves in soon while there is room."
+msgstr "这里还没人住：有空位时很快就会有人搬来。"
+
 msgid "Noodle dough"
 msgstr "面团"
 
@@ -2121,6 +2256,9 @@ msgstr "现在做商品：把米放进点心坊，再领取麻糬。"
 msgid "Nurarihyon"
 msgstr "滑瓢"
 
+msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
+msgstr "妖怪长老滑瓢只造访最好的集市。他静静啜茶一言不发，这就是最高的称赞。"
+
 msgid "Octopus"
 msgstr "章鱼"
 
@@ -2151,11 +2289,20 @@ msgstr "大阪烧摊"
 msgid "Old Mother Nekomata"
 msgstr "猫又婆婆"
 
+msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "猫又老婆婆见过上百个集市。她说你的集市有一股温暖的好味道。"
+
 msgid "Old Mujina"
 msgstr "老貉"
 
+msgid "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."
+msgstr "老貉在你摊位旁的长凳上打盹。他说那是妖怪世界里最舒服的长凳。"
+
 msgid "Old Tetsu"
 msgstr "老铁"
+
+msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
+msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "一边扇炭火一边哼歌的老爷爷。"
@@ -2168,6 +2315,9 @@ msgstr "每天天亮前就起床的老豆腐师傅。"
 
 msgid "On"
 msgstr "开"
+
+msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
+msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "一个名字两处用：市集大门和农场招牌。"
@@ -2204,6 +2354,9 @@ msgstr "打开商店分类，选那家店。"
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
+
+msgid "Opens at %d hearts"
+msgstr "%d颗爱心解锁"
 
 msgid "Orchard"
 msgstr "果园"
@@ -2352,6 +2505,9 @@ msgstr "波奇"
 msgid "Ponkichi"
 msgstr "阿狸吉"
 
+msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
+msgstr "狸猫阿吉为了好玩每样都砍价，最后却付两倍的钱。他说砍价的乐趣胜过占便宜。"
+
 msgid "Portions"
 msgstr "份数"
 
@@ -2463,6 +2619,9 @@ msgstr "悠闲订单（时间加倍）"
 msgid "Ren"
 msgstr "莲"
 
+msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
+msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩着节拍走路。"
+
 msgid "Rent this land"
 msgstr "租下这块地"
 
@@ -2471,6 +2630,12 @@ msgstr "先租下这块地。"
 
 msgid "Requests and orders"
 msgstr "请求与订单"
+
+msgid "Resident"
+msgstr "居民"
+
+msgid "Residents"
+msgstr "居民"
 
 msgid "Rest pavilion"
 msgstr "休息亭"
@@ -2501,6 +2666,9 @@ msgstr "右键收起"
 
 msgid "Riku"
 msgstr "陆"
+
+msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
+msgstr "镇公所职员陆站着吃午饭。他说一坐下，文件就会想他。"
 
 msgid "River nights"
 msgstr "河边的夜晚"
@@ -2550,6 +2718,9 @@ msgstr "樱"
 msgid "Sakura leaves"
 msgstr "樱花叶"
 
+msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
+msgstr "樱每天都在画河。她说水面上的光从来不会重样。"
+
 msgid "Sales"
 msgstr "销售"
 
@@ -2579,6 +2750,9 @@ msgstr "鲷鱼握寿司"
 
 msgid "Seaside"
 msgstr "海边的"
+
+msgid "See their order"
+msgstr "查看订单"
 
 msgid "Seeds"
 msgstr "种子"
@@ -2688,6 +2862,9 @@ msgstr "神社"
 msgid "Shun"
 msgstr "俊"
 
+msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
+msgstr "年轻的和尚俊吃豆腐吃得很慢。他说每一口都是一次小小的冥想。"
+
 msgid "Sickle"
 msgstr "镰刀"
 
@@ -2747,6 +2924,12 @@ msgstr "这里已经有东西了"
 
 msgid "Sota"
 msgstr "飒太"
+
+msgid "Sota counts his coins twice before buying anything. He is saving for a real fishing rod, like Old Tetsu's."
+msgstr "飒太买东西前总要把钱数两遍。他在存钱买一根真正的钓竿，像铁老爹那样的。"
+
+msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
+msgstr "飒太在芦苇丛里找到一个旧鱼饵。铁老爹在手里翻来覆去看了很久，然后笑了。"
 
 msgid "Sounds"
 msgstr "音效"
@@ -2862,6 +3045,9 @@ msgstr "商店"
 msgid "Stories"
 msgstr "故事"
 
+msgid "Story"
+msgstr "故事"
+
 msgid "Story cards"
 msgstr "故事卡"
 
@@ -2942,6 +3128,9 @@ msgstr "阿珠的农场商店"
 
 msgid "Tama-neko"
 msgstr "玉猫"
+
+msgid "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in."
+msgstr "玉猫最爱鱼了。她在鱼摊前呼噜呼噜，直到老板投降。"
 
 msgid "Tamagoyaki"
 msgstr "玉子烧"
@@ -3035,6 +3224,9 @@ msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小
 
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
+msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
 msgid "The broken pier"
 msgstr "破旧的码头"
@@ -3138,6 +3330,9 @@ msgstr "仓库是空的。"
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "仓库满了：卖掉或用掉一些，或者扩建。"
 
+msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
+msgstr "那位学生要来拜访了。翠老师点了你最好的茶，还理了两次头发。"
+
 msgid "The tea house"
 msgstr "茶屋"
 
@@ -3164,6 +3359,9 @@ msgstr "一整天，从午夜到午夜：收入与支出"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工坊队列已满：先领取或升级。"
+
+msgid "Their story will come."
+msgstr "故事即将到来。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
@@ -3200,6 +3398,9 @@ msgstr "称号：%s"
 
 msgid "Today"
 msgstr "今日"
+
+msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
+msgstr "今天小朝和爸爸一起慢慢走来了。她再也不需要那张清单了。"
 
 msgid "Today's special: %s sells for double."
 msgstr "今日特价：%s 售价翻倍。"
@@ -3276,6 +3477,9 @@ msgstr "付丧神"
 msgid "Tsuru"
 msgstr "鹤"
 
+msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
+msgstr "鹤在月光下织布。她带来一小块雪一样柔软的布，感谢你的米。"
+
 msgid "Turn"
 msgstr "旋转"
 
@@ -3341,6 +3545,9 @@ msgstr "升级"
 
 msgid "Usagi"
 msgstr "兔"
+
+msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
+msgstr "兔子在满月之夜下凡来买做年糕的米。她说月亮上的米太干了。"
 
 msgid "Vegetable stall"
 msgstr "菜摊"
@@ -3438,6 +3645,9 @@ msgstr "白旗"
 msgid "White strawberries"
 msgstr "白草莓"
 
+msgid "Who lives here"
+msgstr "谁住在这里"
+
 msgid "Willow"
 msgstr "柳树"
 
@@ -3468,6 +3678,9 @@ msgstr "工坊等级（预览）"
 msgid "Workshops"
 msgstr "工坊"
 
+msgid "Would like: %s"
+msgstr "想要：%s"
+
 msgid "Yaki onigiri"
 msgstr "烤饭团"
 
@@ -3479,6 +3692,12 @@ msgstr "好，教我吧"
 
 msgid "Yoshi"
 msgstr "义"
+
+msgid "Yoshi has decided what he wants to be: a merchant, like you. He asks to help at the stall one day."
+msgstr "义决定了自己想成为什么：像你一样的商人。他请求哪天让他来摊位帮忙。"
+
+msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
+msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是丝绸做的。"
 
 msgid "You have %d"
 msgstr "已有 %d"
@@ -3522,8 +3741,14 @@ msgstr "你的小镇"
 msgid "Yui"
 msgstr "结衣"
 
+msgid "Yui shops with a baby on her back and a list in her hand. She laughs that the list is always longer than the day."
+msgstr "结衣背着宝宝、拿着清单来购物。她笑着说清单总比一天还长。"
+
 msgid "Yuki"
 msgstr "雪"
+
+msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
+msgstr "雪精雪只买冰凉的甜点。她站过的地方，柜台上会开出小小的霜花。"
 
 msgid "Yusura bush"
 msgstr "毛樱桃丛"
@@ -3536,6 +3761,9 @@ msgstr "柚子"
 
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
+
+msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
+msgstr "座敷童子会给她喜欢的店带来福气。她已经偷看你的店三个晚上了。"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"

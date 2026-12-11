@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c24_yoshi"
+number = 2
+hearts = 3
+text = "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."

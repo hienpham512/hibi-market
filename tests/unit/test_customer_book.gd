@@ -185,3 +185,15 @@ func test_real_customers_fill_two_tabs_of_24() -> void:
 	assert_eq(CustomerBook.page(profiles, true).size(), 24)
 	var demo: Vector2i = CustomerBook.total(profiles, CustomerBookState.demo(profiles))
 	assert_true(demo.x > 8 and demo.x < 40, "the demo Book is part-way (%d/48)" % demo.x)
+
+
+## D256: every customer has at least the first chapter of their story; the regulars' stories go on, unlocked by hearts.
+func test_every_customer_has_a_story() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/customers"):
+		var pr := load("res://data/customers".path_join(file)) as CustomerProfile
+		if pr == null:
+			continue
+		var pages: Array[StoryPage] = StoryPage.pages_for(pr.id)
+		assert_true(not pages.is_empty() and pages[0].hearts == 0, "%s has a first chapter" % pr.id)
+	assert_eq(StoryPage.open_count(&"c05_genzo", 0), 1, "one chapter at first")
+	assert_eq(StoryPage.open_count(&"c05_genzo", 6), 3, "all three with six hearts")

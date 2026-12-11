@@ -3652,3 +3652,25 @@ name with a default for older saves.
 - Art: 15 crop plants in 3D (`crop_plants.py`; the rare ones are their base crop in their own colours), item models
   and full art, line icons. Prices, odds and grow times are **first guesses**; the watermelon icon's slice and the
   golden rice sack want the owner's eye.
+
+## D255 — Lake lamps, the new resident's card, a home's residents (11 Dec, items 21–22)
+- **Lake lamps** (`LakeLamps`): lantern posts (the town lantern post model) every 9 m along the dry shore round the
+  water north of the town, at most 18, kept off placed pieces. Their lanterns are ordinary glowing parts, so the
+  existing light budget handles them: the nearest few get one of RichLight's pooled real lights, every one a cheap
+  warm disc on the ground, and they show in the water. No new real lights. (11 in a new game.)
+- **Moved in:** when someone moves in, a notification and their card open: portrait, name, "Moved in!", what
+  residents do, their first chapter.
+- **Home info:** a home's bubble has "Who lives here": its residents (the town's residents shared out over its homes
+  in order, each home its level's room) with hearts, what they would like now, and what they like; tap one for
+  their card.
+
+## D256 — Every NPC has a card and a story (11 Dec, item 6)
+- Tapping any customer in the market (not only those with an order) opens their card: portrait, name, tier,
+  regular / resident / night, hearts, **today's scene as a wordless picture bubble** (two of their favourite goods
+  and a mood picture: nothing to translate), the newest open chapter, "See their order" when they have one, and
+  what they like. A second tab lists their story's chapters, locked ones showing the hearts they need.
+- Stories are data (`StoryPage`, `data/stories/<id>_<n>.tres`, written by `tools/data/story_pages.py`): a first
+  chapter for all 48 customers (from cast.md), and chapters 2–3 (3 and 6 hearts) for the seven regulars (Genzo's
+  tea bowl, Tetsu's lure, Kotaro's tournament, Nao's moon poem, Midori-sensei's letter, Asa's father, Yoshi's path).
+  A new chapter opening (hearts from orders and wishes) posts a "story" notification. Translated into the nine
+  languages (machine translations: a native-speaker review before launch, as for every text).

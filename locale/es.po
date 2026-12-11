@@ -78,6 +78,9 @@ msgstr "Mercado de %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s te ha traído un regalo: %s"
 
+msgid "%s has a new story chapter"
+msgstr "%s tiene un nuevo capítulo"
+
 msgid "%s has come to the market"
 msgstr "%s ha llegado al mercado"
 
@@ -131,6 +134,9 @@ msgstr "%s te ha dejado %d心付"
 
 msgid "%s moved into town!"
 msgstr "¡%s se mudó al pueblo!"
+
+msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
+msgstr "¡%s se ha mudado al pueblo! Los vecinos vienen al mercado cada día y a veces piden algo."
 
 msgid "%s reward!"
 msgstr "¡Recompensa del %s!"
@@ -188,6 +194,9 @@ msgstr "Un cliente feliz"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Ha llegado un cliente legendario: %s"
+
+msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
+msgstr "Llegó una carta de un alumno al que enseñó hace cincuenta años. La relee en cada pausa del almuerzo."
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Me llegó una carta de una alumna, cuarenta años después. ¡Imagínate!"
@@ -267,8 +276,14 @@ msgstr "Por la tarde, más en las fiestas"
 msgid "Akane"
 msgstr "Akane"
 
+msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
+msgstr "Akane compra dulces como ofrenda para el santuario de la colina. Dice que el zorro de la puerta prefiere los de judía roja."
+
 msgid "Akko"
 msgstr "Akko"
+
+msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
+msgstr "Akko, la pequeña oni roja, quiere ser amiga de los humanos. Practica su sonrisa en tu escaparate."
 
 msgid "Alert me in the background (ships, ready goods)"
 msgstr "Avisarme en segundo plano (barcos, productos listos)"
@@ -296,6 +311,9 @@ msgstr "Ya está al nivel máximo."
 
 msgid "Amabie"
 msgstr "Amabie"
+
+msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
+msgstr "Amabie viene de la playa a desear salud al pueblo. Los niños la dibujan en sus puertas."
 
 msgid "An empty orchard plot"
 msgstr "Una parcela vacía del huerto"
@@ -329,6 +347,9 @@ msgstr "Cualquier noche, con farolillos"
 
 msgid "Ao"
 msgstr "Ao"
+
+msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
+msgstr "Ao es un oni grande y amable que se agacha bajo cada tejado. Le da vergüenza su tamaño y habla en susurros."
 
 msgid "Arched taiko bridge"
 msgstr "Puente taiko arqueado"
@@ -606,6 +627,9 @@ msgstr "Pescar %d peces"
 msgid "Cats"
 msgstr "Gatos"
 
+msgid "Chapter"
+msgstr "Capítulo"
+
 msgid "Chapter %d"
 msgstr "Capítulo %d"
 
@@ -641,6 +665,9 @@ msgstr "Chiyo"
 
 msgid "Chochin"
 msgstr "Chochin"
+
+msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
+msgstr "Chochin ilumina el camino a los viajeros perdidos. Esta noche descansa su llama junto a tus farolillos."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Elige la receta: usa los productos que aparecen debajo, de tu almacén."
@@ -813,6 +840,9 @@ msgstr "Los clientes pasan y compran lo que les gusta."
 msgid "Daichi"
 msgstr "Daichi"
 
+msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
+msgstr "Daichi el carpintero ha arreglado la mitad de los tejados del pueblo. Revisa las vigas de tu puesto con un golpecito y un gesto de aprobación."
+
 msgid "Daikon"
 msgstr "Daikon"
 
@@ -945,8 +975,14 @@ msgstr "Berenjenas"
 msgid "Eggs"
 msgstr "Huevos"
 
+msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
+msgstr "La elegante Chiyo solo viene cuando llueve. Dice que el mercado suena más amable bajo los paraguas."
+
 msgid "Emi"
 msgstr "Emi"
+
+msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
+msgstr "Emi nunca se pierde un festival. Pregunta cuándo es el próximo antes incluso de saludar."
 
 msgid "Empty lot: what shall we build?"
 msgstr "Solar vacío: ¿qué construimos?"
@@ -1227,11 +1263,20 @@ msgstr "Productos listos"
 msgid "Goro"
 msgstr "Goro"
 
+msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
+msgstr "Goro el leñador refunfuña por los precios y luego deja un poco de más en el mostrador cuando no miras."
+
 msgid "Grandfather Kame"
 msgstr "Abuelo Kame"
 
+msgid "Grandfather Kame came up from the sea palace, very slowly. He says he started out last spring."
+msgstr "El abuelo Kame subió del palacio del mar, muy despacio. Dice que salió la primavera pasada."
+
 msgid "Grandma Fumi"
 msgstr "Abuela Fumi"
+
+msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
+msgstr "La abuela Fumi sabe una receta para todo. Te cuenta que el secreto de un buen miso es la paciencia y una cancioncilla."
 
 msgid "Grandmother's farm"
 msgstr "La granja de la abuela"
@@ -1241,6 +1286,9 @@ msgstr "Abuelo Genzo"
 
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "El abuelo Genzo vino esta mañana por su taza. Dice que sabe como antes."
+
+msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
+msgstr "El abuelo Genzo viene cada mañana a tomar té. Bebe de un viejo cuenco desportillado que lleva envuelto en un paño."
 
 msgid "Graphics"
 msgstr "Gráficos"
@@ -1296,6 +1344,9 @@ msgstr "La mitad del libro"
 msgid "Hana"
 msgstr "Hana"
 
+msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
+msgstr "Hana pasa después de clase con sus amigas. Ahorra para regalarle un dango a su hermanito por su cumpleaños."
+
 msgid "Handcart"
 msgstr "Carretilla"
 
@@ -1304,6 +1355,9 @@ msgstr "Joven trabajador que canta mientras azadea."
 
 msgid "Haru"
 msgstr "Haru"
+
+msgid "Haru is walking to every shrine in the land. Your market is a good place to rest his tired feet."
+msgstr "Haru camina hasta cada santuario del país. Tu mercado es un buen sitio para descansar los pies cansados."
 
 msgid "Harvest"
 msgstr "Cosechar"
@@ -1335,8 +1389,29 @@ msgstr "Ten en tu almacén los productos que pide."
 msgid "Hayate"
 msgstr "Hayate"
 
+msgid "Hayate never stands still. He has bought, eaten and gone before you finish saying thank you."
+msgstr "Hayate nunca se está quieto. Ha comprado, comido y se ha ido antes de que termines de dar las gracias."
+
 msgid "Hayato"
 msgstr "Hayato"
+
+msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
+msgstr "Te pide que guardes el cuenco en tu estante, para que ella vea despertar el mercado junto a él."
+
+msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
+msgstr "Está nervioso por el torneo. Notas que come todavía más cuando se preocupa."
+
+msgid "He is writing a poem for the moon, but every line he tries feels too small for her."
+msgstr "Escribe un poema para la luna, pero cada verso le parece demasiado pequeño para ella."
+
+msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
+msgstr "Perdió su señuelo de la suerte en el lago el año en que se heló el río. Dice que desde entonces no ha pescado nada grande."
+
+msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
+msgstr "Se escapa de la gran casa para venir. En el mercado nadie le hace reverencias, y eso le gusta."
+
+msgid "Hearts come from delivered orders and wishes given."
+msgstr "Los corazones llegan con pedidos entregados y deseos cumplidos."
 
 msgid "Hearts: +%d / −%d"
 msgstr "Corazones: +%d / −%d"
@@ -1349,6 +1424,9 @@ msgstr "Nevada fuerte"
 
 msgid "Hedge"
 msgstr "Seto"
+
+msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
+msgstr "Su padre está un poco mejor. Te envió una nota de agradecimiento con una letra muy temblorosa."
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Toma, su libro de recetas. Ahora es tuyo."
@@ -1437,6 +1515,9 @@ msgstr "Iburigakko (rábano ahumado)"
 msgid "Ichi"
 msgstr "Ichi"
 
+msgid "Ichi the one-eyed monk loves tofu and tricks. He tries to surprise you, then giggles when you jump."
+msgstr "Ichi, el monje de un solo ojo, adora el tofu y las bromas. Intenta asustarte y se ríe cuando das un respingo."
+
 msgid "Ichigo daifuku"
 msgstr "Ichigo daifuku"
 
@@ -1482,6 +1563,9 @@ msgstr "Necesita un camino delante"
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
 
+msgid "Ittan-momen flutters round the stalls like a long white ribbon. He tickles the lanterns as he passes."
+msgstr "Ittan-momen revolotea entre los puestos como una larga cinta blanca. Hace cosquillas a los farolillos al pasar."
+
 msgid "Iwao"
 msgstr "Iwao"
 
@@ -1512,6 +1596,9 @@ msgstr "Kago"
 msgid "Kaito"
 msgstr "Kaito"
 
+msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
+msgstr "Kaito, el mercader viajero, compra por cajas. Dice que se habla de tus productos a tres pueblos de aquí."
+
 msgid "Kakigōri"
 msgstr "Kakigōri"
 
@@ -1521,8 +1608,14 @@ msgstr "Puesto de kakigōri"
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
+msgid "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."
+msgstr "Kappa-kun hace reverencias tan educadas que casi se le derrama el agua de la cabeza. Cambia pepinos por tus productos."
+
 msgid "Karakasa"
 msgstr "Karakasa"
+
+msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
+msgstr "Karakasa salta a la pata coja de puesto en puesto. Las noches de lluvia son sus favoritas."
 
 msgid "Kazu"
 msgstr "Kazu"
@@ -1544,6 +1637,9 @@ msgstr "Mantiene en marcha la cola del tostadero de té."
 
 msgid "Kenta"
 msgstr "Kenta"
+
+msgid "Kenta runs everywhere, even to buy one rice ball. Today he is racing the river boat and says he almost won."
+msgstr "Kenta corre a todas partes, incluso para comprar una bola de arroz. Hoy echó una carrera al barco del río y dice que casi gana."
 
 msgid "Keyaki tree"
 msgstr "Zelkova"
@@ -1569,6 +1665,9 @@ msgstr "Udon kitsune"
 msgid "Kodama"
 msgstr "Kodama"
 
+msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
+msgstr "Kodama es un diminuto espíritu de los árboles del linde del bosque. Traquetea suavemente cuando está contenta."
+
 msgid "Koi pond"
 msgstr "Estanque de koi"
 
@@ -1581,14 +1680,29 @@ msgstr "Kokorozuke: propinas de tus clientes"
 msgid "Koma"
 msgstr "Koma"
 
+msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
+msgstr "Koma guarda la puerta del santuario de día. De noche viene al mercado, todavía muy erguido."
+
 msgid "Konta"
 msgstr "Konta"
+
+msgid "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once."
+msgstr "Konta intenta pagar con hojas otra vez. Cuando sonríes, las hojas se vuelven monedas de verdad, solo esta vez."
 
 msgid "Kotaro"
 msgstr "Kotaro"
 
+msgid "Kotaro won his first bout! He bows to the whole market, and buys everyone a sweet."
+msgstr "¡Kotaro ganó su primer combate! Hace una reverencia a todo el mercado e invita a todos a un dulce."
+
+msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
+msgstr "Kotaro, el aprendiz de sumo, pide tres de todo. Su maestro dice que debe hacerse fuerte para su primer torneo."
+
 msgid "Kurobane"
 msgstr "Kurobane"
+
+msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
+msgstr "Kurobane presume de haber cruzado las montañas de un solo aliento. Aún tiene las plumas revueltas por el viento."
 
 msgid "Kyoto purple carrot"
 msgstr "Zanahoria morada de Kioto"
@@ -1598,6 +1712,9 @@ msgstr "Kyūsu"
 
 msgid "Lady Byakko"
 msgstr "Dama Byakko"
+
+msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
+msgstr "La dama Byakko es mensajera de Inari. Compra tofu frito para los zorros del santuario, y un poco para ella."
 
 msgid "Lakeside, north"
 msgstr "Orilla del lago, norte"
@@ -1697,6 +1814,9 @@ msgstr "Escucha: niños riendo en la calle del río. Hacía mucho tiempo."
 
 msgid "Little Asa"
 msgstr "La pequeña Asa"
+
+msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
+msgstr "La pequeña Asa hace los recados de su padre enfermo. Lleva la lista con las dos manos para que el viento no se la lleve."
 
 msgid "Live time"
 msgstr "Hora real"
@@ -1800,6 +1920,9 @@ msgstr "Los pedidos del barco mercante dan más."
 msgid "Midori-sensei"
 msgstr "Maestra Midori"
 
+msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
+msgstr "Midori-sensei atiende la farmacia de día y, por costumbre, corrige los letreros de todos. Tu tablón de precios aprobó su examen."
+
 msgid "Mikan"
 msgstr "Mikan"
 
@@ -1814,6 +1937,9 @@ msgstr "Leche"
 
 msgid "Mio"
 msgstr "Mio"
+
+msgid "Mio hides behind her mother's sleeve, but she always points at the dango. She says the pink one tastes like spring."
+msgstr "Mio se esconde tras la manga de su madre, pero siempre señala los dango. Dice que el rosa sabe a primavera."
 
 msgid "Miso"
 msgstr "Miso"
@@ -1869,6 +1995,9 @@ msgstr "Poner delante: venderlo primero"
 msgid "Move: click a piece"
 msgstr "Mover: haz clic en una pieza"
 
+msgid "Moved in!"
+msgstr "¡Se ha mudado!"
+
 msgid "Moving: free"
 msgstr "Mover: gratis"
 
@@ -1904,6 +2033,9 @@ msgstr "Nana"
 
 msgid "Nao"
 msgstr "Nao"
+
+msgid "Nao writes haiku at the tea house. He counts syllables on his fingers while his tea goes cold."
+msgstr "Nao escribe haikus en la casa de té. Cuenta sílabas con los dedos mientras se le enfría el té."
 
 msgid "Napa cabbage"
 msgstr "Col china"
@@ -2022,6 +2154,9 @@ msgstr "Sin semillas: la tienda de Tama, en la entrada, las vende."
 msgid "Nobody is waiting."
 msgstr "Nadie espera."
 
+msgid "Nobody lives here yet: someone moves in soon while there is room."
+msgstr "Aún no vive nadie: pronto se mudará alguien mientras haya sitio."
+
 msgid "Noodle dough"
 msgstr "Masa de fideos"
 
@@ -2121,6 +2256,9 @@ msgstr "Ahora un producto: pon arroz en la cocina de dulces y recoge los mochi."
 msgid "Nurarihyon"
 msgstr "Nurarihyon"
 
+msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
+msgstr "Nurarihyon, el anciano de los yokai, solo visita los mejores mercados. Sorbe su té sin decir nada, lo cual es un gran elogio."
+
 msgid "Octopus"
 msgstr "Pulpo"
 
@@ -2151,11 +2289,20 @@ msgstr "Puesto de okonomiyaki"
 msgid "Old Mother Nekomata"
 msgstr "Madre Nekomata"
 
+msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "La vieja madre Nekomata ha visto cien mercados. Dice que el tuyo huele bien, a calidez."
+
 msgid "Old Mujina"
 msgstr "El viejo Mujina"
 
+msgid "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."
+msgstr "El viejo Mujina duerme la siesta en el banco junto a tu puesto. Dice que es el banco más cómodo del mundo de los espíritus."
+
 msgid "Old Tetsu"
 msgstr "El viejo Tetsu"
+
+msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
+msgstr "El viejo Tetsu cambia una historia por una taza de té. Hoy toca la de la carpa grande como un barco."
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Anciano que aviva el carbón tarareando."
@@ -2168,6 +2315,9 @@ msgstr "Viejo tofuero, en pie antes del alba."
 
 msgid "On"
 msgstr "Sí"
+
+msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
+msgstr "La noche de luna llena te lee el poema. Habla de tus farolillos sobre el agua."
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Un nombre para ambos: en la puerta del mercado y el letrero de la granja."
@@ -2204,6 +2354,9 @@ msgstr "Abre la pestaña de tiendas y elige la tienda."
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Abre primero esta agua (tienda de Tama, Aguas)."
+
+msgid "Opens at %d hearts"
+msgstr "Se abre con %d corazones"
 
 msgid "Orchard"
 msgstr "Huerto"
@@ -2352,6 +2505,9 @@ msgstr "Pochi"
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
+msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
+msgstr "Ponkichi regatea cada precio por diversión y luego paga el doble. Dice que un buen regateo vale más que una ganga."
+
 msgid "Portions"
 msgstr "Raciones"
 
@@ -2463,6 +2619,9 @@ msgstr "Pedidos relajados (el doble de tiempo)"
 msgid "Ren"
 msgstr "Ren"
 
+msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
+msgstr "Ren toca la flauta junto al puente. Cuando el mercado está animado toca más rápido, y los clientes caminan al compás."
+
 msgid "Rent this land"
 msgstr "Alquilar este terreno"
 
@@ -2471,6 +2630,12 @@ msgstr "Primero alquila este terreno."
 
 msgid "Requests and orders"
 msgstr "Peticiones y pedidos"
+
+msgid "Resident"
+msgstr "Vecino"
+
+msgid "Residents"
+msgstr "Vecinos"
 
 msgid "Rest pavilion"
 msgstr "Pabellón de descanso"
@@ -2501,6 +2666,9 @@ msgstr "Clic derecho para guardarlo"
 
 msgid "Riku"
 msgstr "Riku"
+
+msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
+msgstr "Riku, el oficinista del pueblo, almuerza de pie. Dice que el papeleo lo echa de menos si se sienta."
 
 msgid "River nights"
 msgstr "Noches junto al río"
@@ -2550,6 +2718,9 @@ msgstr "Sakura"
 msgid "Sakura leaves"
 msgstr "Hojas de cerezo"
 
+msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
+msgstr "Sakura dibuja el río cada día. Dice que la luz sobre el agua nunca es igual dos veces."
+
 msgid "Sales"
 msgstr "Ventas"
 
@@ -2579,6 +2750,9 @@ msgstr "Nigiri de besugo"
 
 msgid "Seaside"
 msgstr "costero"
+
+msgid "See their order"
+msgstr "Ver su pedido"
 
 msgid "Seeds"
 msgstr "Semillas"
@@ -2688,6 +2862,9 @@ msgstr "Santuarios"
 msgid "Shun"
 msgstr "Shun"
 
+msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
+msgstr "Shun, el joven monje, come su tofu muy despacio. Dice que cada bocado es una pequeña meditación."
+
 msgid "Sickle"
 msgstr "Hoz"
 
@@ -2747,6 +2924,12 @@ msgstr "Ya hay algo aquí"
 
 msgid "Sota"
 msgstr "Sota"
+
+msgid "Sota counts his coins twice before buying anything. He is saving for a real fishing rod, like Old Tetsu's."
+msgstr "Sota cuenta sus monedas dos veces antes de comprar nada. Ahorra para una caña de pescar de verdad, como la del viejo Tetsu."
+
+msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
+msgstr "Sota encontró un viejo señuelo entre los juncos. Tetsu le dio vueltas entre las manos un buen rato y sonrió."
 
 msgid "Sounds"
 msgstr "Sonidos"
@@ -2862,6 +3045,9 @@ msgstr "Tiendas"
 msgid "Stories"
 msgstr "Historias"
 
+msgid "Story"
+msgstr "Historia"
+
 msgid "Story cards"
 msgstr "Cartas de historia"
 
@@ -2942,6 +3128,9 @@ msgstr "La tienda de Tama"
 
 msgid "Tama-neko"
 msgstr "Tama-neko"
+
+msgid "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in."
+msgstr "A Tama-neko le encanta el pescado más que nada. Ronronea en el puesto del pescadero hasta que él cede."
 
 msgid "Tamagoyaki"
 msgstr "Tamagoyaki"
@@ -3035,6 +3224,9 @@ msgstr "El Gran Farolillo vuelve a brillar sobre el lago. Gracias. Ahora este es
 
 msgid "The Lantern Ferryman"
 msgstr "El Barquero del Farol"
+
+msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
+msgstr "El cuenco era de su difunta esposa. Ella preparó el té cada mañana durante cuarenta años; ahora lo prepara él por ella."
 
 msgid "The broken pier"
 msgstr "El muelle roto"
@@ -3138,6 +3330,9 @@ msgstr "El almacén está vacío."
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "El almacén está lleno: vende, usa o amplíalo."
 
+msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
+msgstr "El alumno viene de visita. Midori-sensei pide tu mejor té y se arregla el pelo dos veces."
+
 msgid "The tea house"
 msgstr "La casa de té"
 
@@ -3164,6 +3359,9 @@ msgstr "Todo el día, de medianoche a medianoche: el dinero que entra y sale"
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "La cola del taller está llena: recoge primero o mejóralo."
+
+msgid "Their story will come."
+msgstr "Su historia llegará."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Se despiden con la mano; puedes contratarlos cuando quieras."
@@ -3200,6 +3398,9 @@ msgstr "Título: %s"
 
 msgid "Today"
 msgstr "Hoy"
+
+msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
+msgstr "Hoy Asa vino con su padre, caminando despacio juntos. No necesitó la lista para nada."
 
 msgid "Today's special: %s sells for double."
 msgstr "Especial del día: %s se vende al doble."
@@ -3276,6 +3477,9 @@ msgstr "Tsukumogami"
 msgid "Tsuru"
 msgstr "Tsuru"
 
+msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
+msgstr "Tsuru teje a la luz de la luna. Trae un pequeño cuadrado de tela, suave como la nieve, para agradecerte el arroz."
+
 msgid "Turn"
 msgstr "Girar"
 
@@ -3341,6 +3545,9 @@ msgstr "Mejoras"
 
 msgid "Usagi"
 msgstr "Usagi"
+
+msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
+msgstr "Usagi baja las noches de luna llena a comprar arroz para su mochi. Dice que el arroz de la luna está demasiado seco."
 
 msgid "Vegetable stall"
 msgstr "Puesto de verduras"
@@ -3438,6 +3645,9 @@ msgstr "Estandarte blanco"
 msgid "White strawberries"
 msgstr "Fresas blancas"
 
+msgid "Who lives here"
+msgstr "Quién vive aquí"
+
 msgid "Willow"
 msgstr "Sauce"
 
@@ -3468,6 +3678,9 @@ msgstr "Niveles de los talleres (vista previa)"
 msgid "Workshops"
 msgstr "Talleres"
 
+msgid "Would like: %s"
+msgstr "Quisiera: %s"
+
 msgid "Yaki onigiri"
 msgstr "Onigiri a la parrilla"
 
@@ -3479,6 +3692,12 @@ msgstr "Sí, enséñame"
 
 msgid "Yoshi"
 msgstr "Yoshi"
+
+msgid "Yoshi has decided what he wants to be: a merchant, like you. He asks to help at the stall one day."
+msgstr "Yoshi ha decidido qué quiere ser: mercader, como tú. Te pide ayudar en el puesto algún día."
+
+msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
+msgstr "Yoshi dice que es un chico corriente, pero sus sandalias corrientes son de seda."
 
 msgid "You have %d"
 msgstr "Tienes %d"
@@ -3522,8 +3741,14 @@ msgstr "Tu pueblo"
 msgid "Yui"
 msgstr "Yui"
 
+msgid "Yui shops with a baby on her back and a list in her hand. She laughs that the list is always longer than the day."
+msgstr "Yui hace la compra con un bebé a la espalda y una lista en la mano. Se ríe: la lista siempre es más larga que el día."
+
 msgid "Yuki"
 msgstr "Yuki"
+
+msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
+msgstr "Yuki, el espíritu de la nieve, solo compra dulces fríos. Donde se pone, florece un poco de escarcha en el mostrador."
 
 msgid "Yusura bush"
 msgstr "Arbusto de yusura"
@@ -3536,6 +3761,9 @@ msgstr "Yuzu"
 
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
+
+msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
+msgstr "Zashiki-warashi trae suerte a las tiendas que le gustan. Lleva tres noches espiando la tuya."
 
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"

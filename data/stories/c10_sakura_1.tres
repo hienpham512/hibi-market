@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryPage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_page.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+who = &"c10_sakura"
+number = 1
+hearts = 0
+text = "Sakura sketches the river every day. She says the light on the water is never the same twice."

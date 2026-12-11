@@ -78,6 +78,9 @@ msgstr "Рынок %s"
 msgid "%s brought you a gift: %s"
 msgstr "%s принёс вам подарок: %s"
 
+msgid "%s has a new story chapter"
+msgstr "У %s новая глава истории"
+
 msgid "%s has come to the market"
 msgstr "%s пришёл на рынок"
 
@@ -131,6 +134,9 @@ msgstr "%s оставил вам %d心付"
 
 msgid "%s moved into town!"
 msgstr "%s переехал(а) в город!"
+
+msgid "%s moved into town! Residents come to the market every day and ask for things now and then."
+msgstr "%s переехал в город! Жители приходят на рынок каждый день и иногда о чём-то просят."
 
 msgid "%s reward!"
 msgstr "Награда: %s!"
@@ -188,6 +194,9 @@ msgstr "Довольный покупатель"
 
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
+
+msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
+msgstr "Пришло письмо от ученика, которого она учила пятьдесят лет назад. Она перечитывает его каждый обед."
 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
@@ -267,8 +276,14 @@ msgstr "Днём, на праздниках чаще"
 msgid "Akane"
 msgstr "Аканэ"
 
+msgid "Akane buys sweets as offerings for the hill shrine. She says the fox at the gate likes the red bean ones best."
+msgstr "Аканэ покупает сладости в дар храму на холме. Говорит, лис у ворот больше всего любит с красной фасолью."
+
 msgid "Akko"
 msgstr "Акко"
+
+msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
+msgstr "Акко, маленькая красная óни, хочет дружить с людьми. Она тренирует улыбку перед витриной вашей лавки."
 
 msgid "Alert me in the background (ships, ready goods)"
 msgstr "Оповещать в фоне (корабли, готовые товары)"
@@ -296,6 +311,9 @@ msgstr "Уже максимальный уровень."
 
 msgid "Amabie"
 msgstr "Амабиэ"
+
+msgid "Amabie visits from the beach to wish the town good health. Children draw her on their doors."
+msgstr "Амабиэ приходит с пляжа пожелать городу здоровья. Дети рисуют её на дверях."
 
 msgid "An empty orchard plot"
 msgstr "Пустой участок сада"
@@ -329,6 +347,9 @@ msgstr "В любую ночь, если есть фонари"
 
 msgid "Ao"
 msgstr "Ао"
+
+msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
+msgstr "Ао — большой добрый óни, который пригибается под каждой крышей. Он стесняется своего роста и говорит шёпотом."
 
 msgid "Arched taiko bridge"
 msgstr "Арочный мост тайко"
@@ -606,6 +627,9 @@ msgstr "Поймать рыбы: %d"
 msgid "Cats"
 msgstr "Кошки"
 
+msgid "Chapter"
+msgstr "Глава"
+
 msgid "Chapter %d"
 msgstr "Глава %d"
 
@@ -641,6 +665,9 @@ msgstr "Тиё"
 
 msgid "Chochin"
 msgstr "Тётин"
+
+msgid "Chochin lights the way for lost travellers. Tonight he is resting his flame by your lanterns."
+msgstr "Тётин освещает путь заблудившимся путникам. Сегодня ночью он даёт отдых своему огоньку у ваших фонарей."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
@@ -813,6 +840,9 @@ msgstr "Покупатели проходят мимо и берут то, чт�
 msgid "Daichi"
 msgstr "Дайти"
 
+msgid "Daichi the carpenter has fixed half the roofs in town. He checks your stall's beams with a knock and a nod."
+msgstr "Плотник Даити починил полгорода крыш. Он простукивает балки вашей лавки и одобрительно кивает."
+
 msgid "Daikon"
 msgstr "Дайкон"
 
@@ -945,8 +975,14 @@ msgstr "Баклажаны"
 msgid "Eggs"
 msgstr "Яйца"
 
+msgid "Elegant Chiyo only comes when it rains. She says the market sounds kinder under umbrellas."
+msgstr "Элегантная Тиё приходит только в дождь. Говорит, под зонтами рынок звучит добрее."
+
 msgid "Emi"
 msgstr "Эми"
+
+msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
+msgstr "Эми не пропускает ни одного праздника. Спрашивает о следующем раньше, чем здоровается."
 
 msgid "Empty lot: what shall we build?"
 msgstr "Пустой участок: что построим?"
@@ -1227,11 +1263,20 @@ msgstr "Готовые товары"
 msgid "Goro"
 msgstr "Горо"
 
+msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
+msgstr "Лесоруб Горо ворчит на цены, а потом, пока вы не смотрите, оставляет на прилавке немного сверху."
+
 msgid "Grandfather Kame"
 msgstr "Дедушка Камэ"
 
+msgid "Grandfather Kame came up from the sea palace, very slowly. He says he started out last spring."
+msgstr "Дедушка Камэ поднялся из морского дворца — очень медленно. Говорит, вышел ещё прошлой весной."
+
 msgid "Grandma Fumi"
 msgstr "Бабушка Фуми"
+
+msgid "Grandma Fumi knows a recipe for everything. She tells you the secret of good miso is patience, and a little song."
+msgstr "Бабушка Фуми знает рецепт всего на свете. Секрет хорошего мисо, говорит она, — терпение и маленькая песенка."
 
 msgid "Grandmother's farm"
 msgstr "Бабушкина ферма"
@@ -1241,6 +1286,9 @@ msgstr "Дедушка Гэндзо"
 
 msgid "Grandpa Genzo came this morning for his cup. He says it tastes like the old days."
 msgstr "Дедушка Гэндзо пришёл утром за чашкой. Говорит, вкус как в старые времена."
+
+msgid "Grandpa Genzo comes every morning for tea. He drinks from an old chipped bowl he carries wrapped in cloth."
+msgstr "Дедушка Гэндзо приходит каждое утро на чай. Он пьёт из старой щербатой чаши, которую носит завёрнутой в ткань."
 
 msgid "Graphics"
 msgstr "Графика"
@@ -1296,6 +1344,9 @@ msgstr "Половина книги"
 msgid "Hana"
 msgstr "Хана"
 
+msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
+msgstr "Хана заходит после уроков с подругами. Она копит, чтобы купить младшему брату данго на день рождения."
+
 msgid "Handcart"
 msgstr "Тележка"
 
@@ -1304,6 +1355,9 @@ msgstr "Трудолюбивый парень, поёт за мотыгой."
 
 msgid "Haru"
 msgstr "Хару"
+
+msgid "Haru is walking to every shrine in the land. Your market is a good place to rest his tired feet."
+msgstr "Хару идёт пешком ко всем храмам страны. Ваш рынок — хорошее место, чтобы дать отдых усталым ногам."
 
 msgid "Harvest"
 msgstr "Собрать"
@@ -1335,8 +1389,29 @@ msgstr "Держите на складе нужные товары."
 msgid "Hayate"
 msgstr "Хаятэ"
 
+msgid "Hayate never stands still. He has bought, eaten and gone before you finish saying thank you."
+msgstr "Хаятэ никогда не стоит на месте. Он успевает купить, съесть и умчаться, пока вы говорите «спасибо»."
+
 msgid "Hayato"
 msgstr "Хаято"
+
+msgid "He asks you to keep the bowl safe on your shelf, so she can watch the market wake up with him."
+msgstr "Он просит хранить чашу на вашей полке, чтобы она вместе с ним смотрела, как просыпается рынок."
+
+msgid "He is nervous about the tournament. You notice he eats even more when he is worried."
+msgstr "Он волнуется перед турниром. Вы замечаете, что от тревоги он ест ещё больше."
+
+msgid "He is writing a poem for the moon, but every line he tries feels too small for her."
+msgstr "Он пишет стихи для луны, но каждая строка кажется ему слишком маленькой для неё."
+
+msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
+msgstr "Он потерял счастливую блесну в озере в год, когда замёрзла река. С тех пор, говорит, ни одной большой рыбы."
+
+msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
+msgstr "Он тайком сбегает из большого дома. На рынке ему никто не кланяется, и ему это нравится."
+
+msgid "Hearts come from delivered orders and wishes given."
+msgstr "Сердечки дают за доставленные заказы и исполненные желания."
 
 msgid "Hearts: +%d / −%d"
 msgstr "Сердца: +%d / −%d"
@@ -1349,6 +1424,9 @@ msgstr "Сильный снег"
 
 msgid "Hedge"
 msgstr "Живая изгородь"
+
+msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
+msgstr "Её отцу немного лучше. Он прислал вам благодарность, написанную очень дрожащей рукой."
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Вот её книга рецептов. Теперь она ваша."
@@ -1437,6 +1515,9 @@ msgstr "Ибуригакко"
 msgid "Ichi"
 msgstr "Ити"
 
+msgid "Ichi the one-eyed monk loves tofu and tricks. He tries to surprise you, then giggles when you jump."
+msgstr "Ити, одноглазый монашек, любит тофу и проделки. Он пытается вас напугать, а потом хихикает, когда вы вздрагиваете."
+
 msgid "Ichigo daifuku"
 msgstr "Итиго дайфуку"
 
@@ -1482,6 +1563,9 @@ msgstr "Перед ним нужна дорожка"
 msgid "Ittan-momen"
 msgstr "Иттан-момэн"
 
+msgid "Ittan-momen flutters round the stalls like a long white ribbon. He tickles the lanterns as he passes."
+msgstr "Иттан-момэн порхает вокруг лавок, как длинная белая лента, и щекочет фонари на лету."
+
 msgid "Iwao"
 msgstr "Ивао"
 
@@ -1512,6 +1596,9 @@ msgstr "Каго"
 msgid "Kaito"
 msgstr "Кайто"
 
+msgid "Kaito the travelling merchant buys by the crate. He says your goods are talked about three towns away."
+msgstr "Кайто, странствующий торговец, берёт ящиками. Говорит, о ваших товарах судачат за три города отсюда."
+
 msgid "Kakigōri"
 msgstr "Какигори"
 
@@ -1521,8 +1608,14 @@ msgstr "Лавка какигори"
 msgid "Kappa-kun"
 msgstr "Каппа-кун"
 
+msgid "Kappa-kun bows so politely that the water on his head nearly spills. He trades cucumbers for your goods."
+msgstr "Каппа-кун кланяется так вежливо, что вода на голове чуть не проливается. Он меняет огурцы на ваши товары."
+
 msgid "Karakasa"
 msgstr "Каракаса"
+
+msgid "Karakasa hops on his one leg from stall to stall. He likes the rainy nights best."
+msgstr "Каракаса скачет на одной ноге от лавки к лавке. Больше всего он любит дождливые ночи."
 
 msgid "Kazu"
 msgstr "Кадзу"
@@ -1544,6 +1637,9 @@ msgstr "Держит очередь чайной обжарки в работе.
 
 msgid "Kenta"
 msgstr "Кэнта"
+
+msgid "Kenta runs everywhere, even to buy one rice ball. Today he is racing the river boat and says he almost won."
+msgstr "Кента всюду бегает, даже за одним рисовым шариком. Сегодня он наперегонки с речной лодкой и говорит, что почти победил."
 
 msgid "Keyaki tree"
 msgstr "Дзельква"
@@ -1569,6 +1665,9 @@ msgstr "Кицунэ-удон"
 msgid "Kodama"
 msgstr "Кодама"
 
+msgid "Kodama is a tiny tree spirit from the forest edge. She rattles softly when she is happy."
+msgstr "Кодама — крошечный древесный дух с опушки леса. Когда она рада, она тихонько постукивает."
+
 msgid "Koi pond"
 msgstr "Пруд с карпами кои"
 
@@ -1581,14 +1680,29 @@ msgstr "Кокородзукэ: чаевые от покупателей"
 msgid "Koma"
 msgstr "Кома"
 
+msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
+msgstr "Кома днём охраняет ворота храма. Ночью он приходит на рынок, всё так же стоя навытяжку."
+
 msgid "Konta"
 msgstr "Конта"
+
+msgid "Konta tries to pay with leaves again. When you smile, the leaves turn into real coins, just this once."
+msgstr "Конта снова пытается расплатиться листьями. Когда вы улыбаетесь, листья превращаются в настоящие монеты — только в этот раз."
 
 msgid "Kotaro"
 msgstr "Котаро"
 
+msgid "Kotaro won his first bout! He bows to the whole market, and buys everyone a sweet."
+msgstr "Котаро выиграл свою первую схватку! Он кланяется всему рынку и угощает всех сладостями."
+
+msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
+msgstr "Котаро, ученик сумоиста, заказывает всего по три. Учитель говорит, ему нужно окрепнуть к первому турниру."
+
 msgid "Kurobane"
 msgstr "Куробанэ"
+
+msgid "Kurobane brags that he flew over the mountains in one breath. His feathers are still ruffled from the wind."
+msgstr "Куробанэ хвастается, что перелетел горы на одном дыхании. Его перья всё ещё взъерошены ветром."
 
 msgid "Kyoto purple carrot"
 msgstr "Фиолетовая морковь Киото"
@@ -1598,6 +1712,9 @@ msgstr "Кюсу"
 
 msgid "Lady Byakko"
 msgstr "Госпожа Бякко"
+
+msgid "Lady Byakko is a messenger of Inari. She buys fried tofu for the shrine foxes, and a little for herself."
+msgstr "Госпожа Бякко — посланница Инари. Она покупает жареный тофу для храмовых лис и немного для себя."
 
 msgid "Lakeside, north"
 msgstr "Берег озера, север"
@@ -1697,6 +1814,9 @@ msgstr "Слышите? На речной улице смеются дети. Д
 
 msgid "Little Asa"
 msgstr "Малышка Аса"
+
+msgid "Little Asa runs errands for her sick father. She carries the list in both hands so the wind can't take it."
+msgstr "Маленькая Аса бегает по поручениям больного отца. Она держит список двумя руками, чтобы его не унёс ветер."
 
 msgid "Live time"
 msgstr "Реальное время"
@@ -1800,6 +1920,9 @@ msgstr "Больше всего дают заказы торговой лодк�
 msgid "Midori-sensei"
 msgstr "Мидори-сэнсэй"
 
+msgid "Midori-sensei keeps the pharmacy by day and corrects everyone's signs by habit. Your price board passed her test."
+msgstr "Мидори-сэнсэй днём держит аптеку и по привычке исправляет всем вывески. Ваша доска с ценами прошла её проверку."
+
 msgid "Mikan"
 msgstr "Мандарины"
 
@@ -1814,6 +1937,9 @@ msgstr "Молоко"
 
 msgid "Mio"
 msgstr "Мио"
+
+msgid "Mio hides behind her mother's sleeve, but she always points at the dango. She says the pink one tastes like spring."
+msgstr "Мио прячется за рукавом мамы, но всегда показывает на данго. Говорит, розовый на вкус как весна."
 
 msgid "Miso"
 msgstr "Мисо"
@@ -1869,6 +1995,9 @@ msgstr "Переставить вперёд: продавать первым"
 msgid "Move: click a piece"
 msgstr "Переставить: нажмите на объект"
 
+msgid "Moved in!"
+msgstr "Новосёл!"
+
 msgid "Moving: free"
 msgstr "Перестановка: бесплатно"
 
@@ -1904,6 +2033,9 @@ msgstr "Нана"
 
 msgid "Nao"
 msgstr "Нао"
+
+msgid "Nao writes haiku at the tea house. He counts syllables on his fingers while his tea goes cold."
+msgstr "Нао пишет хайку в чайном доме. Он считает слоги на пальцах, пока остывает чай."
 
 msgid "Napa cabbage"
 msgstr "Пекинская капуста"
@@ -2022,6 +2154,9 @@ msgstr "Нет семян: их продаёт лавка Тамы у ворот
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
 
+msgid "Nobody lives here yet: someone moves in soon while there is room."
+msgstr "Здесь пока никто не живёт: скоро кто-нибудь въедет, если есть место."
+
 msgid "Noodle dough"
 msgstr "Тесто для лапши"
 
@@ -2121,6 +2256,9 @@ msgstr "Теперь товар: положите рис на кухню сла�
 msgid "Nurarihyon"
 msgstr "Нурарихён"
 
+msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
+msgstr "Нурарихён, старейшина ёкаев, посещает только лучшие рынки. Он молча потягивает чай — и это высшая похвала."
+
 msgid "Octopus"
 msgstr "Осьминог"
 
@@ -2151,11 +2289,20 @@ msgstr "Лавка окономияки"
 msgid "Old Mother Nekomata"
 msgstr "Старая матушка Нэкомата"
 
+msgid "Old Mother Nekomata has seen a hundred markets. She says yours has a good warm smell."
+msgstr "Старая матушка Нэкомата повидала сотню рынков. Говорит, ваш пахнет тепло и хорошо."
+
 msgid "Old Mujina"
 msgstr "Старый Мудзина"
 
+msgid "Old Mujina naps on the bench by your stall. He says it is the comfiest bench in the spirit world."
+msgstr "Старый Мудзина дремлет на скамейке у вашей лавки. Говорит, это самая удобная скамейка в мире духов."
+
 msgid "Old Tetsu"
 msgstr "Старый Тэцу"
+
+msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
+msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Старик, раздувает угли и напевает."
@@ -2168,6 +2315,9 @@ msgstr "Старый мастер тофу, встаёт до рассвета."
 
 msgid "On"
 msgstr "Вкл."
+
+msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
+msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."
 
 msgid "One name for both: it goes on the market gate and the farm sign."
 msgstr "Одно имя для обоих: на воротах рынка и вывеске фермы."
@@ -2204,6 +2354,9 @@ msgstr "Откройте вкладку лавок и выберите нужн�
 
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
+
+msgid "Opens at %d hearts"
+msgstr "Откроется при %d сердечках"
 
 msgid "Orchard"
 msgstr "Сад"
@@ -2352,6 +2505,9 @@ msgstr "Поти"
 msgid "Ponkichi"
 msgstr "Понкити"
 
+msgid "Ponkichi haggles over every price for fun, then pays double. He says a good haggle is better than a bargain."
+msgstr "Понкити торгуется из-за каждой цены ради забавы, а потом платит вдвое. Говорит, хороший торг лучше выгодной покупки."
+
 msgid "Portions"
 msgstr "Порции"
 
@@ -2463,6 +2619,9 @@ msgstr "Спокойные заказы (вдвое больше времени)
 msgid "Ren"
 msgstr "Рэн"
 
+msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
+msgstr "Рэн играет на флейте у моста. Когда на рынке людно, он играет быстрее, и покупатели шагают в такт."
+
 msgid "Rent this land"
 msgstr "Арендовать эту землю"
 
@@ -2471,6 +2630,12 @@ msgstr "Сначала арендуйте эту землю."
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
+
+msgid "Resident"
+msgstr "Житель"
+
+msgid "Residents"
+msgstr "Жители"
 
 msgid "Rest pavilion"
 msgstr "Беседка для отдыха"
@@ -2501,6 +2666,9 @@ msgstr "Правый клик — убрать"
 
 msgid "Riku"
 msgstr "Рику"
+
+msgid "Riku the town clerk eats lunch standing up. He says the paperwork misses him if he sits down."
+msgstr "Рику, городской писарь, обедает стоя. Говорит, если сядет, бумаги заскучают."
 
 msgid "River nights"
 msgstr "Ночи у реки"
@@ -2550,6 +2718,9 @@ msgstr "Сакура"
 msgid "Sakura leaves"
 msgstr "Листья сакуры"
 
+msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
+msgstr "Сакура каждый день рисует реку. Говорит, свет на воде никогда не бывает одинаковым."
+
 msgid "Sales"
 msgstr "Продажи"
 
@@ -2579,6 +2750,9 @@ msgstr "Нигири с дорадой"
 
 msgid "Seaside"
 msgstr "приморский"
+
+msgid "See their order"
+msgstr "Посмотреть заказ"
 
 msgid "Seeds"
 msgstr "Семена"
@@ -2688,6 +2862,9 @@ msgstr "Святилища"
 msgid "Shun"
 msgstr "Сюн"
 
+msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
+msgstr "Сюн, молодой монах, ест тофу очень медленно. Говорит, каждый кусочек — маленькая медитация."
+
 msgid "Sickle"
 msgstr "Серп"
 
@@ -2747,6 +2924,12 @@ msgstr "Здесь уже что-то есть"
 
 msgid "Sota"
 msgstr "Сота"
+
+msgid "Sota counts his coins twice before buying anything. He is saving for a real fishing rod, like Old Tetsu's."
+msgstr "Сота дважды пересчитывает монеты, прежде чем что-то купить. Он копит на настоящую удочку, как у старого Тэцу."
+
+msgid "Sota found an old lure in the reeds. Tetsu turned it over in his hands for a long time, and smiled."
+msgstr "Сота нашёл в камышах старую блесну. Тэцу долго вертел её в руках — и улыбнулся."
 
 msgid "Sounds"
 msgstr "Звуки"
@@ -2862,6 +3045,9 @@ msgstr "Лавки"
 msgid "Stories"
 msgstr "Истории"
 
+msgid "Story"
+msgstr "История"
+
 msgid "Story cards"
 msgstr "Карточки историй"
 
@@ -2942,6 +3128,9 @@ msgstr "Лавка Тамы"
 
 msgid "Tama-neko"
 msgstr "Тама-нэко"
+
+msgid "Tama-neko loves fish more than anything. She purrs at the fishmonger's stall until he gives in."
+msgstr "Тама-нэко любит рыбу больше всего на свете. Она мурлычет у рыбной лавки, пока продавец не сдастся."
 
 msgid "Tamagoyaki"
 msgstr "Тамагояки"
@@ -3035,6 +3224,9 @@ msgstr "Великий фонарь снова горит над озером. �
 
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
+
+msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
+msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
 
 msgid "The broken pier"
 msgstr "Сломанный причал"
@@ -3138,6 +3330,9 @@ msgstr "Склад пуст."
 msgid "The storehouse is full: sell or use some goods, or make it bigger."
 msgstr "Склад полон: продайте, используйте или расширьте."
 
+msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
+msgstr "Ученик приезжает в гости. Мидори-сэнсэй просит ваш лучший чай и дважды поправляет причёску."
+
 msgid "The tea house"
 msgstr "Чайный дом"
 
@@ -3164,6 +3359,9 @@ msgstr "Весь день, от полуночи до полуночи: дохо
 
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
+
+msgid "Their story will come."
+msgstr "Их история ещё впереди."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."
@@ -3200,6 +3398,9 @@ msgstr "Титул: %s"
 
 msgid "Today"
 msgstr "Сегодня"
+
+msgid "Today Asa came with her father, walking slowly together. She did not need the list at all."
+msgstr "Сегодня Аса пришла вместе с отцом, они шли медленно. Список ей был совсем не нужен."
 
 msgid "Today's special: %s sells for double."
 msgstr "Особое предложение: %s продаётся вдвое дороже."
@@ -3276,6 +3477,9 @@ msgstr "Цукумогами"
 msgid "Tsuru"
 msgstr "Цуру"
 
+msgid "Tsuru weaves cloth by moonlight. She brings a small square of it, as soft as snow, to thank you for the rice."
+msgstr "Цуру ткёт при лунном свете. Она приносит маленький лоскут, мягкий как снег, в благодарность за рис."
+
 msgid "Turn"
 msgstr "Повернуть"
 
@@ -3341,6 +3545,9 @@ msgstr "Улучшения"
 
 msgid "Usagi"
 msgstr "Усаги"
+
+msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
+msgstr "Усаги спускается в ночи полнолуния купить риса для моти. Говорит, лунный рис слишком сухой."
 
 msgid "Vegetable stall"
 msgstr "Овощной прилавок"
@@ -3438,6 +3645,9 @@ msgstr "Белое знамя"
 msgid "White strawberries"
 msgstr "Белая клубника"
 
+msgid "Who lives here"
+msgstr "Кто здесь живёт"
+
 msgid "Willow"
 msgstr "Ива"
 
@@ -3468,6 +3678,9 @@ msgstr "Уровни мастерских (предпросмотр)"
 msgid "Workshops"
 msgstr "Мастерские"
 
+msgid "Would like: %s"
+msgstr "Хотел бы: %s"
+
 msgid "Yaki onigiri"
 msgstr "Жареный онигири"
 
@@ -3479,6 +3692,12 @@ msgstr "Да, покажите"
 
 msgid "Yoshi"
 msgstr "Ёси"
+
+msgid "Yoshi has decided what he wants to be: a merchant, like you. He asks to help at the stall one day."
+msgstr "Ёси решил, кем хочет стать: торговцем, как вы. Он просится однажды помочь в лавке."
+
+msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
+msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
 
 msgid "You have %d"
 msgstr "У вас %d"
@@ -3522,8 +3741,14 @@ msgstr "Ваш город"
 msgid "Yui"
 msgstr "Юи"
 
+msgid "Yui shops with a baby on her back and a list in her hand. She laughs that the list is always longer than the day."
+msgstr "Юи ходит за покупками с малышом за спиной и списком в руке. Смеётся: список всегда длиннее дня."
+
 msgid "Yuki"
 msgstr "Юки"
+
+msgid "Yuki, the snow spirit, only buys cold sweets. Where she stands, a little frost blooms on the counter."
+msgstr "Юки, дух снега, покупает только холодные сладости. Там, где она стоит, на прилавке расцветает иней."
 
 msgid "Yusura bush"
 msgstr "Куст войлочной вишни"
@@ -3536,6 +3761,9 @@ msgstr "Юдзу"
 
 msgid "Zashiki-warashi"
 msgstr "Дзасики-вараси"
+
+msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
+msgstr "Дзасики-варасия приносит удачу лавкам, которые ей нравятся. Уже три ночи она заглядывает в вашу."
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"

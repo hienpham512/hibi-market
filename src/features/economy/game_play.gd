@@ -519,6 +519,7 @@ func _give(who: String) -> void:
 	var pr: CustomerProfile = _profile(who)
 	var name_text: String = tr(pr.character.display_name) if pr != null else who
 	hud.toast(tr("%s is happy!") % name_text + Money.t("  +%d銭  ♥") % int(r.data.coins))
+	_check_new_chapter(who)
 	var market := places.places.get(&"market") as MarketBase
 	var c := market.present_ids.get(StringName(who)) as MarketCharacter if market != null else null
 	if c != null and is_instance_valid(c):
@@ -664,6 +665,9 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(asker)) as Node3D
+	var npc: String = _npc_at(p, point)
+	if not npc.is_empty():
+		return (p as MarketBase).present_ids.get(StringName(npc)) as Node3D
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
 		return boat
@@ -869,6 +873,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var asker: String = _resident_at(p, point)
 	if not asker.is_empty():
 		open_request(p, asker)
+		return
+	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
+	if not npc.is_empty():
+		open_npc_card(npc)
 		return
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
@@ -2619,7 +2627,9 @@ func open_home(p: PlaceBase, slot: BuildingSlot) -> void:
 		func(b: ActionBubble) -> void:
 			var t: TownBuildingData = slot.get_meta(&"type")
 			b.header("home", "%s  %d" % [tr(t.display_name), slot.level])
-			b.amounts([["person", "%d / %d" % [game.residents.size(), game.housing()]]])
+			var here: Array[String] = _home_residents(slot)
+			b.amounts([["person", "%d / %d" % [here.size(), t.residents_at(slot.level)]]])
+			b.action("person", tr("Who lives here"), func() -> void: open_home_info(slot), true, "", &"default")  # (D255)
 			_upgrade_action(b, p, slot))
 
 
@@ -3466,6 +3476,7 @@ func _deliver(id: String) -> void:
 		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
 	_rare_found(r.data.get("rare", {}), _who_name(who))
+	_check_new_chapter(who)
 	hold_overlays(1.4)
 	var c := _character(who)
 	if c != null:
@@ -5379,11 +5390,6 @@ func _notification_settings(w: CatalogWindow) -> void:
 			func() -> void: notes.set_on(t, not notes.is_on(t)), Color("8fd694") if on else Color("ff9a8a"))
 
 
-## A resident's welcome card (D255): filled in with the Customer Book's portrait; placeholder until D255 lands.
-func open_resident_card(who: String) -> void:
-	hud.toast(tr("%s moved into town!") % _who_name(who))
-
-
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
 	match name:
@@ -5425,6 +5431,23 @@ func overnight_shot(name: String) -> void:
 				if f.has_method("set_hour"):
 					f.set_hour(11.0)
 				f.camera.target_zoom = 0.12)
+		"market_night":
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.set_hour(21.5)
+				if m.lake_lamps != null and not m.lake_lamps.lamps.is_empty():
+					print("SHOT lamps ", m.lake_lamps.lamps.size())
+					m.camera.target_position = m.lake_lamps.lamps[m.lake_lamps.lamps.size() / 2].global_position)
+		"npc_card":
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				game.hearts["c05_genzo"] = 4
+				open_npc_card("c05_genzo"))
+		"home_card":
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_npc_card("c01_hana", true))
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -5755,3 +5778,165 @@ func _rare_found(drop: Variant, from: String) -> void:
 		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
 		notify("rare_customer", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
 			null, "", "sapling")
+
+
+# --- NPC cards, stories, homes (D255, D256) -----------------------------------------------------------------------------
+
+## A customer in the market near the point (any, with or without an order), "" for none.
+func _npc_at(p: PlaceBase, point: Vector3) -> String:
+	var market := p as MarketBase
+	if market == null or point == Vector3.INF:
+		return ""
+	var best: String = ""
+	var best_d: float = 1.1
+	for who: Variant in market.present_ids:
+		var c := market.present_ids[who] as Node3D
+		if c == null or not is_instance_valid(c) or not c.visible:
+			continue
+		var d: float = Vector2(c.position.x - point.x, c.position.z - point.z).length()
+		if d < best_d and _profile(String(who)) != null:
+			best_d = d
+			best = String(who)
+	return best
+
+
+## Someone's card (D256, the owner: "tapping any NPC shows a story line, not only orders"): portrait, name, who they
+## are, hearts, today's little picture scene, their order if they have one; their story's chapters in a second tab.
+func open_npc_card(who: String, welcome: bool = false) -> void:
+	var pr: CustomerProfile = _profile(who)
+	if pr == null:
+		return
+	var w := CatalogWindow.new()
+	w.face = CustomerBook.portrait(StringName(who))
+	w.title = ("%s  ·  " % tr("Moved in!") if welcome else "") + "%s   %s" % [tr(pr.character.display_name), _hearts_text(who)]
+	w.tab_width = 120.0
+	w.tabs = [["heart", tr("Today"), func(win: CatalogWindow) -> void: _npc_today(win, who, pr, welcome)],
+		["scroll", tr("Story"), func(win: CatalogWindow) -> void: _npc_story(win, who)]]
+	open_window(w)
+	_read_story(who)
+
+
+func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: bool) -> void:
+	if welcome:
+		w.note(tr("%s moved into town! Residents come to the market every day and ask for things now and then.") % tr(pr.character.display_name))
+	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
+		+ ("  ·  " + tr("Resident") if game.residents.has(who) else "") + ("  ·  " + tr("Night") if pr.night else "")
+	w.note(role)
+	# today's scene, wordless: what they're thinking of (favourite goods, what they like) in a bubble of pictures
+	var scene := HBoxContainer.new()
+	scene.add_theme_constant_override(&"separation", 12)
+	var bubble: UiPanel = UiPanel.make(&"tag", Vector4(14, 8, 14, 8))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	bubble.add_child(row)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(who + str(game.market_days))
+	var goods: Array = Array(pr.favourite_goods).filter(func(g: String) -> bool: return Icons.best(g) != null)
+	var start: int = rng.randi() % maxi(1, goods.size())
+	for i: int in mini(2, goods.size()):
+		row.add_child(Icons.line(String(goods[(start + i) % goods.size()]), 44.0))
+	var moods: Array[String] = ["heart", "star", "lantern", "moon" if pr.night else "day", "rain" if Weather.label(game.now()).contains(tr("Rain")) else "heart"]
+	row.add_child(Icons.line(moods[rng.randi() % moods.size()], 36.0, &"active"))
+	scene.add_child(bubble)
+	w.row(scene)
+	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(who))
+	var open_n: int = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+	if open_n > 0:
+		w.note(tr(pages[open_n - 1].text))
+	if game.offers.has(who) or game.requests.has(who):
+		var b: Button = UiStyle.button(tr("See their order"), 12)
+		UiStyle.kind(b, &"primary")
+		b.pressed.connect(func() -> void:
+			close_window()
+			var m := places.places.get(&"market") as MarketBase
+			if game.offers.has(who):
+				open_offer(m, who)
+			else:
+				open_request(m, who))
+		w.row(b)
+	if not pr.likes.is_empty():
+		var likes: PackedStringArray = []
+		for t: String in pr.likes:
+			likes.append(Attraction.tag_name(t))
+		w.note(tr("Likes: %s") % ", ".join(likes))
+
+
+func _npc_story(w: CatalogWindow, who: String) -> void:
+	var hearts: int = int(game.hearts.get(who, 0))
+	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(who))
+	if pages.is_empty():
+		w.note(tr("Their story will come."))
+		return
+	for page: StoryPage in pages:
+		if hearts >= page.hearts:
+			w.note("%s %d\n%s" % [tr("Chapter"), page.number, tr(page.text)])
+		else:
+			w.note("%s %d  ·  %s" % [tr("Chapter"), page.number, tr("Opens at %d hearts") % page.hearts])
+	w.note(tr("Hearts come from delivered orders and wishes given."))
+
+
+## The chapters read so far (D256): a "story" notification when a new one opens.
+func _read_story(who: String) -> void:
+	game.story_chapters[who] = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+
+
+func _check_new_chapter(who: String) -> void:
+	var open_n: int = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+	if open_n > int(game.story_chapters.get(who, 0)):
+		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_npc_card(who), "", "scroll")
+
+
+## The new resident's welcome card (D255): their portrait, name and first chapter.
+func open_resident_card(who: String) -> void:
+	open_npc_card(who, true)
+
+
+## Who lives in a home (D255): the town's residents shared out over its homes in order, each home its level's room.
+func _home_residents(slot: BuildingSlot) -> Array[String]:
+	var homes: Array = []
+	for slot_id: Variant in game.lots:
+		var t: TownBuildingData = game.lot_type(StringName(slot_id))
+		if t != null and t.kind == TownBuildingData.Kind.HOME:
+			homes.append(String(slot_id))
+	homes.sort()
+	var out: Array[String] = []
+	var at: int = 0
+	for h: String in homes:
+		var t: TownBuildingData = game.lot_type(StringName(h))
+		var room: int = t.residents_at(game.building_level(&"market", StringName(h), 1))
+		for i: int in room:
+			if at < game.residents.size() and h == String(slot.id):
+				out.append(String(game.residents[at]))
+			at += 1
+	return out
+
+
+## A home's card (D255, the owner: "tapping a home shows its info: residents, their hearts, needs, what they like").
+func open_home_info(slot: BuildingSlot) -> void:
+	var t: TownBuildingData = slot.get_meta(&"type")
+	var w := CatalogWindow.new()
+	w.title = "%s  ·  %s %d" % [tr(t.display_name), tr("Level"), slot.level]
+	w.tabs = [["home", tr("Residents"), func(win: CatalogWindow) -> void: _home_tab(win, slot)]]
+	open_window(w)
+
+
+func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var here: Array[String] = _home_residents(slot)
+	if here.is_empty():
+		w.note(tr("Nobody lives here yet: someone moves in soon while there is room."))
+		return
+	for who: String in here:
+		var pr: CustomerProfile = _profile(who)
+		var need: String = ""
+		if game.requests.has(who):
+			var item: ItemData = game.items.get(StringName(String(game.requests[who].item))) as ItemData
+			need = tr("Would like: %s") % (tr(item.display_name) if item != null else String(game.requests[who].item))
+		var likes: PackedStringArray = []
+		if pr != null:
+			for tag: String in pr.likes:
+				likes.append(Attraction.tag_name(tag))
+		var sub: String = _hearts_text(who) + ("\n" + need if not need.is_empty() else "") + ("\n" + tr("Likes: %s") % ", ".join(likes) if not likes.is_empty() else "")
+		var id: String = who
+		w.card("person", tr(pr.character.display_name) if pr != null else who, sub, true, func() -> void:
+			close_window()
+			open_npc_card(id))
