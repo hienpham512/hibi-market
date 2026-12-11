@@ -4318,3 +4318,16 @@ a half-size picture), for stalls, people and every other marker. Picture `marker
 button's badge counts them (with taken orders and wishes ready to give, as before), and the farm's order board shows
 a ready marker in the world with the count (the same style as the farm's ready count, polish-01 #12). Test: one order
 fillable counts 1; the ship's crate once its goods are in, 2.
+
+## D315 — Polish-02 #17–19: the HUD laid out like Hibi Town's (11 Dec 2026)
+- **#17 top left:** the Town level card and the currency card together; under them the **burger** (Menu: Settings,
+  Hide the interface, Staff, Achievements, Photo, Town news; it folds once one is picked, like Hibi Town's HUD menu)
+  and **Chapters** beside it (shows or hides the chapter's goals card, now under them).
+- **#18 bottom right:** the main buttons (Storehouse, Orders, Shop, Build, Books, Today) are one "+" button that
+  unfolds them in a column above it and folds again once one is picked; while folded it carries a badge when an order
+  is ready or a task can be claimed. The tutorial points at the "+" first (`dock_target`); rewards fly to it.
+- **#19 top right, one group:** the day (its ring, "Day N"; it still opens the day's report), the time and period, the
+  season and weather **with the temperature** (new, `Weather.temperature`: the season's mean, the hour, the weather;
+  #39 builds on it), today's special, the **customers in town now**, the notification bell.
+- The place plaques (Farm, Market, Forest) moved to the bottom left, where the day sign was.
+- Pictures `hud_market`, `hud_farm`, `hud_menus` (both menus open).

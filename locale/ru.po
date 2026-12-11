@@ -684,6 +684,9 @@ msgstr "Оживлённый"
 msgid "Busy: a long line"
 msgstr "Завал: длинная очередь"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "Кнопки: склад, заказы, лавка, стройка, книги, сегодня"
+
 msgid "Buy"
 msgstr "Купить"
 
@@ -782,6 +785,12 @@ msgstr "Глава"
 
 msgid "Chapter %d"
 msgstr "Глава %d"
+
+msgid "Chapters"
+msgstr "Главы"
+
+msgid "Chapters: this chapter's goals"
+msgstr "Главы: цели этой главы"
 
 msgid "Characters"
 msgstr "Персонажи"
@@ -1014,6 +1023,9 @@ msgstr "Гости"
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
+msgid "Customers in town now"
+msgstr "Покупатели в городе сейчас"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Покупатели встают в очередь к вашему прилавку, и он продаёт сам. Посмотрите на первую продажу!"
 
@@ -1067,9 +1079,6 @@ msgstr "День %d"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "День %d окончен: заработано %s, продано %d, жалованье %s. Нажмите на вывеску рынка, чтобы увидеть отчёт."
-
-msgid "Day %d · %s"
-msgstr "День %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Предпросмотр день / ночь (N)"
@@ -2331,6 +2340,9 @@ msgstr "Максимальный уровень"
 msgid "Medium"
 msgstr "Среднее"
 
+msgid "Menu"
+msgstr "Меню"
+
 msgid "Menu board"
 msgstr "Доска меню"
 
@@ -2396,9 +2408,6 @@ msgstr "Луна"
 
 msgid "Moonlit"
 msgstr "Лунный"
-
-msgid "More"
-msgstr "Ещё"
 
 msgid "More decorations in Tama's farm store."
 msgstr "Больше украшений в лавке Тамы."

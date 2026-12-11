@@ -39,6 +39,24 @@ var shelter: WeatherShelter
 var _check: float = 0.0
 
 
+## Polish-02 #19 (and #39): the temperature, °C: the season's mean, warmer in the afternoon and cooler before dawn,
+## and the weather's own (clear warmer, rain cooler, snow cold). The same for everyone at the same hour.
+const SEASON_MEAN: Dictionary = {"Spring": 14.0, "Summer": 28.0, "Autumn": 17.0, "Winter": 3.0}
+const WEATHER_SHIFT: Dictionary = {Kind.CLEAR: 2.0, Kind.CLOUDY: 0.0, Kind.RAIN: -3.0, Kind.SNOW: -5.0, Kind.PETALS: 1.0, Kind.LEAVES: 0.0}
+
+
+static func temperature(unix: int) -> int:
+	var season: String = season_of(unix)
+	var hour: float = float(Time.get_datetime_dict_from_unix_time(unix).hour)
+	var day_swing: float = 4.0 * sin((hour - 9.0) / 24.0 * TAU)  # (warmest mid-afternoon, coldest before dawn)
+	var kind: int = int(draw(unix)[0])
+	return int(round(float(SEASON_MEAN.get(season, 15.0)) + day_swing + float(WEATHER_SHIFT.get(kind, 0.0))))
+
+
+static func temperature_text(unix: int) -> String:
+	return "%d°C" % temperature(unix)
+
+
 static func season_of(unix: int) -> String:
 	var month: int = int(Time.get_datetime_dict_from_unix_time(unix).month)
 	return SEASONS[(month % 12) / 3]

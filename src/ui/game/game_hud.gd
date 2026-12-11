@@ -73,7 +73,13 @@ var _corner: HBoxContainer
 var _bell: Button
 var _bell_badge: Control
 var _eye: Button
-var _dock_row: HBoxContainer
+var _dock_row: VBoxContainer
+var _dock_card: VBoxContainer          # (polish-02 #18: the main buttons, shown by the expander)
+var _burger: Button                    # (polish-02 #17)
+var _burger_card: UiPanel
+var _chapters: Button
+var _goals_hidden: bool = false        # (Chapters hides or shows the chapter's goals)
+var _customers: HBoxContainer          # (polish-02 #19: customers in town now)
 ## D247: the interface is hidden (Hide UI): only the notifications and a small eye to bring it back.
 var hidden_ui: bool = false
 var _show_again: Button
@@ -133,8 +139,7 @@ func _ready() -> void:
 	_coins = _counter(counters, "coin", tr("Coins"))
 	_fox = _counter(counters, "kokorozuke", tr("Kokorozuke: tips customers leave you"))
 	_atmos = _counter(counters, "lantern", tr("Atmosphere: decorations bring more and rarer visitors"))
-	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))
-	top.add_child(clock_pill)
+	var clock_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 16, 7))  # (polish-02 #19: in the top-right group)
 	var clock_col := VBoxContainer.new()  # (the clock, and under it the season and weather: D97)
 	clock_col.add_theme_constant_override(&"separation", 0)
 	clock_pill.add_child(clock_col)
@@ -156,94 +161,135 @@ func _ready() -> void:
 	_corner.offset_top = 12
 	_corner.add_theme_constant_override(&"separation", 8)
 	add_child(_corner)
+	# polish-02 #19 (Hibi Town's way): time and day, today's special, weather and temperature, the customers in town
+	# now and the notifications together, top right
+	_corner.add_child(clock_pill)
+	_customers = Icons.amount("person", "0", 24.0, UiPanel.TEXT)
+	var cust_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 12, 7))
+	cust_pill.tooltip_text = tr("Customers in town now")
+	cust_pill.add_child(_customers)
+	_corner.add_child(cust_pill)
 	_bell = Icons.round_button("bell", tr("Notifications"), 40.0, &"default", "", "", false, true)
 	_bell.pressed.connect(func() -> void: bell_pressed.emit())
 	_corner.add_child(_bell)
 	_bell_badge = _dot("0")
 	_bell.add_child(_bell_badge)
 	_bell_badge.visible = false
-	_eye = Icons.round_button("eye", tr("Hide the interface (H)"), 40.0, &"default", "", "", false, true)
-	_eye.pressed.connect(func() -> void: set_hidden_ui(true))
-	_corner.add_child(_eye)
-	var gear: Button = Icons.round_button("settings", tr("Settings"), 40.0, &"default", "", "", false, true)
-	gear.pressed.connect(func() -> void:
-		close_popups()
-		menu_pressed.emit())
-	_corner.add_child(gear)
-	_dock["settings"] = gear
+	for c: Node in _corner.get_children():
+		(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_today = UiPanel.make(&"tag", Vector4(10, 4, 12, 4))  # (today's special, the fair, a blessing: D93)
 	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(_today)  # (D247: in the strip, after the clock)
 	for c: Node in top.get_children():  # (each piece its own height: the strip stays one slim line)
 		(c as Control).size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_today_row = HBoxContainer.new()
 	_today_row.add_theme_constant_override(&"separation", 8)
 	_today.add_child(_today_row)
 	_today.visible = false
-	# --- bottom centre: one small row of line icons, names as tooltips (D247)
-	var tools := HBoxContainer.new()
-	tools.add_theme_constant_override(&"separation", 10)
-	tools.anchor_left = 0.5
-	tools.anchor_right = 0.5
+	_corner.add_child(_today)
+	_corner.move_child(_today, 1)  # (after the clock)
+	_today.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	# --- polish-02 #17: under the top-left cards, the burger (everything else, Settings too) and Chapters
+	var row2 := HBoxContainer.new()
+	row2.name = "MenuRow"
+	row2.position = Vector2(14, 62)
+	row2.add_theme_constant_override(&"separation", 8)
+	add_child(row2)
+	_burger = Icons.round_button("menu", tr("Menu"), 40.0, &"default", "", "", false, true)
+	_burger.pressed.connect(func() -> void:
+		_burger_card.visible = not _burger_card.visible
+		if _burger_card.visible:
+			_dock_card.visible = false)
+	row2.add_child(Icons.captioned(_burger, tr("Menu"), 58.0))
+	_chapters = Icons.round_button("book", tr("Chapters: this chapter's goals"), 40.0, &"default", "", "", false, true)
+	_chapters.pressed.connect(func() -> void:
+		_goals_hidden = not _goals_hidden
+		_burger_card.visible = false)
+	row2.add_child(Icons.captioned(_chapters, tr("Chapters"), 58.0))
+	_burger_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
+	_burger_card.name = "BurgerMenu"
+	_burger_card.position = Vector2(14, 124)
+	_burger_card.visible = false
+	add_child(_burger_card)
+	var burger_grid := GridContainer.new()
+	burger_grid.columns = 3
+	burger_grid.add_theme_constant_override(&"h_separation", 12)
+	burger_grid.add_theme_constant_override(&"v_separation", 8)
+	_burger_card.add_child(burger_grid)
+	for entry: Array in [["settings", tr("Settings"), menu_pressed], ["eye", tr("Hide the interface (H)"), Signal()],
+			["person", tr("Staff"), staff_pressed], ["medal", tr("Achievements"), achievements_pressed],
+			["camera", tr("Photo"), photo_pressed], ["news", tr("Town news"), news_pressed]]:
+		var b: Button = Icons.round_button(String(entry[0]), String(entry[1]), 42.0, &"default", "", "", false, true)
+		_dock[String(entry[0])] = b
+		var sig: Signal = entry[2]
+		var id: String = String(entry[0])
+		b.pressed.connect(func() -> void:
+			_burger_card.visible = false  # (it folds once one is picked: Hibi Town's menu)
+			if id == "eye":
+				set_hidden_ui(true)
+			elif id == "settings":
+				close_popups()
+				sig.emit()
+			else:
+				sig.emit())
+		burger_grid.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 64.0))
+	_eye = _dock["eye"] as Button
+	# --- polish-02 #18: the main buttons in one button bottom right that expands (a column above it, folding again once
+	# one is picked); their badges show on it while folded
+	var tools := VBoxContainer.new()
+	tools.name = "Dock"
+	tools.anchor_left = 1.0
+	tools.anchor_right = 1.0
 	tools.anchor_top = 1.0
 	tools.anchor_bottom = 1.0
-	tools.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	tools.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	tools.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	tools.offset_bottom = -12
+	tools.offset_right = -16
+	tools.offset_bottom = -16
+	tools.alignment = BoxContainer.ALIGNMENT_END
+	tools.add_theme_constant_override(&"separation", 6)
 	add_child(tools)
 	_dock_row = tools
-	_more_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))
-	_more_card.anchor_left = 0.5
-	_more_card.anchor_right = 0.5
-	_more_card.anchor_top = 1.0
-	_more_card.anchor_bottom = 1.0
-	_more_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_more_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_more_card.offset_bottom = -70
+	_dock_card = VBoxContainer.new()
+	_dock_card.add_theme_constant_override(&"separation", 4)
+	_dock_card.visible = false
+	tools.add_child(_dock_card)
+	_more_card = UiPanel.make(&"small", Vector4(14, 12, 14, 10))  # (kept for the old callers: the burger holds "more")
 	_more_card.visible = false
 	add_child(_more_card)
 	_more_row = GridContainer.new()
-	_more_row.columns = 4
-	_more_row.add_theme_constant_override(&"h_separation", 12)
-	_more_row.add_theme_constant_override(&"v_separation", 8)
 	_more_card.add_child(_more_row)
-	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default", false],
-			["orders", tr("Orders"), orders_pressed, &"default", false],
-			["shop", tr("Shop"), shop_pressed, &"buy", false],
-			["build", tr("Build (G)"), build_pressed, &"primary", false],
-			["book", tr("Books"), book_pressed, &"default", false],
-			["goals", tr("Today"), today_pressed, &"default", false],
-			["menu", tr("More"), Signal(), &"default", false],
-			["person", tr("Staff"), staff_pressed, &"default", true],
-			["medal", tr("Achievements"), achievements_pressed, &"default", true],
-			["camera", tr("Photo"), photo_pressed, &"default", true],
-			["news", tr("Town news"), news_pressed, &"default", true]]:
-		var in_more: bool = entry[4]
-		var b: Button = Icons.round_button(entry[0], entry[1], 42.0 if in_more else (48.0 if entry[0] == "build" else 44.0),
-			entry[3], "", "", false, true)
+	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default"],
+			["orders", tr("Orders"), orders_pressed, &"default"],
+			["shop", tr("Shop"), shop_pressed, &"buy"],
+			["build", tr("Build (G)"), build_pressed, &"primary"],
+			["book", tr("Books"), book_pressed, &"default"],
+			["goals", tr("Today"), today_pressed, &"default"]]:
+		var b: Button = Icons.round_button(entry[0], entry[1], 46.0, entry[3], "", "", false, true)
 		_dock[String(entry[0])] = b
-		if entry[0] == "menu":
-			_more_button = b
-			b.pressed.connect(func() -> void: _more_card.visible = not _more_card.visible)
-		else:
-			var sig: Signal = entry[2]
-			b.pressed.connect(func() -> void:
-				_more_card.visible = false
-				sig.emit())
-		if in_more:
-			_more_row.add_child(Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 58.0))
-		else:
-			tools.add_child(b)
+		var sig: Signal = entry[2]
+		b.pressed.connect(func() -> void:
+			_dock_card.visible = false
+			sig.emit())
+		var cap: VBoxContainer = Icons.captioned(b, String(entry[1]).get_slice(" (", 0), 66.0)
+		cap.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_dock_card.add_child(cap)
 		if entry[0] == "orders":
 			_orders_badge = _dot("0")
 			b.add_child(_orders_badge)
 		if entry[0] == "goals":
 			_today_badge = _dot("!")
 			b.add_child(_today_badge)
-		if entry[0] == "menu":
-			_more_badge = _dot("!")  # (something waits inside "More")
-			b.add_child(_more_badge)
-			_more_badge.visible = false
+	_more_button = Icons.round_button("plus", tr("Buttons: storehouse, orders, shop, build, books, today"), 56.0, &"primary", "", "",
+		false, true)
+	_more_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_more_button.pressed.connect(func() -> void:
+		_dock_card.visible = not _dock_card.visible
+		if _dock_card.visible:
+			_burger_card.visible = false)
+	tools.add_child(_more_button)
+	_more_badge = _dot("!")  # (something waits inside: an order ready, a task to claim)
+	_more_button.add_child(_more_badge)
+	_more_badge.visible = false
 	# --- the taken orders' patience rings, above the dock
 	rings = OrderRings.new()
 	rings.anchor_left = 0.5
@@ -280,7 +326,7 @@ func _ready() -> void:
 	add_child(_hint)
 	# --- left: the chapter's goals
 	_goals_card = UiPanel.make(&"small", Vector4(16, 12, 16, 14))
-	_goals_card.position = Vector2(10, 112)
+	_goals_card.position = Vector2(10, 128)  # (polish-02 #17: under the burger and Chapters)
 	add_child(_goals_card)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
@@ -305,13 +351,10 @@ func _ready() -> void:
 	col.add_child(_goals)
 	_goals_card.visible = false
 	# --- bottom left: the market's sign (D102): closed → "Open the market"; open → the time left, "Close the market"
-	_market_sign = UiPanel.make(&"tag", Vector4(12, 8, 12, 8))
-	_market_sign.anchor_top = 1.0
-	_market_sign.anchor_bottom = 1.0
-	_market_sign.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_market_sign.offset_left = 14
-	_market_sign.offset_bottom = -16
-	add_child(_market_sign)
+	_market_sign = UiPanel.make(&"tag", Vector4(10, 6, 12, 6))  # (polish-02 #19: the day, first in the top-right group)
+	_corner.add_child(_market_sign)
+	_corner.move_child(_market_sign, 0)
+	_market_sign.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var sign_col := VBoxContainer.new()
 	sign_col.add_theme_constant_override(&"separation", 6)
 	_market_sign.add_child(sign_col)
@@ -426,8 +469,11 @@ func _process(delta: float) -> void:
 			ready += GamePlay.board_ready(game)  # (polish-02 #47: the board's orders and ship crates that can be filled, a ship in port)
 			_orders_badge.visible = ready > 0
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
+			if _more_badge != null:  # (polish-02 #18: the folded dock shows that something waits inside)
+				_more_badge.visible = (ready > 0 or (_today_badge != null and _today_badge.visible)) and not _dock_card.visible
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
-		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui
+		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui \
+			and not _goals_hidden and not (_burger_card != null and _burger_card.visible)
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
@@ -535,7 +581,8 @@ func counter_spot(id: String) -> Vector2:
 		"kitsunebi", "kokorozuke":
 			return _fox.get_global_rect().get_center() + Vector2(-26, 0)
 	if _dock.has(id):
-		return (_dock[id] as Control).get_global_rect().get_center()
+		var target: Control = dock_target(id)
+		return target.get_global_rect().get_center()
 	return Vector2(get_viewport().get_visible_rect().size.x - 300, get_viewport().get_visible_rect().size.y - 40)
 
 
@@ -544,6 +591,10 @@ func counter_spot(id: String) -> Vector2:
 func close_popups(keep: Object = null) -> void:
 	if _more_card != null and _more_card != keep:
 		_more_card.visible = false
+	if _burger_card != null and _burger_card != keep:
+		_burger_card.visible = false
+	if _dock_card != null and _dock_card != keep:
+		_dock_card.visible = false
 	if bubble != null and bubble != keep:
 		bubble.close()
 	if panel != null and panel != keep and not panel.sticky:
@@ -731,6 +782,25 @@ func set_hidden_ui(on: bool) -> void:
 
 
 ## The bottom row shown or hidden (build mode hides it).
+## Polish-02 #18: a main button if it shows, else the button that unfolds them (the tutorial points there first;
+## rewards fly there).
+func dock_target(id: String) -> Control:
+	var b := _dock.get(id) as Control
+	if b != null and b.is_visible_in_tree():
+		return b
+	if b != null and _dock_card != null and _dock_card.is_ancestor_of(b):
+		return _more_button
+	if b != null and _burger_card != null and _burger_card.is_ancestor_of(b):
+		return _burger
+	return b
+
+
+## Polish-02 #19: how many customers are in town now.
+func set_customers(n: int) -> void:
+	if _customers != null:
+		(_customers.get_child(_customers.get_child_count() - 1) as Label).text = str(n)
+
+
 func set_dock_visible(on: bool) -> void:
 	if _dock_row != null:
 		_dock_row.visible = on and not hidden_ui

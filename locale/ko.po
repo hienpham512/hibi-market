@@ -684,6 +684,9 @@ msgstr "북적이는"
 msgid "Busy: a long line"
 msgstr "바쁨: 긴 줄"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "버튼: 창고, 주문, 가게, 건설, 책, 오늘"
+
 msgid "Buy"
 msgstr "사기"
 
@@ -782,6 +785,12 @@ msgstr "제"
 
 msgid "Chapter %d"
 msgstr "제%d장"
+
+msgid "Chapters"
+msgstr "챕터"
+
+msgid "Chapters: this chapter's goals"
+msgstr "챕터: 이번 챕터의 목표"
 
 msgid "Characters"
 msgstr "캐릭터"
@@ -1014,6 +1023,9 @@ msgstr "손님"
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 
+msgid "Customers in town now"
+msgstr "지금 마을에 있는 손님"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "손님들이 가게 앞에 줄을 서요. 가게는 알아서 팔아요. 첫 판매를 지켜보세요!"
 
@@ -1067,9 +1079,6 @@ msgstr "%d일째"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "%d일째가 끝났어요: 수입 %s, 판매 %d개, 급료 %s. 시장 간판을 누르면 보고서를 볼 수 있어요."
-
-msgid "Day %d · %s"
-msgstr "%d일째 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "낮 / 밤 미리보기 (N)"
@@ -2331,6 +2340,9 @@ msgstr "최대 레벨"
 msgid "Medium"
 msgstr "보통"
 
+msgid "Menu"
+msgstr "메뉴"
+
 msgid "Menu board"
 msgstr "메뉴판"
 
@@ -2396,9 +2408,6 @@ msgstr "달"
 
 msgid "Moonlit"
 msgstr "달빛"
-
-msgid "More"
-msgstr "더 보기"
 
 msgid "More decorations in Tama's farm store."
 msgstr "더 많은 장식은 타마의 농장 가게에."

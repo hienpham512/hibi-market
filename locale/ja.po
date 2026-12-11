@@ -684,6 +684,9 @@ msgstr "にぎわう"
 msgid "Busy: a long line"
 msgstr "大忙し：長い行列"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "ボタン：倉・注文・店・建てる・本・今日"
+
 msgid "Buy"
 msgstr "買う"
 
@@ -782,6 +785,12 @@ msgstr "第"
 
 msgid "Chapter %d"
 msgstr "第%d章"
+
+msgid "Chapters"
+msgstr "章"
+
+msgid "Chapters: this chapter's goals"
+msgstr "章：この章の目標"
 
 msgid "Characters"
 msgstr "キャラクター"
@@ -1014,6 +1023,9 @@ msgstr "お客さん"
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
+msgid "Customers in town now"
+msgstr "今町にいるお客さん"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "お客さんがお店に並びます。お店はひとりでに売ってくれます。最初の売り上げを見てみましょう！"
 
@@ -1067,9 +1079,6 @@ msgstr "%d日目"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "%d日目が終わりました：売上 %s、販売 %d 個、給金 %s。市の看板をタップすると報告が見られます。"
-
-msgid "Day %d · %s"
-msgstr "%d日目 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "昼 / 夜の確認 (N)"
@@ -2331,6 +2340,9 @@ msgstr "最大レベル"
 msgid "Medium"
 msgstr "中"
 
+msgid "Menu"
+msgstr "メニュー"
+
 msgid "Menu board"
 msgstr "お品書き"
 
@@ -2396,9 +2408,6 @@ msgstr "月"
 
 msgid "Moonlit"
 msgstr "月明かり"
-
-msgid "More"
-msgstr "その他"
 
 msgid "More decorations in Tama's farm store."
 msgstr "もっと飾りはタマの農園の店で。"

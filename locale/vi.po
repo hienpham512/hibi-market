@@ -684,6 +684,9 @@ msgstr "Nhộn nhịp"
 msgid "Busy: a long line"
 msgstr "Bận rộn: hàng dài"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "Nút: kho, đơn hàng, cửa hàng, xây, sách, hôm nay"
+
 msgid "Buy"
 msgstr "Mua"
 
@@ -782,6 +785,12 @@ msgstr "Chương"
 
 msgid "Chapter %d"
 msgstr "Chương %d"
+
+msgid "Chapters"
+msgstr "Chương"
+
+msgid "Chapters: this chapter's goals"
+msgstr "Chương: mục tiêu của chương này"
 
 msgid "Characters"
 msgstr "Nhân vật"
@@ -1014,6 +1023,9 @@ msgstr "Khách hàng"
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
 
+msgid "Customers in town now"
+msgstr "Khách đang ở thị trấn"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hãy xem lần bán đầu tiên nhé!"
 
@@ -1067,9 +1079,6 @@ msgstr "Ngày %d"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "Ngày %d đã kết thúc: thu %s, bán %d món, tiền công %s. Chạm vào biển chợ để xem báo cáo."
-
-msgid "Day %d · %s"
-msgstr "Ngày %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Xem ngày / đêm (N)"
@@ -2331,6 +2340,9 @@ msgstr "Cấp tối đa"
 msgid "Medium"
 msgstr "Trung bình"
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Menu board"
 msgstr "Bảng thực đơn"
 
@@ -2396,9 +2408,6 @@ msgstr "Trăng"
 
 msgid "Moonlit"
 msgstr "Dưới ánh trăng"
-
-msgid "More"
-msgstr "Thêm"
 
 msgid "More decorations in Tama's farm store."
 msgstr "Thêm đồ trang trí ở cửa hàng của Tama."

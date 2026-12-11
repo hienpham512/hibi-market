@@ -14,7 +14,12 @@ var _forest_dot: Label
 func _ready() -> void:
 	layer = 20
 	var tag: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-	tag.position = Vector2(14, 66)  # (top left, under the counters' strip: D247)
+	# polish-02 #17: the top left holds the cards, the burger and Chapters; the place plaques go bottom left
+	tag.anchor_top = 1.0
+	tag.anchor_bottom = 1.0
+	tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	tag.offset_left = 14
+	tag.offset_bottom = -16
 	add_child(tag)
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override(&"separation", 2)

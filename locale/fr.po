@@ -684,6 +684,9 @@ msgstr "Animé"
 msgid "Busy: a long line"
 msgstr "Débordé : longue file"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "Boutons : entrepôt, commandes, boutique, construire, livres, aujourd'hui"
+
 msgid "Buy"
 msgstr "Acheter"
 
@@ -782,6 +785,12 @@ msgstr "Chapitre"
 
 msgid "Chapter %d"
 msgstr "Chapitre %d"
+
+msgid "Chapters"
+msgstr "Chapitres"
+
+msgid "Chapters: this chapter's goals"
+msgstr "Chapitres : les objectifs de ce chapitre"
 
 msgid "Characters"
 msgstr "Personnages"
@@ -1014,6 +1023,9 @@ msgstr "Clients"
 msgid "Customers come more often for the decorations they like."
 msgstr "Les clients viennent plus souvent pour les décorations qu'ils aiment."
 
+msgid "Customers in town now"
+msgstr "Clients en ville en ce moment"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Les clients font la queue à votre étal, qui vend tout seul. Regardez votre première vente !"
 
@@ -1067,9 +1079,6 @@ msgstr "Jour %d"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "Le jour %d est terminé : %s gagnés, %d ventes, %s de salaires. Touchez l'enseigne du marché pour le rapport."
-
-msgid "Day %d · %s"
-msgstr "Jour %d · %s"
 
 msgid "Day / night preview (N)"
 msgstr "Aperçu jour / nuit (N)"
@@ -2331,6 +2340,9 @@ msgstr "Niveau max"
 msgid "Medium"
 msgstr "Moyen"
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Menu board"
 msgstr "Ardoise du menu"
 
@@ -2396,9 +2408,6 @@ msgstr "Lune"
 
 msgid "Moonlit"
 msgstr "Au clair de lune"
-
-msgid "More"
-msgstr "Plus"
 
 msgid "More decorations in Tama's farm store."
 msgstr "Plus de décorations à la boutique de Tama."

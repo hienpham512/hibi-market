@@ -245,7 +245,7 @@ func _point() -> void:
 			if places.current != &"market":
 				target = _switch_button(&"market")
 			elif play.builder == null or not play.builder.active:
-				target = hud._dock.get("build") as Control
+				target = hud.dock_target("build")
 		4, 7:
 			var market := places.places.get(&"market") as MarketBase
 			if places.current != &"market":
@@ -266,11 +266,11 @@ func _point() -> void:
 			if places.current != &"market":
 				target = _switch_button(&"market")
 			elif _taken("c04_fumi"):
-				target = hud._dock.get("orders") as Control  # (deliver from the orders)
+				target = hud.dock_target("orders")  # (deliver from the orders)
 			else:
 				world = market.present_ids.get(&"c04_fumi") as Node3D if market != null else null
 				if world == null or not is_instance_valid(world):
-					target = hud._dock.get("orders") as Control
+					target = hud.dock_target("orders")
 					world = null
 	_ring.visible = target != null and is_instance_valid(target) and target.is_visible_in_tree()
 	if _ring.visible:

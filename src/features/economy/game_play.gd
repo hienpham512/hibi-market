@@ -3336,7 +3336,9 @@ func _process(delta: float) -> void:
 		var tip: String = Demand.tip(game.now(), func(id: String) -> String:  # (D221: the weather tips: what to prepare)
 			var item: ItemData = game.items.get(StringName(id)) as ItemData
 			return tr(item.display_name) if item != null else id)
-		hud.set_weather(Weather.label(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
+		hud.set_weather(Weather.label(game.now()) + " · " + Weather.temperature_text(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
+		var mk := places.places.get(&"market") as MarketBase
+		hud.set_customers(mk.visitors.walking.size() if mk != null and mk.visitors != null else 0)  # (polish-02 #19)
 	if p is ForestBase:
 		_show_orchard(p)  # (its gathering spots smaller while they grow back)
 	if p is FarmBase:
@@ -4044,7 +4046,7 @@ func _show_market() -> void:
 		_sold_out_told = false
 	# v5 (D219): the sign shows the day and its time; the market is always open
 	var day: int = int(game.today.get("day", game.market_days)) + 1  # (the player's own market days, from day 1)
-	var text: String = tr("Day %d · %s") % [day, GameClock.clock_text(MarketRules.hour_of(game.now()) * 60.0, GameLanguage.current())]
+	var text: String = tr("Day %d") % day  # (polish-02 #19: the time is beside it, in the clock of the same group)
 	if sold_out:
 		text += " · " + tr("Sold out")
 	var fraction: float = 1.0 - float(MarketRules.market_left(game)) / MarketRules.MARKET_SECONDS
@@ -6141,6 +6143,11 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"hud_menus":  # (polish-02 #17, #18: the burger's menu and the dock unfolded)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				hud._burger_card.visible = true
+				hud._dock_card.visible = true)
 		"markers":  # (polish-02 #48: the number tucked on its icon: a stall's size and a person's half size)
 			places.switch_to(&"market")
 			get_tree().create_timer(2.5).timeout.connect(func() -> void:

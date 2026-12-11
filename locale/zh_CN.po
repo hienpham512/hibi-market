@@ -684,6 +684,9 @@ msgstr "热闹的"
 msgid "Busy: a long line"
 msgstr "忙碌：排长队"
 
+msgid "Buttons: storehouse, orders, shop, build, books, today"
+msgstr "按钮：仓库、订单、商店、建造、书、今日"
+
 msgid "Buy"
 msgstr "购买"
 
@@ -782,6 +785,12 @@ msgstr "第章"
 
 msgid "Chapter %d"
 msgstr "第%d章"
+
+msgid "Chapters"
+msgstr "章节"
+
+msgid "Chapters: this chapter's goals"
+msgstr "章节：本章目标"
 
 msgid "Characters"
 msgstr "角色"
@@ -1014,6 +1023,9 @@ msgstr "客人"
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
+msgid "Customers in town now"
+msgstr "现在镇上的客人"
+
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第一笔生意吧！"
 
@@ -1067,9 +1079,6 @@ msgstr "第%d天"
 
 msgid "Day %d is over: %s earned, %d sold, %s in wages. Tap the market sign for the report."
 msgstr "第%d天结束了：收入 %s，售出 %d 件，工钱 %s。点击市集招牌查看报告。"
-
-msgid "Day %d · %s"
-msgstr "第%d天 · %s"
 
 msgid "Day / night preview (N)"
 msgstr "昼夜预览 (N)"
@@ -2331,6 +2340,9 @@ msgstr "最高等级"
 msgid "Medium"
 msgstr "中"
 
+msgid "Menu"
+msgstr "菜单"
+
 msgid "Menu board"
 msgstr "菜单板"
 
@@ -2396,9 +2408,6 @@ msgstr "月亮"
 
 msgid "Moonlit"
 msgstr "月光"
-
-msgid "More"
-msgstr "更多"
 
 msgid "More decorations in Tama's farm store."
 msgstr "更多装饰在多摩的农场商店。"
