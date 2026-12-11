@@ -3339,6 +3339,8 @@ var _crop_shown: Dictionary = {}  # field node -> [key, instance]
 
 ## A crop's stage models are drawn for the old big bed (2.9 x 1.9 m); on Hibi Town's small plots (D135) they shrink.
 const CROP_ON_SMALL_PLOT: Vector3 = Vector3(0.62, 0.72, 0.72)
+## Polish-01 item 20: the paddy was rebuilt at 76%; its rice with it.
+const PADDY_SHRINK: Vector3 = Vector3(0.76, 0.85, 0.76)
 
 
 ## D138, Hibi Town's crop art: each field plot holds four plants painted in its style (tools/paint/crops), standing up to
@@ -3510,7 +3512,7 @@ func _grow_crop(node: Node3D, crop: String, g: float, paddy: bool) -> void:
 		inst = (load(path) as PackedScene).instantiate()
 		ToonMaterials.apply(inst)
 		node.add_child(inst)
-		var fit: Vector3 = CROP_ON_SMALL_PLOT if not paddy and node.has_meta(&"small_plot") else Vector3.ONE
+		var fit: Vector3 = CROP_ON_SMALL_PLOT if not paddy and node.has_meta(&"small_plot") else (PADDY_SHRINK if paddy else Vector3.ONE)
 		inst.scale = fit
 		if not String(shown[0]).is_empty():  # (a new stage: it pops up a little)
 			inst.scale = fit * Vector3(1, 0.6, 1)
@@ -5776,6 +5778,18 @@ func overnight_shot(name: String) -> void:
 				await get_tree().create_timer(0.6).timeout
 				_set_glow(target, true)
 				print("SHOT tree hover on ", target.name)
+		"paddies":
+			places.switch_to(&"farm")
+			var fp := places.places.get(&"farm") as PlaceBase
+			for i: int in 60:
+				await get_tree().process_frame
+			fp = places.places.get(&"farm") as PlaceBase
+			game.paddy_land = 4
+			_refresh_land(fp)
+			for at: Vector2 in [Vector2(10.85, -2.25), Vector2(10.85, -7.95), Vector2(2.15, -2.25), Vector2(2.15, -7.95), Vector2(5.05, -9.85), Vector2(7.95, -11.75), Vector2(5.05, -0.35)]:
+				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
+			fp.camera.target_position = Vector3(8.0, 0, -5.0)
+			fp.camera.target_zoom = 0.15
 		"level_card":
 			places.switch_to(&"market")
 			_level_card(game.level)

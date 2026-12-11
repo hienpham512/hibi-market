@@ -42,7 +42,8 @@ FIELD_ROWS = [round(-7.6 + r * 1.42, 2) for r in range(5)]
 PLOT = M + "field_plot_small.glb"
 FIELD_CELLS = [(cx, rz) for cx in FIELD_COLS for rz in FIELD_ROWS]  # (column by column: the opening order)
 PADDIES = [(5.05, -4.15), (7.95, -4.15), (5.05, -2.25), (7.95, -2.25)]
-MORE_PADDIES = [(5.05, -6.05), (7.95, -6.05), (5.05, -7.95), (7.95, -7.95)]  # (D228: bought two at a time)  # (D155: one block, bank to bank, not a column with gaps)
+MORE_PADDIES = [(5.05, -6.05), (7.95, -6.05), (5.05, -7.95), (7.95, -7.95)]
+LAST_PADDIES = [(2.25, -2.25), (2.25, -4.15), (2.25, -6.05), (2.25, -7.95)]  # (polish-01 item 20: up to 12 in fixed places)  # (D228: bought two at a time)  # (D155: one block, bank to bank, not a column with gaps)
 # D214 (the owner: "the ground of the cow and chicken is too large, make it close"): snug pens right in front of the
 # coop and the barn, fenced with 1 m segments. The number of fence pieces is the same as the old big pens' (12 and 16)
 # so every later piece keeps its index (saves use them). The old sizes still keep the countryside's greenery where it
@@ -321,6 +322,10 @@ def main():
         PIECES.append((PLOT, "FIELD", cx, rz, 0.0))
     for px, pz in MORE_PADDIES:  # (D228: four more paddies to buy, below the first four; last: every older index stays)
         PIECES.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
+    tail = []
+    for px, pz in LAST_PADDIES:  # (polish-01 item 20: four more, a third column; at the very end: every older index stays)
+        tail.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
+    PIECES = PIECES + tail
     paths = []
     for w in WORKSHOPS:
         for m in w[6]:

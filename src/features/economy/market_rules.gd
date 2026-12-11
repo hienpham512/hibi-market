@@ -63,7 +63,7 @@ const LAND_BLOCKS: Array = [[150, 2, 6], [450, 4, 6], [1000, 6, 5], [1800, 8, 10
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4
-const PADDY_BLOCKS: Array = [[300, 3, 2], [800, 6, 2]]
+const PADDY_BLOCKS: Array = [[300, 3, 2], [800, 6, 2], [1500, 8, 2], [2400, 10, 2]]  # (polish-01 item 20: 4 open, up to 12 in fixed places; then anywhere)
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440

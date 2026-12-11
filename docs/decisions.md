@@ -3904,3 +3904,11 @@ on exit (the Mac ran out of memory on 11 Dec).
   like the farmhouse; a tree's leaves brighten along their own shapes (an additive copy of each leaf picture and its
   cut-out, `GamePlay._leaf_glow`) instead of only its trunk. Test: every piece the click handler opens by model is in
   `GamePlay.HOVER_MODELS`; a leaf card gets its own highlight.
+
+## D275 — Polish-01 item 20: smaller rice paddies, 4 open and up to 12 in fixed places (11 Dec 2026)
+- The paddy model (`farm_paddy_a`, `tools/blender/real_props.py`) is rebuilt at 76%, centred: 2.6 × 1.7 m with its bunds,
+  inside the 2.9 × 1.9 m spacing, so neighbours no longer overlap (grass between them); the rice in it shrinks to
+  match (`GamePlay.PADDY_SHRINK`).
+- 4 open, then four blocks of two to buy (`PADDY_BLOCKS`: 300 at Lv3, 800 at Lv6, 1,500 at Lv8, 2,400 at Lv10, first
+  guesses) up to 12 in fixed places: a third column west of the first two (x 2.25), appended at the layout's end so
+  saved paddies keep their indices (the east side is the stream). After 12, paddies are placed anywhere (D252).

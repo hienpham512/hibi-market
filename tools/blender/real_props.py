@@ -632,6 +632,16 @@ def farm_paddy_a():
         grass.append((base, base + Vector((0, 0, 0.04)), base + Vector((rnd.uniform(-0.04, 0.04), rnd.uniform(-0.04, 0.04), rnd.uniform(0.08, 0.16)))))
     st.leaves("GrassBlades", grass, st.GREEN, rnd, 4, 0.06, "leafatlas_willow", (0, 3), droop=-0.4, along=(0.1, 1.0),
               frame=(Vector((0.15, 0, 0.3)), 2.0))
+    # polish-01 item 20 (the owner: "rice plots are too big and overlap"): the whole paddy at 76%, centred (2.6 x 1.7 m
+    # with its bunds, inside the 2.9 x 1.9 m spacing: a path of grass between neighbours)
+    import bpy
+    from mathutils import Matrix
+    shrink = Matrix.Scale(0.76, 4) @ Matrix.Translation(Vector((-0.15, 0, 0)))
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            o.data.transform(o.matrix_world)
+            o.matrix_world = Matrix.Identity(4)
+            o.data.transform(shrink)
     return finish("farm_paddy_a", vertex_colours=True)
 
 
