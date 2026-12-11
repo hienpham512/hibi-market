@@ -1254,6 +1254,9 @@ msgstr "Kühe geben nach ihrem Futter Milch."
 msgid "Craft table"
 msgstr "Werkbank"
 
+msgid "Crafted items"
+msgstr "Gefertigtes"
+
 msgid "Crafting"
 msgstr "Handwerk"
 
@@ -1905,6 +1908,9 @@ msgstr "Sammelkorb"
 msgid "Forest"
 msgstr "Wald"
 
+msgid "Forest finds"
+msgstr "Waldfunde"
+
 msgid "Forest tree"
 msgstr "Waldbaum"
 
@@ -2423,6 +2429,9 @@ msgstr "Ikebana"
 
 msgid "Imo yōkan"
 msgstr "Imo-Yōkan"
+
+msgid "Imported goods"
+msgstr "Importwaren"
 
 msgid "Imported goods store"
 msgstr "Laden für Importwaren"
@@ -3882,6 +3891,9 @@ msgstr "Viehzüchter"
 msgid "Rare"
 msgstr "Selten"
 
+msgid "Rare customers"
+msgstr "Seltene Kunden"
+
 msgid "Rare finds"
 msgstr "Seltene Funde"
 
@@ -4115,6 +4127,9 @@ msgstr "Säge"
 
 msgid "Scarf"
 msgstr "Schal"
+
+msgid "Sea and river fish"
+msgstr "Meeres- und Flussfische"
 
 msgid "Sea bream"
 msgstr "Seebrasse"
@@ -5144,6 +5159,9 @@ msgstr "Bäume und Sträucher tragen noch 25 % schneller."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Bäume und Sträucher tragen schneller"
+
+msgid "Trees and plants"
+msgstr "Bäume und Pflanzen"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Bäume lassen sich nicht einlagern. Entferne einen mit dem Räumwerkzeug (Werkzeugladen) und bekomm den halben Preis zurück."

@@ -1254,6 +1254,9 @@ msgstr "Las vacas dan leche tras su pienso."
 msgid "Craft table"
 msgstr "Mesa de trabajo"
 
+msgid "Crafted items"
+msgstr "Objetos fabricados"
+
 msgid "Crafting"
 msgstr "Artesanía"
 
@@ -1905,6 +1908,9 @@ msgstr "Cesta de recolección"
 msgid "Forest"
 msgstr "Bosque"
 
+msgid "Forest finds"
+msgstr "Hallazgos del bosque"
+
 msgid "Forest tree"
 msgstr "Árbol del bosque"
 
@@ -2423,6 +2429,9 @@ msgstr "Ikebana"
 
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
+
+msgid "Imported goods"
+msgstr "Productos importados"
 
 msgid "Imported goods store"
 msgstr "Tienda de importaciones"
@@ -3882,6 +3891,9 @@ msgstr "Ganadero"
 msgid "Rare"
 msgstr "Raro"
 
+msgid "Rare customers"
+msgstr "Clientes raros"
+
 msgid "Rare finds"
 msgstr "Hallazgos raros"
 
@@ -4115,6 +4127,9 @@ msgstr "Sierra"
 
 msgid "Scarf"
 msgstr "Bufanda"
+
+msgid "Sea and river fish"
+msgstr "Peces de mar y de río"
 
 msgid "Sea bream"
 msgstr "Besugo"
@@ -5144,6 +5159,9 @@ msgstr "Árboles y arbustos dan fruto un 25 % más rápido aún."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Árboles y arbustos más rápidos"
+
+msgid "Trees and plants"
+msgstr "Árboles y plantas"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Los árboles no se guardan. Quita uno con la herramienta de limpieza (tienda de herramientas) y recupera la mitad del precio."

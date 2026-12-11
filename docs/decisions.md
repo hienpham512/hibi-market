@@ -4882,3 +4882,18 @@ card per plot).
 - **Not done:** the new land is open meadow (no scenery dressing on it yet).
 - **Tests:** test_market_bigger.gd (×3, apart, inside the grid, mostly land, rent and names, old cells kept);
   test_market_build's cell loops from MIN.
+
+## D357 — Polish-03 #37: more sections in the collection book (11 Dec 2026)
+
+- **The owner:** "More sections in the collection book for the new content: trees and plants, animals (farm and wild),
+  forest finds, sea and river fish, imported goods, crafted items, decorations, rare customers."
+- `Books.pages(state, book)` lists any book as pages (id, name, picture, times); `found` and the `claim_book` rule use
+  it, so every section pays half and whole like the first three. Sections in `Books.ORDER`; tab pictures `TAB_ICONS`.
+- Found when it happened: trees `plant_<tree>` (new; or growing now), animals `animals_bought` (pens) and `find_<id>`
+  (forest groups animal and critter), forest finds `find_<id>` (the other groups), fish `catch_` (the Fish Book, named
+  "Sea and river fish"), imports `import_<id>` (new, the trader's imported goods), crafted `make_<output>` (the craft
+  table's recipes, named like its window), decorations `place_<piece>` (new, every market decoration placed) and
+  `furnish_<piece>` (new; or standing now), rare customers `met` (Rare and rarer, their portraits).
+- Older saves: what stands now (trees, pieces, furniture) counts; what happened before these counters (an import, a
+  piece since removed) does not.
+- Tests: test_book_sections.gd. Shots k3_book_animals / _decor / _rare.

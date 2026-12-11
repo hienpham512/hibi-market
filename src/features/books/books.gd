@@ -4,9 +4,21 @@ extends RefCounted
 ## animal), the Fish Book (every catch of the waters), the Harvest Book (every crop and fruit). An entry is found once
 ## it has happened (GameState.lifetime: make_<id>, catch_<id>, grow_<id>); half a book, then the whole, pays a reward.
 
-const BOOKS: Dictionary = {"recipes": "make_", "fish": "catch_", "harvest": "grow_"}
-const NAMES: Dictionary = {"recipes": "Recipe Book", "fish": "Fish Book", "harvest": "Harvest Book"}
-const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book"]  # i18n
+## Polish-03 #37 (the owner: "more sections in the collection book for the new content: trees and plants, animals (farm
+## and wild), forest finds, sea and river fish, imported goods, crafted items, decorations, rare customers"): every book
+## is a list of pages (`pages`: id, name, picture, how many times), found once it has happened.
+const BOOKS: Dictionary = {"recipes": "make_", "fish": "catch_", "harvest": "grow_", "trees": "plant_", "animals": "",
+	"forest": "find_", "imports": "import_", "crafted": "make_", "decor": "place_", "rare": ""}
+const ORDER: Array[String] = ["harvest", "trees", "animals", "forest", "fish", "recipes", "crafted", "imports", "decor", "rare"]
+const NAMES: Dictionary = {"recipes": "Recipe Book", "fish": "Sea and river fish", "harvest": "Harvest Book", "trees": "Trees and plants",
+	"animals": "Animals", "forest": "Forest finds", "imports": "Imported goods", "crafted": "Crafted items", "decor": "Decorations",
+	"rare": "Rare customers"}
+## The picture on each book's tab.
+const TAB_ICONS: Dictionary = {"recipes": "mochi", "fish": "ayu", "harvest": "daikon", "trees": "momo", "animals": "egg",
+	"forest": "matsutake", "imports": "porcelain", "crafted": "saw", "decor": "lantern", "rare": "star"}
+const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book", "Sea and river fish", "Trees and plants", "Animals",  # i18n
+	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers"]  # i18n
+const WILD_GROUPS: Array[StringName] = [&"animal", &"critter"]
 const HALF_COINS: int = 150
 const ALL_COINS: int = 500
 const ALL_FOX: int = 10
@@ -51,6 +63,74 @@ static func times(state: GameState, book: String, item: ItemData) -> int:
 
 static func found(state: GameState, book: String) -> int:
 	var n: int = 0
-	for item: ItemData in entries(state, book):
-		n += 1 if times(state, book, item) > 0 else 0
+	for p: Dictionary in pages(state, book):
+		n += 1 if int(p.n) > 0 else 0
 	return n
+
+
+## A book's pages: {id, name (to translate), icon (a picture id or a res:// path), n (times it happened, 0 not yet),
+## "output" for crafted items (the window names them)}.
+static func pages(state: GameState, book: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var life := func(key: String) -> int: return int(state.lifetime.get(key, 0))
+	match book:
+		"recipes", "fish", "harvest":
+			for item: ItemData in entries(state, book):
+				out.append({"id": String(item.id), "name": item.display_name, "icon": String(item.id), "n": times(state, book, item)})
+		"trees":
+			var growing: Dictionary = {}
+			for plot: String in state.orchard:
+				growing[String((state.orchard[plot] as Dictionary).get("tree", ""))] = true
+			var trees: Array = state.tree_types.values()
+			trees.sort_custom(func(a: TreeData, b: TreeData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
+			for t: TreeData in trees:
+				var n: int = life.call("plant_" + String(t.id))
+				out.append({"id": String(t.id), "name": t.display_name, "icon": String(t.fruit), "n": maxi(n, 1 if growing.has(String(t.id)) else 0)})
+		"animals":
+			for d: FarmBuildingData in MarketRules.farm_buildings():
+				if d.kind == "pen":
+					out.append({"id": String(d.id), "name": d.display_name, "icon": d.icon if not d.icon.is_empty() else String(d.product),
+						"n": int(state.animals_bought.get(String(d.id), 0))})
+			for f: ForestFindData in MarketRules.forest_finds():
+				if f.group in WILD_GROUPS:
+					out.append({"id": String(f.id), "name": f.display_name, "icon": String(f.item), "n": life.call("find_" + String(f.id))})
+		"forest":
+			for f: ForestFindData in MarketRules.forest_finds():
+				if not f.group in WILD_GROUPS:
+					out.append({"id": String(f.id), "name": f.display_name, "icon": String(f.item), "n": life.call("find_" + String(f.id))})
+		"imports":
+			for id: String in Ships.IMPORTS:
+				var it: ItemData = state.items.get(StringName(id)) as ItemData
+				if it != null:
+					out.append({"id": id, "name": it.display_name, "icon": id, "n": life.call("import_" + id)})
+		"crafted":
+			var seen: Dictionary = {}
+			for r: RecipeData in state.recipes.values():
+				if r.workshop == &"craft_table" and not seen.has(r.output):
+					seen[r.output] = true
+					out.append({"id": String(r.output), "name": String(r.output), "icon": String(r.output), "n": life.call("make_" + String(r.output)),
+						"output": r})
+		"decor":
+			var placed: Dictionary = {}
+			for p: Variant in state.market_pieces:
+				placed[String((p as Dictionary).get("id", ""))] = true
+			for d: BuildPieceData in MarketGrid.all_pieces():
+				if d.category == BuildPieceData.Category.DECORATION and not d.fixed:
+					var n: int = life.call("place_" + String(d.id))
+					out.append({"id": String(d.id), "name": d.display_name, "icon": "catalog_" + String(d.id).trim_prefix("decor_"),
+						"n": maxi(n, 1 if placed.has(String(d.id)) else 0)})
+			var furnished: Dictionary = {}
+			for it: Variant in (state.house_rooms.get("_items", []) as Array):
+				furnished[String((it as Dictionary).get("piece", ""))] = true
+			for piece: String in HouseRules.FURNITURE:
+				out.append({"id": "furniture_" + piece, "name": String(HouseRules.FURNITURE[piece][0]), "icon": "furniture_" + piece,
+					"n": maxi(life.call("furnish_" + piece), 1 if furnished.has(piece) else 0)})
+		"rare":
+			for prof: CustomerProfile in CustomerBook.load_profiles():
+				if prof.tier == null or prof.character == null or int(prof.tier.tier) < RarityTier.Tier.RARE:
+					continue
+				var portrait: String = "res://assets/textures/portraits/%s.png" % String(prof.character.id)
+				out.append({"id": String(prof.id), "name": prof.character.display_name, "icon": portrait,
+					"n": int(state.met.get(String(prof.id), 0)), "tier": int(prof.tier.tier)})
+			out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.tier) < int(b.tier) or (int(a.tier) == int(b.tier) and String(a.id) < String(b.id)))
+	return out

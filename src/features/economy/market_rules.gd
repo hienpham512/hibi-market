@@ -1290,7 +1290,7 @@ func _claim_book(r: BackendRequest) -> BackendResult:
 	if game.books_claimed.has(key):
 		return _no(&"already_claimed")
 	var found: int = Books.found(game, book)
-	var total: int = Books.entries(game, book).size()
+	var total: int = Books.pages(game, book).size()
 	if found < (total if step == "all" else int(ceil(total / 2.0))):
 		return _no(&"not_ready")
 	game.books_claimed[key] = true
@@ -1604,6 +1604,7 @@ func _lay_path(route: Array[Vector2i], for_uid: String = "") -> Array:
 func _record_built(d: BuildPieceData) -> void:
 	game.add_xp(2 + d.cost / 25)
 	game.record(&"build")
+	game.record(StringName("place_" + String(d.id)))  # (polish-03 #37: the Decorations book)
 	if d.town != &"":
 		var t: TownBuildingData = game.town_types.get(d.town) as TownBuildingData
 		game.record(StringName("build_" + String(d.town)))
@@ -2404,6 +2405,7 @@ func _plant_tree(r: BackendRequest) -> BackendResult:
 		return _no(&"no_saplings")
 	game.saplings[tree] = int(game.saplings[tree]) - 1
 	game.orchard[plot] = {"tree": tree, "planted_at": game.now(), "picked_at": 0}
+	game.record(StringName("plant_" + tree))  # (polish-03 #37: the Trees and plants book)
 	game.add_xp(5)
 	game.record(&"plant_tree")
 	return _ok()

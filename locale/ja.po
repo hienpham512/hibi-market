@@ -1254,6 +1254,9 @@ msgstr "牛は飼料を食べると牛乳を出します。"
 msgid "Craft table"
 msgstr "作業台"
 
+msgid "Crafted items"
+msgstr "作った道具と飾り"
+
 msgid "Crafting"
 msgstr "ものづくり"
 
@@ -1905,6 +1908,9 @@ msgstr "採集かご"
 msgid "Forest"
 msgstr "森"
 
+msgid "Forest finds"
+msgstr "森の見つけもの"
+
 msgid "Forest tree"
 msgstr "森の木"
 
@@ -2423,6 +2429,9 @@ msgstr "生け花"
 
 msgid "Imo yōkan"
 msgstr "芋ようかん"
+
+msgid "Imported goods"
+msgstr "舶来品"
 
 msgid "Imported goods store"
 msgstr "舶来品店"
@@ -3882,6 +3891,9 @@ msgstr "牧場主"
 msgid "Rare"
 msgstr "珍"
 
+msgid "Rare customers"
+msgstr "珍しいお客さん"
+
 msgid "Rare finds"
 msgstr "珍しい掘り出し物"
 
@@ -4115,6 +4127,9 @@ msgstr "のこぎり"
 
 msgid "Scarf"
 msgstr "襟巻き"
+
+msgid "Sea and river fish"
+msgstr "海と川の魚"
 
 msgid "Sea bream"
 msgstr "鯛"
@@ -5144,6 +5159,9 @@ msgstr "木や低木がさらに25%早く実ります。"
 
 msgid "Trees and bushes fruit faster"
 msgstr "木や低木が早く実る"
+
+msgid "Trees and plants"
+msgstr "木と植物"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "木はしまえません。掃除道具（道具屋）で片付けると半額が戻ります。"

@@ -1254,6 +1254,9 @@ msgstr "소는 사료를 먹으면 우유를 줘요."
 msgid "Craft table"
 msgstr "작업대"
 
+msgid "Crafted items"
+msgstr "만든 물건"
+
 msgid "Crafting"
 msgstr "제작"
 
@@ -1905,6 +1908,9 @@ msgstr "채집 바구니"
 msgid "Forest"
 msgstr "숲"
 
+msgid "Forest finds"
+msgstr "숲에서 찾은 것"
+
 msgid "Forest tree"
 msgstr "숲의 나무"
 
@@ -2423,6 +2429,9 @@ msgstr "꽃꽂이"
 
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
+
+msgid "Imported goods"
+msgstr "수입품"
 
 msgid "Imported goods store"
 msgstr "수입품 가게"
@@ -3882,6 +3891,9 @@ msgstr "목장주"
 msgid "Rare"
 msgstr "희귀"
 
+msgid "Rare customers"
+msgstr "희귀 손님"
+
 msgid "Rare finds"
 msgstr "희귀한 발견"
 
@@ -4115,6 +4127,9 @@ msgstr "톱"
 
 msgid "Scarf"
 msgstr "목도리"
+
+msgid "Sea and river fish"
+msgstr "바다와 강의 물고기"
 
 msgid "Sea bream"
 msgstr "도미"
@@ -5144,6 +5159,9 @@ msgstr "나무와 덤불이 25% 더 빨리 열매를 맺어요."
 
 msgid "Trees and bushes fruit faster"
 msgstr "나무·덤불 결실 가속"
+
+msgid "Trees and plants"
+msgstr "나무와 식물"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "나무는 보관할 수 없어요. 청소 도구(도구점)로 치우면 반값을 돌려받아요."

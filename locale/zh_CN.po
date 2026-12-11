@@ -1254,6 +1254,9 @@ msgstr "奶牛吃了饲料就产奶。"
 msgid "Craft table"
 msgstr "手工台"
 
+msgid "Crafted items"
+msgstr "手作物品"
+
 msgid "Crafting"
 msgstr "制作"
 
@@ -1905,6 +1908,9 @@ msgstr "采集篮"
 msgid "Forest"
 msgstr "森林"
 
+msgid "Forest finds"
+msgstr "森林收获"
+
 msgid "Forest tree"
 msgstr "森林之树"
 
@@ -2423,6 +2429,9 @@ msgstr "插花"
 
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
+
+msgid "Imported goods"
+msgstr "进口商品"
 
 msgid "Imported goods store"
 msgstr "舶来品店"
@@ -3882,6 +3891,9 @@ msgstr "牧场主"
 msgid "Rare"
 msgstr "稀有"
 
+msgid "Rare customers"
+msgstr "稀有顾客"
+
 msgid "Rare finds"
 msgstr "稀有发现"
 
@@ -4115,6 +4127,9 @@ msgstr "锯子"
 
 msgid "Scarf"
 msgstr "围巾"
+
+msgid "Sea and river fish"
+msgstr "海鱼与河鱼"
 
 msgid "Sea bream"
 msgstr "鲷鱼"
@@ -5144,6 +5159,9 @@ msgstr "树木和灌木结果再快25%。"
 
 msgid "Trees and bushes fruit faster"
 msgstr "树木灌木结果更快"
+
+msgid "Trees and plants"
+msgstr "树木与植物"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "树木不能收起。用清理工具（工具店）清除可退回半价。"

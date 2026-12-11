@@ -136,3 +136,10 @@ There is no separate tutorial (no question on a new game, no Tutorial in the men
   and forest yields. Customers' patience and stall serving read it from the same rule.
 - Stats: every skill's bonus, the customers' wait and a stall's sale time, staff by role with their speed, the
   sellers, and the uses left on each tool.
+
+## Books (polish-03 #37, D357)
+
+Menu → Books has a section for each kind of thing to collect: Harvest Book, Trees and plants (planted), Animals (farm
+pens bought, wild animals caught in the forest), Forest finds, Sea and river fish, Recipe Book, Crafted items (the
+craft table), Imported goods (bought from the trader ship), Decorations (market pieces and farmhouse furniture
+placed), Rare customers (met). A page is found once it has happened; half a section and the whole pay as before.

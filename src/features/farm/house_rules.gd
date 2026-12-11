@@ -225,6 +225,7 @@ func _place_furniture(r: BackendRequest) -> BackendResult:
 	list.append({"id": id, "piece": piece, "x": x, "z": z, "turn": turn, "paid": paid})
 	game.house_rooms["_box"] = box
 	game.record(&"furniture")
+	game.record(StringName("furnish_" + piece))  # (polish-03 #37: the Decorations book)
 	game.notify()
 	return BackendResult.accept("", {"piece": piece, "id": id})
 

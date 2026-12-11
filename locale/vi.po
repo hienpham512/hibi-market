@@ -1254,6 +1254,9 @@ msgstr "Bò cho sữa sau khi ăn."
 msgid "Craft table"
 msgstr "Bàn thủ công"
 
+msgid "Crafted items"
+msgstr "Đồ chế tác"
+
 msgid "Crafting"
 msgstr "Chế tác"
 
@@ -1905,6 +1908,9 @@ msgstr "Giỏ hái lượm"
 msgid "Forest"
 msgstr "Rừng"
 
+msgid "Forest finds"
+msgstr "Đồ tìm thấy trong rừng"
+
 msgid "Forest tree"
 msgstr "Cây rừng"
 
@@ -2423,6 +2429,9 @@ msgstr "Cắm hoa ikebana"
 
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
+
+msgid "Imported goods"
+msgstr "Hàng nhập khẩu"
 
 msgid "Imported goods store"
 msgstr "Cửa hàng hàng ngoại"
@@ -3882,6 +3891,9 @@ msgstr "Chủ trại"
 msgid "Rare"
 msgstr "Hiếm"
 
+msgid "Rare customers"
+msgstr "Khách hiếm"
+
 msgid "Rare finds"
 msgstr "Đồ hiếm tìm được"
 
@@ -4115,6 +4127,9 @@ msgstr "Cưa"
 
 msgid "Scarf"
 msgstr "Khăn quàng"
+
+msgid "Sea and river fish"
+msgstr "Cá biển và cá sông"
 
 msgid "Sea bream"
 msgstr "Cá tráp"
@@ -5144,6 +5159,9 @@ msgstr "Cây và bụi ra quả nhanh hơn 25% nữa."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Cây và bụi ra quả nhanh hơn"
+
+msgid "Trees and plants"
+msgstr "Cây cối"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Không cất cây được. Dọn bằng dụng cụ dọn dẹp (tiệm dụng cụ) để nhận lại nửa giá."

@@ -1602,9 +1602,9 @@ func open_books(tab: int = 0) -> void:
 	w.title = tr("Books")
 	if MARKET_EXTRAS:
 		w.tabs.append(["book", tr("Customer Book"), _fill_customers_book])
-	for book: String in ["recipes", "fish", "harvest"]:
+	for book: String in Books.ORDER:  # (polish-03 #37: a section for each kind of thing to collect)
 		var b: String = book
-		w.tabs.append([{"recipes": "mochi", "fish": "ayu", "harvest": "daikon"}[book], tr(String(Books.NAMES[book])),
+		w.tabs.append([String(Books.TAB_ICONS[book]), tr(String(Books.NAMES[book])),
 			func(win: CatalogWindow) -> void: _fill_book(win, b)])
 	w.tab = tab
 	open_window(w)
@@ -1621,7 +1621,7 @@ func _fill_customers_book(w: CatalogWindow) -> void:
 
 
 func _fill_book(w: CatalogWindow, book: String) -> void:
-	var list: Array[ItemData] = Books.entries(game, book)
+	var list: Array[Dictionary] = Books.pages(game, book)
 	var found: int = Books.found(game, book)
 	var head: Label = UiStyle.label(tr("Found %d of %d") % [found, list.size()], 11, Color("ffd27a"))
 	w.row(head)
@@ -1644,10 +1644,12 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			b.pressed.connect(func() -> void: _claim_book(book, st))
 			line.add_child(b)
 		w.row(line)
-	for item: ItemData in list:
-		var n: int = Books.times(game, book, item)
+	for page: Dictionary in list:
+		var n: int = int(page.n)
 		var known: bool = n > 0
-		var c: Button = w.card(String(item.id), tr(item.display_name) if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass)
+		var title: String = output_name(page.output) if page.has("output") else tr(String(page.name))
+		var icon: String = output_icon(page.output) if page.has("output") else String(page.icon)
+		var c: Button = w.card(icon, title if known else "？", ("×%d" % n) if known else tr("Not yet"), known, func() -> void: pass)
 		if not known:  # (not found yet: its shape only)
 			for pic: Node in c.find_children("*", "TextureRect", true, false):
 				(pic as TextureRect).modulate = Color(0.12, 0.12, 0.2, 0.85)
@@ -6601,6 +6603,23 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
 				open_npc_card("c01_hana", true))
+		"k3_book_animals", "k3_book_decor", "k3_book_rare":  # (polish-03 #37: the book's new sections)
+			places.switch_to(&"farm")
+			game.animals_bought["duck_house"] = 2
+			game.animals_bought["chicken_coop"] = 4
+			game.record(&"find_hare_a")
+			game.record(&"place_decor_lantern_post", 3)
+			game.house_rooms["_items"] = [{"id": "h1", "piece": "andon", "x": -2.0, "z": -2.0, "turn": 0, "paid": 0}]
+			game.house_rooms["_v2"] = true
+			for pg: Dictionary in Books.pages(game, "rare").slice(0, 4):
+				game.met[String(pg.id)] = 2
+			var tab: int = (1 if MARKET_EXTRAS else 0) + Books.ORDER.find({"k3_book_animals": "animals", "k3_book_decor": "decor", "k3_book_rare": "rare"}[name])
+			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+				hud.close_popups()
+				for card: Node in get_children():  # (the level card the shot's achievements raised)
+					if card is CanvasLayer and card.has_method("close"):
+						card.call("close")
+				open_books(tab))
 		"j3_market_far", "j3_market_west", "j3_market_north":  # (polish-03 #25: the market ×3, its new land)
 			places.switch_to(&"market")
 			get_tree().create_timer(2.0).timeout.connect(func() -> void:

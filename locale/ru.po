@@ -1254,6 +1254,9 @@ msgstr "Коровы дают молоко после корма."
 msgid "Craft table"
 msgstr "Верстак"
 
+msgid "Crafted items"
+msgstr "Сделанные вещи"
+
 msgid "Crafting"
 msgstr "Ремесло"
 
@@ -1905,6 +1908,9 @@ msgstr "Корзинка собирателя"
 msgid "Forest"
 msgstr "Лес"
 
+msgid "Forest finds"
+msgstr "Лесные находки"
+
 msgid "Forest tree"
 msgstr "Лесное дерево"
 
@@ -2423,6 +2429,9 @@ msgstr "Икебана"
 
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
+
+msgid "Imported goods"
+msgstr "Привозные товары"
 
 msgid "Imported goods store"
 msgstr "Лавка заморских товаров"
@@ -3882,6 +3891,9 @@ msgstr "Животновод"
 msgid "Rare"
 msgstr "Редкий"
 
+msgid "Rare customers"
+msgstr "Редкие покупатели"
+
 msgid "Rare finds"
 msgstr "Редкие находки"
 
@@ -4115,6 +4127,9 @@ msgstr "Пила"
 
 msgid "Scarf"
 msgstr "Шарф"
+
+msgid "Sea and river fish"
+msgstr "Морская и речная рыба"
 
 msgid "Sea bream"
 msgstr "Морской лещ"
@@ -5144,6 +5159,9 @@ msgstr "Деревья и кусты плодоносят ещё на 25% быс
 
 msgid "Trees and bushes fruit faster"
 msgstr "Деревья и кусты быстрее"
+
+msgid "Trees and plants"
+msgstr "Деревья и растения"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Деревья нельзя убрать на склад. Расчистите инструментом (лавка инструментов) и получите половину цены."
