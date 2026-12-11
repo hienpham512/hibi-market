@@ -4200,6 +4200,9 @@ msgstr "市は昼も夜も開いています。最初の報告は真夜中に届
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "市が開きました！24分間、お客さんが来て並びます。"
 
+msgid "The market's land"
+msgstr "市場の土地"
+
 msgid "The merchant boat"
 msgstr "商い船"
 
@@ -4871,6 +4874,9 @@ msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
+
+msgid "rent %s a day"
+msgstr "賃料 1日%s"
 
 msgid "seeds"
 msgstr "の種"

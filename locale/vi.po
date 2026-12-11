@@ -4200,6 +4200,9 @@ msgstr "Chợ mở cả ngày lẫn đêm. Báo cáo ngày đầu tiên sẽ có
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Chợ đã mở! Khách sẽ đến xếp hàng trong 24 phút."
 
+msgid "The market's land"
+msgstr "Đất của chợ"
+
 msgid "The merchant boat"
 msgstr "Thuyền buôn"
 
@@ -4871,6 +4874,9 @@ msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
+
+msgid "rent %s a day"
+msgstr "thuê %s mỗi ngày"
 
 msgid "seeds"
 msgstr "(hạt giống)"

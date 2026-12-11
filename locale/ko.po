@@ -4200,6 +4200,9 @@ msgstr "시장은 밤낮으로 열려 있어요. 첫날 보고서는 자정에 �
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "장이 열렸어요! 24분 동안 손님이 와서 줄을 서요."
 
+msgid "The market's land"
+msgstr "시장의 땅"
+
 msgid "The merchant boat"
 msgstr "상선"
 
@@ -4871,6 +4874,9 @@ msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
+
+msgid "rent %s a day"
+msgstr "임대 하루 %s"
 
 msgid "seeds"
 msgstr "씨앗"

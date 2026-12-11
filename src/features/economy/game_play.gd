@@ -1751,46 +1751,104 @@ func open_land_office(m: MarketBase) -> void:
 			if not game.land_plots.has(id):
 				_office_pick = id
 				break
-	hud.panel.open(tr("Land office"), func(panel: ActionPanel) -> void:
-		panel.sticky = true
-		var map := LandMap.new()
-		map.game = game
-		map.selected = _office_pick
-		for id: String in MarketGrid.PLOTS:
-			map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
-		map.picked.connect(func(id: String) -> void:
-			_office_pick = id
-			open_land_office(m))
-		panel.add_row(map)
-		if _office_pick.is_empty():
-			panel.line(tr("All the land is yours."), UiStyle.MUTED, 10)
-			return
-		var spec: Array = MarketGrid.PLOTS[_office_pick]
-		var deeds: int = Materials.deeds_for(_office_pick)
-		panel.ribbon(tr(String(LandSigns.NAMES.get(_office_pick, _office_pick))))
-		var plot: String = _office_pick
-		if game.rented.has(plot):  # (D257: rented by the day: buy it to stop the rent)
-			panel.line(tr("Rented: %s a day, paid at midnight.") % (Money.t("%d銭") % int(game.rented[plot].rent)), UiStyle.MUTED, 10)
-			panel.button(tr("Buy it outright") + "  " + Money.t("%d銭") % int(spec[1]), func() -> void: _buy_rented(m, plot),
-				game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
-			return
-		if game.land_plots.has(plot):
-			panel.line(tr("This land is yours."), UiStyle.MUTED, 10)
-			return
-		var open_now: bool = game.level >= int(spec[2])
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 16)
-		row.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 26.0, Color("ffd27a")))
-		row.add_child(Icons.amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds], 26.0, UiPanel.TEXT))
-		if not open_now:
-			row.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
-		panel.add_row(row)
-		var rent: int = LandRent.daily(plot)
-		panel.button(tr("Rent by the day") + "  " + Money.t("%d銭") % rent, func() -> void: _rent_by_day(m, plot),
-			open_now and game.coins >= rent)
-		panel.button(tr("Buy this land"), func() -> void: _rent_land(m, plot),
-			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
-		panel.line(tr("Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."), UiStyle.MUTED, 9))
+	# polish-02 #25 (the owner: "a modal with a beautiful, realistic map of the market showing owned land, land for rent
+	# and the price of each plot"): the market itself from above, the plots over it; pick one, rent or buy it beside
+	if _office_photo == null or game.now() - _office_photo_at > 600:
+		_office_photo = await _market_photo(m, LandMap.area())
+		_office_photo_at = game.now()
+	var w := CatalogWindow.new()
+	w.title = tr("Land office")
+	w.face = load("res://assets/textures/portraits/s12_ishida.png") as Texture2D if ResourceLoader.exists("res://assets/textures/portraits/s12_ishida.png") else null
+	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)]]
+	open_window(w)
+
+
+var _office_photo: Texture2D = null
+var _office_photo_at: int = 0
+
+
+## Polish-02 #25: a picture of the market from straight above (an orthographic camera in its own world, drawn once and
+## freed: nothing runs while the office is closed).
+func _market_photo(m: MarketBase, area: Rect2) -> Texture2D:
+	var vp := SubViewport.new()
+	vp.size = Vector2i(int(round(900.0 * area.size.x / area.size.y)), 900)
+	vp.world_3d = m.get_world_3d()
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	vp.msaa_3d = Viewport.MSAA_4X
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = area.size.y
+	cam.near = 1.0
+	cam.far = 300.0
+	vp.add_child(cam)
+	add_child(vp)
+	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
+	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)  # (north up, as the map is drawn)
+	cam.current = true
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img: Image = vp.get_texture().get_image()
+	vp.queue_free()
+	return ImageTexture.create_from_image(img)
+
+
+func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 16)
+	var map := LandMap.new()
+	map.game = game
+	map.selected = _office_pick
+	map.photo = _office_photo
+	map.photo_rect = LandMap.area()
+	map.custom_minimum_size = Vector2(380, 440)
+	for id: String in MarketGrid.PLOTS:
+		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
+	map.picked.connect(func(id: String) -> void:
+		_office_pick = id
+		w._refresh = 0.0)
+	row.add_child(map)
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override(&"separation", 8)
+	side.custom_minimum_size = Vector2(250, 0)
+	row.add_child(side)
+	w.row(row)
+	if _office_pick.is_empty():
+		side.add_child(_plain(tr("All the land is yours."), 12))
+		return
+	var plot: String = _office_pick
+	var spec: Array = MarketGrid.PLOTS[plot]
+	var deeds: int = Materials.deeds_for(plot)
+	side.add_child(_plain(tr(String(LandSigns.NAMES.get(plot, plot))) if plot != "west_town" else tr("Your town"), 14, Color("ffd27a")))
+	var r: Rect2 = spec[0]
+	side.add_child(_plain(tr("%s × %s m") % [str(int(r.size.x)), str(int(r.size.y))], 10, Color(UiPanel.TEXT, 0.7)))
+	if game.rented.has(plot):
+		side.add_child(_plain(tr("Rented: %s a day, paid at midnight.") % (Money.t("%d銭") % int(game.rented[plot].rent)), 10))
+		var buy_out: Button = UiStyle.button(tr("Buy it outright") + "  " + Money.t("%d銭") % int(spec[1]), 11)
+		buy_out.disabled = not (game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
+		buy_out.pressed.connect(func() -> void: _buy_rented(m, plot))
+		side.add_child(buy_out)
+		return
+	if game.land_plots.has(plot):
+		side.add_child(_plain(tr("This land is yours."), 11))
+		return
+	var open_now: bool = game.level >= int(spec[2])
+	side.add_child(Icons.amount("coin", Money.t("%d銭") % int(spec[1]), 26.0, Color("ffd27a")))
+	side.add_child(Icons.amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds], 26.0, UiPanel.TEXT))
+	if not open_now:
+		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
+	var rent: int = LandRent.daily(plot)
+	var rent_b: Button = UiStyle.button(tr("Rent by the day") + "  " + Money.t("%d銭") % rent, 11)
+	rent_b.disabled = not (open_now and game.coins >= rent)
+	rent_b.pressed.connect(func() -> void: _rent_by_day(m, plot))
+	side.add_child(rent_b)
+	var buy_b: Button = UiStyle.button(tr("Buy this land"), 11)
+	buy_b.disabled = not (open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
+	buy_b.pressed.connect(func() -> void: _rent_land(m, plot))
+	side.add_child(buy_b)
+	var note: Label = _plain(tr("Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."), 9, Color(UiPanel.TEXT, 0.65))
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size = Vector2(250, 0)
+	side.add_child(note)
 
 
 func _rent_by_day(m: MarketBase, plot: String) -> void:
@@ -6247,6 +6305,7 @@ func overnight_shot(name: String) -> void:
 				open_npc_card("c01_hana", true))
 		"land_office":
 			places.switch_to(&"market")
+			game.guides_seen.append("land_office")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_land_office(places.places[&"market"]))
 		"lost_item":
 			places.switch_to(&"market")

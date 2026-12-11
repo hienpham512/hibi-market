@@ -4200,6 +4200,9 @@ msgstr "Рынок открыт днём и ночью. Первый отчёт 
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "Рынок открыт! 24 минуты покупатели приходят и встают в очередь."
 
+msgid "The market's land"
+msgstr "Земли рынка"
+
 msgid "The merchant boat"
 msgstr "Торговая лодка"
 
@@ -4871,6 +4874,9 @@ msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
+
+msgid "rent %s a day"
+msgstr "аренда %s в день"
 
 msgid "seeds"
 msgstr "(семена)"

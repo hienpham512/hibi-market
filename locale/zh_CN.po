@@ -4200,6 +4200,9 @@ msgstr "市集日夜开放。第一天的报告会在午夜送到。"
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "开市了！顾客会来排队24分钟。"
 
+msgid "The market's land"
+msgstr "市场的土地"
+
 msgid "The merchant boat"
 msgstr "商船"
 
@@ -4871,6 +4874,9 @@ msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
+
+msgid "rent %s a day"
+msgstr "租金每天 %s"
 
 msgid "seeds"
 msgstr "种子"

@@ -4507,3 +4507,10 @@ boxed and placed again for free, an old save converted. Picture `farmhouse`.
   look; the 17 market pieces that had only a line icon or shared an old picture ("home" for four houses) now have their
   own (`catalog_<piece>`, rendered from their models by tools/capture_icons.sh, which now draws every build piece).
   Still simple: the path tiles' swatches (plain tile models).
+
+## D332 — Polish-02 #25: the land office's map of the market (11 Dec 2026)
+The land office (Ishida's) opens a window: a picture of the market itself from straight above (an orthographic camera
+in the market's own world, drawn once when the office opens and freed at once, kept 10 minutes), with every plot drawn
+over it in its state's colour (yours green, rented amber, for rent gold, not yet grey) and a tag with its name and its
+price and daily rent (or the level it opens at); a click picks a plot; beside the map its size, price, deeds, Rent by
+the day and Buy (D257's rules unchanged). Replaces the side panel's painted map (kept as LandMap's fallback).

@@ -4200,6 +4200,9 @@ msgstr "El mercado abre día y noche. El primer informe llega a medianoche."
 msgid "The market is open! Customers come and queue for 24 minutes."
 msgstr "¡El mercado está abierto! Los clientes vienen y hacen cola durante 24 minutos."
 
+msgid "The market's land"
+msgstr "Los terrenos del mercado"
+
 msgid "The merchant boat"
 msgstr "El barco mercante"
 
@@ -4871,6 +4874,9 @@ msgstr "zarpa en %s"
 
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."
+
+msgid "rent %s a day"
+msgstr "alquiler %s al día"
 
 msgid "seeds"
 msgstr "(semillas)"
