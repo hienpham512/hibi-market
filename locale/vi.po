@@ -834,8 +834,8 @@ msgstr "Chochin soi đường cho những lữ khách lạc lối. Đêm nay ch�
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Chọn một món và đặt lên lưới: xanh là vừa, đỏ là không.\nCửa hàng cần có lối đi phía trước. R để xoay; Esc để cất lại."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Chọn công thức rồi bấm Làm: nguyên liệu lấy từ nhà kho.\nNhiều món xếp hàng và được làm lần lượt; kéo một món đang chờ để đổi thứ tự.\nThu những món đã xong. Nâng cấp xưởng để có thêm chỗ trong hàng và làm nhanh hơn."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "Chọn công thức và Làm: nguyên liệu lấy từ kho.\nMỗi lần Làm bắt đầu ngay và chạy song song với các món khác, nhiều bằng số chỗ của xưởng.\nNhận món đã xong. Nâng cấp xưởng để thêm chỗ và làm nhanh hơn."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
@@ -1152,9 +1152,6 @@ msgstr "Xong!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "Kéo sang chỗ chờ khác để làm sớm hơn hoặc muộn hơn"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Kéo để nhìn khắp nhà; chạm vòng sáng để đặt nội thất, chạm món đồ để cất đi."
 
@@ -1172,6 +1169,9 @@ msgstr "Hoàng hôn: đèn lồng đã thắp, yêu quái sắp đến chợ."
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Mỗi ngày tự kết thúc lúc nửa đêm: chạm vào biển ngày ở góc dưới bên trái để xem báo cáo. Giờ hãy quay về nông trại."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "Mỗi việc bắt đầu ngay và chạy song song, kể cả khi bạn vắng mặt. Nâng cấp để thêm chỗ và nhanh hơn."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
@@ -1983,9 +1983,6 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Tượng Jizō"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "Việc chờ trong hàng và lần lượt bắt đầu, kể cả khi bạn vắng mặt. Nâng cấp để có thêm chỗ và làm nhanh hơn."
-
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -2309,6 +2306,9 @@ msgstr "Làm mochi ở bếp bánh kẹo"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại Đèn Lồng."
+
+msgid "Making %d/%d"
+msgstr "Đang làm %d/%d"
 
 msgid "Maple tree"
 msgstr "Cây phong"
@@ -3021,6 +3021,9 @@ msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 msgid "Place..."
 msgstr "Đặt…"
 
+msgid "Places %d"
+msgstr "Chỗ %d"
+
 msgid "Plank"
 msgstr "Ván gỗ"
 
@@ -3119,12 +3122,6 @@ msgstr "Bày ra những gì nơi này có hôm qua, trong phạm vi kho cho phé
 
 msgid "Queue"
 msgstr "Hàng chờ"
-
-msgid "Queue %d"
-msgstr "Hàng chờ %d"
-
-msgid "Queue %d/%d"
-msgstr "Hàng chờ %d/%d"
 
 msgid "Queue sales"
 msgstr "Bán cho khách xếp hàng"
@@ -4415,9 +4412,6 @@ msgstr "Đợi tới khi hình cây trồng nhảy trên ô ruộng."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Chờ khách đầu tiên tới quầy."
-
-msgid "Waiting"
-msgstr "Đang chờ"
 
 msgid "Walked away from a line"
 msgstr "Bỏ hàng đi về"

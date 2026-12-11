@@ -2235,7 +2235,7 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	var ready: int = 0
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 16)
-	head.add_child(Icons.amount("clock", tr("Queue %d/%d") % [jobs.size(), size], 26.0, UiPanel.TEXT))
+	head.add_child(Icons.amount("clock", tr("Making %d/%d") % [jobs.size(), size], 26.0, UiPanel.TEXT))  # (polish-02 #8: places in use)
 	var faster: int = int(MarketRules.FACTORY_STEPS[step - 1][1])
 	if faster > 0:
 		head.add_child(_plain(tr("%d%% faster") % faster, 10, Color(UiPanel.TEXT, 0.7)))
@@ -2256,9 +2256,8 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	places.columns = 6  # (no long rows: D87)
 	places.add_theme_constant_override(&"h_separation", 8)
 	places.add_theme_constant_override(&"v_separation", 8)
-	var front: int = 1 if game.crafting.has(ws) else 0  # (jobs[i] is queue[i - front])
 	for i: int in size:
-		var box := QueueSlot.new()  # (polish-01 item 36: waiting jobs are dragged to a new place)
+		var box := PanelContainer.new()  # (polish-02 #8: each place runs its own job: no order to change)
 		box.custom_minimum_size = Vector2(70, 88)
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(10)
@@ -2280,7 +2279,7 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 			col.add_child(pic)
 			var left: int = int(job.start) + int(job.seconds) - game.now()
 			var started: bool = game.now() >= int(job.start)
-			var t: Label = _plain(tr("Ready") if left <= 0 else (_time(left) if started else tr("Waiting")), 9,
+			var t: Label = _plain(tr("Ready") if left <= 0 else _time(left), 9,
 				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			col.add_child(t)
@@ -2290,18 +2289,12 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 				rush.tooltip_text = tr("Finish it now")
 				rush.pressed.connect(func() -> void: _rush(ws, "craft", "coins"))
 				col.add_child(rush)
-			if not started:  # (the owner, 11 Dec: waiting jobs move; polish-01 item 36: by dragging them)
-				box.queue_index = i - front
-				box.picture = pic.texture
-				box.tooltip_text = tr("Drag to another waiting place to make it sooner or later")
-				box.mouse_default_cursor_shape = Control.CURSOR_DRAG
-				box.moved.connect(func(from: int, to: int) -> void: _reorder(ws, from, to))
 		places.add_child(box)
 	w.row(places)
 	var full: bool = jobs.size() >= size
 	for recipe: RecipeData in _recipes_for(ws):
 		w.row(_recipe_row(p, slot, recipe, step, full))
-	w.note(tr("Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."))
+	w.note(tr("Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."))
 
 
 ## One recipe on a factory's Make tab: its picture and name, what it needs (have / need, red when short), its time,
@@ -2359,7 +2352,7 @@ func _fill_factory_upgrade(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -
 	var now_row := HBoxContainer.new()
 	now_row.add_theme_constant_override(&"separation", 16)
 	now_row.add_child(Icons.amount("star", tr("Step %d/%d") % [step, MarketRules.FACTORY_STEPS.size()], 26.0, UiPanel.TEXT))
-	now_row.add_child(Icons.amount("clock", tr("Queue %d") % MarketRules.queue_size(step), 26.0, UiPanel.TEXT))
+	now_row.add_child(Icons.amount("clock", tr("Places %d") % MarketRules.queue_size(step), 26.0, UiPanel.TEXT))
 	if int(MarketRules.FACTORY_STEPS[step - 1][1]) > 0:
 		now_row.add_child(_plain(tr("%d%% faster") % int(MarketRules.FACTORY_STEPS[step - 1][1]), 11))
 	w.row(now_row)
@@ -2419,14 +2412,6 @@ func _recipe_needs(b: ActionBubble, ws: String) -> void:
 
 func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
 	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id)})
-
-
-func _reorder(ws: String, from: int, to: int) -> void:
-	var r: BackendResult = await ask(&"reorder_queue", {"workshop": ws, "from": from, "to": to})
-	if r.accepted:
-		_sound(&"knock")
-		if _window != null and is_instance_valid(_window):
-			_window._refresh = 0.0
 
 
 func _collect(p: PlaceBase, slot: BuildingSlot) -> void:

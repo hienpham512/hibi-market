@@ -834,8 +834,8 @@ msgstr "Chochin éclaire le chemin des voyageurs égarés. Ce soir, il repose sa
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Choisissez un élément et posez-le sur la grille : vert, il tient ; rouge, non.\nLes boutiques ont besoin d'un chemin devant elles. R fait tourner un élément ; Échap le repose."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Choisissez une recette et Fabriquer : les ingrédients viennent de l'entrepôt.\nPlusieurs produits attendent leur tour et sont faits l'un après l'autre ; faites glisser un produit en attente pour changer l'ordre.\nRécupérez ce qui est prêt. Améliorez l'atelier pour plus de places dans la file et une fabrication plus rapide."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "Choisissez une recette et Fabriquer : les ingrédients viennent de l'entrepôt.\nChaque fabrication démarre tout de suite et avance à côté des autres, autant que l'atelier a de places.\nRécupérez ce qui est prêt. Améliorez l'atelier pour plus de places et une fabrication plus rapide."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Choisissez la recette : elle utilise les produits indiqués dessous, pris dans l'entrepôt."
@@ -1152,9 +1152,6 @@ msgstr "Terminé !"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Glissez sur les pièces à copier · Échap annule"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "Faites-le glisser sur une autre place en attente pour le faire plus tôt ou plus tard"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Faites glisser pour regarder tout autour ; touchez un anneau lumineux pour meubler, un meuble pour le ranger."
 
@@ -1172,6 +1169,9 @@ msgstr "Crépuscule : les lanternes s'allument, les esprits viendront bientôt a
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Chaque jour se termine tout seul à minuit : touchez l'enseigne du jour en bas à gauche pour son rapport. Retournez maintenant à la ferme."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "Chaque tâche démarre tout de suite et avance à côté des autres, même en votre absence. Améliorez pour plus de places et plus de vitesse."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Chaque niveau : une place de plus dans la file et un travail plus rapide."
@@ -1983,9 +1983,6 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Statue de Jizō"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "Les tâches attendent dans la file et commencent l'une après l'autre, même en votre absence. Améliorez pour plus de places et un travail plus rapide."
-
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -2309,6 +2306,9 @@ msgstr "Préparer des mochi à la cuisine à douceurs"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Rendez la ville aussi belle qu'autrefois, et nous rallumerons la Grande Lanterne."
+
+msgid "Making %d/%d"
+msgstr "En cours %d/%d"
 
 msgid "Maple tree"
 msgstr "Érable"
@@ -3021,6 +3021,9 @@ msgstr "Placez-les : elles améliorent l'ambiance de la ville."
 msgid "Place..."
 msgstr "Placer…"
 
+msgid "Places %d"
+msgstr "Places %d"
+
 msgid "Plank"
 msgstr "Planche"
 
@@ -3119,12 +3122,6 @@ msgstr "Remettre en rayon ce que ce lieu avait hier, selon ce que contient l'ent
 
 msgid "Queue"
 msgstr "File"
-
-msgid "Queue %d"
-msgstr "File %d"
-
-msgid "Queue %d/%d"
-msgstr "File %d/%d"
 
 msgid "Queue sales"
 msgstr "Ventes en file"
@@ -4415,9 +4412,6 @@ msgstr "Attendez que l'image de la culture saute au-dessus du champ."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Attendez que le premier client arrive au comptoir."
-
-msgid "Waiting"
-msgstr "En attente"
 
 msgid "Walked away from a line"
 msgstr "Partis de la file"

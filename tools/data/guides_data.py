@@ -45,8 +45,8 @@ GUIDES = {
     ]),
     "workshop": ("star", "A workshop", [
         "Choose a recipe and Make: it takes its ingredients from the storehouse.",
-        "Several goods queue up and are made one after another; drag a waiting one to change the order.",
-        "Collect what is done. Upgrade the workshop for more places in the queue and faster making.",
+        "Each Make starts at once and runs beside the others, as many as the workshop has places.",
+        "Collect what is done. Upgrade the workshop for more places and faster making.",
     ]),
     "stall_cook": ("build", "Cooking at a stall", [
         "Food stalls cook their own dishes from your ingredients.",

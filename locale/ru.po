@@ -834,8 +834,8 @@ msgstr "Тётин освещает путь заблудившимся путн
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Выберите деталь и поставьте её на сетку: зелёный — подходит, красный — нет.\nПеред лавками нужна дорожка. R поворачивает деталь, Esc убирает её обратно."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Выберите рецепт и нажмите «Сделать»: ингредиенты берутся со склада.\nНесколько товаров встают в очередь и делаются по одному; перетащите ожидающий, чтобы изменить порядок.\nЗабирайте готовое. Улучшайте мастерскую — больше мест в очереди и быстрее работа."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "Выберите рецепт и «Сделать»: ингредиенты берутся со склада.\nКаждое «Сделать» начинается сразу и идёт рядом с другими — столько, сколько мест в мастерской.\nЗабирайте готовое. Улучшайте мастерскую ради мест и скорости."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
@@ -1152,9 +1152,6 @@ msgstr "Готово!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "Перетащите на другое место в очереди, чтобы сделать раньше или позже"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Перетаскивайте, чтобы осмотреться; нажмите на светящееся кольцо, чтобы поставить мебель, на мебель — чтобы убрать её."
 
@@ -1172,6 +1169,9 @@ msgstr "Сумерки: зажглись фонари, скоро на рыно�
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Каждый день заканчивается сам в полночь: нажмите на табличку дня внизу слева, чтобы увидеть отчёт. А теперь возвращайтесь на ферму."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "Каждая работа начинается сразу и идёт рядом с другими, даже когда вас нет. Улучшайте ради мест и скорости."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
@@ -1983,9 +1983,6 @@ msgstr "Дзиро"
 msgid "Jizo statue"
 msgstr "Статуя Дзидзо"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "Задания ждут в очереди и начинаются одно за другим, даже когда вас нет. Улучшайте ради мест и скорости."
-
 msgid "Jōro"
 msgstr "Дзёро"
 
@@ -2309,6 +2306,9 @@ msgstr "Сделайте моти на кухне сладостей"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Сделайте город прекрасным, как прежде, и мы снова зажжём Великий фонарь."
+
+msgid "Making %d/%d"
+msgstr "Делается %d/%d"
 
 msgid "Maple tree"
 msgstr "Клён"
@@ -3021,6 +3021,9 @@ msgstr "Ставьте их: они поднимают атмосферу гор
 msgid "Place..."
 msgstr "Поставить…"
 
+msgid "Places %d"
+msgstr "Места %d"
+
 msgid "Plank"
 msgstr "Доска"
 
@@ -3119,12 +3122,6 @@ msgstr "Выложить то, что здесь было вчера, наско
 
 msgid "Queue"
 msgstr "Очередь"
-
-msgid "Queue %d"
-msgstr "Очередь %d"
-
-msgid "Queue %d/%d"
-msgstr "Очередь %d/%d"
 
 msgid "Queue sales"
 msgstr "Продажи в очереди"
@@ -4415,9 +4412,6 @@ msgstr "Ждите, пока над грядкой не запрыгает ка�
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Подождите, пока первый покупатель подойдёт к прилавку."
-
-msgid "Waiting"
-msgstr "Ждёт"
 
 msgid "Walked away from a line"
 msgstr "Ушли из очереди"

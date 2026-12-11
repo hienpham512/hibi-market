@@ -84,13 +84,15 @@ func test_workshop_queue() -> void:
 	assert_true(up.accepted and int(up.data.step) == 2, "the first upgrade")
 	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "a sixth place")
 	var job: Dictionary = game.crafting["sweets_kitchen"]
-	var second: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
-	assert_eq(int(second.start), int(job.start) + int(job.seconds), "the next starts when the one before ends")
-	clock.time += int(job.seconds) + int(second.seconds) + 1
+	for other: Variant in MarketRules.queued(game, "sweets_kitchen"):  # (polish-02 #8: all side by side)
+		assert_true(int(other.start) <= game.now(), "every job started at once, in parallel")
+	var last_end: int = int(job.start) + int(job.seconds)
+	for other: Variant in MarketRules.queued(game, "sweets_kitchen"):
+		last_end = maxi(last_end, int(other.start) + int(other.seconds))
+	clock.time = last_end + 1
 	var r: BackendResult = _ask(&"collect", {"workshop": "sweets_kitchen"})
-	assert_true(r.accepted and int(r.data.count) == 2 and game.count(&"mochi") == 2, "both finished jobs collected at once")
-	assert_eq(MarketRules.queued(game, "sweets_kitchen").size(), 3, "four still to do: one working, three waiting")
-	assert_true(game.crafting.has("sweets_kitchen"), "still working on it")
+	assert_true(r.accepted and int(r.data.count) == 6 and game.count(&"mochi") == 6, "all six finished together, collected at once")
+	assert_false(game.crafting.has("sweets_kitchen"), "every slot free again")
 	_teardown()
 
 
@@ -122,28 +124,6 @@ func test_factory_upgrades_like_hibi_town() -> void:
 	old.free()
 
 
-func test_reorder_the_queue() -> void:  # (the owner, 11 Dec: "the player can adjust the order of making goods")
-	_setup()
-	game.add_item(&"rice", 60)
-	game.add_item(&"azuki", 20)
-	game.level = 20
-	var recipes: Array = ["mochi", "mochi", "mochi"]
-	for id: String in recipes:
-		_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": id})
-	var q: Array = MarketRules.queued(game, "sweets_kitchen")
-	q[1]["recipe"] = "dango"  # (tell the two waiting jobs apart)
-	var start_a: int = int(q[0].start)
-	assert_true(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 1, "to": 0}).accepted, "moved earlier")
-	q = MarketRules.queued(game, "sweets_kitchen")
-	assert_eq(String(q[0].recipe), "dango", "now first in line")
-	assert_eq(int(q[0].start), start_a, "it starts when the working job ends")
-	assert_eq(int(q[1].start), int(q[0].start) + int(q[0].seconds), "the other right after it")
-	assert_eq(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 0, "to": 5}).error, &"bad_request", "only within the queue")
-	clock.time = int(q[0].start) + 1  # (the first waiting one has started)
-	assert_eq(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 1, "to": 0}).error, &"not_ready", "a started job stays")
-	_teardown()
-
-
 func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
 	_setup()
 	game.seeds = {"daikon": 1}
@@ -165,25 +145,8 @@ func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
 	assert_true(_ask(&"rush", {"kind": "craft", "key": "sweets_kitchen", "pay": "kokorozuke"}).accepted, "a job rushed with kokorozuke")
 	assert_true(MarketRules.craft_progress(game, "sweets_kitchen") >= 1.0, "done now")
 	var next: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
-	assert_true(int(next.start) <= game.now(), "the next one starts at once")
+	assert_true(MarketRules.craft_progress(game, "sweets_kitchen") >= 1.0 and int(next.start) <= game.now(), "the other kept running beside it")
 	_teardown()
-
-
-func test_queue_places_take_drops() -> void:  # (polish-01 item 36: drag a waiting job onto another waiting place)
-	var a := QueueSlot.new()
-	a.queue_index = 0
-	var b := QueueSlot.new()
-	b.queue_index = 2
-	var working := QueueSlot.new()  # (the job being made: queue_index -1)
-	var got: Array = []
-	b.moved.connect(func(from: int, to: int) -> void: got.append([from, to]))
-	assert_true(b._can_drop_data(Vector2.ZERO, {"queue_slot": 0}), "a waiting place takes another waiting job")
-	assert_false(working._can_drop_data(Vector2.ZERO, {"queue_slot": 0}), "the job being made takes no drop")
-	assert_false(b._can_drop_data(Vector2.ZERO, {"queue_slot": 2}), "not onto itself")
-	b._drop_data(Vector2.ZERO, {"queue_slot": 0})
-	assert_eq(got, [[0, 2]], "moved from 0 to 2")
-	for n: Node in [a, b, working]:
-		n.free()
 
 
 func test_clearing_a_tree_needs_the_tool() -> void:  # (polish-01 item 23)

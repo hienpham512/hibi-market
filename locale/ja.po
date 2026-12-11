@@ -834,8 +834,8 @@ msgstr "提灯は道に迷った旅人の足もとを照らします。今夜は
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "部品を選んでマスに置きます。緑なら置けて、赤なら置けません。\nお店の前には道が必要です。Rで回転、Escで戻します。"
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "レシピを選んで「作る」。材料は倉から使います。\nいくつも並べると順番に作られます。待っている物をドラッグすると順番を変えられます。\nできた物を受け取りましょう。工房を強化すると枠が増え、早く作れます。"
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "レシピを選んで「作る」：材料は倉から使います。\n「作る」はすぐ始まり、工房の場所の数だけ同時に進みます。\nできた物を受け取りましょう。工房を強化すると場所が増え、早く作れます。"
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に描かれた品物が蔵から使われます。"
@@ -1152,9 +1152,6 @@ msgstr "完了！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "待っている別の枠へドラッグすると、早めたり遅らせたりできます"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "ドラッグで家じゅうを見回せます。光る輪をタップで家具を置き、家具をタップでしまいます。"
 
@@ -1172,6 +1169,9 @@ msgstr "逢魔が時：提灯が灯り、もうすぐ妖怪たちが市にやっ
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "一日は真夜中にひとりでに終わります。左下の日付の札をタップすると報告が見られます。さあ、畑に戻りましょう。"
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "どの仕事もすぐ始まり、ほかと同時に進みます。留守の間も。強化で場所が増え、早くなります。"
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
@@ -1983,9 +1983,6 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "お地蔵さま"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "仕事は列に並び、留守のあいだも順番に始まります。強化すると列が増え、仕事が速くなります。"
-
 msgid "Jōro"
 msgstr "如雨露"
 
@@ -2309,6 +2306,9 @@ msgstr "菓子工房で餅を作る"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "町を昔のように美しくしよう。そうすれば大提灯にまた火を灯せる。"
+
+msgid "Making %d/%d"
+msgstr "製作中 %d/%d"
 
 msgid "Maple tree"
 msgstr "カエデ"
@@ -3021,6 +3021,9 @@ msgstr "置きましょう：町の雰囲気が上がります。"
 msgid "Place..."
 msgstr "置く…"
 
+msgid "Places %d"
+msgstr "場所 %d"
+
 msgid "Plank"
 msgstr "板"
 
@@ -3119,12 +3122,6 @@ msgstr "昨日このお店に並べたものを、蔵にある分だけ並べま
 
 msgid "Queue"
 msgstr "行列"
-
-msgid "Queue %d"
-msgstr "列 %d"
-
-msgid "Queue %d/%d"
-msgstr "予約 %d/%d"
 
 msgid "Queue sales"
 msgstr "行列での売上"
@@ -4415,9 +4412,6 @@ msgstr "作物の絵が畑の上で跳ねるまで待ちます。"
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "先頭のお客さんがカウンターに着くまで待ちましょう。"
-
-msgid "Waiting"
-msgstr "待ち"
 
 msgid "Walked away from a line"
 msgstr "列から帰った人"

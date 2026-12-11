@@ -112,3 +112,9 @@ Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke
 Any board order, ship crate or customer's order being delivered can be swapped for a new one: 20 coins, then +10 for
 each change already made today (20, 30, 40…), or 1 kokorozuke (+1 every three changes today). Resets with the day.
 The new order follows the season and what can be made now (#40).
+
+## Factories in parallel (polish-02 #8, D323)
+Every Make starts at once and runs beside the others, as many at a time as the factory has places (5 as built, 12 at
+the last step: the owner's numbers of 11 Dec are kept). A factory can now turn out up to its places × its recipes'
+pace, so its real limit is the ingredients (crops and the farm's goods take their own time). Watch in a playtest: if
+goods pile up too fast, the levers are fewer places at the start (e.g. 3 → 8) or longer recipe times, not the queue.

@@ -4379,3 +4379,12 @@ Now what they put out is counted per stall (`today.restocked`) and shown in the 
 the storehouse by themselves: n goods put out today"); when the storehouse has none of the stall's goods left while its
 setup is short, the seller stops and the player is told once (a Stalls-out-of-stock notification that opens the
 stall's setup) until goods come back; the Staff tab says so too.
+
+## D323 — Polish-02 #8: factories make in parallel, no queue order (11 Dec 2026)
+Replaces polish-01 #36 (drag to reorder) and D268's queue: every Make starts its own timer at once and runs beside the
+others, as many as the factory has places (`queue_size`: 5 as built, 12 at the last step, as the owner set on 11 Dec;
+upgrades add places and speed). Collect takes every finished job, whichever place; the others keep going; the soonest
+to end is the factory's front job (its ready marker, its Rush). Rush finishes that job only. The reorder rule, the drag
+slot (`QueueSlot`) and their tests are gone; the window says "Making n/m" and each place shows its own timer.
+Old saves: chained jobs keep their times and settle on the next collect. Economy note in economy.md (the owner's
+reading of #8 confirmed as written: parallel jobs = places).

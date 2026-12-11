@@ -834,8 +834,8 @@ msgstr "Chochin leuchtet verirrten Reisenden den Weg. Heute Nacht ruht seine Fla
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Wähle ein Teil und setze es aufs Raster: Grün passt, Rot nicht.\nLäden brauchen einen Weg davor. R dreht ein Teil; Esc legt es zurück."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lagerhaus.\nMehrere Waren reihen sich ein und werden nacheinander gemacht; zieh eine wartende, um die Reihenfolge zu ändern.\nHole Fertiges ab. Verbessere die Werkstatt für mehr Plätze in der Reihe und schnelleres Herstellen."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lager.\nJede Herstellung startet sofort und läuft neben den anderen, so viele wie die Werkstatt Plätze hat.\nHol ab, was fertig ist. Verbessere die Werkstatt für mehr Plätze und schnellere Arbeit."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Wähle das Rezept: Es braucht die darunter gezeigten Waren aus deinem Lager."
@@ -1152,9 +1152,6 @@ msgstr "Erledigt!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "Auf einen anderen wartenden Platz ziehen, um es früher oder später zu machen"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Ziehen, um dich überall umzusehen; tippe auf einen leuchtenden Ring zum Einrichten, auf ein Möbel zum Wegräumen."
 
@@ -1172,6 +1169,9 @@ msgstr "Dämmerung: Die Laternen brennen, bald kommen die Geister zum Markt."
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Jeder Tag endet um Mitternacht von selbst: Tippe unten links auf das Tagesschild für den Bericht. Geh jetzt zurück zum Hof."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "Jeder Auftrag startet sofort und läuft neben den anderen, auch wenn du weg bist. Verbessere für mehr Plätze und Tempo."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Jede Stufe: ein Platz mehr in der Warteschlange und schnellere Arbeit."
@@ -1983,9 +1983,6 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Jizō-Statue"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "Aufträge warten in der Schlange und beginnen nacheinander, auch wenn du weg bist. Ausbauen bringt mehr Plätze und schnellere Arbeit."
-
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -2309,6 +2306,9 @@ msgstr "Stelle Mochi in der Süßwarenküche her"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Mach die Stadt so schön wie einst, dann entzünden wir die Große Laterne wieder."
+
+msgid "Making %d/%d"
+msgstr "In Arbeit %d/%d"
 
 msgid "Maple tree"
 msgstr "Ahornbaum"
@@ -3021,6 +3021,9 @@ msgstr "Platziere sie: Sie heben die Atmosphäre der Stadt."
 msgid "Place..."
 msgstr "Platzieren …"
 
+msgid "Places %d"
+msgstr "Plätze %d"
+
 msgid "Plank"
 msgstr "Brett"
 
@@ -3119,12 +3122,6 @@ msgstr "Legt aus, was hier gestern auslag, soweit das Lager reicht."
 
 msgid "Queue"
 msgstr "Schlange"
-
-msgid "Queue %d"
-msgstr "Warteschlange %d"
-
-msgid "Queue %d/%d"
-msgstr "Warteschlange %d/%d"
 
 msgid "Queue sales"
 msgstr "Verkäufe an der Schlange"
@@ -4415,9 +4412,6 @@ msgstr "Warte, bis das Bild der Pflanze über dem Feld hüpft."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Warte, bis der erste Kunde an der Theke ist."
-
-msgid "Waiting"
-msgstr "Wartet"
 
 msgid "Walked away from a line"
 msgstr "Aus der Schlange gegangen"

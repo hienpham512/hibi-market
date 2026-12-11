@@ -834,8 +834,8 @@ msgstr "Chochin ilumina el camino a los viajeros perdidos. Esta noche descansa s
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Elige una pieza y colócala en la cuadrícula: verde cabe, rojo no.\nLas tiendas necesitan un camino delante. R gira la pieza; Esc la devuelve."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Elige una receta y Hacer: toma los ingredientes del almacén.\nVarios productos hacen cola y se hacen uno tras otro; arrastra uno en espera para cambiar el orden.\nRecoge lo que esté listo. Mejora el taller para tener más puestos en la cola y hacer más rápido."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "Elige una receta y Hacer: los ingredientes salen del almacén.\nCada Hacer empieza enseguida y avanza junto a los demás, tantos como puestos tenga el taller.\nRecoge lo que esté listo. Mejora el taller para más puestos y más rapidez."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Elige la receta: usa los productos que aparecen debajo, de tu almacén."
@@ -1152,9 +1152,6 @@ msgstr "¡Hecho!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "Arrástralo a otro puesto en espera para hacerlo antes o después"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Arrastra para mirar alrededor; toca un anillo brillante para amueblar, un mueble para guardarlo."
 
@@ -1172,6 +1169,9 @@ msgstr "Anochecer: se encienden los farolillos, pronto llegarán los espíritus.
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "Cada día termina solo a medianoche: toca el letrero del día abajo a la izquierda para ver su informe. Ahora vuelve a la granja."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "Cada trabajo empieza enseguida y avanza junto a los demás, incluso si no estás. Mejora para más puestos y rapidez."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Cada nivel: un hueco más en la cola y trabajo más rápido."
@@ -1983,9 +1983,6 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Estatua de Jizō"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "Los trabajos esperan en la cola y empiezan uno tras otro, incluso si no estás. Mejora para tener más huecos y trabajar más rápido."
-
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -2309,6 +2306,9 @@ msgstr "Prepara mochi en la cocina de dulces"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Haz el pueblo tan bello como antes y volveremos a encender el Gran Farolillo."
+
+msgid "Making %d/%d"
+msgstr "Haciendo %d/%d"
 
 msgid "Maple tree"
 msgstr "Arce"
@@ -3021,6 +3021,9 @@ msgstr "Colócalas: suben el ambiente del pueblo."
 msgid "Place..."
 msgstr "Colocar…"
 
+msgid "Places %d"
+msgstr "Puestos %d"
+
 msgid "Plank"
 msgstr "Tabla"
 
@@ -3119,12 +3122,6 @@ msgstr "Coloca lo que este lugar tenía ayer, hasta donde alcance el almacén."
 
 msgid "Queue"
 msgstr "Cola"
-
-msgid "Queue %d"
-msgstr "Cola %d"
-
-msgid "Queue %d/%d"
-msgstr "Cola %d/%d"
 
 msgid "Queue sales"
 msgstr "Ventas en cola"
@@ -4415,9 +4412,6 @@ msgstr "Espera a que el dibujo del cultivo salte sobre su campo."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "Espera a que el primer cliente llegue al mostrador."
-
-msgid "Waiting"
-msgstr "En espera"
 
 msgid "Walked away from a line"
 msgstr "Se fueron de la fila"

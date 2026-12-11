@@ -105,7 +105,7 @@ func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
-			&"reorder_queue", &"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
+			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
 			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
@@ -280,7 +280,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 		return _no(&"not_built")
 	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
 	if game.crafting.has(ws) and 1 + (game.queues.get(ws, []) as Array).size() >= queue_size(at_level):
-		return _no(&"queue_full")
+		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
 	if recipe.unlock_level > game.level:
 		return _no(&"locked")
 	for item: Variant in recipe.inputs:
@@ -290,42 +290,31 @@ func _craft(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
 		"seconds": 4 if game.tutorial_active else craft_seconds(recipe, at_level)}
-	if not game.crafting.has(ws):
-		game.crafting[ws] = job
-	else:  # (queued: it starts when the job before it ends, collected or not: Hibi Town's factories)
-		var queue: Array = game.queues.get(ws, [])
-		var last: Dictionary = queue.back() if not queue.is_empty() else game.crafting[ws]
-		job["start"] = maxi(game.now(), int(last.start) + int(last.seconds))
-		queue.append(job)
-		game.queues[ws] = queue
+	# polish-02 #8 (the owner: "factories: no queue order; each Make starts its own timer at once and runs in parallel;
+	# the number of parallel jobs = the factory's slots"): it starts now, beside the others; the soonest to end is kept
+	# in front (the factory's "ready" is its front job)
+	_set_jobs(ws, _jobs(game, ws) + [job])
 	return _ok()
 
 
-## The owner (11 Dec: "the player can adjust the order of making goods"): a job still waiting in a factory's queue
-## moves to another waiting place; the waiting jobs' start times follow the new order. Jobs already started stay.
-## payload: {workshop, from, to} (indices in the queue behind the front job)
-func _reorder_queue(r: BackendRequest) -> BackendResult:
-	var ws := String(r.payload.get("workshop", ""))
-	var queue: Array = game.queues.get(ws, [])
-	var from: int = int(r.payload.get("from", -1))
-	var to: int = int(r.payload.get("to", -1))
-	if from < 0 or to < 0 or from >= queue.size() or to >= queue.size() or from == to:
-		return _no(&"bad_request")
-	var first_waiting: int = 0
-	while first_waiting < queue.size() and int(queue[first_waiting].start) <= game.now():
-		first_waiting += 1
-	if from < first_waiting or to < first_waiting:
-		return _no(&"not_ready")  # (already being made)
-	var job: Dictionary = queue[from]
-	queue.remove_at(from)
-	queue.insert(to, job)
-	var prev: Dictionary = queue[first_waiting - 1] if first_waiting > 0 else game.crafting.get(ws, {})
-	for i: int in range(first_waiting, queue.size()):
-		var end: int = int(prev.get("start", game.now())) + int(prev.get("seconds", 0))
-		queue[i]["start"] = maxi(game.now(), end)
-		prev = queue[i]
-	game.queues[ws] = queue
-	return _ok()
+## Polish-02 #8: a factory's jobs, all running side by side: the front one (crafting) and the others (queues).
+static func _jobs(state: GameState, ws: String) -> Array:
+	var all: Array = []
+	if state.crafting.has(ws):
+		all.append(state.crafting[ws])
+	all.append_array(state.queues.get(ws, []))
+	return all
+
+
+## Keeps a factory's jobs soonest-ending first (the front one is the next to be ready).
+func _set_jobs(ws: String, all: Array) -> void:
+	all.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.start) + int(a.seconds) < int(b.start) + int(b.seconds))
+	if all.is_empty():
+		game.crafting.erase(ws)
+		game.queues.erase(ws)
+		return
+	game.crafting[ws] = all[0]
+	game.queues[ws] = all.slice(1)
 
 
 ## How many jobs a factory holds at once (the one working and those waiting) at an upgrade step (D123).
@@ -355,21 +344,19 @@ func _collect(r: BackendRequest) -> BackendResult:
 		return _no(&"storehouse_full")
 	var recipe: RecipeData = null
 	var made: int = 0
-	while craft_progress(game, ws) >= 1.0:  # (every finished job: the front one, then each queued one already done)
-		recipe = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
+	var still: Array = []
+	for job: Variant in _jobs(game, ws):  # (#8: every finished job, whichever slot; the others keep going)
+		if game.now() < int(job.start) + int(job.seconds):
+			still.append(job)
+			continue
+		recipe = game.recipes.get(StringName(job.recipe)) as RecipeData
 		game.add_item(recipe.output, recipe.output_count)
 		made += recipe.output_count
 		var product: ItemData = game.items.get(recipe.output) as ItemData
 		game.add_xp(product.xp * 2 if product != null else 2)
 		game.record(&"collect")
 		game.record(StringName("make_" + String(recipe.output)))
-		var queue: Array = game.queues.get(ws, [])
-		if queue.is_empty():
-			game.crafting.erase(ws)
-			game.queues.erase(ws)
-		else:
-			game.crafting[ws] = queue.pop_front()
-			game.queues[ws] = queue
+	_set_jobs(ws, still)
 	var out := _ok()
 	out.data = {"item": String(recipe.output), "count": made}
 	_drop(out, "collect", r)
@@ -1671,9 +1658,7 @@ func _rush(r: BackendRequest) -> BackendResult:
 		"field":
 			game.fields[key]["planted_at"] = int(game.fields[key].planted_at) - left - 1
 		"craft":
-			game.crafting[key]["start"] = int(game.crafting[key].start) - left
-			for job: Variant in game.queues.get(key, []):  # (the jobs behind it move up by the time saved)
-				(job as Dictionary)["start"] = maxi(game.now(), int((job as Dictionary).start) - left)
+			game.crafting[key]["start"] = int(game.crafting[key].start) - left  # (#8: only this one: the others run on their own)
 		"animal":
 			var list: Array = pen(game, key.get_slice(":", 0))
 			list[int(key.get_slice(":", 1))] = game.now()

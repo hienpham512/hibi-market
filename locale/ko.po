@@ -834,8 +834,8 @@ msgstr "초친은 길 잃은 나그네의 길을 밝혀요. 오늘 밤은 당신
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "조각을 골라 격자에 놓으세요. 초록색은 놓을 수 있고 빨간색은 안 돼요.\n가게 앞에는 길이 있어야 해요. R로 돌리고 Esc로 되돌려요."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "레시피를 고르고 만들기를 누르세요. 재료는 창고에서 가져와요.\n여러 상품이 줄을 서서 차례로 만들어져요. 기다리는 것을 끌어서 순서를 바꿀 수 있어요.\n다 된 것을 받으세요. 공방을 업그레이드하면 자리가 늘고 더 빨리 만들어요."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nEach Make starts at once and runs beside the others, as many as the workshop has places.\nCollect what is done. Upgrade the workshop for more places and faster making."
+msgstr "레시피를 골라 만들기: 재료는 창고에서 가져가요.\n만들기는 바로 시작되고, 공방 자리 수만큼 함께 진행돼요.\n다 된 것을 받으세요. 공방을 강화하면 자리가 늘고 더 빨리 만들어요."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰여요."
@@ -1152,9 +1152,6 @@ msgstr "완료!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
-msgid "Drag to another waiting place to make it sooner or later"
-msgstr "다른 대기 자리로 끌어 놓으면 먼저 또는 나중에 만들어요"
-
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "드래그하면 집 안을 둘러볼 수 있어요. 빛나는 고리를 눌러 가구를 놓고, 가구를 눌러 치워요."
 
@@ -1172,6 +1169,9 @@ msgstr "황혼: 등불이 켜지고, 곧 요괴들이 시장에 와요."
 
 msgid "Each day ends at midnight by itself: tap the day sign at the bottom left for its report. Now head back to the farm."
 msgstr "하루는 자정에 저절로 끝나요. 왼쪽 아래 날짜 표시를 누르면 보고서를 볼 수 있어요. 이제 농장으로 돌아가요."
+
+msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
+msgstr "모든 작업은 바로 시작해 다른 작업과 함께 진행돼요. 자리를 비워도요. 강화하면 자리가 늘고 빨라져요."
 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
@@ -1983,9 +1983,6 @@ msgstr "지로"
 msgid "Jizo statue"
 msgstr "지장보살상"
 
-msgid "Jobs wait in the queue and start one after another, even while you are away. Upgrade for more places and faster work."
-msgstr "작업은 대기열에서 차례로 시작되고, 자리를 비워도 진행돼요. 업그레이드하면 자리가 늘고 더 빨라져요."
-
 msgid "Jōro"
 msgstr "조로"
 
@@ -2309,6 +2306,9 @@ msgstr "과자 공방에서 모찌 만들기"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝힐 수 있어요."
+
+msgid "Making %d/%d"
+msgstr "만드는 중 %d/%d"
 
 msgid "Maple tree"
 msgstr "단풍나무"
@@ -3021,6 +3021,9 @@ msgstr "놓아 보세요: 마을 분위기가 올라가요."
 msgid "Place..."
 msgstr "놓기…"
 
+msgid "Places %d"
+msgstr "자리 %d"
+
 msgid "Plank"
 msgstr "판자"
 
@@ -3119,12 +3122,6 @@ msgstr "창고에 있는 만큼, 이 가게가 어제 내놓았던 것을 내놓
 
 msgid "Queue"
 msgstr "줄"
-
-msgid "Queue %d"
-msgstr "대기열 %d"
-
-msgid "Queue %d/%d"
-msgstr "대기열 %d/%d"
 
 msgid "Queue sales"
 msgstr "줄 판매"
@@ -4415,9 +4412,6 @@ msgstr "작물 그림이 밭 위에서 통통 튈 때까지 기다려요."
 
 msgid "Wait until the first customer reaches the counter."
 msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
-
-msgid "Waiting"
-msgstr "대기 중"
 
 msgid "Walked away from a line"
 msgstr "줄에서 떠난 손님"
