@@ -537,9 +537,36 @@ func set_today(entries: Array) -> void:
 	for c: Node in _today_row.get_children():
 		c.queue_free()
 	for e: Array in entries:
-		var a: HBoxContainer = Icons.amount(String(e[0]), String(e[1]), 22.0, UiPanel.TEXT)
-		_today_row.add_child(a)
+		_today_row.add_child(_today_entry(String(e[0]), String(e[1])))
 	_today.visible = not entries.is_empty() and not hidden_ui
+
+
+## Polish-03 #2 (the owner: "the special text overlaps the icon"): one of the day's extras as its picture on the left
+## and its words on the right, side by side, never over each other (an item's id, today's special, used to come out as
+## an item tile with the words laid over its corner).
+func _today_entry(icon_id: String, words: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 5)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var full: Texture2D = Icons.get_icon(icon_id)
+	var pic := TextureRect.new()
+	pic.texture = full if full != null else Icons.line_texture(icon_id)
+	if full == null:
+		pic.material = Icons.glow_material(&"default")
+	pic.custom_minimum_size = Vector2(22, 22)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(pic)
+	var l: Label = UiStyle.label(words, 10, UiPanel.TEXT)
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	if not Icons.name_of(icon_id).is_empty():  # (today's special: which good, on hover)
+		row.tooltip_text = Icons.name_of(icon_id)
+	return row
 
 
 ## The market's sign: open or closed, its words, whether it glows (sold out, nearly over), whether a second press closes.

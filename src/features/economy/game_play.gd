@@ -6236,6 +6236,16 @@ func _notification_settings(w: CatalogWindow) -> void:
 
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
+	if name.begins_with("rush_card"):  # (polish-03 #2: the day's extras card, today's special and rush hour; rush_card_<lang>)
+		places.switch_to(&"market")
+		var lang: String = name.trim_prefix("rush_card").trim_prefix("_")
+		TranslationServer.set_locale(lang if not lang.is_empty() else "en")
+		game.today["special"] = "rice"
+		get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			var m := places.places[&"market"] as MarketBase
+			m.set_hour(12.0)
+			_extras_tick())
+		return
 	match name:
 		"notifications":
 			places.switch_to(&"market")

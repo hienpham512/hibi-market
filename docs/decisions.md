@@ -4638,3 +4638,10 @@ decoration jumped onto another's spot.
   a decoration, adds an extra plot with a crop and moves it. In the market it moves a seeded lantern post. Then it
   saves, reloads, and checks each is there exactly once at its new spot, the crop still on its plot. The old code
   fails it: the plot comes back at its old spot without its crop. The market already saved by uid and passed.
+
+## D343 — Polish-03 #2: the day's extras card, picture left and words right (11 Dec 2026)
+Today's special is a good, so its id went through `Icons.amount`, which draws a good as an item tile with the words
+tucked over its corner, on top of the picture. `GameHud._today_entry` now draws every extra (today's special, the
+fair, the blessing, rush hour) as its picture, then its words beside it, both centred on one line. The good's name
+shows on hover. Checked in English, German, Russian, Japanese and Vietnamese (shots `rush_card_<lang>`, in
+docs/screenshots/polish03).
