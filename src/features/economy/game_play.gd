@@ -1089,13 +1089,73 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- requests -------------------------------------------------------------------------------------------------------
 
+## Polish-01 item 6: these spend, sell or trade: a confirmation first (what goes, what comes, the money after),
+## built from a dry run of the real rule (StateDiff). Item 7: these give rewards: a card lists what was claimed.
+const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"buy_sapling", &"buy_animal", &"expand_pen",
+	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
+	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
+	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
+	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare"]
+const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
+
+
 func ask(action: StringName, payload: Dictionary) -> BackendResult:
+	if CONFIRM_ACTIONS.has(action) and not bool(payload.get("confirmed", false)) and not game.tutorial_active:
+		var pv: Dictionary = StateDiff.dry_run(game, action, payload)
+		if (pv.result as BackendResult).accepted and StateDiff.spends(pv.changes):
+			if not await _confirm(action, pv):
+				return BackendResult.refuse("", &"cancelled")
+	var before: Dictionary = StateDiff.snapshot(game) if REWARD_ACTIONS.has(action) else {}
 	var result: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
 	if not result.accepted:
-		hud.toast(_reason(result.error))
+		if result.error != &"cancelled":
+			hud.toast(_reason(result.error))
 	else:
 		hold_overlays(0.9)  # (its feedback plays first: a card it caused waits)
+		if not before.is_empty():
+			var got: Array = StateDiff.between(before, StateDiff.snapshot(game))
+			if not got.is_empty():
+				_reward_card(got)
 	return result
+
+
+func _confirm(action: StringName, pv: Dictionary) -> bool:
+	var changes: Array = pv.changes
+	var coins_lost: bool = changes.any(func(c: Array) -> bool: return String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
+	var goods_lost: bool = changes.any(func(c: Array) -> bool: return not String(c[0]) in ["coins", "kokorozuke"] and int(c[2]) < 0)
+	var card := TradeCard.new()
+	card.title_text = tr("Trade?") if coins_lost and goods_lost else (tr("Buy?") if coins_lost else tr("Sell?"))
+	card.changes = changes
+	card.coins_after = int(pv.coins_after)
+	card.names = _change_name
+	add_child(card)
+	return await card.decided
+
+
+func _reward_card(got: Array) -> void:
+	var card := TradeCard.new()
+	card.reward = true
+	card.title_text = tr("You received")
+	card.changes = got
+	card.names = _change_name
+	_show_overlay(card, card.decided)
+
+
+func _change_name(kind: String, id: String) -> String:
+	match kind:
+		"item", "seed":
+			var it: ItemData = game.items.get(StringName(id)) as ItemData
+			return (tr(it.display_name) if it != null else id) + (" " + tr("seeds") if kind == "seed" else "")
+		"sapling":
+			var t: TreeData = game.tree_types.get(StringName(id)) as TreeData
+			return tr(t.display_name) if t != null else id
+		"farm_item":
+			var f: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+			return tr(f.display_name) if f != null else id
+		"piece":
+			var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+			return tr(d.display_name) if d != null else id
+	return id
 
 
 var _hold_until: int = 0
@@ -4430,7 +4490,7 @@ func _store_seeds(w: CatalogWindow) -> void:
 
 
 func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
-	var r: BackendResult = await ask(&"buy_seeds", {"crop": String(crop.id), "count": SEED_PACK * maxi(1, packets)})
+	var r: BackendResult = await ask(&"buy_seeds", {"crop": String(crop.id), "count": SEED_PACK * maxi(1, packets), "confirmed": true})  # (its buy window showed it all)
 	if not r.accepted:
 		return
 	_sound(&"coin")
@@ -4455,7 +4515,7 @@ func _store_items(w: CatalogWindow) -> void:
 
 
 func _buy_item(f: FarmItemData, n: int = 3) -> void:
-	var r: BackendResult = await ask(&"buy_farm_item", {"item": String(f.id), "count": maxi(1, n)})
+	var r: BackendResult = await ask(&"buy_farm_item", {"item": String(f.id), "count": maxi(1, n), "confirmed": true})  # (its buy window showed it all)
 	if not r.accepted:
 		return
 	_sound(&"coin")
@@ -4879,7 +4939,7 @@ func _store_trees(w: CatalogWindow) -> void:
 ## D188: several saplings, one request each (the server decides each).
 func _buy_saplings(t: TreeData, n: int) -> void:
 	for i: int in maxi(1, n):
-		var r: BackendResult = await ask(&"buy_sapling", {"tree": String(t.id)})
+		var r: BackendResult = await ask(&"buy_sapling", {"tree": String(t.id), "confirmed": true})  # (its buy window showed it all)
 		if not r.accepted:
 			break
 	_sound(&"coin")
@@ -5875,6 +5935,10 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"confirm":
+			places.switch_to(&"farm")
+			game.add_item(&"daikon", 6)
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: ask(&"sell_goods", {"item": "daikon", "count": 4}))
 		"farm_store":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farm_store")

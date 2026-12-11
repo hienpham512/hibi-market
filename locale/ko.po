@@ -699,6 +699,9 @@ msgstr "이 땅 사기"
 msgid "Buy this land first."
 msgstr "먼저 이 땅을 사세요."
 
+msgid "Buy?"
+msgstr "살까요?"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "사면 씨앗을 손에 들어요: 빈 밭 위로 움직여 심어요."
 
@@ -920,6 +923,9 @@ msgstr "준비 중"
 
 msgid "Common"
 msgstr "일반"
+
+msgid "Confirm"
+msgstr "확인"
 
 msgid "Continue"
 msgstr "이어하기"
@@ -2310,6 +2316,9 @@ msgstr "모찌"
 msgid "Momo"
 msgstr "모모"
 
+msgid "Money after"
+msgstr "남는 돈"
+
 msgid "Moon"
 msgstr "달"
 
@@ -3228,6 +3237,9 @@ msgstr "물건 300개 팔기"
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
 
+msgid "Sell?"
+msgstr "팔까요?"
+
 msgid "Sellers"
 msgstr "판매원"
 
@@ -4047,6 +4059,9 @@ msgstr "마을 건설가"
 msgid "Townhouse"
 msgstr "마치야"
 
+msgid "Trade?"
+msgstr "교환할까요?"
+
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
 
@@ -4326,6 +4341,9 @@ msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가�
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "%s님의 %s을(를) 주웠어요. 번소에 돌려주세요."
 
+msgid "You received"
+msgstr "받은 것"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "제가 좋아하는 걸 기억해 줬네요! 고마워요, 오늘 하루가 즐거워졌어요."
 
@@ -4427,6 +4445,9 @@ msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
+
+msgid "seeds"
+msgstr "씨앗"
 
 msgid "sells your %s"
 msgstr "당신의 %s을(를) 팔아요"

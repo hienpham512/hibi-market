@@ -699,6 +699,9 @@ msgstr "Mua mảnh đất này"
 msgid "Buy this land first."
 msgstr "Hãy mua mảnh đất này trước."
 
+msgid "Buy?"
+msgstr "Mua chứ?"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
 
@@ -920,6 +923,9 @@ msgstr "Sắp có"
 
 msgid "Common"
 msgstr "Thường"
+
+msgid "Confirm"
+msgstr "Xác nhận"
 
 msgid "Continue"
 msgstr "Tiếp tục"
@@ -2310,6 +2316,9 @@ msgstr "Bánh mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "Money after"
+msgstr "Tiền còn lại"
+
 msgid "Moon"
 msgstr "Trăng"
 
@@ -3228,6 +3237,9 @@ msgstr "Bán 300 món"
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
 
+msgid "Sell?"
+msgstr "Bán chứ?"
+
 msgid "Sellers"
 msgstr "Người bán"
 
@@ -4047,6 +4059,9 @@ msgstr "Người xây thị trấn"
 msgid "Townhouse"
 msgstr "Nhà machiya"
 
+msgid "Trade?"
+msgstr "Trao đổi chứ?"
+
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
 
@@ -4326,6 +4341,9 @@ msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "Bạn nhặt được đồ của %s: %s. Hãy mang đến trạm canh."
 
+msgid "You received"
+msgstr "Bạn nhận được"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Bạn nhớ món tôi thích! Cảm ơn nhé, hôm nay vui hẳn."
 
@@ -4427,6 +4445,9 @@ msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
+
+msgid "seeds"
+msgstr "(hạt giống)"
 
 msgid "sells your %s"
 msgstr "bán %s của bạn"

@@ -699,6 +699,9 @@ msgstr "Compra questo terreno"
 msgid "Buy this land first."
 msgstr "Compra prima questo terreno."
 
+msgid "Buy?"
+msgstr "Comprare?"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Comprando, i semi vanno in mano: passa sui campi vuoti."
 
@@ -920,6 +923,9 @@ msgstr "Prossimamente"
 
 msgid "Common"
 msgstr "Comune"
+
+msgid "Confirm"
+msgstr "Conferma"
 
 msgid "Continue"
 msgstr "Continua"
@@ -2310,6 +2316,9 @@ msgstr "Mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "Money after"
+msgstr "Denaro dopo"
+
 msgid "Moon"
 msgstr "Luna"
 
@@ -3228,6 +3237,9 @@ msgstr "Vendi 300 merci"
 msgid "Sell 5 goods to customers"
 msgstr "Vendi 5 merci ai clienti"
 
+msgid "Sell?"
+msgstr "Vendere?"
+
 msgid "Sellers"
 msgstr "Venditori"
 
@@ -4047,6 +4059,9 @@ msgstr "Costruttore del paese"
 msgid "Townhouse"
 msgstr "Casa di città"
 
+msgid "Trade?"
+msgstr "Scambiare?"
+
 msgid "Travellers' days (ferry)"
 msgstr "Giorni dei viaggiatori (traghetto)"
 
@@ -4326,6 +4341,9 @@ msgstr "Ti serve l'attrezzo giusto: salta fuori di tanto in tanto coltivando e v
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "Hai raccolto: %s, %s. Riportalo al posto di guardia."
 
+msgid "You received"
+msgstr "Hai ricevuto"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Ti sei ricordato di cosa mi piace! Grazie, mi hai rallegrato la giornata."
 
@@ -4427,6 +4445,9 @@ msgstr "salpa tra %s"
 
 msgid "make it at the feed mill."
 msgstr "preparalo al mulino del mangime."
+
+msgid "seeds"
+msgstr "(semi)"
 
 msgid "sells your %s"
 msgstr "vende i tuoi %s"

@@ -699,6 +699,9 @@ msgstr "この土地を買う"
 msgid "Buy this land first."
 msgstr "まずこの土地を買いましょう。"
 
+msgid "Buy?"
+msgstr "買いますか？"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "買うと種が手に：空いた畑の上を動かして植えます。"
 
@@ -920,6 +923,9 @@ msgstr "準備中"
 
 msgid "Common"
 msgstr "並"
+
+msgid "Confirm"
+msgstr "決定"
 
 msgid "Continue"
 msgstr "つづきから"
@@ -2310,6 +2316,9 @@ msgstr "餅"
 msgid "Momo"
 msgstr "桃"
 
+msgid "Money after"
+msgstr "残りのお金"
+
 msgid "Moon"
 msgstr "月"
 
@@ -3228,6 +3237,9 @@ msgstr "品物を300個売る"
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
 
+msgid "Sell?"
+msgstr "売りますか？"
+
 msgid "Sellers"
 msgstr "売り子"
 
@@ -4047,6 +4059,9 @@ msgstr "町づくりの名人"
 msgid "Townhouse"
 msgstr "町家"
 
+msgid "Trade?"
+msgstr "交換しますか？"
+
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
 
@@ -4326,6 +4341,9 @@ msgstr "合う道具が必要です。畑仕事や商いの中で時々見つか
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "%sの%sを拾いました。番所に届けましょう。"
 
+msgid "You received"
+msgstr "受け取ったもの"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "好きなもの、覚えててくれたのね！ありがとう、うれしい一日になったわ。"
 
@@ -4427,6 +4445,9 @@ msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
+
+msgid "seeds"
+msgstr "の種"
 
 msgid "sells your %s"
 msgstr "あなたの%sを売ります"

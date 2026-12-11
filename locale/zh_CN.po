@@ -699,6 +699,9 @@ msgstr "买下这块地"
 msgid "Buy this land first."
 msgstr "请先买下这块地。"
 
+msgid "Buy?"
+msgstr "要购买吗？"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "买下后种子在手上：在空地上移动即可播种。"
 
@@ -920,6 +923,9 @@ msgstr "敬请期待"
 
 msgid "Common"
 msgstr "普通"
+
+msgid "Confirm"
+msgstr "确认"
 
 msgid "Continue"
 msgstr "继续"
@@ -2310,6 +2316,9 @@ msgstr "麻糬"
 msgid "Momo"
 msgstr "桃"
 
+msgid "Money after"
+msgstr "剩余的钱"
+
 msgid "Moon"
 msgstr "月亮"
 
@@ -3228,6 +3237,9 @@ msgstr "卖出 300 件商品"
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
 
+msgid "Sell?"
+msgstr "要出售吗？"
+
 msgid "Sellers"
 msgstr "店员"
 
@@ -4047,6 +4059,9 @@ msgstr "城镇建设者"
 msgid "Townhouse"
 msgstr "町屋"
 
+msgid "Trade?"
+msgstr "要交换吗？"
+
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
 
@@ -4326,6 +4341,9 @@ msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "你捡到了%s的%s。把它送到番所吧。"
 
+msgid "You received"
+msgstr "你获得了"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "你记得我喜欢什么！谢谢，今天真开心。"
 
@@ -4427,6 +4445,9 @@ msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
+
+msgid "seeds"
+msgstr "种子"
 
 msgid "sells your %s"
 msgstr "出售你的%s"

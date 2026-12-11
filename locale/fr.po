@@ -699,6 +699,9 @@ msgstr "Acheter ce terrain"
 msgid "Buy this land first."
 msgstr "Achetez d'abord ce terrain."
 
+msgid "Buy?"
+msgstr "Acheter ?"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Acheter met les graines en main : passez sur les parcelles vides."
 
@@ -920,6 +923,9 @@ msgstr "Bientôt"
 
 msgid "Common"
 msgstr "Commun"
+
+msgid "Confirm"
+msgstr "Confirmer"
 
 msgid "Continue"
 msgstr "Continuer"
@@ -2310,6 +2316,9 @@ msgstr "Mochi"
 msgid "Momo"
 msgstr "Momo"
 
+msgid "Money after"
+msgstr "Argent restant"
+
 msgid "Moon"
 msgstr "Lune"
 
@@ -3228,6 +3237,9 @@ msgstr "Vendre 300 articles"
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
 
+msgid "Sell?"
+msgstr "Vendre ?"
+
 msgid "Sellers"
 msgstr "Vendeurs"
 
@@ -4047,6 +4059,9 @@ msgstr "Bâtisseur de bourg"
 msgid "Townhouse"
 msgstr "Maison de ville"
 
+msgid "Trade?"
+msgstr "Échanger ?"
+
 msgid "Travellers' days (ferry)"
 msgstr "Les jours de voyageurs (bac)"
 
@@ -4326,6 +4341,9 @@ msgstr "Il vous faut le bon outil : on en trouve de temps en temps en cultivant 
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "Vous avez ramassé : %s, %s. Rapportez-le au poste de garde."
 
+msgid "You received"
+msgstr "Vous avez reçu"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Vous vous êtes souvenu de ce que j'aime ! Merci, vous avez illuminé ma journée."
 
@@ -4427,6 +4445,9 @@ msgstr "part dans %s"
 
 msgid "make it at the feed mill."
 msgstr "fabriquez-en au moulin à fourrage."
+
+msgid "seeds"
+msgstr "(graines)"
 
 msgid "sells your %s"
 msgstr "vend vos %s"

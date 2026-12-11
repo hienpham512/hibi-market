@@ -3960,3 +3960,15 @@ thing never blocks itself, a footprint follows its move. Item 39 adds the allowe
   strings that wrote currency words beside numbers now use the marks. Tests: no translation has a currency word
   beside a number; amounts become pictures, picture first; the font holds both. (Words in explanations, "earn
   coins", stay.)
+
+## D280 — Polish-01 items 6–7: a confirmation before every purchase, sale and trade; a reward card (11 Dec 2026)
+- **6:** before any action that spends, sells or trades (seeds, farm items, saplings, animals, pens, upgrades of places,
+  factories and the storehouse, building, land, paddies, plots, farm areas, decorations, pieces, selling goods, filling
+  and delivering orders, wishes, fish, furniture, staff, rent, waters, clearing, herbal deliveries, ships' trade), a
+  card shows what goes and what comes, with pictures, and the money after; Confirm or Cancel (✕, Esc). Nothing is
+  priced by hand: the real rule runs first on a copy of the game (`StateDiff.dry_run`, nothing kept), so the card is
+  always exactly what will happen, and only actions that give something away ask. Hibi Town-style buy windows (seeds,
+  farm items, saplings), which already show quantity and price, count as the confirmation. None during the tutorial.
+- **7:** after a claim (goals, the daily gift, Book rewards, fair prizes, returning lost things) a card lists everything
+  it gave (`StateDiff.between` before and after).
+- Smoke: no errors, median 9.1 ms.

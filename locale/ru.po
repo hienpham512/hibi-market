@@ -699,6 +699,9 @@ msgstr "Купить эту землю"
 msgid "Buy this land first."
 msgstr "Сначала купите эту землю."
 
+msgid "Buy?"
+msgstr "Купить?"
+
 msgid "Buying puts the seeds in hand: move over empty plots to plant."
 msgstr "Купленные семена в руке: ведите над пустыми грядками."
 
@@ -920,6 +923,9 @@ msgstr "Скоро"
 
 msgid "Common"
 msgstr "Обычный"
+
+msgid "Confirm"
+msgstr "Подтвердить"
 
 msgid "Continue"
 msgstr "Продолжить"
@@ -2310,6 +2316,9 @@ msgstr "Моти"
 msgid "Momo"
 msgstr "Момо"
 
+msgid "Money after"
+msgstr "Останется денег"
+
 msgid "Moon"
 msgstr "Луна"
 
@@ -3228,6 +3237,9 @@ msgstr "Продайте 300 товаров"
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
 
+msgid "Sell?"
+msgstr "Продать?"
+
 msgid "Sellers"
 msgstr "Продавцы"
 
@@ -4047,6 +4059,9 @@ msgstr "Градостроитель"
 msgid "Townhouse"
 msgstr "Городской дом"
 
+msgid "Trade?"
+msgstr "Обменять?"
+
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
 
@@ -4326,6 +4341,9 @@ msgstr "Нужен подходящий инструмент: он иногда 
 msgid "You picked up %s's %s. Return it at the guard post."
 msgstr "Вы подобрали: %s — %s. Отнесите на сторожевой пост."
 
+msgid "You received"
+msgstr "Вы получили"
+
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Вы запомнили, что я люблю! Спасибо, вы сделали мой день."
 
@@ -4427,6 +4445,9 @@ msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
+
+msgid "seeds"
+msgstr "(семена)"
 
 msgid "sells your %s"
 msgstr "продаёт ваши %s"
