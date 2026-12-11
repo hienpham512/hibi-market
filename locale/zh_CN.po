@@ -267,6 +267,9 @@ msgstr "新田地，可放在农场任意处"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新稻田，可放在农场任意处"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "新季节：%d 个订单已换成现在能做的。"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "小镇氛围越好，他们来得越快。"
 
@@ -2858,6 +2861,9 @@ msgstr "即将到期的订单"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
+
+msgid "Out of season ×1.5"
+msgstr "非当季 ×1.5"
 
 msgid "Out of stock"
 msgstr "缺货"

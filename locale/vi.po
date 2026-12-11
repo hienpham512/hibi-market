@@ -267,6 +267,9 @@ msgstr "Một luống mới, đặt ở đâu trong trang trại cũng được"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Một ruộng lúa mới, đặt ở đâu trong trang trại cũng được"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "Mùa mới: đã đổi %d đơn sang món làm được bây giờ."
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Thị trấn đẹp hơn (bầu không khí) sẽ thu hút họ sớm hơn."
 
@@ -2858,6 +2861,9 @@ msgstr "Đơn sắp hết hạn"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Hết hạt %s: cửa hàng của Tama còn."
+
+msgid "Out of season ×1.5"
+msgstr "Trái mùa ×1,5"
 
 msgid "Out of stock"
 msgstr "Hết hàng"

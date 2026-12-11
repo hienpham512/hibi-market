@@ -267,6 +267,9 @@ msgstr "Un nuovo campo, ovunque nella fattoria"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Una nuova risaia, ovunque nella fattoria"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "Nuova stagione: %d ordini sostituiti con altri che puoi fare ora."
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Una città più bella (atmosfera) li attira prima."
 
@@ -2858,6 +2861,9 @@ msgstr "Ordini in scadenza"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Semi di %s finiti: il negozio di Tama ne ha."
+
+msgid "Out of season ×1.5"
+msgstr "Fuori stagione ×1,5"
 
 msgid "Out of stock"
 msgstr "Esaurito"

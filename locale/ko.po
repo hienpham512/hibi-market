@@ -267,6 +267,9 @@ msgstr "새 밭, 농장 어디에나"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "새 논, 농장 어디에나"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "새 계절: 주문 %d건을 지금 만들 수 있는 것으로 바꿨어요."
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "마을 분위기가 좋을수록 더 빨리 와요."
 
@@ -2858,6 +2861,9 @@ msgstr "곧 끝나는 주문"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
+
+msgid "Out of season ×1.5"
+msgstr "제철 아님 ×1.5"
 
 msgid "Out of stock"
 msgstr "품절"

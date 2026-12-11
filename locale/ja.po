@@ -267,6 +267,9 @@ msgstr "新しい畑を農場のどこにでも"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新しい田んぼを農場のどこにでも"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "新しい季節：注文%d件を今作れるものに替えました。"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
 
@@ -2858,6 +2861,9 @@ msgstr "期限が近い注文"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%sの種がなくなりました。たまの店にあります。"
+
+msgid "Out of season ×1.5"
+msgstr "季節外れ ×1.5"
 
 msgid "Out of stock"
 msgstr "売り切れ"

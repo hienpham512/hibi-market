@@ -267,6 +267,9 @@ msgstr "Новая грядка в любом месте фермы"
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Новое рисовое поле в любом месте фермы"
 
+msgid "A new season: %d orders swapped for ones you can make now."
+msgstr "Новый сезон: %d заказов заменены на выполнимые сейчас."
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Чем уютнее город (атмосфера), тем быстрее они приходят."
 
@@ -2858,6 +2861,9 @@ msgstr "Истекающие заказы"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
+
+msgid "Out of season ×1.5"
+msgstr "Не по сезону ×1,5"
 
 msgid "Out of stock"
 msgstr "Распродано"

@@ -4237,3 +4237,16 @@ by the factory's slots, #36 a sengoku-bune, #39 hot/cold/wind effects as suggest
 owner says otherwise. #44: a reward card no longer waits in the card queue (another open card, the action's hold, the
 0.2 s pause): it opens the moment the claim is accepted, on its own layer above every other card (`REWARD_LAYER` 60).
 Still only after acceptance (rule 7). Test: with another card open and a hold set, the card is there at once, on top.
+
+## D305 — Polish-02 #40: orders follow the season (11 Dec 2026)
+- `OrderRules.in_season`: a good is in season if its own season (crops, seasonal fish or fruit) is now and, for a made
+  good, every ingredient of one of its recipes is, all the way down the chain. `orderable` = makeable now and in
+  season. Customers' orders, the order board (now `OrderRules.make_board_order`, testable), ship crates, residents'
+  wishes, today's special and the herbal requests all use it.
+- Exception: a good out of season but in the storehouse may be asked for (never more than is stored), marked "Out of
+  season ×1.5" and paid 1.5× (`OFF_SEASON_PAY`).
+- When the season turns (`GameState.order_season`), every open ask that became impossible (board orders, taken
+  orders, customers' offers, wishes) is dropped and refilled, with no penalty and a small notice.
+- Tasks (#11–12) and ship/export orders (#34) will use the same rule when they are built.
+- Tests: 40 board orders in each season are all makeable then; watermelon and a dish made from it are out of season
+  in winter; in stock they may be asked for, marked, up to what is stored.

@@ -364,34 +364,46 @@ func _claim(g: GoalData) -> void:
 
 # --- the merchant boat's orders ---------------------------------------------------------------------------------------
 
+## Polish-02 #40: when the season turns, every open ask that became impossible (the board's orders, customers'
+## offers, taken orders, residents' wishes) is swapped for a new one, with no penalty and a small notice.
+func _season_swap() -> void:
+	var season: String = Weather.season_of(game.now())
+	if game.order_season == season:
+		return
+	var first: bool = game.order_season.is_empty()
+	game.order_season = season
+	if first:
+		return
+	var swapped: int = 0
+	for list: Array in [game.orders, game.taken]:
+		for i: int in range(list.size() - 1, -1, -1):
+			if not OrderRules.still_doable(game, (list[i] as Dictionary).items):
+				list.remove_at(i)
+				swapped += 1
+	for who: Variant in game.offers.keys():
+		if not OrderRules.still_doable(game, (game.offers[who] as Dictionary).items):
+			game.offers.erase(who)
+			swapped += 1
+	for who: Variant in game.requests.keys():
+		var rq: Dictionary = game.requests[who]
+		if not OrderRules.still_doable(game, {String(rq.item): int(rq.count)}):
+			game.requests.erase(who)
+			swapped += 1
+	if swapped > 0:
+		game.next_order_at = 0
+		hud.toast(tr("A new season: %d orders swapped for ones you can make now.") % swapped)
+		game.notify()
+
+
 func _refill_orders() -> void:
 	if game.orders.size() >= 3 or game.now() < game.next_order_at:
 		return
-	var pool: Array[ItemData] = []
-	for item: ItemData in game.items.values():
-		if OrderRules.can_make(game, item):  # (what the player can make now: no fruit without its tree, no materials)
-			pool.append(item)
-	if pool.is_empty():
-		return
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	var items: Dictionary = {}
-	var value: int = 0
-	for i: int in rng.randi_range(1, mini(3, 1 + game.level / 2)):
-		var item: ItemData = pool[rng.randi() % pool.size()]
-		var n: int = rng.randi_range(2, 4 + game.level) if item.kind == ItemData.Kind.CROP else rng.randi_range(1, 2 + game.level / 2)
-		items[String(item.id)] = int(items.get(String(item.id), 0)) + n
-		value += item.price * n
-	var ship: bool = game.waters_open.has("sea") and rng.randf() < 0.4  # (the merchant ship's crates, once the sea is open: D92)
-	if ship:
-		for i: int in 2:
-			var extra: ItemData = pool[rng.randi() % pool.size()]
-			var k: int = rng.randi_range(2, 4)
-			items[String(extra.id)] = int(items.get(String(extra.id), 0)) + k
-			value += extra.price * k
-	game.orders.append({"id": "o%d" % rng.randi(), "items": items, "coins": int(value * (2.2 if ship else 1.6)) + 10,
-		"xp": maxi(5, value / (2 if ship else 4)), "fox": rng.randi_range(3, 6) if ship else (rng.randi_range(1, 3) if rng.randf() < 0.35 else 0),
-		"ship": ship})
+	var order: Dictionary = OrderRules.make_board_order(game, rng)  # (#40: in season; out of season only from stock)
+	if order.is_empty():
+		return
+	game.orders.append(order)
 	game.next_order_at = game.now() + 20
 	game.notify()
 
@@ -447,7 +459,7 @@ func _refill_requests() -> void:
 			profile = pr
 	var pool: Array[ItemData] = []
 	for item: ItemData in game.items.values():
-		var unlocked: bool = OrderRules.can_make(game, item)
+		var unlocked: bool = OrderRules.orderable(game, item)  # (#40: in season)
 		var loved: bool = profile == null or profile.favourite_goods.is_empty() or profile.favourite_goods.has(String(item.store))
 		if unlocked and loved:
 			pool.append(item)
@@ -590,6 +602,8 @@ func open_orders() -> void:
 			row.add_theme_constant_override(&"separation", 10)
 			if bool(order.get("ship", false)):  # (a crate for the merchant ship: bigger, pays more, D92)
 				row.add_child(UiStyle.label(tr("Ship crate"), 9, Color("ffd27a")))
+			if not (order.get("off_season", []) as Array).is_empty():  # (#40: from the storehouse, out of season: pays more)
+				row.add_child(UiStyle.label(tr("Out of season ×1.5"), 9, Color("9fd3ff")))
 			for item: Variant in order.items:
 				var n: int = game.count(StringName(item))
 				var need: int = int(order.items[item])
@@ -3267,6 +3281,7 @@ func _process(delta: float) -> void:
 		_check_day()
 		_extras_tick()
 		_staff_work()
+		_season_swap()
 		_refill_orders()
 		_helpers_restock()
 		_move_in()

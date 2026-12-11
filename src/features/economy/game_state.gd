@@ -44,6 +44,7 @@ var herbal: Dictionary = {}
 var guides_seen: Array = []
 var stall_seats: Dictionary = {}
 var land_v2: bool = true
+var order_season: String = ""
 var kokorozuke: int:
 	get:
 		return fox
@@ -412,6 +413,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"guides_seen": [],      # first-time guides already shown (D267)
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
+	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 }
 
 

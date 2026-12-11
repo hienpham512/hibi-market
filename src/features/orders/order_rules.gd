@@ -53,6 +53,102 @@ static func families_built(game: GameState) -> Array[String]:
 	return out
 
 
+## Polish-02 #40: can the good be made this season? Its own season (a crop, a seasonal fish or fruit) and, for a made
+## good, every ingredient of some recipe for it, all the way down. Goods with no season are always in season.
+static func in_season(game: GameState, item: ItemData, depth: int = 0) -> bool:
+	if item == null:
+		return false
+	var now_season: String = Weather.season_of(game.now()).to_lower()
+	if item.season != &"" and String(item.season) != now_season:
+		return false
+	if depth > 6:
+		return true
+	var made_by_recipe: bool = false
+	for recipe: RecipeData in game.recipes.values():
+		if recipe.output != item.id:
+			continue
+		made_by_recipe = true
+		var ok: bool = true
+		for id: Variant in recipe.inputs:
+			if not in_season(game, game.items.get(StringName(String(id))) as ItemData, depth + 1):
+				ok = false
+				break
+		if ok:
+			return true
+	return not made_by_recipe
+
+
+## #40: may an order, a wish, a task or a ship ask for this good now? Makeable now and in season; or out of season
+## but already in the storehouse (then it is marked and pays more: OFF_SEASON_PAY).
+const OFF_SEASON_PAY: float = 1.5
+
+
+static func orderable(game: GameState, item: ItemData) -> bool:
+	return can_make(game, item) and in_season(game, item)
+
+
+static func orderable_or_stocked(game: GameState, item: ItemData) -> bool:
+	return orderable(game, item) or (item != null and not in_season(game, item) and game.count(item.id) > 0)
+
+
+## The goods of an order (its items dictionary) that are out of season now.
+static func off_season(game: GameState, items: Dictionary) -> Array:
+	var out: Array = []
+	for id: Variant in items:
+		var item: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if item != null and not in_season(game, item):
+			out.append(String(id))
+	return out
+
+
+## Whether an open order still makes sense this season (every line orderable, or an out-of-season line covered by
+## the storehouse).
+static func still_doable(game: GameState, items: Dictionary) -> bool:
+	for id: Variant in items:
+		var item: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if item == null:
+			return false
+		if not orderable(game, item) and not (not in_season(game, item) and game.count(item.id) >= int(items[id])):
+			return false
+	return true
+
+
+## The farm's order board (moved here from GamePlay so it can be tested): 1–3 lines of goods the player can make now,
+## in season; a ship's order (once the sea is open) brings two more lines. Out-of-season stock may be asked for, marked
+## and paid OFF_SEASON_PAY.
+static func make_board_order(game: GameState, rng: RandomNumberGenerator) -> Dictionary:
+	var pool: Array[ItemData] = []
+	for item: ItemData in game.items.values():
+		if orderable_or_stocked(game, item):
+			pool.append(item)
+	if pool.is_empty():
+		return {}
+	pool.sort_custom(func(a: ItemData, b: ItemData) -> bool: return String(a.id) < String(b.id))
+	var items: Dictionary = {}
+	var value: int = 0
+	for i: int in rng.randi_range(1, mini(3, 1 + game.level / 2)):
+		var item: ItemData = pool[rng.randi() % pool.size()]
+		var n: int = rng.randi_range(2, 4 + game.level) if item.kind == ItemData.Kind.CROP else rng.randi_range(1, 2 + game.level / 2)
+		if not in_season(game, item):
+			n = mini(n, game.count(item.id))  # (out of season: no more than the storehouse holds)
+		items[String(item.id)] = int(items.get(String(item.id), 0)) + n
+		value += item.price * n
+	var ship: bool = game.waters_open.has("sea") and rng.randf() < 0.4  # (the merchant ship's crates, once the sea is open: D92)
+	if ship:
+		for i: int in 2:
+			var extra: ItemData = pool[rng.randi() % pool.size()]
+			if not in_season(game, extra):
+				continue
+			var k: int = rng.randi_range(2, 4)
+			items[String(extra.id)] = int(items.get(String(extra.id), 0)) + k
+			value += extra.price * k
+	var off: Array = off_season(game, items)
+	var pay: float = (2.2 if ship else 1.6) * (OFF_SEASON_PAY if not off.is_empty() else 1.0)
+	return {"id": "o%d" % rng.randi(), "items": items, "coins": int(value * pay) + 10, "xp": maxi(5, value / (2 if ship else 4)),
+		"fox": rng.randi_range(3, 6) if ship else (rng.randi_range(1, 3) if rng.randf() < 0.35 else 0), "ship": ship,
+		"off_season": off}
+
+
 ## Is the good one the player can make at their level (a crop unlocked, or a recipe for it unlocked)?
 static func can_make(game: GameState, item: ItemData) -> bool:
 	if item.kind == ItemData.Kind.MATERIAL:
@@ -104,7 +200,7 @@ static func goods_pool(game: GameState) -> Array[ItemData]:
 	var families: Array[String] = families_built(game)
 	var out: Array[ItemData] = []
 	for item: ItemData in game.items.values():
-		if families.has(String(item.store)) and can_make(game, item):
+		if families.has(String(item.store)) and orderable_or_stocked(game, item):  # (#40: in season, or in stock)
 			out.append(item)
 	out.sort_custom(func(a: ItemData, b: ItemData) -> bool: return String(a.id) < String(b.id))
 	return out
@@ -141,7 +237,19 @@ static func make(game: GameState, profile: CustomerProfile, rng: RandomNumberGen
 	while items.size() < lines and not choices.is_empty():
 		var item: ItemData = choices.pop_at(rng.randi() % choices.size())
 		items[String(item.id)] = amount_for(item, rng)
-	return priced(game, profile, items, rng.randf_range(tier.order_seconds.x, tier.order_seconds.y))
+	for id: Variant in items.keys():  # (#40: an out-of-season good only up to what the storehouse holds)
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		if it != null and not in_season(game, it):
+			items[id] = mini(int(items[id]), game.count(it.id))
+			if int(items[id]) <= 0:
+				items.erase(id)
+	if items.is_empty():
+		return {}
+	var order: Dictionary = priced(game, profile, items, rng.randf_range(tier.order_seconds.x, tier.order_seconds.y))
+	order["off_season"] = off_season(game, items)
+	if not (order.off_season as Array).is_empty():
+		order.coins = int(round(int(order.coins) * OFF_SEASON_PAY))
+	return order
 
 
 ## An order's reward for these goods and time (the tutorial uses it for its fixed orders).
