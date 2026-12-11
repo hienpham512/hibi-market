@@ -108,30 +108,17 @@ func _ground(p: PlaceBase, at: Vector3) -> float:
 	return maxf(p.terrain.height(at.x, at.z), 0.0) if p.terrain.flatness(at.x, at.z) < 0.99 else 0.0
 
 
-## Room to set it down: on dry land, not on top of another thing.
+## Room to set it down: on dry land, and its footprint over nothing else's (polish-01 item 21: footprints, not
+## distances; a path tile is floor and may go under or round anything).
 func _room(p: PlaceBase, at: Vector3) -> bool:
 	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL + 0.3:
 		return false
-	var big: bool = held.type == "building" or (held.type == "new" and String(held.entry.kind) == "stall")
 	var tile: bool = held.type == "new" and String(held.entry.get("id", "")).begins_with("tile_")
-	var flat := Vector2(at.x, at.z)
-	for slot: BuildingSlot in p.layout.buildings:
-		var n: Node3D = p.building_nodes.get(slot.id) as Node3D
-		if n == null or n == held.node:
-			continue
-		if flat.distance_to(Vector2(n.position.x, n.position.z)) < (ROOM_BUILDING if big else ROOM_BUILDING * 0.75):
-			return false
 	if tile:
 		return true
-	for i: int in p.layout.pieces.size():
-		var n: Node3D = p.piece_nodes[i] if i < p.piece_nodes.size() else null
-		if n == null or n == held.node or p.layout.pieces[i].removed:
-			continue
-		if String(p.layout.pieces[i].model.resource_path).get_file().begins_with("tile_"):
-			continue
-		if flat.distance_to(Vector2(n.position.x, n.position.z)) < (ROOM_BUILDING * 0.75 if big else ROOM_PIECE):
-			return false
-	return true
+	var node: Node3D = held.node
+	node.remove_meta(&"foot_key")  # (it moves every frame: measured where it is now)
+	return Overlap.has_room(p, Overlap.footprint(node), [node])
 
 
 func _show_ring(p: PlaceBase, at: Vector3) -> void:

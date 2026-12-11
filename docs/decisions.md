@@ -3912,3 +3912,13 @@ on exit (the Mac ran out of memory on 11 Dec).
 - 4 open, then four blocks of two to buy (`PADDY_BLOCKS`: 300 at Lv3, 800 at Lv6, 1,500 at Lv8, 2,400 at Lv10, first
   guesses) up to 12 in fixed places: a third column west of the first two (x 2.25), appended at the layout's end so
   saved paddies keep their indices (the east side is the stream). After 12, paddies are placed anywhere (D252).
+
+## D276 — Polish-01 item 21: nothing is placed over anything else (11 Dec 2026)
+One footprint check for the farm's placing (`Overlap`): a thing's footprint is its own model's outline near the
+ground (meshes below 1.2 m, flattened; floor parts such as contact shades, yards, glows and path tiles don't count),
+measured once and kept until it moves. Farm build mode (moving or placing a decoration or a building), new plots,
+paddies and ponds past the fence (turned with their rotation), and trees planted on free ground are refused where
+their footprint overlaps a building, a piece, a plot, a paddy or a tree; touching is fine, so small things can stand
+right against a wall. (Replaces the centre-to-centre distances, which let wide things overlap and kept small ones too
+far apart.) The market's grid already refused taken cells. Tests: overlap refused, touching and floor allowed, the moved
+thing never blocks itself, a footprint follows its move. Item 39 adds the allowed "sits on" exceptions to this check.

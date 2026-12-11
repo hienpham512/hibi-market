@@ -4649,14 +4649,8 @@ func free_tree_at(point: Vector3) -> String:
 func free_ground(p: PlaceBase, point: Vector3) -> StringName:
 	if p.terrain != null and p.terrain.height(point.x, point.z) < -0.25:
 		return &"not_here"
-	for slot: BuildingSlot in p.layout.buildings:
-		if Vector2(slot.position.x - point.x, slot.position.z - point.z).length() < 3.8:
-			return &"not_here"
-	for piece: PlacePiece in p.layout.pieces:
-		var reach: float = 2.6 if piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD, PlacePiece.Kind.WHEEL] \
-			else (1.6 if piece.kind == PlacePiece.Kind.TREE else 1.0)
-		if Vector2(piece.position.x - point.x, piece.position.z - point.z).length() < reach:
-			return &"not_here"
+	if not Overlap.has_room(p, Rect2(point.x - 0.7, point.z - 0.7, 1.4, 1.4)):  # (polish-01 item 21: the trunk's ground)
+		return &"not_here"
 	var pts: PackedVector2Array = p.layout.walk_points
 	var links: PackedInt32Array = p.layout.walk_links
 	for i: int in range(0, links.size() - 1, 2):
@@ -6050,9 +6044,11 @@ func _place_extra_plot(p: FarmBase, point: Vector3) -> void:
 	var paddy: bool = kind == "paddy"
 	var at := Vector2(point.x, point.z)
 	var clear: bool = not p.crosses_water(at + Vector2(-1, -1), at + Vector2(1, 1)) and not p.crosses_water(at + Vector2(-1, 1), at + Vector2(1, -1))
-	if clear:
-		var hit: Dictionary = p.pick_at(point, true, 1.6)
-		clear = hit.is_empty() and free_tree_at(point).is_empty()
+	if clear:  # (polish-01 item 21: its own footprint over nothing else's)
+		var half: Vector2 = (Vector2(2.6, 1.7) if paddy else (Vector2(2.0, 2.0) if kind == "pond" else Vector2(1.34, 1.34))) / 2.0
+		var turn: float = deg_to_rad(_plot_turn)
+		var ext := Vector2(absf(cos(turn)) * half.x + absf(sin(turn)) * half.y, absf(sin(turn)) * half.x + absf(cos(turn)) * half.y)
+		clear = Overlap.has_room(p, Rect2(at - ext, ext * 2.0))
 	if not clear:
 		hud.toast(tr("Not there: choose free grass, away from water and buildings."))
 		return
