@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_f")
 id = &"bamboo_stand"
-display_name = "Bamboo stand"
+display_name = "Bamboo grove"
 group = &"bamboo"
-tool = &"cleaning_tool"
+tool = &"tool_saw"
 item = &"bamboo"
 amount = Vector2i(2, 3)
 tier = 0

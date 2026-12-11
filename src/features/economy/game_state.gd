@@ -64,7 +64,9 @@ var fields: Dictionary = {}           # field key -> {crop, planted_at}
 var crafting: Dictionary = {}         # workshop id -> {recipe, start, seconds}: the job at the front
 var queues: Dictionary = {}           # workshop id -> [{recipe, start, seconds}]: the jobs after it, each starting as the one before ends
 var seeds: Dictionary = {}            # crop id -> seed packets (bought at the farm store; one per planting)
-var farm_items: Dictionary = {}       # farm item id -> count (fertilizer…)
+var farm_items: Dictionary = {}       # farm item id -> count (fertilizer…; a tool: how many of it)
+## Polish-03 #15: a tool's uses left on the one in hand (id -> uses); a fresh one from the stack when it wears out.
+var tool_wear: Dictionary = {}
 var orchard: Dictionary = {}          # orchard plot key -> {tree, planted_at, picked_at} (D89)
 var saplings: Dictionary = {}         # tree id -> saplings bought, to plant
 var gathered: Dictionary = {}         # gathering spot key -> UTC it was last gathered (it grows back)
@@ -474,7 +476,7 @@ func to_dict() -> Dictionary:
 
 func _base_dict() -> Dictionary:
 	return {"coins": coins, "fox": fox, "xp": xp, "level": level, "storehouse": storehouse, "fields": fields,
-		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "orchard": orchard, "saplings": saplings, "gathered": gathered,
+		"crafting": crafting, "queues": queues, "seeds": seeds, "farm_items": farm_items, "tool_wear": tool_wear, "orchard": orchard, "saplings": saplings, "gathered": gathered,
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
@@ -505,6 +507,7 @@ func from_dict(d: Dictionary) -> void:
 		queues.erase(pen)
 	seeds = _ints(d.get("seeds", STARTER_SEEDS))  # (a save from before the farm store: a starter pack)
 	farm_items = _ints(d.get("farm_items", {}))
+	tool_wear = _ints(d.get("tool_wear", {}))
 	orchard = d.get("orchard", {})
 	saplings = _ints(d.get("saplings", {}))
 	gathered = _ints(d.get("gathered", {}))

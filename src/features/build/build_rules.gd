@@ -58,11 +58,16 @@ func price_of(key: String) -> Vector2i:
 	if key.begins_with("furniture:"):
 		var piece: String = key.trim_prefix("furniture:")
 		return Vector2i(int(HouseRules.FURNITURE[piece][1]), 1) if HouseRules.FURNITURE.has(piece) else Vector2i(-1, 0)
+	if key.begins_with("building:"):  # (polish-03 #14: a farm workshop or pen, one of each)
+		var b: FarmBuildingData = MarketRules.farm_building(key.trim_prefix("building:"))
+		if b == null or game.farm_built.has(String(b.id)) or int(game.decor_owned.get(key, 0)) > 0:
+			return Vector2i(-1, 0)
+		return Vector2i(b.cost, b.unlock_level)
 	return Vector2i(-1, 0)
 
 
 func _grant(key: String, qty: int) -> void:
-	if key.begins_with("decor:") or key.begins_with("stall:"):
+	if key.begins_with("decor:") or key.begins_with("stall:") or key.begins_with("building:"):
 		var k: String = key.trim_prefix("decor:")
 		game.decor_owned[k] = int(game.decor_owned.get(k, 0)) + qty
 	elif key.begins_with("sapling:"):
@@ -90,7 +95,7 @@ func _pay_build_cart(r: BackendRequest) -> BackendResult:
 		var key := String(it.get("key", ""))
 		var qty: int = int(it.get("qty", 0))
 		var price: Vector2i = price_of(key)
-		if price.x < 0 or qty <= 0 or qty > 999:
+		if price.x < 0 or qty <= 0 or qty > 999 or (key.begins_with("building:") and qty != 1):
 			return _no(&"bad_request")
 		if price.y > game.level:
 			return _no(&"locked")

@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_item")
 id = &"net"
-display_name = "Insect net"
+display_name = "Bug net"
 icon = "net"
-price = 60
+price = 30
 unlock_level = 1
 effect = 2
 amount = 0.0
+uses = 12
+description = "Catches insects on the forest's old trees."

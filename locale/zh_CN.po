@@ -63,6 +63,9 @@ msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多�
 msgid "%d unread"
 msgstr "%d条未读"
 
+msgid "%d uses left"
+msgstr "剩余%d次"
+
 msgid "%d waiting"
 msgstr "%d人排队"
 
@@ -83,6 +86,9 @@ msgstr "每株树苗 %d銭"
 
 msgid "%d銭 each"
 msgstr "每个 %d銭"
+
+msgid "%d銭 each · %d uses"
+msgstr "每个%d銭 · 可用%d次"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 每天 %d"
@@ -186,6 +192,9 @@ msgstr "%s · %s"
 msgid "%s × %s m"
 msgstr "%s × %s 米"
 
+msgid "%s ×%d: %d uses in all."
+msgstr "%s ×%d：共可用%d次。"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
 
@@ -197,9 +206,6 @@ msgstr "%s：收获 %d"
 
 msgid "%s: make %d"
 msgstr "%s：制作 %d"
-
-msgid "%s: yours to keep."
-msgstr "%s：永久拥有。"
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
@@ -233,6 +239,9 @@ msgstr "顾客卡片"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
+
+msgid "A fish"
+msgstr "一条鱼"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
@@ -471,6 +480,12 @@ msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁
 msgid "Angler"
 msgstr "垂钓者"
 
+msgid "Animal pens"
+msgstr "畜栏"
+
+msgid "Animal trap"
+msgstr "动物陷阱"
+
 msgid "Animals"
 msgstr "动物"
 
@@ -552,14 +567,14 @@ msgstr "竹子"
 msgid "Bamboo fence"
 msgstr "竹篱笆"
 
+msgid "Bamboo grove"
+msgstr "竹林"
+
 msgid "Bamboo screen"
 msgstr "竹帘"
 
 msgid "Bamboo shoots"
 msgstr "竹笋"
-
-msgid "Bamboo stand"
-msgstr "竹丛"
 
 msgid "Bare soil"
 msgstr "裸露的土地"
@@ -608,6 +623,9 @@ msgstr "扩建牛棚"
 
 msgid "Bigger coop"
 msgstr "扩建鸡舍"
+
+msgid "Bigger pond"
+msgstr "扩大池塘"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "更大的摊位能放更多货，卖得更快。"
@@ -663,6 +681,9 @@ msgstr "从贸易船购得：%s"
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "已购买：放在仓库里。用建造来摆放。"
 
+msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
+msgstr "敲碎森林里的岩石：石头、苔藓、黏土和铁矿石。"
+
 msgid "Breezy nights"
 msgstr "微风的夜晚"
 
@@ -680,6 +701,9 @@ msgstr "让每个角落都热闹起来：小摊、游戏、音乐。妖怪们最
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "把货带来，我卖给还会来的客人。我的货架会从你的仓库补货。"
+
+msgid "Bug net"
+msgstr "捕虫网"
 
 msgid "Build"
 msgstr "建造"
@@ -816,6 +840,12 @@ msgstr "猫窝"
 msgid "Catch %d fish"
 msgstr "钓 %d 条鱼"
 
+msgid "Catches insects on the forest's old trees."
+msgstr "捕捉森林老树上的昆虫。"
+
+msgid "Catches small animals gently; nothing is hurt."
+msgstr "轻轻地捉小动物，不会伤到它们。"
+
 msgid "Cats"
 msgstr "猫"
 
@@ -900,11 +930,11 @@ msgstr "已领取"
 msgid "Clam miso soup"
 msgstr "蚬味噌汤"
 
-msgid "Cleaning tool"
-msgstr "清理工具"
+msgid "Clay"
+msgstr "黏土"
 
-msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
-msgstr "清理工具：在建造模式清除树木，退回半价。永久保留。"
+msgid "Clay bank"
+msgstr "黏土坡"
 
 msgid "Clear"
 msgstr "晴"
@@ -920,6 +950,12 @@ msgstr "晴天，河景"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "清除树木需要清理工具（工具店）。"
+
+msgid "Clearing tool"
+msgstr "清理工具"
+
+msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
+msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
@@ -1077,6 +1113,9 @@ msgstr "牛棚"
 msgid "Cow feed"
 msgstr "牛饲料"
 
+msgid "Cows give milk after their feed."
+msgstr "奶牛吃了饲料就产奶。"
+
 msgid "Crate loaded"
 msgstr "货箱已装船"
 
@@ -1127,6 +1166,12 @@ msgstr "客人有时会留下心付（小费）：越稀有的客人和夜晚的
 
 msgid "Customers walk by and buy what they like."
 msgstr "顾客路过时会买他们喜欢的东西。"
+
+msgid "Cuts herbs, grass and reeds."
+msgstr "割草药、青草和芦苇。"
+
+msgid "Cuts wood from the forest's trees and bamboo from its groves."
+msgstr "从森林的树上锯木材，从竹林砍竹子。"
 
 msgid "Daichi"
 msgstr "大地"
@@ -1215,6 +1260,9 @@ msgstr "我跟你说过我丢的那个鱼饵吗？被湖里最大的鲤鱼叼走
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
 
+msgid "Digs bamboo shoots, roots and clay."
+msgstr "挖竹笋、根茎和黏土。"
+
 msgid "Dirt path"
 msgstr "土路"
 
@@ -1295,6 +1343,9 @@ msgstr "每块地：%s。之后的会稍贵一些。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
+
+msgid "Each tool wears out after its uses; the next one of your stack takes over."
+msgstr "工具用够次数就会坏，接着换用你的下一把。"
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "每个小镇等级都会开放新的作物、配方、建筑和装饰。\n等级卡片会显示新内容：去商店和建造模式里找找看。"
@@ -1419,11 +1470,11 @@ msgstr "扩建农场：%s"
 msgid "Expand to %d animals"
 msgstr "扩建到 %d 只"
 
+msgid "Factories"
+msgstr "工坊"
+
 msgid "Fair"
 msgstr "集市"
-
-msgid "Fallen branch"
-msgstr "落枝"
 
 msgid "Falling leaves"
 msgstr "落叶"
@@ -1442,6 +1493,9 @@ msgstr "农场动物"
 
 msgid "Farm helpers"
 msgstr "农场帮手"
+
+msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
+msgstr "农场员工替你照料作物、动物和果园；每天发工资。"
 
 msgid "Farm store"
 msgstr "农场商店"
@@ -1554,6 +1608,9 @@ msgstr "上弦月"
 msgid "Fish Book"
 msgstr "鱼类图鉴"
 
+msgid "Fish fed soybeans grow into ayu, carp or clams."
+msgstr "喂大豆的鱼会长成香鱼、鲤鱼或蚬。"
+
 msgid "Fish pond"
 msgstr "鱼塘"
 
@@ -1623,8 +1680,14 @@ msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪�
 msgid "For the %s."
 msgstr "用于%s。"
 
+msgid "Forager's basket"
+msgstr "采集篮"
+
 msgid "Forest"
 msgstr "森林"
+
+msgid "Forest tree"
+msgstr "森林之树"
 
 msgid "Fortune booth"
 msgstr "求签摊"
@@ -1815,6 +1878,9 @@ msgstr "妙手的"
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
 
+msgid "Grinds grain and beans into feed for every animal."
+msgstr "把谷物和豆子磨成各种动物的饲料。"
+
 msgid "Ground"
 msgstr "地面"
 
@@ -1962,6 +2028,9 @@ msgstr "平太"
 msgid "Helper"
 msgstr "帮手"
 
+msgid "Hens lay eggs after a meal of rice."
+msgstr "母鸡吃了米就下蛋。"
+
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "她爸爸好些了。他托她带来一张感谢的字条，字迹抖得厉害。"
 
@@ -1991,6 +2060,9 @@ msgstr "提示：%s"
 
 msgid "Hire %s"
 msgstr "雇用 %s"
+
+msgid "Hire staff"
+msgstr "雇用员工"
 
 msgid "Hiring"
 msgstr "雇用"
@@ -2094,6 +2166,9 @@ msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 msgid "In your cart: %d銭 (paid when you press Done)"
 msgstr "购物车：%d銭（按“完成”时付款）"
 
+msgid "In your storehouse: place it with Build"
+msgstr "在仓库里：用建造来摆放"
+
 msgid "Inari shrine"
 msgstr "稻荷神社"
 
@@ -2109,14 +2184,14 @@ msgstr "靛蓝旗"
 msgid "Info"
 msgstr "信息"
 
-msgid "Insect net"
-msgstr "捕虫网"
-
-msgid "Insect net: catches the beetles on the forest's old trees. Kept."
-msgstr "捕虫网：捕捉森林老树上的甲虫。永久保留。"
-
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
+
+msgid "Iron ore"
+msgstr "铁矿石"
+
+msgid "Iron vein"
+msgstr "铁矿脉"
 
 msgid "Ishida"
 msgstr "石田"
@@ -3057,8 +3132,8 @@ msgstr "老铁"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
-msgid "Old cedar log"
-msgstr "老杉木"
+msgid "Old cedar"
+msgstr "老杉树"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "一边扇炭火一边哼歌的老爷爷。"
@@ -3251,6 +3326,9 @@ msgstr "十字镐"
 
 msgid "Picked"
 msgstr "采摘"
+
+msgid "Picks mushrooms, berries and wild plants."
+msgstr "采蘑菇、浆果和野菜。"
 
 msgid "Picturesque"
 msgstr "如画的"
@@ -3795,6 +3873,9 @@ msgstr "商住两用屋"
 msgid "Shops need customers, and customers need homes."
 msgstr "店铺需要客人，客人需要住处。"
 
+msgid "Shovel"
+msgstr "铁锹"
+
 msgid "Show or hide the goals"
 msgstr "显示或隐藏目标"
 
@@ -3818,6 +3899,9 @@ msgstr "俊"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "年轻的和尚俊吃豆腐吃得很慢。他说每一口都是一次小小的冥想。"
+
+msgid "Sickle"
+msgstr "镰刀"
 
 msgid "Silk cloth"
 msgstr "丝绸"
@@ -3848,6 +3932,9 @@ msgstr "烟熏蛋"
 
 msgid "Smokehouse"
 msgstr "熏制小屋"
+
+msgid "Smokes fish and eggs slowly over cherry wood."
+msgstr "用樱木慢慢熏鱼和蛋。"
 
 msgid "Snow"
 msgstr "雪"
@@ -4464,6 +4551,9 @@ msgstr "就用这个名字"
 msgid "This land is yours."
 msgstr "这块地是你的。"
 
+msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
+msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
+
 msgid "This one"
 msgstr "这块"
 
@@ -4832,6 +4922,12 @@ msgstr "白旗"
 
 msgid "White strawberries"
 msgstr "白草莓"
+
+msgid "Wild hare"
+msgstr "野兔"
+
+msgid "Wild mulberries"
+msgstr "野桑葚"
 
 msgid "Willow"
 msgstr "柳树"

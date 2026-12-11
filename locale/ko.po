@@ -63,6 +63,9 @@ msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 �
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
 
+msgid "%d uses left"
+msgstr "%d회 남음"
+
 msgid "%d waiting"
 msgstr "%d명 대기"
 
@@ -83,6 +86,9 @@ msgstr "묘목 1그루 %d銭"
 
 msgid "%d銭 each"
 msgstr "개당 %d銭"
+
+msgid "%d銭 each · %d uses"
+msgstr "개당 %d銭 · %d회 사용"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · 하루 %d"
@@ -186,6 +192,9 @@ msgstr "%s · %s"
 msgid "%s × %s m"
 msgstr "%s × %s m"
 
+msgid "%s ×%d: %d uses in all."
+msgstr "%s ×%d: 모두 %d회 사용할 수 있어요."
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
@@ -197,9 +206,6 @@ msgstr "%s: %d개 수확"
 
 msgid "%s: make %d"
 msgstr "%s: %d개 만들기"
-
-msgid "%s: yours to keep."
-msgstr "%s: 계속 쓸 수 있어요."
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
@@ -233,6 +239,9 @@ msgstr "손님 카드"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "마을에 부채·연 가게가 있으면 부채를 든 손님이 늘어요."
+
+msgid "A fish"
+msgstr "물고기 한 마리"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
@@ -471,6 +480,12 @@ msgstr "축제는 계속돼요! 계속 기르고, 계속 지어요. 다음엔 �
 msgid "Angler"
 msgstr "낚시꾼"
 
+msgid "Animal pens"
+msgstr "동물 우리"
+
+msgid "Animal trap"
+msgstr "동물 덫"
+
 msgid "Animals"
 msgstr "동물"
 
@@ -552,14 +567,14 @@ msgstr "대나무"
 msgid "Bamboo fence"
 msgstr "대나무 울타리"
 
+msgid "Bamboo grove"
+msgstr "대나무 숲"
+
 msgid "Bamboo screen"
 msgstr "대나무 발"
 
 msgid "Bamboo shoots"
 msgstr "죽순"
-
-msgid "Bamboo stand"
-msgstr "대나무 숲"
 
 msgid "Bare soil"
 msgstr "맨흙"
@@ -608,6 +623,9 @@ msgstr "외양간 넓히기"
 
 msgid "Bigger coop"
 msgstr "닭장 넓히기"
+
+msgid "Bigger pond"
+msgstr "연못 넓히기"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "큰 가게는 더 많이 진열하고 더 빨리 팔아요."
@@ -663,6 +681,9 @@ msgstr "교역선에서 샀어요: %s"
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "구입했어요: 창고에 있어요. 건설로 배치하세요."
 
+msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
+msgstr "숲의 바위를 깨요: 돌, 이끼, 점토, 철광석."
+
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
 
@@ -680,6 +701,9 @@ msgstr "구석구석 활기를 불어넣어요: 노점, 놀이, 음악. 요괴�
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "물건을 가져오면 아직 오는 손님들에게 팔게요. 선반은 당신의 창고에서 채워요."
+
+msgid "Bug net"
+msgstr "잠자리채"
 
 msgid "Build"
 msgstr "건설"
@@ -816,6 +840,12 @@ msgstr "고양이 침대"
 msgid "Catch %d fish"
 msgstr "물고기 %d마리 낚기"
 
+msgid "Catches insects on the forest's old trees."
+msgstr "숲의 오래된 나무에 있는 곤충을 잡아요."
+
+msgid "Catches small animals gently; nothing is hurt."
+msgstr "작은 동물을 살며시 잡아요. 다치지 않아요."
+
 msgid "Cats"
 msgstr "고양이"
 
@@ -900,11 +930,11 @@ msgstr "받음"
 msgid "Clam miso soup"
 msgstr "재첩 된장국"
 
-msgid "Cleaning tool"
-msgstr "청소 도구"
+msgid "Clay"
+msgstr "점토"
 
-msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
-msgstr "청소 도구: 건설 모드에서 나무를 치우면 반값을 돌려받아요. 계속 써요."
+msgid "Clay bank"
+msgstr "점토 둔덕"
 
 msgid "Clear"
 msgstr "맑음"
@@ -920,6 +950,12 @@ msgstr "맑은 날, 강 풍경"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "나무를 치우려면 청소 도구가 필요해요(도구점)."
+
+msgid "Clearing tool"
+msgstr "정리 도구"
+
+msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
+msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 값의 절반을 돌려받아요."
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
@@ -1077,6 +1113,9 @@ msgstr "외양간"
 msgid "Cow feed"
 msgstr "소 사료"
 
+msgid "Cows give milk after their feed."
+msgstr "소는 사료를 먹으면 우유를 줘요."
+
 msgid "Crate loaded"
 msgstr "짐 상자를 실었어요"
 
@@ -1127,6 +1166,12 @@ msgstr "손님은 가끔 고코로즈케(팁)를 두고 가요. 희귀한 손님
 
 msgid "Customers walk by and buy what they like."
 msgstr "손님들이 지나가며 좋아하는 걸 사요."
+
+msgid "Cuts herbs, grass and reeds."
+msgstr "약초, 풀, 갈대를 베어요."
+
+msgid "Cuts wood from the forest's trees and bamboo from its groves."
+msgstr "숲의 나무에서 목재를, 대나무 숲에서 대나무를 베어요."
 
 msgid "Daichi"
 msgstr "다이치"
@@ -1215,6 +1260,9 @@ msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들이 기뻐해요."
 
+msgid "Digs bamboo shoots, roots and clay."
+msgstr "죽순, 뿌리, 점토를 캐요."
+
 msgid "Dirt path"
 msgstr "흙길"
 
@@ -1295,6 +1343,9 @@ msgstr "밭 한 칸: %s. 다음 것은 조금 더 비싸요."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
+
+msgid "Each tool wears out after its uses; the next one of your stack takes over."
+msgstr "도구는 정해진 횟수를 쓰면 닳고, 가진 다음 것이 이어받아요."
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "마을 레벨마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨 카드에 새로운 것이 나와요. 상점과 건설 모드에서 찾아보세요."
@@ -1419,11 +1470,11 @@ msgstr "농장 넓히기: %s"
 msgid "Expand to %d animals"
 msgstr "%d마리까지 넓히기"
 
+msgid "Factories"
+msgstr "공방"
+
 msgid "Fair"
 msgstr "장터"
-
-msgid "Fallen branch"
-msgstr "떨어진 가지"
 
 msgid "Falling leaves"
 msgstr "낙엽"
@@ -1442,6 +1493,9 @@ msgstr "농장 동물"
 
 msgid "Farm helpers"
 msgstr "농장 일꾼"
+
+msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
+msgstr "농장 직원이 작물, 동물, 과수원을 돌봐 줘요. 급여는 매일."
 
 msgid "Farm store"
 msgstr "농장 가게"
@@ -1554,6 +1608,9 @@ msgstr "상현달"
 msgid "Fish Book"
 msgstr "물고기 도감"
 
+msgid "Fish fed soybeans grow into ayu, carp or clams."
+msgstr "콩을 먹인 물고기는 은어, 잉어, 재첩으로 자라요."
+
 msgid "Fish pond"
 msgstr "연못"
 
@@ -1623,8 +1680,14 @@ msgstr "음식 노점은 당신의 재료로 요리를 만들어요.\n몇 인분
 msgid "For the %s."
 msgstr "%s용."
 
+msgid "Forager's basket"
+msgstr "채집 바구니"
+
 msgid "Forest"
 msgstr "숲"
+
+msgid "Forest tree"
+msgstr "숲의 나무"
 
 msgid "Fortune booth"
 msgstr "운세 부스"
@@ -1815,6 +1878,9 @@ msgstr "솜씨 좋은"
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
 
+msgid "Grinds grain and beans into feed for every animal."
+msgstr "곡식과 콩을 갈아 모든 동물의 사료를 만들어요."
+
 msgid "Ground"
 msgstr "땅"
 
@@ -1962,6 +2028,9 @@ msgstr "헤이타"
 msgid "Helper"
 msgstr "도우미"
 
+msgid "Hens lay eggs after a meal of rice."
+msgstr "닭은 쌀을 먹으면 알을 낳아요."
+
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "아빠가 조금 나아졌어요. 아주 떨리는 글씨로 감사 편지를 보내왔어요."
 
@@ -1991,6 +2060,9 @@ msgstr "힌트: %s"
 
 msgid "Hire %s"
 msgstr "%s 고용"
+
+msgid "Hire staff"
+msgstr "직원 고용"
 
 msgid "Hiring"
 msgstr "고용"
@@ -2094,6 +2166,9 @@ msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 msgid "In your cart: %d銭 (paid when you press Done)"
 msgstr "장바구니: %d銭 (완료를 누를 때 결제)"
 
+msgid "In your storehouse: place it with Build"
+msgstr "창고에 있어요: 건설로 배치하세요"
+
 msgid "Inari shrine"
 msgstr "이나리 신사"
 
@@ -2109,14 +2184,14 @@ msgstr "남색 깃발"
 msgid "Info"
 msgstr "정보"
 
-msgid "Insect net"
-msgstr "곤충망"
-
-msgid "Insect net: catches the beetles on the forest's old trees. Kept."
-msgstr "곤충망: 숲의 오래된 나무에 있는 장수풍뎅이를 잡아요. 계속 써요."
-
 msgid "Inside one room, clear of the walls"
 msgstr "한 방 안에, 벽에서 떨어지게"
+
+msgid "Iron ore"
+msgstr "철광석"
+
+msgid "Iron vein"
+msgstr "철 광맥"
 
 msgid "Ishida"
 msgstr "이시다"
@@ -3057,8 +3132,8 @@ msgstr "테츠 영감"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "테츠 할아버지는 차 한 잔에 이야기 하나를 바꿔요. 오늘은 배만큼 큰 잉어 이야기예요."
 
-msgid "Old cedar log"
-msgstr "오래된 삼나무 통나무"
+msgid "Old cedar"
+msgstr "오래된 삼나무"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "숯불을 부치며 흥얼거리는 할아버지."
@@ -3251,6 +3326,9 @@ msgstr "곡괭이"
 
 msgid "Picked"
 msgstr "땀"
+
+msgid "Picks mushrooms, berries and wild plants."
+msgstr "버섯, 열매, 산나물을 따요."
 
 msgid "Picturesque"
 msgstr "그림 같은"
@@ -3795,6 +3873,9 @@ msgstr "가게 딸린 집"
 msgid "Shops need customers, and customers need homes."
 msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 
+msgid "Shovel"
+msgstr "삽"
+
 msgid "Show or hide the goals"
 msgstr "목표 보이기/숨기기"
 
@@ -3818,6 +3899,9 @@ msgstr "슌"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 입이 작은 명상이래요."
+
+msgid "Sickle"
+msgstr "낫"
 
 msgid "Silk cloth"
 msgstr "비단"
@@ -3848,6 +3932,9 @@ msgstr "훈제 달걀"
 
 msgid "Smokehouse"
 msgstr "훈제 오두막"
+
+msgid "Smokes fish and eggs slowly over cherry wood."
+msgstr "벚나무로 생선과 달걀을 천천히 훈제해요."
 
 msgid "Snow"
 msgstr "눈"
@@ -4464,6 +4551,9 @@ msgstr "이 이름으로 할래요"
 msgid "This land is yours."
 msgstr "이 땅은 당신 거예요."
 
+msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
+msgstr "%s이(가) 필요해요: 타마의 가게(도구)에서 사세요. %d회 쓰면 닳아요."
+
 msgid "This one"
 msgstr "이것"
 
@@ -4832,6 +4922,12 @@ msgstr "흰 깃발"
 
 msgid "White strawberries"
 msgstr "흰 딸기"
+
+msgid "Wild hare"
+msgstr "산토끼"
+
+msgid "Wild mulberries"
+msgstr "야생 오디"
 
 msgid "Willow"
 msgstr "버드나무"

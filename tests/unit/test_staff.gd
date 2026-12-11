@@ -99,8 +99,8 @@ func test_helper_card_log_and_contract() -> void:  # (polish-02 #30)
 	assert_eq(int(game.staff["h03_basket"].hired), game.now(), "the day they were hired")
 	var left: int = MarketRules.contract_left(game)
 	assert_true(left > 0 and left <= MarketRules.MARKET_SECONDS, "paid at the next midnight")
-	game.farm_items["cleaning_tool"] = 1  # (polish-02 #31: the forest's finds take the player's tools)
-	game.farm_items["net"] = 1
+	for tool: String in ["tool_saw", "tool_pickaxe", "tool_sickle", "tool_basket", "tool_shovel", "tool_trap", "net"]:
+		game.farm_items[tool] = 1  # (polish-03 #15: the forest's things take the player's tools)
 	var gr: BackendResult = _ask(&"gather", {"spot": "gather:forest:1", "by": "h03_basket"})
 	assert_true(gr.accepted, "work done")
 	var log: Array = MarketRules.work_log(game, "h03_basket")

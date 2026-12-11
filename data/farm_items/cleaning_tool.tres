@@ -5,9 +5,11 @@
 [resource]
 script = ExtResource("1_item")
 id = &"cleaning_tool"
-display_name = "Cleaning tool"
+display_name = "Clearing tool"
 icon = "cleaning_tool"
 price = 120
 unlock_level = 1
 effect = 2
 amount = 0.0
+uses = 3
+description = "Clears a tree or rock on your own land in build mode; half the tree's price back."

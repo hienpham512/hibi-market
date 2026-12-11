@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"chicken_coop"
+display_name = "Chicken coop"
+description = "Hens lay eggs after a meal of rice."
+kind = "pen"
+cost = 180
+unlock_level = 2
+models = Array[String](["res://assets/models/world/farm_chicken_coop.glb"])
+icon = "egg"
+feed = &"rice"
+product = &"egg"
+seconds = 240
+caps = Array[int]([3, 6, 9])
+expand = Array[Vector2i]([Vector2i(600, 5), Vector2i(1500, 8)])
+animal_price = 150
+xp = 2
+animal_model = ""
+animal_name = "A chicken"
+bigger_name = "Bigger coop"

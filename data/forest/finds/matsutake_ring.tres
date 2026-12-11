@@ -6,8 +6,8 @@
 script = ExtResource("1_f")
 id = &"matsutake_ring"
 display_name = "Matsutake ring"
-group = &"plant"
-tool = &"cleaning_tool"
+group = &"forage"
+tool = &"tool_basket"
 item = &"matsutake"
 amount = Vector2i(1, 2)
 tier = 2

@@ -21,14 +21,20 @@ R = random.Random(26)
 
 # polish-02 #31 (the owner: "make the forest much bigger; no collect points: tools"): spots by group, scattered through
 # a clearing twice as wide; what each holds is drawn by the rules from data/forest/finds (MarketRules.forest_find).
-GROUPS = [  # models a group's spots use, how many spots
-    ([W + "farm_debris_a.glb"], 14),                              # wood: fallen branches, old cedar logs
-    ([W + "nature_rocks_a.glb"], 12),                             # stone: rocks, mossy rocks
-    ([W + "nature_bamboo_a.glb"], 8),                             # bamboo
-    ([W + "fern_clump_a.glb", W + "lawn_mushrooms_a.glb"], 14),   # plants: yomogi, matsutake
-    ([W + "tree_maple_a.glb", W + "tree_ginkgo_a.glb"], 14),      # old trees: the animals (crickets .. the emperor butterfly)
+# polish-03 #16 (the owner: "remove every remaining pick-up spot; the trees, rocks, plants and animals themselves"): no
+# more fallen branches and logs lying about, and no glade cleared round each: what is gathered is what grows and lives
+# in the wood, among the other trees. The group is the thing's kind (MarketRules.group_of reads it from the model).
+GROUPS = [  # models a group's things use, how many
+    ([W + "tree_pine_a.glb", W + "tree_small_round_a.glb"], 16),  # trees: the saw (wood)
+    ([W + "nature_bamboo_a.glb"], 8),                             # bamboo groves: the saw
+    ([W + "nature_rocks_a.glb"], 12),                             # rocks: the pickaxe (stone, moss, iron ore)
+    ([W + "fern_clump_a.glb"], 10),                               # herbs: the sickle (yomogi)
+    ([W + "bush_kuwa_a.glb", W + "lawn_mushrooms_a.glb"], 10),    # forage: the basket (mulberries, matsutake)
+    ([W + "forest_shoots_a.glb"], 8),                             # shoots and clay: the shovel
+    ([W + "tree_maple_a.glb", W + "tree_ginkgo_a.glb"], 12),      # old trees: the bug net (crickets .. the emperor butterfly)
+    ([W + "hare_a.glb"], 6),                                      # wild hares: the trap
 ]
-SPOT_ROOM = 6.5
+SPOT_ROOM = 5.0
 
 
 def gather_spots():
@@ -67,7 +73,7 @@ TREES = [W + m for m in ("tree_pine_a.glb", "tree_maple_a.glb", "tree_ginkgo_a.g
                          "tree_pine_a.glb")]
 UNDER = [W + m for m in ("fern_clump_a.glb", "weed_clump_a.glb", "weed_clump_b.glb", "fern_clump_a.glb", "lawn_flowers_a.glb",
                          "grass_tall_a.glb", "lawn_stone_a.glb")]
-GLADE = 3.4   # (room kept round each gathering spot: it stands in its own small glade)
+GLADE = 1.6   # (polish-03 #16: only room to reach it: it stands among the woods, not in a glade of its own)
 PATH_ROOM = 2.6
 
 

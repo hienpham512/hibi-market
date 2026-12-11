@@ -6,8 +6,8 @@
 script = ExtResource("1_f")
 id = &"mossy_rock"
 display_name = "Mossy rock"
-group = &"stone"
-tool = &"cleaning_tool"
+group = &"rock"
+tool = &"tool_pickaxe"
 item = &"koke"
 amount = Vector2i(1, 2)
 tier = 1

@@ -68,7 +68,17 @@ func owned_entries() -> Array:
 		var have: int = _owned(key)
 		if have > 0 or session.in_cart(key) > 0:
 			out.append(_entry_from_tree(tree, have))
+	for d: FarmBuildingData in MarketRules.farm_buildings():  # (polish-03 #14: a workshop or pen bought, to place)
+		var key: String = "building:" + String(d.id)
+		var have: int = _owned(key)
+		if have > 0 or session.in_cart(key) > 0:
+			out.append(_entry_from_building(d, have))
 	return out
+
+
+func _entry_from_building(d: FarmBuildingData, have: int) -> Dictionary:
+	return {"key": "building:" + String(d.id), "name": tr(d.display_name), "icon": d.icon, "price": d.cost,
+		"unlock": d.unlock_level, "owned": have, "kind": "building", "building": d, "note": tr(d.description)}
 
 
 func _entry_from_catalog(e: Dictionary, have: int) -> Dictionary:
@@ -93,6 +103,8 @@ func _owned(key: String) -> int:
 	var n: int = 0
 	if key.begins_with("sapling:"):
 		n = int(game.saplings.get(key.trim_prefix("sapling:"), 0))
+	elif key.begins_with("building:"):
+		n = int(game.decor_owned.get(key, 0))
 	else:
 		n = int(game.decor_owned.get(key.trim_prefix("decor:"), 0))
 	_start_owned[key] = n
@@ -107,7 +119,14 @@ func shop_sections() -> Array:
 	var trees: Array = []
 	for t: Variant in game.tree_types.values():
 		trees.append(_entry_from_tree(t as TreeData, _owned("sapling:" + String((t as TreeData).id))))
-	return [["category_decor", tr("Decorations"), decor], ["sapling", tr("Trees"), trees]]
+	var factories: Array = []
+	var pens: Array = []
+	for d: FarmBuildingData in MarketRules.farm_buildings():  # (one of each, until it is built)
+		if game.farm_built.has(String(d.id)) or _owned("building:" + String(d.id)) > 0:
+			continue
+		(pens if d.kind == "pen" else factories).append(_entry_from_building(d, 0))
+	return [["category_decor", tr("Decorations"), decor], ["sapling", tr("Trees"), trees], ["star", tr("Factories"), factories],
+		["egg", tr("Animal pens"), pens]]
 
 
 ## Place…: the player's own things, and the Shop button.
@@ -187,6 +206,9 @@ func finish(keep: bool, pay: bool) -> void:
 		await _commit(p)
 	else:
 		await session.undo_all()
+		for op: Dictionary in _ops:  # (what was only shown, never placed: gone)
+			if String(op.kind) in ["tree", "building"] and is_instance_valid(op.get("node")):
+				(op.node as Node3D).queue_free()
 	session.clear()
 	_ops.clear()
 	_start_owned.clear()
@@ -219,6 +241,14 @@ func _commit(p: PlaceBase) -> void:
 					await (op.undo as Callable).call()
 				elif bool(op.get("lantern", false)):
 					game.record(&"place_lantern")
+			"building":
+				(op.node as Node3D).queue_free()
+				var rb: BackendResult = await play.ask(&"place_farm_building", {"id": String(op.id), "x": op.at.x, "z": op.at.z, "yaw": float(op.yaw)})
+				if rb.accepted and p != null and p.has_method("add_farm_building"):
+					p.add_farm_building(String(op.id))
+					var farm := p as FarmBase
+					if farm != null and farm.life != null:
+						farm.life.refresh_animals()
 			"tree":
 				(op.node as Node3D).queue_free()
 				var r2: BackendResult = await play.ask(&"plant_tree", {"plot": MarketRules.free_tree_key(op.at), "tree": String(op.tree)})
@@ -281,6 +311,8 @@ func _model_of(entry: Dictionary) -> Node3D:
 			path = String(entry.entry.model)
 		"sapling":
 			path = (entry.tree as TreeData).model
+		"building":
+			path = String((entry.building as FarmBuildingData).models[0])
 		_:
 			path = String((entry.entry.levels as Array)[0])
 	var scene := load(path) as PackedScene
@@ -383,7 +415,7 @@ func _process(_delta: float) -> void:
 	var point: Vector3 = p.ground_point(get_viewport().get_mouse_position())
 	if point == Vector3.INF:
 		return
-	var grid: float = GRID_BUILDING if held.type == "building" or (held.type == "new" and String(held.entry.kind) == "stall") else GRID
+	var grid: float = GRID_BUILDING if held.type == "building" or (held.type == "new" and String(held.entry.kind) in ["stall", "building"]) else GRID
 	var at := Vector3(snappedf(point.x, grid), 0.0, snappedf(point.z, grid))
 	at.y = _ground(p, at)
 	node.position = at + Vector3(0, 0.12, 0)
@@ -542,6 +574,20 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 				session.give_back(key)
 			op["redo"] = func() -> void:
 				show.call()
+				op.alive = true
+				session.take(key, _owned(key))
+		"building":  # (polish-03 #14: built on Done, where it stands)
+			op.kind = "building"
+			op["id"] = String((entry.building as FarmBuildingData).id)
+			op["at"] = at
+			op["yaw"] = yaw
+			op["node"] = node
+			op["undo"] = func() -> void:
+				node.visible = false
+				op.alive = false
+				session.give_back(key)
+			op["redo"] = func() -> void:
+				node.visible = true
 				op.alive = true
 				session.take(key, _owned(key))
 		"sapling":

@@ -119,6 +119,25 @@ func _farm() -> void:
 	bm._put_down(p)
 	await bm.finish(false, false)
 	_check(p.layout.pieces[fh].position.is_equal_approx(was), "farm: Discard put the farmhouse back")
+	# polish-03 #14: a workshop bought in the store, then placed with build mode
+	_check(p.layout.building(&"feed_mill") == null, "farm: no feed mill site before it is bought")
+	var r = await play.ask(&"pay_build_cart", {"items": [{"key": "building:feed_mill", "qty": 1}]})
+	_check(r.accepted and int(g.decor_owned.get("building:feed_mill", 0)) == 1, "farm: the feed mill bought into the storehouse")
+	bm.start()
+	var mill: Dictionary = {}
+	for e in bm.owned_entries():
+		if String(e.key) == "building:feed_mill":
+			mill = e
+	_check(not mill.is_empty(), "farm: the feed mill is in Place's Owned")
+	bm.start_placing(mill)
+	bm.held.node.position = Vector3(14.0, 0.12, 14.0)
+	bm._valid = true
+	bm._put_down(p)
+	bm._cancel_hand()
+	await bm.finish(true, false)
+	var slot = p.layout.building(&"feed_mill")
+	_check(g.farm_built.has("feed_mill") and slot != null and Vector2(slot.position.x, slot.position.z).distance_to(Vector2(14, 14)) < 0.6,
+		"farm: Done built the feed mill where it was put")
 	step = 2
 
 

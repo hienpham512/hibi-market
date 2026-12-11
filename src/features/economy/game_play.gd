@@ -1354,6 +1354,10 @@ func hold_overlays(seconds: float) -> void:
 
 
 func _reason(error: StringName) -> String:
+	if String(error).begins_with("needs_") and game.farm_item_types.has(StringName(String(error).trim_prefix("needs_"))):
+		# (polish-03 #15: which tool, and where it is sold; a tool wears out after its uses)
+		var tool: FarmItemData = game.farm_item_types[StringName(String(error).trim_prefix("needs_"))]
+		return tr("This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses.") % [tr(tool.display_name), tool.uses]
 	match error:
 		&"not_enough_coins", &"not_enough":
 			return tr("Not enough money yet.")
@@ -4760,16 +4764,26 @@ func _follow_held() -> void:
 # and the barn), workshops (their upgrades), decorations and selling surplus goods at their base price. Buying seeds or
 # an item puts it in hand and closes the store (go and use it); selling keeps the store open (several goods in a row).
 
-const FARM_ICONS: Dictionary = {"chicken_coop": "egg", "cow_barn": "milk", "fish_pond": "ayu", "feed_mill": "cow_feed", "grill": "grilled_ayu", "sushi_bench": "inari",
-	"noodle_stall": "kitsune_udon", "smokehouse": "smoked_ayu"}
-const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow barn", "fish_pond": "Fish pond", "feed_mill": "Feed mill", "grill": "Charcoal grill", "sushi_bench": "Sushi bench",
-	"noodle_stall": "Noodle stall", "smokehouse": "Smokehouse"}
-const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow", "fish_pond": "A fish"}
-const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn", "fish_pond": "Bigger pond"}
+## Polish-03 #14: the farm buildings' pictures and names, from their data (data/farm_buildings).
+static var FARM_ICONS: Dictionary = _building_field("icon")
+static var FARM_NAMES: Dictionary = _building_field("display_name")
+static var ANIMAL_NAMES: Dictionary = _building_field("animal_name")
+static var BIGGER: Dictionary = _building_field("bigger_name")
+
+
+static func _building_field(field: String) -> Dictionary:
+	var out: Dictionary = {}
+	for d: FarmBuildingData in MarketRules.farm_buildings():
+		out[String(d.id)] = String(d.get(field))
+	return out
 const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "Noodle stall", "Smokehouse", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
 ## Polish-02 #26 (the owner: "Tama's store sells only seeds, trees, clearing tools, farming items, decorations"): the
 ## workshops, animals and waters are built from the farm's build mode (Place…), selling is at the storehouse.
-const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["category_decor", "Decorations"]]
+## Polish-03 #13–14 (the owner: "Tama's store: seeds, trees, tools, farming items, decorations, factories, animal pens;
+## a Staff button to hire staff"): factories and pens are bought here and placed with build mode (Place…).
+const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["sickle", "Tools"], ["fertilizer", "Farming items"],
+	["category_decor", "Decorations"], ["star", "Factories"], ["egg", "Animal pens"], ["person", "Staff"]]
+const _WORDS_STORE_3: Array = ["Tools", "Factories", "Animal pens", "Staff"]  # i18n
 const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
 const SEED_PACK: int = 5
@@ -4785,7 +4799,7 @@ func open_farm_store(tab: int = -1) -> void:
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_tools_and_items, _store_decor]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _tool_tools, _store_items, _store_decor, _store_workshops, _store_animals, _store_staff]
 	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
 	w.tab = _store_tab
 	for i: int in STORE_TABS.size():
@@ -4793,10 +4807,24 @@ func open_farm_store(tab: int = -1) -> void:
 	open_window(w)
 
 
-## Polish-02 #26: the clearing tool and the net (kept once bought), then the farming items.
+## Polish-02 #26: the tools, then the farming items (the tool shop's two tabs in one).
 func _store_tools_and_items(w: CatalogWindow) -> void:
 	_tool_tools(w)
 	_store_items(w)
+
+
+## Polish-03 #13: hiring staff from Tama's store.
+func _store_staff(w: CatalogWindow) -> void:
+	var b: Button = UiStyle.night_button(tr("Hire staff"), 13)
+	b.icon = Icons.line_texture("person")
+	b.custom_minimum_size = Vector2(200, 40)
+	b.pressed.connect(func() -> void:
+		close_window()
+		open_staff())
+	var row := HBoxContainer.new()
+	row.add_child(b)
+	w.row(row)
+	w.note(tr("Farm staff tend the crops, the animals and the orchard for you; each is paid every day."))
 
 
 ## Polish-02 #26: the farm's buildings, animals and waters, from the farm's build mode (Place…) or here.
@@ -4826,21 +4854,23 @@ func open_tool_shop() -> void:
 	open_window(w)
 
 
+## Polish-03 #15 (the owner: "tools are consumables: each has a number of uses and is bought in stacks"): each tool with
+## the uses the player has left, bought several at a time in the quantity pop-up.
 func _tool_tools(w: CatalogWindow) -> void:
-	for f: FarmItemData in game.farm_item_types.values():
-		if f.effect != FarmItemData.Effect.TOOL:
-			continue
-		var owned: bool = int(game.farm_items.get(String(f.id), 0)) > 0
+	var tools: Array = game.farm_item_types.values().filter(func(f: FarmItemData) -> bool: return f.effect == FarmItemData.Effect.TOOL)
+	tools.sort_custom(func(a: FarmItemData, b: FarmItemData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.price < b.price))
+	for f: FarmItemData in tools:
 		var locked: bool = f.unlock_level > game.level
 		var item: FarmItemData = f
-		w.card(f.icon, tr(f.display_name), tr("Yours") if owned else ((tr("Level %d") % f.unlock_level) if locked else Money.t("%d銭") % f.price),
-			not owned and not locked and game.coins >= f.price, func() -> void:
-				var r: BackendResult = await ask(&"buy_farm_item", {"item": String(item.id), "count": 1})  # (confirmed first: item 6)
-				if r.accepted:
-					_sound(&"coin")
-					hud.toast(tr("%s: yours to keep.") % tr(item.display_name)))
-	w.note(tr("Cleaning tool: clears a tree in build mode, half its price back. Kept."))
-	w.note(tr("Insect net: catches the beetles on the forest's old trees. Kept."))
+		var left: int = MarketRules.tool_uses(game, String(f.id))
+		var sub: String = (tr("Level %d") % f.unlock_level) if locked else Money.t("%d銭") % f.price
+		if left > 0:
+			sub += "  ·  " + tr("%d uses left") % left
+		w.card(f.icon, tr(f.display_name), sub, not locked and game.coins >= f.price, func() -> void:
+			BuyPopup.ask(hud, {"icon": item.icon, "title": tr(item.display_name), "owned": int(game.farm_items.get(String(item.id), 0)),
+				"price": item.price, "coins": game.coins, "most": 20, "unit": Money.t(tr("%d銭 each · %d uses")) % [item.price, item.uses],
+				"note": tr(item.description)}, func(n: int) -> void: _buy_item(item, n)))
+	w.note(tr("Each tool wears out after its uses; the next one of your stack takes over."))
 
 
 ## A catalogue window over the place: every other pop-up closes; it closes when another opens (D85).
@@ -4869,6 +4899,12 @@ func open_window(w: CatalogWindow) -> void:
 		var win := ref.get_ref() as CatalogWindow
 		if win != null:
 			win.close())
+
+
+## The open window's page drawn again (its counts after a purchase).
+func _refresh_window() -> void:
+	if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion():
+		_window.show_tab(_window.tab)
 
 
 func close_window() -> void:
@@ -4904,8 +4940,10 @@ func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	close_window()
+	# polish-03 #12 (the owner: "the farm store stays open until the player closes it, the seed shop opened while
+	# planting too"): the seeds are in hand for when the store closes; the store stays as it was, its counts fresh
 	hold(String(crop.id))
+	_refresh_window()
 	hud.toast(tr("%d %s seeds in hand: move over empty plots to plant.") % [int(r.data.have), tr(crop.display_name)])
 
 
@@ -4931,11 +4969,12 @@ func _buy_item(f: FarmItemData, n: int = 3) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	if f.effect == FarmItemData.Effect.TOOL:  # (a tool is kept: nothing to hold)
-		hud.toast(tr("%s: yours to keep.") % tr(f.display_name))
+	if f.effect == FarmItemData.Effect.TOOL:  # (a tool: in the stack, nothing to hold; polish-03 #12: the store stays open)
+		hud.toast(tr("%s ×%d: %d uses in all.") % [tr(f.display_name), n, MarketRules.tool_uses(game, String(f.id))])
+		_refresh_window()
 		return
-	close_window()
-	hold(String(f.id))
+	hold(String(f.id))  # (polish-03 #12: the store stays open)
+	_refresh_window()
 	if f.effect == FarmItemData.Effect.TRAP:
 		hud.toast(tr("A fish trap in hand: click a fishing spot to set it."))
 	else:
@@ -4973,13 +5012,18 @@ func _build_cards(w: CatalogWindow, farm: FarmBase, animals: bool) -> void:
 		var built: bool = game.farm_built.has(id)
 		if built and not animals:
 			continue  # (a built workshop: its upgrades follow)
-		var slot: BuildingSlot = farm.layout.building(StringName(id)) if farm != null else null
-		w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])),
-			tr("Built") if built else ((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % int(spec[0])),
-			not built and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
-				close_window()
-				if slot != null:
-					await _build_farm(farm, slot))
+		# polish-03 #14: bought here into the storehouse, set down with build mode (Place…)
+		var owned: bool = int(game.decor_owned.get("building:" + id, 0)) > 0
+		var bid: String = id
+		var sub: String = tr("Built") if built else (tr("In your storehouse: place it with Build") if owned else \
+			((tr("Level %d") % int(spec[1])) if game.level < int(spec[1]) else Money.t("%d銭") % int(spec[0])))
+		w.card(String(FARM_ICONS[id]), tr(String(FARM_NAMES[id])), sub,
+			not built and not owned and game.level >= int(spec[1]) and game.coins >= int(spec[0]), func() -> void:
+				var r: BackendResult = await ask(&"pay_build_cart", {"items": [{"key": "building:" + bid, "qty": 1}]})
+				if r.accepted:
+					_sound(&"coin")
+					hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
+					_refresh_window())
 
 
 func _store_workshops(w: CatalogWindow) -> void:
@@ -5292,13 +5336,15 @@ func _show_orchard(p: PlaceBase) -> void:
 		if piece.kind == PlacePiece.Kind.GATHER:
 			var key: String = gather_key(i, p.place_id)
 			var grown: bool = MarketRules.gather_left(game, key) <= 0
-			var critter: bool = MarketRules.group_of(piece) == "critter"
-			if not critter:  # (an old tree stays a tree; the animal on it is what comes back)
-				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
-			# polish-02 #31: what stands there now, shown above it: always an animal, else anything past Common
-			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and p is ForestBase else null
-			var show: bool = find != null and (critter or find.tier > RarityTier.Tier.COMMON)
-			_marker(node, String(find.item) if show else "", 3.6 if critter else 1.8, "", false, true)
+			var group: String = MarketRules.group_of(piece)
+			# polish-03 #16: the thing itself: a tree or rock stays as it is (its cooldown only); plants grow back from
+			# small; a hare runs off and comes back; an old tree's insect is shown on it while it is there
+			if group in ["herb", "forage", "dig"]:
+				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
+			elif group == "animal":
+				node.visible = grown
+			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and group == "critter" and p is ForestBase else null
+			_marker(node, String(find.item) if find != null else "", 3.6, "", false, true)
 			continue
 		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)
 			var water: String = water_of(piece)
@@ -5570,7 +5616,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			for i: int in spots.pieces.size():
 				var piece: PlacePiece = spots.pieces[i]
 				var find: ForestFindData = MarketRules.forest_find(game, gather_key(i, &"forest")) if piece.kind == PlacePiece.Kind.GATHER else null
-				if find != null and int(game.farm_items.get(String(find.tool), 0)) > 0 \
+				if find != null and MarketRules.tool_uses(game, String(find.tool)) > 0 \
 						and MarketRules.gather_left(game, gather_key(i, &"forest")) <= 0:  # (#31: with the player's tools)
 					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i, &"forest")}, who)
 					if r.accepted:

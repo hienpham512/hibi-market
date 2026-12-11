@@ -6,8 +6,8 @@
 script = ExtResource("1_f")
 id = &"yomogi_patch"
 display_name = "Yomogi patch"
-group = &"plant"
-tool = &"cleaning_tool"
+group = &"herb"
+tool = &"tool_sickle"
 item = &"yomogi"
 amount = Vector2i(2, 3)
 tier = 0

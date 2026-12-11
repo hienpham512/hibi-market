@@ -132,3 +132,25 @@ workshops, animals, waters. Storehouse: selling. Market build mode: everything i
 Trader ship, each visit: porcelain 95, silk 130, glassware 115, brown sugar 48 (shop prices) bought at 0.55× in lots of
 6–10; sold in the Imported goods store (Town level 10, 480 coins). Export stays the cargo ship's crates (1.35×).
 Fishing boats (#36): sea bream ×8, nori ×10 at 1.3× while the cargo ship is away.
+
+## Tools (polish-03 #15, D346)
+Tools are used up: each has a number of uses, and they are bought in stacks at Tama's store (Tools). The one in hand
+wears down; when it is worn out, the next of the stack takes over (`MarketRules.use_tool`). Data: data/farm_items.
+
+| Tool | Price | Uses | Level | Gathers |
+| --- | --- | --- | --- | --- |
+| Forager's basket | 20 | 15 | 1 | mushrooms, berries, wild plants |
+| Sickle | 25 | 15 | 1 | herbs, grass, reeds |
+| Bug net | 30 | 12 | 1 | insects on the old trees |
+| Saw | 40 | 10 | 1 | wood from trees, bamboo |
+| Shovel | 35 | 12 | 2 | bamboo shoots, roots, clay |
+| Pickaxe | 45 | 10 | 2 | stone, moss, iron ore |
+| Animal trap | 50 | 8 | 3 | small animals (a wild hare), unhurt |
+| Clearing tool | 120 | 3 | 1 | a tree or rock on your own land (half the tree's price back) |
+
+New goods from the forest: clay (8), iron ore (30), wild hare (45).
+
+## Farm buildings (polish-03 #14, D346)
+Factories and animal pens are bought in Tama's store (Factories, Animal pens) or in build mode's shop, one of each,
+then placed with build mode. Data: data/farm_buildings (tools/data/farm_buildings.py), same prices as before: feed
+mill 300 (level 4), smokehouse 800 (9), chicken coop 180 (2), cow barn 450 (4), fish pond 250 (4).

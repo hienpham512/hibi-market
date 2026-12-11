@@ -4,12 +4,12 @@
 
 [resource]
 script = ExtResource("1_f")
-id = &"old_cedar_log"
-display_name = "Old cedar log"
-group = &"wood"
-tool = &"cleaning_tool"
-item = &"wood"
-amount = Vector2i(4, 6)
+id = &"clay_bank"
+display_name = "Clay bank"
+group = &"dig"
+tool = &"tool_shovel"
+item = &"clay"
+amount = Vector2i(2, 3)
 tier = 1
 respawn_seconds = 900
 weight = 25.0

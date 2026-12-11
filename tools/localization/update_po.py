@@ -34,7 +34,7 @@ LITERAL = re.compile(r'(?<![&^\w])' + STRING)
 MARKER = re.compile(r'#\s*i18n\s*$')
 # Never translated (the game's name; shown as it is in every language).
 SKIP = {"HIBI Market"}
-TRES_FIELD = re.compile(r'^(display_name|description|title|text|book_hint)\s*=\s*' + STRING + r'\s*$')
+TRES_FIELD = re.compile(r'^(display_name|description|title|text|book_hint|animal_name|bigger_name)\s*=\s*' + STRING + r'\s*$')
 
 
 def unescape(s):

@@ -63,6 +63,9 @@ msgstr "Сегодня заданий: %d, получено: %d. Чем боль
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
 
+msgid "%d uses left"
+msgstr "осталось %d раз"
+
 msgid "%d waiting"
 msgstr "ждут: %d"
 
@@ -83,6 +86,9 @@ msgstr "%d銭 за саженец"
 
 msgid "%d銭 each"
 msgstr "%d銭 за штуку"
+
+msgid "%d銭 each · %d uses"
+msgstr "%d銭 за штуку · %d раз"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
@@ -186,6 +192,9 @@ msgstr "%s · %s"
 msgid "%s × %s m"
 msgstr "%s × %s м"
 
+msgid "%s ×%d: %d uses in all."
+msgstr "%s ×%d: всего %d раз."
+
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
 
@@ -197,9 +206,6 @@ msgstr "%s: собрать %d"
 
 msgid "%s: make %d"
 msgstr "%s: сделать %d"
-
-msgid "%s: yours to keep."
-msgstr "%s: теперь ваш навсегда."
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
@@ -233,6 +239,9 @@ msgstr "Карточка покупателя"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Лавка вееров и воздушных змеев в городе — больше покупателей с веером."
+
+msgid "A fish"
+msgstr "Рыба"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
@@ -471,6 +480,12 @@ msgstr "А праздник продолжается! Растите, строй
 msgid "Angler"
 msgstr "Рыболов"
 
+msgid "Animal pens"
+msgstr "Загоны"
+
+msgid "Animal trap"
+msgstr "Ловушка для зверьков"
+
 msgid "Animals"
 msgstr "Животные"
 
@@ -552,14 +567,14 @@ msgstr "Бамбук"
 msgid "Bamboo fence"
 msgstr "Бамбуковая изгородь"
 
+msgid "Bamboo grove"
+msgstr "Бамбуковая роща"
+
 msgid "Bamboo screen"
 msgstr "Бамбуковая ширма"
 
 msgid "Bamboo shoots"
 msgstr "Побеги бамбука"
-
-msgid "Bamboo stand"
-msgstr "Бамбуковая роща"
 
 msgid "Bare soil"
 msgstr "Голая земля"
@@ -608,6 +623,9 @@ msgstr "Расширить коровник"
 
 msgid "Bigger coop"
 msgstr "Расширить курятник"
+
+msgid "Bigger pond"
+msgstr "Пруд побольше"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Большие лавки вмещают больше и продают быстрее."
@@ -663,6 +681,9 @@ msgstr "Куплено на торговом корабле: %s"
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Куплено: ждёт на складе. Поставьте через «Строить»."
 
+msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
+msgstr "Разбивает лесные камни: камень, мох, глина и железная руда."
+
 msgid "Breezy nights"
 msgstr "Ветреные ночи"
 
@@ -680,6 +701,9 @@ msgstr "Оживите каждый уголок: лавки, игры, музы
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Привозите товар — я продам его тем, кто ещё приходит. Полки пополняются с вашего склада."
+
+msgid "Bug net"
+msgstr "Сачок"
 
 msgid "Build"
 msgstr "Стройка"
@@ -816,6 +840,12 @@ msgstr "Кошачья лежанка"
 msgid "Catch %d fish"
 msgstr "Поймать рыбы: %d"
 
+msgid "Catches insects on the forest's old trees."
+msgstr "Ловит насекомых на старых деревьях леса."
+
+msgid "Catches small animals gently; nothing is hurt."
+msgstr "Бережно ловит зверьков; никто не пострадает."
+
 msgid "Cats"
 msgstr "Кошки"
 
@@ -900,11 +930,11 @@ msgstr "Получено"
 msgid "Clam miso soup"
 msgstr "Мисо-суп с моллюсками"
 
-msgid "Cleaning tool"
-msgstr "Инструмент для расчистки"
+msgid "Clay"
+msgstr "Глина"
 
-msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
-msgstr "Инструмент для расчистки: убирает дерево в режиме стройки, половина цены назад. Остаётся у вас."
+msgid "Clay bank"
+msgstr "Глиняный берег"
 
 msgid "Clear"
 msgstr "Ясно"
@@ -920,6 +950,12 @@ msgstr "Ясная погода, вид на реку"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Чтобы убрать дерево, нужен инструмент для расчистки (лавка инструментов)."
+
+msgid "Clearing tool"
+msgstr "Инструмент расчистки"
+
+msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
+msgstr "Убирает дерево или камень на своей земле в режиме стройки; за дерево вернётся половина цены."
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
@@ -1077,6 +1113,9 @@ msgstr "Коровник"
 msgid "Cow feed"
 msgstr "Корм для коров"
 
+msgid "Cows give milk after their feed."
+msgstr "Коровы дают молоко после корма."
+
 msgid "Crate loaded"
 msgstr "Ящик погружен"
 
@@ -1127,6 +1166,12 @@ msgstr "Покупатели иногда оставляют кокородзу�
 
 msgid "Customers walk by and buy what they like."
 msgstr "Покупатели проходят мимо и берут то, что нравится."
+
+msgid "Cuts herbs, grass and reeds."
+msgstr "Срезает травы, траву и камыш."
+
+msgid "Cuts wood from the forest's trees and bamboo from its groves."
+msgstr "Пилит древесину с лесных деревьев и бамбук в рощах."
 
 msgid "Daichi"
 msgstr "Дайти"
@@ -1215,6 +1260,9 @@ msgstr "Я рассказывал про блесну, что потерял? Е
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "Слышали? Ночью храмовый колокол зазвонил сам. Духи довольны."
 
+msgid "Digs bamboo shoots, roots and clay."
+msgstr "Выкапывает побеги бамбука, корни и глину."
+
 msgid "Dirt path"
 msgstr "Грунтовая дорожка"
 
@@ -1295,6 +1343,9 @@ msgstr "Каждая грядка: %s. Следующие чуть дороже.
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
+
+msgid "Each tool wears out after its uses; the next one of your stack takes over."
+msgstr "Каждый инструмент изнашивается после своих применений; его заменяет следующий из запаса."
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Каждый уровень города открывает новые культуры, рецепты, здания и украшения.\nКарточка уровня показывает новинки: ищите их в лавках и в режиме строительства."
@@ -1419,11 +1470,11 @@ msgstr "Расширить ферму: %s"
 msgid "Expand to %d animals"
 msgstr "Расширить до %d животных"
 
+msgid "Factories"
+msgstr "Мастерские"
+
 msgid "Fair"
 msgstr "Ярмарка"
-
-msgid "Fallen branch"
-msgstr "Упавшая ветка"
 
 msgid "Falling leaves"
 msgstr "Листопад"
@@ -1442,6 +1493,9 @@ msgstr "Животные фермы"
 
 msgid "Farm helpers"
 msgstr "Помощники фермы"
+
+msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
+msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."
 
 msgid "Farm store"
 msgstr "Фермерская лавка"
@@ -1554,6 +1608,9 @@ msgstr "Первая четверть"
 msgid "Fish Book"
 msgstr "Книга рыб"
 
+msgid "Fish fed soybeans grow into ayu, carp or clams."
+msgstr "Рыба на сое вырастает в аю, карпа или моллюсков."
+
 msgid "Fish pond"
 msgstr "Пруд с рыбой"
 
@@ -1623,8 +1680,14 @@ msgstr "Лавки с едой готовят блюда из ваших про�
 msgid "For the %s."
 msgstr "Для: %s."
 
+msgid "Forager's basket"
+msgstr "Корзинка собирателя"
+
 msgid "Forest"
 msgstr "Лес"
+
+msgid "Forest tree"
+msgstr "Лесное дерево"
 
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
@@ -1815,6 +1878,9 @@ msgstr "с зелёными руками"
 msgid "Grilled ayu"
 msgstr "Жареный аю"
 
+msgid "Grinds grain and beans into feed for every animal."
+msgstr "Мелет зерно и бобы в корм для любых животных."
+
 msgid "Ground"
 msgstr "Земля"
 
@@ -1962,6 +2028,9 @@ msgstr "Хэйта"
 msgid "Helper"
 msgstr "Помощник"
 
+msgid "Hens lay eggs after a meal of rice."
+msgstr "Куры несут яйца после риса."
+
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Её отцу немного лучше. Он прислал вам благодарность, написанную очень дрожащей рукой."
 
@@ -1991,6 +2060,9 @@ msgstr "Подсказка: %s"
 
 msgid "Hire %s"
 msgstr "Нанять: %s"
+
+msgid "Hire staff"
+msgstr "Нанять работников"
 
 msgid "Hiring"
 msgstr "Найм"
@@ -2094,6 +2166,9 @@ msgstr "В старину, когда зажигали фонари, ночью 
 msgid "In your cart: %d銭 (paid when you press Done)"
 msgstr "В корзине: %d銭 (оплата при нажатии «Готово»)"
 
+msgid "In your storehouse: place it with Build"
+msgstr "На складе: поставьте через «Строить»"
+
 msgid "Inari shrine"
 msgstr "Храм Инари"
 
@@ -2109,14 +2184,14 @@ msgstr "Синее знамя"
 msgid "Info"
 msgstr "Инфо"
 
-msgid "Insect net"
-msgstr "Сачок"
-
-msgid "Insect net: catches the beetles on the forest's old trees. Kept."
-msgstr "Сачок: ловит жуков на старых деревьях леса. Остаётся у вас."
-
 msgid "Inside one room, clear of the walls"
 msgstr "В одной комнате, не у стены"
+
+msgid "Iron ore"
+msgstr "Железная руда"
+
+msgid "Iron vein"
+msgstr "Железная жила"
 
 msgid "Ishida"
 msgstr "Исида"
@@ -3057,8 +3132,8 @@ msgstr "Старый Тэцу"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
 
-msgid "Old cedar log"
-msgstr "Старое кедровое бревно"
+msgid "Old cedar"
+msgstr "Старый кедр"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Старик, раздувает угли и напевает."
@@ -3251,6 +3326,9 @@ msgstr "Кирка"
 
 msgid "Picked"
 msgstr "Сорвано"
+
+msgid "Picks mushrooms, berries and wild plants."
+msgstr "Собирает грибы, ягоды и дикие травы."
 
 msgid "Picturesque"
 msgstr "живописный"
@@ -3795,6 +3873,9 @@ msgstr "Дом-лавка"
 msgid "Shops need customers, and customers need homes."
 msgstr "Лавкам нужны покупатели, а покупателям — дома."
 
+msgid "Shovel"
+msgstr "Лопата"
+
 msgid "Show or hide the goals"
 msgstr "Показать или скрыть цели"
 
@@ -3818,6 +3899,9 @@ msgstr "Сюн"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Сюн, молодой монах, ест тофу очень медленно. Говорит, каждый кусочек — маленькая медитация."
+
+msgid "Sickle"
+msgstr "Серп"
 
 msgid "Silk cloth"
 msgstr "Шёлковая ткань"
@@ -3848,6 +3932,9 @@ msgstr "Копчёные яйца"
 
 msgid "Smokehouse"
 msgstr "Коптильня"
+
+msgid "Smokes fish and eggs slowly over cherry wood."
+msgstr "Медленно коптит рыбу и яйца на вишнёвых дровах."
 
 msgid "Snow"
 msgstr "Снег"
@@ -4464,6 +4551,9 @@ msgstr "Это наше имя"
 msgid "This land is yours."
 msgstr "Эта земля ваша."
 
+msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
+msgstr "Нужно: %s. Купите в лавке Тамы (Инструменты). Каждый изнашивается после %d применений."
+
 msgid "This one"
 msgstr "Этот"
 
@@ -4832,6 +4922,12 @@ msgstr "Белое знамя"
 
 msgid "White strawberries"
 msgstr "Белая клубника"
+
+msgid "Wild hare"
+msgstr "Дикий заяц"
+
+msgid "Wild mulberries"
+msgstr "Дикая шелковица"
 
 msgid "Willow"
 msgstr "Ива"

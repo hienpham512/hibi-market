@@ -63,6 +63,9 @@ msgstr "%d tareas hoy, %d cobradas. Más tareas a medida que crece el pueblo."
 msgid "%d unread"
 msgstr "%d sin leer"
 
+msgid "%d uses left"
+msgstr "%d usos restantes"
+
 msgid "%d waiting"
 msgstr "%d esperando"
 
@@ -83,6 +86,9 @@ msgstr "%d銭 el plantón"
 
 msgid "%d銭 each"
 msgstr "%d銭 cada uno"
+
+msgid "%d銭 each · %d uses"
+msgstr "%d銭 cada uno · %d usos"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d al día"
@@ -186,6 +192,9 @@ msgstr "%s · %s"
 msgid "%s × %s m"
 msgstr "%s × %s m"
 
+msgid "%s ×%d: %d uses in all."
+msgstr "%s ×%d: %d usos en total."
+
 msgid "%s's order ran out: they left sad."
 msgstr "El pedido de %s caducó: se fue triste."
 
@@ -197,9 +206,6 @@ msgstr "%s: cosechar %d"
 
 msgid "%s: make %d"
 msgstr "%s: hacer %d"
-
-msgid "%s: yours to keep."
-msgstr "%s: tuyo para siempre."
 
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
@@ -233,6 +239,9 @@ msgstr "La ficha de un cliente"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Un puesto de abanicos y cometas en el pueblo: más clientes llevan abanico."
+
+msgid "A fish"
+msgstr "Un pez"
 
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Una nasa en la mano: haz clic en un lugar de pesca para ponerla."
@@ -471,6 +480,12 @@ msgstr "¡Y la fiesta sigue! Sigue cultivando, sigue construyendo. ¿Quién sabe
 msgid "Angler"
 msgstr "Pescador"
 
+msgid "Animal pens"
+msgstr "Corrales"
+
+msgid "Animal trap"
+msgstr "Trampa para animales"
+
 msgid "Animals"
 msgstr "Animales"
 
@@ -552,14 +567,14 @@ msgstr "Bambú"
 msgid "Bamboo fence"
 msgstr "Valla de bambú"
 
+msgid "Bamboo grove"
+msgstr "Bosque de bambú"
+
 msgid "Bamboo screen"
 msgstr "Biombo de bambú"
 
 msgid "Bamboo shoots"
 msgstr "Brotes de bambú"
-
-msgid "Bamboo stand"
-msgstr "Bambusal"
 
 msgid "Bare soil"
 msgstr "Tierra desnuda"
@@ -608,6 +623,9 @@ msgstr "Establo más grande"
 
 msgid "Bigger coop"
 msgstr "Gallinero más grande"
+
+msgid "Bigger pond"
+msgstr "Estanque más grande"
 
 msgid "Bigger stalls hold more and sell faster."
 msgstr "Los puestos más grandes guardan más y venden más rápido."
@@ -663,6 +681,9 @@ msgstr "Comprado al barco mercante: %s"
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Comprado: espera en tu almacén. Colócalo con Construir."
 
+msgid "Breaks the forest's rocks: stone, moss, clay and iron ore."
+msgstr "Rompe las rocas del bosque: piedra, musgo, arcilla y mineral de hierro."
+
 msgid "Breezy nights"
 msgstr "Noches de brisa"
 
@@ -680,6 +701,9 @@ msgstr "Llena de vida cada rincón: puestos, juegos, música. A los espíritus l
 
 msgid "Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse."
 msgstr "Trae tus productos y se los venderé a quien aún venga. Mis estantes se llenan desde tu almacén."
+
+msgid "Bug net"
+msgstr "Red para insectos"
 
 msgid "Build"
 msgstr "Construir"
@@ -816,6 +840,12 @@ msgstr "Cama del gato"
 msgid "Catch %d fish"
 msgstr "Pescar %d peces"
 
+msgid "Catches insects on the forest's old trees."
+msgstr "Atrapa insectos en los árboles viejos del bosque."
+
+msgid "Catches small animals gently; nothing is hurt."
+msgstr "Atrapa animalitos con cuidado; ninguno sale herido."
+
 msgid "Cats"
 msgstr "Gatos"
 
@@ -900,11 +930,11 @@ msgstr "Cobrado"
 msgid "Clam miso soup"
 msgstr "Sopa de miso con almejas"
 
-msgid "Cleaning tool"
-msgstr "Herramienta de limpieza"
+msgid "Clay"
+msgstr "Arcilla"
 
-msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
-msgstr "Herramienta de limpieza: quita un árbol en modo construcción y te devuelve la mitad. Se conserva."
+msgid "Clay bank"
+msgstr "Ribazo de arcilla"
 
 msgid "Clear"
 msgstr "Despejado"
@@ -920,6 +950,12 @@ msgstr "Tiempo despejado, vistas al río"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Para quitar un árbol hace falta la herramienta de limpieza (la tienda de herramientas)."
+
+msgid "Clearing tool"
+msgstr "Herramienta de desbroce"
+
+msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
+msgstr "Despeja un árbol o una roca en tu terreno en modo construcción; se devuelve la mitad del precio del árbol."
 
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Haz clic en un producto para vender uno a precio base. Los pedidos pagan más."
@@ -1077,6 +1113,9 @@ msgstr "Establo"
 msgid "Cow feed"
 msgstr "Pienso para vacas"
 
+msgid "Cows give milk after their feed."
+msgstr "Las vacas dan leche tras su pienso."
+
 msgid "Crate loaded"
 msgstr "Caja cargada"
 
@@ -1127,6 +1166,12 @@ msgstr "Los clientes a veces dejan kokorozuke, una propina: más a menudo los ra
 
 msgid "Customers walk by and buy what they like."
 msgstr "Los clientes pasan y compran lo que les gusta."
+
+msgid "Cuts herbs, grass and reeds."
+msgstr "Corta hierbas, pasto y juncos."
+
+msgid "Cuts wood from the forest's trees and bamboo from its groves."
+msgstr "Corta madera de los árboles del bosque y bambú de sus bosquecillos."
 
 msgid "Daichi"
 msgstr "Daichi"
@@ -1215,6 +1260,9 @@ msgstr "¿Te conté del señuelo que perdí? Se lo llevó la carpa más grande d
 msgid "Did you hear? The temple bell rang by itself last night. The spirits are pleased."
 msgstr "¿Lo oíste? Anoche la campana del templo sonó sola. Los espíritus están contentos."
 
+msgid "Digs bamboo shoots, roots and clay."
+msgstr "Desentierra brotes de bambú, raíces y arcilla."
+
 msgid "Dirt path"
 msgstr "Camino de tierra"
 
@@ -1295,6 +1343,9 @@ msgstr "Cada parcela: %s. Las siguientes cuestan un poco más."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Cada venta tarda %s s aquí (nivel %d). Mejorar el puesto o contratar a un vendedor la acelera; una cola larga en un pueblo concurrido pide abrir otro puesto."
+
+msgid "Each tool wears out after its uses; the next one of your stack takes over."
+msgstr "Cada herramienta se gasta tras sus usos; la siguiente de tu montón la sustituye."
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Cada nivel del pueblo abre nuevos cultivos, recetas, edificios y decoraciones.\nLa tarjeta de nivel muestra lo nuevo: búscalo en las tiendas y en el modo construcción."
@@ -1419,11 +1470,11 @@ msgstr "Ampliar la granja: %s"
 msgid "Expand to %d animals"
 msgstr "Ampliar a %d animales"
 
+msgid "Factories"
+msgstr "Talleres"
+
 msgid "Fair"
 msgstr "Feria"
-
-msgid "Fallen branch"
-msgstr "Rama caída"
 
 msgid "Falling leaves"
 msgstr "Hojas que caen"
@@ -1442,6 +1493,9 @@ msgstr "Animales de la granja"
 
 msgid "Farm helpers"
 msgstr "Ayudantes de la granja"
+
+msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
+msgstr "El personal de la granja cuida cultivos, animales y huerto por ti; cada uno cobra a diario."
 
 msgid "Farm store"
 msgstr "Tienda de la granja"
@@ -1554,6 +1608,9 @@ msgstr "Cuarto creciente"
 msgid "Fish Book"
 msgstr "Libro de peces"
 
+msgid "Fish fed soybeans grow into ayu, carp or clams."
+msgstr "Los peces alimentados con soja se convierten en ayu, carpas o almejas."
+
 msgid "Fish pond"
 msgstr "Estanque de peces"
 
@@ -1623,8 +1680,14 @@ msgstr "Los puestos de comida cocinan sus platos con tus ingredientes.\nElige cu
 msgid "For the %s."
 msgstr "Para: %s."
 
+msgid "Forager's basket"
+msgstr "Cesta de recolección"
+
 msgid "Forest"
 msgstr "Bosque"
+
+msgid "Forest tree"
+msgstr "Árbol del bosque"
 
 msgid "Fortune booth"
 msgstr "Puesto de la fortuna"
@@ -1815,6 +1878,9 @@ msgstr "de mano verde"
 msgid "Grilled ayu"
 msgstr "Ayu a la parrilla"
 
+msgid "Grinds grain and beans into feed for every animal."
+msgstr "Muele grano y legumbres para el pienso de cada animal."
+
 msgid "Ground"
 msgstr "El suelo"
 
@@ -1962,6 +2028,9 @@ msgstr "Heita"
 msgid "Helper"
 msgstr "Ayudante"
 
+msgid "Hens lay eggs after a meal of rice."
+msgstr "Las gallinas ponen huevos tras comer arroz."
+
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Su padre está un poco mejor. Te envió una nota de agradecimiento con una letra muy temblorosa."
 
@@ -1991,6 +2060,9 @@ msgstr "Pista: %s"
 
 msgid "Hire %s"
 msgstr "Contratar a %s"
+
+msgid "Hire staff"
+msgstr "Contratar personal"
 
 msgid "Hiring"
 msgstr "Contrataciones"
@@ -2094,6 +2166,9 @@ msgstr "Antes, cuando se encendían los farolillos, los espíritus venían al me
 msgid "In your cart: %d銭 (paid when you press Done)"
 msgstr "En tu carrito: %d銭 (se paga al pulsar Hecho)"
 
+msgid "In your storehouse: place it with Build"
+msgstr "En tu almacén: colócalo con Construir"
+
 msgid "Inari shrine"
 msgstr "Santuario Inari"
 
@@ -2109,14 +2184,14 @@ msgstr "Estandarte índigo"
 msgid "Info"
 msgstr "Info"
 
-msgid "Insect net"
-msgstr "Red de insectos"
-
-msgid "Insect net: catches the beetles on the forest's old trees. Kept."
-msgstr "Red de insectos: atrapa los escarabajos de los árboles viejos del bosque. Se conserva."
-
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro de una habitación, lejos de las paredes"
+
+msgid "Iron ore"
+msgstr "Mineral de hierro"
+
+msgid "Iron vein"
+msgstr "Veta de hierro"
 
 msgid "Ishida"
 msgstr "Ishida"
@@ -3057,8 +3132,8 @@ msgstr "El viejo Tetsu"
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "El viejo Tetsu cambia una historia por una taza de té. Hoy toca la de la carpa grande como un barco."
 
-msgid "Old cedar log"
-msgstr "Viejo tronco de cedro"
+msgid "Old cedar"
+msgstr "Cedro viejo"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Anciano que aviva el carbón tarareando."
@@ -3251,6 +3326,9 @@ msgstr "Pico"
 
 msgid "Picked"
 msgstr "Recogido"
+
+msgid "Picks mushrooms, berries and wild plants."
+msgstr "Recoge setas, bayas y plantas silvestres."
 
 msgid "Picturesque"
 msgstr "pintoresco"
@@ -3795,6 +3873,9 @@ msgstr "Casa tienda"
 msgid "Shops need customers, and customers need homes."
 msgstr "Las tiendas necesitan clientes, y los clientes, casas."
 
+msgid "Shovel"
+msgstr "Pala"
+
 msgid "Show or hide the goals"
 msgstr "Mostrar u ocultar los objetivos"
 
@@ -3818,6 +3899,9 @@ msgstr "Shun"
 
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Shun, el joven monje, come su tofu muy despacio. Dice que cada bocado es una pequeña meditación."
+
+msgid "Sickle"
+msgstr "Hoz"
 
 msgid "Silk cloth"
 msgstr "Tela de seda"
@@ -3848,6 +3932,9 @@ msgstr "Huevos ahumados"
 
 msgid "Smokehouse"
 msgstr "Ahumadero"
+
+msgid "Smokes fish and eggs slowly over cherry wood."
+msgstr "Ahúma pescado y huevos despacio con madera de cerezo."
 
 msgid "Snow"
 msgstr "Nieve"
@@ -4464,6 +4551,9 @@ msgstr "Este es nuestro nombre"
 msgid "This land is yours."
 msgstr "Este terreno es tuyo."
 
+msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
+msgstr "Hace falta: %s. Cómpralos en la tienda de Tama (Herramientas). Cada uno se gasta tras %d usos."
+
 msgid "This one"
 msgstr "Esta"
 
@@ -4832,6 +4922,12 @@ msgstr "Estandarte blanco"
 
 msgid "White strawberries"
 msgstr "Fresas blancas"
+
+msgid "Wild hare"
+msgstr "Liebre silvestre"
+
+msgid "Wild mulberries"
+msgstr "Moras silvestres"
 
 msgid "Willow"
 msgstr "Sauce"

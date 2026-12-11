@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"feed_mill"
+display_name = "Feed mill"
+description = "Grinds grain and beans into feed for every animal."
+kind = "workshop"
+cost = 300
+unlock_level = 4
+models = Array[String](["res://assets/models/world/ws_feed_mill_lv1.glb", "res://assets/models/world/ws_feed_mill_lv2.glb", "res://assets/models/world/ws_feed_mill_lv3.glb"])
+icon = "cow_feed"

@@ -4676,3 +4676,30 @@ blueprints, Done pays and builds them, Don't buy takes one away. In the farmhous
 Done pays. All pass. Pictures b3_* in docs/screenshots/polish03.
 Not done: moving the farm's planted (free) trees in build mode; they are not layout pieces (their key is their
 position).
+
+## D346 — Polish-03 #12–16: stores, tools, farm buildings, the forest (11 Dec 2026)
+- #12: buying seeds, farming items or tools keeps the store open, its counts refreshed (seeds still come to hand for
+  when it closes). Decorations and saplings were already buy-only (#10).
+- #13: Tama's store has a Staff section with "Hire staff".
+- #14: Tama's store sections are Seeds, Trees, Tools, Farming items, Decorations, Factories, Animal pens and Staff.
+  - Farm buildings are data (`FarmBuildingData`, data/farm_buildings), and `MarketRules.FARM_BUILD` and `ANIMALS`
+    are read from it.
+  - A building not built yet is not on the farm (no building site). It is bought into the storehouse
+    ("building:<id>", one of each, via `pay_build_cart`) and placed with build mode; on Done, `place_farm_building`
+    builds it where it stands (a pen with its first animals). An older save's built ones stay where they were.
+- #15: tools are used up (see economy.md: price, uses and level of each). There are new tools: saw, pickaxe, sickle,
+  forager's basket, shovel and animal trap, besides the bug net and the clearing tool.
+  - `FarmItemData.uses`, `GameState.tool_wear`, `MarketRules.use_tool` / `tool_uses`. The "bought once" rule is
+    gone.
+  - The tool's ids are `tool_*`, because saw, pickaxe and axe are already building materials.
+  - New pictures, realistic: shovel, basket, animal trap, clay, iron ore, hare (and their line icons).
+- #16: the forest's pick-up spots are gone, and there is no glade round each thing. What is gathered is the forest
+  itself:
+  - trees and bamboo (saw), rocks (pickaxe: stone, moss, iron ore), yomogi (sickle), wild mulberries and matsutake
+    (basket), bamboo shoots and clay (shovel), insects on the old trees (bug net), wild hares (trap);
+  - 82 things in 8 kinds (tools/data/forest_layout.py, forest_finds.py);
+  - each has its own UTC cooldown: a tree or rock stays as it is, plants grow back from small, a hare runs off and
+    comes back, an insect is shown on its tree while it is there.
+  - New world models: `hare_a`, `forest_shoots_a`.
+Tests updated: the forest's tools and stacks; 8 kinds of things. The build probe buys the feed mill in the store,
+places it with build mode, and Done builds it where it was put.

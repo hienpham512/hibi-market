@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"iron_vein"
+display_name = "Iron vein"
+group = &"rock"
+tool = &"tool_pickaxe"
+item = &"iron_ore"
+amount = Vector2i(1, 2)
+tier = 2
+respawn_seconds = 1800
+weight = 13.0

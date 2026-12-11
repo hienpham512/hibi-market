@@ -12,14 +12,23 @@ SHARE = [50, 25, 13, 7, 4, 1]
 RESPAWN = [600, 900, 1800, 3600, 7200, 14400]  # (seconds: rarer finds leave their spot empty longer)
 
 # id, name, group, tool, item, (from, to), tier
+# Polish-03 #16 (the owner: "remove every remaining pick-up spot; forest resources are the trees, rocks, plants and
+# animals themselves; the right tool gathers from them, then each has a UTC cooldown"): each group is a kind of thing
+# standing in the forest, gathered with its own tool (#15): trees and bamboo the saw, rocks the pickaxe, herbs the
+# sickle, mushrooms and berries the basket, shoots and clay the shovel, insects the bug net, small animals the trap.
 FINDS = [
-    ("fallen_branch", "Fallen branch", "wood", "cleaning_tool", "wood", (2, 3), 0),
-    ("old_cedar_log", "Old cedar log", "wood", "cleaning_tool", "wood", (4, 6), 1),
-    ("rocks", "Rocks", "stone", "cleaning_tool", "stone", (2, 3), 0),
-    ("mossy_rock", "Mossy rock", "stone", "cleaning_tool", "koke", (1, 2), 1),
-    ("bamboo_stand", "Bamboo stand", "bamboo", "cleaning_tool", "bamboo", (2, 3), 0),
-    ("yomogi_patch", "Yomogi patch", "plant", "cleaning_tool", "yomogi", (2, 3), 0),
-    ("matsutake_ring", "Matsutake ring", "plant", "cleaning_tool", "matsutake", (1, 2), 2),
+    ("forest_tree", "Forest tree", "tree", "tool_saw", "wood", (2, 3), 0),
+    ("old_cedar", "Old cedar", "tree", "tool_saw", "wood", (4, 6), 1),
+    ("bamboo_stand", "Bamboo grove", "bamboo", "tool_saw", "bamboo", (2, 3), 0),
+    ("rocks", "Rocks", "rock", "tool_pickaxe", "stone", (2, 3), 0),
+    ("mossy_rock", "Mossy rock", "rock", "tool_pickaxe", "koke", (1, 2), 1),
+    ("iron_vein", "Iron vein", "rock", "tool_pickaxe", "iron_ore", (1, 2), 2),
+    ("yomogi_patch", "Yomogi patch", "herb", "tool_sickle", "yomogi", (2, 3), 0),
+    ("mulberry_bush", "Wild mulberries", "forage", "tool_basket", "kuwa", (2, 3), 0),
+    ("matsutake_ring", "Matsutake ring", "forage", "tool_basket", "matsutake", (1, 2), 2),
+    ("bamboo_shoots", "Bamboo shoots", "dig", "tool_shovel", "bamboo_shoot", (1, 2), 0),
+    ("clay_bank", "Clay bank", "dig", "tool_shovel", "clay", (2, 3), 1),
+    ("wild_hare", "Wild hare", "animal", "tool_trap", "hare", (1, 1), 1),
     ("bell_cricket", "Bell cricket", "critter", "net", "suzumushi", (1, 1), 0),
     ("rhinoceros_beetle", "Rhinoceros beetle", "critter", "net", "kabutomushi", (1, 1), 1),
     ("stag_beetle", "Stag beetle", "critter", "net", "kuwagata", (1, 1), 2),

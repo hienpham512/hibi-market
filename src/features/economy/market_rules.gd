@@ -32,21 +32,48 @@ extends RefCounted
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
 ## The farm's buildings that are built first (id -> [coins, market level]).
-const FARM_BUILD: Dictionary = {"chicken_coop": [180, 2], "cow_barn": [450, 4], "fish_pond": [250, 4], "feed_mill": [300, 4],
-	"smokehouse": [800, 9]}  # (D253: the grill, sushi bench and noodle stall are gone: their dishes are cooked at stalls)
-## The animals (D97, like Hibi Town's ranch): each eats one `feed` and gives one `product` after `seconds`; a pen starts
-## with `caps[0]` animals and grows to caps[1], caps[2] (`expand`: [coins, level] each); more animals cost `price`, each
-## one after 25% more; `xp` a collect.
-const ANIMALS: Dictionary = {
-	"chicken_coop": {"feed": "rice", "product": "egg", "seconds": 240, "caps": [3, 6, 9], "expand": [[600, 5], [1500, 8]],
-		"price": 150, "xp": 2},
-	"cow_barn": {"feed": "cow_feed", "product": "milk", "seconds": 480, "caps": [2, 4, 6], "expand": [[1200, 6], [2800, 9]],
-		"price": 450, "xp": 4},
-	# (D127, like Hibi Town's fish pond: fish fed soybeans give ayu for the grill and the sushi bench; the river and
-	# lake fishing spots on the farm are gone)
-	"fish_pond": {"feed": "soybeans", "product": "ayu", "seconds": 600, "caps": [3, 5, 7], "expand": [[900, 6], [2000, 9]],
-		"price": 200, "xp": 3},
-}
+## Polish-03 #14, #19–20: the farm's buildings are data (data/farm_buildings, FarmBuildingData): what each costs and
+## the level it opens at, id -> [coins, level] (FARM_BUILD); and its animals (D97, like Hibi Town's ranch: each eats
+## one `feed` and gives one `product` after `seconds`; a pen starts with `caps[0]` animals and grows to caps[1],
+## caps[2] (`expand`: [coins, level] each); more animals cost `price`, each one after 25% more; `xp` a collect), id ->
+## {feed, product, seconds, caps, expand, price, xp} (ANIMALS).
+const FARM_BUILDINGS_DIR: String = "res://data/farm_buildings"
+static var FARM_BUILD: Dictionary = _farm_table(false)
+static var ANIMALS: Dictionary = _farm_table(true)
+
+
+static func farm_buildings() -> Array[FarmBuildingData]:
+	var out: Array[FarmBuildingData] = []
+	for f: String in ResourceLoader.list_directory(FARM_BUILDINGS_DIR):
+		var d := load(FARM_BUILDINGS_DIR.path_join(f.trim_suffix(".remap"))) as FarmBuildingData if f.contains(".tres") else null
+		if d != null:
+			out.append(d)
+	out.sort_custom(func(a: FarmBuildingData, b: FarmBuildingData) -> bool:
+		return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
+	return out
+
+
+static func farm_building(id: String) -> FarmBuildingData:
+	for d: FarmBuildingData in farm_buildings():
+		if String(d.id) == id:
+			return d
+	return null
+
+
+static func _farm_table(animals: bool) -> Dictionary:
+	var out: Dictionary = {}
+	for d: FarmBuildingData in farm_buildings():
+		if not animals:
+			out[String(d.id)] = [d.cost, d.unlock_level]
+		elif d.kind == "pen":
+			var expand: Array = []
+			for e: Vector2i in d.expand:
+				expand.append([e.x, e.y])
+			out[String(d.id)] = {"feed": String(d.feed), "product": String(d.product), "seconds": d.seconds, "caps": Array(d.caps),
+				"expand": expand, "price": d.animal_price, "xp": d.xp}
+	return out
+
+
 ## D242 (the owner: "the pond raises them"): what the fish pond can raise, all fed soybeans: fish -> [the water to
 ## open first ("" none), seconds]. The player chooses (set_pond_fish); each fish fed raises the choice of that moment.
 const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi": ["lake", 900]}
@@ -102,7 +129,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -518,7 +545,7 @@ func _remove_tree(r: BackendRequest) -> BackendResult:
 	var model := String(r.payload.get("model", ""))
 	if model.is_empty():
 		return _no(&"bad_request")
-	if int(game.farm_items.get("cleaning_tool", 0)) <= 0:
+	if not use_tool(game, "cleaning_tool"):
 		return _no(&"no_cleaning_tool")
 	var cost: int = 0
 	var cat := load("res://data/catalog/catalog.tres") as DecorCatalog
@@ -1733,6 +1760,31 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #14 (the owner: "factories and animal pens are bought in Tama's store and placed with build mode"): a farm
+## building the player bought (in their stock, "building:<id>") set down on the farm: it is built there, a pen with
+## its first animals (hungry). Where it stands is kept with the farm's layout changes.
+##   place_farm_building {id, x, z, yaw}
+func _place_farm_building(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("id", ""))
+	var key: String = "building:" + id
+	if not FARM_BUILD.has(id) or game.farm_built.has(id):
+		return _no(&"bad_request")
+	if int(game.decor_owned.get(key, 0)) <= 0:
+		return _no(&"none_owned")
+	game.decor_owned.erase(key)
+	game.farm_built[id] = true
+	game.place_edits(&"farm").buildings[id] = [float(r.payload.get("x", 0.0)), float(r.payload.get("z", 0.0)), float(r.payload.get("yaw", 0.0))]
+	if ANIMALS.has(id):
+		var list: Array = []
+		list.resize(int(ANIMALS[id].caps[0]))
+		list.fill(0)
+		game.animals[id] = list
+	game.add_xp(20)
+	game.record(&"build")
+	game.record(StringName("build_" + id))
+	return _ok()
+
+
 ## Polish-03 #8 (the owner: "clicking an object: Move, Put back to inventory, Sell (50%) or Destroy"): a piece taken
 ## away for nothing (what sits on it goes to storage, the goods on its shelves back to the storehouse).
 func _destroy_piece(r: BackendRequest) -> BackendResult:
@@ -2054,6 +2106,37 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #15 (the owner: "tools are consumables; each tool has a number of uses and is bought in stacks"): one use of
+## a tool; false if the player has none. The one in hand wears down; worn out, the next one of the stack is taken.
+static func use_tool(state: GameState, tool: String) -> bool:
+	var have: int = int(state.farm_items.get(tool, 0))
+	if have <= 0:
+		return false
+	var data: FarmItemData = state.farm_item_types.get(StringName(tool)) as FarmItemData
+	var full: int = maxi(1, data.uses if data != null else 1)
+	var left: int = int(state.tool_wear.get(tool, full)) - 1
+	if left <= 0:
+		state.farm_items[tool] = have - 1
+		if have - 1 <= 0:
+			state.farm_items.erase(tool)
+			state.tool_wear.erase(tool)
+		else:
+			state.tool_wear[tool] = full
+	else:
+		state.tool_wear[tool] = left
+	return true
+
+
+## All the uses left of a tool: the one in hand, and the stack's fresh ones.
+static func tool_uses(state: GameState, tool: String) -> int:
+	var have: int = int(state.farm_items.get(tool, 0))
+	if have <= 0:
+		return 0
+	var data: FarmItemData = state.farm_item_types.get(StringName(tool)) as FarmItemData
+	var full: int = maxi(1, data.uses if data != null else 1)
+	return int(state.tool_wear.get(tool, full)) + (have - 1) * full
+
+
 func _buy_farm_item(r: BackendRequest) -> BackendResult:
 	var item: FarmItemData = game.farm_item_types.get(StringName(r.payload.get("item", ""))) as FarmItemData
 	var n: int = int(r.payload.get("count", 1))
@@ -2061,8 +2144,7 @@ func _buy_farm_item(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if item.unlock_level > game.level:
 		return _no(&"locked")
-	if item.effect == FarmItemData.Effect.TOOL and (n != 1 or int(game.farm_items.get(String(item.id), 0)) > 0):
-		return _no(&"already_owned")  # (a tool is bought once and kept)
+	# (polish-03 #15: tools are bought in stacks and wear out: no more "bought once and kept")
 	if game.coins < item.price * n:
 		return _no(&"not_enough_coins")
 	game.coins -= item.price * n
@@ -2246,19 +2328,26 @@ static func forest_group(index: int) -> String:
 	return group_of(piece) if piece.kind == PlacePiece.Kind.GATHER else ""
 
 
-## What kind of spot a piece is, by its model: a fallen branch (wood), rocks, bamboo, plants (ferns, mushrooms), or an
-## old tree where the animals are (critter).
+## What kind of thing a forest piece is, by its model (polish-03 #16): a tree (the saw), bamboo (the saw), rocks (the
+## pickaxe), herbs (the sickle), mulberries and mushrooms (the basket), shoots and clay (the shovel), an old tree where
+## the insects are (critter: the bug net) or a wild hare (the trap).
 static func group_of(piece: PlacePiece) -> String:
 	var path: String = piece.model.resource_path if piece.model != null else ""
 	if path.contains("rock"):
-		return "stone"
+		return "rock"
 	if path.contains("bamboo"):
 		return "bamboo"
-	if path.contains("fern") or path.contains("mushroom"):
-		return "plant"
-	if path.contains("/tree_"):
+	if path.contains("fern"):
+		return "herb"
+	if path.contains("mushroom") or path.contains("bush_kuwa"):
+		return "forage"
+	if path.contains("shoots"):
+		return "dig"
+	if path.contains("hare"):
+		return "animal"
+	if path.contains("tree_maple") or path.contains("tree_ginkgo"):
 		return "critter"
-	return "wood"
+	return "tree"
 
 
 ## The find standing at a forest spot now: drawn from its group by rarity shares, the same all through one growth
@@ -2294,7 +2383,7 @@ func _gather(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if gather_left(game, spot) > 0:
 		return _no(&"not_ready")
-	if material == "kabutomushi" and int(game.farm_items.get("net", 0)) <= 0:
+	if material == "kabutomushi" and not use_tool(game, "net"):
 		return _no(&"needs_net")
 	var n: int = 2 + (hash(spot + str(game.now() / 60)) % 2)  # (2 or 3: the rules decide, never the client)
 	if FOREST_FINDS.has(material):
@@ -2318,7 +2407,7 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if gather_left(game, spot) > 0:
 		return _no(&"not_ready")
-	if int(game.farm_items.get(String(find.tool), 0)) <= 0:
+	if not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
 		return _no(StringName("needs_" + String(find.tool)))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)

@@ -4,12 +4,12 @@
 
 [resource]
 script = ExtResource("1_f")
-id = &"fallen_branch"
-display_name = "Fallen branch"
-group = &"wood"
-tool = &"cleaning_tool"
-item = &"wood"
-amount = Vector2i(2, 3)
+id = &"bamboo_shoots"
+display_name = "Bamboo shoots"
+group = &"dig"
+tool = &"tool_shovel"
+item = &"bamboo_shoot"
+amount = Vector2i(1, 2)
 tier = 0
 respawn_seconds = 600
 weight = 50.0

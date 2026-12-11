@@ -4195,6 +4195,238 @@ ALL.update({n: (lambda f=f, n=n: _world(n, f)) for n, f in (("fishing_rod_a", fi
                                                             ("fish_creel_a", fish_creel_a), ("net_rack_a", net_rack_a))})
 
 
+def shovel3():
+    """Polish-03 #15: a digging spade (kuwa-style shovel): an ash handle with its grain and a worn D-grip, an iron
+    collar with rivets, a slightly dished blade with a rolled tread on top, rust at its edge and dirt on its face."""
+    rnd = _plant_start(411)
+    rod("Shaft", (0.0, 0.0, 0.1), (0.0, 0.0, 0.42), 0.014, WOODC, wood=True)
+    for sgn in (-1, 1):  # (the D-grip)
+        rod(f"Grip{sgn}", (0.0, 0.0, 0.42), (sgn * 0.03, 0.0, 0.47), 0.008, WOODC, wood=True)
+    rod("GripBar", (-0.032, 0.0, 0.47), (0.032, 0.0, 0.47), 0.01, rgb(122, 86, 52), wood=True)
+    pat(cyl("Collar", 0.019, 0.07, (0.0, 0.0, 0.12), rgb(78, 76, 74), verts=20), "metal", rust=True)
+    for z in (0.1, 0.14):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0045, location=(0.0, -0.019, z), segments=10, ring_count=6)
+        o = bpy.context.active_object
+        o.name = f"Rivet{z}"
+        o.data.materials.append(M())
+        P(o, rgb(120, 116, 110))
+    edge = [(-0.06, 0.0), (-0.065, -0.08), (-0.045, -0.15), (0.0, -0.175), (0.045, -0.15), (0.065, -0.08), (0.06, 0.0)]
+    blade("Blade", edge, 0.006, rgb(112, 114, 116), loc=(0.0, 0.0, 0.09), rust=True, bevel=0.002)
+    rod("Tread", (-0.062, 0.0, 0.09), (0.062, 0.0, 0.09), 0.007, rgb(96, 96, 98))
+    for i in range(14):  # (earth stuck to its face)
+        x, z = rnd.uniform(-0.045, 0.045), rnd.uniform(-0.07, 0.04)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.004, 0.009), subdivisions=1, location=(x, -0.004, z))
+        o = bpy.context.active_object
+        o.name = f"Dirt{i}"
+        o.scale = (1.0, 0.4, 1.0)
+        o.data.materials.append(M())
+        P(o, rgb(92, 70, 48) if i % 3 else rgb(120, 92, 60))
+    _plant_finish("shovel", tilt=0.25)
+
+
+def basket3():
+    """Polish-03 #15: a forager's basket (kago): split bamboo woven round a flat base, a wrapped rim, a bent-cane
+    handle tied at both sides, and what the forest gives inside: mushrooms, a few berries, fern tips."""
+    rnd = _plant_start(412)
+    body = lath("Basket", [(0.0, 0.0), (0.1, 0.0), (0.15, 0.05), (0.17, 0.13), (0.172, 0.15), (0.0, 0.15)], (0, 0, 0),
+                rgb(190, 160, 102), verts=48)
+    pat(body, "fibre", weave=True)
+    for k_ in range(4):
+        z = 0.02 + k_ * 0.04
+        r_ = [0.11, 0.145, 0.162, 0.17][k_]
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=0.0045, major_segments=44, minor_segments=6, location=(0, 0, z))
+        o = bpy.context.active_object
+        o.name = f"Ring{k_}"
+        o.data.materials.append(M())
+        P(o, rgb(156, 126, 74))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.172, minor_radius=0.01, major_segments=48, minor_segments=8, location=(0, 0, 0.15))
+    o = bpy.context.active_object
+    o.name = "Rim"
+    o.data.materials.append(M())
+    P(o, rgb(132, 100, 60))
+    _tube("Handle", [(-0.165, 0, 0.15), (-0.15, 0, 0.3), (0.0, 0, 0.37), (0.15, 0, 0.3), (0.165, 0, 0.15)], [0.008] * 5,
+          rgb(150, 112, 66), ring=10, cap=False)
+    for i in range(6):  # (mushrooms: shiitake caps, brown with pale cracks)
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0.02, 0.1)
+        x, y = math.cos(a) * d, math.sin(a) * d
+        cyl(f"Stem{i}", 0.008, 0.03, (x, y, 0.15), rgb(236, 226, 206), verts=12)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=rnd.uniform(0.026, 0.036), location=(x, y, 0.168), segments=20, ring_count=10)
+        cap = bpy.context.active_object
+        cap.name = f"Cap{i}"
+        cap.scale = (1.0, 1.0, 0.45)
+        cap.data.materials.append(M())
+        pat(cap, "skin")
+        P(cap, rgb(rnd.randint(110, 140), rnd.randint(72, 92), rnd.randint(48, 60)))
+    for i in range(8):  # (wild berries)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=rnd.uniform(0.007, 0.01), location=(rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), 0.16),
+                                             segments=12, ring_count=8)
+        b = bpy.context.active_object
+        b.name = f"Berry{i}"
+        b.data.materials.append(M())
+        P(b, rgb(rnd.randint(150, 190), rnd.randint(20, 40), rnd.randint(40, 70)))
+    for i in range(3):  # (fern tips curling over the rim)
+        a = 0.6 + i * 1.9
+        _tube(f"Fern{i}", [(math.cos(a) * 0.08, math.sin(a) * 0.08, 0.15), (math.cos(a) * 0.15, math.sin(a) * 0.15, 0.22),
+                           (math.cos(a) * 0.19, math.sin(a) * 0.19, 0.2)], [0.004, 0.003, 0.002], rgb(96, 140, 60), ring=6, cap=False)
+    _plant_finish("basket")
+
+
+def animal_net3():
+    """Polish-03 #15: a small-animal trap: a box of split bamboo bars, its sliding door held up by a cord to the trigger,
+    a bundle of greens inside as bait (nothing hurt: the animal is caught to be let go or kept)."""
+    rnd = _plant_start(413)
+    cane = rgb(196, 168, 108)
+    w, d, h = 0.17, 0.11, 0.12
+    for x in (-w, w):
+        for y in (-d, d):
+            rod(f"Post{x}{y}", (x, y, 0.0), (x, y, h), 0.007, rgb(150, 116, 70), wood=True)
+    for k_ in range(9):  # (the bars along its sides and top)
+        x = -w + k_ * (2 * w / 8)
+        for y in (-d, d):
+            rod(f"Side{k_}{y}", (x, y, 0.0), (x, y, h), 0.0035, cane)
+        rod(f"Top{k_}", (x, -d, h), (x, d, h), 0.0035, cane)
+    for z in (0.0, h):
+        for y in (-d, d):
+            rod(f"Rail{z}{y}", (-w, y, z), (w, y, z), 0.006, rgb(160, 126, 78), wood=True)
+    for k_ in range(6):  # (the door, raised)
+        y = -d + k_ * (2 * d / 5)
+        rod(f"Door{k_}", (w + 0.002, y, h * 0.55), (w + 0.002, y, h * 1.5), 0.0035, cane)
+    rod("DoorBar", (w + 0.002, -d, h * 1.5), (w + 0.002, d, h * 1.5), 0.005, rgb(150, 116, 70), wood=True)
+    _tube("Cord", [(w, 0, h * 1.5), (0.05, 0, h * 1.55), (-0.05, 0, h + 0.01), (-0.08, 0, 0.04)], [0.0018] * 4, rgb(220, 210, 180),
+          ring=5, cap=False)
+    for i in range(7):  # (the bait: daikon leaves and clover)
+        a = rnd.uniform(0, math.tau)
+        _tube(f"Bait{i}", [(-0.08, 0, 0.005), (-0.08 + math.cos(a) * 0.04, math.sin(a) * 0.03, 0.03)], [0.004, 0.001],
+              rgb(rnd.randint(70, 110), rnd.randint(130, 170), rnd.randint(50, 70)), ring=6, cap=False)
+    _plant_finish("animal_net", tilt=0.2)
+
+
+def _hare(name, scale=1.0):
+    """A Japanese hare sitting up: a soft rounded body in warm grey-brown, paler belly and chin, long ears with a pink
+    inside and dark tips, a white tail, big dark eyes with a highlight, whiskers, folded haunches and forepaws."""
+    rnd = _plant_start(414)
+    fur = rgb(150, 122, 92)
+    belly = rgb(214, 200, 178)
+    s_ = scale
+    pat(_tube("Body", [(0, -0.16 * s_, 0.1 * s_), (0, -0.06 * s_, 0.13 * s_), (0, 0.05 * s_, 0.15 * s_), (0, 0.11 * s_, 0.2 * s_)],
+              [0.085 * s_, 0.11 * s_, 0.095 * s_, 0.06 * s_], fur, ring=28, flat=1.05), "speckle")
+    pat(ball("Belly", 0.07 * s_, (0, 0.03 * s_, 0.09 * s_), belly, sc=(1.0, 1.2, 0.8)), "speckle")
+    for sgn in (-1, 1):  # (the haunches, folded)
+        pat(ball(f"Haunch{sgn}", 0.07 * s_, (sgn * 0.065 * s_, -0.1 * s_, 0.08 * s_), fur, sc=(0.8, 1.3, 0.9)), "speckle")
+        _tube(f"Foot{sgn}", [(sgn * 0.07 * s_, -0.06 * s_, 0.015 * s_), (sgn * 0.075 * s_, 0.06 * s_, 0.012 * s_)],
+              [0.022 * s_, 0.016 * s_], belly, ring=12, flat=0.6)
+        _tube(f"Paw{sgn}", [(sgn * 0.035 * s_, 0.1 * s_, 0.13 * s_), (sgn * 0.035 * s_, 0.13 * s_, 0.04 * s_), (sgn * 0.035 * s_, 0.15 * s_, 0.015 * s_)],
+              [0.016 * s_, 0.013 * s_, 0.012 * s_], fur, ring=12)
+    head = Vector((0, 0.15 * s_, 0.27 * s_))
+    pat(ball("Head", 0.07 * s_, tuple(head), fur, sc=(0.9, 1.25, 0.95)), "speckle")
+    pat(ball("Muzzle", 0.035 * s_, tuple(head + Vector((0, 0.07, -0.02)) * 1.0), belly, sc=(1.1, 1.0, 0.8)), "speckle")
+    ball("Nose", 0.008 * s_, tuple(head + Vector((0, 0.1 * s_, -0.005 * s_))), rgb(150, 96, 96))
+    for sgn in (-1, 1):
+        ball(f"Eye{sgn}", 0.014 * s_, tuple(head + Vector((sgn * 0.045 * s_, 0.035 * s_, 0.015 * s_))), rgb(28, 20, 16))
+        ball(f"Glint{sgn}", 0.004 * s_, tuple(head + Vector((sgn * 0.052 * s_, 0.045 * s_, 0.025 * s_))), rgb(250, 250, 250))
+        base = head + Vector((sgn * 0.022 * s_, -0.02 * s_, 0.05 * s_))
+        tip = base + Vector((sgn * 0.035 * s_, -0.08 * s_, 0.17 * s_))
+        pat(_tube(f"Ear{sgn}", [tuple(base), tuple(base.lerp(tip, 0.5) + Vector((sgn * 0.01 * s_, 0, 0))), tuple(tip)],
+                  [0.02 * s_, 0.024 * s_, 0.006 * s_], fur, ring=14, flat=0.45), "speckle")
+        _tube(f"EarIn{sgn}", [tuple(base + Vector((0, 0.008 * s_, 0.01 * s_))), tuple(base.lerp(tip, 0.55) + Vector((0, 0.01 * s_, 0)))],
+              [0.012 * s_, 0.008 * s_], rgb(226, 170, 160), ring=10, flat=0.3)
+        _tube(f"EarTip{sgn}", [tuple(base.lerp(tip, 0.88)), tuple(tip)], [0.008 * s_, 0.004 * s_], rgb(50, 40, 32), ring=8, flat=0.45)
+        for w in range(3):  # (whiskers)
+            a = head + Vector((sgn * 0.02 * s_, 0.09 * s_, -0.012 * s_))
+            _tube(f"Whisk{sgn}{w}", [tuple(a), tuple(a + Vector((sgn * 0.07 * s_, 0.01 * s_, (w - 1) * 0.012 * s_)))],
+                  [0.0012 * s_, 0.0005 * s_], rgb(236, 230, 220), ring=4, cap=False)
+    ball("Tail", 0.03 * s_, (0, -0.24 * s_, 0.14 * s_), rgb(244, 240, 232), bump=0.05)
+    from mathutils import Euler
+    turn = Euler((0.0, 0.0, math.pi - 0.7))  # (three-quarters toward the viewer)
+    for o in bpy.context.scene.objects:
+        if o.type == "MESH":
+            o.location.rotate(turn)
+            o.rotation_euler.z += turn.z
+    _plant_finish(name)
+
+
+def hare_icon():
+    _hare("hare")
+
+
+def forest_shoots_a():
+    """Bamboo shoots in the leaf litter: three young takenoko pushing up, their overlapping husks brown with dark
+    speckle and hairy edges, green tips; dry bamboo leaves round them, and a bank of grey-brown clay showing where the
+    earth is broken."""
+    rnd = _plant_start(415)
+    pat(ball("Clay", 0.35, (0.12, -0.08, -0.12), rgb(150, 128, 104), sc=(1.4, 1.0, 0.45), bump=0.06), "speckle", f=40.0)
+    for k_ in range(3):
+        x, y = [(-0.1, 0.05), (0.1, 0.1), (0.0, -0.12)][k_]
+        h = [0.32, 0.22, 0.16][k_]
+        for j in range(7):  # (the husks, overlapping up the shoot)
+            z0 = j * h / 8
+            r_ = (1.0 - j / 8) * 0.06 + 0.012
+            c_ = rgb(rnd.randint(120, 150), rnd.randint(84, 104), rnd.randint(50, 64))
+            pat(lath(f"Husk{k_}_{j}", [(0.0, 0.0), (r_, 0.0), (r_ * 0.7, h * 0.32), (0.0, h * 0.36)], (x, y, z0), c_, verts=20), "speckle")
+        _tube(f"Tip{k_}", [(x, y, h * 0.85), (x + 0.01, y, h * 1.05)], [0.012, 0.002], rgb(110, 140, 60), ring=8)
+    for i in range(26):  # (the dry leaves on the ground)
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0.05, 0.4)
+        x, y = math.cos(a) * d, math.sin(a) * d
+        r2 = rnd.uniform(0, math.tau)
+        _tube(f"Leaf{i}", [(x, y, 0.005), (x + math.cos(r2) * 0.09, y + math.sin(r2) * 0.09, 0.008)], [0.012, 0.001],
+              rgb(rnd.randint(150, 190), rnd.randint(130, 160), rnd.randint(80, 100)), ring=6, flat=0.15)
+    _plant_finish("forest_shoots_a")
+
+
+def clay3():
+    """A lump of fresh clay: grey-brown and wet-sheened, finger dents and smears, a few grains of grit."""
+    rnd = _plant_start(416)
+    lump = pat(ball("Lump", 0.13, (0, 0, 0.08), rgb(150, 132, 112), sc=(1.25, 1.0, 0.7), bump=0.06, segs=48), "pores")
+    for k_ in range(4):  # (finger dents)
+        a = k_ * 1.6
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(math.cos(a) * 0.1, math.sin(a) * 0.07, 0.14), segments=14, ring_count=8)
+        o = bpy.context.active_object
+        o.name = f"Dent{k_}"
+        o.scale = (1.6, 0.8, 0.35)
+        o.data.materials.append(M())
+        P(o, rgb(128, 110, 92))
+    for i in range(16):
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.003, 0.006), subdivisions=1,
+                                              location=(rnd.uniform(-0.12, 0.12), rnd.uniform(-0.09, 0.09), rnd.uniform(0.1, 0.15)))
+        o = bpy.context.active_object
+        o.name = f"Grit{i}"
+        o.data.materials.append(M())
+        P(o, rgb(rnd.randint(90, 180), rnd.randint(80, 160), rnd.randint(70, 140)))
+    _plant_finish("clay")
+
+
+def iron_ore3():
+    """Iron ore: a broken lump of dark rock, rust-red and ochre stains in its cracks, metallic grey-blue flecks that
+    catch the light."""
+    rnd = _plant_start(417)
+    pat(ball("Rock", 0.12, (0, 0, 0.09), rgb(78, 70, 66), sc=(1.3, 1.0, 0.85), bump=0.12, segs=40), "speckle", f=55.0)
+    for i in range(10):  # (rust and ochre)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.02, 0.035), subdivisions=2,
+                                              location=(rnd.uniform(-0.12, 0.12), rnd.uniform(-0.08, 0.08), rnd.uniform(0.08, 0.17)))
+        o = bpy.context.active_object
+        o.name = f"Rust{i}"
+        o.scale = (1.0, 1.0, 0.4)
+        o.data.materials.append(M())
+        P(o, rgb(rnd.randint(140, 180), rnd.randint(70, 100), rnd.randint(40, 50)))
+    for i in range(14):  # (metal flecks)
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=rnd.uniform(0.006, 0.012), subdivisions=1,
+                                              location=(rnd.uniform(-0.13, 0.13), rnd.uniform(-0.09, 0.09), rnd.uniform(0.1, 0.19)))
+        o = bpy.context.active_object
+        o.name = f"Fleck{i}"
+        o.data.materials.append(M())
+        pat(o, "metal")
+        P(o, rgb(150, 156, 170))
+    _plant_finish("iron_ore")
+
+
+ALL.update({"shovel": shovel3, "basket": basket3, "animal_net": animal_net3, "hare": hare_icon, "clay": clay3,
+            "iron_ore": iron_ore3,
+            "hare_a": lambda: _world("hare_a", lambda: _hare("hare_a", 1.6)),
+            "forest_shoots_a": lambda: _world("forest_shoots_a", forest_shoots_a)})
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

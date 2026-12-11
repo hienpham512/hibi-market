@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"cow_barn"
+display_name = "Cow barn"
+description = "Cows give milk after their feed."
+kind = "pen"
+cost = 450
+unlock_level = 4
+models = Array[String](["res://assets/models/world/farm_cow_barn.glb"])
+icon = "milk"
+feed = &"cow_feed"
+product = &"milk"
+seconds = 480
+caps = Array[int]([2, 4, 6])
+expand = Array[Vector2i]([Vector2i(1200, 6), Vector2i(2800, 9)])
+animal_price = 450
+xp = 4
+animal_model = ""
+animal_name = "A cow"
+bigger_name = "Bigger barn"

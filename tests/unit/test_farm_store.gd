@@ -175,16 +175,19 @@ func _forest_spot(group: String) -> String:
 	return ""
 
 
-func test_forest_finds_need_their_tools() -> void:  # (polish-02 #31: no collect points)
+## Polish-03 #15–16: each thing in the forest takes its own tool (the net for insects, the pickaxe for rocks); tools come
+## in stacks and wear out after their uses.
+func test_forest_finds_need_their_tools() -> void:
 	_setup()
+	game.level = 5
 	var tree: String = _forest_spot("critter")
-	var rock: String = _forest_spot("stone")
-	assert_eq(_ask(&"gather", {"spot": tree}).error, &"needs_net", "animals need the net")
-	assert_eq(_ask(&"gather", {"spot": rock}).error, &"needs_cleaning_tool", "rocks need the clearing tool")
+	var rock: String = _forest_spot("rock")
+	assert_eq(_ask(&"gather", {"spot": tree}).error, &"needs_net", "insects need the bug net")
+	assert_eq(_ask(&"gather", {"spot": rock}).error, &"needs_tool_pickaxe", "rocks need the pickaxe")
 	game.coins = 5000
 	assert_true(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).accepted, "the net bought")
-	assert_eq(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).error, &"already_owned", "a tool once")
-	assert_true(_ask(&"buy_farm_item", {"item": "cleaning_tool", "count": 1, "confirmed": true}).accepted, "the clearing tool")
+	assert_true(_ask(&"buy_farm_item", {"item": "tool_pickaxe", "count": 2, "confirmed": true}).accepted, "two pickaxes: a stack")
+	assert_eq(MarketRules.tool_uses(game, "tool_pickaxe"), 20, "two pickaxes of 10 uses")
 	var find: ForestFindData = MarketRules.forest_find(game, tree)
 	var caught: BackendResult = _ask(&"gather", {"spot": tree})
 	assert_true(caught.accepted and String(caught.data.find) == String(find.id), "what stood there, caught: " + String(find.id))
@@ -193,7 +196,16 @@ func test_forest_finds_need_their_tools() -> void:  # (polish-02 #31: no collect
 	clock.time += find.respawn_seconds + 1
 	assert_true(_ask(&"gather", {"spot": tree}).accepted, "back on its own UTC time")
 	var r: BackendResult = _ask(&"gather", {"spot": rock})
-	assert_true(r.accepted and int(r.data.count) >= 1, "the rock cleared")
+	assert_true(r.accepted and int(r.data.count) >= 1, "the rock broken")
+	assert_eq(MarketRules.tool_uses(game, "tool_pickaxe"), 19, "one use gone")
+	assert_eq(MarketRules.tool_uses(game, "net"), 10, "the net used twice of 12")
+	for k: int in 10:  # (the first pickaxe wears out: the second takes over)
+		MarketRules.use_tool(game, "tool_pickaxe")
+	assert_eq(int(game.farm_items.get("tool_pickaxe", 0)), 1, "one pickaxe left in the stack")
+	for k: int in 9:
+		MarketRules.use_tool(game, "tool_pickaxe")
+	assert_false(game.farm_items.has("tool_pickaxe"), "all worn out")
+	assert_false(MarketRules.use_tool(game, "tool_pickaxe"), "none left")
 	_teardown()
 
 
@@ -216,7 +228,7 @@ func test_forest_layout_spots() -> void:  # (every spot holds a find of its grou
 	for i: int in layout.pieces.size():
 		if layout.pieces[i].kind == PlacePiece.Kind.GATHER:
 			groups[MarketRules.forest_group(i)] = int(groups.get(MarketRules.forest_group(i), 0)) + 1
-	assert_eq(groups.size(), 5, "wood, stone, bamboo, plants and animals")
+	assert_eq(groups.size(), 8, "trees, bamboo, rocks, herbs, forage, shoots, insect trees, hares (polish-03 #16)")
 	var n: int = 0
 	for g: Variant in groups:
 		n += int(groups[g])

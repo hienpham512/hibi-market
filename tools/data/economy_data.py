@@ -127,6 +127,10 @@ MATERIALS = [
     ("hotaru", "Firefly", 55, (0.95, 0.85, 0.30)),
     ("tamamushi", "Jewel beetle", 90, (0.20, 0.62, 0.40)),
     ("oomurasaki", "Emperor butterfly", 160, (0.44, 0.34, 0.80)),
+    # polish-03 #16: the forest's things gathered with the pickaxe, the shovel and the trap
+    ("clay", "Clay", 8, (0.66, 0.56, 0.46)),
+    ("iron_ore", "Iron ore", 30, (0.40, 0.34, 0.30)),
+    ("hare", "Wild hare", 45, (0.62, 0.50, 0.38)),
 ]
 # Polish-02 #34: goods from other lands, brought by the trader ship and sold in the Imported goods store (kind 1, no
 # recipe: never asked for by orders): id, name, price, colour, xp, store

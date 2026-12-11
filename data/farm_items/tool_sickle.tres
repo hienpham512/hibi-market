@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FarmItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm_store/farm_item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"tool_sickle"
+display_name = "Sickle"
+icon = "sickle"
+price = 25
+unlock_level = 1
+effect = 2
+amount = 0.0
+uses = 15
+description = "Cuts herbs, grass and reeds."
