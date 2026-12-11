@@ -531,6 +531,9 @@ msgstr "Назад"
 msgid "Back (Esc)"
 msgstr "Назад (Esc)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "Вернутся, когда грузовое судно снова уйдёт."
+
 msgid "Bamboo"
 msgstr "Бамбук"
 
@@ -1533,6 +1536,9 @@ msgstr "Рыбак"
 msgid "Fishing"
 msgstr "Рыбалка"
 
+msgid "Fishing boats"
+msgstr "Рыбацкие лодки"
+
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
 
@@ -1598,6 +1604,9 @@ msgstr "Лисье святилище"
 
 msgid "Foxes"
 msgstr "Лисы"
+
+msgid "Fresh from the sea: %d left"
+msgstr "Прямо из моря: осталось %d"
 
 msgid "Front view"
 msgstr "Вид спереди"
@@ -4190,6 +4199,9 @@ msgstr "Рыба пуглива: попробуйте через %s."
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "Рыбаки каждый день продают часть улова.\nПокупайте здесь рыбу для блюд, где она нужна; улов меняется в течение дня."
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "Рыбацкие лодки вернулись: свежая морская рыба в порту"
 
 msgid "The guard post"
 msgstr "Сторожевой пост"

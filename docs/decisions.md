@@ -4574,3 +4574,17 @@ dressing. Pictures `river`, `river_b`.
 - `Harbour`: the port on the sea at the port plot: a stone quay found along the real shore with bollards, the
   wholesaler's warehouse behind it, crates and barrels, two jetties out to platforms; the cargo and trader ships lie
   alongside them (`berths`). Picture `ships`.
+
+## D338 — Polish-02 #36: the sengoku-bune and the fishing boats (11 Dec 2026)
+- Both trade ships are now a realistic sengoku-bune (`ship_sengoku_b`, about 22 m, tools/blender/item_icons_real.py
+  `ship_sengoku2`): a lofted wooden hull with its sheer and raised stern, plank seams, the black-lacquered wale, the
+  stern house with shoji windows, the great rudder and tiller, the stem post; one tall mast with the huge square sail
+  of white cloth strips sewn edge to edge (two black bands), its yards, shrouds, braces and stays; straw rice bales and
+  barrels on deck. The trader's is 0.8×. They lie alongside the port's jetties (#35), bow to the sea. (The loft helper
+  now carries its frame along each part, so nothing twists: the sail's strips hang clean.)
+- Fishing boats: while the cargo ship is away (and the sea is open), two boats come home to moor alongside the jetty;
+  a notice tells the player; clicking a boat opens their catch: sea bream (8) and nori (10) each time, at 1.3× their
+  price (`Ships.buy_boat_fish {item, count}`, `boat_left`, `boat_bought` per away visit). They sail out when the ship
+  returns. This is how the sea's fish reach the player now that the pond is fresh water (#35). Test in
+  test_weather_rules. Pictures `ships`, `boats`.
+- Not redrawn yet: the fishing boats' own model (an older one, D156 style).

@@ -531,6 +531,9 @@ msgstr "Retour"
 msgid "Back (Esc)"
 msgstr "Retour (Échap)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "De retour quand le cargo reprendra la mer."
+
 msgid "Bamboo"
 msgstr "Bambou"
 
@@ -1533,6 +1536,9 @@ msgstr "Pêcheur"
 msgid "Fishing"
 msgstr "Pêche"
 
+msgid "Fishing boats"
+msgstr "Bateaux de pêche"
+
 msgid "Fishmonger"
 msgstr "Poissonnerie"
 
@@ -1598,6 +1604,9 @@ msgstr "Sanctuaire du renard"
 
 msgid "Foxes"
 msgstr "Renards"
+
+msgid "Fresh from the sea: %d left"
+msgstr "Tout juste pêché : encore %d"
 
 msgid "Front view"
 msgstr "Vue de face"
@@ -4190,6 +4199,9 @@ msgstr "Les poissons sont timides : réessayez dans %s."
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "Les pêcheurs vendent une partie de leur pêche chaque jour.\nAchetez ici le poisson des plats qui en ont besoin ; leur pêche change au fil de la journée."
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "Les bateaux de pêche sont rentrés : poisson de mer frais au port"
 
 msgid "The guard post"
 msgstr "Le poste de garde"

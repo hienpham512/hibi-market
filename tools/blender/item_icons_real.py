@@ -3448,11 +3448,15 @@ def _tube(name, pts, radii, c, ring=20, flat=1.0, cap=True, smooth=4, grad=None)
     rr.append(radii[-1])
     bm = bmesh.new()
     rings = []
+    side = None
     for i, p_ in enumerate(path):
         d = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
-        side = d.cross(Vector((0, 0, 1)))
-        if side.length < 1e-4:
-            side = Vector((1, 0, 0))
+        if side is None:  # (the first ring's frame; then carried along the path, so the part never twists)
+            side = d.cross(Vector((0, 0, 1)))
+            if side.length < 0.3:
+                side = d.cross(Vector((1, 0, 0)))
+        else:
+            side = side - d * side.dot(d)
         side.normalize()
         up = side.cross(d).normalized()
         r_ = max(rr[i], 0.0004)
@@ -3863,6 +3867,109 @@ def sea_aji_a():
 
 ALL.update({n: (lambda f=f: _world(n, f)) for n, f in (("sea_kelp_a", sea_kelp_a), ("sea_eelgrass_a", sea_eelgrass_a),
                                                        ("wakame_rack_a", wakame_rack_a), ("sea_tai_a", sea_tai_a), ("sea_aji_a", sea_aji_a))})
+
+
+# --- polish-02 #36: the big trade ship, a sengoku-bune (kitamae-bune), at real size (about 24 m) ------------------------
+
+def _hull(name, L, B, D, c, sheer=1.2, stern=1.6):
+    """A wooden hull lofted from cross-sections along x (bow +x): a deep U amidships narrowing to a sharp bow and a
+    broad flat transom stern, its gunwale rising toward both ends (the sheer), higher still at the stern."""
+    bm = bmesh.new()
+    rings = []
+    N, R = 40, 16
+    for i in range(N + 1):
+        t = i / N                       # 0 stern .. 1 bow
+        x = (t - 0.5) * L
+        half = B / 2 * (math.sin(math.pi * min(1.0, 0.12 + t * 0.95)) ** 0.55) * (0.9 if t < 0.1 else 1.0)
+        top = D * 0.5 + sheer * ((2 * t - 1) ** 2) + (stern * (1 - t / 0.25) if t < 0.25 else 0.0)
+        keel = -D * 0.5 + D * 0.35 * (t ** 6)
+        ring = []
+        for j in range(R + 1):
+            a = math.pi * j / R             # 0 port gunwale .. pi starboard gunwale, round the bottom
+            yy = -math.cos(a) * half
+            zz = top - (top - keel) * (math.sin(a) ** 0.7)
+            ring.append(bm.verts.new((x, yy, zz)))
+        rings.append(ring)
+    for i in range(N):
+        for j in range(R):
+            bm.faces.new((rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(M())
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.12
+    for f in me.polygons:
+        f.use_smooth = True
+    return P(o, c)
+
+
+def ship_sengoku2():
+    """A sengoku-bune: a long wooden hull of dark weathered planks with its painted wale, the raised stern house and its
+    great rudder, the bow's stem post; one tall mast with the huge square sail of white cloth strips sewn edge to edge
+    (their seams and the black bands), yards, halyards and stays; straw-wrapped cargo bales and barrels on deck."""
+    rnd = _plant_start(361)
+    L, B, D = 22.0, 6.4, 3.0
+    hull = _hull("Hull", L, B, D, rgb(110, 82, 56))
+    pat(hull, "grain", axis="x")
+    for k_ in range(7):  # (the planks' seams along the side)
+        z = -0.9 + k_ * 0.36
+        for sgn in (-1, 1):
+            _tube(f"Plank{sgn}{k_}", [(-9.5, sgn * (B / 2 - 0.25 - 0.06 * abs(k_ - 3)), z + 0.6), (0, sgn * (B / 2 + 0.02), z + 0.1),
+                                      (9.0, sgn * (B / 2 - 0.9 - 0.1 * k_), z + 0.7)], [0.03, 0.03, 0.03], rgb(70, 52, 36), ring=6, cap=False)
+    for sgn in (-1, 1):  # (the wale: a broad band near the gunwale, black lacquered)
+        _tube(f"Wale{sgn}", [(-10.5, sgn * (B / 2 - 0.4), 2.2), (-4, sgn * (B / 2 + 0.06), 1.55), (4, sgn * (B / 2 + 0.06), 1.55),
+                             (10.6, sgn * 0.6, 2.4)], [0.16, 0.16, 0.16, 0.12], rgb(36, 30, 26), ring=8)
+    pat(box("Deck", (17.0, B - 0.9, 0.12), (0.3, 0, 1.45), rgb(170, 140, 100), bevel=0.02), "grain", axis="x")
+    _tube("Stem", [(10.6, 0, -0.6), (11.3, 0, 1.2), (11.6, 0, 3.0)], [0.22, 0.2, 0.16], rgb(96, 70, 46), ring=10)
+    pat(box("SternHouse", (4.2, B - 1.2, 2.0), (-8.6, 0, 3.0), rgb(140, 104, 70), bevel=0.06), "grain", axis="y")
+    pat(box("SternRoof", (4.8, B - 0.6, 0.18), (-8.6, 0, 4.1), rgb(60, 50, 44), bevel=0.05), "grain", axis="y")
+    for k_ in range(5):  # (the house's shoji windows)
+        box(f"Window{k_}", (0.05, 0.6, 0.7), (-6.48, -1.8 + k_ * 0.9, 3.0), rgb(238, 228, 200), bevel=0.01)
+    pat(blade("Rudder", [(0.0, 0.0), (-1.2, -0.2), (-1.8, -2.4), (-0.6, -3.0), (0.1, -1.0)], 0.18, rgb(90, 66, 44),
+              loc=(-11.0, 0, 1.4), kind="grain"), "grain", axis="z")
+    _tube("Tiller", [(-10.6, 0, 2.2), (-8.0, 0, 2.9)], [0.08, 0.06], rgb(110, 82, 56), ring=8)
+    # the mast, the yards, the sail
+    _tube("Mast", [(1.0, 0, 1.4), (1.0, 0, 10.0), (1.0, 0, 18.5)], [0.32, 0.27, 0.18], rgb(150, 118, 80), ring=14)
+    pat(cp.PARTS[-1][0], "grain", axis="z")
+    _tube("YardTop", [(1.5, -7.2, 17.2), (1.5, 0, 17.6), (1.5, 7.2, 17.2)], [0.14, 0.18, 0.14], rgb(140, 108, 74), ring=10)
+    _tube("YardFoot", [(1.6, -6.8, 5.2), (1.6, 0, 5.1), (1.6, 6.8, 5.2)], [0.1, 0.12, 0.1], rgb(140, 108, 74), ring=10)
+    strips = 14
+    for k_ in range(strips):  # (the sail: cloth strips sewn edge to edge, billowing forward, a black band on some)
+        y0 = -6.8 + k_ * (13.6 / strips)
+        y1 = y0 + 13.6 / strips
+        pts = []
+        for r_ in range(9):
+            z = 17.0 - r_ * (11.8 / 8)
+            belly = 1.1 * math.sin(math.pi * r_ / 8) * math.cos(math.pi * ((y0 + y1) / 2) / 15.0)
+            pts.append((1.7 + belly, (y0 + y1) / 2, z))
+        cloth = rgb(244, 238, 222) if k_ not in (3, 10) else rgb(40, 36, 34)
+        _tube(f"Sail{k_}", pts, [(y1 - y0) / 2] * 9, cloth, ring=4, flat=0.04, cap=False, smooth=3)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+        _tube(f"Seam{k_}", [(p_[0] + 0.03, y0, p_[2]) for p_ in pts], [0.025] * 9, rgb(170, 160, 140), ring=5, cap=False, smooth=3)
+    for sgn in (-1, 1):  # (the rigging: stays fore and aft, shrouds to the sides, the halyard)
+        _tube(f"Shroud{sgn}", [(1.0, 0, 16.5), (1.0, sgn * (B / 2 - 0.2), 1.6)], [0.03, 0.03], rgb(120, 100, 70), ring=5, smooth=1)
+        _tube(f"Brace{sgn}", [(1.5, sgn * 7.0, 17.0), (-7.0, sgn * 2.5, 4.2)], [0.025, 0.025], rgb(120, 100, 70), ring=5, smooth=1)
+    _tube("Forestay", [(1.0, 0, 18.0), (11.4, 0, 2.9)], [0.035, 0.035], rgb(120, 100, 70), ring=5, smooth=1)
+    _tube("Backstay", [(1.0, 0, 16.0), (-6.5, 0, 4.2)], [0.03, 0.03], rgb(120, 100, 70), ring=5, smooth=1)
+    for k_ in range(10):  # (the cargo: straw-wrapped rice bales and barrels on the deck)
+        x = -4.5 + (k_ % 5) * 1.8
+        y = -1.2 if k_ < 5 else 1.2
+        if k_ % 3 == 2:
+            pat(lath(f"Barrel{k_}", [(0.0, 0.0), (0.42, 0.0), (0.48, 0.45), (0.42, 0.9), (0.0, 0.9)], (x, y, 1.5), rgb(150, 110, 70)),
+                "grain", axis="z")
+        else:
+            bale = _tube(f"Bale{k_}", [(x - 0.6, y, 1.95), (x, y, 1.95), (x + 0.6, y, 1.95)], [0.4, 0.46, 0.4], rgb(206, 180, 120), ring=16)
+            pat(bale, "fibre", weave=True)
+            for b_ in range(3):
+                _tube(f"BaleRope{k_}{b_}", [(x - 0.4 + b_ * 0.4, y - 0.47, 1.95), (x - 0.4 + b_ * 0.4, y, 2.43), (x - 0.4 + b_ * 0.4, y + 0.47, 1.95)],
+                      [0.03, 0.03, 0.03], rgb(140, 110, 70), ring=5, cap=False)
+    _plant_finish("ship_sengoku_b")
+
+
+ALL.update({"ship_sengoku_b": lambda: _world("ship_sengoku_b", ship_sengoku2)})
 
 
 if __name__ == "__main__":

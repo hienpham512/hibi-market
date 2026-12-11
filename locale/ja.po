@@ -531,6 +531,9 @@ msgstr "戻る"
 msgid "Back (Esc)"
 msgstr "戻る (Esc)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "貨物船がまた出航したら戻ってきます。"
+
 msgid "Bamboo"
 msgstr "竹"
 
@@ -1533,6 +1536,9 @@ msgstr "釣り人"
 msgid "Fishing"
 msgstr "釣り"
 
+msgid "Fishing boats"
+msgstr "漁船"
+
 msgid "Fishmonger"
 msgstr "魚屋"
 
@@ -1598,6 +1604,9 @@ msgstr "狐の社"
 
 msgid "Foxes"
 msgstr "狐"
+
+msgid "Fresh from the sea: %d left"
+msgstr "海からとれたて：残り%d"
 
 msgid "Front view"
 msgstr "正面から"
@@ -4190,6 +4199,9 @@ msgstr "魚は警戒中：%s後にまた。"
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "漁師さんは毎日とれた魚の一部を売っています。\n料理に使う魚はここで買えます。とれる魚は一日の中で変わります。"
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "漁船が戻りました：港に新鮮な海の魚"
 
 msgid "The guard post"
 msgstr "番所"

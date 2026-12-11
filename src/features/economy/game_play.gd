@@ -842,6 +842,9 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		var ship: String = _ship_at(point)
 		if not ship.is_empty():
 			return _ship_nodes[ship] as Node3D
+		var fishing_boat: String = _id_under(_boat_nodes)
+		if not fishing_boat.is_empty():
+			return _boat_nodes[fishing_boat] as Node3D
 	if p is FarmBase and (p as FarmBase).life != null and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		for nodes: Dictionary in [_pet_nodes(p as FarmBase), _animal_nodes(p as FarmBase), (p as FarmBase).life.helpers]:
 			var who: String = _id_under(nodes)
@@ -1135,6 +1138,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var ship: String = _ship_at(point)
 		if not ship.is_empty():
 			open_ship(ship)
+			return
+		if not _id_under(_boat_nodes).is_empty():  # (polish-02 #36: the fishing boats in port)
+			open_boats()
 			return
 	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
 	if not npc.is_empty():
@@ -6336,6 +6342,20 @@ func overnight_shot(name: String) -> void:
 				m.camera.target_zoom = 0.3
 				m.set_hour(12.0)
 				print("SHOT berths ", _ship_spots))
+		"boats":  # (polish-02 #36: the fishing boats home at the port, the sea's life round them)
+			places.switch_to(&"market")
+			game.waters_open = ["river", "lake", "sea"]
+			await get_tree().create_timer(1.5).timeout
+			var bm: MarketBase = places.places[&"market"]
+			_show_boats(bm)
+			for k: int in 2:
+				var n: Node3D = _boat_nodes.get("boat%d" % k)
+				if n != null:
+					n.position = bm.harbour.moorings[k] + Vector3(0, LookDev.WATER_LEVEL, 0)
+					n.visible = true
+			bm.camera.target_position = bm.harbour.moorings[0].lerp(bm.harbour.moorings[1], 0.5)
+			bm.camera.target_zoom = 0.35
+			bm.set_hour(10.0)
 		"farmhouse":
 			places.switch_to(&"farm")
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
@@ -7682,7 +7702,10 @@ func open_fisherman(market: MarketBase, who: String) -> void:
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------
 
-const SHIP_MODELS: Dictionary = {"cargo": "res://assets/models/world/cargo_ship_a.glb", "trader": "res://assets/models/world/trader_ship_a.glb"}
+## Polish-02 #36 (the owner: "the big trade ship much bigger and beautiful: a realistic old Japanese merchant ship,
+## sengoku-bune style"): both trade ships are sengoku-bune (about 22 m), the trader's a little smaller.
+const SHIP_MODELS: Dictionary = {"cargo": "res://assets/models/world/ship_sengoku_b.glb", "trader": "res://assets/models/world/ship_sengoku_b.glb"}
+const SHIP_SCALE: Dictionary = {"cargo": 1.0, "trader": 0.8}
 const SHIP_NAMES: Dictionary = {"cargo": "The cargo ship", "trader": "The trader ship"}
 const _WORDS_SHIPS: Array = ["The cargo ship", "The trader ship"]  # i18n
 var _ship_nodes: Dictionary = {}    # ship -> Node3D
@@ -7708,6 +7731,8 @@ func _ships_tick() -> void:
 			notify("ship", tr("%s leaves in 5 minutes") % tr(String(SHIP_NAMES[ship])), func() -> void: open_ship(s2))
 		if market != null and market.is_inside_tree():
 			_show_ship(market, ship, ph)
+	if market != null and market.is_inside_tree():
+		_show_boats(market)
 
 
 ## A ship at its berth by the port while in port, sailing in from the open sea and out again (a few seconds' glide).
@@ -7727,7 +7752,8 @@ func _show_ship(market: MarketBase, ship: String, ph: Dictionary) -> void:
 		market.add_child(node)
 		market.set_glows(node, ToonMaterials.apply(node))
 		MeshMerge.merge(node)
-		node.rotation.y = PI / 2.0
+		node.rotation.y = atan2(-Harbour.SEA_DIR.x, -Harbour.SEA_DIR.y) + PI / 2.0  # (#36: alongside the jetty, bow out to sea)
+		node.scale = Vector3.ONE * float(SHIP_SCALE.get(ship, 1.0))
 		node.position = (_ship_spots[ship] as Vector3) + Vector3(0, 0, 60)
 		node.visible = false
 		_ship_nodes[ship] = node
@@ -7766,6 +7792,71 @@ func _berth(market: MarketBase, ship: String) -> Vector3:
 				best_d = d
 				best = Vector3(c.x, 0, c.y)
 	return best
+
+
+# --- polish-02 #36: the fishing boats home from the sea while the cargo ship is away ----------------------------------
+
+var _boat_nodes: Dictionary = {}  # "boat0".. -> Node3D
+const BOAT_MODEL: String = "res://assets/models/world/boat_fishing_a.glb"
+const _WORDS_BOATS: Array = ["Fishing boats", "Fresh from the sea: %d left", "Back when the cargo ship sails again.",  # i18n
+	"The fishing boats are in: fresh sea fish at the port"]  # i18n
+
+
+func _show_boats(market: MarketBase) -> void:
+	if market.harbour == null or market.harbour.moorings.size() < 2:
+		return
+	var home: bool = Ships.boats_in(game)
+	var out := Vector3(Harbour.SEA_DIR.x, 0, Harbour.SEA_DIR.y)
+	for k: int in 2:
+		var key := "boat%d" % k
+		var node: Node3D = _boat_nodes.get(key) as Node3D
+		var spot: Vector3 = market.harbour.moorings[k] + Vector3(0, LookDev.WATER_LEVEL, 0)  # (alongside the jetty)
+		if node == null or not is_instance_valid(node):
+			var scene := load(BOAT_MODEL) as PackedScene
+			if scene == null:
+				return
+			node = scene.instantiate()
+			node.name = "FishingBoat%d" % k
+			market.add_child(node)
+			ToonMaterials.apply(node)
+			node.rotation.y = atan2(-out.x, -out.z)
+			node.position = spot + out * 70.0
+			node.visible = false
+			_boat_nodes[key] = node
+		var want: Vector3 = spot if home else spot + out * 70.0
+		if node.position.distance_to(want) > 0.5:
+			node.visible = true
+			node.position = node.position.move_toward(want, 2.4)
+		elif not home:
+			node.visible = false
+	var visit: int = int(Ships.phase("cargo", game.now()).visit)
+	if home and not _ship_told.has("boats_told:%d" % visit):
+		_ship_told["boats_told:%d" % visit] = true
+		notify("ship", tr("The fishing boats are in: fresh sea fish at the port"), open_boats)
+
+
+## The fishing boats' catch: each sea fish with its price and how many are left this time; a click buys (how many).
+func open_boats() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Fishing boats")
+	w.tabs = [["boat_stall", tr("Fishing boats"), func(win: CatalogWindow) -> void:
+		if not Ships.boats_in(game):
+			win.note(tr("Back when the cargo ship sails again."))
+			return
+		for id: Variant in Ships.BOAT_CATCH:
+			var item: String = String(id)
+			var left: int = Ships.boat_left(game, item)
+			var price: int = Ships.boat_price(game, item)
+			win.card(item, Icons.name_of(item), Money.t("%d銭") % price + "  ·  " + tr("Fresh from the sea: %d left") % left,
+				left > 0 and game.coins >= price, func() -> void:
+					BuyPopup.ask(hud, {"icon": item, "title": Icons.name_of(item), "owned": game.count(StringName(item)), "price": price,
+						"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price},
+						func(n: int) -> void:
+							var r: BackendResult = await ask(&"buy_boat_fish", {"item": item, "count": n, "confirmed": true})
+							if r.accepted:
+								_sound(&"coin")
+								hud.toast(Icons.name_of(item) + "  +%d" % n)))]]
+	open_window(w)
 
 
 func _ship_at(point: Vector3) -> String:

@@ -531,6 +531,9 @@ msgstr "返回"
 msgid "Back (Esc)"
 msgstr "返回 (Esc)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "货船再次出航时就回来。"
+
 msgid "Bamboo"
 msgstr "竹子"
 
@@ -1533,6 +1536,9 @@ msgstr "钓鱼人"
 msgid "Fishing"
 msgstr "钓鱼"
 
+msgid "Fishing boats"
+msgstr "渔船"
+
 msgid "Fishmonger"
 msgstr "鱼铺"
 
@@ -1598,6 +1604,9 @@ msgstr "狐狸神社"
 
 msgid "Foxes"
 msgstr "狐狸"
+
+msgid "Fresh from the sea: %d left"
+msgstr "刚从海里打来：剩 %d"
 
 msgid "Front view"
 msgstr "正面视角"
@@ -4190,6 +4199,9 @@ msgstr "鱼儿很害羞：%s 后再试。"
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "渔夫们每天出售一部分渔获。\n做菜需要的鱼可以在这里买；他们的渔获会随时间变化。"
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "渔船回来了：港口有新鲜海鱼"
 
 msgid "The guard post"
 msgstr "番所"

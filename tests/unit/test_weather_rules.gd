@@ -43,3 +43,32 @@ func test_mild_and_hot_hours() -> void:
 	var wind := load("res://data/weather_rules/wind.tres") as WeatherRuleData
 	assert_true(wind.holds(Weather.Kind.CLOUDY, true, 15) and not wind.holds(Weather.Kind.CLOUDY, false, 15), "wind: heavy hours only")
 	assert_false(wind.light_seats, "no light seats in the wind")
+
+
+func test_fishing_boats_while_the_ship_is_away() -> void:  # (polish-02 #36)
+	var clock := FixedUtcClock.new()
+	UtcClock.set_shared(clock)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 1000
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	clock.time = 1_800_000_000
+	while bool(Ships.phase("cargo", clock.time).docked):
+		clock.time += 60
+	assert_false(Ships.boats_in(game), "no boats before the sea is open")
+	game.waters_open = ["river", "lake", "sea"]
+	assert_true(Ships.boats_in(game), "the boats are in while the cargo ship is away")
+	var r: BackendResult = backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "tai", "count": 3}))
+	assert_true(r.accepted and game.count(&"tai") == 3, "sea bream bought")
+	assert_eq(Ships.boat_left(game, "tai"), Ships.BOAT_CATCH.tai - 3, "fewer left this time")
+	assert_eq(backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "tai", "count": 99})).error, &"sold_out", "only their catch")
+	assert_eq(backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "carp", "count": 1})).error, &"bad_request", "sea fish only")
+	assert_false(MarketRules.POND_FISH.has("tai"), "the pond is fresh water (#35)")
+	assert_true(OrderRules.can_make(game, game.items[&"tai"]), "sea bream can be asked for once the sea is open")
+	while not bool(Ships.phase("cargo", clock.time).docked):
+		clock.time += 60
+	assert_eq(backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "nori", "count": 1})).error, &"not_ready", "gone while the ship is in")
+	game.free()
+	UtcClock.set_shared(null)

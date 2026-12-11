@@ -531,6 +531,9 @@ msgstr "Quay lại"
 msgid "Back (Esc)"
 msgstr "Quay lại (Esc)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "Trở về khi tàu hàng lại ra khơi."
+
 msgid "Bamboo"
 msgstr "Tre"
 
@@ -1533,6 +1536,9 @@ msgstr "Người câu cá"
 msgid "Fishing"
 msgstr "Câu cá"
 
+msgid "Fishing boats"
+msgstr "Thuyền đánh cá"
+
 msgid "Fishmonger"
 msgstr "Hàng cá"
 
@@ -1598,6 +1604,9 @@ msgstr "Đền cáo"
 
 msgid "Foxes"
 msgstr "Cáo"
+
+msgid "Fresh from the sea: %d left"
+msgstr "Tươi từ biển: còn %d"
 
 msgid "Front view"
 msgstr "Nhìn trực diện"
@@ -4190,6 +4199,9 @@ msgstr "Cá đang nhát: thử lại sau %s."
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "Ngư dân bán một phần mẻ cá mỗi ngày.\nMua cá ở đây cho những món cần đến; mẻ cá thay đổi trong ngày."
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "Thuyền đánh cá đã về: cá biển tươi ở cảng"
 
 msgid "The guard post"
 msgstr "Trạm canh"

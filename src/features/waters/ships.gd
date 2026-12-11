@@ -24,12 +24,60 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"fill_crate", &"buy_trader"]:
+	for action: StringName in [&"fill_crate", &"buy_trader", &"buy_boat_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
 static func open(state: GameState) -> bool:
 	return state.waters_open.has("sea")
+
+
+# --- polish-02 #36 (the owner: "small fishing boats that come back from the sea; while the big ship is away, the player
+# can buy sea fish from them") ---------------------------------------------------------------------------------------
+## What the boats bring home each time the cargo ship is away, and their price against the fish's own.
+const BOAT_CATCH: Dictionary = {"tai": 8, "nori": 10}
+const BOAT_PRICE: float = 1.3
+
+
+## Are the fishing boats in (the sea open, the cargo ship away)?
+static func boats_in(state: GameState) -> bool:
+	return open(state) and not bool(phase("cargo", state.now()).docked)
+
+
+## How many of a fish the boats still have this time.
+static func boat_left(state: GameState, item: String) -> int:
+	var key: String = str(int(phase("cargo", state.now()).visit))
+	var bought: Dictionary = (state.boat_bought.get(key, {}) as Dictionary)
+	return maxi(0, int(BOAT_CATCH.get(item, 0)) - int(bought.get(item, 0)))
+
+
+static func boat_price(state: GameState, item: String) -> int:
+	var d: ItemData = state.items.get(StringName(item)) as ItemData
+	return maxi(1, int(round((d.price if d != null else 10) * BOAT_PRICE)))
+
+
+## buy_boat_fish {item, count}: from the fishing boats while they are in.
+func _buy_boat_fish(r: BackendRequest) -> BackendResult:
+	var item := String(r.payload.get("item", ""))
+	var n: int = int(r.payload.get("count", 1))
+	if not BOAT_CATCH.has(item) or n <= 0:
+		return BackendResult.refuse("", &"bad_request")
+	if not boats_in(game):
+		return BackendResult.refuse("", &"not_ready")
+	if boat_left(game, item) < n:
+		return BackendResult.refuse("", &"sold_out")
+	var cost: int = boat_price(game, item) * n
+	if game.coins < cost:
+		return BackendResult.refuse("", &"not_enough_coins")
+	game.coins -= cost
+	game.spend("farm_items", cost)
+	game.add_item(StringName(item), n)
+	var key: String = str(int(phase("cargo", game.now()).visit))
+	var bought: Dictionary = game.boat_bought.get(key, {})
+	bought[item] = int(bought.get(item, 0)) + n
+	game.boat_bought = {key: bought}  # (only this time's: the boats bring a fresh catch next time)
+	game.notify()
+	return BackendResult.accept("", {"item": item, "count": n, "coins": cost})
 
 
 ## {docked, visit, left (seconds until it leaves or arrives)} for a ship at a time.

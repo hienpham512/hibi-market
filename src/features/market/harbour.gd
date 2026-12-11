@@ -11,6 +11,7 @@ const JETTY_STEP: float = 8.0               # (one pier module's length)
 
 var market: MarketBase
 var berths: Dictionary = {}  # ship -> Vector3
+var moorings: Array[Vector3] = []  # (small boats' places, alongside the jetties' platforms)
 
 
 func build() -> void:
@@ -56,6 +57,9 @@ func build() -> void:
 			n += 1
 		var end: Vector2 = p + out * 2.5
 		_put("pier_end_platform", Vector3(end.x, water - 0.05, end.y), yaw)
+		for sgn: float in [-1.0, 1.0]:
+			var m: Vector2 = end + along * sgn * 4.6 - out * 1.0
+			moorings.append(Vector3(m.x, 0.0, m.y))
 		var berth: Vector2 = end + out * 6.0 + along * (-8.0 if j == 0 else 8.0)
 		berths["cargo" if j == 0 else "trader"] = Vector3(berth.x, 0.0, berth.y)
 

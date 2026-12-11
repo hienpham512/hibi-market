@@ -531,6 +531,9 @@ msgstr "뒤로"
 msgid "Back (Esc)"
 msgstr "돌아가기 (Esc)"
 
+msgid "Back when the cargo ship sails again."
+msgstr "화물선이 다시 떠나면 돌아와요."
+
 msgid "Bamboo"
 msgstr "대나무"
 
@@ -1533,6 +1536,9 @@ msgstr "낚시꾼"
 msgid "Fishing"
 msgstr "낚시"
 
+msgid "Fishing boats"
+msgstr "어선"
+
 msgid "Fishmonger"
 msgstr "생선 가게"
 
@@ -1598,6 +1604,9 @@ msgstr "여우 신사"
 
 msgid "Foxes"
 msgstr "여우"
+
+msgid "Fresh from the sea: %d left"
+msgstr "바다에서 갓 잡은: %d 남음"
 
 msgid "Front view"
 msgstr "정면 보기"
@@ -4190,6 +4199,9 @@ msgstr "물고기가 숨었어요: %s 뒤에 다시."
 
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "어부들은 매일 잡은 물고기 일부를 팔아요.\n요리에 필요한 생선은 여기서 사세요. 잡히는 물고기는 하루 동안 바뀌어요."
+
+msgid "The fishing boats are in: fresh sea fish at the port"
+msgstr "어선이 들어왔어요: 항구에 싱싱한 바다 생선"
 
 msgid "The guard post"
 msgstr "파수소"
