@@ -8,6 +8,9 @@ signal switch_requested(place: StringName)
 var _buttons: Dictionary = {}
 
 
+var _forest_dot: Label
+
+
 func _ready() -> void:
 	layer = 20
 	var tag: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
@@ -16,7 +19,8 @@ func _ready() -> void:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override(&"separation", 2)
 	tag.add_child(bar)
-	for entry: Array in [[&"farm", "畑", tr("Farm")], [&"market", "市", tr("Market")]]:
+	# (polish-01 item 26: the Forest, reached from the farm: its plaque shows beside the farm's while on the farm or in it)
+	for entry: Array in [[&"forest", "森", tr("Forest")], [&"farm", "畑", tr("Farm")], [&"market", "市", tr("Market")]]:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
@@ -41,10 +45,12 @@ func _ready() -> void:
 		var place: StringName = entry[0]
 		b.pressed.connect(func() -> void: switch_requested.emit(place))
 		bar.add_child(b)
-		if entry[0] == &"farm":
+		if entry[0] != &"market":
 			var dot: Label = UiStyle.label("·", 13, Color(UiPanel.TEXT, 0.4))
 			dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			bar.add_child(dot)
+			if entry[0] == &"forest":
+				_forest_dot = dot
 		_buttons[place] = b
 
 
@@ -69,7 +75,7 @@ func set_farm_ready(n: int) -> void:
 		dot.content_margin_right = 5
 		_ready_badge.add_theme_stylebox_override(&"normal", dot)
 		_ready_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_ready_badge.position = Vector2(-6, -8)
+		_ready_badge.position = Vector2(92.0 - 18.0, -8)  # (its top right corner: the Forest's plaque is on its left)
 		(_buttons[&"farm"] as Button).add_child(_ready_badge)
 	_ready_badge.text = str(n) if n < 100 else "99+"
 	_ready_badge.tooltip_text = ""
@@ -79,3 +85,8 @@ func set_farm_ready(n: int) -> void:
 func show_place(place: StringName) -> void:
 	for key: StringName in _buttons:
 		(_buttons[key] as Button).set_pressed_no_signal(key == place)
+	if _buttons.has(&"forest"):  # (reached from the farm: shown on the farm and in the forest)
+		var near: bool = place == &"farm" or place == &"forest"
+		(_buttons[&"forest"] as Button).visible = near
+		if _forest_dot != null:
+			_forest_dot.visible = near

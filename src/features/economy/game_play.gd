@@ -1054,6 +1054,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_orchard(p, int(hit.index))
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
+			and (hit.piece as PlacePiece).model.resource_path.ends_with(TOOL_SHOP_MODEL):  # (polish-01 item 28: Iwao's tools)
+		open_tool_shop()
+		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_farmhouse.glb"):  # (D260: inside the farmhouse)
 		open_farmhouse(p)
 		return
@@ -1100,7 +1104,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush"]
+	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"buy_tool"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
@@ -1181,6 +1185,8 @@ func _reason(error: StringName) -> String:
 			return tr("Not enough money yet.")
 		&"not_enough_fox":
 			return tr("Not enough kokorozuke yet.")
+		&"needs_net":
+			return tr("Beetles are caught with the insect net (the tool shop).")
 		&"no_cleaning_tool":
 			return tr("Clearing a tree takes the cleaning tool (the tool shop).")
 		&"missing_ingredients":
@@ -1588,6 +1594,11 @@ func open_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
 			return
 		var have: int = game.count(StringName(tool))
 		var tool_item: ItemData = game.items.get(StringName(tool)) as ItemData
+		if int(game.farm_items.get("cleaning_tool", 0)) > 0:  # (polish-01 item 28: the kept cleaning tool clears it)
+			b.action("cleaning_tool", tr("Clear it") + " · " + tr("Cleaning tool"), func() -> void:
+				hud.bubble.close()
+				_clear_obstacle(m, uid, node), true, "", &"primary")
+			return
 		b.action(tool, tr("Clear it") + " · " + (tr(tool_item.display_name) if tool_item != null else tool), func() -> void:
 			hud.bubble.close()
 			_clear_obstacle(m, uid, node),
@@ -3317,6 +3328,8 @@ func _process(delta: float) -> void:
 			var item: ItemData = game.items.get(StringName(id)) as ItemData
 			return tr(item.display_name) if item != null else id)
 		hud.set_weather(Weather.label(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
+	if p is ForestBase:
+		_show_orchard(p)  # (its gathering spots smaller while they grow back)
 	if p is FarmBase:
 		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):
@@ -3368,7 +3381,7 @@ func _process(delta: float) -> void:
 					var mark: Sprite3D = _labels.get(c) as Sprite3D
 					if mark != null and mark.visible:
 						mark.pixel_size *= 0.5  # (small over each animal: the pen stays readable)
-	else:
+	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
 				continue
@@ -4516,6 +4529,55 @@ func open_farm_store(tab: int = -1) -> void:
 	open_window(w)
 
 
+## Polish-01 item 28 (like Rosa's shop in Hibi Town: nets, clearing tools, the woodcutter's tools, fertilizer): Iwao's
+## tool shop on the farm. Tools (the cleaning tool, the insect net) are bought once and kept; the farming items (Tama
+## sells them too); the axe, saw and pickaxe that clear the market's overgrown land, one at a time (used up).
+const TOOL_SHOP_MODEL: String = "store_warehouse_tonya.glb"
+
+
+func open_tool_shop() -> void:
+	guide("tool_shop")
+	var w := CatalogWindow.new()
+	w.title = tr("Iwao's tool shop")
+	w.face = load("res://assets/textures/portraits/f06_iwao.png") as Texture2D
+	w.info_for = open_info
+	w.tabs = [["cleaning_tool", tr("Tools"), _tool_tools], ["fertilizer", tr("Farming items"), _store_items],
+		["axe", tr("Clearing"), _tool_clearing]]
+	open_window(w)
+
+
+func _tool_tools(w: CatalogWindow) -> void:
+	for f: FarmItemData in game.farm_item_types.values():
+		if f.effect != FarmItemData.Effect.TOOL:
+			continue
+		var owned: bool = int(game.farm_items.get(String(f.id), 0)) > 0
+		var locked: bool = f.unlock_level > game.level
+		var item: FarmItemData = f
+		w.card(f.icon, tr(f.display_name), tr("Yours") if owned else ((tr("Level %d") % f.unlock_level) if locked else Money.t("%d銭") % f.price),
+			not owned and not locked and game.coins >= f.price, func() -> void:
+				var r: BackendResult = await ask(&"buy_farm_item", {"item": String(item.id), "count": 1})  # (confirmed first: item 6)
+				if r.accepted:
+					_sound(&"coin")
+					hud.toast(tr("%s: yours to keep.") % tr(item.display_name)))
+	w.note(tr("Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."))
+	w.note(tr("Insect net: catches the beetles on the forest's old trees. Kept."))
+
+
+func _tool_clearing(w: CatalogWindow) -> void:
+	for id: String in MarketRules.TOOL_PRICES:
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		if item == null:
+			continue
+		var price: int = int(MarketRules.TOOL_PRICES[id])
+		var tool_id: String = id
+		w.card(id, "%s  ×%d" % [tr(item.display_name), game.count(StringName(id))], Money.t("%d銭") % price, game.coins >= price,
+			func() -> void:
+				var r: BackendResult = await ask(&"buy_tool", {"item": tool_id})
+				if r.accepted:
+					_sound(&"coin"))
+	w.note(tr("The axe, saw and pickaxe clear the market's overgrown land, one each time."))
+
+
 ## A catalogue window over the place: every other pop-up closes; it closes when another opens (D85).
 var _window: CatalogWindow = null
 
@@ -4582,6 +4644,8 @@ func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
 
 func _store_items(w: CatalogWindow) -> void:
 	for f: FarmItemData in game.farm_item_types.values():
+		if f.effect == FarmItemData.Effect.TOOL:
+			continue  # (polish-01 item 28: tools are Iwao's, at the tool shop)
 		var locked: bool = f.unlock_level > game.level
 		var have: int = int(game.farm_items.get(String(f.id), 0))
 		var item: FarmItemData = f
@@ -4600,6 +4664,9 @@ func _buy_item(f: FarmItemData, n: int = 3) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
+	if f.effect == FarmItemData.Effect.TOOL:  # (a tool is kept: nothing to hold)
+		hud.toast(tr("%s: yours to keep.") % tr(f.display_name))
+		return
 	close_window()
 	hold(String(f.id))
 	if f.effect == FarmItemData.Effect.TRAP:
@@ -4716,8 +4783,8 @@ static func orchard_key(index: int) -> String:
 	return "orchard:%d" % index
 
 
-static func gather_key(index: int) -> String:
-	return "gather:%d" % index
+static func gather_key(index: int, place: StringName = &"farm") -> String:
+	return "gather:%d" % index if place == &"farm" else "gather:%s:%d" % [place, index]  # (the farm's old keys stay)
 
 
 ## What a gathering spot gives: its model says (fallen wood, rocks, bamboo).
@@ -4727,11 +4794,17 @@ static func gather_material(piece: PlacePiece) -> String:
 		return "stone"
 	if path.contains("bamboo"):
 		return "bamboo"
+	if path.contains("fern"):  # (polish-01 item 26: the forest's herbs, mushrooms and beetle trees)
+		return "yomogi"
+	if path.contains("mushroom"):
+		return "matsutake"
+	if path.contains("/tree_"):
+		return "kabutomushi"
 	return "wood"
 
 
 func _gather(p: PlaceBase, index: int) -> void:
-	var key := gather_key(index)
+	var key := gather_key(index, p.place_id)
 	var left: int = MarketRules.gather_left(game, key)
 	if left > 0:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
@@ -4947,7 +5020,9 @@ func _show_orchard(p: PlaceBase) -> void:
 			continue
 		var node: Node3D = p.piece_nodes[i]
 		if piece.kind == PlacePiece.Kind.GATHER:
-			var grown: bool = MarketRules.gather_left(game, gather_key(i)) <= 0
+			var grown: bool = MarketRules.gather_left(game, gather_key(i, p.place_id)) <= 0
+			if gather_material(piece) == "kabutomushi":
+				continue  # (a beetle tree stays a tree; the beetle is what comes back)
 			node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
 			continue
 		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)
@@ -5170,13 +5245,17 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if r3.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r3.data.count))
 						return
-		"gather":
-			for i: int in farm.layout.pieces.size():
-				var piece: PlacePiece = farm.layout.pieces[i]
-				if piece.kind == PlacePiece.Kind.GATHER and MarketRules.gather_left(game, gather_key(i)) <= 0:
-					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i), "material": gather_material(piece)}, who)
+		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
+			var forest := places.places.get(&"forest") as PlaceBase if places != null else null
+			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
+			for i: int in spots.pieces.size():
+				var piece: PlacePiece = spots.pieces[i]
+				if piece.kind == PlacePiece.Kind.GATHER and gather_material(piece) != "kabutomushi" \
+						and MarketRules.gather_left(game, gather_key(i, &"forest")) <= 0:
+					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i, &"forest"), "material": gather_material(piece)}, who)
 					if r.accepted:
-						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
+						if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
+							_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
 						return
 		"animals":  # (collect what is ready, feed who is hungry: D97)
 			for id: String in MarketRules.ANIMALS:
@@ -6074,6 +6153,38 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.add_item(&"daikon", 6)
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: ask(&"sell_goods", {"item": "daikon", "count": 4}))
+		"forest":
+			game.guides_seen.append("forest")
+			places.switch_to(&"forest")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var fp := places.places[&"forest"] as PlaceBase
+				if fp.has_method("set_hour"):
+					fp.set_hour(10.5)
+				fp.camera.target_position = Vector3(0.0, 0, 2.0)
+				fp.camera.target_zoom = 0.62)
+		"fishermen":  # (polish-01 item 30: Old Tetsu and Sota fishing)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+				var m := places.places[&"market"] as MarketBase
+				if m.has_method("set_hour"):
+					m.set_hour(11.0)
+				_show_fishers(m)
+				var c := _fishers.get("fisher_lake") as Node3D
+				if c != null:
+					m.camera.target_position = c.position
+					m.camera.target_zoom = 0.1)
+		"tool_shop_farm":
+			places.switch_to(&"farm")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var f := places.places[&"farm"] as PlaceBase
+				if f.has_method("set_hour"):
+					f.set_hour(11.0)
+				f.camera.target_position = Vector3(31.0, 0, -16.0)
+				f.camera.target_zoom = 0.3)
+		"tool_shop":
+			places.switch_to(&"farm")
+			game.guides_seen.append("tool_shop")
+			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_tool_shop())
 		"farm_store":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farm_store")
@@ -6682,6 +6793,10 @@ var _fishers: Dictionary = {}      # fisherman id -> MarketCharacter
 var _services_wait: float = 0.0
 const LOST_CHANCE: float = 0.25    # (each check, every 20 s while customers are about)
 const FISHER_MODEL: String = "res://assets/models/char_customer_male.glb"
+## Polish-01 item 30 (D293): the fishermen are cast members (docs/cast.md), not the plain townsperson: Old Tetsu, the
+## old fisherman, by the lake; Sota, the schoolboy saving for a rod, tries his luck on the river.
+const FISHER_CAST: Dictionary = {"fisher_lake": "res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu.glb",
+	"fisher_river": "res://assets/models/characters/c07_sota/char_customer_c07_sota.glb"}
 
 
 func _services_tick() -> void:
@@ -6854,7 +6969,8 @@ func _show_fishers(market: MarketBase) -> void:
 	for id: String in TownServices.FISHERMEN:
 		var c := MarketCharacter.new()
 		c.name = id
-		c.model_scene = scene
+		var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
+		c.model_scene = cast if cast != null else scene
 		c.lighting = market.lighting
 		c.pause_seconds = 0.0
 		c.shown = MarketCharacter.Shown.DAY

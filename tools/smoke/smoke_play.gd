@@ -44,13 +44,32 @@ func _process(delta: float) -> bool:
 	elif stage == 2 and t >= SECONDS_PER_PLACE + 3.0:
 		stage = 3
 		t0 = pl.places[&"farm"].camera.target_position
-	if stage != 2:
+	elif stage == 3 and t >= SECONDS_PER_PLACE * 2.0 + 3.0:
+		stage = 4  # (polish-01 item 26: the forest too, its own frame times)
+		_report("", deltas)
+		pl.switch_to(&"forest")
+		print("SMOKE forest")
+	elif stage == 4 and t >= SECONDS_PER_PLACE * 2.0 + 6.0:
+		stage = 5
+		t0 = pl.places[&"forest"].camera.target_position
+	if stage == 1 or stage == 3:
 		deltas.append(delta * 1000.0)
-	if t >= SECONDS_PER_PLACE * 2.0 + 3.0:
-		var s: Array = deltas.duplicate()
-		s.sort()
-		print("SMOKE frames %d  median %.1f ms  p99 %.1f ms  worst %.1f ms  over 40 ms: %d" % [s.size(), s[s.size() / 2],
-			s[int(s.size() * 0.99)], s[-1], deltas.filter(func(d: float) -> bool: return d > 40.0).size()])
+	elif stage == 5:
+		forest_deltas.append(delta * 1000.0)
+	if t >= SECONDS_PER_PLACE * 3.0 + 6.0:
+		_report("(forest) ", forest_deltas)
 		print("SMOKE done")
 		return true
 	return false
+
+
+var forest_deltas: Array = []
+
+
+func _report(label: String, values: Array) -> void:
+	var s: Array = values.duplicate()
+	s.sort()
+	if s.is_empty():
+		return
+	print("SMOKE frames %s%d  median %.1f ms  p99 %.1f ms  worst %.1f ms  over 40 ms: %d" % [label, s.size(), s[s.size() / 2],
+		s[int(s.size() * 0.99)], s[-1], values.filter(func(d: float) -> bool: return d > 40.0).size()])

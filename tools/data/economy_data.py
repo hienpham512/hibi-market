@@ -117,6 +117,9 @@ MATERIALS = [
     ("axe", "Axe", 20, (0.62, 0.64, 0.68)),
     ("saw", "Saw", 20, (0.74, 0.76, 0.80)),
     ("pickaxe", "Pickaxe", 20, (0.50, 0.50, 0.54)),
+    # polish-01 item 26: the forest's finds (herbs by the path, beetles caught with the net)
+    ("yomogi", "Yomogi herbs", 6, (0.42, 0.58, 0.40)),
+    ("kabutomushi", "Rhinoceros beetle", 18, (0.30, 0.16, 0.08)),
 ]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
 CATCH = [

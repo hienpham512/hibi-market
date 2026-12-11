@@ -174,6 +174,9 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 msgid "%s's order runs out in a minute"
 msgstr "Заказ %s истекает через минуту"
 
+msgid "%s: yours to keep."
+msgstr "%s: теперь ваш навсегда."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
@@ -519,6 +522,9 @@ msgstr "Ванная"
 msgid "Bedroom"
 msgstr "Спальня"
 
+msgid "Beetles are caught with the insect net (the tool shop)."
+msgstr "Жуков ловят сачком (лавка инструментов)."
+
 msgid "Beloved"
 msgstr "Любимый"
 
@@ -831,6 +837,12 @@ msgstr "Получено"
 msgid "Clam miso soup"
 msgstr "Мисо-суп с моллюсками"
 
+msgid "Cleaning tool"
+msgstr "Инструмент для расчистки"
+
+msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
+msgstr "Инструмент для расчистки: убирает дерево в режиме стройки (половина цены назад), а также камни и брёвна на рынке. Остаётся у вас."
+
 msgid "Clear"
 msgstr "Ясно"
 
@@ -842,6 +854,9 @@ msgstr "Расчистить"
 
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
+
+msgid "Clearing"
+msgstr "Расчистка"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Чтобы убрать дерево, нужен инструмент для расчистки (лавка инструментов)."
@@ -1452,6 +1467,9 @@ msgstr "Ширма"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Лавки с едой готовят блюда из ваших продуктов.\nВыберите число порций и нажмите «Готовить»: готовые сразу встают на полку."
 
+msgid "Forest"
+msgstr "Лес"
+
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
 
@@ -1890,6 +1908,12 @@ msgstr "Доход"
 msgid "Indigo banner"
 msgstr "Синее знамя"
 
+msgid "Insect net"
+msgstr "Сачок"
+
+msgid "Insect net: catches the beetles on the forest's old trees. Kept."
+msgstr "Сачок: ловит жуков на старых деревьях леса. Остаётся у вас."
+
 msgid "Ishida"
 msgstr "Исида"
 
@@ -1925,6 +1949,9 @@ msgstr "Иттан-момэн порхает вокруг лавок, как д�
 
 msgid "Iwao"
 msgstr "Ивао"
+
+msgid "Iwao's tool shop"
+msgstr "Лавка инструментов Ивао"
 
 msgid "Izakaya"
 msgstr "Идзакая"
@@ -3180,6 +3207,9 @@ msgstr "Вернуть найденное"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Возвращено: %s — ♥ +1 каждому"
 
+msgid "Rhinoceros beetle"
+msgstr "Жук-носорог"
+
 msgid "Rice"
 msgstr "Рис"
 
@@ -3840,6 +3870,9 @@ msgstr "Эта земля ещё не ферма: расширьте ферму 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
 
+msgid "The Forest"
+msgstr "Лес"
+
 msgid "The Great Lantern Festival"
 msgstr "Праздник Великого фонаря"
 
@@ -3848,6 +3881,9 @@ msgstr "Великий фонарь снова горит над озером. �
 
 msgid "The Lantern Ferryman"
 msgstr "Фонарный перевозчик"
+
+msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Топор, пила и кирка расчищают заросшую землю у рынка, по одному за раз."
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
@@ -4115,6 +4151,12 @@ msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Инструменты покупаются один раз и остаются: инструмент для расчистки убирает деревья и камни, сачок ловит жуков.\nТопор, пила и кирка расчищают землю у рынка, по одному за раз."
 
 msgid "Top level"
 msgstr "Макс. уровень"
@@ -4404,6 +4446,9 @@ msgstr "Зимой, в снежные ночи"
 msgid "Wood"
 msgstr "Дерево"
 
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+msgstr "Дерево, камень, бамбук, травы и грибы вырастают снова через какое-то время после сбора.\nДля жуков на старых деревьях нужен сачок из лавки Ивао."
+
 msgid "Wooden bath"
 msgstr "Деревянная ванна"
 
@@ -4430,6 +4475,9 @@ msgstr "Прилавок якитори"
 
 msgid "Yes, show me"
 msgstr "Да, покажите"
+
+msgid "Yomogi herbs"
+msgstr "Трава ёмоги"
 
 msgid "Yoshi"
 msgstr "Ёси"
@@ -4499,6 +4547,9 @@ msgstr "Ваш город"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Ваш город: жители, прогресс, рынок и ферма"
+
+msgid "Yours"
+msgstr "Ваш"
 
 msgid "Yui"
 msgstr "Юи"

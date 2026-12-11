@@ -4092,3 +4092,27 @@ shop; Cancel and Done in the bottom-right; edits counted only on Save/Done; × t
 - **23:** trees can be moved but not stored; with the cleaning tool (item 28's tool shop) Delete clears one, paid back
   half its shop price on Done (`remove_tree`, the tool kept). Without it: "Trees can't be stored…".
 - Tests: clearing a tree needs the tool, gives half back, keeps the tool. Picture: `build_farm`.
+
+## D292 — Polish-01 items 26–28: the Forest, no more farm gathering spots, Iwao's tool shop (11 Dec 2026)
+- **26:** a third place, the **Forest** (`ForestBase`, `data/forest/forest_base.tres` from `tools/data/forest_layout.py`,
+  its own terrain and camera): a clearing in deep woods above the farm, a path up to a small shrine, 20 gathering spots
+  in small glades: fallen wood → wood, rocks → stone, bamboo → bamboo, ferns → **yomogi** herbs (new), mushrooms →
+  matsutake, old trees → a **rhinoceros beetle** (new, only with the insect net). Spots grow back (10 min) and shrink
+  while they do. Reached from the farm: its plaque (森 Forest) shows beside the farm's while on the farm or in the
+  forest; F3 too. Gatherer staff (Iwao, Kago) now work the forest's spots (not the beetles). A first-visit guide.
+  Keys `gather:forest:<i>`; the rules refuse forest finds anywhere else. Like Wildwood (read from Hibi Town): a separate
+  map you go to for materials; not copied: no bosses, no rooms.
+- **27:** the farm's six old gathering spots are left out of the build (indices kept for saves). The market had no
+  gathering spots; its overgrown-land obstacles (D223) stay as land clearing, now also cleared by the cleaning tool.
+- **28:** **Iwao's tool shop** (Iwao, the cast's woodcutter, `f06_iwao`), a building on the farm's north-east lawn,
+  like Rosa's shop in Hibi Town (read its seller data: nets, clearing tools, axe, pickaxe, fertilizer): tabs Tools
+  (cleaning tool 120, insect net 60: bought once, kept, `FarmItemData.Effect.TOOL`), Farming items, Clearing (axe, saw,
+  pickaxe 40 each, `buy_tool`). Tools left Tama's store. Purchases go through the confirmation (D280).
+- New art in the kit's style: yomogi, kabutomushi, cleaning tool, insect net (models, full art, line icons).
+- FPS: the forest's smoke frames median 7.8 ms (market and farm 9.3 ms, same run).
+- Tests: forest finds and the net, a tool bought once, axes from the shop, every forest spot gives a known find.
+
+## D293 — Polish-01 item 30: the fishermen are cast members (11 Dec 2026)
+The two fishermen used the plain townsperson model. Now **Old Tetsu** (`c08_tetsu`, "old fisherman who trades
+stories for tea") fishes by the lake, and **Sota** (`c07_sota`, "schoolboy saving for a fishing rod") by the river.
+The owner may change either: `GamePlay.FISHER_CAST`. Tetsu is also a regular customer; both can be seen at once.

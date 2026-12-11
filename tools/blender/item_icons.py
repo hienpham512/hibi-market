@@ -1073,7 +1073,98 @@ def kokorozuke():
     ball("Knot", 0.016, (0, -0.03, 0.14), (0.95, 0.95, 0.93))
 
 
-ITEMS = {f.__name__: f for f in (kokorozuke, lost_fan, lost_comb, lost_pouch, lost_charm, lost_letter, lost_pipe, lost_bell, lost_scarf, bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
+def yomogi():
+    """Polish-01 item 26: yomogi (mugwort), the forest's herb: a small bunch of deep-lobed sage-green leaves with pale
+    undersides, tied with a straw band."""
+    for i in range(7):
+        a = -0.9 + i * 0.3
+        x, y = math.sin(a) * 0.05, math.cos(a) * 0.02
+        k.blob(f"Leaf{i}", (0.06, 0.016, 0.2), (x * 2.2, y, 0.17 + 0.03 * math.cos(a * 2)), m("Yomogi", (0.42, 0.58, 0.40)),
+               rot=(0, a * 0.7, 0), subdiv=2)
+        k.blob(f"Under{i}", (0.05, 0.01, 0.16), (x * 2.2, y + 0.012, 0.16), m("YomogiPale", (0.72, 0.80, 0.68)),
+               rot=(0, a * 0.7, 0), subdiv=1)
+    k.cyl("Stems", 0.03, 0.12, (0, 0, 0.06), m("Stem", (0.48, 0.56, 0.34)), verts=12)
+    k.cyl("Band", 0.034, 0.025, (0, 0, 0.07), m("Straw", STRAW), verts=14)
+
+
+def _rod(name, a, b, r, material):
+    """A rod from point a to point b (the parts meet: legs on the body, the pole on the rim)."""
+    from mathutils import Vector
+    va, vb = Vector(a), Vector(b)
+    d = vb - va
+    rot = d.to_track_quat("Z", "Y").to_euler()
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r, depth=d.length, location=(va + vb) / 2, rotation=rot)
+    obj = bpy.context.active_object
+    obj.name = name
+    obj.data.materials.append(material)
+    return obj
+
+
+def kabutomushi():
+    """Polish-01 item 26: a rhinoceros beetle caught in the forest with the net: glossy dark-chestnut shell with its
+    seam, the long forked horn, six legs."""
+    k.blob("Shell", (0.3, 0.4, 0.17), (0, 0.06, 0.1), m("Shell", (0.36, 0.18, 0.08)), subdiv=2)
+    k.box("Seam", (0.008, 0.26, 0.01), (0, 0.07, 0.165), m("Seam", (0.16, 0.08, 0.04)), bevel=0.002)
+    k.blob("Thorax", (0.22, 0.17, 0.14), (0, -0.14, 0.1), m("Thorax", (0.24, 0.12, 0.06)), subdiv=2)
+    k.blob("Head", (0.12, 0.1, 0.08), (0, -0.23, 0.08), m("Thorax", (0.24, 0.12, 0.06)), subdiv=2)
+    horn = m("Horn", (0.30, 0.16, 0.08))
+    _rod("Horn", (0, -0.24, 0.09), (0, -0.34, 0.24), 0.016, horn)
+    for side in (-1, 1):
+        _rod(f"Fork{side}", (0, -0.34, 0.24), (side * 0.03, -0.36, 0.29), 0.011, horn)
+        for j, y in enumerate((-0.14, 0.0, 0.12)):
+            _rod(f"Leg{side}{j}", (side * 0.07, y, 0.06), (side * 0.19, y + (j - 1) * 0.05, 0.0), 0.011, m("Leg", (0.14, 0.08, 0.04)))
+    for side in (-1, 1):  # (the shine)
+        k.blob(f"Shine{side}", (0.04, 0.14, 0.01), (side * 0.05, 0.04, 0.178), m("Shine", (0.70, 0.48, 0.32)), subdiv=1)
+
+
+def _slab(name, a, b, width, thick, material):
+    """A flat bar from point a to point b (a saw's blade, a mattock's head), its flat side to the front."""
+    from mathutils import Vector
+    va, vb = Vector(a), Vector(b)
+    d = vb - va
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(va + vb) / 2, rotation=d.to_track_quat("Z", "Y").to_euler())
+    obj = bpy.context.active_object
+    obj.name = name
+    obj.scale = (thick, width, d.length)  # (local Y lies in the picture: the width shows)
+    bpy.ops.object.transform_apply(scale=True)
+    bv = obj.modifiers.new("Soft", "BEVEL")
+    bv.width = min(width, thick) * 0.3
+    bv.segments = 2
+    obj.data.materials.append(material)
+    return obj
+
+
+def cleaning_tool():
+    """Polish-01 item 28: the cleaning tool that clears trees and rocks: a pruning saw and a mattock crossed, wooden
+    handles, the saw's toothed steel blade, the mattock's iron head, a red cord binding them."""
+    steel = m("Steel", (0.76, 0.78, 0.80))
+    _rod("SawHandle", (-0.2, 0.02, 0.02), (-0.1, 0.02, 0.12), 0.024, m("Handle", WOOD))
+    _slab("SawBlade", (-0.1, 0.02, 0.12), (0.12, 0.02, 0.34), 0.07, 0.012, steel)
+    for i in range(7):  # (its teeth, along the lower edge)
+        t = 0.1 + i * 0.12
+        x, z = -0.1 + 0.22 * t, 0.12 + 0.22 * t
+        _rod(f"Tooth{i}", (x + 0.022, 0.02, z - 0.022), (x + 0.04, 0.02, z - 0.04), 0.008, steel)
+    _rod("PickHandle", (0.2, -0.02, 0.02), (-0.04, -0.02, 0.34), 0.022, m("HandleDark", WOOD_DARK))
+    _slab("PickHead", (-0.13, -0.02, 0.27), (0.05, -0.02, 0.41), 0.05, 0.04, m("Iron", (0.40, 0.42, 0.46)))
+    k.blob("Cord", (0.07, 0.07, 0.05), (0.06, -0.0, 0.18), m("Cord", (0.82, 0.18, 0.18)), subdiv=1)
+
+
+def net():
+    """Polish-01 item 28: an insect net (mushi-ami): a bamboo pole, a round rim and a soft white mesh bag behind it."""
+    c, r = (0.08, 0.0, 0.27), 0.11
+    rim = m("Rim", (0.58, 0.46, 0.28))
+    pts = [(c[0] + r * math.cos(t * math.tau / 16), c[1], c[2] + r * math.sin(t * math.tau / 16)) for t in range(17)]
+    for i in range(16):
+        _rod(f"Rim{i}", pts[i], pts[i + 1], 0.009, rim)
+    bottom = (c[0] - r * 0.7, 0.0, c[2] - r * 0.7)
+    _rod("Pole", (-0.2, 0.0, 0.0), bottom, 0.016, m("Bamboo", (0.78, 0.66, 0.40)))
+    for t in (0.3, 0.6):
+        at = tuple(-0.2 + (bottom[0] + 0.2) * t if i == 0 else bottom[i] * t for i in range(3))
+        k.blob(f"Node{t}", (0.04, 0.04, 0.04), at, m("Node", (0.62, 0.50, 0.30)), subdiv=1)
+    k.blob("Mesh", (0.24, 0.22, 0.26), (c[0] + 0.01, 0.1, c[2] - 0.04), m("Mesh", (0.95, 0.95, 0.92)), subdiv=2)
+
+
+ITEMS = {f.__name__: f for f in (yomogi, kabutomushi, cleaning_tool, net, kokorozuke, lost_fan, lost_comb, lost_pouch, lost_charm, lost_letter, lost_pipe, lost_bell, lost_scarf, bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
                                  golden_rice, black_soybean, white_strawberry, purple_carrot, ancient_tea, miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,

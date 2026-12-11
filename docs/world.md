@@ -170,6 +170,8 @@ lv2 walled workshop → lv3 tiled-roof workshop with a chimney and noren).
 - Items moved into the "trade shelf" of the storehouse become tradeable (server-owned, see tech-architecture).
 
 ### 4.7 Gathering edge
+> Polish-01 (D292): gathering moved to the **Forest**, its own place reached from the farm (plaque 森, F3); the farm's
+> edge spots are gone. The rest of this section is the older plan.
 | Spot | Gives | Respawn |
 | --- | --- | --- |
 | Woodlot (雑木林) | wood | 10–20 min |

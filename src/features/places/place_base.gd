@@ -82,8 +82,11 @@ func _ready() -> void:
 
 ## Pieces kept in the layout (their indices stay, so saves keep their fields) but not built: the owner (11 Dec) took
 ## the bamboo fence away from round the farm's field.
+## Polish-01 item 27: the farm's old gathering spots are gone too (materials come from the Forest now).
 func _left_out(piece: PlacePiece) -> bool:
-	return self is FarmBase and piece.model != null and piece.model.resource_path.ends_with("fence_bamboo_a.glb")
+	if not self is FarmBase:
+		return false
+	return piece.kind == PlacePiece.Kind.GATHER or (piece.model != null and piece.model.resource_path.ends_with("fence_bamboo_a.glb"))
 
 
 func _build_props() -> Array[Vector3]:

@@ -174,6 +174,9 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 msgid "%s's order runs out in a minute"
 msgstr "Đơn của %s còn một phút nữa là hết hạn"
 
+msgid "%s: yours to keep."
+msgstr "%s: của bạn mãi mãi."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
@@ -519,6 +522,9 @@ msgstr "Phòng tắm"
 msgid "Bedroom"
 msgstr "Phòng ngủ"
 
+msgid "Beetles are caught with the insect net (the tool shop)."
+msgstr "Bọ cánh cứng bắt bằng vợt côn trùng (tiệm dụng cụ)."
+
 msgid "Beloved"
 msgstr "Được yêu mến"
 
@@ -831,6 +837,12 @@ msgstr "Đã nhận"
 msgid "Clam miso soup"
 msgstr "Canh miso nghêu"
 
+msgid "Cleaning tool"
+msgstr "Dụng cụ dọn dẹp"
+
+msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
+msgstr "Dụng cụ dọn dẹp: dọn cây ở chế độ xây (nhận lại nửa giá) và đá, khúc gỗ ở chợ. Dùng mãi."
+
 msgid "Clear"
 msgstr "Trời quang"
 
@@ -842,6 +854,9 @@ msgstr "Dọn đi"
 
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
+
+msgid "Clearing"
+msgstr "Dọn đất"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Muốn dọn cây cần dụng cụ dọn dẹp (tiệm dụng cụ)."
@@ -1452,6 +1467,9 @@ msgstr "Bình phong"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Quầy đồ ăn nấu món từ nguyên liệu của bạn.\nChọn số phần rồi bấm Nấu: nấu xong sẽ lên kệ ngay."
 
+msgid "Forest"
+msgstr "Rừng"
+
 msgid "Fortune booth"
 msgstr "Quầy xin quẻ"
 
@@ -1890,6 +1908,12 @@ msgstr "Thu"
 msgid "Indigo banner"
 msgstr "Cờ chàm"
 
+msgid "Insect net"
+msgstr "Vợt côn trùng"
+
+msgid "Insect net: catches the beetles on the forest's old trees. Kept."
+msgstr "Vợt côn trùng: bắt bọ cánh cứng trên những cây cổ thụ trong rừng. Dùng mãi."
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -1925,6 +1949,9 @@ msgstr "Ittan-momen bay phấp phới quanh các quầy như dải ruy băng tr�
 
 msgid "Iwao"
 msgstr "Iwao"
+
+msgid "Iwao's tool shop"
+msgstr "Tiệm dụng cụ của Iwao"
 
 msgid "Izakaya"
 msgstr "Quán izakaya"
@@ -3180,6 +3207,9 @@ msgstr "Trả lại đồ nhặt được"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Đã trả cho %s: mỗi người ♥ +1"
 
+msgid "Rhinoceros beetle"
+msgstr "Bọ hung tê giác"
+
 msgid "Rice"
 msgstr "Lúa gạo"
 
@@ -3840,6 +3870,9 @@ msgstr "Đất đó chưa thuộc trang trại: hãy mở rộng ở bảng bán
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
 
+msgid "The Forest"
+msgstr "Khu rừng"
+
 msgid "The Great Lantern Festival"
 msgstr "Đại lễ hội Đèn lồng"
 
@@ -3848,6 +3881,9 @@ msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ
 
 msgid "The Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
+
+msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Rìu, cưa và cuốc chim dọn đất hoang ở chợ, mỗi lần một cái."
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
@@ -4115,6 +4151,12 @@ msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
+
+msgid "Tools"
+msgstr "Dụng cụ"
+
+msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Dụng cụ mua một lần dùng mãi: dụng cụ dọn dẹp dọn cây và đá, vợt bắt bọ cánh cứng.\nRìu, cưa và cuốc chim dọn đất hoang ở chợ, mỗi lần một cái."
 
 msgid "Top level"
 msgstr "Cấp cao nhất"
@@ -4404,6 +4446,9 @@ msgstr "Mùa đông, những đêm tuyết rơi"
 msgid "Wood"
 msgstr "Gỗ"
 
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+msgstr "Gỗ, đá, tre, thảo mộc và nấm mọc lại một lúc sau khi hái.\nBọ cánh cứng trên cây cổ thụ cần vợt côn trùng ở tiệm của Iwao."
+
 msgid "Wooden bath"
 msgstr "Bồn tắm gỗ"
 
@@ -4430,6 +4475,9 @@ msgstr "Sạp yakitori"
 
 msgid "Yes, show me"
 msgstr "Có, chỉ tôi nhé"
+
+msgid "Yomogi herbs"
+msgstr "Ngải cứu"
 
 msgid "Yoshi"
 msgstr "Yoshi"
@@ -4499,6 +4547,9 @@ msgstr "Thị trấn của bạn"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Thị trấn của bạn: cư dân, tiến độ, chợ và nông trại"
+
+msgid "Yours"
+msgstr "Đã có"
 
 msgid "Yui"
 msgstr "Yui"

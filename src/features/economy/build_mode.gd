@@ -415,6 +415,9 @@ func _store() -> void:
 	var i: int = int(held.index)
 	var piece: PlacePiece = p.layout.pieces[i]
 	var key := String(piece.model.resource_path)
+	if key.ends_with(GamePlay.TOOL_SHOP_MODEL):
+		hud.toast(tr("Buildings can be moved, not stored."))
+		return
 	var tree: bool = piece.kind == PlacePiece.Kind.TREE
 	if tree and int(game.farm_items.get("cleaning_tool", 0)) <= 0:  # (item 23: trees are cleared, not stored)
 		hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))

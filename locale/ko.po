@@ -174,6 +174,9 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 msgid "%s's order runs out in a minute"
 msgstr "%s님의 주문이 1분 후에 끝나요"
 
+msgid "%s: yours to keep."
+msgstr "%s: 계속 쓸 수 있어요."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
@@ -519,6 +522,9 @@ msgstr "욕실"
 msgid "Bedroom"
 msgstr "침실"
 
+msgid "Beetles are caught with the insect net (the tool shop)."
+msgstr "장수풍뎅이는 곤충망으로 잡아요(도구점)."
+
 msgid "Beloved"
 msgstr "사랑받는"
 
@@ -831,6 +837,12 @@ msgstr "받음"
 msgid "Clam miso soup"
 msgstr "재첩 된장국"
 
+msgid "Cleaning tool"
+msgstr "청소 도구"
+
+msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
+msgstr "청소 도구: 건설 모드에서 나무를 치우고(반값 환급) 시장의 바위와 통나무도 치워요. 계속 써요."
+
 msgid "Clear"
 msgstr "맑음"
 
@@ -842,6 +854,9 @@ msgstr "치우기"
 
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
+
+msgid "Clearing"
+msgstr "정리"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "나무를 치우려면 청소 도구가 필요해요(도구점)."
@@ -1452,6 +1467,9 @@ msgstr "병풍"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "음식 노점은 당신의 재료로 요리를 만들어요.\n몇 인분인지 고르고 요리하기를 누르세요. 다 되면 바로 선반에 올라가요."
 
+msgid "Forest"
+msgstr "숲"
+
 msgid "Fortune booth"
 msgstr "운세 부스"
 
@@ -1890,6 +1908,12 @@ msgstr "수입"
 msgid "Indigo banner"
 msgstr "남색 깃발"
 
+msgid "Insect net"
+msgstr "곤충망"
+
+msgid "Insect net: catches the beetles on the forest's old trees. Kept."
+msgstr "곤충망: 숲의 오래된 나무에 있는 장수풍뎅이를 잡아요. 계속 써요."
+
 msgid "Ishida"
 msgstr "이시다"
 
@@ -1925,6 +1949,9 @@ msgstr "잇탄모멘은 긴 하얀 리본처럼 가게 주위를 펄럭이며 �
 
 msgid "Iwao"
 msgstr "이와오"
+
+msgid "Iwao's tool shop"
+msgstr "이와오의 도구점"
 
 msgid "Izakaya"
 msgstr "이자카야"
@@ -3180,6 +3207,9 @@ msgstr "주운 물건 돌려주기"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
+msgid "Rhinoceros beetle"
+msgstr "장수풍뎅이"
+
 msgid "Rice"
 msgstr "쌀"
 
@@ -3840,6 +3870,9 @@ msgstr "거기는 아직 농장 땅이 아니에요. 땅 팻말에서 농장을 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
 
+msgid "The Forest"
+msgstr "숲"
+
 msgid "The Great Lantern Festival"
 msgstr "대등롱 축제"
 
@@ -3848,6 +3881,9 @@ msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이
 
 msgid "The Lantern Ferryman"
 msgstr "등불 뱃사공"
+
+msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "도끼, 톱, 곡괭이로 시장의 거친 땅을 치워요. 한 번에 하나씩 써요."
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
@@ -4115,6 +4151,12 @@ msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
+
+msgid "Tools"
+msgstr "도구"
+
+msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "도구는 한 번 사면 계속 써요: 청소 도구는 나무와 바위를, 망은 장수풍뎅이를.\n도끼, 톱, 곡괭이는 시장의 거친 땅을 치우고 한 번에 하나씩 써요."
 
 msgid "Top level"
 msgstr "최고 레벨"
@@ -4404,6 +4446,9 @@ msgstr "겨울, 눈 오는 밤"
 msgid "Wood"
 msgstr "나무"
 
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+msgstr "나무, 돌, 대나무, 약초, 버섯은 모은 뒤 얼마 지나면 다시 자라요.\n오래된 나무의 장수풍뎅이는 이와오 도구점의 곤충망이 필요해요."
+
 msgid "Wooden bath"
 msgstr "나무 욕조"
 
@@ -4430,6 +4475,9 @@ msgstr "야키토리 노점"
 
 msgid "Yes, show me"
 msgstr "네, 알려 줘요"
+
+msgid "Yomogi herbs"
+msgstr "쑥"
 
 msgid "Yoshi"
 msgstr "요시"
@@ -4499,6 +4547,9 @@ msgstr "당신의 마을"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "나의 마을: 주민, 진행, 시장, 농장"
+
+msgid "Yours"
+msgstr "보유"
 
 msgid "Yui"
 msgstr "유이"

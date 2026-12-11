@@ -326,6 +326,9 @@ def main():
     for px, pz in LAST_PADDIES:  # (polish-01 item 20: four more, a third column; at the very end: every older index stays)
         tail.append((W + "farm_paddy_a.glb", "PADDY", px, pz, 0.0))
     PIECES = PIECES + tail
+    # polish-01 item 28: Iwao's tool shop, where the old fallen-wood spot was (north-east, by the woods' edge); last:
+    # every older index stays
+    PIECES.append((W + "store_warehouse_tonya.glb", "DECORATION", 29.5, -20.0, -15.0))
     paths = []
     for w in WORKSHOPS:
         for m in w[6]:

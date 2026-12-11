@@ -174,6 +174,9 @@ msgstr "%ss Bestellung ist abgelaufen: traurig gegangen."
 msgid "%s's order runs out in a minute"
 msgstr "%ss Bestellung läuft in einer Minute ab"
 
+msgid "%s: yours to keep."
+msgstr "%s: gehört jetzt dir."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Der Laternenfährmann verneigt sich wortlos. Die Geister sind heimgekehrt.)"
 
@@ -519,6 +522,9 @@ msgstr "Bad"
 msgid "Bedroom"
 msgstr "Schlafzimmer"
 
+msgid "Beetles are caught with the insect net (the tool shop)."
+msgstr "Käfer fängt man mit dem Insektennetz (Werkzeugladen)."
+
 msgid "Beloved"
 msgstr "Geliebt"
 
@@ -831,6 +837,12 @@ msgstr "Abgeholt"
 msgid "Clam miso soup"
 msgstr "Muschel-Misosuppe"
 
+msgid "Cleaning tool"
+msgstr "Räumwerkzeug"
+
+msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
+msgstr "Räumwerkzeug: entfernt im Baumodus einen Baum (halber Preis zurück) und die Felsen und Stämme am Markt. Bleibt dir."
+
 msgid "Clear"
 msgstr "Klar"
 
@@ -842,6 +854,9 @@ msgstr "Räumen"
 
 msgid "Clear weather, river views"
 msgstr "Klares Wetter, Blick auf den Fluss"
+
+msgid "Clearing"
+msgstr "Roden"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Zum Entfernen eines Baums brauchst du das Räumwerkzeug (Werkzeugladen)."
@@ -1452,6 +1467,9 @@ msgstr "Paravent"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Essensstände kochen ihre Gerichte aus deinen Zutaten.\nWähle die Portionen und Kochen: Fertig gehen sie direkt ins Regal."
 
+msgid "Forest"
+msgstr "Wald"
+
 msgid "Fortune booth"
 msgstr "Orakelbude"
 
@@ -1890,6 +1908,12 @@ msgstr "Einnahmen"
 msgid "Indigo banner"
 msgstr "Indigobanner"
 
+msgid "Insect net"
+msgstr "Insektennetz"
+
+msgid "Insect net: catches the beetles on the forest's old trees. Kept."
+msgstr "Insektennetz: fängt die Käfer an den alten Bäumen im Wald. Bleibt dir."
+
 msgid "Ishida"
 msgstr "Ishida"
 
@@ -1925,6 +1949,9 @@ msgstr "Ittan-momen flattert wie ein langes weißes Band um die Stände und kitz
 
 msgid "Iwao"
 msgstr "Iwao"
+
+msgid "Iwao's tool shop"
+msgstr "Iwaos Werkzeugladen"
 
 msgid "Izakaya"
 msgstr "Izakaya"
@@ -3180,6 +3207,9 @@ msgstr "Fundsachen zurückgeben"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Zurückgegeben an %s: je ♥ +1"
 
+msgid "Rhinoceros beetle"
+msgstr "Nashornkäfer"
+
 msgid "Rice"
 msgstr "Reis"
 
@@ -3840,6 +3870,9 @@ msgstr "Das Land gehört noch nicht zum Hof: vergrößere ihn am Landschild."
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Dieser Laden hat alle Verkäufer, die er fassen kann: verbessern für mehr."
 
+msgid "The Forest"
+msgstr "Der Wald"
+
 msgid "The Great Lantern Festival"
 msgstr "Das Große Laternenfest"
 
@@ -3848,6 +3881,9 @@ msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt dei
 
 msgid "The Lantern Ferryman"
 msgstr "Der Laternenfährmann"
+
+msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Axt, Säge und Spitzhacke roden das verwilderte Land am Markt, je eine pro Mal."
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Die Schale gehörte seiner verstorbenen Frau. Vierzig Jahre lang machte sie jeden Morgen Tee; jetzt macht er ihn für sie."
@@ -4115,6 +4151,12 @@ msgstr "Zu spät: Die Bestellung ist abgelaufen."
 
 msgid "Too steep"
 msgstr "Zu steil"
+
+msgid "Tools"
+msgstr "Werkzeuge"
+
+msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "Werkzeuge kauft man einmal und behält sie: Das Räumwerkzeug entfernt Bäume und Felsen, das Netz fängt Käfer.\nAxt, Säge und Spitzhacke roden das Land am Markt, je eine pro Mal."
 
 msgid "Top level"
 msgstr "Höchste Stufe"
@@ -4404,6 +4446,9 @@ msgstr "Winter, verschneite Nächte"
 msgid "Wood"
 msgstr "Holz"
 
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+msgstr "Holz, Stein, Bambus, Kräuter und Pilze wachsen eine Weile nach dem Sammeln nach.\nFür die Käfer an den alten Bäumen brauchst du das Insektennetz aus Iwaos Werkzeugladen."
+
 msgid "Wooden bath"
 msgstr "Holzbad"
 
@@ -4430,6 +4475,9 @@ msgstr "Yakitori-Stand"
 
 msgid "Yes, show me"
 msgstr "Ja, zeig es mir"
+
+msgid "Yomogi herbs"
+msgstr "Yomogi-Kräuter"
 
 msgid "Yoshi"
 msgstr "Yoshi"
@@ -4499,6 +4547,9 @@ msgstr "Deine Stadt"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "Deine Stadt: Bewohner, Fortschritt, Markt und Hof"
+
+msgid "Yours"
+msgstr "Deins"
 
 msgid "Yui"
 msgstr "Yui"

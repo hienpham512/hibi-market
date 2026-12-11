@@ -202,3 +202,33 @@ func test_clearing_a_tree_needs_the_tool() -> void:  # (polish-01 item 23)
 	assert_true(r.accepted and game.coins == coins + int(floor(int(tree.cost) * MarketRules.CLEAR_TREE_SHARE)), "half its price back")
 	assert_eq(int(game.farm_items.cleaning_tool), 1, "the tool is kept")
 	_teardown()
+
+
+func test_forest_finds_and_the_net() -> void:  # (polish-01 items 26–28)
+	_setup()
+	assert_eq(_ask(&"gather", {"spot": "gather:forest:3", "material": "kabutomushi"}).error, &"needs_net", "beetles need the net")
+	assert_eq(_ask(&"gather", {"spot": "gather:3", "material": "yomogi"}).error, &"bad_request", "herbs only in the forest")
+	var herbs: BackendResult = _ask(&"gather", {"spot": "gather:forest:4", "material": "yomogi"})
+	assert_true(herbs.accepted and int(herbs.data.count) == 2, "a bunch of herbs")
+	assert_eq(_ask(&"gather", {"spot": "gather:forest:4", "material": "yomogi"}).error, &"not_ready", "it grows back first")
+	game.coins = 1000
+	assert_true(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).accepted, "the net bought")
+	assert_eq(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).error, &"already_owned", "a tool once")
+	var beetle: BackendResult = _ask(&"gather", {"spot": "gather:forest:5", "material": "kabutomushi"})
+	assert_true(beetle.accepted and int(beetle.data.count) == 1, "a beetle with the net")
+	assert_eq(int(game.farm_items.net), 1, "the net is kept")
+	var axes: int = game.count(&"axe")
+	assert_true(_ask(&"buy_tool", {"item": "axe", "confirmed": true}).accepted and game.count(&"axe") == axes + 1, "an axe from the tool shop")
+	assert_eq(_ask(&"buy_tool", {"item": "wood", "confirmed": true}).error, &"bad_request", "only its tools")
+	_teardown()
+
+
+func test_forest_layout_spots() -> void:  # (every spot gives something the rules accept)
+	var layout := load(ForestBase.LAYOUT) as PlaceLayout
+	var kinds: Dictionary = {}
+	for piece: PlacePiece in layout.pieces:
+		if piece.kind == PlacePiece.Kind.GATHER:
+			var m: String = GamePlay.gather_material(piece)
+			assert_true(MarketRules.GATHER_MATERIALS.has(m) or MarketRules.FOREST_FINDS.has(m), "a known find: " + m)
+			kinds[m] = true
+	assert_eq(kinds.size(), 6, "wood, stone, bamboo, herbs, mushrooms and beetles")

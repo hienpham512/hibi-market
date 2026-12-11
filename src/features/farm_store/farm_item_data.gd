@@ -3,7 +3,7 @@ extends Resource
 ## Something sold at the farm store that isn't a seed or a building (game-flow.md v3 section 7, "Farming items"):
 ## what it is, its price, the level that unlocks it and what it does. Data only (data/farm_items/<id>.tres).
 
-enum Effect { SPEED_CROP, TRAP }  # (TRAP: set at a fishing spot, D99)
+enum Effect { SPEED_CROP, TRAP, TOOL }  # (TRAP: set at a fishing spot, D99; TOOL: kept, never used up: polish-01 item 28)
 
 @export var id: StringName = &""
 @export var display_name: String = ""

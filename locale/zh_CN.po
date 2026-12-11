@@ -174,6 +174,9 @@ msgstr "%s的订单超时了，难过地离开了。"
 msgid "%s's order runs out in a minute"
 msgstr "%s的订单还有1分钟到期"
 
+msgid "%s: yours to keep."
+msgstr "%s：永久拥有。"
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
@@ -519,6 +522,9 @@ msgstr "浴室"
 msgid "Bedroom"
 msgstr "卧室"
 
+msgid "Beetles are caught with the insect net (the tool shop)."
+msgstr "甲虫要用捕虫网捉（工具店）。"
+
 msgid "Beloved"
 msgstr "深受喜爱"
 
@@ -831,6 +837,12 @@ msgstr "已领取"
 msgid "Clam miso soup"
 msgstr "蚬味噌汤"
 
+msgid "Cleaning tool"
+msgstr "清理工具"
+
+msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
+msgstr "清理工具：在建造模式清除树木（退回半价），也能清除市场的石头和木头。永久保留。"
+
 msgid "Clear"
 msgstr "晴"
 
@@ -842,6 +854,9 @@ msgstr "清除"
 
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
+
+msgid "Clearing"
+msgstr "清理"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "清除树木需要清理工具（工具店）。"
@@ -1452,6 +1467,9 @@ msgstr "屏风"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
 
+msgid "Forest"
+msgstr "森林"
+
 msgid "Fortune booth"
 msgstr "求签摊"
 
@@ -1890,6 +1908,12 @@ msgstr "收入"
 msgid "Indigo banner"
 msgstr "靛蓝旗"
 
+msgid "Insect net"
+msgstr "捕虫网"
+
+msgid "Insect net: catches the beetles on the forest's old trees. Kept."
+msgstr "捕虫网：捕捉森林老树上的甲虫。永久保留。"
+
 msgid "Ishida"
 msgstr "石田"
 
@@ -1925,6 +1949,9 @@ msgstr "一反木绵像一条长长的白丝带在摊位间飘舞，经过时还
 
 msgid "Iwao"
 msgstr "岩"
+
+msgid "Iwao's tool shop"
+msgstr "岩男的工具店"
 
 msgid "Izakaya"
 msgstr "居酒屋"
@@ -3180,6 +3207,9 @@ msgstr "归还捡到的东西"
 msgid "Returned to %s: ♥ +1 each"
 msgstr "已还给%s：每人♥ +1"
 
+msgid "Rhinoceros beetle"
+msgstr "独角仙"
+
 msgid "Rice"
 msgstr "稻米"
 
@@ -3840,6 +3870,9 @@ msgstr "那块地还不属于农场：去土地告示牌扩建农场吧。"
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
 
+msgid "The Forest"
+msgstr "森林"
+
 msgid "The Great Lantern Festival"
 msgstr "大灯笼节"
 
@@ -3848,6 +3881,9 @@ msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小
 
 msgid "The Lantern Ferryman"
 msgstr "灯守"
+
+msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "斧头、锯子和镐用来清理市场的荒地，每次用掉一个。"
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
@@ -4115,6 +4151,12 @@ msgstr "太晚了：订单已超时。"
 
 msgid "Too steep"
 msgstr "太陡了"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+msgstr "工具买一次永久保留：清理工具清除树木和石头，网捉甲虫。\n斧头、锯子和镐清理市场的荒地，每次用掉一个。"
 
 msgid "Top level"
 msgstr "最高级"
@@ -4404,6 +4446,9 @@ msgstr "冬季，下雪的夜晚"
 msgid "Wood"
 msgstr "木材"
 
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+msgstr "木头、石头、竹子、草药和蘑菇采集后过一阵会再长出来。\n老树上的甲虫需要岩男工具店的捕虫网。"
+
 msgid "Wooden bath"
 msgstr "木浴桶"
 
@@ -4430,6 +4475,9 @@ msgstr "烤鸡串摊"
 
 msgid "Yes, show me"
 msgstr "好，教我吧"
+
+msgid "Yomogi herbs"
+msgstr "艾草"
 
 msgid "Yoshi"
 msgstr "义"
@@ -4499,6 +4547,9 @@ msgstr "你的小镇"
 
 msgid "Your town: citizens, progress, market and farm"
 msgstr "你的小镇：居民、进度、集市和农场"
+
+msgid "Yours"
+msgstr "已拥有"
 
 msgid "Yui"
 msgstr "结衣"

@@ -97,3 +97,10 @@ Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke
 ## Plots (polish-01 item 19, D288)
 12 open; then one plot at a time up to 25: 60, 80, 100, 130, 160, 200, 250, 300, 360, 430, 500, 600, 700 coins (levels
 1–7). Past 25, each plot placed anywhere costs 400.
+
+## Forest and tools (polish-01 items 26–28, D292)
+- Forest spots grow back after 10 minutes. Wood, stone and bamboo give 2–3 each; yomogi herbs 2 (6 coins each);
+  matsutake 1; a rhinoceros beetle 1 (18 coins), only with the insect net.
+- Iwao's tool shop: cleaning tool 120 and insect net 60, bought once and kept. The cleaning tool clears any market
+  obstacle without using a tool, and clears a tree in build mode for half its shop price back. Axe, saw and pickaxe
+  cost 40 each and are used up on obstacles.

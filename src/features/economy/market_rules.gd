@@ -104,7 +104,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"buy_tool", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -874,21 +874,23 @@ func _clear_obstacle(r: BackendRequest) -> BackendResult:
 		return _no(&"not_your_land")
 	var spec: Array = Materials.OBSTACLES[String(p.id)]
 	var tool := StringName(String(spec[0]))
-	if game.count(tool) < 1:
+	var cleaner: bool = int(game.farm_items.get("cleaning_tool", 0)) > 0  # (polish-01 item 28: kept, clears any of them)
+	if game.count(tool) < 1 and not cleaner:
 		return _no(&"needs_tool")
 	var gain: int = 0
 	for g: Array in spec[1]:
 		gain += int(g[1])
 	if not has_room(gain):
 		return _no(&"storehouse_full")
-	game.add_item(tool, -1)
+	if not cleaner:
+		game.add_item(tool, -1)
 	for g: Array in spec[1]:
 		game.add_item(StringName(String(g[0])), int(g[1]))
 	game.market_pieces.erase(p)
 	game.add_xp(int(spec[2]))
 	game.record(&"clear_obstacle")
 	var out := _ok()
-	out.data = {"gain": spec[1], "xp": int(spec[2]), "tool": String(tool)}
+	out.data = {"gain": spec[1], "xp": int(spec[2]), "tool": "cleaning_tool" if cleaner else String(tool)}
 	_drop(out, "gather", r)
 	return out
 
@@ -1929,6 +1931,25 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-01 item 28: the tool shop's clearing tools (the market's obstacles use them up: Materials.OBSTACLES).
+const TOOL_PRICES: Dictionary = {"axe": 40, "saw": 40, "pickaxe": 40}
+
+
+func _buy_tool(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("item", ""))
+	if not TOOL_PRICES.has(id):
+		return _no(&"bad_request")
+	var price: int = int(TOOL_PRICES[id])
+	if game.coins < price:
+		return _no(&"not_enough_coins")
+	game.coins -= price
+	game.spend("farm_items", price)
+	game.add_item(StringName(id), 1)
+	var out := _ok()
+	out.data = {"item": id, "have": game.count(StringName(id))}
+	return out
+
+
 func _buy_farm_item(r: BackendRequest) -> BackendResult:
 	var item: FarmItemData = game.farm_item_types.get(StringName(r.payload.get("item", ""))) as FarmItemData
 	var n: int = int(r.payload.get("count", 1))
@@ -1936,6 +1957,8 @@ func _buy_farm_item(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if item.unlock_level > game.level:
 		return _no(&"locked")
+	if item.effect == FarmItemData.Effect.TOOL and (n != 1 or int(game.farm_items.get(String(item.id), 0)) > 0):
+		return _no(&"already_owned")  # (a tool is bought once and kept)
 	if game.coins < item.price * n:
 		return _no(&"not_enough_coins")
 	game.coins -= item.price * n
@@ -1983,6 +2006,8 @@ func _sell_goods(r: BackendRequest) -> BackendResult:
 
 const GATHER_SECONDS: int = 600
 const GATHER_MATERIALS: Array[String] = ["wood", "bamboo", "stone"]
+## Polish-01 item 26: the forest's other finds and how many each spot gives (herbs a bunch; a mushroom or a beetle one).
+const FOREST_FINDS: Dictionary = {"yomogi": 2, "matsutake": 1, "kabutomushi": 1}
 ## Storehouse upgrades: level -> [coins, wood, bamboo, stone] to reach the next level.
 static func storehouse_upgrade_cost(at_level: int) -> Array:
 	return [80 * at_level, 2 + 2 * at_level, 1 + 2 * at_level, 2 + 2 * at_level]
@@ -2093,11 +2118,17 @@ static func gather_left(state: GameState, spot: String) -> int:
 func _gather(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
 	var material := String(r.payload.get("material", ""))
-	if not spot.begins_with("gather:") or not GATHER_MATERIALS.has(material):
+	if not spot.begins_with("gather:") or not (GATHER_MATERIALS.has(material) or FOREST_FINDS.has(material)):
+		return _no(&"bad_request")
+	if FOREST_FINDS.has(material) and not spot.begins_with("gather:forest:"):
 		return _no(&"bad_request")
 	if gather_left(game, spot) > 0:
 		return _no(&"not_ready")
+	if material == "kabutomushi" and int(game.farm_items.get("net", 0)) <= 0:
+		return _no(&"needs_net")
 	var n: int = 2 + (hash(spot + str(game.now() / 60)) % 2)  # (2 or 3: the rules decide, never the client)
+	if FOREST_FINDS.has(material):
+		n = int(FOREST_FINDS[material])
 	if not has_room(n):
 		return _no(&"storehouse_full")
 	game.add_item(StringName(material), n)

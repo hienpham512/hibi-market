@@ -8,6 +8,7 @@ extends Node
 
 const FARM: String = "res://src/features/farm/farm_base.tscn"
 const MARKET: String = "res://src/features/market/market_base.tscn"
+const FOREST: String = "res://src/features/forest/forest_base.tscn"  # (polish-01 item 26)
 
 var places: Dictionary = {}
 var current: StringName = &""
@@ -64,6 +65,7 @@ func _ready() -> void:
 		MarketRules.new(game).register(Backend.local())
 	places[&"farm"] = (load(FARM) as PackedScene).instantiate()
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
+	places[&"forest"] = (load(FOREST) as PackedScene).instantiate()
 	for p: Node in places.values():
 		(p as PlaceBase).game = game
 	hud = GameHud.new()
@@ -275,6 +277,8 @@ func _show(place: StringName) -> void:
 		hud.set_place(place)
 		hud.atmosphere = (places[&"market"] as PlaceBase).atmosphere() if (places[&"market"] as PlaceBase).layout != null else 0
 		hud.panel.hide_panel()
+	if place == &"forest" and play != null:
+		play.guide("forest")  # (its first visit: what grows here)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -283,11 +287,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	match key.keycode:
 		KEY_TAB:
-			switch_to(&"market" if current == &"farm" else &"farm")
+			switch_to(&"market" if current != &"market" else &"farm")
 		KEY_F1:
 			switch_to(&"farm")
 		KEY_F2:
 			switch_to(&"market")
+		KEY_F3:
+			switch_to(&"forest")
 		KEY_ESCAPE:
 			_open_menu()
 

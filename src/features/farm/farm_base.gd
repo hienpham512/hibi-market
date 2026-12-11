@@ -48,6 +48,12 @@ func _ready() -> void:
 		lighting.night_lift = DayLighting.NIGHT_LIFT_FARM  # (D227: the farm, with few lanterns, is lighter at night)
 	if building_nodes.has(&"farm_store"):  # (Tama's store at the gate: its name over it)
 		show_sign(tr("Tama's farm store"), building_nodes[&"farm_store"] as Node3D, 5.4)  # (over its signboard)
+	if layout != null:  # (polish-01 item 28: Iwao's tool shop, its name over it)
+		for i: int in layout.pieces.size():
+			var piece: PlacePiece = layout.pieces[i]
+			if piece.model != null and piece.model.resource_path.ends_with(GamePlay.TOOL_SHOP_MODEL) and i < piece_nodes.size() \
+					and piece_nodes[i] != null:
+				show_sign(tr("Iwao's tool shop"), piece_nodes[i], 5.0)
 
 
 func _process(delta: float) -> void:
