@@ -4174,3 +4174,11 @@ proportions, no toy smoothing) into `assets/models/items_test/`, and the storeho
 with the world's materials instead of the glossy goods look (`icon_capture.gd --models= --extra=`; the goods check now
 matches only the goods' own folder). The game's icons are unchanged until the owner chooses. Sheet (local):
 `docs/screenshots/icon_test/_sheet.png`, the current icons above, the test below.
+
+## D300 — Item 39's last part: "path" as a surface (11 Dec 2026)
+With quarter cells (D297), a small thing whose data says it may sit on a path (the owner's table: lantern posts,
+andon, tōrō, stone lanterns, benches, pots, planters, banners, wind chimes, crates, barrels, carts…; never flowerbeds,
+trees, statues) stands in a quarter of a path cell, at its side; at most 2 per path cell (`MarketGrid.PATH_SIDE_MAX`), so
+the cell stays walkable and the walking network is unchanged. A path tile can be laid under small things only if each
+may stand on a path and there are two at most. Tests: two lanterns at a path's sides, still walkable, a third refused,
+a flowerbed refused. Item 39 is now complete.

@@ -130,6 +130,28 @@ func taken(cell: Vector2i) -> bool:
 	return object_at.has(cell) or ground_at.has(cell) or _quarters_used(cell, "")
 
 
+## D300: small things that may stand on a path (data: sits_on has "path"): at most this many on a path cell.
+const PATH_SIDE_MAX: int = 2
+
+
+func _quarter_count(cell: Vector2i, ignore_uid: String) -> int:
+	var n: int = 0
+	for u: Variant in quarter_at.get(cell, []):
+		if not String(u).is_empty() and String(u) != ignore_uid:
+			n += 1
+	return n
+
+
+## Whether a path tile may go under the small things on a cell (each may stand on a path; two at most).
+func _quarters_fit_path(cell: Vector2i, ignore_uid: String) -> bool:
+	if _quarter_count(cell, ignore_uid) > PATH_SIDE_MAX:
+		return false
+	for u: Variant in quarter_at.get(cell, []):
+		if not String(u).is_empty() and String(u) != ignore_uid and not (pieces[u].data as BuildPieceData).sits_on.has("path"):
+			return false
+	return true
+
+
 func _quarters_used(cell: Vector2i, ignore_uid: String) -> bool:
 	for u: Variant in quarter_at.get(cell, []):
 		if not String(u).is_empty() and String(u) != ignore_uid:
@@ -227,8 +249,7 @@ func remove(uid: String) -> void:
 
 ## Is the cell one people walk on (a path tile, a boardwalk, a pier, a bridge, the gate)? Blueprints don't count.
 func walkable(cell: Vector2i) -> bool:
-	if _quarters_used(cell, ""):
-		return false
+	# (small things in a path cell's quarters stand at its side: people still walk it, D300)
 	for layer: Dictionary in [object_at, ground_at]:
 		if layer.has(cell):
 			var p: Dictionary = pieces[layer[cell]]
@@ -280,12 +301,16 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 			var qs: Array = quarter_at.get(c, [])
 			if not qs.is_empty() and not String(qs[q]).is_empty() and String(qs[q]) != ignore_uid:
 				return &"occupied"
-		elif (not d.ground or d.walkable) and _quarters_used(c, ignore_uid):
+		elif d.ground and d.walkable and not _quarters_fit_path(c, ignore_uid):
+			return &"occupied"  # (a path under small things only if they may stand on one, two at most)
+		elif not d.ground and _quarters_used(c, ignore_uid):
 			return &"occupied"
 		if not d.ground and ground_at.has(c) and ground_at[c] != ignore_uid:
 			var under: BuildPieceData = pieces[ground_at[c]].data
 			if under.walkable and not d.walkable:
-				return &"blocks_path"
+				# (D300: a small thing that may stand on a path takes a side of the cell; two at most, so people pass)
+				if not (q >= 0 and d.sits_on.has("path") and _quarter_count(c, ignore_uid) < PATH_SIDE_MAX):
+					return &"blocks_path"
 		if d.ground and d.walkable and object_at.has(c) and object_at[c] != ignore_uid:
 			if not (pieces[object_at[c]].data as BuildPieceData).walkable:
 				return &"occupied"

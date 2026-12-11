@@ -74,3 +74,20 @@ func test_old_small_pieces_keep_their_whole_cell() -> void:
 	g.add("old", MarketGrid.piece_data(&"decor_pot_plant_a"), Vector2i(5, 5), 0)
 	assert_true(g.object_at.has(Vector2i(5, 5)), "no quarter saved: the whole cell, as before")
 	assert_false(g.quarter_at.has(Vector2i(5, 5)), "and no quarters there")
+
+
+func test_lanterns_by_a_path_leave_it_walkable() -> void:  # (D300: "path" as a surface)
+	_setup()
+	var c: Vector2i = _free_cell(rules.market_grid())
+	assert_true(_ask(&"place_piece", {"id": "dirt_path", "x": c.x, "z": c.y, "turn": 0}).accepted, "a path tile")
+	assert_true(_ask(&"place_piece", {"id": "decor_lantern_post", "x": c.x, "z": c.y, "turn": 0, "q": 0}).accepted, "a lantern at its side")
+	assert_true(_ask(&"place_piece", {"id": "decor_toro", "x": c.x, "z": c.y, "turn": 0, "q": 1}).accepted, "a toro at its other side")
+	assert_true(rules.market_grid().walkable(c), "people still walk the path")
+	assert_eq(_ask(&"place_piece", {"id": "decor_lantern_post", "x": c.x, "z": c.y, "turn": 0, "q": 2}).error, &"blocks_path",
+		"a third would block it")
+	var d: Vector2i = _free_cell(rules.market_grid())
+	var dp: BackendResult = _ask(&"place_piece", {"id": "dirt_path", "x": d.x, "z": d.y, "turn": 0})
+	assert_true(dp.accepted, "another path tile: %s" % dp.error)
+	assert_eq(_ask(&"place_piece", {"id": "decor_flowerbed_a", "x": d.x, "z": d.y, "turn": 0, "q": 0}).error, &"blocks_path",
+		"a flowerbed never stands on a path (its data)")
+	game.free()

@@ -18,7 +18,7 @@ merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md
 2. Item 29's redraw: the test sheet of 8 is made (D299, `docs/screenshots/icon_test/_sheet.png`); on the owner's yes,
    the rest of `docs/requests/icon-redraw.md` the same way.
 3. Open questions for the owner: Tetsu as both fisherman and customer (D293)? The tool shop's own building model (it reuses the wholesaler's)?
-4. Left from item 39: "path" as a surface (lantern light on the water: D298, faint on bridges).
+4. Item 39 complete (paths as a surface: D300; lantern light on the water: D298, faint on bridges).
 5. Tune the first-guess prices (plots, shelves, seats, rush, tools) after a playtest.
 
 **Start here — 11 Dec, daytime (the owner's fixes after the overnight list: D262–D271).** Same branch
