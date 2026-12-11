@@ -4250,3 +4250,11 @@ Still only after acceptance (rule 7). Test: with another card open and a hold se
 - Tasks (#11–12) and ship/export orders (#34) will use the same rule when they are built.
 - Tests: 40 board orders in each season are all makeable then; watermelon and a dish made from it are out of season
   in winter; in stock they may be asked for, marked, up to what is stored.
+
+## D306 — Polish-02 #14: buying a plot or paddy buys exactly that one (11 Dec 2026)
+The cause: purchases only counted up (`farm_land`, `paddy_land`), and the open ones were "the first N" in a fixed
+order, so the plot that opened was the next in that order wherever the player clicked, and paddies opened two at a
+time in places that could be far apart. Now the save keeps which ones are bought (`field_bought`, `paddy_bought`);
+`buy_land {plot}` and `buy_paddy {paddy}` open the one asked for, priced by how many were bought; paddies are sold one
+at a time (economy.md). Boards buy the first one not bought yet. Old saves keep exactly the plots and paddies they had
+open (`land_v3`). Tests: buying plot 20 changes exactly plot 20; paddy 9 exactly paddy 9; old saves unchanged.

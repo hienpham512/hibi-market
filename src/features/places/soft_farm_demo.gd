@@ -21,8 +21,7 @@ func run(on: Places, to_folder: String) -> void:
 	if farm.weather != null:
 		farm.weather.forced = Weather.Kind.CLEAR
 		farm.weather._check = 0.0
-	for b: int in MarketRules.LAND_BLOCKS.size():
-		game.farm_land = maxi(game.farm_land, b + 1)
+	MarketRules.grant_land(game, MarketRules.LAND_BLOCKS.size())
 	var crops: Array[String] = ["daikon", "cabbage", "soybeans", "tea_leaves", "azuki", "wheat", "sweet_potato", "kabocha"]
 	var n: int = 0
 	for i: int in farm.layout.pieces.size():

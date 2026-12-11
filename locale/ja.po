@@ -264,6 +264,9 @@ msgstr "新しいレベル"
 msgid "A new plot, anywhere on the farm"
 msgstr "新しい畑を農場のどこにでも"
 
+msgid "A new rice paddy!"
+msgstr "新しい田んぼ！"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新しい田んぼを農場のどこにでも"
 
@@ -293,6 +296,9 @@ msgstr "珍しいお客さん"
 
 msgid "A rare seed"
 msgstr "珍しい種"
+
+msgid "A rice paddy for sale"
+msgstr "売り田んぼ"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
@@ -687,11 +693,11 @@ msgstr "%d個買う"
 msgid "Buy a seat"
 msgstr "席を買う"
 
-msgid "Buy and clear the land"
-msgstr "土地を買って開墾する"
+msgid "Buy and clear this plot"
+msgstr "この区画を買って開く"
 
-msgid "Buy and flood the paddies"
-msgstr "田んぼを買って水を張る"
+msgid "Buy and flood this paddy"
+msgstr "この田んぼを買って水を張る"
 
 msgid "Buy for"
 msgstr "買値"
@@ -2526,8 +2532,8 @@ msgstr "はじめから"
 msgid "New land"
 msgstr "新しい土地"
 
-msgid "New land cleared: %d more plots!"
-msgstr "新しい土地を開きました：区画が%d増えました！"
+msgid "New land cleared: one more plot!"
+msgstr "土地を開きました：区画が一つ増えました！"
 
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
@@ -2543,9 +2549,6 @@ msgstr "新しい住人"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
-
-msgid "New rice paddies: %d more!"
-msgstr "新しい田んぼが%d枚増えました！"
 
 msgid "New tasks every day."
 msgstr "毎日新しいお題があります。"
@@ -2874,8 +2877,8 @@ msgstr "外へ（Esc）"
 msgid "Outside the map"
 msgstr "地図の外です"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "荒れた土地：あと%d区画を開く"
+msgid "Overgrown land: this plot is for sale"
+msgstr "荒れ地：この区画は売り出し中"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "重ね表示 (O)：土地、水、道"
@@ -3212,9 +3215,6 @@ msgstr "田んぼ"
 
 msgid "Rice paddies for sale"
 msgstr "田んぼ売ります"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "田んぼ売ります：あと%d枚"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右クリックかEscで手を空にします。"

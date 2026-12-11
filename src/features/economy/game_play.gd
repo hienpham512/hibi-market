@@ -1346,25 +1346,26 @@ func paddy_ordinal(p: PlaceBase, index: int) -> int:
 	return -1
 
 
-## D228: a locked rice paddy: buy the next ones.
+## D228: a locked rice paddy: buy this one (polish-02 #14: only the one clicked).
 func open_paddy_land(p: PlaceBase, index: int) -> void:
+	var which: int = paddy_ordinal(p, index)
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera, func(b: ActionBubble) -> void:
-		var block: int = game.paddy_land
-		if block >= MarketRules.PADDY_BLOCKS.size():
+		var bought: int = game.paddy_land
+		if bought >= MarketRules.PADDY_BLOCKS.size():
 			return
-		var cost: int = int(MarketRules.PADDY_BLOCKS[block][0])
-		var need: int = int(MarketRules.PADDY_BLOCKS[block][1])
-		b.header("rice", tr("Rice paddies for sale: %d more") % int(MarketRules.PADDY_BLOCKS[block][2]))
-		b.action("sickle", tr("Buy and flood the paddies"), func() -> void: _buy_paddy(p, block), game.level >= need and game.coins >= cost,
+		var cost: int = int(MarketRules.PADDY_BLOCKS[bought][0])
+		var need: int = int(MarketRules.PADDY_BLOCKS[bought][1])
+		b.header("rice", tr("A rice paddy for sale"))
+		b.action("sickle", tr("Buy and flood this paddy"), func() -> void: _buy_paddy(p, which), game.level >= need and game.coins >= cost,
 			("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy"))
 
 
-func _buy_paddy(p: PlaceBase, block: int) -> void:
-	var r: BackendResult = await ask(&"buy_paddy", {"block": block})
+func _buy_paddy(p: PlaceBase, which: int) -> void:
+	var r: BackendResult = await ask(&"buy_paddy", {"paddy": which})
 	if r.accepted:
 		hud.bubble.close()
 		_sound(&"chime")
-		hud.toast(tr("New rice paddies: %d more!") % int(MarketRules.PADDY_BLOCKS[block][2]))
+		hud.toast(tr("A new rice paddy!"))
 		_refresh_land(p)
 
 
@@ -1380,23 +1381,24 @@ func field_ordinal(p: PlaceBase, index: int) -> int:
 
 ## Overgrown land not yet bought: buy the next piece of land (its plots) for its price.
 func open_land(p: PlaceBase, index: int) -> void:
+	var which: int = field_ordinal(p, index)  # (polish-02 #14: this plot, only)
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera, func(b: ActionBubble) -> void:
-		var block: int = game.farm_land
-		if block >= MarketRules.LAND_BLOCKS.size():
+		var bought: int = game.farm_land
+		if bought >= MarketRules.LAND_BLOCKS.size():
 			return
-		var cost: int = int(MarketRules.LAND_BLOCKS[block][0])
-		var need: int = int(MarketRules.LAND_BLOCKS[block][1])
-		b.header("seed_bag", tr("Overgrown land: clear %d more plots") % int(MarketRules.LAND_BLOCKS[block][2]))
-		b.action("sickle", tr("Buy and clear the land"), func() -> void: _buy_land(p, block), game.level >= need and game.coins >= cost,
-			("Lv%d" % need) if game.level < need else str(cost), &"buy"))
+		var cost: int = int(MarketRules.LAND_BLOCKS[bought][0])
+		var need: int = int(MarketRules.LAND_BLOCKS[bought][1])
+		b.header("seed_bag", tr("Overgrown land: this plot is for sale"))
+		b.action("sickle", tr("Buy and clear this plot"), func() -> void: _buy_land(p, which), game.level >= need and game.coins >= cost,
+			("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy"))
 
 
-func _buy_land(p: PlaceBase, block: int) -> void:
-	var r: BackendResult = await ask(&"buy_land", {"block": block})
+func _buy_land(p: PlaceBase, which: int) -> void:
+	var r: BackendResult = await ask(&"buy_land", {"plot": which})
 	if r.accepted:
 		hud.bubble.close()
 		_sound(&"chime")
-		hud.toast(tr("New land cleared: %d more plots!") % int(MarketRules.LAND_BLOCKS[block][2]))
+		hud.toast(tr("New land cleared: one more plot!"))
 		_refresh_land(p)
 
 
@@ -6062,7 +6064,7 @@ func overnight_shot(name: String) -> void:
 			for i: int in 60:
 				await get_tree().process_frame
 			fp = places.places.get(&"farm") as PlaceBase
-			game.paddy_land = 4
+			MarketRules.grant_land(game, 0, 8)
 			_refresh_land(fp)
 			for at: Vector2 in [Vector2(10.85, -2.25), Vector2(10.85, -7.95), Vector2(2.15, -2.25), Vector2(2.15, -7.95), Vector2(5.05, -9.85), Vector2(7.95, -11.75), Vector2(5.05, -0.35)]:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
@@ -6446,12 +6448,12 @@ func open_land_board(p: FarmBase, paddy: bool) -> void:
 			var cost: int = int(spec[0])
 			var need: int = int(spec[1])
 			if paddy:
-				b.header("rice", tr("Rice paddies for sale: %d more") % int(spec[2]))
-				b.action("sickle", tr("Buy and flood the paddies"), func() -> void: _buy_paddy(p, bought), game.level >= need and game.coins >= cost,
+				b.header("rice", tr("A rice paddy for sale"))
+				b.action("sickle", tr("Buy and flood this paddy"), func() -> void: _buy_paddy(p, MarketRules.first_unbought(game, true)), game.level >= need and game.coins >= cost,
 					("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy")
 			else:
-				b.header("seed_bag", tr("Overgrown land: clear %d more plots") % int(spec[2]))
-				b.action("sickle", tr("Buy and clear the land"), func() -> void: _buy_land(p, bought), game.level >= need and game.coins >= cost,
+				b.header("seed_bag", tr("Overgrown land: this plot is for sale"))
+				b.action("sickle", tr("Buy and clear this plot"), func() -> void: _buy_land(p, MarketRules.first_unbought(game, false)), game.level >= need and game.coins >= cost,
 					("Lv%d" % need) if game.level < need else Money.t("%d銭") % cost, &"buy")
 			return
 		var pr: Vector2i = FarmLandRules.price(game, paddy)

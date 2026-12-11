@@ -28,8 +28,7 @@ func run(on: Places, to_folder: String) -> void:
 			(pl as PlaceBase).weather._check = 0.0
 	var farm := places.places[&"farm"] as FarmBase
 	# every plot open, each crop at a stage: by columns sprouts, young, ripe
-	for b: int in MarketRules.LAND_BLOCKS.size():
-		game.farm_land = maxi(game.farm_land, b + 1)
+	MarketRules.grant_land(game, MarketRules.LAND_BLOCKS.size())
 	var fields: Array[int] = []
 	var paddies: Array[int] = []
 	for i: int in farm.layout.pieces.size():

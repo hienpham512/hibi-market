@@ -264,6 +264,9 @@ msgstr "Un nouveau niveau"
 msgid "A new plot, anywhere on the farm"
 msgstr "Une nouvelle parcelle, n'importe où sur la ferme"
 
+msgid "A new rice paddy!"
+msgstr "Une nouvelle rizière !"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Une nouvelle rizière, n'importe où sur la ferme"
 
@@ -293,6 +296,9 @@ msgstr "Un client rare"
 
 msgid "A rare seed"
 msgstr "Une graine rare"
+
+msgid "A rice paddy for sale"
+msgstr "Une rizière à vendre"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Une demande spéciale : Mamie Fumi veut des mochi. Cliquez sur elle, acceptez, puis livrez depuis les Commandes."
@@ -687,11 +693,11 @@ msgstr "En acheter %d"
 msgid "Buy a seat"
 msgstr "Acheter un siège"
 
-msgid "Buy and clear the land"
-msgstr "Acheter et défricher"
+msgid "Buy and clear this plot"
+msgstr "Acheter et défricher cette parcelle"
 
-msgid "Buy and flood the paddies"
-msgstr "Acheter et inonder les rizières"
+msgid "Buy and flood this paddy"
+msgstr "Acheter et inonder cette rizière"
 
 msgid "Buy for"
 msgstr "Prix d'achat"
@@ -2526,8 +2532,8 @@ msgstr "Nouvelle partie"
 msgid "New land"
 msgstr "Nouvelles terres"
 
-msgid "New land cleared: %d more plots!"
-msgstr "Nouvelle terre défrichée : %d parcelles de plus !"
+msgid "New land cleared: one more plot!"
+msgstr "Terre défrichée : une parcelle de plus !"
 
 msgid "New land! The market can grow here."
 msgstr "Nouveau terrain ! Le marché peut s'étendre ici."
@@ -2543,9 +2549,6 @@ msgstr "Nouveaux habitants"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "De nouveaux habitants s'installent seuls quand il y a de la place."
-
-msgid "New rice paddies: %d more!"
-msgstr "Nouvelles rizières : %d de plus !"
 
 msgid "New tasks every day."
 msgstr "De nouvelles tâches chaque jour."
@@ -2874,8 +2877,8 @@ msgstr "Dehors (Échap)"
 msgid "Outside the map"
 msgstr "Hors de la carte"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "Terre en friche : défrichez %d parcelles de plus"
+msgid "Overgrown land: this plot is for sale"
+msgstr "Terrain en friche : cette parcelle est à vendre"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Aperçu (O) : terrain, eau, chemins"
@@ -3212,9 +3215,6 @@ msgstr "Rizières"
 
 msgid "Rice paddies for sale"
 msgstr "Rizières à vendre"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "Rizières à vendre : %d de plus"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Clic droit ou Échap pour vider votre main."

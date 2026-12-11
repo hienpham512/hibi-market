@@ -264,6 +264,9 @@ msgstr "新的等级"
 msgid "A new plot, anywhere on the farm"
 msgstr "新田地，可放在农场任意处"
 
+msgid "A new rice paddy!"
+msgstr "新稻田！"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新稻田，可放在农场任意处"
 
@@ -293,6 +296,9 @@ msgstr "稀有客人"
 
 msgid "A rare seed"
 msgstr "稀有种子"
+
+msgid "A rice paddy for sale"
+msgstr "出售中的稻田"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
@@ -687,11 +693,11 @@ msgstr "买%d个"
 msgid "Buy a seat"
 msgstr "购买座位"
 
-msgid "Buy and clear the land"
-msgstr "买下并开垦土地"
+msgid "Buy and clear this plot"
+msgstr "买下并开垦这块地"
 
-msgid "Buy and flood the paddies"
-msgstr "买下并灌水成稻田"
+msgid "Buy and flood this paddy"
+msgstr "买下并灌溉这块稻田"
 
 msgid "Buy for"
 msgstr "购买价"
@@ -2526,8 +2532,8 @@ msgstr "新游戏"
 msgid "New land"
 msgstr "新土地"
 
-msgid "New land cleared: %d more plots!"
-msgstr "新土地开垦好了：多了 %d 块地！"
+msgid "New land cleared: one more plot!"
+msgstr "新土地开垦好了：多了一块地！"
 
 msgid "New land! The market can grow here."
 msgstr "新土地！市集可以在这里扩展了。"
@@ -2543,9 +2549,6 @@ msgstr "新居民"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
-
-msgid "New rice paddies: %d more!"
-msgstr "新稻田：又多了%d块！"
 
 msgid "New tasks every day."
 msgstr "每天都有新任务。"
@@ -2874,8 +2877,8 @@ msgstr "出去（Esc）"
 msgid "Outside the map"
 msgstr "在地图外"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "荒地：再开垦 %d 块地"
+msgid "Overgrown land: this plot is for sale"
+msgstr "荒地：这块地正在出售"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "叠加层 (O)：土地、水、道路"
@@ -3212,9 +3215,6 @@ msgstr "稻田"
 
 msgid "Rice paddies for sale"
 msgstr "稻田出售"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "稻田出售：再%d块"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右键或按 Esc 放下手中物品。"

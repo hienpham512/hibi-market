@@ -264,6 +264,9 @@ msgstr "새 레벨"
 msgid "A new plot, anywhere on the farm"
 msgstr "새 밭, 농장 어디에나"
 
+msgid "A new rice paddy!"
+msgstr "새 논!"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "새 논, 농장 어디에나"
 
@@ -293,6 +296,9 @@ msgstr "희귀 손님"
 
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
+
+msgid "A rice paddy for sale"
+msgstr "판매 중인 논"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "특별 주문: 후미 할머니가 떡을 원해요. 할머니를 눌러 받은 뒤 주문에서 전달하세요."
@@ -687,11 +693,11 @@ msgstr "%d개 사기"
 msgid "Buy a seat"
 msgstr "좌석 사기"
 
-msgid "Buy and clear the land"
-msgstr "땅을 사서 개간하기"
+msgid "Buy and clear this plot"
+msgstr "이 밭을 사서 개간하기"
 
-msgid "Buy and flood the paddies"
-msgstr "논을 사서 물 대기"
+msgid "Buy and flood this paddy"
+msgstr "이 논을 사서 물 대기"
 
 msgid "Buy for"
 msgstr "구매가"
@@ -2526,8 +2532,8 @@ msgstr "새 게임"
 msgid "New land"
 msgstr "새 땅"
 
-msgid "New land cleared: %d more plots!"
-msgstr "새 땅을 개간했어요: 밭 %d칸이 늘었어요!"
+msgid "New land cleared: one more plot!"
+msgstr "새 땅을 개간했어요: 밭이 하나 늘었어요!"
 
 msgid "New land! The market can grow here."
 msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
@@ -2543,9 +2549,6 @@ msgstr "새 주민"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "빈자리가 있으면 새 주민이 저절로 이사 와요."
-
-msgid "New rice paddies: %d more!"
-msgstr "새 논이 %d개 늘었어요!"
 
 msgid "New tasks every day."
 msgstr "매일 새 과제가 있어요."
@@ -2874,8 +2877,8 @@ msgstr "밖으로 (Esc)"
 msgid "Outside the map"
 msgstr "지도 밖이에요"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "황무지: 밭 %d칸을 더 개간해요"
+msgid "Overgrown land: this plot is for sale"
+msgstr "황무지: 이 밭은 판매 중이에요"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "오버레이 (O): 땅, 물, 길"
@@ -3212,9 +3215,6 @@ msgstr "논"
 
 msgid "Rice paddies for sale"
 msgstr "논 매물"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "논 매물: %d개 더"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "우클릭이나 Esc로 손을 비워요."

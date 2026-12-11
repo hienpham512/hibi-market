@@ -64,7 +64,8 @@ const FIELD_PLOTS: int = 25
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4
-const PADDY_BLOCKS: Array = [[300, 3, 2], [800, 6, 2], [1500, 8, 2], [2400, 10, 2]]  # (polish-01 item 20: 4 open, up to 12 in fixed places; then anywhere)
+## Polish-02 #14: paddies are bought one at a time (the clicked one), like plots: [cost, level, 1] for each of the 8.
+const PADDY_BLOCKS: Array = [[150, 3, 1], [180, 3, 1], [400, 6, 1], [450, 6, 1], [750, 8, 1], [800, 8, 1], [1200, 10, 1], [1300, 10, 1]]
 ## A market day (D102, the owner 8 Dec): opened by the player, customers come for 24 real minutes at most, then it
 ## closes with its record; the player may close it earlier.
 const MARKET_SECONDS: int = 1440
@@ -973,47 +974,84 @@ const MOVE_IN_SECONDS: int = 45
 
 
 ## A block of the big field's land (opens 4 more plots), in order.
+## Polish-02 #14 (the owner: "buying one crop plot also buys far-away plots"): the plot bought is the one asked for
+## (payload {plot: its ordinal}); it alone opens. Its price is the next step by how many were bought (LAND_BLOCKS).
+## (An older payload {block} buys the first plot not bought yet.)
 func _buy_land(r: BackendRequest) -> BackendResult:
-	var block: int = int(r.payload.get("block", -1))
-	if block != game.farm_land or block >= LAND_BLOCKS.size():
+	var plot: int = int(r.payload.get("plot", first_unbought(game, false)))
+	if r.payload.has("block") and int(r.payload.block) != game.farm_land:
 		return _no(&"bad_request")
-	var cost: int = int(LAND_BLOCKS[block][0])
-	if game.level < int(LAND_BLOCKS[block][1]):
+	if plot < OPEN_PLOTS or plot >= FIELD_PLOTS or game.field_bought.has(plot) or game.farm_land >= LAND_BLOCKS.size():
+		return _no(&"bad_request")
+	var step: Array = LAND_BLOCKS[game.farm_land]
+	var cost: int = int(step[0])
+	if game.level < int(step[1]):
 		return _no(&"locked")
 	if game.coins < cost:
 		return _no(&"not_enough_coins")
 	game.coins -= cost
 	game.spend("land", cost)
 	game.farm_land += 1
+	game.field_bought.append(plot)
 	game.add_xp(15)
-	return _ok()
+	var out := _ok()
+	out.data = {"plot": plot}
+	return out
+
+
+## The first plot (or paddy) not bought yet, -1 when all are.
+static func first_unbought(state: GameState, paddy: bool) -> int:
+	if paddy:
+		for i: int in range(PADDIES_OPEN, PADDIES_OPEN + PADDY_BLOCKS.size()):
+			if not state.paddy_bought.has(i):
+				return i
+		return -1
+	for i: int in range(OPEN_PLOTS, FIELD_PLOTS):
+		if not state.field_bought.has(i):
+			return i
+	return -1
+
+
+## Demos and tests: the first n plots and m paddies bought (as if bought in order).
+static func grant_land(state: GameState, n: int, m: int = 0) -> void:
+	for k: int in mini(n, FIELD_PLOTS - OPEN_PLOTS):
+		if not state.field_bought.has(OPEN_PLOTS + k):
+			state.field_bought.append(OPEN_PLOTS + k)
+	state.farm_land = state.field_bought.size()
+	for k: int in mini(m, PADDY_BLOCKS.size()):
+		if not state.paddy_bought.has(PADDIES_OPEN + k):
+			state.paddy_bought.append(PADDIES_OPEN + k)
+	state.paddy_land = state.paddy_bought.size()
 
 
 ## D228: the next block of rice paddies.
+## #14: the paddy asked for (payload {paddy: its ordinal}) alone; its price by how many were bought.
 func _buy_paddy(r: BackendRequest) -> BackendResult:
-	var block: int = int(r.payload.get("block", -1))
-	if block != game.paddy_land or block >= PADDY_BLOCKS.size():
+	var paddy: int = int(r.payload.get("paddy", first_unbought(game, true)))
+	if r.payload.has("block") and int(r.payload.block) != game.paddy_land:
 		return _no(&"bad_request")
-	var cost: int = int(PADDY_BLOCKS[block][0])
-	if game.level < int(PADDY_BLOCKS[block][1]):
+	if paddy < PADDIES_OPEN or paddy >= PADDIES_OPEN + PADDY_BLOCKS.size() or game.paddy_bought.has(paddy) \
+			or game.paddy_land >= PADDY_BLOCKS.size():
+		return _no(&"bad_request")
+	var step: Array = PADDY_BLOCKS[game.paddy_land]
+	var cost: int = int(step[0])
+	if game.level < int(step[1]):
 		return _no(&"locked")
 	if game.coins < cost:
 		return _no(&"not_enough_coins")
 	game.coins -= cost
 	game.spend("land", cost)
 	game.paddy_land += 1
+	game.paddy_bought.append(paddy)
 	game.add_xp(15)
-	return _ok()
+	var out := _ok()
+	out.data = {"paddy": paddy}
+	return out
 
 
 static func paddy_open(state: GameState, ordinal: int) -> bool:
-	var n: int = PADDIES_OPEN
-	var every: int = PADDIES_OPEN
-	for b: int in mini(state.paddy_land, PADDY_BLOCKS.size()):
-		n += int(PADDY_BLOCKS[b][2])
-	for blk: Array in PADDY_BLOCKS:
-		every += int(blk[2])
-	return ordinal < n or ordinal >= every  # (D252: paddies placed past the fenced ones are open)
+	# (#14: the first ones, each bought one, and those placed past the fenced ones: D252)
+	return ordinal < PADDIES_OPEN or state.paddy_bought.has(ordinal) or ordinal >= PADDIES_OPEN + PADDY_BLOCKS.size()
 
 
 ## The chicken coop or the cow barn, built once.
@@ -1312,15 +1350,13 @@ func _claim_daily(r: BackendRequest) -> BackendResult:
 
 ## Is a field (its place among the big field's plots, 0-based) open to plant?
 static func plot_open(state: GameState, ordinal: int) -> bool:
-	return ordinal < open_plots(state) or ordinal >= all_plots()  # (D252: plots placed past the field are open)
+	# (#14: the first ones, each bought one, and plots placed past the field: D252)
+	return ordinal < OPEN_PLOTS or state.field_bought.has(ordinal) or ordinal >= all_plots()
 
 
 ## How many plots of the field are open: the first ones, and each piece of land bought.
 static func open_plots(state: GameState) -> int:
-	var n: int = OPEN_PLOTS
-	for b: int in mini(state.farm_land, LAND_BLOCKS.size()):
-		n += int(LAND_BLOCKS[b][2])
-	return n
+	return OPEN_PLOTS + state.field_bought.size()
 
 
 ## Every plot of the field (open or not).

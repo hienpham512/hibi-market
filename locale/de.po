@@ -264,6 +264,9 @@ msgstr "Eine neue Stufe"
 msgid "A new plot, anywhere on the farm"
 msgstr "Ein neues Beet, überall auf dem Hof"
 
+msgid "A new rice paddy!"
+msgstr "Ein neues Reisfeld!"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Ein neues Reisfeld, überall auf dem Hof"
 
@@ -293,6 +296,9 @@ msgstr "Ein seltener Gast"
 
 msgid "A rare seed"
 msgstr "Ein seltener Samen"
+
+msgid "A rice paddy for sale"
+msgstr "Ein Reisfeld zu verkaufen"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Ein Sonderwunsch: Oma Fumi möchte Mochi. Klicke sie an, nimm an und liefere über die Aufträge."
@@ -687,11 +693,11 @@ msgstr "%d kaufen"
 msgid "Buy a seat"
 msgstr "Einen Sitz kaufen"
 
-msgid "Buy and clear the land"
-msgstr "Land kaufen und roden"
+msgid "Buy and clear this plot"
+msgstr "Dieses Beet kaufen und roden"
 
-msgid "Buy and flood the paddies"
-msgstr "Reisfelder kaufen und fluten"
+msgid "Buy and flood this paddy"
+msgstr "Dieses Reisfeld kaufen und fluten"
 
 msgid "Buy for"
 msgstr "Kaufpreis"
@@ -2526,8 +2532,8 @@ msgstr "Neues Spiel"
 msgid "New land"
 msgstr "Neues Land"
 
-msgid "New land cleared: %d more plots!"
-msgstr "Neues Land gerodet: %d Beete mehr!"
+msgid "New land cleared: one more plot!"
+msgstr "Neues Land gerodet: ein Beet mehr!"
 
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
@@ -2543,9 +2549,6 @@ msgstr "Neue Bewohner"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Neue Bewohner ziehen von selbst ein, wenn Platz ist."
-
-msgid "New rice paddies: %d more!"
-msgstr "Neue Reisfelder: %d mehr!"
 
 msgid "New tasks every day."
 msgstr "Jeden Tag neue Aufgaben."
@@ -2874,8 +2877,8 @@ msgstr "Nach draußen (Esc)"
 msgid "Outside the map"
 msgstr "Außerhalb der Karte"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "Verwildertes Land: %d Beete mehr roden"
+msgid "Overgrown land: this plot is for sale"
+msgstr "Verwildertes Land: dieses Beet ist zu verkaufen"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Übersicht (O): Land, Wasser, Wege"
@@ -3212,9 +3215,6 @@ msgstr "Reisfelder"
 
 msgid "Rice paddies for sale"
 msgstr "Reisfelder zu verkaufen"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "Reisfelder zu verkaufen: %d mehr"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Rechtsklick oder Esc, um die Hand zu leeren."

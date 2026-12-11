@@ -45,6 +45,9 @@ var guides_seen: Array = []
 var stall_seats: Dictionary = {}
 var land_v2: bool = true
 var order_season: String = ""
+var field_bought: Array = []
+var paddy_bought: Array = []
+var land_v3: bool = true
 var kokorozuke: int:
 	get:
 		return fox
@@ -414,6 +417,9 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
+	"field_bought": [],     # field plot ordinals bought (polish-02 #14, D306)
+	"paddy_bought": [],     # paddy ordinals bought (polish-02 #14, D306)
+	"land_v3": true,        # plots and paddies kept by which (polish-02 #14)
 }
 
 
@@ -506,6 +512,17 @@ func from_dict(d: Dictionary) -> void:
 			old_open += int(OLD_LAND_BLOCKS[b])
 		farm_land = clampi(old_open - 12, 0, 13)
 	paddy_land = int(d.get("paddy_land", 0))
+	if not d.has("land_v3"):  # (polish-02 #14: the counts become which plots and paddies, the same ones open as before)
+		field_bought = []
+		for k: int in clampi(farm_land, 0, 13):
+			field_bought.append(12 + k)
+		var singles: int = clampi(paddy_land * 2, 0, 8)  # (the paddies were bought two at a time)
+		paddy_bought = []
+		for k: int in singles:
+			paddy_bought.append(4 + k)
+		paddy_land = singles
+	field_bought = field_bought.map(func(v: Variant) -> int: return int(v))  # (a save's numbers come back as floats)
+	paddy_bought = paddy_bought.map(func(v: Variant) -> int: return int(v))
 	farm_built = d.get("farm_built", {})
 	animals = {}
 	for pen: Variant in d.get("animals", {}):

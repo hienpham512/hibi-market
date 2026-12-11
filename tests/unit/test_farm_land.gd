@@ -133,3 +133,39 @@ func test_old_saves_keep_their_plots() -> void:  # (polish-01 item 19: blocks be
 	assert_eq(MarketRules.open_plots(n), 15, "a new save: 12 + 3 bought")
 	for x: GameState in [g, h, n]:
 		x.free()
+
+
+func test_buying_one_plot_opens_exactly_that_plot() -> void:  # (polish-02 #14)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 100000
+	game.level = 20
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	var before: Array = []
+	for k: int in MarketRules.FIELD_PLOTS:
+		before.append(MarketRules.plot_open(game, k))
+	var r: BackendResult = backend.submit(BackendRequest.new(&"buy_land", {"plot": 20}))  # (a plot far from the open ones)
+	assert_true(r.accepted, "the clicked plot is bought")
+	var changed: Array = []
+	for k: int in MarketRules.FIELD_PLOTS:
+		if MarketRules.plot_open(game, k) != before[k]:
+			changed.append(k)
+	assert_eq(changed, [20], "exactly that plot opened, no other")
+	assert_eq(backend.submit(BackendRequest.new(&"buy_land", {"plot": 20})).error, &"bad_request", "not twice")
+	var paddies_before: Array = []
+	for k: int in 12:
+		paddies_before.append(MarketRules.paddy_open(game, k))
+	assert_true(backend.submit(BackendRequest.new(&"buy_paddy", {"paddy": 9})).accepted, "a paddy")
+	var pchanged: Array = []
+	for k: int in 12:
+		if MarketRules.paddy_open(game, k) != paddies_before[k]:
+			pchanged.append(k)
+	assert_eq(pchanged, [9], "exactly that paddy (they were sold two at a time)")
+	var g2 := GameState.new()  # (an old save: two paddy blocks = the same four paddies open as before)
+	g2.from_dict({"paddy_land": 2, "farm_land": 3, "land_v2": true})
+	assert_true(MarketRules.paddy_open(g2, 7) and not MarketRules.paddy_open(g2, 8), "old paddies kept")
+	assert_true(MarketRules.plot_open(g2, 14) and not MarketRules.plot_open(g2, 15), "old plots kept")
+	g2.free()
+	game.free()

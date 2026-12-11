@@ -103,3 +103,7 @@ Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke
   matsutake 1; a rhinoceros beetle 1 (18 coins), only with the insect net.
 - Iwao's tool shop: cleaning tool 120 and insect net 60, bought once and kept. The cleaning tool clears a tree in build
   mode for half its shop price back. (The market's obstacles, and the axe, saw and pickaxe drops, are gone: D295.)
+
+## Paddies one at a time (polish-02 #14, D306)
+4 open; the other 8 are bought one at a time, the one clicked: 150, 180 (Lv3), 400, 450 (Lv6), 750, 800 (Lv8), 1200,
+1300 (Lv10). (Were four pairs: 300, 800, 1,500, 2,400.) Plots keep their prices (D288), the clicked plot only.

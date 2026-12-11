@@ -264,6 +264,9 @@ msgstr "Новый уровень"
 msgid "A new plot, anywhere on the farm"
 msgstr "Новая грядка в любом месте фермы"
 
+msgid "A new rice paddy!"
+msgstr "Новое рисовое поле!"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Новое рисовое поле в любом месте фермы"
 
@@ -293,6 +296,9 @@ msgstr "Редкий гость"
 
 msgid "A rare seed"
 msgstr "Редкое семя"
+
+msgid "A rice paddy for sale"
+msgstr "Рисовое поле на продажу"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Особый заказ: бабушка Фуми хочет моти. Нажмите на неё, примите заказ и отдайте его через «Заказы»."
@@ -687,11 +693,11 @@ msgstr "Купить %d"
 msgid "Buy a seat"
 msgstr "Купить место"
 
-msgid "Buy and clear the land"
-msgstr "Купить и расчистить"
+msgid "Buy and clear this plot"
+msgstr "Купить и расчистить эту грядку"
 
-msgid "Buy and flood the paddies"
-msgstr "Купить и залить рисовые поля"
+msgid "Buy and flood this paddy"
+msgstr "Купить и залить это поле"
 
 msgid "Buy for"
 msgstr "Цена покупки"
@@ -2526,8 +2532,8 @@ msgstr "Новая игра"
 msgid "New land"
 msgstr "Новая земля"
 
-msgid "New land cleared: %d more plots!"
-msgstr "Новая земля расчищена: ещё %d грядок!"
+msgid "New land cleared: one more plot!"
+msgstr "Земля расчищена: ещё одна грядка!"
 
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
@@ -2543,9 +2549,6 @@ msgstr "Новые жители"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
-
-msgid "New rice paddies: %d more!"
-msgstr "Новые рисовые поля: ещё %d!"
 
 msgid "New tasks every day."
 msgstr "Новые задания каждый день."
@@ -2874,8 +2877,8 @@ msgstr "Наружу (Esc)"
 msgid "Outside the map"
 msgstr "За пределами карты"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "Заросшая земля: расчистите ещё %d грядок"
+msgid "Overgrown land: this plot is for sale"
+msgstr "Заросшая земля: эта грядка продаётся"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Слой (O): земля, вода, дорожки"
@@ -3212,9 +3215,6 @@ msgstr "Рисовые поля"
 
 msgid "Rice paddies for sale"
 msgstr "Рисовые поля на продажу"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "Рисовые поля на продажу: ещё %d"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Правый щелчок или Esc — освободить руку."

@@ -264,6 +264,9 @@ msgstr "Cấp độ mới"
 msgid "A new plot, anywhere on the farm"
 msgstr "Một luống mới, đặt ở đâu trong trang trại cũng được"
 
+msgid "A new rice paddy!"
+msgstr "Thêm một ruộng lúa!"
+
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Một ruộng lúa mới, đặt ở đâu trong trang trại cũng được"
 
@@ -293,6 +296,9 @@ msgstr "Một vị khách hiếm"
 
 msgid "A rare seed"
 msgstr "Một hạt giống hiếm"
+
+msgid "A rice paddy for sale"
+msgstr "Ruộng lúa đang bán"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
@@ -687,11 +693,11 @@ msgstr "Mua %d"
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
 
-msgid "Buy and clear the land"
-msgstr "Mua và khai hoang"
+msgid "Buy and clear this plot"
+msgstr "Mua và khai hoang ô đất này"
 
-msgid "Buy and flood the paddies"
-msgstr "Mua và dẫn nước vào ruộng"
+msgid "Buy and flood this paddy"
+msgstr "Mua và dẫn nước vào ruộng này"
 
 msgid "Buy for"
 msgstr "Giá mua"
@@ -2526,8 +2532,8 @@ msgstr "Chơi mới"
 msgid "New land"
 msgstr "Đất mới"
 
-msgid "New land cleared: %d more plots!"
-msgstr "Đã khai hoang đất mới: thêm %d ô ruộng!"
+msgid "New land cleared: one more plot!"
+msgstr "Đã khai hoang: thêm một ô đất!"
 
 msgid "New land! The market can grow here."
 msgstr "Đất mới! Chợ có thể mở rộng ở đây."
@@ -2543,9 +2549,6 @@ msgstr "Cư dân mới"
 
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
-
-msgid "New rice paddies: %d more!"
-msgstr "Ruộng lúa mới: thêm %d thửa!"
 
 msgid "New tasks every day."
 msgstr "Ngày nào cũng có việc mới."
@@ -2874,8 +2877,8 @@ msgstr "Ra ngoài (Esc)"
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
 
-msgid "Overgrown land: clear %d more plots"
-msgstr "Đất hoang: khai hoang thêm %d ô ruộng"
+msgid "Overgrown land: this plot is for sale"
+msgstr "Đất hoang: ô đất này đang bán"
 
 msgid "Overlay (O): land, water, paths"
 msgstr "Lớp phủ (O): đất, nước, đường"
@@ -3212,9 +3215,6 @@ msgstr "Ruộng lúa"
 
 msgid "Rice paddies for sale"
 msgstr "Ruộng lúa bán"
-
-msgid "Rice paddies for sale: %d more"
-msgstr "Ruộng lúa bán: thêm %d thửa"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Chuột phải hoặc Esc để bỏ đồ trên tay."
