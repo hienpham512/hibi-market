@@ -1,0 +1,23 @@
+# Keep Cursor/VS Code from indexing big binary and generated folders (they make the editor lag).
+.godot/
+art_source/
+graphify-out/
+docs/screenshots/
+**/*.glb
+**/*.gltf
+**/*.fbx
+**/*.blend
+**/*.blend1
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp
+**/*.exr
+**/*.hdr
+**/*.ttf
+**/*.otf
+**/*.ogg
+**/*.wav
+**/*.mp3
+**/*.ctex
+**/*.scn
