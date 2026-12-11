@@ -22,7 +22,10 @@ import crop_plants as cp  # noqa: E402
 import real_props as rp  # noqa: E402
 import decor_objects as do  # noqa: E402
 
-OUT = os.path.abspath(os.environ.get("ICON_OUT", "assets/models/items_real"))  # (staging until the set is checked)
+## D302: the models only make the pictures, so they are built in the synced test copy (never in the repository: they are
+## big and the editor would import them); tools/capture_icons.sh builds and renders them there. Only the fish trap is
+## also a world model (assets/models/items/fish_trap.glb).
+OUT = os.path.abspath(os.path.expanduser(os.environ.get("ICON_OUT", "~/.cache/hibi-market-test-copy/assets/models/items_src")))
 rgb = cp.rgb
 
 
@@ -46,10 +49,219 @@ def _plant_finish(name, tilt=0.0):
     height = max((o.location.z + o.dimensions.z / 2) for o, _ in cp.PARTS)
     cp.RADIUS[0] = max(0.08, max(max(abs(o.location.x) + o.dimensions.x / 2, abs(o.location.y) + o.dimensions.y / 2)
                                  for o, _ in cp.PARTS))
-    cp.finish(height)
+    dfinish(height)
     if tilt:
         bpy.context.view_layer.objects.active.rotation_euler = (0, tilt, 0)
     _export(name)
+
+
+# --- D302, the owner: "not detailed enough: respect the realistic style like crops and trees" -------------------------
+# Every part is made finer (so painting has resolution), then painted: the crops' light (lit top, shaded foot and
+# underside, sun side) times a real surface pattern of its own (o["pat"]): glaze, grain, scales, rays, speckle,
+# fibre, char, pores, mottle; every surface at least gently mottled (never one flat colour).
+
+import json as _json
+
+
+def pat(o, kind, **kw):
+    """Gives a part its surface pattern (see _pattern)."""
+    kw["kind"] = kind
+    o["pat"] = _json.dumps(kw)
+    return o
+
+
+def _n(p, f, seed=0.0):
+    return noise.noise(p * f + Vector((seed, seed * 1.37, seed * 0.71)))
+
+
+def _pattern(c, pl, kw, nrm):
+    """Colour c at local point pl (metres) with pattern kw."""
+    kind = kw.get("kind", "mottle")
+    seed = float(kw.get("seed", 0.0))
+    if kind == "glaze":  # (ceramic: soft variation, pooling darker low, a pale rim where the glaze runs thin)
+        c = c * (1.0 + 0.07 * _n(pl, 30, seed) + 0.04 * _n(pl, 140, seed))
+        rim = kw.get("rim")
+        if rim is not None and pl.z > rim - 0.012:
+            c = c.lerp(Vector(kw.get("rimc", (0.92, 0.88, 0.80))), min(1.0, (pl.z - (rim - 0.012)) / 0.012) * 0.6)
+        foot = kw.get("foot")
+        if foot is not None and pl.z < foot:
+            c = Vector(kw.get("clay", (0.70, 0.56, 0.42))) * (1.0 + 0.1 * _n(pl, 90, seed))
+        return c
+    if kind == "grain":  # (wood: long fibres along an axis, rings, a few darker streaks)
+        ax = kw.get("axis", "x")
+        a = {"x": pl.y * 0.6 + pl.z, "y": pl.x * 0.6 + pl.z, "z": pl.x + pl.y * 0.6}[ax]
+        along = {"x": pl.x, "y": pl.y, "z": pl.z}[ax]
+        s_ = math.sin(a * 220.0 + 3.0 * _n(Vector((along * 6, a * 4, seed)), 1.0))
+        return c * (0.9 + 0.08 * s_ + 0.06 * _n(pl, 60, seed))
+    if kind == "scales":  # (fish: rows of overlapping scales, a darker lateral line, the gill cover's edge)
+        f = float(kw.get("f", 90.0))
+        u = pl.x * f
+        v = pl.z * f + 0.5 * math.floor(u)
+        fu, fv = u - math.floor(u), v - math.floor(v)
+        edge = min(fu, 1 - fu, fv, 1 - fv)
+        c = c * (0.86 + 0.14 * min(1.0, edge * 5.0)) * (1.0 + 0.05 * _n(pl, 200, seed))
+        mid = float(kw.get("mid", 0.06))
+        if abs(pl.z - mid) < 0.0025:
+            c = c * 0.78
+        gill = float(kw.get("gill", 1e9))
+        if abs(pl.x - gill) < 0.003:
+            c = c * 0.7
+        return c
+    if kind == "rays":  # (a fin: fine rays from its root, the edge paler)
+        a = math.atan2(pl.z - float(kw.get("oz", 0.0)), pl.x - float(kw.get("ox", 0.0)))
+        return c * (0.82 + 0.18 * abs(math.sin(a * float(kw.get("n", 40.0)))))
+    if kind == "speckle":  # (skins: fine dots, a little lighter and darker)
+        f = float(kw.get("f", 300.0))
+        nn = _n(pl, f, seed)
+        dark = Vector(kw.get("dark", tuple(c * 0.7)))
+        if nn > 0.42:
+            c = c.lerp(dark, min(1.0, (nn - 0.42) * 6.0))
+        elif nn < -0.5:
+            c = c * 1.1
+        return c * (1.0 + 0.06 * _n(pl, 25, seed))
+    if kind == "fibre":  # (paper, cloth, straw: long thin fibres one way, a weave if asked)
+        nn = noise.noise(Vector((pl.x * 400, pl.y * 30, pl.z * 400)) + Vector((seed, 0, 0)))
+        c = c * (0.93 + 0.1 * nn)
+        if kw.get("weave"):
+            w = math.sin(pl.x * 900) * math.sin((pl.y + pl.z) * 900)
+            c = c * (0.94 + 0.06 * w)
+        return c
+    if kind == "char":  # (grilled: dark-brown patches and fine soot, the edges caramel)
+        nn = _n(pl, float(kw.get("f", 45.0)), seed)
+        charc = Vector(kw.get("charc", (0.22, 0.12, 0.06)))
+        if nn > 0.15:
+            c = c.lerp(charc, min(0.85, (nn - 0.15) * 2.5))
+        return c * (1.0 + 0.08 * _n(pl, 220, seed))
+    if kind == "pores":  # (tofu, sponge, mochi: tiny pores and a soft unevenness)
+        nn = _n(pl, float(kw.get("f", 500.0)), seed)
+        c = c * (0.97 + 0.04 * _n(pl, 40, seed))
+        return c * (0.88 if nn > 0.5 else 1.0)
+    if kind == "metal":  # (iron and brass: brushed streaks, patina in the hollows, rust spots)
+        c = c * (0.92 + 0.08 * noise.noise(Vector((pl.x * 600, pl.y * 20, pl.z * 20))))
+        rust = kw.get("rust")
+        if rust and _n(pl, 70, seed) > 0.35:
+            c = c.lerp(Vector((0.46, 0.24, 0.12)), 0.6)
+        patina = kw.get("patina")
+        if patina and _n(pl, 35, seed) > 0.2:
+            c = c.lerp(Vector(patina), 0.35)
+        return c
+    if kind == "stripes":  # (watermelon: dark wavy stripes from stem to blossom end)
+        a = math.atan2(pl.y - float(kw.get("cy", 0.0)), pl.x - float(kw.get("cx", 0.0)))
+        w = math.sin(a * float(kw.get("n", 9.0)) + 2.2 * _n(pl, 18, seed))
+        dark = Vector(kw.get("dark", (0.10, 0.26, 0.12)))
+        return c.lerp(dark, 0.85 * max(0.0, min(1.0, (w - 0.1) * 3.0))) * (1.0 + 0.06 * _n(pl, 120, seed))
+    if kind == "ridges":  # (shells: growth rings round the hinge, darker bands)
+        r_ = (pl - Vector(kw.get("hinge", (0.0, 0.0, 0.0)))).length
+        return c * (0.62 + 0.38 * abs(math.sin(r_ * float(kw.get("f", 600.0))))) * (1.0 + 0.1 * _n(pl, 90, seed))
+    if kind == "wrinkle":  # (dried plums, pickles: deep creases)
+        nn = abs(_n(pl, float(kw.get("f", 120.0)), seed))
+        return c * (0.72 + 0.28 * min(1.0, nn * 3.0))
+    if kind == "flame":  # (fox fire: a white-blue heart, blue edges, darker at the tips)
+        t = max(0.0, min(1.0, pl.z / float(kw.get("h", 0.3))))
+        core = Vector((0.92, 0.98, 1.0))
+        edge = Vector((0.30, 0.62, 0.98))
+        return core.lerp(edge, min(1.0, t * 1.2 + 0.15 * _n(pl, 40, seed)))
+    if kind == "none":
+        return c
+    amp = float(kw.get("amp", 0.07))  # mottle
+    return c * (1.0 + amp * _n(pl, float(kw.get("f", 35.0)), seed) + amp * 0.5 * _n(pl, 160.0, seed))
+
+
+AUTO_PATTERNS = [  # (D302: a part without its own pattern gets one by its name)
+    (("Handle", "Board", "Tray", "Pail", "Tub", "Plank", "Twig", "Pole", "Stick", "Skewer", "Hashi", "Paddle", "Case", "Spine",
+      "Rib", "Cover", "Pin", "Wheel", "Cog", "Leg", "Roll", "Knob", "Boat", "Box", "Wedge", "Whisk", "Tine"), "grain"),
+    (("Head", "Blade", "Edge", "Shank", "Nail", "Iron", "Hoop", "Point", "Coin", "Brass", "Bell", "Mouth", "Bowl_Pipe", "Tooth",
+      "Pick", "Hand", "Hour", "Minute"), "metal"),
+    (("Paper", "Sheet", "Envelope", "Label", "Bag", "Scarf", "Fold", "Sack", "Cloth", "Pouch", "Nori", "Omamori", "Band",
+      "Fold", "Tie", "Cord", "Rope", "Strap", "Title"), "fibre"),
+    (("Yaki", "Age", "Inari", "Senbei", "Taiyaki", "Fillet", "Gyoza", "Cake", "Ball", "Shrimp", "Tempura", "Roll", "Top"), "char"),
+    (("Shell", "Egg", "Fruit", "Berry", "Cherry", "Ume", "Drupe", "Cucumber", "Root", "Clam"), "speckle"),
+    (("Tofu", "Mochi", "Dango", "Sponge", "Daifuku", "Dough", "Purin", "Yokan", "Bun", "Rice", "Shari"), "pores"),
+]
+
+
+def _auto_pattern(o):
+    if "pat" in o or "gradient_from" in o:
+        return
+    for words, kind in AUTO_PATTERNS:
+        if o.name.startswith(words):
+            kw = {"kind": kind}
+            if kind == "grain":
+                d = o.dimensions
+                kw["axis"] = "xyz"[max(range(3), key=lambda i: d[i])]
+            if kind == "metal" and o.name.startswith(("Head", "Nail", "Shank", "Hoop", "Point")):
+                kw["rust"] = True
+            if kind == "char":
+                kw["f"] = 55.0
+            o["pat"] = _json.dumps(kw)
+            return
+
+
+def _densify(o, target=0.006):
+    """Finer mesh so the painting has resolution: simple subdivision until edges are about `target` long. Not for the
+    crops' leaves (already fine, painted by their own textures)."""
+    me = o.data
+    if len(me.polygons) == 0 or len(me.vertices) > 5000 or "gradient_from" in o or "grad_dark" in o \
+            or any(m_ is not None and "vcol" in m_.name and m_.name != "Crop__vcol__plant" for m_ in me.materials):
+        return
+    edges = [(me.vertices[e.vertices[0]].co - me.vertices[e.vertices[1]].co).length for e in me.edges[:200]]
+    longest = max(edges) * max(o.scale) if edges else 0.0
+    levels = 0
+    while longest > target and levels < 3 and len(me.vertices) * (4 ** (levels + 1)) < 12000:
+        longest /= 2.0
+        levels += 1
+    if levels:
+        md = o.modifiers.new("Fine", "SUBSURF")
+        md.subdivision_type = "SIMPLE"
+        md.levels = md.render_levels = levels
+
+
+DENSIFY = [True]  # (off for the crops' own plants: their leaves are fine already)
+
+
+def dfinish(height):
+    """crop_plants.finish's light with D302's surface patterns; then all joined into one mesh."""
+    bpy.ops.object.select_all(action="DESELECT")
+    objs = [o for o, _ in cp.PARTS]
+    for o in objs:
+        _auto_pattern(o)
+        if DENSIFY[0] and not any(m.type == "SUBSURF" for m in o.modifiers):
+            _densify(o)
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.convert(target="MESH")
+    sun_dir = Vector((-0.4, -0.5, 0.77))
+    for o, colour in cp.PARTS:
+        me = o.data
+        attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+        mw, nm = o.matrix_world, o.matrix_world.to_3x3()
+        normals = [Vector(n.vector) for n in me.corner_normals]
+        base = Vector(colour)
+        kw = _json.loads(o["pat"]) if "pat" in o else {"kind": "mottle"}
+        kw.setdefault("seed", (hash(o.name) % 97) * 0.37)
+        for li, loop in enumerate(me.loops):
+            pl = me.vertices[loop.vertex_index].co
+            p = mw @ pl
+            n = (nm @ normals[li]).normalized()
+            h = max(0.0, min(1.0, p.z / max(0.05, height)))
+            out = min(1.0, math.hypot(p.x, p.y) / max(0.06, cp.RADIUS[0]))
+            occl = 0.62 + 0.38 * min(1.0, 0.45 * out + 0.75 * h)
+            d = n.dot(sun_dir)
+            light = occl * (0.74 + 0.42 * max(0.0, min(1.0, d * 1.4 + 0.25)))
+            c = base
+            if "vgrad" in o:
+                vg = list(o["vgrad"])
+                f = max(0.0, min(1.0, (p.z - vg[6]) / max(1e-4, vg[7] - vg[6])))
+                c = Vector(vg[0:3]).lerp(Vector(vg[3:6]), f * f * (3 - 2 * f))
+            elif "gradient_from" in o:
+                fr = Vector(o["gradient_from"])
+                t = max(0.0, min(1.0, (p - fr).length / max(0.01, float(o["gradient_len"]))))
+                c = base.lerp(Vector(cp.TIP_YELLOW), t ** 1.5 * float(o.get("tip_mix", 0.45)))
+            c = _pattern(Vector(c), p if kw.get("world") else (o.matrix_world @ pl), kw, n) * light
+            attr.data[li].color_srgb = (min(1.0, max(0.0, c.x)), min(1.0, max(0.0, c.y)), min(1.0, max(0.0, c.z)), 1.0)
+        me.color_attributes.active_color = attr
+    bpy.ops.object.join()
+    bpy.context.view_layer.objects.active.name = "Item"
 
 
 def rice():
@@ -255,9 +467,15 @@ def coin():
     rim_mat = k.mat("MetalBrassDark", rgb(150, 112, 48))
     for r_ in (outer - 0.008, hole * 1.42 + 0.01):  # (the raised rims, slightly darker: rings)
         _ring("Rim", r_, 0.006, 0.014, rim_mat)
-    for q in range(4):  # (the four characters' relief: worn blocks round the hole)
+    rnd_g = random.Random(3)
+    for q in range(4):  # (the four characters in worn relief round the hole: a few strokes each)
         a = q * math.pi / 2
-        do.ebox(f"Glyph{q}", (0.036, 0.03, 0.006), (math.cos(a) * 0.09, math.sin(a) * 0.09, 0.014), rim_mat, rot=(0, 0, a))
+        cx, cy = math.cos(a) * 0.088, math.sin(a) * 0.088
+        for st_ in range(4):
+            horiz = rnd_g.random() < 0.5
+            size = (rnd_g.uniform(0.018, 0.034), 0.005, 0.004) if horiz else (0.005, rnd_g.uniform(0.018, 0.034), 0.004)
+            do.ebox(f"Stroke{q}{st_}", size, (cx + rnd_g.uniform(-0.01, 0.01), cy + rnd_g.uniform(-0.01, 0.01), 0.014), rim_mat,
+                    rot=(0, 0, a))
     bpy.ops.object.select_all(action="DESELECT")
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     for o in meshes:
@@ -287,6 +505,7 @@ def P(o, c):
 
 def ball(name, r, loc, c, sc=(1.0, 1.0, 1.0), bump=0.0, seed=0, segs=24):
     """A round thing (fruit, an egg, a dumpling): a sphere scaled, a little uneven if `bump`."""
+    segs = max(segs, min(64, int(r * max(sc) * 520)))  # (D302: big ones round, never faceted)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=max(8, segs // 2), radius=r, location=loc)
     o = bpy.context.active_object
     o.name = name
@@ -297,6 +516,8 @@ def ball(name, r, loc, c, sc=(1.0, 1.0, 1.0), bump=0.0, seed=0, segs=24):
     for f in o.data.polygons:
         f.use_smooth = True
     o.data.materials.append(M())
+    if bump:
+        pat(o, "mottle", amp=0.06, f=40.0 / max(r, 0.02) * 0.1)
     return P(o, c)
 
 
@@ -315,8 +536,65 @@ def cyl(name, r, depth, loc, c, verts=24, r2=None, rot=(0, 0, 0)):
     return P(k.cyl(name, r, depth, loc, M(), verts=verts, r2=r2, rot=rot), c)
 
 
-def rod(name, a, b, r, c, curve=False):
+def rod(name, a, b, r, c, curve=False, wood=False):
     cp.stem(name, a, b, r / cp.CHUBBY_STEM, r * 0.9 / cp.CHUBBY_STEM, c, verts=8, curve=curve)
+    o = cp.PARTS[-1][0]
+    if wood:  # (D302: wood grain along it)
+        d = Vector(b) - Vector(a)
+        ax = "x" if abs(d.x) >= max(abs(d.y), abs(d.z)) else ("y" if abs(d.y) >= abs(d.z) else "z")
+        pat(o, "grain", axis=ax)
+    return o
+
+
+def blade(name, outline, thick, c, loc=(0, 0, 0), rot=(0, 0, 0), kind="metal", bevel=0.002, **kw):
+    """A flat cut shape (an axe head, a saw or sickle blade, a fan rib): its outline (x, z) in the XZ plane, thick
+    along Y, edges softened; patterned (metal by default)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(x, 0.0, z) for x, z in outline], [], [list(range(len(outline)))])
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    sol = o.modifiers.new("T", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = 0.0
+    if bevel:
+        bv = o.modifiers.new("B", "BEVEL")
+        bv.width = bevel
+        bv.segments = 2
+    me.materials.append(M())
+    pat(o, kind, **kw)
+    return P(o, c)
+
+
+def grains(name, pts, size, c, rnd, jitter=0.12):
+    """Many small grains in one mesh (rice on a rice ball, sesame, salt): each its own size, turn and shade."""
+    bm = bmesh.new()
+    cl = bm.loops.layers.color.new("Shade")
+    from mathutils import Matrix, Euler
+    for p_ in pts:
+        s_ = size * rnd.uniform(0.8, 1.2)
+        m_ = Matrix.Translation(p_) @ Euler((rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3))).to_matrix().to_4x4() \
+            @ Matrix.Diagonal((s_ * 1.7, s_, s_, 1.0))
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=m_)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(M())
+    pat(o, "mottle", amp=jitter, f=300.0)
+    return P(o, c)
+
+
+def surface_points(o, n, rnd, above=-1.0):
+    """n points spread over a part's surface (its vertices, shuffled), optionally only above a height."""
+    mw = o.matrix_world
+    vs = [mw @ v.co for v in o.data.vertices if (mw @ v.co).z > above]
+    rnd.shuffle(vs)
+    return vs[:n]
 
 
 def leaf(name, base, yaw, tilt, length, width, c, bend=0.4):
@@ -338,40 +616,51 @@ BROWN_GLAZE = rgb(150, 88, 40)
 
 def bowl(r=0.15, h=0.1, glaze=GLAZE_INDIGO, inside=GLAZE_WHITE, z=0.0):
     """A glazed ceramic bowl on its foot ring (outside one glaze, inside pale). Returns the height of its contents."""
-    lath("Bowl", [(0.0, 0.0), (r * 0.4, 0.0), (r * 0.42, 0.016), (r * 0.5, 0.018), (r * 0.82, h * 0.45), (r, h), (r * 0.985, h)],
-         (0, 0, z), glaze)
-    cyl("BowlIn", r * 0.96, 0.002, (0, 0, z + h + 0.001), inside, verts=32)  # (the bowl's mouth: its contents sit on it)
+    o = lath("Bowl", [(0.0, 0.0), (r * 0.4, 0.0), (r * 0.42, 0.016), (r * 0.5, 0.018), (r * 0.82, h * 0.45), (r, h), (r * 0.985, h)],
+             (0, 0, z), glaze, verts=48)
+    pat(o, "glaze", rim=z + h, foot=z + 0.016, rimc=tuple(Vector(glaze).lerp(Vector((0.9, 0.86, 0.8)), 0.5)))
+    pat(cyl("BowlIn", r * 0.96, 0.002, (0, 0, z + h + 0.001), inside, verts=48), "glaze")  # (its mouth: the contents sit on it)
     return z + h + 0.003
 
 
 def plate(r=0.17, c=GLAZE_WHITE, z=0.0, rim=0.028):
-    lath("Plate", [(0.0, 0.0), (r * 0.55, 0.0), (r * 0.57, 0.008), (r * 0.9, rim * 0.7), (r, rim), (r * 0.96, rim + 0.004),
-                   (r * 0.6, 0.014), (0.0, 0.014)], (0, 0, z), c)
+    o = lath("Plate", [(0.0, 0.0), (r * 0.55, 0.0), (r * 0.57, 0.008), (r * 0.9, rim * 0.7), (r, rim), (r * 0.96, rim + 0.004),
+                       (r * 0.6, 0.014), (0.0, 0.014)], (0, 0, z), c, verts=48)
+    pat(o, "glaze", rim=z + rim + 0.004, foot=z + 0.008, rimc=tuple(Vector(c).lerp(Vector((0.9, 0.86, 0.8)), 0.4)))
     return z + 0.014
 
 
 def tray(w=0.36, d=0.24, c=LACQUER_BLACK, z=0.0):
-    box("Tray", (w, d, 0.02), (0, 0, z + 0.01), c, bevel=0.006)
+    k_ = "grain" if c == WOODC or c[0] > 0.5 else "glaze"
+    pat(box("Tray", (w, d, 0.02), (0, 0, z + 0.01), c, bevel=0.006), k_, axis="x")
     for sx in (-1, 1):
-        box("TrayRim", (0.012, d, 0.03), (sx * (w / 2 - 0.006), 0, z + 0.025), c, bevel=0.004)
+        pat(box("TrayRim", (0.012, d, 0.03), (sx * (w / 2 - 0.006), 0, z + 0.025), c, bevel=0.004), k_, axis="y")
     for sy in (-1, 1):
-        box("TrayRim", (w, 0.012, 0.03), (0, sy * (d / 2 - 0.006), z + 0.025), c, bevel=0.004)
+        pat(box("TrayRim", (w, 0.012, 0.03), (0, sy * (d / 2 - 0.006), z + 0.025), c, bevel=0.004), k_, axis="x")
     return z + 0.02
 
 
 def cup(r=0.075, h=0.1, c=GLAZE_CELADON, liquid=None, z=0.0):
     """A yunomi tea cup, a little wider at the lip, its drink just below."""
-    lath("Cup", [(0.0, 0.0), (r * 0.8, 0.0), (r * 0.82, 0.01), (r * 0.9, 0.012), (r, h), (r * 0.96, h)], (0, 0, z), c)
+    pat(lath("Cup", [(0.0, 0.0), (r * 0.8, 0.0), (r * 0.82, 0.01), (r * 0.9, 0.012), (r, h), (r * 0.96, h)], (0, 0, z), c, verts=40),
+        "glaze", rim=z + h, foot=z + 0.01)
     if liquid:
         cyl("Drink", r * 0.93, 0.003, (0, 0, z + h + 0.002), liquid, verts=28)
     return z + h + 0.003
 
 
-def broth(r, z, c):
-    cyl("Broth", r, 0.006, (0, 0, z), c, verts=32)
+def broth(r, z, c, rnd=None):
+    """Broth: its colour deeper toward the middle, and little rounds of oil floating on it."""
+    pat(cyl("Broth", r, 0.006, (0, 0, z), c, verts=48), "mottle", amp=0.08, f=25.0)
+    rnd = rnd or random.Random(9)
+    for i in range(14):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0.0, r * 0.85)
+        pat(cyl("Oil", rnd.uniform(0.003, 0.008), 0.001, (math.cos(a) * d, math.sin(a) * d, z + 0.0035),
+                tuple(Vector(c) * 1.25), verts=12), "none")
 
 
-def noodles(r, z, c, n=26, thick=0.007, rnd=None, flat=False):
+def noodles(r, z, c, n=60, thick=0.0045, rnd=None, flat=False):
     """A tangle of noodles over the broth: each one a curving strand."""
     rnd = rnd or random.Random(5)
     for i in range(n):
@@ -387,15 +676,27 @@ def noodles(r, z, c, n=26, thick=0.007, rnd=None, flat=False):
         cp.stem(f"Noodle{i}b", pts[1], pts[2], rr, rr, c, verts=6, curve=False)
 
 
-def scallions(z, r, rnd, n=9):
+def scallions(z, r, rnd, n=16):
+    """Sliced green onion: small rings, green outside, pale inside, each a little tilted."""
     for i in range(n):
         a = rnd.uniform(0, math.tau)
         d = rnd.uniform(0, r)
-        cyl("Negi", 0.01, 0.006, (math.cos(a) * d, math.sin(a) * d, z + 0.012), rgb(90, 150, 70), verts=10)
+        rr = rnd.uniform(0.005, 0.008)
+        bpy.ops.mesh.primitive_torus_add(major_radius=rr, minor_radius=rr * 0.35, major_segments=14, minor_segments=6,
+                                         location=(math.cos(a) * d, math.sin(a) * d, z + 0.012),
+                                         rotation=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 0))
+        o = bpy.context.active_object
+        o.data.materials.append(M())
+        o["vgrad"] = [*rgb(206, 226, 170), *rgb(70, 140, 60), z + 0.012 - rr * 0.2, z + 0.012 + rr * 0.3]
+        P(o, rgb(90, 150, 70))
 
 
 def skewer(a, b):
-    rod("Skewer", a, b, 0.004, BAMBOO)
+    rod("Skewer", a, b, 0.004, BAMBOO, wood=True)
+
+
+def skewer_part():
+    return [o for o, _ in cp.PARTS if o.name.startswith("Skewer")][-1]
 
 
 def fish(name, length=0.34, height=0.09, back=rgb(118, 112, 70), belly=rgb(222, 226, 222), fin=rgb(150, 140, 100),
@@ -420,6 +721,7 @@ def fish(name, length=0.34, height=0.09, back=rgb(118, 112, 70), belly=rgb(222, 
     me.materials.append(M())
     body["vgrad"] = [*belly, *back, z - height * 0.2, z + height * 0.45]
     P(body, belly)
+    pat(body, "scales", f=110.0 / max(0.5, length / 0.34), mid=z + height * 0.05, gill=L * 0.55)
     tl = L * 0.4 * tail
     for nm, pts in (("Tail", [(-L * 0.95, 0, z), (-L - tl, 0, z + height * 0.55), (-L - tl * 0.7, 0, z), (-L - tl, 0, z - height * 0.55)]),
                     ("Dorsal", [(-L * 0.05, 0, z + height * 0.45), (L * 0.25, 0, z + height * 0.8), (L * 0.32, 0, z + height * 0.42)]),
@@ -432,11 +734,24 @@ def fish(name, length=0.34, height=0.09, back=rgb(118, 112, 70), belly=rgb(222, 
         sol = o.modifiers.new("T", "SOLIDIFY")
         sol.thickness = 0.004
         P(o, fin)
+        root = pts[0] if nm != "Tail" else pts[0]
+        pat(o, "rays", ox=root[0], oz=root[2], n=38.0)
+    for side in (-1, 1):  # (the pectoral fins behind the gills)
+        m3 = bpy.data.meshes.new("Pectoral")
+        m3.from_pydata([(L * 0.5, side * flat * 0.8, z - height * 0.1), (L * 0.3, side * flat * 1.6, z - height * 0.3),
+                        (L * 0.38, side * flat * 1.4, z - height * 0.05)], [], [[0, 1, 2]])
+        o3 = bpy.data.objects.new("Pectoral", m3)
+        bpy.context.scene.collection.objects.link(o3)
+        m3.materials.append(M())
+        o3.modifiers.new("T", "SOLIDIFY").thickness = 0.003
+        pat(P(o3, fin), "rays", ox=L * 0.5, oz=z - height * 0.1, n=30.0)
     if mark:
         P(k.blob("Mark", (length * 0.09, flat * 2.1, height * 0.22), (L * 0.45, 0, z + height * 0.05), M(), subdiv=1), mark)
-    for side in (-1, 1):
-        P(k.blob(f"Eye{side}", (height * 0.18, 0.01, height * 0.18), (L * 0.78, side * flat * 0.62, z + height * 0.1), M(), subdiv=1),
-          rgb(30, 28, 26))
+    for side in (-1, 1):  # (the eye: a pale ring round a dark pupil, and its glint)
+        ex, ey, ez = L * 0.78, side * flat * 0.66, z + height * 0.1
+        ball(f"Iris{side}", height * 0.11, (ex, ey, ez), rgb(214, 196, 150), sc=(1.0, 0.35, 1.0))
+        ball(f"Pupil{side}", height * 0.065, (ex, ey + side * 0.003, ez), rgb(16, 14, 14), sc=(1.0, 0.4, 1.0))
+        pat(ball(f"Glint{side}", height * 0.02, (ex + height * 0.03, ey + side * 0.005, ez + height * 0.03), rgb(250, 250, 250)), "none")
     return body
 
 
@@ -448,7 +763,9 @@ def twig_with_fruit(rnd, fruit_r, colour, n=2, sc=(1.0, 1.0, 0.88), calyx=rgb(70
     step = min(0.13, fruit_r * 2.1)
     for i in range(n):
         x = -step * (n - 1) / 2 + i * step
-        ball(f"Fruit{i}", fruit_r, (x, (i % 2) * 0.02, fruit_r * sc[2] + 0.005), colour, sc=sc, bump=0.015, seed=i + shine_seed)
+        fo = ball(f"Fruit{i}", fruit_r, (x, (i % 2) * 0.02, fruit_r * sc[2] + 0.005), colour, sc=sc, bump=0.015, seed=i + shine_seed)
+        fo["vgrad"] = [*tuple(Vector(colour) * 0.82), *tuple(Vector(colour).lerp(Vector((1.0, 0.9, 0.6)), 0.18)), 0.0, fruit_r * 2]
+        pat(fo, "speckle", f=380.0, dark=tuple(Vector(colour) * 0.72), seed=i)
         rod(f"Stalk{i}", (x, 0, fruit_r * sc[2] * 2), (x + 0.005, 0, tz), 0.004, rgb(96, 80, 50))
         if calyx:
             for c_ in range(4):
@@ -675,9 +992,14 @@ def land_deed():
 
 def axe():
     _plant_start(66)
-    rod("Handle", (-0.14, 0.0, 0.02), (0.1, 0.0, 0.34), 0.016, WOODC)
-    box("Head", (0.05, 0.016, 0.12), (0.1, 0.0, 0.33), rgb(84, 86, 90), bevel=0.006, rot=(0, 0.65, 0))
-    box("Edge", (0.012, 0.012, 0.12), (0.135, 0.0, 0.3), rgb(196, 198, 200), bevel=0.003, rot=(0, 0.65, 0))
+    rod("Handle", (-0.14, 0.0, 0.02), (0.1, 0.0, 0.34), 0.016, WOODC, wood=True)
+    # (the head: an eye round the handle, the cheek widening to a curved bit, the edge ground bright)
+    head = [(-0.025, -0.022), (0.02, -0.02), (0.06, -0.05), (0.085, -0.06), (0.095, -0.02), (0.095, 0.03), (0.085, 0.07),
+            (0.06, 0.06), (0.02, 0.025), (-0.025, 0.025), (-0.035, 0.0)]
+    blade("Head", head, 0.022, rgb(84, 86, 90), loc=(0.09, 0.0, 0.32), rot=(0, 0.65 - math.pi / 2, 0), rust=True, bevel=0.004)
+    blade("Edge", [(0.085, -0.06), (0.098, -0.02), (0.098, 0.03), (0.088, 0.072), (0.08, 0.06), (0.088, 0.03), (0.088, -0.02),
+                   (0.078, -0.05)], 0.012, rgb(200, 202, 206), loc=(0.09, 0.0, 0.32), rot=(0, 0.65 - math.pi / 2, 0), bevel=0.001)
+    pat(box("Wedge", (0.012, 0.02, 0.03), (0.1, 0.0, 0.34), rgb(150, 110, 70), bevel=0.003, rot=(0, 0.65, 0)), "grain", axis="z")
     _plant_finish("axe")
 
 
@@ -768,11 +1090,13 @@ def _onigiri_shape(name, loc, c, s=1.0):
 
 
 def onigiri():
-    _plant_start(81)
+    rnd = _plant_start(81)
     z = plate(0.16, rgb(206, 190, 160))
     for i, x in enumerate((-0.05, 0.06)):
-        _onigiri_shape(f"Onigiri{i}", (x, i * 0.03, z + 0.065), RICE)
-        box(f"Nori{i}", (0.07, 0.084, 0.05), (x, i * 0.03, z + 0.025), NORI, bevel=0.01)
+        o = _onigiri_shape(f"Onigiri{i}", (x, i * 0.03, z + 0.065), rgb(236, 232, 218))
+        bpy.context.view_layer.update()
+        grains(f"Grains{i}", surface_points(o, 420, rnd, above=z + 0.04), 0.0032, RICE, rnd)  # (single grains)
+        pat(box(f"Nori{i}", (0.074, 0.088, 0.05), (x, i * 0.03, z + 0.025), NORI, bevel=0.01), "fibre", seed=i)
     _plant_finish("onigiri")
 
 
@@ -800,14 +1124,16 @@ def dango_skewer():
     z = plate(0.16, GLAZE_WHITE)
     skewer((-0.17, 0.0, z + 0.035), (0.17, 0.0, z + 0.035))
     for i, c in enumerate((rgb(238, 178, 186), rgb(246, 242, 230), rgb(160, 196, 120))):
-        ball(f"Dango{i}", 0.045, (-0.09 + i * 0.085, 0.0, z + 0.04), c, sc=(0.92, 1.0, 0.95), bump=0.01, seed=i)
+        pat(ball(f"Dango{i}", 0.045, (-0.09 + i * 0.085, 0.0, z + 0.04), c, sc=(0.92, 1.0, 0.95), bump=0.01, seed=i), "pores", f=420.0,
+            seed=i)
+    pat(skewer_part(), "grain", axis="x")
     _plant_finish("dango")
 
 
 def tofu():
     _plant_start(85)
     z = plate(0.16, GLAZE_INDIGO)
-    box("Tofu", (0.16, 0.12, 0.08), (0.0, 0.0, z + 0.04), rgb(246, 242, 226), bevel=0.008)
+    pat(box("Tofu", (0.16, 0.12, 0.08), (0.0, 0.0, z + 0.04), rgb(246, 242, 226), bevel=0.008), "pores", f=650.0)
     for i in range(6):
         cyl("Negi", 0.008, 0.005, (-0.03 + i * 0.012, 0.01 * (i % 2), z + 0.083), rgb(90, 150, 70), verts=10)
     ball("Ginger", 0.014, (0.03, 0.0, z + 0.088), rgb(232, 196, 120), sc=(1, 1, 0.5))
@@ -835,12 +1161,17 @@ def inari():
 def egg():
     _plant_start(88)
     for i, (x, y, rz) in enumerate(((-0.04, 0.0, 0.0), (0.05, 0.02, 0.5))):
-        o = ball(f"Egg{i}", 0.05, (x, y, 0.05), rgb(222, 184, 140), sc=(1.0, 1.0, 1.3))
+        o = pat(ball(f"Egg{i}", 0.05, (x, y, 0.05), rgb(222, 184, 140), sc=(1.0, 1.0, 1.3)), "speckle", f=260.0,
+                dark=(0.66, 0.50, 0.36), seed=i)
         o.rotation_euler = (0.3 * i, 0.8 if i else 0.0, rz)
-    for i in range(14):  # (straw under them)
-        a = i * 0.45
-        rod(f"Straw{i}", (math.cos(a) * 0.12, math.sin(a) * 0.12, 0.004), (math.cos(a + 1.5) * 0.12, math.sin(a + 1.5) * 0.12, 0.004),
-            0.003, rgb(214, 186, 112))
+    rnd_s = random.Random(5)
+    for i in range(60):  # (a nest of straw under them, each strand its own length and shade)
+        a = rnd_s.uniform(0, math.tau)
+        r1, r2 = rnd_s.uniform(0.07, 0.13), rnd_s.uniform(0.07, 0.13)
+        b = a + rnd_s.uniform(0.8, 1.8)
+        rod(f"Straw{i}", (math.cos(a) * r1, math.sin(a) * r1, rnd_s.uniform(0.002, 0.02)),
+            (math.cos(b) * r2, math.sin(b) * r2, rnd_s.uniform(0.002, 0.02)), 0.0022,
+            tuple(Vector(rgb(214, 186, 112)) * rnd_s.uniform(0.8, 1.1)))
     _plant_finish("egg")
 
 
@@ -1371,8 +1702,12 @@ def lost_comb():
 
 def lost_pouch():
     _plant_start(143)
-    ball("Pouch", 0.09, (0, 0, 0.09), rgb(110, 60, 120), sc=(1, 0.8, 1.0), bump=0.05)
-    ball("Neck", 0.04, (0, 0, 0.19), rgb(110, 60, 120), sc=(1, 0.8, 0.6), bump=0.05)
+    pat(ball("Pouch", 0.09, (0, 0, 0.09), rgb(110, 60, 120), sc=(1, 0.8, 1.0), bump=0.05), "fibre", weave=True)
+    pat(ball("Neck", 0.04, (0, 0, 0.19), rgb(110, 60, 120), sc=(1, 0.8, 0.6), bump=0.05), "fibre", weave=True)
+    for i in range(10):  # (the gathered folds under the tie)
+        a = i * math.tau / 10
+        rod(f"Fold{i}", (math.cos(a) * 0.05, math.sin(a) * 0.04, 0.16), (math.cos(a) * 0.035, math.sin(a) * 0.03, 0.2), 0.006,
+            rgb(96, 50, 104))
     rod("Tie", (-0.06, 0.0, 0.17), (0.06, 0.0, 0.17), 0.006, rgb(230, 190, 80))
     rod("Tassel", (0.06, 0.0, 0.17), (0.08, 0.0, 0.09), 0.005, rgb(230, 190, 80))
     _plant_finish("lost_pouch")
@@ -1598,12 +1933,962 @@ PLANT_CROPS = ["ancient_tea", "azuki", "bamboo_shoot", "black_soybean", "cabbage
 def plant_crop(crop):
     rnd = _plant_start(zlib_crc(crop))
     cp.CROPS[crop](3, rnd)
-    _plant_finish(crop)
+    DENSIFY[0] = False
+    try:
+        _plant_finish(crop)
+    finally:
+        DENSIFY[0] = True
 
 
 def zlib_crc(s):
     import zlib
     return zlib.crc32(s.encode())
+
+
+# === D302: the detail pass (the owner: "not detailed enough") — new versions replace the first ones in ALL ============
+
+def _rice_on(o, rnd, n=260, above=-1.0, size=0.003):
+    bpy.context.view_layer.update()
+    grains(o.name + "Grains", surface_points(o, n, rnd, above), size, RICE, rnd)
+
+
+def _flakes(rnd, n, cx, cy, r, z, c=rgb(206, 150, 120)):
+    """Katsuobushi: thin curled flakes, pink-brown, each its own size and curl."""
+    for i in range(n):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, r)
+        o = box(f"Flake{i}", (rnd.uniform(0.012, 0.026), rnd.uniform(0.008, 0.016), 0.0012), (cx + math.cos(a) * d, cy + math.sin(a) * d,
+                z + rnd.uniform(0, 0.01)), tuple(Vector(c) * rnd.uniform(0.85, 1.1)), bevel=0.0004,
+                rot=(rnd.uniform(-0.9, 0.9), rnd.uniform(-0.6, 0.6), rnd.uniform(0, 3)))
+        pat(o, "fibre")
+
+
+def _dots(rnd, n, cx, cy, r, z, c, size=0.0025):
+    pts = []
+    for i in range(n):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, r)
+        pts.append(Vector((cx + math.cos(a) * d, cy + math.sin(a) * d, z)))
+    o = grains("Dots", pts, size, c, rnd, jitter=0.15)
+    return o
+
+
+def yaki_onigiri2():
+    rnd = _plant_start(82)
+    z = plate(0.16, GLAZE_CELADON)
+    for i, x in enumerate((-0.05, 0.06)):
+        o = _onigiri_shape(f"YakiOnigiri{i}", (x, i * 0.03, z + 0.065), rgb(200, 140, 70))
+        pat(o, "char", f=60.0, charc=(0.36, 0.18, 0.08))
+        bpy.context.view_layer.update()
+        grains(f"YakiGrains{i}", surface_points(o, 300, rnd, above=z + 0.03), 0.0031, rgb(206, 146, 74), rnd, jitter=0.25)
+    _plant_finish("yaki_onigiri")
+
+
+def mochi2():
+    rnd = _plant_start(83)
+    z = plate(0.15, LACQUER_RED)
+    for i, (x, y) in enumerate(((-0.05, 0.0), (0.05, 0.02), (0.0, 0.07))):
+        o = ball(f"Mochi{i}", 0.05, (x, y, z + 0.03), rgb(248, 244, 236), sc=(1.0, 1.0, 0.62), bump=0.03, seed=i)
+        pat(o, "pores", f=520.0, seed=i)
+        bpy.context.view_layer.update()
+        grains(f"Flour{i}", surface_points(o, 90, rnd, above=z + 0.04), 0.0022, rgb(255, 255, 252), rnd, jitter=0.05)
+    _plant_finish("mochi")
+
+
+def aburaage2():
+    rnd = _plant_start(86)
+    z = plate(0.16, GLAZE_WHITE)
+    for i in range(2):
+        o = ball(f"Age{i}", 0.08, (0.0, -0.03 + i * 0.06, z + 0.015 + i * 0.02), rgb(214, 158, 72), sc=(1.4, 0.8, 0.22), bump=0.12, seed=i)
+        o.rotation_euler = (0, 0, 0.15 * i)
+        pat(o, "char", f=70.0, charc=(0.62, 0.38, 0.14))
+    _plant_finish("aburaage")
+
+
+def inari2():
+    rnd = _plant_start(87)
+    z = plate(0.16, LACQUER_BLACK)
+    for i, x in enumerate((-0.05, 0.05)):
+        o = ball(f"Inari{i}", 0.05, (x, 0, z + 0.04), rgb(190, 126, 54), sc=(1.25, 0.85, 0.8), bump=0.14, seed=i)
+        pat(o, "char", f=80.0, charc=(0.5, 0.28, 0.1))
+        r_ = ball(f"InariRice{i}", 0.032, (x + 0.05, 0, z + 0.05), RICE, sc=(0.5, 0.8, 0.75), bump=0.04)
+        _rice_on(r_, rnd, 90, size=0.0028)
+    for i in range(10):
+        _dots(rnd, 1, -0.05 + (i % 2) * 0.1, 0.0, 0.04, z + 0.075, rgb(236, 220, 180), size=0.002)
+    _plant_finish("inari")
+
+
+def castella2():
+    _plant_start(91)
+    pat(box("Paper", (0.26, 0.16, 0.003), (0, 0, 0.002), rgb(240, 232, 214), bevel=0.001), "fibre")
+    for i in range(2):
+        x = -0.06 + i * 0.12
+        pat(box(f"Sponge{i}", (0.1, 0.12, 0.07), (x, 0, 0.04), rgb(246, 206, 110), bevel=0.004), "pores", f=700.0, seed=i)
+        pat(box(f"Crust{i}", (0.1, 0.12, 0.012), (x, 0, 0.078), rgb(140, 76, 34), bevel=0.003), "char", f=90.0, charc=(0.36, 0.18, 0.08))
+        pat(box(f"Bottom{i}", (0.1, 0.12, 0.006), (x, 0, 0.006), rgb(180, 110, 50), bevel=0.002), "char", f=90.0)
+        _dots(random.Random(i), 14, x, 0.0, 0.04, 0.0002, rgb(240, 200, 120), size=0.0025)  # (zarame sugar under it)
+    _plant_finish("castella")
+
+
+def senbei2():
+    rnd = _plant_start(93)
+    for i in range(4):
+        o = cyl(f"Senbei{i}", 0.08, 0.012, (rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01), 0.008 + i * 0.013), rgb(196, 136, 70),
+                verts=40)
+        pat(o, "char", f=55.0, charc=(0.42, 0.22, 0.08))
+    o = cyl("SenbeiUp", 0.08, 0.012, (0.07, 0.0, 0.08), rgb(200, 140, 72), verts=40, rot=(0, 1.2, 0))
+    pat(o, "char", f=55.0, charc=(0.42, 0.22, 0.08))
+    pat(box("Nori", (0.05, 0.004, 0.11), (0.09, -0.007, 0.08), NORI, bevel=0.002, rot=(0, 1.2, 0)), "fibre")
+    _dots(rnd, 30, 0.0, 0.0, 0.07, 0.06, rgb(240, 230, 200), size=0.0022)  # (sesame on the top one)
+    _plant_finish("senbei")
+
+
+def taiyaki2():
+    _plant_start(94)
+    z = plate(0.17, GLAZE_WHITE)
+    b = fish("Taiyaki", length=0.24, height=0.12, back=rgb(170, 100, 40), belly=rgb(222, 164, 84), fin=rgb(196, 128, 54), z=0.0,
+             flat=0.024, tail=0.8)
+    pat(b, "scales", f=70.0, mid=999.0)
+    for o, _ in cp.PARTS:
+        if o.name.startswith(("Taiyaki", "Tail", "Dorsal", "Anal", "Iris", "Pupil", "Glint", "Pectoral")):
+            o.rotation_euler = (math.pi / 2, 0, 0)
+            o.location.z += z + 0.025
+            if not o.name.startswith(("Iris", "Pupil", "Glint", "Taiyaki")):
+                pat(o, "char", f=60.0, charc=(0.5, 0.28, 0.1))
+    _plant_finish("taiyaki")
+
+
+def ichigo_daifuku2():
+    rnd = _plant_start(95)
+    z = plate(0.15, LACQUER_RED)
+    for i, x in enumerate((-0.05, 0.05)):
+        pat(ball(f"Daifuku{i}", 0.05, (x, 0, z + 0.035), rgb(250, 246, 240), sc=(1, 1, 0.75), bump=0.02), "pores", f=520.0)
+        b = ball(f"Berry{i}", 0.025, (x, 0, z + 0.075), rgb(214, 36, 44), sc=(1, 1, 1.2))
+        pat(b, "speckle", f=600.0, dark=(0.95, 0.85, 0.4))  # (the seeds)
+        for c_ in range(5):
+            leaf(f"Calyx{i}{c_}", (x, 0, z + 0.1), c_ * 1.26, 0.25, 0.02, 0.01, rgb(80, 130, 60), bend=0.1)
+    _plant_finish("ichigo_daifuku")
+
+
+def kakigori2():
+    rnd = _plant_start(98)
+    pat(lath("Cup", [(0.0, 0.0), (0.04, 0.0), (0.045, 0.03), (0.1, 0.1), (0.096, 0.1)], (0, 0, 0), rgb(200, 220, 234), verts=48),
+        "glaze", rim=0.1)
+    ice = ball("Ice", 0.1, (0, 0, 0.12), rgb(240, 244, 248), sc=(1, 1, 0.85), bump=0.08)
+    bpy.context.view_layer.update()
+    grains("IceShavings", surface_points(ice, 500, rnd, above=0.1), 0.004, rgb(248, 250, 252), rnd, jitter=0.06)
+    syr = ball("Syrup", 0.08, (0.01, 0, 0.17), rgb(222, 40, 70), sc=(1, 1, 0.35), bump=0.1)
+    pat(syr, "mottle", amp=0.15, f=40.0)
+    _plant_finish("kakigori")
+
+
+def oden2():
+    rnd = _plant_start(99)
+    pat(lath("Pot", [(0.0, 0.0), (0.14, 0.0), (0.16, 0.08), (0.165, 0.1), (0.155, 0.1)], (0, 0, 0), rgb(70, 62, 56), verts=48), "metal",
+        patina=(0.3, 0.28, 0.26))
+    broth(0.15, 0.102, rgb(196, 160, 100), rnd)
+    pat(cyl("Daikon", 0.04, 0.03, (-0.06, 0.0, 0.115), rgb(226, 210, 160), verts=24), "mottle", amp=0.12, f=60.0)
+    pat(ball("Egg", 0.03, (0.05, 0.04, 0.12), rgb(206, 170, 110), sc=(1, 1, 1.2)), "mottle", amp=0.1)
+    pat(box("Konnyaku", (0.06, 0.05, 0.02), (0.04, -0.05, 0.112), rgb(110, 104, 100), bevel=0.006, rot=(0, 0, 0.4)), "speckle", f=500.0,
+        dark=(0.2, 0.2, 0.2))
+    skewer((0.0, 0.0, 0.08), (0.03, 0.08, 0.26))
+    pat(ball("Chikuwa", 0.022, (0.01, 0.03, 0.15), rgb(196, 140, 80), sc=(1, 1, 2.0)), "char", f=80.0)
+    pat(box("Karashi", (0.02, 0.02, 0.008), (-0.1, 0.05, 0.11), rgb(226, 190, 40), bevel=0.004), "mottle")
+    _plant_finish("oden")
+
+
+def gyoza2():
+    rnd = _plant_start(100)
+    z = plate(0.17, GLAZE_WHITE)
+    for i in range(5):
+        x = -0.1 + i * 0.05
+        o = ball(f"Gyoza{i}", 0.045, (x, 0.0, z + 0.02), rgb(240, 228, 200), sc=(0.55, 1.15, 0.55))
+        o["vgrad"] = [*rgb(150, 92, 40), *rgb(240, 228, 200), z, z + 0.025]
+        o.rotation_euler = (0, 0, 0.15)
+        pat(o, "char", f=120.0, charc=(0.55, 0.32, 0.12))
+        for k_ in range(6):  # (the pleats along its top)
+            yy = -0.035 + k_ * 0.014
+            rod(f"Pleat{i}{k_}", (x - 0.004 + yy * 0.15, yy, z + 0.043), (x + 0.012 + yy * 0.15, yy + 0.006, z + 0.036), 0.003,
+                rgb(236, 224, 196))
+    pat(cyl("Tare", 0.03, 0.01, (0.12, 0.1, z + 0.005), rgb(70, 36, 20), verts=24), "mottle")
+    _plant_finish("gyoza")
+
+
+def okonomiyaki2():
+    rnd = _plant_start(101)
+    z = plate(0.17, GLAZE_WHITE)
+    pat(ball("Cake", 0.13, (0, 0, z + 0.02), rgb(196, 140, 70), sc=(1, 1, 0.22), bump=0.06), "char", f=40.0)
+    pat(ball("Sauce", 0.11, (0, 0, z + 0.035), rgb(80, 40, 20), sc=(1, 1, 0.1), bump=0.03), "mottle", amp=0.15, f=60.0)
+    for i in range(5):
+        rod(f"Mayo{i}", (-0.09, -0.08 + i * 0.04, z + 0.05), (0.09, -0.06 + i * 0.04 + 0.02, z + 0.05), 0.0035, rgb(250, 244, 220))
+    _flakes(rnd, 40, 0, 0, 0.08, z + 0.056)
+    _dots(rnd, 50, 0, 0, 0.1, z + 0.055, rgb(80, 130, 50), size=0.002)
+    _plant_finish("okonomiyaki")
+
+
+def takoyaki2():
+    rnd = _plant_start(102)
+    pat(box("Boat", (0.26, 0.15, 0.02), (0, 0, 0.01), rgb(210, 180, 130), bevel=0.004), "grain", axis="x")
+    for i in range(6):
+        x, y = -0.08 + (i % 3) * 0.08, -0.035 + (i // 3) * 0.07
+        pat(ball(f"Ball{i}", 0.034, (x, y, 0.05), rgb(198, 140, 70), bump=0.05, seed=i), "char", f=70.0)
+        pat(ball(f"Sauce{i}", 0.03, (x, y, 0.07), rgb(80, 40, 20), sc=(1, 1, 0.4)), "mottle", amp=0.15)
+    _flakes(rnd, 30, 0, 0, 0.1, 0.09)
+    _dots(rnd, 40, 0, 0, 0.11, 0.088, rgb(80, 130, 50), size=0.0018)
+    skewer((0.08, 0.035, 0.06), (0.16, 0.1, 0.16))
+    _plant_finish("takoyaki")
+
+
+def tempura2():
+    rnd = _plant_start(103)
+    z = plate(0.17, GLAZE_INDIGO)
+    pat(box("Paper", (0.2, 0.16, 0.002), (0, 0, z + 0.002), rgb(244, 240, 228), bevel=0.001, rot=(0, 0, 0.2)), "fibre")
+    for i in range(2):
+        pts = [Vector((-0.08 + 0.03 * t, -0.03 + i * 0.06, z + 0.03 + 0.03 * math.sin(t * 0.8))) for t in range(6)]
+        for s_ in range(5):
+            cp.stem(f"Shrimp{i}{s_}", tuple(pts[s_]), tuple(pts[s_ + 1]), 0.026 - s_ * 0.003, 0.024 - s_ * 0.003, rgb(226, 182, 96),
+                    verts=12, curve=False)
+            sh = cp.PARTS[-1][0]
+            pat(sh, "char", f=90.0, charc=(0.7, 0.48, 0.2))
+            bpy.context.view_layer.update()
+            grains(f"Batter{i}{s_}", surface_points(sh, 40, rnd, above=z + 0.03), 0.004, rgb(232, 196, 110), rnd, jitter=0.2)
+        leaf(f"Tail{i}", tuple(pts[-1]), 0.0, 0.5, 0.03, 0.025, rgb(214, 70, 50), bend=0.2)
+    kb = ball("Kabocha", 0.05, (0.08, 0.0, z + 0.03), rgb(222, 176, 90), sc=(1.1, 0.5, 0.7), bump=0.06)
+    bpy.context.view_layer.update()
+    grains("BatterK", surface_points(kb, 80, rnd, above=z + 0.03), 0.004, rgb(232, 196, 110), rnd, jitter=0.2)
+    _plant_finish("tempura")
+
+
+def tamagoyaki2():
+    _plant_start(104)
+    z = plate(0.16, GLAZE_CELADON)
+    for i in range(3):
+        o = box(f"Roll{i}", (0.045, 0.1, 0.055), (-0.05 + i * 0.05, 0, z + 0.03), rgb(248, 206, 80), bevel=0.012)
+        pat(o, "grain", axis="y")  # (the rolled layers show as fine lines)
+        for k_ in range(3):  # (a few browned spots)
+            pat(ball(f"Brown{i}{k_}", 0.008, (-0.05 + i * 0.05 + (k_ - 1) * 0.012, -0.02 + k_ * 0.02, z + 0.058), rgb(220, 160, 60),
+                     sc=(1, 1, 0.2)), "none")
+    leaf("Shiso", (0.0, 0.07, z), 1.6, 0.05, 0.09, 0.06, rgb(70, 130, 60), bend=0.1)
+    _plant_finish("tamagoyaki")
+
+
+def miso2():
+    rnd = _plant_start(108)
+    pat(lath("Tub", [(0.0, 0.0), (0.12, 0.0), (0.13, 0.13), (0.12, 0.13)], (0, 0, 0), WOODC, verts=48), "grain", axis="z")
+    for z in (0.03, 0.1):
+        cyl("Hoop", 0.128 + z * 0.06, 0.012, (0, 0, z), rgb(110, 90, 60), verts=40)
+    m_ = ball("Miso", 0.115, (0, 0, 0.125), rgb(176, 116, 54), sc=(1, 1, 0.22), bump=0.08)
+    pat(m_, "mottle", amp=0.15, f=50.0)
+    _dots(rnd, 40, 0, 0, 0.09, 0.146, rgb(206, 156, 90), size=0.004)  # (soybean bits)
+    rod("Paddle", (0.02, 0.0, 0.13), (0.1, 0.06, 0.28), 0.006, BAMBOO, wood=True)
+    _plant_finish("miso")
+
+
+def noodle_dough2():
+    rnd = _plant_start(112)
+    pat(box("Board", (0.34, 0.24, 0.02), (0, 0, 0.01), rgb(196, 160, 116), bevel=0.004), "grain", axis="x")
+    pat(ball("Dough", 0.08, (-0.03, 0, 0.05), rgb(244, 236, 214), sc=(1.1, 1, 0.5), bump=0.04), "pores", f=400.0)
+    pat(cyl("Pin", 0.018, 0.3, (0.08, 0.0, 0.04), rgb(184, 140, 90), rot=(math.pi / 2, 0, 0.4)), "grain", axis="y")
+    _dots(rnd, 90, 0, 0, 0.15, 0.021, rgb(252, 252, 248), size=0.0025)
+    _plant_finish("noodle_dough")
+
+
+def grilled_ayu2():
+    rnd = _plant_start(114)
+    plate(0.2, GLAZE_WHITE)
+    b = fish("Ayu", back=rgb(120, 96, 60), belly=rgb(214, 196, 160), fin=rgb(110, 80, 50), mark=rgb(196, 150, 70), z=0.07)
+    pat(b, "char", f=60.0, charc=(0.3, 0.18, 0.08))
+    skewer((-0.22, 0.0, 0.12), (0.22, 0.0, 0.0))
+    _dots(rnd, 60, -0.15, 0.0, 0.04, 0.09, rgb(250, 250, 250), size=0.002)  # (salt crusted on the tail)
+    _plant_finish("grilled_ayu")
+
+
+def tai_shioyaki2():
+    rnd = _plant_start(118)
+    plate(0.21, rgb(150, 178, 190))
+    b = fish("Tai", length=0.3, height=0.13, back=rgb(196, 90, 70), belly=rgb(236, 206, 180), fin=rgb(200, 110, 80), z=0.08, flat=0.035)
+    pat(b, "char", f=50.0, charc=(0.45, 0.22, 0.12))
+    bpy.context.view_layer.update()
+    grains("Salt", surface_points(b, 120, rnd, above=0.1), 0.0022, rgb(252, 252, 252), rnd, jitter=0.03)
+    leaf("Haran", (0.0, 0.1, 0.02), 0.0, 0.05, 0.25, 0.08, rgb(60, 120, 60), bend=0.1)
+    _plant_finish("tai_shioyaki")
+
+
+def _nigiri2(x, y, z, top, rnd, stripes=True):
+    sh = ball(f"Shari{x}", 0.04, (x, y, z + 0.02), RICE, sc=(1.3, 0.75, 0.55), bump=0.05)
+    _rice_on(sh, rnd, 140, size=0.0028)
+    n = box(f"Neta{x}", (0.11, 0.05, 0.012), (x, y, z + 0.045), top, bevel=0.006, rot=(0, 0.05, 0))
+    pat(n, "grain", axis="y") if stripes else pat(n, "speckle", f=400.0)
+
+
+def tai_nigiri2():
+    rnd = _plant_start(119)
+    z = tray(0.3, 0.16, rgb(186, 150, 100))
+    for i, x in enumerate((-0.06, 0.07)):
+        _nigiri2(x, 0.0, z, rgb(246, 214, 206), rnd)
+    pat(ball("Wasabi", 0.012, (0.13, 0.05, z + 0.01), rgb(130, 170, 70), bump=0.1), "mottle", amp=0.15)
+    _plant_finish("tai_nigiri")
+
+
+def ayu_zushi2():
+    rnd = _plant_start(120)
+    z = tray(0.3, 0.16, rgb(186, 150, 100))
+    for i, x in enumerate((-0.07, 0.0, 0.07)):
+        _nigiri2(x, 0.0, z, rgb(176, 166, 124), rnd, stripes=False)
+    leaf("Bamboo", (-0.14, 0.06, z), 0.0, 0.05, 0.28, 0.06, rgb(70, 130, 60), bend=0.1)
+    _plant_finish("ayu_zushi")
+
+
+def norimaki2():
+    rnd = _plant_start(121)
+    z = plate(0.16, GLAZE_INDIGO)
+    for i, (x, y) in enumerate(((-0.05, -0.03), (0.04, -0.03), (-0.005, 0.05), (0.08, 0.05))):
+        pat(cyl(f"Nori{i}", 0.035, 0.04, (x, y, z + 0.02), NORI, verts=36), "fibre")
+        cyl(f"Rice{i}", 0.03, 0.041, (x, y, z + 0.02), RICE, verts=36)
+        grains(f"Cut{i}", [Vector((x + math.cos(a) * d, y + math.sin(a) * d, z + 0.0415)) for a, d in
+                           [(rnd.uniform(0, 6.3), rnd.uniform(0.012, 0.028)) for _ in range(40)]], 0.0028, RICE, rnd)
+        cyl(f"Fill{i}", 0.01, 0.042, (x + 0.005, y, z + 0.02), rgb(240, 196, 70), verts=16)
+        cyl(f"Fill2{i}", 0.008, 0.042, (x - 0.008, y + 0.005, z + 0.02), rgb(80, 140, 60), verts=12)
+    _plant_finish("norimaki")
+
+
+ALL.update({"yaki_onigiri": yaki_onigiri2, "mochi": mochi2, "aburaage": aburaage2, "inari": inari2, "castella": castella2,
+            "senbei": senbei2, "taiyaki": taiyaki2, "ichigo_daifuku": ichigo_daifuku2, "kakigori": kakigori2, "oden": oden2,
+            "gyoza": gyoza2, "okonomiyaki": okonomiyaki2, "takoyaki": takoyaki2, "tempura": tempura2, "tamagoyaki": tamagoyaki2,
+            "miso": miso2, "noodle_dough": noodle_dough2, "grilled_ayu": grilled_ayu2, "tai_shioyaki": tai_shioyaki2,
+            "tai_nigiri": tai_nigiri2, "ayu_zushi": ayu_zushi2, "norimaki": norimaki2})
+
+
+def saw2():
+    _plant_start(67)
+    rod("Handle", (-0.2, 0.0, 0.04), (-0.08, 0.0, 0.1), 0.016, rgb(150, 104, 66), wood=True)
+    for k_ in range(3):  # (the handle's rattan wrap)
+        t = 0.2 + k_ * 0.3
+        a_ = Vector((-0.2, 0.0, 0.04)).lerp(Vector((-0.08, 0.0, 0.1)), t)
+        rod(f"Wrap{k_}", tuple(a_ + Vector((0, -0.018, 0))), tuple(a_ + Vector((0, 0.018, 0))), 0.004, rgb(120, 80, 50))
+    outline = [(0.0, 0.0), (0.3, -0.012), (0.3, 0.05), (0.0, 0.03)]
+    teeth = []
+    for t in range(24):  # (the teeth along its lower edge)
+        x = 0.012 * t
+        teeth += [(x, -0.0005 * t), (x + 0.006, -0.0005 * t - 0.008)]
+    blade("Blade", [(0.0, 0.03), (0.3, 0.05), (0.3, -0.012)] + list(reversed(teeth)), 0.003, rgb(186, 190, 194),
+          loc=(-0.08, 0.0, 0.1), rot=(0, 0.45, 0), bevel=0.0)
+    _plant_finish("saw")
+
+
+def pickaxe2():
+    _plant_start(68)
+    rod("Handle", (0.0, 0.0, 0.0), (0.0, 0.0, 0.34), 0.016, WOODC, wood=True)
+    head = [(-0.17, -0.005), (-0.1, 0.012), (-0.03, 0.022), (0.0, 0.026), (0.03, 0.022), (0.1, 0.012), (0.17, -0.005),
+            (0.1, -0.008), (0.03, -0.012), (0.0, -0.014), (-0.03, -0.012), (-0.1, -0.008)]
+    blade("Head", head, 0.03, rgb(80, 82, 86), loc=(0.0, 0.0, 0.33), rust=True, bevel=0.004)
+    pat(cyl("Collar", 0.022, 0.05, (0, 0, 0.33), rgb(70, 70, 72), verts=20), "metal")
+    _plant_finish("pickaxe")
+
+
+def sickle2():
+    _plant_start(160)
+    rod("Handle", (-0.04, 0.0, 0.0), (-0.04, 0.0, 0.2), 0.014, WOODC, wood=True)
+    pts_o, pts_i = [], []
+    for i in range(13):  # (a crescent: the back thick, the edge thin and bright)
+        a = math.pi - i * math.pi / 12 * 0.92
+        pts_o.append((0.04 + math.cos(a) * 0.1, 0.2 + math.sin(a) * 0.1))
+        pts_i.append((0.045 + math.cos(a) * 0.082, 0.2 + math.sin(a) * 0.075))
+    blade("Blade", pts_o + list(reversed(pts_i)), 0.004, rgb(176, 180, 186), bevel=0.0005)
+    pat(cyl("Ferrule", 0.017, 0.02, (-0.04, 0.0, 0.195), rgb(90, 88, 86), verts=16), "metal", rust=True)
+    _plant_finish("sickle")
+
+
+def build2():
+    rnd = _plant_start(151)
+    pat(box("Plank", (0.3, 0.12, 0.025), (0, 0, 0.012), rgb(196, 150, 100), bevel=0.004), "grain", axis="x")
+    rod("Handle", (-0.12, -0.04, 0.04), (0.08, 0.04, 0.075), 0.011, WOODC, wood=True)
+    pat(cyl("HammerHead", 0.022, 0.11, (0.1, 0.05, 0.08), rgb(70, 72, 76), verts=24, rot=(math.pi / 2, 0, -0.4)), "metal", rust=True)
+    for i in range(3):
+        pat(box(f"Nail{i}", (0.005, 0.005, 0.05), (-0.07 + i * 0.04, -0.025, 0.05), rgb(80, 78, 74), bevel=0.001), "metal", rust=True)
+        pat(cyl(f"NailHead{i}", 0.006, 0.003, (-0.07 + i * 0.04, -0.025, 0.076), rgb(90, 88, 84), verts=10), "metal")
+    _dots(rnd, 20, 0.05, -0.02, 0.06, 0.026, rgb(220, 180, 130), size=0.003)  # (wood shavings)
+    _plant_finish("build")
+
+
+def net2():
+    """An insect net: a bamboo pole with its nodes, a bent-cane hoop and a soft net bag woven of fine white thread."""
+    _plant_start(132)
+    rod("Pole", (-0.2, 0.0, 0.0), (0.01, 0.0, 0.2), 0.012, BAMBOO, wood=True)
+    for t in (0.3, 0.6):
+        pat(cyl(f"Node{t}", 0.014, 0.008, tuple(Vector((-0.2, 0, 0)).lerp(Vector((0.01, 0, 0.2)), t)), rgb(176, 150, 96),
+                verts=14, rot=(0, -0.8, 0)), "grain")
+    c = Vector((0.08, 0.0, 0.27))
+    hoop = [c + Vector((math.cos(t / 24 * math.tau) * 0.11, 0.0, math.sin(t / 24 * math.tau) * 0.11)) for t in range(25)]
+    for i in range(24):
+        rod(f"Rim{i}", tuple(hoop[i]), tuple(hoop[i + 1]), 0.0045, rgb(150, 110, 60))
+    thread = rgb(244, 244, 236)
+    depth = Vector((0.0, 0.14, -0.04))  # (the bag hangs back from the hoop)
+    for k_ in range(16):  # (the net's long threads from the hoop to the bag's end)
+        h = hoop[k_ * 24 // 16]
+        tip = c + depth + (h - c) * 0.25
+        mid = h.lerp(tip, 0.5) + depth * 0.15 + Vector((0, 0, -0.02))
+        rod(f"Warp{k_}", tuple(h), tuple(mid), 0.0012, thread)
+        rod(f"WarpB{k_}", tuple(mid), tuple(tip), 0.0012, thread)
+    for ring in range(1, 6):  # (the rings across them)
+        f = ring / 6.0
+        ring_pts = []
+        for k_ in range(17):
+            h = hoop[(k_ % 16) * 24 // 16]
+            tip = c + depth + (h - c) * 0.25
+            mid = h.lerp(tip, 0.5) + depth * 0.15 + Vector((0, 0, -0.02))
+            ring_pts.append(h.lerp(mid, f * 2) if f < 0.5 else mid.lerp(tip, (f - 0.5) * 2))
+        for k_ in range(16):
+            rod(f"Weft{ring}_{k_}", tuple(ring_pts[k_]), tuple(ring_pts[k_ + 1]), 0.0011, thread)
+    _plant_finish("net")
+
+
+def fish_trap2():
+    _plant_start(131)
+    for i in range(32):
+        a = i * math.tau / 32
+        rod(f"Strip{i}", (math.cos(a) * 0.13, math.sin(a) * 0.13, 0.02), (math.cos(a) * 0.03, math.sin(a) * 0.03, 0.36), 0.0035,
+            tuple(Vector(BAMBOO) * (0.9 + 0.1 * math.sin(i * 2.3))), wood=True)
+    for j, z in enumerate((0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32)):
+        r_ = 0.13 - (z - 0.02) * 0.29
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=0.0035, major_segments=40, minor_segments=5, location=(0, 0, z))
+        o = bpy.context.active_object
+        o.name = f"Hoop{j}"
+        o.data.materials.append(M())
+        pat(P(o, rgb(150, 120, 70)), "fibre")
+    rod("Cord", (0.03, 0.0, 0.36), (0.12, 0.0, 0.42), 0.003, rgb(196, 170, 120), curve=True)
+    _plant_finish("fish_trap")
+
+
+def land_deed2():
+    rnd = _plant_start(65)
+    pat(box("Paper", (0.28, 0.2, 0.003), (0.02, 0.0, 0.03), rgb(240, 230, 206), bevel=0.001, rot=(0.12, 0, 0)), "fibre")
+    pat(cyl("Roll", 0.028, 0.24, (-0.13, 0.0, 0.03), rgb(234, 222, 196), rot=(math.pi / 2, 0, 0)), "fibre")
+    for sy in (-1, 1):
+        cyl("Knob", 0.012, 0.03, (-0.13, sy * 0.13, 0.03), rgb(110, 70, 40), rot=(math.pi / 2, 0, 0))
+    for c_ in range(7):  # (ink columns, each made of brush strokes of their own lengths)
+        for k_ in range(6):
+            if rnd.random() < 0.2:
+                continue
+            box("Ink", (0.004, rnd.uniform(0.008, 0.016), 0.0008), (-0.07 + c_ * 0.025, -0.07 + k_ * 0.025, 0.033 + 0.0003 * k_),
+                rgb(40, 36, 34), bevel=0.0003, rot=(0.12, 0, rnd.uniform(-0.3, 0.3)))
+    pat(box("Seal", (0.038, 0.038, 0.001), (0.12, 0.05, 0.048), rgb(196, 40, 34), bevel=0.002, rot=(0.12, 0, 0)), "speckle", f=600.0,
+        dark=(0.95, 0.7, 0.6))
+    _plant_finish("land_deed")
+
+
+def lost_fan2():
+    rnd = _plant_start(141)
+    for i in range(11):
+        a = -1.0 + i * 0.2
+        o = box(f"Rib{i}", (0.01, 0.004, 0.2), (math.sin(a) * 0.1, 0.0, 0.03 + math.cos(a) * 0.1), rgb(150, 110, 70), bevel=0.001,
+                rot=(0, a, 0))
+        pat(o, "grain", axis="z")
+    verts, faces = [], []
+    for i in range(33):
+        a = -1.0 + i * 2.0 / 32
+        for r_ in (0.06, 0.21):
+            verts.append((math.sin(a) * r_, 0.004 + 0.003 * (i % 2), 0.03 + math.cos(a) * r_))  # (pleated)
+    for i in range(32):
+        faces.append([i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2])
+    me = bpy.data.meshes.new("Paper")
+    me.from_pydata(verts, [], faces)
+    o = bpy.data.objects.new("Paper", me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(M())
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.002
+    pat(P(o, rgb(236, 220, 196)), "fibre")
+    pat(ball("Sun", 0.03, (0.05, 0.009, 0.18), rgb(206, 50, 44), sc=(1, 0.05, 1)), "fibre")  # (a painted red sun)
+    for k_ in range(3):  # (and a few pine strokes)
+        box(f"Pine{k_}", (0.04, 0.001, 0.006), (-0.07 + k_ * 0.02, 0.009, 0.15 + k_ * 0.015), rgb(60, 90, 60), bevel=0.0005,
+            rot=(0, 0.3 * k_, 0))
+    pat(box("Pivot", (0.02, 0.012, 0.02), (0, 0, 0.03), rgb(60, 50, 40), bevel=0.004), "metal")
+    _plant_finish("lost_fan")
+
+
+def lost_scarf2():
+    _plant_start(148)
+    for i in range(3):
+        o = box(f"Fold{i}", (0.28, 0.12, 0.02), (0.0, -0.03 + i * 0.03, 0.012 + i * 0.016), rgb(150, 190, 220), bevel=0.008,
+                rot=(0, 0, 0.1 * i))
+        pat(o, "fibre", weave=True)
+        for w in range(4):  # (its wave pattern, printed in indigo)
+            pat(box(f"Wave{i}{w}", (0.03, 0.03, 0.001), (-0.1 + w * 0.06, -0.03 + i * 0.03, 0.023 + i * 0.016), rgb(50, 80, 140),
+                    bevel=0.012, rot=(0, 0, 0.1 * i)), "fibre")
+    _plant_finish("lost_scarf")
+
+
+def book2():
+    _plant_start(152)
+    pat(box("Cover", (0.22, 0.28, 0.04), (0, 0, 0.02), rgb(70, 60, 110), bevel=0.006), "fibre", weave=True)
+    pat(box("Pages", (0.21, 0.27, 0.03), (0.004, 0, 0.02), rgb(240, 232, 214), bevel=0.003), "grain", axis="y")
+    for i in range(4):  # (the stab binding: thread through four holes)
+        pat(box(f"Bind{i}", (0.03, 0.004, 0.044), (-0.095, -0.09 + i * 0.06, 0.02), rgb(236, 220, 160), bevel=0.001), "fibre")
+        cyl(f"Hole{i}", 0.003, 0.045, (-0.085, -0.09 + i * 0.06, 0.02), rgb(30, 26, 24), verts=8)
+    pat(box("Title", (0.04, 0.16, 0.002), (0.06, 0, 0.042), rgb(240, 232, 214), bevel=0.001), "fibre")
+    for k_ in range(5):
+        box(f"Kanji{k_}", (0.012, 0.016, 0.0008), (0.06, -0.06 + k_ * 0.03, 0.0435), rgb(40, 36, 34), bevel=0.0003)
+    _plant_finish("book")
+
+
+def settings2():
+    _plant_start(155)
+    pat(cyl("Wheel", 0.11, 0.035, (0, 0, 0.12), WOODC, verts=48, rot=(math.pi / 2, 0, 0)), "grain", axis="x")
+    for i in range(12):
+        a = i * math.tau / 12
+        pat(box(f"Cog{i}", (0.035, 0.035, 0.03), (math.cos(a) * 0.125, 0, 0.12 + math.sin(a) * 0.125), rgb(150, 110, 70), bevel=0.006,
+                rot=(0, -a, 0)), "grain", axis="z")
+    for i in range(6):  # (spokes cut through the wheel show darker)
+        a = i * math.tau / 6
+        box(f"Spoke{i}", (0.07, 0.038, 0.014), (math.cos(a) * 0.05, 0, 0.12 + math.sin(a) * 0.05), rgb(130, 92, 58), bevel=0.003,
+            rot=(0, -a, 0))
+    pat(cyl("Axle", 0.02, 0.06, (0, 0, 0.12), rgb(80, 70, 60), verts=20, rot=(math.pi / 2, 0, 0)), "metal", rust=True)
+    _plant_finish("settings")
+
+
+def person2():
+    _plant_start(156)
+    pat(lath("Body", [(0.0, 0.0), (0.06, 0.0), (0.062, 0.02), (0.05, 0.16), (0.04, 0.18), (0.0, 0.18)], (0, 0, 0), rgb(196, 60, 50),
+             verts=40), "grain", axis="z")
+    pat(ball("Head", 0.055, (0, 0, 0.23), rgb(240, 222, 196)), "grain", axis="z")
+    pat(ball("Hair", 0.057, (0, 0.006, 0.245), rgb(36, 30, 28), sc=(1, 1, 0.75)), "fibre")
+    for i in range(5):  # (painted chrysanthemums on the kimono)
+        x, z = (i % 2 - 0.5) * 0.05, 0.04 + i * 0.03
+        for p_ in range(6):
+            a = p_ * math.tau / 6
+            ball(f"Petal{i}{p_}", 0.006, (x + math.cos(a) * 0.008, -0.056, z + math.sin(a) * 0.008), rgb(244, 206, 90), sc=(1, 0.3, 1))
+        ball(f"Centre{i}", 0.004, (x, -0.058, z), rgb(200, 80, 40), sc=(1, 0.3, 1))
+    for side in (-1, 1):
+        ball(f"Eye{side}", 0.005, (side * 0.018, -0.052, 0.235), rgb(30, 26, 24), sc=(1.4, 0.4, 0.5))
+    ball("Mouth", 0.004, (0, -0.054, 0.21), rgb(200, 60, 60), sc=(1, 0.4, 0.6))
+    _plant_finish("person")
+
+
+def goals2():
+    rnd = _plant_start(153)
+    pat(cyl("Roll", 0.025, 0.26, (0, 0.0, 0.03), rgb(240, 228, 200), rot=(0, math.pi / 2, 0)), "fibre")
+    pat(box("Sheet", (0.24, 0.16, 0.003), (0, -0.09, 0.006), rgb(244, 236, 214), bevel=0.001), "fibre")
+    for i in range(4):
+        pat(box(f"Tick{i}", (0.018, 0.018, 0.002), (-0.08, -0.03 - i * 0.033, 0.009), rgb(196, 40, 34), bevel=0.003), "speckle")
+        for w in range(4):
+            box(f"Word{i}{w}", (rnd.uniform(0.012, 0.025), 0.005, 0.001), (-0.04 + w * 0.032, -0.03 - i * 0.033, 0.009), rgb(50, 44, 40),
+                bevel=0.0004)
+    for sy in (-1, 1):
+        cyl("Knob", 0.01, 0.02, (sy * 0.14, 0.0, 0.03), rgb(110, 70, 40), rot=(0, math.pi / 2, 0))
+    _plant_finish("goals")
+
+
+ALL.update({"saw": saw2, "pickaxe": pickaxe2, "sickle": sickle2, "build": build2, "net": net2, "fish_trap": fish_trap2,
+            "land_deed": land_deed2, "lost_fan": lost_fan2, "lost_scarf": lost_scarf2, "book": book2, "settings": settings2,
+            "person": person2, "goals": goals2})
+
+
+def _wrinkled(name, r, loc, c, seed, sc=(1, 1, 1), amt=0.18):
+    o = ball(name, r, loc, c, sc=sc, bump=amt, seed=seed)
+    return pat(o, "wrinkle", f=90.0 / max(r, 0.02) * 0.05, seed=seed)
+
+
+def cucumber2():
+    """Two fresh cucumbers: long, a little curved, dark green with pale stripes, covered in small prickly bumps, the
+    dried flower at the tip, a young leaf and a curled tendril."""
+    rnd = _plant_start(46)
+    for i, (x, y, yaw) in enumerate(((-0.02, -0.03, 0.15), (0.03, 0.04, -0.2))):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=1.0)
+        for v in bm.verts:
+            t = (v.co.x + 1) / 2
+            g = 0.034 * (0.75 + 0.25 * math.sin(math.pi * t)) * (0.9 if t > 0.85 else 1.0)
+            v.co = Vector((v.co.x * 0.17, v.co.y * g, v.co.z * g + 0.04 + 0.03 * (v.co.x ** 2)))
+        me = bpy.data.meshes.new("Cucumber")
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(f"Cucumber{i}", me)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (x, y, 0.0)
+        o.rotation_euler = (0, 0, yaw)
+        for f in me.polygons:
+            f.use_smooth = True
+        me.materials.append(M())
+        P(o, rgb(46, 96, 44))
+        pat(o, "stripes", n=10.0, dark=rgb(30, 70, 32), cx=x, cy=y)
+        bpy.context.view_layer.update()
+        grains(f"Prickles{i}", surface_points(o, 160, rnd, above=0.045), 0.0018, rgb(120, 160, 90), rnd, jitter=0.1)
+        d = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+        tip = Vector((x, y, 0.07)) + d * 0.17
+        ball(f"Flower{i}", 0.01, tuple(tip), rgb(222, 200, 90), bump=0.3)
+        rod(f"Stem{i}", tuple(Vector((x, y, 0.07)) - d * 0.17), tuple(Vector((x, y, 0.08)) - d * 0.2), 0.005, rgb(100, 130, 70))
+    leaf("Leaf", (-0.15, 0.06, 0.03), 2.6, 0.2, 0.16, 0.14, rgb(70, 124, 58), bend=0.3)
+    pts = [Vector((-0.15 + 0.02 * math.cos(t * 0.9), 0.08 + 0.02 * math.sin(t * 0.9), 0.05 + t * 0.006)) for t in range(12)]
+    for k_ in range(11):
+        rod(f"Tendril{k_}", tuple(pts[k_]), tuple(pts[k_ + 1]), 0.0015, rgb(120, 160, 80))
+    _plant_finish("cucumber")
+
+
+def watermelon2():
+    rnd = _plant_start(170)
+    o = ball("Melon", 0.12, (0, 0, 0.11), rgb(70, 140, 70), sc=(1.12, 1.0, 0.92), bump=0.02)
+    pat(o, "stripes", n=11.0, dark=rgb(22, 60, 30), cx=0.0, cy=0.0)
+    o.rotation_euler = (math.pi / 2, 0, 0.3)
+    pat(ball("Spot", 0.05, (0.02, 0.0, 0.012), rgb(220, 210, 130), sc=(1.2, 1.0, 0.15)), "mottle", amp=0.15)  # (where it lay)
+    rod("Stalk", (0.0, -0.12, 0.13), (0.02, -0.16, 0.16), 0.006, rgb(110, 120, 60), curve=True)
+    pts = [Vector((0.02 + 0.015 * math.cos(t * 1.1), -0.16 - t * 0.004, 0.17 + 0.015 * math.sin(t * 1.1))) for t in range(10)]
+    for k_ in range(9):
+        rod(f"Tendril{k_}", tuple(pts[k_]), tuple(pts[k_ + 1]), 0.0015, rgb(120, 160, 80))
+    leaf("Leaf", (0.02, -0.16, 0.16), 4.0, 0.3, 0.12, 0.1, rgb(70, 124, 58), bend=0.3)
+    _plant_finish("watermelon")
+
+
+def bamboo_shoot2():
+    """A dug bamboo shoot: a curved cone wrapped in overlapping brown sheaths, each with fine dark hairs and a pale edge,
+    the tips green-yellow, the cut base cream with its rings."""
+    rnd = _plant_start(171)
+    for i in range(9):
+        t = i / 9.0
+        r0, h = 0.09 * (1.0 - t * 0.75), 0.36 * (1.0 - t * 0.55)
+        z0 = t * 0.12
+        prof = [(r0, 0.0), (r0 * 0.92, h * 0.4), (r0 * 0.55, h * 0.8), (0.004, h)]
+        o = lath(f"Sheath{i}", prof, (0.006 * i, 0.0, z0), tuple(Vector(rgb(150, 100, 60)).lerp(Vector(rgb(196, 170, 96)), t)), verts=40)
+        o.rotation_euler = (0, 0.06 * i, i * 1.3)
+        pat(o, "speckle", f=420.0, dark=(0.25, 0.16, 0.1), seed=i)
+    pat(cyl("Base", 0.088, 0.02, (0, 0, 0.0), rgb(236, 222, 180), verts=48), "ridges", hinge=(0, 0, 0), f=260.0)
+    for k_ in range(14):
+        a = rnd.uniform(0, math.tau)
+        rod(f"Root{k_}", (math.cos(a) * 0.07, math.sin(a) * 0.07, 0.01), (math.cos(a) * 0.1, math.sin(a) * 0.1, -0.005), 0.0025,
+            rgb(170, 110, 140))
+    _plant_finish("bamboo_shoot")
+
+
+def matsutake2():
+    """Matsutake: two thick firm stems, pale with brown fibrous scales, the caps still half closed, brown with darker
+    fibres, a few pine needles."""
+    rnd = _plant_start(172)
+    for i, (x, h, tilt) in enumerate(((-0.04, 0.24, 0.1), (0.05, 0.18, -0.15))):
+        st_ = lath(f"Stem{i}", [(0.0, 0.0), (0.03, 0.0), (0.034, h * 0.3), (0.028, h * 0.9), (0.0, h * 0.92)], (x, 0.0, 0.0),
+                   rgb(232, 220, 196), verts=36)
+        st_.rotation_euler = (0, tilt, 0)
+        pat(st_, "speckle", f=200.0, dark=rgb(150, 110, 70), seed=i)
+        cap = ball(f"Cap{i}", 0.05, (x + math.sin(tilt) * h, 0.0, h * 0.95), rgb(130, 86, 52), sc=(1.0, 1.0, 0.7), bump=0.04)
+        pat(cap, "fibre", seed=i)
+    for k_ in range(14):
+        a = rnd.uniform(0, math.tau)
+        x0, y0 = rnd.uniform(-0.12, 0.12), rnd.uniform(-0.1, 0.06)
+        rod(f"Needle{k_}", (x0, y0, 0.003), (x0 + math.cos(a) * 0.09, y0 + math.sin(a) * 0.09, 0.004), 0.0012, rgb(170, 120, 70))
+    _plant_finish("matsutake")
+
+
+def fertilizer2():
+    rnd = _plant_start(39)
+    o = ball("Sack", 0.15, (0, 0, 0.15), rgb(196, 168, 118), sc=(1.15, 0.95, 1.0), bump=0.08)
+    pat(o, "fibre", weave=True)
+    neck = ball("SackNeck", 0.08, (0, 0, 0.29), rgb(190, 160, 110), sc=(1.0, 0.9, 0.6), bump=0.12)
+    pat(neck, "fibre", weave=True)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.075, minor_radius=0.008, major_segments=32, minor_segments=6, location=(0, 0, 0.27))
+    t = bpy.context.active_object
+    t.name = "Rope"
+    t.data.materials.append(M())
+    pat(P(t, rgb(170, 140, 90)), "fibre")
+    pat(ball("Compost", 0.065, (0, 0, 0.33), rgb(70, 52, 36), sc=(1, 1, 0.45), bump=0.2), "mottle", amp=0.2, f=80.0)
+    _dots(rnd, 30, 0, 0, 0.055, 0.35, rgb(96, 72, 48), size=0.005)
+    for k_ in range(6):  # (a seam stitched down its side)
+        box(f"Stitch{k_}", (0.012, 0.003, 0.004), (0.17, 0.0, 0.06 + k_ * 0.035), rgb(120, 96, 60), bevel=0.001, rot=(0, 0, 1.3))
+    _plant_finish("fertilizer")
+
+
+def kokorozuke2():
+    _plant_start(136)
+    pat(cyl("Coin", 0.06, 0.016, (0.0, 0.0, 0.3), rgb(214, 170, 74), verts=40, rot=(math.pi / 2, 0, 0)), "metal",
+        patina=(0.5, 0.45, 0.2))
+    pat(box("Envelope", (0.2, 0.025, 0.3), (0, 0, 0.15), rgb(246, 238, 220), bevel=0.006), "fibre")
+    pat(box("Flap", (0.2, 0.027, 0.06), (0, -0.001, 0.27), rgb(236, 226, 204), bevel=0.004), "fibre")
+    for k_, (c, z) in enumerate(((rgb(214, 40, 40), 0.145), (rgb(250, 248, 244), 0.13), (rgb(214, 40, 40), 0.115))):
+        pat(box(f"Cord{k_}", (0.205, 0.03, 0.009), (0, 0, z), c, bevel=0.003), "fibre")
+    for side in (-1, 1):  # (awaji knot: two loops each side and the tails)
+        for k_ in range(2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.018 - k_ * 0.005, minor_radius=0.003, major_segments=20, minor_segments=5,
+                                             location=(side * (0.022 + k_ * 0.006), -0.018, 0.13), rotation=(math.pi / 2, 0, 0))
+            t = bpy.context.active_object
+            t.data.materials.append(M())
+            P(t, rgb(214, 40, 40) if k_ == 0 else rgb(250, 248, 244))
+        rod(f"Tail{side}", (side * 0.01, -0.018, 0.12), (side * 0.03, -0.018, 0.08), 0.003, rgb(214, 40, 40))
+    for k_ in range(3):
+        box(f"Kanji{k_}", (0.016, 0.0008, 0.016), (0, -0.0135, 0.21 - k_ * 0.025), rgb(40, 36, 34), bevel=0.0003)
+    _plant_finish("kokorozuke")
+
+
+def kitsunebi2():
+    _plant_start(137)
+    outer = lath("Flame", [(0.0, 0.0), (0.06, 0.015), (0.085, 0.06), (0.075, 0.12), (0.05, 0.19), (0.025, 0.26), (0.0, 0.32)], (0, 0, 0),
+                 rgb(140, 200, 250), verts=40)
+    for v in outer.data.vertices:
+        v.co.x += 0.05 * (v.co.z / 0.32) ** 2 + 0.01 * math.sin(v.co.z * 40 + v.co.y * 20)
+    pat(outer, "flame", h=0.32)
+    for k_ in range(3):  # (little licks of flame round it)
+        a = k_ * 2.1
+        l_ = lath(f"Lick{k_}", [(0.0, 0.0), (0.02, 0.01), (0.015, 0.05), (0.0, 0.09)], (math.cos(a) * 0.07, math.sin(a) * 0.07, 0.08 + k_ * 0.03),
+                  rgb(140, 200, 250), verts=16)
+        pat(l_, "flame", h=0.4)
+    for k_ in range(6):  # (sparks)
+        a = k_ * 1.05
+        pat(ball(f"Spark{k_}", 0.006, (math.cos(a) * 0.12, math.sin(a) * 0.1, 0.2 + 0.03 * k_), rgb(200, 230, 255)), "none")
+    _plant_finish("kitsunebi")
+
+
+def heart2():
+    _plant_start(157)
+    pts = []
+    for i in range(64):
+        t = i / 64 * math.tau
+        x = 16 * math.sin(t) ** 3
+        z = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((x * 0.009, z * 0.009))
+    o = blade("Heart", pts, 0.05, rgb(206, 52, 62), loc=(0, 0, 0.17), kind="glaze", bevel=0.015)
+    o.modifiers[-1].segments = 5
+    for k_ in range(3):  # (a painted gold plum blossom on it: a lacquered ema-like heart)
+        x, z = -0.04 + k_ * 0.04, 0.17 + (k_ % 2) * 0.03
+        for p_ in range(5):
+            a = p_ * math.tau / 5
+            ball(f"Petal{k_}{p_}", 0.007, (x + math.cos(a) * 0.009, -0.027, z + math.sin(a) * 0.009), rgb(240, 200, 90), sc=(1, 0.3, 1))
+    _plant_finish("heart")
+
+
+def star2():
+    _plant_start(158)
+    pts = []
+    for i in range(10):
+        a = math.pi / 2 + i * math.pi / 5
+        r_ = 0.15 if i % 2 == 0 else 0.065
+        pts.append((math.cos(a) * r_, math.sin(a) * r_))
+    blade("Star", pts, 0.04, rgb(236, 186, 60), loc=(0, 0, 0.16), kind="metal", patina=(0.7, 0.5, 0.2), bevel=0.012)
+    _plant_finish("star")
+
+
+def lost_bell2():
+    rnd = _plant_start(147)
+    b = ball("Bell", 0.08, (0, 0, 0.09), rgb(214, 170, 64), bump=0.01)
+    pat(b, "metal", patina=(0.45, 0.4, 0.2))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.08, minor_radius=0.004, major_segments=40, minor_segments=5, location=(0, 0, 0.09))
+    t = bpy.context.active_object
+    t.data.materials.append(M())
+    pat(P(t, rgb(180, 140, 50)), "metal")
+    cyl("Loop", 0.015, 0.02, (0, 0, 0.175), rgb(180, 140, 50), verts=16, rot=(math.pi / 2, 0, 0))
+    for k_ in range(3):  # (the braided red cord)
+        rod(f"Cord{k_}", (0.003 * k_, 0, 0.18), (0.01 * k_, 0.0, 0.26), 0.004, rgb(200, 40, 40), curve=True)
+    _plant_finish("lost_bell")
+
+
+def lost_charm2():
+    _plant_start(144)
+    pat(box("Omamori", (0.12, 0.03, 0.18), (0, 0, 0.1), rgb(196, 44, 44), bevel=0.012), "fibre", weave=True)
+    for k_ in range(6):  # (gold brocade: a woven pattern of small flowers)
+        for j in range(3):
+            ball(f"Brocade{k_}{j}", 0.005, (-0.04 + j * 0.04, -0.016, 0.04 + k_ * 0.025), rgb(236, 196, 90), sc=(1, 0.3, 1))
+    pat(box("Band", (0.08, 0.034, 0.05), (0, 0, 0.13), rgb(244, 236, 214), bevel=0.004), "fibre")
+    for k_ in range(3):
+        box(f"Kanji{k_}", (0.014, 0.001, 0.01), (0, -0.0175, 0.145 - k_ * 0.015), rgb(40, 36, 34), bevel=0.0003)
+    for k_ in range(2):
+        rod(f"Cord{k_}", (k_ * 0.006 - 0.003, 0.0, 0.19), (k_ * 0.01 - 0.005, 0.0, 0.25), 0.003, rgb(236, 200, 90), curve=True)
+    _plant_finish("lost_charm")
+
+
+def lost_pipe2():
+    _plant_start(146)
+    rod("Stem", (-0.16, 0.0, 0.03), (0.14, 0.0, 0.03), 0.009, rgb(110, 80, 56), wood=True)
+    pat(cyl("Mouth", 0.011, 0.07, (-0.19, 0.0, 0.03), rgb(196, 160, 80), rot=(0, math.pi / 2, 0), r2=0.008), "metal",
+        patina=(0.4, 0.35, 0.2))
+    pat(cyl("Neck", 0.012, 0.05, (0.16, 0.0, 0.03), rgb(196, 160, 80), rot=(0, math.pi / 2, 0)), "metal", patina=(0.4, 0.35, 0.2))
+    pat(lath("BowlPipe", [(0.0, 0.0), (0.012, 0.0), (0.018, 0.03), (0.016, 0.03), (0.0, 0.025)], (0.19, 0.0, 0.03), rgb(196, 160, 80),
+             verts=24), "metal", patina=(0.4, 0.35, 0.2))
+    for k_ in range(4):  # (bamboo nodes on the stem)
+        cyl(f"Node{k_}", 0.0105, 0.006, (-0.1 + k_ * 0.07, 0.0, 0.03), rgb(90, 64, 44), verts=16, rot=(0, math.pi / 2, 0))
+    _plant_finish("lost_pipe")
+
+
+def lost_letter2():
+    rnd = _plant_start(145)
+    pat(box("Envelope", (0.26, 0.16, 0.008), (0, 0, 0.008), rgb(240, 232, 214), bevel=0.003, rot=(0, 0, 0.1)), "fibre")
+    pat(box("Paper", (0.22, 0.13, 0.002), (0.03, 0.04, 0.02), rgb(246, 240, 226), bevel=0.001, rot=(0.15, 0, 0.25)), "fibre")
+    for c_ in range(6):
+        for k_ in range(4):
+            if rnd.random() < 0.2:
+                continue
+            box("Ink", (0.004, rnd.uniform(0.008, 0.016), 0.0008), (-0.03 + c_ * 0.022, 0.02 + k_ * 0.022, 0.024 + 0.003 * k_), rgb(40, 36, 34),
+                bevel=0.0003, rot=(0.15, 0, 0.25 + rnd.uniform(-0.2, 0.2)))
+    pat(ball("Seal", 0.02, (-0.07, -0.03, 0.014), rgb(180, 40, 40), sc=(1, 1, 0.25), bump=0.1), "mottle", amp=0.15)
+    _plant_finish("lost_letter")
+
+
+def milk2():
+    _plant_start(89)
+    pat(lath("Bottle", [(0.0, 0.0), (0.05, 0.0), (0.055, 0.02), (0.055, 0.15), (0.04, 0.2), (0.032, 0.24), (0.034, 0.25), (0.0, 0.25)],
+             (0, 0, 0), rgb(248, 246, 238), verts=48), "glaze", rim=0.25, rimc=(0.86, 0.9, 0.92))
+    pat(cyl("Cap", 0.036, 0.012, (0, 0, 0.255), rgb(232, 220, 196), verts=32), "fibre")
+    pat(cyl("CapTop", 0.03, 0.002, (0, 0, 0.262), rgb(60, 110, 170), verts=32), "fibre")
+    pat(box("Label", (0.06, 0.004, 0.06), (0, -0.054, 0.09), rgb(66, 110, 170), bevel=0.002), "fibre")
+    pat(ball("Cow", 0.012, (0, -0.057, 0.095), rgb(250, 250, 250), sc=(1.4, 0.3, 1)), "speckle", f=200.0, dark=(0.1, 0.1, 0.1))
+    _plant_finish("milk")
+
+
+def soy_sauce2():
+    _plant_start(109)
+    o = lath("Bottle", [(0.0, 0.0), (0.06, 0.0), (0.065, 0.16), (0.03, 0.2), (0.02, 0.24), (0.0, 0.25)], (0, 0, 0), rgb(60, 30, 20), verts=48)
+    pat(o, "glaze", rim=0.25, rimc=(0.4, 0.22, 0.14))
+    pat(box("Label", (0.07, 0.004, 0.09), (0, -0.064, 0.09), rgb(240, 228, 200), bevel=0.002), "fibre")
+    for k_ in range(3):
+        box(f"Kanji{k_}", (0.02, 0.001, 0.016), (0, -0.0665, 0.115 - k_ * 0.025), rgb(170, 40, 34), bevel=0.0003)
+    pat(cyl("Cork", 0.022, 0.025, (0, 0, 0.26), rgb(196, 160, 110), verts=24), "speckle", f=500.0, dark=(0.5, 0.38, 0.24))
+    rod("Twine", (-0.02, -0.02, 0.24), (0.02, 0.02, 0.24), 0.003, rgb(220, 200, 150))
+    _plant_finish("soy_sauce")
+
+
+def seed_bag2():
+    rnd = _plant_start(135)
+    pat(box("Bag", (0.16, 0.06, 0.22), (0, 0, 0.11), rgb(230, 214, 178), bevel=0.012), "fibre")
+    pat(box("Fold", (0.165, 0.065, 0.03), (0, 0, 0.215), rgb(206, 186, 146), bevel=0.01), "fibre")
+    pat(box("Label", (0.11, 0.004, 0.12), (0, -0.032, 0.11), rgb(246, 240, 226), bevel=0.003), "fibre")
+    rod("Sprout", (0, -0.036, 0.07), (0, -0.036, 0.13), 0.003, rgb(80, 140, 60))
+    for sx in (-1, 1):
+        leaf(f"SproutLeaf{sx}", (0, -0.04, 0.13), sx * 1.57, 0.3, 0.035, 0.022, rgb(80, 140, 60), bend=0.2)
+    pat(ball("Soil", 0.03, (0, -0.036, 0.065), rgb(120, 86, 60), sc=(1.4, 0.2, 0.5)), "mottle", amp=0.2)
+    pts = [Vector((rnd.uniform(-0.12, 0.12), rnd.uniform(-0.12, -0.04), 0.004)) for _ in range(20)]
+    grains("Seeds", pts, 0.005, rgb(140, 100, 60), rnd, jitter=0.25)
+    _plant_finish("seed_bag")
+
+
+def shijimi2():
+    rnd = _plant_start(55)
+    for i in range(11):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.08)
+        zz = 0.02 + (0.025 if i > 6 else 0)
+        c = (math.cos(a) * d, math.sin(a) * d, zz)
+        o = ball(f"Shell{i}", 0.032 * rnd.uniform(0.85, 1.1), c, rgb(70, 62, 40), sc=(1.0, 0.45, 0.85), bump=0.02, seed=i)
+        o.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.3, 0.3), rnd.uniform(0, math.tau))
+        o["vgrad"] = [*rgb(40, 36, 26), *rgb(170, 150, 84), zz - 0.02, zz + 0.03]
+        pat(o, "ridges", hinge=(c[0], c[1], zz + 0.027), f=520.0, seed=i)
+    _plant_finish("shijimi")
+
+
+def umeboshi2():
+    rnd = _plant_start(107)
+    z = bowl(0.09, 0.05, GLAZE_WHITE, GLAZE_WHITE)
+    for i in range(5):
+        a = i * math.tau / 5
+        _wrinkled(f"Ume{i}", 0.026, (math.cos(a) * 0.035, math.sin(a) * 0.035, z + 0.01), rgb(186, 36, 44), seed=i)
+    leaf("Shiso", (-0.06, 0.0, z), 0.4, 0.1, 0.08, 0.06, rgb(120, 40, 70), bend=0.2)
+    _dots(rnd, 20, 0, 0, 0.07, z + 0.03, rgb(250, 250, 250), size=0.0018)  # (salt crystals)
+    _plant_finish("umeboshi")
+
+
+def kunsei_tamago2():
+    rnd = _plant_start(105)
+    z = plate(0.15, GLAZE_BROWN)
+    for i, x in enumerate((-0.05, 0.05)):
+        o = ball(f"Egg{i}", 0.045, (x, 0, z + 0.03), rgb(170, 110, 50), sc=(1.0, 1.0, 0.7))
+        pat(o, "mottle", amp=0.18, f=40.0)
+        pat(ball(f"White{i}", 0.04, (x, 0, z + 0.05), rgb(236, 214, 170), sc=(1, 1, 0.2)), "pores", f=400.0)
+        pat(ball(f"Yolk{i}", 0.022, (x, 0, z + 0.058), rgb(236, 150, 40), sc=(1, 1, 0.35)), "mottle", amp=0.12)
+    _plant_finish("kunsei_tamago")
+
+
+def iburigakko2():
+    rnd = _plant_start(106)
+    z = plate(0.15, LACQUER_BLACK)
+    for i in range(6):
+        o = cyl(f"Slice{i}", 0.035, 0.012, (-0.09 + i * 0.036, 0.0, z + 0.025), rgb(214, 170, 96), verts=32, rot=(0, 1.2, 0))
+        pat(o, "ridges", hinge=(-0.09 + i * 0.036, 0.0, z + 0.025), f=400.0, seed=i)
+    _wrinkled("Whole", 0.03, (0.0, 0.06, z + 0.02), rgb(150, 96, 44), seed=7, sc=(4.0, 1.0, 1.0), amt=0.08)
+    _plant_finish("iburigakko")
+
+
+def purin2():
+    _plant_start(90)
+    z = plate(0.15, GLAZE_WHITE)
+    pat(lath("Purin", [(0.0, 0.0), (0.07, 0.0), (0.06, 0.06), (0.05, 0.085), (0.0, 0.088)], (0, 0, z), rgb(246, 214, 120), verts=48),
+        "pores", f=600.0)
+    pat(lath("Caramel", [(0.0, 0.0), (0.052, 0.0), (0.048, 0.008), (0.0, 0.012)], (0, 0, z + 0.082), rgb(140, 74, 24), verts=48),
+        "glaze")
+    for k_ in range(5):  # (caramel running down its sides)
+        a = k_ * 1.25
+        rod(f"Drip{k_}", (math.cos(a) * 0.05, math.sin(a) * 0.05, z + 0.084), (math.cos(a) * 0.058, math.sin(a) * 0.058, z + 0.05),
+            0.004, rgb(150, 80, 28))
+    pat(ball("Pool", 0.09, (0, 0, z + 0.002), rgb(160, 90, 30), sc=(1, 1, 0.04)), "glaze")
+    _plant_finish("purin")
+
+
+def anko2():
+    rnd = _plant_start(110)
+    z = bowl(0.12, 0.07, GLAZE_WHITE, GLAZE_WHITE)
+    pat(ball("Anko", 0.1, (0, 0, z - 0.01), rgb(96, 36, 34), sc=(1, 1, 0.35), bump=0.08), "mottle", amp=0.15, f=60.0)
+    pts = [Vector((math.cos(a) * d, math.sin(a) * d, z + 0.022)) for a, d in
+           [(rnd.uniform(0, 6.3), rnd.uniform(0, 0.08)) for _ in range(40)]]
+    grains("Beans", pts, 0.008, rgb(110, 40, 40), rnd, jitter=0.2)
+    _plant_finish("anko")
+
+
+def tako2():
+    rnd = _plant_start(54)
+    pat(ball("Head", 0.07, (0, 0.02, 0.13), rgb(176, 70, 60), sc=(1.0, 1.1, 1.25), bump=0.04), "speckle", f=260.0, dark=(0.45, 0.16, 0.12))
+    for i in range(8):
+        a = i * math.tau / 8
+        pts = [Vector((math.cos(a) * 0.03, math.sin(a) * 0.03, 0.07))]
+        for s_ in range(1, 9):
+            r_ = 0.03 + s_ * 0.02
+            pts.append(Vector((math.cos(a + s_ * 0.2) * r_, math.sin(a + s_ * 0.2) * r_, 0.06 - s_ * 0.006 + (0.02 if s_ >= 7 else 0))))
+        for s_ in range(8):
+            w = 0.018 * (1.0 - s_ / 9.0)
+            cp.stem(f"Arm{i}_{s_}", tuple(pts[s_]), tuple(pts[s_ + 1]), w, w * 0.88, rgb(186, 82, 70), verts=10, curve=False)
+            pat(cp.PARTS[-1][0], "speckle", f=300.0, dark=(0.5, 0.18, 0.14), seed=s_)
+            for k_ in (0.3, 0.7):  # (two rows of suckers under each arm)
+                c = pts[s_].lerp(pts[s_ + 1], k_)
+                pat(ball(f"Sucker{i}_{s_}_{k_}", w * 0.38, tuple(c - Vector((0, 0, w * 0.75))), rgb(240, 206, 192), segs=10), "none")
+    for side in (-1, 1):
+        ball(f"EyeRidge{side}", 0.018, (side * 0.035, -0.04, 0.125), rgb(176, 70, 60))
+        ball(f"Eye{side}", 0.01, (side * 0.035, -0.055, 0.125), rgb(30, 26, 22))
+    _plant_finish("tako")
+
+
+def rope2():
+    """A coil of straw rope: one long cord of two twisted strands, wound round and round, its end hanging out."""
+    _plant_start(170)
+    c = rgb(196, 168, 110)
+    turn = 0
+    prev = None
+    for k_ in range(220):
+        t = k_ / 22.0
+        ring = int(t)
+        r_ = 0.12 - (ring % 2) * 0.022
+        z = 0.012 + (ring // 2) * 0.02
+        a = t * math.tau
+        p_ = Vector((math.cos(a) * r_, math.sin(a) * r_, z))
+        if prev is not None:
+            for sidx in (0, 1):  # (two strands twisted round each other)
+                off = Vector((0, 0, 0.004 * math.sin(k_ * 1.6 + sidx * math.pi)))
+                rod(f"Strand{k_}_{sidx}", tuple(prev + off), tuple(p_ + off), 0.0065, tuple(Vector(c) * (0.92 + 0.1 * sidx)))
+        prev = p_
+    rod("End", tuple(prev), tuple(prev + Vector((0.08, -0.06, -0.06))), 0.008, c)
+    _plant_finish("rope")
+
+
+def yomogi2():
+    rnd = _plant_start(70)
+    for i in range(9):  # (a bunch of mugwort sprigs: each a stem with deeply-cut grey-green leaves)
+        a = -0.8 + i * 0.2
+        top = Vector((math.sin(a) * 0.1, (i % 2) * 0.02, 0.22 + 0.04 * math.cos(a * 2)))
+        rod(f"Sprig{i}", (0, 0, 0.0), tuple(top), 0.003, rgb(120, 140, 90))
+        for j in range(4):
+            p_ = Vector((0, 0, 0.06)).lerp(top, 0.3 + j * 0.22)
+            cp.pinnate(f"Yomogi{i}{j}", tuple(p_), a * 1.5 + j * 2.1 + math.pi / 2, 0.6, 0.06, rgb(96, 132, 86), bend=0.3, pairs=3, rnd=rnd)
+    pat(cyl("Band", 0.022, 0.025, (0, 0, 0.05), rgb(206, 182, 120), verts=24), "fibre")
+    _plant_finish("yomogi")
+
+
+ALL.update({"cucumber": cucumber2, "watermelon": watermelon2, "bamboo_shoot": bamboo_shoot2, "matsutake": matsutake2,
+            "fertilizer": fertilizer2, "kokorozuke": kokorozuke2, "kitsunebi": kitsunebi2, "heart": heart2, "star": star2,
+            "lost_bell": lost_bell2, "lost_charm": lost_charm2, "lost_pipe": lost_pipe2, "lost_letter": lost_letter2, "milk": milk2,
+            "soy_sauce": soy_sauce2, "seed_bag": seed_bag2, "shijimi": shijimi2, "umeboshi": umeboshi2,
+            "kunsei_tamago": kunsei_tamago2, "iburigakko": iburigakko2, "purin": purin2, "anko": anko2, "tako": tako2, "rope": rope2,
+            "yomogi": yomogi2})
+PLANT_CROPS = [c for c in PLANT_CROPS if c not in ("watermelon", "bamboo_shoot", "matsutake")]
 
 
 if __name__ == "__main__":

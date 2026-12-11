@@ -15,8 +15,8 @@ merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md
 **NEXT**
 1. The owner reviews the branch (pictures in `docs/screenshots/overnight/`: build_farm, forest, tool_shop,
    tool_shop_farm, fishermen, sits_on, seats, farm_plots, paddies…) and says yes to merge, or what to change.
-2. Item 29 done: all 129 goods pictures redrawn the world's way (D301); the owner to look them over (weak spots listed
-   in D301).
+2. Item 29: all 129 goods pictures redrawn at the crops' level of detail (D302, after the owner's "not detailed
+   enough" on D301); `tools/capture_icons.sh` rebuilds them. The owner to look them over.
 3. Open questions for the owner: Tetsu as both fisherman and customer (D293)? The tool shop's own building model (it reuses the wholesaler's)?
 4. Item 39 complete (paths as a surface: D300; lantern light on the water: D298, faint on bridges).
 5. Tune the first-guess prices (plots, shelves, seats, rush, tools) after a playtest.

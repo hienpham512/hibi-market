@@ -4198,3 +4198,24 @@ items, currencies, lost things and the HUD are redrawn:
 - Line icons (level 1) stay as they are (simple white outlines, D76), as the list said.
 - Honest weak spots for the owner's eye: kitsunebi reads as a pale drop; the heart's bevel is uneven; the sickle and saw
   are plain; crop pictures are whole plants (not picked produce) except rice, daikon and cucumber.
+
+## D302 — All goods pictures redrawn again at the crops' and trees' level of detail (11 Dec 2026)
+The owner on D301: "it does not detail enough and respect the realistic style like crops and trees; remember this
+for every time drawing arts" (kept as a standing rule: every art piece, icons too).
+- **A detail system** (`tools/blender/item_icons_real.py`): every part is made finer, then painted with the crops'
+  light times a real surface pattern of its own: glaze (pooling, pale rim, unglazed clay foot), wood grain, fish scales
+  with a lateral line and gill edge, fin rays, skin speckle, paper and cloth fibres with weave, grill char, pores,
+  brushed metal with rust or patina, watermelon stripes, shell growth rings, wrinkles, a flame's heart; a part without
+  its own gets one by its name, and every surface is at least mottled (never one flat colour).
+- **Many small real parts:** single rice grains on rice balls, sushi and maki cut faces; batter crumbs on tempura;
+  shaved ice; katsuobushi flakes and aonori; oil rounds on broth; sliced green-onion rings; 60 thin noodle strands; gyoza
+  pleats; salt on grilled fish; a straw nest of 60 strands; a woven net bag; 32-strip fish trap with 8 hoops; cucumber
+  prickles and tendril; bamboo-shoot sheaths; matsutake scales and pine needles; octopus suckers in rows; a twisted
+  two-strand rope coil; brush-stroke ink on deeds and letters; an awaji knot; painted blossoms; a real eye on every fish.
+- **Real outlines** for blades and flat shapes (`blade`): axe head and bit, toothed saw, crescent sickle, heart, star.
+- **The models are not in the repository any more** (they only make the pictures, and were up to 4 MB each):
+  `tools/capture_icons.sh` builds them in the test copy (`assets/models/items_src`, git-ignored) and renders there. Only
+  the world's fish trap stays in `assets/models/items` (its light model; the detailed one is 3.7 MB).
+- The crops' own plants stay as they were (already the reference), except watermelon, bamboo shoot and matsutake,
+  now harvested goods.
+- Weak spots left for the owner's eye: the rope coil reads a little like a basket; yomogi is a loose bunch.

@@ -5,7 +5,7 @@ extends Node
 ## light with the world's toon materials, so the icons match the art. A dev tool, run from a synced copy, windowed:
 ##   godot --path <copy> res://src/ui/icons/icon_capture.tscn -- [--icon-out=<folder>]   (tools/capture_icons.sh)
 
-const SOURCE: String = "res://assets/models/items"
+const SOURCE: String = "res://assets/models/items_src"  # (D302: built in the test copy only: tools/capture_icons.sh)
 const CATALOG: String = "res://data/catalog/catalog.tres"
 const OUT: String = "res://assets/ui/art/items"
 ## Polish-01 item 29 (D301): pictures that are the world's own models (no separate goods model).

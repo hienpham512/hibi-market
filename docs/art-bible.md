@@ -178,3 +178,6 @@ Every new icon matches the current art style: the soft stylized-realistic world 
 parts and proportions, the world's textured materials and warm light, the same palette; never a different-looking
 "game icon" set. Full art is rendered from models made the world's way; line icons (level 1) stay simple white
 outlines. The redraw of the existing icons is listed in `docs/requests/icon-redraw.md`.
+**At the crops' and trees' level of detail (D302, the owner):** real surface texture on every part (grain, glaze,
+scales, speckle, fibres, char, pores, patina), many small real parts (single grains, strands, flakes, seeds, rays),
+colour varying inside every surface, and each piece its own unevenness. A smooth one-colour primitive is never finished.

@@ -85,8 +85,14 @@ Hibi Town (`~/Documents/GitHub/work/kayba/hibi-town`) is the read-only reference
    - When the weather changes, show a short **tips modal** explaining what customers need now (can be turned off in Settings).
    - Keep it data-driven: weather rules in `data/` (`.tres`), no code per weather type.
 
+## Seasons and orders
+40. **Orders follow the season.** Customer orders, delivery orders, the order board, tasks (#11–12) and ship/export orders (#34) never ask for anything that can't be made in the current season (seasonal crops, rare seeds, seasonal fish, goods whose ingredients are out of season — use `seasons.md` and the recipe ingredient chain, not just the item itself).
+   - Exception: an item the player already has in storage may be asked for, if it's clearly marked as an out-of-season request with a better reward.
+   - When the season changes, open orders that became impossible are swapped for new ones (no penalty, small notice).
+   - Test: generate orders in every season and check each is doable in that season.
+
 ## Priority
-- A. Bugs: 14, 15, 16, 5, 6, 9, 13
+- A. Bugs: 40, 14, 15, 16, 5, 6, 9, 13
 - B. HUD and modals: 17, 18, 19, 20, 22, 23, 24, 21
 - C. Systems: 7, 8, 10, 11, 12, 29, 30, 39
 - D. Build and ground: 1, 3, 4, 2

@@ -5,3 +5,7 @@ __pycache__/
 
 # Screenshots stay local, never committed (the owner, 9 Dec)
 docs/screenshots/
+
+# D302: the item models are built in the test copy only (tools/capture_icons.sh); never in the repository
+assets/models/items_src/
+assets/models/items_v2/
