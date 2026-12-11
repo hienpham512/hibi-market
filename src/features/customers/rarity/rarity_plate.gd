@@ -19,6 +19,8 @@ const MIN_FONT_SIZE: int = 20
 const HEIGHT_FACTOR: float = 1.08
 const HEIGHT_OFFSET: float = 0.12
 const GLOW_PERIOD: float = 2.6
+## The whole plate's draw priority (over the world; plates among themselves sort by distance).
+const PRIORITY: int = 3
 ## Text on light plates (Common, Legendary) and on dark ones.
 const DARK_TEXT: Color = Color(0.35, 0.22, 0.12)
 const LIGHT_TEXT: Color = Color(1.0, 0.97, 0.9)
@@ -98,7 +100,12 @@ func _ready() -> void:
 	label.modulate = text_colour(tier.colour)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
-	label.render_priority = 3
+	# polish-01 item 42 (the owner: "the text over NPCs spills outside its background"): the text drew at a higher
+	# priority than every plate's background, so where two plates overlapped the farther plate's words showed through
+	# the nearer one. One priority for the whole plate; it sorts by distance as one piece, its words just in front of
+	# its own background (sorting_offset), so a nearer plate covers a farther one, words and all.
+	label.render_priority = PRIORITY
+	label.sorting_offset = 0.03
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (translated in plate_text)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -106,10 +113,12 @@ func _ready() -> void:
 	var size_px := Vector2i(int(ceil(text_px.x)) + PAD_X * 2, int(ceil(maxf(text_px.y, int(fit[1]) * 1.2))) + PAD_Y * 2)
 	var edge: Color = tier.edge if tier.edge.a > 0.0 else tier.colour.darkened(0.22)
 	var edge_px: int = 4 if tier.edge.a > 0.0 else 2
-	back = _quad("Back", Vector2(size_px) * PIXEL_SIZE, plate_texture(size_px, tier.colour, edge, edge_px), Color.WHITE, 2)
+	back = _quad("Back", Vector2(size_px) * PIXEL_SIZE, plate_texture(size_px, tier.colour, edge, edge_px), Color.WHITE, PRIORITY)
+	back.sorting_offset = 0.0
 	if tier.glow:
 		glow = _quad("Glow", Vector2(size_px.x + 70, size_px.y + 60) * PIXEL_SIZE, SpiritEffects.soft_disc(),
-			Color(tier.colour.lightened(0.15), 0.55), 1)
+			Color(tier.colour.lightened(0.15), 0.55), PRIORITY)
+		glow.sorting_offset = -0.03
 	add_child(label)
 
 

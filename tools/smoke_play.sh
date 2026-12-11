@@ -6,6 +6,8 @@
 #
 #   tools/smoke_play.sh
 set -eu
+# polish-01: close the "AutoFill (Godot)" helpers each run leaves behind (the Mac ran out of memory on 11 Dec)
+trap 'pkill -f "AutoFill (Godot)" 2>/dev/null || true' EXIT
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
 COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}

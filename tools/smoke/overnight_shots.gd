@@ -49,7 +49,7 @@ func _process(_delta: float) -> bool:
 		print("SHOTS done")
 		return true
 	_setup(shots[idx])
-	wait = 560 if shots[idx] == "sale_bar" else 90
+	wait = 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else 90)
 	return false
 
 

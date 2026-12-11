@@ -315,3 +315,34 @@ func test_plates_fit_long_names() -> void:
 	assert_true(int(fitted[1]) >= RarityPlate.MIN_FONT_SIZE, "shrinks no smaller than the minimum")
 	var cjk: Array = RarityPlate.fit_text("伝  白狐様の大いなる北の森の守り神さま", UiStyle.BODY_FONT)
 	assert_true((cjk[2] as Vector2).x <= RarityPlate.MAX_TEXT_PX + 0.5, "CJK names fit too")
+
+
+func test_plates_contain_their_words_in_every_language() -> void:  # (polish-01 item 42)
+	var profiles: Array = []
+	for f: String in ResourceLoader.list_directory("res://data/customers"):
+		var pr := load("res://data/customers/" + f.trim_suffix(".remap")) as CustomerProfile
+		if pr != null and pr.character != null:
+			profiles.append(pr)
+	var tier := load("res://data/rarity/legendary.tres") as RarityTier
+	for loc: String in ["en", "ja", "zh_CN", "ko", "fr", "de", "es", "it", "ru", "vi"]:
+		TranslationServer.set_locale(loc)
+		var longest: String = ""
+		for pr: CustomerProfile in profiles:
+			var n: String = tr(pr.character.display_name)
+			if n.length() > longest.length():
+				longest = n
+		var text: String = ("%s  %s" % [tier.badge, longest]) if loc == "ja" else longest
+		var fit: Array = RarityPlate.fit_text(text, UiStyle.BODY_FONT)
+		var words: Vector2 = fit[2]
+		var plate := Vector2(words.x + RarityPlate.PAD_X * 2, maxf(words.y, int(fit[1]) * 1.2) + RarityPlate.PAD_Y * 2)
+		assert_true(words.x + RarityPlate.PAD_X * 2 <= plate.x + 0.5 and words.y <= plate.y, "%s: '%s' inside its plate" % [loc, text])
+	TranslationServer.set_locale("en")
+
+
+func test_a_plate_draws_as_one_piece() -> void:  # (item 42: a farther plate's words never show through a nearer plate)
+	var plate: RarityPlate = RarityPlate.make(load("res://data/rarity/rare.tres") as RarityTier, "Hana", 1.35)
+	(Engine.get_main_loop() as SceneTree).root.add_child(plate)
+	assert_eq(plate.label.render_priority, (plate.back.mesh.surface_get_material(0) as StandardMaterial3D).render_priority,
+		"the words and the background share one priority")
+	assert_true(plate.label.sorting_offset > plate.back.sorting_offset, "the words sit just in front of their own background")
+	plate.free()

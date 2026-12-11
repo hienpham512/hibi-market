@@ -5528,6 +5528,22 @@ func overnight_shot(name: String) -> void:
 			hud.set_unread(notes.unread())
 		"plate":
 			places.switch_to(&"market")
+			var m: MarketBase = places.places.get(&"market") as MarketBase
+			for i: int in 600:
+				await get_tree().process_frame
+				m = places.places.get(&"market") as MarketBase
+				if m != null and m.visitors != null and not m.visitors.walking.is_empty():
+					break
+			if m != null and m.visitors != null and not m.visitors.walking.is_empty():
+				var c: MarketCharacter = m.visitors.walking.keys()[0]
+				for k: int in 30:
+					m.camera.target_position = c.global_position
+					m.camera.target_zoom = 0.0
+					await get_tree().process_frame
+				for pl: Node in c.get_children():
+					if pl is RarityPlate:
+						print("SHOT plate text ", (pl as RarityPlate).label.text, " font ", (pl as RarityPlate).label.font_size,
+							" scale ", c.scale, " ", (pl as RarityPlate).global_transform.basis.get_scale())
 		"stall_recipes":
 			places.switch_to(&"market")
 			game.level = 8

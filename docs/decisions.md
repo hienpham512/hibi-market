@@ -3866,3 +3866,15 @@ their lattice), and those on the camera's side drop away. The camera circles the
 the wheel zooms); each room's name floats over it; the rings and furniture rules are D260's. The house's boards and
 mats are merged (MeshMerge) into a few draw calls. Built from boxes over the game's detail textures; the owner's eye
 is wanted on it, and on furniture art in the same style.
+
+## D272 — Polish-01 begins; name plates draw as one piece (item 42) (11 Dec 2026)
+`docs/requests/polish-01.md` (the owner's 44-item list) is built in its priority order from here. Its standing rule:
+`tools/run_tests.sh`, `tools/smoke_play.sh` and `tools/overnight_shots.sh` close leftover "AutoFill (Godot)" processes
+on exit (the Mac ran out of memory on 11 Dec).
+- **Item 42, why D248's fix didn't hold:** D248 fitted each plate to its words, and one plate alone was always right.
+  But a plate's words drew at a higher priority than every plate's background, so where two customers' plates
+  overlapped (any crowd), the farther plate's words showed on top of the nearer plate: words "outside their
+  background". Now a plate's background, words and glow share one priority and sort by distance as one piece, the
+  words a hair in front of their own background (`sorting_offset`). Tests: the longest customer name in each of the 10
+  languages (with the tier badge in Japanese) fits inside its plate; a plate's words and background share a priority.
+  `tools/smoke/plate_sheet.gd` photographs plates and real customers side by side.
