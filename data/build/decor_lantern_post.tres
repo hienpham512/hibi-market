@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_lantern_post"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "rim")
+base = Vector2(0.36, 0.36)
 tags = PackedStringArray("lantern")

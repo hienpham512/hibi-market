@@ -18,3 +18,4 @@ icon = "category_service"
 keeper = &"c19_midori"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(7.82, 7.04)

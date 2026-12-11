@@ -17,3 +17,4 @@ town = &"goldfish"
 icon = "town_goldfish"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4, "counter": 2}
+base = Vector2(2.7, 1.54)

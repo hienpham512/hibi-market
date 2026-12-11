@@ -17,3 +17,4 @@ town = &"umbrella"
 icon = "town_umbrella"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(2.9, 1.63)

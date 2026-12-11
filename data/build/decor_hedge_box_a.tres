@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_hedge_box_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(2.37, 0.92)
 tags = PackedStringArray("nature")

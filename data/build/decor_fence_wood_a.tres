@@ -16,3 +16,4 @@ atmosphere = 1
 icon = "catalog_fence_wood_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(2.19, 0.18)

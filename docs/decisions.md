@@ -4434,3 +4434,24 @@ reading of #8 confirmed as written: parallel jobs = places).
   same part as the umbrella shop). No brazier piece exists yet for "warm" (art to make). Customers don't visibly hold
   an umbrella yet (a prop on the cast: art). "Seats near the river or lake" count through the cool-tagged water pieces,
   not the shoreline itself.
+
+## D327 — Polish-02 #1: market footprints hug the model's base, 1 m half-cells, no gaps (11 Dec 2026)
+The market's 2 m cells left a stall (about 2.5 × 1.5 m) in a 4 × 4 m footprint and a restaurant in 8 × 8 m. Now:
+- Each build piece has its measured visible `base` (tools/data/measure_bases.gd → tools/data/piece_bases.json →
+  build_pieces.py): the parts of the model below 1.2 m, symmetric about its origin. Restaurants keep 6 m of width for
+  their guests' seats beside the front.
+- Standing pieces (stalls, stores, restaurants, homes, services, decorations: `BuildPieceData.half`) sit on 1 m
+  half-cells (`MarketGrid.HALF`) and take ceil(base) half-cells (never more than their old cells). Ground tiles,
+  paths, bridges, water edges, boats and the old town keep whole 2 m cells; land, paths and the walk network are
+  unchanged.
+- Saves keep their format: `q` (0–3) is now the first half-cell inside the `at` cell for any standing piece (it was
+  only a small decoration's quarter, D297). Old saves and the town's seeds (q −1) stay centred exactly where they were.
+- A piece with a front (needs_path) is set so its front edge meets a whole cell: a 2 m path can be there.
+- The grid's layers: `half_at` (half-cell → uid) and `half_cells` (cell → uids) replace `quarter_at`; small things on
+  a path's side (D300) still count two at most; a rider finds its host by the half-cells under it.
+- Build mode: the held piece is centred on the mouse on the half-cell grid; its half-cells drawn green/red, its front
+  cells and any path to lay as before. Copy/paste keeps each piece's q.
+Examples (old → new): goldfish stall 4×4 → 3×2 m, umbrella shop 6×6 → 3×2 m, izakaya 8×8 → 6×4 m, rest pavilion
+6×6 → 4×4 m, the well 4×4 → 4×4 (its base is big). Tests: footprints hug, side by side with no gap (and no overlap),
+fronts meet a whole path cell; the quarter and rider tests updated. Picture `hug`. The farm already used contact
+footprints (D296), so nothing changes there.

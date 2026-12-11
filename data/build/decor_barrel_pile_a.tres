@@ -16,3 +16,4 @@ atmosphere = 1
 icon = "catalog_barrel_pile_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck")
+base = Vector2(2.02, 0.53)

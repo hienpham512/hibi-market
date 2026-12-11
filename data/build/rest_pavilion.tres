@@ -17,4 +17,5 @@ atmosphere = 5
 icon = "category_service"
 sits_on = PackedStringArray("ground")
 surfaces = {"deck": 4}
+base = Vector2(3.68, 3.68)
 tags = PackedStringArray("calm", "moon", "covered", "shade")

@@ -16,4 +16,5 @@ atmosphere = 4
 icon = "catalog_tree_ginkgo_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(3.71, 4.36)
 tags = PackedStringArray("nature", "shade")

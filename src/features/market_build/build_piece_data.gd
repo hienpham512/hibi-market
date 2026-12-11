@@ -56,6 +56,60 @@ func is_small() -> bool:
 		and not fixed and not on_water
 
 
+## Polish-02 #1 (the owner: "every footprint hugs the visible base of its model; two items side by side with no gap"):
+## the model's visible base in metres (measured by tools/data/measure_bases.gd into tools/data/piece_bases.json, written
+## here by build_pieces.py). Standing pieces sit on a 1 m half-cell grid (MarketGrid.HALF) and take the half-cells their
+## base needs; ground tiles, paths, bridges, water edges, boats and the old town keep whole 2 m cells.
+@export var base: Vector2 = Vector2.ZERO
+
+
+## Does it stand on the half-cell grid (polish-02 #1)?
+func half() -> bool:
+	return not ground and not walkable and not bridge and not fixed and not on_water \
+		and category in [Category.STALL, Category.STORE, Category.RESTAURANT, Category.HOME, Category.SERVICE, Category.DECORATION]
+
+
+## Its size in half-cells for a turn: a small decoration one; else its visible base rounded up (never more than its
+## old whole cells).
+func hsize(turn: int) -> Vector2i:
+	var s: Vector2i = size * 2
+	if is_small():
+		s = Vector2i.ONE
+	elif base != Vector2.ZERO:
+		s = Vector2i(clampi(ceili(base.x - 0.15), 1, size.x * 2), clampi(ceili(base.y - 0.15), 1, size.y * 2))
+	return s if turn % 2 == 0 else Vector2i(s.y, s.x)
+
+
+## The half-cells it takes with `hc` its first corner.
+func hfoot(hc: Vector2i, turn: int) -> Array[Vector2i]:
+	var s: Vector2i = hsize(turn)
+	var out: Array[Vector2i] = []
+	for y: int in s.y:
+		for x: int in s.x:
+			out.append(hc + Vector2i(x, y))
+	return out
+
+
+## The half-cells just in front (turn 0: the row past +y), like front_cells.
+func hfront(hc: Vector2i, turn: int) -> Array[Vector2i]:
+	var s: Vector2i = hsize(turn)
+	var out: Array[Vector2i] = []
+	match turn % 4:
+		0:
+			for x: int in s.x:
+				out.append(hc + Vector2i(x, s.y))
+		1:
+			for y: int in s.y:
+				out.append(hc + Vector2i(-1, y))
+		2:
+			for x: int in s.x:
+				out.append(hc + Vector2i(x, -1))
+		3:
+			for y: int in s.y:
+				out.append(hc + Vector2i(s.x, y))
+	return out
+
+
 func footprint(at: Vector2i, turn: int) -> Array[Vector2i]:
 	var s: Vector2i = size if turn % 2 == 0 else Vector2i(size.y, size.x)
 	var out: Array[Vector2i] = []

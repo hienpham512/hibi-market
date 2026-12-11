@@ -7,6 +7,8 @@ extends RefCounted
 ## check every placement).
 
 const CELL: float = 2.0
+## Polish-02 #1: standing pieces (BuildPieceData.half) sit on 1 m half-cells and take only what their base needs.
+const HALF: float = CELL * 0.5
 const ORIGIN: Vector2 = Vector2(-64.0, -100.0)
 const SIZE: Vector2i = Vector2i(70, 72)
 const PIECES_DIR: String = "res://data/build/"
@@ -30,9 +32,11 @@ var pieces: Dictionary = {}                   # uid -> {data: BuildPieceData, at
 var ground_at: Dictionary = {}                # cell -> uid (ground tiles)
 var object_at: Dictionary = {}                # cell -> uid (everything else)
 var on_at: Dictionary = {}                    # cell -> [uids] pieces sitting on a host there (polish-01 item 39)
-## Small decorations in quarters of a cell (BuildPieceData.is_small, D297): cell -> [4 uids, "" where free]; quarter q:
-## 0 north-west, 1 north-east, 2 south-west, 3 south-east.
-var quarter_at: Dictionary = {}
+## Standing pieces on half-cells (polish-02 #1; small decorations took a quarter of a cell before, D297): half-cell ->
+## uid, and cell -> the uids with a part in it. A piece's `q` (0 north-west, 1 north-east, 2 south-west, 3 south-east)
+## is the half-cell of its `at` cell it starts in; -1 (old saves, the town's seeds) keeps it centred in its old cells.
+var half_at: Dictionary = {}
+var half_cells: Dictionary = {}
 ## Polish-01 item 39: a host's surfaces, the first that suits a piece wins (a lantern on a bridge sits on its deck).
 const SURFACE_ORDER: Array[String] = ["deck", "rail", "counter", "fence_top", "rim", "wall", "water"]
 static var _data_cache: Dictionary = {}
@@ -111,10 +115,13 @@ func quarter_center(cell: Vector2i, q: int) -> Vector2:
 	return center(cell) + Vector2(-0.25 if q % 2 == 0 else 0.25, -0.25 if q < 2 else 0.25) * CELL
 
 
-## A small piece's quarter in the cell: `prefer` if it is free there, else the first free one (-1: none, or not small).
+## A small piece's quarter in the cell: `prefer` if it is free there, else the first free one (-1: not a half piece).
+## A bigger half piece keeps the `prefer` its placer worked out (where the mouse put it).
 func free_quarter(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", prefer: int = -1) -> int:
-	if not d.is_small():
+	if not d.half():
 		return -1
+	if not d.is_small():
+		return clampi(prefer, -1, 3)
 	var order: Array = [prefer] if prefer >= 0 else []
 	for q: int in 4:
 		if q != prefer:
@@ -125,9 +132,76 @@ func free_quarter(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String
 	return prefer if prefer >= 0 else 0  # (none free: the preferred one, so the reason shows)
 
 
-## Whether anything stands on the cell (an object, a ground tile, or small things in its quarters).
+## Whether anything stands on the cell (an object, a ground tile, or a part of a standing piece).
 func taken(cell: Vector2i) -> bool:
 	return object_at.has(cell) or ground_at.has(cell) or _quarters_used(cell, "")
+
+
+# --- polish-02 #1: the half-cells ----------------------------------------------------------------------------------
+
+func hcell_of(world: Vector3) -> Vector2i:
+	return Vector2i(floori((world.x - ORIGIN.x) / HALF), floori((world.z - ORIGIN.y) / HALF))
+
+
+static func cell_of_half(hc: Vector2i) -> Vector2i:
+	return Vector2i(floori(hc.x / 2.0), floori(hc.y / 2.0))
+
+
+## The `at` cell and `q` of a first half-cell (what the saves keep).
+static func at_q(hc: Vector2i) -> Array:
+	var at: Vector2i = cell_of_half(hc)
+	return [at, (hc.x - at.x * 2) + 2 * (hc.y - at.y * 2)]
+
+
+## A half piece's first half-cell. q 0–3: that half-cell of `at`; -1: centred in its old whole cells. A piece with a
+## front (a stall, a home) is set so its front edge meets a whole cell, where a 2 m path can be.
+func anchor(d: BuildPieceData, at: Vector2i, turn: int, q: int) -> Vector2i:
+	var hs: Vector2i = d.hsize(turn)
+	var hc: Vector2i = at * 2 + Vector2i(q % 2, q / 2) if q >= 0 else at * 2 + (d.turned_size(turn) * 2 - hs) / 2
+	if d.needs_path:
+		match turn % 4:
+			0:
+				hc.y += posmod(hc.y + hs.y, 2)
+			1:
+				hc.x -= posmod(hc.x, 2)
+			2:
+				hc.y -= posmod(hc.y, 2)
+			3:
+				hc.x += posmod(hc.x + hs.x, 2)
+	return hc
+
+
+## The whole cells a piece touches.
+func cells_of(d: BuildPieceData, at: Vector2i, turn: int, q: int = -1) -> Array[Vector2i]:
+	if not d.half():
+		return d.footprint(at, turn)
+	var out: Array[Vector2i] = []
+	for hc: Vector2i in d.hfoot(anchor(d, at, turn, q), turn):
+		var c: Vector2i = cell_of_half(hc)
+		if not out.has(c):
+			out.append(c)
+	return out
+
+
+## The whole cells just in front of a piece (where its path must be).
+func front_of(d: BuildPieceData, at: Vector2i, turn: int, q: int = -1) -> Array[Vector2i]:
+	if not d.half():
+		return d.front_cells(at, turn)
+	var own: Array[Vector2i] = cells_of(d, at, turn, q)
+	var out: Array[Vector2i] = []
+	for hc: Vector2i in d.hfront(anchor(d, at, turn, q), turn):
+		var c: Vector2i = cell_of_half(hc)
+		if not out.has(c) and not own.has(c):
+			out.append(c)
+	return out
+
+
+## A placed piece's half-cells (empty for whole-cell pieces).
+func halves_of(uid: String) -> Array[Vector2i]:
+	var p: Dictionary = pieces.get(uid, {})
+	if p.is_empty() or not p.has("hc"):
+		return []
+	return (p.data as BuildPieceData).hfoot(p.hc, p.turn)
 
 
 ## D300: small things that may stand on a path (data: sits_on has "path"): at most this many on a path cell.
@@ -136,8 +210,8 @@ const PATH_SIDE_MAX: int = 2
 
 func _quarter_count(cell: Vector2i, ignore_uid: String) -> int:
 	var n: int = 0
-	for u: Variant in quarter_at.get(cell, []):
-		if not String(u).is_empty() and String(u) != ignore_uid:
+	for u: Variant in half_cells.get(cell, []):
+		if String(u) != ignore_uid:
 			n += 1
 	return n
 
@@ -146,15 +220,15 @@ func _quarter_count(cell: Vector2i, ignore_uid: String) -> int:
 func _quarters_fit_path(cell: Vector2i, ignore_uid: String) -> bool:
 	if _quarter_count(cell, ignore_uid) > PATH_SIDE_MAX:
 		return false
-	for u: Variant in quarter_at.get(cell, []):
-		if not String(u).is_empty() and String(u) != ignore_uid and not (pieces[u].data as BuildPieceData).sits_on.has("path"):
+	for u: Variant in half_cells.get(cell, []):
+		if String(u) != ignore_uid and not ((pieces[u].data as BuildPieceData).is_small() and (pieces[u].data as BuildPieceData).sits_on.has("path")):
 			return false
 	return true
 
 
 func _quarters_used(cell: Vector2i, ignore_uid: String) -> bool:
-	for u: Variant in quarter_at.get(cell, []):
-		if not String(u).is_empty() and String(u) != ignore_uid:
+	for u: Variant in half_cells.get(cell, []):
+		if String(u) != ignore_uid:
 			return true
 	return false
 
@@ -164,22 +238,22 @@ func uid_at_point(world: Vector3) -> String:
 	var c: Vector2i = cell_of(world)
 	if object_at.has(c):
 		return String(object_at[c])
-	var qs: Array = quarter_at.get(c, [])
-	if not qs.is_empty():
-		var mine: String = String(qs[quarter_of(world)])
-		if not mine.is_empty():
-			return mine
-		for u: Variant in qs:
-			if not String(u).is_empty():
-				return String(u)
+	var mine: String = String(half_at.get(hcell_of(world), ""))
+	if not mine.is_empty():
+		return mine
+	for u: Variant in half_cells.get(c, []):
+		return String(u)
 	return String(ground_at.get(c, ""))
 
 
 ## The world position of a piece's middle (its footprint's centre), at ground level; a small piece's quarter's centre.
 func piece_center(d: BuildPieceData, at: Vector2i, turn: int, q: int = -1) -> Vector3:
-	if q >= 0:
-		var qc: Vector2 = quarter_center(at, q)
-		return Vector3(qc.x, 0.0, qc.y)
+	if d.is_small() and q < 0:  # (an old save's small piece, or one sitting on a host: its cell's middle)
+		var cc: Vector2 = center(at)
+		return Vector3(cc.x, 0.0, cc.y)
+	if d.half():  # (polish-02 #1: its half-cells' middle)
+		var hm: Vector2 = ORIGIN + (Vector2(anchor(d, at, turn, q)) + Vector2(d.hsize(turn)) * 0.5) * HALF
+		return Vector3(hm.x, 0.0, hm.y)
 	var s: Vector2i = d.turned_size(turn)
 	var c: Vector2 = ORIGIN + (Vector2(at) + Vector2(s) * 0.5) * CELL
 	return Vector3(c.x, 0.0, c.y)
@@ -204,12 +278,18 @@ func plot_at(world: Vector3) -> String:
 
 func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false, on: String = "", surface: String = "",
 		q: int = -1) -> void:
-	q = q if on.is_empty() and d.is_small() and q >= 0 and q < 4 else -1
+	q = q if on.is_empty() and d.half() and q >= 0 and q < 4 else -1
 	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp, "on": on, "surface": surface, "q": q}
-	if q >= 0:  # (a quarter of its cell, D297)
-		var qs: Array = quarter_at.get(at, ["", "", "", ""])
-		qs[q] = uid
-		quarter_at[at] = qs
+	if on.is_empty() and d.half():  # (polish-02 #1: its half-cells)
+		var hc: Vector2i = anchor(d, at, turn, q)
+		pieces[uid]["hc"] = hc
+		for h: Vector2i in d.hfoot(hc, turn):
+			half_at[h] = uid
+			var c: Vector2i = cell_of_half(h)
+			var list: Array = half_cells.get(c, [])
+			if not list.has(uid):
+				list.append(uid)
+			half_cells[c] = list
 		return
 	if not on.is_empty():  # (sitting on a host: its own layer, the host keeps its cells)
 		for c: Vector2i in d.footprint(at, turn):
@@ -232,12 +312,15 @@ func remove(uid: String) -> void:
 			(on_at.get(c, []) as Array).erase(uid)
 		pieces.erase(uid)
 		return
-	if int(p.get("q", -1)) >= 0:
-		var qs: Array = quarter_at.get(p.at, [])
-		if int(p.q) < qs.size() and String(qs[int(p.q)]) == uid:
-			qs[int(p.q)] = ""
-		if qs.all(func(u: Variant) -> bool: return String(u).is_empty()):
-			quarter_at.erase(p.at)
+	if p.has("hc"):
+		for h: Vector2i in d.hfoot(p.hc, p.turn):
+			if String(half_at.get(h, "")) == uid:
+				half_at.erase(h)
+			var c: Vector2i = cell_of_half(h)
+			var list: Array = half_cells.get(c, [])
+			list.erase(uid)
+			if list.is_empty():
+				half_cells.erase(c)
 		pieces.erase(uid)
 		return
 	var layer: Dictionary = ground_at if d.ground else object_at
@@ -263,8 +346,10 @@ func walkable(cell: Vector2i) -> bool:
 ## Why a piece can't stand there (&"" if it can): outside_map, outside_land, deep_water, not_on_water, on_slope,
 ## occupied, blocks_path, no_path, bridge_ends, needs_land_nearby.
 func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> StringName:
+	if d.half():
+		return _check_half(d, at, turn, ignore_uid, q)
 	var cells: Array[Vector2i] = d.footprint(at, turn)
-	q = q if d.is_small() else -1
+	q = -1
 	for c: Vector2i in cells:
 		if not inside(c):
 			return &"outside_map"
@@ -297,11 +382,7 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 		var mine: Dictionary = ground_at if d.ground else object_at
 		if mine.has(c) and mine[c] != ignore_uid:
 			return &"occupied"
-		if q >= 0:
-			var qs: Array = quarter_at.get(c, [])
-			if not qs.is_empty() and not String(qs[q]).is_empty() and String(qs[q]) != ignore_uid:
-				return &"occupied"
-		elif d.ground and d.walkable and not _quarters_fit_path(c, ignore_uid):
+		if d.ground and d.walkable and not _quarters_fit_path(c, ignore_uid):
 			return &"occupied"  # (a path under small things only if they may stand on one, two at most)
 		elif not d.ground and _quarters_used(c, ignore_uid):
 			return &"occupied"
@@ -309,8 +390,7 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 			var under: BuildPieceData = pieces[ground_at[c]].data
 			if under.walkable and not d.walkable:
 				# (D300: a small thing that may stand on a path takes a side of the cell; two at most, so people pass)
-				if not (q >= 0 and d.sits_on.has("path") and _quarter_count(c, ignore_uid) < PATH_SIDE_MAX):
-					return &"blocks_path"
+				return &"blocks_path"
 		if d.ground and d.walkable and object_at.has(c) and object_at[c] != ignore_uid:
 			if not (pieces[object_at[c]].data as BuildPieceData).walkable:
 				return &"occupied"
@@ -327,16 +407,74 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", 
 	return &""
 
 
+## Polish-02 #1: a standing piece on half-cells: its cells on the map, on owned land, on ground it may stand on; its
+## half-cells free; no whole-cell piece on its cells; not on a path (a small thing that may stand on one takes a side:
+## two at most, D300); its front on a path.
+func _check_half(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String, q: int) -> StringName:
+	var hc: Vector2i = anchor(d, at, turn, q)
+	var cells: Array[Vector2i] = cells_of(d, at, turn, q)
+	for c: Vector2i in cells:
+		if not inside(c):
+			return &"outside_map"
+		if not owned_cell(c):
+			return &"outside_land"
+	for c: Vector2i in cells:
+		var k: String = kind(c)
+		if not d.cells.has(k):
+			if k == "deep":
+				return &"deep_water"
+			if k == "slope":
+				return &"on_slope"
+			return &"wrong_ground"
+	for h: Vector2i in d.hfoot(hc, turn):
+		var u: String = String(half_at.get(h, ""))
+		if not u.is_empty() and u != ignore_uid:
+			return &"occupied"
+	for c: Vector2i in cells:
+		if object_at.has(c) and object_at[c] != ignore_uid:
+			return &"occupied"
+		if ground_at.has(c) and ground_at[c] != ignore_uid and (pieces[ground_at[c]].data as BuildPieceData).walkable:
+			if not (d.is_small() and d.sits_on.has("path") and _quarter_count(c, ignore_uid) < PATH_SIDE_MAX):
+				return &"blocks_path"
+	if d.needs_path:
+		var any: bool = false
+		for c: Vector2i in front_of(d, at, turn, q):
+			if walkable(c):
+				any = true
+		if not any:
+			return &"no_path"
+	return &""
+
+
+## The host under a rider (polish-02 #1: a stall on half-cells hosts by its half-cells): "" if none or several.
+func _host_under(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String, q: int = -1) -> String:
+	var host: String = ""
+	if d.half():
+		for h: Vector2i in d.hfoot(anchor(d, at, turn, q), turn):
+			var u: String = String(half_at.get(h, object_at.get(cell_of_half(h), "")))
+			if u.is_empty() or u == ignore_uid or (not host.is_empty() and u != host) or (pieces[u].data as BuildPieceData).surfaces.is_empty():
+				return ""
+			host = u
+		return host
+	for c: Vector2i in d.footprint(at, turn):
+		var u: String = String(object_at.get(c, ""))
+		if u.is_empty():
+			for v: Variant in half_cells.get(c, []):
+				if not (pieces[v].data as BuildPieceData).surfaces.is_empty():
+					u = String(v)
+		if u.is_empty() or u == ignore_uid or (not host.is_empty() and u != host) or (pieces[u].data as BuildPieceData).surfaces.is_empty():
+			return ""
+		host = u
+	return host
+
+
 ## Polish-01 item 39: can the piece sit on what stands there (one host under all its cells, a surface of the host it
 ## may sit on, a free slot on that surface, nothing else sitting on those cells)? {why, host, surface}; why "" = yes.
-func attach_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> Dictionary:
+func attach_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "", q: int = -1) -> Dictionary:
 	var cells: Array[Vector2i] = d.footprint(at, turn)
-	var host: String = ""
-	for c: Vector2i in cells:
-		var u: String = String(object_at.get(c, ""))
-		if u.is_empty() or u == ignore_uid or (not host.is_empty() and u != host):
-			return {"why": &"cant_sit_there"}
-		host = u
+	var host: String = _host_under(d, at, turn, ignore_uid, q)
+	if host.is_empty():
+		return {"why": &"cant_sit_there"}
 	var hd: BuildPieceData = pieces[host].data
 	var surface: String = ""
 	for s: String in SURFACE_ORDER:
@@ -347,8 +485,8 @@ func attach_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String
 		return {"why": &"cant_sit_there"}
 	var used: int = 0
 	for uid: Variant in pieces:
-		var q: Dictionary = pieces[uid]
-		if String(uid) != ignore_uid and String(q.get("on", "")) == host and String(q.get("surface", "")) == surface:
+		var other: Dictionary = pieces[uid]
+		if String(uid) != ignore_uid and String(other.get("on", "")) == host and String(other.get("surface", "")) == surface:
 			used += 1
 	if used >= int(hd.surfaces[surface]):
 		return {"why": &"host_full"}
@@ -364,18 +502,14 @@ func place_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String 
 	var why: StringName = check(d, at, turn, ignore_uid, q)
 	# (the ground below a host doesn't matter; a floor tile never sits on anything)
 	if not d.ground and why in [&"occupied", &"blocks_path", &"deep_water", &"wrong_ground", &"on_slope", &"not_on_water"] \
-			and _all_hosted(d, at, turn, ignore_uid):
-		var on: Dictionary = attach_check(d, at, turn, ignore_uid)
+			and _all_hosted(d, at, turn, ignore_uid, q):
+		var on: Dictionary = attach_check(d, at, turn, ignore_uid, q)
 		return on if on.why == &"" else {"why": on.why, "host": "", "surface": ""}
 	return {"why": why, "host": "", "surface": ""}
 
 
-func _all_hosted(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String) -> bool:
-	for c: Vector2i in d.footprint(at, turn):
-		var u: String = String(object_at.get(c, ""))
-		if u.is_empty() or u == ignore_uid:
-			return false
-	return true
+func _all_hosted(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String, q: int = -1) -> bool:
+	return not _host_under(d, at, turn, ignore_uid, q).is_empty()
 
 
 func _touches_land(cells: Array[Vector2i]) -> bool:
@@ -392,18 +526,18 @@ func _touches_land(cells: Array[Vector2i]) -> bool:
 ## A short path for a building placed with no path at its front (the owner, 8 Dec: "why does it need the tiles? just
 ## place it normally"): the free cells a dirt path can go on, from its front to the town's connected paths, shortest
 ## first (BFS, at most `limit` cells). Empty when its front already touches the paths or there is no way through.
-func route_to_road(d: BuildPieceData, at: Vector2i, turn: int, limit: int = 24, ignore_uid: String = "") -> Array[Vector2i]:
+func route_to_road(d: BuildPieceData, at: Vector2i, turn: int, limit: int = 24, ignore_uid: String = "", q: int = -1) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	var net: Dictionary = connected()
 	if net.is_empty():
 		return out
 	var path_piece: BuildPieceData = piece_data(&"dirt_path")
 	var own: Dictionary = {}
-	for c: Vector2i in d.footprint(at, turn):
+	for c: Vector2i in cells_of(d, at, turn, q):
 		own[c] = true
 	var came: Dictionary = {}
 	var todo: Array[Vector2i] = []
-	for c: Vector2i in d.front_cells(at, turn):
+	for c: Vector2i in front_of(d, at, turn, q):
 		if net.has(c):
 			return out
 		if not own.has(c) and check(path_piece, c, 0, ignore_uid) == &"":
@@ -455,10 +589,20 @@ func reaches_road(uid: String, net: Dictionary) -> bool:
 	var p: Dictionary = pieces.get(uid, {})
 	if p.is_empty() or not (p.data as BuildPieceData).needs_path:
 		return true
-	for c: Vector2i in (p.data as BuildPieceData).front_cells(p.at, p.turn):
+	for c: Vector2i in front_of(p.data, p.at, p.turn, int(p.get("q", -1))):
 		if net.has(c):
 			return true
 	return false
+
+
+## Empties every layer (the pieces are added again from the save).
+func clear_pieces() -> void:
+	pieces.clear()
+	ground_at.clear()
+	object_at.clear()
+	on_at.clear()
+	half_at.clear()
+	half_cells.clear()
 
 
 ## The walk network for customers (PlaceLayout.walk_points / walk_links): the connected walkable cells' centres,

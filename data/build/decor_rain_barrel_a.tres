@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_rain_barrel_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path")
+base = Vector2(1.07, 1.12)
 tags = PackedStringArray("water")

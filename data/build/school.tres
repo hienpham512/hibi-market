@@ -17,3 +17,4 @@ atmosphere = 6
 icon = "category_service"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(8.28, 9.05)

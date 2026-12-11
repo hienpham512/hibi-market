@@ -17,3 +17,4 @@ town = &"taiyaki_stall"
 icon = "town_taiyaki_stall"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4, "counter": 2}
+base = Vector2(2.68, 1.4)

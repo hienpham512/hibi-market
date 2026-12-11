@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_grass_tall_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(1.46, 1.59)
 tags = PackedStringArray("nature")

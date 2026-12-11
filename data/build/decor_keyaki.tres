@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_keyaki"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(6.04, 5.85)
 tags = PackedStringArray("nature", "shade")

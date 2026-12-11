@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_pot_plant_b"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "counter", "fence_top")
+base = Vector2(1.03, 1.01)
 tags = PackedStringArray("flowers")

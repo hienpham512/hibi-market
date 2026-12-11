@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_hydrangea_bush_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(1.98, 1.94)
 tags = PackedStringArray("flowers", "nature")

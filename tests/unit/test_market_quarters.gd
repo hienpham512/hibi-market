@@ -69,11 +69,61 @@ func test_a_big_piece_needs_the_whole_cell() -> void:
 	game.free()
 
 
-func test_old_small_pieces_keep_their_whole_cell() -> void:
+func test_old_small_pieces_stay_where_they_were() -> void:  # (polish-02 #1: a half-cell now, still in the cell's middle)
 	var g := MarketGrid.new()
-	g.add("old", MarketGrid.piece_data(&"decor_pot_plant_a"), Vector2i(5, 5), 0)
-	assert_true(g.object_at.has(Vector2i(5, 5)), "no quarter saved: the whole cell, as before")
-	assert_false(g.quarter_at.has(Vector2i(5, 5)), "and no quarters there")
+	var pot: BuildPieceData = MarketGrid.piece_data(&"decor_pot_plant_a")
+	g.add("old", pot, Vector2i(5, 5), 0)
+	var c: Vector2 = g.center(Vector2i(5, 5))
+	assert_eq(g.piece_center(pot, Vector2i(5, 5), 0, -1), Vector3(c.x, 0, c.y), "no quarter saved: the cell's middle, as before")
+	assert_true(g.half_cells.has(Vector2i(5, 5)), "it stands in that cell")
+
+
+## Polish-02 #1 (the owner: "every footprint hugs the visible base of its model; two items side by side with no gap").
+func _open_grid() -> MarketGrid:
+	var g := MarketGrid.new()
+	g.owned = MarketGrid.PLOTS.keys()
+	return g
+
+
+func test_footprints_hug_the_model() -> void:
+	var shop: BuildPieceData = MarketGrid.piece_data(&"umbrella_shop")
+	assert_true(shop.half(), "a store stands on half-cells")
+	var hs: Vector2i = shop.hsize(0)
+	assert_true(hs.x <= 3 and hs.y <= 2, "about its model's base (%s m), not 6 × 6 m" % hs)
+	assert_true(float(hs.x) >= shop.base.x - 0.2 and float(hs.y) >= shop.base.y - 0.2, "but never smaller than it")
+	assert_eq(MarketGrid.piece_data(&"decor_pot_plant_a").hsize(0), Vector2i.ONE, "a pot: one half-cell")
+	assert_false(MarketGrid.piece_data(&"dirt_path").half(), "paths keep their 2 m cells")
+
+
+func test_side_by_side_with_no_gap() -> void:
+	var g := _open_grid()
+	var path: BuildPieceData = MarketGrid.piece_data(&"dirt_path")
+	for x: int in range(20, 30):
+		g.add("path%d" % x, path, Vector2i(x, 32), 0)
+	var shop: BuildPieceData = MarketGrid.piece_data(&"umbrella_shop")
+	var hs: Vector2i = shop.hsize(0)
+	var first: Vector2i = Vector2i(40, 64 - hs.y)  # (its front on the path row at cell y 32)
+	var a: Array = MarketGrid.at_q(first)
+	assert_eq(g.check(shop, a[0], 0, "", a[1]), &"", "the first shop, its front on the path")
+	g.add("shopA", shop, a[0], 0, false, "", "", a[1])
+	var b: Array = MarketGrid.at_q(first + Vector2i(hs.x, 0))
+	assert_eq(g.check(shop, b[0], 0, "", b[1]), &"", "the next one right beside it: no gap")
+	g.add("shopB", shop, b[0], 0, false, "", "", b[1])
+	var c: Array = MarketGrid.at_q(first + Vector2i(hs.x - 1, 0))
+	assert_eq(g.check(shop, c[0], 0, "", c[1]), &"occupied", "but not overlapping")
+	var pa: Vector3 = g.piece_center(shop, a[0], 0, a[1])
+	var pb: Vector3 = g.piece_center(shop, b[0], 0, b[1])
+	assert_true(absf(pb.x - pa.x - float(hs.x) * MarketGrid.HALF) < 0.01, "their middles one footprint apart")
+
+
+func test_a_front_meets_a_whole_path_cell() -> void:
+	var g := _open_grid()
+	var shop: BuildPieceData = MarketGrid.piece_data(&"umbrella_shop")
+	for q: int in 4:
+		var hc: Vector2i = g.anchor(shop, Vector2i(20, 20), 0, q)
+		assert_eq(posmod(hc.y + shop.hsize(0).y, 2), 0, "front edge on a cell line (q %d)" % q)
+		for c: Vector2i in g.front_of(shop, Vector2i(20, 20), 0, q):
+			assert_false(g.cells_of(shop, Vector2i(20, 20), 0, q).has(c), "the front cells are outside it")
 
 
 func test_lanterns_by_a_path_leave_it_walkable() -> void:  # (D300: "path" as a surface)

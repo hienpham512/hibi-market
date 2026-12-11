@@ -4,6 +4,7 @@ docs/game-flow.md section 9.2). Footprints in 2 m cells, from the models' sizes.
 
   python3 tools/data/build_pieces.py
 """
+import json
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -186,6 +187,11 @@ def gd(v):
     return f'"{v}"'
 
 
+# polish-02 #1: each model's visible base (m), measured by tools/data/measure_bases.gd
+_BASES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "piece_bases.json")
+BASES = json.load(open(_BASES_PATH)) if os.path.exists(_BASES_PATH) else {}
+
+
 def main():
     os.makedirs("data/build", exist_ok=True)
     for f in os.listdir("data/build"):
@@ -207,6 +213,12 @@ def main():
         sf = surfaces(pid, cat)
         if sf:
             lines.append("surfaces = {" + ", ".join(f'"{k}": {v}' for k, v in sf.items()) + "}")
+        b = BASES.get(pid)
+        if b and cat in ("STALL", "STORE", "RESTAURANT", "HOME", "SERVICE", "DECORATION"):
+            bx, bz = b
+            if cat == "RESTAURANT":  # (its guests sit in two little rows beside its front: room for them)
+                bx = max(bx, 5.9)
+            lines.append(f"base = Vector2({bx}, {bz})")
         tags = piece_tags(pid) if cat in ("DECORATION", "SERVICE", "BRIDGE", "WATER_EDGE", "RUIN") else []
         if tags:  # (attraction tags: D91)
             lines.append("tags = PackedStringArray(" + ", ".join(f'"{t}"' for t in tags) + ")")

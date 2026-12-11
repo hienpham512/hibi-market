@@ -17,3 +17,4 @@ icon = "catalog_fence_stone_wall_a"
 on_water = false
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 2, "fence_top": 1}
+base = Vector2(2.62, 0.73)

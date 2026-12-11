@@ -16,4 +16,5 @@ atmosphere = 5
 icon = "catalog_well"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(3.37, 3.37)
 tags = PackedStringArray("water", "cool")

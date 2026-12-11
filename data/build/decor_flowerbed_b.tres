@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_flowerbed_b"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(1.68, 1.01)
 tags = PackedStringArray("flowers")

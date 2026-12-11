@@ -16,4 +16,5 @@ atmosphere = 4
 icon = "catalog_sakura"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(6.34, 6.79)
 tags = PackedStringArray("flowers", "nature", "shade")

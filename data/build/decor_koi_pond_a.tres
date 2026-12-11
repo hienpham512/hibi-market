@@ -17,4 +17,5 @@ icon = "catalog_koi_pond_a"
 on_water = false
 sits_on = PackedStringArray("ground")
 surfaces = {"water": 4, "rim": 6}
+base = Vector2(2.5, 2.57)
 tags = PackedStringArray("water", "calm", "cool")

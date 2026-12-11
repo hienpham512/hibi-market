@@ -16,3 +16,4 @@ atmosphere = 2
 icon = "catalog_notice_board"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(2.76, 1.64)

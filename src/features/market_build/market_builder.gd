@@ -701,8 +701,21 @@ func _clear_ghost() -> void:
 	_reason_box.visible = false
 
 
-## D297: the quarter of the cell the held small piece takes (-1: a whole cell).
+## D297: the quarter of the cell the held small piece takes (-1: a whole cell); polish-02 #1: a standing piece's first
+## half-cell within its `at` cell.
 var _q: int = -1
+
+
+## Where a piece under the mouse goes: [at, q]. A standing piece is centred on the mouse on the half-cell grid
+## (polish-02 #1); a small one takes a free quarter (D297); the rest whole cells.
+func _aim(d: BuildPieceData, point: Vector3, ignore: String) -> Array:
+	var grid: MarketGrid = market().world.grid
+	if d.half() and not d.is_small():
+		var hs: Vector2i = d.hsize(turn)
+		return MarketGrid.at_q(grid.hcell_of(point) - Vector2i((hs.x - 1) / 2, (hs.y - 1) / 2))
+	var s: Vector2i = d.turned_size(turn)
+	var at: Vector2i = grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
+	return [at, grid.free_quarter(d, at, turn, ignore, grid.quarter_of(point))]
 
 
 func _update_ghost() -> void:
@@ -714,15 +727,15 @@ func _update_ghost() -> void:
 	var point: Vector3 = m.ground_point(_mouse)
 	if point == Vector3.INF:
 		return
-	var s: Vector2i = d.turned_size(turn)
-	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	_q = m.world.grid.free_quarter(d, at, turn, moving, m.world.grid.quarter_of(point))  # (D297: small things, a quarter)
+	var aim: Array = _aim(d, point, moving)
+	var at: Vector2i = aim[0]
+	_q = int(aim[1])
 	var spot: Dictionary = m.world.grid.place_check(d, at, turn, moving, _q)  # (polish-01 item 39: or on a host's surface)
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
 		if not blueprint:
-			route = m.world.grid.route_to_road(d, at, turn, 24, moving)
+			route = m.world.grid.route_to_road(d, at, turn, 24, moving, _q)
 		why = &""
 	_cell = at
 	var host_here: bool = not String(spot.get("host", "")).is_empty()
@@ -736,8 +749,11 @@ func _update_ghost() -> void:
 		_ghost.position = center
 		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn) - fine
 		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
-	_draw_cells(d.footprint(at, turn), why == &"", route if not route.is_empty() else (d.front_cells(at, turn) if d.needs_path else []),
-		-1 if host_here else _q)
+	var front: Array = route if not route.is_empty() else (m.world.grid.front_of(d, at, turn, _q) if d.needs_path else [])
+	if d.half() and not host_here:  # (polish-02 #1: the half-cells it takes)
+		_draw_halves(d.hfoot(m.world.grid.anchor(d, at, turn, _q), turn), why == &"", front)
+	else:
+		_draw_cells(d.footprint(at, turn), why == &"", front, -1 if host_here else _q)
 	_reason_box.visible = why != &""
 	if why != &"":
 		var r: Array = REASONS.get(why, ["close", String(why)])
@@ -783,6 +799,33 @@ func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array, q: int = -1) ->
 	_ghost_cells.material_override = _vertex_material()
 
 
+## Polish-02 #1: a standing piece's half-cells, and the whole cells in front of it.
+func _draw_halves(halves: Array[Vector2i], ok: bool, front: Array) -> void:
+	var mesh := ImmediateMesh.new()
+	var m: MarketBase = market()
+	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for hc: Vector2i in halves:
+		_hquad(mesh, m, hc, Footprint.OK if ok else Footprint.BAD, 0.06)
+	for c: Variant in front:
+		_quad(mesh, m, c, Footprint.FRONT, 0.3)
+	mesh.surface_end()
+	_ghost_cells.mesh = mesh
+	_ghost_cells.material_override = _vertex_material()
+
+
+static func _hquad(mesh: ImmediateMesh, m: MarketBase, hc: Vector2i, col: Color, inset: float) -> void:
+	var p: Vector2 = MarketGrid.ORIGIN + Vector2(hc) * MarketGrid.HALF
+	var side: float = MarketGrid.HALF
+	var h: float = maxf(m.terrain.height(p.x + 0.5, p.y + 0.5), LookDev.WATER_LEVEL) + 0.2 if m.terrain != null else 0.2
+	var a := Vector3(p.x + inset, h, p.y + inset)
+	var b := Vector3(p.x + side - inset, h, p.y + inset)
+	var cc := Vector3(p.x + side - inset, h, p.y + side - inset)
+	var d := Vector3(p.x + inset, h, p.y + side - inset)
+	for v: Vector3 in [a, b, cc, a, cc, d]:
+		mesh.surface_set_color(col)
+		mesh.surface_add_vertex(v)
+
+
 static func _quad(mesh: ImmediateMesh, m: MarketBase, c: Vector2i, col: Color, inset: float, q: int = -1) -> void:
 	var p: Vector2 = MarketGrid.ORIGIN + Vector2(c) * MarketGrid.CELL
 	var h: float = maxf(m.terrain.height(p.x + 1.0, p.y + 1.0), LookDev.WATER_LEVEL) + 0.2 if m.terrain != null else 0.2  # (above the thickest tiles)
@@ -823,9 +866,9 @@ func _try_place(from_click: bool) -> void:
 	var point: Vector3 = m.ground_point(_mouse)
 	if point == Vector3.INF:
 		return
-	var s: Vector2i = selected.turned_size(turn)
-	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	var q: int = m.world.grid.free_quarter(selected, at, turn, "", m.world.grid.quarter_of(point))
+	var aim: Array = _aim(selected, point, "")
+	var at: Vector2i = aim[0]
+	var q: int = int(aim[1])
 	if not from_click and m.world.grid.place_check(selected, at, turn, "", q).why != &"":
 		return  # (painting paths: silently skip cells that can't take one)
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
@@ -1011,7 +1054,7 @@ func _finish_copy(a: Vector2i, b: Vector2i) -> void:
 		if d.fixed or bool(p.bp):
 			continue
 		var inside: bool = true
-		for c: Vector2i in d.footprint(p.at, p.turn):
+		for c: Vector2i in grid.cells_of(d, p.at, p.turn, int(p.get("q", -1))):
 			inside = inside and c.x >= lo.x and c.y >= lo.y and c.x <= hi.x and c.y <= hi.y
 		if inside:
 			clipboard.append({"id": String(d.id), "dx": (p.at as Vector2i).x - lo.x, "dz": (p.at as Vector2i).y - lo.y, "turn": int(p.turn),
@@ -1050,10 +1093,14 @@ func _update_group_ghost() -> void:
 		for e: Dictionary in clipboard:
 			var d: BuildPieceData = MarketGrid.piece_data(StringName(e.id))
 			var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
-			var eq: int = int(e.get("q", -1)) if d.is_small() else -1
+			var eq: int = int(e.get("q", -1)) if d.half() else -1
 			var ok: bool = m.world.grid.check(d, at, int(e.turn), "", eq) in [&"", &"no_path"]
-			for c: Vector2i in d.footprint(at, int(e.turn)):
-				_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12, eq)
+			if d.half():
+				for hc: Vector2i in d.hfoot(m.world.grid.anchor(d, at, int(e.turn), eq), int(e.turn)):
+					_hquad(mesh, m, hc, Footprint.OK if ok else Footprint.BAD, 0.06)
+			else:
+				for c: Vector2i in d.footprint(at, int(e.turn)):
+					_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12, eq)
 	mesh.surface_end()
 	_ghost_cells.mesh = mesh
 	_ghost_cells.material_override = _vertex_material()

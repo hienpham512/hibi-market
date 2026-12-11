@@ -77,7 +77,10 @@ func test_riders_move_and_store_with_their_host() -> void:
 		if String(p.uid) == String(lamp.data.uid):
 			entry = p
 	assert_eq(String(entry.get("surface", "")), "rim", "on the rim")
-	assert_eq(_ask(&"place_piece", {"id": "decor_jizo_statue_a", "x": at.x + 1, "z": at.y, "turn": 0}).error, &"cant_sit_there", "no jizo on a pond")
+	var g: MarketGrid = rules.market_grid()  # (polish-02 #1: the pond takes its own half-cells; a jizo can't sit on them)
+	var pond_hc: Vector2i = g.pieces[String(pond.data.uid)].hc
+	var jq: Array = MarketGrid.at_q(pond_hc + Vector2i(1, 0))
+	assert_eq(g.place_check(MarketGrid.piece_data(&"decor_jizo_statue_a"), jq[0], 0, "", jq[1]).why, &"cant_sit_there", "no jizo on a pond")
 	assert_true(_ask(&"move_piece", {"uid": pond.data.uid, "x": at.x + 1, "z": at.y, "turn": 0}).accepted, "the pond moved")
 	assert_eq(Vector2i(int(entry.x), int(entry.z)), at + Vector2i(1, 0), "its lantern moved with it")
 	assert_true(_ask(&"store_piece", {"uid": pond.data.uid}).accepted, "the pond stored")

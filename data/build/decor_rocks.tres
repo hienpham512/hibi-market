@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_rocks"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(1.76, 1.66)
 tags = PackedStringArray("calm", "nature")

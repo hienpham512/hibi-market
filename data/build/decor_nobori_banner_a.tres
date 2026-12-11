@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_nobori_banner_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "wall")
+base = Vector2(1.24, 0.46)
 tags = PackedStringArray("festive")

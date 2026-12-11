@@ -17,3 +17,4 @@ town = &"sweets_store"
 icon = "town_sweets_store"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4, "counter": 2}
+base = Vector2(5.27, 4.3)

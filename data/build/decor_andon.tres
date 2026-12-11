@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_andon"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "rim")
+base = Vector2(0.44, 0.44)
 tags = PackedStringArray("lantern")

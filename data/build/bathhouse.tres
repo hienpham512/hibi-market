@@ -17,3 +17,4 @@ town = &"sento"
 icon = "town_sento"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(6.12, 10.37)

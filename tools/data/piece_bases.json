@@ -1,0 +1,438 @@
+{
+  "arched_bridge": [
+    10.3,
+    2.98
+  ],
+  "bansho": [
+    3.0,
+    3.67
+  ],
+  "bathhouse": [
+    6.12,
+    10.37
+  ],
+  "boardwalk": [
+    2.0,
+    2.0
+  ],
+  "charm_stall": [
+    4.13,
+    1.2
+  ],
+  "corner_house": [
+    3.91,
+    6.38
+  ],
+  "dango_cafe": [
+    2.9,
+    2.61
+  ],
+  "decor_andon": [
+    0.44,
+    0.44
+  ],
+  "decor_azalea_bush_a": [
+    1.45,
+    1.41
+  ],
+  "decor_bamboo": [
+    3.18,
+    3.47
+  ],
+  "decor_barrel_pile_a": [
+    2.02,
+    0.53
+  ],
+  "decor_bench_felt": [
+    1.42,
+    0.51
+  ],
+  "decor_bench_shogi_red_a": [
+    3.37,
+    2.97
+  ],
+  "decor_bench_stone_a": [
+    1.44,
+    0.47
+  ],
+  "decor_bench_wood": [
+    1.5,
+    0.39
+  ],
+  "decor_border_stones_a": [
+    2.08,
+    1.21
+  ],
+  "decor_crate_pile_a": [
+    1.83,
+    0.52
+  ],
+  "decor_daruma_stand_a": [
+    1.42,
+    0.76
+  ],
+  "decor_fence_bamboo_a": [
+    2.2,
+    0.12
+  ],
+  "decor_fence_bamboo_tall_a": [
+    2.2,
+    0.16
+  ],
+  "decor_fence_plaster_wall_a": [
+    2.23,
+    0.88
+  ],
+  "decor_fence_stone_wall_a": [
+    2.62,
+    0.73
+  ],
+  "decor_fence_wood_a": [
+    2.19,
+    0.18
+  ],
+  "decor_flowerbed_a": [
+    1.88,
+    1.41
+  ],
+  "decor_flowerbed_b": [
+    1.68,
+    1.01
+  ],
+  "decor_gate_small_a": [
+    2.46,
+    2.19
+  ],
+  "decor_grass_tall_a": [
+    1.46,
+    1.59
+  ],
+  "decor_handcart_a": [
+    2.72,
+    1.16
+  ],
+  "decor_hedge_box_a": [
+    2.37,
+    0.92
+  ],
+  "decor_hydrangea_bush_a": [
+    1.98,
+    1.94
+  ],
+  "decor_jizo_statue_a": [
+    0.86,
+    1.21
+  ],
+  "decor_keyaki": [
+    6.04,
+    5.85
+  ],
+  "decor_koi_pond_a": [
+    2.5,
+    2.57
+  ],
+  "decor_lantern_post": [
+    0.36,
+    0.36
+  ],
+  "decor_lantern_string_a": [
+    6.21,
+    0.11
+  ],
+  "decor_lotus_patch_a": [
+    1.87,
+    1.41
+  ],
+  "decor_maneki_signboard_a": [
+    0.8,
+    0.64
+  ],
+  "decor_nobori_banner_a": [
+    1.24,
+    0.46
+  ],
+  "decor_nobori_banner_b": [
+    1.24,
+    0.47
+  ],
+  "decor_nobori_banner_c": [
+    1.24,
+    0.33
+  ],
+  "decor_notice_board": [
+    2.76,
+    1.64
+  ],
+  "decor_pine": [
+    5.81,
+    3.43
+  ],
+  "decor_planter_wood_a": [
+    1.27,
+    0.73
+  ],
+  "decor_pot_cluster_a": [
+    0.95,
+    0.72
+  ],
+  "decor_pot_plant_a": [
+    0.76,
+    0.52
+  ],
+  "decor_pot_plant_b": [
+    1.03,
+    1.01
+  ],
+  "decor_rain_barrel_a": [
+    1.07,
+    1.12
+  ],
+  "decor_rocks": [
+    1.76,
+    1.66
+  ],
+  "decor_sakura": [
+    6.34,
+    6.79
+  ],
+  "decor_shrine_mini_a": [
+    0.69,
+    0.84
+  ],
+  "decor_stepping_stones_a": [
+    2.83,
+    1.47
+  ],
+  "decor_stone_lantern_small_a": [
+    0.48,
+    0.42
+  ],
+  "decor_stone_lantern_tall_a": [
+    0.78,
+    0.68
+  ],
+  "decor_tea_row": [
+    4.1,
+    1.47
+  ],
+  "decor_toro": [
+    0.59,
+    0.68
+  ],
+  "decor_tree_ginkgo_a": [
+    3.71,
+    4.36
+  ],
+  "decor_tree_maple_a": [
+    5.23,
+    5.09
+  ],
+  "decor_tree_persimmon_a": [
+    4.42,
+    4.6
+  ],
+  "decor_tree_plum_a": [
+    5.32,
+    5.53
+  ],
+  "decor_tree_small_round_a": [
+    3.58,
+    4.26
+  ],
+  "decor_tsukubai_a": [
+    1.79,
+    1.59
+  ],
+  "decor_well": [
+    3.37,
+    3.37
+  ],
+  "decor_willow": [
+    6.53,
+    7.28
+  ],
+  "decor_wind_chime_stand_a": [
+    1.62,
+    0.4
+  ],
+  "fans_stall": [
+    1.63,
+    1.16
+  ],
+  "fishmonger": [
+    3.0,
+    1.2
+  ],
+  "flower_stall": [
+    3.0,
+    1.84
+  ],
+  "fortune_stall": [
+    2.42,
+    0.91
+  ],
+  "garden_house": [
+    4.07,
+    5.6
+  ],
+  "goldfish_stall": [
+    2.7,
+    1.54
+  ],
+  "gyoza_stall": [
+    2.62,
+    2.3
+  ],
+  "inari_shrine": [
+    5.0,
+    4.22
+  ],
+  "inn": [
+    9.12,
+    11.76
+  ],
+  "izakaya": [
+    2.99,
+    3.18
+  ],
+  "kakigori_stand": [
+    2.7,
+    1.54
+  ],
+  "land_office": [
+    2.76,
+    1.64
+  ],
+  "lantern_boat_stall": [
+    5.88,
+    3.55
+  ],
+  "lantern_shop": [
+    2.16,
+    2.05
+  ],
+  "mask_stall": [
+    2.69,
+    1.22
+  ],
+  "noodle_house": [
+    1.86,
+    2.32
+  ],
+  "oden_stall": [
+    2.36,
+    2.35
+  ],
+  "okonomiyaki_stall": [
+    2.59,
+    2.3
+  ],
+  "old_bridge": [
+    10.3,
+    2.98
+  ],
+  "pharmacy": [
+    7.82,
+    7.04
+  ],
+  "pier": [
+    2.4,
+    8.26
+  ],
+  "pier_platform": [
+    5.26,
+    5.0
+  ],
+  "pottery_stall": [
+    2.3,
+    1.4
+  ],
+  "rest_pavilion": [
+    3.68,
+    3.68
+  ],
+  "ruin_gate": [
+    4.98,
+    1.45
+  ],
+  "ruin_pier": [
+    2.4,
+    8.26
+  ],
+  "ruin_temple": [
+    12.05,
+    18.0
+  ],
+  "ruin_temple_gate": [
+    8.45,
+    6.62
+  ],
+  "sake_stall": [
+    3.0,
+    1.1
+  ],
+  "school": [
+    8.28,
+    9.05
+  ],
+  "shop_house": [
+    4.3,
+    6.56
+  ],
+  "stepping_stones": [
+    2.83,
+    1.47
+  ],
+  "stone_bridge": [
+    7.8,
+    3.4
+  ],
+  "sushi_stall": [
+    3.0,
+    1.26
+  ],
+  "sweets_stall": [
+    5.27,
+    4.3
+  ],
+  "taiyaki_stall": [
+    2.68,
+    1.4
+  ],
+  "takoyaki_stall": [
+    2.62,
+    2.3
+  ],
+  "tea_stall": [
+    4.28,
+    4.43
+  ],
+  "tempura_stall": [
+    2.36,
+    2.35
+  ],
+  "tofu_stall": [
+    2.8,
+    1.45
+  ],
+  "town_hall": [
+    14.08,
+    12.08
+  ],
+  "townhouse": [
+    3.91,
+    6.78
+  ],
+  "umbrella_shop": [
+    2.9,
+    1.63
+  ],
+  "vegetable_stall": [
+    4.16,
+    4.2
+  ],
+  "yakitori_stall": [
+    2.59,
+    2.3
+  ]
+}

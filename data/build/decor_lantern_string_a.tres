@@ -16,4 +16,5 @@ atmosphere = 5
 icon = "catalog_lantern_string_a"
 on_water = false
 sits_on = PackedStringArray("wall", "rail")
+base = Vector2(6.21, 0.11)
 tags = PackedStringArray("lantern", "festive", "moon")

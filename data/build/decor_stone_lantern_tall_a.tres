@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_stone_lantern_tall_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "rim")
+base = Vector2(0.78, 0.68)
 tags = PackedStringArray("lantern", "moon", "shrine")

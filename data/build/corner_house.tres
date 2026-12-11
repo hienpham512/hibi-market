@@ -17,3 +17,4 @@ town = &"home_machiya_d"
 icon = "home"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(3.91, 6.38)

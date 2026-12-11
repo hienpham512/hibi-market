@@ -16,4 +16,5 @@ atmosphere = 1
 icon = "catalog_stepping_stones_a"
 on_water = false
 sits_on = PackedStringArray("ground", "water")
+base = Vector2(2.83, 1.47)
 tags = PackedStringArray("calm")

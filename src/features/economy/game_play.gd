@@ -6538,6 +6538,57 @@ func overnight_shot(name: String) -> void:
 									m.camera.target_position = m.world.grid.piece_center(MarketGrid.piece_data(&"decor_koi_pond_a"), at, 0)
 									m.camera.target_zoom = 0.05
 									return)
+		"hug":  # (polish-02 #1: stalls side by side, no gap; the next one held beside them)
+			places.switch_to(&"market")
+			game.coins = 20000
+			game.level = 20
+			await get_tree().create_timer(1.5).timeout
+			var hm: MarketBase = places.places[&"market"]
+			if hm.has_method("set_hour"):
+				hm.set_hour(11.0)
+			var hg: MarketGrid = game.rules.market_grid()
+			var stall: BuildPieceData = MarketGrid.piece_data(&"goldfish_stall")
+			var near: Vector2i = hg.cell_of(hm.camera.target_position)
+			var best: Vector2i = Vector2i(-1, -1)
+			var best_turn: int = 0
+			var best_d: int = 1 << 30
+			for c: Variant in hg.connected():  # (a straight bit of path with free land beside it: north of it, or west)
+				var cell: Vector2i = c
+				for t: int in [0, 3]:
+					var along: Vector2i = Vector2i(1, 0) if t == 0 else Vector2i(0, 1)
+					var back: Vector2i = Vector2i(0, -1) if t == 0 else Vector2i(-1, 0)
+					var ok: bool = true
+					for k: int in 4:
+						var pc: Vector2i = cell + along * k
+						ok = ok and hg.walkable(pc)
+						for b: int in [1, 2]:
+							ok = ok and not hg.taken(pc + back * b) and hg.owned_cell(pc + back * b) and hg.kind(pc + back * b) == "land"
+					var dist: int = absi(cell.x - near.x) + absi(cell.y - near.y)
+					if ok and dist < best_d:
+						best_d = dist
+						best = cell
+						best_turn = t
+			if best.x >= 0:
+				var hs: Vector2i = stall.hsize(best_turn)
+				var step: Vector2i = Vector2i(hs.x, 0) if best_turn == 0 else Vector2i(0, hs.y)
+				var first: Vector2i = Vector2i(best.x * 2, best.y * 2 - hs.y) if best_turn == 0 else Vector2i(best.x * 2 - hs.x, best.y * 2)
+				for k: int in 2:
+					var aq: Array = MarketGrid.at_q(first + step * k)
+					await ask(&"place_piece", {"id": "goldfish_stall", "x": aq[0].x, "z": aq[0].y, "turn": best_turn, "q": aq[1], "confirmed": true})
+				hm.world.sync()
+				var third: Array = MarketGrid.at_q(first + step * 2)
+				var mid: Vector3 = hm.world.grid.piece_center(stall, third[0], best_turn, third[1])
+				hm.camera.target_position = mid - Vector3(step.x, 0, step.y) * MarketGrid.HALF
+				hm.camera.target_zoom = 0.06
+				builder.toggle()
+				builder.close_catalogue()
+				builder.turn = best_turn
+				builder.selected = stall
+				builder._make_ghost(stall, false)
+				await get_tree().create_timer(0.8).timeout
+				var screen: Vector2 = hm.camera.camera.unproject_position(mid) if hm.camera.camera != null else Vector2.ZERO
+				get_viewport().warp_mouse(screen)
+				builder._mouse = screen
 		"quarters":  # (D297: four small things on one market cell)
 			places.switch_to(&"market")
 			game.coins = 5000

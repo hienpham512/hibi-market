@@ -19,3 +19,4 @@ fixed = true
 keeper = &"s12_ishida"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(2.76, 1.64)

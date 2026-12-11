@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_wind_chime_stand_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck")
+base = Vector2(1.62, 0.4)
 tags = PackedStringArray("festive", "calm")

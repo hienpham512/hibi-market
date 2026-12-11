@@ -16,4 +16,5 @@ atmosphere = 4
 icon = "catalog_tree_plum_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(5.32, 5.53)
 tags = PackedStringArray("flowers", "nature", "shade")

@@ -16,3 +16,4 @@ atmosphere = 1
 icon = "catalog_crate_pile_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck")
+base = Vector2(1.83, 0.52)

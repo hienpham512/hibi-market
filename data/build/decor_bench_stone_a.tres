@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_bench_stone_a"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "rim")
+base = Vector2(1.44, 0.47)
 tags = PackedStringArray("calm")

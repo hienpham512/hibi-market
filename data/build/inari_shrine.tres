@@ -17,4 +17,5 @@ atmosphere = 6
 icon = "catalog_shrine_mini_a"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(5.0, 4.22)
 tags = PackedStringArray("shrine", "fox")

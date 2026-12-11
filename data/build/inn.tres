@@ -17,3 +17,4 @@ town = &"ryokan"
 icon = "town_ryokan"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(9.12, 11.76)

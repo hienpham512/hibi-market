@@ -1429,11 +1429,7 @@ var _grid: MarketGrid = null
 func market_grid() -> MarketGrid:
 	if _grid == null:
 		_grid = MarketGrid.new(load(MARKET_TERRAIN) as WorldTerrain)
-	_grid.pieces.clear()
-	_grid.ground_at.clear()
-	_grid.object_at.clear()
-	_grid.on_at.clear()
-	_grid.quarter_at.clear()
+	_grid.clear_pieces()
 	_grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
@@ -1504,7 +1500,7 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
-		route = grid.route_to_road(d, at, turn)
+		route = grid.route_to_road(d, at, turn, 24, "", q)
 		why = &""
 	if why != &"":
 		return _no(why)
@@ -1582,7 +1578,7 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
-		route = grid.route_to_road(d, at, turn, 24, String(p.uid))
+		route = grid.route_to_road(d, at, turn, 24, String(p.uid), q)
 		why = &""
 	if why != &"":
 		return _no(why)

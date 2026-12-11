@@ -17,3 +17,4 @@ atmosphere = 8
 icon = "town_hall"
 sits_on = PackedStringArray("ground")
 surfaces = {"wall": 4}
+base = Vector2(14.08, 12.08)

@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_gate_small_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(2.46, 2.19)
 tags = PackedStringArray("shrine")

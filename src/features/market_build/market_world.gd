@@ -80,11 +80,7 @@ func _ready() -> void:
 func rebuild_all() -> void:
 	for uid: String in nodes.keys():
 		_despawn(uid)
-	grid.pieces.clear()
-	grid.ground_at.clear()
-	grid.object_at.clear()
-	grid.on_at.clear()
-	grid.quarter_at.clear()
+	grid.clear_pieces()
 	grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		_spawn(p)
@@ -139,7 +135,7 @@ func _spawn(p: Dictionary) -> void:
 		slot.level = clampi(game.building_level(&"market", StringName(uid), 1), 1, slot.levels.size())
 		slot.in_menu = town.kind == TownBuildingData.Kind.SHOP
 		slot.level_forward = Array([0.0, 0.0, 0.0, 0.0], TYPE_FLOAT, &"", null)
-		var depth: float = float(d.size.y) * MarketGrid.CELL * 0.5
+		var depth: float = float(d.hsize(0).y) * MarketGrid.HALF * 0.5 if d.half() else float(d.size.y) * MarketGrid.CELL * 0.5  # (#1)
 		slot.buy_distance = Array([depth + 0.7, depth + 0.7, depth + 0.7, depth + 0.7], TYPE_FLOAT, &"", null)
 		slot.set_meta(&"type", town)
 		slot.set_meta(&"piece", d)
@@ -594,7 +590,7 @@ func _seed_near(id: String, near: Vector2i, radius: int) -> bool:
 				for t: int in 4:
 					var at: Vector2i = near + Vector2i(dx, dy)
 					var clear: bool = true
-					for c: Vector2i in d.footprint(at, t):
+					for c: Vector2i in grid.cells_of(d, at, t):
 						if TUTORIAL_SPOT.has_point(c):
 							clear = false
 					if clear and grid.check(d, at, t) == &"":

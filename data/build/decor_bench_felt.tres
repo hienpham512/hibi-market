@@ -16,4 +16,5 @@ atmosphere = 3
 icon = "catalog_bench_felt"
 on_water = false
 sits_on = PackedStringArray("ground", "path", "deck", "rim")
+base = Vector2(1.42, 0.51)
 tags = PackedStringArray("calm")

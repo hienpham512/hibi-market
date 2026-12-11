@@ -16,4 +16,5 @@ atmosphere = 2
 icon = "catalog_azalea_bush_a"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(1.45, 1.41)
 tags = PackedStringArray("flowers", "nature")

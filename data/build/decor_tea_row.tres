@@ -16,3 +16,4 @@ atmosphere = 2
 icon = "catalog_tea_row"
 on_water = false
 sits_on = PackedStringArray("ground")
+base = Vector2(4.1, 1.47)

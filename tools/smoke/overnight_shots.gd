@@ -18,7 +18,7 @@ func _initialize() -> void:
 			out = a.substr(6)
 		elif a.begins_with("--only="):
 			only = a.substr(7).split(",")
-	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "tree_hover", "paddies", "town", "farm_store", "confirm", "info", "staff", "pen", "sits_on", "build_farm", "forest", "tool_shop", "tool_shop_farm", "fishermen", "foot_farm", "quarters", "grass_base", "grass_farm", "markers", "hud_menus", "helper_work", "helper_card", "weather_tips", "today_tasks", "orders_tabs", "land_sale", "home_people", "water_light", "water_light_off", "guide", "workshop", "sale_bar",
+	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "tree_hover", "paddies", "town", "farm_store", "confirm", "info", "staff", "pen", "sits_on", "build_farm", "forest", "tool_shop", "tool_shop_farm", "fishermen", "foot_farm", "quarters", "hug", "grass_base", "grass_farm", "markers", "hud_menus", "helper_work", "helper_card", "weather_tips", "today_tasks", "orders_tabs", "land_sale", "home_people", "water_light", "water_light_off", "guide", "workshop", "sale_bar",
 		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse", "farmhouse_back",
 		"achievements", "news"]
 	if not only.is_empty():
