@@ -18,10 +18,11 @@ const BY_WEATHER: Dictionary = {
 }
 ## season -> the goods wanted all season long
 const BY_SEASON: Dictionary = {
-	"Spring": ["strawberry", "ichigo_daifuku", "dango", "cabbage", "matcha"],
-	"Summer": ["matcha_latte", "grilled_ayu", "ayu", "purin", "tamagoyaki", "onigiri"],
-	"Autumn": ["sweet_potato", "kabocha", "persimmon", "imo_yokan", "senbei", "carp_kabayaki"],
-	"Winter": ["daikon", "houtou", "mikan", "clam_soup", "hojicha", "tai_shioyaki"],
+	# (D261: each season's own crops and the stall dishes of the season are wanted too: its little festival)
+	"Spring": ["strawberry", "ichigo_daifuku", "dango", "cabbage", "matcha", "bamboo_shoot", "sakura_leaf"],
+	"Summer": ["matcha_latte", "grilled_ayu", "ayu", "purin", "tamagoyaki", "onigiri", "edamame", "cucumber", "watermelon", "kakigori"],
+	"Autumn": ["sweet_potato", "kabocha", "persimmon", "imo_yokan", "senbei", "carp_kabayaki", "chestnut", "matsutake", "tempura"],
+	"Winter": ["daikon", "houtou", "mikan", "clam_soup", "hojicha", "tai_shioyaki", "napa_cabbage", "yuzu", "oden"],
 }
 ## weather kind -> the town's businesses that do better in it ("CLEAR_SUMMER": clear days in summer)
 const TOWN_BY_WEATHER: Dictionary = {

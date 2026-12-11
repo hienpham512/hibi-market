@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorSetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/customers/decor_set_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"herb_garden"
+display_name = "Pharmacy herb garden"
+pieces = {"pharmacy": 1, "decor_planter_wood_a": 2, "decor_pot_plant_a": 2, "decor_rain_barrel_a": 1}
+atmosphere_bonus = 10
+draws = PackedStringArray("c19_midori", "c23_asa", "y21_amabie")

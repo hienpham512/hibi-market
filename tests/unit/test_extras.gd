@@ -63,3 +63,19 @@ func test_blessing_and_achievements() -> void:
 	_ask(&"earn_achievement", {"id": "waters"})
 	assert_eq(Extras.title(game), "Seaside", "its title for the gate")
 	_teardown()
+
+
+## D261: the achievements book: about sixty, each on one of its pages, every id once.
+func test_achievements_book() -> void:
+	assert_true(Extras.ACHIEVEMENTS.size() >= 55, "about sixty achievements (%d)" % Extras.ACHIEVEMENTS.size())
+	var ids: Dictionary = {}
+	for a: Array in Extras.ACHIEVEMENTS:
+		assert_false(ids.has(String(a[0])), "%s once" % a[0])
+		ids[String(a[0])] = true
+		assert_true(Extras.PAGES.has(Extras.page_of(a)), "%s on a page" % a[0])
+	var g := GameState.new()
+	g.saving = false
+	g.load_data()
+	for a: Array in Extras.ACHIEVEMENTS:
+		var p: Vector2i = Extras.progress(g, a)
+		assert_true(p.y > 0 and p.x <= p.y, "%s has a progress" % a[0])

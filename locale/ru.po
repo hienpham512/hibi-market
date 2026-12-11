@@ -198,6 +198,9 @@ msgstr "Ловушка в руке: нажмите на место рыбалк�
 msgid "A fisherman's catch: %s"
 msgstr "Улов рыбака: %s"
 
+msgid "A furnished room"
+msgstr "Обставленная комната"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
 
@@ -207,8 +210,23 @@ msgstr "Подарок от Куроды: уличный фонарь (Стро�
 msgid "A happy customer"
 msgstr "Довольный покупатель"
 
+msgid "A hundred crates"
+msgstr "Сто ящиков"
+
+msgid "A hundred fish"
+msgstr "Сто рыб"
+
+msgid "A hundred seeds sown"
+msgstr "Сто посевов"
+
+msgid "A hundred sold"
+msgstr "Сто продаж"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "Прибыл легендарный гость: %s"
+
+msgid "A legendary visit"
+msgstr "Легендарный визит"
 
 msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
 msgstr "Пришло письмо от ученика, которого она учила пятьдесят лет назад. Она перечитывает его каждый обед."
@@ -218,6 +236,9 @@ msgstr "Пришло письмо от моей ученицы, спустя с�
 
 msgid "A market fair: more customers come"
 msgstr "Ярмарка: покупателей больше"
+
+msgid "A mythic visitor"
+msgstr "Мифический гость"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "Новая грядка в любом месте фермы"
@@ -234,17 +255,32 @@ msgstr "Пакетик из %d семян · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "К нему проложена тропинка до дороги"
 
+msgid "A plot past the fence"
+msgstr "Грядка за оградой"
+
 msgid "A pond to fish in"
 msgstr "Пруд для рыбалки"
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
+msgid "A rare customer"
+msgstr "Редкий гость"
+
+msgid "A rare seed"
+msgstr "Редкое семя"
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Особый заказ: бабушка Фуми хочет моти. Нажмите на неё, примите заказ и отдайте его через «Заказы»."
 
+msgid "A story begins"
+msgstr "История начинается"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Снова кондитерская! Я Момо. Полки всегда будут полны ваших сладостей."
+
+msgid "A thousand sold"
+msgstr "Тысяча продаж"
 
 msgid "A town of friends"
 msgstr "Город друзей"
@@ -318,6 +354,9 @@ msgstr "Все места для заказов заняты: сначала в�
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
+msgid "All the land"
+msgstr "Вся земля"
+
 msgid "All the land is yours."
 msgstr "Вся земля ваша."
 
@@ -336,6 +375,9 @@ msgstr "Амабиэ приходит с пляжа пожелать город�
 msgid "An empty orchard plot"
 msgstr "Пустой участок сада"
 
+msgid "An epic customer"
+msgstr "Эпический гость"
+
 msgid "An orchard"
 msgstr "Сад"
 
@@ -347,6 +389,9 @@ msgstr "А пустой участок рядом, где была кондит�
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "А праздник продолжается! Растите, стройте. Кто знает, кто придёт следующим?"
+
+msgid "Angler"
+msgstr "Рыболов"
 
 msgid "Animals"
 msgstr "Животные"
@@ -371,6 +416,9 @@ msgstr "Ао — большой добрый óни, который пригиб
 
 msgid "Arched taiko bridge"
 msgstr "Арочный мост тайко"
+
+msgid "Artisan"
+msgstr "Ремесленник"
 
 msgid "At least 2 letters"
 msgstr "Не меньше 2 букв"
@@ -446,6 +494,9 @@ msgstr "Ванная"
 
 msgid "Bedroom"
 msgstr "Спальня"
+
+msgid "Beloved"
+msgstr "Любимый"
 
 msgid "Benji"
 msgstr "Бэндзи"
@@ -819,6 +870,12 @@ msgstr "Собрать товаров из мастерских и от живо
 msgid "Collect all"
 msgstr "Собрать всё"
 
+msgid "Collections"
+msgstr "Коллекции"
+
+msgid "Collector"
+msgstr "Коллекционер"
+
 msgid "Coming soon"
 msgstr "Скоро"
 
@@ -872,6 +929,9 @@ msgstr "Книга гостей"
 
 msgid "Customer rarity"
 msgstr "Редкость гостей"
+
+msgid "Customers"
+msgstr "Гости"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
@@ -1059,11 +1119,29 @@ msgstr "Вечера в чайной, лунные ночи"
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
 
+msgid "Every chapter"
+msgstr "Все главы"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Все ящики погружены! Награда — кокородзукэ."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
+
+msgid "Every fish"
+msgstr "Все рыбы"
+
+msgid "Every rare customer"
+msgstr "Все редкие гости"
+
+msgid "Every rare seed"
+msgstr "Все редкие семена"
+
+msgid "Every recipe"
+msgstr "Все рецепты"
+
+msgid "Every room furnished"
+msgstr "Все комнаты обставлены"
 
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Все места заняты: подождите, пока освободится столик."
@@ -1113,6 +1191,9 @@ msgstr "Товары для фермы"
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
+msgid "Fed the animals fifty times"
+msgstr "Покормили животных пятьдесят раз"
+
 msgid "Feed all"
 msgstr "Покормить всех"
 
@@ -1149,8 +1230,17 @@ msgstr "Праздник"
 msgid "Fields"
 msgstr "Поля"
 
+msgid "Fifty goods made"
+msgstr "Пятьдесят товаров сделано"
+
+msgid "Fifty kokorozuke"
+msgstr "Пятьдесят кокородзукэ"
+
 msgid "Fifty orders"
 msgstr "Пятьдесят заказов"
+
+msgid "Fifty sold to spirits"
+msgstr "Пятьдесят продаж духам"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "Выполните 2 заказа торговой лодки"
@@ -1172,6 +1262,9 @@ msgstr "Выполнить заказ"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
+
+msgid "First goods on a shelf"
+msgstr "Первые товары на полке"
 
 msgid "First harvest"
 msgstr "Первый урожай"
@@ -1202,6 +1295,15 @@ msgstr "Рыбалка"
 
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
+
+msgid "Five hundred goods made"
+msgstr "Пятьсот товаров сделано"
+
+msgid "Five hundred harvests"
+msgstr "Пятьсот урожаев"
+
+msgid "Five lost things returned"
+msgstr "Возвращено пять потерянных вещей"
 
 msgid "Floor cushions"
 msgstr "Подушки для сидения"
@@ -1274,6 +1376,9 @@ msgstr "Мебель"
 
 msgid "Futon"
 msgstr "Футон"
+
+msgid "Fuyu no ichi: the winter market"
+msgstr "Фую но ити: зимняя ярмарка"
 
 msgid "Garden gate"
 msgstr "Садовая калитка"
@@ -1349,6 +1454,9 @@ msgstr "Горо"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "Лесоруб Горо ворчит на цены, а потом, пока вы не смотрите, оставляет на прилавке немного сверху."
+
+msgid "Gourmet"
+msgstr "Гурман"
 
 msgid "Grandfather Kame"
 msgstr "Дедушка Камэ"
@@ -1437,11 +1545,17 @@ msgstr "Хана"
 msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
 msgstr "Хана заходит после уроков с подругами. Она копит, чтобы купить младшему брату данго на день рождения."
 
+msgid "Hanami: the cherry blossom festival"
+msgstr "Ханами: праздник цветения сакуры"
+
 msgid "Handcart"
 msgstr "Тележка"
 
 msgid "Hanging scroll"
 msgstr "Свиток какэдзику"
+
+msgid "Harbour"
+msgstr "Гавань"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "Трудолюбивый парень, поёт за мотыгой."
@@ -1557,6 +1671,9 @@ msgstr "Хиро"
 msgid "Hoe"
 msgstr "Мотыга"
 
+msgid "Homemaker"
+msgstr "Хозяин дома"
+
 msgid "Homes"
 msgstr "Дома"
 
@@ -1625,6 +1742,9 @@ msgstr "Имо ёкан"
 
 msgid "In %s"
 msgstr "Сезон: %s"
+
+msgid "In season"
+msgstr "По сезону"
 
 msgid "In the box"
 msgstr "В коробке"
@@ -1752,6 +1872,9 @@ msgstr "Дзельква"
 msgid "Kiku"
 msgstr "Кику"
 
+msgid "Kind-hearted"
+msgstr "Добросердечный"
+
 msgid "Kinzo"
 msgstr "Киндзо"
 
@@ -1847,6 +1970,9 @@ msgstr "Земельная контора"
 
 msgid "Land rent"
 msgstr "Аренда земли"
+
+msgid "Landowner"
+msgstr "Землевладелец"
 
 msgid "Language"
 msgstr "Язык"
@@ -1950,6 +2076,9 @@ msgstr "Погружено"
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Посмотрите поближе: нажмите на лавку, чтобы увидеть продажи, и попробуйте «Вид спереди» с улицы."
 
+msgid "Lord of the market"
+msgstr "Хозяин рынка"
+
 msgid "Lost items"
 msgstr "Потерянные вещи"
 
@@ -2007,11 +2136,17 @@ msgstr "Уровень рынка %d!"
 msgid "Market level 10"
 msgstr "Рынок, уровень 10"
 
+msgid "Market level 20"
+msgstr "Уровень рынка 20"
+
 msgid "Masa"
 msgstr "Маса"
 
 msgid "Mask stall"
 msgstr "Прилавок масок"
+
+msgid "Master farmer"
+msgstr "Мастер-фермер"
 
 msgid "Master volume"
 msgstr "Общая громкость"
@@ -2039,6 +2174,9 @@ msgstr "Среднее"
 
 msgid "Menu board"
 msgstr "Доска меню"
+
+msgid "Merchant"
+msgstr "Купец"
 
 msgid "Merchant boat"
 msgstr "Торговая лодка"
@@ -2090,6 +2228,9 @@ msgstr "Момо"
 
 msgid "Moon"
 msgstr "Луна"
+
+msgid "Moonlit"
+msgstr "Лунный"
 
 msgid "More"
 msgstr "Ещё"
@@ -2178,6 +2319,9 @@ msgstr "Пекинская капуста"
 msgid "Natsu"
 msgstr "Нацу"
 
+msgid "Natsu matsuri: the summer festival"
+msgstr "Нацу мацури: летний праздник"
+
 msgid "Nature"
 msgstr "Природа"
 
@@ -2207,6 +2351,9 @@ msgstr "Новые страницы книги гостей: %d"
 
 msgid "New game"
 msgstr "Новая игра"
+
+msgid "New land"
+msgstr "Новая земля"
 
 msgid "New land cleared: %d more plots!"
 msgstr "Новая земля расчищена: ещё %d грядок!"
@@ -2571,6 +2718,9 @@ msgstr "Хурма"
 msgid "Pharmacy"
 msgstr "Аптека"
 
+msgid "Pharmacy herb garden"
+msgstr "Аптечный огород трав"
+
 msgid "Photo"
 msgstr "Фото"
 
@@ -2774,6 +2924,9 @@ msgstr "Рэн"
 
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Рэн играет на флейте у моста. Когда на рынке людно, он играет быстрее, и покупатели шагают в такт."
+
+msgid "Renowned"
+msgstr "Знаменитый"
 
 msgid "Rent by the day"
 msgstr "Арендовать посуточно"
@@ -3006,6 +3159,9 @@ msgstr "Моллюски сидзими"
 msgid "Ship crate"
 msgstr "Ящик для судна"
 
+msgid "Shipper"
+msgstr "Судовладелец"
+
 msgid "Ships"
 msgstr "Корабли"
 
@@ -3228,6 +3384,9 @@ msgstr "История"
 msgid "Story cards"
 msgstr "Карточки историй"
 
+msgid "Storyteller"
+msgstr "Сказитель"
+
 msgid "Strawberries"
 msgstr "Клубника"
 
@@ -3390,11 +3549,29 @@ msgstr "Темпура"
 msgid "Tempura stall"
 msgstr "Лавка темпуры"
 
+msgid "Ten crates loaded"
+msgstr "Погружено десять ящиков"
+
 msgid "Ten customers met"
 msgstr "Десять гостей"
 
+msgid "Ten homes"
+msgstr "Десять домов"
+
+msgid "Ten pieces of furniture"
+msgstr "Десять предметов мебели"
+
+msgid "Ten remedies for the doctor"
+msgstr "Десять лекарств для доктора"
+
+msgid "Ten residents"
+msgstr "Десять жителей"
+
 msgid "Ten thousand coins"
 msgstr "Десять тысяч монет"
+
+msgid "Ten upgrades"
+msgstr "Десять улучшений"
 
 msgid "Terakoya school"
 msgstr "Школа тэракоя"
@@ -3441,6 +3618,9 @@ msgstr "Приз ярмарки: %s (убран, в режиме стройки)
 msgid "The far bank"
 msgstr "Дальний берег"
 
+msgid "The farm grows"
+msgstr "Ферма растёт"
+
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "Ферма растёт: %s теперь ваш. Ставьте там грядки и пруды."
 
@@ -3470,6 +3650,12 @@ msgstr "Последние семь рынков"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
+
+msgid "The market fair in %d days"
+msgstr "Ярмарка через %d дн."
+
+msgid "The market fair: today!"
+msgstr "Ярмарка: сегодня!"
 
 msgid "The market is closed: open it and customers come to buy."
 msgstr "Рынок закрыт: откройте его, и придут покупатели."
@@ -3573,6 +3759,9 @@ msgstr "Их история ещё впереди."
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."
 
+msgid "Thirty decorations"
+msgstr "Тридцать украшений"
+
 msgid "This is our name"
 msgstr "Это наше имя"
 
@@ -3584,6 +3773,12 @@ msgstr "Это место само обслуживает покупателей
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Этот чай… моя покойная жена заваривала точно так же."
+
+msgid "Three homes"
+msgstr "Три дома"
+
+msgid "Three ponds"
+msgstr "Три пруда"
 
 msgid "Three sets"
 msgstr "Три набора"
@@ -3657,6 +3852,9 @@ msgstr "Итого"
 msgid "Total: %d銭"
 msgstr "Итого: %d銭"
 
+msgid "Town"
+msgstr "Город"
+
 msgid "Town hall"
 msgstr "Ратуша"
 
@@ -3665,6 +3863,9 @@ msgstr "Городские новости"
 
 msgid "Town well"
 msgstr "Городской колодец"
+
+msgid "Townbuilder"
+msgstr "Градостроитель"
 
 msgid "Townhouse"
 msgstr "Городской дом"
@@ -3677,6 +3878,9 @@ msgstr "Деревья"
 
 msgid "Tsukimi udon"
 msgstr "Цукими-удон"
+
+msgid "Tsukimi: the moon-viewing festival"
+msgstr "Цукими: праздник любования луной"
 
 msgid "Tsukumogami"
 msgstr "Цукумогами"
@@ -3695,6 +3899,24 @@ msgstr "Повернуть (R)"
 
 msgid "Tutorial"
 msgstr "Обучение"
+
+msgid "Twenty chapters read"
+msgstr "Прочитано двадцать глав"
+
+msgid "Twenty recipes"
+msgstr "Двадцать рецептов"
+
+msgid "Twenty wishes granted"
+msgstr "Исполнено двадцать желаний"
+
+msgid "Twenty-five customers met"
+msgstr "Встречено двадцать пять гостей"
+
+msgid "Twenty-five harvests"
+msgstr "Двадцать пять урожаев"
+
+msgid "Two hundred orders"
+msgstr "Двести заказов"
 
 msgid "Tōrō"
 msgstr "Торо"
@@ -3842,6 +4064,9 @@ msgstr "Пшеница"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
+
+msgid "When the sea opens, ships will call at the port."
+msgstr "Когда откроется море, в порт будут заходить корабли."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Пока вас не было: продано %d, +%d銭"

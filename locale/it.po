@@ -198,6 +198,9 @@ msgstr "Una nassa in mano: clicca un punto di pesca per posarla."
 msgid "A fisherman's catch: %s"
 msgstr "Il pescato del pescatore: %s"
 
+msgid "A furnished room"
+msgstr "Una stanza arredata"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un regalo da %s: una lanterna da neve da posare (magazzino)."
 
@@ -207,8 +210,23 @@ msgstr "Un regalo da Kuroda: un lampione da posare (Costruisci, Decorazioni)."
 msgid "A happy customer"
 msgstr "Un cliente felice"
 
+msgid "A hundred crates"
+msgstr "Cento casse"
+
+msgid "A hundred fish"
+msgstr "Cento pesci"
+
+msgid "A hundred seeds sown"
+msgstr "Cento semi piantati"
+
+msgid "A hundred sold"
+msgstr "Cento vendite"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "È arrivato un ospite leggendario: %s"
+
+msgid "A legendary visit"
+msgstr "Una visita leggendaria"
 
 msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
 msgstr "È arrivata una lettera da un alunno di cinquant'anni fa. La rilegge a ogni pausa pranzo."
@@ -218,6 +236,9 @@ msgstr "È arrivata una lettera da una mia studentessa, dopo quarant'anni. Pensa
 
 msgid "A market fair: more customers come"
 msgstr "Fiera del mercato: arrivano più clienti"
+
+msgid "A mythic visitor"
+msgstr "Un visitatore mitico"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "Un nuovo campo, ovunque nella fattoria"
@@ -234,17 +255,32 @@ msgstr "Una bustina di %d semi · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "È stato posato un sentiero fino alla strada"
 
+msgid "A plot past the fence"
+msgstr "Un campo oltre il recinto"
+
 msgid "A pond to fish in"
 msgstr "Uno stagno per pescare"
 
 msgid "A random one of a tier:"
 msgstr "Uno a caso di un grado:"
 
+msgid "A rare customer"
+msgstr "Un cliente raro"
+
+msgid "A rare seed"
+msgstr "Un seme raro"
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Una richiesta speciale: nonna Fumi vuole dei mochi. Cliccala, accetta, poi consegna dagli Ordini."
 
+msgid "A story begins"
+msgstr "Comincia una storia"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "Di nuovo una pasticceria! Sono Momo. Terrò gli scaffali pieni dei tuoi dolci."
+
+msgid "A thousand sold"
+msgstr "Mille vendite"
 
 msgid "A town of friends"
 msgstr "Una città di amici"
@@ -318,6 +354,9 @@ msgstr "Tutti gli slot sono pieni: consegnane prima uno."
 msgid "All other stalls"
 msgstr "Tutte le altre bancarelle"
 
+msgid "All the land"
+msgstr "Tutta la terra"
+
 msgid "All the land is yours."
 msgstr "Tutta la terra è tua."
 
@@ -336,6 +375,9 @@ msgstr "Amabie arriva dalla spiaggia per augurare salute al paese. I bambini la 
 msgid "An empty orchard plot"
 msgstr "Un posto libero del frutteto"
 
+msgid "An epic customer"
+msgstr "Un cliente epico"
+
 msgid "An orchard"
 msgstr "Un frutteto"
 
@@ -347,6 +389,9 @@ msgstr "E quel lotto vuoto accanto a me, dov'era la pasticceria... qualcuno dovr
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "E la festa continua! Continua a coltivare, a costruire. Chissà chi arriverà?"
+
+msgid "Angler"
+msgstr "Pescatore"
 
 msgid "Animals"
 msgstr "Animali"
@@ -371,6 +416,9 @@ msgstr "Ao è un oni grande e gentile che si china sotto ogni tetto. È timido p
 
 msgid "Arched taiko bridge"
 msgstr "Ponte taiko ad arco"
+
+msgid "Artisan"
+msgstr "Artigiano"
 
 msgid "At least 2 letters"
 msgstr "Almeno 2 lettere"
@@ -446,6 +494,9 @@ msgstr "Bagno"
 
 msgid "Bedroom"
 msgstr "Camera da letto"
+
+msgid "Beloved"
+msgstr "Amato"
 
 msgid "Benji"
 msgstr "Benji"
@@ -819,6 +870,12 @@ msgstr "Raccogliere %d prodotti da laboratori e animali"
 msgid "Collect all"
 msgstr "Raccogli tutto"
 
+msgid "Collections"
+msgstr "Collezioni"
+
+msgid "Collector"
+msgstr "Collezionista"
+
 msgid "Coming soon"
 msgstr "Prossimamente"
 
@@ -872,6 +929,9 @@ msgstr "Libro dei clienti"
 
 msgid "Customer rarity"
 msgstr "Rarità dei clienti"
+
+msgid "Customers"
+msgstr "Clienti"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "I clienti vengono più spesso per le decorazioni che amano."
@@ -1059,11 +1119,29 @@ msgstr "Le sere alla casa da tè, notti di luna"
 msgid "Evenings near the bridge"
 msgstr "Le sere vicino al ponte"
 
+msgid "Every chapter"
+msgstr "Tutti i capitoli"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "Tutte le casse caricate! Un premio in kokorozuke."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Ogni decorazione e attrazione aggiunge atmosfera."
+
+msgid "Every fish"
+msgstr "Tutti i pesci"
+
+msgid "Every rare customer"
+msgstr "Tutti i clienti rari"
+
+msgid "Every rare seed"
+msgstr "Tutti i semi rari"
+
+msgid "Every recipe"
+msgstr "Tutte le ricette"
+
+msgid "Every room furnished"
+msgstr "Tutte le stanze arredate"
 
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Tutti i posti sono occupati: aspetta che si liberi un tavolo."
@@ -1113,6 +1191,9 @@ msgstr "Articoli agricoli"
 msgid "Favourite goods found: %d/%d"
 msgstr "Prodotti preferiti trovati: %d/%d"
 
+msgid "Fed the animals fifty times"
+msgstr "Nutrito gli animali cinquanta volte"
+
 msgid "Feed all"
 msgstr "Nutri tutti"
 
@@ -1149,8 +1230,17 @@ msgstr "Festoso"
 msgid "Fields"
 msgstr "Campi"
 
+msgid "Fifty goods made"
+msgstr "Cinquanta merci prodotte"
+
+msgid "Fifty kokorozuke"
+msgstr "Cinquanta kokorozuke"
+
 msgid "Fifty orders"
 msgstr "Cinquanta ordini"
+
+msgid "Fifty sold to spirits"
+msgstr "Cinquanta vendite agli spiriti"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "Completa 2 ordini della barca mercantile"
@@ -1172,6 +1262,9 @@ msgstr "Completa l'ordine"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
+
+msgid "First goods on a shelf"
+msgstr "Prime merci sul banco"
 
 msgid "First harvest"
 msgstr "Primo raccolto"
@@ -1202,6 +1295,15 @@ msgstr "Pesca"
 
 msgid "Fishmonger"
 msgstr "Pescheria"
+
+msgid "Five hundred goods made"
+msgstr "Cinquecento merci prodotte"
+
+msgid "Five hundred harvests"
+msgstr "Cinquecento raccolti"
+
+msgid "Five lost things returned"
+msgstr "Cinque oggetti smarriti restituiti"
 
 msgid "Floor cushions"
 msgstr "Cuscini da pavimento"
@@ -1274,6 +1376,9 @@ msgstr "Mobili"
 
 msgid "Futon"
 msgstr "Futon"
+
+msgid "Fuyu no ichi: the winter market"
+msgstr "Fuyu no ichi: il mercato d'inverno"
 
 msgid "Garden gate"
 msgstr "Cancello del giardino"
@@ -1349,6 +1454,9 @@ msgstr "Goro"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "Goro il taglialegna brontola sui prezzi, poi lascia qualcosa in più sul banco quando non guardi."
+
+msgid "Gourmet"
+msgstr "Buongustaio"
 
 msgid "Grandfather Kame"
 msgstr "Nonno Kame"
@@ -1437,11 +1545,17 @@ msgstr "Hana"
 msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
 msgstr "Hana passa dopo la scuola con le amiche. Sta risparmiando per comprare un dango al fratellino per il compleanno."
 
+msgid "Hanami: the cherry blossom festival"
+msgstr "Hanami: la festa dei ciliegi"
+
 msgid "Handcart"
 msgstr "Carretto"
 
 msgid "Hanging scroll"
 msgstr "Rotolo appeso"
+
+msgid "Harbour"
+msgstr "Porto"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "Giovane laborioso che canta zappando."
@@ -1557,6 +1671,9 @@ msgstr "Hiro"
 msgid "Hoe"
 msgstr "Zappa"
 
+msgid "Homemaker"
+msgstr "Padrone di casa"
+
 msgid "Homes"
 msgstr "Case"
 
@@ -1625,6 +1742,9 @@ msgstr "Imo yōkan"
 
 msgid "In %s"
 msgstr "In %s"
+
+msgid "In season"
+msgstr "Di stagione"
 
 msgid "In the box"
 msgstr "Nella scatola"
@@ -1752,6 +1872,9 @@ msgstr "Zelkova"
 msgid "Kiku"
 msgstr "Kiku"
 
+msgid "Kind-hearted"
+msgstr "Di buon cuore"
+
 msgid "Kinzo"
 msgstr "Kinzo"
 
@@ -1847,6 +1970,9 @@ msgstr "Ufficio terreni"
 
 msgid "Land rent"
 msgstr "Affitto del terreno"
+
+msgid "Landowner"
+msgstr "Proprietario terriero"
 
 msgid "Language"
 msgstr "Lingua"
@@ -1950,6 +2076,9 @@ msgstr "Caricata"
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Guarda da vicino: clicca la bancarella per le vendite, poi prova la Vista frontale dalla strada."
 
+msgid "Lord of the market"
+msgstr "Signore del mercato"
+
 msgid "Lost items"
 msgstr "Oggetti smarriti"
 
@@ -2007,11 +2136,17 @@ msgstr "Livello del mercato %d!"
 msgid "Market level 10"
 msgstr "Mercato livello 10"
 
+msgid "Market level 20"
+msgstr "Mercato livello 20"
+
 msgid "Masa"
 msgstr "Masa"
 
 msgid "Mask stall"
 msgstr "Bancarella di maschere"
+
+msgid "Master farmer"
+msgstr "Maestro contadino"
 
 msgid "Master volume"
 msgstr "Volume generale"
@@ -2039,6 +2174,9 @@ msgstr "Media"
 
 msgid "Menu board"
 msgstr "Lavagna del menù"
+
+msgid "Merchant"
+msgstr "Mercante"
 
 msgid "Merchant boat"
 msgstr "Barca mercantile"
@@ -2090,6 +2228,9 @@ msgstr "Momo"
 
 msgid "Moon"
 msgstr "Luna"
+
+msgid "Moonlit"
+msgstr "Al chiaro di luna"
 
 msgid "More"
 msgstr "Altro"
@@ -2178,6 +2319,9 @@ msgstr "Cavolo cinese"
 msgid "Natsu"
 msgstr "Natsu"
 
+msgid "Natsu matsuri: the summer festival"
+msgstr "Natsu matsuri: la festa d'estate"
+
 msgid "Nature"
 msgstr "Natura"
 
@@ -2207,6 +2351,9 @@ msgstr "Nuove pagine del libro clienti: %d"
 
 msgid "New game"
 msgstr "Nuova partita"
+
+msgid "New land"
+msgstr "Nuova terra"
 
 msgid "New land cleared: %d more plots!"
 msgstr "Nuova terra dissodata: %d appezzamenti in più!"
@@ -2571,6 +2718,9 @@ msgstr "Cachi"
 msgid "Pharmacy"
 msgstr "Farmacia"
 
+msgid "Pharmacy herb garden"
+msgstr "Orto di erbe della farmacia"
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -2774,6 +2924,9 @@ msgstr "Ren"
 
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Ren suona il flauto vicino al ponte. Quando il mercato è affollato suona più veloce, e i clienti camminano a ritmo."
+
+msgid "Renowned"
+msgstr "Rinomato"
 
 msgid "Rent by the day"
 msgstr "Affitta a giornata"
@@ -3006,6 +3159,9 @@ msgstr "Vongole shijimi"
 msgid "Ship crate"
 msgstr "Cassa della nave"
 
+msgid "Shipper"
+msgstr "Armatore"
+
 msgid "Ships"
 msgstr "Navi"
 
@@ -3228,6 +3384,9 @@ msgstr "Storia"
 msgid "Story cards"
 msgstr "Carte storia"
 
+msgid "Storyteller"
+msgstr "Cantastorie"
+
 msgid "Strawberries"
 msgstr "Fragole"
 
@@ -3390,11 +3549,29 @@ msgstr "Tempura"
 msgid "Tempura stall"
 msgstr "Banco della tempura"
 
+msgid "Ten crates loaded"
+msgstr "Dieci casse caricate"
+
 msgid "Ten customers met"
 msgstr "Dieci clienti"
 
+msgid "Ten homes"
+msgstr "Dieci case"
+
+msgid "Ten pieces of furniture"
+msgstr "Dieci mobili"
+
+msgid "Ten remedies for the doctor"
+msgstr "Dieci rimedi per la dottoressa"
+
+msgid "Ten residents"
+msgstr "Dieci residenti"
+
 msgid "Ten thousand coins"
 msgstr "Diecimila monete"
+
+msgid "Ten upgrades"
+msgstr "Dieci migliorie"
 
 msgid "Terakoya school"
 msgstr "Scuola terakoya"
@@ -3441,6 +3618,9 @@ msgstr "Il premio della fiera: %s (in deposito, modalità costruzione)."
 msgid "The far bank"
 msgstr "L'altra riva"
 
+msgid "The farm grows"
+msgstr "La fattoria cresce"
+
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "La fattoria cresce: %s è tuo. Metti lì campi e stagni."
 
@@ -3470,6 +3650,12 @@ msgstr "Gli ultimi sette mercati"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Il mercato è chiuso: gli ordini in attesa vengono lasciati (torneranno)."
+
+msgid "The market fair in %d days"
+msgstr "La fiera del mercato tra %d giorni"
+
+msgid "The market fair: today!"
+msgstr "La fiera del mercato: oggi!"
 
 msgid "The market is closed: open it and customers come to buy."
 msgstr "Il mercato è chiuso: aprilo e i clienti verranno a comprare."
@@ -3573,6 +3759,9 @@ msgstr "La sua storia arriverà."
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Salutano con la mano; puoi riassumerli quando vuoi."
 
+msgid "Thirty decorations"
+msgstr "Trenta decorazioni"
+
 msgid "This is our name"
 msgstr "Questo è il nostro nome"
 
@@ -3584,6 +3773,12 @@ msgstr "Questo posto serve da solo i suoi clienti. Un venditore assunto serve pi
 
 msgid "This tea... my late wife made it just like this."
 msgstr "Questo tè... la mia defunta moglie lo faceva proprio così."
+
+msgid "Three homes"
+msgstr "Tre case"
+
+msgid "Three ponds"
+msgstr "Tre stagni"
 
 msgid "Three sets"
 msgstr "Tre set"
@@ -3657,6 +3852,9 @@ msgstr "Totale"
 msgid "Total: %d銭"
 msgstr "Totale: %d銭"
 
+msgid "Town"
+msgstr "Paese"
+
 msgid "Town hall"
 msgstr "Municipio"
 
@@ -3665,6 +3863,9 @@ msgstr "Notizie del paese"
 
 msgid "Town well"
 msgstr "Pozzo del paese"
+
+msgid "Townbuilder"
+msgstr "Costruttore del paese"
 
 msgid "Townhouse"
 msgstr "Casa di città"
@@ -3677,6 +3878,9 @@ msgstr "Alberi"
 
 msgid "Tsukimi udon"
 msgstr "Udon tsukimi"
+
+msgid "Tsukimi: the moon-viewing festival"
+msgstr "Tsukimi: la festa della luna"
 
 msgid "Tsukumogami"
 msgstr "Tsukumogami"
@@ -3695,6 +3899,24 @@ msgstr "Ruota (R)"
 
 msgid "Tutorial"
 msgstr "Tutorial"
+
+msgid "Twenty chapters read"
+msgstr "Venti capitoli letti"
+
+msgid "Twenty recipes"
+msgstr "Venti ricette"
+
+msgid "Twenty wishes granted"
+msgstr "Venti desideri esauditi"
+
+msgid "Twenty-five customers met"
+msgstr "Venticinque clienti incontrati"
+
+msgid "Twenty-five harvests"
+msgstr "Venticinque raccolti"
+
+msgid "Two hundred orders"
+msgstr "Duecento ordini"
 
 msgid "Tōrō"
 msgstr "Tōrō"
@@ -3842,6 +4064,9 @@ msgstr "Grano"
 
 msgid "When the bridge is open (travellers)"
 msgstr "Quando il ponte è aperto (viaggiatori)"
+
+msgid "When the sea opens, ships will call at the port."
+msgstr "Quando il mare si aprirà, le navi faranno scalo al porto."
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "Mentre eri via: %d vendite, +%d銭"

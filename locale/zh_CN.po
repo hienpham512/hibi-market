@@ -198,6 +198,9 @@ msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
 msgid "A fisherman's catch: %s"
 msgstr "渔夫的渔获：%s"
 
+msgid "A furnished room"
+msgstr "布置好的房间"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
@@ -207,8 +210,23 @@ msgstr "黑田送的礼物：一盏街灯（建造 → 装饰）。"
 msgid "A happy customer"
 msgstr "开心的客人"
 
+msgid "A hundred crates"
+msgstr "一百个货箱"
+
+msgid "A hundred fish"
+msgstr "一百条鱼"
+
+msgid "A hundred seeds sown"
+msgstr "播种一百次"
+
+msgid "A hundred sold"
+msgstr "卖出一百件"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "传说中的客人光临了：%s"
+
+msgid "A legendary visit"
+msgstr "传说级来访"
 
 msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
 msgstr "一封信来自她五十年前教过的学生。她每天午休都要重读一遍。"
@@ -218,6 +236,9 @@ msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
 
 msgid "A market fair: more customers come"
 msgstr "市集庙会：顾客更多"
+
+msgid "A mythic visitor"
+msgstr "神话级来客"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "新田地，可放在农场任意处"
@@ -234,17 +255,32 @@ msgstr "一包%d粒种子 · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
 
+msgid "A plot past the fence"
+msgstr "栅栏外的田地"
+
 msgid "A pond to fish in"
 msgstr "可钓鱼的池塘"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
+msgid "A rare customer"
+msgstr "稀有客人"
+
+msgid "A rare seed"
+msgstr "稀有种子"
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
 
+msgid "A story begins"
+msgstr "故事开始"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
+
+msgid "A thousand sold"
+msgstr "卖出一千件"
 
 msgid "A town of friends"
 msgstr "朋友之镇"
@@ -318,6 +354,9 @@ msgstr "订单栏已满：先交付一个吧。"
 msgid "All other stalls"
 msgstr "其他所有摊位"
 
+msgid "All the land"
+msgstr "所有土地"
+
 msgid "All the land is yours."
 msgstr "所有土地都是你的了。"
 
@@ -336,6 +375,9 @@ msgstr "阿玛比埃从海边来，祝福小镇健康平安。孩子们会把她
 msgid "An empty orchard plot"
 msgstr "空的果园地块"
 
+msgid "An epic customer"
+msgstr "史诗级客人"
+
 msgid "An orchard"
 msgstr "果园"
 
@@ -347,6 +389,9 @@ msgstr "还有我旁边那块空地，以前是甜点铺……要是有人重新
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁呢？"
+
+msgid "Angler"
+msgstr "垂钓者"
 
 msgid "Animals"
 msgstr "动物"
@@ -371,6 +416,9 @@ msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自
 
 msgid "Arched taiko bridge"
 msgstr "拱形太鼓桥"
+
+msgid "Artisan"
+msgstr "匠人"
 
 msgid "At least 2 letters"
 msgstr "至少 2 个字"
@@ -446,6 +494,9 @@ msgstr "浴室"
 
 msgid "Bedroom"
 msgstr "卧室"
+
+msgid "Beloved"
+msgstr "深受喜爱"
 
 msgid "Benji"
 msgstr "弁二"
@@ -819,6 +870,12 @@ msgstr "从工坊和动物处收取 %d 件货物"
 msgid "Collect all"
 msgstr "全部收取"
 
+msgid "Collections"
+msgstr "收藏"
+
+msgid "Collector"
+msgstr "收藏家"
+
 msgid "Coming soon"
 msgstr "敬请期待"
 
@@ -872,6 +929,9 @@ msgstr "客人图鉴"
 
 msgid "Customer rarity"
 msgstr "客人稀有度"
+
+msgid "Customers"
+msgstr "客人"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
@@ -1059,11 +1119,29 @@ msgstr "茶屋的傍晚，月夜"
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
 
+msgid "Every chapter"
+msgstr "所有章节"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "所有货箱都装好了！奖励心付。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "每件装饰和景点都会增加氛围。"
+
+msgid "Every fish"
+msgstr "所有鱼"
+
+msgid "Every rare customer"
+msgstr "所有稀有客人"
+
+msgid "Every rare seed"
+msgstr "所有稀有种子"
+
+msgid "Every recipe"
+msgstr "所有食谱"
+
+msgid "Every room furnished"
+msgstr "所有房间都布置好了"
 
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "座位都满了：等有空桌吧。"
@@ -1113,6 +1191,9 @@ msgstr "农用品"
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
+msgid "Fed the animals fifty times"
+msgstr "喂动物五十次"
+
 msgid "Feed all"
 msgstr "全部喂食"
 
@@ -1149,8 +1230,17 @@ msgstr "喜庆"
 msgid "Fields"
 msgstr "田地"
 
+msgid "Fifty goods made"
+msgstr "制作五十件物品"
+
+msgid "Fifty kokorozuke"
+msgstr "五十心付"
+
 msgid "Fifty orders"
 msgstr "五十个订单"
+
+msgid "Fifty sold to spirits"
+msgstr "卖给妖怪五十件"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "完成 2 个商船订单"
@@ -1172,6 +1262,9 @@ msgstr "完成订单"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
+
+msgid "First goods on a shelf"
+msgstr "第一次上架"
 
 msgid "First harvest"
 msgstr "第一次收获"
@@ -1202,6 +1295,15 @@ msgstr "钓鱼"
 
 msgid "Fishmonger"
 msgstr "鱼铺"
+
+msgid "Five hundred goods made"
+msgstr "制作五百件物品"
+
+msgid "Five hundred harvests"
+msgstr "收获五百次"
+
+msgid "Five lost things returned"
+msgstr "归还五件失物"
 
 msgid "Floor cushions"
 msgstr "坐垫"
@@ -1274,6 +1376,9 @@ msgstr "家具"
 
 msgid "Futon"
 msgstr "被褥"
+
+msgid "Fuyu no ichi: the winter market"
+msgstr "冬之市：冬季集市"
 
 msgid "Garden gate"
 msgstr "庭院门"
@@ -1349,6 +1454,9 @@ msgstr "吾郎"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "樵夫吾郎嘴上抱怨价格，可趁你不注意又在柜台上多留了一点钱。"
+
+msgid "Gourmet"
+msgstr "美食家"
 
 msgid "Grandfather Kame"
 msgstr "龟爷爷"
@@ -1437,11 +1545,17 @@ msgstr "花"
 msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
 msgstr "花放学后和朋友们一起来逛。她在存钱，想在弟弟生日时给他买串团子。"
 
+msgid "Hanami: the cherry blossom festival"
+msgstr "花见：樱花节"
+
 msgid "Handcart"
 msgstr "手推车"
 
 msgid "Hanging scroll"
 msgstr "挂轴"
+
+msgid "Harbour"
+msgstr "港口"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "一边锄地一边唱歌的勤劳青年。"
@@ -1557,6 +1671,9 @@ msgstr "浩"
 msgid "Hoe"
 msgstr "锄头"
 
+msgid "Homemaker"
+msgstr "持家能手"
+
 msgid "Homes"
 msgstr "住宅"
 
@@ -1625,6 +1742,9 @@ msgstr "红薯羊羹"
 
 msgid "In %s"
 msgstr "%s可种"
+
+msgid "In season"
+msgstr "当季"
 
 msgid "In the box"
 msgstr "已收纳"
@@ -1752,6 +1872,9 @@ msgstr "榉树"
 msgid "Kiku"
 msgstr "菊"
 
+msgid "Kind-hearted"
+msgstr "心地善良"
+
 msgid "Kinzo"
 msgstr "金藏"
 
@@ -1847,6 +1970,9 @@ msgstr "土地告示处"
 
 msgid "Land rent"
 msgstr "地租"
+
+msgid "Landowner"
+msgstr "地主"
 
 msgid "Language"
 msgstr "语言"
@@ -1950,6 +2076,9 @@ msgstr "已装船"
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "仔细看看：点击摊位查看销售，再试试“正面视角”从街上观看。"
 
+msgid "Lord of the market"
+msgstr "集市之主"
+
 msgid "Lost items"
 msgstr "失物"
 
@@ -2007,11 +2136,17 @@ msgstr "市集等级 %d！"
 msgid "Market level 10"
 msgstr "市集等级 10"
 
+msgid "Market level 20"
+msgstr "集市等级20"
+
 msgid "Masa"
 msgstr "政"
 
 msgid "Mask stall"
 msgstr "面具摊"
+
+msgid "Master farmer"
+msgstr "农耕大师"
 
 msgid "Master volume"
 msgstr "总音量"
@@ -2039,6 +2174,9 @@ msgstr "中"
 
 msgid "Menu board"
 msgstr "菜单板"
+
+msgid "Merchant"
+msgstr "商人"
 
 msgid "Merchant boat"
 msgstr "商船"
@@ -2090,6 +2228,9 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月亮"
+
+msgid "Moonlit"
+msgstr "月光"
 
 msgid "More"
 msgstr "更多"
@@ -2178,6 +2319,9 @@ msgstr "白菜"
 msgid "Natsu"
 msgstr "夏"
 
+msgid "Natsu matsuri: the summer festival"
+msgstr "夏日祭：夏季祭典"
+
 msgid "Nature"
 msgstr "自然"
 
@@ -2207,6 +2351,9 @@ msgstr "客人图鉴新页：%d"
 
 msgid "New game"
 msgstr "新游戏"
+
+msgid "New land"
+msgstr "新土地"
 
 msgid "New land cleared: %d more plots!"
 msgstr "新土地开垦好了：多了 %d 块地！"
@@ -2571,6 +2718,9 @@ msgstr "柿子"
 msgid "Pharmacy"
 msgstr "药铺"
 
+msgid "Pharmacy herb garden"
+msgstr "药铺草药园"
+
 msgid "Photo"
 msgstr "拍照"
 
@@ -2774,6 +2924,9 @@ msgstr "莲"
 
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩着节拍走路。"
+
+msgid "Renowned"
+msgstr "声名远扬"
 
 msgid "Rent by the day"
 msgstr "按日租"
@@ -3006,6 +3159,9 @@ msgstr "蚬"
 msgid "Ship crate"
 msgstr "商船货箱"
 
+msgid "Shipper"
+msgstr "船运商"
+
 msgid "Ships"
 msgstr "船只"
 
@@ -3228,6 +3384,9 @@ msgstr "故事"
 msgid "Story cards"
 msgstr "故事卡"
 
+msgid "Storyteller"
+msgstr "讲述者"
+
 msgid "Strawberries"
 msgstr "草莓"
 
@@ -3390,11 +3549,29 @@ msgstr "天妇罗"
 msgid "Tempura stall"
 msgstr "天妇罗摊"
 
+msgid "Ten crates loaded"
+msgstr "装船十箱"
+
 msgid "Ten customers met"
 msgstr "结识十位客人"
 
+msgid "Ten homes"
+msgstr "十座房屋"
+
+msgid "Ten pieces of furniture"
+msgstr "十件家具"
+
+msgid "Ten remedies for the doctor"
+msgstr "为医生送药十次"
+
+msgid "Ten residents"
+msgstr "十位居民"
+
 msgid "Ten thousand coins"
 msgstr "一万钱"
+
+msgid "Ten upgrades"
+msgstr "升级十次"
 
 msgid "Terakoya school"
 msgstr "寺子屋学堂"
@@ -3441,6 +3618,9 @@ msgstr "集市奖品：%s（已存放在建造模式中）。"
 msgid "The far bank"
 msgstr "对岸"
 
+msgid "The farm grows"
+msgstr "农场扩大"
+
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "农场扩大了：%s归你了。可以在那里放置田地和池塘。"
 
@@ -3470,6 +3650,12 @@ msgstr "最近七次市集"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
+
+msgid "The market fair in %d days"
+msgstr "集市庙会还有%d天"
+
+msgid "The market fair: today!"
+msgstr "集市庙会：就在今天！"
 
 msgid "The market is closed: open it and customers come to buy."
 msgstr "市集关着：开市后顾客就会来买。"
@@ -3573,6 +3759,9 @@ msgstr "故事即将到来。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
 
+msgid "Thirty decorations"
+msgstr "三十件装饰"
+
 msgid "This is our name"
 msgstr "就用这个名字"
 
@@ -3584,6 +3773,12 @@ msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货
 
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
+
+msgid "Three homes"
+msgstr "三座房屋"
+
+msgid "Three ponds"
+msgstr "三个池塘"
 
 msgid "Three sets"
 msgstr "三套装饰"
@@ -3657,6 +3852,9 @@ msgstr "合计"
 msgid "Total: %d銭"
 msgstr "合计：%d銭"
 
+msgid "Town"
+msgstr "城镇"
+
 msgid "Town hall"
 msgstr "镇公所"
 
@@ -3665,6 +3863,9 @@ msgstr "城镇新闻"
 
 msgid "Town well"
 msgstr "镇上的水井"
+
+msgid "Townbuilder"
+msgstr "城镇建设者"
 
 msgid "Townhouse"
 msgstr "町屋"
@@ -3677,6 +3878,9 @@ msgstr "树木"
 
 msgid "Tsukimi udon"
 msgstr "月见乌冬面"
+
+msgid "Tsukimi: the moon-viewing festival"
+msgstr "赏月：中秋赏月节"
 
 msgid "Tsukumogami"
 msgstr "付丧神"
@@ -3695,6 +3899,24 @@ msgstr "旋转 (R)"
 
 msgid "Tutorial"
 msgstr "教程"
+
+msgid "Twenty chapters read"
+msgstr "读了二十章"
+
+msgid "Twenty recipes"
+msgstr "二十个食谱"
+
+msgid "Twenty wishes granted"
+msgstr "实现二十个心愿"
+
+msgid "Twenty-five customers met"
+msgstr "见过二十五位客人"
+
+msgid "Twenty-five harvests"
+msgstr "收获二十五次"
+
+msgid "Two hundred orders"
+msgstr "两百个订单"
 
 msgid "Tōrō"
 msgstr "石灯笼"
@@ -3842,6 +4064,9 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
+
+msgid "When the sea opens, ships will call at the port."
+msgstr "大海开放后，船只会停靠港口。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "你不在时：卖出 %d 件，+%d銭"

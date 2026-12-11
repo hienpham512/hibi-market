@@ -3732,3 +3732,18 @@ Schedules and prices are **first guesses**.
 - **Farm land:** the farm's own land is west of the stream; the east meadow (800, level 6) and the south meadow (1,500,
   level 9) are bought at the field board, and extra plots, paddies and ponds may go there once bought
   (`FarmLandRules.on_farm_land`). Prices are **first guesses**.
+
+## D261 — The achievements book, town news, seasonal festivals, two decoration sets (11 Dec, items 5 and the free additions)
+- **Achievements book:** 60 achievements (from 14) on seven pages (Farm, Market, Customers, Waters, Town, Story,
+  Collections): harvests, goods made, plots past the fence, ponds, farm land, sales, spirits, orders, upgrades,
+  kokorozuke, levels, customers met and of each tier up to a legendary visit, wishes, fish and every fish, crates,
+  homes, residents, staff, sets, atmosphere, land, lost things returned, remedies, story chapters, furnished rooms,
+  rare seeds, recipes, decorations, furniture. Each has a progress bar, gives 25 XP and 3 kokorozuke (as before),
+  and many a title for the market gate. Earning one posts an "achievement" notification. Ids stay stable for Steam.
+- **Town news** (More → Town news): today's weather and what it calls for, the season's festival (Hanami, Natsu
+  matsuri, Tsukimi, Fuyu no ichi) and what it wants, the season's crops, the next market fair, the ships' times.
+- **Seasonal festivals:** each season's own crops and stall dishes join that season's wanted goods (sell for more:
+  Demand).
+- **Decoration sets:** the pharmacy herb garden (the pharmacy, planters, pot plants, a rain barrel: Midori-sensei,
+  Asa, Amabie come more) and the harbour (crate and barrel piles, a handcart, two lantern posts: Kaito, Tetsu,
+  Grandfather Kame).

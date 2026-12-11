@@ -198,6 +198,9 @@ msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛
 msgid "A fisherman's catch: %s"
 msgstr "漁師の獲物：%s"
 
+msgid "A furnished room"
+msgstr "家具のある部屋"
+
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 
@@ -207,8 +210,23 @@ msgstr "黒田さんからの贈り物：街灯（建てる → 飾り）。"
 msgid "A happy customer"
 msgstr "うれしいお客さん"
 
+msgid "A hundred crates"
+msgstr "荷箱百個"
+
+msgid "A hundred fish"
+msgstr "魚百匹"
+
+msgid "A hundred seeds sown"
+msgstr "種まき百回"
+
+msgid "A hundred sold"
+msgstr "百個売れた"
+
 msgid "A legendary guest has arrived: %s"
 msgstr "伝説のお客さまがいらっしゃいました：%s"
+
+msgid "A legendary visit"
+msgstr "伝説の来訪"
 
 msgid "A letter came from a student she taught fifty years ago. She reads it again every lunch break."
 msgstr "五十年前の教え子から手紙が届きました。先生は毎日お昼休みに読み返しています。"
@@ -218,6 +236,9 @@ msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる
 
 msgid "A market fair: more customers come"
 msgstr "市の縁日：お客さんが増えます"
+
+msgid "A mythic visitor"
+msgstr "神話級のお客"
 
 msgid "A new plot, anywhere on the farm"
 msgstr "新しい畑を農場のどこにでも"
@@ -234,17 +255,32 @@ msgstr "種%d粒入り1袋 · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "道までの小道を敷きました"
 
+msgid "A plot past the fence"
+msgstr "柵の外の畑"
+
 msgid "A pond to fish in"
 msgstr "釣りのできる池"
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
 
+msgid "A rare customer"
+msgstr "珍しいお客さん"
+
+msgid "A rare seed"
+msgstr "珍しい種"
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
 
+msgid "A story begins"
+msgstr "物語の始まり"
+
 msgid "A sweets store again! I'm Momo. I'll keep its shelves full of your treats."
 msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓子で棚をいっぱいにしておくね。"
+
+msgid "A thousand sold"
+msgstr "千個売れた"
 
 msgid "A town of friends"
 msgstr "仲間の町"
@@ -318,6 +354,9 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
+msgid "All the land"
+msgstr "すべての土地"
+
 msgid "All the land is yours."
 msgstr "土地はすべてあなたのものです。"
 
@@ -336,6 +375,9 @@ msgstr "アマビエは浜辺からやってきて、町の健康を願います
 msgid "An empty orchard plot"
 msgstr "空いた果樹の区画"
 
+msgid "An epic customer"
+msgstr "すごいお客さん"
+
 msgid "An orchard"
 msgstr "果樹園"
 
@@ -347,6 +389,9 @@ msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰
 
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来るかな？"
+
+msgid "Angler"
+msgstr "釣り名人"
 
 msgid "Animals"
 msgstr "動物"
@@ -371,6 +416,9 @@ msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身を
 
 msgid "Arched taiko bridge"
 msgstr "太鼓橋"
+
+msgid "Artisan"
+msgstr "職人"
 
 msgid "At least 2 letters"
 msgstr "2文字以上"
@@ -446,6 +494,9 @@ msgstr "風呂場"
 
 msgid "Bedroom"
 msgstr "寝室"
+
+msgid "Beloved"
+msgstr "皆に愛される"
 
 msgid "Benji"
 msgstr "弁二"
@@ -819,6 +870,12 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
+msgid "Collections"
+msgstr "コレクション"
+
+msgid "Collector"
+msgstr "収集家"
+
 msgid "Coming soon"
 msgstr "準備中"
 
@@ -872,6 +929,9 @@ msgstr "お客さま図鑑"
 
 msgid "Customer rarity"
 msgstr "お客さまのランク"
+
+msgid "Customers"
+msgstr "お客さん"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
@@ -1059,11 +1119,29 @@ msgstr "茶屋の夕方、月の夜"
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
 
+msgid "Every chapter"
+msgstr "すべての章"
+
 msgid "Every crate loaded! A bonus of kokorozuke."
 msgstr "全部の荷箱を積みました！心付けのご褒美です。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
+
+msgid "Every fish"
+msgstr "すべての魚"
+
+msgid "Every rare customer"
+msgstr "珍しいお客さん全員"
+
+msgid "Every rare seed"
+msgstr "すべての珍しい種"
+
+msgid "Every recipe"
+msgstr "すべてのレシピ"
+
+msgid "Every room furnished"
+msgstr "全部屋に家具"
 
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "席がいっぱいです。空くまで待ちましょう。"
@@ -1113,6 +1191,9 @@ msgstr "農具・資材"
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
+msgid "Fed the animals fifty times"
+msgstr "動物にえさを五十回"
+
 msgid "Feed all"
 msgstr "全員にエサ"
 
@@ -1149,8 +1230,17 @@ msgstr "にぎやか"
 msgid "Fields"
 msgstr "畑"
 
+msgid "Fifty goods made"
+msgstr "品物を五十個"
+
+msgid "Fifty kokorozuke"
+msgstr "心付け五十"
+
 msgid "Fifty orders"
 msgstr "注文50件"
+
+msgid "Fifty sold to spirits"
+msgstr "妖怪に五十個売った"
 
 msgid "Fill 2 merchant boat orders"
 msgstr "商い船の注文を2回こなす"
@@ -1172,6 +1262,9 @@ msgstr "注文に応える"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
+
+msgid "First goods on a shelf"
+msgstr "初めての品出し"
 
 msgid "First harvest"
 msgstr "はじめての収穫"
@@ -1202,6 +1295,15 @@ msgstr "釣り"
 
 msgid "Fishmonger"
 msgstr "魚屋"
+
+msgid "Five hundred goods made"
+msgstr "品物を五百個"
+
+msgid "Five hundred harvests"
+msgstr "五百回の収穫"
+
+msgid "Five lost things returned"
+msgstr "落とし物を五つ届けた"
 
 msgid "Floor cushions"
 msgstr "座布団"
@@ -1274,6 +1376,9 @@ msgstr "家具"
 
 msgid "Futon"
 msgstr "布団"
+
+msgid "Fuyu no ichi: the winter market"
+msgstr "冬の市"
 
 msgid "Garden gate"
 msgstr "庭の門"
@@ -1349,6 +1454,9 @@ msgstr "吾郎"
 
 msgid "Goro the woodcutter grumbles about the prices, then leaves a little extra on the counter when you look away."
 msgstr "木こりの吾郎は値段に文句を言いながら、あなたが目をそらすとカウンターに少し多めに置いていきます。"
+
+msgid "Gourmet"
+msgstr "食通"
 
 msgid "Grandfather Kame"
 msgstr "亀じいさん"
@@ -1437,11 +1545,17 @@ msgstr "花"
 msgid "Hana stops by after class with her friends. She is saving up to buy her little brother a dango for his birthday."
 msgstr "花は放課後、友だちと寄ってくれます。弟の誕生日に団子を買ってあげようと、お小遣いをためています。"
 
+msgid "Hanami: the cherry blossom festival"
+msgstr "花見：桜の祭り"
+
 msgid "Handcart"
 msgstr "荷車"
 
 msgid "Hanging scroll"
 msgstr "掛け軸"
+
+msgid "Harbour"
+msgstr "港"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "鍬をふりながら歌う働き者の青年。"
@@ -1557,6 +1671,9 @@ msgstr "浩"
 msgid "Hoe"
 msgstr "くわ"
 
+msgid "Homemaker"
+msgstr "家づくり名人"
+
 msgid "Homes"
 msgstr "家"
 
@@ -1625,6 +1742,9 @@ msgstr "芋ようかん"
 
 msgid "In %s"
 msgstr "%sに"
+
+msgid "In season"
+msgstr "旬"
 
 msgid "In the box"
 msgstr "しまってある"
@@ -1752,6 +1872,9 @@ msgstr "ケヤキ"
 msgid "Kiku"
 msgstr "菊"
 
+msgid "Kind-hearted"
+msgstr "心やさしい"
+
 msgid "Kinzo"
 msgstr "金蔵"
 
@@ -1847,6 +1970,9 @@ msgstr "土地の高札場"
 
 msgid "Land rent"
 msgstr "地代"
+
+msgid "Landowner"
+msgstr "地主"
 
 msgid "Language"
 msgstr "言語"
@@ -1950,6 +2076,9 @@ msgstr "積み込み済み"
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "近くで見てみましょう：屋台をクリックして売上を見て、「正面から」で通りから眺めてみましょう。"
 
+msgid "Lord of the market"
+msgstr "市の主"
+
 msgid "Lost items"
 msgstr "落とし物"
 
@@ -2007,11 +2136,17 @@ msgstr "市場レベル %d！"
 msgid "Market level 10"
 msgstr "市のレベル10"
 
+msgid "Market level 20"
+msgstr "市のレベル20"
+
 msgid "Masa"
 msgstr "政"
 
 msgid "Mask stall"
 msgstr "お面屋台"
+
+msgid "Master farmer"
+msgstr "名農家"
 
 msgid "Master volume"
 msgstr "全体の音量"
@@ -2039,6 +2174,9 @@ msgstr "中"
 
 msgid "Menu board"
 msgstr "お品書き"
+
+msgid "Merchant"
+msgstr "商人"
 
 msgid "Merchant boat"
 msgstr "商い船"
@@ -2090,6 +2228,9 @@ msgstr "桃"
 
 msgid "Moon"
 msgstr "月"
+
+msgid "Moonlit"
+msgstr "月明かり"
 
 msgid "More"
 msgstr "その他"
@@ -2178,6 +2319,9 @@ msgstr "白菜"
 msgid "Natsu"
 msgstr "夏"
 
+msgid "Natsu matsuri: the summer festival"
+msgstr "夏祭り"
+
 msgid "Nature"
 msgstr "自然"
 
@@ -2207,6 +2351,9 @@ msgstr "お客さん帳の新しいページ：%d"
 
 msgid "New game"
 msgstr "はじめから"
+
+msgid "New land"
+msgstr "新しい土地"
 
 msgid "New land cleared: %d more plots!"
 msgstr "新しい土地を開きました：区画が%d増えました！"
@@ -2571,6 +2718,9 @@ msgstr "柿"
 msgid "Pharmacy"
 msgstr "薬屋"
 
+msgid "Pharmacy herb garden"
+msgstr "薬屋の薬草園"
+
 msgid "Photo"
 msgstr "写真"
 
@@ -2774,6 +2924,9 @@ msgstr "蓮"
 
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く吹き、お客さんはその拍子で歩くのです。"
+
+msgid "Renowned"
+msgstr "名高い"
 
 msgid "Rent by the day"
 msgstr "日ごとに借りる"
@@ -3006,6 +3159,9 @@ msgstr "しじみ"
 msgid "Ship crate"
 msgstr "商船の木箱"
 
+msgid "Shipper"
+msgstr "廻船問屋"
+
 msgid "Ships"
 msgstr "船"
 
@@ -3228,6 +3384,9 @@ msgstr "物語"
 msgid "Story cards"
 msgstr "ストーリーカード"
 
+msgid "Storyteller"
+msgstr "語り部"
+
 msgid "Strawberries"
 msgstr "いちご"
 
@@ -3390,11 +3549,29 @@ msgstr "天ぷら"
 msgid "Tempura stall"
 msgstr "天ぷら屋台"
 
+msgid "Ten crates loaded"
+msgstr "荷箱十個"
+
 msgid "Ten customers met"
 msgstr "お客さん10人"
 
+msgid "Ten homes"
+msgstr "家が十軒"
+
+msgid "Ten pieces of furniture"
+msgstr "家具を十点"
+
+msgid "Ten remedies for the doctor"
+msgstr "先生に薬草を十回"
+
+msgid "Ten residents"
+msgstr "住人十人"
+
 msgid "Ten thousand coins"
 msgstr "一万钱"
+
+msgid "Ten upgrades"
+msgstr "十回の改装"
 
 msgid "Terakoya school"
 msgstr "寺子屋"
@@ -3441,6 +3618,9 @@ msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
 msgid "The far bank"
 msgstr "向こう岸"
 
+msgid "The farm grows"
+msgstr "農場が広がる"
+
 msgid "The farm grows: %s is yours. Place plots and ponds there."
 msgstr "農場が広がりました：%sはあなたのものです。畑や池を置けます。"
 
@@ -3470,6 +3650,12 @@ msgstr "最近7回の市"
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
+
+msgid "The market fair in %d days"
+msgstr "市の縁日まであと%d日"
+
+msgid "The market fair: today!"
+msgstr "市の縁日：今日です！"
 
 msgid "The market is closed: open it and customers come to buy."
 msgstr "市は閉まっています。開けばお客さんが買いに来ます。"
@@ -3573,6 +3759,9 @@ msgstr "物語はこれからです。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"
 
+msgid "Thirty decorations"
+msgstr "飾りを三十"
+
 msgid "This is our name"
 msgstr "この名前にする"
 
@@ -3584,6 +3773,12 @@ msgstr "この店はお客さんを自分で接客します。雇った売り子
 
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
+
+msgid "Three homes"
+msgstr "家が三軒"
+
+msgid "Three ponds"
+msgstr "池が三つ"
 
 msgid "Three sets"
 msgstr "セット3つ"
@@ -3657,6 +3852,9 @@ msgstr "合計"
 msgid "Total: %d銭"
 msgstr "合計: %d銭"
 
+msgid "Town"
+msgstr "町"
+
 msgid "Town hall"
 msgstr "町役場"
 
@@ -3665,6 +3863,9 @@ msgstr "町のかわら版"
 
 msgid "Town well"
 msgstr "町の井戸"
+
+msgid "Townbuilder"
+msgstr "町づくりの名人"
 
 msgid "Townhouse"
 msgstr "町家"
@@ -3677,6 +3878,9 @@ msgstr "木"
 
 msgid "Tsukimi udon"
 msgstr "月見うどん"
+
+msgid "Tsukimi: the moon-viewing festival"
+msgstr "月見：お月見の祭り"
 
 msgid "Tsukumogami"
 msgstr "付喪神"
@@ -3695,6 +3899,24 @@ msgstr "回す (R)"
 
 msgid "Tutorial"
 msgstr "チュートリアル"
+
+msgid "Twenty chapters read"
+msgstr "二十章を読んだ"
+
+msgid "Twenty recipes"
+msgstr "レシピ二十"
+
+msgid "Twenty wishes granted"
+msgstr "お願いを二十かなえた"
+
+msgid "Twenty-five customers met"
+msgstr "お客さん二十五人に会った"
+
+msgid "Twenty-five harvests"
+msgstr "収穫二十五回"
+
+msgid "Two hundred orders"
+msgstr "注文二百件"
 
 msgid "Tōrō"
 msgstr "灯籠"
@@ -3842,6 +4064,9 @@ msgstr "小麦"
 
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
+
+msgid "When the sea opens, ships will call at the port."
+msgstr "海が開けば、港に船がやって来ます。"
 
 msgid "While you were away: %d sold, +%d銭"
 msgstr "留守の間に：%d個売れて +%d銭"

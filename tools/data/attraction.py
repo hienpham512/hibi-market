@@ -58,6 +58,9 @@ SETS = [
     ("festival_street", "Festival street", {"decor_nobori_banner_a": 2, "decor_lantern_string_a": 1, "decor_daruma_stand_a": 1}, 10, ["c21_emi", "y16_chochin", "y03_tanuki"]),
     ("water_garden", "Water garden", {"decor_koi_pond_a": 1, "decor_willow": 1, "decor_rocks": 2}, 10, ["y13_kappa", "y06_tsuru", "c15_chiyo"]),
     ("flower_lane", "Flower lane", {"decor_flowerbed_a": 2, "decor_hydrangea_bush_a": 2, "decor_sakura": 1}, 8, ["c10_sakura", "c06_yui", "c01_hana"]),
+    # D261 (the owner's free additions: "more decoration sets for the new buildings: a pharmacy herbs set, a harbour set")
+    ("herb_garden", "Pharmacy herb garden", {"pharmacy": 1, "decor_planter_wood_a": 2, "decor_pot_plant_a": 2, "decor_rain_barrel_a": 1}, 10, ["c19_midori", "c23_asa", "y21_amabie"]),
+    ("harbour", "Harbour", {"decor_crate_pile_a": 2, "decor_barrel_pile_a": 1, "decor_handcart_a": 1, "decor_lantern_post": 2}, 12, ["c09_kaito", "c08_tetsu", "y11_kame"]),
 ]
 
 

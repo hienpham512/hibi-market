@@ -66,6 +66,7 @@ func _ready() -> void:
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
+	hud.news_pressed.connect(open_news)
 	notes = Notifications.new(game)
 	var stack := NotificationStack.new()
 	hud.add_child(stack)
@@ -5323,7 +5324,8 @@ func _earn(a: Array) -> void:
 		return
 	_sound(&"fanfare")
 	var t := String(r.data.title)
-	hud.toast(tr("Achievement: %s") % tr(String(a[1])) + ("  ·  " + tr("New title: %s") % tr(t) if not t.is_empty() else ""))
+	notify("achievement", tr("Achievement: %s") % tr(String(a[1])) + ("  ·  " + tr("New title: %s") % tr(t) if not t.is_empty() else ""),
+		open_achievements)
 	if not t.is_empty():
 		places._show_names()
 
@@ -5331,16 +5333,24 @@ func _earn(a: Array) -> void:
 func open_achievements() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Achievements") + "  %d/%d" % [game.achievements.size(), Extras.ACHIEVEMENTS.size()]
-	w.tabs = [["star", tr("Achievements"), _achievements_tab]]
+	w.tab_width = 140.0
+	var icons: Dictionary = {"Farm": "sickle", "Market": "shop", "Customers": "person", "Waters": "fish", "Town": "home",
+		"Story": "scroll", "Collections": "medal"}
+	for page: String in Extras.PAGES:
+		var pg: String = page
+		w.tabs.append([String(icons.get(page, "star")), tr(page), func(win: CatalogWindow) -> void: _achievements_tab(win, pg)])
 	open_window(w)
 
 
-func _achievements_tab(w: CatalogWindow) -> void:
+## D261: one page of the achievements book: each with its picture, progress and the title it gives.
+func _achievements_tab(w: CatalogWindow, page: String = "") -> void:
 	for a: Array in Extras.ACHIEVEMENTS:
+		if not page.is_empty() and Extras.page_of(a) != page:
+			continue
 		var done: bool = game.achievements.has(String(a[0]))
 		var p: Vector2i = Extras.progress(game, a)
 		var sub: String = (tr("Title: %s") % tr(String(a[2])) if not String(a[2]).is_empty() else tr("Done")) if done else "%d/%d" % [p.x, p.y]
-		w.card("star" if done else "goals", tr(String(a[1])), sub, done, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
+		w.card("medal" if done else "goals", tr(String(a[1])), sub, done, func() -> void: pass, Color("8fd694") if done else Color("ffd27a"))
 	var t: String = Extras.title(game)
 	w.note(tr("Your title on the market gate: %s") % (tr(t) if not t.is_empty() else "—"))
 
@@ -5549,6 +5559,12 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"achievements":
+			game.lifetime["harvest"] = 30
+			game.achievements.append_array(["first_harvest", "harvest_25", "first_order"])
+			get_tree().create_timer(0.6).timeout.connect(open_achievements)
+		"news":
+			get_tree().create_timer(0.6).timeout.connect(open_news)
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -6445,3 +6461,48 @@ func _buy_farm_area(p: FarmBase, area: String) -> void:
 		hud.bubble.close()
 		_sound(&"fanfare")
 		hud.toast(tr("The farm grows: %s is yours. Place plots and ponds there.") % tr(String(FarmLandRules.AREA_NAMES[area])))
+
+
+# --- the town news board (D261) -----------------------------------------------------------------------------------------
+
+const SEASON_FESTIVALS: Dictionary = {"spring": "Hanami: the cherry blossom festival", "summer": "Natsu matsuri: the summer festival",
+	"autumn": "Tsukimi: the moon-viewing festival", "winter": "Fuyu no ichi: the winter market"}
+const _WORDS_NEWS: Array = ["Hanami: the cherry blossom festival", "Natsu matsuri: the summer festival",  # i18n
+	"Tsukimi: the moon-viewing festival", "Fuyu no ichi: the winter market"]  # i18n
+
+
+## The town news (the owner's free additions: "a town news board listing today's weather tip, ships and festivals"):
+## today's weather and what it calls for, the season's festival and its crops, the next fair, the ships, rare guests.
+func open_news() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Town news")
+	w.tabs = [["news", tr("Today"), _news_tab]]
+	open_window(w)
+
+
+func _news_tab(w: CatalogWindow) -> void:
+	w.note(Weather.label(game.now()))
+	var tip: String = Demand.tip(game.now(), func(id: String) -> String:
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		return tr(item.display_name) if item != null else id)
+	if not tip.is_empty():
+		w.note(tip)
+	var season: String = Weather.season_of(game.now()).to_lower()
+	w.note(tr(String(SEASON_FESTIVALS.get(season, ""))) + "  ·  " + tr("Wanted: %s") % ", ".join(
+		(Demand.BY_SEASON.get(Weather.season_of(game.now()), []) as Array).slice(0, 5).map(func(id: String) -> String:
+			var item: ItemData = game.items.get(StringName(id)) as ItemData
+			return tr(item.display_name) if item != null else id)))
+	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
+		if String(item.season) == season:
+			w.card(String(item.id), tr(item.display_name), tr("In season"), true, func() -> void: pass, Color("8fd694"))
+	var day: int = game.market_days
+	for d: int in 7:
+		if Extras.is_fair(day + d):
+			w.note(tr("The market fair: today!") if d == 0 else tr("The market fair in %d days") % d)
+			break
+	if Ships.open(game):
+		for ship: String in Ships.SCHEDULE:
+			var ph: Dictionary = Ships.phase(ship, game.now())
+			w.note(tr(String(SHIP_NAMES[ship])) + ": " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left)))))
+	else:
+		w.note(tr("When the sea opens, ships will call at the port."))
