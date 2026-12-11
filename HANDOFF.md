@@ -1,8 +1,10 @@
 # HANDOFF — start here
 
-**Start here — 11 Dec, night (polish-02 under way: D304–).** Same branch; nothing pushed or merged. Polish-01 is
-done (D272–D303). `docs/requests/polish-02.md` (48 items) is being built in its priority order; progress, how to test
-and what's left: `docs/progress/2026-12-11-polish-02.md`. Its readings #8, #36, #39 are taken as written.
+**Start here — 11 Dec, night (polish-02 groups A–G done: D304–D333).** Same branch; nothing pushed or merged.
+`docs/requests/polish-02.md` is built in its priority order through group G; per item how to test, readings to confirm
+and what's left: `docs/progress/2026-12-11-polish-02.md`. NEXT: group H (37 river, 35 water life, 32–33 fishermen,
+36 ships, 34 sea trade), then I (38 sunflower bed). The owner asked mid-way to redraw all insects realistic (done,
+D333; rule in the art memory). Tests 331 pass (+ the known placeholder-budget failure); smoke clean.
 
 **Start here — 11 Dec, evening (polish-01 done: D272–D294).** Same branch `feature/d247-overnight`; nothing pushed or
 merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md` are built in its priority order
