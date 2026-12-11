@@ -43,17 +43,17 @@ SEASON = {"bamboo_shoot": "spring", "sakura_leaf": "spring", "edamame": "summer"
 RARE = {"golden_rice", "black_soybean", "white_strawberry", "purple_carrot", "ancient_tea"}
 PRODUCTS = [
     ("mochi", "Mochi", 15, (0.98, 0.95, 0.90), 1, "sweets"),
-    ("dango", "Dango", 45, (0.95, 0.75, 0.80), 3, "sweets"),
+    ("dango", "Dango", 70, (0.95, 0.75, 0.80), 3, "sweets"),
     ("green_tea", "Green tea", 38, (0.55, 0.72, 0.42), 2, "tea"),
     ("matcha", "Matcha", 80, (0.42, 0.66, 0.30), 4, "tea"),
     ("tofu", "Tofu", 45, (0.98, 0.97, 0.92), 2, "tofu"),
     ("senbei", "Senbei", 42, (0.80, 0.58, 0.32), 3, "sweets"),
     ("hojicha", "Hōjicha", 58, (0.55, 0.36, 0.22), 3, "tea"),
-    ("imo_yokan", "Imo yōkan", 115, (0.92, 0.70, 0.30), 4, "sweets"),
+    ("imo_yokan", "Imo yōkan", 135, (0.92, 0.70, 0.30), 4, "sweets"),
     ("aburaage", "Aburaage", 100, (0.88, 0.66, 0.34), 4, "tofu"),
-    ("taiyaki", "Taiyaki", 95, (0.82, 0.56, 0.28), 5, "sweets"),
+    ("taiyaki", "Taiyaki", 110, (0.82, 0.56, 0.28), 5, "sweets"),
     ("sesame_tea", "Sesame barley tea", 150, (0.70, 0.55, 0.38), 5, "tea"),
-    ("ichigo_daifuku", "Ichigo daifuku", 210, (0.98, 0.86, 0.88), 6, "sweets"),
+    ("ichigo_daifuku", "Ichigo daifuku", 220, (0.98, 0.86, 0.88), 6, "sweets"),
     ("egg", "Eggs", 12, (0.98, 0.92, 0.80), 1, "vegetable"),
     ("milk", "Milk", 20, (0.98, 0.98, 0.96), 2, "vegetable"),
     ("purin", "Purin", 80, (0.96, 0.82, 0.42), 4, "sweets"),
@@ -62,20 +62,20 @@ PRODUCTS = [
     # D253 (the owner: dishes eaten hot or fresh are cooked at their stalls; the farm makes ingredients): the stores
     # below are the stall's family (TownBuildingData.sells): sushi stall "fish", noodle shop "noodle", yakitori "grill"
     ("onigiri", "Nori onigiri", 40, (0.96, 0.95, 0.90), 5, "fish"),       # the sushi stall's
-    ("clam_soup", "Clam miso soup", 70, (0.78, 0.62, 0.40), 7, "noodle"),
+    ("clam_soup", "Clam miso soup", 95, (0.78, 0.62, 0.40), 7, "noodle"),
     ("tamagoyaki", "Tamagoyaki", 55, (0.98, 0.84, 0.40), 3, "fish"),
-    ("yaki_onigiri", "Yaki onigiri", 42, (0.86, 0.66, 0.40), 3, "grill"),  # the yakitori stall's charcoal grill
+    ("yaki_onigiri", "Yaki onigiri", 65, (0.86, 0.66, 0.40), 3, "grill"),  # the yakitori stall's charcoal grill
     ("grilled_ayu", "Grilled ayu", 50, (0.72, 0.62, 0.50), 4, "grill"),
-    ("carp_kabayaki", "Carp kabayaki", 72, (0.62, 0.38, 0.22), 5, "grill"),
+    ("carp_kabayaki", "Carp kabayaki", 85, (0.62, 0.38, 0.22), 5, "grill"),
     ("tai_shioyaki", "Salt-grilled sea bream", 88, (0.94, 0.62, 0.52), 6, "grill"),
-    ("inari", "Inari sushi", 95, (0.86, 0.62, 0.32), 5, "fish"),           # the sushi bench's (D99)
+    ("inari", "Inari sushi", 130, (0.86, 0.62, 0.32), 5, "fish"),           # the sushi bench's (D99)
     ("ayu_zushi", "Ayu sushi", 80, (0.70, 0.74, 0.72), 5, "fish"),
     ("tai_nigiri", "Sea bream nigiri", 110, (0.96, 0.66, 0.58), 7, "fish"),
     ("norimaki", "Norimaki", 70, (0.20, 0.30, 0.22), 6, "fish"),
-    ("udon", "Udon", 80, (0.97, 0.93, 0.82), 5, "noodle"),                  # the noodle shop's (D253)
+    ("udon", "Udon", 110, (0.97, 0.93, 0.82), 5, "noodle"),                  # the noodle shop's (D253)
     ("tsukimi_udon", "Tsukimi udon", 110, (0.98, 0.86, 0.50), 6, "noodle"),
     ("kitsune_udon", "Kitsune udon", 190, (0.88, 0.66, 0.34), 8, "noodle"),
-    ("houtou", "Kabocha hōtō", 150, (0.86, 0.62, 0.30), 8, "noodle"),
+    ("houtou", "Kabocha hōtō", 160, (0.86, 0.62, 0.30), 8, "noodle"),
     ("iburigakko", "Iburigakko", 45, (0.70, 0.50, 0.28), 5, "fish"),        # the smokehouse's (D101)
     ("kunsei_tamago", "Smoked eggs", 60, (0.72, 0.50, 0.30), 5, "fish"),
     ("smoked_ayu", "Smoked ayu", 65, (0.62, 0.42, 0.24), 6, "fish"),
@@ -86,13 +86,13 @@ PRODUCTS = [
     ("anko", "Sweet bean paste", 50, (0.42, 0.18, 0.18), 3, "sweets"),
     ("noodle_dough", "Noodle dough", 45, (0.96, 0.92, 0.80), 3, ""),
     ("umeboshi", "Umeboshi", 55, (0.80, 0.24, 0.26), 4, "fish"),
-    ("dashi", "Dashi stock", 90, (0.86, 0.72, 0.46), 5, ""),
+    ("dashi", "Dashi stock", 105, (0.86, 0.72, 0.46), 5, ""),
     # D253: the new stalls' dishes (cooked at their stall)
     ("takoyaki", "Takoyaki", 85, (0.80, 0.56, 0.30), 5, "takoyaki"),
     ("oden", "Oden", 95, (0.86, 0.70, 0.46), 6, "oden"),
     ("gyoza", "Gyoza", 80, (0.92, 0.80, 0.58), 5, "gyoza"),
     ("okonomiyaki", "Okonomiyaki", 110, (0.72, 0.46, 0.28), 6, "okonomiyaki"),
-    ("tempura", "Tempura", 120, (0.96, 0.80, 0.46), 6, "tempura"),
+    ("tempura", "Tempura", 130, (0.96, 0.80, 0.46), 6, "tempura"),
     ("kakigori", "Kakigōri", 60, (0.96, 0.62, 0.40), 4, "kakigori"),
 ]
 # The orchard's fruit (kind 2, D89): id, name, price, colour, unlock, xp, store

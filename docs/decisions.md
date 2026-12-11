@@ -3842,3 +3842,15 @@ town becomes crowded with more citizens the player needs to upgrade the stall or
   (walked away today), the words turning red when the line is long and people are leaving.
 - The Queue tab says each sale's time here and what speeds it up.
 - **Take off:** each good on the Setup tab has a ✕: off the shelf, back to the storehouse (it was − down to 0 before).
+
+## D270 — An economy check test, and the prices it caught (11 Dec 2026)
+The owner: "build an economy check test". `tests/unit/test_economy_check.gd` checks all the game's data at once:
+every recipe's goods exist; making never loses money (a finished good sells for ≥ 1.2× its ingredients, an
+ingredient for something else ≥ 1.0×, animal feed exempt); every crop's harvest is worth ≥ 2× its seed (rare seeds
+are only given); every ingredient has a source (grown, made, animals, fished or the fishermen's catch, gathered,
+picked from trees); upgrades, factory steps and land blocks cost more each step and ask a higher level; price settings
+go low < suggested < high; a new game can sow every open plot; a rare crop sells for more than any common crop as
+quick to grow.
+Its first run found 13 recipes losing money or barely breaking even; their prices (first guesses, tunable) are now:
+dango 45→70, yaki onigiri 42→65, carp kabayaki 72→85, clam soup 70→95, inari 95→130, udon 80→110, taiyaki 95→110,
+imo yōkan 115→135, houtou 150→160, ichigo daifuku 210→220, tempura 120→130, dashi 90→105 (`tools/data/economy_data.py`).
