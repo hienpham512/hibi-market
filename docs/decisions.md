@@ -4030,3 +4030,9 @@ Feed all, Collect all) and Grow (was Upgrade): a row to buy one more (its pictur
 more", the price, Buy or Full), the room in words ("N of M places used · K free", and what to do when full), then a
 row to expand ("Expand to N animals", "Room for more" or "Needs level N", the price, Expand or the level) or "Max
 level · fully expanded". Buying and expanding go through the shared confirmation (D280).
+
+## D287 — Polish-01 item 36: reorder a workshop's queue by drag and drop (11 Dec 2026)
+The ◀ ▶ buttons (D268) are gone: each waiting job's place in the Make tab can be dragged (its picture follows the
+mouse, its place fades) onto another waiting place; the jobs already being made don't move and take no drops
+(`QueueSlot`, Godot's drag and drop; the same validated `reorder_queue`). The workshop guide says so. Test: a waiting
+place takes another waiting job, the working one takes none, not onto itself, the move reported.

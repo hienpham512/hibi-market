@@ -167,3 +167,20 @@ func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
 	var next: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
 	assert_true(int(next.start) <= game.now(), "the next one starts at once")
 	_teardown()
+
+
+func test_queue_places_take_drops() -> void:  # (polish-01 item 36: drag a waiting job onto another waiting place)
+	var a := QueueSlot.new()
+	a.queue_index = 0
+	var b := QueueSlot.new()
+	b.queue_index = 2
+	var working := QueueSlot.new()  # (the job being made: queue_index -1)
+	var got: Array = []
+	b.moved.connect(func(from: int, to: int) -> void: got.append([from, to]))
+	assert_true(b._can_drop_data(Vector2.ZERO, {"queue_slot": 0}), "a waiting place takes another waiting job")
+	assert_false(working._can_drop_data(Vector2.ZERO, {"queue_slot": 0}), "the job being made takes no drop")
+	assert_false(b._can_drop_data(Vector2.ZERO, {"queue_slot": 2}), "not onto itself")
+	b._drop_data(Vector2.ZERO, {"queue_slot": 0})
+	assert_eq(got, [[0, 2]], "moved from 0 to 2")
+	for n: Node in [a, b, working]:
+		n.free()

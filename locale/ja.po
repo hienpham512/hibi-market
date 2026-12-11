@@ -807,8 +807,8 @@ msgstr "提灯は道に迷った旅人の足もとを照らします。今夜は
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "部品を選んでマスに置きます。緑なら置けて、赤なら置けません。\nお店の前には道が必要です。Rで回転、Escで戻します。"
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "レシピを選んで「作る」。材料は倉から使います。\nいくつも並べると順番に作られます。矢印で順番を入れ替えられます。\nできた物を受け取りましょう。工房を強化すると枠が増え、早く作れます。"
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "レシピを選んで「作る」。材料は倉から使います。\nいくつも並べると順番に作られます。待っている物をドラッグすると順番を変えられます。\nできた物を受け取りましょう。工房を強化すると枠が増え、早く作れます。"
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に描かれた品物が蔵から使われます。"
@@ -1115,6 +1115,9 @@ msgstr "完了！"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "待っている別の枠へドラッグすると、早めたり遅らせたりできます"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "ドラッグで家じゅうを見回せます。光る輪をタップで家具を置き、家具をタップでしまいます。"
@@ -2238,14 +2241,8 @@ msgstr "%sで作る材料"
 msgid "Make"
 msgstr "作る"
 
-msgid "Make earlier"
-msgstr "先に作る"
-
 msgid "Make green tea"
 msgstr "緑茶を作る"
-
-msgid "Make later"
-msgstr "後で作る"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"

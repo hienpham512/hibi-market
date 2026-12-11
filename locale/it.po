@@ -807,8 +807,8 @@ msgstr "Chochin illumina la strada ai viandanti smarriti. Stanotte riposa la sua
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Scegli un pezzo e mettilo sulla griglia: verde ci sta, rosso no.\nI negozi hanno bisogno di un sentiero davanti. R ruota un pezzo; Esc lo rimette a posto."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Scegli una ricetta e Prepara: prende gli ingredienti dal magazzino.\nPiù prodotti si mettono in coda e vengono fatti uno dopo l'altro; cambia l'ordine con le frecce.\nRaccogli ciò che è pronto. Migliora il laboratorio per più posti in coda e una preparazione più veloce."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Scegli una ricetta e Prepara: prende gli ingredienti dal magazzino.\nPiù prodotti si mettono in coda e vengono fatti uno dopo l'altro; trascina uno in attesa per cambiare l'ordine.\nRaccogli ciò che è pronto. Migliora il laboratorio per più posti in coda e una preparazione più veloce."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Scegli la ricetta: usa i prodotti mostrati sotto, presi dal magazzino."
@@ -1115,6 +1115,9 @@ msgstr "Fatto!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Trascina sui pezzi da copiare · Esc annulla"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "Trascinalo su un altro posto in attesa per farlo prima o dopo"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Trascina per guardarti attorno; tocca un anello luminoso per arredare, un mobile per riporlo."
@@ -2238,14 +2241,8 @@ msgstr "Si prepara in %s con"
 msgid "Make"
 msgstr "Produci"
 
-msgid "Make earlier"
-msgstr "Fai prima"
-
 msgid "Make green tea"
 msgstr "Prepara tè verde"
-
-msgid "Make later"
-msgstr "Fai dopo"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Prepara mochi nella cucina dei dolci"

@@ -807,8 +807,8 @@ msgstr "Chochin leuchtet verirrten Reisenden den Weg. Heute Nacht ruht seine Fla
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Wähle ein Teil und setze es aufs Raster: Grün passt, Rot nicht.\nLäden brauchen einen Weg davor. R dreht ein Teil; Esc legt es zurück."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lagerhaus.\nMehrere Waren reihen sich ein und werden nacheinander gemacht; ändere die Reihenfolge mit den Pfeilen.\nHole Fertiges ab. Verbessere die Werkstatt für mehr Plätze in der Reihe und schnelleres Herstellen."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lagerhaus.\nMehrere Waren reihen sich ein und werden nacheinander gemacht; zieh eine wartende, um die Reihenfolge zu ändern.\nHole Fertiges ab. Verbessere die Werkstatt für mehr Plätze in der Reihe und schnelleres Herstellen."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Wähle das Rezept: Es braucht die darunter gezeigten Waren aus deinem Lager."
@@ -1115,6 +1115,9 @@ msgstr "Erledigt!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Über die Teile ziehen · Esc bricht ab"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "Auf einen anderen wartenden Platz ziehen, um es früher oder später zu machen"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Ziehen, um dich überall umzusehen; tippe auf einen leuchtenden Ring zum Einrichten, auf ein Möbel zum Wegräumen."
@@ -2238,14 +2241,8 @@ msgstr "Hergestellt in %s aus"
 msgid "Make"
 msgstr "Herstellen"
 
-msgid "Make earlier"
-msgstr "Früher machen"
-
 msgid "Make green tea"
 msgstr "Stelle grünen Tee her"
-
-msgid "Make later"
-msgstr "Später machen"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Stelle Mochi in der Süßwarenküche her"

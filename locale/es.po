@@ -807,8 +807,8 @@ msgstr "Chochin ilumina el camino a los viajeros perdidos. Esta noche descansa s
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Elige una pieza y colócala en la cuadrícula: verde cabe, rojo no.\nLas tiendas necesitan un camino delante. R gira la pieza; Esc la devuelve."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Elige una receta y Hacer: toma los ingredientes del almacén.\nVarios productos hacen cola y se hacen uno tras otro; cambia su orden con las flechas.\nRecoge lo que esté listo. Mejora el taller para tener más puestos en la cola y hacer más rápido."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Elige una receta y Hacer: toma los ingredientes del almacén.\nVarios productos hacen cola y se hacen uno tras otro; arrastra uno en espera para cambiar el orden.\nRecoge lo que esté listo. Mejora el taller para tener más puestos en la cola y hacer más rápido."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Elige la receta: usa los productos que aparecen debajo, de tu almacén."
@@ -1115,6 +1115,9 @@ msgstr "¡Hecho!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "Arrástralo a otro puesto en espera para hacerlo antes o después"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Arrastra para mirar alrededor; toca un anillo brillante para amueblar, un mueble para guardarlo."
@@ -2238,14 +2241,8 @@ msgstr "Se hace en %s con"
 msgid "Make"
 msgstr "Hacer"
 
-msgid "Make earlier"
-msgstr "Hacer antes"
-
 msgid "Make green tea"
 msgstr "Prepara té verde"
-
-msgid "Make later"
-msgstr "Hacer después"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Prepara mochi en la cocina de dulces"

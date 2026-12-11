@@ -807,8 +807,8 @@ msgstr "Тётин освещает путь заблудившимся путн
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Выберите деталь и поставьте её на сетку: зелёный — подходит, красный — нет.\nПеред лавками нужна дорожка. R поворачивает деталь, Esc убирает её обратно."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Выберите рецепт и нажмите «Сделать»: ингредиенты берутся со склада.\nНесколько товаров встают в очередь и делаются по одному; меняйте порядок стрелками.\nЗабирайте готовое. Улучшайте мастерскую — больше мест в очереди и быстрее работа."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Выберите рецепт и нажмите «Сделать»: ингредиенты берутся со склада.\nНесколько товаров встают в очередь и делаются по одному; перетащите ожидающий, чтобы изменить порядок.\nЗабирайте готовое. Улучшайте мастерскую — больше мест в очереди и быстрее работа."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
@@ -1115,6 +1115,9 @@ msgstr "Готово!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "Перетащите на другое место в очереди, чтобы сделать раньше или позже"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Перетаскивайте, чтобы осмотреться; нажмите на светящееся кольцо, чтобы поставить мебель, на мебель — чтобы убрать её."
@@ -2238,14 +2241,8 @@ msgstr "Делается в %s из"
 msgid "Make"
 msgstr "Сделать"
 
-msgid "Make earlier"
-msgstr "Сделать раньше"
-
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
-
-msgid "Make later"
-msgstr "Сделать позже"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"

@@ -807,8 +807,8 @@ msgstr "Chochin soi đường cho những lữ khách lạc lối. Đêm nay ch�
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "Chọn một món và đặt lên lưới: xanh là vừa, đỏ là không.\nCửa hàng cần có lối đi phía trước. R để xoay; Esc để cất lại."
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "Chọn công thức rồi bấm Làm: nguyên liệu lấy từ nhà kho.\nNhiều món xếp hàng và được làm lần lượt; đổi thứ tự bằng các mũi tên.\nThu những món đã xong. Nâng cấp xưởng để có thêm chỗ trong hàng và làm nhanh hơn."
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "Chọn công thức rồi bấm Làm: nguyên liệu lấy từ nhà kho.\nNhiều món xếp hàng và được làm lần lượt; kéo một món đang chờ để đổi thứ tự.\nThu những món đã xong. Nâng cấp xưởng để có thêm chỗ trong hàng và làm nhanh hơn."
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
@@ -1115,6 +1115,9 @@ msgstr "Xong!"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "Kéo sang chỗ chờ khác để làm sớm hơn hoặc muộn hơn"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "Kéo để nhìn khắp nhà; chạm vòng sáng để đặt nội thất, chạm món đồ để cất đi."
@@ -2238,14 +2241,8 @@ msgstr "Làm ở %s từ"
 msgid "Make"
 msgstr "Làm"
 
-msgid "Make earlier"
-msgstr "Làm trước"
-
 msgid "Make green tea"
 msgstr "Làm trà xanh"
-
-msgid "Make later"
-msgstr "Làm sau"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"

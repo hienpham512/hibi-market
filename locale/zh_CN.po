@@ -807,8 +807,8 @@ msgstr "提灯为迷路的旅人照亮道路。今晚他在你的灯笼旁让火
 msgid "Choose a piece and place it on the grid: green fits, red does not.\nShops need a path in front of them. R turns a piece; Esc puts it back."
 msgstr "选择一个部件放到格子上：绿色可放，红色不可。\n店铺前面需要有道路。R 旋转部件，Esc 放回。"
 
-msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; reorder them with the arrows.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
-msgstr "选择配方并点“制作”：材料从仓库中取用。\n多件商品会排队依次制作；可用箭头调整顺序。\n收取做好的商品。升级工坊可增加队列位置并加快制作。"
+msgid "Choose a recipe and Make: it takes its ingredients from the storehouse.\nSeveral goods queue up and are made one after another; drag a waiting one to change the order.\nCollect what is done. Upgrade the workshop for more places in the queue and faster making."
+msgstr "选择配方并点“制作”：材料从仓库中取用。\n多件商品会排队依次制作；拖动等待中的商品即可调整顺序。\n收取做好的商品。升级工坊可增加队列位置并加快制作。"
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
@@ -1115,6 +1115,9 @@ msgstr "完成！"
 
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
+
+msgid "Drag to another waiting place to make it sooner or later"
+msgstr "拖到另一个等待位置，可以提前或推后制作"
 
 msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
 msgstr "拖动可环顾整座房子；点击发光的圆圈摆放家具，点击家具即可收起。"
@@ -2238,14 +2241,8 @@ msgstr "在%s用以下制作"
 msgid "Make"
 msgstr "制作"
 
-msgid "Make earlier"
-msgstr "提前制作"
-
 msgid "Make green tea"
 msgstr "做绿茶"
-
-msgid "Make later"
-msgstr "稍后制作"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "在点心坊做麻糬"

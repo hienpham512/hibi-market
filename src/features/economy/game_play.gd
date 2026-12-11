@@ -2205,7 +2205,7 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	places.add_theme_constant_override(&"v_separation", 8)
 	var front: int = 1 if game.crafting.has(ws) else 0  # (jobs[i] is queue[i - front])
 	for i: int in size:
-		var box := PanelContainer.new()
+		var box := QueueSlot.new()  # (polish-01 item 36: waiting jobs are dragged to a new place)
 		box.custom_minimum_size = Vector2(70, 88)
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(10)
@@ -2237,28 +2237,12 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 				rush.tooltip_text = tr("Finish it now")
 				rush.pressed.connect(func() -> void: _rush(ws, "craft", "coins"))
 				col.add_child(rush)
-			if not started:  # (the owner, 11 Dec: waiting jobs can be put earlier or later)
-				var arrows := HBoxContainer.new()
-				arrows.alignment = BoxContainer.ALIGNMENT_CENTER
-				arrows.add_theme_constant_override(&"separation", 2)
-				for d: int in [-1, 1]:
-					var to: int = i + d
-					var to_started: bool = to < 0 or to >= jobs.size() or game.now() >= int(jobs[to].start)
-					var b := Button.new()
-					b.text = "◀" if d < 0 else "▶"
-					b.flat = true
-					b.focus_mode = Control.FOCUS_NONE
-					b.add_theme_font_size_override(&"font_size", UiStyle.text_size(15))
-					b.add_theme_color_override(&"font_color", Color("ffd27a"))
-					b.add_theme_color_override(&"font_hover_color", Color("fff0c8"))
-					b.custom_minimum_size = Vector2(28, 24)
-					b.tooltip_text = tr("Make earlier") if d < 0 else tr("Make later")
-					b.disabled = to_started
-					b.modulate.a = 0.0 if to_started else 1.0  # (only the ways it can go)
-					var from_q: int = i - front
-					b.pressed.connect(func() -> void: _reorder(ws, from_q, from_q + d))
-					arrows.add_child(b)
-				col.add_child(arrows)
+			if not started:  # (the owner, 11 Dec: waiting jobs move; polish-01 item 36: by dragging them)
+				box.queue_index = i - front
+				box.picture = pic.texture
+				box.tooltip_text = tr("Drag to another waiting place to make it sooner or later")
+				box.mouse_default_cursor_shape = Control.CURSOR_DRAG
+				box.moved.connect(func(from: int, to: int) -> void: _reorder(ws, from, to))
 		places.add_child(box)
 	w.row(places)
 	var full: bool = jobs.size() >= size
