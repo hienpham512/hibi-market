@@ -94,3 +94,25 @@ func test_rent_lost_and_found_pharmacy_fishermen() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"buy_fish", {"who": "fisher_river", "count": 2})).accepted, "bought from the fisherman")
 	assert_eq(game.coins, coins - int(catch.price) * 2, "cheaply")
 	UtcClock.set_shared(null)
+
+
+## D260: ponds placed on the farm, new land areas, the farmhouse's furniture.
+func test_ponds_areas_and_furniture() -> void:
+	_setup()
+	game.coins = 9000
+	game.level = 10
+	var pond := func(x: float, z: float) -> BackendResult:
+		return backend.submit(BackendRequest.new(&"place_extra_plot", {"x": x, "z": z, "r": 0.0, "kind": "pond"}))
+	assert_true((pond.call(-35.0, 15.0) as BackendResult).accepted, "a pond on the farm's own land")
+	assert_eq((pond.call(30.0, -20.0) as BackendResult).error, &"no_room", "not on the east meadow before it is bought")
+	assert_true(backend.submit(BackendRequest.new(&"buy_farm_area", {"area": "east_meadow"})).accepted, "the east meadow")
+	assert_true((pond.call(30.0, -20.0) as BackendResult).accepted, "now it can go there")
+	var coins: int = game.coins
+	assert_true(backend.submit(BackendRequest.new(&"place_furniture", {"room": "living", "slot": 0, "piece": "kotatsu"})).accepted, "a kotatsu")
+	assert_eq(game.coins, coins - int(HouseRules.FURNITURE.kotatsu[1]), "bought")
+	assert_eq(backend.submit(BackendRequest.new(&"place_furniture", {"room": "kitchen", "slot": 0, "piece": "futon"})).error, &"bad_request", "no futon in the kitchen")
+	assert_true(backend.submit(BackendRequest.new(&"clear_furniture", {"room": "living", "slot": 0})).accepted, "put away")
+	coins = game.coins
+	assert_true(backend.submit(BackendRequest.new(&"place_furniture", {"room": "living", "slot": 3, "piece": "kotatsu"})).accepted, "placed again")
+	assert_eq(game.coins, coins, "from the box: free")
+	UtcClock.set_shared(null)

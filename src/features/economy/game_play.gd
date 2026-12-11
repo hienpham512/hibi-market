@@ -680,6 +680,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			if not held.is_empty() and not fits_held(p, int(hit.index)):
 				return null
 			return p.piece_nodes[int(hit.index)]
+		if held.is_empty() and piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb"):
+			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens)
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
 
@@ -767,6 +769,10 @@ func _hover_words(p: PlaceBase, target: Node3D) -> String:
 			return String(n.get_meta(&"tooltip"))
 	if target == _merchant_boat():
 		return tr("Orders") + " (%d)" % game.orders.size()
+	if p is FarmBase and p.piece_nodes.has(target):
+		var piece: PlacePiece = p.layout.pieces[p.piece_nodes.find(target)]
+		if piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb"):
+			return tr("Farmhouse: look inside")
 	if target is MarketCharacter and p is MarketBase:
 		for who: Variant in (p as MarketBase).present_ids:
 			if (p as MarketBase).present_ids[who] == target:
@@ -960,6 +966,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.ORCHARD:
 		open_orchard(p, int(hit.index))
+		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
+			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_farmhouse.glb"):  # (D260: inside the farmhouse)
+		open_farmhouse(p)
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
@@ -5534,6 +5544,11 @@ func overnight_shot(name: String) -> void:
 				m.camera.target_zoom = 0.3
 				m.set_hour(12.0)
 				print("SHOT berths ", _ship_spots))
+		"farmhouse":
+			places.switch_to(&"farm")
+			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
+				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -5630,6 +5645,22 @@ func open_land_board(p: FarmBase, paddy: bool) -> void:
 	var key: StringName = &"paddy_board" if paddy else &"field_board"
 	var board: Node3D = p.get_meta(key)
 	hud.bubble.open(board.position + Vector3(0, 2.0, 0), p.camera, func(b: ActionBubble) -> void:
+		if not paddy:  # (D260: ponds and new land areas are sold here too)
+			var pp: Vector2i = FarmLandRules.price(game, false, "pond")
+			b.action("fish", tr("A pond to fish in"), func() -> void:
+				hud.bubble.close()
+				hold("place_plot:2")
+				hud.hint(tr("Click free grass to place it · R turns it · right-click to stop")),
+				game.level >= pp.y and game.coins >= pp.x and FarmLandRules.extra_count(game, false, "pond") < FarmLandRules.MAX_PONDS,
+				("Lv%d" % pp.y) if game.level < pp.y else Money.t("%d銭") % pp.x, &"buy")
+			for area: String in FarmLandRules.AREAS:
+				if game.farm_areas.has(area):
+					continue
+				var spec: Array = FarmLandRules.AREAS[area]
+				var a: String = area
+				b.action("land", tr("Expand the farm: %s") % tr(String(FarmLandRules.AREA_NAMES[area])), func() -> void: _buy_farm_area(p, a),
+					game.level >= int(spec[2]) and game.coins >= int(spec[1]), ("Lv%d" % int(spec[2])) if game.level < int(spec[2]) else Money.t("%d銭") % int(spec[1]), &"buy")
+				break
 		var blocks: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
 		var bought: int = game.paddy_land if paddy else game.farm_land
 		if bought < blocks.size():
@@ -5665,15 +5696,15 @@ func _show_plot_ghost(p: PlaceBase) -> void:
 			_plot_ghost.queue_free()
 		_plot_ghost = null
 		return
-	var paddy: bool = held.ends_with(":1")
-	if _plot_ghost == null or not is_instance_valid(_plot_ghost) or bool(_plot_ghost.get_meta(&"paddy", false)) != paddy:
+	var kind: String = _held_plot_kind()
+	if _plot_ghost == null or not is_instance_valid(_plot_ghost) or String(_plot_ghost.get_meta(&"kind", "")) != kind:
 		if _plot_ghost != null and is_instance_valid(_plot_ghost):
 			_plot_ghost.queue_free()
-		var model: PackedScene = _plot_model(p, paddy)
+		var model: PackedScene = _plot_model(p, kind == "paddy", kind)
 		if model == null:
 			return
 		_plot_ghost = model.instantiate()
-		_plot_ghost.set_meta(&"paddy", paddy)
+		_plot_ghost.set_meta(&"kind", kind)
 		p.add_child(_plot_ghost)
 		ToonMaterials.apply(_plot_ghost)
 		for m: Node in _plot_ghost.find_children("*", "MeshInstance3D", true, false):
@@ -5686,7 +5717,16 @@ func _show_plot_ghost(p: PlaceBase) -> void:
 		_plot_ghost.rotation.y = deg_to_rad(_plot_turn)
 
 
-func _plot_model(p: PlaceBase, paddy: bool) -> PackedScene:
+const POND_MODEL: String = "res://assets/models/world/koi_pond_a.glb"
+
+
+func _held_plot_kind() -> String:
+	return ["plot", "paddy", "pond"][clampi(int(held.get_slice(":", 1)), 0, 2)] if held.begins_with("place_plot:") else "plot"
+
+
+func _plot_model(p: PlaceBase, paddy: bool, kind: String = "") -> PackedScene:
+	if kind == "pond":
+		return load(POND_MODEL) as PackedScene
 	for piece: PlacePiece in p.layout.pieces:
 		if piece.kind == (PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD) and piece.model != null:
 			return piece.model
@@ -5694,7 +5734,8 @@ func _plot_model(p: PlaceBase, paddy: bool) -> PackedScene:
 
 
 func _place_extra_plot(p: FarmBase, point: Vector3) -> void:
-	var paddy: bool = held.ends_with(":1")
+	var kind: String = _held_plot_kind()
+	var paddy: bool = kind == "paddy"
 	var at := Vector2(point.x, point.z)
 	var clear: bool = not p.crosses_water(at + Vector2(-1, -1), at + Vector2(1, 1)) and not p.crosses_water(at + Vector2(-1, 1), at + Vector2(1, -1))
 	if clear:
@@ -5703,14 +5744,17 @@ func _place_extra_plot(p: FarmBase, point: Vector3) -> void:
 	if not clear:
 		hud.toast(tr("Not there: choose free grass, away from water and buildings."))
 		return
-	var r: BackendResult = await ask(&"place_extra_plot", {"x": point.x, "z": point.z, "r": _plot_turn, "paddy": paddy})
+	if not FarmLandRules.on_farm_land(game, Vector2(point.x, point.z)):
+		hud.toast(tr("That land isn't the farm's yet: expand the farm at the land board."))
+		return
+	var r: BackendResult = await ask(&"place_extra_plot", {"x": point.x, "z": point.z, "r": _plot_turn, "paddy": paddy, "kind": kind})
 	if not r.accepted:
 		return
 	_sound(&"chime")
 	_spawn_extra_plot(p, r.data.entry)
-	p.float_pop(point + Vector3(0, 1.0, 0), "rice" if paddy else "seed_bag", "+1")
+	p.float_pop(point + Vector3(0, 1.0, 0), {"plot": "seed_bag", "paddy": "rice", "pond": "fish"}[kind], "+1")
 	_land_boards(p)
-	if not FarmLandRules.can_place_more(game, paddy) or game.coins < FarmLandRules.price(game, paddy).x:
+	if kind != "pond" and not FarmLandRules.can_place_more(game, paddy) or game.coins < FarmLandRules.price(game, paddy, kind).x or kind == "pond":
 		empty_hands()
 
 
@@ -5724,13 +5768,14 @@ func _restore_extra_plots(p: PlaceBase) -> void:
 
 
 func _spawn_extra_plot(p: PlaceBase, e: Dictionary) -> void:
-	var paddy: bool = bool(e.get("paddy", false))
-	var model: PackedScene = _plot_model(p, paddy)
+	var kind: String = FarmLandRules.kind_of(e)
+	var paddy: bool = kind == "paddy"
+	var model: PackedScene = _plot_model(p, paddy, kind)
 	if model == null:
 		return
 	var piece := PlacePiece.new()
 	piece.model = model
-	piece.kind = PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD
+	piece.kind = PlacePiece.Kind.FISHING if kind == "pond" else (PlacePiece.Kind.PADDY if paddy else PlacePiece.Kind.FIELD)
 	piece.position = Vector3(float(e.x), 0, float(e.z))
 	piece.yaw_degrees = float(e.get("r", 0.0))
 	piece.set_meta(&"extra", true)
@@ -6376,3 +6421,27 @@ func _ship_tab(w: CatalogWindow, ship: String) -> void:
 					if r.accepted:
 						_sound(&"chime")
 						hud.toast(tr("Bought from the trader ship: %s") % name_text))
+
+
+# --- the farmhouse inside (D260) ----------------------------------------------------------------------------------------
+
+var _interior: FarmhouseInterior
+
+
+func open_farmhouse(p: PlaceBase) -> void:
+	if _interior != null and is_instance_valid(_interior):
+		return
+	hud.close_popups()
+	_interior = FarmhouseInterior.new()
+	_interior.play = self
+	_interior.game = game
+	_interior.farm = p
+	add_child(_interior)
+
+
+func _buy_farm_area(p: FarmBase, area: String) -> void:
+	var r: BackendResult = await ask(&"buy_farm_area", {"area": area})
+	if r.accepted:
+		hud.bubble.close()
+		_sound(&"fanfare")
+		hud.toast(tr("The farm grows: %s is yours. Place plots and ponds there.") % tr(String(FarmLandRules.AREA_NAMES[area])))

@@ -234,6 +234,9 @@ msgstr "씨앗 %d개 한 봉지 · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "길까지 이어지는 길을 깔았어요"
 
+msgid "A pond to fish in"
+msgstr "낚시할 수 있는 연못"
+
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
 
@@ -438,6 +441,12 @@ msgstr "술통"
 msgid "Bathhouse"
 msgstr "목욕탕"
 
+msgid "Bathroom"
+msgstr "욕실"
+
+msgid "Bedroom"
+msgstr "침실"
+
 msgid "Benji"
 msgstr "벤지"
 
@@ -500,6 +509,9 @@ msgstr "분재"
 
 msgid "Books"
 msgstr "도감"
+
+msgid "Bookshelf"
+msgstr "책장"
 
 msgid "Booming voice, best fish on the river."
 msgstr "우렁찬 목소리, 강에서 제일 좋은 생선."
@@ -650,6 +662,9 @@ msgstr "캐스트 테스트"
 
 msgid "Castella"
 msgstr "카스텔라"
+
+msgid "Cat's bed"
+msgstr "고양이 침대"
 
 msgid "Catch %d fish"
 msgstr "물고기 %d마리 낚기"
@@ -1029,6 +1044,9 @@ msgstr "빈자리"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드세요."
 
+msgid "Engawa"
+msgstr "툇마루"
+
 msgid "Epic"
 msgstr "에픽"
 
@@ -1062,6 +1080,9 @@ msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 얻어요."
 
+msgid "Expand the farm: %s"
+msgstr "농장 넓히기: %s"
+
 msgid "Fair"
 msgstr "장터"
 
@@ -1082,6 +1103,9 @@ msgstr "농장 일꾼"
 
 msgid "Farm store"
 msgstr "농장 가게"
+
+msgid "Farmhouse: look inside"
+msgstr "농가: 안을 보기"
 
 msgid "Farming items"
 msgstr "농사 용품"
@@ -1179,6 +1203,9 @@ msgstr "낚시"
 msgid "Fishmonger"
 msgstr "생선 가게"
 
+msgid "Floor cushions"
+msgstr "방석"
+
 msgid "Flower bed"
 msgstr "화단"
 
@@ -1202,6 +1229,9 @@ msgstr "안개 낀 아침, 최고의 분위기"
 
 msgid "Folding fan"
 msgstr "접부채"
+
+msgid "Folding screen"
+msgstr "병풍"
 
 msgid "Fortune booth"
 msgstr "운세 부스"
@@ -1238,6 +1268,12 @@ msgstr "보름달에만"
 
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "최대 업그레이드: 가장 긴 대기열과 가장 빠른 작업이에요."
+
+msgid "Furniture"
+msgstr "가구"
+
+msgid "Futon"
+msgstr "이불"
 
 msgid "Garden gate"
 msgstr "정원 문"
@@ -1403,6 +1439,9 @@ msgstr "하나는 방과 후 친구들과 들러요. 남동생 생일에 당고�
 
 msgid "Handcart"
 msgstr "손수레"
+
+msgid "Hanging scroll"
+msgstr "족자"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "괭이질하며 노래하는 부지런한 청년."
@@ -1578,11 +1617,17 @@ msgstr "외눈 동자승 이치는 두부와 장난을 좋아해요. 당신을 �
 msgid "Ichigo daifuku"
 msgstr "딸기 다이후쿠"
 
+msgid "Ikebana"
+msgstr "꽃꽂이"
+
 msgid "Imo yōkan"
 msgstr "고구마 양갱"
 
 msgid "In %s"
 msgstr "%s에"
+
+msgid "In the box"
+msgstr "보관 중"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
@@ -1662,6 +1707,9 @@ msgstr "빙수"
 msgid "Kakigōri stand"
 msgstr "빙수 가게"
 
+msgid "Kamado stove"
+msgstr "아궁이"
+
 msgid "Kappa-kun"
 msgstr "갓파 군"
 
@@ -1710,6 +1758,9 @@ msgstr "긴조"
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "일곱 항구의 상인, 긴조요! 이 시장이 깨어나고 있다던데."
 
+msgid "Kitchen"
+msgstr "부엌"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "여우 석상 + 유부 재고 + 높은 분위기"
 
@@ -1754,6 +1805,9 @@ msgstr "고타로가 첫 판을 이겼어요! 시장 전체에 인사하고 모�
 
 msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
 msgstr "스모 견습생 고타로는 뭐든 세 개씩 주문해요. 첫 시합을 위해 튼튼해져야 한다고 스승님이 말했대요."
+
+msgid "Kotatsu table"
+msgstr "코타츠"
 
 msgid "Kurobane"
 msgstr "구로바네"
@@ -1887,6 +1941,9 @@ msgstr "작은 방울"
 msgid "Live time"
 msgstr "실시간"
 
+msgid "Living room"
+msgstr "거실"
+
 msgid "Loaded"
 msgstr "실음"
 
@@ -1904,6 +1961,9 @@ msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
 
 msgid "Low"
 msgstr "낮음"
+
+msgid "Low table"
+msgstr "앉은뱅이 탁자"
 
 msgid "Lower price: sells surely"
 msgstr "낮은 가격: 확실히 팔려요"
@@ -2181,6 +2241,9 @@ msgstr "새로 해 볼 것:"
 msgid "Next hour: %s"
 msgstr "다음 한 시간: %s"
 
+msgid "Next room"
+msgstr "다음 방"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
@@ -2457,6 +2520,9 @@ msgstr "곧 끝나는 주문"
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
 
+msgid "Outside (Esc)"
+msgstr "밖으로 (Esc)"
+
 msgid "Outside the map"
 msgstr "지도 밖이에요"
 
@@ -2597,6 +2663,9 @@ msgstr "인분"
 
 msgid "Pottery stall"
 msgstr "도자기 노점"
+
+msgid "Previous room"
+msgstr "이전 방"
 
 msgid "Profit of the day"
 msgstr "오늘의 이익"
@@ -3243,6 +3312,9 @@ msgstr "타마네코는 무엇보다 생선을 좋아해요. 생선가게 앞에
 msgid "Tamagoyaki"
 msgstr "다마고야키"
 
+msgid "Tansu chest"
+msgstr "장롱"
+
 msgid "Tap Build (G) on the dock."
 msgstr "아래 바의 '건설 (G)'를 탭해요."
 
@@ -3257,6 +3329,9 @@ msgstr "아래 바의 '주문'을 탭해서 상선 주문을 봐요."
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "'상점'을 탭해서 타마의 농장 가게에서 씨앗을 사요: 씨앗이 손에 들려요."
+
+msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
+msgstr "빛나는 고리를 눌러 가구를 놓고, 가구를 누르면 넣어요."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "다 자란 밭을 탭해 낫을 들고, 다 자란 밭 위로 움직여요."
@@ -3300,6 +3375,9 @@ msgstr "찻잎"
 msgid "Tea roaster"
 msgstr "차 볶는 공방"
 
+msgid "Tea set"
+msgstr "다기"
+
 msgid "Tea stall"
 msgstr "찻집 노점"
 
@@ -3320,6 +3398,9 @@ msgstr "만 전"
 
 msgid "Terakoya school"
 msgstr "데라코야 서당"
+
+msgid "That land isn't the farm's yet: expand the farm at the land board."
+msgstr "거기는 아직 농장 땅이 아니에요. 땅 팻말에서 농장을 넓히세요."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "그 가게는 판매원이 꽉 찼어요. 업그레이드하면 늘어요."
@@ -3351,11 +3432,17 @@ msgstr "고양이"
 msgid "The dog"
 msgstr "강아지"
 
+msgid "The east meadow"
+msgstr "동쪽 초원"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "장터 상품: %s (건설 모드에 보관)."
 
 msgid "The far bank"
 msgstr "건너편 강가"
+
+msgid "The farm grows: %s is yours. Place plots and ponds there."
+msgstr "농장이 넓어졌어요: %s은(는) 이제 당신 거예요. 밭과 연못을 놓을 수 있어요."
 
 msgid "The first stall"
 msgstr "첫 번째 가게"
@@ -3431,6 +3518,9 @@ msgstr "선반이 가득 찼어요: 상품 하나를 0으로 줄이면 자리가
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "진열대가 비었어요. 노점을 눌러 물건을 올리세요."
+
+msgid "The south meadow"
+msgstr "남쪽 초원"
 
 msgid "The stall is cooking"
 msgstr "요리 중이에요"
@@ -3782,6 +3872,9 @@ msgstr "겨울, 눈 오는 밤"
 
 msgid "Wood"
 msgstr "나무"
+
+msgid "Wooden bath"
+msgstr "나무 욕조"
 
 msgid "Wooden bench"
 msgstr "나무 벤치"

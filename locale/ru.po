@@ -234,6 +234,9 @@ msgstr "Пакетик из %d семян · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "К нему проложена тропинка до дороги"
 
+msgid "A pond to fish in"
+msgstr "Пруд для рыбалки"
+
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
 
@@ -438,6 +441,12 @@ msgstr "Бочки"
 msgid "Bathhouse"
 msgstr "Баня"
 
+msgid "Bathroom"
+msgstr "Ванная"
+
+msgid "Bedroom"
+msgstr "Спальня"
+
 msgid "Benji"
 msgstr "Бэндзи"
 
@@ -500,6 +509,9 @@ msgstr "Бонсай"
 
 msgid "Books"
 msgstr "Книги"
+
+msgid "Bookshelf"
+msgstr "Книжная полка"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Громкий голос, лучшая рыба на реке."
@@ -650,6 +662,9 @@ msgstr "Проверка персонажей"
 
 msgid "Castella"
 msgstr "Кастелла"
+
+msgid "Cat's bed"
+msgstr "Кошачья лежанка"
 
 msgid "Catch %d fish"
 msgstr "Поймать рыбы: %d"
@@ -1029,6 +1044,9 @@ msgstr "Свободное место"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Пусто. Посадите что-нибудь на полях фермы, потом сделайте товары в мастерских."
 
+msgid "Engawa"
+msgstr "Энгава"
+
 msgid "Epic"
 msgstr "Эпический"
 
@@ -1062,6 +1080,9 @@ msgstr "Всё распродано! Заполните прилавки со с
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Всё приносит опыт: выращивание, изготовление, продажи, заказы."
 
+msgid "Expand the farm: %s"
+msgstr "Расширить ферму: %s"
+
 msgid "Fair"
 msgstr "Ярмарка"
 
@@ -1082,6 +1103,9 @@ msgstr "Помощники фермы"
 
 msgid "Farm store"
 msgstr "Фермерская лавка"
+
+msgid "Farmhouse: look inside"
+msgstr "Дом: заглянуть внутрь"
 
 msgid "Farming items"
 msgstr "Товары для фермы"
@@ -1179,6 +1203,9 @@ msgstr "Рыбалка"
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
 
+msgid "Floor cushions"
+msgstr "Подушки для сидения"
+
 msgid "Flower bed"
 msgstr "Клумба"
 
@@ -1202,6 +1229,9 @@ msgstr "Туманные утра, лучшая атмосфера"
 
 msgid "Folding fan"
 msgstr "Веер"
+
+msgid "Folding screen"
+msgstr "Ширма"
 
 msgid "Fortune booth"
 msgstr "Палатка гаданий"
@@ -1238,6 +1268,12 @@ msgstr "Только в полнолуние"
 
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Полностью улучшено: самая длинная очередь и самая быстрая работа."
+
+msgid "Furniture"
+msgstr "Мебель"
+
+msgid "Futon"
+msgstr "Футон"
 
 msgid "Garden gate"
 msgstr "Садовая калитка"
@@ -1403,6 +1439,9 @@ msgstr "Хана заходит после уроков с подругами. �
 
 msgid "Handcart"
 msgstr "Тележка"
+
+msgid "Hanging scroll"
+msgstr "Свиток какэдзику"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "Трудолюбивый парень, поёт за мотыгой."
@@ -1578,11 +1617,17 @@ msgstr "Ити, одноглазый монашек, любит тофу и пр
 msgid "Ichigo daifuku"
 msgstr "Итиго дайфуку"
 
+msgid "Ikebana"
+msgstr "Икебана"
+
 msgid "Imo yōkan"
 msgstr "Имо ёкан"
 
 msgid "In %s"
 msgstr "Сезон: %s"
+
+msgid "In the box"
+msgstr "В коробке"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
@@ -1662,6 +1707,9 @@ msgstr "Какигори"
 msgid "Kakigōri stand"
 msgstr "Лавка какигори"
 
+msgid "Kamado stove"
+msgstr "Очаг камадо"
+
 msgid "Kappa-kun"
 msgstr "Каппа-кун"
 
@@ -1710,6 +1758,9 @@ msgstr "Киндзо"
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "Кинзо, торговец семи портов! Говорят, этот рынок просыпается."
 
+msgid "Kitchen"
+msgstr "Кухня"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Статуи кицунэ + жареный тофу в запасе + хорошая атмосфера"
 
@@ -1754,6 +1805,9 @@ msgstr "Котаро выиграл свою первую схватку! Он �
 
 msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
 msgstr "Котаро, ученик сумоиста, заказывает всего по три. Учитель говорит, ему нужно окрепнуть к первому турниру."
+
+msgid "Kotatsu table"
+msgstr "Котацу"
 
 msgid "Kurobane"
 msgstr "Куробанэ"
@@ -1887,6 +1941,9 @@ msgstr "Колокольчик"
 msgid "Live time"
 msgstr "Реальное время"
 
+msgid "Living room"
+msgstr "Гостиная"
+
 msgid "Loaded"
 msgstr "Погружено"
 
@@ -1904,6 +1961,9 @@ msgstr "Громкая, тёплая, всем дарит лишний дайк�
 
 msgid "Low"
 msgstr "Низкое"
+
+msgid "Low table"
+msgstr "Низкий столик"
 
 msgid "Lower price: sells surely"
 msgstr "Цена ниже: продастся наверняка"
@@ -2181,6 +2241,9 @@ msgstr "Новое:"
 msgid "Next hour: %s"
 msgstr "Следующий час: %s"
 
+msgid "Next room"
+msgstr "Следующая комната"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -2457,6 +2520,9 @@ msgstr "Истекающие заказы"
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
 
+msgid "Outside (Esc)"
+msgstr "Наружу (Esc)"
+
 msgid "Outside the map"
 msgstr "За пределами карты"
 
@@ -2597,6 +2663,9 @@ msgstr "Порции"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
+
+msgid "Previous room"
+msgstr "Предыдущая комната"
 
 msgid "Profit of the day"
 msgstr "Прибыль за день"
@@ -3243,6 +3312,9 @@ msgstr "Тама-нэко любит рыбу больше всего на св�
 msgid "Tamagoyaki"
 msgstr "Тамагояки"
 
+msgid "Tansu chest"
+msgstr "Комод тансу"
+
 msgid "Tap Build (G) on the dock."
 msgstr "Нажмите «Строить (G)» на панели."
 
@@ -3257,6 +3329,9 @@ msgstr "Нажмите «Заказы» на панели, чтобы увиде
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Нажмите «Лавка» и купите семена у Тамы: они окажутся в руке."
+
+msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
+msgstr "Нажмите на светящееся кольцо, чтобы поставить мебель; нажмите на предмет, чтобы убрать его."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Нажмите на созревшую грядку, возьмите серп и ведите над созревшими."
@@ -3300,6 +3375,9 @@ msgstr "Чайный лист"
 msgid "Tea roaster"
 msgstr "Обжарка чая"
 
+msgid "Tea set"
+msgstr "Чайный набор"
+
 msgid "Tea stall"
 msgstr "Чайный прилавок"
 
@@ -3320,6 +3398,9 @@ msgstr "Десять тысяч монет"
 
 msgid "Terakoya school"
 msgstr "Школа тэракоя"
+
+msgid "That land isn't the farm's yet: expand the farm at the land board."
+msgstr "Эта земля ещё не ферма: расширьте ферму у доски с землёй."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
@@ -3351,11 +3432,17 @@ msgstr "Кошка"
 msgid "The dog"
 msgstr "Собака"
 
+msgid "The east meadow"
+msgstr "Восточный луг"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Приз ярмарки: %s (убран, в режиме стройки)."
 
 msgid "The far bank"
 msgstr "Дальний берег"
+
+msgid "The farm grows: %s is yours. Place plots and ponds there."
+msgstr "Ферма растёт: %s теперь ваш. Ставьте там грядки и пруды."
 
 msgid "The first stall"
 msgstr "Первая лавка"
@@ -3431,6 +3518,9 @@ msgstr "Полка полна: уменьшите товар до 0, чтобы 
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."
+
+msgid "The south meadow"
+msgstr "Южный луг"
 
 msgid "The stall is cooking"
 msgstr "Лавка готовит"
@@ -3782,6 +3872,9 @@ msgstr "Зимой, в снежные ночи"
 
 msgid "Wood"
 msgstr "Дерево"
+
+msgid "Wooden bath"
+msgstr "Деревянная ванна"
 
 msgid "Wooden bench"
 msgstr "Деревянная скамья"

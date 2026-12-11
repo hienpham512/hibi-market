@@ -234,6 +234,9 @@ msgstr "一包%d粒种子 · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "已为它铺好通往道路的小路"
 
+msgid "A pond to fish in"
+msgstr "可钓鱼的池塘"
+
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
@@ -438,6 +441,12 @@ msgstr "木桶"
 msgid "Bathhouse"
 msgstr "澡堂"
 
+msgid "Bathroom"
+msgstr "浴室"
+
+msgid "Bedroom"
+msgstr "卧室"
+
 msgid "Benji"
 msgstr "弁二"
 
@@ -500,6 +509,9 @@ msgstr "盆景"
 
 msgid "Books"
 msgstr "图鉴"
+
+msgid "Bookshelf"
+msgstr "书架"
 
 msgid "Booming voice, best fish on the river."
 msgstr "嗓门洪亮，河边最好的鱼。"
@@ -650,6 +662,9 @@ msgstr "角色测试"
 
 msgid "Castella"
 msgstr "长崎蛋糕"
+
+msgid "Cat's bed"
+msgstr "猫窝"
 
 msgid "Catch %d fish"
 msgstr "钓 %d 条鱼"
@@ -1029,6 +1044,9 @@ msgstr "空位"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "空的。去农田种作物，再到工坊做商品。"
 
+msgid "Engawa"
+msgstr "檐廊"
+
 msgid "Epic"
 msgstr "史诗"
 
@@ -1062,6 +1080,9 @@ msgstr "全部卖光了！从仓库给摊位补货吧。"
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 
+msgid "Expand the farm: %s"
+msgstr "扩建农场：%s"
+
 msgid "Fair"
 msgstr "集市"
 
@@ -1082,6 +1103,9 @@ msgstr "农场帮手"
 
 msgid "Farm store"
 msgstr "农场商店"
+
+msgid "Farmhouse: look inside"
+msgstr "农舍：进去看看"
 
 msgid "Farming items"
 msgstr "农用品"
@@ -1179,6 +1203,9 @@ msgstr "钓鱼"
 msgid "Fishmonger"
 msgstr "鱼铺"
 
+msgid "Floor cushions"
+msgstr "坐垫"
+
 msgid "Flower bed"
 msgstr "花坛"
 
@@ -1202,6 +1229,9 @@ msgstr "雾晨，最佳氛围"
 
 msgid "Folding fan"
 msgstr "折扇"
+
+msgid "Folding screen"
+msgstr "屏风"
 
 msgid "Fortune booth"
 msgstr "求签摊"
@@ -1238,6 +1268,12 @@ msgstr "仅限满月"
 
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "已升到满级：队列最长，速度最快。"
+
+msgid "Furniture"
+msgstr "家具"
+
+msgid "Futon"
+msgstr "被褥"
 
 msgid "Garden gate"
 msgstr "庭院门"
@@ -1403,6 +1439,9 @@ msgstr "花放学后和朋友们一起来逛。她在存钱，想在弟弟生日
 
 msgid "Handcart"
 msgstr "手推车"
+
+msgid "Hanging scroll"
+msgstr "挂轴"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "一边锄地一边唱歌的勤劳青年。"
@@ -1578,11 +1617,17 @@ msgstr "独眼小和尚阿一最爱豆腐和恶作剧。他想吓你一跳，你
 msgid "Ichigo daifuku"
 msgstr "草莓大福"
 
+msgid "Ikebana"
+msgstr "插花"
+
 msgid "Imo yōkan"
 msgstr "红薯羊羹"
 
 msgid "In %s"
 msgstr "%s可种"
+
+msgid "In the box"
+msgstr "已收纳"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
@@ -1662,6 +1707,9 @@ msgstr "刨冰"
 msgid "Kakigōri stand"
 msgstr "刨冰摊"
 
+msgid "Kamado stove"
+msgstr "灶台"
+
 msgid "Kappa-kun"
 msgstr "小河童"
 
@@ -1710,6 +1758,9 @@ msgstr "金藏"
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "七港商人金藏是也！听说这个市集苏醒了。"
 
+msgid "Kitchen"
+msgstr "厨房"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
 
@@ -1754,6 +1805,9 @@ msgstr "小太郎赢了第一场！他向整个集市鞠躬，还请大家每人
 
 msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
 msgstr "相扑学徒小太郎什么都要三份。他师父说，为了第一次比赛他必须变得更强壮。"
+
+msgid "Kotatsu table"
+msgstr "被炉"
 
 msgid "Kurobane"
 msgstr "黑羽"
@@ -1887,6 +1941,9 @@ msgstr "小铃铛"
 msgid "Live time"
 msgstr "实时"
 
+msgid "Living room"
+msgstr "起居室"
+
 msgid "Loaded"
 msgstr "已装船"
 
@@ -1904,6 +1961,9 @@ msgstr "嗓门大又热情，给每个人多送一根萝卜。"
 
 msgid "Low"
 msgstr "低"
+
+msgid "Low table"
+msgstr "矮桌"
 
 msgid "Lower price: sells surely"
 msgstr "较低价：一定卖得出"
@@ -2181,6 +2241,9 @@ msgstr "新解锁："
 msgid "Next hour: %s"
 msgstr "下一小时：%s"
 
+msgid "Next room"
+msgstr "下一个房间"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
 
@@ -2457,6 +2520,9 @@ msgstr "即将到期的订单"
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
 
+msgid "Outside (Esc)"
+msgstr "出去（Esc）"
+
 msgid "Outside the map"
 msgstr "在地图外"
 
@@ -2597,6 +2663,9 @@ msgstr "份数"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
+
+msgid "Previous room"
+msgstr "上一个房间"
 
 msgid "Profit of the day"
 msgstr "当天利润"
@@ -3243,6 +3312,9 @@ msgstr "玉猫最爱鱼了。她在鱼摊前呼噜呼噜，直到老板投降。
 msgid "Tamagoyaki"
 msgstr "玉子烧"
 
+msgid "Tansu chest"
+msgstr "和式柜"
+
 msgid "Tap Build (G) on the dock."
 msgstr "点击底栏的“建造 (G)”。"
 
@@ -3257,6 +3329,9 @@ msgstr "点击底栏的“订单”查看商船订单。"
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "点击“商店”，在玉的农具店买种子：种子会拿在手上。"
+
+msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
+msgstr "点击发光的圆圈摆放家具，点击家具可收起。"
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "点击成熟的田地拿起镰刀，然后划过成熟的田地。"
@@ -3300,6 +3375,9 @@ msgstr "茶叶"
 msgid "Tea roaster"
 msgstr "焙茶坊"
 
+msgid "Tea set"
+msgstr "茶具"
+
 msgid "Tea stall"
 msgstr "茶摊"
 
@@ -3320,6 +3398,9 @@ msgstr "一万钱"
 
 msgid "Terakoya school"
 msgstr "寺子屋学堂"
+
+msgid "That land isn't the farm's yet: expand the farm at the land board."
+msgstr "那块地还不属于农场：去土地告示牌扩建农场吧。"
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "那家店的店员已满：升级后可以增加。"
@@ -3351,11 +3432,17 @@ msgstr "猫咪"
 msgid "The dog"
 msgstr "狗狗"
 
+msgid "The east meadow"
+msgstr "东边草地"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "集市奖品：%s（已存放在建造模式中）。"
 
 msgid "The far bank"
 msgstr "对岸"
+
+msgid "The farm grows: %s is yours. Place plots and ponds there."
+msgstr "农场扩大了：%s归你了。可以在那里放置田地和池塘。"
 
 msgid "The first stall"
 msgstr "第一家铺子"
@@ -3431,6 +3518,9 @@ msgstr "货架满了：把一样商品减到 0 就能腾出位置"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "货架是空的：点击摊位摆上货物。"
+
+msgid "The south meadow"
+msgstr "南边草地"
 
 msgid "The stall is cooking"
 msgstr "正在烹饪"
@@ -3782,6 +3872,9 @@ msgstr "冬季，下雪的夜晚"
 
 msgid "Wood"
 msgstr "木材"
+
+msgid "Wooden bath"
+msgstr "木浴桶"
 
 msgid "Wooden bench"
 msgstr "木长椅"

@@ -3716,3 +3716,19 @@ Odds and prices are **first guesses**.
   the eaves, a prow lantern). Its footprint turns to 3×2 so the long boat fits (a stall already placed keeps its
   cells; the owner's eye if one overlaps).
 Schedules and prices are **first guesses**.
+
+## D260 — The farmhouse inside, ponds, new farm land (11 Dec, items 11, 14, 15)
+- **Farmhouse interior** (`FarmhouseInterior`, `HouseRules`): tap the farmhouse ("Farmhouse: look inside") and it
+  opens like a doll's house seen from the front, with its own camera and the HUD stepped away: the kitchen (earthen
+  floor), the living room (tatami), the bedroom (tatami), the wooden bathroom and the engawa veranda, each with six
+  glowing rings. Tap a ring to furnish it from the pieces that suit the room (bought with coins), tap a piece to put
+  it in the furniture box (placed again for free). ◀ ▶ (or A/D, arrows) walk between rooms; Esc goes outside.
+  Thirteen pieces modelled with the kit (`tools/blender/furniture.py`): kotatsu, futon, tansu chest, low table, floor
+  cushions, kamado stove, wooden bath, hanging scroll, ikebana, tea set, folding screen, bookshelf, the cat's bed.
+  The rooms are built in the scene from boxes (plain colours) far above the farm, with one warm lamp: **the owner's
+  eye** — the walls and floors want Hibi Town's textures and detail.
+- **More ponds:** the field board sells a pond to place anywhere free on the farm's land (koi pond model, a fishing
+  spot: river fish), 350 + 150 each from level 6, at most six.
+- **Farm land:** the farm's own land is west of the stream; the east meadow (800, level 6) and the south meadow (1,500,
+  level 9) are bought at the field board, and extra plots, paddies and ponds may go there once bought
+  (`FarmLandRules.on_farm_land`). Prices are **first guesses**.

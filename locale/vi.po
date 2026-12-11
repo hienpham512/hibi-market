@@ -234,6 +234,9 @@ msgstr "Một gói %d hạt giống · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "Đã lát lối đi ra tới đường"
 
+msgid "A pond to fish in"
+msgstr "Một cái ao để câu cá"
+
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
 
@@ -438,6 +441,12 @@ msgstr "Thùng gỗ"
 msgid "Bathhouse"
 msgstr "Nhà tắm công cộng"
 
+msgid "Bathroom"
+msgstr "Phòng tắm"
+
+msgid "Bedroom"
+msgstr "Phòng ngủ"
+
 msgid "Benji"
 msgstr "Benji"
 
@@ -500,6 +509,9 @@ msgstr "Chậu bonsai"
 
 msgid "Books"
 msgstr "Sổ tay"
+
+msgid "Bookshelf"
+msgstr "Kệ sách"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Giọng sang sảng, cá ngon nhất bến sông."
@@ -650,6 +662,9 @@ msgstr "Thử nhân vật"
 
 msgid "Castella"
 msgstr "Bánh castella"
+
+msgid "Cat's bed"
+msgstr "Ổ mèo"
 
 msgid "Catch %d fish"
 msgstr "Câu %d con cá"
@@ -1029,6 +1044,9 @@ msgstr "Chỗ trống"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Trống. Hãy trồng trên ruộng ở trang trại, rồi làm hàng trong xưởng."
 
+msgid "Engawa"
+msgstr "Hiên engawa"
+
 msgid "Epic"
 msgstr "Sử thi"
 
@@ -1062,6 +1080,9 @@ msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, đơn hàng."
 
+msgid "Expand the farm: %s"
+msgstr "Mở rộng trang trại: %s"
+
 msgid "Fair"
 msgstr "Hội chợ"
 
@@ -1082,6 +1103,9 @@ msgstr "Người giúp trang trại"
 
 msgid "Farm store"
 msgstr "Cửa hàng trang trại"
+
+msgid "Farmhouse: look inside"
+msgstr "Nhà chính: xem bên trong"
 
 msgid "Farming items"
 msgstr "Đồ làm nông"
@@ -1179,6 +1203,9 @@ msgstr "Câu cá"
 msgid "Fishmonger"
 msgstr "Hàng cá"
 
+msgid "Floor cushions"
+msgstr "Đệm ngồi"
+
 msgid "Flower bed"
 msgstr "Bồn hoa"
 
@@ -1202,6 +1229,9 @@ msgstr "Sáng sương mù, bầu không khí tuyệt nhất"
 
 msgid "Folding fan"
 msgstr "Quạt xếp"
+
+msgid "Folding screen"
+msgstr "Bình phong"
 
 msgid "Fortune booth"
 msgstr "Quầy xin quẻ"
@@ -1238,6 +1268,12 @@ msgstr "Chỉ vào đêm trăng tròn"
 
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Đã nâng cấp tối đa: hàng chờ dài nhất và làm nhanh nhất."
+
+msgid "Furniture"
+msgstr "Nội thất"
+
+msgid "Futon"
+msgstr "Nệm futon"
 
 msgid "Garden gate"
 msgstr "Cổng vườn"
@@ -1403,6 +1439,9 @@ msgstr "Hana ghé qua sau giờ học cùng bạn bè. Cô bé đang dành dụm
 
 msgid "Handcart"
 msgstr "Xe đẩy"
+
+msgid "Hanging scroll"
+msgstr "Tranh cuộn treo"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "Chàng trai chăm chỉ vừa cuốc vừa hát."
@@ -1578,11 +1617,17 @@ msgstr "Ichi, chú tiểu một mắt, mê đậu phụ và trò tinh nghịch. 
 msgid "Ichigo daifuku"
 msgstr "Daifuku dâu"
 
+msgid "Ikebana"
+msgstr "Cắm hoa ikebana"
+
 msgid "Imo yōkan"
 msgstr "Yōkan khoai lang"
 
 msgid "In %s"
 msgstr "Vào %s"
+
+msgid "In the box"
+msgstr "Trong hộp"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
@@ -1662,6 +1707,9 @@ msgstr "Kakigōri"
 msgid "Kakigōri stand"
 msgstr "Quầy kakigōri"
 
+msgid "Kamado stove"
+msgstr "Bếp kamado"
+
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -1710,6 +1758,9 @@ msgstr "Kinzo"
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "Kinzo, thương nhân bảy bến cảng đây! Nghe nói khu chợ này đang thức giấc."
 
+msgid "Kitchen"
+msgstr "Bếp"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
 
@@ -1754,6 +1805,9 @@ msgstr "Kotaro thắng trận đầu tiên! Cậu cúi chào cả khu chợ và 
 
 msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
 msgstr "Kotaro, cậu học trò sumo, món gì cũng gọi ba phần. Thầy bảo cậu phải khỏe lên cho giải đấu đầu tiên."
+
+msgid "Kotatsu table"
+msgstr "Bàn kotatsu"
 
 msgid "Kurobane"
 msgstr "Kurobane"
@@ -1887,6 +1941,9 @@ msgstr "Chuông nhỏ"
 msgid "Live time"
 msgstr "Giờ thật"
 
+msgid "Living room"
+msgstr "Phòng khách"
+
 msgid "Loaded"
 msgstr "Đã chất"
 
@@ -1904,6 +1961,9 @@ msgstr "Ồn ào, ấm áp, tặng ai cũng thêm một củ cải."
 
 msgid "Low"
 msgstr "Thấp"
+
+msgid "Low table"
+msgstr "Bàn thấp"
 
 msgid "Lower price: sells surely"
 msgstr "Giá thấp hơn: chắc chắn bán được"
@@ -2181,6 +2241,9 @@ msgstr "Mới mở khóa:"
 msgid "Next hour: %s"
 msgstr "Giờ tới: %s"
 
+msgid "Next room"
+msgstr "Phòng sau"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
@@ -2457,6 +2520,9 @@ msgstr "Đơn sắp hết hạn"
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Hết hạt %s: cửa hàng của Tama còn."
 
+msgid "Outside (Esc)"
+msgstr "Ra ngoài (Esc)"
+
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
 
@@ -2597,6 +2663,9 @@ msgstr "Phần"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
+
+msgid "Previous room"
+msgstr "Phòng trước"
 
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
@@ -3243,6 +3312,9 @@ msgstr "Tama-neko mê cá hơn tất cả. Cô mèo rừ rừ trước quầy c�
 msgid "Tamagoyaki"
 msgstr "Trứng cuộn tamagoyaki"
 
+msgid "Tansu chest"
+msgstr "Tủ tansu"
+
 msgid "Tap Build (G) on the dock."
 msgstr "Chạm Xây (G) trên thanh dưới."
 
@@ -3257,6 +3329,9 @@ msgstr "Chạm Đơn hàng trên thanh dưới để xem đơn của thuyền bu
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Chạm Cửa hàng và mua hạt ở tiệm của Tama: hạt sẽ cầm trên tay."
+
+msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
+msgstr "Chạm vòng sáng để đặt đồ; chạm món đồ để cất đi."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Chạm ô ruộng chín để cầm liềm, rồi rê qua các ô đã chín."
@@ -3300,6 +3375,9 @@ msgstr "Lá trà"
 msgid "Tea roaster"
 msgstr "Xưởng sao trà"
 
+msgid "Tea set"
+msgstr "Bộ ấm trà"
+
 msgid "Tea stall"
 msgstr "Sạp trà"
 
@@ -3320,6 +3398,9 @@ msgstr "Mười nghìn xu"
 
 msgid "Terakoya school"
 msgstr "Trường terakoya"
+
+msgid "That land isn't the farm's yet: expand the farm at the land board."
+msgstr "Đất đó chưa thuộc trang trại: hãy mở rộng ở bảng bán đất."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
@@ -3351,11 +3432,17 @@ msgstr "Mèo"
 msgid "The dog"
 msgstr "Chó"
 
+msgid "The east meadow"
+msgstr "Đồng cỏ phía đông"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
 
 msgid "The far bank"
 msgstr "Bờ bên kia"
+
+msgid "The farm grows: %s is yours. Place plots and ponds there."
+msgstr "Trang trại lớn hơn: %s giờ là của bạn. Hãy đặt luống và ao ở đó."
 
 msgid "The first stall"
 msgstr "Quầy hàng đầu tiên"
@@ -3431,6 +3518,9 @@ msgstr "Kệ đã đầy: giảm một món về 0 để có chỗ"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Kệ đang trống: nhấn vào quầy để bày hàng."
+
+msgid "The south meadow"
+msgstr "Đồng cỏ phía nam"
 
 msgid "The stall is cooking"
 msgstr "Quầy đang nấu"
@@ -3782,6 +3872,9 @@ msgstr "Mùa đông, những đêm tuyết rơi"
 
 msgid "Wood"
 msgstr "Gỗ"
+
+msgid "Wooden bath"
+msgstr "Bồn tắm gỗ"
 
 msgid "Wooden bench"
 msgstr "Ghế gỗ"

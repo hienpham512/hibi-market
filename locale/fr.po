@@ -234,6 +234,9 @@ msgstr "Un sachet de %d graines · %d銭"
 msgid "A path to the road was laid for it"
 msgstr "Un chemin jusqu'à la route a été posé"
 
+msgid "A pond to fish in"
+msgstr "Un étang où pêcher"
+
 msgid "A random one of a tier:"
 msgstr "Au hasard dans un rang :"
 
@@ -438,6 +441,12 @@ msgstr "Tonneaux"
 msgid "Bathhouse"
 msgstr "Bains publics"
 
+msgid "Bathroom"
+msgstr "Salle de bain"
+
+msgid "Bedroom"
+msgstr "Chambre"
+
 msgid "Benji"
 msgstr "Benji"
 
@@ -500,6 +509,9 @@ msgstr "Bonsaï"
 
 msgid "Books"
 msgstr "Livres"
+
+msgid "Bookshelf"
+msgstr "Bibliothèque"
 
 msgid "Booming voice, best fish on the river."
 msgstr "Voix tonitruante, meilleur poisson de la rivière."
@@ -650,6 +662,9 @@ msgstr "Test des personnages"
 
 msgid "Castella"
 msgstr "Castella"
+
+msgid "Cat's bed"
+msgstr "Panier du chat"
 
 msgid "Catch %d fish"
 msgstr "Pêcher %d poissons"
@@ -1029,6 +1044,9 @@ msgstr "Place libre"
 msgid "Empty. Plant crops on the farm's fields, then make products in the workshops."
 msgstr "Vide. Plantez sur les champs de la ferme, puis fabriquez dans les ateliers."
 
+msgid "Engawa"
+msgstr "Engawa"
+
 msgid "Epic"
 msgstr "Épique"
 
@@ -1062,6 +1080,9 @@ msgstr "Tout est vendu ! Remplissez vos étals depuis la réserve."
 msgid "Everything you do gives experience: growing, making, selling, orders."
 msgstr "Tout ce que vous faites rapporte de l'expérience : cultiver, fabriquer, vendre, commandes."
 
+msgid "Expand the farm: %s"
+msgstr "Agrandir la ferme : %s"
+
 msgid "Fair"
 msgstr "Foire"
 
@@ -1082,6 +1103,9 @@ msgstr "Aides de la ferme"
 
 msgid "Farm store"
 msgstr "Boutique de la ferme"
+
+msgid "Farmhouse: look inside"
+msgstr "Ferme : regarder à l'intérieur"
 
 msgid "Farming items"
 msgstr "Articles agricoles"
@@ -1179,6 +1203,9 @@ msgstr "Pêche"
 msgid "Fishmonger"
 msgstr "Poissonnerie"
 
+msgid "Floor cushions"
+msgstr "Coussins de sol"
+
 msgid "Flower bed"
 msgstr "Parterre"
 
@@ -1202,6 +1229,9 @@ msgstr "Les matins de brume, ambiance au sommet"
 
 msgid "Folding fan"
 msgstr "Éventail"
+
+msgid "Folding screen"
+msgstr "Paravent"
 
 msgid "Fortune booth"
 msgstr "Stand de bonne aventure"
@@ -1238,6 +1268,12 @@ msgstr "Seulement à la pleine lune"
 
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Entièrement amélioré : la plus longue file et le travail le plus rapide."
+
+msgid "Furniture"
+msgstr "Mobilier"
+
+msgid "Futon"
+msgstr "Futon"
 
 msgid "Garden gate"
 msgstr "Portail de jardin"
@@ -1403,6 +1439,9 @@ msgstr "Hana passe après les cours avec ses amies. Elle économise pour offrir 
 
 msgid "Handcart"
 msgstr "Charrette"
+
+msgid "Hanging scroll"
+msgstr "Rouleau suspendu"
 
 msgid "Hard-working young man who sings while hoeing."
 msgstr "Jeune homme travailleur qui chante en binant."
@@ -1578,11 +1617,17 @@ msgstr "Ichi, le petit moine à un œil, adore le tofu et les farces. Il essaie 
 msgid "Ichigo daifuku"
 msgstr "Ichigo daifuku"
 
+msgid "Ikebana"
+msgstr "Ikebana"
+
 msgid "Imo yōkan"
 msgstr "Imo yōkan"
 
 msgid "In %s"
 msgstr "En %s"
+
+msgid "In the box"
+msgstr "Dans la boîte"
 
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au marché la nuit."
@@ -1662,6 +1707,9 @@ msgstr "Kakigōri"
 msgid "Kakigōri stand"
 msgstr "Stand de kakigōri"
 
+msgid "Kamado stove"
+msgstr "Fourneau kamado"
+
 msgid "Kappa-kun"
 msgstr "Kappa-kun"
 
@@ -1710,6 +1758,9 @@ msgstr "Kinzo"
 msgid "Kinzo, trader of the seven ports! Word is this market is waking up."
 msgstr "Kinzo, marchand des sept ports ! On dit que ce marché se réveille."
 
+msgid "Kitchen"
+msgstr "Cuisine"
+
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Statues de kitsune + tofu frit en stock + belle ambiance"
 
@@ -1754,6 +1805,9 @@ msgstr "Kotaro a gagné son premier combat ! Il salue tout le marché et offre u
 
 msgid "Kotaro, the sumo apprentice, orders three of everything. His master says he must grow strong for his first tournament."
 msgstr "Kotaro, l'apprenti sumo, commande tout par trois. Son maître dit qu'il doit devenir fort pour son premier tournoi."
+
+msgid "Kotatsu table"
+msgstr "Table kotatsu"
 
 msgid "Kurobane"
 msgstr "Kurobane"
@@ -1887,6 +1941,9 @@ msgstr "Clochette"
 msgid "Live time"
 msgstr "Heure réelle"
 
+msgid "Living room"
+msgstr "Salon"
+
 msgid "Loaded"
 msgstr "Chargée"
 
@@ -1904,6 +1961,9 @@ msgstr "Bruyante et chaleureuse, offre un daikon en plus à tous."
 
 msgid "Low"
 msgstr "Bas"
+
+msgid "Low table"
+msgstr "Table basse"
 
 msgid "Lower price: sells surely"
 msgstr "Prix plus bas : se vend à coup sûr"
@@ -2181,6 +2241,9 @@ msgstr "À essayer :"
 msgid "Next hour: %s"
 msgstr "Heure suivante : %s"
 
+msgid "Next room"
+msgstr "Pièce suivante"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Suivant : %d places dans la file, %d%% plus rapide"
 
@@ -2457,6 +2520,9 @@ msgstr "Commandes bientôt expirées"
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Plus de graines de %s : la boutique de Tama en a."
 
+msgid "Outside (Esc)"
+msgstr "Dehors (Échap)"
+
 msgid "Outside the map"
 msgstr "Hors de la carte"
 
@@ -2597,6 +2663,9 @@ msgstr "Portions"
 
 msgid "Pottery stall"
 msgstr "Étal de poterie"
+
+msgid "Previous room"
+msgstr "Pièce précédente"
 
 msgid "Profit of the day"
 msgstr "Bénéfice du jour"
@@ -3243,6 +3312,9 @@ msgstr "Tama-neko aime le poisson plus que tout. Elle ronronne devant l'étal du
 msgid "Tamagoyaki"
 msgstr "Tamagoyaki"
 
+msgid "Tansu chest"
+msgstr "Coffre tansu"
+
 msgid "Tap Build (G) on the dock."
 msgstr "Touchez Construire (G) sur la barre."
 
@@ -3257,6 +3329,9 @@ msgstr "Touchez Commandes sur la barre pour voir celles du bateau marchand."
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Touchez Boutique et achetez des graines chez Tama : elles vont dans votre main."
+
+msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
+msgstr "Touchez un anneau lumineux pour le meubler ; touchez un meuble pour le ranger."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Touchez un champ mûr, prenez la faucille, puis passez sur les champs mûrs."
@@ -3300,6 +3375,9 @@ msgstr "Feuilles de thé"
 msgid "Tea roaster"
 msgstr "Torréfacteur de thé"
 
+msgid "Tea set"
+msgstr "Service à thé"
+
 msgid "Tea stall"
 msgstr "Étal de thé"
 
@@ -3320,6 +3398,9 @@ msgstr "Dix mille pièces"
 
 msgid "Terakoya school"
 msgstr "École terakoya"
+
+msgid "That land isn't the farm's yet: expand the farm at the land board."
+msgstr "Ce terrain n'est pas encore à la ferme : agrandissez-la au panneau des terres."
 
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Ce magasin a tous les vendeurs possibles : améliorez-le pour en avoir plus."
@@ -3351,11 +3432,17 @@ msgstr "Le chat"
 msgid "The dog"
 msgstr "Le chien"
 
+msgid "The east meadow"
+msgstr "La prairie de l'est"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Le prix de la foire : %s (rangé, en mode construction)."
 
 msgid "The far bank"
 msgstr "L'autre rive"
+
+msgid "The farm grows: %s is yours. Place plots and ponds there."
+msgstr "La ferme s'agrandit : %s est à vous. Placez-y des parcelles et des étangs."
 
 msgid "The first stall"
 msgstr "La première échoppe"
@@ -3431,6 +3518,9 @@ msgstr "L'étal est plein : descendez un produit à 0 pour faire de la place"
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Les rayons sont vides : cliquez sur une échoppe pour y mettre des marchandises."
+
+msgid "The south meadow"
+msgstr "La prairie du sud"
 
 msgid "The stall is cooking"
 msgstr "L'étal est en train de cuisiner"
@@ -3782,6 +3872,9 @@ msgstr "L'hiver, les nuits de neige"
 
 msgid "Wood"
 msgstr "Bois"
+
+msgid "Wooden bath"
+msgstr "Bain en bois"
 
 msgid "Wooden bench"
 msgstr "Banc en bois"

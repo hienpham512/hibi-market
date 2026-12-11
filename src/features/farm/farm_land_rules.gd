@@ -9,6 +9,15 @@ extends RefCounted
 ## [first price, added each time, level]
 const EXTRA_FIELD: Array = [400, 100, 10]
 const EXTRA_PADDY: Array = [700, 150, 10]
+## D260: ponds (fishing spots with koi) placed on the farm, any time from their level, at most MAX_PONDS.
+const EXTRA_POND: Array = [350, 150, 6]
+const MAX_PONDS: int = 6
+## D260 (the owner: "the farm land can be expanded: new land areas, not only plots"): the farm's own land (west of
+## the stream) and areas to buy east of it; extra plots and ponds go only on land the farm has.
+const BASE_LAND: Rect2 = Rect2(-41.0, -31.0, 52.0, 60.0)
+const AREAS: Dictionary = {"east_meadow": [Rect2(11.0, -31.0, 29.0, 30.0), 800, 6], "south_meadow": [Rect2(11.0, -1.0, 29.0, 30.0), 1500, 9]}
+const AREA_NAMES: Dictionary = {"east_meadow": "The east meadow", "south_meadow": "The south meadow"}
+const _WORDS: Array = ["The east meadow", "The south meadow"]  # i18n
 ## Where extra plots may go: the farm inside its boundary fence (FarmBase.BOUNDARY), not on the fenced field.
 const FARM_RECT: Rect2 = Rect2(-41.0, -31.0, 81.0, 60.0)
 const FIELD_RECT: Rect2 = Rect2(-32.0, -9.0, 15.8, 8.6)
@@ -23,7 +32,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"place_extra_plot", &"rotate_piece"]:
+	for action: StringName in [&"place_extra_plot", &"rotate_piece", &"buy_farm_area"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -32,34 +41,72 @@ static func can_place_more(state: GameState, paddy: bool) -> bool:
 	return state.paddy_land >= MarketRules.PADDY_BLOCKS.size() if paddy else state.farm_land >= MarketRules.LAND_BLOCKS.size()
 
 
-static func extra_count(state: GameState, paddy: bool) -> int:
-	return state.extra_plots.filter(func(e: Dictionary) -> bool: return bool(e.get("paddy", false)) == paddy).size()
+## An extra's kind: "plot", "paddy" or "pond" (older saves: from "paddy").
+static func kind_of(e: Dictionary) -> String:
+	return String(e.get("kind", "paddy" if bool(e.get("paddy", false)) else "plot"))
+
+
+static func extra_count(state: GameState, paddy: bool, kind: String = "") -> int:
+	var want: String = kind if not kind.is_empty() else ("paddy" if paddy else "plot")
+	return state.extra_plots.filter(func(e: Dictionary) -> bool: return kind_of(e) == want).size()
 
 
 ## The next extra plot's price (coins) and level.
-static func price(state: GameState, paddy: bool) -> Vector2i:
-	var spec: Array = EXTRA_PADDY if paddy else EXTRA_FIELD
-	return Vector2i(int(spec[0]) + int(spec[1]) * extra_count(state, paddy), int(spec[2]))
+static func price(state: GameState, paddy: bool, kind: String = "") -> Vector2i:
+	var k: String = kind if not kind.is_empty() else ("paddy" if paddy else "plot")
+	var spec: Array = {"plot": EXTRA_FIELD, "paddy": EXTRA_PADDY, "pond": EXTRA_POND}[k]
+	return Vector2i(int(spec[0]) + int(spec[1]) * extra_count(state, paddy, k), int(spec[2]))
+
+
+## Is the point on land the farm has (its own, or an area bought)?
+static func on_farm_land(state: GameState, at: Vector2) -> bool:
+	if BASE_LAND.has_point(at):
+		return true
+	for id: Variant in state.farm_areas:
+		if AREAS.has(String(id)) and (AREAS[String(id)][0] as Rect2).has_point(at):
+			return true
+	return false
+
+
+func _buy_farm_area(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("area", ""))
+	if not AREAS.has(id) or game.farm_areas.has(id):
+		return _no(&"bad_request")
+	var spec: Array = AREAS[id]
+	if game.level < int(spec[2]):
+		return _no(&"locked")
+	if game.coins < int(spec[1]):
+		return _no(&"not_enough_coins")
+	game.coins -= int(spec[1])
+	game.spend("land", int(spec[1]))
+	game.farm_areas.append(id)
+	game.add_xp(20)
+	game.notify()
+	return BackendResult.accept("", {"area": id})
 
 
 func _place_extra_plot(r: BackendRequest) -> BackendResult:
-	var paddy: bool = bool(r.payload.get("paddy", false))
+	var kind := String(r.payload.get("kind", "paddy" if bool(r.payload.get("paddy", false)) else "plot"))
+	var paddy: bool = kind == "paddy"
 	var at := Vector2(float(r.payload.get("x", INF)), float(r.payload.get("z", INF)))
-	if not can_place_more(game, paddy):
+	if kind == "pond":
+		if extra_count(game, false, "pond") >= MAX_PONDS:
+			return _no(&"limit")
+	elif not can_place_more(game, paddy):
 		return _no(&"locked")
-	if not FARM_RECT.has_point(at) or FIELD_RECT.has_point(at) or game.extra_plots.size() >= MAX_EXTRA:
+	if not FARM_RECT.has_point(at) or FIELD_RECT.has_point(at) or game.extra_plots.size() >= MAX_EXTRA or not on_farm_land(game, at):
 		return _no(&"no_room")
 	for e: Dictionary in game.extra_plots:
 		if Vector2(float(e.x), float(e.z)).distance_to(at) < MIN_GAP:
 			return _no(&"no_room")
-	var cost: Vector2i = price(game, paddy)
+	var cost: Vector2i = price(game, paddy, kind)
 	if game.level < cost.y:
 		return _no(&"locked")
 	if game.coins < cost.x:
 		return _no(&"not_enough_coins")
 	game.coins -= cost.x
 	game.spend("land", cost.x)
-	var entry: Dictionary = {"x": snappedf(at.x, 0.05), "z": snappedf(at.y, 0.05), "r": fmod(float(r.payload.get("r", 0.0)), 360.0), "paddy": paddy}
+	var entry: Dictionary = {"x": snappedf(at.x, 0.05), "z": snappedf(at.y, 0.05), "r": fmod(float(r.payload.get("r", 0.0)), 360.0), "paddy": paddy, "kind": kind}
 	game.extra_plots.append(entry)
 	game.add_xp(10)
 	game.notify()
