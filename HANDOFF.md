@@ -8,6 +8,9 @@
 >   free 15° turns
 > - D253 food stalls cook their dishes (Cook tab); grill / sushi bench / noodle stall gone from the farm; new
 >   ingredients and four new stalls
+> - D254 rare customers' long orders, rare seeds/trees, seasonal crops (15 new 3D crops)
+> - D255 lake lamps, new-resident card, home info · D256 a card and story for every NPC (62 chapters, 9 languages)
+> - D257 land office (Ishida, painted map, rent by the day) · D258 guard post + lost items, pharmacy requests, fishermen
 > Pictures: `docs/screenshots/overnight/` (local). Tests: all pass but the known budget test. Smoke play: no errors.
 
 **State (10 Dec, night, D236–D243):** branch `feature/d123-factories`. Nothing merged or pushed (waiting for the
