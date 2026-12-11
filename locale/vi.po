@@ -204,14 +204,14 @@ msgstr "%s: của bạn mãi mãi."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
+msgid "(in cart)"
+msgstr "(trong giỏ)"
+
 msgid "(not enough coins)"
 msgstr "(không đủ tiền)"
 
 msgid ", "
 msgstr ", "
-
-msgid "A %s sapling in hand: click open grass to plant it."
-msgstr "Đang cầm cây giống %s: bấm vào bãi cỏ trống để trồng."
 
 msgid "A chicken"
 msgstr "Một con gà"
@@ -327,6 +327,12 @@ msgstr "Một vị khách hiếm"
 msgid "A rare seed"
 msgstr "Một hạt giống hiếm"
 
+msgid "A sapling could not be planted there."
+msgstr "Không trồng được cây con ở đó."
+
+msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
+msgstr "Cây con: trồng ở đâu trên đồng cỏ cũng được; nó ra quả hết lần này đến lần khác."
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
 
@@ -365,6 +371,9 @@ msgstr "Thành tựu"
 
 msgid "Add from the storehouse"
 msgstr "Thêm từ kho"
+
+msgid "Add to cart"
+msgstr "Thêm vào giỏ"
 
 msgid "After Akko has visited 5 times"
 msgstr "Sau khi Akko ghé 5 lần"
@@ -651,6 +660,9 @@ msgstr "Hai đầu trên đất, giữa là nước"
 msgid "Bought from the trader ship: %s"
 msgstr "Đã mua từ thuyền buôn: %s"
 
+msgid "Bought: it waits in your storehouse. Place it with Build."
+msgstr "Đã mua: đang chờ trong kho. Đặt nó bằng Xây dựng."
+
 msgid "Breezy nights"
 msgstr "Những đêm gió nhẹ"
 
@@ -690,9 +702,6 @@ msgstr "Xây nhà: mỗi căn có chỗ cho cư dân mới."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Hãy xây nhà ở bất cứ đâu bạn thích. Mọi người sẽ trở lại sống bên hồ."
 
-msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
-msgstr "Chế độ xây: bấm vào món để dời, hoặc Đặt… · Xong để giữ, Hủy để hoàn tác tất cả"
-
 msgid "Build on the farm"
 msgstr "Xây trên trang trại"
 
@@ -717,9 +726,6 @@ msgstr "Xây dựng khu chợ"
 msgid "Buildings"
 msgstr "Công trình"
 
-msgid "Buildings can be moved, not stored."
-msgstr "Công trình có thể di chuyển, không cất được."
-
 msgid "Built"
 msgstr "Đã xây"
 
@@ -743,9 +749,6 @@ msgstr "Mua chỗ ngồi"
 
 msgid "Buy for"
 msgstr "Giá mua"
-
-msgid "Buy it in the shop first."
-msgstr "Hãy mua ở cửa hàng trước."
 
 msgid "Buy it outright"
 msgstr "Mua hẳn"
@@ -785,9 +788,6 @@ msgstr "Không đặt ở đây được"
 
 msgid "Cancel"
 msgstr "Hủy"
-
-msgid "Cancel: undo this session"
-msgstr "Hủy: hoàn tác lần chỉnh này"
 
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
@@ -909,6 +909,9 @@ msgstr "Dụng cụ dọn dẹp: dọn cây ở chế độ xây, nhận lại n
 msgid "Clear"
 msgstr "Trời quang"
 
+msgid "Clear (tool)"
+msgstr "Dọn (dụng cụ)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
@@ -939,6 +942,9 @@ msgstr "Nhấp vào bãi cỏ trống để đặt · R để xoay · nhấp ph�
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
 
+msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
+msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
+
 msgid "Click to continue"
 msgstr "Bấm để tiếp tục"
 
@@ -948,14 +954,14 @@ msgstr "Bấm để dán · Esc hủy"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Bấm để đặt; đèn lồng sáng về đêm và gọi yêu quái tới."
 
-msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
-msgstr "Bấm để đặt · R để xoay (Shift: 1°) · Delete để cất · Esc để trả lại"
+msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
+msgstr "Bấm để đặt · R để xoay (Shift: 1°) · × hoặc Esc để dừng đặt"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
 
-msgid "Click to put it here · R turns · Esc puts it back"
-msgstr "Bấm để đặt ở đây · R xoay · Esc trả lại"
+msgid "Click to put it here · R turns · × or Esc stops placing"
+msgstr "Bấm để đặt ở đây · R để xoay · × hoặc Esc để dừng đặt"
 
 msgid "Click to see how"
 msgstr "Bấm để xem cách làm"
@@ -1197,6 +1203,9 @@ msgstr "Giao %d đơn hàng"
 msgid "Delivered an order"
 msgstr "Đã giao đơn"
 
+msgid "Destroy"
+msgstr "Phá bỏ"
+
 msgid "Details"
 msgstr "Chi tiết"
 
@@ -1209,8 +1218,20 @@ msgstr "Nghe chưa? Đêm qua chuông chùa tự ngân lên. Các linh hồn đa
 msgid "Dirt path"
 msgstr "Đường đất"
 
+msgid "Discard"
+msgstr "Hủy"
+
+msgid "Discard your changes?"
+msgstr "Hủy các thay đổi?"
+
+msgid "Discard: undo everything since build mode opened"
+msgstr "Hủy: hoàn tác mọi thứ kể từ khi mở chế độ xây dựng"
+
 msgid "Do not disturb"
 msgstr "Không làm phiền"
+
+msgid "Don't buy"
+msgstr "Không mua"
 
 msgid "Done"
 msgstr "Xong"
@@ -1220,6 +1241,9 @@ msgstr "Xong (Esc)"
 
 msgid "Done (G)"
 msgstr "Xong (G)"
+
+msgid "Done keeps what you placed and moved."
+msgstr "Xong sẽ giữ những gì bạn đã đặt và di chuyển."
 
 msgid "Done now!"
 msgstr "Xong ngay!"
@@ -1374,9 +1398,6 @@ msgstr "Ai trong thị trấn cũng có thẻ và câu chuyện riêng.\nTình b
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Những người bạn đã gặp, sở thích của họ và cách gặp người hiếm."
 
-msgid "Everything is in your box."
-msgstr "Mọi thứ đều trong hộp của bạn."
-
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
 
@@ -1385,6 +1406,9 @@ msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, �
 
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Mọi thứ bạn thu hoạch và làm ra đều nằm ở đây. Không có giới hạn."
+
+msgid "Everything you placed, moved or put away goes back as it was."
+msgstr "Mọi thứ bạn đã đặt, di chuyển hay cất đi sẽ trở lại như cũ."
 
 msgid "Expand"
 msgstr "Mở rộng"
@@ -1595,6 +1619,9 @@ msgstr "Bình phong"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Quầy đồ ăn nấu món từ nguyên liệu của bạn.\nChọn số phần rồi bấm Nấu: nấu xong sẽ lên kệ ngay."
+
+msgid "For the %s."
+msgstr "Dành cho %s."
 
 msgid "Forest"
 msgstr "Rừng"
@@ -2064,6 +2091,9 @@ msgstr "Trong 24 phút qua"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
 
+msgid "In your cart: %d銭 (paid when you press Done)"
+msgstr "Trong giỏ: %d銭 (trả khi bấm Xong)"
+
 msgid "Inari shrine"
 msgstr "Đền Inari"
 
@@ -2190,11 +2220,17 @@ msgstr "Karakasa nhảy lò cò bằng một chân từ quầy này sang quầy 
 msgid "Kazu"
 msgstr "Kazu"
 
+msgid "Keep"
+msgstr "Giữ lại"
+
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Cứ chơi tiếp: trồng ở nông trại, bán ở chợ."
 
 msgid "Keep the market open and stocked."
 msgstr "Giữ chợ mở cửa và đầy hàng."
+
+msgid "Keep your changes?"
+msgstr "Giữ các thay đổi?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "Giữ sạp đầy hàng đến tối."
@@ -2487,6 +2523,9 @@ msgstr "Báo cáo phiên chợ thứ %d"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhận quà."
 
+msgid "Market shop"
+msgstr "Cửa hàng chợ"
+
 msgid "Masa"
 msgstr "Masa"
 
@@ -2598,9 +2637,6 @@ msgstr "Trăng"
 msgid "Moonlit"
 msgstr "Dưới ánh trăng"
 
-msgid "More decorations in Tama's farm store."
-msgstr "Thêm đồ trang trí ở cửa hàng của Tama."
-
 msgid "More tools"
 msgstr "Thêm công cụ"
 
@@ -2630,6 +2666,9 @@ msgstr "Đá rêu"
 
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
+
+msgid "Move"
+msgstr "Di chuyển"
 
 msgid "Move it where you like and click to place it."
 msgstr "Di chuyển tới chỗ bạn thích và bấm để đặt."
@@ -2841,6 +2880,12 @@ msgstr "Không ai đang chờ."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
 
+msgid "None left: buy more in the Shop"
+msgstr "Hết rồi: mua thêm ở Cửa hàng"
+
+msgid "None left: buy more in the Shop (Place... → Shop)."
+msgstr "Hết rồi: mua thêm ở Cửa hàng (Đặt… → Cửa hàng)."
+
 msgid "Noodle dough"
 msgstr "Bột mì sợi"
 
@@ -2867,6 +2912,9 @@ msgstr "Cơm nắm rong biển"
 
 msgid "Norimaki"
 msgstr "Cơm cuộn rong biển"
+
+msgid "Not enough coins for what is in the cart."
+msgstr "Không đủ tiền cho những thứ trong giỏ."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Chưa đủ kokorozuke."
@@ -2916,8 +2964,8 @@ msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông 
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Chưa có gì trong kho: chọn một mục để mua."
 
-msgid "Nothing in the storehouse to place: buy decorations in the shop."
-msgstr "Trong kho không có gì để đặt: hãy mua đồ trang trí ở cửa hàng."
+msgid "Nothing in your cart is bought."
+msgstr "Không mua gì trong giỏ."
 
 msgid "Nothing is finished yet"
 msgstr "Chưa có gì xong"
@@ -2933,6 +2981,9 @@ msgstr "Chưa bày gì"
 
 msgid "Nothing sold this time"
 msgstr "Lần này chưa bán được gì"
+
+msgid "Nothing to place yet: buy things in the Shop."
+msgstr "Chưa có gì để đặt: hãy mua ở Cửa hàng."
 
 msgid "Nothing today"
 msgstr "Hôm nay không có"
@@ -3063,9 +3114,6 @@ msgstr "Mở thẻ đèn lồng và chọn một cái."
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
 
-msgid "Open the shop"
-msgstr "Mở cửa hàng"
-
 msgid "Open the shops tab and pick the shop."
 msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 
@@ -3117,6 +3165,9 @@ msgstr "Lớp phủ (O): đất, nước, đường"
 msgid "Overview"
 msgstr "Tổng quan"
 
+msgid "Owned"
+msgstr "Đang có"
+
 msgid "Packs the storehouse: more room."
 msgstr "Xếp gọn kho: thêm chỗ."
 
@@ -3152,6 +3203,12 @@ msgstr "Dán (V)"
 
 msgid "Paths"
 msgstr "Đường đi"
+
+msgid "Pay and keep"
+msgstr "Trả tiền và giữ"
+
+msgid "Pay for what you bought?"
+msgstr "Trả tiền cho những gì đã mua?"
 
 msgid "Persimmon tree"
 msgstr "Cây hồng"
@@ -3231,9 +3288,6 @@ msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 msgid "Place..."
 msgstr "Đặt…"
 
-msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
-msgstr "Đặt… để bày nội thất; bấm vào món để dời, R xoay, Delete cất đi. Kéo để nhìn quanh."
-
 msgid "Places %d"
 msgstr "Chỗ %d"
 
@@ -3245,9 +3299,6 @@ msgstr "Gieo %d cây trồng"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Trồng 3 cây ở trang trại"
-
-msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
-msgstr "Trồng cây giống trên bất kỳ bãi cỏ trống nào của nông trại (hoặc ô vườn cây): cây lớn lên rồi ra quả hết lần này đến lần khác."
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
@@ -3311,6 +3362,9 @@ msgstr "thịnh vượng"
 
 msgid "Purin"
 msgstr "Bánh flan"
+
+msgid "Put back"
+msgstr "Cất đi"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Bày hàng lên kệ: khách xếp hàng và mua lần lượt từng người.\nThanh phía trên quầy cho thấy tiến độ bán. Hàng dài thì có người bỏ đi: hãy nâng cấp quầy hoặc mở thêm quầy."
@@ -3401,6 +3455,9 @@ msgstr "Cờ đỏ"
 
 msgid "Red-felt bench"
 msgstr "Ghế nỉ đỏ"
+
+msgid "Redo"
+msgstr "Làm lại"
 
 msgid "Redo (Ctrl+Y)"
 msgstr "Làm lại (Ctrl+Y)"
@@ -3582,6 +3639,9 @@ msgstr "Sanzo"
 msgid "Saplings"
 msgstr "Cây giống"
 
+msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
+msgstr "Cây con chờ trong kho: trồng chúng bằng Xây dựng (Đặt…). Mỗi cây lớn lên rồi ra quả hết lần này đến lần khác."
+
 msgid "Save and back to the title"
 msgstr "Lưu và về màn hình chính"
 
@@ -3620,6 +3680,9 @@ msgstr "Bán"
 
 msgid "Sell %d goods at the market"
 msgstr "Bán %d món ở chợ"
+
+msgid "Sell (50%)"
+msgstr "Bán (50%)"
 
 msgid "Sell 1 · %d銭"
 msgstr "Bán 1 · %d銭"
@@ -3951,6 +4014,9 @@ msgstr "Lát đá"
 msgid "Stone wall"
 msgstr "Tường đá"
 
+msgid "Stop placing this"
+msgstr "Dừng đặt"
+
 msgid "Store (Delete)"
 msgstr "Cất (Delete)"
 
@@ -4190,9 +4256,6 @@ msgstr "Người lái đò đèn lồng"
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
-
-msgid "The box is empty: buy furniture in the Shop tab."
-msgstr "Hộp trống: mua nội thất ở thẻ Cửa hàng."
 
 msgid "The broken pier"
 msgstr "Cầu tàu hỏng"
@@ -4614,6 +4677,9 @@ msgstr "Umeboshi"
 msgid "Uncommon"
 msgstr "Hiếm gặp"
 
+msgid "Undo"
+msgstr "Hoàn tác"
+
 msgid "Undo (Ctrl+Z)"
 msgstr "Hoàn tác (Ctrl+Z)"
 
@@ -4746,6 +4812,9 @@ msgstr "được yêu mến"
 msgid "What customers need"
 msgstr "Khách cần gì"
 
+msgid "What you buy waits in your storehouse: place it with Build (Place…)."
+msgstr "Đồ bạn mua chờ trong kho: đặt chúng bằng Xây dựng (Đặt…)."
+
 msgid "Wheat"
 msgstr "Lúa mì"
 
@@ -4832,6 +4901,9 @@ msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, 
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
+
+msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
+msgstr "Bạn đã mua những thứ này ở cửa hàng khi đang xây. Trả tiền để giữ; nếu không trả, những thứ đã đặt sẽ biến mất, các thay đổi khác vẫn giữ."
 
 msgid "You have"
 msgstr "Bạn có"
@@ -4938,6 +5010,9 @@ msgstr "ở quầy"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
+msgid "cart ×%d"
+msgstr "giỏ ×%d"
+
 msgid "each"
 msgstr "mỗi cái"
 
@@ -5018,6 +5093,9 @@ msgstr "lương %d銭 mỗi ngày"
 
 msgid "·"
 msgstr "·"
+
+msgid "×%d"
+msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

@@ -1,21 +1,20 @@
 class_name BuildMode
 extends Node
-## Placing things yourself (the owner, 7 Dec: "players can place the stalls and decorations as they want"; Milestone
-## 2's decoration mode, first version): G or the Build button turns it on. Click a decoration, tree, field or stall to
-## pick it up; it follows the mouse on a half-metre grid (a metre for stalls); R turns it; click to set it down where
-## there is room (not in the water, not on top of something else: the ring under it is green or red); Delete puts a
-## decoration back in the storehouse; Esc puts it back where it was. Things bought in the shop arrive in the hand.
-## Every change goes into the game's saved layout changes (GameState.edits).
-## Polish-01 items 23–25 (Hibi Town's build mode, read from its BuildModePanel): a bar at the bottom: Place (a window
-## of what the player owns, and the shop) on the left; Cancel and Done on the right. Everything done in a session is
-## pending: a new piece is only used up, a stored one only put away, a removed tree only paid back, when the player
-## presses Done; Cancel (or Esc with nothing in hand) undoes the whole session. Trees can be moved but not stored:
-## removing one takes the cleaning tool and gives back half its price.
+## The farm's build mode. Polish-03 #4–11 (the owner: "same build mode for farm, market and farmhouse; match Hibi
+## Town's flow"), on the shared BuildSession and BuildBar:
+## - entering it, only the build bar is on screen (the HUD steps aside);
+## - Place…: the player's own things (decorations, stalls, saplings), and a Shop button: the shop's sections, a quantity
+##   pop-up, "Add to cart" (paid on Done, one request); closing the shop returns to Place;
+## - the chosen thing stays in hand to place several in a row: its footprint green while one is left, red when none is
+##   (or where it can't stand); the × over it stops placing; R turns it (15°, 1° with Shift; buildings a quarter);
+## - a click on a placed thing: Move, Put back, Sell (50%), Destroy (trees: Move, or Clear with the cleaning tool for
+##   half back; plots and buildings: Move);
+## - Undo, Redo, Discard, Done: everything is pending until Done (its confirmation lists what the cart holds, to pay
+##   for or not); Discard (asked first) puts everything back as it was.
+## Moves go straight into the game's saved layout changes (GameState.edits); what costs or pays is a request on Done.
 
 const GRID: float = 0.5
 const GRID_BUILDING: float = 1.0
-const ROOM_PIECE: float = 0.9
-const ROOM_BUILDING: float = 3.0
 
 var game: GameState
 var hud: GameHud
@@ -23,55 +22,174 @@ var play: GamePlay
 var active: bool = false
 ## What is in the hand: {type: "piece" | "building" | "new", index, slot, entry, node, from: Transform3D, yaw}
 var held: Dictionary = {}
+var session := BuildSession.new()
+## Polish-03 #8: the placed thing the pill is over: {type: "piece" | "building", index, slot, node}.
+var chosen: Dictionary = {}
 var _ring: MeshInstance3D
 var _valid: bool = false
-## The session (items 23–25): undo steps (Callables, newest last) and what Done must ask for.
-var _undo: Array[Callable] = []
-var _pending_new: Array = []      # [{model, node, index}] placed, to use up from the storehouse on Done
-var _pending_store: Array = []    # [model] put away, to return to the storehouse on Done
-var _pending_trees: Array = []    # [model] removed with the cleaning tool, paid back on Done
-var _bar: Control
+var _ops: Array = []   # every step of the session that Done acts on: {kind, alive, ...}
+var _bar: BuildBar
+var _start_owned: Dictionary = {}  # key -> how many the player had when the session began
+var _place_window: CatalogWindow
 
 
 func toggle() -> void:
 	if active:
-		finish(true)
+		ask_done()
+		return
+	start()
+
+
+func start() -> void:
+	if active:
 		return
 	active = true
-	_undo.clear()
-	_pending_new.clear()
-	_pending_store.clear()
-	_pending_trees.clear()
-	hud.panel.hide_panel()
+	session.clear()
+	_ops.clear()
+	_start_owned.clear()
+	chosen = {}
 	_show_bar(true)
 	_update_hint()
 
 
-## Done (keep) or Cancel (undo everything of this session).
-func finish(keep: bool) -> void:
-	_cancel()
-	var p: PlaceBase = play.place()
-	if keep:
-		for e: Dictionary in _pending_new:
-			var r: BackendResult = await Backend.submit(BackendRequest.new(&"use_decor", {"model": String(e.model)}))
-			if not r.accepted:
-				(e.undo as Callable).call()
-				hud.toast(tr("Buy it in the shop first."))
-			elif String(e.get("kind_lantern", "")) == "yes":
-				game.record(&"place_lantern")
-		for model: String in _pending_store:
-			await Backend.submit(BackendRequest.new(&"store_decor", {"model": model}))
-		for model: String in _pending_trees:
-			var r: BackendResult = await play.ask(&"remove_tree", {"model": model, "confirmed": true})
-			if r.accepted:
-				hud.toast(Money.t(tr("Tree cleared: %d銭 back")) % int(r.data.coins))
+# --- the player's things and the shop -------------------------------------------------------------------------------
+
+## What the player has to place here: [{key, name, icon, price, owned, kind, entry | tree}].
+func owned_entries() -> Array:
+	var out: Array = []
+	for e: Dictionary in play.catalog.entries:
+		var key: String = _key_of(e)
+		var have: int = _owned(key)
+		if have > 0 or session.in_cart(key) > 0:
+			out.append(_entry_from_catalog(e, have))
+	for t: Variant in game.tree_types.values():
+		var tree: TreeData = t
+		var key: String = "sapling:" + String(tree.id)
+		var have: int = _owned(key)
+		if have > 0 or session.in_cart(key) > 0:
+			out.append(_entry_from_tree(tree, have))
+	return out
+
+
+func _entry_from_catalog(e: Dictionary, have: int) -> Dictionary:
+	return {"key": _key_of(e), "name": tr(String(e.name)), "icon": "catalog_" + String(e.id), "price": int(e.cost),
+		"unlock": int(e.get("unlock", 1)), "owned": have, "kind": String(e.kind), "entry": e}
+
+
+func _entry_from_tree(tree: TreeData, have: int) -> Dictionary:
+	return {"key": "sapling:" + String(tree.id), "name": tr(tree.display_name), "icon": String(tree.fruit),
+		"price": tree.sapling_cost, "unlock": tree.unlock_level, "owned": have, "kind": "sapling", "tree": tree,
+		"note": tr("A sapling: plant it anywhere on your meadow; it bears fruit again and again.")}
+
+
+static func _key_of(e: Dictionary) -> String:
+	return "decor:" + GamePlay.entry_key(e) if String(e.kind) == "decor" else GamePlay.entry_key(e)
+
+
+## What the player owned of `key` (their storehouse; saplings in hand), as it was when the session began.
+func _owned(key: String) -> int:
+	if _start_owned.has(key):
+		return int(_start_owned[key])
+	var n: int = 0
+	if key.begins_with("sapling:"):
+		n = int(game.saplings.get(key.trim_prefix("sapling:"), 0))
 	else:
-		while not _undo.is_empty():
-			(_undo.pop_back() as Callable).call()
-	_undo.clear()
-	_pending_new.clear()
-	_pending_store.clear()
-	_pending_trees.clear()
+		n = int(game.decor_owned.get(key.trim_prefix("decor:"), 0))
+	_start_owned[key] = n
+	return n
+
+
+## The shop's sections here: decorations (and stalls) and trees. Polish-03 #11: planting, it opens on the trees.
+func shop_sections() -> Array:
+	var decor: Array = []
+	for e: Dictionary in play.catalog.entries:
+		decor.append(_entry_from_catalog(e, _owned(_key_of(e))))
+	var trees: Array = []
+	for t: Variant in game.tree_types.values():
+		trees.append(_entry_from_tree(t as TreeData, _owned("sapling:" + String((t as TreeData).id))))
+	return [["category_decor", tr("Decorations"), decor], ["sapling", tr("Trees"), trees]]
+
+
+## Place…: the player's own things, and the Shop button.
+func open_place() -> void:
+	if not active:
+		start()
+	_cancel_hand()
+	_choose({})
+	_place_window = BuildShop.open_place(play, session, tr("Place"), owned_entries(), start_placing, open_shop)
+
+
+## The shop (the trees first while a sapling is in hand or `trees`); closing it returns to Place.
+func open_shop(trees: bool = false) -> void:
+	var planting: bool = trees or (not held.is_empty() and String(held.get("entry", {}).get("kind", "")) == "sapling")
+	_choose({})
+	BuildShop.open_shop(play, session, tr("Shop"), shop_sections(), 1 if planting else 0, func() -> void:
+		if active:
+			open_place())
+
+
+# --- the bar -----------------------------------------------------------------------------------------------------------
+
+func _show_bar(on: bool) -> void:
+	if _bar == null or not is_instance_valid(_bar):
+		_bar = BuildBar.make()
+		_bar.place_pressed.connect(open_place)
+		_bar.undo_pressed.connect(func() -> void: session.undo())
+		_bar.redo_pressed.connect(func() -> void: session.redo())
+		_bar.discard_pressed.connect(ask_discard)
+		_bar.done_pressed.connect(ask_done)
+		_bar.drop_pressed.connect(_cancel_hand)
+		_bar.action_pressed.connect(_on_action)
+		_bar.bind(session)
+		hud.add_child(_bar)
+	_bar.visible = on
+	_bar.hide_pill()
+	_bar.show_x(Vector2.INF)
+	hud.set_build_mode(on)
+	if play.places != null and play.places.switch_ui != null:
+		play.places.switch_ui.visible = not on and not hud.hidden_ui
+
+
+func ask_done() -> void:
+	_cancel_hand()
+	_choose({})
+	play.close_window()
+	BuildBar.ask_done(hud, session, game.coins, _on_done_choice)
+
+
+func _on_done_choice(choice: String) -> void:
+	if choice == "keep" or choice == "pay":
+		finish(true, choice == "pay")
+	elif choice == "skip":
+		await _drop_cart_placements()
+		finish(true, false)
+
+
+func ask_discard() -> void:
+	_cancel_hand()
+	BuildBar.ask_discard(hud, session, func(choice: String) -> void:
+		if choice == "discard":
+			finish(false, false))
+
+
+## Done (keep) or Discard (undo everything of this session). `pay`: buy the cart first, in one request.
+func finish(keep: bool, pay: bool) -> void:
+	_cancel_hand()
+	_choose({})
+	var p: PlaceBase = play.place()
+	if keep and pay and not session.cart.is_empty():
+		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items()})
+		if not r.accepted:
+			hud.toast(tr("Not enough coins for what is in the cart."))
+			return
+		play._sound(&"coin")
+	if keep:
+		await _commit(p)
+	else:
+		await session.undo_all()
+	session.clear()
+	_ops.clear()
+	_start_owned.clear()
 	active = false
 	_show_bar(false)
 	if p != null:
@@ -80,85 +198,98 @@ func finish(keep: bool) -> void:
 	_update_hint()
 
 
-## The bar at the bottom while building: Place on the left; Cancel and Done on the right.
-func _show_bar(on: bool) -> void:
-	if _bar == null or not is_instance_valid(_bar):
-		var bar: BuildBar = BuildBar.make()  # (polish-02 #4: the bar both build modes share)
-		bar.place_pressed.connect(open_place)
-		bar.cancel_pressed.connect(func() -> void: finish(false))
-		bar.done_pressed.connect(func() -> void: finish(true))
-		_bar = bar
-		hud.add_child(_bar)
-	_bar.visible = on
-	hud.set_dock_visible(not on)  # (while building, the dock steps aside: Hibi Town's build bar)
+## Don't buy: the things placed from the cart go away (newest first); the rest of the session stays.
+func _drop_cart_placements() -> void:
+	for i: int in range(_ops.size() - 1, -1, -1):
+		var op: Dictionary = _ops[i]
+		if bool(op.alive) and bool(op.get("cart", false)):
+			await (op.undo as Callable).call()
+	session.cart.clear()
 
 
-## Place...: what the player owns (from the storehouse), and the shop's decorations.
-func open_place() -> void:
-	var w := CatalogWindow.new()
-	w.title = tr("Place")
-	w.tabs = [["storehouse", tr("You have"), _fill_owned], ["shop", tr("Shop"), func(win: CatalogWindow) -> void:
-		win.note(tr("More decorations in Tama's farm store."))
-		var b: Button = UiStyle.button(tr("Open the shop"), 12)
-		b.pressed.connect(func() -> void: play.open_farm_store(3))
-		var row := HBoxContainer.new()
-		row.add_child(b)
-		win.row(row)]]
-	for i: int in GamePlay.BUILD_TABS.size():  # (polish-02 #26: the farm's workshops, animals and waters are built from here)
-		var fill: Callable = [play._store_workshops, play._store_animals, play._store_waters][i]
-		w.tabs.append([String(GamePlay.BUILD_TABS[i][0]), tr(String(GamePlay.BUILD_TABS[i][1])), fill])
-	play.open_window(w)
-
-
-func _fill_owned(w: CatalogWindow) -> void:
-	var any: bool = false
-	for e: Dictionary in play.catalog.entries:
-		var key: String = GamePlay.entry_key(e)
-		var have: int = int(game.decor_owned.get(key, 0)) - _pending_count(key)
-		if have <= 0:
+## Done: the things placed are used up from the storehouse, saplings planted, things put away stored, sold ones paid.
+func _commit(p: PlaceBase) -> void:
+	for op: Dictionary in _ops:
+		if not bool(op.alive):
 			continue
-		any = true
-		var entry: Dictionary = e
-		w.card("catalog_" + String(e.id), tr(String(e.name)), "×%d" % have, true, func() -> void:
-			play.close_window()
-			start_placing(entry))
-	if not any:
-		w.note(tr("Nothing in the storehouse to place: buy decorations in the shop."))
-
-
-func _pending_count(key: String) -> int:
-	var n: int = 0
-	for e: Dictionary in _pending_new:
-		n += 1 if String(e.model) == key else 0
-	return n
+		match String(op.kind):
+			"new":
+				var r: BackendResult = await Backend.submit(BackendRequest.new(&"use_decor", {"model": String(op.key).trim_prefix("decor:")}))
+				if not r.accepted:
+					await (op.undo as Callable).call()
+				elif bool(op.get("lantern", false)):
+					game.record(&"place_lantern")
+			"tree":
+				(op.node as Node3D).queue_free()
+				var r2: BackendResult = await play.ask(&"plant_tree", {"plot": MarketRules.free_tree_key(op.at), "tree": String(op.tree)})
+				if not r2.accepted:
+					hud.toast(tr("A sapling could not be planted there."))
+			"store":
+				await Backend.submit(BackendRequest.new(&"store_decor", {"model": String(op.model)}))
+			"clear":
+				var r3: BackendResult = await play.ask(&"remove_tree", {"model": String(op.model), "confirmed": true})
+				if r3.accepted:
+					hud.toast(Money.t(tr("Tree cleared: %d銭 back")) % int(r3.data.coins))
+			"sell":
+				var payload: Dictionary = {"model": String(op.model), "x": float(op.x), "z": float(op.z), "yaw": float(op.yaw)}
+				if op.has("entry_ref"):
+					payload["added"] = (game.place_edits(&"farm").added as Array).find(op.entry_ref)
+				else:
+					payload["index"] = int(op.index)
+				var r4: BackendResult = await play.ask(&"sell_decor", payload)
+				if r4.accepted:
+					play._sound(&"coin")
+	if p != null and play.has_method("_show_orchard"):
+		play._show_orchard(p)
 
 
 func _update_hint() -> void:
 	if not active:
 		hud.hint("")
 	elif held.is_empty():
-		hud.hint(tr("Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"))
+		hud.hint(tr("Click something to move it, or Place... · Done keeps it all, Discard undoes it"))
 	else:
-		hud.hint(tr("Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"))
+		hud.hint(tr("Click to place · R to turn (Shift: 1°) · × or Esc stops placing"))
 
 
-## Starts placing a new decoration or stall from the shop or the storehouse.
+# --- placing --------------------------------------------------------------------------------------------------------
+
+## Takes one of a thing in hand (from Place…); after it is set down, the next one is in hand.
 func start_placing(entry: Dictionary) -> void:
 	var p: PlaceBase = play.place()
 	if p == null:
 		return
 	if not active:
-		active = true
-	_cancel()
-	var path: String = String(entry.model) if String(entry.kind) == "decor" else String((entry.levels as Array)[0])
-	var scene := load(path) as PackedScene
-	if scene == null:
+		start()
+	_cancel_hand()
+	_choose({})
+	if not entry.has("key"):  # (an old caller with a catalog entry)
+		entry = _entry_from_catalog(entry, _owned(_key_of(entry)))
+	var node: Node3D = _model_of(entry)
+	if node == null:
 		return
-	var node: Node3D = scene.instantiate()
 	p.add_child(node)
 	ToonMaterials.apply(node)
 	held = {"type": "new", "entry": entry, "node": node, "yaw": 0.0}
 	_update_hint()
+
+
+func _model_of(entry: Dictionary) -> Node3D:
+	var path: String = ""
+	match String(entry.kind):
+		"decor":
+			path = String(entry.entry.model)
+		"sapling":
+			path = (entry.tree as TreeData).model
+		_:
+			path = String((entry.entry.levels as Array)[0])
+	var scene := load(path) as PackedScene
+	if scene == null:
+		return null
+	var n: Node3D = scene.instantiate()
+	if String(entry.kind) == "sapling":
+		n.scale = Vector3.ONE * 0.45  # (a young tree)
+	return n
 
 
 func click(point: Vector3) -> void:
@@ -168,26 +299,82 @@ func click(point: Vector3) -> void:
 	if held.is_empty():
 		var hit: Dictionary = p.pick_at(point, true)
 		if hit.is_empty():
+			_choose({})
 			return
 		if hit.type == "piece":
 			var i: int = int(hit.index)
-			var node: Node3D = p.piece_nodes[i]
-			held = {"type": "piece", "index": i, "node": node, "from": node.transform, "yaw": (hit.piece as PlacePiece).yaw_degrees}
+			_choose({"type": "piece", "index": i, "node": p.piece_nodes[i]})
 		else:
-			var slot: BuildingSlot = hit.slot
-			var node: Node3D = p.building_nodes[slot.id]
-			held = {"type": "building", "slot": slot, "node": node, "from": node.transform, "yaw": slot.yaw_degrees}
-		_update_hint()
+			_choose({"type": "building", "slot": hit.slot, "node": p.building_nodes[(hit.slot as BuildingSlot).id]})
 		return
-	if _valid:
-		_put_down(p)
+	if not _valid:
+		if held.type == "new" and session.left(String(held.entry.key), _owned(String(held.entry.key))) <= 0:
+			hud.toast(tr("None left: buy more in the Shop (Place... → Shop)."))
+		return
+	_put_down(p)
+
+
+## Polish-03 #8: a placed thing chosen: the pill over it with what can be done to it.
+func _choose(c: Dictionary) -> void:
+	chosen = c
+	if _bar == null:
+		return
+	if c.is_empty():
+		_bar.hide_pill()
+		return
+	var actions: Array = ["move"]
+	if c.type == "piece":
+		var piece: PlacePiece = play.place().layout.pieces[int(c.index)]
+		if piece.kind == PlacePiece.Kind.TREE:
+			actions.append("clear")  # (polish-01 #23: trees are moved, or cleared with the tool for half back)
+		elif _storable(piece):
+			actions.append_array(["store", "sell", "destroy"])
+	_bar.show_pill(_screen_top(c.node as Node3D), actions)
+
+
+func _storable(piece: PlacePiece) -> bool:
+	if piece.has_meta(&"extra") or piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD]:
+		return false
+	var key: String = piece.model.resource_path if piece.model != null else ""
+	if key.ends_with(GamePlay.TOOL_SHOP_MODEL) or play._entry_for_key(key).is_empty():
+		return false  # (the farmhouse, the tool shop, the well…: part of the farm, moved but kept)
+	return true
+
+
+func _on_action(id: String) -> void:
+	var c: Dictionary = chosen
+	if c.is_empty():
+		return
+	_choose({})
+	var p: PlaceBase = play.place()
+	match id:
+		"move":
+			if c.type == "piece":
+				var i: int = int(c.index)
+				var node: Node3D = p.piece_nodes[i]
+				held = {"type": "piece", "index": i, "node": node, "from": node.transform, "yaw": (p.layout.pieces[i] as PlacePiece).yaw_degrees}
+			else:
+				var slot: BuildingSlot = c.slot
+				var bnode: Node3D = p.building_nodes[slot.id]
+				held = {"type": "building", "slot": slot, "node": bnode, "from": bnode.transform, "yaw": slot.yaw_degrees}
+			_update_hint()
+		"store", "sell", "destroy", "clear":
+			if c.type == "piece":
+				_take_away(p, int(c.index), id)
 
 
 func _process(_delta: float) -> void:
 	var p: PlaceBase = play.place()
-	if not active or held.is_empty() or p == null:
+	if not active or p == null:
 		if _ring != null:
 			_ring.visible = false
+		return
+	if not chosen.is_empty() and is_instance_valid(chosen.node):
+		_bar.place_pill(_screen_top(chosen.node as Node3D))
+	if held.is_empty():
+		if _ring != null:
+			_ring.visible = false
+		_bar.show_x(Vector2.INF)
 		return
 	var node: Node3D = held.node
 	if not is_instance_valid(node):
@@ -201,8 +388,21 @@ func _process(_delta: float) -> void:
 	at.y = _ground(p, at)
 	node.position = at + Vector3(0, 0.12, 0)
 	node.rotation.y = deg_to_rad(float(held.yaw))
-	_valid = _room(p, at)
+	var in_stock: bool = held.type != "new" or session.left(String(held.entry.key), _owned(String(held.entry.key))) > 0
+	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
+	_bar.show_x(_screen_top(node))
+
+
+## Where a thing's top is on the screen (for the × and the pill).
+func _screen_top(node: Node3D) -> Vector2:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or node == null or not is_instance_valid(node):
+		return Vector2.INF
+	var top: Vector3 = node.global_position + Vector3(0, maxf(PlaceBase._size_of(node).y, 0.6) + 0.2, 0)
+	if cam.is_position_behind(top):
+		return Vector2.INF
+	return cam.unproject_position(top)
 
 
 func _ground(p: PlaceBase, at: Vector3) -> float:
@@ -212,11 +412,18 @@ func _ground(p: PlaceBase, at: Vector3) -> float:
 
 
 ## Room to set it down: on dry land, and its footprint over nothing else's (polish-01 item 21: footprints, not
-## distances; a path tile is floor and may go under or round anything).
+## distances; a path tile is floor and may go under or round anything). A sapling: where a tree can grow.
 func _room(p: PlaceBase, at: Vector3) -> bool:
 	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL + 0.3:
 		return false
-	var tile: bool = held.type == "new" and String(held.entry.get("id", "")).begins_with("tile_")
+	if held.type == "new" and String(held.entry.kind) == "sapling":
+		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
+			return false
+		for op: Dictionary in _ops:  # (nor beside another sapling set down this session)
+			if bool(op.alive) and String(op.kind) == "tree" and Vector2(op.at.x - at.x, op.at.z - at.z).length() < MarketRules.FREE_TREE_SPACING:
+				return false
+		return true
+	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	if tile:
 		return true
 	var node: Node3D = held.node
@@ -231,7 +438,6 @@ func _show_ring(p: PlaceBase, at: Vector3) -> void:
 		if _ring.get_parent() != null:
 			_ring.get_parent().remove_child(_ring)
 		p.add_child(_ring)
-	# (polish-01: the patch is the thing's real footprint, not a fixed size)
 	var foot: Rect2 = Overlap.footprint(held.node as Node3D)
 	_ring.scale = Vector3(maxf(foot.size.x, 0.4) + 0.2, 1.0, maxf(foot.size.y, 0.4) + 0.2)
 	var c: Vector2 = foot.get_center()
@@ -243,107 +449,35 @@ func _show_ring(p: PlaceBase, at: Vector3) -> void:
 func _put_down(p: PlaceBase) -> void:
 	var node: Node3D = held.node
 	var at: Vector3 = node.position - Vector3(0, 0.12, 0)
-	var e: Dictionary = game.place_edits(p.place_id)
 	match String(held.type):
 		"piece":
 			var i: int = int(held.index)
 			var piece: PlacePiece = p.layout.pieces[i]
-			var was_pos: Vector3 = piece.position
-			var was_yaw: float = piece.yaw_degrees
-			var was_node: Transform3D = held.from
-			var moved: Node3D = node
-			_undo.append(func() -> void:  # (Cancel: back where it was)
-				piece.position = was_pos
-				piece.yaw_degrees = was_yaw
-				if is_instance_valid(moved):
-					moved.transform = was_node
-				_save_piece(p, game.place_edits(p.place_id), i))
-			piece.position = Vector3(at.x, piece.position.y, at.z)
-			piece.yaw_degrees = float(held.yaw)
-			_save_piece(p, e, i)
+			var was := [piece.position, piece.yaw_degrees, held.from as Transform3D]
+			var now := [Vector3(at.x, piece.position.y, at.z), float(held.yaw), Transform3D(node.basis, at)]
+			var set_to := func(v: Array) -> void:
+				piece.position = v[0]
+				piece.yaw_degrees = float(v[1])
+				if is_instance_valid(node):
+					node.transform = v[2]
+				_save_piece(p, game.place_edits(p.place_id), i)
+			set_to.call(now)
+			session.push(func() -> void: set_to.call(was), func() -> void: set_to.call(now))
 		"building":
 			var slot: BuildingSlot = held.slot
-			var was_slot_pos: Vector3 = slot.position
-			var was_slot_yaw: float = slot.yaw_degrees
-			var was_bnode: Transform3D = held.from
-			var bnode: Node3D = node
-			var had: Variant = (e.buildings as Dictionary).get(String(slot.id))
-			_undo.append(func() -> void:
-				slot.position = was_slot_pos
-				slot.yaw_degrees = was_slot_yaw
-				if is_instance_valid(bnode):
-					bnode.transform = was_bnode
-				var ed: Dictionary = game.place_edits(p.place_id)
-				if had == null:
-					(ed.buildings as Dictionary).erase(String(slot.id))
-				else:
-					ed.buildings[String(slot.id)] = had)
-			slot.position = Vector3(at.x, 0, at.z)
-			slot.yaw_degrees = float(held.yaw)
-			var bought: bool = false
-			for st: Dictionary in e.stalls:
-				if String(st.id) == String(slot.id):
-					st.x = at.x
-					st.z = at.z
-					st.yaw = slot.yaw_degrees
-					bought = true
-			if not bought:
-				e.buildings[String(slot.id)] = [at.x, at.z, slot.yaw_degrees]
+			var was_b := [slot.position, slot.yaw_degrees, held.from as Transform3D]
+			var now_b := [Vector3(at.x, 0, at.z), float(held.yaw), Transform3D(node.basis, at)]
+			var set_b := func(v: Array) -> void:
+				slot.position = v[0]
+				slot.yaw_degrees = float(v[1])
+				if is_instance_valid(node):
+					node.transform = v[2]
+				_save_building(p, slot)
+			set_b.call(now_b)
+			session.push(func() -> void: set_b.call(was_b), func() -> void: set_b.call(now_b))
 		"new":
-			var entry: Dictionary = held.entry
-			var key: String = GamePlay.entry_key(entry)
-			if int(game.decor_owned.get(key, 0)) - _pending_count(key) <= 0:  # (used up only on Done: items 23–25)
-				hud.toast(tr("Buy it in the shop first."))
-				return
-			if String(entry.kind) == "decor":
-				var piece := PlacePiece.new()
-				piece.model = load(String(entry.model)) as PackedScene
-				piece.kind = int(entry.piece_kind) as PlacePiece.Kind
-				piece.atmosphere = int(entry.atmosphere)
-				piece.position = Vector3(at.x, 0, at.z)
-				piece.yaw_degrees = float(held.yaw)
-				p.layout.pieces.append(piece)
-				while p.piece_nodes.size() < p.layout.pieces.size() - 1:
-					p.piece_nodes.append(null)
-				p.piece_nodes.append(node)
-				var added: Dictionary = {"model": String(entry.model), "kind": int(entry.piece_kind), "x": at.x, "z": at.z,
-					"yaw": float(held.yaw), "atmosphere": int(entry.atmosphere)}
-				e.added.append(added)
-				piece.set_meta(&"entry", added)  # (polish-03 #1: its moves go into its own entry)
-				var new_node: Node3D = node
-				var undo_new := func() -> void:
-					piece.removed = true
-					if is_instance_valid(new_node):
-						new_node.queue_free()
-					var idx: int = p.layout.pieces.find(piece)
-					if idx >= 0 and idx < p.piece_nodes.size():
-						p.piece_nodes[idx] = null
-					(game.place_edits(p.place_id).added as Array).erase(added)
-				_undo.append(undo_new)
-				_pending_new.append({"model": key, "undo": undo_new,
-					"kind_lantern": "yes" if int(entry.get("piece_kind", 0)) == PlacePiece.Kind.LANTERN else ""})
-			else:
-				node.queue_free()
-				var slot := BuildingSlot.new()
-				slot.id = StringName("player_%s_%d" % [entry.id, Time.get_ticks_msec()])
-				for path: Variant in entry.levels:
-					slot.levels.append(load(String(path)) as PackedScene)
-				slot.level = 1
-				slot.in_menu = false
-				slot.buy_distance = [1.5, 1.8, 2.1, 2.3]
-				slot.level_forward = [0.0, 0.0, 0.0, 0.0]
-				slot.position = Vector3(at.x, 0, at.z)
-				slot.yaw_degrees = float(held.yaw)
-				p.layout.buildings.append(slot)
-				p.set_building_level(slot.id, 1)
-				var fx := UpgradeEffect.new()
-				fx.building = p.building_nodes[slot.id] as Node3D
-				fx.size = Vector3(3, 3, 3)
-				fx.position = slot.position
-				p.add_child(fx)
-				e.stalls.append({"id": String(slot.id), "levels": entry.levels, "x": at.x, "z": at.z, "yaw": slot.yaw_degrees})
-				_pending_new.append({"model": key, "undo": func() -> void: pass, "kind_lantern": ""})
-	node.position = at
+			_place_new(p, at)
+			return
 	held = {}
 	if _ring != null:
 		_ring.visible = false
@@ -352,12 +486,125 @@ func _put_down(p: PlaceBase) -> void:
 	_update_hint()
 
 
-## Polish-03 #1 (the owner: "moving a default object duplicates it"): a piece of the layout's own (pre-placed) is saved
-## by its index; every other piece (an extra plot, a decoration the player placed) by its own save entry, never by
-## counting from the end (the extra plots used to throw that count off: a move landed on another piece's entry).
+## A building's place saved: a bought one in its stall entry, the farm's own in the buildings' moves.
+func _save_building(p: PlaceBase, slot: BuildingSlot) -> void:
+	var e: Dictionary = game.place_edits(p.place_id)
+	for st: Dictionary in e.stalls:
+		if String(st.id) == String(slot.id):
+			st.x = slot.position.x
+			st.z = slot.position.z
+			st.yaw = slot.yaw_degrees
+			return
+	e.buildings[String(slot.id)] = [slot.position.x, slot.position.z, slot.yaw_degrees]
+
+
+## A new thing set down; the next one of the same comes into the hand.
+func _place_new(p: PlaceBase, at: Vector3) -> void:
+	var entry: Dictionary = held.entry
+	var key: String = String(entry.key)
+	var node: Node3D = held.node
+	var yaw: float = float(held.yaw)
+	var cart: bool = session.take(key, _owned(key))
+	var op: Dictionary = {"kind": "new", "key": key, "alive": true, "cart": cart}
+	node.position = at
+	match String(entry.kind):
+		"decor":
+			var piece := PlacePiece.new()
+			piece.model = load(String(entry.entry.model)) as PackedScene
+			piece.kind = int(entry.entry.piece_kind) as PlacePiece.Kind
+			piece.atmosphere = int(entry.entry.atmosphere)
+			piece.position = Vector3(at.x, 0, at.z)
+			piece.yaw_degrees = yaw
+			var added: Dictionary = {"model": String(entry.entry.model), "kind": int(entry.entry.piece_kind), "x": at.x, "z": at.z,
+				"yaw": yaw, "atmosphere": int(entry.entry.atmosphere)}
+			piece.set_meta(&"entry", added)  # (polish-03 #1: its moves go into its own entry)
+			op["lantern"] = int(entry.entry.get("piece_kind", 0)) == PlacePiece.Kind.LANTERN
+			var show := func() -> void:
+				piece.removed = false
+				node.visible = true
+				p.layout.pieces.append(piece)
+				while p.piece_nodes.size() < p.layout.pieces.size() - 1:
+					p.piece_nodes.append(null)
+				p.piece_nodes.append(node)
+				(game.place_edits(p.place_id).added as Array).append(added)
+			var hide := func() -> void:
+				var idx: int = p.layout.pieces.find(piece)
+				if idx >= 0:
+					p.layout.pieces.remove_at(idx)
+					if idx < p.piece_nodes.size():
+						p.piece_nodes.remove_at(idx)
+				node.visible = false
+				(game.place_edits(p.place_id).added as Array).erase(added)
+			show.call()
+			op["undo"] = func() -> void:
+				hide.call()
+				op.alive = false
+				session.give_back(key)
+			op["redo"] = func() -> void:
+				show.call()
+				op.alive = true
+				session.take(key, _owned(key))
+		"sapling":
+			op.kind = "tree"
+			op["tree"] = String((entry.tree as TreeData).id)
+			op["at"] = at
+			op["node"] = node
+			op["undo"] = func() -> void:
+				node.visible = false
+				op.alive = false
+				session.give_back(key)
+			op["redo"] = func() -> void:
+				node.visible = true
+				op.alive = true
+				session.take(key, _owned(key))
+		_:  # (a stall or building from the catalogue)
+			node.queue_free()
+			var slot := BuildingSlot.new()
+			slot.id = StringName("player_%s_%d" % [entry.entry.id, Time.get_ticks_msec()])
+			for path: Variant in entry.entry.levels:
+				slot.levels.append(load(String(path)) as PackedScene)
+			slot.level = 1
+			slot.in_menu = false
+			slot.buy_distance = [1.5, 1.8, 2.1, 2.3]
+			slot.level_forward = [0.0, 0.0, 0.0, 0.0]
+			slot.position = Vector3(at.x, 0, at.z)
+			slot.yaw_degrees = yaw
+			var st: Dictionary = {"id": String(slot.id), "levels": entry.entry.levels, "x": at.x, "z": at.z, "yaw": yaw}
+			var add_slot := func() -> void:
+				p.layout.buildings.append(slot)
+				p.set_building_level(slot.id, 1)
+				(game.place_edits(p.place_id).stalls as Array).append(st)
+			var remove_slot := func() -> void:
+				p.layout.buildings.erase(slot)
+				var bn := p.building_nodes.get(slot.id) as Node3D
+				if bn != null:
+					bn.queue_free()
+				p.building_nodes.erase(slot.id)
+				(game.place_edits(p.place_id).stalls as Array).erase(st)
+			add_slot.call()
+			op["undo"] = func() -> void:
+				remove_slot.call()
+				op.alive = false
+				session.give_back(key)
+			op["redo"] = func() -> void:
+				add_slot.call()
+				op.alive = true
+				session.take(key, _owned(key))
+	_ops.append(op)
+	session.push(op.undo, op.redo)
+	play._sound(&"knock")
+	play.hud.atmosphere = p.atmosphere()
+	held = {}
+	if _ring != null:
+		_ring.visible = false
+	start_placing(entry)  # (polish-03 #6: the next one is in hand; red when none is left)
+	if not held.is_empty():
+		held.yaw = yaw
+
+
 func _save_piece(p: PlaceBase, e: Dictionary, i: int) -> void:
 	var piece: PlacePiece = p.layout.pieces[i]
-	if piece.has_meta(&"entry"):
+	if piece.has_meta(&"entry"):  # (polish-03 #1: an extra plot or a placed decoration: its own save entry)
 		var d: Dictionary = piece.get_meta(&"entry")
 		d.x = piece.position.x
 		d.z = piece.position.z
@@ -370,64 +617,55 @@ func _save_piece(p: PlaceBase, e: Dictionary, i: int) -> void:
 		e.pieces[str(i)] = [piece.position.x, piece.position.z, piece.yaw_degrees, piece.removed]
 
 
-func _cancel() -> void:
+## The thing in hand let go: a new one goes (nothing used), a placed one goes back where it was.
+func _cancel_hand() -> void:
 	if held.is_empty():
 		return
 	var node: Node3D = held.node
 	if held.type == "new":
-		node.queue_free()  # (bought but not placed: it waits in the storehouse)
+		node.queue_free()
 	elif is_instance_valid(node):
 		node.transform = held.from
 	held = {}
 	if _ring != null:
 		_ring.visible = false
+	if _bar != null:
+		_bar.show_x(Vector2.INF)
 	_update_hint()
 
 
-func _store() -> void:
-	var p: PlaceBase = play.place()
-	if held.is_empty() or p == null:
-		return
-	if held.type == "new":
-		_cancel()
-		return
-	if held.type != "piece":
-		hud.toast(tr("Buildings can be moved, not stored."))
-		return
-	var i: int = int(held.index)
+## Polish-03 #8: put back (stored), sold for half, destroyed, or (a tree) cleared with the tool: it leaves the farm now;
+## what it pays or returns happens on Done (a sold one is taken off by the sell rule itself).
+func _take_away(p: PlaceBase, i: int, how: String) -> void:
 	var piece: PlacePiece = p.layout.pieces[i]
-	var key := String(piece.model.resource_path)
-	if key.ends_with(GamePlay.TOOL_SHOP_MODEL) or piece.has_meta(&"extra") or piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY]:
-		hud.toast(tr("Buildings can be moved, not stored."))
-		return
-	var tree: bool = piece.kind == PlacePiece.Kind.TREE
-	if tree and int(game.farm_items.get("cleaning_tool", 0)) <= 0:  # (item 23: trees are cleared, not stored)
+	var node: Node3D = p.piece_nodes[i]
+	var model := String(piece.model.resource_path)
+	if how == "clear" and int(game.farm_items.get("cleaning_tool", 0)) <= 0:
 		hud.toast(tr("Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."))
 		return
-	var node: Node3D = held.node
-	var from: Transform3D = held.from
-	node.transform = from
-	node.visible = false
-	piece.removed = true
-	_save_piece(p, game.place_edits(p.place_id), i)
-	if tree:
-		_pending_trees.append(key)
-	else:
-		_pending_store.append(key)
-	_undo.append(func() -> void:  # (Cancel: it comes back)
-		piece.removed = false
-		if is_instance_valid(node):
-			node.visible = true
-		_save_piece(p, game.place_edits(p.place_id), i)
-		if tree:
-			_pending_trees.erase(key)
+	var op: Dictionary = {"kind": how, "alive": true, "model": model, "x": piece.position.x, "z": piece.position.z, "yaw": piece.yaw_degrees}
+	if how == "sell":
+		if piece.has_meta(&"entry"):
+			op["entry_ref"] = piece.get_meta(&"entry")  # (its index in the save is found on Done)
 		else:
-			_pending_store.erase(key))
-	held = {}
-	if _ring != null:
-		_ring.visible = false
-	play.hud.atmosphere = p.atmosphere()
-	_update_hint()
+			op["index"] = i
+	var gone := func(on: bool) -> void:
+		piece.removed = on
+		if is_instance_valid(node):
+			node.visible = not on
+		if how != "sell":  # (a sold one stays in the save until the rule takes it)
+			_save_piece(p, game.place_edits(p.place_id), i)
+		play.hud.atmosphere = p.atmosphere()
+	gone.call(true)
+	op["undo"] = func() -> void:
+		gone.call(false)
+		op.alive = false
+	op["redo"] = func() -> void:
+		gone.call(true)
+		op.alive = true
+	_ops.append(op)
+	session.push(op.undo, op.redo)
+	play._sound(&"pop")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -444,13 +682,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				# (D252: decorations and trees turn 15° a press, 1° with Shift; buildings a quarter)
 				var step: float = 90.0 if held.type == "building" else (1.0 if key.shift_pressed else 15.0)
 				held.yaw = fposmod(float(held.yaw) + step, 360.0)
+		KEY_Z:
+			if active and (key.ctrl_pressed or key.meta_pressed):
+				session.redo() if key.shift_pressed else session.undo()
+		KEY_Y:
+			if active and (key.ctrl_pressed or key.meta_pressed):
+				session.redo()
 		KEY_DELETE, KEY_BACKSPACE, KEY_X:
-			if active:
-				_store()
+			if active and not chosen.is_empty():
+				_on_action("store")
 		KEY_ESCAPE:
 			if active and not held.is_empty():
-				_cancel()
+				_cancel_hand()
+				get_viewport().set_input_as_handled()
+			elif active and not chosen.is_empty():
+				_choose({})
 				get_viewport().set_input_as_handled()
 			elif active:
-				finish(false)  # (Esc with nothing in hand: Cancel, like the bar's ×)
+				ask_discard()
 				get_viewport().set_input_as_handled()

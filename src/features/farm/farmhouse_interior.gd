@@ -36,7 +36,13 @@ var _pieces: Dictionary = {}   # item id -> Node3D
 ## Polish-02 #2: the house's build mode (Hibi Town's way: the farm's bar, a piece in hand, its footprint).
 var _held: Dictionary = {}     # {piece, id ("" new), node, turn, from: {x, z, turn}}
 var _foot: MeshInstance3D
-var _session: Array = []       # what this session did, for Cancel: [{do: "place"|"move"|"clear", ...}]
+## Polish-03 #4–8: the shared build session (cart, undo/redo), the bar, the pieces set down from the cart (shown, placed
+## when Done pays), the placed piece the pill is over, and sales and removals that happen on Done.
+var session := BuildSession.new()
+var _bar: BuildBar
+var _carts: Array = []   # [{piece, x, z, turn, node, alive}]
+var _later: Array = []   # [{kind: "sell" | "destroy", id, alive}]
+var _chosen: String = ""
 var _mouse: Vector2 = Vector2.ZERO
 var _outer: Array = []         # [node, outward normal (x, z)] the outer walls, for the cutaway
 var _mats: Dictionary = {}
@@ -342,6 +348,10 @@ func _process(delta: float) -> void:
 		if absf(_yaw - _yaw_to) < 0.05:
 			_yaw = _yaw_to
 		_place_camera()
+	if _bar != null:  # (polish-03 #6, #8: the × over the piece in hand, the pill over the chosen one)
+		_bar.show_x(_screen_top(_held.node as Node3D) if not _held.is_empty() else Vector2.INF)
+		if not _chosen.is_empty() and _pieces.has(_chosen):
+			_bar.place_pill(_screen_top(_pieces[_chosen] as Node3D))
 
 
 func _place_camera() -> void:
@@ -363,12 +373,17 @@ func _turn(by: float) -> void:
 # --- the bar and input -------------------------------------------------------------------------------------------------
 
 func _build_bar() -> void:
-	var bar: BuildBar = BuildBar.make([["undo", "Turn left (Q)", func() -> void: _turn(-45.0)],
-		["redo", "Turn right (E)", func() -> void: _turn(45.0)]])  # (polish-02 #2/#4: the build bar the farm and market use)
-	bar.place_pressed.connect(open_place)
-	bar.cancel_pressed.connect(cancel_session)
-	bar.done_pressed.connect(close)
-	add_child(bar)
+	_bar = BuildBar.make([["undo", "Turn left (Q)", func() -> void: _turn(-45.0)],
+		["redo", "Turn right (E)", func() -> void: _turn(45.0)]])  # (polish-03: the bar every place shares)
+	_bar.place_pressed.connect(open_place)
+	_bar.undo_pressed.connect(func() -> void: session.undo())
+	_bar.redo_pressed.connect(func() -> void: session.redo())
+	_bar.discard_pressed.connect(ask_discard)
+	_bar.done_pressed.connect(ask_done)
+	_bar.drop_pressed.connect(_drop)
+	_bar.action_pressed.connect(_on_action)
+	_bar.bind(session)
+	add_child(_bar)
 	var title: Label = UiStyle.title(tr("Your farmhouse"), 16, UiStyle.WORLD_TEXT)
 	title.anchor_left = 0.5
 	title.anchor_right = 0.5
@@ -379,7 +394,7 @@ func _build_bar() -> void:
 	title.add_theme_constant_override(&"outline_size", 8)
 	title.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(title)
-	_hint = UiStyle.label(tr("Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."), 10, UiStyle.WORLD_TEXT)
+	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
 	_hint.offset_left = -380
@@ -391,33 +406,38 @@ func _build_bar() -> void:
 	add_child(_hint)
 
 
-## Place...: the furniture box first, then the shop (as the farm's Place window: what you have, and what to buy).
+func _furniture_entry(piece: String) -> Dictionary:
+	var spec: Array = HouseRules.FURNITURE[piece]
+	var room: String = String(spec[2])
+	return {"key": "furniture:" + piece, "piece": piece, "name": tr(String(spec[0])), "price": int(spec[1]), "unlock": 1,
+		"icon": "furniture_" + piece if Icons.get_icon("furniture_" + piece) != null else "home",
+		"owned": int(HouseRules.boxed(game).get(piece, 0)),
+		"note": (tr("For the %s.") % tr(String(HouseRules.ROOM_NAMES[room]))) if not room.is_empty() else ""}
+
+
+## Polish-03 #5: Place…: the furniture box (and the cart), and the Shop button.
 func open_place() -> void:
-	var w := CatalogWindow.new()
-	w.title = tr("Furniture")
-	var fill := func(win: CatalogWindow, owned: bool) -> void:
-		var box: Dictionary = HouseRules.boxed(game)
-		var any: bool = false
-		for piece: String in HouseRules.FURNITURE:
-			var spec: Array = HouseRules.FURNITURE[piece]
-			var have: int = int(box.get(piece, 0))
-			if owned != (have > 0):
-				continue
-			any = true
-			var room: String = String(spec[2])
-			var sub: String = ("×%d" % have) if owned else Money.t("%d銭") % int(spec[1])
-			if not room.is_empty():
-				sub += "  ·  " + tr(String(HouseRules.ROOM_NAMES[room]))
-			var pc: String = piece
-			win.card("furniture_" + piece if Icons.get_icon("furniture_" + piece) != null else "home", tr(String(spec[0])), sub,
-				owned or game.coins >= int(spec[1]), func() -> void:
-					win.close()
-					_take(pc, ""))
-		if not any:
-			win.note(tr("The box is empty: buy furniture in the Shop tab.") if owned else tr("Everything is in your box."))
-	w.tabs = [["storehouse", tr("You have"), func(win: CatalogWindow) -> void: fill.call(win, true)],
-		["shop", tr("Shop"), func(win: CatalogWindow) -> void: fill.call(win, false)]]
-	play.open_window(w)
+	_drop()
+	_choose("")
+	var owned: Array = []
+	for piece: String in HouseRules.FURNITURE:
+		owned.append(_furniture_entry(piece))
+	BuildShop.open_place(play, session, tr("Furniture"), owned, func(e: Dictionary) -> void: _take(String(e.piece), ""), open_shop)
+
+
+## Polish-03 #29: the farmhouse's shop is the build mode's shop.
+func open_shop() -> void:
+	var all: Array = []
+	for piece: String in HouseRules.FURNITURE:
+		all.append(_furniture_entry(piece))
+	BuildShop.open_shop(play, session, tr("Shop"), [["home", tr("Furniture"), all]], 0, func() -> void:
+		if is_inside_tree():
+			open_place())
+
+
+## How many of a piece are left to place: the box, plus the cart, less what was set down from the cart.
+func _left(piece: String) -> int:
+	return int(HouseRules.boxed(game).get(piece, 0)) + session.left("furniture:" + piece, 0)
 
 
 ## A piece in hand: a new one (id "") or a placed one picked up.
@@ -459,6 +479,8 @@ func _drop() -> void:
 	_held = {}
 	if _foot != null:
 		_foot.visible = false
+	if _bar != null:
+		_bar.show_x(Vector2.INF)
 	_refresh()
 
 
@@ -475,7 +497,8 @@ func _floor_point() -> Vector2:
 	return Vector2(snappedf(p.x, HouseRules.GRID), snappedf(p.z, HouseRules.GRID))
 
 
-## The held piece follows the mouse; its footprint shows green where it fits, red (with why) where not.
+## The held piece follows the mouse; its footprint shows green where it fits (and one is left), red (with why) where
+## not.
 func _follow() -> void:
 	if _held.is_empty():
 		return
@@ -485,23 +508,29 @@ func _follow() -> void:
 	var piece: String = String(_held.piece)
 	var turn: int = int(_held.turn)
 	var why: StringName = HouseRules.fits(game, piece, at.x, at.y, turn, String(_held.id))
+	var rect: Rect2 = HouseRules.footprint(piece, at.x, at.y, turn)
+	if why == &"":
+		for c: Dictionary in _carts:  # (nor over a piece set down from the cart)
+			if bool(c.alive) and rect.grow(-0.02).intersects(HouseRules.footprint(String(c.piece), float(c.x), float(c.z), int(c.turn))):
+				why = &"occupied"
+	if why == &"" and String(_held.id).is_empty() and _left(piece) <= 0:
+		why = &"none_left"
 	var y: float = _floor_y(HouseRules.room_at(at.x, at.y))
 	var n: Node3D = _held.node
 	n.position = Vector3(at.x, y, at.y)
 	n.rotation_degrees.y = -90.0 * turn
-	var rect: Rect2 = HouseRules.footprint(piece, at.x, at.y, turn)
 	_foot.position = Vector3(rect.get_center().x, y + 0.03, rect.get_center().y)
 	_foot.scale = Vector3(rect.size.x, 1.0, rect.size.y)
 	(_foot.material_override as StandardMaterial3D).albedo_color = Color(0.45, 0.95, 0.55, 0.45) if why == &"" else Color(1.0, 0.35, 0.3, 0.5)
 	_held["at"] = at
 	_held["why"] = why
-	_hint.text = tr(String(WHY.get(why, ""))) if why != &"" else tr("Click to put it here · R turns · Esc puts it back")
+	_hint.text = tr(String(WHY.get(why, ""))) if why != &"" else tr("Click to put it here · R turns · × or Esc stops placing")
 
 
 const WHY: Dictionary = {&"out_of_house": "Inside one room, clear of the walls", &"wrong_room": "This piece belongs in another room",
-	&"occupied": "Something is already here"}
+	&"occupied": "Something is already here", &"none_left": "None left: buy more in the Shop"}
 const _WORDS_WHY: Array = ["Inside one room, clear of the walls", "This piece belongs in another room", "Something is already here",  # i18n
-	"Click to put it here · R turns · Esc puts it back"]  # i18n
+	"Click to put it here · R turns · × or Esc stops placing", "None left: buy more in the Shop"]  # i18n
 
 
 func _set_down() -> void:
@@ -511,26 +540,65 @@ func _set_down() -> void:
 	var piece: String = String(_held.piece)
 	var id: String = String(_held.id)
 	var turn: int = int(_held.turn)
+	if id.is_empty() and int(HouseRules.boxed(game).get(piece, 0)) <= 0:
+		_set_down_from_cart(piece, at, turn)
+		return
+	var step := {"id": ""}
 	var r: BackendResult
 	if id.is_empty():
-		r = await play.ask(&"place_furniture", {"piece": piece, "x": at.x, "z": at.y, "turn": turn})
+		r = await play.ask(&"place_furniture", {"piece": piece, "x": at.x, "z": at.y, "turn": turn, "owned_only": true})
 		if r.accepted:
-			_session.append({"do": "place", "id": String(r.data.id)})
+			step.id = String(r.data.id)
+			session.push(func() -> void:
+				await play.ask(&"undo_furniture", {"id": String(step.id)})
+				_refresh(), func() -> void:
+				var again: BackendResult = await play.ask(&"place_furniture", {"piece": piece, "x": at.x, "z": at.y, "turn": turn, "owned_only": true})
+				if again.accepted:
+					step.id = String(again.data.id)
+				_refresh())
 	else:
+		var from: Dictionary = _held.from
 		r = await play.ask(&"move_furniture", {"id": id, "x": at.x, "z": at.y, "turn": turn})
 		if r.accepted:
-			_session.append({"do": "move", "id": id, "from": _held.from})
+			session.push(func() -> void:
+				await play.ask(&"move_furniture", {"id": id, "x": float(from.x), "z": float(from.z), "turn": int(from.turn)})
+				_refresh(), func() -> void:
+				await play.ask(&"move_furniture", {"id": id, "x": at.x, "z": at.y, "turn": turn})
+				_refresh())
 	if r.accepted:
 		play._sound(&"knock")
 		(_held.node as Node3D).queue_free()
 		_held = {}
 		_foot.visible = false
 		_refresh()
+		if id.is_empty():
+			_take(piece, "")  # (polish-03 #6: the next one is in hand)
+			_held.turn = turn
 
 
-## Delete: the held piece (or the one under the mouse) back into the furniture box.
-func _put_away() -> void:
-	var id: String = String(_held.get("id", "")) if not _held.is_empty() else _piece_under()
+## A piece from the cart: shown where it goes; placed (and paid for) when Done pays for the cart.
+func _set_down_from_cart(piece: String, at: Vector2, turn: int) -> void:
+	var n: Node3D = _held.node
+	var c: Dictionary = {"piece": piece, "x": at.x, "z": at.y, "turn": turn, "node": n, "alive": true}
+	_carts.append(c)
+	session.take("furniture:" + piece, 0)
+	_held = {}
+	_foot.visible = false
+	session.push(func() -> void:
+		c.alive = false
+		n.visible = false
+		session.give_back("furniture:" + piece), func() -> void:
+		c.alive = true
+		n.visible = true
+		session.take("furniture:" + piece, 0))
+	play._sound(&"knock")
+	_take(piece, "")
+	_held.turn = turn
+
+
+## Delete / Put back: the held piece (or the chosen one) back into the furniture box.
+func _put_away(chosen_id: String = "") -> void:
+	var id: String = chosen_id if not chosen_id.is_empty() else (String(_held.get("id", "")) if not _held.is_empty() else _piece_under())
 	if id.is_empty():
 		_drop()
 		return
@@ -540,7 +608,14 @@ func _put_away() -> void:
 			it = (x as Dictionary).duplicate()
 	var r: BackendResult = await play.ask(&"clear_furniture", {"id": id})
 	if r.accepted:
-		_session.append({"do": "clear", "item": it})
+		var step := {"id": id}
+		session.push(func() -> void:
+			var back: BackendResult = await play.ask(&"place_furniture", {"piece": String(it.piece), "x": float(it.x), "z": float(it.z), "turn": int(it.turn), "owned_only": true})
+			if back.accepted:
+				step.id = String(back.data.id)
+			_refresh(), func() -> void:
+			await play.ask(&"clear_furniture", {"id": String(step.id)})
+			_refresh())
 		play._sound(&"pop")
 		if not _held.is_empty():
 			(_held.node as Node3D).queue_free()
@@ -556,25 +631,107 @@ func _piece_under() -> String:
 		return ""
 	for it: Variant in HouseRules.items(game):
 		if HouseRules.footprint(String(it.piece), float(it.x), float(it.z), int(it.turn)).grow(0.15).has_point(at):
+			for op: Dictionary in _later:
+				if bool(op.alive) and String(op.id) == String(it.id):
+					return ""
 			return String(it.id)
 	return ""
 
 
-## Cancel: everything done since the house opened, undone (newest first), then out.
-func cancel_session() -> void:
+## Polish-03 #8: a placed piece chosen: Move, Put back, Sell (50%), Destroy over it.
+func _choose(id: String) -> void:
+	_chosen = id
+	if _bar == null:
+		return
+	if id.is_empty() or not _pieces.has(id):
+		_bar.hide_pill()
+		return
+	_bar.show_pill(_screen_top(_pieces[id] as Node3D), ["move", "store", "sell", "destroy"])
+
+
+func _screen_top(n: Node3D) -> Vector2:
+	if n == null or not is_instance_valid(n):
+		return Vector2.INF
+	var top: Vector3 = n.global_position + Vector3(0, maxf(PlaceBase._size_of(n).y, 0.5) + 0.15, 0)
+	return Vector2.INF if _camera.is_position_behind(top) else _camera.unproject_position(top)
+
+
+func _on_action(what: String) -> void:
+	var id: String = _chosen
+	_choose("")
+	if id.is_empty():
+		return
+	match what:
+		"move":
+			for it: Variant in HouseRules.items(game):
+				if String(it.id) == id:
+					_take(String(it.piece), id)
+		"store":
+			await _put_away(id)
+		"sell", "destroy":  # (on Done; until then only out of sight)
+			var op: Dictionary = {"kind": what, "id": id, "alive": true}
+			_later.append(op)
+			var show := func(on: bool) -> void:
+				var n: Node3D = _pieces.get(id) as Node3D
+				if n != null and is_instance_valid(n):
+					n.visible = on
+			show.call(false)
+			session.push(func() -> void:
+				op.alive = false
+				show.call(true), func() -> void:
+				op.alive = true
+				show.call(false))
+			play._sound(&"pop")
+
+
+func ask_done() -> void:
 	_drop()
-	while not _session.is_empty():
-		var a: Dictionary = _session.pop_back()
-		match String(a.do):
-			"place":
-				await play.ask(&"undo_furniture", {"id": String(a.id)})
-			"move":
-				await play.ask(&"move_furniture", {"id": String(a.id), "x": float(a.from.x), "z": float(a.from.z), "turn": int(a.from.turn)})
-			"clear":
-				var it: Dictionary = a.item
-				await play.ask(&"place_furniture", {"piece": String(it.piece), "x": float(it.x), "z": float(it.z), "turn": int(it.turn)})
-	_refresh()
+	_choose("")
+	BuildBar.ask_done(self, session, game.coins, func(choice: String) -> void:
+		if choice in ["keep", "pay", "skip"]:
+			finish(true, choice == "pay"))
+
+
+func ask_discard() -> void:
+	_drop()
+	_choose("")
+	BuildBar.ask_discard(self, session, func(choice: String) -> void:
+		if choice == "discard":
+			finish(false, false))
+
+
+## Done (`pay`: the cart bought in one request, then its pieces placed) or Discard (everything undone); then out.
+func finish(keep: bool, pay: bool) -> void:
+	_drop()
+	if keep and pay and not session.cart.is_empty():
+		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items()})
+		if not r.accepted:
+			play.hud.toast(tr("Not enough coins for what is in the cart."))
+			return
+		play._sound(&"coin")
+		for c: Dictionary in _carts:
+			if bool(c.alive):
+				await play.ask(&"place_furniture", {"piece": String(c.piece), "x": float(c.x), "z": float(c.z), "turn": int(c.turn), "owned_only": true})
+	if keep:
+		for op: Dictionary in _later:
+			if bool(op.alive):
+				var r2: BackendResult = await play.ask(&"sell_furniture" if String(op.kind) == "sell" else &"destroy_furniture", {"id": String(op.id)})
+				if r2.accepted and String(op.kind) == "sell":
+					play._sound(&"coin")
+	else:
+		await session.undo_all()
+	for c: Dictionary in _carts:
+		(c.node as Node3D).queue_free()
+	_carts.clear()
+	_later.clear()
+	session.clear()
+	game.save_game()
 	close()
+
+
+## Discard without asking (scripts).
+func cancel_session() -> void:
+	await finish(false, false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -584,8 +741,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_ESCAPE:
 				if not _held.is_empty():
 					_drop()
+				elif not _chosen.is_empty():
+					_choose("")
 				else:
-					close()
+					ask_discard()
 			KEY_Q, KEY_LEFT, KEY_A:
 				_turn(-45.0)
 			KEY_E, KEY_RIGHT, KEY_D:
@@ -595,7 +754,16 @@ func _unhandled_input(event: InputEvent) -> void:
 					_held.turn = (int(_held.turn) + 1) % 4
 					_follow()
 			KEY_DELETE, KEY_BACKSPACE:
-				_put_away()
+				if not _chosen.is_empty():
+					_on_action("store")
+				else:
+					_put_away()
+			KEY_Z:
+				if key.ctrl_pressed or key.meta_pressed:
+					session.redo() if key.shift_pressed else session.undo()
+			KEY_Y:
+				if key.ctrl_pressed or key.meta_pressed:
+					session.redo()
 		get_viewport().set_input_as_handled()
 		return
 	var motion := event as InputEventMouseMotion
@@ -637,11 +805,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_follow()
 		_set_down()
 		return
-	var id: String = _piece_under()
-	if not id.is_empty():
-		for it: Variant in HouseRules.items(game):
-			if String(it.id) == id:
-				_take(String(it.piece), id)
+	_choose(_piece_under())
 
 
 func close() -> void:

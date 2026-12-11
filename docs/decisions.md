@@ -4645,3 +4645,34 @@ tucked over its corner, on top of the picture. `GameHud._today_entry` now draws 
 fair, the blessing, rush hour) as its picture, then its words beside it, both centred on one line. The good's name
 shows on hover. Checked in English, German, Russian, Japanese and Vietnamese (shots `rush_card_<lang>`, in
 docs/screenshots/polish03).
+
+## D345 — Polish-03 #4–11: one build mode for the farm, the market and the farmhouse (11 Dec 2026)
+Replaces polish-01 #25 and polish-02 #4 where they differ. Shared pieces:
+- `BuildSession` (src/features/build): the cart, what was placed from it, and undo/redo steps.
+- `BuildBar` (src/ui/game): Place…, Undo, Redo, Discard and Done; the × over the held thing; the action pill;
+  `ask_done` / `ask_discard` through `BuildConfirm`.
+- `BuildShop`: Place (Owned + Shop button) and the shop (sections, the quantity pop-up, "Add to cart"; with no
+  session, "Buy" pays at once).
+- `BuildRules`: `pay_build_cart` {items: [{key, qty}]} prices every key from the data (decorations and stalls from
+  the catalogue, saplings, market pieces, furniture), refuses an unknown key or a locked one, then pays once and
+  fills the stock; `sell_decor` sells a farm decoration that really stands there for half.
+- Market rules: `place_piece` takes `owned_only` (never pays) and `cart` (an unpaid blueprint, drawn as it will
+  be); `destroy_piece`. House rules: `owned_only`, `sell_furniture`, `destroy_furniture`.
+- How each place keeps "pending until Done": the farm's moves edit the layout and its placements wait for
+  `use_decor`. The market's owned pieces are placed at once (undone by request); its cart pieces are blueprints
+  built after the payment. The farmhouse's owned pieces are placed at once; its cart pieces are shown and placed
+  after the payment. Sales and removals happen on Done everywhere.
+- The HUD's `set_build_mode` hides everything but the build bar, the hint and the short notes (and the place switch).
+- The market loses its build grid and overlay (#9): one soft patch like the farm's, the piece shown as it is. The old
+  blueprint mode, copy/paste and "More tools" are gone from the bar (copy/paste code kept, unused).
+- #10: Tama's decorations and trees, and the market's Shop button (`open_shop_direct`), buy into the inventory
+  and stay open.
+- #11: saplings are in Owned; the shop opens on Trees while a sapling is in hand. They are planted (`plant_tree`) on
+  Done.
+- A place switch ends build mode (kept, cart dropped). An unfinished market session's unpaid cart is cleared on load.
+Test: `tools/smoke/build_probe.gd`. On the farm: the HUD hides, the cart pays nothing until Done, two placed in a row,
+Done pays exactly the cart, a sale pays half on Done, Discard undoes a move. In the market: two from the cart as
+blueprints, Done pays and builds them, Don't buy takes one away. In the farmhouse: a piece from the cart placed after
+Done pays. All pass. Pictures b3_* in docs/screenshots/polish03.
+Not done: moving the farm's planted (free) trees in build mode; they are not layout pieces (their key is their
+position).

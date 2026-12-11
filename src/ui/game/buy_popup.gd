@@ -118,7 +118,7 @@ func _build(options: Dictionary) -> void:
 	cancel.custom_minimum_size = Vector2(120, 40)
 	cancel.pressed.connect(func() -> void: answer(0))
 	buttons.add_child(cancel)
-	_buy = UiStyle.night_button(tr("Buy"), 13)
+	_buy = UiStyle.night_button(String(options.get("buy_text", tr("Buy"))), 13)  # (polish-03 #5: "Add to cart" in build mode)
 	_buy.custom_minimum_size = Vector2(140, 40)
 	_buy.pressed.connect(func() -> void: answer(count))
 	buttons.add_child(_buy)

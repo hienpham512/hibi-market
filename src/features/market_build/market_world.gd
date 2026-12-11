@@ -59,6 +59,9 @@ static func seed_new_game(state: GameState) -> void:
 
 func _ready() -> void:
 	grid = MarketGrid.new(market.terrain)
+	for p: Variant in game.market_pieces.duplicate():  # (polish-03: a build session left unfinished: its unpaid cart goes)
+		if bool(p.get("bp", false)) and bool(p.get("cart", false)):
+			game.market_pieces.erase(p)
 	_blue = ShaderMaterial.new()
 	var sh := Shader.new()
 	sh.code = GHOST_SHADER
@@ -156,7 +159,7 @@ func _spawn(p: Dictionary) -> void:
 	add_child(model)
 	model.position = center
 	model.rotation_degrees.y = yaw
-	if bp:
+	if bp and not bool(p.get("cart", false)):  # (polish-03: the cart's pieces look as they will once paid)
 		_ghostify(model, _blue)
 	else:
 		RealGreenery.swap(model)  # (D202: its flat greenery made real)

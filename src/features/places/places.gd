@@ -260,6 +260,11 @@ func switch_to(place: StringName) -> void:
 	hud.close_popups()
 	if play != null:
 		play.empty_hands()
+		# (polish-03: leaving a place closes its build mode: what was done is kept, the unpaid cart is not bought)
+		if play.builder != null and play.builder.active:
+			await play.builder.finish(true, false)
+		if play.build != null and play.build.active:
+			await play.build.finish(true, false)
 	curtain.covered.connect(func() -> void: _show(place), CONNECT_ONE_SHOT)
 	curtain.play()
 	await curtain.finished

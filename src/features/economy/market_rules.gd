@@ -98,11 +98,11 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
-	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1518,6 +1518,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 			game.build_inventory[String(d.id)] = int(game.build_inventory[String(d.id)]) - 1
 			if int(game.build_inventory[String(d.id)]) <= 0:
 				game.build_inventory.erase(String(d.id))
+		elif bool(r.payload.get("owned_only", false)):
+			return _no(&"none_owned")  # (polish-03 #5: build mode places only what the player has; the shop fills a cart)
 		elif game.coins >= d.cost:
 			game.coins -= d.cost
 			game.spend("decorations" if d.category == BuildPieceData.Category.DECORATION else "buildings", d.cost)
@@ -1536,6 +1538,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 		entry["surface"] = String(spot.surface)
 	elif q >= 0:
 		entry["q"] = q
+	if blueprint and bool(r.payload.get("cart", false)):
+		entry["cart"] = true  # (polish-03 #5: from the build session's cart, unpaid until Done; drawn as it will be)
 	game.market_pieces.append(entry)
 	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
@@ -1729,6 +1733,25 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #8 (the owner: "clicking an object: Move, Put back to inventory, Sell (50%) or Destroy"): a piece taken
+## away for nothing (what sits on it goes to storage, the goods on its shelves back to the storehouse).
+func _destroy_piece(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty():
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d == null or d.fixed:
+		return _no(&"fixed")
+	var uid := String(p.uid)
+	_store_riders(uid)
+	for item: Variant in (game.stock.get(uid, {}) as Dictionary):
+		game.add_item(StringName(String(item)), int(game.stock[uid][item]))
+	game.stock.erase(uid)
+	game.market_pieces.erase(p)
+	_sync_lots()
+	return _ok()
+
+
 ## A blueprint built: paid now (or from the inventory), and it must be valid now, path included.
 func _build_blueprint(r: BackendRequest) -> BackendResult:
 	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
@@ -1739,7 +1762,9 @@ func _build_blueprint(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	var grid: MarketGrid = market_grid()
 	grid.remove(String(p.uid))
-	var why: StringName = grid.check(d, Vector2i(int(p.x), int(p.z)), int(p.turn))
+	var why: StringName = grid.check(d, Vector2i(int(p.x), int(p.z)), int(p.turn), "", int(p.get("q", -1)))
+	if not String(p.get("on", "")).is_empty():
+		why = &""  # (sitting on a host: checked when it was set down)
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
 		route = grid.route_to_road(d, Vector2i(int(p.x), int(p.z)), int(p.turn), 24, String(p.uid))

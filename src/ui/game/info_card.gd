@@ -2,7 +2,7 @@ class_name InfoCard
 extends CanvasLayer
 ## Polish-01 items 5, 38 (a view only): the details of one thing (a good, a decoration, a building): its picture and
 ## name, then lines of facts with pictures (buy price, sell price and any special, grow time and yield, where it is
-## made, from what and how long, what it does). Opens over a store window, which stays; ✕ or Esc closes it.
+## made, from what and how long, what it does). Opens over a store window, which stays; × or Esc closes it.
 
 var icon_id: String = ""
 var title_text: String = ""

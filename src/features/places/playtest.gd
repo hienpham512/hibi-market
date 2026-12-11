@@ -255,6 +255,7 @@ func run(on: Places, to_folder: String) -> void:
 		if e.is_empty():
 			continue
 		await play._buy(e)
+		places.build.start_placing(e)
 		await _wait(0.3)
 		var node: Node3D = places.build.held.node
 		node.position = Vector3(-6 + randf_range(-1, 1) + id.length(), 0.12, -14.5)
@@ -266,7 +267,7 @@ func run(on: Places, to_folder: String) -> void:
 	places.build.toggle()
 	await _wait(0.4)
 	await _shot("t16_build_mode")
-	places.build.toggle()
+	await places.build.finish(true, false)
 	_log("atmosphere %d, level %d, coins %d, fox %d" % [market.atmosphere(), game.level, game.coins, game.fox])
 	places._open_menu()
 	await _wait(0.4)

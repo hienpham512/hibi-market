@@ -85,3 +85,20 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
 - While the cargo ship is away, the fishing boats come home and sell sea bream and nori: the sea's fish come from the
   sea, never the fresh-water pond.
 - The fishermen sit on the banks and really fish; each plot by the water the player owns can have one more (hired).
+
+## Build mode: one for the farm, the market and the farmhouse (polish-03 #4–11, D345)
+- Entering it, only the build bar is on screen. Bottom left: Place…. Bottom right: Undo, Redo, Discard, Done.
+- Place…: one section, Owned (the inventory, plus what the session's cart holds), and a Shop button. The shop's
+  sections are the place's own: the farm has Decorations and Trees; the market has Paths, Water edge, Bridges,
+  Stalls, Stores, Restaurants, Boats, Homes, Services and Decorations; the farmhouse has Furniture. A card opens the
+  quantity pop-up and "Add to cart". Closing the shop returns to Place.
+- The chosen thing stays in hand to place several in a row: its footprint is green while one is left, red when none
+  is or where it can't stand (the market shows the reason beside the mouse). The × over it stops placing.
+- A click on a placed thing: Move, Put back, Sell (50%), Destroy. Trees: Move, or Clear with the cleaning tool for
+  half back. Plots and buildings: Move.
+- Everything waits for Done. Discard asks, then puts everything back. Done asks "Keep your changes?", or with a cart,
+  lists it (item, quantity, price, total) to Pay and keep, Don't buy (the pieces placed from the cart go, the rest
+  stays) or go Back. The whole cart is one request (`pay_build_cart`); sales and removals happen on Done too.
+- Outside build mode a shop only buys into the inventory; it never opens build mode. Saplings are planted the same
+  way: from Owned, with the shop opening on Trees.
+- Leaving the place closes build mode, keeping the changes and dropping the unpaid cart.

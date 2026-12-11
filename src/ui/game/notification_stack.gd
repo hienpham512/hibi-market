@@ -108,6 +108,8 @@ func _tapped(i: int) -> void:
 
 
 func _process(delta: float) -> void:
+	var hud := get_parent() as GameHud
+	visible = hud == null or not hud.build_mode  # (polish-03 #4: only the build bar while building)
 	for i: int in SHOWN:
 		if not _cards[i].visible:
 			continue

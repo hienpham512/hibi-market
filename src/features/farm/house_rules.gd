@@ -8,6 +8,8 @@ extends RefCounted
 ##   move_furniture  {id, x, z, turn}      moved or turned
 ##   clear_furniture {id}                  back into the furniture box
 ##   undo_furniture  {id}                  a piece placed this session taken back (its coins back if it was bought)
+##   sell_furniture  {id}                  polish-03 #8: sold back for half its price
+##   destroy_furniture {id}                polish-03 #8: taken away for nothing
 ## x, z: metres from the house's middle (FarmhouseInterior builds the house round the same numbers).
 
 const ROOMS: Array[String] = ["kitchen", "living", "bedroom", "bathroom", "engawa"]
@@ -46,7 +48,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture"]:
+	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture", &"sell_furniture", &"destroy_furniture"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -145,6 +147,8 @@ func _place_furniture(r: BackendRequest) -> BackendResult:
 	var paid: int = 0
 	if int(box.get(piece, 0)) > 0:  # (from the furniture box: free)
 		box[piece] = int(box[piece]) - 1
+	elif bool(r.payload.get("owned_only", false)):
+		return BackendResult.refuse("", &"none_owned")  # (polish-03 #5: build mode places only what is in the box)
 	else:
 		var cost: int = int(FURNITURE[piece][1])
 		if game.coins < cost:
@@ -197,6 +201,27 @@ func _clear_furniture(r: BackendRequest) -> BackendResult:
 	game.house_rooms["_box"] = box
 	game.notify()
 	return BackendResult.accept("", {"piece": String(it.piece)})
+
+
+func _sell_furniture(r: BackendRequest) -> BackendResult:
+	var it: Dictionary = _find(String(r.payload.get("id", "")))
+	if it.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	items(game).erase(it)
+	var back: int = int(FURNITURE[String(it.piece)][1]) / 2
+	game.coins += back
+	game.earn("resale", back)
+	game.notify()
+	return BackendResult.accept("", {"coins": back})
+
+
+func _destroy_furniture(r: BackendRequest) -> BackendResult:
+	var it: Dictionary = _find(String(r.payload.get("id", "")))
+	if it.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	items(game).erase(it)
+	game.notify()
+	return BackendResult.accept("", {})
 
 
 ## Cancel in the house's build mode: a piece placed this session goes back where it came from (coins or the box).

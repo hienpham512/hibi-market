@@ -204,14 +204,14 @@ msgstr "%s : à vous pour de bon."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Le passeur aux lanternes s'incline sans un mot. Les esprits sont revenus.)"
 
+msgid "(in cart)"
+msgstr "(dans le panier)"
+
 msgid "(not enough coins)"
 msgstr "(pas assez de pièces)"
 
 msgid ", "
 msgstr ", "
-
-msgid "A %s sapling in hand: click open grass to plant it."
-msgstr "Un plant de %s en main : cliquez sur l'herbe libre pour le planter."
 
 msgid "A chicken"
 msgstr "Une poule"
@@ -327,6 +327,12 @@ msgstr "Un client rare"
 msgid "A rare seed"
 msgstr "Une graine rare"
 
+msgid "A sapling could not be planted there."
+msgstr "Impossible de planter un plant ici."
+
+msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
+msgstr "Un plant : à planter n'importe où sur la prairie ; il donne des fruits encore et encore."
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Une demande spéciale : Mamie Fumi veut des mochi. Cliquez sur elle, acceptez, puis livrez depuis les Commandes."
 
@@ -365,6 +371,9 @@ msgstr "Succès"
 
 msgid "Add from the storehouse"
 msgstr "Ajouter depuis l'entrepôt"
+
+msgid "Add to cart"
+msgstr "Ajouter au panier"
 
 msgid "After Akko has visited 5 times"
 msgstr "Après cinq visites d'Akko"
@@ -651,6 +660,9 @@ msgstr "Les deux bouts sur la terre, de l'eau entre"
 msgid "Bought from the trader ship: %s"
 msgstr "Acheté au navire marchand : %s"
 
+msgid "Bought: it waits in your storehouse. Place it with Build."
+msgstr "Acheté : il attend dans l'entrepôt. Placez-le avec Construire."
+
 msgid "Breezy nights"
 msgstr "Les nuits de brise"
 
@@ -690,9 +702,6 @@ msgstr "Construisez des maisons : chacune accueille de nouveaux habitants."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Construisez des maisons où vous voulez. Les gens reviendront vivre au bord du lac."
 
-msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
-msgstr "Mode construction : cliquez sur un objet pour le déplacer, ou Placer… · Terminé garde tout, Annuler défait tout"
-
 msgid "Build on the farm"
 msgstr "Construire à la ferme"
 
@@ -717,9 +726,6 @@ msgstr "Construire le marché"
 msgid "Buildings"
 msgstr "Bâtiments"
 
-msgid "Buildings can be moved, not stored."
-msgstr "Les bâtiments se déplacent, mais ne se rangent pas."
-
 msgid "Built"
 msgstr "Construit"
 
@@ -743,9 +749,6 @@ msgstr "Acheter un siège"
 
 msgid "Buy for"
 msgstr "Prix d'achat"
-
-msgid "Buy it in the shop first."
-msgstr "Achetez-le d'abord à la boutique."
 
 msgid "Buy it outright"
 msgstr "L'acheter pour de bon"
@@ -785,9 +788,6 @@ msgstr "Impossible ici"
 
 msgid "Cancel"
 msgstr "Annuler"
-
-msgid "Cancel: undo this session"
-msgstr "Annuler : défaire toute cette session"
 
 msgid "Captain Funaki"
 msgstr "Capitaine Funaki"
@@ -909,6 +909,9 @@ msgstr "Outil de nettoyage : enlève un arbre en mode construction, moitié du p
 msgid "Clear"
 msgstr "Dégagé"
 
+msgid "Clear (tool)"
+msgstr "Dégager (outil)"
+
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
 
@@ -939,6 +942,9 @@ msgstr "Cliquez sur l'herbe libre pour la poser · R pour tourner · clic droit 
 msgid "Click one to take it in hand."
 msgstr "Cliquez pour le prendre en main."
 
+msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
+msgstr "Cliquez sur un objet pour le déplacer, ou Placer… · Terminé garde tout, Annuler défait tout"
+
 msgid "Click to continue"
 msgstr "Cliquez pour continuer"
 
@@ -948,14 +954,14 @@ msgstr "Cliquez pour coller · Échap annule"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Cliquez pour la placer ; les lanternes brillent la nuit et attirent les esprits."
 
-msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
-msgstr "Cliquez pour placer · R pour tourner (Maj : 1°) · Suppr pour ranger · Échap pour reposer"
+msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
+msgstr "Cliquez pour placer · R pour tourner (Maj : 1°) · × ou Échap pour arrêter"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Cliquez pour poser · R tourner · clic droit ou Échap pour reposer"
 
-msgid "Click to put it here · R turns · Esc puts it back"
-msgstr "Cliquez pour le poser ici · R tourne · Échap le remet"
+msgid "Click to put it here · R turns · × or Esc stops placing"
+msgstr "Cliquez pour le poser ici · R le tourne · × ou Échap pour arrêter"
 
 msgid "Click to see how"
 msgstr "Cliquez pour voir comment"
@@ -1197,6 +1203,9 @@ msgstr "Livrer %d commandes"
 msgid "Delivered an order"
 msgstr "Commande livrée"
 
+msgid "Destroy"
+msgstr "Détruire"
+
 msgid "Details"
 msgstr "Détails"
 
@@ -1209,8 +1218,20 @@ msgstr "Vous avez entendu ? La cloche du temple a sonné toute seule cette nuit.
 msgid "Dirt path"
 msgstr "Chemin de terre"
 
+msgid "Discard"
+msgstr "Annuler"
+
+msgid "Discard your changes?"
+msgstr "Annuler vos changements ?"
+
+msgid "Discard: undo everything since build mode opened"
+msgstr "Annuler : défaire tout depuis l'ouverture du mode construction"
+
 msgid "Do not disturb"
 msgstr "Ne pas déranger"
+
+msgid "Don't buy"
+msgstr "Ne pas acheter"
 
 msgid "Done"
 msgstr "Fait"
@@ -1220,6 +1241,9 @@ msgstr "Terminé (Échap)"
 
 msgid "Done (G)"
 msgstr "Fini (G)"
+
+msgid "Done keeps what you placed and moved."
+msgstr "Terminé garde ce que vous avez placé et déplacé."
 
 msgid "Done now!"
 msgstr "C'est fait !"
@@ -1374,9 +1398,6 @@ msgstr "Chaque habitant a sa fiche et son histoire.\nL'amitié grandit quand vou
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tous ceux que vous avez rencontrés, leurs goûts et comment voir les plus rares."
 
-msgid "Everything is in your box."
-msgstr "Tout est dans votre boîte."
-
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Tout est vendu ! Remplissez vos étals depuis la réserve."
 
@@ -1385,6 +1406,9 @@ msgstr "Tout ce que vous faites rapporte de l'expérience : cultiver, fabriquer,
 
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Tout ce que vous récoltez et fabriquez attend ici. Il n'a pas de limite."
+
+msgid "Everything you placed, moved or put away goes back as it was."
+msgstr "Tout ce que vous avez placé, déplacé ou rangé revient comme avant."
 
 msgid "Expand"
 msgstr "Agrandir"
@@ -1595,6 +1619,9 @@ msgstr "Paravent"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Les stands de nourriture cuisinent leurs plats avec vos ingrédients.\nChoisissez le nombre de portions et Cuisiner : une fois prêtes, elles vont directement sur l'étal."
+
+msgid "For the %s."
+msgstr "Pour : %s."
 
 msgid "Forest"
 msgstr "Forêt"
@@ -2064,6 +2091,9 @@ msgstr "Ces 24 dernières minutes"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au marché la nuit."
 
+msgid "In your cart: %d銭 (paid when you press Done)"
+msgstr "Dans votre panier : %d銭 (payé quand vous appuyez sur Terminé)"
+
 msgid "Inari shrine"
 msgstr "Sanctuaire Inari"
 
@@ -2190,11 +2220,17 @@ msgstr "Karakasa saute sur son unique jambe d'étal en étal. Il préfère les n
 msgid "Kazu"
 msgstr "Kazu"
 
+msgid "Keep"
+msgstr "Garder"
+
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Continuez : cultivez à la ferme, vendez au marché."
 
 msgid "Keep the market open and stocked."
 msgstr "Gardez le marché ouvert et approvisionné."
+
+msgid "Keep your changes?"
+msgstr "Garder vos changements ?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "Gardez vos étals garnis jusqu'au soir."
@@ -2487,6 +2523,9 @@ msgstr "Rapport du jour de marché %d"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Foire au marché aujourd'hui ! Plus de clients ; vendez 30 produits pour le prix de la foire."
 
+msgid "Market shop"
+msgstr "Boutique du marché"
+
 msgid "Masa"
 msgstr "Masa"
 
@@ -2598,9 +2637,6 @@ msgstr "Lune"
 msgid "Moonlit"
 msgstr "Au clair de lune"
 
-msgid "More decorations in Tama's farm store."
-msgstr "Plus de décorations à la boutique de Tama."
-
 msgid "More tools"
 msgstr "Plus d'outils"
 
@@ -2630,6 +2666,9 @@ msgstr "Rochers moussus"
 
 msgid "Mountain mist nights"
 msgstr "Les nuits de brume de montagne"
+
+msgid "Move"
+msgstr "Déplacer"
 
 msgid "Move it where you like and click to place it."
 msgstr "Déplacez-la où vous voulez et cliquez pour la placer."
@@ -2841,6 +2880,12 @@ msgstr "Personne n'attend."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Personne n'habite ici pour l'instant : quelqu'un s'installera bientôt s'il y a de la place."
 
+msgid "None left: buy more in the Shop"
+msgstr "Plus aucun : achetez-en dans la Boutique"
+
+msgid "None left: buy more in the Shop (Place... → Shop)."
+msgstr "Plus aucun : achetez-en dans la Boutique (Placer… → Boutique)."
+
 msgid "Noodle dough"
 msgstr "Pâte à nouilles"
 
@@ -2867,6 +2912,9 @@ msgstr "Onigiri au nori"
 
 msgid "Norimaki"
 msgstr "Norimaki"
+
+msgid "Not enough coins for what is in the cart."
+msgstr "Pas assez de pièces pour le contenu du panier."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Pas encore assez de kokorozuke."
@@ -2916,8 +2964,8 @@ msgstr "Rien pour ce lieu dans l'entrepôt : cultivez ou fabriquez-en à la ferm
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Rien en réserve pour l'instant : choisissez une catégorie pour acheter."
 
-msgid "Nothing in the storehouse to place: buy decorations in the shop."
-msgstr "Rien à placer dans l'entrepôt : achetez des décorations à la boutique."
+msgid "Nothing in your cart is bought."
+msgstr "Rien du panier n'est acheté."
 
 msgid "Nothing is finished yet"
 msgstr "Rien n'est encore prêt"
@@ -2933,6 +2981,9 @@ msgstr "Rien d'exposé"
 
 msgid "Nothing sold this time"
 msgstr "Rien de vendu cette fois"
+
+msgid "Nothing to place yet: buy things in the Shop."
+msgstr "Rien à placer pour l'instant : achetez dans la Boutique."
 
 msgid "Nothing today"
 msgstr "Rien aujourd'hui"
@@ -3063,9 +3114,6 @@ msgstr "Ouvrez l'onglet des lanternes et choisissez-en une."
 msgid "Open the market once to see your places here."
 msgstr "Ouvrez le marché une fois pour voir vos stands ici."
 
-msgid "Open the shop"
-msgstr "Ouvrir la boutique"
-
 msgid "Open the shops tab and pick the shop."
 msgstr "Ouvrez l'onglet des boutiques et choisissez la boutique."
 
@@ -3117,6 +3165,9 @@ msgstr "Aperçu (O) : terrain, eau, chemins"
 msgid "Overview"
 msgstr "Vue d'ensemble"
 
+msgid "Owned"
+msgstr "Possédé"
+
 msgid "Packs the storehouse: more room."
 msgstr "Range l'entrepôt : plus de place."
 
@@ -3152,6 +3203,12 @@ msgstr "Coller (V)"
 
 msgid "Paths"
 msgstr "Chemins"
+
+msgid "Pay and keep"
+msgstr "Payer et garder"
+
+msgid "Pay for what you bought?"
+msgstr "Payer ce que vous avez acheté ?"
 
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
@@ -3231,9 +3288,6 @@ msgstr "Placez-les : elles améliorent l'ambiance de la ville."
 msgid "Place..."
 msgstr "Placer…"
 
-msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
-msgstr "Placer… pour meubler ; cliquez un meuble pour le déplacer, R le tourne, Suppr le range. Glissez pour regarder autour."
-
 msgid "Places %d"
 msgstr "Places %d"
 
@@ -3245,9 +3299,6 @@ msgstr "Planter %d cultures"
 
 msgid "Plant 3 crops at the farm"
 msgstr "Planter 3 cultures à la ferme"
-
-msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
-msgstr "Plantez un plant sur n'importe quelle herbe libre de la ferme (ou une parcelle du verger) : il grandit, puis donne des fruits encore et encore."
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plantez-le sur n'importe quelle herbe libre : premiers fruits en %s, puis %d fruits toutes les %s."
@@ -3311,6 +3362,9 @@ msgstr "prospère"
 
 msgid "Purin"
 msgstr "Purin"
+
+msgid "Put back"
+msgstr "Ranger"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "Mettez des produits sur l'étal : les clients font la queue et achètent un par un.\nLa barre au-dessus du stand montre la vente en cours. Une longue file fait partir des gens : améliorez le stand ou ouvrez-en un autre."
@@ -3401,6 +3455,9 @@ msgstr "Bannière rouge"
 
 msgid "Red-felt bench"
 msgstr "Banc au feutre rouge"
+
+msgid "Redo"
+msgstr "Rétablir"
 
 msgid "Redo (Ctrl+Y)"
 msgstr "Rétablir (Ctrl+Y)"
@@ -3582,6 +3639,9 @@ msgstr "Sanzo"
 msgid "Saplings"
 msgstr "Plants"
 
+msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
+msgstr "Les plants attendent dans l'entrepôt : plantez-les avec Construire (Placer…). Chacun grandit puis donne des fruits encore et encore."
+
 msgid "Save and back to the title"
 msgstr "Sauvegarder et revenir au titre"
 
@@ -3620,6 +3680,9 @@ msgstr "Vendre"
 
 msgid "Sell %d goods at the market"
 msgstr "Vendre %d produits au marché"
+
+msgid "Sell (50%)"
+msgstr "Vendre (50 %)"
 
 msgid "Sell 1 · %d銭"
 msgstr "Vendre 1 · %d銭"
@@ -3951,6 +4014,9 @@ msgstr "Dalles de pierre"
 msgid "Stone wall"
 msgstr "Mur de pierre"
 
+msgid "Stop placing this"
+msgstr "Arrêter de placer"
+
 msgid "Store (Delete)"
 msgstr "Ranger (Suppr)"
 
@@ -4190,9 +4256,6 @@ msgstr "Le Passeur à la lanterne"
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Le bol appartenait à sa défunte épouse. Elle a fait le thé chaque matin pendant quarante ans ; maintenant, c'est lui qui le fait pour elle."
-
-msgid "The box is empty: buy furniture in the Shop tab."
-msgstr "La boîte est vide : achetez des meubles dans l'onglet Boutique."
 
 msgid "The broken pier"
 msgstr "Le ponton brisé"
@@ -4614,6 +4677,9 @@ msgstr "Umeboshi"
 msgid "Uncommon"
 msgstr "Peu commun"
 
+msgid "Undo"
+msgstr "Annuler l'action"
+
 msgid "Undo (Ctrl+Z)"
 msgstr "Annuler (Ctrl+Z)"
 
@@ -4746,6 +4812,9 @@ msgstr "bien-aimé"
 msgid "What customers need"
 msgstr "Ce que veulent les clients"
 
+msgid "What you buy waits in your storehouse: place it with Build (Place…)."
+msgstr "Ce que vous achetez attend dans l'entrepôt : placez-le avec Construire (Placer…)."
+
 msgid "Wheat"
 msgstr "Blé"
 
@@ -4832,6 +4901,9 @@ msgstr "Yoshi a décidé ce qu'il veut devenir : marchand, comme vous. Il demand
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dit qu'il n'est qu'un garçon ordinaire, mais ses sandales ordinaires sont en soie."
+
+msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
+msgstr "Vous les avez achetés en construisant. Payez pour les garder ; sans payer, ceux que vous avez placés disparaissent et le reste de vos changements reste."
 
 msgid "You have"
 msgstr "Vous avez"
@@ -4938,6 +5010,9 @@ msgstr "au comptoir"
 msgid "back in %s"
 msgstr "retour dans %s"
 
+msgid "cart ×%d"
+msgstr "panier ×%d"
+
 msgid "each"
 msgstr "pièce"
 
@@ -5018,6 +5093,9 @@ msgstr "salaires %d銭 par jour"
 
 msgid "·"
 msgstr "·"
+
+msgid "×%d"
+msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "Ōmagatoki"

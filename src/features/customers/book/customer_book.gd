@@ -15,7 +15,7 @@ extends Control
 ##   godot --path <copy> res://src/features/customers/book/customer_book.tscn -- --book-capture=<folder>
 ## saves book_day.png, book_night.png, book_detail.png, book_undiscovered.png there and quits.
 
-## The player closed the Book (✕ or Esc).
+## The player closed the Book (× or Esc).
 signal closed
 
 const SCENE: String = "res://src/features/customers/book/customer_book.tscn"

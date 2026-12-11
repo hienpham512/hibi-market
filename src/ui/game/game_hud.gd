@@ -326,6 +326,7 @@ func _ready() -> void:
 	_toast_pill.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toast_pill.offset_top = 70
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_pill.add_to_group(&"build_ui")  # (polish-03 #4: what build mode says still shows)
 	add_child(_toast_pill)
 	_toast = UiStyle.label("", 12, UiPanel.TEXT)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -340,6 +341,7 @@ func _ready() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_constant_override(&"outline_size", 6)
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+	_hint.add_to_group(&"build_ui")
 	add_child(_hint)
 	# --- left: the chapter's goals
 	_goals_card = UiPanel.make(&"small", Vector4(16, 12, 16, 14))
@@ -515,7 +517,7 @@ func _process(delta: float) -> void:
 				_more_badge.visible = (ready > 0 or (_today_badge != null and _today_badge.visible)) and not _dock_card.visible
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)
 		_goals_card.visible = not _goal_entries.is_empty() and not panel.visible and not bubble.visible and not overlay_open and not hidden_ui \
-			and not _goals_hidden and not (_burger_card != null and _burger_card.visible)
+			and not _goals_hidden and not (_burger_card != null and _burger_card.visible) and not build_mode
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
@@ -848,6 +850,28 @@ func set_hidden_ui(on: bool) -> void:
 		add_child(_show_again)
 	_show_again.visible = on
 	hidden_ui_changed.emit(on)
+
+
+## Polish-03 #4 (the owner: "entering build mode: only the build-mode UI is on screen; hide all other HUD"): every
+## part of the HUD steps aside but the build bar (group build_ui) and the short notes (group keep_when_hidden: what
+## the build mode says); all come back as they were.
+var build_mode: bool = false
+
+
+func set_build_mode(on: bool) -> void:
+	if build_mode == on:
+		return
+	build_mode = on
+	close_popups()
+	for c: Node in get_children():
+		if not c is Control or c == _show_again or c.is_in_group(&"build_ui") or c.is_in_group(&"keep_when_hidden"):
+			continue
+		if on:
+			c.set_meta(&"before_build", (c as Control).visible)
+			(c as Control).visible = false
+		elif c.has_meta(&"before_build"):
+			(c as Control).visible = bool(c.get_meta(&"before_build")) and not hidden_ui
+			c.remove_meta(&"before_build")
 
 
 ## The bottom row shown or hidden (build mode hides it).

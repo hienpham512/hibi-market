@@ -40,10 +40,7 @@ func _ready() -> void:
 		if place() is FarmBase:
 			open_farm_store()
 		elif builder != null:
-			if not builder.active:
-				builder.toggle()
-			builder.open_catalogue()
-			builder._choose_category(10))
+			builder.open_shop_direct(9))  # (polish-03 #10: the shop buys into the inventory; Build places it)
 	hud.book_pressed.connect(open_books)
 	hud.build_pressed.connect(func() -> void:
 		if place() is MarketBase:
@@ -3439,11 +3436,95 @@ func _entry_for_key(key: String) -> Dictionary:
 	return {}
 
 
+## Polish-03 #10 (the owner: "outside build mode, clicking an item in a shop only buys it into inventory; it never
+## opens build mode"): bought, it waits in the storehouse; Build's Place… places it.
 func _buy(e: Dictionary) -> void:
 	var r: BackendResult = await ask(&"buy_decor", {"model": entry_key(e), "cost": int(e.cost)})
 	if r.accepted:
-		hud.panel.hide_panel()
-		build.start_placing(e)
+		_sound(&"coin")
+		hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
+
+
+## Polish-03 pictures of the build mode: b3_farm_hold, b3_pill, b3_place, b3_shop, b3_confirm, b3_market_hold, b3_house.
+func _build_shot(name: String) -> void:
+	for n: Node in get_tree().root.find_children("BuildConfirm", "", true, false):
+		n.queue_free()  # (each picture starts clean)
+	close_window()
+	if _interior != null and is_instance_valid(_interior):
+		_interior.close()
+	if build.active:
+		await build.finish(false, false)
+	if builder != null and builder.active:
+		await builder.finish(false, false)
+	game.coins = 5000
+	game.level = 10
+	game.guides_seen.append_array(["build_farm", "build_market"])
+	var bench: Dictionary = {}
+	for e: Dictionary in catalog.entries:
+		if String(e.get("model", "")).ends_with("bench_wood_a.glb"):
+			bench = e
+	game.decor_owned[entry_key(bench)] = 3
+	game.saplings["persimmon"] = 2
+	if name == "b3_market_hold":
+		places.switch_to(&"market")
+		await get_tree().create_timer(1.2).timeout
+		var m := places.places[&"market"] as MarketBase
+		m.set_hour(11.0)
+		game.build_inventory["decor_lantern_post"] = 2
+		builder.toggle()
+		close_window()
+		builder._select(MarketGrid.piece_data(&"decor_lantern_post"))
+		m.camera.target_position = Vector3(-6, 0, -20)
+		m.camera.target_zoom = 0.2
+		await get_tree().create_timer(1.0).timeout
+		builder._mouse = get_viewport().get_visible_rect().size / 2.0
+		get_viewport().warp_mouse(builder._mouse)
+		return
+	places.switch_to(&"farm")
+	await get_tree().create_timer(1.2).timeout
+	var f := places.places[&"farm"] as PlaceBase
+	if f.has_method("set_hour"):
+		f.set_hour(11.0)
+	f.camera.target_position = Vector3(4.0, 0, 6.0)
+	f.camera.target_zoom = 0.2
+	await get_tree().create_timer(0.8).timeout
+	build.start()
+	match name:
+		"b3_farm_hold":
+			build.start_placing(bench)
+			get_viewport().warp_mouse(get_viewport().get_visible_rect().size / 2.0)
+		"b3_pill":
+			var best: int = -1
+			var best_d: float = INF
+			for i: int in f.layout.pieces.size():
+				var pc: PlacePiece = f.layout.pieces[i]
+				if i < f.piece_nodes.size() and f.piece_nodes[i] != null and build._storable(pc):
+					var d: float = Vector2(pc.position.x - 4.0, pc.position.z - 6.0).length()
+					if d < best_d:
+						best_d = d
+						best = i
+			if best >= 0:
+				f.camera.target_position = f.piece_nodes[best].position
+				await get_tree().create_timer(0.8).timeout
+				build._choose({"type": "piece", "index": best, "node": f.piece_nodes[best]})
+		"b3_place":
+			build.session.add_to_cart("sapling:persimmon", tr("Persimmon tree"), "persimmon", 60, 1)
+			build.open_place()
+		"b3_shop":
+			build.open_shop(true)
+		"b3_confirm":
+			build.session.add_to_cart("decor:" + String(bench.model), tr(String(bench.name)), "catalog_" + String(bench.id), int(bench.cost), 2)
+			build.session.add_to_cart("sapling:persimmon", tr("Persimmon tree"), "persimmon", 60, 1)
+			build.ask_done()
+		"b3_house":
+			build.finish(false, false)
+			open_farmhouse(f)
+			await get_tree().create_timer(1.0).timeout
+			var ids: Array = []
+			for it: Variant in HouseRules.items(game):
+				ids.append(String(it.id))
+			if not ids.is_empty():
+				_interior._choose(String(ids[0]))
 
 
 # --- labels over things ------------------------------------------------------------------------------------------------
@@ -4936,8 +5017,7 @@ func _store_decor(w: CatalogWindow) -> void:
 		var locked: bool = int(e.unlock) > game.level
 		w.card("catalog_" + String(e.id), tr(String(e.name)), (tr("Level %d") % int(e.unlock)) if locked else Money.t("%d銭") % int(e.cost),
 			not locked and game.coins >= int(e.cost), func() -> void:
-				close_window()
-				_buy(e))
+				_buy(e))  # (polish-03 #12: the store stays open)
 
 
 func _store_sell(w: CatalogWindow) -> void:
@@ -5284,7 +5364,7 @@ func _store_trees(w: CatalogWindow) -> void:
 					"price": tree.sapling_cost, "coins": game.coins, "most": 10, "unit": Money.t(tr("%d銭 a sapling")) % tree.sapling_cost,
 					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
 					func(n: int) -> void: _buy_saplings(tree, n)))
-	w.note(tr("Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."))
+	w.note(tr("Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."))
 
 
 ## D188: several saplings, one request each (the server decides each).
@@ -5294,9 +5374,8 @@ func _buy_saplings(t: TreeData, n: int) -> void:
 		if not r.accepted:
 			break
 	_sound(&"coin")
-	close_window()
-	hold("sapling:" + String(t.id))
-	hud.toast(tr("A %s sapling in hand: click open grass to plant it.") % tr(t.display_name))
+	# (polish-03 #10–12: bought into the storehouse, the store stays open; Build's Place… plants it, like any piece)
+	hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
 
 
 ## Words for a duration ("5 min", "2 h").
@@ -5311,9 +5390,8 @@ func _buy_sapling(t: TreeData) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	close_window()
-	hold("sapling:" + String(t.id))
-	hud.toast(tr("A %s sapling in hand: click open grass to plant it.") % tr(t.display_name))
+	# (polish-03 #10–12: bought into the storehouse, the store stays open; Build's Place… plants it, like any piece)
+	hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
 
 
 # --- staff at work (game-flow.md v3 section 4; D90) -------------------------------------------------------------------
@@ -6236,6 +6314,9 @@ func _notification_settings(w: CatalogWindow) -> void:
 
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
+	if name.begins_with("b3_"):  # (polish-03 #4–11: the shared build mode)
+		_build_shot(name)
+		return
 	if name.begins_with("rush_card"):  # (polish-03 #2: the day's extras card, today's special and rush hour; rush_card_<lang>)
 		places.switch_to(&"market")
 		var lang: String = name.trim_prefix("rush_card").trim_prefix("_")

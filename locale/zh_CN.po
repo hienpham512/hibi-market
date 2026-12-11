@@ -204,14 +204,14 @@ msgstr "%s：永久拥有。"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
+msgid "(in cart)"
+msgstr "(购物车中)"
+
 msgid "(not enough coins)"
 msgstr "（钱不够）"
 
 msgid ", "
 msgstr "、"
-
-msgid "A %s sapling in hand: click open grass to plant it."
-msgstr "手里拿着%s树苗：点击空草地种下。"
 
 msgid "A chicken"
 msgstr "一只鸡"
@@ -327,6 +327,12 @@ msgstr "稀有客人"
 msgid "A rare seed"
 msgstr "稀有种子"
 
+msgid "A sapling could not be planted there."
+msgstr "那里种不了树苗。"
+
+msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
+msgstr "树苗：可种在草地任意处，会一次次结果。"
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
 
@@ -365,6 +371,9 @@ msgstr "成就"
 
 msgid "Add from the storehouse"
 msgstr "从仓库摆上"
+
+msgid "Add to cart"
+msgstr "加入购物车"
 
 msgid "After Akko has visited 5 times"
 msgstr "阿赤来访5次之后"
@@ -651,6 +660,9 @@ msgstr "两端在陆地，中间是水"
 msgid "Bought from the trader ship: %s"
 msgstr "从贸易船购得：%s"
 
+msgid "Bought: it waits in your storehouse. Place it with Build."
+msgstr "已购买：放在仓库里。用建造来摆放。"
+
 msgid "Breezy nights"
 msgstr "微风的夜晚"
 
@@ -690,9 +702,6 @@ msgstr "建造住宅：每栋都能让新居民入住。"
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "随你喜欢在哪儿建房子吧。人们会回到湖边居住的。"
 
-msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
-msgstr "建造模式：点击物品移动，或“放置…”· “完成”保留全部，“取消”全部撤销"
-
 msgid "Build on the farm"
 msgstr "在农场建造"
 
@@ -717,9 +726,6 @@ msgstr "建造集市"
 msgid "Buildings"
 msgstr "建筑"
 
-msgid "Buildings can be moved, not stored."
-msgstr "建筑可以移动，但不能收起。"
-
 msgid "Built"
 msgstr "已建"
 
@@ -743,9 +749,6 @@ msgstr "购买座位"
 
 msgid "Buy for"
 msgstr "购买价"
-
-msgid "Buy it in the shop first."
-msgstr "请先在商店购买。"
 
 msgid "Buy it outright"
 msgstr "直接买下"
@@ -785,9 +788,6 @@ msgstr "这里放不了"
 
 msgid "Cancel"
 msgstr "取消"
-
-msgid "Cancel: undo this session"
-msgstr "取消：撤销这次的全部修改"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
@@ -909,6 +909,9 @@ msgstr "清理工具：在建造模式清除树木，退回半价。永久保留
 msgid "Clear"
 msgstr "晴"
 
+msgid "Clear (tool)"
+msgstr "清除（工具）"
+
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
@@ -939,6 +942,9 @@ msgstr "点击空草地放置 · R旋转 · 右键停止"
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
 
+msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
+msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
+
 msgid "Click to continue"
 msgstr "点击继续"
 
@@ -948,14 +954,14 @@ msgstr "点击粘贴 · Esc 取消"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "点击放置；灯笼在夜里发光，会引来妖怪。"
 
-msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
-msgstr "点击放置 · R 旋转（Shift：1°）· Delete 收起 · Esc 放回"
+msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
+msgstr "点击摆放 · R 旋转（Shift：1°）· × 或 Esc 停止摆放"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
 
-msgid "Click to put it here · R turns · Esc puts it back"
-msgstr "点击放在这里 · R 旋转 · Esc 放回"
+msgid "Click to put it here · R turns · × or Esc stops placing"
+msgstr "点击放在这里 · R 旋转 · × 或 Esc 停止摆放"
 
 msgid "Click to see how"
 msgstr "点击查看做法"
@@ -1197,6 +1203,9 @@ msgstr "交付 %d 个订单"
 msgid "Delivered an order"
 msgstr "送达订单"
 
+msgid "Destroy"
+msgstr "拆除"
+
 msgid "Details"
 msgstr "详情"
 
@@ -1209,8 +1218,20 @@ msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
 msgid "Dirt path"
 msgstr "土路"
 
+msgid "Discard"
+msgstr "放弃"
+
+msgid "Discard your changes?"
+msgstr "放弃所做的更改？"
+
+msgid "Discard: undo everything since build mode opened"
+msgstr "放弃：撤销进入建造模式后的所有更改"
+
 msgid "Do not disturb"
 msgstr "勿扰模式"
+
+msgid "Don't buy"
+msgstr "不买"
 
 msgid "Done"
 msgstr "已完成"
@@ -1220,6 +1241,9 @@ msgstr "完成 (Esc)"
 
 msgid "Done (G)"
 msgstr "完成 (G)"
+
+msgid "Done keeps what you placed and moved."
+msgstr "完成后，摆放和移动的东西都会保留。"
 
 msgid "Done now!"
 msgstr "马上完成！"
@@ -1374,9 +1398,6 @@ msgstr "镇上每个人都有自己的卡片和故事。\n为他们服务、实�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
 
-msgid "Everything is in your box."
-msgstr "全都在你的箱子里。"
-
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部卖光了！从仓库给摊位补货吧。"
 
@@ -1385,6 +1406,9 @@ msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "你收获和制作的东西都存放在这里。没有容量限制。"
+
+msgid "Everything you placed, moved or put away goes back as it was."
+msgstr "摆放、移动或收起的东西都会恢复原样。"
 
 msgid "Expand"
 msgstr "扩建"
@@ -1595,6 +1619,9 @@ msgstr "屏风"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
+
+msgid "For the %s."
+msgstr "用于%s。"
 
 msgid "Forest"
 msgstr "森林"
@@ -2064,6 +2091,9 @@ msgstr "最近 24 分钟"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
+msgid "In your cart: %d銭 (paid when you press Done)"
+msgstr "购物车：%d銭（按“完成”时付款）"
+
 msgid "Inari shrine"
 msgstr "稻荷神社"
 
@@ -2190,11 +2220,17 @@ msgstr "唐伞用一条腿从这个摊跳到那个摊。他最喜欢下雨的夜
 msgid "Kazu"
 msgstr "和"
 
+msgid "Keep"
+msgstr "保留"
+
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "继续玩吧：在农场种植，在市场出售。"
 
 msgid "Keep the market open and stocked."
 msgstr "保持市场营业并备足货。"
+
+msgid "Keep your changes?"
+msgstr "保留这些更改？"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "让摊位一直备货到傍晚。"
@@ -2487,6 +2523,9 @@ msgstr "第%d天市集报告"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
 
+msgid "Market shop"
+msgstr "集市商店"
+
 msgid "Masa"
 msgstr "政"
 
@@ -2598,9 +2637,6 @@ msgstr "月亮"
 msgid "Moonlit"
 msgstr "月光"
 
-msgid "More decorations in Tama's farm store."
-msgstr "更多装饰在多摩的农场商店。"
-
 msgid "More tools"
 msgstr "更多工具"
 
@@ -2630,6 +2666,9 @@ msgstr "青苔石"
 
 msgid "Mountain mist nights"
 msgstr "山雾的夜晚"
+
+msgid "Move"
+msgstr "移动"
 
 msgid "Move it where you like and click to place it."
 msgstr "移到喜欢的位置，点击放置。"
@@ -2841,6 +2880,12 @@ msgstr "没人在排队。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "这里还没人住：有空位时很快就会有人搬来。"
 
+msgid "None left: buy more in the Shop"
+msgstr "没有了：去商店再买些吧"
+
+msgid "None left: buy more in the Shop (Place... → Shop)."
+msgstr "没有了：去商店再买些吧（摆放… → 商店）。"
+
 msgid "Noodle dough"
 msgstr "面团"
 
@@ -2867,6 +2912,9 @@ msgstr "海苔饭团"
 
 msgid "Norimaki"
 msgstr "紫菜卷"
+
+msgid "Not enough coins for what is in the cart."
+msgstr "钱不够买购物车里的东西。"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付还不够。"
@@ -2916,8 +2964,8 @@ msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "仓库里还没有：选择一个分类来购买。"
 
-msgid "Nothing in the storehouse to place: buy decorations in the shop."
-msgstr "仓库里没有可放的东西：去商店买些装饰吧。"
+msgid "Nothing in your cart is bought."
+msgstr "购物车里的东西都不会买。"
 
 msgid "Nothing is finished yet"
 msgstr "还没有完成的"
@@ -2933,6 +2981,9 @@ msgstr "还没摆东西"
 
 msgid "Nothing sold this time"
 msgstr "这次什么也没卖出"
+
+msgid "Nothing to place yet: buy things in the Shop."
+msgstr "还没有可以摆放的东西：去商店买吧。"
 
 msgid "Nothing today"
 msgstr "今天没有"
@@ -3063,9 +3114,6 @@ msgstr "打开灯笼分类，选一个。"
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
 
-msgid "Open the shop"
-msgstr "打开商店"
-
 msgid "Open the shops tab and pick the shop."
 msgstr "打开商店分类，选那家店。"
 
@@ -3117,6 +3165,9 @@ msgstr "叠加层 (O)：土地、水、道路"
 msgid "Overview"
 msgstr "概览"
 
+msgid "Owned"
+msgstr "已拥有"
+
 msgid "Packs the storehouse: more room."
 msgstr "整理仓库：空间更多。"
 
@@ -3152,6 +3203,12 @@ msgstr "粘贴 (V)"
 
 msgid "Paths"
 msgstr "道路"
+
+msgid "Pay and keep"
+msgstr "付款并保留"
+
+msgid "Pay for what you bought?"
+msgstr "为买的东西付款？"
 
 msgid "Persimmon tree"
 msgstr "柿子树"
@@ -3231,9 +3288,6 @@ msgstr "放置它们：提升小镇氛围。"
 msgid "Place..."
 msgstr "放置…"
 
-msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
-msgstr "点“放置”来摆家具；点击家具可移动，R 旋转，Delete 收起。拖动环视。"
-
 msgid "Places %d"
 msgstr "位置 %d"
 
@@ -3245,9 +3299,6 @@ msgstr "种下 %d 株作物"
 
 msgid "Plant 3 crops at the farm"
 msgstr "在农田种 3 次作物"
-
-msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
-msgstr "树苗可以种在农场任何空草地（或果园地块）上：长大后会一次又一次结果。"
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
@@ -3311,6 +3362,9 @@ msgstr "繁荣的"
 
 msgid "Purin"
 msgstr "布丁"
+
+msgid "Put back"
+msgstr "收起"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "把商品摆上货架：顾客会排队，一个一个地买。\n摊位上方的进度条显示当前的销售进度。队伍太长会有人离开：升级摊位或再开一家。"
@@ -3401,6 +3455,9 @@ msgstr "红旗"
 
 msgid "Red-felt bench"
 msgstr "红毡长椅"
+
+msgid "Redo"
+msgstr "重做"
 
 msgid "Redo (Ctrl+Y)"
 msgstr "重做 (Ctrl+Y)"
@@ -3582,6 +3639,9 @@ msgstr "三藏"
 msgid "Saplings"
 msgstr "树苗"
 
+msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
+msgstr "树苗放在仓库：用建造（摆放…）来种。长大后会一次次结果。"
+
 msgid "Save and back to the title"
 msgstr "保存并返回标题"
 
@@ -3620,6 +3680,9 @@ msgstr "出售"
 
 msgid "Sell %d goods at the market"
 msgstr "在市场卖出 %d 件货物"
+
+msgid "Sell (50%)"
+msgstr "出售（50%）"
 
 msgid "Sell 1 · %d銭"
 msgstr "卖 1 个 · %d銭"
@@ -3951,6 +4014,9 @@ msgstr "石板地"
 msgid "Stone wall"
 msgstr "石墙"
 
+msgid "Stop placing this"
+msgstr "停止摆放"
+
 msgid "Store (Delete)"
 msgstr "收起 (Delete)"
 
@@ -4190,9 +4256,6 @@ msgstr "灯守"
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
-
-msgid "The box is empty: buy furniture in the Shop tab."
-msgstr "箱子是空的：在商店页购买家具。"
 
 msgid "The broken pier"
 msgstr "破旧的码头"
@@ -4614,6 +4677,9 @@ msgstr "梅干"
 msgid "Uncommon"
 msgstr "少见"
 
+msgid "Undo"
+msgstr "撤销"
+
 msgid "Undo (Ctrl+Z)"
 msgstr "撤销 (Ctrl+Z)"
 
@@ -4746,6 +4812,9 @@ msgstr "深受喜爱的"
 msgid "What customers need"
 msgstr "顾客需要什么"
 
+msgid "What you buy waits in your storehouse: place it with Build (Place…)."
+msgstr "买的东西放在仓库：用建造（摆放…）来摆放。"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -4832,6 +4901,9 @@ msgstr "义决定了自己想成为什么：像你一样的商人。他请求哪
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是丝绸做的。"
+
+msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
+msgstr "这些是建造时在商店买的。付款即可保留；不付款，已摆放的会被拿走，其余更改保留。"
 
 msgid "You have"
 msgstr "已拥有"
@@ -4938,6 +5010,9 @@ msgstr "在柜台"
 msgid "back in %s"
 msgstr "%s后返航"
 
+msgid "cart ×%d"
+msgstr "购物车 ×%d"
+
 msgid "each"
 msgstr "每个"
 
@@ -5018,6 +5093,9 @@ msgstr "工资每天 %d銭"
 
 msgid "·"
 msgstr "·"
+
+msgid "×%d"
+msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "逢魔时"

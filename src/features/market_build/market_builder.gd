@@ -6,6 +6,12 @@ extends Node
 ## Delete stores it (free); blueprint mode plans without paying, "build" pays for every blueprint at once; undo/redo;
 ## the overlay shows owned land, water, connected and unconnected paths, and buildings with no path glow red; a
 ## day/night preview. Every change is a request to the rules (rule 6). A view and a controller: the rules decide.
+## Polish-03 #4–9 (the owner: "same build mode for farm, market and farmhouse"): the shared BuildSession and BuildBar:
+## only the build bar on screen; Place… shows what the player has (the inventory) and a Shop button (the categories as
+## the shop's sections, a quantity pop-up, "Add to cart"); a piece from the cart is set down as an unpaid blueprint
+## and built when Done pays for the cart (one request), or taken away with "Don't buy"; the piece in hand stays in
+## hand (green while one is left, red when none), its ✕ stops placing; a click on a placed piece: Move, Put back,
+## Sell (50%), Destroy; Undo, Redo, Discard, Done (asked first). No grid while building: the farm's soft footprint.
 
 signal changed
 
@@ -32,7 +38,9 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 	&"needs_land_nearby": ["pier", "Must touch the land or a pier"], &"locked": ["lock", "Unlocks at a higher level"],
 	&"not_enough_coins": ["coin", "Not enough money"], &"fixed": ["lock", "Part of the old town"],
 	&"cant_sit_there": ["close", "It can't sit on that"], &"host_full": ["close", "No more room on that"],
+	&"none_left": ["shop", "None left: buy more in the Shop"],
 }
+const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
 ## (the words of the tables above, for the translation tool)
 const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
@@ -79,6 +87,12 @@ var pasting: bool = false
 var clipboard: Array = []          # [{id, dx, dz, turn}] relative to the rectangle's first corner
 var _copy_from := Vector2i(-1, -1)
 var _red_glow: ShaderMaterial
+## Polish-03: the session (cart, undo/redo), the pieces set down from the cart (unpaid blueprints), the piece the pill
+## is over, and sales and removals that happen on Done.
+var session := BuildSession.new()
+var _cart_uids: Array[String] = []
+var chosen: String = ""
+var _later: Array = []  # [{kind: "sell" | "destroy", uid, alive}]
 
 
 func market() -> MarketBase:
@@ -129,11 +143,15 @@ func _build_ui() -> void:
 	_layer.layer = 16
 	add_child(_layer)
 	# polish-02 #4: the farm's bar (Place on the left; Cancel and Done on the right), with the market's few extra tools
-	_bar = BuildBar.make([["undo", "Undo (Ctrl+Z)", func() -> void: undo()], ["redo", "Redo (Ctrl+Y)", func() -> void: redo()],
-		["menu", "More tools", func() -> void: _toggle_more()]])
+	_bar = BuildBar.make()  # (polish-03: the bar every place shares)
 	_bar.place_pressed.connect(open_catalogue)
-	_bar.cancel_pressed.connect(cancel_session)
-	_bar.done_pressed.connect(toggle)
+	_bar.undo_pressed.connect(func() -> void: session.undo())
+	_bar.redo_pressed.connect(func() -> void: session.redo())
+	_bar.discard_pressed.connect(ask_discard)
+	_bar.done_pressed.connect(ask_done)
+	_bar.drop_pressed.connect(_cancel)
+	_bar.action_pressed.connect(_on_action)
+	_bar.bind(session)
 	_layer.add_child(_bar)
 	# More tools: a small list over the bar's right end
 	_more = UiPanel.make(&"small", Vector4(10, 8, 10, 8))
@@ -302,27 +320,80 @@ func _build_catalogue() -> void:
 	_catalogue.visible = false
 
 
+## Polish-03 #5: Place…: the pieces the player has (and what the session's cart holds), and the Shop button.
 func open_catalogue() -> void:
 	hud.close_popups()
 	_more.visible = false
 	_cancel()
-	_catalogue.visible = true
-	hud.closers.append(close_catalogue)
-	_fill_palette()
+	_choose("")
+	if not active:
+		toggle()
+	BuildShop.open_place(play, session, tr("Place"), _owned_entries(), func(e: Dictionary) -> void: _select(e.piece), open_shop)
 
 
 func close_catalogue() -> void:
 	_catalogue.visible = false
+	if catalogue_open():
+		play.close_window()
 
 
 func catalogue_open() -> bool:
-	return _catalogue != null and _catalogue.visible
+	return play._window != null and is_instance_valid(play._window) and not play._window.is_queued_for_deletion()
+
+
+## What the player has to place: the inventory, plus the cart, less what was set down from it.
+func _owned_entries() -> Array:
+	var out: Array = []
+	for d: BuildPieceData in MarketGrid.all_pieces():
+		if d.fixed:
+			continue
+		var key: String = "piece:" + String(d.id)
+		var have: int = int(game.build_inventory.get(String(d.id), 0))
+		if have > 0 or session.left(key, 0) > 0:
+			var e: Dictionary = _entry(d)
+			e.owned = have
+			out.append(e)
+	return out
+
+
+func _entry(d: BuildPieceData) -> Dictionary:
+	var water_closed: bool = not d.needs_water.is_empty() and not game.waters_open.has(d.needs_water)
+	return {"key": "piece:" + String(d.id), "name": tr(d.display_name), "icon": _art_id(d), "price": d.cost,
+		"unlock": d.unlock_level if not water_closed else 999, "owned": int(game.build_inventory.get(String(d.id), 0)),
+		"piece": d, "note": tr("Needs: %s") % tr(String(GamePlay.WATER_NAMES.get(d.needs_water, d.needs_water))) if water_closed else ""}
+
+
+## The shop's sections: the market's categories (paths, water edge, bridges, stalls…).
+func shop_sections() -> Array:
+	var out: Array = []
+	for c: Array in CATEGORIES:
+		var cats: Array = c[2]
+		if cats.is_empty() or cats.has(-1):
+			continue
+		var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool: return cats.has(d.category) and not d.fixed)
+		list.sort_custom(func(a: BuildPieceData, b: BuildPieceData) -> bool:
+			return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
+		var entries: Array = []
+		for d: BuildPieceData in list:
+			entries.append(_entry(d))
+		out.append([String(c[1]), tr(String(c[0])), entries])
+	return out
+
+
+## Polish-03 #5: the shop while building (into the cart); closing it returns to Place.
+func open_shop(first: int = 0) -> void:
+	BuildShop.open_shop(play, session, tr("Shop"), shop_sections(), first, func() -> void:
+		if active:
+			open_catalogue())
+
+
+## Polish-03 #10: the market's shop outside build mode: what is bought waits in the inventory.
+func open_shop_direct(first: int = 0) -> void:
+	BuildShop.open_shop(play, null, tr("Market shop"), shop_sections(), first, func() -> void: pass)
 
 
 func _toggle_more() -> void:
-	_more.visible = not _more.visible
-	if _more.visible:
-		_refresh_more()
+	pass  # (polish-03 #7: the bar is Undo, Redo, Discard, Done; the extra tools are gone from it)
 
 
 func _refresh_more() -> void:
@@ -347,15 +418,7 @@ func _choose_category(i: int) -> void:
 	category = i
 	selected = null
 	_clear_ghost()
-	for k: int in _tabs.size():
-		_tabs[k].button_pressed = k == i
-	if CATEGORIES[i][2].is_empty():  # (land: bought on the map, its prices shown by the overlay)
-		close_catalogue()
-		_toggle_overlay(true)
-		_show_chip("land", tr("Land"), tr("Click a plot on the map to buy it"))
-		return
-	_fill_palette()
-
+	open_shop(maxi(0, i - 1))  # (polish-03: the categories are the shop's sections; "You have" is Place…)
 
 ## The chosen category's pieces as cards.
 func _fill_palette() -> void:
@@ -542,46 +605,172 @@ func _select(d: BuildPieceData) -> void:
 
 # --- turning on and off ----------------------------------------------------------------------------------------------
 
+## On: build mode opens (Place… first). Off (scripts): Done without asking, nothing in the cart bought.
 func toggle() -> void:
 	var m: MarketBase = market()
 	if m == null or m.world == null:
 		return
-	active = not active
-	_layer.visible = active
-	hud.overlay_open = active  # (the goals step aside while building)
+	if active:
+		finish(true, false)
+		return
+	active = true
+	_layer.visible = true
+	hud.overlay_open = true  # (the goals step aside while building)
 	hud.close_popups()
-	if active:
-		if CATEGORIES[category][2].is_empty():
-			category = 0
-		if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
-			category = 4  # (stalls; "You have" is first: #4)
-			_select(MarketGrid.piece_data(&"vegetable_stall"))
-		else:
-			open_catalogue()  # (the pieces first: close it to move what is there)
-		_toggle_overlay(overlay)
-	else:
-		_cancel()
-		close_catalogue()
-		_more.visible = false
-		_chip.visible = false
-		_show_overlay(false)
-		if _night_preview:
-			_toggle_night()
-	_set_dock(not active)
-
-
-## Polish-02 #4: Cancel (✕) undoes everything done since build mode opened (each step a request, as Undo), then closes.
-func cancel_session() -> void:
-	_cancel()
-	while not _undo.is_empty():
-		await undo()
+	session.clear()
+	_cart_uids.clear()
+	_later.clear()
+	_undo.clear()
 	_redo.clear()
-	if active:
-		toggle()
+	_set_dock(false)
+	_show_overlay(false)  # (polish-03 #9: no grid while building)
+	if CATEGORIES[category][2].is_empty():
+		category = 0
+	if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
+		_select(MarketGrid.piece_data(&"vegetable_stall"))
+	else:
+		open_catalogue()
+
+
+## Polish-03 #7: Done: "Keep your changes?", or the cart's list to pay for (or not).
+func ask_done() -> void:
+	_cancel()
+	_choose("")
+	BuildBar.ask_done(hud, session, game.coins, func(choice: String) -> void:
+		if choice in ["keep", "pay", "skip"]:
+			finish(true, choice == "pay"))
+
+
+func ask_discard() -> void:
+	_cancel()
+	_choose("")
+	BuildBar.ask_discard(hud, session, func(choice: String) -> void:
+		if choice == "discard":
+			finish(false, false))
+
+
+## Done (`keep`; `pay`: the cart bought first, in one request, and its blueprints built) or Discard.
+func finish(keep: bool, pay: bool) -> void:
+	_cancel()
+	_choose("")
+	close_catalogue()
+	if keep and pay and not session.cart.is_empty():
+		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items()})
+		if not r.accepted:
+			hud.toast(tr("Not enough coins for what is in the cart."))
+			return
+		play._sound(&"coin")
+		for uid: String in _cart_uids:
+			var b: BackendResult = await Backend.submit(BackendRequest.new(&"build_blueprint", {"uid": uid}))
+			if not b.accepted:  # (it can't stand there now: it waits in the inventory, paid)
+				await Backend.submit(BackendRequest.new(&"undo_place", {"uid": uid}))
+	elif keep:  # (nothing bought: the cart's pieces go)
+		for uid: String in _cart_uids:
+			await Backend.submit(BackendRequest.new(&"undo_place", {"uid": uid}))
+	if keep:
+		for op: Dictionary in _later:
+			if bool(op.alive):
+				var r2: BackendResult = await play.ask(&"sell_piece" if String(op.kind) == "sell" else &"destroy_piece", {"uid": String(op.uid)})
+				if r2.accepted and String(op.kind) == "sell":
+					play._sound(&"coin")
+	else:
+		await session.undo_all()
+		for uid: String in _cart_uids:  # (whatever undo left behind)
+			await Backend.submit(BackendRequest.new(&"undo_place", {"uid": uid}))
+	session.clear()
+	_cart_uids.clear()
+	_later.clear()
+	_undo.clear()
+	_redo.clear()
+	active = false
+	_layer.visible = false
+	_more.visible = false
+	_chip.visible = false
+	_show_overlay(false)
+	if _night_preview:
+		_toggle_night()
+	_set_dock(true)
+	if not play._overlay_busy:
+		hud.overlay_open = false
+	_after_change()
+	game.save_game()
+
+
+## Polish-02 #4 → polish-03 #7: Discard without asking (scripts).
+func cancel_session() -> void:
+	await finish(false, false)
 
 
 func _set_dock(on: bool) -> void:
+	hud.set_build_mode(not on)  # (polish-03 #4: only the build bar while building)
 	hud.set_dock_visible(on)
+	if play.places != null and play.places.switch_ui != null:
+		play.places.switch_ui.visible = on and not hud.hidden_ui
+
+
+## A step done (a request): kept for Undo, mirrored in the session (the bar's Undo / Redo).
+func _record(a: Dictionary) -> void:
+	_undo.append(a)
+	_redo.clear()
+	session.push(func() -> void: await undo(), func() -> void: await redo())
+
+
+## Polish-03 #8: the placed piece the pill is over ("" none).
+func _choose(uid: String) -> void:
+	chosen = uid
+	if _bar == null:
+		return
+	if uid.is_empty():
+		_bar.hide_pill()
+		return
+	_bar.show_pill(_screen_top(uid), ["move", "store", "sell", "destroy"])
+
+
+func _screen_top(uid: String) -> Vector2:
+	var m: MarketBase = market()
+	var n: Node3D = m.world.nodes.get(uid) as Node3D if m != null and m.world != null else null
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if n == null or cam == null:
+		return Vector2.INF
+	var top: Vector3 = n.global_position + Vector3(0, maxf(PlaceBase._size_of(n).y, 0.6) + 0.2, 0)
+	return Vector2.INF if cam.is_position_behind(top) else cam.unproject_position(top)
+
+
+func _on_action(id: String) -> void:
+	var uid: String = chosen
+	_choose("")
+	if uid.is_empty():
+		return
+	var m: MarketBase = market()
+	var p: Dictionary = m.world.grid.pieces.get(uid, {})
+	if p.is_empty():
+		return
+	match id:
+		"move":
+			moving = uid
+			turn = int(p.turn)
+			fine = float(game.rotations.get(uid, 0.0))
+			_make_ghost(p.data, true)
+			var n: Node3D = m.world.nodes.get(uid) as Node3D
+			if n != null:
+				n.visible = false
+		"store":
+			moving = uid
+			await _store_hovered()
+		"sell", "destroy":  # (on Done; until then only out of sight)
+			var op: Dictionary = {"kind": id, "uid": uid, "alive": true}
+			var show := func(on: bool) -> void:
+				var n2: Node3D = m.world.nodes.get(uid) as Node3D
+				if n2 != null and is_instance_valid(n2):
+					n2.visible = on
+			show.call(false)
+			_later.append(op)
+			session.push(func() -> void:
+				op.alive = false
+				show.call(true), func() -> void:
+				op.alive = true
+				show.call(false))
+			play._sound(&"pop")
 
 
 # --- input --------------------------------------------------------------------------------------------------------------
@@ -593,7 +782,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
 		if key.keycode == KEY_G:
-			toggle()
+			if active:
+				ask_done()
+			else:
+				toggle()
 			get_viewport().set_input_as_handled()
 			return
 		if not active:
@@ -610,29 +802,24 @@ func _unhandled_input(event: InputEvent) -> void:
 				open_catalogue()
 			KEY_R:
 				_turn(key.shift_pressed)
-			KEY_B:
-				_toggle_blueprint()
-			KEY_O:
-				_toggle_overlay()
 			KEY_N:
 				_toggle_night()
-			KEY_C:
-				_start_copy()
-			KEY_V:
-				_start_paste()
 			KEY_DELETE, KEY_BACKSPACE, KEY_X:
-				_store_hovered()
+				if not chosen.is_empty():
+					_on_action("store")
 			KEY_ESCAPE:
 				if selected != null or moving != "":
 					_cancel()
+				elif not chosen.is_empty():
+					_choose("")
 				else:
-					toggle()
+					ask_discard()
 			KEY_Z:
 				if key.ctrl_pressed or key.meta_pressed:
-					redo() if key.shift_pressed else undo()
+					session.redo() if key.shift_pressed else session.undo()
 			KEY_Y:
 				if key.ctrl_pressed or key.meta_pressed:
-					redo()
+					session.redo()
 		get_viewport().set_input_as_handled()
 		return
 	if not active:
@@ -680,25 +867,23 @@ func _click() -> void:
 	elif selected != null:
 		_painting = selected.ground
 		_try_place(true)
-	else:  # (pick up what is there)
+	else:  # (polish-03 #8: what is there, its actions over it)
 		var uid: String = m.world.grid.uid_at_point(point)
+		for op: Dictionary in _later:
+			if bool(op.alive) and String(op.uid) == uid:
+				uid = ""  # (sold or destroyed on Done: already gone from sight)
 		if uid.is_empty():
+			_choose("")
 			return
 		var p: Dictionary = m.world.grid.pieces.get(uid, {})
 		if p.is_empty() or (p.data as BuildPieceData).fixed:
 			hud.toast(tr("Part of the old town: it stays."))
 			return
-		moving = uid
-		turn = int(p.turn)
-		fine = float(game.rotations.get(uid, 0.0))
-		_make_ghost(p.data, true)
-		var n: Node3D = m.world.nodes.get(uid) as Node3D
-		if n != null:
-			n.visible = false
+		_choose(uid)
 
 
 func _process(_delta: float) -> void:
-	if not active:
+	if not active or market() == null:
 		return
 	if catalogue_open():
 		_reason_box.visible = false
@@ -707,7 +892,24 @@ func _process(_delta: float) -> void:
 		_update_group_ghost()
 	else:
 		_update_ghost()
-	_update_chip()
+	if not chosen.is_empty():
+		_bar.place_pill(_screen_top(chosen))
+	_bar.show_x(_ghost_top())
+
+
+## Polish-03 #6: where the ✕ over the piece in hand goes (INF: nothing in hand).
+func _ghost_top() -> Vector2:
+	if selected == null and moving == "":
+		return Vector2.INF
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	var top: Vector3
+	if _ghost != null and is_instance_valid(_ghost):
+		top = _ghost.global_position + Vector3(0, maxf(PlaceBase._size_of(_ghost).y, 0.6) + 0.2, 0)
+	elif _ghost_cells != null and is_instance_valid(_ghost_cells):
+		top = _ghost_cells.global_position + Vector3(0, 0.8, 0)  # (a painted path: over its patch)
+	else:
+		return Vector2.INF
+	return Vector2.INF if cam == null or cam.is_position_behind(top) else cam.unproject_position(top)
 
 
 # --- the ghost -------------------------------------------------------------------------------------------------------
@@ -720,12 +922,11 @@ func _make_ghost(d: BuildPieceData, keep_turn: bool) -> void:
 	if not keep_turn and d.ground:
 		turn = 0
 	var scene := load(d.models[0]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
-	if scene != null:
+	if scene != null:  # (polish-03 #9: the piece as it is, over the farm's soft footprint: no grid)
 		_ghost = scene.instantiate()
 		market().add_child(_ghost)
-		MarketWorld._ghostify(_ghost, _green)
-	_ghost_cells = MeshInstance3D.new()
-	_ghost_cells.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ToonMaterials.apply(_ghost)
+	_ghost_cells = Footprint.patch()
 	market().add_child(_ghost_cells)
 	_cell = Vector2i(-999, -999)
 
@@ -787,10 +988,12 @@ func _update_ghost() -> void:
 	if not host.is_empty():  # (it snaps onto the host's surface, and the host glows: green, it fits there)
 		center = m.world._on_surface(host, String(spot.surface), center)
 	_glow_host(m, host)
+	if why == &"" and moving.is_empty() and int(game.build_inventory.get(String(d.id), 0)) <= 0 \
+			and session.left("piece:" + String(d.id), 0) <= 0:
+		why = &"none_left"  # (polish-03 #6: red when none is left to place)
 	if _ghost != null:
 		_ghost.position = center
 		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn) - fine
-		MarketWorld._ghostify(_ghost, _red if why != &"" else (_blue if blueprint else _green))
 	var front: Array = route if not route.is_empty() else (m.world.grid.front_of(d, at, turn, _q) if d.needs_path else [])
 	if d.half() and not host_here:  # (polish-02 #1: the half-cells it takes)
 		_draw_halves(d.hfoot(m.world.grid.anchor(d, at, turn, _q), turn), why == &"", front)
@@ -827,32 +1030,38 @@ func _held_data() -> BuildPieceData:
 	return selected
 
 
-## The footprint's cells on the ground (green or red) and its front cells (a soft gold) where a path must be.
-func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array, q: int = -1) -> void:
-	var mesh := ImmediateMesh.new()
-	var m: MarketBase = market()
-	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for c: Vector2i in cells:
-		_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12, q)
-	for c: Variant in front:
-		_quad(mesh, m, c, Footprint.FRONT, 0.3)
-	mesh.surface_end()
-	_ghost_cells.mesh = mesh
-	_ghost_cells.material_override = _vertex_material()
+## Polish-03 #9 (the owner: "no footprint grid in the market in build mode: the same look as the farm"): one soft
+## patch under the piece, green where it can stand, red where not (the farm's Footprint), the size of its cells.
+func _draw_cells(cells: Array[Vector2i], ok: bool, _front: Array, q: int = -1) -> void:
+	var r := Rect2()
+	for k: int in cells.size():
+		var c: Vector2i = cells[k]
+		var p: Vector2 = MarketGrid.ORIGIN + Vector2(c) * MarketGrid.CELL
+		var side: float = MarketGrid.CELL
+		if q >= 0:
+			side = MarketGrid.CELL / 2.0
+			p += Vector2(side if q % 2 == 1 else 0.0, side if q >= 2 else 0.0)
+		r = Rect2(p, Vector2(side, side)) if k == 0 else r.merge(Rect2(p, Vector2(side, side)))
+	_patch(r, ok)
 
 
-## Polish-02 #1: a standing piece's half-cells, and the whole cells in front of it.
-func _draw_halves(halves: Array[Vector2i], ok: bool, front: Array) -> void:
-	var mesh := ImmediateMesh.new()
+func _draw_halves(halves: Array[Vector2i], ok: bool, _front: Array) -> void:
+	var r := Rect2()
+	for k: int in halves.size():
+		var p: Vector2 = MarketGrid.ORIGIN + Vector2(halves[k]) * MarketGrid.HALF
+		r = Rect2(p, Vector2.ONE * MarketGrid.HALF) if k == 0 else r.merge(Rect2(p, Vector2.ONE * MarketGrid.HALF))
+	_patch(r, ok)
+
+
+func _patch(r: Rect2, ok: bool) -> void:
+	if _ghost_cells == null or not _ghost_cells.mesh is PlaneMesh:
+		return
 	var m: MarketBase = market()
-	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for hc: Vector2i in halves:
-		_hquad(mesh, m, hc, Footprint.OK if ok else Footprint.BAD, 0.06)
-	for c: Variant in front:
-		_quad(mesh, m, c, Footprint.FRONT, 0.3)
-	mesh.surface_end()
-	_ghost_cells.mesh = mesh
-	_ghost_cells.material_override = _vertex_material()
+	var c: Vector2 = r.get_center()
+	var h: float = maxf(m.terrain.height(c.x, c.y), LookDev.WATER_LEVEL) + 0.12 if m.terrain != null else 0.12
+	_ghost_cells.position = Vector3(c.x, h, c.y)
+	_ghost_cells.scale = Vector3(r.size.x + 0.3, 1.0, r.size.y + 0.3)
+	(_ghost_cells.material_override as StandardMaterial3D).albedo_color = Footprint.OK if ok else Footprint.BAD
 
 
 static func _hquad(mesh: ImmediateMesh, m: MarketBase, hc: Vector2i, col: Color, inset: float) -> void:
@@ -916,15 +1125,25 @@ func _try_place(from_click: bool) -> void:
 		can = &""  # (polish-02 #3: repainting a tile)
 	if not from_click and can != &"":
 		return  # (painting paths: silently skip cells that can't take one)
+	# polish-03 #5–6: what the player has first (never paid here); then what the cart holds, set down as an unpaid
+	# blueprint until Done pays for the cart; with neither, it waits (red)
+	var key: String = "piece:" + String(selected.id)
+	var own: bool = int(game.build_inventory.get(String(selected.id), 0)) > 0
+	if not own and session.left(key, 0) <= 0:
+		if from_click:
+			hud.toast(tr("None left: buy more in the Shop (Place... → Shop)."))
+		return
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
-		"blueprint": blueprint, "q": q})
+		"blueprint": not own, "owned_only": own, "cart": not own, "q": q})
 	if r.accepted:
 		await _keep_fine(String(r.data.uid))
+		if not own:
+			session.take(key, 0)
+			_cart_uids.append(String(r.data.uid))
 		if not (r.data.get("path", []) as Array).is_empty():
 			play.hud.toast(tr("A path to the road was laid for it"))
-		_undo.append({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "q": q,
-			"replaced": r.data.get("replaced", {})})
-		_redo.clear()
+		_record({"do": "place", "uid": String(r.data.uid), "id": String(selected.id), "x": at.x, "z": at.y, "turn": turn, "bp": not own, "q": q,
+			"replaced": r.data.get("replaced", {}), "cart": not own})
 		_after_change()
 		play._sound(&"knock")
 		if selected != null and not selected.ground and int(game.build_inventory.get(String(selected.id), 0)) <= 0 and from_click:
@@ -944,8 +1163,7 @@ func _drop() -> void:
 	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q})
 	if r.accepted:
 		await _keep_fine(uid)
-		_undo.append({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "from_q": from_q, "to": _cell, "turn": turn, "q": _q})
-		_redo.clear()
+		_record({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "from_q": from_q, "to": _cell, "turn": turn, "q": _q})
 		play._sound(&"knock")
 	moving = ""
 	_clear_ghost()
@@ -978,9 +1196,8 @@ func _store_hovered() -> void:
 	var p: Dictionary = m.world.grid.pieces.get(uid, {})
 	var r: BackendResult = await play.ask(&"store_piece", {"uid": uid})
 	if r.accepted:
-		_undo.append({"do": "store", "id": String((p.data as BuildPieceData).id), "x": p.at.x, "z": p.at.y, "turn": int(p.turn), "bp": bool(p.bp),
-			"q": int(p.get("q", -1))})
-		_redo.clear()
+		_record({"do": "store", "id": String((p.data as BuildPieceData).id), "x": p.at.x, "z": p.at.y, "turn": int(p.turn), "bp": bool(p.bp),
+			"q": int(p.get("q", -1)), "uid": uid})
 		moving = ""
 		_clear_ghost()
 		_after_change()
@@ -1045,6 +1262,9 @@ func undo() -> void:
 	match String(a.do):
 		"place":
 			ok = (await play.ask(&"undo_place", {"uid": a.uid})).accepted
+			if ok and bool(a.get("cart", false)):
+				session.give_back("piece:" + String(a.id))
+				_cart_uids.erase(String(a.uid))
 			var was: Dictionary = a.get("replaced", {})
 			if ok and not was.is_empty():  # (polish-02 #3: the tile it painted over comes back, from storage)
 				await play.ask(&"place_piece", {"id": was.id, "x": was.x, "z": was.z, "turn": was.turn, "confirmed": true})
@@ -1067,10 +1287,15 @@ func redo() -> void:
 	var ok: bool = false
 	match String(a.do):
 		"place":
-			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1))})
+			var cart: bool = bool(a.get("cart", false))
+			var r: BackendResult = await play.ask(&"place_piece", {"id": a.id, "x": a.x, "z": a.z, "turn": a.turn, "blueprint": a.bp, "q": int(a.get("q", -1)),
+				"owned_only": not cart, "cart": cart})
 			ok = r.accepted
 			if ok:
 				a.uid = String(r.data.uid)
+				if cart:
+					session.take("piece:" + String(a.id), 0)
+					_cart_uids.append(a.uid)
 		"move":
 			ok = (await play.ask(&"move_piece", {"uid": a.uid, "x": a.to.x, "z": a.to.y, "turn": a.turn, "q": int(a.get("q", -1))})).accepted
 		"store":

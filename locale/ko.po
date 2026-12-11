@@ -204,14 +204,14 @@ msgstr "%s: 계속 쓸 수 있어요."
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
+msgid "(in cart)"
+msgstr "(장바구니)"
+
 msgid "(not enough coins)"
 msgstr "(돈이 부족해요)"
 
 msgid ", "
 msgstr ", "
-
-msgid "A %s sapling in hand: click open grass to plant it."
-msgstr "%s 묘목을 들고 있어요: 빈 풀밭을 클릭해 심으세요."
 
 msgid "A chicken"
 msgstr "닭 한 마리"
@@ -327,6 +327,12 @@ msgstr "희귀 손님"
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
 
+msgid "A sapling could not be planted there."
+msgstr "그곳에는 묘목을 심을 수 없었어요."
+
+msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
+msgstr "묘목: 풀밭 어디에나 심을 수 있고, 열매를 계속 맺어요."
+
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "특별 주문: 후미 할머니가 떡을 원해요. 할머니를 눌러 받은 뒤 주문에서 전달하세요."
 
@@ -365,6 +371,9 @@ msgstr "업적"
 
 msgid "Add from the storehouse"
 msgstr "창고에서 진열하기"
+
+msgid "Add to cart"
+msgstr "장바구니에 담기"
 
 msgid "After Akko has visited 5 times"
 msgstr "앗코가 5번 온 뒤"
@@ -651,6 +660,9 @@ msgstr "양 끝은 땅, 가운데는 물"
 msgid "Bought from the trader ship: %s"
 msgstr "교역선에서 샀어요: %s"
 
+msgid "Bought: it waits in your storehouse. Place it with Build."
+msgstr "구입했어요: 창고에 있어요. 건설로 배치하세요."
+
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
 
@@ -690,9 +702,6 @@ msgstr "집을 지으세요: 집마다 새 주민이 살 수 있어요."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "원하는 곳에 집을 지으세요. 사람들이 다시 호숫가에 살러 돌아올 거예요."
 
-msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
-msgstr "건설 모드: 물건을 눌러 옮기거나 놓기… · 완료는 모두 유지, 취소는 모두 되돌려요"
-
 msgid "Build on the farm"
 msgstr "농장에 짓기"
 
@@ -717,9 +726,6 @@ msgstr "시장 짓기"
 msgid "Buildings"
 msgstr "건물"
 
-msgid "Buildings can be moved, not stored."
-msgstr "건물은 옮길 수 있지만 보관할 수는 없어요."
-
 msgid "Built"
 msgstr "건설됨"
 
@@ -743,9 +749,6 @@ msgstr "좌석 사기"
 
 msgid "Buy for"
 msgstr "구매가"
-
-msgid "Buy it in the shop first."
-msgstr "먼저 상점에서 사세요."
 
 msgid "Buy it outright"
 msgstr "완전히 사기"
@@ -785,9 +788,6 @@ msgstr "여기에는 놓을 수 없어요"
 
 msgid "Cancel"
 msgstr "취소"
-
-msgid "Cancel: undo this session"
-msgstr "취소: 이번에 바꾼 것을 모두 되돌리기"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -909,6 +909,9 @@ msgstr "청소 도구: 건설 모드에서 나무를 치우면 반값을 돌려�
 msgid "Clear"
 msgstr "맑음"
 
+msgid "Clear (tool)"
+msgstr "정리 (도구)"
+
 msgid "Clear cold nights by the lake"
 msgstr "호숫가의 맑고 추운 밤"
 
@@ -939,6 +942,9 @@ msgstr "빈 풀밭을 클릭해 놓기 · R 회전 · 우클릭으로 그만"
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
 
+msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
+msgstr "클릭해서 옮기거나 배치… · 완료는 저장, 취소는 되돌리기"
+
 msgid "Click to continue"
 msgstr "클릭해서 계속"
 
@@ -948,14 +954,14 @@ msgstr "클릭해서 붙여넣기 · Esc 취소"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "클릭해서 놓아요. 등불은 밤에 빛나고 요괴를 불러와요."
 
-msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
-msgstr "클릭해서 놓기 · R로 돌리기(Shift: 1°) · Delete로 보관 · Esc로 되돌리기"
+msgid "Click to place · R to turn (Shift: 1°) · × or Esc stops placing"
+msgstr "클릭해서 배치 · R 회전 (Shift: 1°) · × 또는 Esc로 그만두기"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
 
-msgid "Click to put it here · R turns · Esc puts it back"
-msgstr "클릭하면 여기에 놓기 · R 회전 · Esc 되돌리기"
+msgid "Click to put it here · R turns · × or Esc stops placing"
+msgstr "클릭해서 여기에 두기 · R 회전 · × 또는 Esc로 그만두기"
 
 msgid "Click to see how"
 msgstr "클릭해서 방법 보기"
@@ -1197,6 +1203,9 @@ msgstr "주문 %d건 배달하기"
 msgid "Delivered an order"
 msgstr "주문 배달"
 
+msgid "Destroy"
+msgstr "철거"
+
 msgid "Details"
 msgstr "자세히"
 
@@ -1209,8 +1218,20 @@ msgstr "들었어요? 어젯밤 절의 종이 저절로 울렸대요. 요괴들�
 msgid "Dirt path"
 msgstr "흙길"
 
+msgid "Discard"
+msgstr "취소"
+
+msgid "Discard your changes?"
+msgstr "변경 사항을 취소할까요?"
+
+msgid "Discard: undo everything since build mode opened"
+msgstr "취소: 건설 모드를 연 뒤의 모든 변경을 되돌리기"
+
 msgid "Do not disturb"
 msgstr "방해 금지"
+
+msgid "Don't buy"
+msgstr "사지 않기"
 
 msgid "Done"
 msgstr "완료"
@@ -1220,6 +1241,9 @@ msgstr "완료 (Esc)"
 
 msgid "Done (G)"
 msgstr "완료 (G)"
+
+msgid "Done keeps what you placed and moved."
+msgstr "완료하면 배치하고 옮긴 것이 그대로 남아요."
 
 msgid "Done now!"
 msgstr "바로 완성!"
@@ -1374,9 +1398,6 @@ msgstr "마을의 모두에게 카드와 이야기가 있어요.\n손님을 맞�
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
 
-msgid "Everything is in your box."
-msgstr "모두 상자에 있어요."
-
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
 
@@ -1385,6 +1406,9 @@ msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 �
 
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "수확하고 만든 것은 모두 여기 보관돼요. 한도는 없어요."
+
+msgid "Everything you placed, moved or put away goes back as it was."
+msgstr "배치하거나 옮기거나 넣어 둔 모든 것이 원래대로 돌아가요."
 
 msgid "Expand"
 msgstr "넓히기"
@@ -1595,6 +1619,9 @@ msgstr "병풍"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "음식 노점은 당신의 재료로 요리를 만들어요.\n몇 인분인지 고르고 요리하기를 누르세요. 다 되면 바로 선반에 올라가요."
+
+msgid "For the %s."
+msgstr "%s용."
 
 msgid "Forest"
 msgstr "숲"
@@ -2064,6 +2091,9 @@ msgstr "최근 24분"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
+msgid "In your cart: %d銭 (paid when you press Done)"
+msgstr "장바구니: %d銭 (완료를 누를 때 결제)"
+
 msgid "Inari shrine"
 msgstr "이나리 신사"
 
@@ -2190,11 +2220,17 @@ msgstr "카라카사는 외다리로 가게에서 가게로 깡충깡충 뛰어�
 msgid "Kazu"
 msgstr "카즈"
 
+msgid "Keep"
+msgstr "저장"
+
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "계속 플레이하세요: 밭에서 키우고 시장에서 팔아요."
 
 msgid "Keep the market open and stocked."
 msgstr "시장을 열고 물건을 채워 두세요."
+
+msgid "Keep your changes?"
+msgstr "변경 사항을 저장할까요?"
 
 msgid "Keep your stalls stocked into the evening."
 msgstr "저녁까지 가게에 물건을 채워 두세요."
@@ -2487,6 +2523,9 @@ msgstr "%d번째 장 보고서"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요."
 
+msgid "Market shop"
+msgstr "시장 상점"
+
 msgid "Masa"
 msgstr "마사"
 
@@ -2598,9 +2637,6 @@ msgstr "달"
 msgid "Moonlit"
 msgstr "달빛"
 
-msgid "More decorations in Tama's farm store."
-msgstr "더 많은 장식은 타마의 농장 가게에."
-
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -2630,6 +2666,9 @@ msgstr "이끼 낀 바위"
 
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
+
+msgid "Move"
+msgstr "옮기기"
 
 msgid "Move it where you like and click to place it."
 msgstr "원하는 곳으로 옮기고 클릭해서 놓아요."
@@ -2841,6 +2880,12 @@ msgstr "기다리는 사람이 없어요."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "아직 아무도 살지 않아요. 자리가 있으면 곧 누군가 이사 와요."
 
+msgid "None left: buy more in the Shop"
+msgstr "남은 게 없어요: 상점에서 더 사세요"
+
+msgid "None left: buy more in the Shop (Place... → Shop)."
+msgstr "남은 게 없어요: 상점에서 더 사세요 (배치… → 상점)."
+
 msgid "Noodle dough"
 msgstr "면 반죽"
 
@@ -2867,6 +2912,9 @@ msgstr "김 주먹밥"
 
 msgid "Norimaki"
 msgstr "김초밥"
+
+msgid "Not enough coins for what is in the cart."
+msgstr "장바구니 물건을 살 돈이 부족해요."
 
 msgid "Not enough kokorozuke yet."
 msgstr "고코로즈케가 아직 부족해요."
@@ -2916,8 +2964,8 @@ msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르�
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "보관함이 비었어요: 분류를 골라 사세요."
 
-msgid "Nothing in the storehouse to place: buy decorations in the shop."
-msgstr "창고에 놓을 것이 없어요. 가게에서 장식을 사세요."
+msgid "Nothing in your cart is bought."
+msgstr "장바구니 물건은 사지 않아요."
 
 msgid "Nothing is finished yet"
 msgstr "아직 완성된 게 없어요"
@@ -2933,6 +2981,9 @@ msgstr "아무것도 진열하지 않았어요"
 
 msgid "Nothing sold this time"
 msgstr "이번엔 팔린 게 없어요"
+
+msgid "Nothing to place yet: buy things in the Shop."
+msgstr "아직 배치할 게 없어요: 상점에서 사세요."
 
 msgid "Nothing today"
 msgstr "오늘은 없음"
@@ -3063,9 +3114,6 @@ msgstr "등불 탭을 열고 하나 골라요."
 msgid "Open the market once to see your places here."
 msgstr "시장을 한 번 열면 여기에 보여요."
 
-msgid "Open the shop"
-msgstr "가게 열기"
-
 msgid "Open the shops tab and pick the shop."
 msgstr "가게 탭을 열고 그 가게를 골라요."
 
@@ -3117,6 +3165,9 @@ msgstr "오버레이 (O): 땅, 물, 길"
 msgid "Overview"
 msgstr "개요"
 
+msgid "Owned"
+msgstr "보유"
+
 msgid "Packs the storehouse: more room."
 msgstr "창고를 정리해요: 공간이 늘어요."
 
@@ -3152,6 +3203,12 @@ msgstr "붙여넣기 (V)"
 
 msgid "Paths"
 msgstr "길"
+
+msgid "Pay and keep"
+msgstr "결제하고 저장"
+
+msgid "Pay for what you bought?"
+msgstr "산 물건 값을 낼까요?"
 
 msgid "Persimmon tree"
 msgstr "감나무"
@@ -3231,9 +3288,6 @@ msgstr "놓아 보세요: 마을 분위기가 올라가요."
 msgid "Place..."
 msgstr "놓기…"
 
-msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
-msgstr "놓기로 가구를 두세요. 가구를 클릭해 옮기고, R로 돌리고, Delete로 치워요. 드래그로 둘러보기."
-
 msgid "Places %d"
 msgstr "자리 %d"
 
@@ -3245,9 +3299,6 @@ msgstr "작물 %d개 심기"
 
 msgid "Plant 3 crops at the farm"
 msgstr "농장에 작물 3개 심기"
-
-msgid "Plant a sapling on any open grass of the farm (or an orchard plot): it grows, then bears fruit again and again."
-msgstr "묘목은 농장의 빈 풀밭(또는 과수원 칸) 어디에나 심을 수 있어요: 자라면 계속 열매를 맺어요."
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "빈 풀밭 어디에나 심을 수 있어요. %s 후 첫 열매, 그 뒤로 %d개씩 %s마다 열려요."
@@ -3311,6 +3362,9 @@ msgstr "번성하는"
 
 msgid "Purin"
 msgstr "푸딩"
+
+msgid "Put back"
+msgstr "넣어 두기"
 
 msgid "Put goods on the shelf: customers line up and buy one at a time.\nThe bar over the stall shows the sale in progress. A long line means people leave: upgrade the stall or open another."
 msgstr "상품을 선반에 올리면 손님들이 줄을 서서 한 명씩 사요.\n노점 위 막대가 판매 진행 상황이에요. 줄이 길면 떠나는 사람이 생겨요. 노점을 업그레이드하거나 하나 더 여세요."
@@ -3401,6 +3455,9 @@ msgstr "붉은 깃발"
 
 msgid "Red-felt bench"
 msgstr "붉은 천 벤치"
+
+msgid "Redo"
+msgstr "다시 하기"
 
 msgid "Redo (Ctrl+Y)"
 msgstr "다시 실행 (Ctrl+Y)"
@@ -3582,6 +3639,9 @@ msgstr "산조"
 msgid "Saplings"
 msgstr "묘목"
 
+msgid "Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."
+msgstr "묘목은 창고에 있어요: 건설(배치…)로 심으세요. 자라면 열매를 계속 맺어요."
+
 msgid "Save and back to the title"
 msgstr "저장하고 타이틀로"
 
@@ -3620,6 +3680,9 @@ msgstr "팔기"
 
 msgid "Sell %d goods at the market"
 msgstr "시장에서 물건 %d개 팔기"
+
+msgid "Sell (50%)"
+msgstr "판매 (50%)"
 
 msgid "Sell 1 · %d銭"
 msgstr "1개 팔기 · %d銭"
@@ -3951,6 +4014,9 @@ msgstr "돌 타일"
 msgid "Stone wall"
 msgstr "돌담"
 
+msgid "Stop placing this"
+msgstr "그만 배치하기"
+
 msgid "Store (Delete)"
 msgstr "보관 (Delete)"
 
@@ -4190,9 +4256,6 @@ msgstr "등불 뱃사공"
 
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
-
-msgid "The box is empty: buy furniture in the Shop tab."
-msgstr "상자가 비었어요: 상점 탭에서 가구를 사세요."
 
 msgid "The broken pier"
 msgstr "부서진 부두"
@@ -4614,6 +4677,9 @@ msgstr "우메보시"
 msgid "Uncommon"
 msgstr "드묾"
 
+msgid "Undo"
+msgstr "되돌리기"
+
 msgid "Undo (Ctrl+Z)"
 msgstr "실행 취소 (Ctrl+Z)"
 
@@ -4746,6 +4812,9 @@ msgstr "사랑받는"
 msgid "What customers need"
 msgstr "손님에게 필요한 것"
 
+msgid "What you buy waits in your storehouse: place it with Build (Place…)."
+msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요."
+
 msgid "Wheat"
 msgstr "밀"
 
@@ -4832,6 +4901,9 @@ msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. �
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
+
+msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
+msgstr "건설 중에 상점에서 산 물건이에요. 결제하면 남고, 결제하지 않으면 배치한 것은 사라지고 다른 변경은 남아요."
 
 msgid "You have"
 msgstr "가진 것"
@@ -4938,6 +5010,9 @@ msgstr "계산대에서"
 msgid "back in %s"
 msgstr "%s 후 귀항"
 
+msgid "cart ×%d"
+msgstr "장바구니 ×%d"
+
 msgid "each"
 msgstr "개당"
 
@@ -5018,6 +5093,9 @@ msgstr "급여 하루 %d銭"
 
 msgid "·"
 msgstr "·"
+
+msgid "×%d"
+msgstr "×%d"
 
 msgid "Ōmagatoki"
 msgstr "오마가토키"
