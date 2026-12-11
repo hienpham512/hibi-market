@@ -107,3 +107,8 @@ Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke
 ## Paddies one at a time (polish-02 #14, D306)
 4 open; the other 8 are bought one at a time, the one clicked: 150, 180 (Lv3), 400, 450 (Lv6), 750, 800 (Lv8), 1200,
 1300 (Lv10). (Were four pairs: 300, 800, 1,500, 2,400.) Plots keep their prices (D288), the clicked plot only.
+
+## Changing an order (polish-02 #46, D321)
+Any board order, ship crate or customer's order being delivered can be swapped for a new one: 20 coins, then +10 for
+each change already made today (20, 30, 40…), or 1 kokorozuke (+1 every three changes today). Resets with the day.
+The new order follows the season and what can be made now (#40).

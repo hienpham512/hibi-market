@@ -61,3 +61,28 @@ func test_the_board_counts_what_can_be_filled() -> void:  # (polish-02 #47)
 	game.storehouse["daikon"] = 60
 	assert_eq(GamePlay.board_ready(game), 2, "and the ship's crate once its goods are in")
 	game.free()
+
+
+func test_changing_an_order() -> void:  # (polish-02 #46)
+	_setup(MONTHS.spring)
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	game.coins = 1000
+	game.fox = 5
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	game.orders = [OrderRules.make_board_order(game, rng)]
+	game.orders[0].id = "o1"
+	var p1: int = MarketRules.change_price(game, "coins")
+	var r: BackendResult = backend.submit(BackendRequest.new(&"change_order", {"list": "orders", "id": "o1", "pay": "coins"}))
+	assert_true(r.accepted and game.coins == 1000 - p1, "changed for its price")
+	assert_eq(String(game.orders[0].id), "o1", "the same place on the board")
+	for id: Variant in game.orders[0].items:
+		assert_true(OrderRules.orderable(game, game.items.get(StringName(String(id))) as ItemData), "the new one can be made now")
+	assert_true(MarketRules.change_price(game, "coins") > p1, "the next change costs more today")
+	assert_true(backend.submit(BackendRequest.new(&"change_order", {"list": "orders", "id": "o1", "pay": "fox"})).accepted
+		and game.fox < 5, "or for kokorozuke")
+	game.coins = 0
+	assert_eq(backend.submit(BackendRequest.new(&"change_order", {"list": "orders", "id": "o1", "pay": "coins"})).error,
+		&"not_enough_coins", "not without the money")
+	game.free()

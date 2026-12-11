@@ -264,6 +264,9 @@ msgstr "神话级来客"
 msgid "A new level"
 msgstr "新的等级"
 
+msgid "A new order instead."
+msgstr "换成了新订单。"
+
 msgid "A new plot, anywhere on the farm"
 msgstr "新田地，可放在农场任意处"
 
@@ -773,6 +776,9 @@ msgstr "钓 %d 条鱼"
 
 msgid "Cats"
 msgstr "猫"
+
+msgid "Change"
+msgstr "更换"
 
 msgid "Chapter"
 msgstr "第章"
@@ -2874,6 +2880,9 @@ msgstr "果园"
 msgid "Order board"
 msgstr "订单板"
 
+msgid "Order changes"
+msgstr "更换订单"
+
 msgid "Order filled!"
 msgstr "订单完成！"
 
@@ -3731,6 +3740,9 @@ msgstr "寿司台"
 
 msgid "Sushi stall"
 msgstr "寿司摊"
+
+msgid "Swap this order for a new one"
+msgstr "把这个订单换成新的"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "清扫道路：市集氛围提升。"

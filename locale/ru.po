@@ -264,6 +264,9 @@ msgstr "Мифический гость"
 msgid "A new level"
 msgstr "Новый уровень"
 
+msgid "A new order instead."
+msgstr "Вместо него новый заказ."
+
 msgid "A new plot, anywhere on the farm"
 msgstr "Новая грядка в любом месте фермы"
 
@@ -773,6 +776,9 @@ msgstr "Поймать рыбы: %d"
 
 msgid "Cats"
 msgstr "Кошки"
+
+msgid "Change"
+msgstr "Сменить"
 
 msgid "Chapter"
 msgstr "Глава"
@@ -2874,6 +2880,9 @@ msgstr "Сад"
 msgid "Order board"
 msgstr "Доска заказов"
 
+msgid "Order changes"
+msgstr "Смена заказов"
+
 msgid "Order filled!"
 msgstr "Заказ выполнен!"
 
@@ -3731,6 +3740,9 @@ msgstr "Суши-стойка"
 
 msgid "Sushi stall"
 msgstr "Прилавок суши"
+
+msgid "Swap this order for a new one"
+msgstr "Заменить этот заказ новым"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "Подметает дорожки: атмосфера рынка растёт."

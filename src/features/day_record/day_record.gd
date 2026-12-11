@@ -10,13 +10,14 @@ const DAY_STARTS_AT_MINUTE: int = 360   # 06:00
 const RECORDS_KEPT: int = 28
 ## Income and spending kinds, in the order the scroll shows them (English keys, translated on the scroll).
 const INCOME: Array[String] = ["orders", "sales", "tips", "requests", "crates", "goals", "quests", "gifts", "farm_sales"]
-const SPENDING: Array[String] = ["wages", "hiring", "seeds", "farm_items", "trees", "animals", "buildings", "upgrades", "decorations", "land"]
+const SPENDING: Array[String] = ["wages", "hiring", "seeds", "farm_items", "trees", "animals", "buildings", "upgrades", "decorations", "land",
+	"order_changes"]
 const INCOME_NAMES: Dictionary = {"orders": "Special requests", "sales": "Queue sales", "tips": "Tips", "requests": "Neighbours' requests",
 	"crates": "Merchant boat", "goals": "Goals", "quests": "Today's tasks", "gifts": "Gifts", "farm_sales": "Sold at the farm store"}
-const SPENDING_NAMES: Dictionary = {"wages": "Staff wages", "seeds": "Seeds", "buildings": "Buildings", "upgrades": "Upgrades",
+const SPENDING_NAMES: Dictionary = {"order_changes": "Order changes", "wages": "Staff wages", "seeds": "Seeds", "buildings": "Buildings", "upgrades": "Upgrades",
 	"decorations": "Decorations", "land": "Land", "farm_items": "Farming items", "trees": "Saplings", "hiring": "Hiring", "animals": "Animals",
 	"rent": "Land rent"}  # (D257: rent for land from the land office)
-const _WORDS: Array = ["Special requests", "Queue sales", "Tips", "Neighbours' requests", "Merchant boat", "Goals", "Staff wages",  # i18n
+const _WORDS: Array = ["Order changes", "Special requests", "Queue sales", "Tips", "Neighbours' requests", "Merchant boat", "Goals", "Staff wages",  # i18n
 	"Seeds", "Buildings", "Upgrades", "Decorations", "Land", "Sold at the farm store", "Farming items", "Saplings", "Hiring", "Animals", "Today's tasks", "Gifts", "Land rent"]  # i18n
 
 

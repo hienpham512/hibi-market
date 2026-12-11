@@ -264,6 +264,9 @@ msgstr "Un visitante mítico"
 msgid "A new level"
 msgstr "Un nuevo nivel"
 
+msgid "A new order instead."
+msgstr "Un pedido nuevo en su lugar."
+
 msgid "A new plot, anywhere on the farm"
 msgstr "Una parcela nueva, en cualquier lugar de la granja"
 
@@ -773,6 +776,9 @@ msgstr "Pescar %d peces"
 
 msgid "Cats"
 msgstr "Gatos"
+
+msgid "Change"
+msgstr "Cambiar"
 
 msgid "Chapter"
 msgstr "Capítulo"
@@ -2874,6 +2880,9 @@ msgstr "Huerto"
 msgid "Order board"
 msgstr "Tablón de pedidos"
 
+msgid "Order changes"
+msgstr "Cambios de pedido"
+
 msgid "Order filled!"
 msgstr "¡Pedido completado!"
 
@@ -3731,6 +3740,9 @@ msgstr "Barra de sushi"
 
 msgid "Sushi stall"
 msgstr "Puesto de sushi"
+
+msgid "Swap this order for a new one"
+msgstr "Cambiar este pedido por uno nuevo"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "Barre los caminos: sube el ambiente del mercado."

@@ -100,7 +100,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1808,6 +1808,80 @@ func _buy_rented(r: BackendRequest) -> BackendResult:
 
 
 # --- customers' orders (game-flow.md v3 section 3) --------------------------------------------------------------------
+
+## Polish-02 #46 (the owner: "the player can swap any order for a new one by paying coins or another currency; the
+## price rises a little with each change in the same day, resets at midnight"): {list: "orders" (the board's orders
+## and ship crates) | "taken" (a customer's order being delivered), id, pay: "coins" | "fox"}. The new order follows
+## the season and what can be made (#40, #12); a ship crate stays a ship crate, a customer's order keeps its customer,
+## time and tier. Prices: CHANGE_COINS · (1 + CHANGE_RISE · changes today), or CHANGE_FOX + changes today / 3.
+const CHANGE_COINS: int = 20
+const CHANGE_RISE: float = 0.5
+const CHANGE_FOX: int = 1
+
+
+static func change_price(state: GameState, pay: String) -> int:
+	var n: int = int(state.today.get("order_changes", 0))
+	return int(round(CHANGE_COINS * (1.0 + CHANGE_RISE * n))) if pay == "coins" else CHANGE_FOX + n / 3
+
+
+func _change_order(r: BackendRequest) -> BackendResult:
+	var list_name := String(r.payload.get("list", ""))
+	var id := String(r.payload.get("id", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	if not list_name in ["orders", "taken"] or not pay in ["coins", "fox"]:
+		return _no(&"bad_request")
+	var list: Array = game.orders if list_name == "orders" else game.taken
+	var at: int = -1
+	for i: int in list.size():
+		if String((list[i] as Dictionary).get("id", "")) == id:
+			at = i
+	if at < 0:
+		return _no(&"bad_request")
+	var price: int = change_price(game, pay)
+	if pay == "coins" and game.coins < price:
+		return _no(&"not_enough_coins")
+	if pay == "fox" and game.fox < price:
+		return _no(&"not_enough_fox")
+	var old: Dictionary = list[at]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(r.request_id + id)  # (the rules decide what comes, seeded by the request)
+	var fresh: Dictionary = {}
+	if list_name == "orders":
+		for attempt: int in 6:
+			fresh = OrderRules.make_board_order(game, rng)
+			if not fresh.is_empty() and fresh.items != old.items:
+				break
+		if fresh.is_empty():
+			return _no(&"nothing_to_ask")
+		if bool(old.get("ship", false)) and not bool(fresh.get("ship", false)):  # (a ship crate stays one)
+			fresh.ship = true
+			fresh.coins = int(round(int(fresh.coins) * 2.2 / 1.6))
+	else:
+		var pool: Array[ItemData] = OrderRules.goods_pool(game)
+		if pool.is_empty():
+			return _no(&"nothing_to_ask")
+		var items: Dictionary = {}
+		for k: int in maxi(1, (old.items as Dictionary).size()):
+			var item: ItemData = pool[rng.randi() % pool.size()]
+			items[String(item.id)] = OrderRules.amount_for(item, rng)
+		fresh = old.duplicate(true)  # (the same customer, time left and tier)
+		var priced: Dictionary = OrderRules.priced(game, null, items, 0.0)
+		fresh.items = items
+		fresh.coins = maxi(int(old.coins), int(priced.coins))
+		fresh["off_season"] = OrderRules.off_season(game, items)
+	if pay == "coins":
+		game.coins -= price
+		game.spend("order_changes", price)
+	else:
+		game.fox -= price
+		game.spend("order_changes", 0, price)
+	fresh["id"] = old.get("id", fresh.get("id", ""))
+	list[at] = fresh
+	game.today["order_changes"] = int(game.today.get("order_changes", 0)) + 1
+	var out := _ok()
+	out.data = {"id": String(fresh.id), "price": price}
+	return out
+
 
 func _take_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))

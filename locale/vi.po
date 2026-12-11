@@ -264,6 +264,9 @@ msgstr "Vị khách thần thoại"
 msgid "A new level"
 msgstr "Cấp độ mới"
 
+msgid "A new order instead."
+msgstr "Đã đổi sang đơn mới."
+
 msgid "A new plot, anywhere on the farm"
 msgstr "Một luống mới, đặt ở đâu trong trang trại cũng được"
 
@@ -773,6 +776,9 @@ msgstr "Câu %d con cá"
 
 msgid "Cats"
 msgstr "Mèo"
+
+msgid "Change"
+msgstr "Đổi"
 
 msgid "Chapter"
 msgstr "Chương"
@@ -2874,6 +2880,9 @@ msgstr "Vườn cây"
 msgid "Order board"
 msgstr "Bảng đơn hàng"
 
+msgid "Order changes"
+msgstr "Đổi đơn hàng"
+
 msgid "Order filled!"
 msgstr "Đã giao đơn!"
 
@@ -3731,6 +3740,9 @@ msgstr "Quầy sushi"
 
 msgid "Sushi stall"
 msgstr "Sạp sushi"
+
+msgid "Swap this order for a new one"
+msgstr "Đổi đơn này lấy đơn mới"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "Quét đường: không khí khu chợ tăng lên."

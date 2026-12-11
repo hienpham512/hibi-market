@@ -4364,3 +4364,11 @@ Clicking a home opens its card straight away (no bubble first): its residents as
 hearts, and their wish (or what they like), each opening their own card; "Residents n/room" on its tab; an Upgrade tab
 (room at the next level, the materials with what the storehouse has, the price; the same validated upgrade as before).
 Picture `home_people`.
+
+## D321 — Polish-02 #46: change an order for coins or kokorozuke (11 Dec 2026)
+`change_order {list, id, pay}`: one validated request (rule 6; confirmed first by the shared card). A board order or
+ship crate gets a new one in its place (a crate stays a crate); a customer's order keeps its customer, time left and
+tier with new goods (never paying less). Prices rise with each change in the same day (economy.md) and reset with the
+day; the new goods follow the season and what can be made (#40, #12). In the Orders window every board order and taken
+order has "Change" with both prices. Test: changed for its price, same place, makeable now, the next costs more,
+kokorozuke works, refused without the money.

@@ -264,6 +264,9 @@ msgstr "神話級のお客"
 msgid "A new level"
 msgstr "新しいレベル"
 
+msgid "A new order instead."
+msgstr "新しい注文に替わりました。"
+
 msgid "A new plot, anywhere on the farm"
 msgstr "新しい畑を農場のどこにでも"
 
@@ -773,6 +776,9 @@ msgstr "魚を%d匹釣る"
 
 msgid "Cats"
 msgstr "猫"
+
+msgid "Change"
+msgstr "交換"
 
 msgid "Chapter"
 msgstr "第"
@@ -2874,6 +2880,9 @@ msgstr "果樹園"
 msgid "Order board"
 msgstr "注文板"
 
+msgid "Order changes"
+msgstr "注文の交換"
+
 msgid "Order filled!"
 msgstr "注文完了！"
 
@@ -3731,6 +3740,9 @@ msgstr "寿司台"
 
 msgid "Sushi stall"
 msgstr "寿司屋台"
+
+msgid "Swap this order for a new one"
+msgstr "この注文を新しいものに替える"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "道を掃きます：市の雰囲気がよくなります。"

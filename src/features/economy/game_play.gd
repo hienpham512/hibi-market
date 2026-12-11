@@ -663,11 +663,36 @@ func _orders_board(w: CatalogWindow) -> void:
 		row.add_child(Icons.amount("coin", str(int(order.coins)), 26.0))
 		if int(order.fox) > 0:
 			row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
+		row.add_child(_change_buttons("orders", String(order.get("id", ""))))  # (polish-02 #46)
 		var b: Button = Icons.round_button("orders", tr("Fill the order"), 46.0, &"primary")
 		b.disabled = not have
 		b.pressed.connect(func() -> void: _fill(order))
 		row.add_child(b)
 		w.row(row)
+
+
+## Polish-02 #46: swap this order for a new one, for coins or for kokorozuke (the price rises with each change today;
+## the confirmation card shows it first).
+func _change_buttons(list: String, id: String) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.add_child(_plain(tr("Change"), 8, Color(UiPanel.TEXT, 0.75)))
+	var pair := HBoxContainer.new()
+	pair.add_theme_constant_override(&"separation", 4)
+	col.add_child(pair)
+	for pay: String in ["coins", "fox"]:
+		var price: int = MarketRules.change_price(game, pay)
+		var b: Button = UiStyle.button(("%s %d" % [CurrencyGlyphs.COIN if pay == "coins" else CurrencyGlyphs.TIP, price]), 9)
+		b.tooltip_text = tr("Swap this order for a new one")
+		b.disabled = (game.coins if pay == "coins" else game.fox) < price
+		var how: String = pay
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"change_order", {"list": list, "id": id, "pay": how})
+			if r.accepted:
+				_sound(&"pop")
+				hud.toast(tr("A new order instead.")))
+		pair.add_child(b)
+	return col
 
 
 func _fill(order: Dictionary) -> void:
@@ -1163,7 +1188,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush"]
+	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
@@ -3852,6 +3877,7 @@ func _taken_row(o: Dictionary) -> Control:
 	row.add_child(Icons.amount("coin", str(int(o.coins)), 26.0))
 	if int(o.fox) > 0:
 		row.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 26.0))
+	row.add_child(_change_buttons("taken", String(o.id)))  # (polish-02 #46)
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
 	b.disabled = not OrderRules.ready_to_deliver(game, o)
 	var id_text := String(o.id)

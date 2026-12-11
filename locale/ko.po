@@ -264,6 +264,9 @@ msgstr "신화급 손님"
 msgid "A new level"
 msgstr "새 레벨"
 
+msgid "A new order instead."
+msgstr "새 주문으로 바뀌었어요."
+
 msgid "A new plot, anywhere on the farm"
 msgstr "새 밭, 농장 어디에나"
 
@@ -773,6 +776,9 @@ msgstr "물고기 %d마리 낚기"
 
 msgid "Cats"
 msgstr "고양이"
+
+msgid "Change"
+msgstr "바꾸기"
 
 msgid "Chapter"
 msgstr "제"
@@ -2874,6 +2880,9 @@ msgstr "과수원"
 msgid "Order board"
 msgstr "주문 게시판"
 
+msgid "Order changes"
+msgstr "주문 교체"
+
 msgid "Order filled!"
 msgstr "주문 완료!"
 
@@ -3731,6 +3740,9 @@ msgstr "초밥대"
 
 msgid "Sushi stall"
 msgstr "초밥 노점"
+
+msgid "Swap this order for a new one"
+msgstr "이 주문을 새 주문으로 바꾸기"
 
 msgid "Sweeps the paths: the market's atmosphere rises."
 msgstr "길을 쓸어요: 시장 분위기가 좋아져요."
