@@ -4783,3 +4783,23 @@ places it with build mode, and Done builds it where it was put.
   overview (polish-01 #44, polish-02 #20).
 - Test `test_skills`. Pictures g3_skills, g3_stats.
 Reading to confirm: one point per Town level; the branches as listed.
+
+## D351 — Polish-03 #30: plot buying like Hibi Town's (11 Dec 2026)
+Hibi Town's Buy Land window (land_window.gd, read only):
+- one "Next plot" row, bought one at a time, each purchase confirmed and each making the next dearer, the next price
+  said in the window and in the note after buying;
+- area rows "x of y plots yours";
+- once the field is all yours, "Place plots": tap free squares for as many as wanted, and Save buys them there.
+Ours now does the same, replacing polish-01 #19–20 and polish-02 #24 where they differed:
+- The Land for sale window shows one card, "Next plot · joins your field" (or the next paddy). It is bought with the
+  confirmation card, and a note gives the price paid and the next one's. Then a card "Your field: 12 of 25 plots
+  yours". Polish-02 #24 had a card for every plot.
+- With the field all bought, "Place plots" (or rice paddies, or a pond from Ponds and more land) opens the farm's
+  build mode with that plot in hand. Each one set down past what the player has goes into the cart at its own price
+  (paddies and ponds a little dearer each); Done pays the cart in one request (`pay_build_cart`, "plot:<kind>"),
+  then `place_extra_plot {owned}` sets each down from it without paying again. The old one-click-one-payment hand is
+  no longer used from here.
+- Farm areas (the meadows) stay as before under Ponds and more land.
+- Test `test_land_like_hibi`.
+Old rules replaced: polish-01 #19 ("buy more one at a time, choose which", now the next in order) and polish-02 #24 (a
+card per plot).

@@ -7305,57 +7305,56 @@ func open_land_sale(paddy: bool, clicked: int = -1) -> void:
 	open_window(w)
 
 
+## Polish-03 #30 (the owner: "plot buying works like Hibi Town"; its Buy Land window): the field's next plot (or paddy),
+## bought one at a time, each confirmed, each making the next dearer (the price and the next one's said); how much of
+## the field is yours; and once it is all yours, "Place plots": build mode with plots in hand, as many as wanted, the
+## cart paid on Done. (Replaces polish-02 #24's every-plot cards.)
 func _land_sale_tab(w: CatalogWindow, paddy: bool) -> void:
 	var steps: Array = MarketRules.PADDY_BLOCKS if paddy else MarketRules.LAND_BLOCKS
 	var bought: int = game.paddy_land if paddy else game.farm_land
 	var farm := places.places.get(&"farm") as FarmBase
+	var total: int = steps.size()
 	if bought < steps.size():
 		var cost: int = int(steps[bought][0])
 		var need: int = int(steps[bought][1])
-		w.note((tr("Each paddy you buy: %s. The next ones cost a little more.") if paddy else tr("Each plot you buy: %s. The next ones cost a little more.")) \
-			% (Money.t("%d銭") % cost if game.level >= need else tr("Level %d") % need))
-		var order: Array = []
-		var lo: int = MarketRules.PADDIES_OPEN if paddy else MarketRules.OPEN_PLOTS
-		var hi: int = lo + steps.size() if paddy else MarketRules.FIELD_PLOTS
-		for k: int in range(lo, hi):
-			if not (game.paddy_bought.has(k) if paddy else game.field_bought.has(k)):
-				order.append(k)
+		var next_cost: int = int(steps[bought + 1][0]) if bought + 1 < steps.size() else 0
+		w.note(tr("Next plot: %s · each plot you buy makes the next one dearer") % (Money.t("%d銭") % cost if game.level >= need else tr("Level %d") % need))
+		var which: int = MarketRules.first_unbought(game, paddy)
 		var tab_paddy: bool = paddy
-		if _sale_first >= 0 and order.has(_sale_first):  # (the one clicked first)
-			order.erase(_sale_first)
-			order.push_front(_sale_first)
-		for k: int in order:
-			var which: int = k
-			var title: String = (tr("Paddy %d") if paddy else tr("Plot %d")) % (k + 1)
-			if k == _sale_first:
-				title = tr("This one") + " · " + title
-			w.card("rice" if paddy else "seed_bag", title, Money.t("%d銭") % cost if game.level >= need else tr("Level %d") % need,
-				game.level >= need and game.coins >= cost, func() -> void:
-					var r: BackendResult = await ask(&"buy_paddy" if tab_paddy else &"buy_land", {"paddy" if tab_paddy else "plot": which})
-					if r.accepted:
-						_sound(&"chime")
-						if farm != null:
-							_refresh_land(farm))
-		return
-	var pr: Vector2i = FarmLandRules.price(game, paddy)
-	w.note(tr("All the field's land is yours. More can be placed anywhere on the farm."))
-	var tab_p: bool = paddy
-	w.card("plus", tr("A new rice paddy, anywhere on the farm") if paddy else tr("A new plot, anywhere on the farm"),
-		("Lv%d" % pr.y) if game.level < pr.y else Money.t("%d銭") % pr.x, game.level >= pr.y and game.coins >= pr.x, func() -> void:
-			close_window()
-			places.switch_to(&"farm")
-			hold("place_plot:%d" % (1 if tab_p else 0))
-			hud.hint(tr("Click free grass to place it · R turns it · right-click to stop")))
+		w.card("rice" if paddy else "seed_bag", tr("Next paddy · joins your paddies") if paddy else tr("Next plot · joins your field"),
+			Money.t("%d銭") % cost if game.level >= need else tr("Level %d") % need, game.level >= need and game.coins >= cost, func() -> void:
+				var r: BackendResult = await ask(&"buy_paddy" if tab_paddy else &"buy_land", {"paddy" if tab_paddy else "plot": which})
+				if r.accepted:
+					_sound(&"chime")
+					hud.toast(Money.t(tr("Plot bought for %d銭! The next one costs %d銭.")) % [cost, next_cost] if next_cost > 0 else Money.t(tr("Plot bought for %d銭!")) % cost)
+					if farm != null:
+						_refresh_land(farm)
+					_refresh_window())
+	var open: int = MarketRules.PADDIES_OPEN if paddy else MarketRules.OPEN_PLOTS  # (the ones a new farm has, counted too)
+	w.card("land", tr("Your paddies") if paddy else tr("Your field"), tr("%d of %d plots yours") % [open + bought, open + total], false, func() -> void: pass,
+		UiPanel.TEXT)
+	if bought >= steps.size():
+		var pr: Vector2i = FarmLandRules.price(game, paddy)
+		w.note(tr("All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."))
+		var tab_p: bool = paddy
+		w.card("plus", tr("Place rice paddies") if paddy else tr("Place plots"), ("Lv%d" % pr.y) if game.level < pr.y else Money.t("%d銭") % pr.x,
+			game.level >= pr.y, func() -> void:
+				close_window()
+				if places.current != &"farm":
+					await places.switch_to(&"farm")
+				build.start()
+				build.start_placing(build.plot_entry("paddy" if tab_p else "plot")))
 
 
 func _land_sale_more(w: CatalogWindow) -> void:
 	var pp: Vector2i = FarmLandRules.price(game, false, "pond")
 	w.card("fish", tr("A pond to fish in"), ("Lv%d" % pp.y) if game.level < pp.y else Money.t("%d銭") % pp.x,
-		game.level >= pp.y and game.coins >= pp.x and FarmLandRules.extra_count(game, false, "pond") < FarmLandRules.MAX_PONDS, func() -> void:
+		game.level >= pp.y and FarmLandRules.extra_count(game, false, "pond") < FarmLandRules.MAX_PONDS, func() -> void:
 			close_window()
-			places.switch_to(&"farm")
-			hold("place_plot:2")
-			hud.hint(tr("Click free grass to place it · R turns it · right-click to stop")))
+			if places.current != &"farm":
+				await places.switch_to(&"farm")
+			build.start()  # (polish-03 #30: placed with build mode, paid on Done)
+			build.start_placing(build.plot_entry("pond")))
 	var farm := places.places.get(&"farm") as FarmBase
 	for area: String in FarmLandRules.AREAS:
 		if game.farm_areas.has(area):

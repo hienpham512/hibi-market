@@ -42,6 +42,9 @@ msgstr "%d von %d eingefügt"
 msgid "%d of %d places used · %d free"
 msgstr "%d von %d Plätzen belegt · %d frei"
 
+msgid "%d of %d plots yours"
+msgstr "%d von %d Feldern gehören dir"
+
 msgid "%d packets"
 msgstr "%d Päckchen"
 
@@ -321,12 +324,6 @@ msgstr "Eine neue Stufe"
 msgid "A new order instead."
 msgstr "Ein neuer Auftrag stattdessen."
 
-msgid "A new plot, anywhere on the farm"
-msgstr "Ein neues Beet, überall auf dem Hof"
-
-msgid "A new rice paddy, anywhere on the farm"
-msgstr "Ein neues Reisfeld, überall auf dem Hof"
-
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "Neue Jahreszeit: %d Aufträge gegen machbare getauscht."
 
@@ -465,8 +462,8 @@ msgstr "Alle Bestellplätze sind voll: liefere zuerst eine."
 msgid "All other stalls"
 msgstr "Alle anderen Stände"
 
-msgid "All the field's land is yours. More can be placed anywhere on the farm."
-msgstr "Das ganze Feld gehört dir. Mehr kannst du überall auf dem Hof platzieren."
+msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
+msgstr "Das ganze Feld gehört dir. Platziere weitere überall auf dem Hof, so viele du willst; Fertig bezahlt sie."
 
 msgid "All the land"
 msgstr "Alles Land"
@@ -1098,9 +1095,6 @@ msgstr "Klicke ein Tier an, um es zu füttern; wenn es bereit ist, klicke erneut
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "Klicke auf blanke Erde: Die Hacke lockert sie.\nKlicke auf gelockerte Erde: Wähle einen Samen zum Pflanzen.\nKlicke auf eine wachsende Pflanze, um die Restzeit zu sehen; auf eine reife, um sie mit der Sichel zu ernten.\nMit Hacke oder Sichel in der Hand fährst du über weitere Beete, um weiterzumachen. Rechtsklick legt sie weg."
 
-msgid "Click free grass to place it · R turns it · right-click to stop"
-msgstr "Auf freies Gras klicken zum Setzen · R dreht · Rechtsklick beendet"
-
 msgid "Click one to take it in hand."
 msgstr "Klicken, um es in die Hand zu nehmen."
 
@@ -1514,12 +1508,6 @@ msgstr "Jede neue Stufe schaltet neue Pflanzen, Läden und Dekorationen frei."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Jedes frisst %s und gibt %s, alle %s."
-
-msgid "Each paddy you buy: %s. The next ones cost a little more."
-msgstr "Jedes Reisfeld: %s. Die nächsten kosten etwas mehr."
-
-msgid "Each plot you buy: %s. The next ones cost a little more."
-msgstr "Jedes Beet: %s. Die nächsten kosten etwas mehr."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Jeder Verkauf dauert hier %s s (Stufe %d). Ein Ausbau oder ein Verkäufer macht ihn schneller; eine lange Schlange in einer belebten Stadt heißt: einen weiteren Stand eröffnen."
@@ -3162,6 +3150,15 @@ msgstr "Nächste Stunde: %s"
 msgid "Next level"
 msgstr "Nächste Stufe"
 
+msgid "Next paddy · joins your paddies"
+msgstr "Nächstes Reisfeld · kommt zu deinen"
+
+msgid "Next plot · joins your field"
+msgstr "Nächstes Feld · kommt zu deinem Acker"
+
+msgid "Next plot: %s · each plot you buy makes the next one dearer"
+msgstr "Nächstes Feld: %s · jedes gekaufte macht das nächste teurer"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Nächste Stufe: %d Plätze, %d%% schneller"
 
@@ -3525,9 +3522,6 @@ msgstr "Im Besitz"
 msgid "Packs the storehouse: more room."
 msgstr "Packt das Lager: mehr Platz."
 
-msgid "Paddy %d"
-msgstr "Reisfeld %d"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Täglich um Mitternacht bezahlt; der Vertrag verlängert sich, bis du entlässt."
 
@@ -3651,6 +3645,12 @@ msgstr "Stelle 3 Dekorationen auf"
 msgid "Place 3 lanterns"
 msgstr "Stelle 3 Laternen auf"
 
+msgid "Place plots"
+msgstr "Felder platzieren"
+
+msgid "Place rice paddies"
+msgstr "Reisfelder platzieren"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Platziere sie: Sie heben die Atmosphäre der Stadt."
 
@@ -3687,8 +3687,11 @@ msgstr "Platzpflaster"
 msgid "Please choose a kinder name"
 msgstr "Bitte wähle einen freundlicheren Namen"
 
-msgid "Plot %d"
-msgstr "Beet %d"
+msgid "Plot bought for %d銭!"
+msgstr "Feld für %d銭 gekauft!"
+
+msgid "Plot bought for %d銭! The next one costs %d銭."
+msgstr "Feld für %d銭 gekauft! Das nächste kostet %d銭."
 
 msgid "Plots"
 msgstr "Beete"
@@ -4896,9 +4899,6 @@ msgstr "Dieses Land gehört dir."
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Dafür brauchst du: %s. Gibt es bei Tama (Werkzeuge). Jedes nutzt sich nach %d Einsätzen ab."
 
-msgid "This one"
-msgstr "Dieses"
-
 msgid "This piece belongs in another room"
 msgstr "Dieses Stück gehört in einen anderen Raum"
 
@@ -5409,6 +5409,9 @@ msgstr "Junger Koch, stolz auf seine Brühe."
 msgid "Your farmhouse"
 msgstr "Dein Bauernhaus"
 
+msgid "Your field"
+msgstr "Dein Acker"
+
 msgid "Your fields"
 msgstr "Deine Felder"
 
@@ -5417,6 +5420,9 @@ msgstr "Deine Großmutter machte die besten Mochi der Stadt. Du hast ihre Hände
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Deine Helfer haben ihn im Schilf gefunden? Mein Glücksköder! Komm mit angeln, Freund."
+
+msgid "Your paddies"
+msgstr "Deine Reisfelder"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "Dein Schild hatte einen Fehler. Ich habe ihn verbessert. Gern geschehen."

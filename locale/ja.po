@@ -42,6 +42,9 @@ msgstr "%d / %d 個を貼り付けました"
 msgid "%d of %d places used · %d free"
 msgstr "%d/%d か所使用中・空き%d"
 
+msgid "%d of %d plots yours"
+msgstr "%d / %d区画が自分の土地"
+
 msgid "%d packets"
 msgstr "%d袋"
 
@@ -321,12 +324,6 @@ msgstr "新しいレベル"
 msgid "A new order instead."
 msgstr "新しい注文に替わりました。"
 
-msgid "A new plot, anywhere on the farm"
-msgstr "新しい畑を農場のどこにでも"
-
-msgid "A new rice paddy, anywhere on the farm"
-msgstr "新しい田んぼを農場のどこにでも"
-
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "新しい季節：注文%d件を今作れるものに替えました。"
 
@@ -465,8 +462,8 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
 
-msgid "All the field's land is yours. More can be placed anywhere on the farm."
-msgstr "畑の土地はすべてあなたのものです。農園のどこにでも追加できます。"
+msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
+msgstr "畑の土地はすべてあなたのもの。農場のどこにでも好きなだけ置けます。完了でまとめて支払います。"
 
 msgid "All the land"
 msgstr "すべての土地"
@@ -1098,9 +1095,6 @@ msgstr "動物をクリックしてえさをあげ、準備ができたらもう
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "何もない土をクリック：くわで耕します。\n耕した土をクリック：植える種を選びます。\n育っている作物をクリックすると残り時間がわかり、実った作物をクリックすると鎌で収穫します。\nくわや鎌を持ったまま他の畑の上を動かすと続けられます。右クリックでしまいます。"
 
-msgid "Click free grass to place it · R turns it · right-click to stop"
-msgstr "空いた草地をクリックして置く・Rで回転・右クリックでやめる"
-
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
 
@@ -1514,12 +1508,6 @@ msgstr "レベルが上がるたびに新しい作物、店、飾りが開きま
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
-
-msgid "Each paddy you buy: %s. The next ones cost a little more."
-msgstr "田んぼ1枚：%s。次はもう少し高くなります。"
-
-msgid "Each plot you buy: %s. The next ones cost a little more."
-msgstr "区画1つ：%s。次はもう少し高くなります。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
@@ -3162,6 +3150,15 @@ msgstr "次の1時間：%s"
 msgid "Next level"
 msgstr "次のレベル"
 
+msgid "Next paddy · joins your paddies"
+msgstr "次の田んぼ · 田んぼにつながる"
+
+msgid "Next plot · joins your field"
+msgstr "次の区画 · 畑につながる"
+
+msgid "Next plot: %s · each plot you buy makes the next one dearer"
+msgstr "次の区画：%s · 買うたびに次が少し高くなります"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
 
@@ -3525,9 +3522,6 @@ msgstr "持ち物"
 msgid "Packs the storehouse: more room."
 msgstr "蔵を詰めて整理：空きが増えます。"
 
-msgid "Paddy %d"
-msgstr "田んぼ %d"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "毎日真夜中に支払い。辞めてもらうまで契約は自動で続きます。"
 
@@ -3651,6 +3645,12 @@ msgstr "飾りを3個置く"
 msgid "Place 3 lanterns"
 msgstr "提灯を3つ置く"
 
+msgid "Place plots"
+msgstr "区画を置く"
+
+msgid "Place rice paddies"
+msgstr "田んぼを置く"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "置きましょう：町の雰囲気が上がります。"
 
@@ -3687,8 +3687,11 @@ msgstr "広場の石畳"
 msgid "Please choose a kinder name"
 msgstr "もう少しやさしい名前にしてください"
 
-msgid "Plot %d"
-msgstr "区画 %d"
+msgid "Plot bought for %d銭!"
+msgstr "%d銭で区画を買いました！"
+
+msgid "Plot bought for %d銭! The next one costs %d銭."
+msgstr "%d銭で区画を買いました！次は%d銭です。"
 
 msgid "Plots"
 msgstr "畑"
@@ -4896,9 +4899,6 @@ msgstr "この土地はあなたのものです。"
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "%sが必要です：タマの店（道具）で買えます。%d回使うと壊れます。"
 
-msgid "This one"
-msgstr "これ"
-
 msgid "This piece belongs in another room"
 msgstr "これは別の部屋に置く物です"
 
@@ -5409,6 +5409,9 @@ msgstr "自慢のだしを誇る若い料理人。"
 msgid "Your farmhouse"
 msgstr "あなたの農家"
 
+msgid "Your field"
+msgstr "あなたの畑"
+
 msgid "Your fields"
 msgstr "あなたの畑"
 
@@ -5417,6 +5420,9 @@ msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あ
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！一緒に釣りに行こう、友よ。"
+
+msgid "Your paddies"
+msgstr "あなたの田んぼ"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "看板に間違いがあったから、直しておきましたよ。どういたしまして。"

@@ -68,12 +68,25 @@ func owned_entries() -> Array:
 		var have: int = _owned(key)
 		if have > 0 or session.in_cart(key) > 0:
 			out.append(_entry_from_tree(tree, have))
+	for kind: String in ["plot", "paddy", "pond"]:  # (polish-03 #30: plots bought to place anywhere)
+		if _owned("plot:" + kind) > 0:
+			out.append(plot_entry(kind))
 	for d: FarmBuildingData in MarketRules.farm_buildings():  # (polish-03 #14: a workshop or pen bought, to place)
 		var key: String = "building:" + String(d.id)
 		var have: int = _owned(key)
 		if have > 0 or session.in_cart(key) > 0:
 			out.append(_entry_from_building(d, have))
 	return out
+
+
+## Polish-03 #30 (Hibi Town's land: "single plots you place anywhere free on your farm; place several, then Save buys
+## them there"): a plot, paddy or pond to place. In hand, each one set down past what the player has goes into the
+## cart at its price (each a little dearer for paddies and ponds); Done pays for them all, then sets them down.
+func plot_entry(kind: String) -> Dictionary:
+	var pr: Vector2i = FarmLandRules.price(game, kind == "paddy", kind)
+	return {"key": "plot:" + kind, "name": tr({"plot": "A new plot", "paddy": "A new rice paddy", "pond": "A pond to fish in"}[kind]),
+		"icon": {"plot": "seed_bag", "paddy": "rice", "pond": "fish"}[kind], "price": pr.x, "unlock": pr.y, "owned": _owned("plot:" + kind),
+		"kind": "plot", "plot_kind": kind, "auto_cart": true}
 
 
 func _entry_from_building(d: FarmBuildingData, have: int) -> Dictionary:
@@ -103,7 +116,7 @@ func _owned(key: String) -> int:
 	var n: int = 0
 	if key.begins_with("sapling:"):
 		n = int(game.saplings.get(key.trim_prefix("sapling:"), 0))
-	elif key.begins_with("building:"):
+	elif key.begins_with("building:") or key.begins_with("plot:"):
 		n = int(game.decor_owned.get(key, 0))
 	else:
 		n = int(game.decor_owned.get(key.trim_prefix("decor:"), 0))
@@ -125,8 +138,12 @@ func shop_sections() -> Array:
 		if game.farm_built.has(String(d.id)) or _owned("building:" + String(d.id)) > 0:
 			continue
 		(pens if d.kind == "pen" else factories).append(_entry_from_building(d, 0))
+	var land: Array = []
+	for kind: String in ["plot", "paddy", "pond"]:
+		if kind == "pond" or FarmLandRules.can_place_more(game, kind == "paddy"):
+			land.append(plot_entry(kind))
 	return [["category_decor", tr("Decorations"), decor], ["sapling", tr("Trees"), trees], ["star", tr("Factories"), factories],
-		["egg", tr("Animal pens"), pens]]
+		["egg", tr("Animal pens"), pens], ["land", tr("Land"), land]]
 
 
 ## Place…: the player's own things, and the Shop button.
@@ -207,7 +224,7 @@ func finish(keep: bool, pay: bool) -> void:
 	else:
 		await session.undo_all()
 		for op: Dictionary in _ops:  # (what was only shown, never placed: gone)
-			if String(op.kind) in ["tree", "building"] and is_instance_valid(op.get("node")):
+			if String(op.kind) in ["tree", "building", "plot"] and is_instance_valid(op.get("node")):
 				(op.node as Node3D).queue_free()
 	session.clear()
 	_ops.clear()
@@ -241,6 +258,13 @@ func _commit(p: PlaceBase) -> void:
 					await (op.undo as Callable).call()
 				elif bool(op.get("lantern", false)):
 					game.record(&"place_lantern")
+			"plot":
+				(op.node as Node3D).queue_free()
+				var rp: BackendResult = await play.ask(&"place_extra_plot", {"x": op.at.x, "z": op.at.z, "r": float(op.yaw), "kind": String(op.plot_kind),
+					"paddy": String(op.plot_kind) == "paddy", "owned": true, "confirmed": true})
+				if rp.accepted and p is FarmBase:
+					play._spawn_extra_plot(p, rp.data.entry)
+					play._land_boards(p)
 			"building":
 				(op.node as Node3D).queue_free()
 				var rb: BackendResult = await play.ask(&"place_farm_building", {"id": String(op.id), "x": op.at.x, "z": op.at.z, "yaw": float(op.yaw)})
@@ -313,6 +337,9 @@ func _model_of(entry: Dictionary) -> Node3D:
 			path = (entry.tree as TreeData).model
 		"building":
 			path = String((entry.building as FarmBuildingData).models[0])
+		"plot":
+			var scene: PackedScene = play._plot_model(play.place(), String(entry.plot_kind) == "paddy", String(entry.plot_kind))
+			return scene.instantiate() as Node3D if scene != null else null
 		_:
 			path = String((entry.entry.levels as Array)[0])
 	var scene := load(path) as PackedScene
@@ -420,7 +447,8 @@ func _process(_delta: float) -> void:
 	at.y = _ground(p, at)
 	node.position = at + Vector3(0, 0.12, 0)
 	node.rotation.y = deg_to_rad(float(held.yaw))
-	var in_stock: bool = held.type != "new" or session.left(String(held.entry.key), _owned(String(held.entry.key))) > 0
+	var in_stock: bool = held.type != "new" or bool(held.entry.get("auto_cart", false)) \
+		or session.left(String(held.entry.key), _owned(String(held.entry.key))) > 0
 	_valid = in_stock and _room(p, at)
 	_show_ring(p, at)
 	_bar.show_x(_screen_top(node))
@@ -448,6 +476,19 @@ func _ground(p: PlaceBase, at: Vector3) -> float:
 func _room(p: PlaceBase, at: Vector3) -> bool:
 	if p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL + 0.3:
 		return false
+	if held.type == "new" and String(held.entry.kind) == "plot":  # (polish-03 #30: the farm's rules for a plot's place)
+		var at2 := Vector2(at.x, at.z)
+		if not FarmLandRules.FARM_RECT.has_point(at2) or FarmLandRules.FIELD_RECT.has_point(at2) or not FarmLandRules.on_farm_land(game, at2):
+			return false
+		for e: Variant in game.extra_plots:
+			if Vector2(float(e.x), float(e.z)).distance_to(at2) < FarmLandRules.MIN_GAP:
+				return false
+		for op: Dictionary in _ops:
+			if bool(op.alive) and String(op.kind) == "plot" and Vector2(op.at.x, op.at.z).distance_to(at2) < FarmLandRules.MIN_GAP:
+				return false
+		var pnode: Node3D = held.node
+		pnode.remove_meta(&"foot_key")
+		return Overlap.has_room(p, Overlap.footprint(pnode), [pnode])
 	if held.type == "new" and String(held.entry.kind) == "sapling":
 		if play.free_ground(p, at) != &"" or not play.free_tree_at(at).is_empty():
 			return false
@@ -536,6 +577,12 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 	var key: String = String(entry.key)
 	var node: Node3D = held.node
 	var yaw: float = float(held.yaw)
+	if bool(entry.get("auto_cart", false)) and session.left(key, _owned(key)) <= 0:  # (polish-03 #30: bought as it is set down)
+		var kind: String = String(entry.plot_kind)
+		var spec: Array = {"plot": FarmLandRules.EXTRA_FIELD, "paddy": FarmLandRules.EXTRA_PADDY, "pond": FarmLandRules.EXTRA_POND}[kind]
+		session.add_to_cart(key, String(entry.name), String(entry.icon), int(entry.price), 1)
+		var q: int = session.in_cart(key)
+		session.cart[key].price = int(entry.price) + int(spec[1]) * (q - 1) / 2  # (the average: the total is each one's own price)
 	var cart: bool = session.take(key, _owned(key))
 	var op: Dictionary = {"kind": "new", "key": key, "alive": true, "cart": cart}
 	node.position = at
@@ -579,6 +626,20 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 		"building":  # (polish-03 #14: built on Done, where it stands)
 			op.kind = "building"
 			op["id"] = String((entry.building as FarmBuildingData).id)
+			op["at"] = at
+			op["yaw"] = yaw
+			op["node"] = node
+			op["undo"] = func() -> void:
+				node.visible = false
+				op.alive = false
+				session.give_back(key)
+			op["redo"] = func() -> void:
+				node.visible = true
+				op.alive = true
+				session.take(key, _owned(key))
+		"plot":
+			op.kind = "plot"
+			op["plot_kind"] = String(entry.plot_kind)
 			op["at"] = at
 			op["yaw"] = yaw
 			op["node"] = node

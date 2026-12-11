@@ -58,6 +58,13 @@ func price_of(key: String) -> Vector2i:
 	if key.begins_with("furniture:"):
 		var piece: String = key.trim_prefix("furniture:")
 		return Vector2i(int(HouseRules.FURNITURE[piece][1]), 1) if HouseRules.FURNITURE.has(piece) else Vector2i(-1, 0)
+	if key.begins_with("plot:"):  # (polish-03 #30: a plot, paddy or pond to place anywhere on the farm)
+		var kind: String = key.trim_prefix("plot:")
+		if not kind in ["plot", "paddy", "pond"]:
+			return Vector2i(-1, 0)
+		if kind != "pond" and not FarmLandRules.can_place_more(game, kind == "paddy"):
+			return Vector2i(-1, 0)
+		return FarmLandRules.price(game, kind == "paddy", kind)
 	if key.begins_with("building:"):  # (polish-03 #14: a farm workshop or pen, one of each)
 		var b: FarmBuildingData = MarketRules.farm_building(key.trim_prefix("building:"))
 		if b == null or game.farm_built.has(String(b.id)) or int(game.decor_owned.get(key, 0)) > 0:
@@ -67,7 +74,7 @@ func price_of(key: String) -> Vector2i:
 
 
 func _grant(key: String, qty: int) -> void:
-	if key.begins_with("decor:") or key.begins_with("stall:") or key.begins_with("building:"):
+	if key.begins_with("decor:") or key.begins_with("stall:") or key.begins_with("building:") or key.begins_with("plot:"):
 		var k: String = key.trim_prefix("decor:")
 		game.decor_owned[k] = int(game.decor_owned.get(k, 0)) + qty
 	elif key.begins_with("sapling:"):
@@ -99,6 +106,13 @@ func _pay_build_cart(r: BackendRequest) -> BackendResult:
 			return _no(&"bad_request")
 		if price.y > game.level:
 			return _no(&"locked")
+		if key.begins_with("plot:"):  # (each one dearer than the last, as if bought one by one)
+			var kind: String = key.trim_prefix("plot:")
+			var spec: Array = {"plot": FarmLandRules.EXTRA_FIELD, "paddy": FarmLandRules.EXTRA_PADDY, "pond": FarmLandRules.EXTRA_POND}[kind]
+			for k: int in qty:
+				total += price.x + int(spec[1]) * k
+			lines.append([key, qty])
+			continue
 		total += price.x * qty
 		lines.append([key, qty])
 	if game.coins < total:

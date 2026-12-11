@@ -42,6 +42,9 @@ msgstr "Вставлено %d из %d"
 msgid "%d of %d places used · %d free"
 msgstr "Занято мест: %d из %d · свободно %d"
 
+msgid "%d of %d plots yours"
+msgstr "Ваших участков: %d из %d"
+
 msgid "%d packets"
 msgstr "%d пакетов"
 
@@ -321,12 +324,6 @@ msgstr "Новый уровень"
 msgid "A new order instead."
 msgstr "Вместо него новый заказ."
 
-msgid "A new plot, anywhere on the farm"
-msgstr "Новая грядка в любом месте фермы"
-
-msgid "A new rice paddy, anywhere on the farm"
-msgstr "Новое рисовое поле в любом месте фермы"
-
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "Новый сезон: %d заказов заменены на выполнимые сейчас."
 
@@ -465,8 +462,8 @@ msgstr "Все места для заказов заняты: сначала в�
 msgid "All other stalls"
 msgstr "Все остальные лавки"
 
-msgid "All the field's land is yours. More can be placed anywhere on the farm."
-msgstr "Вся земля поля ваша. Ещё можно поставить где угодно на ферме."
+msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
+msgstr "Всё поле ваше. Ставьте ещё где угодно на ферме, сколько хотите; «Готово» оплатит всё."
 
 msgid "All the land"
 msgstr "Вся земля"
@@ -1098,9 +1095,6 @@ msgstr "Нажмите на животное, чтобы покормить ег
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "Нажмите на голую землю — мотыга её вскопает.\nНажмите на вскопанную землю — выберите семена для посадки.\nНажмите на растущий урожай, чтобы узнать, сколько осталось; на спелый — чтобы собрать его серпом.\nС мотыгой или серпом в руке проведите над другими грядками, чтобы продолжить. Правый щелчок убирает инструмент."
 
-msgid "Click free grass to place it · R turns it · right-click to stop"
-msgstr "Нажмите на свободную траву, чтобы поставить · R — повернуть · правый клик — стоп"
-
 msgid "Click one to take it in hand."
 msgstr "Нажмите, чтобы взять в руку."
 
@@ -1514,12 +1508,6 @@ msgstr "Каждый новый уровень открывает новые к�
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Каждый ест %s и даёт %s каждые %s."
-
-msgid "Each paddy you buy: %s. The next ones cost a little more."
-msgstr "Каждое поле: %s. Следующие чуть дороже."
-
-msgid "Each plot you buy: %s. The next ones cost a little more."
-msgstr "Каждая грядка: %s. Следующие чуть дороже."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
@@ -3162,6 +3150,15 @@ msgstr "Следующий час: %s"
 msgid "Next level"
 msgstr "Следующий уровень"
 
+msgid "Next paddy · joins your paddies"
+msgstr "Следующее рисовое поле · к вашим"
+
+msgid "Next plot · joins your field"
+msgstr "Следующий участок · к вашему полю"
+
+msgid "Next plot: %s · each plot you buy makes the next one dearer"
+msgstr "Следующий участок: %s · каждый купленный дорожает следующий"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -3525,9 +3522,6 @@ msgstr "Есть"
 msgid "Packs the storehouse: more room."
 msgstr "Укладывает склад: больше места."
 
-msgid "Paddy %d"
-msgstr "Рисовое поле %d"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "Оплата каждый день в полночь; контракт продлевается сам, пока вы не отпустите."
 
@@ -3651,6 +3645,12 @@ msgstr "Поставьте 3 украшения"
 msgid "Place 3 lanterns"
 msgstr "Поставьте 3 фонаря"
 
+msgid "Place plots"
+msgstr "Поставить участки"
+
+msgid "Place rice paddies"
+msgstr "Поставить рисовые поля"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Ставьте их: они поднимают атмосферу города."
 
@@ -3687,8 +3687,11 @@ msgstr "Мощение площади"
 msgid "Please choose a kinder name"
 msgstr "Пожалуйста, выберите имя добрее"
 
-msgid "Plot %d"
-msgstr "Грядка %d"
+msgid "Plot bought for %d銭!"
+msgstr "Участок куплен за %d銭!"
+
+msgid "Plot bought for %d銭! The next one costs %d銭."
+msgstr "Участок куплен за %d銭! Следующий стоит %d銭."
 
 msgid "Plots"
 msgstr "Грядки"
@@ -4896,9 +4899,6 @@ msgstr "Эта земля ваша."
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Нужно: %s. Купите в лавке Тамы (Инструменты). Каждый изнашивается после %d применений."
 
-msgid "This one"
-msgstr "Этот"
-
 msgid "This piece belongs in another room"
 msgstr "Этому предмету место в другой комнате"
 
@@ -5409,6 +5409,9 @@ msgstr "Молодой повар, гордится своим бульоном.
 msgid "Your farmhouse"
 msgstr "Ваш дом"
 
+msgid "Your field"
+msgstr "Ваше поле"
+
 msgid "Your fields"
 msgstr "Ваши поля"
 
@@ -5417,6 +5420,9 @@ msgstr "Ваша бабушка делала лучшие моти в город
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Ваши помощники нашли её в камышах? Моя счастливая блесна! Пойдём рыбачить, друг."
+
+msgid "Your paddies"
+msgstr "Ваши рисовые поля"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "На вашей вывеске была ошибка. Я исправила. Не за что."

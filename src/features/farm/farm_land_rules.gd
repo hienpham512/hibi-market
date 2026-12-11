@@ -102,7 +102,13 @@ func _place_extra_plot(r: BackendRequest) -> BackendResult:
 	var cost: Vector2i = price(game, paddy, kind)
 	if game.level < cost.y:
 		return _no(&"locked")
-	if game.coins < cost.x:
+	var credit: String = "plot:" + kind  # (polish-03 #30: plots bought in build mode's cart, set down on Done)
+	if bool(r.payload.get("owned", false)) and int(game.decor_owned.get(credit, 0)) > 0:
+		game.decor_owned[credit] = int(game.decor_owned[credit]) - 1
+		if int(game.decor_owned[credit]) <= 0:
+			game.decor_owned.erase(credit)
+		cost.x = 0
+	elif game.coins < cost.x:
 		return _no(&"not_enough_coins")
 	game.coins -= cost.x
 	game.spend("land", cost.x)

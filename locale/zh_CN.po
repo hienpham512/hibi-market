@@ -42,6 +42,9 @@ msgstr "已粘贴 %d / %d 个"
 msgid "%d of %d places used · %d free"
 msgstr "已用 %d/%d 个位置 · 空余 %d"
 
+msgid "%d of %d plots yours"
+msgstr "%d / %d 块地属于你"
+
 msgid "%d packets"
 msgstr "%d 包"
 
@@ -321,12 +324,6 @@ msgstr "新的等级"
 msgid "A new order instead."
 msgstr "换成了新订单。"
 
-msgid "A new plot, anywhere on the farm"
-msgstr "新田地，可放在农场任意处"
-
-msgid "A new rice paddy, anywhere on the farm"
-msgstr "新稻田，可放在农场任意处"
-
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "新季节：%d 个订单已换成现在能做的。"
 
@@ -465,8 +462,8 @@ msgstr "订单栏已满：先交付一个吧。"
 msgid "All other stalls"
 msgstr "其他所有摊位"
 
-msgid "All the field's land is yours. More can be placed anywhere on the farm."
-msgstr "田地已全部归你。还可以在农场任意处再放置。"
+msgid "All the field's land is yours. More can be placed anywhere on the farm: place as many as you like, Done pays for them."
+msgstr "田地已全部归你。可在农场任意处摆放更多：想放多少都行，按“完成”一起付款。"
 
 msgid "All the land"
 msgstr "所有土地"
@@ -1098,9 +1095,6 @@ msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或�
 msgid "Click bare soil: the hoe tills it.\nClick tilled soil: choose a seed to plant.\nClick a growing crop to see how long it has left; click a ripe one to harvest with the sickle.\nWith the hoe or sickle in hand, move over more plots to keep going. Right-click puts it away."
 msgstr "点击空地：用锄头翻土。\n点击翻好的土：选择要种的种子。\n点击生长中的作物查看剩余时间；点击成熟的作物用镰刀收获。\n手持锄头或镰刀时，在其他地块上移动即可继续。右键收起。"
 
-msgid "Click free grass to place it · R turns it · right-click to stop"
-msgstr "点击空草地放置 · R旋转 · 右键停止"
-
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
 
@@ -1514,12 +1508,6 @@ msgstr "每升一级都会解锁新作物、商店和装饰。"
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "每只吃%s，产出%s（每%s一次）。"
-
-msgid "Each paddy you buy: %s. The next ones cost a little more."
-msgstr "每块稻田：%s。之后的会稍贵一些。"
-
-msgid "Each plot you buy: %s. The next ones cost a little more."
-msgstr "每块地：%s。之后的会稍贵一些。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
@@ -3162,6 +3150,15 @@ msgstr "下一小时：%s"
 msgid "Next level"
 msgstr "下一级"
 
+msgid "Next paddy · joins your paddies"
+msgstr "下一块水田 · 并入你的水田"
+
+msgid "Next plot · joins your field"
+msgstr "下一块地 · 并入你的田地"
+
+msgid "Next plot: %s · each plot you buy makes the next one dearer"
+msgstr "下一块：%s · 每买一块，下一块更贵"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
 
@@ -3525,9 +3522,6 @@ msgstr "已拥有"
 msgid "Packs the storehouse: more room."
 msgstr "整理仓库：空间更多。"
 
-msgid "Paddy %d"
-msgstr "稻田 %d"
-
 msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
 msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
 
@@ -3651,6 +3645,12 @@ msgstr "放置 3 个装饰"
 msgid "Place 3 lanterns"
 msgstr "放置 3 盏灯笼"
 
+msgid "Place plots"
+msgstr "摆放田块"
+
+msgid "Place rice paddies"
+msgstr "摆放水田"
+
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
 
@@ -3687,8 +3687,11 @@ msgstr "广场铺石"
 msgid "Please choose a kinder name"
 msgstr "请换个更友善的名字"
 
-msgid "Plot %d"
-msgstr "地块 %d"
+msgid "Plot bought for %d銭!"
+msgstr "以%d銭买下田块！"
+
+msgid "Plot bought for %d銭! The next one costs %d銭."
+msgstr "以%d銭买下田块！下一块%d銭。"
 
 msgid "Plots"
 msgstr "地块"
@@ -4896,9 +4899,6 @@ msgstr "这块地是你的。"
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
 
-msgid "This one"
-msgstr "这块"
-
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
 
@@ -5409,6 +5409,9 @@ msgstr "为自己的高汤自豪的年轻厨师。"
 msgid "Your farmhouse"
 msgstr "你的农舍"
 
+msgid "Your field"
+msgstr "你的田地"
+
 msgid "Your fields"
 msgstr "你的田地"
 
@@ -5417,6 +5420,9 @@ msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
+
+msgid "Your paddies"
+msgstr "你的水田"
 
 msgid "Your sign had a mistake. I fixed it for you. You're welcome."
 msgstr "你的招牌有个错字，我帮你改好了。不客气。"
