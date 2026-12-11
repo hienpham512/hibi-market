@@ -6,7 +6,7 @@
 script = ExtResource("1_g")
 id = &"c3_residents"
 order = 7
-text = "Welcome 2 new residents"
+text = "Welcome your first 2 residents"
 kind = &"resident"
 target = 2
 coins = 60

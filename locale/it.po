@@ -600,11 +600,8 @@ msgstr "Costruisci"
 msgid "Build (G)"
 msgstr "Costruisci (G)"
 
-msgid "Build 3 attractions"
-msgstr "Costruisci 3 attrazioni"
-
-msgid "Build a home"
-msgstr "Costruisci una casa"
+msgid "Build 3 attractions in all"
+msgstr "Costruisci 3 attrazioni in tutto"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Prima costruisci una bancarella: i clienti comprano da bancarelle, negozi e ristoranti."
@@ -624,14 +621,17 @@ msgstr "Modalità costruzione: clicca su qualcosa per spostarlo · G per finire"
 msgid "Build the %s"
 msgstr "Costruisci: %s"
 
-msgid "Build the chicken coop"
-msgstr "Costruisci il pollaio"
+msgid "Build your first chicken coop"
+msgstr "Costruisci il tuo primo pollaio"
 
-msgid "Build the sweets store"
-msgstr "Costruire la pasticceria"
+msgid "Build your first home"
+msgstr "Costruisci la tua prima casa"
 
-msgid "Build the tea house"
-msgstr "Costruisci la casa da tè"
+msgid "Build your first sweets store"
+msgstr "Costruisci il tuo primo negozio di dolci"
+
+msgid "Build your first tea house"
+msgstr "Costruisci la tua prima casa da tè"
 
 msgid "Buildings"
 msgstr "Edifici"
@@ -3627,8 +3627,8 @@ msgstr "Il raccolto va nel magazzino."
 msgid "The homes are full: build another home."
 msgstr "Le case sono piene: costruiscine un'altra."
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "La cucina profuma di nuovo di mochi! Portali al mercato: Okane-san ti aspetta."
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "La cucina profuma di nuovo di mochi! Portalo al mercato: Okane-san ti aspetta."
 
 msgid "The lake"
 msgstr "Il lago"
@@ -4035,11 +4035,11 @@ msgstr "Gibbosa crescente"
 msgid "Weather: %s"
 msgstr "Meteo: %s"
 
-msgid "Welcome 2 new residents"
-msgstr "Accogli 2 nuovi abitanti"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Benvenuto alla fattoria della nonna! Prima coltiva qualcosa: pianta il daikon in un campo, poi raccoglilo. (Oggi cresce in pochi secondi.)"
+
+msgid "Welcome your first 2 residents"
+msgstr "Accogli i tuoi primi 2 abitanti"
 
 msgid "Well-loved"
 msgstr "amato"

@@ -600,11 +600,8 @@ msgstr "建てる"
 msgid "Build (G)"
 msgstr "建築 (G)"
 
-msgid "Build 3 attractions"
-msgstr "名物を3つ建てる"
-
-msgid "Build a home"
-msgstr "家を建てる"
+msgid "Build 3 attractions in all"
+msgstr "名所を合計3つ建てる"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "まず屋台を建てましょう。お客さんは屋台・お店・食堂で買い物をします。"
@@ -624,14 +621,17 @@ msgstr "建築モード：動かす物をクリック · Gで終了"
 msgid "Build the %s"
 msgstr "%sを建てる"
 
-msgid "Build the chicken coop"
-msgstr "鶏小屋を建てる"
+msgid "Build your first chicken coop"
+msgstr "最初の鶏小屋を建てる"
 
-msgid "Build the sweets store"
-msgstr "お菓子屋を建てる"
+msgid "Build your first home"
+msgstr "最初の家を建てる"
 
-msgid "Build the tea house"
-msgstr "茶屋を建てる"
+msgid "Build your first sweets store"
+msgstr "最初の和菓子屋を建てる"
+
+msgid "Build your first tea house"
+msgstr "最初の茶屋を建てる"
 
 msgid "Buildings"
 msgstr "建物"
@@ -3627,8 +3627,8 @@ msgstr "収穫は蔵に入ります。"
 msgid "The homes are full: build another home."
 msgstr "家がいっぱいです。もう一軒建てましょう。"
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "台所にまたお餅の香り！市へ持っていって。お金さんが待ってるよ。"
 
 msgid "The lake"
 msgstr "湖"
@@ -4035,11 +4035,11 @@ msgstr "十三夜"
 msgid "Weather: %s"
 msgstr "天気：%s"
 
-msgid "Welcome 2 new residents"
-msgstr "新しい住民を2人迎える"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "おばあちゃんの畑へようこそ！まずは育ててみましょう。畑に大根を植えて、収穫します（今日は数秒で育ちます）。"
+
+msgid "Welcome your first 2 residents"
+msgstr "最初の住人を2人迎える"
 
 msgid "Well-loved"
 msgstr "愛される"

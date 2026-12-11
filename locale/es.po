@@ -600,11 +600,8 @@ msgstr "Construir"
 msgid "Build (G)"
 msgstr "Construir (G)"
 
-msgid "Build 3 attractions"
-msgstr "Construye 3 atracciones"
-
-msgid "Build a home"
-msgstr "Construye una casa"
+msgid "Build 3 attractions in all"
+msgstr "Construye 3 atracciones en total"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Primero construye un puesto: los clientes compran en puestos, tiendas y restaurantes."
@@ -624,14 +621,17 @@ msgstr "Modo construcción: haz clic en algo para moverlo · G para terminar"
 msgid "Build the %s"
 msgstr "Construir: %s"
 
-msgid "Build the chicken coop"
-msgstr "Construye el gallinero"
+msgid "Build your first chicken coop"
+msgstr "Construye tu primer gallinero"
 
-msgid "Build the sweets store"
-msgstr "Construir la tienda de dulces"
+msgid "Build your first home"
+msgstr "Construye tu primera casa"
 
-msgid "Build the tea house"
-msgstr "Construye la casa de té"
+msgid "Build your first sweets store"
+msgstr "Construye tu primera tienda de dulces"
+
+msgid "Build your first tea house"
+msgstr "Construye tu primera casa de té"
 
 msgid "Buildings"
 msgstr "Edificios"
@@ -3627,7 +3627,7 @@ msgstr "La cosecha va a tu almacén."
 msgid "The homes are full: build another home."
 msgstr "Las casas están llenas: construye otra."
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
 msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado: Okane-san te espera."
 
 msgid "The lake"
@@ -4035,11 +4035,11 @@ msgstr "Gibosa creciente"
 msgid "Weather: %s"
 msgstr "Tiempo: %s"
 
-msgid "Welcome 2 new residents"
-msgstr "Recibe a 2 nuevos vecinos"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "¡Bienvenido a la granja de la abuela! Primero, cultiva algo: planta daikon en un campo y coséchalo. (Hoy crece en segundos.)"
+
+msgid "Welcome your first 2 residents"
+msgstr "Da la bienvenida a tus 2 primeros vecinos"
 
 msgid "Well-loved"
 msgstr "querido"

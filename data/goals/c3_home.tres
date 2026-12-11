@@ -6,7 +6,7 @@
 script = ExtResource("1_g")
 id = &"c3_home"
 order = 6
-text = "Build a home"
+text = "Build your first home"
 kind = &"build_home"
 target = 1
 coins = 50

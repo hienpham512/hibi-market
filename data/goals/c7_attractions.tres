@@ -6,7 +6,7 @@
 script = ExtResource("1_g")
 id = &"c7_attractions"
 order = 18
-text = "Build 3 attractions"
+text = "Build 3 attractions in all"
 kind = &"build_attraction"
 target = 3
 coins = 200

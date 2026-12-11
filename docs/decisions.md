@@ -3778,3 +3778,10 @@ The owner (11 Dec, with a picture of the farm tool bar: "this needs to be remove
 - **Water under the bridges** (the owner: "the water needs to keep connecting under the bridge"): D218's banks at a
   bridge's ends eased into the land 3.2 m all round, so on a narrow river the two ends met under the deck and filled
   it with grass. A bank now rises only on the land side of the deck's end (`WorldTerrain.height`).
+
+## D264 — Goals count what was done before them (11 Dec 2026)
+The owner: "the task is build a home then welcome 2 citizens, but when a home was already built, citizens moving in
+don't count"; "build a tea house should be clear: build the first X or one more X, the player can build it before the
+task". Build goals and the residents goal now count everything ever done of their kind (`GameState.lifetime`, and the
+residents living in town), not only what happens while their chapter is open. Their texts say so: "Build your first
+home / sweets store / tea house / chicken coop", "Welcome your first 2 residents", "Build 3 attractions in all".

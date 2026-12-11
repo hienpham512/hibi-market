@@ -600,11 +600,8 @@ msgstr "建造"
 msgid "Build (G)"
 msgstr "建造 (G)"
 
-msgid "Build 3 attractions"
-msgstr "建造 3 个游乐摊"
-
-msgid "Build a home"
-msgstr "建一座房子"
+msgid "Build 3 attractions in all"
+msgstr "共建造3处景点"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
@@ -624,14 +621,17 @@ msgstr "建造模式：点击物件来移动 · 按 G 结束"
 msgid "Build the %s"
 msgstr "建造%s"
 
-msgid "Build the chicken coop"
-msgstr "建造鸡舍"
+msgid "Build your first chicken coop"
+msgstr "建造你的第一座鸡舍"
 
-msgid "Build the sweets store"
-msgstr "建造甜品店"
+msgid "Build your first home"
+msgstr "建造你的第一座住宅"
 
-msgid "Build the tea house"
-msgstr "建造茶屋"
+msgid "Build your first sweets store"
+msgstr "建造你的第一家甜品店"
+
+msgid "Build your first tea house"
+msgstr "建造你的第一家茶屋"
 
 msgid "Buildings"
 msgstr "建筑"
@@ -3627,8 +3627,8 @@ msgstr "收获会放进仓库。"
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "厨房里又飘出年糕的香味了！拿去集市吧，阿金小姐在等着呢。"
 
 msgid "The lake"
 msgstr "湖"
@@ -4035,11 +4035,11 @@ msgstr "盈凸月"
 msgid "Weather: %s"
 msgstr "天气：%s"
 
-msgid "Welcome 2 new residents"
-msgstr "迎来 2 位新居民"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "欢迎来到奶奶的农场！先种点东西：在田里种萝卜，然后收获。（今天几秒就长好。）"
+
+msgid "Welcome your first 2 residents"
+msgstr "迎来你的前2位居民"
 
 msgid "Well-loved"
 msgstr "深受喜爱的"

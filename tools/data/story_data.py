@@ -28,22 +28,22 @@ CHAPTERS = [
         "s01_okane|And that empty lot beside me, where the sweets store was... someone should build it again.",
     ], [
         ("c2_sell", "Sell 5 goods to customers", "sell", 5, 40, 0, 10, False),
-        ("c2_sweets", "Build the sweets store", "build_sweets_store", 1, 60, 0, 15, False),
+        ("c2_sweets", "Build your first sweets store", "build_sweets_store", 1, 60, 0, 15, False),
         ("c2_stock", "Have 5 goods on the shelves", "stock", 5, 30, 0, 8, False),
     ], ["s02_momo|A sweets store again! I'm Momo. I'll keep its shelves full of your treats."]),
     ("Neighbours", [
         "x01_kuroda|Shops need customers, and customers need homes.",
         "x01_kuroda|Build houses wherever you like. People will come back to live by the lake.",
     ], [
-        ("c3_home", "Build a home", "build_home", 1, 50, 0, 12, False),
-        ("c3_residents", "Welcome 2 new residents", "resident", 2, 60, 0, 15, False),
+        ("c3_home", "Build your first home", "build_home", 1, 50, 0, 12, False),
+        ("c3_residents", "Welcome your first 2 residents", "resident", 2, 60, 0, 15, False),
         ("c3_decor", "Place 3 decorations", "place_decor", 3, 40, 0, 10, False),
     ], ["x01_kuroda|Listen: children laughing on the river street. It has been a long time."]),
     ("The tea house", [
         "s03_shizu|I am Shizu. My family served tea by this lake for generations.",
         "s03_shizu|Grow tea leaves and roast them at the farm, and I will open the tea house again.",
     ], [
-        ("c4_tea_house", "Build the tea house", "build_tea_store", 1, 80, 2, 15, False),
+        ("c4_tea_house", "Build your first tea house", "build_tea_store", 1, 80, 2, 15, False),
         ("c4_green_tea", "Make green tea", "make_green_tea", 2, 60, 0, 12, False),
         ("c4_sell", "Sell 25 goods", "sell", 25, 100, 3, 20, False),
     ], ["s03_shizu|Grandpa Genzo came this morning for his cup. He says it tastes like the old days."]),
@@ -61,14 +61,14 @@ CHAPTERS = [
         "x03_kinzo|Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port.",
     ], [
         ("c6_orders", "Fill 2 merchant boat orders", "order", 2, 120, 5, 20, False),
-        ("c6_coop", "Build the chicken coop", "build_chicken_coop", 1, 100, 3, 20, False),
+        ("c6_coop", "Build your first chicken coop", "build_chicken_coop", 1, 100, 3, 20, False),
         ("c6_level", "Reach market level 4", "level", 4, 200, 8, 0, True),
     ], ["x03_kinzo|Fine goods, fine people. I'll be back every week!"]),
     ("The temple bell", [
         "c13_akane|I'm Akane, from the hill shrine. The town feels alive again.",
         "c13_akane|Bring life to every corner: stalls, games, music. The spirits love a lively street.",
     ], [
-        ("c7_attractions", "Build 3 attractions", "build_attraction", 3, 200, 8, 25, False),
+        ("c7_attractions", "Build 3 attractions in all", "build_attraction", 3, 200, 8, 25, False),
         ("c7_residents", "Have 8 residents", "residents", 8, 200, 8, 25, True),
         ("c7_upgrade", "Upgrade 5 times", "upgrade", 5, 200, 8, 25, False),
     ], ["c13_akane|Did you hear? The temple bell rang by itself last night. The spirits are pleased."]),

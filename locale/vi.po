@@ -600,11 +600,8 @@ msgstr "Xây"
 msgid "Build (G)"
 msgstr "Xây dựng (G)"
 
-msgid "Build 3 attractions"
-msgstr "Xây 3 điểm vui chơi"
-
-msgid "Build a home"
-msgstr "Xây một ngôi nhà"
+msgid "Build 3 attractions in all"
+msgstr "Xây tổng cộng 3 điểm tham quan"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Hãy dựng một quầy trước: khách mua ở quầy, cửa hàng và quán ăn."
@@ -624,14 +621,17 @@ msgstr "Chế độ xây dựng: bấm vào vật để di chuyển · G để x
 msgid "Build the %s"
 msgstr "Xây %s"
 
-msgid "Build the chicken coop"
-msgstr "Xây chuồng gà"
+msgid "Build your first chicken coop"
+msgstr "Xây chuồng gà đầu tiên"
 
-msgid "Build the sweets store"
-msgstr "Xây tiệm bánh kẹo"
+msgid "Build your first home"
+msgstr "Xây ngôi nhà đầu tiên"
 
-msgid "Build the tea house"
-msgstr "Xây quán trà"
+msgid "Build your first sweets store"
+msgstr "Xây cửa hàng bánh kẹo đầu tiên"
+
+msgid "Build your first tea house"
+msgstr "Xây quán trà đầu tiên"
 
 msgid "Buildings"
 msgstr "Công trình"
@@ -3627,8 +3627,8 @@ msgstr "Thu hoạch sẽ vào kho."
 msgid "The homes are full: build another home."
 msgstr "Nhà đã đầy: hãy xây thêm nhà."
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "Bếp lại thơm mùi bánh mochi rồi! Mang ra chợ đi: cô Okane đang đợi đấy."
 
 msgid "The lake"
 msgstr "Hồ"
@@ -4035,11 +4035,11 @@ msgstr "Trăng khuyết đầu tháng"
 msgid "Weather: %s"
 msgstr "Thời tiết: %s"
 
-msgid "Welcome 2 new residents"
-msgstr "Đón 2 cư dân mới"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Chào mừng đến nông trại của bà! Trước hết hãy trồng: gieo củ cải trên ruộng rồi thu hoạch. (Hôm nay chỉ mất vài giây.)"
+
+msgid "Welcome your first 2 residents"
+msgstr "Chào đón 2 cư dân đầu tiên"
 
 msgid "Well-loved"
 msgstr "được yêu mến"

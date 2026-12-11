@@ -600,11 +600,8 @@ msgstr "Construire"
 msgid "Build (G)"
 msgstr "Construire (G)"
 
-msgid "Build 3 attractions"
-msgstr "Construire 3 attractions"
-
-msgid "Build a home"
-msgstr "Construire une maison"
+msgid "Build 3 attractions in all"
+msgstr "Construisez 3 attractions en tout"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "Construisez d'abord une échoppe : les clients achètent aux échoppes, boutiques et restaurants."
@@ -624,14 +621,17 @@ msgstr "Mode construction : cliquez sur un objet pour le déplacer · G pour fin
 msgid "Build the %s"
 msgstr "Construire : %s"
 
-msgid "Build the chicken coop"
-msgstr "Construire le poulailler"
+msgid "Build your first chicken coop"
+msgstr "Construisez votre premier poulailler"
 
-msgid "Build the sweets store"
-msgstr "Construire la confiserie"
+msgid "Build your first home"
+msgstr "Construisez votre première maison"
 
-msgid "Build the tea house"
-msgstr "Construire la maison de thé"
+msgid "Build your first sweets store"
+msgstr "Construisez votre première confiserie"
+
+msgid "Build your first tea house"
+msgstr "Construisez votre premier salon de thé"
 
 msgid "Buildings"
 msgstr "Bâtiments"
@@ -3627,8 +3627,8 @@ msgstr "La récolte va dans votre entrepôt."
 msgid "The homes are full: build another home."
 msgstr "Les maisons sont pleines : construisez-en une autre."
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "La cuisine sent à nouveau le mochi ! Portez-le au marché : Okane-san vous attend."
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "La cuisine sent de nouveau le mochi ! Apportez-le au marché : Okane-san vous attend."
 
 msgid "The lake"
 msgstr "Le lac"
@@ -4035,11 +4035,11 @@ msgstr "Gibbeuse croissante"
 msgid "Weather: %s"
 msgstr "Météo : %s"
 
-msgid "Welcome 2 new residents"
-msgstr "Accueillir 2 nouveaux habitants"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "Bienvenue à la ferme de grand-mère ! D'abord, faites pousser quelque chose : plantez des daikons dans un champ, puis récoltez-les. (Aujourd'hui, ils poussent en quelques secondes.)"
+
+msgid "Welcome your first 2 residents"
+msgstr "Accueillez vos 2 premiers habitants"
 
 msgid "Well-loved"
 msgstr "bien-aimé"

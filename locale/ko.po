@@ -600,11 +600,8 @@ msgstr "건설"
 msgid "Build (G)"
 msgstr "건설 (G)"
 
-msgid "Build 3 attractions"
-msgstr "명소 3개 짓기"
-
-msgid "Build a home"
-msgstr "집 짓기"
+msgid "Build 3 attractions in all"
+msgstr "명소를 모두 3곳 짓기"
 
 msgid "Build a stall first: customers buy from stalls, stores and restaurants."
 msgstr "먼저 노점을 지으세요. 손님은 노점, 가게, 식당에서 삽니다."
@@ -624,14 +621,17 @@ msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
 msgid "Build the %s"
 msgstr "%s 짓기"
 
-msgid "Build the chicken coop"
-msgstr "닭장 짓기"
+msgid "Build your first chicken coop"
+msgstr "첫 닭장 짓기"
 
-msgid "Build the sweets store"
-msgstr "과자점 짓기"
+msgid "Build your first home"
+msgstr "첫 집 짓기"
 
-msgid "Build the tea house"
-msgstr "찻집 짓기"
+msgid "Build your first sweets store"
+msgstr "첫 과자 가게 짓기"
+
+msgid "Build your first tea house"
+msgstr "첫 찻집 짓기"
 
 msgid "Buildings"
 msgstr "건물"
@@ -3627,8 +3627,8 @@ msgstr "수확물은 창고로 가요."
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 
-msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
-msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
+msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgstr "부엌에서 다시 떡 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다리고 있어요."
 
 msgid "The lake"
 msgstr "호수"
@@ -4035,11 +4035,11 @@ msgstr "차오르는 달"
 msgid "Weather: %s"
 msgstr "날씨: %s"
 
-msgid "Welcome 2 new residents"
-msgstr "새 주민 2명 맞이하기"
-
 msgid "Welcome to Grandmother's farm! First, grow something: plant daikon in a field, then harvest it. (Today it grows in seconds.)"
 msgstr "할머니의 농장에 오신 걸 환영해요! 먼저 밭에 무를 심고 수확하세요. (오늘은 몇 초면 자라요.)"
+
+msgid "Welcome your first 2 residents"
+msgstr "첫 주민 2명 맞이하기"
 
 msgid "Well-loved"
 msgstr "사랑받는"

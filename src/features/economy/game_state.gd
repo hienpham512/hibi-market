@@ -279,7 +279,14 @@ func goal_have(g: GoalData) -> int:
 				return residents.size()
 			"atmosphere":
 				return atmosphere
-	return int(goal_progress.get(String(g.id), 0))
+	var have: int = int(goal_progress.get(String(g.id), 0))
+	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
+	# first X", "Welcome your first 2 residents"): everything ever done of that kind
+	if String(g.kind).begins_with("build_") or g.kind == &"resident":
+		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
+	if g.kind == &"resident":
+		have = maxi(have, residents.size())
+	return have
 
 
 func place_edits(place: StringName) -> Dictionary:
