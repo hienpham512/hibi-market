@@ -18,9 +18,6 @@ msgstr "%d в день"
 msgid "%d blueprints built"
 msgstr "Построено по планам: %d"
 
-msgid "%d coins"
-msgstr "%d монет"
-
 msgid "%d h"
 msgstr "%d ч"
 
@@ -54,9 +51,6 @@ msgstr "продано: %d"
 msgid "%d stalls out of stock"
 msgstr "Распродано лавок: %d"
 
-msgid "%d tips today"
-msgstr "Чаевых сегодня: %d"
-
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
 
@@ -71,6 +65,9 @@ msgstr "на %d%% быстрее"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "сегодня %d心付"
 
 msgid "%d銭 a sapling"
 msgstr "%d銭 за саженец"
@@ -138,8 +135,8 @@ msgstr "%s отплывает через 5 минут"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s оставляет подарок: %d пакетов семян (%s)."
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%s оставляет подарок: %d кокородзукэ."
+msgid "%s leaves you a gift: %d心付"
+msgstr "%s оставляет подарок: %d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s оставляет редкий подарок: %s (убран, в режиме стройки)."
@@ -4410,9 +4407,6 @@ msgstr "у прилавка"
 msgid "back in %s"
 msgstr "вернётся через %s"
 
-msgid "coins"
-msgstr "монет"
-
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
 
@@ -4427,9 +4421,6 @@ msgstr "в очереди"
 
 msgid "just now"
 msgstr "только что"
-
-msgid "kokorozuke"
-msgstr "кокородзукэ"
 
 msgid "leaves in %s"
 msgstr "отплывает через %s"

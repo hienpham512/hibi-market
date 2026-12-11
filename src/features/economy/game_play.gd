@@ -1875,7 +1875,7 @@ func _pet(farm: FarmBase, id: String) -> void:
 	farm.float_text(at + Vector3(0, 0.9, 0), "♥ %d" % int(r.data.hearts), Color("ff9db0"))
 	if r.data.has("gift"):
 		var g: Dictionary = r.data.gift
-		var what: String = tr("%d coins") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
+		var what: String = Money.t("%d銭") % int(g.count) if String(g.kind) == "coins" else "%s ×%d" % [_name_of(String(g.item)), int(g.count)]
 		hud.toast(tr("%s brought you a gift: %s") % [tr("The cat") if id == "a04_cat" else tr("The dog"), what])
 		var cam: Camera3D = farm.get_viewport().get_camera_3d()
 		if cam != null:
@@ -3025,7 +3025,7 @@ func _customer_extras(p: MarketBase, profile: CustomerProfile, c: MarketCharacte
 	_sound(&"chime")
 	c.play_action(&"wave")
 	if gift == "kokorozuke":
-		notify("tip", tr("%s leaves you a gift: %d kokorozuke.") % [name_text, int(r.data.count)])
+		notify("tip", Money.t(tr("%s leaves you a gift: %d心付")) % [name_text, int(r.data.count)])
 	elif gift.begins_with("seeds:"):
 		var crop: ItemData = game.items.get(StringName(gift.trim_prefix("seeds:"))) as ItemData
 		hud.toast(tr("%s leaves you a gift: %d %s seeds.") % [name_text, int(r.data.count), tr(crop.display_name) if crop != null else ""])
@@ -5498,7 +5498,7 @@ func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) 
 	if is_instance_valid(c):
 		p.float_pop(c.position + Vector3(0, 2.1, 0), "kokorozuke", "+%d" % n, Color(1.0, 0.85, 0.4))
 	var who: String = tr(profile.character.display_name) if profile != null and profile.character != null else tr("A customer")
-	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, tr("%d tips today"))
+	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, Money.t(tr("%d心付 today")))
 
 
 ## A Rare (or rarer) customer has come to the market (D251): told, and a tap flies the camera to them.
@@ -5675,7 +5675,7 @@ func overnight_shot(name: String) -> void:
 	match name:
 		"notifications":
 			places.switch_to(&"market")
-			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, tr("%d tips today"))
+			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, Money.t(tr("%d心付 today")))
 			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "tier_legendary")
 			notify("out_of_stock", tr("%s is out of stock") % tr("Sweets stall"), null)
 			hud.set_unread(notes.unread())
@@ -5875,6 +5875,10 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"farm_store":
+			places.switch_to(&"farm")
+			game.guides_seen.append("farm_store")
+			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_farm_store(0))
 		"town":
 			places.switch_to(&"market")
 			open_town()

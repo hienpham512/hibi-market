@@ -18,9 +18,6 @@ msgstr "每天 %d"
 msgid "%d blueprints built"
 msgstr "已建造 %d 个蓝图"
 
-msgid "%d coins"
-msgstr "%d 钱币"
-
 msgid "%d h"
 msgstr "%d小时"
 
@@ -54,9 +51,6 @@ msgstr "已售%d件"
 msgid "%d stalls out of stock"
 msgstr "%d个摊位缺货"
 
-msgid "%d tips today"
-msgstr "今天收到%d次心付"
-
 msgid "%d unread"
 msgstr "%d条未读"
 
@@ -71,6 +65,9 @@ msgstr "快 %d%%"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "今天 %d心付"
 
 msgid "%d銭 a sapling"
 msgstr "每株树苗 %d銭"
@@ -138,8 +135,8 @@ msgstr "%s还有5分钟起航"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s送你一份礼物：%d 包%s种子。"
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%s送你一份礼物：心付%d"
+msgid "%s leaves you a gift: %d心付"
+msgstr "%s送你一份礼物：%d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s送你一份珍贵礼物：%s（在建造模式中，已存放）。"
@@ -4410,9 +4407,6 @@ msgstr "在柜台"
 msgid "back in %s"
 msgstr "%s后返航"
 
-msgid "coins"
-msgstr "铜钱"
-
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
 
@@ -4427,9 +4421,6 @@ msgstr "排队中"
 
 msgid "just now"
 msgstr "刚刚"
-
-msgid "kokorozuke"
-msgstr "心付"
 
 msgid "leaves in %s"
 msgstr "%s后起航"

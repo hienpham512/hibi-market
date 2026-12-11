@@ -18,9 +18,6 @@ msgstr "1日%d"
 msgid "%d blueprints built"
 msgstr "設計図を%d件建てました"
 
-msgid "%d coins"
-msgstr "%d銭"
-
 msgid "%d h"
 msgstr "%d時間"
 
@@ -54,9 +51,6 @@ msgstr "%d個売れた"
 msgid "%d stalls out of stock"
 msgstr "%d軒が売り切れ"
 
-msgid "%d tips today"
-msgstr "今日の心付け%d回"
-
 msgid "%d unread"
 msgstr "未読%d件"
 
@@ -71,6 +65,9 @@ msgstr "%d%%速い"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "今日 %d心付"
 
 msgid "%d銭 a sapling"
 msgstr "苗木1本 %d銭"
@@ -138,8 +135,8 @@ msgstr "%sはあと5分で出航します"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%sからの贈り物：%d袋の%sの種。"
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%sからの贈り物：心付け%d"
+msgid "%s leaves you a gift: %d心付"
+msgstr "%sから贈り物：%d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%sからの珍しい贈り物：%s（建てる画面にしまってあります）。"
@@ -4410,9 +4407,6 @@ msgstr "カウンターで"
 msgid "back in %s"
 msgstr "あと%sで帰港"
 
-msgid "coins"
-msgstr "銭"
-
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
 
@@ -4427,9 +4421,6 @@ msgstr "並んでいる"
 
 msgid "just now"
 msgstr "たった今"
-
-msgid "kokorozuke"
-msgstr "心付け"
 
 msgid "leaves in %s"
 msgstr "あと%sで出航"

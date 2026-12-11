@@ -1059,7 +1059,21 @@ def lost_scarf():
     k.blob("Tail", (0.1, 0.18, 0.035), (0.13, -0.08, 0.035), m("Cloth", (0.62, 0.78, 0.92)), rot=(0, 0, 0.6), subdiv=2)
 
 
-ITEMS = {f.__name__: f for f in (lost_fan, lost_comb, lost_pouch, lost_charm, lost_letter, lost_pipe, lost_bell, lost_scarf, bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
+def kokorozuke():
+    """Polish-01 item 40: 心付け, a tip as it is given: a small flat paper envelope (pochi-bukuro) standing up, cream,
+    tied across with a red-and-white mizuhiki cord and its bow, a gold coin peeking out of its top."""
+    k.cyl("Coin", 0.075, 0.02, (0.0, 0.012, 0.31), m("Coin", GOLD), verts=28, rot=(math.pi / 2, 0, 0), bevel=0.006)
+    k.box("Envelope", (0.22, 0.03, 0.3), (0, 0, 0.16), m("Paper", (0.97, 0.93, 0.84)), bevel=0.012)
+    k.box("Fold", (0.22, 0.034, 0.05), (0, -0.002, 0.285), m("PaperFold", (0.92, 0.85, 0.72)), bevel=0.008)
+    k.box("CordRed", (0.226, 0.036, 0.018), (0, -0.001, 0.15), m("CordRed", (0.88, 0.18, 0.18)), bevel=0.004)
+    k.box("CordWhite", (0.226, 0.036, 0.018), (0, -0.001, 0.128), m("CordWhite", (0.98, 0.97, 0.95)), bevel=0.004)
+    for side in (-1, 1):  # (the bow's two loops)
+        k.blob(f"Loop{side}", (0.06, 0.02, 0.04), (side * 0.038, -0.024, 0.14), m("CordRed", (0.88, 0.18, 0.18)),
+               rot=(0, side * 0.6, 0), subdiv=1)
+    ball("Knot", 0.016, (0, -0.03, 0.14), (0.95, 0.95, 0.93))
+
+
+ITEMS = {f.__name__: f for f in (kokorozuke, lost_fan, lost_comb, lost_pouch, lost_charm, lost_letter, lost_pipe, lost_bell, lost_scarf, bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
                                  golden_rice, black_soybean, white_strawberry, purple_carrot, ancient_tea, miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,

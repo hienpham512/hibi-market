@@ -18,9 +18,6 @@ msgstr "%d al giorno"
 msgid "%d blueprints built"
 msgstr "%d progetti costruiti"
 
-msgid "%d coins"
-msgstr "%d monete"
-
 msgid "%d h"
 msgstr "%d h"
 
@@ -54,9 +51,6 @@ msgstr "%d venduti"
 msgid "%d stalls out of stock"
 msgstr "%d bancarelle esaurite"
 
-msgid "%d tips today"
-msgstr "%d mance oggi"
-
 msgid "%d unread"
 msgstr "%d non lette"
 
@@ -71,6 +65,9 @@ msgstr "%d%% più veloce"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "%d心付 oggi"
 
 msgid "%d銭 a sapling"
 msgstr "%d銭 a piantina"
@@ -138,8 +135,8 @@ msgstr "%s salpa tra 5 minuti"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s ti lascia un regalo: %d semi di %s."
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%s ti lascia un regalo: %d kokorozuke."
+msgid "%s leaves you a gift: %d心付"
+msgstr "%s ti lascia un regalo: %d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s ti lascia un regalo raro: %s (in deposito, in modalità costruzione)."
@@ -4410,9 +4407,6 @@ msgstr "al banco"
 msgid "back in %s"
 msgstr "torna tra %s"
 
-msgid "coins"
-msgstr "monete"
-
 msgid "grow rice in the fields."
 msgstr "coltiva riso nei campi."
 
@@ -4427,9 +4421,6 @@ msgstr "in fila"
 
 msgid "just now"
 msgstr "proprio ora"
-
-msgid "kokorozuke"
-msgstr "kokorozuke"
 
 msgid "leaves in %s"
 msgstr "salpa tra %s"

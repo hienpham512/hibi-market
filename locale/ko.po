@@ -18,9 +18,6 @@ msgstr "하루 %d"
 msgid "%d blueprints built"
 msgstr "설계도 %d개 완성"
 
-msgid "%d coins"
-msgstr "%d전"
-
 msgid "%d h"
 msgstr "%d시간"
 
@@ -54,9 +51,6 @@ msgstr "%d개 판매"
 msgid "%d stalls out of stock"
 msgstr "%d곳 품절"
 
-msgid "%d tips today"
-msgstr "오늘 받은 팁 %d번"
-
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
 
@@ -71,6 +65,9 @@ msgstr "%d%% 빠름"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "오늘 %d心付"
 
 msgid "%d銭 a sapling"
 msgstr "묘목 1그루 %d銭"
@@ -138,8 +135,8 @@ msgstr "%s이(가) 5분 후에 출항해요"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%s님의 선물: 고코로즈케 %d"
+msgid "%s leaves you a gift: %d心付"
+msgstr "%s의 선물: %d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s의 귀한 선물: %s (건설 모드에 보관됨)."
@@ -4410,9 +4407,6 @@ msgstr "계산대에서"
 msgid "back in %s"
 msgstr "%s 후 귀항"
 
-msgid "coins"
-msgstr "전"
-
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
 
@@ -4427,9 +4421,6 @@ msgstr "줄 서는 중"
 
 msgid "just now"
 msgstr "방금"
-
-msgid "kokorozuke"
-msgstr "고코로즈케"
 
 msgid "leaves in %s"
 msgstr "%s 후 출항"

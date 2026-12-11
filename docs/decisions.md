@@ -3947,3 +3947,16 @@ thing never blocks itself, a footprint follows its move. Item 39 adds the allowe
 - **8:** "My stalls and stores" (`open_my_places`, from the overview, at the farm or the market): each place's state
   (selling, a line, out of stock), its stock and today's earnings; a tap goes to the market and opens it. (The forest
   joins the Farm section when it comes: item 26.)
+
+## D279 — Polish-01 items 40–41: the painted 心付け icon; currencies always as pictures (11 Dec 2026)
+- **40:** 心付け has a full painted icon (`tools/blender/item_icons.py` `kokorozuke`: a small cream tip envelope tied with
+  a red-and-white mizuhiki cord and bow, a gold coin peeking out). `Icons.best("kokorozuke")` uses it everywhere tips
+  show (the HUD counter, notifications, cards); the glowing outline stays only where a marker asks for line icons.
+- **41:** the coin and the 心付け pictures are two characters of the interface's fonts (`CurrencyGlyphs`: U+E000,
+  U+E001, a scalable bitmap font added as the first fallback of the body, title and sign fonts), so one shared rule
+  covers every price, cost, reward and balance in any label, button, card, tooltip or sign in the world, at the text's
+  own height, in every language. `Money.t` writes each amount picture-first ("◯ 120"; two amounts in a row get a
+  space), with no word and no Japanese mark; the code keeps writing amounts with the marks (%d銭, %d心付). The three
+  strings that wrote currency words beside numbers now use the marks. Tests: no translation has a currency word
+  beside a number; amounts become pictures, picture first; the font holds both. (Words in explanations, "earn
+  coins", stay.)

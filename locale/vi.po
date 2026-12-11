@@ -18,9 +18,6 @@ msgstr "%d mỗi ngày"
 msgid "%d blueprints built"
 msgstr "Đã xây %d bản thiết kế"
 
-msgid "%d coins"
-msgstr "%d xu"
-
 msgid "%d h"
 msgstr "%d giờ"
 
@@ -54,9 +51,6 @@ msgstr "Đã bán %d"
 msgid "%d stalls out of stock"
 msgstr "%d quầy hết hàng"
 
-msgid "%d tips today"
-msgstr "%d lần boa hôm nay"
-
 msgid "%d unread"
 msgstr "%d chưa đọc"
 
@@ -71,6 +65,9 @@ msgstr "nhanh hơn %d%%"
 
 msgid "%d/%d"
 msgstr "%d/%d"
+
+msgid "%d心付 today"
+msgstr "hôm nay %d心付"
 
 msgid "%d銭 a sapling"
 msgstr "%d銭 một cây giống"
@@ -138,8 +135,8 @@ msgstr "%s sẽ rời cảng sau 5 phút"
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s để lại quà: %d gói hạt %s."
 
-msgid "%s leaves you a gift: %d kokorozuke."
-msgstr "%s để lại quà: %d kokorozuke."
+msgid "%s leaves you a gift: %d心付"
+msgstr "%s tặng bạn một món quà: %d心付"
 
 msgid "%s leaves you a rare gift: %s (in build mode, stored)."
 msgstr "%s để lại món quà hiếm: %s (đã cất, trong chế độ xây)."
@@ -4410,9 +4407,6 @@ msgstr "ở quầy"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
-msgid "coins"
-msgstr "xu"
-
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."
 
@@ -4427,9 +4421,6 @@ msgstr "đang xếp hàng"
 
 msgid "just now"
 msgstr "vừa xong"
-
-msgid "kokorozuke"
-msgstr "kokorozuke"
 
 msgid "leaves in %s"
 msgstr "rời cảng sau %s"

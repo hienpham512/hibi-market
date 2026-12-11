@@ -674,7 +674,7 @@ static func _sign_font() -> Font:
 		var v := FontVariation.new()
 		v.base_font = f
 		if body != null:
-			v.fallbacks = [body]
+			v.fallbacks = [CurrencyGlyphs.font(), body]  # (polish-01 item 41: prices on signs show the coin)
 		_font_cache = v
 	return _font_cache
 
