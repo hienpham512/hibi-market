@@ -102,6 +102,9 @@ msgstr "%sの物語に新しい章が開きました"
 msgid "%s has come to the market"
 msgstr "%sが市に来ました"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%sは%sに並べる物がもうありません。倉にその品が切れています。"
+
 msgid "%s in hand: move over growing crops."
 msgstr "%sを手に：育っている作物の上を動かしましょう。"
 
@@ -3243,6 +3246,9 @@ msgstr "食事処"
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "補充が止まりました：倉にこの店の品が残っていません。収穫するか作りましょう。"
+
 msgid "Resume"
 msgstr "つづける"
 
@@ -4118,6 +4124,9 @@ msgstr "工房の予約がいっぱいです。先に受け取るか、改良し
 
 msgid "Their story will come."
 msgstr "物語はこれからです。"
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "倉から自分で補充します：今日は%d個並べました。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"

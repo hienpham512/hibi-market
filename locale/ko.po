@@ -102,6 +102,9 @@ msgstr "%s의 이야기에 새 장이 열렸어요"
 msgid "%s has come to the market"
 msgstr "%s님이 시장에 왔어요"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%s은(는) %s에 더 내놓을 게 없어요. 창고에 그 상품이 떨어졌어요."
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s을(를) 들었어요: 자라는 작물 위로 움직여요."
 
@@ -3243,6 +3246,9 @@ msgstr "식당"
 msgid "Resting · %s"
 msgstr "쉬는 중 · %s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "보충이 멈췄어요: 창고에 이 가게 상품이 없어요. 수확하거나 더 만드세요."
+
 msgid "Resume"
 msgstr "계속하기"
 
@@ -4118,6 +4124,9 @@ msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드�
 
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "창고에서 스스로 보충해요: 오늘 %d개를 내놓았어요."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "손을 흔들며 작별해요. 언제든 다시 고용할 수 있어요."

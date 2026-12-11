@@ -102,6 +102,9 @@ msgstr "У %s новая глава истории"
 msgid "%s has come to the market"
 msgstr "%s пришёл на рынок"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%s больше нечего выкладывать в %s: на складе кончился товар."
+
 msgid "%s in hand: move over growing crops."
 msgstr "В руке: %s. Ведите над растущими посевами."
 
@@ -3243,6 +3246,9 @@ msgstr "Рестораны"
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "Пополнение остановлено: на складе нет товаров для этого места. Соберите или сделайте ещё."
+
 msgid "Resume"
 msgstr "Продолжить"
 
@@ -4118,6 +4124,9 @@ msgstr "Очередь мастерской полна: заберите гот�
 
 msgid "Their story will come."
 msgstr "Их история ещё впереди."
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "Они сами пополняют со склада: сегодня выложено %d товаров."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."

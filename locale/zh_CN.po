@@ -102,6 +102,9 @@ msgstr "%s的故事有了新章节"
 msgid "%s has come to the market"
 msgstr "%s来到了集市"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%s 在 %s 已经没有可摆的了：仓库里这类货卖完了。"
+
 msgid "%s in hand: move over growing crops."
 msgstr "手里拿着%s：在生长中的作物上移动。"
 
@@ -3243,6 +3246,9 @@ msgstr "餐馆"
 msgid "Resting · %s"
 msgstr "休息中 · %s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作吧。"
+
 msgid "Resume"
 msgstr "继续"
 
@@ -4118,6 +4124,9 @@ msgstr "工坊队列已满：先领取或升级。"
 
 msgid "Their story will come."
 msgstr "故事即将到来。"
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "他们会自己从仓库补货：今天摆出了 %d 件。"
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"

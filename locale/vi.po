@@ -102,6 +102,9 @@ msgstr "%s có chương truyện mới"
 msgid "%s has come to the market"
 msgstr "%s đã đến chợ"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%s không còn gì để bày ở %s: kho đã hết hàng của quầy này."
+
 msgid "%s in hand: move over growing crops."
 msgstr "Đang cầm %s: rê qua cây đang lớn."
 
@@ -3243,6 +3246,9 @@ msgstr "Quán ăn"
 msgid "Resting · %s"
 msgstr "Đang nghỉ · %s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "Đã ngừng bổ sung: kho hết hàng của quầy này. Hãy thu hoạch hoặc làm thêm."
+
 msgid "Resume"
 msgstr "Tiếp tục"
 
@@ -4118,6 +4124,9 @@ msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng c�
 
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "Họ tự bổ sung từ kho: hôm nay đã bày %d món."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."

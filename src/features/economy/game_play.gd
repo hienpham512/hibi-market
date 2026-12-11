@@ -705,6 +705,9 @@ func _fill(order: Dictionary) -> void:
 ## Helpers (store level 3 and up) restock the shelves from the storehouse on their own.
 ## Only stores with a hired seller restock themselves (game-flow v3: the player farms and delivers by hand first;
 ## sellers are hired later, phase 5: GameState.sellers). Without one, the storehouse stays the player's.
+var _seller_dry: Dictionary = {}  # store -> true while its seller has nothing left to put out (polish-02 #7)
+
+
 func _helpers_restock() -> void:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.layout == null or game.market_open_at <= 0:
@@ -721,15 +724,38 @@ func _helpers_restock() -> void:
 		for o: Variant in game.taken:
 			for id: Variant in (o as Dictionary).items:
 				keep[String(id)] = int(keep.get(String(id), 0)) + int((o as Dictionary).items[id])
+		var key := String(slot.id)
+		var wanted: bool = false  # (polish-02 #7: something on the setup is short on the shelf)
+		var any_spare: bool = false
 		for item: ItemData in game.items.values():
 			var id := String(item.id)
+			if String(item.store) != game.family_of(key):
+				continue
+			var short: bool = int(shelf.get(id, 0)) < (int(planned.get(id, 0)) if not planned.is_empty() else 1)
+			if planned.is_empty() or int(planned.get(id, 0)) > 0:
+				wanted = wanted or short
 			var spare: int = game.count(item.id) - int(keep.get(id, 0))
-			if String(item.store) != game.family_of(String(slot.id)) or spare <= 0:
+			if spare <= 0:
 				continue
 			if not planned.is_empty() and int(planned.get(id, 0)) <= int(shelf.get(id, 0)):
 				continue  # (sellers restock only what the setup card asks for, up to its quantity: D111)
-			await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": id,
+			var before: int = int(shelf.get(id, 0))
+			var r: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
 				"count": spare, "level": slot.level, "by": sellers[0]}))
+			if r.accepted:
+				any_spare = true
+				var put: int = int((game.stock.get(key, {}) as Dictionary).get(id, 0)) - before
+				if put > 0:
+					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
+		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
+		if wanted and not any_spare and not _seller_dry.has(key):
+			_seller_dry[key] = true
+			var who_name: String = tr(String((game.staff_types.get(StringName(sellers[0])) as StaffData).display_name)) \
+				if game.staff_types.has(StringName(sellers[0])) else sellers[0]
+			notify("out_of_stock", tr("%s has nothing left to put out at %s: the storehouse is out of its goods.") % [who_name,
+				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, 2))
+		elif any_spare:
+			_seller_dry.erase(key)
 
 
 # --- the hover glow -------------------------------------------------------------------------------------------------------
@@ -2623,6 +2649,12 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		levels += float(int((game.staff[who] as Dictionary).get("level", 1)))
 	var seconds: float = MarketVisitors.sale_seconds(slot.level, sellers.size(), levels)
 	w.note(tr("Together they serve about %d customers a minute.") % int(round(60.0 / seconds)))
+	# polish-02 #7: they restock from the storehouse by themselves (the setup's goods, up to its numbers)
+	var restocked: int = int((game.today.get("restocked", {}) as Dictionary).get(store, 0))
+	if _seller_dry.has(store):
+		w.note(tr("Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."))
+	else:
+		w.note(tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked)
 	for who: String in sellers:
 		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
 		var s: Dictionary = game.staff[who]

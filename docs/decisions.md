@@ -4372,3 +4372,10 @@ tier with new goods (never paying less). Prices rise with each change in the sam
 day; the new goods follow the season and what can be made (#40, #12). In the Orders window every board order and taken
 order has "Change" with both prices. Test: changed for its price, same place, makeable now, the next costs more,
 kokorozuke works, refused without the money.
+
+## D322 — Polish-02 #7: hired sellers restock their stall, shown and told (11 Dec 2026)
+Sellers already restocked from the storehouse with the player's own rule (`stock`, up to the setup's numbers: D111).
+Now what they put out is counted per stall (`today.restocked`) and shown in the stall's Staff tab ("They restock from
+the storehouse by themselves: n goods put out today"); when the storehouse has none of the stall's goods left while its
+setup is short, the seller stops and the player is told once (a Stalls-out-of-stock notification that opens the
+stall's setup) until goods come back; the Staff tab says so too.

@@ -102,6 +102,9 @@ msgstr "%s a un nouveau chapitre d'histoire"
 msgid "%s has come to the market"
 msgstr "%s est venu au marché"
 
+msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
+msgstr "%s n'a plus rien à mettre en rayon à %s : l'entrepôt n'a plus ses produits."
+
 msgid "%s in hand: move over growing crops."
 msgstr "%s en main : passez sur les cultures qui poussent."
 
@@ -3243,6 +3246,9 @@ msgstr "Restaurants"
 msgid "Resting · %s"
 msgstr "Se repose · %s"
 
+msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
+msgstr "Réassort arrêté : l'entrepôt n'a plus de produits pour ce lieu. Récoltez ou fabriquez-en."
+
 msgid "Resume"
 msgstr "Reprendre"
 
@@ -4118,6 +4124,9 @@ msgstr "La file de l'atelier est pleine : récupérez d'abord ou améliorez-le."
 
 msgid "Their story will come."
 msgstr "Son histoire viendra."
+
+msgid "They restock from the storehouse by themselves: %d goods put out today."
+msgstr "Ils réassortissent eux-mêmes depuis l'entrepôt : %d produits mis en rayon aujourd'hui."
 
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
