@@ -4614,3 +4614,10 @@ Not done: the store uses the warehouse model at every level (no upgrade look yet
   Heita, Rokurō or Old Kanji, who fish there and sell part of their water's catch every day like Tetsu and Sota.
   Each fisherman sells only his own water's fish (the lake no longer sells sea fish: #35). Test in test_weather_rules.
   Picture `fishermen`.
+
+## D341 — Polish-02 #38: the sunflower bed reads as sunflowers (11 Dec 2026)
+Its petals were single flat faces that vanished from behind (culled), so only dark discs showed. Now (decor_objects.py
+`sunflower`): each petal and bract a solid sheet seen from both sides; broad seed discs (14–17 cm) of 150 seeds in the
+golden-angle spiral, near black at the heart to warm brown at the rim; two rings of 24 and 22 big, broad, bright-yellow
+petals; tall thick stems (1.2–1.7 m) with six big heart-shaped leaves each, alternating up the stem; the morning
+glories stay on their trellis behind. Picture: the catalogue's catalog_flowerbed_b.

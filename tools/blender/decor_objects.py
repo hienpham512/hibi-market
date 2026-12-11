@@ -461,43 +461,45 @@ def sunflower(kt, loc, h, lean=0.1, rnd=None):
     x, y, z = loc
     stem = k.mat("SunStem", (0.38, 0.52, 0.24))
     top = Vector((x, y - lean * h * 0.3, z + h))
-    wo.limb("Stem", (x, y, z), tuple(top), 0.03, 0.022, stem)
+    wo.limb("Stem", (x, y, z), tuple(top), 0.042, 0.03, stem)  # (polish-02 #38: a tall, thick, hairy stem)
     twigs = []
-    for f in (0.3, 0.5, 0.7):
+    for f in (0.18, 0.32, 0.46, 0.6, 0.74, 0.86):  # (big heart-shaped leaves all the way up, alternating)
         at = Vector((x, y - lean * h * 0.3 * f, z + h * f))
-        a = rnd.uniform(0, math.tau)
-        e = at + Vector((math.cos(a) * 0.16, math.sin(a) * 0.16, -0.02))
+        a = rnd.uniform(0, math.tau) if not twigs else math.atan2(twigs[-1][2].y - twigs[-1][0].y, twigs[-1][2].x - twigs[-1][0].x) + math.pi + rnd.uniform(-0.5, 0.5)
+        arm = 0.2 * (1.15 - f * 0.4)
+        e = at + Vector((math.cos(a) * arm, math.sin(a) * arm, -0.04))
         twigs.append((at, at.lerp(e, 0.5), e))
-    st.leaves("SunLeaves", twigs, st.GREEN, rnd, 2, 0.14, cells=(2, 2), droop=0.6, frame=(Vector((x, y, z + h * 0.5)), 0.4))
+    st.leaves("SunLeaves", twigs, st.GREEN, rnd, 1, 0.3, cells=(2, 2), droop=0.7, frame=(Vector((x, y, z + h * 0.5)), 0.5))
     face_d = Vector((0, -math.cos(0.35), math.sin(0.35)))
     side = face_d.cross(Vector((0, 0, 1))).normalized()
     up = side.cross(face_d).normalized()
-    R = rnd.uniform(0.1, 0.14)
+    R = rnd.uniform(0.14, 0.17)  # (#38: a broad seed disc)
     k.cyl("SunBack", R * 1.05, 0.05, tuple(top - face_d * 0.02), k.mat("SunBack", (0.36, 0.50, 0.24)), verts=20, rot=(math.pi / 2 - 0.35, 0, 0))
-    k.cyl("SunDisc", R, 0.03, tuple(top), k.mat("SunSeeds", (0.30, 0.18, 0.10)), verts=24, rot=(math.pi / 2 - 0.35, 0, 0))
+    k.cyl("SunDisc", R, 0.04, tuple(top), k.mat("SunSeeds", (0.20, 0.11, 0.05)), verts=32, rot=(math.pi / 2 - 0.35, 0, 0))
     golden = math.pi * (3 - math.sqrt(5))
-    for i in range(70):  # (the seeds in their spiral)
-        rr = R * 0.93 * math.sqrt((i + 0.5) / 70)
+    for i in range(150):  # (the seeds in their spiral: near black at the heart, warm brown toward the rim)
+        rr = R * 0.95 * math.sqrt((i + 0.5) / 150)
         a = i * golden
-        p = top + face_d * 0.017 + (side * math.cos(a) + up * math.sin(a)) * rr
-        tone = (0.20, 0.12, 0.07) if rr < R * 0.5 else (0.42, 0.28, 0.14)
-        k.blob("SunSeed", (0.011, 0.011, 0.006), tuple(p), k.mat("SunSeed%d" % (rr < R * 0.5), tone), subdiv=1)
-    yellows = [k.mat(f"SunPetal{i}", c) for i, c in enumerate(((0.98, 0.78, 0.20), (0.96, 0.68, 0.14), (1.0, 0.84, 0.30)))]
-    for ring, (n, ln, off) in enumerate(((22, 1.25, 0.0), (20, 1.05, 0.14))):
+        p = top + face_d * (0.022 + 0.01 * (1 - rr / R)) + (side * math.cos(a) + up * math.sin(a)) * rr
+        tone = (0.12, 0.07, 0.04) if rr < R * 0.45 else ((0.26, 0.15, 0.07) if rr < R * 0.8 else (0.40, 0.26, 0.10))
+        k.blob("SunSeed", (0.009, 0.009, 0.006), tuple(p), k.mat("SunSeed%d" % int(rr / R * 3), tone), subdiv=1)
+    yellows = [k.mat(f"SunPetal{i}", c) for i, c in enumerate(((1.0, 0.80, 0.10), (0.98, 0.72, 0.06), (1.0, 0.86, 0.22)))]
+    for ring, (n, ln, off) in enumerate(((24, 1.0, 0.0), (22, 0.85, 0.13))):
         for i in range(n):
             a = i * math.tau / n + off + rnd.uniform(-0.05, 0.05)
             d = (side * math.cos(a) + up * math.sin(a)).normalized()
             base = top + face_d * (0.005 + 0.004 * ring) + d * R * 0.95
             L = R * ln * rnd.uniform(0.85, 1.1)
             tip = base + d * L + face_d * L * rnd.uniform(-0.1, 0.25)
-            w = R * 0.22
+            w = R * 0.3  # (#38: big broad petals)
             n_ = d.cross(face_d).normalized()
             mid = base.lerp(tip, 0.45) + face_d * 0.01
             verts = [base - n_ * w * 0.3, mid - n_ * w, tip, mid + n_ * w, base + n_ * w * 0.3]
             me = bpy.data.meshes.new("SunPetal")
-            me.from_pydata([tuple(v) for v in verts], [], [(0, 1, 2, 3, 4), (4, 3, 2, 1, 0)])
+            me.from_pydata([tuple(v) for v in verts], [], [(0, 1, 2, 3, 4)])
             o = bpy.data.objects.new("SunPetal", me)
             bpy.context.scene.collection.objects.link(o)
+            o.modifiers.new("T", "SOLIDIFY").thickness = 0.005  # (#38: a real petal, seen from both sides)
             me.materials.append(rnd.choice(yellows))
     for i in range(14):  # (the green bracts behind)
         a = i * math.tau / 14
@@ -506,9 +508,10 @@ def sunflower(kt, loc, h, lean=0.1, rnd=None):
         tip = base + d * R * 0.4 - face_d * 0.03
         n_ = d.cross(face_d).normalized()
         me = bpy.data.meshes.new("SunBract")
-        me.from_pydata([tuple(base - n_ * 0.012), tuple(tip), tuple(base + n_ * 0.012)], [], [(0, 1, 2), (2, 1, 0)])
+        me.from_pydata([tuple(base - n_ * 0.012), tuple(tip), tuple(base + n_ * 0.012)], [], [(0, 1, 2)])
         o = bpy.data.objects.new("SunBract", me)
         bpy.context.scene.collection.objects.link(o)
+        o.modifiers.new("T", "SOLIDIFY").thickness = 0.004
         me.materials.append(k.mat("SunBract", (0.36, 0.52, 0.24)))
 
 
@@ -550,7 +553,7 @@ def flowerbed_b():
         o.rotation_euler = (math.pi / 2 + rnd.uniform(-0.4, 0.2), 0, rnd.uniform(-0.6, 0.6))
         k.cyl(f"AsagaoThroat{i}", r * 0.35, 0.004, tuple(at + Vector((0, -r * 0.95, 0))), k.mat("AsagaoThroat", (0.96, 0.95, 0.98)), verts=10,
               rot=(math.pi / 2, 0, 0))
-    for (x, h) in ((-0.45, 1.05), (0.05, 1.3), (0.5, 0.92)):
+    for (x, h) in ((-0.45, 1.35), (0.05, 1.7), (0.5, 1.2)):  # (#38: tall)
         sunflower(kt, (x, -0.12, 0.13), h)
     return "flowerbed_b"
 
