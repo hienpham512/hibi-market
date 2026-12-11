@@ -108,13 +108,26 @@ func test_ponds_areas_and_furniture() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"buy_farm_area", {"area": "east_meadow"})).accepted, "the east meadow")
 	assert_true((pond.call(30.0, -20.0) as BackendResult).accepted, "now it can go there")
 	var coins: int = game.coins
-	assert_true(backend.submit(BackendRequest.new(&"place_furniture", {"room": "living", "slot": 0, "piece": "kotatsu"})).accepted, "a kotatsu")
+	var ask := func(action: StringName, payload: Dictionary) -> BackendResult:
+		return backend.submit(BackendRequest.new(action, payload))
+	var r: BackendResult = ask.call(&"place_furniture", {"piece": "kotatsu", "x": 1.5, "z": 1.0, "turn": 0})
+	assert_true(r.accepted, "a kotatsu, where the player puts it (polish-02 #2)")
 	assert_eq(game.coins, coins - int(HouseRules.FURNITURE.kotatsu[1]), "bought")
-	assert_eq(backend.submit(BackendRequest.new(&"place_furniture", {"room": "kitchen", "slot": 0, "piece": "futon"})).error, &"bad_request", "no futon in the kitchen")
-	assert_true(backend.submit(BackendRequest.new(&"clear_furniture", {"room": "living", "slot": 0})).accepted, "put away")
+	assert_eq((ask.call(&"place_furniture", {"piece": "futon", "x": -4.5, "z": 0.0, "turn": 0}) as BackendResult).error, &"wrong_room", "no futon in the kitchen")
+	assert_eq((ask.call(&"place_furniture", {"piece": "chabudai", "x": 1.5, "z": 1.25, "turn": 0}) as BackendResult).error, &"occupied", "not on the kotatsu")
+	assert_eq((ask.call(&"place_furniture", {"piece": "chabudai", "x": 0.5, "z": -1.4, "turn": 0}) as BackendResult).error, &"occupied", "not on the hearth")
+	assert_eq((ask.call(&"place_furniture", {"piece": "chabudai", "x": -2.0, "z": 0.0, "turn": 0}) as BackendResult).error, &"out_of_house", "not across a partition")
+	assert_true((ask.call(&"place_furniture", {"piece": "chabudai", "x": 2.5 - 0.5, "z": 1.0 - 1.0, "turn": 0}) as BackendResult).accepted, "a low table right beside it")
+	var id: String = String(r.data.id)
+	assert_true((ask.call(&"move_furniture", {"id": id, "x": 1.5, "z": -3.5, "turn": 1}) as BackendResult).accepted, "moved and turned")
+	assert_true((ask.call(&"clear_furniture", {"id": id}) as BackendResult).accepted, "put away")
 	coins = game.coins
-	assert_true(backend.submit(BackendRequest.new(&"place_furniture", {"room": "living", "slot": 3, "piece": "kotatsu"})).accepted, "placed again")
+	assert_true((ask.call(&"place_furniture", {"piece": "kotatsu", "x": 1.5, "z": -3.5, "turn": 0}) as BackendResult).accepted, "placed again")
 	assert_eq(game.coins, coins, "from the box: free")
+	game.house_rooms = {"living": {"0": "kakejiku"}, "kitchen": {"4": "chabudai"}}  # (a save from before #2)
+	var old: Array = HouseRules.items(game)
+	assert_eq(old.size(), 2, "its pieces kept, now each with a place")
+	assert_eq(HouseRules.room_at(float(old[0].x), float(old[0].z)), "kitchen" if String(old[0].piece) == "chabudai" else "living", "in their rooms")
 	UtcClock.set_shared(null)
 
 

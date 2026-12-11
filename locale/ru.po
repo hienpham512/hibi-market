@@ -927,6 +927,9 @@ msgstr "Щелчок — поставить · R — повернуть (Shift: 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "Щелчок — поставить сюда · R — повернуть · Esc — вернуть"
+
 msgid "Click to see how"
 msgstr "Нажмите, чтобы узнать как"
 
@@ -1194,9 +1197,6 @@ msgstr "Готово!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "Перетаскивайте, чтобы осмотреться; нажмите на светящееся кольцо, чтобы поставить мебель, на мебель — чтобы убрать её."
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"
 
@@ -1331,6 +1331,9 @@ msgstr "У каждого в городе есть карточка и исто�
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Все, кого вы встретили, что им нравится и как встретить редких."
+
+msgid "Everything is in your box."
+msgstr "Всё у вас в коробке."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Всё распродано! Заполните прилавки со склада."
@@ -1977,9 +1980,6 @@ msgstr "Сезон: %s"
 msgid "In season"
 msgstr "По сезону"
 
-msgid "In the box"
-msgstr "В коробке"
-
 msgid "In the last 24 minutes"
 msgstr "За последние 24 минуты"
 
@@ -2006,6 +2006,9 @@ msgstr "Сачок"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "Сачок: ловит жуков на старых деревьях леса. Остаётся у вас."
+
+msgid "Inside one room, clear of the walls"
+msgstr "В одной комнате, не у стены"
 
 msgid "Ishida"
 msgstr "Исида"
@@ -3009,9 +3012,6 @@ msgstr "Не по сезону ×1,5"
 msgid "Out of stock"
 msgstr "Распродано"
 
-msgid "Outside (Esc)"
-msgstr "Наружу (Esc)"
-
 msgid "Outside the map"
 msgstr "За пределами карты"
 
@@ -3134,6 +3134,9 @@ msgstr "Ставьте их: они поднимают атмосферу гор
 
 msgid "Place..."
 msgstr "Поставить…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "«Поставить…» — обставить; щелчок по мебели — переставить, R — повернуть, Delete — убрать. Тяните, чтобы осмотреться."
 
 msgid "Places %d"
 msgstr "Места %d"
@@ -4068,6 +4071,9 @@ msgstr "Фонарный перевозчик"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Чаша принадлежала его покойной жене. Сорок лет она каждое утро заваривала чай; теперь он заваривает его для неё."
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "Коробка пуста: купите мебель во вкладке «Магазин»."
+
 msgid "The broken pier"
 msgstr "Сломанный причал"
 
@@ -4272,6 +4278,9 @@ msgstr "Эта земля ваша."
 msgid "This one"
 msgstr "Этот"
 
+msgid "This piece belongs in another room"
+msgstr "Этому предмету место в другой комнате"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее и пополняет товар и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал». Заказы принимаете вы сами."
 
@@ -4430,12 +4439,6 @@ msgstr "Повернуть"
 
 msgid "Turn (R)"
 msgstr "Повернуть (R)"
-
-msgid "Turn left (Q)"
-msgstr "Повернуть влево (Q)"
-
-msgid "Turn right (E)"
-msgstr "Повернуть вправо (E)"
 
 msgid "Tutorial"
 msgstr "Обучение"

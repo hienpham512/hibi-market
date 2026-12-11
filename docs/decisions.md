@@ -4473,3 +4473,20 @@ Cancel; Store and Sell for half moved into More tools (they act on the piece pic
 under the mouse); moving is a click on a piece in both. Reading: the placing itself stays each place's own (the farm's
 free placement on contact footprints; the market's half-cell grid with paths and land, D327), because their rules
 differ; what the player sees and does is now the same.
+
+## D330 — Polish-02 #2: the farmhouse furnished the way Hibi Town's house is (11 Dec 2026)
+Hibi Town's farmhouse (read only: src/world/farm/farmhouse.tscn, house_interior, DecorLayer + FarmEditor) is a room
+furnished with the farm's own editor: free placement, each piece's footprint, the same build bar. Ours had six glowing
+rings per room. Now:
+- HouseRules: pieces stand where the player puts them (25 cm grid, four turns); each takes its model's footprint
+  (measured: e.g. futon 1 × 2 m, wooden bath 1.75 × 1.22 m); wholly inside one room clear of the walls and
+  partitions, not on the irori hearth or another piece; the room it stands in decides whether it suits.
+  `place_furniture {piece, x, z, turn}` (box or coins), `move_furniture`, `clear_furniture` (to the box),
+  `undo_furniture` (Cancel: coins back if bought this session). Saves: `house_rooms._items` [{id, piece, x, z, turn,
+  paid}]; a save from before (pieces on numbered spots) is turned into places once, where those spots stood.
+- The house view uses the shared BuildBar (#4): Place… (You have / Shop), Cancel (undoes the session), Done; turn
+  left/right beside them. A piece in hand follows the mouse with its footprint green or red (and why); R turns; a click
+  sets it down or picks a placed piece up; Delete puts it in the box; Esc/right-click puts it back.
+- The farmhouse outside keeps its contact footprint on the farm (D296), as Hibi Town's house takes only its base.
+Test: placed/bought, wrong room, on another piece, on the hearth, across a partition, side by side, moved and turned,
+boxed and placed again for free, an old save converted. Picture `farmhouse`.

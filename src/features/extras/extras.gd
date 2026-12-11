@@ -158,8 +158,11 @@ static func progress(game: GameState, a: Array) -> Vector2i:
 			for v: Variant in game.story_chapters.values():
 				have += int(v)
 		"rooms":
-			for r: String in HouseRules.ROOMS:
-				have += 1 if not (game.house_rooms.get(r, {}) as Dictionary).is_empty() else 0
+			var furnished: Dictionary = {}  # (polish-02 #2: the rooms with a piece standing in them)
+			for it: Variant in HouseRules.items(game):
+				furnished[HouseRules.room_at(float(it.x), float(it.z))] = true
+			furnished.erase("")
+			have = furnished.size()
 		"rare_seeds":
 			have = game.rare_seeds.size()
 		"recipes":

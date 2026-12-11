@@ -927,6 +927,9 @@ msgstr "클릭해서 놓기 · R로 돌리기(Shift: 1°) · Delete로 보관 ·
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "클릭하면 여기에 놓기 · R 회전 · Esc 되돌리기"
+
 msgid "Click to see how"
 msgstr "클릭해서 방법 보기"
 
@@ -1194,9 +1197,6 @@ msgstr "완료!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "드래그하면 집 안을 둘러볼 수 있어요. 빛나는 고리를 눌러 가구를 놓고, 가구를 눌러 치워요."
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"
 
@@ -1331,6 +1331,9 @@ msgstr "마을의 모두에게 카드와 이야기가 있어요.\n손님을 맞�
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "만난 손님들, 좋아하는 것, 희귀한 손님을 만나는 법."
+
+msgid "Everything is in your box."
+msgstr "모두 상자에 있어요."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "모두 다 팔렸어요! 창고에서 가게를 채워 주세요."
@@ -1977,9 +1980,6 @@ msgstr "%s에"
 msgid "In season"
 msgstr "제철"
 
-msgid "In the box"
-msgstr "보관 중"
-
 msgid "In the last 24 minutes"
 msgstr "최근 24분"
 
@@ -2006,6 +2006,9 @@ msgstr "곤충망"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "곤충망: 숲의 오래된 나무에 있는 장수풍뎅이를 잡아요. 계속 써요."
+
+msgid "Inside one room, clear of the walls"
+msgstr "한 방 안에, 벽에서 떨어지게"
 
 msgid "Ishida"
 msgstr "이시다"
@@ -3009,9 +3012,6 @@ msgstr "제철 아님 ×1.5"
 msgid "Out of stock"
 msgstr "품절"
 
-msgid "Outside (Esc)"
-msgstr "밖으로 (Esc)"
-
 msgid "Outside the map"
 msgstr "지도 밖이에요"
 
@@ -3134,6 +3134,9 @@ msgstr "놓아 보세요: 마을 분위기가 올라가요."
 
 msgid "Place..."
 msgstr "놓기…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "놓기로 가구를 두세요. 가구를 클릭해 옮기고, R로 돌리고, Delete로 치워요. 드래그로 둘러보기."
 
 msgid "Places %d"
 msgstr "자리 %d"
@@ -4068,6 +4071,9 @@ msgstr "등불 뱃사공"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "그 사발은 돌아가신 아내의 것이었어요. 40년 동안 매일 아침 차를 끓여 준 사람. 이제는 그가 아내를 위해 끓여요."
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "상자가 비었어요: 상점 탭에서 가구를 사세요."
+
 msgid "The broken pier"
 msgstr "부서진 부두"
 
@@ -4272,6 +4278,9 @@ msgstr "이 땅은 당신 거예요."
 msgid "This one"
 msgstr "이것"
 
+msgid "This piece belongs in another room"
+msgstr "이 가구는 다른 방에 둬야 해요"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요. 주문은 직접 받으세요."
 
@@ -4430,12 +4439,6 @@ msgstr "회전"
 
 msgid "Turn (R)"
 msgstr "회전 (R)"
-
-msgid "Turn left (Q)"
-msgstr "왼쪽으로 돌리기 (Q)"
-
-msgid "Turn right (E)"
-msgstr "오른쪽으로 돌리기 (E)"
 
 msgid "Tutorial"
 msgstr "튜토리얼"

@@ -927,6 +927,9 @@ msgstr "Clicca per posizionare · R per ruotare (Maiusc: 1°) · Canc per riporr
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Clicca per posare · R ruota · clic destro o Esc per rimettere"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "Clicca per metterlo qui · R ruota · Esc lo rimette"
+
 msgid "Click to see how"
 msgstr "Clicca per vedere come"
 
@@ -1194,9 +1197,6 @@ msgstr "Fatto!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Trascina sui pezzi da copiare · Esc annulla"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "Trascina per guardarti attorno; tocca un anello luminoso per arredare, un mobile per riporlo."
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Trascina per muovere · trascina col destro per ruotare e inclinare · rotella per lo zoom"
 
@@ -1331,6 +1331,9 @@ msgstr "Tutti in città hanno una scheda e una storia.\nL'amicizia cresce serven
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Tutti quelli che hai incontrato, i loro gusti e come incontrare i più rari."
+
+msgid "Everything is in your box."
+msgstr "È tutto nella tua scatola."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Tutto esaurito! Riempi le bancarelle dal magazzino."
@@ -1977,9 +1980,6 @@ msgstr "In %s"
 msgid "In season"
 msgstr "Di stagione"
 
-msgid "In the box"
-msgstr "Nella scatola"
-
 msgid "In the last 24 minutes"
 msgstr "Negli ultimi 24 minuti"
 
@@ -2006,6 +2006,9 @@ msgstr "Retino"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "Retino: cattura gli scarabei sui vecchi alberi della foresta. Resta tuo."
+
+msgid "Inside one room, clear of the walls"
+msgstr "Dentro una stanza, lontano dai muri"
 
 msgid "Ishida"
 msgstr "Ishida"
@@ -3009,9 +3012,6 @@ msgstr "Fuori stagione ×1,5"
 msgid "Out of stock"
 msgstr "Esaurito"
 
-msgid "Outside (Esc)"
-msgstr "Fuori (Esc)"
-
 msgid "Outside the map"
 msgstr "Fuori dalla mappa"
 
@@ -3134,6 +3134,9 @@ msgstr "Posale: alzano l'atmosfera della città."
 
 msgid "Place..."
 msgstr "Posiziona…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "Posiziona… per arredare; clicca un mobile per spostarlo, R lo ruota, Canc lo ripone. Trascina per guardarti intorno."
 
 msgid "Places %d"
 msgstr "Postazioni %d"
@@ -4068,6 +4071,9 @@ msgstr "Il Traghettatore della lanterna"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "La ciotola era della moglie scomparsa. Lei ha preparato il tè ogni mattina per quarant'anni; ora lo prepara lui per lei."
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "La scatola è vuota: compra mobili nella scheda Negozio."
+
 msgid "The broken pier"
 msgstr "Il pontile rotto"
 
@@ -4272,6 +4278,9 @@ msgstr "Questo terreno è tuo."
 msgid "This one"
 msgstr "Questo"
 
+msgid "This piece belongs in another room"
+msgstr "Questo mobile va in un'altra stanza"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Questo posto serve da solo i suoi clienti. Un venditore assunto serve più in fretta e rifornisce, ed è pagato ogni giorno a mezzanotte; assumilo in Personale. Gli ordini li prendi tu."
 
@@ -4430,12 +4439,6 @@ msgstr "Ruota"
 
 msgid "Turn (R)"
 msgstr "Ruota (R)"
-
-msgid "Turn left (Q)"
-msgstr "Ruota a sinistra (Q)"
-
-msgid "Turn right (E)"
-msgstr "Ruota a destra (E)"
 
 msgid "Tutorial"
 msgstr "Tutorial"

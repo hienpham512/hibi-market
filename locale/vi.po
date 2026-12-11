@@ -927,6 +927,9 @@ msgstr "Bấm để đặt · R để xoay (Shift: 1°) · Delete để cất ·
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "Bấm để đặt ở đây · R xoay · Esc trả lại"
+
 msgid "Click to see how"
 msgstr "Bấm để xem cách làm"
 
@@ -1194,9 +1197,6 @@ msgstr "Xong!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "Kéo để nhìn khắp nhà; chạm vòng sáng để đặt nội thất, chạm món đồ để cất đi."
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"
 
@@ -1331,6 +1331,9 @@ msgstr "Ai trong thị trấn cũng có thẻ và câu chuyện riêng.\nTình b
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "Những người bạn đã gặp, sở thích của họ và cách gặp người hiếm."
+
+msgid "Everything is in your box."
+msgstr "Mọi thứ đều trong hộp của bạn."
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "Bán hết sạch rồi! Hãy lấy hàng từ kho bày lên sạp."
@@ -1977,9 +1980,6 @@ msgstr "Vào %s"
 msgid "In season"
 msgstr "Đang mùa"
 
-msgid "In the box"
-msgstr "Trong hộp"
-
 msgid "In the last 24 minutes"
 msgstr "Trong 24 phút qua"
 
@@ -2006,6 +2006,9 @@ msgstr "Vợt côn trùng"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "Vợt côn trùng: bắt bọ cánh cứng trên những cây cổ thụ trong rừng. Dùng mãi."
+
+msgid "Inside one room, clear of the walls"
+msgstr "Trong một phòng, không chạm tường"
 
 msgid "Ishida"
 msgstr "Ishida"
@@ -3009,9 +3012,6 @@ msgstr "Trái mùa ×1,5"
 msgid "Out of stock"
 msgstr "Hết hàng"
 
-msgid "Outside (Esc)"
-msgstr "Ra ngoài (Esc)"
-
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
 
@@ -3134,6 +3134,9 @@ msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
 
 msgid "Place..."
 msgstr "Đặt…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "Đặt… để bày nội thất; bấm vào món để dời, R xoay, Delete cất đi. Kéo để nhìn quanh."
 
 msgid "Places %d"
 msgstr "Chỗ %d"
@@ -4068,6 +4071,9 @@ msgstr "Người lái đò đèn lồng"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "Hộp trống: mua nội thất ở thẻ Cửa hàng."
+
 msgid "The broken pier"
 msgstr "Cầu tàu hỏng"
 
@@ -4272,6 +4278,9 @@ msgstr "Mảnh đất này là của bạn."
 msgid "This one"
 msgstr "Ô này"
 
+msgid "This piece belongs in another room"
+msgstr "Món này thuộc phòng khác"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn và bày thêm hàng, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên. Đơn hàng do bạn tự nhận."
 
@@ -4430,12 +4439,6 @@ msgstr "Xoay"
 
 msgid "Turn (R)"
 msgstr "Xoay (R)"
-
-msgid "Turn left (Q)"
-msgstr "Xoay trái (Q)"
-
-msgid "Turn right (E)"
-msgstr "Xoay phải (E)"
 
 msgid "Tutorial"
 msgstr "Hướng dẫn"

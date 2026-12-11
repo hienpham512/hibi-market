@@ -6263,7 +6263,13 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			game.guides_seen.append("farmhouse")
-			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_farmhouse(places.places[&"farm"])
+				await get_tree().create_timer(0.5).timeout
+				if _interior != null:  # (polish-02 #2: a tansu in hand over the bedroom, its footprint showing)
+					_interior._take("tansu", "")
+					_interior._mouse = _interior._camera.unproject_position(_interior._root.global_position + Vector3(5.0, 0, -3.5))
+					_interior._follow())
 		"farmhouse_back":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farmhouse")

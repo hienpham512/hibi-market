@@ -13,13 +13,7 @@ signal closed
 
 const ORIGIN: Vector3 = Vector3(0, 300, 0)  # (built far above the farm, out of every view)
 ## The house's rooms on the floor (x, z, width, depth; metres from the house's middle). The engawa is outside the walls.
-const RECTS: Dictionary = {
-	"kitchen": Rect2(-7.0, -5.0, 5.0, 8.0),
-	"living": Rect2(-2.0, -5.0, 5.0, 8.0),
-	"bedroom": Rect2(3.0, -5.0, 4.0, 4.5),
-	"bathroom": Rect2(3.0, -0.5, 4.0, 3.5),
-	"engawa": Rect2(-7.0, 3.0, 14.0, 1.6),
-}
+const RECTS: Dictionary = HouseRules.RECTS  # (polish-02 #2: the rules check footprints against the same rooms)
 const WALLS: Rect2 = Rect2(-7.0, -5.0, 14.0, 8.0)  # (the outer walls: the engawa is in front of them)
 const WALL_H: float = 2.4
 const PART_H: float = 0.75  # (the partitions between rooms: low, so every room shows)
@@ -38,8 +32,12 @@ var _root: Node3D
 var _static: Node3D  # (the house itself: merged into a few meshes once built)
 var _camera: Camera3D
 var _old_camera: Camera3D
-var _pieces: Dictionary = {}   # "room:slot" -> Node3D
-var _rings: Dictionary = {}    # "room:slot" -> MeshInstance3D
+var _pieces: Dictionary = {}   # item id -> Node3D
+## Polish-02 #2: the house's build mode (Hibi Town's way: the farm's bar, a piece in hand, its footprint).
+var _held: Dictionary = {}     # {piece, id ("" new), node, turn, from: {x, z, turn}}
+var _foot: MeshInstance3D
+var _session: Array = []       # what this session did, for Cancel: [{do: "place"|"move"|"clear", ...}]
+var _mouse: Vector2 = Vector2.ZERO
 var _outer: Array = []         # [node, outward normal (x, z)] the outer walls, for the cutaway
 var _mats: Dictionary = {}
 var _yaw: float = 35.0
@@ -132,7 +130,7 @@ func _build_house() -> void:
 	_irori()
 	_partitions(wood_dark, wood)
 	_outer_walls(wood_dark)
-	_rings_and_names()
+	_room_names()
 	MeshMerge.merge(_static)  # (hundreds of boards and mats: a few draw calls)
 	for side: Array in _outer:
 		MeshMerge.merge(side[0] as Node3D)
@@ -293,26 +291,9 @@ func _outer_walls(dark: StandardMaterial3D) -> void:
 
 
 ## The rings where furniture goes and each room's name on its floor.
-func _rings_and_names() -> void:
+func _room_names() -> void:
 	for id: String in HouseRules.ROOMS:
 		var r: Rect2 = RECTS[id]
-		for s: int in HouseRules.SLOTS:
-			var ring := MeshInstance3D.new()
-			var t := TorusMesh.new()
-			t.inner_radius = 0.3
-			t.outer_radius = 0.36
-			ring.mesh = t
-			var rm := StandardMaterial3D.new()
-			rm.albedo_color = Color(1.0, 0.86, 0.5, 0.7)
-			rm.emission_enabled = true
-			rm.emission = Color(1.0, 0.8, 0.4)
-			rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			ring.material_override = rm
-			ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			ring.position = _spot(id, s) + Vector3(0, 0.06, 0)
-			_root.add_child(ring)
-			_rings["%s:%d" % [id, s]] = ring
 		var name_tag := Label3D.new()
 		name_tag.text = tr(String(HouseRules.ROOM_NAMES[id]))
 		name_tag.font = UiStyle.BODY_FONT
@@ -323,47 +304,34 @@ func _rings_and_names() -> void:
 		name_tag.outline_modulate = Color(0.1, 0.07, 0.05, 0.7)
 		name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		name_tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		name_tag.position = Vector3(r.get_center().x, 0.5 + _floor_y(id), r.position.y + minf(1.7, r.size.y * 0.42) if id != "engawa" else r.get_center().y)
+		name_tag.position = Vector3(r.get_center().x, 1.6 + _floor_y(id), r.get_center().y)
 		_root.add_child(name_tag)
 
 
-## Where a room's spot is: three along the back, three nearer the front (the engawa's six in a row).
-func _spot(id: String, s: int) -> Vector3:
-	var r: Rect2 = RECTS[id]
-	if id == "engawa":
-		return Vector3(r.position.x + r.size.x * (float(s) + 0.5) / float(HouseRules.SLOTS), 0.0, r.get_center().y)
-	var col: int = s % 3
-	var back: bool = s < 3
-	var x: float = r.position.x + r.size.x * (0.2 + 0.3 * col)
-	var z: float = r.position.y + (0.75 if back else r.size.y * 0.6)
-	if id == "living" and not back and col == 1:
-		z += 1.4  # (in front of the hearth, not on it)
-	return Vector3(x, _floor_y(id), z)
-
-
-## Pieces as the rooms hold them now.
+## Pieces as the house holds them now (each where the player put it, turned its way).
 func _refresh() -> void:
 	for key: Variant in _pieces.keys():
 		(_pieces[key] as Node3D).queue_free()
 	_pieces.clear()
-	for id: String in HouseRules.ROOMS:
-		var placed: Dictionary = game.house_rooms.get(id, {})
-		for s: int in HouseRules.SLOTS:
-			var key: String = "%s:%d" % [id, s]
-			var has: bool = placed.has(str(s))
-			(_rings[key] as Node3D).visible = not has
-			if not has:
-				continue
-			var scene := load("res://assets/models/furniture/%s.glb" % String(placed[str(s)])) as PackedScene
-			if scene == null:
-				continue
-			var n: Node3D = scene.instantiate()
-			_root.add_child(n)
-			ToonMaterials.apply(n)
-			n.position = _spot(id, s)
-			if s < 3 and id != "engawa" and String(placed[str(s)]) in ["kakejiku", "bookshelf", "tansu", "byobu"]:
-				n.position.z = (RECTS[id] as Rect2).position.y + 0.3  # (tall things stand against the back wall)
-			_pieces[key] = n
+	for it: Variant in HouseRules.items(game):
+		if not _held.is_empty() and String(_held.get("id", "")) == String(it.id):
+			continue  # (in hand)
+		var n: Node3D = _model(String(it.piece))
+		if n == null:
+			continue
+		n.position = Vector3(float(it.x), _floor_y(HouseRules.room_at(float(it.x), float(it.z))), float(it.z))
+		n.rotation_degrees.y = -90.0 * int(it.turn)
+		_pieces[String(it.id)] = n
+
+
+func _model(piece: String) -> Node3D:
+	var scene := load("res://assets/models/furniture/%s.glb" % piece) as PackedScene
+	if scene == null:
+		return null
+	var n: Node3D = scene.instantiate()
+	_root.add_child(n)
+	ToonMaterials.apply(n)
+	return n
 
 
 # --- the camera ------------------------------------------------------------------------------------------------------
@@ -395,42 +363,218 @@ func _turn(by: float) -> void:
 # --- the bar and input -------------------------------------------------------------------------------------------------
 
 func _build_bar() -> void:
-	var bar: UiPanel = UiPanel.make(&"tag", Vector4(14, 8, 14, 8))
-	bar.anchor_left = 0.5
-	bar.anchor_right = 0.5
-	bar.anchor_top = 1.0
-	bar.anchor_bottom = 1.0
-	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	bar.offset_bottom = -16
+	var bar: BuildBar = BuildBar.make([["undo", "Turn left (Q)", func() -> void: _turn(-45.0)],
+		["redo", "Turn right (E)", func() -> void: _turn(45.0)]])  # (polish-02 #2/#4: the build bar the farm and market use)
+	bar.place_pressed.connect(open_place)
+	bar.cancel_pressed.connect(cancel_session)
+	bar.done_pressed.connect(close)
 	add_child(bar)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 12)
-	bar.add_child(row)
-	var left: Button = Icons.round_button("undo", tr("Turn left (Q)"), 40.0)
-	left.pressed.connect(func() -> void: _turn(-45.0))
-	row.add_child(left)
-	var title: Label = UiStyle.title(tr("Your farmhouse"), 14, UiPanel.TEXT)
-	title.custom_minimum_size = Vector2(170, 0)
+	var title: Label = UiStyle.title(tr("Your farmhouse"), 16, UiStyle.WORLD_TEXT)
+	title.anchor_left = 0.5
+	title.anchor_right = 0.5
+	title.offset_left = -200
+	title.offset_right = 200
+	title.offset_top = 16
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(title)
-	var right: Button = Icons.round_button("redo", tr("Turn right (E)"), 40.0)
-	right.pressed.connect(func() -> void: _turn(45.0))
-	row.add_child(right)
-	var out: Button = UiStyle.button(tr("Outside (Esc)"), 12)
-	out.pressed.connect(close)
-	row.add_child(out)
-	_hint = UiStyle.label(tr("Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."), 10, UiStyle.WORLD_TEXT)
+	title.add_theme_constant_override(&"outline_size", 8)
+	title.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
+	add_child(title)
+	_hint = UiStyle.label(tr("Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."), 10, UiStyle.WORLD_TEXT)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
-	_hint.offset_left = -360
-	_hint.offset_right = 360
-	_hint.offset_top = 20
+	_hint.offset_left = -380
+	_hint.offset_right = 380
+	_hint.offset_top = 48
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_constant_override(&"outline_size", 6)
 	_hint.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
 	add_child(_hint)
+
+
+## Place...: the furniture box first, then the shop (as the farm's Place window: what you have, and what to buy).
+func open_place() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Furniture")
+	var fill := func(win: CatalogWindow, owned: bool) -> void:
+		var box: Dictionary = HouseRules.boxed(game)
+		var any: bool = false
+		for piece: String in HouseRules.FURNITURE:
+			var spec: Array = HouseRules.FURNITURE[piece]
+			var have: int = int(box.get(piece, 0))
+			if owned != (have > 0):
+				continue
+			any = true
+			var room: String = String(spec[2])
+			var sub: String = ("×%d" % have) if owned else Money.t("%d銭") % int(spec[1])
+			if not room.is_empty():
+				sub += "  ·  " + tr(String(HouseRules.ROOM_NAMES[room]))
+			var pc: String = piece
+			win.card("furniture_" + piece if Icons.get_icon("furniture_" + piece) != null else "home", tr(String(spec[0])), sub,
+				owned or game.coins >= int(spec[1]), func() -> void:
+					win.close()
+					_take(pc, ""))
+		if not any:
+			win.note(tr("The box is empty: buy furniture in the Shop tab.") if owned else tr("Everything is in your box."))
+	w.tabs = [["storehouse", tr("You have"), func(win: CatalogWindow) -> void: fill.call(win, true)],
+		["shop", tr("Shop"), func(win: CatalogWindow) -> void: fill.call(win, false)]]
+	play.open_window(w)
+
+
+## A piece in hand: a new one (id "") or a placed one picked up.
+func _take(piece: String, id: String) -> void:
+	_drop()
+	var n: Node3D = _model(piece)
+	if n == null:
+		return
+	var from: Dictionary = {}
+	var turn: int = 0
+	for it: Variant in HouseRules.items(game):
+		if String(it.id) == id:
+			from = {"x": float(it.x), "z": float(it.z), "turn": int(it.turn)}
+			turn = int(it.turn)
+	_held = {"piece": piece, "id": id, "node": n, "turn": turn, "from": from}
+	if not id.is_empty() and _pieces.has(id):
+		(_pieces[id] as Node3D).queue_free()
+		_pieces.erase(id)
+	if _foot == null:
+		_foot = MeshInstance3D.new()
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE
+		_foot.mesh = plane
+		var fm := StandardMaterial3D.new()
+		fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_foot.material_override = fm
+		_foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_root.add_child(_foot)
+	_foot.visible = true
+	_follow()
+
+
+## The held piece put back (a new one just goes; a picked-up one returns to its place).
+func _drop() -> void:
+	if _held.is_empty():
+		return
+	(_held.node as Node3D).queue_free()
+	_held = {}
+	if _foot != null:
+		_foot.visible = false
+	_refresh()
+
+
+## Where the mouse points on the house's floor (house-local x, z), or INF.
+func _floor_point() -> Vector2:
+	var from: Vector3 = _camera.project_ray_origin(_mouse)
+	var dir: Vector3 = _camera.project_ray_normal(_mouse)
+	if absf(dir.y) < 0.0001:
+		return Vector2.INF
+	var t: float = (_root.global_position.y - from.y) / dir.y
+	if t < 0.0:
+		return Vector2.INF
+	var p: Vector3 = from + dir * t - _root.global_position
+	return Vector2(snappedf(p.x, HouseRules.GRID), snappedf(p.z, HouseRules.GRID))
+
+
+## The held piece follows the mouse; its footprint shows green where it fits, red (with why) where not.
+func _follow() -> void:
+	if _held.is_empty():
+		return
+	var at: Vector2 = _floor_point()
+	if at == Vector2.INF:
+		return
+	var piece: String = String(_held.piece)
+	var turn: int = int(_held.turn)
+	var why: StringName = HouseRules.fits(game, piece, at.x, at.y, turn, String(_held.id))
+	var y: float = _floor_y(HouseRules.room_at(at.x, at.y))
+	var n: Node3D = _held.node
+	n.position = Vector3(at.x, y, at.y)
+	n.rotation_degrees.y = -90.0 * turn
+	var rect: Rect2 = HouseRules.footprint(piece, at.x, at.y, turn)
+	_foot.position = Vector3(rect.get_center().x, y + 0.03, rect.get_center().y)
+	_foot.scale = Vector3(rect.size.x, 1.0, rect.size.y)
+	(_foot.material_override as StandardMaterial3D).albedo_color = Color(0.45, 0.95, 0.55, 0.45) if why == &"" else Color(1.0, 0.35, 0.3, 0.5)
+	_held["at"] = at
+	_held["why"] = why
+	_hint.text = tr(String(WHY.get(why, ""))) if why != &"" else tr("Click to put it here · R turns · Esc puts it back")
+
+
+const WHY: Dictionary = {&"out_of_house": "Inside one room, clear of the walls", &"wrong_room": "This piece belongs in another room",
+	&"occupied": "Something is already here"}
+const _WORDS_WHY: Array = ["Inside one room, clear of the walls", "This piece belongs in another room", "Something is already here",  # i18n
+	"Click to put it here · R turns · Esc puts it back"]  # i18n
+
+
+func _set_down() -> void:
+	if _held.is_empty() or String(_held.get("why", "x")) != "":
+		return
+	var at: Vector2 = _held.at
+	var piece: String = String(_held.piece)
+	var id: String = String(_held.id)
+	var turn: int = int(_held.turn)
+	var r: BackendResult
+	if id.is_empty():
+		r = await play.ask(&"place_furniture", {"piece": piece, "x": at.x, "z": at.y, "turn": turn})
+		if r.accepted:
+			_session.append({"do": "place", "id": String(r.data.id)})
+	else:
+		r = await play.ask(&"move_furniture", {"id": id, "x": at.x, "z": at.y, "turn": turn})
+		if r.accepted:
+			_session.append({"do": "move", "id": id, "from": _held.from})
+	if r.accepted:
+		play._sound(&"knock")
+		(_held.node as Node3D).queue_free()
+		_held = {}
+		_foot.visible = false
+		_refresh()
+
+
+## Delete: the held piece (or the one under the mouse) back into the furniture box.
+func _put_away() -> void:
+	var id: String = String(_held.get("id", "")) if not _held.is_empty() else _piece_under()
+	if id.is_empty():
+		_drop()
+		return
+	var it: Dictionary = {}
+	for x: Variant in HouseRules.items(game):
+		if String(x.id) == id:
+			it = (x as Dictionary).duplicate()
+	var r: BackendResult = await play.ask(&"clear_furniture", {"id": id})
+	if r.accepted:
+		_session.append({"do": "clear", "item": it})
+		play._sound(&"pop")
+		if not _held.is_empty():
+			(_held.node as Node3D).queue_free()
+			_held = {}
+			_foot.visible = false
+		_refresh()
+
+
+## The placed piece under the mouse ("" none): the nearest footprint round the floor point.
+func _piece_under() -> String:
+	var at: Vector2 = _floor_point()
+	if at == Vector2.INF:
+		return ""
+	for it: Variant in HouseRules.items(game):
+		if HouseRules.footprint(String(it.piece), float(it.x), float(it.z), int(it.turn)).grow(0.15).has_point(at):
+			return String(it.id)
+	return ""
+
+
+## Cancel: everything done since the house opened, undone (newest first), then out.
+func cancel_session() -> void:
+	_drop()
+	while not _session.is_empty():
+		var a: Dictionary = _session.pop_back()
+		match String(a.do):
+			"place":
+				await play.ask(&"undo_furniture", {"id": String(a.id)})
+			"move":
+				await play.ask(&"move_furniture", {"id": String(a.id), "x": float(a.from.x), "z": float(a.from.z), "turn": int(a.from.turn)})
+			"clear":
+				var it: Dictionary = a.item
+				await play.ask(&"place_furniture", {"piece": String(it.piece), "x": float(it.x), "z": float(it.z), "turn": int(it.turn)})
+	_refresh()
+	close()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -438,21 +582,32 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo:
 		match key.keycode:
 			KEY_ESCAPE:
-				close()
+				if not _held.is_empty():
+					_drop()
+				else:
+					close()
 			KEY_Q, KEY_LEFT, KEY_A:
 				_turn(-45.0)
 			KEY_E, KEY_RIGHT, KEY_D:
 				_turn(45.0)
+			KEY_R:
+				if not _held.is_empty():
+					_held.turn = (int(_held.turn) + 1) % 4
+					_follow()
+			KEY_DELETE, KEY_BACKSPACE:
+				_put_away()
 		get_viewport().set_input_as_handled()
 		return
 	var motion := event as InputEventMouseMotion
 	if motion != null:
+		_mouse = motion.position
 		if _press != Vector2.INF and (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 			if _dragging or motion.position.distance_to(_press) > 6.0:
 				_dragging = true
 				_yaw_to -= motion.relative.x * 0.35
 				_yaw = _yaw_to
 				_place_camera()
+		_follow()
 		return
 	var mb := event as InputEventMouseButton
 	if mb == null:
@@ -471,53 +626,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	var was_drag: bool = _dragging
 	_press = Vector2.INF
 	_dragging = false
-	if was_drag or mb.button_index != MOUSE_BUTTON_LEFT:
-		return
-	var best: String = ""
-	var best_d: float = 46.0
-	for key_id: String in _rings:
-		var parts: PackedStringArray = key_id.split(":")
-		var p: Vector3 = _root.global_position + _spot(parts[0], int(parts[1])) + Vector3(0, 0.25, 0)
-		if _camera.is_position_behind(p):
-			continue
-		var d: float = _camera.unproject_position(p).distance_to(mb.position)
-		if d < best_d:
-			best_d = d
-			best = key_id
-	if best.is_empty():
+	if was_drag:
 		return
 	get_viewport().set_input_as_handled()
-	var room_id: String = best.get_slice(":", 0)
-	var slot: int = int(best.get_slice(":", 1))
-	if (game.house_rooms.get(room_id, {}) as Dictionary).has(str(slot)):
-		var r: BackendResult = await play.ask(&"clear_furniture", {"room": room_id, "slot": slot})
-		if r.accepted:
-			play._sound(&"knock")
-			_refresh()
-	else:
-		_pick(room_id, slot)
-
-
-## The furniture that suits this room: its price, or "in the box" (free).
-func _pick(id: String, slot: int) -> void:
-	var w := CatalogWindow.new()
-	w.title = tr(String(HouseRules.ROOM_NAMES[id])) + "  ·  " + tr("Furniture")
-	w.tabs = [["home", tr("Furniture"), func(win: CatalogWindow) -> void:
-		var box: Dictionary = HouseRules.boxed(game)
-		for piece: String in HouseRules.FURNITURE:
-			if not HouseRules.suits(piece, id):
-				continue
-			var spec: Array = HouseRules.FURNITURE[piece]
-			var free: bool = int(box.get(piece, 0)) > 0
-			var pc: String = piece
-			win.card("home", tr(String(spec[0])), tr("In the box") if free else Money.t("%d銭") % int(spec[1]),
-				free or game.coins >= int(spec[1]), func() -> void:
-					var r: BackendResult = await play.ask(&"place_furniture", {"room": id, "slot": slot, "piece": pc})
-					if r.accepted:
-						play._sound(&"pop")
-						win.close()
-						_refresh())]]
-	play.open_window(w)
+	_mouse = mb.position
+	if mb.button_index == MOUSE_BUTTON_RIGHT:
+		_drop()
+		return
+	if not _held.is_empty():
+		_follow()
+		_set_down()
+		return
+	var id: String = _piece_under()
+	if not id.is_empty():
+		for it: Variant in HouseRules.items(game):
+			if String(it.id) == id:
+				_take(String(it.piece), id)
 
 
 func close() -> void:

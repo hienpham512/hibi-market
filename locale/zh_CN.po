@@ -927,6 +927,9 @@ msgstr "点击放置 · R 旋转（Shift：1°）· Delete 收起 · Esc 放回"
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "点击放在这里 · R 旋转 · Esc 放回"
+
 msgid "Click to see how"
 msgstr "点击查看做法"
 
@@ -1194,9 +1197,6 @@ msgstr "完成！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "拖动可环顾整座房子；点击发光的圆圈摆放家具，点击家具即可收起。"
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
 
@@ -1331,6 +1331,9 @@ msgstr "镇上每个人都有自己的卡片和故事。\n为他们服务、实�
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "你遇到的每位顾客、他们的喜好，以及如何遇见稀有顾客。"
+
+msgid "Everything is in your box."
+msgstr "全都在你的箱子里。"
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部卖光了！从仓库给摊位补货吧。"
@@ -1977,9 +1980,6 @@ msgstr "%s可种"
 msgid "In season"
 msgstr "当季"
 
-msgid "In the box"
-msgstr "已收纳"
-
 msgid "In the last 24 minutes"
 msgstr "最近 24 分钟"
 
@@ -2006,6 +2006,9 @@ msgstr "捕虫网"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "捕虫网：捕捉森林老树上的甲虫。永久保留。"
+
+msgid "Inside one room, clear of the walls"
+msgstr "放在同一个房间里，离开墙"
 
 msgid "Ishida"
 msgstr "石田"
@@ -3009,9 +3012,6 @@ msgstr "非当季 ×1.5"
 msgid "Out of stock"
 msgstr "缺货"
 
-msgid "Outside (Esc)"
-msgstr "出去（Esc）"
-
 msgid "Outside the map"
 msgstr "在地图外"
 
@@ -3134,6 +3134,9 @@ msgstr "放置它们：提升小镇氛围。"
 
 msgid "Place..."
 msgstr "放置…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "点“放置”来摆家具；点击家具可移动，R 旋转，Delete 收起。拖动环视。"
 
 msgid "Places %d"
 msgstr "位置 %d"
@@ -4068,6 +4071,9 @@ msgstr "灯守"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "箱子是空的：在商店页购买家具。"
+
 msgid "The broken pier"
 msgstr "破旧的码头"
 
@@ -4272,6 +4278,9 @@ msgstr "这块地是你的。"
 msgid "This one"
 msgstr "这块"
 
+msgid "This piece belongs in another room"
+msgstr "这件家具属于另一个房间"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货，每天午夜领工钱；在“员工”里雇用。订单由你亲自接。"
 
@@ -4430,12 +4439,6 @@ msgstr "旋转"
 
 msgid "Turn (R)"
 msgstr "旋转 (R)"
-
-msgid "Turn left (Q)"
-msgstr "向左转 (Q)"
-
-msgid "Turn right (E)"
-msgstr "向右转 (E)"
 
 msgid "Tutorial"
 msgstr "教程"

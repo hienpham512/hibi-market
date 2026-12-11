@@ -927,6 +927,9 @@ msgstr "クリックで置く・Rで回す（Shift：1°）・Deleteでしまう
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
 
+msgid "Click to put it here · R turns · Esc puts it back"
+msgstr "クリックでここに置く · Rで回す · Escで戻す"
+
 msgid "Click to see how"
 msgstr "クリックでやり方を見る"
 
@@ -1194,9 +1197,6 @@ msgstr "完了！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
-msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
-msgstr "ドラッグで家じゅうを見回せます。光る輪をタップで家具を置き、家具をタップでしまいます。"
-
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"
 
@@ -1331,6 +1331,9 @@ msgstr "町の誰にでもカードと物語があります。\nお店で応対�
 
 msgid "Everyone you have met, their likes and how to meet the rare ones."
 msgstr "出会ったお客さん、好きなもの、珍しいお客さんに会う方法。"
+
+msgid "Everything is in your box."
+msgstr "すべて箱に入っています。"
 
 msgid "Everything is sold out! Fill your stalls from the storehouse."
 msgstr "全部売り切れ！蔵から店に品物を並べましょう。"
@@ -1977,9 +1980,6 @@ msgstr "%sに"
 msgid "In season"
 msgstr "旬"
 
-msgid "In the box"
-msgstr "しまってある"
-
 msgid "In the last 24 minutes"
 msgstr "この24分間"
 
@@ -2006,6 +2006,9 @@ msgstr "虫取り網"
 
 msgid "Insect net: catches the beetles on the forest's old trees. Kept."
 msgstr "虫取り網：森の古い木のカブトムシを捕まえます。ずっと使えます。"
+
+msgid "Inside one room, clear of the walls"
+msgstr "ひとつの部屋の中、壁から離して"
 
 msgid "Ishida"
 msgstr "石田"
@@ -3009,9 +3012,6 @@ msgstr "季節外れ ×1.5"
 msgid "Out of stock"
 msgstr "売り切れ"
 
-msgid "Outside (Esc)"
-msgstr "外へ（Esc）"
-
 msgid "Outside the map"
 msgstr "地図の外です"
 
@@ -3134,6 +3134,9 @@ msgstr "置きましょう：町の雰囲気が上がります。"
 
 msgid "Place..."
 msgstr "置く…"
+
+msgid "Place... to furnish; click a piece to move it, R turns it, Delete puts it away. Drag to look round."
+msgstr "「置く」で家具を入れる。家具をクリックで移動、Rで回転、Deleteでしまう。ドラッグで見回す。"
 
 msgid "Places %d"
 msgstr "場所 %d"
@@ -4068,6 +4071,9 @@ msgstr "灯守"
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "その茶碗は亡くなった奥さんのものでした。四十年、毎朝お茶をいれてくれた人。今は彼が彼女のためにいれています。"
 
+msgid "The box is empty: buy furniture in the Shop tab."
+msgstr "箱は空です：店のタブで家具を買いましょう。"
+
 msgid "The broken pier"
 msgstr "壊れた桟橋"
 
@@ -4272,6 +4278,9 @@ msgstr "この土地はあなたのものです。"
 msgid "This one"
 msgstr "これ"
 
+msgid "This piece belongs in another room"
+msgstr "これは別の部屋に置く物です"
+
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客して品出しもし、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。注文を受けるのはあなたです。"
 
@@ -4430,12 +4439,6 @@ msgstr "回す"
 
 msgid "Turn (R)"
 msgstr "回す (R)"
-
-msgid "Turn left (Q)"
-msgstr "左に回す (Q)"
-
-msgid "Turn right (E)"
-msgstr "右に回す (E)"
 
 msgid "Tutorial"
 msgstr "チュートリアル"

@@ -1,21 +1,39 @@
 class_name HouseRules
 extends RefCounted
-## D260 (overnight list item 11): the farmhouse's rooms and their furniture, as rules.
-##   place_furniture {room, slot, piece}   buys the piece (coins) and puts it on that spot of the room
-##   clear_furniture {room, slot}          takes it away (back to the furniture box: placed again for free)
-## Rooms: kitchen, living room (with the engawa in front), bedroom, bathroom; each has SLOTS spots.
+## D260, polish-02 #2 (the owner: "rebuild the farmhouse and its decoration footprints the way Hibi Town's farmhouse is
+## made"): the farmhouse is furnished like Hibi Town's house: each piece stands where the player puts it (a 25 cm grid,
+## four turns), takes the floor its model needs (its footprint), and can't overlap another piece, the hearth or the
+## walls; the room it stands in decides whether it suits (no futon in the kitchen). Rules (a request each):
+##   place_furniture {piece, x, z, turn}   from the furniture box (free) or bought; returns its id
+##   move_furniture  {id, x, z, turn}      moved or turned
+##   clear_furniture {id}                  back into the furniture box
+##   undo_furniture  {id}                  a piece placed this session taken back (its coins back if it was bought)
+## x, z: metres from the house's middle (FarmhouseInterior builds the house round the same numbers).
 
 const ROOMS: Array[String] = ["kitchen", "living", "bedroom", "bathroom", "engawa"]
 const ROOM_NAMES: Dictionary = {"kitchen": "Kitchen", "living": "Living room", "bedroom": "Bedroom", "bathroom": "Bathroom", "engawa": "Engawa"}
 const _WORDS: Array = ["Kitchen", "Living room", "Bedroom", "Bathroom", "Engawa"]  # i18n
-const SLOTS: int = 6
-## piece -> [name, coins, rooms it suits ("" any)]
+## The rooms on the floor (x, z, width, depth; metres from the house's middle); the engawa is outside the walls.
+const RECTS: Dictionary = {
+	"kitchen": Rect2(-7.0, -5.0, 5.0, 8.0),
+	"living": Rect2(-2.0, -5.0, 5.0, 8.0),
+	"bedroom": Rect2(3.0, -5.0, 4.0, 4.5),
+	"bathroom": Rect2(3.0, -0.5, 4.0, 3.5),
+	"engawa": Rect2(-7.0, 3.0, 14.0, 1.6),
+}
+## The irori hearth in the living room (nothing stands on it).
+const HEARTH: Rect2 = Rect2(-0.1, -2.0, 1.2, 1.2)
+const GRID: float = 0.25
+const WALL_GAP: float = 0.05
+## piece -> [name, coins, the room it suits ("" any), footprint width, depth (m, from its model)]
 const FURNITURE: Dictionary = {
-	"kotatsu": ["Kotatsu table", 180, "living"], "futon": ["Futon", 120, "bedroom"], "tansu": ["Tansu chest", 220, ""],
-	"chabudai": ["Low table", 90, ""], "zabuton": ["Floor cushions", 40, ""], "kamado": ["Kamado stove", 260, "kitchen"],
-	"ofuro": ["Wooden bath", 300, "bathroom"], "kakejiku": ["Hanging scroll", 110, ""], "ikebana": ["Ikebana", 80, ""],
-	"tea_set": ["Tea set", 60, ""], "byobu": ["Folding screen", 240, ""], "bookshelf": ["Bookshelf", 150, ""],
-	"cat_bed": ["Cat's bed", 70, ""],
+	"kotatsu": ["Kotatsu table", 180, "living", 0.95, 0.95], "futon": ["Futon", 120, "bedroom", 1.0, 2.0],
+	"tansu": ["Tansu chest", 220, "", 1.0, 0.55], "chabudai": ["Low table", 90, "", 0.9, 0.9],
+	"zabuton": ["Floor cushions", 40, "", 1.25, 0.55], "kamado": ["Kamado stove", 260, "kitchen", 1.2, 0.74],
+	"ofuro": ["Wooden bath", 300, "bathroom", 1.75, 1.22], "kakejiku": ["Hanging scroll", 110, "", 0.66, 0.11],
+	"ikebana": ["Ikebana", 80, "", 0.4, 0.4], "tea_set": ["Tea set", 60, "", 0.5, 0.35],
+	"byobu": ["Folding screen", 240, "", 1.78, 0.17], "bookshelf": ["Bookshelf", 150, "", 0.9, 0.35],
+	"cat_bed": ["Cat's bed", 70, "", 0.6, 0.6],
 }
 const _WORDS_F: Array = ["Kotatsu table", "Futon", "Tansu chest", "Low table", "Floor cushions", "Kamado stove", "Wooden bath",  # i18n
 	"Hanging scroll", "Ikebana", "Tea set", "Folding screen", "Bookshelf", "Cat's bed"]  # i18n
@@ -28,7 +46,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"place_furniture", &"clear_furniture"]:
+	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -42,16 +60,89 @@ static func boxed(state: GameState) -> Dictionary:
 	return state.house_rooms.get("_box", {})
 
 
+## The floor a piece takes standing at x, z turned `turn` quarters.
+static func footprint(piece: String, x: float, z: float, turn: int) -> Rect2:
+	var spec: Array = FURNITURE[piece]
+	var s := Vector2(float(spec[3]), float(spec[4]))
+	if turn % 2 == 1:
+		s = Vector2(s.y, s.x)
+	return Rect2(Vector2(x, z) - s * 0.5, s)
+
+
+## The room a point is in ("" outside the house).
+static func room_at(x: float, z: float) -> String:
+	for id: String in ROOMS:
+		if (RECTS[id] as Rect2).has_point(Vector2(x, z)):
+			return id
+	return ""
+
+
+## The placed pieces: [{id, piece, x, z, turn, paid}]. A save from before #2 (pieces on numbered spots) is turned into
+## places once, where those spots stood.
+static func items(state: GameState) -> Array:
+	if not state.house_rooms.has("_items"):
+		var out: Array = []
+		var n: int = 0
+		for room: String in ROOMS:
+			var placed: Dictionary = state.house_rooms.get(room, {})
+			for slot: Variant in placed:
+				var at: Vector2 = old_spot(room, int(slot))
+				n += 1
+				out.append({"id": "h%d" % n, "piece": String(placed[slot]), "x": at.x, "z": at.y, "turn": 0, "paid": 0})
+			state.house_rooms.erase(room)
+		state.house_rooms["_items"] = out
+		state.house_rooms["_next"] = n + 1
+	return state.house_rooms["_items"]
+
+
+## Where a room's numbered spot was before #2 (three along the back, three nearer the front; the engawa's six in a row).
+static func old_spot(room: String, s: int) -> Vector2:
+	var r: Rect2 = RECTS[room]
+	if room == "engawa":
+		return Vector2(r.position.x + r.size.x * (float(s) + 0.5) / 6.0, r.get_center().y)
+	var col: int = s % 3
+	var back: bool = s < 3
+	var x: float = r.position.x + r.size.x * (0.2 + 0.3 * col)
+	var z: float = r.position.y + (0.75 if back else r.size.y * 0.6)
+	if room == "living" and not back and col == 1:
+		z += 1.4
+	return Vector2(x, z)
+
+
+## Can this piece stand here? "" or why not: out_of_house, wrong_room, occupied.
+static func fits(state: GameState, piece: String, x: float, z: float, turn: int, ignore_id: String = "") -> StringName:
+	var rect: Rect2 = footprint(piece, x, z, turn)
+	var room: String = room_at(x, z)
+	if room.is_empty() or not (RECTS[room] as Rect2).grow(-WALL_GAP).encloses(rect):
+		return &"out_of_house"  # (wholly inside one room: walls and partitions stay clear)
+	if not suits(piece, room):
+		return &"wrong_room"
+	if rect.grow(-0.02).intersects(HEARTH):
+		return &"occupied"
+	for it: Variant in items(state):
+		if String(it.id) == ignore_id:
+			continue
+		if rect.grow(-0.02).intersects(footprint(String(it.piece), float(it.x), float(it.z), int(it.turn))):
+			return &"occupied"
+	return &""
+
+
+static func _snap(v: float) -> float:
+	return snappedf(v, GRID)
+
+
 func _place_furniture(r: BackendRequest) -> BackendResult:
-	var room := String(r.payload.get("room", ""))
-	var slot: int = int(r.payload.get("slot", -1))
 	var piece := String(r.payload.get("piece", ""))
-	if not ROOMS.has(room) or slot < 0 or slot >= SLOTS or not FURNITURE.has(piece) or not suits(piece, room):
+	if not FURNITURE.has(piece):
 		return BackendResult.refuse("", &"bad_request")
-	var placed: Dictionary = game.house_rooms.get(room, {})
-	if placed.has(str(slot)):
-		return BackendResult.refuse("", &"lot_taken")
+	var x: float = _snap(float(r.payload.get("x", 0.0)))
+	var z: float = _snap(float(r.payload.get("z", 0.0)))
+	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var why: StringName = fits(game, piece, x, z, turn)
+	if why != &"":
+		return BackendResult.refuse("", why)
 	var box: Dictionary = boxed(game)
+	var paid: int = 0
 	if int(box.get(piece, 0)) > 0:  # (from the furniture box: free)
 		box[piece] = int(box[piece]) - 1
 	else:
@@ -60,24 +151,66 @@ func _place_furniture(r: BackendRequest) -> BackendResult:
 			return BackendResult.refuse("", &"not_enough_coins")
 		game.coins -= cost
 		game.spend("decorations", cost)
-	placed[str(slot)] = piece
-	game.house_rooms[room] = placed
+		paid = cost
+	var list: Array = items(game)
+	var n: int = int(game.house_rooms.get("_next", list.size() + 1))
+	var id := "h%d" % n
+	game.house_rooms["_next"] = n + 1
+	list.append({"id": id, "piece": piece, "x": x, "z": z, "turn": turn, "paid": paid})
 	game.house_rooms["_box"] = box
 	game.record(&"furniture")
 	game.notify()
-	return BackendResult.accept("", {"piece": piece})
+	return BackendResult.accept("", {"piece": piece, "id": id})
+
+
+func _find(id: String) -> Dictionary:
+	for it: Variant in items(game):
+		if String(it.id) == id:
+			return it
+	return {}
+
+
+func _move_furniture(r: BackendRequest) -> BackendResult:
+	var it: Dictionary = _find(String(r.payload.get("id", "")))
+	if it.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var x: float = _snap(float(r.payload.get("x", 0.0)))
+	var z: float = _snap(float(r.payload.get("z", 0.0)))
+	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
+	var why: StringName = fits(game, String(it.piece), x, z, turn, String(it.id))
+	if why != &"":
+		return BackendResult.refuse("", why)
+	it.x = x
+	it.z = z
+	it.turn = turn
+	game.notify()
+	return BackendResult.accept("", {"id": String(it.id)})
 
 
 func _clear_furniture(r: BackendRequest) -> BackendResult:
-	var room := String(r.payload.get("room", ""))
-	var slot := str(int(r.payload.get("slot", -1)))
-	var placed: Dictionary = game.house_rooms.get(room, {})
-	if not placed.has(slot):
+	var it: Dictionary = _find(String(r.payload.get("id", "")))
+	if it.is_empty():
 		return BackendResult.refuse("", &"bad_request")
-	var piece: String = String(placed[slot])
-	placed.erase(slot)
+	items(game).erase(it)
 	var box: Dictionary = boxed(game)
-	box[piece] = int(box.get(piece, 0)) + 1
+	box[String(it.piece)] = int(box.get(String(it.piece), 0)) + 1
 	game.house_rooms["_box"] = box
 	game.notify()
-	return BackendResult.accept("", {"piece": piece})
+	return BackendResult.accept("", {"piece": String(it.piece)})
+
+
+## Cancel in the house's build mode: a piece placed this session goes back where it came from (coins or the box).
+func _undo_furniture(r: BackendRequest) -> BackendResult:
+	var it: Dictionary = _find(String(r.payload.get("id", "")))
+	if it.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	items(game).erase(it)
+	if int(it.get("paid", 0)) > 0:
+		game.coins += int(it.paid)
+		game.spend("decorations", -int(it.paid))
+	else:
+		var box: Dictionary = boxed(game)
+		box[String(it.piece)] = int(box.get(String(it.piece), 0)) + 1
+		game.house_rooms["_box"] = box
+	game.notify()
+	return BackendResult.accept("", {"piece": String(it.piece)})
