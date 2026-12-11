@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8bjxic0cney4"
 path.s3tc="res://.godot/imported/strawberry_0_leafvein_a.png-f68d896b32698a6dcba1794d2577b2cd.s3tc.ctex"
-path.etc2="res://.godot/imported/strawberry_0_leafvein_a.png-f68d896b32698a6dcba1794d2577b2cd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/strawberry_0_leafvein_a.png"
-dest_files=["res://.godot/imported/strawberry_0_leafvein_a.png-f68d896b32698a6dcba1794d2577b2cd.s3tc.ctex", "res://.godot/imported/strawberry_0_leafvein_a.png-f68d896b32698a6dcba1794d2577b2cd.etc2.ctex"]
+dest_files=["res://.godot/imported/strawberry_0_leafvein_a.png-f68d896b32698a6dcba1794d2577b2cd.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c16h2agq2tr4y"
 path.s3tc="res://.godot/imported/char_customer_c04_fumi_face_c04_fumi.png-50fb752786138af76ad0a7ed477b9671.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c04_fumi_face_c04_fumi.png-50fb752786138af76ad0a7ed477b9671.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c04_fumi/char_customer_c04_fumi_face_c04_fumi.png"
-dest_files=["res://.godot/imported/char_customer_c04_fumi_face_c04_fumi.png-50fb752786138af76ad0a7ed477b9671.s3tc.ctex", "res://.godot/imported/char_customer_c04_fumi_face_c04_fumi.png-50fb752786138af76ad0a7ed477b9671.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c04_fumi_face_c04_fumi.png-50fb752786138af76ad0a7ed477b9671.s3tc.ctex"]
 
 [params]
 

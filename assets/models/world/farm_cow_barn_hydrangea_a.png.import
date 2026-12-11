@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddbjf805au5h8"
 path.s3tc="res://.godot/imported/farm_cow_barn_hydrangea_a.png-f46d7c5dd7b5b3bc2d367cbdb95d9478.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_cow_barn_hydrangea_a.png-f46d7c5dd7b5b3bc2d367cbdb95d9478.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cow_barn_hydrangea_a.png"
-dest_files=["res://.godot/imported/farm_cow_barn_hydrangea_a.png-f46d7c5dd7b5b3bc2d367cbdb95d9478.s3tc.ctex", "res://.godot/imported/farm_cow_barn_hydrangea_a.png-f46d7c5dd7b5b3bc2d367cbdb95d9478.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_cow_barn_hydrangea_a.png-f46d7c5dd7b5b3bc2d367cbdb95d9478.s3tc.ctex"]
 
 [params]
 

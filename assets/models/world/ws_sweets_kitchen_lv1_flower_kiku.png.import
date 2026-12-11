@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctk377l07vra5"
 path.s3tc="res://.godot/imported/ws_sweets_kitchen_lv1_flower_kiku.png-8e79598f9a2d857b1a2b4ffbcae5f9ea.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sweets_kitchen_lv1_flower_kiku.png-8e79598f9a2d857b1a2b4ffbcae5f9ea.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sweets_kitchen_lv1_flower_kiku.png"
-dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_flower_kiku.png-8e79598f9a2d857b1a2b4ffbcae5f9ea.s3tc.ctex", "res://.godot/imported/ws_sweets_kitchen_lv1_flower_kiku.png-8e79598f9a2d857b1a2b4ffbcae5f9ea.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_flower_kiku.png-8e79598f9a2d857b1a2b4ffbcae5f9ea.s3tc.ctex"]
 
 [params]
 

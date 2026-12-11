@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://sh40eb1chre3"
 path.s3tc="res://.godot/imported/stall_masks_lv2_mask_cat.png-1909bf484ba0c121a5599d52c65e3ee3.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_masks_lv2_mask_cat.png-1909bf484ba0c121a5599d52c65e3ee3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_masks_lv2_mask_cat.png"
-dest_files=["res://.godot/imported/stall_masks_lv2_mask_cat.png-1909bf484ba0c121a5599d52c65e3ee3.s3tc.ctex", "res://.godot/imported/stall_masks_lv2_mask_cat.png-1909bf484ba0c121a5599d52c65e3ee3.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_masks_lv2_mask_cat.png-1909bf484ba0c121a5599d52c65e3ee3.s3tc.ctex"]
 
 [params]
 

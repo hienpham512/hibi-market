@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbkih7ti18lu"
 path.s3tc="res://.godot/imported/cabbage_0_leafvein_a.png-d6f782654c4e2d0696f75de3ad8e862d.s3tc.ctex"
-path.etc2="res://.godot/imported/cabbage_0_leafvein_a.png-d6f782654c4e2d0696f75de3ad8e862d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/cabbage_0_leafvein_a.png"
-dest_files=["res://.godot/imported/cabbage_0_leafvein_a.png-d6f782654c4e2d0696f75de3ad8e862d.s3tc.ctex", "res://.godot/imported/cabbage_0_leafvein_a.png-d6f782654c4e2d0696f75de3ad8e862d.etc2.ctex"]
+dest_files=["res://.godot/imported/cabbage_0_leafvein_a.png-d6f782654c4e2d0696f75de3ad8e862d.s3tc.ctex"]
 
 [params]
 

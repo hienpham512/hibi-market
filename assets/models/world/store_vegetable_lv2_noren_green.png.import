@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://du3bp3gf1g40k"
 path.s3tc="res://.godot/imported/store_vegetable_lv2_noren_green.png-cfbb857427135c5b7c358765453fe72f.s3tc.ctex"
-path.etc2="res://.godot/imported/store_vegetable_lv2_noren_green.png-cfbb857427135c5b7c358765453fe72f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_vegetable_lv2_noren_green.png"
-dest_files=["res://.godot/imported/store_vegetable_lv2_noren_green.png-cfbb857427135c5b7c358765453fe72f.s3tc.ctex", "res://.godot/imported/store_vegetable_lv2_noren_green.png-cfbb857427135c5b7c358765453fe72f.etc2.ctex"]
+dest_files=["res://.godot/imported/store_vegetable_lv2_noren_green.png-cfbb857427135c5b7c358765453fe72f.s3tc.ctex"]
 
 [params]
 

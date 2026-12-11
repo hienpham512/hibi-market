@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://f6n0ovcgb64b"
 path.s3tc="res://.godot/imported/farm_paddy_a_leafatlas_willow.png-f414a7e4745ae924447a78061d590b03.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_paddy_a_leafatlas_willow.png-f414a7e4745ae924447a78061d590b03.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_paddy_a_leafatlas_willow.png"
-dest_files=["res://.godot/imported/farm_paddy_a_leafatlas_willow.png-f414a7e4745ae924447a78061d590b03.s3tc.ctex", "res://.godot/imported/farm_paddy_a_leafatlas_willow.png-f414a7e4745ae924447a78061d590b03.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_paddy_a_leafatlas_willow.png-f414a7e4745ae924447a78061d590b03.s3tc.ctex"]
 
 [params]
 

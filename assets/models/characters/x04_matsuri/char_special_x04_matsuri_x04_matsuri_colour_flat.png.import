@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyn50dncubfr7"
 path.s3tc="res://.godot/imported/char_special_x04_matsuri_x04_matsuri_colour_flat.png-7f77dcee6dcc893587997a8d5dab87bf.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x04_matsuri_x04_matsuri_colour_flat.png-7f77dcee6dcc893587997a8d5dab87bf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x04_matsuri/char_special_x04_matsuri_x04_matsuri_colour_flat.png"
-dest_files=["res://.godot/imported/char_special_x04_matsuri_x04_matsuri_colour_flat.png-7f77dcee6dcc893587997a8d5dab87bf.s3tc.ctex", "res://.godot/imported/char_special_x04_matsuri_x04_matsuri_colour_flat.png-7f77dcee6dcc893587997a8d5dab87bf.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x04_matsuri_x04_matsuri_colour_flat.png-7f77dcee6dcc893587997a8d5dab87bf.s3tc.ctex"]
 
 [params]
 

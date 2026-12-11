@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://omoi0qe0j8m8"
 path.s3tc="res://.godot/imported/farm_cow_barn_thatch_fringe.png-7206b69ae78ec3dfaa2406713ad1dba0.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_cow_barn_thatch_fringe.png-7206b69ae78ec3dfaa2406713ad1dba0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cow_barn_thatch_fringe.png"
-dest_files=["res://.godot/imported/farm_cow_barn_thatch_fringe.png-7206b69ae78ec3dfaa2406713ad1dba0.s3tc.ctex", "res://.godot/imported/farm_cow_barn_thatch_fringe.png-7206b69ae78ec3dfaa2406713ad1dba0.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_cow_barn_thatch_fringe.png-7206b69ae78ec3dfaa2406713ad1dba0.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvx05v65128x1"
 path.s3tc="res://.godot/imported/char_spirit_y12_komainu_face_y12_komainu.png-1bdd5fbd17ccb1c709444906b409817b.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y12_komainu_face_y12_komainu.png-1bdd5fbd17ccb1c709444906b409817b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y12_komainu/char_spirit_y12_komainu_face_y12_komainu.png"
-dest_files=["res://.godot/imported/char_spirit_y12_komainu_face_y12_komainu.png-1bdd5fbd17ccb1c709444906b409817b.s3tc.ctex", "res://.godot/imported/char_spirit_y12_komainu_face_y12_komainu.png-1bdd5fbd17ccb1c709444906b409817b.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y12_komainu_face_y12_komainu.png-1bdd5fbd17ccb1c709444906b409817b.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpfxx05r0rjg"
 path.s3tc="res://.godot/imported/hedge_box_a_leafatlas_a.png-6e3e68a586546cd83637eb58ed51bb47.s3tc.ctex"
-path.etc2="res://.godot/imported/hedge_box_a_leafatlas_a.png-6e3e68a586546cd83637eb58ed51bb47.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/hedge_box_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/hedge_box_a_leafatlas_a.png-6e3e68a586546cd83637eb58ed51bb47.s3tc.ctex", "res://.godot/imported/hedge_box_a_leafatlas_a.png-6e3e68a586546cd83637eb58ed51bb47.etc2.ctex"]
+dest_files=["res://.godot/imported/hedge_box_a_leafatlas_a.png-6e3e68a586546cd83637eb58ed51bb47.s3tc.ctex"]
 
 [params]
 

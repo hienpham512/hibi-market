@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bswqbpx6o7ov6"
 path.s3tc="res://.godot/imported/tree_ginkgo_a_leafatlas_ginkgo.png-5426208ec519df3f0c5996aa350b9c85.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_ginkgo_a_leafatlas_ginkgo.png-5426208ec519df3f0c5996aa350b9c85.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_ginkgo_a_leafatlas_ginkgo.png"
-dest_files=["res://.godot/imported/tree_ginkgo_a_leafatlas_ginkgo.png-5426208ec519df3f0c5996aa350b9c85.s3tc.ctex", "res://.godot/imported/tree_ginkgo_a_leafatlas_ginkgo.png-5426208ec519df3f0c5996aa350b9c85.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_ginkgo_a_leafatlas_ginkgo.png-5426208ec519df3f0c5996aa350b9c85.s3tc.ctex"]
 
 [params]
 

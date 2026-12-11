@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://4x3br43exw8w"
 path.s3tc="res://.godot/imported/store_vegetable_lv3_leafclump_a.png-67a64d9b6955278e6e64d096b8cc634a.s3tc.ctex"
-path.etc2="res://.godot/imported/store_vegetable_lv3_leafclump_a.png-67a64d9b6955278e6e64d096b8cc634a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_vegetable_lv3_leafclump_a.png"
-dest_files=["res://.godot/imported/store_vegetable_lv3_leafclump_a.png-67a64d9b6955278e6e64d096b8cc634a.s3tc.ctex", "res://.godot/imported/store_vegetable_lv3_leafclump_a.png-67a64d9b6955278e6e64d096b8cc634a.etc2.ctex"]
+dest_files=["res://.godot/imported/store_vegetable_lv3_leafclump_a.png-67a64d9b6955278e6e64d096b8cc634a.s3tc.ctex"]
 
 [params]
 

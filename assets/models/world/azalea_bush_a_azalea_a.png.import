@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cegsmfa5pksd1"
 path.s3tc="res://.godot/imported/azalea_bush_a_azalea_a.png-0a2be33fa2e7ac1dda2b8b28cc9a48f0.s3tc.ctex"
-path.etc2="res://.godot/imported/azalea_bush_a_azalea_a.png-0a2be33fa2e7ac1dda2b8b28cc9a48f0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/azalea_bush_a_azalea_a.png"
-dest_files=["res://.godot/imported/azalea_bush_a_azalea_a.png-0a2be33fa2e7ac1dda2b8b28cc9a48f0.s3tc.ctex", "res://.godot/imported/azalea_bush_a_azalea_a.png-0a2be33fa2e7ac1dda2b8b28cc9a48f0.etc2.ctex"]
+dest_files=["res://.godot/imported/azalea_bush_a_azalea_a.png-0a2be33fa2e7ac1dda2b8b28cc9a48f0.s3tc.ctex"]
 
 [params]
 

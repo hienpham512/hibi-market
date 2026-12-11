@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1j4kr1c331tq"
 path.s3tc="res://.godot/imported/stall_taiyaki_lv2_taiyaki_side.png-7ad3d963a2fb2b1ec3673116d541e354.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_taiyaki_lv2_taiyaki_side.png-7ad3d963a2fb2b1ec3673116d541e354.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_taiyaki_lv2_taiyaki_side.png"
-dest_files=["res://.godot/imported/stall_taiyaki_lv2_taiyaki_side.png-7ad3d963a2fb2b1ec3673116d541e354.s3tc.ctex", "res://.godot/imported/stall_taiyaki_lv2_taiyaki_side.png-7ad3d963a2fb2b1ec3673116d541e354.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_taiyaki_lv2_taiyaki_side.png-7ad3d963a2fb2b1ec3673116d541e354.s3tc.ctex"]
 
 [params]
 

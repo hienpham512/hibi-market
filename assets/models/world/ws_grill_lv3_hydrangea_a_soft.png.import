@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3r5ixb30sn3o"
 path.s3tc="res://.godot/imported/ws_grill_lv3_hydrangea_a_soft.png-5bda8c6e141c3f43b3d56fd42e6b568b.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_grill_lv3_hydrangea_a_soft.png-5bda8c6e141c3f43b3d56fd42e6b568b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_grill_lv3_hydrangea_a_soft.png"
-dest_files=["res://.godot/imported/ws_grill_lv3_hydrangea_a_soft.png-5bda8c6e141c3f43b3d56fd42e6b568b.s3tc.ctex", "res://.godot/imported/ws_grill_lv3_hydrangea_a_soft.png-5bda8c6e141c3f43b3d56fd42e6b568b.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_grill_lv3_hydrangea_a_soft.png-5bda8c6e141c3f43b3d56fd42e6b568b.s3tc.ctex"]
 
 [params]
 

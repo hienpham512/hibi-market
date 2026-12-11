@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctnbqpld5gl53"
 path.s3tc="res://.godot/imported/store_tofu_lv1_noren_white.png-2e7a505f8a5c9701f969460f8fa9a98c.s3tc.ctex"
-path.etc2="res://.godot/imported/store_tofu_lv1_noren_white.png-2e7a505f8a5c9701f969460f8fa9a98c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_tofu_lv1_noren_white.png"
-dest_files=["res://.godot/imported/store_tofu_lv1_noren_white.png-2e7a505f8a5c9701f969460f8fa9a98c.s3tc.ctex", "res://.godot/imported/store_tofu_lv1_noren_white.png-2e7a505f8a5c9701f969460f8fa9a98c.etc2.ctex"]
+dest_files=["res://.godot/imported/store_tofu_lv1_noren_white.png-2e7a505f8a5c9701f969460f8fa9a98c.s3tc.ctex"]
 
 [params]
 

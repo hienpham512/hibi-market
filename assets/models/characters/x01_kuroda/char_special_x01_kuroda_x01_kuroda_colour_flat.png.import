@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk6dmpfq1ib3l"
 path.s3tc="res://.godot/imported/char_special_x01_kuroda_x01_kuroda_colour_flat.png-c2b9667f6bec9ab1c2eb69ad0711eeb5.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x01_kuroda_x01_kuroda_colour_flat.png-c2b9667f6bec9ab1c2eb69ad0711eeb5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x01_kuroda/char_special_x01_kuroda_x01_kuroda_colour_flat.png"
-dest_files=["res://.godot/imported/char_special_x01_kuroda_x01_kuroda_colour_flat.png-c2b9667f6bec9ab1c2eb69ad0711eeb5.s3tc.ctex", "res://.godot/imported/char_special_x01_kuroda_x01_kuroda_colour_flat.png-c2b9667f6bec9ab1c2eb69ad0711eeb5.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x01_kuroda_x01_kuroda_colour_flat.png-c2b9667f6bec9ab1c2eb69ad0711eeb5.s3tc.ctex"]
 
 [params]
 

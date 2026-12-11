@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vs6b63ucgc1c"
 path.s3tc="res://.godot/imported/pot_plant_a_pine_a.png-da5657e91012a0dbe18c661b9afa76aa.s3tc.ctex"
-path.etc2="res://.godot/imported/pot_plant_a_pine_a.png-da5657e91012a0dbe18c661b9afa76aa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/pot_plant_a_pine_a.png"
-dest_files=["res://.godot/imported/pot_plant_a_pine_a.png-da5657e91012a0dbe18c661b9afa76aa.s3tc.ctex", "res://.godot/imported/pot_plant_a_pine_a.png-da5657e91012a0dbe18c661b9afa76aa.etc2.ctex"]
+dest_files=["res://.godot/imported/pot_plant_a_pine_a.png-da5657e91012a0dbe18c661b9afa76aa.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt8r4cutpg2sd"
 path.s3tc="res://.godot/imported/farm_cosmos_leafatlas_cosmos.png-6d2b45f7deb29a115087cc7c8471ffc8.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_cosmos_leafatlas_cosmos.png-6d2b45f7deb29a115087cc7c8471ffc8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cosmos_leafatlas_cosmos.png"
-dest_files=["res://.godot/imported/farm_cosmos_leafatlas_cosmos.png-6d2b45f7deb29a115087cc7c8471ffc8.s3tc.ctex", "res://.godot/imported/farm_cosmos_leafatlas_cosmos.png-6d2b45f7deb29a115087cc7c8471ffc8.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_cosmos_leafatlas_cosmos.png-6d2b45f7deb29a115087cc7c8471ffc8.s3tc.ctex"]
 
 [params]
 

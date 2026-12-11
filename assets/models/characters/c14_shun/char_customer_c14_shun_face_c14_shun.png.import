@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://crrvypk0h1728"
 path.s3tc="res://.godot/imported/char_customer_c14_shun_face_c14_shun.png-6189e0b94d62454668ef0460b9fd7cb3.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c14_shun_face_c14_shun.png-6189e0b94d62454668ef0460b9fd7cb3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c14_shun/char_customer_c14_shun_face_c14_shun.png"
-dest_files=["res://.godot/imported/char_customer_c14_shun_face_c14_shun.png-6189e0b94d62454668ef0460b9fd7cb3.s3tc.ctex", "res://.godot/imported/char_customer_c14_shun_face_c14_shun.png-6189e0b94d62454668ef0460b9fd7cb3.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c14_shun_face_c14_shun.png-6189e0b94d62454668ef0460b9fd7cb3.s3tc.ctex"]
 
 [params]
 

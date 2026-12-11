@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqt0hqn2tgr2u"
 path.s3tc="res://.godot/imported/ws_grill_lv3_grass_tuft_soft.png-f4a532ef1cdb74b02e6d24d490155a15.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_grill_lv3_grass_tuft_soft.png-f4a532ef1cdb74b02e6d24d490155a15.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_grill_lv3_grass_tuft_soft.png"
-dest_files=["res://.godot/imported/ws_grill_lv3_grass_tuft_soft.png-f4a532ef1cdb74b02e6d24d490155a15.s3tc.ctex", "res://.godot/imported/ws_grill_lv3_grass_tuft_soft.png-f4a532ef1cdb74b02e6d24d490155a15.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_grill_lv3_grass_tuft_soft.png-f4a532ef1cdb74b02e6d24d490155a15.s3tc.ctex"]
 
 [params]
 

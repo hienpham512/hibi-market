@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpwttqvbxphcm"
 path.s3tc="res://.godot/imported/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png-fe099333da152cdbdf53775aa3273471.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png-fe099333da152cdbdf53775aa3273471.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y23_aka_oni/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png-fe099333da152cdbdf53775aa3273471.s3tc.ctex", "res://.godot/imported/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png-fe099333da152cdbdf53775aa3273471.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y23_aka_oni_y23_aka_oni_colour_flat.png-fe099333da152cdbdf53775aa3273471.s3tc.ctex"]
 
 [params]
 

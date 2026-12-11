@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3etdcpq6ip66"
 path.s3tc="res://.godot/imported/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png-91c231a29f9253cf31bbedf95526847a.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png-91c231a29f9253cf31bbedf95526847a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y08_moon_rabbit/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png-91c231a29f9253cf31bbedf95526847a.s3tc.ctex", "res://.godot/imported/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png-91c231a29f9253cf31bbedf95526847a.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y08_moon_rabbit_y08_moon_rabbit_colour_flat.png-91c231a29f9253cf31bbedf95526847a.s3tc.ctex"]
 
 [params]
 

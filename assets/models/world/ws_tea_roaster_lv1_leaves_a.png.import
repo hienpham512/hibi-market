@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx1dl4u047r22"
 path.s3tc="res://.godot/imported/ws_tea_roaster_lv1_leaves_a.png-58cfdcc0ceafd09375d237e55405914b.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tea_roaster_lv1_leaves_a.png-58cfdcc0ceafd09375d237e55405914b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tea_roaster_lv1_leaves_a.png"
-dest_files=["res://.godot/imported/ws_tea_roaster_lv1_leaves_a.png-58cfdcc0ceafd09375d237e55405914b.s3tc.ctex", "res://.godot/imported/ws_tea_roaster_lv1_leaves_a.png-58cfdcc0ceafd09375d237e55405914b.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tea_roaster_lv1_leaves_a.png-58cfdcc0ceafd09375d237e55405914b.s3tc.ctex"]
 
 [params]
 

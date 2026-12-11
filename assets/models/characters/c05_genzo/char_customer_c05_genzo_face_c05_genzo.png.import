@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://kkuqdlcy6mp1"
 path.s3tc="res://.godot/imported/char_customer_c05_genzo_face_c05_genzo.png-9f3a00e0c98b4867e95b2191f232f970.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c05_genzo_face_c05_genzo.png-9f3a00e0c98b4867e95b2191f232f970.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c05_genzo/char_customer_c05_genzo_face_c05_genzo.png"
-dest_files=["res://.godot/imported/char_customer_c05_genzo_face_c05_genzo.png-9f3a00e0c98b4867e95b2191f232f970.s3tc.ctex", "res://.godot/imported/char_customer_c05_genzo_face_c05_genzo.png-9f3a00e0c98b4867e95b2191f232f970.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c05_genzo_face_c05_genzo.png-9f3a00e0c98b4867e95b2191f232f970.s3tc.ctex"]
 
 [params]
 

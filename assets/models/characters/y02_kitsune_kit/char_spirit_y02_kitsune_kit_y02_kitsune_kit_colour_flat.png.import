@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://di3qsgqsu45i7"
 path.s3tc="res://.godot/imported/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png-7680d9436afd0cb7d73915ebf9013c65.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png-7680d9436afd0cb7d73915ebf9013c65.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y02_kitsune_kit/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png-7680d9436afd0cb7d73915ebf9013c65.s3tc.ctex", "res://.godot/imported/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png-7680d9436afd0cb7d73915ebf9013c65.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y02_kitsune_kit_y02_kitsune_kit_colour_flat.png-7680d9436afd0cb7d73915ebf9013c65.s3tc.ctex"]
 
 [params]
 

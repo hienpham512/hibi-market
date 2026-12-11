@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://di00254jd388l"
 path.s3tc="res://.godot/imported/char_helper_h04_geta_face_h04_geta.png-79b26d4c47b5fdd667287cc0535c394e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_helper_h04_geta_face_h04_geta.png-79b26d4c47b5fdd667287cc0535c394e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/h04_geta/char_helper_h04_geta_face_h04_geta.png"
-dest_files=["res://.godot/imported/char_helper_h04_geta_face_h04_geta.png-79b26d4c47b5fdd667287cc0535c394e.s3tc.ctex", "res://.godot/imported/char_helper_h04_geta_face_h04_geta.png-79b26d4c47b5fdd667287cc0535c394e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_helper_h04_geta_face_h04_geta.png-79b26d4c47b5fdd667287cc0535c394e.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvcl3kxx4sde7"
 path.s3tc="res://.godot/imported/ws_sushi_bench_lv1_flower_cosmos.png-9f9d26e55ebe0f959c2451f6c86a8659.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sushi_bench_lv1_flower_cosmos.png-9f9d26e55ebe0f959c2451f6c86a8659.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sushi_bench_lv1_flower_cosmos.png"
-dest_files=["res://.godot/imported/ws_sushi_bench_lv1_flower_cosmos.png-9f9d26e55ebe0f959c2451f6c86a8659.s3tc.ctex", "res://.godot/imported/ws_sushi_bench_lv1_flower_cosmos.png-9f9d26e55ebe0f959c2451f6c86a8659.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sushi_bench_lv1_flower_cosmos.png-9f9d26e55ebe0f959c2451f6c86a8659.s3tc.ctex"]
 
 [params]
 

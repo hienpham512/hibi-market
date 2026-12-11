@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmowe4w0ilm23"
 path.s3tc="res://.godot/imported/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png-83d97371d7cb76b838b8a0cac829f9c4.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png-83d97371d7cb76b838b8a0cac829f9c4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y19_hitotsume/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png-83d97371d7cb76b838b8a0cac829f9c4.s3tc.ctex", "res://.godot/imported/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png-83d97371d7cb76b838b8a0cac829f9c4.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y19_hitotsume_y19_hitotsume_colour_flat.png-83d97371d7cb76b838b8a0cac829f9c4.s3tc.ctex"]
 
 [params]
 

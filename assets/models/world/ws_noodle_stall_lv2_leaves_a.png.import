@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxhtwqbacjhlx"
 path.s3tc="res://.godot/imported/ws_noodle_stall_lv2_leaves_a.png-4e60b3c2a95e3418f8b73a646b5c5ca8.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_noodle_stall_lv2_leaves_a.png-4e60b3c2a95e3418f8b73a646b5c5ca8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_noodle_stall_lv2_leaves_a.png"
-dest_files=["res://.godot/imported/ws_noodle_stall_lv2_leaves_a.png-4e60b3c2a95e3418f8b73a646b5c5ca8.s3tc.ctex", "res://.godot/imported/ws_noodle_stall_lv2_leaves_a.png-4e60b3c2a95e3418f8b73a646b5c5ca8.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_noodle_stall_lv2_leaves_a.png-4e60b3c2a95e3418f8b73a646b5c5ca8.s3tc.ctex"]
 
 [params]
 

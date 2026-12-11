@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b42hffbloectd"
 path.s3tc="res://.godot/imported/koi_pond_a_grass_tuft.png-0846b5b0e3a7de78c79beacb0f5b2d40.s3tc.ctex"
-path.etc2="res://.godot/imported/koi_pond_a_grass_tuft.png-0846b5b0e3a7de78c79beacb0f5b2d40.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/koi_pond_a_grass_tuft.png"
-dest_files=["res://.godot/imported/koi_pond_a_grass_tuft.png-0846b5b0e3a7de78c79beacb0f5b2d40.s3tc.ctex", "res://.godot/imported/koi_pond_a_grass_tuft.png-0846b5b0e3a7de78c79beacb0f5b2d40.etc2.ctex"]
+dest_files=["res://.godot/imported/koi_pond_a_grass_tuft.png-0846b5b0e3a7de78c79beacb0f5b2d40.s3tc.ctex"]
 
 [params]
 

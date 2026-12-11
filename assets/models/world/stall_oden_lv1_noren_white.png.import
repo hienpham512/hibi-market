@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://codephr4ksnjt"
 path.s3tc="res://.godot/imported/stall_oden_lv1_noren_white.png-e9e6c3490f9383708b165b55bd36c98d.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_oden_lv1_noren_white.png-e9e6c3490f9383708b165b55bd36c98d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_oden_lv1_noren_white.png"
-dest_files=["res://.godot/imported/stall_oden_lv1_noren_white.png-e9e6c3490f9383708b165b55bd36c98d.s3tc.ctex", "res://.godot/imported/stall_oden_lv1_noren_white.png-e9e6c3490f9383708b165b55bd36c98d.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_oden_lv1_noren_white.png-e9e6c3490f9383708b165b55bd36c98d.s3tc.ctex"]
 
 [params]
 

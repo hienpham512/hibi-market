@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ycrnr88rkcb"
 path.s3tc="res://.godot/imported/shrine_torii_path_a_grass_tuft.png-63189bd8f032b34ab283c10047431592.s3tc.ctex"
-path.etc2="res://.godot/imported/shrine_torii_path_a_grass_tuft.png-63189bd8f032b34ab283c10047431592.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/shrine_torii_path_a_grass_tuft.png"
-dest_files=["res://.godot/imported/shrine_torii_path_a_grass_tuft.png-63189bd8f032b34ab283c10047431592.s3tc.ctex", "res://.godot/imported/shrine_torii_path_a_grass_tuft.png-63189bd8f032b34ab283c10047431592.etc2.ctex"]
+dest_files=["res://.godot/imported/shrine_torii_path_a_grass_tuft.png-63189bd8f032b34ab283c10047431592.s3tc.ctex"]
 
 [params]
 

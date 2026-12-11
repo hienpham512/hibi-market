@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx6vnw37bsewx"
 path.s3tc="res://.godot/imported/char_spirit_y19_hitotsume_face_y19_hitotsume.png-d46f3e70016fa1f71ed1067c3222f01c.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y19_hitotsume_face_y19_hitotsume.png-d46f3e70016fa1f71ed1067c3222f01c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y19_hitotsume/char_spirit_y19_hitotsume_face_y19_hitotsume.png"
-dest_files=["res://.godot/imported/char_spirit_y19_hitotsume_face_y19_hitotsume.png-d46f3e70016fa1f71ed1067c3222f01c.s3tc.ctex", "res://.godot/imported/char_spirit_y19_hitotsume_face_y19_hitotsume.png-d46f3e70016fa1f71ed1067c3222f01c.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y19_hitotsume_face_y19_hitotsume.png-d46f3e70016fa1f71ed1067c3222f01c.s3tc.ctex"]
 
 [params]
 

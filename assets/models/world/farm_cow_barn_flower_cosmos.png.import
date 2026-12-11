@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cweskhjxgskpc"
 path.s3tc="res://.godot/imported/farm_cow_barn_flower_cosmos.png-18cd5708c780b9292e17772bf88a8b34.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_cow_barn_flower_cosmos.png-18cd5708c780b9292e17772bf88a8b34.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cow_barn_flower_cosmos.png"
-dest_files=["res://.godot/imported/farm_cow_barn_flower_cosmos.png-18cd5708c780b9292e17772bf88a8b34.s3tc.ctex", "res://.godot/imported/farm_cow_barn_flower_cosmos.png-18cd5708c780b9292e17772bf88a8b34.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_cow_barn_flower_cosmos.png-18cd5708c780b9292e17772bf88a8b34.s3tc.ctex"]
 
 [params]
 

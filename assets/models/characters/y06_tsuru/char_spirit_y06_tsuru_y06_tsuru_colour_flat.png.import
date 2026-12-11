@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c23nsgy6r4bu6"
 path.s3tc="res://.godot/imported/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png-5753875dc754c67e8a2019de7465d914.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png-5753875dc754c67e8a2019de7465d914.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y06_tsuru/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png-5753875dc754c67e8a2019de7465d914.s3tc.ctex", "res://.godot/imported/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png-5753875dc754c67e8a2019de7465d914.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y06_tsuru_y06_tsuru_colour_flat.png-5753875dc754c67e8a2019de7465d914.s3tc.ctex"]
 
 [params]
 

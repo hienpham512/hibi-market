@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq8l0nqd0roon"
 path.s3tc="res://.godot/imported/char_customer_c18_nao_c18_nao_colour_flat.png-f51a7b72973b3c4fb87283498c083a0e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c18_nao_c18_nao_colour_flat.png-f51a7b72973b3c4fb87283498c083a0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c18_nao/char_customer_c18_nao_c18_nao_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c18_nao_c18_nao_colour_flat.png-f51a7b72973b3c4fb87283498c083a0e.s3tc.ctex", "res://.godot/imported/char_customer_c18_nao_c18_nao_colour_flat.png-f51a7b72973b3c4fb87283498c083a0e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c18_nao_c18_nao_colour_flat.png-f51a7b72973b3c4fb87283498c083a0e.s3tc.ctex"]
 
 [params]
 

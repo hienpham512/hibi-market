@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vv1n3raamh6c"
 path.s3tc="res://.godot/imported/grass_tall_a_grass_tuft.png-88ae88535d202b020db7e9c3f938d08a.s3tc.ctex"
-path.etc2="res://.godot/imported/grass_tall_a_grass_tuft.png-88ae88535d202b020db7e9c3f938d08a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/grass_tall_a_grass_tuft.png"
-dest_files=["res://.godot/imported/grass_tall_a_grass_tuft.png-88ae88535d202b020db7e9c3f938d08a.s3tc.ctex", "res://.godot/imported/grass_tall_a_grass_tuft.png-88ae88535d202b020db7e9c3f938d08a.etc2.ctex"]
+dest_files=["res://.godot/imported/grass_tall_a_grass_tuft.png-88ae88535d202b020db7e9c3f938d08a.s3tc.ctex"]
 
 [params]
 

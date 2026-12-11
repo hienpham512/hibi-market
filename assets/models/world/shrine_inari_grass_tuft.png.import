@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b60jit3221gr"
 path.s3tc="res://.godot/imported/shrine_inari_grass_tuft.png-1e52e50d9ae3bd08dba0fcdbdb7f2769.s3tc.ctex"
-path.etc2="res://.godot/imported/shrine_inari_grass_tuft.png-1e52e50d9ae3bd08dba0fcdbdb7f2769.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/shrine_inari_grass_tuft.png"
-dest_files=["res://.godot/imported/shrine_inari_grass_tuft.png-1e52e50d9ae3bd08dba0fcdbdb7f2769.s3tc.ctex", "res://.godot/imported/shrine_inari_grass_tuft.png-1e52e50d9ae3bd08dba0fcdbdb7f2769.etc2.ctex"]
+dest_files=["res://.godot/imported/shrine_inari_grass_tuft.png-1e52e50d9ae3bd08dba0fcdbdb7f2769.s3tc.ctex"]
 
 [params]
 

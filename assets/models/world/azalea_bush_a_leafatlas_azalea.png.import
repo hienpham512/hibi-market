@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csypj3wekprmx"
 path.s3tc="res://.godot/imported/azalea_bush_a_leafatlas_azalea.png-4429d050711816be47e881b2bc960cd9.s3tc.ctex"
-path.etc2="res://.godot/imported/azalea_bush_a_leafatlas_azalea.png-4429d050711816be47e881b2bc960cd9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/azalea_bush_a_leafatlas_azalea.png"
-dest_files=["res://.godot/imported/azalea_bush_a_leafatlas_azalea.png-4429d050711816be47e881b2bc960cd9.s3tc.ctex", "res://.godot/imported/azalea_bush_a_leafatlas_azalea.png-4429d050711816be47e881b2bc960cd9.etc2.ctex"]
+dest_files=["res://.godot/imported/azalea_bush_a_leafatlas_azalea.png-4429d050711816be47e881b2bc960cd9.s3tc.ctex"]
 
 [params]
 

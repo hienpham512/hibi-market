@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3616ijixbkw1"
 path.s3tc="res://.godot/imported/farm_fish_pond_leaves_a.png-e264e5c3e7301c97885b46144dc46400.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_fish_pond_leaves_a.png-e264e5c3e7301c97885b46144dc46400.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_fish_pond_leaves_a.png"
-dest_files=["res://.godot/imported/farm_fish_pond_leaves_a.png-e264e5c3e7301c97885b46144dc46400.s3tc.ctex", "res://.godot/imported/farm_fish_pond_leaves_a.png-e264e5c3e7301c97885b46144dc46400.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_fish_pond_leaves_a.png-e264e5c3e7301c97885b46144dc46400.s3tc.ctex"]
 
 [params]
 

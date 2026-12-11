@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp8ud7tswfg47"
 path.s3tc="res://.godot/imported/ws_feed_mill_lv2_grass_tuft.png-c03b85ace763cd9f9c60391fa19fba1c.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_feed_mill_lv2_grass_tuft.png-c03b85ace763cd9f9c60391fa19fba1c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_feed_mill_lv2_grass_tuft.png"
-dest_files=["res://.godot/imported/ws_feed_mill_lv2_grass_tuft.png-c03b85ace763cd9f9c60391fa19fba1c.s3tc.ctex", "res://.godot/imported/ws_feed_mill_lv2_grass_tuft.png-c03b85ace763cd9f9c60391fa19fba1c.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_feed_mill_lv2_grass_tuft.png-c03b85ace763cd9f9c60391fa19fba1c.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj115g2uio0bh"
 path.s3tc="res://.godot/imported/ws_feed_mill_lv2_hydrangea_a.png-399a24c1646894cc503a51d50cc7f03d.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_feed_mill_lv2_hydrangea_a.png-399a24c1646894cc503a51d50cc7f03d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_feed_mill_lv2_hydrangea_a.png"
-dest_files=["res://.godot/imported/ws_feed_mill_lv2_hydrangea_a.png-399a24c1646894cc503a51d50cc7f03d.s3tc.ctex", "res://.godot/imported/ws_feed_mill_lv2_hydrangea_a.png-399a24c1646894cc503a51d50cc7f03d.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_feed_mill_lv2_hydrangea_a.png-399a24c1646894cc503a51d50cc7f03d.s3tc.ctex"]
 
 [params]
 

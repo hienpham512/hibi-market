@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://de475yv1flp1t"
 path.s3tc="res://.godot/imported/ws_noodle_stall_lv1_grass_tuft.png-ec3fec3772a1b2e5a5a4b947a536c32a.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_noodle_stall_lv1_grass_tuft.png-ec3fec3772a1b2e5a5a4b947a536c32a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_noodle_stall_lv1_grass_tuft.png"
-dest_files=["res://.godot/imported/ws_noodle_stall_lv1_grass_tuft.png-ec3fec3772a1b2e5a5a4b947a536c32a.s3tc.ctex", "res://.godot/imported/ws_noodle_stall_lv1_grass_tuft.png-ec3fec3772a1b2e5a5a4b947a536c32a.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_noodle_stall_lv1_grass_tuft.png-ec3fec3772a1b2e5a5a4b947a536c32a.s3tc.ctex"]
 
 [params]
 

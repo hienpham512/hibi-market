@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://j17rne4e165q"
 path.s3tc="res://.godot/imported/store_vegetable_lv2_leaves_a.png-5542d9314487ef1287cbf55f6070783b.s3tc.ctex"
-path.etc2="res://.godot/imported/store_vegetable_lv2_leaves_a.png-5542d9314487ef1287cbf55f6070783b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_vegetable_lv2_leaves_a.png"
-dest_files=["res://.godot/imported/store_vegetable_lv2_leaves_a.png-5542d9314487ef1287cbf55f6070783b.s3tc.ctex", "res://.godot/imported/store_vegetable_lv2_leaves_a.png-5542d9314487ef1287cbf55f6070783b.etc2.ctex"]
+dest_files=["res://.godot/imported/store_vegetable_lv2_leaves_a.png-5542d9314487ef1287cbf55f6070783b.s3tc.ctex"]
 
 [params]
 

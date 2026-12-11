@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vs6b6c150aam"
 path.s3tc="res://.godot/imported/ws_tofu_press_lv3_flower_cosmos.png-4cbb60f3f120157e952b8287c3dc6e53.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tofu_press_lv3_flower_cosmos.png-4cbb60f3f120157e952b8287c3dc6e53.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tofu_press_lv3_flower_cosmos.png"
-dest_files=["res://.godot/imported/ws_tofu_press_lv3_flower_cosmos.png-4cbb60f3f120157e952b8287c3dc6e53.s3tc.ctex", "res://.godot/imported/ws_tofu_press_lv3_flower_cosmos.png-4cbb60f3f120157e952b8287c3dc6e53.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tofu_press_lv3_flower_cosmos.png-4cbb60f3f120157e952b8287c3dc6e53.s3tc.ctex"]
 
 [params]
 

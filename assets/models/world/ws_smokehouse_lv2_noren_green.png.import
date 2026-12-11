@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpsvfjkq7vsef"
 path.s3tc="res://.godot/imported/ws_smokehouse_lv2_noren_green.png-b2e761c39d6b6c47db395d70e6285484.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_smokehouse_lv2_noren_green.png-b2e761c39d6b6c47db395d70e6285484.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_smokehouse_lv2_noren_green.png"
-dest_files=["res://.godot/imported/ws_smokehouse_lv2_noren_green.png-b2e761c39d6b6c47db395d70e6285484.s3tc.ctex", "res://.godot/imported/ws_smokehouse_lv2_noren_green.png-b2e761c39d6b6c47db395d70e6285484.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_smokehouse_lv2_noren_green.png-b2e761c39d6b6c47db395d70e6285484.s3tc.ctex"]
 
 [params]
 

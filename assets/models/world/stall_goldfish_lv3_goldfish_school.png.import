@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmthkv2lbsx6w"
 path.s3tc="res://.godot/imported/stall_goldfish_lv3_goldfish_school.png-5e9c739bf5daed8c45bab7a10aaa10f6.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_goldfish_lv3_goldfish_school.png-5e9c739bf5daed8c45bab7a10aaa10f6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_goldfish_lv3_goldfish_school.png"
-dest_files=["res://.godot/imported/stall_goldfish_lv3_goldfish_school.png-5e9c739bf5daed8c45bab7a10aaa10f6.s3tc.ctex", "res://.godot/imported/stall_goldfish_lv3_goldfish_school.png-5e9c739bf5daed8c45bab7a10aaa10f6.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_goldfish_lv3_goldfish_school.png-5e9c739bf5daed8c45bab7a10aaa10f6.s3tc.ctex"]
 
 [params]
 

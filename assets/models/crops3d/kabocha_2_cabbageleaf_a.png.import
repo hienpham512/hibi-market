@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://eykrne0x1pwn"
 path.s3tc="res://.godot/imported/kabocha_2_cabbageleaf_a.png-7850229c3862a569ee3abd4912e5c75c.s3tc.ctex"
-path.etc2="res://.godot/imported/kabocha_2_cabbageleaf_a.png-7850229c3862a569ee3abd4912e5c75c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/kabocha_2_cabbageleaf_a.png"
-dest_files=["res://.godot/imported/kabocha_2_cabbageleaf_a.png-7850229c3862a569ee3abd4912e5c75c.s3tc.ctex", "res://.godot/imported/kabocha_2_cabbageleaf_a.png-7850229c3862a569ee3abd4912e5c75c.etc2.ctex"]
+dest_files=["res://.godot/imported/kabocha_2_cabbageleaf_a.png-7850229c3862a569ee3abd4912e5c75c.s3tc.ctex"]
 
 [params]
 

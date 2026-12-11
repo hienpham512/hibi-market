@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0c7ufk80f3i4"
 path.s3tc="res://.godot/imported/stall_goldfish_lv2_stall_sign_goldfish.png-c8f4390737005e6f24f88a12604dfe8a.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_goldfish_lv2_stall_sign_goldfish.png-c8f4390737005e6f24f88a12604dfe8a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_goldfish_lv2_stall_sign_goldfish.png"
-dest_files=["res://.godot/imported/stall_goldfish_lv2_stall_sign_goldfish.png-c8f4390737005e6f24f88a12604dfe8a.s3tc.ctex", "res://.godot/imported/stall_goldfish_lv2_stall_sign_goldfish.png-c8f4390737005e6f24f88a12604dfe8a.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_goldfish_lv2_stall_sign_goldfish.png-c8f4390737005e6f24f88a12604dfe8a.s3tc.ctex"]
 
 [params]
 

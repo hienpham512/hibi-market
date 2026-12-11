@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo62fci6djpn2"
 path.s3tc="res://.godot/imported/sesame_3_leafvein_a.png-f5cabe0fe281958e38766abce922ed01.s3tc.ctex"
-path.etc2="res://.godot/imported/sesame_3_leafvein_a.png-f5cabe0fe281958e38766abce922ed01.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/sesame_3_leafvein_a.png"
-dest_files=["res://.godot/imported/sesame_3_leafvein_a.png-f5cabe0fe281958e38766abce922ed01.s3tc.ctex", "res://.godot/imported/sesame_3_leafvein_a.png-f5cabe0fe281958e38766abce922ed01.etc2.ctex"]
+dest_files=["res://.godot/imported/sesame_3_leafvein_a.png-f5cabe0fe281958e38766abce922ed01.s3tc.ctex"]
 
 [params]
 

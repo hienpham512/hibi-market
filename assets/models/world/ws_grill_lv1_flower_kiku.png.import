@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs83yh1cbpunp"
 path.s3tc="res://.godot/imported/ws_grill_lv1_flower_kiku.png-bb52b9b87967f396a02914bd067b08fe.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_grill_lv1_flower_kiku.png-bb52b9b87967f396a02914bd067b08fe.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_grill_lv1_flower_kiku.png"
-dest_files=["res://.godot/imported/ws_grill_lv1_flower_kiku.png-bb52b9b87967f396a02914bd067b08fe.s3tc.ctex", "res://.godot/imported/ws_grill_lv1_flower_kiku.png-bb52b9b87967f396a02914bd067b08fe.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_grill_lv1_flower_kiku.png-bb52b9b87967f396a02914bd067b08fe.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctumkrh00dlmx"
 path.s3tc="res://.godot/imported/char_customer_c13_akane_face_c13_akane.png-fbfbf3e40b318b39fc73e64e3c1adf73.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c13_akane_face_c13_akane.png-fbfbf3e40b318b39fc73e64e3c1adf73.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c13_akane/char_customer_c13_akane_face_c13_akane.png"
-dest_files=["res://.godot/imported/char_customer_c13_akane_face_c13_akane.png-fbfbf3e40b318b39fc73e64e3c1adf73.s3tc.ctex", "res://.godot/imported/char_customer_c13_akane_face_c13_akane.png-fbfbf3e40b318b39fc73e64e3c1adf73.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c13_akane_face_c13_akane.png-fbfbf3e40b318b39fc73e64e3c1adf73.s3tc.ctex"]
 
 [params]
 

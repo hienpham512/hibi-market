@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csafyii5vovaj"
 path.s3tc="res://.godot/imported/ws_sweets_kitchen_lv1_hydrangea_b_soft.png-eb511cd1042d89105d5c5ab0e8d93c94.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sweets_kitchen_lv1_hydrangea_b_soft.png-eb511cd1042d89105d5c5ab0e8d93c94.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sweets_kitchen_lv1_hydrangea_b_soft.png"
-dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_hydrangea_b_soft.png-eb511cd1042d89105d5c5ab0e8d93c94.s3tc.ctex", "res://.godot/imported/ws_sweets_kitchen_lv1_hydrangea_b_soft.png-eb511cd1042d89105d5c5ab0e8d93c94.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_hydrangea_b_soft.png-eb511cd1042d89105d5c5ab0e8d93c94.s3tc.ctex"]
 
 [params]
 

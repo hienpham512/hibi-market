@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdbqcagnuryxf"
 path.s3tc="res://.godot/imported/ws_tea_roaster_lv1_hydrangea_a_soft.png-e001f2066e763a6438016982a9ff404c.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tea_roaster_lv1_hydrangea_a_soft.png-e001f2066e763a6438016982a9ff404c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tea_roaster_lv1_hydrangea_a_soft.png"
-dest_files=["res://.godot/imported/ws_tea_roaster_lv1_hydrangea_a_soft.png-e001f2066e763a6438016982a9ff404c.s3tc.ctex", "res://.godot/imported/ws_tea_roaster_lv1_hydrangea_a_soft.png-e001f2066e763a6438016982a9ff404c.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tea_roaster_lv1_hydrangea_a_soft.png-e001f2066e763a6438016982a9ff404c.s3tc.ctex"]
 
 [params]
 

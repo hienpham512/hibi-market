@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c77ni4yi8bsmv"
 path.s3tc="res://.godot/imported/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png-424ddfdba9c973396fbaba29de6a3e95.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png-424ddfdba9c973396fbaba29de6a3e95.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y04_bakeneko/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png-424ddfdba9c973396fbaba29de6a3e95.s3tc.ctex", "res://.godot/imported/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png-424ddfdba9c973396fbaba29de6a3e95.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y04_bakeneko_y04_bakeneko_colour_flat.png-424ddfdba9c973396fbaba29de6a3e95.s3tc.ctex"]
 
 [params]
 

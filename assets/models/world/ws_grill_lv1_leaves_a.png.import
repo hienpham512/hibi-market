@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mrof1ym35buc"
 path.s3tc="res://.godot/imported/ws_grill_lv1_leaves_a.png-4b0c2df6a537da62f1f5aabcf674f571.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_grill_lv1_leaves_a.png-4b0c2df6a537da62f1f5aabcf674f571.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_grill_lv1_leaves_a.png"
-dest_files=["res://.godot/imported/ws_grill_lv1_leaves_a.png-4b0c2df6a537da62f1f5aabcf674f571.s3tc.ctex", "res://.godot/imported/ws_grill_lv1_leaves_a.png-4b0c2df6a537da62f1f5aabcf674f571.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_grill_lv1_leaves_a.png-4b0c2df6a537da62f1f5aabcf674f571.s3tc.ctex"]
 
 [params]
 

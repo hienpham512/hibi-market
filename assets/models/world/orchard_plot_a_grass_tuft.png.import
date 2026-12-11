@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://7adj3cq5bbjw"
 path.s3tc="res://.godot/imported/orchard_plot_a_grass_tuft.png-f6db2caa5a781b29ef87e79a2658fc42.s3tc.ctex"
-path.etc2="res://.godot/imported/orchard_plot_a_grass_tuft.png-f6db2caa5a781b29ef87e79a2658fc42.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/orchard_plot_a_grass_tuft.png"
-dest_files=["res://.godot/imported/orchard_plot_a_grass_tuft.png-f6db2caa5a781b29ef87e79a2658fc42.s3tc.ctex", "res://.godot/imported/orchard_plot_a_grass_tuft.png-f6db2caa5a781b29ef87e79a2658fc42.etc2.ctex"]
+dest_files=["res://.godot/imported/orchard_plot_a_grass_tuft.png-f6db2caa5a781b29ef87e79a2658fc42.s3tc.ctex"]
 
 [params]
 

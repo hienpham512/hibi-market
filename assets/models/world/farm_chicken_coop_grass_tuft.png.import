@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwj7jlrdy4tih"
 path.s3tc="res://.godot/imported/farm_chicken_coop_grass_tuft.png-c5d28ad59b40e28e7430624beb76f1d0.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_chicken_coop_grass_tuft.png-c5d28ad59b40e28e7430624beb76f1d0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_chicken_coop_grass_tuft.png"
-dest_files=["res://.godot/imported/farm_chicken_coop_grass_tuft.png-c5d28ad59b40e28e7430624beb76f1d0.s3tc.ctex", "res://.godot/imported/farm_chicken_coop_grass_tuft.png-c5d28ad59b40e28e7430624beb76f1d0.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_chicken_coop_grass_tuft.png-c5d28ad59b40e28e7430624beb76f1d0.s3tc.ctex"]
 
 [params]
 

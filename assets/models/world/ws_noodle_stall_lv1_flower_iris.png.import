@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0pwir6vkinpp"
 path.s3tc="res://.godot/imported/ws_noodle_stall_lv1_flower_iris.png-e77e941a615d1c0db04bbcca4f998f0b.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_noodle_stall_lv1_flower_iris.png-e77e941a615d1c0db04bbcca4f998f0b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_noodle_stall_lv1_flower_iris.png"
-dest_files=["res://.godot/imported/ws_noodle_stall_lv1_flower_iris.png-e77e941a615d1c0db04bbcca4f998f0b.s3tc.ctex", "res://.godot/imported/ws_noodle_stall_lv1_flower_iris.png-e77e941a615d1c0db04bbcca4f998f0b.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_noodle_stall_lv1_flower_iris.png-e77e941a615d1c0db04bbcca4f998f0b.s3tc.ctex"]
 
 [params]
 

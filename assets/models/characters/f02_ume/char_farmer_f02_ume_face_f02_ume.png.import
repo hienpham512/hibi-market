@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://nlbio7u2ljwu"
 path.s3tc="res://.godot/imported/char_farmer_f02_ume_face_f02_ume.png-d008e9077970a1f007838027909f86d7.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f02_ume_face_f02_ume.png-d008e9077970a1f007838027909f86d7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f02_ume/char_farmer_f02_ume_face_f02_ume.png"
-dest_files=["res://.godot/imported/char_farmer_f02_ume_face_f02_ume.png-d008e9077970a1f007838027909f86d7.s3tc.ctex", "res://.godot/imported/char_farmer_f02_ume_face_f02_ume.png-d008e9077970a1f007838027909f86d7.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f02_ume_face_f02_ume.png-d008e9077970a1f007838027909f86d7.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dc6c15cbl20nu"
 path.s3tc="res://.godot/imported/char_spirit_y07_tengu_face_y07_tengu.png-89c56e531979a7dfa50eb5007a654180.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y07_tengu_face_y07_tengu.png-89c56e531979a7dfa50eb5007a654180.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y07_tengu/char_spirit_y07_tengu_face_y07_tengu.png"
-dest_files=["res://.godot/imported/char_spirit_y07_tengu_face_y07_tengu.png-89c56e531979a7dfa50eb5007a654180.s3tc.ctex", "res://.godot/imported/char_spirit_y07_tengu_face_y07_tengu.png-89c56e531979a7dfa50eb5007a654180.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y07_tengu_face_y07_tengu.png-89c56e531979a7dfa50eb5007a654180.s3tc.ctex"]
 
 [params]
 

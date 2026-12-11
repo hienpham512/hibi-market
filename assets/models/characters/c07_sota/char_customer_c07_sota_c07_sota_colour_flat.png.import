@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkip114mqd5bn"
 path.s3tc="res://.godot/imported/char_customer_c07_sota_c07_sota_colour_flat.png-d894e78e14c8dd64986220c49606b724.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c07_sota_c07_sota_colour_flat.png-d894e78e14c8dd64986220c49606b724.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c07_sota/char_customer_c07_sota_c07_sota_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c07_sota_c07_sota_colour_flat.png-d894e78e14c8dd64986220c49606b724.s3tc.ctex", "res://.godot/imported/char_customer_c07_sota_c07_sota_colour_flat.png-d894e78e14c8dd64986220c49606b724.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c07_sota_c07_sota_colour_flat.png-d894e78e14c8dd64986220c49606b724.s3tc.ctex"]
 
 [params]
 

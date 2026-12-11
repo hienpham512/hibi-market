@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bojolo5wixluw"
 path.s3tc="res://.godot/imported/ws_sushi_bench_lv2_azalea_a.png-61743443a8cabeb1d0a43496dbb33ceb.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sushi_bench_lv2_azalea_a.png-61743443a8cabeb1d0a43496dbb33ceb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sushi_bench_lv2_azalea_a.png"
-dest_files=["res://.godot/imported/ws_sushi_bench_lv2_azalea_a.png-61743443a8cabeb1d0a43496dbb33ceb.s3tc.ctex", "res://.godot/imported/ws_sushi_bench_lv2_azalea_a.png-61743443a8cabeb1d0a43496dbb33ceb.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sushi_bench_lv2_azalea_a.png-61743443a8cabeb1d0a43496dbb33ceb.s3tc.ctex"]
 
 [params]
 

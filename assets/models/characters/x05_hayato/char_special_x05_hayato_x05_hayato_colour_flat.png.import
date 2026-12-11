@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxwmvphl3l205"
 path.s3tc="res://.godot/imported/char_special_x05_hayato_x05_hayato_colour_flat.png-52f9328b18b78530c80c8e7ae5b9c1bb.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x05_hayato_x05_hayato_colour_flat.png-52f9328b18b78530c80c8e7ae5b9c1bb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x05_hayato/char_special_x05_hayato_x05_hayato_colour_flat.png"
-dest_files=["res://.godot/imported/char_special_x05_hayato_x05_hayato_colour_flat.png-52f9328b18b78530c80c8e7ae5b9c1bb.s3tc.ctex", "res://.godot/imported/char_special_x05_hayato_x05_hayato_colour_flat.png-52f9328b18b78530c80c8e7ae5b9c1bb.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x05_hayato_x05_hayato_colour_flat.png-52f9328b18b78530c80c8e7ae5b9c1bb.s3tc.ctex"]
 
 [params]
 

@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5m061yq52q4y"
 path.s3tc="res://.godot/imported/lawn_a.png-d3fc23959d87776379060ee2ab6ee272.s3tc.ctex"
-path.etc2="res://.godot/imported/lawn_a.png-d3fc23959d87776379060ee2ab6ee272.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/ground/lawn_a.png"
-dest_files=["res://.godot/imported/lawn_a.png-d3fc23959d87776379060ee2ab6ee272.s3tc.ctex", "res://.godot/imported/lawn_a.png-d3fc23959d87776379060ee2ab6ee272.etc2.ctex"]
+dest_files=["res://.godot/imported/lawn_a.png-d3fc23959d87776379060ee2ab6ee272.s3tc.ctex"]
 
 [params]
 

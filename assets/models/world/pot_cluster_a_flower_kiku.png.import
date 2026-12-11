@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckmgvse056yeh"
 path.s3tc="res://.godot/imported/pot_cluster_a_flower_kiku.png-aa2ca252133435424eba3525b0c06bef.s3tc.ctex"
-path.etc2="res://.godot/imported/pot_cluster_a_flower_kiku.png-aa2ca252133435424eba3525b0c06bef.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/pot_cluster_a_flower_kiku.png"
-dest_files=["res://.godot/imported/pot_cluster_a_flower_kiku.png-aa2ca252133435424eba3525b0c06bef.s3tc.ctex", "res://.godot/imported/pot_cluster_a_flower_kiku.png-aa2ca252133435424eba3525b0c06bef.etc2.ctex"]
+dest_files=["res://.godot/imported/pot_cluster_a_flower_kiku.png-aa2ca252133435424eba3525b0c06bef.s3tc.ctex"]
 
 [params]
 

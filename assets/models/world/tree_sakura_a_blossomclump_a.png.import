@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn7iclkxrwtf6"
 path.s3tc="res://.godot/imported/tree_sakura_a_blossomclump_a.png-1a97c1c5446a19d7161e67598ed0f532.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_sakura_a_blossomclump_a.png-1a97c1c5446a19d7161e67598ed0f532.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_sakura_a_blossomclump_a.png"
-dest_files=["res://.godot/imported/tree_sakura_a_blossomclump_a.png-1a97c1c5446a19d7161e67598ed0f532.s3tc.ctex", "res://.godot/imported/tree_sakura_a_blossomclump_a.png-1a97c1c5446a19d7161e67598ed0f532.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_sakura_a_blossomclump_a.png-1a97c1c5446a19d7161e67598ed0f532.s3tc.ctex"]
 
 [params]
 

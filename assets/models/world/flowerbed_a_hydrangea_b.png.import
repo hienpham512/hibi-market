@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvqimi71t3cnp"
 path.s3tc="res://.godot/imported/flowerbed_a_hydrangea_b.png-ef015d1acc54051b7a0dd8e823f8c3f4.s3tc.ctex"
-path.etc2="res://.godot/imported/flowerbed_a_hydrangea_b.png-ef015d1acc54051b7a0dd8e823f8c3f4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/flowerbed_a_hydrangea_b.png"
-dest_files=["res://.godot/imported/flowerbed_a_hydrangea_b.png-ef015d1acc54051b7a0dd8e823f8c3f4.s3tc.ctex", "res://.godot/imported/flowerbed_a_hydrangea_b.png-ef015d1acc54051b7a0dd8e823f8c3f4.etc2.ctex"]
+dest_files=["res://.godot/imported/flowerbed_a_hydrangea_b.png-ef015d1acc54051b7a0dd8e823f8c3f4.s3tc.ctex"]
 
 [params]
 

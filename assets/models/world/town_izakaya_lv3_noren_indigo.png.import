@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brnk7c46at81x"
 path.s3tc="res://.godot/imported/town_izakaya_lv3_noren_indigo.png-1d8a77a93ac74aea8bde38e8c8a6d0c9.s3tc.ctex"
-path.etc2="res://.godot/imported/town_izakaya_lv3_noren_indigo.png-1d8a77a93ac74aea8bde38e8c8a6d0c9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_izakaya_lv3_noren_indigo.png"
-dest_files=["res://.godot/imported/town_izakaya_lv3_noren_indigo.png-1d8a77a93ac74aea8bde38e8c8a6d0c9.s3tc.ctex", "res://.godot/imported/town_izakaya_lv3_noren_indigo.png-1d8a77a93ac74aea8bde38e8c8a6d0c9.etc2.ctex"]
+dest_files=["res://.godot/imported/town_izakaya_lv3_noren_indigo.png-1d8a77a93ac74aea8bde38e8c8a6d0c9.s3tc.ctex"]
 
 [params]
 

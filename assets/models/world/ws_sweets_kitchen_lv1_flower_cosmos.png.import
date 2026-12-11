@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlq3tlaqq6ur3"
 path.s3tc="res://.godot/imported/ws_sweets_kitchen_lv1_flower_cosmos.png-f1a724244f2e31a23314d44ea5e3f850.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sweets_kitchen_lv1_flower_cosmos.png-f1a724244f2e31a23314d44ea5e3f850.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sweets_kitchen_lv1_flower_cosmos.png"
-dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_flower_cosmos.png-f1a724244f2e31a23314d44ea5e3f850.s3tc.ctex", "res://.godot/imported/ws_sweets_kitchen_lv1_flower_cosmos.png-f1a724244f2e31a23314d44ea5e3f850.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sweets_kitchen_lv1_flower_cosmos.png-f1a724244f2e31a23314d44ea5e3f850.s3tc.ctex"]
 
 [params]
 

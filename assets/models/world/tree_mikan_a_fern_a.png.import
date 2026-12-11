@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c55lsxioh3vbs"
 path.s3tc="res://.godot/imported/tree_mikan_a_fern_a.png-20fb27c81f4a98a4550d8962bbc522d8.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_mikan_a_fern_a.png-20fb27c81f4a98a4550d8962bbc522d8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_mikan_a_fern_a.png"
-dest_files=["res://.godot/imported/tree_mikan_a_fern_a.png-20fb27c81f4a98a4550d8962bbc522d8.s3tc.ctex", "res://.godot/imported/tree_mikan_a_fern_a.png-20fb27c81f4a98a4550d8962bbc522d8.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_mikan_a_fern_a.png-20fb27c81f4a98a4550d8962bbc522d8.s3tc.ctex"]
 
 [params]
 

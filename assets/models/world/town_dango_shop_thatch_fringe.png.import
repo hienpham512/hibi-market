@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr7vhhepjji4q"
 path.s3tc="res://.godot/imported/town_dango_shop_thatch_fringe.png-a36e9266ce37134a7a456e09b406313e.s3tc.ctex"
-path.etc2="res://.godot/imported/town_dango_shop_thatch_fringe.png-a36e9266ce37134a7a456e09b406313e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_dango_shop_thatch_fringe.png"
-dest_files=["res://.godot/imported/town_dango_shop_thatch_fringe.png-a36e9266ce37134a7a456e09b406313e.s3tc.ctex", "res://.godot/imported/town_dango_shop_thatch_fringe.png-a36e9266ce37134a7a456e09b406313e.etc2.ctex"]
+dest_files=["res://.godot/imported/town_dango_shop_thatch_fringe.png-a36e9266ce37134a7a456e09b406313e.s3tc.ctex"]
 
 [params]
 

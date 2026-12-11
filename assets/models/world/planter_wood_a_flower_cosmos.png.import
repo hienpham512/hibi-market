@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1r4ben0lssmt"
 path.s3tc="res://.godot/imported/planter_wood_a_flower_cosmos.png-ad9a9bcf4753b1c8057e09fb2344b564.s3tc.ctex"
-path.etc2="res://.godot/imported/planter_wood_a_flower_cosmos.png-ad9a9bcf4753b1c8057e09fb2344b564.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/planter_wood_a_flower_cosmos.png"
-dest_files=["res://.godot/imported/planter_wood_a_flower_cosmos.png-ad9a9bcf4753b1c8057e09fb2344b564.s3tc.ctex", "res://.godot/imported/planter_wood_a_flower_cosmos.png-ad9a9bcf4753b1c8057e09fb2344b564.etc2.ctex"]
+dest_files=["res://.godot/imported/planter_wood_a_flower_cosmos.png-ad9a9bcf4753b1c8057e09fb2344b564.s3tc.ctex"]
 
 [params]
 

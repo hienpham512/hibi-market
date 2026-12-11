@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg0o515gh403q"
 path.s3tc="res://.godot/imported/stall_sake_lv2_pine_a.png-6d33439e6fecad18afa72d9ecf9e51da.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_sake_lv2_pine_a.png-6d33439e6fecad18afa72d9ecf9e51da.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_sake_lv2_pine_a.png"
-dest_files=["res://.godot/imported/stall_sake_lv2_pine_a.png-6d33439e6fecad18afa72d9ecf9e51da.s3tc.ctex", "res://.godot/imported/stall_sake_lv2_pine_a.png-6d33439e6fecad18afa72d9ecf9e51da.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_sake_lv2_pine_a.png-6d33439e6fecad18afa72d9ecf9e51da.s3tc.ctex"]
 
 [params]
 

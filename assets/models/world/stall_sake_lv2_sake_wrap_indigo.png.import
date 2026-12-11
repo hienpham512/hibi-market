@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0rrwn1s0ja6r"
 path.s3tc="res://.godot/imported/stall_sake_lv2_sake_wrap_indigo.png-b7a57e7646a8d9a1d617c4d80f7397ae.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_sake_lv2_sake_wrap_indigo.png-b7a57e7646a8d9a1d617c4d80f7397ae.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_sake_lv2_sake_wrap_indigo.png"
-dest_files=["res://.godot/imported/stall_sake_lv2_sake_wrap_indigo.png-b7a57e7646a8d9a1d617c4d80f7397ae.s3tc.ctex", "res://.godot/imported/stall_sake_lv2_sake_wrap_indigo.png-b7a57e7646a8d9a1d617c4d80f7397ae.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_sake_lv2_sake_wrap_indigo.png-b7a57e7646a8d9a1d617c4d80f7397ae.s3tc.ctex"]
 
 [params]
 

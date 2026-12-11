@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctqecdfn0ojiq"
 path.s3tc="res://.godot/imported/town_noodle_shop_lv2_noren_brown.png-40130b40a0dcfc1c5e90211bf7c47309.s3tc.ctex"
-path.etc2="res://.godot/imported/town_noodle_shop_lv2_noren_brown.png-40130b40a0dcfc1c5e90211bf7c47309.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_noodle_shop_lv2_noren_brown.png"
-dest_files=["res://.godot/imported/town_noodle_shop_lv2_noren_brown.png-40130b40a0dcfc1c5e90211bf7c47309.s3tc.ctex", "res://.godot/imported/town_noodle_shop_lv2_noren_brown.png-40130b40a0dcfc1c5e90211bf7c47309.etc2.ctex"]
+dest_files=["res://.godot/imported/town_noodle_shop_lv2_noren_brown.png-40130b40a0dcfc1c5e90211bf7c47309.s3tc.ctex"]
 
 [params]
 

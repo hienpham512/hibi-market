@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgjb3ojrr4xlc"
 path.s3tc="res://.godot/imported/pot_cluster_a_hydrangea_b.png-5f719bd7df41c61d1a9a524716c855de.s3tc.ctex"
-path.etc2="res://.godot/imported/pot_cluster_a_hydrangea_b.png-5f719bd7df41c61d1a9a524716c855de.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/pot_cluster_a_hydrangea_b.png"
-dest_files=["res://.godot/imported/pot_cluster_a_hydrangea_b.png-5f719bd7df41c61d1a9a524716c855de.s3tc.ctex", "res://.godot/imported/pot_cluster_a_hydrangea_b.png-5f719bd7df41c61d1a9a524716c855de.etc2.ctex"]
+dest_files=["res://.godot/imported/pot_cluster_a_hydrangea_b.png-5f719bd7df41c61d1a9a524716c855de.s3tc.ctex"]
 
 [params]
 

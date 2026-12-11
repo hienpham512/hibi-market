@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c41xqrn6b5nfe"
 path.s3tc="res://.godot/imported/kabocha_2_leafvein_a.png-716f288108f74f70c3a47f7cbb4fe289.s3tc.ctex"
-path.etc2="res://.godot/imported/kabocha_2_leafvein_a.png-716f288108f74f70c3a47f7cbb4fe289.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/kabocha_2_leafvein_a.png"
-dest_files=["res://.godot/imported/kabocha_2_leafvein_a.png-716f288108f74f70c3a47f7cbb4fe289.s3tc.ctex", "res://.godot/imported/kabocha_2_leafvein_a.png-716f288108f74f70c3a47f7cbb4fe289.etc2.ctex"]
+dest_files=["res://.godot/imported/kabocha_2_leafvein_a.png-716f288108f74f70c3a47f7cbb4fe289.s3tc.ctex"]
 
 [params]
 

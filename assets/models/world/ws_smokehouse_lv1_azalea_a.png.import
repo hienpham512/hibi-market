@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://nxsyp5yfykvr"
 path.s3tc="res://.godot/imported/ws_smokehouse_lv1_azalea_a.png-8863ae41eff2bd1d8f55755fcb40e8fd.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_smokehouse_lv1_azalea_a.png-8863ae41eff2bd1d8f55755fcb40e8fd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_smokehouse_lv1_azalea_a.png"
-dest_files=["res://.godot/imported/ws_smokehouse_lv1_azalea_a.png-8863ae41eff2bd1d8f55755fcb40e8fd.s3tc.ctex", "res://.godot/imported/ws_smokehouse_lv1_azalea_a.png-8863ae41eff2bd1d8f55755fcb40e8fd.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_smokehouse_lv1_azalea_a.png-8863ae41eff2bd1d8f55755fcb40e8fd.s3tc.ctex"]
 
 [params]
 

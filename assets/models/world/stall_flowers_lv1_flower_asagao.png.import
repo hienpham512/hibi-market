@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c23tk0dqohogr"
 path.s3tc="res://.godot/imported/stall_flowers_lv1_flower_asagao.png-9f9418913261bf6faf634218c9cb01a3.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_flowers_lv1_flower_asagao.png-9f9418913261bf6faf634218c9cb01a3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_flowers_lv1_flower_asagao.png"
-dest_files=["res://.godot/imported/stall_flowers_lv1_flower_asagao.png-9f9418913261bf6faf634218c9cb01a3.s3tc.ctex", "res://.godot/imported/stall_flowers_lv1_flower_asagao.png-9f9418913261bf6faf634218c9cb01a3.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_flowers_lv1_flower_asagao.png-9f9418913261bf6faf634218c9cb01a3.s3tc.ctex"]
 
 [params]
 

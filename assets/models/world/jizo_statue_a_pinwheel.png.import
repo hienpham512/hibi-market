@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vmj4p5cmiy76"
 path.s3tc="res://.godot/imported/jizo_statue_a_pinwheel.png-751146eb350485c80297c02c9338964b.s3tc.ctex"
-path.etc2="res://.godot/imported/jizo_statue_a_pinwheel.png-751146eb350485c80297c02c9338964b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/jizo_statue_a_pinwheel.png"
-dest_files=["res://.godot/imported/jizo_statue_a_pinwheel.png-751146eb350485c80297c02c9338964b.s3tc.ctex", "res://.godot/imported/jizo_statue_a_pinwheel.png-751146eb350485c80297c02c9338964b.etc2.ctex"]
+dest_files=["res://.godot/imported/jizo_statue_a_pinwheel.png-751146eb350485c80297c02c9338964b.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm8t24h1mip3y"
 path.s3tc="res://.godot/imported/farm_chicken_coop_hydrangea_a.png-11fad607c9138aff6878ff51e99f77df.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_chicken_coop_hydrangea_a.png-11fad607c9138aff6878ff51e99f77df.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_chicken_coop_hydrangea_a.png"
-dest_files=["res://.godot/imported/farm_chicken_coop_hydrangea_a.png-11fad607c9138aff6878ff51e99f77df.s3tc.ctex", "res://.godot/imported/farm_chicken_coop_hydrangea_a.png-11fad607c9138aff6878ff51e99f77df.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_chicken_coop_hydrangea_a.png-11fad607c9138aff6878ff51e99f77df.s3tc.ctex"]
 
 [params]
 

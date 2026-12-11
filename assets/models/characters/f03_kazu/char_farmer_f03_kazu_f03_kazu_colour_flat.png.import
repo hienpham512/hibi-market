@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://lio7jvu5cl3e"
 path.s3tc="res://.godot/imported/char_farmer_f03_kazu_f03_kazu_colour_flat.png-95d8cce65bf1ff1025bc4cf28719fa60.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f03_kazu_f03_kazu_colour_flat.png-95d8cce65bf1ff1025bc4cf28719fa60.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f03_kazu/char_farmer_f03_kazu_f03_kazu_colour_flat.png"
-dest_files=["res://.godot/imported/char_farmer_f03_kazu_f03_kazu_colour_flat.png-95d8cce65bf1ff1025bc4cf28719fa60.s3tc.ctex", "res://.godot/imported/char_farmer_f03_kazu_f03_kazu_colour_flat.png-95d8cce65bf1ff1025bc4cf28719fa60.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f03_kazu_f03_kazu_colour_flat.png-95d8cce65bf1ff1025bc4cf28719fa60.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbo0i0l84n16a"
 path.s3tc="res://.godot/imported/char_spirit_y10_mujina_y10_mujina_colour_flat.png-db16868af77d871c3128d3700cc1ee74.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y10_mujina_y10_mujina_colour_flat.png-db16868af77d871c3128d3700cc1ee74.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y10_mujina/char_spirit_y10_mujina_y10_mujina_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y10_mujina_y10_mujina_colour_flat.png-db16868af77d871c3128d3700cc1ee74.s3tc.ctex", "res://.godot/imported/char_spirit_y10_mujina_y10_mujina_colour_flat.png-db16868af77d871c3128d3700cc1ee74.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y10_mujina_y10_mujina_colour_flat.png-db16868af77d871c3128d3700cc1ee74.s3tc.ctex"]
 
 [params]
 

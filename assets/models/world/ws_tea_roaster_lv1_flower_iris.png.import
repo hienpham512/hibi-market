@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0w6cis1r2xng"
 path.s3tc="res://.godot/imported/ws_tea_roaster_lv1_flower_iris.png-3721862ec56c446d32a31aefae32c39f.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tea_roaster_lv1_flower_iris.png-3721862ec56c446d32a31aefae32c39f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tea_roaster_lv1_flower_iris.png"
-dest_files=["res://.godot/imported/ws_tea_roaster_lv1_flower_iris.png-3721862ec56c446d32a31aefae32c39f.s3tc.ctex", "res://.godot/imported/ws_tea_roaster_lv1_flower_iris.png-3721862ec56c446d32a31aefae32c39f.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tea_roaster_lv1_flower_iris.png-3721862ec56c446d32a31aefae32c39f.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvj23pi8c3bca"
 path.s3tc="res://.godot/imported/ws_noodle_stall_lv1_hydrangea_b_soft.png-046129d4858a6367bba0f555b4ba0ed3.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_noodle_stall_lv1_hydrangea_b_soft.png-046129d4858a6367bba0f555b4ba0ed3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_noodle_stall_lv1_hydrangea_b_soft.png"
-dest_files=["res://.godot/imported/ws_noodle_stall_lv1_hydrangea_b_soft.png-046129d4858a6367bba0f555b4ba0ed3.s3tc.ctex", "res://.godot/imported/ws_noodle_stall_lv1_hydrangea_b_soft.png-046129d4858a6367bba0f555b4ba0ed3.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_noodle_stall_lv1_hydrangea_b_soft.png-046129d4858a6367bba0f555b4ba0ed3.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn35aq5tppycu"
 path.s3tc="res://.godot/imported/ws_feed_mill_lv2_flower_iris.png-3d36db44aaabcbaf26f40c6c3bf5a490.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_feed_mill_lv2_flower_iris.png-3d36db44aaabcbaf26f40c6c3bf5a490.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_feed_mill_lv2_flower_iris.png"
-dest_files=["res://.godot/imported/ws_feed_mill_lv2_flower_iris.png-3d36db44aaabcbaf26f40c6c3bf5a490.s3tc.ctex", "res://.godot/imported/ws_feed_mill_lv2_flower_iris.png-3d36db44aaabcbaf26f40c6c3bf5a490.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_feed_mill_lv2_flower_iris.png-3d36db44aaabcbaf26f40c6c3bf5a490.s3tc.ctex"]
 
 [params]
 

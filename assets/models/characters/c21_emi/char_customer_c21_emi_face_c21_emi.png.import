@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://h1u0hrywwmpy"
 path.s3tc="res://.godot/imported/char_customer_c21_emi_face_c21_emi.png-2c218ab5d9ace84b88db77195fb68c1e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c21_emi_face_c21_emi.png-2c218ab5d9ace84b88db77195fb68c1e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c21_emi/char_customer_c21_emi_face_c21_emi.png"
-dest_files=["res://.godot/imported/char_customer_c21_emi_face_c21_emi.png-2c218ab5d9ace84b88db77195fb68c1e.s3tc.ctex", "res://.godot/imported/char_customer_c21_emi_face_c21_emi.png-2c218ab5d9ace84b88db77195fb68c1e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c21_emi_face_c21_emi.png-2c218ab5d9ace84b88db77195fb68c1e.s3tc.ctex"]
 
 [params]
 

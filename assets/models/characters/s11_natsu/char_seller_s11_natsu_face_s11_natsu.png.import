@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw66jb526vq6h"
 path.s3tc="res://.godot/imported/char_seller_s11_natsu_face_s11_natsu.png-f636d71fbbd00a665a71dc425c4dbf2d.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s11_natsu_face_s11_natsu.png-f636d71fbbd00a665a71dc425c4dbf2d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s11_natsu/char_seller_s11_natsu_face_s11_natsu.png"
-dest_files=["res://.godot/imported/char_seller_s11_natsu_face_s11_natsu.png-f636d71fbbd00a665a71dc425c4dbf2d.s3tc.ctex", "res://.godot/imported/char_seller_s11_natsu_face_s11_natsu.png-f636d71fbbd00a665a71dc425c4dbf2d.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s11_natsu_face_s11_natsu.png-f636d71fbbd00a665a71dc425c4dbf2d.s3tc.ctex"]
 
 [params]
 

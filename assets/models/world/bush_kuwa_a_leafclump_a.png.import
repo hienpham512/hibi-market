@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqexd53yr1arm"
 path.s3tc="res://.godot/imported/bush_kuwa_a_leafclump_a.png-5b8b001b0d265e9d2cab7a7132d78a02.s3tc.ctex"
-path.etc2="res://.godot/imported/bush_kuwa_a_leafclump_a.png-5b8b001b0d265e9d2cab7a7132d78a02.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/bush_kuwa_a_leafclump_a.png"
-dest_files=["res://.godot/imported/bush_kuwa_a_leafclump_a.png-5b8b001b0d265e9d2cab7a7132d78a02.s3tc.ctex", "res://.godot/imported/bush_kuwa_a_leafclump_a.png-5b8b001b0d265e9d2cab7a7132d78a02.etc2.ctex"]
+dest_files=["res://.godot/imported/bush_kuwa_a_leafclump_a.png-5b8b001b0d265e9d2cab7a7132d78a02.s3tc.ctex"]
 
 [params]
 

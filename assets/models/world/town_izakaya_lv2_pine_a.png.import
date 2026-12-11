@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd5kkv02q3jl0"
 path.s3tc="res://.godot/imported/town_izakaya_lv2_pine_a.png-19d236d0b57f0c47daad4a39b811a022.s3tc.ctex"
-path.etc2="res://.godot/imported/town_izakaya_lv2_pine_a.png-19d236d0b57f0c47daad4a39b811a022.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_izakaya_lv2_pine_a.png"
-dest_files=["res://.godot/imported/town_izakaya_lv2_pine_a.png-19d236d0b57f0c47daad4a39b811a022.s3tc.ctex", "res://.godot/imported/town_izakaya_lv2_pine_a.png-19d236d0b57f0c47daad4a39b811a022.etc2.ctex"]
+dest_files=["res://.godot/imported/town_izakaya_lv2_pine_a.png-19d236d0b57f0c47daad4a39b811a022.s3tc.ctex"]
 
 [params]
 

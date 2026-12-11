@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gv4cl2fe2lmj"
 path.s3tc="res://.godot/imported/town_dango_shop_lv3_noren_pink.png-a30650604f61e10fa7171e6cca93c734.s3tc.ctex"
-path.etc2="res://.godot/imported/town_dango_shop_lv3_noren_pink.png-a30650604f61e10fa7171e6cca93c734.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_dango_shop_lv3_noren_pink.png"
-dest_files=["res://.godot/imported/town_dango_shop_lv3_noren_pink.png-a30650604f61e10fa7171e6cca93c734.s3tc.ctex", "res://.godot/imported/town_dango_shop_lv3_noren_pink.png-a30650604f61e10fa7171e6cca93c734.etc2.ctex"]
+dest_files=["res://.godot/imported/town_dango_shop_lv3_noren_pink.png-a30650604f61e10fa7171e6cca93c734.s3tc.ctex"]
 
 [params]
 

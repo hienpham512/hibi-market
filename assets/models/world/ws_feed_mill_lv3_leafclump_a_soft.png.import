@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8afe6i4o10bd"
 path.s3tc="res://.godot/imported/ws_feed_mill_lv3_leafclump_a_soft.png-d345afe45f902a416a4de59a270bf0e3.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_feed_mill_lv3_leafclump_a_soft.png-d345afe45f902a416a4de59a270bf0e3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_feed_mill_lv3_leafclump_a_soft.png"
-dest_files=["res://.godot/imported/ws_feed_mill_lv3_leafclump_a_soft.png-d345afe45f902a416a4de59a270bf0e3.s3tc.ctex", "res://.godot/imported/ws_feed_mill_lv3_leafclump_a_soft.png-d345afe45f902a416a4de59a270bf0e3.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_feed_mill_lv3_leafclump_a_soft.png-d345afe45f902a416a4de59a270bf0e3.s3tc.ctex"]
 
 [params]
 

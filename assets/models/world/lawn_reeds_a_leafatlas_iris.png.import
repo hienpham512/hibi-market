@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7kq5o28foqn3"
 path.s3tc="res://.godot/imported/lawn_reeds_a_leafatlas_iris.png-f8f6103ae953538ab26051a4da7313c0.s3tc.ctex"
-path.etc2="res://.godot/imported/lawn_reeds_a_leafatlas_iris.png-f8f6103ae953538ab26051a4da7313c0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/lawn_reeds_a_leafatlas_iris.png"
-dest_files=["res://.godot/imported/lawn_reeds_a_leafatlas_iris.png-f8f6103ae953538ab26051a4da7313c0.s3tc.ctex", "res://.godot/imported/lawn_reeds_a_leafatlas_iris.png-f8f6103ae953538ab26051a4da7313c0.etc2.ctex"]
+dest_files=["res://.godot/imported/lawn_reeds_a_leafatlas_iris.png-f8f6103ae953538ab26051a4da7313c0.s3tc.ctex"]
 
 [params]
 

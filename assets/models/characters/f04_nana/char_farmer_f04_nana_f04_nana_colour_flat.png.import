@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6rt28vbmhrs8"
 path.s3tc="res://.godot/imported/char_farmer_f04_nana_f04_nana_colour_flat.png-fd5ea2644ff360be0e8fd216de9c2bda.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f04_nana_f04_nana_colour_flat.png-fd5ea2644ff360be0e8fd216de9c2bda.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f04_nana/char_farmer_f04_nana_f04_nana_colour_flat.png"
-dest_files=["res://.godot/imported/char_farmer_f04_nana_f04_nana_colour_flat.png-fd5ea2644ff360be0e8fd216de9c2bda.s3tc.ctex", "res://.godot/imported/char_farmer_f04_nana_f04_nana_colour_flat.png-fd5ea2644ff360be0e8fd216de9c2bda.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f04_nana_f04_nana_colour_flat.png-fd5ea2644ff360be0e8fd216de9c2bda.s3tc.ctex"]
 
 [params]
 

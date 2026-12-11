@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkptyhy46ral6"
 path.s3tc="res://.godot/imported/char_seller_s05_ryo_s05_ryo_colour_flat.png-816e71aa31d2e45d6c8f17a3240daf8f.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s05_ryo_s05_ryo_colour_flat.png-816e71aa31d2e45d6c8f17a3240daf8f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s05_ryo/char_seller_s05_ryo_s05_ryo_colour_flat.png"
-dest_files=["res://.godot/imported/char_seller_s05_ryo_s05_ryo_colour_flat.png-816e71aa31d2e45d6c8f17a3240daf8f.s3tc.ctex", "res://.godot/imported/char_seller_s05_ryo_s05_ryo_colour_flat.png-816e71aa31d2e45d6c8f17a3240daf8f.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s05_ryo_s05_ryo_colour_flat.png-816e71aa31d2e45d6c8f17a3240daf8f.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dayynn7eillxy"
 path.s3tc="res://.godot/imported/char_seller_s12_ishida_s12_ishida_colour_flat.png-87b80b872fe38096f2713db4745c72bb.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s12_ishida_s12_ishida_colour_flat.png-87b80b872fe38096f2713db4745c72bb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s12_ishida/char_seller_s12_ishida_s12_ishida_colour_flat.png"
-dest_files=["res://.godot/imported/char_seller_s12_ishida_s12_ishida_colour_flat.png-87b80b872fe38096f2713db4745c72bb.s3tc.ctex", "res://.godot/imported/char_seller_s12_ishida_s12_ishida_colour_flat.png-87b80b872fe38096f2713db4745c72bb.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s12_ishida_s12_ishida_colour_flat.png-87b80b872fe38096f2713db4745c72bb.s3tc.ctex"]
 
 [params]
 

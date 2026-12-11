@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn4nqxyx5i6dr"
 path.s3tc="res://.godot/imported/char_customer_c24_yoshi_face_c24_yoshi.png-56ff50272e4bd0ca39178e791f32b40a.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c24_yoshi_face_c24_yoshi.png-56ff50272e4bd0ca39178e791f32b40a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c24_yoshi/char_customer_c24_yoshi_face_c24_yoshi.png"
-dest_files=["res://.godot/imported/char_customer_c24_yoshi_face_c24_yoshi.png-56ff50272e4bd0ca39178e791f32b40a.s3tc.ctex", "res://.godot/imported/char_customer_c24_yoshi_face_c24_yoshi.png-56ff50272e4bd0ca39178e791f32b40a.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c24_yoshi_face_c24_yoshi.png-56ff50272e4bd0ca39178e791f32b40a.s3tc.ctex"]
 
 [params]
 

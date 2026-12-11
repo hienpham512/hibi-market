@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceyk63m57bbqp"
 path.s3tc="res://.godot/imported/char_customer_c09_kaito_c09_kaito_colour_flat.png-6a162e271547ce1167dbfffd11a825ef.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c09_kaito_c09_kaito_colour_flat.png-6a162e271547ce1167dbfffd11a825ef.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c09_kaito/char_customer_c09_kaito_c09_kaito_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c09_kaito_c09_kaito_colour_flat.png-6a162e271547ce1167dbfffd11a825ef.s3tc.ctex", "res://.godot/imported/char_customer_c09_kaito_c09_kaito_colour_flat.png-6a162e271547ce1167dbfffd11a825ef.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c09_kaito_c09_kaito_colour_flat.png-6a162e271547ce1167dbfffd11a825ef.s3tc.ctex"]
 
 [params]
 

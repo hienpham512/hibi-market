@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhqk3at1knn6n"
 path.s3tc="res://.godot/imported/store_sweets_lv2_sign_dango.png-9a5716df95f4052dd89ebbae4bd0a43f.s3tc.ctex"
-path.etc2="res://.godot/imported/store_sweets_lv2_sign_dango.png-9a5716df95f4052dd89ebbae4bd0a43f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_sweets_lv2_sign_dango.png"
-dest_files=["res://.godot/imported/store_sweets_lv2_sign_dango.png-9a5716df95f4052dd89ebbae4bd0a43f.s3tc.ctex", "res://.godot/imported/store_sweets_lv2_sign_dango.png-9a5716df95f4052dd89ebbae4bd0a43f.etc2.ctex"]
+dest_files=["res://.godot/imported/store_sweets_lv2_sign_dango.png-9a5716df95f4052dd89ebbae4bd0a43f.s3tc.ctex"]
 
 [params]
 

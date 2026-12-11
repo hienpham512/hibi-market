@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqr67dm7r84mg"
 path.s3tc="res://.godot/imported/stall_fans_kites_lv3_uchiwa_blue.png-335a72d9201a02d4680b8cc84b3085a4.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_fans_kites_lv3_uchiwa_blue.png-335a72d9201a02d4680b8cc84b3085a4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_fans_kites_lv3_uchiwa_blue.png"
-dest_files=["res://.godot/imported/stall_fans_kites_lv3_uchiwa_blue.png-335a72d9201a02d4680b8cc84b3085a4.s3tc.ctex", "res://.godot/imported/stall_fans_kites_lv3_uchiwa_blue.png-335a72d9201a02d4680b8cc84b3085a4.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_fans_kites_lv3_uchiwa_blue.png-335a72d9201a02d4680b8cc84b3085a4.s3tc.ctex"]
 
 [params]
 

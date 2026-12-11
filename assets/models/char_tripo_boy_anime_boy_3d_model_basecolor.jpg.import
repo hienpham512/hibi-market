@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqc628tv63mxv"
 path.s3tc="res://.godot/imported/char_tripo_boy_anime_boy_3d_model_basecolor.jpg-ba85f05cc7e95bf42d1ef44adbd5da43.s3tc.ctex"
-path.etc2="res://.godot/imported/char_tripo_boy_anime_boy_3d_model_basecolor.jpg-ba85f05cc7e95bf42d1ef44adbd5da43.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_tripo_boy_anime_boy_3d_model_basecolor.jpg"
-dest_files=["res://.godot/imported/char_tripo_boy_anime_boy_3d_model_basecolor.jpg-ba85f05cc7e95bf42d1ef44adbd5da43.s3tc.ctex", "res://.godot/imported/char_tripo_boy_anime_boy_3d_model_basecolor.jpg-ba85f05cc7e95bf42d1ef44adbd5da43.etc2.ctex"]
+dest_files=["res://.godot/imported/char_tripo_boy_anime_boy_3d_model_basecolor.jpg-ba85f05cc7e95bf42d1ef44adbd5da43.s3tc.ctex"]
 
 [params]
 

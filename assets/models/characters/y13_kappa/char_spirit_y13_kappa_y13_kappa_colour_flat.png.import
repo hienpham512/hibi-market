@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc2gefihlxutw"
 path.s3tc="res://.godot/imported/char_spirit_y13_kappa_y13_kappa_colour_flat.png-d52f380c78c5fc0b0730ed4f99ac8db6.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y13_kappa_y13_kappa_colour_flat.png-d52f380c78c5fc0b0730ed4f99ac8db6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y13_kappa/char_spirit_y13_kappa_y13_kappa_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y13_kappa_y13_kappa_colour_flat.png-d52f380c78c5fc0b0730ed4f99ac8db6.s3tc.ctex", "res://.godot/imported/char_spirit_y13_kappa_y13_kappa_colour_flat.png-d52f380c78c5fc0b0730ed4f99ac8db6.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y13_kappa_y13_kappa_colour_flat.png-d52f380c78c5fc0b0730ed4f99ac8db6.s3tc.ctex"]
 
 [params]
 

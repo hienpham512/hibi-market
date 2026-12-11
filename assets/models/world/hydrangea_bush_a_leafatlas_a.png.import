@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtoksi8er2mi8"
 path.s3tc="res://.godot/imported/hydrangea_bush_a_leafatlas_a.png-8cc081711137d674aa6c0a0af3644fca.s3tc.ctex"
-path.etc2="res://.godot/imported/hydrangea_bush_a_leafatlas_a.png-8cc081711137d674aa6c0a0af3644fca.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/hydrangea_bush_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/hydrangea_bush_a_leafatlas_a.png-8cc081711137d674aa6c0a0af3644fca.s3tc.ctex", "res://.godot/imported/hydrangea_bush_a_leafatlas_a.png-8cc081711137d674aa6c0a0af3644fca.etc2.ctex"]
+dest_files=["res://.godot/imported/hydrangea_bush_a_leafatlas_a.png-8cc081711137d674aa6c0a0af3644fca.s3tc.ctex"]
 
 [params]
 

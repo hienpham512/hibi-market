@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://y2stoi6qnarj"
 path.s3tc="res://.godot/imported/nature_bamboo_a_grass_tuft.png-31d202a24e752149002503c883e8ea3c.s3tc.ctex"
-path.etc2="res://.godot/imported/nature_bamboo_a_grass_tuft.png-31d202a24e752149002503c883e8ea3c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/nature_bamboo_a_grass_tuft.png"
-dest_files=["res://.godot/imported/nature_bamboo_a_grass_tuft.png-31d202a24e752149002503c883e8ea3c.s3tc.ctex", "res://.godot/imported/nature_bamboo_a_grass_tuft.png-31d202a24e752149002503c883e8ea3c.etc2.ctex"]
+dest_files=["res://.godot/imported/nature_bamboo_a_grass_tuft.png-31d202a24e752149002503c883e8ea3c.s3tc.ctex"]
 
 [params]
 

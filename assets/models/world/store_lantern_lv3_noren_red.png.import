@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6wwsshi61hch"
 path.s3tc="res://.godot/imported/store_lantern_lv3_noren_red.png-861ef75ba38efcdc2e68f8b898ab3ae4.s3tc.ctex"
-path.etc2="res://.godot/imported/store_lantern_lv3_noren_red.png-861ef75ba38efcdc2e68f8b898ab3ae4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_lantern_lv3_noren_red.png"
-dest_files=["res://.godot/imported/store_lantern_lv3_noren_red.png-861ef75ba38efcdc2e68f8b898ab3ae4.s3tc.ctex", "res://.godot/imported/store_lantern_lv3_noren_red.png-861ef75ba38efcdc2e68f8b898ab3ae4.etc2.ctex"]
+dest_files=["res://.godot/imported/store_lantern_lv3_noren_red.png-861ef75ba38efcdc2e68f8b898ab3ae4.s3tc.ctex"]
 
 [params]
 

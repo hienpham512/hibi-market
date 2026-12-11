@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://yltoe86r5c2r"
 path.s3tc="res://.godot/imported/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png-67096e25301c5c138d0b7718d23d7b8c.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png-67096e25301c5c138d0b7718d23d7b8c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y24_nurarihyon/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png-67096e25301c5c138d0b7718d23d7b8c.s3tc.ctex", "res://.godot/imported/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png-67096e25301c5c138d0b7718d23d7b8c.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y24_nurarihyon_y24_nurarihyon_colour_flat.png-67096e25301c5c138d0b7718d23d7b8c.s3tc.ctex"]
 
 [params]
 

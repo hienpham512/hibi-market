@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://duvqk48q38o3n"
 path.s3tc="res://.godot/imported/ws_tofu_press_lv2_noren_indigo.png-3c5acb3499406ee30ae82e4a31d8ba3f.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tofu_press_lv2_noren_indigo.png-3c5acb3499406ee30ae82e4a31d8ba3f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tofu_press_lv2_noren_indigo.png"
-dest_files=["res://.godot/imported/ws_tofu_press_lv2_noren_indigo.png-3c5acb3499406ee30ae82e4a31d8ba3f.s3tc.ctex", "res://.godot/imported/ws_tofu_press_lv2_noren_indigo.png-3c5acb3499406ee30ae82e4a31d8ba3f.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tofu_press_lv2_noren_indigo.png-3c5acb3499406ee30ae82e4a31d8ba3f.s3tc.ctex"]
 
 [params]
 

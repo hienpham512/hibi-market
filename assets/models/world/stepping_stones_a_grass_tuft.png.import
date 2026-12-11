@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://biu0885coqndo"
 path.s3tc="res://.godot/imported/stepping_stones_a_grass_tuft.png-001b262d3e57bdd58472bf7a8b376303.s3tc.ctex"
-path.etc2="res://.godot/imported/stepping_stones_a_grass_tuft.png-001b262d3e57bdd58472bf7a8b376303.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stepping_stones_a_grass_tuft.png"
-dest_files=["res://.godot/imported/stepping_stones_a_grass_tuft.png-001b262d3e57bdd58472bf7a8b376303.s3tc.ctex", "res://.godot/imported/stepping_stones_a_grass_tuft.png-001b262d3e57bdd58472bf7a8b376303.etc2.ctex"]
+dest_files=["res://.godot/imported/stepping_stones_a_grass_tuft.png-001b262d3e57bdd58472bf7a8b376303.s3tc.ctex"]
 
 [params]
 

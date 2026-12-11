@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfkdn8ubso2u6"
 path.s3tc="res://.godot/imported/char_customer_c20_riku_face_c20_riku.png-8330fae090c80ae2356e48a9f3a1913b.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c20_riku_face_c20_riku.png-8330fae090c80ae2356e48a9f3a1913b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c20_riku/char_customer_c20_riku_face_c20_riku.png"
-dest_files=["res://.godot/imported/char_customer_c20_riku_face_c20_riku.png-8330fae090c80ae2356e48a9f3a1913b.s3tc.ctex", "res://.godot/imported/char_customer_c20_riku_face_c20_riku.png-8330fae090c80ae2356e48a9f3a1913b.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c20_riku_face_c20_riku.png-8330fae090c80ae2356e48a9f3a1913b.s3tc.ctex"]
 
 [params]
 

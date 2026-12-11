@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlluwhpf64eon"
 path.s3tc="res://.godot/imported/store_vegetable_lv1_sign_vegetable.png-0d38d6cb471afcbae14a6c377755cfc9.s3tc.ctex"
-path.etc2="res://.godot/imported/store_vegetable_lv1_sign_vegetable.png-0d38d6cb471afcbae14a6c377755cfc9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_vegetable_lv1_sign_vegetable.png"
-dest_files=["res://.godot/imported/store_vegetable_lv1_sign_vegetable.png-0d38d6cb471afcbae14a6c377755cfc9.s3tc.ctex", "res://.godot/imported/store_vegetable_lv1_sign_vegetable.png-0d38d6cb471afcbae14a6c377755cfc9.etc2.ctex"]
+dest_files=["res://.godot/imported/store_vegetable_lv1_sign_vegetable.png-0d38d6cb471afcbae14a6c377755cfc9.s3tc.ctex"]
 
 [params]
 

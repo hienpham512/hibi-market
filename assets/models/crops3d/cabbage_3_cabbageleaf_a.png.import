@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://be6fc0064p15i"
 path.s3tc="res://.godot/imported/cabbage_3_cabbageleaf_a.png-4fee9c4324091aef9617aa2c3d7221a3.s3tc.ctex"
-path.etc2="res://.godot/imported/cabbage_3_cabbageleaf_a.png-4fee9c4324091aef9617aa2c3d7221a3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/cabbage_3_cabbageleaf_a.png"
-dest_files=["res://.godot/imported/cabbage_3_cabbageleaf_a.png-4fee9c4324091aef9617aa2c3d7221a3.s3tc.ctex", "res://.godot/imported/cabbage_3_cabbageleaf_a.png-4fee9c4324091aef9617aa2c3d7221a3.etc2.ctex"]
+dest_files=["res://.godot/imported/cabbage_3_cabbageleaf_a.png-4fee9c4324091aef9617aa2c3d7221a3.s3tc.ctex"]
 
 [params]
 

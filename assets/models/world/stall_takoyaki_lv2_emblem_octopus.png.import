@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://btu01q6vfee8o"
 path.s3tc="res://.godot/imported/stall_takoyaki_lv2_emblem_octopus.png-d32e4300d2894fea9a70cfea995f2572.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_takoyaki_lv2_emblem_octopus.png-d32e4300d2894fea9a70cfea995f2572.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_takoyaki_lv2_emblem_octopus.png"
-dest_files=["res://.godot/imported/stall_takoyaki_lv2_emblem_octopus.png-d32e4300d2894fea9a70cfea995f2572.s3tc.ctex", "res://.godot/imported/stall_takoyaki_lv2_emblem_octopus.png-d32e4300d2894fea9a70cfea995f2572.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_takoyaki_lv2_emblem_octopus.png-d32e4300d2894fea9a70cfea995f2572.s3tc.ctex"]
 
 [params]
 

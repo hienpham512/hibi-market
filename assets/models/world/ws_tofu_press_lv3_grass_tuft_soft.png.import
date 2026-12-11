@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvc3wuf0bb56"
 path.s3tc="res://.godot/imported/ws_tofu_press_lv3_grass_tuft_soft.png-99f0a9de0880d08513925ee64e938b0f.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tofu_press_lv3_grass_tuft_soft.png-99f0a9de0880d08513925ee64e938b0f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tofu_press_lv3_grass_tuft_soft.png"
-dest_files=["res://.godot/imported/ws_tofu_press_lv3_grass_tuft_soft.png-99f0a9de0880d08513925ee64e938b0f.s3tc.ctex", "res://.godot/imported/ws_tofu_press_lv3_grass_tuft_soft.png-99f0a9de0880d08513925ee64e938b0f.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tofu_press_lv3_grass_tuft_soft.png-99f0a9de0880d08513925ee64e938b0f.s3tc.ctex"]
 
 [params]
 

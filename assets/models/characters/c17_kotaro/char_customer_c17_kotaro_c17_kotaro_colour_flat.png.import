@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gki27g0spqif"
 path.s3tc="res://.godot/imported/char_customer_c17_kotaro_c17_kotaro_colour_flat.png-9d13de0e51f58f0a3268e5a97ec63083.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c17_kotaro_c17_kotaro_colour_flat.png-9d13de0e51f58f0a3268e5a97ec63083.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c17_kotaro/char_customer_c17_kotaro_c17_kotaro_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c17_kotaro_c17_kotaro_colour_flat.png-9d13de0e51f58f0a3268e5a97ec63083.s3tc.ctex", "res://.godot/imported/char_customer_c17_kotaro_c17_kotaro_colour_flat.png-9d13de0e51f58f0a3268e5a97ec63083.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c17_kotaro_c17_kotaro_colour_flat.png-9d13de0e51f58f0a3268e5a97ec63083.s3tc.ctex"]
 
 [params]
 

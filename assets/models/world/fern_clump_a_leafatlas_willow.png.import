@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://modspm8vfuqt"
 path.s3tc="res://.godot/imported/fern_clump_a_leafatlas_willow.png-1156d6f1f2c83e7a21101353dd3ebec8.s3tc.ctex"
-path.etc2="res://.godot/imported/fern_clump_a_leafatlas_willow.png-1156d6f1f2c83e7a21101353dd3ebec8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/fern_clump_a_leafatlas_willow.png"
-dest_files=["res://.godot/imported/fern_clump_a_leafatlas_willow.png-1156d6f1f2c83e7a21101353dd3ebec8.s3tc.ctex", "res://.godot/imported/fern_clump_a_leafatlas_willow.png-1156d6f1f2c83e7a21101353dd3ebec8.etc2.ctex"]
+dest_files=["res://.godot/imported/fern_clump_a_leafatlas_willow.png-1156d6f1f2c83e7a21101353dd3ebec8.s3tc.ctex"]
 
 [params]
 

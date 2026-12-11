@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mysgba852xwd"
 path.s3tc="res://.godot/imported/char_helper_h06_ricebale_h06_ricebale_colour_flat.png-87117593ec6f58b235c619ee29472c4e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_helper_h06_ricebale_h06_ricebale_colour_flat.png-87117593ec6f58b235c619ee29472c4e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/h06_ricebale/char_helper_h06_ricebale_h06_ricebale_colour_flat.png"
-dest_files=["res://.godot/imported/char_helper_h06_ricebale_h06_ricebale_colour_flat.png-87117593ec6f58b235c619ee29472c4e.s3tc.ctex", "res://.godot/imported/char_helper_h06_ricebale_h06_ricebale_colour_flat.png-87117593ec6f58b235c619ee29472c4e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_helper_h06_ricebale_h06_ricebale_colour_flat.png-87117593ec6f58b235c619ee29472c4e.s3tc.ctex"]
 
 [params]
 

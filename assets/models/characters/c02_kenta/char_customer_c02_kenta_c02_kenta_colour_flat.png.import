@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu86ua2yruk4a"
 path.s3tc="res://.godot/imported/char_customer_c02_kenta_c02_kenta_colour_flat.png-122e54ffea29f536ab897a52585b7ded.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c02_kenta_c02_kenta_colour_flat.png-122e54ffea29f536ab897a52585b7ded.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c02_kenta/char_customer_c02_kenta_c02_kenta_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c02_kenta_c02_kenta_colour_flat.png-122e54ffea29f536ab897a52585b7ded.s3tc.ctex", "res://.godot/imported/char_customer_c02_kenta_c02_kenta_colour_flat.png-122e54ffea29f536ab897a52585b7ded.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c02_kenta_c02_kenta_colour_flat.png-122e54ffea29f536ab897a52585b7ded.s3tc.ctex"]
 
 [params]
 

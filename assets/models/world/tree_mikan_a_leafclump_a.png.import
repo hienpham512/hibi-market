@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4hnqjc2uocfc"
 path.s3tc="res://.godot/imported/tree_mikan_a_leafclump_a.png-c112318b54490ab07ec78dcf30d33f54.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_mikan_a_leafclump_a.png-c112318b54490ab07ec78dcf30d33f54.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_mikan_a_leafclump_a.png"
-dest_files=["res://.godot/imported/tree_mikan_a_leafclump_a.png-c112318b54490ab07ec78dcf30d33f54.s3tc.ctex", "res://.godot/imported/tree_mikan_a_leafclump_a.png-c112318b54490ab07ec78dcf30d33f54.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_mikan_a_leafclump_a.png-c112318b54490ab07ec78dcf30d33f54.s3tc.ctex"]
 
 [params]
 

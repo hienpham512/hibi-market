@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5ikn7chsge1g"
 path.s3tc="res://.godot/imported/nature_tea_row_a_tea_a.png-3f047fc9627eec7a4c7946988bd1dfa0.s3tc.ctex"
-path.etc2="res://.godot/imported/nature_tea_row_a_tea_a.png-3f047fc9627eec7a4c7946988bd1dfa0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/nature_tea_row_a_tea_a.png"
-dest_files=["res://.godot/imported/nature_tea_row_a_tea_a.png-3f047fc9627eec7a4c7946988bd1dfa0.s3tc.ctex", "res://.godot/imported/nature_tea_row_a_tea_a.png-3f047fc9627eec7a4c7946988bd1dfa0.etc2.ctex"]
+dest_files=["res://.godot/imported/nature_tea_row_a_tea_a.png-3f047fc9627eec7a4c7946988bd1dfa0.s3tc.ctex"]
 
 [params]
 

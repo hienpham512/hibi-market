@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj8u178u8knb5"
 path.s3tc="res://.godot/imported/farm_terrace_wall_a_leafatlas_willow.png-e1e101726ebbe895dc6577b87d95633e.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_terrace_wall_a_leafatlas_willow.png-e1e101726ebbe895dc6577b87d95633e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_terrace_wall_a_leafatlas_willow.png"
-dest_files=["res://.godot/imported/farm_terrace_wall_a_leafatlas_willow.png-e1e101726ebbe895dc6577b87d95633e.s3tc.ctex", "res://.godot/imported/farm_terrace_wall_a_leafatlas_willow.png-e1e101726ebbe895dc6577b87d95633e.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_terrace_wall_a_leafatlas_willow.png-e1e101726ebbe895dc6577b87d95633e.s3tc.ctex"]
 
 [params]
 

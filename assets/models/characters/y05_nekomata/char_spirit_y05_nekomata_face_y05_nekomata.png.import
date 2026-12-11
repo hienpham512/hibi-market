@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://7yhl08ey8536"
 path.s3tc="res://.godot/imported/char_spirit_y05_nekomata_face_y05_nekomata.png-80146513a696f523c589e20732b24f86.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y05_nekomata_face_y05_nekomata.png-80146513a696f523c589e20732b24f86.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y05_nekomata/char_spirit_y05_nekomata_face_y05_nekomata.png"
-dest_files=["res://.godot/imported/char_spirit_y05_nekomata_face_y05_nekomata.png-80146513a696f523c589e20732b24f86.s3tc.ctex", "res://.godot/imported/char_spirit_y05_nekomata_face_y05_nekomata.png-80146513a696f523c589e20732b24f86.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y05_nekomata_face_y05_nekomata.png-80146513a696f523c589e20732b24f86.s3tc.ctex"]
 
 [params]
 

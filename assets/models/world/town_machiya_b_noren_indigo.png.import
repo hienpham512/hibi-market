@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0tbfxm0lq40j"
 path.s3tc="res://.godot/imported/town_machiya_b_noren_indigo.png-cf2bc06d5578fde36fae1998a4f98d22.s3tc.ctex"
-path.etc2="res://.godot/imported/town_machiya_b_noren_indigo.png-cf2bc06d5578fde36fae1998a4f98d22.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_machiya_b_noren_indigo.png"
-dest_files=["res://.godot/imported/town_machiya_b_noren_indigo.png-cf2bc06d5578fde36fae1998a4f98d22.s3tc.ctex", "res://.godot/imported/town_machiya_b_noren_indigo.png-cf2bc06d5578fde36fae1998a4f98d22.etc2.ctex"]
+dest_files=["res://.godot/imported/town_machiya_b_noren_indigo.png-cf2bc06d5578fde36fae1998a4f98d22.s3tc.ctex"]
 
 [params]
 

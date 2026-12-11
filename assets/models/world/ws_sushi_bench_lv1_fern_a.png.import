@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cntxbk6pdbtva"
 path.s3tc="res://.godot/imported/ws_sushi_bench_lv1_fern_a.png-b34aaefe436b3b063c4a6df6ab1bb080.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sushi_bench_lv1_fern_a.png-b34aaefe436b3b063c4a6df6ab1bb080.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sushi_bench_lv1_fern_a.png"
-dest_files=["res://.godot/imported/ws_sushi_bench_lv1_fern_a.png-b34aaefe436b3b063c4a6df6ab1bb080.s3tc.ctex", "res://.godot/imported/ws_sushi_bench_lv1_fern_a.png-b34aaefe436b3b063c4a6df6ab1bb080.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sushi_bench_lv1_fern_a.png-b34aaefe436b3b063c4a6df6ab1bb080.s3tc.ctex"]
 
 [params]
 

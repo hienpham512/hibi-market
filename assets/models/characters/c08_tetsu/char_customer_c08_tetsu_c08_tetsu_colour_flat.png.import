@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://duxgpab0keqcm"
 path.s3tc="res://.godot/imported/char_customer_c08_tetsu_c08_tetsu_colour_flat.png-e3a9d808729e46726f6addfae5945b49.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c08_tetsu_c08_tetsu_colour_flat.png-e3a9d808729e46726f6addfae5945b49.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c08_tetsu/char_customer_c08_tetsu_c08_tetsu_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c08_tetsu_c08_tetsu_colour_flat.png-e3a9d808729e46726f6addfae5945b49.s3tc.ctex", "res://.godot/imported/char_customer_c08_tetsu_c08_tetsu_colour_flat.png-e3a9d808729e46726f6addfae5945b49.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c08_tetsu_c08_tetsu_colour_flat.png-e3a9d808729e46726f6addfae5945b49.s3tc.ctex"]
 
 [params]
 

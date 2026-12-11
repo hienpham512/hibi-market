@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckob18o3irnro"
 path.s3tc="res://.godot/imported/char_animal_a04_cat_a04_cat_colour_flat.png-c858def6b46b4872f322d3579373fa74.s3tc.ctex"
-path.etc2="res://.godot/imported/char_animal_a04_cat_a04_cat_colour_flat.png-c858def6b46b4872f322d3579373fa74.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/a04_cat/char_animal_a04_cat_a04_cat_colour_flat.png"
-dest_files=["res://.godot/imported/char_animal_a04_cat_a04_cat_colour_flat.png-c858def6b46b4872f322d3579373fa74.s3tc.ctex", "res://.godot/imported/char_animal_a04_cat_a04_cat_colour_flat.png-c858def6b46b4872f322d3579373fa74.etc2.ctex"]
+dest_files=["res://.godot/imported/char_animal_a04_cat_a04_cat_colour_flat.png-c858def6b46b4872f322d3579373fa74.s3tc.ctex"]
 
 [params]
 

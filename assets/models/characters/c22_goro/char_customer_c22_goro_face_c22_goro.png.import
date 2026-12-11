@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://k0u6pggjqqfq"
 path.s3tc="res://.godot/imported/char_customer_c22_goro_face_c22_goro.png-26672fd8ea5b5dec3a2e27411062416d.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c22_goro_face_c22_goro.png-26672fd8ea5b5dec3a2e27411062416d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c22_goro/char_customer_c22_goro_face_c22_goro.png"
-dest_files=["res://.godot/imported/char_customer_c22_goro_face_c22_goro.png-26672fd8ea5b5dec3a2e27411062416d.s3tc.ctex", "res://.godot/imported/char_customer_c22_goro_face_c22_goro.png-26672fd8ea5b5dec3a2e27411062416d.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c22_goro_face_c22_goro.png-26672fd8ea5b5dec3a2e27411062416d.s3tc.ctex"]
 
 [params]
 

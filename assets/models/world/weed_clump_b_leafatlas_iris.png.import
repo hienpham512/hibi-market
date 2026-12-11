@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv67yphp1n4xi"
 path.s3tc="res://.godot/imported/weed_clump_b_leafatlas_iris.png-16545f4348da076482ae8d38840116b4.s3tc.ctex"
-path.etc2="res://.godot/imported/weed_clump_b_leafatlas_iris.png-16545f4348da076482ae8d38840116b4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/weed_clump_b_leafatlas_iris.png"
-dest_files=["res://.godot/imported/weed_clump_b_leafatlas_iris.png-16545f4348da076482ae8d38840116b4.s3tc.ctex", "res://.godot/imported/weed_clump_b_leafatlas_iris.png-16545f4348da076482ae8d38840116b4.etc2.ctex"]
+dest_files=["res://.godot/imported/weed_clump_b_leafatlas_iris.png-16545f4348da076482ae8d38840116b4.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1153qo2k4y6o"
 path.s3tc="res://.godot/imported/stall_pottery_lv3_noren_brown.png-ddac06e1042688341eb5d3c7f9cc78ba.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_pottery_lv3_noren_brown.png-ddac06e1042688341eb5d3c7f9cc78ba.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_pottery_lv3_noren_brown.png"
-dest_files=["res://.godot/imported/stall_pottery_lv3_noren_brown.png-ddac06e1042688341eb5d3c7f9cc78ba.s3tc.ctex", "res://.godot/imported/stall_pottery_lv3_noren_brown.png-ddac06e1042688341eb5d3c7f9cc78ba.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_pottery_lv3_noren_brown.png-ddac06e1042688341eb5d3c7f9cc78ba.s3tc.ctex"]
 
 [params]
 

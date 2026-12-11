@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk0t7nuuk5teh"
 path.s3tc="res://.godot/imported/tree_ginkgo_a_grass_tuft.png-8a73691208d0950ede08b3c52d3d4143.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_ginkgo_a_grass_tuft.png-8a73691208d0950ede08b3c52d3d4143.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_ginkgo_a_grass_tuft.png"
-dest_files=["res://.godot/imported/tree_ginkgo_a_grass_tuft.png-8a73691208d0950ede08b3c52d3d4143.s3tc.ctex", "res://.godot/imported/tree_ginkgo_a_grass_tuft.png-8a73691208d0950ede08b3c52d3d4143.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_ginkgo_a_grass_tuft.png-8a73691208d0950ede08b3c52d3d4143.s3tc.ctex"]
 
 [params]
 

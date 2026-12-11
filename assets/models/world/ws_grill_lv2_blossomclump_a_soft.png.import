@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://yhfv1a0seem6"
 path.s3tc="res://.godot/imported/ws_grill_lv2_blossomclump_a_soft.png-87da7c56b26f05b3c68b0f11e57704fc.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_grill_lv2_blossomclump_a_soft.png-87da7c56b26f05b3c68b0f11e57704fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_grill_lv2_blossomclump_a_soft.png"
-dest_files=["res://.godot/imported/ws_grill_lv2_blossomclump_a_soft.png-87da7c56b26f05b3c68b0f11e57704fc.s3tc.ctex", "res://.godot/imported/ws_grill_lv2_blossomclump_a_soft.png-87da7c56b26f05b3c68b0f11e57704fc.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_grill_lv2_blossomclump_a_soft.png-87da7c56b26f05b3c68b0f11e57704fc.s3tc.ctex"]
 
 [params]
 

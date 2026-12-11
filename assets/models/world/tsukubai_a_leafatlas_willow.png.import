@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgp8x6566sepr"
 path.s3tc="res://.godot/imported/tsukubai_a_leafatlas_willow.png-14ad438e9ad553337c02068dc93a19b5.s3tc.ctex"
-path.etc2="res://.godot/imported/tsukubai_a_leafatlas_willow.png-14ad438e9ad553337c02068dc93a19b5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tsukubai_a_leafatlas_willow.png"
-dest_files=["res://.godot/imported/tsukubai_a_leafatlas_willow.png-14ad438e9ad553337c02068dc93a19b5.s3tc.ctex", "res://.godot/imported/tsukubai_a_leafatlas_willow.png-14ad438e9ad553337c02068dc93a19b5.etc2.ctex"]
+dest_files=["res://.godot/imported/tsukubai_a_leafatlas_willow.png-14ad438e9ad553337c02068dc93a19b5.s3tc.ctex"]
 
 [params]
 

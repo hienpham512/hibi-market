@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3u76l70y0v5s"
 path.s3tc="res://.godot/imported/ws_sushi_bench_lv2_hydrangea_a_soft.png-81fb3fa7210e3ad47e34d66a7a37c519.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sushi_bench_lv2_hydrangea_a_soft.png-81fb3fa7210e3ad47e34d66a7a37c519.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sushi_bench_lv2_hydrangea_a_soft.png"
-dest_files=["res://.godot/imported/ws_sushi_bench_lv2_hydrangea_a_soft.png-81fb3fa7210e3ad47e34d66a7a37c519.s3tc.ctex", "res://.godot/imported/ws_sushi_bench_lv2_hydrangea_a_soft.png-81fb3fa7210e3ad47e34d66a7a37c519.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sushi_bench_lv2_hydrangea_a_soft.png-81fb3fa7210e3ad47e34d66a7a37c519.s3tc.ctex"]
 
 [params]
 

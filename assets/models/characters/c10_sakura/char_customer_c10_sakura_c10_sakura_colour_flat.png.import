@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlh3lpjmm26cs"
 path.s3tc="res://.godot/imported/char_customer_c10_sakura_c10_sakura_colour_flat.png-e6306f4ef65962534dd1386d5c615800.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c10_sakura_c10_sakura_colour_flat.png-e6306f4ef65962534dd1386d5c615800.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c10_sakura/char_customer_c10_sakura_c10_sakura_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c10_sakura_c10_sakura_colour_flat.png-e6306f4ef65962534dd1386d5c615800.s3tc.ctex", "res://.godot/imported/char_customer_c10_sakura_c10_sakura_colour_flat.png-e6306f4ef65962534dd1386d5c615800.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c10_sakura_c10_sakura_colour_flat.png-e6306f4ef65962534dd1386d5c615800.s3tc.ctex"]
 
 [params]
 

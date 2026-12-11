@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccxspp6poalr3"
 path.s3tc="res://.godot/imported/ws_noodle_stall_lv3_azalea_a.png-a454f7a88a2b4c53480558bd2f05c317.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_noodle_stall_lv3_azalea_a.png-a454f7a88a2b4c53480558bd2f05c317.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_noodle_stall_lv3_azalea_a.png"
-dest_files=["res://.godot/imported/ws_noodle_stall_lv3_azalea_a.png-a454f7a88a2b4c53480558bd2f05c317.s3tc.ctex", "res://.godot/imported/ws_noodle_stall_lv3_azalea_a.png-a454f7a88a2b4c53480558bd2f05c317.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_noodle_stall_lv3_azalea_a.png-a454f7a88a2b4c53480558bd2f05c317.s3tc.ctex"]
 
 [params]
 

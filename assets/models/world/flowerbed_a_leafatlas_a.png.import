@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bq5xadqpy8sr0"
 path.s3tc="res://.godot/imported/flowerbed_a_leafatlas_a.png-b99213853126df76b72c521207ba9a6b.s3tc.ctex"
-path.etc2="res://.godot/imported/flowerbed_a_leafatlas_a.png-b99213853126df76b72c521207ba9a6b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/flowerbed_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/flowerbed_a_leafatlas_a.png-b99213853126df76b72c521207ba9a6b.s3tc.ctex", "res://.godot/imported/flowerbed_a_leafatlas_a.png-b99213853126df76b72c521207ba9a6b.etc2.ctex"]
+dest_files=["res://.godot/imported/flowerbed_a_leafatlas_a.png-b99213853126df76b72c521207ba9a6b.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpimoo7n1ga35"
 path.s3tc="res://.godot/imported/ws_sushi_bench_lv3_flower_iris.png-f55750c110649b3040963802874fb975.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sushi_bench_lv3_flower_iris.png-f55750c110649b3040963802874fb975.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sushi_bench_lv3_flower_iris.png"
-dest_files=["res://.godot/imported/ws_sushi_bench_lv3_flower_iris.png-f55750c110649b3040963802874fb975.s3tc.ctex", "res://.godot/imported/ws_sushi_bench_lv3_flower_iris.png-f55750c110649b3040963802874fb975.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sushi_bench_lv3_flower_iris.png-f55750c110649b3040963802874fb975.s3tc.ctex"]
 
 [params]
 

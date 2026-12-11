@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rij1ayrb7hwa"
 path.s3tc="res://.godot/imported/flowerbed_b_leaves_b.png-83cd1289c40b4fd5ea34c869fd9676a0.s3tc.ctex"
-path.etc2="res://.godot/imported/flowerbed_b_leaves_b.png-83cd1289c40b4fd5ea34c869fd9676a0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/flowerbed_b_leaves_b.png"
-dest_files=["res://.godot/imported/flowerbed_b_leaves_b.png-83cd1289c40b4fd5ea34c869fd9676a0.s3tc.ctex", "res://.godot/imported/flowerbed_b_leaves_b.png-83cd1289c40b4fd5ea34c869fd9676a0.etc2.ctex"]
+dest_files=["res://.godot/imported/flowerbed_b_leaves_b.png-83cd1289c40b4fd5ea34c869fd9676a0.s3tc.ctex"]
 
 [params]
 

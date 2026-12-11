@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://35q56li1hvqm"
 path.s3tc="res://.godot/imported/bush_yusura_a_grass_tuft.png-0b95ffbc821927af3530c92af4eaf1ee.s3tc.ctex"
-path.etc2="res://.godot/imported/bush_yusura_a_grass_tuft.png-0b95ffbc821927af3530c92af4eaf1ee.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/bush_yusura_a_grass_tuft.png"
-dest_files=["res://.godot/imported/bush_yusura_a_grass_tuft.png-0b95ffbc821927af3530c92af4eaf1ee.s3tc.ctex", "res://.godot/imported/bush_yusura_a_grass_tuft.png-0b95ffbc821927af3530c92af4eaf1ee.etc2.ctex"]
+dest_files=["res://.godot/imported/bush_yusura_a_grass_tuft.png-0b95ffbc821927af3530c92af4eaf1ee.s3tc.ctex"]
 
 [params]
 

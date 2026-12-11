@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6opy5tu714vw"
 path.s3tc="res://.godot/imported/wheat_3_leafvein_a.png-14f3b8a02d5084fdb9c1bf48f8e716db.s3tc.ctex"
-path.etc2="res://.godot/imported/wheat_3_leafvein_a.png-14f3b8a02d5084fdb9c1bf48f8e716db.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/wheat_3_leafvein_a.png"
-dest_files=["res://.godot/imported/wheat_3_leafvein_a.png-14f3b8a02d5084fdb9c1bf48f8e716db.s3tc.ctex", "res://.godot/imported/wheat_3_leafvein_a.png-14f3b8a02d5084fdb9c1bf48f8e716db.etc2.ctex"]
+dest_files=["res://.godot/imported/wheat_3_leafvein_a.png-14f3b8a02d5084fdb9c1bf48f8e716db.s3tc.ctex"]
 
 [params]
 

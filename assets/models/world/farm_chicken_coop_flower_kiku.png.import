@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cost72d3wc47r"
 path.s3tc="res://.godot/imported/farm_chicken_coop_flower_kiku.png-5460af48170ea3604dbef7f3a49c3c04.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_chicken_coop_flower_kiku.png-5460af48170ea3604dbef7f3a49c3c04.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_chicken_coop_flower_kiku.png"
-dest_files=["res://.godot/imported/farm_chicken_coop_flower_kiku.png-5460af48170ea3604dbef7f3a49c3c04.s3tc.ctex", "res://.godot/imported/farm_chicken_coop_flower_kiku.png-5460af48170ea3604dbef7f3a49c3c04.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_chicken_coop_flower_kiku.png-5460af48170ea3604dbef7f3a49c3c04.s3tc.ctex"]
 
 [params]
 

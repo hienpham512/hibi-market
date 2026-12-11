@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://2eo8ehss8808"
 path.s3tc="res://.godot/imported/tree_maple_a_leafatlas_a.png-2bbe1e24f3d1109f515ae3ab4e466bce.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_maple_a_leafatlas_a.png-2bbe1e24f3d1109f515ae3ab4e466bce.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_maple_a_leafatlas_a.png"
-dest_files=["res://.godot/imported/tree_maple_a_leafatlas_a.png-2bbe1e24f3d1109f515ae3ab4e466bce.s3tc.ctex", "res://.godot/imported/tree_maple_a_leafatlas_a.png-2bbe1e24f3d1109f515ae3ab4e466bce.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_maple_a_leafatlas_a.png-2bbe1e24f3d1109f515ae3ab4e466bce.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://weqbiktqsm7u"
 path.s3tc="res://.godot/imported/stall_sushi_lv1_noren_wave.png-6e9fa0e01f5f3872cd94c44ec9ebfd70.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_sushi_lv1_noren_wave.png-6e9fa0e01f5f3872cd94c44ec9ebfd70.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_sushi_lv1_noren_wave.png"
-dest_files=["res://.godot/imported/stall_sushi_lv1_noren_wave.png-6e9fa0e01f5f3872cd94c44ec9ebfd70.s3tc.ctex", "res://.godot/imported/stall_sushi_lv1_noren_wave.png-6e9fa0e01f5f3872cd94c44ec9ebfd70.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_sushi_lv1_noren_wave.png-6e9fa0e01f5f3872cd94c44ec9ebfd70.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuv3n36ahfdjg"
 path.s3tc="res://.godot/imported/char_spirit_y21_amabie_y21_amabie_colour_flat.png-d167d8b0118b4a81fcd0c63ebb790b44.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y21_amabie_y21_amabie_colour_flat.png-d167d8b0118b4a81fcd0c63ebb790b44.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y21_amabie/char_spirit_y21_amabie_y21_amabie_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y21_amabie_y21_amabie_colour_flat.png-d167d8b0118b4a81fcd0c63ebb790b44.s3tc.ctex", "res://.godot/imported/char_spirit_y21_amabie_y21_amabie_colour_flat.png-d167d8b0118b4a81fcd0c63ebb790b44.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y21_amabie_y21_amabie_colour_flat.png-d167d8b0118b4a81fcd0c63ebb790b44.s3tc.ctex"]
 
 [params]
 

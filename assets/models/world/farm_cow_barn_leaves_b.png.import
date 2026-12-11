@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://l0hhigea1en2"
 path.s3tc="res://.godot/imported/farm_cow_barn_leaves_b.png-cc82c4f1eaa9e84d9e5ba25de79df3a1.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_cow_barn_leaves_b.png-cc82c4f1eaa9e84d9e5ba25de79df3a1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_cow_barn_leaves_b.png"
-dest_files=["res://.godot/imported/farm_cow_barn_leaves_b.png-cc82c4f1eaa9e84d9e5ba25de79df3a1.s3tc.ctex", "res://.godot/imported/farm_cow_barn_leaves_b.png-cc82c4f1eaa9e84d9e5ba25de79df3a1.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_cow_barn_leaves_b.png-cc82c4f1eaa9e84d9e5ba25de79df3a1.s3tc.ctex"]
 
 [params]
 

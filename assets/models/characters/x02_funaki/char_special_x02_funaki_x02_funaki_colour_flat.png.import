@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://pgvvw4xcmr8y"
 path.s3tc="res://.godot/imported/char_special_x02_funaki_x02_funaki_colour_flat.png-5f207b919535aada95ddb64efa10f29f.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x02_funaki_x02_funaki_colour_flat.png-5f207b919535aada95ddb64efa10f29f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x02_funaki/char_special_x02_funaki_x02_funaki_colour_flat.png"
-dest_files=["res://.godot/imported/char_special_x02_funaki_x02_funaki_colour_flat.png-5f207b919535aada95ddb64efa10f29f.s3tc.ctex", "res://.godot/imported/char_special_x02_funaki_x02_funaki_colour_flat.png-5f207b919535aada95ddb64efa10f29f.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x02_funaki_x02_funaki_colour_flat.png-5f207b919535aada95ddb64efa10f29f.s3tc.ctex"]
 
 [params]
 

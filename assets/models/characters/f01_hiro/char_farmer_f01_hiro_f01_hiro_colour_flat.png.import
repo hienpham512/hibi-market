@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo3dmxh8hg1v2"
 path.s3tc="res://.godot/imported/char_farmer_f01_hiro_f01_hiro_colour_flat.png-ff7f2d793fef738fe7230337dca215b6.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f01_hiro_f01_hiro_colour_flat.png-ff7f2d793fef738fe7230337dca215b6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f01_hiro/char_farmer_f01_hiro_f01_hiro_colour_flat.png"
-dest_files=["res://.godot/imported/char_farmer_f01_hiro_f01_hiro_colour_flat.png-ff7f2d793fef738fe7230337dca215b6.s3tc.ctex", "res://.godot/imported/char_farmer_f01_hiro_f01_hiro_colour_flat.png-ff7f2d793fef738fe7230337dca215b6.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f01_hiro_f01_hiro_colour_flat.png-ff7f2d793fef738fe7230337dca215b6.s3tc.ctex"]
 
 [params]
 

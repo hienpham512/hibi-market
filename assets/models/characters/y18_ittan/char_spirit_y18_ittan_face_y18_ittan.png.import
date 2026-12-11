@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chajccmbaqf36"
 path.s3tc="res://.godot/imported/char_spirit_y18_ittan_face_y18_ittan.png-34d4e21c1f7954080c29b445a937db56.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y18_ittan_face_y18_ittan.png-34d4e21c1f7954080c29b445a937db56.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y18_ittan/char_spirit_y18_ittan_face_y18_ittan.png"
-dest_files=["res://.godot/imported/char_spirit_y18_ittan_face_y18_ittan.png-34d4e21c1f7954080c29b445a937db56.s3tc.ctex", "res://.godot/imported/char_spirit_y18_ittan_face_y18_ittan.png-34d4e21c1f7954080c29b445a937db56.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y18_ittan_face_y18_ittan.png-34d4e21c1f7954080c29b445a937db56.s3tc.ctex"]
 
 [params]
 

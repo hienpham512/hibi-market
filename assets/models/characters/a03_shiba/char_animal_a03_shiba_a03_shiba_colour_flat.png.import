@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu885g5qkofm6"
 path.s3tc="res://.godot/imported/char_animal_a03_shiba_a03_shiba_colour_flat.png-aaa52d06039575e0416253edf9d45c7d.s3tc.ctex"
-path.etc2="res://.godot/imported/char_animal_a03_shiba_a03_shiba_colour_flat.png-aaa52d06039575e0416253edf9d45c7d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/a03_shiba/char_animal_a03_shiba_a03_shiba_colour_flat.png"
-dest_files=["res://.godot/imported/char_animal_a03_shiba_a03_shiba_colour_flat.png-aaa52d06039575e0416253edf9d45c7d.s3tc.ctex", "res://.godot/imported/char_animal_a03_shiba_a03_shiba_colour_flat.png-aaa52d06039575e0416253edf9d45c7d.etc2.ctex"]
+dest_files=["res://.godot/imported/char_animal_a03_shiba_a03_shiba_colour_flat.png-aaa52d06039575e0416253edf9d45c7d.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3cu8p615i4m3"
 path.s3tc="res://.godot/imported/ws_tofu_press_lv2_azalea_a.png-946843225fdf43b129905c8aa8fe3a20.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tofu_press_lv2_azalea_a.png-946843225fdf43b129905c8aa8fe3a20.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tofu_press_lv2_azalea_a.png"
-dest_files=["res://.godot/imported/ws_tofu_press_lv2_azalea_a.png-946843225fdf43b129905c8aa8fe3a20.s3tc.ctex", "res://.godot/imported/ws_tofu_press_lv2_azalea_a.png-946843225fdf43b129905c8aa8fe3a20.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tofu_press_lv2_azalea_a.png-946843225fdf43b129905c8aa8fe3a20.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://138g6npiwohu"
 path.s3tc="res://.godot/imported/char_seller_s03_shizu_face_s03_shizu.png-2189c7404bfaa1a6ae71116b6f67c647.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s03_shizu_face_s03_shizu.png-2189c7404bfaa1a6ae71116b6f67c647.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s03_shizu/char_seller_s03_shizu_face_s03_shizu.png"
-dest_files=["res://.godot/imported/char_seller_s03_shizu_face_s03_shizu.png-2189c7404bfaa1a6ae71116b6f67c647.s3tc.ctex", "res://.godot/imported/char_seller_s03_shizu_face_s03_shizu.png-2189c7404bfaa1a6ae71116b6f67c647.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s03_shizu_face_s03_shizu.png-2189c7404bfaa1a6ae71116b6f67c647.s3tc.ctex"]
 
 [params]
 

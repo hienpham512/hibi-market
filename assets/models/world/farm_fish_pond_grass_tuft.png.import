@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dc63lo8iydebq"
 path.s3tc="res://.godot/imported/farm_fish_pond_grass_tuft.png-de45f4291d4dd0f90f9f06d72fdb76e6.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_fish_pond_grass_tuft.png-de45f4291d4dd0f90f9f06d72fdb76e6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_fish_pond_grass_tuft.png"
-dest_files=["res://.godot/imported/farm_fish_pond_grass_tuft.png-de45f4291d4dd0f90f9f06d72fdb76e6.s3tc.ctex", "res://.godot/imported/farm_fish_pond_grass_tuft.png-de45f4291d4dd0f90f9f06d72fdb76e6.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_fish_pond_grass_tuft.png-de45f4291d4dd0f90f9f06d72fdb76e6.s3tc.ctex"]
 
 [params]
 

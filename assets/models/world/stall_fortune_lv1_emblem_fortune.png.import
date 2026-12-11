@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://df4ds61tjrdee"
 path.s3tc="res://.godot/imported/stall_fortune_lv1_emblem_fortune.png-d2bc3cc9bd17afa2196f3147b84e3517.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_fortune_lv1_emblem_fortune.png-d2bc3cc9bd17afa2196f3147b84e3517.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_fortune_lv1_emblem_fortune.png"
-dest_files=["res://.godot/imported/stall_fortune_lv1_emblem_fortune.png-d2bc3cc9bd17afa2196f3147b84e3517.s3tc.ctex", "res://.godot/imported/stall_fortune_lv1_emblem_fortune.png-d2bc3cc9bd17afa2196f3147b84e3517.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_fortune_lv1_emblem_fortune.png-d2bc3cc9bd17afa2196f3147b84e3517.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgawtceywj5uh"
 path.s3tc="res://.godot/imported/char_customer_c03_mio_c03_mio_colour_flat.png-ca3c8ea929b2efbf9acb289d9ce3eb37.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c03_mio_c03_mio_colour_flat.png-ca3c8ea929b2efbf9acb289d9ce3eb37.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c03_mio/char_customer_c03_mio_c03_mio_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c03_mio_c03_mio_colour_flat.png-ca3c8ea929b2efbf9acb289d9ce3eb37.s3tc.ctex", "res://.godot/imported/char_customer_c03_mio_c03_mio_colour_flat.png-ca3c8ea929b2efbf9acb289d9ce3eb37.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c03_mio_c03_mio_colour_flat.png-ca3c8ea929b2efbf9acb289d9ce3eb37.s3tc.ctex"]
 
 [params]
 

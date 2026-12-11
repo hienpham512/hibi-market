@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvy0uwin3op6p"
 path.s3tc="res://.godot/imported/bush_yusura_a_leafclump_a.png-eda78bf7ffa3ffa480116067426d540a.s3tc.ctex"
-path.etc2="res://.godot/imported/bush_yusura_a_leafclump_a.png-eda78bf7ffa3ffa480116067426d540a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/bush_yusura_a_leafclump_a.png"
-dest_files=["res://.godot/imported/bush_yusura_a_leafclump_a.png-eda78bf7ffa3ffa480116067426d540a.s3tc.ctex", "res://.godot/imported/bush_yusura_a_leafclump_a.png-eda78bf7ffa3ffa480116067426d540a.etc2.ctex"]
+dest_files=["res://.godot/imported/bush_yusura_a_leafclump_a.png-eda78bf7ffa3ffa480116067426d540a.s3tc.ctex"]
 
 [params]
 

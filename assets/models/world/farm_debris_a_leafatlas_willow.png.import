@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ahckdeht3ye"
 path.s3tc="res://.godot/imported/farm_debris_a_leafatlas_willow.png-239bf16976dd112fe3ac445376f76071.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_debris_a_leafatlas_willow.png-239bf16976dd112fe3ac445376f76071.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_debris_a_leafatlas_willow.png"
-dest_files=["res://.godot/imported/farm_debris_a_leafatlas_willow.png-239bf16976dd112fe3ac445376f76071.s3tc.ctex", "res://.godot/imported/farm_debris_a_leafatlas_willow.png-239bf16976dd112fe3ac445376f76071.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_debris_a_leafatlas_willow.png-239bf16976dd112fe3ac445376f76071.s3tc.ctex"]
 
 [params]
 

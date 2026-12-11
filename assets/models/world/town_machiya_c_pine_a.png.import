@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4ey11fxw3qr7"
 path.s3tc="res://.godot/imported/town_machiya_c_pine_a.png-e149cf460fe16613dd649e54be6125ed.s3tc.ctex"
-path.etc2="res://.godot/imported/town_machiya_c_pine_a.png-e149cf460fe16613dd649e54be6125ed.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_machiya_c_pine_a.png"
-dest_files=["res://.godot/imported/town_machiya_c_pine_a.png-e149cf460fe16613dd649e54be6125ed.s3tc.ctex", "res://.godot/imported/town_machiya_c_pine_a.png-e149cf460fe16613dd649e54be6125ed.etc2.ctex"]
+dest_files=["res://.godot/imported/town_machiya_c_pine_a.png-e149cf460fe16613dd649e54be6125ed.s3tc.ctex"]
 
 [params]
 

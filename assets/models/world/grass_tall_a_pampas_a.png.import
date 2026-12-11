@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk4tfktonylmj"
 path.s3tc="res://.godot/imported/grass_tall_a_pampas_a.png-27ce7b7a9d8786ce9afbe8a26b04e9b7.s3tc.ctex"
-path.etc2="res://.godot/imported/grass_tall_a_pampas_a.png-27ce7b7a9d8786ce9afbe8a26b04e9b7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/grass_tall_a_pampas_a.png"
-dest_files=["res://.godot/imported/grass_tall_a_pampas_a.png-27ce7b7a9d8786ce9afbe8a26b04e9b7.s3tc.ctex", "res://.godot/imported/grass_tall_a_pampas_a.png-27ce7b7a9d8786ce9afbe8a26b04e9b7.etc2.ctex"]
+dest_files=["res://.godot/imported/grass_tall_a_pampas_a.png-27ce7b7a9d8786ce9afbe8a26b04e9b7.s3tc.ctex"]
 
 [params]
 

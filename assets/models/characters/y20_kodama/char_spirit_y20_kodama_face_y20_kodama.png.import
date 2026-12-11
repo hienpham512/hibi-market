@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://covsaswl7gqyn"
 path.s3tc="res://.godot/imported/char_spirit_y20_kodama_face_y20_kodama.png-be41fabc77e12ef5ec5edace680a7727.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y20_kodama_face_y20_kodama.png-be41fabc77e12ef5ec5edace680a7727.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y20_kodama/char_spirit_y20_kodama_face_y20_kodama.png"
-dest_files=["res://.godot/imported/char_spirit_y20_kodama_face_y20_kodama.png-be41fabc77e12ef5ec5edace680a7727.s3tc.ctex", "res://.godot/imported/char_spirit_y20_kodama_face_y20_kodama.png-be41fabc77e12ef5ec5edace680a7727.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y20_kodama_face_y20_kodama.png-be41fabc77e12ef5ec5edace680a7727.s3tc.ctex"]
 
 [params]
 

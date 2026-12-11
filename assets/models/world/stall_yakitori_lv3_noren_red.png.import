@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqhgvg3ei7xt3"
 path.s3tc="res://.godot/imported/stall_yakitori_lv3_noren_red.png-39282d52bfd8cc847dd6b5e3dcc5f209.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_yakitori_lv3_noren_red.png-39282d52bfd8cc847dd6b5e3dcc5f209.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_yakitori_lv3_noren_red.png"
-dest_files=["res://.godot/imported/stall_yakitori_lv3_noren_red.png-39282d52bfd8cc847dd6b5e3dcc5f209.s3tc.ctex", "res://.godot/imported/stall_yakitori_lv3_noren_red.png-39282d52bfd8cc847dd6b5e3dcc5f209.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_yakitori_lv3_noren_red.png-39282d52bfd8cc847dd6b5e3dcc5f209.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clnejycsl6c6c"
 path.s3tc="res://.godot/imported/stall_masks_lv3_mask_tengu.png-d5fd6af655678653c5723a7f3b7735d5.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_masks_lv3_mask_tengu.png-d5fd6af655678653c5723a7f3b7735d5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_masks_lv3_mask_tengu.png"
-dest_files=["res://.godot/imported/stall_masks_lv3_mask_tengu.png-d5fd6af655678653c5723a7f3b7735d5.s3tc.ctex", "res://.godot/imported/stall_masks_lv3_mask_tengu.png-d5fd6af655678653c5723a7f3b7735d5.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_masks_lv3_mask_tengu.png-d5fd6af655678653c5723a7f3b7735d5.s3tc.ctex"]
 
 [params]
 

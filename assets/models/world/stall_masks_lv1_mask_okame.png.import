@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnmukl85wg5ma"
 path.s3tc="res://.godot/imported/stall_masks_lv1_mask_okame.png-63e537ece01a202ae33c7040d154064f.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_masks_lv1_mask_okame.png-63e537ece01a202ae33c7040d154064f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_masks_lv1_mask_okame.png"
-dest_files=["res://.godot/imported/stall_masks_lv1_mask_okame.png-63e537ece01a202ae33c7040d154064f.s3tc.ctex", "res://.godot/imported/stall_masks_lv1_mask_okame.png-63e537ece01a202ae33c7040d154064f.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_masks_lv1_mask_okame.png-63e537ece01a202ae33c7040d154064f.s3tc.ctex"]
 
 [params]
 

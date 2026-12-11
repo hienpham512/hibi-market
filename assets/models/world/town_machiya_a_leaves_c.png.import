@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dddowifyd2q77"
 path.s3tc="res://.godot/imported/town_machiya_a_leaves_c.png-98a9bcafc08d8312a9c8d7b8654acd1b.s3tc.ctex"
-path.etc2="res://.godot/imported/town_machiya_a_leaves_c.png-98a9bcafc08d8312a9c8d7b8654acd1b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_machiya_a_leaves_c.png"
-dest_files=["res://.godot/imported/town_machiya_a_leaves_c.png-98a9bcafc08d8312a9c8d7b8654acd1b.s3tc.ctex", "res://.godot/imported/town_machiya_a_leaves_c.png-98a9bcafc08d8312a9c8d7b8654acd1b.etc2.ctex"]
+dest_files=["res://.godot/imported/town_machiya_a_leaves_c.png-98a9bcafc08d8312a9c8d7b8654acd1b.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdp6y4ia6vqfd"
 path.s3tc="res://.godot/imported/store_sweets_lv3_grass_tuft.png-1ba9ddab3e3ddfbe8667e4a7ab73086e.s3tc.ctex"
-path.etc2="res://.godot/imported/store_sweets_lv3_grass_tuft.png-1ba9ddab3e3ddfbe8667e4a7ab73086e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_sweets_lv3_grass_tuft.png"
-dest_files=["res://.godot/imported/store_sweets_lv3_grass_tuft.png-1ba9ddab3e3ddfbe8667e4a7ab73086e.s3tc.ctex", "res://.godot/imported/store_sweets_lv3_grass_tuft.png-1ba9ddab3e3ddfbe8667e4a7ab73086e.etc2.ctex"]
+dest_files=["res://.godot/imported/store_sweets_lv3_grass_tuft.png-1ba9ddab3e3ddfbe8667e4a7ab73086e.s3tc.ctex"]
 
 [params]
 

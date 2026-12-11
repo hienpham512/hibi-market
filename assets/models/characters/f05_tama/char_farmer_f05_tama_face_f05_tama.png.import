@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ch1vdkh7ugbcv"
 path.s3tc="res://.godot/imported/char_farmer_f05_tama_face_f05_tama.png-ab11b84eddf87de319509241e1f29e40.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f05_tama_face_f05_tama.png-ab11b84eddf87de319509241e1f29e40.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f05_tama/char_farmer_f05_tama_face_f05_tama.png"
-dest_files=["res://.godot/imported/char_farmer_f05_tama_face_f05_tama.png-ab11b84eddf87de319509241e1f29e40.s3tc.ctex", "res://.godot/imported/char_farmer_f05_tama_face_f05_tama.png-ab11b84eddf87de319509241e1f29e40.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f05_tama_face_f05_tama.png-ab11b84eddf87de319509241e1f29e40.s3tc.ctex"]
 
 [params]
 

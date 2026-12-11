@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgk2iecr64w04"
 path.s3tc="res://.godot/imported/char_farmer_f06_iwao_face_f06_iwao.png-59b3be6f753dfb36d629c07d4e69d6e7.s3tc.ctex"
-path.etc2="res://.godot/imported/char_farmer_f06_iwao_face_f06_iwao.png-59b3be6f753dfb36d629c07d4e69d6e7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/f06_iwao/char_farmer_f06_iwao_face_f06_iwao.png"
-dest_files=["res://.godot/imported/char_farmer_f06_iwao_face_f06_iwao.png-59b3be6f753dfb36d629c07d4e69d6e7.s3tc.ctex", "res://.godot/imported/char_farmer_f06_iwao_face_f06_iwao.png-59b3be6f753dfb36d629c07d4e69d6e7.etc2.ctex"]
+dest_files=["res://.godot/imported/char_farmer_f06_iwao_face_f06_iwao.png-59b3be6f753dfb36d629c07d4e69d6e7.s3tc.ctex"]
 
 [params]
 

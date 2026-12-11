@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlv8nycj4lyay"
 path.s3tc="res://.godot/imported/soybeans_2_leafvein_a.png-9da9fffe1a1aad3f7da17da7449066a6.s3tc.ctex"
-path.etc2="res://.godot/imported/soybeans_2_leafvein_a.png-9da9fffe1a1aad3f7da17da7449066a6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/soybeans_2_leafvein_a.png"
-dest_files=["res://.godot/imported/soybeans_2_leafvein_a.png-9da9fffe1a1aad3f7da17da7449066a6.s3tc.ctex", "res://.godot/imported/soybeans_2_leafvein_a.png-9da9fffe1a1aad3f7da17da7449066a6.etc2.ctex"]
+dest_files=["res://.godot/imported/soybeans_2_leafvein_a.png-9da9fffe1a1aad3f7da17da7449066a6.s3tc.ctex"]
 
 [params]
 

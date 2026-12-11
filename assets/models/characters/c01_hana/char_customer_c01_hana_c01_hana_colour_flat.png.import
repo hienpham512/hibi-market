@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dddhr0ab7qve8"
 path.s3tc="res://.godot/imported/char_customer_c01_hana_c01_hana_colour_flat.png-073017b9f9631d9f5f7c96ca4d66d6da.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c01_hana_c01_hana_colour_flat.png-073017b9f9631d9f5f7c96ca4d66d6da.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c01_hana/char_customer_c01_hana_c01_hana_colour_flat.png"
-dest_files=["res://.godot/imported/char_customer_c01_hana_c01_hana_colour_flat.png-073017b9f9631d9f5f7c96ca4d66d6da.s3tc.ctex", "res://.godot/imported/char_customer_c01_hana_c01_hana_colour_flat.png-073017b9f9631d9f5f7c96ca4d66d6da.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c01_hana_c01_hana_colour_flat.png-073017b9f9631d9f5f7c96ca4d66d6da.s3tc.ctex"]
 
 [params]
 

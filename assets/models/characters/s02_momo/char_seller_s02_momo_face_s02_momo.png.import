@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7rknkmnlb7s8"
 path.s3tc="res://.godot/imported/char_seller_s02_momo_face_s02_momo.png-3f9c9024ab8ae1e919a029617d2da64f.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s02_momo_face_s02_momo.png-3f9c9024ab8ae1e919a029617d2da64f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s02_momo/char_seller_s02_momo_face_s02_momo.png"
-dest_files=["res://.godot/imported/char_seller_s02_momo_face_s02_momo.png-3f9c9024ab8ae1e919a029617d2da64f.s3tc.ctex", "res://.godot/imported/char_seller_s02_momo_face_s02_momo.png-3f9c9024ab8ae1e919a029617d2da64f.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s02_momo_face_s02_momo.png-3f9c9024ab8ae1e919a029617d2da64f.s3tc.ctex"]
 
 [params]
 

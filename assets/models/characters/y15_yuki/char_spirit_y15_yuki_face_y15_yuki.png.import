@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://damcqaa1xs26c"
 path.s3tc="res://.godot/imported/char_spirit_y15_yuki_face_y15_yuki.png-23c6ffe8b1b50332d685b2c3590ffb3b.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y15_yuki_face_y15_yuki.png-23c6ffe8b1b50332d685b2c3590ffb3b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y15_yuki/char_spirit_y15_yuki_face_y15_yuki.png"
-dest_files=["res://.godot/imported/char_spirit_y15_yuki_face_y15_yuki.png-23c6ffe8b1b50332d685b2c3590ffb3b.s3tc.ctex", "res://.godot/imported/char_spirit_y15_yuki_face_y15_yuki.png-23c6ffe8b1b50332d685b2c3590ffb3b.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y15_yuki_face_y15_yuki.png-23c6ffe8b1b50332d685b2c3590ffb3b.s3tc.ctex"]
 
 [params]
 

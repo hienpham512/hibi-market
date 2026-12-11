@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjpsb4ud5w0w2"
 path.s3tc="res://.godot/imported/ws_tea_roaster_lv2_flower_kiku.png-85a03106962fa75c137ffd720f834758.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tea_roaster_lv2_flower_kiku.png-85a03106962fa75c137ffd720f834758.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tea_roaster_lv2_flower_kiku.png"
-dest_files=["res://.godot/imported/ws_tea_roaster_lv2_flower_kiku.png-85a03106962fa75c137ffd720f834758.s3tc.ctex", "res://.godot/imported/ws_tea_roaster_lv2_flower_kiku.png-85a03106962fa75c137ffd720f834758.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tea_roaster_lv2_flower_kiku.png-85a03106962fa75c137ffd720f834758.s3tc.ctex"]
 
 [params]
 

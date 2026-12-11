@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7mlascfbqbco"
 path.s3tc="res://.godot/imported/flower_clump_a_leafatlas_cosmos.png-7ae5159ca2f138287300a7a52f5a4082.s3tc.ctex"
-path.etc2="res://.godot/imported/flower_clump_a_leafatlas_cosmos.png-7ae5159ca2f138287300a7a52f5a4082.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/flower_clump_a_leafatlas_cosmos.png"
-dest_files=["res://.godot/imported/flower_clump_a_leafatlas_cosmos.png-7ae5159ca2f138287300a7a52f5a4082.s3tc.ctex", "res://.godot/imported/flower_clump_a_leafatlas_cosmos.png-7ae5159ca2f138287300a7a52f5a4082.etc2.ctex"]
+dest_files=["res://.godot/imported/flower_clump_a_leafatlas_cosmos.png-7ae5159ca2f138287300a7a52f5a4082.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtntrb6j8bcq2"
 path.s3tc="res://.godot/imported/char_animal_a06_heron_a06_heron_colour_flat.png-558d7f8a962d9bb4d93571aa0f1051da.s3tc.ctex"
-path.etc2="res://.godot/imported/char_animal_a06_heron_a06_heron_colour_flat.png-558d7f8a962d9bb4d93571aa0f1051da.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/a06_heron/char_animal_a06_heron_a06_heron_colour_flat.png"
-dest_files=["res://.godot/imported/char_animal_a06_heron_a06_heron_colour_flat.png-558d7f8a962d9bb4d93571aa0f1051da.s3tc.ctex", "res://.godot/imported/char_animal_a06_heron_a06_heron_colour_flat.png-558d7f8a962d9bb4d93571aa0f1051da.etc2.ctex"]
+dest_files=["res://.godot/imported/char_animal_a06_heron_a06_heron_colour_flat.png-558d7f8a962d9bb4d93571aa0f1051da.s3tc.ctex"]
 
 [params]
 

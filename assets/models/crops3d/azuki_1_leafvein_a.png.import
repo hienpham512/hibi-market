@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5clke5avbm66"
 path.s3tc="res://.godot/imported/azuki_1_leafvein_a.png-da94ed45280c1f01460c4588f1f2d5d9.s3tc.ctex"
-path.etc2="res://.godot/imported/azuki_1_leafvein_a.png-da94ed45280c1f01460c4588f1f2d5d9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/crops3d/azuki_1_leafvein_a.png"
-dest_files=["res://.godot/imported/azuki_1_leafvein_a.png-da94ed45280c1f01460c4588f1f2d5d9.s3tc.ctex", "res://.godot/imported/azuki_1_leafvein_a.png-da94ed45280c1f01460c4588f1f2d5d9.etc2.ctex"]
+dest_files=["res://.godot/imported/azuki_1_leafvein_a.png-da94ed45280c1f01460c4588f1f2d5d9.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clhmjcta5aec6"
 path.s3tc="res://.godot/imported/town_ryokan_pine_a.png-86075b72a8194c61fe712e0b42d674d7.s3tc.ctex"
-path.etc2="res://.godot/imported/town_ryokan_pine_a.png-86075b72a8194c61fe712e0b42d674d7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_ryokan_pine_a.png"
-dest_files=["res://.godot/imported/town_ryokan_pine_a.png-86075b72a8194c61fe712e0b42d674d7.s3tc.ctex", "res://.godot/imported/town_ryokan_pine_a.png-86075b72a8194c61fe712e0b42d674d7.etc2.ctex"]
+dest_files=["res://.godot/imported/town_ryokan_pine_a.png-86075b72a8194c61fe712e0b42d674d7.s3tc.ctex"]
 
 [params]
 

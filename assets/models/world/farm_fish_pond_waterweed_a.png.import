@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvvg1sl3wjtj2"
 path.s3tc="res://.godot/imported/farm_fish_pond_waterweed_a.png-6aa4f58885221933133ee2d62b8c36c8.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_fish_pond_waterweed_a.png-6aa4f58885221933133ee2d62b8c36c8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_fish_pond_waterweed_a.png"
-dest_files=["res://.godot/imported/farm_fish_pond_waterweed_a.png-6aa4f58885221933133ee2d62b8c36c8.s3tc.ctex", "res://.godot/imported/farm_fish_pond_waterweed_a.png-6aa4f58885221933133ee2d62b8c36c8.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_fish_pond_waterweed_a.png-6aa4f58885221933133ee2d62b8c36c8.s3tc.ctex"]
 
 [params]
 

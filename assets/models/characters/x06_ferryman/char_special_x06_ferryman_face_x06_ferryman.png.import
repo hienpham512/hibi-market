@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6xtrf104a0sc"
 path.s3tc="res://.godot/imported/char_special_x06_ferryman_face_x06_ferryman.png-065e6b660345f45584e3f9edf573106e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x06_ferryman_face_x06_ferryman.png-065e6b660345f45584e3f9edf573106e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x06_ferryman/char_special_x06_ferryman_face_x06_ferryman.png"
-dest_files=["res://.godot/imported/char_special_x06_ferryman_face_x06_ferryman.png-065e6b660345f45584e3f9edf573106e.s3tc.ctex", "res://.godot/imported/char_special_x06_ferryman_face_x06_ferryman.png-065e6b660345f45584e3f9edf573106e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x06_ferryman_face_x06_ferryman.png-065e6b660345f45584e3f9edf573106e.s3tc.ctex"]
 
 [params]
 

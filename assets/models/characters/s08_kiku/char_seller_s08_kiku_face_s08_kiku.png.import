@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm1sg5d6jqwmf"
 path.s3tc="res://.godot/imported/char_seller_s08_kiku_face_s08_kiku.png-7f2b41698d40b602ba270844e74f539b.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s08_kiku_face_s08_kiku.png-7f2b41698d40b602ba270844e74f539b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s08_kiku/char_seller_s08_kiku_face_s08_kiku.png"
-dest_files=["res://.godot/imported/char_seller_s08_kiku_face_s08_kiku.png-7f2b41698d40b602ba270844e74f539b.s3tc.ctex", "res://.godot/imported/char_seller_s08_kiku_face_s08_kiku.png-7f2b41698d40b602ba270844e74f539b.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s08_kiku_face_s08_kiku.png-7f2b41698d40b602ba270844e74f539b.s3tc.ctex"]
 
 [params]
 

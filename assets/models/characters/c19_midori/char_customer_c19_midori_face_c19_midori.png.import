@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4c0q2apjatat"
 path.s3tc="res://.godot/imported/char_customer_c19_midori_face_c19_midori.png-4ee910887f83ead1e5e4b90228461f4f.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c19_midori_face_c19_midori.png-4ee910887f83ead1e5e4b90228461f4f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c19_midori/char_customer_c19_midori_face_c19_midori.png"
-dest_files=["res://.godot/imported/char_customer_c19_midori_face_c19_midori.png-4ee910887f83ead1e5e4b90228461f4f.s3tc.ctex", "res://.godot/imported/char_customer_c19_midori_face_c19_midori.png-4ee910887f83ead1e5e4b90228461f4f.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c19_midori_face_c19_midori.png-4ee910887f83ead1e5e4b90228461f4f.s3tc.ctex"]
 
 [params]
 

@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mn6b7g5qg27s"
 path.s3tc="res://.godot/imported/char_seller_s04_jiro_face_s04_jiro.png-b93f81c538429fddc6ab7e8644f4e130.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s04_jiro_face_s04_jiro.png-b93f81c538429fddc6ab7e8644f4e130.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s04_jiro/char_seller_s04_jiro_face_s04_jiro.png"
-dest_files=["res://.godot/imported/char_seller_s04_jiro_face_s04_jiro.png-b93f81c538429fddc6ab7e8644f4e130.s3tc.ctex", "res://.godot/imported/char_seller_s04_jiro_face_s04_jiro.png-b93f81c538429fddc6ab7e8644f4e130.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s04_jiro_face_s04_jiro.png-b93f81c538429fddc6ab7e8644f4e130.s3tc.ctex"]
 
 [params]
 

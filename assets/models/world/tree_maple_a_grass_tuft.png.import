@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqq7vxm8qj8x7"
 path.s3tc="res://.godot/imported/tree_maple_a_grass_tuft.png-38ca1d560eb79b272d78b8b247191f93.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_maple_a_grass_tuft.png-38ca1d560eb79b272d78b8b247191f93.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_maple_a_grass_tuft.png"
-dest_files=["res://.godot/imported/tree_maple_a_grass_tuft.png-38ca1d560eb79b272d78b8b247191f93.s3tc.ctex", "res://.godot/imported/tree_maple_a_grass_tuft.png-38ca1d560eb79b272d78b8b247191f93.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_maple_a_grass_tuft.png-38ca1d560eb79b272d78b8b247191f93.s3tc.ctex"]
 
 [params]
 

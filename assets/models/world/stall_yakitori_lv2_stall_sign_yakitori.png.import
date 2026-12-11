@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c26q6db6kuv0t"
 path.s3tc="res://.godot/imported/stall_yakitori_lv2_stall_sign_yakitori.png-7eee071afe0475d8c046cdd7b28510e6.s3tc.ctex"
-path.etc2="res://.godot/imported/stall_yakitori_lv2_stall_sign_yakitori.png-7eee071afe0475d8c046cdd7b28510e6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/stall_yakitori_lv2_stall_sign_yakitori.png"
-dest_files=["res://.godot/imported/stall_yakitori_lv2_stall_sign_yakitori.png-7eee071afe0475d8c046cdd7b28510e6.s3tc.ctex", "res://.godot/imported/stall_yakitori_lv2_stall_sign_yakitori.png-7eee071afe0475d8c046cdd7b28510e6.etc2.ctex"]
+dest_files=["res://.godot/imported/stall_yakitori_lv2_stall_sign_yakitori.png-7eee071afe0475d8c046cdd7b28510e6.s3tc.ctex"]
 
 [params]
 

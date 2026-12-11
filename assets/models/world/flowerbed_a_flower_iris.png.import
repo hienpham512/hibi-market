@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfq1ar8qdnvf1"
 path.s3tc="res://.godot/imported/flowerbed_a_flower_iris.png-10bbe6768f43db5db03355fd5ea18371.s3tc.ctex"
-path.etc2="res://.godot/imported/flowerbed_a_flower_iris.png-10bbe6768f43db5db03355fd5ea18371.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/flowerbed_a_flower_iris.png"
-dest_files=["res://.godot/imported/flowerbed_a_flower_iris.png-10bbe6768f43db5db03355fd5ea18371.s3tc.ctex", "res://.godot/imported/flowerbed_a_flower_iris.png-10bbe6768f43db5db03355fd5ea18371.etc2.ctex"]
+dest_files=["res://.godot/imported/flowerbed_a_flower_iris.png-10bbe6768f43db5db03355fd5ea18371.s3tc.ctex"]
 
 [params]
 

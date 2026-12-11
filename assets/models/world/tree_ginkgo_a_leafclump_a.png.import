@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dacmtwr06sq5t"
 path.s3tc="res://.godot/imported/tree_ginkgo_a_leafclump_a.png-4d12e189f08b25afed25331a6907a068.s3tc.ctex"
-path.etc2="res://.godot/imported/tree_ginkgo_a_leafclump_a.png-4d12e189f08b25afed25331a6907a068.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/tree_ginkgo_a_leafclump_a.png"
-dest_files=["res://.godot/imported/tree_ginkgo_a_leafclump_a.png-4d12e189f08b25afed25331a6907a068.s3tc.ctex", "res://.godot/imported/tree_ginkgo_a_leafclump_a.png-4d12e189f08b25afed25331a6907a068.etc2.ctex"]
+dest_files=["res://.godot/imported/tree_ginkgo_a_leafclump_a.png-4d12e189f08b25afed25331a6907a068.s3tc.ctex"]
 
 [params]
 

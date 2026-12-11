@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsnt3qcd5he7n"
 path.s3tc="res://.godot/imported/town_sento_noren_indigo.png-614fb4d3f638b0e81e995b14f936408a.s3tc.ctex"
-path.etc2="res://.godot/imported/town_sento_noren_indigo.png-614fb4d3f638b0e81e995b14f936408a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_sento_noren_indigo.png"
-dest_files=["res://.godot/imported/town_sento_noren_indigo.png-614fb4d3f638b0e81e995b14f936408a.s3tc.ctex", "res://.godot/imported/town_sento_noren_indigo.png-614fb4d3f638b0e81e995b14f936408a.etc2.ctex"]
+dest_files=["res://.godot/imported/town_sento_noren_indigo.png-614fb4d3f638b0e81e995b14f936408a.s3tc.ctex"]
 
 [params]
 

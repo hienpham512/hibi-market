@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://shrloilcejtm"
 path.s3tc="res://.godot/imported/char_seller_s06_masa_s06_masa_colour_flat.png-84e9d5fd29d77643657216acf9d9c96e.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s06_masa_s06_masa_colour_flat.png-84e9d5fd29d77643657216acf9d9c96e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s06_masa/char_seller_s06_masa_s06_masa_colour_flat.png"
-dest_files=["res://.godot/imported/char_seller_s06_masa_s06_masa_colour_flat.png-84e9d5fd29d77643657216acf9d9c96e.s3tc.ctex", "res://.godot/imported/char_seller_s06_masa_s06_masa_colour_flat.png-84e9d5fd29d77643657216acf9d9c96e.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s06_masa_s06_masa_colour_flat.png-84e9d5fd29d77643657216acf9d9c96e.s3tc.ctex"]
 
 [params]
 

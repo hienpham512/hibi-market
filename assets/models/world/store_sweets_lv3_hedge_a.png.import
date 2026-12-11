@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c60ib7tqmdo6l"
 path.s3tc="res://.godot/imported/store_sweets_lv3_hedge_a.png-4cd75256c95e7c5ed697f25d321576c6.s3tc.ctex"
-path.etc2="res://.godot/imported/store_sweets_lv3_hedge_a.png-4cd75256c95e7c5ed697f25d321576c6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_sweets_lv3_hedge_a.png"
-dest_files=["res://.godot/imported/store_sweets_lv3_hedge_a.png-4cd75256c95e7c5ed697f25d321576c6.s3tc.ctex", "res://.godot/imported/store_sweets_lv3_hedge_a.png-4cd75256c95e7c5ed697f25d321576c6.etc2.ctex"]
+dest_files=["res://.godot/imported/store_sweets_lv3_hedge_a.png-4cd75256c95e7c5ed697f25d321576c6.s3tc.ctex"]
 
 [params]
 

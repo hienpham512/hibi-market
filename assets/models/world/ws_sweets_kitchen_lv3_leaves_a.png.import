@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwqxlxncqpsfy"
 path.s3tc="res://.godot/imported/ws_sweets_kitchen_lv3_leaves_a.png-df91d7a555f70adc4d2665e41f1b286c.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_sweets_kitchen_lv3_leaves_a.png-df91d7a555f70adc4d2665e41f1b286c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_sweets_kitchen_lv3_leaves_a.png"
-dest_files=["res://.godot/imported/ws_sweets_kitchen_lv3_leaves_a.png-df91d7a555f70adc4d2665e41f1b286c.s3tc.ctex", "res://.godot/imported/ws_sweets_kitchen_lv3_leaves_a.png-df91d7a555f70adc4d2665e41f1b286c.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_sweets_kitchen_lv3_leaves_a.png-df91d7a555f70adc4d2665e41f1b286c.s3tc.ctex"]
 
 [params]
 

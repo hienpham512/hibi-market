@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce48o2g008eyv"
 path.s3tc="res://.godot/imported/town_dango_shop_lv2_sign_dango.png-fb23529e464aed4f35e32f6b36af387f.s3tc.ctex"
-path.etc2="res://.godot/imported/town_dango_shop_lv2_sign_dango.png-fb23529e464aed4f35e32f6b36af387f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/town_dango_shop_lv2_sign_dango.png"
-dest_files=["res://.godot/imported/town_dango_shop_lv2_sign_dango.png-fb23529e464aed4f35e32f6b36af387f.s3tc.ctex", "res://.godot/imported/town_dango_shop_lv2_sign_dango.png-fb23529e464aed4f35e32f6b36af387f.etc2.ctex"]
+dest_files=["res://.godot/imported/town_dango_shop_lv2_sign_dango.png-fb23529e464aed4f35e32f6b36af387f.s3tc.ctex"]
 
 [params]
 

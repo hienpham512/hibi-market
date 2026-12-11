@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bristvndogo36"
 path.s3tc="res://.godot/imported/char_helper_h05_lantern_face_h05_lantern.png-f3652813ececf19f67cf681dfc5cbc55.s3tc.ctex"
-path.etc2="res://.godot/imported/char_helper_h05_lantern_face_h05_lantern.png-f3652813ececf19f67cf681dfc5cbc55.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/h05_lantern/char_helper_h05_lantern_face_h05_lantern.png"
-dest_files=["res://.godot/imported/char_helper_h05_lantern_face_h05_lantern.png-f3652813ececf19f67cf681dfc5cbc55.s3tc.ctex", "res://.godot/imported/char_helper_h05_lantern_face_h05_lantern.png-f3652813ececf19f67cf681dfc5cbc55.etc2.ctex"]
+dest_files=["res://.godot/imported/char_helper_h05_lantern_face_h05_lantern.png-f3652813ececf19f67cf681dfc5cbc55.s3tc.ctex"]
 
 [params]
 

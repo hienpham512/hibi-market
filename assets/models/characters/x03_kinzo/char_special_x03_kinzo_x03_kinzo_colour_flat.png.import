@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnnnsbb6uupbb"
 path.s3tc="res://.godot/imported/char_special_x03_kinzo_x03_kinzo_colour_flat.png-94012b95aeb0dd57b82ce1274bef561b.s3tc.ctex"
-path.etc2="res://.godot/imported/char_special_x03_kinzo_x03_kinzo_colour_flat.png-94012b95aeb0dd57b82ce1274bef561b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/x03_kinzo/char_special_x03_kinzo_x03_kinzo_colour_flat.png"
-dest_files=["res://.godot/imported/char_special_x03_kinzo_x03_kinzo_colour_flat.png-94012b95aeb0dd57b82ce1274bef561b.s3tc.ctex", "res://.godot/imported/char_special_x03_kinzo_x03_kinzo_colour_flat.png-94012b95aeb0dd57b82ce1274bef561b.etc2.ctex"]
+dest_files=["res://.godot/imported/char_special_x03_kinzo_x03_kinzo_colour_flat.png-94012b95aeb0dd57b82ce1274bef561b.s3tc.ctex"]
 
 [params]
 

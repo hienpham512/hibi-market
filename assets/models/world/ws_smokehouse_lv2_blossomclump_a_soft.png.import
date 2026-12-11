@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://br1o4kw0axx4l"
 path.s3tc="res://.godot/imported/ws_smokehouse_lv2_blossomclump_a_soft.png-fb4daa22668bf7ac6d5bea7aa772e3ef.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_smokehouse_lv2_blossomclump_a_soft.png-fb4daa22668bf7ac6d5bea7aa772e3ef.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_smokehouse_lv2_blossomclump_a_soft.png"
-dest_files=["res://.godot/imported/ws_smokehouse_lv2_blossomclump_a_soft.png-fb4daa22668bf7ac6d5bea7aa772e3ef.s3tc.ctex", "res://.godot/imported/ws_smokehouse_lv2_blossomclump_a_soft.png-fb4daa22668bf7ac6d5bea7aa772e3ef.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_smokehouse_lv2_blossomclump_a_soft.png-fb4daa22668bf7ac6d5bea7aa772e3ef.s3tc.ctex"]
 
 [params]
 

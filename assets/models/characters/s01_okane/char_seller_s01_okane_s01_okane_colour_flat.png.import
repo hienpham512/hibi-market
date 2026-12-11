@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1alxynxkdpqk"
 path.s3tc="res://.godot/imported/char_seller_s01_okane_s01_okane_colour_flat.png-c233a1179ae96f209c66349bbb882016.s3tc.ctex"
-path.etc2="res://.godot/imported/char_seller_s01_okane_s01_okane_colour_flat.png-c233a1179ae96f209c66349bbb882016.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/s01_okane/char_seller_s01_okane_s01_okane_colour_flat.png"
-dest_files=["res://.godot/imported/char_seller_s01_okane_s01_okane_colour_flat.png-c233a1179ae96f209c66349bbb882016.s3tc.ctex", "res://.godot/imported/char_seller_s01_okane_s01_okane_colour_flat.png-c233a1179ae96f209c66349bbb882016.etc2.ctex"]
+dest_files=["res://.godot/imported/char_seller_s01_okane_s01_okane_colour_flat.png-c233a1179ae96f209c66349bbb882016.s3tc.ctex"]
 
 [params]
 

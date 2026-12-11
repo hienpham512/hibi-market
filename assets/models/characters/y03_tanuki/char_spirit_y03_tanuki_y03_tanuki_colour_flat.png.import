@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4u76bn540kke"
 path.s3tc="res://.godot/imported/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png-1183b404f3d0229297dad34eacb40c25.s3tc.ctex"
-path.etc2="res://.godot/imported/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png-1183b404f3d0229297dad34eacb40c25.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/y03_tanuki/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png"
-dest_files=["res://.godot/imported/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png-1183b404f3d0229297dad34eacb40c25.s3tc.ctex", "res://.godot/imported/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png-1183b404f3d0229297dad34eacb40c25.etc2.ctex"]
+dest_files=["res://.godot/imported/char_spirit_y03_tanuki_y03_tanuki_colour_flat.png-1183b404f3d0229297dad34eacb40c25.s3tc.ctex"]
 
 [params]
 

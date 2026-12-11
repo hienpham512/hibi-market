@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnob3pgxbivu0"
 path.s3tc="res://.godot/imported/ws_tofu_press_lv1_hydrangea_a.png-ea817e6f8fc3ad664ef05f08f6361d72.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tofu_press_lv1_hydrangea_a.png-ea817e6f8fc3ad664ef05f08f6361d72.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tofu_press_lv1_hydrangea_a.png"
-dest_files=["res://.godot/imported/ws_tofu_press_lv1_hydrangea_a.png-ea817e6f8fc3ad664ef05f08f6361d72.s3tc.ctex", "res://.godot/imported/ws_tofu_press_lv1_hydrangea_a.png-ea817e6f8fc3ad664ef05f08f6361d72.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tofu_press_lv1_hydrangea_a.png-ea817e6f8fc3ad664ef05f08f6361d72.s3tc.ctex"]
 
 [params]
 

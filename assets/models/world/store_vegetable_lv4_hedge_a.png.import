@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7bxqipxxampw"
 path.s3tc="res://.godot/imported/store_vegetable_lv4_hedge_a.png-c331084e35fa19eeb2f73baf83e97fe1.s3tc.ctex"
-path.etc2="res://.godot/imported/store_vegetable_lv4_hedge_a.png-c331084e35fa19eeb2f73baf83e97fe1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_vegetable_lv4_hedge_a.png"
-dest_files=["res://.godot/imported/store_vegetable_lv4_hedge_a.png-c331084e35fa19eeb2f73baf83e97fe1.s3tc.ctex", "res://.godot/imported/store_vegetable_lv4_hedge_a.png-c331084e35fa19eeb2f73baf83e97fe1.etc2.ctex"]
+dest_files=["res://.godot/imported/store_vegetable_lv4_hedge_a.png-c331084e35fa19eeb2f73baf83e97fe1.s3tc.ctex"]
 
 [params]
 

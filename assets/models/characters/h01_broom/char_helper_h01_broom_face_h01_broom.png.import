@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyh8fvb4lpy1"
 path.s3tc="res://.godot/imported/char_helper_h01_broom_face_h01_broom.png-6cf2f9aee1e34cc3ce597e2fbd1d4d1c.s3tc.ctex"
-path.etc2="res://.godot/imported/char_helper_h01_broom_face_h01_broom.png-6cf2f9aee1e34cc3ce597e2fbd1d4d1c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/h01_broom/char_helper_h01_broom_face_h01_broom.png"
-dest_files=["res://.godot/imported/char_helper_h01_broom_face_h01_broom.png-6cf2f9aee1e34cc3ce597e2fbd1d4d1c.s3tc.ctex", "res://.godot/imported/char_helper_h01_broom_face_h01_broom.png-6cf2f9aee1e34cc3ce597e2fbd1d4d1c.etc2.ctex"]
+dest_files=["res://.godot/imported/char_helper_h01_broom_face_h01_broom.png-6cf2f9aee1e34cc3ce597e2fbd1d4d1c.s3tc.ctex"]
 
 [params]
 

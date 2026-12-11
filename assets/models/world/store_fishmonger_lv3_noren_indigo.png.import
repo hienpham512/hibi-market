@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqdded86qpegf"
 path.s3tc="res://.godot/imported/store_fishmonger_lv3_noren_indigo.png-6a2b6ee22203b84e06f4f6a00976b3bd.s3tc.ctex"
-path.etc2="res://.godot/imported/store_fishmonger_lv3_noren_indigo.png-6a2b6ee22203b84e06f4f6a00976b3bd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/store_fishmonger_lv3_noren_indigo.png"
-dest_files=["res://.godot/imported/store_fishmonger_lv3_noren_indigo.png-6a2b6ee22203b84e06f4f6a00976b3bd.s3tc.ctex", "res://.godot/imported/store_fishmonger_lv3_noren_indigo.png-6a2b6ee22203b84e06f4f6a00976b3bd.etc2.ctex"]
+dest_files=["res://.godot/imported/store_fishmonger_lv3_noren_indigo.png-6a2b6ee22203b84e06f4f6a00976b3bd.s3tc.ctex"]
 
 [params]
 

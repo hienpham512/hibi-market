@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://diiybrmih2uht"
 path.s3tc="res://.godot/imported/char_customer_c18_nao_face_c18_nao.png-e231b2b1785e17d80656508287fcb965.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c18_nao_face_c18_nao.png-e231b2b1785e17d80656508287fcb965.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c18_nao/char_customer_c18_nao_face_c18_nao.png"
-dest_files=["res://.godot/imported/char_customer_c18_nao_face_c18_nao.png-e231b2b1785e17d80656508287fcb965.s3tc.ctex", "res://.godot/imported/char_customer_c18_nao_face_c18_nao.png-e231b2b1785e17d80656508287fcb965.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c18_nao_face_c18_nao.png-e231b2b1785e17d80656508287fcb965.s3tc.ctex"]
 
 [params]
 

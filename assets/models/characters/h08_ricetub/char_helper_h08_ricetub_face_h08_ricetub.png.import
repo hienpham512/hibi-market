@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cln6hdjn0ale"
 path.s3tc="res://.godot/imported/char_helper_h08_ricetub_face_h08_ricetub.png-103c4a5dec8e350bca3e6a1da15e4392.s3tc.ctex"
-path.etc2="res://.godot/imported/char_helper_h08_ricetub_face_h08_ricetub.png-103c4a5dec8e350bca3e6a1da15e4392.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/h08_ricetub/char_helper_h08_ricetub_face_h08_ricetub.png"
-dest_files=["res://.godot/imported/char_helper_h08_ricetub_face_h08_ricetub.png-103c4a5dec8e350bca3e6a1da15e4392.s3tc.ctex", "res://.godot/imported/char_helper_h08_ricetub_face_h08_ricetub.png-103c4a5dec8e350bca3e6a1da15e4392.etc2.ctex"]
+dest_files=["res://.godot/imported/char_helper_h08_ricetub_face_h08_ricetub.png-103c4a5dec8e350bca3e6a1da15e4392.s3tc.ctex"]
 
 [params]
 

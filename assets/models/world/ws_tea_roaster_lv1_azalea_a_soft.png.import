@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://drktcfn0adawc"
 path.s3tc="res://.godot/imported/ws_tea_roaster_lv1_azalea_a_soft.png-8a79144b8af7792a2a59b6d7f2d324d4.s3tc.ctex"
-path.etc2="res://.godot/imported/ws_tea_roaster_lv1_azalea_a_soft.png-8a79144b8af7792a2a59b6d7f2d324d4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ws_tea_roaster_lv1_azalea_a_soft.png"
-dest_files=["res://.godot/imported/ws_tea_roaster_lv1_azalea_a_soft.png-8a79144b8af7792a2a59b6d7f2d324d4.s3tc.ctex", "res://.godot/imported/ws_tea_roaster_lv1_azalea_a_soft.png-8a79144b8af7792a2a59b6d7f2d324d4.etc2.ctex"]
+dest_files=["res://.godot/imported/ws_tea_roaster_lv1_azalea_a_soft.png-8a79144b8af7792a2a59b6d7f2d324d4.s3tc.ctex"]
 
 [params]
 

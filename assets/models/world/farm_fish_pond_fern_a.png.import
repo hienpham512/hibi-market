@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkl0en5ihjt6u"
 path.s3tc="res://.godot/imported/farm_fish_pond_fern_a.png-d6c90d3ccd3126af42340259d2dc9da1.s3tc.ctex"
-path.etc2="res://.godot/imported/farm_fish_pond_fern_a.png-d6c90d3ccd3126af42340259d2dc9da1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/farm_fish_pond_fern_a.png"
-dest_files=["res://.godot/imported/farm_fish_pond_fern_a.png-d6c90d3ccd3126af42340259d2dc9da1.s3tc.ctex", "res://.godot/imported/farm_fish_pond_fern_a.png-d6c90d3ccd3126af42340259d2dc9da1.etc2.ctex"]
+dest_files=["res://.godot/imported/farm_fish_pond_fern_a.png-d6c90d3ccd3126af42340259d2dc9da1.s3tc.ctex"]
 
 [params]
 

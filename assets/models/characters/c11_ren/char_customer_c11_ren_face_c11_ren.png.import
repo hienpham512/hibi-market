@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://crwpb4ryxjbmq"
 path.s3tc="res://.godot/imported/char_customer_c11_ren_face_c11_ren.png-bf3493b1fa686ff9e39052a07951f6f3.s3tc.ctex"
-path.etc2="res://.godot/imported/char_customer_c11_ren_face_c11_ren.png-bf3493b1fa686ff9e39052a07951f6f3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/c11_ren/char_customer_c11_ren_face_c11_ren.png"
-dest_files=["res://.godot/imported/char_customer_c11_ren_face_c11_ren.png-bf3493b1fa686ff9e39052a07951f6f3.s3tc.ctex", "res://.godot/imported/char_customer_c11_ren_face_c11_ren.png-bf3493b1fa686ff9e39052a07951f6f3.etc2.ctex"]
+dest_files=["res://.godot/imported/char_customer_c11_ren_face_c11_ren.png-bf3493b1fa686ff9e39052a07951f6f3.s3tc.ctex"]
 
 [params]
 
