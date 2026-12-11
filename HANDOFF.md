@@ -1,5 +1,9 @@
 # HANDOFF — start here
 
+**Start here — 11 Dec, night (polish-02 under way: D304–).** Same branch; nothing pushed or merged. Polish-01 is
+done (D272–D303). `docs/requests/polish-02.md` (48 items) is being built in its priority order; progress, how to test
+and what's left: `docs/progress/2026-12-11-polish-02.md`. Its readings #8, #36, #39 are taken as written.
+
 **Start here — 11 Dec, evening (polish-01 done: D272–D294).** Same branch `feature/d247-overnight`; nothing pushed or
 merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md` are built in its priority order
 (item 29 as asked: a list and a rule, not the redraw). Per item, how to test and the honest gaps:
