@@ -1671,9 +1671,6 @@ msgstr "고용"
 msgid "Hiro"
 msgstr "히로"
 
-msgid "Hoe"
-msgstr "괭이"
-
 msgid "Homemaker"
 msgstr "살림꾼"
 
@@ -3201,9 +3198,6 @@ msgstr "슌"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 입이 작은 명상이래요."
 
-msgid "Sickle"
-msgstr "낫"
-
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -3839,9 +3833,6 @@ msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
-
-msgid "Tools"
-msgstr "도구"
 
 msgid "Top level"
 msgstr "최고 레벨"

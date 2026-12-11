@@ -1671,9 +1671,6 @@ msgstr "Найм"
 msgid "Hiro"
 msgstr "Хиро"
 
-msgid "Hoe"
-msgstr "Мотыга"
-
 msgid "Homemaker"
 msgstr "Хозяин дома"
 
@@ -3201,9 +3198,6 @@ msgstr "Сюн"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Сюн, молодой монах, ест тофу очень медленно. Говорит, каждый кусочек — маленькая медитация."
 
-msgid "Sickle"
-msgstr "Серп"
-
 msgid "Skip"
 msgstr "Пропустить"
 
@@ -3839,9 +3833,6 @@ msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
-
-msgid "Tools"
-msgstr "Инструменты"
 
 msgid "Top level"
 msgstr "Макс. уровень"

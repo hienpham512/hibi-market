@@ -41,6 +41,7 @@ func refresh() -> void:
 		board.rotation.y = atan2(town.x - at.x, town.y - at.z)  # (its face (+Z) toward the town)
 		ToonMaterials.apply(board)
 		_write(board, id)
+		board.set_meta(&"tooltip", tr("Land for sale"))
 		signs[id] = board
 
 

@@ -6,8 +6,10 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_back, fog_disabled, shadows_disabled;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
-uniform float brighten = 0.35;  // (about 12% brighter on screen, after the tone mapping)
+// the owner (11 Dec): "the hover highlight: make it brighter": about twice as bright, with a faint warm lift
+uniform float brighten = 0.75;
+uniform vec3 lift = vec3(0.05, 0.04, 0.02);
 
 void fragment() {
-	ALBEDO = textureLod(screen_tex, SCREEN_UV, 0.0).rgb * brighten;
+	ALBEDO = textureLod(screen_tex, SCREEN_UV, 0.0).rgb * brighten + lift;
 }

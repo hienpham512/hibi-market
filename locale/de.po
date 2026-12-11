@@ -1671,9 +1671,6 @@ msgstr "Einstellungen"
 msgid "Hiro"
 msgstr "Hiro"
 
-msgid "Hoe"
-msgstr "Hacke"
-
 msgid "Homemaker"
 msgstr "Heimgestalter"
 
@@ -3201,9 +3198,6 @@ msgstr "Shun"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Shun, der junge Mönch, isst seinen Tofu ganz langsam. Jeder Bissen sei eine kleine Meditation, sagt er."
 
-msgid "Sickle"
-msgstr "Sichel"
-
 msgid "Skip"
 msgstr "Überspringen"
 
@@ -3839,9 +3833,6 @@ msgstr "Zu spät: Die Bestellung ist abgelaufen."
 
 msgid "Too steep"
 msgstr "Zu steil"
-
-msgid "Tools"
-msgstr "Werkzeuge"
 
 msgid "Top level"
 msgstr "Höchste Stufe"

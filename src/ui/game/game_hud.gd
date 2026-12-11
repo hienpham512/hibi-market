@@ -19,7 +19,6 @@ signal photo_pressed
 signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
-signal tools_pressed  # (D187: the farm's tool bar, on demand)
 signal bell_pressed  # (D247: the notification list)
 signal achievements_pressed  # (D247: the achievements book)
 signal news_pressed  # (D247: the town news board)
@@ -202,8 +201,7 @@ func _ready() -> void:
 	_more_row.add_theme_constant_override(&"h_separation", 12)
 	_more_row.add_theme_constant_override(&"v_separation", 8)
 	_more_card.add_child(_more_row)
-	for entry: Array in [["hoe", tr("Tools"), tools_pressed, &"default", false],
-			["storehouse", tr("Storehouse"), storehouse_pressed, &"default", false],
+	for entry: Array in [["storehouse", tr("Storehouse"), storehouse_pressed, &"default", false],
 			["orders", tr("Orders"), orders_pressed, &"default", false],
 			["shop", tr("Shop"), shop_pressed, &"buy", false],
 			["build", tr("Build (G)"), build_pressed, &"primary", false],
@@ -688,7 +686,7 @@ class TimeRing extends Control:
 
 ## D209 (the owner: "what is only available in the farm or the market, only show its button there, e.g. the tools"):
 ## the dock's buttons for one place shown only in that place.
-const ONLY_IN: Dictionary = {"hoe": &"farm"}
+const ONLY_IN: Dictionary = {}
 
 
 func set_place(place: StringName) -> void:

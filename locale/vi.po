@@ -1671,9 +1671,6 @@ msgstr "Thuê người"
 msgid "Hiro"
 msgstr "Hiro"
 
-msgid "Hoe"
-msgstr "Cuốc"
-
 msgid "Homemaker"
 msgstr "Người giữ nhà khéo léo"
 
@@ -3201,9 +3198,6 @@ msgstr "Shun"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Sư trẻ Shun ăn đậu phụ rất chậm. Thầy bảo mỗi miếng là một lần thiền nhỏ."
 
-msgid "Sickle"
-msgstr "Liềm"
-
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -3839,9 +3833,6 @@ msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
-
-msgid "Tools"
-msgstr "Dụng cụ"
 
 msgid "Top level"
 msgstr "Cấp cao nhất"

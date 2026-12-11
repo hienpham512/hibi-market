@@ -1671,9 +1671,6 @@ msgstr "Embauches"
 msgid "Hiro"
 msgstr "Hiro"
 
-msgid "Hoe"
-msgstr "Houe"
-
 msgid "Homemaker"
 msgstr "Fée du logis"
 
@@ -3201,9 +3198,6 @@ msgstr "Shun"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "Shun, le jeune moine, mange son tofu très lentement. Il dit que chaque bouchée est une petite méditation."
 
-msgid "Sickle"
-msgstr "Faucille"
-
 msgid "Skip"
 msgstr "Passer"
 
@@ -3839,9 +3833,6 @@ msgstr "Trop tard : cette commande a expiré."
 
 msgid "Too steep"
 msgstr "Trop raide"
-
-msgid "Tools"
-msgstr "Outils"
 
 msgid "Top level"
 msgstr "Niveau max"

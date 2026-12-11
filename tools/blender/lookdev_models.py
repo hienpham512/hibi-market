@@ -405,52 +405,37 @@ def willow():
     k.export(os.path.join(OUT, "nature_willow_a.glb"))
 
 
+def _round_slab(name, w, d, h, z, corner, material):
+    """A flat slab w x d x h (its bottom at z) whose four corners are rounded (radius `corner`, seen from above), with
+    soft top edges."""
+    import bmesh
+    import bpy
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, z + h / 2))
+    obj = bpy.context.active_object
+    obj.name = name
+    obj.scale = (w, d, h)
+    bpy.ops.object.transform_apply(scale=True)
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    upright = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > h * 0.5]
+    bmesh.ops.bevel(bm, geom=upright, offset=corner, segments=8, affect="EDGES", profile=0.5)
+    bm.to_mesh(obj.data)
+    bm.free()
+    return k._finish(obj, material, bevel=min(0.03, h * 0.4), segments=3)
+
+
 def field_plot_small():
     """D135 (the owner: "mirror Hibi Town's farm, even the plots"): one small square plot of Hibi Town's big field.
-    D185, realistic (the owner: "why does the tilled plot look the same as the untilled one?"): a raised bed in a frame
-    of rough planks of different widths with stakes at its corners;
-      - tilled ("Ridge*", shown when tilled): four deep rounded furrows of dark moist freshly turned soil, lumpy, with
-        clods on them;
-      - untilled ("Untilled*", shown when not): a flat hard pale dry crust, lumpy, small stones and a few weed tufts."""
-    import random as _r
-    import world_objects as wo
+    The owner (11 Dec: "make it look simple"; "square still, but remove the lines inside"): a plain square bed of earth
+    with softly rounded edges and a flat top, no frame, ridges, stones or weeds;
+      - tilled ("Ridge*", shown when tilled): a flat top of dark moist soil;
+      - untilled ("Untilled*", shown when not): a flat top of paler dry soil."""
     k.reset()
-    rnd = _r.Random(185)
-    soil = k.mat("Soil", SOIL)
-    w, d = 1.2, 1.2
-    k.box("Bed", (w, d, 0.12), (0, 0, 0.06), soil, bevel=0.05)
-    planks = [k.mat(f"Plank{i}", tuple(c * f for c in WOOD), grain=True) for i, f in enumerate((0.92, 1.0, 1.08))]
-    for side, (x, y, horiz) in enumerate(((0, -d / 2, True), (0, d / 2, True), (-w / 2, 0, False), (w / 2, 0, False))):
-        pos = -0.66
-        while pos < 0.62:  # (rough planks of different widths along each side)
-            ln = rnd.uniform(0.3, 0.55)
-            ln = min(ln, 0.66 - pos)
-            c = pos + ln / 2
-            h = rnd.uniform(0.17, 0.22)
-            size = (ln - 0.01, 0.1, h) if horiz else (0.1, ln - 0.01, h)
-            loc = (c, y, h / 2) if horiz else (x, c, h / 2)
-            k.box("Edge", size, loc, rnd.choice(planks), bevel=0.025, rot=(0, 0, rnd.uniform(-0.03, 0.03)), segments=2)
-            pos += ln
-    for x in (-w / 2, w / 2):
-        for y in (-d / 2, d / 2):
-            k.box("EdgePost", (0.13, 0.13, rnd.uniform(0.26, 0.32)), (x, y, 0.14), k.mat("WoodDark", WOOD_DARK, grain=True), bevel=0.04,
-                  rot=(0, 0, rnd.uniform(-0.2, 0.2)))
-    moist = [k.mat(f"SoilTurned{i}", c) for i, c in enumerate(((0.36, 0.24, 0.16), (0.32, 0.21, 0.14), (0.40, 0.27, 0.18)))]
-    for r in range(4):  # (tilled: deep furrows)
-        o = k.blob("Ridge", (w - 0.2, 0.26, 0.09), (0, -0.39 + r * 0.26, 0.13), moist[r % 3], subdiv=3)
-        wo.lumpy(o, 0.025, 0.12, levels=1)
-        for c in range(6):
-            k.blob("RidgeClod", (rnd.uniform(0.03, 0.06),) * 2 + (0.03,), (rnd.uniform(-0.48, 0.48), -0.39 + r * 0.26 + rnd.uniform(-0.06, 0.06), 0.19),
-                   moist[rnd.randrange(3)], rot=(0, 0, rnd.uniform(0, 3)), subdiv=1)
-    crust = k.mat("SoilCrust", (0.62, 0.50, 0.36))
-    o = k.box("UntilledCrust", (w - 0.08, d - 0.08, 0.05), (0, 0, 0.13), crust, bevel=0.02, segments=2)
-    wo.lumpy(o, 0.018, 0.1, levels=3)
-    for i in range(10):
-        k.blob("UntilledStone", (rnd.uniform(0.03, 0.07),) * 2 + (0.03,), (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0.16),
-               k.mat("UntilledPebble", (0.66, 0.62, 0.56)), rot=(0, 0, rnd.uniform(0, 3)), subdiv=2)
-    for i in range(4):
-        k.crossed_card(f"UntilledWeed{i}", "grass_tuft", (0.22, 0.16), (rnd.uniform(-0.45, 0.45), rnd.uniform(-0.45, 0.45), 0.14),
-                       yaw=rnd.uniform(0, 3))
+    # (11 Dec: "a bit round at the corners, a bit bigger, less space between": 1.34 m on the 1.42 m grid)
+    w, d = 1.34, 1.34
+    _round_slab("Bed", w, d, 0.14, 0.0, 0.2, k.mat("Soil", (0.47, 0.34, 0.23)))
+    _round_slab("RidgeTop", w - 0.1, d - 0.1, 0.03, 0.13, 0.16, k.mat("SoilTurned", (0.34, 0.23, 0.15)))
+    _round_slab("UntilledTop", w - 0.1, d - 0.1, 0.03, 0.13, 0.16, k.mat("SoilCrust", (0.58, 0.46, 0.33)))
     k.export(os.path.join(OUT, "field_plot_small.glb"))
 
 

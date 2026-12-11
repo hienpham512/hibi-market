@@ -3747,3 +3747,18 @@ Schedules and prices are **first guesses**.
 - **Decoration sets:** the pharmacy herb garden (the pharmacy, planters, pot plants, a rain barrel: Midori-sensei,
   Asa, Amabie come more) and the harbour (crate and barrel piles, a handcart, two lantern posts: Kaito, Tetsu,
   Grandfather Kame).
+
+## D262 — Farming by clicking the plot; simple plots; no fence; locked plots faded (11 Dec 2026)
+The owner (11 Dec, with a picture of the farm tool bar: "this needs to be removed"):
+- **No tool bar** (D136/D187's hotbar and the dock's Tools button are gone). A click on a plot does what it needs:
+  bare soil → the hoe in hand and the plot tilled; a tilled empty plot → its seeds (the bubble); a growing crop → its
+  details; a ripe crop → the sickle in hand and the plot harvested. With the hoe or sickle in hand, moving over other
+  plots keeps going; right-click puts it away. Saplings come from the store or the orchard plot.
+- **Simple plots:** a plain square bed of earth with round corners and a flat top (dark when tilled, pale when not),
+  1.34 m on the 1.42 m grid (less space between); no plank frame, posts, ridges, stones or weeds.
+- **No bamboo fence round the field:** its pieces stay in the layout (so saved fields keep their indices) but are not
+  built (`PlaceBase._left_out`).
+- **Plots and paddies not bought yet** look disabled: faded and greyed (no overgrowth on them).
+- **Hover** is brighter (twice the lift, a faint warm add); a faded plot stays grey after the hover leaves.
+- **Sale boards** (the farm's 売地 boards, the market's land boards) are hovered and clicked by the board's own model,
+  not the ground round it.

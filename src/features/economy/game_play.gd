@@ -56,13 +56,6 @@ func _ready() -> void:
 	hud.orders_pressed.connect(open_orders)
 	hud.staff_pressed.connect(open_staff)
 	hud.today_pressed.connect(open_today)
-	hud.tools_pressed.connect(func() -> void:  # (D187: the farm's tool bar, opened and closed from the dock)
-		kit_open = not kit_open
-		if not kit_open:
-			empty_hands()
-		var p: PlaceBase = place()
-		if p != null:
-			_show_kit(p))
 	hud.photo_pressed.connect(open_photo)
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
@@ -672,6 +665,10 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	var boat: Node3D = _merchant_boat()
 	if boat != null and boat.visible and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
 		return boat
+	if held.is_empty():
+		var board: Array = _board_under(p, at)
+		if not board.is_empty():
+			return board[0] as Node3D
 	var hit: Dictionary = _object_under(p, at)  # (D209: the object itself under the mouse, not its footprint)
 	if hit.is_empty():
 		return null
@@ -794,11 +791,12 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 	if _hover_material == null:
 		_hover_material = ShaderMaterial.new()
 		_hover_material.shader = HOVER_GLOW  # (D214: only a little brighter, colours and shadows kept; no outline)
+	var rest: Material = LOCKED_GREY if bool(node.get_meta(&"locked", false)) else null  # (a plot not bought stays grey)
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 		if _glows(m as MeshInstance3D, node):
-			(m as MeshInstance3D).material_overlay = _hover_material if on else null
+			(m as MeshInstance3D).material_overlay = _hover_material if on else rest
 	if node is MeshInstance3D:
-		(node as MeshInstance3D).material_overlay = _hover_material if on else null
+		(node as MeshInstance3D).material_overlay = _hover_material if on else rest
 
 
 ## D209: the hover look goes on the object's solid parts only: not its ground shade, flat yard or path, nor its plants
@@ -903,20 +901,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_orders()
 		return
 	var market_here := p as MarketBase
-	if market_here != null and market_here.land_signs != null and point != Vector3.INF:  # (D216: a board on land to rent)
-		var plot: String = market_here.land_signs.sign_at(point)
-		if not plot.is_empty():
-			open_rent(market_here, plot)
-			return
+	var board_hit: Array = _board_under(p, mb.position)  # (the owner, 11 Dec: the board itself, not the ground round it)
+	if market_here != null and not board_hit.is_empty():  # (D216: a board on land to rent)
+		open_rent(market_here, String(board_hit[1]))
+		return
 	var farm_here := p as FarmBase
 	if farm_here != null and point != Vector3.INF and held.begins_with("place_plot:"):  # (D252: a new plot placed)
 		_place_extra_plot(farm_here, point)
 		return
-	if farm_here != null and point != Vector3.INF and held.is_empty():
-		var board: String = _land_board_at(farm_here, point)
-		if not board.is_empty():
-			open_land_board(farm_here, board == "paddy")
-			return
+	if farm_here != null and held.is_empty() and not board_hit.is_empty():
+		open_land_board(farm_here, String(board_hit[1]) == "paddy")
+		return
 	if farm_here != null and farm_here.life != null and point != Vector3.INF and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
 		var pet_id: String = farm_here.life.pet_at(point)
 		if not pet_id.is_empty():
@@ -983,7 +978,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif piece.kind == PlacePiece.Kind.PADDY and not MarketRules.paddy_open(game, paddy_ordinal(p, int(hit.index))):
 			open_paddy_land(p, int(hit.index))  # (D228)
 		elif piece.kind == PlacePiece.Kind.FIELD or piece.kind == PlacePiece.Kind.PADDY:
-			open_field(p, int(hit.index), piece)
+			tap_field(p, int(hit.index), piece)
 		return
 	var slot: BuildingSlot = hit.slot
 	if p is FarmBase and slot.id == &"farm_store":
@@ -1084,6 +1079,27 @@ func _reason(error: StringName) -> String:
 
 static func field_key(index: int) -> String:
 	return "farm:%d" % index
+
+
+## A click on a plot (the owner, 11 Dec): bare soil takes the hoe in hand and tills it; a ripe crop takes the sickle in
+## hand and harvests it (then moving over other plots keeps going, right-click puts it away); a tilled empty plot shows
+## its seeds; a growing crop shows its details.
+func tap_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
+	var key := field_key(index)
+	var g: float = MarketRules.growth(game, key)
+	if g < 0.0 and piece.kind == PlacePiece.Kind.FIELD and game.untilled.has(key):
+		hud.bubble.close()
+		hold("hoe")
+		_passed = index
+		use_held(p, index)
+		return
+	if g >= 1.0:
+		hud.bubble.close()
+		hold("sickle")
+		_passed = index
+		use_held(p, index)
+		return
+	open_field(p, index, piece)
 
 
 func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
@@ -1830,21 +1846,29 @@ func _refresh_land(p: PlaceBase) -> void:
 		else:
 			open = MarketRules.plot_open(game, n)
 			n += 1
+		# the owner (11 Dec): "the plots not bought yet should look disabled, blurry": faded, no overgrowth on them
 		var thicket := node.get_node_or_null("Overgrown") as Node3D
-		if not open and thicket == null:
-			var scene := load("res://assets/models/world/farm_debris_a.glb") as PackedScene
-			if scene != null:
-				thicket = scene.instantiate()
-				thicket.name = "Overgrown"
-				thicket.scale = Vector3.ONE * (0.75 if kind == PlacePiece.Kind.PADDY else 0.38)  # (a small plot: D135, D154)
-				node.add_child(thicket)
-				ToonMaterials.apply(thicket)
-		elif open and thicket != null:
+		if thicket != null:
 			thicket.queue_free()
+		_fade_locked(node, not open)
 		# D228 (the owner: "show the buy-more-land sign for more plots, rice and normal"): a 売地 notice board on the
 		# first plot and the first paddy still to buy, with its price; clicking the plot (or the board) buys it
 		_sale_sign(node, false, kind == PlacePiece.Kind.PADDY)  # (D252: the boards stand outside the fences now)
 	_land_boards(p)
+
+
+## A plot or paddy not bought yet: faded and greyed (see-through), like a disabled button; bought: as it is.
+func _fade_locked(node: Node3D, locked: bool) -> void:
+	if node.has_meta(&"locked") and bool(node.get_meta(&"locked")) == locked:
+		return
+	node.set_meta(&"locked", locked)
+	for c: Node in node.find_children("*", "GeometryInstance3D", true, false):
+		var g := c as GeometryInstance3D
+		g.transparency = 0.6 if locked else 0.0
+		g.material_overlay = LOCKED_GREY if locked else null
+
+
+const LOCKED_GREY: StandardMaterial3D = preload("res://src/world/toon/locked_grey.tres")
 
 
 func _paddies_open() -> int:
@@ -3021,7 +3045,6 @@ func _process(delta: float) -> void:
 			var item: ItemData = game.items.get(StringName(id)) as ItemData
 			return tr(item.display_name) if item != null else id)
 		hud.set_weather(Weather.label(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
-	_show_kit(p)
 	if p is FarmBase:
 		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):
@@ -4076,44 +4099,6 @@ func _hover_farm() -> void:
 
 
 var _ring: MeshInstance3D
-var _kit: FarmKit
-var kit_open: bool = false  # (D187: the tool bar opened from the dock's Tools)
-
-
-## The farm's tool bar (D136, Hibi Town's hotbar): the hoe and the sickle, the seeds owned, the saplings owned.
-func _show_kit(p: PlaceBase) -> void:
-	if _kit == null or not is_instance_valid(_kit):
-		_kit = FarmKit.new()
-		_kit.anchor_left = 0.5
-		_kit.anchor_right = 0.5
-		_kit.anchor_top = 1.0
-		_kit.anchor_bottom = 1.0
-		_kit.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		_kit.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		_kit.offset_bottom = -112
-		_kit.picked.connect(func(id: String) -> void:
-			if held == id:
-				empty_hands()
-			else:
-				hold(id))
-		hud.add_child(_kit)
-	_kit.visible = p is FarmBase and not hud.overlay_open and (build == null or not build.active) and (kit_open or held != "")  # (D187: on demand)
-	if not _kit.visible:
-		return
-	var entries: Array = [["hoe", "hoe", tr("Hoe"), "", held == "hoe"], ["sickle", "sickle", tr("Sickle"), "", held == "sickle"], []]
-	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
-		var n: int = int(game.seeds.get(String(item.id), 0))
-		if n > 0:
-			entries.append([String(item.id), String(item.id), tr(item.display_name), "×%d" % n, held == String(item.id)])
-	var first_tree: bool = true
-	for t: TreeData in _sorted_trees():
-		var n: int = int(game.saplings.get(String(t.id), 0))
-		if n > 0:
-			if first_tree:
-				entries.append([])
-				first_tree = false
-			entries.append(["sapling:" + String(t.id), String(t.fruit), tr(t.display_name), "×%d" % n, held == "sapling:" + String(t.id)])
-	_kit.show_entries(entries)
 
 
 ## Plant mode's ring (D129): where a sapling in hand would go, green when the ground is free, red when not.
@@ -5581,10 +5566,20 @@ func overnight_shot(name: String) -> void:
 			f.camera.target_position = Vector3(16, 0, 2)
 			if f.has_method("set_hour"):
 				f.set_hour(11.0)
-		"farm_land":
+		"farm_plots", "farm_land":
 			places.switch_to(&"farm")
-			var f2: PlaceBase = places.places[&"farm"]
+			var f2: PlaceBase = places.places.get(&"farm") as PlaceBase
+			for i: int in 60:
+				if f2 != null and f2.layout != null and not f2.piece_nodes.is_empty():
+					break
+				await get_tree().process_frame
+				f2 = places.places.get(&"farm") as PlaceBase
 			_refresh_land(f2)
+			if name == "farm_plots":
+				f2.camera.target_position = Vector3(-24.0, 0, -4.8)
+				if f2.has_method("set_hour"):
+					f2.set_hour(11.0)
+				return
 			var bd: Node3D = f2.get_meta(&"field_board") if f2.has_meta(&"field_board") else null
 			print("SHOT board ", bd.global_position if bd != null else "none", " land ", game.farm_land, " paddy ", game.paddy_land)
 			f2.camera.target_position = bd.global_position if bd != null else Vector3(-26, 0, -3)
@@ -5657,13 +5652,32 @@ func _board_spot(p: PlaceBase, paddy: bool) -> Vector3:
 	return Vector3(lo.x - 2.6, 0, hi.y + 1.0) if paddy else Vector3(lo.x - 2.2, 0, hi.y + 2.4)
 
 
-func _land_board_at(p: PlaceBase, point: Vector3) -> String:
-	for paddy: bool in [false, true]:
-		var key: StringName = &"paddy_board" if paddy else &"field_board"
-		var board := p.get_meta(key) as Node3D if p.has_meta(key) else null
-		if board != null and is_instance_valid(board) and Vector2(point.x - board.position.x, point.z - board.position.z).length() < 1.4:
-			return "paddy" if paddy else "field"
-	return ""
+## The sale board the mouse is on, by the board's own model (the owner, 11 Dec: "hover on the object, not the
+## footprint"): [board, "field" / "paddy"] on the farm, [board, plot id] at the market; [] for none.
+func _board_under(p: PlaceBase, at: Vector2) -> Array:
+	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
+	if cam == null or at.x < 0.0:
+		return []
+	var boards: Array = []
+	if p is FarmBase:
+		for kind: String in ["field", "paddy"]:
+			var key := StringName(kind + "_board")
+			if p.has_meta(key) and is_instance_valid(p.get_meta(key)):
+				boards.append([p.get_meta(key), kind])
+	elif p is MarketBase and (p as MarketBase).land_signs != null:
+		var signs: Dictionary = (p as MarketBase).land_signs.signs
+		for id: String in signs:
+			boards.append([signs[id], id])
+	var from: Vector3 = cam.project_ray_origin(at)
+	var dir: Vector3 = cam.project_ray_normal(at)
+	var best: Array = []
+	var best_d: float = INF
+	for b: Array in boards:
+		var d: float = _ray_hits(b[0] as Node3D, from, dir)
+		if d < best_d:
+			best_d = d
+			best = b
+	return best
 
 
 ## The board's card: the next block of the fenced land; once all is bought, a new plot to place anywhere on the farm.

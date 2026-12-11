@@ -1671,9 +1671,6 @@ msgstr "雇用"
 msgid "Hiro"
 msgstr "浩"
 
-msgid "Hoe"
-msgstr "锄头"
-
 msgid "Homemaker"
 msgstr "持家能手"
 
@@ -3201,9 +3198,6 @@ msgstr "俊"
 msgid "Shun, the young monk, eats his tofu very slowly. He says every mouthful is a small meditation."
 msgstr "年轻的和尚俊吃豆腐吃得很慢。他说每一口都是一次小小的冥想。"
 
-msgid "Sickle"
-msgstr "镰刀"
-
 msgid "Skip"
 msgstr "跳过"
 
@@ -3839,9 +3833,6 @@ msgstr "太晚了：订单已超时。"
 
 msgid "Too steep"
 msgstr "太陡了"
-
-msgid "Tools"
-msgstr "工具"
 
 msgid "Top level"
 msgstr "最高级"

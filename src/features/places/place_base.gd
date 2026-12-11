@@ -80,6 +80,12 @@ func _ready() -> void:
 		lighting.apply_now()
 
 
+## Pieces kept in the layout (their indices stay, so saves keep their fields) but not built: the owner (11 Dec) took
+## the bamboo fence away from round the farm's field.
+func _left_out(piece: PlacePiece) -> bool:
+	return self is FarmBase and piece.model != null and piece.model.resource_path.ends_with("fence_bamboo_a.glb")
+
+
 func _build_props() -> Array[Vector3]:
 	var glows: Array[Vector3] = []
 	glows.append_array(_build_place())
@@ -89,7 +95,7 @@ func _build_props() -> Array[Vector3]:
 		push_warning("%s: no layout at %s" % [name, layout_path])
 		return glows
 	for piece: PlacePiece in layout.pieces:
-		if piece.removed:
+		if piece.removed or _left_out(piece):
 			piece_nodes.append(null)
 			continue
 		var at: Transform3D = piece.transform()
