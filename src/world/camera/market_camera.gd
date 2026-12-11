@@ -85,7 +85,7 @@ static func ensure_actions() -> void:
 
 
 func _process(delta: float) -> void:
-	if input_enabled:
+	if input_enabled and not ModalGate.blocking(get_viewport()):  # (polish-01 item 34: no panning under a pop-up)
 		var move := Vector2(Input.get_axis(&"camera_left", &"camera_right"), Input.get_axis(&"camera_forward", &"camera_back"))
 		if move != Vector2.ZERO:
 			pan_by(move.normalized() * limits.pan_speed * lerpf(0.45, 1.0, _zoom) * delta)
@@ -103,6 +103,12 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled:
+		return
+	var release := event as InputEventMouseButton
+	if release != null and not release.pressed:  # (a drag always ends, wherever the button comes up)
+		_panning = false
+	if ModalGate.blocking(get_viewport()):  # (polish-01 item 34: a pop-up takes the input; the map gets none)
+		_panning = false
 		return
 	if event is InputEventMouseButton:
 		var button := event as InputEventMouseButton

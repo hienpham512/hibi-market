@@ -51,6 +51,7 @@ var _hint: Label
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 30
 	_build_house()
 	_camera = Camera3D.new()

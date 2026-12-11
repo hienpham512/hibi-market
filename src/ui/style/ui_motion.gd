@@ -106,6 +106,7 @@ static func attach_button(button: BaseButton) -> void:
 	if button.has_meta(&"ui_motion"):
 		return
 	button.set_meta(&"ui_motion", true)
+	button.set_meta(&"ui_motion_born", Time.get_ticks_msec())
 	button.mouse_entered.connect(_button_to.bind(button, HOVER_SCALE))
 	button.mouse_exited.connect(_button_to.bind(button, Vector2.ONE))
 	button.button_down.connect(_button_to.bind(button, PRESS_SCALE))
@@ -120,6 +121,9 @@ static func _button_to(button: BaseButton, target: Vector2, bounce: bool = false
 		button.scale = Vector2.ONE
 		return
 	button.pivot_offset = Vector2(button.size.x / 2.0, button.size.y)
+	if Time.get_ticks_msec() - int(button.get_meta(&"ui_motion_born", 0)) < 250:
+		button.scale = target  # (a button just rebuilt under the mouse takes its hover size at once: no pop, no blink)
+		return
 	if button.has_meta(&"ui_motion_tween"):
 		var previous: Tween = button.get_meta(&"ui_motion_tween") as Tween
 		if previous != null and previous.is_valid():

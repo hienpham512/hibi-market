@@ -882,6 +882,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb == null or mb.button_index != MOUSE_BUTTON_LEFT:
 		return
+	if mb.pressed and ModalGate.blocking(get_viewport()):  # (polish-01 item 34: a pop-up takes the click)
+		_press_at = Vector2.INF
+		return
 	if mb.pressed:
 		_press_at = mb.position
 		return

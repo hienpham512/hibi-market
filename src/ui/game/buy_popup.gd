@@ -40,6 +40,7 @@ static func ask(parent: Node, options: Dictionary, on_confirm: Callable) -> BuyP
 
 
 func _build(options: Dictionary) -> void:
+	ModalGate.join(self)  # (polish-01 item 34)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()

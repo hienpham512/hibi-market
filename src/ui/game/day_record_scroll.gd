@@ -46,6 +46,7 @@ static func set_auto_close(on: bool) -> void:
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 41
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.35)

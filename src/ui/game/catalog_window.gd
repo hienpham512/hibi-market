@@ -24,6 +24,7 @@ var _refresh: float = 0.0
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 35
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -129,15 +130,36 @@ func _process(delta: float) -> void:
 ## Rebuilt only when what it shows changed (no blinking: D79's lesson).
 func _rebuild() -> void:
 	_refresh = REFRESH
-	if tabs.is_empty():
+	if tabs.is_empty() or UiStyle.dropdown_open(self):  # (item 35: never under an open dropdown)
 		return
 	var old_cards: Array[Node] = _grid.get_children()
 	var old_rows: Array[Node] = _rows.get_children()
+	var was: String = _signature(old_cards + old_rows)
 	for n: Node in old_cards + old_rows:
 		n.get_parent().remove_child(n)
 	(tabs[tab][2] as Callable).call(self)  # (the new cards go in the same frame the old ones leave: no blink)
+	var new_nodes: Array[Node] = _grid.get_children() + _rows.get_children()
+	if _signature(new_nodes) == was and not was.is_empty():
+		# polish-01 item 33 ("buttons blink on hover"): nothing changed, so the old cards stay (with their hover);
+		# swapping in new ones every half second dropped the hover look under a still mouse
+		for n: Node in new_nodes:
+			n.get_parent().remove_child(n)
+			n.queue_free()
+		for n: Node in old_cards:
+			_grid.add_child(n)
+		for n: Node in old_rows:
+			_rows.add_child(n)
+		return
 	for n: Node in old_cards + old_rows:
 		n.queue_free()
+	UiStyle.recheck_hover(self)
+
+
+static func _signature(nodes: Array[Node]) -> String:
+	var parts: PackedStringArray = []
+	for n: Node in nodes:
+		parts.append("%s{%s}" % [n.get_class(), UiStyle.signature(n)])
+	return "/".join(parts)
 
 
 ## A card: the full art, its name, a line under it (price, count, level), dim when it can't be chosen.

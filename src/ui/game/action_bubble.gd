@@ -26,6 +26,7 @@ func _ready() -> void:
 	_top = VBoxContainer.new()
 	_top.add_theme_constant_override(&"separation", 4)
 	_tray.add_child(_top)
+	UiStyle.recheck_hover(self)  # (polish-01 item 33)
 	visible = false
 
 

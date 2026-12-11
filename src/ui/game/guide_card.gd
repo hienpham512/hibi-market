@@ -11,6 +11,7 @@ var lines: PackedStringArray = []
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 40
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.03, 0.08, 0.3)

@@ -11,6 +11,7 @@ var unlocked: Array = []  # [icon id, name]
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 40
 	var shade := ColorRect.new()
 	shade.color = Color(0.1, 0.07, 0.04, 0.2)

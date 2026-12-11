@@ -19,6 +19,7 @@ var _done: bool = false
 
 
 func _ready() -> void:
+	ModalGate.join(self)  # (polish-01 item 34: while open, the world gets no input)
 	layer = 36
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)

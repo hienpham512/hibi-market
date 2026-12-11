@@ -88,6 +88,8 @@ func _process(delta: float) -> void:
 ## The contents are built in a fresh box and swapped in only if they differ from what is shown; the old box leaves
 ## at once (never two sets on screen for a frame: no blinking).
 func _rebuild() -> void:
+	if UiStyle.dropdown_open(self):  # (polish-01 item 35: never under an open dropdown)
+		return
 	var kept: int = _scroll.scroll_vertical if _scroll != null else 0
 	var old: VBoxContainer = _box
 	_box = VBoxContainer.new()
@@ -106,6 +108,7 @@ func _rebuild() -> void:
 	_scroll.add_child(_box)
 	_scroll.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, MAX_HEIGHT)
 	_scroll.set_deferred(&"scroll_vertical", kept)  # (the timers' refresh never moves the list)
+	UiStyle.recheck_hover(self)  # (polish-01 item 33)
 
 
 func line(text: String, colour: Color = UiStyle.TEXT, size: int = 10) -> Label:

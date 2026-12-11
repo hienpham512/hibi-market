@@ -363,6 +363,23 @@ static func signature(node: Node) -> String:
 	return "|".join(parts)
 
 
+## Whether a dropdown inside `node` has its list open (polish-01 item 35: a pop-up mustn't rebuild under an open
+## dropdown: rebuilding freed the dropdown, so its list closed the moment it opened).
+static func dropdown_open(node: Node) -> bool:
+	for c: Node in node.find_children("*", "OptionButton", true, false) + node.find_children("*", "MenuButton", true, false):
+		var popup: PopupMenu = (c as OptionButton).get_popup() if c is OptionButton else (c as MenuButton).get_popup()
+		if popup != null and popup.visible:
+			return true
+	return false
+
+
+## After a pop-up rebuilt its buttons under a still mouse (polish-01 item 33): the control under the mouse gets its
+## hover at once (Godot otherwise waits for the next mouse move, so the hovered button blinked back to normal).
+static func recheck_hover(node: Node) -> void:
+	if node != null and node.is_inside_tree():
+		node.get_viewport().update_mouse_cursor_state.call_deferred()
+
+
 static func install_theme() -> void:
 	if _theme_installed:
 		return

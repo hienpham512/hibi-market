@@ -3878,3 +3878,18 @@ on exit (the Mac ran out of memory on 11 Dec).
   words a hair in front of their own background (`sorting_offset`). Tests: the longest customer name in each of the 10
   languages (with the tier badge in Japanese) fits inside its plate; a plate's words and background share a priority.
   `tools/smoke/plate_sheet.gd` photographs plates and real customers side by side.
+
+## D273 — Polish-01 items 33–35: no blinking buttons, no input through pop-ups, dropdowns stay open (11 Dec 2026)
+- **33, buttons blink on hover:** the catalogue window rebuilt its contents every half second ("only when changed",
+  its comment said, but it always swapped them), so the button under a still mouse was replaced by a fresh one with no
+  hover look. Now it keeps its old contents when nothing shown changed (`CatalogWindow._signature`); after a real
+  rebuild every pop-up asks Godot to recheck what is under the mouse at once (`UiStyle.recheck_hover`, in the
+  catalogue window, the orders panel and the bubble); a button built under the mouse takes its hover size at once
+  instead of tweening up (`UiMotion`).
+- **34, input through pop-ups:** one gate (`ModalGate`): while a pop-up is open (windows, cards, the day's record, the
+  buy pop-up, the fishing catch, the Customer Book, the farmhouse) or the mouse is over any control, the camera gets
+  no mouse, wheel, gesture or pan keys and the world no clicks; a drag always ends when the button comes up. Tests:
+  a window blocks the world; the wheel over a window doesn't zoom the map.
+- **35, dropdowns close at once:** the staff dropdown sat in a window that rebuilt itself (freeing the dropdown and
+  its open list). A pop-up now never rebuilds while one of its dropdowns is open (`UiStyle.dropdown_open`). Test: the
+  list stays open through a refresh.
