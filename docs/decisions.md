@@ -4490,3 +4490,20 @@ rings per room. Now:
 - The farmhouse outside keeps its contact footprint on the farm (D296), as Hibi Town's house takes only its base.
 Test: placed/bought, wrong room, on another piece, on the hearth, across a partition, side by side, moved and turned,
 boxed and placed again for free, an old save converted. Picture `farmhouse`.
+
+## D331 — Polish-02 #41–#43, #26–#28: stores (11 Dec 2026)
+- #41: every catalogue window (all stores, the storehouse, the build windows) gets the "i" details button by default
+  (`open_window` sets `info_for`); the market's build catalogue cards have one too (`open_info("build:<id>")`).
+- #42: a decoration's or a market piece's details card shows its model turning in a small 3D view (drag to turn 360°,
+  a slow turn otherwise), with what it takes (m), what it stands on and what it holds (polish-01 #39 surfaces),
+  atmosphere, whether its front needs a path, price and level. One SubViewport made with the card, freed with it.
+- #43: catalogue cards are bigger (pictures 58 → 88 px, cards 150 × 160), four to a row; the build catalogue the same.
+- #26: Tama's store sells only seeds, trees, farming items (the clearing tool and the net with them, kept once bought)
+  and decorations. The farm's workshops, animals and waters are built from the farm's build mode (Place… tabs; also
+  `open_farm_buildings`, which the fishing spot opens for a closed water); selling moved to the storehouse (Sell tab).
+  Iwao's tool shop still sells the tools too.
+- #27: in every catalogue window, cards still waiting for a level ("Level n") go after the ones that can be had now.
+- #28: every store picture listed in docs/requests/polish-02-store-icons.md: 206 pictures, all filled art in the new
+  look; the 17 market pieces that had only a line icon or shared an old picture ("home" for four houses) now have their
+  own (`catalog_<piece>`, rendered from their models by tools/capture_icons.sh, which now draws every build piece).
+  Still simple: the path tiles' swatches (plain tile models).

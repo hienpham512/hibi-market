@@ -113,6 +113,13 @@ func _run() -> void:
 			jobs.append([t.levels[0], "town_" + String(t.id)])
 	if models.is_empty():
 		jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
+		# polish-02 #28: every market build piece its own picture from its own model (catalog_<id>), not a shared one
+		for f: String in ResourceLoader.list_directory("res://data/build"):
+			var d := load("res://data/build".path_join(f)) as BuildPieceData
+			if d != null and not d.fixed and not d.models.is_empty() and ResourceLoader.exists(d.models[0]):
+				var key: String = "catalog_" + String(d.id).trim_prefix("decor_")
+				if not jobs.any(func(j: Array) -> bool: return String(j[1]) == key):
+					jobs.append([d.models[0], key])
 	for job: Array in jobs:
 		if not only.is_empty() and not only.has(String(job[1])):
 			continue

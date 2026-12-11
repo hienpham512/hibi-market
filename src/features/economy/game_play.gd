@@ -3280,7 +3280,7 @@ func open_storehouse() -> void:
 	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
 	w.info_for = open_info
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
-		["category_decor", tr("Decorations"), _storehouse_decor]]
+		["category_decor", tr("Decorations"), _storehouse_decor], ["coin", tr("Sell"), _store_sell]]  # (#26: selling is here now)
 	open_window(w)
 
 
@@ -4615,8 +4615,10 @@ const FARM_NAMES: Dictionary = {"chicken_coop": "Chicken coop", "cow_barn": "Cow
 const ANIMAL_NAMES: Dictionary = {"chicken_coop": "A chicken", "cow_barn": "A cow", "fish_pond": "A fish"}
 const BIGGER: Dictionary = {"chicken_coop": "Bigger coop", "cow_barn": "Bigger barn", "fish_pond": "Bigger pond"}
 const _WORDS_ANIMALS: Array = ["Chicken coop", "Cow barn", "Feed mill", "Charcoal grill", "Sushi bench", "Noodle stall", "Smokehouse", "A chicken", "A cow", "Bigger coop", "Bigger barn"]  # i18n
-const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["egg", "Animals"], ["ayu", "Waters"],
-	["star", "Workshops"], ["category_decor", "Decorations"], ["coin", "Sell"]]
+## Polish-02 #26 (the owner: "Tama's store sells only seeds, trees, clearing tools, farming items, decorations"): the
+## workshops, animals and waters are built from the farm's build mode (Place…), selling is at the storehouse.
+const STORE_TABS: Array = [["seed_bag", "Seeds"], ["sapling", "Trees"], ["fertilizer", "Farming items"], ["category_decor", "Decorations"]]
+const BUILD_TABS: Array = [["star", "Workshops"], ["egg", "Animals"], ["ayu", "Waters"]]
 const _WORDS_STORE: Array = ["Seeds", "Trees", "Waters", "Farming items", "Animals", "Workshops", "Decorations", "Sell"]  # i18n
 const SEED_PACK: int = 5
 var _store_tab: int = 0
@@ -4631,9 +4633,28 @@ func open_farm_store(tab: int = -1) -> void:
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
 	w.info_for = open_info  # (polish-01 item 38: every item's details)
-	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_items, _store_animals, _store_waters, _store_workshops, _store_decor, _store_sell]
+	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_tools_and_items, _store_decor]
+	_store_tab = clampi(_store_tab, 0, STORE_TABS.size() - 1)
+	w.tab = _store_tab
 	for i: int in STORE_TABS.size():
 		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
+	open_window(w)
+
+
+## Polish-02 #26: the clearing tool and the net (kept once bought), then the farming items.
+func _store_tools_and_items(w: CatalogWindow) -> void:
+	_tool_tools(w)
+	_store_items(w)
+
+
+## Polish-02 #26: the farm's buildings, animals and waters, from the farm's build mode (Place…) or here.
+func open_farm_buildings(tab: int = 0) -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Build on the farm")
+	w.tab = clampi(tab, 0, BUILD_TABS.size() - 1)
+	var fills: Array[Callable] = [_store_workshops, _store_animals, _store_waters]
+	for i: int in BUILD_TABS.size():
+		w.tabs.append([String(BUILD_TABS[i][0]), tr(String(BUILD_TABS[i][1])), fills[i]])
 	open_window(w)
 
 
@@ -4682,6 +4703,8 @@ func open_window(w: CatalogWindow) -> void:
 	if _window != null and is_instance_valid(_window):
 		_window.close()
 	_window = w
+	if not w.info_for.is_valid():  # (polish-02 #41: every store and the storehouse: each thing's details)
+		w.info_for = open_info
 	add_child(w)
 	hud.overlay_open = true  # (the goals card steps aside while a window is open)
 	w.closed.connect(func() -> void:
@@ -5787,7 +5810,7 @@ func _catch_icon(water: String) -> String:
 func _fishing(p: PlaceBase, index: int) -> void:
 	var water: String = water_of(p.layout.pieces[index])
 	if not game.waters_open.has(water):
-		open_farm_store(4)  # (the Waters tab)
+		open_farm_buildings(2)  # (the Waters tab: polish-02 #26)
 		return
 	var key := fishing_key(index)
 	var trap: int = MarketRules.trap_left(game, key)
@@ -6424,6 +6447,10 @@ func overnight_shot(name: String) -> void:
 					hf.camera.target_position = hiro.position
 			if name == "helper_card":
 				open_helper_info("f01_hiro")
+		"decor_info":  # (polish-02 #42: a piece's details with its model turning)
+			places.switch_to(&"market")
+			game.level = 20
+			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_info("build:rest_pavilion"))
 		"weather_tips":  # (polish-02 #39: what customers need in this weather)
 			places.switch_to(&"market")
 			get_tree().create_timer(1.2).timeout.connect(open_weather_tips)
@@ -8114,10 +8141,12 @@ func open_info(id: String, check_only: bool = false) -> bool:
 		for e: Dictionary in catalog.entries:
 			if "catalog_" + String(e.id) == id:
 				decor = e
-	if item == null and farm_item == null and decor.is_empty():
+	var piece: BuildPieceData = MarketGrid.piece_data(StringName(id.trim_prefix("build:"))) if id.begins_with("build:") else null
+	if item == null and farm_item == null and decor.is_empty() and piece == null:
 		return false
 	if check_only:
 		return true
+	var preview: PackedScene = null  # (polish-02 #42: a decoration or building turns in a small 3D view)
 	if item != null:
 		title = tr(item.display_name)
 		var mult: int = MarketRules.special(game, id)
@@ -8152,18 +8181,45 @@ func open_info(id: String, check_only: bool = false) -> bool:
 		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % farm_item.price])
 		lines.append(["star", tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.") if farm_item.effect == FarmItemData.Effect.TRAP
 			else tr("Takes away half of a growing crop's time left."), ""])
+	elif piece != null:  # (polish-02 #41/#42: a market piece from the build catalogue)
+		title = tr(piece.display_name)
+		icon = String(builder._art_id(piece)) if builder != null else "build"
+		preview = load(piece.models[0]) as PackedScene if not piece.models.is_empty() and ResourceLoader.exists(piece.models[0]) else null
+		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % piece.cost])
+		var fs: Vector2 = Vector2(piece.hsize(0)) * MarketGrid.HALF if piece.half() else Vector2(piece.size) * MarketGrid.CELL
+		lines.append(["build", tr("Takes"), tr("%s × %s m") % [str(snappedf(fs.x, 0.5)), str(snappedf(fs.y, 0.5))]])
+		lines.append(["land", tr("Stands on"), ", ".join(Array(piece.sits_on).map(func(x: String) -> String: return tr(String(SURFACE_WORDS.get(x, x)))))])
+		if not piece.surfaces.is_empty():
+			lines.append(["star", tr("Holds"), ", ".join(piece.surfaces.keys().map(func(k: Variant) -> String:
+				return "%s ×%d" % [tr(String(SURFACE_WORDS.get(String(k), String(k)))), int(piece.surfaces[k])]))])
+		if piece.atmosphere > 0:
+			lines.append(["lantern", tr("Atmosphere"), "+%d" % piece.atmosphere])
+		if piece.needs_path:
+			lines.append(["dirt_path", tr("Its front needs a path"), ""])
+		lines.append(["star", tr("Opens at"), tr("Level %d") % piece.unlock_level])
 	else:
 		title = tr(String(decor.name))
+		var model_path: String = String(decor.get("model", ""))
+		preview = load(model_path) as PackedScene if ResourceLoader.exists(model_path) else null
 		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % int(decor.get("cost", 0))])
 		if int(decor.get("atmosphere", 0)) > 0:
 			lines.append(["lantern", tr("Atmosphere"), "+%d" % int(decor.atmosphere)])
+		lines.append(["land", tr("Stands on"), tr("Grass and paths on the farm")])
 		lines.append(["star", tr("Opens at"), tr("Level %d") % int(decor.get("unlock", 1))])
 	var card := InfoCard.new()
 	card.icon_id = icon
 	card.title_text = title
 	card.lines = lines
+	card.preview = preview
 	add_child(card)
 	return true
+
+
+## Polish-02 #42: the surfaces a piece stands on or holds, in words.
+const SURFACE_WORDS: Dictionary = {"ground": "Ground", "path": "Paths", "water": "Water", "rim": "A pond's rim", "deck": "Decks",
+	"rail": "Railings", "wall": "Walls", "counter": "Counters", "fence_top": "Fence tops"}
+const _WORDS_SURFACES: Array = ["Ground", "Paths", "Water", "A pond's rim", "Decks", "Railings", "Walls", "Counters", "Fence tops",  # i18n
+	"%s × %s m", "Stands on", "Holds", "Grass and paths on the farm", "Drag to turn it"]  # i18n
 
 
 ## A placed piece's catalogue id when it is a decoration bought from the shop ("" otherwise).

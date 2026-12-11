@@ -177,6 +177,9 @@ msgstr "%s se venden más caros hoy."
 msgid "%s · %s"
 msgstr "%s · %s"
 
+msgid "%s × %s m"
+msgstr "%s × %s m"
+
 msgid "%s's order ran out: they left sad."
 msgstr "El pedido de %s caducó: se fue triste."
 
@@ -305,6 +308,9 @@ msgstr "Una parcela fuera de la valla"
 
 msgid "A pond to fish in"
 msgstr "Un estanque para pescar"
+
+msgid "A pond's rim"
+msgstr "El borde de un estanque"
 
 msgid "A random one of a tier:"
 msgstr "Uno al azar de un rango:"
@@ -672,6 +678,9 @@ msgstr "Construye casas donde quieras. La gente volverá a vivir junto al lago."
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "Modo construcción: haz clic en algo para moverlo, o Colocar… · Hecho lo guarda todo, Cancelar lo deshace"
 
+msgid "Build on the farm"
+msgstr "Construir en la granja"
+
 msgid "Build the %s"
 msgstr "Construir: %s"
 
@@ -1029,6 +1038,9 @@ msgstr "Copiar: arrastra sobre las piezas que quieres copiar"
 msgid "Corner house"
 msgstr "Casa de esquina"
 
+msgid "Counters"
+msgstr "Mostradores"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Los lugares de descanso cubiertos (un pabellón) hacen que los demás esperen más."
 
@@ -1140,6 +1152,9 @@ msgstr "Informe del día"
 msgid "Deck tile"
 msgstr "Tarima"
 
+msgid "Decks"
+msgstr "Tarimas"
+
 msgid "Decorating the farm"
 msgstr "Decorar la granja"
 
@@ -1199,6 +1214,9 @@ msgstr "Arrastra sobre las piezas · Esc cancela"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Arrastra para mover · arrastra con clic derecho para girar e inclinar · rueda para zoom"
+
+msgid "Drag to turn it"
+msgstr "Arrastra para girarlo"
 
 msgid "Ducks"
 msgstr "Patos"
@@ -1400,6 +1418,9 @@ msgstr "Molino de pienso"
 
 msgid "Feed your animals %d times"
 msgstr "Alimentar a tus animales %d veces"
+
+msgid "Fence tops"
+msgstr "Lo alto de las vallas"
 
 msgid "Fern pot"
 msgstr "Maceta de helecho"
@@ -1704,6 +1725,9 @@ msgstr "Gráficos"
 msgid "Grass"
 msgstr "Hierba"
 
+msgid "Grass and paths on the farm"
+msgstr "La hierba y los caminos de la granja"
+
 msgid "Grass tile"
 msgstr "Losa de césped"
 
@@ -1724,6 +1748,9 @@ msgstr "de mano verde"
 
 msgid "Grilled ayu"
 msgstr "Ayu a la parrilla"
+
+msgid "Ground"
+msgstr "El suelo"
 
 msgid "Grow"
 msgstr "Crecer"
@@ -1898,6 +1925,9 @@ msgstr "Contrataciones"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Holds"
+msgstr "Puede llevar"
 
 msgid "Homemaker"
 msgstr "Hogareño"
@@ -3249,6 +3279,9 @@ msgstr "Ventas en cola"
 msgid "Quit"
 msgstr "Salir"
 
+msgid "Railings"
+msgstr "Barandillas"
+
 msgid "Rain"
 msgstr "Lluvia"
 
@@ -3782,6 +3815,9 @@ msgstr "Puestos agotados"
 
 msgid "Standing lantern"
 msgstr "Farol de pie"
+
+msgid "Stands on"
+msgstr "Se coloca en"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Empieza aquí. Cultiva algo. Un pueblo vive de lo que dan sus campos."
@@ -4553,6 +4589,9 @@ msgstr "Se fueron de la fila"
 
 msgid "Walked away from a line: %d"
 msgstr "Se fueron de una cola: %d"
+
+msgid "Walls"
+msgstr "Paredes"
 
 msgid "Waning crescent"
 msgstr "Luna menguante"

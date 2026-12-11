@@ -123,3 +123,7 @@ goods pile up too fast, the levers are fewer places at the start (e.g. 3 → 8) 
 15 tasks at level 1, one more per level, 30 from level 16. A good's task pays 3 coins per harvest or 14 (+ a quarter of
 its price) per make; the general tasks keep their rates; a second round pays one coin more per piece. Claim all claims
 everything finished at once.
+
+## Where things are bought (polish-02 #26, D331)
+Tama's store: seeds, trees, farming items and tools (clearing tool, net), decorations. Farm build mode (Place…):
+workshops, animals, waters. Storehouse: selling. Market build mode: everything in the market.

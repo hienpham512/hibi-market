@@ -177,6 +177,9 @@ msgstr "Hôm nay %s bán được giá hơn."
 msgid "%s · %s"
 msgstr "%s · %s"
 
+msgid "%s × %s m"
+msgstr "%s × %s m"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
@@ -305,6 +308,9 @@ msgstr "Luống ngoài hàng rào"
 
 msgid "A pond to fish in"
 msgstr "Một cái ao để câu cá"
+
+msgid "A pond's rim"
+msgstr "Mép ao"
 
 msgid "A random one of a tier:"
 msgstr "Ngẫu nhiên theo bậc:"
@@ -672,6 +678,9 @@ msgstr "Hãy xây nhà ở bất cứ đâu bạn thích. Mọi người sẽ tr
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "Chế độ xây: bấm vào món để dời, hoặc Đặt… · Xong để giữ, Hủy để hoàn tác tất cả"
 
+msgid "Build on the farm"
+msgstr "Xây trên trang trại"
+
 msgid "Build the %s"
 msgstr "Xây %s"
 
@@ -1029,6 +1038,9 @@ msgstr "Sao chép: kéo chọn các món muốn chép"
 msgid "Corner house"
 msgstr "Nhà góc phố"
 
+msgid "Counters"
+msgstr "Quầy"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Chỗ nghỉ có mái (đình nghỉ) giúp những khách khác chờ lâu hơn."
 
@@ -1140,6 +1152,9 @@ msgstr "Báo cáo ngày"
 msgid "Deck tile"
 msgstr "Sàn gỗ"
 
+msgid "Decks"
+msgstr "Sàn gỗ"
+
 msgid "Decorating the farm"
 msgstr "Trang trí nông trại"
 
@@ -1199,6 +1214,9 @@ msgstr "Kéo chọn các món · Esc hủy"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"
+
+msgid "Drag to turn it"
+msgstr "Kéo để xoay"
 
 msgid "Ducks"
 msgstr "Vịt"
@@ -1400,6 +1418,9 @@ msgstr "Cối xay thức ăn"
 
 msgid "Feed your animals %d times"
 msgstr "Cho vật nuôi ăn %d lần"
+
+msgid "Fence tops"
+msgstr "Đỉnh hàng rào"
 
 msgid "Fern pot"
 msgstr "Chậu dương xỉ"
@@ -1704,6 +1725,9 @@ msgstr "Đồ họa"
 msgid "Grass"
 msgstr "Cỏ"
 
+msgid "Grass and paths on the farm"
+msgstr "Bãi cỏ và lối đi trên trang trại"
+
 msgid "Grass tile"
 msgstr "Thảm cỏ"
 
@@ -1724,6 +1748,9 @@ msgstr "khéo trồng"
 
 msgid "Grilled ayu"
 msgstr "Cá ayu nướng"
+
+msgid "Ground"
+msgstr "Mặt đất"
 
 msgid "Grow"
 msgstr "Phát triển"
@@ -1898,6 +1925,9 @@ msgstr "Thuê người"
 
 msgid "Hiro"
 msgstr "Hiro"
+
+msgid "Holds"
+msgstr "Đặt được"
 
 msgid "Homemaker"
 msgstr "Người giữ nhà khéo léo"
@@ -3249,6 +3279,9 @@ msgstr "Bán cho khách xếp hàng"
 msgid "Quit"
 msgstr "Thoát"
 
+msgid "Railings"
+msgstr "Lan can"
+
 msgid "Rain"
 msgstr "Mưa"
 
@@ -3782,6 +3815,9 @@ msgstr "Quầy hết hàng"
 
 msgid "Standing lantern"
 msgstr "Đèn đứng"
+
+msgid "Stands on"
+msgstr "Đặt trên"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nhờ những gì ruộng đồng mang lại."
@@ -4553,6 +4589,9 @@ msgstr "Bỏ hàng đi về"
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"
+
+msgid "Walls"
+msgstr "Tường"
 
 msgid "Waning crescent"
 msgstr "Trăng lưỡi liềm cuối tháng"

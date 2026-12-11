@@ -177,6 +177,9 @@ msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
 msgid "%s · %s"
 msgstr "%s · %s"
 
+msgid "%s × %s m"
+msgstr "%s × %s m"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
@@ -305,6 +308,9 @@ msgstr "울타리 밖의 밭"
 
 msgid "A pond to fish in"
 msgstr "낚시할 수 있는 연못"
+
+msgid "A pond's rim"
+msgstr "연못 가장자리"
 
 msgid "A random one of a tier:"
 msgstr "등급별 무작위:"
@@ -672,6 +678,9 @@ msgstr "원하는 곳에 집을 지으세요. 사람들이 다시 호숫가에 �
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "건설 모드: 물건을 눌러 옮기거나 놓기… · 완료는 모두 유지, 취소는 모두 되돌려요"
 
+msgid "Build on the farm"
+msgstr "농장에 짓기"
+
 msgid "Build the %s"
 msgstr "%s 짓기"
 
@@ -1029,6 +1038,9 @@ msgstr "복사: 복사할 것을 드래그해 선택해요"
 msgid "Corner house"
 msgstr "모퉁이 집"
 
+msgid "Counters"
+msgstr "카운터"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "지붕 있는 쉼터(정자)가 있으면 다른 손님도 더 오래 기다려요."
 
@@ -1140,6 +1152,9 @@ msgstr "하루 보고서"
 msgid "Deck tile"
 msgstr "나무 데크"
 
+msgid "Decks"
+msgstr "데크"
+
 msgid "Decorating the farm"
 msgstr "농장 꾸미기"
 
@@ -1199,6 +1214,9 @@ msgstr "복사할 것을 드래그 · Esc 취소"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"
+
+msgid "Drag to turn it"
+msgstr "드래그해서 돌리기"
 
 msgid "Ducks"
 msgstr "오리"
@@ -1400,6 +1418,9 @@ msgstr "사료 방앗간"
 
 msgid "Feed your animals %d times"
 msgstr "동물에게 먹이 %d번 주기"
+
+msgid "Fence tops"
+msgstr "울타리 위"
 
 msgid "Fern pot"
 msgstr "고사리 화분"
@@ -1704,6 +1725,9 @@ msgstr "그래픽"
 msgid "Grass"
 msgstr "잔디"
 
+msgid "Grass and paths on the farm"
+msgstr "농장의 풀밭과 길"
+
 msgid "Grass tile"
 msgstr "잔디 타일"
 
@@ -1724,6 +1748,9 @@ msgstr "솜씨 좋은"
 
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
+
+msgid "Ground"
+msgstr "땅"
 
 msgid "Grow"
 msgstr "늘리기"
@@ -1898,6 +1925,9 @@ msgstr "고용"
 
 msgid "Hiro"
 msgstr "히로"
+
+msgid "Holds"
+msgstr "올려둘 수 있음"
 
 msgid "Homemaker"
 msgstr "살림꾼"
@@ -3249,6 +3279,9 @@ msgstr "줄 판매"
 msgid "Quit"
 msgstr "종료"
 
+msgid "Railings"
+msgstr "난간"
+
 msgid "Rain"
 msgstr "비"
 
@@ -3782,6 +3815,9 @@ msgstr "품절된 노점"
 
 msgid "Standing lantern"
 msgstr "행등"
+
+msgid "Stands on"
+msgstr "놓을 수 있는 곳"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 것으로 살아간단다."
@@ -4553,6 +4589,9 @@ msgstr "줄에서 떠난 손님"
 
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"
+
+msgid "Walls"
+msgstr "벽"
 
 msgid "Waning crescent"
 msgstr "그믐달"

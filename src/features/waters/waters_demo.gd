@@ -21,7 +21,7 @@ func run(on: Places, to_folder: String) -> void:
 	await places.curtain.finished
 	var farm := places.places[&"farm"] as FarmBase
 	farm.set_hour(10.0)
-	play.open_farm_store(4)
+	play.open_farm_buildings(2)  # (polish-02 #26)
 	await _wait(0.6)
 	await _shot("v01_store_waters_tab")
 	await play._open_water("river")

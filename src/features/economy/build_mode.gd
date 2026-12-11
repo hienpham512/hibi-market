@@ -100,10 +100,13 @@ func open_place() -> void:
 	w.tabs = [["storehouse", tr("You have"), _fill_owned], ["shop", tr("Shop"), func(win: CatalogWindow) -> void:
 		win.note(tr("More decorations in Tama's farm store."))
 		var b: Button = UiStyle.button(tr("Open the shop"), 12)
-		b.pressed.connect(func() -> void: play.open_farm_store(6))
+		b.pressed.connect(func() -> void: play.open_farm_store(3))
 		var row := HBoxContainer.new()
 		row.add_child(b)
 		win.row(row)]]
+	for i: int in GamePlay.BUILD_TABS.size():  # (polish-02 #26: the farm's workshops, animals and waters are built from here)
+		var fill: Callable = [play._store_workshops, play._store_animals, play._store_waters][i]
+		w.tabs.append([String(GamePlay.BUILD_TABS[i][0]), tr(String(GamePlay.BUILD_TABS[i][1])), fill])
 	play.open_window(w)
 
 

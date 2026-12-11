@@ -177,6 +177,9 @@ msgstr "今天%s卖得更贵。"
 msgid "%s · %s"
 msgstr "%s · %s"
 
+msgid "%s × %s m"
+msgstr "%s × %s 米"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
 
@@ -305,6 +308,9 @@ msgstr "栅栏外的田地"
 
 msgid "A pond to fish in"
 msgstr "可钓鱼的池塘"
+
+msgid "A pond's rim"
+msgstr "池塘边缘"
 
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
@@ -672,6 +678,9 @@ msgstr "随你喜欢在哪儿建房子吧。人们会回到湖边居住的。"
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "建造模式：点击物品移动，或“放置…”· “完成”保留全部，“取消”全部撤销"
 
+msgid "Build on the farm"
+msgstr "在农场建造"
+
 msgid "Build the %s"
 msgstr "建造%s"
 
@@ -1029,6 +1038,9 @@ msgstr "复制：拖动框选要复制的物件"
 msgid "Corner house"
 msgstr "街角小屋"
 
+msgid "Counters"
+msgstr "柜台"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "有顶的休息处（凉亭）能让其他顾客多等一会。"
 
@@ -1140,6 +1152,9 @@ msgstr "每日报告"
 msgid "Deck tile"
 msgstr "木板地"
 
+msgid "Decks"
+msgstr "平台"
+
 msgid "Decorating the farm"
 msgstr "装饰农场"
 
@@ -1199,6 +1214,9 @@ msgstr "拖动框选要复制的物件 · Esc 取消"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
+
+msgid "Drag to turn it"
+msgstr "拖动旋转"
 
 msgid "Ducks"
 msgstr "鸭子"
@@ -1400,6 +1418,9 @@ msgstr "饲料磨坊"
 
 msgid "Feed your animals %d times"
 msgstr "喂动物 %d 次"
+
+msgid "Fence tops"
+msgstr "围栏顶"
 
 msgid "Fern pot"
 msgstr "蕨类盆栽"
@@ -1704,6 +1725,9 @@ msgstr "画质"
 msgid "Grass"
 msgstr "草地"
 
+msgid "Grass and paths on the farm"
+msgstr "农场的草地和小路"
+
 msgid "Grass tile"
 msgstr "草地"
 
@@ -1724,6 +1748,9 @@ msgstr "妙手的"
 
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
+
+msgid "Ground"
+msgstr "地面"
 
 msgid "Grow"
 msgstr "扩充"
@@ -1898,6 +1925,9 @@ msgstr "雇用"
 
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Holds"
+msgstr "可放置"
 
 msgid "Homemaker"
 msgstr "持家能手"
@@ -3249,6 +3279,9 @@ msgstr "排队销售"
 msgid "Quit"
 msgstr "退出"
 
+msgid "Railings"
+msgstr "栏杆"
+
 msgid "Rain"
 msgstr "雨"
 
@@ -3782,6 +3815,9 @@ msgstr "缺货的摊位"
 
 msgid "Standing lantern"
 msgstr "座灯"
+
+msgid "Stands on"
+msgstr "可放在"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
@@ -4553,6 +4589,9 @@ msgstr "离开队伍的人"
 
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"
+
+msgid "Walls"
+msgstr "墙"
 
 msgid "Waning crescent"
 msgstr "残月"

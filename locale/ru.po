@@ -177,6 +177,9 @@ msgstr "%s сегодня продаются дороже."
 msgid "%s · %s"
 msgstr "%s · %s"
 
+msgid "%s × %s m"
+msgstr "%s × %s м"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
 
@@ -305,6 +308,9 @@ msgstr "Грядка за оградой"
 
 msgid "A pond to fish in"
 msgstr "Пруд для рыбалки"
+
+msgid "A pond's rim"
+msgstr "Край пруда"
 
 msgid "A random one of a tier:"
 msgstr "Случайный гость ранга:"
@@ -672,6 +678,9 @@ msgstr "Стройте дома где хотите. Люди вернутся �
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "Режим стройки: нажмите на предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет всё, «Отмена» всё отменяет"
 
+msgid "Build on the farm"
+msgstr "Строить на ферме"
+
 msgid "Build the %s"
 msgstr "Построить: %s"
 
@@ -1029,6 +1038,9 @@ msgstr "Копирование: обведите, что скопировать"
 msgid "Corner house"
 msgstr "Угловой дом"
 
+msgid "Counters"
+msgstr "Прилавки"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "Крытые места отдыха (беседка) удерживают остальных дольше."
 
@@ -1140,6 +1152,9 @@ msgstr "Отчёт за день"
 msgid "Deck tile"
 msgstr "Деревянный настил"
 
+msgid "Decks"
+msgstr "Настилы"
+
 msgid "Decorating the farm"
 msgstr "Украшаем ферму"
 
@@ -1199,6 +1214,9 @@ msgstr "Обведите, что скопировать · Esc — отмена"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"
+
+msgid "Drag to turn it"
+msgstr "Тяните, чтобы повернуть"
 
 msgid "Ducks"
 msgstr "Утки"
@@ -1400,6 +1418,9 @@ msgstr "Кормовая мельница"
 
 msgid "Feed your animals %d times"
 msgstr "Покормить животных %d раз"
+
+msgid "Fence tops"
+msgstr "Верх заборов"
 
 msgid "Fern pot"
 msgstr "Горшок с папоротником"
@@ -1704,6 +1725,9 @@ msgstr "Графика"
 msgid "Grass"
 msgstr "Трава"
 
+msgid "Grass and paths on the farm"
+msgstr "Трава и дорожки фермы"
+
 msgid "Grass tile"
 msgstr "Газон"
 
@@ -1724,6 +1748,9 @@ msgstr "с зелёными руками"
 
 msgid "Grilled ayu"
 msgstr "Жареный аю"
+
+msgid "Ground"
+msgstr "Земля"
 
 msgid "Grow"
 msgstr "Расти"
@@ -1898,6 +1925,9 @@ msgstr "Найм"
 
 msgid "Hiro"
 msgstr "Хиро"
+
+msgid "Holds"
+msgstr "Вмещает"
 
 msgid "Homemaker"
 msgstr "Хозяин дома"
@@ -3249,6 +3279,9 @@ msgstr "Продажи в очереди"
 msgid "Quit"
 msgstr "Выйти"
 
+msgid "Railings"
+msgstr "Перила"
+
 msgid "Rain"
 msgstr "Дождь"
 
@@ -3782,6 +3815,9 @@ msgstr "Распроданные лавки"
 
 msgid "Standing lantern"
 msgstr "Напольный фонарь"
+
+msgid "Stands on"
+msgstr "Ставится на"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "Начните здесь. Вырастите что-нибудь. Город живёт тем, что дают поля."
@@ -4553,6 +4589,9 @@ msgstr "Ушли из очереди"
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"
+
+msgid "Walls"
+msgstr "Стены"
 
 msgid "Waning crescent"
 msgstr "Убывающий серп"

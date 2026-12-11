@@ -7,6 +7,15 @@ extends CanvasLayer
 var icon_id: String = ""
 var title_text: String = ""
 var lines: Array = []  # [icon id, words, value]
+## Polish-02 #42: a decoration or building's model, shown turning in a small 3D view the player can drag round 360°.
+## One view, made with the card and freed with it (nothing runs while it is closed).
+var preview: PackedScene = null
+const PREVIEW_SIZE: Vector2i = Vector2i(300, 260)
+const AUTO_TURN: float = 14.0  # (degrees a second while not dragged)
+var _turntable: Node3D
+var _view: SubViewport
+var _dragging: bool = false
+var _auto: bool = true
 
 
 func _ready() -> void:
@@ -53,6 +62,17 @@ func _ready() -> void:
 	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	x.pressed.connect(queue_free)
 	head.add_child(x)
+	var facts: VBoxContainer = col
+	if preview != null:  # (the model on the left, its facts beside it: the card stays on the screen)
+		var split := HBoxContainer.new()
+		split.add_theme_constant_override(&"separation", 18)
+		col.add_child(split)
+		split.add_child(_preview_box())
+		facts = VBoxContainer.new()
+		facts.add_theme_constant_override(&"separation", 6)
+		facts.custom_minimum_size = Vector2(340, 0)
+		facts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		split.add_child(facts)
 	for line: Array in lines:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 10)
@@ -72,8 +92,82 @@ func _ready() -> void:
 		var v: Label = UiStyle.title(String(line[2]), 12, Color("ffd27a"))
 		v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		row.add_child(v)
-		col.add_child(row)
+		facts.add_child(row)
 	UiMotion.pop_in(card, 0.9)
+
+
+## The 3D view: the model on a turntable under a soft light, the camera fitted to its size.
+func _preview_box() -> Control:
+	var box := SubViewportContainer.new()
+	box.stretch = false  # (a fixed little view: it never grows the card)
+	box.custom_minimum_size = Vector2(PREVIEW_SIZE)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	box.mouse_default_cursor_shape = Control.CURSOR_DRAG
+	box.tooltip_text = tr("Drag to turn it")
+	_view = SubViewport.new()
+	_view.size = PREVIEW_SIZE
+	_view.transparent_bg = true
+	_view.own_world_3d = true
+	_view.msaa_3d = Viewport.MSAA_4X
+	box.add_child(_view)
+	var env := WorldEnvironment.new()
+	env.environment = Environment.new()
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.environment.ambient_light_color = Color(0.85, 0.8, 0.75)
+	env.environment.ambient_light_energy = 0.55
+	env.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_view.add_child(env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-50, -35, 0)
+	sun.light_energy = 1.3
+	sun.light_color = Color(1.0, 0.94, 0.84)
+	_view.add_child(sun)
+	_turntable = Node3D.new()
+	_view.add_child(_turntable)
+	var model: Node3D = preview.instantiate()
+	_turntable.add_child(model)
+	ToonMaterials.apply(model)
+	var aabb: AABB = _bounds(model)
+	model.position = -Vector3(aabb.get_center().x, aabb.position.y, aabb.get_center().z)
+	var reach: float = maxf(aabb.size.length(), 0.5)
+	var cam := Camera3D.new()
+	cam.fov = 32.0
+	_view.add_child(cam)
+	var look := Vector3(0, aabb.size.y * 0.45, 0)
+	cam.position = look + Vector3(0, reach * 0.55, reach * 1.25)
+	cam.look_at_from_position(cam.position, look, Vector3.UP)
+	box.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+			_dragging = mb.pressed
+			_auto = false
+		var mm := e as InputEventMouseMotion
+		if mm != null and _dragging:
+			_turntable.rotation_degrees.y += mm.relative.x * 0.6)
+	return box
+
+
+## The model's bounds in its own space (every part's transform down the tree, in or out of a scene).
+static func _bounds(n: Node) -> AABB:
+	var acc: Array = [null]
+	_walk(n, Transform3D(), acc, true)
+	return acc[0] if acc[0] != null else AABB(Vector3(-0.5, 0, -0.5), Vector3.ONE)
+
+
+static func _walk(n: Node, xf: Transform3D, acc: Array, root: bool) -> void:
+	var t: Transform3D = xf if root else xf * ((n as Node3D).transform if n is Node3D else Transform3D())
+	var m := n as MeshInstance3D
+	if m != null and m.mesh != null:
+		var b: AABB = t * m.mesh.get_aabb()
+		acc[0] = b if acc[0] == null else (acc[0] as AABB).merge(b)
+	for c: Node in n.get_children():
+		_walk(c, t, acc, false)
+
+
+func _process(delta: float) -> void:
+	if _turntable != null and _auto and not _dragging:
+		_turntable.rotation_degrees.y += AUTO_TURN * delta
 
 
 func _unhandled_input(event: InputEvent) -> void:

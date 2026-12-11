@@ -64,7 +64,7 @@ func run(on: Places, to_folder: String) -> void:
 	await _view(farm, Vector3(-4, 0, 9), 0.4, 0)
 	await _wait(0.8)
 	await _shot("v06_feed_mill")
-	play.open_farm_store(3)
+	play.open_farm_buildings(1)  # (polish-02 #26: animals are built from the farm's build mode)
 	await _wait(0.6)
 	await _shot("v07_store_animals_tab")
 	play.close_window()

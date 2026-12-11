@@ -7,8 +7,8 @@ extends CanvasLayer
 
 signal closed
 
-const CARD: Vector2 = Vector2(112, 116)
-const COLUMNS: int = 5
+const CARD: Vector2 = Vector2(150, 160)  # (polish-02 #43: pictures about 1.5× bigger; four to a row)
+const COLUMNS: int = 4
 const REFRESH: float = 0.5
 
 var title: String = ""
@@ -95,7 +95,7 @@ func _ready() -> void:
 		_tab_buttons.append(b)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.7)
+	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
 	body.add_child(_scroll)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override(&"separation", 8)
@@ -138,6 +138,7 @@ func _rebuild() -> void:
 	for n: Node in old_cards + old_rows:
 		n.get_parent().remove_child(n)
 	(tabs[tab][2] as Callable).call(self)  # (the new cards go in the same frame the old ones leave: no blink)
+	_locked_last()
 	var new_nodes: Array[Node] = _grid.get_children() + _rows.get_children()
 	if _signature(new_nodes) == was and not was.is_empty():
 		# polish-01 item 33 ("buttons blink on hover"): nothing changed, so the old cards stay (with their hover);
@@ -155,6 +156,30 @@ func _rebuild() -> void:
 	UiStyle.recheck_hover(self)
 
 
+## Polish-02 #27 (the owner: "stores list the items available at the player's level first, locked items after"):
+## the cards still waiting for a level (their line says "Level n") go to the end, in their order.
+func _locked_last() -> void:
+	var late: Array[Node] = []
+	for c: Node in _grid.get_children():
+		if bool(c.get_meta(&"locked", false)):
+			late.append(c)
+	for c: Node in late:
+		_grid.move_child(c, _grid.get_child_count() - 1)
+
+
+static var _level_words: RegEx = null
+static var _level_locale: String = ""
+
+
+## Is this card's line a level it waits for ("Level 5" in the player's language)?
+static func _is_level_line(sub: String) -> bool:
+	if _level_words == null or _level_locale != TranslationServer.get_locale():
+		_level_locale = TranslationServer.get_locale()
+		_level_words = RegEx.new()
+		_level_words.compile("^" + TranslationServer.translate("Level %d").replace("%d", "\\d+") + "$")
+	return _level_words.search(sub.strip_edges()) != null
+
+
 static func _signature(nodes: Array[Node]) -> String:
 	var parts: PackedStringArray = []
 	for n: Node in nodes:
@@ -170,6 +195,8 @@ var info_for: Callable
 
 func card(icon_id: String, name_text: String, sub: String, enabled: bool, action: Callable, sub_colour: Color = Color("ffd27a")) -> Button:
 	var b := Button.new()
+	if not enabled and _is_level_line(sub):
+		b.set_meta(&"locked", true)
 	if info_for.is_valid() and bool(info_for.call(icon_id, true)):
 		var i := Button.new()
 		i.text = "i"
@@ -212,7 +239,7 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	b.add_child(col)
 	var pic := TextureRect.new()
 	pic.texture = (load(icon_id) as Texture2D if ResourceLoader.exists(icon_id) else null) if icon_id.begins_with("res://") else Icons.best(icon_id)  # (a portrait)
-	pic.custom_minimum_size = Vector2(0, 58)
+	pic.custom_minimum_size = Vector2(0, 88)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE

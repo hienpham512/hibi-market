@@ -177,6 +177,9 @@ msgstr "今日は%sが高く売れます。"
 msgid "%s · %s"
 msgstr "%s・%s"
 
+msgid "%s × %s m"
+msgstr "%s × %s m"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
@@ -305,6 +308,9 @@ msgstr "柵の外の畑"
 
 msgid "A pond to fish in"
 msgstr "釣りのできる池"
+
+msgid "A pond's rim"
+msgstr "池のふち"
 
 msgid "A random one of a tier:"
 msgstr "ランクごとにランダム："
@@ -672,6 +678,9 @@ msgstr "好きな場所に家を建てなさい。人々がまた湖のほとり
 msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
 msgstr "建築モード：物をクリックして動かすか「置く…」・「完了」で確定、「やめる」で全部元に戻す"
 
+msgid "Build on the farm"
+msgstr "農場に建てる"
+
 msgid "Build the %s"
 msgstr "%sを建てる"
 
@@ -1029,6 +1038,9 @@ msgstr "コピー：コピーしたいものをドラッグで囲みます"
 msgid "Corner house"
 msgstr "角の家"
 
+msgid "Counters"
+msgstr "カウンター"
+
 msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
 msgstr "屋根のある休み処（東屋）があれば、ほかのお客さんも長く待ちます。"
 
@@ -1140,6 +1152,9 @@ msgstr "一日の報告"
 msgid "Deck tile"
 msgstr "板敷き"
 
+msgid "Decks"
+msgstr "デッキ"
+
 msgid "Decorating the farm"
 msgstr "農園を飾る"
 
@@ -1199,6 +1214,9 @@ msgstr "コピーするものをドラッグ・Escでやめる"
 
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"
+
+msgid "Drag to turn it"
+msgstr "ドラッグで回す"
 
 msgid "Ducks"
 msgstr "カモ"
@@ -1400,6 +1418,9 @@ msgstr "飼料小屋"
 
 msgid "Feed your animals %d times"
 msgstr "動物に%d回エサをあげる"
+
+msgid "Fence tops"
+msgstr "塀の上"
 
 msgid "Fern pot"
 msgstr "シダの鉢"
@@ -1704,6 +1725,9 @@ msgstr "画質"
 msgid "Grass"
 msgstr "草地"
 
+msgid "Grass and paths on the farm"
+msgstr "農場の草地と道"
+
 msgid "Grass tile"
 msgstr "芝生"
 
@@ -1724,6 +1748,9 @@ msgstr "緑の手の"
 
 msgid "Grilled ayu"
 msgstr "鮎の塩焼き"
+
+msgid "Ground"
+msgstr "地面"
 
 msgid "Grow"
 msgstr "増やす"
@@ -1898,6 +1925,9 @@ msgstr "雇い入れ"
 
 msgid "Hiro"
 msgstr "浩"
+
+msgid "Holds"
+msgstr "置ける物"
 
 msgid "Homemaker"
 msgstr "家づくり名人"
@@ -3249,6 +3279,9 @@ msgstr "行列での売上"
 msgid "Quit"
 msgstr "おわる"
 
+msgid "Railings"
+msgstr "手すり"
+
 msgid "Rain"
 msgstr "雨"
 
@@ -3782,6 +3815,9 @@ msgstr "売り切れの屋台"
 
 msgid "Standing lantern"
 msgstr "行灯"
+
+msgid "Stands on"
+msgstr "置ける場所"
 
 msgid "Start here. Grow something. A town lives on what its fields give."
 msgstr "まずはここから。何か育ててごらん。町は畑の恵みで生きるものだ。"
@@ -4553,6 +4589,9 @@ msgstr "列から帰った人"
 
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"
+
+msgid "Walls"
+msgstr "壁"
 
 msgid "Waning crescent"
 msgstr "有明月"

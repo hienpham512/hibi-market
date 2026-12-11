@@ -109,7 +109,7 @@ static func _tint(c: Color) -> ShaderMaterial:
 # as tabs; "More" holds blueprints, copy and paste, the overlay and the night preview; while placing, a small chip
 # says what is in hand and how to place it.
 
-const CARD: Vector2 = Vector2(108, 108)
+const CARD: Vector2 = Vector2(150, 156)  # (polish-02 #43: bigger pictures, four to a row)
 var _bar: BuildBar
 var _more: UiPanel
 var _catalogue: Control
@@ -292,10 +292,10 @@ func _build_catalogue() -> void:
 		_tabs.append(b)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(CARD.x * 5 + 44, CARD.y * 2.6)
+	scroll.custom_minimum_size = Vector2(CARD.x * 4 + 44, CARD.y * 2.4)
 	body.add_child(scroll)
 	_grid = GridContainer.new()
-	_grid.columns = 5
+	_grid.columns = 4
 	_grid.add_theme_constant_override(&"h_separation", 8)
 	_grid.add_theme_constant_override(&"v_separation", 8)
 	scroll.add_child(_grid)
@@ -379,7 +379,8 @@ func _fill_palette() -> void:
 
 
 func _art(d: BuildPieceData) -> Texture2D:
-	var art_id: String = d.icon if Icons.get_icon(d.icon) != null else ("catalog_" + String(d.id).trim_prefix("decor_"))
+	# (polish-02 #28: its own picture first, then a shared one)
+	var art_id: String = "catalog_" + String(d.id).trim_prefix("decor_") if Icons.get_icon("catalog_" + String(d.id).trim_prefix("decor_")) != null else d.icon
 	var tex: Texture2D = Icons.get_icon(art_id)
 	if tex == null:
 		tex = Icons.line_texture(art_id)
@@ -418,7 +419,7 @@ func _card(d: BuildPieceData) -> Button:
 	b.add_child(col)
 	var pic := TextureRect.new()
 	pic.texture = _art(d)
-	pic.custom_minimum_size = Vector2(0, 56)
+	pic.custom_minimum_size = Vector2(0, 88)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -441,7 +442,33 @@ func _card(d: BuildPieceData) -> Button:
 	col.add_child(price_label)
 	var piece: BuildPieceData = d
 	b.pressed.connect(func() -> void: _select(piece))
+	var info := Button.new()  # (polish-02 #41: every piece's details, with its model turning: #42)
+	info.text = "i"
+	info.tooltip_text = tr("Details")
+	info.focus_mode = Control.FOCUS_NONE
+	info.custom_minimum_size = Vector2(24, 24)
+	info.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+	info.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
+	var dot := StyleBoxFlat.new()
+	dot.bg_color = Color(0.12, 0.13, 0.25, 0.9)
+	dot.border_color = Color(1.0, 0.82, 0.48, 0.8)
+	dot.set_border_width_all(1)
+	dot.set_corner_radius_all(12)
+	for st: String in ["normal", "hover", "pressed"]:
+		info.add_theme_stylebox_override(st, dot)
+	info.position = Vector2(CARD.x - 30, 6)
+	info.z_index = 2
+	info.pressed.connect(func() -> void: play.open_info("build:" + String(piece.id)))
+	b.add_child(info)
 	return b
+
+
+## The picture id a piece's card shows (for its details card).
+func _art_id(d: BuildPieceData) -> String:
+	for id: String in ["catalog_" + String(d.id).trim_prefix("decor_"), d.icon]:
+		if not id.is_empty() and Icons.get_icon(id) != null:
+			return id
+	return "build"
 
 
 ## The customers a decoration draws (its tags, their likes): up to five faces (silhouettes until met) and the tags.
