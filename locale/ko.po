@@ -2079,6 +2079,9 @@ msgstr "시장의 주인"
 msgid "Lost items"
 msgstr "분실물"
 
+msgid "Lost: %s"
+msgstr "분실물: %s"
+
 msgid "Lotus"
 msgstr "연꽃"
 

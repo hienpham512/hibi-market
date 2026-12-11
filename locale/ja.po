@@ -2079,6 +2079,9 @@ msgstr "市の主"
 msgid "Lost items"
 msgstr "落とし物"
 
+msgid "Lost: %s"
+msgstr "落とし物：%s"
+
 msgid "Lotus"
 msgstr "ハス"
 

@@ -989,7 +989,77 @@ def ancient_tea():
     leaves(3, (0.0, -0.06, 0.2), (0.22, 0.38, 0.24), 0.1)
 
 
-ITEMS = {f.__name__: f for f in (bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
+def lost_fan():
+    """A lost folding fan, half open: cream paper ribs on a red lacquer frame, a tassel."""
+    import math as _m
+    for i in range(7):
+        a = -0.7 + i * 0.233
+        k.blob(f"Rib{i}", (0.06, 0.28, 0.012), (_m.sin(a) * 0.12, _m.cos(a) * 0.12 - 0.08, 0.05 + i * 0.002),
+               m("FanPaper", (0.96, 0.90, 0.78) if i % 2 else (0.92, 0.48, 0.42)), rot=(0, 0, -a), subdiv=1)
+    ball("Pivot", 0.03, (0, -0.08, 0.07), (0.62, 0.16, 0.14))
+    k.blob("Tassel", (0.035, 0.1, 0.025), (0, -0.14, 0.06), m("Tassel", (0.88, 0.62, 0.20)), subdiv=1)
+
+
+def lost_comb():
+    """A lost hair comb: a rounded lacquered kushi, dark red with a gold flower."""
+    k.blob("Back", (0.32, 0.1, 0.05), (0, 0.04, 0.06), m("Lacquer", (0.52, 0.14, 0.12)), subdiv=2)
+    for i in range(9):
+        k.box(f"Tooth{i}", (0.018, 0.1, 0.03), (-0.13 + i * 0.0325, -0.05, 0.05), m("Lacquer", (0.52, 0.14, 0.12)), bevel=0.006)
+    ball("Flower", 0.03, (0.05, 0.05, 0.09), (0.95, 0.78, 0.30), squash=0.5)
+
+
+def lost_pouch():
+    """A lost coin pouch: a plump drawstring purse of indigo cloth with white dots, a coin peeking out."""
+    ball("Bag", 0.13, (0, 0, 0.12), (0.22, 0.30, 0.55), squash=0.95)
+    k.blob("Neck", (0.12, 0.12, 0.05), (0, 0, 0.23), m("Neck", (0.20, 0.27, 0.50)), subdiv=2)
+    k.cyl("Cord", 0.075, 0.02, (0, 0, 0.215), m("Cord", (0.88, 0.62, 0.22)), verts=20)
+    for i, (x, z) in enumerate(((-0.06, 0.1), (0.07, 0.14), (0.0, 0.06), (0.06, 0.07))):
+        y = -math.sqrt(max(0.0, 0.13 ** 2 - x * x - (z - 0.12) ** 2)) + 0.004  # (on the bag's skin)
+        ball(f"Dot{i}", 0.016, (x, y, z), (0.96, 0.94, 0.88), squash=0.6)
+    k.cyl("Coin", 0.045, 0.012, (0.11, -0.06, 0.03), m("Coin", (0.92, 0.74, 0.30)), verts=24)
+
+
+def lost_charm():
+    """A lost shrine charm (omamori): a red brocade bag with a gold cord knot on top."""
+    k.blob("Bag", (0.2, 0.07, 0.28), (0, 0, 0.15), m("Brocade", (0.82, 0.18, 0.18)), subdiv=2)
+    k.blob("Panel", (0.12, 0.01, 0.15), (0, -0.036, 0.15), m("Gold", (0.94, 0.78, 0.36)), subdiv=1)
+    ball("Knot", 0.035, (0, 0, 0.31), (0.96, 0.80, 0.32))
+    k.blob("Loop", (0.06, 0.02, 0.07), (0, 0, 0.36), m("Gold", (0.94, 0.78, 0.36)), subdiv=1)
+
+
+def lost_letter():
+    """A lost letter: a folded cream envelope with a red seal and a pressed flower."""
+    k.box("Envelope", (0.3, 0.2, 0.025), (0, 0, 0.02), m("Paper", (0.96, 0.92, 0.82)), bevel=0.008)
+    k.blob("Flap", (0.3, 0.1, 0.01), (0, 0.05, 0.036), m("Flap", (0.92, 0.86, 0.74)), rot=(0, 0, 0), subdiv=1)
+    k.cyl("Seal", 0.032, 0.012, (0, 0.0, 0.045), m("Seal", (0.78, 0.16, 0.14)), verts=20)
+    ball("Petal", 0.022, (0.09, -0.05, 0.04), (0.96, 0.70, 0.78), squash=0.4)
+
+
+def lost_pipe():
+    """A lost pipe (kiseru): a long slim bamboo stem with brass ends."""
+    k.cyl("Stem", 0.016, 0.34, (0, 0, 0.03), m("Bamboo", (0.62, 0.46, 0.28)), verts=16, rot=(0, 1.5708, 0))
+    k.cyl("Mouth", 0.018, 0.06, (-0.19, 0, 0.03), m("Brass", (0.86, 0.68, 0.30)), verts=16, rot=(0, 1.5708, 0))
+    k.cyl("Bowl", 0.03, 0.06, (0.2, 0, 0.055), m("Brass", (0.86, 0.68, 0.30)), verts=16)
+    k.cyl("BowlNeck", 0.02, 0.05, (0.18, 0, 0.03), m("Brass", (0.86, 0.68, 0.30)), verts=16, rot=(0, 1.5708, 0))
+
+
+def lost_bell():
+    """A lost little bell (suzu): a round gold bell with a slit, on a red cord."""
+    ball("Bell", 0.11, (0, 0, 0.13), (0.95, 0.78, 0.30))
+    k.box("Slit", (0.12, 0.02, 0.012), (0, -0.105, 0.1), m("Slit", (0.32, 0.22, 0.10)), bevel=0.004)
+    k.cyl("Top", 0.03, 0.04, (0, 0, 0.25), m("Gold", (0.90, 0.72, 0.28)), verts=16)
+    k.blob("Cord", (0.05, 0.02, 0.1), (0, 0, 0.31), m("Cord", (0.82, 0.18, 0.18)), subdiv=1)
+
+
+def lost_scarf():
+    """A lost scarf (tenugui): a soft folded cloth in pale blue with a wave pattern stripe."""
+    k.blob("Fold1", (0.34, 0.2, 0.04), (0, 0.02, 0.03), m("Cloth", (0.62, 0.78, 0.92)), subdiv=2)
+    k.blob("Fold2", (0.3, 0.18, 0.04), (0.02, -0.01, 0.07), m("Cloth2", (0.70, 0.84, 0.95)), rot=(0, 0, 0.15), subdiv=2)
+    k.blob("Stripe", (0.3, 0.04, 0.01), (0.02, -0.04, 0.095), m("Wave", (0.24, 0.40, 0.70)), rot=(0, 0, 0.15), subdiv=1)
+    k.blob("Tail", (0.1, 0.18, 0.035), (0.13, -0.08, 0.035), m("Cloth", (0.62, 0.78, 0.92)), rot=(0, 0, 0.6), subdiv=2)
+
+
+ITEMS = {f.__name__: f for f in (lost_fan, lost_comb, lost_pouch, lost_charm, lost_letter, lost_pipe, lost_bell, lost_scarf, bamboo_shoot, sakura_leaf, edamame, cucumber, eggplant, watermelon, chestnut, matsutake, napa_cabbage, yuzu,
                                  golden_rice, black_soybean, white_strawberry, purple_carrot, ancient_tea, miso, soy_sauce, anko, noodle_dough, umeboshi, dashi, tako, takoyaki, oden, gyoza, okonomiyaki, tempura, kakigori, plank, nail, rope, land_deed, axe, saw, pickaxe, udon, tsukimi_udon, kitsune_udon, houtou, iburigakko, kunsei_tamago, smoked_ayu, smoked_carp, inari, ayu_zushi, tai_nigiri, norimaki, fish_trap, tamagoyaki, yaki_onigiri, grilled_ayu, carp_kabayaki, tai_shioyaki, cow_feed, onigiri, clam_soup, ayu, carp, tai, shijimi, nori, persimmon, mikan, ume, yusura, kuwa, wood, bamboo, stone, sapling, fertilizer, rice, daikon, cabbage, soybeans, tea_leaves, azuki, wheat, sweet_potato, sesame, kabocha,
                                  strawberry, mochi, dango, green_tea, matcha, tofu, senbei, hojicha, imo_yokan,
                                  aburaage, taiyaki, sesame_tea, ichigo_daifuku, egg, milk, purin, matcha_latte,

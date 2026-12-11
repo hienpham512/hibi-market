@@ -2079,6 +2079,9 @@ msgstr "Signore del mercato"
 msgid "Lost items"
 msgstr "Oggetti smarriti"
 
+msgid "Lost: %s"
+msgstr "Oggetto smarrito: %s"
+
 msgid "Lotus"
 msgstr "Loto"
 

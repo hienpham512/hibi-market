@@ -462,11 +462,10 @@ func _resident_at(p: PlaceBase, point: Vector3) -> String:
 	var market := p as MarketBase
 	if market == null or point == Vector3.INF:
 		return ""
+	var nodes: Dictionary = {}
 	for who: Variant in game.requests:
-		var c := market.present_ids.get(StringName(who)) as Node3D
-		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.6:
-			return String(who)
-	return ""
+		nodes[who] = market.present_ids.get(StringName(who))
+	return _id_under(nodes)
 
 
 func _profile(who: String) -> CustomerProfile:
@@ -647,6 +646,7 @@ var _mouse: Vector2 = Vector2(-1, -1)
 ## What the mouse is over that a click would act on (a resident with a wish, the merchant boat, a field, a building),
 ## or null.
 func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
+	_pick_screen = at
 	if build.active or (builder != null and builder.active) or at.x < 0.0 or get_viewport().gui_get_hovered_control() != null:
 		return null
 	var point: Vector3 = p.ground_point(at)
@@ -662,8 +662,28 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	if not npc.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(npc)) as Node3D
 	var boat: Node3D = _merchant_boat()
-	if boat != null and boat.visible and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
+	if boat != null and boat.visible and _body_hit(boat) < INF:
 		return boat
+	if p is MarketBase and held.is_empty():
+		var lost: String = _lost_under(at)
+		if not lost.is_empty():
+			return _lost_nodes[lost] as Node3D
+		var fisher: String = _fisher_at(p as MarketBase, point)
+		if not fisher.is_empty():
+			return _fishers[fisher] as Node3D
+		var ship: String = _ship_at(point)
+		if not ship.is_empty():
+			return _ship_nodes[ship] as Node3D
+	if p is FarmBase and (p as FarmBase).life != null and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
+		for nodes: Dictionary in [_pet_nodes(p as FarmBase), _animal_nodes(p as FarmBase)]:
+			var who: String = _id_under(nodes)
+			if not who.is_empty():
+				return nodes[who] as Node3D
+		if held.is_empty():
+			var trees: Dictionary = _tree_nodes(p)
+			var tree: String = _id_under(trees)
+			if not tree.is_empty():
+				return trees[tree] as Node3D
 	if held.is_empty():
 		var board: Array = _board_under(p, at)
 		if not board.is_empty():
@@ -791,6 +811,8 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 		_hover_material = ShaderMaterial.new()
 		_hover_material.shader = HOVER_GLOW  # (D214: only a little brighter, colours and shadows kept; no outline)
 	var rest: Material = null
+	for sp: Node in node.find_children("Pic", "Sprite3D", false, false):  # (a lost thing's picture: brighter)
+		(sp as Sprite3D).modulate = Color(1.3, 1.3, 1.2) if on else Color.WHITE
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 		if _glows(m as MeshInstance3D, node):
 			(m as MeshInstance3D).material_overlay = _hover_material if on else rest
@@ -865,6 +887,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var p: PlaceBase = place()
 	if p == null:
 		return
+	_pick_screen = mb.position
 	var point: Vector3 = p.ground_point(mb.position)
 	if build.active:
 		build.click(point)
@@ -879,7 +902,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_request(p, asker)
 		return
 	if p is MarketBase and point != Vector3.INF:  # (D258: a lost belonging glowing on the ground, a fisherman)
-		var lost: String = _lost_at(point)
+		var lost: String = _lost_under(mb.position)
 		if not lost.is_empty():
 			_pick_lost(p as MarketBase, lost)
 			return
@@ -896,7 +919,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_npc_card(npc)
 		return
 	var boat: Node3D = _merchant_boat()
-	if boat != null and boat.visible and point != Vector3.INF and Vector2(point.x - boat.position.x, point.z - boat.position.z).length() < 5.0:
+	if boat != null and boat.visible and _body_hit(boat) < INF:
 		open_orders()
 		return
 	var market_here := p as MarketBase
@@ -912,19 +935,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_land_board(farm_here, String(board_hit[1]) == "paddy")
 		return
 	if farm_here != null and farm_here.life != null and point != Vector3.INF and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
-		var pet_id: String = farm_here.life.pet_at(point)
+		var pet_id: String = _id_under(_pet_nodes(farm_here))  # (by the animal itself, not the ground round it)
 		if not pet_id.is_empty():
 			hud.bubble.close()
 			_pet(farm_here, pet_id)
 			return
-		var a: Array = farm_here.life.animal_at(point)
-		if not a.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
+		var a_key: String = _id_under(_animal_nodes(farm_here))
+		if not a_key.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
 			hud.bubble.close()
-			click_animal(p, String(a[0]), int(a[1]))
+			click_animal(p, a_key.get_slice(":", 0), int(a_key.get_slice(":", 1)))
 			return
 	var hit: Dictionary = _object_under(p, mb.position)  # (D209: what the mouse is on, as the hover shows it)
 	if p is FarmBase and point != Vector3.INF:  # (trees on free ground, D129: tap one; plant a sapling in hand on grass)
-		var tree_key: String = free_tree_at(point)
+		var tree_key: String = _id_under(_tree_nodes(p))
 		if not tree_key.is_empty():
 			open_free_tree(p, tree_key)
 			return
@@ -3428,11 +3451,10 @@ func _offer_at(p: PlaceBase, point: Vector3) -> String:
 	var market := p as MarketBase
 	if market == null or point == Vector3.INF:
 		return ""
+	var nodes: Dictionary = {}
 	for who: Variant in game.offers:
-		var c := market.present_ids.get(StringName(who)) as Node3D
-		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.6:
-			return String(who)
-	return ""
+		nodes[who] = market.present_ids.get(StringName(who))
+	return _id_under(nodes)
 
 
 func _who_name(who: String) -> String:
@@ -5498,7 +5520,11 @@ func overnight_shot(name: String) -> void:
 				game.lost_items.append({"id": "lost_shot", "owner": "c01_hana", "item": "fan", "x": at.x, "z": at.z, "at": game.now(), "carried": false})
 				_show_lost(m)
 				m.camera.target_zoom = 0.15
-				open_pharmacy())
+				get_tree().create_timer(1.0).timeout.connect(func() -> void:  # (the mouse on its picture: it lights up)
+					var pic := (_lost_nodes["lost_shot"] as Node3D).get_node("Pic") as Sprite3D
+					_mouse = m.camera.get_viewport().get_camera_3d().unproject_position(pic.global_position)
+					print("SHOT lost under mouse: ", _lost_under(_mouse)))
+				)
 		"ships":
 			places.switch_to(&"market")
 			game.waters_open = ["river", "lake", "sea"]
@@ -5524,6 +5550,22 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"level_card":
+			places.switch_to(&"market")
+			_level_card(game.level)
+		"bubble":
+			places.switch_to(&"farm")
+			var fb := places.places.get(&"farm") as PlaceBase
+			for i: int in 60:
+				if fb != null and fb.layout != null and not fb.piece_nodes.is_empty():
+					break
+				await get_tree().process_frame
+				fb = places.places.get(&"farm") as PlaceBase
+			for i: int in fb.layout.pieces.size():
+				if fb.layout.pieces[i].kind == PlacePiece.Kind.FIELD and fb.piece_nodes[i] != null and game.fields.has(field_key(i)):
+					fb.camera.target_position = fb.piece_nodes[i].position
+					open_field(fb, i, fb.layout.pieces[i])
+					break
 		"achievements":
 			game.lifetime["harvest"] = 30
 			game.achievements.append_array(["first_harvest", "harvest_25", "first_order"])
@@ -5947,17 +5989,11 @@ func _npc_at(p: PlaceBase, point: Vector3) -> String:
 	var market := p as MarketBase
 	if market == null or point == Vector3.INF:
 		return ""
-	var best: String = ""
-	var best_d: float = 1.1
+	var nodes: Dictionary = {}
 	for who: Variant in market.present_ids:
-		var c := market.present_ids[who] as Node3D
-		if c == null or not is_instance_valid(c) or not c.visible:
-			continue
-		var d: float = Vector2(c.position.x - point.x, c.position.z - point.z).length()
-		if d < best_d and _profile(String(who)) != null:
-			best_d = d
-			best = String(who)
-	return best
+		if _profile(String(who)) != null:
+			nodes[who] = market.present_ids[who]
+	return _id_under(nodes)
 
 
 ## Someone's card (D256, the owner: "tapping any NPC shows a story line, not only orders"): portrait, name, who they
@@ -6160,15 +6196,17 @@ func _show_lost(market: MarketBase) -> void:
 			market.add_child(node)
 			var e: Dictionary = lying[id]
 			node.position = Vector3(float(e.x), market.walk_height(float(e.x), float(e.z)), float(e.z))
-			var pic := Sprite3D.new()
-			pic.texture = Icons.line_texture("bundle")
+			var pic := Sprite3D.new()  # (11 Dec: the thing's own full art, not a line icon)
+			pic.name = "Pic"
+			pic.texture = Icons.best("lost_" + String(e.item))
 			pic.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			pic.pixel_size = 0.006
-			pic.modulate = Color(1.0, 0.86, 0.5)
+			pic.pixel_size = 0.0034
 			pic.position.y = 0.6
+			node.set_meta(&"tooltip", tr("Lost: %s") % tr(String(TownServices.BELONGINGS.get(String(e.item), "Letter"))))
 			pic.render_priority = 2
 			node.add_child(pic)
 			var glow := Sprite3D.new()
+			glow.name = "Glow"
 			glow.texture = SpiritEffects.soft_disc()
 			glow.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			glow.pixel_size = 0.012
@@ -6181,10 +6219,20 @@ func _show_lost(market: MarketBase) -> void:
 			_lost_nodes[id] = node
 
 
-func _lost_at(point: Vector3) -> String:
+## The lost thing whose picture is under the mouse (the owner, 11 Dec: "hover and click by the art object, not the
+## footprint"), "" for none.
+func _lost_under(at: Vector2) -> String:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or at.x < 0.0:
+		return ""
 	for id: Variant in _lost_nodes:
 		var n := _lost_nodes[id] as Node3D
-		if n != null and is_instance_valid(n) and Vector2(n.position.x - point.x, n.position.z - point.z).length() < 1.3:
+		var pic := n.get_node_or_null("Pic") as Sprite3D if n != null and is_instance_valid(n) else null
+		if pic == null or cam.is_position_behind(pic.global_position):
+			continue
+		var centre: Vector2 = cam.unproject_position(pic.global_position)
+		var edge: Vector2 = cam.unproject_position(pic.global_position + cam.global_basis.x * 0.44)
+		if at.distance_to(centre) <= maxf(centre.distance_to(edge), 14.0):
 			return String(id)
 	return ""
 
@@ -6195,7 +6243,7 @@ func _pick_lost(market: MarketBase, id: String) -> void:
 		return
 	_sound(&"pop")
 	var e: Dictionary = r.data.entry
-	market.float_pop(Vector3(float(e.x), 1.0, float(e.z)), "bundle")
+	market.float_pop(Vector3(float(e.x), 1.0, float(e.z)), "lost_" + String(e.item))
 	hud.toast(tr("You picked up %s's %s. Return it at the guard post.") % [_who_name(String(e.owner)),
 		tr(String(TownServices.BELONGINGS.get(String(e.item), "Letter"))).to_lower()])
 
@@ -6278,11 +6326,7 @@ func _show_fishers(market: MarketBase) -> void:
 
 
 func _fisher_at(market: MarketBase, point: Vector3) -> String:
-	for id: Variant in _fishers:
-		var c := _fishers[id] as Node3D
-		if c != null and is_instance_valid(c) and c.visible and Vector2(c.position.x - point.x, c.position.z - point.z).length() < 1.2:
-			return String(id)
-	return ""
+	return _id_under(_fishers)
 
 
 func open_fisherman(market: MarketBase, who: String) -> void:
@@ -6392,11 +6436,7 @@ func _berth(market: MarketBase, ship: String) -> Vector3:
 
 
 func _ship_at(point: Vector3) -> String:
-	for ship: Variant in _ship_nodes:
-		var n := _ship_nodes[ship] as Node3D
-		if n != null and is_instance_valid(n) and n.visible and Vector2(n.position.x - point.x, n.position.z - point.z).length() < 6.0:
-			return String(ship)
-	return ""
+	return _id_under(_ship_nodes)
 
 
 func open_ship(ship: String) -> void:
@@ -6519,3 +6559,74 @@ func _news_tab(w: CatalogWindow) -> void:
 			w.note(tr(String(SHIP_NAMES[ship])) + ": " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left)))))
 	else:
 		w.note(tr("When the sea opens, ships will call at the port."))
+
+
+# --- picking by the art itself (the owner, 11 Dec: "everything should be hovered and clicked by its art object, not
+# its footprint") ---------------------------------------------------------------------------------------------------
+var _pick_screen: Vector2 = Vector2(-1, -1)  # (where the mouse is for this hover or click)
+
+
+## How far along the mouse's ray it meets the node's own visible body (its meshes' boxes; flat ground shades, shadow
+## discs and soft glows don't count), INF if it misses.
+func _body_hit(node: Node3D) -> float:
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null or node == null or not is_instance_valid(node) or not node.is_visible_in_tree() or _pick_screen.x < 0.0:
+		return INF
+	var from: Vector3 = cam.project_ray_origin(_pick_screen)
+	var dir: Vector3 = cam.project_ray_normal(_pick_screen)
+	var best: float = INF
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh == null or not mi.is_visible_in_tree() or mi.name == "Contact" or mi.name == "Glow":
+			continue
+		var local: AABB = mi.get_aabb()
+		if local.size.y < 0.06 or mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and local.size.y < 0.2:
+			continue  # (a flat shade or disc on the ground)
+		var box: AABB = mi.global_transform * local
+		var hit: Variant = box.intersects_ray(from, dir)
+		if hit != null:
+			best = minf(best, from.distance_to(hit as Vector3))
+	return best
+
+
+## The id whose node the mouse is on, nearest first; "" for none. `nodes`: id -> Node3D.
+func _id_under(nodes: Dictionary) -> String:
+	var best: String = ""
+	var best_d: float = INF
+	for id: Variant in nodes:
+		var d: float = _body_hit(nodes[id] as Node3D)
+		if d < best_d:
+			best_d = d
+			best = String(id)
+	return best
+
+
+func _pet_nodes(f: FarmBase) -> Dictionary:
+	var out: Dictionary = {}
+	for c: Variant in f.life.rounds:
+		var ch := c as Node3D
+		if ch != null and is_instance_valid(ch) and MarketRules.PETS.has(String(ch.name)):
+			out[String(ch.name)] = ch
+	return out
+
+
+func _animal_nodes(f: FarmBase) -> Dictionary:
+	var out: Dictionary = {}
+	for id: String in f.life._penned:
+		var group: Array = f.life._penned[id]
+		for i: int in group.size():
+			out["%s:%d" % [id, i]] = group[i]
+	return out
+
+
+func _tree_nodes(p: PlaceBase) -> Dictionary:
+	var out: Dictionary = {}
+	var box: Node3D = p.get_node_or_null("FreeTrees") as Node3D
+	if box == null:
+		return out
+	for key: String in game.orchard:
+		if key.begins_with("tree:"):
+			var n := box.get_node_or_null(key.replace(":", "_").replace("-", "m")) as Node3D
+			if n != null:
+				out[key] = n
+	return out

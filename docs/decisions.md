@@ -3799,3 +3799,15 @@ to the situation".
   refreshes; a bubble stays and refreshes, closing only when nothing more can be done there; a pop-up closes after an
   action only when the action takes the player elsewhere (a seed or tool put in hand to use on the farm, a store
   opened, the farmhouse entered).
+
+## D266 — Lost things in full art; everything picked by its own body (11 Dec 2026)
+The owner: "the lost and found items on the ground should be full icons, not outline icons; everything should be
+hovered and clicked by its art object, not its footprint".
+- **Eight belongings in full art** (`tools/blender/item_icons.py`: lost_fan, lost_comb, lost_pouch, lost_charm,
+  lost_letter, lost_pipe, lost_bell, lost_scarf → `assets/ui/art/items/lost_*.png`): the thing itself glows where it
+  fell, its tooltip says "Lost: <thing>", and it lights up under the mouse.
+- **Picked by the body:** `GamePlay._body_hit` (the mouse's ray against the node's own meshes' boxes; flat ground
+  shades, shadow discs and glows don't count) now finds customers with an offer or a wish, every townsperson, the
+  fishermen, the ships, the merchant boat, the farm's pets and penned animals, and trees on free ground; lost things
+  by their picture on screen; sale boards by their model (D262). Buildings, fields and pieces were already (D209).
+  Sweeping with feed or a tool in hand still passes over the ground (that is a sweep, not a pick).

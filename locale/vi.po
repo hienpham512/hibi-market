@@ -2079,6 +2079,9 @@ msgstr "Chủ nhân khu chợ"
 msgid "Lost items"
 msgstr "Đồ thất lạc"
 
+msgid "Lost: %s"
+msgstr "Đồ thất lạc: %s"
+
 msgid "Lotus"
 msgstr "Hoa sen"
 
