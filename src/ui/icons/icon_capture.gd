@@ -64,29 +64,44 @@ func _ready() -> void:
 func _run() -> void:
 	var folder: String = ProjectSettings.globalize_path(OUT)
 	var only: PackedStringArray = []  # (--only=a,b: just those pictures)
+	var models: String = ""  # (D299, the icon redraw's test: --models=res://folder renders those, in the world's look)
+	var extra: Array = []  # (--extra=name=res://path.glb,...: world models as icons too)
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--icon-out="):
 			folder = arg.trim_prefix("--icon-out=")
 		elif arg.begins_with("--only="):
 			only = arg.trim_prefix("--only=").split(",", false)
+		elif arg.begins_with("--models="):
+			models = arg.trim_prefix("--models=")
+		elif arg.begins_with("--extra="):
+			for pair: String in arg.trim_prefix("--extra=").split(",", false):
+				var kv: PackedStringArray = pair.split("=", false, 1)
+				if kv.size() == 2:
+					extra.append([kv[1], kv[0]])
 	DirAccess.make_dir_recursive_absolute(folder)
 	_lighting.apply_now()
 	_sun_energy = _sun.light_energy
 	var jobs: Array = []  # [model path, picture name]
-	for file: String in ResourceLoader.list_directory(SOURCE):
+	if not models.is_empty():
+		for file: String in ResourceLoader.list_directory(models):
+			if file.ends_with(".glb"):
+				jobs.append([models.path_join(file), file.get_basename()])
+		jobs.append_array(extra)
+	for file: String in (ResourceLoader.list_directory(SOURCE) if models.is_empty() else PackedStringArray()):
 		if file.ends_with(".glb"):
 			jobs.append([SOURCE.path_join(file), file.get_basename()])
-	var catalog := load(CATALOG) as DecorCatalog
+	var catalog := load(CATALOG) as DecorCatalog if models.is_empty() else null
 	if catalog != null:
 		for e: Dictionary in catalog.entries:
 			var path: String = String(e.get("model", "")) if String(e.kind) == "decor" else String((e.get("levels", [""]) as Array)[0])
 			if not path.is_empty() and ResourceLoader.exists(path):
 				jobs.append([path, "catalog_" + String(e.id)])
-	for file: String in ResourceLoader.list_directory("res://data/town"):  # (the build bubble's pictures: town_<id>)
+	for file: String in (ResourceLoader.list_directory("res://data/town") if models.is_empty() else PackedStringArray()):  # (town_<id>)
 		var t := load("res://data/town".path_join(file)) as TownBuildingData
 		if t != null and not t.levels.is_empty() and ResourceLoader.exists(t.levels[0]):
 			jobs.append([t.levels[0], "town_" + String(t.id)])
-	jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
+	if models.is_empty():
+		jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
 	for job: Array in jobs:
 		if not only.is_empty() and not only.has(String(job[1])):
 			continue
@@ -97,7 +112,7 @@ func _run() -> void:
 			continue
 		var model: Node3D = scene.instantiate()
 		_viewport.add_child(model)
-		var goods: bool = String(job[0]).begins_with(SOURCE)
+		var goods: bool = String(job[0]).get_base_dir() == SOURCE  # (only the goods' own folder: not a test folder beside it)
 		if goods:  # (D145, the owner's goods reference: smooth glossy toy-like food, a warm key and a cool fill)
 			_glossy(model)
 		else:

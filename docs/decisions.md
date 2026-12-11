@@ -4166,3 +4166,11 @@ goes under them.
   water (a koi pond's water is its model's: not lit this way). Honest result: on a bridge the deck hides most of it and
   the water already shows the bridge's warm light, so it reads only faintly (pictures `water_light` / `water_light_off`).
   Still not done: "path" as a surface (a decoration on a path would cut the walking network).
+
+## D299 — Item 29's test sheet: 8 icons made the world's way, for the owner's yes (11 Dec 2026)
+Rice, daikon, dango, ayu, wood, fertilizer and a mon coin rebuilt with the world's realistic kits
+(`tools/blender/item_icons_real.py`: crop_plants' painted leaves and stems, real_props' bark, end grain and rope; real
+proportions, no toy smoothing) into `assets/models/items_test/`, and the storehouse as the world's own kura, rendered
+with the world's materials instead of the glossy goods look (`icon_capture.gd --models= --extra=`; the goods check now
+matches only the goods' own folder). The game's icons are unchanged until the owner chooses. Sheet (local):
+`docs/screenshots/icon_test/_sheet.png`, the current icons above, the test below.
