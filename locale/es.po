@@ -3627,7 +3627,7 @@ msgstr "La cosecha va a tu almacén."
 msgid "The homes are full: build another home."
 msgstr "Las casas están llenas: construye otra."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado: Okane-san te espera."
 
 msgid "The lake"

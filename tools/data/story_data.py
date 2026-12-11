@@ -21,7 +21,7 @@ CHAPTERS = [
         ("c1_plant", "Plant 3 crops at the farm", "plant", 3, 20, 0, 5, False),
         ("c1_harvest", "Harvest 3 fields", "harvest", 3, 20, 0, 5, False),
         ("c1_mochi", "Make mochi at the sweets kitchen", "make_mochi", 1, 40, 0, 10, False),
-    ], ["f05_tama|The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."]),
+    ], ["f05_tama|The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."]),
     ("The first stall", [
         "s01_okane|Oh! You're the new farmer? I've kept my vegetable store open all these years.",
         "s01_okane|Bring your goods and I'll sell them to whoever still comes. My shelves fill from your storehouse.",

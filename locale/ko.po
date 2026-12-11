@@ -3627,8 +3627,8 @@ msgstr "수확물은 창고로 가요."
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "부엌에서 다시 떡 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다리고 있어요."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
 
 msgid "The lake"
 msgstr "호수"

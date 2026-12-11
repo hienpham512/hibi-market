@@ -3627,8 +3627,8 @@ msgstr "Thu hoạch sẽ vào kho."
 msgid "The homes are full: build another home."
 msgstr "Nhà đã đầy: hãy xây thêm nhà."
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "Bếp lại thơm mùi bánh mochi rồi! Mang ra chợ đi: cô Okane đang đợi đấy."
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
 
 msgid "The lake"
 msgstr "Hồ"

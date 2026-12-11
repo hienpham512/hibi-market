@@ -3627,8 +3627,8 @@ msgstr "收获会放进仓库。"
 msgid "The homes are full: build another home."
 msgstr "房子住满了：再建一座吧。"
 
-msgid "The kitchen smells of mochi again! Take it to the market (市): Okane-san is waiting."
-msgstr "厨房里又飘出年糕的香味了！拿去集市吧，阿金小姐在等着呢。"
+msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
+msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
 
 msgid "The lake"
 msgstr "湖"
