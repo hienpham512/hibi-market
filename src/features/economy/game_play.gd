@@ -148,6 +148,9 @@ func _on_happened(kind: StringName, amount: int) -> void:
 
 
 ## The current chapter's goals on the HUD (claimable ones with their button); when all are claimed, the chapter ends.
+var _auto_claiming: Dictionary = {}  # goal id -> true while its automatic claim is under way (polish-02 #9)
+
+
 func _show_goals() -> void:
 	var shown: Array = []
 	var open: int = 0
@@ -156,6 +159,11 @@ func _show_goals() -> void:
 			continue
 		open += 1
 		var have: int = mini(game.goal_have(g), g.target)
+		if not game.goals_seen.has(String(g.id)):  # (polish-02 #9, #13: met already when it first shows: claimed at once)
+			game.goals_seen.append(String(g.id))
+			if have >= g.target and not _auto_claiming.has(String(g.id)) and not game.tutorial_active:
+				_auto_claiming[String(g.id)] = true
+				_claim(g)
 		var at: int = shown.size()
 		shown.append({"icon": goal_icon(g), "text": tr(g.text), "have": have, "target": g.target, "done": have >= g.target,
 			"claim": func() -> void: _claim(g), "guide": func() -> void: open_goal_guide(at)})

@@ -18,3 +18,19 @@ func test_goals_count_what_was_done_before() -> void:
 	assert_eq(g.goal_have(tea), 1, "so does the tea house")
 	assert_true(g.goal_have(welcome) >= 2, "residents who moved in earlier count")
 	assert_true(tr(home.text).contains("first"), "the text says it is the first one")
+
+
+func test_a_coop_standing_already_counts() -> void:  # (polish-02 #9: "Build your first chicken coop" when one exists)
+	var g := GameState.new()
+	g.saving = false
+	g.load_data()
+	var goal: GoalData = null
+	for f: String in ResourceLoader.list_directory("res://data/goals"):
+		var gd := load("res://data/goals".path_join(f)) as GoalData
+		if gd != null and gd.kind == &"build_chicken_coop":
+			goal = gd
+	assert_true(goal != null, "the coop goal")
+	assert_eq(g.goal_have(goal), 0, "no coop: not met")
+	g.farm_built["chicken_coop"] = true  # (built before the goal came up, never recorded)
+	assert_true(g.goal_have(goal) >= goal.target, "a coop standing: met")
+	g.free()

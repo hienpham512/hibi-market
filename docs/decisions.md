@@ -4287,3 +4287,13 @@ The causes: the market hid its grass by whole 2 m grid cells (a well cleared 2 �
 each mesh's whole bounds (after the meshes are merged, a roof's eaves and a crown count). Now both hide grass only
 where a thing touches the ground (its contact footprint, `Overlap.footprint`, polish-01 / D296) plus 6 cm; ground
 tiles (paths, paving) still clear their cell. Pictures `grass_base` (a stall at the market), `grass_farm` (the well).
+
+## D311 — Polish-02 #9, #13: tasks and chapter steps already done are rewarded at once (11 Dec 2026)
+- "Build" goals also count what stands now (`GameState.built_now`: a farm building like the chicken coop, a town
+  building type, or a family: shop, home, attraction), not only what was recorded since (a coop built before the
+  goal, or before the records, counted 0: "Build your first chicken coop" with one standing).
+- A goal met already when it first shows (a new one, or every open one when a game is loaded: `goals_seen`) is claimed
+  straight away, with the reward card at once (#44). Not during the tutorial.
+- #13: a chapter finishes by itself once all its goals are claimed (as before), so a chapter whose steps are already
+  done is rewarded straight away too.
+- Test: no coop → not met; a coop standing (never recorded) → met.

@@ -45,6 +45,7 @@ var guides_seen: Array = []
 var stall_seats: Dictionary = {}
 var land_v2: bool = true
 var order_season: String = ""
+var goals_seen: Array = []
 var field_bought: Array = []
 var paddy_bought: Array = []
 var land_v3: bool = true
@@ -292,9 +293,36 @@ func goal_have(g: GoalData) -> int:
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
 	if String(g.kind).begins_with("build_") or g.kind == &"resident":
 		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
+	if String(g.kind).begins_with("build_"):  # (polish-02 #9: and what stands now, however it got there)
+		have = maxi(have, built_now(String(g.kind).trim_prefix("build_")))
 	if g.kind == &"resident":
 		have = maxi(have, residents.size())
 	return have
+
+
+## Polish-02 #9: how many of a kind stand now: a farm building (chicken_coop, cow_barn…), a town building type
+## (sweets_store…), or a family of them (shop, home, attraction).
+func built_now(what: String) -> int:
+	if farm_built.has(what):
+		return 1
+	var n: int = 0
+	var types: Array = []
+	for v: Variant in lots.values():
+		types.append(String(v))
+	for p: Variant in market_pieces:
+		if bool((p as Dictionary).get("bp", false)):
+			continue
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if d != null and d.town != &"":
+			types.append(String(d.town))
+	for t: String in types:
+		if t == what:
+			n += 1
+			continue
+		var td: TownBuildingData = town_types.get(StringName(t)) as TownBuildingData
+		if td != null and ["shop", "home", "attraction"][td.kind] == what:
+			n += 1
+	return n
 
 
 func place_edits(place: StringName) -> Dictionary:
@@ -417,6 +445,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
+	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)
 	"field_bought": [],     # field plot ordinals bought (polish-02 #14, D306)
 	"paddy_bought": [],     # paddy ordinals bought (polish-02 #14, D306)
 	"land_v3": true,        # plots and paddies kept by which (polish-02 #14)
