@@ -18,7 +18,7 @@ func _initialize() -> void:
 			out = a.substr(6)
 		elif a.begins_with("--only="):
 			only = a.substr(7).split(",")
-	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "tree_hover", "paddies", "town", "farm_store", "confirm", "info", "staff", "pen", "sits_on", "build_farm", "forest", "forest_finds", "tool_shop", "tool_shop_farm", "fishermen", "foot_farm", "quarters", "hug", "grass_base", "grass_farm", "markers", "hud_menus", "helper_work", "helper_card", "weather_tips", "decor_info", "today_tasks", "orders_tabs", "land_sale", "home_people", "water_light", "water_light_off", "guide", "workshop", "sale_bar",
+	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "tree_hover", "paddies", "town", "farm_store", "confirm", "info", "staff", "pen", "sits_on", "build_farm", "forest", "forest_finds", "river", "river_b", "tool_shop", "tool_shop_farm", "fishermen", "foot_farm", "quarters", "hug", "grass_base", "grass_farm", "markers", "hud_menus", "helper_work", "helper_card", "weather_tips", "decor_info", "today_tasks", "orders_tabs", "land_sale", "home_people", "water_light", "water_light_off", "guide", "workshop", "sale_bar",
 		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse", "farmhouse_back",
 		"achievements", "news"]
 	if not only.is_empty():
@@ -49,7 +49,7 @@ func _process(_delta: float) -> bool:
 		print("SHOTS done")
 		return true
 	_setup(shots[idx])
-	wait = 420 if shots[idx] == "forest_finds" else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
+	wait = 420 if shots[idx] in ["forest_finds", "river", "river_b"] else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
 	return false
 
 

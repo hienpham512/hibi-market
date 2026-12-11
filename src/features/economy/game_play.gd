@@ -6753,6 +6753,14 @@ func overnight_shot(name: String) -> void:
 					fp.set_hour(10.5)
 				fp.camera.target_position = Vector3(0.0, 0, 2.0)
 				fp.camera.target_zoom = 0.62)
+		"river", "river_b":  # (polish-02 #37: the canal's natural banks)
+			places.switch_to(&"market")
+			await get_tree().create_timer(1.5).timeout
+			var rm := places.places[&"market"] as MarketBase
+			if rm.has_method("set_hour"):
+				rm.set_hour(11.0)
+			rm.camera.target_position = Vector3(40.0, 0, -22.0) if name == "river" else Vector3(-12.0, 0, -64.0)
+			rm.camera.target_zoom = 0.28
 		"forest_finds":  # (polish-02 #31: an old tree with its animal shown over it, close)
 			game.guides_seen.append("forest")
 			places.switch_to(&"forest")

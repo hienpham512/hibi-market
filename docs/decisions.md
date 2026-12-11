@@ -4540,3 +4540,11 @@ The owner: "when I said put the cards together on the screen it means put them i
 card (Town level | coins, kokorozuke, atmosphere) and top right one card (day | time, weather, °C | today's special |
 customers in town | the bell); each part is a section of its card with a faint line before it (`GameHud._as_section`),
 no card of its own. Pictures `hud_market`, `hud_farm`.
+
+## D335 — The top cards smaller, wrapping, never overlapping (11 Dec 2026)
+The owner: "when the cards are together, make them smaller, they can wrap; don't make the cards overlay each other".
+Both top cards sit in one wrapping row (`TopRow`, an HFlowContainer across the top): the level-and-money card left, the
+day-and-time card pushed right by a spacer; when the screen is too narrow for both, the right card drops to a second
+line on the right instead of covering the left one. Smaller contents: icons 26 → 22 px, counters 13 → 12, the clock
+12 → 11, the level star 34 → 28, the bell 40 → 34, the day ring 30 → 24, tighter spacing. Pictures at 1600×900 and
+1024×700 (docs/screenshots/hud_top_*.jpg).

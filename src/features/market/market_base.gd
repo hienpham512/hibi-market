@@ -91,8 +91,14 @@ func _river_rect() -> Rect2:
 	return Rect2(-30.0, RIVER_NEAR_Z, 60.0, RIVER_FAR_Z - RIVER_NEAR_Z)
 
 
+## Polish-02 #37 (the owner: "keep the fence only where it makes sense"): the stone quay with its railing only by the
+## steps down to the water in front of the river street; the rest of the canal has natural banks (RiverBanks).
 func _embankment_xs() -> Array[float]:
-	return [-24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0]
+	return [-8.0, 0.0, 8.0]
+
+
+func _bank_clear() -> Array[Rect2]:
+	return [Rect2(-13.0, 3.0, 26.0, 6.0)]  # (the stone quay and its steps)
 
 
 func _grass_area() -> Rect2:

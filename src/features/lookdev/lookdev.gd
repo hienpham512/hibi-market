@@ -328,7 +328,8 @@ func _build_ground() -> void:
 func _build_river() -> void:
 	for x: float in _embankment_xs():
 		_place(EMBANKMENT_STEPS if is_zero_approx(x) else EMBANKMENT, Vector3(x, 0, RIVER_NEAR_Z), 0.0)
-		_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
+		if terrain == null:  # (polish-02 #37: on real land the far bank is the land itself, dressed by RiverBanks)
+			_place(FAR_BANK, Vector3(x, 0, RIVER_FAR_Z), PI)
 	for willow: Vector3 in WILLOWS:
 		_place(WILLOW, Vector3(willow.x, 0, willow.y), willow.z)
 	if terrain != null:  # (the terrain is the river's bed, its water is the world's water)
@@ -405,12 +406,25 @@ func _build_terrain(material: ShaderMaterial) -> void:
 		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		water.position = Vector3(r.get_center().x, WATER_LEVEL, r.get_center().y)
 		add_child(water)
+	if not terrain.rivers.is_empty():  # (polish-02 #37: natural banks: pebbles, stones, reeds, grass along the shore)
+		var banks := RiverBanks.new()
+		banks.name = "RiverBanks"
+		banks.terrain = terrain
+		banks.water_level = WATER_LEVEL
+		banks.keep_clear = _bank_clear()
+		add_child(banks)
+		banks.build()
 	if REAL_GRASS and ToonMaterials.soft_world:  # (D186: fish, lotus, weeds and ducks in the rivers and lakes)
 		var life := RiverLife.new()
 		life.name = "RiverLife"
 		life.terrain = terrain
 		life.water_level = WATER_LEVEL
 		add_child(life)
+
+
+## Where the river's banks are left bare (a stone quay, a waterfall's foot): world rects.
+func _bank_clear() -> Array[Rect2]:
+	return []
 
 
 ## Where the river's flowing water is (x, z rectangle); none for a place without the river street.

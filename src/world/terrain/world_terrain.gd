@@ -25,6 +25,10 @@ const SHORE: float = -1.0       # just under the water: the land at a lake's edg
 @export var rivers: Array[PackedVector2Array] = []
 @export var river_widths: PackedFloat32Array = PackedFloat32Array()
 @export var river_depth: float = -2.2
+## Polish-02 #37 (the owner: "natural winding shape, uneven width, irregular banks"): how far a river's banks wander in
+## and out (a share of its width) and how much its width grows and narrows along it.
+@export var river_bank_noise: float = 0.0
+@export var river_width_noise: float = 0.0
 @export var sea: Vector4 = Vector4.ZERO
 @export var sea_depth: float = -9.0
 @export var cliffs: Array[Vector4] = []
@@ -91,7 +95,11 @@ func height(x: float, z: float) -> float:
 			carve = minf(carve, lerpf(lerpf(0.2, SHORE, shelf), lake_depth, deep))
 	for i: int in rivers.size():
 		var w: float = river_widths[i] if i < river_widths.size() else 6.0
+		if river_width_noise > 0.0:
+			w *= 1.0 + river_width_noise * _noise_at(x * 0.045 + 50.0, z * 0.045 - 80.0)
 		var d: float = _distance_to_line(Vector2(x, z), rivers[i])
+		if river_bank_noise > 0.0 and d < w * 1.6:
+			d += river_bank_noise * w * _noise_at(x * 0.17 + 120.0, z * 0.17 + 40.0)
 		if d < w:
 			carve = minf(carve, lerpf(river_depth, 0.1, smoothstep(w * 0.45, w, d)))
 	if sea.z != 0.0 or sea.x != 0.0 or sea.y != 0.0:

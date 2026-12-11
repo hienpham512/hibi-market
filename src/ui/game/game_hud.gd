@@ -89,9 +89,21 @@ func _ready() -> void:
 	layer = 15
 	# --- top left: the level badge, the counters
 	# polish-02 #17 (the owner: "together" means one card): the level and the money share one card
+	# polish-02 (the owner: "make them smaller, they can wrap, never overlap"): both top cards in one wrapping row:
+	# the level-and-money card at its left, the day-and-time card pushed to its right; when the screen is too narrow
+	# for both, the right one drops to a second line instead of covering the other
+	var top_row := HFlowContainer.new()
+	top_row.name = "TopRow"
+	top_row.anchor_right = 1.0
+	top_row.offset_left = 14
+	top_row.offset_right = -14
+	top_row.offset_top = 10
+	top_row.add_theme_constant_override(&"h_separation", 10)
+	top_row.add_theme_constant_override(&"v_separation", 6)
+	top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(top_row)
 	var top_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 4, 2))
-	top_card.position = Vector2(14, 12)
-	add_child(top_card)
+	top_row.add_child(top_card)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override(&"separation", 0)
 	top_card.add_child(top)
@@ -106,7 +118,7 @@ func _ready() -> void:
 	lv.add_theme_constant_override(&"separation", 6)
 	badge.add_child(lv)
 	var star := Control.new()
-	star.custom_minimum_size = Vector2(34, 34)
+	star.custom_minimum_size = Vector2(28, 28)
 	lv.add_child(star)
 	var star_pic := TextureRect.new()
 	star_pic.texture = Icons.line_texture("star")
@@ -115,7 +127,7 @@ func _ready() -> void:
 	star_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	star_pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 	star.add_child(star_pic)
-	_level = UiStyle.title("", 14, Color("fffaf0"))
+	_level = UiStyle.title("", 12, Color("fffaf0"))
 	_level.add_theme_constant_override(&"outline_size", 6)
 	_level.add_theme_color_override(&"font_outline_color", Color(0.45, 0.25, 0.05))
 	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -129,7 +141,7 @@ func _ready() -> void:
 	lv.add_child(lv_col)
 	var lv_name: Label = UiStyle.label(tr("Town level"), 8, Color(UiPanel.TEXT, 0.8))
 	lv_col.add_child(lv_name)
-	_xp = _bar(84.0)
+	_xp = _bar(70.0)
 	lv_col.add_child(_xp)
 	# D247 (the owner: "fix the HUD buttons so they make sense and take less screen"): the counters and the clock in
 	# one compact strip top left; the bell, Hide UI and Settings top right; one small row of line icons at the bottom.
@@ -137,7 +149,7 @@ func _ready() -> void:
 	top.add_child(wallet)
 	top.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var counters := HBoxContainer.new()
-	counters.add_theme_constant_override(&"separation", 14)
+	counters.add_theme_constant_override(&"separation", 10)
 	wallet.add_child(counters)
 	_coins = _counter(counters, "coin", tr("Coins"))
 	_fox = _counter(counters, "kokorozuke", tr("Kokorozuke: tips customers leave you"))
@@ -146,23 +158,22 @@ func _ready() -> void:
 	var clock_col := VBoxContainer.new()  # (the clock, and under it the season and weather: D97)
 	clock_col.add_theme_constant_override(&"separation", 0)
 	clock_pill.add_child(clock_col)
-	var clock_row := Icons.amount("clock", "", 26.0)
+	var clock_row := Icons.amount("clock", "", 22.0)
 	clock_col.add_child(clock_row)
-	_weather = UiStyle.label("", 9, Color(UiPanel.TEXT, 0.75))
+	_weather = UiStyle.label("", 8, Color(UiPanel.TEXT, 0.75))
 	_weather.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_weather.visible = false
 	clock_col.add_child(_weather)
 	_clock = clock_row.get_child(clock_row.get_child_count() - 1) as Label
-	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
+	_clock.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
 	_clock.add_theme_color_override(&"font_color", UiPanel.TEXT)
 	# --- top right: the notification bell, Hide UI, Settings
 	var corner_card: UiPanel = UiPanel.make(&"tag", Vector4(4, 2, 6, 2))  # (polish-02 #19: one card, its parts inside)
-	corner_card.anchor_left = 1.0
-	corner_card.anchor_right = 1.0
-	corner_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	corner_card.offset_right = -14
-	corner_card.offset_top = 12
-	add_child(corner_card)
+	var push := Control.new()  # (takes the room between the cards: the right card stays right, on whichever line)
+	push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	push.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_row.add_child(push)
+	top_row.add_child(corner_card)
 	_corner = HBoxContainer.new()
 	_corner.add_theme_constant_override(&"separation", 0)
 	_corner.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -170,12 +181,12 @@ func _ready() -> void:
 	# polish-02 #19 (Hibi Town's way): time and day, today's special, weather and temperature, the customers in town
 	# now and the notifications together, top right
 	_corner.add_child(clock_pill)
-	_customers = Icons.amount("person", "0", 24.0, UiPanel.TEXT)
+	_customers = Icons.amount("person", "0", 20.0, UiPanel.TEXT)
 	var cust_pill: UiPanel = UiPanel.make(&"tag", Vector4(10, 7, 12, 7))
 	cust_pill.tooltip_text = tr("Customers in town now")
 	cust_pill.add_child(_customers)
 	_corner.add_child(cust_pill)
-	_bell = Icons.round_button("bell", tr("Notifications"), 40.0, &"default", "", "", false, true)
+	_bell = Icons.round_button("bell", tr("Notifications"), 34.0, &"default", "", "", false, true)
 	_bell.pressed.connect(func() -> void: bell_pressed.emit())
 	_corner.add_child(_bell)
 	_bell_badge = _dot("0")
@@ -378,9 +389,9 @@ func _ready() -> void:
 	sign_row.add_theme_constant_override(&"separation", 8)
 	sign_col.add_child(sign_row)
 	_market_ring = TimeRing.new()  # (the time left, a ring that empties: game-flow 3.2)
-	_market_ring.custom_minimum_size = Vector2(30, 30)
+	_market_ring.custom_minimum_size = Vector2(24, 24)
 	sign_row.add_child(_market_ring)
-	_market_text = UiStyle.label("", 11, UiPanel.TEXT)
+	_market_text = UiStyle.label("", 10, UiPanel.TEXT)
 	_market_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_market_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sign_row.add_child(_market_text)
@@ -420,13 +431,13 @@ func _bar(width: float) -> ProgressBar:
 
 
 func _counter(parent: Control, icon_id: String, tip: String) -> Label:
-	var row := Icons.amount(icon_id, "0", 26.0)
+	var row := Icons.amount(icon_id, "0", 22.0)
 	row.tooltip_text = tip
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	parent.add_child(row)
 	var l := row.get_child(row.get_child_count() - 1) as Label
-	l.add_theme_font_override(&"font", UiStyle.title("", 13).get_theme_font(&"font"))
-	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(13))
+	l.add_theme_font_override(&"font", UiStyle.title("", 12).get_theme_font(&"font"))
+	l.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
 	l.add_theme_color_override(&"font_color", UiPanel.TEXT)
 	l.custom_minimum_size = Vector2(34, 0)
 	return l
