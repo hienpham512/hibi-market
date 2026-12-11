@@ -113,7 +113,7 @@ farm without an avatar.
 | Fruit trees and berry bushes on the farm (first fruit, then regrow; moved in build mode, timer kept) | **Orchard terrace**: persimmon (柿), yuzu, ume plum, nashi pear, mikan, apple; same timers and rules |
 | Workbench (wood plank, stone tile, decorations) | **Carpenter's bench (大工台)**: planks, tiles, bamboo poles, rope, paper; decorations and building parts |
 | Gathering spots elsewhere in town (wood, stone, flowers, herbs) | **Gathering edge** on the farm: woodlot, bamboo grove, rock outcrop, wild herbs, mushroom logs (shiitake), stream clay; respawn timers |
-| Farmhouse with an interior | Thatched **farmhouse (古民家)** with an engawa veranda; exterior only for the MVP; interior later |
+| Farmhouse with an interior | Thatched **farmhouse (古民家)** with an engawa veranda; inside (D260, D352): 20 × 12 m, nine rooms (kitchen doma, living room with the irori, tea room, study, entrance, bedroom, bathroom, guest room, storeroom) and the engawa; five open at first, the rest in three "Make it bigger" steps like Hibi Town's house; no text inside; a lights switch |
 | Order board (orders from townsfolk) | Orders come from the **market** (regulars, merchant boat); the farm has none |
 | Build mode on a shared grid (farm_layout.json), paddocks as movable footprints, reachability check | Same: farm layout grid shared with the server; paddocks move with their fences; every building front must stay reachable |
 | Decorations (hundreds; scarecrow, well, wheelbarrow, hay bales, beehive, stone lantern, wind chimes...) | Japanese farm decorations (4.8) |

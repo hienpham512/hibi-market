@@ -189,3 +189,11 @@ colour varying inside every surface, and each piece its own unevenness. A smooth
   sea plants, sea fish, wakame racks, the sengoku-bune, the fisherman's rod, float, creel and net rack.
 - Thin sheets (petals, bracts) are solid (a solidify), never one flat face: one face disappears from behind.
 - Blender's +Y becomes Godot's −Z on export: a part modelled along +Y lies along −Z in the game.
+
+## Farmhouse furniture (polish-03 #29, D352)
+
+`tools/blender/furniture_real.py` builds every piece from real parts with the goods' painted surfaces (grain, glaze,
+paper fibre, metal; item_icons_real.py), at real size, ≤ 3.3 MB each (2–4 cm detail; many small flat parts left plain).
+Moving parts are separate nodes named `Anim*` with their pivots set (AnimSwing from the top, AnimWave from the shoulder,
+AnimSpin round the bowl's axis, AnimTail from the body, AnimFlicker in place); the game moves them. No model refers
+to an outside texture. Pictures: `furniture_<id>` by tools/capture_icons.sh.

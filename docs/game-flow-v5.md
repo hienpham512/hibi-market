@@ -86,6 +86,18 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
   sea, never the fresh-water pond.
 - The fishermen sit on the banks and really fish; each plot by the water the player owns can have one more (hired).
 
+## The farmhouse (polish-03 #29, D352)
+
+- Twice the old house (20 × 12 m and its engawa), nine rooms. A new house has the kitchen, living room, bedroom,
+  bathroom and engawa; **Make it bigger** (the bar, like Hibi Town's house) opens the entrance and the tea room
+  (2,000 coins, Town level 4), the study and the guest room (5,000, level 7), then the storeroom (10,000, level 10).
+  A room not open yet lies dark; furniture can't stand in it.
+- No text inside (no room names, no hint line, no first-time card): only the reason a piece can't stand somewhere.
+- 27 pieces, each with its own picture: 13 redrawn, 14 new. Five glow and light the room round them (andon, lantern
+  stand, candle stand, firefly cage, the kamado); six move (wind chime, goldfish, pendulum clock, beckoning cat,
+  the sleeping cat's tail, the fireflies). **Lights on / off** on the bar switches the room lamps and glowing pieces;
+  it is kept in the save.
+
 ## Build mode: one for the farm, the market and the farmhouse (polish-03 #4–11, D345)
 - Entering it, only the build bar is on screen. Bottom left: Place…. Bottom right: Undo, Redo, Discard, Done.
 - Place…: one section, Owned (the inventory, plus what the session's cart holds), and a Shop button. The shop's

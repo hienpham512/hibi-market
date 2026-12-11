@@ -14,14 +14,14 @@ signal closed
 const ORIGIN: Vector3 = Vector3(0, 300, 0)  # (built far above the farm, out of every view)
 ## The house's rooms on the floor (x, z, width, depth; metres from the house's middle). The engawa is outside the walls.
 const RECTS: Dictionary = HouseRules.RECTS  # (polish-02 #2: the rules check footprints against the same rooms)
-const WALLS: Rect2 = Rect2(-7.0, -5.0, 14.0, 8.0)  # (the outer walls: the engawa is in front of them)
+const WALLS: Rect2 = Rect2(-10.0, -7.0, 20.0, 12.0)  # (polish-03 #29: twice the house; the engawa is in front of it)
 const WALL_H: float = 2.4
 const PART_H: float = 0.75  # (the partitions between rooms: low, so every room shows)
 const DOMA_DROP: float = 0.22
-const CENTRE: Vector3 = Vector3(0, 0, -0.6)
+const CENTRE: Vector3 = Vector3(0, 0, -0.8)
 const PITCH: float = 54.0
 const ZOOM_MIN: float = 9.0
-const ZOOM_MAX: float = 24.0
+const ZOOM_MAX: float = 34.0
 
 const DETAIL: String = "res://assets/textures/detail/"
 
@@ -48,7 +48,7 @@ var _outer: Array = []         # [node, outward normal (x, z)] the outer walls, 
 var _mats: Dictionary = {}
 var _yaw: float = 35.0
 var _yaw_to: float = 35.0
-var _dist: float = 17.0
+var _dist: float = 24.0
 var _press: Vector2 = Vector2.INF
 var _dragging: bool = false
 var _hint: Label
@@ -136,63 +136,139 @@ func _build_house() -> void:
 	_irori()
 	_partitions(wood_dark, wood)
 	_outer_walls(wood_dark)
-	_room_names()
 	MeshMerge.merge(_static)  # (hundreds of boards and mats: a few draw calls)
 	for side: Array in _outer:
 		MeshMerge.merge(side[0] as Node3D)
-	for at: Vector3 in [Vector3(-4.5, 3.2, -1.0), Vector3(0.5, 3.2, -1.0), Vector3(5.0, 3.2, -1.5)]:  # (warm lamps: cheap)
+	_room_lights.clear()
+	for id: String in HouseRules.ROOMS:  # (a warm lamp over each open room: the switch turns them on and off)
+		if id == "engawa" or not HouseRules.room_open(game, id):
+			continue
+		var c: Vector2 = (RECTS[id] as Rect2).get_center()
 		var light := OmniLight3D.new()
 		light.light_color = Color(1.0, 0.84, 0.62)
-		light.omni_range = 7.5
+		light.omni_range = 6.5
 		light.light_energy = 1.1
 		light.shadow_enabled = false
-		light.position = at
+		light.position = Vector3(c.x, 2.9, c.y)
 		_root.add_child(light)
+		_room_lights.append(light)
+	_apply_lights()
 	_refresh()
 
 
-## Each room's floor.
+## Polish-03 #29 (the owner: "add a lights on/off option"): the rooms' lamps and the pieces that glow, on or off.
+var _room_lights: Array[OmniLight3D] = []
+
+
+func _apply_lights() -> void:
+	var on: bool = HouseRules.lights_on(game)
+	for l: OmniLight3D in _room_lights:
+		if is_instance_valid(l):
+			l.visible = on
+	for id: Variant in _pieces:
+		var n := _pieces[id] as Node3D
+		var glow := n.get_node_or_null("PieceLight") as OmniLight3D if n != null else null
+		if glow != null:
+			glow.visible = on
+
+
+## Polish-03 #29 (Hibi Town's house: "Make it bigger · N coins, from level L"): the next rooms open; the house is
+## built again round them (the furniture stays where it is).
+func _make_bigger() -> void:
+	var lv: int = HouseRules.house_level(game)
+	if lv - 1 < HouseRules.HOUSE_STEPS.size() and game.level < int(HouseRules.HOUSE_STEPS[lv - 1][1]):
+		play.hud.toast(tr("The house grows from Town level %d.") % int(HouseRules.HOUSE_STEPS[lv - 1][1]))
+		return
+	var r: BackendResult = await play.ask(&"upgrade_house", {})
+	if not r.accepted:
+		return
+	play._sound(&"fanfare")
+	_drop()
+	var cam_yaw: float = _yaw
+	_root.queue_free()
+	_outer.clear()
+	_pieces.clear()
+	_foot = null
+	await get_tree().process_frame
+	_build_house()
+	_camera = Camera3D.new()
+	_camera.fov = 40.0
+	_root.add_child(_camera)
+	_camera.current = true
+	_yaw = cam_yaw
+	_place_camera()
+
+
+func _toggle_lights() -> void:
+	var r: BackendResult = await play.ask(&"house_lights", {"on": not HouseRules.lights_on(game)})
+	if r.accepted:
+		play._sound(&"click" if bool(r.data.on) else &"pop")
+		_apply_lights()
+
+
+## Each room's floor (polish-03 #29: from the rooms' data: the kitchen's doma, tatami, the entrance's stone, slats, the
+## storeroom's planks, the engawa); a room not opened yet lies dark, its floor bare, until the house is made bigger.
 func _floors(wood: StandardMaterial3D) -> void:
-	# the kitchen's doma: beaten earth a step down, with a wooden step (agari-kamachi) up to the living room
-	var k: Rect2 = RECTS.kitchen
-	_box(Vector3(k.size.x, 0.2, k.size.y), Vector3(k.get_center().x, -DOMA_DROP - 0.1, k.get_center().y), _mat(Color(0.58, 0.47, 0.36), "stone", 0.35))
-	_box(Vector3(0.24, DOMA_DROP, k.size.y), Vector3(k.end.x - 0.12, -DOMA_DROP / 2.0, k.get_center().y), _mat(Color(0.48, 0.32, 0.20), "wood", 1.0))
-	# tatami: mats of 0.9 x 1.8 m with dark cloth edges, laid in the usual way
-	for id: String in ["living", "bedroom"]:
+	for id: String in HouseRules.ROOMS:
 		var r: Rect2 = RECTS[id]
-		_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.1, r.get_center().y), _mat(Color(0.30, 0.24, 0.16), "plain"))
-		var straw: StandardMaterial3D = _mat(Color(0.80, 0.76, 0.52), "straw", 1.6)
-		var edge: StandardMaterial3D = _mat(Color(0.20, 0.17, 0.12), "plain")
-		var z: float = r.position.y + 0.05
-		var row: int = 0
-		while z + 0.9 <= r.end.y + 0.01:
-			var x: float = r.position.x + 0.05 + (0.9 if row % 2 == 1 else 0.0)
-			if row % 2 == 1:  # (a half step: a mat turned across at the row's start)
-				_mat_tile(Vector2(r.position.x + 0.05, z), Vector2(0.9, 0.9), straw, edge)
-			while x + 1.8 <= r.end.x + 0.01:
-				_mat_tile(Vector2(x, z), Vector2(1.8, 0.9), straw, edge)
-				x += 1.8
-			if x < r.end.x - 0.3:
-				_mat_tile(Vector2(x, z), Vector2(r.end.x - 0.05 - x, 0.9), straw, edge)
-			z += 0.9
-			row += 1
-	# the bathroom: wooden slats over a dark floor
-	var b: Rect2 = RECTS.bathroom
-	_box(Vector3(b.size.x, 0.2, b.size.y), Vector3(b.get_center().x, -0.12, b.get_center().y), _mat(Color(0.22, 0.20, 0.18), "stone", 0.6))
-	var sx: float = b.position.x + 0.1
-	while sx < b.end.x - 0.05:
-		_box(Vector3(0.18, 0.05, b.size.y - 0.2), Vector3(sx + 0.09, 0.0, b.get_center().y), _mat(Color(0.74, 0.58, 0.40), "wood", 1.2))
-		sx += 0.24
-	# the engawa: long planks along the front, open to the garden
-	var e: Rect2 = RECTS.engawa
-	var pz: float = e.position.y
-	var shade: int = 0
-	while pz < e.end.y - 0.01:
-		var tone: float = [1.0, 0.94, 1.06][shade % 3]
-		_box(Vector3(e.size.x, 0.14, 0.26), Vector3(e.get_center().x, -0.07, pz + 0.13), _mat(Color(0.66 * tone, 0.48 * tone, 0.31 * tone), "wood", 0.9))
-		pz += 0.27
-		shade += 1
-	_box(Vector3(e.size.x + 0.1, 0.2, 0.14), Vector3(e.get_center().x, -0.1, e.end.y), wood)  # (its edge beam; open, no roof)
+		if not HouseRules.room_open(game, id):
+			_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.1, r.get_center().y), _mat(Color(0.10, 0.08, 0.07), "plain"))
+			continue
+		match String(HouseRules.FLOOR_KIND[id]):
+			"doma":  # (beaten earth a step down, with a wooden step up to the next room)
+				_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -DOMA_DROP - 0.1, r.get_center().y), _mat(Color(0.58, 0.47, 0.36), "stone", 0.35))
+				_box(Vector3(0.24, DOMA_DROP, r.size.y), Vector3(r.end.x - 0.12, -DOMA_DROP / 2.0, r.get_center().y), _mat(Color(0.48, 0.32, 0.20), "wood", 1.0))
+			"tatami":
+				_tatami(r)
+			"stone":
+				_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.1, r.get_center().y), _mat(Color(0.46, 0.44, 0.42), "stone", 0.8))
+				var sz: float = r.position.y + 0.4
+				while sz < r.end.y - 0.3:
+					_box(Vector3(0.6, 0.04, 0.45), Vector3(r.get_center().x + (0.4 if int(sz * 2) % 2 else -0.4), 0.01, sz), _mat(Color(0.62, 0.60, 0.56), "stone", 1.4))
+					sz += 0.7
+			"slats":
+				_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.12, r.get_center().y), _mat(Color(0.22, 0.20, 0.18), "stone", 0.6))
+				var sx: float = r.position.x + 0.1
+				while sx < r.end.x - 0.05:
+					_box(Vector3(0.18, 0.05, r.size.y - 0.2), Vector3(sx + 0.09, 0.0, r.get_center().y), _mat(Color(0.74, 0.58, 0.40), "wood", 1.2))
+					sx += 0.24
+			"planks":
+				var pz2: float = r.position.y
+				var k2: int = 0
+				while pz2 < r.end.y - 0.01:
+					var tone2: float = [1.0, 0.92, 1.05][k2 % 3]
+					_box(Vector3(r.size.x, 0.14, 0.3), Vector3(r.get_center().x, -0.07, pz2 + 0.15), _mat(Color(0.56 * tone2, 0.40 * tone2, 0.26 * tone2), "wood", 0.9))
+					pz2 += 0.31
+					k2 += 1
+			"engawa":
+				var pz: float = r.position.y
+				var shade: int = 0
+				while pz < r.end.y - 0.01:
+					var tone: float = [1.0, 0.94, 1.06][shade % 3]
+					_box(Vector3(r.size.x, 0.14, 0.26), Vector3(r.get_center().x, -0.07, pz + 0.13), _mat(Color(0.66 * tone, 0.48 * tone, 0.31 * tone), "wood", 0.9))
+					pz += 0.27
+					shade += 1
+				_box(Vector3(r.size.x + 0.1, 0.2, 0.14), Vector3(r.get_center().x, -0.1, r.end.y), wood)  # (its edge beam; open, no roof)
+
+
+## Tatami: mats of 0.9 x 1.8 m with dark cloth edges, laid in the usual way.
+func _tatami(r: Rect2) -> void:
+	_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.1, r.get_center().y), _mat(Color(0.30, 0.24, 0.16), "plain"))
+	var straw: StandardMaterial3D = _mat(Color(0.80, 0.76, 0.52), "straw", 1.6)
+	var edge: StandardMaterial3D = _mat(Color(0.20, 0.17, 0.12), "plain")
+	var z: float = r.position.y + 0.05
+	var row: int = 0
+	while z + 0.9 <= r.end.y + 0.01:
+		var x: float = r.position.x + 0.05 + (0.9 if row % 2 == 1 else 0.0)
+		if row % 2 == 1:
+			_mat_tile(Vector2(r.position.x + 0.05, z), Vector2(0.9, 0.9), straw, edge)
+		while x + 1.8 <= r.end.x + 0.01:
+			_mat_tile(Vector2(x, z), Vector2(1.8, 0.9), straw, edge)
+			x += 1.8
+		if x < r.end.x - 0.3:
+			_mat_tile(Vector2(x, z), Vector2(r.end.x - 0.05 - x, 0.9), straw, edge)
+		z += 0.9
+		row += 1
 
 
 func _mat_tile(at: Vector2, size: Vector2, straw: StandardMaterial3D, edge: StandardMaterial3D) -> void:
@@ -207,7 +283,7 @@ func _mat_tile(at: Vector2, size: Vector2, straw: StandardMaterial3D, edge: Stan
 
 ## The living room's sunken hearth: a wooden frame, grey ash, a hanging hook (jizai-kagi) with an iron kettle, embers.
 func _irori() -> void:
-	var c: Vector2 = RECTS.living.get_center() + Vector2(0, -0.4)
+	var c: Vector2 = HouseRules.HEARTH.get_center()
 	_box(Vector3(1.2, 0.08, 1.2), Vector3(c.x, 0.05, c.y), _mat(Color(0.30, 0.20, 0.13), "wood", 1.2))
 	_box(Vector3(0.96, 0.06, 0.96), Vector3(c.x, 0.06, c.y), _mat(Color(0.52, 0.50, 0.48), "stone", 2.0))
 	_box(Vector3(0.05, 2.3, 0.05), Vector3(c.x, 1.25, c.y), _mat(Color(0.25, 0.18, 0.12), "wood", 1.0))
@@ -227,25 +303,48 @@ func _irori() -> void:
 	em.emission_energy_multiplier = 2.0
 
 
-## The low walls between rooms, each with a gap to walk through: [from, to, gap from, gap to] on a line.
+## The low walls between rooms, each with a gap to walk through (polish-03 #29: found from the rooms' rectangles:
+## every edge two rooms share inside the house, a 1 m gap at its middle).
 func _partitions(dark: StandardMaterial3D, wood: StandardMaterial3D) -> void:
 	var plaster: StandardMaterial3D = _mat(Color(0.92, 0.88, 0.79), "plaster", 0.6)
-	# along x = const (from z to z), and along z = const (from x to x); each [line, a, b, gap a, gap b]
-	for p: Array in [["x", -2.0, -5.0, 3.0, -0.6, 0.8], ["x", 3.0, -5.0, -0.5, -3.4, -2.4], ["x", 3.0, -0.5, 3.0, 0.6, 1.6],
-			["z", -0.5, 3.0, 7.0, 4.6, 5.6]]:
-		var along_x: bool = p[0] == "z"
-		for seg: Vector2 in [Vector2(float(p[2]), float(p[4])), Vector2(float(p[5]), float(p[3]))]:
+	var inside: Array[String] = []
+	for id: String in HouseRules.ROOMS:
+		if id != "engawa":
+			inside.append(id)
+	var walls: Array = []  # [along_x, line, from, to]
+	for a: String in inside:
+		var ra: Rect2 = RECTS[a]
+		for b: String in inside:
+			if a >= b:
+				continue
+			var rb: Rect2 = RECTS[b]
+			if is_equal_approx(ra.end.x, rb.position.x) or is_equal_approx(rb.end.x, ra.position.x):
+				var x: float = ra.end.x if is_equal_approx(ra.end.x, rb.position.x) else ra.position.x
+				var z0: float = maxf(ra.position.y, rb.position.y)
+				var z1: float = minf(ra.end.y, rb.end.y)
+				if z1 - z0 > 0.4:
+					walls.append([false, x, z0, z1])
+			if is_equal_approx(ra.end.y, rb.position.y) or is_equal_approx(rb.end.y, ra.position.y):
+				var z: float = ra.end.y if is_equal_approx(ra.end.y, rb.position.y) else ra.position.y
+				var x0: float = maxf(ra.position.x, rb.position.x)
+				var x1: float = minf(ra.end.x, rb.end.x)
+				if x1 - x0 > 0.4:
+					walls.append([true, z, x0, x1])
+	for wl: Array in walls:
+		var along_x: bool = wl[0]
+		var mid_gap: float = (float(wl[2]) + float(wl[3])) / 2.0
+		for seg: Vector2 in [Vector2(float(wl[2]), mid_gap - 0.5), Vector2(mid_gap + 0.5, float(wl[3]))]:
 			var length: float = seg.y - seg.x
 			if length <= 0.05:
 				continue
 			var mid: float = (seg.x + seg.y) / 2.0
-			var at: Vector3 = Vector3(mid, PART_H / 2.0, float(p[1])) if along_x else Vector3(float(p[1]), PART_H / 2.0, mid)
+			var at: Vector3 = Vector3(mid, PART_H / 2.0, float(wl[1])) if along_x else Vector3(float(wl[1]), PART_H / 2.0, mid)
 			var size: Vector3 = Vector3(length, PART_H, 0.12) if along_x else Vector3(0.12, PART_H, length)
 			_box(size, at, plaster)
 			var cap: Vector3 = Vector3(length, 0.06, 0.16) if along_x else Vector3(0.16, 0.06, length)
 			_box(cap, at + Vector3(0, PART_H / 2.0 + 0.03, 0), dark)
-			for end: float in [seg.x, seg.y]:  # (a post at each end)
-				var post: Vector3 = Vector3(end, 0.55, float(p[1])) if along_x else Vector3(float(p[1]), 0.55, end)
+			for end: float in [seg.x, seg.y]:
+				var post: Vector3 = Vector3(end, 0.55, float(wl[1])) if along_x else Vector3(float(wl[1]), 0.55, end)
 				_box(Vector3(0.14, 1.1, 0.14), post, wood)
 
 
@@ -296,25 +395,6 @@ func _outer_walls(dark: StandardMaterial3D) -> void:
 		_outer.append([holder, out])
 
 
-## The rings where furniture goes and each room's name on its floor.
-func _room_names() -> void:
-	for id: String in HouseRules.ROOMS:
-		var r: Rect2 = RECTS[id]
-		var name_tag := Label3D.new()
-		name_tag.text = tr(String(HouseRules.ROOM_NAMES[id]))
-		name_tag.font = UiStyle.BODY_FONT
-		name_tag.font_size = 44
-		name_tag.pixel_size = 0.012
-		name_tag.modulate = Color(1.0, 0.96, 0.86, 0.85)
-		name_tag.outline_size = 10
-		name_tag.outline_modulate = Color(0.1, 0.07, 0.05, 0.7)
-		name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		name_tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		name_tag.position = Vector3(r.get_center().x, 1.6 + _floor_y(id), r.get_center().y)
-		_root.add_child(name_tag)
-
-
-## Pieces as the house holds them now (each where the player put it, turned its way).
 func _refresh() -> void:
 	for key: Variant in _pieces.keys():
 		(_pieces[key] as Node3D).queue_free()
@@ -328,6 +408,16 @@ func _refresh() -> void:
 		n.position = Vector3(float(it.x), _floor_y(HouseRules.room_at(float(it.x), float(it.z))), float(it.z))
 		n.rotation_degrees.y = -90.0 * int(it.turn)
 		_pieces[String(it.id)] = n
+		if HouseRules.kind_of(String(it.piece)) == "light":
+			var glow := OmniLight3D.new()  # (polish-03 #29: a piece that glows lights the room round it)
+			glow.name = "PieceLight"
+			glow.light_color = Color(1.0, 0.78, 0.5)
+			glow.omni_range = 3.2
+			glow.light_energy = 1.4
+			glow.shadow_enabled = false
+			glow.position = Vector3(0, 0.8, 0)
+			n.add_child(glow)
+	_apply_lights()
 
 
 func _model(piece: String) -> Node3D:
@@ -342,7 +432,44 @@ func _model(piece: String) -> Node3D:
 
 # --- the camera ------------------------------------------------------------------------------------------------------
 
+## Polish-03 #29 (the owner: "animated decorations"): the moving parts of the pieces, by their names in the model:
+## AnimSwing (a wind chime's tanzaku, a clock's pendulum: swings), AnimWave (a cat's paw: waves), AnimSpin (goldfish
+## round their bowl), AnimFlicker (fireflies: glow up and down), AnimTail (a sleeping cat's tail).
+var _anim_t: float = 0.0
+
+
+func _animate(delta: float) -> void:
+	_anim_t += delta
+	for id: Variant in _pieces:
+		var n := _pieces[id] as Node3D
+		if n == null or not is_instance_valid(n):
+			continue
+		if not n.has_meta(&"anims"):
+			var found: Array = []
+			for part: Node in n.find_children("Anim*", "Node3D", true, false):
+				found.append([part, (part as Node3D).rotation, (part as Node3D).scale])
+			n.set_meta(&"anims", found)
+		for a: Variant in n.get_meta(&"anims"):
+			var part := a[0] as Node3D
+			if not is_instance_valid(part):
+				continue
+			var rest: Vector3 = a[1]
+			var nm := String(part.name)
+			var ph: float = float(hash(nm) % 100) * 0.07
+			if nm.begins_with("AnimSwing"):
+				part.rotation = rest + Vector3(0.28 * sin(_anim_t * 2.2 + ph), 0, 0)
+			elif nm.begins_with("AnimWave"):
+				part.rotation = rest + Vector3(0.5 * maxf(0.0, sin(_anim_t * 3.0)), 0, 0)
+			elif nm.begins_with("AnimSpin"):
+				part.rotation = rest + Vector3(0, _anim_t * 0.8 + ph, 0)
+			elif nm.begins_with("AnimTail"):
+				part.rotation = rest + Vector3(0, 0, 0.35 * sin(_anim_t * 1.6))
+			elif nm.begins_with("AnimFlicker"):
+				part.scale = (a[2] as Vector3) * (0.6 + 0.4 * absf(sin(_anim_t * 2.6 + ph)))
+
+
 func _process(delta: float) -> void:
+	_animate(delta)
 	if not is_equal_approx(_yaw, _yaw_to):
 		_yaw = lerpf(_yaw, _yaw_to, 1.0 - exp(-delta * 10.0))
 		if absf(_yaw - _yaw_to) < 0.05:
@@ -374,7 +501,9 @@ func _turn(by: float) -> void:
 
 func _build_bar() -> void:
 	_bar = BuildBar.make([["undo", "Turn left (Q)", func() -> void: _turn(-45.0)],
-		["redo", "Turn right (E)", func() -> void: _turn(45.0)]])  # (polish-03: the bar every place shares)
+		["redo", "Turn right (E)", func() -> void: _turn(45.0)],
+		["lantern", "Lights on / off", func() -> void: _toggle_lights()],
+		["home", "Make it bigger", func() -> void: _make_bigger()]])  # (polish-03: the bar every place shares; #29: lights, size)
 	_bar.place_pressed.connect(open_place)
 	_bar.undo_pressed.connect(func() -> void: session.undo())
 	_bar.redo_pressed.connect(func() -> void: session.redo())
@@ -384,17 +513,7 @@ func _build_bar() -> void:
 	_bar.action_pressed.connect(_on_action)
 	_bar.bind(session)
 	add_child(_bar)
-	var title: Label = UiStyle.title(tr("Your farmhouse"), 16, UiStyle.WORLD_TEXT)
-	title.anchor_left = 0.5
-	title.anchor_right = 0.5
-	title.offset_left = -200
-	title.offset_right = 200
-	title.offset_top = 16
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_constant_override(&"outline_size", 8)
-	title.add_theme_color_override(&"font_outline_color", UiStyle.OUTLINE)
-	add_child(title)
-	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)
+	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)  # (polish-03 #29: no text inside but why a piece can't stand there)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
 	_hint.offset_left = -380
@@ -412,7 +531,10 @@ func _furniture_entry(piece: String) -> Dictionary:
 	return {"key": "furniture:" + piece, "piece": piece, "name": tr(String(spec[0])), "price": int(spec[1]), "unlock": 1,
 		"icon": "furniture_" + piece if Icons.get_icon("furniture_" + piece) != null else "home",
 		"owned": int(HouseRules.boxed(game).get(piece, 0)),
-		"note": (tr("For the %s.") % tr(String(HouseRules.ROOM_NAMES[room]))) if not room.is_empty() else ""}
+		"note": " ".join(PackedStringArray([(tr("For the %s.") % tr(String(HouseRules.ROOM_NAMES[room]))) if not room.is_empty() else "",
+			{"light": tr("It glows, and lights the room round it."), "anim": tr("Something in it moves.")}.get(HouseRules.kind_of(piece), "")])).strip_edges()}
+const _WORDS_KIND: Array = ["It glows, and lights the room round it.", "Something in it moves.", "The house grows from Town level %d.",  # i18n
+	"Every room of the house is open."]  # i18n
 
 
 ## Polish-03 #5: Place…: the furniture box (and the cart), and the Shop button.
@@ -524,11 +646,13 @@ func _follow() -> void:
 	(_foot.material_override as StandardMaterial3D).albedo_color = Color(0.45, 0.95, 0.55, 0.45) if why == &"" else Color(1.0, 0.35, 0.3, 0.5)
 	_held["at"] = at
 	_held["why"] = why
-	_hint.text = tr(String(WHY.get(why, ""))) if why != &"" else tr("Click to put it here · R turns · × or Esc stops placing")
+	_hint.text = tr(String(WHY.get(why, ""))) if why != &"" else ""
 
 
 const WHY: Dictionary = {&"out_of_house": "Inside one room, clear of the walls", &"wrong_room": "This piece belongs in another room",
-	&"occupied": "Something is already here", &"none_left": "None left: buy more in the Shop"}
+	&"occupied": "Something is already here", &"none_left": "None left: buy more in the Shop",
+	&"room_closed": "This room opens when you make the house bigger"}
+const _WORDS_WHY2: Array = ["This room opens when you make the house bigger", "Lights on / off", "Make it bigger"]  # i18n
 const _WORDS_WHY: Array = ["Inside one room, clear of the walls", "This piece belongs in another room", "Something is already here",  # i18n
 	"Click to put it here · R turns · × or Esc stops placing", "None left: buy more in the Shop"]  # i18n
 

@@ -12,33 +12,58 @@ extends RefCounted
 ##   destroy_furniture {id}                polish-03 #8: taken away for nothing
 ## x, z: metres from the house's middle (FarmhouseInterior builds the house round the same numbers).
 
-const ROOMS: Array[String] = ["kitchen", "living", "bedroom", "bathroom", "engawa"]
-const ROOM_NAMES: Dictionary = {"kitchen": "Kitchen", "living": "Living room", "bedroom": "Bedroom", "bathroom": "Bathroom", "engawa": "Engawa"}
-const _WORDS: Array = ["Kitchen", "Living room", "Bedroom", "Bathroom", "Engawa"]  # i18n
+## Polish-03 #29 (the owner: "make the farmhouse 2× bigger, with more rooms to unlock, like Hibi Town"): a house of
+## 20 × 12 m and its engawa (was 14 × 8), nine rooms; it starts with five (the kitchen, the living room, the bedroom,
+## the bathroom and the engawa) and opens the others in three steps ("Make it bigger", Hibi Town's house upgrade).
+const ROOMS: Array[String] = ["kitchen", "living", "tea_room", "study", "genkan", "bedroom", "bathroom", "guest_room", "storeroom", "engawa"]
+const ROOM_NAMES: Dictionary = {"kitchen": "Kitchen", "living": "Living room", "tea_room": "Tea room", "study": "Study",
+	"genkan": "Entrance", "bedroom": "Bedroom", "bathroom": "Bathroom", "guest_room": "Guest room", "storeroom": "Storeroom", "engawa": "Engawa"}
+const _WORDS: Array = ["Kitchen", "Living room", "Bedroom", "Bathroom", "Engawa", "Tea room", "Study", "Entrance", "Guest room", "Storeroom"]  # i18n
 ## The rooms on the floor (x, z, width, depth; metres from the house's middle); the engawa is outside the walls.
 const RECTS: Dictionary = {
-	"kitchen": Rect2(-7.0, -5.0, 5.0, 8.0),
-	"living": Rect2(-2.0, -5.0, 5.0, 8.0),
-	"bedroom": Rect2(3.0, -5.0, 4.0, 4.5),
-	"bathroom": Rect2(3.0, -0.5, 4.0, 3.5),
-	"engawa": Rect2(-7.0, 3.0, 14.0, 1.6),
+	"kitchen": Rect2(-10.0, -7.0, 5.0, 6.0), "living": Rect2(-5.0, -7.0, 6.0, 6.0), "tea_room": Rect2(1.0, -7.0, 4.5, 6.0),
+	"study": Rect2(5.5, -7.0, 4.5, 6.0), "genkan": Rect2(-10.0, -1.0, 4.0, 6.0), "bedroom": Rect2(-6.0, -1.0, 5.0, 6.0),
+	"bathroom": Rect2(-1.0, -1.0, 3.5, 6.0), "guest_room": Rect2(2.5, -1.0, 4.0, 6.0), "storeroom": Rect2(6.5, -1.0, 3.5, 6.0),
+	"engawa": Rect2(-10.0, 5.0, 20.0, 1.6),
 }
+## The house size each room opens at (1: from the start).
+const ROOM_LEVEL: Dictionary = {"kitchen": 1, "living": 1, "bedroom": 1, "bathroom": 1, "engawa": 1, "genkan": 2, "tea_room": 2,
+	"study": 3, "guest_room": 3, "storeroom": 4}
+## Each "Make it bigger": [coins, Town level].
+const HOUSE_STEPS: Array = [[2000, 4], [5000, 7], [10000, 10]]
+## How each room's floor is made (the interior draws it).
+const FLOOR_KIND: Dictionary = {"kitchen": "doma", "living": "tatami", "tea_room": "tatami", "study": "tatami", "genkan": "stone",
+	"bedroom": "tatami", "bathroom": "slats", "guest_room": "tatami", "storeroom": "planks", "engawa": "engawa"}
+## The rooms before polish-03 #29 (an older save's furniture is moved into the same room of the bigger house).
+const OLD_RECTS: Dictionary = {"kitchen": Rect2(-7.0, -5.0, 5.0, 8.0), "living": Rect2(-2.0, -5.0, 5.0, 8.0),
+	"bedroom": Rect2(3.0, -5.0, 4.0, 4.5), "bathroom": Rect2(3.0, -0.5, 4.0, 3.5), "engawa": Rect2(-7.0, 3.0, 14.0, 1.6)}
 ## The irori hearth in the living room (nothing stands on it).
-const HEARTH: Rect2 = Rect2(-0.1, -2.0, 1.2, 1.2)
+const HEARTH: Rect2 = Rect2(-2.6, -4.6, 1.2, 1.2)
 const GRID: float = 0.25
 const WALL_GAP: float = 0.05
-## piece -> [name, coins, the room it suits ("" any), footprint width, depth (m, from its model)]
+## piece -> [name, coins, the room it suits ("" any), footprint width, depth (m, from its model), what it does: "" a
+## piece, "light" it glows and lights the room round it, "anim" something in it moves]
 const FURNITURE: Dictionary = {
-	"kotatsu": ["Kotatsu table", 180, "living", 0.95, 0.95], "futon": ["Futon", 120, "bedroom", 1.0, 2.0],
-	"tansu": ["Tansu chest", 220, "", 1.0, 0.55], "chabudai": ["Low table", 90, "", 0.9, 0.9],
-	"zabuton": ["Floor cushions", 40, "", 1.25, 0.55], "kamado": ["Kamado stove", 260, "kitchen", 1.2, 0.74],
-	"ofuro": ["Wooden bath", 300, "bathroom", 1.75, 1.22], "kakejiku": ["Hanging scroll", 110, "", 0.66, 0.11],
-	"ikebana": ["Ikebana", 80, "", 0.4, 0.4], "tea_set": ["Tea set", 60, "", 0.5, 0.35],
-	"byobu": ["Folding screen", 240, "", 1.78, 0.17], "bookshelf": ["Bookshelf", 150, "", 0.9, 0.35],
-	"cat_bed": ["Cat's bed", 70, "", 0.6, 0.6],
+	"kotatsu": ["Kotatsu table", 180, "living", 0.95, 0.95, ""], "futon": ["Futon", 120, "bedroom", 1.0, 2.0, ""],
+	"tansu": ["Tansu chest", 220, "", 1.0, 0.55, ""], "chabudai": ["Low table", 90, "", 0.9, 0.9, ""],
+	"zabuton": ["Floor cushions", 40, "", 1.25, 0.55, ""], "kamado": ["Kamado stove", 260, "kitchen", 1.2, 0.74, "light"],
+	"ofuro": ["Wooden bath", 300, "bathroom", 1.75, 1.22, ""], "kakejiku": ["Hanging scroll", 110, "", 0.66, 0.11, ""],
+	"ikebana": ["Ikebana", 80, "", 0.4, 0.4, ""], "tea_set": ["Tea set", 60, "", 0.5, 0.35, ""],
+	"byobu": ["Folding screen", 240, "", 1.78, 0.17, ""], "bookshelf": ["Bookshelf", 150, "", 0.9, 0.35, ""],
+	"cat_bed": ["Cat's bed", 70, "", 0.6, 0.6, "anim"],
+	# polish-03 #29: more pieces: lights that glow, pieces that move, and everyday things
+	"andon": ["Andon lamp", 120, "", 0.4, 0.4, "light"], "chochin": ["Paper lantern stand", 90, "", 0.5, 0.5, "light"],
+	"shokudai": ["Candle stand", 80, "", 0.3, 0.3, "light"], "hotaru_kago": ["Firefly cage", 150, "", 0.35, 0.35, "light"],
+	"furin": ["Wind chime stand", 70, "", 0.4, 0.4, "anim"], "kingyo_bachi": ["Goldfish bowl", 110, "", 0.5, 0.5, "anim"],
+	"hashira_dokei": ["Pendulum clock", 200, "", 0.5, 0.25, "anim"], "maneki_neko": ["Beckoning cat", 160, "", 0.3, 0.3, "anim"],
+	"bonsai": ["Bonsai", 130, "", 0.5, 0.4, ""], "go_ban": ["Go board", 140, "", 0.5, 0.5, ""],
+	"fuzukue": ["Writing desk", 120, "", 0.9, 0.5, ""], "shamisen": ["Shamisen on its stand", 180, "", 0.5, 0.35, ""],
+	"kimono_rack": ["Kimono rack", 220, "", 1.6, 0.4, ""], "kome_bitsu": ["Rice chest", 100, "kitchen", 0.7, 0.5, ""],
 }
 const _WORDS_F: Array = ["Kotatsu table", "Futon", "Tansu chest", "Low table", "Floor cushions", "Kamado stove", "Wooden bath",  # i18n
 	"Hanging scroll", "Ikebana", "Tea set", "Folding screen", "Bookshelf", "Cat's bed"]  # i18n
+const _WORDS_F2: Array = ["Andon lamp", "Paper lantern stand", "Candle stand", "Firefly cage", "Wind chime stand", "Goldfish bowl",  # i18n
+	"Pendulum clock", "Beckoning cat", "Bonsai", "Go board", "Writing desk", "Shamisen on its stand", "Kimono rack", "Rice chest"]  # i18n
 
 var game: GameState
 
@@ -48,8 +73,15 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture", &"sell_furniture", &"destroy_furniture"]:
+	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture", &"sell_furniture", &"destroy_furniture",
+			&"upgrade_house", &"house_lights"]:
 		backend.register(action, Callable(self, "_" + String(action)))
+
+
+## What a piece does: "" (a piece), "light" (it glows), "anim" (something in it moves).
+static func kind_of(piece: String) -> String:
+	var spec: Array = FURNITURE.get(piece, [])
+	return String(spec[5]) if spec.size() > 5 else ""
 
 
 static func suits(piece: String, room: String) -> bool:
@@ -82,6 +114,19 @@ static func room_at(x: float, z: float) -> String:
 ## The placed pieces: [{id, piece, x, z, turn, paid}]. A save from before #2 (pieces on numbered spots) is turned into
 ## places once, where those spots stood.
 static func items(state: GameState) -> Array:
+	if state.house_rooms.has("_items") and not state.house_rooms.has("_v2"):  # (polish-03 #29: into the bigger house)
+		for it: Variant in state.house_rooms["_items"]:
+			var d: Dictionary = it
+			for room: String in OLD_RECTS:
+				var old: Rect2 = OLD_RECTS[room]
+				if old.has_point(Vector2(float(d.x), float(d.z))):
+					var nr: Rect2 = RECTS[room]
+					var off: Vector2 = Vector2(float(d.x), float(d.z)) - old.position
+					var at: Vector2 = nr.position + Vector2(minf(off.x, nr.size.x - 0.5), minf(off.y, nr.size.y - 0.5))
+					d.x = _snap(at.x)
+					d.z = _snap(at.y)
+					break
+		state.house_rooms["_v2"] = true
 	if not state.house_rooms.has("_items"):
 		var out: Array = []
 		var n: int = 0
@@ -94,6 +139,7 @@ static func items(state: GameState) -> Array:
 			state.house_rooms.erase(room)
 		state.house_rooms["_items"] = out
 		state.house_rooms["_next"] = n + 1
+		state.house_rooms["_v2"] = true  # (laid out on the bigger house's rooms already)
 	return state.house_rooms["_items"]
 
 
@@ -111,12 +157,28 @@ static func old_spot(room: String, s: int) -> Vector2:
 	return Vector2(x, z)
 
 
-## Can this piece stand here? "" or why not: out_of_house, wrong_room, occupied.
+## Polish-03 #29: how big the house is now (1..4), and whether a room is open.
+static func house_level(state: GameState) -> int:
+	return int(state.house_rooms.get("_level", 1))
+
+
+static func room_open(state: GameState, room: String) -> bool:
+	return int(ROOM_LEVEL.get(room, 99)) <= house_level(state)
+
+
+## The lights inside on or off (the player's switch).
+static func lights_on(state: GameState) -> bool:
+	return bool(state.house_rooms.get("_lights", true))
+
+
+## Can this piece stand here? "" or why not: out_of_house, wrong_room, room_closed, occupied.
 static func fits(state: GameState, piece: String, x: float, z: float, turn: int, ignore_id: String = "") -> StringName:
 	var rect: Rect2 = footprint(piece, x, z, turn)
 	var room: String = room_at(x, z)
 	if room.is_empty() or not (RECTS[room] as Rect2).grow(-WALL_GAP).encloses(rect):
 		return &"out_of_house"  # (wholly inside one room: walls and partitions stay clear)
+	if not room_open(state, room):
+		return &"room_closed"  # (polish-03 #29: opened by making the house bigger)
 	if not suits(piece, room):
 		return &"wrong_room"
 	if rect.grow(-0.02).intersects(HEARTH):
@@ -201,6 +263,34 @@ func _clear_furniture(r: BackendRequest) -> BackendResult:
 	game.house_rooms["_box"] = box
 	game.notify()
 	return BackendResult.accept("", {"piece": String(it.piece)})
+
+
+## Polish-03 #29 (Hibi Town's "Make it bigger · coins, from level N"): the next step of the house: its rooms open.
+##   upgrade_house {}
+func _upgrade_house(_r: BackendRequest) -> BackendResult:
+	var lv: int = house_level(game)
+	if lv - 1 >= HOUSE_STEPS.size():
+		return BackendResult.refuse("", &"top_level")
+	var step: Array = HOUSE_STEPS[lv - 1]
+	if game.level < int(step[1]):
+		return BackendResult.refuse("", &"locked")
+	if game.coins < int(step[0]):
+		return BackendResult.refuse("", &"not_enough_coins")
+	game.coins -= int(step[0])
+	game.spend("upgrades", int(step[0]))
+	game.house_rooms["_level"] = lv + 1
+	game.add_xp(30)
+	game.record(&"upgrade")
+	game.notify()
+	return BackendResult.accept("", {"level": lv + 1})
+
+
+## The lights inside, on or off (nothing is paid or given: the player's switch, kept in the save).
+##   house_lights {on}
+func _house_lights(r: BackendRequest) -> BackendResult:
+	game.house_rooms["_lights"] = bool(r.payload.get("on", true))
+	game.notify()
+	return BackendResult.accept("", {"on": lights_on(game)})
 
 
 func _sell_furniture(r: BackendRequest) -> BackendResult:

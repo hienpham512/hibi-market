@@ -182,3 +182,13 @@ mill 300 (level 4), smokehouse 800 (9), chicken coop 180 (2), cow barn 450 (4), 
   Every recipe makes money (test_economy_check).
 - Craft table (#21): planks, rope, nails; every tool (saw, pickaxe, sickle, shovel, basket, trap); a bench and a
   street lantern to place.
+
+## The farmhouse (polish-03 #29, D352)
+
+| Step | Opens | Coins | Town level |
+| --- | --- | --- | --- |
+| 1 → 2 | entrance, tea room | 2,000 | 4 |
+| 2 → 3 | study, guest room | 5,000 | 7 |
+| 3 → 4 | storeroom | 10,000 | 10 |
+
+Furniture 40–300 coins (`HouseRules.FURNITURE`); the new pieces 70–220. Each step gives 30 XP.

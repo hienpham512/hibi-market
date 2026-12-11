@@ -504,6 +504,9 @@ msgstr "그리고 옆의 빈 땅, 예전에 과자 가게가 있던 곳… 누�
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "축제는 계속돼요! 계속 기르고, 계속 지어요. 다음엔 누가 올까요?"
 
+msgid "Andon lamp"
+msgstr "안돈 등"
+
 msgid "Angler"
 msgstr "낚시꾼"
 
@@ -645,6 +648,9 @@ msgstr "목욕탕"
 msgid "Bathroom"
 msgstr "욕실"
 
+msgid "Beckoning cat"
+msgstr "마네키네코"
+
 msgid "Bedroom"
 msgstr "침실"
 
@@ -749,6 +755,9 @@ msgstr "배"
 
 msgid "Boats go on the water"
 msgstr "배는 물 위에 놓아요"
+
+msgid "Bonsai"
+msgstr "분재"
 
 msgid "Bonsai pot"
 msgstr "분재"
@@ -905,6 +914,9 @@ msgstr "여기에는 놓을 수 없어요"
 
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Candle stand"
+msgstr "촛대"
 
 msgid "Candle workshop"
 msgstr "초 공방"
@@ -1566,6 +1578,9 @@ msgstr "비어 있어요. 밭에 작물을 심고 공방에서 물건을 만드�
 msgid "Engawa"
 msgstr "툇마루"
 
+msgid "Entrance"
+msgstr "현관"
+
 msgid "Epic"
 msgstr "에픽"
 
@@ -1604,6 +1619,9 @@ msgstr "모든 레시피"
 
 msgid "Every room furnished"
 msgstr "모든 방에 가구"
+
+msgid "Every room of the house is open."
+msgstr "집의 모든 방이 열렸어요."
 
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "자리가 모두 찼어요. 테이블이 빌 때까지 기다려 주세요."
@@ -1778,6 +1796,9 @@ msgstr "지금 끝내기"
 
 msgid "Firefly"
 msgstr "반딧불이"
+
+msgid "Firefly cage"
+msgstr "반딧불이 바구니"
 
 msgid "First fruit, then again every"
 msgstr "첫 열매, 그 뒤로 매번"
@@ -1977,6 +1998,9 @@ msgstr "주기"
 msgid "Given by the animals of the %s"
 msgstr "%s의 동물이 줘요"
 
+msgid "Go board"
+msgstr "바둑판"
+
 msgid "Go to the farm"
 msgstr "밭으로 가기"
 
@@ -2015,6 +2039,9 @@ msgstr "황금빛 저녁"
 
 msgid "Golden rice"
 msgstr "황금쌀"
+
+msgid "Goldfish bowl"
+msgstr "금붕어 어항"
 
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
@@ -2123,6 +2150,9 @@ msgstr "%s에 열려요"
 
 msgid "Guard post"
 msgstr "번소"
+
+msgid "Guest room"
+msgstr "손님방"
 
 msgid "Gyoza"
 msgstr "교자"
@@ -2448,6 +2478,9 @@ msgstr "그 위에는 놓을 수 없어요"
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
 
+msgid "It glows, and lights the room round it."
+msgstr "빛나며 주변 방을 밝혀요."
+
 msgid "It grows back in %s."
 msgstr "%s 뒤에 다시 자라요."
 
@@ -2576,6 +2609,9 @@ msgstr "느티나무"
 
 msgid "Kiku"
 msgstr "키쿠"
+
+msgid "Kimono rack"
+msgstr "기모노 걸이"
 
 msgid "Kind-hearted"
 msgstr "마음씨 고운"
@@ -2763,6 +2799,9 @@ msgstr "레벨 %d: 상품 %d종, 각 %d개까지"
 msgid "Light the town with lanterns, and stay open after dusk."
 msgstr "마을에 등불을 밝히고, 해가 져도 문을 열어 두세요."
 
+msgid "Lights on / off"
+msgstr "불 켜기／끄기"
+
 msgid "Lights the paths at dusk: more atmosphere."
 msgstr "해질녘 길을 밝혀요: 분위기 상승."
 
@@ -2834,6 +2873,9 @@ msgstr "만들기"
 
 msgid "Make green tea"
 msgstr "녹차 만들기"
+
+msgid "Make it bigger"
+msgstr "집 넓히기"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
@@ -3537,6 +3579,9 @@ msgstr "아빠가 다 나았어요! 직접 고맙다고 하고 싶대요. 내일
 msgid "Papa sat up today! He asked where the good daikon comes from."
 msgstr "오늘 아빠가 일어나 앉았어요! 맛있는 무가 어디서 왔냐고 물었어요."
 
+msgid "Paper lantern stand"
+msgstr "제등 스탠드"
+
 msgid "Part of the old town"
 msgstr "옛 마을의 일부예요"
 
@@ -3563,6 +3608,9 @@ msgstr "복숭아나무"
 
 msgid "Peaches"
 msgstr "복숭아"
+
+msgid "Pendulum clock"
+msgstr "괘종시계"
 
 msgid "Persimmon tree"
 msgstr "감나무"
@@ -3936,6 +3984,9 @@ msgstr "장수풍뎅이"
 msgid "Rice"
 msgstr "쌀"
 
+msgid "Rice chest"
+msgstr "쌀궤"
+
 msgid "Rice land"
 msgstr "논"
 
@@ -4158,6 +4209,9 @@ msgstr "설정"
 msgid "Setup"
 msgstr "준비"
 
+msgid "Shamisen on its stand"
+msgstr "샤미센과 받침대"
+
 msgid "Shaved ice and cool sweets sell for more."
 msgstr "빙수와 시원한 디저트가 더 비싸게 팔려요."
 
@@ -4307,6 +4361,9 @@ msgstr "마을의 누군가가 떨어뜨린 물건이에요. 주워 두면 안�
 
 msgid "Someone new…"
 msgstr "새로운 손님…"
+
+msgid "Something in it moves."
+msgstr "안에서 무언가 움직여요."
 
 msgid "Something is already built here."
 msgstr "여기에는 이미 건물이 있어요."
@@ -4464,6 +4521,9 @@ msgstr "창고"
 msgid "Storehouse %d"
 msgstr "창고 %d"
 
+msgid "Storeroom"
+msgstr "광"
+
 msgid "Stores"
 msgstr "가게"
 
@@ -4484,6 +4544,9 @@ msgstr "딸기"
 
 msgid "Street lantern"
 msgstr "가로등"
+
+msgid "Study"
+msgstr "서재"
 
 msgid "Summer"
 msgstr "여름"
@@ -4629,6 +4692,9 @@ msgstr "찻잎"
 msgid "Tea roaster"
 msgstr "차 볶는 공방"
 
+msgid "Tea room"
+msgstr "다실"
+
 msgid "Tea set"
 msgstr "다기"
 
@@ -4745,6 +4811,9 @@ msgstr "수확물은 창고로 가요."
 
 msgid "The homes are full: build another home."
 msgstr "집이 가득 찼어요. 집을 하나 더 지어요."
+
+msgid "The house grows from Town level %d."
+msgstr "마을 레벨 %d부터 집을 넓힐 수 있어요."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
@@ -4904,6 +4973,9 @@ msgstr "이 가구는 다른 방에 둬야 해요"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요. 주문은 직접 받으세요."
+
+msgid "This room opens when you make the house bigger"
+msgstr "집을 넓히면 이 방이 열려요"
 
 msgid "This takes the clearing tool, from Tama's store."
 msgstr "이건 정리 도구가 필요해요. 타마의 가게에서."
@@ -5307,6 +5379,9 @@ msgstr "버드나무"
 msgid "Wind"
 msgstr "바람"
 
+msgid "Wind chime stand"
+msgstr "풍경 스탠드"
+
 msgid "Wind chimes"
 msgstr "풍경"
 
@@ -5354,6 +5429,9 @@ msgstr "공방"
 
 msgid "Would like: %s"
 msgstr "원하는 것: %s"
+
+msgid "Writing desk"
+msgstr "문갑 책상"
 
 msgid "Yaki onigiri"
 msgstr "구운 주먹밥"

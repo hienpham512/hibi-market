@@ -113,6 +113,9 @@ func _run() -> void:
 			jobs.append([t.levels[0], "town_" + String(t.id)])
 	if models.is_empty():
 		jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
+		for f: String in ResourceLoader.list_directory("res://assets/models/furniture"):  # (polish-03 #29: furniture_<id>)
+			if f.ends_with(".glb"):
+				jobs.append(["res://assets/models/furniture".path_join(f), "furniture_" + f.get_basename()])
 		# polish-02 #28: every market build piece its own picture from its own model (catalog_<id>), not a shared one
 		for f: String in ResourceLoader.list_directory("res://data/build"):
 			var d := load("res://data/build".path_join(f)) as BuildPieceData

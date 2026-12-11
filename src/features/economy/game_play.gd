@@ -1276,7 +1276,8 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
-	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order"]
+	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order",
+	&"upgrade_house"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_daily_all", &"claim_book", &"fair_prize", &"return_lost"]
@@ -1385,6 +1386,8 @@ func _reason(error: StringName) -> String:
 			return tr("No room on the shelves, or nothing to stock.")
 		&"max_level":
 			return tr("Already at its highest level.")
+		&"top_level":  # (polish-03 #29: the house)
+			return tr("Every room of the house is open.")
 		&"lot_taken":
 			return tr("Something is already built here.")
 		&"limit":
@@ -6649,6 +6652,27 @@ func overnight_shot(name: String) -> void:
 			bm.camera.target_position = bm.harbour.moorings[0].lerp(bm.harbour.moorings[1], 0.5)
 			bm.camera.target_zoom = 0.35
 			bm.set_hour(10.0)
+		"i3_house", "i3_house_dark", "i3_house_new":  # (polish-03 #29: the bigger house, its rooms, the lights)
+			places.switch_to(&"farm")
+			game.level = 12
+			var put: Array = [["kamado", -7.5, -6.4], ["kome_bitsu", -9.3, -6.5], ["chabudai", -7.5, -3.0], ["kakejiku", -3.5, -6.9],
+				["kotatsu", -0.5, -3.0], ["zabuton", -0.5, -1.8], ["andon", -4.5, -1.5], ["hashira_dokei", 0.5, -6.8], ["tea_set", 3.0, -4.0],
+				["go_ban", 2.0, -6.4], ["ikebana", 5.0, -6.6], ["chochin", 4.9, -1.5], ["bookshelf", 7.0, -6.7], ["fuzukue", 8.0, -4.0],
+				["shamisen", 9.5, -6.7], ["bonsai", 9.4, -2.0], ["maneki_neko", -9.5, 0.0], ["kingyo_bachi", -7.0, 0.0], ["futon", -3.5, 2.5],
+				["tansu", -4.5, -0.6], ["shokudai", -1.5, 4.5], ["hotaru_kago", -5.5, 4.5], ["ofuro", 0.75, 2.0], ["byobu", 4.5, -0.8],
+				["kimono_rack", 4.5, 4.5], ["cat_bed", 8.0, 2.0], ["furin", 9.5, 4.5]]
+			var items: Array = []
+			for k: int in put.size():
+				items.append({"id": "s%d" % k, "piece": String(put[k][0]), "x": float(put[k][1]), "z": float(put[k][2]), "turn": 0, "paid": 0})
+			game.house_rooms = {"_items": items if name != "i3_house_new" else items.slice(0, 7), "_next": 99, "_v2": true,
+				"_level": 1 if name == "i3_house_new" else 4, "_lights": name != "i3_house_dark"}
+			if _interior != null and is_instance_valid(_interior):
+				_interior.close()
+				_interior = null
+			if places.places[&"farm"].has_method("set_hour"):
+				places.places[&"farm"].set_hour(10.0 if name == "i3_house_new" else 21.5)
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_farmhouse(places.places[&"farm"]))
 		"farmhouse":
 			places.switch_to(&"farm")
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
@@ -8334,7 +8358,7 @@ var _interior: FarmhouseInterior
 
 
 func open_farmhouse(p: PlaceBase) -> void:
-	guide("farmhouse")
+	# (polish-03 #29: "remove the text inside: players discover things themselves": no first-time card here)
 	if _interior != null and is_instance_valid(_interior):
 		return
 	hud.close_popups()

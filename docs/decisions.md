@@ -4803,3 +4803,27 @@ Ours now does the same, replacing polish-01 #19–20 and polish-02 #24 where the
 - Test `test_land_like_hibi`.
 Old rules replaced: polish-01 #19 ("buy more one at a time, choose which", now the next in order) and polish-02 #24 (a
 card per plot).
+
+## D352 — Polish-03 #29: the farmhouse twice the size, rooms to unlock, furniture art, lights (11 Dec 2026)
+
+- **The owner:** "Remove the text inside the farmhouse; every decoration needs its icon art; add many more
+  decorations: normal ones, ones with glowing lights, and animated ones; a lights on/off option; make the farmhouse 2×
+  bigger, with more rooms to unlock, like Hibi Town (read how Hibi Town does rooms and copy the flow); the shop is the
+  build shop."
+- **Hibi Town's flow, copied:** its house grows in levels ("Make it bigger · coins, from level N"; house_window.gd);
+  each level opens more of the floor, rooms not built yet stay dark. Here: `HouseRules.HOUSE_STEPS` (3 steps),
+  `ROOM_LEVEL` per room, `upgrade_house {}` (refuses `locked`, `not_enough_coins`, `top_level`; confirmed with the
+  Buy? card), `fits` refuses `room_closed`. The interior is rebuilt round the new rooms at once.
+- **The house:** 20 × 12 m + engawa (was 14 × 8): 272 m² with the engawa against 134 (2.0×). Floors from the rooms'
+  data (`FLOOR_KIND`: doma, tatami, stone, slats, planks, engawa); partitions found from shared room edges, a 1 m gap
+  in each. An older save's furniture is moved into the same room of the bigger house (`OLD_RECTS`, once: `_v2`).
+- **No text inside:** room name labels, the title, the placing hint and the first-time guide card removed; only the
+  reason a piece can't stand there shows while placing.
+- **Furniture:** 27 pieces (13 redrawn at the realistic level, 14 new), each with its picture. `FURNITURE` gains a
+  kind: "light" pieces carry an OmniLight; "anim" pieces have Anim* parts moved by `FarmhouseInterior._animate`.
+  The shop notes "It glows…" / "Something in it moves.".
+- **Lights:** `house_lights {on}` (a switch, nothing paid or given), saved in `house_rooms._lights`; off hides the room
+  lamps and the pieces' lights (the house goes moonlit at night).
+- **Tests:** test_farmhouse_rooms.gd (2× floor, rooms apart, steps and refusals, lights saved, models + pictures +
+  moving parts, old furniture moved in); test_farm_land.gd moved to the new rooms. Shots i3_house / _dark / _new,
+  i3_furniture_icons.
