@@ -267,9 +267,6 @@ msgstr "新しいレベル"
 msgid "A new plot, anywhere on the farm"
 msgstr "新しい畑を農場のどこにでも"
 
-msgid "A new rice paddy!"
-msgstr "新しい田んぼ！"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新しい田んぼを農場のどこにでも"
 
@@ -299,9 +296,6 @@ msgstr "珍しいお客さん"
 
 msgid "A rare seed"
 msgstr "珍しい種"
-
-msgid "A rice paddy for sale"
-msgstr "売り田んぼ"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特別な注文：ふみおばあちゃんがお餅をほしがっています。クリックして受けて、注文から届けましょう。"
@@ -392,6 +386,9 @@ msgstr "注文枠がいっぱいです。先にひとつ届けましょう。"
 
 msgid "All other stalls"
 msgstr "ほかの屋台すべて"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "畑の土地はすべてあなたのものです。農園のどこにでも追加できます。"
 
 msgid "All the land"
 msgstr "すべての土地"
@@ -699,12 +696,6 @@ msgstr "%d個買う"
 msgid "Buy a seat"
 msgstr "席を買う"
 
-msgid "Buy and clear this plot"
-msgstr "この区画を買って開く"
-
-msgid "Buy and flood this paddy"
-msgstr "この田んぼを買って水を張る"
-
 msgid "Buy for"
 msgstr "買値"
 
@@ -839,9 +830,6 @@ msgstr "レシピを選んで「作る」。材料は倉から使います。\n�
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "レシピを選びます：下に描かれた品物が蔵から使われます。"
-
-msgid "Choose where (R turns it)"
-msgstr "場所を選ぶ（Rで回転）"
 
 msgid "Citizens"
 msgstr "住人"
@@ -1010,6 +998,9 @@ msgstr "荷箱を積みました"
 
 msgid "Crates"
 msgstr "木箱"
+
+msgid "Crop land"
+msgstr "畑"
 
 msgid "Crops growing"
 msgstr "育っている作物"
@@ -1181,6 +1172,12 @@ msgstr "レベルが上がるたびに新しい作物、店、飾りが開きま
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "田んぼ1枚：%s。次はもう少し高くなります。"
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "区画1つ：%s。次はもう少し高くなります。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
@@ -2550,9 +2547,6 @@ msgstr "はじめから"
 msgid "New land"
 msgstr "新しい土地"
 
-msgid "New land cleared: one more plot!"
-msgstr "土地を開きました：区画が一つ増えました！"
-
 msgid "New land! The market can grow here."
 msgstr "新しい土地！ここにも市を広げられます。"
 
@@ -2904,9 +2898,6 @@ msgstr "外へ（Esc）"
 msgid "Outside the map"
 msgstr "地図の外です"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "荒れ地：この区画は売り出し中"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "重ね表示 (O)：土地、水、道"
 
@@ -2915,6 +2906,9 @@ msgstr "概要"
 
 msgid "Packs the storehouse: more room."
 msgstr "蔵を詰めて整理：空きが増えます。"
+
+msgid "Paddy %d"
+msgstr "田んぼ %d"
 
 msgid "Pampas grass"
 msgstr "ススキ"
@@ -3039,6 +3033,9 @@ msgstr "広場の石畳"
 msgid "Please choose a kinder name"
 msgstr "もう少しやさしい名前にしてください"
 
+msgid "Plot %d"
+msgstr "区画 %d"
+
 msgid "Plots"
 msgstr "畑"
 
@@ -3050,6 +3047,9 @@ msgstr "ポチ"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "まず物を指してから「半額で売る」を押してください。"
+
+msgid "Ponds and more land"
+msgstr "池と土地"
 
 msgid "Ponkichi"
 msgstr "ぽん吉"
@@ -3245,6 +3245,9 @@ msgstr "カブトムシ"
 
 msgid "Rice"
 msgstr "米"
+
+msgid "Rice land"
+msgstr "田んぼ"
 
 msgid "Rice paddies"
 msgstr "田んぼ"
@@ -4115,6 +4118,9 @@ msgstr "この名前にする"
 
 msgid "This land is yours."
 msgstr "この土地はあなたのものです。"
+
+msgid "This one"
+msgstr "これ"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客して品出しもし、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。注文を受けるのはあなたです。"

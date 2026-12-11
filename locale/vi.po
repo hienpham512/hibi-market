@@ -267,9 +267,6 @@ msgstr "Cấp độ mới"
 msgid "A new plot, anywhere on the farm"
 msgstr "Một luống mới, đặt ở đâu trong trang trại cũng được"
 
-msgid "A new rice paddy!"
-msgstr "Thêm một ruộng lúa!"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Một ruộng lúa mới, đặt ở đâu trong trang trại cũng được"
 
@@ -299,9 +296,6 @@ msgstr "Một vị khách hiếm"
 
 msgid "A rare seed"
 msgstr "Một hạt giống hiếm"
-
-msgid "A rice paddy for sale"
-msgstr "Ruộng lúa đang bán"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Đơn đặc biệt: bà Fumi muốn bánh mochi. Nhấn vào bà, nhận đơn rồi giao từ mục Đơn hàng."
@@ -392,6 +386,9 @@ msgstr "Hết chỗ nhận đơn: giao một đơn trước đã."
 
 msgid "All other stalls"
 msgstr "Tất cả quầy khác"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "Toàn bộ đất ruộng đã là của bạn. Có thể đặt thêm ở bất kỳ đâu trong nông trại."
 
 msgid "All the land"
 msgstr "Toàn bộ đất đai"
@@ -699,12 +696,6 @@ msgstr "Mua %d"
 msgid "Buy a seat"
 msgstr "Mua chỗ ngồi"
 
-msgid "Buy and clear this plot"
-msgstr "Mua và khai hoang ô đất này"
-
-msgid "Buy and flood this paddy"
-msgstr "Mua và dẫn nước vào ruộng này"
-
 msgid "Buy for"
 msgstr "Giá mua"
 
@@ -839,9 +830,6 @@ msgstr "Chọn công thức rồi bấm Làm: nguyên liệu lấy từ nhà kho
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho."
-
-msgid "Choose where (R turns it)"
-msgstr "Chọn chỗ (R để xoay)"
 
 msgid "Citizens"
 msgstr "Cư dân"
@@ -1010,6 +998,9 @@ msgstr "Đã chất thùng hàng"
 
 msgid "Crates"
 msgstr "Thùng thưa"
+
+msgid "Crop land"
+msgstr "Đất trồng trọt"
 
 msgid "Crops growing"
 msgstr "Cây đang lớn"
@@ -1181,6 +1172,12 @@ msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang t
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "Mỗi ruộng lúa: %s. Ruộng sau đắt hơn một chút."
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "Mỗi ô đất: %s. Ô sau đắt hơn một chút."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Mỗi lần bán ở đây mất %s giây (cấp %d). Nâng cấp quầy hoặc thuê người bán sẽ nhanh hơn; hàng dài trong thị trấn đông đúc nghĩa là nên mở thêm quầy."
@@ -2550,9 +2547,6 @@ msgstr "Chơi mới"
 msgid "New land"
 msgstr "Đất mới"
 
-msgid "New land cleared: one more plot!"
-msgstr "Đã khai hoang: thêm một ô đất!"
-
 msgid "New land! The market can grow here."
 msgstr "Đất mới! Chợ có thể mở rộng ở đây."
 
@@ -2904,9 +2898,6 @@ msgstr "Ra ngoài (Esc)"
 msgid "Outside the map"
 msgstr "Ngoài bản đồ"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "Đất hoang: ô đất này đang bán"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "Lớp phủ (O): đất, nước, đường"
 
@@ -2915,6 +2906,9 @@ msgstr "Tổng quan"
 
 msgid "Packs the storehouse: more room."
 msgstr "Xếp gọn kho: thêm chỗ."
+
+msgid "Paddy %d"
+msgstr "Ruộng lúa %d"
 
 msgid "Pampas grass"
 msgstr "Cỏ lau"
@@ -3039,6 +3033,9 @@ msgstr "Lát quảng trường"
 msgid "Please choose a kinder name"
 msgstr "Hãy chọn một cái tên dễ thương hơn"
 
+msgid "Plot %d"
+msgstr "Ô đất %d"
+
 msgid "Plots"
 msgstr "Ô ruộng"
 
@@ -3050,6 +3047,9 @@ msgstr "Pochi"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Trỏ vào một món trước, rồi bấm Bán nửa giá."
+
+msgid "Ponds and more land"
+msgstr "Ao và thêm đất"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
@@ -3245,6 +3245,9 @@ msgstr "Bọ hung tê giác"
 
 msgid "Rice"
 msgstr "Lúa gạo"
+
+msgid "Rice land"
+msgstr "Đất lúa"
 
 msgid "Rice paddies"
 msgstr "Ruộng lúa"
@@ -4115,6 +4118,9 @@ msgstr "Đây là tên của chúng ta"
 
 msgid "This land is yours."
 msgstr "Mảnh đất này là của bạn."
+
+msgid "This one"
+msgstr "Ô này"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Nơi này tự phục vụ khách. Người bán được thuê phục vụ nhanh hơn và bày thêm hàng, được trả công mỗi ngày lúc nửa đêm; thuê họ trong mục Nhân viên. Đơn hàng do bạn tự nhận."

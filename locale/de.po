@@ -267,9 +267,6 @@ msgstr "Eine neue Stufe"
 msgid "A new plot, anywhere on the farm"
 msgstr "Ein neues Beet, überall auf dem Hof"
 
-msgid "A new rice paddy!"
-msgstr "Ein neues Reisfeld!"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Ein neues Reisfeld, überall auf dem Hof"
 
@@ -299,9 +296,6 @@ msgstr "Ein seltener Gast"
 
 msgid "A rare seed"
 msgstr "Ein seltener Samen"
-
-msgid "A rice paddy for sale"
-msgstr "Ein Reisfeld zu verkaufen"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Ein Sonderwunsch: Oma Fumi möchte Mochi. Klicke sie an, nimm an und liefere über die Aufträge."
@@ -392,6 +386,9 @@ msgstr "Alle Bestellplätze sind voll: liefere zuerst eine."
 
 msgid "All other stalls"
 msgstr "Alle anderen Stände"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "Das ganze Feld gehört dir. Mehr kannst du überall auf dem Hof platzieren."
 
 msgid "All the land"
 msgstr "Alles Land"
@@ -699,12 +696,6 @@ msgstr "%d kaufen"
 msgid "Buy a seat"
 msgstr "Einen Sitz kaufen"
 
-msgid "Buy and clear this plot"
-msgstr "Dieses Beet kaufen und roden"
-
-msgid "Buy and flood this paddy"
-msgstr "Dieses Reisfeld kaufen und fluten"
-
 msgid "Buy for"
 msgstr "Kaufpreis"
 
@@ -839,9 +830,6 @@ msgstr "Wähle ein Rezept und Herstellen: Die Zutaten kommen aus dem Lagerhaus.\
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Wähle das Rezept: Es braucht die darunter gezeigten Waren aus deinem Lager."
-
-msgid "Choose where (R turns it)"
-msgstr "Ort wählen (R dreht)"
 
 msgid "Citizens"
 msgstr "Bewohner"
@@ -1010,6 +998,9 @@ msgstr "Kiste verladen"
 
 msgid "Crates"
 msgstr "Kisten"
+
+msgid "Crop land"
+msgstr "Ackerland"
 
 msgid "Crops growing"
 msgstr "Wachsende Pflanzen"
@@ -1181,6 +1172,12 @@ msgstr "Jede neue Stufe schaltet neue Pflanzen, Läden und Dekorationen frei."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Jedes frisst %s und gibt %s, alle %s."
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "Jedes Reisfeld: %s. Die nächsten kosten etwas mehr."
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "Jedes Beet: %s. Die nächsten kosten etwas mehr."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Jeder Verkauf dauert hier %s s (Stufe %d). Ein Ausbau oder ein Verkäufer macht ihn schneller; eine lange Schlange in einer belebten Stadt heißt: einen weiteren Stand eröffnen."
@@ -2550,9 +2547,6 @@ msgstr "Neues Spiel"
 msgid "New land"
 msgstr "Neues Land"
 
-msgid "New land cleared: one more plot!"
-msgstr "Neues Land gerodet: ein Beet mehr!"
-
 msgid "New land! The market can grow here."
 msgstr "Neues Land! Der Markt kann hier wachsen."
 
@@ -2904,9 +2898,6 @@ msgstr "Nach draußen (Esc)"
 msgid "Outside the map"
 msgstr "Außerhalb der Karte"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "Verwildertes Land: dieses Beet ist zu verkaufen"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "Übersicht (O): Land, Wasser, Wege"
 
@@ -2915,6 +2906,9 @@ msgstr "Überblick"
 
 msgid "Packs the storehouse: more room."
 msgstr "Packt das Lager: mehr Platz."
+
+msgid "Paddy %d"
+msgstr "Reisfeld %d"
 
 msgid "Pampas grass"
 msgstr "Pampasgras"
@@ -3039,6 +3033,9 @@ msgstr "Platzpflaster"
 msgid "Please choose a kinder name"
 msgstr "Bitte wähle einen freundlicheren Namen"
 
+msgid "Plot %d"
+msgstr "Beet %d"
+
 msgid "Plots"
 msgstr "Beete"
 
@@ -3050,6 +3047,9 @@ msgstr "Pochi"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Zeig zuerst auf ein Teil, dann Zum halben Preis verkaufen."
+
+msgid "Ponds and more land"
+msgstr "Teiche und mehr Land"
 
 msgid "Ponkichi"
 msgstr "Ponkichi"
@@ -3245,6 +3245,9 @@ msgstr "Nashornkäfer"
 
 msgid "Rice"
 msgstr "Reis"
+
+msgid "Rice land"
+msgstr "Reisland"
 
 msgid "Rice paddies"
 msgstr "Reisfelder"
@@ -4115,6 +4118,9 @@ msgstr "Das ist unser Name"
 
 msgid "This land is yours."
 msgstr "Dieses Land gehört dir."
+
+msgid "This one"
+msgstr "Dieses"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Dieser Ort bedient seine Kunden selbst. Ein eingestellter Verkäufer bedient schneller und füllt nach und wird jeden Tag um Mitternacht bezahlt; stelle ihn unter Personal ein. Bestellungen nimmst du selbst an."

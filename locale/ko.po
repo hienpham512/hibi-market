@@ -267,9 +267,6 @@ msgstr "새 레벨"
 msgid "A new plot, anywhere on the farm"
 msgstr "새 밭, 농장 어디에나"
 
-msgid "A new rice paddy!"
-msgstr "새 논!"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "새 논, 농장 어디에나"
 
@@ -299,9 +296,6 @@ msgstr "희귀 손님"
 
 msgid "A rare seed"
 msgstr "희귀한 씨앗"
-
-msgid "A rice paddy for sale"
-msgstr "판매 중인 논"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "특별 주문: 후미 할머니가 떡을 원해요. 할머니를 눌러 받은 뒤 주문에서 전달하세요."
@@ -392,6 +386,9 @@ msgstr "주문 칸이 가득 찼어요. 먼저 하나를 배달해요."
 
 msgid "All other stalls"
 msgstr "다른 모든 노점"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "밭의 땅은 모두 당신 것이에요. 농장 어디에나 더 놓을 수 있어요."
 
 msgid "All the land"
 msgstr "모든 땅"
@@ -699,12 +696,6 @@ msgstr "%d개 사기"
 msgid "Buy a seat"
 msgstr "좌석 사기"
 
-msgid "Buy and clear this plot"
-msgstr "이 밭을 사서 개간하기"
-
-msgid "Buy and flood this paddy"
-msgstr "이 논을 사서 물 대기"
-
 msgid "Buy for"
 msgstr "구매가"
 
@@ -839,9 +830,6 @@ msgstr "레시피를 고르고 만들기를 누르세요. 재료는 창고에서
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰여요."
-
-msgid "Choose where (R turns it)"
-msgstr "위치 고르기 (R로 회전)"
 
 msgid "Citizens"
 msgstr "주민"
@@ -1010,6 +998,9 @@ msgstr "짐 상자를 실었어요"
 
 msgid "Crates"
 msgstr "나무 상자"
+
+msgid "Crop land"
+msgstr "밭"
 
 msgid "Crops growing"
 msgstr "자라는 작물"
@@ -1181,6 +1172,12 @@ msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "논 한 칸: %s. 다음 것은 조금 더 비싸요."
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "밭 한 칸: %s. 다음 것은 조금 더 비싸요."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
@@ -2550,9 +2547,6 @@ msgstr "새 게임"
 msgid "New land"
 msgstr "새 땅"
 
-msgid "New land cleared: one more plot!"
-msgstr "새 땅을 개간했어요: 밭이 하나 늘었어요!"
-
 msgid "New land! The market can grow here."
 msgstr "새 땅! 여기까지 시장을 넓힐 수 있어요."
 
@@ -2904,9 +2898,6 @@ msgstr "밖으로 (Esc)"
 msgid "Outside the map"
 msgstr "지도 밖이에요"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "황무지: 이 밭은 판매 중이에요"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "오버레이 (O): 땅, 물, 길"
 
@@ -2915,6 +2906,9 @@ msgstr "개요"
 
 msgid "Packs the storehouse: more room."
 msgstr "창고를 정리해요: 공간이 늘어요."
+
+msgid "Paddy %d"
+msgstr "논 %d"
 
 msgid "Pampas grass"
 msgstr "억새"
@@ -3039,6 +3033,9 @@ msgstr "광장 포장"
 msgid "Please choose a kinder name"
 msgstr "조금 더 다정한 이름으로 해 주세요"
 
+msgid "Plot %d"
+msgstr "밭 %d"
+
 msgid "Plots"
 msgstr "밭"
 
@@ -3050,6 +3047,9 @@ msgstr "포치"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "먼저 물건을 가리킨 다음 반값에 팔기를 누르세요."
+
+msgid "Ponds and more land"
+msgstr "연못과 더 많은 땅"
 
 msgid "Ponkichi"
 msgstr "폰키치"
@@ -3245,6 +3245,9 @@ msgstr "장수풍뎅이"
 
 msgid "Rice"
 msgstr "쌀"
+
+msgid "Rice land"
+msgstr "논"
 
 msgid "Rice paddies"
 msgstr "논"
@@ -4115,6 +4118,9 @@ msgstr "이 이름으로 할래요"
 
 msgid "This land is yours."
 msgstr "이 땅은 당신 거예요."
+
+msgid "This one"
+msgstr "이것"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "이 가게는 손님을 스스로 응대해요. 고용한 판매원은 더 빨리 응대하고 물건을 채우며, 매일 자정에 급료를 받아요. '직원'에서 고용하세요. 주문은 직접 받으세요."

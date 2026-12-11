@@ -4350,3 +4350,11 @@ The orders side panel (ribbons stacked) is now a window with its sections as tab
 Neighbours (residents' wishes), Order board (the board's orders and ship crates). It opens on the first section with
 something in it (the order board when the board in the world is clicked), stays open after filling or giving (D226),
 and keeps itself up to date (it rebuilds only when something shown changed). Picture `orders_tabs`.
+
+## D319 — Polish-02 #24: a Land sale window (11 Dec 2026)
+Clicking a plot or paddy not bought yet, or a 売地 board, opens **Land for sale**: Crop land, Rice land, and Ponds and
+more land (ponds and new farm areas, which the board sold before) as tabs on the left; it opens on the section that
+matches what was clicked. Every plot (or paddy) not bought is a card, the clicked one first ("This one · Plot 19"),
+each at the next price (#14: priced by how many are bought; economy.md), bought with the confirmation card; the window
+stays open to keep buying. When the field is all bought, a card places a plot anywhere on the farm. The old bubbles are
+gone. Picture `land_sale`.

@@ -267,9 +267,6 @@ msgstr "Новый уровень"
 msgid "A new plot, anywhere on the farm"
 msgstr "Новая грядка в любом месте фермы"
 
-msgid "A new rice paddy!"
-msgstr "Новое рисовое поле!"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "Новое рисовое поле в любом месте фермы"
 
@@ -299,9 +296,6 @@ msgstr "Редкий гость"
 
 msgid "A rare seed"
 msgstr "Редкое семя"
-
-msgid "A rice paddy for sale"
-msgstr "Рисовое поле на продажу"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "Особый заказ: бабушка Фуми хочет моти. Нажмите на неё, примите заказ и отдайте его через «Заказы»."
@@ -392,6 +386,9 @@ msgstr "Все места для заказов заняты: сначала в�
 
 msgid "All other stalls"
 msgstr "Все остальные лавки"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "Вся земля поля ваша. Ещё можно поставить где угодно на ферме."
 
 msgid "All the land"
 msgstr "Вся земля"
@@ -699,12 +696,6 @@ msgstr "Купить %d"
 msgid "Buy a seat"
 msgstr "Купить место"
 
-msgid "Buy and clear this plot"
-msgstr "Купить и расчистить эту грядку"
-
-msgid "Buy and flood this paddy"
-msgstr "Купить и залить это поле"
-
 msgid "Buy for"
 msgstr "Цена покупки"
 
@@ -839,9 +830,6 @@ msgstr "Выберите рецепт и нажмите «Сделать»: ин
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Выберите рецепт: нужны товары, показанные под ним, со склада."
-
-msgid "Choose where (R turns it)"
-msgstr "Выбрать место (R — повернуть)"
 
 msgid "Citizens"
 msgstr "Жители"
@@ -1010,6 +998,9 @@ msgstr "Ящик погружен"
 
 msgid "Crates"
 msgstr "Ящики"
+
+msgid "Crop land"
+msgstr "Пашня"
 
 msgid "Crops growing"
 msgstr "Растущие культуры"
@@ -1181,6 +1172,12 @@ msgstr "Каждый новый уровень открывает новые к�
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "Каждый ест %s и даёт %s каждые %s."
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "Каждое поле: %s. Следующие чуть дороже."
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "Каждая грядка: %s. Следующие чуть дороже."
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
@@ -2550,9 +2547,6 @@ msgstr "Новая игра"
 msgid "New land"
 msgstr "Новая земля"
 
-msgid "New land cleared: one more plot!"
-msgstr "Земля расчищена: ещё одна грядка!"
-
 msgid "New land! The market can grow here."
 msgstr "Новая земля! Рынок может расти здесь."
 
@@ -2904,9 +2898,6 @@ msgstr "Наружу (Esc)"
 msgid "Outside the map"
 msgstr "За пределами карты"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "Заросшая земля: эта грядка продаётся"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "Слой (O): земля, вода, дорожки"
 
@@ -2915,6 +2906,9 @@ msgstr "Обзор"
 
 msgid "Packs the storehouse: more room."
 msgstr "Укладывает склад: больше места."
+
+msgid "Paddy %d"
+msgstr "Рисовое поле %d"
 
 msgid "Pampas grass"
 msgstr "Пампасная трава"
@@ -3039,6 +3033,9 @@ msgstr "Мощение площади"
 msgid "Please choose a kinder name"
 msgstr "Пожалуйста, выберите имя добрее"
 
+msgid "Plot %d"
+msgstr "Грядка %d"
+
 msgid "Plots"
 msgstr "Грядки"
 
@@ -3050,6 +3047,9 @@ msgstr "Поти"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "Сначала наведите на предмет, затем «Продать за полцены»."
+
+msgid "Ponds and more land"
+msgstr "Пруды и больше земли"
 
 msgid "Ponkichi"
 msgstr "Понкити"
@@ -3245,6 +3245,9 @@ msgstr "Жук-носорог"
 
 msgid "Rice"
 msgstr "Рис"
+
+msgid "Rice land"
+msgstr "Рисовые поля"
 
 msgid "Rice paddies"
 msgstr "Рисовые поля"
@@ -4115,6 +4118,9 @@ msgstr "Это наше имя"
 
 msgid "This land is yours."
 msgstr "Эта земля ваша."
+
+msgid "This one"
+msgstr "Этот"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Это место само обслуживает покупателей. Нанятый продавец обслуживает быстрее и пополняет товар и получает жалованье каждый день в полночь; нанять можно в разделе «Персонал». Заказы принимаете вы сами."

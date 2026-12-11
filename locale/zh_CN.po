@@ -267,9 +267,6 @@ msgstr "新的等级"
 msgid "A new plot, anywhere on the farm"
 msgstr "新田地，可放在农场任意处"
 
-msgid "A new rice paddy!"
-msgstr "新稻田！"
-
 msgid "A new rice paddy, anywhere on the farm"
 msgstr "新稻田，可放在农场任意处"
 
@@ -299,9 +296,6 @@ msgstr "稀有客人"
 
 msgid "A rare seed"
 msgstr "稀有种子"
-
-msgid "A rice paddy for sale"
-msgstr "出售中的稻田"
 
 msgid "A special request: Grandma Fumi wants mochi. Click her, Take it, then deliver it from Orders."
 msgstr "特别订单：阿文奶奶想要年糕。点击她，接下订单，再从订单里交货。"
@@ -392,6 +386,9 @@ msgstr "订单栏已满：先交付一个吧。"
 
 msgid "All other stalls"
 msgstr "其他所有摊位"
+
+msgid "All the field's land is yours. More can be placed anywhere on the farm."
+msgstr "田地已全部归你。还可以在农场任意处再放置。"
 
 msgid "All the land"
 msgstr "所有土地"
@@ -699,12 +696,6 @@ msgstr "买%d个"
 msgid "Buy a seat"
 msgstr "购买座位"
 
-msgid "Buy and clear this plot"
-msgstr "买下并开垦这块地"
-
-msgid "Buy and flood this paddy"
-msgstr "买下并灌溉这块稻田"
-
 msgid "Buy for"
 msgstr "购买价"
 
@@ -839,9 +830,6 @@ msgstr "选择配方并点“制作”：材料从仓库中取用。\n多件商�
 
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
-
-msgid "Choose where (R turns it)"
-msgstr "选择位置（R旋转）"
 
 msgid "Citizens"
 msgstr "居民"
@@ -1010,6 +998,9 @@ msgstr "货箱已装船"
 
 msgid "Crates"
 msgstr "木箱"
+
+msgid "Crop land"
+msgstr "耕地"
 
 msgid "Crops growing"
 msgstr "生长中的作物"
@@ -1181,6 +1172,12 @@ msgstr "每升一级都会解锁新作物、商店和装饰。"
 
 msgid "Each one eats %s and gives %s every %s."
 msgstr "每只吃%s，产出%s（每%s一次）。"
+
+msgid "Each paddy you buy: %s. The next ones cost a little more."
+msgstr "每块稻田：%s。之后的会稍贵一些。"
+
+msgid "Each plot you buy: %s. The next ones cost a little more."
+msgstr "每块地：%s。之后的会稍贵一些。"
 
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
@@ -2550,9 +2547,6 @@ msgstr "新游戏"
 msgid "New land"
 msgstr "新土地"
 
-msgid "New land cleared: one more plot!"
-msgstr "新土地开垦好了：多了一块地！"
-
 msgid "New land! The market can grow here."
 msgstr "新土地！市集可以在这里扩展了。"
 
@@ -2904,9 +2898,6 @@ msgstr "出去（Esc）"
 msgid "Outside the map"
 msgstr "在地图外"
 
-msgid "Overgrown land: this plot is for sale"
-msgstr "荒地：这块地正在出售"
-
 msgid "Overlay (O): land, water, paths"
 msgstr "叠加层 (O)：土地、水、道路"
 
@@ -2915,6 +2906,9 @@ msgstr "概览"
 
 msgid "Packs the storehouse: more room."
 msgstr "整理仓库：空间更多。"
+
+msgid "Paddy %d"
+msgstr "稻田 %d"
 
 msgid "Pampas grass"
 msgstr "芒草"
@@ -3039,6 +3033,9 @@ msgstr "广场铺石"
 msgid "Please choose a kinder name"
 msgstr "请换个更友善的名字"
 
+msgid "Plot %d"
+msgstr "地块 %d"
+
 msgid "Plots"
 msgstr "地块"
 
@@ -3050,6 +3047,9 @@ msgstr "波奇"
 
 msgid "Point at a piece first, then Sell for half."
 msgstr "先指向一个物件，再点“半价卖出”。"
+
+msgid "Ponds and more land"
+msgstr "池塘和更多土地"
 
 msgid "Ponkichi"
 msgstr "阿狸吉"
@@ -3245,6 +3245,9 @@ msgstr "独角仙"
 
 msgid "Rice"
 msgstr "稻米"
+
+msgid "Rice land"
+msgstr "稻田"
 
 msgid "Rice paddies"
 msgstr "稻田"
@@ -4115,6 +4118,9 @@ msgstr "就用这个名字"
 
 msgid "This land is yours."
 msgstr "这块地是你的。"
+
+msgid "This one"
+msgstr "这块"
 
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货，每天午夜领工钱；在“员工”里雇用。订单由你亲自接。"
