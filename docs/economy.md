@@ -70,3 +70,12 @@ farm ingredients (stall recipe lists). The vegetable stall sells raw produce onl
 Seasonal crops plantable only in season; rare seeds and trees drop from orders and customers (better odds from rarer
 customers; some sold by the trader ship for kokorozuke); Rare+ customers always bring long orders (3–6 items, longer
 time, bigger rewards).
+
+## Overnight additions (D250–D261, 11 Dec; first-guess numbers in HANDOFF)
+- Every sale pays coins; kokorozuke come only as tips (odds by tier), from rare orders, the cargo ship's full load,
+  lost items returned and achievements; they buy the trader ship's rare seeds and saplings.
+- Stall dishes are cooked at their stall from storehouse ingredients (`RecipeData.stall`); farm workshops make the
+  ingredients (miso, soy sauce, sweet bean paste, noodle dough, umeboshi, dashi).
+- Land: market plots rented by the day (6 % of the price) or bought; farm meadows bought; extra plots, paddies and
+  ponds priced per piece.
+- Ships: cargo crates pay ×1.35 of value; the trader sells for kokorozuke.

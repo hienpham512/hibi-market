@@ -1,19 +1,55 @@
 # HANDOFF — start here
 
-> **OVERNIGHT (10–11 Dec), in progress on `feature/d247-overnight`** (from main; nothing pushed or merged). Working
-> through `docs/requests/2026-12-10-owner-overnight-list.md` in its priority order. Done so far:
-> - D247 no floating words (icon pops, a mouse tooltip) · D248 name plates fit · D249 slim HUD, bell, Hide UI (H)
-> - D250 kokorozuke tips (coins for every sale) · D251 notifications (bell list, settings, Do-not-disturb)
-> - D252 farm: grass to the walls, walkers off water, natural tree bases, land boards outside fences, plots anywhere,
->   free 15° turns
-> - D253 food stalls cook their dishes (Cook tab); grill / sushi bench / noodle stall gone from the farm; new
->   ingredients and four new stalls
-> - D254 rare customers' long orders, rare seeds/trees, seasonal crops (15 new 3D crops)
-> - D255 lake lamps, new-resident card, home info · D256 a card and story for every NPC (62 chapters, 9 languages)
-> - D257 land office (Ishida, painted map, rent by the day) · D258 guard post + lost items, pharmacy requests, fishermen
-> Pictures: `docs/screenshots/overnight/` (local). Tests: all pass but the known budget test. Smoke play: no errors.
+**Start here — morning of 11 Dec (the overnight list, D247–D261).** Branch `feature/d247-overnight` (from main).
+Nothing pushed or merged: waiting for the owner's yes. All 28 items of
+`docs/requests/2026-12-10-owner-overnight-list.md` have a working first version; details per item in
+`docs/progress/2026-12-11-overnight-list.md`, decisions in `docs/decisions.md`.
 
-**State (10 Dec, night, D236–D243):** branch `feature/d123-factories`. Nothing merged or pushed (waiting for the
+**Done (decision numbers):**
+- D247 no floating words (icon pops; words in a mouse tooltip) · D248 name plates fit any name · D249 HUD: one slim
+  top-left strip, bell + Hide UI (eye or H) + Settings top right, one row of line icons at the bottom.
+- D250 kitsunebi → 心付け kokorozuke tips (coins for every sale; saves convert 1:1) · D251 notifications (3 cards top
+  right, bell list, per-type settings, Do-not-disturb, Dock-bounce background alerts).
+- D252 farm: grass to every wall, farm hands never on water, natural tree bases (no green circles), 売地 boards outside
+  the fences, plots/paddies placed anywhere once the fenced land is bought, free 15° turns (Shift: 1°).
+- D253 food stalls cook their dishes (Cook tab, straight onto the shelf); the grill, sushi bench and noodle stall left
+  the farm; miso, soy sauce, sweet bean paste, noodle dough, umeboshi, dashi, octopus; gyoza, okonomiyaki, tempura,
+  kakigōri stalls.
+- D254 Rare+ customers bring 3–6-item orders with kokorozuke; rare seeds and trees drop; 10 seasonal crops (planted
+  only in season) and 5 rare crops, all in 3D.
+- D255 lake lamps, the new resident's card, a home's residents · D256 every customer has a card and a story
+  (62 chapters in 10 languages).
+- D257 land office (Ishida, painted map, rent by the day or buy) · D258 番所 guard post with glowing lost items,
+  pharmacy herbal requests, two fishermen.
+- D259 cargo and trader ships on a schedule, notified 5 min before leaving and on arrival; a bigger boat stall.
+- D260 farmhouse interior (5 rooms, 13 furniture pieces), ponds, the east and south meadows to buy.
+- D261 achievements book (60 on 7 pages), town news board, seasonal festivals, herb-garden and harbour sets.
+
+**Pictures** (local, not committed): `docs/screenshots/overnight/` — `hud_market`, `hud_hidden`, `hud_farm`,
+`notifications`, `farm_ground`, `farm_land`, `stall_recipes`, `seasonal`, `market_night`, `home_card`, `npc_card`,
+`land_office`, `lost_item`, `ships`, `farmhouse`, `achievements`, `news`. Remake with `tools/overnight_shots.sh`.
+
+**Needs the owner's eye:**
+- Farmhouse rooms are plain coloured boxes (want Hibi Town textures and detail).
+- Placeholder buildings: the 4 new stalls reuse stall models; the land office is the notice board + Ishida; the guard
+  post is the fire watchtower alone; fishermen reuse the generic townsman.
+- The new item icons and crop plants (watermelon slice and golden rice sack especially).
+- The HUD's new layout and the line-icon bottom row (D87's full art stays elsewhere).
+- The boat stall's footprint turned 3×2: a stall already placed keeps its old cells.
+
+**First-guess balance numbers:** kokorozuke tip odds (2/4/8/14/25/40 %, ×1.5 at night); rare drop odds (1/2/5/8/12/20 %,
++5 % on long orders); long orders (Rare 3–4 goods ×1.6 … Legendary 5–6 ×3.0, kokorozuke 2/3/5/8); stall cook times
+(20–60 s a portion); extra plots 400+100 (paddies 700+150, ponds 350+150); meadows 800 / 1,500; rent 6 % of the
+plot price a day; lost items 25 coins, 35 % kokorozuke; herbal request ×1.5 value + 20; fish 60 % price, 6 a day;
+ships (cargo 20/40 min, trader 15/45 min, crates ×1.35, trader seeds 4+ kokorozuke, sapling 12); furniture 40–300.
+
+**Tests:** `tools/run_tests.sh` 268 pass; the known failure is `test_placeholders_within_budget`.
+`tools/smoke_play.sh`: no errors, median frame 10 ms (slow-frame counts swing with this Mac's load).
+
+**Left out (see the progress file):** brewed tea as a tea-house recipe; season-only oden / kakigōri stalls; real OS
+notifications (no Godot API); the graphify graph not rebuilt.
+
+> **10 Dec, night (D236–D243):** branch `feature/d123-factories` (merged into main since). Nothing merged or pushed (waiting for the
 owner's yes). Unit tests: 256 pass; the one known failure is `test_placeholders_within_budget` (the owner's
 modified placeholder models are over the triangle budget: the owner's call). `tools/smoke_play.sh`: no errors.
 
