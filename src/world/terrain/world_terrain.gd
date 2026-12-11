@@ -103,6 +103,9 @@ func height(x: float, z: float) -> float:
 		h = lerpf(minf(h, carve), h, keep)
 	for key: Variant in banks:
 		var bk: Array = banks[key]
+		var along: Vector2 = Vector2(bk[1]) - Vector2(bk[0])
+		if (Vector2(x, z) - Vector2(bk[0])).dot(along) < 0.0:
+			continue  # (the owner, 11 Dec: "the water keeps flowing under the bridge": no bank behind the deck's end)
 		var d: float = _distance_to_line(Vector2(x, z), PackedVector2Array([bk[0], bk[1]]))
 		var hw: float = float(bk[2])
 		if d < hw + BANK_EASE and h < float(bk[3]):

@@ -3775,3 +3775,6 @@ The owner (11 Dec, with a picture of the farm tool bar: "this needs to be remove
   runs the market fast and lists anyone standing where the ground is under water: about 40 before, 0 after). Shop
   lines by the shore end where the water begins; a visitor's step to a spot in the water, or straight over it, is
   skipped; townsfolk never start beside a path in the water nor sit on a bench at the water's edge.
+- **Water under the bridges** (the owner: "the water needs to keep connecting under the bridge"): D218's banks at a
+  bridge's ends eased into the land 3.2 m all round, so on a narrow river the two ends met under the deck and filled
+  it with grass. A bank now rises only on the land side of the deck's end (`WorldTerrain.height`).
