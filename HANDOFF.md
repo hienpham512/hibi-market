@@ -1,5 +1,26 @@
 # HANDOFF — start here
 
+**Start here — 11 Dec, evening (polish-01 done: D272–D294).** Same branch `feature/d247-overnight`; nothing pushed or
+merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md` are built in its priority order
+(item 29 as asked: a list and a rule, not the redraw). Per item, how to test and the honest gaps:
+`docs/progress/2026-12-11-polish-01.md`.
+- New this evening: the farm's build mode as Hibi Town's (Place…, Cancel, Done; trees cleared with the cleaning tool for
+  half back: D291); the **Forest**, a third place reached from the farm (森 plaque, F3) where all gathering now happens,
+  with herbs, mushrooms and beetles (the net) (D292); **Iwao's tool shop** on the farm (kept tools, farming items,
+  axe/saw/pickaxe) (D292); the fishermen are Old Tetsu and Sota from the cast (D293); icons-match-the-world rule and
+  `docs/requests/icon-redraw.md` (D294).
+- Tests 306 pass (the known `test_placeholders_within_budget` fails). Smoke: no errors; median 9.1 ms market + farm,
+  7.6 ms forest. The smoke run now visits the forest too.
+
+**NEXT**
+1. The owner reviews the branch (pictures in `docs/screenshots/overnight/`: build_farm, forest, tool_shop,
+   tool_shop_farm, fishermen, sits_on, seats, farm_plots, paddies…) and says yes to merge, or what to change.
+2. Item 29's redraw: a test sheet of 8 icons in the world's look for the owner's yes, then the list.
+3. Open questions for the owner: keep the market's overgrown-land obstacles (D292)? Tetsu as both fisherman and
+   customer (D293)? The tool shop's own building model (it reuses the wholesaler's)?
+4. Left from item 39: lantern reflections on water, "path" as a surface.
+5. Tune the first-guess prices (plots, shelves, seats, rush, tools) after a playtest.
+
 **Start here — 11 Dec, daytime (the owner's fixes after the overnight list: D262–D271).** Same branch
 `feature/d247-overnight`; nothing pushed or merged. Next: `docs/requests/polish-01.md` (44 items, priority order at its
 end), started after these.

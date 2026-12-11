@@ -69,6 +69,13 @@ painted at 256 or 512 px (`assets/ui/art/items/<id>.png`), customers as portrait
 8. Regulars book (常連さん帳)
 9. Settings (language, audio, display, controls)
 
+### Polish-01 additions (11 Dec)
+- The place plaques: 森 Forest · 畑 Farm · 市 Market (Japanese keeps the kanji; other languages the word only); the
+  Forest's plaque shows only on the farm and in the forest (D292).
+- The farm's build mode bar (D291): Place… bottom left, Cancel and Done bottom right; the dock steps aside.
+- Every purchase, sale and trade goes through one confirmation card (D280); currencies are always pictures (D279).
+- Shop windows with a keeper: Tama's farm store, Iwao's tool shop (tabs Tools, Farming items, Clearing).
+
 ## Fonts
 - Japanese: M PLUS Rounded 1c (or similar rounded font) for UI; a brush-style font only for titles and signs.
 - Latin and Vietnamese: Baloo 2 (titles, numbers) and Nunito (body), as in Hibi Town (SIL OFL; both cover every Vietnamese diacritic).
