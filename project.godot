@@ -47,7 +47,7 @@ locale/translations=PackedStringArray("res://locale/ja.po", "res://locale/zh_CN.
 
 [rendering]
 
-textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_etc2_astc=false
 
 [shader_globals]
 
