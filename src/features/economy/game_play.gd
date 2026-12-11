@@ -5405,8 +5405,18 @@ func _look_at(node: Variant) -> void:
 		p.camera.target_position = (node as Node3D).global_position
 
 
-## Watches what the player would want told: orders with under a minute left, workshops done (D251). Called each second.
+## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
+## Called each second.
 func _notify_tick() -> void:
+	var ripe_now: int = 0
+	for key: Variant in game.fields:
+		var f: Dictionary = game.fields[key]
+		var tag: String = "%s:%d" % [key, int(f.get("planted_at", 0))]
+		if not _ready_told.has(tag) and MarketRules.growth(game, String(key)) >= 1.0:
+			_ready_told[tag] = true
+			ripe_now += 1
+	if ripe_now > 0 and not game.tutorial_active:
+		notify("ready", tr("%d plots ready to harvest") % ripe_now, func() -> void: places.switch_to(&"farm"), tr("%d plots ready to harvest"), "sickle")
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()

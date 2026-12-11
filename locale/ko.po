@@ -42,6 +42,9 @@ msgstr "%d봉지 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
 
+msgid "%d plots ready to harvest"
+msgstr "수확할 밭이 %d개 있어요"
+
 msgid "%d sold"
 msgstr "%d개 판매"
 

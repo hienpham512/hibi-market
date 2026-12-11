@@ -42,6 +42,9 @@ msgstr "%d pacchetti · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d pezzi copiati: V per incollare"
 
+msgid "%d plots ready to harvest"
+msgstr "%d campi pronti da raccogliere"
+
 msgid "%d sold"
 msgstr "%d venduti"
 

@@ -42,6 +42,9 @@ msgstr "%d 包 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
 
+msgid "%d plots ready to harvest"
+msgstr "有%d块田可以收获了"
+
 msgid "%d sold"
 msgstr "已售%d件"
 

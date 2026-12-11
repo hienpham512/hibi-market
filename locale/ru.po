@@ -42,6 +42,9 @@ msgstr "%d пакетов · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
 
+msgid "%d plots ready to harvest"
+msgstr "Готово к сбору: %d грядок"
+
 msgid "%d sold"
 msgstr "продано: %d"
 

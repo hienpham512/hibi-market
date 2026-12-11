@@ -42,6 +42,9 @@ msgstr "%d gói · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
 
+msgid "%d plots ready to harvest"
+msgstr "%d luống sẵn sàng thu hoạch"
+
 msgid "%d sold"
 msgstr "Đã bán %d"
 
