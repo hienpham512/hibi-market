@@ -423,6 +423,7 @@ func _process(delta: float) -> void:
 				var ask: Dictionary = game.requests[who]
 				if game.count(StringName(String(ask.get("item", "")))) >= int(ask.get("count", 1)):
 					ready += 1
+			ready += GamePlay.board_ready(game)  # (polish-02 #47: the board's orders and ship crates that can be filled, a ship in port)
 			_orders_badge.visible = ready > 0
 			((_orders_badge.get_child(0)) as Label).text = str(ready)
 	if _goals_card != null:  # (the goals step aside while a window, a bubble or a scene is open: nothing over them)

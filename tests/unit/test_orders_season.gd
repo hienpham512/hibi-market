@@ -51,3 +51,13 @@ func test_seasonal_crops_and_their_dishes() -> void:
 	assert_true(OrderRules.still_doable(game, {"watermelon": 2}), "an order for 2 still stands with 3 in store")
 	assert_false(OrderRules.still_doable(game, {"watermelon": 5}), "one for 5 doesn't")
 	game.free()
+
+
+func test_the_board_counts_what_can_be_filled() -> void:  # (polish-02 #47)
+	_setup(MONTHS.spring)
+	game.orders = [{"items": {"rice": 2}}, {"items": {"daikon": 50}, "ship": true}]
+	game.storehouse = {"rice": 5, "daikon": 1}
+	assert_eq(GamePlay.board_ready(game), 1, "one order can be filled now (no ship in port: the sea is closed)")
+	game.storehouse["daikon"] = 60
+	assert_eq(GamePlay.board_ready(game), 2, "and the ship's crate once its goods are in")
+	game.free()

@@ -148,6 +148,32 @@ func _on_happened(kind: StringName, amount: int) -> void:
 
 
 ## The current chapter's goals on the HUD (claimable ones with their button); when all are claimed, the chapter ends.
+## Polish-02 #47: what waits at the order board: its orders (ship crates too) that can be filled now, and a ship in
+## port. The Orders button's badge counts these too, and the board shows a ready marker in the world.
+static func board_ready(game: GameState) -> int:
+	var n: int = 0
+	for o: Variant in game.orders:
+		if OrderRules.ready_to_deliver(game, o):
+			n += 1
+	if Ships.open(game):
+		for ship: String in Ships.SCHEDULE:
+			if bool(Ships.phase(ship, game.now()).docked):
+				n += 1
+	return n
+
+
+func _board_marker(p: PlaceBase) -> void:
+	if p.layout == null:
+		return
+	for i: int in p.layout.pieces.size():
+		var pc: PlacePiece = p.layout.pieces[i]
+		if pc.model != null and pc.model.resource_path.ends_with("farm_order_board.glb") and i < p.piece_nodes.size() \
+				and p.piece_nodes[i] != null:
+			var n: int = board_ready(game)
+			_marker(p.piece_nodes[i], "orders" if n > 0 else "", 2.6, str(n) if n > 0 else "")
+			return
+
+
 var _auto_claiming: Dictionary = {}  # goal id -> true while its automatic claim is under way (polish-02 #9)
 
 
@@ -3313,6 +3339,8 @@ func _process(delta: float) -> void:
 		hud.set_weather(Weather.label(game.now()) + ("\n" + tip if not tip.is_empty() else ""))
 	if p is ForestBase:
 		_show_orchard(p)  # (its gathering spots smaller while they grow back)
+	if p is FarmBase:
+		_board_marker(p)
 	if p is FarmBase:
 		_show_orchard(p)
 		if not p.has_meta(&"land_shown"):

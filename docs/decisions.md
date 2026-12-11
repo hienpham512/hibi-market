@@ -4312,3 +4312,9 @@ The number over a stall or a person was a fixed pixel offset from the old icon s
 over people, it floated far to the side. Now (`GamePlay._tuck_badge`, in the shared world marker) it is placed from
 the picture's real size, tucked on its top-right corner, a little smaller (22 pt, thinner outline; smaller again on
 a half-size picture), for stalls, people and every other marker. Picture `markers`.
+
+## D314 — Polish-02 #47: the board tells when a ship order is ready (11 Dec 2026)
+`GamePlay.board_ready`: the board's orders and ship crates that can be filled now, plus a ship in port. The Orders
+button's badge counts them (with taken orders and wishes ready to give, as before), and the farm's order board shows
+a ready marker in the world with the count (the same style as the farm's ready count, polish-01 #12). Test: one order
+fillable counts 1; the ship's crate once its goods are in, 2.
