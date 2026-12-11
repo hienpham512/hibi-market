@@ -102,6 +102,9 @@ msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
 msgid "%s find: %s!"
 msgstr "Phát hiện %s: %s!"
 
+msgid "%s fishes here now: his catch is for sale every day."
+msgstr "%s giờ câu cá ở đây: mẻ cá của ông được bán mỗi ngày."
+
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"
 
@@ -1539,6 +1542,9 @@ msgstr "Lờ cá: đặt ở chỗ câu của vùng nước đã mở; một lú
 msgid "Fisher"
 msgstr "Người câu cá"
 
+msgid "Fisherman wanted"
+msgstr "Cần người câu cá"
+
 msgid "Fishing"
 msgstr "Câu cá"
 
@@ -1923,6 +1929,9 @@ msgstr "Tuyết dày"
 msgid "Hedge"
 msgstr "Hàng rào cây"
 
+msgid "Heita"
+msgstr "Heita"
+
 msgid "Helper"
 msgstr "Người giúp"
 
@@ -1952,6 +1961,9 @@ msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thư
 
 msgid "Hint: %s"
 msgstr "Gợi ý: %s"
+
+msgid "Hire %s"
+msgstr "Thuê %s"
 
 msgid "Hiring"
 msgstr "Thuê người"
@@ -2973,6 +2985,9 @@ msgstr "Okonomiyaki"
 msgid "Okonomiyaki stall"
 msgstr "Quầy okonomiyaki"
 
+msgid "Old Kanji"
+msgstr "Ông Kanji"
+
 msgid "Old Mother Nekomata"
 msgstr "Bà Nekomata"
 
@@ -3500,6 +3515,9 @@ msgstr "Miếu ven đường"
 
 msgid "Rocks"
 msgstr "Đá"
+
+msgid "Rokurō"
+msgstr "Rokurō"
 
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"

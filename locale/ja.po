@@ -102,6 +102,9 @@ msgstr "%sが落とし物をしました：%s。落ちた場所で光ってい�
 msgid "%s find: %s!"
 msgstr "%sの発見：%s！"
 
+msgid "%s fishes here now: his catch is for sale every day."
+msgstr "%sがここで釣りを始めました。毎日、釣果を売ってくれます。"
+
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
@@ -1539,6 +1542,9 @@ msgstr "魚わな：開いた水辺の釣り場に仕掛けると、しばらく
 msgid "Fisher"
 msgstr "釣り人"
 
+msgid "Fisherman wanted"
+msgstr "漁師募集"
+
 msgid "Fishing"
 msgstr "釣り"
 
@@ -1923,6 +1929,9 @@ msgstr "大雪"
 msgid "Hedge"
 msgstr "生け垣"
 
+msgid "Heita"
+msgstr "平太"
+
 msgid "Helper"
 msgstr "手伝い"
 
@@ -1952,6 +1961,9 @@ msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
+
+msgid "Hire %s"
+msgstr "%sを雇う"
 
 msgid "Hiring"
 msgstr "雇い入れ"
@@ -2973,6 +2985,9 @@ msgstr "お好み焼き"
 msgid "Okonomiyaki stall"
 msgstr "お好み焼き屋台"
 
+msgid "Old Kanji"
+msgstr "勘次じいさん"
+
 msgid "Old Mother Nekomata"
 msgstr "猫又のおばば"
 
@@ -3500,6 +3515,9 @@ msgstr "道端の祠"
 
 msgid "Rocks"
 msgstr "岩"
+
+msgid "Rokurō"
+msgstr "六郎"
 
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"

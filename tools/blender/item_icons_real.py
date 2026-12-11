@@ -4099,6 +4099,102 @@ def kokuto2():
 ALL.update({"porcelain": porcelain2, "silk": silk2, "glassware": glassware2, "kokuto": kokuto2})
 
 
+# --- polish-02 #32: the fisherman's belongings (world models, real size) --------------------------------------------------
+
+def fishing_rod_a():
+    """A Japanese bamboo rod (wazao), held at its grip at the origin and pointing along +y: tapering cane with its
+    darker nodes, a cord-wrapped grip, the line wound at the tip. 3.6 m."""
+    rnd = _plant_start(381)
+    pts = [(0, -0.35, 0), (0, 0.0, 0), (0, 1.2, 0.04), (0, 2.4, 0.02), (0, 3.6, -0.08)]
+    _tube("Cane", pts, [0.016, 0.015, 0.011, 0.007, 0.003], rgb(196, 168, 100), ring=10, grad=rgb(150, 120, 70))
+    pat(cp.PARTS[-1][0], "grain", axis="y")
+    for k_ in range(9):  # (the cane's nodes)
+        t = 0.05 + k_ * 0.11
+        y = -0.35 + 3.95 * t
+        r_ = 0.016 * (1.0 - t) + 0.004
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=r_ * 0.22, major_segments=16, minor_segments=6,
+                                         location=(0, y, 0.03 * math.sin(t * 3.0)), rotation=(math.pi / 2, 0, 0))
+        o = bpy.context.active_object
+        o.name = f"Node{k_}"
+        o.data.materials.append(M())
+        P(o, rgb(130, 100, 58))
+    for k_ in range(14):  # (the grip: cord wound round it)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.019, minor_radius=0.004, major_segments=16, minor_segments=6,
+                                         location=(0, -0.33 + k_ * 0.022, 0), rotation=(math.pi / 2, 0, 0))
+        o = bpy.context.active_object
+        o.name = f"Wrap{k_}"
+        o.data.materials.append(M())
+        P(o, rgb(70, 40, 30))
+    _plant_finish("fishing_rod_a")
+
+
+def fishing_float_a():
+    """A float (uki): a slim red and white lacquered body with its bright tip, the line's knot on top. 12 cm."""
+    _plant_start(382)
+    _tube("Uki", [(0, 0, -0.06), (0, 0, -0.02), (0, 0, 0.02), (0, 0, 0.06)], [0.002, 0.012, 0.011, 0.002], rgb(236, 230, 220), ring=14)
+    pat(cp.PARTS[-1][0], "glaze")
+    _tube("Red", [(0, 0, 0.018), (0, 0, 0.04), (0, 0, 0.065)], [0.0115, 0.008, 0.0015], rgb(214, 50, 40), ring=14)
+    pat(cp.PARTS[-1][0], "glaze")
+    _plant_finish("fishing_float_a")
+
+
+def fish_creel_a():
+    """A creel (biku): a round-bellied basket woven of split bamboo with a narrow neck, its woven lid, a carrying cord,
+    and two fish tails showing at the mouth."""
+    rnd = _plant_start(383)
+    body = lath("Basket", [(0.0, 0.0), (0.12, 0.0), (0.17, 0.08), (0.15, 0.2), (0.09, 0.27), (0.08, 0.3), (0.0, 0.3)], (0, 0, 0),
+                rgb(186, 156, 96), verts=48)
+    pat(body, "fibre", weave=True)
+    for k_ in range(6):  # (the weave's rings)
+        z = 0.03 + k_ * 0.045
+        r_ = [0.13, 0.16, 0.17, 0.16, 0.13, 0.095][k_]
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=0.005, major_segments=40, minor_segments=6, location=(0, 0, z))
+        o = bpy.context.active_object
+        o.name = f"Ring{k_}"
+        o.data.materials.append(M())
+        P(o, rgb(150, 122, 70))
+    pat(lath("Lid", [(0.0, 0.0), (0.095, 0.0), (0.09, 0.02), (0.0, 0.03)], (0, 0, 0.3), rgb(176, 146, 88), verts=40), "fibre", weave=True)
+    _tube("Cord", [(-0.12, 0, 0.24), (-0.1, 0, 0.42), (0.0, 0, 0.5), (0.1, 0, 0.42), (0.12, 0, 0.24)], [0.006] * 5, rgb(120, 90, 60), ring=8, cap=False)
+    for sgn in (-1, 1):
+        _membrane(f"Tail{sgn}", [Vector((sgn * 0.03, 0.0, 0.31)), Vector((sgn * 0.034, 0.0, 0.31))],
+                  [Vector((sgn * 0.06, 0.0, 0.4)), Vector((sgn * 0.01, 0.0, 0.41))], rgb(150, 160, 150), {"fin_tip": rgb(100, 110, 100)})
+    _plant_finish("fish_creel_a")
+
+
+def net_rack_a():
+    """A net drying rack: two weathered posts and a cross pole, a fishing net hung over it in soft folds (its knotted
+    mesh), cork floats along its edge, a coil of rope at the foot."""
+    rnd = _plant_start(384)
+    wood = rgb(138, 116, 88)
+    for sgn in (-1, 1):
+        rod(f"Post{sgn}", (sgn * 1.2, 0, 0), (sgn * 1.2, 0.05 * sgn, 1.8), 0.05, wood, wood=True)
+    rod("Pole", (-1.35, 0, 1.75), (1.35, 0, 1.75), 0.035, wood, wood=True)
+    for i in range(13):  # (the net: knotted cords hanging in folds, the meshes between them)
+        x = -1.1 + i * (2.2 / 12)
+        sway = 0.06 * math.sin(i * 1.7)
+        _tube(f"NetV{i}", [(x, 0.02, 1.74), (x + sway, 0.12, 1.2), (x - sway, 0.06, 0.6), (x, 0.1, 0.3)], [0.005] * 4, rgb(150, 136, 108),
+              ring=5, cap=False)
+    for k_ in range(9):
+        z = 1.66 - k_ * 0.16
+        pts = [(-1.1 + i * (2.2 / 12) + 0.06 * math.sin(i * 1.7) * min(1.0, (1.74 - z) / 0.5), 0.02 + 0.1 * min(1.0, (1.74 - z) / 0.6), z)
+               for i in range(13)]
+        _tube(f"NetH{k_}", pts, [0.004] * 13, rgb(140, 126, 98), ring=5, cap=False, smooth=1)
+    for i in range(7):  # (cork floats along the bottom edge)
+        ball(f"Cork{i}", 0.035, (-1.0 + i * 0.33, 0.1, 0.28), rgb(176, 132, 80), sc=(1.0, 0.8, 0.7), segs=12)
+    for k_ in range(4):  # (a coil of rope)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.16 - k_ * 0.01, minor_radius=0.012, major_segments=24, minor_segments=6,
+                                         location=(0.7, 0.45, 0.012 + k_ * 0.022))
+        o = bpy.context.active_object
+        o.name = f"Coil{k_}"
+        o.data.materials.append(M())
+        P(o, rgb(186, 160, 110))
+    _plant_finish("net_rack_a")
+
+
+ALL.update({n: (lambda f=f, n=n: _world(n, f)) for n, f in (("fishing_rod_a", fishing_rod_a), ("fishing_float_a", fishing_float_a),
+                                                            ("fish_creel_a", fish_creel_a), ("net_rack_a", net_rack_a))})
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

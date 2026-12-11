@@ -102,6 +102,9 @@ msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고
 msgid "%s find: %s!"
 msgstr "%s 발견: %s!"
 
+msgid "%s fishes here now: his catch is for sale every day."
+msgstr "%s이(가) 이제 여기서 낚시해요. 매일 잡은 고기를 팔아요."
+
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
 
@@ -1539,6 +1542,9 @@ msgstr "통발: 열린 물가의 낚시터에 설치하면 잠시 뒤 그 물의
 msgid "Fisher"
 msgstr "낚시꾼"
 
+msgid "Fisherman wanted"
+msgstr "어부 구함"
+
 msgid "Fishing"
 msgstr "낚시"
 
@@ -1923,6 +1929,9 @@ msgstr "폭설"
 msgid "Hedge"
 msgstr "산울타리"
 
+msgid "Heita"
+msgstr "헤이타"
+
 msgid "Helper"
 msgstr "도우미"
 
@@ -1952,6 +1961,9 @@ msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판�
 
 msgid "Hint: %s"
 msgstr "힌트: %s"
+
+msgid "Hire %s"
+msgstr "%s 고용"
 
 msgid "Hiring"
 msgstr "고용"
@@ -2973,6 +2985,9 @@ msgstr "오코노미야키"
 msgid "Okonomiyaki stall"
 msgstr "오코노미야키 노점"
 
+msgid "Old Kanji"
+msgstr "간지 할아버지"
+
 msgid "Old Mother Nekomata"
 msgstr "네코마타 할멈"
 
@@ -3500,6 +3515,9 @@ msgstr "길가 사당"
 
 msgid "Rocks"
 msgstr "바위"
+
+msgid "Rokurō"
+msgstr "로쿠로"
 
 msgid "Room for %d now"
 msgstr "이제 %d마리까지 들어가요"

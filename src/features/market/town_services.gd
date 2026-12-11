@@ -26,6 +26,20 @@ const HERBAL_GAP: int = 300
 const DOCTOR: String = "c19_midori"
 ## Fishermen: id -> the water they fish (the catch follows what that water gives).
 const FISHERMEN: Dictionary = {"fisher_river": "river", "fisher_lake": "lake"}
+## Polish-02 #33 (the owner: "opening land toward the river, lake or sea adds fishing spots; the player can hire more
+## fishermen"): each plot by the water, once the player has it, has a fishing spot for one more: [its water, his name].
+const FISHER_PLOTS: Dictionary = {"lakeside_north": ["lake", "Heita"], "far_bank": ["river", "Rokurō"], "port": ["sea", "Old Kanji"]}
+const _WORDS_FISHERS: Array = ["Heita", "Rokurō", "Old Kanji"]  # i18n
+const FISHER_HIRE: int = 300
+
+
+## Every fisherman at work: id -> his water (the two from the start and those hired).
+static func fishermen(state: GameState) -> Dictionary:
+	var out: Dictionary = FISHERMEN.duplicate()
+	for plot: Variant in state.fishers_hired:
+		if FISHER_PLOTS.has(String(plot)):
+			out["fisher_" + String(plot)] = String(FISHER_PLOTS[String(plot)][0])
+	return out
 const CATCH: Dictionary = {"river": ["ayu"], "lake": ["carp", "shijimi", "ayu"], "sea": ["tako", "tai", "nori"]}
 const FISH_DISCOUNT: float = 0.6
 const FISH_A_DAY: int = 6
@@ -38,7 +52,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"drop_lost", &"pick_lost", &"return_lost", &"herbal_new", &"deliver_herbal", &"buy_fish"]:
+	for action: StringName in [&"drop_lost", &"pick_lost", &"return_lost", &"herbal_new", &"deliver_herbal", &"buy_fish", &"hire_fisher"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -150,16 +164,31 @@ func _deliver_herbal(_r: BackendRequest) -> BackendResult:
 
 # --- the fishermen ------------------------------------------------------------------------------------------------
 
+## hire_fisher {plot}: one more fisherman at a plot by the water the player has (its water open).
+func _hire_fisher(r: BackendRequest) -> BackendResult:
+	var plot := String(r.payload.get("plot", ""))
+	if not FISHER_PLOTS.has(plot) or game.fishers_hired.has(plot):
+		return BackendResult.refuse("", &"bad_request")
+	if not game.land_plots.has(plot):
+		return BackendResult.refuse("", &"outside_land")
+	if not game.waters_open.has(String(FISHER_PLOTS[plot][0])) and String(FISHER_PLOTS[plot][0]) != "river":
+		return BackendResult.refuse("", &"water_closed")
+	if game.coins < FISHER_HIRE:
+		return BackendResult.refuse("", &"not_enough_coins")
+	game.coins -= FISHER_HIRE
+	game.spend("hiring", FISHER_HIRE)
+	game.fishers_hired[plot] = game.now()
+	game.notify()
+	return BackendResult.accept("", {"who": "fisher_" + plot})
+
 ## A fisherman's catch for sale today: {fish, count, price, day} (made on the first look of the day).
 static func catch_of(state: GameState, who: String) -> Dictionary:
 	var day: int = MarketRules.game_day(state.now())
 	var c: Dictionary = state.fishermen.get(who, {})
 	if int(c.get("day", -1)) == day:
 		return c
-	var water: String = String(FISHERMEN.get(who, "river"))
-	var pool: Array = CATCH.get(water, ["ayu"]).duplicate()
-	if state.waters_open.has("sea") and who == "fisher_lake":
-		pool.append_array(CATCH["sea"])  # (once the sea opens, the lake fisherman brings sea fish from the port too)
+	var water: String = String(fishermen(state).get(who, "river"))
+	var pool: Array = CATCH.get(water, ["ayu"]).duplicate()  # (#35: each his own water's fish: the sea's only from the sea)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(who + str(day))
 	var fish: String = String(pool[rng.randi() % pool.size()])
@@ -171,7 +200,7 @@ static func catch_of(state: GameState, who: String) -> Dictionary:
 
 func _buy_fish(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
-	if not FISHERMEN.has(who):
+	if not fishermen(game).has(who):
 		return BackendResult.refuse("", &"bad_request")
 	var c: Dictionary = catch_of(game, who)
 	var n: int = clampi(int(r.payload.get("count", 1)), 1, int(c.count))

@@ -101,3 +101,21 @@ func test_sea_trade_imports() -> void:  # (polish-02 #34)
 	assert_false(OrderRules.can_make(game, silk), "never asked for in orders: it can't be made")
 	game.free()
 	UtcClock.set_shared(null)
+
+
+func test_hiring_more_fishermen() -> void:  # (polish-02 #33)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 1000
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).error, &"outside_land", "the land first")
+	game.land_plots.append("far_bank")
+	assert_true(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).accepted, "a fisherman for the far bank")
+	assert_true(TownServices.fishermen(game).has("fisher_far_bank"), "at work now")
+	assert_eq(String(TownServices.catch_of(game, "fisher_far_bank").fish), "ayu", "the river's fish")
+	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "far_bank"})).error, &"bad_request", "one a spot")
+	game.land_plots.append("port")
+	assert_eq(backend.submit(BackendRequest.new(&"hire_fisher", {"plot": "port"})).error, &"water_closed", "the sea open first")
+	game.free()

@@ -4600,3 +4600,17 @@ its painted vine and flowers and a cup, a folded silk bolt with its cord and tas
 with its twisted stem, brown sugar lumps on a banana leaf), line icons, the store's pictures. Test in
 test_weather_rules. Economy note in economy.md.
 Not done: the store uses the warehouse model at every level (no upgrade look yet).
+
+## D340 — Polish-02 #32/#33: fishermen who really fish, and more of them (11 Dec 2026)
+- #32 `FisherRig`: each fisherman sits on the bank where the land meets his water (found, not assumed:
+  `_shore_seat`), facing it, in his `sit_ground` pose, his bamboo rod in his right hand (following the `hand.r`
+  bone) out over the water, the line to his float, and a fisherman's loop: wait (the float rides the ripples) → a
+  bite (it bobs and dips, the rod twitches) → the strike (the rod lifts, the float leaps out) → the cast (back and
+  forward, the float lands with a splash ring). Round him: his creel with two tails showing, a net drying on its rack,
+  his small boat moored along the bank. New world models drawn the realistic way: fishing_rod_a (cane with its nodes
+  and cord grip), fishing_float_a, fish_creel_a (woven split bamboo), net_rack_a (knotted net, corks, rope coil).
+- #33: each plot by the water, once the player has it, has a fishing spot (lakeside north: lake, the far bank: river,
+  the port: sea, its water open): a "Fisherman wanted" mark there; hiring (300 coins, `hire_fisher {plot}`) brings
+  Heita, Rokurō or Old Kanji, who fish there and sell part of their water's catch every day like Tetsu and Sota.
+  Each fisherman sells only his own water's fish (the lake no longer sells sea fish: #35). Test in test_weather_rules.
+  Picture `fishermen`.

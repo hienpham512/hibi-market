@@ -1135,6 +1135,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not fisher.is_empty():
 			open_fisherman(p as MarketBase, fisher)
 			return
+		for plot: Variant in _fisher_wanted:  # (#33: a spot waiting for a fisherman)
+			var mark: Node3D = _fisher_wanted[plot] as Node3D
+			if mark != null and is_instance_valid(mark) and Vector2(mark.global_position.x - point.x, mark.global_position.z - point.z).length() < 1.6:
+				_open_fisher_hire(p as MarketBase, String(plot), mark)
+				return
 		var ship: String = _ship_at(point)
 		if not ship.is_empty():
 			open_ship(ship)
@@ -1265,7 +1270,7 @@ func _unhandled_input(event: InputEvent) -> void:
 const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"buy_sapling", &"buy_animal", &"expand_pen",
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
-	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
+	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
 	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
@@ -7649,34 +7654,116 @@ func _pharmacy_tab(w: CatalogWindow) -> void:
 		w.note(tr(pages[open_n - 1].text))
 
 
-## Two fishermen on the shore, fishing; they sell part of the day's catch cheaply. They reuse a townsperson's model.
+## The fishermen on the banks (polish-02 #32/#33): each seated where the land meets his water, facing it, fishing
+## with his rod (FisherRig), his creel, net rack and boat round him; the two from the start by the lake's lanterns,
+## one more at each plot by the water once the player hires him; an empty spot waits at owned plots ("Fisherman
+## wanted"). They sell part of the day's catch cheaply.
+var _fisher_wanted: Dictionary = {}  # plot -> Node3D (the spot's marker)
+
+
 func _show_fishers(market: MarketBase) -> void:
-	if not _fishers.is_empty() or market.world == null or market.world.grid == null or market.lake_lamps == null:
+	if market.world == null or market.world.grid == null or market.lake_lamps == null or market.lake_lamps.lamps.size() < 2:
 		return
+	var crew: Dictionary = TownServices.fishermen(game)
+	for id: Variant in crew:
+		if _fishers.has(String(id)):
+			continue
+		var near: Vector2
+		if String(id) == "fisher_lake" or String(id) == "fisher_river":
+			var lamp: Vector3 = market.lake_lamps.lamps[0 if String(id) == "fisher_lake" else market.lake_lamps.lamps.size() - 1].global_position
+			near = Vector2(lamp.x, lamp.z)
+		else:
+			near = (MarketGrid.PLOTS[String(id).trim_prefix("fisher_")][0] as Rect2).get_center()
+		var seat: Array = _shore_seat(market, near)
+		if seat.is_empty():
+			continue
+		_add_fisher(market, String(id), seat[0], seat[1])
+	for plot: String in TownServices.FISHER_PLOTS:  # (#33: a spot waiting for a fisherman)
+		var wanted: bool = game.land_plots.has(plot) and not game.fishers_hired.has(plot)
+		var mark: Node3D = _fisher_wanted.get(plot) as Node3D
+		if wanted and (mark == null or not is_instance_valid(mark)):
+			var spot: Array = _shore_seat(market, (MarketGrid.PLOTS[plot][0] as Rect2).get_center())
+			if spot.is_empty():
+				continue
+			mark = Node3D.new()
+			mark.name = "FisherWanted_" + plot
+			market.add_child(mark)
+			mark.global_position = spot[0]
+			mark.set_meta(&"tooltip", tr("Fisherman wanted"))
+			_marker(mark, "net", 1.6, "", false, true)
+			_fisher_wanted[plot] = mark
+		elif not wanted and mark != null and is_instance_valid(mark):
+			mark.queue_free()
+			_fisher_wanted.erase(plot)
+
+
+## Where to sit by the water near a point: [seat (on dry land at the very edge), the flat way to the water]; [] none.
+func _shore_seat(market: MarketBase, near: Vector2) -> Array:
+	var water: float = LookDev.WATER_LEVEL
+	var best: Array = []
+	var best_d: float = INF
+	for r: int in range(0, 34, 2):
+		for k: int in maxi(1, r * 3):
+			var a: float = TAU * float(k) / float(maxi(1, r * 3))
+			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)
+			var h: float = market.walk_height(p.x, p.y)
+			if h < water + 0.12:
+				continue
+			for d: int in 8:  # (water within two metres, deep enough for a line)
+				var b: float = TAU * float(d) / 8.0
+				var q: Vector2 = p + Vector2(cos(b), sin(b)) * 2.0
+				if market.walk_height(q.x, q.y) < water - 0.35:
+					var dist: float = p.distance_to(near)
+					if dist < best_d:
+						best_d = dist
+						best = [Vector3(p.x, h, p.y), Vector3(cos(b), 0, sin(b))]
+					break
+		if not best.is_empty():
+			return best
+	return best
+
+
+func _add_fisher(market: MarketBase, id: String, seat: Vector3, dir: Vector3) -> void:
 	var scene := load(FISHER_MODEL) as PackedScene
-	if scene == null or market.lake_lamps.lamps.size() < 2:
-		return
-	var spots: Array[Vector3] = [market.lake_lamps.lamps[0].global_position, market.lake_lamps.lamps[market.lake_lamps.lamps.size() - 1].global_position]
-	var i: int = 0
-	for id: String in TownServices.FISHERMEN:
-		var c := MarketCharacter.new()
-		c.name = id
-		var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
-		c.model_scene = cast if cast != null else scene
-		if cast != null:  # (at work by the water: not also a customer, D293)
-			market.busy_ids[StringName(String(FISHER_CAST[id]).get_file().get_basename().trim_prefix("char_customer_"))] = true
-		c.lighting = market.lighting
-		c.pause_seconds = 0.0
-		c.shown = MarketCharacter.Shown.DAY
-		c.position = spots[i] + Vector3(1.4, 0, 0.6)
-		market.add_child(c)
-		c.play_action(&"work")
-		_fishers[id] = c
-		i += 1
+	var c := MarketCharacter.new()
+	c.name = id
+	var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
+	c.model_scene = cast if cast != null else scene
+	if cast != null:  # (at work by the water: not also a customer, D293)
+		market.busy_ids[StringName(String(FISHER_CAST[id]).get_file().get_basename().trim_prefix("char_customer_"))] = true
+	c.lighting = market.lighting
+	c.pause_seconds = 0.0
+	c.shown = MarketCharacter.Shown.DAY
+	c.position = seat
+	market.add_child(c)
+	c.rotation.y = atan2(dir.x, dir.z)
+	c.face_point = seat + dir * 5.0
+	c.play_action(&"sit_ground")
+	var rig := FisherRig.new()  # (#32: his rod, line and float, his creel, net rack and boat)
+	rig.name = "Rig_" + id
+	rig.character = c
+	rig.water_dir = dir
+	rig.water_level = LookDev.WATER_LEVEL
+	market.add_child(rig)
+	rig.build(seat, market.walk_height)
+	_fishers[id] = c
 
 
 func _fisher_at(market: MarketBase, point: Vector3) -> String:
 	return _id_under(_fishers)
+
+
+func _open_fisher_hire(market: MarketBase, plot: String, mark: Node3D) -> void:
+	var spec: Array = TownServices.FISHER_PLOTS[plot]
+	hud.bubble.open(mark.global_position + Vector3(0, 2.0, 0), market.camera, func(b: ActionBubble) -> void:
+		b.header("net", tr("Fisherman wanted") + " · " + tr(String(WATER_NAMES.get(String(spec[0]), String(spec[0])))))
+		b.action("person", tr("Hire %s") % tr(String(spec[1])), func() -> void:
+			var r: BackendResult = await ask(&"hire_fisher", {"plot": plot})
+			if r.accepted:
+				_sound(&"chime")
+				hud.bubble.close()
+				hud.toast(tr("%s fishes here now: his catch is for sale every day.") % tr(String(spec[1]))),
+			game.coins >= TownServices.FISHER_HIRE, Money.t("%d銭") % TownServices.FISHER_HIRE, &"buy"))
 
 
 func open_fisherman(market: MarketBase, who: String) -> void:

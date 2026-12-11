@@ -102,6 +102,9 @@ msgstr "%s a perdu quelque chose : %s. Ça brille là où c'est tombé."
 msgid "%s find: %s!"
 msgstr "Trouvaille %s : %s !"
 
+msgid "%s fishes here now: his catch is for sale every day."
+msgstr "%s pêche ici maintenant : sa prise est en vente chaque jour."
+
 msgid "%s has a new story chapter"
 msgstr "%s a un nouveau chapitre d'histoire"
 
@@ -1539,6 +1542,9 @@ msgstr "Nasse : posez-la à un coin de pêche d'une eau ouverte ; au bout d'un m
 msgid "Fisher"
 msgstr "Pêcheur"
 
+msgid "Fisherman wanted"
+msgstr "Pêcheur recherché"
+
 msgid "Fishing"
 msgstr "Pêche"
 
@@ -1923,6 +1929,9 @@ msgstr "Forte neige"
 msgid "Hedge"
 msgstr "Haie"
 
+msgid "Heita"
+msgstr "Heita"
+
 msgid "Helper"
 msgstr "Aide"
 
@@ -1952,6 +1961,9 @@ msgstr "Belle ambiance ; porte chance à la boutique qu'elle visite (ventes en b
 
 msgid "Hint: %s"
 msgstr "Indice : %s"
+
+msgid "Hire %s"
+msgstr "Engager %s"
 
 msgid "Hiring"
 msgstr "Embauches"
@@ -2973,6 +2985,9 @@ msgstr "Okonomiyaki"
 msgid "Okonomiyaki stall"
 msgstr "Stand d'okonomiyaki"
 
+msgid "Old Kanji"
+msgstr "Le vieux Kanji"
+
 msgid "Old Mother Nekomata"
 msgstr "Mère Nekomata"
 
@@ -3500,6 +3515,9 @@ msgstr "Petit sanctuaire"
 
 msgid "Rocks"
 msgstr "Rochers"
+
+msgid "Rokurō"
+msgstr "Rokurō"
 
 msgid "Room for %d now"
 msgstr "Place pour %d maintenant"

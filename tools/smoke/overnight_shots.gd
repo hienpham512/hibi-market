@@ -49,7 +49,7 @@ func _process(_delta: float) -> bool:
 		print("SHOTS done")
 		return true
 	_setup(shots[idx])
-	wait = 420 if shots[idx] in ["forest_finds", "river", "river_b", "boats"] else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
+	wait = 420 if shots[idx] in ["forest_finds", "river", "river_b", "boats", "fishermen"] else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
 	return false
 
 

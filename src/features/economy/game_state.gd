@@ -45,6 +45,7 @@ var guides_seen: Array = []
 var stall_seats: Dictionary = {}
 var land_v2: bool = true
 var order_season: String = ""
+var fishers_hired: Dictionary = {}  # plot -> UTC hired: the fishermen hired at the plots by the water (polish-02 #33)
 var boat_bought: Dictionary = {}  # cargo ship's away visit -> {fish: bought from the fishing boats} (polish-02 #36)
 var gather_wait: Dictionary = {}  # forest spot -> seconds it takes to grow back after its last find (polish-02 #31)
 var goals_seen: Array = []
@@ -450,6 +451,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"guides_seen": [],      # first-time guides already shown (D267)
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
+	"fishers_hired": {},    # plot -> when its fisherman was hired (polish-02 #33)
 	"boat_bought": {},      # what was bought from the fishing boats this time (polish-02 #36)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
