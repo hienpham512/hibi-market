@@ -90,3 +90,6 @@ special.
 ## Shelves and upgrades (polish-01 item 15, D283)
 Shop shelves by level: 5×15, 6×25, 8×35, 10×50 (goods × each); restaurant menus 4×12, 5×18, 6×26, 8×36. A place's
 upgrade costs 100·n^1.9 coins. Selling a placed piece gives back half its price (D283).
+
+## Rush (polish-01 item 18, D285)
+Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke per 5 minutes left (at least 1).

@@ -1100,7 +1100,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat"]
+	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
@@ -1179,6 +1179,8 @@ func _reason(error: StringName) -> String:
 	match error:
 		&"not_enough_coins", &"not_enough":
 			return tr("Not enough money yet.")
+		&"not_enough_fox":
+			return tr("Not enough kokorozuke yet.")
 		&"missing_ingredients":
 			return tr("Missing ingredients in the storehouse.")
 		&"locked":
@@ -1296,6 +1298,7 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 			if g < 1.0:
 				b.amounts([[String(crop.id), tr(crop.display_name) + "  ×%d  ·  " % crop.harvest + Money.t("%d銭") % MarketRules.sell_price(game, crop)]])
 				b.progress(g, _time(int(ceil((1.0 - g) * crop.grow_seconds))))  # (polish-01 item 5: yield, sell price, time left)
+				_rush_actions(b, "field", key)
 			else:
 				b.action("sickle", tr("Harvest"), func() -> void:
 					hold("sickle")
@@ -1973,9 +1976,15 @@ func click_animal(p: PlaceBase, id: String, index: int) -> void:
 			await _collect_animal(p, id, index)
 			hold("basket")
 			_passed_animal = "%s:%d" % [id, index]
-		_:
-			var left: int = int(MarketRules.pen(game, id)[index]) - game.now()
-			p.float_pop(_animal_spot(p, id, index) + Vector3(0, 1.2, 0), "clock", _time(maxi(left, 0)), Color("fff1d6"))
+		_:  # (eating: how long, and Rush: polish-01 item 18)
+			var key: String = "%s:%d" % [id, index]
+			hud.bubble.open(_animal_spot(p, id, index) + Vector3(0, 1.4, 0), p.camera, func(b: ActionBubble) -> void:
+				var left: int = MarketRules.rush_left(game, "animal", key)
+				if left <= 0:
+					b.close()
+					return
+				b.progress(MarketRules.animal_progress(game, id, index), _time(left))
+				_rush_actions(b, "animal", key))
 
 
 func _build_farm(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -2179,6 +2188,12 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			col.add_child(t)
+			if started and left > 0 and i == 0:  # (polish-01 item 18: the job being made, done now)
+				var price: Vector2i = MarketRules.rush_price(game, "craft", ws)
+				var rush: Button = UiStyle.button(tr("Rush") + " " + Money.t("%d銭") % price.x, 9)
+				rush.tooltip_text = tr("Finish it now")
+				rush.pressed.connect(func() -> void: _rush(ws, "craft", "coins"))
+				col.add_child(rush)
 			if not started:  # (the owner, 11 Dec: waiting jobs can be put earlier or later)
 				var arrows := HBoxContainer.new()
 				arrows.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -7368,3 +7383,23 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
 		seat.look_at(seat.position + slot.front(), Vector3.UP)
 		holder.add_child(seat)
 		ToonMaterials.apply(seat)
+
+
+## Polish-01 item 18: Rush buttons on a bubble: finish now for coins, or for kokorozuke (night customers' tips).
+func _rush_actions(b: ActionBubble, kind: String, key: String) -> void:
+	var price: Vector2i = MarketRules.rush_price(game, kind, key)
+	if price == Vector2i.ZERO:
+		return
+	b.action("coin", tr("Rush: finish now"), func() -> void: _rush(key, kind, "coins"), game.coins >= price.x,
+		Money.t("%d銭") % price.x, &"buy", 44.0, true)
+	b.action("kokorozuke", tr("Rush with kokorozuke"), func() -> void: _rush(key, kind, "kokorozuke"), game.kokorozuke >= price.y,
+		Money.t("%d心付") % price.y, &"buy", 44.0, true)
+
+
+func _rush(key: String, kind: String, pay: String) -> void:
+	var r: BackendResult = await ask(&"rush", {"kind": kind, "key": key, "pay": pay})
+	if r.accepted:
+		_sound(&"chime")
+		hud.toast(tr("Done now!"))
+		if _window != null and is_instance_valid(_window):
+			_window._refresh = 0.0

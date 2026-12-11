@@ -4015,3 +4015,11 @@ Kept on purpose: the Customer Book's cream paper cards (its own look), the title
   restaurants. Restaurants keep their own tables (D220).
 - Not seen in a picture (the shot game has no stalls); tests: seats bought up to four with their prices; smoke play
   clean, median 9.1 ms.
+
+## D285 — Polish-01 item 18: Rush (11 Dec 2026)
+A growing crop, the job a workshop is making, or an eating animal can be finished now (`rush` {kind, key, pay}, a
+validated request, confirmed by the shared card): for coins (6 a minute left, at least 1) or for kokorozuke (1 per
+5 minutes left, at least 1), cheaper as the time runs down (`MarketRules.rush_price`). A rushed workshop job's queue
+moves up by the time saved. Where: the growing crop's bubble and the eating animal's bubble (both prices), the
+workshop's working job (coins). Test: price, paid, ripe now, nothing left to rush, a job rushed with kokorozuke and
+the next one starting at once. First-guess prices (economy.md).

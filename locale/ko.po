@@ -1104,6 +1104,9 @@ msgstr "완료 (Esc)"
 msgid "Done (G)"
 msgstr "완료 (G)"
 
+msgid "Done now!"
+msgstr "바로 완성!"
+
 msgid "Done!"
 msgstr "완료!"
 
@@ -1352,6 +1355,9 @@ msgstr "주문 처리"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "좋은 물건, 좋은 사람들. 매주 올게요!"
+
+msgid "Finish it now"
+msgstr "지금 끝내기"
 
 msgid "First goods on a shelf"
 msgstr "첫 진열"
@@ -2595,6 +2601,9 @@ msgstr "김 주먹밥"
 msgid "Norimaki"
 msgstr "김초밥"
 
+msgid "Not enough kokorozuke yet."
+msgstr "고코로즈케가 아직 부족해요."
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "땅문서가 부족해요. 농사짓고 장사하다 보면 가끔 나와요."
 
@@ -3171,8 +3180,17 @@ msgstr "밧줄"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "심부름꾼: 물건이 다 모인 주문을 대신 배달해 줘요."
 
+msgid "Rush"
+msgstr "서두르기"
+
 msgid "Rush hour"
 msgstr "붐비는 시간"
+
+msgid "Rush with kokorozuke"
+msgstr "고코로즈케로 서두르기"
+
+msgid "Rush: finish now"
+msgstr "서두르기: 지금 완성"
 
 msgid "Ryo"
 msgstr "료"

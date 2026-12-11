@@ -98,7 +98,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1526,6 +1526,78 @@ func _store_piece(r: BackendRequest) -> BackendResult:
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
 	_sync_lots()
 	return _ok()
+
+
+## Polish-01 item 18 (the owner: "a Rush action: finish any timer now; pay with coins or night customers' tips
+## (心付け); the price scales with the time left; a confirmation; a request and a validated result"): a growing crop, a
+## workshop's job being made (the jobs behind it move up by the time saved) or an eating animal, done now.
+##   rush {kind: "field" | "craft" | "animal", key (field key, workshop id, or "pen:index"), pay: "coins" | "kokorozuke"}
+const RUSH_COINS_PER_MINUTE: float = 6.0
+const RUSH_SECONDS_PER_KOKOROZUKE: int = 300
+
+
+## Seconds left on a timer (0 when done or none): kind, key as for rush.
+static func rush_left(state: GameState, kind: String, key: String) -> int:
+	match kind:
+		"field":
+			if not state.fields.has(key):
+				return 0
+			var crop: ItemData = state.items.get(StringName(state.fields[key].crop)) as ItemData
+			return maxi(0, int(ceil((1.0 - growth(state, key)) * float(crop.grow_seconds if crop != null else 0))))
+		"craft":
+			if not state.crafting.has(key):
+				return 0
+			var job: Dictionary = state.crafting[key]
+			return maxi(0, int(job.start) + int(job.seconds) - state.now())
+		"animal":
+			var id: String = key.get_slice(":", 0)
+			var i: int = int(key.get_slice(":", 1))
+			var list: Array = pen(state, id)
+			if i < 0 or i >= list.size() or int(list[i]) == 0:
+				return 0
+			return maxi(0, int(list[i]) - state.now())
+	return 0
+
+
+## What rushing costs now: [coins, kokorozuke] (0, 0 when there is nothing to rush).
+static func rush_price(state: GameState, kind: String, key: String) -> Vector2i:
+	var left: int = rush_left(state, kind, key)
+	if left <= 0:
+		return Vector2i.ZERO
+	return Vector2i(maxi(1, int(ceil(float(left) / 60.0 * RUSH_COINS_PER_MINUTE))), maxi(1, int(ceil(float(left) / float(RUSH_SECONDS_PER_KOKOROZUKE)))))
+
+
+func _rush(r: BackendRequest) -> BackendResult:
+	var kind := String(r.payload.get("kind", ""))
+	var key := String(r.payload.get("key", ""))
+	var pay := String(r.payload.get("pay", "coins"))
+	var left: int = rush_left(game, kind, key)
+	if left <= 0:
+		return _no(&"not_ready")
+	var price: Vector2i = rush_price(game, kind, key)
+	if pay == "kokorozuke":
+		if game.kokorozuke < price.y:
+			return _no(&"not_enough_fox")
+		game.kokorozuke -= price.y
+	else:
+		if game.coins < price.x:
+			return _no(&"not_enough_coins")
+		game.coins -= price.x
+		game.spend("rush", price.x)
+	match kind:
+		"field":
+			game.fields[key]["planted_at"] = int(game.fields[key].planted_at) - left - 1
+		"craft":
+			game.crafting[key]["start"] = int(game.crafting[key].start) - left
+			for job: Variant in game.queues.get(key, []):  # (the jobs behind it move up by the time saved)
+				(job as Dictionary)["start"] = maxi(game.now(), int((job as Dictionary).start) - left)
+		"animal":
+			var list: Array = pen(game, key.get_slice(":", 0))
+			list[int(key.get_slice(":", 1))] = game.now()
+	game.record(&"rush")
+	var out := _ok()
+	out.data = {"seconds": left}
+	return out
 
 
 ## Polish-01 item 16 (the owner: "resell stalls for 50% of their price, with confirmation"): a placed piece sold back

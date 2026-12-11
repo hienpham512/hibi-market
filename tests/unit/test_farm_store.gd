@@ -142,3 +142,28 @@ func test_reorder_the_queue() -> void:  # (the owner, 11 Dec: "the player can ad
 	clock.time = int(q[0].start) + 1  # (the first waiting one has started)
 	assert_eq(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 1, "to": 0}).error, &"not_ready", "a started job stays")
 	_teardown()
+
+
+func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
+	_setup()
+	game.seeds = {"daikon": 1}
+	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
+	var price: Vector2i = MarketRules.rush_price(game, "field", "farm:1")
+	assert_true(price.x > 0 and price.y > 0, "a price in coins and in kokorozuke")
+	clock.time += 30
+	assert_true(MarketRules.rush_price(game, "field", "farm:1").x <= price.x, "less time left, cheaper")
+	game.coins = 1000
+	var coins: int = game.coins
+	var p: Vector2i = MarketRules.rush_price(game, "field", "farm:1")
+	assert_true(_ask(&"rush", {"kind": "field", "key": "farm:1", "pay": "coins"}).accepted, "rushed")
+	assert_true(game.coins == coins - p.x and MarketRules.growth(game, "farm:1") >= 1.0, "paid, and ripe now")
+	assert_eq(_ask(&"rush", {"kind": "field", "key": "farm:1", "pay": "coins"}).error, &"not_ready", "nothing left to rush")
+	game.add_item(&"rice", 30)
+	_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"})
+	_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"})
+	game.kokorozuke = 50
+	assert_true(_ask(&"rush", {"kind": "craft", "key": "sweets_kitchen", "pay": "kokorozuke"}).accepted, "a job rushed with kokorozuke")
+	assert_true(MarketRules.craft_progress(game, "sweets_kitchen") >= 1.0, "done now")
+	var next: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
+	assert_true(int(next.start) <= game.now(), "the next one starts at once")
+	_teardown()

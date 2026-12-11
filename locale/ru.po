@@ -1104,6 +1104,9 @@ msgstr "Готово (Esc)"
 msgid "Done (G)"
 msgstr "Готово (G)"
 
+msgid "Done now!"
+msgstr "Готово!"
+
 msgid "Done!"
 msgstr "Готово!"
 
@@ -1352,6 +1355,9 @@ msgstr "Выполнить заказ"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
+
+msgid "Finish it now"
+msgstr "Закончить сейчас"
 
 msgid "First goods on a shelf"
 msgstr "Первые товары на полке"
@@ -2595,6 +2601,9 @@ msgstr "Онигири с нори"
 msgid "Norimaki"
 msgstr "Нори-маки"
 
+msgid "Not enough kokorozuke yet."
+msgstr "Пока не хватает кокородзукэ."
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Не хватает купчих: они иногда попадаются, пока вы работаете на ферме и торгуете."
 
@@ -3171,8 +3180,17 @@ msgstr "Верёвка"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Бегает по поручениям: доставляет ваши заказы, как только товар готов."
 
+msgid "Rush"
+msgstr "Ускорить"
+
 msgid "Rush hour"
 msgstr "Час пик"
+
+msgid "Rush with kokorozuke"
+msgstr "Ускорить за кокородзукэ"
+
+msgid "Rush: finish now"
+msgstr "Ускорить: готово сейчас"
 
 msgid "Ryo"
 msgstr "Рё"

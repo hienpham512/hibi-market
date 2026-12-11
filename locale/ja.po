@@ -1104,6 +1104,9 @@ msgstr "終わる (Esc)"
 msgid "Done (G)"
 msgstr "終了 (G)"
 
+msgid "Done now!"
+msgstr "今すぐ完成！"
+
 msgid "Done!"
 msgstr "完了！"
 
@@ -1352,6 +1355,9 @@ msgstr "注文に応える"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
+
+msgid "Finish it now"
+msgstr "今すぐ終わらせる"
 
 msgid "First goods on a shelf"
 msgstr "初めての品出し"
@@ -2595,6 +2601,9 @@ msgstr "海苔おにぎり"
 msgid "Norimaki"
 msgstr "のり巻き"
 
+msgid "Not enough kokorozuke yet."
+msgstr "心付けがまだ足りません。"
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "土地の証文が足りません。畑仕事や商いの中で時々見つかります。"
 
@@ -3171,8 +3180,17 @@ msgstr "縄"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "おつかい係：品物がそろった注文を届けてくれます。"
 
+msgid "Rush"
+msgstr "急ぐ"
+
 msgid "Rush hour"
 msgstr "混雑時"
+
+msgid "Rush with kokorozuke"
+msgstr "心付けで急ぐ"
+
+msgid "Rush: finish now"
+msgstr "急ぐ：今すぐ完成"
 
 msgid "Ryo"
 msgstr "亮"

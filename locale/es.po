@@ -1104,6 +1104,9 @@ msgstr "Listo (Esc)"
 msgid "Done (G)"
 msgstr "Listo (G)"
 
+msgid "Done now!"
+msgstr "¡Listo ya!"
+
 msgid "Done!"
 msgstr "¡Hecho!"
 
@@ -1352,6 +1355,9 @@ msgstr "Completar el pedido"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buenos productos, buena gente. ¡Volveré cada semana!"
+
+msgid "Finish it now"
+msgstr "Terminar ya"
 
 msgid "First goods on a shelf"
 msgstr "Primeros productos en el estante"
@@ -2595,6 +2601,9 @@ msgstr "Onigiri de nori"
 msgid "Norimaki"
 msgstr "Norimaki"
 
+msgid "Not enough kokorozuke yet."
+msgstr "Aún no hay suficientes kokorozuke."
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "No tienes suficientes escrituras: aparecen de vez en cuando al cultivar y vender."
 
@@ -3171,8 +3180,17 @@ msgstr "Cuerda"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Hace recados: entrega tus pedidos en cuanto los productos están listos."
 
+msgid "Rush"
+msgstr "Acelerar"
+
 msgid "Rush hour"
 msgstr "Hora punta"
+
+msgid "Rush with kokorozuke"
+msgstr "Acelerar con kokorozuke"
+
+msgid "Rush: finish now"
+msgstr "Acelerar: terminar ya"
 
 msgid "Ryo"
 msgstr "Ryo"

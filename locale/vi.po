@@ -1104,6 +1104,9 @@ msgstr "Xong (Esc)"
 msgid "Done (G)"
 msgstr "Xong (G)"
 
+msgid "Done now!"
+msgstr "Xong ngay!"
+
 msgid "Done!"
 msgstr "Xong!"
 
@@ -1352,6 +1355,9 @@ msgstr "Giao đơn"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
+
+msgid "Finish it now"
+msgstr "Hoàn thành ngay"
 
 msgid "First goods on a shelf"
 msgstr "Lần đầu bày hàng lên kệ"
@@ -2595,6 +2601,9 @@ msgstr "Cơm nắm rong biển"
 msgid "Norimaki"
 msgstr "Cơm cuộn rong biển"
 
+msgid "Not enough kokorozuke yet."
+msgstr "Chưa đủ kokorozuke."
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Không đủ giấy đất: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
 
@@ -3171,8 +3180,17 @@ msgstr "Dây thừng"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Chạy việc vặt: giao đơn hàng của bạn khi hàng đã đủ."
 
+msgid "Rush"
+msgstr "Làm nhanh"
+
 msgid "Rush hour"
 msgstr "Giờ cao điểm"
+
+msgid "Rush with kokorozuke"
+msgstr "Làm nhanh bằng kokorozuke"
+
+msgid "Rush: finish now"
+msgstr "Làm nhanh: xong ngay"
 
 msgid "Ryo"
 msgstr "Ryo"

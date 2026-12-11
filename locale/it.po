@@ -1104,6 +1104,9 @@ msgstr "Fatto (Esc)"
 msgid "Done (G)"
 msgstr "Fatto (G)"
 
+msgid "Done now!"
+msgstr "Fatto subito!"
+
 msgid "Done!"
 msgstr "Fatto!"
 
@@ -1352,6 +1355,9 @@ msgstr "Completa l'ordine"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
+
+msgid "Finish it now"
+msgstr "Finisci ora"
 
 msgid "First goods on a shelf"
 msgstr "Prime merci sul banco"
@@ -2595,6 +2601,9 @@ msgstr "Onigiri al nori"
 msgid "Norimaki"
 msgstr "Norimaki"
 
+msgid "Not enough kokorozuke yet."
+msgstr "Non hai ancora abbastanza kokorozuke."
+
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Non hai abbastanza atti fondiari: saltano fuori di tanto in tanto coltivando e vendendo."
 
@@ -3171,8 +3180,17 @@ msgstr "Corda"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Fa commissioni: consegna i tuoi ordini appena la merce è pronta."
 
+msgid "Rush"
+msgstr "Accelera"
+
 msgid "Rush hour"
 msgstr "Ora di punta"
+
+msgid "Rush with kokorozuke"
+msgstr "Accelera con i kokorozuke"
+
+msgid "Rush: finish now"
+msgstr "Accelera: finisci ora"
 
 msgid "Ryo"
 msgstr "Ryo"
