@@ -45,17 +45,17 @@ msgstr "%d 包 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
 
-msgid "%d plots ready to harvest"
-msgstr "有%d块田可以收获了"
-
 msgid "%d sold"
 msgstr "已售%d件"
 
-msgid "%d things ready to collect"
-msgstr "有%d件物品可以领取"
+msgid "%d stalls out of stock"
+msgstr "%d个摊位缺货"
 
 msgid "%d tips today"
 msgstr "今天收到%d次心付"
+
+msgid "%d unread"
+msgstr "%d条未读"
 
 msgid "%d waiting"
 msgstr "%d人排队"
@@ -111,8 +111,8 @@ msgstr "%s已经进港"
 msgid "%s is open!"
 msgstr "%s开放了！"
 
-msgid "%s is ready to collect"
-msgstr "%s可以领取了"
+msgid "%s is out of stock"
+msgstr "%s缺货了"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
@@ -360,8 +360,8 @@ msgstr "赤鬼"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "小红鬼阿子想和人类交朋友。她在你的店窗前练习微笑。"
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "后台运行时也提醒（船只、完成品）"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "在后台提醒我（船只、摊位缺货）"
 
 msgid "All"
 msgstr "全部"
@@ -1050,6 +1050,9 @@ msgstr "装饰"
 msgid "Deep water"
 msgstr "深水"
 
+msgid "Delete all"
+msgstr "全部删除"
+
 msgid "Deliver"
 msgstr "交付"
 
@@ -1508,9 +1511,6 @@ msgstr "货物来自仓库：在农场种植和制作。"
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "来自异国的货物，用心付购买。"
-
-msgid "Goods ready"
-msgstr "完成品"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -2607,8 +2607,8 @@ msgstr "还没有完成的"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "暂无新消息。小费、稀有客人、船只和完成品都会在这里通知。"
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "暂无新消息。小费、稀有顾客与发现、摊位缺货和船只都会在这里提醒；一个游戏日后自动清除。"
 
 msgid "Nothing put out"
 msgstr "还没摆东西"
@@ -2973,11 +2973,17 @@ msgstr "稀有"
 msgid "Rare customers"
 msgstr "稀有客人"
 
+msgid "Rare finds"
+msgstr "稀有发现"
+
 msgid "Reach market level 4"
 msgstr "市集达到等级 4"
 
 msgid "Reach market level 8"
 msgstr "市集达到等级 8"
+
+msgid "Read all"
+msgstr "全部已读"
 
 msgid "Ready"
 msgstr "完成"
@@ -3404,6 +3410,9 @@ msgstr "员工工资"
 
 msgid "Stalls"
 msgstr "摊位"
+
+msgid "Stalls out of stock"
+msgstr "缺货的摊位"
 
 msgid "Standing lantern"
 msgstr "座灯"
@@ -4277,9 +4286,6 @@ msgstr "你的农舍"
 
 msgid "Your fields"
 msgstr "你的田地"
-
-msgid "Your goods"
-msgstr "你的物品"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "货物在仓库里。现在去市集吧。"

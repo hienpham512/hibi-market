@@ -45,17 +45,17 @@ msgstr "%d Päckchen · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d Teile kopiert: V zum Einfügen"
 
-msgid "%d plots ready to harvest"
-msgstr "%d Beete erntereif"
-
 msgid "%d sold"
 msgstr "%d verkauft"
 
-msgid "%d things ready to collect"
-msgstr "%d Dinge abholbereit"
+msgid "%d stalls out of stock"
+msgstr "%d Stände ausverkauft"
 
 msgid "%d tips today"
 msgstr "%d Trinkgelder heute"
+
+msgid "%d unread"
+msgstr "%d ungelesen"
 
 msgid "%d waiting"
 msgstr "%d warten"
@@ -111,8 +111,8 @@ msgstr "%s liegt im Hafen"
 msgid "%s is open!"
 msgstr "%s ist offen!"
 
-msgid "%s is ready to collect"
-msgstr "%s ist abholbereit"
+msgid "%s is out of stock"
+msgstr "%s ist ausverkauft"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s ist so glücklich, dass er den Hof segnet: Bis zum Morgen wächst alles schneller und die Fische beißen früher."
@@ -360,8 +360,8 @@ msgstr "Akko"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "Akko, die kleine rote Oni, möchte mit Menschen befreundet sein. Sie übt ihr Lächeln in deinem Schaufenster."
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "Im Hintergrund benachrichtigen (Schiffe, fertige Waren)"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "Im Hintergrund benachrichtigen (Schiffe, ausverkaufte Stände)"
 
 msgid "All"
 msgstr "Alle"
@@ -1050,6 +1050,9 @@ msgstr "Dekorationen"
 msgid "Deep water"
 msgstr "Tiefes Wasser"
 
+msgid "Delete all"
+msgstr "Alle löschen"
+
 msgid "Deliver"
 msgstr "Liefern"
 
@@ -1508,9 +1511,6 @@ msgstr "Waren kommen aus deinem Lager: baue sie auf dem Hof an und stelle sie he
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Waren aus fernen Ländern, für Kokorozuke."
-
-msgid "Goods ready"
-msgstr "Fertige Waren"
 
 msgid "Goro"
 msgstr "Goro"
@@ -2607,8 +2607,8 @@ msgstr "Noch ist nichts fertig"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Noch liegt nichts aus: Tippe auf einen Stand und wähle, was er verkauft, oder nutze Wie gestern."
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "Nichts Neues. Trinkgeld, seltene Gäste, Schiffe und fertige Waren erscheinen hier."
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Nichts Neues. Trinkgeld, seltene Kunden und Funde, ausverkaufte Stände und Schiffe stehen hier; sie verschwinden nach einem Spieltag."
 
 msgid "Nothing put out"
 msgstr "Nichts ausgelegt"
@@ -2973,11 +2973,17 @@ msgstr "Selten"
 msgid "Rare customers"
 msgstr "Seltene Gäste"
 
+msgid "Rare finds"
+msgstr "Seltene Funde"
+
 msgid "Reach market level 4"
 msgstr "Erreiche Marktstufe 4"
 
 msgid "Reach market level 8"
 msgstr "Erreiche Marktstufe 8"
+
+msgid "Read all"
+msgstr "Alle gelesen"
 
 msgid "Ready"
 msgstr "Fertig"
@@ -3404,6 +3410,9 @@ msgstr "Löhne"
 
 msgid "Stalls"
 msgstr "Stände"
+
+msgid "Stalls out of stock"
+msgstr "Ausverkaufte Stände"
 
 msgid "Standing lantern"
 msgstr "Standlaterne"
@@ -4277,9 +4286,6 @@ msgstr "Dein Bauernhaus"
 
 msgid "Your fields"
 msgstr "Deine Felder"
-
-msgid "Your goods"
-msgstr "Deine Waren"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Deine Waren warten im Lager. Geh jetzt zum Markt."

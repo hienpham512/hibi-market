@@ -3922,3 +3922,14 @@ their footprint overlaps a building, a piece, a plot, a paddy or a tree; touchin
 right against a wall. (Replaces the centre-to-centre distances, which let wide things overlap and kept small ones too
 far apart.) The market's grid already refused taken cells. Tests: overlap refused, touching and floor allowed, the moved
 thing never blocks itself, a footprint follows its move. Item 39 adds the allowed "sits on" exceptions to this check.
+
+## D277 — Polish-01 items 9–12 and 37: fewer, clearer notifications; the farm's ready count (11 Dec 2026)
+- **9:** only what matters is told: tips, rare customers, rare finds (seeds, saplings: a new "Rare finds" kind), a stall
+  out of stock while the market is open (new; once until it is restocked; tap: its Setup), orders about to run out,
+  ships, lost items, achievements, new residents, story chapters. Crops and goods ready are no longer notifications.
+- **10, 37:** the bell opens a scrolling list, newest first: an unread dot, the picture, the words, how long ago; Read
+  all and Delete all on top. Opening the bell no longer marks everything read; tapping a note marks it and goes there.
+- **11:** a note deletes itself 24 real minutes (one game day) after it came; none are saved, so none outlive the game.
+- **12:** what waits on the farm (ripe plots, goods made, animals' and the pond's products) is a small green count on
+  the Farm button (`PlaceSwitch.set_farm_ready`); a fish ready in the pond shows its picture over the pond, like a
+  workshop's goods. Background alerts are for ships and stalls out of stock.

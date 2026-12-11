@@ -45,17 +45,17 @@ msgstr "%d봉지 · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
 
-msgid "%d plots ready to harvest"
-msgstr "수확할 밭이 %d개 있어요"
-
 msgid "%d sold"
 msgstr "%d개 판매"
 
-msgid "%d things ready to collect"
-msgstr "받을 물건이 %d개 있어요"
+msgid "%d stalls out of stock"
+msgstr "%d곳 품절"
 
 msgid "%d tips today"
 msgstr "오늘 받은 팁 %d번"
+
+msgid "%d unread"
+msgstr "읽지 않음 %d개"
 
 msgid "%d waiting"
 msgstr "%d명 대기"
@@ -111,8 +111,8 @@ msgstr "%s이(가) 항구에 들어왔어요"
 msgid "%s is open!"
 msgstr "%s이(가) 열렸어요!"
 
-msgid "%s is ready to collect"
-msgstr "%s 완성! 받으러 가요"
+msgid "%s is out of stock"
+msgstr "%s 품절"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."
@@ -360,8 +360,8 @@ msgstr "앗코"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "꼬마 빨간 도깨비 앗코는 사람과 친구가 되고 싶어요. 가게 창문에 비춰 미소를 연습해요."
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "백그라운드에서도 알림 (배, 완성품)"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "백그라운드 알림(배, 품절)"
 
 msgid "All"
 msgstr "전체"
@@ -1050,6 +1050,9 @@ msgstr "장식"
 msgid "Deep water"
 msgstr "깊은 물"
 
+msgid "Delete all"
+msgstr "모두 삭제"
+
 msgid "Deliver"
 msgstr "배달"
 
@@ -1508,9 +1511,6 @@ msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "다른 나라의 물건을 고코로즈케로."
-
-msgid "Goods ready"
-msgstr "완성품"
 
 msgid "Goro"
 msgstr "고로"
@@ -2607,8 +2607,8 @@ msgstr "아직 완성된 게 없어요"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "아직 아무것도 내놓지 않았어요. 가게를 눌러 팔 것을 고르거나 '어제와 같게'를 쓰세요."
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "새 소식이 없어요. 팁, 희귀 손님, 배, 완성품을 여기서 알려 드려요."
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "새 소식이 없어요. 팁, 희귀 손님과 발견물, 품절, 배 소식을 여기서 알려요. 게임 하루가 지나면 저절로 지워져요."
 
 msgid "Nothing put out"
 msgstr "아무것도 진열하지 않았어요"
@@ -2973,11 +2973,17 @@ msgstr "희귀"
 msgid "Rare customers"
 msgstr "희귀 손님"
 
+msgid "Rare finds"
+msgstr "희귀한 발견"
+
 msgid "Reach market level 4"
 msgstr "시장 레벨 4 달성"
 
 msgid "Reach market level 8"
 msgstr "시장 레벨 8 달성"
+
+msgid "Read all"
+msgstr "모두 읽음"
 
 msgid "Ready"
 msgstr "완성"
@@ -3404,6 +3410,9 @@ msgstr "직원 급여"
 
 msgid "Stalls"
 msgstr "노점"
+
+msgid "Stalls out of stock"
+msgstr "품절된 노점"
 
 msgid "Standing lantern"
 msgstr "행등"
@@ -4277,9 +4286,6 @@ msgstr "나의 농가"
 
 msgid "Your fields"
 msgstr "나의 밭"
-
-msgid "Your goods"
-msgstr "물건"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "물건은 창고에 있어요. 이제 장으로 가요."

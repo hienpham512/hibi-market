@@ -45,17 +45,17 @@ msgstr "%d пакетов · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
 
-msgid "%d plots ready to harvest"
-msgstr "Готово к сбору: %d грядок"
-
 msgid "%d sold"
 msgstr "продано: %d"
 
-msgid "%d things ready to collect"
-msgstr "Готово к сбору: %d"
+msgid "%d stalls out of stock"
+msgstr "Распродано лавок: %d"
 
 msgid "%d tips today"
 msgstr "Чаевых сегодня: %d"
+
+msgid "%d unread"
+msgstr "Непрочитанных: %d"
 
 msgid "%d waiting"
 msgstr "ждут: %d"
@@ -111,8 +111,8 @@ msgstr "%s в порту"
 msgid "%s is open!"
 msgstr "%s открыт!"
 
-msgid "%s is ready to collect"
-msgstr "%s готово к сбору"
+msgid "%s is out of stock"
+msgstr "%s: всё распродано"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
@@ -360,8 +360,8 @@ msgstr "Акко"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "Акко, маленькая красная óни, хочет дружить с людьми. Она тренирует улыбку перед витриной вашей лавки."
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "Оповещать в фоне (корабли, готовые товары)"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "Оповещать в фоне (корабли, распроданные лавки)"
 
 msgid "All"
 msgstr "Все"
@@ -1050,6 +1050,9 @@ msgstr "Украшения"
 msgid "Deep water"
 msgstr "Глубокая вода"
 
+msgid "Delete all"
+msgstr "Удалить все"
+
 msgid "Deliver"
 msgstr "Отдать"
 
@@ -1508,9 +1511,6 @@ msgstr "Товары берутся со склада: выращивайте и
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Товары из дальних земель — за кокородзукэ."
-
-msgid "Goods ready"
-msgstr "Готовые товары"
 
 msgid "Goro"
 msgstr "Горо"
@@ -2607,8 +2607,8 @@ msgstr "Пока ничего не готово"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Пока ничего не выложено: нажмите на прилавок и выберите товар или используйте «Как вчера»."
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "Ничего нового. Здесь появляются чаевые, редкие гости, корабли и готовые товары."
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Ничего нового. Здесь сообщается о чаевых, редких покупателях и находках, распроданных лавках и кораблях; всё стирается через игровой день."
 
 msgid "Nothing put out"
 msgstr "Ничего не выставлено"
@@ -2973,11 +2973,17 @@ msgstr "Редкий"
 msgid "Rare customers"
 msgstr "Редкие гости"
 
+msgid "Rare finds"
+msgstr "Редкие находки"
+
 msgid "Reach market level 4"
 msgstr "Достигните 4-го уровня рынка"
 
 msgid "Reach market level 8"
 msgstr "Достигните 8-го уровня рынка"
+
+msgid "Read all"
+msgstr "Прочитать все"
 
 msgid "Ready"
 msgstr "Готово"
@@ -3404,6 +3410,9 @@ msgstr "Жалованье"
 
 msgid "Stalls"
 msgstr "Лавки"
+
+msgid "Stalls out of stock"
+msgstr "Распроданные лавки"
 
 msgid "Standing lantern"
 msgstr "Напольный фонарь"
@@ -4277,9 +4286,6 @@ msgstr "Ваш дом"
 
 msgid "Your fields"
 msgstr "Ваши поля"
-
-msgid "Your goods"
-msgstr "Ваши товары"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Товар ждёт на складе. Теперь идите на рынок."

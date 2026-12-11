@@ -3202,7 +3202,13 @@ func _process(delta: float) -> void:
 			if prog >= 1.0:
 				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[String(slot.id)].recipe)) as RecipeData
 				made = String(recipe.output) if recipe != null else ""
-			_marker(node, made, 3.6, "", false, true)
+			if made.is_empty() and String(slot.id) == "fish_pond":  # (polish-01 item 12: a ready fish shows over the pond)
+				var fish: Array = MarketRules.pen(game, "fish_pond")
+				for i: int in fish.size():
+					if MarketRules.animal_state(game, "fish_pond", i) == "ready":
+						made = MarketRules.animal_product(game, "fish_pond", i)
+						break
+			_marker(node, made, 3.6 if String(slot.id) != "fish_pond" else 2.0, "", false, true)
 		var fb := p as FarmBase
 		if fb != null and fb.life != null:  # (each animal: what it wants when hungry, its product when ready: D97)
 			for id: String in MarketRules.ANIMALS:
@@ -5474,7 +5480,7 @@ func notify(type: String, text: String, target: Variant = null, merge_text: Stri
 		hud.toast(text)
 		return
 	var note: Dictionary = notes.post(type, text, target, icon, merge_text)
-	if not note.is_empty() and notes.os_alerts() and type in ["ship", "ready"] \
+	if not note.is_empty() and notes.os_alerts() and type in ["ship", "out_of_stock"] \
 			and not DisplayServer.window_is_focused():
 		DisplayServer.window_request_attention()  # (the Dock icon bounces: the closest a desktop game gets, D251)
 
@@ -5514,15 +5520,25 @@ func _look_at(node: Variant) -> void:
 ## Watches what the player would want told: orders with under a minute left, workshops done, crops ripe (D251).
 ## Called each second.
 func _notify_tick() -> void:
-	var ripe_now: int = 0
+	notes.prune(game.now())  # (polish-01 item 11: 24 real minutes, then gone)
+	# polish-01 items 9, 12: crops and goods ready are no notification; the Farm button counts them
+	var ready: int = 0
 	for key: Variant in game.fields:
-		var f: Dictionary = game.fields[key]
-		var tag: String = "%s:%d" % [key, int(f.get("planted_at", 0))]
-		if not _ready_told.has(tag) and MarketRules.growth(game, String(key)) >= 1.0:
-			_ready_told[tag] = true
-			ripe_now += 1
-	if ripe_now > 0 and not game.tutorial_active:
-		notify("ready", tr("%d plots ready to harvest") % ripe_now, func() -> void: places.switch_to(&"farm"), tr("%d plots ready to harvest"), "sickle")
+		if MarketRules.growth(game, String(key)) >= 1.0:
+			ready += 1
+	for ws: Variant in game.crafting:
+		if String(ws).begins_with(StallKitchen.COOKING):
+			continue
+		var job: Dictionary = game.crafting[ws]
+		if int(job.get("start", 0)) + int(job.get("seconds", 0)) <= game.now():
+			ready += 1
+	for id: String in MarketRules.ANIMALS:
+		var list: Array = MarketRules.pen(game, id)
+		for i: int in list.size():
+			if MarketRules.animal_state(game, id, i) == "ready":
+				ready += 1
+	if places != null and places.switch_ui != null:
+		places.switch_ui.set_farm_ready(ready)
 	for o: Variant in game.taken:
 		var order: Dictionary = o
 		var left: int = int(order.ends) - game.now()
@@ -5530,18 +5546,25 @@ func _notify_tick() -> void:
 		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
 			_warned_orders[id] = true
 			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders)
-	for ws: Variant in game.crafting:
-		if String(ws).begins_with(StallKitchen.COOKING):
-			continue  # (stall batches are plated by themselves: _plate_ready)
-		var job: Dictionary = game.crafting[ws]
-		var key: String = "%s:%d" % [ws, int(job.get("start", 0))]
-		if int(job.get("start", 0)) + int(job.get("seconds", 0)) <= game.now():
-			if not _ready_told.has(key):
-				_ready_told[key] = true
-				var recipe: String = String(job.get("recipe", ""))
-				var item: ItemData = game.items.get(StringName(recipe)) as ItemData
-				notify("ready", tr("%s is ready to collect") % (tr(item.display_name) if item != null else tr("Your goods")),
-					func() -> void: places.switch_to(&"farm"), tr("%d things ready to collect"), recipe)
+	# polish-01 item 9: a stall that sold out while the market is open (told once until it is restocked)
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market != null and market.layout != null and game.market_open_at > 0:
+		for slot: BuildingSlot in market.layout.buildings:
+			if not slot.in_menu:
+				continue
+			var key: String = String(slot.id)
+			var empty: bool = game.stock_total(slot.id) <= 0
+			if empty and _stocked.has(key) and not _out_told.has(key):
+				_out_told[key] = true
+				notify("out_of_stock", tr("%s is out of stock") % String(_place_names().get(key, tr(slot.display_name))),
+					func() -> void: open_store(market, slot, 2), tr("%d stalls out of stock"))
+			elif not empty:
+				_stocked[key] = true
+				_out_told.erase(key)
+
+
+var _stocked: Dictionary = {}   # store -> true once it had goods (so an empty new stall isn't "out of stock")
+var _out_told: Dictionary = {}  # store -> true while its "out of stock" is told
 
 
 ## The bell's list: every notification, newest first (tap one to go there), and their settings.
@@ -5551,20 +5574,80 @@ func open_notifications() -> void:
 	w.title = tr("Notifications")
 	w.tabs = [["bell", tr("Notifications"), _notifications_tab], ["settings", tr("Settings"), _notification_settings]]
 	open_window(w)
-	notes.mark_all_read()
 
 
+## Polish-01 items 10, 37: a scrolling list, newest first: each note's picture, words, how long ago, a dot while
+## unread; Read all and Delete all on top. Tapping one marks it read and goes there.
 func _notifications_tab(w: CatalogWindow) -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	head.add_child(_plain(tr("%d unread") % notes.unread(), 11, Color("ffd27a") if notes.unread() > 0 else UiPanel.TEXT))
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	var read_all: Button = UiStyle.button(tr("Read all"), 11)
+	read_all.disabled = notes.unread() == 0
+	read_all.pressed.connect(func() -> void:
+		notes.mark_all_read()
+		hud.set_unread(0))
+	head.add_child(read_all)
+	var delete_all: Button = UiStyle.button(tr("Delete all"), 11)
+	UiStyle.kind(delete_all, &"cancel")
+	delete_all.disabled = notes.list.is_empty()
+	delete_all.pressed.connect(func() -> void:
+		notes.delete_all()
+		hud.set_unread(0))
+	head.add_child(delete_all)
+	w.row(head)
 	if notes.list.is_empty():
-		w.note(tr("Nothing new. Tips, rare customers, ships and ready goods are told here."))
+		w.note(tr("Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."))
 		return
 	for n: Dictionary in notes.list:
-		var note: Dictionary = n
-		var ago: int = maxi(0, game.now() - int(note.at))
-		var when: String = tr("just now") if ago < 60 else (_time(ago) + " " + tr("ago"))
-		w.card(String(note.icon), String(note.text), when, true, func() -> void:
-			close_window()
-			notes.open(note))
+		w.row(_note_row(n))
+
+
+func _note_row(note: Dictionary) -> Control:
+	var b := Button.new()
+	b.flat = true
+	b.custom_minimum_size = Vector2(0, 52)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = String(note.text)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var unread: bool = not bool(note.read)
+	var dot: Label = _plain("●" if unread else " ", 10, Color("ffd27a"))
+	dot.custom_minimum_size = Vector2(14, 0)
+	dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	row.add_child(dot)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(String(note.icon))
+	pic.custom_minimum_size = Vector2(40, 40)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Icons.is_line(String(note.icon)):
+		pic.material = Icons.glow_material(&"default")
+	row.add_child(pic)
+	var words: Label = _plain(String(note.text), 11, UiPanel.TEXT if unread else Color(UiPanel.TEXT, 0.6))
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	row.add_child(words)
+	var ago: int = maxi(0, game.now() - int(note.at))
+	var when: Label = _plain(tr("just now") if ago < 60 else (_time(ago) + " " + tr("ago")), 9, Color(UiPanel.TEXT, 0.55))
+	when.custom_minimum_size = Vector2(90, 0)
+	when.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	when.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(when)
+	b.pressed.connect(func() -> void:
+		close_window()
+		notes.open(note)
+		hud.set_unread(notes.unread()))
+	return b
 
 
 func _notification_settings(w: CatalogWindow) -> void:
@@ -5572,7 +5655,7 @@ func _notification_settings(w: CatalogWindow) -> void:
 	w.card("eye_off" if dnd else "bell", tr("Do not disturb"), tr("On") if dnd else tr("Off"), true, func() -> void:
 		notes.set_dnd(not notes.dnd()), Color("ff9a8a") if dnd else Color("8fd694"))
 	var os_on: bool = notes.os_alerts()
-	w.card("ship", tr("Alert me in the background (ships, ready goods)"), tr("On") if os_on else tr("Off"), true, func() -> void:
+	w.card("ship", tr("Alert me in the background (ships, stalls out of stock)"), tr("On") if os_on else tr("Off"), true, func() -> void:
 		notes.set_os_alerts(not notes.os_alerts()), Color("8fd694") if os_on else Color("ffd27a"))
 	for type: String in Notifications.TYPES:
 		var on: bool = notes.is_on(type)
@@ -5588,8 +5671,10 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, tr("%d tips today"))
 			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "tier_legendary")
-			notify("ready", tr("%s is ready to collect") % tr("Mochi"), null, "", "mochi")
+			notify("out_of_stock", tr("%s is out of stock") % tr("Sweets stall"), null)
 			hud.set_unread(notes.unread())
+			game.guides_seen.append("notifications")
+			open_notifications()
 		"plate":
 			places.switch_to(&"market")
 			var m: MarketBase = places.places.get(&"market") as MarketBase
@@ -6212,11 +6297,11 @@ func _rare_found(drop: Variant, from: String) -> void:
 	_sound(&"chime")
 	if String(d.kind) == "seed":
 		var crop: ItemData = game.items.get(StringName(String(d.id))) as ItemData
-		notify("rare_customer", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
+		notify("rare_find", tr("%s left a rare seed: %s ×%d") % [from, tr(crop.display_name) if crop != null else String(d.id), int(d.count)],
 			open_storehouse, "", "seed_rare")
 	else:
 		var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(d.id)))
-		notify("rare_customer", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
+		notify("rare_find", tr("%s left a rare sapling: %s (stored in build mode)") % [from, tr(piece.display_name) if piece != null else String(d.id)],
 			null, "", "sapling")
 
 

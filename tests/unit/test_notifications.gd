@@ -57,3 +57,18 @@ func test_notifications_merge_and_obey_settings() -> void:
 	n.mark_all_read()
 	assert_eq(n.unread(), 0, "read")
 	assert_false(bool(g.to_dict().prefs.notify.ship), "settings are saved with the game")
+
+
+func test_only_what_matters_and_it_clears_itself() -> void:  # (polish-01 items 9–11)
+	var g := _game()
+	var n := Notifications.new(g)
+	assert_false(Notifications.TYPES.has("ready"), "crops or goods ready are no notification (the Farm button counts them)")
+	assert_true(Notifications.TYPES.has("out_of_stock") and Notifications.TYPES.has("rare_find"), "a stall out of stock and a rare find are")
+	n.post("tip", "a", null, "", "", 1000)
+	n.post("rare_customer", "b", null, "", "", 1500)
+	n.prune(1000 + Notifications.LIFETIME - 1)
+	assert_eq(n.list.size(), 2, "both kept within a game day")
+	n.prune(1000 + Notifications.LIFETIME + 1)
+	assert_eq(n.list.size(), 1, "the older one is gone after 24 real minutes")
+	n.delete_all()
+	assert_eq(n.list.size(), 0, "Delete all")

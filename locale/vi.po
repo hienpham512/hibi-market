@@ -45,17 +45,17 @@ msgstr "%d gói · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
 
-msgid "%d plots ready to harvest"
-msgstr "%d luống sẵn sàng thu hoạch"
-
 msgid "%d sold"
 msgstr "Đã bán %d"
 
-msgid "%d things ready to collect"
-msgstr "%d món sẵn sàng để nhận"
+msgid "%d stalls out of stock"
+msgstr "%d quầy hết hàng"
 
 msgid "%d tips today"
 msgstr "%d lần boa hôm nay"
+
+msgid "%d unread"
+msgstr "%d chưa đọc"
 
 msgid "%d waiting"
 msgstr "%d người chờ"
@@ -111,8 +111,8 @@ msgstr "%s đã cập cảng"
 msgid "%s is open!"
 msgstr "%s đã mở!"
 
-msgid "%s is ready to collect"
-msgstr "%s đã sẵn sàng để nhận"
+msgid "%s is out of stock"
+msgstr "%s đã hết hàng"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
@@ -360,8 +360,8 @@ msgstr "Akko"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "Akko, cô quỷ đỏ nhỏ, muốn kết bạn với con người. Cô tập cười trước cửa kính cửa hàng của bạn."
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "Báo khi chạy nền (tàu, hàng xong)"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "Báo khi chạy nền (tàu, quầy hết hàng)"
 
 msgid "All"
 msgstr "Tất cả"
@@ -1050,6 +1050,9 @@ msgstr "Đồ trang trí"
 msgid "Deep water"
 msgstr "Nước sâu"
 
+msgid "Delete all"
+msgstr "Xóa tất cả"
+
 msgid "Deliver"
 msgstr "Giao"
 
@@ -1508,9 +1511,6 @@ msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Hàng từ những vùng đất khác, đổi bằng kokorozuke."
-
-msgid "Goods ready"
-msgstr "Hàng đã xong"
 
 msgid "Goro"
 msgstr "Goro"
@@ -2607,8 +2607,8 @@ msgstr "Chưa có gì xong"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "Chưa có gì mới. Tiền boa, khách hiếm, tàu và hàng xong sẽ báo ở đây."
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Không có gì mới. Tiền boa, khách và đồ hiếm, quầy hết hàng và tàu được báo ở đây; sau một ngày trong game sẽ tự xóa."
 
 msgid "Nothing put out"
 msgstr "Chưa bày gì"
@@ -2973,11 +2973,17 @@ msgstr "Hiếm"
 msgid "Rare customers"
 msgstr "Khách hiếm"
 
+msgid "Rare finds"
+msgstr "Đồ hiếm tìm được"
+
 msgid "Reach market level 4"
 msgstr "Đưa chợ lên cấp 4"
 
 msgid "Reach market level 8"
 msgstr "Đưa chợ lên cấp 8"
+
+msgid "Read all"
+msgstr "Đọc tất cả"
 
 msgid "Ready"
 msgstr "Xong"
@@ -3404,6 +3410,9 @@ msgstr "Tiền lương"
 
 msgid "Stalls"
 msgstr "Quầy hàng"
+
+msgid "Stalls out of stock"
+msgstr "Quầy hết hàng"
 
 msgid "Standing lantern"
 msgstr "Đèn đứng"
@@ -4277,9 +4286,6 @@ msgstr "Ngôi nhà của bạn"
 
 msgid "Your fields"
 msgstr "Ruộng của bạn"
-
-msgid "Your goods"
-msgstr "Hàng của bạn"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "Hàng đang chờ trong kho. Giờ hãy ra chợ."

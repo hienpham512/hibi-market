@@ -1,7 +1,8 @@
 class_name Notifications
 extends RefCounted
-## D251 (overnight list 2.5): the game's notifications, as data. Something worth telling (a tip, a rare customer, an
-## order about to run out, a ship leaving or back, goods ready, a lost item, an achievement, a new resident) is
+## D251 (overnight list 2.5), polish-01 item 9: the game's notifications, as data. Only what matters (a tip, a rare
+## customer, a rare find, a stall out of stock, an order about to run out, a ship leaving or back, a lost item, an
+## achievement, a new resident, a story chapter; never crops or goods ready: the Farm button counts those) is
 ## `post`ed with a type, a line icon, short words and an optional place to jump to. Same-type notes close together
 ## merge ("3 tips"). Each type can be turned off, and Do-not-disturb holds them all (they still go in the bell's list).
 ## A view only shows them (NotificationStack); this keeps no nodes.
@@ -15,13 +16,17 @@ const TYPES: Dictionary = {
 	"rare_customer": ["star", "Rare customers"],
 	"order_expiring": ["clock", "Orders running out"],
 	"ship": ["ship", "Ships"],
-	"ready": ["check", "Goods ready"],
+	"out_of_stock": ["shop", "Stalls out of stock"],
+	"rare_find": ["seed_bag", "Rare finds"],
 	"lost_item": ["bundle", "Lost items"],
 	"achievement": ["medal", "Achievements"],
 	"resident": ["house_in", "New residents"],
 	"story": ["scroll", "Stories"],
 }
-const _WORDS: Array = ["Tips", "Rare customers", "Orders running out", "Ships", "Goods ready", "Lost items", "Achievements", "New residents", "Stories"]  # i18n
+const _WORDS: Array = ["Tips", "Rare customers", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories"]  # i18n
+## Polish-01 item 11: a note deletes itself after this many real seconds (one game day, 24 minutes); none outlive
+## the game (they are never saved).
+const LIFETIME: int = 24 * 60
 ## Notes of one type this close together (seconds) merge into one.
 const MERGE_SECONDS: int = 20
 const KEPT: int = 40
@@ -100,6 +105,19 @@ func post(type: String, text: String, target: Variant = null, icon: String = "",
 	if not dnd():
 		posted.emit(note)
 	return note
+
+
+## Polish-01 items 10–11: delete them all; drop the ones older than LIFETIME.
+func delete_all() -> void:
+	list.clear()
+	changed.emit()
+
+
+func prune(now: int) -> void:
+	var before: int = list.size()
+	list = list.filter(func(n: Dictionary) -> bool: return now - int(n.at) < LIFETIME)
+	if list.size() != before:
+		changed.emit()
 
 
 func unread() -> int:

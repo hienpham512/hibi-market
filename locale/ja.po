@@ -45,17 +45,17 @@ msgstr "%d袋・%d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
 
-msgid "%d plots ready to harvest"
-msgstr "収穫できる畑が%d面あります"
-
 msgid "%d sold"
 msgstr "%d個売れた"
 
-msgid "%d things ready to collect"
-msgstr "受け取れる品が%d件あります"
+msgid "%d stalls out of stock"
+msgstr "%d軒が売り切れ"
 
 msgid "%d tips today"
 msgstr "今日の心付け%d回"
+
+msgid "%d unread"
+msgstr "未読%d件"
 
 msgid "%d waiting"
 msgstr "%d人待ち"
@@ -111,8 +111,8 @@ msgstr "%sが港に着きました"
 msgid "%s is open!"
 msgstr "%sが開かれました！"
 
-msgid "%s is ready to collect"
-msgstr "%sができました"
+msgid "%s is out of stock"
+msgstr "%sが売り切れ"
 
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
@@ -360,8 +360,8 @@ msgstr "赤鬼"
 msgid "Akko, the little red oni, wants to be friends with humans. She practises her smile in your shop window."
 msgstr "赤鬼のアッコは人間と友だちになりたいのです。お店の窓で笑顔の練習をしています。"
 
-msgid "Alert me in the background (ships, ready goods)"
-msgstr "裏で動いている時も知らせる（船・完成品）"
+msgid "Alert me in the background (ships, stalls out of stock)"
+msgstr "バックグラウンドで知らせる（船、売り切れ）"
 
 msgid "All"
 msgstr "すべて"
@@ -1050,6 +1050,9 @@ msgstr "飾り"
 msgid "Deep water"
 msgstr "深い水"
 
+msgid "Delete all"
+msgstr "すべて削除"
+
 msgid "Deliver"
 msgstr "届ける"
 
@@ -1508,9 +1511,6 @@ msgstr "品物は蔵から出します：畑で育てたり作ったりしまし
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "異国の品々を心付けで。"
-
-msgid "Goods ready"
-msgstr "完成品"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -2607,8 +2607,8 @@ msgstr "まだできあがっていません"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
 
-msgid "Nothing new. Tips, rare customers, ships and ready goods are told here."
-msgstr "新しいお知らせはありません。心付け、珍しいお客さん、船、完成品をここでお知らせします。"
+msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "新しいお知らせはありません。心付け、珍しいお客さんや掘り出し物、売り切れ、船のことをここでお知らせします。ゲーム内の1日で自動的に消えます。"
 
 msgid "Nothing put out"
 msgstr "何も並べていません"
@@ -2973,11 +2973,17 @@ msgstr "珍"
 msgid "Rare customers"
 msgstr "珍しいお客さん"
 
+msgid "Rare finds"
+msgstr "珍しい掘り出し物"
+
 msgid "Reach market level 4"
 msgstr "市場レベル4にする"
 
 msgid "Reach market level 8"
 msgstr "市場レベル8にする"
+
+msgid "Read all"
+msgstr "すべて既読"
 
 msgid "Ready"
 msgstr "できあがり"
@@ -3404,6 +3410,9 @@ msgstr "給料"
 
 msgid "Stalls"
 msgstr "屋台"
+
+msgid "Stalls out of stock"
+msgstr "売り切れの屋台"
 
 msgid "Standing lantern"
 msgstr "行灯"
@@ -4277,9 +4286,6 @@ msgstr "あなたの農家"
 
 msgid "Your fields"
 msgstr "あなたの畑"
-
-msgid "Your goods"
-msgstr "品物"
 
 msgid "Your goods wait in the storehouse. Now go to the market."
 msgstr "品物は倉庫にあります。さあ、市へ行きましょう。"
