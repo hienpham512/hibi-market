@@ -1083,6 +1083,9 @@ msgstr "Готово!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Обведите, что скопировать · Esc — отмена"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "Перетаскивайте, чтобы осмотреться; нажмите на светящееся кольцо, чтобы поставить мебель, на мебель — чтобы убрать её."
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Тяните, чтобы двигать · правой кнопкой — поворот и наклон · колесо — масштаб"
 
@@ -2469,9 +2472,6 @@ msgstr "Здесь собираются новости с фермы и рынк
 msgid "Next hour: %s"
 msgstr "Следующий час: %s"
 
-msgid "Next room"
-msgstr "Следующая комната"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -2900,9 +2900,6 @@ msgstr "Порции"
 
 msgid "Pottery stall"
 msgstr "Прилавок керамики"
-
-msgid "Previous room"
-msgstr "Предыдущая комната"
 
 msgid "Profit of the day"
 msgstr "Прибыль за день"
@@ -3591,9 +3588,6 @@ msgstr "Нажмите «Заказы» на панели, чтобы увиде
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Нажмите «Лавка» и купите семена у Тамы: они окажутся в руке."
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "Нажмите на светящееся кольцо, чтобы поставить мебель; нажмите на предмет, чтобы убрать его."
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Нажмите на созревшую грядку, возьмите серп и ведите над созревшими."
 
@@ -3864,6 +3858,9 @@ msgstr "Вся книга"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Весь день, от полуночи до полуночи: доходы и расходы"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Очередь мастерской полна: заберите готовое или улучшите."
 
@@ -4014,6 +4011,12 @@ msgstr "Повернуть"
 msgid "Turn (R)"
 msgstr "Повернуть (R)"
 
+msgid "Turn left (Q)"
+msgstr "Повернуть влево (Q)"
+
+msgid "Turn right (E)"
+msgstr "Повернуть вправо (E)"
+
 msgid "Tutorial"
 msgstr "Обучение"
 
@@ -4121,9 +4124,6 @@ msgstr "Подождите, пока первый покупатель подо�
 
 msgid "Waiting"
 msgstr "Ждёт"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "Ходите по комнатам стрелками или поворачивая обзор.\nНажмите на место в комнате, чтобы поставить свою мебель. Обставленные комнаты засчитываются в достижения."
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"

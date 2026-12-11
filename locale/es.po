@@ -1083,6 +1083,9 @@ msgstr "¡Hecho!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Arrastra sobre las piezas · Esc cancela"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "Arrastra para mirar alrededor; toca un anillo brillante para amueblar, un mueble para guardarlo."
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Arrastra para mover · arrastra con clic derecho para girar e inclinar · rueda para zoom"
 
@@ -2469,9 +2472,6 @@ msgstr "Aquí se reúnen las noticias de la granja y del mercado.\nElige en los 
 msgid "Next hour: %s"
 msgstr "Próxima hora: %s"
 
-msgid "Next room"
-msgstr "Habitación siguiente"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
@@ -2900,9 +2900,6 @@ msgstr "Raciones"
 
 msgid "Pottery stall"
 msgstr "Puesto de cerámica"
-
-msgid "Previous room"
-msgstr "Habitación anterior"
 
 msgid "Profit of the day"
 msgstr "Ganancia del día"
@@ -3591,9 +3588,6 @@ msgstr "Toca Pedidos en la barra para ver los del barco mercante."
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Toca Tienda y compra semillas en la tienda de Tama: van a tu mano."
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "Toca un anillo brillante para amueblarlo; toca un mueble para guardarlo."
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Toca un campo listo, coge la hoz y pasa por los campos listos."
 
@@ -3864,6 +3858,9 @@ msgstr "El libro entero"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Todo el día, de medianoche a medianoche: el dinero que entra y sale"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "Toda la casa está abierta: arrastra, o pulsa Q y E, para verla por todos lados.\nToca un anillo brillante en cualquier habitación para colocar un mueble. Las habitaciones amuebladas cuentan para los logros."
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "La cola del taller está llena: recoge primero o mejóralo."
 
@@ -4014,6 +4011,12 @@ msgstr "Girar"
 msgid "Turn (R)"
 msgstr "Girar (R)"
 
+msgid "Turn left (Q)"
+msgstr "Girar a la izquierda (Q)"
+
+msgid "Turn right (E)"
+msgstr "Girar a la derecha (E)"
+
 msgid "Tutorial"
 msgstr "Tutorial"
 
@@ -4121,9 +4124,6 @@ msgstr "Espera a que el primer cliente llegue al mostrador."
 
 msgid "Waiting"
 msgstr "En espera"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "Recorre las habitaciones con las flechas o girando la vista.\nToca un lugar de una habitación para colocar un mueble que tengas. Las habitaciones amuebladas cuentan para los logros."
 
 msgid "Walked away from a line: %d"
 msgstr "Se fueron de una cola: %d"

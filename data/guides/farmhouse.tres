@@ -7,4 +7,4 @@ script = ExtResource("1_g")
 id = &"farmhouse"
 icon = "home"
 title = "Your farmhouse"
-text = "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
+text = "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."

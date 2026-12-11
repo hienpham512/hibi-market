@@ -3854,3 +3854,15 @@ quick to grow.
 Its first run found 13 recipes losing money or barely breaking even; their prices (first guesses, tunable) are now:
 dango 45→70, yaki onigiri 42→65, carp kabayaki 72→85, clam soup 70→95, inari 95→130, udon 80→110, taiyaki 95→110,
 imo yōkan 115→135, houtou 150→160, ichigo daifuku 210→220, tempura 120→130, dashi 90→105 (`tools/data/economy_data.py`).
+
+## D271 — The farmhouse as one open house, seen all round (11 Dec 2026)
+The owner: "change the layout inside the farmhouse: open, 360, like Hibi Town's farmhouse, not just simple like this"
+(D260's five boxed rooms in a row, one at a time). Now, as Hibi Town shows its house: the whole floor plan at once,
+under no roof, on a dark ground. The kitchen's earthen doma a step down with its wooden step; the living room's tatami
+(0.9 × 1.8 mats with dark cloth edges) round an irori hearth (frame, ash, hook, iron kettle, embers); the bedroom's
+tatami; the bathroom's wooden slats; the engawa veranda's planks along the front. Low plastered partitions with posts
+and gaps join the rooms; the outer walls stand tall (a dark wooden wainscot, plaster, posts, a beam, shoji windows with
+their lattice), and those on the camera's side drop away. The camera circles the house (drag, Q/E or the bar's ◀ ▶,
+the wheel zooms); each room's name floats over it; the rings and furniture rules are D260's. The house's boards and
+mats are merged (MeshMerge) into a few draw calls. Built from boxes over the game's detail textures; the owner's eye
+is wanted on it, and on furniture art in the same style.

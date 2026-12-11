@@ -1083,6 +1083,9 @@ msgstr "Xong!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "Kéo chọn các món · Esc hủy"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "Kéo để nhìn khắp nhà; chạm vòng sáng để đặt nội thất, chạm món đồ để cất đi."
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "Kéo để di chuyển · kéo chuột phải để xoay và nghiêng · lăn chuột để phóng to"
 
@@ -2469,9 +2472,6 @@ msgstr "Tin tức từ nông trại và khu chợ được gom ở đây.\nChọ
 msgid "Next hour: %s"
 msgstr "Giờ tới: %s"
 
-msgid "Next room"
-msgstr "Phòng sau"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
@@ -2900,9 +2900,6 @@ msgstr "Phần"
 
 msgid "Pottery stall"
 msgstr "Sạp gốm"
-
-msgid "Previous room"
-msgstr "Phòng trước"
 
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
@@ -3591,9 +3588,6 @@ msgstr "Chạm Đơn hàng trên thanh dưới để xem đơn của thuyền bu
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Chạm Cửa hàng và mua hạt ở tiệm của Tama: hạt sẽ cầm trên tay."
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "Chạm vòng sáng để đặt đồ; chạm món đồ để cất đi."
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Chạm ô ruộng chín để cầm liềm, rồi rê qua các ô đã chín."
 
@@ -3864,6 +3858,9 @@ msgstr "Cả cuốn sổ"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền ra"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."
 
@@ -4014,6 +4011,12 @@ msgstr "Xoay"
 msgid "Turn (R)"
 msgstr "Xoay (R)"
 
+msgid "Turn left (Q)"
+msgstr "Xoay trái (Q)"
+
+msgid "Turn right (E)"
+msgstr "Xoay phải (E)"
+
 msgid "Tutorial"
 msgstr "Hướng dẫn"
 
@@ -4121,9 +4124,6 @@ msgstr "Chờ khách đầu tiên tới quầy."
 
 msgid "Waiting"
 msgstr "Đang chờ"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "Đi qua các phòng bằng mũi tên hoặc bằng cách xoay góc nhìn.\nChạm vào một chỗ trong phòng để đặt đồ nội thất bạn có. Phòng được bày biện sẽ tính vào thành tựu."
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"

@@ -40,8 +40,8 @@ GUIDES = {
         "Buy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm.",
     ]),
     "farmhouse": ("home", "Your farmhouse", [
-        "Walk through the rooms with the arrows or by turning the view.",
-        "Tap a spot in a room to place furniture you own. Furnished rooms count toward achievements.",
+        "The whole house is open: drag, or press Q and E, to look all round it.",
+        "Tap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements.",
     ]),
     "workshop": ("star", "A workshop", [
         "Choose a recipe and Make: it takes its ingredients from the storehouse.",

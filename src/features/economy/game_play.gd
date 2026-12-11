@@ -5615,7 +5615,14 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
+			game.guides_seen.append("farmhouse")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"farmhouse_back":
+			places.switch_to(&"farm")
+			game.guides_seen.append("farmhouse")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_farmhouse(places.places[&"farm"])
+				_interior._turn(170.0))
 		"sale_bar":
 			places.switch_to(&"market")
 			get_tree().create_timer(6.0).timeout.connect(func() -> void:

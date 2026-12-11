@@ -1083,6 +1083,9 @@ msgstr "完成！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "拖动框选要复制的物件 · Esc 取消"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "拖动可环顾整座房子；点击发光的圆圈摆放家具，点击家具即可收起。"
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
 
@@ -2469,9 +2472,6 @@ msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想�
 msgid "Next hour: %s"
 msgstr "下一小时：%s"
 
-msgid "Next room"
-msgstr "下一个房间"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
 
@@ -2900,9 +2900,6 @@ msgstr "份数"
 
 msgid "Pottery stall"
 msgstr "陶器摊"
-
-msgid "Previous room"
-msgstr "上一个房间"
 
 msgid "Profit of the day"
 msgstr "当天利润"
@@ -3591,9 +3588,6 @@ msgstr "点击底栏的“订单”查看商船订单。"
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "点击“商店”，在玉的农具店买种子：种子会拿在手上。"
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "点击发光的圆圈摆放家具，点击家具可收起。"
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "点击成熟的田地拿起镰刀，然后划过成熟的田地。"
 
@@ -3864,6 +3858,9 @@ msgstr "整本图鉴"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "一整天，从午夜到午夜：收入与支出"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工坊队列已满：先领取或升级。"
 
@@ -4014,6 +4011,12 @@ msgstr "旋转"
 msgid "Turn (R)"
 msgstr "旋转 (R)"
 
+msgid "Turn left (Q)"
+msgstr "向左转 (Q)"
+
+msgid "Turn right (E)"
+msgstr "向右转 (E)"
+
 msgid "Tutorial"
 msgstr "教程"
 
@@ -4121,9 +4124,6 @@ msgstr "等第一位顾客走到柜台。"
 
 msgid "Waiting"
 msgstr "等待中"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "用箭头或旋转视角在各个房间间走动。\n点击房间里的位置，放置你拥有的家具。布置好的房间计入成就。"
 
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"

@@ -1083,6 +1083,9 @@ msgstr "完了！"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "コピーするものをドラッグ・Escでやめる"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "ドラッグで家じゅうを見回せます。光る輪をタップで家具を置き、家具をタップでしまいます。"
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "ドラッグで移動・右ドラッグで回転と傾き・ホイールでズーム"
 
@@ -2469,9 +2472,6 @@ msgstr "農園と市場のお知らせがここに集まります。\n設定で�
 msgid "Next hour: %s"
 msgstr "次の1時間：%s"
 
-msgid "Next room"
-msgstr "次の部屋"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
 
@@ -2900,9 +2900,6 @@ msgstr "人前"
 
 msgid "Pottery stall"
 msgstr "焼き物屋台"
-
-msgid "Previous room"
-msgstr "前の部屋"
 
 msgid "Profit of the day"
 msgstr "この日の利益"
@@ -3591,9 +3588,6 @@ msgstr "下のバーの「注文」をタップして、商い舟の注文を見
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "「お店」をタップして、タマの農具店で種を買います：種は手に持たれます。"
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "光る輪をタップして家具を置き、家具をタップするとしまいます。"
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "実った畑をタップして鎌を持ち、実った畑の上を動かします。"
 
@@ -3864,6 +3858,9 @@ msgstr "図鑑ぜんぶ"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "真夜中から真夜中までの一日：お金の出入り"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
 
@@ -4014,6 +4011,12 @@ msgstr "回す"
 msgid "Turn (R)"
 msgstr "回す (R)"
 
+msgid "Turn left (Q)"
+msgstr "左に回す (Q)"
+
+msgid "Turn right (E)"
+msgstr "右に回す (E)"
+
 msgid "Tutorial"
 msgstr "チュートリアル"
 
@@ -4121,9 +4124,6 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 
 msgid "Waiting"
 msgstr "待ち"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "矢印や視点を回して部屋を見て回れます。\n部屋の場所をタップすると、持っている家具を置けます。家具をそろえた部屋は実績になります。"
 
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"

@@ -19,7 +19,7 @@ func _initialize() -> void:
 		elif a.begins_with("--only="):
 			only = a.substr(7).split(",")
 	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "guide", "workshop", "sale_bar",
-		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse",
+		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse", "farmhouse_back",
 		"achievements", "news"]
 	if not only.is_empty():
 		shots = shots.filter(func(s): return only.has(s))

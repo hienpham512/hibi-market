@@ -1083,6 +1083,9 @@ msgstr "완료!"
 msgid "Drag over the pieces to copy · Esc cancel"
 msgstr "복사할 것을 드래그 · Esc 취소"
 
+msgid "Drag to look all round; tap a glowing ring to furnish it, a piece to put it away."
+msgstr "드래그하면 집 안을 둘러볼 수 있어요. 빛나는 고리를 눌러 가구를 놓고, 가구를 눌러 치워요."
+
 msgid "Drag to move · right-drag to turn and tilt · wheel to zoom"
 msgstr "드래그로 이동 · 우클릭 드래그로 회전·기울이기 · 휠로 확대"
 
@@ -2469,9 +2472,6 @@ msgstr "농장과 시장 소식이 여기 모여요.\n설정에서 받을 종류
 msgid "Next hour: %s"
 msgstr "다음 한 시간: %s"
 
-msgid "Next room"
-msgstr "다음 방"
-
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
@@ -2900,9 +2900,6 @@ msgstr "인분"
 
 msgid "Pottery stall"
 msgstr "도자기 노점"
-
-msgid "Previous room"
-msgstr "이전 방"
 
 msgid "Profit of the day"
 msgstr "오늘의 이익"
@@ -3591,9 +3588,6 @@ msgstr "아래 바의 '주문'을 탭해서 상선 주문을 봐요."
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "'상점'을 탭해서 타마의 농장 가게에서 씨앗을 사요: 씨앗이 손에 들려요."
 
-msgid "Tap a glowing ring to furnish it; tap a piece to put it away."
-msgstr "빛나는 고리를 눌러 가구를 놓고, 가구를 누르면 넣어요."
-
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "다 자란 밭을 탭해 낫을 들고, 다 자란 밭 위로 움직여요."
 
@@ -3864,6 +3858,9 @@ msgstr "도감 전체"
 msgid "The whole day, midnight to midnight: money in and out"
 msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 
+msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
+msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
+
 msgid "The workshop's queue is full: collect first or upgrade it."
 msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
 
@@ -4014,6 +4011,12 @@ msgstr "회전"
 msgid "Turn (R)"
 msgstr "회전 (R)"
 
+msgid "Turn left (Q)"
+msgstr "왼쪽으로 돌리기 (Q)"
+
+msgid "Turn right (E)"
+msgstr "오른쪽으로 돌리기 (E)"
+
 msgid "Tutorial"
 msgstr "튜토리얼"
 
@@ -4121,9 +4124,6 @@ msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 
 msgid "Waiting"
 msgstr "대기 중"
-
-msgid "Walk through the rooms with the arrows or by turning the view.\nTap a spot in a room to place furniture you own. Furnished rooms count toward achievements."
-msgstr "화살표나 시점 회전으로 방을 둘러보세요.\n방의 자리를 누르면 가진 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
 
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"
