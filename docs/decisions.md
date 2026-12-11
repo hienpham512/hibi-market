@@ -3933,3 +3933,17 @@ thing never blocks itself, a footprint follows its move. Item 39 adds the allowe
 - **12:** what waits on the farm (ripe plots, goods made, animals' and the pond's products) is a small green count on
   the Farm button (`PlaceSwitch.set_farm_ready`); a fish ready in the pond shows its picture over the pond, like a
   workshop's goods. Background alerts are for ships and stalls out of stock.
+
+## D278 — Polish-01 items 43, 44, 8: "Town level", the town overview, my stalls and stores (11 Dec 2026)
+- **43:** "Market level" is "Town level" everywhere (it covers the farm too): the HUD, the level card, goals, guides,
+  achievement names, all 10 languages (Japanese 町のレベル; 小镇等级, 마을 레벨, niveau de la ville, Stadtstufe,
+  nivel del pueblo, livello della città, уровень города, cấp thị trấn), and the gdd, economy, game-flow and
+  ui-localization docs. The save keeps its `level` key: old saves need no migration. A test keeps numbered
+  placeholders (%1$d, which Godot can't read) out of every translation.
+- **44:** a click on the level badge opens the town overview (`GamePlay.open_town`): Citizens (residents living in
+  town / homes' room, customers served and spirits served at night today, customers met), Progress (level, bar,
+  experience to go, what the next level opens), Market (stalls and stores, sellers at work, atmosphere, earned today,
+  → My stalls and stores), Farm (plots, paddies, animals, workshops, → the farm). It reads what the game keeps already.
+- **8:** "My stalls and stores" (`open_my_places`, from the overview, at the farm or the market): each place's state
+  (selling, a line, out of stock), its stock and today's earnings; a tap goes to the market and opens it. (The forest
+  joins the Farm section when it comes: item 26.)

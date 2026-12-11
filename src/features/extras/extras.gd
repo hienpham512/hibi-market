@@ -39,8 +39,8 @@ const ACHIEVEMENTS: Array = [
 	["upgrader", "Ten upgrades", "", "upgrade", 10, "Market"],
 	["rich", "Ten thousand coins", "Prosperous", "coins", 10000, "Market"],
 	["tips_50", "Fifty kokorozuke", "", "kokorozuke", 50, "Market"],
-	["level_10", "Market level 10", "Thriving", "level", 10, "Market"],
-	["level_20", "Market level 20", "Renowned", "level", 20, "Market"],
+	["level_10", "Town level 10", "Thriving", "level", 10, "Market"],
+	["level_20", "Town level 20", "Renowned", "level", 20, "Market"],
 	["friends", "Ten customers met", "", "met", 10, "Customers"],
 	["friends_25", "Twenty-five customers met", "", "met", 25, "Customers"],
 	["all_met", "Everyone has come", "Legendary", "met", 48, "Customers"],
@@ -83,8 +83,8 @@ const _WORDS: Array = ["Farm", "Market", "Customers", "Waters", "Town", "Story",
 	"A hundred seeds sown", "An orchard", "Fed the animals fifty times", "Fifty goods made", "Five hundred goods made", "Artisan",  # i18n
 	"A plot past the fence", "Three ponds", "The farm grows", "Landowner", "First goods on a shelf", "A hundred sold",  # i18n
 	"A thousand sold", "Merchant", "Fifty sold to spirits", "Moonlit", "A happy customer", "Fifty orders", "Well-loved",  # i18n
-	"Two hundred orders", "Beloved", "Ten upgrades", "Ten thousand coins", "Prosperous", "Fifty kokorozuke", "Market level 10",  # i18n
-	"Thriving", "Market level 20", "Renowned", "Ten customers met", "Twenty-five customers met", "Everyone has come", "Legendary",  # i18n
+	"Two hundred orders", "Beloved", "Ten upgrades", "Ten thousand coins", "Prosperous", "Fifty kokorozuke", "Town level 10",  # i18n
+	"Thriving", "Town level 20", "Renowned", "Ten customers met", "Twenty-five customers met", "Everyone has come", "Legendary",  # i18n
 	"A rare customer", "An epic customer", "A mythic visitor", "A legendary visit", "Blessed", "Every rare customer",  # i18n
 	"Twenty wishes granted", "Fisher", "Riverside", "A hundred fish", "Angler", "All the waters", "Seaside", "Every fish",  # i18n
 	"Ten crates loaded", "A hundred crates", "Shipper", "Three homes", "Ten homes", "Townbuilder", "Ten residents",  # i18n

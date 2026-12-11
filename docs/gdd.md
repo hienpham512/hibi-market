@@ -33,7 +33,7 @@ The player inherits a quiet market with one or two stalls and a small farm. The 
 the goal of the early game is to bring it back to life.
 
 ## Stores
-Each store type sells one product family and is unlocked by market level, like buildings in Hibi Town.
+Each store type sells one product family and is unlocked by town level, like buildings in Hibi Town.
 
 | Store | Sells | Unlock |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Never purchasable. Full design: `rarity.md`.
 | --- | --- | --- |
 | Coins (銭) | day sales, orders, trading | seeds, buildings, upgrades |
 | Kitsunebi (狐火) | night sales to spirits | night-only stores, spirit helpers, night decorations |
-| Market XP | all sales and orders | market level → unlocks |
+| Market XP | all sales and orders | town level → unlocks |
 
 ## World systems
 - **Time of day:** morning, afternoon, ōmagatoki, night. See `lighting.md`.

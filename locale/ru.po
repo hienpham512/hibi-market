@@ -33,6 +33,9 @@ msgstr "%d лежат где-то"
 msgid "%d min"
 msgstr "%d мин"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "Ещё %d опыта до уровня %d: собирайте урожай, делайте товары, обслуживайте покупателей и выполняйте заказы."
+
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
 
@@ -804,6 +807,9 @@ msgstr "Выберите рецепт: нужны товары, показанн
 msgid "Choose where (R turns it)"
 msgstr "Выбрать место (R — повернуть)"
 
+msgid "Citizens"
+msgstr "Жители"
+
 msgid "Claim"
 msgstr "Забрать"
 
@@ -978,8 +984,14 @@ msgstr "Покупатели чаще приходят ради любимых �
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Покупатели встают в очередь к вашему прилавку, и он продаёт сам. Посмотрите на первую продажу!"
 
+msgid "Customers met so far"
+msgstr "Встречено покупателей"
+
 msgid "Customers served"
 msgstr "Обслужено покупателей"
+
+msgid "Customers served today"
+msgstr "Обслужено сегодня"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Покупатели иногда оставляют кокородзукэ — чаевые; редкие гости и ночные духи чаще."
@@ -1107,9 +1119,6 @@ msgstr "Каждый день заканчивается сам в полноч�
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Каждый уровень: ещё одно место в очереди и быстрее работа."
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "Каждый уровень рынка открывает новые культуры, рецепты, здания и украшения.\nКарточка уровня показывает новинки: ищите их в лавках и в режиме строительства."
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Каждый новый уровень открывает новые культуры, лавки и украшения."
 
@@ -1119,8 +1128,14 @@ msgstr "Каждый ест %s и даёт %s каждые %s."
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Каждая продажа здесь занимает %s с (уровень %d). Улучшение лавки или продавец ускоряют её; длинная очередь в людном городе — повод открыть ещё одну лавку."
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Каждый уровень города открывает новые культуры, рецепты, здания и украшения.\nКарточка уровня показывает новинки: ищите их в лавках и в режиме строительства."
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Каждый открытый водоём позволяет пруду разводить его рыбу: озеро — карпов и моллюсков сидзими, море — нори и морского леща. Река также открывает причалы рынка и лавку на лодке с фонарями, море — землю у порта."
+
+msgid "Earned today"
+msgstr "Заработано сегодня"
 
 msgid "East hill"
 msgstr "Восточный холм"
@@ -2103,6 +2118,12 @@ msgstr "Уровень"
 msgid "Level %d"
 msgstr "Уровень %d"
 
+msgid "Level %d opens nothing new."
+msgstr "Уровень %d ничего нового не открывает."
+
+msgid "Level %d opens:"
+msgstr "Уровень %d открывает:"
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "Уровень %d: %d товаров, до %d каждого"
 
@@ -2201,18 +2222,6 @@ msgstr "Отчёт за рыночный день %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Сегодня ярмарка! Покупателей больше; продайте 30 товаров ради приза."
-
-msgid "Market level"
-msgstr "Уровень рынка"
-
-msgid "Market level %d!"
-msgstr "Уровень рынка %d!"
-
-msgid "Market level 10"
-msgstr "Рынок, уровень 10"
-
-msgid "Market level 20"
-msgstr "Уровень рынка 20"
 
 msgid "Masa"
 msgstr "Маса"
@@ -2373,6 +2382,9 @@ msgstr "Семья хочет, чтобы я стал князем. А я бы �
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "Последнее стихотворение — луне. А это — вам."
 
+msgid "My stalls and stores"
+msgstr "Мои лавки и магазины"
+
 msgid "Mythic"
 msgstr "Мифический"
 
@@ -2525,6 +2537,9 @@ msgstr "Семена кончились: купите в фермерской л
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
@@ -2724,6 +2739,9 @@ msgstr "Откройте вкладку домов и выберите дом."
 msgid "Open the lanterns tab and pick one."
 msgstr "Откройте вкладку фонарей и выберите один."
 
+msgid "Open the market once to see your places here."
+msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
+
 msgid "Open the shops tab and pick the shop."
 msgstr "Откройте вкладку лавок и выберите нужную."
 
@@ -2750,6 +2768,9 @@ msgstr "Истекающие заказы"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Семена закончились (%s): у Тамы в лавке есть ещё."
+
+msgid "Out of stock"
+msgstr "Распродано"
 
 msgid "Outside (Esc)"
 msgstr "Наружу (Esc)"
@@ -2883,6 +2904,9 @@ msgstr "Мощение площади"
 msgid "Please choose a kinder name"
 msgstr "Пожалуйста, выберите имя добрее"
 
+msgid "Plots"
+msgstr "Грядки"
+
 msgid "Plum tree"
 msgstr "Слива"
 
@@ -2903,6 +2927,9 @@ msgstr "Прилавок керамики"
 
 msgid "Profit of the day"
 msgstr "Прибыль за день"
+
+msgid "Progress"
+msgstr "Прогресс"
 
 msgid "Prosperous"
 msgstr "процветающий"
@@ -2976,11 +3003,11 @@ msgstr "Редкие гости"
 msgid "Rare finds"
 msgstr "Редкие находки"
 
-msgid "Reach market level 4"
-msgstr "Достигните 4-го уровня рынка"
+msgid "Reach town level 4"
+msgstr "Достигните 4-го уровня города"
 
-msgid "Reach market level 8"
-msgstr "Достигните 8-го уровня рынка"
+msgid "Reach town level 8"
+msgstr "Достигните 8-го уровня города"
 
 msgid "Read all"
 msgstr "Прочитать все"
@@ -3048,6 +3075,9 @@ msgstr "Житель"
 msgid "Residents"
 msgstr "Жители"
 
+msgid "Residents living in town"
+msgstr "Живут в городе"
+
 msgid "Rest pavilion"
 msgstr "Беседка для отдыха"
 
@@ -3068,6 +3098,9 @@ msgstr "Возвращено: %s — ♥ +1 каждому"
 
 msgid "Rice"
 msgstr "Рис"
+
+msgid "Rice paddies"
+msgstr "Рисовые поля"
 
 msgid "Rice paddies for sale"
 msgstr "Рисовые поля на продажу"
@@ -3200,6 +3233,12 @@ msgstr "Продайте покупателям 5 товаров"
 
 msgid "Sellers"
 msgstr "Продавцы"
+
+msgid "Sellers and helpers at work"
+msgstr "Продавцы и помощники за работой"
+
+msgid "Selling"
+msgstr "Торгует"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
@@ -3396,6 +3435,9 @@ msgstr "Чаевые за скорость"
 msgid "Spending"
 msgstr "Расходы"
 
+msgid "Spirits served at night today"
+msgstr "Духов обслужено ночью"
+
 msgid "Spring"
 msgstr "Весна"
 
@@ -3410,6 +3452,9 @@ msgstr "Жалованье"
 
 msgid "Stalls"
 msgstr "Лавки"
+
+msgid "Stalls and stores"
+msgstr "Лавки и магазины"
 
 msgid "Stalls out of stock"
 msgstr "Распроданные лавки"
@@ -3981,6 +4026,18 @@ msgstr "Город"
 msgid "Town hall"
 msgstr "Ратуша"
 
+msgid "Town level"
+msgstr "Уровень города"
+
+msgid "Town level %d!"
+msgstr "Уровень города %d!"
+
+msgid "Town level 10"
+msgstr "Город, уровень 10"
+
+msgid "Town level 20"
+msgstr "Уровень города 20"
+
 msgid "Town news"
 msgstr "Городские новости"
 
@@ -4077,8 +4134,8 @@ msgstr "Отменить (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "Откроется на более высоком уровне"
 
-msgid "Unlocks at a higher market level."
-msgstr "Откроется на более высоком уровне рынка."
+msgid "Unlocks at a higher town level."
+msgstr "Откроется на более высоком уровне города."
 
 msgid "Unlocks at level %d"
 msgstr "Открывается на уровне %d"
@@ -4310,6 +4367,9 @@ msgstr "Ваш титул на воротах рынка: %s"
 
 msgid "Your town"
 msgstr "Ваш город"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "Ваш город: жители, прогресс, рынок и ферма"
 
 msgid "Yui"
 msgstr "Юи"

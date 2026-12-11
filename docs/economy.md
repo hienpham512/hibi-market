@@ -24,7 +24,7 @@ All values live in Resources under `data/` so they can be balanced without code.
 
 Rule of thumb: product price ≈ ingredient value × 1.3–1.6, plus a time bonus.
 
-## Market level
+## Town level
 - XP needed for level n: `100 × n^1.5` (starting curve).
 - Each level unlocks a store, recipe, decoration or farm plot.
 
@@ -47,7 +47,7 @@ Rule of thumb: product price ≈ ingredient value × 1.3–1.6, plus a time bonu
 
 ## Trading (rules proven in Hibi Town's market board, `docs/marketplace.md`)
 - Prices 50–500 % of the item's market value.
-- Listing slots: 4 at start, rising with market level to 10; up to 99 items per listing.
+- Listing slots: 4 at start, rising with town level to 10; up to 99 items per listing.
 - Listings last 72 hours; unsold or expired items can be taken back.
 - Seller receives the total minus a 5 % fee (a coin sink against inflation).
 - Items move into escrow when listed; a buy is one server transaction (both wallets locked in a fixed order).

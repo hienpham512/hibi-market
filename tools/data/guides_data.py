@@ -91,7 +91,7 @@ GUIDES = {
         "R turns it 15° (with Shift, 1°).",
     ]),
     "first_level": ("star", "A new level", [
-        "Each market level opens new crops, recipes, buildings and decorations.",
+        "Each town level opens new crops, recipes, buildings and decorations.",
         "The level card shows what is new: look for them in the stores and in build mode.",
     ]),
     "night": ("kitsunebi", "Night at the market", [

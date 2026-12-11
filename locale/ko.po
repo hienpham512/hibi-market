@@ -33,6 +33,9 @@ msgstr "%d개가 떨어져 있어요"
 msgid "%d min"
 msgstr "%d분"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기, 손님 응대, 주문으로 모여요."
+
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
 
@@ -804,6 +807,9 @@ msgstr "레시피를 고르세요: 아래 표시된 물건이 창고에서 쓰�
 msgid "Choose where (R turns it)"
 msgstr "위치 고르기 (R로 회전)"
 
+msgid "Citizens"
+msgstr "주민"
+
 msgid "Claim"
 msgstr "받기"
 
@@ -978,8 +984,14 @@ msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "손님들이 가게 앞에 줄을 서요. 가게는 알아서 팔아요. 첫 판매를 지켜보세요!"
 
+msgid "Customers met so far"
+msgstr "지금까지 만난 손님"
+
 msgid "Customers served"
 msgstr "응대한 손님"
+
+msgid "Customers served today"
+msgstr "오늘 응대한 손님"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "손님은 가끔 고코로즈케(팁)를 두고 가요. 희귀한 손님과 밤의 요괴일수록 자주 줘요."
@@ -1107,9 +1119,6 @@ msgstr "하루는 자정에 저절로 끝나요. 왼쪽 아래 날짜 표시를 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "레벨마다 대기열 한 칸 추가, 작업도 빨라져요."
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "시장 레벨마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨 카드에 새로운 것이 나와요. 상점과 건설 모드에서 찾아보세요."
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "레벨이 오를 때마다 새 작물, 가게, 장식이 열려요."
 
@@ -1119,8 +1128,14 @@ msgstr "한 마리마다 %s을(를) 먹고 %s을(를) 줘요 (%s마다)."
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "여기서는 한 번 파는 데 %s초 걸려요(레벨 %d). 가게를 업그레이드하거나 점원을 고용하면 빨라져요. 붐비는 마을에서 줄이 길면 가게를 하나 더 여세요."
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "마을 레벨마다 새 작물, 레시피, 건물, 장식이 열려요.\n레벨 카드에 새로운 것이 나와요. 상점과 건설 모드에서 찾아보세요."
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "물가를 열면 양어장에서 그곳의 물고기를 키울 수 있어요. 호수는 잉어와 재첩, 바다는 김과 도미. 강은 시장의 부두와 등롱 배 노점도, 바다는 항구의 땅도 열어요."
+
+msgid "Earned today"
+msgstr "오늘 번 돈"
 
 msgid "East hill"
 msgstr "동쪽 언덕"
@@ -2103,6 +2118,12 @@ msgstr "레벨"
 msgid "Level %d"
 msgstr "레벨 %d"
 
+msgid "Level %d opens nothing new."
+msgstr "레벨 %d에는 새로 열리는 것이 없어요."
+
+msgid "Level %d opens:"
+msgstr "레벨 %d에서 열리는 것:"
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "레벨 %d: 상품 %d종, 각 %d개까지"
 
@@ -2201,18 +2222,6 @@ msgstr "%d번째 장 보고서"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요."
-
-msgid "Market level"
-msgstr "시장 레벨"
-
-msgid "Market level %d!"
-msgstr "시장 레벨 %d!"
-
-msgid "Market level 10"
-msgstr "시장 레벨 10"
-
-msgid "Market level 20"
-msgstr "시장 레벨 20"
 
 msgid "Masa"
 msgstr "마사"
@@ -2373,6 +2382,9 @@ msgstr "집안에선 제가 영주가 되길 바라요. 전 당고를 팔고 싶
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "마지막 시는 달에게. 그리고 이 시는 당신에게."
 
+msgid "My stalls and stores"
+msgstr "내 노점과 가게"
+
 msgid "Mythic"
 msgstr "신화"
 
@@ -2525,6 +2537,9 @@ msgstr "씨앗이 없어요. 농장 가게에서 더 사요."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
 
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
@@ -2724,6 +2739,9 @@ msgstr "집 탭을 열고 집을 골라요."
 msgid "Open the lanterns tab and pick one."
 msgstr "등불 탭을 열고 하나 골라요."
 
+msgid "Open the market once to see your places here."
+msgstr "시장을 한 번 열면 여기에 보여요."
+
 msgid "Open the shops tab and pick the shop."
 msgstr "가게 탭을 열고 그 가게를 골라요."
 
@@ -2750,6 +2768,9 @@ msgstr "곧 끝나는 주문"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s 씨앗이 떨어졌어요. 타마의 가게에 있어요."
+
+msgid "Out of stock"
+msgstr "품절"
 
 msgid "Outside (Esc)"
 msgstr "밖으로 (Esc)"
@@ -2883,6 +2904,9 @@ msgstr "광장 포장"
 msgid "Please choose a kinder name"
 msgstr "조금 더 다정한 이름으로 해 주세요"
 
+msgid "Plots"
+msgstr "밭"
+
 msgid "Plum tree"
 msgstr "매화나무"
 
@@ -2903,6 +2927,9 @@ msgstr "도자기 노점"
 
 msgid "Profit of the day"
 msgstr "오늘의 이익"
+
+msgid "Progress"
+msgstr "진행"
 
 msgid "Prosperous"
 msgstr "번성하는"
@@ -2976,11 +3003,11 @@ msgstr "희귀 손님"
 msgid "Rare finds"
 msgstr "희귀한 발견"
 
-msgid "Reach market level 4"
-msgstr "시장 레벨 4 달성"
+msgid "Reach town level 4"
+msgstr "마을 레벨 4 달성"
 
-msgid "Reach market level 8"
-msgstr "시장 레벨 8 달성"
+msgid "Reach town level 8"
+msgstr "마을 레벨 8 달성"
 
 msgid "Read all"
 msgstr "모두 읽음"
@@ -3048,6 +3075,9 @@ msgstr "주민"
 msgid "Residents"
 msgstr "주민"
 
+msgid "Residents living in town"
+msgstr "마을에 사는 주민"
+
 msgid "Rest pavilion"
 msgstr "쉼터 정자"
 
@@ -3068,6 +3098,9 @@ msgstr "%s에게 돌려줬어요: 각각 ♥ +1"
 
 msgid "Rice"
 msgstr "쌀"
+
+msgid "Rice paddies"
+msgstr "논"
 
 msgid "Rice paddies for sale"
 msgstr "논 매물"
@@ -3200,6 +3233,12 @@ msgstr "손님에게 물건 5개 팔기"
 
 msgid "Sellers"
 msgstr "판매원"
+
+msgid "Sellers and helpers at work"
+msgstr "일하는 점원과 도우미"
+
+msgid "Selling"
+msgstr "판매 중"
 
 msgid "Senbei"
 msgstr "센베이"
@@ -3396,6 +3435,9 @@ msgstr "빠른 배달 팁"
 msgid "Spending"
 msgstr "지출"
 
+msgid "Spirits served at night today"
+msgstr "오늘 밤 응대한 요괴"
+
 msgid "Spring"
 msgstr "봄"
 
@@ -3410,6 +3452,9 @@ msgstr "직원 급여"
 
 msgid "Stalls"
 msgstr "노점"
+
+msgid "Stalls and stores"
+msgstr "노점과 가게"
 
 msgid "Stalls out of stock"
 msgstr "품절된 노점"
@@ -3981,6 +4026,18 @@ msgstr "마을"
 msgid "Town hall"
 msgstr "마을 회관"
 
+msgid "Town level"
+msgstr "마을 레벨"
+
+msgid "Town level %d!"
+msgstr "마을 레벨 %d!"
+
+msgid "Town level 10"
+msgstr "마을 레벨 10"
+
+msgid "Town level 20"
+msgstr "마을 레벨 20"
+
 msgid "Town news"
 msgstr "마을 소식"
 
@@ -4077,8 +4134,8 @@ msgstr "실행 취소 (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "더 높은 레벨에서 해제"
 
-msgid "Unlocks at a higher market level."
-msgstr "시장 레벨이 오르면 열려요."
+msgid "Unlocks at a higher town level."
+msgstr "마을 레벨이 오르면 열려요."
 
 msgid "Unlocks at level %d"
 msgstr "레벨 %d에 열려요"
@@ -4310,6 +4367,9 @@ msgstr "시장 문의 칭호: %s"
 
 msgid "Your town"
 msgstr "당신의 마을"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "나의 마을: 주민, 진행, 시장, 농장"
 
 msgid "Yui"
 msgstr "유이"

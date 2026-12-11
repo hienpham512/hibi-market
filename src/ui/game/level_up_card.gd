@@ -54,7 +54,7 @@ func _ready() -> void:
 	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	n.set_anchors_preset(Control.PRESET_FULL_RECT)
 	star.add_child(n)
-	var title: Label = UiStyle.title(tr("Market level %d!") % level, 20)
+	var title: Label = UiStyle.title(tr("Town level %d!") % level, 20)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	if not unlocked.is_empty():

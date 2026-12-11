@@ -33,6 +33,9 @@ msgstr "%d món đang rơi đâu đó"
 msgid "%d min"
 msgstr "%d phút"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, phục vụ khách và hoàn thành đơn."
+
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
 
@@ -804,6 +807,9 @@ msgstr "Chọn công thức: cần các món hiện bên dưới, lấy từ kho
 msgid "Choose where (R turns it)"
 msgstr "Chọn chỗ (R để xoay)"
 
+msgid "Citizens"
+msgstr "Cư dân"
+
 msgid "Claim"
 msgstr "Nhận"
 
@@ -978,8 +984,14 @@ msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích.
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hãy xem lần bán đầu tiên nhé!"
 
+msgid "Customers met so far"
+msgstr "Khách đã gặp"
+
 msgid "Customers served"
 msgstr "Khách đã phục vụ"
+
+msgid "Customers served today"
+msgstr "Khách đã phục vụ hôm nay"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Khách đôi khi để lại kokorozuke, tiền boa: khách hiếm và yêu quái ban đêm thường hơn."
@@ -1107,9 +1119,6 @@ msgstr "Mỗi ngày tự kết thúc lúc nửa đêm: chạm vào biển ngày 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Mỗi cấp: thêm một chỗ hàng chờ và làm nhanh hơn."
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "Mỗi cấp chợ mở thêm cây trồng, công thức, công trình và đồ trang trí mới.\nThẻ cấp độ cho thấy món mới: hãy tìm chúng ở cửa hàng và trong chế độ xây dựng."
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Mỗi cấp mới mở thêm cây trồng, cửa hàng và đồ trang trí."
 
@@ -1119,8 +1128,14 @@ msgstr "Mỗi con ăn %s và cho %s sau mỗi %s."
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Mỗi lần bán ở đây mất %s giây (cấp %d). Nâng cấp quầy hoặc thuê người bán sẽ nhanh hơn; hàng dài trong thị trấn đông đúc nghĩa là nên mở thêm quầy."
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Mỗi cấp thị trấn mở thêm cây trồng, công thức, công trình và đồ trang trí mới.\nThẻ cấp độ cho thấy món mới: hãy tìm chúng ở cửa hàng và trong chế độ xây dựng."
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ có cá chép và nghêu shijimi, biển có rong nori và cá tráp. Sông còn mở bến tàu của chợ và sạp thuyền đèn lồng, biển mở khu đất cảng."
+
+msgid "Earned today"
+msgstr "Hôm nay kiếm được"
 
 msgid "East hill"
 msgstr "Đồi phía đông"
@@ -2103,6 +2118,12 @@ msgstr "Cấp"
 msgid "Level %d"
 msgstr "Cấp %d"
 
+msgid "Level %d opens nothing new."
+msgstr "Cấp %d không mở thêm gì mới."
+
+msgid "Level %d opens:"
+msgstr "Cấp %d mở:"
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "Cấp %d: %d loại hàng, tối đa %d mỗi loại"
 
@@ -2201,18 +2222,6 @@ msgstr "Báo cáo phiên chợ thứ %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhận quà."
-
-msgid "Market level"
-msgstr "Cấp chợ"
-
-msgid "Market level %d!"
-msgstr "Cấp chợ %d!"
-
-msgid "Market level 10"
-msgstr "Chợ cấp 10"
-
-msgid "Market level 20"
-msgstr "Cấp chợ 20"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2373,6 +2382,9 @@ msgstr "Gia đình muốn tôi làm lãnh chúa. Tôi thà bán dango còn hơn.
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "Bài thơ cuối tôi dành cho trăng. Còn bài này, cho bạn."
 
+msgid "My stalls and stores"
+msgstr "Quầy và cửa hàng của tôi"
+
 msgid "Mythic"
 msgstr "Huyền thoại"
 
@@ -2525,6 +2537,9 @@ msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
@@ -2724,6 +2739,9 @@ msgstr "Mở thẻ nhà và chọn một căn."
 msgid "Open the lanterns tab and pick one."
 msgstr "Mở thẻ đèn lồng và chọn một cái."
 
+msgid "Open the market once to see your places here."
+msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
+
 msgid "Open the shops tab and pick the shop."
 msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 
@@ -2750,6 +2768,9 @@ msgstr "Đơn sắp hết hạn"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Hết hạt %s: cửa hàng của Tama còn."
+
+msgid "Out of stock"
+msgstr "Hết hàng"
 
 msgid "Outside (Esc)"
 msgstr "Ra ngoài (Esc)"
@@ -2883,6 +2904,9 @@ msgstr "Lát quảng trường"
 msgid "Please choose a kinder name"
 msgstr "Hãy chọn một cái tên dễ thương hơn"
 
+msgid "Plots"
+msgstr "Ô ruộng"
+
 msgid "Plum tree"
 msgstr "Cây mơ"
 
@@ -2903,6 +2927,9 @@ msgstr "Sạp gốm"
 
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
+
+msgid "Progress"
+msgstr "Tiến độ"
 
 msgid "Prosperous"
 msgstr "thịnh vượng"
@@ -2976,11 +3003,11 @@ msgstr "Khách hiếm"
 msgid "Rare finds"
 msgstr "Đồ hiếm tìm được"
 
-msgid "Reach market level 4"
-msgstr "Đưa chợ lên cấp 4"
+msgid "Reach town level 4"
+msgstr "Đưa thị trấn lên cấp 4"
 
-msgid "Reach market level 8"
-msgstr "Đưa chợ lên cấp 8"
+msgid "Reach town level 8"
+msgstr "Đưa thị trấn lên cấp 8"
 
 msgid "Read all"
 msgstr "Đọc tất cả"
@@ -3048,6 +3075,9 @@ msgstr "Cư dân"
 msgid "Residents"
 msgstr "Cư dân"
 
+msgid "Residents living in town"
+msgstr "Cư dân trong thị trấn"
+
 msgid "Rest pavilion"
 msgstr "Đình nghỉ chân"
 
@@ -3068,6 +3098,9 @@ msgstr "Đã trả cho %s: mỗi người ♥ +1"
 
 msgid "Rice"
 msgstr "Lúa gạo"
+
+msgid "Rice paddies"
+msgstr "Ruộng lúa"
 
 msgid "Rice paddies for sale"
 msgstr "Ruộng lúa bán"
@@ -3200,6 +3233,12 @@ msgstr "Bán 5 món cho khách"
 
 msgid "Sellers"
 msgstr "Người bán"
+
+msgid "Sellers and helpers at work"
+msgstr "Người bán và phụ việc đang làm"
+
+msgid "Selling"
+msgstr "Đang bán"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
@@ -3396,6 +3435,9 @@ msgstr "Tiền boa giao nhanh"
 msgid "Spending"
 msgstr "Chi"
 
+msgid "Spirits served at night today"
+msgstr "Yêu quái đã phục vụ đêm nay"
+
 msgid "Spring"
 msgstr "Mùa xuân"
 
@@ -3410,6 +3452,9 @@ msgstr "Tiền lương"
 
 msgid "Stalls"
 msgstr "Quầy hàng"
+
+msgid "Stalls and stores"
+msgstr "Quầy và cửa hàng"
 
 msgid "Stalls out of stock"
 msgstr "Quầy hết hàng"
@@ -3981,6 +4026,18 @@ msgstr "Thị trấn"
 msgid "Town hall"
 msgstr "Tòa thị chính"
 
+msgid "Town level"
+msgstr "Cấp thị trấn"
+
+msgid "Town level %d!"
+msgstr "Cấp thị trấn %d!"
+
+msgid "Town level 10"
+msgstr "Thị trấn cấp 10"
+
+msgid "Town level 20"
+msgstr "Cấp thị trấn 20"
+
 msgid "Town news"
 msgstr "Tin tức thị trấn"
 
@@ -4077,8 +4134,8 @@ msgstr "Hoàn tác (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "Mở khóa ở cấp cao hơn"
 
-msgid "Unlocks at a higher market level."
-msgstr "Mở khi chợ lên cấp cao hơn."
+msgid "Unlocks at a higher town level."
+msgstr "Mở khi thị trấn lên cấp cao hơn."
 
 msgid "Unlocks at level %d"
 msgstr "Mở khóa ở cấp %d"
@@ -4310,6 +4367,9 @@ msgstr "Danh hiệu trên cổng chợ: %s"
 
 msgid "Your town"
 msgstr "Thị trấn của bạn"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "Thị trấn của bạn: cư dân, tiến độ, chợ và nông trại"
 
 msgid "Yui"
 msgstr "Yui"

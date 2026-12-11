@@ -6,7 +6,7 @@
 script = ExtResource("1_g")
 id = &"c8_level"
 order = 21
-text = "Reach market level 8"
+text = "Reach town level 8"
 kind = &"level"
 target = 8
 coins = 500

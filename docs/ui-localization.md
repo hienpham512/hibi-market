@@ -4,7 +4,7 @@
 - Start from Hibi Town's design system (`kayba/hibi-town/src/ui/widgets/ui_style.gd`, `docs/ui_style.md`): warm wood frame, cream inside, 18 px rounded corners, soft shadow, ribbon headers, round red ✕, chunky bouncy buttons.
 - Give it a Japanese skin: washi paper texture on the cream, ink-brush icons, hanko (stamp) accents, vermilion highlights.
 - Every window and button gets its look from one `UiStyle` class; never style widgets one by one.
-- Minimal HUD: coins, kitsunebi, market level, clock/weather, menu.
+- Minimal HUD: coins, kitsunebi, town level, clock/weather, menu.
 
 ## Icons: two levels (D76)
 The owner, 7 Dec: "All the icons in the game need to be simple, minimized like Oboro with just the outline glowing for

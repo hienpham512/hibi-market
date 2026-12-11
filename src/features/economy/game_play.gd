@@ -69,6 +69,7 @@ func _ready() -> void:
 	stack.bind(notes)
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
+	hud.town_pressed.connect(open_town)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
 		hud.world_tip("")
 		if places != null and places.switch_ui != null:
@@ -93,6 +94,14 @@ func _on_period(period: StringName) -> void:
 
 ## The new level's card: what it unlocks, as pictures.
 func _level_card(lv: int) -> void:
+	var card := LevelUpCard.new()
+	card.level = lv
+	card.unlocked = unlocks_at(lv)
+	_show_overlay(card, card.closed)
+
+
+## What a level opens: [icon id, name] for each crop, recipe, town building, farm building and decoration.
+func unlocks_at(lv: int) -> Array:
 	var unlocked: Array = []
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 		if item.unlock_level == lv:
@@ -112,10 +121,7 @@ func _level_card(lv: int) -> void:
 		for e: Dictionary in catalog.entries:
 			if int(e.unlock) == lv and String(e.kind) == "decor":
 				unlocked.append(["catalog_" + String(e.id), tr(String(e.name))])
-	var card := LevelUpCard.new()
-	card.level = lv
-	card.unlocked = unlocked
-	_show_overlay(card, card.closed)
+	return unlocked
 
 
 ## A reward flying from a spot in the place to its counter on the HUD.
@@ -1107,7 +1113,7 @@ func _reason(error: StringName) -> String:
 		&"missing_ingredients":
 			return tr("Missing ingredients in the storehouse.")
 		&"locked":
-			return tr("Unlocks at a higher market level.")
+			return tr("Unlocks at a higher town level.")
 		&"no_space_or_goods":
 			return tr("No room on the shelves, or nothing to stock.")
 		&"max_level":
@@ -5869,6 +5875,9 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"town":
+			places.switch_to(&"market")
+			open_town()
 		"level_card":
 			places.switch_to(&"market")
 			_level_card(game.level)
@@ -6980,3 +6989,146 @@ func guide(id: String) -> void:
 	card.title_text = tr(g.title)
 	card.lines = tr(g.text).split("\n")
 	add_child(card)
+
+
+# --- the town overview (polish-01 item 44) and the player's stalls and stores (item 8) ------------------------------
+
+## The level badge's window: the whole town at a glance. Citizens, Progress, Market, Farm, each with a way there.
+## Reads what the game already keeps: no new per-frame work.
+func open_town() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Your town") + "  ·  " + tr("Town level") + " %d" % game.level
+	w.tabs = [["person", tr("Citizens"), _town_citizens], ["star", tr("Progress"), _town_progress],
+		["shop", tr("Market"), _town_market], ["hoe", tr("Farm"), _town_farm]]
+	open_window(w)
+
+
+func _town_line(w: CatalogWindow, icon: String, words: String, value: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon)
+	pic.custom_minimum_size = Vector2(36, 36)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if Icons.is_line(icon):
+		pic.material = Icons.glow_material(&"default")
+	row.add_child(pic)
+	var l: Label = _plain(words, 12)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	row.add_child(_plain(value, 13, Color("ffd27a")))
+	w.row(row)
+
+
+func _town_go(w: CatalogWindow, words: String, action: Callable) -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	var b: Button = UiStyle.button(words, 11)
+	UiStyle.kind(b, &"primary")
+	b.pressed.connect(action)
+	row.add_child(b)
+	w.row(row)
+
+
+func _town_citizens(w: CatalogWindow) -> void:
+	_town_line(w, "home", tr("Residents living in town"), "%d / %d" % [game.residents.size(), game.housing()])
+	var served: int = DayRecord.total(game.today.get("served_at", {}))
+	_town_line(w, "person", tr("Customers served today"), str(served))
+	var night: int = 0
+	for e: Variant in game.today.get("sales", []):
+		night += 1 if bool((e as Dictionary).get("fox", false)) else 0
+	_town_line(w, "kitsunebi", tr("Spirits served at night today"), str(night))
+	_town_line(w, "heart", tr("Customers met so far"), str(game.met.size()))
+	_town_go(w, tr("Open the Customer Book"), func() -> void:
+		close_window()
+		open_books())
+
+
+func _town_progress(w: CatalogWindow) -> void:
+	var need: int = GameState.xp_for(game.level)
+	_town_line(w, "star", tr("Town level"), str(game.level))
+	var bar := ProgressBar.new()
+	bar.max_value = need
+	bar.value = game.xp
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 14)
+	w.row(bar)
+	w.note(tr("%d more experience to level %d: harvest, make goods, serve customers and fill orders.") % [maxi(0, need - game.xp), game.level + 1])
+	var next: Array = unlocks_at(game.level + 1)
+	if next.is_empty():
+		w.note(tr("Level %d opens nothing new.") % (game.level + 1))
+		return
+	w.note(tr("Level %d opens:") % (game.level + 1))
+	for u: Array in next.slice(0, 18):
+		w.card(String(u[0]), String(u[1]), tr("Level %d") % (game.level + 1), false, func() -> void: pass)
+
+
+func _town_market(w: CatalogWindow) -> void:
+	var places_owned: int = 0
+	var market := places.places.get(&"market") as MarketBase
+	if market != null and market.layout != null:
+		for slot: BuildingSlot in market.layout.buildings:
+			places_owned += 1 if slot.in_menu else 0
+	var sellers: int = 0
+	for who: Variant in game.staff:
+		sellers += 1 if not String((game.staff[who] as Dictionary).get("job", "")).is_empty() else 0
+	_town_line(w, "shop", tr("Stalls and stores"), str(places_owned))
+	_town_line(w, "person", tr("Sellers and helpers at work"), str(sellers))
+	_town_line(w, "lantern", tr("Atmosphere"), str(game.atmosphere))
+	_town_line(w, "coin", tr("Earned today"), Money.t("%d銭") % DayRecord.total(game.today.get("income", {})))
+	_town_go(w, tr("My stalls and stores"), func() -> void:
+		close_window()
+		open_my_places())
+
+
+func _town_farm(w: CatalogWindow) -> void:
+	_town_line(w, "hoe", tr("Plots"), "%d / %d" % [MarketRules.open_plots(game), MarketRules.all_plots()])
+	_town_line(w, "rice", tr("Rice paddies"), str(_paddies_open()))
+	var animals: int = 0
+	for id: String in MarketRules.ANIMALS:
+		animals += MarketRules.pen(game, id).size()
+	_town_line(w, "egg", tr("Animals"), str(animals))
+	var workshops: int = 0
+	for ws: Variant in MarketRules.FACTORY_PRICE:
+		workshops += 1 if (not MarketRules.FARM_BUILD.has(String(ws)) or game.farm_built.has(String(ws))) else 0
+	_town_line(w, "star", tr("Workshops"), str(workshops))
+	_town_go(w, tr("Go to the farm"), func() -> void:
+		close_window()
+		places.switch_to(&"farm"))
+
+
+## Polish-01 item 8: everything the player sells from, from the farm or the market: each place's stock, how it is
+## doing now (open, out of stock, a line) and today's earnings, with a way into it.
+func open_my_places() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("My stalls and stores")
+	w.tabs = [["shop", tr("My stalls and stores"), _my_places]]
+	open_window(w)
+
+
+func _my_places(w: CatalogWindow) -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.layout == null:
+		w.note(tr("Open the market once to see your places here."))
+		return
+	var any: bool = false
+	for slot: BuildingSlot in market.layout.buildings:
+		if not slot.in_menu:
+			continue
+		any = true
+		var key: String = String(slot.id)
+		var stock: int = game.stock_total(slot.id)
+		var line: int = market.visitors.line_length(key) if market.visitors != null else 0
+		var earned: int = 0
+		for e: Variant in MarketRules.sales_at(game, key):
+			earned += int((e as Dictionary).get("paid", 0))
+		var state: String = tr("Out of stock") if stock <= 0 else (tr("%d waiting") % line if line > 0 else tr("Selling"))
+		var s: BuildingSlot = slot
+		w.card("shop", String(_place_names().get(key, tr(slot.display_name))), "%s · ×%d · %s" % [state, stock, Money.t("%d銭") % earned],
+			true, func() -> void:
+				close_window()
+				places.switch_to(&"market")
+				open_store(market, s), Color("ff8a6a") if stock <= 0 else Color("ffd27a"))
+	if not any:
+		w.note(tr("No stalls or stores yet: build one at the market (Build)."))

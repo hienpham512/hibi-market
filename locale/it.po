@@ -33,6 +33,9 @@ msgstr "%d in giro"
 msgid "%d min"
 msgstr "%d min"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "Mancano %d di esperienza al livello %d: raccogli, prepara prodotti, servi i clienti ed evadi gli ordini."
+
 msgid "%d of %d pasted"
 msgstr "%d di %d incollati"
 
@@ -804,6 +807,9 @@ msgstr "Scegli la ricetta: usa i prodotti mostrati sotto, presi dal magazzino."
 msgid "Choose where (R turns it)"
 msgstr "Scegli dove (R per ruotare)"
 
+msgid "Citizens"
+msgstr "Abitanti"
+
 msgid "Claim"
 msgstr "Ritira"
 
@@ -978,8 +984,14 @@ msgstr "I clienti vengono più spesso per le decorazioni che amano."
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "I clienti fanno la fila alla tua bancarella, che vende da sola. Guarda la tua prima vendita!"
 
+msgid "Customers met so far"
+msgstr "Clienti incontrati finora"
+
 msgid "Customers served"
 msgstr "Clienti serviti"
+
+msgid "Customers served today"
+msgstr "Clienti serviti oggi"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "I clienti a volte lasciano kokorozuke, una mancia: più spesso i clienti rari e gli spiriti notturni."
@@ -1107,9 +1119,6 @@ msgstr "Ogni giorno finisce da solo a mezzanotte: tocca l'insegna del giorno in 
 msgid "Each level: one more place in the queue and faster work."
 msgstr "Ogni livello: un posto in più in coda e lavoro più veloce."
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "Ogni livello del mercato apre nuovi raccolti, ricette, edifici e decorazioni.\nLa scheda del livello mostra le novità: cercale nei negozi e in modalità costruzione."
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "Ogni nuovo livello sblocca nuove colture, negozi e decorazioni."
 
@@ -1119,8 +1128,14 @@ msgstr "Ognuno mangia %s e dà %s ogni %s."
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "Ogni vendita richiede %s s qui (livello %d). Migliorare la bancarella o assumere un venditore la velocizza; una fila lunga in una città affollata vuol dire aprirne un'altra."
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "Ogni livello della città apre nuovi raccolti, ricette, edifici e decorazioni.\nLa scheda del livello mostra le novità: cercale nei negozi e in modalità costruzione."
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "Ogni acqua aperta permette allo stagno di allevare i suoi pesci: il lago carpe e vongole shijimi, il mare nori e orata. Il fiume apre anche i pontili del mercato e la bancarella sulla barca delle lanterne, il mare il terreno del porto."
+
+msgid "Earned today"
+msgstr "Guadagnato oggi"
 
 msgid "East hill"
 msgstr "Collina est"
@@ -2103,6 +2118,12 @@ msgstr "Livello"
 msgid "Level %d"
 msgstr "Livello %d"
 
+msgid "Level %d opens nothing new."
+msgstr "Il livello %d non apre niente di nuovo."
+
+msgid "Level %d opens:"
+msgstr "Il livello %d apre:"
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "Livello %d: %d merci, fino a %d ciascuna"
 
@@ -2201,18 +2222,6 @@ msgstr "Resoconto della giornata di mercato %d"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Oggi c'è la fiera! Più clienti; vendi 30 prodotti per il premio."
-
-msgid "Market level"
-msgstr "Livello del mercato"
-
-msgid "Market level %d!"
-msgstr "Livello del mercato %d!"
-
-msgid "Market level 10"
-msgstr "Mercato livello 10"
-
-msgid "Market level 20"
-msgstr "Mercato livello 20"
 
 msgid "Masa"
 msgstr "Masa"
@@ -2373,6 +2382,9 @@ msgstr "La mia famiglia vuole che diventi un signore. Preferirei vendere dango."
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "La mia ultima poesia è per la luna. E questa, per te."
 
+msgid "My stalls and stores"
+msgstr "Le mie bancarelle e i miei negozi"
+
 msgid "Mythic"
 msgstr "Mitico"
 
@@ -2525,6 +2537,9 @@ msgstr "Semi finiti: comprane altri al negozio."
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Niente semi: il negozio di Tama all'ingresso li vende."
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "Ancora nessuna bancarella o negozio: costruiscine uno al mercato (Costruisci)."
 
 msgid "Nobody is waiting."
 msgstr "Nessuno è in attesa."
@@ -2724,6 +2739,9 @@ msgstr "Apri la scheda case e scegline una."
 msgid "Open the lanterns tab and pick one."
 msgstr "Apri la scheda lanterne e scegline una."
 
+msgid "Open the market once to see your places here."
+msgstr "Apri il mercato una volta per vedere qui i tuoi negozi."
+
 msgid "Open the shops tab and pick the shop."
 msgstr "Apri la scheda negozi e scegli il negozio."
 
@@ -2750,6 +2768,9 @@ msgstr "Ordini in scadenza"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "Semi di %s finiti: il negozio di Tama ne ha."
+
+msgid "Out of stock"
+msgstr "Esaurito"
 
 msgid "Outside (Esc)"
 msgstr "Fuori (Esc)"
@@ -2883,6 +2904,9 @@ msgstr "Lastricato della piazza"
 msgid "Please choose a kinder name"
 msgstr "Scegli un nome più gentile, per favore"
 
+msgid "Plots"
+msgstr "Appezzamenti"
+
 msgid "Plum tree"
 msgstr "Susino"
 
@@ -2903,6 +2927,9 @@ msgstr "Bancarella di ceramiche"
 
 msgid "Profit of the day"
 msgstr "Profitto del giorno"
+
+msgid "Progress"
+msgstr "Progressi"
 
 msgid "Prosperous"
 msgstr "prospero"
@@ -2976,11 +3003,11 @@ msgstr "Clienti rari"
 msgid "Rare finds"
 msgstr "Scoperte rare"
 
-msgid "Reach market level 4"
-msgstr "Raggiungi il livello di mercato 4"
+msgid "Reach town level 4"
+msgstr "Raggiungi il livello della città 4"
 
-msgid "Reach market level 8"
-msgstr "Raggiungi il livello di mercato 8"
+msgid "Reach town level 8"
+msgstr "Raggiungi il livello della città 8"
 
 msgid "Read all"
 msgstr "Segna tutto come letto"
@@ -3048,6 +3075,9 @@ msgstr "Residente"
 msgid "Residents"
 msgstr "Residenti"
 
+msgid "Residents living in town"
+msgstr "Abitanti della città"
+
 msgid "Rest pavilion"
 msgstr "Padiglione di riposo"
 
@@ -3068,6 +3098,9 @@ msgstr "Restituito a %s: ♥ +1 ciascuno"
 
 msgid "Rice"
 msgstr "Riso"
+
+msgid "Rice paddies"
+msgstr "Risaie"
 
 msgid "Rice paddies for sale"
 msgstr "Risaie in vendita"
@@ -3200,6 +3233,12 @@ msgstr "Vendi 5 merci ai clienti"
 
 msgid "Sellers"
 msgstr "Venditori"
+
+msgid "Sellers and helpers at work"
+msgstr "Venditori e aiutanti al lavoro"
+
+msgid "Selling"
+msgstr "In vendita"
 
 msgid "Senbei"
 msgstr "Senbei"
@@ -3396,6 +3435,9 @@ msgstr "Mancia per la rapidità"
 msgid "Spending"
 msgstr "Uscite"
 
+msgid "Spirits served at night today"
+msgstr "Spiriti serviti stanotte"
+
 msgid "Spring"
 msgstr "Primavera"
 
@@ -3410,6 +3452,9 @@ msgstr "Stipendi"
 
 msgid "Stalls"
 msgstr "Bancarelle"
+
+msgid "Stalls and stores"
+msgstr "Bancarelle e negozi"
 
 msgid "Stalls out of stock"
 msgstr "Bancarelle esaurite"
@@ -3981,6 +4026,18 @@ msgstr "Paese"
 msgid "Town hall"
 msgstr "Municipio"
 
+msgid "Town level"
+msgstr "Livello della città"
+
+msgid "Town level %d!"
+msgstr "Livello della città %d!"
+
+msgid "Town level 10"
+msgstr "Città livello 10"
+
+msgid "Town level 20"
+msgstr "Città livello 20"
+
 msgid "Town news"
 msgstr "Notizie del paese"
 
@@ -4077,8 +4134,8 @@ msgstr "Annulla (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "Si sblocca a un livello superiore"
 
-msgid "Unlocks at a higher market level."
-msgstr "Si sblocca a un livello di mercato più alto."
+msgid "Unlocks at a higher town level."
+msgstr "Si sblocca a un livello della città più alto."
 
 msgid "Unlocks at level %d"
 msgstr "Si sblocca al livello %d"
@@ -4310,6 +4367,9 @@ msgstr "Il tuo titolo sulla porta del mercato: %s"
 
 msgid "Your town"
 msgstr "La tua città"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "La tua città: abitanti, progressi, mercato e fattoria"
 
 msgid "Yui"
 msgstr "Yui"

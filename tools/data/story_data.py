@@ -62,7 +62,7 @@ CHAPTERS = [
     ], [
         ("c6_orders", "Fill 2 merchant boat orders", "order", 2, 120, 5, 20, False),
         ("c6_coop", "Build your first chicken coop", "build_chicken_coop", 1, 100, 3, 20, False),
-        ("c6_level", "Reach market level 4", "level", 4, 200, 8, 0, True),
+        ("c6_level", "Reach town level 4", "level", 4, 200, 8, 0, True),
     ], ["x03_kinzo|Fine goods, fine people. I'll be back every week!"]),
     ("The temple bell", [
         "c13_akane|I'm Akane, from the hill shrine. The town feels alive again.",
@@ -76,7 +76,7 @@ CHAPTERS = [
         "x04_matsuri|Matsuri here! The whole town is talking: it's time for the Great Lantern Festival!",
         "x01_kuroda|Make the town as beautiful as it ever was, and we will light the Great Lantern again.",
     ], [
-        ("c8_level", "Reach market level 8", "level", 8, 500, 20, 0, True),
+        ("c8_level", "Reach town level 8", "level", 8, 500, 20, 0, True),
         ("c8_residents", "Have 16 residents", "residents", 16, 500, 20, 40, True),
         ("c8_atmosphere", "Raise the town's atmosphere to 450", "atmosphere", 450, 500, 20, 40, True),
         ("c8_sell", "Sell 300 goods", "sell", 300, 800, 30, 60, False),

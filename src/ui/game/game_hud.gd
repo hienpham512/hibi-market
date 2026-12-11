@@ -20,6 +20,7 @@ signal market_pressed
 ## Turn the view a quarter round (-1 left, +1 right); right-drag or Q / E turn freely, all the way round.
 signal turn_pressed(direction: int)
 signal bell_pressed  # (D247: the notification list)
+signal town_pressed  # (polish-01 item 44: the level badge opens the town overview)
 signal achievements_pressed  # (D247: the achievements book)
 signal news_pressed  # (D247: the town news board)
 ## D247: Hide UI on (the eye button or H): everything but the notifications is hidden; the world still takes clicks.
@@ -87,6 +88,11 @@ func _ready() -> void:
 	add_child(top)
 	var badge: UiPanel = UiPanel.make(&"tag", Vector4(8, 5, 14, 6))
 	top.add_child(badge)
+	badge.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	badge.tooltip_text = tr("Your town: citizens, progress, market and farm")
+	badge.gui_input.connect(func(e: InputEvent) -> void:  # (polish-01 item 44)
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			town_pressed.emit())
 	var lv := HBoxContainer.new()
 	lv.add_theme_constant_override(&"separation", 6)
 	badge.add_child(lv)
@@ -112,7 +118,7 @@ func _ready() -> void:
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv_col.add_theme_constant_override(&"separation", 1)
 	lv.add_child(lv_col)
-	var lv_name: Label = UiStyle.label(tr("Market level"), 8, Color(UiPanel.TEXT, 0.8))
+	var lv_name: Label = UiStyle.label(tr("Town level"), 8, Color(UiPanel.TEXT, 0.8))
 	lv_col.add_child(lv_name)
 	_xp = _bar(84.0)
 	lv_col.add_child(_xp)

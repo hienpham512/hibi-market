@@ -33,6 +33,9 @@ msgstr "%d個が落ちています"
 msgid "%d min"
 msgstr "%d分"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
+
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
 
@@ -804,6 +807,9 @@ msgstr "レシピを選びます：下に描かれた品物が蔵から使われ
 msgid "Choose where (R turns it)"
 msgstr "場所を選ぶ（Rで回転）"
 
+msgid "Citizens"
+msgstr "住人"
+
 msgid "Claim"
 msgstr "受け取る"
 
@@ -978,8 +984,14 @@ msgstr "お客さんは好きな飾りがあると、よく来ます。"
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "お客さんがお店に並びます。お店はひとりでに売ってくれます。最初の売り上げを見てみましょう！"
 
+msgid "Customers met so far"
+msgstr "これまでに会ったお客さん"
+
 msgid "Customers served"
 msgstr "接客したお客さん"
+
+msgid "Customers served today"
+msgstr "今日応対したお客さん"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "お客さんはときどき心付け（お礼）を置いていきます。珍しいお客さんや夜の妖怪ほど多めです。"
@@ -1107,9 +1119,6 @@ msgstr "一日は真夜中にひとりでに終わります。左下の日付の
 msgid "Each level: one more place in the queue and faster work."
 msgstr "レベルごとに予約が1枠増え、作業も速くなります。"
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "市場のレベルが上がるたびに、新しい作物・レシピ・建物・飾りが開きます。\nレベルカードに新しい物が出ます。お店や建築モードで探してみましょう。"
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "レベルが上がるたびに新しい作物、店、飾りが開きます。"
 
@@ -1119,8 +1128,14 @@ msgstr "1匹ごとに%sを食べて%sをくれます（%sごと）。"
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "ここでは1回の販売に%s秒かかります（レベル%d）。お店を強化したり売り子を雇ったりすると早くなります。にぎやかな町で列が長いなら、もう一軒開きましょう。"
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "町のレベルが上がるたびに、新しい作物・レシピ・建物・飾りが開きます。\nレベルカードに新しい物が出ます。お店や建築モードで探してみましょう。"
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は鯉としじみ、海は海苔と鯛。川は市場の桟橋と提灯舟の屋台も、海は港の土地も開きます。"
+
+msgid "Earned today"
+msgstr "今日の稼ぎ"
 
 msgid "East hill"
 msgstr "東の丘"
@@ -2103,6 +2118,12 @@ msgstr "レベル"
 msgid "Level %d"
 msgstr "レベル%d"
 
+msgid "Level %d opens nothing new."
+msgstr "レベル%dで新しく開く物はありません。"
+
+msgid "Level %d opens:"
+msgstr "レベル%dで開く物："
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "レベル%d：品物%d種、各%d個まで"
 
@@ -2201,18 +2222,6 @@ msgstr "市の%d日目の報告"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今日は市の日！お客さんが増えます。30個売るとご褒美。"
-
-msgid "Market level"
-msgstr "市場レベル"
-
-msgid "Market level %d!"
-msgstr "市場レベル %d！"
-
-msgid "Market level 10"
-msgstr "市のレベル10"
-
-msgid "Market level 20"
-msgstr "市のレベル20"
 
 msgid "Masa"
 msgstr "政"
@@ -2373,6 +2382,9 @@ msgstr "家は僕に殿様になれって言う。僕は団子を売るほうが
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "最後の句は月に。そしてこの句は、あなたに。"
 
+msgid "My stalls and stores"
+msgstr "自分の屋台とお店"
+
 msgid "Mythic"
 msgstr "幻"
 
@@ -2525,6 +2537,9 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
 msgid "Nobody is waiting."
 msgstr "誰も並んでいません。"
@@ -2724,6 +2739,9 @@ msgstr "家のタブを開いて、家を選びます。"
 msgid "Open the lanterns tab and pick one."
 msgstr "提灯のタブを開いて、ひとつ選びます。"
 
+msgid "Open the market once to see your places here."
+msgstr "一度市場を開くと、ここに表示されます。"
+
 msgid "Open the shops tab and pick the shop."
 msgstr "店のタブを開いて、その店を選びます。"
 
@@ -2750,6 +2768,9 @@ msgstr "期限が近い注文"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%sの種がなくなりました。たまの店にあります。"
+
+msgid "Out of stock"
+msgstr "売り切れ"
 
 msgid "Outside (Esc)"
 msgstr "外へ（Esc）"
@@ -2883,6 +2904,9 @@ msgstr "広場の石畳"
 msgid "Please choose a kinder name"
 msgstr "もう少しやさしい名前にしてください"
 
+msgid "Plots"
+msgstr "畑"
+
 msgid "Plum tree"
 msgstr "梅の木"
 
@@ -2903,6 +2927,9 @@ msgstr "焼き物屋台"
 
 msgid "Profit of the day"
 msgstr "この日の利益"
+
+msgid "Progress"
+msgstr "進み具合"
 
 msgid "Prosperous"
 msgstr "繁盛"
@@ -2976,11 +3003,11 @@ msgstr "珍しいお客さん"
 msgid "Rare finds"
 msgstr "珍しい掘り出し物"
 
-msgid "Reach market level 4"
-msgstr "市場レベル4にする"
+msgid "Reach town level 4"
+msgstr "町のレベル4にする"
 
-msgid "Reach market level 8"
-msgstr "市場レベル8にする"
+msgid "Reach town level 8"
+msgstr "町のレベル8にする"
 
 msgid "Read all"
 msgstr "すべて既読"
@@ -3048,6 +3075,9 @@ msgstr "住人"
 msgid "Residents"
 msgstr "住人"
 
+msgid "Residents living in town"
+msgstr "町に住む住人"
+
 msgid "Rest pavilion"
 msgstr "休憩所"
 
@@ -3068,6 +3098,9 @@ msgstr "%sに返しました：それぞれ♥+1"
 
 msgid "Rice"
 msgstr "米"
+
+msgid "Rice paddies"
+msgstr "田んぼ"
 
 msgid "Rice paddies for sale"
 msgstr "田んぼ売ります"
@@ -3200,6 +3233,12 @@ msgstr "お客さんに品物を5つ売る"
 
 msgid "Sellers"
 msgstr "売り子"
+
+msgid "Sellers and helpers at work"
+msgstr "働いている売り子と手伝い"
+
+msgid "Selling"
+msgstr "販売中"
 
 msgid "Senbei"
 msgstr "せんべい"
@@ -3396,6 +3435,9 @@ msgstr "早さのチップ"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spirits served at night today"
+msgstr "今夜応対した妖怪"
+
 msgid "Spring"
 msgstr "春"
 
@@ -3410,6 +3452,9 @@ msgstr "給料"
 
 msgid "Stalls"
 msgstr "屋台"
+
+msgid "Stalls and stores"
+msgstr "屋台とお店"
 
 msgid "Stalls out of stock"
 msgstr "売り切れの屋台"
@@ -3981,6 +4026,18 @@ msgstr "町"
 msgid "Town hall"
 msgstr "町役場"
 
+msgid "Town level"
+msgstr "町のレベル"
+
+msgid "Town level %d!"
+msgstr "町のレベル %d！"
+
+msgid "Town level 10"
+msgstr "町のレベル10"
+
+msgid "Town level 20"
+msgstr "町のレベル20"
+
 msgid "Town news"
 msgstr "町のかわら版"
 
@@ -4077,8 +4134,8 @@ msgstr "元に戻す (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "もっと高いレベルで解放"
 
-msgid "Unlocks at a higher market level."
-msgstr "市場レベルが上がると解放されます。"
+msgid "Unlocks at a higher town level."
+msgstr "町のレベルが上がると解放されます。"
 
 msgid "Unlocks at level %d"
 msgstr "レベル%dで解放"
@@ -4310,6 +4367,9 @@ msgstr "市の門の称号：%s"
 
 msgid "Your town"
 msgstr "あなたの町"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "あなたの町：住人、進み具合、市場、農園"
 
 msgid "Yui"
 msgstr "結衣"

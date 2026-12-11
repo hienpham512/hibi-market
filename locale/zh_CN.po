@@ -33,6 +33,9 @@ msgstr "还有%d件散落各处"
 msgid "%d min"
 msgstr "%d分钟"
 
+msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
+msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客、完成订单都能获得。"
+
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
 
@@ -804,6 +807,9 @@ msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
 msgid "Choose where (R turns it)"
 msgstr "选择位置（R旋转）"
 
+msgid "Citizens"
+msgstr "居民"
+
 msgid "Claim"
 msgstr "领取"
 
@@ -978,8 +984,14 @@ msgstr "顾客会因喜欢的装饰更常光临。"
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第一笔生意吧！"
 
+msgid "Customers met so far"
+msgstr "至今遇到的顾客"
+
 msgid "Customers served"
 msgstr "招待的顾客"
+
+msgid "Customers served today"
+msgstr "今天接待的顾客"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "客人有时会留下心付（小费）：越稀有的客人和夜晚的妖怪越常给。"
@@ -1107,9 +1119,6 @@ msgstr "每天在午夜自动结束：点左下角的日期牌查看报告。现
 msgid "Each level: one more place in the queue and faster work."
 msgstr "每升一级：队列多一格，工作更快。"
 
-msgid "Each market level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
-msgstr "每个集市等级都会开放新的作物、配方、建筑和装饰。\n等级卡片会显示新内容：去商店和建造模式里找找看。"
-
 msgid "Each new level opens new crops, shops and decorations."
 msgstr "每升一级都会解锁新作物、商店和装饰。"
 
@@ -1119,8 +1128,14 @@ msgstr "每只吃%s，产出%s（每%s一次）。"
 msgid "Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place."
 msgstr "这里每笔销售需要 %s 秒（等级 %d）。升级店铺或雇用店员会更快；热闹的小镇里排长队，就该再开一家。"
 
+msgid "Each town level opens new crops, recipes, buildings and decorations.\nThe level card shows what is new: look for them in the stores and in build mode."
+msgstr "每个小镇等级都会开放新的作物、配方、建筑和装饰。\n等级卡片会显示新内容：去商店和建造模式里找找看。"
+
 msgid "Each water lets the fish pond raise its fish: the lake carp and shijimi clams, the sea nori and sea bream. The river also opens the market's piers and the lantern boat stall, the sea the port's land."
 msgstr "每开放一片水域，鱼塘就能养殖那里的鱼：湖里有鲤鱼和蚬，海里有海苔和鲷鱼。河流还会开放市场的码头和灯笼船摊，大海会开放港口的土地。"
+
+msgid "Earned today"
+msgstr "今日收入"
 
 msgid "East hill"
 msgstr "东丘"
@@ -2103,6 +2118,12 @@ msgstr "等级"
 msgid "Level %d"
 msgstr "等级 %d"
 
+msgid "Level %d opens nothing new."
+msgstr "等级 %d 没有新内容。"
+
+msgid "Level %d opens:"
+msgstr "等级 %d 开放："
+
 msgid "Level %d: %d goods, up to %d each"
 msgstr "等级 %d：%d 样商品，每样最多 %d 个"
 
@@ -2201,18 +2222,6 @@ msgstr "第%d天市集报告"
 
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
-
-msgid "Market level"
-msgstr "市集等级"
-
-msgid "Market level %d!"
-msgstr "市集等级 %d！"
-
-msgid "Market level 10"
-msgstr "市集等级 10"
-
-msgid "Market level 20"
-msgstr "集市等级20"
 
 msgid "Masa"
 msgstr "政"
@@ -2373,6 +2382,9 @@ msgstr "家里要我当领主。我宁愿卖团子。"
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "我最后一首诗献给月亮。而这一首，献给你。"
 
+msgid "My stalls and stores"
+msgstr "我的摊位和店铺"
+
 msgid "Mythic"
 msgstr "神话"
 
@@ -2525,6 +2537,9 @@ msgstr "没有种子了：去农场商店再买。"
 
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "没有种子：农场门口阿珠的商店有卖。"
+
+msgid "No stalls or stores yet: build one at the market (Build)."
+msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
@@ -2724,6 +2739,9 @@ msgstr "打开住宅分类，选一栋房子。"
 msgid "Open the lanterns tab and pick one."
 msgstr "打开灯笼分类，选一个。"
 
+msgid "Open the market once to see your places here."
+msgstr "打开一次集市，这里就会显示你的店铺。"
+
 msgid "Open the shops tab and pick the shop."
 msgstr "打开商店分类，选那家店。"
 
@@ -2750,6 +2768,9 @@ msgstr "即将到期的订单"
 
 msgid "Out of %s seeds: Tama's farm store has more."
 msgstr "%s种子用完了：阿珠的商店还有。"
+
+msgid "Out of stock"
+msgstr "缺货"
 
 msgid "Outside (Esc)"
 msgstr "出去（Esc）"
@@ -2883,6 +2904,9 @@ msgstr "广场铺石"
 msgid "Please choose a kinder name"
 msgstr "请换个更友善的名字"
 
+msgid "Plots"
+msgstr "地块"
+
 msgid "Plum tree"
 msgstr "梅树"
 
@@ -2903,6 +2927,9 @@ msgstr "陶器摊"
 
 msgid "Profit of the day"
 msgstr "当天利润"
+
+msgid "Progress"
+msgstr "进度"
 
 msgid "Prosperous"
 msgstr "繁荣的"
@@ -2976,11 +3003,11 @@ msgstr "稀有客人"
 msgid "Rare finds"
 msgstr "稀有发现"
 
-msgid "Reach market level 4"
-msgstr "市集达到等级 4"
+msgid "Reach town level 4"
+msgstr "小镇达到等级 4"
 
-msgid "Reach market level 8"
-msgstr "市集达到等级 8"
+msgid "Reach town level 8"
+msgstr "小镇达到等级 8"
 
 msgid "Read all"
 msgstr "全部已读"
@@ -3048,6 +3075,9 @@ msgstr "居民"
 msgid "Residents"
 msgstr "居民"
 
+msgid "Residents living in town"
+msgstr "镇上的居民"
+
 msgid "Rest pavilion"
 msgstr "休息亭"
 
@@ -3068,6 +3098,9 @@ msgstr "已还给%s：每人♥ +1"
 
 msgid "Rice"
 msgstr "稻米"
+
+msgid "Rice paddies"
+msgstr "稻田"
 
 msgid "Rice paddies for sale"
 msgstr "稻田出售"
@@ -3200,6 +3233,12 @@ msgstr "卖 5 件商品给客人"
 
 msgid "Sellers"
 msgstr "店员"
+
+msgid "Sellers and helpers at work"
+msgstr "在岗的店员和帮手"
+
+msgid "Selling"
+msgstr "销售中"
 
 msgid "Senbei"
 msgstr "仙贝"
@@ -3396,6 +3435,9 @@ msgstr "快速小费"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spirits served at night today"
+msgstr "今晚接待的妖怪"
+
 msgid "Spring"
 msgstr "春"
 
@@ -3410,6 +3452,9 @@ msgstr "员工工资"
 
 msgid "Stalls"
 msgstr "摊位"
+
+msgid "Stalls and stores"
+msgstr "摊位和店铺"
 
 msgid "Stalls out of stock"
 msgstr "缺货的摊位"
@@ -3981,6 +4026,18 @@ msgstr "城镇"
 msgid "Town hall"
 msgstr "镇公所"
 
+msgid "Town level"
+msgstr "小镇等级"
+
+msgid "Town level %d!"
+msgstr "小镇等级 %d！"
+
+msgid "Town level 10"
+msgstr "小镇等级 10"
+
+msgid "Town level 20"
+msgstr "小镇等级20"
+
 msgid "Town news"
 msgstr "城镇新闻"
 
@@ -4077,8 +4134,8 @@ msgstr "撤销 (Ctrl+Z)"
 msgid "Unlocks at a higher level"
 msgstr "更高等级解锁"
 
-msgid "Unlocks at a higher market level."
-msgstr "市集等级更高时解锁。"
+msgid "Unlocks at a higher town level."
+msgstr "小镇等级更高时解锁。"
 
 msgid "Unlocks at level %d"
 msgstr "等级 %d 解锁"
@@ -4310,6 +4367,9 @@ msgstr "市集大门上的称号：%s"
 
 msgid "Your town"
 msgstr "你的小镇"
+
+msgid "Your town: citizens, progress, market and farm"
+msgstr "你的小镇：居民、进度、集市和农场"
 
 msgid "Yui"
 msgstr "结衣"
