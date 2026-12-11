@@ -4306,3 +4306,9 @@ past that). Ingredients, orders, wishes, rewards in bubbles, pens, stalls, ships
 (coin, kokorozuke, clock, star) stay pictures only (polish-01 #41). Names come from the items' and farm items' data
 (`Icons.item_names`, filled when the data loads). Item cards in catalogue windows already carry their names.
 Test: every item's tile has a visible, wrapping name and a corner amount; a coin has no name. Picture `workshop`.
+
+## D313 — Polish-02 #48: the number sits on its icon's corner (11 Dec 2026)
+The number over a stall or a person was a fixed pixel offset from the old icon size; after polish-01 halved the icon
+over people, it floated far to the side. Now (`GamePlay._tuck_badge`, in the shared world marker) it is placed from
+the picture's real size, tucked on its top-right corner, a little smaller (22 pt, thinner outline; smaller again on
+a half-size picture), for stalls, people and every other marker. Picture `markers`.

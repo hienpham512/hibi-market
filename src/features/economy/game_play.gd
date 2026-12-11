@@ -3438,9 +3438,9 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		tag.name = "Badge"
 		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		tag.fixed_size = false
-		tag.pixel_size = 0.00055 * MARKER_AT
-		tag.font_size = 26
-		tag.outline_size = 9
+		tag.pixel_size = BADGE_PIXEL * MARKER_AT
+		tag.font_size = 22
+		tag.outline_size = 7
 		tag.modulate = Color(1, 0.95, 0.9)
 		tag.outline_modulate = UiStyle.VERMILION
 		tag.no_depth_test = true
@@ -3459,6 +3459,7 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	sprite.modulate = Color("fff1d6") if as_line else Color.WHITE  # (full art in its own colours: D87)
 	sprite.position = Vector3(0, height + 0.12 * absf(sin(Time.get_ticks_msec() / 260.0)), 0)
 	(sprite.get_node("Badge") as Label3D).text = badge
+	_tuck_badge(sprite)
 	var p: PlaceBase = place()
 	var far: float = 0.0
 	var cam: Camera3D = p.get_viewport().get_camera_3d() if p != null else null
@@ -3468,15 +3469,26 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 	sprite.visible = sprite.texture != null and far < 0.99
 
 
+## Polish-02 #48 (the owner: "the number sits too far from its icon"): the number is a small corner badge tucked on
+## the picture's top-right corner, wherever the picture's size (full art, line icon, half size over a person).
+const BADGE_PIXEL: float = 0.00042
+
+
+func _tuck_badge(sprite: Sprite3D) -> void:
+	var tag := sprite.get_node_or_null("Badge") as Label3D
+	if tag == null or sprite.texture == null:
+		return
+	var half: Vector2 = sprite.texture.get_size() * sprite.pixel_size * 0.5  # (the picture's half size in metres)
+	tag.pixel_size = BADGE_PIXEL * MARKER_AT * (0.8 if half.x < 0.3 else 1.0)
+	tag.offset = Vector2(half.x * 0.72, half.y * 0.62) / tag.pixel_size  # (Label3D offsets are its own pixels; up is +y)
+
+
 ## Polish-01 item 2 (the owner: "the icon over an NPC's head: 50% smaller"): the marker over a person at half size.
 func _half_marker(node: Node3D) -> void:
 	var mark := _labels.get(node) as Sprite3D
 	if mark != null and mark.visible:
 		mark.pixel_size *= 0.5
-		var badge := mark.get_node_or_null("Badge") as Label3D
-		if badge != null:
-			badge.offset = Vector2(52, -32)  # (the badge keeps its size, beside the smaller picture)
-			badge.pixel_size = 0.00055 * MARKER_AT * 0.75
+		_tuck_badge(mark)  # (polish-02 #48: still on the smaller picture's corner)
 
 
 ## A field's crop in its own art (D106): sprouts, the young plant, ripe (assets/models/crops/<crop>_s<n>.glb); a
@@ -6101,6 +6113,21 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"markers":  # (polish-02 #48: the number tucked on its icon: a stall's size and a person's half size)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+				var m := places.places[&"market"] as MarketBase
+				if m.has_method("set_hour"):
+					m.set_hour(11.0)
+				var at: Vector3 = m.camera.target_position
+				m.camera.target_zoom = 0.08
+				for k: int in 2:
+					var n := Node3D.new()
+					m.add_child(n)
+					n.global_position = at + Vector3(-1.5 + 3.0 * k, 0.0, 0.0)
+					_marker(n, "shop" if k == 0 else "orders", 2.0, "0" if k == 0 else "3", k == 0, true)
+					if k == 1:
+						_half_marker(n))
 		"grass_base", "grass_farm":  # (polish-02 #6: the grass right up to what stands on it)
 			places.switch_to(&"market" if name == "grass_base" else &"farm")
 			get_tree().create_timer(2.0).timeout.connect(func() -> void:
