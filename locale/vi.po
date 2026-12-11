@@ -675,6 +675,9 @@ msgstr "Mua"
 msgid "Buy %d"
 msgstr "Mua %d"
 
+msgid "Buy a seat"
+msgstr "Mua chỗ ngồi"
+
 msgid "Buy and clear the land"
 msgstr "Mua và khai hoang"
 
@@ -3228,6 +3231,9 @@ msgstr "ven biển"
 msgid "Season"
 msgstr "Mùa"
 
+msgid "Seats: %d"
+msgstr "Chỗ ngồi: %d"
+
 msgid "See their order"
 msgstr "Xem đơn hàng"
 
@@ -4460,6 +4466,12 @@ msgstr "quay lại sau %s"
 
 msgid "each"
 msgstr "mỗi cái"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "mỗi chỗ giúp hàng chờ thêm %d giây"
+
+msgid "food buyers sit down to eat"
+msgstr "người mua đồ ăn sẽ ngồi xuống ăn"
 
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."

@@ -675,6 +675,9 @@ msgstr "Купить"
 msgid "Buy %d"
 msgstr "Купить %d"
 
+msgid "Buy a seat"
+msgstr "Купить место"
+
 msgid "Buy and clear the land"
 msgstr "Купить и расчистить"
 
@@ -3228,6 +3231,9 @@ msgstr "приморский"
 msgid "Season"
 msgstr "Сезон"
 
+msgid "Seats: %d"
+msgstr "Мест: %d"
+
 msgid "See their order"
 msgstr "Посмотреть заказ"
 
@@ -4460,6 +4466,12 @@ msgstr "вернётся через %s"
 
 msgid "each"
 msgstr "за штуку"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "каждое удерживает очередь на %d с дольше"
+
+msgid "food buyers sit down to eat"
+msgstr "купившие еду садятся поесть"
 
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."

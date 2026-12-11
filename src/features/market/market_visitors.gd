@@ -408,6 +408,8 @@ func serve(store: String) -> bool:
 		return seat_first(store)  # (v5, D220: the player seats them; they eat and pay at their table)
 	line.pop_front()
 	v["paying"] = PAY_SECONDS
+	if is_food_stall(step.queue):  # (item 14: they sit down to eat what they bought)
+		_plan_meal(c, v, step.queue)
 	if market.game != null:  # (the Queue tab: how long people waited, game-flow 3.3)
 		market.game.tally_in("wait_sum", store, int(Time.get_ticks_msec() / 1000.0 - float(v.get("joined", 0.0))))
 		market.game.tally_in("served_at", store)
@@ -557,7 +559,62 @@ func _reline(store: String) -> void:
 ## serves at a counter. Seats: 2 + the place's level.
 const RESTAURANTS: Array[String] = MarketRules.RESTAURANTS
 const EAT_SECONDS: Vector2 = Vector2(6.0, 10.0)
+## Polish-01 items 13–14: each seat a stall bought adds this much patience to its line; a food buyer eats this long
+## on a seat, or this long at a rest spot (a bench, or standing) when every seat is taken.
+const SEAT_PATIENCE: float = 6.0
+const EAT_ON_SEAT: Vector2 = Vector2(6.0, 8.0)
+const EAT_RESTING: Vector2 = Vector2(10.0, 12.0)
 var _seats: Dictionary = {}  # "store:i" -> the customer sitting there
+
+
+## A stall that cooks food (its kind has stall recipes, D253): its buyers sit down to eat (polish-01 item 14).
+func is_food_stall(slot: BuildingSlot) -> bool:
+	if market.game == null or is_restaurant(slot):
+		return false
+	var t: TownBuildingData = market.game.lot_type(slot.id)
+	return t != null and not StallKitchen.recipes_for(market.game, t.id).is_empty()
+
+
+## Where seat `i` beside a stall is: out to the sides of its line, facing the stall.
+func stall_seat_spot(slot: BuildingSlot, i: int) -> Vector3:
+	var right: Vector3 = slot.front().cross(Vector3.UP).normalized()
+	var side: float = (1.0 if i % 2 == 0 else -1.0) * (1.9 + 1.0 * float(i / 2))
+	return _outside(slot, slot.buy_spot(slot.level)) + right * side + slot.front() * 0.8
+
+
+## After paying: to a free seat (an instant step with a soft fade, then 6–8 s of eating), or else to a free bench or
+## standing aside (10–12 s).
+func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
+	var plan: Array = v.plan
+	var at: int = int(v.step) + 1
+	var store := String(slot.id)
+	for i: int in StallKitchen.seats(market.game, store):
+		var key: String = "seat:%s:%d" % [store, i]
+		if _seats.has(key):
+			continue
+		var seat: Vector3 = stall_seat_spot(slot, i)
+		if not _dry(seat):
+			continue
+		_seats[key] = c
+		plan.insert(at, {"blink": seat})
+		plan.insert(at + 1, {"act": &"sit", "face": seat - slot.front() * 2.0, "seconds": rng.randf_range(EAT_ON_SEAT.x, EAT_ON_SEAT.y),
+			"meal": true, "seat": key})
+		return
+	_last = c.position
+	var bench: Array[Dictionary] = _sit_on_a_bench(c)  # (a free bench nearby, walked to)
+	if not bench.is_empty():
+		for k: int in bench.size():
+			var step: Dictionary = bench[k]
+			if step.has("act"):
+				step["seconds"] = rng.randf_range(EAT_RESTING.x, EAT_RESTING.y)
+				step["meal"] = true
+			plan.insert(at + k, step)
+		return
+	var aside: Vector3 = c.position + slot.front().cross(Vector3.UP).normalized() * rng.randf_range(-2.4, 2.4) + slot.front() * 1.6
+	if _dry(aside):
+		plan.insert(at, {"go": aside})
+		at += 1
+	plan.insert(at, {"act": &"idle", "face": c.position - slot.front(), "seconds": rng.randf_range(EAT_RESTING.x, EAT_RESTING.y), "meal": true})
 
 
 static func is_restaurant(slot: BuildingSlot) -> bool:
@@ -705,7 +762,8 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		line.append(c)
 		queues[String(slot.id)] = line
 		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
-		v["patience"] = rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier
+		v["patience"] = rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier \
+			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))  # (item 13: seats keep them waiting)
 		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false
 		v.erase("paying")
@@ -721,11 +779,18 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		c.stop_action()
 		c.face_point = Vector3.INF
 		c.walk(PackedVector3Array([to]))
+	elif step.has("blink"):  # (item 14: straight to the seat with a soft fade)
+		c.blink_to(step.blink)
+		v.step = int(v.step) + 1
+		_start_step(c, v)
+		return
 	elif step.has("act"):
 		c.walk(PackedVector3Array())
 		c.face_point = step.face
 		c.play_action(step.act)
 		v.wait = float(step.seconds)
+		if step.has("meal"):
+			_start_meal(c, float(step.seconds))
 		if step.has("eat_store"):  # (a meal: a bowl in hand, a happy face, a note now and then: D109)
 			_start_meal(c, float(step.seconds))
 	elif step.has("gone"):
@@ -762,6 +827,8 @@ func _advance(c: MarketCharacter, v: Dictionary, delta: float) -> void:
 		done = float(v.wait) <= 0.0
 		if done and step.has("bench"):
 			_benches_taken.erase(step.bench)
+		if done and step.has("meal") and step.has("seat"):  # (item 14: the stall's seat frees)
+			_seats.erase(step.seat)
 		if done and step.has("eat_store"):  # (a restaurant meal eaten: they pay, the seat frees)
 			_seats.erase(step.seat)
 			if market.game != null and market.play != null:

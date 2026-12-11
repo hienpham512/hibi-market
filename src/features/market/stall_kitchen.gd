@@ -18,7 +18,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"cook", &"plate"]:
+	for action: StringName in [&"cook", &"plate", &"buy_seat"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -111,3 +111,37 @@ static func retire_workshops(state: GameState) -> void:
 		state.crafting.erase(ws)
 		state.queues.erase(ws)
 		state.farm_built.erase(ws)
+
+
+## Polish-01 item 13 (the owner: "stalls can buy seats; seats make customers wait longer before leaving"): seats beside
+## a stall, bought one at a time (SEAT_PRICES), at most SEAT_PRICES.size(). Each adds MarketVisitors.SEAT_PATIENCE to
+## the patience of everyone in its line, and people who buy food there sit down to eat (item 14).
+const SEAT_PRICES: Array[int] = [80, 160, 300, 500]
+
+
+static func seats(state: GameState, store: String) -> int:
+	return int(state.stall_seats.get(store, 0))
+
+
+static func seat_price(state: GameState, store: String) -> int:
+	var n: int = seats(state, store)
+	return SEAT_PRICES[n] if n < SEAT_PRICES.size() else -1
+
+
+## payload: {store}
+func _buy_seat(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if not game.lots.has(store):
+		return BackendResult.refuse("", &"bad_request")
+	var cost: int = seat_price(game, store)
+	if cost < 0:
+		return BackendResult.refuse("", &"fully_upgraded")
+	if game.coins < cost:
+		return BackendResult.refuse("", &"not_enough_coins")
+	game.coins -= cost
+	game.spend("seats", cost)
+	game.stall_seats[store] = seats(game, store) + 1
+	var out := BackendResult.new()
+	out.accepted = true
+	out.data = {"seats": int(game.stall_seats[store])}
+	return out

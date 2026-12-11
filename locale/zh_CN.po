@@ -675,6 +675,9 @@ msgstr "购买"
 msgid "Buy %d"
 msgstr "买%d个"
 
+msgid "Buy a seat"
+msgstr "购买座位"
+
 msgid "Buy and clear the land"
 msgstr "买下并开垦土地"
 
@@ -3228,6 +3231,9 @@ msgstr "海边的"
 msgid "Season"
 msgstr "季节"
 
+msgid "Seats: %d"
+msgstr "座位：%d"
+
 msgid "See their order"
 msgstr "查看订单"
 
@@ -4460,6 +4466,12 @@ msgstr "%s后返航"
 
 msgid "each"
 msgstr "每个"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "每个座位让排队多等%d秒"
+
+msgid "food buyers sit down to eat"
+msgstr "买吃的客人会坐下来吃"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"

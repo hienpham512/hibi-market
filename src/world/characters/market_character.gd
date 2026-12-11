@@ -154,6 +154,14 @@ func walk(points: PackedVector3Array) -> void:
 
 
 ## Jumps to being shown or hidden for the time of day (captures, tests).
+## Polish-01 item 14: straight to a spot with a soft fade (it shrinks away and grows back where it lands).
+func blink_to(at: Vector3) -> void:
+	walk(PackedVector3Array())
+	position = at
+	_presence = 0.0
+	_apply_presence()
+
+
 func snap_presence() -> void:
 	_presence = _wanted_presence()
 	_wanted = _presence

@@ -675,6 +675,9 @@ msgstr "사기"
 msgid "Buy %d"
 msgstr "%d개 사기"
 
+msgid "Buy a seat"
+msgstr "좌석 사기"
+
 msgid "Buy and clear the land"
 msgstr "땅을 사서 개간하기"
 
@@ -3228,6 +3231,9 @@ msgstr "바닷가의"
 msgid "Season"
 msgstr "계절"
 
+msgid "Seats: %d"
+msgstr "좌석: %d"
+
 msgid "See their order"
 msgstr "주문 보기"
 
@@ -4460,6 +4466,12 @@ msgstr "%s 후 귀항"
 
 msgid "each"
 msgstr "개당"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "좌석마다 줄이 %d초 더 기다려요"
+
+msgid "food buyers sit down to eat"
+msgstr "음식을 산 손님은 앉아서 먹어요"
 
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."

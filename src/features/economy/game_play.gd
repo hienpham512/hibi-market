@@ -1100,7 +1100,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece"]
+	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
@@ -2477,6 +2477,27 @@ func _fill_stall_queue(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	head.add_child(spacer)
 	# (D224: places serve themselves: no Serve button)
 	w.row(head)
+	if market != null and market.visitors != null:  # (polish-01 item 13: seats keep the line waiting longer)
+		var seats: int = StallKitchen.seats(game, store)
+		var seat_row := HBoxContainer.new()
+		seat_row.add_theme_constant_override(&"separation", 12)
+		seat_row.add_child(Icons.amount("catalog_bench_wood", tr("Seats: %d") % seats, 26.0, UiPanel.TEXT))
+		seat_row.add_child(_plain(tr("each keeps the line waiting %d s longer") % int(MarketVisitors.SEAT_PATIENCE)
+			+ (("; " + tr("food buyers sit down to eat")) if market.visitors.is_food_stall(slot) else ""), 10, Color(UiPanel.TEXT, 0.7)))
+		var gap := Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seat_row.add_child(gap)
+		var price: int = StallKitchen.seat_price(game, store)
+		if price >= 0:
+			var buy: Button = UiStyle.button(tr("Buy a seat") + "  " + Money.t("%d銭") % price, 11)
+			UiStyle.kind(buy, &"buy")
+			buy.disabled = game.coins < price
+			buy.pressed.connect(func() -> void:
+				var r: BackendResult = await ask(&"buy_seat", {"store": store})
+				if r.accepted:
+					_sound(&"knock"))
+			seat_row.add_child(buy)
+		w.row(seat_row)
 	if market != null and market.visitors != null:  # (D269: how fast it sells; upgrades and sellers speed it up)
 		w.note(tr("Each sale takes %s s here (level %d). Upgrading the place or hiring a seller makes it quicker; a long line in a busy town means opening another place.")
 			% [String.num(market.visitors.sale_time(store), 1), slot.level])
@@ -3321,6 +3342,7 @@ func _process(delta: float) -> void:
 					bar = SaleBar.new()
 					node.add_child(bar)
 					bar.position = Vector3(0, top + 0.9, 0)
+				_show_seats(p as MarketBase, slot, node)
 				var mv: MarketVisitors = (p as MarketBase).visitors if p is MarketBase else null
 				if mv != null:
 					bar.show_state(mv.sale_progress(String(slot.id)), mv.line_length(String(slot.id)),
@@ -7315,3 +7337,34 @@ func _decor_id(piece: PlacePiece) -> String:
 			if String(e.get("kind", "")) == "decor":
 				_decor_ids[String(e.get("model", ""))] = String(e.id)
 	return String(_decor_ids.get(path, ""))
+
+
+## Polish-01 item 13: the seats a stall bought, as little benches out to the sides of its line (made once per count).
+func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
+	if market == null or market.visitors == null:
+		return
+	var n: int = StallKitchen.seats(game, String(slot.id))
+	var holder := market.get_node_or_null("Seats_" + String(slot.id)) as Node3D
+	if n == 0:
+		if holder != null:
+			holder.queue_free()
+		return
+	if holder != null and int(holder.get_meta(&"count", 0)) == n:
+		return
+	if holder != null:
+		holder.free()
+	holder = Node3D.new()
+	holder.name = "Seats_" + String(slot.id)
+	holder.set_meta(&"count", n)
+	market.add_child(holder)
+	var scene := load("res://assets/models/world/bench_wood_a.glb") as PackedScene
+	for i: int in n:
+		var at: Vector3 = market.visitors.stall_seat_spot(slot, i)
+		if scene == null or market.walk_height(at.x, at.z) < LookDev.WATER_LEVEL + 0.05:
+			continue
+		var seat: Node3D = scene.instantiate()
+		seat.scale = Vector3.ONE * 0.7
+		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
+		seat.look_at(seat.position + slot.front(), Vector3.UP)
+		holder.add_child(seat)
+		ToonMaterials.apply(seat)

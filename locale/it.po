@@ -675,6 +675,9 @@ msgstr "Compra"
 msgid "Buy %d"
 msgstr "Compra %d"
 
+msgid "Buy a seat"
+msgstr "Compra un posto"
+
 msgid "Buy and clear the land"
 msgstr "Compra e dissoda"
 
@@ -3228,6 +3231,9 @@ msgstr "sul mare"
 msgid "Season"
 msgstr "Stagione"
 
+msgid "Seats: %d"
+msgstr "Posti: %d"
+
 msgid "See their order"
 msgstr "Vedi l'ordine"
 
@@ -4460,6 +4466,12 @@ msgstr "torna tra %s"
 
 msgid "each"
 msgstr "l'uno"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "ognuno fa aspettare la fila %d s in più"
+
+msgid "food buyers sit down to eat"
+msgstr "chi compra cibo si siede a mangiare"
 
 msgid "grow rice in the fields."
 msgstr "coltiva riso nei campi."

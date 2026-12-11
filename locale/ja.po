@@ -675,6 +675,9 @@ msgstr "買う"
 msgid "Buy %d"
 msgstr "%d個買う"
 
+msgid "Buy a seat"
+msgstr "席を買う"
+
 msgid "Buy and clear the land"
 msgstr "土地を買って開墾する"
 
@@ -3228,6 +3231,9 @@ msgstr "海辺の"
 msgid "Season"
 msgstr "季節"
 
+msgid "Seats: %d"
+msgstr "席：%d"
+
 msgid "See their order"
 msgstr "注文を見る"
 
@@ -4460,6 +4466,12 @@ msgstr "あと%sで帰港"
 
 msgid "each"
 msgstr "ずつ"
+
+msgid "each keeps the line waiting %d s longer"
+msgstr "1席ごとに列が%d秒長く待ってくれます"
+
+msgid "food buyers sit down to eat"
+msgstr "食べ物を買った人は座って食べます"
 
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"

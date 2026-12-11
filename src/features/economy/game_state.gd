@@ -42,6 +42,7 @@ var achieved_at: Dictionary = {}
 var fishermen: Dictionary = {}
 var herbal: Dictionary = {}
 var guides_seen: Array = []
+var stall_seats: Dictionary = {}
 var kokorozuke: int:
 	get:
 		return fox
@@ -406,6 +407,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"fishermen": {},        # fisherman id -> {fish, count, until} today's catch for sale (D258)
 	"herbal": {},           # the pharmacy's herbal request {item, count, until} (D258)
 	"guides_seen": [],      # first-time guides already shown (D267)
+	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 }
 
 

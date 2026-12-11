@@ -4003,3 +4003,15 @@ Kept on purpose: the Customer Book's cream paper cards (its own look), the title
 - **16:** build mode's "Sell for half" (beside Store): the piece under the mouse sold back for 50% of its price
   (`sell_piece`, `MarketRules.RESELL_SHARE`), always after a confirmation card showing the piece and the coins; a
   stall's goods go back to the storehouse first; a blueprint, never paid, gives nothing. Test: half back, goods home.
+
+## D284 — Polish-01 items 13–14: seats for stalls; customers who buy food sit down to eat (11 Dec 2026)
+- **13:** a stall buys seats one at a time (80, 160, 300, 500; at most 4: `StallKitchen.SEAT_PRICES`, `buy_seat`,
+  confirmed like any purchase). Each adds 6 s to the patience of everyone in its line (`MarketVisitors.SEAT_PATIENCE`).
+  They stand as small wooden benches out to the sides of its line (never in water). Its Queue tab shows the seats,
+  what they do and Buy a seat.
+- **14:** at a food stall (one that cooks: D253), a customer who has paid goes straight to a free seat (an instant step
+  with a soft fade: they shrink away and grow back on the seat, `MarketCharacter.blink_to`) and eats for 6–8 s; with
+  every seat taken they walk to a free bench (or stand aside) and eat for 10–12 s; the bowl and the happy notes as at
+  restaurants. Restaurants keep their own tables (D220).
+- Not seen in a picture (the shot game has no stalls); tests: seats bought up to four with their prices; smoke play
+  clean, median 9.1 ms.
