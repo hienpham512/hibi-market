@@ -57,6 +57,9 @@ msgstr "Đã bán %d"
 msgid "%d stalls out of stock"
 msgstr "%d quầy hết hàng"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "Hôm nay có %d nhiệm vụ, đã nhận %d. Thị trấn càng lớn càng nhiều nhiệm vụ."
+
 msgid "%d unread"
 msgstr "%d chưa đọc"
 
@@ -179,6 +182,12 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
 msgid "%s's order runs out in a minute"
 msgstr "Đơn của %s còn một phút nữa là hết hạn"
+
+msgid "%s: harvest %d"
+msgstr "%s: thu hoạch %d"
+
+msgid "%s: make %d"
+msgstr "%s: làm %d"
 
 msgid "%s: yours to keep."
 msgstr "%s: của bạn mãi mãi."
@@ -846,6 +855,9 @@ msgstr "Cư dân"
 msgid "Claim"
 msgstr "Nhận"
 
+msgid "Claim all (%d)"
+msgstr "Nhận tất cả (%d)"
+
 msgid "Claimed"
 msgstr "Đã nhận"
 
@@ -1262,6 +1274,9 @@ msgstr "Mỗi đồ trang trí và điểm tham quan đều thêm bầu không k
 
 msgid "Every fish"
 msgstr "Mọi loài cá"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "Mọi chỗ trong xưởng đều đang làm: hãy nhận hoặc nâng cấp."
 
 msgid "Every rare customer"
 msgstr "Mọi khách hiếm"
@@ -4115,9 +4130,6 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "Hàng chờ của xưởng đầy: lấy hàng trước hoặc nâng cấp."
 
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."

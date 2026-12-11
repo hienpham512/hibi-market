@@ -57,6 +57,9 @@ msgstr "%d개 판매"
 msgid "%d stalls out of stock"
 msgstr "%d곳 품절"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "오늘 할 일 %d개, 받은 보상 %d개. 마을이 자랄수록 할 일이 늘어요."
+
 msgid "%d unread"
 msgstr "읽지 않음 %d개"
 
@@ -179,6 +182,12 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
 msgid "%s's order runs out in a minute"
 msgstr "%s님의 주문이 1분 후에 끝나요"
+
+msgid "%s: harvest %d"
+msgstr "%s: %d개 수확"
+
+msgid "%s: make %d"
+msgstr "%s: %d개 만들기"
 
 msgid "%s: yours to keep."
 msgstr "%s: 계속 쓸 수 있어요."
@@ -846,6 +855,9 @@ msgstr "주민"
 msgid "Claim"
 msgstr "받기"
 
+msgid "Claim all (%d)"
+msgstr "모두 받기 (%d)"
+
 msgid "Claimed"
 msgstr "받음"
 
@@ -1262,6 +1274,9 @@ msgstr "장식과 명소는 모두 분위기를 올려요."
 
 msgid "Every fish"
 msgstr "모든 물고기"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "공방 자리가 모두 만드는 중이에요. 받거나 강화하세요."
 
 msgid "Every rare customer"
 msgstr "모든 희귀 손님"
@@ -4115,9 +4130,6 @@ msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "공방 대기열이 가득 찼어요. 먼저 받거나 업그레이드해요."
 
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."

@@ -57,6 +57,9 @@ msgstr "已售%d件"
 msgid "%d stalls out of stock"
 msgstr "%d个摊位缺货"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "今天 %d 个任务，已领取 %d 个。城镇发展后任务会更多。"
+
 msgid "%d unread"
 msgstr "%d条未读"
 
@@ -179,6 +182,12 @@ msgstr "%s的订单超时了，难过地离开了。"
 
 msgid "%s's order runs out in a minute"
 msgstr "%s的订单还有1分钟到期"
+
+msgid "%s: harvest %d"
+msgstr "%s：收获 %d"
+
+msgid "%s: make %d"
+msgstr "%s：制作 %d"
 
 msgid "%s: yours to keep."
 msgstr "%s：永久拥有。"
@@ -846,6 +855,9 @@ msgstr "居民"
 msgid "Claim"
 msgstr "领取"
 
+msgid "Claim all (%d)"
+msgstr "全部领取（%d）"
+
 msgid "Claimed"
 msgstr "已领取"
 
@@ -1262,6 +1274,9 @@ msgstr "每件装饰和景点都会增加氛围。"
 
 msgid "Every fish"
 msgstr "所有鱼"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "工坊的位置都在制作中：先领取或升级。"
 
 msgid "Every rare customer"
 msgstr "所有稀有客人"
@@ -4115,9 +4130,6 @@ msgstr "一整天，从午夜到午夜：收入与支出"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "工坊队列已满：先领取或升级。"
 
 msgid "Their story will come."
 msgstr "故事即将到来。"

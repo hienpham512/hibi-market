@@ -33,7 +33,7 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 func test_todays_tasks() -> void:
 	_setup()
 	var quests: Array = DailyQuests.draw(game).quests
-	assert_eq(quests.size(), 4, "visit the farm and three tasks")
+	assert_eq(quests.size(), DailyQuests.count_for(game.level), "15 at the start (polish-02 #11)")
 	assert_eq(String(quests[0].kind), "visit", "the visit first")
 	assert_eq(DailyQuests.draw(game).quests, quests, "the same all day")
 	assert_eq(DailyQuests.claimable(game), 1, "the visit is done at once")
@@ -44,6 +44,13 @@ func test_todays_tasks() -> void:
 	assert_eq(_ask(&"claim_daily", {"index": 1}).error, &"not_ready", "not done yet")
 	game.record(StringName(q.kind), int(q.target))
 	assert_true(_ask(&"claim_daily", {"index": 1}).accepted, "done once it happened")
+	for t: Variant in quests:  # (polish-02 #10: the rest at once, one request)
+		game.record(StringName(t.kind), int(t.target) * 2)
+	var ready: int = DailyQuests.claimable(game)
+	var r: BackendResult = _ask(&"claim_daily_all", {})
+	assert_true(r.accepted and int(r.data.count) == ready and ready > 1, "every finished task claimed together")
+	assert_eq(DailyQuests.claimable(game), 0, "nothing left to claim")
+	assert_eq(_ask(&"claim_daily_all", {}).error, &"not_ready", "nothing to claim twice")
 	clock.time += 86400
 	assert_false(bool(DailyQuests.draw(game).quests[0].claimed), "new tasks the next day")
 	_teardown()
@@ -142,4 +149,47 @@ func test_the_timing_catch() -> void:
 	clock.time += 3600
 	var perfect: BackendResult = _ask(&"fish", {"spot": "fishing:1", "water": "river", "timing": "perfect"})
 	assert_true(perfect.accepted and int(perfect.data.count) >= 2, "a perfect strike: more")
+	_teardown()
+
+
+## Polish-02 #11/#12: at every level the day has 15–30 tasks (more as the level rises), and each asks only for what the
+## player can do now: its crop unlocked and in season, its good made by a workshop they have from goods they can get,
+## its building or water there.
+func test_tasks_at_every_level_are_doable() -> void:
+	_setup()
+	var last: int = 0
+	for level: int in range(1, 26):
+		game.level = level
+		if level == 4:
+			game.farm_built["chicken_coop"] = true
+		if level == 8:
+			game.farm_built["feed_mill"] = true
+		game.daily = {}
+		var quests: Array = DailyQuests.draw(game).quests
+		assert_true(quests.size() >= 15 and quests.size() <= 30, "15–30 tasks at level %d (%d)" % [level, quests.size()])
+		assert_true(quests.size() >= last, "never fewer as the level rises")
+		last = quests.size()
+		for q: Variant in quests:
+			var kind := String(q.kind)
+			var ok: bool = true
+			if kind.begins_with("grow_"):
+				var crop: ItemData = game.items.get(StringName(kind.trim_prefix("grow_"))) as ItemData
+				ok = crop != null and crop.unlock_level <= level and OrderRules.in_season(game, crop)
+			elif kind.begins_with("make_"):
+				var good: ItemData = game.items.get(StringName(kind.trim_prefix("make_"))) as ItemData
+				ok = false
+				for recipe: RecipeData in game.recipes.values():
+					if recipe.output == good.id and recipe.unlock_level <= level and recipe.stall == &"" \
+							and (not MarketRules.FARM_BUILD.has(String(recipe.workshop)) or game.farm_built.has(String(recipe.workshop))):
+						ok = true
+			elif kind == "feed":
+				ok = game.farm_built.has("chicken_coop") or game.farm_built.has("cow_barn")
+			elif kind == "fish":
+				ok = not game.waters_open.is_empty()
+			elif kind == "sell":
+				ok = not OrderRules.families_built(game).is_empty()
+			elif kind in ["order", "gather", "place_decor"]:
+				ok = level >= 2
+			assert_true(ok, "level %d: %s can be done now" % [level, kind])
+	assert_eq(last, 30, "30 at the top")
 	_teardown()

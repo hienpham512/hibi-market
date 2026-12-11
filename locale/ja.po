@@ -57,6 +57,9 @@ msgstr "%d個売れた"
 msgid "%d stalls out of stock"
 msgstr "%d軒が売り切れ"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つとタスクが増えます。"
+
 msgid "%d unread"
 msgstr "未読%d件"
 
@@ -179,6 +182,12 @@ msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
 msgid "%s's order runs out in a minute"
 msgstr "%sの注文はあと1分で期限です"
+
+msgid "%s: harvest %d"
+msgstr "%s：%d個収穫"
+
+msgid "%s: make %d"
+msgstr "%s：%d個作る"
 
 msgid "%s: yours to keep."
 msgstr "%s：ずっと使えます。"
@@ -846,6 +855,9 @@ msgstr "住人"
 msgid "Claim"
 msgstr "受け取る"
 
+msgid "Claim all (%d)"
+msgstr "すべて受け取る（%d）"
+
 msgid "Claimed"
 msgstr "受け取り済み"
 
@@ -1262,6 +1274,9 @@ msgstr "飾りや名所はどれも雰囲気を上げます。"
 
 msgid "Every fish"
 msgstr "すべての魚"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "工房の場所はすべて製作中です。受け取るか強化しましょう。"
 
 msgid "Every rare customer"
 msgstr "珍しいお客さん全員"
@@ -4115,9 +4130,6 @@ msgstr "真夜中から真夜中までの一日：お金の出入り"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "工房の予約がいっぱいです。先に受け取るか、改良しましょう。"
 
 msgid "Their story will come."
 msgstr "物語はこれからです。"

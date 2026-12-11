@@ -100,7 +100,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1315,6 +1315,29 @@ func _pet(r: BackendRequest) -> BackendResult:
 
 
 ## One of today's tasks claimed (DailyQuests: done, not claimed yet): its coins and XP.
+## Polish-02 #10: every finished task claimed together: one request, one id, checked together; one reward card.
+func _claim_daily_all(_r: BackendRequest) -> BackendResult:
+	var coins: int = 0
+	var xp: int = 0
+	var n: int = 0
+	for q: Variant in (DailyQuests.draw(game).quests as Array):
+		if bool(q.claimed) or DailyQuests.have(game, q) < int(q.target):
+			continue
+		q["claimed"] = true
+		coins += int(q.coins)
+		xp += int(q.xp)
+		n += 1
+	if n == 0:
+		return _no(&"not_ready")
+	game.coins += coins
+	game.earn("quests", coins)
+	game.add_xp(xp)
+	game.record(&"daily", n)
+	var out := _ok()
+	out.data = {"coins": coins, "xp": xp, "count": n}
+	return out
+
+
 func _claim_daily(r: BackendRequest) -> BackendResult:
 	var quests: Array = DailyQuests.draw(game).quests
 	var i: int = int(r.payload.get("index", -1))

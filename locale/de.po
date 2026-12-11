@@ -57,6 +57,9 @@ msgstr "%d verkauft"
 msgid "%d stalls out of stock"
 msgstr "%d Stände ausverkauft"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "Heute %d Aufgaben, %d abgeholt. Mehr Aufgaben, je größer die Stadt wird."
+
 msgid "%d unread"
 msgstr "%d ungelesen"
 
@@ -179,6 +182,12 @@ msgstr "%ss Bestellung ist abgelaufen: traurig gegangen."
 
 msgid "%s's order runs out in a minute"
 msgstr "%ss Bestellung läuft in einer Minute ab"
+
+msgid "%s: harvest %d"
+msgstr "%s: %d ernten"
+
+msgid "%s: make %d"
+msgstr "%s: %d herstellen"
 
 msgid "%s: yours to keep."
 msgstr "%s: gehört jetzt dir."
@@ -846,6 +855,9 @@ msgstr "Bewohner"
 msgid "Claim"
 msgstr "Abholen"
 
+msgid "Claim all (%d)"
+msgstr "Alles abholen (%d)"
+
 msgid "Claimed"
 msgstr "Abgeholt"
 
@@ -1262,6 +1274,9 @@ msgstr "Jede Dekoration und Attraktion steigert die Atmosphäre."
 
 msgid "Every fish"
 msgstr "Alle Fische"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "Alle Plätze der Werkstatt sind belegt: abholen oder verbessern."
 
 msgid "Every rare customer"
 msgstr "Alle seltenen Gäste"
@@ -4115,9 +4130,6 @@ msgstr "Der ganze Tag, Mitternacht bis Mitternacht: Geld rein und raus"
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Das ganze Haus ist offen: Ziehe oder drücke Q und E, um dich rundum umzusehen.\nTippe in einem Raum auf einen leuchtenden Ring, um dort ein Möbel aufzustellen. Eingerichtete Räume zählen für Erfolge."
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "Die Warteschlange ist voll: erst abholen oder verbessern."
 
 msgid "Their story will come."
 msgstr "Die Geschichte kommt noch."

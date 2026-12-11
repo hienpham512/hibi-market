@@ -57,6 +57,9 @@ msgstr "%d venduti"
 msgid "%d stalls out of stock"
 msgstr "%d bancarelle esaurite"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "%d compiti oggi, %d riscossi. Più compiti man mano che la città cresce."
+
 msgid "%d unread"
 msgstr "%d non lette"
 
@@ -179,6 +182,12 @@ msgstr "L'ordine di %s è scaduto: se n'è andato triste."
 
 msgid "%s's order runs out in a minute"
 msgstr "L'ordine di %s scade tra un minuto"
+
+msgid "%s: harvest %d"
+msgstr "%s: raccogli %d"
+
+msgid "%s: make %d"
+msgstr "%s: produci %d"
 
 msgid "%s: yours to keep."
 msgstr "%s: tuo per sempre."
@@ -846,6 +855,9 @@ msgstr "Abitanti"
 msgid "Claim"
 msgstr "Ritira"
 
+msgid "Claim all (%d)"
+msgstr "Riscuoti tutto (%d)"
+
 msgid "Claimed"
 msgstr "Riscosso"
 
@@ -1262,6 +1274,9 @@ msgstr "Ogni decorazione e attrazione aggiunge atmosfera."
 
 msgid "Every fish"
 msgstr "Tutti i pesci"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "Tutte le postazioni del laboratorio sono occupate: ritira o miglioralo."
 
 msgid "Every rare customer"
 msgstr "Tutti i clienti rari"
@@ -4115,9 +4130,6 @@ msgstr "Tutto il giorno, da mezzanotte a mezzanotte: soldi in entrata e in uscit
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Tutta la casa è aperta: trascina, o premi Q ed E, per guardarla tutt'intorno.\nTocca un anello luminoso in una stanza qualsiasi per metterci un mobile. Le stanze arredate contano per gli obiettivi."
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "La coda del laboratorio è piena: ritira prima o miglioralo."
 
 msgid "Their story will come."
 msgstr "La sua storia arriverà."

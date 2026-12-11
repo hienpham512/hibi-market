@@ -118,3 +118,8 @@ Every Make starts at once and runs beside the others, as many at a time as the f
 the last step: the owner's numbers of 11 Dec are kept). A factory can now turn out up to its places × its recipes'
 pace, so its real limit is the ingredients (crops and the farm's goods take their own time). Watch in a playtest: if
 goods pile up too fast, the levers are fewer places at the start (e.g. 3 → 8) or longer recipe times, not the queue.
+
+## Today's tasks (polish-02 #10–#12, D324)
+15 tasks at level 1, one more per level, 30 from level 16. A good's task pays 3 coins per harvest or 14 (+ a quarter of
+its price) per make; the general tasks keep their rates; a second round pays one coin more per piece. Claim all claims
+everything finished at once.

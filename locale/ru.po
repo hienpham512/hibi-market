@@ -57,6 +57,9 @@ msgstr "продано: %d"
 msgid "%d stalls out of stock"
 msgstr "Распродано лавок: %d"
 
+msgid "%d tasks today, %d claimed. More tasks as your town grows."
+msgstr "Сегодня заданий: %d, получено: %d. Чем больше город, тем больше заданий."
+
 msgid "%d unread"
 msgstr "Непрочитанных: %d"
 
@@ -179,6 +182,12 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 
 msgid "%s's order runs out in a minute"
 msgstr "Заказ %s истекает через минуту"
+
+msgid "%s: harvest %d"
+msgstr "%s: собрать %d"
+
+msgid "%s: make %d"
+msgstr "%s: сделать %d"
 
 msgid "%s: yours to keep."
 msgstr "%s: теперь ваш навсегда."
@@ -846,6 +855,9 @@ msgstr "Жители"
 msgid "Claim"
 msgstr "Забрать"
 
+msgid "Claim all (%d)"
+msgstr "Забрать всё (%d)"
+
 msgid "Claimed"
 msgstr "Получено"
 
@@ -1262,6 +1274,9 @@ msgstr "Каждое украшение и достопримечательно�
 
 msgid "Every fish"
 msgstr "Все рыбы"
+
+msgid "Every place in the workshop is making something: collect or upgrade it."
+msgstr "Все места в мастерской заняты: заберите готовое или улучшите её."
 
 msgid "Every rare customer"
 msgstr "Все редкие гости"
@@ -4115,9 +4130,6 @@ msgstr "Весь день, от полуночи до полуночи: дохо
 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
-
-msgid "The workshop's queue is full: collect first or upgrade it."
-msgstr "Очередь мастерской полна: заберите готовое или улучшите."
 
 msgid "Their story will come."
 msgstr "Их история ещё впереди."

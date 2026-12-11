@@ -1217,7 +1217,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"change_order"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
-const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
+const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_daily_all", &"claim_book", &"fair_prize", &"return_lost"]
 
 
 func ask(action: StringName, payload: Dictionary) -> BackendResult:
@@ -1338,7 +1338,7 @@ func _reason(error: StringName) -> String:
 		&"out_of_season":
 			return tr("Not in season: it can only be planted in its season.")
 		&"queue_full":
-			return tr("The workshop's queue is full: collect first or upgrade it.")
+			return tr("Every place in the workshop is making something: collect or upgrade it.")
 		&"not_growing":
 			return tr("Fertilizer works on a growing crop.")
 		&"no_order_slot":
@@ -1600,13 +1600,28 @@ func open_today() -> void:
 
 func _fill_today(w: CatalogWindow) -> void:
 	var quests: Array = DailyQuests.draw(game).quests
+	var ready: int = DailyQuests.claimable(game)
+	if ready > 0:  # (polish-02 #10: everything finished, in one request and one reward card)
+		var all: Button = UiStyle.button(tr("Claim all (%d)") % ready, 12)
+		all.icon = Icons.best("coin")
+		all.add_theme_constant_override(&"icon_max_width", 22)
+		all.pressed.connect(_claim_daily_all)
+		var top := HBoxContainer.new()
+		top.alignment = BoxContainer.ALIGNMENT_END
+		top.add_child(all)
+		w.row(top)
+	var done_count: int = 0
+	for q: Variant in quests:
+		done_count += 1 if bool(q.claimed) else 0
+	w.note(tr("%d tasks today, %d claimed. More tasks as your town grows.") % [quests.size(), done_count])
 	for i: int in quests.size():
 		var q: Dictionary = quests[i]
 		var have: int = DailyQuests.have(game, q)
 		var done: bool = have >= int(q.target)
-		var text: String = tr(String(q.text)) % int(q.target) if String(q.text).contains("%d") else tr(String(q.text))
-		var icon: String = String({"visit": "home", "plant": "seed_bag", "harvest": "sickle", "collect": "storehouse", "sell": "coin",
-			"order": "orders", "gather": "wood", "place_decor": "lantern", "feed": "egg", "fish": "ayu"}.get(String(q.kind), "goals"))
+		var text: String = DailyQuests.text_of(game, q)
+		var icon: String = String(q.item) if q.has("item") else String({"visit": "home", "plant": "seed_bag", "harvest": "sickle",
+			"collect": "storehouse", "sell": "coin", "order": "orders", "gather": "wood", "place_decor": "lantern", "feed": "egg",
+			"fish": "ayu"}.get(String(q.kind), "goals"))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		var pic := TextureRect.new()
@@ -1635,7 +1650,13 @@ func _fill_today(w: CatalogWindow) -> void:
 			b.pressed.connect(func() -> void: _claim_daily(index))
 			row.add_child(b)
 		w.row(row)
-	w.note(tr("New tasks every day."))
+	w.note(tr("New tasks every day."))  # (#11)
+
+
+func _claim_daily_all() -> void:
+	var r: BackendResult = await ask(&"claim_daily_all", {})
+	if r.accepted:
+		_sound(&"fanfare")
 
 
 func _claim_daily(index: int) -> void:
@@ -6193,6 +6214,15 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.coins = 3000
 			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_land_sale(false, 18))
+		"today_tasks":  # (polish-02 #10/#11: 15–30 tasks, Claim all)
+			places.switch_to(&"farm")
+			game.level = 6
+			game.daily = {}
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				var qs: Array = DailyQuests.draw(game).quests
+				for k: int in mini(4, qs.size()):
+					game.record(StringName(qs[k].kind), int(qs[k].target))
+				open_today())
 		"orders_tabs":  # (polish-02 #23: the orders window, its sections as tabs)
 			places.switch_to(&"farm")
 			game.add_item(&"rice", 20)

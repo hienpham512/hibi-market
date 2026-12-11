@@ -4388,3 +4388,14 @@ to end is the factory's front job (its ready marker, its Rush). Rush finishes th
 slot (`QueueSlot`) and their tests are gone; the window says "Making n/m" and each place shows its own timer.
 Old saves: chained jobs keep their times and settle on the next collect. Economy note in economy.md (the owner's
 reading of #8 confirmed as written: parallel jobs = places).
+
+## D324 — Polish-02 #10–#12: Claim all, 15–30 daily tasks, each doable now (11 Dec 2026)
+- #10: `claim_daily_all` claims every finished task in one request (one id, checked together: rule 6) and opens one
+  reward card with the total; the Today window has "Claim all (n)" above the list.
+- #11: `DailyQuests.count_for(level)` = 15 at level 1, one more per level, 30 from level 16 (the visit included). Besides
+  the general tasks, one task per good the player can have now ("Rice: harvest n", "Mochi: make n", counted by the
+  rules' grow_/make_ records); if still short, a bigger second round of a general kind that counts after the first.
+- #12: a task is drawn only when it can be done now: its level reached, its building there (coop/barn for feeding, a
+  stall for selling, a workshop for collecting), its water open, its crop unlocked and in season, its good made by a
+  workshop the player has from ingredients they can get (no stall dishes). Test: levels 1–25, 15–30 tasks, never fewer
+  as the level rises, every task checked against the rules. Old saves draw today's full list once (`daily.v`).
