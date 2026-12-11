@@ -4897,3 +4897,45 @@ card per plot).
 - Older saves: what stands now (trees, pieces, furniture) counts; what happened before these counters (an import, a
   piece since removed) does not.
 - Tests: test_book_sections.gd. Shots k3_book_animals / _decor / _rare.
+
+## D358 — Polish-03 #38: a World Map like Hibi Town's (11 Dec 2026)
+
+- **The owner:** "World map like Hibi Town with: Farm, Market, Woods (the forest), Mountain, Island (locked, later).
+  Read Hibi Town's world map and match the flow. Build Farm, Market, Woods and the map itself now."
+- **Hibi Town's flow, matched** (src/ui/world_map/world_map.gd there): the Map button (and M) opens the illustrated map
+  over everything (the world takes no input); each area a marker, the current one marked; choosing one opens a card
+  (picture, what is there, Travel); only Travel travels; ✕, Esc or the shade never do.
+- **Here:** `WorldMap` (src/ui/game/world_map.gd), opened by the Map button at the start of the place bar or M
+  (`Places.open_world_map`); the painting `assets/ui/art/world_map.png` (tools/paint/world_map.py: the land on washi,
+  the farm's fields, the woods, the snowy peaks, the market round its lake and river, the misty island; no writing);
+  markers with each place's picture on cream slips, "You are here" in vermilion, dashed roads (a white sea way to the
+  island). A place not open yet is greyed with a lock and says why: the Mountain "Opens at Town level 4", the Island
+  "Later". Travel uses the usual switch (noren curtain). The place bar keeps its Forest · Farm · Market buttons.
+- Tests: test_world_map_mountain.gd. Shots l3_world_map, l3_map_card, l3_map_locked.
+
+## D359 — Polish-03 #39: the Mountain (design, and its first floor) (11 Dec 2026)
+
+- **The owner:** "Mountain: wild animals and resources to gather, with deeper areas unlocked as you go (like Stardew
+  Valley's mines, floor by floor). Write docs/mountain.md first and build a first small version after it."
+  Reading to confirm: **cozy, no blood; wild animals are caught, calmed or driven off, never fought.**
+- **docs/mountain.md:** five floors (Foothills, Cedar slopes, Rocky ridge, Hot spring valley, The summit), each opened
+  by Town level and a thing built; their finds, animals and how (calm with food, drive off with a bell, catch and let
+  go), tools (the Woods' tools, a bell, food), risks (time and tool uses only; weather hides spots; nothing lost),
+  rewards.
+- **Built (floor 1, the Foothills):** `MountainBase` (extends ForestBase), layout from tools/data/mountain_layout.py
+  (46 spots: rocks, ore veins, herbs, mulberries and chestnut trees, serows; pines, boulders, a shrine), terrain
+  mountain_world.tres (a terrace among peaks), finds in data/mountain/finds (stone, iron ore, clay, yomogi, chestnuts,
+  mulberries, wool). Gathering generalised: `MarketRules.GATHER_PLACES` (layout and finds per place), spots
+  `gather:mountain:<i>`, `gather_place`, `all_finds`; a find whose tool is a good (goat feed) uses one up (calming);
+  the mountain refuses `locked` below `MOUNTAIN_LEVEL` (4). New models serow_a and mountain_ore_vein_a
+  (item_icons_real.py, world). The serow goes from view while it "grows back" (wanders off), like the hare.
+- **Not built:** floors 2–5, the bell, monkeys, signposts between floors, the hermit. The serow model is still simple;
+  the terrace's turf reads close to the woods' (a greyer look is set on the ground; the lawn tufts keep it green).
+
+## D360 — Polish-03 #40: an endgame proposal (11 Dec 2026)
+
+- **The owner:** "Write docs/endgame.md as a proposal for the owner. Options: mountain depths, the island, sea trade
+  routes, festivals, collection completion, rare spirit visitors." Nothing built (proposal first).
+- docs/endgame.md: the problem (automation leaves little to decide), six options with what the player does, fit, size
+  and what they build on, a recommendation (collection completion, then festivals, then mountain floors and rare
+  spirits; the island as an expansion; sea routes any time), the rules every option keeps, and four questions.

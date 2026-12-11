@@ -4,6 +4,7 @@ extends CanvasLayer
 ## is pressed in. A view only: it asks (switch_requested), the Places scene switches.
 
 signal switch_requested(place: StringName)
+signal map_requested  # (polish-03 #38: the World Map)
 
 var _buttons: Dictionary = {}
 
@@ -24,6 +25,18 @@ func _ready() -> void:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override(&"separation", 2)
 	tag.add_child(bar)
+	var map_b := Button.new()  # (polish-03 #38: the World Map, like Hibi Town's Map button; M)
+	map_b.name = "Map"
+	map_b.flat = true
+	map_b.focus_mode = Control.FOCUS_NONE
+	map_b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	map_b.icon = Icons.best("map")
+	map_b.add_theme_color_override(&"icon_normal_color", Color(UiPanel.TEXT, 0.8))
+	map_b.expand_icon = true
+	map_b.custom_minimum_size = Vector2(36, 30)
+	map_b.tooltip_text = tr("World map") + " (M)"
+	map_b.pressed.connect(func() -> void: map_requested.emit())
+	bar.add_child(map_b)
 	# (polish-01 item 26: the Forest, reached from the farm: its plaque shows beside the farm's while on the farm or in it)
 	for entry: Array in [[&"forest", "森", tr("Forest")], [&"farm", "畑", tr("Farm")], [&"market", "市", tr("Market")]]:
 		var b := Button.new()

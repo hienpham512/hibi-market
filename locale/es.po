@@ -276,6 +276,9 @@ msgstr "Un regalo de %s: un farol de nieve para colocar (almacén)."
 msgid "A goat"
 msgstr "Una cabra"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "Una isla verde al otro lado del mar. Aún no está abierta: más adelante."
+
 msgid "A happy customer"
 msgstr "Un cliente feliz"
 
@@ -362,6 +365,9 @@ msgstr "No se pudo plantar un plantón ahí."
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Un plantón: plántalo en cualquier parte del prado; da fruto una y otra vez."
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "Un serau se calma con pienso de cabra: lo hace el molino de pienso."
 
 msgid "A sheep"
 msgstr "Una oveja"
@@ -1064,6 +1070,9 @@ msgstr "Arcilla"
 
 msgid "Clay bank"
 msgstr "Ribazo de arcilla"
+
+msgid "Clay seam"
+msgstr "Veta de arcilla"
 
 msgid "Clear"
 msgstr "Despejado"
@@ -2484,6 +2493,9 @@ msgstr "Ishida"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "Ishida lleva las tierras del pueblo: toca una parcela en el mapa.\nAlquila terreno por días para construir ya, o cómpralo para quedártelo. El alquiler se paga al final de cada día."
 
+msgid "Island"
+msgstr "Isla"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Santuario del islote abierto + ambiente máximo + todo tipo de tiendas abiertas"
 
@@ -2775,6 +2787,9 @@ msgstr "A altas horas, con bancos"
 msgid "Late night, cats' favourite spots"
 msgstr "A altas horas, los rincones favoritos de los gatos"
 
+msgid "Later"
+msgstr "Más adelante"
+
 msgid "Learn"
 msgstr "Aprender"
 
@@ -3063,8 +3078,20 @@ msgstr "Roca musgosa"
 msgid "Mossy rocks"
 msgstr "Rocas con musgo"
 
+msgid "Mountain"
+msgstr "Montaña"
+
+msgid "Mountain herbs"
+msgstr "Hierbas de montaña"
+
 msgid "Mountain mist nights"
 msgstr "Noches de niebla de montaña"
+
+msgid "Mountain mulberries"
+msgstr "Moras de montaña"
+
+msgid "Mountain rocks"
+msgstr "Rocas de montaña"
 
 msgid "Move"
 msgstr "Mover"
@@ -3536,6 +3563,9 @@ msgstr "Se desbloquea en"
 
 msgid "Opens at %d hearts"
 msgstr "Se abre con %d corazones"
+
+msgid "Opens at Town level %d"
+msgstr "Se abre en el nivel de pueblo %d"
 
 msgid "Opens later"
 msgstr "Más adelante"
@@ -4047,6 +4077,9 @@ msgstr "Santuario del camino"
 msgid "Rocks"
 msgstr "Rocas"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "Rocas, mineral, hierbas de montaña, castañas y seraus tímidos: las faldas, el primer piso de la montaña."
+
 msgid "Rokurō"
 msgstr "Rokurō"
 
@@ -4205,6 +4238,9 @@ msgstr "Se vende en la tienda de importaciones."
 
 msgid "Senbei"
 msgstr "Senbei"
+
+msgid "Serow"
+msgstr "Serau"
 
 msgid "Serve the next"
 msgstr "Atender al siguiente"
@@ -4959,6 +4995,9 @@ msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en s
 msgid "The town has one already."
 msgstr "El pueblo ya tiene uno."
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "El pueblo junto al agua: puestos, tiendas y clientes de día y de noche."
+
 msgid "The trader ship"
 msgstr "El barco mercante"
 
@@ -5138,6 +5177,9 @@ msgstr "Casa urbana"
 
 msgid "Trade?"
 msgstr "¿Intercambiar?"
+
+msgid "Travel"
+msgstr "Viajar"
 
 msgid "Travellers' days (ferry)"
 msgstr "Días de viajeros (transbordador)"
@@ -5406,6 +5448,9 @@ msgstr "Estandarte blanco"
 msgid "White strawberries"
 msgstr "Fresas blancas"
 
+msgid "Wild chestnuts"
+msgstr "Castañas silvestres"
+
 msgid "Wild hare"
 msgstr "Liebre silvestre"
 
@@ -5442,6 +5487,9 @@ msgstr "Madera"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "La madera, la piedra, el bambú, las hierbas y las setas vuelven a crecer un rato después de recogerlas.\nLos escarabajos de los árboles viejos necesitan la red de la tienda de Iwao."
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "Madera, piedra, hierbas y pequeños bichos, recogidos con herramientas."
+
 msgid "Wooden bath"
 msgstr "Bañera de madera"
 
@@ -5450,6 +5498,9 @@ msgstr "Banco de madera"
 
 msgid "Wooden fence"
 msgstr "Valla de madera"
+
+msgid "Woods"
+msgstr "Bosque"
 
 msgid "Woodsman"
 msgstr "Leñador"
@@ -5465,6 +5516,9 @@ msgstr "Niveles de los talleres (vista previa)"
 
 msgid "Workshops"
 msgstr "Talleres"
+
+msgid "World map"
+msgstr "Mapa del mundo"
 
 msgid "Would like: %s"
 msgstr "Quisiera: %s"
@@ -5492,6 +5546,9 @@ msgstr "Yoshi ha decidido qué quiere ser: mercader, como tú. Te pide ayudar en
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dice que es un chico corriente, pero sus sandalias corrientes son de seda."
+
+msgid "You are here"
+msgstr "Estás aquí"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Los compraste en la tienda mientras construías. Paga para quedártelos; sin pagar, los que colocaste desaparecen y el resto de tus cambios se queda."
@@ -5531,6 +5588,9 @@ msgstr "Tu campo"
 
 msgid "Your fields"
 msgstr "Tus campos"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "Tus campos, animales, huerto, talleres y la casa de campo."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Tu abuela hacía el mejor mochi del pueblo. Tienes sus manos."

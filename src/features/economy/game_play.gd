@@ -1386,6 +1386,8 @@ func _reason(error: StringName) -> String:
 			return tr("No room on the shelves, or nothing to stock.")
 		&"max_level":
 			return tr("Already at its highest level.")
+		&"needs_food_goat_feed":  # (polish-03 #39: a serow is calmed with goat feed)
+			return tr("A serow calms down with goat feed: the feed mill makes it.")
 		&"top_level":  # (polish-03 #29: the house)
 			return tr("Every room of the house is open.")
 		&"lot_taken":
@@ -5445,7 +5447,7 @@ func _show_orchard(p: PlaceBase) -> void:
 			# small; a hare runs off and comes back; an old tree's insect is shown on it while it is there
 			if group in ["herb", "forage", "dig"]:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
-			elif group == "animal":
+			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
 				node.visible = grown
 			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and group == "critter" and p is ForestBase else null
 			_marker(node, String(find.item) if find != null else "", 3.6, "", false, true)
@@ -6603,6 +6605,30 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
 				open_npc_card("c01_hana", true))
+		"l3_world_map", "l3_map_card", "l3_map_locked":  # (polish-03 #38: the World Map)
+			if places.world_map != null and is_instance_valid(places.world_map):
+				places.world_map.close()
+			places.switch_to(&"farm")
+			game.level = 1 if name == "l3_map_locked" else 6
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				places.open_world_map()
+				if name != "l3_world_map":
+					places.world_map.choose(&"mountain"))
+		"l3_mountain", "l3_mountain_close":  # (polish-03 #39: the Mountain's first floor)
+			if places.world_map != null and is_instance_valid(places.world_map):
+				places.world_map.close()
+			game.level = 6
+			places.switch_to(&"mountain")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var mt: PlaceBase = places.places[&"mountain"]
+				if name == "l3_mountain_close":
+					for i: int in mt.layout.pieces.size():
+						if MarketRules.group_of(mt.layout.pieces[i]) == "serow" and mt.layout.pieces[i].kind == PlacePiece.Kind.GATHER:
+							mt.camera.target_position = mt.layout.pieces[i].position
+							mt.camera.target_zoom = 0.05
+							break
+				else:
+					mt.camera.target_zoom = 0.7)
 		"k3_book_animals", "k3_book_decor", "k3_book_rare":  # (polish-03 #37: the book's new sections)
 			places.switch_to(&"farm")
 			game.animals_bought["duck_house"] = 2
@@ -8991,7 +9017,7 @@ func _item_story(item: ItemData) -> Array:
 			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
 			out.append(["egg", tr("Given by the animals of the %s") % tr(String(FARM_NAMES.get(String(pen), String(pen)))), ""])
 			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
-	for f: ForestFindData in MarketRules.forest_finds():  # (found in the forest, with its tool)
+	for f: ForestFindData in MarketRules.all_finds():  # (found in the woods or on the mountain, with its tool)
 		if f.item == item.id:
 			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
 			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),

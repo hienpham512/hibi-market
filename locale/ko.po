@@ -276,6 +276,9 @@ msgstr "%s의 선물: 눈 구경 석등 (창고에서 놓을 수 있어요)."
 msgid "A goat"
 msgstr "염소 한 마리"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "바다 건너 초록 섬. 아직 열리지 않았어요: 나중에."
+
 msgid "A happy customer"
 msgstr "기쁜 손님"
 
@@ -362,6 +365,9 @@ msgstr "그곳에는 묘목을 심을 수 없었어요."
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "묘목: 풀밭 어디에나 심을 수 있고, 열매를 계속 맺어요."
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "산양은 염소 사료로 진정해요: 사료 방앗간에서 만들어요."
 
 msgid "A sheep"
 msgstr "양 한 마리"
@@ -1064,6 +1070,9 @@ msgstr "점토"
 
 msgid "Clay bank"
 msgstr "점토 둔덕"
+
+msgid "Clay seam"
+msgstr "점토층"
 
 msgid "Clear"
 msgstr "맑음"
@@ -2484,6 +2493,9 @@ msgstr "이시다"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "이시다 씨가 마을 땅을 관리해요. 지도에서 구획을 눌러 보세요.\n하루 단위로 빌려 바로 짓거나, 사서 계속 가질 수 있어요. 임대료는 매일 끝에 내요."
 
+msgid "Island"
+msgstr "섬"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
 
@@ -2775,6 +2787,9 @@ msgstr "늦은 밤, 벤치를 두면"
 msgid "Late night, cats' favourite spots"
 msgstr "늦은 밤, 고양이가 좋아하는 곳"
 
+msgid "Later"
+msgstr "나중에"
+
 msgid "Learn"
 msgstr "배우기"
 
@@ -3063,8 +3078,20 @@ msgstr "이끼 낀 바위"
 msgid "Mossy rocks"
 msgstr "이끼 낀 바위"
 
+msgid "Mountain"
+msgstr "산"
+
+msgid "Mountain herbs"
+msgstr "산나물"
+
 msgid "Mountain mist nights"
 msgstr "산안개 낀 밤"
+
+msgid "Mountain mulberries"
+msgstr "산뽕나무 열매"
+
+msgid "Mountain rocks"
+msgstr "산 바위"
 
 msgid "Move"
 msgstr "옮기기"
@@ -3536,6 +3563,9 @@ msgstr "열리는 시점"
 
 msgid "Opens at %d hearts"
 msgstr "하트 %d개에 열려요"
+
+msgid "Opens at Town level %d"
+msgstr "마을 레벨 %d에 열림"
 
 msgid "Opens later"
 msgstr "나중에 열림"
@@ -4047,6 +4077,9 @@ msgstr "길가 사당"
 msgid "Rocks"
 msgstr "바위"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "바위, 광석, 산나물, 밤 그리고 수줍은 산양: 산기슭, 산의 첫 층."
+
 msgid "Rokurō"
 msgstr "로쿠로"
 
@@ -4205,6 +4238,9 @@ msgstr "수입품 가게에서 팔려요."
 
 msgid "Senbei"
 msgstr "센베이"
+
+msgid "Serow"
+msgstr "산양"
 
 msgid "Serve the next"
 msgstr "다음 손님 응대"
@@ -4959,6 +4995,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "물가의 마을: 노점과 가게, 밤낮으로 손님."
+
 msgid "The trader ship"
 msgstr "교역선"
 
@@ -5138,6 +5177,9 @@ msgstr "마치야"
 
 msgid "Trade?"
 msgstr "교환할까요?"
+
+msgid "Travel"
+msgstr "이동"
 
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
@@ -5406,6 +5448,9 @@ msgstr "흰 깃발"
 msgid "White strawberries"
 msgstr "흰 딸기"
 
+msgid "Wild chestnuts"
+msgstr "산밤"
+
 msgid "Wild hare"
 msgstr "산토끼"
 
@@ -5442,6 +5487,9 @@ msgstr "나무"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "나무, 돌, 대나무, 약초, 버섯은 모은 뒤 얼마 지나면 다시 자라요.\n오래된 나무의 장수풍뎅이는 이와오 도구점의 곤충망이 필요해요."
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "도구로 나무, 돌, 약초, 작은 생물을 모아요."
+
 msgid "Wooden bath"
 msgstr "나무 욕조"
 
@@ -5450,6 +5498,9 @@ msgstr "나무 벤치"
 
 msgid "Wooden fence"
 msgstr "나무 울타리"
+
+msgid "Woods"
+msgstr "숲"
 
 msgid "Woodsman"
 msgstr "숲의 달인"
@@ -5465,6 +5516,9 @@ msgstr "공방 레벨 (미리보기)"
 
 msgid "Workshops"
 msgstr "공방"
+
+msgid "World map"
+msgstr "세계 지도"
 
 msgid "Would like: %s"
 msgstr "원하는 것: %s"
@@ -5492,6 +5546,9 @@ msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. �
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
+
+msgid "You are here"
+msgstr "현재 위치"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "건설 중에 상점에서 산 물건이에요. 결제하면 남고, 결제하지 않으면 배치한 것은 사라지고 다른 변경은 남아요."
@@ -5531,6 +5588,9 @@ msgstr "당신의 밭"
 
 msgid "Your fields"
 msgstr "나의 밭"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "밭, 동물, 과수원, 작업장 그리고 농가."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신도 그 손을 닮았네요."

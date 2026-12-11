@@ -1,0 +1,73 @@
+extends "res://tests/test_case.gd"
+## Polish-03 #38–39: the World Map's places (Farm, Market, Woods, Mountain, the Island later) and the Mountain's first
+## floor: gathered like the Woods, opened at its Town level, a serow calmed with goat feed (used up), never fought.
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 5000
+	game.level = 1
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _teardown() -> void:
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func _spot(group: String) -> String:
+	var layout := load(MountainBase.MOUNTAIN_LAYOUT) as PlaceLayout
+	for i: int in layout.pieces.size():
+		if layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.group_of(layout.pieces[i]) == group:
+			return "gather:mountain:%d" % i
+	return ""
+
+
+func test_the_world_map_places() -> void:
+	for id: StringName in [&"farm", &"market", &"forest", &"mountain", &"island"]:
+		assert_true(WorldMap.PLACES.has(id), "%s on the map" % id)
+	assert_true(WorldMap.is_open_place(&"farm", 1) and WorldMap.is_open_place(&"forest", 1), "the farm and the woods from the start")
+	assert_false(WorldMap.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL - 1), "the mountain not before its level")
+	assert_true(WorldMap.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL), "then open")
+	assert_false(WorldMap.is_open_place(&"island", 99), "the island: later")
+	assert_true(ResourceLoader.exists(WorldMap.ART), "the painted map")
+
+
+func test_the_mountain_is_gathered_like_the_woods() -> void:
+	_setup()
+	var rock: String = _spot("rock")
+	assert_false(rock.is_empty(), "rocks on the mountain")
+	game.farm_items["tool_pickaxe"] = 1
+	assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": rock})).error, &"locked", "not before its Town level")
+	game.level = MarketRules.MOUNTAIN_LEVEL
+	var r: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": rock}))
+	assert_true(r.accepted, "a rock broken with the pickaxe")
+	assert_true(String(r.data.item) in ["stone", "iron_ore", "clay"], "it gives stone (%s)" % r.data.item)
+	assert_true(MarketRules.gather_left(game, rock) > 0, "it grows back in a while")
+	for group: String in ["ore", "herb", "forage", "serow"]:
+		assert_false(_spot(group).is_empty(), "%s spots on the mountain" % group)
+	_teardown()
+
+
+func test_a_serow_is_calmed_with_feed() -> void:
+	_setup()
+	game.level = MarketRules.MOUNTAIN_LEVEL
+	var serow: String = _spot("serow")
+	assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": serow})).error, &"needs_food_goat_feed", "it needs goat feed")
+	game.add_item(&"goat_feed", 2)
+	var r: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": serow}))
+	assert_true(r.accepted, "calmed")
+	assert_eq(game.count(&"goat_feed"), 1, "one feed given")
+	assert_eq(String(r.data.item), "wool", "it leaves wool")
+	assert_true(Books.pages(game, "animals").any(func(p: Dictionary) -> bool: return String(p.id) == "serow" and int(p.n) > 0), "a page in the Animals book")
+	_teardown()

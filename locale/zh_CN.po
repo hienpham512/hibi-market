@@ -276,6 +276,9 @@ msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 msgid "A goat"
 msgstr "一只山羊"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "海对面的绿色小岛。尚未开放：以后再来。"
+
 msgid "A happy customer"
 msgstr "开心的客人"
 
@@ -362,6 +365,9 @@ msgstr "那里种不了树苗。"
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "树苗：可种在草地任意处，会一次次结果。"
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "羚羊吃了山羊饲料就会安静下来：饲料坊可以制作。"
 
 msgid "A sheep"
 msgstr "一只绵羊"
@@ -1064,6 +1070,9 @@ msgstr "黏土"
 
 msgid "Clay bank"
 msgstr "黏土坡"
+
+msgid "Clay seam"
+msgstr "黏土层"
 
 msgid "Clear"
 msgstr "晴"
@@ -2484,6 +2493,9 @@ msgstr "石田"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "石田管理着镇上的土地：点击地图上的地块。\n可以按天租地马上建造，也可以买下长期拥有。租金在每天结束时支付。"
 
+msgid "Island"
+msgstr "岛"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 
@@ -2775,6 +2787,9 @@ msgstr "深夜，摆了长椅时"
 msgid "Late night, cats' favourite spots"
 msgstr "深夜，猫咪喜欢的地方"
 
+msgid "Later"
+msgstr "以后"
+
 msgid "Learn"
 msgstr "学习"
 
@@ -3063,8 +3078,20 @@ msgstr "长苔的岩石"
 msgid "Mossy rocks"
 msgstr "青苔石"
 
+msgid "Mountain"
+msgstr "山"
+
+msgid "Mountain herbs"
+msgstr "山草"
+
 msgid "Mountain mist nights"
 msgstr "山雾的夜晚"
+
+msgid "Mountain mulberries"
+msgstr "山桑葚"
+
+msgid "Mountain rocks"
+msgstr "山石"
 
 msgid "Move"
 msgstr "移动"
@@ -3536,6 +3563,9 @@ msgstr "开放于"
 
 msgid "Opens at %d hearts"
 msgstr "%d颗爱心解锁"
+
+msgid "Opens at Town level %d"
+msgstr "城镇等级%d开放"
 
 msgid "Opens later"
 msgstr "稍后开放"
@@ -4047,6 +4077,9 @@ msgstr "路边小祠"
 msgid "Rocks"
 msgstr "岩石"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "岩石、矿石、山草、栗子和害羞的羚羊：山脚，山的第一层。"
+
 msgid "Rokurō"
 msgstr "六郎"
 
@@ -4205,6 +4238,9 @@ msgstr "在舶来品店出售。"
 
 msgid "Senbei"
 msgstr "仙贝"
+
+msgid "Serow"
+msgstr "羚羊"
 
 msgid "Serve the next"
 msgstr "招待下一位"
@@ -4959,6 +4995,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "水上的小镇：摊位、商店，日夜都有顾客。"
+
 msgid "The trader ship"
 msgstr "贸易船"
 
@@ -5138,6 +5177,9 @@ msgstr "町屋"
 
 msgid "Trade?"
 msgstr "要交换吗？"
+
+msgid "Travel"
+msgstr "前往"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
@@ -5406,6 +5448,9 @@ msgstr "白旗"
 msgid "White strawberries"
 msgstr "白草莓"
 
+msgid "Wild chestnuts"
+msgstr "野栗子"
+
 msgid "Wild hare"
 msgstr "野兔"
 
@@ -5442,6 +5487,9 @@ msgstr "木材"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "木头、石头、竹子、草药和蘑菇采集后过一阵会再长出来。\n老树上的甲虫需要岩男工具店的捕虫网。"
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "用工具采集木材、石头、草药和小生物。"
+
 msgid "Wooden bath"
 msgstr "木浴桶"
 
@@ -5450,6 +5498,9 @@ msgstr "木长椅"
 
 msgid "Wooden fence"
 msgstr "木栅栏"
+
+msgid "Woods"
+msgstr "树林"
 
 msgid "Woodsman"
 msgstr "林中老手"
@@ -5465,6 +5516,9 @@ msgstr "工坊等级（预览）"
 
 msgid "Workshops"
 msgstr "工坊"
+
+msgid "World map"
+msgstr "世界地图"
 
 msgid "Would like: %s"
 msgstr "想要：%s"
@@ -5492,6 +5546,9 @@ msgstr "义决定了自己想成为什么：像你一样的商人。他请求哪
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是丝绸做的。"
+
+msgid "You are here"
+msgstr "你在这里"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "这些是建造时在商店买的。付款即可保留；不付款，已摆放的会被拿走，其余更改保留。"
@@ -5531,6 +5588,9 @@ msgstr "你的田地"
 
 msgid "Your fields"
 msgstr "你的田地"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "你的田地、动物、果园、作坊和农舍。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"

@@ -18,7 +18,7 @@ const TAB_ICONS: Dictionary = {"recipes": "mochi", "fish": "ayu", "harvest": "da
 	"forest": "matsutake", "imports": "porcelain", "crafted": "saw", "decor": "lantern", "rare": "star"}
 const _WORDS: Array = ["Recipe Book", "Fish Book", "Harvest Book", "Sea and river fish", "Trees and plants", "Animals",  # i18n
 	"Forest finds", "Imported goods", "Crafted items", "Decorations", "Rare customers"]  # i18n
-const WILD_GROUPS: Array[StringName] = [&"animal", &"critter"]
+const WILD_GROUPS: Array[StringName] = [&"animal", &"critter", &"serow"]
 const HALF_COINS: int = 150
 const ALL_COINS: int = 500
 const ALL_FOX: int = 10
@@ -91,11 +91,11 @@ static func pages(state: GameState, book: String) -> Array[Dictionary]:
 				if d.kind == "pen":
 					out.append({"id": String(d.id), "name": d.display_name, "icon": d.icon if not d.icon.is_empty() else String(d.product),
 						"n": int(state.animals_bought.get(String(d.id), 0))})
-			for f: ForestFindData in MarketRules.forest_finds():
+			for f: ForestFindData in MarketRules.all_finds():
 				if f.group in WILD_GROUPS:
 					out.append({"id": String(f.id), "name": f.display_name, "icon": String(f.item), "n": life.call("find_" + String(f.id))})
 		"forest":
-			for f: ForestFindData in MarketRules.forest_finds():
+			for f: ForestFindData in MarketRules.all_finds():
 				if not f.group in WILD_GROUPS:
 					out.append({"id": String(f.id), "name": f.display_name, "icon": String(f.item), "n": life.call("find_" + String(f.id))})
 		"imports":

@@ -276,6 +276,9 @@ msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
 msgid "A goat"
 msgstr "ヤギを1頭"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "海の向こうの緑の島。まだ行けません：また今度。"
+
 msgid "A happy customer"
 msgstr "うれしいお客さん"
 
@@ -362,6 +365,9 @@ msgstr "そこには苗木を植えられませんでした。"
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "苗木：草地のどこにでも植えられ、何度も実をつけます。"
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "カモシカはヤギのえさで落ち着きます：飼料小屋で作れます。"
 
 msgid "A sheep"
 msgstr "ヒツジを1頭"
@@ -1064,6 +1070,9 @@ msgstr "粘土"
 
 msgid "Clay bank"
 msgstr "粘土の土手"
+
+msgid "Clay seam"
+msgstr "粘土の層"
 
 msgid "Clear"
 msgstr "晴れ"
@@ -2484,6 +2493,9 @@ msgstr "石田"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "石田さんが町の土地を管理しています。地図の区画をタップしましょう。\n日ごとに借りてすぐ建てるか、買って自分の物にできます。借り賃は毎日の終わりに払います。"
 
+msgid "Island"
+msgstr "島"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
 
@@ -2775,6 +2787,9 @@ msgstr "夜更け、ベンチを置くと"
 msgid "Late night, cats' favourite spots"
 msgstr "夜更け、猫のお気に入りの場所"
 
+msgid "Later"
+msgstr "また今度"
+
 msgid "Learn"
 msgstr "覚える"
 
@@ -3063,8 +3078,20 @@ msgstr "苔むした岩"
 msgid "Mossy rocks"
 msgstr "苔むした岩"
 
+msgid "Mountain"
+msgstr "山"
+
+msgid "Mountain herbs"
+msgstr "山の草"
+
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
+
+msgid "Mountain mulberries"
+msgstr "山の桑の実"
+
+msgid "Mountain rocks"
+msgstr "山の岩"
 
 msgid "Move"
 msgstr "移動"
@@ -3536,6 +3563,9 @@ msgstr "解放"
 
 msgid "Opens at %d hearts"
 msgstr "ハート%dで開きます"
+
+msgid "Opens at Town level %d"
+msgstr "町レベル%dで開放"
 
 msgid "Opens later"
 msgstr "後で開放"
@@ -4047,6 +4077,9 @@ msgstr "道端の祠"
 msgid "Rocks"
 msgstr "岩"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "岩、鉱石、山の草、栗、そして恥ずかしがりのカモシカ：山のふもと、山の最初の階。"
+
 msgid "Rokurō"
 msgstr "六郎"
 
@@ -4205,6 +4238,9 @@ msgstr "舶来品店で売れます。"
 
 msgid "Senbei"
 msgstr "せんべい"
+
+msgid "Serow"
+msgstr "カモシカ"
 
 msgid "Serve the next"
 msgstr "次の人を接客"
@@ -4959,6 +4995,9 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 msgid "The town has one already."
 msgstr "町にはもうあります。"
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "水辺の町：屋台やお店、昼も夜もお客さん。"
+
 msgid "The trader ship"
 msgstr "交易船"
 
@@ -5138,6 +5177,9 @@ msgstr "町家"
 
 msgid "Trade?"
 msgstr "交換しますか？"
+
+msgid "Travel"
+msgstr "行く"
 
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
@@ -5406,6 +5448,9 @@ msgstr "白ののぼり"
 msgid "White strawberries"
 msgstr "白いちご"
 
+msgid "Wild chestnuts"
+msgstr "山の栗"
+
 msgid "Wild hare"
 msgstr "野ウサギ"
 
@@ -5442,6 +5487,9 @@ msgstr "木材"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "木・石・竹・薬草・きのこは、採ってしばらくするとまた生えます。\n古い木のカブトムシには巌の道具屋の虫取り網が要ります。"
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "木、石、草、小さな生き物を道具で集めます。"
+
 msgid "Wooden bath"
 msgstr "檜風呂"
 
@@ -5450,6 +5498,9 @@ msgstr "木のベンチ"
 
 msgid "Wooden fence"
 msgstr "木の柵"
+
+msgid "Woods"
+msgstr "森"
 
 msgid "Woodsman"
 msgstr "森の達人"
@@ -5465,6 +5516,9 @@ msgstr "工房のレベル（プレビュー）"
 
 msgid "Workshops"
 msgstr "工房"
+
+msgid "World map"
+msgstr "世界地図"
 
 msgid "Would like: %s"
 msgstr "ほしいもの：%s"
@@ -5492,6 +5546,9 @@ msgstr "義は将来の夢を決めました。あなたのような商人にな
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "義はただの普通の男の子だと言いますが、その普通の草履は絹でできています。"
+
+msgid "You are here"
+msgstr "現在地"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "建築中にショップで買ったものです。支払えば確定します。払わない場合、置いたものは消え、ほかの変更は残ります。"
@@ -5531,6 +5588,9 @@ msgstr "あなたの畑"
 
 msgid "Your fields"
 msgstr "あなたの畑"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "畑、動物、果樹園、作業場、そして農家。"
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あなたもあの人の手をしてる。"

@@ -276,6 +276,9 @@ msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
 msgid "A goat"
 msgstr "Một con dê"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "Một hòn đảo xanh bên kia biển. Chưa mở: để sau."
+
 msgid "A happy customer"
 msgstr "Một vị khách vui vẻ"
 
@@ -362,6 +365,9 @@ msgstr "Không trồng được cây con ở đó."
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Cây con: trồng ở đâu trên đồng cỏ cũng được; nó ra quả hết lần này đến lần khác."
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "Sơn dương bình tĩnh lại nhờ thức ăn cho dê: cối xay thức ăn làm ra nó."
 
 msgid "A sheep"
 msgstr "Một con cừu"
@@ -1064,6 +1070,9 @@ msgstr "Đất sét"
 
 msgid "Clay bank"
 msgstr "Bờ đất sét"
+
+msgid "Clay seam"
+msgstr "Mạch đất sét"
 
 msgid "Clear"
 msgstr "Trời quang"
@@ -2484,6 +2493,9 @@ msgstr "Ishida"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "Ông Ishida quản lý đất của thị trấn: chạm vào một lô trên bản đồ.\nThuê đất theo ngày để xây ngay, hoặc mua để giữ luôn. Tiền thuê trả vào cuối mỗi ngày."
 
+msgid "Island"
+msgstr "Đảo"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
 
@@ -2775,6 +2787,9 @@ msgstr "Đêm khuya, khi có ghế dài"
 msgid "Late night, cats' favourite spots"
 msgstr "Đêm khuya, chỗ mèo ưa thích"
 
+msgid "Later"
+msgstr "Để sau"
+
 msgid "Learn"
 msgstr "Học"
 
@@ -3063,8 +3078,20 @@ msgstr "Đá phủ rêu"
 msgid "Mossy rocks"
 msgstr "Đá rêu"
 
+msgid "Mountain"
+msgstr "Núi"
+
+msgid "Mountain herbs"
+msgstr "Thảo mộc núi"
+
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
+
+msgid "Mountain mulberries"
+msgstr "Dâu tằm núi"
+
+msgid "Mountain rocks"
+msgstr "Đá núi"
 
 msgid "Move"
 msgstr "Di chuyển"
@@ -3536,6 +3563,9 @@ msgstr "Mở ở"
 
 msgid "Opens at %d hearts"
 msgstr "Mở khi có %d tim"
+
+msgid "Opens at Town level %d"
+msgstr "Mở ở cấp thị trấn %d"
 
 msgid "Opens later"
 msgstr "Mở sau"
@@ -4047,6 +4077,9 @@ msgstr "Miếu ven đường"
 msgid "Rocks"
 msgstr "Đá"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "Đá, quặng, thảo mộc núi, hạt dẻ và những chú sơn dương nhút nhát: chân núi, tầng đầu tiên của ngọn núi."
+
 msgid "Rokurō"
 msgstr "Rokurō"
 
@@ -4205,6 +4238,9 @@ msgstr "Bán ở cửa hàng hàng ngoại."
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
+
+msgid "Serow"
+msgstr "Sơn dương"
 
 msgid "Serve the next"
 msgstr "Phục vụ người tiếp theo"
@@ -4959,6 +4995,9 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "Thị trấn bên nước: sạp, cửa hàng và khách cả ngày lẫn đêm."
+
 msgid "The trader ship"
 msgstr "Thuyền buôn"
 
@@ -5138,6 +5177,9 @@ msgstr "Nhà machiya"
 
 msgid "Trade?"
 msgstr "Trao đổi chứ?"
+
+msgid "Travel"
+msgstr "Đi"
 
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
@@ -5406,6 +5448,9 @@ msgstr "Cờ trắng"
 msgid "White strawberries"
 msgstr "Dâu tây trắng"
 
+msgid "Wild chestnuts"
+msgstr "Hạt dẻ dại"
+
 msgid "Wild hare"
 msgstr "Thỏ rừng"
 
@@ -5442,6 +5487,9 @@ msgstr "Gỗ"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "Gỗ, đá, tre, thảo mộc và nấm mọc lại một lúc sau khi hái.\nBọ cánh cứng trên cây cổ thụ cần vợt côn trùng ở tiệm của Iwao."
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "Gỗ, đá, thảo mộc và sinh vật nhỏ, thu thập bằng dụng cụ."
+
 msgid "Wooden bath"
 msgstr "Bồn tắm gỗ"
 
@@ -5450,6 +5498,9 @@ msgstr "Ghế gỗ"
 
 msgid "Wooden fence"
 msgstr "Hàng rào gỗ"
+
+msgid "Woods"
+msgstr "Rừng"
 
 msgid "Woodsman"
 msgstr "Người rừng"
@@ -5465,6 +5516,9 @@ msgstr "Cấp xưởng (xem trước)"
 
 msgid "Workshops"
 msgstr "Xưởng"
+
+msgid "World map"
+msgstr "Bản đồ thế giới"
 
 msgid "Would like: %s"
 msgstr "Muốn: %s"
@@ -5492,6 +5546,9 @@ msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, 
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
+
+msgid "You are here"
+msgstr "Bạn đang ở đây"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Bạn đã mua những thứ này ở cửa hàng khi đang xây. Trả tiền để giữ; nếu không trả, những thứ đã đặt sẽ biến mất, các thay đổi khác vẫn giữ."
@@ -5531,6 +5588,9 @@ msgstr "Cánh đồng của bạn"
 
 msgid "Your fields"
 msgstr "Ruộng của bạn"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "Ruộng, vật nuôi, vườn cây, xưởng và nhà nông trại của bạn."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay của bà."

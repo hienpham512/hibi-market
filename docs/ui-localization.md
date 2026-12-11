@@ -124,3 +124,11 @@ painted at 256 or 512 px (`assets/ui/art/items/<id>.png`), customers as portrait
 special, the customers and the bell share one card top right, their parts sections divided by a faint line. Both sit
 in one wrapping row: small, and when the screen is too narrow the right card drops to a second line instead of
 covering the left. Catalogue cards are bigger (88 px pictures, four to a row) with the "i" details button everywhere.
+
+## Polish-03 UI notes (D352–D358)
+
+- The farmhouse shows no text inside (only why a piece can't stand somewhere); its bar adds Lights on / off and Make it
+  bigger.
+- The land office's map is a painted map in a lacquered frame: names on cream slips, wooden price tags, vermilion
+  seals, a legend under it (LandMap).
+- The World Map: place names on cream slips, "You are here" in vermilion, a card with Travel; Esc or M closes it.

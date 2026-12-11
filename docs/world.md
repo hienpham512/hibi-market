@@ -401,3 +401,10 @@ Exact unlock levels live in `economy.md`/data and will be tuned.
   rolled maps, the painted land map on a board out front, the land sign, survey stakes); the map window redone as a
   painted map in a lacquered frame.
 - **No rare-customer notification (D353):** the player finds rare customers in the crowd themselves.
+
+## Polish-03: the World Map and the Mountain (D358, D359)
+
+- **World Map:** the Map button on the place bar (or M) opens a painted map of the land: Farm, Market, Woods, Mountain
+  (opens at Town level 4) and the Island (later). Choose a place, then Travel.
+- **The Mountain** rises behind the woods, floor by floor (docs/mountain.md); its first floor, the Foothills, is open:
+  rocks, ore veins, herbs, berries and chestnuts, and shy serows calmed with goat feed.

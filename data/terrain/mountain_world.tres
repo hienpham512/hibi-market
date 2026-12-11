@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WorldTerrain" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/terrain/world_terrain.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+size = Vector2(320, 300)
+centre = Vector2(0, -10)
+step = 2.0
+flats = Array[Rect2]([Rect2(-52.0, -42.0, 104.0, 82.0)])
+flat_margin = 4.0
+hills = 6.0
+mountains = Array[Vector4]([Vector4(-40, -110, 60, 70), Vector4(40, -130, 70, 90), Vector4(-110, -50, 50, 48), Vector4(110, -40, 50, 52), Vector4(-100, 40, 40, 30), Vector4(100, 50, 40, 28), Vector4(0, -80, 30, 24)])
+cliffs = Array[Vector4]([Vector4(0, -44, 60, 9)])
+lakes = Array[Vector4]([Vector4(-30.0, 22.0, 4.0, 3.0)])
+lake_depth = -2.0
+seed = 39

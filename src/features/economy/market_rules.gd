@@ -2444,28 +2444,55 @@ static func gather_left(state: GameState, spot: String) -> int:
 # --- polish-02 #31: the forest's finds ---------------------------------------------------------------------------------
 
 const FINDS_DIR: String = "res://data/forest/finds"
-static var _finds: Array[ForestFindData] = []
-static var _forest_layout: PlaceLayout = null
+## Polish-03 #39: the Mountain's first floor opens at this Town level (docs/mountain.md).
+const MOUNTAIN_LEVEL: int = 4
+## Polish-03 #38–39: the places where things are gathered with tools: [their layout, their finds]. A spot is
+## "gather:<place>:<piece index>".
+const GATHER_PLACES: Dictionary = {"forest": ["res://data/forest/forest_base.tres", "res://data/forest/finds"],
+	"mountain": ["res://data/mountain/mountain_base.tres", "res://data/mountain/finds"]}
+static var _finds_by_place: Dictionary = {}
+static var _layouts: Dictionary = {}
 
 
-static func forest_finds() -> Array[ForestFindData]:
-	if _finds.is_empty():
-		for f: String in ResourceLoader.list_directory(FINDS_DIR):
-			var d := load(FINDS_DIR.path_join(f.trim_suffix(".remap"))) as ForestFindData if f.contains(".tres") else null
+## The forest's finds (the Woods), or another gathering place's.
+static func forest_finds(place: String = "forest") -> Array[ForestFindData]:
+	if not _finds_by_place.has(place):
+		var list: Array[ForestFindData] = []
+		var dir: String = String(GATHER_PLACES.get(place, ["", ""])[1])
+		for f: String in (ResourceLoader.list_directory(dir) if not dir.is_empty() else PackedStringArray()):
+			var d := load(dir.path_join(f.trim_suffix(".remap"))) as ForestFindData if f.contains(".tres") else null
 			if d != null:
-				_finds.append(d)
-		_finds.sort_custom(func(a: ForestFindData, b: ForestFindData) -> bool: return String(a.id) < String(b.id))
-	return _finds
+				list.append(d)
+		list.sort_custom(func(a: ForestFindData, b: ForestFindData) -> bool: return String(a.id) < String(b.id))
+		_finds_by_place[place] = list
+	return _finds_by_place[place]
 
 
-## A forest spot's group, from the forest's own layout (never the client's word): what stands at piece `index`.
-static func forest_group(index: int) -> String:
-	if _forest_layout == null:
-		_forest_layout = load(ForestBase.LAYOUT) as PlaceLayout
-	if _forest_layout == null or index < 0 or index >= _forest_layout.pieces.size():
+## Every gathering place's finds (the books, an item's "where it comes from").
+static func all_finds() -> Array[ForestFindData]:
+	var out: Array[ForestFindData] = []
+	for place: String in GATHER_PLACES:
+		out.append_array(forest_finds(place))
+	return out
+
+
+## A spot's group, from its place's own layout (never the client's word): what stands at piece `index`.
+static func forest_group(index: int, place: String = "forest") -> String:
+	if not _layouts.has(place):
+		_layouts[place] = load(String(GATHER_PLACES.get(place, [""])[0])) as PlaceLayout if GATHER_PLACES.has(place) else null
+	var layout: PlaceLayout = _layouts[place]
+	if layout == null or index < 0 or index >= layout.pieces.size():
 		return ""
-	var piece: PlacePiece = _forest_layout.pieces[index]
+	var piece: PlacePiece = layout.pieces[index]
 	return group_of(piece) if piece.kind == PlacePiece.Kind.GATHER else ""
+
+
+## The gathering place of a spot ("forest", "mountain") or "".
+static func gather_place(spot: String) -> String:
+	for place: String in GATHER_PLACES:
+		if spot.begins_with("gather:%s:" % place):
+			return place
+	return ""
 
 
 ## What kind of thing a forest piece is, by its model (polish-03 #16): a tree (the saw), bamboo (the saw), rocks (the
@@ -2473,6 +2500,12 @@ static func forest_group(index: int) -> String:
 ## the insects are (critter: the bug net) or a wild hare (the trap).
 static func group_of(piece: PlacePiece) -> String:
 	var path: String = piece.model.resource_path if piece.model != null else ""
+	if path.contains("ore_vein"):  # (polish-03 #39: the mountain's ore veins, its serows and chestnut trees)
+		return "ore"
+	if path.contains("serow"):
+		return "serow"
+	if path.contains("chestnut"):
+		return "forage"
 	if path.contains("rock"):
 		return "rock"
 	if path.contains("bamboo"):
@@ -2493,10 +2526,11 @@ static func group_of(piece: PlacePiece) -> String:
 ## The find standing at a forest spot now: drawn from its group by rarity shares, the same all through one growth
 ## (seeded by the spot and when it was last gathered), so the view, the rules and a helper all see the same.
 static func forest_find(state: GameState, spot: String) -> ForestFindData:
-	var group: String = forest_group(int(spot.get_slice(":", 2))) if spot.begins_with("gather:forest:") else ""
+	var place: String = gather_place(spot)
+	var group: String = forest_group(int(spot.get_slice(":", 2)), place) if not place.is_empty() else ""
 	var pool: Array[ForestFindData] = []
 	var total: float = 0.0
-	for f: ForestFindData in forest_finds():
+	for f: ForestFindData in (forest_finds(place) if not place.is_empty() else [] as Array[ForestFindData]):
 		if String(f.group) == group:
 			pool.append(f)
 			total += f.weight
@@ -2514,7 +2548,9 @@ static func forest_find(state: GameState, spot: String) -> ForestFindData:
 
 func _gather(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
-	if spot.begins_with("gather:forest:"):
+	if not gather_place(spot).is_empty():  # (the Woods, the Mountain)
+		if gather_place(spot) == "mountain" and game.level < MOUNTAIN_LEVEL:
+			return _no(&"locked")
 		return _gather_forest(spot, r)
 	var material := String(r.payload.get("material", ""))
 	if not spot.begins_with("gather:") or not (GATHER_MATERIALS.has(material) or FOREST_FINDS.has(material)):
@@ -2547,7 +2583,11 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if gather_left(game, spot) > 0:
 		return _no(&"not_ready")
-	if not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
+	if game.items.has(find.tool):  # (polish-03 #39: an animal calmed with food: one of it is given, used up)
+		if game.count(find.tool) < 1:
+			return _no(StringName("needs_food_" + String(find.tool)))
+		game.add_item(find.tool, -1)
+	elif not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
 		return _no(StringName("needs_" + String(find.tool)))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)

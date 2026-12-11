@@ -4427,6 +4427,72 @@ ALL.update({"shovel": shovel3, "basket": basket3, "animal_net": animal_net3, "ha
             "forest_shoots_a": lambda: _world("forest_shoots_a", forest_shoots_a)})
 
 
+# --- polish-03 #39: the Mountain's serow and ore veins (world models) ---------------------------------------------------
+
+def _serow(name, scale=1.0):
+    """A Japanese serow (kamoshika) standing on the rocks: a stocky goat-antelope, shaggy dark grey-brown coat with a pale
+    cream mane and throat, short black horns curving back, big dark eyes, a soft grey muzzle, sturdy legs with neat
+    black hooves, a short tail; calm, looking toward the viewer."""
+    rnd = _plant_start(439)
+    coat = rgb(88, 80, 74)
+    pale = rgb(214, 204, 186)
+    s_ = scale
+    pat(_tube("Body", [(0, -0.3 * s_, 0.42 * s_), (0, -0.12 * s_, 0.47 * s_), (0, 0.1 * s_, 0.49 * s_), (0, 0.28 * s_, 0.53 * s_)],
+              [0.15 * s_, 0.2 * s_, 0.21 * s_, 0.17 * s_], coat, ring=32, flat=1.15), "fibre")
+    pat(_tube("Neck", [(0, 0.26 * s_, 0.56 * s_), (0, 0.34 * s_, 0.64 * s_), (0, 0.4 * s_, 0.72 * s_)], [0.13 * s_, 0.11 * s_, 0.08 * s_], coat,
+              ring=24, flat=1.05), "fibre")
+    pat(ball("Throat", 0.07 * s_, (0, 0.38 * s_, 0.6 * s_), pale, sc=(0.9, 0.8, 1.2)), "fibre")
+    for i in range(10):  # (shaggy tufts along the back and flanks)
+        a = rnd.uniform(-1.2, 1.2)
+        pat(ball(f"Shag{i}", 0.06 * s_, (math.sin(a) * 0.17 * s_, rnd.uniform(-0.25, 0.25) * s_, (0.5 + math.cos(a) * 0.14) * s_), coat,
+                 sc=(1.0, 1.4, 0.7), bump=0.2, seed=i), "fibre")
+    for sx in (-1, 1):
+        for sy, h in ((-0.2, 0.34), (0.2, 0.36)):
+            pat(_tube(f"Leg{sx}{sy}", [(sx * 0.1 * s_, sy * s_, h * s_), (sx * 0.1 * s_, sy * s_, 0.2 * s_), (sx * 0.095 * s_, (sy + 0.01) * s_, 0.04 * s_)],
+                      [0.075 * s_, 0.05 * s_, 0.038 * s_], coat, ring=14), "fibre")
+            ball(f"Hoof{sx}{sy}", 0.03 * s_, (sx * 0.08 * s_, (sy + 0.015) * s_, 0.02 * s_), rgb(30, 26, 24), sc=(1, 1.2, 0.7))
+    head = Vector((0, 0.42 * s_, 0.74 * s_))
+    pat(_tube("Head", [tuple(head), tuple(head + Vector((0, 0.1 * s_, -0.05 * s_))), tuple(head + Vector((0, 0.17 * s_, -0.1 * s_)))],
+              [0.075 * s_, 0.06 * s_, 0.045 * s_], coat, ring=20, flat=0.95), "fibre")
+    pat(ball("Muzzle", 0.042 * s_, tuple(head + Vector((0, 0.18 * s_, -0.11 * s_))), rgb(150, 144, 138), sc=(1, 1.1, 0.9)), "speckle")
+    ball("Nose", 0.016 * s_, tuple(head + Vector((0, 0.215 * s_, -0.1 * s_))), rgb(40, 34, 32))
+    for sx in (-1, 1):
+        ball(f"Eye{sx}", 0.016 * s_, tuple(head + Vector((sx * 0.055 * s_, 0.06 * s_, 0.01 * s_))), rgb(24, 18, 14))
+        ball(f"Glint{sx}", 0.005 * s_, tuple(head + Vector((sx * 0.062 * s_, 0.07 * s_, 0.022 * s_))), rgb(250, 250, 250))
+        base = head + Vector((sx * 0.035 * s_, 0.0, 0.06 * s_))
+        _tube(f"Horn{sx}", [tuple(base), tuple(base + Vector((sx * 0.01 * s_, -0.04 * s_, 0.08 * s_))), tuple(base + Vector((sx * 0.015 * s_, -0.1 * s_, 0.1 * s_)))],
+              [0.014 * s_, 0.01 * s_, 0.003 * s_], rgb(26, 22, 20), ring=10)
+        pat(_tube(f"Ear{sx}", [tuple(head + Vector((sx * 0.06 * s_, -0.02 * s_, 0.04 * s_))), tuple(head + Vector((sx * 0.13 * s_, -0.05 * s_, 0.07 * s_)))],
+                  [0.025 * s_, 0.008 * s_], coat, ring=10, flat=0.45), "fibre")
+    ball("Tail", 0.03 * s_, (0, -0.4 * s_, 0.46 * s_), coat, bump=0.05)
+    for i in range(9):  # (rocks under its feet)
+        pat(ball(f"Rock{i}", rnd.uniform(0.06, 0.12) * s_, (rnd.uniform(-0.3, 0.3) * s_, rnd.uniform(-0.35, 0.35) * s_, 0.01), rgb(130, 126, 118),
+                 sc=(1.3, 1.1, 0.45), bump=0.2, seed=i), "speckle")
+    _plant_finish(name)
+
+
+def mountain_ore_vein_a():
+    """An ore vein in a mountain outcrop: grey granite boulders split open, rusty red-brown iron streaks running through
+    them with dark glinting flecks, pale clay in the cracks, moss on the shaded side and a few stones at its foot."""
+    rnd = _plant_start(445)
+    for i, (x, y, r, h) in enumerate(((0, 0, 0.55, 0.5), (0.5, 0.2, 0.38, 0.36), (-0.45, 0.25, 0.34, 0.3), (0.15, -0.45, 0.3, 0.22))):
+        pat(ball(f"Rock{i}", r, (x, y, h * 0.55), rgb(134, 130, 124), sc=(1.0, 0.9, h / r), bump=0.18, seed=i), "speckle")
+    for i in range(7):
+        a = rnd.uniform(0, math.tau)
+        pat(ball(f"Vein{i}", 0.08, (math.cos(a) * 0.35, math.sin(a) * 0.3, rnd.uniform(0.2, 0.5)), rgb(150, 74, 44),
+                 sc=(2.2, 0.35, 0.45), bump=0.1, seed=10 + i), "metal", rust=True)
+    for i in range(10):
+        ball(f"Fleck{i}", 0.022, (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.3, 0.3), rnd.uniform(0.3, 0.6)), rgb(60, 60, 70))
+    for i in range(5):
+        pat(ball(f"Clay{i}", 0.08, (rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), 0.04), rgb(196, 160, 120), sc=(1.4, 1.0, 0.35)), "speckle")
+        pat(ball(f"Moss{i}", 0.1, (rnd.uniform(-0.4, 0.0), rnd.uniform(0.2, 0.5), rnd.uniform(0.25, 0.45)), rgb(96, 120, 60), sc=(1.4, 1.0, 0.3)), "mottle")
+    _plant_finish("mountain_ore_vein_a")
+
+
+ALL.update({"serow_a": lambda: _world("serow_a", lambda: _serow("serow_a", 1.3)),
+            "mountain_ore_vein_a": lambda: _world("mountain_ore_vein_a", mountain_ore_vein_a)})
+
+
 # --- polish-03 #17, #19–20: the new goods, each from its own real parts ------------------------------------------------
 
 def _jar(name, fill, lid, label, seed, fill_pat="mottle", spoon=False):

@@ -276,6 +276,9 @@ msgstr "Подарок от %s: снежный фонарь (на складе).
 msgid "A goat"
 msgstr "Коза"
 
+msgid "A green island across the sea. Not open yet: later."
+msgstr "Зелёный остров за морем. Пока закрыт: позже."
+
 msgid "A happy customer"
 msgstr "Довольный покупатель"
 
@@ -362,6 +365,9 @@ msgstr "Здесь не удалось посадить саженец."
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Саженец: сажайте где угодно на лугу; он плодоносит снова и снова."
+
+msgid "A serow calms down with goat feed: the feed mill makes it."
+msgstr "Серау успокаивается козьим кормом: его делает кормовая мельница."
 
 msgid "A sheep"
 msgstr "Овца"
@@ -1064,6 +1070,9 @@ msgstr "Глина"
 
 msgid "Clay bank"
 msgstr "Глиняный берег"
+
+msgid "Clay seam"
+msgstr "Глиняный пласт"
 
 msgid "Clear"
 msgstr "Ясно"
@@ -2484,6 +2493,9 @@ msgstr "Исида"
 msgid "Ishida keeps the town's land: tap a plot on the map.\nRent land by the day to build on it now, or buy it to keep it. Rent is paid at the end of each day."
 msgstr "Исида ведает землёй города: нажмите на участок на карте.\nАрендуйте землю посуточно, чтобы строить сразу, или купите её навсегда. Аренда платится в конце каждого дня."
 
+msgid "Island"
+msgstr "Остров"
+
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
@@ -2775,6 +2787,9 @@ msgstr "Поздней ночью, если есть скамейки"
 msgid "Late night, cats' favourite spots"
 msgstr "Поздней ночью, любимые места кошек"
 
+msgid "Later"
+msgstr "Позже"
+
 msgid "Learn"
 msgstr "Изучить"
 
@@ -3063,8 +3078,20 @@ msgstr "Замшелый камень"
 msgid "Mossy rocks"
 msgstr "Замшелые камни"
 
+msgid "Mountain"
+msgstr "Гора"
+
+msgid "Mountain herbs"
+msgstr "Горные травы"
+
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
+
+msgid "Mountain mulberries"
+msgstr "Горная шелковица"
+
+msgid "Mountain rocks"
+msgstr "Горные камни"
 
 msgid "Move"
 msgstr "Передвинуть"
@@ -3536,6 +3563,9 @@ msgstr "Открывается на"
 
 msgid "Opens at %d hearts"
 msgstr "Откроется при %d сердечках"
+
+msgid "Opens at Town level %d"
+msgstr "Откроется на уровне города %d"
 
 msgid "Opens later"
 msgstr "Откроется позже"
@@ -4047,6 +4077,9 @@ msgstr "Придорожное святилище"
 msgid "Rocks"
 msgstr "Камни"
 
+msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
+msgstr "Камни, руда, горные травы, каштаны и пугливые серау: предгорья, первый ярус горы."
+
 msgid "Rokurō"
 msgstr "Рокуро"
 
@@ -4205,6 +4238,9 @@ msgstr "Продаётся в лавке заморских товаров."
 
 msgid "Senbei"
 msgstr "Сэнбэй"
+
+msgid "Serow"
+msgstr "Серау"
 
 msgid "Serve the next"
 msgstr "Обслужить следующего"
@@ -4959,6 +4995,9 @@ msgstr "С тех пор как прекратился праздник фона
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
 
+msgid "The town on the water: stalls, stores and customers by day and night."
+msgstr "Городок у воды: лавки, магазины и покупатели днём и ночью."
+
 msgid "The trader ship"
 msgstr "Торговый корабль"
 
@@ -5138,6 +5177,9 @@ msgstr "Городской дом"
 
 msgid "Trade?"
 msgstr "Обменять?"
+
+msgid "Travel"
+msgstr "В путь"
 
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
@@ -5406,6 +5448,9 @@ msgstr "Белое знамя"
 msgid "White strawberries"
 msgstr "Белая клубника"
 
+msgid "Wild chestnuts"
+msgstr "Дикие каштаны"
+
 msgid "Wild hare"
 msgstr "Дикий заяц"
 
@@ -5442,6 +5487,9 @@ msgstr "Дерево"
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
 msgstr "Дерево, камень, бамбук, травы и грибы вырастают снова через какое-то время после сбора.\nДля жуков на старых деревьях нужен сачок из лавки Ивао."
 
+msgid "Wood, stone, herbs and little creatures, gathered with tools."
+msgstr "Дерево, камень, травы и мелкие зверьки, собранные инструментами."
+
 msgid "Wooden bath"
 msgstr "Деревянная ванна"
 
@@ -5450,6 +5498,9 @@ msgstr "Деревянная скамья"
 
 msgid "Wooden fence"
 msgstr "Деревянный забор"
+
+msgid "Woods"
+msgstr "Лес"
 
 msgid "Woodsman"
 msgstr "Лесовик"
@@ -5465,6 +5516,9 @@ msgstr "Уровни мастерских (предпросмотр)"
 
 msgid "Workshops"
 msgstr "Мастерские"
+
+msgid "World map"
+msgstr "Карта мира"
 
 msgid "Would like: %s"
 msgstr "Хотел бы: %s"
@@ -5492,6 +5546,9 @@ msgstr "Ёси решил, кем хочет стать: торговцем, к�
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
+
+msgid "You are here"
+msgstr "Вы здесь"
 
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Это куплено в магазине во время стройки. Оплатите, чтобы оставить; без оплаты поставленное исчезнет, остальные изменения останутся."
@@ -5531,6 +5588,9 @@ msgstr "Ваше поле"
 
 msgid "Your fields"
 msgstr "Ваши поля"
+
+msgid "Your fields, animals, orchard and workshops, and the farmhouse."
+msgstr "Ваши поля, животные, сад, мастерские и дом."
 
 msgid "Your grandmother made the best mochi in town. You have her hands."
 msgstr "Ваша бабушка делала лучшие моти в городе. У вас её руки."

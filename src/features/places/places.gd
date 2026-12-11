@@ -9,6 +9,7 @@ extends Node
 const FARM: String = "res://src/features/farm/farm_base.tscn"
 const MARKET: String = "res://src/features/market/market_base.tscn"
 const FOREST: String = "res://src/features/forest/forest_base.tscn"  # (polish-01 item 26)
+const MOUNTAIN: String = "res://src/features/mountain/mountain_base.tscn"  # (polish-03 #39)
 
 var places: Dictionary = {}
 var current: StringName = &""
@@ -65,6 +66,7 @@ func _ready() -> void:
 	places[&"farm"] = (load(FARM) as PackedScene).instantiate()
 	places[&"market"] = (load(MARKET) as PackedScene).instantiate()
 	places[&"forest"] = (load(FOREST) as PackedScene).instantiate()
+	places[&"mountain"] = (load(MOUNTAIN) as PackedScene).instantiate()
 	for p: Node in places.values():
 		(p as PlaceBase).game = game
 	hud = GameHud.new()
@@ -106,6 +108,7 @@ func _ready() -> void:
 	(places[&"market"] as MarketBase).play = play
 	switch_ui = PlaceSwitch.new()
 	switch_ui.switch_requested.connect(switch_to)
+	switch_ui.map_requested.connect(open_world_map)
 	add_child(switch_ui)
 	curtain = NorenCurtain.new()
 	add_child(curtain)
@@ -290,8 +293,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"market")
 		KEY_F3:
 			switch_to(&"forest")
+		KEY_M:  # (polish-03 #38: the World Map)
+			open_world_map()
 		KEY_ESCAPE:
 			_open_menu()
+
+
+## Polish-03 #38: the World Map (Hibi Town's flow): a place chosen and Travel pressed switches to it.
+var world_map: WorldMap
+
+
+func open_world_map() -> void:
+	if title != null or (world_map != null and is_instance_valid(world_map)):
+		return
+	hud.close_popups()
+	world_map = WorldMap.new()
+	world_map.current = current
+	world_map.town_level = game.level
+	world_map.travel_requested.connect(func(place: StringName) -> void:
+		if WorldMap.is_open_place(place, game.level) and places.has(place):
+			switch_to(place))
+	add_child(world_map)
 
 
 ## Esc in play (nothing else took it): the game menu.

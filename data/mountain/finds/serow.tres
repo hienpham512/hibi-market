@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"serow"
+display_name = "Serow"
+group = &"serow"
+tool = &"goat_feed"
+item = &"wool"
+amount = Vector2i(1, 2)
+tier = 2
+respawn_seconds = 1800
+weight = 50.0
