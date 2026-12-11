@@ -791,7 +791,7 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 	if _hover_material == null:
 		_hover_material = ShaderMaterial.new()
 		_hover_material.shader = HOVER_GLOW  # (D214: only a little brighter, colours and shadows kept; no outline)
-	var rest: Material = LOCKED_GREY if bool(node.get_meta(&"locked", false)) else null  # (a plot not bought stays grey)
+	var rest: Material = null
 	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
 		if _glows(m as MeshInstance3D, node):
 			(m as MeshInstance3D).material_overlay = _hover_material if on else rest
@@ -1857,18 +1857,15 @@ func _refresh_land(p: PlaceBase) -> void:
 	_land_boards(p)
 
 
-## A plot or paddy not bought yet: faded and greyed (see-through), like a disabled button; bought: as it is.
+## A plot or paddy not bought yet: barely visible, see-through, like a disabled button; bought: as it is.
 func _fade_locked(node: Node3D, locked: bool) -> void:
 	if node.has_meta(&"locked") and bool(node.get_meta(&"locked")) == locked:
 		return
 	node.set_meta(&"locked", locked)
 	for c: Node in node.find_children("*", "GeometryInstance3D", true, false):
 		var g := c as GeometryInstance3D
-		g.transparency = 0.6 if locked else 0.0
-		g.material_overlay = LOCKED_GREY if locked else null
-
-
-const LOCKED_GREY: StandardMaterial3D = preload("res://src/world/toon/locked_grey.tres")
+		g.transparency = 0.84 if locked else 0.0  # (11 Dec: "barely visible and transparent", no grey layer)
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if locked else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _paddies_open() -> int:
@@ -4128,7 +4125,7 @@ func _plant_ring(p: PlaceBase, point: Vector3) -> void:
 		if ok and key.begins_with("tree:"):
 			var at: Vector3 = MarketRules.free_tree_position(key)
 			ok = Vector2(at.x - point.x, at.z - point.z).length() >= MarketRules.FREE_TREE_SPACING
-	(_ring.material_override as StandardMaterial3D).albedo_color = Color(0.55, 0.95, 0.5, 0.42) if ok else Color(1.0, 0.4, 0.35, 0.42)
+	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if ok else Footprint.BAD
 	_ring.global_position = point + Vector3(0, 0.05, 0)
 
 

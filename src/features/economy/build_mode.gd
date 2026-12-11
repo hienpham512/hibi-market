@@ -135,26 +135,17 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 
 
 func _show_ring(p: PlaceBase, at: Vector3) -> void:
-	if _ring == null or not is_instance_valid(_ring):
-		_ring = MeshInstance3D.new()
-		var torus := TorusMesh.new()
-		torus.inner_radius = 0.75
-		torus.outer_radius = 0.9
-		_ring.mesh = torus
-		var m := StandardMaterial3D.new()
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		_ring.material_override = m
-		_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _ring == null or not is_instance_valid(_ring):  # (11 Dec: the market's footprint look: a soft patch, see Footprint)
+		_ring = Footprint.patch()
 	if _ring.get_parent() != p:
 		if _ring.get_parent() != null:
 			_ring.get_parent().remove_child(_ring)
 		p.add_child(_ring)
 	var big: bool = held.type == "building" or (held.type == "new" and String(held.entry.kind) == "stall")
-	_ring.scale = Vector3.ONE * (2.6 if big else 1.0)
+	_ring.scale = Vector3.ONE * (4.6 if big else 1.8)
 	_ring.position = at + Vector3(0, 0.05, 0)
 	_ring.visible = true
-	(_ring.material_override as StandardMaterial3D).albedo_color = Color(0.5, 1.0, 0.6, 0.8) if _valid else Color(1.0, 0.4, 0.35, 0.8)
+	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if _valid else Footprint.BAD
 
 
 func _put_down(p: PlaceBase) -> void:

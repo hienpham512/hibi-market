@@ -743,9 +743,9 @@ func _draw_cells(cells: Array[Vector2i], ok: bool, front: Array) -> void:
 	var m: MarketBase = market()
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for c: Vector2i in cells:
-		_quad(mesh, m, c, Color(0.4, 1.0, 0.5, 0.45) if ok else Color(1.0, 0.3, 0.25, 0.5), 0.12)
+		_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12)
 	for c: Variant in front:
-		_quad(mesh, m, c, Color(1.0, 0.82, 0.4, 0.4), 0.3)
+		_quad(mesh, m, c, Footprint.FRONT, 0.3)
 	mesh.surface_end()
 	_ghost_cells.mesh = mesh
 	_ghost_cells.material_override = _vertex_material()
@@ -980,14 +980,14 @@ func _update_group_ghost() -> void:
 		var a: Vector2i = _copy_from if _copy_from.x >= 0 else here
 		for y: int in range(mini(a.y, here.y), maxi(a.y, here.y) + 1):
 			for x: int in range(mini(a.x, here.x), maxi(a.x, here.x) + 1):
-				_quad(mesh, m, Vector2i(x, y), Color(1.0, 0.85, 0.45, 0.32), 0.1)
+				_quad(mesh, m, Vector2i(x, y), Footprint.PICK, 0.1)
 	else:
 		for e: Dictionary in clipboard:
 			var d: BuildPieceData = MarketGrid.piece_data(StringName(e.id))
 			var at: Vector2i = here + Vector2i(int(e.dx), int(e.dz))
 			var ok: bool = m.world.grid.check(d, at, int(e.turn)) in [&"", &"no_path"]
 			for c: Vector2i in d.footprint(at, int(e.turn)):
-				_quad(mesh, m, c, Color(0.4, 1.0, 0.5, 0.45) if ok else Color(1.0, 0.3, 0.25, 0.5), 0.12)
+				_quad(mesh, m, c, Footprint.OK if ok else Footprint.BAD, 0.12)
 	mesh.surface_end()
 	_ghost_cells.mesh = mesh
 	_ghost_cells.material_override = _vertex_material()

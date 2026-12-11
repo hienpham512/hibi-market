@@ -3758,7 +3758,10 @@ The owner (11 Dec, with a picture of the farm tool bar: "this needs to be remove
   1.34 m on the 1.42 m grid (less space between); no plank frame, posts, ridges, stones or weeds.
 - **No bamboo fence round the field:** its pieces stay in the layout (so saved fields keep their indices) but are not
   built (`PlaceBase._left_out`).
-- **Plots and paddies not bought yet** look disabled: faded and greyed (no overgrowth on them).
-- **Hover** is brighter (twice the lift, a faint warm add); a faded plot stays grey after the hover leaves.
+- **Plots and paddies not bought yet** are barely visible: see-through (84%), no grey layer, no shadow, no overgrowth
+  (the owner rejected a grey look the same day).
+- **Hover** is brighter (twice the lift, a faint warm add).
+- **Footprints** (`Footprint`): the farm and the market build modes share one look, soft see-through patches (green
+  fits, red not, pale gold for the path cells in front); the farm's solid ring became a soft rounded patch.
 - **Sale boards** (the farm's 売地 boards, the market's land boards) are hovered and clicked by the board's own model,
   not the ground round it.
