@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 		_next_in = rng.randf_range(SPAWN_EVERY.x, SPAWN_EVERY.y) * 3.0 / (1.0 + pull() / 6.0) / _crowd()  # (v5: a bigger town draws more, more often)
 		if walking.size() < max_visitors() and not market.layout.buildings.is_empty() and market.layout.walk_points.size() > 1:
 			var profile: CustomerProfile = pick_profile(market.is_night())
-			if profile != null:
+			if profile != null and not market.busy_ids.has(profile.character.id):  # (not one already at work: D293)
 				spawn(profile)
 	for c: MarketCharacter in walking.keys():
 		if not is_instance_valid(c):

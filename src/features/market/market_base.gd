@@ -18,6 +18,8 @@ var _atmos_check: float = 0.0
 var town_folk: TownFolk
 ## Who is in the town now (character id -> their node), shared by the shop visitors and the crowd: each once.
 var present_ids: Dictionary = {}
+## Cast members at work somewhere in the market (the fishermen, D293): they don't also come as customers or stroll.
+var busy_ids: Dictionary = {}
 var menu: PlaceMenu
 
 

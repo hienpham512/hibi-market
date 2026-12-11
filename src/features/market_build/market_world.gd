@@ -167,6 +167,8 @@ func _spawn(p: Dictionary) -> void:
 		market.decks_changed()  # (D211)
 		market.glow_points[model] = ToonMaterials.apply(model)  # (where the lantern light pool goes: RichLight)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
+		if surface in ["deck", "rail", "rim", "water"] and not (market.glow_points[model] as Array).is_empty():
+			_add_reflection(model, center)  # (polish-01 item 39: its light on the water at night)
 		if d.bridge:
 			market.bank_bridge(model)  # (D218: its ends meet the land)
 	nodes[uid] = model
@@ -223,6 +225,64 @@ func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) ->
 ## its footprint crosses (the owner, 9 Dec: "why do the bridges not cross the river?").
 static func model_yaw(d: BuildPieceData, turn: int) -> float:
 	return [0.0, -90.0, 180.0, 90.0][turn % 4] + (90.0 if d.bridge else 0.0)
+
+
+# --- polish-01 item 39: a lantern over the water paints its light on it ----------------------------------------------
+
+const REFLECTION_SHADER: Shader = preload("res://src/world/water/lantern_reflection.gdshader")
+var _reflections: Array[MeshInstance3D] = []
+var _reflect_wait: float = 0.0
+
+
+## A warm streak on the water under a lantern on a deck, a rail, a pond's rim or the water (the look-dev river's cards),
+## only where there is water below. It belongs to the lantern (goes when it goes).
+func _add_reflection(model: Node3D, center: Vector3) -> void:
+	if market.terrain == null or market.terrain.height(center.x, center.z) > LookDev.WATER_LEVEL - 0.05:
+		return  # (land below: a pond's own water is part of its model, not lit this way)
+	var card := MeshInstance3D.new()
+	card.name = "WaterLight"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.0, 3.6)
+	card.mesh = plane
+	var material := ShaderMaterial.new()
+	material.shader = REFLECTION_SHADER
+	material.set_shader_parameter(&"strength", 2.0)
+	card.material_override = material
+	card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	card.top_level = true  # (on the water, upright whatever the lantern's turn)
+	model.add_child(card)
+	card.global_position = Vector3(center.x, LookDev.WATER_LEVEL + 0.02, center.z)
+	_reflections.append(card)
+	_aim_reflection(card)
+
+
+## The streak runs from under the lantern toward the camera (where a real reflection would show).
+func _aim_reflection(card: MeshInstance3D) -> void:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null:
+		return
+	var to_cam := Vector2(cam.global_position.x - card.global_position.x, cam.global_position.z - card.global_position.z)
+	if to_cam.length() < 0.01:
+		return
+	to_cam = to_cam.normalized()
+	var base: Vector3 = card.get_meta(&"base", card.global_position)
+	card.set_meta(&"base", base)
+	card.global_rotation = Vector3(0, atan2(to_cam.x, to_cam.y), 0)
+	card.global_position = base + Vector3(to_cam.x, 0, to_cam.y) * 1.8  # (it starts under the lantern)
+	(card.material_override as ShaderMaterial).set_shader_parameter(&"toward_viewer", to_cam)
+
+
+func _process(delta: float) -> void:
+	_reflect_wait -= delta
+	if _reflect_wait > 0.0 or _reflections.is_empty():
+		return
+	_reflect_wait = 0.25  # (the camera turns slowly: four times a second is enough)
+	for i: int in range(_reflections.size() - 1, -1, -1):
+		var card: MeshInstance3D = _reflections[i]
+		if not is_instance_valid(card):
+			_reflections.remove_at(i)
+			continue
+		_aim_reflection(card)
 
 
 func _despawn(uid: String) -> void:

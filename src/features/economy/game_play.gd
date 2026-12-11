@@ -4748,9 +4748,25 @@ func _gather(p: PlaceBase, index: int) -> void:
 		return
 	var item: ItemData = game.items.get(StringName(material)) as ItemData
 	_sound(&"pop")
+	_shake(p.piece_nodes[index])  # (the spot rustles as it gives: after the rule said yes)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
 	p.float_pop(at, material, "+%d" % int(r.data.count))
 	_fly_from(p, at, material, "storehouse", int(r.data.count))
+
+
+## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
+func _shake(node: Node3D) -> void:
+	if node == null or not is_instance_valid(node) or UiMotion.is_reduced():
+		return
+	var rest_rot: Vector3 = node.rotation
+	var rest_scale: Vector3 = node.scale
+	var t := node.create_tween()
+	for k: int in 4:
+		t.tween_property(node, ^"rotation:z", rest_rot.z + (0.09 if k % 2 == 0 else -0.09) * (1.0 - k * 0.2), 0.06)
+	t.tween_property(node, ^"rotation:z", rest_rot.z, 0.06)
+	var sq := node.create_tween()
+	sq.tween_property(node, ^"scale", rest_scale * Vector3(1.08, 0.9, 1.08), 0.08)
+	sq.tween_property(node, ^"scale", rest_scale, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## An orchard plot's bubble: saplings owned to plant (and Buy saplings), a growing tree's time, Pick when it bears.
@@ -6050,6 +6066,43 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"water_light", "water_light_off":  # (item 39: lanterns on a bridge paint their light on the water at night)
+			for gid: String in ["night"]:
+				game.guides_seen.append(gid)
+			places.switch_to(&"market")
+			game.coins = 5000
+			game.level = 20
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				var grid: MarketGrid = game.rules.market_grid()
+				var lamp: BuildPieceData = MarketGrid.piece_data(&"decor_lantern_post")
+				var placed: int = 0
+				var focus := Vector3.ZERO
+				for uid: Variant in grid.pieces:
+					var bp: Dictionary = grid.pieces[uid]
+					if not (bp.data as BuildPieceData).bridge:
+						continue
+					for c: Vector2i in (bp.data as BuildPieceData).footprint(bp.at, bp.turn):
+						if placed >= 2 or grid.kind(c) not in ["shallow", "deep"]:
+							continue
+						var r: BackendResult = await ask(&"place_piece", {"id": "decor_lantern_post", "x": c.x, "z": c.y, "turn": 0, "confirmed": true})
+						if r.accepted:
+							placed += 1
+							var cc: Vector2 = grid.center(c)
+							focus = Vector3(cc.x, 0, cc.y)
+					if placed >= 2:
+						break
+				m.world.sync()
+				print("SHOT water_light lanterns ", placed, " streaks ", m.world._reflections.size())
+				if not m.world._reflections.is_empty():
+					focus = m.world._reflections[0].get_meta(&"base", m.world._reflections[0].global_position)
+				if name == "water_light_off":
+					for card: MeshInstance3D in m.world._reflections:
+						card.visible = false
+				if m.has_method("set_hour"):
+					m.set_hour(21.5)
+				m.camera.target_position = Vector3(focus.x, 0, focus.z)
+				m.camera.target_zoom = 0.08)
 		"sits_on":
 			places.switch_to(&"market")
 			game.coins = 5000
@@ -6956,6 +7009,8 @@ func _show_fishers(market: MarketBase) -> void:
 		c.name = id
 		var cast := load(String(FISHER_CAST.get(id, ""))) as PackedScene if FISHER_CAST.has(id) else null
 		c.model_scene = cast if cast != null else scene
+		if cast != null:  # (at work by the water: not also a customer, D293)
+			market.busy_ids[StringName(String(FISHER_CAST[id]).get_file().get_basename().trim_prefix("char_customer_"))] = true
 		c.lighting = market.lighting
 		c.pause_seconds = 0.0
 		c.shown = MarketCharacter.Shown.DAY

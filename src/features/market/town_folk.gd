@@ -96,7 +96,7 @@ func _top_up() -> void:
 		var for_night: bool = bool(_loading[id])
 		_loading.erase(id)
 		var data := ResourceLoader.load_threaded_get(path) as CastCharacterData if status == ResourceLoader.THREAD_LOAD_LOADED else null
-		if data != null and for_night == night and not market.present_ids.has(id):
+		if data != null and for_night == night and not market.present_ids.has(id) and not market.busy_ids.has(id):
 			_spawn(id, night, data)
 			return
 	var wanted: int = NIGHT_COUNT if night else DAY_COUNT
@@ -107,7 +107,7 @@ func _top_up() -> void:
 	if out >= wanted:
 		return
 	var pool: Array[StringName] = (_night_ids if night else _day_ids).filter(func(id: StringName) -> bool:
-		return not market.present_ids.has(id) and not _loading.has(id))
+		return not market.present_ids.has(id) and not market.busy_ids.has(id) and not _loading.has(id))
 	if pool.is_empty():
 		return
 	var pick: StringName = pool[rng.randi() % pool.size()]

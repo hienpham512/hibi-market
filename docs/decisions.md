@@ -4156,3 +4156,13 @@ goes under them.
 - Old saves: pieces without `q` keep their whole cell until they are moved.
 - Tests: four in a cell and no fifth, picked by quarter, no path under them, a stored one frees its quarter, a stall
   can't stand on a pot, old pieces keep their cell. Picture `quarters`.
+
+## D298 — Small follow-ups: Tetsu not twice, gathering rustles, lantern light on the water (11 Dec 2026)
+- D293's gap: the market keeps `busy_ids` (cast members at work: the fishermen); they don't also come as customers or
+  stroll in town, so Tetsu and Sota are only seen fishing.
+- The Forest: a gathered spot rustles (a short wobble and squash) after the rule says yes; nothing with Reduce motion.
+- Item 39's left-over: a lantern on a deck, a rail, a rim or the water gets the look-dev's painted light streak
+  (`lantern_reflection.gdshader`) on the water below, turned toward the camera four times a second, only over real
+  water (a koi pond's water is its model's: not lit this way). Honest result: on a bridge the deck hides most of it and
+  the water already shows the bridge's warm light, so it reads only faintly (pictures `water_light` / `water_light_off`).
+  Still not done: "path" as a surface (a decoration on a path would cut the walking network).
