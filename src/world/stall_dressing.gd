@@ -48,7 +48,7 @@ func _ready() -> void:
 	_icon.shaded = false
 	_icon.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_icon)
-	market.glow_points[self] = ToonMaterials.apply(self)  # (the lantern light pool: RichLight)
+	market.set_glows(self, ToonMaterials.apply(self))  # (the lantern light pool: RichLight)
 
 
 func _process(delta: float) -> void:

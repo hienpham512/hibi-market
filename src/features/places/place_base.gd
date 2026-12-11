@@ -26,7 +26,18 @@ var _grass_index: Dictionary = {}  # MultiMesh -> {Vector2i cell: PackedInt32Arr
 var weather: Weather
 var ambient: AmbientLife
 ## Glowing parts of the placed models (node -> world points): where RichLight's lantern lights go.
-var glow_points: Dictionary = {}
+var glow_points: Dictionary = {}  # node -> its glowing parts, in the node's OWN space (polish-02 #5: they move with it)
+
+
+## Polish-02 #5: keeps a node's glowing parts (world points from ToonMaterials.apply) in its own space, so the light
+## pool and the ground glow follow it when it is moved.
+func set_glows(node: Node3D, world_points: Array[Vector3]) -> Array[Vector3]:
+	var inv: Transform3D = node.global_transform.affine_inverse()
+	var local: Array[Vector3] = []
+	for p: Vector3 in world_points:
+		local.append(inv * p)
+	glow_points[node] = local
+	return world_points
 var rich_light: RichLight
 
 
@@ -69,6 +80,7 @@ func _ready() -> void:
 			kinds.append(layout.street_kinds[i] if i < layout.street_kinds.size() else 0)
 		ground_material.set_shader_parameter(&"street_kinds", kinds)
 		ground_material.set_shader_parameter(&"plaza_kind", layout.plaza_kind)
+	_attach_lamps()
 	if terrain != null:  # (a big world: clear near, misty mountains far away; the camera over the hills)
 		camera.ground_height = terrain.height
 		var env: Environment = world_environment.environment
@@ -78,6 +90,29 @@ func _ready() -> void:
 		env.fog_depth_curve = 1.3
 		lighting.depth_fog = true
 		lighting.apply_now()
+
+
+## Polish-02 #5 (the owner: "when a lantern is moved, its light and glow must move with it; lights must be children of
+## the object"): each lamp the place made at a glowing part becomes a child of the piece or building it lights.
+func _attach_lamps() -> void:
+	if lighting == null:
+		return
+	for light: OmniLight3D in lighting.lantern_lights():
+		if not is_instance_valid(light):
+			continue
+		var best: Node3D = null
+		var best_d: float = 1.4
+		for node: Variant in glow_points:
+			if not is_instance_valid(node):
+				continue
+			var n3 := node as Node3D
+			for lp: Vector3 in glow_points[node]:
+				var d: float = (n3.global_transform * lp).distance_to(light.global_position)
+				if d < best_d:
+					best_d = d
+					best = n3
+		if best != null:
+			light.reparent(best, true)
 
 
 ## Pieces kept in the layout (their indices stay, so saves keep their fields) but not built: the owner (11 Dec) took
@@ -339,7 +374,7 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	decks_changed()  # (D211: a new bridge or pier to walk on)
 	var glows: Array[Vector3] = ToonMaterials.apply(model)
 	MeshMerge.merge(model)  # (fewer draw calls: D110)
-	glow_points[model] = glows
+	set_glows(model, glows)
 	if scene.resource_path.get_file().contains("bridge"):
 		bank_bridge(model)  # (D218: its ends meet the land)
 	return glows

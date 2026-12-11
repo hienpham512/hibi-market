@@ -19,3 +19,16 @@ func test_the_deck_not_the_rail() -> void:
 	assert_true(absf(float(p._decks[rail_cell]) - 1.0) < 0.01, "under the rail: the deck's height")
 	assert_true(absf(float(p._decks[mid_cell]) - 1.0) < 0.01, "the middle: the deck")
 	p.free()
+
+
+func test_a_lanterns_glow_moves_with_it() -> void:  # (polish-02 #5)
+	var p := PlaceBase.new()  # (not built: only its glow bookkeeping)
+	var lantern := Node3D.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(lantern)
+	lantern.position = Vector3(2, 0, 3)
+	p.set_glows(lantern, [Vector3(2, 1.2, 3)] as Array[Vector3])
+	lantern.position = Vector3(10, 0, -4)  # (moved in build mode)
+	var now: Vector3 = lantern.global_transform * (p.glow_points[lantern] as Array)[0]
+	assert_true(now.distance_to(Vector3(10, 1.2, -4)) < 0.001, "its glow point went with it")
+	lantern.free()
+	p.free()

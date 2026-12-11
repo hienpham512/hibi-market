@@ -50,7 +50,7 @@ func build() -> void:
 		post.global_position = Vector3(s.x, y, s.y)
 		var glows: Array[Vector3] = ToonMaterials.apply(post)
 		MeshMerge.merge(post)
-		market.glow_points[post] = glows
+		market.set_glows(post, glows)
 		lamps.append(post)
 
 

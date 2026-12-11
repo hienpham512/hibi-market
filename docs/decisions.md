@@ -4273,3 +4273,11 @@ where one stands. Now (1) on a deck (`PlaceBase.on_deck`) walkers keep to the mi
 spot is kept and the deck is the one that carries on across its neighbours (a deck runs wide; a rail's top, a post's
 cap are narrow), so a rail is never walked on. (The market has no navmesh: its walkers follow the walking network and
 these heights.) Test: under a rail, the deck's height.
+
+## D309 — Polish-02 #5: a lantern's light and glow move with it (11 Dec 2026)
+The cause: a place kept each object's glowing parts (where the light pool's lamps and the warm ground discs go) as
+world points taken when it was placed, and the farm's lamps made at load stood on their own. Now glow points are kept in
+the object's own space (`PlaceBase.set_glows`) and read through its current transform (RichLight; the ground discs
+re-merge when any lantern moves), and each lamp made at load becomes a child of the piece it lights (`_attach_lamps`:
+it moves and goes with it; the lighting skips lamps that went). Test: a moved lantern's glow point is where it is now.
+FPS: same as before at the same load (13.0 / 13.0 and 12.5 / 12.8 ms, two paired runs).

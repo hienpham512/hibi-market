@@ -165,7 +165,7 @@ func _spawn(p: Dictionary) -> void:
 	else:
 		RealGreenery.swap(model)  # (D202: its flat greenery made real)
 		market.decks_changed()  # (D211)
-		market.glow_points[model] = ToonMaterials.apply(model)  # (where the lantern light pool goes: RichLight)
+		market.set_glows(model, ToonMaterials.apply(model))  # (where the lantern light pool goes: RichLight; #5 its own space)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
 		if surface in ["deck", "rail", "rim", "water"] and not (market.glow_points[model] as Array).is_empty():
 			_add_reflection(model, center)  # (polish-01 item 39: its light on the water at night)

@@ -7118,7 +7118,7 @@ func _show_ship(market: MarketBase, ship: String, ph: Dictionary) -> void:
 		node = scene.instantiate()
 		node.name = "Ship_" + ship
 		market.add_child(node)
-		market.glow_points[node] = ToonMaterials.apply(node)
+		market.set_glows(node, ToonMaterials.apply(node))
 		MeshMerge.merge(node)
 		node.rotation.y = PI / 2.0
 		node.position = (_ship_spots[ship] as Vector3) + Vector3(0, 0, 60)

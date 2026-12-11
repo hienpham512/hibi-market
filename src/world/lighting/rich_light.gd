@@ -143,13 +143,16 @@ func _move_pool() -> void:
 		if not is_instance_valid(node) or not (node as Node3D).is_inside_tree():
 			place.glow_points.erase(node)
 			continue
-		for p: Vector3 in place.glow_points[node]:
+		var xf: Transform3D = (node as Node3D).global_transform  # (polish-02 #5: points in the node's own space)
+		for lp: Vector3 in place.glow_points[node]:
+			var p: Vector3 = xf * lp
 			every.append(p)
 			if Vector2(p.x - at.x, p.z - at.z).length() < reach:
 				near.append(p)
 	near = LookDev.merge_points(near, 1.2)
-	if every.size() != _disc_source:  # (merged again only when the lanterns change: placing, removing, upgrading)
-		_disc_source = every.size()
+	var sig: int = hash(every)  # (#5: merged again when the lanterns change or move)
+	if sig != _disc_source:
+		_disc_source = sig
 		_disc_points = LookDev.merge_points(every, 1.5)
 	_lay_discs(_disc_points, glow)
 	near.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_squared_to(at) < b.distance_squared_to(at))

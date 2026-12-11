@@ -98,6 +98,11 @@ func hour() -> float:
 
 
 ## Adds a lantern light at a glowing part (up to MAX_LANTERN_LIGHTS).
+## Polish-02 #5: the lamps (each made at a glowing part when the place was built).
+func lantern_lights() -> Array[OmniLight3D]:
+	return _lanterns
+
+
 func add_lantern(at: Vector3, colour: Color = Color(1.0, 0.64, 0.36), energy: float = 0.9, range_m: float = 2.6) -> OmniLight3D:
 	if _lanterns.size() >= MAX_LANTERN_LIGHTS:
 		return null
@@ -167,6 +172,9 @@ func apply(look: LightingPreset) -> void:
 	RenderingServer.global_shader_parameter_set(&"shadow_fill", look.shadow_fill)
 	RenderingServer.global_shader_parameter_set(&"sky_horizon_colour", look.sky_horizon)  # the water's grazing colour
 	RenderingServer.global_shader_parameter_set(&"water_tint", look.water_tint)
+	for i: int in range(_lanterns.size() - 1, -1, -1):  # (polish-02 #5: a lamp goes with its lantern when that is stored)
+		if not is_instance_valid(_lanterns[i]):
+			_lanterns.remove_at(i)
 	for light: OmniLight3D in _lanterns:
 		light.light_energy = float(light.get_meta(&"full_energy", 1.0)) * look.lantern_glow * (1.0 + lantern_boost * LANTERN_BOOST_LIGHT) \
 			* (RICH_LANTERN_LIGHT * (1.6 if ToonMaterials.soft_world else 1.0) if rich else 1.0)
