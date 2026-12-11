@@ -1142,13 +1142,23 @@ func _confirm(action: StringName, pv: Dictionary) -> bool:
 	return await card.decided
 
 
+## Polish-02 #44: the reward card opens the moment the claim is accepted: no waiting for another card, an animation or
+## the hold; over anything open (its own layer, above the others). Still only after acceptance (rule 7).
+const REWARD_LAYER: int = 60
+
+
 func _reward_card(got: Array) -> void:
 	var card := TradeCard.new()
 	card.reward = true
 	card.title_text = tr("You received")
 	card.changes = got
 	card.names = _change_name
-	_show_overlay(card, card.decided)
+	add_child(card)
+	card.layer = REWARD_LAYER
+	rewards_shown += 1
+
+
+var rewards_shown: int = 0  # (tests: how many reward cards opened)
 
 
 func _change_name(kind: String, id: String) -> String:

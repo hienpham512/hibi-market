@@ -4230,3 +4230,10 @@ for every time drawing arts" (kept as a standing rule: every art piece, icons to
   carp's barbels at the mouth. Before: one pointed "rocket" for all, the eye floating off the snout, slab fins.
 - **Saw:** a Japanese pull saw: long thin forged blade widening to a square tip, 32 sharp teeth along its edge, a
   polished band, the maker's stamp, a tang into a long rattan-wound handle with a ferrule and an end cap.
+
+## D304 — Polish-02 begins; #44: the reward card opens at once (11 Dec 2026)
+`docs/requests/polish-02.md` (48 items) is built in its priority order; its three readings (#8 parallel jobs limited
+by the factory's slots, #36 a sengoku-bune, #39 hot/cold/wind effects as suggestions) are taken as written until the
+owner says otherwise. #44: a reward card no longer waits in the card queue (another open card, the action's hold, the
+0.2 s pause): it opens the moment the claim is accepted, on its own layer above every other card (`REWARD_LAYER` 60).
+Still only after acceptance (rule 7). Test: with another card open and a hold set, the card is there at once, on top.

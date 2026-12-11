@@ -91,12 +91,29 @@ Hibi Town (`~/Documents/GitHub/work/kayba/hibi-town`) is the read-only reference
    - When the season changes, open orders that became impossible are swapped for new ones (no penalty, small notice).
    - Test: generate orders in every season and check each is doable in that season.
 
+## Added 15:35 — store info and reward modal
+41. **Info button in every market store** too (not only Tama's store; same as polish-01 #38): every item has an Info button that opens its details modal.
+42. **Decoration info is interactive**: the details modal shows a live 3D preview of the decoration that the player can rotate (drag to turn 360°, optional slow auto-turn), plus size/footprint, where it can be placed (polish-01 #39 surfaces), atmosphere and price. One shared preview viewport, freed when the modal closes (no cost when closed).
+43. **Bigger item icons** in stores and storage so items are easy to recognise (roughly 1.5× the current size; keep names readable, grid reflows to fewer columns).
+44. **Reward modal shows right away**: as soon as a reward is accepted by the server/local backend, the reward modal opens at once — no delay, not waiting for another modal, animation or day end. If another modal is open, the reward modal appears on top. (Still only after the action is accepted — architecture rule 7.)
+
+## Added 15:40 — item names under icons
+45. **Every item icon shows the item's name** (in the player's language): orders, ingredients, recipes, rewards, storage, stores, stalls, notifications, tasks, ship import/export, land and pen modals — anywhere an item icon appears.
+   - Name under the icon (or beside it in list rows), short and readable; long names wrap to two lines or shrink slightly, never overflow (check all 10 languages, same rule as polish-01 #42).
+   - Quantity stays on the icon corner (e.g. ×3); currency stays icon-only (polish-01 #41 — names are for items, not currencies).
+   - Do it once in the shared item icon/card widget so every screen gets it; add a test that every item icon instance has a visible name.
+
+## Added 15:44 — changing orders, ship notice, icon numbers
+46. **Change an order**: the player can swap any order (board orders, delivery orders and ship orders) for a new one by paying coins or another currency (e.g. 心付け). Price shown with currency icons (polish-01 #41), confirmation modal, one request → validated result with a request id (architecture rule 6). The new order follows the season and doability rules (#12, #40). Price rises a little with each change in the same day, resets at midnight; set it in `economy.md`.
+47. **Ship order ready notice**: when a ship order can be filled or a ship arrives, show a badge on the Orders button and a ready marker on the order board in the world (same style as the farm ready notice, polish-01 #12).
+48. **Numbers on icons above stalls and NPCs**: the number sits too far from its icon. Make it smaller and tuck it right against the icon (corner badge style), same for stalls and NPCs, in the shared world-icon widget.
+
 ## Priority
-- A. Bugs: 40, 14, 15, 16, 5, 6, 9, 13
-- B. HUD and modals: 17, 18, 19, 20, 22, 23, 24, 21
-- C. Systems: 7, 8, 10, 11, 12, 29, 30, 39
+- A. Bugs: 44, 40, 14, 15, 16, 5, 6, 9, 13
+- B. HUD and modals: 45, 48, 47, 17, 18, 19, 20, 22, 23, 24, 21
+- C. Systems: 46, 7, 8, 10, 11, 12, 29, 30, 39
 - D. Build and ground: 1, 3, 4, 2
-- E. Stores: 26, 27, 28
+- E. Stores: 41, 43, 42, 26, 27, 28
 - F. Land and market: 25
 - G. Forest: 31
 - H. Water and sea: 37, 35, 32, 33, 36, 34
