@@ -715,8 +715,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens; polish-01 item 4: the order board too)
 		if held.is_empty() and p is FarmBase and _decor_id(piece) != "":
 			return p.piece_nodes[int(hit.index)]  # (polish-01 items 4–5: a decoration opens its details)
-		if held.is_empty() and (piece.has_meta(&"land_office") or piece.has_meta(&"service") or piece.has_meta(&"obstacle")):
-			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy, an obstacle to clear)
+		if held.is_empty() and (piece.has_meta(&"land_office") or piece.has_meta(&"service")):
+			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy)
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
 
@@ -1041,9 +1041,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			open_pharmacy()
 		return
-	if hit.type == "piece" and (hit.piece as PlacePiece).has_meta(&"obstacle"):  # (D223: a log, rock or bamboo to clear)
-		open_obstacle(p as MarketBase, String((hit.piece as PlacePiece).get_meta(&"obstacle")), p.piece_nodes[int(hit.index)] as Node3D)
-		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.GATHER:
 		_gather(p, int(hit.index))
 		return
@@ -1104,7 +1101,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush", &"buy_tool"]
+	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"rush"]
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
@@ -1568,55 +1565,6 @@ func _materials_text(mats: Dictionary) -> String:
 		var item: ItemData = game.items.get(StringName(String(id))) as ItemData
 		parts.append("%s %d/%d" % [tr(item.display_name) if item != null else String(id), game.count(StringName(String(id))), int(mats[id])])
 	return " · ".join(parts)
-
-
-## D223: an obstacle on the land (a log, rocks, a bamboo thicket): which tool clears it and what it gives; cleared on
-## the player's own land with the tool in the storehouse.
-func open_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
-	var piece: Dictionary = {}
-	for pc: Variant in game.market_pieces:
-		if String(pc.uid) == uid:
-			piece = pc
-	if piece.is_empty() or node == null:
-		return
-	var spec: Array = Materials.OBSTACLES[String(piece.id)]
-	var tool := String(spec[0])
-	var d: BuildPieceData = MarketGrid.piece_data(StringName(String(piece.id)))
-	var mine: bool = game.land_plots.has(m.world.grid.plot_at(node.global_position)) if m.world != null else false
-	hud.bubble.open(node.global_position + Vector3(0, 2.0, 0), m.camera, func(b: ActionBubble) -> void:
-		b.header(tool, tr(d.display_name) if d != null else "")
-		var gains: Array = []
-		for g: Array in spec[1]:
-			gains.append([String(g[0]), "×%d" % int(g[1])])
-		b.amounts(gains)
-		if not mine:
-			b.action("land", tr("Rent this land first."), func() -> void: pass, false)
-			return
-		var have: int = game.count(StringName(tool))
-		var tool_item: ItemData = game.items.get(StringName(tool)) as ItemData
-		if int(game.farm_items.get("cleaning_tool", 0)) > 0:  # (polish-01 item 28: the kept cleaning tool clears it)
-			b.action("cleaning_tool", tr("Clear it") + " · " + tr("Cleaning tool"), func() -> void:
-				hud.bubble.close()
-				_clear_obstacle(m, uid, node), true, "", &"primary")
-			return
-		b.action(tool, tr("Clear it") + " · " + (tr(tool_item.display_name) if tool_item != null else tool), func() -> void:
-			hud.bubble.close()
-			_clear_obstacle(m, uid, node),
-			have > 0, "×%d" % have, &"primary"))
-
-
-func _clear_obstacle(m: MarketBase, uid: String, node: Node3D) -> void:
-	var at: Vector3 = node.global_position if is_instance_valid(node) else Vector3.ZERO
-	var r: BackendResult = await ask(&"clear_obstacle", {"uid": uid})
-	if not r.accepted:
-		return
-	_sound(&"chime")
-	for g: Variant in r.data.gain:
-		_fly_from(m, at + Vector3(0, 1.0, 0), String(g[0]), "storehouse", int(g[1]))
-	m.float_pop(at + Vector3(0, 1.8, 0), "star", "+%d" % int(r.data.xp), Color(1.0, 0.9, 0.6))
-	if m.world != null:
-		m.world.sync()
-	_show_drop(r)
 
 
 ## D223: a material or a tool found (a harvest, a workshop's goods, a customer, gathering): it flies to the storehouse
@@ -4531,7 +4479,7 @@ func open_farm_store(tab: int = -1) -> void:
 
 ## Polish-01 item 28 (like Rosa's shop in Hibi Town: nets, clearing tools, the woodcutter's tools, fertilizer): Iwao's
 ## tool shop on the farm. Tools (the cleaning tool, the insect net) are bought once and kept; the farming items (Tama
-## sells them too); the axe, saw and pickaxe that clear the market's overgrown land, one at a time (used up).
+## sells them too). (The axe, saw and pickaxe left with the market's obstacles: D295.)
 const TOOL_SHOP_MODEL: String = "store_warehouse_tonya.glb"
 
 
@@ -4541,8 +4489,7 @@ func open_tool_shop() -> void:
 	w.title = tr("Iwao's tool shop")
 	w.face = load("res://assets/textures/portraits/f06_iwao.png") as Texture2D
 	w.info_for = open_info
-	w.tabs = [["cleaning_tool", tr("Tools"), _tool_tools], ["fertilizer", tr("Farming items"), _store_items],
-		["axe", tr("Clearing"), _tool_clearing]]
+	w.tabs = [["cleaning_tool", tr("Tools"), _tool_tools], ["fertilizer", tr("Farming items"), _store_items]]
 	open_window(w)
 
 
@@ -4559,23 +4506,8 @@ func _tool_tools(w: CatalogWindow) -> void:
 				if r.accepted:
 					_sound(&"coin")
 					hud.toast(tr("%s: yours to keep.") % tr(item.display_name)))
-	w.note(tr("Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."))
+	w.note(tr("Cleaning tool: clears a tree in build mode, half its price back. Kept."))
 	w.note(tr("Insect net: catches the beetles on the forest's old trees. Kept."))
-
-
-func _tool_clearing(w: CatalogWindow) -> void:
-	for id: String in MarketRules.TOOL_PRICES:
-		var item: ItemData = game.items.get(StringName(id)) as ItemData
-		if item == null:
-			continue
-		var price: int = int(MarketRules.TOOL_PRICES[id])
-		var tool_id: String = id
-		w.card(id, "%s  ×%d" % [tr(item.display_name), game.count(StringName(id))], Money.t("%d銭") % price, game.coins >= price,
-			func() -> void:
-				var r: BackendResult = await ask(&"buy_tool", {"item": tool_id})
-				if r.accepted:
-					_sound(&"coin"))
-	w.note(tr("The axe, saw and pickaxe clear the market's overgrown land, one each time."))
 
 
 ## A catalogue window over the place: every other pop-up closes; it closes when another opens (D85).
@@ -4875,7 +4807,7 @@ func free_tree_at(point: Vector3) -> String:
 func free_ground(p: PlaceBase, point: Vector3) -> StringName:
 	if p.terrain != null and p.terrain.height(point.x, point.z) < -0.25:
 		return &"not_here"
-	if not Overlap.has_room(p, Rect2(point.x - 0.7, point.z - 0.7, 1.4, 1.4)):  # (polish-01 item 21: the trunk's ground)
+	if not Overlap.has_room(p, Rect2(point.x - 0.45, point.z - 0.45, 0.9, 0.9)):  # (polish-01 item 21: the trunk's ground)
 		return &"not_here"
 	var pts: PackedVector2Array = p.layout.walk_points
 	var links: PackedInt32Array = p.layout.walk_links
@@ -6095,6 +6027,22 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"foot_farm":  # (the owner: "the footprint is too large": a bench in hand among the trees)
+			places.switch_to(&"farm")
+			game.guides_seen.append("build_farm")
+			game.decor_owned["res://assets/models/world/bench_wood_a.glb"] = 2
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				var f := places.places[&"farm"] as PlaceBase
+				if f.has_method("set_hour"):
+					f.set_hour(11.0)
+				f.camera.target_position = Vector3(31.5, 0, -15.5)
+				f.camera.target_zoom = 0.16
+				build.toggle()
+				for e: Dictionary in catalog.entries:
+					if String(e.get("model", "")).ends_with("bench_wood_a.glb"):
+						build.start_placing(e)
+						break
+				get_viewport().warp_mouse(get_viewport().get_visible_rect().size / 2.0))
 		"build_farm":
 			places.switch_to(&"farm")
 			game.guides_seen.append("build_farm")

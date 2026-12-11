@@ -13,7 +13,7 @@ Decisions the owner made (10 Dec):
 - A game day stays **24 real minutes** (GameClock: one real second is one game minute).
 - **While the game is closed**, the market sells only through **hired sellers** (from their stalls' stock, and they
   are paid their wages). Without sellers the stalls wait for the player.
-- **Materials like Hay Day:** random drops, clearing obstacles with tools, and gathering in the Forest (polish-01, D292).
+- **Materials like Hay Day:** random drops and gathering in the Forest (polish-01, D292). The market's land has no obstacles (D295).
 - **At each day's end** a small summary toast (earned, sold, wages) with the full report in the ledger. Play never
   stops.
 
@@ -69,6 +69,6 @@ Farm (crops, animals, workshops) → goods in the storehouse → stalls, stores 
 - **Uses:** the storehouse, stall and building upgrades, and land rent, need materials as well as coins.
 - **Gathering** happens in the Forest, a third place reached from the farm (D292): wood, stone, bamboo, yomogi herbs,
   matsutake, and beetles with the insect net; spots grow back. The farm's old spots are gone. Iwao's tool shop on the
-  farm sells the kept tools (cleaning tool, insect net), the farming items and the axe, saw and pickaxe.
+  farm sells the kept tools (cleaning tool, insect net) and the farming items.
 
 Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alongside (D222).

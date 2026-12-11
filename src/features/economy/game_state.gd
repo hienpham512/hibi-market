@@ -522,6 +522,8 @@ func from_dict(d: Dictionary) -> void:
 	chapter = int(d.get("chapter", 1))
 	story_seen = d.get("story_seen", [])
 	market_pieces = d.get("market_pieces", market_pieces)
+	market_pieces = market_pieces.filter(func(mp: Variant) -> bool:  # (polish-01: the market's obstacles are gone)
+		return not (mp is Dictionary and String((mp as Dictionary).get("id", "")).begins_with("obstacle_")))
 	build_inventory = _ints(d.get("build_inventory", build_inventory))
 	land_plots = d.get("land_plots", land_plots)
 	next_uid = int(d.get("next_uid", next_uid))

@@ -4124,3 +4124,21 @@ of the existing ones is listed in `docs/requests/icon-redraw.md` (98 goods and m
 level unless the owner wants them restyled), with a suggested test sheet of 8 first. Not started (the owner: don't
 hold up other work). The four icons made today (yomogi, beetle, cleaning tool, net) still use the old kit's pipeline,
 so they are on the list too.
+
+## D295 — The market's obstacles removed (the owner, 11 Dec 2026: "remove the market obstacles too")
+- No fallen logs, rocks or bamboo thickets on the land to rent any more: none seeded in a new game, and an old save
+  loses its obstacle pieces when loaded (`GameState.from_dict`). Their clearing rule, bubble and build pieces are gone.
+- The axe, saw and pickaxe no longer drop (nothing left to clear) and left Iwao's tool shop (its Clearing tab is gone);
+  any already in a storehouse stay sellable. The cleaning tool clears trees only.
+- Tests: old obstacles leave a save, a bench stays; no axe in the drops.
+
+## D296 — Smaller footprints on the farm (the owner, 11 Dec 2026: "the footprint is too large… make it smaller")
+- A thing's footprint is now where it touches the ground: the points of its model in the bottom 35 cm (a tree's trunk,
+  a bench's legs, a building's base), not its low leaves or overhang (D276 counted everything below 1.2 m); measured in
+  the model's own space, so turning it doesn't grow the box; 10% off each side so neighbours stand close; at least
+  0.3 m. Kept per model (`Overlap.local_footprint`).
+- The patch under what is held shows that real size (it was a fixed 1.8 m, 4.6 m for buildings).
+- Room to plant a tree: 0.9 m round the trunk (was 1.4 m).
+- The market's grid is unchanged (2 m cells): asked the owner.
+- Tests: a tree's footprint is its trunk, a bench fits under a crown, a turned bench's footprint turns. Picture
+  `foot_farm`.

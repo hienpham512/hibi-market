@@ -257,9 +257,11 @@ func _show_ring(p: PlaceBase, at: Vector3) -> void:
 		if _ring.get_parent() != null:
 			_ring.get_parent().remove_child(_ring)
 		p.add_child(_ring)
-	var big: bool = held.type == "building" or (held.type == "new" and String(held.entry.kind) == "stall")
-	_ring.scale = Vector3.ONE * (4.6 if big else 1.8)
-	_ring.position = at + Vector3(0, 0.05, 0)
+	# (polish-01: the patch is the thing's real footprint, not a fixed size)
+	var foot: Rect2 = Overlap.footprint(held.node as Node3D)
+	_ring.scale = Vector3(maxf(foot.size.x, 0.4) + 0.2, 1.0, maxf(foot.size.y, 0.4) + 0.2)
+	var c: Vector2 = foot.get_center()
+	_ring.position = Vector3(c.x, at.y + 0.05, c.y)
 	_ring.visible = true
 	(_ring.material_override as StandardMaterial3D).albedo_color = Footprint.OK if _valid else Footprint.BAD
 

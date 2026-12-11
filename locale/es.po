@@ -501,9 +501,6 @@ msgstr "Biombo de bambú"
 msgid "Bamboo shoots"
 msgstr "Brotes de bambú"
 
-msgid "Bamboo thicket"
-msgstr "Matorral de bambú"
-
 msgid "Bare soil"
 msgstr "Tierra desnuda"
 
@@ -840,8 +837,8 @@ msgstr "Sopa de miso con almejas"
 msgid "Cleaning tool"
 msgstr "Herramienta de limpieza"
 
-msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
-msgstr "Herramienta de limpieza: quita un árbol en modo construcción (te devuelve la mitad) y las rocas y troncos del mercado. Se conserva."
+msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
+msgstr "Herramienta de limpieza: quita un árbol en modo construcción y te devuelve la mitad. Se conserva."
 
 msgid "Clear"
 msgstr "Despejado"
@@ -849,14 +846,8 @@ msgstr "Despejado"
 msgid "Clear cold nights by the lake"
 msgstr "Noches claras y frías junto al lago"
 
-msgid "Clear it"
-msgstr "Despejar"
-
 msgid "Clear weather, river views"
 msgstr "Tiempo despejado, vistas al río"
-
-msgid "Clearing"
-msgstr "Desbroce"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Para quitar un árbol hace falta la herramienta de limpieza (la tienda de herramientas)."
@@ -1286,9 +1277,6 @@ msgstr "Ampliar a %d animales"
 
 msgid "Fair"
 msgstr "Feria"
-
-msgid "Fallen logs"
-msgstr "Troncos caídos"
 
 msgid "Falling leaves"
 msgstr "Hojas que caen"
@@ -3243,9 +3231,6 @@ msgstr "ribereño"
 msgid "Roadside shrine"
 msgstr "Santuario del camino"
 
-msgid "Rocks"
-msgstr "Rocas"
-
 msgid "Room for %d now"
 msgstr "Ahora caben %d"
 
@@ -3882,9 +3867,6 @@ msgstr "El Gran Farolillo vuelve a brillar sobre el lago. Gracias. Ahora este es
 msgid "The Lantern Ferryman"
 msgstr "El Barquero del Farol"
 
-msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "El hacha, la sierra y el pico despejan el terreno del mercado, uno cada vez."
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "El cuenco era de su difunta esposa. Ella preparó el té cada mañana durante cuarenta años; ahora lo prepara él por ella."
 
@@ -4155,8 +4137,8 @@ msgstr "Demasiado empinado"
 msgid "Tools"
 msgstr "Herramientas"
 
-msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "Las herramientas se compran una vez y se conservan: la de limpieza quita árboles y rocas, la red caza escarabajos.\nEl hacha, la sierra y el pico despejan el terreno del mercado, uno cada vez."
+msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
+msgstr "Las herramientas se compran una vez y se conservan: la de limpieza quita árboles, la red caza escarabajos."
 
 msgid "Top level"
 msgstr "Nivel máximo"

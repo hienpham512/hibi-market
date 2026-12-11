@@ -217,9 +217,6 @@ func test_forest_finds_and_the_net() -> void:  # (polish-01 items 26–28)
 	var beetle: BackendResult = _ask(&"gather", {"spot": "gather:forest:5", "material": "kabutomushi"})
 	assert_true(beetle.accepted and int(beetle.data.count) == 1, "a beetle with the net")
 	assert_eq(int(game.farm_items.net), 1, "the net is kept")
-	var axes: int = game.count(&"axe")
-	assert_true(_ask(&"buy_tool", {"item": "axe", "confirmed": true}).accepted and game.count(&"axe") == axes + 1, "an axe from the tool shop")
-	assert_eq(_ask(&"buy_tool", {"item": "wood", "confirmed": true}).error, &"bad_request", "only its tools")
 	_teardown()
 
 

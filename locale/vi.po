@@ -501,9 +501,6 @@ msgstr "Mành tre"
 msgid "Bamboo shoots"
 msgstr "Măng tre"
 
-msgid "Bamboo thicket"
-msgstr "Bụi tre"
-
 msgid "Bare soil"
 msgstr "Đất trống"
 
@@ -840,8 +837,8 @@ msgstr "Canh miso nghêu"
 msgid "Cleaning tool"
 msgstr "Dụng cụ dọn dẹp"
 
-msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
-msgstr "Dụng cụ dọn dẹp: dọn cây ở chế độ xây (nhận lại nửa giá) và đá, khúc gỗ ở chợ. Dùng mãi."
+msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
+msgstr "Dụng cụ dọn dẹp: dọn cây ở chế độ xây, nhận lại nửa giá. Dùng mãi."
 
 msgid "Clear"
 msgstr "Trời quang"
@@ -849,14 +846,8 @@ msgstr "Trời quang"
 msgid "Clear cold nights by the lake"
 msgstr "Những đêm lạnh trong trẻo bên hồ"
 
-msgid "Clear it"
-msgstr "Dọn đi"
-
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
-
-msgid "Clearing"
-msgstr "Dọn đất"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "Muốn dọn cây cần dụng cụ dọn dẹp (tiệm dụng cụ)."
@@ -1286,9 +1277,6 @@ msgstr "Mở rộng lên %d con"
 
 msgid "Fair"
 msgstr "Hội chợ"
-
-msgid "Fallen logs"
-msgstr "Khúc gỗ đổ"
 
 msgid "Falling leaves"
 msgstr "Lá rơi"
@@ -3243,9 +3231,6 @@ msgstr "ven sông"
 msgid "Roadside shrine"
 msgstr "Miếu ven đường"
 
-msgid "Rocks"
-msgstr "Đá"
-
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"
 
@@ -3882,9 +3867,6 @@ msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ
 msgid "The Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
 
-msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "Rìu, cưa và cuốc chim dọn đất hoang ở chợ, mỗi lần một cái."
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "Chiếc bát là của người vợ quá cố. Bà pha trà mỗi sáng suốt bốn mươi năm; giờ ông pha trà cho bà."
 
@@ -4155,8 +4137,8 @@ msgstr "Quá dốc"
 msgid "Tools"
 msgstr "Dụng cụ"
 
-msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "Dụng cụ mua một lần dùng mãi: dụng cụ dọn dẹp dọn cây và đá, vợt bắt bọ cánh cứng.\nRìu, cưa và cuốc chim dọn đất hoang ở chợ, mỗi lần một cái."
+msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
+msgstr "Dụng cụ mua một lần dùng mãi: dụng cụ dọn dẹp dọn cây, vợt bắt bọ cánh cứng."
 
 msgid "Top level"
 msgstr "Cấp cao nhất"

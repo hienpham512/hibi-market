@@ -28,11 +28,6 @@ extends RefCounted
 ##   deliver_order {id}               in time, the goods in the storehouse: coins, EXP, kitsunebi, a heart, a speed tip
 ##   expire_orders {}                 run-out orders: the customer loses a heart and comes less for a while
 ##   open_market {}                   the market day starts: customers come for MARKET_SECONDS at most (D102)
-##   clear_obstacle {uid}             v5 (D223): a log, rock or bamboo thicket on the player's land, with its tool:
-##                                    the tool used up, wood / stone / bamboo and XP, the piece gone
-##   end_day {}                       v5 (D219): the game day is over: the sellers' wages, the next day starts by itself
-##   close_market {}                  the market day ends (early, or when its time is up): wages for the time open,
-##                                    orders still waiting are let go without a lost heart; the day's record follows
 
 ## What a price setting does to what customers pay (cheap, normal, dear; economy.md "Demand modifiers").
 const PRICE_FACTOR: Array[float] = [0.8, 1.0, 1.3]
@@ -104,7 +99,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"buy_tool", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -860,39 +855,6 @@ func _drop(out: BackendResult, done: String, r: BackendRequest) -> void:
 	game.add_item(StringName(id), 1)
 	game.tally("drops")
 	out.data["drop"] = id
-
-
-## D223: clearing an obstacle on the player's own land with its tool: the tool is used up; its materials and XP.
-func _clear_obstacle(r: BackendRequest) -> BackendResult:
-	var uid := String(r.payload.get("uid", ""))
-	var p: Dictionary = _find_piece(uid)
-	if p.is_empty() or not Materials.OBSTACLES.has(String(p.id)):
-		return _no(&"bad_request")
-	var grid: MarketGrid = market_grid()
-	var c: Vector2 = grid.center(Vector2i(int(p.x), int(p.z)))
-	if not game.land_plots.has(grid.plot_at(Vector3(c.x, 0, c.y))):
-		return _no(&"not_your_land")
-	var spec: Array = Materials.OBSTACLES[String(p.id)]
-	var tool := StringName(String(spec[0]))
-	var cleaner: bool = int(game.farm_items.get("cleaning_tool", 0)) > 0  # (polish-01 item 28: kept, clears any of them)
-	if game.count(tool) < 1 and not cleaner:
-		return _no(&"needs_tool")
-	var gain: int = 0
-	for g: Array in spec[1]:
-		gain += int(g[1])
-	if not has_room(gain):
-		return _no(&"storehouse_full")
-	if not cleaner:
-		game.add_item(tool, -1)
-	for g: Array in spec[1]:
-		game.add_item(StringName(String(g[0])), int(g[1]))
-	game.market_pieces.erase(p)
-	game.add_xp(int(spec[2]))
-	game.record(&"clear_obstacle")
-	var out := _ok()
-	out.data = {"gain": spec[1], "xp": int(spec[2]), "tool": "cleaning_tool" if cleaner else String(tool)}
-	_drop(out, "gather", r)
-	return out
 
 
 ## Is this place a restaurant (customers sit and eat; its setup is a menu)?
@@ -1928,25 +1890,6 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 	game.seeds[String(crop.id)] = int(game.seeds.get(String(crop.id), 0)) + n
 	var out := _ok()
 	out.data = {"crop": String(crop.id), "count": n, "have": int(game.seeds[String(crop.id)])}
-	return out
-
-
-## Polish-01 item 28: the tool shop's clearing tools (the market's obstacles use them up: Materials.OBSTACLES).
-const TOOL_PRICES: Dictionary = {"axe": 40, "saw": 40, "pickaxe": 40}
-
-
-func _buy_tool(r: BackendRequest) -> BackendResult:
-	var id := String(r.payload.get("item", ""))
-	if not TOOL_PRICES.has(id):
-		return _no(&"bad_request")
-	var price: int = int(TOOL_PRICES[id])
-	if game.coins < price:
-		return _no(&"not_enough_coins")
-	game.coins -= price
-	game.spend("farm_items", price)
-	game.add_item(StringName(id), 1)
-	var out := _ok()
-	out.data = {"item": id, "have": game.count(StringName(id))}
 	return out
 
 

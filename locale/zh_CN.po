@@ -501,9 +501,6 @@ msgstr "竹帘"
 msgid "Bamboo shoots"
 msgstr "竹笋"
 
-msgid "Bamboo thicket"
-msgstr "竹丛"
-
 msgid "Bare soil"
 msgstr "裸露的土地"
 
@@ -840,8 +837,8 @@ msgstr "蚬味噌汤"
 msgid "Cleaning tool"
 msgstr "清理工具"
 
-msgid "Cleaning tool: clears a tree in build mode (half its price back) and the market's rocks and logs. Kept."
-msgstr "清理工具：在建造模式清除树木（退回半价），也能清除市场的石头和木头。永久保留。"
+msgid "Cleaning tool: clears a tree in build mode, half its price back. Kept."
+msgstr "清理工具：在建造模式清除树木，退回半价。永久保留。"
 
 msgid "Clear"
 msgstr "晴"
@@ -849,14 +846,8 @@ msgstr "晴"
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
 
-msgid "Clear it"
-msgstr "清除"
-
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
-
-msgid "Clearing"
-msgstr "清理"
 
 msgid "Clearing a tree takes the cleaning tool (the tool shop)."
 msgstr "清除树木需要清理工具（工具店）。"
@@ -1286,9 +1277,6 @@ msgstr "扩建到 %d 只"
 
 msgid "Fair"
 msgstr "集市"
-
-msgid "Fallen logs"
-msgstr "倒下的木头"
 
 msgid "Falling leaves"
 msgstr "落叶"
@@ -3243,9 +3231,6 @@ msgstr "河畔的"
 msgid "Roadside shrine"
 msgstr "路边小祠"
 
-msgid "Rocks"
-msgstr "岩石"
-
 msgid "Room for %d now"
 msgstr "现在可容纳 %d 只"
 
@@ -3882,9 +3867,6 @@ msgstr "大灯笼又在湖上燃起来了。谢谢你。这里现在是你的小
 msgid "The Lantern Ferryman"
 msgstr "灯守"
 
-msgid "The axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "斧头、锯子和镐用来清理市场的荒地，每次用掉一个。"
-
 msgid "The bowl was his late wife's. She made the tea every morning for forty years; now he makes it for her."
 msgstr "那只碗是他已故妻子的。她每天早上为他泡茶，泡了四十年；如今轮到他为她泡。"
 
@@ -4155,8 +4137,8 @@ msgstr "太陡了"
 msgid "Tools"
 msgstr "工具"
 
-msgid "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
-msgstr "工具买一次永久保留：清理工具清除树木和石头，网捉甲虫。\n斧头、锯子和镐清理市场的荒地，每次用掉一个。"
+msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
+msgstr "工具买一次永久保留：清理工具清除树木，网捉甲虫。"
 
 msgid "Top level"
 msgstr "最高级"

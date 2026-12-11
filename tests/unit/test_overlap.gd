@@ -37,3 +37,25 @@ func test_a_footprint_follows_its_move() -> void:
 	box.global_position = Vector3(5, 0, 0)
 	assert_true(Overlap.footprint(box).position.x > first.position.x + 4.0, "measured again where it now stands")
 	box.free()
+
+
+func test_only_the_ground_contact_counts() -> void:  # (the owner: "the footprint is too large")
+	var tree := _thing(Vector3(0, 0, 0), Vector3(0.4, 3.0, 0.4), "Trunk")
+	var crown := MeshInstance3D.new()
+	crown.name = "Crown"
+	var b := BoxMesh.new()
+	b.size = Vector3(4, 2, 4)
+	crown.mesh = b
+	crown.position = Vector3(0, 2.5, 0)
+	tree.add_child(crown)
+	tree.remove_meta(&"foot_key")
+	var foot: Rect2 = Overlap.footprint(tree)
+	assert_true(foot.size.x < 0.6 and foot.size.y < 0.6, "the trunk's ground, not the crown's shade")
+	assert_false(Overlap.rect_hits(Rect2(0.5, -0.5, 1.0, 1.0), [tree]), "a bench under the crown, beside the trunk")
+	var bench := _thing(Vector3(5, 0, 0), Vector3(2.0, 0.5, 1.0))
+	bench.rotation_degrees.y = 90.0
+	bench.remove_meta(&"foot_key")
+	var turned: Rect2 = Overlap.footprint(bench)
+	assert_true(turned.size.x < 1.0 and turned.size.y > 1.4, "a turned bench turns its footprint, no bigger")
+	tree.free()
+	bench.free()

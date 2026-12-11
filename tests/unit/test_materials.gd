@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## Game flow v5, phase E (D223): Hay Day-style materials: drops, upgrades that take materials, deeds for land,
-## obstacles cleared with tools.
+## (the obstacles are gone: polish-01, D295).
 
 var clock: FixedUtcClock
 var game: GameState
@@ -66,18 +66,10 @@ func test_land_takes_deeds() -> void:
 	_teardown()
 
 
-func test_obstacles_need_their_tool_and_your_land() -> void:
-	_setup()
-	var grid: MarketGrid = (game.rules as MarketRules).market_grid()
-	var r: Rect2 = MarketGrid.PLOTS["east_town"][0]
-	var cell: Vector2i = grid.cell_of(Vector3(r.get_center().x, 0, r.get_center().y))
-	game.market_pieces.append({"uid": "o1", "id": "obstacle_log", "x": cell.x, "z": cell.y, "turn": 0, "bp": false, "paid": 0})
-	assert_eq(_ask(&"clear_obstacle", {"uid": "o1"}).error, &"not_your_land", "not on land you don't rent")
-	game.land_plots.append("east_town")
-	assert_eq(_ask(&"clear_obstacle", {"uid": "o1"}).error, &"needs_tool", "a log needs an axe")
-	game.add_item(&"axe", 1)
-	var out: BackendResult = _ask(&"clear_obstacle", {"uid": "o1"})
-	assert_true(out.accepted, "cleared")
-	assert_true(game.count(&"axe") == 0 and game.count(&"wood") >= 3, "the axe used, wood gained")
-	assert_true(game.market_pieces.all(func(p: Variant) -> bool: return String(p.uid) != "o1"), "the log is gone")
-	_teardown()
+
+func test_old_obstacles_leave_saves() -> void:  # (polish-01, D295: the market's obstacles removed)
+	var g := GameState.new()
+	g.from_dict({"market_pieces": [{"uid": "o1", "id": "obstacle_log", "x": 1, "z": 1}, {"uid": "b1", "id": "bench_wood", "x": 2, "z": 2}]})
+	assert_eq(g.market_pieces.size(), 1, "the log is gone, the bench stays")
+	assert_false(Materials.DROPS.has("axe"), "no axes dropped any more")
+	g.free()

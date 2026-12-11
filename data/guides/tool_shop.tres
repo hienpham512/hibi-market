@@ -7,4 +7,4 @@ script = ExtResource("1_g")
 id = &"tool_shop"
 icon = "cleaning_tool"
 title = "Iwao's tool shop"
-text = "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.\nThe axe, saw and pickaxe clear the market's overgrown land, one each time."
+text = "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."

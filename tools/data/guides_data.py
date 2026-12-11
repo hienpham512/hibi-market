@@ -65,8 +65,7 @@ GUIDES = {
         "The beetles on the old trees need the insect net from Iwao's tool shop.",
     ]),
     "tool_shop": ("cleaning_tool", "Iwao's tool shop", [
-        "Tools are bought once and kept: the cleaning tool clears trees and rocks, the net catches beetles.",
-        "The axe, saw and pickaxe clear the market's overgrown land, one each time.",
+        "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles.",
     ]),
     "storehouse": ("storehouse", "The storehouse", [
         "Everything you harvest and make waits here. It has no limit.",
