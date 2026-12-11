@@ -642,6 +642,9 @@ func _helpers_restock() -> void:
 # --- the hover glow -------------------------------------------------------------------------------------------------------
 
 const HOVER_GLOW: Shader = preload("res://src/features/economy/hover_glow.gdshader")
+## Pieces (by model) a click opens, so they light up under the mouse too (polish-01 item 4; checked by a test against
+## the click handler).
+const HOVER_MODELS: Array[String] = ["farm_farmhouse.glb", "farm_order_board.glb"]
 var _hover_node: Node3D = null
 var _hover_material: ShaderMaterial
 var _hover_wait: float = 0.0
@@ -702,8 +705,10 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			if not held.is_empty() and not fits_held(p, int(hit.index)):
 				return null
 			return p.piece_nodes[int(hit.index)]
-		if held.is_empty() and piece.model != null and piece.model.resource_path.ends_with("farm_farmhouse.glb"):
-			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens)
+		if held.is_empty() and piece.model != null and HOVER_MODELS.any(func(m: String) -> bool: return piece.model.resource_path.ends_with(m)):
+			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens; polish-01 item 4: the order board too)
+		if held.is_empty() and (piece.has_meta(&"land_office") or piece.has_meta(&"service") or piece.has_meta(&"obstacle")):
+			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy, an obstacle to clear)
 		return null
 	return p.building_nodes.get((hit.slot as BuildingSlot).id) as Node3D
 
@@ -818,11 +823,58 @@ func _set_glow(target: Variant, on: bool) -> void:  # (Variant: a freed node may
 	var rest: Material = null
 	for sp: Node in node.find_children("Pic", "Sprite3D", false, false):  # (a lost thing's picture: brighter)
 		(sp as Sprite3D).modulate = Color(1.3, 1.3, 1.2) if on else Color.WHITE
-	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
-		if _glows(m as MeshInstance3D, node):
-			(m as MeshInstance3D).material_overlay = _hover_material if on else rest
+	var meshes: Array[Node] = node.find_children("*", "MeshInstance3D", true, false)
 	if node is MeshInstance3D:
-		(node as MeshInstance3D).material_overlay = _hover_material if on else rest
+		meshes.append(node)
+	for m: Node in meshes:
+		var mi := m as MeshInstance3D
+		if _glows(mi, node):
+			mi.material_overlay = _hover_material if on else rest
+		else:  # (polish-01 item 4: a tree's leaves light up too, along their own shapes)
+			var leaf: Material = _leaf_glow(mi)
+			if leaf != null:
+				mi.material_overlay = leaf if on else rest
+
+
+## Polish-01 item 4 (the owner: "hover highlight on everything you can interact with; missing on trees"): for a
+## see-through part (a leaf card, a leaf atlas) a soft additive copy of its own picture and cut-out, so the leaves
+## brighten along their shapes instead of drawing pale squares. Made once per material.
+var _leaf_glows: Dictionary = {}
+
+
+func _leaf_glow(mi: MeshInstance3D) -> Material:
+	if mi.mesh == null or mi.name == "Contact":
+		return null
+	var mat: Material = mi.get_active_material(0)
+	if mat == null:
+		return null
+	var key: int = mat.get_instance_id()
+	if _leaf_glows.has(key):
+		return _leaf_glows[key]
+	var tex: Texture2D = null
+	var cut: float = 0.5
+	if mat is BaseMaterial3D and (mat as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		tex = (mat as BaseMaterial3D).albedo_texture
+		cut = (mat as BaseMaterial3D).alpha_scissor_threshold
+	elif mat is ShaderMaterial:
+		for param: StringName in [&"albedo_texture", &"card", &"tuft", &"atlas", &"texture_albedo"]:
+			var t: Variant = (mat as ShaderMaterial).get_shader_parameter(param)
+			if t is Texture2D:
+				tex = t
+				break
+	var out: StandardMaterial3D = null
+	if tex != null:
+		out = StandardMaterial3D.new()
+		out.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		out.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		out.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		out.alpha_scissor_threshold = cut
+		out.albedo_texture = tex
+		out.albedo_color = Color(0.34, 0.32, 0.24)
+		out.cull_mode = BaseMaterial3D.CULL_DISABLED
+		out.disable_receive_shadows = true
+	_leaf_glows[key] = out
+	return out
 
 
 ## D209: the hover look goes on the object's solid parts only: not its ground shade, flat yard or path, nor its plants
@@ -3202,11 +3254,13 @@ func _process(delta: float) -> void:
 			if oc != null and is_instance_valid(oc) and oc.visible:
 				asking.append(oc)
 				_marker(oc, "orders", 1.85, str((game.offers[who].items as Dictionary).size()))
+				_half_marker(oc)
 		for who: Variant in game.requests:  # (a resident's wish: its picture over their head)
 			var c := market.present_ids.get(StringName(who)) as Node3D
 			if c != null and is_instance_valid(c) and c.visible:
 				asking.append(c)
 				_marker(c, String(game.requests[who].item), 1.75, "")
+				_half_marker(c)
 		for c: Node3D in _asking:
 			if is_instance_valid(c) and not asking.has(c):
 				_marker(c, "", 0.0, "")
@@ -3264,6 +3318,17 @@ func _marker(node: Node3D, icon_id: String, height: float, badge: String, line_o
 		far = smoothstep(LABEL_NEAR, LABEL_FAR, cam.global_position.distance_to(node.global_position))
 	sprite.modulate.a = 1.0 - far
 	sprite.visible = sprite.texture != null and far < 0.99
+
+
+## Polish-01 item 2 (the owner: "the icon over an NPC's head: 50% smaller"): the marker over a person at half size.
+func _half_marker(node: Node3D) -> void:
+	var mark := _labels.get(node) as Sprite3D
+	if mark != null and mark.visible:
+		mark.pixel_size *= 0.5
+		var badge := mark.get_node_or_null("Badge") as Label3D
+		if badge != null:
+			badge.offset = Vector2(52, -32)  # (the badge keeps its size, beside the smaller picture)
+			badge.pixel_size = 0.00055 * MARKER_AT * 0.75
 
 
 ## A field's crop in its own art (D106): sprouts, the young plant, ripe (assets/models/crops/<crop>_s<n>.glb); a
@@ -5680,6 +5745,37 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			game.guides_seen.erase("lost_item")
 			guide("lost_item")
+		"tree_hover":
+			places.switch_to(&"farm")
+			var ft := places.places.get(&"farm") as PlaceBase
+			for i: int in 90:
+				await get_tree().process_frame
+			ft = places.places.get(&"farm") as PlaceBase
+			var tree_id: String = String(game.tree_types.keys()[0])
+			game.saplings[tree_id] = 3
+			game.level = maxi(game.level, 10)
+			hold("sapling:" + tree_id)
+			for at: Vector3 in [Vector3(4, 0, 12), Vector3(-6, 0, 14), Vector3(10, 0, 6), Vector3(0, 0, 18)]:
+				await _plant_free(ft, at)
+				if not _tree_nodes(ft).is_empty():
+					break
+			empty_hands()
+			await get_tree().create_timer(0.5).timeout
+			var trees: Dictionary = _tree_nodes(ft)
+			var target: Node3D = null
+			if not trees.is_empty():
+				target = trees.values()[0]
+			else:
+				for i: int in ft.layout.pieces.size():
+					if ft.layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and ft.piece_nodes[i] != null:
+						target = ft.piece_nodes[i]
+						break
+			if target != null:
+				ft.camera.target_position = target.global_position
+				ft.camera.target_zoom = 0.1
+				await get_tree().create_timer(0.6).timeout
+				_set_glow(target, true)
+				print("SHOT tree hover on ", target.name)
 		"level_card":
 			places.switch_to(&"market")
 			_level_card(game.level)

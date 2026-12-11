@@ -3893,3 +3893,14 @@ on exit (the Mac ran out of memory on 11 Dec).
 - **35, dropdowns close at once:** the staff dropdown sat in a window that rebuilt itself (freeing the dropdown and
   its open list). A pop-up now never rebuilds while one of its dropdowns is open (`UiStyle.dropdown_open`). Test: the
   list stays open through a refresh.
+
+## D274 — Polish-01 items 1–4: dialogue clicks, smaller head icons, the pop number's font, hover everywhere (11 Dec 2026)
+- **1:** a story scene's dialogue advances (or shows the whole line first) on a click anywhere inside its box; clicks
+  outside it do nothing (`StoryScene`; keys as before).
+- **2:** the picture over a person's head (a wish, an order) is half its size; its number badge keeps its size beside it.
+- **3:** the number beside a floating icon (+3, +12…) is in the interface's number face (Baloo 2, `UiStyle.TITLE_FONT`,
+  as `ui-localization.md` says), smaller (32 → from 44) with a thinner outline.
+- **4:** the farm's order board, the land office, the guard post, the pharmacy and obstacles light up under the mouse
+  like the farmhouse; a tree's leaves brighten along their own shapes (an additive copy of each leaf picture and its
+  cut-out, `GamePlay._leaf_glow`) instead of only its trunk. Test: every piece the click handler opens by model is in
+  `GamePlay.HOVER_MODELS`; a leaf card gets its own highlight.

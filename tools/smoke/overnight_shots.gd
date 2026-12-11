@@ -18,7 +18,7 @@ func _initialize() -> void:
 			out = a.substr(6)
 		elif a.begins_with("--only="):
 			only = a.substr(7).split(",")
-	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "guide", "workshop", "sale_bar",
+	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "level_card", "bubble", "tree_hover", "guide", "workshop", "sale_bar",
 		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse", "farmhouse_back",
 		"achievements", "news"]
 	if not only.is_empty():
@@ -49,7 +49,7 @@ func _process(_delta: float) -> bool:
 		print("SHOTS done")
 		return true
 	_setup(shots[idx])
-	wait = 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else 90)
+	wait = 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
 	return false
 
 

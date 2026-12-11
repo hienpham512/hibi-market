@@ -23,10 +23,7 @@ func _ready() -> void:
 	shade.color = Color(0.08, 0.06, 0.1, 0.18)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-			_next())
-	add_child(shade)
+	add_child(shade)  # (polish-01 item 1: it only catches clicks outside the box, which do nothing)
 	var ribbon: UiPanel = UiPanel.make(&"title", Vector4(26, 8, 26, 14))
 	ribbon.anchor_left = 0.5
 	ribbon.anchor_right = 0.5
@@ -45,7 +42,11 @@ func _ready() -> void:
 	box.offset_right = 420
 	box.offset_top = -200
 	box.offset_bottom = -24
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.mouse_filter = Control.MOUSE_FILTER_STOP  # (polish-01 item 1: a click anywhere inside the box advances or skips)
+	box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	box.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_next())
 	add_child(box)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 16)

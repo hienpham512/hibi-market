@@ -577,15 +577,16 @@ func float_pop(at: Vector3, icon_id: String, amount: String = "", colour: Color 
 		var num := Label3D.new()
 		num.text = amount
 		num.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		num.font = UiStyle.TITLE_FONT  # (polish-01 item 3: the interface's number face (Hibi Town's), smaller)
 		num.pixel_size = 0.0045
-		num.font_size = 44
-		num.outline_size = 12
+		num.font_size = 32
+		num.outline_size = 9
 		num.modulate = colour
 		num.outline_modulate = Color(0.25, 0.14, 0.08)
 		num.no_depth_test = true
 		num.render_priority = 5
 		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		num.offset = Vector2(70, 0)
+		num.offset = Vector2(58, -4)
 		pop.add_child(num)
 	var t := create_tween().set_parallel()
 	t.tween_property(pop, ^"position:y", at.y + 1.2, 1.3).set_ease(Tween.EASE_OUT)
