@@ -58,8 +58,14 @@ const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi
 	"tai": ["sea", 1200]}
 ## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
 ## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
-const OPEN_PLOTS: int = 13
-const LAND_BLOCKS: Array = [[150, 2, 6], [450, 4, 6], [1000, 6, 5], [1800, 8, 10], [3000, 10, 10]]
+const OPEN_PLOTS: int = 12
+## Polish-01 item 19 (the owner: "plots: start with 12; buy more one at a time, each costing more than the last, up to
+## 25; after 25 every plot costs the same"): [coins, level, plots] per step, one plot each (13 steps: 12 → 25). Past 25
+## a plot is placed anywhere at one price (FarmLandRules.EXTRA_FIELD). (Was 13 open and blocks of 5–10 up to 50.)
+const LAND_BLOCKS: Array = [[60, 1, 1], [80, 1, 1], [100, 2, 1], [130, 2, 1], [160, 3, 1], [200, 3, 1], [250, 4, 1],
+	[300, 4, 1], [360, 5, 1], [430, 5, 1], [500, 6, 1], [600, 6, 1], [700, 7, 1]]
+## The field's own plots (fixed places); the layout holds more (old saves), shown only while one still grows a crop.
+const FIELD_PLOTS: int = 25
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4

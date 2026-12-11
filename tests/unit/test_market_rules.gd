@@ -162,12 +162,14 @@ func test_building_the_town() -> void:
 func test_the_farm_grows() -> void:
 	_setup()
 	game.coins = 2000
-	assert_true(MarketRules.plot_open(game, 12) and not MarketRules.plot_open(game, 13), "thirteen plots open (Hibi Town's field, D135)")
-	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 13}).error, &"land_not_bought", "not on land not bought")
-	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"locked", "the first land at level 2")
+	assert_true(MarketRules.plot_open(game, 11) and not MarketRules.plot_open(game, 12), "twelve plots open (polish-01 item 19)")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 12}).error, &"land_not_bought", "not on land not bought")
+	game.level = 1
+	var price0: int = int(MarketRules.LAND_BLOCKS[0][0])
+	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 12) and not MarketRules.plot_open(game, 13), "one more plot")
+	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each once, in order")
+	assert_true(int(MarketRules.LAND_BLOCKS[1][0]) > price0, "the next costs more")
 	game.level = 2
-	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 18) and not MarketRules.plot_open(game, 19), "six more plots")
-	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each block once, in order")
 	assert_true(_ask(&"build_farm", {"id": "chicken_coop"}).accepted, "the chicken coop")
 	assert_eq(_ask(&"build_farm", {"id": "cow_barn"}).error, &"locked", "the barn at level 4")
 	assert_eq(MarketRules.pen(game, "chicken_coop").size(), 3, "three chickens, hungry")

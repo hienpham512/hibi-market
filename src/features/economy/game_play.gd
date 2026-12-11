@@ -2058,6 +2058,9 @@ func _refresh_land(p: PlaceBase) -> void:
 			paddies += 1
 		else:
 			open = MarketRules.plot_open(game, n)
+			# polish-01 item 19: the field has 25 plots of its own; the layout's others (old saves' blocks) show only
+			# while one still grows a crop; plots placed anywhere (extra) always show
+			node.visible = n < MarketRules.FIELD_PLOTS or p.layout.pieces[i].has_meta(&"extra") or game.fields.has(field_key(i))
 			n += 1
 		# the owner (11 Dec): "the plots not bought yet should look disabled, blurry": faded, no overgrowth on them
 		var thicket := node.get_node_or_null("Overgrown") as Node3D

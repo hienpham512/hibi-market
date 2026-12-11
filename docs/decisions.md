@@ -4036,3 +4036,12 @@ The ◀ ▶ buttons (D268) are gone: each waiting job's place in the Make tab ca
 mouse, its place fades) onto another waiting place; the jobs already being made don't move and take no drops
 (`QueueSlot`, Godot's drag and drop; the same validated `reorder_queue`). The workshop guide says so. Test: a waiting
 place takes another waiting job, the working one takes none, not onto itself, the move reported.
+
+## D288 — Polish-01 item 19: 12 plots, then one at a time up to 25, then one price (11 Dec 2026)
+- 12 plots open; the 売地 board sells the next plot one at a time, each dearer: 60, 80, 100, 130, 160, 200, 250, 300,
+  360, 430, 500, 600, 700 (levels 1 to 7; `LAND_BLOCKS`, one plot each), up to the field's 25 (`FIELD_PLOTS`). Past 25,
+  a plot is placed anywhere for one flat price (400; `FarmLandRules.EXTRA_FIELD`, no longer rising). First guesses.
+- The layout keeps its 50 field places (saved fields keep their indices); the 25 past the field are hidden unless an old
+  save still grows a crop in one (then it shows until harvested).
+- Old saves: their blocks become plots once (`land_v2`): 13 + the plots their blocks opened, capped at 25.
+  Tests: 12 open, one more each purchase, each dearer; old saves keep their plots.

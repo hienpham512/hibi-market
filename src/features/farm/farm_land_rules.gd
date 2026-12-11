@@ -7,7 +7,7 @@ extends RefCounted
 ## Every request is validated here (rule 6); the client also checks the ground (no water, nothing standing there).
 
 ## [first price, added each time, level]
-const EXTRA_FIELD: Array = [400, 100, 10]
+const EXTRA_FIELD: Array = [400, 0, 10]  # (polish-01 item 19: past 25, every plot the same price)
 const EXTRA_PADDY: Array = [700, 150, 10]
 ## D260: ponds (fishing spots with koi) placed on the farm, any time from their level, at most MAX_PONDS.
 const EXTRA_POND: Array = [350, 150, 6]

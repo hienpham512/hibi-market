@@ -93,3 +93,7 @@ upgrade costs 100·n^1.9 coins. Selling a placed piece gives back half its price
 
 ## Rush (polish-01 item 18, D285)
 Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke per 5 minutes left (at least 1).
+
+## Plots (polish-01 item 19, D288)
+12 open; then one plot at a time up to 25: 60, 80, 100, 130, 160, 200, 250, 300, 360, 430, 500, 600, 700 coins (levels
+1–7). Past 25, each plot placed anywhere costs 400.

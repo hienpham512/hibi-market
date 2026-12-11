@@ -116,3 +116,20 @@ func test_ponds_areas_and_furniture() -> void:
 	assert_true(backend.submit(BackendRequest.new(&"place_furniture", {"room": "living", "slot": 3, "piece": "kotatsu"})).accepted, "placed again")
 	assert_eq(game.coins, coins, "from the box: free")
 	UtcClock.set_shared(null)
+
+
+func test_old_saves_keep_their_plots() -> void:  # (polish-01 item 19: blocks became single plots)
+	var g := GameState.new()
+	g.saving = false
+	g.from_dict({"farm_land": 2})  # (an old save: two blocks of 6 = 25 open)
+	assert_eq(MarketRules.open_plots(g), 25, "13 + 6 + 6 old plots open → all 25 now")
+	var h := GameState.new()
+	h.saving = false
+	h.from_dict({"farm_land": 0})
+	assert_eq(MarketRules.open_plots(h), 13, "an old save with none bought keeps its 13")
+	var n := GameState.new()
+	n.saving = false
+	n.from_dict({"farm_land": 3, "land_v2": true})
+	assert_eq(MarketRules.open_plots(n), 15, "a new save: 12 + 3 bought")
+	for x: GameState in [g, h, n]:
+		x.free()

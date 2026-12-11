@@ -43,6 +43,7 @@ var fishermen: Dictionary = {}
 var herbal: Dictionary = {}
 var guides_seen: Array = []
 var stall_seats: Dictionary = {}
+var land_v2: bool = true
 var kokorozuke: int:
 	get:
 		return fox
@@ -391,6 +392,8 @@ func notify() -> void:
 # --- saving -------------------------------------------------------------------------------------------------------
 
 ## D247 onward (the overnight list): newer state, saved by name, each with its default for older saves.
+## The plots each old land block opened (before polish-01 item 19), to read old saves.
+const OLD_LAND_BLOCKS: Array[int] = [6, 6, 5, 10, 10]
 const EXTRA_DEFAULTS: Dictionary = {
 	"prefs": {},            # player preferences kept with the game (notification settings…)
 	"rare_seeds": {},       # rare seed or sapling id -> count (D254)
@@ -408,6 +411,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"herbal": {},           # the pharmacy's herbal request {item, count, until} (D258)
 	"guides_seen": [],      # first-time guides already shown (D267)
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
+	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
 }
 
 
@@ -436,7 +440,8 @@ func _base_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	for k: String in EXTRA_DEFAULTS:
-		set(k, d[k] if d.has(k) else EXTRA_DEFAULTS[k].duplicate(true))
+		var dv: Variant = EXTRA_DEFAULTS[k]
+		set(k, d[k] if d.has(k) else (dv.duplicate(true) if dv is Array or dv is Dictionary else dv))
 	coins = int(d.get("coins", coins))
 	fox = int(d.get("fox", fox))
 	xp = int(d.get("xp", xp))
@@ -493,6 +498,11 @@ func from_dict(d: Dictionary) -> void:
 	residents = d.get("residents", residents)
 	next_move_in = int(d.get("next_move_in", 0))
 	farm_land = int(d.get("farm_land", 0))
+	if not d.has("land_v2") and d.has("farm_land"):  # (polish-01 item 19: blocks of plots became single plots)
+		var old_open: int = 13
+		for b: int in mini(int(d.farm_land), OLD_LAND_BLOCKS.size()):
+			old_open += int(OLD_LAND_BLOCKS[b])
+		farm_land = clampi(old_open - 12, 0, 13)
 	paddy_land = int(d.get("paddy_land", 0))
 	farm_built = d.get("farm_built", {})
 	animals = {}

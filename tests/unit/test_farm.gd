@@ -29,8 +29,9 @@ func test_farm_layout_is_the_big_farm() -> void:
 			assert_eq(slot.levels.size(), 3, "%s has lv1-lv3 (object-prompts B)" % slot.id)
 	assert_eq(ids, [&"sweets_kitchen", &"tea_roaster", &"tofu_press", &"grill", &"sushi_bench", &"feed_mill", &"noodle_stall", &"smokehouse", &"chicken_coop", &"cow_barn", &"farm_store", &"fish_pond"] as Array[StringName],
 		"the workshops, the feed mill, the coop, the barn and the fish pond (game-flow.md 3, D97, D127)")
-	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), MarketRules.all_plots(),
-		"the big field: the open plots and the land to buy")
+	assert_eq(layout.pieces_of(PlacePiece.Kind.FIELD).size(), 50,
+		"the layout keeps its 50 field plots (old saves' indices); the field uses its first 25 (polish-01 item 19)")
+	assert_eq(MarketRules.all_plots(), MarketRules.FIELD_PLOTS, "12 open and 13 to buy one at a time")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.PADDY).size(), 12, "four rice paddies by the stream, eight more to buy (D228, polish-01 item 20)")
 	assert_true(layout.walk_points.size() > 20, "the farm's paths")
 	assert_eq(layout.pieces_of(PlacePiece.Kind.WHEEL).size(), 1, "the water wheel on the stream")
@@ -41,7 +42,7 @@ func test_farm_hands_have_their_rounds() -> void:
 	farm.layout = load(LAYOUT) as PlaceLayout
 	var life := FarmLife.new()
 	life.farm = farm
-	assert_eq(life.spots_for("fields").size(), MarketRules.all_plots(), "Hiro tends every plot of the field")
+	assert_eq(life.spots_for("fields").size(), 50, "Hiro's rounds cover every field place of the layout")
 	assert_eq(life.spots_for("paddies").size(), 24, "Ume works the paddies from both ends (twelve paddies)")
 	assert_eq(life.spots_for("workshops").size(), 12, "Tama goes between the farm's buildings (and her store)")
 	assert_true(life.spots_for("debris").size() >= 2, "Iwao clears the debris")
