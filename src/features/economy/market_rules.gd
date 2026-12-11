@@ -92,7 +92,7 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
-	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",

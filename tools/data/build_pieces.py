@@ -69,7 +69,8 @@ P = [
     ("dango_cafe", "Dango café", "RESTAURANT", (4, 4), lv("town_dango_shop", 3), 320, 3, [LAND], dict(needs_path=True, town="dango_cafe", icon="town_dango_cafe")),
     ("izakaya", "Izakaya", "RESTAURANT", (4, 4), lv("town_izakaya", 3), 420, 7, [LAND], dict(needs_path=True, town="izakaya", icon="town_izakaya")),
     # boat stalls 2x3 on water, moored by a pier or the bank
-    ("lantern_boat_stall", "Lantern boat stall", "BOAT", (2, 3), [W + "boat_lantern_a.glb"], 260, 7, [SHALLOW, DEEP], dict(needs_path=True, on_water=True, town="sushi", icon="boat_stall", needs_water="river")),
+    ("lantern_boat_stall", "Lantern boat stall", "BOAT", (3, 2), [W + "boat_stall_a.glb"],  # (D259: the bigger floating shop)
+      260, 7, [SHALLOW, DEEP], dict(needs_path=True, on_water=True, town="sushi", icon="boat_stall", needs_water="river")),
     # homes: residents are the daily customers
     ("townhouse", "Townhouse", "HOME", (2, 3), [W + "town_machiya_a.glb"], 80, 1, [LAND], dict(needs_path=True, town="home_machiya_a", icon="home")),
     ("shop_house", "Shop-house", "HOME", (2, 3), [W + "town_machiya_b.glb"], 110, 1, [LAND], dict(needs_path=True, town="home_machiya_b", icon="home")),

@@ -3699,3 +3699,20 @@ Ishida beside it; a proper 土地屋 building is on the asset list.
   townsman model. Each sells 6 of the day's catch at 60% of its price (lake: carp, clams, ayu; once the sea is open,
   sea fish too, including octopus for takoyaki).
 Odds and prices are **first guesses**.
+
+## D259 — The sea's ships, and a bigger boat stall (11 Dec, items 26–27)
+- **Ships** (`Ships`, once the sea is open): each comes and goes on a fixed real-time schedule read from the clock
+  (rule 5): the **cargo ship** in port 20 min, away 40; the **trader ship** in port 15 min, away 45 (offset so they
+  overlap only sometimes). They glide in from the open sea to a berth in deep water by the port and out again.
+  Notifications: when a ship is in port, and **5 minutes before it leaves** (tap: its window).
+  - Cargo: 6 crates of goods from the town's goods pool; each filled pays its value ×1.35 and XP; all six, 3
+    kokorozuke and a rare seed chance. A new list each visit.
+  - Trader: 3 rare seed packets (4+ kokorozuke) and a rare sapling (12 kokorozuke), a few of each a visit.
+- **Models:** `cargo_ship_a` (a coastal freighter stacked with crates and bales, a furled sail) and `trader_ship_a`
+  (a tall sailing ship, a big pale sail with a red band, a lacquered stern castle, chests and jars), made with the
+  world kit (`world_objects.py`).
+- **Boat stall:** the lantern boat stall's model was a 2 m lantern boat on a 4×6 m spot; it is now `boat_stall_a`, a
+  5.8 m floating shop (a roofed cabin on posts, a counter with sushi plates under an indigo noren, red lanterns along
+  the eaves, a prow lantern). Its footprint turns to 3×2 so the long boat fits (a stall already placed keeps its
+  cells; the owner's eye if one overlaps).
+Schedules and prices are **first guesses**.

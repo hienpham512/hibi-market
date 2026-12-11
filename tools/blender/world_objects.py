@@ -3235,13 +3235,102 @@ def bpy_scale(name_prefix, sx, sy):
     bpy.ops.object.transform_apply(scale=True)
 
 
+def boat_stall_big():
+    """D259 (the owner: "the boat store is too small: redraw it bigger and more beautiful"): a floating shop the size
+    of its spot (about 5.6 m by 3 m): a long wooden hull with a raised prow, a plank deck, a tiled gable roof on four
+    posts over an open front with a counter of goods under an indigo noren, red lanterns along the eaves, a paper
+    lantern on a pole at the prow, a coil of rope and a mooring rope down to the water."""
+    k.reset()
+    kt = Kit(111)
+    hull_at("Hull", 5.8, 2.9, 0.75, 0.3, kt.wood, rise=0.5, rings=13)
+    k.box("Wale", (5.0, 0.08, 0.1), (0, -1.38, 0.38), kt.dark, bevel=0.02, segments=1)
+    k.box("Wale", (5.0, 0.08, 0.1), (0, 1.38, 0.38), kt.dark, bevel=0.02, segments=1)
+    k.box("Deck", (4.6, 2.4, 0.05), (0, 0, 0.42), kt.pale[0], bevel=0.01, segments=1)
+    top = 0.45 + 2.0
+    for x in (-1.6, 1.6):
+        for y in (-0.95, 0.95):
+            k.box("Post", (0.14, 0.14, 2.0), (x, y, 0.45 + 1.0), kt.dark, bevel=0.02, segments=1)
+    k.box("BeamFront", (3.5, 0.16, 0.18), (0, -0.95, top), kt.dark, bevel=0.02, segments=1)
+    k.box("BeamBack", (3.5, 0.16, 0.18), (0, 0.95, top), kt.dark, bevel=0.02, segments=1)
+    k.gable_roof("Roof", 3.6, 2.1, 0.7, (0, 0, top + 0.08), kt.tile, overhang=0.4, rnd=kt.rnd)
+    for x in (-1.85, 1.85):
+        k.prism("Gable", [(-1.05, 0.0), (1.05, 0.0), (0.0, 0.68)], 0.06, (x, 0, top + 0.08), kt.wood, bevel=0.012)
+    k.box("BackWall", (3.2, 0.08, 1.6), (0, 0.92, 0.45 + 0.8), kt.planks[0], bevel=0.01, segments=1)
+    k.box("Counter", (3.0, 0.5, 0.75), (0, -0.7, 0.45 + 0.375), kt.wood, bevel=0.03)
+    k.box("CounterTop", (3.15, 0.6, 0.06), (0, -0.7, 0.45 + 0.78), kt.light, bevel=0.015, segments=1)
+    for i, x in enumerate((-1.1, -0.4, 0.35, 1.05)):
+        k.cyl(f"Plate{i}", 0.18, 0.03, (x, -0.72, 0.45 + 0.83), k.mat("Plate", (0.95, 0.93, 0.86)), verts=16)
+        k.blob(f"Sushi{i}", (0.16, 0.08, 0.05), (x, -0.72, 0.45 + 0.87), k.mat("Rice", (0.98, 0.97, 0.94)))
+        k.blob(f"Topping{i}", (0.15, 0.08, 0.025), (x, -0.72, 0.45 + 0.905), k.mat(f"Fish{i % 2}", ((0.96, 0.52, 0.40), (0.98, 0.74, 0.60))[i % 2]))
+    noren(kt, (0, -1.0, top - 0.12), 3.0, 0.55, "noren_indigo")
+    for i, x in enumerate((-1.5, -0.5, 0.5, 1.5)):
+        lantern(kt, f"EaveLantern{i}", (x, -1.15, top - 0.95), scale=0.85, paper=kt.paper, cord=0.25)
+    k.cyl("ProwPole", 0.03, 1.6, (2.55, 0, 1.2), kt.dark, verts=8, rot=(0, 0.3, 0))
+    lantern(kt, "ProwLantern", (2.85, 0, 1.75), scale=1.1, cord=0.12)
+    k.cyl("RopeCoil", 0.2, 0.08, (-2.2, 0.6, 0.48), k.mat("Rope", (0.84, 0.74, 0.52)), verts=14)
+    k.cyl("MooringRope", 0.025, 1.4, (-2.7, -1.2, 0.1), k.mat("Rope", (0.84, 0.74, 0.52)), verts=6, rot=(0.9, 0.3, 0))
+    k.box("Sign", (1.0, 0.06, 0.4), (0, -1.0, top + 0.95), kt.dark, bevel=0.02, segments=1)
+    return "boat_stall_a"
+
+
+def cargo_ship():
+    """D259: the port's cargo ship (a sturdy coastal freighter, bezaisen-like): a long hull, a deck stacked with wooden
+    crates and straw bales, a short mast with a furled sail, a little stern cabin, lanterns."""
+    k.reset()
+    kt = Kit(112)
+    hull_at("Hull", 10.0, 3.6, 1.2, 0.5, kt.wood, rise=0.9, rings=15)
+    k.box("Deck", (8.4, 3.0, 0.06), (0, 0, 0.7), kt.pale[0], bevel=0.01, segments=1)
+    for i in range(10):  # (crates in two rows, some stacked)
+        x = -3.0 + (i % 5) * 1.1
+        y = -0.65 if i < 5 else 0.65
+        h = 0.7 + (0.7 if (i * 7) % 3 == 0 else 0.0)
+        k.box(f"Crate{i}", (0.9, 0.9, 0.7), (x, y, 0.73 + 0.35), kt.planks[i % len(kt.planks)], bevel=0.03)
+        if h > 0.8:
+            k.box(f"CrateTop{i}", (0.8, 0.8, 0.6), (x, y, 0.73 + 0.7 + 0.3), kt.planks[(i + 1) % len(kt.planks)], bevel=0.03)
+    for i in range(3):
+        k.cyl(f"Bale{i}", 0.35, 0.8, (2.4, -0.8 + i * 0.8, 1.08), kt.straw[i % len(kt.straw)], verts=12, rot=(math.pi / 2, 0, 0))
+    k.cyl("Mast", 0.11, 5.0, (0.8, 0, 3.2), kt.dark, verts=10)
+    k.cyl("Yard", 0.07, 4.2, (0.8, 0, 5.2), kt.dark, verts=8, rot=(math.pi / 2, 0, 0))
+    k.cyl("FurledSail", 0.18, 4.0, (0.8, 0, 5.05), k.mat("Sail", (0.94, 0.90, 0.80)), verts=10, rot=(math.pi / 2, 0, 0))
+    k.box("Cabin", (1.6, 2.2, 1.2), (-4.0, 0, 1.33), kt.wood, bevel=0.03)
+    k.box("CabinRoof", (1.9, 2.6, 0.12), (-4.0, 0, 2.0), kt.dark, bevel=0.03, segments=1)
+    lantern(kt, "SternLantern", (-4.95, 0, 2.0), scale=0.9, cord=0.2)
+    return "cargo_ship_a"
+
+
+def trader_ship():
+    """D259: the trader ship from other lands: a tall sailing ship with a big square sail in pale cloth with a red
+    band, a raised stern castle with a carved rail, banners, and a deck of chests and jars of foreign goods."""
+    k.reset()
+    kt = Kit(113)
+    hull_at("Hull", 11.0, 3.8, 1.4, 0.55, kt.charred, rise=1.2, rings=15)
+    k.box("Wale", (9.6, 0.1, 0.14), (0, -1.82, 0.7), k.mat("Lacquer", (0.62, 0.16, 0.12)), bevel=0.02, segments=1)
+    k.box("Wale", (9.6, 0.1, 0.14), (0, 1.82, 0.7), k.mat("Lacquer", (0.62, 0.16, 0.12)), bevel=0.02, segments=1)
+    k.box("Deck", (9.2, 3.2, 0.06), (0, 0, 0.82), kt.pale[0], bevel=0.01, segments=1)
+    k.cyl("Mast", 0.14, 7.5, (0.6, 0, 4.6), kt.dark, verts=10)
+    k.cyl("Yard", 0.08, 5.6, (0.6, 0, 7.6), kt.dark, verts=8, rot=(math.pi / 2, 0, 0))
+    k.box("Sail", (0.08, 5.2, 4.6), (0.75, 0, 5.2), k.mat("SailCloth", (0.95, 0.92, 0.84)), bevel=0.04)
+    k.box("SailBand", (0.1, 5.22, 0.6), (0.77, 0, 5.6), k.mat("SailRed", (0.80, 0.22, 0.18)), bevel=0.02, segments=1)
+    k.box("Castle", (2.4, 3.0, 1.4), (-4.0, 0, 1.55), kt.wood, bevel=0.04)
+    k.box("CastleRail", (2.5, 3.1, 0.12), (-4.0, 0, 2.35), k.mat("Lacquer", (0.62, 0.16, 0.12)), bevel=0.03, segments=1)
+    k.cyl("Banner", 0.04, 2.2, (-4.9, 1.2, 3.4), kt.dark, verts=6)
+    k.box("BannerCloth", (0.04, 0.6, 1.2), (-4.9, 1.5, 3.8), k.mat("BannerBlue", (0.20, 0.34, 0.62)), bevel=0.01, segments=1)
+    for i in range(4):
+        k.box(f"Chest{i}", (0.8, 0.55, 0.5), (2.4 + (i % 2) * 0.95, -0.6 + (i // 2) * 1.2, 1.1), k.mat("ChestRed", (0.58, 0.20, 0.14)), bevel=0.04)
+    for i in range(3):
+        k.lathe(f"Jar{i}", [(0.0, 0.0), (0.22, 0.0), (0.3, 0.25), (0.26, 0.5), (0.14, 0.62), (0.0, 0.62)], (-1.6 + i * 0.6, 0.9, 0.85),
+                k.mat("Jar", (0.36, 0.42, 0.52)), verts=12)
+    lantern(kt, "BowLantern", (4.9, 0, 2.2), scale=1.0, cord=0.3)
+    return "trader_ship_a"
+
+
 # (tree_sakura, tree_pine, bamboo_clump are replaced by soft_trees.py and the bamboo's own model: out of "build all", D156)
 OBJECTS = {f.__name__: f for f in (
     hero_market_gate, river_railing, bench_wood, bench_felt, andon_post,
     farm_farmhouse, farm_kura_storehouse, farm_water_wheel, farm_well, farm_order_board,  # (farm_fish_pond: real_pond.py, D181)
     farm_signpost, paddy_plot, terrace_wall, debris_set,
     tea_bush_row, rock_cluster, boat_rowboat, boat_lantern_boat, floating_lantern,
-    mooring_post) + C4_OBJECTS}
+    mooring_post, boat_stall_big, cargo_ship, trader_ship) + C4_OBJECTS}
 for _kind in ("sweets_kitchen", "tea_roaster", "tofu_press", "feed_mill", "grill", "sushi_bench", "noodle_stall", "smokehouse"):
     for _lv in (1, 2, 3):
         OBJECTS[f"ws_{_kind}_lv{_lv}"] = (lambda kind=_kind, lv=_lv: workshop(kind, lv))

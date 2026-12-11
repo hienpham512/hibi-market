@@ -99,6 +99,9 @@ msgstr "%sが建ちました！"
 msgid "%s is happy!"
 msgstr "%sが喜んでいます！"
 
+msgid "%s is in port"
+msgstr "%sが港に着きました"
+
 msgid "%s is open!"
 msgstr "%sが開かれました！"
 
@@ -119,6 +122,9 @@ msgstr "%sが市の仲間に！下で仕事を選びましょう。"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%sはたくさん覚えました：レベル%d！"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%sはあと5分で出航します"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%sからの贈り物：%d袋の%sの種。"
@@ -369,6 +375,9 @@ msgstr "2文字以上"
 msgid "At most 16 letters"
 msgstr "16文字まで"
 
+msgid "At sea. It comes back in %s."
+msgstr "航海中です。あと%sで戻ります。"
+
 msgid "Atmosphere"
 msgstr "雰囲気"
 
@@ -497,6 +506,9 @@ msgstr "大きな声、川一番の魚。"
 
 msgid "Both ends on land, water between"
 msgstr "両端は陸、間は水に"
+
+msgid "Bought from the trader ship: %s"
+msgstr "交易船から買いました：%s"
 
 msgid "Breezy nights"
 msgstr "そよ風の夜"
@@ -831,6 +843,9 @@ msgstr "牛小屋"
 msgid "Cow feed"
 msgstr "牛のエサ"
 
+msgid "Crate loaded"
+msgstr "荷箱を積みました"
+
 msgid "Crates"
 msgstr "木箱"
 
@@ -1026,6 +1041,9 @@ msgstr "茶屋の夕方、月の夜"
 msgid "Evenings near the bridge"
 msgstr "橋のそばの夕方"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "全部の荷箱を積みました！心付けのご褒美です。"
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
 
@@ -1115,6 +1133,9 @@ msgstr "商い船の注文を2回こなす"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "倉庫にある品で棚をいっぱいにします。"
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "出航前に蔵の品で荷箱を満たしましょう。一つごとに良い稼ぎ、全部でご褒美です。"
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "注文に応えてくれたら、たっぷり払うよ。それに鶏を飼うといい。卵はどの港でも売れる。"
@@ -1280,6 +1301,9 @@ msgstr "品物"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "異国の品々を心付けで。"
 
 msgid "Goods ready"
 msgstr "完成品"
@@ -1862,6 +1886,9 @@ msgstr "小さな鈴"
 
 msgid "Live time"
 msgstr "実時間"
+
+msgid "Loaded"
+msgstr "積み込み済み"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "近くで見てみましょう：屋台をクリックして売上を見て、「正面から」で通りから眺めてみましょう。"
@@ -3315,6 +3342,9 @@ msgstr "壊れた桟橋"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "一番にぎわった時：%s、%d人の行列（%s）"
 
+msgid "The cargo ship"
+msgstr "貨物船"
+
 msgid "The cat"
 msgstr "ネコ"
 
@@ -3431,6 +3461,9 @@ msgstr "灯籠祭りがなくなってから、下の町はすっかり静かに
 
 msgid "The town has one already."
 msgstr "町にはもうあります。"
+
+msgid "The trader ship"
+msgstr "交易船"
 
 msgid "The trap is filling: %s left."
 msgstr "わなに魚が入るまで：あと%s。"
@@ -3861,6 +3894,9 @@ msgstr "前"
 msgid "at the counter"
 msgstr "カウンターで"
 
+msgid "back in %s"
+msgstr "あと%sで帰港"
+
 msgid "coins"
 msgstr "銭"
 
@@ -3881,6 +3917,9 @@ msgstr "たった今"
 
 msgid "kokorozuke"
 msgstr "心付け"
+
+msgid "leaves in %s"
+msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"

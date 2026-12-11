@@ -883,6 +883,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not fisher.is_empty():
 			open_fisherman(p as MarketBase, fisher)
 			return
+		var ship: String = _ship_at(point)
+		if not ship.is_empty():
+			open_ship(ship)
+			return
 	var npc: String = _npc_at(p, point)  # (D256: anyone else in the market: their card and story)
 	if not npc.is_empty():
 		open_npc_card(npc)
@@ -2977,6 +2981,7 @@ func _process(delta: float) -> void:
 		_notify_tick()
 		_plate_ready()
 		_services_tick()
+		_ships_tick()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -5509,6 +5514,26 @@ func overnight_shot(name: String) -> void:
 				_show_lost(m)
 				m.camera.target_zoom = 0.15
 				open_pharmacy())
+		"ships":
+			places.switch_to(&"market")
+			game.waters_open = ["river", "lake", "sea"]
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				for ship: String in Ships.SCHEDULE:
+					_show_ship(m, ship, {"docked": true})
+					var n: Node3D = _ship_nodes.get(ship)
+					if n != null:
+						n.position = _ship_spots[ship]
+						n.visible = true
+				var berth: Vector3 = _ship_spots.get("cargo", Vector3.ZERO)
+				var stall := (load("res://assets/models/world/boat_stall_a.glb") as PackedScene).instantiate() as Node3D
+				m.add_child(stall)
+				ToonMaterials.apply(stall)
+				stall.position = berth + Vector3(-10, LookDev.WATER_LEVEL + 0.25, 4)
+				m.camera.target_position = berth + Vector3(-4, 0, -4)
+				m.camera.target_zoom = 0.3
+				m.set_hour(12.0)
+				print("SHOT berths ", _ship_spots))
 		"farm_ground":
 			places.switch_to(&"farm")
 			var f: PlaceBase = places.places[&"farm"]
@@ -6204,3 +6229,150 @@ func open_fisherman(market: MarketBase, who: String) -> void:
 					hud.bubble.close()
 					_fly_from(market, c.position + Vector3(0, 1.4, 0), String(r.data.fish), "storehouse", mini(4, k)),
 				game.coins >= int(catch.price) * k, Money.t("%d銭") % (int(catch.price) * k), &"buy"))
+
+
+# --- the sea's ships (D259) ---------------------------------------------------------------------------------------------
+
+const SHIP_MODELS: Dictionary = {"cargo": "res://assets/models/world/cargo_ship_a.glb", "trader": "res://assets/models/world/trader_ship_a.glb"}
+const SHIP_NAMES: Dictionary = {"cargo": "The cargo ship", "trader": "The trader ship"}
+const _WORDS_SHIPS: Array = ["The cargo ship", "The trader ship"]  # i18n
+var _ship_nodes: Dictionary = {}    # ship -> Node3D
+var _ship_spots: Dictionary = {}    # ship -> Vector3 (its berth)
+var _ship_told: Dictionary = {}     # "ship:visit:leaving|back" -> true
+
+
+func _ships_tick() -> void:
+	if not Ships.open(game):
+		return
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	for ship: String in Ships.SCHEDULE:
+		var ph: Dictionary = Ships.phase(ship, game.now())
+		var key: String = "%s:%d" % [ship, int(ph.visit)]
+		if bool(ph.docked) and not _ship_told.has(key + ":back"):
+			_ship_told[key + ":back"] = true
+			if game.now() - (int(Ships.SCHEDULE[ship][0]) - int(ph.left)) >= 0:
+				var s: String = ship
+				notify("ship", tr("%s is in port") % tr(String(SHIP_NAMES[ship])), func() -> void: open_ship(s))
+		if bool(ph.docked) and int(ph.left) <= Ships.WARN_BEFORE and not _ship_told.has(key + ":leaving"):
+			_ship_told[key + ":leaving"] = true
+			var s2: String = ship
+			notify("ship", tr("%s leaves in 5 minutes") % tr(String(SHIP_NAMES[ship])), func() -> void: open_ship(s2))
+		if market != null and market.is_inside_tree():
+			_show_ship(market, ship, ph)
+
+
+## A ship at its berth by the port while in port, sailing in from the open sea and out again (a few seconds' glide).
+func _show_ship(market: MarketBase, ship: String, ph: Dictionary) -> void:
+	if not _ship_spots.has(ship):
+		var spot: Vector3 = _berth(market, ship)
+		if spot == Vector3.INF:
+			return
+		_ship_spots[ship] = spot
+	var node: Node3D = _ship_nodes.get(ship) as Node3D
+	if node == null or not is_instance_valid(node):
+		var scene := load(String(SHIP_MODELS[ship])) as PackedScene
+		if scene == null:
+			return
+		node = scene.instantiate()
+		node.name = "Ship_" + ship
+		market.add_child(node)
+		market.glow_points[node] = ToonMaterials.apply(node)
+		MeshMerge.merge(node)
+		node.rotation.y = PI / 2.0
+		node.position = (_ship_spots[ship] as Vector3) + Vector3(0, 0, 60)
+		node.visible = false
+		_ship_nodes[ship] = node
+	var berth: Vector3 = _ship_spots[ship]
+	var want: Vector3 = berth if bool(ph.docked) else berth + Vector3(0, 0, 60)
+	if node.position.distance_to(want) > 0.5:
+		node.visible = true
+		node.position = node.position.move_toward(want, 2.0)  # (2 m a second: it glides in and out)
+	elif not bool(ph.docked):
+		node.visible = false
+	node.position.y = LookDev.WATER_LEVEL + 0.25 + 0.05 * sin(Time.get_ticks_msec() / 900.0)
+
+
+## A berth in deep water near the port (each ship its own, apart).
+func _berth(market: MarketBase, ship: String) -> Vector3:
+	if market.world == null or market.world.grid == null:
+		return Vector3.INF
+	var grid: MarketGrid = market.world.grid
+	var port: Rect2 = (MarketGrid.PLOTS["port"][0] as Rect2)
+	var aim: Vector2 = port.get_center() + Vector2(0, port.size.y * 0.5 + 6.0) + (Vector2(-8, 0) if ship == "cargo" else Vector2(10, 0))
+	var best := Vector3.INF
+	var best_d: float = INF
+	for y: int in MarketGrid.SIZE.y:
+		for x: int in MarketGrid.SIZE.x:
+			var cell := Vector2i(x, y)
+			if grid.kind(cell) != "deep":
+				continue
+			var c: Vector2 = grid.center(cell)
+			var d: float = c.distance_to(aim)
+			var other: Variant = _ship_spots.get("trader" if ship == "cargo" else "cargo")
+			if other != null and Vector2((other as Vector3).x, (other as Vector3).z).distance_to(c) < 12.0:
+				continue
+			if d < best_d:
+				best_d = d
+				best = Vector3(c.x, 0, c.y)
+	return best
+
+
+func _ship_at(point: Vector3) -> String:
+	for ship: Variant in _ship_nodes:
+		var n := _ship_nodes[ship] as Node3D
+		if n != null and is_instance_valid(n) and n.visible and Vector2(n.position.x - point.x, n.position.z - point.z).length() < 6.0:
+			return String(ship)
+	return ""
+
+
+func open_ship(ship: String) -> void:
+	var w := CatalogWindow.new()
+	var ph: Dictionary = Ships.phase(ship, game.now())
+	w.title = tr(String(SHIP_NAMES[ship])) + "  ·  " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left))))
+	w.tabs = [["ship", tr(String(SHIP_NAMES[ship])), func(win: CatalogWindow) -> void: _ship_tab(win, ship)]]
+	open_window(w)
+
+
+func _ship_tab(w: CatalogWindow, ship: String) -> void:
+	var ph: Dictionary = Ships.phase(ship, game.now())
+	if not bool(ph.docked):
+		w.note(tr("At sea. It comes back in %s.") % _time(int(ph.left)))
+		return
+	if ship == "cargo":
+		w.note(tr("Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."))
+		var list: Array = Ships.crates(game)
+		for i: int in list.size():
+			var e: Dictionary = list[i]
+			var item: ItemData = game.items.get(StringName(String(e.item))) as ItemData
+			var have: int = game.count(StringName(String(e.item)))
+			var idx: int = i
+			w.card(String(e.item), "%s ×%d" % [tr(item.display_name) if item != null else String(e.item), int(e.count)],
+				tr("Loaded") if bool(e.filled) else "%d / %d" % [have, int(e.count)], not bool(e.filled) and have >= int(e.count), func() -> void:
+					var r: BackendResult = await ask(&"fill_crate", {"index": idx})
+					if r.accepted:
+						_sound(&"knock")
+						hud.toast(tr("Crate loaded") + Money.t("  +%d銭") % int(r.data.coins))
+						if bool(r.data.all):
+							_sound(&"fanfare")
+							notify("ship", tr("Every crate loaded! A bonus of kokorozuke."), null)
+							_rare_found(r.data.get("rare", {}), tr(String(SHIP_NAMES["cargo"]))),
+				Color("8fd694") if bool(e.filled) else Color("ffd27a"))
+	else:
+		w.note(tr("Goods from other lands, for kokorozuke."))
+		var stock: Array = Ships.trader_stock(game)
+		for i: int in stock.size():
+			var e: Dictionary = stock[i]
+			var name_text: String
+			if String(e.kind) == "seed":
+				var crop: ItemData = game.items.get(StringName(String(e.id))) as ItemData
+				name_text = tr(crop.display_name) if crop != null else String(e.id)
+			else:
+				var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(e.id)))
+				name_text = tr(piece.display_name) if piece != null else String(e.id)
+			var idx: int = i
+			w.card(String(e.id) if String(e.kind) == "seed" else "sapling", name_text,
+				Money.t("%d心付") % int(e.price) + "  ·  ×%d" % int(e.left), int(e.left) > 0 and game.kokorozuke >= int(e.price), func() -> void:
+					var r: BackendResult = await ask(&"buy_trader", {"index": idx})
+					if r.accepted:
+						_sound(&"chime")
+						hud.toast(tr("Bought from the trader ship: %s") % name_text))

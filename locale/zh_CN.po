@@ -99,6 +99,9 @@ msgstr "%s建好了！"
 msgid "%s is happy!"
 msgstr "%s很开心！"
 
+msgid "%s is in port"
+msgstr "%s已经进港"
+
 msgid "%s is open!"
 msgstr "%s开放了！"
 
@@ -119,6 +122,9 @@ msgstr "%s加入了市集！在下面选择工作。"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s学到了很多：等级 %d！"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%s还有5分钟起航"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s送你一份礼物：%d 包%s种子。"
@@ -369,6 +375,9 @@ msgstr "至少 2 个字"
 msgid "At most 16 letters"
 msgstr "最多 16 个字"
 
+msgid "At sea. It comes back in %s."
+msgstr "正在海上，%s后返回。"
+
 msgid "Atmosphere"
 msgstr "氛围"
 
@@ -497,6 +506,9 @@ msgstr "嗓门洪亮，河边最好的鱼。"
 
 msgid "Both ends on land, water between"
 msgstr "两端在陆地，中间是水"
+
+msgid "Bought from the trader ship: %s"
+msgstr "从贸易船购得：%s"
 
 msgid "Breezy nights"
 msgstr "微风的夜晚"
@@ -831,6 +843,9 @@ msgstr "牛棚"
 msgid "Cow feed"
 msgstr "牛饲料"
 
+msgid "Crate loaded"
+msgstr "货箱已装船"
+
 msgid "Crates"
 msgstr "木箱"
 
@@ -1026,6 +1041,9 @@ msgstr "茶屋的傍晚，月夜"
 msgid "Evenings near the bridge"
 msgstr "桥边的傍晚"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "所有货箱都装好了！奖励心付。"
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "每件装饰和景点都会增加氛围。"
 
@@ -1115,6 +1133,9 @@ msgstr "完成 2 个商船订单"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "用仓库里的东西把货架摆满。"
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "在起航前用仓库的货物装满货箱：每箱报酬丰厚，全部装满还有奖励。"
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "完成我的订单，我会付好价钱。再养些鸡吧：鸡蛋在每个港口都好卖。"
@@ -1280,6 +1301,9 @@ msgstr "商品"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "货物来自仓库：在农场种植和制作。"
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "来自异国的货物，用心付购买。"
 
 msgid "Goods ready"
 msgstr "完成品"
@@ -1862,6 +1886,9 @@ msgstr "小铃铛"
 
 msgid "Live time"
 msgstr "实时"
+
+msgid "Loaded"
+msgstr "已装船"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "仔细看看：点击摊位查看销售，再试试“正面视角”从街上观看。"
@@ -3315,6 +3342,9 @@ msgstr "破旧的码头"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "最热闹的时刻：%s，%d人排队，时间%s"
 
+msgid "The cargo ship"
+msgstr "货船"
+
 msgid "The cat"
 msgstr "猫咪"
 
@@ -3431,6 +3461,9 @@ msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人
 
 msgid "The town has one already."
 msgstr "镇上已经有一座了。"
+
+msgid "The trader ship"
+msgstr "贸易船"
 
 msgid "The trap is filling: %s left."
 msgstr "鱼笼正在装鱼：还剩 %s。"
@@ -3861,6 +3894,9 @@ msgstr "前"
 msgid "at the counter"
 msgstr "在柜台"
 
+msgid "back in %s"
+msgstr "%s后返航"
+
 msgid "coins"
 msgstr "铜钱"
 
@@ -3881,6 +3917,9 @@ msgstr "刚刚"
 
 msgid "kokorozuke"
 msgstr "心付"
+
+msgid "leaves in %s"
+msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"

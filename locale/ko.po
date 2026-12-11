@@ -99,6 +99,9 @@ msgstr "%s 완성!"
 msgid "%s is happy!"
 msgstr "%s 님이 기뻐해요!"
 
+msgid "%s is in port"
+msgstr "%s이(가) 항구에 들어왔어요"
+
 msgid "%s is open!"
 msgstr "%s이(가) 열렸어요!"
 
@@ -119,6 +122,9 @@ msgstr "%s이(가) 시장에 합류! 아래에서 일을 골라요."
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s이(가) 많이 배웠어요: 레벨 %d!"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%s이(가) 5분 후에 출항해요"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s의 선물: 씨앗 %d봉지 (%s)."
@@ -369,6 +375,9 @@ msgstr "2글자 이상"
 msgid "At most 16 letters"
 msgstr "16글자까지"
 
+msgid "At sea. It comes back in %s."
+msgstr "항해 중이에요. %s 후에 돌아와요."
+
 msgid "Atmosphere"
 msgstr "분위기"
 
@@ -497,6 +506,9 @@ msgstr "우렁찬 목소리, 강에서 제일 좋은 생선."
 
 msgid "Both ends on land, water between"
 msgstr "양 끝은 땅, 가운데는 물"
+
+msgid "Bought from the trader ship: %s"
+msgstr "교역선에서 샀어요: %s"
 
 msgid "Breezy nights"
 msgstr "산들바람 부는 밤"
@@ -831,6 +843,9 @@ msgstr "외양간"
 msgid "Cow feed"
 msgstr "소 사료"
 
+msgid "Crate loaded"
+msgstr "짐 상자를 실었어요"
+
 msgid "Crates"
 msgstr "나무 상자"
 
@@ -1026,6 +1041,9 @@ msgstr "찻집의 저녁, 달밤"
 msgid "Evenings near the bridge"
 msgstr "다리 근처의 저녁"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "모든 상자를 실었어요! 고코로즈케 보너스예요."
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "장식과 명소는 모두 분위기를 올려요."
 
@@ -1115,6 +1133,9 @@ msgstr "상선 주문 2번 처리하기"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "창고에 있는 물건으로 선반을 가득 채워요."
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "출항 전에 창고 물건으로 상자를 채우세요. 하나마다 보수가 좋고, 전부 채우면 보너스예요."
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "내 주문을 채워 주면 후하게 쳐 주지. 닭도 길러 봐요. 달걀은 어느 항구에서나 팔려요."
@@ -1280,6 +1301,9 @@ msgstr "물건"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "다른 나라의 물건을 고코로즈케로."
 
 msgid "Goods ready"
 msgstr "완성품"
@@ -1862,6 +1886,9 @@ msgstr "작은 방울"
 
 msgid "Live time"
 msgstr "실시간"
+
+msgid "Loaded"
+msgstr "실음"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "가까이 보기: 노점을 눌러 판매를 보고, '정면 보기'로 거리에서 바라보세요."
@@ -3315,6 +3342,9 @@ msgstr "부서진 부두"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "가장 붐빈 순간: %s, %d명 줄 (%s)"
 
+msgid "The cargo ship"
+msgstr "화물선"
+
 msgid "The cat"
 msgstr "고양이"
 
@@ -3431,6 +3461,9 @@ msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가�
 
 msgid "The town has one already."
 msgstr "마을에 이미 하나 있어요."
+
+msgid "The trader ship"
+msgstr "교역선"
 
 msgid "The trap is filling: %s left."
 msgstr "통발이 차는 중: %s 남았어요."
@@ -3861,6 +3894,9 @@ msgstr "전"
 msgid "at the counter"
 msgstr "계산대에서"
 
+msgid "back in %s"
+msgstr "%s 후 귀항"
+
 msgid "coins"
 msgstr "전"
 
@@ -3881,6 +3917,9 @@ msgstr "방금"
 
 msgid "kokorozuke"
 msgstr "고코로즈케"
+
+msgid "leaves in %s"
+msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."

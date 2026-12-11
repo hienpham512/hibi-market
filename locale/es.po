@@ -99,6 +99,9 @@ msgstr "¡%s construido!"
 msgid "%s is happy!"
 msgstr "¡%s está feliz!"
 
+msgid "%s is in port"
+msgstr "%s está en el puerto"
+
 msgid "%s is open!"
 msgstr "¡%s está abierto!"
 
@@ -119,6 +122,9 @@ msgstr "¡%s se une al mercado! Elige su trabajo abajo."
 
 msgid "%s learned a lot: level %d!"
 msgstr "¡%s aprendió mucho: nivel %d!"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%s zarpa en 5 minutos"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s te deja un regalo: %d semillas de %s."
@@ -369,6 +375,9 @@ msgstr "Al menos 2 letras"
 msgid "At most 16 letters"
 msgstr "16 letras como máximo"
 
+msgid "At sea. It comes back in %s."
+msgstr "En el mar. Vuelve en %s."
+
 msgid "Atmosphere"
 msgstr "Ambiente"
 
@@ -497,6 +506,9 @@ msgstr "Voz potente, el mejor pescado del río."
 
 msgid "Both ends on land, water between"
 msgstr "Ambos extremos en tierra, agua en medio"
+
+msgid "Bought from the trader ship: %s"
+msgstr "Comprado al barco mercante: %s"
 
 msgid "Breezy nights"
 msgstr "Noches de brisa"
@@ -831,6 +843,9 @@ msgstr "Establo"
 msgid "Cow feed"
 msgstr "Pienso para vacas"
 
+msgid "Crate loaded"
+msgstr "Caja cargada"
+
 msgid "Crates"
 msgstr "Cajas"
 
@@ -1026,6 +1041,9 @@ msgstr "Tardes en la casa de té, noches de luna"
 msgid "Evenings near the bridge"
 msgstr "Tardes cerca del puente"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "¡Todas las cajas cargadas! Una bonificación de kokorozuke."
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Cada decoración y atracción suma ambiente."
 
@@ -1115,6 +1133,9 @@ msgstr "Completa 2 pedidos del barco mercante"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Llena cada hueco del estante con lo que hay en el almacén."
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "Llena sus cajas desde tu almacén antes de que zarpe: cada una paga bien, todas dan un extra."
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "Completa mis pedidos y pagaré bien. Y cría gallinas: los huevos se venden en todos los puertos."
@@ -1280,6 +1301,9 @@ msgstr "Productos"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Los productos salen de tu almacén: cultívalos y fabrícalos en la granja."
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "Mercancías de otras tierras, por kokorozuke."
 
 msgid "Goods ready"
 msgstr "Productos listos"
@@ -1862,6 +1886,9 @@ msgstr "Campanilla"
 
 msgid "Live time"
 msgstr "Hora real"
+
+msgid "Loaded"
+msgstr "Cargada"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Mira más de cerca: haz clic en tu puesto para ver sus ventas y prueba la Vista frontal desde la calle."
@@ -3315,6 +3342,9 @@ msgstr "El muelle roto"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "El momento de más ajetreo: %s, %d en la cola a las %s"
 
+msgid "The cargo ship"
+msgstr "El barco de carga"
+
 msgid "The cat"
 msgstr "El gato"
 
@@ -3431,6 +3461,9 @@ msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en s
 
 msgid "The town has one already."
 msgstr "El pueblo ya tiene uno."
+
+msgid "The trader ship"
+msgstr "El barco mercante"
 
 msgid "The trap is filling: %s left."
 msgstr "La nasa se está llenando: faltan %s."
@@ -3861,6 +3894,9 @@ msgstr "atrás"
 msgid "at the counter"
 msgstr "en el mostrador"
 
+msgid "back in %s"
+msgstr "vuelve en %s"
+
 msgid "coins"
 msgstr "monedas"
 
@@ -3881,6 +3917,9 @@ msgstr "ahora mismo"
 
 msgid "kokorozuke"
 msgstr "kokorozuke"
+
+msgid "leaves in %s"
+msgstr "zarpa en %s"
 
 msgid "make it at the feed mill."
 msgstr "hazlo en el molino de pienso."

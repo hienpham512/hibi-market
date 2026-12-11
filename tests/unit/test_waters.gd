@@ -64,3 +64,36 @@ func test_the_market_needs_its_waters() -> void:
 	game.land_plots = ["west_town"]
 	assert_eq(_ask(&"buy_plot", {"plot": "port"}).error, &"water_closed", "the port needs the sea")
 	_teardown()
+
+
+## D259: the ships come and go on their schedule; the cargo ship's crates; the trader ship's goods for kokorozuke.
+func test_ships() -> void:
+	var clock := FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	var ph: Dictionary = Ships.phase("cargo", clock.time)
+	var cycle: int = int(Ships.SCHEDULE.cargo[0]) + int(Ships.SCHEDULE.cargo[1])
+	assert_eq(Ships.phase("cargo", clock.time + cycle).visit, int(ph.visit) + 1, "one visit a cycle")
+	while not bool(Ships.phase("cargo", clock.time).docked):
+		clock.time += 60
+	assert_eq(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).error, &"not_ready", "not before the sea opens")
+	game.waters_open = ["river", "lake", "sea"]
+	game.lots["veg"] = "vegetable_store"
+	game.level = 10
+	var list: Array = Ships.crates(game)
+	assert_true(list.size() > 0, "a list of crates")
+	game.add_item(StringName(String(list[0].item)), int(list[0].count))
+	var coins: int = game.coins
+	assert_true(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).accepted and game.coins > coins, "a crate pays")
+	while not bool(Ships.phase("trader", clock.time).docked):
+		clock.time += 60
+	var stock: Array = Ships.trader_stock(game)
+	game.kokorozuke = 100
+	assert_true(backend.submit(BackendRequest.new(&"buy_trader", {"index": 0})).accepted, "bought for kokorozuke")
+	assert_true(game.kokorozuke < 100, "paid in kokorozuke")
+	UtcClock.set_shared(null)

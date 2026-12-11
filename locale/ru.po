@@ -99,6 +99,9 @@ msgstr "%s построено!"
 msgid "%s is happy!"
 msgstr "%s доволен!"
 
+msgid "%s is in port"
+msgstr "%s в порту"
+
 msgid "%s is open!"
 msgstr "%s открыт!"
 
@@ -119,6 +122,9 @@ msgstr "%s теперь на рынке! Выберите работу ниже.
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s многому научился: уровень %d!"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%s отплывает через 5 минут"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s оставляет подарок: %d пакетов семян (%s)."
@@ -369,6 +375,9 @@ msgstr "Не меньше 2 букв"
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
 
+msgid "At sea. It comes back in %s."
+msgstr "В море. Вернётся через %s."
+
 msgid "Atmosphere"
 msgstr "Атмосфера"
 
@@ -497,6 +506,9 @@ msgstr "Громкий голос, лучшая рыба на реке."
 
 msgid "Both ends on land, water between"
 msgstr "Оба конца на земле, вода между ними"
+
+msgid "Bought from the trader ship: %s"
+msgstr "Куплено на торговом корабле: %s"
 
 msgid "Breezy nights"
 msgstr "Ветреные ночи"
@@ -831,6 +843,9 @@ msgstr "Коровник"
 msgid "Cow feed"
 msgstr "Корм для коров"
 
+msgid "Crate loaded"
+msgstr "Ящик погружен"
+
 msgid "Crates"
 msgstr "Ящики"
 
@@ -1026,6 +1041,9 @@ msgstr "Вечера в чайной, лунные ночи"
 msgid "Evenings near the bridge"
 msgstr "Вечера у моста"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "Все ящики погружены! Награда — кокородзукэ."
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
 
@@ -1115,6 +1133,9 @@ msgstr "Выполните 2 заказа торговой лодки"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "Заполните ящики товарами со склада до отплытия: каждый хорошо оплачивается, все вместе — награда."
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "Выполняйте мои заказы — заплачу щедро. И заведите кур: яйца продаются в любом порту."
@@ -1280,6 +1301,9 @@ msgstr "Товары"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "Товары из дальних земель — за кокородзукэ."
 
 msgid "Goods ready"
 msgstr "Готовые товары"
@@ -1862,6 +1886,9 @@ msgstr "Колокольчик"
 
 msgid "Live time"
 msgstr "Реальное время"
+
+msgid "Loaded"
+msgstr "Погружено"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Посмотрите поближе: нажмите на лавку, чтобы увидеть продажи, и попробуйте «Вид спереди» с улицы."
@@ -3315,6 +3342,9 @@ msgstr "Сломанный причал"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "Самый оживлённый момент: %s, %d в очереди в %s"
 
+msgid "The cargo ship"
+msgstr "Грузовой корабль"
+
 msgid "The cat"
 msgstr "Кошка"
 
@@ -3431,6 +3461,9 @@ msgstr "С тех пор как прекратился праздник фона
 
 msgid "The town has one already."
 msgstr "В городе уже есть такое."
+
+msgid "The trader ship"
+msgstr "Торговый корабль"
 
 msgid "The trap is filling: %s left."
 msgstr "Ловушка наполняется: осталось %s."
@@ -3861,6 +3894,9 @@ msgstr "назад"
 msgid "at the counter"
 msgstr "у прилавка"
 
+msgid "back in %s"
+msgstr "вернётся через %s"
+
 msgid "coins"
 msgstr "монет"
 
@@ -3881,6 +3917,9 @@ msgstr "только что"
 
 msgid "kokorozuke"
 msgstr "кокородзукэ"
+
+msgid "leaves in %s"
+msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."

@@ -99,6 +99,9 @@ msgstr "Đã xây xong %s!"
 msgid "%s is happy!"
 msgstr "%s rất vui!"
 
+msgid "%s is in port"
+msgstr "%s đã cập cảng"
+
 msgid "%s is open!"
 msgstr "%s đã mở!"
 
@@ -119,6 +122,9 @@ msgstr "%s gia nhập khu chợ! Chọn việc ở dưới."
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s đã học được nhiều: cấp %d!"
+
+msgid "%s leaves in 5 minutes"
+msgstr "%s sẽ rời cảng sau 5 phút"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s để lại quà: %d gói hạt %s."
@@ -369,6 +375,9 @@ msgstr "Ít nhất 2 chữ"
 msgid "At most 16 letters"
 msgstr "Tối đa 16 chữ"
 
+msgid "At sea. It comes back in %s."
+msgstr "Đang ngoài khơi. Sẽ quay lại sau %s."
+
 msgid "Atmosphere"
 msgstr "Không khí"
 
@@ -497,6 +506,9 @@ msgstr "Giọng sang sảng, cá ngon nhất bến sông."
 
 msgid "Both ends on land, water between"
 msgstr "Hai đầu trên đất, giữa là nước"
+
+msgid "Bought from the trader ship: %s"
+msgstr "Đã mua từ thuyền buôn: %s"
 
 msgid "Breezy nights"
 msgstr "Những đêm gió nhẹ"
@@ -831,6 +843,9 @@ msgstr "Chuồng bò"
 msgid "Cow feed"
 msgstr "Thức ăn cho bò"
 
+msgid "Crate loaded"
+msgstr "Đã chất thùng hàng"
+
 msgid "Crates"
 msgstr "Thùng thưa"
 
@@ -1026,6 +1041,9 @@ msgstr "Buổi tối ở quán trà, đêm trăng"
 msgid "Evenings near the bridge"
 msgstr "Buổi tối gần cây cầu"
 
+msgid "Every crate loaded! A bonus of kokorozuke."
+msgstr "Đã chất xong mọi thùng! Thưởng thêm kokorozuke."
+
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Mỗi đồ trang trí và điểm tham quan đều thêm bầu không khí."
 
@@ -1115,6 +1133,9 @@ msgstr "Hoàn thành 2 đơn của thuyền buôn"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Lấp đầy mọi chỗ trên kệ bằng hàng trong kho."
+
+msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
+msgstr "Hãy chất đầy các thùng bằng hàng trong kho trước khi tàu rời đi: mỗi thùng trả hậu, đủ cả thì được thưởng."
 
 msgid "Fill my orders and I'll pay well. And raise some chickens: eggs sell in every port."
 msgstr "Giao đơn cho tôi, tôi trả hậu hĩnh. Và nuôi ít gà đi: trứng bán được ở mọi bến cảng."
@@ -1280,6 +1301,9 @@ msgstr "Hàng hóa"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
+
+msgid "Goods from other lands, for kokorozuke."
+msgstr "Hàng từ những vùng đất khác, đổi bằng kokorozuke."
 
 msgid "Goods ready"
 msgstr "Hàng đã xong"
@@ -1862,6 +1886,9 @@ msgstr "Chuông nhỏ"
 
 msgid "Live time"
 msgstr "Giờ thật"
+
+msgid "Loaded"
+msgstr "Đã chất"
 
 msgid "Look closer: click your stall to see its sales, then try Front view to watch it from the street."
 msgstr "Nhìn kỹ hơn: nhấn vào quầy để xem doanh thu, rồi thử Nhìn trực diện từ ngoài phố."
@@ -3315,6 +3342,9 @@ msgstr "Cầu tàu hỏng"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "Lúc đông nhất: %s, %d người xếp hàng lúc %s"
 
+msgid "The cargo ship"
+msgstr "Tàu chở hàng"
+
 msgid "The cat"
 msgstr "Mèo"
 
@@ -3431,6 +3461,9 @@ msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia
 
 msgid "The town has one already."
 msgstr "Thị trấn đã có rồi."
+
+msgid "The trader ship"
+msgstr "Thuyền buôn"
 
 msgid "The trap is filling: %s left."
 msgstr "Lờ đang đầy dần: còn %s."
@@ -3861,6 +3894,9 @@ msgstr "trước"
 msgid "at the counter"
 msgstr "ở quầy"
 
+msgid "back in %s"
+msgstr "quay lại sau %s"
+
 msgid "coins"
 msgstr "xu"
 
@@ -3881,6 +3917,9 @@ msgstr "vừa xong"
 
 msgid "kokorozuke"
 msgstr "kokorozuke"
+
+msgid "leaves in %s"
+msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
