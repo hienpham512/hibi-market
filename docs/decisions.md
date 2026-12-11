@@ -4331,3 +4331,9 @@ fillable counts 1; the ship's crate once its goods are in, 2.
   #39 builds on it), today's special, the **customers in town now**, the notification bell.
 - The place plaques (Farm, Market, Forest) moved to the bottom left, where the day sign was.
 - Pictures `hud_market`, `hud_farm`, `hud_menus` (both menus open).
+
+## D316 — Polish-02 #20: the Town level card opens the town's analytics (11 Dec 2026)
+The town overview (polish-01 #44) opens on a new **Overview** tab: the town (stalls, stores, restaurants, homes,
+citizens / room, atmosphere), today (customers served, walked away, earned, spent, profit), the last days' income as
+small bars (the last 7 kept days), the farm (plots, crops growing, ready, harvested today) and the bar to the next level.
+The Citizens, Progress, Market and Farm tabs stay for the details. Picture `town`.

@@ -30,6 +30,9 @@ msgstr "%d개가 떨어져 있어요"
 msgid "%d min"
 msgstr "%d분"
 
+msgid "%d more experience to level %d."
+msgstr "경험치 %d을 더 모으면 레벨 %d이 돼요."
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기, 손님 응대, 주문으로 모여요."
 
@@ -1008,6 +1011,9 @@ msgstr "짐 상자를 실었어요"
 msgid "Crates"
 msgstr "나무 상자"
 
+msgid "Crops growing"
+msgstr "자라는 작물"
+
 msgid "Cucumbers"
 msgstr "오이"
 
@@ -1733,6 +1739,9 @@ msgstr "수확 도감"
 
 msgid "Harvest per plot"
 msgstr "밭 하나 수확량"
+
+msgid "Harvested today"
+msgstr "오늘 수확"
 
 msgid "Harvested: %d"
 msgstr "수확: %d"
@@ -2574,6 +2583,9 @@ msgstr "농장과 시장 소식이 여기 모여요.\n설정에서 받을 종류
 msgid "Next hour: %s"
 msgstr "다음 한 시간: %s"
 
+msgid "Next level"
+msgstr "다음 레벨"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "다음: 대기열 %d칸, %d%% 더 빠르게"
 
@@ -2892,6 +2904,9 @@ msgstr "황무지: 이 밭은 판매 중이에요"
 msgid "Overlay (O): land, water, paths"
 msgstr "오버레이 (O): 땅, 물, 길"
 
+msgid "Overview"
+msgstr "개요"
+
 msgid "Packs the storehouse: more room."
 msgstr "창고를 정리해요: 공간이 늘어요."
 
@@ -3045,6 +3060,9 @@ msgstr "도자기 노점"
 msgid "Profit of the day"
 msgstr "오늘의 이익"
 
+msgid "Profit today"
+msgstr "오늘 수익"
+
 msgid "Progress"
 msgstr "진행"
 
@@ -3131,6 +3149,9 @@ msgstr "모두 읽음"
 
 msgid "Ready"
 msgstr "완성"
+
+msgid "Ready to harvest"
+msgstr "수확 가능"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "준비 완료! 시장은 밤낮으로 열려 있어요. 손님이 와서 줄을 서고 사 가요."
@@ -3576,6 +3597,9 @@ msgstr "빠른 배달 팁"
 msgid "Spending"
 msgstr "지출"
 
+msgid "Spent today"
+msgstr "오늘 지출"
+
 msgid "Spirits served at night today"
 msgstr "오늘 밤 응대한 요괴"
 
@@ -3909,6 +3933,9 @@ msgstr "장터 상품: %s (건설 모드에 보관)."
 msgid "The far bank"
 msgstr "건너편 강가"
 
+msgid "The farm"
+msgstr "농장"
+
 msgid "The farm grows"
 msgstr "농장이 넓어지다"
 
@@ -3944,6 +3971,9 @@ msgstr "이 땅은 이제 영원히 당신 거예요. 더 이상 임대료는 �
 
 msgid "The land office"
 msgstr "토지 사무소"
+
+msgid "The last days"
+msgstr "지난 며칠"
 
 msgid "The last seven markets"
 msgstr "최근 일곱 번의 장"
@@ -4034,6 +4064,9 @@ msgstr "절의 종"
 
 msgid "The temple gate"
 msgstr "절의 문"
+
+msgid "The town"
+msgstr "마을"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "등롱 축제가 멈춘 뒤로 아래 마을은 조용해졌단다. 가게는 문을 닫고 사람들은 떠났지."
@@ -4349,6 +4382,9 @@ msgstr "첫 손님이 계산대에 올 때까지 기다리세요."
 
 msgid "Waiting"
 msgstr "대기 중"
+
+msgid "Walked away from a line"
+msgstr "줄에서 떠난 손님"
 
 msgid "Walked away from a line: %d"
 msgstr "줄에서 떠난 손님: %d"

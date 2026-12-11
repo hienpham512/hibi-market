@@ -30,6 +30,9 @@ msgstr "%d por ahí"
 msgid "%d min"
 msgstr "%d min"
 
+msgid "%d more experience to level %d."
+msgstr "Faltan %d de experiencia para el nivel %d."
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Faltan %d de experiencia para el nivel %d: cosecha, haz productos, atiende clientes y cumple pedidos."
 
@@ -1008,6 +1011,9 @@ msgstr "Caja cargada"
 msgid "Crates"
 msgstr "Cajas"
 
+msgid "Crops growing"
+msgstr "Cultivos creciendo"
+
 msgid "Cucumbers"
 msgstr "Pepinos"
 
@@ -1733,6 +1739,9 @@ msgstr "Libro de cosechas"
 
 msgid "Harvest per plot"
 msgstr "Cosecha por parcela"
+
+msgid "Harvested today"
+msgstr "Cosechado hoy"
 
 msgid "Harvested: %d"
 msgstr "Cosechado: %d"
@@ -2574,6 +2583,9 @@ msgstr "Aquí se reúnen las noticias de la granja y del mercado.\nElige en los 
 msgid "Next hour: %s"
 msgstr "Próxima hora: %s"
 
+msgid "Next level"
+msgstr "Siguiente nivel"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Siguiente: %d huecos en la cola, %d%% más rápido"
 
@@ -2892,6 +2904,9 @@ msgstr "Terreno baldío: esta parcela está en venta"
 msgid "Overlay (O): land, water, paths"
 msgstr "Capa (O): terreno, agua, caminos"
 
+msgid "Overview"
+msgstr "Resumen"
+
 msgid "Packs the storehouse: more room."
 msgstr "Ordena el almacén: más espacio."
 
@@ -3045,6 +3060,9 @@ msgstr "Puesto de cerámica"
 msgid "Profit of the day"
 msgstr "Ganancia del día"
 
+msgid "Profit today"
+msgstr "Beneficio de hoy"
+
 msgid "Progress"
 msgstr "Progreso"
 
@@ -3131,6 +3149,9 @@ msgstr "Marcar todo como leído"
 
 msgid "Ready"
 msgstr "Listo"
+
+msgid "Ready to harvest"
+msgstr "Listo para cosechar"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "¡Listo! El mercado abre día y noche: los clientes vienen, hacen cola y compran."
@@ -3576,6 +3597,9 @@ msgstr "Propina por rapidez"
 msgid "Spending"
 msgstr "Gastos"
 
+msgid "Spent today"
+msgstr "Gastado hoy"
+
 msgid "Spirits served at night today"
 msgstr "Espíritus atendidos esta noche"
 
@@ -3909,6 +3933,9 @@ msgstr "El premio de la feria: %s (guardado en modo construcción)."
 msgid "The far bank"
 msgstr "La otra orilla"
 
+msgid "The farm"
+msgstr "La granja"
+
 msgid "The farm grows"
 msgstr "La granja crece"
 
@@ -3944,6 +3971,9 @@ msgstr "El terreno es tuyo para siempre: se acabó el alquiler."
 
 msgid "The land office"
 msgstr "La oficina de tierras"
+
+msgid "The last days"
+msgstr "Los últimos días"
 
 msgid "The last seven markets"
 msgstr "Los últimos siete mercados"
@@ -4034,6 +4064,9 @@ msgstr "La campana del templo"
 
 msgid "The temple gate"
 msgstr "La puerta del templo"
+
+msgid "The town"
+msgstr "El pueblo"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Desde que acabó el festival de los farolillos, el pueblo se quedó en silencio. Cerraron las tiendas, la gente se fue."
@@ -4349,6 +4382,9 @@ msgstr "Espera a que el primer cliente llegue al mostrador."
 
 msgid "Waiting"
 msgstr "En espera"
+
+msgid "Walked away from a line"
+msgstr "Se fueron de la fila"
 
 msgid "Walked away from a line: %d"
 msgstr "Se fueron de una cola: %d"

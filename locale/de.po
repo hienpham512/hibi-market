@@ -30,6 +30,9 @@ msgstr "%d liegen herum"
 msgid "%d min"
 msgstr "%d Min."
 
+msgid "%d more experience to level %d."
+msgstr "Noch %d Erfahrung bis Stufe %d."
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Noch %d Erfahrung bis Stufe %d: ernten, Waren herstellen, Kunden bedienen und Bestellungen erfüllen."
 
@@ -1008,6 +1011,9 @@ msgstr "Kiste verladen"
 msgid "Crates"
 msgstr "Kisten"
 
+msgid "Crops growing"
+msgstr "Wachsende Pflanzen"
+
 msgid "Cucumbers"
 msgstr "Gurken"
 
@@ -1733,6 +1739,9 @@ msgstr "Erntebuch"
 
 msgid "Harvest per plot"
 msgstr "Ernte pro Beet"
+
+msgid "Harvested today"
+msgstr "Heute geerntet"
 
 msgid "Harvested: %d"
 msgstr "Geerntet: %d"
@@ -2574,6 +2583,9 @@ msgstr "Neuigkeiten vom Hof und vom Markt sammeln sich hier.\nWähle in den Eins
 msgid "Next hour: %s"
 msgstr "Nächste Stunde: %s"
 
+msgid "Next level"
+msgstr "Nächste Stufe"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Nächste Stufe: %d Plätze, %d%% schneller"
 
@@ -2892,6 +2904,9 @@ msgstr "Verwildertes Land: dieses Beet ist zu verkaufen"
 msgid "Overlay (O): land, water, paths"
 msgstr "Übersicht (O): Land, Wasser, Wege"
 
+msgid "Overview"
+msgstr "Überblick"
+
 msgid "Packs the storehouse: more room."
 msgstr "Packt das Lager: mehr Platz."
 
@@ -3045,6 +3060,9 @@ msgstr "Töpferstand"
 msgid "Profit of the day"
 msgstr "Gewinn des Tages"
 
+msgid "Profit today"
+msgstr "Gewinn heute"
+
 msgid "Progress"
 msgstr "Fortschritt"
 
@@ -3131,6 +3149,9 @@ msgstr "Alle gelesen"
 
 msgid "Ready"
 msgstr "Fertig"
+
+msgid "Ready to harvest"
+msgstr "Erntereif"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "Fertig! Der Markt ist Tag und Nacht geöffnet: Kunden kommen, stellen sich an und kaufen."
@@ -3576,6 +3597,9 @@ msgstr "Trinkgeld fürs Tempo"
 msgid "Spending"
 msgstr "Ausgaben"
 
+msgid "Spent today"
+msgstr "Heute ausgegeben"
+
 msgid "Spirits served at night today"
 msgstr "Heute Nacht bediente Geister"
 
@@ -3909,6 +3933,9 @@ msgstr "Der Preis des Fests: %s (im Baumodus gelagert)."
 msgid "The far bank"
 msgstr "Das andere Ufer"
 
+msgid "The farm"
+msgstr "Der Hof"
+
 msgid "The farm grows"
 msgstr "Der Hof wächst"
 
@@ -3944,6 +3971,9 @@ msgstr "Das Land gehört dir für immer: keine Pacht mehr."
 
 msgid "The land office"
 msgstr "Das Grundbuchamt"
+
+msgid "The last days"
+msgstr "Die letzten Tage"
 
 msgid "The last seven markets"
 msgstr "Die letzten sieben Märkte"
@@ -4034,6 +4064,9 @@ msgstr "Die Tempelglocke"
 
 msgid "The temple gate"
 msgstr "Das Tempeltor"
+
+msgid "The town"
+msgstr "Die Stadt"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Seit das Laternenfest aufhörte, ist die Stadt unten still geworden. Läden schlossen, die Leute zogen weg."
@@ -4349,6 +4382,9 @@ msgstr "Warte, bis der erste Kunde an der Theke ist."
 
 msgid "Waiting"
 msgstr "Wartet"
+
+msgid "Walked away from a line"
+msgstr "Aus der Schlange gegangen"
 
 msgid "Walked away from a line: %d"
 msgstr "Aus der Schlange gegangen: %d"

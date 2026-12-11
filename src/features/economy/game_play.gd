@@ -7474,9 +7474,81 @@ func guide(id: String) -> void:
 func open_town() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Your town") + "  ·  " + tr("Town level") + " %d" % game.level
-	w.tabs = [["person", tr("Citizens"), _town_citizens], ["star", tr("Progress"), _town_progress],
+	w.tabs = [["chart", tr("Overview"), _town_overview], ["person", tr("Citizens"), _town_citizens], ["star", tr("Progress"), _town_progress],
 		["shop", tr("Market"), _town_market], ["hoe", tr("Farm"), _town_farm]]
 	open_window(w)
+
+
+## Polish-02 #20 (the owner: "the Town level card → an overview: analytics of the town"): everything at a glance:
+## what stands in town, who lives there and came today, money today and the last days, the farm, the next level.
+func _town_overview(w: CatalogWindow) -> void:
+	var counts: Dictionary = {"STALL": 0, "STORE": 0, "RESTAURANT": 0, "HOME": 0, "DECORATION": 0}
+	for p: Variant in game.market_pieces:
+		if bool((p as Dictionary).get("bp", false)):
+			continue
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(String((p as Dictionary).get("id", ""))))
+		if d == null:
+			continue
+		var cat: String = BuildPieceData.Category.keys()[d.category]
+		if counts.has(cat):
+			counts[cat] = int(counts[cat]) + 1
+	w.note(tr("The town"))
+	_town_line(w, "shop", tr("Stalls"), str(counts.STALL))
+	_town_line(w, "shop", tr("Stores"), str(counts.STORE))
+	_town_line(w, "oden", tr("Restaurants"), str(counts.RESTAURANT))
+	_town_line(w, "home", tr("Homes"), str(maxi(counts.HOME, game.built_now("home"))))
+	_town_line(w, "person", tr("Citizens"), "%d / %d" % [game.residents.size(), game.housing()])
+	_town_line(w, "lantern", tr("Atmosphere"), str(game.atmosphere))
+	w.note(tr("Today"))
+	var served: int = DayRecord.total(game.today.get("served_at", {}))
+	_town_line(w, "person", tr("Customers served today"), str(served))
+	_town_line(w, "heart", tr("Walked away from a line"), str(int(game.today.get("walked_away", 0))))
+	var earned: int = DayRecord.income(game.today)
+	var spent: int = DayRecord.spending(game.today)
+	_town_line(w, "coin", tr("Earned today"), Money.t("%d銭") % earned)
+	_town_line(w, "coin", tr("Spent today"), Money.t("%d銭") % spent)
+	_town_line(w, "coin", tr("Profit today"), Money.t("%d銭") % (earned - spent))
+	if not game.records.is_empty():  # (the last days' income, a small bar each)
+		w.note(tr("The last days"))
+		var bars := HBoxContainer.new()
+		bars.add_theme_constant_override(&"separation", 6)
+		var last: Array = game.records.slice(maxi(0, game.records.size() - 7))
+		var top: int = 1
+		for r: Variant in last:
+			top = maxi(top, DayRecord.income(r))
+		for r: Variant in last:
+			var col := VBoxContainer.new()
+			col.alignment = BoxContainer.ALIGNMENT_END
+			col.custom_minimum_size = Vector2(46, 90)
+			var bar := ColorRect.new()
+			bar.color = Color("ffd27a")
+			bar.custom_minimum_size = Vector2(30, maxf(3.0, 64.0 * DayRecord.income(r) / float(top)))
+			bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			col.add_child(bar)
+			col.add_child(_plain(tr("Day %d") % (int((r as Dictionary).get("day", 0)) + 1), 8))
+			bars.add_child(col)
+		w.row(bars)
+	w.note(tr("The farm"))
+	var growing: int = 0
+	var ripe: int = 0
+	for key: Variant in game.fields:
+		if MarketRules.growth(game, String(key)) >= 1.0:
+			ripe += 1
+		else:
+			growing += 1
+	_town_line(w, "hoe", tr("Plots"), "%d / %d" % [MarketRules.open_plots(game), MarketRules.all_plots()])
+	_town_line(w, "seed_bag", tr("Crops growing"), str(growing))
+	_town_line(w, "sickle", tr("Ready to harvest"), str(ripe))
+	_town_line(w, "sickle", tr("Harvested today"), str(int(game.today.get("harvests", 0))))
+	w.note(tr("Next level"))
+	var need: int = GameState.xp_for(game.level)
+	var bar2 := ProgressBar.new()
+	bar2.max_value = need
+	bar2.value = game.xp
+	bar2.show_percentage = false
+	bar2.custom_minimum_size = Vector2(0, 14)
+	w.row(bar2)
+	w.note(tr("%d more experience to level %d.") % [maxi(0, need - game.xp), game.level + 1])
 
 
 func _town_line(w: CatalogWindow, icon: String, words: String, value: String) -> void:

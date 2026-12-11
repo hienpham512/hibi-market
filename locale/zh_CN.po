@@ -30,6 +30,9 @@ msgstr "还有%d件散落各处"
 msgid "%d min"
 msgstr "%d分钟"
 
+msgid "%d more experience to level %d."
+msgstr "还差 %d 经验升到 %d 级。"
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客、完成订单都能获得。"
 
@@ -1008,6 +1011,9 @@ msgstr "货箱已装船"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Crops growing"
+msgstr "生长中的作物"
+
 msgid "Cucumbers"
 msgstr "黄瓜"
 
@@ -1733,6 +1739,9 @@ msgstr "收获图鉴"
 
 msgid "Harvest per plot"
 msgstr "每块地收获"
+
+msgid "Harvested today"
+msgstr "今日收获"
 
 msgid "Harvested: %d"
 msgstr "收获：%d"
@@ -2574,6 +2583,9 @@ msgstr "农场和集市的消息会汇集在这里。\n可在设置中选择想�
 msgid "Next hour: %s"
 msgstr "下一小时：%s"
 
+msgid "Next level"
+msgstr "下一级"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "下一级：队列 %d 个位置，快 %d%%"
 
@@ -2892,6 +2904,9 @@ msgstr "荒地：这块地正在出售"
 msgid "Overlay (O): land, water, paths"
 msgstr "叠加层 (O)：土地、水、道路"
 
+msgid "Overview"
+msgstr "概览"
+
 msgid "Packs the storehouse: more room."
 msgstr "整理仓库：空间更多。"
 
@@ -3045,6 +3060,9 @@ msgstr "陶器摊"
 msgid "Profit of the day"
 msgstr "当天利润"
 
+msgid "Profit today"
+msgstr "今日利润"
+
 msgid "Progress"
 msgstr "进度"
 
@@ -3131,6 +3149,9 @@ msgstr "全部已读"
 
 msgid "Ready"
 msgstr "完成"
+
+msgid "Ready to harvest"
+msgstr "可收获"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "准备好了！市集日夜开放：顾客会来排队购买。"
@@ -3576,6 +3597,9 @@ msgstr "快速小费"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spent today"
+msgstr "今日支出"
+
 msgid "Spirits served at night today"
 msgstr "今晚接待的妖怪"
 
@@ -3909,6 +3933,9 @@ msgstr "集市奖品：%s（已存放在建造模式中）。"
 msgid "The far bank"
 msgstr "对岸"
 
+msgid "The farm"
+msgstr "农场"
+
 msgid "The farm grows"
 msgstr "农场扩大"
 
@@ -3944,6 +3971,9 @@ msgstr "这块地永远是你的了：不用再付租金。"
 
 msgid "The land office"
 msgstr "土地事务所"
+
+msgid "The last days"
+msgstr "最近几天"
 
 msgid "The last seven markets"
 msgstr "最近七次市集"
@@ -4034,6 +4064,9 @@ msgstr "寺院的钟"
 
 msgid "The temple gate"
 msgstr "寺庙山门"
+
+msgid "The town"
+msgstr "小镇"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "自从灯笼节停办，山下的小镇就冷清了。店铺关门，人们搬走了。"
@@ -4349,6 +4382,9 @@ msgstr "等第一位顾客走到柜台。"
 
 msgid "Waiting"
 msgstr "等待中"
+
+msgid "Walked away from a line"
+msgstr "离开队伍的人"
 
 msgid "Walked away from a line: %d"
 msgstr "离开队伍的人：%d"

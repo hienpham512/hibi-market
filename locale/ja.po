@@ -30,6 +30,9 @@ msgstr "%d個が落ちています"
 msgid "%d min"
 msgstr "%d分"
 
+msgid "%d more experience to level %d."
+msgstr "あと経験値%dでレベル%dになります。"
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
 
@@ -1008,6 +1011,9 @@ msgstr "荷箱を積みました"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Crops growing"
+msgstr "育っている作物"
+
 msgid "Cucumbers"
 msgstr "きゅうり"
 
@@ -1733,6 +1739,9 @@ msgstr "収穫図鑑"
 
 msgid "Harvest per plot"
 msgstr "1区画の収穫"
+
+msgid "Harvested today"
+msgstr "今日の収穫"
 
 msgid "Harvested: %d"
 msgstr "収穫：%d"
@@ -2574,6 +2583,9 @@ msgstr "農園と市場のお知らせがここに集まります。\n設定で�
 msgid "Next hour: %s"
 msgstr "次の1時間：%s"
 
+msgid "Next level"
+msgstr "次のレベル"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "次：列に%d枠、%d%%速く"
 
@@ -2892,6 +2904,9 @@ msgstr "荒れ地：この区画は売り出し中"
 msgid "Overlay (O): land, water, paths"
 msgstr "重ね表示 (O)：土地、水、道"
 
+msgid "Overview"
+msgstr "概要"
+
 msgid "Packs the storehouse: more room."
 msgstr "蔵を詰めて整理：空きが増えます。"
 
@@ -3045,6 +3060,9 @@ msgstr "焼き物屋台"
 msgid "Profit of the day"
 msgstr "この日の利益"
 
+msgid "Profit today"
+msgstr "今日の利益"
+
 msgid "Progress"
 msgstr "進み具合"
 
@@ -3131,6 +3149,9 @@ msgstr "すべて既読"
 
 msgid "Ready"
 msgstr "できあがり"
+
+msgid "Ready to harvest"
+msgstr "収穫できる"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "準備完了！市は昼も夜も開いています。お客さんが来て、並んで、買っていきます。"
@@ -3576,6 +3597,9 @@ msgstr "早さのチップ"
 msgid "Spending"
 msgstr "支出"
 
+msgid "Spent today"
+msgstr "今日の支出"
+
 msgid "Spirits served at night today"
 msgstr "今夜応対した妖怪"
 
@@ -3909,6 +3933,9 @@ msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
 msgid "The far bank"
 msgstr "向こう岸"
 
+msgid "The farm"
+msgstr "農園"
+
 msgid "The farm grows"
 msgstr "農場が広がる"
 
@@ -3944,6 +3971,9 @@ msgstr "この土地はもうあなたのものです。地代はもういりま
 
 msgid "The land office"
 msgstr "土地の役所"
+
+msgid "The last days"
+msgstr "最近の日々"
 
 msgid "The last seven markets"
 msgstr "最近7回の市"
@@ -4034,6 +4064,9 @@ msgstr "お寺の鐘"
 
 msgid "The temple gate"
 msgstr "お寺の門"
+
+msgid "The town"
+msgstr "町"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "灯籠祭りがなくなってから、下の町はすっかり静かになった。店は閉まり、人は去っていった。"
@@ -4349,6 +4382,9 @@ msgstr "先頭のお客さんがカウンターに着くまで待ちましょう
 
 msgid "Waiting"
 msgstr "待ち"
+
+msgid "Walked away from a line"
+msgstr "列から帰った人"
 
 msgid "Walked away from a line: %d"
 msgstr "行列から帰った人：%d"

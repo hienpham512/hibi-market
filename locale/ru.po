@@ -30,6 +30,9 @@ msgstr "%d лежат где-то"
 msgid "%d min"
 msgstr "%d мин"
 
+msgid "%d more experience to level %d."
+msgstr "Ещё %d опыта до уровня %d."
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Ещё %d опыта до уровня %d: собирайте урожай, делайте товары, обслуживайте покупателей и выполняйте заказы."
 
@@ -1008,6 +1011,9 @@ msgstr "Ящик погружен"
 msgid "Crates"
 msgstr "Ящики"
 
+msgid "Crops growing"
+msgstr "Растущие культуры"
+
 msgid "Cucumbers"
 msgstr "Огурцы"
 
@@ -1733,6 +1739,9 @@ msgstr "Книга урожая"
 
 msgid "Harvest per plot"
 msgstr "Урожай с грядки"
+
+msgid "Harvested today"
+msgstr "Собрано сегодня"
 
 msgid "Harvested: %d"
 msgstr "Собрано: %d"
@@ -2574,6 +2583,9 @@ msgstr "Здесь собираются новости с фермы и рынк
 msgid "Next hour: %s"
 msgstr "Следующий час: %s"
 
+msgid "Next level"
+msgstr "Следующий уровень"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Далее: %d мест в очереди, на %d%% быстрее"
 
@@ -2892,6 +2904,9 @@ msgstr "Заросшая земля: эта грядка продаётся"
 msgid "Overlay (O): land, water, paths"
 msgstr "Слой (O): земля, вода, дорожки"
 
+msgid "Overview"
+msgstr "Обзор"
+
 msgid "Packs the storehouse: more room."
 msgstr "Укладывает склад: больше места."
 
@@ -3045,6 +3060,9 @@ msgstr "Прилавок керамики"
 msgid "Profit of the day"
 msgstr "Прибыль за день"
 
+msgid "Profit today"
+msgstr "Прибыль сегодня"
+
 msgid "Progress"
 msgstr "Прогресс"
 
@@ -3131,6 +3149,9 @@ msgstr "Прочитать все"
 
 msgid "Ready"
 msgstr "Готово"
+
+msgid "Ready to harvest"
+msgstr "Готово к сбору"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "Готово! Рынок открыт днём и ночью: покупатели приходят, встают в очередь и покупают."
@@ -3576,6 +3597,9 @@ msgstr "Чаевые за скорость"
 msgid "Spending"
 msgstr "Расходы"
 
+msgid "Spent today"
+msgstr "Потрачено сегодня"
+
 msgid "Spirits served at night today"
 msgstr "Духов обслужено ночью"
 
@@ -3909,6 +3933,9 @@ msgstr "Приз ярмарки: %s (убран, в режиме стройки)
 msgid "The far bank"
 msgstr "Дальний берег"
 
+msgid "The farm"
+msgstr "Ферма"
+
 msgid "The farm grows"
 msgstr "Ферма растёт"
 
@@ -3944,6 +3971,9 @@ msgstr "Земля ваша навсегда: аренды больше нет."
 
 msgid "The land office"
 msgstr "Земельная контора"
+
+msgid "The last days"
+msgstr "Последние дни"
 
 msgid "The last seven markets"
 msgstr "Последние семь рынков"
@@ -4034,6 +4064,9 @@ msgstr "Храмовый колокол"
 
 msgid "The temple gate"
 msgstr "Ворота храма"
+
+msgid "The town"
+msgstr "Город"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "С тех пор как прекратился праздник фонарей, город внизу затих. Лавки закрылись, люди уехали."
@@ -4349,6 +4382,9 @@ msgstr "Подождите, пока первый покупатель подо�
 
 msgid "Waiting"
 msgstr "Ждёт"
+
+msgid "Walked away from a line"
+msgstr "Ушли из очереди"
 
 msgid "Walked away from a line: %d"
 msgstr "Ушли из очереди: %d"

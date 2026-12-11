@@ -30,6 +30,9 @@ msgstr "%d món đang rơi đâu đó"
 msgid "%d min"
 msgstr "%d phút"
 
+msgid "%d more experience to level %d."
+msgstr "Còn %d kinh nghiệm nữa để lên cấp %d."
+
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, phục vụ khách và hoàn thành đơn."
 
@@ -1008,6 +1011,9 @@ msgstr "Đã chất thùng hàng"
 msgid "Crates"
 msgstr "Thùng thưa"
 
+msgid "Crops growing"
+msgstr "Cây đang lớn"
+
 msgid "Cucumbers"
 msgstr "Dưa chuột"
 
@@ -1733,6 +1739,9 @@ msgstr "Sổ thu hoạch"
 
 msgid "Harvest per plot"
 msgstr "Thu hoạch mỗi ô"
+
+msgid "Harvested today"
+msgstr "Thu hoạch hôm nay"
 
 msgid "Harvested: %d"
 msgstr "Thu hoạch: %d"
@@ -2574,6 +2583,9 @@ msgstr "Tin tức từ nông trại và khu chợ được gom ở đây.\nChọ
 msgid "Next hour: %s"
 msgstr "Giờ tới: %s"
 
+msgid "Next level"
+msgstr "Cấp tiếp theo"
+
 msgid "Next: %d places in the queue, %d%% faster"
 msgstr "Tiếp theo: %d chỗ trong hàng, nhanh hơn %d%%"
 
@@ -2892,6 +2904,9 @@ msgstr "Đất hoang: ô đất này đang bán"
 msgid "Overlay (O): land, water, paths"
 msgstr "Lớp phủ (O): đất, nước, đường"
 
+msgid "Overview"
+msgstr "Tổng quan"
+
 msgid "Packs the storehouse: more room."
 msgstr "Xếp gọn kho: thêm chỗ."
 
@@ -3045,6 +3060,9 @@ msgstr "Sạp gốm"
 msgid "Profit of the day"
 msgstr "Lợi nhuận trong ngày"
 
+msgid "Profit today"
+msgstr "Lợi nhuận hôm nay"
+
 msgid "Progress"
 msgstr "Tiến độ"
 
@@ -3131,6 +3149,9 @@ msgstr "Đọc tất cả"
 
 msgid "Ready"
 msgstr "Xong"
+
+msgid "Ready to harvest"
+msgstr "Sẵn sàng thu hoạch"
 
 msgid "Ready! The market is open day and night: customers come, queue and buy."
 msgstr "Xong rồi! Chợ mở cả ngày lẫn đêm: khách đến, xếp hàng và mua."
@@ -3576,6 +3597,9 @@ msgstr "Tiền boa giao nhanh"
 msgid "Spending"
 msgstr "Chi"
 
+msgid "Spent today"
+msgstr "Chi tiêu hôm nay"
+
 msgid "Spirits served at night today"
 msgstr "Yêu quái đã phục vụ đêm nay"
 
@@ -3909,6 +3933,9 @@ msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
 msgid "The far bank"
 msgstr "Bờ bên kia"
 
+msgid "The farm"
+msgstr "Nông trại"
+
 msgid "The farm grows"
 msgstr "Trang trại lớn dần"
 
@@ -3944,6 +3971,9 @@ msgstr "Mảnh đất giờ là của bạn mãi mãi: không còn tiền thuê.
 
 msgid "The land office"
 msgstr "Văn phòng đất đai"
+
+msgid "The last days"
+msgstr "Những ngày qua"
 
 msgid "The last seven markets"
 msgstr "Bảy phiên chợ gần nhất"
@@ -4034,6 +4064,9 @@ msgstr "Chuông chùa"
 
 msgid "The temple gate"
 msgstr "Cổng chùa"
+
+msgid "The town"
+msgstr "Thị trấn"
 
 msgid "The town below has gone quiet since the lantern festival stopped. Shops closed, people moved away."
 msgstr "Từ khi lễ hội đèn lồng ngừng lại, thị trấn dưới kia trở nên lặng lẽ. Cửa hàng đóng cửa, người dân bỏ đi."
@@ -4349,6 +4382,9 @@ msgstr "Chờ khách đầu tiên tới quầy."
 
 msgid "Waiting"
 msgstr "Đang chờ"
+
+msgid "Walked away from a line"
+msgstr "Bỏ hàng đi về"
 
 msgid "Walked away from a line: %d"
 msgstr "Bỏ hàng chờ: %d"
