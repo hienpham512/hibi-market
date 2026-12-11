@@ -789,6 +789,9 @@ msgstr "Câu %d con cá"
 msgid "Cats"
 msgstr "Mèo"
 
+msgid "Caught"
+msgstr "Đã câu"
+
 msgid "Change"
 msgstr "Đổi"
 
@@ -963,6 +966,12 @@ msgstr "Thu %d món từ xưởng và vật nuôi"
 msgid "Collect all"
 msgstr "Thu tất cả"
 
+msgid "Collected"
+msgstr "Đã nhận"
+
+msgid "Collected from the animals"
+msgstr "Đã thu từ vật nuôi"
+
 msgid "Collections"
 msgstr "Bộ sưu tập"
 
@@ -980,6 +989,9 @@ msgstr "Xác nhận"
 
 msgid "Continue"
 msgstr "Tiếp tục"
+
+msgid "Contract: %s left"
+msgstr "Hợp đồng: còn %s"
 
 msgid "Cook"
 msgstr "Nấu"
@@ -1130,6 +1142,9 @@ msgstr "Giao"
 
 msgid "Deliver %d orders"
 msgstr "Giao %d đơn hàng"
+
+msgid "Delivered an order"
+msgstr "Đã giao đơn"
 
 msgid "Details"
 msgstr "Chi tiết"
@@ -1350,6 +1365,9 @@ msgstr "Đồ làm nông"
 msgid "Favourite goods found: %d/%d"
 msgstr "Món ưa thích đã tìm thấy: %d/%d"
 
+msgid "Fed the animals"
+msgstr "Đã cho vật nuôi ăn"
+
 msgid "Fed the animals fifty times"
 msgstr "Cho thú ăn năm mươi lần"
 
@@ -1563,6 +1581,9 @@ msgstr "Nhà có vườn"
 msgid "Gather materials %d times"
 msgstr "Nhặt nguyên liệu %d lần"
 
+msgid "Gathered"
+msgstr "Đã hái lượm"
+
 msgid "Gathering"
 msgstr "Nhặt nhạnh"
 
@@ -1761,6 +1782,9 @@ msgstr "Sổ thu hoạch"
 msgid "Harvest per plot"
 msgstr "Thu hoạch mỗi ô"
 
+msgid "Harvested"
+msgstr "Đã thu hoạch"
+
 msgid "Harvested today"
 msgstr "Thu hoạch hôm nay"
 
@@ -1817,6 +1841,9 @@ msgstr "Tuyết dày"
 
 msgid "Hedge"
 msgstr "Hàng rào cây"
+
+msgid "Helper"
+msgstr "Người giúp"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Bố cô bé đã khá hơn một chút. Ông gửi bạn lời cảm ơn, nét chữ run run."
@@ -1929,6 +1956,9 @@ msgstr "Đang mùa"
 msgid "In the box"
 msgstr "Trong hộp"
 
+msgid "In the last 24 minutes"
+msgstr "Trong 24 phút qua"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
 
@@ -1943,6 +1973,9 @@ msgstr "Thu"
 
 msgid "Indigo banner"
 msgstr "Cờ chàm"
+
+msgid "Info"
+msgstr "Thông tin"
 
 msgid "Insect net"
 msgstr "Vợt côn trùng"
@@ -2634,6 +2667,9 @@ msgstr "Không có đồ trang trí đang cất."
 msgid "No job"
 msgstr "Chưa có việc"
 
+msgid "No longer working here."
+msgstr "Không còn làm việc ở đây."
+
 msgid "No more room on that"
 msgstr "Chỗ đó hết chỗ rồi"
 
@@ -2768,6 +2804,9 @@ msgstr "Lần này chưa bán được gì"
 
 msgid "Nothing today"
 msgstr "Hôm nay không có"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "Chưa có gì: họ bắt đầu khi có việc."
 
 msgid "Notice board"
 msgstr "Bảng tin"
@@ -2940,6 +2979,9 @@ msgstr "Xếp gọn kho: thêm chỗ."
 msgid "Paddy %d"
 msgstr "Ruộng lúa %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "Trả lương mỗi ngày lúc nửa đêm; hợp đồng tự gia hạn cho đến khi bạn cho nghỉ."
+
 msgid "Pampas grass"
 msgstr "Cỏ lau"
 
@@ -3000,6 +3042,9 @@ msgstr "Nhấc bất cứ thứ gì trong trại để di chuyển, hoặc đặ
 msgid "Pickaxe"
 msgstr "Cuốc chim"
 
+msgid "Picked"
+msgstr "Đã hái"
+
 msgid "Picturesque"
 msgstr "đẹp như tranh"
 
@@ -3053,6 +3098,9 @@ msgstr "Trồng cây giống trên bất kỳ bãi cỏ trống nào của nông
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
+
+msgid "Planted"
+msgstr "Đã trồng"
 
 msgid "Plaster wall"
 msgstr "Tường vữa"
@@ -3257,6 +3305,9 @@ msgstr "Quán ăn"
 
 msgid "Resting · %s"
 msgstr "Đang nghỉ · %s"
+
+msgid "Restocked"
+msgstr "Đã bổ sung"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "Đã ngừng bổ sung: kho hết hàng của quầy này. Hãy thu hoạch hoặc làm thêm."
@@ -3567,6 +3618,9 @@ msgstr "Đèn ngắm tuyết"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Cháu đến rồi. Trang trại của bà vẫn đang chờ cháu."
 
+msgid "Sold"
+msgstr "Đã bán"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "Đã bán %d %s: +%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "Bắt đầu từ đây. Hãy trồng gì đó. Thị trấn sống nh�
 
 msgid "Start playing"
 msgstr "Bắt đầu chơi"
+
+msgid "Started making"
+msgstr "Bắt đầu làm"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Vững vàng và kiên nhẫn, cấy lúa thẳng hàng."
@@ -4175,6 +4232,9 @@ msgstr "phát đạt"
 
 msgid "Till with the hoe"
 msgstr "Xới bằng cuốc"
+
+msgid "Tilled"
+msgstr "Đã cày"
 
 msgid "Time of day"
 msgstr "Thời điểm trong ngày"

@@ -802,7 +802,7 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		if not ship.is_empty():
 			return _ship_nodes[ship] as Node3D
 	if p is FarmBase and (p as FarmBase).life != null and (held.is_empty() or held.begins_with("feed:") or held == "basket"):
-		for nodes: Dictionary in [_pet_nodes(p as FarmBase), _animal_nodes(p as FarmBase)]:
+		for nodes: Dictionary in [_pet_nodes(p as FarmBase), _animal_nodes(p as FarmBase), (p as FarmBase).life.helpers]:
 			var who: String = _id_under(nodes)
 			if not who.is_empty():
 				return nodes[who] as Node3D
@@ -1120,6 +1120,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not pet_id.is_empty():
 			hud.bubble.close()
 			_pet(farm_here, pet_id)
+			return
+		var helper_id: String = _id_under(farm_here.life.helpers) if held.is_empty() else ""
+		if not helper_id.is_empty():  # (polish-02 #30: a hired helper's card)
+			hud.bubble.close()
+			open_helper_info(helper_id)
 			return
 		var a_key: String = _id_under(_animal_nodes(farm_here))
 		if not a_key.is_empty():  # (an animal: fed, collected, or how long it has left: D97)
@@ -5207,14 +5212,51 @@ func _staff_work() -> void:
 			continue
 		var job := String(game.staff[who].job)
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
+		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather":
+			if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
+				_helper_turn(String(who), job, farm, times)
+			continue
 		for t: int in times:
 			if job.begins_with("store:"):
 				await _seller_work(String(who))
 			elif job == "errands":
 				await _run_errands(String(who))  # (D232: your orders, once their goods are ready)
-			elif farm != null and farm.layout != null:
-				await _helper_work(String(who), job, farm)
+	if farm != null and farm.life != null:
+		farm.life.refresh_staff()  # (#29: the hired ones on the farm, the others gone)
 	_staff_busy = false
+
+
+var _helper_busy: Dictionary = {}
+## #29: how long a helper is seen at the work before it is done.
+const HELPER_WORK_SHOW: float = 1.6
+const HELPER_WALK_MAX: float = 40.0
+
+
+func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
+	if farm == null or farm.layout == null:
+		return
+	_helper_busy[who] = true
+	for t: int in times:
+		await _helper_work(who, job, farm)
+	if farm.life != null:
+		farm.life.release(who)
+	_helper_busy.erase(who)
+
+
+## #29: the helper walks to `go` and works there a moment (only while the farm is on screen); then the rules act.
+func _go_work(who: String, farm: FarmBase, go: Vector3, face: Vector3) -> void:
+	if places.current != &"farm" or farm.life == null or not farm.life.send(who, go, face):
+		return
+	var waited: float = 0.0
+	while waited < HELPER_WALK_MAX and not farm.life.arrived(who):
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+	await get_tree().create_timer(HELPER_WORK_SHOW).timeout
+
+
+## #29: would the rules accept this now (checked on a copy: nothing changes)?
+func _would(action: StringName, payload: Dictionary) -> bool:
+	return (StateDiff.dry_run(game, action, payload).result as BackendResult).accepted
 
 
 func _staff_ask(action: StringName, payload: Dictionary, who: String) -> BackendResult:
@@ -5268,18 +5310,22 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					continue
 				var key := field_key(i)
 				var g: float = MarketRules.growth(game, key)
+				var spot: Vector3 = farm.piece_nodes[i].position + Vector3(0, 0, 1.05 if k == PlacePiece.Kind.PADDY else 1.25)
 				if g >= 1.0:
 					var crop := String(game.fields[key].crop)
+					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var r: BackendResult = await _staff_ask(&"harvest", {"field": key}, who)
 					if r.accepted:
 						game.field_last[key] = crop
 						_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
 						return
 				elif g < 0.0 and k == PlacePiece.Kind.FIELD and game.untilled.has(key) and MarketRules.plot_open(game, field_ordinal(farm, i)):
+					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
 						return
 				elif g < 0.0 and game.field_last.has(key) and int(game.seeds.get(String(game.field_last[key]), 0)) > 0:
+					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": String(game.field_last[key]),
 						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
 					if r2.accepted:
@@ -5287,12 +5333,16 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 		"orchard":
 			for key: String in game.orchard.keys():  # (the trees on free ground first, D129)
 				if key.begins_with("tree:") and MarketRules.fruit_progress(game, key) >= 1.0:
+					var tree_at: Vector3 = MarketRules.free_tree_position(key)
+					await _go_work(who, farm, tree_at + Vector3(0.9, 0, 1.0), tree_at + Vector3(0, 1.5, 0))
 					var rf: BackendResult = await _staff_ask(&"pick_fruit", {"plot": key}, who)
 					if rf.accepted:
 						_staff_float(farm, MarketRules.free_tree_position(key) + Vector3(0, 2, 0), "+%d" % int(rf.data.count))
 						return
 			for i: int in farm.layout.pieces.size():
 				if farm.layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and MarketRules.fruit_progress(game, orchard_key(i)) >= 1.0:
+					var at: Vector3 = farm.piece_nodes[i].position
+					await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
 					var r: BackendResult = await _staff_ask(&"pick_fruit", {"plot": orchard_key(i)}, who)
 					if r.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 2, 0), "+%d" % int(r.data.count))
@@ -5302,6 +5352,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var fp: PlacePiece = farm.layout.pieces[i]
 				var w: String = water_of(fp)
 				if fp.kind == PlacePiece.Kind.FISHING and game.waters_open.has(w) and MarketRules.fish_left(game, fishing_key(i), w) <= 0:
+					await _go_work(who, farm, farm.piece_nodes[i].position, farm.piece_nodes[i].position + Vector3(0, 0, -2))
 					var r3: BackendResult = await _staff_ask(&"fish", {"spot": fishing_key(i), "water": w}, who)
 					if r3.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r3.data.count))
@@ -5323,10 +5374,17 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				if not game.farm_built.has(id):
 					continue
 				var node: Node3D = farm.building_nodes.get(StringName(id)) as Node3D
+				var pen_slot: BuildingSlot = farm.layout.building(StringName(id))
+				var pen_at: Vector3 = pen_slot.buy_spot(pen_slot.level) if pen_slot != null else (node.position + Vector3(0, 0, 2) if node != null else Vector3.ZERO)
+				var pen_face: Vector3 = node.position if node != null else pen_at
+				if _would(&"collect_animal", {"pen": id, "index": -1, "by": who}):
+					await _go_work(who, farm, pen_at, pen_face)
 				var r: BackendResult = await _staff_ask(&"collect_animal", {"pen": id, "index": -1}, who)
 				if r.accepted:
 					_staff_float(farm, (node.position if node != null else Vector3.ZERO) + Vector3(0, 2.4, 0), "+%d" % int(r.data.count))
 					return
+				if _would(&"feed_animal", {"pen": id, "index": -1, "by": who}):
+					await _go_work(who, farm, pen_at, pen_face)
 				var r2: BackendResult = await _staff_ask(&"feed_animal", {"pen": id, "index": -1}, who)
 				if r2.accepted:
 					return
@@ -5343,6 +5401,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 	if slot == null:
 		return false
 	if MarketRules.craft_progress(game, ws) >= 1.0:
+		await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
 		var r: BackendResult = await _staff_ask(&"collect", {"workshop": ws}, who)
 		if r.accepted:
 			_staff_float(farm, slot.position + Vector3(0, 3, 0), "+%d" % int(r.data.count))
@@ -5357,6 +5416,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 		for item: Variant in recipe.inputs:
 			have = have and game.count(StringName(item)) >= int(recipe.inputs[item])
 		if have:
+			await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
 			var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(recipe.id), "level": slot.level}, who)
 			return r2.accepted
 	return false
@@ -5456,10 +5516,82 @@ func _staff_row(d: StaffData) -> Control:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
+	var info: Button = UiStyle.night_button(tr("Info"), 9)  # (polish-02 #30)
+	info.pressed.connect(func() -> void: open_helper_info(who))
+	row.add_child(info)
 	var go: Button = UiStyle.night_button(tr("Let go"), 9)
 	go.pressed.connect(func() -> void: _let_go(who))
 	row.add_child(go)
 	return row
+
+
+# --- polish-02 #30: a helper's card (click them on the farm, or Info in Staff) ---------------------------------------
+# The owner: "clicking a helper shows time left on the contract, price, and what they did in the last 24 minutes".
+# The contract runs day by day (paid at the game day's midnight: a game day is 24 real minutes), so its time left is
+# the time to that midnight.
+
+const WORK_VERBS: Dictionary = {"harvest": "Harvested", "plant": "Planted", "till": "Tilled", "craft": "Started making",
+	"collect": "Collected", "pick_fruit": "Picked", "fish": "Caught", "gather": "Gathered", "feed_animal": "Fed the animals",
+	"collect_animal": "Collected from the animals", "stock": "Restocked", "sell": "Sold", "deliver_order": "Delivered an order"}
+const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making", "Collected", "Picked", "Caught", "Gathered",  # i18n
+	"Fed the animals", "Collected from the animals", "Restocked", "Sold", "Delivered an order"]  # i18n
+
+
+func open_helper_info(who: String) -> void:
+	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	if d == null or not game.staff.has(who):
+		return
+	var w := CatalogWindow.new()
+	w.title = tr(d.display_name)
+	w.tabs.append(["person", tr("Helper"), func(win: CatalogWindow) -> void: _fill_helper_info(win, who)])
+	open_window(w)
+
+
+func _fill_helper_info(w: CatalogWindow, who: String) -> void:
+	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var s: Dictionary = game.staff.get(who, {})
+	if d == null or s.is_empty():
+		w.note(tr("No longer working here."))
+		return
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 14)
+	var tex: Texture2D = CustomerBook.portrait(StringName(who))
+	head.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 64.0, Color("ffd27a")))
+	var col := VBoxContainer.new()
+	head.add_child(col)
+	col.add_child(_plain("%s  ·  %s" % [tr(d.display_name), tr("Level %d") % int(s.get("level", 1))], 13))
+	col.add_child(_plain(_job_name(String(s.get("job", ""))), 10, Color("ffd27a")))
+	w.row(head)
+	var facts := HBoxContainer.new()
+	facts.add_theme_constant_override(&"separation", 18)
+	facts.add_child(Icons.amount("clock", tr("Contract: %s left") % _time(MarketRules.contract_left(game)), 24.0))
+	facts.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 24.0))
+	w.row(facts)
+	w.note(tr("Paid day by day at midnight; the contract renews by itself until you let them go."))
+	var log: Array = MarketRules.work_log(game, who)
+	var sums: Dictionary = {}  # "action|item" -> count, in the order first done
+	for e: Variant in log:
+		var key: String = "%s|%s" % [String(e[1]), String(e[2])]
+		sums[key] = int(sums.get(key, 0)) + int(e[3])
+	w.row(_plain(tr("In the last 24 minutes"), 12, Color("ffd27a")))
+	if sums.is_empty():
+		w.note(tr("Nothing yet: they start when there is work to do."))
+	for key: Variant in sums:
+		var action: String = String(key).get_slice("|", 0)
+		var item: String = String(key).get_slice("|", 1)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(item if not item.is_empty() else "goals")
+		pic.custom_minimum_size = Vector2(36, 36)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(pic)
+		var what: String = tr(String(WORK_VERBS.get(action, action)))
+		if not item.is_empty():
+			what += "  " + Icons.name_of(item)
+		row.add_child(_plain("%s  ×%d" % [what, int(sums[key])], 11))
+		w.row(row)
 
 
 func _jobs_for(d: StaffData) -> Array[String]:
@@ -6214,6 +6346,36 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"farm")
 			game.coins = 3000
 			get_tree().create_timer(1.2).timeout.connect(func() -> void: open_land_sale(false, 18))
+		"helper_work", "helper_card":  # (polish-02 #29/#30: a hired helper walks to a ripe field and harvests it; their card)
+			places.switch_to(&"farm")
+			game.level = 8
+			game.coins = 5000
+			await get_tree().create_timer(1.2).timeout
+			var hf := places.places[&"farm"] as FarmBase
+			if hf.has_method("set_hour"):
+				hf.set_hour(11.0)
+			await Backend.submit(BackendRequest.new(&"hire_staff", {"who": "f01_hiro"}))
+			await Backend.submit(BackendRequest.new(&"assign_staff", {"who": "f01_hiro", "job": "fields"}))
+			var fi: int = -1
+			for i: int in hf.layout.pieces.size():
+				if hf.layout.pieces[i].kind == PlacePiece.Kind.FIELD and MarketRules.plot_open(game, field_ordinal(hf, i)):
+					fi = i
+					break
+			if fi >= 0:
+				game.untilled.erase(field_key(fi))
+				game.fields[field_key(fi)] = {"crop": "daikon", "planted_at": game.now() - 100000}
+				hf.camera.target_position = hf.piece_nodes[fi].position + Vector3(1.5, 0, 1.5)
+				hf.camera.target_zoom = 0.0
+			hf.life.refresh_staff()
+			var hiro: MarketCharacter = hf.life.helpers.get("f01_hiro") as MarketCharacter
+			if hiro != null and fi >= 0:
+				hiro.position = hf.piece_nodes[fi].position + Vector3(4.0, 0, 3.0)
+			for k: int in 6:  # (the camera follows them)
+				await get_tree().create_timer(1.5).timeout
+				if hiro != null and is_instance_valid(hiro):
+					hf.camera.target_position = hiro.position
+			if name == "helper_card":
+				open_helper_info("f01_hiro")
 		"today_tasks":  # (polish-02 #10/#11: 15–30 tasks, Claim all)
 			places.switch_to(&"farm")
 			game.level = 6

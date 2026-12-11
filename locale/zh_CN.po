@@ -789,6 +789,9 @@ msgstr "钓 %d 条鱼"
 msgid "Cats"
 msgstr "猫"
 
+msgid "Caught"
+msgstr "钓到"
+
 msgid "Change"
 msgstr "更换"
 
@@ -963,6 +966,12 @@ msgstr "从工坊和动物处收取 %d 件货物"
 msgid "Collect all"
 msgstr "全部收取"
 
+msgid "Collected"
+msgstr "领取"
+
+msgid "Collected from the animals"
+msgstr "从动物那里收取"
+
 msgid "Collections"
 msgstr "收藏"
 
@@ -980,6 +989,9 @@ msgstr "确认"
 
 msgid "Continue"
 msgstr "继续"
+
+msgid "Contract: %s left"
+msgstr "合同：剩余 %s"
 
 msgid "Cook"
 msgstr "烹饪"
@@ -1130,6 +1142,9 @@ msgstr "交付"
 
 msgid "Deliver %d orders"
 msgstr "交付 %d 个订单"
+
+msgid "Delivered an order"
+msgstr "送达订单"
 
 msgid "Details"
 msgstr "详情"
@@ -1350,6 +1365,9 @@ msgstr "农用品"
 msgid "Favourite goods found: %d/%d"
 msgstr "已发现的喜好：%d/%d"
 
+msgid "Fed the animals"
+msgstr "喂了动物"
+
 msgid "Fed the animals fifty times"
 msgstr "喂动物五十次"
 
@@ -1563,6 +1581,9 @@ msgstr "带庭院的房子"
 msgid "Gather materials %d times"
 msgstr "采集材料 %d 次"
 
+msgid "Gathered"
+msgstr "采集"
+
 msgid "Gathering"
 msgstr "采集"
 
@@ -1761,6 +1782,9 @@ msgstr "收获图鉴"
 msgid "Harvest per plot"
 msgstr "每块地收获"
 
+msgid "Harvested"
+msgstr "收获"
+
 msgid "Harvested today"
 msgstr "今日收获"
 
@@ -1817,6 +1841,9 @@ msgstr "大雪"
 
 msgid "Hedge"
 msgstr "树篱"
+
+msgid "Helper"
+msgstr "帮手"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "她爸爸好些了。他托她带来一张感谢的字条，字迹抖得厉害。"
@@ -1929,6 +1956,9 @@ msgstr "当季"
 msgid "In the box"
 msgstr "已收纳"
 
+msgid "In the last 24 minutes"
+msgstr "最近 24 分钟"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
@@ -1943,6 +1973,9 @@ msgstr "收入"
 
 msgid "Indigo banner"
 msgstr "靛蓝旗"
+
+msgid "Info"
+msgstr "信息"
 
 msgid "Insect net"
 msgstr "捕虫网"
@@ -2634,6 +2667,9 @@ msgstr "没有存放的装饰。"
 msgid "No job"
 msgstr "无工作"
 
+msgid "No longer working here."
+msgstr "已不在这里工作了。"
+
 msgid "No more room on that"
 msgstr "那里已经放不下了"
 
@@ -2768,6 +2804,9 @@ msgstr "这次什么也没卖出"
 
 msgid "Nothing today"
 msgstr "今天没有"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "还没有：有活时就会开始。"
 
 msgid "Notice board"
 msgstr "告示牌"
@@ -2940,6 +2979,9 @@ msgstr "整理仓库：空间更多。"
 msgid "Paddy %d"
 msgstr "稻田 %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "每天午夜付薪；合同自动续约，直到你辞退。"
+
 msgid "Pampas grass"
 msgstr "芒草"
 
@@ -3000,6 +3042,9 @@ msgstr "可以拿起农场上的任何东西移动，或放置新物品。\nR �
 msgid "Pickaxe"
 msgstr "十字镐"
 
+msgid "Picked"
+msgstr "采摘"
+
 msgid "Picturesque"
 msgstr "如画的"
 
@@ -3053,6 +3098,9 @@ msgstr "树苗可以种在农场任何空草地（或果园地块）上：长大
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
+
+msgid "Planted"
+msgstr "种植"
 
 msgid "Plaster wall"
 msgstr "白灰墙"
@@ -3257,6 +3305,9 @@ msgstr "餐馆"
 
 msgid "Resting · %s"
 msgstr "休息中 · %s"
+
+msgid "Restocked"
+msgstr "补货"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作吧。"
@@ -3567,6 +3618,9 @@ msgstr "雪见灯笼"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "你来了。你奶奶的农田一直在等你。"
 
+msgid "Sold"
+msgstr "售出"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "卖出 %d 个%s：+%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
 msgid "Start playing"
 msgstr "开始游戏"
+
+msgid "Started making"
+msgstr "开始制作"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "稳重耐心，把稻秧插得整整齐齐。"
@@ -4175,6 +4232,9 @@ msgstr "兴旺的"
 
 msgid "Till with the hoe"
 msgstr "用锄头翻地"
+
+msgid "Tilled"
+msgstr "翻地"
 
 msgid "Time of day"
 msgstr "时段"

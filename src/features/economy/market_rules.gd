@@ -111,7 +111,7 @@ func register(backend: LocalBackend) -> void:
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			var out: BackendResult = handler.call(r)
 			if out.accepted and r.payload.has("by"):
-				_credit(String(r.payload.by), String(action), out)
+				_credit(String(r.payload.by), String(action), out, r)
 			return out)
 
 
@@ -2249,6 +2249,39 @@ static func sellers_allowed(store_level: int) -> int:
 	return 1 if store_level <= 2 else store_level - 1
 
 
+## Polish-02 #30: what a helper did in the last game day (24 minutes): [when, action, item, count], newest last.
+const WORK_LOG_SECONDS: int = 1440
+const WORK_LOG_MAX: int = 60
+
+
+func _log_work(s: Dictionary, action: String, out: BackendResult, r: BackendRequest) -> void:
+	var item := String(out.data.get("item", ""))
+	if item.is_empty() and r != null:
+		item = String(r.payload.get("crop", r.payload.get("recipe", r.payload.get("material", ""))))
+	if action == "craft" and r != null:  # (the good a recipe makes)
+		var recipe: RecipeData = game.recipes.get(StringName(item)) as RecipeData
+		item = String(recipe.output) if recipe != null else item
+	var log: Array = s.get("log", [])
+	log.append([game.now(), action, item, int(out.data.get("count", 1))])
+	while not log.is_empty() and (int(log[0][0]) < game.now() - WORK_LOG_SECONDS or log.size() > WORK_LOG_MAX):
+		log.pop_front()
+	s["log"] = log
+
+
+## #30: a helper's work in the last 24 minutes.
+static func work_log(state: GameState, who: String) -> Array:
+	var out: Array = []
+	for e: Variant in (state.staff.get(who, {}) as Dictionary).get("log", []):
+		if int(e[0]) >= state.now() - WORK_LOG_SECONDS:
+			out.append(e)
+	return out
+
+
+## #30: a hired one's contract runs day by day: paid at the game day's midnight; the seconds until then.
+static func contract_left(state: GameState) -> int:
+	return day_start(game_day(state.now()) + 1) - state.now()
+
+
 func _hire_staff(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
@@ -2260,7 +2293,7 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"not_enough_coins")
 	game.coins -= d.hire_cost
 	game.spend("hiring", d.hire_cost)
-	game.staff[who] = {"job": d.fixed_job, "level": 1, "xp": 0}
+	game.staff[who] = {"job": d.fixed_job, "level": 1, "xp": 0, "hired": game.now()}
 	game.record(&"hire")
 	return _ok()
 
@@ -2308,10 +2341,11 @@ func _pay_wages(_r: BackendRequest) -> BackendResult:
 
 
 ## A job done teaches the one who did it (twice as fast at their favourite); every 8 × level, a level.
-func _credit(who: String, action: String, out: BackendResult) -> void:
+func _credit(who: String, action: String, out: BackendResult, r: BackendRequest = null) -> void:
 	if not game.staff.has(who):
 		return
 	var s: Dictionary = game.staff[who]
+	_log_work(s, action, out, r)
 	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
 	var fav: bool = d != null and not d.favourite.is_empty() and (String(s.job) == d.favourite
 		or (String(s.job).begins_with("store:") and game.family_of(String(s.job).trim_prefix("store:")) == d.favourite))

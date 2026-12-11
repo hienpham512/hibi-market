@@ -789,6 +789,9 @@ msgstr "Pêcher %d poissons"
 msgid "Cats"
 msgstr "Chats"
 
+msgid "Caught"
+msgstr "Pêché"
+
 msgid "Change"
 msgstr "Changer"
 
@@ -963,6 +966,12 @@ msgstr "Récolter %d produits des ateliers et des animaux"
 msgid "Collect all"
 msgstr "Tout récolter"
 
+msgid "Collected"
+msgstr "Récupéré"
+
+msgid "Collected from the animals"
+msgstr "Récupéré auprès des animaux"
+
 msgid "Collections"
 msgstr "Collections"
 
@@ -980,6 +989,9 @@ msgstr "Confirmer"
 
 msgid "Continue"
 msgstr "Continuer"
+
+msgid "Contract: %s left"
+msgstr "Contrat : encore %s"
 
 msgid "Cook"
 msgstr "Cuisiner"
@@ -1130,6 +1142,9 @@ msgstr "Livrer"
 
 msgid "Deliver %d orders"
 msgstr "Livrer %d commandes"
+
+msgid "Delivered an order"
+msgstr "Commande livrée"
 
 msgid "Details"
 msgstr "Détails"
@@ -1350,6 +1365,9 @@ msgstr "Articles agricoles"
 msgid "Favourite goods found: %d/%d"
 msgstr "Produits préférés trouvés : %d/%d"
 
+msgid "Fed the animals"
+msgstr "Animaux nourris"
+
 msgid "Fed the animals fifty times"
 msgstr "Nourri les animaux cinquante fois"
 
@@ -1563,6 +1581,9 @@ msgstr "Maison à jardin"
 msgid "Gather materials %d times"
 msgstr "Ramasser des matériaux %d fois"
 
+msgid "Gathered"
+msgstr "Ramassé"
+
 msgid "Gathering"
 msgstr "Cueillette"
 
@@ -1761,6 +1782,9 @@ msgstr "Livre des récoltes"
 msgid "Harvest per plot"
 msgstr "Récolte par parcelle"
 
+msgid "Harvested"
+msgstr "Récolté"
+
 msgid "Harvested today"
 msgstr "Récolté aujourd'hui"
 
@@ -1817,6 +1841,9 @@ msgstr "Forte neige"
 
 msgid "Hedge"
 msgstr "Haie"
+
+msgid "Helper"
+msgstr "Aide"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Son père va un peu mieux. Il vous a envoyé un mot de remerciement, d'une écriture très tremblante."
@@ -1929,6 +1956,9 @@ msgstr "De saison"
 msgid "In the box"
 msgstr "Dans la boîte"
 
+msgid "In the last 24 minutes"
+msgstr "Ces 24 dernières minutes"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Autrefois, quand les lanternes s'allumaient, les esprits venaient au marché la nuit."
 
@@ -1943,6 +1973,9 @@ msgstr "Recettes"
 
 msgid "Indigo banner"
 msgstr "Bannière indigo"
+
+msgid "Info"
+msgstr "Infos"
 
 msgid "Insect net"
 msgstr "Filet à insectes"
@@ -2634,6 +2667,9 @@ msgstr "Aucune décoration rangée."
 msgid "No job"
 msgstr "Sans travail"
 
+msgid "No longer working here."
+msgstr "Ne travaille plus ici."
+
 msgid "No more room on that"
 msgstr "Plus de place là-dessus"
 
@@ -2768,6 +2804,9 @@ msgstr "Rien de vendu cette fois"
 
 msgid "Nothing today"
 msgstr "Rien aujourd'hui"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "Rien pour l'instant : ils commencent dès qu'il y a du travail."
 
 msgid "Notice board"
 msgstr "Panneau d'affichage"
@@ -2940,6 +2979,9 @@ msgstr "Range l'entrepôt : plus de place."
 msgid "Paddy %d"
 msgstr "Rizière %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "Payé chaque jour à minuit ; le contrat se renouvelle seul jusqu'à ce que vous le libériez."
+
 msgid "Pampas grass"
 msgstr "Herbe de la pampa"
 
@@ -3000,6 +3042,9 @@ msgstr "Prenez n'importe quoi sur la ferme pour le déplacer, ou placez quelque 
 msgid "Pickaxe"
 msgstr "Pioche"
 
+msgid "Picked"
+msgstr "Cueilli"
+
 msgid "Picturesque"
 msgstr "pittoresque"
 
@@ -3053,6 +3098,9 @@ msgstr "Plantez un plant sur n'importe quelle herbe libre de la ferme (ou une pa
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plantez-le sur n'importe quelle herbe libre : premiers fruits en %s, puis %d fruits toutes les %s."
+
+msgid "Planted"
+msgstr "Planté"
 
 msgid "Plaster wall"
 msgstr "Mur enduit"
@@ -3257,6 +3305,9 @@ msgstr "Restaurants"
 
 msgid "Resting · %s"
 msgstr "Se repose · %s"
+
+msgid "Restocked"
+msgstr "Réassorti"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "Réassort arrêté : l'entrepôt n'a plus de produits pour ce lieu. Récoltez ou fabriquez-en."
@@ -3567,6 +3618,9 @@ msgstr "Lanterne de neige"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Vous voilà. La ferme de votre grand-mère vous attendait."
 
+msgid "Sold"
+msgstr "Vendu"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "%d %s vendus : +%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "Commencez ici. Cultivez quelque chose. Une ville vit de ce que ses champ
 
 msgid "Start playing"
 msgstr "Commencer à jouer"
+
+msgid "Started making"
+msgstr "A lancé"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Posée et patiente, plante le riz en rangs parfaits."
@@ -4175,6 +4232,9 @@ msgstr "florissant"
 
 msgid "Till with the hoe"
 msgstr "Labourer à la houe"
+
+msgid "Tilled"
+msgstr "Labouré"
 
 msgid "Time of day"
 msgstr "Moment de la journée"

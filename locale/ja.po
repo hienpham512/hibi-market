@@ -789,6 +789,9 @@ msgstr "魚を%d匹釣る"
 msgid "Cats"
 msgstr "猫"
 
+msgid "Caught"
+msgstr "釣った"
+
 msgid "Change"
 msgstr "交換"
 
@@ -963,6 +966,12 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
+msgid "Collected"
+msgstr "受け取った"
+
+msgid "Collected from the animals"
+msgstr "動物から受け取った"
+
 msgid "Collections"
 msgstr "コレクション"
 
@@ -980,6 +989,9 @@ msgstr "決定"
 
 msgid "Continue"
 msgstr "つづきから"
+
+msgid "Contract: %s left"
+msgstr "契約：残り %s"
 
 msgid "Cook"
 msgstr "調理"
@@ -1130,6 +1142,9 @@ msgstr "届ける"
 
 msgid "Deliver %d orders"
 msgstr "注文を%d件届ける"
+
+msgid "Delivered an order"
+msgstr "注文を届けた"
 
 msgid "Details"
 msgstr "くわしく"
@@ -1350,6 +1365,9 @@ msgstr "農具・資材"
 msgid "Favourite goods found: %d/%d"
 msgstr "見つけた好物：%d/%d"
 
+msgid "Fed the animals"
+msgstr "動物に餌をあげた"
+
 msgid "Fed the animals fifty times"
 msgstr "動物にえさを五十回"
 
@@ -1563,6 +1581,9 @@ msgstr "庭のある家"
 msgid "Gather materials %d times"
 msgstr "素材を%d回集める"
 
+msgid "Gathered"
+msgstr "採集した"
+
 msgid "Gathering"
 msgstr "採集"
 
@@ -1761,6 +1782,9 @@ msgstr "収穫図鑑"
 msgid "Harvest per plot"
 msgstr "1区画の収穫"
 
+msgid "Harvested"
+msgstr "収穫した"
+
 msgid "Harvested today"
 msgstr "今日の収穫"
 
@@ -1817,6 +1841,9 @@ msgstr "大雪"
 
 msgid "Hedge"
 msgstr "生け垣"
+
+msgid "Helper"
+msgstr "手伝い"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "お父さんは少し良くなりました。とても震える字で、あなたにお礼の手紙をくれました。"
@@ -1929,6 +1956,9 @@ msgstr "旬"
 msgid "In the box"
 msgstr "しまってある"
 
+msgid "In the last 24 minutes"
+msgstr "この24分間"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
@@ -1943,6 +1973,9 @@ msgstr "収入"
 
 msgid "Indigo banner"
 msgstr "藍ののぼり"
+
+msgid "Info"
+msgstr "情報"
 
 msgid "Insect net"
 msgstr "虫取り網"
@@ -2634,6 +2667,9 @@ msgstr "しまってある飾りはありません。"
 msgid "No job"
 msgstr "仕事なし"
 
+msgid "No longer working here."
+msgstr "もうここでは働いていません。"
+
 msgid "No more room on that"
 msgstr "そこにはもう置けません"
 
@@ -2768,6 +2804,9 @@ msgstr "今回は何も売れませんでした"
 
 msgid "Nothing today"
 msgstr "今日はなし"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "まだ何も：仕事があれば始めます。"
 
 msgid "Notice board"
 msgstr "掲示板"
@@ -2940,6 +2979,9 @@ msgstr "蔵を詰めて整理：空きが増えます。"
 msgid "Paddy %d"
 msgstr "田んぼ %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "毎日真夜中に支払い。辞めてもらうまで契約は自動で続きます。"
+
 msgid "Pampas grass"
 msgstr "ススキ"
 
@@ -3000,6 +3042,9 @@ msgstr "農園の物を持ち上げて動かしたり、新しい物を置いた
 msgid "Pickaxe"
 msgstr "つるはし"
 
+msgid "Picked"
+msgstr "摘んだ"
+
 msgid "Picturesque"
 msgstr "絵のような"
 
@@ -3053,6 +3098,9 @@ msgstr "苗は農場の空いた草地（または果樹園の区画）ならど
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "空いている草地ならどこでも植えられます。%sで最初の実がなり、その後は%d個ずつ%sごとになります。"
+
+msgid "Planted"
+msgstr "植えた"
 
 msgid "Plaster wall"
 msgstr "漆喰の塀"
@@ -3257,6 +3305,9 @@ msgstr "食事処"
 
 msgid "Resting · %s"
 msgstr "ひと休み中・%s"
+
+msgid "Restocked"
+msgstr "補充した"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "補充が止まりました：倉にこの店の品が残っていません。収穫するか作りましょう。"
@@ -3567,6 +3618,9 @@ msgstr "雪見灯籠"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "来てくれたか。おばあさんの畑が君を待っていたよ。"
 
+msgid "Sold"
+msgstr "売った"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "%d個の%sを売りました：+%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "まずはここから。何か育ててごらん。町は畑の恵みで
 
 msgid "Start playing"
 msgstr "遊びはじめる"
+
+msgid "Started making"
+msgstr "作り始めた"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "着実で辛抱強く、きれいな列で田植えをします。"
@@ -4175,6 +4232,9 @@ msgstr "栄える"
 
 msgid "Till with the hoe"
 msgstr "くわで耕す"
+
+msgid "Tilled"
+msgstr "耕した"
 
 msgid "Time of day"
 msgstr "時間帯"

@@ -22,6 +22,8 @@ var rounds: Dictionary = {}
 func _ready() -> void:
 	rng.seed = 21
 	for id: StringName in ROUNDS:
+		if ResourceLoader.exists(STAFF.path_join(String(id) + ".tres")):
+			continue  # (polish-02 #29: a hireable hand is on the farm only once hired, doing real work: refresh_staff)
 		var data := load(CHARACTERS.path_join(String(id) + ".tres")) as CastCharacterData
 		if data == null or data.model == null:
 			continue
@@ -46,6 +48,98 @@ func _ready() -> void:
 		c.face_point = spots[start].face
 		c.play_action(spots[start].act)
 	refresh_animals.call_deferred()
+	refresh_staff.call_deferred()
+
+
+# --- polish-02 #29: hired helpers, seen doing their real work -------------------------------------------------------------
+# The owner: "a hired farm helper walks to the plots/pens and does the work with animations, matching the actual progress
+# (no invisible progress)". A hired helper or tsukumogami with a farm job stands about the yard; GamePlay sends them to
+# the field, tree, pen or workshop the rules will act on (send), waits for them to arrive and work a moment, then asks
+# the rules, then lets them go (release).
+
+const STAFF: String = "res://data/staff"
+var helpers: Dictionary = {}  # staff id -> MarketCharacter
+const DIRECT: float = 12.0  # (closer than this, a helper walks straight to the work, not round by the paths)
+
+
+static func farm_job(job: String) -> bool:
+	return job in ["fields", "orchard", "animals", "fishing"] or job.begins_with("workshop:")
+
+
+## Brings in who was hired for the farm, and sends away who was let go or moved off it.
+func refresh_staff() -> void:
+	if farm == null or farm.game == null:
+		return
+	for id: Variant in helpers.keys():
+		var c: MarketCharacter = helpers[id]
+		var s: Dictionary = farm.game.staff.get(String(id), {})
+		if s.is_empty() or not farm_job(String(s.get("job", ""))):
+			rounds.erase(c)
+			helpers.erase(id)
+			if is_instance_valid(c):
+				c.queue_free()
+	for id: Variant in farm.game.staff:
+		if helpers.has(String(id)) or not farm_job(String((farm.game.staff[id] as Dictionary).get("job", ""))):
+			continue
+		var path: String = CHARACTERS.path_join(String(id) + ".tres")
+		var data := load(path) as CastCharacterData if ResourceLoader.exists(path) else null
+		if data == null or data.model == null:
+			continue
+		var spots: Array[Dictionary] = spots_for("yard")
+		if spots.is_empty():
+			continue
+		var c := MarketCharacter.new()
+		c.name = String(id)
+		c.model_scene = data.model
+		c.lighting = farm.lighting
+		c.walk_speed = data.walk_speed_m_s
+		c.pause_seconds = 0.0
+		c.still_face = data.still_face
+		c.shadow_size = 0.42 * data.height_m
+		c.shown = MarketCharacter.Shown.ALWAYS  # (they work when the rules do: day and night)
+		c.position = (spots[0].go as Vector3)
+		farm.add_child(c)
+		if not data.effects.is_empty():
+			c.add_child(SpiritEffects.from_data(data))
+		rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 3.0), "working": true}
+		helpers[String(id)] = c
+
+
+## Sends a helper to stand at `go` facing `face`; false when they aren't on the farm.
+func send(id: String, go: Vector3, face: Vector3) -> bool:
+	var c: MarketCharacter = helpers.get(id) as MarketCharacter
+	if c == null or not is_instance_valid(c) or not rounds.has(c):
+		return false
+	var r: Dictionary = rounds[c]
+	c.stop_action()
+	c.face_point = Vector3.INF
+	var straight: bool = Vector2(go.x - c.position.x, go.z - c.position.z).length() < DIRECT \
+		and not farm.crosses_water(Vector2(c.position.x, c.position.z), Vector2(go.x, go.z))
+	var way: PackedVector3Array = PackedVector3Array([go]) if straight else _route(c.position, go)  # (near: straight there)
+	if way.is_empty():
+		way = PackedVector3Array([go])
+	r["job"] = {"go": way[way.size() - 1], "face": face}  # (where the way ends: never across water, D252)
+	r["arrived"] = false
+	c.walk(way)
+	return true
+
+
+## Has the helper reached their work (and begun it)?
+func arrived(id: String) -> bool:
+	var c: MarketCharacter = helpers.get(id) as MarketCharacter
+	return c != null and rounds.has(c) and bool((rounds[c] as Dictionary).get("arrived", false))
+
+
+## The work is done: back to the yard after a short rest.
+func release(id: String) -> void:
+	var c: MarketCharacter = helpers.get(id) as MarketCharacter
+	if c == null or not rounds.has(c):
+		return
+	var r: Dictionary = rounds[c]
+	r.erase("job")
+	r.erase("arrived")
+	r.working = true
+	r.wait = rng.randf_range(1.5, 3.5)
 
 
 ## The way to a spot along the farm's paths (never across the stream or through a building), then to the spot.
@@ -203,6 +297,15 @@ func _process(delta: float) -> void:
 			rounds.erase(c)
 			continue
 		var r: Dictionary = rounds[c]
+		if r.has("job"):  # (#29: on their way to real work, then at it until released)
+			if not bool(r.arrived):
+				var goal: Vector3 = r.job.go
+				if Vector2(c.position.x - goal.x, c.position.z - goal.z).length() <= NEAR * 3.0:
+					r.arrived = true
+					c.walk(PackedVector3Array())
+					c.face_point = r.job.face
+					c.play_action(&"work")
+			continue
 		var spots: Array[Dictionary] = r.spots
 		var spot: Dictionary = spots[int(r.at)]
 		if r.working:

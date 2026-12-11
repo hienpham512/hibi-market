@@ -4399,3 +4399,18 @@ reading of #8 confirmed as written: parallel jobs = places).
   stall for selling, a workshop for collecting), its water open, its crop unlocked and in season, its good made by a
   workshop the player has from ingredients they can get (no stall dishes). Test: levels 1–25, 15–30 tasks, never fewer
   as the level rises, every task checked against the rules. Old saves draw today's full list once (`daily.v`).
+
+## D325 — Polish-02 #29/#30: helpers seen at their real work; a helper's card (11 Dec 2026)
+- #29: the farm hands no longer wander the farm unhired. A hired helper or tsukumogami with a farm job (fields, orchard,
+  animals, fishing, a workshop) stands about the yard (`FarmLife.refresh_staff`, every staff round); when the rules have
+  work for them, GamePlay sends them to that field, tree, pen, fishing spot or workshop (`send`: straight when within
+  12 m and dry, else by the paths), waits until they arrive (40 s at most) and work a moment (1.6 s, the work
+  animation), and only then asks the rules (one request, as before), then lets them go (`release`). Each helper runs on
+  their own (no helper waits for another's walk). While the farm isn't on screen they work at once (progress away from
+  the farm stays). Pens and workshops are checked on a copy (`StateDiff.dry_run`) before anyone walks.
+- #30: click a helper on the farm (or Info in Staff): portrait, level, job, contract time left, daily wage, and what
+  they did in the last 24 minutes (one game day), summed by action and good. The rules keep the log
+  (`staff[who].log`, `_log_work` in `_credit`, at most 60 entries and 24 minutes) and stamp `hired`.
+  Reading to confirm: there is no fixed-length contract in the game: a hired one is paid every game day at midnight
+  and stays until let go, so "time left on the contract" is the time to the next pay. If the owner wants fixed
+  contracts (e.g. hire for 3 days), that is a rules change.

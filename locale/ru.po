@@ -789,6 +789,9 @@ msgstr "Поймать рыбы: %d"
 msgid "Cats"
 msgstr "Кошки"
 
+msgid "Caught"
+msgstr "Поймано"
+
 msgid "Change"
 msgstr "Сменить"
 
@@ -963,6 +966,12 @@ msgstr "Собрать товаров из мастерских и от живо
 msgid "Collect all"
 msgstr "Собрать всё"
 
+msgid "Collected"
+msgstr "Забрано"
+
+msgid "Collected from the animals"
+msgstr "Собрано у животных"
+
 msgid "Collections"
 msgstr "Коллекции"
 
@@ -980,6 +989,9 @@ msgstr "Подтвердить"
 
 msgid "Continue"
 msgstr "Продолжить"
+
+msgid "Contract: %s left"
+msgstr "Контракт: осталось %s"
 
 msgid "Cook"
 msgstr "Готовить"
@@ -1130,6 +1142,9 @@ msgstr "Отдать"
 
 msgid "Deliver %d orders"
 msgstr "Выполнить заказов: %d"
+
+msgid "Delivered an order"
+msgstr "Доставлен заказ"
 
 msgid "Details"
 msgstr "Подробнее"
@@ -1350,6 +1365,9 @@ msgstr "Товары для фермы"
 msgid "Favourite goods found: %d/%d"
 msgstr "Любимые товары найдены: %d/%d"
 
+msgid "Fed the animals"
+msgstr "Покормлены животные"
+
 msgid "Fed the animals fifty times"
 msgstr "Покормили животных пятьдесят раз"
 
@@ -1563,6 +1581,9 @@ msgstr "Дом с садом"
 msgid "Gather materials %d times"
 msgstr "Собрать материалы %d раз"
 
+msgid "Gathered"
+msgstr "Собрано"
+
 msgid "Gathering"
 msgstr "Сбор"
 
@@ -1761,6 +1782,9 @@ msgstr "Книга урожая"
 msgid "Harvest per plot"
 msgstr "Урожай с грядки"
 
+msgid "Harvested"
+msgstr "Собран урожай"
+
 msgid "Harvested today"
 msgstr "Собрано сегодня"
 
@@ -1817,6 +1841,9 @@ msgstr "Сильный снег"
 
 msgid "Hedge"
 msgstr "Живая изгородь"
+
+msgid "Helper"
+msgstr "Помощник"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "Её отцу немного лучше. Он прислал вам благодарность, написанную очень дрожащей рукой."
@@ -1929,6 +1956,9 @@ msgstr "По сезону"
 msgid "In the box"
 msgstr "В коробке"
 
+msgid "In the last 24 minutes"
+msgstr "За последние 24 минуты"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
@@ -1943,6 +1973,9 @@ msgstr "Доход"
 
 msgid "Indigo banner"
 msgstr "Синее знамя"
+
+msgid "Info"
+msgstr "Инфо"
 
 msgid "Insect net"
 msgstr "Сачок"
@@ -2634,6 +2667,9 @@ msgstr "Нет убранных украшений."
 msgid "No job"
 msgstr "Без работы"
 
+msgid "No longer working here."
+msgstr "Больше здесь не работает."
+
 msgid "No more room on that"
 msgstr "Там больше нет места"
 
@@ -2768,6 +2804,9 @@ msgstr "В этот раз ничего не продано"
 
 msgid "Nothing today"
 msgstr "Сегодня ничего"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "Пока ничего: начнут, когда появится работа."
 
 msgid "Notice board"
 msgstr "Доска объявлений"
@@ -2940,6 +2979,9 @@ msgstr "Укладывает склад: больше места."
 msgid "Paddy %d"
 msgstr "Рисовое поле %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "Оплата каждый день в полночь; контракт продлевается сам, пока вы не отпустите."
+
 msgid "Pampas grass"
 msgstr "Пампасная трава"
 
@@ -3000,6 +3042,9 @@ msgstr "Поднимите любую вещь на ферме и переста
 msgid "Pickaxe"
 msgstr "Кирка"
 
+msgid "Picked"
+msgstr "Сорвано"
+
 msgid "Picturesque"
 msgstr "живописный"
 
@@ -3053,6 +3098,9 @@ msgstr "Сажайте саженец на любую свободную тра�
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
+
+msgid "Planted"
+msgstr "Посажено"
 
 msgid "Plaster wall"
 msgstr "Оштукатуренная стена"
@@ -3257,6 +3305,9 @@ msgstr "Рестораны"
 
 msgid "Resting · %s"
 msgstr "Отдыхает · %s"
+
+msgid "Restocked"
+msgstr "Пополнено"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "Пополнение остановлено: на складе нет товаров для этого места. Соберите или сделайте ещё."
@@ -3567,6 +3618,9 @@ msgstr "Снежный фонарь"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Вот и вы. Бабушкина ферма ждала вас."
 
+msgid "Sold"
+msgstr "Продано"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "Продано %d (%s): +%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "Начните здесь. Вырастите что-нибудь. Го�
 
 msgid "Start playing"
 msgstr "Начать игру"
+
+msgid "Started making"
+msgstr "Начато"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Спокойная и терпеливая, сажает рис ровными рядами."
@@ -4175,6 +4232,9 @@ msgstr "цветущий"
 
 msgid "Till with the hoe"
 msgstr "Вскопать мотыгой"
+
+msgid "Tilled"
+msgstr "Вспахано"
 
 msgid "Time of day"
 msgstr "Время суток"

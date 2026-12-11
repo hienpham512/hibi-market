@@ -91,3 +91,20 @@ func test_staff_learn_and_bonuses() -> void:
 	assert_eq(game.staff_bonus("atmosphere"), 6, "the broom: atmosphere")
 	assert_true(_ask(&"let_go", {"who": "h01_broom"}).accepted and not game.staff.has("h01_broom"), "let go")
 	_teardown()
+
+
+func test_helper_card_log_and_contract() -> void:  # (polish-02 #30)
+	_setup()
+	assert_true(_ask(&"hire_staff", {"who": "h03_basket"}).accepted, "hired")
+	assert_eq(int(game.staff["h03_basket"].hired), game.now(), "the day they were hired")
+	var left: int = MarketRules.contract_left(game)
+	assert_true(left > 0 and left <= MarketRules.MARKET_SECONDS, "paid at the next midnight")
+	assert_true(_ask(&"gather", {"spot": "gather:forest:1", "material": "wood", "by": "h03_basket"}).accepted, "work done")
+	var log: Array = MarketRules.work_log(game, "h03_basket")
+	assert_eq(log.size(), 1, "one entry")
+	assert_eq(String(log[0][1]), "gather", "what")
+	assert_eq(String(log[0][2]), "wood", "of which good")
+	assert_true(int(log[0][3]) >= 2, "how many")
+	clock.time += MarketRules.WORK_LOG_SECONDS + 1
+	assert_true(MarketRules.work_log(game, "h03_basket").is_empty(), "only the last 24 minutes")
+	_teardown()

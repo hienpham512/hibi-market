@@ -789,6 +789,9 @@ msgstr "물고기 %d마리 낚기"
 msgid "Cats"
 msgstr "고양이"
 
+msgid "Caught"
+msgstr "잡음"
+
 msgid "Change"
 msgstr "바꾸기"
 
@@ -963,6 +966,12 @@ msgstr "공방과 동물에게서 물건 %d개 모으기"
 msgid "Collect all"
 msgstr "모두 모으기"
 
+msgid "Collected"
+msgstr "받음"
+
+msgid "Collected from the animals"
+msgstr "동물에게서 받음"
+
 msgid "Collections"
 msgstr "컬렉션"
 
@@ -980,6 +989,9 @@ msgstr "확인"
 
 msgid "Continue"
 msgstr "이어하기"
+
+msgid "Contract: %s left"
+msgstr "계약: %s 남음"
 
 msgid "Cook"
 msgstr "요리"
@@ -1130,6 +1142,9 @@ msgstr "배달"
 
 msgid "Deliver %d orders"
 msgstr "주문 %d건 배달하기"
+
+msgid "Delivered an order"
+msgstr "주문 배달"
 
 msgid "Details"
 msgstr "자세히"
@@ -1350,6 +1365,9 @@ msgstr "농사 용품"
 msgid "Favourite goods found: %d/%d"
 msgstr "찾은 좋아하는 물건: %d/%d"
 
+msgid "Fed the animals"
+msgstr "동물에게 먹이를 줌"
+
 msgid "Fed the animals fifty times"
 msgstr "동물 먹이 오십 번"
 
@@ -1563,6 +1581,9 @@ msgstr "정원 있는 집"
 msgid "Gather materials %d times"
 msgstr "재료를 %d번 모으기"
 
+msgid "Gathered"
+msgstr "채집함"
+
 msgid "Gathering"
 msgstr "채집"
 
@@ -1761,6 +1782,9 @@ msgstr "수확 도감"
 msgid "Harvest per plot"
 msgstr "밭 하나 수확량"
 
+msgid "Harvested"
+msgstr "수확함"
+
 msgid "Harvested today"
 msgstr "오늘 수확"
 
@@ -1817,6 +1841,9 @@ msgstr "폭설"
 
 msgid "Hedge"
 msgstr "산울타리"
+
+msgid "Helper"
+msgstr "도우미"
 
 msgid "Her father is a little better. He sent you a thank-you, written in a very shaky hand."
 msgstr "아빠가 조금 나아졌어요. 아주 떨리는 글씨로 감사 편지를 보내왔어요."
@@ -1929,6 +1956,9 @@ msgstr "제철"
 msgid "In the box"
 msgstr "보관 중"
 
+msgid "In the last 24 minutes"
+msgstr "최근 24분"
+
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
@@ -1943,6 +1973,9 @@ msgstr "수입"
 
 msgid "Indigo banner"
 msgstr "남색 깃발"
+
+msgid "Info"
+msgstr "정보"
 
 msgid "Insect net"
 msgstr "곤충망"
@@ -2634,6 +2667,9 @@ msgstr "보관한 장식이 없어요."
 msgid "No job"
 msgstr "일 없음"
 
+msgid "No longer working here."
+msgstr "더 이상 여기서 일하지 않아요."
+
 msgid "No more room on that"
 msgstr "거기엔 더 놓을 자리가 없어요"
 
@@ -2768,6 +2804,9 @@ msgstr "이번엔 팔린 게 없어요"
 
 msgid "Nothing today"
 msgstr "오늘은 없음"
+
+msgid "Nothing yet: they start when there is work to do."
+msgstr "아직 없어요: 할 일이 생기면 시작해요."
 
 msgid "Notice board"
 msgstr "게시판"
@@ -2940,6 +2979,9 @@ msgstr "창고를 정리해요: 공간이 늘어요."
 msgid "Paddy %d"
 msgstr "논 %d"
 
+msgid "Paid day by day at midnight; the contract renews by itself until you let them go."
+msgstr "매일 자정에 급여를 지급해요. 내보내기 전까지 계약은 자동으로 이어져요."
+
 msgid "Pampas grass"
 msgstr "억새"
 
@@ -3000,6 +3042,9 @@ msgstr "농장의 무엇이든 들어 옮기거나 새것을 놓을 수 있어�
 msgid "Pickaxe"
 msgstr "곡괭이"
 
+msgid "Picked"
+msgstr "땀"
+
 msgid "Picturesque"
 msgstr "그림 같은"
 
@@ -3053,6 +3098,9 @@ msgstr "묘목은 농장의 빈 풀밭(또는 과수원 칸) 어디에나 심을
 
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "빈 풀밭 어디에나 심을 수 있어요. %s 후 첫 열매, 그 뒤로 %d개씩 %s마다 열려요."
+
+msgid "Planted"
+msgstr "심음"
 
 msgid "Plaster wall"
 msgstr "회벽 담"
@@ -3257,6 +3305,9 @@ msgstr "식당"
 
 msgid "Resting · %s"
 msgstr "쉬는 중 · %s"
+
+msgid "Restocked"
+msgstr "보충함"
 
 msgid "Restocking stopped: the storehouse has none of this place's goods left. Harvest or make more."
 msgstr "보충이 멈췄어요: 창고에 이 가게 상품이 없어요. 수확하거나 더 만드세요."
@@ -3567,6 +3618,9 @@ msgstr "눈 구경 석등"
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
 
+msgid "Sold"
+msgstr "판매함"
+
 msgid "Sold %d %s: +%d銭"
 msgstr "%d개 %s 판매: +%d銭"
 
@@ -3671,6 +3725,9 @@ msgstr "여기서 시작하렴. 뭔가를 길러 봐. 마을은 밭이 주는 �
 
 msgid "Start playing"
 msgstr "시작하기"
+
+msgid "Started making"
+msgstr "만들기 시작"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "꾸준하고 참을성 있게 모를 반듯하게 심어요."
@@ -4175,6 +4232,9 @@ msgstr "번창하는"
 
 msgid "Till with the hoe"
 msgstr "괭이로 갈기"
+
+msgid "Tilled"
+msgstr "갈았음"
 
 msgid "Time of day"
 msgstr "시간대"
