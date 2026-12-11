@@ -2211,6 +2211,9 @@ msgstr "等级"
 msgid "Level %d"
 msgstr "等级 %d"
 
+msgid "Level %d holds %d residents."
+msgstr "%d 级可住 %d 位居民。"
+
 msgid "Level %d opens nothing new."
 msgstr "等级 %d 没有新内容。"
 
@@ -4469,9 +4472,6 @@ msgstr "白旗"
 
 msgid "White strawberries"
 msgstr "白草莓"
-
-msgid "Who lives here"
-msgstr "谁住在这里"
 
 msgid "Willow"
 msgstr "柳树"

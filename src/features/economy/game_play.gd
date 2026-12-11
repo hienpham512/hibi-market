@@ -2974,15 +2974,9 @@ func _build_lot(p: PlaceBase, slot: BuildingSlot, t: TownBuildingData) -> void:
 
 
 ## A home: who lives there (their names), and its upgrade (one more resident a level).
+## Polish-02 #21 (the owner: "clicking a home shows who lives there with their NPC avatars"): straight to its people.
 func open_home(p: PlaceBase, slot: BuildingSlot) -> void:
-	hud.bubble.open((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.6, 0), p.camera,
-		func(b: ActionBubble) -> void:
-			var t: TownBuildingData = slot.get_meta(&"type")
-			b.header("home", "%s  %d" % [tr(t.display_name), slot.level])
-			var here: Array[String] = _home_residents(slot)
-			b.amounts([["person", "%d / %d" % [here.size(), t.residents_at(slot.level)]]])
-			b.action("person", tr("Who lives here"), func() -> void: open_home_info(slot), true, "", &"default")  # (D255)
-			_upgrade_action(b, p, slot))
+	open_home_info(slot, p)
 
 
 ## While the homes have room, a day customer moves in now and then (a request; their name on a message).
@@ -6142,6 +6136,16 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"home_people":  # (polish-02 #21: a home's people with their faces)
+			places.switch_to(&"market")
+			game.lots["zz_test_home"] = "home_machiya_a"
+			game.residents = ["c01_hana", "c04_fumi"]
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				var slot := BuildingSlot.new()
+				slot.id = &"zz_test_home"
+				slot.level = 1
+				slot.set_meta(&"type", game.town_types.get(&"home_machiya_a"))
+				open_home_info(slot))
 		"land_sale":  # (polish-02 #24: the land sale window, opened from a plot)
 			places.switch_to(&"farm")
 			game.coins = 3000
@@ -6966,11 +6970,25 @@ func _home_residents(slot: BuildingSlot) -> Array[String]:
 
 
 ## A home's card (D255, the owner: "tapping a home shows its info: residents, their hearts, needs, what they like").
-func open_home_info(slot: BuildingSlot) -> void:
+func open_home_info(slot: BuildingSlot, p: PlaceBase = null) -> void:
 	var t: TownBuildingData = slot.get_meta(&"type")
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [tr(t.display_name), tr("Level"), slot.level]
-	w.tabs = [["home", tr("Residents"), func(win: CatalogWindow) -> void: _home_tab(win, slot)]]
+	w.tabs = [["home", tr("Residents") + "  %d/%d" % [_home_residents(slot).size(), t.residents_at(slot.level)],
+		func(win: CatalogWindow) -> void: _home_tab(win, slot)]]
+	if p != null and slot.level < slot.levels.size():  # (its upgrade: more room)
+		w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void:
+			var cost: Dictionary = GameState.upgrade_cost(slot.level)
+			win.note(tr("Level %d holds %d residents.") % [slot.level + 1, t.residents_at(slot.level + 1)])
+			var mats: Dictionary = Materials.upgrade_items(slot.level)
+			for id: Variant in mats:  # (the materials it takes, with what the storehouse has)
+				win.row(Icons.amount(String(id), "%d/%d" % [game.count(StringName(String(id))), int(mats[id])], 36.0,
+					UiStyle.GOOD if game.count(StringName(String(id))) >= int(mats[id]) else UiStyle.ERROR))
+			win.card("home", tr("Upgrade to level %d") % (slot.level + 1), Money.t("%d銭") % int(cost.coins),
+				game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats),
+				func() -> void:
+					close_window()
+					_upgrade(p, slot))])
 	open_window(w)
 
 
@@ -6989,9 +7007,11 @@ func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
 		if pr != null:
 			for tag: String in pr.likes:
 				likes.append(Attraction.tag_name(tag))
-		var sub: String = _hearts_text(who) + ("\n" + need if not need.is_empty() else "") + ("\n" + tr("Likes: %s") % ", ".join(likes) if not likes.is_empty() else "")
+		# (polish-02 #21: short: their hearts, and their wish if they have one, else what they like)
+		var sub: String = _hearts_text(who) + ("\n" + need if not need.is_empty() else ("\n" + tr("Likes: %s") % ", ".join(likes) if not likes.is_empty() else ""))
 		var id: String = who
-		w.card("person", tr(pr.character.display_name) if pr != null else who, sub, true, func() -> void:
+		var face: String = "res://assets/textures/portraits/%s.png" % (String(pr.character.id) if pr != null else who)
+		w.card(face if ResourceLoader.exists(face) else "person", tr(pr.character.display_name) if pr != null else who, sub, true, func() -> void:
 			close_window()
 			open_npc_card(id))
 

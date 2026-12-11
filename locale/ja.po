@@ -2211,6 +2211,9 @@ msgstr "レベル"
 msgid "Level %d"
 msgstr "レベル%d"
 
+msgid "Level %d holds %d residents."
+msgstr "レベル%dには住人が%d人住めます。"
+
 msgid "Level %d opens nothing new."
 msgstr "レベル%dで新しく開く物はありません。"
 
@@ -4469,9 +4472,6 @@ msgstr "白ののぼり"
 
 msgid "White strawberries"
 msgstr "白いちご"
-
-msgid "Who lives here"
-msgstr "住んでいる人"
 
 msgid "Willow"
 msgstr "柳"

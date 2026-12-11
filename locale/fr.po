@@ -2211,6 +2211,9 @@ msgstr "Niveau"
 msgid "Level %d"
 msgstr "Niveau %d"
 
+msgid "Level %d holds %d residents."
+msgstr "Le niveau %d loge %d habitants."
+
 msgid "Level %d opens nothing new."
 msgstr "Le niveau %d n'ouvre rien de nouveau."
 
@@ -4469,9 +4472,6 @@ msgstr "Bannière blanche"
 
 msgid "White strawberries"
 msgstr "Fraises blanches"
-
-msgid "Who lives here"
-msgstr "Qui habite ici"
 
 msgid "Willow"
 msgstr "Saule"

@@ -2211,6 +2211,9 @@ msgstr "레벨"
 msgid "Level %d"
 msgstr "레벨 %d"
 
+msgid "Level %d holds %d residents."
+msgstr "레벨 %d에는 주민 %d명이 살 수 있어요."
+
 msgid "Level %d opens nothing new."
 msgstr "레벨 %d에는 새로 열리는 것이 없어요."
 
@@ -4469,9 +4472,6 @@ msgstr "흰 깃발"
 
 msgid "White strawberries"
 msgstr "흰 딸기"
-
-msgid "Who lives here"
-msgstr "누가 사나요"
 
 msgid "Willow"
 msgstr "버드나무"

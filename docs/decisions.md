@@ -4358,3 +4358,9 @@ matches what was clicked. Every plot (or paddy) not bought is a card, the clicke
 each at the next price (#14: priced by how many are bought; economy.md), bought with the confirmation card; the window
 stays open to keep buying. When the field is all bought, a card places a plot anywhere on the farm. The old bubbles are
 gone. Picture `land_sale`.
+
+## D320 — Polish-02 #21: a home shows its people with their faces (11 Dec 2026)
+Clicking a home opens its card straight away (no bubble first): its residents as cards with their portraits, names,
+hearts, and their wish (or what they like), each opening their own card; "Residents n/room" on its tab; an Upgrade tab
+(room at the next level, the materials with what the storehouse has, the price; the same validated upgrade as before).
+Picture `home_people`.

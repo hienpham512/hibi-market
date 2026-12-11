@@ -2211,6 +2211,9 @@ msgstr "Уровень"
 msgid "Level %d"
 msgstr "Уровень %d"
 
+msgid "Level %d holds %d residents."
+msgstr "Уровень %d вмещает %d жителей."
+
 msgid "Level %d opens nothing new."
 msgstr "Уровень %d ничего нового не открывает."
 
@@ -4469,9 +4472,6 @@ msgstr "Белое знамя"
 
 msgid "White strawberries"
 msgstr "Белая клубника"
-
-msgid "Who lives here"
-msgstr "Кто здесь живёт"
 
 msgid "Willow"
 msgstr "Ива"

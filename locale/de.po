@@ -2211,6 +2211,9 @@ msgstr "Stufe"
 msgid "Level %d"
 msgstr "Stufe %d"
 
+msgid "Level %d holds %d residents."
+msgstr "Stufe %d bietet Platz für %d Bewohner."
+
 msgid "Level %d opens nothing new."
 msgstr "Stufe %d bringt nichts Neues."
 
@@ -4469,9 +4472,6 @@ msgstr "Weißes Banner"
 
 msgid "White strawberries"
 msgstr "Weiße Erdbeeren"
-
-msgid "Who lives here"
-msgstr "Wer hier wohnt"
 
 msgid "Willow"
 msgstr "Weide"

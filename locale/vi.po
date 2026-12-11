@@ -2211,6 +2211,9 @@ msgstr "Cấp"
 msgid "Level %d"
 msgstr "Cấp %d"
 
+msgid "Level %d holds %d residents."
+msgstr "Cấp %d chứa được %d cư dân."
+
 msgid "Level %d opens nothing new."
 msgstr "Cấp %d không mở thêm gì mới."
 
@@ -4469,9 +4472,6 @@ msgstr "Cờ trắng"
 
 msgid "White strawberries"
 msgstr "Dâu tây trắng"
-
-msgid "Who lives here"
-msgstr "Ai sống ở đây"
 
 msgid "Willow"
 msgstr "Cây liễu"

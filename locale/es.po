@@ -2211,6 +2211,9 @@ msgstr "Nivel"
 msgid "Level %d"
 msgstr "Nivel %d"
 
+msgid "Level %d holds %d residents."
+msgstr "El nivel %d aloja %d vecinos."
+
 msgid "Level %d opens nothing new."
 msgstr "El nivel %d no abre nada nuevo."
 
@@ -4469,9 +4472,6 @@ msgstr "Estandarte blanco"
 
 msgid "White strawberries"
 msgstr "Fresas blancas"
-
-msgid "Who lives here"
-msgstr "Quién vive aquí"
 
 msgid "Willow"
 msgstr "Sauce"
