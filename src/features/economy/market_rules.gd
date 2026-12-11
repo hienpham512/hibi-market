@@ -101,7 +101,7 @@ func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
-			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
+			&"reorder_queue", &"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
 			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
@@ -205,8 +205,10 @@ func _harvest(r: BackendRequest) -> BackendResult:
 ## A factory's upgrades, like Hibi Town's feed mill and bakery (D123, the owner: "the upgrade and function of all
 ## factories like Hibi Town"): step 1 as built, then seven upgrades, each [queue places, % faster, coins, player level].
 ## The coins are scaled by FACTORY_PRICE per factory. Tunable.
-const FACTORY_STEPS: Array = [[3, 0, 0, 1], [4, 10, 400, 3], [5, 20, 900, 5], [6, 30, 1800, 7], [7, 35, 3200, 9],
-	[8, 40, 5000, 11], [9, 45, 7500, 13], [10, 50, 11000, 15]]
+## The owner (11 Dec: "the slots to make goods at the farm are too few: 5 by default each"): 5 places as built, 12 at
+## the last step.
+const FACTORY_STEPS: Array = [[5, 0, 0, 1], [6, 10, 400, 3], [7, 20, 900, 5], [8, 30, 1800, 7], [9, 35, 3200, 9],
+	[10, 40, 5000, 11], [11, 45, 7500, 13], [12, 50, 11000, 15]]
 const FACTORY_PRICE: Dictionary = {"sweets_kitchen": 1.0, "tea_roaster": 1.0, "tofu_press": 1.1, "feed_mill": 1.0,
 	"grill": 1.4, "sushi_bench": 1.6, "noodle_stall": 1.5, "smokehouse": 1.7}
 
@@ -292,6 +294,33 @@ func _craft(r: BackendRequest) -> BackendResult:
 		job["start"] = maxi(game.now(), int(last.start) + int(last.seconds))
 		queue.append(job)
 		game.queues[ws] = queue
+	return _ok()
+
+
+## The owner (11 Dec: "the player can adjust the order of making goods"): a job still waiting in a factory's queue
+## moves to another waiting place; the waiting jobs' start times follow the new order. Jobs already started stay.
+## payload: {workshop, from, to} (indices in the queue behind the front job)
+func _reorder_queue(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	var queue: Array = game.queues.get(ws, [])
+	var from: int = int(r.payload.get("from", -1))
+	var to: int = int(r.payload.get("to", -1))
+	if from < 0 or to < 0 or from >= queue.size() or to >= queue.size() or from == to:
+		return _no(&"bad_request")
+	var first_waiting: int = 0
+	while first_waiting < queue.size() and int(queue[first_waiting].start) <= game.now():
+		first_waiting += 1
+	if from < first_waiting or to < first_waiting:
+		return _no(&"not_ready")  # (already being made)
+	var job: Dictionary = queue[from]
+	queue.remove_at(from)
+	queue.insert(to, job)
+	var prev: Dictionary = queue[first_waiting - 1] if first_waiting > 0 else game.crafting.get(ws, {})
+	for i: int in range(first_waiting, queue.size()):
+		var end: int = int(prev.get("start", game.now())) + int(prev.get("seconds", 0))
+		queue[i]["start"] = maxi(game.now(), end)
+		prev = queue[i]
+	game.queues[ws] = queue
 	return _ok()
 
 

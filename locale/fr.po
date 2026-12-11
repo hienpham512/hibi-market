@@ -2166,8 +2166,14 @@ msgstr "Niv. %d"
 msgid "Make"
 msgstr "Fabriquer"
 
+msgid "Make earlier"
+msgstr "Faire plus tôt"
+
 msgid "Make green tea"
 msgstr "Préparer du thé vert"
+
+msgid "Make later"
+msgstr "Faire plus tard"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Préparer des mochi à la cuisine à douceurs"

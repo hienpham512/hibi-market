@@ -2016,11 +2016,14 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	collect.pressed.connect(func() -> void: _collect(p, slot))
 	head.add_child(collect)
 	w.row(head)
-	var places := HBoxContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
-	places.add_theme_constant_override(&"separation", 8)
+	var places := GridContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
+	places.columns = 6  # (no long rows: D87)
+	places.add_theme_constant_override(&"h_separation", 8)
+	places.add_theme_constant_override(&"v_separation", 8)
+	var front: int = 1 if game.crafting.has(ws) else 0  # (jobs[i] is queue[i - front])
 	for i: int in size:
 		var box := PanelContainer.new()
-		box.custom_minimum_size = Vector2(64, 70)
+		box.custom_minimum_size = Vector2(70, 88)
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(10)
 		style.bg_color = Color(UiPanel.NIGHT, 0.5)
@@ -2045,6 +2048,28 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			col.add_child(t)
+			if not started:  # (the owner, 11 Dec: waiting jobs can be put earlier or later)
+				var arrows := HBoxContainer.new()
+				arrows.alignment = BoxContainer.ALIGNMENT_CENTER
+				arrows.add_theme_constant_override(&"separation", 2)
+				for d: int in [-1, 1]:
+					var to: int = i + d
+					var to_started: bool = to < 0 or to >= jobs.size() or game.now() >= int(jobs[to].start)
+					var b := Button.new()
+					b.text = "◀" if d < 0 else "▶"
+					b.flat = true
+					b.focus_mode = Control.FOCUS_NONE
+					b.add_theme_font_size_override(&"font_size", UiStyle.text_size(15))
+					b.add_theme_color_override(&"font_color", Color("ffd27a"))
+					b.add_theme_color_override(&"font_hover_color", Color("fff0c8"))
+					b.custom_minimum_size = Vector2(28, 24)
+					b.tooltip_text = tr("Make earlier") if d < 0 else tr("Make later")
+					b.disabled = to_started
+					b.modulate.a = 0.0 if to_started else 1.0  # (only the ways it can go)
+					var from_q: int = i - front
+					b.pressed.connect(func() -> void: _reorder(ws, from_q, from_q + d))
+					arrows.add_child(b)
+				col.add_child(arrows)
 		places.add_child(box)
 	w.row(places)
 	var full: bool = jobs.size() >= size
@@ -2167,6 +2192,14 @@ func _recipe_needs(b: ActionBubble, ws: String) -> void:
 
 func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
 	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id)})
+
+
+func _reorder(ws: String, from: int, to: int) -> void:
+	var r: BackendResult = await ask(&"reorder_queue", {"workshop": ws, "from": from, "to": to})
+	if r.accepted:
+		_sound(&"knock")
+		if _window != null and is_instance_valid(_window):
+			_window._refresh = 0.0
 
 
 func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -5565,6 +5598,21 @@ func overnight_shot(name: String) -> void:
 			game.house_rooms = {"living": {"0": "kakejiku", "1": "ikebana", "3": "zabuton", "4": "kotatsu", "5": "cat_bed"},
 				"kitchen": {"0": "kamado", "4": "chabudai"}, "bedroom": {"0": "tansu", "4": "futon"}, "bathroom": {"4": "ofuro"}}
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_farmhouse(places.places[&"farm"]))
+		"workshop":
+			places.switch_to(&"farm")
+			var fw := places.places.get(&"farm") as PlaceBase
+			for i: int in 60:
+				if fw != null and fw.layout != null and not fw.building_nodes.is_empty():
+					break
+				await get_tree().process_frame
+				fw = places.places.get(&"farm") as PlaceBase
+			game.guides_seen.append("workshop")
+			game.add_item(&"rice", 40)
+			for i: int in 4:
+				await ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"})
+			for slot: BuildingSlot in fw.layout.buildings:
+				if slot.id == &"sweets_kitchen":
+					open_workshop(fw, slot)
 		"guide":
 			places.switch_to(&"market")
 			game.guides_seen.erase("lost_item")

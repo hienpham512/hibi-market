@@ -2166,8 +2166,14 @@ msgstr "Lv %d"
 msgid "Make"
 msgstr "制作"
 
+msgid "Make earlier"
+msgstr "提前制作"
+
 msgid "Make green tea"
 msgstr "做绿茶"
+
+msgid "Make later"
+msgstr "稍后制作"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "在点心坊做麻糬"

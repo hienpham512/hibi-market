@@ -2166,8 +2166,14 @@ msgstr "Lv %d"
 msgid "Make"
 msgstr "作る"
 
+msgid "Make earlier"
+msgstr "先に作る"
+
 msgid "Make green tea"
 msgstr "緑茶を作る"
+
+msgid "Make later"
+msgstr "後で作る"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"

@@ -2166,8 +2166,14 @@ msgstr "St. %d"
 msgid "Make"
 msgstr "Herstellen"
 
+msgid "Make earlier"
+msgstr "Früher machen"
+
 msgid "Make green tea"
 msgstr "Stelle grünen Tee her"
+
+msgid "Make later"
+msgstr "Später machen"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Stelle Mochi in der Süßwarenküche her"

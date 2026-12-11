@@ -2166,8 +2166,14 @@ msgstr "Liv. %d"
 msgid "Make"
 msgstr "Produci"
 
+msgid "Make earlier"
+msgstr "Fai prima"
+
 msgid "Make green tea"
 msgstr "Prepara tè verde"
+
+msgid "Make later"
+msgstr "Fai dopo"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Prepara mochi nella cucina dei dolci"

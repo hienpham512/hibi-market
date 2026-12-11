@@ -2166,8 +2166,14 @@ msgstr "Cấp %d"
 msgid "Make"
 msgstr "Làm"
 
+msgid "Make earlier"
+msgstr "Làm trước"
+
 msgid "Make green tea"
 msgstr "Làm trà xanh"
+
+msgid "Make later"
+msgstr "Làm sau"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"

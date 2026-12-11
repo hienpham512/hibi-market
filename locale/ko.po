@@ -2166,8 +2166,14 @@ msgstr "Lv %d"
 msgid "Make"
 msgstr "만들기"
 
+msgid "Make earlier"
+msgstr "먼저 만들기"
+
 msgid "Make green tea"
 msgstr "녹차 만들기"
+
+msgid "Make later"
+msgstr "나중에 만들기"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"

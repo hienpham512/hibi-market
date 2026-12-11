@@ -74,22 +74,22 @@ func test_selling_surplus() -> void:
 
 func test_workshop_queue() -> void:
 	_setup()
-	game.add_item(&"rice", 15)
-	for i: int in 3:
+	game.add_item(&"rice", 60)
+	for i: int in 5:
 		assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "queued %d" % i)
-	assert_eq(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).error, &"queue_full", "three places as built (Hibi Town)")
+	assert_eq(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).error, &"queue_full", "five places as built (11 Dec)")
 	game.coins = 1000
 	game.level = 3
 	var up: BackendResult = _ask(&"upgrade_factory", {"workshop": "sweets_kitchen"})
 	assert_true(up.accepted and int(up.data.step) == 2, "the first upgrade")
-	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "a fourth place")
+	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "a sixth place")
 	var job: Dictionary = game.crafting["sweets_kitchen"]
 	var second: Dictionary = MarketRules.queued(game, "sweets_kitchen")[0]
 	assert_eq(int(second.start), int(job.start) + int(job.seconds), "the next starts when the one before ends")
 	clock.time += int(job.seconds) + int(second.seconds) + 1
 	var r: BackendResult = _ask(&"collect", {"workshop": "sweets_kitchen"})
 	assert_true(r.accepted and int(r.data.count) == 2 and game.count(&"mochi") == 2, "both finished jobs collected at once")
-	assert_eq(MarketRules.queued(game, "sweets_kitchen").size(), 1, "two still waiting")
+	assert_eq(MarketRules.queued(game, "sweets_kitchen").size(), 3, "four still to do: one working, three waiting")
 	assert_true(game.crafting.has("sweets_kitchen"), "still working on it")
 	_teardown()
 
@@ -97,8 +97,8 @@ func test_workshop_queue() -> void:
 func test_factory_upgrades_like_hibi_town() -> void:
 	_setup()
 	var recipe: RecipeData = game.recipes[&"mochi"]
-	assert_eq(MarketRules.queue_size(1), 3, "three places as built")
-	assert_eq(MarketRules.queue_size(8), 10, "ten fully upgraded")
+	assert_eq(MarketRules.queue_size(1), 5, "five places as built (11 Dec)")
+	assert_eq(MarketRules.queue_size(8), 12, "twelve fully upgraded")
 	assert_true(MarketRules.craft_seconds(recipe, 8) < MarketRules.craft_seconds(recipe, 1), "faster when upgraded")
 	game.coins = 0
 	game.level = 1
@@ -120,3 +120,25 @@ func test_factory_upgrades_like_hibi_town() -> void:
 	old.from_dict(d)
 	assert_eq(MarketRules.factory_step(old, "tea_roaster"), 6, "level 3 became step 6")
 	old.free()
+
+
+func test_reorder_the_queue() -> void:  # (the owner, 11 Dec: "the player can adjust the order of making goods")
+	_setup()
+	game.add_item(&"rice", 60)
+	game.add_item(&"azuki", 20)
+	game.level = 20
+	var recipes: Array = ["mochi", "mochi", "mochi"]
+	for id: String in recipes:
+		_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": id})
+	var q: Array = MarketRules.queued(game, "sweets_kitchen")
+	q[1]["recipe"] = "dango"  # (tell the two waiting jobs apart)
+	var start_a: int = int(q[0].start)
+	assert_true(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 1, "to": 0}).accepted, "moved earlier")
+	q = MarketRules.queued(game, "sweets_kitchen")
+	assert_eq(String(q[0].recipe), "dango", "now first in line")
+	assert_eq(int(q[0].start), start_a, "it starts when the working job ends")
+	assert_eq(int(q[1].start), int(q[0].start) + int(q[0].seconds), "the other right after it")
+	assert_eq(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 0, "to": 5}).error, &"bad_request", "only within the queue")
+	clock.time = int(q[0].start) + 1  # (the first waiting one has started)
+	assert_eq(_ask(&"reorder_queue", {"workshop": "sweets_kitchen", "from": 1, "to": 0}).error, &"not_ready", "a started job stays")
+	_teardown()

@@ -3821,3 +3821,10 @@ a lost thing, the guard post, the pharmacy, a fisherman, the ships, the land off
 workshop, a stall and its Cook tab, the farm store, the storehouse, orders, a customer's card, notifications,
 achievements, town news, building the market, decorating the farm, the first new level, the first night, the animals.
 None show during the tutorial; a guide waits for a level card or story scene to close first.
+
+## D268 — Workshops: 5 places to start, and the queue can be reordered (11 Dec 2026)
+The owner: "the slots to make goods at the farm are too few: 5 by default each, and the player can adjust the order".
+- Every factory holds 5 jobs as built (was 3) and 12 at its last upgrade (was 10): `MarketRules.FACTORY_STEPS`.
+- **Reorder** (`reorder_queue` {workshop, from, to}, a validated request): a waiting job moves earlier or later (◀ ▶
+  under it in the Make tab, shown only the ways it can go); the waiting jobs' start times follow the new order; a job
+  already being made stays. The queue shows as a grid of six per row.

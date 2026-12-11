@@ -2166,8 +2166,14 @@ msgstr "Ур. %d"
 msgid "Make"
 msgstr "Сделать"
 
+msgid "Make earlier"
+msgstr "Сделать раньше"
+
 msgid "Make green tea"
 msgstr "Сделайте зелёный чай"
+
+msgid "Make later"
+msgstr "Сделать позже"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"
