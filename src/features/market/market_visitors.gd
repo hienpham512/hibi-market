@@ -765,7 +765,7 @@ func sale_time(store: String) -> float:
 	var levels: float = 0.0
 	for who: String in sellers:
 		levels += float(int((market.game.staff[who] as Dictionary).get("level", 1)))
-	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels)
+	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels) / (1.0 + MarketRules.skill_bonus(market.game, "serve_speed"))
 
 
 static func sale_seconds(level: int, sellers: int, seller_levels: float) -> float:
@@ -829,7 +829,8 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
 		v["patience"] = (rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier \
 			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))) \
-			* weather_patience(v, slot)  # (item 13: seats keep them waiting; #39: less in bad weather without shelter)
+			* weather_patience(v, slot) \
+			* (1.0 + MarketRules.skill_bonus(market.game, "patience"))  # (item 13: seats; #39: weather; polish-03 #24: Market skills)
 		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false
 		v.erase("paying")

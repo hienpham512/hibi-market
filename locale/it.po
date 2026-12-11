@@ -219,6 +219,12 @@ msgstr "(monete insufficienti)"
 msgid ", "
 msgstr ", "
 
+msgid "20% more from each thing gathered in the forest."
+msgstr "Il 20% in più da ogni raccolta nel bosco."
+
+msgid "30% more from each thing gathered still."
+msgstr "Ancora il 30% in più a ogni raccolta."
+
 msgid "A chicken"
 msgstr "Una gallina"
 
@@ -354,6 +360,9 @@ msgstr "Un cliente raro"
 msgid "A rare seed"
 msgstr "Un seme raro"
 
+msgid "A sale at a level-1 stall"
+msgstr "Una vendita a un banco di livello 1"
+
 msgid "A sapling could not be planted there."
 msgstr "Lì non si è potuto piantare l'alberello."
 
@@ -362,6 +371,9 @@ msgstr "Un alberello: piantalo ovunque nel prato; dà frutti più e più volte."
 
 msgid "A sheep"
 msgstr "Una pecora"
+
+msgid "A skill point: learn a skill in Your town (Skills)"
+msgstr "Un punto abilità: imparane una in La tua città (Abilità)"
 
 msgid "A story begins"
 msgstr "Comincia una storia"
@@ -516,6 +528,18 @@ msgstr "Animali"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "Gli animali si prendono con la rete, dal negozio di Tama."
 
+msgid "Animals are ready 10% sooner after eating."
+msgstr "Gli animali sono pronti il 10% prima dopo il pasto."
+
+msgid "Animals are ready 15% sooner still."
+msgstr "Gli animali sono pronti ancora il 15% prima."
+
+msgid "Animals are ready 25% sooner still."
+msgstr "Gli animali sono pronti ancora il 25% prima."
+
+msgid "Animals ready sooner"
+msgstr "Animali pronti prima"
+
 msgid "Any day, afternoons"
 msgstr "Qualsiasi giorno, il pomeriggio"
 
@@ -533,6 +557,9 @@ msgstr "Ao"
 
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "Ao è un oni grande e gentile che si china sotto ogni tetto. È timido per la sua stazza e parla sottovoce."
+
+msgid "Apprentice"
+msgstr "Apprendista"
 
 msgid "Arched taiko bridge"
 msgstr "Ponte taiko ad arco"
@@ -641,6 +668,9 @@ msgstr "Grillo campanella"
 
 msgid "Beloved"
 msgstr "Amato"
+
+msgid "Beloved market"
+msgstr "Mercato amato"
 
 msgid "Benji"
 msgstr "Benji"
@@ -887,6 +917,9 @@ msgstr "Capitano Funaki"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Contabile attento che conta tutto due volte."
+
+msgid "Careful hands"
+msgstr "Mani attente"
 
 msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
 msgstr "Le navi da carico e mercantili vanno e vengono secondo un orario.\nMentre una è in porto, riempi le sue casse o commercia con lei. Ricevi un avviso 5 minuti prima della partenza."
@@ -1218,6 +1251,9 @@ msgstr "Le mucche danno latte dopo il mangime."
 msgid "Craft table"
 msgstr "Banco da lavoro"
 
+msgid "Crafting"
+msgstr "Artigianato"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Crea attrezzi, assi, corda, chiodi e piccole decorazioni."
 
@@ -1229,6 +1265,18 @@ msgstr "Casse"
 
 msgid "Crop land"
 msgstr "Terreno coltivabile"
+
+msgid "Crops grow 10% faster."
+msgstr "Le colture crescono il 10% più in fretta."
+
+msgid "Crops grow 15% faster still."
+msgstr "Le colture crescono ancora il 15% più in fretta."
+
+msgid "Crops grow 25% faster still."
+msgstr "Le colture crescono ancora il 25% più in fretta."
+
+msgid "Crops grow faster"
+msgstr "Colture più rapide"
 
 msgid "Crops growing"
 msgstr "Colture in crescita"
@@ -1244,6 +1292,9 @@ msgstr "Rarità dei clienti"
 
 msgid "Customers"
 msgstr "Clienti"
+
+msgid "Customers and stalls"
+msgstr "Clienti e banchi"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "I clienti vengono più spesso per le decorazioni che amano."
@@ -1265,6 +1316,15 @@ msgstr "Clienti serviti oggi"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "I clienti a volte lasciano kokorozuke, una mancia: più spesso i clienti rari e gli spiriti notturni."
+
+msgid "Customers wait 15% longer in line."
+msgstr "I clienti aspettano il 15% in più in fila."
+
+msgid "Customers wait 25% longer still."
+msgstr "I clienti aspettano ancora il 25% in più."
+
+msgid "Customers wait in line"
+msgstr "Attesa dei clienti"
 
 msgid "Customers walk by and buy what they like."
 msgstr "I clienti passano e comprano ciò che piace loro."
@@ -1560,6 +1620,9 @@ msgstr "Tutte le stanze arredate"
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Tutti i posti sono occupati: aspetta che si liberi un tavolo."
 
+msgid "Every stall serves 20% faster."
+msgstr "Ogni banco serve il 20% più in fretta."
+
 msgid "Everyone has come"
 msgstr "Sono venuti tutti"
 
@@ -1593,6 +1656,18 @@ msgstr "Amplia a %d animali"
 msgid "Factories"
 msgstr "Laboratori"
 
+msgid "Factories and the craft table work 10% faster."
+msgstr "Laboratori e banco da lavoro lavorano il 10% più in fretta."
+
+msgid "Factories and the craft table work 15% faster still."
+msgstr "Laboratori e banco da lavoro lavorano ancora il 15% più in fretta."
+
+msgid "Factories and the craft table work 25% faster still."
+msgstr "Laboratori e banco da lavoro lavorano ancora il 25% più in fretta."
+
+msgid "Factories work faster"
+msgstr "Laboratori più rapidi"
+
 msgid "Fair"
 msgstr "Fiera"
 
@@ -1622,6 +1697,9 @@ msgstr "Negozio della fattoria"
 
 msgid "Farmhouse: look inside"
 msgstr "Casale: guarda dentro"
+
+msgid "Farming"
+msgstr "Agricoltura"
 
 msgid "Farming items"
 msgstr "Articoli agricoli"
@@ -1803,6 +1881,9 @@ msgstr "Le bancarelle di cibo cucinano i loro piatti con i tuoi ingredienti.\nSc
 msgid "For the %s."
 msgstr "Per: %s."
 
+msgid "Forager"
+msgstr "Raccoglitore"
+
 msgid "Forager's basket"
 msgstr "Cesto da raccolta"
 
@@ -1887,6 +1968,9 @@ msgstr "Raccolta"
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Raccoglie legno, bambù e pietra ai bordi."
 
+msgid "Gentle hands"
+msgstr "Mani gentili"
+
 msgid "Geta"
 msgstr "Geta"
 
@@ -1947,6 +2031,9 @@ msgstr "Riso dorato"
 msgid "Goldfish scooping"
 msgstr "Pesca dei pesci rossi"
 
+msgid "Good feed"
+msgstr "Buon mangime"
+
 msgid "Goods"
 msgstr "Prodotti"
 
@@ -1967,6 +2054,9 @@ msgstr "Capito"
 
 msgid "Gourmet"
 msgstr "Buongustaio"
+
+msgid "Grafter"
+msgstr "Innestatore"
 
 msgid "Grandfather Kame"
 msgstr "Nonno Kame"
@@ -2421,6 +2511,9 @@ msgstr "Jiro"
 msgid "Jizo statue"
 msgstr "Statua di Jizō"
 
+msgid "Journeyman"
+msgstr "Artigiano esperto"
+
 msgid "Jōro"
 msgstr "Jōro"
 
@@ -2642,6 +2735,12 @@ msgstr "A tarda notte, con le panchine"
 
 msgid "Late night, cats' favourite spots"
 msgstr "A tarda notte, i posti preferiti dei gatti"
+
+msgid "Learn"
+msgstr "Impara"
+
+msgid "Learned"
+msgstr "Imparata"
 
 msgid "Legendary"
 msgstr "Leggendario"
@@ -2885,6 +2984,9 @@ msgstr "Luna"
 
 msgid "Moonlit"
 msgstr "Al chiaro di luna"
+
+msgid "More from gathering"
+msgstr "Più dalla raccolta"
 
 msgid "More hives"
 msgstr "Più arnie"
@@ -3378,6 +3480,9 @@ msgstr "Si apre con %d cuori"
 msgid "Orchard"
 msgstr "Frutteto"
 
+msgid "Orchard keeper's eye"
+msgstr "Occhio del frutticoltore"
+
 msgid "Order board"
 msgstr "Bacheca degli ordini"
 
@@ -3630,6 +3735,9 @@ msgstr "prospero"
 msgid "Prune it"
 msgstr "Potarlo"
 
+msgid "Pruner"
+msgstr "Potatore"
+
 msgid "Purin"
 msgstr "Purin"
 
@@ -3669,6 +3777,9 @@ msgstr "Fila"
 msgid "Queue sales"
 msgstr "Vendite in fila"
 
+msgid "Quick hands"
+msgstr "Mani veloci"
+
 msgid "Quit"
 msgstr "Esci"
 
@@ -3698,6 +3809,9 @@ msgstr "Porta l'atmosfera della città a 450"
 
 msgid "Raise:"
 msgstr "Allevare:"
+
+msgid "Rancher"
+msgstr "Allevatore"
 
 msgid "Rare"
 msgstr "Raro"
@@ -3827,6 +3941,9 @@ msgstr "Risaie"
 
 msgid "Rice paddies for sale"
 msgstr "Risaie in vendita"
+
+msgid "Rich soil"
+msgstr "Terra fertile"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Tasto destro o Esc per svuotare la mano."
@@ -3993,6 +4110,9 @@ msgstr "Venditori"
 msgid "Sellers and helpers at work"
 msgstr "Venditori e aiutanti al lavoro"
 
+msgid "Sellers in stalls"
+msgstr "Venditori ai banchi"
+
 msgid "Selling"
 msgstr "In vendita"
 
@@ -4118,6 +4238,12 @@ msgstr "Stoffa di seta"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sessanta obiettivi su sette pagine, ognuno con i suoi progressi.\nOgnuno ottenuto dà esperienza e kokorozuke."
+
+msgid "Skill points: %d  ·  one each Town level"
+msgstr "Punti abilità: %d · uno per livello della città"
+
+msgid "Skills"
+msgstr "Abilità"
 
 msgid "Small stone lantern"
 msgstr "Piccola lanterna di pietra"
@@ -4274,6 +4400,9 @@ msgstr "Comincia da qui. Coltiva qualcosa. Una città vive di ciò che danno i s
 
 msgid "Started making"
 msgstr "Avviato"
+
+msgid "Stats"
+msgstr "Statistiche"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Costante e paziente, pianta il riso in file perfette."
@@ -4857,6 +4986,12 @@ msgstr "Attrezzi"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Gli attrezzi si comprano una volta e restano: quello per pulire toglie alberi, il retino cattura scarabei."
 
+msgid "Tools last a quarter longer."
+msgstr "Gli attrezzi durano un quarto in più."
+
+msgid "Tools last longer"
+msgstr "Attrezzi più durevoli"
+
 msgid "Top level"
 msgstr "Livello massimo"
 
@@ -4910,6 +5045,18 @@ msgstr "Albero tolto: %d銭 restituiti"
 
 msgid "Trees"
 msgstr "Alberi"
+
+msgid "Trees and bushes fruit 10% faster."
+msgstr "Alberi e arbusti fruttificano il 10% più in fretta."
+
+msgid "Trees and bushes fruit 15% faster still."
+msgstr "Alberi e arbusti fruttificano ancora il 15% più in fretta."
+
+msgid "Trees and bushes fruit 25% faster still."
+msgstr "Alberi e arbusti fruttificano ancora il 25% più in fretta."
+
+msgid "Trees and bushes fruit faster"
+msgstr "Alberi e arbusti più rapidi"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Gli alberi non si ripongono. Togline uno con l'attrezzo per pulire (negozio di attrezzi) e riavrai metà del prezzo."
@@ -5076,6 +5223,9 @@ msgstr "Bevande e cibi caldi si vendono di più."
 msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
 msgstr "Cibi e bevande calde si vendono di più: noodle, zuppe, tè tostato."
 
+msgid "Warm welcome"
+msgstr "Accoglienza calorosa"
+
 msgid "Watch from the front"
 msgstr "Guarda di fronte"
 
@@ -5186,6 +5336,9 @@ msgstr "Panca di legno"
 
 msgid "Wooden fence"
 msgstr "Steccato di legno"
+
+msgid "Woodsman"
+msgstr "Uomo dei boschi"
 
 msgid "Wool"
 msgstr "Lana"
@@ -5321,6 +5474,9 @@ msgstr "una bancarella di cibo"
 
 msgid "a new face may visit (%s)"
 msgstr "potrebbe arrivare un volto nuovo (%s)"
+
+msgid "about %d s"
+msgstr "circa %d s"
 
 msgid "ago"
 msgstr "fa"

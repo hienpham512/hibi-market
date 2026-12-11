@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"orchard_3"
+branch = &"orchard"
+tier = 3
+display_name = "Orchard keeper's eye"
+description = "Trees and bushes fruit 25% faster still."
+icon = "sapling"
+requires = &"orchard_2"
+effect = &"fruit_speed"
+amount = 0.25

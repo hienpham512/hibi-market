@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"crafting_1"
+branch = &"crafting"
+tier = 1
+display_name = "Apprentice"
+description = "Factories and the craft table work 10% faster."
+icon = "build"
+requires = &""
+effect = &"craft_speed"
+amount = 0.1

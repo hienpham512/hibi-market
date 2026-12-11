@@ -112,3 +112,15 @@ There is no separate tutorial (no question on a new game, no Tutorial in the men
 - Goals already done reward at once (polish-02 #9/#13).
 - `tests/unit/test_chapter_order.gd` checks every chapter's order: no goal needs what only a later goal gives, and
   what a goal asks to build opens by then.
+
+## Skills (polish-03 #24, D350)
+- Each Town level from 2 gives one skill point (`GameState.skill_points()`). The level-up card says so.
+- The Town level card opens Your town, which now has Skills and Stats tabs beside the overview. A dot on Skills shows
+  while a point is waiting.
+- Six branches of three tiers (data/skills): Farming (crops faster), Orchard (fruit faster), Animals (ready sooner),
+  Market (customers wait longer, stalls serve faster), Crafting (factories and the craft table faster), Gathering
+  (more from each find, tools last longer). A tier needs the one before it.
+- The rules apply every effect (`MarketRules.skill_bonus`): crop growth, fruit, animals' time, factory jobs, tool wear
+  and forest yields. Customers' patience and stall serving read it from the same rule.
+- Stats: every skill's bonus, the customers' wait and a stall's sale time, staff by role with their speed, the
+  sellers, and the uses left on each tool.

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"farming_3"
+branch = &"farming"
+tier = 3
+display_name = "Master farmer"
+description = "Crops grow 25% faster still."
+icon = "sickle"
+requires = &"farming_2"
+effect = &"crop_speed"
+amount = 0.25

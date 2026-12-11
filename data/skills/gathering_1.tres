@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"gathering_1"
+branch = &"gathering"
+tier = 1
+display_name = "Forager"
+description = "20% more from each thing gathered in the forest."
+icon = "pickaxe"
+requires = &""
+effect = &"gather_yield"
+amount = 0.2

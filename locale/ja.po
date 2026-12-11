@@ -219,6 +219,12 @@ msgstr "（お金が足りません）"
 msgid ", "
 msgstr "、"
 
+msgid "20% more from each thing gathered in the forest."
+msgstr "森で採るたびに20%多く手に入ります。"
+
+msgid "30% more from each thing gathered still."
+msgstr "採集でさらに30%多く手に入ります。"
+
 msgid "A chicken"
 msgstr "ニワトリ"
 
@@ -354,6 +360,9 @@ msgstr "珍しいお客さん"
 msgid "A rare seed"
 msgstr "珍しい種"
 
+msgid "A sale at a level-1 stall"
+msgstr "レベル1の屋台での1回の販売"
+
 msgid "A sapling could not be planted there."
 msgstr "そこには苗木を植えられませんでした。"
 
@@ -362,6 +371,9 @@ msgstr "苗木：草地のどこにでも植えられ、何度も実をつけま
 
 msgid "A sheep"
 msgstr "ヒツジを1頭"
+
+msgid "A skill point: learn a skill in Your town (Skills)"
+msgstr "スキルポイント：町（スキル）で覚えましょう"
 
 msgid "A story begins"
 msgstr "物語の始まり"
@@ -516,6 +528,18 @@ msgstr "動物"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "動物は網で捕まえます。網はタマの店で。"
 
+msgid "Animals are ready 10% sooner after eating."
+msgstr "動物が食べた後10%早く準備できます。"
+
+msgid "Animals are ready 15% sooner still."
+msgstr "動物がさらに15%早く準備できます。"
+
+msgid "Animals are ready 25% sooner still."
+msgstr "動物がさらに25%早く準備できます。"
+
+msgid "Animals ready sooner"
+msgstr "動物の準備が早くなる"
+
 msgid "Any day, afternoons"
 msgstr "どの日でも、午後"
 
@@ -533,6 +557,9 @@ msgstr "青鬼"
 
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼は大きくてやさしい鬼で、どの屋根の下でも身をかがめます。体の大きさが恥ずかしくて、ささやき声で話します。"
+
+msgid "Apprentice"
+msgstr "見習い"
 
 msgid "Arched taiko bridge"
 msgstr "太鼓橋"
@@ -641,6 +668,9 @@ msgstr "鈴虫"
 
 msgid "Beloved"
 msgstr "皆に愛される"
+
+msgid "Beloved market"
+msgstr "愛される市場"
 
 msgid "Benji"
 msgstr "弁二"
@@ -887,6 +917,9 @@ msgstr "船木船長"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "何でも二度数える慎重な帳簿係。"
+
+msgid "Careful hands"
+msgstr "丁寧な手"
 
 msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
 msgstr "貨物船と交易船は決まった時間に出入りします。\n港にいる間に木箱を満たしたり、取引したりしましょう。出港の5分前にお知らせが届きます。"
@@ -1218,6 +1251,9 @@ msgstr "牛は飼料を食べると牛乳を出します。"
 msgid "Craft table"
 msgstr "作業台"
 
+msgid "Crafting"
+msgstr "ものづくり"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "素材から道具・板・縄・釘・小さな飾りを作ります。"
 
@@ -1229,6 +1265,18 @@ msgstr "木箱"
 
 msgid "Crop land"
 msgstr "畑"
+
+msgid "Crops grow 10% faster."
+msgstr "作物が10%早く育ちます。"
+
+msgid "Crops grow 15% faster still."
+msgstr "作物がさらに15%早く育ちます。"
+
+msgid "Crops grow 25% faster still."
+msgstr "作物がさらに25%早く育ちます。"
+
+msgid "Crops grow faster"
+msgstr "作物の成長が早い"
 
 msgid "Crops growing"
 msgstr "育っている作物"
@@ -1244,6 +1292,9 @@ msgstr "お客さまのランク"
 
 msgid "Customers"
 msgstr "お客さん"
+
+msgid "Customers and stalls"
+msgstr "お客と屋台"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
@@ -1265,6 +1316,15 @@ msgstr "今日応対したお客さん"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "お客さんはときどき心付け（お礼）を置いていきます。珍しいお客さんや夜の妖怪ほど多めです。"
+
+msgid "Customers wait 15% longer in line."
+msgstr "お客が列で15%長く待ちます。"
+
+msgid "Customers wait 25% longer still."
+msgstr "お客がさらに25%長く待ちます。"
+
+msgid "Customers wait in line"
+msgstr "お客が列で待つ時間"
 
 msgid "Customers walk by and buy what they like."
 msgstr "お客さんが通りかかり、好きなものを買います。"
@@ -1560,6 +1620,9 @@ msgstr "全部屋に家具"
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "席がいっぱいです。空くまで待ちましょう。"
 
+msgid "Every stall serves 20% faster."
+msgstr "どの屋台も20%早く売ります。"
+
 msgid "Everyone has come"
 msgstr "みんなが来た"
 
@@ -1593,6 +1656,18 @@ msgstr "%d匹まで広げる"
 msgid "Factories"
 msgstr "工房"
 
+msgid "Factories and the craft table work 10% faster."
+msgstr "工房と作業台が10%早く働きます。"
+
+msgid "Factories and the craft table work 15% faster still."
+msgstr "工房と作業台がさらに15%早く働きます。"
+
+msgid "Factories and the craft table work 25% faster still."
+msgstr "工房と作業台がさらに25%早く働きます。"
+
+msgid "Factories work faster"
+msgstr "工房が早く働く"
+
 msgid "Fair"
 msgstr "市"
 
@@ -1622,6 +1697,9 @@ msgstr "農園の店"
 
 msgid "Farmhouse: look inside"
 msgstr "母屋：中を見る"
+
+msgid "Farming"
+msgstr "農業"
 
 msgid "Farming items"
 msgstr "農具・資材"
@@ -1803,6 +1881,9 @@ msgstr "食べ物の屋台は、あなたの材料で料理を作ります。\n�
 msgid "For the %s."
 msgstr "%s用。"
 
+msgid "Forager"
+msgstr "採集名人"
+
 msgid "Forager's basket"
 msgstr "採集かご"
 
@@ -1887,6 +1968,9 @@ msgstr "採集"
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "はずれで木・竹・石を集めます。"
 
+msgid "Gentle hands"
+msgstr "やさしい手"
+
 msgid "Geta"
 msgstr "下駄"
 
@@ -1947,6 +2031,9 @@ msgstr "黄金米"
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
 
+msgid "Good feed"
+msgstr "良い飼料"
+
 msgid "Goods"
 msgstr "品物"
 
@@ -1967,6 +2054,9 @@ msgstr "わかった"
 
 msgid "Gourmet"
 msgstr "食通"
+
+msgid "Grafter"
+msgstr "接ぎ木名人"
 
 msgid "Grandfather Kame"
 msgstr "亀じいさん"
@@ -2421,6 +2511,9 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "お地蔵さま"
 
+msgid "Journeyman"
+msgstr "職人"
+
 msgid "Jōro"
 msgstr "如雨露"
 
@@ -2642,6 +2735,12 @@ msgstr "夜更け、ベンチを置くと"
 
 msgid "Late night, cats' favourite spots"
 msgstr "夜更け、猫のお気に入りの場所"
+
+msgid "Learn"
+msgstr "覚える"
+
+msgid "Learned"
+msgstr "習得済み"
 
 msgid "Legendary"
 msgstr "伝説"
@@ -2885,6 +2984,9 @@ msgstr "月"
 
 msgid "Moonlit"
 msgstr "月明かり"
+
+msgid "More from gathering"
+msgstr "採集量アップ"
 
 msgid "More hives"
 msgstr "巣箱を増やす"
@@ -3378,6 +3480,9 @@ msgstr "ハート%dで開きます"
 msgid "Orchard"
 msgstr "果樹園"
 
+msgid "Orchard keeper's eye"
+msgstr "果樹番の目"
+
 msgid "Order board"
 msgstr "注文板"
 
@@ -3630,6 +3735,9 @@ msgstr "繁盛"
 msgid "Prune it"
 msgstr "剪定する"
 
+msgid "Pruner"
+msgstr "剪定名人"
+
 msgid "Purin"
 msgstr "プリン"
 
@@ -3669,6 +3777,9 @@ msgstr "行列"
 msgid "Queue sales"
 msgstr "行列での売上"
 
+msgid "Quick hands"
+msgstr "早い手"
+
 msgid "Quit"
 msgstr "おわる"
 
@@ -3698,6 +3809,9 @@ msgstr "町の雰囲気を450に"
 
 msgid "Raise:"
 msgstr "育てる魚："
+
+msgid "Rancher"
+msgstr "牧場主"
 
 msgid "Rare"
 msgstr "珍"
@@ -3827,6 +3941,9 @@ msgstr "田んぼ"
 
 msgid "Rice paddies for sale"
 msgstr "田んぼ売ります"
+
+msgid "Rich soil"
+msgstr "肥えた土"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右クリックかEscで手を空にします。"
@@ -3993,6 +4110,9 @@ msgstr "売り子"
 msgid "Sellers and helpers at work"
 msgstr "働いている売り子と手伝い"
 
+msgid "Sellers in stalls"
+msgstr "屋台の売り子"
+
 msgid "Selling"
 msgstr "販売中"
 
@@ -4118,6 +4238,12 @@ msgstr "絹織物"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
+
+msgid "Skill points: %d  ·  one each Town level"
+msgstr "スキルポイント：%d · 町のレベルごとに1つ"
+
+msgid "Skills"
+msgstr "スキル"
 
 msgid "Small stone lantern"
 msgstr "小さな石灯籠"
@@ -4274,6 +4400,9 @@ msgstr "まずはここから。何か育ててごらん。町は畑の恵みで
 
 msgid "Started making"
 msgstr "作り始めた"
+
+msgid "Stats"
+msgstr "統計"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "着実で辛抱強く、きれいな列で田植えをします。"
@@ -4857,6 +4986,12 @@ msgstr "道具"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "道具は一度買えばずっと使えます。掃除道具は木を、網はカブトムシを。"
 
+msgid "Tools last a quarter longer."
+msgstr "道具が4分の1長持ちします。"
+
+msgid "Tools last longer"
+msgstr "道具が長持ち"
+
 msgid "Top level"
 msgstr "最高レベル"
 
@@ -4910,6 +5045,18 @@ msgstr "木を片付けました：%d銭戻ります"
 
 msgid "Trees"
 msgstr "木"
+
+msgid "Trees and bushes fruit 10% faster."
+msgstr "木や低木が10%早く実ります。"
+
+msgid "Trees and bushes fruit 15% faster still."
+msgstr "木や低木がさらに15%早く実ります。"
+
+msgid "Trees and bushes fruit 25% faster still."
+msgstr "木や低木がさらに25%早く実ります。"
+
+msgid "Trees and bushes fruit faster"
+msgstr "木や低木が早く実る"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "木はしまえません。掃除道具（道具屋）で片付けると半額が戻ります。"
@@ -5076,6 +5223,9 @@ msgstr "温かい飲み物と料理が高く売れます。"
 msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
 msgstr "温かい料理と飲み物が高く売れます：麺、汁物、ほうじ茶。"
 
+msgid "Warm welcome"
+msgstr "あたたかい歓迎"
+
 msgid "Watch from the front"
 msgstr "正面から見る"
 
@@ -5186,6 +5336,9 @@ msgstr "木のベンチ"
 
 msgid "Wooden fence"
 msgstr "木の柵"
+
+msgid "Woodsman"
+msgstr "森の達人"
 
 msgid "Wool"
 msgstr "羊毛"
@@ -5321,6 +5474,9 @@ msgstr "食べ物の屋台"
 
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"
+
+msgid "about %d s"
+msgstr "約%d秒"
 
 msgid "ago"
 msgstr "前"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"gathering_2"
+branch = &"gathering"
+tier = 2
+display_name = "Careful hands"
+description = "Tools last a quarter longer."
+icon = "pickaxe"
+requires = &"gathering_1"
+effect = &"tool_save"
+amount = 0.25

@@ -219,6 +219,12 @@ msgstr "（钱不够）"
 msgid ", "
 msgstr "、"
 
+msgid "20% more from each thing gathered in the forest."
+msgstr "每次在森林采集多得20%。"
+
+msgid "30% more from each thing gathered still."
+msgstr "采集再多得30%。"
+
 msgid "A chicken"
 msgstr "一只鸡"
 
@@ -354,6 +360,9 @@ msgstr "稀有客人"
 msgid "A rare seed"
 msgstr "稀有种子"
 
+msgid "A sale at a level-1 stall"
+msgstr "1级摊位的一次售卖"
+
 msgid "A sapling could not be planted there."
 msgstr "那里种不了树苗。"
 
@@ -362,6 +371,9 @@ msgstr "树苗：可种在草地任意处，会一次次结果。"
 
 msgid "A sheep"
 msgstr "一只绵羊"
+
+msgid "A skill point: learn a skill in Your town (Skills)"
+msgstr "技能点：在你的城镇（技能）中学习"
 
 msgid "A story begins"
 msgstr "故事开始"
@@ -516,6 +528,18 @@ msgstr "动物"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "动物要用网捉，网在多摩的店里买。"
 
+msgid "Animals are ready 10% sooner after eating."
+msgstr "动物吃完后早10%就绪。"
+
+msgid "Animals are ready 15% sooner still."
+msgstr "动物再早15%就绪。"
+
+msgid "Animals are ready 25% sooner still."
+msgstr "动物再早25%就绪。"
+
+msgid "Animals ready sooner"
+msgstr "动物更快就绪"
+
 msgid "Any day, afternoons"
 msgstr "任何日子的下午"
 
@@ -533,6 +557,9 @@ msgstr "青鬼"
 
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "青鬼是个高大温柔的鬼，每到屋檐下都要弯腰。他对自己的块头很害羞，说话轻声细语。"
+
+msgid "Apprentice"
+msgstr "学徒"
 
 msgid "Arched taiko bridge"
 msgstr "拱形太鼓桥"
@@ -641,6 +668,9 @@ msgstr "铃虫"
 
 msgid "Beloved"
 msgstr "深受喜爱"
+
+msgid "Beloved market"
+msgstr "受人喜爱的集市"
 
 msgid "Benji"
 msgstr "弁二"
@@ -887,6 +917,9 @@ msgstr "船木船长"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "什么都数两遍的细心账房。"
+
+msgid "Careful hands"
+msgstr "细心的手"
 
 msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
 msgstr "货船和商船按时间表往来。\n船停在港口时，可以装满货箱或与它交易。离港前5分钟会收到通知。"
@@ -1218,6 +1251,9 @@ msgstr "奶牛吃了饲料就产奶。"
 msgid "Craft table"
 msgstr "手工台"
 
+msgid "Crafting"
+msgstr "制作"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "用材料制作工具、木板、绳子、钉子和小装饰。"
 
@@ -1229,6 +1265,18 @@ msgstr "木箱"
 
 msgid "Crop land"
 msgstr "耕地"
+
+msgid "Crops grow 10% faster."
+msgstr "作物生长快10%。"
+
+msgid "Crops grow 15% faster still."
+msgstr "作物生长再快15%。"
+
+msgid "Crops grow 25% faster still."
+msgstr "作物生长再快25%。"
+
+msgid "Crops grow faster"
+msgstr "作物生长更快"
 
 msgid "Crops growing"
 msgstr "生长中的作物"
@@ -1244,6 +1292,9 @@ msgstr "客人稀有度"
 
 msgid "Customers"
 msgstr "客人"
+
+msgid "Customers and stalls"
+msgstr "顾客与摊位"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
@@ -1265,6 +1316,15 @@ msgstr "今天接待的顾客"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "客人有时会留下心付（小费）：越稀有的客人和夜晚的妖怪越常给。"
+
+msgid "Customers wait 15% longer in line."
+msgstr "顾客排队多等15%。"
+
+msgid "Customers wait 25% longer still."
+msgstr "顾客再多等25%。"
+
+msgid "Customers wait in line"
+msgstr "顾客排队等待"
 
 msgid "Customers walk by and buy what they like."
 msgstr "顾客路过时会买他们喜欢的东西。"
@@ -1560,6 +1620,9 @@ msgstr "所有房间都布置好了"
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "座位都满了：等有空桌吧。"
 
+msgid "Every stall serves 20% faster."
+msgstr "每个摊位服务快20%。"
+
 msgid "Everyone has come"
 msgstr "大家都来过了"
 
@@ -1593,6 +1656,18 @@ msgstr "扩建到 %d 只"
 msgid "Factories"
 msgstr "工坊"
 
+msgid "Factories and the craft table work 10% faster."
+msgstr "工坊和手工台快10%。"
+
+msgid "Factories and the craft table work 15% faster still."
+msgstr "工坊和手工台再快15%。"
+
+msgid "Factories and the craft table work 25% faster still."
+msgstr "工坊和手工台再快25%。"
+
+msgid "Factories work faster"
+msgstr "工坊更快"
+
 msgid "Fair"
 msgstr "集市"
 
@@ -1622,6 +1697,9 @@ msgstr "农场商店"
 
 msgid "Farmhouse: look inside"
 msgstr "农舍：进去看看"
+
+msgid "Farming"
+msgstr "农耕"
 
 msgid "Farming items"
 msgstr "农用品"
@@ -1803,6 +1881,9 @@ msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪�
 msgid "For the %s."
 msgstr "用于%s。"
 
+msgid "Forager"
+msgstr "采集者"
+
 msgid "Forager's basket"
 msgstr "采集篮"
 
@@ -1887,6 +1968,9 @@ msgstr "采集"
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "在边缘采集木头、竹子和石头。"
 
+msgid "Gentle hands"
+msgstr "温柔的手"
+
 msgid "Geta"
 msgstr "木屐"
 
@@ -1947,6 +2031,9 @@ msgstr "黄金米"
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
 
+msgid "Good feed"
+msgstr "好饲料"
+
 msgid "Goods"
 msgstr "商品"
 
@@ -1967,6 +2054,9 @@ msgstr "知道了"
 
 msgid "Gourmet"
 msgstr "美食家"
+
+msgid "Grafter"
+msgstr "嫁接师"
 
 msgid "Grandfather Kame"
 msgstr "龟爷爷"
@@ -2421,6 +2511,9 @@ msgstr "次郎"
 msgid "Jizo statue"
 msgstr "地藏像"
 
+msgid "Journeyman"
+msgstr "熟练工"
+
 msgid "Jōro"
 msgstr "洒水壶"
 
@@ -2642,6 +2735,12 @@ msgstr "深夜，摆了长椅时"
 
 msgid "Late night, cats' favourite spots"
 msgstr "深夜，猫咪喜欢的地方"
+
+msgid "Learn"
+msgstr "学习"
+
+msgid "Learned"
+msgstr "已学会"
 
 msgid "Legendary"
 msgstr "传说"
@@ -2885,6 +2984,9 @@ msgstr "月亮"
 
 msgid "Moonlit"
 msgstr "月光"
+
+msgid "More from gathering"
+msgstr "采集更多"
 
 msgid "More hives"
 msgstr "增加蜂箱"
@@ -3378,6 +3480,9 @@ msgstr "%d颗爱心解锁"
 msgid "Orchard"
 msgstr "果园"
 
+msgid "Orchard keeper's eye"
+msgstr "果园守护者之眼"
+
 msgid "Order board"
 msgstr "订单板"
 
@@ -3630,6 +3735,9 @@ msgstr "繁荣的"
 msgid "Prune it"
 msgstr "修剪"
 
+msgid "Pruner"
+msgstr "修剪师"
+
 msgid "Purin"
 msgstr "布丁"
 
@@ -3669,6 +3777,9 @@ msgstr "排队"
 msgid "Queue sales"
 msgstr "排队销售"
 
+msgid "Quick hands"
+msgstr "快手"
+
 msgid "Quit"
 msgstr "退出"
 
@@ -3698,6 +3809,9 @@ msgstr "将城镇氛围提升到 450"
 
 msgid "Raise:"
 msgstr "养殖："
+
+msgid "Rancher"
+msgstr "牧场主"
 
 msgid "Rare"
 msgstr "稀有"
@@ -3827,6 +3941,9 @@ msgstr "稻田"
 
 msgid "Rice paddies for sale"
 msgstr "稻田出售"
+
+msgid "Rich soil"
+msgstr "沃土"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "右键或按 Esc 放下手中物品。"
@@ -3993,6 +4110,9 @@ msgstr "店员"
 msgid "Sellers and helpers at work"
 msgstr "在岗的店员和帮手"
 
+msgid "Sellers in stalls"
+msgstr "摊位店员"
+
 msgid "Selling"
 msgstr "销售中"
 
@@ -4118,6 +4238,12 @@ msgstr "丝绸"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "七页共六十个成就，每个都显示进度。\n每达成一个都会获得经验和心付。"
+
+msgid "Skill points: %d  ·  one each Town level"
+msgstr "技能点：%d · 每升一级城镇得1点"
+
+msgid "Skills"
+msgstr "技能"
 
 msgid "Small stone lantern"
 msgstr "小石灯笼"
@@ -4274,6 +4400,9 @@ msgstr "从这里开始吧。种点什么。小镇靠田地的收成过活。"
 
 msgid "Started making"
 msgstr "开始制作"
+
+msgid "Stats"
+msgstr "统计"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "稳重耐心，把稻秧插得整整齐齐。"
@@ -4857,6 +4986,12 @@ msgstr "工具"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "工具买一次永久保留：清理工具清除树木，网捉甲虫。"
 
+msgid "Tools last a quarter longer."
+msgstr "工具耐用度增加四分之一。"
+
+msgid "Tools last longer"
+msgstr "工具更耐用"
+
 msgid "Top level"
 msgstr "最高级"
 
@@ -4910,6 +5045,18 @@ msgstr "树已清除：退回 %d銭"
 
 msgid "Trees"
 msgstr "树木"
+
+msgid "Trees and bushes fruit 10% faster."
+msgstr "树木和灌木结果快10%。"
+
+msgid "Trees and bushes fruit 15% faster still."
+msgstr "树木和灌木结果再快15%。"
+
+msgid "Trees and bushes fruit 25% faster still."
+msgstr "树木和灌木结果再快25%。"
+
+msgid "Trees and bushes fruit faster"
+msgstr "树木灌木结果更快"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "树木不能收起。用清理工具（工具店）清除可退回半价。"
@@ -5076,6 +5223,9 @@ msgstr "热饮和热食卖得更贵。"
 msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
 msgstr "热食热饮卖得更贵：面条、汤、焙茶。"
 
+msgid "Warm welcome"
+msgstr "热情欢迎"
+
 msgid "Watch from the front"
 msgstr "从正面观看"
 
@@ -5186,6 +5336,9 @@ msgstr "木长椅"
 
 msgid "Wooden fence"
 msgstr "木栅栏"
+
+msgid "Woodsman"
+msgstr "林中老手"
 
 msgid "Wool"
 msgstr "羊毛"
@@ -5321,6 +5474,9 @@ msgstr "小吃摊"
 
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
+
+msgid "about %d s"
+msgstr "约%d秒"
 
 msgid "ago"
 msgstr "前"

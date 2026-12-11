@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"animals_3"
+branch = &"animals"
+tier = 3
+display_name = "Rancher"
+description = "Animals are ready 25% sooner still."
+icon = "egg"
+requires = &"animals_2"
+effect = &"animal_speed"
+amount = 0.25

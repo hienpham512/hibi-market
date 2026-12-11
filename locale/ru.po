@@ -219,6 +219,12 @@ msgstr "(не хватает монет)"
 msgid ", "
 msgstr ", "
 
+msgid "20% more from each thing gathered in the forest."
+msgstr "На 20% больше с каждой находки в лесу."
+
+msgid "30% more from each thing gathered still."
+msgstr "Ещё на 30% больше с каждой находки."
+
 msgid "A chicken"
 msgstr "Курица"
 
@@ -354,6 +360,9 @@ msgstr "Редкий гость"
 msgid "A rare seed"
 msgstr "Редкое семя"
 
+msgid "A sale at a level-1 stall"
+msgstr "Продажа в лавке 1-го уровня"
+
 msgid "A sapling could not be planted there."
 msgstr "Здесь не удалось посадить саженец."
 
@@ -362,6 +371,9 @@ msgstr "Саженец: сажайте где угодно на лугу; он �
 
 msgid "A sheep"
 msgstr "Овца"
+
+msgid "A skill point: learn a skill in Your town (Skills)"
+msgstr "Очко навыка: изучите навык в разделе «Ваш город» («Навыки»)"
 
 msgid "A story begins"
 msgstr "История начинается"
@@ -516,6 +528,18 @@ msgstr "Животные"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "Животных ловят сачком — он в лавке Тамы."
 
+msgid "Animals are ready 10% sooner after eating."
+msgstr "Животные готовы на 10% быстрее после еды."
+
+msgid "Animals are ready 15% sooner still."
+msgstr "Животные готовы ещё на 15% быстрее."
+
+msgid "Animals are ready 25% sooner still."
+msgstr "Животные готовы ещё на 25% быстрее."
+
+msgid "Animals ready sooner"
+msgstr "Животные быстрее"
+
 msgid "Any day, afternoons"
 msgstr "В любой день, днём"
 
@@ -533,6 +557,9 @@ msgstr "Ао"
 
 msgid "Ao is a big, gentle oni who ducks under every roof. He is shy about his size and speaks in a whisper."
 msgstr "Ао — большой добрый óни, который пригибается под каждой крышей. Он стесняется своего роста и говорит шёпотом."
+
+msgid "Apprentice"
+msgstr "Подмастерье"
 
 msgid "Arched taiko bridge"
 msgstr "Арочный мост тайко"
@@ -641,6 +668,9 @@ msgstr "Сверчок-колокольчик"
 
 msgid "Beloved"
 msgstr "Любимый"
+
+msgid "Beloved market"
+msgstr "Любимый рынок"
 
 msgid "Benji"
 msgstr "Бэндзи"
@@ -887,6 +917,9 @@ msgstr "Капитан Фунаки"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Аккуратный счетовод, считает всё дважды."
+
+msgid "Careful hands"
+msgstr "Бережные руки"
 
 msgid "Cargo and trader ships come and go on a schedule.\nWhile one is in port, fill its crates or trade with it. You get a notice 5 minutes before it leaves."
 msgstr "Грузовые и торговые корабли приходят и уходят по расписанию.\nПока корабль в порту, заполняйте его ящики или торгуйте с ним. За 5 минут до отплытия придёт уведомление."
@@ -1218,6 +1251,9 @@ msgstr "Коровы дают молоко после корма."
 msgid "Craft table"
 msgstr "Верстак"
 
+msgid "Crafting"
+msgstr "Ремесло"
+
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Делает инструменты, доски, верёвку, гвозди и мелкие украшения."
 
@@ -1229,6 +1265,18 @@ msgstr "Ящики"
 
 msgid "Crop land"
 msgstr "Пашня"
+
+msgid "Crops grow 10% faster."
+msgstr "Посевы растут на 10% быстрее."
+
+msgid "Crops grow 15% faster still."
+msgstr "Посевы растут ещё на 15% быстрее."
+
+msgid "Crops grow 25% faster still."
+msgstr "Посевы растут ещё на 25% быстрее."
+
+msgid "Crops grow faster"
+msgstr "Посевы растут быстрее"
 
 msgid "Crops growing"
 msgstr "Растущие культуры"
@@ -1244,6 +1292,9 @@ msgstr "Редкость гостей"
 
 msgid "Customers"
 msgstr "Гости"
+
+msgid "Customers and stalls"
+msgstr "Покупатели и лавки"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
@@ -1265,6 +1316,15 @@ msgstr "Обслужено сегодня"
 
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Покупатели иногда оставляют кокородзукэ — чаевые; редкие гости и ночные духи чаще."
+
+msgid "Customers wait 15% longer in line."
+msgstr "Покупатели ждут в очереди на 15% дольше."
+
+msgid "Customers wait 25% longer still."
+msgstr "Покупатели ждут ещё на 25% дольше."
+
+msgid "Customers wait in line"
+msgstr "Ожидание покупателей"
 
 msgid "Customers walk by and buy what they like."
 msgstr "Покупатели проходят мимо и берут то, что нравится."
@@ -1560,6 +1620,9 @@ msgstr "Все комнаты обставлены"
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Все места заняты: подождите, пока освободится столик."
 
+msgid "Every stall serves 20% faster."
+msgstr "Каждая лавка обслуживает на 20% быстрее."
+
 msgid "Everyone has come"
 msgstr "Все побывали"
 
@@ -1593,6 +1656,18 @@ msgstr "Расширить до %d животных"
 msgid "Factories"
 msgstr "Мастерские"
 
+msgid "Factories and the craft table work 10% faster."
+msgstr "Мастерские и верстак работают на 10% быстрее."
+
+msgid "Factories and the craft table work 15% faster still."
+msgstr "Мастерские и верстак работают ещё на 15% быстрее."
+
+msgid "Factories and the craft table work 25% faster still."
+msgstr "Мастерские и верстак работают ещё на 25% быстрее."
+
+msgid "Factories work faster"
+msgstr "Мастерские быстрее"
+
 msgid "Fair"
 msgstr "Ярмарка"
 
@@ -1622,6 +1697,9 @@ msgstr "Фермерская лавка"
 
 msgid "Farmhouse: look inside"
 msgstr "Дом: заглянуть внутрь"
+
+msgid "Farming"
+msgstr "Земледелие"
 
 msgid "Farming items"
 msgstr "Товары для фермы"
@@ -1803,6 +1881,9 @@ msgstr "Лавки с едой готовят блюда из ваших про�
 msgid "For the %s."
 msgstr "Для: %s."
 
+msgid "Forager"
+msgstr "Собиратель"
+
 msgid "Forager's basket"
 msgstr "Корзинка собирателя"
 
@@ -1887,6 +1968,9 @@ msgstr "Сбор"
 msgid "Gathers wood, bamboo and stone at the edge."
 msgstr "Собирает дерево, бамбук и камень на краю."
 
+msgid "Gentle hands"
+msgstr "Нежные руки"
+
 msgid "Geta"
 msgstr "Гэта"
 
@@ -1947,6 +2031,9 @@ msgstr "Золотой рис"
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
 
+msgid "Good feed"
+msgstr "Хороший корм"
+
 msgid "Goods"
 msgstr "Товары"
 
@@ -1967,6 +2054,9 @@ msgstr "Понятно"
 
 msgid "Gourmet"
 msgstr "Гурман"
+
+msgid "Grafter"
+msgstr "Прививщик"
 
 msgid "Grandfather Kame"
 msgstr "Дедушка Камэ"
@@ -2421,6 +2511,9 @@ msgstr "Дзиро"
 msgid "Jizo statue"
 msgstr "Статуя Дзидзо"
 
+msgid "Journeyman"
+msgstr "Мастеровой"
+
 msgid "Jōro"
 msgstr "Дзёро"
 
@@ -2642,6 +2735,12 @@ msgstr "Поздней ночью, если есть скамейки"
 
 msgid "Late night, cats' favourite spots"
 msgstr "Поздней ночью, любимые места кошек"
+
+msgid "Learn"
+msgstr "Изучить"
+
+msgid "Learned"
+msgstr "Изучено"
 
 msgid "Legendary"
 msgstr "Легендарный"
@@ -2885,6 +2984,9 @@ msgstr "Луна"
 
 msgid "Moonlit"
 msgstr "Лунный"
+
+msgid "More from gathering"
+msgstr "Больше при сборе"
 
 msgid "More hives"
 msgstr "Больше ульев"
@@ -3378,6 +3480,9 @@ msgstr "Откроется при %d сердечках"
 msgid "Orchard"
 msgstr "Сад"
 
+msgid "Orchard keeper's eye"
+msgstr "Глаз садовника"
+
 msgid "Order board"
 msgstr "Доска заказов"
 
@@ -3630,6 +3735,9 @@ msgstr "процветающий"
 msgid "Prune it"
 msgstr "Обрезать"
 
+msgid "Pruner"
+msgstr "Садовник-обрезчик"
+
 msgid "Purin"
 msgstr "Пурин"
 
@@ -3669,6 +3777,9 @@ msgstr "Очередь"
 msgid "Queue sales"
 msgstr "Продажи в очереди"
 
+msgid "Quick hands"
+msgstr "Быстрые руки"
+
 msgid "Quit"
 msgstr "Выйти"
 
@@ -3698,6 +3809,9 @@ msgstr "Поднимите атмосферу города до 450"
 
 msgid "Raise:"
 msgstr "Разводить:"
+
+msgid "Rancher"
+msgstr "Животновод"
 
 msgid "Rare"
 msgstr "Редкий"
@@ -3827,6 +3941,9 @@ msgstr "Рисовые поля"
 
 msgid "Rice paddies for sale"
 msgstr "Рисовые поля на продажу"
+
+msgid "Rich soil"
+msgstr "Плодородная земля"
 
 msgid "Right-click or Esc to empty your hand."
 msgstr "Правый щелчок или Esc — освободить руку."
@@ -3993,6 +4110,9 @@ msgstr "Продавцы"
 msgid "Sellers and helpers at work"
 msgstr "Продавцы и помощники за работой"
 
+msgid "Sellers in stalls"
+msgstr "Продавцы в лавках"
+
 msgid "Selling"
 msgstr "Торгует"
 
@@ -4118,6 +4238,12 @@ msgstr "Шёлковая ткань"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
+
+msgid "Skill points: %d  ·  one each Town level"
+msgstr "Очки навыков: %d · одно за уровень города"
+
+msgid "Skills"
+msgstr "Навыки"
 
 msgid "Small stone lantern"
 msgstr "Маленький каменный фонарь"
@@ -4274,6 +4400,9 @@ msgstr "Начните здесь. Вырастите что-нибудь. Го�
 
 msgid "Started making"
 msgstr "Начато"
+
+msgid "Stats"
+msgstr "Показатели"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Спокойная и терпеливая, сажает рис ровными рядами."
@@ -4857,6 +4986,12 @@ msgstr "Инструменты"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Инструменты покупаются один раз и остаются: инструмент для расчистки убирает деревья, сачок ловит жуков."
 
+msgid "Tools last a quarter longer."
+msgstr "Инструменты служат на четверть дольше."
+
+msgid "Tools last longer"
+msgstr "Инструменты служат дольше"
+
 msgid "Top level"
 msgstr "Макс. уровень"
 
@@ -4910,6 +5045,18 @@ msgstr "Дерево убрано: возвращено %d銭"
 
 msgid "Trees"
 msgstr "Деревья"
+
+msgid "Trees and bushes fruit 10% faster."
+msgstr "Деревья и кусты плодоносят на 10% быстрее."
+
+msgid "Trees and bushes fruit 15% faster still."
+msgstr "Деревья и кусты плодоносят ещё на 15% быстрее."
+
+msgid "Trees and bushes fruit 25% faster still."
+msgstr "Деревья и кусты плодоносят ещё на 25% быстрее."
+
+msgid "Trees and bushes fruit faster"
+msgstr "Деревья и кусты быстрее"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Деревья нельзя убрать на склад. Расчистите инструментом (лавка инструментов) и получите половину цены."
@@ -5076,6 +5223,9 @@ msgstr "Горячие напитки и еда дороже."
 msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
 msgstr "Горячая еда и напитки дороже: лапша, супы, обжаренный чай."
 
+msgid "Warm welcome"
+msgstr "Тёплый приём"
+
 msgid "Watch from the front"
 msgstr "Смотреть спереди"
 
@@ -5186,6 +5336,9 @@ msgstr "Деревянная скамья"
 
 msgid "Wooden fence"
 msgstr "Деревянный забор"
+
+msgid "Woodsman"
+msgstr "Лесовик"
 
 msgid "Wool"
 msgstr "Шерсть"
@@ -5321,6 +5474,9 @@ msgstr "лавке с едой"
 
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
+
+msgid "about %d s"
+msgstr "около %d с"
 
 msgid "ago"
 msgstr "назад"

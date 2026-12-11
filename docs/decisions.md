@@ -4769,3 +4769,17 @@ places it with build mode, and Done builds it where it was put.
     some rounds).
   - An older save's helper on another job keeps it until it is changed.
 - Test `test_farm_content`. Pictures f3_factories, f3_pens and f3_plants.
+
+## D350 — Polish-03 #24: skills and stats (11 Dec 2026)
+- `SkillData` (data/skills; tools/data/skills_data.py): 6 branches × 3 tiers, one effect each (crop_speed,
+  fruit_speed, animal_speed, craft_speed, patience, serve_speed, gather_yield, tool_save) and how much (10/15/25%;
+  Market +15% wait, +20% serving, +25% wait; Gathering +20%, a quarter longer tools, +30%).
+- One point a Town level from level 2 (`skill_points()` = level − 1 − learned: nothing to migrate). `learn_skill
+  {id}` refuses with no point, the tier before not learned, or one already learned.
+- Effects in the rules (rule 6): growth, fruit progress, animal seconds, `craft_seconds_for`, tool wear (a carried
+  fraction spares a use now and then), forest yields. MarketVisitors multiplies patience and divides the sale time by
+  the same `skill_bonus`.
+- Your town (the Town level card) has Skills (the tree, Learn buttons) and Stats (all current numbers) beside the
+  overview (polish-01 #44, polish-02 #20).
+- Test `test_skills`. Pictures g3_skills, g3_stats.
+Reading to confirm: one point per Town level; the branches as listed.

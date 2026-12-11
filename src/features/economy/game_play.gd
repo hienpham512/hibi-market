@@ -94,6 +94,8 @@ func _level_card(lv: int) -> void:
 	var card := LevelUpCard.new()
 	card.level = lv
 	card.unlocked = unlocks_at(lv)
+	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
+		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
 	_show_overlay(card, card.closed)
 
 
@@ -2487,7 +2489,7 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	col.custom_minimum_size = Vector2(170, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_plain(output_name(recipe) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
-	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)) + ("  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out)
+	col.add_child(_plain(_time(MarketRules.craft_seconds_for(game, recipe, step)) + ("  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out)
 		if out != null else "  ·  " + tr("for you to use")), 9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
 	row.add_child(col)
 	var needs := HBoxContainer.new()
@@ -6500,6 +6502,12 @@ func _notification_settings(w: CatalogWindow) -> void:
 
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
+	if name in ["g3_skills", "g3_stats"]:  # (polish-03 #24: the skill tree and every stat)
+		game.level = 6
+		game.skills = ["farming_1", "market_1"]
+		open_town()
+		_window.show_tab(1 if name == "g3_skills" else 2)
+		return
 	if name.begins_with("f3_"):  # (polish-03 #17–21: the new buildings and plants on the farm)
 		_content_shot(name)
 		return
@@ -8489,9 +8497,87 @@ func guide(id: String) -> void:
 func open_town() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Your town") + "  ·  " + tr("Town level") + " %d" % game.level
-	w.tabs = [["chart", tr("Overview"), _town_overview], ["person", tr("Citizens"), _town_citizens], ["star", tr("Progress"), _town_progress],
+	# polish-03 #24 (the owner: "clicking the Town level card shows all current stats (skills, staff bonuses, speeds,
+	# patience), together with the town overview"): the skills to learn and every stat, beside the overview
+	w.tabs = [["chart", tr("Overview"), _town_overview], ["star", tr("Skills"), _town_skills, func() -> bool: return game.skill_points() > 0],
+		["clock", tr("Stats"), _town_stats], ["person", tr("Citizens"), _town_citizens], ["medal", tr("Progress"), _town_progress],
 		["shop", tr("Market"), _town_market], ["hoe", tr("Farm"), _town_farm]]
 	open_window(w)
+
+
+const SKILL_BRANCHES: Array = [["farming", "Farming", "sickle"], ["orchard", "Orchard", "sapling"], ["animals", "Animals", "egg"],
+	["market", "Market", "shop"], ["crafting", "Crafting", "build"], ["gathering", "Gathering", "pickaxe"]]
+const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafting", "Gathering", "Skills", "Stats"]  # i18n
+
+
+## Polish-03 #24: the skill tree: each branch a row of its three tiers (learned, ready to learn, or still closed), and
+## the points left (one a Town level).
+func _town_skills(w: CatalogWindow) -> void:
+	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
+	for b: Array in SKILL_BRANCHES:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		var head := VBoxContainer.new()
+		head.custom_minimum_size = Vector2(110, 0)
+		head.add_child(_row_picture(Icons.best(String(b[2])), 34.0))
+		head.add_child(_plain(tr(String(b[1])), 11, Color("ffd27a")))
+		row.add_child(head)
+		for s: SkillData in MarketRules.skill_tree():
+			if String(s.branch) != String(b[0]):
+				continue
+			var learned: bool = game.skills.has(String(s.id))
+			var open: bool = String(s.requires).is_empty() or game.skills.has(String(s.requires))
+			var cell := VBoxContainer.new()
+			cell.custom_minimum_size = Vector2(150, 0)
+			cell.add_child(_plain(tr(s.display_name), 11, UiStyle.GOOD if learned else UiPanel.TEXT))
+			var d: Label = _plain(tr(s.description), 9, Color(UiPanel.TEXT, 0.7))
+			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			d.custom_minimum_size = Vector2(150, 0)
+			cell.add_child(d)
+			if learned:
+				cell.add_child(_plain(tr("Learned"), 9, UiStyle.GOOD))
+			else:
+				var learn: Button = UiStyle.night_button(tr("Learn"), 10)
+				learn.disabled = not open or game.skill_points() <= 0
+				var sid: String = String(s.id)
+				learn.pressed.connect(func() -> void:
+					var r: BackendResult = await ask(&"learn_skill", {"id": sid})
+					if r.accepted:
+						_sound(&"chime")
+						_refresh_window())
+				cell.add_child(learn)
+			row.add_child(cell)
+		w.row(row)
+
+
+## Polish-03 #24: every stat in one place: the skills' bonuses, the staff by role and how fast each role goes, the
+## customers' patience and the stalls' serving, the factories, the tools.
+func _town_stats(w: CatalogWindow) -> void:
+	var pct := func(v: float) -> String: return "+%d%%" % int(round(v * 100.0))
+	w.note(tr("Skills"))
+	_town_line(w, "sickle", tr("Crops grow faster"), pct.call(MarketRules.skill_bonus(game, "crop_speed")))
+	_town_line(w, "sapling", tr("Trees and bushes fruit faster"), pct.call(MarketRules.skill_bonus(game, "fruit_speed")))
+	_town_line(w, "egg", tr("Animals ready sooner"), pct.call(MarketRules.skill_bonus(game, "animal_speed")))
+	_town_line(w, "build", tr("Factories work faster"), pct.call(MarketRules.skill_bonus(game, "craft_speed")))
+	_town_line(w, "pickaxe", tr("More from gathering"), pct.call(MarketRules.skill_bonus(game, "gather_yield")))
+	_town_line(w, "sickle", tr("Tools last longer"), pct.call(MarketRules.skill_bonus(game, "tool_save")))
+	w.note(tr("Customers and stalls"))
+	var patience: float = (MarketVisitors.PATIENCE.x + MarketVisitors.PATIENCE.y) / 2.0 * (1.0 + MarketRules.skill_bonus(game, "patience"))
+	_town_line(w, "clock", tr("Customers wait in line"), tr("about %d s") % int(patience))
+	_town_line(w, "shop", tr("A sale at a level-1 stall"), "%.1f s" % (MarketVisitors.SALE_SECONDS / (1.0 + MarketRules.skill_bonus(game, "serve_speed"))))
+	w.note(tr("Staff"))
+	for job: String in MarketRules.HELPER_JOBS:
+		var n: int = MarketRules.role_count(game, job)
+		_town_line(w, "person", tr(String(JOB_NAMES.get(job, job))), "%d  ·  ×%.2f" % [n, MarketRules.role_speed(game, job)] if n > 0 else "0")
+	var sellers: int = 0
+	for who: Variant in game.staff:
+		sellers += 1 if String(game.staff[who].get("job", "")).begins_with("store:") else 0
+	_town_line(w, "shop", tr("Sellers in stalls"), str(sellers))
+	w.note(tr("Tools"))
+	for f: Variant in game.farm_item_types.values():
+		var tool: FarmItemData = f
+		if tool.effect == FarmItemData.Effect.TOOL:
+			_town_line(w, tool.icon, tr(tool.display_name), tr("%d uses left") % MarketRules.tool_uses(game, String(tool.id)))
 
 
 ## Polish-02 #20 (the owner: "the Town level card → an overview: analytics of the town"): everything at a glance:

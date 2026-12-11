@@ -129,7 +129,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -206,7 +206,7 @@ static func growth(state: GameState, field: String) -> float:
 	var crop: ItemData = state.items.get(StringName(f.crop)) as ItemData
 	if crop == null:
 		return 1.0
-	var seconds: float = 8.0 if state.quick() else float(crop.grow_seconds)  # (polish-03 #35: the first chapter: seconds)
+	var seconds: float = 8.0 if state.quick() else float(crop.grow_seconds) / (1.0 + skill_bonus(state, "crop_speed"))  # (#35, #24)
 	if Extras.blessed(state):  # (a Mythic spirit's favour: D93)
 		seconds /= Extras.BLESSING_GROWTH
 	return clampf(float(state.now() - int(f.planted_at)) / seconds, 0.0, 1.0)
@@ -272,6 +272,11 @@ static func craft_seconds(recipe: RecipeData, step: int) -> int:
 	return maxi(5, int(round(recipe.seconds * (100 - faster) / 100.0)))
 
 
+## Polish-03 #24: a recipe's time with the Crafting skills too.
+static func craft_seconds_for(state: GameState, recipe: RecipeData, step: int) -> int:
+	return maxi(5, int(round(float(craft_seconds(recipe, step)) / (1.0 + skill_bonus(state, "craft_speed")))))
+
+
 ## One upgrade of a factory: a longer queue and faster recipes (those started after it), for coins at a player level.
 ## payload: {workshop}
 func _upgrade_factory(r: BackendRequest) -> BackendResult:
@@ -318,7 +323,7 @@ func _craft(r: BackendRequest) -> BackendResult:
 	for item: Variant in recipe.inputs:
 		game.add_item(StringName(item), -int(recipe.inputs[item]))
 	var job: Dictionary = {"recipe": String(recipe.id), "start": game.now(),
-		"seconds": 8 if game.quick() else craft_seconds(recipe, at_level)}
+		"seconds": 8 if game.quick() else craft_seconds_for(game, recipe, at_level)}
 	# polish-02 #8 (the owner: "factories: no queue order; each Make starts its own timer at once and runs in parallel;
 	# the number of parallel jobs = the factory's slots"): it starts now, beside the others; the soonest to end is kept
 	# in front (the factory's "ready" is its front job)
@@ -1126,9 +1131,8 @@ static func animal_product(state: GameState, id: String, i: int) -> String:
 
 ## How long animal i of a pen takes (the pond: by its fish).
 static func animal_seconds(state: GameState, id: String, i: int) -> int:
-	if id == "fish_pond":
-		return int(POND_FISH.get(animal_product(state, id, i), POND_FISH.ayu)[1])
-	return int(ANIMALS[id].seconds)
+	var base: float = float(POND_FISH.get(animal_product(state, id, i), POND_FISH.ayu)[1]) if id == "fish_pond" else float(ANIMALS[id].seconds)
+	return int(round(base / (1.0 + skill_bonus(state, "animal_speed"))))  # (polish-03 #24: the Animals skills)
 
 
 static func animal_state(state: GameState, id: String, i: int) -> String:
@@ -1766,6 +1770,56 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #24 (the owner: "skills like Stardew Valley's professions; data-driven; effects applied by the rules,
+## never client-only"): the skill tree (data/skills), what the learned skills add up to for an effect, and learning one.
+const SKILLS_DIR: String = "res://data/skills"
+static var _skills: Array[SkillData] = []
+
+
+static func skill_tree() -> Array[SkillData]:
+	if _skills.is_empty():
+		for f: String in ResourceLoader.list_directory(SKILLS_DIR):
+			var d := load(SKILLS_DIR.path_join(f.trim_suffix(".remap"))) as SkillData if f.contains(".tres") else null
+			if d != null:
+				_skills.append(d)
+		_skills.sort_custom(func(a: SkillData, b: SkillData) -> bool: return String(a.id) < String(b.id))
+	return _skills
+
+
+static func skill(id: String) -> SkillData:
+	for s: SkillData in skill_tree():
+		if String(s.id) == id:
+			return s
+	return null
+
+
+## The sum of the learned skills' amounts for one effect (0.25: 25% more or faster).
+static func skill_bonus(state: GameState, effect: String) -> float:
+	var total: float = 0.0
+	if state == null:
+		return total
+	for id: Variant in state.skills:
+		var s: SkillData = skill(String(id))
+		if s != null and String(s.effect) == effect:
+			total += s.amount
+	return total
+
+
+##   learn_skill {id}: a point spent on a skill whose tier before it is learned.
+func _learn_skill(r: BackendRequest) -> BackendResult:
+	var s: SkillData = skill(String(r.payload.get("id", "")))
+	if s == null or game.skills.has(String(s.id)):
+		return _no(&"bad_request")
+	if game.skill_points() <= 0:
+		return _no(&"no_skill_points")
+	if not String(s.requires).is_empty() and not game.skills.has(String(s.requires)):
+		return _no(&"needs_skill")
+	game.skills.append(String(s.id))
+	game.record(&"skill")
+	game.notify()
+	return _ok()
+
+
 ## Polish-03 #22: how many helpers work a role, and how much faster the role goes for it: 25% more work each helper
 ## beyond the first.
 static func role_count(state: GameState, job: String) -> int:
@@ -2154,6 +2208,10 @@ static func use_tool(state: GameState, tool: String) -> bool:
 		return false
 	var data: FarmItemData = state.farm_item_types.get(StringName(tool)) as FarmItemData
 	var full: int = maxi(1, data.uses if data != null else 1)
+	state.tool_save_carry += skill_bonus(state, "tool_save")  # (polish-03 #24: Careful hands: now and then a use is spared)
+	if state.tool_save_carry >= 1.0:
+		state.tool_save_carry -= 1.0
+		return true
 	var left: int = int(state.tool_wear.get(tool, full)) - 1
 	if left <= 0:
 		state.farm_items[tool] = have - 1
@@ -2256,7 +2314,7 @@ static func fruit_progress(state: GameState, plot: String) -> float:
 		return 0.0
 	var picked: int = int(o.get("picked_at", 0))
 	var start: int = picked if picked > 0 else int(o.planted_at)
-	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds)
+	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds) / (1.0 + skill_bonus(state, "fruit_speed"))
 	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
 
 
@@ -2492,6 +2550,7 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)
 	var n: int = rng.randi_range(find.amount.x, find.amount.y)
+	n = int(round(float(n) * (1.0 + skill_bonus(game, "gather_yield"))))  # (polish-03 #24: the Gathering skills)
 	game.add_item(find.item, n)
 	game.gathered[spot] = game.now()
 	game.gather_wait[spot] = find.respawn_seconds

@@ -21,7 +21,7 @@ func _initialize() -> void:
 	shots = ["hud_market", "hud_hidden", "hud_farm", "notifications", "plate", "farm_ground", "farm_land", "farm_plots", "bridge_a", "bridge_b", "bridge_c", "bridge_d", "level_card", "bubble", "tree_hover", "paddies", "town", "farm_store", "confirm", "info", "staff", "pen", "sits_on", "build_farm", "forest", "forest_finds", "river", "river_b", "boats", "tool_shop", "tool_shop_farm", "fishermen", "foot_farm", "quarters", "hug", "grass_base", "grass_farm", "markers", "hud_menus", "helper_work", "helper_card", "weather_tips", "decor_info", "today_tasks", "orders_tabs", "land_sale", "home_people", "water_light", "water_light_off", "guide", "workshop", "sale_bar",
 		"stall_recipes", "seasonal", "market_night", "home_card", "npc_card", "land_office", "lost_item", "ships", "farmhouse", "farmhouse_back",
 		"achievements", "news", "rush_card", "rush_card_de", "rush_card_ru", "rush_card_ja", "rush_card_vi",
-		"b3_farm_hold", "b3_pill", "b3_place", "b3_shop", "b3_confirm", "b3_market_hold", "b3_house", "f3_factories", "f3_pens", "f3_plants"]
+		"b3_farm_hold", "b3_pill", "b3_place", "b3_shop", "b3_confirm", "b3_market_hold", "b3_house", "f3_factories", "f3_pens", "f3_plants", "g3_skills", "g3_stats"]
 	if not only.is_empty():
 		shots = shots.filter(func(s): return only.has(s))
 	# (polish-03: the test copy shares the game's user folder: its own saves, a new game each run, never the player's)
