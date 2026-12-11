@@ -1,6 +1,7 @@
 # Icons to redraw (polish-01 item 29)
 
-Status: listed, not started. Don't hold up other work for it (the owner, 11 Dec).
+Status: **done for the full art (D301, 11 Dec)**: groups 1–5 redrawn, group 6 re-rendered; group 7 (line icons) kept
+as the simple level. Don't hold up other work for it (the owner, 11 Dec).
 
 The owner: "the current icons look like a different game". The full-art icons were made with the old market kit
 (`tools/blender/item_icons.py`: chunky toy shapes, flat colours, every edge rounded by `toy_smooth`) and rendered by

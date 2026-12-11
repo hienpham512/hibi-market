@@ -4182,3 +4182,19 @@ trees, statues) stands in a quarter of a path cell, at its side; at most 2 per p
 the cell stays walkable and the walking network is unchanged. A path tile can be laid under small things only if each
 may stand on a path and there are two at most. Tests: two lanterns at a path's sides, still walkable, a third refused,
 a flowerbed refused. Item 39 is now complete.
+
+## D301 — Item 29 done: every goods icon redrawn the world's way (11 Dec 2026)
+The owner: "ok continue, finish the polish" (after the test sheet, D299). All 129 full-art pictures of goods, farm
+items, currencies, lost things and the HUD are redrawn:
+- 125 models made by `tools/blender/item_icons_real.py` (replacing the toy kit's, `item_icons.py` now marked
+  superseded): the 23 crops are their own ripe plants from `crop_plants.py` (rice, daikon and cucumber as harvested
+  goods); fruit on a twig with its leaves; fish with their real colouring; dishes in glazed bowls and on plates and
+  trays (noodles, broth, toppings, chopsticks); tools, materials, lost things and the HUD's pictures with real parts.
+  Every part is painted by crop_plants' light (one look for all), at real proportions, no toy smoothing.
+- The storehouse, shop and home are the world's own models (`IconCapture.WORLD_ICONS`); the lantern is a chōchin (the
+  world's andon was too thin to read at the HUD's size).
+- Rendered in the world's look: the glossy goods look (D145) is off (`--glossy` brings it back for an old model).
+- The capture draws each picture at once (`force_draw`): it used to hang when its window was behind others.
+- Line icons (level 1) stay as they are (simple white outlines, D76), as the list said.
+- Honest weak spots for the owner's eye: kitsunebi reads as a pale drop; the heart's bevel is uneven; the sickle and saw
+  are plain; crop pictures are whole plants (not picked produce) except rice, daikon and cucumber.

@@ -8,6 +8,12 @@ extends Node
 const SOURCE: String = "res://assets/models/items"
 const CATALOG: String = "res://data/catalog/catalog.tres"
 const OUT: String = "res://assets/ui/art/items"
+## Polish-01 item 29 (D301): pictures that are the world's own models (no separate goods model).
+const WORLD_ICONS: Dictionary = {"storehouse": "res://assets/models/world/farm_kura_storehouse.glb",
+	"shop": "res://assets/models/world/store_vegetable_lv1.glb", "home": "res://assets/models/world/town_machiya_a.glb"}
+## D301: the goods' models are made the world's way (tools/blender/item_icons_real.py) and drawn in the world's look;
+## the glossy toy look (D145) is kept only for an old model run with --glossy.
+static var glossy_goods: bool = false
 const SIZE: int = 256
 const RENDER_SIZE: int = 768
 const FOV: float = 24.0
@@ -71,6 +77,8 @@ func _run() -> void:
 			folder = arg.trim_prefix("--icon-out=")
 		elif arg.begins_with("--only="):
 			only = arg.trim_prefix("--only=").split(",", false)
+		elif arg == "--glossy":
+			glossy_goods = true
 		elif arg.begins_with("--models="):
 			models = arg.trim_prefix("--models=")
 		elif arg.begins_with("--extra="):
@@ -90,6 +98,9 @@ func _run() -> void:
 	for file: String in (ResourceLoader.list_directory(SOURCE) if models.is_empty() else PackedStringArray()):
 		if file.ends_with(".glb"):
 			jobs.append([SOURCE.path_join(file), file.get_basename()])
+	if models.is_empty():
+		for id: String in WORLD_ICONS:
+			jobs.append([String(WORLD_ICONS[id]), id])
 	var catalog := load(CATALOG) as DecorCatalog if models.is_empty() else null
 	if catalog != null:
 		for e: Dictionary in catalog.entries:
@@ -112,7 +123,7 @@ func _run() -> void:
 			continue
 		var model: Node3D = scene.instantiate()
 		_viewport.add_child(model)
-		var goods: bool = String(job[0]).get_base_dir() == SOURCE  # (only the goods' own folder: not a test folder beside it)
+		var goods: bool = glossy_goods and String(job[0]).get_base_dir() == SOURCE  # (D301: off: the world's look)
 		if goods:  # (D145, the owner's goods reference: smooth glossy toy-like food, a warm key and a cool fill)
 			_glossy(model)
 		else:
@@ -129,7 +140,7 @@ func _run() -> void:
 		_camera.look_at(centre, Vector3.UP)
 		for i: int in 4:
 			await get_tree().process_frame
-		await RenderingServer.frame_post_draw
+		RenderingServer.force_draw(false)  # (D301: drawn now: a window in the background may never get its next frame)
 		var shot: Image = _viewport.get_texture().get_image()
 		shot.convert(Image.FORMAT_RGBA8)
 		shot = _trim(shot)

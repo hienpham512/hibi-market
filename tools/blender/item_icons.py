@@ -1,4 +1,7 @@
-"""Small models for the interface's icons (game-flow.md section 4: "icons, not words"): every crop and product, the two
+"""SUPERSEDED (polish-01 item 29, D301): the goods' models are now made the world's way by
+tools/blender/item_icons_real.py; this toy kit is kept for its history only (running it would bring the old look back).
+
+Small models for the interface's icons (game-flow.md section 4: "icons, not words"): every crop and product, the two
 currencies, and the HUD's tools. Built with the market kit (its chunky, rounded look) so the icons match the world;
 rendered to pictures in Godot by src/ui/icons/icon_capture.gd. The item models can also stand on shop shelves.
 
