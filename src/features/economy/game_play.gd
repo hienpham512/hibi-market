@@ -6093,6 +6093,25 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"grass_base", "grass_farm":  # (polish-02 #6: the grass right up to what stands on it)
+			places.switch_to(&"market" if name == "grass_base" else &"farm")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var pl := places.places[&"market" if name == "grass_base" else &"farm"] as PlaceBase
+				if pl.has_method("set_hour"):
+					pl.set_hour(11.0)
+				var focus := Vector3.ZERO
+				if name == "grass_base":
+					for slot: BuildingSlot in pl.layout.buildings:
+						if slot.in_menu and pl.building_nodes.has(slot.id):
+							focus = (pl.building_nodes[slot.id] as Node3D).global_position
+							break
+				else:
+					for i: int in pl.layout.pieces.size():
+						var pc: PlacePiece = pl.layout.pieces[i]
+						if pc.model != null and pc.model.resource_path.ends_with("farm_well.glb") and i < pl.piece_nodes.size():
+							focus = pl.piece_nodes[i].global_position
+				pl.camera.target_position = focus
+				pl.camera.target_zoom = 0.07)
 		"water_light", "water_light_off":  # (item 39: lanterns on a bridge paint their light on the water at night)
 			for gid: String in ["night"]:
 				game.guides_seen.append(gid)

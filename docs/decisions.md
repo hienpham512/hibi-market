@@ -4281,3 +4281,9 @@ the object's own space (`PlaceBase.set_glows`) and read through its current tran
 re-merge when any lantern moves), and each lamp made at load becomes a child of the piece it lights (`_attach_lamps`:
 it moves and goes with it; the lighting skips lamps that went). Test: a moved lantern's glow point is where it is now.
 FPS: same as before at the same load (13.0 / 13.0 and 12.5 / 12.8 ms, two paired runs).
+
+## D310 — Polish-02 #6: grass grows right up to what stands on it (11 Dec 2026)
+The causes: the market hid its grass by whole 2 m grid cells (a well cleared 2 × 2 m, a stall 4 × 4 m), and the farm by
+each mesh's whole bounds (after the meshes are merged, a roof's eaves and a crown count). Now both hide grass only
+where a thing touches the ground (its contact footprint, `Overlap.footprint`, polish-01 / D296) plus 6 cm; ground
+tiles (paths, paving) still clear their cell. Pictures `grass_base` (a stall at the market), `grass_farm` (the well).

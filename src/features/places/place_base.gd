@@ -278,14 +278,11 @@ func clear_grass_under(node: Node3D) -> void:
 				(idx[c] as PackedInt32Array).append(i)
 			_grass_index[mm] = idx
 		var cells: Dictionary = _grass_index[mm]
-		for m: Node in node.find_children("*", "MeshInstance3D", true, false):
-			var mi := m as MeshInstance3D
-			if mi.name == "Contact" or mi.mesh == null or String(mi.name).begins_with("Yard") or _in_plant(mi, node):
-				continue  # (D209: the grass stays round the building's plants and up to its walls)
-			var box: AABB = mi.global_transform * mi.get_aabb()
-			if box.position.y > 0.5 or maxf(box.size.x, box.size.z) > 24.0:
-				continue
-			var r := Rect2(box.position.x - 0.2, box.position.z - 0.2, box.size.x + 0.4, box.size.z + 0.4)
+		# polish-02 #6: only where it touches the ground (its contact footprint), never a merged mesh's whole bounds
+		# (a roof's eaves, a tree's crown): the grass grows right up to its base
+		node.remove_meta(&"foot_key")
+		var foot: Rect2 = Overlap.footprint(node)
+		for r: Rect2 in ([foot.grow(0.06)] if foot.has_area() and maxf(foot.size.x, foot.size.y) < 24.0 else []):
 			for cx: int in range(floori(r.position.x), floori(r.end.x) + 1):
 				for cz: int in range(floori(r.position.y), floori(r.end.y) + 1):
 					var list: Variant = cells.get(Vector2i(cx, cz))

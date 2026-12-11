@@ -395,23 +395,47 @@ func _index_grass() -> void:
 	_hide_grass()
 
 
+## Polish-02 #6 (the owner: "no grass around objects… grass must grow right up to the base"): a ground tile (a path,
+## paving) clears its whole cell; anything standing clears only where it touches the ground (its contact footprint,
+## Overlap.footprint), never its cell or its bounds.
+const GRASS_MARGIN: float = 0.06
+
+
 func _hide_grass() -> void:
 	if _grass == null:
 		return
-	var covered: Dictionary = {}
-	for layer: Dictionary in [grid.ground_at, grid.object_at, grid.quarter_at]:
-		for c: Vector2i in layer:
-			covered[c] = true
+	var hide: Dictionary = {}  # grass instance -> true
+	for c: Vector2i in grid.ground_at:
+		var gp: Dictionary = grid.pieces.get(grid.ground_at[c], {})
+		if gp.is_empty() or bool(gp.bp):
+			continue
+		for i: Variant in _grass_cells.get(c, []):
+			hide[int(i)] = true
+	for uid: Variant in nodes:
+		var node := nodes[uid] as Node3D
+		var gp: Dictionary = grid.pieces.get(String(uid), {})
+		if node == null or not is_instance_valid(node) or not node.is_inside_tree() or gp.is_empty() or (gp.data as BuildPieceData).ground:
+			continue
+		node.remove_meta(&"foot_key")
+		var r: Rect2 = Overlap.footprint(node).grow(GRASS_MARGIN)
+		if not r.has_area():
+			continue
+		var a: Vector2i = grid.cell_of(Vector3(r.position.x, 0, r.position.y))
+		var b: Vector2i = grid.cell_of(Vector3(r.end.x, 0, r.end.y))
+		for cx: int in range(a.x, b.x + 1):
+			for cz: int in range(a.y, b.y + 1):
+				for i: Variant in _grass_cells.get(Vector2i(cx, cz), []):
+					var o: Vector3 = (_grass_saved[i] as Transform3D).origin if _grass_saved.has(i) else _grass.get_instance_transform(int(i)).origin
+					if r.has_point(Vector2(o.x, o.z)):
+						hide[int(i)] = true
 	for i: Variant in _grass_saved.keys():  # (grass back where nothing stands now)
-		var c: Vector2i = grid.cell_of((_grass_saved[i] as Transform3D).origin)
-		if not covered.has(c):
+		if not hide.has(int(i)):
 			_grass.set_instance_transform(int(i), _grass_saved[i])
 			_grass_saved.erase(i)
-	for c: Vector2i in covered:
-		for i: Variant in _grass_cells.get(c, []):
-			if not _grass_saved.has(i):
-				_grass_saved[i] = _grass.get_instance_transform(int(i))
-				_grass.set_instance_transform(int(i), Transform3D(Basis().scaled(Vector3.ONE * 0.0001), _grass_saved[i].origin))
+	for i: int in hide:
+		if not _grass_saved.has(i):
+			_grass_saved[i] = _grass.get_instance_transform(i)
+			_grass.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * 0.0001), (_grass_saved[i] as Transform3D).origin))
 
 
 ## The painted paths: a coverage map (one pixel a cell, smoothed up so the outlines are soft and round) and a kind map
