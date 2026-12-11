@@ -723,6 +723,15 @@ func walk_height(x: float, z: float) -> float:
 	return maxf(ground, float(deck)) if deck != null else ground
 
 
+## Polish-02 #16: whether (x, z) is on a bridge's or pier's deck (walkers keep to its middle there: never on a rail).
+func on_deck(x: float, z: float) -> bool:
+	if _decks_dirty:
+		_build_decks()
+	var ground: float = terrain.height(x, z) if terrain != null else 0.0
+	var deck: Variant = _decks.get(Vector2i(floori(x / DECK_CELL), floori(z / DECK_CELL)))
+	return deck != null and float(deck) > ground + 0.15
+
+
 ## D211, D252: whether the straight way from a to b (x, z) crosses water with no bridge or pier deck over it.
 func crosses_water(a: Vector2, b: Vector2) -> bool:
 	if terrain == null:
@@ -745,6 +754,7 @@ func decks_changed() -> void:
 func _build_decks() -> void:
 	_decks_dirty = false
 	_decks.clear()
+	_layers.clear()
 	for node: Node in find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		if mi.mesh == null or not mi.is_visible_in_tree() or not _is_deck(mi):
@@ -759,6 +769,37 @@ func _build_decks() -> void:
 			if n.length() < 0.00001 or absf(n.normalized().y) < 0.6:
 				continue  # (only the walkable, near-level faces)
 			_rasterise(a, b, c)
+	_resolve_layers()
+
+
+## Polish-02 #16 (the owner: "NPCs walk on the bridge railings"): every level surface found over a spot is kept; the
+## deck is the one that carries on across its neighbours (a deck runs wide; a rail's top, a post's cap, a lantern's
+## roof are narrow lines and dots above it), so walkers never step up onto a railing.
+var _layers: Dictionary = {}  # Vector2i cell -> PackedFloat32Array of surface heights there
+
+
+func _resolve_layers() -> void:
+	for cell: Vector2i in _layers:
+		var hs: PackedFloat32Array = _layers[cell]
+		var best: float = hs[0]
+		var best_score: int = -1
+		for h: float in hs:
+			var score: int = 0
+			for dx: int in range(-2, 3):
+				for dz: int in range(-2, 3):
+					if dx == 0 and dz == 0:
+						continue
+					var other: Variant = _layers.get(cell + Vector2i(dx, dz))
+					if other == null:
+						continue
+					for h2: float in other:
+						if absf(h2 - h) < 0.12:
+							score += 1
+							break
+			if score > best_score or (score == best_score and h < best):
+				best = h
+				best_score = score
+		_decks[cell] = best
 
 
 func _is_deck(mi: MeshInstance3D) -> bool:
@@ -784,8 +825,15 @@ func _rasterise(a: Vector3, b: Vector3, c: Vector3) -> void:
 			if y == null:
 				continue
 			var cell := Vector2i(cx, cz)
-			if not _decks.has(cell) or float(y) > float(_decks[cell]):
-				_decks[cell] = y
+			var hs: PackedFloat32Array = _layers.get(cell, PackedFloat32Array())
+			var seen: bool = false
+			for h: float in hs:
+				if absf(h - float(y)) < 0.04:
+					seen = true
+					break
+			if not seen:
+				hs.append(float(y))
+				_layers[cell] = hs
 
 
 ## The triangle's height at (x, z), null outside it.

@@ -292,6 +292,8 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		if not near.is_empty():
 			var w: Vector2 = layout.walk_points[near[rng.randi() % near.size()]]
 			c.position = Vector3(w.x + rng.randf_range(-0.6, 0.6), 0, w.y + rng.randf_range(-0.6, 0.6))
+			if market.on_deck(w.x, w.y) or market.on_deck(c.position.x, c.position.z):
+				c.position = Vector3(w.x, 0, w.y)  # (polish-02 #16: on a deck, its middle)
 	_last = c.position
 	plan.append_array(_visit_store(first, c))
 	if rng.randf() < SECOND_STORE_CHANCE:

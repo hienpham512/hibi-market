@@ -4265,3 +4265,11 @@ send the card "mouse exited"; the card shrank back (its hover grow is pivoted at
 from under the mouse, so the card was hovered again and grew, and so on: a hover loop. Fixed once in the shared
 button motion (`UiMotion.should_unhover`): a button keeps its hover look while the mouse is on one of its own
 children. Test: over its own "i" it stays hovered; over anything else or nothing it lets go.
+
+## D308 — Polish-02 #16: nobody walks on a bridge's railing (11 Dec 2026)
+Two causes: walkers keep a little to the side of their line (townsfolk ±0.5 m, customers' starts ±0.6 m), which on a
+two-metre bridge is the railing; and the walking height of a spot was its highest level surface, a railing's top
+where one stands. Now (1) on a deck (`PlaceBase.on_deck`) walkers keep to the middle; (2) every level surface over a
+spot is kept and the deck is the one that carries on across its neighbours (a deck runs wide; a rail's top, a post's
+cap are narrow), so a rail is never walked on. (The market has no navmesh: its walkers follow the walking network and
+these heights.) Test: under a rail, the deck's height.

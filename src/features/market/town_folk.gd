@@ -298,4 +298,6 @@ func _beside(p: Vector2, side: float) -> Vector3:
 	var q := Vector2(p.x + side, p.y + side * 0.6)
 	if market != null and market.terrain != null and market.walk_height(q.x, q.y) < LookDev.WATER_LEVEL + 0.05:
 		q = p
+	if market != null and (market.on_deck(p.x, p.y) or market.on_deck(q.x, q.y)):
+		q = p  # (polish-02 #16: on a bridge or a pier, the middle of its deck: never along a rail)
 	return Vector3(q.x, 0, q.y)
