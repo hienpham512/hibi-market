@@ -114,9 +114,72 @@ def decorations():
         if cid.startswith("tile_") or cid == "pavilion":
             continue
         size = next((v for k, v in TWO.items() if k in cid), (1, 1))
-        out.append((f"decor_{cid}", name, "DECORATION", size, [model], int(cost), int(unlock), [LAND, SHORE] if "lotus" not in cid else [SHALLOW],
+        out.append((f"decor_{cid}", name, "DECORATION", size, [model], int(cost), int(unlock), ([LAND, SHORE, SHALLOW] if "stepping_stones" in cid else [LAND, SHORE]) if "lotus" not in cid else [SHALLOW],
                     dict(atmosphere=int(atm), icon="catalog_" + cid, on_water="lotus" in cid)))
     return out
+
+
+# Polish-01 item 39: what each piece may sit on, and each host's surfaces (slots), from the owner's tables. The first
+# match by id wins; every other piece sits on the ground.
+SITS_ON = [
+    ("stone_lantern_small", ["ground", "path", "rim", "fence_top"]),
+    ("stone_lantern_tall", ["ground", "path", "rim"]),
+    ("lantern_post", ["ground", "path", "deck", "rim"]),
+    ("andon", ["ground", "path", "deck", "rim"]),
+    ("toro", ["ground", "path", "rim"]),
+    ("lantern_string", ["wall", "rail"]),
+    ("lotus_patch", ["water"]),
+    ("wind_chime", ["ground", "path", "deck"]),
+    ("nobori_banner", ["ground", "path", "deck", "wall"]),
+    ("pot_plant", ["ground", "path", "deck", "counter", "fence_top"]),
+    ("pot_cluster", ["ground", "path", "deck", "counter", "fence_top"]),
+    ("planter_wood", ["ground", "path", "deck"]),
+    ("flowerbed", ["ground"]),
+    ("daruma_stand", ["ground", "path", "counter"]),
+    ("maneki_signboard", ["ground", "path", "wall"]),
+    ("bench", ["ground", "path", "deck", "rim"]),
+    ("crate_pile", ["ground", "path", "deck"]),
+    ("barrel_pile", ["ground", "path", "deck"]),
+    ("handcart", ["ground", "path"]),
+    ("rain_barrel", ["ground", "path"]),
+    ("tsukubai", ["ground", "rim"]),
+    ("stepping_stones", ["ground", "water"]),
+    ("jizo", ["ground"]),
+    ("shrine_mini", ["ground"]),
+]
+SURFACES = [
+    ("koi_pond", {"water": 4, "rim": 6}),
+    ("arched_bridge", {"deck": 4, "rail": 6}),
+    ("old_bridge", {"deck": 4, "rail": 6}),
+    ("stone_bridge", {"deck": 4, "rail": 6}),
+    ("pier_platform", {"deck": 6, "rail": 6}),
+    ("ruin_pier", {"deck": 4}),
+    ("pier", {"deck": 4}),
+    ("boardwalk", {"deck": 2}),
+    ("rest_pavilion", {"deck": 4}),
+    ("tea_stall", {"deck": 4, "wall": 4, "counter": 2}),
+    ("fence_plaster_wall", {"wall": 2, "fence_top": 1}),
+    ("fence_stone_wall", {"wall": 2, "fence_top": 1}),
+    ("fence_bamboo_tall", {"wall": 2}),
+]
+
+
+def sits_on(pid):
+    for key, s in SITS_ON:
+        if key in pid:
+            return s
+    return ["ground"]
+
+
+def surfaces(pid, cat):
+    for key, s in SURFACES:
+        if key in pid:
+            return s
+    if cat == "STALL":
+        return {"wall": 4, "counter": 2}
+    if cat in ("STORE", "RESTAURANT", "HOME", "SERVICE"):
+        return {"wall": 4}
+    return {}
 
 
 def gd(v):
@@ -143,6 +206,11 @@ def main():
                  f"unlock_level = {unlock}", "cells = PackedStringArray(" + ", ".join(f'"{c}"' for c in cells) + ")"]
         for k, v in extra.items():
             lines.append(f"{k} = " + (f'&"{v}"' if k in ("town", "keeper") else gd(v)))
+        so = sits_on(pid)
+        lines.append("sits_on = PackedStringArray(" + ", ".join(f'"{x}"' for x in so) + ")")
+        sf = surfaces(pid, cat)
+        if sf:
+            lines.append("surfaces = {" + ", ".join(f'"{k}": {v}' for k, v in sf.items()) + "}")
         tags = piece_tags(pid) if cat in ("DECORATION", "SERVICE", "BRIDGE", "WATER_EDGE", "RUIN") else []
         if tags:  # (attraction tags: D91)
             lines.append("tags = PackedStringArray(" + ", ".join(f'"{t}"' for t in tags) + ")")

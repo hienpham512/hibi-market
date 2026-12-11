@@ -17,3 +17,5 @@ atmosphere = 2
 icon = "land"
 fixed = true
 keeper = &"s12_ishida"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}

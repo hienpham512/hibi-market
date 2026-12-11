@@ -15,4 +15,5 @@ cells = PackedStringArray("land", "shore")
 atmosphere = 5
 icon = "catalog_lantern_string_a"
 on_water = false
+sits_on = PackedStringArray("wall", "rail")
 tags = PackedStringArray("lantern", "festive", "moon")

@@ -14,3 +14,4 @@ unlock_level = 1
 cells = PackedStringArray("land")
 fixed = true
 icon = "axe"
+sits_on = PackedStringArray("ground")

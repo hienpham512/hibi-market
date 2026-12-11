@@ -16,3 +16,5 @@ needs_path = true
 atmosphere = 5
 icon = "category_service"
 keeper = &"c19_midori"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}

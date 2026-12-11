@@ -17,3 +17,4 @@ on_water = true
 town = &"sushi"
 icon = "boat_stall"
 needs_water = "river"
+sits_on = PackedStringArray("ground")

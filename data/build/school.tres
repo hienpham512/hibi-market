@@ -15,3 +15,5 @@ cells = PackedStringArray("land")
 needs_path = true
 atmosphere = 6
 icon = "category_service"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}

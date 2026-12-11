@@ -16,3 +16,5 @@ needs_path = true
 atmosphere = 3
 icon = "guard"
 fixed = true
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}

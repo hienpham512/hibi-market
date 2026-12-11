@@ -16,4 +16,6 @@ walkable = true
 ground = true
 on_water = true
 icon = "catalog_tile_wood_a"
+sits_on = PackedStringArray("ground")
+surfaces = {"deck": 2}
 tags = PackedStringArray("water")

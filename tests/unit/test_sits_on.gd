@@ -1,0 +1,86 @@
+extends "res://tests/test_case.gd"
+## Polish-01 item 39: some pieces sit on other pieces' surfaces (a lantern on a bridge's deck); everything else still
+## refuses overlap. Every piece says what it sits on; every host its surfaces.
+
+var clock: FixedUtcClock
+var game: GameState
+var rules: MarketRules
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.coins = 50000
+	game.level = 20
+	rules = MarketRules.new(game)
+	backend = LocalBackend.new()
+	rules.register(backend)
+
+
+func _ask(action: StringName, payload: Dictionary) -> BackendResult:
+	return backend.submit(BackendRequest.new(action, payload))
+
+
+func test_every_piece_says_what_it_sits_on() -> void:
+	for f: String in ResourceLoader.list_directory("res://data/build"):
+		var d := load("res://data/build/" + f.trim_suffix(".remap")) as BuildPieceData
+		if d == null:
+			continue
+		assert_false(d.sits_on.is_empty(), "%s says what it sits on" % d.id)
+	for host: String in ["arched_bridge", "stone_bridge", "pier_platform", "decor_koi_pond_a", "rest_pavilion", "tea_stall",
+			"decor_fence_stone_wall_a", "vegetable_stall"]:
+		var hd: BuildPieceData = MarketGrid.piece_data(StringName(host))
+		assert_true(hd != null and not hd.surfaces.is_empty(), "%s is a host with surfaces" % host)
+
+
+func test_a_lantern_sits_on_a_bridge_deck() -> void:  # (the grid's rule, with a bridge placed on it directly)
+	var grid := MarketGrid.new(null)
+	var bridge: BuildPieceData = MarketGrid.piece_data(&"stone_bridge")
+	grid.add("b1", bridge, Vector2i(10, 10), 0)
+	var cell: Vector2i = bridge.footprint(Vector2i(10, 10), 0)[2]
+	var lamp: Dictionary = grid.attach_check(MarketGrid.piece_data(&"decor_lantern_post"), cell, 0)
+	assert_true(lamp.why == &"" and lamp.host == "b1" and lamp.surface == "deck", "a lantern post on the bridge's deck")
+	assert_eq(grid.attach_check(MarketGrid.piece_data(&"decor_jizo_statue_a"), cell, 0).why, &"cant_sit_there", "a jizo never on a deck")
+	grid.add("l1", MarketGrid.piece_data(&"decor_lantern_post"), cell, 0, false, "b1", "deck")
+	assert_eq(grid.attach_check(MarketGrid.piece_data(&"decor_lantern_post"), cell, 0).why, &"occupied", "two on one spot: refused")
+
+
+## A free spot of owned land, w x d cells.
+func _free_land(grid: MarketGrid, w: int, d: int) -> Vector2i:
+	for y: int in range(10, MarketGrid.SIZE.y - d - 1):
+		for x: int in range(10, MarketGrid.SIZE.x - w - 1):
+			var ok: bool = true
+			for dy: int in d + 1:
+				for dx: int in w:
+					if grid.kind(Vector2i(x + dx, y + dy)) != "land" or not grid.owned_cell(Vector2i(x + dx, y + dy)) \
+							or grid.object_at.has(Vector2i(x + dx, y + dy)) or grid.ground_at.has(Vector2i(x + dx, y + dy)):
+						ok = false
+			if ok:
+				return Vector2i(x, y)
+	return Vector2i(-1, -1)
+
+
+func test_riders_move_and_store_with_their_host() -> void:
+	_setup()
+	var at: Vector2i = _free_land(rules.market_grid(), 4, 3)
+	var pond: BackendResult = _ask(&"place_piece", {"id": "decor_koi_pond_a", "x": at.x, "z": at.y, "turn": 0})
+	assert_true(pond.accepted, "a koi pond")
+	var lamp: BackendResult = _ask(&"place_piece", {"id": "decor_lantern_post", "x": at.x, "z": at.y, "turn": 0})
+	assert_true(lamp.accepted, "a lantern post at its rim")
+	var entry: Dictionary = {}
+	for p: Variant in game.market_pieces:
+		if String(p.uid) == String(lamp.data.uid):
+			entry = p
+	assert_eq(String(entry.get("surface", "")), "rim", "on the rim")
+	assert_eq(_ask(&"place_piece", {"id": "decor_jizo_statue_a", "x": at.x + 1, "z": at.y, "turn": 0}).error, &"cant_sit_there", "no jizo on a pond")
+	assert_true(_ask(&"move_piece", {"uid": pond.data.uid, "x": at.x + 1, "z": at.y, "turn": 0}).accepted, "the pond moved")
+	assert_eq(Vector2i(int(entry.x), int(entry.z)), at + Vector2i(1, 0), "its lantern moved with it")
+	assert_true(_ask(&"store_piece", {"uid": pond.data.uid}).accepted, "the pond stored")
+	assert_eq(int(game.build_inventory.get("decor_lantern_post", 0)), 1, "its lantern went to storage first")
+	assert_false(game.market_pieces.has(entry), "and off the map")
+	game.free()

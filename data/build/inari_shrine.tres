@@ -15,4 +15,6 @@ cells = PackedStringArray("land")
 needs_path = true
 atmosphere = 6
 icon = "catalog_shrine_mini_a"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}
 tags = PackedStringArray("shrine", "fox")

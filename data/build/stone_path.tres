@@ -16,3 +16,4 @@ walkable = true
 ground = true
 icon = "catalog_tile_stone_a"
 paint = 1
+sits_on = PackedStringArray("ground")

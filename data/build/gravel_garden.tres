@@ -16,3 +16,4 @@ ground = true
 atmosphere = 1
 icon = "catalog_tile_gravel_a"
 paint = 4
+sits_on = PackedStringArray("ground")

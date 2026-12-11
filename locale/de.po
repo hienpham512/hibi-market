@@ -1893,6 +1893,9 @@ msgstr "Ishida verwaltet das Land der Stadt: Tippe auf ein Grundstück auf der K
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
 
+msgid "It can't sit on that"
+msgstr "Das kann dort nicht stehen"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Es kostet Münzen: verkaufe Waren auf dem Markt, um sie zu verdienen."
 
@@ -2558,6 +2561,9 @@ msgstr "Keine Dekorationen gelagert."
 
 msgid "No job"
 msgstr "Keine Arbeit"
+
+msgid "No more room on that"
+msgstr "Dort ist kein Platz mehr"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Gerade keine Aufträge: Das Boot bringt bald neue."

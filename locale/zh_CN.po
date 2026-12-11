@@ -1893,6 +1893,9 @@ msgstr "石田管理着镇上的土地：点击地图上的地块。\n可以按�
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 
+msgid "It can't sit on that"
+msgstr "不能放在那上面"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "需要钱币：在市场卖货来赚取。"
 
@@ -2558,6 +2561,9 @@ msgstr "没有存放的装饰。"
 
 msgid "No job"
 msgstr "无工作"
+
+msgid "No more room on that"
+msgstr "那里已经放不下了"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "现在没有订单：船很快会带来新的。"

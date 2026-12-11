@@ -30,11 +30,12 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 	&"no_path": ["dirt_path", "Its front needs a path"], &"bridge_ends": ["bridge", "Both ends on land, water between"],
 	&"needs_land_nearby": ["pier", "Must touch the land or a pier"], &"locked": ["lock", "Unlocks at a higher level"],
 	&"not_enough_coins": ["coin", "Not enough money"], &"fixed": ["lock", "Part of the old town"],
+	&"cant_sit_there": ["close", "It can't sit on that"], &"host_full": ["close", "No more room on that"],
 }
 
 ## (the words of the tables above, for the translation tool)
 const _WORDS_CATEGORIES: Array = ["Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
-const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here"]  # i18n
+const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Sell for half", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
 const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tools", "Put it back (Esc)", "Close (Esc)", "Build", "Stored: %d",  # i18n
@@ -690,6 +691,8 @@ func _make_ghost(d: BuildPieceData, keep_turn: bool) -> void:
 
 
 func _clear_ghost() -> void:
+	if _lit_host != null and is_instance_valid(_lit_host) and market() != null:
+		_glow_host(market(), "")
 	for n: Node in [_ghost, _ghost_cells]:
 		if n != null and is_instance_valid(n):
 			n.queue_free()
@@ -709,7 +712,8 @@ func _update_ghost() -> void:
 		return
 	var s: Vector2i = d.turned_size(turn)
 	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	var why: StringName = m.world.grid.check(d, at, turn, moving)
+	var spot: Dictionary = m.world.grid.place_check(d, at, turn, moving)  # (polish-01 item 39: or on a host's surface)
+	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (fine: a free dirt path is laid to the road; shown where it will go)
 		if not blueprint:
@@ -718,6 +722,10 @@ func _update_ghost() -> void:
 	_cell = at
 	var center: Vector3 = m.world.grid.piece_center(d, at, turn)
 	center.y = m.world._floor_height(d, center)
+	var host: String = String(spot.get("host", ""))
+	if not host.is_empty():  # (it snaps onto the host's surface, and the host glows: green, it fits there)
+		center = m.world._on_surface(host, String(spot.surface), center)
+	_glow_host(m, host)
 	if _ghost != null:
 		_ghost.position = center
 		_ghost.rotation_degrees.y = MarketWorld.model_yaw(d, turn) - fine
@@ -729,6 +737,22 @@ func _update_ghost() -> void:
 		_reason.text = tr(String(r[1]))
 		_reason_icon.texture = Icons.line_texture(String(r[0]))
 		_reason_box.position = _mouse + Vector2(18, 12)
+
+
+## Polish-01 item 39: the host the held piece would sit on, lit while it fits there (one at a time).
+var _lit_host: Node3D = null
+
+
+func _glow_host(m: MarketBase, host: String) -> void:
+	var node := m.world.nodes.get(host) as Node3D if not host.is_empty() else null
+	if node == _lit_host:
+		return
+	for n: Node3D in [_lit_host, node]:
+		if n == null or not is_instance_valid(n):
+			continue
+		for mi: Node in n.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).material_overlay = _green if n == node else null
+	_lit_host = node
 
 
 func _held_data() -> BuildPieceData:
@@ -789,7 +813,7 @@ func _try_place(from_click: bool) -> void:
 		return
 	var s: Vector2i = selected.turned_size(turn)
 	var at: Vector2i = m.world.grid.cell_of(point) - Vector2i((s.x - 1) / 2, (s.y - 1) / 2)
-	if not from_click and m.world.grid.check(selected, at, turn) != &"":
+	if not from_click and m.world.grid.place_check(selected, at, turn).why != &"":
 		return  # (painting paths: silently skip cells that can't take one)
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
 		"blueprint": blueprint})

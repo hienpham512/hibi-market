@@ -29,6 +29,9 @@ var owned: Array = []                         # plot ids
 var pieces: Dictionary = {}                   # uid -> {data: BuildPieceData, at: Vector2i, turn: int, bp: bool}
 var ground_at: Dictionary = {}                # cell -> uid (ground tiles)
 var object_at: Dictionary = {}                # cell -> uid (everything else)
+var on_at: Dictionary = {}                    # cell -> [uids] pieces sitting on a host there (polish-01 item 39)
+## Polish-01 item 39: a host's surfaces, the first that suits a piece wins (a lantern on a bridge sits on its deck).
+const SURFACE_ORDER: Array[String] = ["deck", "rail", "counter", "fence_top", "rim", "wall", "water"]
 static var _data_cache: Dictionary = {}
 
 const KIND_NAMES: Array[String] = ["land", "shore", "shallow", "deep", "slope"]
@@ -118,8 +121,14 @@ func plot_at(world: Vector3) -> String:
 
 # --- the pieces on the grid ----------------------------------------------------------------------------------------
 
-func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false) -> void:
-	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp}
+func add(uid: String, d: BuildPieceData, at: Vector2i, turn: int, bp: bool = false, on: String = "", surface: String = "") -> void:
+	pieces[uid] = {"data": d, "at": at, "turn": turn, "bp": bp, "on": on, "surface": surface}
+	if not on.is_empty():  # (sitting on a host: its own layer, the host keeps its cells)
+		for c: Vector2i in d.footprint(at, turn):
+			var list: Array = on_at.get(c, [])
+			list.append(uid)
+			on_at[c] = list
+		return
 	var layer: Dictionary = ground_at if d.ground else object_at
 	for c: Vector2i in d.footprint(at, turn):
 		layer[c] = uid
@@ -130,6 +139,11 @@ func remove(uid: String) -> void:
 		return
 	var p: Dictionary = pieces[uid]
 	var d: BuildPieceData = p.data
+	if not String(p.get("on", "")).is_empty():
+		for c: Vector2i in d.footprint(p.at, p.turn):
+			(on_at.get(c, []) as Array).erase(uid)
+		pieces.erase(uid)
+		return
 	var layer: Dictionary = ground_at if d.ground else object_at
 	for c: Vector2i in d.footprint(p.at, p.turn):
 		if layer.get(c, "") == uid:
@@ -203,6 +217,57 @@ func check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") 
 		if not any:
 			return &"no_path"
 	return &""
+
+
+## Polish-01 item 39: can the piece sit on what stands there (one host under all its cells, a surface of the host it
+## may sit on, a free slot on that surface, nothing else sitting on those cells)? {why, host, surface}; why "" = yes.
+func attach_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> Dictionary:
+	var cells: Array[Vector2i] = d.footprint(at, turn)
+	var host: String = ""
+	for c: Vector2i in cells:
+		var u: String = String(object_at.get(c, ""))
+		if u.is_empty() or u == ignore_uid or (not host.is_empty() and u != host):
+			return {"why": &"cant_sit_there"}
+		host = u
+	var hd: BuildPieceData = pieces[host].data
+	var surface: String = ""
+	for s: String in SURFACE_ORDER:
+		if d.sits_on.has(s) and hd.surfaces.has(s):
+			surface = s
+			break
+	if surface.is_empty():
+		return {"why": &"cant_sit_there"}
+	var used: int = 0
+	for uid: Variant in pieces:
+		var q: Dictionary = pieces[uid]
+		if String(uid) != ignore_uid and String(q.get("on", "")) == host and String(q.get("surface", "")) == surface:
+			used += 1
+	if used >= int(hd.surfaces[surface]):
+		return {"why": &"host_full"}
+	for c: Vector2i in cells:
+		for uid: Variant in on_at.get(c, []):
+			if String(uid) != ignore_uid:
+				return {"why": &"occupied"}
+	return {"why": &"", "host": host, "surface": surface}
+
+
+## Where a piece may go: on its own ground (check), or else sitting on a host (attach_check). {why, host, surface}.
+func place_check(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String = "") -> Dictionary:
+	var why: StringName = check(d, at, turn, ignore_uid)
+	# (the ground below a host doesn't matter; a floor tile never sits on anything)
+	if not d.ground and why in [&"occupied", &"blocks_path", &"deep_water", &"wrong_ground", &"on_slope", &"not_on_water"] \
+			and _all_hosted(d, at, turn, ignore_uid):
+		var on: Dictionary = attach_check(d, at, turn, ignore_uid)
+		return on if on.why == &"" else {"why": on.why, "host": "", "surface": ""}
+	return {"why": why, "host": "", "surface": ""}
+
+
+func _all_hosted(d: BuildPieceData, at: Vector2i, turn: int, ignore_uid: String) -> bool:
+	for c: Vector2i in d.footprint(at, turn):
+		var u: String = String(object_at.get(c, ""))
+		if u.is_empty() or u == ignore_uid:
+			return false
+	return true
 
 
 func _touches_land(cells: Array[Vector2i]) -> bool:

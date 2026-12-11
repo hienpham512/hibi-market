@@ -16,3 +16,4 @@ walkable = true
 ground = true
 icon = "dirt_path"
 paint = 0
+sits_on = PackedStringArray("ground")

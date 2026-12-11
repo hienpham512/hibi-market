@@ -1893,6 +1893,9 @@ msgstr "Ishida gestisce i terreni della città: tocca un lotto sulla mappa.\nAff
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Santuario dell'isolotto aperto + atmosfera al massimo + ogni tipo di negozio aperto"
 
+msgid "It can't sit on that"
+msgstr "Non può stare lì sopra"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Costa monete: vendi prodotti al mercato per guadagnarle."
 
@@ -2558,6 +2561,9 @@ msgstr "Nessuna decorazione in deposito."
 
 msgid "No job"
 msgstr "Nessun lavoro"
+
+msgid "No more room on that"
+msgstr "Lì non c'è più posto"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Nessun ordine ora: la barca ne porterà presto di nuovi."

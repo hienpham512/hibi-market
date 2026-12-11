@@ -6014,6 +6014,27 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"sits_on":
+			places.switch_to(&"market")
+			game.coins = 5000
+			game.level = 20
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				var grid: MarketGrid = game.rules.market_grid()
+				var centre: Vector2i = grid.cell_of(m.camera.target_position)
+				for r: int in 14:
+					for dy: int in range(-r, r + 1):
+						for dx: int in range(-r, r + 1):
+							var at: Vector2i = centre + Vector2i(dx, dy)
+							if grid.check(MarketGrid.piece_data(&"decor_koi_pond_a"), at, 0) == &"":
+								var pond: BackendResult = await ask(&"place_piece", {"id": "decor_koi_pond_a", "x": at.x, "z": at.y, "turn": 0, "confirmed": true})
+								if pond.accepted:
+									var lamp: BackendResult = await ask(&"place_piece", {"id": "decor_lantern_post", "x": at.x, "z": at.y, "turn": 0, "confirmed": true})
+									print("SHOT pond at ", at, " lantern ", lamp.accepted, " ", lamp.error)
+									m.world.sync()
+									m.camera.target_position = m.world.grid.piece_center(MarketGrid.piece_data(&"decor_koi_pond_a"), at, 0)
+									m.camera.target_zoom = 0.05
+									return)
 		"pen":
 			places.switch_to(&"farm")
 			game.farm_built["chicken_coop"] = true
@@ -7419,9 +7440,9 @@ func _show_seats(market: MarketBase, slot: BuildingSlot, node: Node3D) -> void:
 			continue
 		var seat: Node3D = scene.instantiate()
 		seat.scale = Vector3.ONE * 0.7
-		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
-		seat.look_at(seat.position + slot.front(), Vector3.UP)
 		holder.add_child(seat)
+		seat.position = Vector3(at.x, market.walk_height(at.x, at.z), at.z)
+		seat.look_at(seat.global_position + slot.front(), Vector3.UP)
 		ToonMaterials.apply(seat)
 
 

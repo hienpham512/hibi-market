@@ -16,4 +16,6 @@ walkable = true
 on_water = true
 icon = "pier"
 needs_water = "river"
+sits_on = PackedStringArray("ground")
+surfaces = {"deck": 4}
 tags = PackedStringArray("water")

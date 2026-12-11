@@ -1396,12 +1396,40 @@ func market_grid() -> MarketGrid:
 	_grid.pieces.clear()
 	_grid.ground_at.clear()
 	_grid.object_at.clear()
+	_grid.on_at.clear()
 	_grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 		if d != null:
-			_grid.add(String(p.uid), d, Vector2i(int(p.x), int(p.z)), int(p.turn), bool(p.get("bp", false)))
+			_grid.add(String(p.uid), d, Vector2i(int(p.x), int(p.z)), int(p.turn), bool(p.get("bp", false)),
+				String(p.get("on", "")), String(p.get("surface", "")))
 	return _grid
+
+
+## Polish-01 item 39: the pieces sitting on a host move and turn with it (each keeps its place on the host).
+func _carry_riders(host: String, hd: BuildPieceData, from: Vector2i, from_turn: int, to: Vector2i, to_turn: int) -> void:
+	var quarter: int = posmod(to_turn - from_turn, 4)
+	var old_centre: Vector2 = Vector2(from) + Vector2(hd.turned_size(from_turn)) / 2.0
+	var new_centre: Vector2 = Vector2(to) + Vector2(hd.turned_size(to_turn)) / 2.0
+	for q: Variant in game.market_pieces:
+		if String((q as Dictionary).get("on", "")) != host:
+			continue
+		var v: Vector2 = Vector2(int(q.x), int(q.z)) + Vector2(0.5, 0.5) - old_centre
+		for k: int in quarter:
+			v = Vector2(-v.y, v.x)
+		var cell: Vector2 = new_centre + v - Vector2(0.5, 0.5)
+		q.x = int(round(cell.x))
+		q.z = int(round(cell.y))
+		q.turn = posmod(int(q.turn) + quarter, 4)
+
+
+## Polish-01 item 39: the pieces sitting on a host go to storage (a blueprint just goes).
+func _store_riders(host: String) -> void:
+	for q: Variant in game.market_pieces.duplicate():
+		if String((q as Dictionary).get("on", "")) == host:
+			game.market_pieces.erase(q)
+			if not bool(q.get("bp", false)):
+				game.build_inventory[String(q.id)] = int(game.build_inventory.get(String(q.id), 0)) + 1
 
 
 func _find_piece(uid: String) -> Dictionary:
@@ -1434,7 +1462,8 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var blueprint: bool = bool(r.payload.get("blueprint", false))
 	var grid: MarketGrid = market_grid()
-	var why: StringName = grid.check(d, at, turn)
+	var spot: Dictionary = grid.place_check(d, at, turn)  # (polish-01 item 39: or sitting on a host)
+	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":  # (placed freely: a free dirt path is laid from its front to the road, when there's a way)
 		route = grid.route_to_road(d, at, turn)
@@ -1455,7 +1484,11 @@ func _place_piece(r: BackendRequest) -> BackendResult:
 			return _no(&"not_enough_coins")
 	var uid := "p%d" % game.next_uid
 	game.next_uid += 1
-	game.market_pieces.append({"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid})
+	var entry: Dictionary = {"uid": uid, "id": String(d.id), "x": at.x, "z": at.y, "turn": turn, "bp": blueprint, "paid": paid}
+	if not String(spot.get("host", "")).is_empty():
+		entry["on"] = String(spot.host)
+		entry["surface"] = String(spot.surface)
+	game.market_pieces.append(entry)
 	var laid: Array = _lay_path(route, uid)
 	_sync_lots()
 	if not blueprint:
@@ -1504,16 +1537,25 @@ func _move_piece(r: BackendRequest) -> BackendResult:
 	var at := Vector2i(int(r.payload.get("x", 0)), int(r.payload.get("z", 0)))
 	var turn: int = posmod(int(r.payload.get("turn", 0)), 4)
 	var grid: MarketGrid = market_grid()
-	var why: StringName = grid.check(d, at, turn, String(p.uid))
+	var spot: Dictionary = grid.place_check(d, at, turn, String(p.uid))  # (polish-01 item 39)
+	var why: StringName = spot.why
 	var route: Array[Vector2i] = []
 	if why == &"no_path":
 		route = grid.route_to_road(d, at, turn, 24, String(p.uid))
 		why = &""
 	if why != &"":
 		return _no(why)
+	var from := Vector2i(int(p.x), int(p.z))
+	var from_turn: int = int(p.turn)
 	p.x = at.x
 	p.z = at.y
 	p.turn = turn
+	p.erase("on")
+	p.erase("surface")
+	if not String(spot.get("host", "")).is_empty():
+		p["on"] = String(spot.host)
+		p["surface"] = String(spot.surface)
+	_carry_riders(String(p.uid), d, from, from_turn, at, turn)
 	var out := _ok()
 	out.data = {"path": _lay_path(route, String(p.uid))}
 	return out
@@ -1527,6 +1569,7 @@ func _store_piece(r: BackendRequest) -> BackendResult:
 	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
 	if d == null or d.fixed:
 		return _no(&"fixed")
+	_store_riders(String(p.uid))  # (polish-01 item 39: what sits on it goes to storage first)
 	game.market_pieces.erase(p)
 	if not bool(p.get("bp", false)):
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
@@ -1620,6 +1663,7 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	if d == null or d.fixed:
 		return _no(&"fixed")
 	var uid := String(p.uid)
+	_store_riders(uid)  # (polish-01 item 39: what sits on it goes to storage first)
 	for item: Variant in (game.stock.get(uid, {}) as Dictionary):
 		game.add_item(StringName(String(item)), int(game.stock[uid][item]))
 	game.stock.erase(uid)

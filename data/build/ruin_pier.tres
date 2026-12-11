@@ -14,4 +14,6 @@ unlock_level = 1
 cells = PackedStringArray("shore", "shallow", "deep")
 on_water = true
 icon = "pier"
+sits_on = PackedStringArray("ground")
+surfaces = {"deck": 4}
 tags = PackedStringArray("water")

@@ -4045,3 +4045,29 @@ place takes another waiting job, the working one takes none, not onto itself, th
   save still grows a crop in one (then it shows until harvested).
 - Old saves: their blocks become plots once (`land_v2`): 13 + the plots their blocks opened, capped at 25.
   Tests: 12 open, one more each purchase, each dearer; old saves keep their plots.
+
+## D289 — Polish-01 item 39: decorations that sit on other objects (11 Dec 2026)
+The one allowed exception to "nothing overlaps" (D276): data only, per piece (`tools/data/build_pieces.py`):
+- Every piece has `sits_on` (the owner's table: lantern post and andon: ground, path, deck, rim; tōrō and the tall
+  stone lantern: ground, path, rim; the small stone lantern: + fence top; lantern strings: wall, rail; lotus: water;
+  wind chimes, crates, barrels, planters: + deck; nobori: + deck, wall; pots: + deck, counter, fence top; daruma:
+  + counter; maneki board: + wall; benches: + deck, rim; tsukubai: + rim; stepping stones: + water; jizō and the small
+  shrine, trees, bushes, rocks, fences, ponds, wells: ground only). Hosts have `surfaces` with slots: koi pond (water 4,
+  rim 6), bridges (deck 4, rail 6), pier platform (deck 6, rail 6), piers (deck 4), boardwalk (deck 2), pavilion
+  (deck 4), the tea stall (deck 4, wall 4, counter 2), every other stall (wall 4, counter 2), stores, restaurants,
+  homes and services (wall 4), plaster and stone walls (wall 2, fence top 1), tall bamboo fence (wall 2).
+- The grid (`MarketGrid.place_check` / `attach_check`): where a piece can't stand on the ground because a host is there
+  (or water is under the host's deck), it may sit on the host if it is under one host only, that host has a surface it
+  may sit on (deck, rail, counter, fence top, rim, wall, water, in that order), the surface has a free slot, and nothing
+  else sits on those cells; else "It can't sit on that" / "No more room on that". A floor tile never sits on anything.
+- Build mode: while held over a host the piece snaps onto its surface (a deck's walking height; on the host's own model
+  for a rail, counter, rim, fence top or water; against a wall at the host's front face) and the host glows green.
+- Pieces on a host move and turn with it (`_carry_riders`); storing or selling a host sends them to storage first
+  (the shared confirmation lists what changes).
+- At night, a lantern on a deck, rail, rim or water adds 1 atmosphere (light on water). Lights: the existing pooled
+  lights (no new per-frame work).
+- Not done: reflections of lanterns on water; "path" as a surface (a decoration on a path tile would cut the walking
+  network, so paths still refuse them); hosts on the farm (the farm has no grid: its decorations follow D276).
+- Tests: every piece says what it sits on and every listed host has surfaces; a lantern post sits on a bridge's deck, a
+  jizō never, two can't share a spot; at a koi pond a lantern sits on the rim, moves with the pond, and goes to storage
+  when the pond is stored. Picture: `sits_on` (a lantern at a koi pond's rim at night).

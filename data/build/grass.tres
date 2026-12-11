@@ -16,3 +16,4 @@ ground = true
 atmosphere = 1
 icon = "catalog_tile_grass_a"
 paint = -2
+sits_on = PackedStringArray("ground")

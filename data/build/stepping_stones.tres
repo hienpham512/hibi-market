@@ -15,4 +15,5 @@ cells = PackedStringArray("shore", "shallow")
 walkable = true
 on_water = true
 icon = "catalog_stepping_stones_a"
+sits_on = PackedStringArray("ground", "water")
 tags = PackedStringArray("calm")

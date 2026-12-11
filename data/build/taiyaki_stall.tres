@@ -15,3 +15,5 @@ cells = PackedStringArray("land")
 needs_path = true
 town = &"taiyaki_stall"
 icon = "town_taiyaki_stall"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4, "counter": 2}

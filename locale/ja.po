@@ -1893,6 +1893,9 @@ msgstr "石田さんが町の土地を管理しています。地図の区画を
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
 
+msgid "It can't sit on that"
+msgstr "それの上には置けません"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "お金がかかります：市場で品物を売って稼ぎましょう。"
 
@@ -2558,6 +2561,9 @@ msgstr "しまってある飾りはありません。"
 
 msgid "No job"
 msgstr "仕事なし"
+
+msgid "No more room on that"
+msgstr "そこにはもう置けません"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "今は注文がありません。船がまたすぐ持ってきます。"

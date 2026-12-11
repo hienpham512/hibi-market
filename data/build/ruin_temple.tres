@@ -14,4 +14,5 @@ unlock_level = 1
 cells = PackedStringArray("land")
 atmosphere = 10
 icon = "catalog_shrine_mini_a"
+sits_on = PackedStringArray("ground")
 tags = PackedStringArray("shrine", "calm")

@@ -15,3 +15,5 @@ cells = PackedStringArray("land")
 needs_path = true
 atmosphere = 8
 icon = "town_hall"
+sits_on = PackedStringArray("ground")
+surfaces = {"wall": 4}

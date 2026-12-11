@@ -1893,6 +1893,9 @@ msgstr "Исида ведает землёй города: нажмите на �
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Открыто святилище на островке + лучшая атмосфера + открыты все виды лавок"
 
+msgid "It can't sit on that"
+msgstr "Это туда не поставить"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Это стоит монет: продавайте товары на рынке, чтобы заработать."
 
@@ -2558,6 +2561,9 @@ msgstr "Нет убранных украшений."
 
 msgid "No job"
 msgstr "Без работы"
+
+msgid "No more room on that"
+msgstr "Там больше нет места"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Сейчас заказов нет: лодка скоро привезёт новые."

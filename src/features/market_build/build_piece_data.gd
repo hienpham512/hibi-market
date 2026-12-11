@@ -42,6 +42,10 @@ enum Category { GROUND, WATER_EDGE, BRIDGE, STALL, STORE, RESTAURANT, BOAT, HOME
 ## Painted into the ground instead of a model (the owner: "square tiles look unnatural"): the ground shader's paving
 ## kind (0 earth, 1 stone, 2 brick, 3 cobbles, 4 gravel, 5 plaza stones); -2 natural grass (nothing drawn); -1 a model.
 @export var paint: int = -1
+## Polish-01 item 39: the surfaces this piece may sit on ("ground", "path", "water", "rim", "deck", "rail", "wall",
+## "counter", "fence_top"), and, for a host, its surfaces and how many pieces each holds ({surface: slots}).
+@export var sits_on: PackedStringArray = PackedStringArray(["ground"])
+@export var surfaces: Dictionary = {}
 
 
 ## The footprint's cells for a turn (0..3, 90° steps), with `at` its first corner.

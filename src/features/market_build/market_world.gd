@@ -83,6 +83,7 @@ func rebuild_all() -> void:
 	grid.pieces.clear()
 	grid.ground_at.clear()
 	grid.object_at.clear()
+	grid.on_at.clear()
 	grid.owned = game.land_plots
 	for p: Variant in game.market_pieces:
 		_spawn(p)
@@ -115,9 +116,13 @@ func _spawn(p: Dictionary) -> void:
 	var at := Vector2i(int(p.x), int(p.z))
 	var turn: int = int(p.turn)
 	var bp: bool = bool(p.get("bp", false))
-	grid.add(uid, d, at, turn, bp)
+	var host: String = String(p.get("on", ""))
+	var surface: String = String(p.get("surface", ""))
+	grid.add(uid, d, at, turn, bp, host, surface)
 	var center: Vector3 = grid.piece_center(d, at, turn)
 	center.y = _floor_height(d, center)
+	if not host.is_empty():  # (polish-01 item 39: on its host's surface)
+		center = _on_surface(host, surface, center)
 	var yaw: float = model_yaw(d, turn) - float(game.rotations.get(uid, 0.0))  # (D252: a decoration's free turn)
 	var town: TownBuildingData = game.town_types.get(d.town) as TownBuildingData if d.town != &"" else null
 	if town != null and not bp:  # (a building of the town: a BuildingSlot the game's systems know)
@@ -248,6 +253,45 @@ func _despawn(uid: String) -> void:
 		market.present_ids.erase(keeper.get_meta(&"keeper", &""))
 		keeper.queue_free()
 	_keepers.erase(uid)
+
+
+## Polish-01 item 39: where a piece sitting on a host stands. A deck: its walking height; a wall: on the ground at
+## the host's front face; a rail, a counter, a fence top, a rim or water: on the host's own model just under it (the
+## counter: its highest part below 1.5 m, not the roof).
+func _on_surface(host: String, surface: String, center: Vector3) -> Vector3:
+	var hp: Dictionary = grid.pieces.get(host, {})
+	var node := nodes.get(host) as Node3D
+	if hp.is_empty():
+		return center
+	match surface:
+		"deck":
+			center.y = market.walk_height(center.x, center.z)
+			return center
+		"wall":
+			var front := Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(model_yaw(hp.data, int(hp.turn))))
+			return center + front * (MarketGrid.CELL * 0.5)
+	if node == null or not is_instance_valid(node):
+		return center
+	var ground: float = center.y
+	var best: float = -INF
+	for m: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh == null or not mi.visible:
+			continue
+		var tri: TriangleMesh = mi.mesh.generate_triangle_mesh()
+		var inv: Transform3D = mi.global_transform.affine_inverse()
+		var from: Vector3 = inv * Vector3(center.x, ground + 12.0, center.z)
+		var dir: Vector3 = (inv.basis * Vector3.DOWN).normalized()
+		var hit: Dictionary = tri.intersect_ray(from, dir)
+		if hit.is_empty():
+			continue
+		var y: float = (mi.global_transform * (hit["position"] as Vector3)).y
+		if surface == "counter" and y > ground + 1.5:
+			continue
+		best = maxf(best, y)
+	if best > -INF:
+		center.y = best
+	return center
 
 
 func _floor_height(d: BuildPieceData, center: Vector3) -> float:

@@ -1893,6 +1893,9 @@ msgstr "Ishida s'occupe des terres de la ville : touchez une parcelle sur la car
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de boutiques ouverts"
 
+msgid "It can't sit on that"
+msgstr "Il ne peut pas aller là-dessus"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cela coûte des pièces : vendez au marché pour en gagner."
 
@@ -2558,6 +2561,9 @@ msgstr "Aucune décoration rangée."
 
 msgid "No job"
 msgstr "Sans travail"
+
+msgid "No more room on that"
+msgstr "Plus de place là-dessus"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Aucune commande pour l'instant : le bateau en apportera bientôt."

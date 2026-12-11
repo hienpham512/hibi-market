@@ -1893,6 +1893,9 @@ msgstr "Ông Ishida quản lý đất của thị trấn: chạm vào một lô 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi loại cửa hàng đều mở"
 
+msgid "It can't sit on that"
+msgstr "Không đặt lên đó được"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cần tiền: bán hàng ở chợ để kiếm."
 
@@ -2558,6 +2561,9 @@ msgstr "Không có đồ trang trí đang cất."
 
 msgid "No job"
 msgstr "Chưa có việc"
+
+msgid "No more room on that"
+msgstr "Chỗ đó hết chỗ rồi"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "Hiện chưa có đơn: thuyền sẽ sớm mang đơn mới."

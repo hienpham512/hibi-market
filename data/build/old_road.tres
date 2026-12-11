@@ -17,3 +17,4 @@ ground = true
 fixed = true
 icon = "road"
 paint = 0
+sits_on = PackedStringArray("ground")

@@ -1893,6 +1893,9 @@ msgstr "이시다 씨가 마을 땅을 관리해요. 지도에서 구획을 눌�
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "섬 신사 개방 + 최고의 분위기 + 모든 종류의 가게 개점"
 
+msgid "It can't sit on that"
+msgstr "그 위에는 놓을 수 없어요"
+
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
 
@@ -2558,6 +2561,9 @@ msgstr "보관한 장식이 없어요."
 
 msgid "No job"
 msgstr "일 없음"
+
+msgid "No more room on that"
+msgstr "거기엔 더 놓을 자리가 없어요"
 
 msgid "No orders right now: the boat will bring new ones soon."
 msgstr "지금은 주문이 없어요. 곧 배가 새 주문을 가져와요."

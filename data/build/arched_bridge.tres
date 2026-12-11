@@ -16,4 +16,6 @@ walkable = true
 bridge = true
 atmosphere = 4
 icon = "bridge"
+sits_on = PackedStringArray("ground")
+surfaces = {"deck": 4, "rail": 6}
 tags = PackedStringArray("water")

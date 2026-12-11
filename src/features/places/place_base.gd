@@ -549,6 +549,11 @@ func atmosphere() -> int:
 				total += piece.atmosphere_value()
 	if game != null and place_id == &"market":  # (the broom and lantern spirits' work: D90)
 		total += game.staff_bonus("atmosphere") + Attraction.set_bonus(game)  # (and complete decoration sets: D91)
+		if lighting != null and lighting.current != null and lighting.current.lantern_glow > 0.3:
+			for p: Variant in game.market_pieces:  # (polish-01 item 39: a lantern on a deck, rail, rim or water: light on water at night)
+				if String((p as Dictionary).get("surface", "")) in ["deck", "rail", "rim", "water"] \
+						and (String(p.id).contains("lantern") or String(p.id).contains("andon") or String(p.id).contains("toro")):
+					total += 1
 	return total
 
 
