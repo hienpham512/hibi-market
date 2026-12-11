@@ -107,5 +107,11 @@ See `seasons.md`. Summary: one shared farm, a permanent main market and a season
 - Decoration raises **atmosphere (雰囲気)**, which draws more customers and better spirits.
 - Markets can be shared through the market tour; layouts are saved as data (item, position, rotation).
 
+## Places and long goals (polish-03, D352–D360)
+- Four places on a World Map (Map button, M): the Farm with its farmhouse (rooms open as it grows), the Market (three
+  times its first land, rented or bought plot by plot), the Woods and the Mountain (floor by floor, cozy: animals
+  calmed, driven off or caught and let go, never fought); the Island later.
+- The collection book has a section for every kind of thing to collect; the endgame is proposed in docs/endgame.md.
+
 ## Out of scope
 - Combat, avatar movement, character creation, real-money purchases, gacha.

@@ -36,6 +36,13 @@ Out: trading, seasons, market tour, Steam, festivals.
 - Photo mode.
 - Steam page, trailer capture, wishlist campaign.
 
+### Polish-03 (11 Dec 2026, D342–D360)
+Done on `feature/d247-overnight`: build mode shared by every place, stores, tools with uses, farm content (plants,
+pens, factories, craft table, staff roles), skills, Hibi-style plots, the farmhouse ×2 with rooms, the market ×3 with
+its performance kept, the land office building, book sections, the World Map and the Mountain's first floor.
+Waiting on the owner: the readings (docs/progress/2026-12-11-polish-03.md) and the endgame's first step
+(docs/endgame.md). Mountain floors 2–5 and the Island stay future work (rule 9).
+
 ## Milestone 4 — Online
 - Steam login, storehouse, market board trading, market tour, likes and gifts.
 
