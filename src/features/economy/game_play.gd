@@ -1734,7 +1734,7 @@ func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
 	w.title = tr(String(FARM_NAMES[id]))
 	w.tab_width = 116.0
 	w.tabs.append([String(FARM_ICONS[id]), tr("Animals"), func(win: CatalogWindow) -> void: _fill_pen(win, p, id)])
-	w.tabs.append(["star", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_pen_upgrade(win, id)])
+	w.tabs.append(["star", tr("Grow"), func(win: CatalogWindow) -> void: _fill_pen_upgrade(win, id)])  # (polish-01 item 31: Hibi Town's)
 	open_window(w)
 
 
@@ -1861,19 +1861,62 @@ func _pond_choice() -> Control:
 	return row
 
 
+## Polish-01 item 31 (the owner: "the pen window shows Buy more animals and Upgrade, exactly like Hibi Town's"):
+## Hibi Town's Grow tab. A row to buy one more (its picture, how many of how many, "each one costs more", the price,
+## Buy or Full), the room in words, then a row to expand (to how many, the price, Expand or the level it needs) or
+## "fully expanded". Both buy through the shared confirmation (D280).
 func _fill_pen_upgrade(w: CatalogWindow, id: String) -> void:
 	var spec: Dictionary = MarketRules.ANIMALS[id]
+	var list: Array = MarketRules.pen(game, id)
+	var cap: int = MarketRules.pen_capacity(game, id)
+	var price: int = MarketRules.next_animal_price(game, id)
+	var full: bool = list.size() >= cap
+	w.row(_pen_row(String(FARM_ICONS[id]), tr(String(ANIMAL_NAMES[id])),
+		tr("You have %d of %d · each one costs more") % [list.size(), cap], price, tr("Full") if full else tr("Buy"),
+		not full and game.coins >= price, func() -> void: _buy_animal(id)))
+	w.note(tr("%d of %d places used · %d free") % [list.size(), cap, maxi(cap - list.size(), 0)]
+		+ ("\n" + tr("Full: expand the building for more room.") if full else ""))
 	var step: int = int(game.pen_size.get(id, 0))
 	var caps: Array = spec.caps
-	w.row(Icons.amount(String(FARM_ICONS[id]), tr("Room for %d") % int(caps[step]), 26.0, UiPanel.TEXT))
 	if step >= (spec.expand as Array).size():
-		w.note(tr("Top level"))
+		w.row(_pen_row("star", tr("Max level"), tr("Fully expanded: it can't get any bigger."), -1, "", false, Callable()))
 		return
 	var e: Array = spec.expand[step]
 	var open_now: bool = game.level >= int(e[1])
-	w.card("star", tr(String(BIGGER[id])) + " → %d" % int(caps[step + 1]),
-		(Money.t("%d銭") % int(e[0])) if open_now else (tr("Level %d") % int(e[1])),
-		open_now and game.coins >= int(e[0]), func() -> void: _expand_pen(id))
+	w.row(_pen_row("star", tr("Expand to %d animals") % int(caps[step + 1]), tr("Room for more") if open_now else tr("Needs level %d") % int(e[1]),
+		int(e[0]), tr("Expand") if open_now else tr("Level %d") % int(e[1]), open_now and game.coins >= int(e[0]),
+		func() -> void: _expand_pen(id)))
+
+
+## One Grow row: picture, title and line, the price, a button.
+func _pen_row(icon: String, title: String, line: String, price: int, button: String, enabled: bool, action: Callable) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	var pic := TextureRect.new()
+	pic.texture = Icons.best(icon)
+	pic.custom_minimum_size = Vector2(56, 56)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if Icons.is_line(icon):
+		pic.material = Icons.glow_material(&"default")
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(_plain(title, 13))
+	col.add_child(_plain(line, 10, Color(UiPanel.TEXT, 0.7)))
+	row.add_child(col)
+	if price >= 0:
+		row.add_child(_plain(Money.t("%d銭") % price, 13, Color("ffd27a")))
+	if not button.is_empty():
+		var b: Button = UiStyle.button(button, 11)
+		UiStyle.kind(b, &"buy")
+		b.custom_minimum_size = Vector2(76, 0)
+		b.disabled = not enabled
+		if action.is_valid():
+			b.pressed.connect(action)
+		row.add_child(b)
+	return row
 
 
 func _feed_animal(p: PlaceBase, id: String, index: int) -> void:
@@ -5984,6 +6027,16 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"pen":
+			places.switch_to(&"farm")
+			game.farm_built["chicken_coop"] = true
+			game.coins = 2000
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				var fp := places.places.get(&"farm") as PlaceBase
+				for slot: BuildingSlot in fp.layout.buildings:
+					if slot.id == &"chicken_coop":
+						open_pen(fp, slot)
+						_window.show_tab(1))
 		"staff":
 			places.switch_to(&"market")
 			var sid: String = String(game.staff_types.keys()[0])

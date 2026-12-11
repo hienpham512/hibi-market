@@ -4023,3 +4023,10 @@ validated request, confirmed by the shared card): for coins (6 a minute left, at
 moves up by the time saved. Where: the growing crop's bubble and the eating animal's bubble (both prices), the
 workshop's working job (coins). Test: price, paid, ripe now, nothing left to rush, a job rushed with kokorozuke and
 the next one starting at once. First-guess prices (economy.md).
+
+## D286 — Polish-01 item 31: the animal pen's window, as Hibi Town's (11 Dec 2026)
+Read from Hibi Town's `RanchWindow` (`_show_grow`): the pen window's tabs are Animals (each animal's state and time,
+Feed all, Collect all) and Grow (was Upgrade): a row to buy one more (its picture, "You have N of M · each one costs
+more", the price, Buy or Full), the room in words ("N of M places used · K free", and what to do when full), then a
+row to expand ("Expand to N animals", "Room for more" or "Needs level N", the price, Expand or the level) or "Max
+level · fully expanded". Buying and expanding go through the shared confirmation (D280).

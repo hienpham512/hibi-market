@@ -36,6 +36,9 @@ msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기
 msgid "%d of %d pasted"
 msgstr "%d / %d개 붙여넣음"
 
+msgid "%d of %d places used · %d free"
+msgstr "%d/%d 자리 사용 중 · %d 자리 남음"
+
 msgid "%d packets"
 msgstr "%d봉지"
 
@@ -1248,8 +1251,14 @@ msgstr "키우기, 만들기, 팔기, 주문… 무엇을 하든 경험치를 �
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "수확하고 만든 것은 모두 여기 보관돼요. 한도는 없어요."
 
+msgid "Expand"
+msgstr "넓히기"
+
 msgid "Expand the farm: %s"
 msgstr "농장 넓히기: %s"
+
+msgid "Expand to %d animals"
+msgstr "%d마리까지 넓히기"
 
 msgid "Fair"
 msgstr "장터"
@@ -1467,6 +1476,12 @@ msgstr "보름달"
 msgid "Full moon only"
 msgstr "보름달에만"
 
+msgid "Full: expand the building for more room."
+msgstr "꽉 찼어요: 건물을 넓히면 더 들어가요."
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "최대로 넓혔어요. 더 커질 수 없어요."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "최대 업그레이드: 가장 긴 대기열과 가장 빠른 작업이에요."
 
@@ -1607,6 +1622,9 @@ msgstr "솜씨 좋은"
 
 msgid "Grilled ayu"
 msgstr "은어 소금구이"
+
+msgid "Grow"
+msgstr "늘리기"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "농장에서 키우고 물건을 만들어 언제든 가게를 채우세요. 시장은 문을 닫지 않아요. 이제 당신의 시장이에요!"
@@ -2277,6 +2295,9 @@ msgstr "송이버섯"
 msgid "Max"
 msgstr "최대"
 
+msgid "Max level"
+msgstr "최대 레벨"
+
 msgid "Medium"
 msgstr "보통"
 
@@ -2444,6 +2465,9 @@ msgstr "자연"
 
 msgid "Need %d more %s"
 msgstr "%d개 더 필요해요: %s"
+
+msgid "Needs level %d"
+msgstr "레벨 %d 필요"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "해변 필요; 폭풍이나 비 오는 계절"
@@ -3168,11 +3192,11 @@ msgstr "길가 사당"
 msgid "Rocks"
 msgstr "바위"
 
-msgid "Room for %d"
-msgstr "%d마리까지"
-
 msgid "Room for %d now"
 msgstr "이제 %d마리까지 들어가요"
+
+msgid "Room for more"
+msgstr "더 들일 수 있어요"
 
 msgid "Rope"
 msgstr "밧줄"
@@ -4388,6 +4412,9 @@ msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚�
 
 msgid "You have %d"
 msgstr "보유: %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "%d/%d마리 · 한 마리마다 더 비싸요"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."

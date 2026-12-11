@@ -36,6 +36,9 @@ msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客�
 msgid "%d of %d pasted"
 msgstr "%d / %d 個を貼り付けました"
 
+msgid "%d of %d places used · %d free"
+msgstr "%d/%d か所使用中・空き%d"
+
 msgid "%d packets"
 msgstr "%d袋"
 
@@ -1248,8 +1251,14 @@ msgstr "育てる、作る、売る、注文…何をしても経験値がもら
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "収穫した物や作った物はここにしまわれます。容量に限りはありません。"
 
+msgid "Expand"
+msgstr "広げる"
+
 msgid "Expand the farm: %s"
 msgstr "農場を広げる：%s"
+
+msgid "Expand to %d animals"
+msgstr "%d匹まで広げる"
 
 msgid "Fair"
 msgstr "市"
@@ -1467,6 +1476,12 @@ msgstr "満月"
 msgid "Full moon only"
 msgstr "満月の夜だけ"
 
+msgid "Full: expand the building for more room."
+msgstr "満員：建物を広げると入れられます。"
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "最大まで広げました。これ以上大きくなりません。"
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "最大まで強化済み：いちばん長い列といちばん速い仕事です。"
 
@@ -1607,6 +1622,9 @@ msgstr "緑の手の"
 
 msgid "Grilled ayu"
 msgstr "鮎の塩焼き"
+
+msgid "Grow"
+msgstr "増やす"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "畑で育てて品物を作り、いつでも店に並べましょう。市は閉まりません。ここはもうあなたの市です！"
@@ -2277,6 +2295,9 @@ msgstr "松茸"
 msgid "Max"
 msgstr "最大"
 
+msgid "Max level"
+msgstr "最大レベル"
+
 msgid "Medium"
 msgstr "中"
 
@@ -2444,6 +2465,9 @@ msgstr "自然"
 
 msgid "Need %d more %s"
 msgstr "あと%d個の%sが必要"
+
+msgid "Needs level %d"
+msgstr "レベル%dが必要"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "浜辺が必要。嵐や雨の季節"
@@ -3168,11 +3192,11 @@ msgstr "道端の祠"
 msgid "Rocks"
 msgstr "岩"
 
-msgid "Room for %d"
-msgstr "%d匹まで"
-
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"
+
+msgid "Room for more"
+msgstr "もっと入れられます"
 
 msgid "Rope"
 msgstr "縄"
@@ -4388,6 +4412,9 @@ msgstr "義はただの普通の男の子だと言いますが、その普通の
 
 msgid "You have %d"
 msgstr "持っている数: %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "%d/%d匹・1匹ごとに値上がり"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"

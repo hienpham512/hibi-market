@@ -36,6 +36,9 @@ msgstr "Ещё %d опыта до уровня %d: собирайте урожа
 msgid "%d of %d pasted"
 msgstr "Вставлено %d из %d"
 
+msgid "%d of %d places used · %d free"
+msgstr "Занято мест: %d из %d · свободно %d"
+
 msgid "%d packets"
 msgstr "%d пакетов"
 
@@ -1248,8 +1251,14 @@ msgstr "Всё приносит опыт: выращивание, изготов
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Всё, что вы собираете и делаете, хранится здесь. Места без ограничений."
 
+msgid "Expand"
+msgstr "Расширить"
+
 msgid "Expand the farm: %s"
 msgstr "Расширить ферму: %s"
+
+msgid "Expand to %d animals"
+msgstr "Расширить до %d животных"
 
 msgid "Fair"
 msgstr "Ярмарка"
@@ -1467,6 +1476,12 @@ msgstr "Полнолуние"
 msgid "Full moon only"
 msgstr "Только в полнолуние"
 
+msgid "Full: expand the building for more room."
+msgstr "Мест нет: расширьте постройку."
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "Расширено полностью: больше некуда."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Полностью улучшено: самая длинная очередь и самая быстрая работа."
 
@@ -1607,6 +1622,9 @@ msgstr "с зелёными руками"
 
 msgid "Grilled ayu"
 msgstr "Жареный аю"
+
+msgid "Grow"
+msgstr "Расти"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "Выращивайте и делайте товары на ферме и заполняйте прилавки когда угодно: рынок никогда не закрывается. Теперь он ваш!"
@@ -2277,6 +2295,9 @@ msgstr "Мацутакэ"
 msgid "Max"
 msgstr "Макс."
 
+msgid "Max level"
+msgstr "Максимальный уровень"
+
 msgid "Medium"
 msgstr "Среднее"
 
@@ -2444,6 +2465,9 @@ msgstr "Природа"
 
 msgid "Need %d more %s"
 msgstr "Нужно ещё %d: %s"
+
+msgid "Needs level %d"
+msgstr "Нужен уровень %d"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Нужен пляж; бурные или дождливые сезоны"
@@ -3168,11 +3192,11 @@ msgstr "Придорожное святилище"
 msgid "Rocks"
 msgstr "Камни"
 
-msgid "Room for %d"
-msgstr "Места на %d"
-
 msgid "Room for %d now"
 msgstr "Теперь места на %d"
+
+msgid "Room for more"
+msgstr "Место для новых"
 
 msgid "Rope"
 msgstr "Верёвка"
@@ -4388,6 +4412,9 @@ msgstr "Ёси говорит, что он обычный мальчик, но �
 
 msgid "You have %d"
 msgstr "У вас %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "У вас %d из %d · каждое дороже"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."

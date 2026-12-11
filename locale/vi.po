@@ -36,6 +36,9 @@ msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, ph�
 msgid "%d of %d pasted"
 msgstr "Đã dán %d / %d"
 
+msgid "%d of %d places used · %d free"
+msgstr "Đã dùng %d/%d chỗ · còn trống %d"
+
 msgid "%d packets"
 msgstr "%d gói"
 
@@ -1248,8 +1251,14 @@ msgstr "Mọi việc bạn làm đều cho kinh nghiệm: trồng, làm, bán, �
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Mọi thứ bạn thu hoạch và làm ra đều nằm ở đây. Không có giới hạn."
 
+msgid "Expand"
+msgstr "Mở rộng"
+
 msgid "Expand the farm: %s"
 msgstr "Mở rộng trang trại: %s"
+
+msgid "Expand to %d animals"
+msgstr "Mở rộng lên %d con"
 
 msgid "Fair"
 msgstr "Hội chợ"
@@ -1467,6 +1476,12 @@ msgstr "Trăng tròn"
 msgid "Full moon only"
 msgstr "Chỉ vào đêm trăng tròn"
 
+msgid "Full: expand the building for more room."
+msgstr "Đầy rồi: mở rộng chuồng để có thêm chỗ."
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "Đã mở rộng tối đa: không thể lớn hơn nữa."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Đã nâng cấp tối đa: hàng chờ dài nhất và làm nhanh nhất."
 
@@ -1607,6 +1622,9 @@ msgstr "khéo trồng"
 
 msgid "Grilled ayu"
 msgstr "Cá ayu nướng"
+
+msgid "Grow"
+msgstr "Phát triển"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "Trồng trọt và làm hàng ở nông trại, bày hàng lên sạp bất cứ lúc nào: chợ không bao giờ đóng cửa. Giờ chợ là của bạn!"
@@ -2277,6 +2295,9 @@ msgstr "Nấm matsutake"
 msgid "Max"
 msgstr "Tối đa"
 
+msgid "Max level"
+msgstr "Cấp tối đa"
+
 msgid "Medium"
 msgstr "Trung bình"
 
@@ -2444,6 +2465,9 @@ msgstr "Thiên nhiên"
 
 msgid "Need %d more %s"
 msgstr "Cần thêm %d %s"
+
+msgid "Needs level %d"
+msgstr "Cần cấp %d"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Cần bãi biển; mùa bão hoặc mưa"
@@ -3168,11 +3192,11 @@ msgstr "Miếu ven đường"
 msgid "Rocks"
 msgstr "Đá"
 
-msgid "Room for %d"
-msgstr "Chứa được %d con"
-
 msgid "Room for %d now"
 msgstr "Giờ có chỗ cho %d con"
+
+msgid "Room for more"
+msgstr "Có chỗ cho thêm"
 
 msgid "Rope"
 msgstr "Dây thừng"
@@ -4388,6 +4412,9 @@ msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép
 
 msgid "You have %d"
 msgstr "Bạn có %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "Bạn có %d/%d · mỗi con đắt hơn"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."

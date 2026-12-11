@@ -36,6 +36,9 @@ msgstr "Encore %d d'expérience pour le niveau %d : récoltez, fabriquez, servez
 msgid "%d of %d pasted"
 msgstr "%d sur %d collés"
 
+msgid "%d of %d places used · %d free"
+msgstr "%d places sur %d occupées · %d libres"
+
 msgid "%d packets"
 msgstr "%d sachets"
 
@@ -1248,8 +1251,14 @@ msgstr "Tout ce que vous faites rapporte de l'expérience : cultiver, fabriquer,
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Tout ce que vous récoltez et fabriquez attend ici. Il n'a pas de limite."
 
+msgid "Expand"
+msgstr "Agrandir"
+
 msgid "Expand the farm: %s"
 msgstr "Agrandir la ferme : %s"
+
+msgid "Expand to %d animals"
+msgstr "Agrandir à %d animaux"
 
 msgid "Fair"
 msgstr "Foire"
@@ -1467,6 +1476,12 @@ msgstr "Pleine lune"
 msgid "Full moon only"
 msgstr "Seulement à la pleine lune"
 
+msgid "Full: expand the building for more room."
+msgstr "Plein : agrandissez le bâtiment pour plus de place."
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "Entièrement agrandi : il ne peut pas grandir plus."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Entièrement amélioré : la plus longue file et le travail le plus rapide."
 
@@ -1607,6 +1622,9 @@ msgstr "aux mains vertes"
 
 msgid "Grilled ayu"
 msgstr "Ayu grillé"
+
+msgid "Grow"
+msgstr "Agrandir"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "Cultivez et fabriquez à la ferme, et remplissez vos étals quand vous voulez : le marché ne ferme jamais. Il est à vous !"
@@ -2277,6 +2295,9 @@ msgstr "Matsutake"
 msgid "Max"
 msgstr "Max"
 
+msgid "Max level"
+msgstr "Niveau max"
+
 msgid "Medium"
 msgstr "Moyen"
 
@@ -2444,6 +2465,9 @@ msgstr "Nature"
 
 msgid "Need %d more %s"
 msgstr "Encore %d %s nécessaires"
+
+msgid "Needs level %d"
+msgstr "Niveau %d requis"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Il faut la plage ; saisons d'orages ou de pluie"
@@ -3168,11 +3192,11 @@ msgstr "Petit sanctuaire"
 msgid "Rocks"
 msgstr "Rochers"
 
-msgid "Room for %d"
-msgstr "Place pour %d"
-
 msgid "Room for %d now"
 msgstr "Place pour %d maintenant"
+
+msgid "Room for more"
+msgstr "Plus de place"
 
 msgid "Rope"
 msgstr "Corde"
@@ -4388,6 +4412,9 @@ msgstr "Yoshi dit qu'il n'est qu'un garçon ordinaire, mais ses sandales ordinai
 
 msgid "You have %d"
 msgstr "Vous en avez %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "Vous en avez %d sur %d · chacun coûte plus cher"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Il vous faut le bon outil : on en trouve de temps en temps en cultivant et en vendant."

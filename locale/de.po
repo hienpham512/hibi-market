@@ -36,6 +36,9 @@ msgstr "Noch %d Erfahrung bis Stufe %d: ernten, Waren herstellen, Kunden bediene
 msgid "%d of %d pasted"
 msgstr "%d von %d eingefügt"
 
+msgid "%d of %d places used · %d free"
+msgstr "%d von %d Plätzen belegt · %d frei"
+
 msgid "%d packets"
 msgstr "%d Päckchen"
 
@@ -1248,8 +1251,14 @@ msgstr "Alles, was du tust, bringt Erfahrung: anbauen, herstellen, verkaufen, Au
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "Alles, was du erntest und herstellst, wartet hier. Es hat keine Grenze."
 
+msgid "Expand"
+msgstr "Erweitern"
+
 msgid "Expand the farm: %s"
 msgstr "Den Hof vergrößern: %s"
+
+msgid "Expand to %d animals"
+msgstr "Auf %d Tiere erweitern"
 
 msgid "Fair"
 msgstr "Markt-Fest"
@@ -1467,6 +1476,12 @@ msgstr "Vollmond"
 msgid "Full moon only"
 msgstr "Nur bei Vollmond"
 
+msgid "Full: expand the building for more room."
+msgstr "Voll: Erweitere das Gebäude für mehr Platz."
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "Voll ausgebaut: größer geht es nicht."
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "Voll ausgebaut: die längste Warteschlange und die schnellste Arbeit."
 
@@ -1607,6 +1622,9 @@ msgstr "mit grünem Daumen"
 
 msgid "Grilled ayu"
 msgstr "Gegrillter Ayu"
+
+msgid "Grow"
+msgstr "Ausbauen"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "Baue auf dem Hof an, stelle Waren her und fülle deine Stände, wann du willst: Der Markt schließt nie. Er gehört jetzt dir!"
@@ -2277,6 +2295,9 @@ msgstr "Matsutake"
 msgid "Max"
 msgstr "Max"
 
+msgid "Max level"
+msgstr "Höchste Stufe"
+
 msgid "Medium"
 msgstr "Mittel"
 
@@ -2444,6 +2465,9 @@ msgstr "Natur"
 
 msgid "Need %d more %s"
 msgstr "Noch %d %s nötig"
+
+msgid "Needs level %d"
+msgstr "Braucht Stufe %d"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "Braucht den Strand; stürmische oder regnerische Zeiten"
@@ -3168,11 +3192,11 @@ msgstr "Wegschrein"
 msgid "Rocks"
 msgstr "Felsen"
 
-msgid "Room for %d"
-msgstr "Platz für %d"
-
 msgid "Room for %d now"
 msgstr "Jetzt Platz für %d"
+
+msgid "Room for more"
+msgstr "Platz für mehr"
 
 msgid "Rope"
 msgstr "Seil"
@@ -4388,6 +4412,9 @@ msgstr "Yoshi sagt, er sei nur ein gewöhnlicher Junge, aber seine gewöhnlichen
 
 msgid "You have %d"
 msgstr "Du hast %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "Du hast %d von %d · jedes kostet mehr"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Du brauchst das passende Werkzeug: Es taucht beim Anbauen und Verkaufen ab und zu auf."

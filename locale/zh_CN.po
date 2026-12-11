@@ -36,6 +36,9 @@ msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客�
 msgid "%d of %d pasted"
 msgstr "已粘贴 %d / %d 个"
 
+msgid "%d of %d places used · %d free"
+msgstr "已用 %d/%d 个位置 · 空余 %d"
+
 msgid "%d packets"
 msgstr "%d 包"
 
@@ -1248,8 +1251,14 @@ msgstr "种植、制作、出售、订单，做什么都能获得经验。"
 msgid "Everything you harvest and make waits here. It has no limit."
 msgstr "你收获和制作的东西都存放在这里。没有容量限制。"
 
+msgid "Expand"
+msgstr "扩建"
+
 msgid "Expand the farm: %s"
 msgstr "扩建农场：%s"
+
+msgid "Expand to %d animals"
+msgstr "扩建到 %d 只"
 
 msgid "Fair"
 msgstr "集市"
@@ -1467,6 +1476,12 @@ msgstr "满月"
 msgid "Full moon only"
 msgstr "仅限满月"
 
+msgid "Full: expand the building for more room."
+msgstr "满了：扩建建筑才能放更多。"
+
+msgid "Fully expanded: it can't get any bigger."
+msgstr "已扩建到最大，不能再大了。"
+
 msgid "Fully upgraded: the longest queue and the fastest work."
 msgstr "已升到满级：队列最长，速度最快。"
 
@@ -1607,6 +1622,9 @@ msgstr "妙手的"
 
 msgid "Grilled ayu"
 msgstr "盐烤香鱼"
+
+msgid "Grow"
+msgstr "扩充"
 
 msgid "Grow and make goods on the farm, and fill your stalls whenever you like: the market never closes. It's yours now!"
 msgstr "在农场种植、制作商品，随时给摊位补货：市集从不打烊。从现在起它是你的了！"
@@ -2277,6 +2295,9 @@ msgstr "松茸"
 msgid "Max"
 msgstr "最多"
 
+msgid "Max level"
+msgstr "最高等级"
+
 msgid "Medium"
 msgstr "中"
 
@@ -2444,6 +2465,9 @@ msgstr "自然"
 
 msgid "Need %d more %s"
 msgstr "还需要 %d 个%s"
+
+msgid "Needs level %d"
+msgstr "需要等级 %d"
 
 msgid "Needs the beach; stormy or rainy seasons"
 msgstr "需要海滩；暴风雨或雨季"
@@ -3168,11 +3192,11 @@ msgstr "路边小祠"
 msgid "Rocks"
 msgstr "岩石"
 
-msgid "Room for %d"
-msgstr "可容纳%d只"
-
 msgid "Room for %d now"
 msgstr "现在可容纳 %d 只"
+
+msgid "Room for more"
+msgstr "可以放更多"
 
 msgid "Rope"
 msgstr "绳子"
@@ -4388,6 +4412,9 @@ msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是�
 
 msgid "You have %d"
 msgstr "已有 %d"
+
+msgid "You have %d of %d · each one costs more"
+msgstr "已有 %d/%d · 每只更贵"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
