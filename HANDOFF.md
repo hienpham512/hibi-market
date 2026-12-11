@@ -1,5 +1,23 @@
 # HANDOFF — start here
 
+**Start here — 11 Dec, late night (polish-03 done: D342–D360).** Same branch `feature/d247-overnight`; nothing pushed
+or merged: waiting for the owner's yes. All 40 items of `docs/requests/polish-03.md` are built in its priority order;
+per item how to test, the FPS before/after of the ×3 market and the readings to confirm:
+`docs/progress/2026-12-11-polish-03.md`. New places and windows: the bigger farmhouse with rooms to open (D352), the
+land office building and its painted map (D355), the market ×3 (D356), the book's new sections (D357), the World Map
+(Map button, M) (D358) and the Mountain's first floor (D359). Proposal for the owner: `docs/endgame.md` (D360).
+Tests 361 pass (+ the known placeholder-budget failure); smoke clean (median 9.5 ms).
+**The shot/smoke tools wrote the real save before D344** (fixed): the owner's save may hold test state from 10–11 Dec.
+
+**NEXT**
+1. The owner reviews (pictures in docs/screenshots/polish03/: i3_house*, j3_land_office, j3_office_building,
+   j3_gate_far, j3_market_*, k3_book_*, l3_world_map, l3_map_card, l3_mountain*) and answers the readings in the
+   progress file; says yes to merge, or what to change.
+2. The owner picks the endgame's first step (docs/endgame.md, section 5).
+3. Dress the market's new land (it is open meadow), give the Mountain a more alpine look and a fuller serow, then
+   floor 2 when the owner says (docs/mountain.md).
+4. Tune first-guess numbers after a playtest (house steps, new plot prices, mountain finds' regrowth).
+
 **Start here — 11 Dec, night (polish-02 done: D304–D341).** Same branch `feature/d247-overnight`; nothing pushed or
 merged: waiting for the owner's yes. All 48 items of `docs/requests/polish-02.md` are built in its priority order;
 per item how to test, readings to confirm and what is still simple: `docs/progress/2026-12-11-polish-02.md`. Mid-way
