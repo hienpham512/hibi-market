@@ -192,3 +192,15 @@ mill 300 (level 4), smokehouse 800 (9), chicken coop 180 (2), cow barn 450 (4), 
 | 3 → 4 | storeroom | 10,000 | 10 |
 
 Furniture 40–300 coins (`HouseRules.FURNITURE`); the new pieces 70–220. Each step gives 30 XP.
+
+## The market's new land (polish-03 #25, D356)
+
+| Plot | Size (m) | Coins | Deeds | Town level | Rent a day |
+| --- | --- | --- | --- | --- | --- |
+| West fields | 62 × 46 | 1,400 | 4 | 7 | LandRent.daily |
+| West wood | 62 × 52 | 1,600 | 5 | 9 | ″ |
+| South-west shore | 60 × 34 | 1,800 | 5 | 10 | ″ |
+| North ridge | 96 × 40 | 2,200 | 6 | 11 | ″ |
+| North-east terraces | 90 × 50 | 2,600 | 6 | 12 | ″ |
+| East terraces | 52 × 46 | 3,000 | 7 | 13 | ″ |
+| East meadows | 52 × 44 | 3,400 | 7 | 14 | ″ |

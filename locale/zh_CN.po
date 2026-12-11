@@ -117,9 +117,6 @@ msgstr "%s 现在在这里钓鱼：他的渔获每天都出售。"
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
 
-msgid "%s has come to the market"
-msgstr "%s来到了集市"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%s 在 %s 已经没有可摆的了：仓库里这类货卖完了。"
 
@@ -1539,6 +1536,12 @@ msgstr "今日收入"
 msgid "East hill"
 msgstr "东丘"
 
+msgid "East meadows"
+msgstr "东边草地"
+
+msgid "East terraces"
+msgstr "东边梯田"
+
 msgid "East town"
 msgstr "东町"
 
@@ -1886,6 +1889,9 @@ msgstr "屏风"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
+
+msgid "For rent"
+msgstr "可租用"
 
 msgid "For the %s."
 msgstr "用于%s。"
@@ -3306,6 +3312,12 @@ msgstr "海苔饭团"
 msgid "Norimaki"
 msgstr "紫菜卷"
 
+msgid "North ridge"
+msgstr "北岭"
+
+msgid "North-east terraces"
+msgstr "东北梯田"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "钱不够买购物车里的东西。"
 
@@ -3366,8 +3378,8 @@ msgstr "还没有完成的"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "暂无新消息。小费、稀有顾客与发现、摊位缺货和船只都会在这里提醒；一个游戏日后自动清除。"
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "没有新消息。小费、稀有发现、缺货的摊位和船只会在这里通知；游戏中过一天后自动清除。"
 
 msgid "Nothing put out"
 msgstr "还没摆东西"
@@ -3515,6 +3527,9 @@ msgstr "开放于"
 
 msgid "Opens at %d hearts"
 msgstr "%d颗爱心解锁"
+
+msgid "Opens later"
+msgstr "稍后开放"
 
 msgid "Orchard"
 msgstr "果园"
@@ -3866,9 +3881,6 @@ msgstr "牧场主"
 
 msgid "Rare"
 msgstr "稀有"
-
-msgid "Rare customers"
-msgstr "稀有客人"
 
 msgid "Rare finds"
 msgstr "稀有发现"
@@ -4385,6 +4397,9 @@ msgstr "飒太在芦苇丛里找到一个旧鱼饵。铁老爹在手里翻来覆
 
 msgid "Sounds"
 msgstr "音效"
+
+msgid "South-west shore"
+msgstr "西南海岸"
 
 msgid "Soy sauce"
 msgstr "酱油"
@@ -5343,6 +5358,12 @@ msgstr "迎来你的前2位居民"
 msgid "Well-loved"
 msgstr "深受喜爱的"
 
+msgid "West fields"
+msgstr "西边田野"
+
+msgid "West wood"
+msgstr "西边树林"
+
 msgid "What customers need"
 msgstr "顾客需要什么"
 
@@ -5553,6 +5574,9 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子会给她喜欢的店带来福气。她已经偷看你的店三个晚上了。"
 
+msgid "a day"
+msgstr "每天"
+
 msgid "a food stall"
 msgstr "小吃摊"
 
@@ -5606,9 +5630,6 @@ msgstr "%s后起航"
 
 msgid "make it at the feed mill."
 msgstr "去饲料磨坊制作吧。"
-
-msgid "rent %s a day"
-msgstr "租金每天 %s"
 
 msgid "seeds"
 msgstr "种子"

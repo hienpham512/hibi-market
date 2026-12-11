@@ -7,7 +7,11 @@ extends Node3D
 
 const MODEL: String = "res://assets/models/world/tatefuda_rent_a.glb"
 const NAMES: Dictionary = {"east_town": "East town", "lakeside_north": "Lakeside, north", "far_bank": "The far bank",
-	"east_hill": "East hill", "temple_hill": "Temple hill", "port": "The port"}
+	"east_hill": "East hill", "temple_hill": "Temple hill", "port": "The port",
+	"west_fields": "West fields", "west_wood": "West wood", "southwest_shore": "South-west shore", "north_ridge": "North ridge",
+	"northeast_terraces": "North-east terraces", "east_terraces": "East terraces", "east_meadows": "East meadows"}  # (polish-03 #25)
+const _WORDS_P3: Array = ["West fields", "West wood", "South-west shore", "North ridge", "North-east terraces", "East terraces",  # i18n
+	"East meadows"]  # i18n
 const _WORDS: Array = ["East town", "Lakeside, north", "The far bank", "East hill", "Temple hill", "The port",  # i18n
 	"Land for rent"]  # i18n
 const REACH: float = 1.6

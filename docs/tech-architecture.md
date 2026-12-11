@@ -78,6 +78,20 @@
 - MultiMesh for crops and grass; instancing for repeated props.
 - Limit dynamic lights (`lighting.md`) and particles (`vfx.md`); stop everything off screen.
 
+## Market size and performance (polish-03 #25, D356)
+
+- `MarketGrid.MIN` (−20, −20) and `SIZE` (116, 92): cells run from MIN; loop with `MarketGrid.all_cells()` or add MIN,
+  never 0..SIZE. Kinds are stored from MIN; the path map's `path_rect` starts at ORIGIN + MIN × CELL.
+- `MultiMeshChunks.split`: the market's grass, flowers, reeds and stones in 40 m tiles (frustum-culled each), none
+  drawn past 150 m. `MarketWorld` hides grass under pieces across the tiles (`MultiMeshChunks.tiles`).
+- `NpcBudget`: every 0.3 s, market characters off screen or past 140 m are hidden (a far visibility range, never
+  `visible` or render layers: changing layers crashed the renderer, an engine bug) and their animation stops; at most 36
+  drawn on screen.
+- Small placed pieces stop drawing past 110 m, middling ones past 170 m (`MarketWorld._set_draw_range`); buildings and
+  bridges always. Rivers skip by their bounding box in `WorldTerrain.height` (start-up over 2× the cells).
+- FPS probe: `tools/smoke/market_fps.gd` (pass `-- --keep-speed`, or the game's 60 fps cap hides the headroom). Measure
+  before and after alternately: the Mac warms up over runs and drifts by 3–4 ms.
+
 ## Workflow rules
 - Never import, export or run headless tests in the main folder while the Godot editor is open; use a synced copy.
 - Keep the test suite fast and split it into parts; fix flaky tests early.

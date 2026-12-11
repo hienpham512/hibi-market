@@ -1825,7 +1825,9 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	map.selected = _office_pick
 	map.photo = _office_photo
 	map.photo_rect = LandMap.area()
-	map.custom_minimum_size = Vector2(380, 440)
+	map.custom_minimum_size = LandMap.size_for(370.0)  # (polish-03 #27: framed, its legend under it, no empty bands)
+	map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	for id: String in MarketGrid.PLOTS:
 		map.names[id] = tr("Your town") if id == "west_town" else tr(String(LandSigns.NAMES.get(id, id)))
 	map.picked.connect(func(id: String) -> void:
@@ -6314,11 +6316,10 @@ func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) 
 		("portrait:" + String(profile.character.id)) if profile != null and profile.character != null else "")  # (#22: their face)
 
 
-## A Rare (or rarer) customer has come to the market (D251): told, and a tap flies the camera to them.
-func rare_arrived(profile: CustomerProfile, c: Node3D) -> void:
-	var tier_name: String = tr(profile.tier.display_name)
-	notify("rare_customer", tr("%s has come to the market") % tr(profile.character.display_name) + (" (%s)" % tier_name if not tier_name.is_empty() else ""),
-		func() -> void: _look_at(c), "", "portrait:" + String(profile.character.id))  # (polish-02 #22: their face)
+## A Rare (or rarer) customer has come to the market (D251). Polish-03 #28 (D353, the owner: "remove the 'rare customer
+## arrived' notification"): no notification; the player finds them in the crowd (their sparkle, the Customer Book).
+func rare_arrived(_profile: CustomerProfile, _c: Node3D) -> void:
+	pass
 
 
 ## Someone has moved into a home (D251, D255): a notification and their welcome card.
@@ -6421,7 +6422,7 @@ func _notifications_tab(w: CatalogWindow) -> void:
 	head.add_child(delete_all)
 	w.row(head)
 	if notes.list.is_empty():
-		w.note(tr("Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."))
+		w.note(tr("Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."))
 		return
 	for n: Dictionary in notes.list:
 		w.row(_note_row(n))
@@ -6429,7 +6430,7 @@ func _notifications_tab(w: CatalogWindow) -> void:
 
 ## Polish-02 #22: a note's picture: the person's face when it is about someone ("portrait:<id>"), else its kind's
 ## filled picture in the new art (never a line icon).
-const NOTE_PICTURES: Dictionary = {"tip": "kokorozuke", "rare_customer": "star", "order_expiring": "clock", "ship": "orders",
+const NOTE_PICTURES: Dictionary = {"tip": "kokorozuke", "order_expiring": "clock", "ship": "orders",
 	"out_of_stock": "shop", "rare_find": "seed_bag", "lost_item": "lost_pouch", "achievement": "star", "resident": "home",
 	"story": "goals"}
 
@@ -6531,7 +6532,6 @@ func overnight_shot(name: String) -> void:
 		"notifications":
 			places.switch_to(&"market")
 			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, Money.t(tr("%d心付 today")), "portrait:c01_hana")
-			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "portrait:y01_kitsune_lady")
 			notify("out_of_stock", tr("%s is out of stock") % tr("Sweets stall"), null)
 			hud.set_unread(notes.unread())
 			game.guides_seen.append("notifications")
@@ -6601,6 +6601,31 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
 				open_npc_card("c01_hana", true))
+		"j3_market_far", "j3_market_west", "j3_market_north":  # (polish-03 #25: the market ×3, its new land)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.set_hour(11.0)
+				m.camera.target_position = {"j3_market_far": Vector3(12, 0, -48), "j3_market_west": Vector3(-74, 0, -40),
+					"j3_market_north": Vector3(10, 0, -112)}[name]
+				m.camera.target_zoom = 1.0 if name == "j3_market_far" else 0.6)
+		"j3_land_office":  # (polish-03 #27: the redesigned map, plots for rent at level 6)
+			places.switch_to(&"market")
+			game.level = 6
+			game.guides_seen.append("land_office")
+			_office_pick = "east_town"
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_land_office(places.places[&"market"]))
+		"j3_office_building":  # (polish-03 #27: the land office, a real building by the main street)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.set_hour(10.0)
+				for uid: Variant in m.world.grid.pieces:
+					if (m.world.grid.pieces[uid].data as BuildPieceData).id == &"land_office":
+						m.camera.target_position = (m.world.nodes[uid] as Node3D).global_position
+						m.camera.target_zoom = 0.12
+						m.camera.turn(-1)
+						print("SHOT office at ", (m.world.nodes[uid] as Node3D).global_position))
 		"land_office":
 			places.switch_to(&"market")
 			game.guides_seen.append("land_office")
@@ -6652,6 +6677,17 @@ func overnight_shot(name: String) -> void:
 			bm.camera.target_position = bm.harbour.moorings[0].lerp(bm.harbour.moorings[1], 0.5)
 			bm.camera.target_zoom = 0.35
 			bm.set_hour(10.0)
+		"j3_gate", "j3_gate_far":  # (polish-03 #26: the way in by the gate and the bridge, at night)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.set_hour(20.5)
+				for uid: Variant in m.world.grid.pieces:
+					if (m.world.grid.pieces[uid].data as BuildPieceData).id == &"ruin_gate":
+						var at: Vector3 = (m.world.nodes[uid] as Node3D).global_position
+						m.camera.target_position = at + (Vector3(-6, 0, 2) if name == "j3_gate" else Vector3(-12, 0, -4))
+						m.camera.target_zoom = 0.18 if name == "j3_gate" else 0.4
+						print("SHOT gate at ", at))
 		"i3_house", "i3_house_dark", "i3_house_new":  # (polish-03 #29: the bigger house, its rooms, the lights)
 			places.switch_to(&"farm")
 			game.level = 12
@@ -8202,7 +8238,7 @@ func _berth(market: MarketBase, ship: String) -> Vector3:
 	var best_d: float = INF
 	for y: int in MarketGrid.SIZE.y:
 		for x: int in MarketGrid.SIZE.x:
-			var cell := Vector2i(x, y)
+			var cell := Vector2i(x, y) + MarketGrid.MIN
 			if grid.kind(cell) != "deep":
 				continue
 			var c: Vector2 = grid.center(cell)

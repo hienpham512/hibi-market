@@ -25,7 +25,7 @@ func build() -> void:
 	var spots: Array[Vector2] = []
 	for y: int in MarketGrid.SIZE.y:
 		for x: int in MarketGrid.SIZE.x:
-			var cell := Vector2i(x, y)
+			var cell := Vector2i(x, y) + MarketGrid.MIN
 			if grid.kind(cell) != "land" or grid.taken(cell):
 				continue
 			var c: Vector2 = grid.center(cell)

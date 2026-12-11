@@ -30,6 +30,8 @@ func _init() -> void:
 
 
 var lake_lamps: LakeLamps
+var gate_lamps: GateLamps
+var npc_budget: NpcBudget
 
 
 func _ready() -> void:
@@ -104,12 +106,28 @@ func _bank_clear() -> Array[Rect2]:
 	return [Rect2(-13.0, 3.0, 26.0, 6.0)]  # (the stone quay and its steps)
 
 
+## Polish-03 #25: over the bigger market (the grid's land, x -104..128, z -140..44, and a little round it).
 func _grass_area() -> Rect2:
-	return Rect2(-80, -110, 180, 170)
+	return Rect2(-110, -146, 244, 196)
 
 
 func _grass_count() -> int:
-	return 9000 if ToonMaterials.soft_world else 15000  # (D120: lighter)
+	return 14000 if ToonMaterials.soft_world else 23000  # (D120: lighter; polish-03 #25: the same density on more land)
+
+
+## Polish-03 #25: tiles of the grass, flowers, reeds and stones a camera culls, none drawn past GRASS_RANGE.
+const GRASS_TILE: float = 40.0
+const GRASS_RANGE: float = 150.0
+
+
+func _after_grass() -> void:
+	for child: Node in get_children():
+		var m := child as MultiMeshInstance3D
+		if m == null or m.multimesh == null or m.multimesh.instance_count < 200 or m.has_meta(&"chunk_of"):
+			continue
+		var box: AABB = m.multimesh.get_aabb()
+		if maxf(box.size.x, box.size.z) > GRASS_TILE * 1.5:
+			MultiMeshChunks.split(m, GRASS_TILE, GRASS_RANGE)
 
 
 func _process(delta: float) -> void:
@@ -151,6 +169,15 @@ func _build_place() -> Array[Vector3]:
 		lake_lamps.market = self
 		add_child(lake_lamps)
 		lake_lamps.call_deferred(&"build")
+		gate_lamps = GateLamps.new()  # (polish-03 #26: lanterns along the way in, not a string)
+		gate_lamps.name = "GateLamps"
+		gate_lamps.market = self
+		add_child(gate_lamps)
+		gate_lamps.call_deferred(&"build")
+		npc_budget = NpcBudget.new()  # (polish-03 #25: only the people on screen are drawn)
+		npc_budget.name = "NpcBudget"
+		npc_budget.market = self
+		add_child(npc_budget)
 	return []
 
 

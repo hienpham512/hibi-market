@@ -117,9 +117,6 @@ msgstr "%s теперь рыбачит здесь: его улов продаё�
 msgid "%s has a new story chapter"
 msgstr "У %s новая глава истории"
 
-msgid "%s has come to the market"
-msgstr "%s пришёл на рынок"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%s больше нечего выкладывать в %s: на складе кончился товар."
 
@@ -1539,6 +1536,12 @@ msgstr "Заработано сегодня"
 msgid "East hill"
 msgstr "Восточный холм"
 
+msgid "East meadows"
+msgstr "Восточные луга"
+
+msgid "East terraces"
+msgstr "Восточные террасы"
+
 msgid "East town"
 msgstr "Восточный квартал"
 
@@ -1886,6 +1889,9 @@ msgstr "Ширма"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Лавки с едой готовят блюда из ваших продуктов.\nВыберите число порций и нажмите «Готовить»: готовые сразу встают на полку."
+
+msgid "For rent"
+msgstr "Сдаётся"
 
 msgid "For the %s."
 msgstr "Для: %s."
@@ -3306,6 +3312,12 @@ msgstr "Онигири с нори"
 msgid "Norimaki"
 msgstr "Нори-маки"
 
+msgid "North ridge"
+msgstr "Северный хребет"
+
+msgid "North-east terraces"
+msgstr "Северо-восточные террасы"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Не хватает монет на покупки в корзине."
 
@@ -3366,8 +3378,8 @@ msgstr "Пока ничего не готово"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Пока ничего не выложено: нажмите на прилавок и выберите товар или используйте «Как вчера»."
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "Ничего нового. Здесь сообщается о чаевых, редких покупателях и находках, распроданных лавках и кораблях; всё стирается через игровой день."
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Ничего нового. Чаевые, редкие находки, опустевшие лавки и корабли появляются здесь; они исчезают через игровой день."
 
 msgid "Nothing put out"
 msgstr "Ничего не выставлено"
@@ -3515,6 +3527,9 @@ msgstr "Открывается на"
 
 msgid "Opens at %d hearts"
 msgstr "Откроется при %d сердечках"
+
+msgid "Opens later"
+msgstr "Откроется позже"
 
 msgid "Orchard"
 msgstr "Сад"
@@ -3866,9 +3881,6 @@ msgstr "Животновод"
 
 msgid "Rare"
 msgstr "Редкий"
-
-msgid "Rare customers"
-msgstr "Редкие гости"
 
 msgid "Rare finds"
 msgstr "Редкие находки"
@@ -4385,6 +4397,9 @@ msgstr "Сота нашёл в камышах старую блесну. Тэц�
 
 msgid "Sounds"
 msgstr "Звуки"
+
+msgid "South-west shore"
+msgstr "Юго-западный берег"
 
 msgid "Soy sauce"
 msgstr "Соевый соус"
@@ -5343,6 +5358,12 @@ msgstr "Встретьте первых 2 жителей"
 msgid "Well-loved"
 msgstr "любимый"
 
+msgid "West fields"
+msgstr "Западные поля"
+
+msgid "West wood"
+msgstr "Западный лес"
+
 msgid "What customers need"
 msgstr "Что нужно покупателям"
 
@@ -5553,6 +5574,9 @@ msgstr "Дзасики-вараси"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Дзасики-варасия приносит удачу лавкам, которые ей нравятся. Уже три ночи она заглядывает в вашу."
 
+msgid "a day"
+msgstr "в день"
+
 msgid "a food stall"
 msgstr "лавке с едой"
 
@@ -5606,9 +5630,6 @@ msgstr "отплывает через %s"
 
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
-
-msgid "rent %s a day"
-msgstr "аренда %s в день"
 
 msgid "seeds"
 msgstr "(семена)"

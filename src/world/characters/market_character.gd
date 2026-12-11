@@ -125,6 +125,7 @@ static var world_scale: float = 1.0
 
 
 func _ready() -> void:
+	add_to_group(&"market_character")  # (polish-03 #25: NpcBudget draws only those on screen)
 	if not is_equal_approx(world_scale, 1.0):
 		scale = Vector3.ONE * world_scale
 		walk_speed *= world_scale

@@ -117,9 +117,6 @@ msgstr "%sがここで釣りを始めました。毎日、釣果を売ってく�
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
-msgid "%s has come to the market"
-msgstr "%sが市に来ました"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%sは%sに並べる物がもうありません。倉にその品が切れています。"
 
@@ -1539,6 +1536,12 @@ msgstr "今日の稼ぎ"
 msgid "East hill"
 msgstr "東の丘"
 
+msgid "East meadows"
+msgstr "東の草原"
+
+msgid "East terraces"
+msgstr "東の段々畑"
+
 msgid "East town"
 msgstr "東町"
 
@@ -1886,6 +1889,9 @@ msgstr "屏風"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "食べ物の屋台は、あなたの材料で料理を作ります。\n何人前かを選んで「料理する」。できあがるとそのまま棚に並びます。"
+
+msgid "For rent"
+msgstr "貸し出し中"
 
 msgid "For the %s."
 msgstr "%s用。"
@@ -3306,6 +3312,12 @@ msgstr "海苔おにぎり"
 msgid "Norimaki"
 msgstr "のり巻き"
 
+msgid "North ridge"
+msgstr "北の尾根"
+
+msgid "North-east terraces"
+msgstr "北東の段々畑"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "カートの品を買うお金が足りません。"
 
@@ -3366,8 +3378,8 @@ msgstr "まだできあがっていません"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "新しいお知らせはありません。心付け、珍しいお客さんや掘り出し物、売り切れ、船のことをここでお知らせします。ゲーム内の1日で自動的に消えます。"
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "新しいお知らせはありません。心付、珍しい発見、品切れの屋台、船のことがここに届き、ゲーム内の1日で消えます。"
 
 msgid "Nothing put out"
 msgstr "何も並べていません"
@@ -3515,6 +3527,9 @@ msgstr "解放"
 
 msgid "Opens at %d hearts"
 msgstr "ハート%dで開きます"
+
+msgid "Opens later"
+msgstr "後で開放"
 
 msgid "Orchard"
 msgstr "果樹園"
@@ -3866,9 +3881,6 @@ msgstr "牧場主"
 
 msgid "Rare"
 msgstr "珍"
-
-msgid "Rare customers"
-msgstr "珍しいお客さん"
 
 msgid "Rare finds"
 msgstr "珍しい掘り出し物"
@@ -4385,6 +4397,9 @@ msgstr "颯太が葦の中で古い疑似餌を見つけました。鉄じいさ
 
 msgid "Sounds"
 msgstr "効果音"
+
+msgid "South-west shore"
+msgstr "南西の浜"
 
 msgid "Soy sauce"
 msgstr "醤油"
@@ -5343,6 +5358,12 @@ msgstr "最初の住人を2人迎える"
 msgid "Well-loved"
 msgstr "愛される"
 
+msgid "West fields"
+msgstr "西の畑"
+
+msgid "West wood"
+msgstr "西の森"
+
 msgid "What customers need"
 msgstr "お客さんに必要なもの"
 
@@ -5553,6 +5574,9 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子は気に入ったお店に福を運びます。もう三晩、あなたのお店をのぞいています。"
 
+msgid "a day"
+msgstr "1日"
+
 msgid "a food stall"
 msgstr "食べ物の屋台"
 
@@ -5606,9 +5630,6 @@ msgstr "あと%sで出航"
 
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
-
-msgid "rent %s a day"
-msgstr "賃料 1日%s"
 
 msgid "seeds"
 msgstr "の種"

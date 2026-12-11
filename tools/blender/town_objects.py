@@ -2942,6 +2942,62 @@ def town_kusuriya():
     return "town_kusuriya"
 
 
+def town_land_office():
+    """Polish-03 #27 (the owner: "a real building in a visible spot, not a signboard"): the land office (地所役場), 5.4 x
+    3.6: an open front under a tiled street roof, the clerk's counter with an abacus, ledgers and the seal box, shelves
+    of rolled maps behind; outside, the painted map of the market's land on a board between two posts (its signature),
+    the land sign hung from the eave, an indigo noren, survey stakes and a red-and-white measuring rod leaning by the
+    door, a lantern each side."""
+    k.reset()
+    kt = TKit(353)
+    w, d = 5.4, 3.6
+    top = wo.shop_box(kt, w, d, 2.3)
+    hw, hd = w / 2 - 0.06, d / 2 - 0.06
+    street_roof(kt, w + 0.5, d, top + 0.02, 1.3, eave=0.7, gx=w / 2 - 0.05)
+    k.box("Fascia", (w + 0.04, 0.12, 0.16), (0, -hd, top + 0.06), kt.dark, bevel=0.02, segments=1)
+    # shelves of rolled maps and ledgers on the back wall
+    k.box("Shelf", (3.6, 0.45, 1.8), (0, hd - 0.3, 0.19 + 0.9), kt.dark, bevel=0.02, segments=1)
+    for row in range(4):
+        z = 0.45 + row * 0.42
+        k.box("ShelfBoard", (3.5, 0.42, 0.03), (0, hd - 0.32, z - 0.12), kt.light, bevel=0.005, segments=1)
+        for i in range(11):
+            x = -1.6 + i * 0.32
+            if (row + i) % 3 == 0:
+                k.cyl("MapRoll", 0.06, 0.4, (x, hd - 0.34, z), kt.paper_white, verts=10, rot=(math.pi / 2, 0, 0))
+                k.cyl("MapTie", 0.062, 0.03, (x, hd - 0.34, z), k.mat("TieRed", (0.72, 0.18, 0.14)), verts=10, rot=(math.pi / 2, 0, 0))
+            else:
+                k.box("Ledger", (0.08, 0.3, 0.26), (x, hd - 0.34, z + 0.02), kt.rnd.choice(kt.planks), bevel=0.006, segments=1)
+    # the counter: an abacus, ledgers, the seal box
+    k.box("Counter", (3.4, 0.7, 0.85), (0, -0.3, 0.19 + 0.425), kt.dark, bevel=0.03, segments=2)
+    k.box("CounterTop", (3.6, 0.8, 0.06), (0, -0.3, 1.07), kt.light, bevel=0.015, segments=1)
+    k.box("Soroban", (0.5, 0.16, 0.03), (-0.9, -0.35, 1.12), kt.dark, bevel=0.006, segments=1)
+    bead = k.mat("Bead", (0.30, 0.20, 0.14))
+    for i in range(9):
+        k.cyl("SorobanBead", 0.012, 0.025, (-1.1 + i * 0.05, -0.35, 1.14), bead, verts=8, rot=(math.pi / 2, 0, 0))
+    k.box("LedgerOpen", (0.5, 0.36, 0.03), (0.1, -0.35, 1.115), kt.paper_white, bevel=0.004, segments=1)
+    k.box("SealBox", (0.18, 0.12, 0.1), (0.8, -0.35, 1.15), k.mat("Lacquer", (0.55, 0.12, 0.10)), bevel=0.01, segments=1)
+    k.cyl("InkPad", 0.05, 0.03, (1.05, -0.35, 1.12), k.mat("InkRed", (0.78, 0.18, 0.14)), verts=12)
+    # the map board on its posts, left of the front (the painted land: tools/paint/paint_cards.py land_board)
+    bx, by = -hw + 0.9, -hd - 0.65
+    for sx in (-1, 1):
+        k.box("BoardPost", (0.1, 0.1, 2.0), (bx + sx * 0.95, by, 1.0), kt.dark, bevel=0.015, segments=1)
+    k.box("BoardBack", (1.86, 0.06, 1.2), (bx, by + 0.03, 1.25), kt.dark, bevel=0.015, segments=1)
+    k.card("LandBoard", "land_board", (1.76, 1.1), (bx, by - 0.005, 1.25), (math.pi / 2, 0, 0))
+    k.box("BoardRoof", (2.2, 0.4, 0.05), (bx, by, 1.95), kt.dark, bevel=0.02, segments=1, rot=(0.25, 0, 0))
+    # the land sign hung from the eave, the noren, lanterns
+    wo.sign(kt, (hw - 0.7, -hd - 0.3, top - 0.45), "sign_land", size=(0.55, 0.55), hang=0.25)
+    wo.noren(kt, (0.3, -hd - 0.08, top - 0.05), 2.2, 0.9, "noren_indigo")
+    for sx in (-1, 1):
+        wo.lantern(kt, "FrontLantern", (sx * (hw - 0.15), -hd - 0.25, top - 0.55), scale=0.9, paper=kt.paper_white, cord=0.3)
+    # survey stakes and the measuring rod by the door
+    for i in range(5):
+        k.box("Stake", (0.05, 0.05, 0.9), (hw + 0.25 + i * 0.07, -hd + 0.3, 0.45), kt.light, bevel=0.008, segments=1, rot=(0.12, -0.1 + i * 0.05, 0))
+    red = k.mat("RodRed", (0.80, 0.20, 0.16))
+    for i in range(6):
+        k.box("RodBand", (0.06, 0.06, 0.34), (hw + 0.2, -hd - 0.2, 0.2 + i * 0.34), red if i % 2 == 0 else kt.paper_white, bevel=0.004, segments=1, rot=(0, -0.12, 0))
+    return "town_land_office"
+
+
 def town_terakoya():
     """D216: the town school (terakoya), 8 x 5.5: a long low hall on a raised floor with a veranda (engawa) along the
     front, its shoji slid open on low writing desks, an inkstone and brush on each; a hip-and-gable tiled roof; a
@@ -3022,7 +3078,7 @@ OBJECTS = {f.__name__: f for f in (
     town_dango_shop_lv1, _alias(town_dango_shop, "town_dango_shop_lv2"), town_dango_shop_lv3,
     store_umbrella_lv1, store_umbrella_lv3, store_charm_lv1, store_charm_lv3, store_lantern_lv1, store_lantern_lv3,
     store_fishmonger_lv1, store_fishmonger_lv3, store_tofu_lv1, store_tofu_lv3,
-    town_hall, temple_small_hall, shrine_inari, town_kusuriya, town_terakoya)}
+    town_hall, temple_small_hall, shrine_inari, town_kusuriya, town_terakoya, town_land_office)}
 
 
 def build(name):

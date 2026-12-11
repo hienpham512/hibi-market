@@ -1500,7 +1500,7 @@ func _show_overlay(on: bool) -> void:
 	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for y: int in MarketGrid.SIZE.y:
 		for x: int in MarketGrid.SIZE.x:
-			var c := Vector2i(x, y)
+			var c := Vector2i(x, y) + MarketGrid.MIN
 			var col := Color(0, 0, 0, 0)
 			var k: String = grid.kind(c)
 			if not grid.owned_cell(c):

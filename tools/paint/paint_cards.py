@@ -2271,6 +2271,81 @@ DECOR_CARDS = {
 CARDS.update(DECOR_CARDS)
 
 
+# --- polish-03 #27: the land office's sign and the painted map board on its front ----------------------------------
+
+def sign_land(name, size=256):
+    """The land office's sign, no writing: a little field map (four plots, one green with a vermilion seal), a
+    surveyor's measuring rod across it, on cream paper in a dark frame."""
+    c = Canvas(size)
+    s = c.w
+    frame = c.mask(lambda d: d.rectangle([0, 0, s, s], fill=255))
+    c.shade(frame, (92, 60, 40), rim=0.05)
+    paper = c.mask(lambda d: d.rectangle([s * 0.07, s * 0.07, s * 0.93, s * 0.93], fill=255))
+    c.shade(paper, (250, 240, 214), light=(-0.5, -0.8), rim=0.06)
+    plots = [((0.16, 0.18, 0.48, 0.48), (156, 196, 112)), ((0.52, 0.18, 0.84, 0.48), (236, 214, 150)),
+             ((0.16, 0.52, 0.48, 0.82), (236, 214, 150)), ((0.52, 0.52, 0.84, 0.82), (210, 196, 160))]
+    for (x0, y0, x1, y1), col in plots:
+        m = c.mask(lambda d, b=(x0, y0, x1, y1): d.rectangle([s * b[0], s * b[1], s * b[2], s * b[3]], fill=255))
+        c.shade(m, col, rim=0.12)
+        edge = c.mask(lambda d, b=(x0, y0, x1, y1): d.rectangle([s * b[0], s * b[1], s * b[2], s * b[3]], outline=255, width=int(s * 0.014)))
+        c.put(edge, (88, 58, 40))
+    seal = c.mask(lambda d: d.ellipse([s * 0.24, s * 0.26, s * 0.40, s * 0.42], fill=255))
+    c.put(seal, VERMILION)
+    rod = c.mask(lambda d: d.line([(s * 0.14, s * 0.88), (s * 0.88, s * 0.12)], fill=255, width=int(s * 0.03)))
+    c.put(rod, (196, 70, 52))
+    for t in (0.25, 0.45, 0.65):
+        tick = c.mask(lambda d, t=t: d.line([(s * (0.14 + 0.74 * t), s * (0.88 - 0.76 * t)), (s * (0.14 + 0.74 * t) + s * 0.03, s * (0.88 - 0.76 * t) + s * 0.03)],
+                                           fill=255, width=int(s * 0.03)))
+        c.put(tick, (246, 240, 226))
+    c.save(os.path.join(OUT, name + ".png"))
+
+
+def land_board(name, w=512, h=320):
+    """The map board on the land office's front: the market's land painted on washi, the river and the lake in blue,
+    green land in patches, plots inked in brown with gold edges, a few vermilion seals on the plots taken, a compass
+    rose, framed in dark wood."""
+    import random as _r
+    rnd = _r.Random(27)
+    c = Canvas(max(w, h))
+    s = c.w
+    sy = h / w
+    frame = c.mask(lambda d: d.rectangle([0, 0, s, s * sy], fill=255))
+    c.shade(frame, (70, 44, 30), rim=0.04)
+    paper = c.mask(lambda d: d.rectangle([s * 0.03, s * 0.03, s * 0.97, s * sy - s * 0.03], fill=255))
+    c.shade(paper, (240, 228, 196), light=(-0.5, -0.8), rim=0.05)
+    for i in range(14):  # (green land in soft patches)
+        x, y = rnd.uniform(0.16, 0.84) * s, rnd.uniform(0.3, 0.72) * s * sy
+        r = rnd.uniform(0.05, 0.09) * s
+        g = c.mask(lambda d, x=x, y=y, r=r: d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=255))
+        c.shade(c.blur(g, 6), (rnd.randint(150, 176), rnd.randint(184, 204), rnd.randint(118, 140)), rim=0.0)
+    river = c.mask(lambda d: d.line([(s * 0.5, s * 0.03), (s * 0.46, s * sy * 0.4), (s * 0.54, s * sy * 0.7), (s * 0.5, s * sy - s * 0.03)],
+                                    fill=255, width=int(s * 0.05), joint="curve"))
+    c.shade(river, (120, 170, 200), rim=0.2)
+    lake = c.mask(lambda d: d.ellipse([s * 0.1, s * 0.05, s * 0.42, s * sy * 0.34], fill=255))
+    c.shade(lake, (126, 176, 206), rim=0.25)
+    plots = [(0.08, 0.42, 0.36, 0.86), (0.58, 0.1, 0.9, 0.42), (0.6, 0.5, 0.92, 0.9), (0.16, 0.06, 0.4, 0.3)]
+    for i, (x0, y0, x1, y1) in enumerate(plots):
+        b = [s * x0, s * sy * y0, s * x1, s * sy * y1]
+        edge = c.mask(lambda d, b=b: d.rectangle(b, outline=255, width=int(s * 0.008)))
+        c.put(edge, (96, 62, 40) if i else (64, 120, 60))
+        if i in (0, 2):
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            seal = c.mask(lambda d, cx=cx, cy=cy: d.ellipse([cx - s * 0.03, cy - s * 0.03, cx + s * 0.03, cy + s * 0.03], fill=255))
+            c.put(seal, VERMILION)
+    cx, cy, r = s * 0.88, s * sy * 0.82, s * 0.05  # (the compass rose)
+    rose = c.mask(lambda d: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=int(s * 0.006)))
+    c.put(rose, (96, 62, 40))
+    needle = c.mask(lambda d: d.polygon([(cx, cy - r * 0.9), (cx - r * 0.25, cy), (cx, cy + r * 0.9), (cx + r * 0.25, cy)], fill=255))
+    c.put(needle, (176, 64, 56))
+    from PIL import Image as _Im
+    c.save(os.path.join(OUT, name + ".png"))
+    full = _Im.open(os.path.join(OUT, name + ".png"))  # (saved square: cut to the board's shape)
+    full.crop((0, 0, full.width, int(full.width * sy))).save(os.path.join(OUT, name + ".png"))
+
+
+CARDS.update({"sign_land": lambda: sign_land("sign_land"), "land_board": lambda: land_board("land_board")})
+
+
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(CARDS)
     for key in wanted:

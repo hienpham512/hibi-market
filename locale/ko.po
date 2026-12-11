@@ -117,9 +117,6 @@ msgstr "%s이(가) 이제 여기서 낚시해요. 매일 잡은 고기를 팔아
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
 
-msgid "%s has come to the market"
-msgstr "%s님이 시장에 왔어요"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%s은(는) %s에 더 내놓을 게 없어요. 창고에 그 상품이 떨어졌어요."
 
@@ -1539,6 +1536,12 @@ msgstr "오늘 번 돈"
 msgid "East hill"
 msgstr "동쪽 언덕"
 
+msgid "East meadows"
+msgstr "동쪽 초원"
+
+msgid "East terraces"
+msgstr "동쪽 계단밭"
+
 msgid "East town"
 msgstr "동쪽 마을"
 
@@ -1886,6 +1889,9 @@ msgstr "병풍"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "음식 노점은 당신의 재료로 요리를 만들어요.\n몇 인분인지 고르고 요리하기를 누르세요. 다 되면 바로 선반에 올라가요."
+
+msgid "For rent"
+msgstr "임대 가능"
 
 msgid "For the %s."
 msgstr "%s용."
@@ -3306,6 +3312,12 @@ msgstr "김 주먹밥"
 msgid "Norimaki"
 msgstr "김초밥"
 
+msgid "North ridge"
+msgstr "북쪽 능선"
+
+msgid "North-east terraces"
+msgstr "북동쪽 계단밭"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "장바구니 물건을 살 돈이 부족해요."
 
@@ -3366,8 +3378,8 @@ msgstr "아직 완성된 게 없어요"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "아직 아무것도 내놓지 않았어요. 가게를 눌러 팔 것을 고르거나 '어제와 같게'를 쓰세요."
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "새 소식이 없어요. 팁, 희귀 손님과 발견물, 품절, 배 소식을 여기서 알려요. 게임 하루가 지나면 저절로 지워져요."
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "새 소식이 없어요. 팁, 희귀한 발견, 품절된 노점과 배 소식이 여기 표시되며, 게임 속 하루가 지나면 사라져요."
 
 msgid "Nothing put out"
 msgstr "아무것도 진열하지 않았어요"
@@ -3515,6 +3527,9 @@ msgstr "열리는 시점"
 
 msgid "Opens at %d hearts"
 msgstr "하트 %d개에 열려요"
+
+msgid "Opens later"
+msgstr "나중에 열림"
 
 msgid "Orchard"
 msgstr "과수원"
@@ -3866,9 +3881,6 @@ msgstr "목장주"
 
 msgid "Rare"
 msgstr "희귀"
-
-msgid "Rare customers"
-msgstr "희귀 손님"
 
 msgid "Rare finds"
 msgstr "희귀한 발견"
@@ -4385,6 +4397,9 @@ msgstr "소타가 갈대 속에서 낡은 루어를 찾았어요. 테츠 할아�
 
 msgid "Sounds"
 msgstr "효과음"
+
+msgid "South-west shore"
+msgstr "남서쪽 해안"
 
 msgid "Soy sauce"
 msgstr "간장"
@@ -5343,6 +5358,12 @@ msgstr "첫 주민 2명 맞이하기"
 msgid "Well-loved"
 msgstr "사랑받는"
 
+msgid "West fields"
+msgstr "서쪽 들판"
+
+msgid "West wood"
+msgstr "서쪽 숲"
+
 msgid "What customers need"
 msgstr "손님에게 필요한 것"
 
@@ -5553,6 +5574,9 @@ msgstr "자시키와라시"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "자시키와라시는 마음에 드는 가게에 복을 가져와요. 벌써 사흘 밤째 당신 가게를 엿보고 있어요."
 
+msgid "a day"
+msgstr "하루"
+
 msgid "a food stall"
 msgstr "음식 노점"
 
@@ -5606,9 +5630,6 @@ msgstr "%s 후 출항"
 
 msgid "make it at the feed mill."
 msgstr "사료 방앗간에서 만드세요."
-
-msgid "rent %s a day"
-msgstr "임대 하루 %s"
 
 msgid "seeds"
 msgstr "씨앗"

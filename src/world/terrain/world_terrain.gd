@@ -39,6 +39,7 @@ const SHORE: float = -1.0       # just under the water: the land at a lake's edg
 @export var seed: int = 7
 
 var _noise: FastNoiseLite
+var _river_boxes: Array[Rect2] = []
 ## D218: banks built up at bridge ends (PlaceBase.bank_bridge): key -> [from (Vector2), to (Vector2), half width,
 ## height]. The land rises to the height along the strip and eases back into the ground over BANK_EASE metres.
 var banks: Dictionary = {}
@@ -104,7 +105,17 @@ func height(x: float, z: float) -> float:
 		if f < free:
 			free = f
 			narrow_w = n.z
+	if _river_boxes.size() != rivers.size():
+		_river_boxes.clear()
+		for i: int in rivers.size():  # (polish-03 #25: a river's box, grown by its widest reach, to skip it far away)
+			var box := Rect2(rivers[i][0], Vector2.ZERO)
+			for q: Vector2 in rivers[i]:
+				box = box.expand(q)
+			var wmax: float = (river_widths[i] if i < river_widths.size() else 6.0) * (1.0 + river_width_noise) * (1.0 + river_bank_noise) * 1.7
+			_river_boxes.append(box.grow(wmax + 1.0))
 	for i: int in rivers.size():
+		if not _river_boxes[i].has_point(Vector2(x, z)):
+			continue
 		var w: float = river_widths[i] if i < river_widths.size() else 6.0
 		if river_width_noise > 0.0:
 			w *= 1.0 + river_width_noise * _noise_at(x * 0.045 + 50.0, z * 0.045 - 80.0) * free

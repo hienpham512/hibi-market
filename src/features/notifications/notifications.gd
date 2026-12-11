@@ -13,7 +13,6 @@ signal changed
 ## type -> [line icon, words for the settings]
 const TYPES: Dictionary = {
 	"tip": ["kokorozuke", "Tips"],
-	"rare_customer": ["star", "Rare customers"],
 	"order_expiring": ["clock", "Orders running out"],
 	"ship": ["ship", "Ships"],
 	"out_of_stock": ["shop", "Stalls out of stock"],
@@ -23,7 +22,7 @@ const TYPES: Dictionary = {
 	"resident": ["house_in", "New residents"],
 	"story": ["scroll", "Stories"],
 }
-const _WORDS: Array = ["Tips", "Rare customers", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories"]  # i18n
+const _WORDS: Array = ["Tips", "Orders running out", "Ships", "Stalls out of stock", "Rare finds", "Lost items", "Achievements", "New residents", "Stories"]  # i18n
 ## Polish-01 item 11: a note deletes itself after this many real seconds (one game day, 24 minutes); none outlive
 ## the game (they are never saved).
 const LIFETIME: int = 24 * 60

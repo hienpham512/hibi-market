@@ -96,11 +96,11 @@ func test_water_land_and_bridges() -> void:
 	var grid: MarketGrid = rules.market_grid()
 	var deep := Vector2i(-1, -1)
 	for i: int in grid.kinds.size():
-		var c := Vector2i(i % MarketGrid.SIZE.x, i / MarketGrid.SIZE.x)
+		var c := Vector2i(i % MarketGrid.SIZE.x, i / MarketGrid.SIZE.x) + MarketGrid.MIN
 		if grid.kinds[i] == 3 and grid.owned_cell(c):
 			deep = c
 			break
-	assert_true(deep.x >= 0, "deep water in the starting plot (the lake)")
+	assert_true(deep != Vector2i(-1, -1), "deep water in the starting plot (the lake)")
 	assert_eq(_ask(&"place_piece", {"id": "townhouse", "x": deep.x, "z": deep.y, "turn": 0}).error, &"deep_water", "no house on deep water")
 	assert_eq(_ask(&"place_piece", {"id": "dirt_path", "x": 66, "z": 2, "turn": 0}).error, &"outside_land", "not on land not owned")
 	var at: Vector2i = _free_land(grid, 2, 4)
@@ -128,12 +128,13 @@ func test_bridges_cross_bank_to_bank() -> void:
 	for y: int in MarketGrid.SIZE.y:
 		for x: int in MarketGrid.SIZE.x:
 			for t: int in 2:
-				if grid.crossing(stone, Vector2i(x, y), t) != &"":
+				var at: Vector2i = Vector2i(x, y) + MarketGrid.MIN
+				if grid.crossing(stone, at, t) != &"":
 					continue
 				spots += 1
 				var s: Vector2i = stone.turned_size(t)
-				var first: Vector2i = Vector2i(x, y)
-				var last: Vector2i = Vector2i(x, y + s.y - 1) if t == 0 else Vector2i(x + s.x - 1, y)
+				var first: Vector2i = at
+				var last: Vector2i = Vector2i(at.x, at.y + s.y - 1) if t == 0 else Vector2i(at.x + s.x - 1, at.y)
 				assert_true(grid.kind(first) in ["land", "shore", "slope"] and grid.kind(last) in ["land", "shore", "slope"], "both ends on the banks")
 	assert_true(spots > 0, "somewhere to put a stone bridge")
 	game.free()

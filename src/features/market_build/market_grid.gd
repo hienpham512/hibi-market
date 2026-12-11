@@ -9,8 +9,11 @@ extends RefCounted
 const CELL: float = 2.0
 ## Polish-02 #1: standing pieces (BuildPieceData.half) sit on 1 m half-cells and take only what their base needs.
 const HALF: float = CELL * 0.5
-const ORIGIN: Vector2 = Vector2(-64.0, -100.0)
-const SIZE: Vector2i = Vector2i(70, 72)
+const ORIGIN: Vector2 = Vector2(-64.0, -100.0)  # (cell (0, 0)'s corner: saves keep their cells)
+## Polish-03 #25 (the owner: "the market ×3 bigger"): the grid reaches west and north past cell (0, 0) (MIN, negative)
+## and east; SIZE cells in all from MIN. World x -104..128, z -140..44 (was -64..76, -100..44).
+const MIN: Vector2i = Vector2i(-20, -20)
+const SIZE: Vector2i = Vector2i(116, 92)
 const PIECES_DIR: String = "res://data/build/"
 ## The land plots (world rect x, z, w, d; coins; market level): the first is owned from the start (the river mouth).
 const PLOTS: Dictionary = {
@@ -21,6 +24,15 @@ const PLOTS: Dictionary = {
 	"east_hill": [Rect2(40, -42, 30, 30), 700, 5],
 	"temple_hill": [Rect2(-24, -100, 60, 36), 900, 6],
 	"port": [Rect2(40, 10, 38, 32), 1200, 8],
+	# polish-03 #25 (the owner: "the market ×3 bigger; land rent covers the new area"): seven more plots round the old
+	# town, on land made flat for them (data/terrain/market_world.tres flats), each to rent or buy like the others
+	"west_fields": [Rect2(-104, -92, 62, 46), 1400, 7],
+	"west_wood": [Rect2(-104, -46, 62, 52), 1600, 9],
+	"southwest_shore": [Rect2(-104, 6, 60, 34), 1800, 10],
+	"north_ridge": [Rect2(-64, -140, 96, 40), 2200, 11],
+	"northeast_terraces": [Rect2(36, -140, 90, 50), 2600, 12],
+	"east_terraces": [Rect2(76, -88, 52, 46), 3000, 13],
+	"east_meadows": [Rect2(76, -42, 52, 44), 3400, 14],
 }
 ## Where the old road enters from the farm (its first cell connects every path to the world).
 const ROAD_START: Vector2i = Vector2i(0, 36)
@@ -68,7 +80,7 @@ func _init(land: WorldTerrain = null) -> void:
 	kinds.resize(SIZE.x * SIZE.y)
 	for y: int in SIZE.y:
 		for x: int in SIZE.x:
-			kinds[y * SIZE.x + x] = _kind_of(Vector2i(x, y))
+			kinds[y * SIZE.x + x] = _kind_of(Vector2i(x, y) + MIN)
 
 
 func _kind_of(cell: Vector2i) -> int:
@@ -89,11 +101,20 @@ func _kind_of(cell: Vector2i) -> int:
 # --- cells -------------------------------------------------------------------------------------------------------
 
 func inside(cell: Vector2i) -> bool:
-	return cell.x >= 0 and cell.y >= 0 and cell.x < SIZE.x and cell.y < SIZE.y
+	return cell.x >= MIN.x and cell.y >= MIN.y and cell.x < MIN.x + SIZE.x and cell.y < MIN.y + SIZE.y
+
+
+## Every cell of the grid, from MIN (polish-03 #25: loops over the grid use this, never 0..SIZE).
+static func all_cells() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y: int in SIZE.y:
+		for x: int in SIZE.x:
+			out.append(Vector2i(x, y) + MIN)
+	return out
 
 
 func kind(cell: Vector2i) -> String:
-	return KIND_NAMES[kinds[cell.y * SIZE.x + cell.x]] if inside(cell) else "deep"
+	return KIND_NAMES[kinds[(cell.y - MIN.y) * SIZE.x + (cell.x - MIN.x)]] if inside(cell) else "deep"
 
 
 func cell_of(world: Vector3) -> Vector2i:

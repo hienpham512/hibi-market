@@ -387,3 +387,17 @@ Exact unlock levels live in `economy.md`/data and will be tuned.
   Sea life only in the sea (kelp, eelgrass, sea bream, horse mackerel, wakame racks on the beach); koi, lotus and
   ducks only in fresh water. Standing pieces on a 1 m half-cell grid (footprints hug their models).
 - Forest: twice as wide (120 × 92 m), 62 spots by group; finds by tool and rarity, regrowing on UTC timers.
+
+## Polish-03 changes to the market (D353–D356)
+
+- **×3 the land (D356):** seven more plots round the old town, to rent by the day or buy like the others: West fields,
+  West wood, South-west shore, North ridge, North-east terraces, East terraces, East meadows (31,500 m² of plots, was
+  10,350). The terrain is flat under them; the hills that stood there moved outward. The grid reaches past cell (0, 0)
+  (`MarketGrid.MIN` = (−20, −20), 116 × 92 cells; world x −104…128, z −140…44); older saves keep their cells. The new
+  land is open meadow for now (no scenery on it yet).
+- **The way in (D354):** no lantern string over the road and the bridge; lantern posts along the way from outside the
+  town to the gate (GateLamps), a pair just outside it.
+- **The land office (D355):** a real building by the main street near the gate (town_land_office: a counter, shelves of
+  rolled maps, the painted land map on a board out front, the land sign, survey stakes); the map window redone as a
+  painted map in a lacquered frame.
+- **No rare-customer notification (D353):** the player finds rare customers in the crowd themselves.

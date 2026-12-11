@@ -117,9 +117,6 @@ msgstr "%s giờ câu cá ở đây: mẻ cá của ông được bán mỗi ng�
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"
 
-msgid "%s has come to the market"
-msgstr "%s đã đến chợ"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%s không còn gì để bày ở %s: kho đã hết hàng của quầy này."
 
@@ -1539,6 +1536,12 @@ msgstr "Hôm nay kiếm được"
 msgid "East hill"
 msgstr "Đồi phía đông"
 
+msgid "East meadows"
+msgstr "Đồng cỏ phía đông"
+
+msgid "East terraces"
+msgstr "Ruộng bậc thang phía đông"
+
 msgid "East town"
 msgstr "Phố phía đông"
 
@@ -1886,6 +1889,9 @@ msgstr "Bình phong"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Quầy đồ ăn nấu món từ nguyên liệu của bạn.\nChọn số phần rồi bấm Nấu: nấu xong sẽ lên kệ ngay."
+
+msgid "For rent"
+msgstr "Cho thuê"
 
 msgid "For the %s."
 msgstr "Dành cho %s."
@@ -3306,6 +3312,12 @@ msgstr "Cơm nắm rong biển"
 msgid "Norimaki"
 msgstr "Cơm cuộn rong biển"
 
+msgid "North ridge"
+msgstr "Sườn núi phía bắc"
+
+msgid "North-east terraces"
+msgstr "Ruộng bậc thang đông bắc"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Không đủ tiền cho những thứ trong giỏ."
 
@@ -3366,8 +3378,8 @@ msgstr "Chưa có gì xong"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "Không có gì mới. Tiền boa, khách và đồ hiếm, quầy hết hàng và tàu được báo ở đây; sau một ngày trong game sẽ tự xóa."
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Không có gì mới. Tiền boa, đồ hiếm, sạp hết hàng và tàu thuyền được báo ở đây; chúng tự biến mất sau một ngày trong game."
 
 msgid "Nothing put out"
 msgstr "Chưa bày gì"
@@ -3515,6 +3527,9 @@ msgstr "Mở ở"
 
 msgid "Opens at %d hearts"
 msgstr "Mở khi có %d tim"
+
+msgid "Opens later"
+msgstr "Mở sau"
 
 msgid "Orchard"
 msgstr "Vườn cây"
@@ -3866,9 +3881,6 @@ msgstr "Chủ trại"
 
 msgid "Rare"
 msgstr "Hiếm"
-
-msgid "Rare customers"
-msgstr "Khách hiếm"
 
 msgid "Rare finds"
 msgstr "Đồ hiếm tìm được"
@@ -4385,6 +4397,9 @@ msgstr "Sota tìm thấy một mồi câu cũ trong đám lau. Ông Tetsu xoay n
 
 msgid "Sounds"
 msgstr "Âm thanh"
+
+msgid "South-west shore"
+msgstr "Bờ tây nam"
 
 msgid "Soy sauce"
 msgstr "Nước tương"
@@ -5343,6 +5358,12 @@ msgstr "Chào đón 2 cư dân đầu tiên"
 msgid "Well-loved"
 msgstr "được yêu mến"
 
+msgid "West fields"
+msgstr "Cánh đồng phía tây"
+
+msgid "West wood"
+msgstr "Rừng phía tây"
+
 msgid "What customers need"
 msgstr "Khách cần gì"
 
@@ -5553,6 +5574,9 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi mang may mắn đến những cửa hàng cô bé thích. Đã ba đêm cô bé lén nhìn cửa hàng của bạn."
 
+msgid "a day"
+msgstr "mỗi ngày"
+
 msgid "a food stall"
 msgstr "quầy đồ ăn"
 
@@ -5606,9 +5630,6 @@ msgstr "rời cảng sau %s"
 
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
-
-msgid "rent %s a day"
-msgstr "thuê %s mỗi ngày"
 
 msgid "seeds"
 msgstr "(hạt giống)"

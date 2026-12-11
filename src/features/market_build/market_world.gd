@@ -31,8 +31,9 @@ var grid: MarketGrid
 var nodes: Dictionary = {}       # uid -> Node3D
 var _slots: Dictionary = {}      # uid -> BuildingSlot
 var _pieces: Dictionary = {}     # uid -> PlacePiece
-var _grass_cells: Dictionary = {}  # cell -> [instance indexes] under it
-var _grass: MultiMesh
+var _grass_cells: Dictionary = {}  # cell -> [Vector2i(tile, instance)] under it
+var _grass: MultiMesh  # (the first tile: whether there is grass at all)
+var _grass_tiles: Array[MultiMesh] = []  # (polish-03 #25: the grass split into tiles, MultiMeshChunks)
 var _grass_saved: Dictionary = {}  # instance -> its transform while hidden
 var _blue: ShaderMaterial
 var _paths_dirty: bool = true
@@ -166,6 +167,7 @@ func _spawn(p: Dictionary) -> void:
 		market.decks_changed()  # (D211)
 		market.set_glows(model, ToonMaterials.apply(model))  # (where the lantern light pool goes: RichLight; #5 its own space)
 		MeshMerge.merge(model)  # (fewer draw calls: D110)
+		_set_draw_range(model, d)
 		if surface in ["deck", "rail", "rim", "water"] and not (market.glow_points[model] as Array).is_empty():
 			_add_reflection(model, center)  # (polish-01 item 39: its light on the water at night)
 		if d.bridge:
@@ -188,6 +190,23 @@ func _spawn(p: Dictionary) -> void:
 		_pieces[uid] = piece
 	if not bp and d.keeper != &"":
 		_add_keeper(uid, d, center, yaw)
+
+
+## Polish-03 #25 (the owner: "LOD and visibility ranges"): a small piece (a pot, a lantern, a bench, a sign) is not
+## drawn past SMALL_RANGE from the camera, a middling one (a stall, a tree) past MID_RANGE; buildings always. Their
+## meshes' own LODs (made on import) thin them out before that.
+const SMALL_RANGE: float = 110.0
+const MID_RANGE: float = 170.0
+
+
+func _set_draw_range(model: Node3D, d: BuildPieceData) -> void:
+	var span: float = maxf(d.base.x, d.base.y) if d.base != Vector2.ZERO else float(maxi(d.size.x, d.size.y)) * MarketGrid.CELL
+	var reach: float = SMALL_RANGE if span <= 2.5 else (MID_RANGE if span <= 5.0 else 0.0)
+	if reach <= 0.0 or d.bridge:
+		return
+	for g: Node in model.find_children("*", "GeometryInstance3D", true, false):
+		(g as GeometryInstance3D).visibility_range_end = reach
+		(g as GeometryInstance3D).visibility_range_end_margin = 12.0
 
 
 ## D216 (the owner: the pharmacy is where the doctor works, "it is the sensei"): a building's keeper stands by its
@@ -383,15 +402,19 @@ func refresh_network() -> void:
 
 
 func _index_grass() -> void:
-	var g := market.get_node_or_null("Grass") as MultiMeshInstance3D
-	if g == null:
+	_grass_tiles.clear()
+	for g: MultiMeshInstance3D in MultiMeshChunks.tiles(market, "Grass"):
+		_grass_tiles.append(g.multimesh)
+	if _grass_tiles.is_empty():
 		return
-	_grass = g.multimesh
-	for i: int in _grass.instance_count:
-		var c: Vector2i = grid.cell_of(_grass.get_instance_transform(i).origin)
-		if not _grass_cells.has(c):
-			_grass_cells[c] = []
-		(_grass_cells[c] as Array).append(i)
+	_grass = _grass_tiles[0]
+	for t: int in _grass_tiles.size():
+		var mm: MultiMesh = _grass_tiles[t]
+		for i: int in mm.instance_count:
+			var c: Vector2i = grid.cell_of(mm.get_instance_transform(i).origin)
+			if not _grass_cells.has(c):
+				_grass_cells[c] = []
+			(_grass_cells[c] as Array).append(Vector2i(t, i))
 	_hide_grass()
 
 
@@ -404,13 +427,13 @@ const GRASS_MARGIN: float = 0.06
 func _hide_grass() -> void:
 	if _grass == null:
 		return
-	var hide: Dictionary = {}  # grass instance -> true
+	var hide: Dictionary = {}  # Vector2i(tile, instance) -> true
 	for c: Vector2i in grid.ground_at:
 		var gp: Dictionary = grid.pieces.get(grid.ground_at[c], {})
 		if gp.is_empty() or bool(gp.bp):
 			continue
-		for i: Variant in _grass_cells.get(c, []):
-			hide[int(i)] = true
+		for k: Variant in _grass_cells.get(c, []):
+			hide[k] = true
 	for uid: Variant in nodes:
 		var node := nodes[uid] as Node3D
 		var gp: Dictionary = grid.pieces.get(String(uid), {})
@@ -424,18 +447,21 @@ func _hide_grass() -> void:
 		var b: Vector2i = grid.cell_of(Vector3(r.end.x, 0, r.end.y))
 		for cx: int in range(a.x, b.x + 1):
 			for cz: int in range(a.y, b.y + 1):
-				for i: Variant in _grass_cells.get(Vector2i(cx, cz), []):
-					var o: Vector3 = (_grass_saved[i] as Transform3D).origin if _grass_saved.has(i) else _grass.get_instance_transform(int(i)).origin
+				for k: Variant in _grass_cells.get(Vector2i(cx, cz), []):
+					var key: Vector2i = k
+					var o: Vector3 = (_grass_saved[key] as Transform3D).origin if _grass_saved.has(key) else _grass_tiles[key.x].get_instance_transform(key.y).origin
 					if r.has_point(Vector2(o.x, o.z)):
-						hide[int(i)] = true
-	for i: Variant in _grass_saved.keys():  # (grass back where nothing stands now)
-		if not hide.has(int(i)):
-			_grass.set_instance_transform(int(i), _grass_saved[i])
-			_grass_saved.erase(i)
-	for i: int in hide:
-		if not _grass_saved.has(i):
-			_grass_saved[i] = _grass.get_instance_transform(i)
-			_grass.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * 0.0001), (_grass_saved[i] as Transform3D).origin))
+						hide[key] = true
+	for k: Variant in _grass_saved.keys():  # (grass back where nothing stands now)
+		var key: Vector2i = k
+		if not hide.has(key):
+			_grass_tiles[key.x].set_instance_transform(key.y, _grass_saved[key])
+			_grass_saved.erase(key)
+	for k: Variant in hide:
+		var key: Vector2i = k
+		if not _grass_saved.has(key):
+			_grass_saved[key] = _grass_tiles[key.x].get_instance_transform(key.y)
+			_grass_tiles[key.x].set_instance_transform(key.y, Transform3D(Basis().scaled(Vector3.ONE * 0.0001), (_grass_saved[key] as Transform3D).origin))
 
 
 ## The painted paths: a coverage map (one pixel a cell, smoothed up so the outlines are soft and round) and a kind map
@@ -456,13 +482,13 @@ func _paint_paths() -> void:
 		var k: int = (p.data as BuildPieceData).paint
 		if k >= 0:
 			painted[c] = k
-			cover.set_pixel(c.x, c.y, Color.WHITE)
+			cover.set_pixel(c.x - MarketGrid.MIN.x, c.y - MarketGrid.MIN.y, Color.WHITE)
 	for c: Vector2i in painted:  # (the kind, and one ring around it for the soft edges)
 		for dy: int in range(-1, 2):
 			for dx: int in range(-1, 2):
 				var n: Vector2i = c + Vector2i(dx, dy)
 				if grid.inside(n) and (n == c or not painted.has(n)):
-					kinds.set_pixel(n.x, n.y, Color8((int(painted[c]) + 1) * 17, 0, 0))
+					kinds.set_pixel(n.x - MarketGrid.MIN.x, n.y - MarketGrid.MIN.y, Color8((int(painted[c]) + 1) * 17, 0, 0))
 	var smooth: Image = cover.duplicate()
 	smooth.resize(w * PATH_PX, h * PATH_PX, Image.INTERPOLATE_CUBIC)
 	var softer: Image = smooth.duplicate()  # (once more down and up: rounder corners, softer outlines)
@@ -474,7 +500,8 @@ func _paint_paths() -> void:
 	mat.set_shader_parameter(&"use_path_map", true)
 	mat.set_shader_parameter(&"path_cover", ImageTexture.create_from_image(softer))
 	mat.set_shader_parameter(&"path_kind", ImageTexture.create_from_image(kinds))
-	mat.set_shader_parameter(&"path_rect", Vector4(MarketGrid.ORIGIN.x, MarketGrid.ORIGIN.y, w * MarketGrid.CELL, h * MarketGrid.CELL))
+	var corner: Vector2 = MarketGrid.ORIGIN + Vector2(MarketGrid.MIN) * MarketGrid.CELL  # (polish-03 #25: from MIN)
+	mat.set_shader_parameter(&"path_rect", Vector4(corner.x, corner.y, w * MarketGrid.CELL, h * MarketGrid.CELL))
 
 
 # --- the old town a new market starts with (the owner, 7 Dec: "basic buildings, temple, bridges, trees, some
@@ -518,7 +545,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 5
+const TOWN_EXTRAS: int = 6
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -539,6 +566,25 @@ func _seed_extras() -> void:
 		grid.owned = owned_before4
 	if game.town_extras < 5:  # (polish-03 #3: every bridge really crosses the canal)
 		_fix_bridges()
+	if game.town_extras < 6:  # (polish-03 #27: the land office is a real building now, not a board)
+		_rebuild_land_office()
+
+
+## Polish-03 #27: an older save's land office was a notice board (2 × 1); it is taken away and the office building
+## (3 × 3) is set down as near its place as there is room, by the main street.
+func _rebuild_land_office() -> void:
+	var near := Vector2i(22, 31)
+	for p: Variant in game.market_pieces.duplicate():
+		if String(p.id) == "land_office":
+			near = Vector2i(int(p.x), int(p.z))
+			game.market_pieces.erase(p)
+			grid.remove(String(p.uid))
+	var owned_before: Array = grid.owned
+	grid.owned = MarketGrid.PLOTS.keys()
+	grid.town_seeding = true
+	_seed_near("land_office", near, 12)
+	grid.town_seeding = false
+	grid.owned = owned_before
 
 
 ## Polish-03 #3 (the owner: "the bridge must cross the river fully, bank to bank"): an older save's bridges were set

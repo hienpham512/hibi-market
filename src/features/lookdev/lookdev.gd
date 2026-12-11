@@ -88,6 +88,7 @@ func _ready() -> void:
 		lighting.add_lantern(at)
 	_build_lantern_reflections(lanterns)
 	_build_grass()
+	_after_grass()
 	_build_characters()
 	camera = MarketCamera.new()
 	camera.name = "MarketCamera"
@@ -486,6 +487,11 @@ func _place(path: String, at: Vector3, yaw: float) -> Array[Vector3]:
 	model.position = at
 	model.rotation.y = yaw
 	return ToonMaterials.apply(model)
+
+
+## After the grass and its extras are scattered (polish-03 #25: the market splits them into tiles culled by distance).
+func _after_grass() -> void:
+	pass
 
 
 func _build_grass() -> void:

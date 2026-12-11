@@ -18,7 +18,8 @@ const DROPS: Dictionary = {"plank": 30, "nail": 26, "rope": 20, "land_deed": 6} 
 const UPGRADE_ITEMS: Array = [{"plank": 1, "nail": 1}, {"plank": 3, "nail": 2, "rope": 1}, {"plank": 5, "nail": 4, "rope": 3},
 	{"plank": 8, "nail": 6, "rope": 5}]
 ## land plot -> deeds to rent it
-const DEEDS: Dictionary = {"east_town": 1, "lakeside_north": 2, "far_bank": 2, "east_hill": 3, "temple_hill": 3, "port": 4}
+const DEEDS: Dictionary = {"east_town": 1, "lakeside_north": 2, "far_bank": 2, "east_hill": 3, "temple_hill": 3, "port": 4,
+	"west_fields": 4, "west_wood": 5, "southwest_shore": 5, "north_ridge": 6, "northeast_terraces": 6, "east_terraces": 7, "east_meadows": 7}
 ## (tests: a fixed chance, -1 to use DROP_CHANCE)
 static var chance_override: float = -1.0
 

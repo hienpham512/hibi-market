@@ -4827,3 +4827,58 @@ card per plot).
 - **Tests:** test_farmhouse_rooms.gd (2× floor, rooms apart, steps and refusals, lights saved, models + pictures +
   moving parts, old furniture moved in); test_farm_land.gd moved to the new rooms. Shots i3_house / _dark / _new,
   i3_furniture_icons.
+
+## D353 — Polish-03 #28: no "rare customer arrived" notification (11 Dec 2026)
+
+- **The owner:** "Remove the 'rare customer arrived' notification in the market (updates polish-01 #9)."
+- `GamePlay.rare_arrived` no longer posts anything; the `rare_customer` type is gone from `Notifications.TYPES` (and
+  its setting). Rare customers still come, tip and gift as before (D91, D250); the player finds them in the crowd and in
+  the Customer Book. test_notifications checks the type is gone.
+
+## D354 — Polish-03 #26: lanterns along the way in, not a string (11 Dec 2026)
+
+- **The owner:** "Remove the light string that runs from outside the gate across the bridge; put lanterns along that
+  way instead."
+- The string was `LanternStrings` hanging over every walk path, the road in included. The way in is the walk path from
+  the layout's `gate_point` to the gate (`GateLamps.way_in`); strings keep 2.5 m off it. `GateLamps` sets lantern posts
+  (town_lantern_post) every 4.5 m on alternate sides, none within 3.5 m of the bridge's middle (it has its own lamps),
+  and a pair just outside the gate. Shots j3_gate, j3_gate_far.
+
+## D355 — Polish-03 #27: the land office, a real building; its map redone (11 Dec 2026)
+
+- **The owner:** "A real building in a visible spot (not a signboard). Its modal and map get a proper redesign that fits
+  the game's art (painted map, Japanese-styled frame, clear owned / for rent / price markers). The current UI looks
+  cheap."
+- **Building:** `town_land_office` (tools/blender/town_objects.py; 6.3 × 5.2 m, 3 × 3 cells): an open front under a
+  tiled roof, the clerk's counter (abacus, ledger, seal box), shelves of rolled maps, the painted land map on a board
+  out front (card `land_board`), the land sign hung from the eave (card `sign_land`, a picture, no writing), an indigo
+  noren, survey stakes and a red-and-white measuring rod. On the main street by the gate; an older save's board is
+  taken away and the building set as near its place as there is room (`TOWN_EXTRAS` 6, `_rebuild_land_office`).
+- **Map:** `LandMap` redone: the market's picture painted by a shader (as bright at any hour, warm washi tones, inked
+  edges, paper grain, an old map's darker edges) in a lacquered frame with a gold line, brass corners and scroll rods;
+  plots by state: yours (green wash, solid edge, a vermilion seal), rented (amber), for rent (dashed gold edge and a
+  wooden price tag), not yet (greyed, dashed, the Town level); names on cream paper slips; the chosen one ringed in
+  vermilion; a compass; a legend under the map. Sized to the map's shape (`LandMap.size_for`). Shots j3_land_office,
+  j3_office_building. Two long names on narrow plots are cut short on the map (the side panel shows them whole).
+
+## D356 — Polish-03 #25: the market ×3 (11 Dec 2026)
+
+- **The owner:** "Market ×3 bigger (area). Keep performance: chunk the market, LOD and visibility ranges, MultiMesh for
+  repeated props, grass culled by distance, NPC count capped by what's on screen. Check FPS before/after and report it.
+  Land rent (polish-02 #25) covers the new area."
+- **Land:** seven new plots (31,492 m² of plots in all, 3.04× the 10,348 before), each with a name, a price, deeds, a
+  Town level and the day's rent (`LandRent.daily`), on flats added to the terrain; the hills there moved outward. The
+  grid reaches past cell (0, 0): `MarketGrid.MIN` (−20, −20), `SIZE` (116, 92). Saves keep their cells: no migration.
+  The camera's bounds cover it and it zooms out a little further (95 m).
+- **Performance:** grass and its extras in 40 m tiles culled by the camera and by distance (150 m, MultiMeshChunks);
+  small pieces not drawn past 110 m, middling ones past 170 m; at most 36 people drawn, none off screen (NpcBudget);
+  river bounding boxes speed up the terrain's height (start-up over more cells). The repeated scenery was MultiMesh
+  already (grass, flowers, reeds, stones, the forest); the lamp posts are merged meshes (MeshMerge).
+- **FPS (1600 × 900, uncapped, tools/smoke/market_fps.gd):** cool first runs, before 10.4–11.3 ms median (88–96 fps).
+  Alternating runs on a warm Mac (both drift together): after vs before close noon 14.75 vs 14.85 ms, far noon 14.65 vs
+  14.35, far night 14.95 vs 14.60, close night 16.0 vs 15.75: within ±0.35 ms (~2%), three times the land at the same
+  frame cost. With the game's own 60 fps cap the market holds 16.7 ms with a p99 of 16.7 ms (the cap). Smoke play: no
+  errors, nothing over 40 ms.
+- **Not done:** the new land is open meadow (no scenery dressing on it yet).
+- **Tests:** test_market_bigger.gd (×3, apart, inside the grid, mostly land, rent and names, old cells kept);
+  test_market_build's cell loops from MIN.

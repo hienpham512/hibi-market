@@ -27,6 +27,10 @@ func build() -> void:
 	var cord := _mat("Cord", Color(0.30, 0.22, 0.16))
 	var count: int = 0
 	var used: Dictionary = {}
+	var way: PackedVector2Array = GateLamps.way_in(market)  # (polish-03 #26: none along the way in: its own lanterns)
+	for i: int in pts.size():
+		if GateLamps.near(way, pts[i]):
+			used[i] = true
 	for i: int in pts.size():  # (a string from a street point to another 4–9 m away along the street: its middle on a path too)
 		if count >= MAX_LANTERNS:
 			break
@@ -37,7 +41,7 @@ func build() -> void:
 			if j == i or used.has(j):
 				continue
 			var d: float = pts[i].distance_to(pts[j])
-			if d < 4.0 or d > 9.0 or not _on_street(pts, (pts[i] + pts[j]) / 2.0):
+			if d < 4.0 or d > 9.0 or not _on_street(pts, (pts[i] + pts[j]) / 2.0) or GateLamps.near(way, (pts[i] + pts[j]) / 2.0) or GateLamps.near(way, pts[j]):
 				continue
 			if best < 0 or absf(d - 6.5) < absf(pts[i].distance_to(pts[best]) - 6.5):
 				best = j

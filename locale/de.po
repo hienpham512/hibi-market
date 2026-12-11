@@ -117,9 +117,6 @@ msgstr "%s angelt jetzt hier: Sein Fang ist jeden Tag zu haben."
 msgid "%s has a new story chapter"
 msgstr "%s hat ein neues Kapitel"
 
-msgid "%s has come to the market"
-msgstr "%s ist auf den Markt gekommen"
-
 msgid "%s has nothing left to put out at %s: the storehouse is out of its goods."
 msgstr "%s hat bei %s nichts mehr zum Auslegen: Im Lager sind seine Waren aus."
 
@@ -1539,6 +1536,12 @@ msgstr "Heute verdient"
 msgid "East hill"
 msgstr "Osthügel"
 
+msgid "East meadows"
+msgstr "Ostwiesen"
+
+msgid "East terraces"
+msgstr "Ostterrassen"
+
 msgid "East town"
 msgstr "Oststadt"
 
@@ -1886,6 +1889,9 @@ msgstr "Paravent"
 
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Essensstände kochen ihre Gerichte aus deinen Zutaten.\nWähle die Portionen und Kochen: Fertig gehen sie direkt ins Regal."
+
+msgid "For rent"
+msgstr "Zu vermieten"
 
 msgid "For the %s."
 msgstr "Für: %s."
@@ -3306,6 +3312,12 @@ msgstr "Nori-Onigiri"
 msgid "Norimaki"
 msgstr "Norimaki"
 
+msgid "North ridge"
+msgstr "Nordgrat"
+
+msgid "North-east terraces"
+msgstr "Nordostterrassen"
+
 msgid "Not enough coins for what is in the cart."
 msgstr "Nicht genug Münzen für den Korb."
 
@@ -3366,8 +3378,8 @@ msgstr "Noch ist nichts fertig"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Noch liegt nichts aus: Tippe auf einen Stand und wähle, was er verkauft, oder nutze Wie gestern."
 
-msgid "Nothing new. Tips, rare customers and finds, stalls out of stock and ships are told here; they clear themselves after a game day."
-msgstr "Nichts Neues. Trinkgeld, seltene Kunden und Funde, ausverkaufte Stände und Schiffe stehen hier; sie verschwinden nach einem Spieltag."
+msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
+msgstr "Nichts Neues. Trinkgelder, seltene Funde, ausverkaufte Stände und Schiffe werden hier gemeldet; sie verschwinden nach einem Spieltag."
 
 msgid "Nothing put out"
 msgstr "Nichts ausgelegt"
@@ -3515,6 +3527,9 @@ msgstr "Freigeschaltet bei"
 
 msgid "Opens at %d hearts"
 msgstr "Ab %d Herzen"
+
+msgid "Opens later"
+msgstr "Später"
 
 msgid "Orchard"
 msgstr "Obstgarten"
@@ -3866,9 +3881,6 @@ msgstr "Viehzüchter"
 
 msgid "Rare"
 msgstr "Selten"
-
-msgid "Rare customers"
-msgstr "Seltene Gäste"
 
 msgid "Rare finds"
 msgstr "Seltene Funde"
@@ -4385,6 +4397,9 @@ msgstr "Sota fand einen alten Köder im Schilf. Tetsu drehte ihn lange in den H�
 
 msgid "Sounds"
 msgstr "Geräusche"
+
+msgid "South-west shore"
+msgstr "Südwestufer"
 
 msgid "Soy sauce"
 msgstr "Sojasauce"
@@ -5343,6 +5358,12 @@ msgstr "Begrüße deine ersten 2 Bewohner"
 msgid "Well-loved"
 msgstr "beliebt"
 
+msgid "West fields"
+msgstr "Westfelder"
+
+msgid "West wood"
+msgstr "Westwald"
+
 msgid "What customers need"
 msgstr "Was Kunden brauchen"
 
@@ -5553,6 +5574,9 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi bringt den Läden Glück, die sie mag. Seit drei Nächten späht sie in deinen."
 
+msgid "a day"
+msgstr "pro Tag"
+
 msgid "a food stall"
 msgstr "einem Essensstand"
 
@@ -5606,9 +5630,6 @@ msgstr "legt ab in %s"
 
 msgid "make it at the feed mill."
 msgstr "stelle es in der Futtermühle her."
-
-msgid "rent %s a day"
-msgstr "Miete %s am Tag"
 
 msgid "seeds"
 msgstr "(Samen)"
