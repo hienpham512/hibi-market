@@ -16,7 +16,7 @@ func _ready() -> void:
 	ModalGate.join(self)
 	layer = 46
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.03, 0.08, 0.35)
+	shade.color = Color(0.02, 0.02, 0.06, 0.6)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var card: UiPanel = UiPanel.make(&"sheet", Vector4(26, 14, 26, 20))
@@ -28,6 +28,10 @@ func _ready() -> void:
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.custom_minimum_size = Vector2(400, 0)
 	add_child(card)
+	var solid := (card.get_theme_stylebox(&"panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	if solid != null:  # (over a window: a solid sheet, so nothing behind shows through the words)
+		solid.bg_color.a = 0.97
+		card.add_theme_stylebox_override(&"panel", solid)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 10)
 	card.add_child(col)

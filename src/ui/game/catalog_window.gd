@@ -163,8 +163,32 @@ static func _signature(nodes: Array[Node]) -> String:
 
 
 ## A card: the full art, its name, a line under it (price, count, level), dim when it can't be chosen.
+## Polish-01 item 38: when set, every card whose picture is a known thing gets a small "i" in its corner that opens
+## its details (info_for(icon id) returns false for ids it doesn't know: no "i" then).
+var info_for: Callable
+
+
 func card(icon_id: String, name_text: String, sub: String, enabled: bool, action: Callable, sub_colour: Color = Color("ffd27a")) -> Button:
 	var b := Button.new()
+	if info_for.is_valid() and bool(info_for.call(icon_id, true)):
+		var i := Button.new()
+		i.text = "i"
+		i.tooltip_text = tr("Details")
+		i.focus_mode = Control.FOCUS_NONE
+		i.custom_minimum_size = Vector2(22, 22)
+		i.add_theme_font_override(&"font", UiStyle.TITLE_FONT)
+		i.add_theme_font_size_override(&"font_size", UiStyle.text_size(11))
+		var dot := StyleBoxFlat.new()
+		dot.bg_color = Color(0.12, 0.13, 0.25, 0.9)
+		dot.border_color = Color(1.0, 0.82, 0.48, 0.8)
+		dot.set_border_width_all(1)
+		dot.set_corner_radius_all(11)
+		for st: String in ["normal", "hover", "pressed"]:
+			i.add_theme_stylebox_override(st, dot)
+		i.position = Vector2(CARD.x - 28, 6)
+		i.z_index = 2
+		i.pressed.connect(func() -> void: info_for.call(icon_id, false))
+		b.add_child(i)
 	b.custom_minimum_size = CARD
 	b.tooltip_text = name_text
 	b.disabled = not enabled

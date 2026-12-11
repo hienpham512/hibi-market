@@ -681,6 +681,9 @@ msgstr "Mua và khai hoang"
 msgid "Buy and flood the paddies"
 msgstr "Mua và dẫn nước vào ruộng"
 
+msgid "Buy for"
+msgstr "Giá mua"
+
 msgid "Buy it in the shop first."
 msgstr "Hãy mua ở cửa hàng trước."
 
@@ -1073,6 +1076,9 @@ msgstr "Giao"
 
 msgid "Deliver %d orders"
 msgstr "Giao %d đơn hàng"
+
+msgid "Details"
+msgstr "Chi tiết"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Tôi kể chưa về cái mồi câu bị mất? Con cá chép to nhất hồ đã đớp mất."
@@ -1599,6 +1605,9 @@ msgstr "Trồng trọt và làm hàng ở nông trại, bày hàng lên sạp b�
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Hãy trồng và sao trà ở trang trại, tôi sẽ mở lại quán trà."
 
+msgid "Grows in"
+msgstr "Thời gian lớn"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Lớn trong %s; mỗi ô cho %d để bán hoặc nấu."
 
@@ -1661,6 +1670,9 @@ msgstr "Thu hoạch 3 ruộng"
 
 msgid "Harvest Book"
 msgstr "Sổ thu hoạch"
+
+msgid "Harvest per plot"
+msgstr "Thu hoạch mỗi ô"
 
 msgid "Harvested: %d"
 msgstr "Thu hoạch: %d"
@@ -1739,9 +1751,6 @@ msgstr "Cao"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thưởng doanh thu đêm đó)"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "Giá cao hơn: thêm xu, nhưng vài khách bỏ qua"
 
 msgid "Hint: %s"
 msgstr "Gợi ý: %s"
@@ -1865,6 +1874,9 @@ msgstr "Sẽ chắn mất đường"
 
 msgid "Its front needs a path"
 msgstr "Phía trước cần có đường"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "Giá cố định; các ưu đãi đặc biệt (thời tiết, mùa, món đặc biệt trong ngày) sẽ làm tăng giá."
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -2190,11 +2202,11 @@ msgstr "Thấp"
 msgid "Low table"
 msgstr "Bàn thấp"
 
-msgid "Lower price: sells surely"
-msgstr "Giá thấp hơn: chắc chắn bán được"
-
 msgid "Lv %d"
 msgstr "Cấp %d"
+
+msgid "Made at %s from"
+msgstr "Làm ở %s từ"
 
 msgid "Make"
 msgstr "Làm"
@@ -2754,6 +2766,9 @@ msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Hãy mở vùng nước này trước (cửa hàng của Tama, Vùng nước)."
 
+msgid "Opens at"
+msgstr "Mở ở"
+
 msgid "Opens at %d hearts"
 msgstr "Mở khi có %d tim"
 
@@ -3207,6 +3222,9 @@ msgstr "Nigiri cá tráp"
 msgid "Seaside"
 msgstr "ven biển"
 
+msgid "Season"
+msgstr "Mùa"
+
 msgid "See their order"
 msgstr "Xem đơn hàng"
 
@@ -3248,6 +3266,9 @@ msgstr "Người bán và phụ việc đang làm"
 
 msgid "Selling"
 msgstr "Đang bán"
+
+msgid "Sells for"
+msgstr "Bán được"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
@@ -3432,6 +3453,9 @@ msgstr "Đơn đặc biệt"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "Đơn đặc biệt: đã giao %d, hết hạn %d"
 
+msgid "Special today: it sells for ×%d."
+msgstr "Đặc biệt hôm nay: bán được ×%d."
+
 msgid "Special ×2"
 msgstr "Món đặc biệt ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "Dâu tây"
 msgid "Street lantern"
 msgstr "Đèn đường"
 
-msgid "Suggested price"
-msgstr "Giá gợi ý"
-
 msgid "Summer"
 msgstr "Mùa hè"
 
@@ -3608,6 +3629,9 @@ msgstr "Chụp (Space)"
 
 msgid "Taken orders"
 msgstr "Đơn đã nhận"
+
+msgid "Takes"
+msgstr "Mất"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Giảm một nửa thời gian còn lại của cây đang lớn."
@@ -3665,9 +3689,6 @@ msgstr "Chạm khoảnh đất trống cạnh ruộng và xây chuồng gà."
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Chạm xưởng làm ra món đó (biển hiệu cho biết xưởng làm gì)."
-
-msgid "Tap to change the price"
-msgstr "Chạm để đổi giá"
 
 msgid "Task done!"
 msgstr "Xong việc!"
@@ -4176,6 +4197,9 @@ msgstr "Usagi"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Thỏ ngọc xuống trần vào những đêm trăng tròn để mua gạo làm mochi. Cô bảo gạo trên cung trăng khô quá."
 
+msgid "Used to make"
+msgstr "Dùng để làm"
+
 msgid "Vegetable stall"
 msgstr "Sạp rau"
 
@@ -4413,6 +4437,9 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi mang may mắn đến những cửa hàng cô bé thích. Đã ba đêm cô bé lén nhìn cửa hàng của bạn."
 
+msgid "a food stall"
+msgstr "quầy đồ ăn"
+
 msgid "a new face may visit (%s)"
 msgstr "có thể có khách mới ghé (%s)"
 
@@ -4424,6 +4451,9 @@ msgstr "ở quầy"
 
 msgid "back in %s"
 msgstr "quay lại sau %s"
+
+msgid "each"
+msgstr "mỗi cái"
 
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."
@@ -4449,11 +4479,17 @@ msgstr "hãy làm ở cối xay thức ăn."
 msgid "seeds"
 msgstr "(hạt giống)"
 
+msgid "sells for"
+msgstr "bán được"
+
 msgid "sells your %s"
 msgstr "bán %s của bạn"
 
 msgid "sold out at %s"
 msgstr "bán hết lúc %s"
+
+msgid "special ×%d"
+msgstr "đặc biệt ×%d"
 
 msgid "sweet treats"
 msgstr "bánh kẹo"

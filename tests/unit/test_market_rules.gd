@@ -114,7 +114,7 @@ func test_goals_orders_and_prices() -> void:
 	coins = game.coins
 	var dear: BackendResult = _ask(&"sell", {"store": "vegetable", "night": false, "spend": 1.0})
 	var price: int = (game.items[&"daikon"] as ItemData).price
-	assert_eq(int(dear.data.paid), int(round(price * 1.3 * Demand.bonus(game.now(), "daikon"))), "dear prices: more each (times the weather's factor, D221)")
+	assert_eq(int(dear.data.paid), price * MarketRules.special(game, "daikon"), "a fixed price, times its special only (polish-01 item 17)")
 	var back := GameState.new()
 	back.from_dict(JSON.parse_string(JSON.stringify(game.to_dict())))
 	assert_true(back.goals_done.has("c1_plant") and int(back.prices["daikon"]) == 1 and back.chapter == 2, "goals, prices, the chapter are saved")
@@ -131,7 +131,7 @@ func test_sales_while_away() -> void:
 	var coins: int = game.coins
 	var r: BackendResult = _ask(&"away_sales", {})
 	assert_eq(int(r.data.sold), 5, "one good every %d s while away" % MarketRules.AWAY_SALE_SECONDS)
-	assert_eq(game.coins, coins + 5 * (game.items[&"daikon"] as ItemData).price, "paid at the day's price")
+	assert_eq(game.coins, coins + 5 * MarketRules.sell_price(game, game.items[&"daikon"] as ItemData), "paid at the day's price")
 	assert_eq(int(_ask(&"away_sales", {}).data.sold), 0, "counted once")
 	game.free()
 

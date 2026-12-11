@@ -3972,3 +3972,15 @@ thing never blocks itself, a footprint follows its move. Item 39 adds the allowe
 - **7:** after a claim (goals, the daily gift, Book rewards, fair prizes, returning lost things) a card lists everything
   it gave (`StateDiff.between` before and after).
 - Smoke: no errors, median 9.1 ms.
+
+## D281 — Polish-01 items 5, 17, 38: details for everything, fixed sell prices (11 Dec 2026)
+- **17:** fixed sell prices; only specials change them (×2 weather or season, ×2 the day's special, ×3 both). The price
+  setting button left the stall's Setup tab: each good shows its price and ×special there. See economy.md.
+- **38:** every card in the farm store and the storehouse has a small "i": a details card (`InfoCard`, over the window,
+  which stays): a good's sell price and special, seed price, grow time, harvest per plot, season, where it is made,
+  from what and how long, and what it goes into; a farm item's price and use; a decoration's price, atmosphere and
+  level (`GamePlay.open_info`).
+- **5:** clicking a decoration on the farm opens its details (and it lights up under the mouse); a workshop's recipes
+  show what each good sells for beside its time and ingredients; a plot's seed choices show grow time, harvest and
+  price; a growing crop shows its harvest and price with the time left. Stalls show price and special (17). Pop-ups
+  over windows (details, confirmations) have a solid sheet so nothing behind shows through their words.

@@ -681,6 +681,9 @@ msgstr "土地を買って開墾する"
 msgid "Buy and flood the paddies"
 msgstr "田んぼを買って水を張る"
 
+msgid "Buy for"
+msgstr "買値"
+
 msgid "Buy it in the shop first."
 msgstr "先にお店で買ってください。"
 
@@ -1073,6 +1076,9 @@ msgstr "届ける"
 
 msgid "Deliver %d orders"
 msgstr "注文を%d件届ける"
+
+msgid "Details"
+msgstr "くわしく"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "なくした疑似餌の話はしたかな？湖いちばんの大鯉に持っていかれたんだ。"
@@ -1599,6 +1605,9 @@ msgstr "畑で育てて品物を作り、いつでも店に並べましょう。
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "畑で茶葉を育てて焙じてくれたら、また茶屋を開きます。"
 
+msgid "Grows in"
+msgstr "育つまで"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
 
@@ -1661,6 +1670,9 @@ msgstr "畑を3回収穫する"
 
 msgid "Harvest Book"
 msgstr "収穫図鑑"
+
+msgid "Harvest per plot"
+msgstr "1区画の収穫"
 
 msgid "Harvested: %d"
 msgstr "収穫：%d"
@@ -1739,9 +1751,6 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売上アップ）"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "高め：もうけは増えますが、買わないお客さんも"
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
@@ -1865,6 +1874,9 @@ msgstr "道をふさいでしまいます"
 
 msgid "Its front needs a path"
 msgstr "正面に道が必要です"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "値段は決まっています。特売（天気、季節、今日の目玉）のときに上がります。"
 
 msgid "Ittan-momen"
 msgstr "一反木綿"
@@ -2190,11 +2202,11 @@ msgstr "低"
 msgid "Low table"
 msgstr "ちゃぶ台"
 
-msgid "Lower price: sells surely"
-msgstr "安め：確実に売れます"
-
 msgid "Lv %d"
 msgstr "Lv %d"
+
+msgid "Made at %s from"
+msgstr "%sで作る材料"
 
 msgid "Make"
 msgstr "作る"
@@ -2754,6 +2766,9 @@ msgstr "店のタブを開いて、その店を選びます。"
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "まずこの水辺を開きましょう（たまの店の「水辺」）。"
 
+msgid "Opens at"
+msgstr "解放"
+
 msgid "Opens at %d hearts"
 msgstr "ハート%dで開きます"
 
@@ -3207,6 +3222,9 @@ msgstr "鯛のにぎり"
 msgid "Seaside"
 msgstr "海辺の"
 
+msgid "Season"
+msgstr "季節"
+
 msgid "See their order"
 msgstr "注文を見る"
 
@@ -3248,6 +3266,9 @@ msgstr "働いている売り子と手伝い"
 
 msgid "Selling"
 msgstr "販売中"
+
+msgid "Sells for"
+msgstr "売値"
 
 msgid "Senbei"
 msgstr "せんべい"
@@ -3432,6 +3453,9 @@ msgstr "特別な注文"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "特別な注文：%d件届けた、%d件期限切れ"
 
+msgid "Special today: it sells for ×%d."
+msgstr "今日は特売：×%dで売れます。"
+
 msgid "Special ×2"
 msgstr "本日の品 ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "いちご"
 msgid "Street lantern"
 msgstr "街灯"
 
-msgid "Suggested price"
-msgstr "おすすめ価格"
-
 msgid "Summer"
 msgstr "夏"
 
@@ -3608,6 +3629,9 @@ msgstr "撮る (Space)"
 
 msgid "Taken orders"
 msgstr "受けた注文"
+
+msgid "Takes"
+msgstr "かかる時間"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "育っている作物の残り時間を半分にします。"
@@ -3665,9 +3689,6 @@ msgstr "畑のそばの空き地をタップして、鶏小屋を建てます。
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "それを作る工房をタップします（看板に作るものが描いてあります）。"
-
-msgid "Tap to change the price"
-msgstr "タップで値段を変える"
 
 msgid "Task done!"
 msgstr "お題達成！"
@@ -4176,6 +4197,9 @@ msgstr "兎"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "兎は満月の夜に、お餅用のお米を買いに降りてきます。月のお米はパサパサなんだそうです。"
 
+msgid "Used to make"
+msgstr "使い道"
+
 msgid "Vegetable stall"
 msgstr "八百屋の屋台"
 
@@ -4413,6 +4437,9 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子は気に入ったお店に福を運びます。もう三晩、あなたのお店をのぞいています。"
 
+msgid "a food stall"
+msgstr "食べ物の屋台"
+
 msgid "a new face may visit (%s)"
 msgstr "新しいお客さんが来るかも（%s）"
 
@@ -4424,6 +4451,9 @@ msgstr "カウンターで"
 
 msgid "back in %s"
 msgstr "あと%sで帰港"
+
+msgid "each"
+msgstr "ずつ"
 
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
@@ -4449,11 +4479,17 @@ msgstr "飼料小屋で作りましょう。"
 msgid "seeds"
 msgstr "の種"
 
+msgid "sells for"
+msgstr "売値"
+
 msgid "sells your %s"
 msgstr "あなたの%sを売ります"
 
 msgid "sold out at %s"
 msgstr "%sに売り切れ"
+
+msgid "special ×%d"
+msgstr "特売 ×%d"
 
 msgid "sweet treats"
 msgstr "お菓子"

@@ -681,6 +681,9 @@ msgstr "땅을 사서 개간하기"
 msgid "Buy and flood the paddies"
 msgstr "논을 사서 물 대기"
 
+msgid "Buy for"
+msgstr "구매가"
+
 msgid "Buy it in the shop first."
 msgstr "먼저 상점에서 사세요."
 
@@ -1073,6 +1076,9 @@ msgstr "배달"
 
 msgid "Deliver %d orders"
 msgstr "주문 %d건 배달하기"
+
+msgid "Details"
+msgstr "자세히"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "내가 잃어버린 미끼 얘기 했던가? 호수에서 제일 큰 잉어가 물고 갔지."
@@ -1599,6 +1605,9 @@ msgstr "농장에서 키우고 물건을 만들어 언제든 가게를 채우세
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "농장에서 찻잎을 길러 덖어 주면, 찻집을 다시 열게요."
 
+msgid "Grows in"
+msgstr "자라는 시간"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
 
@@ -1661,6 +1670,9 @@ msgstr "밭 3번 수확하기"
 
 msgid "Harvest Book"
 msgstr "수확 도감"
+
+msgid "Harvest per plot"
+msgstr "밭 하나 수확량"
 
 msgid "Harvested: %d"
 msgstr "수확: %d"
@@ -1739,9 +1751,6 @@ msgstr "높음"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "분위기가 높을 때; 들른 가게에 행운을 줌 (그날 밤 판매 보너스)"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "높은 가격: 더 벌지만 지나치는 손님도 있어요"
 
 msgid "Hint: %s"
 msgstr "힌트: %s"
@@ -1865,6 +1874,9 @@ msgstr "길을 막아요"
 
 msgid "Its front needs a path"
 msgstr "앞에 길이 필요해요"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "가격은 정해져 있어요. 특가(날씨, 계절, 오늘의 특선) 때 올라요."
 
 msgid "Ittan-momen"
 msgstr "잇탄모멘"
@@ -2190,11 +2202,11 @@ msgstr "낮음"
 msgid "Low table"
 msgstr "앉은뱅이 탁자"
 
-msgid "Lower price: sells surely"
-msgstr "낮은 가격: 확실히 팔려요"
-
 msgid "Lv %d"
 msgstr "Lv %d"
+
+msgid "Made at %s from"
+msgstr "%s에서 만드는 재료"
 
 msgid "Make"
 msgstr "만들기"
@@ -2754,6 +2766,9 @@ msgstr "가게 탭을 열고 그 가게를 골라요."
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
 
+msgid "Opens at"
+msgstr "열리는 시점"
+
 msgid "Opens at %d hearts"
 msgstr "하트 %d개에 열려요"
 
@@ -3207,6 +3222,9 @@ msgstr "도미 초밥"
 msgid "Seaside"
 msgstr "바닷가의"
 
+msgid "Season"
+msgstr "계절"
+
 msgid "See their order"
 msgstr "주문 보기"
 
@@ -3248,6 +3266,9 @@ msgstr "일하는 점원과 도우미"
 
 msgid "Selling"
 msgstr "판매 중"
+
+msgid "Sells for"
+msgstr "판매가"
 
 msgid "Senbei"
 msgstr "센베이"
@@ -3432,6 +3453,9 @@ msgstr "특별 주문"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "특별 주문: %d건 전달, %d건 만료"
 
+msgid "Special today: it sells for ×%d."
+msgstr "오늘 특가: ×%d로 팔려요."
+
 msgid "Special ×2"
 msgstr "오늘의 상품 ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "딸기"
 msgid "Street lantern"
 msgstr "가로등"
 
-msgid "Suggested price"
-msgstr "추천 가격"
-
 msgid "Summer"
 msgstr "여름"
 
@@ -3608,6 +3629,9 @@ msgstr "찍기 (Space)"
 
 msgid "Taken orders"
 msgstr "받은 주문"
+
+msgid "Takes"
+msgstr "걸리는 시간"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "자라는 작물의 남은 시간을 절반으로 줄여요."
@@ -3665,9 +3689,6 @@ msgstr "밭 옆 빈터를 탭해서 닭장을 지어요."
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "그걸 만드는 공방을 탭해요 (간판에 만드는 물건이 그려져 있어요)."
-
-msgid "Tap to change the price"
-msgstr "눌러서 가격 바꾸기"
 
 msgid "Task done!"
 msgstr "과제 완료!"
@@ -4176,6 +4197,9 @@ msgstr "우사기"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "우사기는 보름달 밤마다 떡을 만들 쌀을 사러 내려와요. 달의 쌀은 너무 퍼석하대요."
 
+msgid "Used to make"
+msgstr "재료로 쓰이는 곳"
+
 msgid "Vegetable stall"
 msgstr "채소 노점"
 
@@ -4413,6 +4437,9 @@ msgstr "자시키와라시"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "자시키와라시는 마음에 드는 가게에 복을 가져와요. 벌써 사흘 밤째 당신 가게를 엿보고 있어요."
 
+msgid "a food stall"
+msgstr "음식 노점"
+
 msgid "a new face may visit (%s)"
 msgstr "새 손님이 올지도 몰라요 (%s)"
 
@@ -4424,6 +4451,9 @@ msgstr "계산대에서"
 
 msgid "back in %s"
 msgstr "%s 후 귀항"
+
+msgid "each"
+msgstr "개당"
 
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."
@@ -4449,11 +4479,17 @@ msgstr "사료 방앗간에서 만드세요."
 msgid "seeds"
 msgstr "씨앗"
 
+msgid "sells for"
+msgstr "판매가"
+
 msgid "sells your %s"
 msgstr "당신의 %s을(를) 팔아요"
 
 msgid "sold out at %s"
 msgstr "%s에 매진"
+
+msgid "special ×%d"
+msgstr "특가 ×%d"
 
 msgid "sweet treats"
 msgstr "과자"

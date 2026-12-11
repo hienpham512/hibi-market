@@ -681,6 +681,9 @@ msgstr "Comprar y desbrozar"
 msgid "Buy and flood the paddies"
 msgstr "Comprar e inundar los arrozales"
 
+msgid "Buy for"
+msgstr "Precio de compra"
+
 msgid "Buy it in the shop first."
 msgstr "Cómpralo primero en la tienda."
 
@@ -1073,6 +1076,9 @@ msgstr "Entregar"
 
 msgid "Deliver %d orders"
 msgstr "Entregar %d pedidos"
+
+msgid "Details"
+msgstr "Detalles"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "¿Te conté del señuelo que perdí? Se lo llevó la carpa más grande del lago."
@@ -1599,6 +1605,9 @@ msgstr "Cultiva y elabora en la granja, y llena tus puestos cuando quieras: el m
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Cultiva hojas de té y tuéstalas en la granja, y volveré a abrir la casa de té."
 
+msgid "Grows in"
+msgstr "Crece en"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Crece en %s; cada parcela da %d para vender o cocinar."
 
@@ -1661,6 +1670,9 @@ msgstr "Cosecha 3 campos"
 
 msgid "Harvest Book"
 msgstr "Libro de cosechas"
+
+msgid "Harvest per plot"
+msgstr "Cosecha por parcela"
 
 msgid "Harvested: %d"
 msgstr "Cosechado: %d"
@@ -1739,9 +1751,6 @@ msgstr "Alto"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "Buen ambiente; trae suerte a la tienda que visita (ventas extra esa noche)"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "Precio más alto: más monedas, algunos clientes pasan de largo"
 
 msgid "Hint: %s"
 msgstr "Pista: %s"
@@ -1865,6 +1874,9 @@ msgstr "Bloquearía un camino"
 
 msgid "Its front needs a path"
 msgstr "Necesita un camino delante"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "Su precio es fijo; las ofertas especiales (tiempo, estación, especial del día) lo suben."
 
 msgid "Ittan-momen"
 msgstr "Ittan-momen"
@@ -2190,11 +2202,11 @@ msgstr "Bajo"
 msgid "Low table"
 msgstr "Mesa baja"
 
-msgid "Lower price: sells surely"
-msgstr "Precio más bajo: se vende seguro"
-
 msgid "Lv %d"
 msgstr "Nv. %d"
+
+msgid "Made at %s from"
+msgstr "Se hace en %s con"
 
 msgid "Make"
 msgstr "Hacer"
@@ -2754,6 +2766,9 @@ msgstr "Abre la pestaña de tiendas y elige la tienda."
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Abre primero esta agua (tienda de Tama, Aguas)."
 
+msgid "Opens at"
+msgstr "Se desbloquea en"
+
 msgid "Opens at %d hearts"
 msgstr "Se abre con %d corazones"
 
@@ -3207,6 +3222,9 @@ msgstr "Nigiri de besugo"
 msgid "Seaside"
 msgstr "costero"
 
+msgid "Season"
+msgstr "Estación"
+
 msgid "See their order"
 msgstr "Ver su pedido"
 
@@ -3248,6 +3266,9 @@ msgstr "Vendedores y ayudantes trabajando"
 
 msgid "Selling"
 msgstr "Vendiendo"
+
+msgid "Sells for"
+msgstr "Se vende por"
 
 msgid "Senbei"
 msgstr "Senbei"
@@ -3432,6 +3453,9 @@ msgstr "Pedidos especiales"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "Pedidos especiales: %d entregados, %d caducados"
 
+msgid "Special today: it sells for ×%d."
+msgstr "Especial de hoy: se vende ×%d."
+
 msgid "Special ×2"
 msgstr "Especial ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "Fresas"
 msgid "Street lantern"
 msgstr "Farol de calle"
 
-msgid "Suggested price"
-msgstr "Precio sugerido"
-
 msgid "Summer"
 msgstr "Verano"
 
@@ -3608,6 +3629,9 @@ msgstr "Hacer foto (Espacio)"
 
 msgid "Taken orders"
 msgstr "Pedidos aceptados"
+
+msgid "Takes"
+msgstr "Tarda"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Quita la mitad del tiempo restante a un cultivo."
@@ -3665,9 +3689,6 @@ msgstr "Toca el solar vacío del gallinero junto a los campos y constrúyelo."
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Toca el taller que lo hace (su letrero muestra lo que hace)."
-
-msgid "Tap to change the price"
-msgstr "Toca para cambiar el precio"
 
 msgid "Task done!"
 msgstr "¡Tarea hecha!"
@@ -4176,6 +4197,9 @@ msgstr "Usagi"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Usagi baja las noches de luna llena a comprar arroz para su mochi. Dice que el arroz de la luna está demasiado seco."
 
+msgid "Used to make"
+msgstr "Sirve para hacer"
+
 msgid "Vegetable stall"
 msgstr "Puesto de verduras"
 
@@ -4413,6 +4437,9 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi trae suerte a las tiendas que le gustan. Lleva tres noches espiando la tuya."
 
+msgid "a food stall"
+msgstr "un puesto de comida"
+
 msgid "a new face may visit (%s)"
 msgstr "puede venir una cara nueva (%s)"
 
@@ -4424,6 +4451,9 @@ msgstr "en el mostrador"
 
 msgid "back in %s"
 msgstr "vuelve en %s"
+
+msgid "each"
+msgstr "cada uno"
 
 msgid "grow rice in the fields."
 msgstr "cultiva arroz en los campos."
@@ -4449,11 +4479,17 @@ msgstr "hazlo en el molino de pienso."
 msgid "seeds"
 msgstr "(semillas)"
 
+msgid "sells for"
+msgstr "se vende por"
+
 msgid "sells your %s"
 msgstr "vende tus %s"
 
 msgid "sold out at %s"
 msgstr "agotado a las %s"
+
+msgid "special ×%d"
+msgstr "especial ×%d"
 
 msgid "sweet treats"
 msgstr "dulces"

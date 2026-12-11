@@ -418,12 +418,9 @@ func _sell(r: BackendRequest) -> BackendResult:
 			out_at[store] = game.now() - game.market_open_at
 			game.today["sold_out_at"] = out_at
 	var night: bool = bool(r.payload.get("night", false))
-	var spend: float = float(r.payload.get("spend", 1.0)) * PRICE_FACTOR[price_setting(game, key) + 1] \
-		* Demand.bonus(game.now(), key)  # (D221: wanted in this weather or season: it sells for more)
-	# D250 (D244): every sale pays coins, by day and by night; a customer may leave kokorozuke as a tip.
-	var paid: int = maxi(1, int(round(item.price * spend)))
-	if String(game.today.get("special", "")) == key:  # (today's special sells for double: D93)
-		paid *= 2
+	# Polish-01 item 17 (the owner: "fixed sell prices; they change only during specials, ×2, ×3, set by the weather and
+	# the day"): a good sells for its price times its special now (D250: every sale pays coins; tips come apart).
+	var paid: int = sell_price(game, item)
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid
@@ -590,7 +587,23 @@ static func price_setting(state: GameState, item: String) -> int:
 
 ## What a good sells for at its setting (coins, before a customer's tier).
 static func price_of(state: GameState, item: ItemData) -> int:
-	return maxi(1, int(round(item.price * PRICE_FACTOR[price_setting(state, String(item.id)) + 1])))
+	return sell_price(state, item)
+
+
+## Polish-01 item 17: a good's special now: ×2 when the weather or the season wants it (Demand), ×2 when it is
+## today's special (D93), ×3 when both. 1 otherwise.
+static func special(state: GameState, item_id: String) -> int:
+	var m: int = 1
+	if Demand.is_wanted(state.now(), item_id):
+		m += 1
+	if String(state.today.get("special", "")) == item_id:
+		m += 1
+	return m
+
+
+## What a good sells for now: its fixed price times its special.
+static func sell_price(state: GameState, item: ItemData) -> int:
+	return maxi(1, item.price * special(state, String(item.id)))
 
 
 ## While the game was closed: each stocked store sold one good every AWAY_SALE_SECONDS (at most AWAY_MAX_SECONDS

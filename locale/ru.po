@@ -681,6 +681,9 @@ msgstr "Купить и расчистить"
 msgid "Buy and flood the paddies"
 msgstr "Купить и залить рисовые поля"
 
+msgid "Buy for"
+msgstr "Цена покупки"
+
 msgid "Buy it in the shop first."
 msgstr "Сначала купите в лавке."
 
@@ -1073,6 +1076,9 @@ msgstr "Отдать"
 
 msgid "Deliver %d orders"
 msgstr "Выполнить заказов: %d"
+
+msgid "Details"
+msgstr "Подробнее"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "Я рассказывал про блесну, что потерял? Её утащил самый большой карп в озере."
@@ -1599,6 +1605,9 @@ msgstr "Выращивайте и делайте товары на ферме и
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "Вырастите и обжарьте чай на ферме — и я снова открою чайный дом."
 
+msgid "Grows in"
+msgstr "Растёт"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
 
@@ -1661,6 +1670,9 @@ msgstr "Соберите урожай с 3 полей"
 
 msgid "Harvest Book"
 msgstr "Книга урожая"
+
+msgid "Harvest per plot"
+msgstr "Урожай с грядки"
 
 msgid "Harvested: %d"
 msgstr "Собрано: %d"
@@ -1739,9 +1751,6 @@ msgstr "Высокое"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "При хорошей атмосфере; приносит удачу лавке, которую посетит (бонус к продажам на ночь)"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "Цена выше: больше монет, но некоторые проходят мимо"
 
 msgid "Hint: %s"
 msgstr "Подсказка: %s"
@@ -1865,6 +1874,9 @@ msgstr "Это перекроет дорожку"
 
 msgid "Its front needs a path"
 msgstr "Перед ним нужна дорожка"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "Цена постоянная; её поднимают акции (погода, сезон, товар дня)."
 
 msgid "Ittan-momen"
 msgstr "Иттан-момэн"
@@ -2190,11 +2202,11 @@ msgstr "Низкое"
 msgid "Low table"
 msgstr "Низкий столик"
 
-msgid "Lower price: sells surely"
-msgstr "Цена ниже: продастся наверняка"
-
 msgid "Lv %d"
 msgstr "Ур. %d"
+
+msgid "Made at %s from"
+msgstr "Делается в %s из"
 
 msgid "Make"
 msgstr "Сделать"
@@ -2754,6 +2766,9 @@ msgstr "Откройте вкладку лавок и выберите нужн�
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
 
+msgid "Opens at"
+msgstr "Открывается на"
+
 msgid "Opens at %d hearts"
 msgstr "Откроется при %d сердечках"
 
@@ -3207,6 +3222,9 @@ msgstr "Нигири с дорадой"
 msgid "Seaside"
 msgstr "приморский"
 
+msgid "Season"
+msgstr "Сезон"
+
 msgid "See their order"
 msgstr "Посмотреть заказ"
 
@@ -3248,6 +3266,9 @@ msgstr "Продавцы и помощники за работой"
 
 msgid "Selling"
 msgstr "Торгует"
+
+msgid "Sells for"
+msgstr "Продаётся за"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
@@ -3432,6 +3453,9 @@ msgstr "Особые заказы"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "Особые заказы: доставлено %d, просрочено %d"
 
+msgid "Special today: it sells for ×%d."
+msgstr "Сегодня акция: продаётся ×%d."
+
 msgid "Special ×2"
 msgstr "Особое ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "Клубника"
 msgid "Street lantern"
 msgstr "Уличный фонарь"
 
-msgid "Suggested price"
-msgstr "Рекомендуемая цена"
-
 msgid "Summer"
 msgstr "Лето"
 
@@ -3608,6 +3629,9 @@ msgstr "Снимок (Пробел)"
 
 msgid "Taken orders"
 msgstr "Принятые заказы"
+
+msgid "Takes"
+msgstr "Занимает"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "Сокращает оставшееся время роста вдвое."
@@ -3665,9 +3689,6 @@ msgstr "Нажмите на пустое место курятника у гря
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "Нажмите на мастерскую, которая это делает (на вывеске видно, что она делает)."
-
-msgid "Tap to change the price"
-msgstr "Нажмите, чтобы изменить цену"
 
 msgid "Task done!"
 msgstr "Задание выполнено!"
@@ -4176,6 +4197,9 @@ msgstr "Усаги"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "Усаги спускается в ночи полнолуния купить риса для моти. Говорит, лунный рис слишком сухой."
 
+msgid "Used to make"
+msgstr "Используется для"
+
 msgid "Vegetable stall"
 msgstr "Овощной прилавок"
 
@@ -4413,6 +4437,9 @@ msgstr "Дзасики-вараси"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Дзасики-варасия приносит удачу лавкам, которые ей нравятся. Уже три ночи она заглядывает в вашу."
 
+msgid "a food stall"
+msgstr "лавке с едой"
+
 msgid "a new face may visit (%s)"
 msgstr "может заглянуть новое лицо (%s)"
 
@@ -4424,6 +4451,9 @@ msgstr "у прилавка"
 
 msgid "back in %s"
 msgstr "вернётся через %s"
+
+msgid "each"
+msgstr "за штуку"
 
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
@@ -4449,11 +4479,17 @@ msgstr "сделайте его на кормовой мельнице."
 msgid "seeds"
 msgstr "(семена)"
 
+msgid "sells for"
+msgstr "продаётся за"
+
 msgid "sells your %s"
 msgstr "продаёт ваши %s"
 
 msgid "sold out at %s"
 msgstr "распродано в %s"
+
+msgid "special ×%d"
+msgstr "акция ×%d"
 
 msgid "sweet treats"
 msgstr "сладости"

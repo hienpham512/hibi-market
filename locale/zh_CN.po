@@ -681,6 +681,9 @@ msgstr "买下并开垦土地"
 msgid "Buy and flood the paddies"
 msgstr "买下并灌水成稻田"
 
+msgid "Buy for"
+msgstr "购买价"
+
 msgid "Buy it in the shop first."
 msgstr "请先在商店购买。"
 
@@ -1073,6 +1076,9 @@ msgstr "交付"
 
 msgid "Deliver %d orders"
 msgstr "交付 %d 个订单"
+
+msgid "Details"
+msgstr "详情"
 
 msgid "Did I ever tell you about the lure I lost? The biggest carp in the lake took it."
 msgstr "我跟你说过我丢的那个鱼饵吗？被湖里最大的鲤鱼叼走了。"
@@ -1599,6 +1605,9 @@ msgstr "在农场种植、制作商品，随时给摊位补货：市集从不打
 msgid "Grow tea leaves and roast them at the farm, and I will open the tea house again."
 msgstr "在农田种茶叶，再烘焙好，我就重开茶屋。"
 
+msgid "Grows in"
+msgstr "生长时间"
+
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s长成；每块地收获%d个，可卖可做菜。"
 
@@ -1661,6 +1670,9 @@ msgstr "收获 3 块田"
 
 msgid "Harvest Book"
 msgstr "收获图鉴"
+
+msgid "Harvest per plot"
+msgstr "每块地收获"
 
 msgid "Harvested: %d"
 msgstr "收获：%d"
@@ -1739,9 +1751,6 @@ msgstr "高"
 
 msgid "High atmosphere; brings luck to the store she visits (bonus sales for the night)"
 msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
-
-msgid "Higher price: more coins, some customers pass it by"
-msgstr "较高价：赚得更多，但有些顾客不买"
 
 msgid "Hint: %s"
 msgstr "提示：%s"
@@ -1865,6 +1874,9 @@ msgstr "会挡住道路"
 
 msgid "Its front needs a path"
 msgstr "正面需要道路"
+
+msgid "Its price is fixed; specials (weather, season, the day's special) raise it."
+msgstr "价格是固定的；特价（天气、季节、今日特供）时会上涨。"
 
 msgid "Ittan-momen"
 msgstr "一反木绵"
@@ -2190,11 +2202,11 @@ msgstr "低"
 msgid "Low table"
 msgstr "矮桌"
 
-msgid "Lower price: sells surely"
-msgstr "较低价：一定卖得出"
-
 msgid "Lv %d"
 msgstr "Lv %d"
+
+msgid "Made at %s from"
+msgstr "在%s用以下制作"
 
 msgid "Make"
 msgstr "制作"
@@ -2754,6 +2766,9 @@ msgstr "打开商店分类，选那家店。"
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
 
+msgid "Opens at"
+msgstr "开放于"
+
 msgid "Opens at %d hearts"
 msgstr "%d颗爱心解锁"
 
@@ -3207,6 +3222,9 @@ msgstr "鲷鱼握寿司"
 msgid "Seaside"
 msgstr "海边的"
 
+msgid "Season"
+msgstr "季节"
+
 msgid "See their order"
 msgstr "查看订单"
 
@@ -3248,6 +3266,9 @@ msgstr "在岗的店员和帮手"
 
 msgid "Selling"
 msgstr "销售中"
+
+msgid "Sells for"
+msgstr "售价"
 
 msgid "Senbei"
 msgstr "仙贝"
@@ -3432,6 +3453,9 @@ msgstr "特别订单"
 msgid "Special requests: %d delivered, %d ran out"
 msgstr "特别订单：已交%d个，超时%d个"
 
+msgid "Special today: it sells for ×%d."
+msgstr "今日特价：以×%d出售。"
+
 msgid "Special ×2"
 msgstr "特价 ×2"
 
@@ -3552,9 +3576,6 @@ msgstr "草莓"
 msgid "Street lantern"
 msgstr "街灯"
 
-msgid "Suggested price"
-msgstr "建议价"
-
 msgid "Summer"
 msgstr "夏"
 
@@ -3608,6 +3629,9 @@ msgstr "拍照 (Space)"
 
 msgid "Taken orders"
 msgstr "已接订单"
+
+msgid "Takes"
+msgstr "耗时"
 
 msgid "Takes away half of a growing crop's time left."
 msgstr "让正在生长的作物剩余时间减半。"
@@ -3665,9 +3689,6 @@ msgstr "点击田边的空地，建造鸡舍。"
 
 msgid "Tap the workshop that makes it (its sign shows what it makes)."
 msgstr "点击制作它的工坊（招牌上画着它做什么）。"
-
-msgid "Tap to change the price"
-msgstr "点一下改价格"
 
 msgid "Task done!"
 msgstr "任务完成！"
@@ -4176,6 +4197,9 @@ msgstr "兔"
 msgid "Usagi comes down on full-moon nights to buy rice for her mochi. She says the moon's rice is too dry."
 msgstr "兔子在满月之夜下凡来买做年糕的米。她说月亮上的米太干了。"
 
+msgid "Used to make"
+msgstr "可用于制作"
+
 msgid "Vegetable stall"
 msgstr "菜摊"
 
@@ -4413,6 +4437,9 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子会给她喜欢的店带来福气。她已经偷看你的店三个晚上了。"
 
+msgid "a food stall"
+msgstr "小吃摊"
+
 msgid "a new face may visit (%s)"
 msgstr "可能会有新面孔来访（%s）"
 
@@ -4424,6 +4451,9 @@ msgstr "在柜台"
 
 msgid "back in %s"
 msgstr "%s后返航"
+
+msgid "each"
+msgstr "每个"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
@@ -4449,11 +4479,17 @@ msgstr "去饲料磨坊制作吧。"
 msgid "seeds"
 msgstr "种子"
 
+msgid "sells for"
+msgstr "售价"
+
 msgid "sells your %s"
 msgstr "出售你的%s"
 
 msgid "sold out at %s"
 msgstr "%s售罄"
+
+msgid "special ×%d"
+msgstr "特价 ×%d"
 
 msgid "sweet treats"
 msgstr "甜点"

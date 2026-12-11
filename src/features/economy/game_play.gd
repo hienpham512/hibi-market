@@ -713,6 +713,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			return p.piece_nodes[int(hit.index)]
 		if held.is_empty() and piece.model != null and HOVER_MODELS.any(func(m: String) -> bool: return piece.model.resource_path.ends_with(m)):
 			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens; polish-01 item 4: the order board too)
+		if held.is_empty() and p is FarmBase and _decor_id(piece) != "":
+			return p.piece_nodes[int(hit.index)]  # (polish-01 items 4–5: a decoration opens its details)
 		if held.is_empty() and (piece.has_meta(&"land_office") or piece.has_meta(&"service") or piece.has_meta(&"obstacle")):
 			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy, an obstacle to clear)
 		return null
@@ -1059,6 +1061,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
 		open_orders()
 		return
+	if hit.type == "piece" and _decor_id(hit.piece as PlacePiece) != "":  # (polish-01 item 5: a decoration's details)
+		open_info("catalog_" + _decor_id(hit.piece as PlacePiece))
+		return
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
@@ -1270,7 +1275,8 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 					if item.paddy != paddy or have <= 0:
 						continue
 					any = true
-					b.action(String(item.id), "%s · %s" % [tr(item.display_name), _time(item.grow_seconds)],
+					b.action(String(item.id), "%s · %s · ×%d · %s" % [tr(item.display_name), _time(item.grow_seconds), item.harvest,
+						Money.t("%d銭") % MarketRules.sell_price(game, item)],
 						func() -> void:
 							hold(String(item.id))
 							_plant(p, index, item, paddy), true, "×%d" % have, &"default", 46.0, true)
@@ -1284,8 +1290,8 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 					use_held(p, index), true, "×%d" % int(game.farm_items.fertilizer), &"default", 46.0, true)
 			var crop: ItemData = game.items.get(StringName(game.fields[key].crop)) as ItemData
 			if g < 1.0:
-				b.amounts([[String(crop.id), tr(crop.display_name)]])
-				b.progress(g, _time(int(ceil((1.0 - g) * crop.grow_seconds))))
+				b.amounts([[String(crop.id), tr(crop.display_name) + "  ×%d  ·  " % crop.harvest + Money.t("%d銭") % MarketRules.sell_price(game, crop)]])
+				b.progress(g, _time(int(ceil((1.0 - g) * crop.grow_seconds))))  # (polish-01 item 5: yield, sell price, time left)
 			else:
 				b.action("sickle", tr("Harvest"), func() -> void:
 					hold("sickle")
@@ -2215,7 +2221,8 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	col.custom_minimum_size = Vector2(170, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_plain(tr(out.display_name) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
-	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)), 9, Color(UiPanel.TEXT, 0.65)))
+	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)) + "  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out),
+		9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
 	row.add_child(col)
 	var needs := HBoxContainer.new()
 	needs.add_theme_constant_override(&"separation", 10)
@@ -2723,15 +2730,14 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(16, 0)
 	row.add_child(gap)
-	var setting: int = MarketRules.price_setting(game, id)
-	var price_text: String = str(MarketRules.price_of(game, item)) + Money.t("銭")
-	var price: Button = UiStyle.button(price_text, 12)
-	price.custom_minimum_size = Vector2(84, 0)
-	price.add_theme_color_override(&"font_color", {-1: Color("4f8a3c"), 0: Color("5a3a1e"), 1: Color("c0601c")}[setting])
-	price.tooltip_text = [tr("Lower price: sells surely"), tr("Suggested price"), tr("Higher price: more coins, some customers pass it by")][setting + 1] \
-		+ "\n" + tr("Tap to change the price")
-	var next_setting: int = {0: 1, 1: -1, -1: 0}[setting]
-	price.pressed.connect(func() -> void: ask(&"set_price", {"item": id, "setting": next_setting}))
+	# polish-01 item 17: a fixed price (no setting), its special shown beside it
+	var mult: int = MarketRules.special(game, id)
+	var price: Label = _plain(Money.t("%d銭") % MarketRules.sell_price(game, item) + ("  ×%d" % mult if mult > 1 else ""), 13,
+		Color("ffd27a") if mult > 1 else UiPanel.TEXT)
+	price.custom_minimum_size = Vector2(100, 0)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	price.tooltip_text = tr("Special today: it sells for ×%d.") % mult if mult > 1 else tr("Its price is fixed; specials (weather, season, the day's special) raise it.")
+	price.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_child(price)
 	var off: Button = Icons.round_button("close", tr("Take it off the shelf (back to the storehouse)"), 28.0)
 	off.pressed.connect(func() -> void:  # (the owner, 11 Dec: "take goods out of the list")
@@ -3100,6 +3106,7 @@ func open_storehouse() -> void:
 	guide("storehouse")
 	var w := CatalogWindow.new()
 	w.title = tr("Storehouse")  # (11 Dec: unlimited room: no count, no "make it bigger")
+	w.info_for = open_info
 	w.tabs = [["storehouse", tr("Goods"), _storehouse_goods], ["seed_bag", tr("Seeds"), _storehouse_seeds],
 		["category_decor", tr("Decorations"), _storehouse_decor]]
 	open_window(w)
@@ -4429,6 +4436,7 @@ func open_farm_store(tab: int = -1) -> void:
 	w.title = tr("Tama's farm store")
 	w.face = load("res://assets/textures/portraits/f05_tama.png") as Texture2D
 	w.tab = _store_tab
+	w.info_for = open_info  # (polish-01 item 38: every item's details)
 	var fills: Array[Callable] = [_store_seeds, _store_trees, _store_items, _store_animals, _store_waters, _store_workshops, _store_decor, _store_sell]
 	for i: int in STORE_TABS.size():
 		w.tabs.append([String(STORE_TABS[i][0]), tr(String(STORE_TABS[i][1])), fills[i]])
@@ -5935,6 +5943,12 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"info":
+			places.switch_to(&"farm")
+			game.guides_seen.append("farm_store")
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				open_farm_store(0)
+				open_info("mochi"))
 		"confirm":
 			places.switch_to(&"farm")
 			game.add_item(&"daikon", 6)
@@ -7200,3 +7214,90 @@ func _my_places(w: CatalogWindow) -> void:
 				open_store(market, s), Color("ff8a6a") if stock <= 0 else Color("ffd27a"))
 	if not any:
 		w.note(tr("No stalls or stores yet: build one at the market (Build)."))
+
+
+# --- details of anything (polish-01 items 5, 38) ---------------------------------------------------------------------
+
+## The details card for a good, a farm item or a decoration by its picture's id. `check_only`: whether there are
+## details for it (a store card's "i" shows only then).
+func open_info(id: String, check_only: bool = false) -> bool:
+	var lines: Array = []
+	var title: String = ""
+	var icon: String = id
+	var item: ItemData = game.items.get(StringName(id)) as ItemData
+	var farm_item: FarmItemData = game.farm_item_types.get(StringName(id)) as FarmItemData
+	if farm_item == null:
+		for f: Variant in game.farm_item_types.values():
+			if String((f as FarmItemData).icon) == id:
+				farm_item = f
+	var decor: Dictionary = {}
+	if catalog != null and id.begins_with("catalog_"):
+		for e: Dictionary in catalog.entries:
+			if "catalog_" + String(e.id) == id:
+				decor = e
+	if item == null and farm_item == null and decor.is_empty():
+		return false
+	if check_only:
+		return true
+	if item != null:
+		title = tr(item.display_name)
+		var mult: int = MarketRules.special(game, id)
+		lines.append(["coin", tr("Sells for") + ("  (" + tr("special ×%d") % mult + ")" if mult > 1 else ""),
+			Money.t("%d銭") % MarketRules.sell_price(game, item)])
+		if item.kind == ItemData.Kind.CROP:
+			if item.seed_cost > 0:
+				lines.append(["seed_bag", tr("Seeds"), Money.t("%d銭") % item.seed_cost + " " + tr("each")])
+			lines.append(["clock", tr("Grows in"), _time_words(item.grow_seconds)])
+			lines.append(["sickle", tr("Harvest per plot"), "×%d" % item.harvest])
+			if not String(item.season).is_empty():
+				lines.append(["leaf", tr("Season"), tr(String(item.season).capitalize())])
+		for r: RecipeData in game.recipes.values():
+			if r.output == item.id:
+				var needs: PackedStringArray = []
+				for k: Variant in r.inputs:
+					var inp: ItemData = game.items.get(StringName(String(k))) as ItemData
+					needs.append("%s ×%d" % [tr(inp.display_name) if inp != null else String(k), int(r.inputs[k])])
+				var where: String = String(FARM_NAMES.get(String(r.workshop), String(r.workshop).capitalize())) if not String(r.workshop).is_empty() else tr("a food stall")
+				lines.append(["star", tr("Made at %s from") % tr(where), ", ".join(needs)])
+				lines.append(["clock", tr("Takes"), _time_words(r.seconds)])
+		var used: PackedStringArray = []
+		for r: RecipeData in game.recipes.values():
+			if r.inputs.has(String(item.id)) or r.inputs.has(item.id):
+				var out: ItemData = game.items.get(r.output) as ItemData
+				if out != null and not used.has(tr(out.display_name)):
+					used.append(tr(out.display_name))
+		if not used.is_empty():
+			lines.append(["build", tr("Used to make"), ", ".join(used.slice(0, 4))])
+	elif farm_item != null:
+		title = tr(farm_item.display_name)
+		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % farm_item.price])
+		lines.append(["star", tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.") if farm_item.effect == FarmItemData.Effect.TRAP
+			else tr("Takes away half of a growing crop's time left."), ""])
+	else:
+		title = tr(String(decor.name))
+		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % int(decor.get("cost", 0))])
+		if int(decor.get("atmosphere", 0)) > 0:
+			lines.append(["lantern", tr("Atmosphere"), "+%d" % int(decor.atmosphere)])
+		lines.append(["star", tr("Opens at"), tr("Level %d") % int(decor.get("unlock", 1))])
+	var card := InfoCard.new()
+	card.icon_id = icon
+	card.title_text = title
+	card.lines = lines
+	add_child(card)
+	return true
+
+
+## A placed piece's catalogue id when it is a decoration bought from the shop ("" otherwise).
+var _decor_ids: Dictionary = {}
+
+
+func _decor_id(piece: PlacePiece) -> String:
+	if catalog == null or piece == null or piece.model == null or piece.kind in [PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY,
+			PlacePiece.Kind.ORCHARD, PlacePiece.Kind.GATHER, PlacePiece.Kind.FISHING]:
+		return ""
+	var path: String = piece.model.resource_path
+	if _decor_ids.is_empty():
+		for e: Dictionary in catalog.entries:
+			if String(e.get("kind", "")) == "decor":
+				_decor_ids[String(e.get("model", ""))] = String(e.id)
+	return String(_decor_ids.get(path, ""))

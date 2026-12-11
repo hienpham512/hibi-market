@@ -79,3 +79,10 @@ time, bigger rewards).
 - Land: market plots rented by the day (6 % of the price) or bought; farm meadows bought; extra plots, paddies and
   ponds priced per piece.
 - Ships: cargo crates pay ×1.35 of value; the trader sells for kokorozuke.
+
+## Fixed sell prices and specials (polish-01 item 17, D281)
+Goods sell for their fixed price (`ItemData.price`). The player no longer sets low / suggested / high prices, and a
+customer's spend no longer changes the price (tips are apart: kokorozuke). Only specials change it: ×2 when the weather
+or the season wants the good (`Demand`), ×2 when it is the day's special, ×3 when both (`MarketRules.special`,
+`MarketRules.sell_price`). Stall setups, workshop recipes, plots and every details card show the price now and its
+special.
