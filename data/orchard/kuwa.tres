@@ -13,3 +13,5 @@ first_seconds = 1200
 regrow_seconds = 600
 fruit_count = 4
 model = "res://assets/models/world/bush_kuwa_a.glb"
+kind = "bush"
+care = &"prune"

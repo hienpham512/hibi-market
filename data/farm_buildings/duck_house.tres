@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"duck_house"
+display_name = "Duck house"
+description = "Ducks paddle in their pond and lay eggs after their feed."
+kind = "pen"
+cost = 300
+unlock_level = 3
+models = Array[String](["res://assets/models/world/pen_duck_house.glb"])
+icon = "duck_egg"
+feed = &"duck_feed"
+product = &"duck_egg"
+seconds = 300
+caps = Array[int]([3, 5, 7])
+expand = Array[Vector2i]([Vector2i(800, 5), Vector2i(1800, 8)])
+animal_price = 180
+xp = 2
+animal_model = ""
+animal_name = "A duck"
+bigger_name = "Bigger duck pond"

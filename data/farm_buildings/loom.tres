@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"loom"
+display_name = "Loom house"
+description = "Weaves wool into cloth, and dyes it."
+kind = "workshop"
+cost = 700
+unlock_level = 6
+models = Array[String](["res://assets/models/world/ws_loom.glb"])
+icon = "cloth"

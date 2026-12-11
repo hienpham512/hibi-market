@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"chestnut_tree"
+display_name = "Chestnut tree"
+fruit = &"chestnut"
+sapling_cost = 120
+unlock_level = 4
+first_seconds = 2100
+regrow_seconds = 1050
+fruit_count = 5
+model = "res://assets/models/world/tree_chestnut_a.glb"
+kind = "fruit_tree"
+care = &"worms"

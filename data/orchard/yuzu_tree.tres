@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"yuzu_tree"
+display_name = "Yuzu tree"
+fruit = &"yuzu"
+sapling_cost = 110
+unlock_level = 3
+first_seconds = 1800
+regrow_seconds = 900
+fruit_count = 4
+model = "res://assets/models/world/tree_yuzu_a.glb"
+kind = "fruit_tree"
+care = &"worms"

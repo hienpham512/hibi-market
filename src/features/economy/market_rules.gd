@@ -129,7 +129,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -379,7 +379,13 @@ func _collect(r: BackendRequest) -> BackendResult:
 			still.append(job)
 			continue
 		recipe = game.recipes.get(StringName(job.recipe)) as RecipeData
-		game.add_item(recipe.output, recipe.output_count)
+		if String(recipe.output).begins_with("decor:"):  # (polish-03 #21: the craft table's decorations and tools)
+			var model: String = String(recipe.output).trim_prefix("decor:")
+			game.decor_owned[model] = int(game.decor_owned.get(model, 0)) + recipe.output_count
+		elif game.farm_item_types.has(recipe.output):
+			game.farm_items[String(recipe.output)] = int(game.farm_items.get(String(recipe.output), 0)) + recipe.output_count
+		else:
+			game.add_item(recipe.output, recipe.output_count)
 		made += recipe.output_count
 		var product: ItemData = game.items.get(recipe.output) as ItemData
 		game.add_xp(product.xp * 2 if product != null else 2)
@@ -1760,6 +1766,34 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #22: how many helpers work a role, and how much faster the role goes for it: 25% more work each helper
+## beyond the first.
+static func role_count(state: GameState, job: String) -> int:
+	var n: int = 0
+	for who: Variant in state.staff:
+		if String(state.staff[who].get("job", "")) == job:
+			n += 1
+	return n
+
+
+static func role_speed(state: GameState, job: String) -> float:
+	return 1.0 + 0.25 * float(maxi(0, role_count(state, job) - 1))
+
+
+## Polish-03 #22: what the taken orders still need (item -> how many more than the storehouse holds): the staff
+## make these first.
+static func order_needs(state: GameState) -> Dictionary:
+	var want: Dictionary = {}
+	for o: Variant in state.taken:
+		for id: Variant in (o as Dictionary).get("items", {}):
+			want[String(id)] = int(want.get(String(id), 0)) + int(o.items[id])
+	for id: String in want.keys():
+		want[id] = int(want[id]) - state.count(StringName(id))
+		if int(want[id]) <= 0:
+			want.erase(id)
+	return want
+
+
 ## Polish-03 #23: how fast a helper works: 15% faster each level they have learned.
 static func staff_speed(state: GameState, who: String) -> float:
 	var s: Dictionary = state.staff.get(who, {})
@@ -2218,10 +2252,46 @@ static func fruit_progress(state: GameState, plot: String) -> float:
 	var t: TreeData = state.tree_types.get(StringName(o.tree)) as TreeData
 	if t == null:
 		return 1.0
+	if o.has("care"):  # (polish-03 #18: it waits for its care before it bears again)
+		return 0.0
 	var picked: int = int(o.get("picked_at", 0))
 	var start: int = picked if picked > 0 else int(o.planted_at)
 	var need: float = 8.0 if state.quick() else float(t.regrow_seconds if picked > 0 else t.first_seconds)
 	return clampf(float(state.now() - start) / maxf(need, 1.0), 0.0, 1.0)
+
+
+## Polish-03 #18 (the owner: "after each harvest a plant randomly needs one care action before it will produce again:
+## flowers water, fruit trees remove worms, bushes and tea prune, bamboo clear old shoots; if it isn't done, that plant
+## gives no harvest next cycle"): the care a plant waits for ("" none).
+const CARE_CHANCE: float = 0.5
+const CARE_WORDS: Dictionary = {"water": "Water it", "worms": "Remove the worms", "prune": "Prune it", "clear_shoots": "Clear the old shoots"}
+const _WORDS_CARE: Array = ["Water it", "Remove the worms", "Prune it", "Clear the old shoots"]  # i18n
+
+
+static func care_needed(state: GameState, plot: String) -> String:
+	return String((state.orchard.get(plot, {}) as Dictionary).get("care", ""))
+
+
+## The care given (by the player, or the orchard keeper with "by"): it grows fruit again. Given in time (before its
+## next harvest would have been ready), nothing is lost; given late, that cycle's harvest was lost: it starts again now.
+##   care_plant {plot}
+func _care_plant(r: BackendRequest) -> BackendResult:
+	var plot := String(r.payload.get("plot", ""))
+	if care_needed(game, plot).is_empty():
+		return _no(&"bad_request")
+	var o: Dictionary = game.orchard[plot]
+	var t: TreeData = game.tree_types.get(StringName(o.tree)) as TreeData
+	var care: String = String(o.care)
+	o.erase("care")
+	var picked: int = int(o.get("picked_at", 0))
+	if t != null and picked > 0 and game.now() >= picked + t.regrow_seconds:
+		o["picked_at"] = game.now()  # (late: the cycle's harvest is lost)
+	game.add_xp(2)
+	game.record(&"care")
+	game.record(StringName("care_" + care))
+	var out := _ok()
+	out.data = {"care": care}
+	return out
 
 
 func _buy_sapling(r: BackendRequest) -> BackendResult:
@@ -2293,6 +2363,10 @@ func _pick_fruit(r: BackendRequest) -> BackendResult:
 	game.add_xp((fruit.xp if fruit != null else 2) * t.fruit_count)
 	game.record(StringName("grow_" + String(t.fruit)), t.fruit_count)
 	game.orchard[plot]["picked_at"] = game.now()
+	var rng := RandomNumberGenerator.new()  # (polish-03 #18: now and then it needs its care before the next fruit)
+	rng.seed = hash("%s:%d:care" % [plot, game.now()])
+	if rng.randf() < CARE_CHANCE and not String(t.care).is_empty():
+		game.orchard[plot]["care"] = String(t.care)
 	game.record(&"harvest")
 	game.tally("harvests", t.fruit_count)
 	var out := _ok()
@@ -2451,8 +2525,13 @@ func _upgrade_storehouse(_r: BackendRequest) -> BackendResult:
 # --- staff (game-flow.md v3 section 4; D90) ----------------------------------------------------------------------------
 
 const STAFF_MAX_LEVEL: int = 5
-const HELPER_JOBS: Array[String] = ["fields", "orchard", "animals", "gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster",
-	"workshop:tofu_press", "workshop:smokehouse"]  # (D253: the grill, sushi bench and noodle stall are gone)
+## Polish-03 #22 (the owner: "three farm staff roles: crop keeper (crops and rice plots), animal keeper (all pens and
+## fish ponds), orchard keeper (trees, bushes, flowers, bamboo, including the care actions). Staff do order items
+## first; more staff in a role makes that role faster"): a farm helper's job is one of the three roles.
+const HELPER_JOBS: Array[String] = ["fields", "animals", "orchard"]
+## (an older save's helper on another job keeps it until it is changed: its work still runs)
+const OLD_HELPER_JOBS: Array[String] = ["gather", "fishing", "workshop:sweets_kitchen", "workshop:tea_roaster", "workshop:tofu_press",
+	"workshop:smokehouse"]
 
 
 ## Orders the player took (sellers' orders don't use the player's slots).

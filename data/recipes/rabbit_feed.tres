@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"rabbit_feed"
+workshop = &"feed_mill"
+inputs = {"daikon": 1, "cabbage": 1}
+output = &"rabbit_feed"
+seconds = 90
+unlock_level = 4
+output_count = 3

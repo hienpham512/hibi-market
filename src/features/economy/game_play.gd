@@ -2425,7 +2425,7 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 			var job: Dictionary = jobs[i]
 			var recipe: RecipeData = game.recipes.get(StringName(String(job.recipe))) as RecipeData
 			var pic := TextureRect.new()
-			pic.texture = Icons.best(String(recipe.output)) if recipe != null else null
+			pic.texture = Icons.best(output_icon(recipe)) if recipe != null else null
 			pic.custom_minimum_size = Vector2(36, 36)
 			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -2452,12 +2452,33 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 
 ## One recipe on a factory's Make tab: its picture and name, what it needs (have / need, red when short), its time,
 ## and Make (disabled with its reason).
+## Polish-03 #21: what a recipe makes, in words and as a picture: a good, a tool or a decoration (the craft table's).
+func output_name(recipe: RecipeData) -> String:
+	var id := String(recipe.output)
+	if id.begins_with("decor:"):
+		var e: Dictionary = _entry_for_key(id.trim_prefix("decor:"))
+		return tr(String(e.get("name", "Decoration")))
+	var tool: FarmItemData = game.farm_item_types.get(recipe.output) as FarmItemData
+	if tool != null:
+		return tr(tool.display_name)
+	var item: ItemData = game.items.get(recipe.output) as ItemData
+	return tr(item.display_name) if item != null else id
+
+
+func output_icon(recipe: RecipeData) -> String:
+	var id := String(recipe.output)
+	if id.begins_with("decor:"):
+		return "catalog_" + String(_entry_for_key(id.trim_prefix("decor:")).get("id", ""))
+	var tool: FarmItemData = game.farm_item_types.get(recipe.output) as FarmItemData
+	return tool.icon if tool != null else id
+
+
 func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int, full: bool) -> Control:
 	var out: ItemData = game.items.get(recipe.output) as ItemData
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 10)
 	var pic := TextureRect.new()
-	pic.texture = Icons.best(String(recipe.output))
+	pic.texture = Icons.best(output_icon(recipe))
 	pic.custom_minimum_size = Vector2(48, 48)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -2465,9 +2486,9 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(170, 0)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_child(_plain(tr(out.display_name) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
-	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)) + "  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out),
-		9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
+	col.add_child(_plain(output_name(recipe) + ("  ×%d" % recipe.output_count if recipe.output_count > 1 else ""), 12))
+	col.add_child(_plain(_time(MarketRules.craft_seconds(recipe, step)) + ("  ·  " + tr("sells for") + " " + Money.t("%d銭") % MarketRules.sell_price(game, out)
+		if out != null else "  ·  " + tr("for you to use")), 9, Color(UiPanel.TEXT, 0.65)))  # (polish-01 item 5: time, ingredients beside, sell price)
 	row.add_child(col)
 	var needs := HBoxContainer.new()
 	needs.add_theme_constant_override(&"separation", 10)
@@ -2571,10 +2592,12 @@ func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
 	var r: BackendResult = await ask(&"collect", {"workshop": String(slot.id)})
 	_show_drop(r)  # (D223: a material or tool found)
 	if r.accepted:
-		var item: ItemData = game.items.get(StringName(r.data.item)) as ItemData
-		p.float_pop((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), String(item.id), "+%d" % int(r.data.count))
+		var made := RecipeData.new()  # (polish-03 #21: a good, a tool or a decoration: its picture)
+		made.output = StringName(String(r.data.item))
+		var icon: String = output_icon(made)
+		p.float_pop((p.building_nodes[slot.id] as Node3D).position + Vector3(0, 3.0, 0), icon, "+%d" % int(r.data.count))
 		_sound(&"pop")
-		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), String(item.id), "storehouse", int(r.data.count))
+		_fly_from(p, (p.building_nodes[slot.id] as Node3D).position + Vector3(0, 2.0, 0), icon, "storehouse", int(r.data.count))
 
 
 # --- the market -----------------------------------------------------------------------------------------------------
@@ -3463,6 +3486,42 @@ func _buy(e: Dictionary) -> void:
 		hud.toast(tr("Bought: it waits in your storehouse. Place it with Build."))
 
 
+## Polish-03 #17–21 pictures: f3_factories, f3_pens (the new buildings in rows on the meadow), f3_plants (one of each
+## new plant, bearing).
+func _content_shot(name: String) -> void:
+	places.switch_to(&"farm")
+	await get_tree().create_timer(1.2).timeout
+	var f := places.places[&"farm"] as FarmBase
+	if f.has_method("set_hour"):
+		f.set_hour(11.0)
+	var ids: Array = []
+	if name == "f3_factories":
+		ids = ["jam_kitchen", "honey_press", "candle_workshop", "pickle_house", "soap_workshop", "dye_house", "loom", "charcoal_kiln", "craft_table"]
+	elif name == "f3_pens":
+		ids = ["duck_house", "bee_hives", "goat_shed", "sheep_fold", "rabbit_hutch"]
+	for i: int in ids.size():
+		var id: String = ids[i]
+		game.farm_built[id] = true
+		var row_z: float = 14.0 if name == "f3_factories" else -6.0
+		game.place_edits(&"farm").buildings[id] = [-18.0 + (i % 5) * 6.5, row_z + (i / 5) * 7.0, 0.0]
+		f.add_farm_building(id)
+	if name == "f3_plants":
+		var plants: Array = ["chestnut_tree", "yuzu_tree", "peach_tree", "sakura_tree", "tea_bush", "bamboo_grove", "banana_plant", "blueberry_bush",
+			"kiku_bed", "ajisai_bush"]
+		for i: int in plants.size():
+			var at := Vector3(-14.0 + (i % 5) * 4.0, 0, 12.0 + (i / 5) * 4.5)
+			var key: String = MarketRules.free_tree_key(at)
+			game.orchard[key] = {"tree": plants[i], "planted_at": game.now() - 99999, "picked_at": 0}
+			if i == 2:
+				game.orchard[key]["care"] = "worms"  # (one waiting for its care: its sign over it)
+		_show_orchard(f)
+		f.camera.target_position = Vector3(-6.0, 0, 14.0)
+		f.camera.target_zoom = 0.28
+	else:
+		f.camera.target_position = Vector3(-5.0, 0, 17.5 if name == "f3_factories" else -5.0)
+		f.camera.target_zoom = 0.42 if name == "f3_factories" else 0.3
+
+
 ## Polish-03 pictures of the build mode: b3_farm_hold, b3_pill, b3_place, b3_shop, b3_confirm, b3_market_hold, b3_house.
 func _build_shot(name: String) -> void:
 	for n: Node in get_tree().root.find_children("BuildConfirm", "", true, false):
@@ -3627,7 +3686,7 @@ func _process(delta: float) -> void:
 			var made := ""
 			if prog >= 1.0:
 				var recipe: RecipeData = game.recipes.get(StringName(game.crafting[String(slot.id)].recipe)) as RecipeData
-				made = String(recipe.output) if recipe != null else ""
+				made = output_icon(recipe) if recipe != null else ""
 			if made.is_empty() and String(slot.id) == "fish_pond":  # (polish-01 item 12: a ready fish shows over the pond)
 				var fish: Array = MarketRules.pen(game, "fish_pond")
 				for i: int in fish.size():
@@ -5241,10 +5300,29 @@ func open_free_tree(p: PlaceBase, key: String) -> void:
 	hud.bubble.open(holder.position + Vector3(0, 2.4, 0), p.camera, func(b: ActionBubble) -> void:
 		var t: TreeData = game.tree_types.get(StringName(game.orchard[key].tree)) as TreeData
 		b.header(String(t.fruit), tr(t.display_name))
+		var care: String = MarketRules.care_needed(game, key)
+		if not care.is_empty():  # (polish-03 #18: what it needs, why, and the care itself)
+			var icon: String = "care_" + care.replace("clear_shoots", "shoots")
+			b.header(icon, tr("It needs care before it bears again: no fruit until then."))
+			b.new_row()
+			b.action(icon, tr(String(MarketRules.CARE_WORDS.get(care, care))), func() -> void: _care(p, key, holder))
+			return
 		var g: float = MarketRules.fruit_progress(game, key)
 		var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
 		var total: float = float(t.regrow_seconds if picked else t.first_seconds)
 		b.progress(g, _time(int(ceil((1.0 - g) * total)))))
+
+
+## Polish-03 #18: a plant's care given (after the rule said yes): a little sparkle, and it grows fruit again.
+func _care(p: PlaceBase, key: String, holder: Node3D) -> void:
+	var r: BackendResult = await ask(&"care_plant", {"plot": key})
+	if not r.accepted:
+		return
+	_sound(&"chime")
+	p.float_pop(holder.position + Vector3(0, 2.2, 0), "care_" + String(r.data.care).replace("clear_shoots", "shoots"), "")
+	_shake(holder.get_node_or_null("Tree") as Node3D)
+	_show_orchard(p)
+	hud.bubble.close()
 
 
 func _pick_key(p: PlaceBase, key: String, at: Vector3) -> void:
@@ -5308,7 +5386,9 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 		var n := String(part.name)
 		if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
 			(part as Node3D).visible = bears
-	_marker(holder, String(t.fruit) if bears else "", 3.4 * size, "", false, true)
+	var care: String = MarketRules.care_needed(game, key)  # (polish-03 #18: the care it waits for, over it)
+	_marker(holder, ("care_" + care.replace("clear_shoots", "shoots")) if not care.is_empty() else (String(t.fruit) if bears else ""),
+		3.4 * size, "", false, true)
 
 
 func _sorted_trees() -> Array[TreeData]:
@@ -5480,6 +5560,8 @@ func _staff_work() -> void:
 			continue
 		var job := String(game.staff[who].job)
 		var times: int = 2 if int(game.staff[who].level) >= 4 else 1
+		if job in MarketRules.HELPER_JOBS and MarketRules.role_count(game, job) > 1 and _staff_round % 4 < MarketRules.role_count(game, job) - 1:
+			times += 1  # (polish-03 #22: more keepers in a role: the role goes faster)
 		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather":
 			if not _helper_busy.has(String(who)):  # (#29: each helper on their own: walking takes its time)
 				_helper_turn(String(who), job, farm, times)
@@ -5572,7 +5654,15 @@ func _deliver_staff_orders(only: String) -> void:
 func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 	match job:
 		"fields":
+			var want: Dictionary = MarketRules.order_needs(game)  # (polish-03 #22: what the orders need, first)
+			var plots: Array[int] = []
 			for i: int in farm.layout.pieces.size():
+				plots.append(i)
+			plots.sort_custom(func(a: int, b: int) -> bool:
+				var fa: Dictionary = game.fields.get(field_key(a), {})
+				var fb: Dictionary = game.fields.get(field_key(b), {})
+				return want.has(String(fa.get("crop", ""))) and not want.has(String(fb.get("crop", ""))))
+			for i: int in plots:
 				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
 				if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
 					continue
@@ -5592,14 +5682,31 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
 						return
-				elif g < 0.0 and game.field_last.has(key) and int(game.seeds.get(String(game.field_last[key]), 0)) > 0:
+				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":
+					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want)
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
-					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": String(game.field_last[key]),
+					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop_now,
 						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
 					if r2.accepted:
 						return
 		"orchard":
-			for key: String in game.orchard.keys():  # (the trees on free ground first, D129)
+			for key: String in game.orchard.keys():  # (polish-03 #22: the orchard keeper gives the plants their care first)
+				if not MarketRules.care_needed(game, key).is_empty():
+					var care_at: Vector3 = MarketRules.free_tree_position(key) if key.begins_with("tree:") else Vector3.ZERO
+					if key.begins_with("tree:"):
+						await _go_work(who, farm, care_at + Vector3(0.9, 0, 1.0), care_at + Vector3(0, 1.5, 0))
+					var rc: BackendResult = await _staff_ask(&"care_plant", {"plot": key}, who)
+					if rc.accepted:
+						_staff_float(farm, care_at + Vector3(0, 2, 0), tr(String(MarketRules.CARE_WORDS.get(String(rc.data.care), ""))))
+						_show_orchard(farm)
+						return
+			var wanted_fruit: Dictionary = MarketRules.order_needs(game)
+			var trees: Array = game.orchard.keys()
+			trees.sort_custom(func(a: String, b: String) -> bool:  # (the fruit the orders need first)
+				var ta: TreeData = game.tree_types.get(StringName(String(game.orchard[a].tree))) as TreeData
+				var tb: TreeData = game.tree_types.get(StringName(String(game.orchard[b].tree))) as TreeData
+				return ta != null and wanted_fruit.has(String(ta.fruit)) and not (tb != null and wanted_fruit.has(String(tb.fruit))))
+			for key: String in trees:  # (the trees on free ground first, D129)
 				if key.begins_with("tree:") and MarketRules.fruit_progress(game, key) >= 1.0:
 					var tree_at: Vector3 = MarketRules.free_tree_position(key)
 					await _go_work(who, farm, tree_at + Vector3(0.9, 0, 1.0), tree_at + Vector3(0, 1.5, 0))
@@ -5639,7 +5746,11 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 							_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
 						return
 		"animals":  # (collect what is ready, feed who is hungry: D97)
-			for id: String in MarketRules.ANIMALS:
+			var wanted_goods: Dictionary = MarketRules.order_needs(game)
+			var pens: Array = MarketRules.ANIMALS.keys()
+			pens.sort_custom(func(a: String, b: String) -> bool:  # (polish-03 #22: the pens whose goods the orders need first)
+				return wanted_goods.has(String(MarketRules.ANIMALS[a].product)) and not wanted_goods.has(String(MarketRules.ANIMALS[b].product)))
+			for id: String in pens:
 				if not game.farm_built.has(id):
 					continue
 				var node: Node3D = farm.building_nodes.get(StringName(id)) as Node3D
@@ -5662,6 +5773,17 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 		_:
 			if job.begins_with("workshop:"):
 				await _keep_workshop(who, job.trim_prefix("workshop:"), farm)
+
+
+## Polish-03 #22: the crop a crop keeper sows on a bare plot: one the orders need (with seeds, the right ground) first,
+## else what grew there last ("" if neither can be sown).
+func _crop_to_plant(field: String, paddy: bool, want: Dictionary) -> String:
+	for id: String in want:
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and int(game.seeds.get(id, 0)) > 0:
+			return id
+	var last := String(game.field_last.get(field, ""))
+	return last if not last.is_empty() and int(game.seeds.get(last, 0)) > 0 else ""
 
 
 ## A workshop kept going: collect what is done, then queue the first recipe that can be made (while under 20 of it).
@@ -5703,7 +5825,7 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing"]  # i18n
-const JOB_NAMES: Dictionary = {"": "No job", "fields": "Fields", "orchard": "Orchard", "animals": "Animals", "gather": "Gathering",
+const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
 	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Errands", "fishing": "Fishing"}
@@ -6378,6 +6500,9 @@ func _notification_settings(w: CatalogWindow) -> void:
 
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
+	if name.begins_with("f3_"):  # (polish-03 #17–21: the new buildings and plants on the farm)
+		_content_shot(name)
+		return
 	if name.begins_with("b3_"):  # (polish-03 #4–11: the shared build mode)
 		_build_shot(name)
 		return

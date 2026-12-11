@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"sheep_fold"
+display_name = "Sheep fold"
+description = "Sheep grow wool to shear after their feed."
+kind = "pen"
+cost = 600
+unlock_level = 6
+models = Array[String](["res://assets/models/world/pen_sheep_fold.glb"])
+icon = "wool"
+feed = &"sheep_feed"
+product = &"wool"
+seconds = 540
+caps = Array[int]([2, 4, 6])
+expand = Array[Vector2i]([Vector2i(1300, 7), Vector2i(2800, 10)])
+animal_price = 320
+xp = 3
+animal_model = ""
+animal_name = "A sheep"
+bigger_name = "Bigger fold"

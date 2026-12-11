@@ -4739,3 +4739,33 @@ places it with build mode, and Done builds it where it was put.
   harvest, a stall before stocking, stocking before selling, a home before residents, decorations before
   atmosphere, selling before orders). The test also checks that what a goal asks to build (a town building or farm
   building) opens by the level reachable at that point.
+
+## D349 — Polish-03 #17–22: plants, care, pens, factories, the craft table, three staff roles (11 Dec 2026)
+- #17: 10 new plants, all data (`TreeData.kind` and `care`; economy_data.py). Their realistic models are new in
+  soft_trees.py: tree_chestnut_a, tree_yuzu_a, tree_peach_a, bush_tea_a, plant_banana_a, bush_blueberry_a,
+  flowers_kiku_a. The sakura tree, bamboo grove and hydrangea bush reuse their existing models.
+- #18: after a harvest a plant needs its care one time in two (seeded by the plot and the time; `care_plant
+  {plot}`). Flowers and the sakura are watered, fruit trees have their worms removed, bushes, tea and bananas are
+  pruned, bamboo has its old shoots cleared.
+  - Until the care is given, `fruit_progress` is 0. Given after its next harvest would have been ready, that
+    cycle's harvest is lost.
+  - The plant shows the care's sign; its window says what it needs and why, and has the care button. A good's
+    details name it (#34).
+  - The orchard keeper gives the care first.
+- #19: 5 new pens (duck house, bee hives, goat shed, sheep fold, rabbit hutch) and 4 new feed-mill feeds; the bees
+  eat chrysanthemums from the farm. Each pen's model holds its animals, standing still (walking animals are left for
+  later).
+- #20: 8 new factories (jam kitchen, honey press, candle workshop, pickle house, soap workshop, dye house, loom house,
+  charcoal kiln) with 11 recipes. Their models are drawn with the farm's factory kit (tools/blender/
+  farm_buildings_p3.py), each showing its craft.
+- #21: the craft table, a farm building. Its recipes make building materials, tools (a farm item) and decorations
+  ("decor:<model>", into the storehouse to place).
+- New pictures for the 25 new goods (realistic, item_icons_real.py) and their line icons.
+- #22: farm helpers have three roles: Crop keeper (fields), Animal keeper (pens and the fish pond) and Orchard
+  keeper (trees, bushes, flowers, bamboo, and their care).
+  - They do order goods first (`MarketRules.order_needs`): a crop keeper sows what the orders need and harvests
+    those plots first; an animal keeper tends those pens first; an orchard keeper picks that fruit first.
+  - Each keeper beyond the first in a role makes the role 25% faster (`role_count` / `role_speed`: an extra turn in
+    some rounds).
+  - An older save's helper on another job keeps it until it is changed.
+- Test `test_farm_content`. Pictures f3_factories, f3_pens and f3_plants.

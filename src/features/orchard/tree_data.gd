@@ -13,3 +13,7 @@ extends Resource
 @export var regrow_seconds: int = 180
 @export var fruit_count: int = 4
 @export var model: String = ""
+## Polish-03 #17–18: what kind of plant it is (fruit_tree, flowering_tree, bush, tea, bamboo, banana, flower) and the
+## care it may need after a harvest before it bears again (water, worms, prune, clear_shoots).
+@export var kind: String = "fruit_tree"
+@export var care: StringName = &"worms"

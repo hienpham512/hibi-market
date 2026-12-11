@@ -57,6 +57,28 @@ PRODUCTS = [
     ("egg", "Eggs", 12, (0.98, 0.92, 0.80), 1, "vegetable"),
     ("milk", "Milk", 20, (0.98, 0.98, 0.96), 2, "vegetable"),
     ("purin", "Purin", 80, (0.96, 0.82, 0.42), 4, "sweets"),
+    # polish-03 #19: what the new pens give, and the feed mill's new feeds
+    ("duck_egg", "Duck eggs", 18, (0.90, 0.92, 0.86), 2, "vegetable"),
+    ("honeycomb", "Honeycomb", 34, (0.96, 0.74, 0.26), 3, ""),
+    ("goat_milk", "Goat milk", 28, (0.98, 0.97, 0.92), 3, "vegetable"),
+    ("wool", "Wool", 30, (0.94, 0.92, 0.86), 3, ""),
+    ("angora", "Angora wool", 40, (0.98, 0.96, 0.96), 4, ""),
+    ("duck_feed", "Duck feed", 8, (0.84, 0.76, 0.48), 1, ""),
+    ("goat_feed", "Goat feed", 10, (0.66, 0.74, 0.40), 1, ""),
+    ("sheep_feed", "Sheep feed", 10, (0.78, 0.74, 0.46), 1, ""),
+    ("rabbit_feed", "Rabbit feed", 8, (0.80, 0.70, 0.40), 1, ""),
+    # polish-03 #20: the new farm factories' goods (farm goods, not market cooking)
+    ("jam", "Berry jam", 85, (0.50, 0.16, 0.36), 4, "sweets"),
+    ("marmalade", "Citrus marmalade", 95, (0.98, 0.62, 0.18), 4, "sweets"),
+    ("honey", "Honey", 75, (0.96, 0.70, 0.18), 4, "sweets"),
+    ("beeswax", "Beeswax", 120, (0.96, 0.84, 0.46), 3, ""),
+    ("candle", "Beeswax candles", 290, (0.98, 0.90, 0.66), 5, ""),
+    ("tsukemono", "Tsukemono", 60, (0.88, 0.80, 0.36), 3, "vegetable"),
+    ("soap", "Goat milk soap", 160, (0.96, 0.92, 0.84), 5, ""),
+    ("dye", "Hydrangea dye", 70, (0.30, 0.38, 0.72), 4, ""),
+    ("cloth", "Woollen cloth", 110, (0.86, 0.82, 0.74), 6, ""),
+    ("dyed_cloth", "Dyed cloth", 230, (0.26, 0.34, 0.64), 8, ""),
+    ("charcoal", "Charcoal", 36, (0.16, 0.15, 0.15), 2, ""),
     ("matcha_latte", "Matcha latte", 85, (0.66, 0.80, 0.52), 4, "tea"),
     ("castella", "Castella", 115, (0.96, 0.78, 0.36), 5, "sweets"),
     # D253 (the owner: dishes eaten hot or fresh are cooked at their stalls; the farm makes ingredients): the stores
@@ -102,6 +124,12 @@ FRUITS = [
     ("mikan", "Mikan", 14, (1.0, 0.64, 0.18), 4, 4, "vegetable"),
     ("yusura", "Yusura cherries", 12, (0.90, 0.16, 0.18), 3, 3, "vegetable"),   # (D137: Hibi Town's berry bushes)
     ("kuwa", "Mulberries", 15, (0.34, 0.12, 0.26), 5, 4, "vegetable"),
+    # polish-03 #17: the new trees' and plants' fruit and flowers
+    ("momo", "Peaches", 24, (0.98, 0.66, 0.58), 5, 5, "vegetable"),
+    ("banana", "Bananas", 20, (0.98, 0.86, 0.30), 6, 4, "vegetable"),
+    ("blueberry", "Blueberries", 18, (0.30, 0.36, 0.66), 4, 4, "vegetable"),
+    ("kiku", "Chrysanthemums", 16, (0.98, 0.84, 0.30), 2, 3, ""),
+    ("ajisai", "Hydrangeas", 20, (0.48, 0.56, 0.90), 4, 4, ""),
 ]
 # The gathering edge's materials (kind 3): id, name, price, colour
 MATERIALS = [
@@ -158,7 +186,27 @@ TREES = [
     ("mikan", "Mikan tree", "mikan", 110, 4, 1800, 900, 5, "res://assets/models/world/tree_mikan_a.glb"),
     ("yusura", "Yusura bush", "yusura", 50, 3, 1200, 600, 4, "res://assets/models/world/bush_yusura_a.glb"),
     ("kuwa", "Mulberry bush", "kuwa", 70, 5, 1200, 600, 4, "res://assets/models/world/bush_kuwa_a.glb"),
+    # polish-03 #17 (the owner: "more tree and plant kinds: fruit trees, flowering trees, bushes, bamboo, banana, tea,
+    # berry bushes, flowers… all data-driven")
+    ("chestnut_tree", "Chestnut tree", "chestnut", 120, 4, 2100, 1050, 5, "res://assets/models/world/tree_chestnut_a.glb"),
+    ("yuzu_tree", "Yuzu tree", "yuzu", 110, 3, 1800, 900, 4, "res://assets/models/world/tree_yuzu_a.glb"),
+    ("peach_tree", "Peach tree", "momo", 130, 5, 1800, 900, 4, "res://assets/models/world/tree_peach_a.glb"),
+    ("sakura_tree", "Sakura tree", "sakura_leaf", 100, 2, 1500, 750, 5, "res://assets/models/world/tree_sakura_a.glb"),
+    ("tea_bush", "Tea bush", "tea_leaves", 60, 2, 1200, 600, 5, "res://assets/models/world/bush_tea_a.glb"),
+    ("bamboo_grove", "Bamboo grove", "bamboo_shoot", 80, 2, 1500, 750, 4, "res://assets/models/world/nature_bamboo_a.glb"),
+    ("banana_plant", "Banana plant", "banana", 120, 4, 1800, 900, 5, "res://assets/models/world/plant_banana_a.glb"),
+    ("blueberry_bush", "Blueberry bush", "blueberry", 70, 4, 1200, 600, 5, "res://assets/models/world/bush_blueberry_a.glb"),
+    ("kiku_bed", "Chrysanthemum bed", "kiku", 40, 2, 900, 450, 4, "res://assets/models/world/flowers_kiku_a.glb"),
+    ("ajisai_bush", "Hydrangea bush", "ajisai", 60, 3, 1200, 600, 4, "res://assets/models/world/hydrangea_bush_a.glb"),
 ]
+# polish-03 #18 (the owner: "after each harvest a plant randomly needs one care action: flowers water, fruit trees remove
+# worms, bushes and tea prune, bamboo clear old shoots; add others per kind"): each plant's kind and its care
+TREE_KIND = {"ume": ("fruit_tree", "worms"), "persimmon": ("fruit_tree", "worms"), "mikan": ("fruit_tree", "worms"),
+             "yusura": ("bush", "prune"), "kuwa": ("bush", "prune"), "chestnut_tree": ("fruit_tree", "worms"),
+             "yuzu_tree": ("fruit_tree", "worms"), "peach_tree": ("fruit_tree", "worms"),
+             "sakura_tree": ("flowering_tree", "water"), "tea_bush": ("tea", "prune"), "bamboo_grove": ("bamboo", "clear_shoots"),
+             "banana_plant": ("banana", "prune"), "blueberry_bush": ("bush", "prune"), "kiku_bed": ("flower", "water"),
+             "ajisai_bush": ("flower", "water")}
 # id, workshop, inputs, output, seconds, unlock[, stall]: a stall recipe (D253) has no workshop and names the town
 # building type that cooks it; it is cooked at that stall, straight onto its shelf
 RECIPES = [
@@ -211,10 +259,39 @@ RECIPES = [
     ("okonomiyaki", "", {"wheat": 2, "cabbage": 2, "egg": 1}, "okonomiyaki", 50, 6, "okonomiyaki"),
     ("tempura", "", {"wheat": 1, "egg": 1, "sweet_potato": 1, "kabocha": 1}, "tempura", 60, 7, "tempura"),
     ("kakigori", "", {"mikan": 2}, "kakigori", 20, 4, "kakigori"),
+    # polish-03 #19: the feed mill's feed for every new animal (bees take chrysanthemums straight from the farm)
+    ("duck_feed", "feed_mill", {"rice": 2, "soybeans": 1}, "duck_feed", 90, 3),
+    ("goat_feed", "feed_mill", {"cabbage": 2, "wheat": 1}, "goat_feed", 120, 5),
+    ("sheep_feed", "feed_mill", {"wheat": 2, "napa_cabbage": 1}, "sheep_feed", 120, 6),
+    ("rabbit_feed", "feed_mill", {"daikon": 1, "cabbage": 1}, "rabbit_feed", 90, 4),
+    # polish-03 #20: the farm factories (farm goods, not market cooking)
+    ("jam", "jam_kitchen", {"kuwa": 2, "blueberry": 2}, "jam", 240, 4),
+    ("marmalade", "jam_kitchen", {"mikan": 3, "yuzu": 1}, "marmalade", 270, 4),
+    ("honey", "honey_press", {"honeycomb": 2}, "honey", 180, 4),
+    ("beeswax", "honey_press", {"honeycomb": 3}, "beeswax", 210, 4),
+    ("candle", "candle_workshop", {"beeswax": 2}, "candle", 240, 5),
+    ("tsukemono", "pickle_house", {"daikon": 2, "cucumber": 2}, "tsukemono", 300, 3),
+    ("soap", "soap_workshop", {"goat_milk": 2, "honey": 1}, "soap", 300, 6),
+    ("dye", "dye_house", {"ajisai": 3}, "dye", 240, 6),
+    ("cloth", "loom", {"wool": 3}, "cloth", 360, 6),
+    ("dyed_cloth", "loom", {"cloth": 1, "dye": 1}, "dyed_cloth", 300, 7),
+    ("charcoal", "charcoal_kiln", {"wood": 4}, "charcoal", 300, 5),
+    # polish-03 #21: the craft table: tools, building materials and small decorations from materials
+    ("plank", "craft_table", {"wood": 2}, "plank", 60, 2),
+    ("rope", "craft_table", {"bamboo": 2}, "rope", 60, 2),
+    ("nail", "craft_table", {"iron_ore": 1}, "nail", 60, 3),
+    ("tool_saw", "craft_table", {"plank": 1, "iron_ore": 1}, "tool_saw", 120, 2),
+    ("tool_pickaxe", "craft_table", {"wood": 1, "iron_ore": 2}, "tool_pickaxe", 120, 3),
+    ("tool_sickle", "craft_table", {"wood": 1, "iron_ore": 1}, "tool_sickle", 90, 2),
+    ("tool_shovel", "craft_table", {"wood": 1, "iron_ore": 1}, "tool_shovel", 90, 3),
+    ("tool_basket", "craft_table", {"bamboo": 3}, "tool_basket", 60, 2),
+    ("tool_trap", "craft_table", {"bamboo": 2, "rope": 1}, "tool_trap", 120, 3),
+    ("craft_bench", "craft_table", {"plank": 3, "nail": 1}, "decor:res://assets/models/world/bench_wood_a.glb", 180, 2),
+    ("craft_lantern", "craft_table", {"wood": 2, "candle": 1}, "decor:res://assets/models/world/town_lantern_post.glb", 180, 5),
 ]
 
 
-OUT_COUNT = {"cow_feed": 3}  # (the mill grinds a few at a time)
+OUT_COUNT = {"cow_feed": 3, "nail": 3, "duck_feed": 3, "goat_feed": 3, "sheep_feed": 3, "rabbit_feed": 3}  # (the mill grinds a few at a time)
 
 
 def write(path, script, cls, fields):
@@ -258,14 +335,16 @@ def main():
                "xp": xp, "store": '&"fish"', "water": f'&"{water}"'})
     os.makedirs("data/orchard", exist_ok=True)
     for tid, name, fruit, cost, unlock, first, regrow, n, model in TREES:
+        kind, care = TREE_KIND[tid]
         write(f"data/orchard/{tid}.tres", "res://src/features/orchard/tree_data.gd", "TreeData",
               {"id": f'&"{tid}"', "display_name": f'"{name}"', "fruit": f'&"{fruit}"', "sapling_cost": cost, "unlock_level": unlock,
-               "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"'})
+               "first_seconds": first, "regrow_seconds": regrow, "fruit_count": n, "model": f'"{model}"',
+               "kind": f'"{kind}"', "care": f'&"{care}"'})
     for f in os.listdir("data/recipes"):  # (recipes taken out, D253, go)
         if f.endswith(".tres"):
             os.remove(os.path.join("data/recipes", f))
     for rec in RECIPES:
-        rid, ws, inputs, out, secs, unlock = rec[:6]
+        rid, ws, inputs, out, secs, unlock = rec[:6]  # (an output "decor:<model>" or a tool id: the craft table, polish-03 #21)
         ins = "{" + ", ".join(f'"{k}": {v}' for k, v in inputs.items()) + "}"
         fields = {"id": f'&"{rid}"', "workshop": f'&"{ws}"', "inputs": ins, "output": f'&"{out}"', "seconds": secs, "unlock_level": unlock,
                   "output_count": OUT_COUNT.get(rid, 1)}

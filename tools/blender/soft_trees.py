@@ -897,8 +897,146 @@ def nature_bamboo_a():
     return finish("nature_bamboo_a", WORLD)
 
 
+# --- polish-03 #17: the new trees and plants, leaf by leaf like the others -------------------------------------------
+
+def tree_chestnut_a():
+    """A kuri (chestnut): a stout furrowed trunk, a broad crown of long serrated leaves, spiky green-gold burrs, a few
+    split open on the ground showing their glossy brown nuts."""
+    k.reset()
+    rnd = random.Random(231)
+    foot(rnd, 1.1)
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    trunk([(0, 0, 0), (0.06, 0.02, 0.7), (-0.02, 0, 1.3), (0.02, 0, 1.6)], [0.27, 0.2, 0.16, 0.12], bark, rnd)
+    tw = real_branches(rnd, Vector((0.02, 0, 1.5)), limbs=7, reach=1.2, tilt=(0.55, 0.95))
+    leaves("Leaf", tw, GREEN, rnd, 18, 0.24, cells=(0, 1, 1, 2))
+    real_fruits(tw, k.mat("Burr", (0.62, 0.66, 0.26)), rnd, 30, 0.14)
+    fallen(rnd, (0.42, 0.26, 0.14), 8, 1.0, (0.05, 0.04, 0.03))
+    return finish("tree_chestnut_a", WORLD)
+
+
+def tree_yuzu_a():
+    """A yuzu: a small thorny citrus, dense dark glossy leaves, knobbly lemon-yellow fruit hanging through it."""
+    k.reset()
+    rnd = random.Random(232)
+    foot(rnd, 0.9)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.05, 0, 0.45), (0, 0, 0.8)], [0.15, 0.11, 0.08], bark, rnd, roots=4, flare=0.8)
+    tw = real_branches(rnd, Vector((0, 0, 0.75)), limbs=6, reach=0.8, tilt=(0.7, 1.05))
+    leaves("Leaf", tw, DEEP_GREEN, rnd, 20, 0.16, cells=(1, 1, 0))
+    real_fruits(tw, k.mat("Yuzu", (0.96, 0.82, 0.22)), rnd, 34, 0.15)
+    return finish("tree_yuzu_a", WORLD)
+
+
+def tree_peach_a():
+    """A momo (peach) tree: an open vase of limbs, long narrow leaves, round blushing peaches, pink petals fallen at
+    its foot."""
+    k.reset()
+    rnd = random.Random(233)
+    foot(rnd, 1.0, flowers=(0.98, 0.72, 0.78))
+    bark = k.mat("BarkDark", BARK_DARK, grain=True)
+    trunk([(0, 0, 0), (0.07, 0.02, 0.5), (0.0, 0, 0.95)], [0.19, 0.14, 0.11], bark, rnd)
+    tw = real_branches(rnd, Vector((0, 0, 0.9)), limbs=6, reach=1.0, tilt=(0.8, 1.15))
+    leaves("Leaf", tw, GREEN, rnd, 18, 0.2, cells=(0, 1, 2, 2), droop=0.35)
+    real_fruits(tw, k.mat("Peach", (0.98, 0.62, 0.52)), rnd, 30, 0.17)
+    fallen(rnd, (0.98, 0.76, 0.82), 12, 1.0, (0.05, 0.05, 0.012))
+    return finish("tree_peach_a", WORLD)
+
+
+def bush_tea_a():
+    """A tea bush (chanoki) as in the hillside rows: a low dome clipped flat-topped, dense small glossy leaves with the
+    fresh pale-green flush of new shoots on top."""
+    k.reset()
+    rnd = random.Random(234)
+    foot(rnd, 0.85, ferns=0, soil=True)
+    bark = k.mat("Bark", BARK, grain=True)
+    trunk([(0, 0, 0), (0.03, 0, 0.2), (0, 0, 0.32)], [0.08, 0.06, 0.05], bark, rnd, roots=3, flare=0.5)
+    tw = real_branches(rnd, Vector((0, 0, 0.3)), limbs=9, reach=0.75, tilt=(0.75, 1.2), sub=(3, 3), r0=0.035)
+    for t in tw:  # (clipped: nothing above the table)
+        for i in range(len(t)):
+            if t[i].z > 0.85:
+                t[i].z = 0.85
+    leaves("TeaLeaf", tw, ((0.10, 0.28, 0.14), (0.20, 0.44, 0.18), (0.42, 0.66, 0.24), (0.74, 0.88, 0.42)), rnd, 24, 0.12, cells=(1, 1, 0))
+    return finish("bush_tea_a", WORLD)
+
+
+def plant_banana_a():
+    """A bashō (banana plant): a fleshy trunk of sheathing leaf bases, great paddle leaves torn into strips by the
+    wind, a hanging bunch of green-yellow bananas under its purple flower bud."""
+    k.reset()
+    rnd = random.Random(235)
+    foot(rnd, 0.9, ferns=2)
+    stem = k.mat("BananaStem", (0.46, 0.58, 0.30))
+    tube("Stem", [(0, 0, 0), (0.03, 0, 0.9), (0.0, 0.02, 1.8)], [0.16, 0.13, 0.1], stem, ring=12)
+    leaf_mat = k.mat("BananaLeaf", (0.36, 0.60, 0.24))
+    for i in range(7):  # (the paddle leaves: a midrib, then the torn blade in strips along it)
+        a = i / 7 * math.tau + rnd.uniform(-0.2, 0.2)
+        d = Vector((math.cos(a), math.sin(a), 0.0))
+        base = Vector((0, 0, 1.7 + rnd.uniform(-0.1, 0.1)))
+        tip = base + d * rnd.uniform(1.2, 1.6) + Vector((0, 0, rnd.uniform(0.2, 0.6)))
+        mid = base.lerp(tip, 0.5) + Vector((0, 0, 0.25))
+        tube(f"Rib{i}", [tuple(base), tuple(mid), tuple(tip)], [0.025, 0.015, 0.004], stem, ring=6, per=4)
+        side = Vector((-d.y, d.x, 0.0))
+        for j in range(9):  # (each strip its own width and droop)
+            t = 0.15 + j * 0.09
+            p = base.lerp(mid, t * 2) if t < 0.5 else mid.lerp(tip, (t - 0.5) * 2)
+            for sgn in (-1, 1):
+                w = 0.32 * math.sin(math.pi * t) * rnd.uniform(0.8, 1.1)
+                e = p + side * sgn * w + Vector((0, 0, -0.12 * rnd.uniform(0.5, 1.2)))
+                tube(f"Strip{i}_{j}_{sgn}", [tuple(p), tuple(p.lerp(e, 0.5) + Vector((0, 0, 0.03))), tuple(e)], [0.03, 0.035, 0.015],
+                     leaf_mat, ring=4, per=2, flare=0.0)
+    for b in range(10):  # (the bunch: hands of curved fruit round a hanging stalk)
+        z = 1.35 - b * 0.04
+        a = b * 2.4
+        tube(f"Fruit{b}", [(0.25 + math.cos(a) * 0.06, math.sin(a) * 0.06, z), (0.25 + math.cos(a) * 0.14, math.sin(a) * 0.14, z + 0.12)],
+             [0.025, 0.016], k.mat("Banana", (0.80, 0.82, 0.30)), ring=6, per=2)
+    k.blob("Bud", (0.07, 0.07, 0.12), (0.26, 0, 0.9), k.mat("BananaBud", (0.46, 0.18, 0.30)), subdiv=2)
+    tube("Stalk", [(0.1, 0, 1.6), (0.25, 0, 1.4), (0.26, 0, 0.95)], [0.03, 0.025, 0.02], stem, ring=6)
+    return finish("plant_banana_a", WORLD)
+
+
+def bush_blueberry_a():
+    """A blueberry bush: dusky blue berries in clusters under small oval leaves going red at the tips."""
+    return bush_berries("bush_blueberry_a", random.Random(236), (0.30, 0.38, 0.70))
+
+
+def flowers_kiku_a():
+    """A bed of chrysanthemums (kiku): many stems with lobed leaves, each flower head of many slender petals, golden,
+    white and rust-red, in a low bamboo edging."""
+    k.reset()
+    rnd = random.Random(237)
+    foot(rnd, 0.8, ferns=0, soil=True)
+    stem = k.mat("KikuStem", (0.28, 0.44, 0.20))
+    leaf_mat = k.mat("KikuLeaf", (0.24, 0.42, 0.20))
+    cols = [k.mat("KikuGold", (0.98, 0.78, 0.20)), k.mat("KikuWhite", (0.97, 0.95, 0.90)), k.mat("KikuRust", (0.78, 0.32, 0.20))]
+    for f in range(16):
+        a = rnd.uniform(0, math.tau)
+        r = rnd.uniform(0.05, 0.6)
+        base = Vector((math.cos(a) * r, math.sin(a) * r, 0.08))
+        h = rnd.uniform(0.45, 0.7)
+        top = base + Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), h))
+        tube(f"Stem{f}", [tuple(base), tuple(base.lerp(top, 0.5)), tuple(top)], [0.008, 0.007, 0.006], stem, ring=5, per=2)
+        for l in range(3):  # (lobed leaves up the stem)
+            p = base.lerp(top, 0.25 + l * 0.2)
+            ya = rnd.uniform(0, math.tau)
+            e = p + Vector((math.cos(ya) * 0.09, math.sin(ya) * 0.09, 0.02))
+            tube(f"KLeaf{f}_{l}", [tuple(p), tuple(p.lerp(e, 0.5) + Vector((0, 0, 0.02))), tuple(e)], [0.012, 0.028, 0.008], leaf_mat, ring=4, per=2)
+        mat = rnd.choice(cols)
+        n = rnd.randint(14, 20)
+        for q in range(n):  # (the head: slender petals in two rings)
+            ya = q / n * math.tau
+            for ring_ in range(2):
+                l = 0.07 - ring_ * 0.025
+                e = top + Vector((math.cos(ya + ring_ * 0.2) * l, math.sin(ya + ring_ * 0.2) * l, 0.02 + ring_ * 0.02))
+                tube(f"KPetal{f}_{q}_{ring_}", [tuple(top + Vector((0, 0, ring_ * 0.015))), tuple(e)], [0.008, 0.004], mat, ring=4, per=1)
+    for i in range(16):  # (the bamboo edging)
+        a = i / 16 * math.tau
+        k.cyl(f"Edge{i}", 0.025, 0.16, (math.cos(a) * 0.75, math.sin(a) * 0.75, 0.08), k.mat("EdgeBamboo", (0.70, 0.64, 0.40)), verts=8)
+    return finish("flowers_kiku_a", WORLD)
+
+
 ALL = [tree_mikan_a, orchard_plot_a, tree_sakura_a, tree_pine_a, tree_maple_a, tree_persimmon_a, tree_ginkgo_a, tree_plum_a, tree_small_round_a,
-       tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a, nature_bamboo_a]
+       tree_keyaki_a, nature_willow_a, bush_yusura_a, bush_kuwa_a, nature_bamboo_a, tree_chestnut_a, tree_yuzu_a, tree_peach_a, bush_tea_a,
+       plant_banana_a, bush_blueberry_a, flowers_kiku_a]
 
 
 def export(path):

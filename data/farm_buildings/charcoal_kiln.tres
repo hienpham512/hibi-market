@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"charcoal_kiln"
+display_name = "Charcoal kiln"
+description = "Burns wood slowly into charcoal."
+kind = "workshop"
+cost = 500
+unlock_level = 5
+models = Array[String](["res://assets/models/world/ws_charcoal_kiln.glb"])
+icon = "charcoal"

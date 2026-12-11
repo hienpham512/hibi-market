@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kiku_bed"
+display_name = "Chrysanthemum bed"
+fruit = &"kiku"
+sapling_cost = 40
+unlock_level = 2
+first_seconds = 900
+regrow_seconds = 450
+fruit_count = 4
+model = "res://assets/models/world/flowers_kiku_a.glb"
+kind = "flower"
+care = &"water"

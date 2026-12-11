@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"dye_house"
+display_name = "Dye house"
+description = "Steeps hydrangeas into a deep blue dye."
+kind = "workshop"
+cost = 600
+unlock_level = 6
+models = Array[String](["res://assets/models/world/ws_dye_house.glb"])
+icon = "dye"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"pickle_house"
+display_name = "Pickle house"
+description = "Pickles daikon and cucumbers in rice bran (tsukemono)."
+kind = "workshop"
+cost = 400
+unlock_level = 3
+models = Array[String](["res://assets/models/world/ws_pickle_house.glb"])
+icon = "tsukemono"

@@ -243,6 +243,9 @@ msgstr "La fiche d'un client"
 msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
 msgstr "Une décoration : placez-la avec Construire. Revendez-la moitié prix ou rangez-la."
 
+msgid "A duck"
+msgstr "Un canard"
+
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Un stand d'éventails et de cerfs-volants en ville : plus de clients ont un éventail."
 
@@ -264,8 +267,14 @@ msgstr "Une pièce meublée"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un cadeau de %s : une lanterne de neige à poser (entrepôt)."
 
+msgid "A goat"
+msgstr "Une chèvre"
+
 msgid "A happy customer"
 msgstr "Un client heureux"
+
+msgid "A hive"
+msgstr "Une ruche"
 
 msgid "A hundred crates"
 msgstr "Cent caisses"
@@ -333,6 +342,9 @@ msgstr "Un étang où pêcher"
 msgid "A pond's rim"
 msgstr "Le bord d'un bassin"
 
+msgid "A rabbit"
+msgstr "Un lapin"
+
 msgid "A random one of a tier:"
 msgstr "Au hasard dans un rang :"
 
@@ -347,6 +359,9 @@ msgstr "Impossible de planter un plant ici."
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Un plant : à planter n'importe où sur la prairie ; il donne des fruits encore et encore."
+
+msgid "A sheep"
+msgstr "Un mouton"
 
 msgid "A story begins"
 msgstr "Une histoire commence"
@@ -483,6 +498,12 @@ msgstr "Et la fête continue ! Continuez à cultiver, à bâtir. Qui sait qui vi
 msgid "Angler"
 msgstr "Pêcheur à la ligne"
 
+msgid "Angora rabbits give soft wool after their feed."
+msgstr "Les lapins angoras donnent une laine douce après leur ration."
+
+msgid "Angora wool"
+msgstr "Laine angora"
+
 msgid "Animal pens"
 msgstr "Enclos"
 
@@ -579,6 +600,12 @@ msgstr "Paravent en bambou"
 msgid "Bamboo shoots"
 msgstr "Pousses de bambou"
 
+msgid "Banana plant"
+msgstr "Bananier"
+
+msgid "Bananas"
+msgstr "Bananes"
+
 msgid "Bare soil"
 msgstr "Terre nue"
 
@@ -597,6 +624,18 @@ msgstr "Salle de bain"
 msgid "Bedroom"
 msgstr "Chambre"
 
+msgid "Bee hives"
+msgstr "Ruches"
+
+msgid "Bees fed chrysanthemums fill their combs with honey."
+msgstr "Les abeilles nourries de chrysanthèmes remplissent leurs rayons de miel."
+
+msgid "Beeswax"
+msgstr "Cire d'abeille"
+
+msgid "Beeswax candles"
+msgstr "Bougies en cire"
+
 msgid "Bell cricket"
 msgstr "Grillon chanteur"
 
@@ -605,6 +644,9 @@ msgstr "Adoré"
 
 msgid "Benji"
 msgstr "Benji"
+
+msgid "Berry jam"
+msgstr "Confiture de baies"
 
 msgid "Best place: %s"
 msgstr "Meilleur lieu : %s"
@@ -627,6 +669,18 @@ msgstr "Agrandir l'étable"
 msgid "Bigger coop"
 msgstr "Agrandir le poulailler"
 
+msgid "Bigger duck pond"
+msgstr "Mare plus grande"
+
+msgid "Bigger fold"
+msgstr "Bergerie plus grande"
+
+msgid "Bigger goat shed"
+msgstr "Chèvrerie plus grande"
+
+msgid "Bigger hutch"
+msgstr "Clapier plus grand"
+
 msgid "Bigger pond"
 msgstr "Étang plus grand"
 
@@ -641,6 +695,12 @@ msgstr "Béni"
 
 msgid "Blossom breeze"
 msgstr "Brise de pétales"
+
+msgid "Blueberries"
+msgstr "Myrtilles"
+
+msgid "Blueberry bush"
+msgstr "Myrtillier"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "Mode plan (B) : planifier gratuitement, construire plus tard"
@@ -756,6 +816,9 @@ msgstr "Bâtiments"
 msgid "Built"
 msgstr "Construit"
 
+msgid "Burns wood slowly into charcoal."
+msgstr "Cuit lentement le bois en charbon."
+
 msgid "Bustling"
 msgstr "Animé"
 
@@ -815,6 +878,9 @@ msgstr "Impossible ici"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Candle workshop"
+msgstr "Atelier de bougies"
 
 msgid "Captain Funaki"
 msgstr "Capitaine Funaki"
@@ -876,8 +942,14 @@ msgstr "Chapitres : les objectifs de ce chapitre"
 msgid "Characters"
 msgstr "Personnages"
 
+msgid "Charcoal"
+msgstr "Charbon de bois"
+
 msgid "Charcoal grill"
 msgstr "Gril au charbon"
+
+msgid "Charcoal kiln"
+msgstr "Four à charbon"
 
 msgid "Charm shop"
 msgstr "Boutique de porte-bonheur"
@@ -890,6 +962,9 @@ msgstr "Joyeux"
 
 msgid "Cherry tree"
 msgstr "Cerisier"
+
+msgid "Chestnut tree"
+msgstr "Châtaignier"
 
 msgid "Chestnuts"
 msgstr "Châtaignes"
@@ -921,8 +996,17 @@ msgstr "Choisissez une recette et Fabriquer : les ingrédients viennent de l'ent
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "Choisissez la recette : elle utilise les produits indiqués dessous, pris dans l'entrepôt."
 
+msgid "Chrysanthemum bed"
+msgstr "Massif de chrysanthèmes"
+
+msgid "Chrysanthemums"
+msgstr "Chrysanthèmes"
+
 msgid "Citizens"
 msgstr "Habitants"
+
+msgid "Citrus marmalade"
+msgstr "Marmelade d'agrumes"
 
 msgid "Claim"
 msgstr "Réclamer"
@@ -950,6 +1034,9 @@ msgstr "Dégager (outil)"
 
 msgid "Clear cold nights by the lake"
 msgstr "Les nuits claires et froides près du lac"
+
+msgid "Clear the old shoots"
+msgstr "Ôter les vieilles pousses"
 
 msgid "Clear weather, river views"
 msgstr "Beau temps, vue sur la rivière"
@@ -1095,6 +1182,9 @@ msgstr "Cuisiner à un stand"
 msgid "Cooking… %s"
 msgstr "En cuisine… %s"
 
+msgid "Cooks berries and citrus into jam and marmalade."
+msgstr "Cuit baies et agrumes en confitures et marmelades."
+
 msgid "Copy"
 msgstr "Copier"
 
@@ -1124,6 +1214,12 @@ msgstr "Fourrage"
 
 msgid "Cows give milk after their feed."
 msgstr "Les vaches donnent du lait après leur ration."
+
+msgid "Craft table"
+msgstr "Établi"
+
+msgid "Crafts tools, planks, rope, nails and small decorations from materials."
+msgstr "Fabrique outils, planches, corde, clous et petites décorations."
 
 msgid "Crate loaded"
 msgstr "Caisse chargée"
@@ -1269,6 +1365,9 @@ msgstr "Vous avez entendu ? La cloche du temple a sonné toute seule cette nuit.
 msgid "Digs bamboo shoots, roots and clay."
 msgstr "Déterre pousses de bambou, racines et argile."
 
+msgid "Dips beeswax candles."
+msgstr "Trempe des bougies en cire."
+
 msgid "Dirt path"
 msgstr "Chemin de terre"
 
@@ -1314,8 +1413,20 @@ msgstr "Glisser pour bouger · clic droit glissé pour tourner et incliner · mo
 msgid "Drag to turn it"
 msgstr "Glissez pour le tourner"
 
+msgid "Duck eggs"
+msgstr "Œufs de cane"
+
+msgid "Duck feed"
+msgstr "Nourriture pour canards"
+
+msgid "Duck house"
+msgstr "Cabane à canards"
+
 msgid "Ducks"
 msgstr "Canards"
+
+msgid "Ducks paddle in their pond and lay eggs after their feed."
+msgstr "Les canards barbotent dans leur mare et pondent après leur ration."
 
 msgid "Dusk"
 msgstr "Crépuscule"
@@ -1325,6 +1436,12 @@ msgstr "Crépuscule : les lanternes s'allument, les esprits viendront bientôt a
 
 msgid "Dutch glassware"
 msgstr "Verrerie hollandaise"
+
+msgid "Dye house"
+msgstr "Teinturerie"
+
+msgid "Dyed cloth"
+msgstr "Tissu teint"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Chaque tâche démarre tout de suite et avance à côté des autres, même en votre absence. Améliorez pour plus de places et plus de vitesse."
@@ -1806,6 +1923,21 @@ msgstr "Objectif atteint !"
 msgid "Goals"
 msgstr "Objectifs"
 
+msgid "Goat feed"
+msgstr "Nourriture pour chèvres"
+
+msgid "Goat milk"
+msgstr "Lait de chèvre"
+
+msgid "Goat milk soap"
+msgstr "Savon au lait de chèvre"
+
+msgid "Goat shed"
+msgstr "Chèvrerie"
+
+msgid "Goats give milk after their feed."
+msgstr "Les chèvres donnent du lait après leur ration."
+
 msgid "Golden hour"
 msgstr "Heure dorée"
 
@@ -2091,6 +2223,15 @@ msgstr "Fée du logis"
 msgid "Homes"
 msgstr "Maisons"
 
+msgid "Honey"
+msgstr "Miel"
+
+msgid "Honey press"
+msgstr "Presse à miel"
+
+msgid "Honeycomb"
+msgstr "Rayon de miel"
+
 msgid "Hot"
 msgstr "Chaud"
 
@@ -2105,6 +2246,15 @@ msgstr "A faim"
 
 msgid "Hydrangea"
 msgstr "Hortensia"
+
+msgid "Hydrangea bush"
+msgstr "Hortensia"
+
+msgid "Hydrangea dye"
+msgstr "Teinture d'hortensia"
+
+msgid "Hydrangeas"
+msgstr "Hortensias"
 
 msgid "Hōjicha"
 msgstr "Hōjicha"
@@ -2232,6 +2382,9 @@ msgstr "Il fait chaud : les clients veulent de l'ombre et des places au bord de 
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "Il y a du vent : sièges légers et parasols sont inutilisables."
 
+msgid "It needs care before it bears again: no fruit until then."
+msgstr "Il faut s'en occuper avant qu'il redonne : pas de fruits d'ici là."
+
 msgid "It would block a path"
 msgstr "Cela bloquerait un chemin"
 
@@ -2255,6 +2408,9 @@ msgstr "La boutique d'outils d'Iwao"
 
 msgid "Izakaya"
 msgstr "Izakaya"
+
+msgid "Jam kitchen"
+msgstr "Confiturerie"
 
 msgid "Jewel beetle"
 msgstr "Bupreste"
@@ -2550,6 +2706,9 @@ msgstr "Salon"
 msgid "Loaded"
 msgstr "Chargée"
 
+msgid "Loom house"
+msgstr "Maison du métier à tisser"
+
 msgid "Lord of the market"
 msgstr "Seigneur du marché"
 
@@ -2594,6 +2753,9 @@ msgstr "Préparer des mochi à la cuisine à douceurs"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Rendez la ville aussi belle qu'autrefois, et nous rallumerons la Grande Lanterne."
+
+msgid "Makes soap from goat milk and honey."
+msgstr "Fait du savon au lait de chèvre et au miel."
 
 msgid "Making %d/%d"
 msgstr "En cours %d/%d"
@@ -2723,6 +2885,9 @@ msgstr "Lune"
 
 msgid "Moonlit"
 msgstr "Au clair de lune"
+
+msgid "More hives"
+msgstr "Plus de ruches"
 
 msgid "More tools"
 msgstr "Plus d'outils"
@@ -3294,6 +3459,12 @@ msgstr "Payer et garder"
 msgid "Pay for what you bought?"
 msgstr "Payer ce que vous avez acheté ?"
 
+msgid "Peach tree"
+msgstr "Pêcher"
+
+msgid "Peaches"
+msgstr "Pêches"
+
 msgid "Persimmon tree"
 msgstr "Plaqueminier"
 
@@ -3335,6 +3506,12 @@ msgstr "Pioche"
 
 msgid "Picked"
 msgstr "Cueilli"
+
+msgid "Pickle house"
+msgstr "Maison des conserves"
+
+msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
+msgstr "Confit daikon et concombres dans le son de riz (tsukemono)."
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "Cueille champignons, baies et plantes sauvages."
@@ -3435,6 +3612,9 @@ msgstr "Portions"
 msgid "Pottery stall"
 msgstr "Étal de poterie"
 
+msgid "Presses honeycomb into honey and beeswax."
+msgstr "Presse les rayons en miel et cire."
+
 msgid "Profit of the day"
 msgstr "Bénéfice du jour"
 
@@ -3446,6 +3626,9 @@ msgstr "Progression"
 
 msgid "Prosperous"
 msgstr "prospère"
+
+msgid "Prune it"
+msgstr "Le tailler"
 
 msgid "Purin"
 msgstr "Purin"
@@ -3488,6 +3671,12 @@ msgstr "Ventes en file"
 
 msgid "Quit"
 msgstr "Quitter"
+
+msgid "Rabbit feed"
+msgstr "Nourriture pour lapins"
+
+msgid "Rabbit hutch"
+msgstr "Clapier"
 
 msgid "Railings"
 msgstr "Rambardes"
@@ -3557,6 +3746,9 @@ msgstr "Habitué"
 
 msgid "Relaxed orders (twice the time)"
 msgstr "Commandes détendues (deux fois plus de temps)"
+
+msgid "Remove the worms"
+msgstr "Ôter les vers"
 
 msgid "Ren"
 msgstr "Ren"
@@ -3711,6 +3903,9 @@ msgstr "Feuilles de cerisier"
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "Sakura dessine la rivière chaque jour. Elle dit que la lumière sur l'eau n'est jamais deux fois la même."
 
+msgid "Sakura tree"
+msgstr "Cerisier du Japon"
+
 msgid "Sales"
 msgstr "Ventes"
 
@@ -3849,6 +4044,15 @@ msgstr "Elle vient me rendre visite. Je l'amènerai à votre marché avant tout.
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Elle disait que le lac se souvient de chaque lanterne jamais allumée."
 
+msgid "Sheep feed"
+msgstr "Nourriture pour moutons"
+
+msgid "Sheep fold"
+msgstr "Bergerie"
+
+msgid "Sheep grow wool to shear after their feed."
+msgstr "Les moutons font pousser une laine à tondre après leur ration."
+
 msgid "Shelf %d/%d"
 msgstr "Étal %d/%d"
 
@@ -3944,6 +4148,9 @@ msgstr "Lanterne de neige"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Vous voilà. La ferme de votre grand-mère vous attendait."
+
+msgid "Soap workshop"
+msgstr "Savonnerie"
 
 msgid "Sold"
 msgstr "Vendu"
@@ -4070,6 +4277,9 @@ msgstr "A lancé"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Posée et patiente, plante le riz en rangs parfaits."
+
+msgid "Steeps hydrangeas into a deep blue dye."
+msgstr "Fait infuser les hortensias en une teinture bleu profond."
 
 msgid "Step %d/%d"
 msgstr "Étape %d/%d"
@@ -4268,6 +4478,9 @@ msgstr "Tawara"
 
 msgid "Tea bench"
 msgstr "Banc de thé"
+
+msgid "Tea bush"
+msgstr "Théier"
 
 msgid "Tea garden"
 msgstr "Jardin de thé"
@@ -4701,6 +4914,9 @@ msgstr "Arbres"
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Les arbres ne se rangent pas. Enlevez-en un avec l'outil de nettoyage (boutique d'outils) pour récupérer la moitié du prix."
 
+msgid "Tsukemono"
+msgstr "Tsukemono"
+
 msgid "Tsukimi udon"
 msgstr "Udon tsukimi"
 
@@ -4875,6 +5091,9 @@ msgstr "Bord de l'eau"
 msgid "Water garden"
 msgstr "Jardin d'eau"
 
+msgid "Water it"
+msgstr "L'arroser"
+
 msgid "Watermelon"
 msgstr "Pastèque"
 
@@ -4892,6 +5111,9 @@ msgstr "Gibbeuse croissante"
 
 msgid "Weather: %s"
 msgstr "Météo : %s"
+
+msgid "Weaves wool into cloth, and dyes it."
+msgstr "Tisse la laine en tissu, puis la teint."
 
 msgid "Welcome your first 2 residents"
 msgstr "Accueillez vos 2 premiers habitants"
@@ -4964,6 +5186,12 @@ msgstr "Banc en bois"
 
 msgid "Wooden fence"
 msgstr "Clôture en bois"
+
+msgid "Wool"
+msgstr "Laine"
+
+msgid "Woollen cloth"
+msgstr "Drap de laine"
 
 msgid "Workshop levels (preview)"
 msgstr "Niveaux des ateliers (aperçu)"
@@ -5079,6 +5307,9 @@ msgstr "Cerises de Nankin"
 msgid "Yuzu"
 msgstr "Yuzu"
 
+msgid "Yuzu tree"
+msgstr "Yuzu"
+
 msgid "Zashiki-warashi"
 msgstr "Zashiki-warashi"
 
@@ -5111,6 +5342,9 @@ msgstr "chacun fait patienter la file %d s de plus"
 
 msgid "food buyers sit down to eat"
 msgstr "ceux qui achètent à manger s'assoient pour manger"
+
+msgid "for you to use"
+msgstr "pour votre usage"
 
 msgid "grow rice in the fields."
 msgstr "cultivez du riz dans les champs."

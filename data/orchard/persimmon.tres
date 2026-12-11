@@ -13,3 +13,5 @@ first_seconds = 1800
 regrow_seconds = 900
 fruit_count = 4
 model = "res://assets/models/world/tree_persimmon_a.glb"
+kind = "fruit_tree"
+care = &"worms"

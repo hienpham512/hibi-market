@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"bamboo_grove"
+display_name = "Bamboo grove"
+fruit = &"bamboo_shoot"
+sapling_cost = 80
+unlock_level = 2
+first_seconds = 1500
+regrow_seconds = 750
+fruit_count = 4
+model = "res://assets/models/world/nature_bamboo_a.glb"
+kind = "bamboo"
+care = &"clear_shoots"

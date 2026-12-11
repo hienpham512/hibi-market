@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"craft_table"
+display_name = "Craft table"
+description = "Crafts tools, planks, rope, nails and small decorations from materials."
+kind = "workshop"
+cost = 250
+unlock_level = 2
+models = Array[String](["res://assets/models/world/ws_craft_table.glb"])
+icon = "saw"

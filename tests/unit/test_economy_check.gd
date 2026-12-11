@@ -52,7 +52,11 @@ func test_recipes_add_value() -> void:
 	var bad: PackedStringArray = []
 	for r: RecipeData in game.recipes.values():
 		var out: ItemData = game.items.get(r.output) as ItemData
-		assert_true(out != null, "%s makes an item that exists (%s)" % [r.id, r.output])
+		var kept: bool = String(r.output).begins_with("decor:") or game.farm_item_types.has(r.output)  # (polish-03 #21)
+		assert_true(out != null or kept, "%s makes an item, a tool or a decoration that exists (%s)" % [r.id, r.output])
+		if kept:
+			assert_true(game.farm_item_types.has(r.output) or ResourceLoader.exists(String(r.output).trim_prefix("decor:")),
+				"%s: the craft table's tool or decoration is real" % r.id)
 		for id: Variant in r.inputs:
 			assert_true(game.items.has(StringName(String(id))), "%s needs %s, which exists" % [r.id, id])
 		if out == null or feeds.has(String(out.id)):
@@ -89,6 +93,8 @@ func test_every_ingredient_can_be_got() -> void:
 		sources[m] = true
 	for t: Variant in game.tree_types.values():
 		sources[String((t as TreeData).fruit)] = true
+	for f: ForestFindData in MarketRules.forest_finds():  # (polish-03 #16: what the forest gives)
+		sources[String(f.item)] = true
 	for water: Variant in TownServices.CATCH:  # (the fishermen's catch, the sea's)
 		for f: Variant in TownServices.CATCH[water]:
 			sources[String(f)] = true

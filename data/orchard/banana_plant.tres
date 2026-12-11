@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TreeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/orchard/tree_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"banana_plant"
+display_name = "Banana plant"
+fruit = &"banana"
+sapling_cost = 120
+unlock_level = 4
+first_seconds = 1800
+regrow_seconds = 900
+fruit_count = 5
+model = "res://assets/models/world/plant_banana_a.glb"
+kind = "banana"
+care = &"prune"

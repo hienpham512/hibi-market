@@ -243,6 +243,9 @@ msgstr "顾客卡片"
 msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
 msgstr "装饰：用建造来摆放。可半价卖回，或收回仓库。"
 
+msgid "A duck"
+msgstr "一只鸭子"
+
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
 
@@ -264,8 +267,14 @@ msgstr "布置好的房间"
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
 
+msgid "A goat"
+msgstr "一只山羊"
+
 msgid "A happy customer"
 msgstr "开心的客人"
+
+msgid "A hive"
+msgstr "一个蜂箱"
 
 msgid "A hundred crates"
 msgstr "一百个货箱"
@@ -333,6 +342,9 @@ msgstr "可钓鱼的池塘"
 msgid "A pond's rim"
 msgstr "池塘边缘"
 
+msgid "A rabbit"
+msgstr "一只兔子"
+
 msgid "A random one of a tier:"
 msgstr "按稀有度随机："
 
@@ -347,6 +359,9 @@ msgstr "那里种不了树苗。"
 
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "树苗：可种在草地任意处，会一次次结果。"
+
+msgid "A sheep"
+msgstr "一只绵羊"
 
 msgid "A story begins"
 msgstr "故事开始"
@@ -483,6 +498,12 @@ msgstr "节日还在继续！继续种，继续建。谁知道下一个会是谁
 msgid "Angler"
 msgstr "垂钓者"
 
+msgid "Angora rabbits give soft wool after their feed."
+msgstr "安哥拉兔吃了饲料就产柔软的毛。"
+
+msgid "Angora wool"
+msgstr "安哥拉毛"
+
 msgid "Animal pens"
 msgstr "畜栏"
 
@@ -579,6 +600,12 @@ msgstr "竹帘"
 msgid "Bamboo shoots"
 msgstr "竹笋"
 
+msgid "Banana plant"
+msgstr "芭蕉（香蕉）"
+
+msgid "Bananas"
+msgstr "香蕉"
+
 msgid "Bare soil"
 msgstr "裸露的土地"
 
@@ -597,6 +624,18 @@ msgstr "浴室"
 msgid "Bedroom"
 msgstr "卧室"
 
+msgid "Bee hives"
+msgstr "蜂箱"
+
+msgid "Bees fed chrysanthemums fill their combs with honey."
+msgstr "喂菊花的蜜蜂会把蜂巢装满蜂蜜。"
+
+msgid "Beeswax"
+msgstr "蜂蜡"
+
+msgid "Beeswax candles"
+msgstr "蜂蜡蜡烛"
+
 msgid "Bell cricket"
 msgstr "铃虫"
 
@@ -605,6 +644,9 @@ msgstr "深受喜爱"
 
 msgid "Benji"
 msgstr "弁二"
+
+msgid "Berry jam"
+msgstr "浆果果酱"
 
 msgid "Best place: %s"
 msgstr "最佳店铺：%s"
@@ -627,6 +669,18 @@ msgstr "扩建牛棚"
 msgid "Bigger coop"
 msgstr "扩建鸡舍"
 
+msgid "Bigger duck pond"
+msgstr "扩大鸭池"
+
+msgid "Bigger fold"
+msgstr "扩大羊圈"
+
+msgid "Bigger goat shed"
+msgstr "扩大羊舍"
+
+msgid "Bigger hutch"
+msgstr "扩大兔笼"
+
 msgid "Bigger pond"
 msgstr "扩大池塘"
 
@@ -641,6 +695,12 @@ msgstr "受到祝福"
 
 msgid "Blossom breeze"
 msgstr "花瓣纷飞"
+
+msgid "Blueberries"
+msgstr "蓝莓"
+
+msgid "Blueberry bush"
+msgstr "蓝莓丛"
 
 msgid "Blueprint mode (B): plan for free, build later"
 msgstr "蓝图模式 (B)：免费规划，稍后建造"
@@ -756,6 +816,9 @@ msgstr "建筑"
 msgid "Built"
 msgstr "已建"
 
+msgid "Burns wood slowly into charcoal."
+msgstr "把木头慢慢烧成木炭。"
+
 msgid "Bustling"
 msgstr "热闹的"
 
@@ -815,6 +878,9 @@ msgstr "这里放不了"
 
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Candle workshop"
+msgstr "蜡烛工坊"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
@@ -876,8 +942,14 @@ msgstr "章节：本章目标"
 msgid "Characters"
 msgstr "角色"
 
+msgid "Charcoal"
+msgstr "木炭"
+
 msgid "Charcoal grill"
 msgstr "炭火烤台"
+
+msgid "Charcoal kiln"
+msgstr "炭窑"
 
 msgid "Charm shop"
 msgstr "护身符店"
@@ -890,6 +962,9 @@ msgstr "心情愉快"
 
 msgid "Cherry tree"
 msgstr "樱花树"
+
+msgid "Chestnut tree"
+msgstr "栗子树"
 
 msgid "Chestnuts"
 msgstr "栗子"
@@ -921,8 +996,17 @@ msgstr "选择配方并点“制作”：原料从仓库扣除。\n每次“制�
 msgid "Choose the recipe: it needs the goods shown under it, from your storehouse."
 msgstr "选择配方：需要下方显示的货物，从仓库中取用。"
 
+msgid "Chrysanthemum bed"
+msgstr "菊花圃"
+
+msgid "Chrysanthemums"
+msgstr "菊花"
+
 msgid "Citizens"
 msgstr "居民"
+
+msgid "Citrus marmalade"
+msgstr "柑橘果酱"
 
 msgid "Claim"
 msgstr "领取"
@@ -950,6 +1034,9 @@ msgstr "清除（工具）"
 
 msgid "Clear cold nights by the lake"
 msgstr "湖边晴朗寒冷的夜晚"
+
+msgid "Clear the old shoots"
+msgstr "清理老竹笋"
 
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
@@ -1095,6 +1182,9 @@ msgstr "在摊位烹饪"
 msgid "Cooking… %s"
 msgstr "烹饪中… %s"
 
+msgid "Cooks berries and citrus into jam and marmalade."
+msgstr "把浆果和柑橘熬成果酱。"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -1124,6 +1214,12 @@ msgstr "牛饲料"
 
 msgid "Cows give milk after their feed."
 msgstr "奶牛吃了饲料就产奶。"
+
+msgid "Craft table"
+msgstr "手工台"
+
+msgid "Crafts tools, planks, rope, nails and small decorations from materials."
+msgstr "用材料制作工具、木板、绳子、钉子和小装饰。"
 
 msgid "Crate loaded"
 msgstr "货箱已装船"
@@ -1269,6 +1365,9 @@ msgstr "听说了吗？昨晚寺里的钟自己响了。妖怪们很高兴。"
 msgid "Digs bamboo shoots, roots and clay."
 msgstr "挖竹笋、根茎和黏土。"
 
+msgid "Dips beeswax candles."
+msgstr "浸制蜂蜡蜡烛。"
+
 msgid "Dirt path"
 msgstr "土路"
 
@@ -1314,8 +1413,20 @@ msgstr "拖动移动 · 右键拖动旋转和倾斜 · 滚轮缩放"
 msgid "Drag to turn it"
 msgstr "拖动旋转"
 
+msgid "Duck eggs"
+msgstr "鸭蛋"
+
+msgid "Duck feed"
+msgstr "鸭饲料"
+
+msgid "Duck house"
+msgstr "鸭舍"
+
 msgid "Ducks"
 msgstr "鸭子"
+
+msgid "Ducks paddle in their pond and lay eggs after their feed."
+msgstr "鸭子在池里游，吃了饲料就下蛋。"
 
 msgid "Dusk"
 msgstr "黄昏"
@@ -1325,6 +1436,12 @@ msgstr "黄昏：灯笼点亮了，妖怪们很快就会来市集。"
 
 msgid "Dutch glassware"
 msgstr "荷兰玻璃器"
+
+msgid "Dye house"
+msgstr "染坊"
+
+msgid "Dyed cloth"
+msgstr "染色布"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "每项工作立即开始，与其他同时进行，你不在时也一样。升级可增加位置、加快速度。"
@@ -1806,6 +1923,21 @@ msgstr "目标完成！"
 msgid "Goals"
 msgstr "目标"
 
+msgid "Goat feed"
+msgstr "山羊饲料"
+
+msgid "Goat milk"
+msgstr "羊奶"
+
+msgid "Goat milk soap"
+msgstr "羊奶皂"
+
+msgid "Goat shed"
+msgstr "羊舍"
+
+msgid "Goats give milk after their feed."
+msgstr "山羊吃了饲料就产奶。"
+
 msgid "Golden hour"
 msgstr "黄金时刻"
 
@@ -2091,6 +2223,15 @@ msgstr "持家能手"
 msgid "Homes"
 msgstr "住宅"
 
+msgid "Honey"
+msgstr "蜂蜜"
+
+msgid "Honey press"
+msgstr "蜂蜜压榨坊"
+
+msgid "Honeycomb"
+msgstr "蜂巢"
+
 msgid "Hot"
 msgstr "炎热"
 
@@ -2104,6 +2245,15 @@ msgid "Hungry"
 msgstr "饿了"
 
 msgid "Hydrangea"
+msgstr "绣球花"
+
+msgid "Hydrangea bush"
+msgstr "绣球花丛"
+
+msgid "Hydrangea dye"
+msgstr "绣球花染料"
+
+msgid "Hydrangeas"
 msgstr "绣球花"
 
 msgid "Hōjicha"
@@ -2232,6 +2382,9 @@ msgstr "天热：顾客想要阴凉和水边的座位。"
 msgid "It is windy: light seats and parasols can't be used."
 msgstr "风大：轻便座椅和阳伞不能用。"
 
+msgid "It needs care before it bears again: no fruit until then."
+msgstr "需要照料才能再次结果，在那之前不会结果。"
+
 msgid "It would block a path"
 msgstr "会挡住道路"
 
@@ -2255,6 +2408,9 @@ msgstr "岩男的工具店"
 
 msgid "Izakaya"
 msgstr "居酒屋"
+
+msgid "Jam kitchen"
+msgstr "果酱坊"
 
 msgid "Jewel beetle"
 msgstr "吉丁虫"
@@ -2550,6 +2706,9 @@ msgstr "起居室"
 msgid "Loaded"
 msgstr "已装船"
 
+msgid "Loom house"
+msgstr "织布坊"
+
 msgid "Lord of the market"
 msgstr "集市之主"
 
@@ -2594,6 +2753,9 @@ msgstr "在点心坊做麻糬"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
+
+msgid "Makes soap from goat milk and honey."
+msgstr "用羊奶和蜂蜜做肥皂。"
 
 msgid "Making %d/%d"
 msgstr "制作中 %d/%d"
@@ -2723,6 +2885,9 @@ msgstr "月亮"
 
 msgid "Moonlit"
 msgstr "月光"
+
+msgid "More hives"
+msgstr "增加蜂箱"
 
 msgid "More tools"
 msgstr "更多工具"
@@ -3294,6 +3459,12 @@ msgstr "付款并保留"
 msgid "Pay for what you bought?"
 msgstr "为买的东西付款？"
 
+msgid "Peach tree"
+msgstr "桃树"
+
+msgid "Peaches"
+msgstr "桃子"
+
 msgid "Persimmon tree"
 msgstr "柿子树"
 
@@ -3335,6 +3506,12 @@ msgstr "十字镐"
 
 msgid "Picked"
 msgstr "采摘"
+
+msgid "Pickle house"
+msgstr "腌菜坊"
+
+msgid "Pickles daikon and cucumbers in rice bran (tsukemono)."
+msgstr "用米糠腌萝卜和黄瓜（腌菜）。"
 
 msgid "Picks mushrooms, berries and wild plants."
 msgstr "采蘑菇、浆果和野菜。"
@@ -3435,6 +3612,9 @@ msgstr "份数"
 msgid "Pottery stall"
 msgstr "陶器摊"
 
+msgid "Presses honeycomb into honey and beeswax."
+msgstr "把蜂巢压成蜂蜜和蜂蜡。"
+
 msgid "Profit of the day"
 msgstr "当天利润"
 
@@ -3446,6 +3626,9 @@ msgstr "进度"
 
 msgid "Prosperous"
 msgstr "繁荣的"
+
+msgid "Prune it"
+msgstr "修剪"
 
 msgid "Purin"
 msgstr "布丁"
@@ -3488,6 +3671,12 @@ msgstr "排队销售"
 
 msgid "Quit"
 msgstr "退出"
+
+msgid "Rabbit feed"
+msgstr "兔饲料"
+
+msgid "Rabbit hutch"
+msgstr "兔笼"
 
 msgid "Railings"
 msgstr "栏杆"
@@ -3557,6 +3746,9 @@ msgstr "常客"
 
 msgid "Relaxed orders (twice the time)"
 msgstr "悠闲订单（时间加倍）"
+
+msgid "Remove the worms"
+msgstr "除虫"
 
 msgid "Ren"
 msgstr "莲"
@@ -3711,6 +3903,9 @@ msgstr "樱花叶"
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "樱每天都在画河。她说水面上的光从来不会重样。"
 
+msgid "Sakura tree"
+msgstr "樱花树"
+
 msgid "Sales"
 msgstr "销售"
 
@@ -3849,6 +4044,15 @@ msgstr "她要来看我了。我第一个就带她来你的市集。"
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "她常说，湖会记得每一盏点亮过的灯笼。"
 
+msgid "Sheep feed"
+msgstr "绵羊饲料"
+
+msgid "Sheep fold"
+msgstr "羊圈"
+
+msgid "Sheep grow wool to shear after their feed."
+msgstr "绵羊吃了饲料会长出可剪的羊毛。"
+
 msgid "Shelf %d/%d"
 msgstr "货架 %d/%d"
 
@@ -3944,6 +4148,9 @@ msgstr "雪见灯笼"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "你来了。你奶奶的农田一直在等你。"
+
+msgid "Soap workshop"
+msgstr "肥皂坊"
 
 msgid "Sold"
 msgstr "售出"
@@ -4070,6 +4277,9 @@ msgstr "开始制作"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "稳重耐心，把稻秧插得整整齐齐。"
+
+msgid "Steeps hydrangeas into a deep blue dye."
+msgstr "把绣球花泡成深蓝染料。"
 
 msgid "Step %d/%d"
 msgstr "阶段 %d/%d"
@@ -4268,6 +4478,9 @@ msgstr "米袋"
 
 msgid "Tea bench"
 msgstr "茶座长椅"
+
+msgid "Tea bush"
+msgstr "茶树"
 
 msgid "Tea garden"
 msgstr "茶庭"
@@ -4701,6 +4914,9 @@ msgstr "树木"
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "树木不能收起。用清理工具（工具店）清除可退回半价。"
 
+msgid "Tsukemono"
+msgstr "腌菜"
+
 msgid "Tsukimi udon"
 msgstr "月见乌冬面"
 
@@ -4875,6 +5091,9 @@ msgstr "水边"
 msgid "Water garden"
 msgstr "水之庭"
 
+msgid "Water it"
+msgstr "浇水"
+
 msgid "Watermelon"
 msgstr "西瓜"
 
@@ -4892,6 +5111,9 @@ msgstr "盈凸月"
 
 msgid "Weather: %s"
 msgstr "天气：%s"
+
+msgid "Weaves wool into cloth, and dyes it."
+msgstr "把羊毛织成布并染色。"
 
 msgid "Welcome your first 2 residents"
 msgstr "迎来你的前2位居民"
@@ -4964,6 +5186,12 @@ msgstr "木长椅"
 
 msgid "Wooden fence"
 msgstr "木栅栏"
+
+msgid "Wool"
+msgstr "羊毛"
+
+msgid "Woollen cloth"
+msgstr "羊毛布"
 
 msgid "Workshop levels (preview)"
 msgstr "工坊等级（预览）"
@@ -5079,6 +5307,9 @@ msgstr "毛樱桃"
 msgid "Yuzu"
 msgstr "柚子"
 
+msgid "Yuzu tree"
+msgstr "柚子树"
+
 msgid "Zashiki-warashi"
 msgstr "座敷童子"
 
@@ -5111,6 +5342,9 @@ msgstr "每个座位让排队多等%d秒"
 
 msgid "food buyers sit down to eat"
 msgstr "买吃的客人会坐下来吃"
+
+msgid "for you to use"
+msgstr "供你使用"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"

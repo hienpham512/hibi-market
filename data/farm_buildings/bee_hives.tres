@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FarmBuildingData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/farm/farm_building_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"bee_hives"
+display_name = "Bee hives"
+description = "Bees fed chrysanthemums fill their combs with honey."
+kind = "pen"
+cost = 400
+unlock_level = 4
+models = Array[String](["res://assets/models/world/pen_bee_hives.glb"])
+icon = "honeycomb"
+feed = &"kiku"
+product = &"honeycomb"
+seconds = 420
+caps = Array[int]([2, 4, 6])
+expand = Array[Vector2i]([Vector2i(1000, 6), Vector2i(2200, 9)])
+animal_price = 220
+xp = 3
+animal_model = ""
+animal_name = "A hive"
+bigger_name = "More hives"

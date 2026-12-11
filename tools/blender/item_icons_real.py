@@ -4427,6 +4427,365 @@ ALL.update({"shovel": shovel3, "basket": basket3, "animal_net": animal_net3, "ha
             "forest_shoots_a": lambda: _world("forest_shoots_a", forest_shoots_a)})
 
 
+# --- polish-03 #17, #19–20: the new goods, each from its own real parts ------------------------------------------------
+
+def _jar(name, fill, lid, label, seed, fill_pat="mottle", spoon=False):
+    """A glass jar: its body see-through-looking (the fill's colour, a pale rim of glass), a cloth cap tied with string,
+    a paper label with a stamp; a wooden spoon beside it if asked."""
+    rnd = _plant_start(seed)
+    pat(lath("Fill", [(0.0, 0.0), (0.062, 0.0), (0.066, 0.02), (0.066, 0.15), (0.05, 0.17), (0.0, 0.17)], (0, 0, 0), fill, verts=48),
+        fill_pat, amp=0.14, f=60.0)
+    for z_, r_ in ((0.0, 0.068), (0.172, 0.056)):  # (the glass: only its rims and a highlight: the fill shows through)
+        bpy.ops.mesh.primitive_torus_add(major_radius=r_, minor_radius=0.004, major_segments=48, minor_segments=8, location=(0, 0, z_))
+        g_ = bpy.context.active_object
+        g_.name = f"GlassRim{z_}"
+        g_.data.materials.append(M())
+        P(g_, rgb(226, 236, 236))
+    box("Gleam", (0.008, 0.003, 0.11), (-0.035, -0.06, 0.09), rgb(250, 250, 246), bevel=0.003, rot=(0, 0, -0.5))
+    pat(ball("Cloth", 0.062, (0, 0, 0.2), lid, sc=(1.05, 1.05, 0.35), bump=0.08), "fibre", weave=True)
+    for k_ in range(7):  # (the cloth's folds hanging down)
+        a = k_ / 7 * math.tau
+        _tube(f"Fold{k_}", [(math.cos(a) * 0.055, math.sin(a) * 0.055, 0.2), (math.cos(a) * 0.072, math.sin(a) * 0.072, 0.17),
+                            (math.cos(a) * 0.075, math.sin(a) * 0.075, 0.15)], [0.012, 0.01, 0.006], lid, ring=8, flat=0.4)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.058, minor_radius=0.003, major_segments=40, minor_segments=6, location=(0, 0, 0.18))
+    o = bpy.context.active_object
+    o.name = "String"
+    o.data.materials.append(M())
+    P(o, rgb(226, 206, 160))
+    pat(box("Label", (0.07, 0.004, 0.06), (0, -0.071, 0.085), label, bevel=0.002), "fibre")
+    box("Stamp", (0.016, 0.001, 0.016), (0.018, -0.0735, 0.1), rgb(180, 44, 36), bevel=0.0004)
+    if spoon:
+        rod("Spoon", (0.09, -0.04, 0.0), (0.11, 0.02, 0.18), 0.005, WOODC, wood=True)
+        pat(ball("Bowl", 0.018, (0.088, -0.045, 0.008), WOODC, sc=(1.0, 1.4, 0.4)), "grain")
+    _plant_finish(name)
+
+
+def jam3():
+    _jar("jam", rgb(96, 24, 58), rgb(196, 70, 90), rgb(246, 236, 214), 420, spoon=True)
+
+
+def marmalade3():
+    _jar("marmalade", rgb(236, 132, 30), rgb(236, 196, 80), rgb(246, 236, 214), 421, spoon=True)
+
+
+def honey3():
+    """Honey: a jar of golden honey, and a wooden honey dipper laid across its mouth, a drip running down."""
+    _jar("honey", rgb(226, 150, 30), rgb(232, 210, 150), rgb(250, 240, 210), 422)
+    rod("Dipper", (-0.12, 0.0, 0.24), (0.09, 0.0, 0.2), 0.006, WOODC, wood=True)
+    for k_ in range(5):  # (the dipper's grooved head)
+        cyl(f"Groove{k_}", 0.016 - (k_ % 2) * 0.004, 0.008, (0.06 + k_ * 0.008, 0.0, 0.205), rgb(176, 130, 80), verts=20, rot=(0, 1.4, 0))
+    _tube("Drip", [(0.07, -0.06, 0.19), (0.072, -0.074, 0.15), (0.074, -0.074, 0.12)], [0.006, 0.005, 0.007], rgb(226, 150, 30), ring=10)
+    _plant_finish("honey")
+
+
+def honeycomb3():
+    """Honeycomb: a slab of wax comb on a wooden frame edge, its hexagon cells, some capped pale, some open with
+    amber honey glinting."""
+    rnd = _plant_start(423)
+    rod("Frame", (-0.15, 0.0, 0.2), (0.15, 0.0, 0.2), 0.012, WOODC, wood=True)
+    pat(box("Slab", (0.26, 0.03, 0.17), (0, 0, 0.11), rgb(222, 168, 60), bevel=0.01), "mottle", amp=0.12)
+    for row in range(8):
+        for col in range(12):
+            x = -0.115 + col * 0.021 + (0.0105 if row % 2 else 0.0)
+            z = 0.04 + row * 0.019
+            capped = rnd.random() < 0.55
+            bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.0105, depth=0.006, location=(x, -0.018, z), rotation=(math.pi / 2, 0, 0))
+            c_ = bpy.context.active_object
+            c_.name = f"Cell{row}_{col}"
+            c_.data.materials.append(M())
+            P(c_, rgb(244, 218, 150) if capped else rgb(rnd.randint(200, 226), rnd.randint(130, 160), rnd.randint(30, 50)))
+    _plant_finish("honeycomb")
+
+
+def beeswax3():
+    """Beeswax: two cakes of yellow wax, the honeycomb's hex pattern pressed faintly into the top one, a few flakes."""
+    rnd = _plant_start(424)
+    for i in range(2):
+        pat(box(f"Cake{i}", (0.18 - i * 0.03, 0.12 - i * 0.02, 0.045), (0.01 * i, 0.005 * i, 0.025 + i * 0.047), rgb(236, 200, 96 + i * 10), bevel=0.012),
+            "pores")
+    for row in range(4):
+        for col in range(6):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.009, depth=0.003, location=(-0.05 + col * 0.02 + (0.01 if row % 2 else 0), -0.03 + row * 0.018, 0.096))
+            c_ = bpy.context.active_object
+            c_.name = f"Hex{row}_{col}"
+            c_.data.materials.append(M())
+            P(c_, rgb(222, 180, 80))
+    _plant_finish("beeswax")
+
+
+def candle3():
+    """Beeswax candles: a pair of tapers hung by their joined wicks, warm yellow and a little uneven from dipping, and
+    a short one standing in a clay holder."""
+    rnd = _plant_start(425)
+    for sx in (-1, 1):
+        pat(lath(f"Taper{sx}", [(0.0, 0.0), (0.014, 0.0), (0.012, 0.18), (0.009, 0.2), (0.0, 0.205)], (sx * 0.04, 0, 0.06),
+                 rgb(240, 214, 130), verts=24), "pores")
+    _tube("Wick", [(-0.04, 0, 0.265), (0.0, 0, 0.3), (0.04, 0, 0.265)], [0.0018] * 3, rgb(60, 50, 40), ring=6, cap=False)
+    pat(lath("Holder", [(0.0, 0.0), (0.04, 0.0), (0.045, 0.012), (0.02, 0.02), (0.0, 0.02)], (0.11, -0.04, 0), rgb(170, 110, 76), verts=32),
+        "glaze", rim=0.3, rimc=(0.6, 0.4, 0.3))
+    pat(cyl("Stub", 0.015, 0.07, (0.11, -0.04, 0.055), rgb(240, 214, 130), verts=20), "pores")
+    _tube("Flame", [(0.11, -0.04, 0.095), (0.11, -0.04, 0.115)], [0.007, 0.001], rgb(255, 210, 110), ring=10)
+    _plant_finish("candle")
+
+
+def soap3():
+    """Goat milk soap: creamy bars stacked, one wrapped in paper tied with twine and a sprig of herb, a cut face."""
+    rnd = _plant_start(426)
+    for i in range(3):
+        pat(box(f"Bar{i}", (0.1, 0.065, 0.035), (0.0, 0.0, 0.02 + i * 0.037), rgb(244, 236, 214 - i * 6), bevel=0.008), "pores")
+    pat(box("Wrap", (0.105, 0.07, 0.038), (0.12, 0.02, 0.02), rgb(214, 196, 160), bevel=0.006), "fibre")
+    rod("Twine", (0.12, -0.016, 0.04), (0.12, 0.056, 0.04), 0.0025, rgb(200, 170, 120))
+    for k_ in range(3):
+        leaf(f"Herb{k_}", (0.12, 0.0, 0.042), k_ * 0.6, 0.3, 0.03, 0.01, rgb(96, 140, 80))
+    _plant_finish("soap")
+
+
+def dye3():
+    """Hydrangea dye: a stoneware pot of deep blue dye, a skein of dyed thread hanging over its rim dripping, and a
+    few hydrangea florets beside it."""
+    rnd = _plant_start(427)
+    pat(lath("Pot", [(0.0, 0.0), (0.09, 0.0), (0.11, 0.08), (0.1, 0.14), (0.09, 0.15)], (0, 0, 0), rgb(120, 96, 76), verts=48), "glaze",
+        rim=0.3, rimc=(0.6, 0.5, 0.4))
+    pat(cyl("Dye", 0.088, 0.01, (0, 0, 0.138), rgb(34, 46, 110), verts=40), "mottle", amp=0.1)
+    for k_ in range(8):
+        a = -0.5 + k_ * 0.06
+        _tube(f"Skein{k_}", [(math.cos(a) * 0.08, math.sin(a) * 0.08, 0.14), (math.cos(a) * 0.11, math.sin(a) * 0.11, 0.16),
+                             (math.cos(a) * 0.13, math.sin(a) * 0.13, 0.08)], [0.004] * 3, rgb(48, 64, 140), ring=6, cap=False)
+    for i in range(5):
+        x, y = 0.15 + rnd.uniform(-0.03, 0.03), rnd.uniform(-0.05, 0.05)
+        for p_ in range(4):
+            a = p_ * math.pi / 2
+            ball(f"Petal{i}_{p_}", 0.008, (x + math.cos(a) * 0.008, y + math.sin(a) * 0.008, 0.004), rgb(120, 140, 220), sc=(1, 1, 0.3))
+    _plant_finish("dye")
+
+
+def _bolt(name, colour, seed, pattern=None):
+    """A bolt of cloth: rolled, its end folded open in soft layers, the weave in its surface, a paper band."""
+    rnd = _plant_start(seed)
+    pat(cyl("Roll", 0.06, 0.22, (0, 0, 0.06), colour, verts=40, rot=(0, math.pi / 2, 0)), "fibre", weave=True)
+    for k_ in range(3):  # (the loose end in folds)
+        pat(box(f"Flap{k_}", (0.2, 0.004, 0.07), (0.0, -0.06 - k_ * 0.02, 0.03 - k_ * 0.008), colour, bevel=0.002,
+                rot=(0.4 + k_ * 0.15, 0, 0)), "fibre", weave=True)
+    pat(box("Band", (0.05, 0.125, 0.125), (0.05, 0, 0.06), rgb(240, 230, 206), bevel=0.003), "fibre")
+    if pattern is not None:
+        for i in range(10):
+            ball(f"Dot{i}", 0.006, (rnd.uniform(-0.1, 0.1), -0.062 - rnd.uniform(0, 0.04), rnd.uniform(0.0, 0.05)), pattern, sc=(1, 0.2, 1))
+    _plant_finish(name)
+
+
+def cloth3():
+    _bolt("cloth", rgb(222, 212, 188), 428)
+
+
+def dyed_cloth3():
+    _bolt("dyed_cloth", rgb(42, 58, 130), 429, pattern=rgb(236, 236, 240))
+
+
+def charcoal3():
+    """Charcoal: split sticks of black charcoal in a little heap, their ends showing the wood's rings and cracks, a
+    silvery sheen, and a paper twist of fine charcoal."""
+    rnd = _plant_start(430)
+    for i in range(9):
+        a = rnd.uniform(0, math.tau)
+        x, y = math.cos(a) * rnd.uniform(0, 0.06), math.sin(a) * rnd.uniform(0, 0.06)
+        o = pat(cyl(f"Stick{i}", rnd.uniform(0.018, 0.026), rnd.uniform(0.14, 0.2), (x, y, 0.02 + (i // 4) * 0.035), rgb(34, 32, 32), verts=10,
+                    rot=(0, math.pi / 2, rnd.uniform(0, math.tau))), "metal")
+        o.data.materials.append(M())
+    _plant_finish("charcoal")
+
+
+def _fleece(name, colour, seed, yarn=False):
+    """Wool: a soft fleece bundle of many crimped locks (or, `yarn`, a ball of spun wool with its loose end)."""
+    rnd = _plant_start(seed)
+    if yarn:
+        pat(ball("Ball", 0.09, (0, 0, 0.09), colour), "fibre")
+        for k_ in range(14):  # (the strands wound round it)
+            a = rnd.uniform(0, math.tau)
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.004, major_segments=40, minor_segments=6, location=(0, 0, 0.09),
+                                             rotation=(rnd.uniform(0, 3), rnd.uniform(0, 3), a))
+            o = bpy.context.active_object
+            o.name = f"Strand{k_}"
+            o.data.materials.append(M())
+            P(o, tuple(Vector(colour) * rnd.uniform(0.92, 1.0)))
+        _tube("End", [(0.08, -0.04, 0.05), (0.14, -0.06, 0.02), (0.18, -0.02, 0.005)], [0.004] * 3, colour, ring=6, cap=False)
+    else:
+        for i in range(26):
+            a = rnd.uniform(0, math.tau)
+            d = rnd.uniform(0, 0.11)
+            pat(ball(f"Lock{i}", rnd.uniform(0.03, 0.045), (math.cos(a) * d, math.sin(a) * d, 0.04 + rnd.uniform(0, 0.05)),
+                     tuple(Vector(colour) * rnd.uniform(0.9, 1.02)), sc=(1.0, 1.0, 0.75), bump=0.12, seed=i), "fibre")
+    _plant_finish(name)
+
+
+def wool3():
+    _fleece("wool", rgb(236, 228, 210), 431)
+
+
+def angora3():
+    _fleece("angora", rgb(250, 248, 248), 432, yarn=True)
+
+
+def goat_milk3():
+    """Goat milk: a small earthenware jug of milk, a goat's head drawn on its label, a cloth over the jug's mouth."""
+    _plant_start(433)
+    pat(lath("Jug", [(0.0, 0.0), (0.06, 0.0), (0.075, 0.07), (0.06, 0.15), (0.045, 0.18), (0.05, 0.19), (0.0, 0.19)], (0, 0, 0),
+             rgb(196, 156, 116), verts=48), "glaze", rim=0.3, rimc=(0.8, 0.7, 0.6))
+    pat(cyl("Milk", 0.044, 0.004, (0, 0, 0.186), rgb(250, 248, 240), verts=32), "pores")
+    _tube("Handle", [(0.06, 0.0, 0.15), (0.1, 0.0, 0.12), (0.07, 0.0, 0.05)], [0.008] * 3, rgb(186, 146, 106), ring=10)
+    pat(box("Label", (0.06, 0.004, 0.05), (0, -0.07, 0.08), rgb(246, 240, 226), bevel=0.002), "fibre")
+    pat(ball("Goat", 0.012, (0, -0.074, 0.085), rgb(250, 250, 250), sc=(1.3, 0.3, 1)), "speckle", f=200.0, dark=(0.3, 0.25, 0.2))
+    _plant_finish("goat_milk")
+
+
+def duck_egg3():
+    """Duck eggs: three big pale blue-green eggs in a nest of straw and a downy feather."""
+    rnd = _plant_start(434)
+    for i, (x, y) in enumerate(((-0.05, 0.0), (0.05, 0.02), (0.0, -0.06))):
+        o = pat(ball(f"Egg{i}", 0.056, (x, y, 0.055), rgb(176, 214, 200), sc=(1.0, 1.0, 1.3)), "speckle", f=200.0, dark=(0.6, 0.72, 0.68), seed=i)
+        o.rotation_euler = (0.3 * i, 0.7 if i else 0.0, 0.4 * i)
+    for i in range(60):
+        a = rnd.uniform(0, math.tau)
+        r1, r2 = rnd.uniform(0.07, 0.14), rnd.uniform(0.07, 0.14)
+        b = a + rnd.uniform(0.8, 1.8)
+        rod(f"Straw{i}", (math.cos(a) * r1, math.sin(a) * r1, rnd.uniform(0.002, 0.02)), (math.cos(b) * r2, math.sin(b) * r2, rnd.uniform(0.002, 0.02)),
+            0.0022, tuple(Vector(rgb(214, 186, 112)) * rnd.uniform(0.8, 1.1)))
+    _tube("Feather", [(0.08, 0.06, 0.02), (0.12, 0.1, 0.03)], [0.012, 0.002], rgb(240, 236, 226), ring=10, flat=0.2)
+    _plant_finish("duck_egg")
+
+
+def _feed(name, grain, pellet, seed, greens=None):
+    """A feed: a wooden pail of the mill's mix heaped up (its grains and pellets), greens tucked in for the grazers."""
+    rnd = _plant_start(seed)
+    pat(lath("Pail", [(0.0, 0.0), (0.12, 0.0), (0.135, 0.18), (0.125, 0.18)], (0, 0, 0), WOODC, verts=40), "grain", axis="z")
+    for z in (0.04, 0.14):
+        cyl(f"Hoop{z}", 0.133 + z * 0.08, 0.012, (0, 0, z), rgb(70, 66, 60), verts=28)
+    pat(ball("Mix", 0.12, (0, 0, 0.17), grain, sc=(1.0, 1.0, 0.4), bump=0.06), "speckle", f=160.0)
+    for i in range(22):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.09)
+        cyl(f"Pellet{i}", 0.008, 0.02, (math.cos(a) * d, math.sin(a) * d, 0.2 + rnd.uniform(0, 0.02)), pellet, verts=8,
+            rot=(rnd.uniform(0, 3), rnd.uniform(0, 3), 0))
+    if greens is not None:
+        for k_ in range(5):
+            leaf(f"Green{k_}", (rnd.uniform(-0.05, 0.05), rnd.uniform(-0.05, 0.05), 0.21), rnd.uniform(0, 6.3), 0.6, 0.06, 0.03, greens)
+    _plant_finish(name)
+
+
+def duck_feed3():
+    _feed("duck_feed", rgb(224, 204, 140), rgb(170, 140, 70), 435)
+
+
+def goat_feed3():
+    _feed("goat_feed", rgb(176, 190, 110), rgb(120, 110, 60), 436, greens=rgb(100, 150, 70))
+
+
+def sheep_feed3():
+    _feed("sheep_feed", rgb(210, 190, 120), rgb(150, 120, 70), 437, greens=rgb(140, 170, 90))
+
+
+def rabbit_feed3():
+    _feed("rabbit_feed", rgb(200, 170, 110), rgb(160, 110, 60), 438, greens=rgb(90, 160, 80))
+
+
+def tsukemono3():
+    """Tsukemono: a wooden pickling tub with its weight stone on a lid, and beside it on a plate slices of yellow
+    takuan daikon and green cucumber pickles, glistening."""
+    rnd = _plant_start(439)
+    pat(lath("Tub", [(0.0, 0.0), (0.09, 0.0), (0.1, 0.12), (0.09, 0.12)], (-0.05, 0.03, 0), WOODC, verts=40), "grain", axis="z")
+    pat(cyl("Lid", 0.085, 0.012, (-0.05, 0.03, 0.122), rgb(186, 146, 96), verts=32), "grain")
+    pat(ball("Stone", 0.05, (-0.05, 0.03, 0.16), rgb(140, 138, 130), sc=(1.2, 1.0, 0.7), bump=0.15), "speckle")
+    pat(cyl("Plate", 0.07, 0.01, (0.1, -0.05, 0.005), rgb(240, 236, 226), verts=40), "glaze", rim=0.4, rimc=(0.4, 0.5, 0.7))
+    for i in range(5):
+        pat(cyl(f"Takuan{i}", 0.02, 0.006, (0.08 + i * 0.012, -0.06, 0.016 + i * 0.002), rgb(244, 214, 70), verts=20, rot=(0.6, 0, 0)), "pores")
+    for i in range(4):
+        cyl(f"Cuke{i}", 0.014, 0.008, (0.12, -0.02 + i * 0.012, 0.016), rgb(90, 130, 60), verts=16, rot=(0, 0.3, 0))
+    _plant_finish("tsukemono")
+
+
+def momo3():
+    """Peaches: two round fuzzy peaches, blush red over cream-yellow, the crease down one side, a leaf at the stem."""
+    rnd = _plant_start(440)
+    for i, (x, y) in enumerate(((-0.05, 0.0), (0.06, 0.02))):
+        o = pat(ball(f"Peach{i}", 0.07, (x, y, 0.07), rgb(250, 190, 150), sc=(1.0, 0.96, 0.98), bump=0.02, seed=i), "speckle", f=300.0)
+        o["vgrad"] = [*rgb(250, 216, 160), *rgb(220, 90, 80), 0.02, 0.13]
+        _tube(f"Crease{i}", [(x, y - 0.066, 0.03), (x, y - 0.07, 0.07), (x, y - 0.062, 0.11)], [0.003] * 3, rgb(220, 120, 100), ring=6, cap=False)
+    leaf("Leaf", (0.0, 0.0, 0.13), 0.6, 0.4, 0.09, 0.03, rgb(90, 140, 60))
+    _plant_finish("momo")
+
+
+def banana3():
+    """Bananas: a hand of five curved bananas joined at a green crown, yellow with brown speckles and dark tips."""
+    rnd = _plant_start(441)
+    for i in range(5):
+        y = -0.06 + i * 0.03
+        o = pat(_tube(f"Banana{i}", [(-0.12, y, 0.1), (-0.04, y, 0.05), (0.06, y, 0.04), (0.13, y, 0.08)], [0.016, 0.026, 0.025, 0.01],
+                      rgb(246, 214, 70), ring=7, flat=0.9), "speckle", f=200.0, dark=(0.45, 0.3, 0.12))
+        _tube(f"Tip{i}", [(0.13, y, 0.08), (0.145, y, 0.09)], [0.007, 0.004], rgb(70, 50, 30), ring=6)
+    _tube("Crown", [(-0.16, 0.0, 0.11), (-0.12, 0.0, 0.1)], [0.02, 0.03], rgb(120, 150, 60), ring=10)
+    _plant_finish("banana")
+
+
+def blueberry3():
+    """Blueberries: a heap of dusky blue berries, each its own size and bloom, a five-point crown on each, a leaf."""
+    rnd = _plant_start(442)
+    for i in range(26):
+        a = rnd.uniform(0, math.tau)
+        d = rnd.uniform(0, 0.09)
+        z = 0.016 + (0.025 if d < 0.05 else 0.0) + rnd.uniform(0, 0.01)
+        r_ = rnd.uniform(0.014, 0.019)
+        x, y = math.cos(a) * d, math.sin(a) * d
+        pat(ball(f"Berry{i}", r_, (x, y, z), rgb(rnd.randint(54, 80), rnd.randint(66, 90), rnd.randint(130, 170)), seed=i), "speckle", f=400.0,
+            dark=(0.5, 0.55, 0.7))
+        cyl(f"Crown{i}", r_ * 0.35, 0.003, (x, y, z + r_ * 0.95), rgb(50, 40, 60), verts=5)
+    leaf("Leaf", (0.06, 0.06, 0.04), 0.8, 0.3, 0.08, 0.035, rgb(80, 130, 60))
+    _plant_finish("blueberry")
+
+
+def kiku3():
+    """Chrysanthemums: three flower heads of many slender incurved petals (golden yellow, one white), green centres,
+    short stems with lobed leaves, tied in a bunch."""
+    rnd = _plant_start(443)
+    for h in range(3):
+        cx, cy, cz = [(-0.05, 0.0, 0.16), (0.05, 0.02, 0.17), (0.0, -0.05, 0.13)][h]
+        col = rgb(250, 206, 60) if h != 2 else rgb(246, 242, 232)
+        rod(f"Stem{h}", (0.0, 0.0, 0.0), (cx, cy, cz - 0.02), 0.004, rgb(80, 120, 60))
+        for ring_ in range(3):
+            n = 14 + ring_ * 4
+            for p_ in range(n):
+                a = p_ / n * math.tau + ring_ * 0.2
+                l = 0.045 - ring_ * 0.01
+                tip = (cx + math.cos(a) * l, cy + math.sin(a) * l, cz + 0.01 + ring_ * 0.012)
+                _tube(f"Petal{h}_{ring_}_{p_}", [(cx, cy, cz + ring_ * 0.012), tip], [0.004, 0.0025], tuple(Vector(col) * rnd.uniform(0.9, 1.02)), ring=5)
+        ball(f"Centre{h}", 0.01, (cx, cy, cz + 0.03), rgb(180, 170, 60))
+    for k_ in range(4):
+        leaf(f"Leaf{k_}", (0.0, 0.0, 0.05), k_ * 1.6, 0.5, 0.06, 0.035, rgb(70, 110, 60))
+    _plant_finish("kiku")
+
+
+def ajisai3():
+    """Hydrangeas: a big round head of many small four-petalled florets in blues and violets, two broad serrated
+    leaves under it."""
+    rnd = _plant_start(444)
+    for i in range(70):
+        u = rnd.uniform(0, math.tau)
+        v = rnd.uniform(0.0, 1.3)
+        c = Vector((math.cos(u) * math.sin(v), math.sin(u) * math.sin(v), math.cos(v))) * 0.09 + Vector((0, 0, 0.12))
+        col = rgb(rnd.randint(90, 150), rnd.randint(110, 150), rnd.randint(200, 240))
+        for p_ in range(4):
+            a = p_ * math.pi / 2 + rnd.uniform(0, 0.5)
+            ball(f"Floret{i}_{p_}", 0.009, tuple(c + Vector((math.cos(a) * 0.009, math.sin(a) * 0.009, 0.0))), col, sc=(1, 1, 0.35))
+    for sx in (-1, 1):
+        leaf(f"Leaf{sx}", (0.0, 0.0, 0.04), 1.57 + sx * 1.2, 0.2, 0.11, 0.06, rgb(70, 120, 60))
+    _plant_finish("ajisai")
+
+
+ALL.update({"jam": jam3, "marmalade": marmalade3, "honey": honey3, "honeycomb": honeycomb3, "beeswax": beeswax3, "candle": candle3,
+            "soap": soap3, "dye": dye3, "cloth": cloth3, "dyed_cloth": dyed_cloth3, "charcoal": charcoal3, "wool": wool3,
+            "angora": angora3, "goat_milk": goat_milk3, "duck_egg": duck_egg3, "duck_feed": duck_feed3, "goat_feed": goat_feed3,
+            "sheep_feed": sheep_feed3, "rabbit_feed": rabbit_feed3, "tsukemono": tsukemono3, "momo": momo3, "banana": banana3,
+            "blueberry": blueberry3, "kiku": kiku3, "ajisai": ajisai3})
+
+
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in args or (list(ALL) + PLANT_CROPS):

@@ -154,3 +154,31 @@ New goods from the forest: clay (8), iron ore (30), wild hare (45).
 Factories and animal pens are bought in Tama's store (Factories, Animal pens) or in build mode's shop, one of each,
 then placed with build mode. Data: data/farm_buildings (tools/data/farm_buildings.py), same prices as before: feed
 mill 300 (level 4), smokehouse 800 (9), chicken coop 180 (2), cow barn 450 (4), fish pond 250 (4).
+
+## Polish-03 farm content (D349)
+- New plants (data/orchard, tools/data/economy_data.py TREES), each with its kind and its care (#18): chestnut, yuzu
+  and peach trees (worms); a sakura tree (water); a tea bush (prune); a bamboo grove (clear the old shoots); a banana
+  plant (prune); a blueberry bush (prune); a chrysanthemum bed and a hydrangea bush (water). New fruit and flowers:
+  peaches 24, bananas 20, blueberries 18, chrysanthemums 16, hydrangeas 20.
+- Care: after each harvest a plant needs its care one time in two; until it has it, it grows no fruit. Given late,
+  that cycle's harvest is lost (it starts again from the care).
+- New pens (data/farm_buildings), each fed from the feed mill:
+  | Pen | Feed | Gives |
+  | --- | --- | --- |
+  | duck house | duck feed | duck eggs 18 |
+  | bee hives | chrysanthemums | honeycomb 34 |
+  | goat shed | goat feed | goat milk 28 |
+  | sheep fold | sheep feed | wool 30 |
+  | rabbit hutch | rabbit feed | angora wool 40 |
+- New factories and their goods:
+  - jam kitchen: berry jam 85, citrus marmalade 95;
+  - honey press: honey 75, beeswax 120;
+  - candle workshop: candles 290;
+  - pickle house: tsukemono 60;
+  - soap workshop: goat milk soap 160;
+  - dye house: hydrangea dye 70;
+  - loom house: woollen cloth 110, dyed cloth 230;
+  - charcoal kiln: charcoal 36.
+  Every recipe makes money (test_economy_check).
+- Craft table (#21): planks, rope, nails; every tool (saw, pickaxe, sickle, shovel, basket, trap); a bench and a
+  street lantern to place.
