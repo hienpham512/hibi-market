@@ -172,3 +172,9 @@ What the owner's reference does, and how we do it:
 | Lush nature | dense trees, bamboo, flowers and moss between buildings and on roofs |
 | Sharp view | no depth of field |
 | Characters | keep the toon look for now (a separate decision) |
+
+## Icons match the world (polish-01 item 29, D294)
+Every new icon matches the current art style: the soft stylized-realistic world (D115), not the old toy kit. Real
+parts and proportions, the world's textured materials and warm light, the same palette; never a different-looking
+"game icon" set. Full art is rendered from models made the world's way; line icons (level 1) stay simple white
+outlines. The redraw of the existing icons is listed in `docs/requests/icon-redraw.md`.

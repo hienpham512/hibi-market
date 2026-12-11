@@ -4116,3 +4116,11 @@ shop; Cancel and Done in the bottom-right; edits counted only on Save/Done; × t
 The two fishermen used the plain townsperson model. Now **Old Tetsu** (`c08_tetsu`, "old fisherman who trades
 stories for tea") fishes by the lake, and **Sota** (`c07_sota`, "schoolboy saving for a fishing rod") by the river.
 The owner may change either: `GamePlay.FISHER_CAST`. Tetsu is also a regular customer; both can be seen at once.
+
+## D294 — Polish-01 item 29: icons match the world (11 Dec 2026)
+Rule in `docs/art-bible.md`: every new icon matches the current art (D115), never a separate toy-like set. The redraw
+of the existing ones is listed in `docs/requests/icon-redraw.md` (98 goods and materials, 5 farm items, 3 currencies,
+8 lost things, 15 HUD pictures; 118 shop and town renders to check and re-render; 294 line icons kept as the simple
+level unless the owner wants them restyled), with a suggested test sheet of 8 first. Not started (the owner: don't
+hold up other work). The four icons made today (yomogi, beetle, cleaning tool, net) still use the old kit's pipeline,
+so they are on the list too.
