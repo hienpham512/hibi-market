@@ -16,4 +16,4 @@ atmosphere = 3
 icon = "catalog_willow"
 on_water = false
 sits_on = PackedStringArray("ground")
-tags = PackedStringArray("nature", "water")
+tags = PackedStringArray("nature", "water", "shade", "cool")

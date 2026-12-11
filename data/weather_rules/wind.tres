@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeatherRuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/weather/weather_rule_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"wind"
+title = "Wind"
+kinds = PackedStringArray("CLEAR", "CLOUDY", "PETALS", "LEAVES")
+heavy_only = true
+light_seats = false
+patience = 0.9
+eat_time = 0.9
+shelter_tags = PackedStringArray("covered")
+tips = PackedStringArray("It is windy: light seats and parasols can't be used.", "Customers look for a bench or a covered place to eat.")

@@ -182,6 +182,7 @@ func _spawn(p: Dictionary) -> void:
 		piece.position = center
 		piece.yaw_degrees = yaw
 		piece.atmosphere = d.atmosphere
+		piece.tags = d.tags  # (polish-02 #39: shelter from the weather: covered, shade, cool)
 		piece.kind = PlacePiece.Kind.BENCH if String(d.id).contains("bench") else (PlacePiece.Kind.LANTERN if String(d.id).contains("lantern") else PlacePiece.Kind.DECORATION)
 		market.layout.pieces.append(piece)
 		market.piece_nodes.append(model)

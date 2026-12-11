@@ -60,6 +60,11 @@ Farm (crops, animals, workshops) → goods in the storehouse → stalls, stores 
 - Customers choose the wanted goods first and pay a little more for them.
 - **Weather tips:** the next hours' weather (drawn per real hour, so it can be told in advance) and what will be
   wanted, shown on the HUD and in the store windows.
+- **Weather and where customers eat (polish-02 #39, D326):** rain and snow close the stalls' open-air seats (customers
+  with an umbrella still eat outside; an umbrella shop in town means more carry one); the others sit only on benches by
+  a covered place (a rest pavilion) and, without one near the stall, wait less in line. Heat: shade (trees, the
+  pavilion) and cool places (water pieces) keep them; without shade or a fan they eat faster and leave sooner. Cold:
+  covered or warm places. Wind: light seats can't be used. All in `data/weather_rules`; a tips card when it changes.
 
 **E. Materials, Hay Day style.**
 - **Random drops:** harvesting, making goods and serving customers sometimes drop a material (planks, nails, rope,

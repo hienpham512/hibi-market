@@ -16,4 +16,4 @@ atmosphere = 3
 icon = "catalog_bamboo"
 on_water = false
 sits_on = PackedStringArray("ground")
-tags = PackedStringArray("nature", "calm")
+tags = PackedStringArray("nature", "calm", "shade")

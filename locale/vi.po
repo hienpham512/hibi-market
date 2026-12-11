@@ -222,6 +222,9 @@ msgstr "Một vị khách"
 msgid "A customer's card"
 msgstr "Thẻ khách hàng"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "Có quầy quạt và diều trong thị trấn thì nhiều khách mang quạt hơn."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Đang cầm lờ cá: bấm vào chỗ câu để đặt."
 
@@ -431,6 +434,9 @@ msgstr "Một vị khách sử thi"
 
 msgid "An orchard"
 msgstr "Một vườn cây"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "Có tiệm ô trong thị trấn thì nhiều khách mang ô hơn."
 
 msgid "Ancient tea"
 msgstr "Trà cổ thụ"
@@ -957,6 +963,9 @@ msgstr "Tiền"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Tiền tự vào; vài khách sẽ xin một món: chạm vào họ để đưa."
 
+msgid "Cold"
+msgstr "Lạnh"
+
 msgid "Cold or rainy days"
 msgstr "Những ngày lạnh hoặc mưa"
 
@@ -1017,6 +1026,9 @@ msgstr "Sao chép: kéo chọn các món muốn chép"
 msgid "Corner house"
 msgstr "Nhà góc phố"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "Chỗ nghỉ có mái (đình nghỉ) giúp những khách khác chờ lâu hơn."
+
 msgid "Cow"
 msgstr "Bò"
 
@@ -1058,6 +1070,9 @@ msgstr "Khách đang ở thị trấn"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Khách xếp hàng ở sạp của bạn, và sạp tự bán hàng. Hãy xem lần bán đầu tiên nhé!"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "Khách tìm ghế dài hoặc chỗ có mái để ăn."
 
 msgid "Customers met so far"
 msgstr "Khách đã gặp"
@@ -1340,6 +1355,9 @@ msgstr "Hội chợ"
 
 msgid "Falling leaves"
 msgstr "Lá rơi"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "Lá rơi: khoai lang nướng, hồng và bánh gạo bán được giá hơn."
 
 msgid "Fans and kites"
 msgstr "Quạt và diều"
@@ -1884,6 +1902,12 @@ msgstr "Người giữ nhà khéo léo"
 msgid "Homes"
 msgstr "Nhà"
 
+msgid "Hot"
+msgstr "Nóng"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "Mì nóng, canh và trà bán được giá hơn."
+
 msgid "How to do it"
 msgstr "Cách làm"
 
@@ -2000,6 +2024,15 @@ msgstr "Cần tiền: bán hàng ở chợ để kiếm."
 
 msgid "It grows back in %s."
 msgstr "Mọc lại sau %s."
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "Trời lạnh: khách ăn nhanh và về sớm nếu không ngồi được chỗ có mái hay ấm."
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "Trời nóng: khách muốn bóng râm và chỗ ngồi gần nước."
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "Trời gió: không dùng được ghế nhẹ và dù che."
 
 msgid "It would block a path"
 msgstr "Sẽ chắn mất đường"
@@ -2445,6 +2478,9 @@ msgstr "Cây quýt"
 msgid "Mike"
 msgstr "Mike"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "Thời tiết dịu: khách ăn ở đâu cũng được."
+
 msgid "Milk"
 msgstr "Sữa"
 
@@ -2832,6 +2868,9 @@ msgstr "Oden"
 msgid "Oden stall"
 msgstr "Sạp oden"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "Quán oden, nhà tắm và izakaya đông khách hơn."
+
 msgid "Off"
 msgstr "Tắt"
 
@@ -2897,6 +2936,12 @@ msgstr "Hãy mở %s trước (Vùng nước)"
 
 msgid "Open Staff"
 msgstr "Mở Nhân viên"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "Chỗ ngồi ngoài trời phủ tuyết: khách muốn ăn ở chỗ có mái hoặc ấm."
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "Trời mưa không dùng được chỗ ngồi ngoài trời: khách có ô vẫn ăn ngoài."
 
 msgid "Open the Customer Book"
 msgstr "Mở sổ khách hàng"
@@ -3014,6 +3059,9 @@ msgstr "Cây hồng"
 
 msgid "Persimmons"
 msgstr "Hồng"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "Cánh hoa bay: dango, bánh dâu và matcha bán được giá hơn."
 
 msgid "Pharmacy"
 msgstr "Tiệm thuốc"
@@ -3522,6 +3570,9 @@ msgstr "Cài đặt"
 msgid "Setup"
 msgstr "Chuẩn bị"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "Đá bào và món ngọt mát bán được giá hơn."
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "Cô ấy sắp đến thăm. Tôi sẽ đưa cô ấy đến chợ của bạn đầu tiên."
 
@@ -3566,6 +3617,9 @@ msgstr "Hiện hoặc ẩn mục tiêu"
 
 msgid "Show the interface (H)"
 msgstr "Hiện giao diện (H)"
+
+msgid "Show these tips when the weather changes"
+msgstr "Hiện mẹo này khi thời tiết thay đổi"
 
 msgid "Shrine charm"
 msgstr "Bùa hộ mệnh"
@@ -4500,6 +4554,12 @@ msgstr "Trăng khuyết cuối tháng"
 msgid "Wanted: %s"
 msgstr "Đang được chuộng: %s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "Đồ uống ấm và món nóng bán được giá hơn."
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "Đồ ăn uống nóng bán được giá hơn: mì, canh, trà rang."
+
 msgid "Watch from the front"
 msgstr "Xem từ phía trước"
 
@@ -4542,6 +4602,9 @@ msgstr "Chào đón 2 cư dân đầu tiên"
 msgid "Well-loved"
 msgstr "được yêu mến"
 
+msgid "What customers need"
+msgstr "Khách cần gì"
+
 msgid "Wheat"
 msgstr "Lúa mì"
 
@@ -4563,6 +4626,9 @@ msgstr "Dâu tây trắng"
 msgid "Willow"
 msgstr "Cây liễu"
 
+msgid "Wind"
+msgstr "Gió"
+
 msgid "Wind chimes"
 msgstr "Chuông gió"
 
@@ -4574,6 +4640,9 @@ msgstr "Mùa đông"
 
 msgid "Winter, snowy nights"
 msgstr "Mùa đông, những đêm tuyết rơi"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "Không có bóng râm hay quạt, họ ăn nhanh và về sớm."
 
 msgid "Wood"
 msgstr "Gỗ"

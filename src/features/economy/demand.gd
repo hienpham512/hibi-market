@@ -9,13 +9,7 @@ extends RefCounted
 
 const WANT_BONUS: float = 1.25
 const TOWN_BONUS: float = 2.0
-## weather kind -> the goods wanted
-const BY_WEATHER: Dictionary = {
-	Weather.Kind.RAIN: ["udon", "kitsune_udon", "tsukimi_udon", "houtou", "clam_soup", "green_tea", "hojicha"],
-	Weather.Kind.SNOW: ["houtou", "udon", "tsukimi_udon", "clam_soup", "hojicha", "imo_yokan", "sweet_potato"],
-	Weather.Kind.PETALS: ["dango", "ichigo_daifuku", "matcha", "onigiri", "strawberry", "sesame_tea"],
-	Weather.Kind.LEAVES: ["sweet_potato", "imo_yokan", "kabocha", "persimmon", "senbei", "mikan"],
-}
+## The weather's goods and businesses are data now (polish-02 #39: data/weather_rules, WeatherRules).
 ## season -> the goods wanted all season long
 const BY_SEASON: Dictionary = {
 	# (D261: each season's own crops and the stall dishes of the season are wanted too: its little festival)
@@ -23,14 +17,6 @@ const BY_SEASON: Dictionary = {
 	"Summer": ["matcha_latte", "grilled_ayu", "ayu", "purin", "tamagoyaki", "onigiri", "edamame", "cucumber", "watermelon", "kakigori"],
 	"Autumn": ["sweet_potato", "kabocha", "persimmon", "imo_yokan", "senbei", "carp_kabayaki", "chestnut", "matsutake", "tempura"],
 	"Winter": ["daikon", "houtou", "mikan", "clam_soup", "hojicha", "tai_shioyaki", "napa_cabbage", "yuzu", "oden"],
-}
-## weather kind -> the town's businesses that do better in it ("CLEAR_SUMMER": clear days in summer)
-const TOWN_BY_WEATHER: Dictionary = {
-	Weather.Kind.RAIN: ["umbrella", "sento", "noodle"],
-	Weather.Kind.SNOW: ["oden", "sento", "izakaya", "sake"],
-	Weather.Kind.PETALS: ["dango_cafe", "sake", "flowers"],
-	Weather.Kind.LEAVES: ["yakitori", "tea_store", "pottery"],
-	"CLEAR_SUMMER": ["fans_kites", "goldfish", "masks"],
 }
 const _WORDS: Array = ["Wanted: %s", "Next hour: %s", "%s sell for more today."]  # i18n
 
@@ -42,7 +28,7 @@ static func weather_at(unix: int) -> int:
 ## The goods wanted at `unix` (the weather's and the season's).
 static func wanted(unix: int) -> Array[String]:
 	var out: Array[String] = []
-	for id: String in BY_WEATHER.get(weather_at(unix), []):
+	for id: String in WeatherRules.wanted(unix):
 		out.append(id)
 	for id: String in BY_SEASON.get(Weather.season_of(unix), []):
 		if not out.has(id):
@@ -61,11 +47,7 @@ static func bonus(unix: int, item: String) -> float:
 
 ## The town businesses doing better at `unix`.
 static func busy_town(unix: int) -> Array:
-	var kind: int = weather_at(unix)
-	var out: Array = (TOWN_BY_WEATHER.get(kind, []) as Array).duplicate()
-	if kind == Weather.Kind.CLEAR and Weather.season_of(unix) == "Summer":
-		out.append_array(TOWN_BY_WEATHER["CLEAR_SUMMER"])
-	return out
+	return WeatherRules.helpers(unix)
 
 
 ## A town business's tip factor now.

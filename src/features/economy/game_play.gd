@@ -400,6 +400,47 @@ func _claim(g: GoalData) -> void:
 
 ## Polish-02 #40: when the season turns, every open ask that became impossible (the board's orders, customers'
 ## offers, taken orders, residents' wishes) is swapped for a new one, with no penalty and a small notice.
+## Polish-02 #39: when the weather's rules change, a short card says what customers need now (data/weather_rules'
+## tips); it waits while another window is open; Settings can turn it off. Not at the start of a session.
+var _weather_sig: String = "-"
+
+
+func _weather_tips() -> void:
+	var sig: String = WeatherRules.signature(game.now())
+	if _weather_sig == "-":
+		_weather_sig = sig
+		return
+	if sig == _weather_sig or game.tutorial_active:
+		return
+	if not WeatherRules.tips_on() or sig.is_empty():
+		_weather_sig = sig
+		return
+	if _window != null and is_instance_valid(_window):
+		return  # (one pop-up at a time: told once this one closes)
+	_weather_sig = sig
+	open_weather_tips()
+
+
+func open_weather_tips() -> void:
+	var rules: Array[WeatherRuleData] = WeatherRules.active(game.now())
+	var w := CatalogWindow.new()
+	w.title = Weather.label(game.now()) + " · " + Weather.temperature_text(game.now())
+	w.tab_width = 190.0
+	w.tabs.append(["town_umbrella", tr("What customers need"), func(win: CatalogWindow) -> void:
+		if rules.is_empty():
+			win.note(tr("Mild weather: customers eat anywhere."))
+		for r: WeatherRuleData in rules:
+			win.row(_plain(tr(r.title), 12, Color("ffd27a")))
+			for line: String in r.tips:
+				win.note("•  " + tr(line))
+		var off := CheckBox.new()
+		off.text = tr("Show these tips when the weather changes")
+		off.button_pressed = WeatherRules.tips_on()
+		off.toggled.connect(func(on: bool) -> void: WeatherRules.set_tips_on(on))
+		win.row(off)])
+	open_window(w)
+
+
 func _season_swap() -> void:
 	var season: String = Weather.season_of(game.now())
 	if game.order_season == season:
@@ -3358,6 +3399,7 @@ func _process(delta: float) -> void:
 		_extras_tick()
 		_staff_work()
 		_season_swap()
+		_weather_tips()
 		_refill_orders()
 		_helpers_restock()
 		_move_in()
@@ -6376,6 +6418,9 @@ func overnight_shot(name: String) -> void:
 					hf.camera.target_position = hiro.position
 			if name == "helper_card":
 				open_helper_info("f01_hiro")
+		"weather_tips":  # (polish-02 #39: what customers need in this weather)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.2).timeout.connect(open_weather_tips)
 		"today_tasks":  # (polish-02 #10/#11: 15–30 tasks, Claim all)
 			places.switch_to(&"farm")
 			game.level = 6

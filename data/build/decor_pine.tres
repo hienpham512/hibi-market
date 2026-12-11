@@ -16,4 +16,4 @@ atmosphere = 4
 icon = "catalog_pine"
 on_water = false
 sits_on = PackedStringArray("ground")
-tags = PackedStringArray("nature", "calm")
+tags = PackedStringArray("nature", "calm", "shade")

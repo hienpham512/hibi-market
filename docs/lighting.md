@@ -52,6 +52,16 @@ A short scripted transition (about 20–30 real seconds):
 | Fog | low contrast, distance fade | ground fog |
 | Full moon | brighter night, silver-blue | moon glow, rare spirits |
 
+### Temperature and the weather's rules for customers (polish-02 #19, #39; D326)
+- Temperature: the season's mean (spring 14, summer 28, autumn 17, winter 3 °C) shifted by the weather and the hour;
+  shown top right beside the weather, time, day and customers in town.
+- The rules are data (`data/weather_rules/*.tres`, written by `tools/data/weather_rules.py`): rain, snow, cold
+  (≤ 5 °C), hot (≥ 27 °C, clear or cloudy), wind (heavy clear/cloudy/petals/leaves hours), blossom breeze, falling
+  leaves. Each says which seats can be used, what shelters (piece tags: covered, shade, cool, warm), how many customers
+  bring their own (umbrella, fan) and how a helping business raises that, the patience and eating time without
+  shelter, the goods wanted, and the tips card's lines. A new weather or rule is a new .tres, no code.
+- When the rules in force change, a short tips card says what customers need now (Settings: on/off).
+
 ## Seasons
 Each season shifts the palette: spring pinks, summer deep greens, autumn reds and golds, winter cool whites.
 Seasonal grading is layered on top of the time-of-day grading.

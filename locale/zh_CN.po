@@ -222,6 +222,9 @@ msgstr "一位客人"
 msgid "A customer's card"
 msgstr "顾客卡片"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "手里拿着鱼笼：点击钓鱼点即可放置。"
 
@@ -431,6 +434,9 @@ msgstr "史诗级客人"
 
 msgid "An orchard"
 msgstr "果园"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "镇上有伞店，带伞的顾客就更多。"
 
 msgid "Ancient tea"
 msgstr "古树茶"
@@ -957,6 +963,9 @@ msgstr "钱币"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "钱币会自动进账；有些顾客会要东西：点击他们交给他们。"
 
+msgid "Cold"
+msgstr "寒冷"
+
 msgid "Cold or rainy days"
 msgstr "寒冷或下雨的日子"
 
@@ -1017,6 +1026,9 @@ msgstr "复制：拖动框选要复制的物件"
 msgid "Corner house"
 msgstr "街角小屋"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "有顶的休息处（凉亭）能让其他顾客多等一会。"
+
 msgid "Cow"
 msgstr "奶牛"
 
@@ -1058,6 +1070,9 @@ msgstr "现在镇上的客人"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "顾客在你的摊位前排队，摊位会自己卖货。看看你的第一笔生意吧！"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "顾客会找长椅或有顶的地方吃东西。"
 
 msgid "Customers met so far"
 msgstr "至今遇到的顾客"
@@ -1340,6 +1355,9 @@ msgstr "集市"
 
 msgid "Falling leaves"
 msgstr "落叶"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "落叶时节：烤红薯、柿子和米饼卖得更贵。"
 
 msgid "Fans and kites"
 msgstr "团扇与风筝"
@@ -1884,6 +1902,12 @@ msgstr "持家能手"
 msgid "Homes"
 msgstr "住宅"
 
+msgid "Hot"
+msgstr "炎热"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "热面、汤和茶卖得更贵。"
+
 msgid "How to do it"
 msgstr "做法"
 
@@ -2000,6 +2024,15 @@ msgstr "需要钱币：在市场卖货来赚取。"
 
 msgid "It grows back in %s."
 msgstr "%s 后长回来。"
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "天冷：顾客若坐不到有顶或暖和的地方，就会吃得快、走得早。"
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "天热：顾客想要阴凉和水边的座位。"
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "风大：轻便座椅和阳伞不能用。"
 
 msgid "It would block a path"
 msgstr "会挡住道路"
@@ -2445,6 +2478,9 @@ msgstr "橘子树"
 msgid "Mike"
 msgstr "三花"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "天气温和：顾客在哪儿都能吃。"
+
 msgid "Milk"
 msgstr "牛奶"
 
@@ -2832,6 +2868,9 @@ msgstr "关东煮"
 msgid "Oden stall"
 msgstr "关东煮摊"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "关东煮、澡堂和居酒屋更热闹。"
+
 msgid "Off"
 msgstr "关"
 
@@ -2897,6 +2936,12 @@ msgstr "请先开放%s（水域）"
 
 msgid "Open Staff"
 msgstr "打开员工"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "露天座位被雪覆盖：顾客想在有顶或暖和的地方吃。"
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "下雨时露天座位不能用：带伞的顾客仍会在外面吃。"
 
 msgid "Open the Customer Book"
 msgstr "打开顾客图鉴"
@@ -3014,6 +3059,9 @@ msgstr "柿子树"
 
 msgid "Persimmons"
 msgstr "柿子"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "花瓣飘舞：团子、草莓点心和抹茶卖得更贵。"
 
 msgid "Pharmacy"
 msgstr "药铺"
@@ -3522,6 +3570,9 @@ msgstr "设置"
 msgid "Setup"
 msgstr "摆货"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "刨冰和清凉甜点卖得更贵。"
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "她要来看我了。我第一个就带她来你的市集。"
 
@@ -3566,6 +3617,9 @@ msgstr "显示或隐藏目标"
 
 msgid "Show the interface (H)"
 msgstr "显示界面（H）"
+
+msgid "Show these tips when the weather changes"
+msgstr "天气变化时显示这些提示"
 
 msgid "Shrine charm"
 msgstr "护身符"
@@ -4500,6 +4554,12 @@ msgstr "亏凸月"
 msgid "Wanted: %s"
 msgstr "热卖：%s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "热饮和热食卖得更贵。"
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "热食热饮卖得更贵：面条、汤、焙茶。"
+
 msgid "Watch from the front"
 msgstr "从正面观看"
 
@@ -4542,6 +4602,9 @@ msgstr "迎来你的前2位居民"
 msgid "Well-loved"
 msgstr "深受喜爱的"
 
+msgid "What customers need"
+msgstr "顾客需要什么"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -4563,6 +4626,9 @@ msgstr "白草莓"
 msgid "Willow"
 msgstr "柳树"
 
+msgid "Wind"
+msgstr "风"
+
 msgid "Wind chimes"
 msgstr "风铃"
 
@@ -4574,6 +4640,9 @@ msgstr "冬"
 
 msgid "Winter, snowy nights"
 msgstr "冬季，下雪的夜晚"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "没有阴凉或扇子，他们就吃得快、走得早。"
 
 msgid "Wood"
 msgstr "木材"

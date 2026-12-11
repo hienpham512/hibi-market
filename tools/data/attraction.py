@@ -20,6 +20,11 @@ PIECE_RULES = [
     ("pine", ["nature", "calm"]), ("maple", ["nature"]), ("ginkgo", ["nature"]), ("willow", ["nature", "water"]), ("keyaki", ["nature"]),
     ("bamboo", ["nature", "calm"]), ("small_round", ["nature"]), ("persimmon", ["nature"]), ("hedge", ["nature"]), ("grass", ["nature"]),
     ("sweets", ["sweets"]), ("dango", ["sweets"]), ("taiyaki", ["sweets", "festive"]), ("goldfish", ["festive", "water"]),
+    # polish-02 #39: shelter from the weather (data/weather_rules: covered from rain and snow, shade and cool in the heat;
+    # "warm" waits for a brazier piece)
+    ("pavilion", ["covered", "shade"]), ("sakura", ["shade"]), ("plum", ["shade"]), ("pine", ["shade"]), ("maple", ["shade"]),
+    ("ginkgo", ["shade"]), ("willow", ["shade", "cool"]), ("keyaki", ["shade"]), ("small_round", ["shade"]), ("persimmon", ["shade"]),
+    ("bamboo", ["shade"]), ("koi_pond", ["cool"]), ("tsukubai", ["cool"]), ("well", ["cool"]), ("lotus", ["cool"]),
 ]
 
 

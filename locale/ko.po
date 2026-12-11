@@ -222,6 +222,9 @@ msgstr "손님"
 msgid "A customer's card"
 msgstr "손님 카드"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "마을에 부채·연 가게가 있으면 부채를 든 손님이 늘어요."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "통발을 들었어요: 낚시터를 클릭해서 설치하세요."
 
@@ -431,6 +434,9 @@ msgstr "에픽 손님"
 
 msgid "An orchard"
 msgstr "과수원"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "마을에 우산 가게가 있으면 우산을 든 손님이 늘어요."
 
 msgid "Ancient tea"
 msgstr "고차"
@@ -957,6 +963,9 @@ msgstr "동전"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "돈은 저절로 들어와요. 무언가를 부탁하는 손님도 있어요: 탭해서 건네주세요."
 
+msgid "Cold"
+msgstr "추위"
+
 msgid "Cold or rainy days"
 msgstr "춥거나 비 오는 날"
 
@@ -1017,6 +1026,9 @@ msgstr "복사: 복사할 것을 드래그해 선택해요"
 msgid "Corner house"
 msgstr "모퉁이 집"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "지붕 있는 쉼터(정자)가 있으면 다른 손님도 더 오래 기다려요."
+
 msgid "Cow"
 msgstr "소"
 
@@ -1058,6 +1070,9 @@ msgstr "지금 마을에 있는 손님"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "손님들이 가게 앞에 줄을 서요. 가게는 알아서 팔아요. 첫 판매를 지켜보세요!"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "손님들은 벤치나 지붕 있는 곳에서 먹으려 해요."
 
 msgid "Customers met so far"
 msgstr "지금까지 만난 손님"
@@ -1340,6 +1355,9 @@ msgstr "장터"
 
 msgid "Falling leaves"
 msgstr "낙엽"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "낙엽: 군고구마, 감, 센베이가 더 비싸게 팔려요."
 
 msgid "Fans and kites"
 msgstr "부채와 연"
@@ -1884,6 +1902,12 @@ msgstr "살림꾼"
 msgid "Homes"
 msgstr "집"
 
+msgid "Hot"
+msgstr "더위"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "따뜻한 면, 국, 차가 더 비싸게 팔려요."
+
 msgid "How to do it"
 msgstr "방법"
 
@@ -2000,6 +2024,15 @@ msgstr "돈이 들어요: 시장에서 물건을 팔아 벌어요."
 
 msgid "It grows back in %s."
 msgstr "%s 뒤에 다시 자라요."
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "추워요: 지붕 있거나 따뜻한 곳에 앉지 못하면 손님들은 빨리 먹고 일찍 떠나요."
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "더워요: 손님들은 그늘과 물가 자리를 원해요."
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "바람이 세요: 가벼운 의자와 파라솔은 못 써요."
 
 msgid "It would block a path"
 msgstr "길을 막아요"
@@ -2445,6 +2478,9 @@ msgstr "귤나무"
 msgid "Mike"
 msgstr "미케"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "온화한 날씨: 손님들은 어디서든 먹어요."
+
 msgid "Milk"
 msgstr "우유"
 
@@ -2832,6 +2868,9 @@ msgstr "오뎅"
 msgid "Oden stall"
 msgstr "오뎅 노점"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "오뎅, 목욕탕, 이자카야가 더 붐벼요."
+
 msgid "Off"
 msgstr "끔"
 
@@ -2897,6 +2936,12 @@ msgstr "먼저 %s을(를) 여세요 (물가)"
 
 msgid "Open Staff"
 msgstr "직원 열기"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "바깥 자리는 눈에 덮였어요: 손님들은 지붕 있거나 따뜻한 곳에서 먹고 싶어 해요."
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "비 오면 바깥 자리는 못 써요: 우산 든 손님은 그래도 밖에서 먹어요."
 
 msgid "Open the Customer Book"
 msgstr "손님 도감 열기"
@@ -3014,6 +3059,9 @@ msgstr "감나무"
 
 msgid "Persimmons"
 msgstr "감"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "꽃잎이 날려요: 당고, 딸기 과자, 말차가 더 비싸게 팔려요."
 
 msgid "Pharmacy"
 msgstr "약방"
@@ -3522,6 +3570,9 @@ msgstr "설정"
 msgid "Setup"
 msgstr "준비"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "빙수와 시원한 디저트가 더 비싸게 팔려요."
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "그 아이가 찾아온대요. 제일 먼저 당신 시장에 데려올게요."
 
@@ -3566,6 +3617,9 @@ msgstr "목표 보이기/숨기기"
 
 msgid "Show the interface (H)"
 msgstr "인터페이스 보이기 (H)"
+
+msgid "Show these tips when the weather changes"
+msgstr "날씨가 바뀌면 이 팁 보기"
 
 msgid "Shrine charm"
 msgstr "부적"
@@ -4500,6 +4554,12 @@ msgstr "기우는 달"
 msgid "Wanted: %s"
 msgstr "인기: %s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "따뜻한 음료와 음식이 더 비싸게 팔려요."
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "따뜻한 음식과 음료가 더 비싸게 팔려요: 면, 국, 호지차."
+
 msgid "Watch from the front"
 msgstr "정면에서 보기"
 
@@ -4542,6 +4602,9 @@ msgstr "첫 주민 2명 맞이하기"
 msgid "Well-loved"
 msgstr "사랑받는"
 
+msgid "What customers need"
+msgstr "손님에게 필요한 것"
+
 msgid "Wheat"
 msgstr "밀"
 
@@ -4563,6 +4626,9 @@ msgstr "흰 딸기"
 msgid "Willow"
 msgstr "버드나무"
 
+msgid "Wind"
+msgstr "바람"
+
 msgid "Wind chimes"
 msgstr "풍경"
 
@@ -4574,6 +4640,9 @@ msgstr "겨울"
 
 msgid "Winter, snowy nights"
 msgstr "겨울, 눈 오는 밤"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "그늘도 부채도 없으면 빨리 먹고 일찍 떠나요."
 
 msgid "Wood"
 msgstr "나무"

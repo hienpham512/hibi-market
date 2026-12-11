@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeatherRuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/weather/weather_rule_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"rain"
+title = "Rain"
+kinds = PackedStringArray("RAIN")
+open_seats = false
+carry_chance = 0.15
+helper_carry = 0.55
+patience = 0.6
+eat_time = 1.0
+shelter_tags = PackedStringArray("covered")
+helpers = PackedStringArray("umbrella", "sento", "noodle")
+wanted = PackedStringArray("udon", "kitsune_udon", "tsukimi_udon", "houtou", "clam_soup", "green_tea", "hojicha")
+tips = PackedStringArray("Open seats can't be used in the rain: customers with an umbrella still eat outside.", "An umbrella shop in town means more customers carry one.", "Covered rest places (a rest pavilion) keep the others waiting longer.", "Hot noodles, soups and tea sell for more.")

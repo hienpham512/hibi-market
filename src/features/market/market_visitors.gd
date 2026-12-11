@@ -300,8 +300,9 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		var other: BuildingSlot = _choose_store()
 		if other != first:
 			plan.append_array(_visit_store(other, c))
-	if rng.randf() < SIT_CHANCE:
-		plan.append_array(_sit_on_a_bench(c))
+	var carry: bool = rng.randf() < _carry_chance()  # (#39: they brought their own umbrella, fan or hat)
+	if rng.randf() < SIT_CHANCE:  # (#39: in rain or snow, only a sheltered bench unless they brought an umbrella)
+		plan.append_array(_sit_on_a_bench(c, not carry and market.game != null and not WeatherRules.open_seats(market.game.now())))
 	var out_to := Vector2(layout.gate_point.x, layout.gate_point.z)
 	if layout.walk_points.size() > 2:  # (off down a street nearby, as if going home)
 		out_to = layout.walk_points[layout.nearest_point(Vector2(_last.x, _last.z) + Vector2(rng.randf_range(-10, 10), rng.randf_range(-10, 10)))]
@@ -317,7 +318,8 @@ func spawn(profile: CustomerProfile) -> MarketCharacter:
 		market.game.tally_in("served", str(int(profile.tier.tier)) if profile.tier != null else "0")
 		market.game.met[key] = int(market.game.met.get(key, 0)) + 1
 		market.game.last_visit[key] = market.game.now()
-	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false}
+	walking[c] = {"profile": profile, "plan": plan, "step": 0, "wait": 0.0, "acting": false,
+		"carry": carry}
 	_maybe_offer(profile)
 	_present(profile, c)
 	_start_step(c, walking[c])
@@ -590,7 +592,12 @@ func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 	var plan: Array = v.plan
 	var at: int = int(v.step) + 1
 	var store := String(slot.id)
-	for i: int in StallKitchen.seats(market.game, store):
+	var now: int = market.game.now()
+	var carry: bool = bool(v.get("carry", false))
+	# #39: the stall's open-air stools: not in the rain or snow (unless they brought an umbrella), never in the wind
+	var open_ok: bool = WeatherRules.light_seats(now) and (carry or WeatherRules.open_seats(now))
+	var eat: float = 1.0 if carry else WeatherRules.eat_time(now)
+	for i: int in (StallKitchen.seats(market.game, store) if open_ok else 0):
 		var key: String = "seat:%s:%d" % [store, i]
 		if _seats.has(key):
 			continue
@@ -599,16 +606,18 @@ func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 			continue
 		_seats[key] = c
 		plan.insert(at, {"blink": seat})
-		plan.insert(at + 1, {"act": &"sit", "face": seat - slot.front() * 2.0, "seconds": rng.randf_range(EAT_ON_SEAT.x, EAT_ON_SEAT.y),
+		plan.insert(at + 1, {"act": &"sit", "face": seat - slot.front() * 2.0, "seconds": rng.randf_range(EAT_ON_SEAT.x, EAT_ON_SEAT.y) * eat,
 			"meal": true, "seat": key})
 		return
 	_last = c.position
-	var bench: Array[Dictionary] = _sit_on_a_bench(c)  # (a free bench nearby, walked to)
+	# (#39: in bad weather only a sheltered bench, unless they brought their own)
+	var bench: Array[Dictionary] = _sit_on_a_bench(c, not carry and not WeatherRules.open_seats(now))
 	if not bench.is_empty():
 		for k: int in bench.size():
 			var step: Dictionary = bench[k]
 			if step.has("act"):
-				step["seconds"] = rng.randf_range(EAT_RESTING.x, EAT_RESTING.y)
+				var sheltered: bool = step.has("bench") and sheltered_bench(step.bench as PlacePiece)
+				step["seconds"] = rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * (1.0 if sheltered else eat)
 				step["meal"] = true
 			plan.insert(at + k, step)
 		return
@@ -616,7 +625,61 @@ func _plan_meal(c: MarketCharacter, v: Dictionary, slot: BuildingSlot) -> void:
 	if _dry(aside):
 		plan.insert(at, {"go": aside})
 		at += 1
-	plan.insert(at, {"act": &"idle", "face": c.position - slot.front(), "seconds": rng.randf_range(EAT_RESTING.x, EAT_RESTING.y), "meal": true})
+	plan.insert(at, {"act": &"idle", "face": c.position - slot.front(), "seconds": rng.randf_range(EAT_RESTING.x, EAT_RESTING.y) * eat, "meal": true})
+
+
+# --- polish-02 #39: the weather and where customers eat (data/weather_rules) ---------------------------------------------
+
+var _shelter_key: String = ""
+var _sheltered: Dictionary = {}  # bench PlacePiece -> true
+
+
+func _carry_chance() -> float:
+	if market.game == null:
+		return 1.0
+	var built: Dictionary = {}
+	for slot_id: Variant in market.game.lots:
+		built[String(market.game.lots[slot_id])] = true
+	return WeatherRules.carry_chance(market.game.now(), func(id: String) -> bool: return built.has(id))
+
+
+## Is this bench sheltered from the weather now (its own tags, or a covering, shading or cooling piece beside it)?
+func sheltered_bench(bench: PlacePiece) -> bool:
+	var now: int = market.game.now() if market.game != null else 0
+	var key: String = "%s|%d" % [WeatherRules.signature(now), market.layout.pieces.size()]
+	if key != _shelter_key:  # (worked out again when the weather or the pieces change)
+		_shelter_key = key
+		_sheltered.clear()
+		var tags: PackedStringArray = WeatherRules.shelter_tags(now)
+		var reach: float = 3.5
+		for r: WeatherRuleData in WeatherRules.active(now):
+			reach = maxf(reach, r.shelter_reach)
+		if not tags.is_empty():
+			var covers: Array[PlacePiece] = []
+			for p: PlacePiece in market.layout.pieces:
+				for t: String in p.tags:
+					if tags.has(t):
+						covers.append(p)
+						break
+			for b: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):
+				for p: PlacePiece in covers:
+					if p == b or Vector2(p.position.x - b.position.x, p.position.z - b.position.z).length() <= reach:
+						_sheltered[b] = true
+						break
+	return _sheltered.has(bench)
+
+
+## A line's patience factor: 1 with shelter or their own, else the weather's (#39).
+func weather_patience(v: Dictionary, slot: BuildingSlot) -> float:
+	if market.game == null or bool(v.get("carry", false)) or is_restaurant(slot):
+		return 1.0
+	var f: float = WeatherRules.patience(market.game.now())
+	if f >= 1.0:
+		return 1.0
+	for b: PlacePiece in market.layout.pieces_of(PlacePiece.Kind.BENCH):  # (a sheltered bench near the stall: they wait)
+		if sheltered_bench(b) and Vector2(b.position.x - slot.position.x, b.position.z - slot.position.z).length() <= 12.0:
+			return 1.0
+	return f
 
 
 static func is_restaurant(slot: BuildingSlot) -> bool:
@@ -726,9 +789,9 @@ func _at_counter(c: MarketCharacter) -> bool:
 	return bool(walking[c].get("ready", false))
 
 
-func _sit_on_a_bench(c: MarketCharacter) -> Array[Dictionary]:
+func _sit_on_a_bench(c: MarketCharacter, sheltered_only: bool = false) -> Array[Dictionary]:
 	var free: Array[PlacePiece] = market.layout.pieces_of(PlacePiece.Kind.BENCH).filter(
-		func(p: PlacePiece) -> bool: return not _benches_taken.has(p))
+		func(p: PlacePiece) -> bool: return not _benches_taken.has(p) and (not sheltered_only or sheltered_bench(p)))
 	if free.is_empty():
 		return []
 	var bench: PlacePiece = free[rng.randi() % free.size()]
@@ -764,8 +827,9 @@ func _start_step(c: MarketCharacter, v: Dictionary) -> void:
 		line.append(c)
 		queues[String(slot.id)] = line
 		var tier: int = int((v.profile as CustomerProfile).tier.tier) if (v.profile as CustomerProfile).tier != null else 0
-		v["patience"] = rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier \
-			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))  # (item 13: seats keep them waiting)
+		v["patience"] = (rng.randf_range(PATIENCE.x, PATIENCE.y) + 6.0 * tier \
+			+ SEAT_PATIENCE * float(StallKitchen.seats(market.game, String(slot.id)))) \
+			* weather_patience(v, slot)  # (item 13: seats keep them waiting; #39: less in bad weather without shelter)
 		v["joined"] = Time.get_ticks_msec() / 1000.0
 		v["ready"] = false
 		v.erase("paying")

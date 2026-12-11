@@ -16,4 +16,4 @@ atmosphere = 3
 icon = "catalog_lotus_patch_a"
 on_water = true
 sits_on = PackedStringArray("water")
-tags = PackedStringArray("water", "flowers")
+tags = PackedStringArray("water", "flowers", "cool")

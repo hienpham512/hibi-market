@@ -222,6 +222,9 @@ msgstr "Покупатель"
 msgid "A customer's card"
 msgstr "Карточка покупателя"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "Лавка вееров и воздушных змеев в городе — больше покупателей с веером."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Ловушка в руке: нажмите на место рыбалки, чтобы поставить её."
 
@@ -431,6 +434,9 @@ msgstr "Эпический гость"
 
 msgid "An orchard"
 msgstr "Сад"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "Лавка зонтов в городе — больше покупателей с зонтом."
 
 msgid "Ancient tea"
 msgstr "Древний чай"
@@ -957,6 +963,9 @@ msgstr "Монеты"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Монеты приходят сами; некоторые покупатели что-то просят: нажмите на них, чтобы отдать."
 
+msgid "Cold"
+msgstr "Холод"
+
 msgid "Cold or rainy days"
 msgstr "Холодные или дождливые дни"
 
@@ -1017,6 +1026,9 @@ msgstr "Копирование: обведите, что скопировать"
 msgid "Corner house"
 msgstr "Угловой дом"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "Крытые места отдыха (беседка) удерживают остальных дольше."
+
 msgid "Cow"
 msgstr "Корова"
 
@@ -1058,6 +1070,9 @@ msgstr "Покупатели в городе сейчас"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Покупатели встают в очередь к вашему прилавку, и он продаёт сам. Посмотрите на первую продажу!"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "Покупатели ищут скамейку или крытое место, чтобы поесть."
 
 msgid "Customers met so far"
 msgstr "Встречено покупателей"
@@ -1340,6 +1355,9 @@ msgstr "Ярмарка"
 
 msgid "Falling leaves"
 msgstr "Листопад"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "Листопад: печёный батат, хурма и рисовые крекеры дороже."
 
 msgid "Fans and kites"
 msgstr "Веера и воздушные змеи"
@@ -1884,6 +1902,12 @@ msgstr "Хозяин дома"
 msgid "Homes"
 msgstr "Дома"
 
+msgid "Hot"
+msgstr "Жара"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "Горячая лапша, супы и чай дороже."
+
 msgid "How to do it"
 msgstr "Как это сделать"
 
@@ -2000,6 +2024,15 @@ msgstr "Это стоит монет: продавайте товары на р�
 
 msgid "It grows back in %s."
 msgstr "Отрастёт через %s."
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "Холодно: покупатели едят быстро и уходят раньше, если не сидят в тепле или под крышей."
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "Жарко: покупатели ищут тень и места у воды."
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "Ветрено: лёгкие сиденья и зонтики не используются."
 
 msgid "It would block a path"
 msgstr "Это перекроет дорожку"
@@ -2445,6 +2478,9 @@ msgstr "Мандариновое дерево"
 msgid "Mike"
 msgstr "Микэ"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "Мягкая погода: покупатели едят где угодно."
+
 msgid "Milk"
 msgstr "Молоко"
 
@@ -2832,6 +2868,9 @@ msgstr "Одэн"
 msgid "Oden stall"
 msgstr "Прилавок одэн"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "В оден, бане и идзакае больше народу."
+
 msgid "Off"
 msgstr "Выкл."
 
@@ -2897,6 +2936,12 @@ msgstr "Сначала откройте: %s (Воды)"
 
 msgid "Open Staff"
 msgstr "Открыть персонал"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "Места под открытым небом в снегу: покупатели хотят есть в тепле или под крышей."
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "В дождь открытые места не используются: покупатели с зонтом всё равно едят снаружи."
 
 msgid "Open the Customer Book"
 msgstr "Открыть книгу покупателей"
@@ -3014,6 +3059,9 @@ msgstr "Хурма"
 
 msgid "Persimmons"
 msgstr "Хурма"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "Лепестки в воздухе: данго, клубничные сладости и матча дороже."
 
 msgid "Pharmacy"
 msgstr "Аптека"
@@ -3522,6 +3570,9 @@ msgstr "Настройки"
 msgid "Setup"
 msgstr "Подготовка"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "Колотый лёд и прохладные сладости дороже."
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "Она приедет в гости. Первым делом приведу её на ваш рынок."
 
@@ -3566,6 +3617,9 @@ msgstr "Показать или скрыть цели"
 
 msgid "Show the interface (H)"
 msgstr "Показать интерфейс (H)"
+
+msgid "Show these tips when the weather changes"
+msgstr "Показывать эти советы при смене погоды"
 
 msgid "Shrine charm"
 msgstr "Храмовый оберег"
@@ -4500,6 +4554,12 @@ msgstr "Убывающая луна"
 msgid "Wanted: %s"
 msgstr "Спрос: %s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "Горячие напитки и еда дороже."
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "Горячая еда и напитки дороже: лапша, супы, обжаренный чай."
+
 msgid "Watch from the front"
 msgstr "Смотреть спереди"
 
@@ -4542,6 +4602,9 @@ msgstr "Встретьте первых 2 жителей"
 msgid "Well-loved"
 msgstr "любимый"
 
+msgid "What customers need"
+msgstr "Что нужно покупателям"
+
 msgid "Wheat"
 msgstr "Пшеница"
 
@@ -4563,6 +4626,9 @@ msgstr "Белая клубника"
 msgid "Willow"
 msgstr "Ива"
 
+msgid "Wind"
+msgstr "Ветер"
+
 msgid "Wind chimes"
 msgstr "Колокольчики ветра"
 
@@ -4574,6 +4640,9 @@ msgstr "Зима"
 
 msgid "Winter, snowy nights"
 msgstr "Зимой, в снежные ночи"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "Без тени и веера едят быстрее и уходят раньше."
 
 msgid "Wood"
 msgstr "Дерево"

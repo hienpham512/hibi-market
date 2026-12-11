@@ -16,4 +16,4 @@ atmosphere = 3
 icon = "catalog_tsukubai_a"
 on_water = false
 sits_on = PackedStringArray("ground", "rim")
-tags = PackedStringArray("water", "calm")
+tags = PackedStringArray("water", "calm", "cool")

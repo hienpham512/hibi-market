@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeatherRuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/weather/weather_rule_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"hot"
+title = "Hot"
+kinds = PackedStringArray("CLEAR", "CLOUDY")
+temp_min = 27
+carry_chance = 0.1
+helper_carry = 0.5
+patience = 0.7
+eat_time = 0.7
+shelter_tags = PackedStringArray("covered", "shade", "cool")
+helpers = PackedStringArray("fans_kites", "goldfish", "masks")
+wanted = PackedStringArray("kakigori", "matcha_latte", "purin", "watermelon", "cucumber")
+tips = PackedStringArray("It is hot: customers want shade, and seats by the water.", "Without shade or a fan they eat faster and leave sooner.", "A fan and kite stall in town means more customers carry a fan.", "Shaved ice and cool sweets sell for more.")

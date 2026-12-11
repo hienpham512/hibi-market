@@ -4414,3 +4414,23 @@ reading of #8 confirmed as written: parallel jobs = places).
   Reading to confirm: there is no fixed-length contract in the game: a hired one is paid every game day at midnight
   and stays until let go, so "time left on the contract" is the time to the next pay. If the owner wants fixed
   contracts (e.g. hire for 3 days), that is a rules change.
+
+## D326 — Polish-02 #39: the weather changes how customers eat, from data (11 Dec 2026)
+- `WeatherRuleData` (`data/weather_rules/*.tres`, from `tools/data/weather_rules.py`): rain, snow, cold, hot, wind,
+  blossom breeze, falling leaves. A rule holds by weather kind (+ heavy hours for wind) and temperature range; it sets
+  open seats, light seats, shelter tags, carry chance (+ a helping business), patience and eating time without
+  shelter, wanted goods, helping businesses and tips. `WeatherRules` adds them up; Demand's weather goods and busy
+  businesses now come from it (the season's goods stay in Demand).
+- Customers: each brings their own (umbrella/fan) by the carry chance. Rain/snow: no stall stools unless carrying;
+  benches only when sheltered (a piece tagged covered/shade/cool/warm within 3.5 m, or the bench itself); without a
+  sheltered bench near the stall (12 m) their line patience × the rule's (rain 0.6). Heat: eat × 0.7, patience × 0.7
+  unless sheltered or carrying. Wind: no stall stools. Restaurants (indoor) are unaffected.
+- Shelter tags on build pieces (tools/data/attraction.py): the rest pavilion covered + shade; trees and bamboo shade;
+  willow, koi pond, tsukubai, well, lotus cool. PlacePiece now carries its build piece's tags.
+- Tips card when the rules in force change (not at session start, never over another window; one at a time), with a
+  checkbox; the same setting in Settings ("Show these tips when the weather changes"). Test: test_weather_rules.
+- Readings / not done: the umbrella shop is an attraction with no stock, so "out of stock" isn't modelled: it raises
+  the share of customers carrying umbrellas instead. Hats and fans aren't goods yet (the fan and kite stall plays the
+  same part as the umbrella shop). No brazier piece exists yet for "warm" (art to make). Customers don't visibly hold
+  an umbrella yet (a prop on the cast: art). "Seats near the river or lake" count through the cool-tagged water pieces,
+  not the shoreline itself.

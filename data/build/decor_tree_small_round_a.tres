@@ -16,4 +16,4 @@ atmosphere = 2
 icon = "catalog_tree_small_round_a"
 on_water = false
 sits_on = PackedStringArray("ground")
-tags = PackedStringArray("nature")
+tags = PackedStringArray("nature", "shade")

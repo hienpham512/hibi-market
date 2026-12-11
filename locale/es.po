@@ -222,6 +222,9 @@ msgstr "Un cliente"
 msgid "A customer's card"
 msgstr "La ficha de un cliente"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "Un puesto de abanicos y cometas en el pueblo: más clientes llevan abanico."
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "Una nasa en la mano: haz clic en un lugar de pesca para ponerla."
 
@@ -431,6 +434,9 @@ msgstr "Un cliente épico"
 
 msgid "An orchard"
 msgstr "Un huerto"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "Una tienda de paraguas en el pueblo: más clientes llevan uno."
 
 msgid "Ancient tea"
 msgstr "Té antiguo"
@@ -957,6 +963,9 @@ msgstr "Monedas"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "Las monedas llegan solas; algunos clientes piden algo: tócalos para dárselo."
 
+msgid "Cold"
+msgstr "Frío"
+
 msgid "Cold or rainy days"
 msgstr "Días fríos o lluviosos"
 
@@ -1017,6 +1026,9 @@ msgstr "Copiar: arrastra sobre las piezas que quieres copiar"
 msgid "Corner house"
 msgstr "Casa de esquina"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "Los lugares de descanso cubiertos (un pabellón) hacen que los demás esperen más."
+
 msgid "Cow"
 msgstr "Vaca"
 
@@ -1058,6 +1070,9 @@ msgstr "Clientes en el pueblo ahora"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "Los clientes hacen cola en tu puesto, que vende solo. ¡Mira tu primera venta!"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "Los clientes buscan un banco o un lugar cubierto para comer."
 
 msgid "Customers met so far"
 msgstr "Clientes conocidos"
@@ -1340,6 +1355,9 @@ msgstr "Feria"
 
 msgid "Falling leaves"
 msgstr "Hojas que caen"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "Hojas que caen: el boniato asado, los caquis y las galletas de arroz se venden más caros."
 
 msgid "Fans and kites"
 msgstr "Abanicos y cometas"
@@ -1884,6 +1902,12 @@ msgstr "Hogareño"
 msgid "Homes"
 msgstr "Casas"
 
+msgid "Hot"
+msgstr "Calor"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "Los fideos calientes, sopas y té se venden más caros."
+
 msgid "How to do it"
 msgstr "Cómo hacerlo"
 
@@ -2000,6 +2024,15 @@ msgstr "Cuesta monedas: vende productos en el mercado para ganarlas."
 
 msgid "It grows back in %s."
 msgstr "Vuelve a crecer en %s."
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "Hace frío: los clientes comen deprisa y se van antes si no se sientan a cubierto o al calor."
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "Hace calor: los clientes quieren sombra y asientos junto al agua."
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "Hace viento: no se pueden usar asientos ligeros ni sombrillas."
 
 msgid "It would block a path"
 msgstr "Bloquearía un camino"
@@ -2445,6 +2478,9 @@ msgstr "Mandarino"
 msgid "Mike"
 msgstr "Mike"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "Tiempo suave: los clientes comen en cualquier sitio."
+
 msgid "Milk"
 msgstr "Leche"
 
@@ -2832,6 +2868,9 @@ msgstr "Oden"
 msgid "Oden stall"
 msgstr "Puesto de oden"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "El oden, el baño y la izakaya tienen más gente."
+
 msgid "Off"
 msgstr "No"
 
@@ -2897,6 +2936,12 @@ msgstr "Abre primero %s (Aguas)"
 
 msgid "Open Staff"
 msgstr "Abrir Personal"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "Los asientos al aire libre están bajo la nieve: los clientes quieren comer a cubierto o al calor."
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "Con lluvia no se usan los asientos al aire libre: quien lleva paraguas come fuera igualmente."
 
 msgid "Open the Customer Book"
 msgstr "Abrir el libro de clientes"
@@ -3014,6 +3059,9 @@ msgstr "Caqui"
 
 msgid "Persimmons"
 msgstr "Caquis"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "Pétalos al aire: el dango, los dulces de fresa y el matcha se venden más caros."
 
 msgid "Pharmacy"
 msgstr "Botica"
@@ -3522,6 +3570,9 @@ msgstr "Ajustes"
 msgid "Setup"
 msgstr "Preparación"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "El hielo raspado y los dulces fríos se venden más caros."
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "Viene a visitarme. La traeré a tu mercado antes que a nada."
 
@@ -3566,6 +3617,9 @@ msgstr "Mostrar u ocultar los objetivos"
 
 msgid "Show the interface (H)"
 msgstr "Mostrar la interfaz (H)"
+
+msgid "Show these tips when the weather changes"
+msgstr "Mostrar estos consejos cuando cambie el tiempo"
 
 msgid "Shrine charm"
 msgstr "Amuleto del santuario"
@@ -4500,6 +4554,12 @@ msgstr "Gibosa menguante"
 msgid "Wanted: %s"
 msgstr "Se busca: %s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "Las bebidas calientes y la comida caliente se venden más caras."
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "La comida y bebida caliente se venden más caras: fideos, sopas, té tostado."
+
 msgid "Watch from the front"
 msgstr "Mirar de frente"
 
@@ -4542,6 +4602,9 @@ msgstr "Da la bienvenida a tus 2 primeros vecinos"
 msgid "Well-loved"
 msgstr "querido"
 
+msgid "What customers need"
+msgstr "Lo que necesitan los clientes"
+
 msgid "Wheat"
 msgstr "Trigo"
 
@@ -4563,6 +4626,9 @@ msgstr "Fresas blancas"
 msgid "Willow"
 msgstr "Sauce"
 
+msgid "Wind"
+msgstr "Viento"
+
 msgid "Wind chimes"
 msgstr "Campanillas de viento"
 
@@ -4574,6 +4640,9 @@ msgstr "Invierno"
 
 msgid "Winter, snowy nights"
 msgstr "Invierno, noches de nieve"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "Sin sombra ni abanico comen más rápido y se van antes."
 
 msgid "Wood"
 msgstr "Madera"

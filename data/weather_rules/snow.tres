@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeatherRuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/weather/weather_rule_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"snow"
+title = "Snow"
+kinds = PackedStringArray("SNOW")
+open_seats = false
+carry_chance = 0.1
+helper_carry = 0.35
+patience = 0.7
+eat_time = 1.0
+shelter_tags = PackedStringArray("covered", "warm")
+helpers = PackedStringArray("oden", "sento", "izakaya", "sake")
+wanted = PackedStringArray("houtou", "udon", "tsukimi_udon", "clam_soup", "hojicha", "imo_yokan", "sweet_potato")
+tips = PackedStringArray("Open seats are under snow: customers want covered or warm places to eat.", "Warm food and drinks sell for more: noodles, soups, roasted tea.", "Oden, the bathhouse and the izakaya are busier.")

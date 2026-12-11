@@ -222,6 +222,9 @@ msgstr "お客さん"
 msgid "A customer's card"
 msgstr "お客さんのカード"
 
+msgid "A fan and kite stall in town means more customers carry a fan."
+msgstr "町に扇と凧の店があれば、扇を持つお客さんが増えます。"
+
 msgid "A fish trap in hand: click a fishing spot to set it."
 msgstr "魚わなを手に持ちました：釣り場をクリックして仕掛けます。"
 
@@ -431,6 +434,9 @@ msgstr "すごいお客さん"
 
 msgid "An orchard"
 msgstr "果樹園"
+
+msgid "An umbrella shop in town means more customers carry one."
+msgstr "町に傘屋があれば、傘を持つお客さんが増えます。"
 
 msgid "Ancient tea"
 msgstr "古茶"
@@ -957,6 +963,9 @@ msgstr "銭"
 msgid "Coins come in by themselves; some customers ask for a thing: tap them to give it."
 msgstr "お金は自然に入ります。何かを頼むお客さんもいます：タップして渡しましょう。"
 
+msgid "Cold"
+msgstr "寒い"
+
 msgid "Cold or rainy days"
 msgstr "寒い日や雨の日"
 
@@ -1017,6 +1026,9 @@ msgstr "コピー：コピーしたいものをドラッグで囲みます"
 msgid "Corner house"
 msgstr "角の家"
 
+msgid "Covered rest places (a rest pavilion) keep the others waiting longer."
+msgstr "屋根のある休み処（東屋）があれば、ほかのお客さんも長く待ちます。"
+
 msgid "Cow"
 msgstr "ウシ"
 
@@ -1058,6 +1070,9 @@ msgstr "今町にいるお客さん"
 
 msgid "Customers line up at your stall, and it sells by itself. Watch your first sale!"
 msgstr "お客さんがお店に並びます。お店はひとりでに売ってくれます。最初の売り上げを見てみましょう！"
+
+msgid "Customers look for a bench or a covered place to eat."
+msgstr "お客さんはベンチか屋根のある場所で食べたがります。"
 
 msgid "Customers met so far"
 msgstr "これまでに会ったお客さん"
@@ -1340,6 +1355,9 @@ msgstr "市"
 
 msgid "Falling leaves"
 msgstr "落ち葉"
+
+msgid "Falling leaves: roasted sweet potato, persimmons and rice crackers sell for more."
+msgstr "落ち葉の季節：焼き芋、柿、せんべいが高く売れます。"
 
 msgid "Fans and kites"
 msgstr "うちわと凧"
@@ -1884,6 +1902,12 @@ msgstr "家づくり名人"
 msgid "Homes"
 msgstr "家"
 
+msgid "Hot"
+msgstr "暑い"
+
+msgid "Hot noodles, soups and tea sell for more."
+msgstr "温かい麺、汁物、お茶が高く売れます。"
+
 msgid "How to do it"
 msgstr "やり方"
 
@@ -2000,6 +2024,15 @@ msgstr "お金がかかります：市場で品物を売って稼ぎましょう
 
 msgid "It grows back in %s."
 msgstr "あと%sで戻ります。"
+
+msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
+msgstr "寒い：屋根のある所か暖かい所に座れないと、お客さんは急いで食べて早く帰ります。"
+
+msgid "It is hot: customers want shade, and seats by the water."
+msgstr "暑い：お客さんは日陰と水辺の席を求めます。"
+
+msgid "It is windy: light seats and parasols can't be used."
+msgstr "風が強い：軽い席や日傘は使えません。"
 
 msgid "It would block a path"
 msgstr "道をふさいでしまいます"
@@ -2445,6 +2478,9 @@ msgstr "みかんの木"
 msgid "Mike"
 msgstr "ミケ"
 
+msgid "Mild weather: customers eat anywhere."
+msgstr "おだやかな天気：お客さんはどこででも食べます。"
+
 msgid "Milk"
 msgstr "牛乳"
 
@@ -2832,6 +2868,9 @@ msgstr "おでん"
 msgid "Oden stall"
 msgstr "おでん屋台"
 
+msgid "Oden, the bathhouse and the izakaya are busier."
+msgstr "おでん、銭湯、居酒屋がにぎわいます。"
+
 msgid "Off"
 msgstr "オフ"
 
@@ -2897,6 +2936,12 @@ msgstr "先に%sを開きましょう（水辺）"
 
 msgid "Open Staff"
 msgstr "スタッフを開く"
+
+msgid "Open seats are under snow: customers want covered or warm places to eat."
+msgstr "外の席は雪の下：お客さんは屋根のある所か暖かい所で食べたがります。"
+
+msgid "Open seats can't be used in the rain: customers with an umbrella still eat outside."
+msgstr "雨の日は外の席を使えません。傘を持つお客さんは外でも食べます。"
 
 msgid "Open the Customer Book"
 msgstr "お客さん図鑑を開く"
@@ -3014,6 +3059,9 @@ msgstr "柿の木"
 
 msgid "Persimmons"
 msgstr "柿"
+
+msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
+msgstr "花びらが舞う：団子、いちご菓子、抹茶が高く売れます。"
 
 msgid "Pharmacy"
 msgstr "薬屋"
@@ -3522,6 +3570,9 @@ msgstr "設定"
 msgid "Setup"
 msgstr "準備"
 
+msgid "Shaved ice and cool sweets sell for more."
+msgstr "かき氷と冷たい甘味が高く売れます。"
+
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "その子が訪ねてくるの。真っ先にあなたの市へ連れてくるわ。"
 
@@ -3566,6 +3617,9 @@ msgstr "目標を表示/非表示"
 
 msgid "Show the interface (H)"
 msgstr "画面の表示を戻す（H）"
+
+msgid "Show these tips when the weather changes"
+msgstr "天気が変わったらこのヒントを表示"
 
 msgid "Shrine charm"
 msgstr "お守り"
@@ -4500,6 +4554,12 @@ msgstr "寝待月"
 msgid "Wanted: %s"
 msgstr "人気：%s"
 
+msgid "Warm drinks and hot food sell for more."
+msgstr "温かい飲み物と料理が高く売れます。"
+
+msgid "Warm food and drinks sell for more: noodles, soups, roasted tea."
+msgstr "温かい料理と飲み物が高く売れます：麺、汁物、ほうじ茶。"
+
 msgid "Watch from the front"
 msgstr "正面から見る"
 
@@ -4542,6 +4602,9 @@ msgstr "最初の住人を2人迎える"
 msgid "Well-loved"
 msgstr "愛される"
 
+msgid "What customers need"
+msgstr "お客さんに必要なもの"
+
 msgid "Wheat"
 msgstr "小麦"
 
@@ -4563,6 +4626,9 @@ msgstr "白いちご"
 msgid "Willow"
 msgstr "柳"
 
+msgid "Wind"
+msgstr "風"
+
 msgid "Wind chimes"
 msgstr "風鈴"
 
@@ -4574,6 +4640,9 @@ msgstr "冬"
 
 msgid "Winter, snowy nights"
 msgstr "冬、雪の夜"
+
+msgid "Without shade or a fan they eat faster and leave sooner."
+msgstr "日陰も扇もなければ、急いで食べて早く帰ります。"
 
 msgid "Wood"
 msgstr "木材"

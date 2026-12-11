@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherRuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/world/weather/weather_rule_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"cold"
+title = "Cold"
+kinds = PackedStringArray("CLEAR", "CLOUDY", "RAIN", "PETALS", "LEAVES")
+temp_max = 5
+helper_carry = 0.0
+patience = 0.8
+eat_time = 0.85
+shelter_tags = PackedStringArray("covered", "warm")
+helpers = PackedStringArray("oden", "tea_store", "sento")
+wanted = PackedStringArray("hojicha", "green_tea", "udon", "clam_soup", "sweet_potato")
+tips = PackedStringArray("It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm.", "Warm drinks and hot food sell for more.")

@@ -14,6 +14,8 @@ enum Kind { DECORATION, BENCH, RAILING, LANTERN, GATE, TREE, FIELD, PADDY, WHEEL
 var removed: bool = false
 ## How much the piece adds to its place's atmosphere (draws more and rarer visitors); -1: by its kind.
 @export var atmosphere: int = -1
+## Its build piece's tags (attraction, and polish-02 #39's shelter from the weather: covered, shade, cool, warm).
+@export var tags: PackedStringArray = PackedStringArray()
 
 
 ## Its atmosphere value: given, or by kind (benches and lanterns 2, trees 3, other decorations 1, the rest 0).
