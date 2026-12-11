@@ -77,3 +77,11 @@ Farm (crops, animals, workshops) → goods in the storehouse → stalls, stores 
   farm sells the kept tools (cleaning tool, insect net) and the farming items.
 
 Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alongside (D222).
+
+## The sea and the fishermen (polish-02 #32–#36, D337–D340)
+- The port at the sea's edge: a stone quay, two jetties; the sengoku-bune trade ships lie alongside.
+- The trader ship brings goods from other lands (porcelain, silk, glassware, brown sugar) for coins; the new Imported
+  goods store (Town level 10) sells them on. The cargo ship takes the player's goods abroad (export crates).
+- While the cargo ship is away, the fishing boats come home and sell sea bream and nori: the sea's fish come from the
+  sea, never the fresh-water pond.
+- The fishermen sit on the banks and really fish; each plot by the water the player owns can have one more (hired).

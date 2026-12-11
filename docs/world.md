@@ -380,3 +380,10 @@ Exact unlock levels live in `economy.md`/data and will be tuned.
 - The switch, badges and welcome-back card are UI (`src/ui/`); the place manager lives in the main scene, not in
   an autoload.
 - Save: one layout per place; the camera's last and saved views per place.
+
+## Polish-02 changes to the places (D327, D333, D336, D337)
+- Market: the ring canal winds, wider, with ragged banks dressed with pebbles, stones, reeds and grass (RiverBanks);
+  the stone quay with its railing only by the river street's steps; the port with its quay and jetties at the sea.
+  Sea life only in the sea (kelp, eelgrass, sea bream, horse mackerel, wakame racks on the beach); koi, lotus and
+  ducks only in fresh water. Standing pieces on a 1 m half-cell grid (footprints hug their models).
+- Forest: twice as wide (120 × 92 m), 62 spots by group; finds by tool and rarity, regrowing on UTC timers.

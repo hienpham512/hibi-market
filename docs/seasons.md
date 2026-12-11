@@ -41,3 +41,9 @@
 
 ## Business note
 Plan the first 2–3 seasons before launch. Optional cosmetic-only DLC may fund later seasons; it never affects trading or progress.
+
+## Temperature and weather rules (polish-02 #19, #39; D326)
+Each season has a mean temperature (spring 14, summer 28, autumn 17, winter 3 °C), shifted by the weather and the hour
+and shown top right. The weather's rules for customers are data (`data/weather_rules`): summer's hot clear hours want
+shade and cool sweets, winter's cold and snow want covered or warm places and hot food, rain closes open seats, wind
+the light ones; blossom breeze (spring) and falling leaves (autumn) bring their own wanted goods.

@@ -1,10 +1,17 @@
 # HANDOFF — start here
 
-**Start here — 11 Dec, night (polish-02 groups A–G done: D304–D333).** Same branch; nothing pushed or merged.
-`docs/requests/polish-02.md` is built in its priority order through group G; per item how to test, readings to confirm
-and what's left: `docs/progress/2026-12-11-polish-02.md`. NEXT: group H (37 river, 35 water life, 32–33 fishermen,
-36 ships, 34 sea trade), then I (38 sunflower bed). The owner asked mid-way to redraw all insects realistic (done,
-D333; rule in the art memory). Tests 331 pass (+ the known placeholder-budget failure); smoke clean.
+**Start here — 11 Dec, night (polish-02 done: D304–D341).** Same branch `feature/d247-overnight`; nothing pushed or
+merged: waiting for the owner's yes. All 48 items of `docs/requests/polish-02.md` are built in its priority order;
+per item how to test, readings to confirm and what is still simple: `docs/progress/2026-12-11-polish-02.md`. Mid-way
+asks also done: all insects redrawn realistic (D333), the HUD's top groups as one card each, small, wrapping (D334–5).
+Tests 334 pass (+ the known placeholder-budget failure); smoke clean; the water probe finds nobody in the water.
+
+**NEXT**
+1. The owner reviews (pictures in docs/screenshots/overnight/: river, river_b, ships, boats, fishermen, hug,
+   farmhouse, decor_info, land_office, forest_finds, weather_tips, today_tasks, helper_work, helper_card…) and
+   answers the readings in the progress file (contracts, umbrella stock, parallel jobs = places).
+2. Redraw the remaining older models in the realistic style: the fishing boats, the rowboat, the path swatches.
+3. Tune first-guess numbers after a playtest (order changes, weather patience, finds' rarity and respawn, imports).
 
 **Start here — 11 Dec, evening (polish-01 done: D272–D294).** Same branch `feature/d247-overnight`; nothing pushed or
 merged: waiting for the owner's yes. All 44 items of `docs/requests/polish-01.md` are built in its priority order

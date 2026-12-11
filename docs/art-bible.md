@@ -181,3 +181,11 @@ outlines. The redraw of the existing icons is listed in `docs/requests/icon-redr
 **At the crops' and trees' level of detail (D302, the owner):** real surface texture on every part (grain, glaze,
 scales, speckle, fibres, char, pores, patina), many small real parts (single grains, strands, flakes, seeds, rays),
 colour varying inside every surface, and each piece its own unevenness. A smooth one-colour primitive is never finished.
+
+## Polish-02 art rules (D333, D336–D341)
+- Insects and animals too are built from smooth lofted parts (`_tube`, `_segment`, `_leg2`, `_antenna2`, `_wing2`,
+  the "chitin" surface in tools/blender/item_icons_real.py); never balls and sticks.
+- World models made the same detailed way go through `_world` (no icon subdivision: light enough for the world):
+  sea plants, sea fish, wakame racks, the sengoku-bune, the fisherman's rod, float, creel and net rack.
+- Thin sheets (petals, bracts) are solid (a solidify), never one flat face: one face disappears from behind.
+- Blender's +Y becomes Godot's −Z on export: a part modelled along +Y lies along −Z in the game.

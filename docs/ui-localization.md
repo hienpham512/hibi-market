@@ -118,3 +118,9 @@ painted at 256 or 512 px (`assets/ui/art/items/<id>.png`), customers as portrait
 
 ## Input
 - Mouse first; keyboard shortcuts for common actions; controller support later (Steam Deck friendly).
+
+## HUD top cards (polish-02, D334–D335)
+"Together" means one card: the level and the money share one card top left, the day, time and weather, today's
+special, the customers and the bell share one card top right, their parts sections divided by a faint line. Both sit
+in one wrapping row: small, and when the screen is too narrow the right card drops to a second line instead of
+covering the left. Catalogue cards are bigger (88 px pictures, four to a row) with the "i" details button everywhere.
