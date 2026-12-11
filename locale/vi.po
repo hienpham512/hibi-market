@@ -2646,6 +2646,9 @@ msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bá
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "Hiện chưa có mong muốn nào: cư dân sẽ báo khi họ cần gì."
+
 msgid "Nobody is waiting."
 msgstr "Không ai đang chờ."
 
@@ -2870,6 +2873,9 @@ msgstr "Mở khi có %d tim"
 
 msgid "Orchard"
 msgstr "Vườn cây"
+
+msgid "Order board"
+msgstr "Bảng đơn hàng"
 
 msgid "Order filled!"
 msgstr "Đã giao đơn!"

@@ -2646,6 +2646,9 @@ msgstr "没有种子：农场门口阿珠的商店有卖。"
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "现在没有心愿：居民想要东西时会告诉你。"
+
 msgid "Nobody is waiting."
 msgstr "没人在排队。"
 
@@ -2870,6 +2873,9 @@ msgstr "%d颗爱心解锁"
 
 msgid "Orchard"
 msgstr "果园"
+
+msgid "Order board"
+msgstr "订单板"
 
 msgid "Order filled!"
 msgstr "订单完成！"

@@ -2646,6 +2646,9 @@ msgstr "씨앗이 없어요. 농장 입구 타마의 가게에서 팔아요."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "지금은 부탁이 없어요. 주민이 원하는 게 생기면 알려 줘요."
+
 msgid "Nobody is waiting."
 msgstr "기다리는 사람이 없어요."
 
@@ -2870,6 +2873,9 @@ msgstr "하트 %d개에 열려요"
 
 msgid "Orchard"
 msgstr "과수원"
+
+msgid "Order board"
+msgstr "주문 게시판"
 
 msgid "Order filled!"
 msgstr "주문 완료!"

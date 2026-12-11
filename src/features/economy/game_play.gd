@@ -581,79 +581,93 @@ func _give(who: String) -> void:
 			hud.toast(tr("A gift from %s: a snow lantern to place (storehouse).") % name_text)
 
 
-func open_orders() -> void:
+func open_orders(tab: int = -1) -> void:
 	guide("orders")
 	for who: Variant in game.requests:
 		request_opened.emit(String(who))
-	hud.panel.open(tr("Requests and orders"), func(panel: ActionPanel) -> void:
-		panel.sticky = true  # (D226: open until the player closes it)
-		panel.ribbon(tr("Taken orders") + "  %d/%d" % [game.taken.size(), game.order_slots])
-		if game.taken.is_empty():
-			panel.line(tr("No orders taken: click a customer with an order bubble."), UiStyle.MUTED, 9)
-		for o: Variant in game.taken:
-			panel.add_row(_taken_row(o))
-		if not game.requests.is_empty():
-			panel.ribbon(tr("Neighbours"))
-		for who: Variant in game.requests:  # (each resident's wish: their portrait, the good, the reward, give)
-			var ask: Dictionary = game.requests[who]
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override(&"separation", 10)
-			var face := TextureRect.new()
-			var pic := "res://assets/textures/portraits/%s.png" % String(who)
-			face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
-			face.custom_minimum_size = Vector2(44, 44)
-			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			row.add_child(face)
-			var pr: CustomerProfile = _profile(String(who))
-			var name_col := VBoxContainer.new()
-			name_col.add_theme_constant_override(&"separation", 0)
-			name_col.add_child(UiStyle.label(tr(pr.character.display_name) if pr != null else String(who), 10, UiStyle.TITLE))
-			var hearts_label: Label = UiStyle.label(_hearts_text(String(who)), 9, UiStyle.VERMILION)
-			hearts_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			name_col.add_child(hearts_label)
-			name_col.custom_minimum_size = Vector2(120, 0)
-			row.add_child(name_col)
-			var have: int = game.count(StringName(ask.item))
-			row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true))
-			var spacer := Control.new()
-			spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(spacer)
-			row.add_child(Icons.amount("coin", str(int(ask.coins)), 26.0))
-			var give: Button = Icons.round_button("heart", tr("Give"), 46.0, &"primary")
-			give.disabled = have < int(ask.count)
-			var resident := String(who)
-			give.pressed.connect(func() -> void: _give(resident))
-			row.add_child(give)
-			panel.add_row(row)
-		panel.ribbon(tr("Merchant boat"))
-		if game.orders.is_empty():
-			panel.line(tr("No orders right now: the boat will bring new ones soon."), UiStyle.MUTED, 9)
-		for o: Variant in game.orders:  # (each order: what it wants as icons with have/need, the reward on its button)
-			var order: Dictionary = o
-			var have: bool = true
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override(&"separation", 10)
-			if bool(order.get("ship", false)):  # (a crate for the merchant ship: bigger, pays more, D92)
-				row.add_child(UiStyle.label(tr("Ship crate"), 9, Color("ffd27a")))
-			if not (order.get("off_season", []) as Array).is_empty():  # (#40: from the storehouse, out of season: pays more)
-				row.add_child(UiStyle.label(tr("Out of season ×1.5"), 9, Color("9fd3ff")))
-			for item: Variant in order.items:
-				var n: int = game.count(StringName(item))
-				var need: int = int(order.items[item])
-				have = have and n >= need
-				row.add_child(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true))
-			var spacer := Control.new()
-			spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(spacer)
-			row.add_child(Icons.amount("coin", str(int(order.coins)), 26.0))
-			if int(order.fox) > 0:
-				row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
-			var b: Button = Icons.round_button("orders", tr("Fill the order"), 46.0, &"primary")
-			b.disabled = not have
-			b.pressed.connect(func() -> void: _fill(order))
-			row.add_child(b)
-			panel.add_row(row))
+	# polish-02 #23 (the owner: "order modal: sections as tabs on the left"): one window, its sections as tabs; it stays
+	# open after an action (D226) and keeps itself up to date (CatalogWindow rebuilds only when something changed)
+	var w := CatalogWindow.new()
+	w.title = tr("Requests and orders")
+	w.tabs = [["person", tr("Taken orders"), _orders_taken], ["heart", tr("Neighbours"), _orders_neighbours],
+		["orders", tr("Order board"), _orders_board]]
+	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if not game.requests.is_empty() else 2))
+	open_window(w)
+
+
+func _orders_taken(w: CatalogWindow) -> void:
+	w.note(tr("Taken orders") + "  %d/%d" % [game.taken.size(), game.order_slots])
+	if game.taken.is_empty():
+		w.note(tr("No orders taken: click a customer with an order bubble."))
+	for o: Variant in game.taken:
+		w.row(_taken_row(o))
+
+
+func _orders_neighbours(w: CatalogWindow) -> void:
+	if game.requests.is_empty():
+		w.note(tr("No wishes right now: residents tell you when they want something."))
+	for who: Variant in game.requests:  # (each resident's wish: their portrait, the good, the reward, give)
+		var ask: Dictionary = game.requests[who]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		var face := TextureRect.new()
+		var pic := "res://assets/textures/portraits/%s.png" % String(who)
+		face.texture = load(pic) as Texture2D if ResourceLoader.exists(pic) else null
+		face.custom_minimum_size = Vector2(44, 44)
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(face)
+		var pr: CustomerProfile = _profile(String(who))
+		var name_col := VBoxContainer.new()
+		name_col.add_theme_constant_override(&"separation", 0)
+		name_col.add_child(UiStyle.label(tr(pr.character.display_name) if pr != null else String(who), 10, UiStyle.TITLE))
+		var hearts_label: Label = UiStyle.label(_hearts_text(String(who)), 9, UiStyle.VERMILION)
+		hearts_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		name_col.add_child(hearts_label)
+		name_col.custom_minimum_size = Vector2(120, 0)
+		row.add_child(name_col)
+		var have: int = game.count(StringName(ask.item))
+		row.add_child(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
+		row.add_child(Icons.amount("coin", str(int(ask.coins)), 26.0))
+		var give: Button = Icons.round_button("heart", tr("Give"), 46.0, &"primary")
+		give.disabled = have < int(ask.count)
+		var resident := String(who)
+		give.pressed.connect(func() -> void: _give(resident))
+		row.add_child(give)
+		w.row(row)
+
+
+func _orders_board(w: CatalogWindow) -> void:
+	if game.orders.is_empty():
+		w.note(tr("No orders right now: the boat will bring new ones soon."))
+	for o: Variant in game.orders:  # (each order: what it wants as icons with have/need, the reward on its button)
+		var order: Dictionary = o
+		var have: bool = true
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 10)
+		if bool(order.get("ship", false)):  # (a crate for the merchant ship: bigger, pays more, D92)
+			row.add_child(UiStyle.label(tr("Ship crate"), 9, Color("ffd27a")))
+		if not (order.get("off_season", []) as Array).is_empty():  # (#40: from the storehouse, out of season: pays more)
+			row.add_child(UiStyle.label(tr("Out of season ×1.5"), 9, Color("9fd3ff")))
+		for item: Variant in order.items:
+			var n: int = game.count(StringName(item))
+			var need: int = int(order.items[item])
+			have = have and n >= need
+			row.add_child(Icons.amount(String(item), "%d/%d" % [n, need], 40.0, UiStyle.GOOD if n >= need else UiStyle.ERROR, true))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
+		row.add_child(Icons.amount("coin", str(int(order.coins)), 26.0))
+		if int(order.fox) > 0:
+			row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
+		var b: Button = Icons.round_button("orders", tr("Fill the order"), 46.0, &"primary")
+		b.disabled = not have
+		b.pressed.connect(func() -> void: _fill(order))
+		row.add_child(b)
+		w.row(row)
 
 
 func _fill(order: Dictionary) -> void:
@@ -1108,7 +1122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
-		open_orders()
+		open_orders(2)  # (polish-02 #23: on its own tab)
 		return
 	if hit.type == "piece" and _decor_id(hit.piece as PlacePiece) != "":  # (polish-01 item 5: a decoration's details)
 		open_info("catalog_" + _decor_id(hit.piece as PlacePiece))
@@ -6164,6 +6178,17 @@ func overnight_shot(name: String) -> void:
 			get_tree().create_timer(1.2).timeout.connect(func() -> void:
 				build.toggle()
 				build.open_place())
+		"orders_tabs":  # (polish-02 #23: the orders window, its sections as tabs)
+			places.switch_to(&"farm")
+			game.add_item(&"rice", 20)
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				var rng := RandomNumberGenerator.new()
+				rng.seed = 3
+				for k: int in 2:
+					var o: Dictionary = OrderRules.make_board_order(game, rng)
+					if not o.is_empty():
+						game.orders.append(o)
+				open_orders(2))
 		"hud_menus":  # (polish-02 #17, #18: the burger's menu and the dock unfolded)
 			places.switch_to(&"market")
 			get_tree().create_timer(1.5).timeout.connect(func() -> void:

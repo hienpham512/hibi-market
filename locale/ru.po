@@ -2646,6 +2646,9 @@ msgstr "Нет семян: их продаёт лавка Тамы у ворот
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "Сейчас просьб нет: жители скажут, когда им что-то понадобится."
+
 msgid "Nobody is waiting."
 msgstr "Никто не ждёт."
 
@@ -2870,6 +2873,9 @@ msgstr "Откроется при %d сердечках"
 
 msgid "Orchard"
 msgstr "Сад"
+
+msgid "Order board"
+msgstr "Доска заказов"
 
 msgid "Order filled!"
 msgstr "Заказ выполнен!"

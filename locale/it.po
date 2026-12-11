@@ -2646,6 +2646,9 @@ msgstr "Niente semi: il negozio di Tama all'ingresso li vende."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Ancora nessuna bancarella o negozio: costruiscine uno al mercato (Costruisci)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "Nessun desiderio ora: i residenti ti diranno quando vogliono qualcosa."
+
 msgid "Nobody is waiting."
 msgstr "Nessuno è in attesa."
 
@@ -2870,6 +2873,9 @@ msgstr "Si apre con %d cuori"
 
 msgid "Orchard"
 msgstr "Frutteto"
+
+msgid "Order board"
+msgstr "Bacheca degli ordini"
 
 msgid "Order filled!"
 msgstr "Ordine completato!"

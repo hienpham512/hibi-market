@@ -2646,6 +2646,9 @@ msgstr "Kein Saatgut: Tamas Hofladen am Tor verkauft welches."
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Noch keine Stände oder Läden: Bau einen auf dem Markt (Bauen)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "Gerade keine Wünsche: Bewohner sagen dir, wenn sie etwas möchten."
+
 msgid "Nobody is waiting."
 msgstr "Niemand wartet."
 
@@ -2870,6 +2873,9 @@ msgstr "Ab %d Herzen"
 
 msgid "Orchard"
 msgstr "Obstgarten"
+
+msgid "Order board"
+msgstr "Auftragsbrett"
 
 msgid "Order filled!"
 msgstr "Auftrag erfüllt!"

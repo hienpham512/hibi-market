@@ -2646,6 +2646,9 @@ msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend.
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
 
+msgid "No wishes right now: residents tell you when they want something."
+msgstr "Aucun souhait pour l'instant : les habitants vous diront quand ils voudront quelque chose."
+
 msgid "Nobody is waiting."
 msgstr "Personne n'attend."
 
@@ -2870,6 +2873,9 @@ msgstr "S'ouvre à %d cœurs"
 
 msgid "Orchard"
 msgstr "Verger"
+
+msgid "Order board"
+msgstr "Tableau des commandes"
 
 msgid "Order filled!"
 msgstr "Commande honorée !"

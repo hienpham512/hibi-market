@@ -4344,3 +4344,9 @@ icon: the note's own full-art picture, else its kind's (`GamePlay.NOTE_PICTURES`
 shop, seed bag, lost pouch, home, goals). A note about a person carries "portrait:<id>" and shows their portrait:
 rare customers, new residents, tips, orders running out or ran out, lost belongings, new story chapters.
 Test: a person's note gets their face; every kind has a filled picture. Picture `notifications`.
+
+## D318 — Polish-02 #23: the Orders window's sections are tabs on the left (11 Dec 2026)
+The orders side panel (ribbons stacked) is now a window with its sections as tabs on the left: Taken orders,
+Neighbours (residents' wishes), Order board (the board's orders and ship crates). It opens on the first section with
+something in it (the order board when the board in the world is clicked), stays open after filling or giving (D226),
+and keeps itself up to date (it rebuilds only when something shown changed). Picture `orders_tabs`.
