@@ -741,6 +741,7 @@ market gate. A spot by the gate is kept free for the tutorial's first stall. Old
 - **Pop-ups:** one at a time. Opening any pop-up (the bubble beside a thing, a window, the Customer Book, the build
   catalogue, the game menu, a card) closes every other (GameHud.close_popups and its `closers`); switching places
   closes them too. **An action done closes its pop-up** (a bubble's button, Deliver, Give, Fill the order, an upgrade).
+  *(Replaced by D265, 11 Dec: no pop-up closes just because an action was done; each decides by situation.)*
 - **Cards wait for the action's animation:** a level up, a story scene or the day's record shows only after what the
   player just did has played (GamePlay.hold_overlays: 0.9 s after any accepted request, the upgrade light's 2.6 s,
   1.4 s after a delivery).
@@ -3785,3 +3786,16 @@ don't count"; "build a tea house should be clear: build the first X or one more 
 task". Build goals and the residents goal now count everything ever done of their kind (`GameState.lifetime`, and the
 residents living in town), not only what happens while their chapter is open. Their texts say so: "Build your first
 home / sweets store / tea house / chicken coop", "Welcome your first 2 residents", "Build 3 attractions in all".
+
+## D265 — Every pop-up has a ✕; none closes just because an action was done (11 Dec 2026)
+The owner: "the level-up card says click to close but I have to click outside: all modals need a close button"; "the
+orders modal still closes after an action: remove from the docs that modals close after an action, it should adapt
+to the situation".
+- **A ✕ on every pop-up** (`Icons.close_row`, the catalogue windows' round close): the level-up card (a click on the
+  card or a key closes it too), the day's record (its "Click to close" line gave way to the ✕), the buy pop-up, the
+  fishing catch (✕ gives up the cast), and the bubble beside a thing (a small ✕). Catalogue windows and the orders
+  window had theirs.
+- **No automatic close after an action** (D85's rule is gone): the orders window stays open after Fill and Deliver and
+  refreshes; a bubble stays and refreshes, closing only when nothing more can be done there; a pop-up closes after an
+  action only when the action takes the player elsewhere (a seed or tool put in hand to use on the farm, a store
+  opened, the farmhouse entered).

@@ -810,9 +810,6 @@ msgstr "Clicca sull'erba libera per posarlo · R per ruotare · clic destro per 
 msgid "Click one to take it in hand."
 msgstr "Clicca per prenderlo in mano."
 
-msgid "Click to close"
-msgstr "Clicca per chiudere"
-
 msgid "Click to continue"
 msgstr "Clicca per continuare"
 

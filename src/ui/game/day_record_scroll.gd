@@ -176,9 +176,9 @@ func _contents() -> Control:
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(t)
-	var tap: Label = UiStyle.label(tr("Click to close"), 9, UiStyle.MUTED)
-	tap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(tap)
+	var x: HBoxContainer = Icons.close_row(_close)  # (11 Dec: every pop-up has its ✕)
+	col.add_child(x)
+	col.move_child(x, 0)
 	return col
 
 

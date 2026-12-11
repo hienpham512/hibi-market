@@ -30,6 +30,19 @@ static func is_line(id: String) -> bool:
 	return get_icon(id) == null and line_texture(id) != null
 
 
+## A row with the round ✕ at its right end, to put first in a card (the owner, 11 Dec: "all modals need a close
+## button"): the same close as the catalogue windows'.
+static func close_row(on_close: Callable, size: float = 30.0) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var x: Button = round_button("close", TranslationServer.translate("Close (Esc)"), size)
+	x.name = "Close"
+	x.pressed.connect(on_close)
+	row.add_child(x)
+	return row
+
+
 ## A round picture button (D74, lantern night): an icon in a dark see-through circle whose ring glows (warm, red-orange
 ## for the main action, gold for buying), an optional small badge (a price, a count, a time) at its foot;
 ## its name only as a tooltip. Falls back to `fallback` words when the icon is missing.

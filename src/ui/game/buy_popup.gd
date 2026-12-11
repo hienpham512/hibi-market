@@ -61,6 +61,7 @@ func _build(options: Dictionary) -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 10)
 	card.add_child(col)
+	col.add_child(Icons.close_row(func() -> void: answer(0)))  # (11 Dec: every pop-up has its ✕)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 14)
 	col.add_child(head)

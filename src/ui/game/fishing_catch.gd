@@ -40,6 +40,7 @@ func _ready() -> void:
 	col.add_theme_constant_override(&"separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(col)
+	col.add_child(Icons.close_row(func() -> void: _finish("miss")))  # (11 Dec: every pop-up has its ✕: give up)
 	var hint: Label = UiStyle.label(tr("Click when the float is in the light!"), 11, UiPanel.TEXT)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(hint)

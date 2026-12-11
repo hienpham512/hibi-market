@@ -810,9 +810,6 @@ msgstr "Nhấp vào bãi cỏ trống để đặt · R để xoay · nhấp ph�
 msgid "Click one to take it in hand."
 msgstr "Bấm để cầm lên tay."
 
-msgid "Click to close"
-msgstr "Bấm để đóng"
-
 msgid "Click to continue"
 msgstr "Bấm để tiếp tục"
 

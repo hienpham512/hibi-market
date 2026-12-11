@@ -1,7 +1,8 @@
 class_name LevelUpCard
 extends CanvasLayer
 ## The market's new level (a view only): a glass card with the level in a big star, and pictures of everything that
-## level unlocks (crops, recipes, buildings, decorations), so the player sees what to try next. A click closes it.
+## level unlocks (crops, recipes, buildings, decorations), so the player sees what to try next. Its ✕, a click or a
+## key closes it.
 
 signal closed
 
@@ -25,12 +26,15 @@ func _ready() -> void:
 	card.anchor_bottom = 0.5
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.gui_input.connect(func(e: InputEvent) -> void:  # (a click on the card closes it too, as it says)
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			_close())
 	add_child(card)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override(&"separation", 10)
 	card.add_child(col)
+	col.add_child(Icons.close_row(_close))  # (11 Dec: every pop-up has its ✕)
 	var star := Control.new()
 	star.custom_minimum_size = Vector2(110, 110)
 	col.add_child(star)

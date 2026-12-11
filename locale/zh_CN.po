@@ -810,9 +810,6 @@ msgstr "点击空草地放置 · R旋转 · 右键停止"
 msgid "Click one to take it in hand."
 msgstr "点击即可拿在手上。"
 
-msgid "Click to close"
-msgstr "点击关闭"
-
 msgid "Click to continue"
 msgstr "点击继续"
 

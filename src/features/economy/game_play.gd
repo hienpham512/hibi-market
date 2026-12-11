@@ -601,8 +601,7 @@ func open_orders() -> void:
 func _fill(order: Dictionary) -> void:
 	var r: BackendResult = await ask(&"fill_order", {"order": String(order.id)})
 	if r.accepted:
-		_sound(&"bell")
-		hud.panel.hide_panel()
+		_sound(&"bell")  # (D265: the orders window stays open and refreshes: the next order is right there)
 		hud.toast(tr("Order filled!") + Money.t("  +%d銭") % int(r.data.coins))
 
 

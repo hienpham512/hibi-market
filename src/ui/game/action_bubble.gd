@@ -76,11 +76,12 @@ func _rebuild() -> void:
 	_top = VBoxContainer.new()
 	_top.add_theme_constant_override(&"separation", 4)
 	_row = null
+	_top.add_child(Icons.close_row(close, 24.0))  # (the owner, 11 Dec: every pop-up has its ✕)
 	if _fill.is_valid():
 		_fill.call(self)
 	if _after_action:  # (an action was just done: if nothing more can be done here, the bubble goes)
 		_after_action = false
-		var any: bool = _top.find_children("*", "Button", true, false).any(func(n: Node) -> bool: return not (n as Button).disabled)
+		var any: bool = _top.find_children("*", "Button", true, false).any(func(n: Node) -> bool: return not (n as Button).disabled and n.name != "Close")
 		if not any:
 			_top.free()
 			_top = old

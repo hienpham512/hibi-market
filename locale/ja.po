@@ -810,9 +810,6 @@ msgstr "空いた草地をクリックして置く・Rで回転・右クリッ�
 msgid "Click one to take it in hand."
 msgstr "クリックで手に持ちます。"
 
-msgid "Click to close"
-msgstr "クリックで閉じる"
-
 msgid "Click to continue"
 msgstr "クリックで続ける"
 

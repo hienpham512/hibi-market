@@ -810,9 +810,6 @@ msgstr "빈 풀밭을 클릭해 놓기 · R 회전 · 우클릭으로 그만"
 msgid "Click one to take it in hand."
 msgstr "클릭하면 손에 들어요."
 
-msgid "Click to close"
-msgstr "클릭해서 닫기"
-
 msgid "Click to continue"
 msgstr "클릭해서 계속"
 

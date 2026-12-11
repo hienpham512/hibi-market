@@ -810,9 +810,6 @@ msgstr "Нажмите на свободную траву, чтобы поста
 msgid "Click one to take it in hand."
 msgstr "Нажмите, чтобы взять в руку."
 
-msgid "Click to close"
-msgstr "Нажмите, чтобы закрыть"
-
 msgid "Click to continue"
 msgstr "Нажмите, чтобы продолжить"
 

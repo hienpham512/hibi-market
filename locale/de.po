@@ -810,9 +810,6 @@ msgstr "Auf freies Gras klicken zum Setzen · R dreht · Rechtsklick beendet"
 msgid "Click one to take it in hand."
 msgstr "Klicken, um es in die Hand zu nehmen."
 
-msgid "Click to close"
-msgstr "Zum Schließen klicken"
-
 msgid "Click to continue"
 msgstr "Klicken zum Fortfahren"
 
