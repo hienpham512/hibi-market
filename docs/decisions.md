@@ -4071,3 +4071,10 @@ The one allowed exception to "nothing overlaps" (D276): data only, per piece (`t
 - Tests: every piece says what it sits on and every listed host has surfaces; a lantern post sits on a bridge's deck, a
   jizō never, two can't share a spot; at a koi pond a lantern sits on the rim, moves with the pond, and goes to storage
   when the pond is stored. Picture: `sits_on` (a lantern at a koi pond's rim at night).
+
+## D290 — Polish-01 item 22: plots that don't look flat, still with no lines (11 Dec 2026)
+The list asks for "a soft light grid / furrows inside so it doesn't look flat"; the owner said the same morning "keep
+the plot square but remove the line inside" (D262). Both kept: the plot's soil tops are softly uneven crumbly earth
+(a smooth subdivided top with a gentle cloud-noise relief: deeper on tilled soil, finer on the dry crust), no
+furrows, lines or grid (`tools/blender/lookdev_models.py` `field_plot_small`). Picture: `farm_plots`. If the owner
+wants visible furrows after all, they are one setting in that function.

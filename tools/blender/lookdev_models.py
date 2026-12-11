@@ -434,8 +434,17 @@ def field_plot_small():
     # (11 Dec: "a bit round at the corners, a bit bigger, less space between": 1.34 m on the 1.42 m grid)
     w, d = 1.34, 1.34
     _round_slab("Bed", w, d, 0.14, 0.0, 0.2, k.mat("Soil", (0.47, 0.34, 0.23)))
-    _round_slab("RidgeTop", w - 0.1, d - 0.1, 0.03, 0.13, 0.16, k.mat("SoilTurned", (0.34, 0.23, 0.15)))
-    _round_slab("UntilledTop", w - 0.1, d - 0.1, 0.03, 0.13, 0.16, k.mat("SoilCrust", (0.58, 0.46, 0.33)))
+    # polish-01 item 22 ("a soft light texture inside so it doesn't look flat"), kept to the owner's 11 Dec "no lines
+    # inside": the tops are softly uneven, crumbly earth (gentle bumps), not furrows or a grid
+    import bpy
+    import world_objects as wo
+    for name, colour in (("RidgeTop", (0.34, 0.23, 0.15)), ("UntilledTop", (0.58, 0.46, 0.33))):
+        top = _round_slab(name, w - 0.1, d - 0.1, 0.05, 0.12, 0.16, k.mat("SoilTurned" if name == "RidgeTop" else "SoilCrust", colour))
+        sub = top.modifiers.new("Soft", "SUBSURF")
+        sub.levels = 2
+        bpy.context.view_layer.objects.active = top
+        bpy.ops.object.modifier_apply(modifier="Soft")
+        wo.lumpy(top, 0.012 if name == "RidgeTop" else 0.006, 0.22, levels=0)
     k.export(os.path.join(OUT, "field_plot_small.glb"))
 
 

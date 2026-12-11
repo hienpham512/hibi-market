@@ -6129,7 +6129,8 @@ func overnight_shot(name: String) -> void:
 				f2 = places.places.get(&"farm") as PlaceBase
 			_refresh_land(f2)
 			if name == "farm_plots":
-				f2.camera.target_position = Vector3(-24.0, 0, -4.8)
+				f2.camera.target_position = Vector3(-27.0, 0, -5.5)
+				f2.camera.target_zoom = 0.05
 				if f2.has_method("set_hour"):
 					f2.set_hour(11.0)
 				return
