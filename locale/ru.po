@@ -231,11 +231,17 @@ msgstr "Корова"
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "Культура: сейте на вспаханной грядке, собирайте серпом."
+
 msgid "A customer"
 msgstr "Покупатель"
 
 msgid "A customer's card"
 msgstr "Карточка покупателя"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "Украшение: ставьте через «Строить». Можно продать за полцены или убрать на склад."
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Лавка вееров и воздушных змеев в городе — больше покупателей с веером."
@@ -290,6 +296,9 @@ msgstr "Пришло письмо от моей ученицы, спустя с�
 
 msgid "A market fair: more customers come"
 msgstr "Ярмарка: покупателей больше"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "Материал: для стройки, улучшений и ремесла."
 
 msgid "A mythic visitor"
 msgstr "Мифический гость"
@@ -386,6 +395,9 @@ msgstr "В корзину"
 
 msgid "After Akko has visited 5 times"
 msgstr "После пяти визитов Акко"
+
+msgid "After a meal of %s, every"
+msgstr "После %s, каждые"
 
 msgid "After building or upgrading something"
 msgstr "После постройки или улучшения"
@@ -852,6 +864,9 @@ msgstr "Кошки"
 msgid "Caught"
 msgstr "Поймано"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "Ловят ваши рыбаки, растёт в пруду или привозят рыбацкие лодки."
+
 msgid "Change"
 msgstr "Сменить"
 
@@ -1058,6 +1073,9 @@ msgstr "Коллекции"
 
 msgid "Collector"
 msgstr "Коллекционер"
+
+msgid "Comes back after"
+msgstr "Вернётся через"
 
 msgid "Coming soon"
 msgstr "Скоро"
@@ -1593,6 +1611,9 @@ msgstr "Закончить сейчас"
 msgid "Firefly"
 msgstr "Светлячок"
 
+msgid "First fruit, then again every"
+msgstr "Первые плоды, затем каждые"
+
 msgid "First goods on a shelf"
 msgstr "Первые товары на полке"
 
@@ -1716,6 +1737,9 @@ msgstr "Вид спереди"
 msgid "Front views"
 msgstr "Виды спереди"
 
+msgid "Fruit per picking"
+msgstr "Плодов за сбор"
+
 msgid "Full"
 msgstr "Полно"
 
@@ -1775,6 +1799,9 @@ msgstr "Девочка, дающая имя каждой курице."
 
 msgid "Give"
 msgstr "Отдать"
+
+msgid "Given by the animals of the %s"
+msgstr "Дают животные: %s"
 
 msgid "Go to the farm"
 msgstr "На ферму"
@@ -1898,6 +1925,9 @@ msgstr "Растёт"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Растёт %s; каждая грядка даёт %d — продать или приготовить."
+
+msgid "Grows on the %s"
+msgstr "Растёт на: %s"
 
 msgid "Guard post"
 msgstr "Сторожевой пост"
@@ -2064,6 +2094,9 @@ msgstr "Нанять: %s"
 msgid "Hire staff"
 msgstr "Нанять работников"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "Наём %d銭 · %d в день"
+
 msgid "Hiring"
 msgstr "Найм"
 
@@ -2157,6 +2190,9 @@ msgstr "Сезон: %s"
 msgid "In season"
 msgstr "По сезону"
 
+msgid "In the forest: %s, with the %s"
+msgstr "В лесу: %s, нужно: %s"
+
 msgid "In the last 24 minutes"
 msgstr "За последние 24 минуты"
 
@@ -2180,9 +2216,6 @@ msgstr "Доход"
 
 msgid "Indigo banner"
 msgstr "Синее знамя"
-
-msgid "Info"
-msgstr "Инфо"
 
 msgid "Inside one room, clear of the walls"
 msgstr "В одной комнате, не у стены"
@@ -2570,6 +2603,9 @@ msgstr "Ур. %d"
 
 msgid "Made at %s from"
 msgstr "Делается в %s из"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "Делается в мастерской или готовится в лавке."
 
 msgid "Make"
 msgstr "Сделать"
@@ -3876,9 +3912,6 @@ msgstr "Лавкам нужны покупатели, а покупателям 
 msgid "Shovel"
 msgstr "Лопата"
 
-msgid "Show or hide the goals"
-msgstr "Показать или скрыть цели"
-
 msgid "Show the interface (H)"
 msgstr "Показать интерфейс (H)"
 
@@ -3951,8 +3984,14 @@ msgstr "Продано"
 msgid "Sold %d %s: +%d銭"
 msgstr "Продано %d (%s): +%d銭"
 
+msgid "Sold at"
+msgstr "Продаётся у"
+
 msgid "Sold at the farm store"
 msgstr "Продано в лавке"
+
+msgid "Sold at the market among"
+msgstr "Продаётся на рынке среди"
 
 msgid "Sold here %d · %s"
 msgstr "Продано здесь %d · %s"
@@ -4013,6 +4052,9 @@ msgstr "Особое: %s продаётся вдвое дороже"
 
 msgid "Speed tip"
 msgstr "Чаевые за скорость"
+
+msgid "Speed ×%.2f"
+msgstr "Скорость ×%.2f"
 
 msgid "Spending"
 msgstr "Расходы"
@@ -4808,6 +4850,12 @@ msgstr "Усаги спускается в ночи полнолуния куп�
 
 msgid "Used to make"
 msgstr "Используется для"
+
+msgid "Uses before it wears out"
+msgstr "Применений до износа"
+
+msgid "Uses you have left"
+msgstr "Осталось применений"
 
 msgid "Vegetable stall"
 msgstr "Овощной прилавок"

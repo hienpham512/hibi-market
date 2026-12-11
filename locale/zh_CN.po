@@ -231,11 +231,17 @@ msgstr "一头牛"
 msgid "A cozy farm and spirit market"
 msgstr "温馨的农场与妖怪集市"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "作物：在翻好的地里播种，用镰刀收获。"
+
 msgid "A customer"
 msgstr "一位客人"
 
 msgid "A customer's card"
 msgstr "顾客卡片"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "装饰：用建造来摆放。可半价卖回，或收回仓库。"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
@@ -290,6 +296,9 @@ msgstr "我的一个学生来信了，隔了四十年。你能想象吗？"
 
 msgid "A market fair: more customers come"
 msgstr "市集庙会：顾客更多"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "材料：用于建造、升级和制作。"
 
 msgid "A mythic visitor"
 msgstr "神话级来客"
@@ -386,6 +395,9 @@ msgstr "加入购物车"
 
 msgid "After Akko has visited 5 times"
 msgstr "阿赤来访5次之后"
+
+msgid "After a meal of %s, every"
+msgstr "吃了%s后，每隔"
 
 msgid "After building or upgrading something"
 msgstr "建造或升级之后"
@@ -852,6 +864,9 @@ msgstr "猫"
 msgid "Caught"
 msgstr "钓到"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "由你的渔夫钓上、在鱼塘养大或由渔船运来。"
+
 msgid "Change"
 msgstr "更换"
 
@@ -1058,6 +1073,9 @@ msgstr "收藏"
 
 msgid "Collector"
 msgstr "收藏家"
+
+msgid "Comes back after"
+msgstr "再次可采集需要"
 
 msgid "Coming soon"
 msgstr "敬请期待"
@@ -1593,6 +1611,9 @@ msgstr "立即完成"
 msgid "Firefly"
 msgstr "萤火虫"
 
+msgid "First fruit, then again every"
+msgstr "首次结果，之后每隔"
+
 msgid "First goods on a shelf"
 msgstr "第一次上架"
 
@@ -1716,6 +1737,9 @@ msgstr "正面视角"
 msgid "Front views"
 msgstr "店铺正面"
 
+msgid "Fruit per picking"
+msgstr "每次采摘数量"
+
 msgid "Full"
 msgstr "已满"
 
@@ -1775,6 +1799,9 @@ msgstr "给每只鸡都起名字的女孩。"
 
 msgid "Give"
 msgstr "给予"
+
+msgid "Given by the animals of the %s"
+msgstr "由%s的动物产出"
 
 msgid "Go to the farm"
 msgstr "前往农场"
@@ -1898,6 +1925,9 @@ msgstr "生长时间"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s长成；每块地收获%d个，可卖可做菜。"
+
+msgid "Grows on the %s"
+msgstr "结在%s上"
 
 msgid "Guard post"
 msgstr "番所"
@@ -2064,6 +2094,9 @@ msgstr "雇用 %s"
 msgid "Hire staff"
 msgstr "雇用员工"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "雇用费%d銭 · 每天%d"
+
 msgid "Hiring"
 msgstr "雇用"
 
@@ -2157,6 +2190,9 @@ msgstr "%s可种"
 msgid "In season"
 msgstr "当季"
 
+msgid "In the forest: %s, with the %s"
+msgstr "在森林：%s，用%s"
+
 msgid "In the last 24 minutes"
 msgstr "最近 24 分钟"
 
@@ -2180,9 +2216,6 @@ msgstr "收入"
 
 msgid "Indigo banner"
 msgstr "靛蓝旗"
-
-msgid "Info"
-msgstr "信息"
 
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
@@ -2570,6 +2603,9 @@ msgstr "Lv %d"
 
 msgid "Made at %s from"
 msgstr "在%s用以下制作"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "在工坊制作或在摊位烹饪。"
 
 msgid "Make"
 msgstr "制作"
@@ -3876,9 +3912,6 @@ msgstr "店铺需要客人，客人需要住处。"
 msgid "Shovel"
 msgstr "铁锹"
 
-msgid "Show or hide the goals"
-msgstr "显示或隐藏目标"
-
 msgid "Show the interface (H)"
 msgstr "显示界面（H）"
 
@@ -3951,8 +3984,14 @@ msgstr "售出"
 msgid "Sold %d %s: +%d銭"
 msgstr "卖出 %d 个%s：+%d銭"
 
+msgid "Sold at"
+msgstr "出售地点"
+
 msgid "Sold at the farm store"
 msgstr "农场商店售出"
+
+msgid "Sold at the market among"
+msgstr "在集市上归为"
 
 msgid "Sold here %d · %s"
 msgstr "此处售出%d件 · %s"
@@ -4013,6 +4052,9 @@ msgstr "特价：%s双倍卖出"
 
 msgid "Speed tip"
 msgstr "快速小费"
+
+msgid "Speed ×%.2f"
+msgstr "速度 ×%.2f"
 
 msgid "Spending"
 msgstr "支出"
@@ -4808,6 +4850,12 @@ msgstr "兔子在满月之夜下凡来买做年糕的米。她说月亮上的米
 
 msgid "Used to make"
 msgstr "可用于制作"
+
+msgid "Uses before it wears out"
+msgstr "可用次数"
+
+msgid "Uses you have left"
+msgstr "剩余次数"
 
 msgid "Vegetable stall"
 msgstr "菜摊"

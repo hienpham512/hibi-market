@@ -45,7 +45,9 @@ var _toast_t: float = 0.0
 var _goals_card: UiPanel
 var _goals: VBoxContainer
 var _goals_title: Label
-var _goals_folded: bool = true  # (D187: folded to its title until opened: fewer things on the screen)
+## Polish-03 #33 (the owner: "chapter card: remove fold/expand; there's a Chapters button now"): the card is never
+## folded; the Chapters button shows or hides it.
+var _goals_folded: bool = false
 var _goal_entries: Array = []
 var _orders_badge: Control
 var _today_badge: Control
@@ -350,15 +352,8 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 6)
 	_goals_card.add_child(col)
-	var head := Button.new()
-	head.flat = true
-	head.focus_mode = Control.FOCUS_NONE
-	head.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	head.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	head.tooltip_text = tr("Show or hide the goals")
-	head.pressed.connect(func() -> void:
-		_goals_folded = not _goals_folded
-		_fill_goals())
+	var head := Control.new()  # (the chapter's title: no fold arrow, no click)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(head)
 	_goals_title = UiStyle.title("", 12, UiPanel.TEXT)
 	_goals_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -581,6 +576,7 @@ func set_market(open: bool, text: String, glow: bool, armed: bool, fraction: flo
 		return
 	_market_key = key
 	_market_text.text = text
+	_market_text.visible = not text.is_empty()  # (polish-03 #32: only "Sold out"; the day is beside the time)
 	_market_ring.fraction = fraction
 	_market_ring.lit = open
 	_market_ring.queue_redraw()
@@ -712,14 +708,13 @@ func hint(text: String) -> void:
 func show_goals(entries: Array, title: String = "") -> void:
 	_goal_entries = entries
 	if _goals_title != null:
-		_goals_title.text = ("▸  " if _goals_folded else "▾  ") + title
+		_goals_title.text = title
 	_fill_goals()
 
 
 func _fill_goals() -> void:
 	if _goals == null:
 		return
-	_goals_title.text = ("▸  " if _goals_folded else "▾  ") + _goals_title.text.substr(3)
 	for c: Node in _goals.get_children():  # (removed at once: never two lists for a frame)
 		_goals.remove_child(c)
 		c.queue_free()

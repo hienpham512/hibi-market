@@ -4703,3 +4703,24 @@ position).
   - New world models: `hare_a`, `forest_shoots_a`.
 Tests updated: the forest's tools and stacks; 8 kinds of things. The build probe buys the feed mill in the store,
 places it with build mode, and Done builds it where it was put.
+
+## D347 — Polish-03 #31–34, #23: section dots, HUD rows, the chapter card, details, staff Details (11 Dec 2026)
+- #31: a window's sections (CatalogWindow tabs) take a fourth element, a notice (Callable → bool); its section shows
+  a small warm dot while it says true (checked with the window's refresh). Wired in:
+  - Orders: Taken orders (one ready to deliver), Neighbours (a wish you can give), Order board (`board_ready`);
+  - Today: a task to claim;
+  - the chapter's goals: a goal done, not claimed;
+  - a pen's Animals: one ready to collect;
+  - a factory's Make: a job done.
+- #32: the day, the part of the day and the time in one row in the clock ("Day 4 · Afternoon · 11:00 AM"). The
+  market sign keeps its ring and "Sold out" only. Town level and the money were already one row.
+- #33: the chapter card no longer folds; the Chapters button shows or hides it.
+- #34: a good's details start with its story: what it is, how it is used, where it comes from, how long and how
+  many, and where it sells.
+  - Where it comes from: a crop's plot, a tree (first fruit, regrowth, fruit per picking), an animal (its feed and
+    time), the forest (the thing and its tool, how soon it comes back), fish.
+  - A tool's details show its uses and the uses you have left; a decoration's, what it is for and how many you have.
+  - Long values wrap in their own width, and the card scales down to fit any screen.
+  - Care actions (#18) are added with that item.
+- #23: a hired staff member's card has a Details button: role, speed (`MarketRules.staff_speed`: 15% faster a
+  level), hire price and daily pay, contract time left, and the last 24 minutes' work.

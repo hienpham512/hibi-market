@@ -13,7 +13,9 @@ const REFRESH: float = 0.5
 
 var title: String = ""
 var face: Texture2D = null                 # a portrait beside the title (the shopkeeper)
-var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow)]]
+var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow), notice: Callable -> bool]]
+## Polish-03 #31 (the owner: "a section shows a dot when it has something ready to deliver or claim"): each tab's dot.
+var _tab_dots: Array = []
 var tab: int = 0
 var tab_width: float = 150.0               # (wider for long names: the goals window)
 var _grid: GridContainer
@@ -93,6 +95,21 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: show_tab(index))
 		side.add_child(b)
 		_tab_buttons.append(b)
+		var dot := Panel.new()  # (a small warm dot at the tab's icon: something to deliver or claim there)
+		dot.name = "Notice"
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color("ff7a4a")
+		st.border_color = Color(1.0, 0.93, 0.8, 0.9)
+		st.set_border_width_all(1)
+		st.set_corner_radius_all(6)
+		dot.add_theme_stylebox_override(&"panel", st)
+		dot.size = Vector2(11, 11)
+		dot.position = Vector2(22, 3)
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dot.visible = false
+		b.add_child(dot)
+		_tab_dots.append(dot)
+	_update_dots()
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.custom_minimum_size = Vector2(CARD.x * COLUMNS + 8 * (COLUMNS - 1) + 16, CARD.y * 2.4)
@@ -127,9 +144,17 @@ func _process(delta: float) -> void:
 		_rebuild()
 
 
+## Polish-03 #31: each section's dot from its notice (shown while it says true).
+func _update_dots() -> void:
+	for i: int in mini(tabs.size(), _tab_dots.size()):
+		var entry: Array = tabs[i]
+		(_tab_dots[i] as Control).visible = entry.size() > 3 and (entry[3] as Callable).is_valid() and bool((entry[3] as Callable).call())
+
+
 ## Rebuilt only when what it shows changed (no blinking: D79's lesson).
 func _rebuild() -> void:
 	_refresh = REFRESH
+	_update_dots()
 	if tabs.is_empty() or UiStyle.dropdown_open(self):  # (item 35: never under an open dropdown)
 		return
 	var old_cards: Array[Node] = _grid.get_children()

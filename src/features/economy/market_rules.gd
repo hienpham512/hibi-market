@@ -1760,6 +1760,12 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## Polish-03 #23: how fast a helper works: 15% faster each level they have learned.
+static func staff_speed(state: GameState, who: String) -> float:
+	var s: Dictionary = state.staff.get(who, {})
+	return 1.0 + 0.15 * float(maxi(0, int(s.get("level", 1)) - 1))
+
+
 ## Polish-03 #14 (the owner: "factories and animal pens are bought in Tama's store and placed with build mode"): a farm
 ## building the player bought (in their stock, "building:<id>") set down on the farm: it is built there, a pen with
 ## its first animals (hungry). Where it stands is kept with the farm's layout changes.

@@ -37,6 +37,11 @@ func _ready() -> void:
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.custom_minimum_size = Vector2(420, 0)
 	add_child(card)
+	card.resized.connect(func() -> void:  # (polish-03 #34: never bigger than the screen: scaled to fit)
+		var room: Vector2 = card.get_viewport_rect().size - Vector2(32, 32)
+		var k: float = minf(1.0, minf(room.x / maxf(card.size.x, 1.0), room.y / maxf(card.size.y, 1.0)))
+		card.pivot_offset = card.size / 2.0
+		card.scale = Vector2.ONE * k)
 	var solid := (card.get_theme_stylebox(&"panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
 	if solid != null:  # (over a window: a solid sheet, so nothing behind shows through the words)
 		solid.bg_color.a = 0.97
@@ -91,6 +96,10 @@ func _ready() -> void:
 		row.add_child(w)
 		var v: Label = UiStyle.title(String(line[2]), 12, Color("ffd27a"))
 		v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		if String(line[2]).length() > 16:  # (polish-03 #34: a long value wraps in its own width: never past the card)
+			v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			v.custom_minimum_size = Vector2(170, 0)
+			v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(v)
 		facts.add_child(row)
 	UiMotion.pop_in(card, 0.9)

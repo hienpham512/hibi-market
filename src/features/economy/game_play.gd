@@ -209,7 +209,8 @@ func open_goal_guide(at: int = 0) -> void:
 	var ch: StoryChapter = _chapter(game.chapter)
 	w.title = (tr("Chapter %d") % game.chapter + " · " + tr(ch.title)) if ch != null else tr("Goals")
 	for g: GoalData in open:
-		w.tabs.append([goal_icon(g), tr(g.text), func(win: CatalogWindow) -> void: _fill_goal_guide(win, g)])
+		w.tabs.append([goal_icon(g), tr(g.text), func(win: CatalogWindow) -> void: _fill_goal_guide(win, g),
+			func() -> bool: return not game.goals_done.has(String(g.id)) and game.goal_have(g) >= g.target])  # (polish-03 #31)
 	w.tab = clampi(at, 0, open.size() - 1)
 	w.tab_width = 230.0
 	open_window(w)
@@ -627,8 +628,13 @@ func open_orders(tab: int = -1) -> void:
 	# open after an action (D226) and keeps itself up to date (CatalogWindow rebuilds only when something changed)
 	var w := CatalogWindow.new()
 	w.title = tr("Requests and orders")
-	w.tabs = [["person", tr("Taken orders"), _orders_taken], ["heart", tr("Neighbours"), _orders_neighbours],
-		["orders", tr("Order board"), _orders_board]]
+	# polish-03 #31: a dot on a section with something ready to deliver
+	w.tabs = [["person", tr("Taken orders"), _orders_taken, func() -> bool:
+			return game.taken.any(func(o: Variant) -> bool: return OrderRules.ready_to_deliver(game, o))],
+		["heart", tr("Neighbours"), _orders_neighbours, func() -> bool:
+			return game.requests.values().any(func(ask: Variant) -> bool:
+				return game.count(StringName(String((ask as Dictionary).get("item", "")))) >= int((ask as Dictionary).get("count", 1)))],
+		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0]]
 	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if not game.requests.is_empty() else 2))
 	open_window(w)
 
@@ -1654,7 +1660,7 @@ func _claim_book(book: String, step: String) -> void:
 func open_today() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Today's tasks")
-	w.tabs.append(["goals", tr("Today"), _fill_today])
+	w.tabs.append(["goals", tr("Today"), _fill_today, func() -> bool: return DailyQuests.claimable(game) > 0])
 	open_window(w)
 
 
@@ -1922,7 +1928,11 @@ func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr(String(FARM_NAMES[id]))
 	w.tab_width = 116.0
-	w.tabs.append([String(FARM_ICONS[id]), tr("Animals"), func(win: CatalogWindow) -> void: _fill_pen(win, p, id)])
+	w.tabs.append([String(FARM_ICONS[id]), tr("Animals"), func(win: CatalogWindow) -> void: _fill_pen(win, p, id), func() -> bool:
+		for i: int in MarketRules.pen(game, id).size():  # (polish-03 #31: something to collect)
+			if MarketRules.animal_state(game, id, i) == "ready":
+				return true
+		return false])
 	w.tabs.append(["star", tr("Grow"), func(win: CatalogWindow) -> void: _fill_pen_upgrade(win, id)])  # (polish-01 item 31: Hibi Town's)
 	open_window(w)
 
@@ -2358,7 +2368,11 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 	var w := CatalogWindow.new()
 	w.title = tr(slot.display_name)
 	w.tab_width = 116.0
-	w.tabs.append(["star", tr("Make"), func(win: CatalogWindow) -> void: _fill_factory_make(win, p, slot)])
+	w.tabs.append(["star", tr("Make"), func(win: CatalogWindow) -> void: _fill_factory_make(win, p, slot), func() -> bool:
+		for job: Variant in MarketRules._jobs(game, ws):  # (polish-03 #31: a job done, to collect)
+			if game.now() >= int(job.start) + int(job.seconds):
+				return true
+		return false])
 	w.tabs.append(["shop", tr("Upgrade"), func(win: CatalogWindow) -> void: _fill_factory_upgrade(win, p, slot)])
 	open_window(w)
 
@@ -3570,7 +3584,10 @@ func _process(delta: float) -> void:
 		return
 	if p.lighting != null:  # (the HUD's clock)
 		var h: float = p.lighting.hour()
-		hud.set_clock("%s · %s" % [tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]), GameClock.clock_text(h * 60.0, GameLanguage.current())])
+		# polish-03 #32 (the owner: "day and time in one row"): the market day, the part of the day and the time together
+		var day: int = int(game.today.get("day", game.market_days)) + 1
+		hud.set_clock("%s · %s · %s" % [tr("Day %d") % day, tr(GameClock.PERIOD_NAMES[GameClock.period_at(h)]),
+			GameClock.clock_text(h * 60.0, GameLanguage.current())])
 		var tip: String = Demand.tip(game.now(), func(id: String) -> String:  # (D221: the weather tips: what to prepare)
 			var item: ItemData = game.items.get(StringName(id)) as ItemData
 			return tr(item.display_name) if item != null else id)
@@ -4284,10 +4301,8 @@ func _show_market() -> void:
 	elif not sold_out:
 		_sold_out_told = false
 	# v5 (D219): the sign shows the day and its time; the market is always open
-	var day: int = int(game.today.get("day", game.market_days)) + 1  # (the player's own market days, from day 1)
-	var text: String = tr("Day %d") % day  # (polish-02 #19: the time is beside it, in the clock of the same group)
-	if sold_out:
-		text += " · " + tr("Sold out")
+	# (polish-03 #32: the day is in the clock's row now; the sign keeps the day's ring and "Sold out")
+	var text: String = tr("Sold out") if sold_out else ""
 	var fraction: float = 1.0 - float(MarketRules.market_left(game)) / MarketRules.MARKET_SECONDS
 	hud.set_market_preview([])
 	hud.set_market(true, text, sold_out, false, fraction)
@@ -5770,7 +5785,7 @@ func _staff_row(d: StaffData) -> Control:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
-	var info: Button = UiStyle.night_button(tr("Info"), 9)  # (polish-02 #30)
+	var info: Button = UiStyle.night_button(tr("Details"), 9)  # (polish-02 #30; polish-03 #23: Details)
 	info.pressed.connect(func() -> void: open_helper_info(who))
 	row.add_child(info)
 	var go: Button = UiStyle.night_button(tr("Let go"), 9)
@@ -5818,8 +5833,11 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	w.row(head)
 	var facts := HBoxContainer.new()
 	facts.add_theme_constant_override(&"separation", 18)
+	# polish-03 #23 (the owner: "Details: role, speed, price, contract time, work done in the last 24 min")
+	facts.add_child(Icons.amount("person", tr(String(STAFF_TABS[int(d.role)][1])), 24.0))
+	facts.add_child(Icons.amount("star", tr("Speed ×%.2f") % MarketRules.staff_speed(game, who), 24.0))
 	facts.add_child(Icons.amount("clock", tr("Contract: %s left") % _time(MarketRules.contract_left(game)), 24.0))
-	facts.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 24.0))
+	facts.add_child(Icons.amount("coin", Money.t(tr("Hired for %d銭 · %d a day")) % [d.hire_cost, d.wage], 24.0))
 	w.row(facts)
 	w.note(tr("Paid day by day at midnight; the contract renews by itself until you let them go."))
 	var log: Array = MarketRules.work_log(game, who)
@@ -8581,6 +8599,7 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	var preview: PackedScene = null  # (polish-02 #42: a decoration or building turns in a small 3D view)
 	if item != null:
 		title = tr(item.display_name)
+		lines.append_array(_item_story(item))  # (polish-03 #34: what it is, how it is used, where it comes from)
 		var mult: int = MarketRules.special(game, id)
 		lines.append(["coin", tr("Sells for") + ("  (" + tr("special ×%d") % mult + ")" if mult > 1 else ""),
 			Money.t("%d銭") % MarketRules.sell_price(game, item)])
@@ -8611,8 +8630,14 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	elif farm_item != null:
 		title = tr(farm_item.display_name)
 		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % farm_item.price])
-		lines.append(["star", tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.") if farm_item.effect == FarmItemData.Effect.TRAP
-			else tr("Takes away half of a growing crop's time left."), ""])
+		if farm_item.effect == FarmItemData.Effect.TOOL:  # (polish-03 #15, #34: what it does and how long it lasts)
+			lines.append(["star", tr(farm_item.description), ""])
+			lines.append(["clock", tr("Uses before it wears out"), str(farm_item.uses)])
+			lines.append(["storehouse", tr("Uses you have left"), str(MarketRules.tool_uses(game, String(farm_item.id)))])
+			lines.append(["shop", tr("Sold at"), tr("Tama's farm store")])
+		else:
+			lines.append(["star", tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.") if farm_item.effect == FarmItemData.Effect.TRAP
+				else tr("Takes away half of a growing crop's time left."), ""])
 	elif piece != null:  # (polish-02 #41/#42: a market piece from the build catalogue)
 		title = tr(piece.display_name)
 		icon = String(builder._art_id(piece)) if builder != null else "build"
@@ -8634,8 +8659,10 @@ func open_info(id: String, check_only: bool = false) -> bool:
 		var model_path: String = String(decor.get("model", ""))
 		preview = load(model_path) as PackedScene if ResourceLoader.exists(model_path) else null
 		lines.append(["coin", tr("Buy for"), Money.t("%d銭") % int(decor.get("cost", 0))])
+		lines.append(["star", tr("A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."), ""])
 		if int(decor.get("atmosphere", 0)) > 0:
 			lines.append(["lantern", tr("Atmosphere"), "+%d" % int(decor.atmosphere)])
+		lines.append(["storehouse", tr("You have"), "×%d" % int(game.decor_owned.get(String(decor.get("model", "")), 0))])
 		lines.append(["land", tr("Stands on"), tr("Grass and paths on the farm")])
 		lines.append(["star", tr("Opens at"), tr("Level %d") % int(decor.get("unlock", 1))])
 	var card := InfoCard.new()
@@ -8645,6 +8672,46 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	card.preview = preview
 	add_child(card)
 	return true
+
+
+## Polish-03 #34 (the owner: "details modals say everything: what the item does and how it's used, times and yields,
+## where it's sold or used"): the story of a good, before its prices: what it is, where it comes from (a crop's plot, a
+## tree, an animal, the forest and its tool, the sea or a river), how long, how many, and where it sells.
+func _item_story(item: ItemData) -> Array:
+	var out: Array = []
+	var id := String(item.id)
+	match item.kind:
+		ItemData.Kind.CROP:
+			out.append(["seed_bag", tr("A crop: plant its seeds on a tilled plot, harvest it with the sickle."), ""])
+		ItemData.Kind.FRUIT:
+			for t: Variant in game.tree_types.values():
+				var tree: TreeData = t
+				if tree.fruit == item.id:
+					out.append(["sapling", tr("Grows on the %s") % tr(tree.display_name), ""])
+					out.append(["clock", tr("First fruit, then again every"), "%s · %s" % [_time_words(tree.first_seconds), _time_words(tree.regrow_seconds)]])
+					out.append(["sickle", tr("Fruit per picking"), "×%d" % tree.fruit_count])
+		ItemData.Kind.PRODUCT:
+			out.append(["build", tr("Made in a workshop or cooked at a stall."), ""])
+		ItemData.Kind.FISH:
+			out.append(["fish", tr("Caught by your fishermen, raised in the fish pond or brought by the fishing boats."), ""])
+		ItemData.Kind.MATERIAL:
+			out.append(["wood", tr("A material: for building, upgrades and crafting."), ""])
+	for pen: Variant in MarketRules.ANIMALS:  # (an animal's product)
+		var spec: Dictionary = MarketRules.ANIMALS[pen]
+		if String(spec.product) == id:
+			var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
+			out.append(["egg", tr("Given by the animals of the %s") % tr(String(FARM_NAMES.get(String(pen), String(pen)))), ""])
+			out.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
+	for f: ForestFindData in MarketRules.forest_finds():  # (found in the forest, with its tool)
+		if f.item == item.id:
+			var tool: FarmItemData = game.farm_item_types.get(f.tool) as FarmItemData
+			out.append(["forest" if Icons.best("forest") != null else "sapling", tr("In the forest: %s, with the %s") % [tr(f.display_name),
+				tr(tool.display_name) if tool != null else String(f.tool)], ""])
+			out.append(["clock", tr("Comes back after"), _time_words(f.respawn_seconds)])
+			break
+	if not String(item.store).is_empty():
+		out.append(["shop", tr("Sold at the market among"), tr(String(FAMILY_NAMES.get(String(item.store), String(item.store))))])
+	return out
 
 
 ## Polish-02 #42: the surfaces a piece stands on or holds, in words.

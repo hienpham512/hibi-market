@@ -231,11 +231,17 @@ msgstr "Una vaca"
 msgid "A cozy farm and spirit market"
 msgstr "Una granja acogedora y un mercado de espíritus"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "Un cultivo: siembra en una parcela arada y cosecha con la hoz."
+
 msgid "A customer"
 msgstr "Un cliente"
 
 msgid "A customer's card"
 msgstr "La ficha de un cliente"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "Una decoración: colócala con Construir. Véndela a mitad de precio o guárdala."
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Un puesto de abanicos y cometas en el pueblo: más clientes llevan abanico."
@@ -290,6 +296,9 @@ msgstr "Me llegó una carta de una alumna, cuarenta años después. ¡Imagínate
 
 msgid "A market fair: more customers come"
 msgstr "Feria del mercado: vienen más clientes"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "Un material: para construir, mejorar y fabricar."
 
 msgid "A mythic visitor"
 msgstr "Un visitante mítico"
@@ -386,6 +395,9 @@ msgstr "Añadir al carrito"
 
 msgid "After Akko has visited 5 times"
 msgstr "Después de cinco visitas de Akko"
+
+msgid "After a meal of %s, every"
+msgstr "Tras comer %s, cada"
 
 msgid "After building or upgrading something"
 msgstr "Después de construir o mejorar algo"
@@ -852,6 +864,9 @@ msgstr "Gatos"
 msgid "Caught"
 msgstr "Pescado"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "Lo pescan tus pescadores, se cría en el estanque o lo traen los barcos."
+
 msgid "Change"
 msgstr "Cambiar"
 
@@ -1058,6 +1073,9 @@ msgstr "Colecciones"
 
 msgid "Collector"
 msgstr "Coleccionista"
+
+msgid "Comes back after"
+msgstr "Vuelve tras"
 
 msgid "Coming soon"
 msgstr "Próximamente"
@@ -1593,6 +1611,9 @@ msgstr "Terminar ya"
 msgid "Firefly"
 msgstr "Luciérnaga"
 
+msgid "First fruit, then again every"
+msgstr "Primer fruto, luego cada"
+
 msgid "First goods on a shelf"
 msgstr "Primeros productos en el estante"
 
@@ -1716,6 +1737,9 @@ msgstr "Vista frontal"
 msgid "Front views"
 msgstr "Vistas frontales"
 
+msgid "Fruit per picking"
+msgstr "Frutos por cosecha"
+
 msgid "Full"
 msgstr "Lleno"
 
@@ -1775,6 +1799,9 @@ msgstr "Chica que pone nombre a cada gallina."
 
 msgid "Give"
 msgstr "Dar"
+
+msgid "Given by the animals of the %s"
+msgstr "Lo dan los animales de: %s"
 
 msgid "Go to the farm"
 msgstr "Ir a la granja"
@@ -1898,6 +1925,9 @@ msgstr "Crece en"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Crece en %s; cada parcela da %d para vender o cocinar."
+
+msgid "Grows on the %s"
+msgstr "Crece en: %s"
 
 msgid "Guard post"
 msgstr "Puesto de guardia"
@@ -2064,6 +2094,9 @@ msgstr "Contratar a %s"
 msgid "Hire staff"
 msgstr "Contratar personal"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "Contratación %d銭 · %d al día"
+
 msgid "Hiring"
 msgstr "Contrataciones"
 
@@ -2157,6 +2190,9 @@ msgstr "En %s"
 msgid "In season"
 msgstr "De temporada"
 
+msgid "In the forest: %s, with the %s"
+msgstr "En el bosque: %s, con: %s"
+
 msgid "In the last 24 minutes"
 msgstr "En los últimos 24 minutos"
 
@@ -2180,9 +2216,6 @@ msgstr "Ingresos"
 
 msgid "Indigo banner"
 msgstr "Estandarte índigo"
-
-msgid "Info"
-msgstr "Info"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro de una habitación, lejos de las paredes"
@@ -2570,6 +2603,9 @@ msgstr "Nv. %d"
 
 msgid "Made at %s from"
 msgstr "Se hace en %s con"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "Se hace en un taller o se cocina en un puesto."
 
 msgid "Make"
 msgstr "Hacer"
@@ -3876,9 +3912,6 @@ msgstr "Las tiendas necesitan clientes, y los clientes, casas."
 msgid "Shovel"
 msgstr "Pala"
 
-msgid "Show or hide the goals"
-msgstr "Mostrar u ocultar los objetivos"
-
 msgid "Show the interface (H)"
 msgstr "Mostrar la interfaz (H)"
 
@@ -3951,8 +3984,14 @@ msgstr "Vendido"
 msgid "Sold %d %s: +%d銭"
 msgstr "%d %s vendidos: +%d銭"
 
+msgid "Sold at"
+msgstr "Se vende en"
+
 msgid "Sold at the farm store"
 msgstr "Vendido en la tienda"
+
+msgid "Sold at the market among"
+msgstr "Se vende en el mercado entre"
 
 msgid "Sold here %d · %s"
 msgstr "Vendido aquí %d · %s"
@@ -4013,6 +4052,9 @@ msgstr "Especial: %s se vende al doble"
 
 msgid "Speed tip"
 msgstr "Propina por rapidez"
+
+msgid "Speed ×%.2f"
+msgstr "Velocidad ×%.2f"
 
 msgid "Spending"
 msgstr "Gastos"
@@ -4808,6 +4850,12 @@ msgstr "Usagi baja las noches de luna llena a comprar arroz para su mochi. Dice 
 
 msgid "Used to make"
 msgstr "Sirve para hacer"
+
+msgid "Uses before it wears out"
+msgstr "Usos antes de gastarse"
+
+msgid "Uses you have left"
+msgstr "Usos que te quedan"
 
 msgid "Vegetable stall"
 msgstr "Puesto de verduras"

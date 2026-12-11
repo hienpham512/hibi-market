@@ -231,11 +231,17 @@ msgstr "소 한 마리"
 msgid "A cozy farm and spirit market"
 msgstr "아늑한 농장과 요괴 시장"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "작물: 갈아 둔 밭에 씨앗을 심고 낫으로 수확해요."
+
 msgid "A customer"
 msgstr "손님"
 
 msgid "A customer's card"
 msgstr "손님 카드"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "장식: 건설로 배치해요. 반값에 되팔거나 창고에 넣을 수 있어요."
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "마을에 부채·연 가게가 있으면 부채를 든 손님이 늘어요."
@@ -290,6 +296,9 @@ msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼
 
 msgid "A market fair: more customers come"
 msgstr "장터 축제: 손님이 늘어요"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "재료: 건설, 업그레이드, 제작에 써요."
 
 msgid "A mythic visitor"
 msgstr "신화급 손님"
@@ -386,6 +395,9 @@ msgstr "장바구니에 담기"
 
 msgid "After Akko has visited 5 times"
 msgstr "앗코가 5번 온 뒤"
+
+msgid "After a meal of %s, every"
+msgstr "%s을(를) 먹은 뒤, 매번"
 
 msgid "After building or upgrading something"
 msgstr "무언가를 짓거나 업그레이드한 뒤"
@@ -852,6 +864,9 @@ msgstr "고양이"
 msgid "Caught"
 msgstr "잡음"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "어부가 낚거나, 양어장에서 키우거나, 어선이 가져와요."
+
 msgid "Change"
 msgstr "바꾸기"
 
@@ -1058,6 +1073,9 @@ msgstr "컬렉션"
 
 msgid "Collector"
 msgstr "수집가"
+
+msgid "Comes back after"
+msgstr "다시 생기기까지"
 
 msgid "Coming soon"
 msgstr "준비 중"
@@ -1593,6 +1611,9 @@ msgstr "지금 끝내기"
 msgid "Firefly"
 msgstr "반딧불이"
 
+msgid "First fruit, then again every"
+msgstr "첫 열매, 그 뒤로 매번"
+
 msgid "First goods on a shelf"
 msgstr "첫 진열"
 
@@ -1716,6 +1737,9 @@ msgstr "정면 보기"
 msgid "Front views"
 msgstr "가게 정면"
 
+msgid "Fruit per picking"
+msgstr "한 번에 따는 열매"
+
 msgid "Full"
 msgstr "가득 참"
 
@@ -1775,6 +1799,9 @@ msgstr "닭마다 이름을 붙여 주는 소녀."
 
 msgid "Give"
 msgstr "주기"
+
+msgid "Given by the animals of the %s"
+msgstr "%s의 동물이 줘요"
 
 msgid "Go to the farm"
 msgstr "밭으로 가기"
@@ -1898,6 +1925,9 @@ msgstr "자라는 시간"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%s 만에 자라요. 한 칸에서 %d개를 얻어 팔거나 요리할 수 있어요."
+
+msgid "Grows on the %s"
+msgstr "%s에 열려요"
 
 msgid "Guard post"
 msgstr "번소"
@@ -2064,6 +2094,9 @@ msgstr "%s 고용"
 msgid "Hire staff"
 msgstr "직원 고용"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "고용 %d銭 · 하루 %d"
+
 msgid "Hiring"
 msgstr "고용"
 
@@ -2157,6 +2190,9 @@ msgstr "%s에"
 msgid "In season"
 msgstr "제철"
 
+msgid "In the forest: %s, with the %s"
+msgstr "숲에서: %s, %s 사용"
+
 msgid "In the last 24 minutes"
 msgstr "최근 24분"
 
@@ -2180,9 +2216,6 @@ msgstr "수입"
 
 msgid "Indigo banner"
 msgstr "남색 깃발"
-
-msgid "Info"
-msgstr "정보"
 
 msgid "Inside one room, clear of the walls"
 msgstr "한 방 안에, 벽에서 떨어지게"
@@ -2570,6 +2603,9 @@ msgstr "Lv %d"
 
 msgid "Made at %s from"
 msgstr "%s에서 만드는 재료"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "공방에서 만들거나 노점에서 요리해요."
 
 msgid "Make"
 msgstr "만들기"
@@ -3876,9 +3912,6 @@ msgstr "가게엔 손님이 필요하고, 손님에겐 집이 필요하죠."
 msgid "Shovel"
 msgstr "삽"
 
-msgid "Show or hide the goals"
-msgstr "목표 보이기/숨기기"
-
 msgid "Show the interface (H)"
 msgstr "인터페이스 보이기 (H)"
 
@@ -3951,8 +3984,14 @@ msgstr "판매함"
 msgid "Sold %d %s: +%d銭"
 msgstr "%d개 %s 판매: +%d銭"
 
+msgid "Sold at"
+msgstr "판매처"
+
 msgid "Sold at the farm store"
 msgstr "농장 가게 판매"
+
+msgid "Sold at the market among"
+msgstr "시장에서의 분류"
 
 msgid "Sold here %d · %s"
 msgstr "여기서 %d개 · %s"
@@ -4013,6 +4052,9 @@ msgstr "오늘의 특선: %s 두 배 가격"
 
 msgid "Speed tip"
 msgstr "빠른 배달 팁"
+
+msgid "Speed ×%.2f"
+msgstr "속도 ×%.2f"
 
 msgid "Spending"
 msgstr "지출"
@@ -4808,6 +4850,12 @@ msgstr "우사기는 보름달 밤마다 떡을 만들 쌀을 사러 내려와�
 
 msgid "Used to make"
 msgstr "재료로 쓰이는 곳"
+
+msgid "Uses before it wears out"
+msgstr "닳기 전까지 사용 횟수"
+
+msgid "Uses you have left"
+msgstr "남은 사용 횟수"
 
 msgid "Vegetable stall"
 msgstr "채소 노점"

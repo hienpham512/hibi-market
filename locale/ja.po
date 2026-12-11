@@ -231,11 +231,17 @@ msgstr "ウシ"
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "作物：耕した畑に種をまき、鎌で収穫します。"
+
 msgid "A customer"
 msgstr "お客さん"
 
 msgid "A customer's card"
 msgstr "お客さんのカード"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "飾り：建築で置きます。半額で売るか、倉庫にしまえます。"
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "町に扇と凧の店があれば、扇を持つお客さんが増えます。"
@@ -290,6 +296,9 @@ msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる
 
 msgid "A market fair: more customers come"
 msgstr "市の縁日：お客さんが増えます"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "素材：建物・改良・工作に使います。"
 
 msgid "A mythic visitor"
 msgstr "神話級のお客"
@@ -386,6 +395,9 @@ msgstr "カートに入れる"
 
 msgid "After Akko has visited 5 times"
 msgstr "アッコが5回来たあと"
+
+msgid "After a meal of %s, every"
+msgstr "%sを食べた後、毎回"
 
 msgid "After building or upgrading something"
 msgstr "何かを建てたり強化したあと"
@@ -852,6 +864,9 @@ msgstr "猫"
 msgid "Caught"
 msgstr "釣った"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "漁師が釣るか、養魚池で育てるか、漁船が運んできます。"
+
 msgid "Change"
 msgstr "交換"
 
@@ -1058,6 +1073,9 @@ msgstr "コレクション"
 
 msgid "Collector"
 msgstr "収集家"
+
+msgid "Comes back after"
+msgstr "また採れるまで"
 
 msgid "Coming soon"
 msgstr "準備中"
@@ -1593,6 +1611,9 @@ msgstr "今すぐ終わらせる"
 msgid "Firefly"
 msgstr "蛍"
 
+msgid "First fruit, then again every"
+msgstr "最初の実、その後は毎回"
+
 msgid "First goods on a shelf"
 msgstr "初めての品出し"
 
@@ -1716,6 +1737,9 @@ msgstr "正面から"
 msgid "Front views"
 msgstr "お店の正面"
 
+msgid "Fruit per picking"
+msgstr "1回の収穫量"
+
 msgid "Full"
 msgstr "満員"
 
@@ -1775,6 +1799,9 @@ msgstr "鶏みんなに名前をつける女の子。"
 
 msgid "Give"
 msgstr "渡す"
+
+msgid "Given by the animals of the %s"
+msgstr "%sの動物から"
 
 msgid "Go to the farm"
 msgstr "畑へ行く"
@@ -1898,6 +1925,9 @@ msgstr "育つまで"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "%sで育ち、1区画から%d個とれて、売ったり料理したりできます。"
+
+msgid "Grows on the %s"
+msgstr "%sに実ります"
 
 msgid "Guard post"
 msgstr "番所"
@@ -2064,6 +2094,9 @@ msgstr "%sを雇う"
 msgid "Hire staff"
 msgstr "スタッフを雇う"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "雇用%d銭 · 1日%d"
+
 msgid "Hiring"
 msgstr "雇い入れ"
 
@@ -2157,6 +2190,9 @@ msgstr "%sに"
 msgid "In season"
 msgstr "旬"
 
+msgid "In the forest: %s, with the %s"
+msgstr "森で：%s（%sを使う）"
+
 msgid "In the last 24 minutes"
 msgstr "この24分間"
 
@@ -2180,9 +2216,6 @@ msgstr "収入"
 
 msgid "Indigo banner"
 msgstr "藍ののぼり"
-
-msgid "Info"
-msgstr "情報"
 
 msgid "Inside one room, clear of the walls"
 msgstr "ひとつの部屋の中、壁から離して"
@@ -2570,6 +2603,9 @@ msgstr "Lv %d"
 
 msgid "Made at %s from"
 msgstr "%sで作る材料"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "工房で作るか、屋台で調理します。"
 
 msgid "Make"
 msgstr "作る"
@@ -3876,9 +3912,6 @@ msgstr "店にはお客が要る。お客には家が要る。"
 msgid "Shovel"
 msgstr "スコップ"
 
-msgid "Show or hide the goals"
-msgstr "目標を表示/非表示"
-
 msgid "Show the interface (H)"
 msgstr "画面の表示を戻す（H）"
 
@@ -3951,8 +3984,14 @@ msgstr "売った"
 msgid "Sold %d %s: +%d銭"
 msgstr "%d個の%sを売りました：+%d銭"
 
+msgid "Sold at"
+msgstr "販売店"
+
 msgid "Sold at the farm store"
 msgstr "農園の店での売り上げ"
+
+msgid "Sold at the market among"
+msgstr "市場での分類"
 
 msgid "Sold here %d · %s"
 msgstr "ここで%d個 · %s"
@@ -4013,6 +4052,9 @@ msgstr "おすすめ：%sが2倍で売れます"
 
 msgid "Speed tip"
 msgstr "早さのチップ"
+
+msgid "Speed ×%.2f"
+msgstr "速さ ×%.2f"
 
 msgid "Spending"
 msgstr "支出"
@@ -4808,6 +4850,12 @@ msgstr "兎は満月の夜に、お餅用のお米を買いに降りてきます
 
 msgid "Used to make"
 msgstr "使い道"
+
+msgid "Uses before it wears out"
+msgstr "壊れるまでの回数"
+
+msgid "Uses you have left"
+msgstr "残り回数"
 
 msgid "Vegetable stall"
 msgstr "八百屋の屋台"

@@ -231,11 +231,17 @@ msgstr "Một con bò"
 msgid "A cozy farm and spirit market"
 msgstr "Nông trại ấm cúng và chợ yêu quái"
 
+msgid "A crop: plant its seeds on a tilled plot, harvest it with the sickle."
+msgstr "Cây trồng: gieo hạt trên ô đất đã cày, thu hoạch bằng liềm."
+
 msgid "A customer"
 msgstr "Một vị khách"
 
 msgid "A customer's card"
 msgstr "Thẻ khách hàng"
+
+msgid "A decoration: place it with Build. Sell it back for half, or put it back in the storehouse."
+msgstr "Đồ trang trí: đặt bằng Xây dựng. Bán lại nửa giá hoặc cất vào kho."
 
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Có quầy quạt và diều trong thị trấn thì nhiều khách mang quạt hơn."
@@ -290,6 +296,9 @@ msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởn
 
 msgid "A market fair: more customers come"
 msgstr "Hội chợ: nhiều khách hơn"
+
+msgid "A material: for building, upgrades and crafting."
+msgstr "Vật liệu: để xây, nâng cấp và chế tạo."
 
 msgid "A mythic visitor"
 msgstr "Vị khách thần thoại"
@@ -386,6 +395,9 @@ msgstr "Thêm vào giỏ"
 
 msgid "After Akko has visited 5 times"
 msgstr "Sau khi Akko ghé 5 lần"
+
+msgid "After a meal of %s, every"
+msgstr "Sau bữa %s, mỗi"
 
 msgid "After building or upgrading something"
 msgstr "Sau khi xây hoặc nâng cấp gì đó"
@@ -852,6 +864,9 @@ msgstr "Mèo"
 msgid "Caught"
 msgstr "Đã câu"
 
+msgid "Caught by your fishermen, raised in the fish pond or brought by the fishing boats."
+msgstr "Do ngư dân của bạn bắt, nuôi trong ao cá hoặc thuyền đánh cá mang tới."
+
 msgid "Change"
 msgstr "Đổi"
 
@@ -1058,6 +1073,9 @@ msgstr "Bộ sưu tập"
 
 msgid "Collector"
 msgstr "Nhà sưu tầm"
+
+msgid "Comes back after"
+msgstr "Quay lại sau"
 
 msgid "Coming soon"
 msgstr "Sắp có"
@@ -1593,6 +1611,9 @@ msgstr "Hoàn thành ngay"
 msgid "Firefly"
 msgstr "Đom đóm"
 
+msgid "First fruit, then again every"
+msgstr "Lứa quả đầu, rồi cứ mỗi"
+
 msgid "First goods on a shelf"
 msgstr "Lần đầu bày hàng lên kệ"
 
@@ -1716,6 +1737,9 @@ msgstr "Nhìn trực diện"
 msgid "Front views"
 msgstr "Mặt tiền quầy"
 
+msgid "Fruit per picking"
+msgstr "Quả mỗi lần hái"
+
 msgid "Full"
 msgstr "Đã đầy"
 
@@ -1775,6 +1799,9 @@ msgstr "Cô bé đặt tên cho từng con gà."
 
 msgid "Give"
 msgstr "Tặng"
+
+msgid "Given by the animals of the %s"
+msgstr "Do vật nuôi ở %s cho"
 
 msgid "Go to the farm"
 msgstr "Đến nông trại"
@@ -1898,6 +1925,9 @@ msgstr "Thời gian lớn"
 
 msgid "Grows in %s; each plot gives %d to sell or cook."
 msgstr "Lớn trong %s; mỗi ô cho %d để bán hoặc nấu."
+
+msgid "Grows on the %s"
+msgstr "Mọc trên %s"
 
 msgid "Guard post"
 msgstr "Trạm canh"
@@ -2064,6 +2094,9 @@ msgstr "Thuê %s"
 msgid "Hire staff"
 msgstr "Thuê nhân viên"
 
+msgid "Hired for %d銭 · %d a day"
+msgstr "Thuê %d銭 · %d mỗi ngày"
+
 msgid "Hiring"
 msgstr "Thuê người"
 
@@ -2157,6 +2190,9 @@ msgstr "Vào %s"
 msgid "In season"
 msgstr "Đang mùa"
 
+msgid "In the forest: %s, with the %s"
+msgstr "Trong rừng: %s, dùng %s"
+
 msgid "In the last 24 minutes"
 msgstr "Trong 24 phút qua"
 
@@ -2180,9 +2216,6 @@ msgstr "Thu"
 
 msgid "Indigo banner"
 msgstr "Cờ chàm"
-
-msgid "Info"
-msgstr "Thông tin"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Trong một phòng, không chạm tường"
@@ -2570,6 +2603,9 @@ msgstr "Cấp %d"
 
 msgid "Made at %s from"
 msgstr "Làm ở %s từ"
+
+msgid "Made in a workshop or cooked at a stall."
+msgstr "Làm ở xưởng hoặc nấu ở quầy hàng."
 
 msgid "Make"
 msgstr "Làm"
@@ -3876,9 +3912,6 @@ msgstr "Cửa hàng cần khách, còn khách cần nhà ở."
 msgid "Shovel"
 msgstr "Xẻng"
 
-msgid "Show or hide the goals"
-msgstr "Hiện hoặc ẩn mục tiêu"
-
 msgid "Show the interface (H)"
 msgstr "Hiện giao diện (H)"
 
@@ -3951,8 +3984,14 @@ msgstr "Đã bán"
 msgid "Sold %d %s: +%d銭"
 msgstr "Đã bán %d %s: +%d銭"
 
+msgid "Sold at"
+msgstr "Bán ở"
+
 msgid "Sold at the farm store"
 msgstr "Bán ở cửa hàng trang trại"
+
+msgid "Sold at the market among"
+msgstr "Bán ở chợ trong nhóm"
 
 msgid "Sold here %d · %s"
 msgstr "Bán ở đây %d · %s"
@@ -4013,6 +4052,9 @@ msgstr "Món đặc biệt: %s bán giá gấp đôi"
 
 msgid "Speed tip"
 msgstr "Tiền boa giao nhanh"
+
+msgid "Speed ×%.2f"
+msgstr "Tốc độ ×%.2f"
 
 msgid "Spending"
 msgstr "Chi"
@@ -4808,6 +4850,12 @@ msgstr "Thỏ ngọc xuống trần vào những đêm trăng tròn để mua g�
 
 msgid "Used to make"
 msgstr "Dùng để làm"
+
+msgid "Uses before it wears out"
+msgstr "Số lần dùng trước khi mòn"
+
+msgid "Uses you have left"
+msgstr "Số lần dùng còn lại"
 
 msgid "Vegetable stall"
 msgstr "Sạp rau"
