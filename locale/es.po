@@ -2934,6 +2934,9 @@ msgstr "Ciruelo"
 msgid "Pochi"
 msgstr "Pochi"
 
+msgid "Point at a piece first, then Sell for half."
+msgstr "Señala primero una pieza y luego Vender a mitad de precio."
+
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
@@ -3254,6 +3257,9 @@ msgstr "Vende 300 productos"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vende 5 productos a clientes"
+
+msgid "Sell for half"
+msgstr "Vender a mitad de precio"
 
 msgid "Sell?"
 msgstr "¿Vender?"

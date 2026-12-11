@@ -2934,6 +2934,9 @@ msgstr "Слива"
 msgid "Pochi"
 msgstr "Поти"
 
+msgid "Point at a piece first, then Sell for half."
+msgstr "Сначала наведите на предмет, затем «Продать за полцены»."
+
 msgid "Ponkichi"
 msgstr "Понкити"
 
@@ -3254,6 +3257,9 @@ msgstr "Продайте 300 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
+
+msgid "Sell for half"
+msgstr "Продать за полцены"
 
 msgid "Sell?"
 msgstr "Продать?"

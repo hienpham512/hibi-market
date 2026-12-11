@@ -146,3 +146,24 @@ func test_land_and_the_walk_network() -> void:
 	assert_eq(back.market_pieces.size(), game.market_pieces.size(), "the market is saved")
 	back.free()
 	game.free()
+
+
+func test_selling_a_piece_back_for_half() -> void:  # (polish-01 item 16)
+	_setup()
+	var grid: MarketGrid = rules.market_grid()
+	var at: Vector2i = _free_land(grid, 1, 1)
+	var r: BackendResult = _ask(&"place_piece", {"id": "decor_toro", "x": at.x, "z": at.y, "turn": 0})
+	assert_true(r.accepted, "a lantern placed")
+	var d: BuildPieceData = MarketGrid.piece_data(&"decor_toro")
+	var coins: int = game.coins
+	var uid: String = String(r.data.uid)
+	game.stock[uid] = {"daikon": 3}  # (as a stall's shelf would be)
+	var sold: BackendResult = _ask(&"sell_piece", {"uid": uid})
+	assert_true(sold.accepted and game.coins == coins + int(floor(d.cost * MarketRules.RESELL_SHARE)), "half its price back")
+	assert_eq(game.count(&"daikon"), 3, "its goods back in the storehouse")
+	assert_false(game.build_inventory.has("decor_toro"), "sold, not stored")
+	var spot: Vector2i = _free_land(rules.market_grid(), 2, 2)
+	var plan: BackendResult = _ask(&"place_piece", {"id": "tea_stall", "x": spot.x, "z": spot.y, "turn": 0, "blueprint": true})
+	coins = game.coins
+	assert_true(_ask(&"sell_piece", {"uid": plan.data.uid}).accepted and game.coins == coins, "a blueprint, never paid, gives nothing")
+	game.free()

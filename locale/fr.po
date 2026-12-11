@@ -2934,6 +2934,9 @@ msgstr "Prunier"
 msgid "Pochi"
 msgstr "Pochi"
 
+msgid "Point at a piece first, then Sell for half."
+msgstr "Pointez d'abord un élément, puis Vendre à moitié prix."
+
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
@@ -3254,6 +3257,9 @@ msgstr "Vendre 300 articles"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
+
+msgid "Sell for half"
+msgstr "Vendre à moitié prix"
 
 msgid "Sell?"
 msgstr "Vendre ?"

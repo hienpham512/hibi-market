@@ -1100,14 +1100,18 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm", &"buy_land", &"buy_paddy",
 	&"buy_plot", &"buy_farm_area", &"place_extra_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods",
 	&"fill_order", &"deliver_order", &"give_request", &"buy_fish", &"place_furniture", &"hire_staff", &"rent_land",
-	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare"]
+	&"buy_rented", &"open_water", &"clear_obstacle", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece"]
+## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
+const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 const REWARD_ACTIONS: Array[StringName] = [&"claim_goal", &"claim_daily", &"claim_book", &"fair_prize", &"return_lost"]
 
 
 func ask(action: StringName, payload: Dictionary) -> BackendResult:
 	if CONFIRM_ACTIONS.has(action) and not bool(payload.get("confirmed", false)) and not game.tutorial_active:
 		var pv: Dictionary = StateDiff.dry_run(game, action, payload)
-		if (pv.result as BackendResult).accepted and StateDiff.spends(pv.changes):
+		if not String(payload.get("show_piece", "")).is_empty():  # (what is sold, shown on the card)
+			(pv.changes as Array).append(["piece", String(payload.show_piece), -1])
+		if (pv.result as BackendResult).accepted and (StateDiff.spends(pv.changes) or ALWAYS_CONFIRM.has(action)):
 			if not await _confirm(action, pv):
 				return BackendResult.refuse("", &"cancelled")
 	var before: Dictionary = StateDiff.snapshot(game) if REWARD_ACTIONS.has(action) else {}

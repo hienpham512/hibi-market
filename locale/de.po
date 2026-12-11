@@ -2934,6 +2934,9 @@ msgstr "Pflaumenbaum"
 msgid "Pochi"
 msgstr "Pochi"
 
+msgid "Point at a piece first, then Sell for half."
+msgstr "Zeig zuerst auf ein Teil, dann Zum halben Preis verkaufen."
+
 msgid "Ponkichi"
 msgstr "Ponkichi"
 
@@ -3254,6 +3257,9 @@ msgstr "Verkaufe 300 Waren"
 
 msgid "Sell 5 goods to customers"
 msgstr "Verkaufe 5 Waren an Kunden"
+
+msgid "Sell for half"
+msgstr "Zum halben Preis verkaufen"
 
 msgid "Sell?"
 msgstr "Verkaufen?"

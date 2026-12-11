@@ -2934,6 +2934,9 @@ msgstr "梅树"
 msgid "Pochi"
 msgstr "波奇"
 
+msgid "Point at a piece first, then Sell for half."
+msgstr "先指向一个物件，再点“半价卖出”。"
+
 msgid "Ponkichi"
 msgstr "阿狸吉"
 
@@ -3254,6 +3257,9 @@ msgstr "卖出 300 件商品"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
+
+msgid "Sell for half"
+msgstr "半价卖出"
 
 msgid "Sell?"
 msgstr "要出售吗？"

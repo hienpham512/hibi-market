@@ -36,7 +36,7 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 const _WORDS_CATEGORIES: Array = ["Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
 const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
-const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
+const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Sell for half", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
 const _WORDS_TOOLS_3: Array = ["Pieces (Tab)", "Move: click a piece", "More tools", "Put it back (Esc)", "Close (Esc)", "Build", "Stored: %d",  # i18n
 	"Copy", "Paste", "Drag over the pieces to copy · Esc cancel", "Click to paste · Esc cancel", "Moving: free", "Blueprint: paid later",  # i18n
 	"Click to place · R turn · Right-click or Esc to put back", "Click a plot on the map to buy it", "Land", "Level %d"]  # i18n
@@ -135,6 +135,7 @@ func _build_ui() -> void:
 	for t: Array in [["build", "Pieces (Tab)", func() -> void: open_catalogue(), &"primary"],
 			["move", "Move: click a piece", func() -> void: _cancel(), &"default"],
 			["store_piece", "Store (Delete)", func() -> void: _store_hovered(), &"default"],
+			["coin", "Sell for half", func() -> void: _sell_hovered(), &"default"],
 			["undo", "Undo (Ctrl+Z)", func() -> void: undo(), &"default"],
 			["redo", "Redo (Ctrl+Y)", func() -> void: redo(), &"default"],
 			["menu", "More tools", func() -> void: _toggle_more(), &"default"],
@@ -851,6 +852,30 @@ func _store_hovered() -> void:
 	if r.accepted:
 		_undo.append({"do": "store", "id": String((p.data as BuildPieceData).id), "x": p.at.x, "z": p.at.y, "turn": int(p.turn), "bp": bool(p.bp)})
 		_redo.clear()
+		moving = ""
+		_clear_ghost()
+		_after_change()
+		if selected == null:
+			_fill_palette()
+
+
+## Polish-01 item 16: the piece under the mouse (or the one being moved) sold back for half its price, after a
+## confirmation; its goods go back to the storehouse. It can't be undone (the money is paid).
+func _sell_hovered() -> void:
+	var m: MarketBase = market()
+	var uid: String = moving
+	if uid.is_empty():
+		var point: Vector3 = m.ground_point(_mouse)
+		if point == Vector3.INF:
+			return
+		uid = m.world.uid_at(m.world.grid.cell_of(point))
+	if uid.is_empty():
+		hud.toast(tr("Point at a piece first, then Sell for half."))
+		return
+	var p: Dictionary = m.world.grid.pieces.get(uid, {})
+	var r: BackendResult = await play.ask(&"sell_piece", {"uid": uid, "show_piece": String((p.data as BuildPieceData).id) if not p.is_empty() else ""})
+	if r.accepted:
+		play._sound(&"coin")
 		moving = ""
 		_clear_ghost()
 		_after_change()

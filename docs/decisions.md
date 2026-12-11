@@ -3995,3 +3995,11 @@ shared theme, which was still the day look (built at boot, before the game turns
 - Tooltips: a night tag instead of the cream tag. LineEdit, TextEdit, SpinBox: night fields with a warm focus edge.
 - Labels and rich text default to the night cream.
 Kept on purpose: the Customer Book's cream paper cards (its own look), the title screen (before the game starts).
+
+## D283 — Polish-01 items 15–16: bigger shelves from the start; selling a stall back for half (11 Dec 2026)
+- **15:** a shop's shelf holds 5 goods of up to 15 each at level 1 (was 3 × 10), then 6 × 25, 8 × 35, 10 × 50 (was up
+  to 6 × 40); a restaurant's menu 4 × 12 up to 8 × 36 (was 2 × 8 up to 5 × 30). Upgrades cost 100·n^1.9 coins (was
+  60·n^1.8): level 2 for 100, 3 for 373, 4 for 806. First guesses (economy.md).
+- **16:** build mode's "Sell for half" (beside Store): the piece under the mouse sold back for 50% of its price
+  (`sell_piece`, `MarketRules.RESELL_SHARE`), always after a confirmation card showing the piece and the coins; a
+  stall's goods go back to the storehouse first; a blueprint, never paid, gives nothing. Test: half back, goods home.

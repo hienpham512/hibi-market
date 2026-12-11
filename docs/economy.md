@@ -86,3 +86,7 @@ customer's spend no longer changes the price (tips are apart: kokorozuke). Only 
 or the season wants the good (`Demand`), ×2 when it is the day's special, ×3 when both (`MarketRules.special`,
 `MarketRules.sell_price`). Stall setups, workshop recipes, plots and every details card show the price now and its
 special.
+
+## Shelves and upgrades (polish-01 item 15, D283)
+Shop shelves by level: 5×15, 6×25, 8×35, 10×50 (goods × each); restaurant menus 4×12, 5×18, 6×26, 8×36. A place's
+upgrade costs 100·n^1.9 coins. Selling a placed piece gives back half its price (D283).

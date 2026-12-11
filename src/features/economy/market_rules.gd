@@ -71,8 +71,10 @@ const MARKET_SECONDS: int = 1440
 const PRICE_BUY_CHANCE: Array[float] = [1.0, 0.92, 0.7]
 ## A place's room by level (game-flow 3.1, D111): [how many goods, how many of each] for stalls and stores, and
 ## [dishes, portions of each] for restaurants. Tunable.
-const SHELF_ROOM: Array = [[3, 10], [4, 20], [5, 30], [6, 40]]
-const MENU_ROOM: Array = [[2, 8], [3, 14], [4, 22], [5, 30]]
+## Polish-01 item 15 (the owner: "more sell slots by default; upgrades cost more to match"): [goods on the shelf, up
+## to how many each] by level. (Was [3, 10], [4, 20], [5, 30], [6, 40] and a menu of [2, 8]…[5, 30].)
+const SHELF_ROOM: Array = [[5, 15], [6, 25], [8, 35], [10, 50]]
+const MENU_ROOM: Array = [[4, 12], [5, 18], [6, 26], [8, 36]]
 ## The places where customers sit to eat (the town's building types).
 const RESTAURANTS: Array[String] = ["dango_cafe", "sushi", "tea_store"]
 ## A place's sales a minute when no sale has been seen yet today (the setup card's "lasts about"): a guess, tunable.
@@ -96,7 +98,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -1524,6 +1526,33 @@ func _store_piece(r: BackendRequest) -> BackendResult:
 		game.build_inventory[String(d.id)] = int(game.build_inventory.get(String(d.id), 0)) + 1
 	_sync_lots()
 	return _ok()
+
+
+## Polish-01 item 16 (the owner: "resell stalls for 50% of their price, with confirmation"): a placed piece sold back
+## for half its price (a blueprint, never paid, gives nothing and is just removed); a stall's goods go back to the
+## storehouse first. payload: {uid}
+const RESELL_SHARE: float = 0.5
+
+
+func _sell_piece(r: BackendRequest) -> BackendResult:
+	var p: Dictionary = _find_piece(String(r.payload.get("uid", "")))
+	if p.is_empty():
+		return _no(&"bad_request")
+	var d: BuildPieceData = MarketGrid.piece_data(StringName(p.id))
+	if d == null or d.fixed:
+		return _no(&"fixed")
+	var uid := String(p.uid)
+	for item: Variant in (game.stock.get(uid, {}) as Dictionary):
+		game.add_item(StringName(String(item)), int(game.stock[uid][item]))
+	game.stock.erase(uid)
+	game.market_pieces.erase(p)
+	var back: int = 0 if bool(p.get("bp", false)) else int(floor(d.cost * RESELL_SHARE))
+	game.coins += back
+	game.earn("resale", back)
+	_sync_lots()
+	var out := _ok()
+	out.data = {"coins": back}
+	return out
 
 
 ## A blueprint built: paid now (or from the inventory), and it must be valid now, path included.
