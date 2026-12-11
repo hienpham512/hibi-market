@@ -1,5 +1,25 @@
 # HANDOFF — start here
 
+**Start here — 11 Dec, daytime (the owner's fixes after the overnight list: D262–D271).** Same branch
+`feature/d247-overnight`; nothing pushed or merged. Next: `docs/requests/polish-01.md` (44 items, priority order at its
+end), started after these.
+- D262 farming by clicking the plot (no tool bar: bare soil → hoe, tilled → seeds, growing → details, ripe →
+  sickle), simple round-cornered plots, no field fence, unbought plots barely visible, brighter hover, sale boards
+  picked by their model, one soft footprint look (farm and market).
+- D263 unlimited storehouse (it was refusing harvests), nobody walks in the market's water (`tools/smoke/water_probe.gd`:
+  ~40 → 0), the river runs on under bridges.
+- D264 goals count homes/shops/residents made before them ("Build your first …").
+- D265 a ✕ on every pop-up; the orders window stays open after an action (D85's auto-close rule is gone).
+- D266 lost things in full art (8 new icons); people, animals, ships, boats, trees picked by their own body.
+- D267 first-time guide cards (24, data in `data/guides`). D268 workshops hold 5 jobs, waiting ones reorder (◀ ▶).
+- D269 stalls sell each customer in ~5 s (faster with level/sellers), a sale bar over busy places, take-off ✕.
+- D270 `tests/unit/test_economy_check.gd`, and 12 recipe prices it found losing money raised.
+- D271 the farmhouse as one open floor plan, seen all round (drag/Q/E), like Hibi Town's.
+- Tests 280 pass (the known `test_placeholders_within_budget` fails); smoke: no errors, median 12.8 ms (runs swing
+  13–26 ms while the owner's editor plays the game at the same time). ETC2 import is off (Windows only).
+- Pictures: `docs/screenshots/overnight/` farm_plots, bridge_a, level_card, bubble, guide, workshop, sale_bar,
+  farmhouse, farmhouse_back, lost_item.
+
 **Start here — morning of 11 Dec (the overnight list, D247–D261).** Branch `feature/d247-overnight` (from main).
 Nothing pushed or merged: waiting for the owner's yes. All 28 items of
 `docs/requests/2026-12-10-owner-overnight-list.md` have a working first version; details per item in
