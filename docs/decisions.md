@@ -3984,3 +3984,14 @@ thing never blocks itself, a footprint follows its move. Item 39 adds the allowe
   show what each good sells for beside its time and ingredients; a plot's seed choices show grow time, harvest and
   price; a growing crop shows its harvest and price with the time left. Stalls show price and special (17). Pop-ups
   over windows (details, confirmations) have a solid sheet so nothing behind shows through their words.
+
+## D282 — Polish-01 item 32: one button and dropdown look everywhere (11 Dec 2026)
+The cause: buttons made through `UiStyle.button` took the night look (D189), but any plain control fell back to the
+shared theme, which was still the day look (built at boot, before the game turns the night look on). What changed
+(`UiStyle.apply_night_theme`, called when Places turns `night` on):
+- Button, OptionButton (dropdowns), MenuButton, CheckBox, CheckButton: the night button (dark see-through, warm edge,
+  glowing hover, cream text in the title face) instead of the wood button.
+- PopupMenu (every dropdown's list): a night panel with a warm hover band, instead of the cream list.
+- Tooltips: a night tag instead of the cream tag. LineEdit, TextEdit, SpinBox: night fields with a warm focus edge.
+- Labels and rich text default to the night cream.
+Kept on purpose: the Customer Book's cream paper cards (its own look), the title screen (before the game starts).

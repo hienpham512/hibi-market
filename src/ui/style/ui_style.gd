@@ -380,6 +380,54 @@ static func recheck_hover(node: Node) -> void:
 		node.get_viewport().update_mouse_cursor_state.call_deferred()
 
 
+## Polish-01 item 32 (the owner: "many places still use the old button and dropdown design"): the shared theme in
+## the lantern-night look, set when the game turns `night` on (Places), so any plain Button, OptionButton, MenuButton,
+## CheckBox, its dropdown list, tooltip, text field and panel matches the game's own buttons (D189) without a style
+## of its own. Before this the theme kept the day look: wood buttons, cream dropdown lists and tooltips.
+static func apply_night_theme() -> void:
+	install_theme()
+	var theme: Theme = ThemeDB.get_default_theme()
+	var probe := Button.new()
+	_night_style(probe, &"default")
+	for type: StringName in [&"Button", &"OptionButton", &"MenuButton", &"CheckBox", &"CheckButton"]:
+		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"disabled", &"focus"]:
+			theme.set_stylebox(state, type, probe.get_theme_stylebox(state))
+		for colour: StringName in [&"font_color", &"font_pressed_color", &"font_hover_pressed_color", &"font_focus_color"]:
+			theme.set_color(colour, type, UiPanel.TEXT)
+		theme.set_color(&"font_hover_color", type, Color("ffe2b0"))
+		theme.set_color(&"font_disabled_color", type, Color(UiPanel.TEXT, 0.4))
+		theme.set_font(&"font", type, TITLE_FONT)
+	probe.free()
+	var popup: StyleBoxFlat = UiPanel.style(&"small", Vector4(10, 8, 10, 8))
+	popup.bg_color.a = 0.95
+	theme.set_stylebox(&"panel", &"PopupMenu", popup)
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color(UiPanel.GLOW, 0.22)
+	hover.border_color = Color(UiPanel.GLOW, 0.7)
+	hover.set_border_width_all(1)
+	hover.set_corner_radius_all(8)
+	theme.set_stylebox(&"hover", &"PopupMenu", hover)
+	for colour: StringName in [&"font_color", &"font_accelerator_color", &"font_separator_color"]:
+		theme.set_color(colour, &"PopupMenu", UiPanel.TEXT)
+	theme.set_color(&"font_hover_color", &"PopupMenu", Color("ffe2b0"))
+	theme.set_font(&"font", &"PopupMenu", BODY_FONT)
+	theme.set_stylebox(&"panel", &"TooltipPanel", UiPanel.style(&"tag", Vector4(10, 6, 10, 6)))
+	theme.set_color(&"font_color", &"TooltipLabel", UiPanel.TEXT)
+	var field: StyleBoxFlat = UiPanel.style(&"tag", Vector4(10, 6, 10, 6))
+	var field_focus := field.duplicate() as StyleBoxFlat
+	field_focus.border_color = Color(UiPanel.GLOW, 0.9)
+	for type: StringName in [&"LineEdit", &"TextEdit", &"SpinBox"]:
+		theme.set_stylebox(&"normal", type, field)
+		theme.set_stylebox(&"focus", type, field_focus)
+		theme.set_stylebox(&"read_only", type, field)
+		theme.set_color(&"font_color", type, UiPanel.TEXT)
+		theme.set_color(&"font_placeholder_color", type, Color(UiPanel.TEXT, 0.5))
+		theme.set_color(&"caret_color", type, UiPanel.TEXT)
+	for type: StringName in [&"Label", &"RichTextLabel", &"LinkButton"]:
+		theme.set_color(&"font_color", type, UiPanel.TEXT)
+	theme.set_color(&"default_color", &"RichTextLabel", UiPanel.TEXT)
+
+
 static func install_theme() -> void:
 	if _theme_installed:
 		return

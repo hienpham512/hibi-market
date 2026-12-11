@@ -5943,6 +5943,16 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"staff":
+			places.switch_to(&"market")
+			var sid: String = String(game.staff_types.keys()[0])
+			game.staff[sid] = {"job": "", "level": 1, "xp": 0}
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_staff()
+				await get_tree().create_timer(0.6).timeout
+				for ob: Node in get_tree().root.find_children("*", "OptionButton", true, false):
+					(ob as OptionButton).show_popup()
+					break)
 		"info":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farm_store")
