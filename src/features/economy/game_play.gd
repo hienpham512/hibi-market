@@ -1181,6 +1181,8 @@ func _reason(error: StringName) -> String:
 			return tr("Not enough money yet.")
 		&"not_enough_fox":
 			return tr("Not enough kokorozuke yet.")
+		&"no_cleaning_tool":
+			return tr("Clearing a tree takes the cleaning tool (the tool shop).")
 		&"missing_ingredients":
 			return tr("Missing ingredients in the storehouse.")
 		&"locked":
@@ -6014,6 +6016,13 @@ func overnight_shot(name: String) -> void:
 				print("SHOT paddy spot ", at, " ground ", fp.walk_height(at.x, at.y), " wet ", fp.crosses_water(at + Vector2(-1.3, -0.85), at + Vector2(1.3, 0.85)))
 			fp.camera.target_position = Vector3(8.0, 0, -5.0)
 			fp.camera.target_zoom = 0.15
+		"build_farm":
+			places.switch_to(&"farm")
+			game.guides_seen.append("build_farm")
+			game.decor_owned["res://assets/models/world/bench_wood_a.glb"] = 2
+			get_tree().create_timer(1.2).timeout.connect(func() -> void:
+				build.toggle()
+				build.open_place())
 		"sits_on":
 			places.switch_to(&"market")
 			game.coins = 5000

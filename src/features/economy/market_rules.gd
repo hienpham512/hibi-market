@@ -104,7 +104,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
+			&"fair_prize", &"earn_achievement", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"clear_obstacle", &"setup_stall", &"upgrade_factory", &"set_pond_fish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -521,6 +521,32 @@ func _use_decor(r: BackendRequest) -> BackendResult:
 		game.decor_owned.erase(model)
 	game.record(&"place_decor")
 	return _ok()
+
+
+## Polish-01 item 23 (the owner: "trees can be moved in build mode, but not go back to storage; removing one needs
+## the cleaning tool and gives back 50%"): a tree cleared with the cleaning tool (kept: a tool), half its shop price
+## back. payload: {model}
+const CLEAR_TREE_SHARE: float = 0.5
+
+
+func _remove_tree(r: BackendRequest) -> BackendResult:
+	var model := String(r.payload.get("model", ""))
+	if model.is_empty():
+		return _no(&"bad_request")
+	if int(game.farm_items.get("cleaning_tool", 0)) <= 0:
+		return _no(&"no_cleaning_tool")
+	var cost: int = 0
+	var cat := load("res://data/catalog/catalog.tres") as DecorCatalog
+	if cat != null:
+		for e: Dictionary in cat.entries:
+			if String(e.get("model", "")) == model:
+				cost = int(e.get("cost", 0))
+	var back: int = int(floor(cost * CLEAR_TREE_SHARE))
+	game.coins += back
+	game.earn("resale", back)
+	var out := _ok()
+	out.data = {"coins": back}
+	return out
 
 
 func _store_decor(r: BackendRequest) -> BackendResult:

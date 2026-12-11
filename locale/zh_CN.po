@@ -636,8 +636,8 @@ msgstr "建造住宅：每栋都能让新居民入住。"
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "随你喜欢在哪儿建房子吧。人们会回到湖边居住的。"
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "建造模式：点击物件来移动 · 按 G 结束"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "建造模式：点击物品移动，或“放置…”· “完成”保留全部，“取消”全部撤销"
 
 msgid "Build the %s"
 msgstr "建造%s"
@@ -731,6 +731,9 @@ msgstr "这里放不了"
 
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Cancel: undo this session"
+msgstr "取消：撤销这次的全部修改"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
@@ -840,6 +843,9 @@ msgstr "清除"
 msgid "Clear weather, river views"
 msgstr "晴天，河景"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "清除树木需要清理工具（工具店）。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 
@@ -870,8 +876,8 @@ msgstr "点击粘贴 · Esc 取消"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "点击放置；灯笼在夜里发光，会引来妖怪。"
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "点击放置 · R 旋转 · Delete 收起 · Esc 放回"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "点击放置 · R 旋转（Shift：1°）· Delete 收起 · Esc 放回"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "点击放置 · R 旋转 · 右键或 Esc 放回"
@@ -2370,6 +2376,9 @@ msgstr "月光"
 msgid "More"
 msgstr "更多"
 
+msgid "More decorations in Tama's farm store."
+msgstr "更多装饰在多摩的农场商店。"
+
 msgid "More tools"
 msgstr "更多工具"
 
@@ -2673,6 +2682,9 @@ msgstr "还不能建造（缺钱或缺路）。"
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "仓库里没有可放的东西：去商店买些装饰吧。"
+
 msgid "Nothing is finished yet"
 msgstr "还没有完成的"
 
@@ -2798,6 +2810,9 @@ msgstr "打开灯笼分类，选一个。"
 
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
+
+msgid "Open the shop"
+msgstr "打开商店"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "打开商店分类，选那家店。"
@@ -2925,6 +2940,9 @@ msgstr "松树"
 msgid "Pipe"
 msgstr "烟斗"
 
+msgid "Place"
+msgstr "放置"
+
 msgid "Place %d decorations"
 msgstr "放置 %d 件装饰"
 
@@ -2936,6 +2954,9 @@ msgstr "放置 3 盏灯笼"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "放置它们：提升小镇氛围。"
+
+msgid "Place..."
+msgstr "放置…"
 
 msgid "Plank"
 msgstr "木板"
@@ -4143,8 +4164,14 @@ msgstr "要交换吗？"
 msgid "Travellers' days (ferry)"
 msgstr "旅人之日（渡船）"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "树已清除：退回 %d銭"
+
 msgid "Trees"
 msgstr "树木"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "树木不能收起。用清理工具（工具店）清除可退回半价。"
 
 msgid "Tsukimi udon"
 msgstr "月见乌冬面"
@@ -4412,6 +4439,9 @@ msgstr "义决定了自己想成为什么：像你一样的商人。他请求哪
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "义说自己只是个普通男孩，可他那双\"普通\"的草鞋是丝绸做的。"
+
+msgid "You have"
+msgstr "已拥有"
 
 msgid "You have %d"
 msgstr "已有 %d"

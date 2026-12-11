@@ -636,8 +636,8 @@ msgstr "Costruisci case: ognuna dà spazio a nuovi abitanti."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Costruisci case dove vuoi. La gente tornerà a vivere vicino al lago."
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "Modalità costruzione: clicca su qualcosa per spostarlo · G per finire"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "Modalità costruzione: clicca su qualcosa per spostarlo, o Posiziona… · Fatto tiene tutto, Annulla annulla tutto"
 
 msgid "Build the %s"
 msgstr "Costruisci: %s"
@@ -731,6 +731,9 @@ msgstr "Non può stare qui"
 
 msgid "Cancel"
 msgstr "Annulla"
+
+msgid "Cancel: undo this session"
+msgstr "Annulla: annulla questa sessione"
 
 msgid "Captain Funaki"
 msgstr "Capitano Funaki"
@@ -840,6 +843,9 @@ msgstr "Sgombra"
 msgid "Clear weather, river views"
 msgstr "Bel tempo, vista sul fiume"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "Per togliere un albero serve l'attrezzo per pulire (il negozio di attrezzi)."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Clicca un prodotto per venderne uno al prezzo base. Gli ordini pagano di più."
 
@@ -870,8 +876,8 @@ msgstr "Clicca per incollare · Esc annulla"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Clicca per posarla; le lanterne brillano di notte e attirano gli spiriti."
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "Clicca per posare · R per ruotare · Canc per riporre · Esc per annullare"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "Clicca per posizionare · R per ruotare (Maiusc: 1°) · Canc per riporre · Esc per rimettere"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Clicca per posare · R ruota · clic destro o Esc per rimettere"
@@ -2370,6 +2376,9 @@ msgstr "Al chiaro di luna"
 msgid "More"
 msgstr "Altro"
 
+msgid "More decorations in Tama's farm store."
+msgstr "Altre decorazioni nel negozio di Tama."
+
 msgid "More tools"
 msgstr "Altri strumenti"
 
@@ -2673,6 +2682,9 @@ msgstr "Non si può ancora costruire nulla (mancano soldi o un sentiero)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Niente per questo posto nel magazzino: coltiva o prepara qualcosa alla fattoria."
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "Niente da posizionare in magazzino: compra decorazioni nel negozio."
+
 msgid "Nothing is finished yet"
 msgstr "Non c'è ancora niente di pronto"
 
@@ -2798,6 +2810,9 @@ msgstr "Apri la scheda lanterne e scegline una."
 
 msgid "Open the market once to see your places here."
 msgstr "Apri il mercato una volta per vedere qui i tuoi negozi."
+
+msgid "Open the shop"
+msgstr "Apri il negozio"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "Apri la scheda negozi e scegli il negozio."
@@ -2925,6 +2940,9 @@ msgstr "Pino"
 msgid "Pipe"
 msgstr "Pipa"
 
+msgid "Place"
+msgstr "Posiziona"
+
 msgid "Place %d decorations"
 msgstr "Posare %d decorazioni"
 
@@ -2936,6 +2954,9 @@ msgstr "Posa 3 lanterne"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Posale: alzano l'atmosfera della città."
+
+msgid "Place..."
+msgstr "Posiziona…"
 
 msgid "Plank"
 msgstr "Asse"
@@ -4143,8 +4164,14 @@ msgstr "Scambiare?"
 msgid "Travellers' days (ferry)"
 msgstr "Giorni dei viaggiatori (traghetto)"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "Albero tolto: %d銭 restituiti"
+
 msgid "Trees"
 msgstr "Alberi"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "Gli alberi non si ripongono. Togline uno con l'attrezzo per pulire (negozio di attrezzi) e riavrai metà del prezzo."
 
 msgid "Tsukimi udon"
 msgstr "Udon tsukimi"
@@ -4412,6 +4439,9 @@ msgstr "Yoshi ha deciso cosa vuole fare: il mercante, come te. Chiede di aiutare
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi dice di essere solo un ragazzo qualunque, ma i suoi sandali qualunque sono di seta."
+
+msgid "You have"
+msgstr "Hai"
 
 msgid "You have %d"
 msgstr "Ne hai %d"

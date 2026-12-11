@@ -636,8 +636,8 @@ msgstr "家を建てましょう：家ごとに新しい住人が住めます。
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "好きな場所に家を建てなさい。人々がまた湖のほとりに住みに戻ってくる。"
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "建築モード：動かす物をクリック · Gで終了"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "建築モード：物をクリックして動かすか「置く…」・「完了」で確定、「やめる」で全部元に戻す"
 
 msgid "Build the %s"
 msgstr "%sを建てる"
@@ -731,6 +731,9 @@ msgstr "ここには置けません"
 
 msgid "Cancel"
 msgstr "やめる"
+
+msgid "Cancel: undo this session"
+msgstr "やめる：今回の変更を全部元に戻す"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
@@ -840,6 +843,9 @@ msgstr "片付ける"
 msgid "Clear weather, river views"
 msgstr "晴れの日、川の景色"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "木を片付けるには掃除道具が必要です（道具屋）。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
 
@@ -870,8 +876,8 @@ msgstr "クリックで貼り付け・Escでやめる"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "クリックで置きます。提灯は夜に灯り、妖怪を呼びます。"
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "クリックで置く · Rで回転 · Deleteでしまう · Escで戻す"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "クリックで置く・Rで回す（Shift：1°）・Deleteでしまう・Escで戻す"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
@@ -2370,6 +2376,9 @@ msgstr "月明かり"
 msgid "More"
 msgstr "その他"
 
+msgid "More decorations in Tama's farm store."
+msgstr "もっと飾りはタマの農園の店で。"
+
 msgid "More tools"
 msgstr "その他の道具"
 
@@ -2673,6 +2682,9 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "倉に置ける物がありません。お店で飾りを買いましょう。"
+
 msgid "Nothing is finished yet"
 msgstr "まだできあがっていません"
 
@@ -2798,6 +2810,9 @@ msgstr "提灯のタブを開いて、ひとつ選びます。"
 
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
+
+msgid "Open the shop"
+msgstr "お店を開く"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "店のタブを開いて、その店を選びます。"
@@ -2925,6 +2940,9 @@ msgstr "松の木"
 msgid "Pipe"
 msgstr "キセル"
 
+msgid "Place"
+msgstr "置く"
+
 msgid "Place %d decorations"
 msgstr "飾りを%d個置く"
 
@@ -2936,6 +2954,9 @@ msgstr "提灯を3つ置く"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "置きましょう：町の雰囲気が上がります。"
+
+msgid "Place..."
+msgstr "置く…"
 
 msgid "Plank"
 msgstr "板"
@@ -4143,8 +4164,14 @@ msgstr "交換しますか？"
 msgid "Travellers' days (ferry)"
 msgstr "旅人の日（渡し舟）"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "木を片付けました：%d銭戻ります"
+
 msgid "Trees"
 msgstr "木"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "木はしまえません。掃除道具（道具屋）で片付けると半額が戻ります。"
 
 msgid "Tsukimi udon"
 msgstr "月見うどん"
@@ -4412,6 +4439,9 @@ msgstr "義は将来の夢を決めました。あなたのような商人にな
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "義はただの普通の男の子だと言いますが、その普通の草履は絹でできています。"
+
+msgid "You have"
+msgstr "持っている物"
 
 msgid "You have %d"
 msgstr "持っている数: %d"

@@ -4078,3 +4078,17 @@ the plot square but remove the line inside" (D262). Both kept: the plot's soil t
 (a smooth subdivided top with a gentle cloud-noise relief: deeper on tilled soil, finer on the dry crust), no
 furrows, lines or grid (`tools/blender/lookdev_models.py` `field_plot_small`). Picture: `farm_plots`. If the owner
 wants visible furrows after all, they are one setting in that function.
+
+## D291 — Polish-01 items 23–25: the farm's build mode as Hibi Town's (11 Dec 2026)
+Read from Hibi Town's `BuildModePanel` (Place in the bottom-left corner opening the decorations in the bag and the
+shop; Cancel and Done in the bottom-right; edits counted only on Save/Done; × takes a piece back):
+- **25:** while building (G or Build), a bar: **Place...** (bottom left, a window of what the player owns, "You have",
+  each with its count, and a Shop tab to Tama's decorations) and **Cancel** / **Done** (bottom right); the dock steps
+  aside. Everything in the session is pending: a new piece set down is only used up from the storehouse on Done, a
+  moved piece or building can be put back, a stored piece only returns to the storehouse on Done. Cancel (or Esc with
+  nothing in hand) undoes the whole session in reverse; Done (or G) keeps it. In hand: Esc puts it back where it was.
+- **24:** decorations go back to storage (Delete, pending until Done) and turn all the way round (R: 15°, Shift+R: 1°,
+  D252).
+- **23:** trees can be moved but not stored; with the cleaning tool (item 28's tool shop) Delete clears one, paid back
+  half its shop price on Done (`remove_tree`, the tool kept). Without it: "Trees can't be stored…".
+- Tests: clearing a tree needs the tool, gives half back, keeps the tool. Picture: `build_farm`.

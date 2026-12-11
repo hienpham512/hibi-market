@@ -636,8 +636,8 @@ msgstr "집을 지으세요: 집마다 새 주민이 살 수 있어요."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "원하는 곳에 집을 지으세요. 사람들이 다시 호숫가에 살러 돌아올 거예요."
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "건설 모드: 옮길 것을 클릭 · G로 종료"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "건설 모드: 물건을 눌러 옮기거나 놓기… · 완료는 모두 유지, 취소는 모두 되돌려요"
 
 msgid "Build the %s"
 msgstr "%s 짓기"
@@ -731,6 +731,9 @@ msgstr "여기에는 놓을 수 없어요"
 
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Cancel: undo this session"
+msgstr "취소: 이번에 바꾼 것을 모두 되돌리기"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
@@ -840,6 +843,9 @@ msgstr "치우기"
 msgid "Clear weather, river views"
 msgstr "맑은 날, 강 풍경"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "나무를 치우려면 청소 도구가 필요해요(도구점)."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "물건을 클릭하면 기본가로 하나 팔아요. 주문이 더 비싸게 팔려요."
 
@@ -870,8 +876,8 @@ msgstr "클릭해서 붙여넣기 · Esc 취소"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "클릭해서 놓아요. 등불은 밤에 빛나고 요괴를 불러와요."
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "클릭해서 놓기 · R 회전 · Delete 보관 · Esc 되돌리기"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "클릭해서 놓기 · R로 돌리기(Shift: 1°) · Delete로 보관 · Esc로 되돌리기"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "클릭해서 놓기 · R 회전 · 우클릭이나 Esc로 되돌리기"
@@ -2370,6 +2376,9 @@ msgstr "달빛"
 msgid "More"
 msgstr "더 보기"
 
+msgid "More decorations in Tama's farm store."
+msgstr "더 많은 장식은 타마의 농장 가게에."
+
 msgid "More tools"
 msgstr "도구 더 보기"
 
@@ -2673,6 +2682,9 @@ msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "창고에 놓을 것이 없어요. 가게에서 장식을 사세요."
+
 msgid "Nothing is finished yet"
 msgstr "아직 완성된 게 없어요"
 
@@ -2798,6 +2810,9 @@ msgstr "등불 탭을 열고 하나 골라요."
 
 msgid "Open the market once to see your places here."
 msgstr "시장을 한 번 열면 여기에 보여요."
+
+msgid "Open the shop"
+msgstr "가게 열기"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "가게 탭을 열고 그 가게를 골라요."
@@ -2925,6 +2940,9 @@ msgstr "소나무"
 msgid "Pipe"
 msgstr "곰방대"
 
+msgid "Place"
+msgstr "놓기"
+
 msgid "Place %d decorations"
 msgstr "장식 %d개 놓기"
 
@@ -2936,6 +2954,9 @@ msgstr "등불 3개 놓기"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "놓아 보세요: 마을 분위기가 올라가요."
+
+msgid "Place..."
+msgstr "놓기…"
 
 msgid "Plank"
 msgstr "판자"
@@ -4143,8 +4164,14 @@ msgstr "교환할까요?"
 msgid "Travellers' days (ferry)"
 msgstr "여행자의 날 (나룻배)"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "나무를 치웠어요: %d銭 돌려받음"
+
 msgid "Trees"
 msgstr "나무"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "나무는 보관할 수 없어요. 청소 도구(도구점)로 치우면 반값을 돌려받아요."
 
 msgid "Tsukimi udon"
 msgstr "쓰키미 우동"
@@ -4412,6 +4439,9 @@ msgstr "요시는 되고 싶은 걸 정했어요. 당신 같은 상인이요. �
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "요시는 그냥 평범한 소년이라고 하지만, 그 평범한 짚신은 비단으로 만들어졌어요."
+
+msgid "You have"
+msgstr "가진 것"
 
 msgid "You have %d"
 msgstr "보유: %d"

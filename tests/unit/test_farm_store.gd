@@ -184,3 +184,21 @@ func test_queue_places_take_drops() -> void:  # (polish-01 item 36: drag a waiti
 	assert_eq(got, [[0, 2]], "moved from 0 to 2")
 	for n: Node in [a, b, working]:
 		n.free()
+
+
+func test_clearing_a_tree_needs_the_tool() -> void:  # (polish-01 item 23)
+	_setup()
+	var cat := load("res://data/catalog/catalog.tres") as DecorCatalog
+	var tree: Dictionary = {}
+	for e: Dictionary in cat.entries:
+		if int(e.get("piece_kind", 0)) == PlacePiece.Kind.TREE and int(e.get("cost", 0)) > 0:
+			tree = e
+			break
+	assert_false(tree.is_empty(), "a tree in the shop")
+	assert_eq(_ask(&"remove_tree", {"model": String(tree.model)}).error, &"no_cleaning_tool", "the cleaning tool first")
+	game.farm_items["cleaning_tool"] = 1
+	var coins: int = game.coins
+	var r: BackendResult = _ask(&"remove_tree", {"model": String(tree.model)})
+	assert_true(r.accepted and game.coins == coins + int(floor(int(tree.cost) * MarketRules.CLEAR_TREE_SHARE)), "half its price back")
+	assert_eq(int(game.farm_items.cleaning_tool), 1, "the tool is kept")
+	_teardown()

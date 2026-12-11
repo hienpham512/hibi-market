@@ -636,8 +636,8 @@ msgstr "Стройте дома: в каждом есть место для но
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Стройте дома где хотите. Люди вернутся жить у озера."
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "Режим строительства: нажмите на предмет, чтобы передвинуть · G — готово"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "Режим стройки: нажмите на предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет всё, «Отмена» всё отменяет"
 
 msgid "Build the %s"
 msgstr "Построить: %s"
@@ -731,6 +731,9 @@ msgstr "Сюда нельзя"
 
 msgid "Cancel"
 msgstr "Отмена"
+
+msgid "Cancel: undo this session"
+msgstr "Отмена: отменить всё за этот раз"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
@@ -840,6 +843,9 @@ msgstr "Расчистить"
 msgid "Clear weather, river views"
 msgstr "Ясная погода, вид на реку"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "Чтобы убрать дерево, нужен инструмент для расчистки (лавка инструментов)."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 
@@ -870,8 +876,8 @@ msgstr "Нажмите, чтобы вставить · Esc — отмена"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Щёлкните, чтобы поставить; фонари светят ночью и привлекают духов."
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "Нажмите, чтобы поставить · R — повернуть · Delete — убрать · Esc — вернуть"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "Щелчок — поставить · R — повернуть (Shift: 1°) · Delete — убрать · Esc — вернуть"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
@@ -2370,6 +2376,9 @@ msgstr "Лунный"
 msgid "More"
 msgstr "Ещё"
 
+msgid "More decorations in Tama's farm store."
+msgstr "Больше украшений в лавке Тамы."
+
 msgid "More tools"
 msgstr "Ещё инструменты"
 
@@ -2673,6 +2682,9 @@ msgstr "Пока ничего не построить (не хватает де�
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товара для этого места: вырастите или сделайте на ферме."
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "На складе нечего ставить: купите украшения в лавке."
+
 msgid "Nothing is finished yet"
 msgstr "Пока ничего не готово"
 
@@ -2798,6 +2810,9 @@ msgstr "Откройте вкладку фонарей и выберите од�
 
 msgid "Open the market once to see your places here."
 msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
+
+msgid "Open the shop"
+msgstr "Открыть лавку"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "Откройте вкладку лавок и выберите нужную."
@@ -2925,6 +2940,9 @@ msgstr "Сосна"
 msgid "Pipe"
 msgstr "Трубка"
 
+msgid "Place"
+msgstr "Поставить"
+
 msgid "Place %d decorations"
 msgstr "Поставить украшений: %d"
 
@@ -2936,6 +2954,9 @@ msgstr "Поставьте 3 фонаря"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Ставьте их: они поднимают атмосферу города."
+
+msgid "Place..."
+msgstr "Поставить…"
 
 msgid "Plank"
 msgstr "Доска"
@@ -4143,8 +4164,14 @@ msgstr "Обменять?"
 msgid "Travellers' days (ferry)"
 msgstr "Дни путников (паром)"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "Дерево убрано: возвращено %d銭"
+
 msgid "Trees"
 msgstr "Деревья"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "Деревья нельзя убрать на склад. Расчистите инструментом (лавка инструментов) и получите половину цены."
 
 msgid "Tsukimi udon"
 msgstr "Цукими-удон"
@@ -4412,6 +4439,9 @@ msgstr "Ёси решил, кем хочет стать: торговцем, к�
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Ёси говорит, что он обычный мальчик, но его обычные сандалии сшиты из шёлка."
+
+msgid "You have"
+msgstr "У вас есть"
 
 msgid "You have %d"
 msgstr "У вас %d"

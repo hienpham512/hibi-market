@@ -636,8 +636,8 @@ msgstr "Xây nhà: mỗi căn có chỗ cho cư dân mới."
 msgid "Build houses wherever you like. People will come back to live by the lake."
 msgstr "Hãy xây nhà ở bất cứ đâu bạn thích. Mọi người sẽ trở lại sống bên hồ."
 
-msgid "Build mode: click something to move it · G to finish"
-msgstr "Chế độ xây dựng: bấm vào vật để di chuyển · G để xong"
+msgid "Build mode: click something to move it, or Place... · Done keeps it all, Cancel undoes it"
+msgstr "Chế độ xây: bấm vào món để dời, hoặc Đặt… · Xong để giữ, Hủy để hoàn tác tất cả"
 
 msgid "Build the %s"
 msgstr "Xây %s"
@@ -731,6 +731,9 @@ msgstr "Không đặt ở đây được"
 
 msgid "Cancel"
 msgstr "Hủy"
+
+msgid "Cancel: undo this session"
+msgstr "Hủy: hoàn tác lần chỉnh này"
 
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
@@ -840,6 +843,9 @@ msgstr "Dọn đi"
 msgid "Clear weather, river views"
 msgstr "Trời quang, cảnh sông"
 
+msgid "Clearing a tree takes the cleaning tool (the tool shop)."
+msgstr "Muốn dọn cây cần dụng cụ dọn dẹp (tiệm dụng cụ)."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
 
@@ -870,8 +876,8 @@ msgstr "Bấm để dán · Esc hủy"
 msgid "Click to place it; lanterns glow at night and bring spirits."
 msgstr "Bấm để đặt; đèn lồng sáng về đêm và gọi yêu quái tới."
 
-msgid "Click to place · R to turn · Delete to store · Esc to put back"
-msgstr "Bấm để đặt · R xoay · Delete cất đi · Esc trả lại"
+msgid "Click to place · R to turn (Shift: 1°) · Delete to store · Esc to put back"
+msgstr "Bấm để đặt · R để xoay (Shift: 1°) · Delete để cất · Esc để trả lại"
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Bấm để đặt · R xoay · chuột phải hoặc Esc để cất lại"
@@ -2370,6 +2376,9 @@ msgstr "Dưới ánh trăng"
 msgid "More"
 msgstr "Thêm"
 
+msgid "More decorations in Tama's farm store."
+msgstr "Thêm đồ trang trí ở cửa hàng của Tama."
+
 msgid "More tools"
 msgstr "Thêm công cụ"
 
@@ -2673,6 +2682,9 @@ msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông trại."
 
+msgid "Nothing in the storehouse to place: buy decorations in the shop."
+msgstr "Trong kho không có gì để đặt: hãy mua đồ trang trí ở cửa hàng."
+
 msgid "Nothing is finished yet"
 msgstr "Chưa có gì xong"
 
@@ -2798,6 +2810,9 @@ msgstr "Mở thẻ đèn lồng và chọn một cái."
 
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
+
+msgid "Open the shop"
+msgstr "Mở cửa hàng"
 
 msgid "Open the shops tab and pick the shop."
 msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
@@ -2925,6 +2940,9 @@ msgstr "Cây thông"
 msgid "Pipe"
 msgstr "Tẩu thuốc"
 
+msgid "Place"
+msgstr "Đặt"
+
 msgid "Place %d decorations"
 msgstr "Đặt %d đồ trang trí"
 
@@ -2936,6 +2954,9 @@ msgstr "Đặt 3 chiếc đèn lồng"
 
 msgid "Place them: they raise the town's atmosphere."
 msgstr "Đặt chúng: tăng bầu không khí của thị trấn."
+
+msgid "Place..."
+msgstr "Đặt…"
 
 msgid "Plank"
 msgstr "Ván gỗ"
@@ -4143,8 +4164,14 @@ msgstr "Trao đổi chứ?"
 msgid "Travellers' days (ferry)"
 msgstr "Ngày của lữ khách (đò ngang)"
 
+msgid "Tree cleared: %d銭 back"
+msgstr "Đã dọn cây: nhận lại %d銭"
+
 msgid "Trees"
 msgstr "Cây"
+
+msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
+msgstr "Không cất cây được. Dọn bằng dụng cụ dọn dẹp (tiệm dụng cụ) để nhận lại nửa giá."
 
 msgid "Tsukimi udon"
 msgstr "Udon tsukimi"
@@ -4412,6 +4439,9 @@ msgstr "Yoshi đã quyết định mình muốn làm gì: một người buôn, 
 
 msgid "Yoshi says he is just an ordinary boy, but his ordinary sandals are made of silk."
 msgstr "Yoshi bảo mình chỉ là cậu bé bình thường, nhưng đôi dép bình thường của cậu lại làm bằng lụa."
+
+msgid "You have"
+msgstr "Bạn có"
 
 msgid "You have %d"
 msgstr "Bạn có %d"
