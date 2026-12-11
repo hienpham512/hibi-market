@@ -88,9 +88,10 @@ func show_note(note: Dictionary) -> void:
 func _fill(i: int, note: Dictionary, left: float = STAYS) -> void:
 	_held[i] = note
 	_left[i] = left
-	_icons[i].texture = Icons.line_texture(String(note.icon))
-	if _icons[i].texture == null:
-		_icons[i].texture = Icons.best(String(note.icon))
+	var pic: TextureRect = GamePlay.note_picture(String(note.icon), String(note.type)) as TextureRect  # (polish-02 #22)
+	_icons[i].texture = pic.texture
+	_icons[i].material = null  # (a filled picture or a face: no line-icon glow)
+	pic.free()
 	_texts[i].text = String(note.text)
 	_cards[i].visible = true
 	_cards[i].modulate.a = 1.0

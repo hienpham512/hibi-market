@@ -21,3 +21,14 @@ func test_every_item_icon_has_its_name() -> void:
 	assert_true(coin.find_child("ItemName", true, false) == null, "a currency: picture only (polish-01 #41)")
 	coin.free()
 	g.free()
+
+
+func test_notes_show_filled_pictures_and_faces() -> void:  # (polish-02 #22)
+	var about: TextureRect = GamePlay.note_picture("portrait:c01_hana", "resident") as TextureRect
+	assert_eq(String(about.name), "Portrait", "about a person: their face")
+	assert_true(about.texture != null, "the face loads")
+	about.free()
+	for type: String in Notifications.TYPES:
+		var pic: TextureRect = GamePlay.note_picture("", type) as TextureRect
+		assert_true(pic.texture != null and not Icons.is_line(String(GamePlay.NOTE_PICTURES.get(type, ""))), "%s: a filled picture" % type)
+		pic.free()

@@ -3922,7 +3922,7 @@ func _check_expired() -> void:
 	if not r.accepted:
 		return
 	for who: Variant in r.data.gone:
-		notify("order_expiring", tr("%s's order ran out: they left sad.") % _who_name(String(who)), open_orders)
+		notify("order_expiring", tr("%s's order ran out: they left sad.") % _who_name(String(who)), open_orders, "", "portrait:" + String(who))
 		var c := _character(String(who))
 		if c != null:
 			c.play_action(&"cry")
@@ -5743,19 +5743,21 @@ func _kokorozuke_tip(p: PlaceBase, c: Node3D, profile: CustomerProfile, n: int) 
 	if is_instance_valid(c):
 		p.float_pop(c.position + Vector3(0, 2.1, 0), "kokorozuke", "+%d" % n, Color(1.0, 0.85, 0.4))
 	var who: String = tr(profile.character.display_name) if profile != null and profile.character != null else tr("A customer")
-	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, Money.t(tr("%d心付 today")))
+	notify("tip", Money.t(tr("%s left you %d心付")) % [who, n], null, Money.t(tr("%d心付 today")),
+		("portrait:" + String(profile.character.id)) if profile != null and profile.character != null else "")  # (#22: their face)
 
 
 ## A Rare (or rarer) customer has come to the market (D251): told, and a tap flies the camera to them.
 func rare_arrived(profile: CustomerProfile, c: Node3D) -> void:
 	var tier_name: String = tr(profile.tier.display_name)
 	notify("rare_customer", tr("%s has come to the market") % tr(profile.character.display_name) + (" (%s)" % tier_name if not tier_name.is_empty() else ""),
-		func() -> void: _look_at(c), "", "tier_%s" % String(RarityTier.Tier.keys()[int(profile.tier.tier)]).to_lower())
+		func() -> void: _look_at(c), "", "portrait:" + String(profile.character.id))  # (polish-02 #22: their face)
 
 
 ## Someone has moved into a home (D251, D255): a notification and their welcome card.
 func moved_in(pick: CustomerProfile) -> void:
-	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)))
+	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)), "",
+		"portrait:" + String(pick.character.id))
 	open_resident_card(String(pick.id))
 
 
@@ -5796,7 +5798,8 @@ func _notify_tick() -> void:
 		var id: String = str(order.get("id", ""))
 		if left > 0 and left <= 60 and not _warned_orders.has(id) and not order.has("staff"):
 			_warned_orders[id] = true
-			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders)
+			notify("order_expiring", tr("%s's order runs out in a minute") % _who_name(String(order.get("who", ""))), open_orders, "",
+				"portrait:" + String(order.get("who", "")))
 	# polish-01 item 9: a stall that sold out while the market is open (told once until it is restocked)
 	var market := places.places.get(&"market") as MarketBase if places != null else null
 	if market != null and market.layout != null and game.market_open_at > 0:
@@ -5857,6 +5860,32 @@ func _notifications_tab(w: CatalogWindow) -> void:
 		w.row(_note_row(n))
 
 
+## Polish-02 #22: a note's picture: the person's face when it is about someone ("portrait:<id>"), else its kind's
+## filled picture in the new art (never a line icon).
+const NOTE_PICTURES: Dictionary = {"tip": "kokorozuke", "rare_customer": "star", "order_expiring": "clock", "ship": "orders",
+	"out_of_stock": "shop", "rare_find": "seed_bag", "lost_item": "lost_pouch", "achievement": "star", "resident": "home",
+	"story": "goals"}
+
+
+static func note_picture(icon: String, type: String, size: float = 44.0) -> Control:
+	var pic := TextureRect.new()
+	pic.custom_minimum_size = Vector2(size, size)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if icon.begins_with("portrait:"):
+		var face := "res://assets/textures/portraits/%s.png" % icon.trim_prefix("portrait:")
+		if ResourceLoader.exists(face):
+			pic.texture = load(face) as Texture2D
+			pic.name = "Portrait"
+			return pic
+	var art: Texture2D = Icons.get_icon(icon)  # (a full-art picture of its own: a tier badge, an item…)
+	if art == null:
+		art = Icons.get_icon(String(NOTE_PICTURES.get(type, "goals")))
+	pic.texture = art
+	return pic
+
+
 func _note_row(note: Dictionary) -> Control:
 	var b := Button.new()
 	b.flat = true
@@ -5873,15 +5902,7 @@ func _note_row(note: Dictionary) -> Control:
 	dot.custom_minimum_size = Vector2(14, 0)
 	dot.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	row.add_child(dot)
-	var pic := TextureRect.new()
-	pic.texture = Icons.best(String(note.icon))
-	pic.custom_minimum_size = Vector2(40, 40)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if Icons.is_line(String(note.icon)):
-		pic.material = Icons.glow_material(&"default")
-	row.add_child(pic)
+	row.add_child(note_picture(String(note.icon), String(note.type)))
 	var words: Label = _plain(String(note.text), 11, UiPanel.TEXT if unread else Color(UiPanel.TEXT, 0.6))
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -5920,8 +5941,8 @@ func overnight_shot(name: String) -> void:
 	match name:
 		"notifications":
 			places.switch_to(&"market")
-			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, Money.t(tr("%d心付 today")))
-			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "tier_legendary")
+			notify("tip", Money.t(tr("%s left you %d心付")) % [tr("Hana"), 2], null, Money.t(tr("%d心付 today")), "portrait:c01_hana")
+			notify("rare_customer", tr("%s has come to the market") % tr("Lady Byakko"), null, "", "portrait:y01_kitsune_lady")
 			notify("out_of_stock", tr("%s is out of stock") % tr("Sweets stall"), null)
 			hud.set_unread(notes.unread())
 			game.guides_seen.append("notifications")
@@ -6881,7 +6902,7 @@ func _read_story(who: String) -> void:
 func _check_new_chapter(who: String) -> void:
 	var open_n: int = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
 	if open_n > int(game.story_chapters.get(who, 0)):
-		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_npc_card(who), "", "scroll")
+		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_npc_card(who), "", "portrait:" + who)
 
 
 ## The new resident's welcome card (D255): their portrait, name and first chapter.
@@ -6979,7 +7000,7 @@ func _services_tick() -> void:
 			if r.accepted:
 				var e: Dictionary = r.data.entry
 				notify("lost_item", tr("%s dropped something: a %s. It glows where it fell.") % [_who_name(who), tr(String(TownServices.BELONGINGS[item])).to_lower()],
-					func() -> void: _look_at(_lost_nodes.get(String(e.id))))
+					func() -> void: _look_at(_lost_nodes.get(String(e.id))), "", "portrait:" + String(who))
 
 
 ## The lost belongings lying in the market, each a softly glowing bundle that bobs (a line icon: nothing heavy).

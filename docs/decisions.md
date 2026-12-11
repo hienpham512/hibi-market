@@ -4337,3 +4337,10 @@ The town overview (polish-01 #44) opens on a new **Overview** tab: the town (sta
 citizens / room, atmosphere), today (customers served, walked away, earned, spent, profit), the last days' income as
 small bars (the last 7 kept days), the farm (plots, crops growing, ready, harvested today) and the bar to the next level.
 The Citizens, Progress, Market and Farm tabs stay for the details. Picture `town`.
+
+## D317 — Polish-02 #22: notifications show filled pictures and the person's face (11 Dec 2026)
+Every note's picture (the list and the cards under the bell) is now a filled picture in the new art, never a line
+icon: the note's own full-art picture, else its kind's (`GamePlay.NOTE_PICTURES`: kokorozuke, star, clock, orders,
+shop, seed bag, lost pouch, home, goals). A note about a person carries "portrait:<id>" and shows their portrait:
+rare customers, new residents, tips, orders running out or ran out, lost belongings, new story chapters.
+Test: a person's note gets their face; every kind has a filled picture. Picture `notifications`.
