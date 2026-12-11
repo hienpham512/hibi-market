@@ -167,28 +167,63 @@ func test_clearing_a_tree_needs_the_tool() -> void:  # (polish-01 item 23)
 	_teardown()
 
 
-func test_forest_finds_and_the_net() -> void:  # (polish-01 items 26–28)
+func _forest_spot(group: String) -> String:
+	var layout := load(ForestBase.LAYOUT) as PlaceLayout
+	for i: int in layout.pieces.size():
+		if layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.group_of(layout.pieces[i]) == group:
+			return "gather:forest:%d" % i
+	return ""
+
+
+func test_forest_finds_need_their_tools() -> void:  # (polish-02 #31: no collect points)
 	_setup()
-	assert_eq(_ask(&"gather", {"spot": "gather:forest:3", "material": "kabutomushi"}).error, &"needs_net", "beetles need the net")
-	assert_eq(_ask(&"gather", {"spot": "gather:3", "material": "yomogi"}).error, &"bad_request", "herbs only in the forest")
-	var herbs: BackendResult = _ask(&"gather", {"spot": "gather:forest:4", "material": "yomogi"})
-	assert_true(herbs.accepted and int(herbs.data.count) == 2, "a bunch of herbs")
-	assert_eq(_ask(&"gather", {"spot": "gather:forest:4", "material": "yomogi"}).error, &"not_ready", "it grows back first")
-	game.coins = 1000
+	var tree: String = _forest_spot("critter")
+	var rock: String = _forest_spot("stone")
+	assert_eq(_ask(&"gather", {"spot": tree}).error, &"needs_net", "animals need the net")
+	assert_eq(_ask(&"gather", {"spot": rock}).error, &"needs_cleaning_tool", "rocks need the clearing tool")
+	game.coins = 5000
 	assert_true(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).accepted, "the net bought")
 	assert_eq(_ask(&"buy_farm_item", {"item": "net", "count": 1, "confirmed": true}).error, &"already_owned", "a tool once")
-	var beetle: BackendResult = _ask(&"gather", {"spot": "gather:forest:5", "material": "kabutomushi"})
-	assert_true(beetle.accepted and int(beetle.data.count) == 1, "a beetle with the net")
-	assert_eq(int(game.farm_items.net), 1, "the net is kept")
+	assert_true(_ask(&"buy_farm_item", {"item": "cleaning_tool", "count": 1, "confirmed": true}).accepted, "the clearing tool")
+	var find: ForestFindData = MarketRules.forest_find(game, tree)
+	var caught: BackendResult = _ask(&"gather", {"spot": tree})
+	assert_true(caught.accepted and String(caught.data.find) == String(find.id), "what stood there, caught: " + String(find.id))
+	assert_eq(game.count(find.item), 1, "into the storehouse")
+	assert_eq(_ask(&"gather", {"spot": tree}).error, &"not_ready", "it comes back later")
+	clock.time += find.respawn_seconds + 1
+	assert_true(_ask(&"gather", {"spot": tree}).accepted, "back on its own UTC time")
+	var r: BackendResult = _ask(&"gather", {"spot": rock})
+	assert_true(r.accepted and int(r.data.count) >= 1, "the rock cleared")
 	_teardown()
 
 
-func test_forest_layout_spots() -> void:  # (every spot gives something the rules accept)
+func test_forest_finds_follow_rarity() -> void:  # (polish-02 #31: rarer finds less often)
+	_setup()
+	var tree: String = _forest_spot("critter")
+	var seen: Dictionary = {}
+	for k: int in 400:
+		game.gathered[tree] = 1_800_000_000 + k * 997
+		var f: ForestFindData = MarketRules.forest_find(game, tree)
+		seen[f.tier] = int(seen.get(f.tier, 0)) + 1
+	assert_true(int(seen.get(RarityTier.Tier.COMMON, 0)) > int(seen.get(RarityTier.Tier.RARE, 0)), "common more than rare")
+	assert_true(int(seen.get(RarityTier.Tier.RARE, 0)) > int(seen.get(RarityTier.Tier.LEGENDARY, 0)), "rare more than legendary")
+	_teardown()
+
+
+func test_forest_layout_spots() -> void:  # (every spot holds a find of its group; bigger, with every group)
 	var layout := load(ForestBase.LAYOUT) as PlaceLayout
-	var kinds: Dictionary = {}
-	for piece: PlacePiece in layout.pieces:
-		if piece.kind == PlacePiece.Kind.GATHER:
-			var m: String = GamePlay.gather_material(piece)
-			assert_true(MarketRules.GATHER_MATERIALS.has(m) or MarketRules.FOREST_FINDS.has(m), "a known find: " + m)
-			kinds[m] = true
-	assert_eq(kinds.size(), 6, "wood, stone, bamboo, herbs, mushrooms and beetles")
+	var groups: Dictionary = {}
+	for i: int in layout.pieces.size():
+		if layout.pieces[i].kind == PlacePiece.Kind.GATHER:
+			groups[MarketRules.forest_group(i)] = int(groups.get(MarketRules.forest_group(i), 0)) + 1
+	assert_eq(groups.size(), 5, "wood, stone, bamboo, plants and animals")
+	var n: int = 0
+	for g: Variant in groups:
+		n += int(groups[g])
+	assert_true(n >= 50, "many more spots (%d)" % n)
+	var tiers: Dictionary = {}
+	for f: ForestFindData in MarketRules.forest_finds():
+		assert_true(f.item != &"" and (load("res://data/items/%s.tres" % f.item) != null), "a real good: " + String(f.item))
+		tiers[f.tier] = true
+	assert_eq(tiers.size(), 6, "finds of every rarity, Common to Legendary")
+

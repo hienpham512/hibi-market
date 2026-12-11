@@ -4514,3 +4514,23 @@ in the market's own world, drawn once when the office opens and freed at once, k
 over it in its state's colour (yours green, rented amber, for rent gold, not yet grey) and a tag with its name and its
 price and daily rent (or the level it opens at); a click picks a plot; beside the map its size, price, deeds, Rent by
 the day and Buy (D257's rules unchanged). Replaces the side panel's painted map (kept as LandMap's fallback).
+
+## D333 — Polish-02 #31: the forest reworked: tools, rarity, a bigger wood, real insects (11 Dec 2026)
+- No collect points: everything in the forest is taken with a tool from Tama's store: the clearing tool for fallen
+  branches, logs, rocks, bamboo and plants; the net for the animals on the old trees. Without it the rules refuse
+  (`needs_cleaning_tool`, `needs_net`) and say where to buy it.
+- Finds are data (`ForestFindData`, data/forest/finds, tools/data/forest_finds.py): 13 finds in 5 groups (wood, stone,
+  bamboo, plants, animals), each with its tool, what it gives, its rarity tier (rarity.md, Common .. Legendary) and
+  how long its spot takes to grow back (10 min Common .. 4 h Legendary). What stands at a spot is drawn by the rules
+  from its group by rarity.md's shares, seeded by the spot and when it was last taken (UTC), so the view, the rules and
+  a helper agree; the spot's group comes from the forest layout, never the client. Gathered goods go to the
+  storehouse; a Rare-or-better find is announced. New goods: moss, bell cricket, stag beetle, firefly, jewel beetle,
+  emperor butterfly (priced by rarity).
+- The forest is twice as wide (120 × 92 m), with 62 spots (was 20); the animals and anything past Common show their
+  picture over the spot. Helpers with the gathering job use the player's tools.
+- The owner, 11 Dec ("redraw all the bugs realistic like the crops and trees"): every insect (the rhinoceros beetle and
+  the five new ones) rebuilt from smooth lofted parts (head, shield, wing cases, segments), tapered jointed legs with
+  spines, tarsi and claws, beaded or clubbed antennae, horns and toothed jaws, a pitted glossy chitin with its highlight
+  and painted bands, veined wings with spots (tools/blender/item_icons_real.py: `_tube`, `_segment`, `_leg2`,
+  `_antenna2`, `_wing2`, the "chitin" pattern). Tests: tools needed, the UTC respawn, rarity shares, the layout's
+  groups and size. Pictures `forest`, `forest_finds`.

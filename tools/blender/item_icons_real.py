@@ -156,6 +156,20 @@ def _pattern(c, pl, kw, nrm):
     if kind == "wrinkle":  # (dried plums, pickles: deep creases)
         nn = abs(_n(pl, float(kw.get("f", 120.0)), seed))
         return c * (0.72 + 0.28 * min(1.0, nn * 3.0))
+    if kind == "chitin":  # (an insect's shell: fine pits, a gloss along its top, colour drifting, bands, the seam)
+        pit = _n(pl, float(kw.get("f", 520.0)), seed)
+        c = c * (1.0 - 0.2 * max(0.0, pit) ** 1.5)
+        cx, w = float(kw.get("cx", 0.0)), float(kw.get("w", 0.03))
+        z0, h = float(kw.get("z0", 0.04)), float(kw.get("h", 0.05))
+        top = max(0.0, min(1.0, (pl.z - z0) / h))
+        for b in kw.get("bands", []):  # (x centre, half width, colour: long stripes down the shell)
+            if abs(abs(pl.x) - b[0]) < b[1] * (1.0 + 0.25 * _n(pl, 60, seed + 5)):
+                c = Vector(b[2:5]) * (0.85 + 0.3 * top)
+        if kw.get("seam") and abs(pl.x - cx) < 0.0016 and pl.y > float(kw.get("seam_from", -1.0)):
+            c = c * 0.45
+        sheen = math.exp(-(((abs(pl.x - cx) - float(kw.get("off", 0.0))) / w) ** 2)) * top
+        c = c.lerp(Vector(kw.get("hi", tuple(c * 2.2))), 0.55 * sheen)
+        return c * (1.0 + 0.09 * _n(pl, 30, seed + 3)) * (0.7 + 0.3 * top)
     if kind == "flame":  # (fox fire: a white-blue heart, blue edges, darker at the tips)
         t = max(0.0, min(1.0, pl.z / float(kw.get("h", 0.3))))
         core = Vector((0.92, 0.98, 1.0))
@@ -3207,6 +3221,542 @@ def saw3():
 
 
 ALL["saw"] = saw3
+
+
+# --- polish-02 #31: the forest's new finds (D302's level of detail: real parts, surfaces, colour inside each part) -----
+
+def _leg(name, root, knee, foot, r, c, spines=True):
+    """A jointed insect leg: thigh, shin with fine spines, and a foot of three tiny tarsal beads with a claw."""
+    root, knee, foot = Vector(root), Vector(knee), Vector(foot)
+    rod(f"{name}Femur", tuple(root), tuple(knee), r, c)
+    ball(f"{name}Knee", r * 1.15, tuple(knee), tuple(Vector(c) * 0.9))
+    rod(f"{name}Tibia", tuple(knee), tuple(foot), r * 0.7, c)
+    d = (foot - knee).normalized()
+    if spines:
+        for k in range(3):
+            p = knee.lerp(foot, 0.3 + 0.2 * k)
+            rod(f"{name}Spine{k}", tuple(p), tuple(p + Vector((0, 0, -1)).cross(d).normalized() * r * 1.6 + d * r), r * 0.25,
+                tuple(Vector(c) * 0.8))
+    for k in range(3):
+        ball(f"{name}Tarsus{k}", r * (0.75 - 0.1 * k), tuple(foot + d * r * 1.6 * (k + 1)), c)
+    rod(f"{name}Claw", tuple(foot + d * r * 4.8), tuple(foot + d * r * 6.0 + Vector((0, 0, -r * 1.2))), r * 0.25, tuple(Vector(c) * 0.7))
+
+
+def _antenna(name, root, direction, n, step, r, c, club=0, bend=0.0):
+    """An antenna of beads along a gentle curve; `club` last beads swell (a beetle's or a butterfly's knob)."""
+    p, d = Vector(root), Vector(direction).normalized()
+    for k in range(n):
+        size = r * (1.0 + (1.6 * (k - (n - club) + 1) / max(1, club) if club and k >= n - club else 0.0))
+        ball(f"{name}Seg{k}", size, tuple(p), c, sc=(1.0, 1.0, 1.25))
+        d = (d + Vector((0, 0, bend))).normalized()
+        p = p + d * step
+
+
+def _wing(name, base, outline, c, z, edge=None, veins=(), spots=(), alpha_pat="mottle"):
+    """A flat wing: its outline (x, y points round from the base), a thin membrane with its colour changing inside, its
+    veins raised from the base, spots and an edge band painted on as thin discs."""
+    pts = [Vector((base[0], base[1], z))] + [Vector((x, y, z + 0.002 * math.sin(i))) for i, (x, y) in enumerate(outline)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(p) for p in pts], [], [[0, i, i + 1] for i in range(1, len(pts) - 1)])
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(M())
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.002
+    sub = o.modifiers.new("S", "SUBSURF")
+    sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = 3
+    pat(P(o, c), alpha_pat, amp=0.18, f=70.0)
+    for k, (x, y) in enumerate(veins):
+        rod(f"{name}Vein{k}", (base[0], base[1], z + 0.0015), (x, y, z + 0.0015), 0.0011, tuple(Vector(c) * 0.55))
+    for k, (x, y, rr, sc) in enumerate(spots):
+        cyl(f"{name}Spot{k}", rr, 0.0006, (x, y, z + 0.0022), sc, verts=20)
+    if edge:
+        for k in range(len(outline) - 1):
+            a, b = Vector((*outline[k], z + 0.0018)), Vector((*outline[k + 1], z + 0.0018))
+            rod(f"{name}Edge{k}", tuple(a), tuple(b), 0.0035, edge)
+    return o
+
+
+def koke2():
+    """Moss: a cushion of countless tiny sprigs on a stone, greens from olive to bright, a few stalks with brown capsules."""
+    rnd = _plant_start(331)
+    stone = ball("Stone", 0.16, (0, 0, 0.04), rgb(132, 128, 118), sc=(1.3, 1.0, 0.45), bump=0.12)
+    pat(stone, "speckle", f=180.0, dark=rgb(90, 88, 80))
+    pat(ball("Cushion", 0.15, (0, 0, 0.09), rgb(86, 116, 52), sc=(1.25, 0.95, 0.42), bump=0.18), "mottle", amp=0.25, f=60.0)
+    greens = [rgb(78, 112, 44), rgb(104, 140, 58), rgb(122, 156, 70), rgb(66, 96, 40), rgb(140, 166, 84)]
+    for k in range(170):
+        a, d = rnd.uniform(0, math.tau), rnd.uniform(0, 1.0) ** 0.6
+        x, y = math.cos(a) * d * 0.18, math.sin(a) * d * 0.14
+        z = 0.09 + 0.06 * (1.0 - d * d)
+        h = rnd.uniform(0.012, 0.026)
+        c = greens[k % len(greens)]
+        rod(f"Sprig{k}", (x, y, z), (x + rnd.uniform(-0.004, 0.004), y + rnd.uniform(-0.004, 0.004), z + h), 0.0016, c)
+        ball(f"Tip{k}", 0.0032, (x, y, z + h), tuple(Vector(c) * 1.1), sc=(1.0, 1.0, 1.6))
+    for k in range(9):
+        a, d = rnd.uniform(0, math.tau), rnd.uniform(0.0, 0.12)
+        x, y = math.cos(a) * d, math.sin(a) * d * 0.8
+        top = (x + rnd.uniform(-0.01, 0.01), y, 0.2 + rnd.uniform(0.0, 0.05))
+        rod(f"Seta{k}", (x, y, 0.14), top, 0.0012, rgb(150, 96, 50), curve=True)
+        ball(f"Capsule{k}", 0.005, top, rgb(120, 76, 40), sc=(0.8, 0.8, 1.6))
+    _plant_finish("koke")
+
+
+def suzumushi2():
+    """A bell cricket: a flat dark body, broad wing cases with their raised veins (the singing file), very long thread
+    antennae, thick hind thighs, the two tail cerci."""
+    rnd = _plant_start(332)
+    dark, brown = rgb(64, 50, 34), rgb(120, 92, 60)
+    pat(ball("Head", 0.03, (0, -0.1, 0.05), dark, sc=(1.0, 0.9, 0.85)), "glaze")
+    for s in (-1, 1):
+        ball(f"Eye{s}", 0.009, (s * 0.022, -0.115, 0.062), rgb(18, 14, 10))
+    pat(ball("Pronotum", 0.035, (0, -0.06, 0.05), dark, sc=(1.1, 0.8, 0.6)), "speckle", f=260.0)
+    pat(ball("Abdomen", 0.04, (0, 0.04, 0.04), rgb(40, 32, 24), sc=(1.0, 1.8, 0.55)), "speckle", f=220.0)
+    for s in (-1, 1):  # (the wing cases: wide, flat, their veins in a wavy file)
+        _wing(f"Tegmen{s}", (s * 0.004, -0.04), [(s * 0.05, -0.02), (s * 0.058, 0.05), (s * 0.03, 0.1), (s * 0.004, 0.1)],
+              rgb(104, 84, 58), 0.068, veins=[(s * 0.05, 0.0), (s * 0.05, 0.05), (s * 0.03, 0.09), (s * 0.015, 0.095)])
+        _antenna(f"Antenna{s}", (s * 0.012, -0.125, 0.06), (s * 0.35, -1.0, 0.15), 34, 0.0085, 0.0014, brown, bend=-0.01)
+        for j, y in enumerate((-0.07, -0.04)):
+            _leg(f"Leg{s}{j}", (s * 0.03, y, 0.04), (s * 0.07, y - 0.01, 0.05), (s * 0.1, y - 0.01 + j * 0.02, 0.0), 0.0045, brown)
+        ball(f"Thigh{s}", 0.017, (s * 0.06, 0.04, 0.045), brown, sc=(0.6, 1.9, 0.7))  # (the jumping legs)
+        _leg(f"Hind{s}", (s * 0.06, 0.07, 0.05), (s * 0.08, 0.11, 0.08), (s * 0.1, 0.17, 0.0), 0.004, brown)
+        rod(f"Cercus{s}", (s * 0.006, 0.12, 0.04), (s * 0.03, 0.2, 0.05), 0.0018, brown)
+    _plant_finish("suzumushi")
+
+
+def kuwagata2():
+    """A stag beetle: glossy near-black wing cases with their seam, a broad head with great curved jaws and the teeth
+    along their inner edge, elbowed antennae ending in combs, six legs."""
+    _plant_start(333)
+    black, brown = rgb(26, 18, 14), rgb(58, 36, 22)
+    pat(ball("Elytra", 0.07, (0, 0.06, 0.06), rgb(36, 22, 14), sc=(0.85, 1.3, 0.55)), "glaze")
+    ball("Seam", 0.07, (0, 0.06, 0.062), rgb(14, 8, 6), sc=(0.04, 1.28, 0.56))  # (the seam: a dark line along the top)
+    pat(ball("Pronotum", 0.055, (0, -0.05, 0.06), black, sc=(1.15, 0.75, 0.6)), "glaze")
+    pat(ball("Head", 0.05, (0, -0.11, 0.055), black, sc=(1.35, 0.8, 0.55)), "speckle", f=200.0)
+    for s in (-1, 1):
+        ball(f"Eye{s}", 0.008, (s * 0.062, -0.12, 0.06), rgb(40, 30, 22))
+        pts = [Vector((s * 0.03, -0.15, 0.055)), Vector((s * 0.05, -0.2, 0.06)), Vector((s * 0.035, -0.26, 0.065)), Vector((s * 0.008, -0.29, 0.065))]
+        for k in range(3):  # (each jaw a curve of thick segments, thinning to the tip)
+            rod(f"Jaw{s}{k}", tuple(pts[k]), tuple(pts[k + 1]), 0.009 - 0.002 * k, brown)
+        for k in range(4):  # (the teeth on its inner edge)
+            p = pts[1].lerp(pts[2], 0.25 * k)
+            rod(f"Tooth{s}{k}", tuple(p), tuple(p + Vector((-s * 0.012, -0.002, 0.0))), 0.0028, rgb(70, 44, 26))
+        _antenna(f"Antenna{s}", (s * 0.045, -0.135, 0.06), (s * 1.0, -0.4, 0.2), 7, 0.009, 0.0022, brown, club=3)
+        for j, y in enumerate((-0.06, 0.0, 0.07)):
+            _leg(f"Leg{s}{j}", (s * 0.04, y, 0.04), (s * 0.1, y + (j - 1) * 0.02, 0.05), (s * 0.14, y + (j - 1) * 0.05, 0.0), 0.005, black)
+    _plant_finish("kuwagata")
+
+
+def hotaru2():
+    """A firefly: a slim soft black body, the red-orange shield with its dark mark, wing cases a little open over the
+    thin hind wings, and the glowing yellow-green lantern at its tail."""
+    _plant_start(334)
+    black = rgb(30, 28, 30)
+    pat(ball("Head", 0.018, (0, -0.1, 0.04), black), "speckle", f=300.0)
+    pat(ball("Shield", 0.034, (0, -0.075, 0.045), rgb(214, 92, 52), sc=(1.1, 0.8, 0.45)), "mottle", amp=0.12, f=90.0)
+    ball("ShieldMark", 0.012, (0, -0.08, 0.061), rgb(40, 20, 18), sc=(0.7, 1.2, 0.3))
+    pat(ball("Abdomen", 0.03, (0, 0.03, 0.03), rgb(46, 42, 44), sc=(0.95, 2.0, 0.6)), "speckle", f=240.0)
+    for k in range(3):  # (the lantern: the last segments, bright)
+        pat(ball(f"Lantern{k}", 0.026 - 0.004 * k, (0, 0.07 + k * 0.016, 0.028), rgb(244, 236, 120), sc=(1.0, 0.7, 0.55)),
+            "mottle", amp=0.08, f=60.0)
+    for s in (-1, 1):  # (the wing cases closed over the back, the lantern showing past them)
+        _wing(f"Elytron{s}", (s * 0.002, -0.05), [(s * 0.026, -0.045), (s * 0.03, 0.02), (s * 0.016, 0.05), (s * 0.002, 0.045)],
+              rgb(58, 54, 56), 0.06, veins=[(s * 0.02, 0.04)], edge=rgb(150, 70, 50))
+        _antenna(f"Antenna{s}", (s * 0.008, -0.112, 0.045), (s * 0.5, -1.0, 0.1), 11, 0.0075, 0.0022, black)
+        for j, y in enumerate((-0.07, -0.04, -0.01)):
+            _leg(f"Leg{s}{j}", (s * 0.02, y, 0.03), (s * 0.05, y, 0.035), (s * 0.075, y + (j - 1) * 0.02, 0.0), 0.0032, black, spines=False)
+    _plant_finish("hotaru")
+
+
+def tamamushi2():
+    """A jewel beetle: long tapering wing cases of shining metallic green with two red-violet stripes down them, the
+    shield the same, fine pits all over, short toothed antennae, six legs."""
+    _plant_start(335)
+    green = rgb(40, 150, 96)
+    el = ball("Elytra", 0.05, (0, 0.04, 0.05), green, sc=(0.8, 1.9, 0.5))
+    pat(el, "metal", patina=(0.2, 0.5, 0.45))
+    ball("Seam", 0.05, (0, 0.04, 0.052), rgb(20, 70, 46), sc=(0.05, 1.88, 0.52))
+    for s in (-1, 1):  # (the two stripes: thin raised bands of red-violet)
+        for k in range(9):
+            y = -0.035 + k * 0.019
+            w = 0.03 * (1.0 - abs(y - 0.03) / 0.12)
+            box(f"Stripe{s}{k}", (0.008, 0.02, 0.003), (s * max(0.008, w * 0.55), y, 0.073 - abs(y - 0.03) * 0.15), rgb(168, 52, 96),
+                bevel=0.001)
+    pat(ball("Pronotum", 0.04, (0, -0.075, 0.05), rgb(46, 158, 102), sc=(1.0, 0.7, 0.55)), "metal", patina=(0.5, 0.2, 0.4))
+    ball("PronotumBand", 0.012, (0, -0.075, 0.07), rgb(168, 52, 96), sc=(0.5, 2.2, 0.25))
+    pat(ball("Head", 0.028, (0, -0.115, 0.045), rgb(36, 120, 80)), "speckle", f=300.0)
+    for s in (-1, 1):
+        ball(f"Eye{s}", 0.01, (s * 0.022, -0.12, 0.052), rgb(80, 60, 40))
+        _antenna(f"Antenna{s}", (s * 0.014, -0.135, 0.05), (s * 0.6, -1.0, 0.1), 10, 0.006, 0.0022, rgb(30, 90, 60))
+        for j, y in enumerate((-0.07, -0.02, 0.04)):
+            _leg(f"Leg{s}{j}", (s * 0.03, y, 0.035), (s * 0.07, y + (j - 1) * 0.015, 0.04), (s * 0.1, y + (j - 1) * 0.04, 0.0), 0.0038,
+                 rgb(30, 110, 72))
+    _plant_finish("tamamushi")
+
+
+def oomurasaki2():
+    """The emperor butterfly (Japan's national butterfly): its four wings open, dark brown with the shining violet-blue
+    near the body, rows of cream spots, a red spot at each hind wing's corner, veins on every wing, the furry body and the
+    clubbed antennae."""
+    rnd = _plant_start(336)
+    brown, violet, cream = rgb(62, 44, 32), rgb(104, 78, 196), rgb(240, 232, 196)
+    for s in (-1, 1):
+        fore = [(s * 0.1, -0.14), (s * 0.22, -0.16), (s * 0.26, -0.1), (s * 0.22, -0.02), (s * 0.12, 0.0), (s * 0.03, -0.01)]
+        spots = [(s * (0.13 + 0.03 * k), -0.12 + 0.012 * k, 0.012, cream) for k in range(4)] + \
+                [(s * 0.2, -0.06, 0.009, cream), (s * 0.17, -0.04, 0.008, cream)]
+        _wing(f"Fore{s}", (s * 0.012, -0.03), fore, brown, 0.05, edge=rgb(40, 28, 20),
+              veins=[(x, y) for x, y in fore[1:-1]], spots=spots + [(s * 0.07, -0.06, 0.032, violet)])
+        hind = [(s * 0.04, 0.01), (s * 0.16, 0.02), (s * 0.2, 0.08), (s * 0.14, 0.15), (s * 0.07, 0.14), (s * 0.02, 0.06)]
+        _wing(f"Hind{s}", (s * 0.01, -0.01), hind, brown, 0.048, edge=rgb(40, 28, 20),
+              veins=[(x, y) for x, y in hind[1:-1]],
+              spots=[(s * 0.06, 0.05, 0.03, violet), (s * 0.12, 0.12, 0.012, rgb(206, 64, 48))] +
+                    [(s * (0.09 + 0.025 * k), 0.06 + 0.02 * k, 0.008, cream) for k in range(3)])
+        _antenna(f"Antenna{s}", (s * 0.006, -0.065, 0.06), (s * 0.35, -1.0, 0.25), 16, 0.007, 0.0016, rgb(30, 24, 20), club=4)
+        for j, y in enumerate((-0.04, -0.02, 0.0)):
+            _leg(f"Leg{s}{j}", (s * 0.008, y, 0.04), (s * 0.03, y, 0.03), (s * 0.04, y + (j - 1) * 0.01, 0.0), 0.002, brown, spines=False)
+    body = ball("Thorax", 0.022, (0, -0.03, 0.055), rgb(50, 40, 34), sc=(0.9, 1.4, 0.9))
+    pat(body, "fibre")
+    pat(ball("Abdomen", 0.016, (0, 0.04, 0.05), rgb(70, 58, 44), sc=(0.9, 2.4, 0.9)), "fibre")
+    ball("Head", 0.015, (0, -0.065, 0.058), rgb(44, 36, 30))
+    for k in range(24):  # (the fur round the thorax)
+        a = rnd.uniform(0, math.tau)
+        p = Vector((math.cos(a) * 0.02, -0.03 + math.sin(a) * 0.028, 0.055 + rnd.uniform(-0.01, 0.01)))
+        rod(f"Fur{k}", tuple(p), tuple(p * 1.0 + Vector((math.cos(a) * 0.006, math.sin(a) * 0.006, 0.004))), 0.0011, rgb(96, 80, 60))
+    _plant_finish("oomurasaki")
+
+
+ALL.update({"koke": koke2})
+
+
+
+# --- the owner, 11 Dec: "redraw all the bugs realistic like the crops and trees": every insect built from smooth lofted
+# parts (head, shield, wing cases, segments), tapered jointed legs with spines and claws, beaded or clubbed antennae,
+# a pitted glossy shell with its highlight and colour drifting, veined wings -------------------------------------------
+
+def _tube(name, pts, radii, c, ring=20, flat=1.0, cap=True, smooth=4, grad=None):
+    """A smooth part lofted along a curve (Catmull-Rom through `pts`), each ring an ellipse (width radius, height
+    radius × flat), closed at both ends: a body segment, a leg, a horn, an antenna."""
+    pts = [Vector(p_) for p_ in pts]
+    path, rr = [], []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        for s_ in range(smooth):
+            t = s_ / smooth
+            t2, t3 = t * t, t * t * t
+            path.append(0.5 * ((2.0 * p1) + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t3))
+            rr.append(radii[i] + (radii[i + 1] - radii[i]) * (t * t * (3 - 2 * t)))
+    path.append(pts[-1])
+    rr.append(radii[-1])
+    bm = bmesh.new()
+    rings = []
+    for i, p_ in enumerate(path):
+        d = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        side = d.cross(Vector((0, 0, 1)))
+        if side.length < 1e-4:
+            side = Vector((1, 0, 0))
+        side.normalize()
+        up = side.cross(d).normalized()
+        r_ = max(rr[i], 0.0004)
+        rings.append([bm.verts.new(p_ + side * math.cos(j / ring * math.tau) * r_ + up * math.sin(j / ring * math.tau) * r_ * flat)
+                      for j in range(ring)])
+    for i in range(len(rings) - 1):
+        for j in range(ring):
+            bm.faces.new((rings[i][j], rings[i][(j + 1) % ring], rings[i + 1][(j + 1) % ring], rings[i + 1][j]))
+    if cap:
+        for ends, rg in ((path[0], rings[0]), (path[-1], rings[-1])):
+            cv = bm.verts.new(ends)
+            for j in range(ring):
+                bm.faces.new((rg[j], rg[(j + 1) % ring], cv))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(M())
+    if grad:  # (darker underneath, the shell's own colour on top)
+        zs = [v.co.z for v in me.vertices]
+        o["vgrad"] = [*grad, *c, min(zs), max(zs)]
+    return P(o, c)
+
+
+def _segment(name, y0, y1, prof, z, c, flat=0.6, ring=40, under=None, **chitin):
+    """A body part along y (head to tail): its half-width through it (knots (t, r), smooth between), an ellipse each
+    ring, its shell patterned."""
+    n = 30
+    pts, rad = [], []
+    for i in range(n + 1):
+        t = i / n
+        for k_ in range(len(prof) - 1):
+            if prof[k_][0] <= t <= prof[k_ + 1][0]:
+                u = (t - prof[k_][0]) / max(1e-6, prof[k_ + 1][0] - prof[k_][0])
+                r_ = prof[k_][1] + (prof[k_ + 1][1] - prof[k_][1]) * (u * u * (3 - 2 * u))
+                break
+        pts.append((0.0, y0 + (y1 - y0) * t, z))
+        rad.append(r_)
+    o = _tube(name, pts, rad, c, ring=ring, flat=flat, smooth=1, grad=under or tuple(Vector(c) * 0.45))
+    chitin.setdefault("z0", z - 0.01)
+    chitin.setdefault("h", max(rad) * flat + 0.01)
+    return pat(o, "chitin", **chitin)
+
+
+def _leg2(name, pts, r0, c, spines=4, tarsi=4, claw=True):
+    """A real insect leg: a thick thigh tapering through the knee to a thinner spined shin, then the foot's beaded
+    segments and two hooked claws."""
+    pts = [Vector(p_) for p_ in pts]
+    _tube(name + "Leg", pts, [r0, r0 * 1.1, r0 * 0.7, r0 * 0.55][:len(pts)] + [r0 * 0.5] * max(0, len(pts) - 4), c, ring=10)
+    pat(cp.PARTS[-1][0], "chitin", f=900.0, w=0.004, z0=0.0, h=0.06)
+    knee, foot = pts[-2], pts[-1]
+    d = (foot - knee).normalized()
+    out = d.cross(Vector((0, 0, 1)))
+    out = out.normalized() if out.length > 1e-4 else Vector((1, 0, 0))
+    for k_ in range(spines):
+        p_ = knee.lerp(foot, 0.25 + 0.7 * k_ / max(1, spines))
+        rod(f"{name}Spine{k_}", tuple(p_), tuple(p_ + out * r0 * 1.4 + d * r0 * 0.8), r0 * 0.18, tuple(Vector(c) * 1.4))
+    p_ = foot
+    for k_ in range(tarsi):
+        q = p_ + d * r0 * 1.7 + Vector((0, 0, -r0 * 0.25))
+        _tube(f"{name}Tarsus{k_}", [p_, q], [r0 * 0.5, r0 * 0.42], c, ring=8)
+        p_ = q
+    if claw:
+        for sgn in (-1, 1):
+            _tube(f"{name}Claw{sgn}", [p_, p_ + d * r0 * 1.1 + out * sgn * r0 * 0.6, p_ + d * r0 * 1.5 + out * sgn * r0 * 0.7 + Vector((0, 0, -r0))],
+                  [r0 * 0.22, r0 * 0.16, r0 * 0.04], tuple(Vector(c) * 0.7), ring=6)
+
+
+def _antenna2(name, pts, r0, c, beads=0, club=None):
+    """An antenna: a fine tapering thread through its points; `beads` ring-joints along it; `club`: (n, swell) the last
+    joints swelling into a knob or the leaf-plates of a beetle's."""
+    _tube(name, pts, [r0] + [r0 * 0.8] * (len(pts) - 2) + [r0 * 0.6], c, ring=8, smooth=6)
+    pts = [Vector(p_) for p_ in pts]
+    if beads:
+        for k_ in range(beads):
+            t = (k_ + 0.5) / beads
+            i = min(int(t * (len(pts) - 1)), len(pts) - 2)
+            u = t * (len(pts) - 1) - i
+            ball(f"{name}Joint{k_}", r0 * 1.25, tuple(pts[i].lerp(pts[i + 1], u)), tuple(Vector(c) * 1.15), segs=10)
+    if club:
+        n, sw = club
+        d = (pts[-1] - pts[-2]).normalized()
+        for k_ in range(n):
+            ball(f"{name}Club{k_}", r0 * sw, tuple(pts[-1] + d * r0 * sw * 1.2 * k_), c, sc=(1.0, 0.55, 1.0), segs=14)
+
+
+def _wing2(name, root, outline, c, z, veins=(), spots=(), edge=None, tip=None, lift=0.0, pattern="mottle"):
+    """A wing: a smooth membrane (its outline sampled into a curve), colour flowing from root to tip, tapered raised
+    veins, painted spots, an edge band; `lift` bends it up toward its tip."""
+    out = []
+    for i in range(len(outline)):
+        p0, p1, p2, p3 = (Vector(outline[max(i - 1, 0)]), Vector(outline[i]), Vector(outline[min(i + 1, len(outline) - 1)]),
+                          Vector(outline[min(i + 2, len(outline) - 1)]))
+        for s_ in range(4 if i < len(outline) - 1 else 1):
+            t = s_ / 4
+            out.append(0.5 * ((2.0 * p1) + (p2 - p0) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t * t + (3.0 * p1 - p0 - 3.0 * p2 + p3) * t ** 3))
+    rv = Vector(root)
+    zf = lambda p_: z + lift * ((p_ - rv).length / 0.2) ** 2
+    verts = [(rv.x, rv.y, z)] + [(p_.x, p_.y, zf(p_)) for p_ in out]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], [[0, i, i + 1] for i in range(1, len(verts) - 1)])
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    me.materials.append(M())
+    o.modifiers.new("T", "SOLIDIFY").thickness = 0.0016
+    sub = o.modifiers.new("S", "SUBSURF")
+    sub.subdivision_type = "SIMPLE"
+    sub.levels = sub.render_levels = 3
+    if tip:
+        ys = [v[1] for v in verts]
+        o["vgrad"] = [*c, *tip, z - 0.001, z + 0.001 + lift]
+    pat(P(o, c), pattern, amp=0.14, f=90.0)
+    for k_, v_ in enumerate(veins):
+        e = Vector(v_)
+        mid = rv.lerp(e, 0.5)
+        _tube(f"{name}Vein{k_}", [(rv.x, rv.y, z + 0.0012), (mid.x, mid.y, zf(mid) + 0.0012), (e.x, e.y, zf(e) + 0.0012)],
+              [0.0016, 0.0011, 0.0005], tuple(Vector(c) * 0.5), ring=6)
+    for k_, (x, y, r_, sc_) in enumerate(spots):
+        sp_ = cyl(f"{name}Spot{k_}", r_, 0.0008, (x, y, zf(Vector((x, y))) + 0.0032), sc_, verts=24)  # (above either face)
+        pat(sp_, "mottle", amp=0.15, f=120.0)
+    if edge:
+        _tube(f"{name}Edge", [(p_.x, p_.y, zf(p_) + 0.0014) for p_ in out[::2]], [0.0028] * len(out[::2]), edge, ring=6, cap=False, smooth=2)
+    return o
+
+
+def kabutomushi3():
+    """Japan's rhinoceros beetle (kabutomushi): glossy red-brown wing cases with their seam and fine pits, a black
+    shield with its short forked horn, the long head horn forking twice at its end, clubbed antennae, six spined legs."""
+    _plant_start(341)
+    brown, black = rgb(78, 34, 16), rgb(30, 20, 14)
+    _segment("Elytra", -0.015, 0.17, [(0, 0.05), (0.12, 0.074), (0.55, 0.072), (0.85, 0.05), (1.0, 0.0)], 0.06, brown, flat=0.62,
+             seam=True, seam_from=-0.01, w=0.022, off=0.03, hi=rgb(176, 104, 66))
+    _segment("Shield", -0.09, -0.012, [(0, 0.03), (0.35, 0.064), (0.8, 0.066), (1.0, 0.05)], 0.066, black, flat=0.55,
+             w=0.025, hi=rgb(120, 96, 80))
+    _segment("Head", -0.135, -0.082, [(0, 0.012), (0.4, 0.028), (1.0, 0.024)], 0.052, black, flat=0.7, w=0.012, hi=rgb(110, 90, 80))
+    horn = [(0, -0.125, 0.058), (0, -0.19, 0.075), (0, -0.25, 0.12), (0, -0.28, 0.18)]
+    _tube("Horn", horn, [0.015, 0.013, 0.01, 0.008], rgb(48, 30, 20), ring=16)
+    pat(cp.PARTS[-1][0], "chitin", f=700.0, w=0.01, z0=0.05, h=0.1, hi=rgb(140, 100, 80))
+    for sgn in (-1, 1):  # (forking twice at its end)
+        a = Vector(horn[-1])
+        b = a + Vector((sgn * 0.018, -0.022, 0.018))
+        _tube(f"Fork{sgn}", [a, b], [0.006, 0.004], black, ring=10)
+        for sg2 in (-1, 1):
+            _tube(f"Fork{sgn}{sg2}", [b, b + Vector((sgn * 0.006 + sg2 * 0.007, -0.012, 0.01 * (1 + sg2) * 0.5))], [0.0038, 0.0012], black, ring=8)
+    th = [(0, -0.055, 0.095), (0, -0.085, 0.112), (0, -0.105, 0.118)]
+    _tube("ShieldHorn", th, [0.008, 0.006, 0.004], black, ring=12)
+    for sgn in (-1, 1):
+        _tube(f"ShieldFork{sgn}", [th[-1], (sgn * 0.008, -0.118, 0.121)], [0.004, 0.0015], black, ring=8)
+        _antenna2(f"Antenna{sgn}", [(sgn * 0.02, -0.12, 0.045), (sgn * 0.034, -0.135, 0.05), (sgn * 0.044, -0.142, 0.056)], 0.0017,
+                  rgb(70, 40, 24), club=(3, 3.2))
+        for j, (y, out, back) in enumerate(((-0.065, 0.11, -0.03), (0.0, 0.13, 0.0), (0.06, 0.12, 0.05))):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.035, y, 0.035), (sgn * 0.07, y + back * 0.3, 0.06), (sgn * out, y + back, 0.03),
+                                 (sgn * (out + 0.03), y + back * 1.6, 0.0)], 0.0065, black)
+    _plant_finish("kabutomushi")
+
+
+def kuwagata3():
+    """A stag beetle (kuwagata): a flat glossy near-black body, long parallel wing cases, a broad head carrying the great
+    curved jaws with a row of teeth inside, elbowed antennae ending in little combs, long spined legs."""
+    _plant_start(342)
+    black, brown = rgb(30, 20, 16), rgb(64, 36, 22)
+    _segment("Elytra", -0.005, 0.17, [(0, 0.045), (0.1, 0.06), (0.75, 0.06), (0.95, 0.035), (1.0, 0.0)], 0.05, rgb(42, 26, 18), flat=0.5,
+             seam=True, w=0.026, off=0.026, hi=rgb(140, 110, 90))
+    _segment("Shield", -0.075, -0.003, [(0, 0.04), (0.4, 0.062), (0.85, 0.064), (1.0, 0.05)], 0.055, black, flat=0.48, w=0.03,
+             hi=rgb(120, 100, 90))
+    _segment("Head", -0.13, -0.072, [(0, 0.04), (0.3, 0.066), (0.8, 0.07), (1.0, 0.05)], 0.05, black, flat=0.42, w=0.03,
+             hi=rgb(110, 92, 80))
+    for sgn in (-1, 1):
+        jaw = [(sgn * 0.04, -0.128, 0.052), (sgn * 0.062, -0.17, 0.058), (sgn * 0.058, -0.22, 0.064), (sgn * 0.03, -0.258, 0.066),
+               (sgn * 0.006, -0.27, 0.064)]
+        _tube(f"Jaw{sgn}", jaw, [0.012, 0.011, 0.009, 0.006, 0.003], brown, ring=14, flat=0.7)
+        pat(cp.PARTS[-1][0], "chitin", f=700.0, w=0.02, z0=0.045, h=0.03, hi=rgb(180, 120, 80))
+        for k_ in range(5):  # (the teeth along the inner edge)
+            p_ = Vector(jaw[1]).lerp(Vector(jaw[3]), k_ / 4.0)
+            _tube(f"Tooth{sgn}{k_}", [p_, p_ + Vector((-sgn * (0.008 + 0.004 * (k_ == 2)), -0.003, 0.002))], [0.0035, 0.0006], brown, ring=8)
+        _antenna2(f"Antenna{sgn}", [(sgn * 0.052, -0.11, 0.05), (sgn * 0.085, -0.115, 0.06), (sgn * 0.1, -0.14, 0.062)], 0.0018,
+                  brown, club=(4, 2.4))
+        ball(f"Eye{sgn}", 0.008, (sgn * 0.066, -0.098, 0.056), rgb(60, 44, 32), segs=16)
+        for j, (y, out, back) in enumerate(((-0.05, 0.12, -0.035), (0.03, 0.14, 0.01), (0.1, 0.13, 0.06))):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.03, y, 0.03), (sgn * 0.07, y + back * 0.3, 0.05), (sgn * out, y + back, 0.025),
+                                 (sgn * (out + 0.035), y + back * 1.7, 0.0)], 0.0058, black)
+    _plant_finish("kuwagata")
+
+
+def hotaru3():
+    """A Genji firefly (hotaru): a slim soft dark body, the pink-red shield with its black cross mark, wing cases a
+    little apart with fine ribs, and its belly's last segments the pale yellow-green lantern, glowing."""
+    _plant_start(343)
+    dark = rgb(44, 40, 42)
+    _segment("Abdomen", -0.02, 0.15, [(0, 0.026), (0.3, 0.03), (0.85, 0.024), (1.0, 0.0)], 0.03, rgb(60, 54, 50), flat=0.55, w=0.02)
+    for k_ in range(3):  # (the lantern: the last segments)
+        _segment(f"Lantern{k_}", 0.1 + k_ * 0.018, 0.118 + k_ * 0.018, [(0, 0.022 - k_ * 0.005), (0.5, 0.025 - k_ * 0.006), (1.0, 0.02 - k_ * 0.006)],
+                 0.028, rgb(236, 240, 140), flat=0.6, under=rgb(250, 250, 170), w=0.03, hi=rgb(255, 255, 210))
+    _segment("Shield", -0.085, -0.025, [(0, 0.02), (0.4, 0.04), (1.0, 0.036)], 0.045, rgb(214, 88, 56), flat=0.4, w=0.02,
+             hi=rgb(250, 160, 120), bands=[(0.0, 0.006, 0.16, 0.08, 0.08)])
+    _segment("Head", -0.11, -0.08, [(0, 0.01), (0.5, 0.02), (1.0, 0.018)], 0.044, dark, flat=0.8, w=0.01)
+    for sgn in (-1, 1):
+        _tube(f"Elytron{sgn}", [(sgn * 0.014, -0.028, 0.044), (sgn * 0.02, 0.02, 0.044), (sgn * 0.022, 0.065, 0.04), (sgn * 0.016, 0.095, 0.034)],
+              [0.016, 0.019, 0.017, 0.006], rgb(52, 48, 50), ring=24, flat=0.35)
+        pat(cp.PARTS[-1][0], "chitin", f=300.0, w=0.01, off=0.02, z0=0.045, h=0.02, hi=rgb(120, 116, 118), bands=[(0.024, 0.002, 0.2, 0.19, 0.2)])
+        ball(f"Eye{sgn}", 0.009, (sgn * 0.014, -0.105, 0.046), rgb(30, 26, 26), segs=16)
+        _antenna2(f"Antenna{sgn}", [(sgn * 0.008, -0.115, 0.05), (sgn * 0.03, -0.15, 0.06), (sgn * 0.05, -0.18, 0.066)], 0.0016, dark, beads=10)
+        for j, (y, out) in enumerate(((-0.07, 0.06), (-0.045, 0.07), (-0.015, 0.065))):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.015, y, 0.025), (sgn * 0.04, y, 0.035), (sgn * out, y + (j - 1) * 0.02, 0.015),
+                                 (sgn * (out + 0.02), y + (j - 1) * 0.035, 0.0)], 0.0034, dark, spines=0)
+    _plant_finish("hotaru")
+
+
+def tamamushi3():
+    """A jewel beetle (tamamushi): a long tapering body of shining metallic green with two violet-red stripes down the
+    wing cases and the shield, pitted all over, short saw-toothed antennae and slim green legs."""
+    _plant_start(344)
+    green, stripe = rgb(36, 150, 92), (0.46, 0.12, 0.34)
+    _segment("Elytra", -0.02, 0.18, [(0, 0.044), (0.15, 0.05), (0.6, 0.045), (0.9, 0.024), (1.0, 0.0)], 0.05, green, flat=0.6,
+             seam=True, w=0.02, off=0.022, hi=rgb(150, 240, 170), bands=[(0.024, 0.006, *stripe)], f=900.0)
+    _segment("Shield", -0.075, -0.016, [(0, 0.024), (0.5, 0.04), (1.0, 0.042)], 0.054, rgb(44, 160, 100), flat=0.55, w=0.02,
+             hi=rgb(160, 240, 170), bands=[(0.024, 0.005, *stripe)], f=900.0)
+    _segment("Head", -0.1, -0.07, [(0, 0.012), (0.5, 0.024), (1.0, 0.022)], 0.05, rgb(40, 130, 84), flat=0.75, w=0.012,
+             hi=rgb(140, 220, 160))
+    for sgn in (-1, 1):
+        ball(f"Eye{sgn}", 0.01, (sgn * 0.02, -0.092, 0.052), rgb(90, 70, 50), segs=16)
+        _antenna2(f"Antenna{sgn}", [(sgn * 0.012, -0.1, 0.055), (sgn * 0.028, -0.125, 0.06), (sgn * 0.04, -0.142, 0.063)], 0.0018,
+                  rgb(30, 100, 70), beads=7)
+        for j, (y, out, back) in enumerate(((-0.06, 0.07, -0.02), (-0.01, 0.085, 0.0), (0.05, 0.08, 0.04))):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.025, y, 0.03), (sgn * 0.05, y + back * 0.3, 0.04), (sgn * out, y + back, 0.018),
+                                 (sgn * (out + 0.025), y + back * 1.6, 0.0)], 0.0042, rgb(34, 120, 80), spines=2)
+    _plant_finish("tamamushi")
+
+
+def suzumushi3():
+    """A bell cricket (suzumushi): a black body, the male's broad see-through singing wings with their heavy dark veins,
+    very long white-banded antennae, the thick hind thighs pale at the base, two long tail cerci."""
+    _plant_start(345)
+    black, pale = rgb(36, 30, 26), rgb(210, 196, 160)
+    _segment("Abdomen", -0.03, 0.12, [(0, 0.03), (0.4, 0.036), (0.9, 0.024), (1.0, 0.0)], 0.03, rgb(46, 38, 30), flat=0.55, w=0.02)
+    _segment("Shield", -0.075, -0.025, [(0, 0.024), (0.5, 0.032), (1.0, 0.034)], 0.042, black, flat=0.65, w=0.02, hi=rgb(110, 96, 84))
+    _segment("Head", -0.11, -0.07, [(0, 0.016), (0.4, 0.028), (1.0, 0.026)], 0.04, black, flat=0.85, w=0.018, hi=rgb(120, 104, 90))
+    for sgn in (-1, 1):
+        _wing2(f"Wing{sgn}", (sgn * 0.004, -0.03), [(sgn * 0.004, -0.03), (sgn * 0.05, -0.02), (sgn * 0.066, 0.04), (sgn * 0.048, 0.1),
+                                                   (sgn * 0.004, 0.1)], rgb(190, 180, 150), 0.064, tip=rgb(140, 126, 100),
+               veins=[(sgn * 0.05, 0.0), (sgn * 0.062, 0.04), (sgn * 0.045, 0.085), (sgn * 0.02, 0.098), (sgn * 0.035, 0.03)],
+               edge=rgb(70, 58, 44))
+        pts = [(sgn * 0.012, -0.11, 0.045)]
+        for k_ in range(1, 7):
+            pts.append((sgn * (0.012 + 0.022 * k_), -0.11 - 0.026 * k_ + 0.0015 * k_ * k_, 0.05 + 0.01 * math.sin(k_ * 0.6)))
+        _antenna2(f"Antenna{sgn}", pts, 0.0013, rgb(60, 52, 44), beads=14)
+        for k_ in range(6):  # (the pale bands along them)
+            i = 1 + k_
+            ball(f"Band{sgn}{k_}", 0.0019, pts[i], pale, sc=(1.0, 1.0, 1.0), segs=10)
+        for j, (y, out) in enumerate(((-0.07, 0.07), (-0.045, 0.08))):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.02, y, 0.03), (sgn * 0.045, y - 0.01, 0.04), (sgn * out, y - 0.005 + j * 0.02, 0.015),
+                                 (sgn * (out + 0.02), y + j * 0.04, 0.0)], 0.0036, black, spines=2)
+        _tube(f"Thigh{sgn}", [(sgn * 0.022, -0.02, 0.03), (sgn * 0.05, 0.03, 0.05), (sgn * 0.06, 0.08, 0.06)], [0.008, 0.012, 0.006], black, ring=16)
+        pat(cp.PARTS[-1][0], "chitin", f=600.0, w=0.006, z0=0.02, h=0.04, bands=[(0.026, 0.006, 0.62, 0.56, 0.44)])
+        _leg2(f"Hind{sgn}", [(sgn * 0.06, 0.08, 0.06), (sgn * 0.062, 0.082, 0.06), (sgn * 0.07, 0.13, 0.02), (sgn * 0.075, 0.17, 0.0)],
+              0.0035, black, spines=5)
+        _tube(f"Cercus{sgn}", [(sgn * 0.006, 0.115, 0.03), (sgn * 0.02, 0.16, 0.035), (sgn * 0.03, 0.2, 0.03)], [0.0025, 0.0016, 0.0006],
+              rgb(70, 60, 50), ring=8)
+    _plant_finish("suzumushi")
+
+
+def oomurasaki3():
+    """The great purple emperor (oomurasaki, Japan's butterfly), wings open: dark brown with the shining violet near the
+    body, rows of cream spots, the red spot by each hind wing's corner, veins running out to a scalloped edge, the furry
+    body and the clubbed antennae."""
+    rnd = _plant_start(346)
+    brown, violet, cream, red = rgb(58, 40, 30), rgb(118, 82, 214), rgb(244, 236, 200), rgb(212, 62, 46)
+    for sgn in (-1, 1):
+        fore = [(sgn * 0.01, -0.03), (sgn * 0.08, -0.13), (sgn * 0.2, -0.17), (sgn * 0.27, -0.14), (sgn * 0.25, -0.06),
+                (sgn * 0.2, -0.01), (sgn * 0.12, 0.0), (sgn * 0.01, -0.01)]
+        _wing2(f"Fore{sgn}", (sgn * 0.01, -0.025), fore, brown, 0.055, tip=rgb(70, 52, 40), lift=0.01, edge=rgb(36, 26, 20),
+               veins=[(sgn * 0.12, -0.14), (sgn * 0.2, -0.16), (sgn * 0.25, -0.12), (sgn * 0.25, -0.07), (sgn * 0.2, -0.02), (sgn * 0.12, -0.005)],
+               spots=[(sgn * 0.08, -0.05, 0.045, violet), (sgn * 0.11, -0.07, 0.03, violet)] +
+                     [(sgn * (0.15 + 0.028 * k_), -0.13 + 0.012 * k_, 0.011 - 0.001 * k_, cream) for k_ in range(4)] +
+                     [(sgn * 0.21, -0.07, 0.01, cream), (sgn * 0.18, -0.045, 0.009, cream), (sgn * 0.15, -0.03, 0.008, cream)])
+        hind = [(sgn * 0.01, -0.005), (sgn * 0.1, 0.01), (sgn * 0.19, 0.05), (sgn * 0.2, 0.1), (sgn * 0.15, 0.16), (sgn * 0.08, 0.17),
+                (sgn * 0.03, 0.12), (sgn * 0.01, 0.03)]
+        _wing2(f"Hind{sgn}", (sgn * 0.008, -0.005), hind, brown, 0.052, tip=rgb(76, 58, 44), lift=0.008, edge=rgb(36, 26, 20),
+               veins=[(sgn * 0.12, 0.02), (sgn * 0.18, 0.06), (sgn * 0.19, 0.11), (sgn * 0.14, 0.155), (sgn * 0.08, 0.16), (sgn * 0.04, 0.12)],
+               spots=[(sgn * 0.07, 0.05, 0.045, violet), (sgn * 0.11, 0.14, 0.012, red)] +
+                     [(sgn * (0.12 + 0.02 * k_), 0.05 + 0.025 * k_, 0.009, cream) for k_ in range(3)])
+        _antenna2(f"Antenna{sgn}", [(sgn * 0.005, -0.065, 0.06), (sgn * 0.03, -0.11, 0.07), (sgn * 0.05, -0.15, 0.075)], 0.0015,
+                  rgb(30, 24, 20), club=(3, 2.4))
+        for j, y in enumerate((-0.045, -0.03, -0.015)):
+            _leg2(f"L{sgn}{j}", [(sgn * 0.006, y, 0.045), (sgn * 0.02, y, 0.04), (sgn * 0.035, y + (j - 1) * 0.012, 0.015),
+                                 (sgn * 0.045, y + (j - 1) * 0.02, 0.0)], 0.0022, brown, spines=0, tarsi=3)
+    pat(_segment("Thorax", -0.06, 0.0, [(0, 0.012), (0.5, 0.02), (1.0, 0.016)], 0.055, rgb(54, 44, 36), flat=0.9), "fibre")
+    pat(_segment("Abdomen", -0.002, 0.09, [(0, 0.014), (0.4, 0.015), (1.0, 0.004)], 0.05, rgb(80, 66, 50), flat=0.9), "fibre")
+    _segment("Head", -0.075, -0.056, [(0, 0.008), (0.5, 0.014), (1.0, 0.012)], 0.058, rgb(44, 36, 30), flat=0.9)
+    for k_ in range(40):  # (the fur round the thorax)
+        a = rnd.uniform(0, math.tau)
+        y = rnd.uniform(-0.055, -0.005)
+        p_ = Vector((math.cos(a) * 0.018, y, 0.055 + math.sin(a) * 0.016))
+        rod(f"Fur{k_}", tuple(p_), tuple(p_ + Vector((math.cos(a) * 0.006, rnd.uniform(-0.002, 0.002), math.sin(a) * 0.005))), 0.0009,
+            rgb(110, 92, 70))
+    _plant_finish("oomurasaki")
+
+
+ALL.update({"kabutomushi": kabutomushi3, "kuwagata": kuwagata3, "hotaru": hotaru3, "tamamushi": tamamushi3,
+            "suzumushi": suzumushi3, "oomurasaki": oomurasaki3})
 
 
 if __name__ == "__main__":

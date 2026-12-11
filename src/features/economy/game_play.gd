@@ -1352,7 +1352,9 @@ func _reason(error: StringName) -> String:
 		&"not_enough_fox":
 			return tr("Not enough kokorozuke yet.")
 		&"needs_net":
-			return tr("Beetles are caught with the insect net (the tool shop).")
+			return tr("Animals are caught with the net, from Tama's store.")
+		&"needs_cleaning_tool":  # (polish-02 #31: no collect points: the forest's trees, rocks and bushes take the tool)
+			return tr("This takes the clearing tool, from Tama's store.")
 		&"no_cleaning_tool":
 			return tr("Clearing a tree takes the cleaning tool (the tool shop).")
 		&"missing_ingredients":
@@ -4960,34 +4962,22 @@ static func gather_key(index: int, place: StringName = &"farm") -> String:
 	return "gather:%d" % index if place == &"farm" else "gather:%s:%d" % [place, index]  # (the farm's old keys stay)
 
 
-## What a gathering spot gives: its model says (fallen wood, rocks, bamboo).
-static func gather_material(piece: PlacePiece) -> String:
-	var path: String = piece.model.resource_path if piece.model != null else ""
-	if path.contains("rock"):
-		return "stone"
-	if path.contains("bamboo"):
-		return "bamboo"
-	if path.contains("fern"):  # (polish-01 item 26: the forest's herbs, mushrooms and beetle trees)
-		return "yomogi"
-	if path.contains("mushroom"):
-		return "matsutake"
-	if path.contains("/tree_"):
-		return "kabutomushi"
-	return "wood"
-
-
 func _gather(p: PlaceBase, index: int) -> void:
 	var key := gather_key(index, p.place_id)
 	var left: int = MarketRules.gather_left(game, key)
 	if left > 0:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
 		return
-	var material: String = gather_material(p.layout.pieces[index])
-	var r: BackendResult = await ask(&"gather", {"spot": key, "material": material})
+	var r: BackendResult = await ask(&"gather", {"spot": key})  # (polish-02 #31: the rules know what stands there)
 	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
 		return
-	var item: ItemData = game.items.get(StringName(material)) as ItemData
+	var material: String = String(r.data.item)
+	var tier: int = int(r.data.get("tier", 0))
+	if tier >= RarityTier.Tier.RARE:  # (a rare find told, in its tier's name)
+		var t := load("res://data/rarity/%s.tres" % String(RarityTier.Tier.keys()[tier]).to_lower()) as RarityTier
+		hud.toast(tr("%s find: %s!") % [tr(t.display_name) if t != null else "", Icons.name_of(material)])
+		_sound(&"chime")
 	_sound(&"pop")
 	_shake(p.piece_nodes[index])  # (the spot rustles as it gives: after the rule said yes)
 	var at: Vector3 = p.piece_nodes[index].position + Vector3(0, 1.2, 0)
@@ -5209,10 +5199,15 @@ func _show_orchard(p: PlaceBase) -> void:
 			continue
 		var node: Node3D = p.piece_nodes[i]
 		if piece.kind == PlacePiece.Kind.GATHER:
-			var grown: bool = MarketRules.gather_left(game, gather_key(i, p.place_id)) <= 0
-			if gather_material(piece) == "kabutomushi":
-				continue  # (a beetle tree stays a tree; the beetle is what comes back)
-			node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
+			var key: String = gather_key(i, p.place_id)
+			var grown: bool = MarketRules.gather_left(game, key) <= 0
+			var critter: bool = MarketRules.group_of(piece) == "critter"
+			if not critter:  # (an old tree stays a tree; the animal on it is what comes back)
+				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.55), 0.2)
+			# polish-02 #31: what stands there now, shown above it: always an animal, else anything past Common
+			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and p is ForestBase else null
+			var show: bool = find != null and (critter or find.tier > RarityTier.Tier.COMMON)
+			_marker(node, String(find.item) if show else "", 3.6 if critter else 1.8, "", false, true)
 			continue
 		if piece.kind == PlacePiece.Kind.FISHING:  # (a lock while its water is closed; its catch when it bites)
 			var water: String = water_of(piece)
@@ -5485,9 +5480,10 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			var spots: PlaceLayout = forest.layout if forest != null and forest.layout != null else load(ForestBase.LAYOUT) as PlaceLayout
 			for i: int in spots.pieces.size():
 				var piece: PlacePiece = spots.pieces[i]
-				if piece.kind == PlacePiece.Kind.GATHER and gather_material(piece) != "kabutomushi" \
-						and MarketRules.gather_left(game, gather_key(i, &"forest")) <= 0:
-					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i, &"forest"), "material": gather_material(piece)}, who)
+				var find: ForestFindData = MarketRules.forest_find(game, gather_key(i, &"forest")) if piece.kind == PlacePiece.Kind.GATHER else null
+				if find != null and int(game.farm_items.get(String(find.tool), 0)) > 0 \
+						and MarketRules.gather_left(game, gather_key(i, &"forest")) <= 0:  # (#31: with the player's tools)
+					var r: BackendResult = await _staff_ask(&"gather", {"spot": gather_key(i, &"forest")}, who)
 					if r.accepted:
 						if forest != null and forest.is_inside_tree() and i < forest.piece_nodes.size() and forest.piece_nodes[i] != null:
 							_staff_float(forest, forest.piece_nodes[i].position + Vector3(0, 1, 0), "+%d" % int(r.data.count))
@@ -6757,6 +6753,21 @@ func overnight_shot(name: String) -> void:
 					fp.set_hour(10.5)
 				fp.camera.target_position = Vector3(0.0, 0, 2.0)
 				fp.camera.target_zoom = 0.62)
+		"forest_finds":  # (polish-02 #31: an old tree with its animal shown over it, close)
+			game.guides_seen.append("forest")
+			places.switch_to(&"forest")
+			await get_tree().create_timer(1.5).timeout
+			var ff := places.places[&"forest"] as PlaceBase
+			if ff.has_method("set_hour"):
+				ff.set_hour(10.5)
+			_show_orchard(ff)
+			for i: int in ff.layout.pieces.size():
+				var piece: PlacePiece = ff.layout.pieces[i]
+				var find: ForestFindData = MarketRules.forest_find(game, gather_key(i, &"forest")) if piece.kind == PlacePiece.Kind.GATHER else null
+				if find != null and find.group == &"critter" and find.tier >= RarityTier.Tier.UNCOMMON:
+					ff.camera.target_position = ff.piece_nodes[i].position
+					ff.camera.target_zoom = 0.1
+					break
 		"fishermen":  # (polish-01 item 30: Old Tetsu and Sota fishing)
 			places.switch_to(&"market")
 			get_tree().create_timer(2.5).timeout.connect(func() -> void:

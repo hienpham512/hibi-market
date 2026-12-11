@@ -99,6 +99,9 @@ msgstr "%s vous a apporté un cadeau : %s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s a perdu quelque chose : %s. Ça brille là où c'est tombé."
 
+msgid "%s find: %s!"
+msgstr "Trouvaille %s : %s !"
+
 msgid "%s has a new story chapter"
 msgstr "%s a un nouveau chapitre d'histoire"
 
@@ -459,6 +462,9 @@ msgstr "Pêcheur à la ligne"
 msgid "Animals"
 msgstr "Animaux"
 
+msgid "Animals are caught with the net, from Tama's store."
+msgstr "Les animaux s'attrapent au filet, chez Tama."
+
 msgid "Any day, afternoons"
 msgstr "N'importe quel jour, l'après-midi"
 
@@ -537,6 +543,9 @@ msgstr "Paravent en bambou"
 msgid "Bamboo shoots"
 msgstr "Pousses de bambou"
 
+msgid "Bamboo stand"
+msgstr "Bosquet de bambous"
+
 msgid "Bare soil"
 msgstr "Terre nue"
 
@@ -555,8 +564,8 @@ msgstr "Salle de bain"
 msgid "Bedroom"
 msgstr "Chambre"
 
-msgid "Beetles are caught with the insect net (the tool shop)."
-msgstr "Les scarabées s'attrapent avec le filet à insectes (boutique d'outils)."
+msgid "Bell cricket"
+msgstr "Grillon chanteur"
 
 msgid "Beloved"
 msgstr "Adoré"
@@ -1287,6 +1296,9 @@ msgstr "Emi"
 msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
 msgstr "Emi ne rate jamais une fête. Elle demande quand aura lieu la prochaine avant même de dire bonjour."
 
+msgid "Emperor butterfly"
+msgstr "Grand mars japonais"
+
 msgid "Empty lot: what shall we build?"
 msgstr "Terrain libre : que construire ?"
 
@@ -1373,6 +1385,9 @@ msgstr "Agrandir à %d animaux"
 
 msgid "Fair"
 msgstr "Foire"
+
+msgid "Fallen branch"
+msgstr "Branche tombée"
 
 msgid "Falling leaves"
 msgstr "Feuilles qui tombent"
@@ -1484,6 +1499,9 @@ msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
 
 msgid "Finish it now"
 msgstr "Terminer maintenant"
+
+msgid "Firefly"
+msgstr "Luciole"
 
 msgid "First goods on a shelf"
 msgstr "Premiers produits en rayon"
@@ -2091,6 +2109,9 @@ msgstr "La boutique d'outils d'Iwao"
 msgid "Izakaya"
 msgstr "Izakaya"
 
+msgid "Jewel beetle"
+msgstr "Bupreste"
+
 msgid "Jiro"
 msgstr "Jiro"
 
@@ -2463,6 +2484,9 @@ msgstr "Matsuri-san"
 msgid "Matsutake"
 msgstr "Matsutake"
 
+msgid "Matsutake ring"
+msgstr "Cercle de matsutakes"
+
 msgid "Max"
 msgstr "Max"
 
@@ -2564,6 +2588,12 @@ msgstr "Le matin au bord de la rivière (il faut la poissonnerie)"
 
 msgid "Mornings, errands"
 msgstr "Le matin, pour des courses"
+
+msgid "Moss"
+msgstr "Mousse"
+
+msgid "Mossy rock"
+msgstr "Rocher moussu"
 
 msgid "Mossy rocks"
 msgstr "Rochers moussus"
@@ -2942,6 +2972,9 @@ msgstr "Le vieux Tetsu"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Le vieux Tetsu échange une histoire contre une tasse de thé. Aujourd'hui, c'est celle de la carpe grande comme un bateau."
+
+msgid "Old cedar log"
+msgstr "Vieux tronc de cèdre"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Vieil homme qui évente le charbon en fredonnant."
@@ -3447,6 +3480,9 @@ msgstr "au bord de l'eau"
 msgid "Roadside shrine"
 msgstr "Petit sanctuaire"
 
+msgid "Rocks"
+msgstr "Rochers"
+
 msgid "Room for %d now"
 msgstr "Place pour %d maintenant"
 
@@ -3803,6 +3839,9 @@ msgstr "Le personnel travaille seul et apprend en travaillant. Les salaires sont
 
 msgid "Staff wages"
 msgstr "Salaires"
+
+msgid "Stag beetle"
+msgstr "Lucane"
 
 msgid "Stalls"
 msgstr "Étals"
@@ -4323,6 +4362,9 @@ msgstr "Ce meuble va dans une autre pièce"
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Ce lieu sert ses clients tout seul. Un vendeur embauché sert plus vite et réapprovisionne, et il est payé chaque jour à minuit ; embauchez-le dans Personnel. C'est à vous de prendre les commandes."
 
+msgid "This takes the clearing tool, from Tama's store."
+msgstr "Il faut l'outil de défrichage, chez Tama."
+
 msgid "This tea... my late wife made it just like this."
 msgstr "Ce thé... ma défunte femme le préparait exactement ainsi."
 
@@ -4730,6 +4772,9 @@ msgstr "Oui, montrez-moi"
 
 msgid "Yomogi herbs"
 msgstr "Herbes yomogi"
+
+msgid "Yomogi patch"
+msgstr "Touffe de yomogi"
 
 msgid "Yoshi"
 msgstr "Yoshi"

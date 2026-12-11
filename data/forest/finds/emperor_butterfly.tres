@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"emperor_butterfly"
+display_name = "Emperor butterfly"
+group = &"critter"
+tool = &"net"
+item = &"oomurasaki"
+amount = Vector2i(1, 1)
+tier = 5
+respawn_seconds = 14400
+weight = 1.0

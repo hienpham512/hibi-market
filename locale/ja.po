@@ -99,6 +99,9 @@ msgstr "%sがおみやげを持ってきました：%s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
 
+msgid "%s find: %s!"
+msgstr "%sの発見：%s！"
+
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"
 
@@ -459,6 +462,9 @@ msgstr "釣り名人"
 msgid "Animals"
 msgstr "動物"
 
+msgid "Animals are caught with the net, from Tama's store."
+msgstr "動物は網で捕まえます。網はタマの店で。"
+
 msgid "Any day, afternoons"
 msgstr "どの日でも、午後"
 
@@ -537,6 +543,9 @@ msgstr "竹すだれ"
 msgid "Bamboo shoots"
 msgstr "たけのこ"
 
+msgid "Bamboo stand"
+msgstr "竹やぶ"
+
 msgid "Bare soil"
 msgstr "むき出しの土"
 
@@ -555,8 +564,8 @@ msgstr "風呂場"
 msgid "Bedroom"
 msgstr "寝室"
 
-msgid "Beetles are caught with the insect net (the tool shop)."
-msgstr "カブトムシは虫取り網で捕まえます（道具屋）。"
+msgid "Bell cricket"
+msgstr "鈴虫"
 
 msgid "Beloved"
 msgstr "皆に愛される"
@@ -1287,6 +1296,9 @@ msgstr "恵美"
 msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
 msgstr "恵美はお祭りを一度も逃しません。あいさつより先に、次のお祭りはいつか聞いてきます。"
 
+msgid "Emperor butterfly"
+msgstr "オオムラサキ"
+
 msgid "Empty lot: what shall we build?"
 msgstr "空き地：何を建てよう？"
 
@@ -1373,6 +1385,9 @@ msgstr "%d匹まで広げる"
 
 msgid "Fair"
 msgstr "市"
+
+msgid "Fallen branch"
+msgstr "落ちた枝"
 
 msgid "Falling leaves"
 msgstr "落ち葉"
@@ -1484,6 +1499,9 @@ msgstr "いい品物に、いい人たち。毎週来るよ！"
 
 msgid "Finish it now"
 msgstr "今すぐ終わらせる"
+
+msgid "Firefly"
+msgstr "蛍"
 
 msgid "First goods on a shelf"
 msgstr "初めての品出し"
@@ -2091,6 +2109,9 @@ msgstr "巌の道具屋"
 msgid "Izakaya"
 msgstr "居酒屋"
 
+msgid "Jewel beetle"
+msgstr "玉虫"
+
 msgid "Jiro"
 msgstr "次郎"
 
@@ -2463,6 +2484,9 @@ msgstr "祭さん"
 msgid "Matsutake"
 msgstr "松茸"
 
+msgid "Matsutake ring"
+msgstr "松茸の輪"
+
 msgid "Max"
 msgstr "最大"
 
@@ -2564,6 +2588,12 @@ msgstr "川辺の朝（魚屋が必要）"
 
 msgid "Mornings, errands"
 msgstr "朝、おつかい"
+
+msgid "Moss"
+msgstr "苔"
+
+msgid "Mossy rock"
+msgstr "苔むした岩"
 
 msgid "Mossy rocks"
 msgstr "苔むした岩"
@@ -2942,6 +2972,9 @@ msgstr "鉄じい"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "鉄じいさんはお茶一杯と昔話を交換します。今日は舟ほどもある鯉の話です。"
+
+msgid "Old cedar log"
+msgstr "古い杉の丸太"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "炭をあおぎながら鼻歌のおじいさん。"
@@ -3447,6 +3480,9 @@ msgstr "川辺の"
 msgid "Roadside shrine"
 msgstr "道端の祠"
 
+msgid "Rocks"
+msgstr "岩"
+
 msgid "Room for %d now"
 msgstr "%d匹まで入れます"
 
@@ -3803,6 +3839,9 @@ msgstr "仲間は自分で仕事をし、働くほど上達します。給料は
 
 msgid "Staff wages"
 msgstr "給料"
+
+msgid "Stag beetle"
+msgstr "クワガタ"
 
 msgid "Stalls"
 msgstr "屋台"
@@ -4323,6 +4362,9 @@ msgstr "これは別の部屋に置く物です"
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "この店はお客さんを自分で接客します。雇った売り子はもっと速く接客して品出しもし、毎日真夜中に給金が支払われます。「スタッフ」で雇えます。注文を受けるのはあなたです。"
 
+msgid "This takes the clearing tool, from Tama's store."
+msgstr "これには伐採道具が要ります。タマの店で。"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "この茶は…亡くなった家内がちょうどこんなふうに淹れてくれた。"
 
@@ -4730,6 +4772,9 @@ msgstr "はい、教えて"
 
 msgid "Yomogi herbs"
 msgstr "よもぎ"
+
+msgid "Yomogi patch"
+msgstr "よもぎの茂み"
 
 msgid "Yoshi"
 msgstr "義"

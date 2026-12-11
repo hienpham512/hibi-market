@@ -8,7 +8,7 @@ const LAYOUT: String = "res://data/forest/forest_base.tres"
 const CAMERA_LIMITS: String = "res://data/camera/forest_camera.tres"
 const TERRAIN: String = "res://data/terrain/forest_world.tres"
 ## The clearing (the forest's own trees stay out of it; its edge is the layout's ring of trees).
-const CLEARING: Rect2 = Rect2(-30.0, -24.0, 60.0, 46.0)
+const CLEARING: Rect2 = Rect2(-60.0, -48.0, 120.0, 92.0)  # (polish-02 #31: twice as big)
 
 
 func _init() -> void:

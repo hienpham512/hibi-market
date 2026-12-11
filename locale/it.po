@@ -99,6 +99,9 @@ msgstr "%s ti ha portato un regalo: %s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s ha perso qualcosa: %s. Brilla dove è caduto."
 
+msgid "%s find: %s!"
+msgstr "Scoperta %s: %s!"
+
 msgid "%s has a new story chapter"
 msgstr "%s ha un nuovo capitolo"
 
@@ -459,6 +462,9 @@ msgstr "Pescatore"
 msgid "Animals"
 msgstr "Animali"
 
+msgid "Animals are caught with the net, from Tama's store."
+msgstr "Gli animali si prendono con la rete, dal negozio di Tama."
+
 msgid "Any day, afternoons"
 msgstr "Qualsiasi giorno, il pomeriggio"
 
@@ -537,6 +543,9 @@ msgstr "Paravento di bambù"
 msgid "Bamboo shoots"
 msgstr "Germogli di bambù"
 
+msgid "Bamboo stand"
+msgstr "Boschetto di bambù"
+
 msgid "Bare soil"
 msgstr "Terra nuda"
 
@@ -555,8 +564,8 @@ msgstr "Bagno"
 msgid "Bedroom"
 msgstr "Camera da letto"
 
-msgid "Beetles are caught with the insect net (the tool shop)."
-msgstr "Gli scarabei si prendono con il retino (negozio di attrezzi)."
+msgid "Bell cricket"
+msgstr "Grillo campanella"
 
 msgid "Beloved"
 msgstr "Amato"
@@ -1287,6 +1296,9 @@ msgstr "Emi"
 msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
 msgstr "Emi non perde mai una festa. Chiede quando sarà la prossima prima ancora di salutare."
 
+msgid "Emperor butterfly"
+msgstr "Farfalla imperatore"
+
 msgid "Empty lot: what shall we build?"
 msgstr "Lotto vuoto: cosa costruiamo?"
 
@@ -1373,6 +1385,9 @@ msgstr "Amplia a %d animali"
 
 msgid "Fair"
 msgstr "Fiera"
+
+msgid "Fallen branch"
+msgstr "Ramo caduto"
 
 msgid "Falling leaves"
 msgstr "Foglie che cadono"
@@ -1484,6 +1499,9 @@ msgstr "Buona merce, brava gente. Tornerò ogni settimana!"
 
 msgid "Finish it now"
 msgstr "Finisci ora"
+
+msgid "Firefly"
+msgstr "Lucciola"
 
 msgid "First goods on a shelf"
 msgstr "Prime merci sul banco"
@@ -2091,6 +2109,9 @@ msgstr "Il negozio di attrezzi di Iwao"
 msgid "Izakaya"
 msgstr "Izakaya"
 
+msgid "Jewel beetle"
+msgstr "Bupreste"
+
 msgid "Jiro"
 msgstr "Jiro"
 
@@ -2463,6 +2484,9 @@ msgstr "Matsuri-san"
 msgid "Matsutake"
 msgstr "Matsutake"
 
+msgid "Matsutake ring"
+msgstr "Cerchio di matsutake"
+
 msgid "Max"
 msgstr "Max"
 
@@ -2564,6 +2588,12 @@ msgstr "Al mattino sul fiume (serve la pescheria)"
 
 msgid "Mornings, errands"
 msgstr "Al mattino, per commissioni"
+
+msgid "Moss"
+msgstr "Muschio"
+
+msgid "Mossy rock"
+msgstr "Roccia muschiosa"
 
 msgid "Mossy rocks"
 msgstr "Rocce muschiose"
@@ -2942,6 +2972,9 @@ msgstr "Il vecchio Tetsu"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Il vecchio Tetsu scambia una storia per una tazza di tè. Oggi è quella della carpa grande come una barca."
+
+msgid "Old cedar log"
+msgstr "Vecchio tronco di cedro"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "Vecchio che sventola il carbone canticchiando."
@@ -3447,6 +3480,9 @@ msgstr "sul fiume"
 msgid "Roadside shrine"
 msgstr "Edicola votiva"
 
+msgid "Rocks"
+msgstr "Rocce"
+
 msgid "Room for %d now"
 msgstr "Ora c'è posto per %d"
 
@@ -3803,6 +3839,9 @@ msgstr "Il personale lavora da sé e impara lavorando. Gli stipendi si pagano a 
 
 msgid "Staff wages"
 msgstr "Stipendi"
+
+msgid "Stag beetle"
+msgstr "Cervo volante"
 
 msgid "Stalls"
 msgstr "Bancarelle"
@@ -4323,6 +4362,9 @@ msgstr "Questo mobile va in un'altra stanza"
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "Questo posto serve da solo i suoi clienti. Un venditore assunto serve più in fretta e rifornisce, ed è pagato ogni giorno a mezzanotte; assumilo in Personale. Gli ordini li prendi tu."
 
+msgid "This takes the clearing tool, from Tama's store."
+msgstr "Serve l'attrezzo per sgombrare, dal negozio di Tama."
+
 msgid "This tea... my late wife made it just like this."
 msgstr "Questo tè... la mia defunta moglie lo faceva proprio così."
 
@@ -4730,6 +4772,9 @@ msgstr "Sì, mostrami"
 
 msgid "Yomogi herbs"
 msgstr "Erbe yomogi"
+
+msgid "Yomogi patch"
+msgstr "Ciuffo di yomogi"
 
 msgid "Yoshi"
 msgstr "Yoshi"

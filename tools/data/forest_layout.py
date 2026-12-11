@@ -19,32 +19,50 @@ W = "res://assets/models/world/"
 KINDS = {"DECORATION": 0, "TREE": 5, "GATHER": 10}
 R = random.Random(26)
 
-GATHER = [  # model, x, z, yaw
-    (W + "farm_debris_a.glb", -16.0, 6.0, 30.0), (W + "farm_debris_a.glb", 15.0, -4.0, 200.0),
-    (W + "farm_debris_a.glb", -6.0, -14.0, 110.0), (W + "farm_debris_a.glb", 21.0, 10.0, 60.0),
-    (W + "nature_rocks_a.glb", -22.0, -6.0, 0.0), (W + "nature_rocks_a.glb", 9.0, -15.0, 140.0),
-    (W + "nature_rocks_a.glb", 24.0, -12.0, 80.0),
-    (W + "nature_bamboo_a.glb", -25.0, 12.0, 0.0), (W + "nature_bamboo_a.glb", -27.0, -14.0, 90.0),
-    (W + "nature_bamboo_a.glb", 27.0, 2.0, 45.0),
-    (W + "fern_clump_a.glb", -9.0, 10.0, 0.0), (W + "fern_clump_a.glb", 7.0, 6.0, 70.0),
-    (W + "fern_clump_a.glb", -12.0, -4.0, 150.0), (W + "fern_clump_a.glb", 13.0, 14.0, 20.0),
-    (W + "lawn_mushrooms_a.glb", -18.0, -12.0, 0.0), (W + "lawn_mushrooms_a.glb", 18.0, 3.0, 90.0),
-    (W + "lawn_mushrooms_a.glb", 3.0, -9.0, 200.0),
-    (W + "tree_maple_a.glb", -20.0, 16.0, 0.0), (W + "tree_ginkgo_a.glb", 4.0, -18.0, 0.0),
-    (W + "tree_maple_a.glb", 22.0, -3.0, 120.0),
+# polish-02 #31 (the owner: "make the forest much bigger; no collect points: tools"): spots by group, scattered through
+# a clearing twice as wide; what each holds is drawn by the rules from data/forest/finds (MarketRules.forest_find).
+GROUPS = [  # models a group's spots use, how many spots
+    ([W + "farm_debris_a.glb"], 14),                              # wood: fallen branches, old cedar logs
+    ([W + "nature_rocks_a.glb"], 12),                             # stone: rocks, mossy rocks
+    ([W + "nature_bamboo_a.glb"], 8),                             # bamboo
+    ([W + "fern_clump_a.glb", W + "lawn_mushrooms_a.glb"], 14),   # plants: yomogi, matsutake
+    ([W + "tree_maple_a.glb", W + "tree_ginkgo_a.glb"], 14),      # old trees: the animals (crickets .. the emperor butterfly)
 ]
+SPOT_ROOM = 6.5
+
+
+def gather_spots():
+    rnd = random.Random(31)
+    x0, z0, w, d = CLEARING
+    taken, out = [], []
+    for models, n in GROUPS:
+        placed = 0
+        for _ in range(4000):
+            if placed >= n:
+                break
+            x, z = rnd.uniform(x0 + 4, x0 + w - 4), rnd.uniform(z0 + 5, z0 + d - 5)
+            if abs(x) < PATH_ROOM + 2.0:
+                continue
+            if any((x - a) ** 2 + (z - b) ** 2 < SPOT_ROOM * SPOT_ROOM for a, b in taken):
+                continue
+            taken.append((x, z))
+            out.append((models[placed % len(models)], round(x, 2), round(z, 2), round(rnd.uniform(0, 360), 1)))
+            placed += 1
+    return out
+
+
 DECOR = [  # the path's things: the way back to the farm, a small shrine at the top, firewood, stepping stones
-    (W + "farm_signpost.glb", "DECORATION", 2.2, 19.0, 0.0),
-    (W + "farm_hokora.glb", "DECORATION", 0.0, -21.0, 0.0),
-    (W + "stone_lantern_small_a.glb", "DECORATION", -2.4, -19.0, 0.0),
-    (W + "stone_lantern_small_a.glb", "DECORATION", 2.4, -19.0, 0.0),
-    (W + "farm_firewood.glb", "DECORATION", -4.5, 15.0, 90.0),
-    (W + "jizo_statue_a.glb", "DECORATION", 3.5, 8.0, -20.0),
+    (W + "farm_signpost.glb", "DECORATION", 2.2, 43.0, 0.0),
+    (W + "farm_hokora.glb", "DECORATION", 0.0, -45.0, 0.0),
+    (W + "stone_lantern_small_a.glb", "DECORATION", -2.4, -43.0, 0.0),
+    (W + "stone_lantern_small_a.glb", "DECORATION", 2.4, -43.0, 0.0),
+    (W + "farm_firewood.glb", "DECORATION", -4.5, 38.0, 90.0),
+    (W + "jizo_statue_a.glb", "DECORATION", 3.5, 10.0, -20.0),
     (W + "weed_clump_a.glb", "DECORATION", -6.0, 3.0, 0.0), (W + "weed_clump_b.glb", "DECORATION", 9.5, -2.0, 0.0),
     (W + "weed_clump_a.glb", "DECORATION", -14.0, 15.0, 40.0), (W + "weed_clump_b.glb", "DECORATION", 16.0, -10.0, 0.0),
 ]
-CLEARING = (-30.0, -24.0, 60.0, 46.0)  # x, z, width, depth (the camera's bounds)
-PATH = (-1.4, -20.0, 2.8, 42.0)
+CLEARING = (-60.0, -48.0, 120.0, 92.0)  # x, z, width, depth (the camera's bounds; polish-02 #31: twice as big)
+PATH = (-1.4, -44.0, 2.8, 88.0)
 TREES = [W + m for m in ("tree_pine_a.glb", "tree_maple_a.glb", "tree_ginkgo_a.glb", "tree_small_round_a.glb", "tree_pine_a.glb",
                          "tree_pine_a.glb")]
 UNDER = [W + m for m in ("fern_clump_a.glb", "weed_clump_a.glb", "weed_clump_b.glb", "fern_clump_a.glb", "lawn_flowers_a.glb",
@@ -54,7 +72,7 @@ PATH_ROOM = 2.6
 
 
 def _free(x, z, taken, room):
-    if abs(x) < PATH_ROOM + 0.6 and -21.0 < z < 23.0:
+    if abs(x) < PATH_ROOM + 0.6 and -45.0 < z < 47.0:
         return False
     return all((x - a) ** 2 + (z - b) ** 2 > room * room for a, b in taken)
 
@@ -62,11 +80,11 @@ def _free(x, z, taken, room):
 def woods():
     """The woods: trees everywhere in the clearing except the path and a glade round each spot, thicker toward the edge,
     and undergrowth (ferns, weeds, tall grass, flowers, stones) between them. Fixed seed: the same forest each run."""
-    spots = [(x, z) for _m, x, z, _y in GATHER] + [(x, z) for _m, _k, x, z, _y in DECOR]
+    spots = [(x, z) for _m, x, z, _y in GATHER] + [(x, z) for _m, _k, x, z, _y in DECOR]  # noqa (GATHER set in main)
     trees, under = [], []
     x0, z0, w, d = CLEARING
-    for _ in range(4000):
-        if len(trees) >= 150:
+    for _ in range(16000):
+        if len(trees) >= 280:
             break
         x, z = R.uniform(x0 - 2, x0 + w + 2), R.uniform(z0 - 2, z0 + d + 2)
         edge = min(x - x0, x0 + w - x, z - z0, z0 + d - z)
@@ -75,8 +93,8 @@ def woods():
         if not _free(x, z, [(a, b) for a, b in spots], GLADE) or not _free(x, z, [(a, b) for _m, _k, a, b, _y in trees], 2.6):
             continue
         trees.append((R.choice(TREES), "TREE", round(x, 2), round(z, 2), round(R.uniform(0, 360), 1)))
-    for _ in range(4000):
-        if len(under) >= 140:
+    for _ in range(12000):
+        if len(under) >= 240:
             break
         x, z = R.uniform(x0, x0 + w), R.uniform(z0, z0 + d)
         if not _free(x, z, spots, 1.6) or not _free(x, z, [(a, b) for _m, _k, a, b, _y in under], 1.3):
@@ -96,11 +114,11 @@ script = ExtResource("1_t")
 size = Vector2(320, 300)
 centre = Vector2(0, 0)
 step = 2.0
-flats = Array[Rect2]([Rect2(-32.0, -26.0, 64.0, 50.0)])
+flats = Array[Rect2]([Rect2(-62.0, -50.0, 124.0, 96.0)])
 flat_margin = 5.0
 hills = 4.2
-mountains = Array[Vector4]([Vector4(-50, -60, 40, 30), Vector4(10, -72, 46, 36), Vector4(64, -40, 34, 26), Vector4(-72, 4, 34, 22), Vector4(66, 18, 30, 20), Vector4(-40, 62, 28, 14), Vector4(48, 60, 28, 14)])
-lakes = Array[Vector4]([Vector4(23.0, 17.0, 3.5, 2.5)])
+mountains = Array[Vector4]([Vector4(-90, -96, 40, 30), Vector4(10, -110, 46, 36), Vector4(110, -60, 34, 26), Vector4(-118, 4, 34, 22), Vector4(112, 30, 30, 20), Vector4(-70, 100, 28, 14), Vector4(80, 100, 28, 14)])
+lakes = Array[Vector4]([Vector4(40.0, 30.0, 4.5, 3.0)])
 lake_depth = -2.5
 seed = 26
 ''')
@@ -111,15 +129,17 @@ seed = 26
 
 [resource]
 script = ExtResource("1_cl")
-max_distance = 60.0
+max_distance = 72.0
 fov = 30.0
 pitch_far = 55.0
 pitch_near = 40.0
-bounds = Rect2(-30, -24, 60, 46)
+bounds = Rect2(-60, -48, 120, 92)
 ''')
 
 
 def main():
+    global GATHER
+    GATHER = gather_spots()
     pieces = [(m, "GATHER", x, z, y) for m, x, z, y in GATHER] + DECOR + woods()
     paths = []
     for p in pieces:
@@ -137,7 +157,7 @@ def main():
                   f"kind = {KINDS[kind]}", f"position = Vector3({x}, 0, {z})", f"yaw_degrees = {yaw}", ""]
     refs = ", ".join(f'SubResource("piece_{i}")' for i in range(len(pieces)))
     lines += ["[resource]", 'script = ExtResource("s_layout")', f'pieces = Array[ExtResource("s_piece")]([{refs}])',
-              "street = Rect2(%s, %s, %s, %s)" % PATH, "walk_z = 0.0", "gate_point = Vector3(0, 0, 22.0)",
+              "street = Rect2(%s, %s, %s, %s)" % PATH, "walk_z = 0.0", "gate_point = Vector3(0, 0, 46.0)",
               "camera_start = Vector3(0.0, 0, 2.0)", "no_grass = Array[Rect2]([])", ""]
     os.makedirs("data/forest", exist_ok=True)
     open("data/forest/forest_base.tres", "w", encoding="utf-8").write("\n".join(lines))

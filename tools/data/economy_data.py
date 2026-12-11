@@ -120,6 +120,13 @@ MATERIALS = [
     # polish-01 item 26: the forest's finds (herbs by the path, beetles caught with the net)
     ("yomogi", "Yomogi herbs", 6, (0.42, 0.58, 0.40)),
     ("kabutomushi", "Rhinoceros beetle", 18, (0.30, 0.16, 0.08)),
+    # polish-02 #31: the forest's new finds (data/forest/finds), priced by rarity
+    ("koke", "Moss", 10, (0.40, 0.56, 0.30)),
+    ("suzumushi", "Bell cricket", 10, (0.20, 0.16, 0.12)),
+    ("kuwagata", "Stag beetle", 32, (0.14, 0.10, 0.08)),
+    ("hotaru", "Firefly", 55, (0.95, 0.85, 0.30)),
+    ("tamamushi", "Jewel beetle", 90, (0.20, 0.62, 0.40)),
+    ("oomurasaki", "Emperor butterfly", 160, (0.44, 0.34, 0.80)),
 ]
 # The waters' catch (kind 4, D92): id, name, price, colour, unlock, xp, water
 CATCH = [

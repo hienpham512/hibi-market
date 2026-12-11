@@ -2185,15 +2185,81 @@ func _pick_fruit(r: BackendRequest) -> BackendResult:
 	return out
 
 
-## When a gathering spot can be gathered again (0 when ready now).
+## When a gathering spot can be gathered again (0 when ready now): its last find's own time (polish-02 #31).
 static func gather_left(state: GameState, spot: String) -> int:
 	if not state.gathered.has(spot):
 		return 0
-	return maxi(0, int(state.gathered[spot]) + GATHER_SECONDS - state.now())
+	return maxi(0, int(state.gathered[spot]) + int(state.gather_wait.get(spot, GATHER_SECONDS)) - state.now())
+
+
+# --- polish-02 #31: the forest's finds ---------------------------------------------------------------------------------
+
+const FINDS_DIR: String = "res://data/forest/finds"
+static var _finds: Array[ForestFindData] = []
+static var _forest_layout: PlaceLayout = null
+
+
+static func forest_finds() -> Array[ForestFindData]:
+	if _finds.is_empty():
+		for f: String in ResourceLoader.list_directory(FINDS_DIR):
+			var d := load(FINDS_DIR.path_join(f.trim_suffix(".remap"))) as ForestFindData if f.contains(".tres") else null
+			if d != null:
+				_finds.append(d)
+		_finds.sort_custom(func(a: ForestFindData, b: ForestFindData) -> bool: return String(a.id) < String(b.id))
+	return _finds
+
+
+## A forest spot's group, from the forest's own layout (never the client's word): what stands at piece `index`.
+static func forest_group(index: int) -> String:
+	if _forest_layout == null:
+		_forest_layout = load(ForestBase.LAYOUT) as PlaceLayout
+	if _forest_layout == null or index < 0 or index >= _forest_layout.pieces.size():
+		return ""
+	var piece: PlacePiece = _forest_layout.pieces[index]
+	return group_of(piece) if piece.kind == PlacePiece.Kind.GATHER else ""
+
+
+## What kind of spot a piece is, by its model: a fallen branch (wood), rocks, bamboo, plants (ferns, mushrooms), or an
+## old tree where the animals are (critter).
+static func group_of(piece: PlacePiece) -> String:
+	var path: String = piece.model.resource_path if piece.model != null else ""
+	if path.contains("rock"):
+		return "stone"
+	if path.contains("bamboo"):
+		return "bamboo"
+	if path.contains("fern") or path.contains("mushroom"):
+		return "plant"
+	if path.contains("/tree_"):
+		return "critter"
+	return "wood"
+
+
+## The find standing at a forest spot now: drawn from its group by rarity shares, the same all through one growth
+## (seeded by the spot and when it was last gathered), so the view, the rules and a helper all see the same.
+static func forest_find(state: GameState, spot: String) -> ForestFindData:
+	var group: String = forest_group(int(spot.get_slice(":", 2))) if spot.begins_with("gather:forest:") else ""
+	var pool: Array[ForestFindData] = []
+	var total: float = 0.0
+	for f: ForestFindData in forest_finds():
+		if String(f.group) == group:
+			pool.append(f)
+			total += f.weight
+	if pool.is_empty():
+		return null
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%d" % [spot, int(state.gathered.get(spot, 0))])
+	var roll: float = rng.randf() * total
+	for f: ForestFindData in pool:
+		roll -= f.weight
+		if roll <= 0.0:
+			return f
+	return pool.back()
 
 
 func _gather(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
+	if spot.begins_with("gather:forest:"):
+		return _gather_forest(spot, r)
 	var material := String(r.payload.get("material", ""))
 	if not spot.begins_with("gather:") or not (GATHER_MATERIALS.has(material) or FOREST_FINDS.has(material)):
 		return _no(&"bad_request")
@@ -2214,6 +2280,30 @@ func _gather(r: BackendRequest) -> BackendResult:
 	game.record(&"gather")
 	var out := _ok()
 	out.data = {"item": material, "count": n}
+	_drop(out, "gather", r)
+	return out
+
+
+## Polish-02 #31: a forest find taken with its tool (the clearing tool or the net); the spot grows back on its own time.
+func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
+	var find: ForestFindData = forest_find(game, spot)
+	if find == null:
+		return _no(&"bad_request")
+	if gather_left(game, spot) > 0:
+		return _no(&"not_ready")
+	if int(game.farm_items.get(String(find.tool), 0)) <= 0:
+		return _no(StringName("needs_" + String(find.tool)))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%d:n" % [spot, game.now() / 60])  # (the rules decide how many, never the client)
+	var n: int = rng.randi_range(find.amount.x, find.amount.y)
+	game.add_item(find.item, n)
+	game.gathered[spot] = game.now()
+	game.gather_wait[spot] = find.respawn_seconds
+	game.add_xp(2 + 2 * int(find.tier))
+	game.record(&"gather")
+	game.record(StringName("find_" + String(find.id)))
+	var out := _ok()
+	out.data = {"item": String(find.item), "count": n, "find": String(find.id), "tier": int(find.tier)}
 	_drop(out, "gather", r)
 	return out
 

@@ -99,6 +99,9 @@ msgstr "%s给你带来了礼物：%s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s掉了东西：%s。它在掉落的地方发着光。"
 
+msgid "%s find: %s!"
+msgstr "%s发现：%s！"
+
 msgid "%s has a new story chapter"
 msgstr "%s的故事有了新章节"
 
@@ -459,6 +462,9 @@ msgstr "垂钓者"
 msgid "Animals"
 msgstr "动物"
 
+msgid "Animals are caught with the net, from Tama's store."
+msgstr "动物要用网捉，网在多摩的店里买。"
+
 msgid "Any day, afternoons"
 msgstr "任何日子的下午"
 
@@ -537,6 +543,9 @@ msgstr "竹帘"
 msgid "Bamboo shoots"
 msgstr "竹笋"
 
+msgid "Bamboo stand"
+msgstr "竹丛"
+
 msgid "Bare soil"
 msgstr "裸露的土地"
 
@@ -555,8 +564,8 @@ msgstr "浴室"
 msgid "Bedroom"
 msgstr "卧室"
 
-msgid "Beetles are caught with the insect net (the tool shop)."
-msgstr "甲虫要用捕虫网捉（工具店）。"
+msgid "Bell cricket"
+msgstr "铃虫"
 
 msgid "Beloved"
 msgstr "深受喜爱"
@@ -1287,6 +1296,9 @@ msgstr "惠美"
 msgid "Emi never misses a festival. She asks when the next one is before she even says hello."
 msgstr "惠美从不错过任何祭典。她还没打招呼就先问下一场是什么时候。"
 
+msgid "Emperor butterfly"
+msgstr "大紫蛱蝶"
+
 msgid "Empty lot: what shall we build?"
 msgstr "空地：建点什么呢？"
 
@@ -1373,6 +1385,9 @@ msgstr "扩建到 %d 只"
 
 msgid "Fair"
 msgstr "集市"
+
+msgid "Fallen branch"
+msgstr "落枝"
 
 msgid "Falling leaves"
 msgstr "落叶"
@@ -1484,6 +1499,9 @@ msgstr "好货，好人。我每周都会来！"
 
 msgid "Finish it now"
 msgstr "立即完成"
+
+msgid "Firefly"
+msgstr "萤火虫"
 
 msgid "First goods on a shelf"
 msgstr "第一次上架"
@@ -2091,6 +2109,9 @@ msgstr "岩男的工具店"
 msgid "Izakaya"
 msgstr "居酒屋"
 
+msgid "Jewel beetle"
+msgstr "吉丁虫"
+
 msgid "Jiro"
 msgstr "次郎"
 
@@ -2463,6 +2484,9 @@ msgstr "祭先生"
 msgid "Matsutake"
 msgstr "松茸"
 
+msgid "Matsutake ring"
+msgstr "松茸圈"
+
 msgid "Max"
 msgstr "最多"
 
@@ -2564,6 +2588,12 @@ msgstr "河边的早晨（需要鱼铺）"
 
 msgid "Mornings, errands"
 msgstr "早晨，跑腿"
+
+msgid "Moss"
+msgstr "苔藓"
+
+msgid "Mossy rock"
+msgstr "长苔的岩石"
 
 msgid "Mossy rocks"
 msgstr "青苔石"
@@ -2942,6 +2972,9 @@ msgstr "老铁"
 
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
+
+msgid "Old cedar log"
+msgstr "老杉木"
 
 msgid "Old man who fans the charcoal and hums."
 msgstr "一边扇炭火一边哼歌的老爷爷。"
@@ -3447,6 +3480,9 @@ msgstr "河畔的"
 msgid "Roadside shrine"
 msgstr "路边小祠"
 
+msgid "Rocks"
+msgstr "岩石"
+
 msgid "Room for %d now"
 msgstr "现在可容纳 %d 只"
 
@@ -3803,6 +3839,9 @@ msgstr "员工会自己工作，越做越熟练。工资在每天结束时支付
 
 msgid "Staff wages"
 msgstr "员工工资"
+
+msgid "Stag beetle"
+msgstr "锹形虫"
 
 msgid "Stalls"
 msgstr "摊位"
@@ -4323,6 +4362,9 @@ msgstr "这件家具属于另一个房间"
 msgid "This place serves its customers by itself. A hired seller serves faster and restocks, and is paid every day at midnight; hire them in Staff. Orders are yours to take."
 msgstr "这家店会自己接待顾客。雇来的店员接待更快并会补货，每天午夜领工钱；在“员工”里雇用。订单由你亲自接。"
 
+msgid "This takes the clearing tool, from Tama's store."
+msgstr "这需要清理工具，在多摩的店里买。"
+
 msgid "This tea... my late wife made it just like this."
 msgstr "这茶……我过世的妻子就是这样泡的。"
 
@@ -4730,6 +4772,9 @@ msgstr "好，教我吧"
 
 msgid "Yomogi herbs"
 msgstr "艾草"
+
+msgid "Yomogi patch"
+msgstr "艾草丛"
 
 msgid "Yoshi"
 msgstr "义"

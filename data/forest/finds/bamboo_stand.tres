@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"bamboo_stand"
+display_name = "Bamboo stand"
+group = &"bamboo"
+tool = &"cleaning_tool"
+item = &"bamboo"
+amount = Vector2i(2, 3)
+tier = 0
+respawn_seconds = 600
+weight = 50.0

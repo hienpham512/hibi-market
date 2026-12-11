@@ -45,6 +45,7 @@ var guides_seen: Array = []
 var stall_seats: Dictionary = {}
 var land_v2: bool = true
 var order_season: String = ""
+var gather_wait: Dictionary = {}  # forest spot -> seconds it takes to grow back after its last find (polish-02 #31)
 var goals_seen: Array = []
 var field_bought: Array = []
 var paddy_bought: Array = []
@@ -448,6 +449,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"guides_seen": [],      # first-time guides already shown (D267)
 	"stall_seats": {},      # store -> seats bought beside it (polish-01 item 13, D284)
 	"land_v2": true,        # farm_land counts single plots (polish-01 item 19, D288)
+	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)
 	"goals_seen": [],       # goals already shown once (polish-02 #9: met when first shown → claimed at once)
 	"field_bought": [],     # field plot ordinals bought (polish-02 #14, D306)
