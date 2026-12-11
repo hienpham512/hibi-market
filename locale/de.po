@@ -2820,6 +2820,9 @@ msgstr "Noch nichts baubar (Geld oder Weg fehlt)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Nichts für diesen Ort im Lager: an der Farm anbauen oder herstellen."
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "Noch nichts im Lager: Wähle eine Kategorie zum Kaufen."
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "Nichts zum Platzieren im Lagerhaus: Kauf Dekorationen im Laden."
 
@@ -3077,6 +3080,9 @@ msgstr "Foto gespeichert: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Wähle eine Dekoration aus dem Katalog."
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "Zuerst ein Teil aufheben (anklicken), dann Einlagern."
 
 msgid "Pick the fruit"
 msgstr "Früchte pflücken"

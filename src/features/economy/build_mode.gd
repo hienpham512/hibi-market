@@ -83,41 +83,12 @@ func finish(keep: bool) -> void:
 ## The bar at the bottom while building: Place on the left; Cancel and Done on the right.
 func _show_bar(on: bool) -> void:
 	if _bar == null or not is_instance_valid(_bar):
-		_bar = Control.new()
-		_bar.set_anchors_preset(Control.PRESET_FULL_RECT)
-		_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var bar: BuildBar = BuildBar.make()  # (polish-02 #4: the bar both build modes share)
+		bar.place_pressed.connect(open_place)
+		bar.cancel_pressed.connect(func() -> void: finish(false))
+		bar.done_pressed.connect(func() -> void: finish(true))
+		_bar = bar
 		hud.add_child(_bar)
-		var left: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-		left.anchor_top = 1.0
-		left.anchor_bottom = 1.0
-		left.offset_left = 24
-		left.offset_top = -170  # (above the day's clock)
-		left.offset_bottom = -96
-		left.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		_bar.add_child(left)
-		var place: Button = Icons.round_button("build", tr("Place..."), 48.0, &"primary")
-		place.pressed.connect(open_place)
-		left.add_child(Icons.captioned(place, tr("Place..."), 70.0))
-		var right: UiPanel = UiPanel.make(&"tag", Vector4(12, 6, 12, 6))
-		right.anchor_left = 1.0
-		right.anchor_right = 1.0
-		right.anchor_top = 1.0
-		right.anchor_bottom = 1.0
-		right.offset_right = -24
-		right.offset_top = -100
-		right.offset_bottom = -16
-		right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		right.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		_bar.add_child(right)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 12)
-		right.add_child(row)
-		var cancel: Button = Icons.round_button("close", tr("Cancel: undo this session"), 44.0, &"cancel")
-		cancel.pressed.connect(func() -> void: finish(false))
-		row.add_child(Icons.captioned(cancel, tr("Cancel"), 62.0))
-		var done: Button = Icons.round_button("check", tr("Done (G)"), 48.0, &"primary")
-		done.pressed.connect(func() -> void: finish(true))
-		row.add_child(Icons.captioned(done, tr("Done"), 62.0))
 	_bar.visible = on
 	hud.set_dock_visible(not on)  # (while building, the dock steps aside: Hibi Town's build bar)
 

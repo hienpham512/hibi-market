@@ -2820,6 +2820,9 @@ msgstr "Пока ничего не построить (не хватает де�
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "На складе нет товара для этого места: вырастите или сделайте на ферме."
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "На складе пока пусто: выберите раздел, чтобы купить."
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "На складе нечего ставить: купите украшения в лавке."
 
@@ -3077,6 +3080,9 @@ msgstr "Фото сохранено: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Выберите украшение в каталоге."
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "Сначала возьмите предмет (щелчок), затем «Убрать»."
 
 msgid "Pick the fruit"
 msgstr "Собрать плоды"

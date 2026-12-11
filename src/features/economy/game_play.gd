@@ -43,7 +43,7 @@ func _ready() -> void:
 			if not builder.active:
 				builder.toggle()
 			builder.open_catalogue()
-			builder._choose_category(9))
+			builder._choose_category(10))
 	hud.book_pressed.connect(open_books)
 	hud.build_pressed.connect(func() -> void:
 		if place() is MarketBase:

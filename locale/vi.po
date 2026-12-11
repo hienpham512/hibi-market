@@ -2820,6 +2820,9 @@ msgstr "Chưa xây được gì (thiếu tiền hoặc thiếu đường)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "Kho không có hàng cho chỗ này: hãy trồng hoặc làm ở nông trại."
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "Chưa có gì trong kho: chọn một mục để mua."
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "Trong kho không có gì để đặt: hãy mua đồ trang trí ở cửa hàng."
 
@@ -3077,6 +3080,9 @@ msgstr "Đã lưu ảnh: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "Chọn một đồ trang trí từ danh mục."
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "Nhấc một món lên trước (bấm vào), rồi Cất."
 
 msgid "Pick the fruit"
 msgstr "Hái quả"

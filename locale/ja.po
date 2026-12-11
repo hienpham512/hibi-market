@@ -2820,6 +2820,9 @@ msgstr "まだ何も建てられません（お金か道が足りません）。
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "このお店に出せる品が倉庫にありません。畑で育てるか作りましょう。"
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "まだ何もしまっていません：買うには分類を選んでください。"
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "倉に置ける物がありません。お店で飾りを買いましょう。"
 
@@ -3077,6 +3080,9 @@ msgstr "写真を保存しました：%s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "カタログから飾りを選びます。"
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "まず物を持ち上げて（クリック）、それからしまいます。"
 
 msgid "Pick the fruit"
 msgstr "実を摘む"

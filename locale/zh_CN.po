@@ -2820,6 +2820,9 @@ msgstr "还不能建造（缺钱或缺路）。"
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "仓库里没有这家店卖的东西：去农场种或做一些吧。"
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "仓库里还没有：选择一个分类来购买。"
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "仓库里没有可放的东西：去商店买些装饰吧。"
 
@@ -3077,6 +3080,9 @@ msgstr "照片已保存：%s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "从目录中选一件装饰。"
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "先拿起一件（点击它），再收起。"
 
 msgid "Pick the fruit"
 msgstr "摘果实"

@@ -4463,3 +4463,13 @@ ground_to_replace`: a 1-cell tile of another kind, not the old town's, and the n
 tile goes back to storage (free, like Store) and the result names it; undo puts it back. The painted look is the same
 path map with soft edges that paths and the ground under buildings already use (MarketWorld._paint_paths); painting
 grass over a path clears it. Test `test_repainting_a_tile`. The farm has no ground tiles, so this is the market's.
+
+## D329 — Polish-02 #4: one build mode bar for the market and the farm (11 Dec 2026)
+`BuildBar` (src/ui/game/build_bar.gd) is the one bar both build modes show (Hibi Town's BuildModePanel, as the farm had
+since polish-01 #25): Place... bottom left (the farm: what you have + the shop; the market: its catalogue window, now
+opening on a "You have" tab of what is in storage before the categories to buy), Cancel (✕: undoes the whole session,
+each step a request as Undo does) and Done bottom right. The market keeps Undo, Redo and More tools small beside
+Cancel; Store and Sell for half moved into More tools (they act on the piece picked up; Delete still stores the one
+under the mouse); moving is a click on a piece in both. Reading: the placing itself stays each place's own (the farm's
+free placement on contact footprints; the market's half-cell grid with paths and land, D327), because their rules
+differ; what the player sees and does is now the same.

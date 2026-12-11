@@ -10,6 +10,7 @@ extends Node
 signal changed
 
 const CATEGORIES: Array = [  # [name, line icon, piece categories]
+	["You have", "storehouse", [-1]],  # (polish-02 #4: what is in storage first, as the farm's Place window)
 	["Paths", "category_ground", [BuildPieceData.Category.GROUND]],
 	["Water edge", "pier", [BuildPieceData.Category.WATER_EDGE]],
 	["Bridges", "bridge", [BuildPieceData.Category.BRIDGE]],
@@ -34,7 +35,7 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 }
 
 ## (the words of the tables above, for the translation tool)
-const _WORDS_CATEGORIES: Array = ["Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
+const _WORDS_CATEGORIES: Array = ["You have", "Paths", "Water edge", "Bridges", "Stalls", "Stores", "Restaurants", "Boats", "Homes", "Services", "Decorations", "Land"]  # i18n
 const _WORDS_REASONS: Array = ["Outside the map", "Not your land yet", "Deep water", "Boats go on the water", "Too steep", "Can't stand here", "Something is already here", "It can't sit on that", "No more room on that"]  # i18n
 const _WORDS_REASONS_2: Array = ["It would block a path", "Its front needs a path", "Both ends on land, water between", "Must touch the land or a pier", "Unlocks at a higher level", "Not enough money", "Part of the old town"]  # i18n
 const _WORDS_TOOLS: Array = ["Pick up and move (click a piece)", "Turn (R)", "Store (Delete)", "Sell for half", "Blueprint mode (B): plan for free, build later", "Undo (Ctrl+Z)", "Redo (Ctrl+Y)"]  # i18n
@@ -109,7 +110,7 @@ static func _tint(c: Color) -> ShaderMaterial:
 # says what is in hand and how to place it.
 
 const CARD: Vector2 = Vector2(108, 108)
-var _bar: UiPanel
+var _bar: BuildBar
 var _more: UiPanel
 var _catalogue: Control
 var _grid: GridContainer
@@ -127,32 +128,29 @@ func _build_ui() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 16
 	add_child(_layer)
-	_bar = UiPanel.make(&"tag", Vector4(14, 6, 14, 4))
-	_bottom_centre(_bar, -10)
+	# polish-02 #4: the farm's bar (Place on the left; Cancel and Done on the right), with the market's few extra tools
+	_bar = BuildBar.make([["undo", "Undo (Ctrl+Z)", func() -> void: undo()], ["redo", "Redo (Ctrl+Y)", func() -> void: redo()],
+		["menu", "More tools", func() -> void: _toggle_more()]])
+	_bar.place_pressed.connect(open_catalogue)
+	_bar.cancel_pressed.connect(cancel_session)
+	_bar.done_pressed.connect(toggle)
 	_layer.add_child(_bar)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 10)
-	_bar.add_child(row)
-	for t: Array in [["build", "Pieces (Tab)", func() -> void: open_catalogue(), &"primary"],
-			["move", "Move: click a piece", func() -> void: _cancel(), &"default"],
-			["store_piece", "Store (Delete)", func() -> void: _store_hovered(), &"default"],
-			["coin", "Sell for half", func() -> void: _sell_hovered(), &"default"],
-			["undo", "Undo (Ctrl+Z)", func() -> void: undo(), &"default"],
-			["redo", "Redo (Ctrl+Y)", func() -> void: redo(), &"default"],
-			["menu", "More tools", func() -> void: _toggle_more(), &"default"],
-			["check", "Done (G)", func() -> void: toggle(), &"primary"]]:
-		var b: Button = Icons.round_button(String(t[0]), tr(String(t[1])), 44.0, t[3])
-		b.pressed.connect(t[2])
-		row.add_child(Icons.captioned(b, tr(String(t[1])).get_slice(":", 0), 58.0))
-	# More tools: a small list over the bar
+	# More tools: a small list over the bar's right end
 	_more = UiPanel.make(&"small", Vector4(10, 8, 10, 8))
-	_bottom_centre(_more, -96)
-	_more.offset_left = 120
+	_more.anchor_left = 1.0
+	_more.anchor_right = 1.0
+	_more.anchor_top = 1.0
+	_more.anchor_bottom = 1.0
+	_more.offset_right = -24
+	_more.offset_bottom = -110
+	_more.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_more.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_layer.add_child(_more)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 2)
 	_more.add_child(col)
-	for t: Array in [["blueprint", func() -> void: _toggle_blueprint()], ["build", func() -> void: _build_blueprints()],
+	for t: Array in [["store_piece", func() -> void: _store_hovered()], ["coin", func() -> void: _sell_hovered()],
+			["blueprint", func() -> void: _toggle_blueprint()], ["build", func() -> void: _build_blueprints()],
 			["copy", func() -> void: _start_copy()], ["paste", func() -> void: _start_paste()],
 			["overlay", func() -> void: _toggle_overlay()], ["daynight", func() -> void: _toggle_night()],
 			["category_decor", func() -> void: play.open_sets()]]:
@@ -368,11 +366,16 @@ func _fill_palette() -> void:
 		_tabs[k].button_pressed = k == category
 	var cat: Array = CATEGORIES[category][2]
 	var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
+		if cat.has(-1):
+			return not d.fixed and int(game.build_inventory.get(String(d.id), 0)) > 0
 		return cat.has(d.category) and not d.fixed)
 	list.sort_custom(func(a: BuildPieceData, b: BuildPieceData) -> bool:
 		return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 	for d: BuildPieceData in list:
 		_grid.add_child(_card(d))
+	if list.is_empty() and cat.has(-1):
+		var none: Label = UiStyle.label(tr("Nothing in storage yet: pick a category to buy."), 11, Color(UiPanel.TEXT, 0.7))
+		_grid.add_child(none)
 
 
 func _art(d: BuildPieceData) -> Texture2D:
@@ -524,7 +527,7 @@ func toggle() -> void:
 		if CATEGORIES[category][2].is_empty():
 			category = 0
 		if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
-			category = 3
+			category = 4  # (stalls; "You have" is first: #4)
 			_select(MarketGrid.piece_data(&"vegetable_stall"))
 		else:
 			open_catalogue()  # (the pieces first: close it to move what is there)
@@ -538,6 +541,16 @@ func toggle() -> void:
 		if _night_preview:
 			_toggle_night()
 	_set_dock(not active)
+
+
+## Polish-02 #4: Cancel (✕) undoes everything done since build mode opened (each step a request, as Undo), then closes.
+func cancel_session() -> void:
+	_cancel()
+	while not _undo.is_empty():
+		await undo()
+	_redo.clear()
+	if active:
+		toggle()
 
 
 func _set_dock(on: bool) -> void:
@@ -933,6 +946,7 @@ func _store_hovered() -> void:
 			return
 		uid = m.world.grid.uid_at_point(point)
 	if uid.is_empty():
+		hud.toast(tr("Pick a piece up first (click it), then Store."))
 		return
 	var p: Dictionary = m.world.grid.pieces.get(uid, {})
 	var r: BackendResult = await play.ask(&"store_piece", {"uid": uid})

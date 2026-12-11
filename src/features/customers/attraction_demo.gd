@@ -21,7 +21,7 @@ func run(on: Places, to_folder: String) -> void:
 	market.set_hour(10.0)
 	var b: MarketBuilder = play.builder
 	b.toggle()
-	b._choose_category(9)
+	b._choose_category(10)
 	b._select(MarketGrid.piece_data(&"decor_stone_lantern_small_a"))
 	await _view(market, Vector3(-22, 0, -24), 0.4, 0)
 	var cam: Camera3D = market.get_viewport().get_camera_3d()

@@ -2820,6 +2820,9 @@ msgstr "아직 지을 수 없어요 (돈이나 길이 부족해요)."
 msgid "Nothing for this place in the storehouse: grow or make some at the farm."
 msgstr "창고에 이 가게에서 팔 물건이 없어요. 농장에서 기르거나 만드세요."
 
+msgid "Nothing in storage yet: pick a category to buy."
+msgstr "보관함이 비었어요: 분류를 골라 사세요."
+
 msgid "Nothing in the storehouse to place: buy decorations in the shop."
 msgstr "창고에 놓을 것이 없어요. 가게에서 장식을 사세요."
 
@@ -3077,6 +3080,9 @@ msgstr "사진 저장: %s"
 
 msgid "Pick a decoration from the catalogue."
 msgstr "카탈로그에서 장식을 골라요."
+
+msgid "Pick a piece up first (click it), then Store."
+msgstr "먼저 물건을 집은 뒤(클릭) 보관하세요."
 
 msgid "Pick the fruit"
 msgstr "열매 따기"
