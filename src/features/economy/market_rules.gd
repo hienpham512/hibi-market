@@ -133,6 +133,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
 	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
+	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
 	retire_plots(game)  # (polish-04 #25, #28)
@@ -277,8 +278,24 @@ static func next_factory_step(state: GameState, ws: String) -> Dictionary:
 	if step >= FACTORY_STEPS.size():
 		return {}
 	var n: Array = FACTORY_STEPS[step]
-	return {"queue": int(n[0]), "faster": int(n[1]), "coins": int(round(float(n[2]) * float(FACTORY_PRICE.get(ws, 1.0)) / 10.0)) * 10,
-		"level": int(n[3])}
+	return {"queue": int(n[0]), "faster": int(n[1]),
+		"coins": int(round(UPGRADE_PRICE * float(n[2]) * float(FACTORY_PRICE.get(ws, 1.0)) / 10.0)) * 10,
+		"level": int(n[3]), "items": Materials.upgrade_items(step)}
+
+
+## D447 (the owner 13 Dec: "the upgrade prices ×3; every upgrade needs materials"): factories, pens, the storehouse
+## and the helpers cost three times their first prices.
+const UPGRADE_PRICE: float = 3.0
+
+
+## D447: a pen's next expansion: {coins, level, items}, or {} at its biggest.
+static func next_pen_step(state: GameState, id: String) -> Dictionary:
+	var step: int = int(state.pen_size.get(id, 0))
+	var expand: Array = ANIMALS[id].expand if ANIMALS.has(id) else []
+	if step >= expand.size():
+		return {}
+	return {"coins": int(round(UPGRADE_PRICE * int(expand[step][0]) / 10.0)) * 10, "level": int(expand[step][1]),
+		"items": Materials.upgrade_items(step + 1)}
 
 
 ## How long a recipe takes at a factory's step (its speed-up taken off).
@@ -307,6 +324,9 @@ func _upgrade_factory(r: BackendRequest) -> BackendResult:
 		return _no(&"locked")
 	if game.coins < int(next.coins):
 		return _no(&"not_enough_coins")
+	if not Materials.has_all(game, next.items):
+		return _no(&"not_enough_materials")
+	Materials.take(game, next.items)
 	game.coins -= int(next.coins)
 	game.spend("upgrades", int(next.coins))
 	var step: int = factory_step(game, ws) + 1
@@ -1368,15 +1388,18 @@ func _expand_pen(r: BackendRequest) -> BackendResult:
 	if not ANIMALS.has(id) or not game.farm_built.has(id):
 		return _no(&"bad_request")
 	var step: int = int(game.pen_size.get(id, 0))
-	var expand: Array = ANIMALS[id].expand
-	if step >= expand.size():
+	var next: Dictionary = next_pen_step(game, id)
+	if next.is_empty():
 		return _no(&"top_level")
-	if game.level < int(expand[step][1]):
+	if game.level < int(next.level):
 		return _no(&"locked")
-	if game.coins < int(expand[step][0]):
+	if game.coins < int(next.coins):
 		return _no(&"not_enough_coins")
-	game.coins -= int(expand[step][0])
-	game.spend("buildings", int(expand[step][0]))
+	if not Materials.has_all(game, next.items):
+		return _no(&"not_enough_materials")
+	Materials.take(game, next.items)
+	game.coins -= int(next.coins)
+	game.spend("buildings", int(next.coins))
 	game.pen_size[id] = step + 1
 	game.add_xp(15)
 	game.record(&"upgrade")
@@ -2706,7 +2729,7 @@ const GATHER_MATERIALS: Array[String] = ["wood", "bamboo", "stone"]
 const FOREST_FINDS: Dictionary = {"yomogi": 2, "matsutake": 1, "kabutomushi": 1}
 ## Storehouse upgrades: level -> [coins, wood, bamboo, stone] to reach the next level.
 static func storehouse_upgrade_cost(at_level: int) -> Array:
-	return [80 * at_level, 2 + 2 * at_level, 1 + 2 * at_level, 2 + 2 * at_level]
+	return [240 * at_level, 2 + 2 * at_level, 1 + 2 * at_level, 2 + 2 * at_level]  # (D447: coins ×3)
 
 
 ## The owner (11 Dec): "the storehouse should have unlimited room": always room (the refusals stay for a later limit).
@@ -3203,6 +3226,41 @@ func _pay_wages(_r: BackendRequest) -> BackendResult:
 	return out
 
 
+## D447 (the owner 13 Dec: "every staff level is upgraded by the player: coins, night coins, goods and materials"):
+## the next level's price: coins, kokorozuke, a good of their trade (rice for a farm helper, mochi for a seller, green
+## tea for a tsukumogami) and materials; {} at the top.
+static func staff_upgrade_cost(state: GameState, who: String) -> Dictionary:
+	var s: Dictionary = state.staff.get(who, {})
+	var d: StaffData = state.staff_type(who)
+	var at: int = int(s.get("level", 1))
+	if s.is_empty() or d == null or at >= STAFF_MAX_LEVEL:
+		return {}
+	var good: String = "rice" if d.role == StaffData.Role.HELPER else ("mochi" if d.role == StaffData.Role.SELLER else "green_tea")
+	var items: Dictionary = Materials.upgrade_items(at).duplicate()
+	items[good] = int(items.get(good, 0)) + 4 * at
+	return {"coins": int(round(UPGRADE_PRICE * 200.0 * pow(at, 1.5) / 10.0)) * 10, "fox": 2 * at, "items": items}
+
+
+func _upgrade_staff(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	var cost: Dictionary = staff_upgrade_cost(game, who)
+	if cost.is_empty():
+		return _no(&"max_level")
+	if game.coins < int(cost.coins) or game.fox < int(cost.fox):
+		return _no(&"not_enough")
+	if not Materials.has_all(game, cost.items):
+		return _no(&"not_enough_materials")
+	Materials.take(game, cost.items)
+	game.coins -= int(cost.coins)
+	game.fox -= int(cost.fox)
+	game.spend("hiring", int(cost.coins), int(cost.fox))
+	game.staff[who]["level"] = int(game.staff[who].level) + 1
+	game.record(&"upgrade")
+	var out := _ok()
+	out.data = {"level": int(game.staff[who].level)}
+	return out
+
+
 ## A job done teaches the one who did it (twice as fast at their favourite); every 8 × level, a level.
 func _credit(who: String, action: String, out: BackendResult, r: BackendRequest = null) -> void:
 	if not game.staff.has(who):
@@ -3212,11 +3270,7 @@ func _credit(who: String, action: String, out: BackendResult, r: BackendRequest 
 	var d: StaffData = game.staff_type(String(who))
 	var fav: bool = d != null and not d.favourite.is_empty() and (String(s.job) == d.favourite
 		or (String(s.job).begins_with("store:") and game.family_of(String(s.job).trim_prefix("store:")) == d.favourite))
-	s["xp"] = int(s.xp) + (2 if fav else 1)
-	if int(s.level) < STAFF_MAX_LEVEL and int(s.xp) >= 8 * int(s.level):
-		s["xp"] = 0
-		s["level"] = int(s.level) + 1
-		out.data["levelled"] = who
+	s["xp"] = int(s.xp) + (2 if fav else 1)  # (D447: kept as a count of their work; their level is the player's to raise)
 
 
 # --- rarity's extras: tips and gifts (rarity.md section 2; D91) --------------------------------------------------------

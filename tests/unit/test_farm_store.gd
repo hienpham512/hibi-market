@@ -81,8 +81,10 @@ func test_workshop_queue() -> void:
 	for i: int in 5:
 		assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "queued %d" % i)
 	assert_eq(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).error, &"queue_full", "five places as built (11 Dec)")
-	game.coins = 1000
+	game.coins = 10000
 	game.level = 3
+	for m: String in ["plank", "nail", "rope", "wood", "bamboo", "stone", "clay", "iron_ore"]:  # (D447: upgrades take materials)
+		game.add_item(StringName(m), 200)
 	var up: BackendResult = _ask(&"upgrade_factory", {"workshop": "sweets_kitchen"})
 	assert_true(up.accepted and int(up.data.step) == 2, "the first upgrade")
 	assert_true(_ask(&"craft", {"workshop": "sweets_kitchen", "recipe": "mochi"}).accepted, "a sixth place")
@@ -110,7 +112,9 @@ func test_factory_upgrades_like_hibi_town() -> void:
 	assert_eq(_ask(&"upgrade_factory", {"workshop": "sweets_kitchen"}).error, &"locked", "a player level first")
 	game.level = 20
 	assert_eq(_ask(&"upgrade_factory", {"workshop": "sweets_kitchen"}).error, &"not_enough_coins", "then its price")
-	game.coins = 100000
+	game.coins = 1000000
+	for m: String in ["plank", "nail", "rope", "wood", "bamboo", "stone", "clay", "iron_ore"]:  # (D447: upgrades take materials)
+		game.add_item(StringName(m), 200)
 	var looks: Array = []
 	for i: int in 7:
 		var r: BackendResult = _ask(&"upgrade_factory", {"workshop": "sweets_kitchen"})

@@ -5985,3 +5985,20 @@ The owner: "redraw the duck lake like the fish pond". pen_duck_house's pond is b
 (real_pond.py: pebble bed, water with its PondArea, stone rim, waterweed, lotus, reeds), smaller, in front of the
 house; exported with its vertex colours. The game gives it the clear pond water and a hole in the ground, and a few koi
 (PondLife: as many as its size allows, 3 at least). D428's flat shiny water is gone. Shot duck_pen.jpg.
+
+## D446 — Farm helpers ×2.5, hiring ×2.5 (13 Dec 2026)
+The owner: "reduce the farm helpers' speed to ×2.5 instead of ×5; increase the price ×2.5". HELPER_PACE 2.5 (walk
+and next job); every staff hire_cost ×2.5 (rounded to tens; tools/data/staff_data.py scales its table the same way).
+
+## D447 — Upgrades take materials from far away and cost ×3; helper levels bought; land ×5 (13 Dec 2026)
+The owner: "every staff level is upgraded by the player: coins, night coins, goods, materials"; "every upgrade needs
+materials so the player has to go far, not let the game play itself; upgrade prices ×3"; "the land office ×5".
+- Materials.UPGRADE_ITEMS: the farm's drops (planks, nails, rope) and what is gathered in the forest and on the
+  mountain (wood, bamboo, stone, clay, iron ore), more at each step. Buildings (as before), factories
+  (next_factory_step.items) and pens (next_pen_step) take them; the storehouse takes its wood, bamboo and stone.
+- Coins ×3: buildings (300·n^1.9), factories, pens, the storehouse (240·n).
+- Helpers no longer level by working: upgrade_staff (their window: "Upgrade to level N"): coins (3 × 200·n^1.5),
+  kokorozuke 2n, a good of their trade (rice / mochi / green tea, 4n) and the step's materials.
+- The land office's plots ×5 (east town 1,500 … east meadows 14,000; renting follows).
+- Each upgrade shows its materials, have / need, red while short, clickable for where they come from.
+409 pass (+ the known placeholder budget).

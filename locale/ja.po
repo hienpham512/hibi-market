@@ -3615,6 +3615,9 @@ msgstr "心付けがまだ足りません。"
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "土地の証文が足りません。畑仕事や商いの中で時々見つかります。"
 
+msgid "Not enough materials yet."
+msgstr "材料がまだ足りません。"
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "材料が足りません。板・釘・縄は収穫や工房、お客さんから手に入ります。"
 

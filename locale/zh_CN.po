@@ -3615,6 +3615,9 @@ msgstr "心付还不够。"
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "地契不够：种地和卖货时偶尔会得到。"
 
+msgid "Not enough materials yet."
+msgstr "材料还不够。"
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "材料不够：木板、钉子和绳子来自收获、作坊和顾客。"
 

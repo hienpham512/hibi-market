@@ -15,8 +15,12 @@ const DROP_CHANCE: Dictionary = {"harvest": 0.08, "collect": 0.12, "serve": 0.04
 ## material -> weight
 const DROPS: Dictionary = {"plank": 30, "nail": 26, "rope": 20, "land_deed": 6}  # (polish-01: no axe, saw, pickaxe: nothing left to clear)
 ## a building's upgrade from level n (index n - 1) -> materials, on top of GameState.upgrade_cost's coins
-const UPGRADE_ITEMS: Array = [{"plank": 1, "nail": 1}, {"plank": 3, "nail": 2, "rope": 1}, {"plank": 5, "nail": 4, "rope": 3},
-	{"plank": 8, "nail": 6, "rope": 5}]
+## D447 (the owner 13 Dec: "every upgrade needs materials, so the player has to go far, not let the game play itself"):
+## the farm's drops (planks, nails, rope) and what is gathered out in the forest and on the mountain (wood, bamboo,
+## stone, clay, iron ore). Index n - 1 for an upgrade from step n; past the table, its last line.
+const UPGRADE_ITEMS: Array = [{"plank": 2, "nail": 2, "wood": 4}, {"plank": 4, "nail": 3, "rope": 2, "wood": 6, "bamboo": 4},
+	{"plank": 6, "nail": 5, "rope": 3, "stone": 6, "clay": 3}, {"plank": 9, "nail": 7, "rope": 5, "stone": 8, "iron_ore": 4},
+	{"plank": 12, "nail": 9, "rope": 6, "iron_ore": 6, "clay": 6, "wood": 10}]
 ## land plot -> deeds to rent it
 const DEEDS: Dictionary = {"east_town": 1, "lakeside_north": 2, "far_bank": 2, "east_hill": 3, "temple_hill": 3, "port": 4,
 	"west_fields": 4, "west_wood": 5, "southwest_shore": 5, "east_terraces": 6, "east_meadows": 6}

@@ -50,10 +50,14 @@ func test_upgrades_take_materials() -> void:
 	_setup()
 	var r: BackendResult = _ask(&"upgrade", {"key": "market:vegetable_stall", "level": 1, "max": 3})
 	assert_eq(r.error, &"not_enough_materials", "coins alone aren't enough")
-	game.add_item(&"plank", 1)
-	game.add_item(&"nail", 1)
-	assert_true(_ask(&"upgrade", {"key": "market:vegetable_stall", "level": 1, "max": 3}).accepted, "with a plank and a nail")
-	assert_true(game.count(&"plank") == 0 and game.count(&"nail") == 0, "used up")
+	var need: Dictionary = Materials.upgrade_items(1)
+	assert_true(need.has("wood"), "D447: something gathered far away too")
+	for id: Variant in need:
+		game.add_item(StringName(String(id)), int(need[id]))
+	game.coins = maxi(game.coins, int(GameState.upgrade_cost(1).coins))
+	assert_true(_ask(&"upgrade", {"key": "market:vegetable_stall", "level": 1, "max": 3}).accepted, "with its materials")
+	for id: Variant in need:
+		assert_eq(game.count(StringName(String(id))), 0, "%s used up" % id)
 	_teardown()
 
 

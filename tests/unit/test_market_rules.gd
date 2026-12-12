@@ -53,9 +53,10 @@ func test_the_whole_loop() -> void:
 	var night_sale: BackendResult = _ask(&"sell", {"store": "sweets", "night": true, "spend": 1.0})
 	assert_true(night_sale.accepted and game.coins == before + 15, "a spirit pays coins too (D250)")
 	assert_eq(game.kokorozuke, int(night_sale.data.kokorozuke), "any kokorozuke tip goes in the wallet")
-	game.coins = 500
-	game.add_item(&"plank", 1)  # (D223: upgrades take materials too)
-	game.add_item(&"nail", 1)
+	game.coins = 5000
+	for m: String in ["plank", "nail", "rope", "wood", "bamboo", "stone", "clay", "iron_ore"]:  # (D447: upgrades take materials)
+		game.add_item(StringName(m), 200)
+
 	assert_true(_ask(&"upgrade", {"key": "market:sweets", "level": 1, "max": 4}).accepted, "upgraded")
 	assert_eq(game.building_level(&"market", &"sweets", 1), 2, "level 2 kept")
 	assert_eq(_ask(&"upgrade", {"key": "market:sweets", "level": 4, "max": 4}).error, &"max_level", "no level past the last")
@@ -187,6 +188,9 @@ func test_the_farm_grows() -> void:
 	var bought: BackendResult = _ask(&"buy_animal", {"pen": "chicken_coop"})
 	assert_eq(bought.error, &"pen_full", "three is the coop's room")
 	game.level = 5
+	game.coins += 10000
+	for m: String in ["plank", "nail", "rope", "wood", "bamboo", "stone", "clay", "iron_ore"]:  # (D447: upgrades take materials)
+		game.add_item(StringName(m), 200)
 	assert_true(_ask(&"expand_pen", {"pen": "chicken_coop"}).accepted and MarketRules.pen_capacity(game, "chicken_coop") == 6, "a bigger coop")
 	coins = game.coins
 	assert_true(_ask(&"buy_animal", {"pen": "chicken_coop"}).accepted and game.coins == coins - 150, "a chicken for 150")

@@ -329,7 +329,8 @@ func stock_total(store: StringName) -> int:
 ## What an upgrade to the next level costs: {coins, fox}.
 static func upgrade_cost(at_level: int) -> Dictionary:
 	# (D250: coins only; polish-01 item 15: dearer to match the bigger shelves: 100·n^1.9, was 60·n^1.8)
-	return {"coins": int(100 * pow(at_level, 1.9)), "fox": 0}
+	# (D447, the owner 13 Dec: "the upgrade prices ×3")
+	return {"coins": int(round(300 * pow(at_level, 1.9) / 10.0)) * 10, "fox": 0}
 
 
 ## What was built on a lot (null: still empty).

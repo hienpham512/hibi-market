@@ -3615,6 +3615,9 @@ msgstr "Non hai ancora abbastanza kokorozuke."
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Non hai abbastanza atti fondiari: saltano fuori di tanto in tanto coltivando e vendendo."
 
+msgid "Not enough materials yet."
+msgstr "Materiali ancora insufficienti."
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "Materiali insufficienti: assi, chiodi e corda arrivano da raccolti, laboratori e clienti."
 

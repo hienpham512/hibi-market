@@ -17,21 +17,22 @@ const MIN: Vector2i = Vector2i(-20, 0)
 const SIZE: Vector2i = Vector2i(116, 72)
 const PIECES_DIR: String = "res://data/build/"
 ## The land plots (world rect x, z, w, d; coins; market level): the first is owned from the start (the river mouth).
+## D447 (the owner 13 Dec: "the land office's prices ×5").
 const PLOTS: Dictionary = {
 	"west_town": [Rect2(-38, -46, 40, 50), 0, 1],
-	"east_town": [Rect2(2, -46, 36, 50), 300, 2],
-	"lakeside_north": [Rect2(-38, -62, 76, 16), 450, 3],
-	"far_bank": [Rect2(-44, 10, 88, 12), 500, 4],
-	"east_hill": [Rect2(40, -42, 30, 30), 700, 5],
-	"temple_hill": [Rect2(-24, -100, 60, 36), 900, 6],
-	"port": [Rect2(40, 10, 38, 32), 1200, 8],
+	"east_town": [Rect2(2, -46, 36, 50), 1500, 2],
+	"lakeside_north": [Rect2(-38, -62, 76, 16), 2250, 3],
+	"far_bank": [Rect2(-44, 10, 88, 12), 2500, 4],
+	"east_hill": [Rect2(40, -42, 30, 30), 3500, 5],
+	"temple_hill": [Rect2(-24, -100, 60, 36), 4500, 6],
+	"port": [Rect2(40, 10, 38, 32), 6000, 8],
 	# polish-04 #25: five more plots in the lake's valley, west and east of the old town (the market about 2×), on land
 	# made flat for them (data/terrain/market_world.tres flats), each to buy like the others (polish-04 #28: no renting)
-	"west_fields": [Rect2(-104, -92, 62, 46), 1400, 7],
-	"west_wood": [Rect2(-104, -46, 62, 52), 1600, 9],
-	"southwest_shore": [Rect2(-104, 6, 60, 34), 1800, 10],
-	"east_terraces": [Rect2(76, -88, 52, 46), 2400, 11],
-	"east_meadows": [Rect2(76, -42, 52, 44), 2800, 12],
+	"west_fields": [Rect2(-104, -92, 62, 46), 7000, 7],
+	"west_wood": [Rect2(-104, -46, 62, 52), 8000, 9],
+	"southwest_shore": [Rect2(-104, 6, 60, 34), 9000, 10],
+	"east_terraces": [Rect2(76, -88, 52, 46), 12000, 11],
+	"east_meadows": [Rect2(76, -42, 52, 44), 14000, 12],
 }
 ## Polish-04 #25: plots that are gone (the north ridge is mountains again): a save that bought one has it refunded.
 const GONE_PLOTS: Dictionary = {"north_ridge": 2200, "northeast_terraces": 2600}

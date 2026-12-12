@@ -3615,6 +3615,9 @@ msgstr "Chưa đủ kokorozuke."
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Không đủ giấy đất: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
 
+msgid "Not enough materials yet."
+msgstr "Chưa đủ nguyên liệu."
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "Không đủ vật liệu: ván, đinh và dây thừng có được từ thu hoạch, xưởng và khách hàng."
 

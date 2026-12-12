@@ -18,8 +18,8 @@ func _setup() -> GamePlay:
 func test_paces() -> void:
 	assert_near(MarketCharacter.WALK_PACE, 1.5, 0.001, "people walk 1.5 times their own pace")
 	assert_near(MarketCharacter.new().pace, 1.5, 0.001, "a new character starts at that pace")
-	assert_near(GamePlay.HELPER_PACE, 5.0, 0.001, "farm helpers 5 times (D404)")
-	assert_near(GamePlay.HELPER_WORK_SHOW, 1.6 / 5.0, 0.001, "a fifth of the time shown at the work")
+	assert_near(GamePlay.HELPER_PACE, 2.5, 0.001, "farm helpers 2.5 times (D404, D446)")
+	assert_near(GamePlay.HELPER_WORK_SHOW, 1.6 / 2.5, 0.001, "the time shown at the work, over the pace")
 
 
 func test_walk_stride_plays_faster() -> void:

@@ -32,6 +32,7 @@ STAFF = [
 ]
 
 
+## D446 (the owner 13 Dec): hiring costs ×2.5 (the table keeps the first prices).
 def main():
     os.makedirs("data/staff", exist_ok=True)
     for f in os.listdir("data/staff"):
@@ -50,7 +51,7 @@ display_name = "{name}"
 role = {roles.index(role)}
 fixed_job = "{job}"
 favourite = "{fav}"
-hire_cost = {hire}
+hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

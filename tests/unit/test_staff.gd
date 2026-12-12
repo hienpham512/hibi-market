@@ -82,7 +82,15 @@ func test_staff_learn_and_bonuses() -> void:
 	for i: int in 8:
 		clock.time += MarketRules.GATHER_SECONDS
 		_ask(&"gather", {"spot": "gather:1", "material": "wood", "by": "h03_basket"})
-	assert_eq(int(game.staff["h03_basket"].level), 2, "a level after 8 jobs at its favourite (2 a job)")
+	assert_eq(int(game.staff["h03_basket"].level), 1, "D447: work alone doesn't raise their level")
+	var cost: Dictionary = MarketRules.staff_upgrade_cost(game, "h03_basket")
+	assert_true(int(cost.coins) > 0 and int(cost.fox) > 0 and (cost.items as Dictionary).size() > Materials.upgrade_items(1).size(), "coins, night tips, a good, materials")
+	assert_eq(_ask(&"upgrade_staff", {"who": "h03_basket"}).error, &"not_enough", "the player pays")
+	game.coins += int(cost.coins)
+	game.fox += int(cost.fox)
+	for id: Variant in cost.items:
+		game.add_item(StringName(String(id)), int(cost.items[id]))
+	assert_true(_ask(&"upgrade_staff", {"who": "h03_basket"}).accepted and int(game.staff["h03_basket"].level) == 2, "level 2, by the player")
 	var room: int = game.storehouse_room()
 	_ask(&"hire_staff", {"who": "h06_ricebale"})
 	assert_eq(game.storehouse_room(), room + 100, "the rice bale packs the storehouse")

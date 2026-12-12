@@ -3615,6 +3615,9 @@ msgstr "고코로즈케가 아직 부족해요."
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "땅문서가 부족해요. 농사짓고 장사하다 보면 가끔 나와요."
 
+msgid "Not enough materials yet."
+msgstr "재료가 아직 부족합니다."
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "재료가 부족해요. 판자·못·밧줄은 수확, 공방, 손님에게서 얻어요."
 

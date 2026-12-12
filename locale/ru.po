@@ -3615,6 +3615,9 @@ msgstr "Пока не хватает кокородзукэ."
 msgid "Not enough land deeds: they turn up now and then while you farm and sell."
 msgstr "Не хватает купчих: они иногда попадаются, пока вы работаете на ферме и торгуете."
 
+msgid "Not enough materials yet."
+msgstr "Пока не хватает материалов."
+
 msgid "Not enough materials: planks, nails and rope come from harvests, workshops and customers."
 msgstr "Не хватает материалов: доски, гвозди и верёвка добываются при сборе урожая, в мастерских и от покупателей."
 

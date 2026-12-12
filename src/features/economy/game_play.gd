@@ -2366,11 +2366,12 @@ func _fill_pen_upgrade(w: CatalogWindow, id: String) -> void:
 	if step >= (spec.expand as Array).size():
 		w.row(_pen_row("star", tr("Max level"), tr("Fully expanded: it can't get any bigger."), -1, "", false, Callable()))
 		return
-	var e: Array = spec.expand[step]
-	var open_now: bool = game.level >= int(e[1])
-	w.row(_pen_row("star", tr("Expand to %d animals") % int(caps[step + 1]), tr("Room for more") if open_now else tr("Needs level %d") % int(e[1]),
-		int(e[0]), tr("Expand") if open_now else tr("Level %d") % int(e[1]), open_now and game.coins >= int(e[0]),
-		func() -> void: _expand_pen(id)))
+	var e: Dictionary = MarketRules.next_pen_step(game, id)  # (D447: ×3, and materials)
+	var open_now: bool = game.level >= int(e.level)
+	w.row(_pen_row("star", tr("Expand to %d animals") % int(caps[step + 1]), tr("Room for more") if open_now else tr("Needs level %d") % int(e.level),
+		int(e.coins), tr("Expand") if open_now else tr("Level %d") % int(e.level),
+		open_now and game.coins >= int(e.coins) and Materials.has_all(game, e.items), func() -> void: _expand_pen(id)))
+	w.row(_mats_row(e.items))
 
 
 ## One Grow row: picture, title and line, the price, a button.
@@ -2838,11 +2839,14 @@ func _fill_factory_upgrade(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -
 		var up: Button = UiStyle.button(tr("Upgrade") + "  " + price_text, 12)
 		UiStyle.kind(up, &"buy")
 		var too_low: bool = game.level < int(next.level)
-		up.disabled = too_low or game.coins < int(next.coins)
-		up.tooltip_text = (tr("Unlocks at level %d") % int(next.level)) if too_low else (tr("Not enough money yet.") if game.coins < int(next.coins) else "")
+		var has_mats: bool = Materials.has_all(game, next.items)
+		up.disabled = too_low or game.coins < int(next.coins) or not has_mats
+		up.tooltip_text = (tr("Unlocks at level %d") % int(next.level)) if too_low else (tr("Not enough money yet.") if game.coins < int(next.coins)
+			else (tr("Not enough materials yet.") if not has_mats else ""))
 		up.pressed.connect(func() -> void: _upgrade_factory(p, slot))
 		up_row.add_child(up)
 		w.row(up_row)
+		w.row(_mats_row(next.items))  # (D447: the materials it takes, with what the storehouse has)
 	for i: int in range(1, MarketRules.FACTORY_STEPS.size()):  # (the ladder: every step, done ones ticked)
 		var st: Array = MarketRules.FACTORY_STEPS[i]
 		var done: bool = step > i
@@ -4647,6 +4651,18 @@ func _character(who: String) -> MarketCharacter:
 	return c if c != null and is_instance_valid(c) else null
 
 
+## D447: what an upgrade takes from the storehouse: each thing's picture, have / need (red while short), clickable for
+## where it comes from.
+func _mats_row(items: Dictionary) -> Control:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override(&"h_separation", 14)
+	for id: Variant in items:
+		var have: int = game.count(StringName(String(id)))
+		var need: int = int(items[id])
+		row.add_child(_good_link(Icons.amount(String(id), "%d/%d" % [have, need], 30.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true), String(id)))
+	return row
+
+
 ## D443 (the owner 13 Dec: "clicking a good tells where it is made"): an order's good opens its details (where it is
 ## made or grown, from what, how long) when clicked; the hand cursor and a tooltip say so.
 func _good_link(c: Control, id: String) -> Control:
@@ -5672,10 +5688,10 @@ func _store_animals(w: CatalogWindow) -> void:
 			have < cap and game.coins >= price, func() -> void: _buy_animal(pen_id))
 		var step: int = int(game.pen_size.get(id, 0))
 		if step < (spec.expand as Array).size():
-			var e: Array = spec.expand[step]
+			var e: Dictionary = MarketRules.next_pen_step(game, id)  # (D447)
 			w.card(String(FARM_ICONS[id]), tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
-				(tr("Level %d") % int(e[1])) if game.level < int(e[1]) else Money.t("%d銭") % int(e[0]),
-				game.level >= int(e[1]) and game.coins >= int(e[0]), func() -> void: _expand_pen(pen_id))
+				(tr("Level %d") % int(e.level)) if game.level < int(e.level) else Money.t("%d銭") % int(e.coins),
+				game.level >= int(e.level) and game.coins >= int(e.coins) and Materials.has_all(game, e.items), func() -> void: _expand_pen(pen_id))
 	w.note(tr("Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."))
 
 
@@ -6271,7 +6287,7 @@ var _helper_busy: Dictionary = {}
 ## D402 (the owner 12 Dec: "for helpers, ×3", then ×5: D404): farm helpers walk HELPER_PACE times faster (FarmLife)
 ## and take their next job as many times sooner: their own round every STAFF_ROUND / HELPER_PACE seconds, the time
 ## shown at the work divided by HELPER_PACE too.
-const HELPER_PACE: float = 5.0  # (D404: the owner, "instead of ×3 make it ×5")
+const HELPER_PACE: float = 2.5  # (D404: ×5; D446, the owner 13 Dec: "reduce the farm helpers' speed to ×2.5")
 const STAFF_ROUND: float = 4.0
 var _helper_tick: float = 0.0
 ## #29: how long a helper is seen at the work before it is done.
@@ -7155,12 +7171,27 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		var set_b: Button = UiStyle.button(tr("Settings"), 10)
 		set_b.pressed.connect(func() -> void: open_taker_settings(who))
 		actions.add_child(set_b)
+	var up_cost: Dictionary = MarketRules.staff_upgrade_cost(game, who)  # (D447: their level is the player's to raise)
+	if not up_cost.is_empty():
+		var up_b: Button = UiStyle.button(tr("Upgrade to level %d") % (int(s.get("level", 1)) + 1) + "  " + Money.t("%d銭") % int(up_cost.coins)
+			+ "  " + Money.t("%d狐") % int(up_cost.fox), 10)
+		UiStyle.kind(up_b, &"buy")
+		up_b.disabled = game.coins < int(up_cost.coins) or game.fox < int(up_cost.fox) or not Materials.has_all(game, up_cost.items)
+		up_b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"upgrade_staff", {"who": who})
+			if r.accepted:
+				_sound(&"chime")
+				hud.toast(tr("%s learned a lot: level %d!") % [game.staff_name(who), int(r.data.level)])
+				_refresh_window())
+		actions.add_child(up_b)
 	var go_b: Button = UiStyle.button(tr("Let go"), 10)
 	go_b.pressed.connect(func() -> void:
 		await _let_go(who)
 		close_window())
 	actions.add_child(go_b)
 	w.row(actions)
+	if not up_cost.is_empty():
+		w.row(_mats_row(up_cost.items))
 	var facts := HBoxContainer.new()
 	facts.add_theme_constant_override(&"separation", 18)
 	# polish-03 #23 (the owner: "Details: role, speed, price, contract time, work done in the last 24 min")
