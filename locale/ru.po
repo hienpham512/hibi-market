@@ -3972,6 +3972,9 @@ msgstr "Поставить овощную лавку на рынке («Стро
 msgid "Place..."
 msgstr "Поставить…"
 
+msgid "Places"
+msgstr "Места"
+
 msgid "Places %d"
 msgstr "Места %d"
 

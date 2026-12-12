@@ -3972,6 +3972,9 @@ msgstr "在集市摆放你的蔬菜摊（建造）"
 msgid "Place..."
 msgstr "放置…"
 
+msgid "Places"
+msgstr "地点"
+
 msgid "Places %d"
 msgstr "位置 %d"
 

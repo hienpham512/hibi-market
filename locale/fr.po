@@ -3972,6 +3972,9 @@ msgstr "Placer votre étal de légumes au marché (Construire)"
 msgid "Place..."
 msgstr "Placer…"
 
+msgid "Places"
+msgstr "Lieux"
+
 msgid "Places %d"
 msgstr "Places %d"
 

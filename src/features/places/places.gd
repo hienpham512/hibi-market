@@ -293,27 +293,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			switch_to(&"market")
 		KEY_F3:
 			switch_to(&"forest")
-		KEY_M:  # (polish-03 #38: the World Map)
+		KEY_M:  # (the list of places: the owner, 12 Dec)
 			open_world_map()
 		KEY_ESCAPE:
 			_open_menu()
 
 
-## Polish-03 #38: the World Map (Hibi Town's flow): a place chosen and Travel pressed switches to it.
-var world_map: WorldMap
+## The owner, 12 Dec: the Map button (or M) opens the list of places (PlaceList), no map; a place chosen there is
+## travelled to (the noren curtain, like every place switch).
+var place_list: CatalogWindow
 
 
 func open_world_map() -> void:
-	if title != null or (world_map != null and is_instance_valid(world_map)):
+	if title != null or (place_list != null and is_instance_valid(place_list) and not place_list.is_queued_for_deletion()):
 		return
 	hud.close_popups()
-	world_map = WorldMap.new()
-	world_map.current = current
-	world_map.town_level = game.level
-	world_map.travel_requested.connect(func(place: StringName) -> void:
-		if WorldMap.is_open_place(place, game.level) and places.has(place):
+	place_list = PlaceList.open(play, current, game.level, func(place: StringName) -> void:
+		if PlaceList.is_open_place(place, game.level) and places.has(place):
 			switch_to(place))
-	add_child(world_map)
 
 
 ## Esc in play (nothing else took it): the game menu.

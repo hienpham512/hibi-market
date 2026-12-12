@@ -3972,6 +3972,9 @@ msgstr "市場に八百屋の屋台を置く（建築）"
 msgid "Place..."
 msgstr "置く…"
 
+msgid "Places"
+msgstr "行き先"
+
 msgid "Places %d"
 msgstr "場所 %d"
 

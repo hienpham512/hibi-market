@@ -5305,3 +5305,15 @@ starts its CameraHint (the camera eased over, framed the guest closer, held, eas
 player has it. The rest of the arrival stays: the music dips, the lanterns brighten, the glow and the toast.
 docs/rarity.md updated. CameraHint itself is kept (unused by the game; its own test stays). test_rarity_effects
 checks the camera does not move or zoom. Tests 371 pass (+ the known placeholder budget).
+
+## D384 — No map: the Map button lists the places (12 Dec 2026)
+The owner: "Remove the map; clicking the Map button shows the list of places the player can go." Replaces polish-03
+#38's painted World Map and polish-04 #32's 3D miniature (D375).
+- `PlaceList` (src/ui/game/place_list.gd): one CatalogWindow, "Places": a card per place (Farm, Market, Woods,
+  Mountain, Island) with its picture and name and "You are here", "Travel", "Opens at Town level n" or "Later"; its
+  tooltip says what is there. A card of an open place (not the current one) closes the window and travels (the noren
+  curtain, like every place switch). The Map button and M open it.
+- Deleted: world_map.gd, map_diorama.gd, assets/ui/art/world_map.png and tools/paint/world_map.py. The land office's
+  own live map (D375) stays.
+- Test: test_world_map_mountain checks the places, which are open when, and each card's line. Shots l3_world_map
+  (level 6) and l3_map_locked (level 1: the mountain at its level). Tests 371 pass (+ the known placeholder budget).

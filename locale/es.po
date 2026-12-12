@@ -3972,6 +3972,9 @@ msgstr "Coloca tu puesto de verduras en el mercado (Construir)"
 msgid "Place..."
 msgstr "Colocar…"
 
+msgid "Places"
+msgstr "Lugares"
+
 msgid "Places %d"
 msgstr "Puestos %d"
 

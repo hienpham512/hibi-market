@@ -6976,18 +6976,14 @@ func overnight_shot(name: String) -> void:
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
 				open_npc_card("c01_hana", true))
-		"l3_world_map", "l3_map_card", "l3_map_locked":  # (polish-03 #38: the World Map)
-			if places.world_map != null and is_instance_valid(places.world_map):
-				places.world_map.close()
+		"l3_world_map", "l3_map_card", "l3_map_locked":  # (the owner, 12 Dec: the list of places, no map)
+			close_window()
 			places.switch_to(&"farm")
 			game.level = 1 if name == "l3_map_locked" else 6
 			get_tree().create_timer(1.5).timeout.connect(func() -> void:
-				places.open_world_map()
-				if name != "l3_world_map":
-					places.world_map.choose(&"mountain"))
+				places.open_world_map())
 		"l3_mountain", "l3_mountain_close":  # (polish-03 #39: the Mountain's first floor)
-			if places.world_map != null and is_instance_valid(places.world_map):
-				places.world_map.close()
+			close_window()
 			game.level = 6
 			places.switch_to(&"mountain")
 			get_tree().create_timer(2.0).timeout.connect(func() -> void:

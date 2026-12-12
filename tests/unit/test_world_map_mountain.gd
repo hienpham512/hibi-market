@@ -33,14 +33,17 @@ func _spot(group: String) -> String:
 	return ""
 
 
-func test_the_world_map_places() -> void:
+func test_the_place_list() -> void:  # (the owner, 12 Dec: a list of places, no map)
 	for id: StringName in [&"farm", &"market", &"forest", &"mountain", &"island"]:
-		assert_true(WorldMap.PLACES.has(id), "%s on the map" % id)
-	assert_true(WorldMap.is_open_place(&"farm", 1) and WorldMap.is_open_place(&"forest", 1), "the farm and the woods from the start")
-	assert_false(WorldMap.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL - 1), "the mountain not before its level")
-	assert_true(WorldMap.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL), "then open")
-	assert_false(WorldMap.is_open_place(&"island", 99), "the island: later")
-	assert_true(ResourceLoader.exists(WorldMap.ART), "the painted map")
+		assert_true(PlaceList.PLACES.has(id), "%s in the list" % id)
+	assert_true(PlaceList.is_open_place(&"farm", 1) and PlaceList.is_open_place(&"forest", 1), "the farm and the woods from the start")
+	assert_false(PlaceList.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL - 1), "the mountain not before its level")
+	assert_true(PlaceList.is_open_place(&"mountain", MarketRules.MOUNTAIN_LEVEL), "then open")
+	assert_false(PlaceList.is_open_place(&"island", 99), "the island: later")
+	assert_eq(PlaceList.line_for(&"farm", &"farm", 1), "You are here")
+	assert_eq(PlaceList.line_for(&"market", &"farm", 1), "Travel")
+	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Later")
+	assert_eq(PlaceList.line_for(&"mountain", &"farm", 1), "Opens at Town level %d" % MarketRules.MOUNTAIN_LEVEL)
 
 
 func test_the_mountain_is_gathered_like_the_woods() -> void:

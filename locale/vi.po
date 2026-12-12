@@ -3972,6 +3972,9 @@ msgstr "Đặt sạp rau của bạn ở chợ (Xây dựng)"
 msgid "Place..."
 msgstr "Đặt…"
 
+msgid "Places"
+msgstr "Địa điểm"
+
 msgid "Places %d"
 msgstr "Chỗ %d"
 

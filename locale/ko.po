@@ -3972,6 +3972,9 @@ msgstr "시장에 채소 노점 놓기 (건설)"
 msgid "Place..."
 msgstr "놓기…"
 
+msgid "Places"
+msgstr "장소"
+
 msgid "Places %d"
 msgstr "자리 %d"
 
