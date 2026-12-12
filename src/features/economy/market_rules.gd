@@ -128,6 +128,8 @@ func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
+	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
+		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
 	retire_plots(game)  # (polish-04 #25, #28)
 	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
 		feature_rules.append(extra)

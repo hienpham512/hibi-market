@@ -5758,3 +5758,9 @@ smokehouse stays: it makes the fishmonger's preserved goods, not dishes.
 - A save's batch still cooking goes onto its shelf as dishes (finish_cooking); dishes plated before sell as they are.
 Tests test_food_stalls.gd; 398 pass (+ the known placeholder budget); smoke play no errors. Shot
 food_stall_ingredients.jpg (the owner's noodle house on a copy of the save).
+
+## D417 — Rare seeds and trees at Tama's store, for kokorozuke (12 Dec 2026)
+The owner: "the rare seeds and trees can be bought at Tama's store, paid with the night customers' tips, medium
+expensive". Tama's Seeds and Trees tabs end with a rare corner: each rare crop as a packet of 3 seeds for 4-12
+kokorozuke by its worth (RareSeeds.seed_price), each rare tree (crimson maple, sakura) for 15, through `buy_rare`
+(validated: kokorozuke only, rare things only). They still drop at random too (D254). Test test_rare_shop.gd.

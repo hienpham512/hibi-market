@@ -5466,6 +5466,31 @@ func _store_seeds(w: CatalogWindow) -> void:
 					"note": tr("Grows in %s; each plot gives %d to sell or cook.") % [_time_words(crop.grow_seconds), crop.harvest]},
 					func(n: int) -> void: _buy_seeds(crop, n)))
 	w.note(tr("Buying puts the seeds in hand: move over empty plots to plant."))
+	_rare_cards(w, "seed")
+
+
+## D417: Tama's rare corner: rare seeds (a packet) and rare trees, paid with the night customers' tips (kokorozuke).
+func _rare_cards(w: CatalogWindow, kind: String) -> void:
+	w.note(tr("Rare corner · paid with kokorozuke (night tips): you have %d") % game.kokorozuke)
+	if kind == "seed":
+		for item: ItemData in RareSeeds.rare_crops(game):
+			var price: int = RareSeeds.seed_price(item)
+			var id := String(item.id)
+			w.card(id, "%s  ×%d" % [tr(item.display_name), int(game.seeds.get(id, 0))], tr("%d seeds · %d kokorozuke") % [RareSeeds.PACK, price],
+				game.kokorozuke >= price, func() -> void: _buy_rare("seed", id))
+	else:
+		for id: String in RareSeeds.TREES:
+			var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
+			w.card(d.icon if d != null else "sapling", tr(d.display_name) if d != null else id, tr("%d kokorozuke") % RareSeeds.TREE_PRICE,
+				game.kokorozuke >= RareSeeds.TREE_PRICE, func() -> void: _buy_rare("tree", id))
+
+
+func _buy_rare(kind: String, id: String) -> void:
+	var r: BackendResult = await ask(&"buy_rare", {"kind": kind, "id": id})
+	if r.accepted:
+		_sound(&"coin")
+		hud.toast(tr("Bought: it waits in your storehouse. Place it with Build.") if kind == "tree" else tr("%d rare seeds in hand.") % int(r.data.count))
+		_refresh_window()
 
 
 func _buy_seeds(crop: ItemData, packets: int = 1) -> void:
@@ -6044,6 +6069,7 @@ func _store_trees(w: CatalogWindow) -> void:
 					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
 					func(n: int) -> void: _buy_saplings(tree, n)))
 	w.note(tr("Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."))
+	_rare_cards(w, "tree")
 	if place() is FarmBase:  # (polish-04 #12: tree build mode: only trees to place and move)
 		var plant: Button = UiStyle.button(tr("Plant trees"), 11)
 		plant.icon = Icons.best("sapling")

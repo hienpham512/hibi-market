@@ -21,6 +21,9 @@ msgstr "%d planos construidos"
 msgid "%d h"
 msgstr "%d h"
 
+msgid "%d kokorozuke"
+msgstr "%d kokorozuke"
+
 msgid "%d left"
 msgstr "%d se fueron"
 
@@ -56,6 +59,12 @@ msgstr "%d piezas copiadas: V para pegar"
 
 msgid "%d points in this branch"
 msgstr "%d puntos en esta rama"
+
+msgid "%d rare seeds in hand."
+msgstr "%d semillas raras en la mano."
+
+msgid "%d seeds · %d kokorozuke"
+msgstr "%d semillas · %d kokorozuke"
 
 msgid "%d sold"
 msgstr "%d vendidos"
@@ -4178,6 +4187,9 @@ msgstr "Rango %d / %d"
 
 msgid "Rare"
 msgstr "Raro"
+
+msgid "Rare corner · paid with kokorozuke (night tips): you have %d"
+msgstr "Rincón raro · se paga con kokorozuke (propinas nocturnas): tienes %d"
 
 msgid "Rare customers"
 msgstr "Clientes raros"

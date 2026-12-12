@@ -21,6 +21,9 @@ msgstr "Đã xây %d bản thiết kế"
 msgid "%d h"
 msgstr "%d giờ"
 
+msgid "%d kokorozuke"
+msgstr "%d kokorozuke"
+
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -56,6 +59,12 @@ msgstr "Đã sao chép %d món: V để dán"
 
 msgid "%d points in this branch"
 msgstr "%d điểm ở nhánh này"
+
+msgid "%d rare seeds in hand."
+msgstr "Đã cầm %d hạt giống hiếm."
+
+msgid "%d seeds · %d kokorozuke"
+msgstr "%d hạt · %d kokorozuke"
 
 msgid "%d sold"
 msgstr "Đã bán %d"
@@ -4178,6 +4187,9 @@ msgstr "Bậc %d / %d"
 
 msgid "Rare"
 msgstr "Hiếm"
+
+msgid "Rare corner · paid with kokorozuke (night tips): you have %d"
+msgstr "Góc hàng hiếm · trả bằng kokorozuke (tiền boa ban đêm): bạn có %d"
 
 msgid "Rare customers"
 msgstr "Khách hiếm"

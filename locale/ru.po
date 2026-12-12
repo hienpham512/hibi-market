@@ -21,6 +21,9 @@ msgstr "Построено по планам: %d"
 msgid "%d h"
 msgstr "%d ч"
 
+msgid "%d kokorozuke"
+msgstr "%d кокородзукэ"
+
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -56,6 +59,12 @@ msgstr "Скопировано: %d. V — вставить"
 
 msgid "%d points in this branch"
 msgstr "%d очков в этой ветке"
+
+msgid "%d rare seeds in hand."
+msgstr "%d редких семян в руке."
+
+msgid "%d seeds · %d kokorozuke"
+msgstr "%d семян · %d кокородзукэ"
 
 msgid "%d sold"
 msgstr "продано: %d"
@@ -4178,6 +4187,9 @@ msgstr "Ранг %d / %d"
 
 msgid "Rare"
 msgstr "Редкий"
+
+msgid "Rare corner · paid with kokorozuke (night tips): you have %d"
+msgstr "Редкости · оплата кокородзукэ (ночные чаевые): у вас %d"
 
 msgid "Rare customers"
 msgstr "Редкие покупатели"

@@ -46,3 +46,42 @@ static func grant(game: GameState, rng: RandomNumberGenerator) -> Dictionary:
 	game.seeds[String(crop.id)] = int(game.seeds.get(String(crop.id), 0)) + n
 	game.rare_seeds[String(crop.id)] = int(game.rare_seeds.get(String(crop.id), 0)) + n
 	return {"kind": "seed", "id": String(crop.id), "count": n}
+
+
+# --- D417 (the owner 12 Dec: "the rare seeds and trees can be bought at Tama's store, paid with the night customers'
+# tips (kokorozuke), medium expensive") ---------------------------------------------------------------------------------
+
+## Seeds in a rare packet; a rare tree's price.
+const PACK: int = 3
+const TREE_PRICE: int = 15
+
+
+## A rare crop's packet in kokorozuke: its worth, 4 at the least, 12 at the most.
+static func seed_price(item: ItemData) -> int:
+	return clampi(int(round(float(item.price) / 15.0)), 4, 12)
+
+
+## buy_rare {kind: "seed" | "tree", id}: paid in kokorozuke; a seed packet into the seeds, a tree into the build store.
+static func buy(game: GameState, kind: String, id: String) -> BackendResult:
+	var price: int = 0
+	if kind == "tree":
+		if not TREES.has(id):
+			return BackendResult.refuse("", &"bad_request")
+		price = TREE_PRICE
+	else:
+		var item: ItemData = game.items.get(StringName(id)) as ItemData
+		if item == null or not item.rare:
+			return BackendResult.refuse("", &"bad_request")
+		price = seed_price(item)
+	if game.kokorozuke < price:
+		return BackendResult.refuse("", &"not_enough_fox")
+	game.kokorozuke -= price
+	game.spend("rare_shop", 0, price)
+	if kind == "tree":
+		game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + 1
+	else:
+		game.seeds[id] = int(game.seeds.get(id, 0)) + PACK
+	game.rare_seeds[id] = int(game.rare_seeds.get(id, 0)) + (1 if kind == "tree" else PACK)
+	game.notify()
+	return BackendResult.accept("", {"kind": kind, "id": id, "count": 1 if kind == "tree" else PACK, "paid": price})
+

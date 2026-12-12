@@ -21,6 +21,9 @@ msgstr "設計図を%d件建てました"
 msgid "%d h"
 msgstr "%d時間"
 
+msgid "%d kokorozuke"
+msgstr "心付け %d"
+
 msgid "%d left"
 msgstr "%d人帰った"
 
@@ -56,6 +59,12 @@ msgstr "%d個をコピーしました：Vで貼り付け"
 
 msgid "%d points in this branch"
 msgstr "この系統に%dポイント"
+
+msgid "%d rare seeds in hand."
+msgstr "珍しい種を %d 個手にしました。"
+
+msgid "%d seeds · %d kokorozuke"
+msgstr "種 %d 個 · 心付け %d"
 
 msgid "%d sold"
 msgstr "%d個売れた"
@@ -4178,6 +4187,9 @@ msgstr "ランク %d / %d"
 
 msgid "Rare"
 msgstr "珍"
+
+msgid "Rare corner · paid with kokorozuke (night tips): you have %d"
+msgstr "珍品コーナー · 心付け（夜のチップ）で支払い：所持 %d"
 
 msgid "Rare customers"
 msgstr "珍しいお客さん"
