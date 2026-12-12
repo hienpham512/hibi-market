@@ -5789,3 +5789,11 @@ and delivers them: plants, makes goods, buys seeds, does everything to make the 
   coins allow). Geta (the tsukumogami errand runner) keeps his job.
 - Probe tools/smoke/order_keeper_probe.gd on a copy of the owner's save: an order for 4 more mochi and 6 more daikon
   (2 rice stored) made and delivered in 163 s. Tests 399 pass (+ the known placeholder budget).
+
+## D420 — A taken order can be cancelled for a little, keeping the heart (12 Dec 2026)
+The owner: "an order taken from a customer can be cancelled, but the player pays a small amount: coins for a day
+customer, night tips for a night customer, if they don't want to lose the heart". `cancel_order {id}`
+(MarketRules.cancel_price): a day customer's order a tenth of its coins (5 at least); a night customer's (their
+profile is `night`) 2 kokorozuke and one more for each two tiers of rarity. The order goes; no heart is lost and the
+customer is not sent away (an order left to run out still costs a heart, as before). A Cancel button with its price
+beside each taken order's Change buttons. Test test_cancel_order.gd; 400 pass (+ the known placeholder budget).

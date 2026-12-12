@@ -963,6 +963,9 @@ msgstr "Nach Ort"
 msgid "Cabbage"
 msgstr "Kohl"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "Diesen Auftrag absagen, ohne das Herz des Kunden zu verlieren"
+
 msgid "Calm"
 msgstr "Ruhe"
 
@@ -3812,6 +3815,9 @@ msgstr "Auftragsbrett"
 
 msgid "Order book"
 msgstr "Auftragsbuch"
+
+msgid "Order cancelled: no heart lost."
+msgstr "Auftrag abgesagt: kein Herz verloren."
 
 msgid "Order changes"
 msgstr "Auftragstausch"

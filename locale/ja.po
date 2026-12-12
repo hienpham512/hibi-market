@@ -963,6 +963,9 @@ msgstr "お店ごと"
 msgid "Cabbage"
 msgstr "キャベツ"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "お客さんのハートを失わずに注文を取り消す"
+
 msgid "Calm"
 msgstr "静か"
 
@@ -3812,6 +3815,9 @@ msgstr "注文板"
 
 msgid "Order book"
 msgstr "注文帳"
+
+msgid "Order cancelled: no heart lost."
+msgstr "注文を取り消しました。ハートは減りません。"
 
 msgid "Order changes"
 msgstr "注文の交換"

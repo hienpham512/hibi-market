@@ -963,6 +963,9 @@ msgstr "Per posto"
 msgid "Cabbage"
 msgstr "Cavolo"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "Annulla questo ordine senza perdere il cuore del cliente"
+
 msgid "Calm"
 msgstr "Calma"
 
@@ -3812,6 +3815,9 @@ msgstr "Bacheca degli ordini"
 
 msgid "Order book"
 msgstr "Libro degli ordini"
+
+msgid "Order cancelled: no heart lost."
+msgstr "Ordine annullato: nessun cuore perso."
 
 msgid "Order changes"
 msgstr "Cambi di ordine"

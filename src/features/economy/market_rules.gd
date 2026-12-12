@@ -128,6 +128,7 @@ func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
+	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
 	retire_plots(game)  # (polish-04 #25, #28)
@@ -2233,6 +2234,44 @@ func _take_order(r: BackendRequest) -> BackendResult:
 	game.offers.erase(who)
 	var out := _ok()
 	out.data = {"id": order.id, "seconds": seconds}
+	return out
+
+
+## D420 (the owner 12 Dec: "an order taken from a customer can be cancelled, paying a little: coins for a day customer,
+## kokorozuke for a night customer, so the heart isn't lost"): what it costs to call off a taken order.
+const CANCEL_SHARE: float = 0.1
+const CANCEL_MIN: int = 5
+const CANCEL_TIPS: int = 2
+
+
+static func cancel_price(order: Dictionary) -> Dictionary:
+	var prof := load("res://data/customers/%s.tres" % String(order.get("who", ""))) as CustomerProfile \
+		if ResourceLoader.exists("res://data/customers/%s.tres" % String(order.get("who", ""))) else null
+	if prof != null and prof.night:
+		return {"pay": "fox", "price": CANCEL_TIPS + int(order.get("tier", 0)) / 2}
+	return {"pay": "coins", "price": maxi(CANCEL_MIN, int(round(int(order.get("coins", 0)) * CANCEL_SHARE)))}
+
+
+## cancel_order {id}: a taken order called off, paid for; no heart lost, the customer not sent away.
+func _cancel_order(r: BackendRequest) -> BackendResult:
+	var order: Dictionary = _find_taken(String(r.payload.get("id", "")))
+	if order.is_empty():
+		return _no(&"bad_request")
+	var c: Dictionary = cancel_price(order)
+	if String(c.pay) == "fox":
+		if game.fox < int(c.price):
+			return _no(&"not_enough_fox")
+		game.fox -= int(c.price)
+		game.spend("order_changes", 0, int(c.price))
+	else:
+		if game.coins < int(c.price):
+			return _no(&"not_enough_coins")
+		game.coins -= int(c.price)
+		game.spend("order_changes", int(c.price))
+	game.taken.erase(order)
+	game.tally("cancelled")
+	var out := _ok()
+	out.data = {"pay": c.pay, "price": int(c.price)}
 	return out
 
 

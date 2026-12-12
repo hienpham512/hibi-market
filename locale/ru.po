@@ -963,6 +963,9 @@ msgstr "По местам"
 msgid "Cabbage"
 msgstr "Капуста"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "Отменить заказ, не теряя сердечко покупателя"
+
 msgid "Calm"
 msgstr "Покой"
 
@@ -3812,6 +3815,9 @@ msgstr "Доска заказов"
 
 msgid "Order book"
 msgstr "Книга заказов"
+
+msgid "Order cancelled: no heart lost."
+msgstr "Заказ отменён: сердечко не потеряно."
 
 msgid "Order changes"
 msgstr "Смена заказов"

@@ -963,6 +963,9 @@ msgstr "가게별"
 msgid "Cabbage"
 msgstr "양배추"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "손님의 하트를 잃지 않고 주문 취소"
+
 msgid "Calm"
 msgstr "고요"
 
@@ -3812,6 +3815,9 @@ msgstr "주문 게시판"
 
 msgid "Order book"
 msgstr "주문 장부"
+
+msgid "Order cancelled: no heart lost."
+msgstr "주문 취소: 하트는 그대로입니다."
 
 msgid "Order changes"
 msgstr "주문 교체"

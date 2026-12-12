@@ -890,6 +890,26 @@ func _change_buttons(list: String, id: String) -> Control:
 	return col
 
 
+## D420: call off a taken order, paying a little (coins for a day customer, kokorozuke at night): no heart lost.
+func _cancel_button(o: Dictionary) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	col.add_child(_plain(tr("Cancel"), 8, Color(UiPanel.TEXT, 0.75)))
+	var c: Dictionary = MarketRules.cancel_price(o)
+	var night: bool = String(c.pay) == "fox"
+	var b: Button = UiStyle.button(("%s %d" % [CurrencyGlyphs.TIP if night else CurrencyGlyphs.COIN, int(c.price)]), 9)
+	b.tooltip_text = tr("Call this order off without losing the customer's heart")
+	b.disabled = (game.fox if night else game.coins) < int(c.price)
+	var id := String(o.id)
+	b.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"cancel_order", {"id": id})
+		if r.accepted:
+			_sound(&"pop")
+			hud.toast(tr("Order cancelled: no heart lost.")))
+	col.add_child(b)
+	return col
+
+
 func _fill(order: Dictionary) -> void:
 	var r: BackendResult = await ask(&"fill_order", {"order": String(order.id)})
 	if r.accepted:
@@ -4653,6 +4673,7 @@ func _taken_row(o: Dictionary) -> Control:
 	if int(o.fox) > 0:
 		row.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 26.0))
 	row.add_child(_change_buttons("taken", String(o.id)))  # (polish-02 #46)
+	row.add_child(_cancel_button(o))  # (D420)
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
 	b.disabled = not OrderRules.ready_to_deliver(game, o)
 	var id_text := String(o.id)

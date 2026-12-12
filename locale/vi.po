@@ -963,6 +963,9 @@ msgstr "Theo quầy"
 msgid "Cabbage"
 msgstr "Bắp cải"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "Hủy đơn này mà không mất tim của khách"
+
 msgid "Calm"
 msgstr "Yên tĩnh"
 
@@ -3812,6 +3815,9 @@ msgstr "Bảng đơn hàng"
 
 msgid "Order book"
 msgstr "Sổ đơn hàng"
+
+msgid "Order cancelled: no heart lost."
+msgstr "Đã hủy đơn: không mất tim."
 
 msgid "Order changes"
 msgstr "Đổi đơn hàng"

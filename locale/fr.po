@@ -963,6 +963,9 @@ msgstr "Par lieu"
 msgid "Cabbage"
 msgstr "Chou"
 
+msgid "Call this order off without losing the customer's heart"
+msgstr "Annuler cette commande sans perdre le cœur du client"
+
 msgid "Calm"
 msgstr "Calme"
 
@@ -3812,6 +3815,9 @@ msgstr "Tableau des commandes"
 
 msgid "Order book"
 msgstr "Carnet de commandes"
+
+msgid "Order cancelled: no heart lost."
+msgstr "Commande annulée : aucun cœur perdu."
 
 msgid "Order changes"
 msgstr "Changements de commande"
