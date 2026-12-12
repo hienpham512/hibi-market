@@ -326,7 +326,10 @@ def armature(bones):
         made[name] = b
     # (every bone's x axis sideways, so a bend forward or back is a turn round x)
     for b in arm.edit_bones:
-        b.align_roll(Vector((0, 0, 1)) if abs((b.tail - b.head).normalized().z) < 0.8 else Vector((0, -1, 0)))
+        d = (b.tail - b.head).normalized()
+        # (flat bones: z up; steep ones: z toward the front when pointing down (legs), toward the back when pointing up
+        # (a tall neck, ears): every x axis then points the same way, so a positive turn round x always nods forward)
+        b.align_roll(Vector((0, 0, 1)) if abs(d.z) < 0.8 else (Vector((0, -1, 0)) if d.z < 0 else Vector((0, 1, 0))))
     bpy.ops.object.mode_set(mode="OBJECT")
     for pb in ob.pose.bones:
         pb.rotation_mode = "XYZ"
@@ -443,7 +446,7 @@ def quad_actions(rig, legs, spec):
         t = f / 72.0
         bite = 0.12 * max(0.0, math.sin(t * math.tau * 4))
         eat.rot(f + 1, "Neck", (-(drop + 0.05 * math.sin(t * math.tau * 2)), 0, 0.08 * math.sin(t * math.tau)))  # (down to the grass)
-        eat.rot(f + 1, "Head", (-(0.25 + bite), 0, 0))
+        eat.rot(f + 1, "Head", (-(spec.get("eat_head", 0.25) + bite), 0, 0))
         eat.rot(f + 1, "Chest", (0.04, 0, 0))
         eat.rot(f + 1, "Tail1", (0, 0, 0.3 * math.sin(t * math.tau * 2)))
         for k, (up, lo, ft) in legs.items():
@@ -458,8 +461,9 @@ def quad_actions(rig, legs, spec):
         breath = math.sin(t * math.tau) * 0.02
         sleep.loc(f + 1, "Hips", (0, 0, -lie))
         sleep.rot(f + 1, "Chest", (breath, 0, 0))
-        sleep.rot(f + 1, "Neck", (-0.35, 0, 0.45))  # (the head low, turned along the body)
-        sleep.rot(f + 1, "Head", (-0.25, 0, 0.25))
+        nod = spec.get("sleep_nod", 1.0)  # (a big head on a short neck nods less, or its face meets the ground)
+        sleep.rot(f + 1, "Neck", (-0.35 * nod, 0, 0.45))  # (the head low, turned along the body)
+        sleep.rot(f + 1, "Head", (-0.25 * nod, 0, 0.25))
         for k, (up, lo, ft) in legs.items():  # (+x swings a foot back, -x forward)
             if k[0] == "F":  # (forelegs folded under the chest at the knee)
                 sleep.rot(f + 1, up, (-0.25, 0, 0))
@@ -571,7 +575,7 @@ def chibi_quad(name, S):
         m.ball(tuple(MUZ), 0.27 * ms * K, 2.6, (1.14, 0.74, 0.86))
 
     elif mk in ("snout", "goat"):
-        MUZ = HEAD + v(0, -0.25 * hs, -0.12 * hs)
+        MUZ = HEAD + v(0, S.get("muz_y", -0.25) * hs, S.get("muz_z", -0.12) * hs)
         m.ball(tuple(MUZ), 0.16 * ms * K, 2.4, (0.9 if mk == "snout" else 0.75, 1.0 * S.get("snout_len", 1.0), 0.72))
     elif mk == "pig":
         MUZ = HEAD + v(0, -0.25 * hs, -0.06 * hs)
@@ -596,6 +600,17 @@ def chibi_quad(name, S):
         for i in range(len(tail_path) - 1):
             m.limb(tuple(tail_path[i]), tuple(tail_path[i + 1]), (radii[i] + radii[i + 1]) * 0.5 * K, 2.0)
         m.ball(tuple(tail_path[-1] + v(0, 0.005, -0.045)), 0.075 * K, 2.2, (0.85, 0.85, 1.4))
+    curl_c = None
+    if S.get("tail") == "curl":  # (a shiba's: a thick round curl grown from the rump, up and forward over the back, its tip
+        # resting on the back; melted into the body like the cow's tail)
+        cs = S.get("curl_size", 1.0)
+        r_ = 0.1 * cs
+        curl_c = v(0, 0.26 * bl - 0.02, Z + 0.17 + 0.04 * cs)
+        angles = [-80 + 295 * i / 18.0 for i in range(19)]  # (many short pieces: a smooth curl, no beads)
+        tail_path = [curl_c + v(0, r_ * math.cos(math.radians(d)), r_ * math.sin(math.radians(d))) for d in angles]
+        radii = [(0.07 - 0.032 * i / 18.0) * cs for i in range(19)]
+        for i in range(len(tail_path) - 1):
+            m.limb(tuple(tail_path[i]), tuple(tail_path[i + 1]), (radii[i] + radii[i + 1]) * 0.5 * K, 2.0)
     body = m.mesh(smooth=6)
 
     c = C()
@@ -609,7 +624,11 @@ def chibi_quad(name, S):
 
     def colour_at(p, n):
         col = S["colour"](p, n, c)
-        if tail_path:  # (the dark tuft, its edge soft where the hair begins)
+        if curl_c is not None and S.get("tail_under"):  # (the curl's inside and underside paler)
+            rel = p - curl_c
+            if rel.length < 0.2 * S.get("curl_size", 1.0) * K and p.z > c.Z * K + 0.08 * K and abs(p.x) < 0.1 * K:
+                col = col.lerp(S["tail_under"], _smooth(0.1, -0.4, n.dot(rel.normalized())))
+        elif tail_path:  # (the dark tuft, its edge soft where the hair begins)
             tuft = tail_path[-1] + v(0, 0.005, -0.04)
             col = col.lerp(S.get("tuft_c", rgb(70, 52, 46)), 1.0 - _smooth(0.065 * K, 0.085 * K, (p - tuft).length))
         for ch in cheeks:
@@ -779,24 +798,28 @@ def chibi_quad(name, S):
         paint(beard, lambda p, n: S["beard"], height)
         extras.append(beard)
     if S.get("bell"):  # (a red collar hugging the neck, a gold bell at its front)
-        collar_at = v(0, -0.235 * bl, Z + 0.19)
+        collar_at = v(0, -0.235 * bl, Z + 0.19) + v(*S.get("collar_off", (0, 0, 0)))
         neck_r = (surface(body, collar_at, (1, 0, 0)) - collar_at).length
         col = ring(tuple(collar_at), neck_r + 0.006 * K, 0.016 * K, axis=(0, -0.45, 1.0))
         solid("Collar", col, "Chest", None)
         paint(col, lambda p, n: rgb(214, 44, 40), height)
         bell_at = surface(body, collar_at, (0, -1, -0.45)) + v(0, -0.02, -0.03)
-        bell = cone(tuple(bell_at + v(0, 0, 0.025)), tuple(bell_at + v(0, 0, -0.05)), 0.022 * K, 0.045 * K)
+        if S["bell"] == "suzu":  # (a round Japanese bell: a gold ball, its slot painted dark)
+            bell = uv_ball(tuple(bell_at + v(0, -0.01, -0.01)), 0.04 * K, segs=32)
+        else:
+            bell = cone(tuple(bell_at + v(0, 0, 0.025)), tuple(bell_at + v(0, 0, -0.05)), 0.022 * K, 0.045 * K)
         solid("Bell", bell, "Chest", None)
-        paint(bell, lambda p, n: rgb(238, 196, 60), height)
+        paint(bell, lambda p, n, b=bell_at: rgb(90, 60, 30) if (S["bell"] == "suzu" and n.y < -0.3 and n.z < -0.1 and abs(p.x - b.x) < 0.008 * K) else rgb(238, 196, 60), height)
         extras += [col, bell]
     # tail
     tk = S.get("tail", "short")
     tc = S.get("tail_c", S["fur"])
     root = surface(body, v(0, 0.1 * bl, Z + 0.06), (0, 1.0, 0.35), sink=0.02 * K)  # (on the rump itself)
-    if tk == "tuft":  # (melted into the body above: its bones follow its path)
+    if tk in ("tuft", "curl"):  # (melted into the body above: its bones follow its path)
         t = None
     elif tk == "curl":  # (a shiba's: up and curled over the back)
-        t = cone(tuple(root), tuple(root + v(0, -0.06, 0.22)), 0.06 * K, 0.03 * K, segs=28, bend=(0, 0.14 * K, 0.04 * K))
+        cs = S.get("curl_size", 1.0)
+        t = cone(tuple(root), tuple(root + v(0, -0.1 * cs, 0.2 * cs)), 0.075 * cs * K, 0.04 * cs * K, segs=32, bend=(0, 0.2 * cs * K, 0.08 * cs * K))
     elif tk == "bushy":  # (a fox's, a tanuki's: big, soft, low)
         t = cone(tuple(root), tuple(root + v(0, 0.34, -0.06)), 0.07 * K, 0.03 * K, segs=28, bend=(0, 0.0, 0.18 * K))
         for vv in t.data.vertices:  # (fat in its middle)
@@ -1051,9 +1074,39 @@ def a07_goat():
                                 tail="short", tail_c=rgb(246, 230, 196)))
 
 
+def shiba_toy_colour(p, n, c):
+    """The shiba in the new style (like the owner's cow and chicken models): clean soft-edged fields of warm orange and
+    cream (urajiro): the muzzle and cheeks, two eyebrow dots, the chest bib, the belly, white socks."""
+    K, hs = c.K, c.S.get("hs", 1.0)
+    org, cream = rgb(226, 138, 62), rgb(252, 242, 226)
+    col = org
+    H = c.HEAD / K
+    col = col.lerp(cream, blob_mask(p / K, tuple(c.MUZ / K + Vector((0, -0.02, -0.02))), (0.2 * hs, 0.2 * hs, 0.15 * hs), warp=0.02))
+    for sx in (-1, 1):  # (cream cheeks under the eyes, two eyebrow dots above them)
+        col = col.lerp(cream, blob_mask(p / K, (sx * 0.17 * hs, H.y - 0.17 * hs, H.z - 0.12 * hs), (0.12 * hs, 0.12 * hs, 0.1 * hs), warp=0.02))
+        col = col.lerp(cream, blob_mask(p / K, (sx * 0.12 * hs, H.y - 0.25 * hs, H.z + 0.12 * hs), (0.035 * hs, 0.04, 0.028 * hs), warp=0.0))
+    dc = Vector((p.x / (0.15 * K), (p.y + 0.14 * K) / (0.15 * K), (p.z - (c.Z - 0.02) * K) / (0.2 * K))).length
+    col = col.lerp(cream, (1.0 - _smooth(0.9, 1.0, dc)) * _smooth(0.1, -0.35, n.y))  # (the bib: on the front only)
+    col = col.lerp(cream, _smooth(-0.2, -0.6, n.z) * _below(p, c.Z, 0.05, K))
+    col = col.lerp(cream, _below(p, 0.09, 0.012, K))
+    return col
+
+
+def _shiba_tail(p, n, root):  # (orange on top, cream underneath and on the inside of the curl)
+    return rgb(226, 138, 62).lerp(rgb(252, 242, 226), _smooth(0.1, -0.4, n.z))
+
+
 def a03_shiba():
-    chibi_quad("a03_shiba", dict(k=0.52, fur=rgb(222, 140, 70), colour=shiba_colour, muzzle="snout", ms=1.0, ears="point", ear_inner=rgb(250, 230, 210),
-                                 ear_c=rgb(222, 140, 70), feet="paw", nose_c=rgb(36, 28, 28), tail="curl", tail_c=rgb(222, 140, 70), leg=1.0, bl=1.02))
+    """The owner, 12 Dec: "redraw it like the cow and chicken new style": a big round head, a short round body on
+    stubby legs, a short muzzle, small bead eyes, a blush, rounded triangle ears, a fat curl of a tail, a red collar
+    with a round gold bell."""
+    chibi_quad("a03_shiba", dict(k=0.5, fur=rgb(226, 138, 62), colour=shiba_toy_colour, muzzle="snout", ms=1.0, snout_len=0.7,
+                                 hs=1.22, head_size=(1.05, 0.95, 0.94), leg=0.38, lr=1.25, bl=0.9, bh=1.05, muz_y=-0.17, muz_z=-0.13,
+                                 eyes="black", eye_r=0.045, eye_side=0.5, eye_up=0.1, glint2=True, blush=rgb(246, 150, 140),
+                                 ears="point", ear_l=0.85, ear_w=1.2, ear_inner=rgb(252, 236, 222), ear_c=rgb(226, 138, 62),
+                                 feet="paw", nose_c=rgb(36, 28, 28), nose_r=0.036, smile=(0.035, 0.018, -0.045), smile_c=rgb(70, 46, 40),
+                                 tail="curl", curl_size=1.0, tail_under=rgb(252, 242, 226), bell="suzu", collar_off=(0, 0.0, -0.03),
+                                 act=dict(eat_drop=0.42, eat_head=0.12, sleep_nod=0.3)))
 
 
 def a04_cat():

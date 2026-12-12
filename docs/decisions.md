@@ -5481,3 +5481,16 @@ textures extracted beside the model (a01_chicken_cute_chicken_3d_model_*). Its c
 forward: a near-upright bone gets its roll turned by the armature and its nod flips (the first build pecked
 upward). The procedural hen stays in animals_rig.py for reference, no longer built. New shot i4_hens (the hens by
 the coop's trough). Tests 377 pass (+ the known placeholder budget).
+
+## D395 — The shiba redrawn in the cow's and hen's new style (12 Dec 2026)
+The owner: "redraw it like the cow and chicken new style" (no model of their own this time). animals_rig.py's shiba
+now has those models' proportions: a big round head (hs 1.22), a short round body on stubby thick legs (leg 0.38,
+lr 1.25), a short muzzle joined to the face (new muz_y/muz_z), small bead eyes with two sparkles, a blush, rounded
+triangle ears, clean soft-edged orange and cream fields (shiba_toy_colour: muzzle, cheeks, eyebrow dots, a front-only
+bib, belly, socks), a thick round tail curl grown from the rump like the cow's tail (cream inside), a red collar with
+a round gold suzu bell (new bell="suzu").
+- The armature's roll rule: bones pointing steeply up now take the same sideways x axis as flat ones (before, their
+  turn round x was reversed: a tall neck nodded up when eating, the hen's first build did the same). Animals rebuilt
+  from now on get it; the ones not yet rebuilt are unchanged until their turn.
+- quad_actions: eat_head and sleep_nod spec values; the shiba's big head on a short neck nods less (eat 0.42, sleep
+  0.3) so its face stops above the ground. Shot shiba_round1.png (idle, walk, sniff, sleep, two angles).
