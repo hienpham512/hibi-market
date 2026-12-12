@@ -5417,3 +5417,27 @@ parts pushed into each other (seams, blobs) and turned like sticks by code (no k
   is approved. tools/blender/preview_actions.py renders an animal's action frames; preview_animals.py a line-up.
 - Tests 377 pass (+ the known placeholder budget); test_cast checks a skinned animal's four actions and skeleton;
   smoke play no errors; shot i4_cows (two cows by the trough, coloured, playing idle).
+
+## D392 — Every animal redrawn chibi, from the owner's references (12 Dec 2026)
+The owner rejected the D391 pilot cow ("ugly and weird, not realistic and cute; redraw them all") and gave references:
+a chibi Holstein calf (front, three-quarter, side) and a chibi chick, smooth like soft vinyl figures. Then, on the
+first chibi cow: "the legs, paws, head, hairs look weird". The method of D391 stays (one smooth melted body, a
+skeleton, keyed actions, AnimalMotion plays them); the look follows the references:
+- **Proportions**: a big round head (near half the height), a compact barrel, short thick legs a little narrower at
+  the foot, flowing into the shoulder and the haunch.
+- **Finish**: clean colour blocks with crisp organic edges, no fur noise; soft occlusion only (the game lights it).
+- **Details**: hooves the leg's own width (measured on the body), a cleft front and back; the cow's big pink muzzle
+  filling the lower face with nostrils and a painted smile, full cheeks, glossy black eyes wide at the sides, a crest
+  of thick petal locks, little cream horns, cupped ears with a thick white rim and pink inside, a red collar with a
+  gold bell, a pink chest and udder, a thin tail with a dark tuft. The hen: one egg body with a big head, a scalloped
+  feather collar, layered wing feathers, a fan of tail feathers, a red comb and wattles, big brown eyes with whites,
+  blush, short scaly orange legs with toes.
+- **Every animal** from one chibi builder (tools/blender/animals_rig.py: `chibi_quad`, `chibi_bird`), each with its
+  own size, shape and markings: cow, sheep (a fleece of melted puffs, a woolly cap), goat (blaze, horns, beard),
+  shiba (cream mask, curled tail), calico cat, rabbit, hare and white hare (sitting, long ears), serow, tanuki (dark
+  mask), fox (white muzzle, black socks, white tail tip), deer (fawn spots, antlers), squirrel (big tail), macaque
+  (red face), boar piglet (stripes, snout disc); hen, mallard, heron. Bugs keep animals_cute.py's parts (tiny).
+- Fixed on the way: a smoothstep that ran backwards for falling ranges (inverted every "below" mask), a vertex left
+  with no bone weight goes to its nearest bone, tails set on the rump's real surface.
+- Icons from the new models (docs/screenshots/polish05/animals_icons.png). Tests 377 pass (+ the known placeholder
+  budget); smoke play no errors; shots i4_cows (four cows by the trough, idle and eating), i4_pens.

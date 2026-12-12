@@ -22,14 +22,19 @@ scene.display.shading.color_type = "VERTEX"
 scene.display.shading.show_shadows = True
 scene.display.render_aa = "16"
 scene.view_settings.view_transform = "Standard"
-pts = [o.matrix_world @ Vector(c) for o in bpy.data.objects if o.type == "MESH" for c in o.bound_box]
-size = max(max(p.y for p in pts) - min(p.y for p in pts), max(p.z for p in pts))
+pts = [o.matrix_world @ v.co for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("Icosphere") for v in o.data.vertices]
+ys = sorted(p.y for p in pts)
+zs = sorted(p.z for p in pts)
+k = max(1, len(pts) // 50)
+size = max(ys[-k] - ys[k], zs[-k])  # (the bulk of the body: a stray vertex never shrinks the picture)
+far = [p for p in pts if (p - Vector((0, (ys[k] + ys[-k]) / 2, zs[-k] / 2))).length > size * 2.0]
+print("STRAY", len(far), "of", len(pts))
 cam_data = bpy.data.cameras.new("Cam")
 cam_data.type = "ORTHO"
-cam_data.ortho_scale = size * 1.45
+cam_data.ortho_scale = size * float(os.environ.get("PREVIEW_ZOOM", "1.6"))
 cam = bpy.data.objects.new("Cam", cam_data)
 scene.collection.objects.link(cam)
-target = Vector((0, 0, size * 0.42))
+target = Vector((0, (ys[k] + ys[-k]) / 2, size * 0.42))
 az = float(os.environ.get("PREVIEW_AZ", "1.0"))
 cam.location = target + Vector((math.sin(az) * 10, -math.cos(az) * 10, 3.2))
 cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
