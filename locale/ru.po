@@ -3756,6 +3756,9 @@ msgstr "Откройте рынок хотя бы раз, чтобы увиде�
 msgid "Open the shops tab and pick the shop."
 msgstr "Откройте вкладку лавок и выберите нужную."
 
+msgid "Open the skill tree"
+msgstr "Открыть древо навыков"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Сначала откройте эту воду (лавка Тамы, Воды)."
 

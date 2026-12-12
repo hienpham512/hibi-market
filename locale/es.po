@@ -3756,6 +3756,9 @@ msgstr "Abre el mercado una vez para ver aquí tus puestos."
 msgid "Open the shops tab and pick the shop."
 msgstr "Abre la pestaña de tiendas y elige la tienda."
 
+msgid "Open the skill tree"
+msgstr "Abrir el árbol de habilidades"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Abre primero esta agua (tienda de Tama, Aguas)."
 

@@ -3756,6 +3756,9 @@ msgstr "一度市場を開くと、ここに表示されます。"
 msgid "Open the shops tab and pick the shop."
 msgstr "店のタブを開いて、その店を選びます。"
 
+msgid "Open the skill tree"
+msgstr "スキルツリーを開く"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "まずこの水辺を開きましょう（たまの店の「水辺」）。"
 

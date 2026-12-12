@@ -3756,6 +3756,9 @@ msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
 msgid "Open the shops tab and pick the shop."
 msgstr "Mở thẻ cửa hàng và chọn cửa hàng đó."
 
+msgid "Open the skill tree"
+msgstr "Mở cây kỹ năng"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "Hãy mở vùng nước này trước (cửa hàng của Tama, Vùng nước)."
 

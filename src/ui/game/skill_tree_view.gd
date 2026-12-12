@@ -20,7 +20,7 @@ const RING_STEP: float = 92.0        # (each next tier further out)
 const NODE_GAP: float = 74.0         # (the arc between two columns of a sector, at most)
 ## The view's size: the window's room for it (the UI is laid out at the base size: 960 x 540), within these.
 const VIEW_MAX: Vector2 = Vector2(900, 560)
-const VIEW_MIN: Vector2 = Vector2(480, 300)
+const VIEW_MIN: Vector2 = Vector2(300, 200)
 const ZOOM_LIMITS: Vector2 = Vector2(0.45, 1.6)
 ## Each branch's soft colour, in SKILL_BRANCHES' order (farming, orchard, animals, market, crafting, gathering).
 const BRANCH_COLOURS: Array[Color] = [Color("8fd17a"), Color("f2a5c8"), Color("f4c35e"), Color("f08a6a"), Color("7ab8f0"), Color("c9a27a")]
@@ -32,6 +32,8 @@ var names: Callable              # id -> its translated name (for "leads to")
 var branches: Array = []        # [[id, translated name, icon], ...] in sector order
 var points: int = 0             # the points to spend (the hub)
 var zoom: float = 0.4
+## D409: filling the space it is given (the full-screen tree) instead of a size of its own.
+var fill: bool = false
 var pan: Vector2 = Vector2.ZERO
 var _canvas: Control
 var _buttons: Dictionary = {}   # id -> SkillNodeButton
@@ -43,8 +45,9 @@ var _last_size: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
-	var room: Vector2 = get_viewport_rect().size - Vector2(150, 190)  # (the window's tabs, title, note and edges)
-	custom_minimum_size = room.clamp(VIEW_MIN, VIEW_MAX)
+	if not fill:
+		var room: Vector2 = get_viewport_rect().size - Vector2(380, 200)  # (inside a window: its tabs, title, note)
+		custom_minimum_size = room.clamp(VIEW_MIN, VIEW_MAX)
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_canvas = Control.new()

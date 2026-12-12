@@ -7199,14 +7199,14 @@ func overnight_shot(name: String) -> void:
 		game.skills = ["farming_1", "farming_1", "farming_1", "farming_2", "farming_b", "market_1"]
 		open_town()
 		_window.show_tab(1 if name == "g3_skills" else 2)
-		if name == "g3_skills":  # (D408: a skill hovered: its card)
+		if name == "g3_skills":  # (D409: the tree full screen, a skill hovered: its card)
+			open_skill_tree()
 			get_tree().create_timer(1.0).timeout.connect(func() -> void:
-				for v: Node in _window.find_children("*", "SkillTreeView", true, false):
-					var view := v as SkillTreeView
-					for sk: SkillData in view.skills:
-						if sk.grid.y == 1 and String(sk.branch) == "farming":
-							view._show_card(sk)
-							break)
+				var view: SkillTreeView = _skill_screen.view()
+				for sk: SkillData in view.skills:
+					if sk.grid.y == 1 and String(sk.branch) == "farming":
+						view._show_card(sk)
+						break)
 		return
 	if name.begins_with("f3_"):  # (polish-03 #17–21: the new buildings and plants on the farm)
 		_content_shot(name)
@@ -9554,10 +9554,51 @@ const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafti
 
 
 func _town_skills(w: CatalogWindow) -> void:
-	# (D408, the owner: "the skill tree all together in circles, like Path of Exile": one round tree, every branch a
-	# sector; drag to look round, the wheel to zoom; hover a skill for what it does)
+	# (D409, the owner: "the window overflows; the tree zooms and drags like Path of Exile": the tree opens on its own
+	# full screen; this tab says what there is to spend and opens it)
 	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
-	var view := SkillTreeView.new()
+	for b: Array in SKILL_BRANCHES:
+		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
+	var open_tree: Button = UiStyle.button(tr("Open the skill tree"), 12)
+	open_tree.icon = Icons.best("star")
+	open_tree.add_theme_constant_override(&"icon_max_width", 24)
+	open_tree.custom_minimum_size = Vector2(260, 44)
+	open_tree.pressed.connect(open_skill_tree)
+	var holder := CenterContainer.new()
+	holder.add_child(open_tree)
+	w.row(holder)
+
+
+var _skill_screen: SkillTreeScreen
+
+
+## D408–D409: the skill tree, full screen: every branch round a hub; a click learns one rank (the rules decide).
+func open_skill_tree() -> void:
+	if is_instance_valid(_skill_screen):
+		return
+	_skill_screen = SkillTreeScreen.new()
+	_skill_screen.title_text = _skills_title()
+	_skill_screen.zoom = _skill_zoom
+	_skill_screen.pan = _skill_pan
+	_skill_screen.build = _fill_skill_tree
+	var behind: CatalogWindow = _window if is_instance_valid(_window) else null
+	if behind != null:
+		behind.visible = false  # (the tree alone on the screen; the window comes back when it closes)
+	_skill_screen.closed.connect(func() -> void:
+		if is_instance_valid(behind):
+			behind.visible = true
+		if _skill_screen.view() != null:
+			_skill_zoom = _skill_screen.view().zoom
+			_skill_pan = _skill_screen.view().pan
+		_refresh_window())
+	add_child(_skill_screen)
+
+
+func _skills_title() -> String:
+	return tr("Skills") + "  ·  " + tr("Skill points: %d  ·  one each Town level") % game.skill_points()
+
+
+func _fill_skill_tree(view: SkillTreeView) -> void:
 	view.points = game.skill_points()
 	for b: Array in SKILL_BRANCHES:
 		view.branches.append([String(b[0]), "%s  %d" % [tr(String(b[1])), MarketRules.branch_spent(game, String(b[0]))], String(b[2])])
@@ -9568,21 +9609,15 @@ func _town_skills(w: CatalogWindow) -> void:
 	view.names = func(id: String) -> String:
 		var d: SkillData = MarketRules.skill(id)
 		return tr(d.display_name) if d != null else id
-	view.zoom = _skill_zoom
-	view.pan = _skill_pan
 	view.learn_pressed.connect(func(id: String) -> void:
-		_skill_zoom = view.zoom  # (the view stays where it was after a point goes in)
-		_skill_pan = view.pan
 		var r: BackendResult = await ask(&"learn_skill", {"id": id})
 		if r.accepted:
 			_sound(&"chime")
-			_refresh_window())
-	var holder := CenterContainer.new()
-	holder.add_child(view)
-	w.row(holder)
+			if is_instance_valid(_skill_screen):
+				_skill_screen.refresh(_skills_title()))
 
 
-var _skill_zoom: float = 0.4
+var _skill_zoom: float = 0.62
 var _skill_pan: Vector2 = Vector2.ZERO
 
 

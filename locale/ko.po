@@ -3756,6 +3756,9 @@ msgstr "시장을 한 번 열면 여기에 보여요."
 msgid "Open the shops tab and pick the shop."
 msgstr "가게 탭을 열고 그 가게를 골라요."
 
+msgid "Open the skill tree"
+msgstr "스킬 트리 열기"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "먼저 이 물가를 열어요 (타마의 가게, 물가)."
 

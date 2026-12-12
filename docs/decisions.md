@@ -5679,3 +5679,13 @@ leads to), drawn by the view itself: Godot's own tooltip did not show for the ow
 tree whenever the card's words appeared (its text compare saw a change), losing the card, the pan and the zoom; parts
 marked "no_signature" (the card) are now left out of that compare (UiStyle.signature). The branch tabs are gone.
 Shot skills_round.jpg; test_skill_tree_round.gd; 392 pass (+ the known placeholder budget).
+
+## D409 — The skill tree on its own full screen, like Path of Exile's (12 Dec 2026)
+The owner: "the window overflows the screen; the skill tree can be zoomed and dragged like Path of Exile". The tree
+inside the Town window made the window wider than the screen (the UI is laid out at 960 x 540). Now the Skills tab
+shows the points to spend and each branch's points, and "Open the skill tree" opens SkillTreeScreen: the round tree
+(D408) filling the screen over the game (the Town window hidden meanwhile, back on close), drag to look round, the
+wheel to zoom about the mouse, a skill's card on hover, ✕ or Esc to close; after a point goes in it is built again
+where it was looked at and as zoomed (kept for the next opening too). Translated in the nine languages.
+Shot skills_fullscreen.jpg; test_skill_tree_round.gd (fills the screen, keeps its zoom, closes). 393 pass (+ the known
+placeholder budget).

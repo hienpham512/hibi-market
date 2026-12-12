@@ -3756,6 +3756,9 @@ msgstr "打开一次集市，这里就会显示你的店铺。"
 msgid "Open the shops tab and pick the shop."
 msgstr "打开商店分类，选那家店。"
 
+msgid "Open the skill tree"
+msgstr "打开技能树"
+
 msgid "Open this water first (Tama's farm store, Waters)."
 msgstr "请先开放这片水域（阿珠的商店，水域）。"
 
