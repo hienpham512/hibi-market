@@ -160,8 +160,19 @@ func _process(delta: float) -> void:
 func _go(phase: StringName) -> void:
 	_phase = phase
 	_t = 0.0
+	_lean(phase)
 	if phase == &"wait":
 		_next = _rng.randf_range(WAIT.x, WAIT.y)
+
+
+## D413 (the owner: "the fisherman fishes"): his body with the rod: leaning in at a bite, pulling back at the strike,
+## settling as he casts and waits.
+func _lean(phase: StringName) -> void:
+	if character == null or not is_instance_valid(character) or character.model == null:
+		return
+	var to: float = {&"bite": 0.16, &"strike": -0.22, &"cast": 0.06}.get(phase, 0.0)
+	var tw := character.create_tween()
+	tw.tween_property(character.model, "rotation:x", to, 0.18 if phase == &"strike" else 0.45).set_trans(Tween.TRANS_SINE)
 
 
 func _splash() -> void:

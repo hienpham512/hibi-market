@@ -235,6 +235,7 @@ func _add_keeper(uid: String, d: BuildPieceData, center: Vector3, yaw: float) ->
 	c.set_meta(&"keeper", d.keeper)
 	market.add_child(c)
 	c.face_point = c.position + front * 3.0
+	KeeperLife.attach(c)  # (D413: at work in front of the building: calling out, their own special, a wave)
 	market.present_ids[d.keeper] = c
 	_keepers[uid] = c
 

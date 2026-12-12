@@ -942,6 +942,7 @@ func _helpers_restock() -> void:
 				var put: int = int((game.stock.get(key, {}) as Dictionary).get(id, 0)) - before
 				if put > 0:
 					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
+					_sellers_act(key, &"buy")  # (D413: reaching to the shelf: stock put out)
 		# D411 (the owner: "sellers fill the stock the owner set, and if there is empty space, add more: special and
 		# season goods first"): the shelf's free places get goods off the setup card, specials first, then those in
 		# season, then the dearest
@@ -3603,6 +3604,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 			if one.accepted:
 				r = one
 				_show_drop(one)  # (D223)
+				_sellers_act(String(slot.id), &"serve")  # (D413: the seller serves the customer)
 				paid_total += int(one.data.paid)
 				tips_total += int(one.data.get("kokorozuke", 0))
 				game.tally_in("sold_at", String(slot.id))
@@ -6868,7 +6870,18 @@ func _show_sellers(market: MarketBase) -> void:
 		c.set_meta(&"store", job)
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
+		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
 		_seller_nodes[who] = c
+
+
+## D413: the sellers at a store show its work: a sale served, stock put out.
+func _sellers_act(store: String, action: StringName) -> void:
+	for who: Variant in _seller_nodes:
+		var c: Node = _seller_nodes[who]
+		if is_instance_valid(c) and String(c.get_meta(&"store", "")) == "store:" + store:
+			var life: KeeperLife = KeeperLife.of(c)
+			if life != null:
+				life.perform(action)
 
 
 # --- decoration sets (D91) --------------------------------------------------------------------------------------------
@@ -8093,6 +8106,13 @@ func overnight_shot(name: String) -> void:
 					x += 1.6 if not id in ["a02_cow", "deer_a"] else 2.2
 				fb.camera.target_position = Vector3(0.0, 0, 16.0)
 				fb.camera.target_zoom = 0.12)
+		"i4_ship_night", "i4_ship_day":  # (D413: the pleasure ship's lanterns by night, unlit by day)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				var m: PlaceBase = places.places[&"market"]
+				m.set_hour(21.0 if name == "i4_ship_night" else 12.0)
+				m.camera.target_position = Vector3(LUXURY_AT.x, 0, LUXURY_AT.y)
+				m.camera.target_zoom = 0.6)
 		"i4_pens", "i4_cows", "i4_hens", "i4_wild", "i4_bug":  # (polish-04 #22: live realistic animals and bugs)
 			if name in ["i4_pens", "i4_cows", "i4_hens"]:
 				places.switch_to(&"farm")
@@ -9253,12 +9273,73 @@ func _show_luxury_ship(market: MarketBase) -> void:
 			(mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # (on the water: no shadow to see)
 		_luxury.rotation.y = 0.75  # (broadside to the town: its bow along the shore, a little turned)
 		_luxury.position = Vector3(LUXURY_AT.x, LookDev.WATER_LEVEL + 0.2, LUXURY_AT.y)
+		_light_luxury_ship()
+
+
+## D413 (the owner 12 Dec: "add a light glow to the mother ship at the sea"): warm lanterns along the pleasure ship,
+## lit from evening to dawn: small bright globes (the glow's bloom takes them) and a soft light round each on the deck
+## and the water. Along its longest side, at its deck's height.
+var _luxury_lights: Array[Node3D] = []
+
+
+func _light_luxury_ship() -> void:
+	var box := AABB()
+	var first: bool = true
+	for m: Node in _luxury.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		var b: AABB = _luxury.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if first:
+		return
+	var along_x: bool = box.size.x >= box.size.z
+	var length: float = box.size.x if along_x else box.size.z
+	var deck_y: float = box.position.y + box.size.y * 0.42
+	var globe := SphereMesh.new()
+	globe.radius = 0.4
+	globe.height = 0.8
+	var lit := StandardMaterial3D.new()
+	lit.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lit.albedo_color = Color(1.0, 0.78, 0.45)
+	lit.emission_enabled = true
+	lit.emission = Color(1.0, 0.62, 0.3)
+	lit.emission_energy_multiplier = 6.0
+	globe.material = lit
+	var n: int = 7
+	for i: int in n:
+		var f: float = -0.42 + 0.84 * float(i) / float(n - 1)
+		var c: Vector3 = box.get_center()
+		var at := Vector3(c.x + (f * length if along_x else 0.0), deck_y + (0.6 if i % 2 == 0 else 0.0), c.z + (0.0 if along_x else f * length))
+		var lamp := MeshInstance3D.new()
+		lamp.mesh = globe
+		lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lamp.position = at
+		_luxury.add_child(lamp)
+		var light := OmniLight3D.new()
+		light.light_color = Color(1.0, 0.66, 0.36)
+		light.omni_range = 9.0
+		light.light_energy = 1.8
+		light.shadow_enabled = false
+		light.position = at
+		_luxury.add_child(light)
+		_luxury_lights.append_array([lamp, light])
+	_luxury_lit(false)
+
+
+func _luxury_lit(on: bool) -> void:
+	for n: Node3D in _luxury_lights:
+		if is_instance_valid(n):
+			n.visible = on
 
 
 func _rock_luxury_ship() -> void:  # (every frame, only while the market is shown)
 	if _luxury == null or not is_instance_valid(_luxury) or not _luxury.is_visible_in_tree():
 		return
 	var t: float = Time.get_ticks_msec() / 1000.0
+	var market := _luxury.get_parent() as PlaceBase
+	if market != null and market.lighting != null and Engine.get_process_frames() % 30 == 0:  # (D413: lit from evening to dawn)
+		var h: float = market.lighting.hour()
+		_luxury_lit(h >= 17.5 or h < 6.0)
 	_luxury.position.y = LookDev.WATER_LEVEL + 0.2 + 0.08 * sin(t * 0.7)
 	_luxury.rotation.z = 0.01 * sin(t * 0.55)
 

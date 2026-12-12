@@ -5708,3 +5708,15 @@ collects goods". `_grow_for`: what is short (`_ingredient_needs`: two batches of
 is harvested from ripe plots, cared for and picked from the trees bearing it, else sown on a bare plot (seeds bought
 if out and the coins allow). The animal keeper: collect, feed, the feed mill, then its crops. The factory keeper: each
 factory in turn, then its ingredients. Tests test_staff_jobs.gd; 395 pass (+ the known placeholder budget).
+
+## D413 — People at work show it; the fishermen fish with their bodies; the pleasure ship's lanterns (12 Dec 2026)
+The owner: "in a stall the staff fill the stock and sell to the customers; the land office's and pharmacy's people the
+same, with their own action in front of the building; the fisherman fishes; a light glow on the mother ship at sea".
+- KeeperLife (a child of a working character): every few seconds one of the actions its model has (calling out, its
+  special, a wave, looking about); `perform` plays one now. Hired sellers: "serve" at each sale of their stall, "buy"
+  (reaching to the shelf) when they put stock out, else call out, stand at the counter, look, wave. Building keepers
+  (the pharmacy's sensei, the town stores' keepers): calling out, their special, a wave, a look.
+- FisherRig: the fisherman's body with his rod: leaning in at a bite, pulling back at the strike, settling as he casts.
+- The pleasure ship (polish-04 #27): seven warm lantern globes along its length at the deck's height (bright, the
+  glow's bloom takes them) and a soft light round each, lit from 17:30 to 6:00. Shots i4_ship_night / i4_ship_day
+  (ship_lanterns.jpg). Tests 395 pass (+ the known placeholder budget); smoke play no errors.

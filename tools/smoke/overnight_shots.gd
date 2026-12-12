@@ -25,7 +25,7 @@ func _initialize() -> void:
 		"a4_menu", "a4_level", "a4_hint", "a4_hint_farm", "a4_make",
 		"f4_ship", "f4_temple", "f4_market_far", "f4_guard", "f4_unowned", "f4_forest_store", "g4_house_room", "g4_house_build",
 		"h4_font_maru", "h4_font_kiwi", "h4_font_zen", "h4_lang_ja", "h4_lang_zh_CN", "h4_lang_ko", "h4_lang_ru", "h4_lang_vi", "h4_lang_de",
-		"i4_pens", "i4_cows", "i4_hens", "i4_wild", "i4_bug", "i4_gallery", "i4_gallery_wild"]
+		"i4_pens", "i4_cows", "i4_hens", "i4_ship_night", "i4_ship_day", "i4_wild", "i4_bug", "i4_gallery", "i4_gallery_wild"]
 	if not only.is_empty():
 		shots = shots.filter(func(s): return only.has(s))
 	# (polish-03: the test copy shares the game's user folder: its own saves, a new game each run, never the player's)
