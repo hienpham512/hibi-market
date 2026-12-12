@@ -127,6 +127,7 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
+	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
 	retire_plots(game)  # (polish-04 #25, #28)
 	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
 		feature_rules.append(extra)
@@ -410,11 +411,35 @@ func _collect(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## D416: an ingredient put on a food stall's shelf: the player as much as they like; a seller ("by") only up to
+## StallKitchen.SELLER_PORTIONS portions of the dish that takes the most of it.
+func _stock_ingredient(r: BackendRequest, store: String, item: ItemData, n: int, t: TownBuildingData) -> BackendResult:
+	var need: Dictionary = StallKitchen.ingredients(game, t.id)
+	if not need.has(String(item.id)):
+		return _no(&"wrong_store")
+	var shelf: Dictionary = game.stock.get(store, {})
+	n = mini(n, game.count(item.id))
+	if r.payload.has("by"):
+		n = mini(n, StallKitchen.SELLER_PORTIONS * int(need[String(item.id)]) - int(shelf.get(String(item.id), 0)))
+	if n <= 0:
+		return _no(&"no_space_or_goods")
+	game.add_item(item.id, -n)
+	shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + n
+	game.stock[store] = shelf
+	game.record(&"stock", n)
+	var out := _ok()
+	out.data = {"item": String(item.id), "count": n}
+	return out
+
+
 func _stock(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
 	var store_level: int = int(r.payload.get("level", 1))
+	var kitchen_type: TownBuildingData = game.lot_type(StringName(store))
+	if item != null and n > 0 and kitchen_type != null and StallKitchen.is_kitchen(game, kitchen_type.id):
+		return _stock_ingredient(r, store, item, n, kitchen_type)  # (D416: a food stall's ingredients)
 	if item == null or String(item.store) != game.family_of(store) or n <= 0:
 		return _no(&"wrong_store")
 	n = mini(n, game.count(item.id))
@@ -443,12 +468,28 @@ func _sell(r: BackendRequest) -> BackendResult:
 	if shelf.is_empty():
 		return _no(&"sold_out")
 	var key := String(r.payload.get("item", ""))
-	if not shelf.has(key):
-		key = String(shelf.keys()[0])
+	var dish: RecipeData = _dish_for(store, key)  # (D416: a food stall makes the dish now, from its shelf)
+	if dish != null:
+		for input: Variant in dish.inputs:
+			shelf[String(input)] = int(shelf[String(input)]) - int(dish.inputs[input])
+			if int(shelf[String(input)]) <= 0:
+				shelf.erase(String(input))
+		key = String(dish.output)
+		game.record(StringName("make_" + key))  # (the Recipe Book's page)
+	else:
+		var kt: TownBuildingData = game.lot_type(StringName(store))
+		if kt != null and StallKitchen.is_kitchen(game, kt.id):  # (no dish can be made: ingredients aren't sold raw)
+			var made: Array = shelf.keys().filter(func(k: Variant) -> bool: return not StallKitchen.ingredients(game, kt.id).has(String(k)))
+			if made.is_empty():
+				return _no(&"sold_out")
+			if not made.has(key):
+				key = String(made[0])
+		if not shelf.has(key):
+			key = String(shelf.keys()[0])
+		shelf[key] = int(shelf[key]) - 1
+		if int(shelf[key]) <= 0:
+			shelf.erase(key)
 	var item: ItemData = game.items.get(StringName(key)) as ItemData
-	shelf[key] = int(shelf[key]) - 1
-	if int(shelf[key]) <= 0:
-		shelf.erase(key)
 	game.stock[store] = shelf
 	if shelf.is_empty() and game.market_open_at > 0:  # (the report: when each place sold out, game-flow 6)
 		var out_at: Dictionary = game.today.get("sold_out_at", {})
@@ -474,6 +515,22 @@ func _sell(r: BackendRequest) -> BackendResult:
 	out.data = {"item": key, "paid": paid, "night": night, "kokorozuke": tipped}
 	_drop(out, "serve", r)
 	return out
+
+
+## D416: at a food stall, the dish to serve: the one asked for if its ingredients are there, else the dearest that can
+## be made; null for a store that is not a food stall, or a dish already on the shelf (a save's plated batch) asked for.
+func _dish_for(store: String, asked: String) -> RecipeData:
+	var t: TownBuildingData = game.lot_type(StringName(store))
+	if t == null or not StallKitchen.is_kitchen(game, t.id):
+		return null
+	if (game.stock.get(store, {}) as Dictionary).has(asked) and game.items.has(StringName(asked)) \
+			and not StallKitchen.ingredients(game, t.id).has(asked):
+		return null  # (a dish plated before D416: sold as it is)
+	var can: Array[RecipeData] = StallKitchen.servable(game, store)
+	for d: RecipeData in can:
+		if String(d.output) == asked:
+			return d
+	return can[0] if not can.is_empty() else null
 
 
 ## D250: a tip of kokorozuke at random (0 most of the time): Common rarely, rarer tiers more often, spirits at night

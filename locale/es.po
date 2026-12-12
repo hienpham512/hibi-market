@@ -2622,6 +2622,9 @@ msgstr "Tela índigo"
 msgid "Indigo rug"
 msgstr "Alfombra índigo"
 
+msgid "Ingredients"
+msgstr "Ingredientes"
+
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro de una habitación, lejos de las paredes"
 
@@ -3017,6 +3020,18 @@ msgstr "Artesanía viva"
 
 msgid "Living room"
 msgstr "Salón"
+
+msgid "Load %d"
+msgstr "Cargar %d"
+
+msgid "Load all"
+msgstr "Todo"
+
+msgid "Load everything"
+msgstr "Cargar todo"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "Carga los ingredientes: cada plato se prepara cuando un cliente lo compra."
 
 msgid "Loaded"
 msgstr "Cargada"
@@ -6071,6 +6086,9 @@ msgstr "hazlo en el molino de pienso."
 
 msgid "nothing"
 msgstr "nada"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "en el estante %d  ·  guardado %d"
 
 msgid "owned ×%d"
 msgstr "tienes ×%d"

@@ -2622,6 +2622,9 @@ msgstr "Vải chàm"
 msgid "Indigo rug"
 msgstr "Thảm màu chàm"
 
+msgid "Ingredients"
+msgstr "Nguyên liệu"
+
 msgid "Inside one room, clear of the walls"
 msgstr "Trong một phòng, không chạm tường"
 
@@ -3017,6 +3020,18 @@ msgstr "Nghề thủ công sống động"
 
 msgid "Living room"
 msgstr "Phòng khách"
+
+msgid "Load %d"
+msgstr "Chất %d"
+
+msgid "Load all"
+msgstr "Tất cả"
+
+msgid "Load everything"
+msgstr "Chất tất cả"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "Chất nguyên liệu vào: mỗi món được làm khi khách mua."
 
 msgid "Loaded"
 msgstr "Đã chất"
@@ -6071,6 +6086,9 @@ msgstr "hãy làm ở cối xay thức ăn."
 
 msgid "nothing"
 msgstr "không có"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "trên kệ %d  ·  trong kho %d"
 
 msgid "owned ×%d"
 msgstr "đang có ×%d"

@@ -2622,6 +2622,9 @@ msgstr "Индиговая ткань"
 msgid "Indigo rug"
 msgstr "Индиговый ковёр"
 
+msgid "Ingredients"
+msgstr "Ингредиенты"
+
 msgid "Inside one room, clear of the walls"
 msgstr "В одной комнате, не у стены"
 
@@ -3017,6 +3020,18 @@ msgstr "Живое ремесло"
 
 msgid "Living room"
 msgstr "Гостиная"
+
+msgid "Load %d"
+msgstr "Загрузить %d"
+
+msgid "Load all"
+msgstr "Всё"
+
+msgid "Load everything"
+msgstr "Загрузить всё"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "Загрузите ингредиенты: каждое блюдо готовится, когда его покупает посетитель."
 
 msgid "Loaded"
 msgstr "Погружено"
@@ -6071,6 +6086,9 @@ msgstr "сделайте его на кормовой мельнице."
 
 msgid "nothing"
 msgstr "ничего"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "на полке %d  ·  на складе %d"
 
 msgid "owned ×%d"
 msgstr "есть ×%d"

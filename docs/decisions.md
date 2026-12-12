@@ -5740,3 +5740,21 @@ The owner: "the vegetable stall only sells vegetables, rice and fruit; a stall f
   and chrysanthemums sell there. Flower stalls already placed become shops.
 - Shelves already holding moved goods sell them out; restocking follows the new families. Translated in nine
   languages. Tests 396 pass (+ the known placeholder budget).
+
+## D416 — Food stalls don't cook: their shelf holds the ingredients, a dish is made as it is bought (12 Dec 2026)
+The owner: "the restaurants, cafés and drink places that need recipes: no cooking, remove it; just load the
+ingredients needed; the store's staff or the player do it; the player puts as much as wanted, the staff only what is
+needed for the customers" (asked: all food and drink places; the farm kitchens removed). The farm's noodle stall,
+grill and sushi bench were already gone (D253: cooking moved to the stalls); now the stalls' cooking goes too. The
+smokehouse stays: it makes the fishmonger's preserved goods, not dishes.
+- StallKitchen: a food stall (one with recipes: noodle, yakitori, sushi, tempura, takoyaki, okonomiyaki, oden, gyoza,
+  kakigori, taiyaki, dango café) takes its unlocked recipes' ingredients on its shelf (`stock`): the player without
+  limit; a seller ("by") up to SELLER_PORTIONS (3) portions of the dish taking the most of it.
+- `sell` at a food stall makes the dish asked for if its ingredients are there, else the dearest that can be made:
+  its ingredients leave the shelf, its price is paid, its Recipe Book page counts it. With no dish to make it is sold
+  out (ingredients are never sold raw). Customers and the away sales choose among the dishes the shelf makes.
+- The stall window: an Ingredients tab (each dish and how many its shelf makes now; each ingredient on the shelf and
+  stored, Load 5 / Load all, Load everything) replaces Cook and Setup. Sellers top up the ingredients themselves.
+- A save's batch still cooking goes onto its shelf as dishes (finish_cooking); dishes plated before sell as they are.
+Tests test_food_stalls.gd; 398 pass (+ the known placeholder budget); smoke play no errors. Shot
+food_stall_ingredients.jpg (the owner's noodle house on a copy of the save).

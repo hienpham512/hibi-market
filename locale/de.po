@@ -2622,6 +2622,9 @@ msgstr "Indigostoff"
 msgid "Indigo rug"
 msgstr "Indigoteppich"
 
+msgid "Ingredients"
+msgstr "Zutaten"
+
 msgid "Inside one room, clear of the walls"
 msgstr "In einem Raum, frei von den Wänden"
 
@@ -3017,6 +3020,18 @@ msgstr "Lebendiges Handwerk"
 
 msgid "Living room"
 msgstr "Wohnzimmer"
+
+msgid "Load %d"
+msgstr "%d laden"
+
+msgid "Load all"
+msgstr "Alle"
+
+msgid "Load everything"
+msgstr "Alles laden"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "Lade die Zutaten: Jedes Gericht wird zubereitet, wenn ein Kunde es kauft."
 
 msgid "Loaded"
 msgstr "Verladen"
@@ -6071,6 +6086,9 @@ msgstr "stelle es in der Futtermühle her."
 
 msgid "nothing"
 msgstr "nichts"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "im Regal %d  ·  im Lager %d"
 
 msgid "owned ×%d"
 msgstr "im Besitz ×%d"

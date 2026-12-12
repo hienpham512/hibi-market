@@ -2622,6 +2622,9 @@ msgstr "靛蓝布"
 msgid "Indigo rug"
 msgstr "靛蓝地毯"
 
+msgid "Ingredients"
+msgstr "食材"
+
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
 
@@ -3017,6 +3020,18 @@ msgstr "灵动工艺"
 
 msgid "Living room"
 msgstr "起居室"
+
+msgid "Load %d"
+msgstr "放入 %d"
+
+msgid "Load all"
+msgstr "全部"
+
+msgid "Load everything"
+msgstr "全部放入"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "放入食材：顾客购买时才会做出每道菜。"
 
 msgid "Loaded"
 msgstr "已装船"
@@ -6071,6 +6086,9 @@ msgstr "去饲料磨坊制作吧。"
 
 msgid "nothing"
 msgstr "无"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "货架上 %d  ·  库存 %d"
 
 msgid "owned ×%d"
 msgstr "已有 ×%d"

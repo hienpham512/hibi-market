@@ -2622,6 +2622,9 @@ msgstr "藍染めの布"
 msgid "Indigo rug"
 msgstr "藍色の敷物"
 
+msgid "Ingredients"
+msgstr "材料"
+
 msgid "Inside one room, clear of the walls"
 msgstr "ひとつの部屋の中、壁から離して"
 
@@ -3017,6 +3020,18 @@ msgstr "生きた手仕事"
 
 msgid "Living room"
 msgstr "居間"
+
+msgid "Load %d"
+msgstr "%d 個"
+
+msgid "Load all"
+msgstr "全部"
+
+msgid "Load everything"
+msgstr "すべて並べる"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "材料を並べましょう。料理はお客さんが買うときに作られます。"
 
 msgid "Loaded"
 msgstr "積み込み済み"
@@ -6071,6 +6086,9 @@ msgstr "飼料小屋で作りましょう。"
 
 msgid "nothing"
 msgstr "なし"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "棚に %d  ·  倉庫に %d"
 
 msgid "owned ×%d"
 msgstr "持ち物 ×%d"

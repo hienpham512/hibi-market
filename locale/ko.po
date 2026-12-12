@@ -2622,6 +2622,9 @@ msgstr "쪽빛 천"
 msgid "Indigo rug"
 msgstr "쪽빛 깔개"
 
+msgid "Ingredients"
+msgstr "재료"
+
 msgid "Inside one room, clear of the walls"
 msgstr "한 방 안에, 벽에서 떨어지게"
 
@@ -3017,6 +3020,18 @@ msgstr "살아 있는 공예"
 
 msgid "Living room"
 msgstr "거실"
+
+msgid "Load %d"
+msgstr "%d개"
+
+msgid "Load all"
+msgstr "전부"
+
+msgid "Load everything"
+msgstr "모두 채우기"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "재료를 채우세요. 요리는 손님이 살 때 만들어집니다."
 
 msgid "Loaded"
 msgstr "실음"
@@ -6071,6 +6086,9 @@ msgstr "사료 방앗간에서 만드세요."
 
 msgid "nothing"
 msgstr "없음"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "진열대 %d  ·  창고 %d"
 
 msgid "owned ×%d"
 msgstr "보유 ×%d"

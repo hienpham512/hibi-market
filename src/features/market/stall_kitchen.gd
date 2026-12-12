@@ -93,6 +93,72 @@ func _plate(r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"item": String(recipe.output), "count": n})
 
 
+# --- D416 (the owner 12 Dec: "the restaurants, cafés and drink places that need recipes: no cooking, remove it; just
+# load the ingredients needed, the store's staff or the player do it; the player puts as much as wanted, the staff
+# only what is needed for the customers"): a food stall's shelf holds its recipes' ingredients; a customer's dish is
+# made from them when it is bought (the ingredients leave the shelf, the dish's price is paid). Cooking and plating are
+# gone from the stall; a save's batch still cooking goes onto its shelf as dishes (finish_cooking).
+
+## How many portions of each dish a seller keeps ingredients for (the staff's limit; the player has none).
+const SELLER_PORTIONS: int = 3
+
+
+## Whether a store of this town type is a food stall (its shelf holds ingredients).
+static func is_kitchen(state: GameState, town_type: StringName) -> bool:
+	return not recipes_for(state, town_type).is_empty()
+
+
+## A food stall's ingredients, from its unlocked recipes: id -> the most one portion of any dish takes.
+static func ingredients(state: GameState, town_type: StringName) -> Dictionary:
+	var out: Dictionary = {}
+	for r: RecipeData in recipes_for(state, town_type):
+		if r.unlock_level > state.level:
+			continue
+		for item: Variant in r.inputs:
+			out[String(item)] = maxi(int(out.get(String(item), 0)), int(r.inputs[item]))
+	return out
+
+
+## How many portions of `recipe` the shelf's ingredients make now.
+static func portions(shelf: Dictionary, recipe: RecipeData) -> int:
+	var n: int = 1 << 30
+	for item: Variant in recipe.inputs:
+		n = mini(n, int(shelf.get(String(item), 0)) / maxi(1, int(recipe.inputs[item])))
+	return n if not recipe.inputs.is_empty() else 0
+
+
+## The dishes a food stall can serve now (unlocked, their ingredients on its shelf), the dearest first.
+static func servable(state: GameState, store: String) -> Array[RecipeData]:
+	var t: TownBuildingData = state.lot_type(StringName(store))
+	var out: Array[RecipeData] = []
+	if t == null:
+		return out
+	var shelf: Dictionary = state.stock.get(store, {})
+	for r: RecipeData in recipes_for(state, t.id):
+		if r.unlock_level <= state.level and portions(shelf, r) > 0:
+			out.append(r)
+	out.sort_custom(func(a: RecipeData, b: RecipeData) -> bool:
+		var ia: ItemData = state.items.get(a.output) as ItemData
+		var ib: ItemData = state.items.get(b.output) as ItemData
+		return (ia.price if ia != null else 0) > (ib.price if ib != null else 0))
+	return out
+
+
+## A save's batches still cooking at food stalls: onto their shelves as dishes (nothing lost).
+static func finish_cooking(state: GameState) -> void:
+	for key: Variant in state.crafting.keys():
+		if not String(key).begins_with(COOKING):
+			continue
+		var j: Dictionary = state.crafting[key]
+		var recipe: RecipeData = state.recipes.get(StringName(String(j.get("recipe", "")))) as RecipeData
+		var store: String = String(key).trim_prefix(COOKING)
+		if recipe != null:
+			var shelf: Dictionary = state.stock.get(store, {})
+			shelf[String(recipe.output)] = int(shelf.get(String(recipe.output), 0)) + int(j.get("portions", 1)) * recipe.output_count
+			state.stock[store] = shelf
+		state.crafting.erase(key)
+
+
 ## D253: the factories that cooked counter food are gone from the farm; a save's jobs there are finished into the
 ## storehouse (generous: nothing is lost), and their dishes stay sellable.
 const RETIRED_WORKSHOPS: Array[String] = ["grill", "sushi_bench", "noodle_stall"]

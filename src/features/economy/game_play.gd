@@ -913,6 +913,17 @@ func _helpers_restock() -> void:
 		var sellers: Array[String] = game.sellers_at(String(slot.id))
 		if sellers.is_empty():
 			continue
+		var ktype: TownBuildingData = game.lot_type(slot.id)
+		if ktype != null and StallKitchen.is_kitchen(game, ktype.id):  # (D416: a food stall: its ingredients, a few portions)
+			for id: Variant in StallKitchen.ingredients(game, ktype.id):
+				if game.count(StringName(id)) <= 0:
+					continue
+				var rk: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": String(slot.id), "item": String(id),
+					"count": game.count(StringName(id)), "level": slot.level, "by": sellers[0]}))
+				if rk.accepted:
+					game.tally_in("restocked", String(slot.id), int(rk.data.count))
+					_sellers_act(String(slot.id), &"buy")
+			continue
 		var planned: Dictionary = (game.setups.get(String(slot.id), {}) as Dictionary).get("qty", {})
 		var shelf: Dictionary = game.stock.get(String(slot.id), {})
 		var keep: Dictionary = {}  # (what the player's own orders need stays in the storehouse)
@@ -2170,7 +2181,7 @@ func open_pen(p: PlaceBase, slot: BuildingSlot) -> void:
 	var id := String(slot.id)
 	var w := CatalogWindow.new()
 	w.title = tr(String(FARM_NAMES[id]))
-	w.tab_width = 116.0
+	w.tab_width = 138.0  # (D416: "Ingredients" whole)
 	w.tabs.append([String(FARM_ICONS[id]), tr("Animals"), func(win: CatalogWindow) -> void: _fill_pen(win, p, id), func() -> bool:
 		for i: int in MarketRules.pen(game, id).size():  # (polish-03 #31: something to collect)
 			if MarketRules.animal_state(game, id, i) == "ready":
@@ -2610,7 +2621,7 @@ func open_workshop(p: PlaceBase, slot: BuildingSlot) -> void:
 	var ws := String(slot.id)
 	var w := CatalogWindow.new()
 	w.title = tr(slot.display_name)
-	w.tab_width = 116.0
+	w.tab_width = 138.0  # (D416: "Ingredients" whole)
 	w.tabs.append(["star", tr("Make"), func(win: CatalogWindow) -> void: _fill_factory_make(win, p, slot), func() -> bool:
 		for job: Variant in MarketRules._jobs(game, ws):  # (polish-03 #31: a job done, to collect)
 			if game.now() >= int(job.start) + int(job.seconds):
@@ -2880,13 +2891,14 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 		guide("stall")
 	var w := CatalogWindow.new()
 	w.title = "%s  ·  %s %d" % [String(_place_names().get(String(slot.id), tr(slot.display_name))), tr("Level"), slot.level]
-	w.tab_width = 116.0
+	w.tab_width = 138.0  # (D416: "Ingredients" whole)
 	w.tabs.append(["coin", tr("Sales"), func(win: CatalogWindow) -> void: _fill_stall_sales(win, slot)])
 	var town := game.lot_type(slot.id)
 	var cooks: bool = town != null and not StallKitchen.recipes_for(game, town.id).is_empty()
-	if cooks:  # (D253: a food stall cooks its dishes from the farm's ingredients)
-		w.tabs.append(["build", tr("Cook"), func(win: CatalogWindow) -> void: _fill_stall_cook(win, p, slot)])
-	w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
+	if cooks:  # (D416: a food stall's shelf holds the ingredients; its dishes are made as they are bought)
+		w.tabs.append(["shop", tr("Ingredients"), func(win: CatalogWindow) -> void: _fill_stall_ingredients(win, p, slot)])
+	else:
+		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void: _fill_stall_stock(win, p, slot)])
 	w.tabs.append(["clock", tr("Queue"), func(win: CatalogWindow) -> void: _fill_stall_queue(win, p, slot)])
 	w.tabs.append(["person", tr("Staff"), func(win: CatalogWindow) -> void: _fill_stall_staff(win, p, slot)])
 	w.tabs.append(["camera", tr("Front view"), func(win: CatalogWindow) -> void: _fill_stall_front(win, p, slot)])
@@ -3542,6 +3554,23 @@ const AWAY_SALE_EVERY: Vector2 = Vector2(4.0, 8.0)
 var _away_sale_in: float = 6.0
 
 
+## D416: what a customer can buy at a store now: a food stall's dishes its ingredients make (and any dish plated
+## before), any other store's shelf.
+func _menu_of(store: String) -> Array:
+	var shelf: Dictionary = game.stock.get(store, {})
+	var t: TownBuildingData = game.lot_type(StringName(store))
+	if t == null or not StallKitchen.is_kitchen(game, t.id):
+		return shelf.keys()
+	var out: Array = []
+	for d: RecipeData in StallKitchen.servable(game, store):
+		out.append(String(d.output))
+	var ing: Dictionary = StallKitchen.ingredients(game, t.id)
+	for k: Variant in shelf:
+		if not ing.has(String(k)) and not out.has(String(k)):
+			out.append(String(k))
+	return out
+
+
 func _sell_while_away() -> void:
 	if game.tutorial_active or game.market_always_open:
 		return
@@ -3556,8 +3585,7 @@ func _sell_while_away() -> void:
 	if stores.is_empty():
 		return
 	var store: String = stores[randi() % stores.size()]
-	var shelf: Dictionary = game.stock[store]
-	var picks: Array = shelf.keys().filter(func(k: Variant) -> bool:
+	var picks: Array = _menu_of(store).filter(func(k: Variant) -> bool:
 		return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
 	if picks.is_empty():
 		game.tally("too_dear")
@@ -3579,7 +3607,7 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 	var r: BackendResult
 	if slot.in_menu:  # (served at the counter, D102: they pick one or two goods from the shelf, if the price suits them)
 		var shelf: Dictionary = game.stock.get(String(slot.id), {})
-		var picks: Array = shelf.keys().filter(func(k: Variant) -> bool:
+		var picks: Array = _menu_of(String(slot.id)).filter(func(k: Variant) -> bool:
 			return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
 		if picks.is_empty():
 			p.float_text(c.position + Vector3(0, 1.6, 0), "…", Color(0.8, 0.8, 0.8))
@@ -8579,6 +8607,61 @@ var _portions: Dictionary = {}  # store -> portions chosen in its Cook tab
 
 ## A food stall's Cook tab: what is cooking (its time, or plate it), then each recipe with its ingredients from the
 ## storehouse, how many portions (−/+) and Cook. Cooked portions go straight onto the shelf.
+## D416: a food stall's Ingredients tab: its dishes and how many of each its shelf makes now; each ingredient on the
+## shelf and in the storehouse, loaded five at a time or all at once (as much as the player likes). Its sellers keep a
+## few portions' worth by themselves.
+func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var town: TownBuildingData = game.lot_type(slot.id)
+	var shelf: Dictionary = game.stock.get(store, {})
+	w.note(tr("Load the ingredients: each dish is made when a customer buys it."))
+	var dishes := HFlowContainer.new()
+	dishes.add_theme_constant_override(&"h_separation", 14)
+	for r: RecipeData in StallKitchen.recipes_for(game, town.id):
+		var it: ItemData = game.items.get(r.output) as ItemData
+		if it == null:
+			continue
+		var locked: bool = r.unlock_level > game.level
+		var n: int = 0 if locked else StallKitchen.portions(shelf, r)
+		var line: String = (tr("Level %d") % r.unlock_level) if locked else ("×%d" % n)
+		dishes.add_child(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
+			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))))
+	w.row(dishes)
+	var all := HBoxContainer.new()
+	all.add_theme_constant_override(&"separation", 10)
+	var load_all: Button = UiStyle.button(tr("Load everything"), 11)
+	load_all.pressed.connect(func() -> void:
+		for id: Variant in StallKitchen.ingredients(game, town.id):
+			if game.count(StringName(id)) > 0:
+				await ask(&"stock", {"store": store, "item": String(id), "count": game.count(StringName(id)), "level": slot.level})
+		_refresh_window())
+	all.add_child(load_all)
+	w.row(all)
+	for id: Variant in StallKitchen.ingredients(game, town.id):
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		if it == null:
+			continue
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(Icons.amount(String(id), tr(it.display_name), 30.0))
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
+		row.add_child(_plain(tr("on the shelf %d  ·  stored %d") % [int(shelf.get(String(id), 0)), game.count(StringName(id))], 10))
+		for k: int in [5, -1]:
+			var count: int = game.count(StringName(id)) if k < 0 else mini(k, game.count(StringName(id)))
+			var b: Button = UiStyle.button(tr("Load all") if k < 0 else tr("Load %d") % k, 10)
+			b.disabled = count <= 0
+			var item_id := String(id)
+			b.pressed.connect(func() -> void:
+				var r: BackendResult = await ask(&"stock", {"store": store, "item": item_id, "count": count, "level": slot.level})
+				if r.accepted:
+					_sound(&"pop")
+				_refresh_window())
+			row.add_child(b)
+		w.row(row)
+
+
 func _fill_stall_cook(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> void:
 	guide("stall_cook")
 	var store := String(slot.id)

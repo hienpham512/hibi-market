@@ -2622,6 +2622,9 @@ msgstr "Tessuto indaco"
 msgid "Indigo rug"
 msgstr "Tappeto indaco"
 
+msgid "Ingredients"
+msgstr "Ingredienti"
+
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro una stanza, lontano dai muri"
 
@@ -3017,6 +3020,18 @@ msgstr "Artigianato vivo"
 
 msgid "Living room"
 msgstr "Soggiorno"
+
+msgid "Load %d"
+msgstr "Carica %d"
+
+msgid "Load all"
+msgstr "Tutto"
+
+msgid "Load everything"
+msgstr "Carica tutto"
+
+msgid "Load the ingredients: each dish is made when a customer buys it."
+msgstr "Carica gli ingredienti: ogni piatto viene preparato quando un cliente lo compra."
 
 msgid "Loaded"
 msgstr "Caricata"
@@ -6071,6 +6086,9 @@ msgstr "preparalo al mulino del mangime."
 
 msgid "nothing"
 msgstr "niente"
+
+msgid "on the shelf %d  ·  stored %d"
+msgstr "sullo scaffale %d  ·  in magazzino %d"
 
 msgid "owned ×%d"
 msgstr "posseduti ×%d"
