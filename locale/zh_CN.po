@@ -219,9 +219,6 @@ msgstr "%s：制作 %d"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
-msgid "(in cart)"
-msgstr "(购物车中)"
-
 msgid "(not enough coins)"
 msgstr "（钱不够）"
 
@@ -440,9 +437,6 @@ msgstr "成就"
 
 msgid "Add from the storehouse"
 msgstr "从仓库摆上"
-
-msgid "Add to cart"
-msgstr "加入购物车"
 
 msgid "After Akko has visited 5 times"
 msgstr "阿赤来访5次之后"
@@ -827,6 +821,9 @@ msgstr "两端在陆地，中间是水"
 
 msgid "Bought from the trader ship: %s"
 msgstr "从贸易船购得：%s"
+
+msgid "Bought: it waits in Owned."
+msgstr "已购买：放在“已拥有”里。"
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "已购买：放在仓库里。用建造来摆放。"
@@ -2595,9 +2592,6 @@ msgstr "最近 24 分钟"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "从前，灯笼一亮，妖怪们夜里就会来赶集。"
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "购物车：%d銭（按“完成”时付款）"
-
 msgid "In your storehouse: place it with Build"
 msgstr "在仓库里：用建造来摆放"
 
@@ -3501,6 +3495,9 @@ msgstr "没有了：去商店再买些吧"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "没有了：去商店再买些吧（摆放… → 商店）。"
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "没有了：再买一个，或在“放置…”里多买些。"
+
 msgid "Noodle dough"
 msgstr "面团"
 
@@ -3606,8 +3603,8 @@ msgstr "还没摆东西"
 msgid "Nothing sold this time"
 msgstr "这次什么也没卖出"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "还没有可以摆放的东西：去商店买吧。"
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "还没有可放置的东西：在“已拥有”下方的分类里购买吧。"
 
 msgid "Nothing today"
 msgstr "今天没有"
@@ -4947,6 +4944,9 @@ msgstr "鲷鱼烧摊"
 msgid "Take"
 msgstr "接单"
 
+msgid "Take another"
+msgstr "再拿一个"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "从货架撤下（放回仓库）"
 
@@ -5748,6 +5748,9 @@ msgstr "西边树林"
 msgid "What customers need"
 msgstr "顾客需要什么"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "购买时立即付款，东西会放在“已拥有”里。"
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "买的东西放在仓库：用建造（摆放…）来摆放。"
 
@@ -6000,9 +6003,6 @@ msgstr "在柜台"
 msgid "back in %s"
 msgstr "%s后返航"
 
-msgid "cart ×%d"
-msgstr "购物车 ×%d"
-
 msgid "each"
 msgstr "每个"
 
@@ -6041,6 +6041,9 @@ msgstr "去饲料磨坊制作吧。"
 
 msgid "nothing"
 msgstr "无"
+
+msgid "owned ×%d"
+msgstr "已有 ×%d"
 
 msgid "returned, thanked"
 msgstr "已归还，已致谢"

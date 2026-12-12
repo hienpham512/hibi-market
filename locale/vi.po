@@ -219,9 +219,6 @@ msgstr "%s: làm %d"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
-msgid "(in cart)"
-msgstr "(trong giỏ)"
-
 msgid "(not enough coins)"
 msgstr "(không đủ tiền)"
 
@@ -440,9 +437,6 @@ msgstr "Thành tựu"
 
 msgid "Add from the storehouse"
 msgstr "Thêm từ kho"
-
-msgid "Add to cart"
-msgstr "Thêm vào giỏ"
 
 msgid "After Akko has visited 5 times"
 msgstr "Sau khi Akko ghé 5 lần"
@@ -827,6 +821,9 @@ msgstr "Hai đầu trên đất, giữa là nước"
 
 msgid "Bought from the trader ship: %s"
 msgstr "Đã mua từ thuyền buôn: %s"
+
+msgid "Bought: it waits in Owned."
+msgstr "Đã mua: món này nằm trong mục “Đang có”."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Đã mua: đang chờ trong kho. Đặt nó bằng Xây dựng."
@@ -2595,9 +2592,6 @@ msgstr "Trong 24 phút qua"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Ngày xưa, khi đèn lồng được thắp, các linh hồn đến chợ vào ban đêm."
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "Trong giỏ: %d銭 (trả khi bấm Xong)"
-
 msgid "In your storehouse: place it with Build"
 msgstr "Trong kho: đặt bằng Xây dựng"
 
@@ -3501,6 +3495,9 @@ msgstr "Hết rồi: mua thêm ở Cửa hàng"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "Hết rồi: mua thêm ở Cửa hàng (Đặt… → Cửa hàng)."
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "Hết rồi: mua thêm một cái, hoặc mua thêm trong Đặt…"
+
 msgid "Noodle dough"
 msgstr "Bột mì sợi"
 
@@ -3606,8 +3603,8 @@ msgstr "Chưa bày gì"
 msgid "Nothing sold this time"
 msgstr "Lần này chưa bán được gì"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "Chưa có gì để đặt: hãy mua ở Cửa hàng."
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "Chưa có gì để đặt: hãy mua ở các mục bên dưới “Đang có”."
 
 msgid "Nothing today"
 msgstr "Hôm nay không có"
@@ -4947,6 +4944,9 @@ msgstr "Sạp taiyaki"
 msgid "Take"
 msgstr "Nhận"
 
+msgid "Take another"
+msgstr "Lấy thêm một cái"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Lấy xuống khỏi kệ (trả về nhà kho)"
 
@@ -5748,6 +5748,9 @@ msgstr "Rừng phía tây"
 msgid "What customers need"
 msgstr "Khách cần gì"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "Đồ bạn mua được trả tiền ngay và nằm trong mục “Đang có”."
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Đồ bạn mua chờ trong kho: đặt chúng bằng Xây dựng (Đặt…)."
 
@@ -6000,9 +6003,6 @@ msgstr "ở quầy"
 msgid "back in %s"
 msgstr "quay lại sau %s"
 
-msgid "cart ×%d"
-msgstr "giỏ ×%d"
-
 msgid "each"
 msgstr "mỗi cái"
 
@@ -6041,6 +6041,9 @@ msgstr "hãy làm ở cối xay thức ăn."
 
 msgid "nothing"
 msgstr "không có"
+
+msgid "owned ×%d"
+msgstr "đang có ×%d"
 
 msgid "returned, thanked"
 msgstr "đã trả, được cảm ơn"

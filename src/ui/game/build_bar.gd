@@ -16,7 +16,8 @@ signal done_pressed
 signal drop_pressed               # (the ✕ over the thing in hand)
 signal action_pressed(id: String)  # (a pill button: "x", "move", "store", "sell", "destroy", or a place's own)
 signal save_pressed                # (polish-04 #13: keep the layout now, stay in build mode)
-signal buy_more_pressed            # (polish-04 #14: one more of the thing in hand into the cart)
+signal buy_more_pressed            # (polish-04 #14: one more of the thing in hand, paid at once)
+signal current_pressed             # (the picture beside Place…: another of the last thing placed in hand)
 signal remove_placed(id: String)   # (polish-04 #10: the small ✕ over a thing placed this session)
 
 ## The words of the pill's actions (for the translation tool).
@@ -25,7 +26,7 @@ const ACTIONS: Dictionary = {
 	"x": ["close", "Close"], "move": ["move", "Move"], "store": ["store_piece", "Put back"], "sell": ["coin", "Sell (50%)"],
 	"destroy": ["close", "Destroy"], "clear": ["cleaning_tool", "Clear (tool)"],
 }
-const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more"]  # i18n
+const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Clear (tool)", "Save", "Buy one more", "Take another"]  # i18n
 
 var _undo: Button
 var _redo: Button
@@ -99,6 +100,13 @@ func _build(extras: Array) -> void:
 	_current_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_current_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_current_pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_current_pic.mouse_filter = Control.MOUSE_FILTER_STOP
+	_current_pic.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_current_pic.tooltip_text = tr("Take another")
+	_current_pic.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			current_pressed.emit())
 	_current.add_child(_current_pic)
 	var cur_col := VBoxContainer.new()
 	cur_col.add_theme_constant_override(&"separation", 4)

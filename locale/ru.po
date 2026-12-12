@@ -219,9 +219,6 @@ msgstr "%s: сделать %d"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
-msgid "(in cart)"
-msgstr "(в корзине)"
-
 msgid "(not enough coins)"
 msgstr "(не хватает монет)"
 
@@ -440,9 +437,6 @@ msgstr "Достижения"
 
 msgid "Add from the storehouse"
 msgstr "Добавить со склада"
-
-msgid "Add to cart"
-msgstr "В корзину"
 
 msgid "After Akko has visited 5 times"
 msgstr "После пяти визитов Акко"
@@ -827,6 +821,9 @@ msgstr "Оба конца на земле, вода между ними"
 
 msgid "Bought from the trader ship: %s"
 msgstr "Куплено на торговом корабле: %s"
+
+msgid "Bought: it waits in Owned."
+msgstr "Куплено: ждёт в разделе «Есть»."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Куплено: ждёт на складе. Поставьте через «Строить»."
@@ -2595,9 +2592,6 @@ msgstr "За последние 24 минуты"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "В старину, когда зажигали фонари, ночью на рынок приходили духи."
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "В корзине: %d銭 (оплата при нажатии «Готово»)"
-
 msgid "In your storehouse: place it with Build"
 msgstr "На складе: поставьте через «Строить»"
 
@@ -3501,6 +3495,9 @@ msgstr "Больше нет: купите ещё в магазине"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "Больше нет: купите ещё в магазине («Поставить…» → «Магазин»)."
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "Больше нет: купите ещё один или больше в «Поставить…»"
+
 msgid "Noodle dough"
 msgstr "Тесто для лапши"
 
@@ -3606,8 +3603,8 @@ msgstr "Ничего не выставлено"
 msgid "Nothing sold this time"
 msgstr "В этот раз ничего не продано"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "Пока нечего ставить: купите в магазине."
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "Пока нечего ставить: купите что-нибудь в разделах под «Есть»."
 
 msgid "Nothing today"
 msgstr "Сегодня ничего"
@@ -4947,6 +4944,9 @@ msgstr "Прилавок тайяки"
 msgid "Take"
 msgstr "Принять"
 
+msgid "Take another"
+msgstr "Взять ещё"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Снять с полки (обратно на склад)"
 
@@ -5748,6 +5748,9 @@ msgstr "Западный лес"
 msgid "What customers need"
 msgstr "Что нужно покупателям"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "Покупка оплачивается сразу и ждёт в разделе «Есть»."
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Покупки ждут на складе: ставьте их через «Строить» («Поставить…»)."
 
@@ -6000,9 +6003,6 @@ msgstr "у прилавка"
 msgid "back in %s"
 msgstr "вернётся через %s"
 
-msgid "cart ×%d"
-msgstr "корзина ×%d"
-
 msgid "each"
 msgstr "за штуку"
 
@@ -6041,6 +6041,9 @@ msgstr "сделайте его на кормовой мельнице."
 
 msgid "nothing"
 msgstr "ничего"
+
+msgid "owned ×%d"
+msgstr "есть ×%d"
 
 msgid "returned, thanked"
 msgstr "возвращено, с благодарностью"

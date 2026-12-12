@@ -3783,6 +3783,25 @@ func _build_shot(name: String) -> void:
 		builder._mouse = get_viewport().get_visible_rect().size / 2.0
 		get_viewport().warp_mouse(builder._mouse)
 		return
+	if name in ["b5_market_place", "b5_market_after"]:  # (the owner, 12 Dec: Place… with Owned first; the hand lets go)
+		places.switch_to(&"market")
+		await get_tree().create_timer(1.2).timeout
+		var mk := places.places[&"market"] as MarketBase
+		mk.set_hour(11.0)
+		game.build_inventory["decor_lantern_post"] = 2
+		mk.camera.target_position = Vector3(-6, 0, -20)
+		mk.camera.target_zoom = 0.2
+		builder.toggle()
+		await get_tree().create_timer(1.0).timeout
+		if name == "b5_market_place":
+			builder.open_catalogue()
+			return
+		builder._select(MarketGrid.piece_data(&"decor_lantern_post"))
+		builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.3, 0.55)  # (on the grass)
+		get_viewport().warp_mouse(builder._mouse)
+		await get_tree().create_timer(0.3).timeout
+		await builder._try_place(true)
+		return
 	places.switch_to(&"farm")
 	await get_tree().create_timer(1.2).timeout
 	var f := places.places[&"farm"] as PlaceBase
@@ -6839,7 +6858,7 @@ func overnight_shot(name: String) -> void:
 	if name.begins_with("f3_"):  # (polish-03 #17–21: the new buildings and plants on the farm)
 		_content_shot(name)
 		return
-	if name.begins_with("b3_"):  # (polish-03 #4–11: the shared build mode)
+	if name.begins_with("b3_") or name.begins_with("b5_"):  # (polish-03 #4–11: the shared build mode)
 		_build_shot(name)
 		return
 	if name.begins_with("rush_card"):  # (polish-03 #2: the day's extras card, today's special and rush hour; rush_card_<lang>)

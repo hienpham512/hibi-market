@@ -219,9 +219,6 @@ msgstr "%s: %d herstellen"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Der Laternenfährmann verneigt sich wortlos. Die Geister sind heimgekehrt.)"
 
-msgid "(in cart)"
-msgstr "(im Korb)"
-
 msgid "(not enough coins)"
 msgstr "(nicht genug Münzen)"
 
@@ -440,9 +437,6 @@ msgstr "Erfolge"
 
 msgid "Add from the storehouse"
 msgstr "Aus dem Lager hinzufügen"
-
-msgid "Add to cart"
-msgstr "In den Korb"
 
 msgid "After Akko has visited 5 times"
 msgstr "Nachdem Akko fünfmal da war"
@@ -827,6 +821,9 @@ msgstr "Beide Enden an Land, Wasser dazwischen"
 
 msgid "Bought from the trader ship: %s"
 msgstr "Vom Handelsschiff gekauft: %s"
+
+msgid "Bought: it waits in Owned."
+msgstr "Gekauft: Es wartet unter „Im Besitz“."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Gekauft: Es wartet im Lager. Platziere es mit Bauen."
@@ -2595,9 +2592,6 @@ msgstr "In den letzten 24 Minuten"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Früher, wenn die Laternen brannten, kamen nachts die Geister zum Markt."
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "Im Korb: %d銭 (bezahlt, wenn du Fertig drückst)"
-
 msgid "In your storehouse: place it with Build"
 msgstr "Im Lager: mit Bauen platzieren"
 
@@ -3501,6 +3495,9 @@ msgstr "Keine mehr: kaufe mehr im Laden"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "Keine mehr: kaufe mehr im Laden (Platzieren … → Laden)."
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "Keins mehr übrig: Kauf noch eins oder mehr unter „Platzieren …“"
+
 msgid "Noodle dough"
 msgstr "Nudelteig"
 
@@ -3606,8 +3603,8 @@ msgstr "Nichts ausgelegt"
 msgid "Nothing sold this time"
 msgstr "Diesmal nichts verkauft"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "Noch nichts zu platzieren: kaufe etwas im Laden."
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "Noch nichts zum Platzieren: Kauf etwas in den Bereichen unter „Im Besitz“."
 
 msgid "Nothing today"
 msgstr "Heute nichts"
@@ -4947,6 +4944,9 @@ msgstr "Taiyaki-Stand"
 msgid "Take"
 msgstr "Annehmen"
 
+msgid "Take another"
+msgstr "Noch eins nehmen"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Aus dem Regal nehmen (zurück ins Lagerhaus)"
 
@@ -5748,6 +5748,9 @@ msgstr "Westwald"
 msgid "What customers need"
 msgstr "Was Kunden brauchen"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "Was du kaufst, wird sofort bezahlt und wartet unter „Im Besitz“."
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Was du kaufst, wartet im Lager: platziere es mit Bauen (Platzieren …)."
 
@@ -6000,9 +6003,6 @@ msgstr "an der Theke"
 msgid "back in %s"
 msgstr "zurück in %s"
 
-msgid "cart ×%d"
-msgstr "Korb ×%d"
-
 msgid "each"
 msgstr "je Stück"
 
@@ -6041,6 +6041,9 @@ msgstr "stelle es in der Futtermühle her."
 
 msgid "nothing"
 msgstr "nichts"
+
+msgid "owned ×%d"
+msgstr "im Besitz ×%d"
 
 msgid "returned, thanked"
 msgstr "zurückgegeben, bedankt"

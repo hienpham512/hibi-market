@@ -683,4 +683,3 @@ func set_tilled(key: String, on: bool) -> void:
 		untilled.erase(key)
 	else:
 		untilled[key] = true
-

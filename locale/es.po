@@ -219,9 +219,6 @@ msgstr "%s: hacer %d"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(El barquero de los farolillos se inclina sin decir nada. Los espíritus han vuelto.)"
 
-msgid "(in cart)"
-msgstr "(en el carrito)"
-
 msgid "(not enough coins)"
 msgstr "(no hay monedas suficientes)"
 
@@ -440,9 +437,6 @@ msgstr "Logros"
 
 msgid "Add from the storehouse"
 msgstr "Añadir desde el almacén"
-
-msgid "Add to cart"
-msgstr "Añadir al carrito"
 
 msgid "After Akko has visited 5 times"
 msgstr "Después de cinco visitas de Akko"
@@ -827,6 +821,9 @@ msgstr "Ambos extremos en tierra, agua en medio"
 
 msgid "Bought from the trader ship: %s"
 msgstr "Comprado al barco mercante: %s"
+
+msgid "Bought: it waits in Owned."
+msgstr "Comprado: te espera en «En posesión»."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "Comprado: espera en tu almacén. Colócalo con Construir."
@@ -2595,9 +2592,6 @@ msgstr "En los últimos 24 minutos"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "Antes, cuando se encendían los farolillos, los espíritus venían al mercado de noche."
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "En tu carrito: %d銭 (se paga al pulsar Hecho)"
-
 msgid "In your storehouse: place it with Build"
 msgstr "En tu almacén: colócalo con Construir"
 
@@ -3501,6 +3495,9 @@ msgstr "No queda ninguno: compra más en la Tienda"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "No queda ninguno: compra más en la Tienda (Colocar… → Tienda)."
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "No queda ninguno: compra uno más, o más en Colocar…"
+
 msgid "Noodle dough"
 msgstr "Masa de fideos"
 
@@ -3606,8 +3603,8 @@ msgstr "Nada expuesto"
 msgid "Nothing sold this time"
 msgstr "Esta vez no se vendió nada"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "Aún no hay nada que colocar: compra en la Tienda."
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "Aún no hay nada que colocar: compra en las secciones bajo «En posesión»."
 
 msgid "Nothing today"
 msgstr "Nada hoy"
@@ -4947,6 +4944,9 @@ msgstr "Puesto de taiyaki"
 msgid "Take"
 msgstr "Aceptar"
 
+msgid "Take another"
+msgstr "Tomar otro"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "Quitarlo del estante (vuelve al almacén)"
 
@@ -5748,6 +5748,9 @@ msgstr "Bosque del oeste"
 msgid "What customers need"
 msgstr "Lo que necesitan los clientes"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "Lo que compras se paga al momento y te espera en «En posesión»."
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Lo que compras espera en tu almacén: colócalo con Construir (Colocar…)."
 
@@ -6000,9 +6003,6 @@ msgstr "en el mostrador"
 msgid "back in %s"
 msgstr "vuelve en %s"
 
-msgid "cart ×%d"
-msgstr "carrito ×%d"
-
 msgid "each"
 msgstr "cada uno"
 
@@ -6041,6 +6041,9 @@ msgstr "hazlo en el molino de pienso."
 
 msgid "nothing"
 msgstr "nada"
+
+msgid "owned ×%d"
+msgstr "tienes ×%d"
 
 msgid "returned, thanked"
 msgstr "devuelto, agradecido"

@@ -100,12 +100,15 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
 
 ## Build mode: one for the farm, the market and the farmhouse (polish-03 #4–11, D345)
 - Entering it, only the build bar is on screen. Bottom left: Place…. Bottom right: Undo, Redo, Discard, Done.
-- Place…: one section, Owned (the inventory, plus what the session's cart holds), and a Shop button. The shop's
-  sections are the place's own: the farm has Decorations and Trees; the market has Paths, Water edge, Bridges,
-  Stalls, Stores, Restaurants, Boats, Homes, Services and Decorations; the farmhouse has Furniture. A card opens the
-  quantity pop-up and "Add to cart". Closing the shop returns to Place.
-- The chosen thing stays in hand to place several in a row: its footprint is green while one is left, red when none
-  is or where it can't stand (the market shows the reason beside the mouse). The × over it stops placing.
+- Build only turns build mode on (no window opens; D376). Place… is one window: Owned first, then the shop's
+  sections, the place's own: the farm has Decorations, Trees, Factories, Animal pens and Land; the market has Paths,
+  Water edge, Bridges, Stalls, Stores, Restaurants, Boats, Homes, Services and Decorations; the farmhouse has its
+  Shop. A shop card opens the quantity pop-up; "Buy" pays at once and the things wait in Owned. No cart (D376),
+  except the farm's plots, still bought as they are set down and paid on Done.
+- An owned card takes one in hand: its footprint is green, red where it can't stand (the market shows the reason
+  beside the mouse). The × over it stops placing. Once it is set down the hand lets go (D376); the bar keeps it beside
+  Place…: click its picture to take another, or Buy one more (paid at once, then in hand).
+- A placed thing is chosen by clicking its model, not its footprint (D376); a path or plaza tile by its cell.
 - A click on a placed thing: Move, Put back, Sell (50%), Destroy. Trees: Move, or Clear with the cleaning tool for
   half back. Plots and buildings: Move.
 - Everything waits for Done. Discard asks, then puts everything back. Done asks "Keep your changes?", or with a cart,
@@ -148,8 +151,8 @@ placed), Rare customers (met). A page is found once it has happened; half a sect
 - **Chapter 1:** Till a plot with the hoe → Plant 2 crops → Plant rice in a paddy → Harvest 2 fields → Make mochi.
   The chapter card's "?" gives the next step and points at the building, field or button it is done at.
 - **Levelling:** 500 × n^1.6 XP a level (about 20–30 minutes for level 2); a harvest gives its crop's XP once.
-- **Build mode (farm and market only):** Place… opens on what you own (a small Shop button in its title); pick one and
-  place at once (right click or Esc lets go); each thing placed this session has a small ✕; clicking a placed thing
+- **Build mode (farm and market only):** Place… opens on what you own, the shop's sections below it (bought at once:
+  D376); pick one and place it (right click or Esc lets go; after setting it down the hand lets go); each thing placed this session has a small ✕; clicking a placed thing
   shows a green footprint and small buttons over it (✕, Move, Sell, Put back); beside Place… the thing in hand and
   Buy one more; Save keeps it all and stays, Done and Discard ask. Planted trees can be moved; Tama's Trees →
   Plant trees is a build mode for trees only.

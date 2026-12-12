@@ -219,9 +219,6 @@ msgstr "%s: %d개 만들기"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
-msgid "(in cart)"
-msgstr "(장바구니)"
-
 msgid "(not enough coins)"
 msgstr "(돈이 부족해요)"
 
@@ -440,9 +437,6 @@ msgstr "업적"
 
 msgid "Add from the storehouse"
 msgstr "창고에서 진열하기"
-
-msgid "Add to cart"
-msgstr "장바구니에 담기"
 
 msgid "After Akko has visited 5 times"
 msgstr "앗코가 5번 온 뒤"
@@ -827,6 +821,9 @@ msgstr "양 끝은 땅, 가운데는 물"
 
 msgid "Bought from the trader ship: %s"
 msgstr "교역선에서 샀어요: %s"
+
+msgid "Bought: it waits in Owned."
+msgstr "구매했어요: '보유'에 들어 있어요."
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "구입했어요: 창고에 있어요. 건설로 배치하세요."
@@ -2595,9 +2592,6 @@ msgstr "최근 24분"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "옛날엔 등불이 켜지면 밤에 요괴들이 시장에 왔지."
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "장바구니: %d銭 (완료를 누를 때 결제)"
-
 msgid "In your storehouse: place it with Build"
 msgstr "창고에 있어요: 건설로 배치하세요"
 
@@ -3501,6 +3495,9 @@ msgstr "남은 게 없어요: 상점에서 더 사세요"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "남은 게 없어요: 상점에서 더 사세요 (배치… → 상점)."
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "남은 게 없어요: 하나 더 사거나 '놓기…'에서 더 사세요."
+
 msgid "Noodle dough"
 msgstr "면 반죽"
 
@@ -3606,8 +3603,8 @@ msgstr "아무것도 진열하지 않았어요"
 msgid "Nothing sold this time"
 msgstr "이번엔 팔린 게 없어요"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "아직 배치할 게 없어요: 상점에서 사세요."
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "아직 놓을 게 없어요: '보유' 아래 코너에서 사세요."
 
 msgid "Nothing today"
 msgstr "오늘은 없음"
@@ -4947,6 +4944,9 @@ msgstr "붕어빵 노점"
 msgid "Take"
 msgstr "받기"
 
+msgid "Take another"
+msgstr "하나 더 들기"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "선반에서 내리기(창고로 돌려놓기)"
 
@@ -5748,6 +5748,9 @@ msgstr "서쪽 숲"
 msgid "What customers need"
 msgstr "손님에게 필요한 것"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "산 물건은 바로 결제되고 '보유'에 들어가요."
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요."
 
@@ -6000,9 +6003,6 @@ msgstr "계산대에서"
 msgid "back in %s"
 msgstr "%s 후 귀항"
 
-msgid "cart ×%d"
-msgstr "장바구니 ×%d"
-
 msgid "each"
 msgstr "개당"
 
@@ -6041,6 +6041,9 @@ msgstr "사료 방앗간에서 만드세요."
 
 msgid "nothing"
 msgstr "없음"
+
+msgid "owned ×%d"
+msgstr "보유 ×%d"
 
 msgid "returned, thanked"
 msgstr "돌려줌, 감사 인사 받음"

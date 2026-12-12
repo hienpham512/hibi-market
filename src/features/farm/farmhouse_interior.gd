@@ -726,6 +726,12 @@ func _process(delta: float) -> void:
 		_bar.show_x(_screen_top(_held.node as Node3D) if not _held.is_empty() else Vector2.INF)
 		if not _chosen.is_empty() and _pieces.has(_chosen):
 			_bar.place_pill(_screen_top(_pieces[_chosen] as Node3D))
+		# (the new piece in hand, or the last one set down, beside Place…; nothing while a placed one is moved)
+		if not _last_piece.is_empty() and (_held.is_empty() or String(_held.id).is_empty()):
+			var e: Dictionary = _furniture_entry(_last_piece)
+			_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, _left(_last_piece))], true)
+		else:
+			_bar.show_current(null)
 
 
 func _place_camera() -> void:
@@ -757,6 +763,8 @@ func _build_bar() -> void:
 	_bar.drop_pressed.connect(_drop)
 	_bar.action_pressed.connect(_on_action)
 	_bar.save_pressed.connect(func() -> void: finish(true, true, true))  # (polish-04 #13: Save: kept, still building)
+	_bar.buy_more_pressed.connect(_buy_one_more)
+	_bar.current_pressed.connect(_take_another)
 	_bar.bind(session)
 	add_child(_bar)
 	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)  # (polish-03 #29: no text inside but why a piece can't stand there)
@@ -783,24 +791,50 @@ const _WORDS_KIND: Array = ["It glows, and lights the room round it.", "Somethin
 	"Every room of the house is open."]  # i18n
 
 
-## Polish-03 #5: Place…: the furniture box (and the cart), and the Shop button.
-func open_place() -> void:
+## Polish-03 #5 → the owner, 12 Dec: Place…: the furniture box first, then the shop's furniture (paid at once, into
+## the box).
+func open_place(first: int = 0) -> void:
 	_drop()
 	_choose("")
-	var owned: Array = []
-	for piece: String in HouseRules.FURNITURE:
-		owned.append(_furniture_entry(piece))
-	BuildShop.open_place(play, session, tr("Furniture"), owned, func(e: Dictionary) -> void: _take(String(e.piece), ""), open_shop)
+	var all := func() -> Array:
+		var out: Array = []
+		for piece: String in HouseRules.FURNITURE:
+			out.append(_furniture_entry(piece))
+		return out
+	BuildShop.open_place(play, session, tr("Furniture"), all, func(e: Dictionary) -> void: _take(String(e.piece), ""),
+		[["home", tr("Shop"), all.call()]], first)
 
 
-## Polish-03 #29: the farmhouse's shop is the build mode's shop.
+## Polish-03 #29: the farmhouse's shop is Place…'s shop section.
 func open_shop() -> void:
-	var all: Array = []
-	for piece: String in HouseRules.FURNITURE:
-		all.append(_furniture_entry(piece))
-	BuildShop.open_shop(play, session, tr("Shop"), [["home", tr("Furniture"), all]], 0, func() -> void:
-		if is_inside_tree():
-			open_place())
+	open_place(1)
+
+
+## The furniture last taken from Place…: beside Place… after it is set down, to take another or buy one more.
+var _last_piece: String = ""
+
+
+func _take_another() -> void:
+	if _last_piece.is_empty() or not _held.is_empty():
+		return
+	if _left(_last_piece) <= 0:
+		play.hud.toast(tr("None left: buy one more, or buy more in Place…"))
+		return
+	_choose("")
+	_take(_last_piece, "")
+
+
+## Polish-04 #14 → the owner, 12 Dec: one more paid at once (into the box), then it is in hand.
+func _buy_one_more() -> void:
+	if _last_piece.is_empty():
+		return
+	var r: BackendResult = await play.ask(&"pay_build_cart", {"items": [{"key": "furniture:" + _last_piece, "qty": 1}], "confirmed": true})
+	if not r.accepted:
+		return
+	play._sound(&"coin")
+	if _held.is_empty():
+		_choose("")
+		_take(_last_piece, "")
 
 
 ## How many of a piece are left to place: the box, plus the cart, less what was set down from the cart.
@@ -821,6 +855,8 @@ func _take(piece: String, id: String) -> void:
 			from = {"x": float(it.x), "z": float(it.z), "turn": int(it.turn)}
 			turn = int(it.turn)
 	_held = {"piece": piece, "id": id, "node": n, "turn": turn, "from": from}
+	if id.is_empty():
+		_last_piece = piece
 	if not id.is_empty() and _pieces.has(id):
 		(_pieces[id] as Node3D).queue_free()
 		_pieces.erase(id)
@@ -942,8 +978,7 @@ func _set_down() -> void:
 		_foot.visible = false
 		_refresh()
 		if id.is_empty():
-			_take(piece, "")  # (polish-03 #6: the next one is in hand)
-			_held.turn = turn
+			_last_piece = piece  # (the owner, 12 Dec: the hand lets go, no copy over it; the bar keeps it to take another)
 
 
 ## A piece from the cart: shown where it goes; placed (and paid for) when Done pays for the cart.
@@ -962,8 +997,7 @@ func _set_down_from_cart(piece: String, at: Vector2, turn: int) -> void:
 		n.visible = true
 		session.take("furniture:" + piece, 0))
 	play._sound(&"knock")
-	_take(piece, "")
-	_held.turn = turn
+	_last_piece = piece
 
 
 ## Delete / Put back: the held piece (or the chosen one) back into the furniture box.
@@ -1102,6 +1136,7 @@ func finish(keep: bool, pay: bool, stay: bool = false) -> void:
 	if stay:
 		play.hud.toast(tr("Saved."))
 	else:
+		_last_piece = ""
 		_show_mode(false)
 
 

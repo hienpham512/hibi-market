@@ -5178,3 +5178,31 @@ Done back in the room): all pass.
   office's window: freed with it), so its water moves, boats sail and people walk; the plots, prices, seals and legend
   are drawn over it as before.
 - Pictures: docs/screenshots/polish04/l3_world_map.jpg, l3_map_card.jpg, j3_land_office.jpg.
+
+## D376 — Build mode: Build opens nothing, Place… holds Owned and the shop, bought at once, no copy in hand, chosen by its model (12 Dec 2026)
+The owner, after polish-04: "The duplicated object in build mode in market is still there. In market, when click
+build, it should just show that the build mode is on like the farm. The modal place will be like the shop modal but
+with the owned section on top; when click on an item in that modal, player have to pay directly, the items bought
+will go to owned section. In build mode, click on object counts, not the footprint." Replaces D345's cart and Shop
+button and polish-04 #8 and #14 where they differ; the same in the farm, the market and the farmhouse (one build mode).
+- **The "duplicate":** since polish-03 #9 the piece in hand is drawn exactly as the real one, and after a piece was
+  set down the next one stayed in hand right over it: two of the same thing on one spot. Now the hand lets go after a
+  piece is set down (paths, painted by dragging, stay in hand). The bar keeps it beside Place… with how many are left:
+  its picture takes another in hand (`BuildBar.current_pressed`), Buy one more pays for one at once and puts it in
+  hand. The market's "thing in hand" beside Place… also shows now on picking (it only showed after Buy one more).
+- **Build** in the market only turns build mode on, as on the farm (the tutorial's vegetable stall still comes in hand).
+- **Place…** (`BuildShop.open_place`): one CatalogWindow, Owned as its first tab (asked again on each refresh, so a
+  purchase shows at once), then the place's shop sections. A shop card asks how many (BuyPopup, "Buy") and pays at
+  once in one `pay_build_cart` request; coin sound after it is accepted (rule 7); the things wait in Owned. No cart:
+  Save and Done have nothing to pay. The farm's plots keep polish-03 #30's way (bought as set down, paid on Done):
+  their price rises one by one. `open_shop` while building opens Place… on the shop's section; `BuildShop.open_shop`
+  is only the shop outside build mode now.
+- **Clicking an object:** the market chooses the piece whose model the mouse's ray meets first (each mesh's box,
+  then its triangles: `GamePlay._ray_hits`; `MarketBuilder._uid_under`); a piece painted into the ground (a path, the
+  plaza) is found by its cell only when no model is under the mouse. The farm uses `GamePlay._object_under` (the same
+  test, already used for hover); a field or paddy is also found by the ground under it.
+- Test: `tools/smoke/build_probe.gd` (windowed): 55 checks, 0 fails, among them: Build opens no window; Place… has
+  Owned first; a shop card bought 2 at once (coins down, cart empty, owned 2); after a real click-placement the hand
+  is empty and no ghost is left; a click on the lantern's model chooses it, the ground beside it does not; its picture
+  takes another; Buy one more pays at once; on the farm a click on a bench's body chooses it with the ground point
+  far away. Shots `b5_market_place`, `b5_market_after`, `b3_place` in docs/screenshots/polish05.

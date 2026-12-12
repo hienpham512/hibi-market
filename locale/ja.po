@@ -219,9 +219,6 @@ msgstr "%s：%d個作る"
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守の船頭は黙って一礼した。妖怪たちが帰ってきた。）"
 
-msgid "(in cart)"
-msgstr "(カート内)"
-
 msgid "(not enough coins)"
 msgstr "（お金が足りません）"
 
@@ -440,9 +437,6 @@ msgstr "達成"
 
 msgid "Add from the storehouse"
 msgstr "倉庫から並べる"
-
-msgid "Add to cart"
-msgstr "カートに入れる"
 
 msgid "After Akko has visited 5 times"
 msgstr "アッコが5回来たあと"
@@ -827,6 +821,9 @@ msgstr "両端は陸、間は水に"
 
 msgid "Bought from the trader ship: %s"
 msgstr "交易船から買いました：%s"
+
+msgid "Bought: it waits in Owned."
+msgstr "購入しました：「持ち物」に入っています。"
 
 msgid "Bought: it waits in your storehouse. Place it with Build."
 msgstr "購入しました：倉庫に入っています。建築で置きましょう。"
@@ -2595,9 +2592,6 @@ msgstr "この24分間"
 msgid "In the old days, when the lanterns were lit, the spirits came to market at night."
 msgstr "昔は、提灯が灯ると、夜には妖怪たちが市にやって来たものだ。"
 
-msgid "In your cart: %d銭 (paid when you press Done)"
-msgstr "カート：%d銭（完了を押したときに支払い）"
-
 msgid "In your storehouse: place it with Build"
 msgstr "倉庫にあります：建築で置きましょう"
 
@@ -3501,6 +3495,9 @@ msgstr "残りがありません：ショップで買い足しましょう"
 msgid "None left: buy more in the Shop (Place... → Shop)."
 msgstr "残りがありません：ショップで買い足しましょう（置く… → ショップ）。"
 
+msgid "None left: buy one more, or buy more in Place…"
+msgstr "もう残っていません：もう1つ買うか、「置く…」で買い足しましょう。"
+
 msgid "Noodle dough"
 msgstr "麺の生地"
 
@@ -3606,8 +3603,8 @@ msgstr "何も並べていません"
 msgid "Nothing sold this time"
 msgstr "今回は何も売れませんでした"
 
-msgid "Nothing to place yet: buy things in the Shop."
-msgstr "置けるものがまだありません：ショップで買いましょう。"
+msgid "Nothing to place yet: buy things in the sections below Owned."
+msgstr "まだ置く物がありません：「持ち物」の下の売り場で買いましょう。"
 
 msgid "Nothing today"
 msgstr "今日はなし"
@@ -4947,6 +4944,9 @@ msgstr "たい焼き屋台"
 msgid "Take"
 msgstr "受ける"
 
+msgid "Take another"
+msgstr "もう1つ持つ"
+
 msgid "Take it off the shelf (back to the storehouse)"
 msgstr "棚から下ろす（倉に戻す）"
 
@@ -5748,6 +5748,9 @@ msgstr "西の森"
 msgid "What customers need"
 msgstr "お客さんに必要なもの"
 
+msgid "What you buy is paid at once and waits in Owned."
+msgstr "買った物はその場で支払われ、「持ち物」に入ります。"
+
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "買ったものは倉庫に入ります：建築（置く…）で置きましょう。"
 
@@ -6000,9 +6003,6 @@ msgstr "カウンターで"
 msgid "back in %s"
 msgstr "あと%sで帰港"
 
-msgid "cart ×%d"
-msgstr "カート ×%d"
-
 msgid "each"
 msgstr "ずつ"
 
@@ -6041,6 +6041,9 @@ msgstr "飼料小屋で作りましょう。"
 
 msgid "nothing"
 msgstr "なし"
+
+msgid "owned ×%d"
+msgstr "持ち物 ×%d"
 
 msgid "returned, thanked"
 msgstr "返却・お礼を言われた"

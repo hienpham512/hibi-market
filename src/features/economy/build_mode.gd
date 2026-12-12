@@ -181,16 +181,26 @@ func open_place() -> void:
 		start()
 	_cancel_hand()
 	_choose({})
-	_place_window = BuildShop.open_place(play, session, tr("Place"), owned_entries(), start_placing, open_shop)
+	_place_window = BuildShop.open_place(play, session, tr("Place"), owned_entries, start_placing, shop_sections(), _place_tab,
+		func(e: Dictionary, qty: int) -> void: _bought(String(e.key), qty))
+	_place_tab = 0
 
 
-## The shop (the trees first while a sapling is in hand or `trees`); closing it returns to Place.
+var _place_tab: int = 0  # (the tab Place… opens on: 0 Owned, then the shop's sections)
+
+
+## Bought at once while building (`qty` of `key`, already granted by the rules): counted with what the player had
+## when building began (_owned keeps that count for the session).
+func _bought(key: String, qty: int) -> void:
+	if _start_owned.has(key):
+		_start_owned[key] = int(_start_owned[key]) + qty
+
+
+## The shop while building: Place… on the shop's sections (the trees while a sapling is in hand or `trees`).
 func open_shop(trees: bool = false) -> void:
 	var planting: bool = trees or (not held.is_empty() and String(held.get("entry", {}).get("kind", "")) == "sapling")
-	_choose({})
-	BuildShop.open_shop(play, session, tr("Shop"), shop_sections(), 1 if planting else 0, func() -> void:
-		if active:
-			open_place())
+	_place_tab = (1 if tree_mode else 2) if planting else 1
+	open_place()
 
 
 # --- the bar -----------------------------------------------------------------------------------------------------------
@@ -207,6 +217,7 @@ func _show_bar(on: bool) -> void:
 		_bar.action_pressed.connect(_on_action)
 		_bar.save_pressed.connect(save_now)
 		_bar.buy_more_pressed.connect(_buy_one_more)
+		_bar.current_pressed.connect(_take_another)
 		_bar.remove_placed.connect(_remove_placed)
 		_bar.bind(session)
 		hud.add_child(_bar)
@@ -263,6 +274,7 @@ func finish(keep: bool, pay: bool) -> void:
 	session.clear()
 	_ops.clear()
 	_start_owned.clear()
+	_last_entry = {}
 	active = false
 	tree_mode = false
 	_show_bar(false)
@@ -304,15 +316,38 @@ func save_now() -> void:
 			start_placing(fresh)
 
 
-## Polish-04 #14: one more of the thing in hand, into the cart (paid on Save or Done).
+## Polish-04 #14: one more of the thing in hand (or the last one placed), paid at once (the owner, 12 Dec: no cart);
+## then it is in hand.
 func _buy_one_more() -> void:
-	if String(held.get("type", "")) != "new":
+	var e: Dictionary = held.entry if String(held.get("type", "")) == "new" else _last_entry
+	if e.is_empty() or bool(e.get("auto_cart", false)) or int(e.get("unlock", 1)) > game.level:
 		return
-	var e: Dictionary = held.entry
-	if bool(e.get("auto_cart", false)) or int(e.get("unlock", 1)) > game.level:
+	var key: String = String(e.key)
+	var r: BackendResult = await play.ask(&"pay_build_cart", {"items": [{"key": key, "qty": 1}], "confirmed": true})
+	if not r.accepted:
 		return
-	session.add_to_cart(String(e.key), String(e.name), String(e.icon), int(e.price), 1)
-	play._sound(&"pop")
+	play._sound(&"coin")
+	_bought(key, 1)
+	if held.is_empty():
+		_choose({})
+		start_placing(e)
+
+
+## The thing last taken in hand from Place…: after it is set down the hand lets go (the owner, 12 Dec: the next one in
+## hand over the one just placed looked like a copy); the bar keeps it beside Place… to take another or buy one more.
+var _last_entry: Dictionary = {}
+
+
+## The bar's picture of the last thing placed: another one in hand.
+func _take_another() -> void:
+	if _last_entry.is_empty() or not active or not held.is_empty():
+		return
+	var key: String = String(_last_entry.key)
+	if session.left(key, _owned(key)) <= 0 and not bool(_last_entry.get("auto_cart", false)):
+		hud.toast(tr("None left: buy one more, or buy more in Place…"))
+		return
+	_choose({})
+	start_placing(_last_entry)
 
 
 ## Polish-04 #10: the ✕ over a thing placed this session: it goes back (its own undo step, so Undo brings it again).
@@ -430,7 +465,19 @@ func start_placing(entry: Dictionary) -> void:
 	p.add_child(node)
 	ToonMaterials.apply(node)
 	held = {"type": "new", "entry": entry, "node": node, "yaw": 0.0}
+	_last_entry = entry
 	_update_hint()
+
+
+func _show_last() -> void:
+	if _last_entry.is_empty() or _bar == null:
+		if _bar != null:
+			_bar.show_current(null)
+		return
+	var e: Dictionary = _last_entry
+	var left: int = session.left(String(e.key), _owned(String(e.key)))
+	_bar.show_current(Icons.best(String(e.icon)), "%s  ×%d" % [String(e.name), maxi(0, left)],
+		not bool(e.get("auto_cart", false)) and int(e.get("unlock", 1)) <= game.level)
 
 
 func _model_of(entry: Dictionary) -> Node3D:
@@ -461,7 +508,13 @@ func click(point: Vector3) -> void:
 	if p == null or point == Vector3.INF:
 		return
 	if held.is_empty():
-		var hit: Dictionary = p.pick_at(point, true)
+		# (the owner, 12 Dec: "clicking on the object counts, not its footprint": its own model under the mouse; a
+		# field or paddy, flat, also by the ground under it)
+		var hit: Dictionary = play._object_under(p, play._pick_screen)
+		if hit.is_empty():
+			var flat: Dictionary = p.pick_at(point, false)
+			if not flat.is_empty() and flat.type == "piece":
+				hit = flat
 		var tree_key: String = play.free_tree_at(point) if p is FarmBase else ""
 		if not tree_key.is_empty() and (hit.is_empty() or hit.type != "piece" or (p.layout.pieces[int(hit.index)] as PlacePiece).kind != PlacePiece.Kind.TREE):
 			var holder: Node3D = play._free_tree_node(p, tree_key)  # (polish-04 #12: a tree planted on the grass)
@@ -551,7 +604,7 @@ func _process(_delta: float) -> void:
 		return
 	_bar.show_session_xs(_session_spots())
 	if held.is_empty():
-		_bar.show_current(null)
+		_show_last()
 	if not chosen.is_empty() and is_instance_valid(chosen.node):
 		_bar.place_pill(_screen_top(chosen.node as Node3D))
 		if held.is_empty():  # (polish-04 #11: a green outline round the chosen thing's footprint, as while placing)
@@ -889,9 +942,10 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 	held = {}
 	if _ring != null:
 		_ring.visible = false
-	start_placing(entry)  # (polish-03 #6: the next one is in hand; red when none is left)
-	if not held.is_empty():
-		held.yaw = yaw
+	if _bar != null:
+		_bar.show_x(Vector2.INF)
+	_last_entry = entry  # (the hand lets go; the bar keeps it to take another: no copy left over the one just set down)
+	_update_hint()
 
 
 func _save_piece(p: PlaceBase, e: Dictionary, i: int) -> void:

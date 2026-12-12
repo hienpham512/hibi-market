@@ -153,6 +153,7 @@ func _build_ui() -> void:
 	_bar.action_pressed.connect(_on_action)
 	_bar.save_pressed.connect(save_now)
 	_bar.buy_more_pressed.connect(_buy_one_more)
+	_bar.current_pressed.connect(_take_another)
 	_bar.remove_placed.connect(_remove_placed)
 	_bar.bind(session)
 	_layer.add_child(_bar)
@@ -331,7 +332,11 @@ func open_catalogue() -> void:
 	_choose("")
 	if not active:
 		toggle()
-	BuildShop.open_place(play, session, tr("Place"), _owned_entries(), func(e: Dictionary) -> void: _select(e.piece), open_shop)
+	BuildShop.open_place(play, session, tr("Place"), _owned_entries, func(e: Dictionary) -> void: _select(e.piece), shop_sections(), _place_tab)
+	_place_tab = 0
+
+
+var _place_tab: int = 0  # (the tab Place… opens on: 0 Owned, then the shop's sections)
 
 
 func close_catalogue() -> void:
@@ -383,16 +388,15 @@ func shop_sections() -> Array:
 	return out
 
 
-## Polish-03 #5: the shop while building (into the cart); closing it returns to Place.
+## The shop while building: Place… on the shop's section `first` (paid at once, into Owned).
 func open_shop(first: int = 0) -> void:
-	BuildShop.open_shop(play, session, tr("Shop"), shop_sections(), first, func() -> void:
-		if active:
-			open_catalogue())
+	_place_tab = first + 1
+	open_catalogue()
 
 
 ## Polish-03 #10: the market's shop outside build mode: what is bought waits in the inventory.
 func open_shop_direct(first: int = 0) -> void:
-	BuildShop.open_shop(play, null, tr("Market shop"), shop_sections(), first, func() -> void: pass)
+	BuildShop.open_shop(play, tr("Market shop"), shop_sections(), first)
 
 
 func _toggle_more() -> void:
@@ -598,7 +602,33 @@ func _select(d: BuildPieceData) -> void:
 	close_catalogue()
 	moving = ""
 	selected = d
+	_last = d
 	_make_ghost(d, false)
+	_update_chip()
+
+
+## The piece last taken in hand: after it is set down the hand lets go (the owner, 12 Dec: the piece still in hand
+## over the one just placed looked like a copy of it); the bar keeps it beside Place… to take another or buy one more.
+var _last: BuildPieceData = null
+
+
+func _show_last() -> void:
+	if _last == null or not active:
+		_bar.show_current(null)
+		return
+	var have: int = int(game.build_inventory.get(String(_last.id), 0))
+	_bar.show_current(_art(_last), "%s  ×%d" % [tr(_last.display_name), have], _last.unlock_level <= game.level)
+
+
+## The bar's picture of the last piece clicked: another one in hand (when one is left).
+func _take_another() -> void:
+	if _last == null or not active or selected != null:
+		return
+	if int(game.build_inventory.get(String(_last.id), 0)) <= 0:
+		hud.toast(tr("None left: buy one more, or buy more in Place…"))
+		return
+	_choose("")
+	_select(_last)
 
 
 # --- turning on and off ----------------------------------------------------------------------------------------------
@@ -626,8 +656,7 @@ func toggle() -> void:
 		category = 0
 	if game.tutorial_active and game.tutorial_step == 0:  # (the tutorial: the vegetable stall, ready to place)
 		_select(MarketGrid.piece_data(&"vegetable_stall"))
-	else:
-		open_catalogue()
+	# (the owner, 12 Dec: "clicking Build only shows that build mode is on, like the farm": Place… opens the window)
 
 
 ## Polish-03 #7: Done: "Keep your changes?", or the cart's list to pay for (or not).
@@ -683,13 +712,21 @@ func save_now() -> void:
 		_select(again)
 
 
-## Polish-04 #14: one more of the piece in hand into the cart (paid on Save or Done).
+## Polish-04 #14: one more of the piece in hand (or the last one placed), paid at once (the owner, 12 Dec: no cart);
+## then it is in hand.
 func _buy_one_more() -> void:
-	if selected == null or selected.unlock_level > game.level:
+	var d: BuildPieceData = selected if selected != null else _last
+	if d == null or d.unlock_level > game.level:
 		return
-	session.add_to_cart("piece:" + String(selected.id), tr(selected.display_name), _art_id(selected), selected.cost, 1)
-	play._sound(&"pop")
-	_update_chip()
+	var r: BackendResult = await play.ask(&"pay_build_cart", {"items": [{"key": "piece:" + String(d.id), "qty": 1}], "confirmed": true})
+	if not r.accepted:
+		return
+	play._sound(&"coin")
+	if selected == null:
+		_choose("")
+		_select(d)
+	else:
+		_update_chip()
 
 
 ## Polish-04 #10: the pieces set down this session that still stand: uid -> their top on the screen.
@@ -762,6 +799,7 @@ func finish(keep: bool, pay: bool) -> void:
 	_more.visible = false
 	_chip.visible = false
 	_bar.clear_session_xs()
+	_last = null
 	_bar.show_current(null)
 	_show_overlay(false)
 	if _night_preview:
@@ -952,10 +990,7 @@ func _click() -> void:
 		_painting = selected.ground
 		_try_place(true)
 	else:  # (polish-03 #8: what is there, its actions over it)
-		var uid: String = m.world.grid.uid_at_point(point)
-		for op: Dictionary in _later:
-			if bool(op.alive) and String(op.uid) == uid:
-				uid = ""  # (sold or destroyed on Done: already gone from sight)
+		var uid: String = _uid_under(_mouse)
 		if uid.is_empty():
 			_choose("")
 			return
@@ -964,6 +999,39 @@ func _click() -> void:
 			hud.toast(tr("Part of the old town: it stays."))
 			return
 		_choose(uid)
+
+
+## The owner, 12 Dec ("in build mode, clicking on the object counts, not its footprint"): the piece whose own model
+## the mouse's ray meets first (its meshes' boxes, then their triangles: GamePlay._ray_hits). A piece painted into the
+## ground (a path, the plaza) has no model: it is found by its cell, only when no model is under the mouse.
+func _uid_under(at: Vector2) -> String:
+	var m: MarketBase = market()
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if m == null or m.world == null or cam == null:
+		return ""
+	var gone: Dictionary = {}
+	for op: Dictionary in _later:
+		if bool(op.alive):
+			gone[String(op.uid)] = true  # (sold or destroyed on Done: already gone from sight)
+	var from: Vector3 = cam.project_ray_origin(at)
+	var dir: Vector3 = cam.project_ray_normal(at)
+	var best: String = ""
+	var best_d: float = INF
+	for uid: String in m.world.nodes:
+		var n: Node3D = m.world.nodes[uid] as Node3D
+		if n == null or not is_instance_valid(n) or not n.is_visible_in_tree() or gone.has(uid):
+			continue
+		var d: float = play._ray_hits(n, from, dir)
+		if d < best_d:
+			best_d = d
+			best = uid
+	if not best.is_empty():
+		return best
+	var point: Vector3 = m.ground_point(at)
+	var under: String = m.world.grid.uid_at_point(point) if point != Vector3.INF else ""
+	if under.is_empty() or gone.has(under) or m.world.nodes.get(under) != null:
+		return ""
+	return under
 
 
 func _process(_delta: float) -> void:
@@ -1265,8 +1333,11 @@ func _try_place(from_click: bool) -> void:
 			"replaced": r.data.get("replaced", {}), "cart": not own})
 		_after_change()
 		play._sound(&"knock")
-		if selected != null and not selected.ground and int(game.build_inventory.get(String(selected.id), 0)) <= 0 and from_click:
-			pass  # (keep placing more of the same; Esc or right-click to stop)
+		if selected != null and not selected.ground:  # (the hand lets go: no copy left over the piece just set down)
+			_cancel()
+			_show_last()
+		else:
+			_update_chip()
 
 
 func _drop() -> void:
@@ -1305,10 +1376,7 @@ func _store_hovered() -> void:
 	var m: MarketBase = market()
 	var uid: String = moving
 	if uid.is_empty():
-		var point: Vector3 = m.ground_point(_mouse)
-		if point == Vector3.INF:
-			return
-		uid = m.world.grid.uid_at_point(point)
+		uid = _uid_under(_mouse)
 	if uid.is_empty():
 		hud.toast(tr("Pick a piece up first (click it), then Store."))
 		return
@@ -1330,10 +1398,7 @@ func _sell_hovered() -> void:
 	var m: MarketBase = market()
 	var uid: String = moving
 	if uid.is_empty():
-		var point: Vector3 = m.ground_point(_mouse)
-		if point == Vector3.INF:
-			return
-		uid = m.world.grid.uid_at_point(point)
+		uid = _uid_under(_mouse)
 	if uid.is_empty():
 		hud.toast(tr("Point at a piece first, then Sell for half."))
 		return

@@ -73,18 +73,36 @@ func _farm() -> void:
 	_check(not bench.is_empty(), "farm: the shop has the wooden bench")
 	var coins0: int = g.coins
 	var owned0: int = int(g.decor_owned.get(String(bench.key).trim_prefix("decor:"), 0))
-	bm.session.add_to_cart(String(bench.key), String(bench.name), String(bench.icon), int(bench.price), 2)
-	_check(g.coins == coins0, "farm: adding to the cart pays nothing yet")
+	# (the owner, 12 Dec: bought at once in Place…'s shop sections, no cart)
+	var rb = await play.ask(&"pay_build_cart", {"items": [{"key": String(bench.key), "qty": 2}], "confirmed": true})
+	_check(rb.accepted and g.coins == coins0 - 2 * int(bench.price), "farm: two benches paid at once (%d → %d)" % [coins0, g.coins])
+	bm._bought(String(bench.key), 2)  # (as Place…'s shop card does after an accepted purchase)
+	owned0 = int(g.decor_owned.get(String(bench.key).trim_prefix("decor:"), 0))
 	bm.start_placing(bench)
 	for k in 2:
+		if k == 1:
+			_check(bm.held.is_empty(), "farm: after setting one down the hand lets go (no copy over it)")
+			bm._take_another()
+			_check(not bm.held.is_empty(), "farm: the bar's picture takes another")
 		bm.held.node.position = Vector3(6.0 + 3.0 * k, 0.12, 8.0)
 		bm._valid = true
 		bm._put_down(p)
-	_check(not bm.held.is_empty(), "farm: the next one stays in hand")
-	_check(bm.session.left(String(bench.key), owned0) == 0, "farm: none left after two (the cart's two)")
-	bm._cancel_hand()
-	await bm.finish(true, true)
-	_check(g.coins == coins0 - 2 * int(bench.price), "farm: Done paid exactly the cart (%d → %d)" % [coins0, g.coins])
+	_check(bm.session.left(String(bench.key), bm._owned(String(bench.key))) == owned0 - 2, "farm: two fewer left after two")
+	# a click chooses by the model: the mouse on the bench's body, the ground point far from it
+	var cam = p.get_viewport().get_camera_3d()
+	var bench_node = null
+	for i in p.layout.pieces.size():
+		if p.piece_nodes[i] != null and p.piece_nodes[i].position.distance_to(Vector3(9.0, 0.0, 8.0)) < 0.8:
+			bench_node = p.piece_nodes[i]
+	if bench_node != null:
+		play._pick_screen = cam.unproject_position(bench_node.global_position + Vector3(0, 0.45, 0))
+		bm.click(Vector3(30.0, 0.0, -30.0))
+		_check(not bm.chosen.is_empty() and bm.chosen.get("node") == bench_node, "farm: a click on the bench's model chooses it")
+		bm._choose({})
+	else:
+		_check(false, "farm: the second bench's node")
+	await bm.finish(true, false)
+	_check(g.coins == coins0 - 2 * int(bench.price), "farm: nothing more paid on Done (%d → %d)" % [coins0, g.coins])
 	var placed: int = 0
 	for e in g.place_edits(&"farm").added:
 		if String(e.model).ends_with("bench_wood_a.glb") and not bool(e.get("removed", false)):
@@ -152,8 +170,8 @@ func _farm4(bench: Dictionary) -> void:
 	bm.start()
 	var coins0: int = g.coins
 	bm.start_placing(bench)
-	bm._buy_one_more()
-	_check(bm.session.in_cart(String(bench.key)) == 1 and g.coins == coins0, "farm4: Buy one more put one in the cart (nothing paid)")
+	await bm._buy_one_more()
+	_check(bm.session.cart.is_empty() and g.coins == coins0 - int(bench.price), "farm4: Buy one more paid at once (%d → %d)" % [coins0, g.coins])
 	var before: int = int(g.decor_owned.get(String(bench.key).trim_prefix("decor:"), 0))
 	bm.held.node.position = Vector3(4.0, 0.12, 12.0)
 	bm._valid = true
@@ -162,12 +180,13 @@ func _farm4(bench: Dictionary) -> void:
 	_check(spots.size() == 1, "farm4: the bench set down has its ✕ (%d)" % spots.size())
 	await bm._remove_placed(String(spots.keys()[0]))
 	_check(bm._session_spots().is_empty(), "farm4: its ✕ took it back")
+	bm._take_another()
 	bm.held.node.position = Vector3(5.0, 0.12, 12.5)
 	bm._valid = true
 	bm._put_down(p)
 	await bm.save_now()
 	_check(bm.active, "farm4: Save keeps build mode open")
-	_check(bm.session.cart.is_empty() and g.coins <= coins0, "farm4: Save paid the cart (coins %d → %d)" % [coins0, g.coins])
+	_check(bm.session.cart.is_empty(), "farm4: nothing waits to be paid after Save")
 	var standing: int = 0
 	for e in g.place_edits(&"farm").added:
 		if String(e.model).ends_with("bench_wood_a.glb") and absf(float(e.x) - 5.0) < 0.6:
@@ -196,6 +215,7 @@ func _market() -> void:
 	var play = pl.play
 	var g = pl.game
 	var mb = play.builder
+	await _market_place_window(play, g, mb)
 	mb.toggle()
 	play.close_window()
 	var d = load("res://src/features/market_build/market_grid.gd").piece_data(&"decor_lantern_post")
@@ -268,6 +288,98 @@ func _market() -> void:
 	step = 5
 
 
+## The owner, 12 Dec: Build opens nothing (like the farm); Place… is Owned first, then the shop's sections, bought at
+## once into Owned; the hand lets go after setting a piece down (no copy over it); a click on a model chooses it.
+func _market_place_window(play, g, mb) -> void:
+	play.close_window()
+	mb.toggle()
+	await process_frame
+	_check(mb.active and not mb.catalogue_open(), "market: Build turns build mode on and opens no window")
+	g.build_inventory.erase("decor_lantern_post")
+	mb.open_catalogue()
+	await process_frame
+	var w = play._window
+	_check(w != null and w.tabs.size() > 1 and String(w.tabs[0][1]) == pl.play.tr("Owned"), "market: Place… has Owned first, then the shop's sections")
+	var d = load("res://src/features/market_build/market_grid.gd").piece_data(&"decor_lantern_post")
+	var section: int = -1
+	var shop: Array = mb.shop_sections()
+	for i in shop.size():
+		for e in shop[i][2]:
+			if String(e.key) == "piece:decor_lantern_post":
+				section = i
+	w.show_tab(section + 1)
+	await process_frame
+	var card = null
+	for b in w.find_children("*", "Button", true, false):
+		if b.text.contains(pl.play.tr(d.display_name)) or (b.get_child_count() > 0 and b.find_children("*", "Label", true, false).any(func(l): return l.text == pl.play.tr(d.display_name))):
+			card = b
+	_check(card != null, "market: the lantern post's card is in its shop section")
+	var coins0: int = g.coins
+	if card != null:
+		card.pressed.emit()
+		await process_frame
+		var pop = null
+		for n in root.find_children("*", "BuyPopup", true, false):
+			pop = n
+		if pop == null:
+			for n in root.find_children("*", "", true, false):
+				if n.get_script() != null and String(n.get_script().resource_path).ends_with("buy_popup.gd"):
+					pop = n
+		_check(pop != null, "market: a card asks how many")
+		if pop != null:
+			pop.answer(2)
+			for k in 10:
+				await process_frame
+	_check(int(g.build_inventory.get("decor_lantern_post", 0)) == 2 and g.coins == coins0 - 2 * d.cost and mb.session.cart.is_empty(),
+		"market: bought 2 at once into Owned (coins %d → %d, owned %d, cart empty)" % [coins0, g.coins, int(g.build_inventory.get("decor_lantern_post", 0))])
+	play.close_window()
+	await process_frame
+	# set one down with a real click: the hand lets go
+	mb._select(d)
+	var grid = pl.places[&"market"].world.grid
+	var m = pl.places[&"market"]
+	var cam = m.get_viewport().get_camera_3d()
+	var spot := Vector2i(-1, -1)
+	var screen := Vector2.ZERO
+	var vs: Vector2 = m.get_viewport().get_visible_rect().size
+	for y in range(30, 60):
+		for x in range(10, 50):
+			if spot.x >= 0:
+				continue
+			var c = grid.center(Vector2i(x, y))
+			var sp: Vector2 = cam.unproject_position(Vector3(c.x, 0.0, c.y))
+			if grid.place_check(d, Vector2i(x, y), 0, "", -1).why == &"" and grid.owned_cell(Vector2i(x, y)) \
+					and Rect2(Vector2(200, 150), vs - Vector2(400, 300)).has_point(sp) and grid.cell_of(m.ground_point(sp)) == Vector2i(x, y):
+				spot = Vector2i(x, y)
+				screen = sp
+	_check(spot.x >= 0, "market: a free spot on the screen")
+	mb._mouse = screen
+	for k in 3:
+		await process_frame
+	await mb._try_place(true)
+	await process_frame
+	_check(mb.selected == null and mb._ghost == null, "market: after setting it down the hand lets go (no copy over it)")
+	_check(mb._bar.current_shown(), "market: the bar keeps it beside Place… (take another, buy one more)")
+	var placed: String = ""
+	for p in g.market_pieces:
+		if String(p.id) == "decor_lantern_post" and Vector2i(int(p.x), int(p.z)) == spot:
+			placed = String(p.uid)
+	var n3 = m.world.nodes.get(placed)
+	var top: Vector2 = cam.unproject_position(n3.global_position + Vector3(0, 1.6, 0)) if n3 != null else Vector2.ZERO
+	_check(mb._uid_under(top) == placed, "market: a click on its model (above its footprint) chooses it")
+	var beside: Vector2 = cam.unproject_position(n3.global_position + Vector3(0.0, 0.05, 0.0)) + Vector2(160, 0) if n3 != null else Vector2.ZERO
+	_check(mb._uid_under(beside) != placed, "market: a click on the empty ground beside it does not")
+	mb._take_another()
+	_check(mb.selected == d, "market: its picture takes another in hand")
+	var c2: int = g.coins
+	mb._cancel()
+	await mb._buy_one_more()
+	_check(g.coins == c2 - d.cost and int(g.build_inventory.get("decor_lantern_post", 0)) == 2 and mb.selected == d,
+		"market: Buy one more pays at once and puts it in hand")
+	mb._cancel()
+	await mb.finish(true, false)
+
+
 func _house() -> void:
 	var play = pl.play
 	var g = pl.game
@@ -283,17 +395,18 @@ func _house() -> void:
 		"house: the living room's floor changed to honey boards")
 	h = play._interior
 	var coins0: int = g.coins
-	h.session.add_to_cart("furniture:tea_set", "Tea set", "home", 60, 1)
+	var rt = await play.ask(&"pay_build_cart", {"items": [{"key": "furniture:tea_set", "qty": 1}], "confirmed": true})
+	_check(rt.accepted and g.coins == coins0 - 60, "house: the tea set paid at once into the box")
 	h._take("tea_set", "")
 	h._mouse = h._camera.unproject_position(h._root.global_position + Vector3(-1.0, 0, -3.0))
 	h._follow()
 	_check(String(h._held.get("why", "x")) == "", "house: the tea set fits (%s)" % String(h._held.get("why", "")))
 	await h._set_down()
-	_check(h._carts.size() == 1, "house: set down from the cart")
-	await h.finish(true, true)
+	_check(h._held.is_empty() and h._last_piece == "tea_set", "house: the hand lets go after setting it down; the bar keeps it")
+	await h.finish(true, false)
 	var n: int = 0
 	for it in load("res://src/features/farm/house_rules.gd").items(g):
 		n += 1 if String(it.piece) == "tea_set" else 0
-	_check(n >= 1 and g.coins == coins0 - 60, "house: Done paid and placed it (coins %d → %d)" % [coins0, g.coins])
+	_check(n >= 1 and g.coins == coins0 - 60, "house: Done kept it, nothing more paid (coins %d → %d)" % [coins0, g.coins])
 	_check(not h.building and is_instance_valid(h) and h._view_bar.visible, "house: Done goes back to the room, still inside")
 	step = 8
