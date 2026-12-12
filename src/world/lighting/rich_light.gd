@@ -103,8 +103,7 @@ static func _light_quality() -> void:
 static func apply_environment(env: Environment, on: bool) -> void:
 	_light_quality()
 	env.ssil_enabled = on and GraphicsQuality.bounce_light()  # (bounce light; D215: on High only)
-	if not GraphicsQuality.corner_shade():
-		env.ssao_enabled = false  # (D215: Low)
+	env.ssao_enabled = GraphicsQuality.corner_shade()  # (D400: the soft corner shade on High only)
 	env.ssil_radius = 3.0
 	env.ssil_intensity = 1.1
 	env.ssil_sharpness = 0.9

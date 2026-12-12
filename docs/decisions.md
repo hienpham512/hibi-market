@@ -5580,3 +5580,10 @@ Done:
 Not done (they change the look; the owner's call): SSAO only on High (1.5-3.7 ms), less farm grass on Medium.
 New probes: save_fps.gd (frame times on the save's copy), ab_fps.gd, triangle_census.gd (what draws the triangles),
 script_cost.gd; market_fps.gd also prints triangles and draw calls.
+
+## D400 — Medium lighter: the soft corner shade on High only, less farm grass (12 Dec 2026)
+The owner said yes to D399's two look-changing savings. GraphicsQuality: SSAO only on High (RichLight now sets it from
+the level both ways, so High brings it back), Medium's grass 35% (was 50%; the next time a place is built). A/B on the
+save's copy (ab_fps.gd, one run, interleaved): SSAO back on costs 4.5 ms a frame in the market; the pixel budget saves
+5.8 ms there. Absolute times this round were about twice the earlier ones (the Mac short of memory: 1.6 GB free,
+4.4 GB compressed), so only the differences are reliable. Tests 382 pass (+ the known placeholder budget).

@@ -3,7 +3,7 @@ extends SceneTree
 ## every 3 s (four times each way), so the Mac warming up weighs on both sides alike; the median frame with it on and
 ## off. 2560 x 1440 window, uncapped.  Godot --path <copy> -s tools/smoke/ab_fps.gd -- --keep-speed [--farm]
 
-const TESTS: Array[String] = ["oldscale", "softmedium"]
+const TESTS: Array[String] = ["ssao_back", "oldscale"]
 const PHASE: float = 3.0
 
 var frame: int = 0
@@ -30,6 +30,11 @@ func _median(a: Array) -> float:
 func _toggle(test: String, on: bool) -> void:
 	if test == "oldscale":  # (on: the old 75% of the window; off: D399's budget)
 		root.get_viewport().scaling_3d_scale = 0.75 if on else 0.625
+		return
+	if test == "ssao_back":  # (on: SSAO as before D400; off: D400's Medium without it)
+		for n: Node in root.find_children("*", "WorldEnvironment", true, false):
+			if (n as WorldEnvironment).environment != null:
+				(n as WorldEnvironment).environment.ssao_enabled = on
 		return
 	if test == "softmedium":  # (on: the old soft-shadow filter on Medium; off: SOFT_LOW)
 		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if on else RenderingServer.SHADOW_QUALITY_SOFT_LOW)

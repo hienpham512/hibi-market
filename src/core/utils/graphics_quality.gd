@@ -18,6 +18,7 @@ extends RefCounted
 ## or Retina screen in full screen drew 2-3 times the pixels the game was tuned at (40 fps at 2560 x 1440). Each level
 ## now has a pixel budget too (BUDGETS: about 1280 x 720 / 1600 x 900 / 2560 x 1440): the 3D is drawn at the smaller of
 ## the two and upscaled (FSR); the UI stays sharp at the full size. Applied again whenever the window changes size.
+## D400 (the owner said yes, 12 Dec): the soft corner shade (SSAO) only on High; Medium's grass 35%.
 ## Saved on this device (DeviceSettings).
 
 enum Level { LOW, MEDIUM, HIGH }
@@ -30,7 +31,7 @@ const BUDGETS: Array[int] = [1280 * 720, 1600 * 900, 2560 * 1440]
 const MIN_SCALE: float = 0.3
 const SHADOWS: Array[int] = [1024, 2048, 4096]
 const LOD_PIXELS: Array[float] = [12.0, 6.0, 2.0]
-const GRASS: Array[float] = [0.3, 0.5, 1.0]
+const GRASS: Array[float] = [0.3, 0.35, 1.0]  # (D400: Medium 50% -> 35%, the farm's grass cost 2.7 ms a frame)
 const TEXTURE_SIDES: Array[int] = [256, 512, 1024]
 
 static var settings_path: String = DeviceSettings.DEFAULT_PATH
@@ -82,9 +83,9 @@ static func bounce_light() -> bool:
 	return current() == Level.HIGH
 
 
-## Whether corners get their soft shade (SSAO: not on Low).
+## Whether corners get their soft shade (SSAO). D400 (the owner, 12 Dec): only on High now (1.5-3.7 ms a frame).
 static func corner_shade() -> bool:
-	return current() != Level.LOW
+	return current() == Level.HIGH
 
 
 ## How much of a lawn's grass grows (1 = all of it).

@@ -15,3 +15,8 @@ func test_big_screen_keeps_the_budget() -> void:
 		var drawn: float = win.x * s * win.y * s
 		assert_true(drawn <= GraphicsQuality.BUDGETS[level] * 1.01, "level %d draws within its budget (%.0f px)" % [level, drawn])
 		assert_true(s >= GraphicsQuality.MIN_SCALE, "never below the floor")
+
+
+func test_medium_is_lighter_since_d400() -> void:
+	assert_near(GraphicsQuality.GRASS[GraphicsQuality.Level.MEDIUM], 0.35, 0.001, "Medium grows 35% of the grass")
+	assert_true(GraphicsQuality.GRASS[GraphicsQuality.Level.HIGH] == 1.0, "High keeps all of it")
