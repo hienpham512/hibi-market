@@ -433,7 +433,8 @@ def from_tripo_bug(name, src, size, wings=True, wing_frac=0.3, mat_name="Bug__ch
 
 R = os.path.join(ROOT, "art_source/ref")
 ITEMS = {
-    # (12 Dec, the owner's batch: "just use what we have for now"; the picks in decisions D396)
+    # (12 Dec, the owner's batch: "just use what we have for now"; the picks in decisions D396. The bugs: drawn and
+    # rigged in bugs_rig.py instead, D398)
     "a04_cat": lambda: from_tripo("a04_cat", os.path.join(R, "calico cat 3d model.glb"), 0.42, mat_name="Cat__character",
                                   act=dict(eat_drop=0.45, eat_head=0.15, sleep_nod=0.4), turn=-90),
     "pet_ginger_cat": lambda: from_tripo("pet_ginger_cat", os.path.join(R, "ginger cat 3d model.glb"), 0.42, mat_name="Cat__character",
@@ -459,12 +460,6 @@ ITEMS = {
     "macaque_a": lambda: from_tripo_upright("macaque_a", os.path.join(R, "chibi macaque 3d model.glb"), 0.5, mat_name="Macaque__character", turn=-90),
     "serow_a": lambda: from_tripo_upright("serow_a", os.path.join(R, "chibi serow 3d model.glb"), 0.65, mat_name="Serow__character",
                                           out="assets/models/world", turn=-90),
-    "bug_beetle_a": lambda: from_tripo_bug("bug_beetle_a", os.path.join(R, "japanese rhinoceros beetle 3d model.glb"), 0.08, wings=False, turn=-90),
-    "bug_cricket_a": lambda: from_tripo_bug("bug_cricket_a", os.path.join(R, "v2/4ed2bda1-5325-49a0-9572-cb8cfa704c61.glb"), 0.05, wings=False, turn=-90),
-    "bug_butterfly_a": lambda: from_tripo_bug("bug_butterfly_a", os.path.join(R, "v2/a5b2f05d-7817-40a2-9ca1-1519167d3e33.glb"), 0.09, turn=-90),
-    "bug_swallowtail_a": lambda: from_tripo_bug("bug_swallowtail_a", os.path.join(R, "chibi swallowtail butterfly 3d model.glb"), 0.1, turn=-90),
-    "bug_dragonfly_a": lambda: from_tripo_bug("bug_dragonfly_a", os.path.join(R, "v2/red dragonfly 3d model (1).glb"), 0.1, wing_frac=0.2, turn=-90),
-    "bug_firefly_a": lambda: from_tripo_bug("bug_firefly_a", os.path.join(R, "v2/8bad860a-54a1-4349-869d-f3a8791e326f.glb"), 0.045, wing_frac=0.35, turn=-90),
     "a01_chicken": lambda: from_tripo_bird("a01_chicken", os.path.join(ROOT, "art_source/ref/cute chicken 3d model.glb"), 0.45,
                                            mat_name="Hen__character"),
     "a03_shiba": lambda: from_tripo("a03_shiba", os.path.join(ROOT, "art_source/ref/shiba inu 3d model.glb"), 0.5, mat_name="Shiba__character",

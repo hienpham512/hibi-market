@@ -5543,3 +5543,19 @@ skeleton. Revert goes back to the saved tweaks; a dot in the list marks animals 
 - Checked: tools/smoke/animal_studio_probe.gd (windowed: lists 25 models, plays the actions, a 40 degree head turn
   changes the picture while paused, size, save and read back, the game's AnimalMotion applies both, a bug's wings);
   tests/unit/test_dev_tools.gd; tests 379 pass (+ the known placeholder budget).
+
+## D398 — The bugs drawn and rigged here, not from Tripo (12 Dec 2026)
+The owner: "the bugs you should generate yourself and rig them, it is better". tools/blender/bugs_rig.py draws all six
+in the chibi animals' style: a big round head with big glossy eyes, two sparkles, a blush and a small smile; a low
+chunky body; six short legs bent out at the knee; antennae with round tips. A skeleton (Body, Head, two antennae, the
+wings or wing cases, six legs of two bones) with every part rigid on its own bone, so nothing tears. Keyed actions
+as the animals' (AnimalMotion plays them; a bug on a tree rests, nibbles or sleeps): idle (wings slowly opening and
+closing, antennae twitching), walk (butterflies, swallowtail, dragonfly and firefly fly: wings beating; the beetle and
+cricket crawl on a tripod gait), eat (the head dips), sleep (wings folded up together, legs tucked, antennae down).
+- Butterfly: yellow-orange wings with an orange edge and dark dots. Swallowtail: pale yellow wings with black
+  stripes, blue and orange spots, the tail points. Dragonfly: red, four clear wings with amber tips. Firefly: an
+  orange head, black wing cases, a glowing lantern. Rhinoceros beetle: a cream face, a forked horn, shiny chestnut
+  wing cases. Bell cricket: brown, flat veined wing cases, long antennae, big back legs.
+- The Tripo bug models and their textures are gone; animals_tripo.py no longer lists bugs. Icons recaptured
+  (bug_icons.png); shot bugs_rigged_actions.png. Tests 379 pass (+ the known placeholder budget); the Animal Studio
+  probe passes (the butterfly plays its own actions).

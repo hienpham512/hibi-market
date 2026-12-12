@@ -77,7 +77,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(AnimalFix.DIR + "zz_probe.tres"))
 	studio.show_animal("bug_butterfly_a")
 	await _shot("studio_butterfly")
-	check(studio._wings.size() == 2, "the butterfly's two wings")
+	check(studio.player != null and studio.player.has_animation(&"walk"), "the butterfly has its own skeleton and actions (bugs_rig.py)")
 	studio.show_animal("tanuki_a")
 	studio.play(&"walk")
 	studio._pause.button_pressed = false
