@@ -5352,3 +5352,11 @@ stall's bar each second in a running market (a vegetable, a tea and a sweets sta
   how soon the next seat frees.
 - Checked in the same log after the fix: the tea bar fills steadily with the meal and starts again only after a
   sale; no stall's bar fell back without a sale. Tests 371 pass (+ the known placeholder budget).
+
+## D388 — No makeshift menu board in front of the stalls (12 Dec 2026)
+The owner (a picture of two bare boards leaning together): "What is this, why does it look like this? It is in
+front of every stall." D109's StallDressing set an A-frame menu board by every stall's path: two plain boxes with
+the wood texture, leaning together, and a small picture of the first good on the shelf (often not showing, leaving
+two bare slabs). It is gone: the stores' own models have a real menu board (slate face, pinned cards) and the goods
+show on the shelves (StockDisplay). StallDressing keeps only the lantern posts at a stall's front corners, for a
+stall with fewer than three lanterns of its own. Tests 371 pass (+ the known placeholder budget); smoke play: no errors.
