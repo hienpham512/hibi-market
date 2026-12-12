@@ -5375,3 +5375,17 @@ call show_tab on the tab already shown, which always scrolled to the top.
 - Test: tests/unit/test_catalog_refresh.gd (a card whose line changes each refresh stays the same node, says the new
   line and runs the newest action once; a refresh of the same tab keeps the scroll). Tests 373 pass (+ the known
   placeholder budget); build probe 81/81; smoke play no errors.
+
+## D390 — A name stays inside its plate on every character (12 Dec 2026)
+The owner (a picture of "Grandpa Genzo"): "The text still spills out of the NPC's background." Measured in a running
+market: the words 200 px, their back 236 px, yet on screen the words were wider. The plate hangs under its
+character, and the cast are scaled to their class heights (Genzo 1.55): the words (a Label3D) took that scale, the
+back's billboard material dropped it (`billboard_keep_scale` off), so on any character scaled past 1 the words
+outgrew their back.
+- The back and the glow keep the scale (`billboard_keep_scale`), and every plate undoes its character's scale, so
+  all plates are one size whatever the character's height (as the cast test's name tags).
+- Also: a plate fits itself again when the game's font changes (UiFonts.apply) or the language does, with a check
+  each second; the world tooltip is measured again when a longer name replaces a shorter one.
+- Test: tests/unit/test_world_tip_fits.gd (plates of every tier and length fit; a plate on a 1.55 character keeps
+  its back's scale and its own size; after a font change it fits; the tooltip grows). Shot b5_plate_genzo (before:
+  "Gr…nzo" past both ends of the blue; after: inside). Tests 377 pass (+ the known placeholder budget).

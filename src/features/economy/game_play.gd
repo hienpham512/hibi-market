@@ -3802,6 +3802,43 @@ func _build_shot(name: String) -> void:
 		builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.62, 0.5)
 		get_viewport().warp_mouse(builder._mouse)
 		return
+	if name == "b5_plate_genzo":  # (the owner, 12 Dec: "the name spills out of the NPC's background")
+		places.switch_to(&"market")
+		await get_tree().create_timer(1.2).timeout
+		var mg := places.places[&"market"] as MarketBase
+		mg.set_hour(11.0)
+		game.build_inventory["vegetable_stall"] = 1
+		var vd: BuildPieceData = MarketGrid.piece_data(&"vegetable_stall")
+		var put: bool = false
+		for y: int in range(26, 50):
+			for x: int in range(12, 40):
+				if not put and mg.world.grid.owned_cell(Vector2i(x, y)) and mg.world.grid.place_check(vd, Vector2i(x, y), 0, "", -1).why in [&"", &"no_path"]:
+					put = (await ask(&"place_piece", {"id": "vegetable_stall", "x": x, "z": y, "turn": 0, "owned_only": true, "q": -1, "confirmed": true})).accepted
+		mg.world.sync()
+		var pr: CustomerProfile = null
+		for q: CustomerProfile in mg.visitors.profiles:
+			if q.character != null and String(q.character.id) == "c05_genzo":
+				pr = q
+		if pr != null:
+			var ch: MarketCharacter = mg.visitors.spawn(pr)
+			await get_tree().create_timer(0.6).timeout
+			if ch != null and is_instance_valid(ch):
+				ch.process_mode = Node.PROCESS_MODE_DISABLED
+				mg.camera.target_position = ch.global_position
+				var plate: RarityPlate = ch.get_node_or_null("RarityPlate") as RarityPlate
+				if plate != null:
+					print("SHOT plate words %.3f back %.3f text '%s' font %d" % [plate.label.get_aabb().size.x, (plate.back.mesh as QuadMesh).size.x, plate.label.text, plate.label.font_size])
+					await get_tree().create_timer(1.2).timeout
+					print("SHOT plate on screen at ", get_viewport().get_camera_3d().unproject_position(plate.global_position))
+					print("SHOT plate parent scale ", plate.global_transform.basis.get_scale())
+					var f: Font = plate.label.font
+					var fit: Array = RarityPlate.fit_text(plate.label.text, f)
+					print("SHOT measure: fit %.1fpx aabb %.1fpx string %.1fpx back %.1fpx; font %s base %s fallbacks %d" % [(fit[2] as Vector2).x,
+						plate.label.get_aabb().size.x / RarityPlate.PIXEL_SIZE, f.get_string_size(plate.label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, plate.label.font_size).x,
+						(plate.back.mesh as QuadMesh).size.x / RarityPlate.PIXEL_SIZE, f, (f as FontVariation).base_font.resource_path if f is FontVariation and (f as FontVariation).base_font != null else "-",
+						(f as FontVariation).fallbacks.size() if f is FontVariation else -1])
+		mg.camera.target_zoom = 0.15
+		return
 	if name == "b5_stall_front":  # (the owner, 12 Dec: "what is this in front of every stall?")
 		places.switch_to(&"market")
 		await get_tree().create_timer(1.2).timeout

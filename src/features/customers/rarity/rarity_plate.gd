@@ -135,6 +135,22 @@ func _ready() -> void:
 	_size_plate(fit[2])
 	add_child(label)
 	_refit.call_deferred()  # (once the fonts and fallbacks are loaded: the plate from the real text size)
+	# (the owner, 12 Dec: "the name still spills out of the NPC's background": the plate measured its words once; the
+	# game's fonts are set (UiFonts.apply) and the language changed after some plates were made, and the words then
+	# drew in the new font over the old size. Measured again whenever the shared font changes.)
+	if UiStyle.BODY_FONT != null and not UiStyle.BODY_FONT.changed.is_connected(_refit):
+		UiStyle.BODY_FONT.changed.connect(_refit)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and label != null and is_instance_valid(label):
+		_words = plate_text()  # (a new language: the name in it, the plate fitted to it)
+		_refit()
+
+
+func _exit_tree() -> void:
+	if UiStyle.BODY_FONT != null and UiStyle.BODY_FONT.changed.is_connected(_refit):
+		UiStyle.BODY_FONT.changed.disconnect(_refit)
 
 
 ## The plate behind the words: its size from the text's real size in px (+ padding).
@@ -172,10 +188,23 @@ func _refit() -> void:
 	_size_plate(fit[2])
 
 
+var _fit_check: float = 1.0
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	_fit_check -= delta
+	if _fit_check <= 0.0 and label != null and back != null:  # (a last guard: words wider than the back are fitted again)
+		_fit_check = 1.0
+		if label.get_aabb().size.x > (back.mesh as QuadMesh).size.x - 2.0 * PAD_X * PIXEL_SIZE * 0.5:
+			_refit()
 	if character != null and character.model != null:
 		position.y = _rest_y + character.model.position.y  # follows the float, the bob and the rise
+	var host: Node3D = get_parent() as Node3D
+	if host != null:  # (every plate the same size, whatever its character's class height: the host's scale undone)
+		var hs: Vector3 = host.global_transform.basis.get_scale()
+		if hs.x > 0.01 and not is_equal_approx(hs.x * scale.x, 1.0):
+			scale = Vector3.ONE / hs
 	if glow != null:
 		var mat := glow.mesh.surface_get_material(0) as StandardMaterial3D
 		mat.albedo_color.a = 0.42 + 0.18 * sin(_time * TAU / GLOW_PERIOD)
@@ -188,6 +217,10 @@ func _quad(node_name: String, size: Vector2, texture: Texture2D, tint: Color, pr
 	shade.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	shade.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	shade.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	# (the owner, 12 Dec: "the name still spills out of the NPC's background": the plate hangs under its character,
+	# who is scaled to its class height; the words (Label3D) took that scale, the back's billboard dropped it, so on a
+	# character scaled past 1 the words outgrew their back: "Grandpa Genzo" by about a quarter)
+	shade.billboard_keep_scale = true
 	shade.no_depth_test = true
 	shade.render_priority = priority
 	shade.albedo_texture = texture

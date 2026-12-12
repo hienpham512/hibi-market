@@ -695,8 +695,16 @@ func world_tip(text: String) -> void:
 		_tip.add_child(_tip_text)
 	_tip.visible = not text.is_empty() and not hidden_ui
 	if _tip.visible:
-		_tip_text.text = text
-		_tip.reset_size()
+		if _tip_text.text != text:
+			# (the owner, 12 Dec: "the name still spills out of the NPC's background": the tag took the size of the
+			# words before ("Kotaro") when a longer name ("Grandpa Genzo") came in the same frame; measured again
+			# now, and once more after the frame, when the fonts have shaped it)
+			_tip_text.text = text
+			_tip_text.update_minimum_size()
+			_tip.update_minimum_size()
+			_tip.size = Vector2.ZERO
+			_tip.reset_size()
+			_tip.reset_size.call_deferred()
 		_tip.position = get_viewport().get_mouse_position() + Vector2(18, 14)
 
 
