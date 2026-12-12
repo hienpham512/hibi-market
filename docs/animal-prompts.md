@@ -142,3 +142,155 @@ realistic, photorealistic, hair strands, fur cards, scary, angry, open mouth, te
 ```
 3D game asset: a cute chibi insect for a cozy Japanese countryside game, soft stylized 3D like a premium vinyl toy. Big round head with big shiny dark eyes and a white sparkle, rounded chunky body, simple smooth shapes, six short thick legs, short thick antennae, warm clean colours in soft-edged areas. Neutral resting pose, legs spread a little, standing. Single insect, centred, three-quarter front view from a little above, plain background, no ground, no base, no flowers or leaves. Insect: a bell cricket (suzumushi): dark brown-black body, flat wing cases, long thick back legs bent, long antennae.
 ```
+
+## Pets that come with the customers (12 Dec: the owner asked for pets running with the customers in the market)
+
+Not built yet: these are only the prompts; the feature (a pet walking beside its customer) comes after the models.
+These keep their collar (it shows the pet has an owner), so their negative prompt has no "collar"; the leash, if
+any, is drawn in the game, never in the model. Night pets walk with the spirit customers.
+
+Negative prompt for pets:
+
+```
+realistic, photorealistic, hair strands, fur cards, scary, angry, open mouth, teeth, tongue, running, jumping, clothes, leash, person, hands, multiple animals, ground plane, base, pedestal, grass, text, logo
+```
+
+### Day pets: dogs
+
+**Akita** `pet_akita` (853 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: an Akita puppy: fluffy cream-white and warm orange coat, a white mask on the face and a white chest, small thick triangle ears, a big fluffy tail curled over the back, a dark blue cloth collar.
+```
+
+**Black-and-tan mameshiba** `pet_mameshiba` (870 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a tiny black-and-tan shiba (mameshiba): black back and head, tan cheeks and legs, cream muzzle, chest and two cream eyebrow dots, small triangle ears, a curled tail with a cream underside, a green cloth collar.
+```
+
+**Kai ken** `pet_kai` (832 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a Kai ken puppy: dark brindle coat (black with soft warm brown stripes), a slightly paler muzzle, upright triangle ears, a tail curled up like a sickle, a red cloth collar.
+```
+
+**Japanese Chin** `pet_chin` (891 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a Japanese Chin: a small round fluffy dog, white with black ear and eye patches, a white blaze between the eyes, a very short flat muzzle, big round eyes, long soft feathered ears, a plumed tail over the back, a pink ribbon collar.
+```
+
+**Japanese Spitz** `pet_spitz` (883 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a Japanese Spitz: a round snow-white fluffy dog like a little cloud, a thick ruff round the neck, small pointed ears, a black nose, a big plumed tail over the back, a sky-blue collar. Fur as soft rounded puffs, not strands.
+```
+
+**Corgi** `pet_corgi` (838 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a corgi: warm orange and white, a white muzzle, chest and paws, big upright ears, very short legs, a long low round body, a round fluffy bottom with a tiny tail, a yellow collar.
+```
+
+**Dachshund** `pet_dachshund` (809 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a dachshund: shiny chocolate-brown, a long low sausage body, very short legs, long floppy ears, a long thin tail, a red collar with a small gold tag.
+```
+
+**Toy poodle** `pet_poodle` (846 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: an apricot toy poodle: soft curly apricot fur shaped in round puffs on the head, ears, legs and tail tip, a short muzzle, a lilac ribbon collar. Curls as soft rounded puffs, not strands.
+```
+
+**Mixed puppy** `pet_mutt` (845 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a scruffy friendly mixed-breed puppy: cream with a brown patch over one eye and a brown patch on the back, one ear up and one ear flopped, a wagging upturned tail, a frayed rope collar.
+```
+
+### Day pets: cats
+
+**Japanese Bobtail** `pet_bobtail` (844 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a Japanese Bobtail cat (maneki-neko colours): white with a few soft orange and black patches, pointed ears pink inside, a short round pom-pom tail, a red collar with a small gold bell.
+```
+
+**Black cat** `pet_black_cat` (837 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a black cat: soft glossy black fur, big round golden-amber eyes with a white sparkle, pointed ears dark pink inside, a long tail curving up, a red collar with a small gold bell.
+```
+
+**Brown tabby** `pet_tabby` (829 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a brown tabby cat: warm grey-brown with soft darker stripes, an M mark on the forehead, a cream muzzle and chest, pointed ears, a striped tail curving up, a teal collar.
+```
+
+**Ginger cat** `pet_ginger` (848 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a chubby ginger cat: soft orange with gentle paler stripes, a cream muzzle, chest and paws, pointed ears pink inside, a thick striped tail curving up, a blue collar with a small gold bell.
+```
+
+**White cat** `pet_white_cat` (817 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a fluffy white cat: snow-white fur, one blue eye and one gold eye, pointed ears pink inside, a pink nose, a fluffy tail curving up, a lavender ribbon collar.
+```
+
+### Day pets: others
+
+**Lop rabbit** `pet_rabbit_lop` (866 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a lop-eared rabbit: soft cream and caramel patches, long floppy ears hanging down beside the face, a pink nose, big hind feet, a round white pom tail, a small pink harness. On all four feet, hind legs bent.
+```
+
+**Mini pig** `pet_piglet` (812 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a pet mini pig: soft pink with a few grey spots, a round pig snout with two nostrils, small floppy ears, tiny hooves, a curly tail, a blue cloth collar.
+```
+
+**Tanuki pup** `pet_tanuki_pup` (838 chars)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Standing on all four legs, neutral pose, legs straight and a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: a tame tanuki pup: round fluffy grey-brown, a dark brown mask round the eyes, a pale muzzle, small round ears, dark brown legs, a bushy tail, a small straw-coloured cloth collar.
+```
+
+### Night pets: for the spirit customers
+
+**Fox spirit** `pet_kitsune_spirit` (854 chars)
+
+```
+3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a little white fox spirit (kitsune): snow-white fur, soft red markings round the eyes and on the ear tips like festival make-up, three fluffy tails with pale gold tips, a red shrine-rope collar with a white paper streamer.
+```
+
+**Two-tailed cat** `pet_bakeneko` (826 chars)
+
+```
+3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a little two-tailed cat spirit (nekomata): soft lilac-grey fur, glowing pale gold eyes, pointed ears, two long tails curling up in different directions, a purple collar with a small silver bell.
+```
+
+**Komainu pup** `pet_komainu` (821 chars)
+
+```
+3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a komainu guardian lion-dog pup: soft jade-green body with curly cream mane and tail as big round swirls, a round face, small ears, a little horn bump, a red cord collar with a gold tassel.
+```
+
+**Lantern tanuki** `pet_tanuki_lantern` (814 chars)
+
+```
+3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a tanuki spirit: round fluffy grey-brown with a dark mask, a straw hat tilted on its head, a big round belly, a bushy tail, a little paper lantern hanging from a cord round its neck.
+```
+
+**Wisp puppy** `pet_hitodama_pup` (836 chars)
+
+```
+3D game asset: a cute chibi spirit animal (yokai) for a cozy Japanese night market game, soft stylized 3D like a premium vinyl toy, gentle and friendly, never scary. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft blush, small gentle smile, soft velvety fur painted in the texture, clean soft-edged colour areas. Standing on all four legs, neutral pose, legs a little apart, mouth closed, looking forward, tail clear of the body. Single animal, centred, three-quarter front view, plain background, no ground, no base. Spirit: a ghost puppy (inugami): soft pale blue-white body, slightly see-through look painted, round floppy ears, a wispy flame-shaped tail, two small pale blue flame wisps floating beside it, a dark blue collar.
+```
