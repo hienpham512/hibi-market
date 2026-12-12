@@ -25,6 +25,7 @@ No character customization and no walking avatar.
 | **Game flow (current): orders, day-end report, waters, boats, decorations → customers, town building** | `docs/game-flow-v5.md` (the market never closes; older v1–v4 flows in git history) |
 | Generating NPCs with Tripo (settings, first test, cleanup) | `docs/npc-prompts.md` |
 | Generating buildings, props, nature, decorations with Tripo | `docs/object-prompts.md` |
+| Generating animals and bugs with Tripo (the cow/hen/shiba style) | `docs/animal-prompts.md` |
 | Lighting, time of day, weather | `docs/lighting.md` |
 | Animation | `docs/animation.md` |
 | Particles and effects | `docs/vfx.md` |
