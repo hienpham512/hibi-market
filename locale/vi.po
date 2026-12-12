@@ -2076,6 +2076,9 @@ msgstr "Nhặt được gì ở chợ? Hãy mang đến đây. Đồ thất lạ
 msgid "Found: %s!"
 msgstr "Tìm thấy: %s!"
 
+msgid "Four order takers at most."
+msgstr "Tối đa bốn người nhận đơn."
+
 msgid "Fox shrine"
 msgstr "Đền cáo"
 

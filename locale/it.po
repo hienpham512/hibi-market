@@ -2076,6 +2076,9 @@ msgstr "Hai trovato qualcosa al mercato? Portalo qui. Le cose spuntano per le st
 msgid "Found: %s!"
 msgstr "Trovato: %s!"
 
+msgid "Four order takers at most."
+msgstr "Al massimo quattro addetti agli ordini."
+
 msgid "Fox shrine"
 msgstr "Santuario della volpe"
 

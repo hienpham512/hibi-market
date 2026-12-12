@@ -2076,6 +2076,9 @@ msgstr "在市集捡到东西了吗？请送到这里。失物常出现在街上
 msgid "Found: %s!"
 msgstr "找到了：%s！"
 
+msgid "Four order takers at most."
+msgstr "接单员最多4人。"
+
 msgid "Fox shrine"
 msgstr "狐狸神社"
 

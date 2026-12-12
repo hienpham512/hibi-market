@@ -2076,6 +2076,9 @@ msgstr "Etwas auf dem Markt gefunden? Bring es her. Fundsachen liegen auf den St
 msgid "Found: %s!"
 msgstr "Gefunden: %s!"
 
+msgid "Four order takers at most."
+msgstr "Höchstens vier Bestellannehmer."
+
 msgid "Fox shrine"
 msgstr "Fuchsschrein"
 

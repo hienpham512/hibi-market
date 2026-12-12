@@ -2076,6 +2076,9 @@ msgstr "시장에서 뭔가 주웠나요? 여기로 가져오세요. 분실물�
 msgid "Found: %s!"
 msgstr "%s 발견!"
 
+msgid "Four order takers at most."
+msgstr "주문 담당은 최대 4명입니다."
+
 msgid "Fox shrine"
 msgstr "여우 신사"
 

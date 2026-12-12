@@ -1647,6 +1647,8 @@ func _reason(error: StringName) -> String:
 			return tr("The homes are full: build another home.")
 		&"water_closed":
 			return tr("Open this water first (Tama's farm store, Waters).")
+		&"too_many_takers":
+			return tr("Four order takers at most.")
 		&"store_full_of_staff":
 			return tr("That store has all the sellers it can hold: upgrade it for more.")
 		&"storehouse_full":
@@ -5494,7 +5496,7 @@ func _tool_tools(w: CatalogWindow) -> void:
 			sub += "  ·  " + tr("%d uses left") % left
 		w.card(f.icon, tr(f.display_name), sub, not locked and game.coins >= f.price, func() -> void:
 			BuyPopup.ask(hud, {"icon": item.icon, "title": tr(item.display_name), "owned": int(game.farm_items.get(String(item.id), 0)),
-				"price": item.price, "coins": game.coins, "most": 20, "unit": Money.t(tr("%d銭 each · %d uses")) % [item.price, item.uses],
+				"price": item.price, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 each · %d uses")) % [item.price, item.uses],
 				"note": tr(item.description)}, func(n: int) -> void: _buy_item(item, n)))
 	w.note(tr("Each tool wears out after its uses; the next one of your stack takes over."))
 
@@ -5595,7 +5597,7 @@ func _store_seeds(w: CatalogWindow) -> void:
 			(tr("Level %d") % item.unlock_level) if locked else Money.t(tr("%d packets · %d銭")) % [SEED_PACK, item.seed_cost * SEED_PACK],
 			not locked and game.coins >= item.seed_cost * SEED_PACK, func() -> void:  # (D188: Hibi Town's buy window: how many, then Buy)
 				BuyPopup.ask(hud, {"icon": String(crop.id), "title": tr(crop.display_name), "owned": int(game.seeds.get(String(crop.id), 0)),
-					"price": crop.seed_cost * SEED_PACK, "coins": game.coins, "most": 20,
+					"price": crop.seed_cost * SEED_PACK, "coins": game.coins, "most": 99,
 					"unit": Money.t(tr("A packet of %d seeds · %d銭")) % [SEED_PACK, crop.seed_cost * SEED_PACK],
 					"note": tr("Grows in %s; each plot gives %d to sell or cook.") % [_time_words(crop.grow_seconds), crop.harvest]},
 					func(n: int) -> void: _buy_seeds(crop, n)))
@@ -5649,7 +5651,7 @@ func _store_items(w: CatalogWindow) -> void:
 		w.card(f.icon, "%s  ×%d" % [tr(f.display_name), have], (tr("Level %d") % f.unlock_level) if locked else Money.t("%d銭") % f.price,
 			not locked and game.coins >= f.price, func() -> void:  # (D188: how many, then Buy)
 				BuyPopup.ask(hud, {"icon": item.icon, "title": tr(item.display_name), "owned": int(game.farm_items.get(String(item.id), 0)),
-					"price": item.price, "coins": game.coins, "most": 30, "unit": Money.t(tr("%d銭 each")) % item.price,
+					"price": item.price, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 each")) % item.price,
 					"note": tr("Takes away half of a growing crop's time left.") if item.effect != FarmItemData.Effect.TRAP else tr("Set it at a fishing spot; after a while it holds 3 of that water's catch.")},
 					func(n: int) -> void: _buy_item(item, n)))
 	w.note(tr("Fertilizer: hold it and move over growing crops; each use takes away half of the time left."))
@@ -6199,7 +6201,7 @@ func _store_trees(w: CatalogWindow) -> void:
 		w.card(String(t.fruit), "%s  ×%d" % [tr(t.display_name), have], (tr("Level %d") % t.unlock_level) if locked else Money.t("%d銭") % t.sapling_cost,
 			not locked and game.coins >= t.sapling_cost, func() -> void:  # (D188: how many, then Buy)
 				BuyPopup.ask(hud, {"icon": String(tree.fruit), "title": tr(tree.display_name), "owned": int(game.saplings.get(String(tree.id), 0)),
-					"price": tree.sapling_cost, "coins": game.coins, "most": 10, "unit": Money.t(tr("%d銭 a sapling")) % tree.sapling_cost,
+					"price": tree.sapling_cost, "coins": game.coins, "most": 99, "unit": Money.t(tr("%d銭 a sapling")) % tree.sapling_cost,
 					"note": tr("Plant it on any open grass: first fruit in %s, then %d fruit again every %s.") % [_time_words(tree.first_seconds), tree.fruit_count, _time_words(tree.regrow_seconds)]},
 					func(n: int) -> void: _buy_saplings(tree, n)))
 	w.note(tr("Saplings wait in your storehouse: plant them with Build (Place…). Each grows, then bears fruit again and again."))
@@ -6429,10 +6431,21 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var fa: Dictionary = game.fields.get(field_key(a), {})
 				var fb: Dictionary = game.fields.get(field_key(b), {})
 				return want.has(String(fa.get("crop", ""))) and not want.has(String(fb.get("crop", ""))))
+			# D450 (the owner 13 Dec: "the crop keeper leaves 2 × the taken orders for the order keeper"): with an order
+			# keeper hired, that many bare plots are left for the orders' crops
+			var keep_bare: int = 2 * game.taken.size() if MarketRules.role_count(game, "orders") + MarketRules.role_count(game, "errands") > 0 else 0
+			var bare: int = 0
+			for i: int in plots:
+				var bk: PlacePiece.Kind = farm.layout.pieces[i].kind
+				if (bk == PlacePiece.Kind.FIELD or bk == PlacePiece.Kind.PADDY) and MarketRules.growth(game, field_key(i)) < 0.0 \
+						and not (bk == PlacePiece.Kind.FIELD and (game.is_untilled(field_key(i)) or not MarketRules.plot_open(game, field_ordinal(farm, i)))):
+					bare += 1
 			for i: int in plots:
 				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
 				if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
 					continue
+				if MarketRules.growth(game, field_key(i)) < 0.0 and bare <= keep_bare and not game.is_untilled(field_key(i)):
+					continue  # (D450: left for the order keeper)
 				if k == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(farm, i)) \
 						and MarketRules.growth(game, field_key(i)) < 1.0:
 					continue  # (D429, the owner 12 Dec: "helpers work the plots not unlocked yet": a locked plot is left alone)

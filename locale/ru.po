@@ -2076,6 +2076,9 @@ msgstr "Нашли что-то на рынке? Принесите сюда. В�
 msgid "Found: %s!"
 msgstr "Найдено: %s!"
 
+msgid "Four order takers at most."
+msgstr "Не больше четырёх приёмщиков заказов."
+
 msgid "Fox shrine"
 msgstr "Лисье святилище"
 

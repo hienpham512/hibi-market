@@ -6002,3 +6002,17 @@ materials so the player has to go far, not let the game play itself; upgrade pri
 - The land office's plots ×5 (east town 1,500 … east meadows 14,000; renting follows).
 - Each upgrade shows its materials, have / need, red while short, clickable for where they come from.
 409 pass (+ the known placeholder budget).
+
+## D448 — More than 10 at once in Tama's and Iwao's stores (13 Dec 2026)
+The owner: "can't buy more than 10 items in Tama's store; check Iwao's store too". The rules refused over 50 seeds
+(10 packets of 5) and 50 tools; now BUY_MOST 999. The buy windows go to 99 (seed packets, tools, feed, saplings; were
+10-30).
+
+## D449 — Four order takers, four orders held by them (13 Dec 2026)
+The owner: "hire 4 order takers at most, and 4 taken orders at a time". Hiring Chōchin or giving a seller the job past
+four is refused ("Four order takers at most."); a taker takes no order while four taken by takers are open.
+
+## D450 — The crop keeper leaves plots for the order keeper (13 Dec 2026)
+The owner: "the crop keeper leaves 2 × the taken orders for the order keeper". With an order keeper hired, the crop
+keeper sows no more once the bare plots are down to 2 per taken order: those are for the orders' crops.
+Test test_limits_d448.gd; 410 pass (+ the known placeholder budget).

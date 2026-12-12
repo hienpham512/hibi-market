@@ -2076,6 +2076,9 @@ msgstr "市場で何か拾いましたか？ここへ届けてください。落
 msgid "Found: %s!"
 msgstr "%sを見つけた！"
 
+msgid "Four order takers at most."
+msgstr "注文取りは4人までです。"
+
 msgid "Fox shrine"
 msgstr "狐の社"
 

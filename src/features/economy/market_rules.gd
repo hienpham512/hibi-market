@@ -2343,6 +2343,18 @@ func _change_order(r: BackendRequest) -> BackendResult:
 	return out
 
 
+## D449 (the owner 13 Dec: "hire 4 order takers at most, and 4 taken orders at a time"): both limits.
+const TAKERS_MOST: int = 4
+
+
+## D449: the taken orders an order taker took, still open.
+static func taker_orders(state: GameState) -> int:
+	var n: int = 0
+	for o: Variant in state.taken:
+		n += 0 if String((o as Dictionary).get("taken_by", "")).is_empty() else 1
+	return n
+
+
 func _take_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.offers.has(who):
@@ -2355,6 +2367,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 			return _no(&"not_wanted")
 		if player_orders() >= game.order_slots:
 			return _no(&"no_order_slot")
+		if taker_orders(game) >= TAKERS_MOST:
+			return _no(&"takers_full")  # (D449: four orders taken by the takers at a time)
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)
 		if not game.staff.has(by) or not String(game.staff[by].job).begins_with("store:"):
@@ -2617,10 +2631,14 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 
 # --- the farm store (game-flow.md v3 section 7) -----------------------------------------------------------------------
 
+## D448 (the owner 13 Dec: "can't buy more than 10 in Tama's store; check Iwao's too"): the most of a thing bought at
+## once (seeds counted one by one: 99 packets of 5).
+const BUY_MOST: int = 999
+
 func _buy_seeds(r: BackendRequest) -> BackendResult:
 	var crop: ItemData = game.items.get(StringName(r.payload.get("crop", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
-	if crop == null or crop.kind != ItemData.Kind.CROP or n <= 0 or n > 50:
+	if crop == null or crop.kind != ItemData.Kind.CROP or n <= 0 or n > BUY_MOST:  # (D448: was 50 seeds: 10 packets)
 		return _no(&"bad_request")
 	if crop.unlock_level > game.level:
 		return _no(&"locked")
@@ -2673,7 +2691,7 @@ static func tool_uses(state: GameState, tool: String) -> int:
 func _buy_farm_item(r: BackendRequest) -> BackendResult:
 	var item: FarmItemData = game.farm_item_types.get(StringName(r.payload.get("item", ""))) as FarmItemData
 	var n: int = int(r.payload.get("count", 1))
-	if item == null or n <= 0 or n > 50:
+	if item == null or n <= 0 or n > BUY_MOST:  # (D448)
 		return _no(&"bad_request")
 	if item.unlock_level > game.level:
 		return _no(&"locked")
@@ -3171,6 +3189,8 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 	var who: String = game.next_staff_key(base)  # (D406: another of the same type: "<id>#2"...)
 	if d.unlock_level > game.level:
 		return _no(&"locked")
+	if d.fixed_job == "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
+		return _no(&"too_many_takers")  # (D449)
 	if game.coins < d.hire_cost:
 		return _no(&"not_enough_coins")
 	game.coins -= d.hire_cost
@@ -3189,7 +3209,8 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 	if d == null or not game.staff.has(who) or not d.fixed_job.is_empty():
 		return _no(&"bad_request")
 	if d.role == StaffData.Role.SELLER and job == "take_orders":
-		pass  # (D421: a seller taking the customers' orders round the market)
+		if String(game.staff[who].job) != "take_orders" and role_count(game, "take_orders") >= TAKERS_MOST:
+			return _no(&"too_many_takers")  # (D449: four order takers at most)
 	elif d.role == StaffData.Role.SELLER:
 		var store := job.trim_prefix("store:")
 		var t: TownBuildingData = game.lot_type(StringName(store))
