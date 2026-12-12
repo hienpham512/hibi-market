@@ -214,6 +214,11 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		holder.add_child(pic)
+	# (the owner, 12 Dec: "duplicated text in the stall's sell section": a caller gave the item's name as the amount,
+	# "Green tea ×2", drawn on the picture and again under it: the name is written once, under it; the rest stays)
+	var own_name: String = name_of(id)
+	if not own_name.is_empty() and text.begins_with(own_name):
+		text = text.substr(own_name.length()).strip_edges()
 	if not text.is_empty():  # (the amount on the picture's corner)
 		var badge := badge_label(text, colour)
 		badge.name = "Amount"

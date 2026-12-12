@@ -5317,3 +5317,13 @@ The owner: "Remove the map; clicking the Map button shows the list of places the
   own live map (D375) stays.
 - Test: test_world_map_mountain checks the places, which are open when, and each card's line. Shots l3_world_map
   (level 6) and l3_map_locked (level 1: the mountain at its level). Tests 371 pass (+ the known placeholder budget).
+
+## D385 — An item's name once on its tile; no hover glow on farm decorations (12 Dec 2026)
+- The owner: "Duplicated text in the stall modal's sell section" (each good showed "Green tea" on its picture and
+  again under it). Some lists (the stall's sales: "Green tea ×2") gave the item's name as the tile's amount;
+  `Icons.item_tile` drew it as the corner badge and again as the name under the picture. Now, when the amount starts
+  with the item's own name, only the rest ("×2") goes on the badge (nothing when nothing is left); the name is
+  written once, under the picture. For every list that draws items.
+- The owner: "Remove the highlight when hovering on decorations on the farm, as clicking no longer shows details":
+  a farm decoration is no longer a hover target (polish-04 #37 had taken away its click). The farmhouse, the order
+  board, fields, trees and buildings still glow.

@@ -1026,8 +1026,7 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			return p.piece_nodes[int(hit.index)]  # (polish-04 #30: every tree, stone and plant of the woods)
 		if held.is_empty() and piece.model != null and HOVER_MODELS.any(func(m: String) -> bool: return piece.model.resource_path.ends_with(m)):
 			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens; polish-01 item 4: the order board too)
-		if held.is_empty() and p is FarmBase and _decor_id(piece) != "":
-			return p.piece_nodes[int(hit.index)]  # (polish-01 items 4–5: a decoration opens its details)
+		# (the owner, 12 Dec: a farm decoration no longer glows on hover: a click on it opens nothing since polish-04 #37)
 		if held.is_empty() and (piece.has_meta(&"land_office") or piece.has_meta(&"service")):
 			return p.piece_nodes[int(hit.index)]  # (the land office, the guard post, the pharmacy)
 		return null
