@@ -297,7 +297,12 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 				_faces.append(mesh_instance)
 				break
 	_dress(form.model)
-	TextureBudget.fit_node(form.model)  # (D215: its pictures at the graphics level's size)
+	TextureBudget.fit_node(form.model)
+	if AnimalMotion.has_parts(form.model):  # (polish-04 #22: a realistic animal: its legs, head and tail move)
+		var motion := AnimalMotion.new()
+		motion.name = "AnimalMotion"
+		motion.setup(form.model, self)
+		add_child(motion)  # (D215: its pictures at the graphics level's size)
 	form.player = form.model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if form.player != null:
 		for animation_name: StringName in form.player.get_animation_list():

@@ -2154,6 +2154,9 @@ msgstr "염소젖 비누"
 msgid "Goat shed"
 msgstr "염소 우리"
 
+msgid "Goats"
+msgstr "염소"
+
 msgid "Goats give milk after their feed."
 msgstr "염소는 먹이를 먹으면 젖을 줘요."
 
@@ -4116,6 +4119,9 @@ msgstr "토끼 사료"
 msgid "Rabbit hutch"
 msgstr "토끼장"
 
+msgid "Rabbits"
+msgstr "토끼"
+
 msgid "Railings"
 msgstr "난간"
 
@@ -4172,6 +4178,9 @@ msgstr "레시피 도감"
 
 msgid "Red banner"
 msgstr "붉은 깃발"
+
+msgid "Red fox"
+msgstr "여우"
 
 msgid "Red-felt bench"
 msgstr "붉은 천 벤치"
@@ -4527,6 +4536,9 @@ msgstr "그 아이가 찾아온대요. 제일 먼저 당신 시장에 데려올�
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "그녀는 호수가 켜졌던 모든 등불을 기억한다고 말하곤 했죠."
 
+msgid "Sheep"
+msgstr "양"
+
 msgid "Sheep feed"
 msgstr "양 사료"
 
@@ -4599,6 +4611,9 @@ msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 �
 msgid "Sickle"
 msgstr "낫"
 
+msgid "Sika deer"
+msgstr "꽃사슴"
+
 msgid "Silk cloth"
 msgstr "비단"
 
@@ -4640,6 +4655,12 @@ msgstr "눈"
 
 msgid "Snow lantern"
 msgstr "눈 구경 석등"
+
+msgid "Snow monkey"
+msgstr "일본원숭이"
+
+msgid "Snowshoe hare"
+msgstr "눈토끼"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "왔구나. 할머니의 농장이 너를 기다리고 있었단다."
@@ -4751,6 +4772,9 @@ msgstr "오늘 밤 응대한 요괴"
 
 msgid "Spring"
 msgstr "봄"
+
+msgid "Squirrel"
+msgstr "다람쥐"
 
 msgid "Staff"
 msgstr "직원"
@@ -4961,6 +4985,9 @@ msgstr "다마고야키"
 
 msgid "Tansu chest"
 msgstr "장롱"
+
+msgid "Tanuki"
+msgstr "너구리"
 
 msgid "Tap Build (G) on the dock."
 msgstr "아래 바의 '건설 (G)'를 탭해요."
@@ -5750,6 +5777,9 @@ msgstr "산토끼"
 
 msgid "Wild mulberries"
 msgstr "야생 오디"
+
+msgid "Wild piglet"
+msgstr "새끼 멧돼지"
 
 msgid "Willow"
 msgstr "버드나무"

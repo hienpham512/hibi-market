@@ -24,7 +24,8 @@ func _initialize() -> void:
 		"b3_farm_hold", "b3_pill", "b3_place", "b3_shop", "b3_confirm", "b3_market_hold", "b3_house", "f3_factories", "f3_pens", "f3_plants", "g3_skills", "g3_stats", "i3_house", "i3_house_dark", "i3_house_new", "j3_gate", "j3_gate_far", "j3_land_office", "j3_office_building", "j3_market_far", "j3_market_west", "j3_market_north", "k3_book_animals", "k3_book_decor", "k3_book_rare", "l3_world_map", "l3_map_card", "l3_map_locked", "l3_mountain", "l3_mountain_close",
 		"a4_menu", "a4_level", "a4_hint", "a4_hint_farm", "a4_make",
 		"f4_ship", "f4_temple", "f4_market_far", "f4_guard", "f4_unowned", "f4_forest_store", "g4_house_room", "g4_house_build",
-		"h4_font_maru", "h4_font_kiwi", "h4_font_zen", "h4_lang_ja", "h4_lang_zh_CN", "h4_lang_ko", "h4_lang_ru", "h4_lang_vi", "h4_lang_de"]
+		"h4_font_maru", "h4_font_kiwi", "h4_font_zen", "h4_lang_ja", "h4_lang_zh_CN", "h4_lang_ko", "h4_lang_ru", "h4_lang_vi", "h4_lang_de",
+		"i4_pens", "i4_cows", "i4_wild", "i4_bug", "i4_gallery", "i4_gallery_wild"]
 	if not only.is_empty():
 		shots = shots.filter(func(s): return only.has(s))
 	# (polish-03: the test copy shares the game's user folder: its own saves, a new game each run, never the player's)
@@ -57,7 +58,7 @@ func _process(_delta: float) -> bool:
 		print("SHOTS done")
 		return true
 	_setup(shots[idx])
-	wait = 300 if shots[idx].begins_with("f3_") or shots[idx].begins_with("i3_") or shots[idx].begins_with("j3_") or shots[idx].begins_with("k3_") or shots[idx].begins_with("l3_") or shots[idx].begins_with("a4_") or shots[idx].begins_with("f4_") or shots[idx].begins_with("g4_") or shots[idx].begins_with("h4_") else 240 if shots[idx].begins_with("b3_") else 420 if shots[idx] in ["forest_finds", "river", "river_b", "boats", "fishermen"] else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
+	wait = 300 if shots[idx].begins_with("f3_") or shots[idx].begins_with("i3_") or shots[idx].begins_with("j3_") or shots[idx].begins_with("k3_") or shots[idx].begins_with("l3_") or shots[idx].begins_with("a4_") or shots[idx].begins_with("f4_") or shots[idx].begins_with("g4_") or shots[idx].begins_with("h4_") or shots[idx].begins_with("i4_") else 240 if shots[idx].begins_with("b3_") else 420 if shots[idx] in ["forest_finds", "river", "river_b", "boats", "fishermen"] else 600 if shots[idx] == "helper_work" else 700 if shots[idx] == "helper_card" else 300 if shots[idx] == "markers" else 560 if shots[idx] == "sale_bar" else (900 if shots[idx] == "plate" else (240 if shots[idx] == "tree_hover" else 90))
 	return false
 
 

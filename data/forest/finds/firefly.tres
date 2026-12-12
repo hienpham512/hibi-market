@@ -13,3 +13,4 @@ amount = Vector2i(1, 1)
 tier = 3
 respawn_seconds = 3600
 weight = 7.0
+model = "res://assets/models/animals/bug_firefly_a.glb"

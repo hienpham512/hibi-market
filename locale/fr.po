@@ -2154,6 +2154,9 @@ msgstr "Savon au lait de chèvre"
 msgid "Goat shed"
 msgstr "Chèvrerie"
 
+msgid "Goats"
+msgstr "Chèvres"
+
 msgid "Goats give milk after their feed."
 msgstr "Les chèvres donnent du lait après leur ration."
 
@@ -4116,6 +4119,9 @@ msgstr "Nourriture pour lapins"
 msgid "Rabbit hutch"
 msgstr "Clapier"
 
+msgid "Rabbits"
+msgstr "Lapins"
+
 msgid "Railings"
 msgstr "Rambardes"
 
@@ -4172,6 +4178,9 @@ msgstr "Livre des recettes"
 
 msgid "Red banner"
 msgstr "Bannière rouge"
+
+msgid "Red fox"
+msgstr "Renard roux"
 
 msgid "Red-felt bench"
 msgstr "Banc au feutre rouge"
@@ -4527,6 +4536,9 @@ msgstr "Elle vient me rendre visite. Je l'amènerai à votre marché avant tout.
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Elle disait que le lac se souvient de chaque lanterne jamais allumée."
 
+msgid "Sheep"
+msgstr "Moutons"
+
 msgid "Sheep feed"
 msgstr "Nourriture pour moutons"
 
@@ -4599,6 +4611,9 @@ msgstr "Shun, le jeune moine, mange son tofu très lentement. Il dit que chaque 
 msgid "Sickle"
 msgstr "Faucille"
 
+msgid "Sika deer"
+msgstr "Cerf sika"
+
 msgid "Silk cloth"
 msgstr "Étoffe de soie"
 
@@ -4640,6 +4655,12 @@ msgstr "Neige"
 
 msgid "Snow lantern"
 msgstr "Lanterne de neige"
+
+msgid "Snow monkey"
+msgstr "Macaque japonais"
+
+msgid "Snowshoe hare"
+msgstr "Lièvre variable"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Vous voilà. La ferme de votre grand-mère vous attendait."
@@ -4751,6 +4772,9 @@ msgstr "Esprits servis cette nuit"
 
 msgid "Spring"
 msgstr "Printemps"
+
+msgid "Squirrel"
+msgstr "Écureuil"
 
 msgid "Staff"
 msgstr "Personnel"
@@ -4961,6 +4985,9 @@ msgstr "Tamagoyaki"
 
 msgid "Tansu chest"
 msgstr "Coffre tansu"
+
+msgid "Tanuki"
+msgstr "Tanuki"
 
 msgid "Tap Build (G) on the dock."
 msgstr "Touchez Construire (G) sur la barre."
@@ -5750,6 +5777,9 @@ msgstr "Lièvre sauvage"
 
 msgid "Wild mulberries"
 msgstr "Mûres sauvages"
+
+msgid "Wild piglet"
+msgstr "Marcassin"
 
 msgid "Willow"
 msgstr "Saule"

@@ -2154,6 +2154,9 @@ msgstr "Мыло на козьем молоке"
 msgid "Goat shed"
 msgstr "Козлятник"
 
+msgid "Goats"
+msgstr "Козы"
+
 msgid "Goats give milk after their feed."
 msgstr "Козы дают молоко после корма."
 
@@ -4116,6 +4119,9 @@ msgstr "Корм для кроликов"
 msgid "Rabbit hutch"
 msgstr "Крольчатник"
 
+msgid "Rabbits"
+msgstr "Кролики"
+
 msgid "Railings"
 msgstr "Перила"
 
@@ -4172,6 +4178,9 @@ msgstr "Книга рецептов"
 
 msgid "Red banner"
 msgstr "Красное знамя"
+
+msgid "Red fox"
+msgstr "Рыжая лиса"
 
 msgid "Red-felt bench"
 msgstr "Скамья с красным сукном"
@@ -4527,6 +4536,9 @@ msgstr "Она приедет в гости. Первым делом приве�
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Она говорила, что озеро помнит каждый зажжённый фонарь."
 
+msgid "Sheep"
+msgstr "Овцы"
+
 msgid "Sheep feed"
 msgstr "Корм для овец"
 
@@ -4599,6 +4611,9 @@ msgstr "Сюн, молодой монах, ест тофу очень медле
 msgid "Sickle"
 msgstr "Серп"
 
+msgid "Sika deer"
+msgstr "Пятнистый олень"
+
 msgid "Silk cloth"
 msgstr "Шёлковая ткань"
 
@@ -4640,6 +4655,12 @@ msgstr "Снег"
 
 msgid "Snow lantern"
 msgstr "Снежный фонарь"
+
+msgid "Snow monkey"
+msgstr "Японский макак"
+
+msgid "Snowshoe hare"
+msgstr "Заяц-беляк"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Вот и вы. Бабушкина ферма ждала вас."
@@ -4751,6 +4772,9 @@ msgstr "Духов обслужено ночью"
 
 msgid "Spring"
 msgstr "Весна"
+
+msgid "Squirrel"
+msgstr "Белка"
 
 msgid "Staff"
 msgstr "Работники"
@@ -4961,6 +4985,9 @@ msgstr "Тамагояки"
 
 msgid "Tansu chest"
 msgstr "Комод тансу"
+
+msgid "Tanuki"
+msgstr "Тануки"
 
 msgid "Tap Build (G) on the dock."
 msgstr "Нажмите «Строить (G)» на панели."
@@ -5750,6 +5777,9 @@ msgstr "Дикий заяц"
 
 msgid "Wild mulberries"
 msgstr "Дикая шелковица"
+
+msgid "Wild piglet"
+msgstr "Поросёнок кабана"
 
 msgid "Willow"
 msgstr "Ива"

@@ -5650,6 +5650,10 @@ func _show_orchard(p: PlaceBase) -> void:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
 			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
 				node.visible = grown
+				if grown:  # (polish-04 #22: the animal that is there now, alive: its own model and motion)
+					_live_at(p, node, MarketRules.forest_find(game, key), piece, 2.5 if group == "animal" else 3.0)
+			if group == "critter":  # (polish-04 #22: the bug on its tree, fluttering, while it is there)
+				_bug_at(node, MarketRules.forest_find(game, key) if grown else null)
 			var find: ForestFindData = MarketRules.forest_find(game, key) if grown and group == "critter" and p is ForestBase else null
 			_marker(node, String(find.item) if find != null else "", 3.6, "", false, true)
 			continue
@@ -5700,6 +5704,81 @@ func _show_orchard(p: PlaceBase) -> void:
 				var key: String = _free_key_of(String(child.name))
 				if not game.orchard.has(key):
 					child.queue_free()
+
+
+## Polish-04 #22: a wild animal's spot shows the find that is there now, alive (AnimalMotion: it wanders a little
+## round its spot, grazes, looks about, sleeps). The spot's own model is used when the find has none of its own.
+func _live_at(p: PlaceBase, node: Node3D, find: ForestFindData, piece: PlacePiece, roam: float) -> void:
+	var own: String = piece.model.resource_path if piece.model != null else ""
+	var want: String = find.model if find != null and not find.model.is_empty() else own
+	var live: Node3D = node.get_node_or_null("Live") as Node3D
+	if want == own:
+		if live != null:
+			live.queue_free()
+		_show_own(node, true)
+		if node.get_node_or_null("AnimalMotion") == null and AnimalMotion.has_parts(node):
+			_add_motion(p, node, node, roam)
+		return
+	if live != null and String(live.get_meta(&"model", "")) == want:
+		return
+	if live != null:
+		live.queue_free()
+	var scene := load(want) as PackedScene
+	if scene == null:
+		return
+	live = scene.instantiate() as Node3D
+	live.name = "Live"
+	live.set_meta(&"model", want)
+	node.add_child(live)
+	ToonMaterials.apply(live)
+	_show_own(node, false)
+	_add_motion(p, live, live, roam)
+
+
+func _show_own(node: Node3D, on: bool) -> void:
+	for c: Node in node.get_children():
+		if c is VisualInstance3D or (c is Node3D and String(c.name).begins_with("Anim")) or (c is Node3D and String(c.name) == "Body"):
+			(c as Node3D).visible = on
+
+
+func _add_motion(p: PlaceBase, model: Node3D, holder: Node, roam: float) -> void:
+	var motion := AnimalMotion.new()
+	motion.name = "AnimalMotion"
+	motion.setup(model)
+	motion.roam = roam
+	motion.walk_speed = 0.6
+	var terrain: WorldTerrain = p.terrain
+	motion.ground = func(x: float, z: float) -> float: return terrain.height(x, z) if terrain != null else 0.0
+	holder.add_child(motion)
+
+
+## Polish-04 #22: the insect on an old tree while it is there: its own model on the trunk, its wings fluttering.
+func _bug_at(node: Node3D, find: ForestFindData) -> void:
+	var bug: Node3D = node.get_node_or_null("Bug") as Node3D
+	var want: String = find.model if find != null else ""
+	if want.is_empty():
+		if bug != null:
+			bug.queue_free()
+		return
+	if bug != null and String(bug.get_meta(&"model", "")) == want:
+		return
+	if bug != null:
+		bug.queue_free()
+	var scene := load(want) as PackedScene
+	if scene == null:
+		return
+	bug = scene.instantiate() as Node3D
+	bug.name = "Bug"
+	bug.set_meta(&"model", want)
+	bug.scale = Vector3.ONE * 4.0  # (a little bigger than life: seen from the farm's camera)
+	bug.position = Vector3(0.3, 1.3, 0.3)
+	bug.rotation.y = randf() * TAU
+	node.add_child(bug)
+	ToonMaterials.apply(bug)
+	var motion := AnimalMotion.new()
+	motion.name = "AnimalMotion"
+	motion.setup(bug)
+	bug.add_child(motion)
 
 
 static func _free_key_of(node_name: String) -> String:
@@ -7487,6 +7566,57 @@ func overnight_shot(name: String) -> void:
 		"town":
 			places.switch_to(&"market")
 			open_town()
+		"i4_gallery", "i4_gallery_wild":  # (polish-04 #22: every animal side by side, alive)
+			places.switch_to(&"farm")
+			get_tree().create_timer(1.5).timeout.connect(func() -> void:
+				var fb: PlaceBase = places.places[&"farm"]
+				var ids: Array = ["a02_cow", "a07_goat", "a08_sheep", "a03_shiba", "a04_cat", "a01_chicken", "a05_duck", "a09_rabbit", "a06_heron"] \
+					if name == "i4_gallery" else ["deer_a", "fox_a", "tanuki_a", "macaque_a", "boar_piglet_a", "white_hare_a", "squirrel_a", "bug_swallowtail_a", "bug_beetle_a"]
+				var x: float = -6.0
+				for id: String in ids:
+					var path: String = ("res://assets/models/animals/%s.glb" % id)
+					var scene := load(path) as PackedScene
+					if scene == null:
+						continue
+					var n: Node3D = scene.instantiate()
+					fb.add_child(n)
+					ToonMaterials.apply(n)
+					n.position = Vector3(x, fb.terrain.height(x, 16.0) if fb.terrain != null else 0.0, 16.0)
+					if id.begins_with("bug_"):
+						n.scale = Vector3.ONE * 5.0
+						n.position.y += 0.4
+					n.rotation.y = 0.5
+					var motion := AnimalMotion.new()
+					motion.setup(n)
+					n.add_child(motion)
+					x += 1.6 if not id in ["a02_cow", "deer_a"] else 2.2
+				fb.camera.target_position = Vector3(0.0, 0, 16.0)
+				fb.camera.target_zoom = 0.12)
+		"i4_pens", "i4_cows", "i4_wild", "i4_bug":  # (polish-04 #22: live realistic animals and bugs)
+			if name in ["i4_pens", "i4_cows"]:
+				places.switch_to(&"farm")
+				game.level = 12
+				for id: String in ["chicken_coop", "cow_barn", "duck_house", "goat_shed", "sheep_fold", "rabbit_hutch"]:
+					game.farm_built[id] = true
+				get_tree().create_timer(1.5).timeout.connect(func() -> void:
+					var fb: FarmBase = places.places[&"farm"] as FarmBase
+					if fb.life != null:
+						fb.life.refresh_animals()
+					var at: Vector3 = (fb.building_nodes.get(&"cow_barn" if name == "i4_cows" else &"chicken_coop") as Node3D).global_position \
+						if fb.building_nodes.has(&"cow_barn" if name == "i4_cows" else &"chicken_coop") else Vector3(22, 0, -10)
+					fb.camera.target_position = at + Vector3(0, 0, 3.5)
+					fb.camera.target_zoom = 0.08)
+			else:
+				places.switch_to(&"forest")
+				get_tree().create_timer(2.0).timeout.connect(func() -> void:
+					var f: PlaceBase = places.places[&"forest"]
+					var want: String = "animal" if name == "i4_wild" else "critter"
+					for i: int in f.layout.pieces.size():
+						if f.layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.group_of(f.layout.pieces[i]) == want and f.piece_nodes[i] != null:
+							f.camera.target_position = f.piece_nodes[i].global_position
+							f.camera.target_zoom = 0.05
+							print("SHOT ", want, " at ", f.piece_nodes[i].global_position, " find ", MarketRules.forest_find(game, gather_key(i, f.place_id)).id)
+							break)
 		"h4_font_maru", "h4_font_kiwi", "h4_font_zen", "h4_lang_ja", "h4_lang_zh_CN", "h4_lang_ko", "h4_lang_ru", "h4_lang_vi", "h4_lang_de":
 			# (polish-04 #7: the three looks on the same screens; then the chosen one in the other scripts)
 			var lk: String = name.trim_prefix("h4_font_") if name.begins_with("h4_font_") else UiFonts.DEFAULT_LOOK

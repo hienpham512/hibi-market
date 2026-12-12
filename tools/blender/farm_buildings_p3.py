@@ -227,7 +227,13 @@ def ws_craft_table():
 
 # --- the pens: their homes and their animals ---------------------------------------------------------------------------
 
+## Polish-04 #22: the pens' animals are live now (tools/blender/animals_real.py, FarmLife): the models leave them out.
+LIVE_ANIMALS = True
+
+
 def _duck(name, loc, yaw):
+    if LIVE_ANIMALS:
+        return
     x, y, z = loc
     white = k.mat("DuckWhite", (0.97, 0.96, 0.94))
     k.blob(f"{name}Body", (0.32, 0.22, 0.2), (x, y, z + 0.14), white, rot=(0, 0, yaw), subdiv=2)
@@ -280,6 +286,8 @@ def pen_bee_hives():
 
 def _grazer(name, loc, yaw, coat, horns=False, fluffy=False):
     """A goat or a sheep: a body, a head on a neck, four legs, ears, a goat's beard and horns or a sheep's fleece."""
+    if LIVE_ANIMALS:
+        return
     x, y, z = loc
     body = k.mat(f"{name}Coat", coat)
     leg = k.mat("Leg", (0.30, 0.26, 0.22) if fluffy else coat)
@@ -349,7 +357,7 @@ def pen_rabbit_hutch():
             k.box("HutchSide", (0.06, 0.9, 0.7), (sx * 0.88, 0, 1.0), kt.wood, bevel=0.02, segments=1)
         wo.lattice(kt, "Mesh", -0.85, 0.85, 0.66, 1.34, -0.44, bar=0.02, gap=0.08)
         k.box("HutchRoof", (2.0, 1.1, 0.08), (0, 0.0, 1.42), kt.dark, bevel=0.02, segments=1, rot=(0.12, 0, 0))
-        for i, (x, y, yaw) in enumerate(((-0.6, -1.0, 0.4), (0.2, -1.2, 2.0), (0.8, -0.8, 3.4))):  # (angora rabbits in the run)
+        for i, (x, y, yaw) in enumerate(() if LIVE_ANIMALS else ((-0.6, -1.0, 0.4), (0.2, -1.2, 2.0), (0.8, -0.8, 3.4))):  # (angora rabbits)
             white = k.mat(f"Angora{i}", (0.98, 0.97, 0.96) if i != 1 else (0.86, 0.80, 0.74))
             k.blob(f"Bunny{i}", (0.26, 0.2, 0.2), (x, y, 0.12), white, rot=(0, 0, yaw), subdiv=2)
             hx, hy = x + math.cos(yaw) * 0.12, y + math.sin(yaw) * 0.12

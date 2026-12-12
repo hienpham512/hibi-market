@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CastCharacterData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/world/characters/cast_character_data.gd" id="1_data"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/a06_heron/char_animal_a06_heron.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/models/animals/a06_heron.glb" id="2_model"]
 
 [resource]
 script = ExtResource("1_data")

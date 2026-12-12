@@ -175,7 +175,10 @@ func _wet_link(a: int, b: int) -> bool:
 
 ## The animals in their pens (once the coop or the barn is built): chickens peck about, cows graze.
 const PENS: Dictionary = {"chicken_coop": [&"a01_chicken", 3, Rect2(20.5, -12.5, 3.0, 2.0)],  # (D214: the snug pens)
-	"cow_barn": [&"a02_cow", 2, Rect2(22.7, 6.0, 4.6, 2.0)]}
+	"cow_barn": [&"a02_cow", 2, Rect2(22.7, 6.0, 4.6, 2.0)],
+	# polish-04 #22: the new pens' animals live too (polish-03 had them as part of the pen's model)
+	"duck_house": [&"a05_duck", 3, Rect2(0, 0, 3, 2)], "goat_shed": [&"a07_goat", 2, Rect2(0, 0, 3, 2)],
+	"sheep_fold": [&"a08_sheep", 2, Rect2(0, 0, 3, 2)], "rabbit_hutch": [&"a09_rabbit", 3, Rect2(0, 0, 2, 1.5)]}
 var _penned: Dictionary = {}  # building id -> [characters]
 
 

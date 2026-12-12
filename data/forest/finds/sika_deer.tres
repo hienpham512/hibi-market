@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ForestFindData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]
+
+[resource]
+script = ExtResource("1_f")
+id = &"sika_deer"
+display_name = "Sika deer"
+group = &"animal"
+tool = &"tool_trap"
+item = &"wool"
+amount = Vector2i(2, 3)
+tier = 4
+respawn_seconds = 7200
+weight = 4.0
+model = "res://assets/models/animals/deer_a.glb"

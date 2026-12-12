@@ -12,7 +12,7 @@ extends RefCounted
 ## (the parts' meshes and places) -> the merged mesh with its levels of detail, shared by every copy of the model
 static var _made: Dictionary = {}
 
-const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign"]
+const KEEP: Array[String] = ["Daikon", "Rice", "Can", "Spout", "Hoe", "Emblem", "NameSign", "Anim"]  # (polish-04 #22: an animal's moving parts)
 
 
 static func _kept(n: String) -> bool:

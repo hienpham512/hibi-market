@@ -5131,3 +5131,23 @@ Done back in the room): all pass.
   computer any more (Windows and Mac show the same).
 - Details in docs/ui-localization.md "Fonts". Test: `test_fonts.gd` (every translated character, every look and
   language; Chinese takes its own base).
+
+## D373 — Polish-04 #22: realistic animals and bugs that live; more wild kinds (12 Dec 2026)
+
+- **Models** (`tools/blender/animals_real.py`, the crops' and trees' painted style: speckled fur, chitin, real parts at
+  real size): the farm's chicken, cow, duck, heron, shiba and cat redrawn; new goat, sheep (a fleece of soft tufts) and
+  rabbit for the polish-03 pens (their pen models no longer carry static animals); the wild hare and serow redrawn;
+  new wild kinds: squirrel, tanuki, red fox, sika deer (the woods), wild piglet, snow monkey, snowshoe hare (the
+  mountain); bugs: two butterflies, a dragonfly, a beetle, a cricket, a firefly. Each animal's head, legs, tail and
+  wings are separate parts, each turning round its joint (`Anim*`, kept apart by MeshMerge).
+- **Motion** (`AnimalMotion`): a walk cycle while the body moves (diagonal legs together; a bird's in turn), and when it
+  stands a life of its own: looking about, eating (grazing; a bird pecking), now and then lying down to sleep (body
+  sinks, legs fold, slow breathing); bugs flutter their wings and hop. Farm animals follow their character's walking;
+  wild ones wander a little round their spot. **Cost:** nothing moves off screen (a VisibleOnScreenNotifier3D) or past
+  42 m from the camera (a far animal stands as it is).
+- **Wild kinds with rarity** (data: `ForestFindData.model`; tools/data/forest_finds.py, data/mountain/finds): the woods'
+  animal spots hold a squirrel (Common), the hare (Uncommon), a tanuki (Rare), a red fox (Epic), a sika deer (Mythic);
+  the mountain's a wild piglet (Common), a snow monkey (Uncommon, calmed with mulberries), the serow (Rare), a
+  snowshoe hare (Epic). Caught with the trap (or calmed) and let go: a tuft of fur (wool) or the nuts they carried. The
+  spot shows the one that is there now, alive; the old trees show their insect on the trunk, fluttering.
+- The farm's pens all have live animals now (duck house, goat shed, sheep fold, rabbit hutch, with the coop and barn).

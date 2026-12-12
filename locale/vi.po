@@ -2154,6 +2154,9 @@ msgstr "Xà phòng sữa dê"
 msgid "Goat shed"
 msgstr "Chuồng dê"
 
+msgid "Goats"
+msgstr "Dê"
+
 msgid "Goats give milk after their feed."
 msgstr "Dê cho sữa sau khi ăn."
 
@@ -4116,6 +4119,9 @@ msgstr "Thức ăn cho thỏ"
 msgid "Rabbit hutch"
 msgstr "Chuồng thỏ"
 
+msgid "Rabbits"
+msgstr "Thỏ"
+
 msgid "Railings"
 msgstr "Lan can"
 
@@ -4172,6 +4178,9 @@ msgstr "Sổ công thức"
 
 msgid "Red banner"
 msgstr "Cờ đỏ"
+
+msgid "Red fox"
+msgstr "Cáo đỏ"
 
 msgid "Red-felt bench"
 msgstr "Ghế nỉ đỏ"
@@ -4527,6 +4536,9 @@ msgstr "Cô ấy sắp đến thăm. Tôi sẽ đưa cô ấy đến chợ của
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "Bà hay nói hồ nước nhớ từng chiếc đèn lồng từng được thắp."
 
+msgid "Sheep"
+msgstr "Cừu"
+
 msgid "Sheep feed"
 msgstr "Thức ăn cho cừu"
 
@@ -4599,6 +4611,9 @@ msgstr "Sư trẻ Shun ăn đậu phụ rất chậm. Thầy bảo mỗi miếng
 msgid "Sickle"
 msgstr "Liềm"
 
+msgid "Sika deer"
+msgstr "Hươu sao"
+
 msgid "Silk cloth"
 msgstr "Vải lụa"
 
@@ -4640,6 +4655,12 @@ msgstr "Tuyết"
 
 msgid "Snow lantern"
 msgstr "Đèn ngắm tuyết"
+
+msgid "Snow monkey"
+msgstr "Khỉ tuyết"
+
+msgid "Snowshoe hare"
+msgstr "Thỏ tuyết"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Cháu đến rồi. Trang trại của bà vẫn đang chờ cháu."
@@ -4751,6 +4772,9 @@ msgstr "Yêu quái đã phục vụ đêm nay"
 
 msgid "Spring"
 msgstr "Mùa xuân"
+
+msgid "Squirrel"
+msgstr "Sóc"
 
 msgid "Staff"
 msgstr "Nhân viên"
@@ -4961,6 +4985,9 @@ msgstr "Trứng cuộn tamagoyaki"
 
 msgid "Tansu chest"
 msgstr "Tủ tansu"
+
+msgid "Tanuki"
+msgstr "Lửng chó"
 
 msgid "Tap Build (G) on the dock."
 msgstr "Chạm Xây (G) trên thanh dưới."
@@ -5750,6 +5777,9 @@ msgstr "Thỏ rừng"
 
 msgid "Wild mulberries"
 msgstr "Dâu tằm dại"
+
+msgid "Wild piglet"
+msgstr "Heo rừng con"
 
 msgid "Willow"
 msgstr "Cây liễu"

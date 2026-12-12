@@ -16,6 +16,11 @@ RESPAWN = [600, 900, 1800, 3600, 7200, 14400]  # (seconds: rarer finds leave the
 # animals themselves; the right tool gathers from them, then each has a UTC cooldown"): each group is a kind of thing
 # standing in the forest, gathered with its own tool (#15): trees and bamboo the saw, rocks the pickaxe, herbs the
 # sickle, mushrooms and berries the basket, shoots and clay the shovel, insects the bug net, small animals the trap.
+A = "res://assets/models/animals/"
+MODELS = {"wild_hare": "res://assets/models/world/hare_a.glb", "squirrel": A + "squirrel_a.glb", "tanuki": A + "tanuki_a.glb",
+          "red_fox": A + "fox_a.glb", "sika_deer": A + "deer_a.glb", "bell_cricket": A + "bug_cricket_a.glb",
+          "rhinoceros_beetle": A + "bug_beetle_a.glb", "stag_beetle": A + "bug_beetle_a.glb", "firefly": A + "bug_firefly_a.glb",
+          "jewel_beetle": A + "bug_beetle_a.glb", "emperor_butterfly": A + "bug_swallowtail_a.glb"}
 FINDS = [
     ("forest_tree", "Forest tree", "tree", "tool_saw", "wood", (2, 3), 0),
     ("old_cedar", "Old cedar", "tree", "tool_saw", "wood", (4, 6), 1),
@@ -29,6 +34,12 @@ FINDS = [
     ("bamboo_shoots", "Bamboo shoots", "dig", "tool_shovel", "bamboo_shoot", (1, 2), 0),
     ("clay_bank", "Clay bank", "dig", "tool_shovel", "clay", (2, 3), 1),
     ("wild_hare", "Wild hare", "animal", "tool_trap", "hare", (1, 1), 1),
+    # polish-04 #22 (the owner: "more wild animal kinds in the forest and the mountain, with rarity ranks"): caught with
+    # the trap and let go: a tuft of fur (wool), or the nuts a squirrel was carrying
+    ("squirrel", "Squirrel", "animal", "tool_trap", "chestnut", (1, 2), 0),
+    ("tanuki", "Tanuki", "animal", "tool_trap", "wool", (1, 1), 2),
+    ("red_fox", "Red fox", "animal", "tool_trap", "wool", (1, 2), 3),
+    ("sika_deer", "Sika deer", "animal", "tool_trap", "wool", (2, 3), 4),
     ("bell_cricket", "Bell cricket", "critter", "net", "suzumushi", (1, 1), 0),
     ("rhinoceros_beetle", "Rhinoceros beetle", "critter", "net", "kabutomushi", (1, 1), 1),
     ("stag_beetle", "Stag beetle", "critter", "net", "kuwagata", (1, 1), 2),
@@ -49,7 +60,8 @@ def main():
                  '[ext_resource type="Script" path="res://src/features/forest/forest_find_data.gd" id="1_f"]', "",
                  "[resource]", 'script = ExtResource("1_f")', f'id = &"{fid}"', f'display_name = "{name}"',
                  f'group = &"{group}"', f'tool = &"{tool}"', f'item = &"{item}"', f"amount = Vector2i({a}, {b})",
-                 f"tier = {tier}", f"respawn_seconds = {RESPAWN[tier]}", f"weight = {float(SHARE[tier])}"]
+                 f"tier = {tier}", f"respawn_seconds = {RESPAWN[tier]}", f"weight = {float(SHARE[tier])}",
+                 f'model = "{MODELS.get(fid, "")}"']
         open(os.path.join(out, fid + ".tres"), "w").write("\n".join(lines) + "\n")
     print(len(FINDS), "forest finds")
 

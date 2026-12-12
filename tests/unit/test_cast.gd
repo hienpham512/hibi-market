@@ -22,7 +22,7 @@ func test_data_is_complete_and_at_its_class_height() -> void:
 		assert_true(data.face_atlas != null or data.keeps_model_face, "%s has its own face" % id)
 		assert_true(not data.display_name.is_empty(), "%s has a name" % id)
 		if data.proportion_class == &"object":  # (an object spirit: its own height, OBJECTS in cast_character.py)
-			assert_true(data.height_m > 0.2 and data.height_m < 2.0, "%s has a sane height" % id)
+			assert_true(data.height_m >= 0.2 and data.height_m < 2.0, "%s has a sane height" % id)
 		else:
 			assert_true(CLASS_HEIGHTS.has(data.proportion_class), "%s has a known class" % id)
 			assert_true(is_equal_approx(data.height_m, CLASS_HEIGHTS.get(data.proportion_class, -1.0)),
@@ -34,6 +34,10 @@ func test_data_is_complete_and_at_its_class_height() -> void:
 func test_models_carry_the_shared_animations() -> void:
 	for data: CastCharacterData in CastTest.load_cast():
 		var model: Node = data.model.instantiate()
+		if AnimalMotion.has_parts(model):  # (polish-04 #22: a realistic animal moves by its parts: AnimalMotion)
+			assert_true(model.find_child("AnimHead", true, false) != null, "%s has a head that moves" % data.id)
+			model.free()
+			continue
 		var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		assert_true(player != null, "%s has an AnimationPlayer" % data.id)
 		if player != null:

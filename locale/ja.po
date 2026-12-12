@@ -2154,6 +2154,9 @@ msgstr "ヤギミルク石けん"
 msgid "Goat shed"
 msgstr "ヤギ小屋"
 
+msgid "Goats"
+msgstr "ヤギ"
+
 msgid "Goats give milk after their feed."
 msgstr "ヤギは餌を食べると乳を出します。"
 
@@ -4116,6 +4119,9 @@ msgstr "ウサギの餌"
 msgid "Rabbit hutch"
 msgstr "ウサギ小屋"
 
+msgid "Rabbits"
+msgstr "ウサギ"
+
 msgid "Railings"
 msgstr "手すり"
 
@@ -4172,6 +4178,9 @@ msgstr "レシピ図鑑"
 
 msgid "Red banner"
 msgstr "赤ののぼり"
+
+msgid "Red fox"
+msgstr "キツネ"
 
 msgid "Red-felt bench"
 msgstr "赤い毛氈の縁台"
@@ -4527,6 +4536,9 @@ msgstr "その子が訪ねてくるの。真っ先にあなたの市へ連れて
 msgid "She used to say the lake remembers every lantern ever lit."
 msgstr "あの人はね、湖は灯された提灯をみんな覚えてるって言ってたのよ。"
 
+msgid "Sheep"
+msgstr "ヒツジ"
+
 msgid "Sheep feed"
 msgstr "ヒツジの餌"
 
@@ -4599,6 +4611,9 @@ msgstr "若いお坊さんの俊は、豆腐をとてもゆっくり食べます
 msgid "Sickle"
 msgstr "鎌"
 
+msgid "Sika deer"
+msgstr "ニホンジカ"
+
 msgid "Silk cloth"
 msgstr "絹織物"
 
@@ -4640,6 +4655,12 @@ msgstr "雪"
 
 msgid "Snow lantern"
 msgstr "雪見灯籠"
+
+msgid "Snow monkey"
+msgstr "ニホンザル"
+
+msgid "Snowshoe hare"
+msgstr "ユキウサギ"
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "来てくれたか。おばあさんの畑が君を待っていたよ。"
@@ -4751,6 +4772,9 @@ msgstr "今夜応対した妖怪"
 
 msgid "Spring"
 msgstr "春"
+
+msgid "Squirrel"
+msgstr "リス"
 
 msgid "Staff"
 msgstr "仲間"
@@ -4961,6 +4985,9 @@ msgstr "玉子焼き"
 
 msgid "Tansu chest"
 msgstr "箪笥"
+
+msgid "Tanuki"
+msgstr "タヌキ"
 
 msgid "Tap Build (G) on the dock."
 msgstr "下のバーの「建築 (G)」をタップします。"
@@ -5750,6 +5777,9 @@ msgstr "野ウサギ"
 
 msgid "Wild mulberries"
 msgstr "野生の桑の実"
+
+msgid "Wild piglet"
+msgstr "ウリ坊"
 
 msgid "Willow"
 msgstr "柳"

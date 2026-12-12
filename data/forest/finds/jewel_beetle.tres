@@ -13,3 +13,4 @@ amount = Vector2i(1, 1)
 tier = 4
 respawn_seconds = 7200
 weight = 4.0
+model = "res://assets/models/animals/bug_beetle_a.glb"

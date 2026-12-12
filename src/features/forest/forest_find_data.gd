@@ -16,3 +16,6 @@ extends Resource
 @export var tier: RarityTier.Tier = RarityTier.Tier.COMMON
 @export var respawn_seconds: int = 600       # how long the spot takes to grow back after it
 @export var weight: float = 50.0             # its share among its group's finds
+## Polish-04 #22: what stands at its spot while it is there (an animal or a bug, assets/models/animals), "" for the
+## spot's own model.
+@export var model: String = ""

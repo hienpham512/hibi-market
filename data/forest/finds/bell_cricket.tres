@@ -13,3 +13,4 @@ amount = Vector2i(1, 1)
 tier = 0
 respawn_seconds = 600
 weight = 50.0
+model = "res://assets/models/animals/bug_cricket_a.glb"

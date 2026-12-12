@@ -1,0 +1,219 @@
+class_name AnimalMotion
+extends Node
+## Polish-04 #22 (the owner: "animals and bugs move around on their own with real animations: idle, walk, eat, sleep;
+## bugs flutter and hop; animate only what's on screen and use cheap animations for faraway animals"): a model's moving
+## parts (AnimalsReal: AnimHead, AnimLeg*, AnimTail, AnimWing*) driven by code: a walk cycle while its body moves, and
+## when it stands, a calm life of its own: looking about, eating (grazing, pecking), now and then lying down to sleep.
+## Bugs flutter their wings and hop. With a MarketCharacter it follows the character's walking; alone (a wild animal in
+## the woods, a bug on a tree) it wanders a little round its home itself.
+## Cheap: nothing moves off screen (a VisibleOnScreenNotifier3D) or past NEAR metres from the camera (it stays as it
+## stands; a far one is seen too small for its legs to matter).
+
+const NEAR: float = 42.0
+const STATES: Array[StringName] = [&"look", &"eat", &"eat", &"look", &"sleep"]
+
+var model: Node3D
+var character: MarketCharacter
+var bug: bool = false
+var roam: float = 0.0              # (alone: how far it wanders from home, metres; 0 stays)
+var ground: Callable               # (alone: height of the ground at (x, z), world)
+var walk_speed: float = 0.5
+var _head: Node3D
+var _tail: Node3D
+var _legs: Array[Node3D] = []
+var _wings: Array[Node3D] = []
+var _rest: Dictionary = {}         # node -> its rest transform
+var _home: Vector3
+var _target: Vector3
+var _state: StringName = &"look"
+var _left: float = 2.0
+var _t: float = 0.0
+var _phase: float = 0.0
+var _sleep: float = 0.0            # (0 awake .. 1 lying asleep)
+var _model_y: float = 0.0
+var _hop: float = 0.0
+var _seen: bool = true
+var _notifier: VisibleOnScreenNotifier3D
+
+
+static func has_parts(root: Node) -> bool:
+	return root != null and (root.find_child("AnimLeg*", true, false) != null or root.find_child("AnimWing*", true, false) != null)
+
+
+func setup(m: Node3D, ch: MarketCharacter = null) -> void:
+	model = m
+	character = ch
+	_head = m.find_child("AnimHead", true, false) as Node3D
+	_tail = m.find_child("AnimTail", true, false) as Node3D
+	for n: Node in m.find_children("AnimLeg*", "Node3D", true, false):
+		_legs.append(n as Node3D)
+	for n: Node in m.find_children("AnimWing*", "Node3D", true, false):
+		_wings.append(n as Node3D)
+	_legs.sort_custom(func(a: Node3D, b: Node3D) -> bool: return String(a.name) < String(b.name))
+	for n: Node3D in [_head, _tail] + _legs + _wings:
+		if n != null:
+			_rest[n] = n.transform
+	bug = _legs.is_empty() and not _wings.is_empty()
+	_model_y = m.position.y
+	_home = (ch if ch != null else m).global_position if m.is_inside_tree() else m.position
+	_target = _home
+	_t = randf() * 10.0
+	_left = randf_range(1.0, 5.0)
+	_state = STATES[randi() % STATES.size()] if not bug else &"look"
+
+
+func _ready() -> void:
+	_notifier = VisibleOnScreenNotifier3D.new()
+	_notifier.aabb = AABB(Vector3(-1.2, -0.2, -1.2), Vector3(2.4, 2.2, 2.4))
+	_notifier.screen_entered.connect(func() -> void: _seen = true)
+	_notifier.screen_exited.connect(func() -> void: _seen = false)
+	if model != null:
+		model.add_child.call_deferred(_notifier)
+		if not model.is_inside_tree():
+			await model.tree_entered
+		_home = (character if character != null else model).global_position
+
+
+func _process(delta: float) -> void:
+	if model == null or not is_instance_valid(model) or not model.is_visible_in_tree():
+		return
+	if not _seen:
+		return
+	var cam: Camera3D = model.get_viewport().get_camera_3d()
+	if cam != null and cam.global_position.distance_to(model.global_position) > NEAR:
+		return  # (far: it stands as it is: no part moves)
+	_t += delta
+	var moving: bool = false
+	if character != null:
+		moving = character.state == &"walk"
+	elif roam > 0.0:
+		moving = _roam(delta)
+	if moving:
+		_sleep = move_toward(_sleep, 0.0, delta * 2.0)
+		_walk(delta)
+	else:
+		_left -= delta
+		if _left <= 0.0:
+			_pick_state()
+		_stand(delta)
+	_apply_sleep()
+
+
+## Alone: a few steps to a spot near home, then a rest there.
+func _roam(delta: float) -> bool:
+	if _state != &"walk":
+		return false
+	var at: Vector3 = model.global_position
+	var to: Vector3 = Vector3(_target.x - at.x, 0, _target.z - at.z)
+	if to.length() < 0.08:
+		_state = &"look"
+		_left = randf_range(2.0, 6.0)
+		return false
+	var step: Vector3 = to.normalized() * minf(walk_speed * delta, to.length())
+	var p: Vector3 = at + step
+	if ground.is_valid():
+		p.y = float(ground.call(p.x, p.z))
+	model.global_position = p
+	var yaw: float = atan2(to.x, to.z)
+	model.rotation.y = lerp_angle(model.rotation.y, yaw, 1.0 - exp(-delta * 6.0))
+	return true
+
+
+func _pick_state() -> void:
+	if bug:
+		_state = [&"look", &"hop", &"look"][randi() % 3]
+		_left = randf_range(1.5, 4.0)
+		return
+	if roam > 0.0 and randf() < 0.4 and _sleep < 0.1:
+		var a: float = randf() * TAU
+		var r: float = randf_range(0.4, roam)
+		_target = _home + Vector3(cos(a) * r, 0, sin(a) * r)
+		_state = &"walk"
+		return
+	_state = STATES[randi() % STATES.size()]
+	_left = randf_range(6.0, 14.0) if _state == &"sleep" else randf_range(2.5, 7.0)
+
+
+func _walk(delta: float) -> void:
+	_phase += delta * (9.0 if _legs.size() <= 2 else 7.0)
+	var swing: float = sin(_phase)
+	for i: int in _legs.size():
+		var leg: Node3D = _legs[i]
+		var name_s: String = String(leg.name)
+		# (FL and BR together, FR and BL together; a bird's L and R in turn)
+		var s: float = 1.0 if name_s.ends_with("FL") or name_s.ends_with("BR") or name_s.ends_with("L") and _legs.size() == 2 else -1.0
+		_pose(leg, Basis(Vector3.RIGHT, swing * 0.45 * s))
+	if _head != null:
+		_pose(_head, Basis(Vector3.RIGHT, 0.06 * sin(_phase * 2.0) + (0.15 if _legs.size() == 2 else 0.0) * maxf(0.0, sin(_phase))))
+	if _tail != null:
+		_pose(_tail, Basis(Vector3.UP, 0.25 * sin(_phase * 0.5)))
+	_wing_pose(delta, 0.0)
+
+
+func _stand(delta: float) -> void:
+	for leg: Node3D in _legs:
+		_pose(leg, Basis(), delta * 6.0)
+	match _state:
+		&"eat":  # (head down: grazing, or a bird pecking)
+			var nib: float = 0.08 * sin(_t * (14.0 if _legs.size() == 2 else 5.0))
+			if _head != null:
+				_pose(_head, Basis(Vector3.RIGHT, (1.0 if _legs.size() == 2 else 0.75) + nib), delta * 5.0)
+		&"sleep":
+			if _head != null:
+				_pose(_head, Basis(Vector3.RIGHT, 0.45) * Basis(Vector3.UP, 0.5), delta * 2.0)
+		_:  # (looking about)
+			if _head != null:
+				_pose(_head, Basis(Vector3.UP, 0.6 * sin(_t * 0.6)) * Basis(Vector3.RIGHT, -0.1 + 0.05 * sin(_t * 1.3)), delta * 3.0)
+	if _tail != null:
+		_pose(_tail, Basis(Vector3.UP, 0.18 * sin(_t * 1.6)), delta * 4.0)
+	_sleep = move_toward(_sleep, 1.0 if _state == &"sleep" and not bug else 0.0, delta * 0.8)
+	if bug:
+		_wing_pose(delta, 1.0 if _state != &"hop" else 0.4)
+		if _state == &"hop":
+			_hop += delta * 7.0
+			model.position.y = _model_y + absf(sin(_hop)) * 0.05
+		else:
+			model.position.y = lerpf(model.position.y, _model_y, delta * 8.0)
+	else:
+		_wing_pose(delta, 0.0)
+
+
+## Wings: a bug's flutter (fast, `beat` 0..1), a bird's folded (a small shuffle now and then).
+func _wing_pose(_delta: float, beat: float) -> void:
+	for w: Node3D in _wings:
+		var side: float = -1.0 if String(w.name).ends_with("L") else 1.0
+		var a: float
+		if bug:
+			a = (0.25 + 0.75 * beat) * (0.5 + 0.5 * sin(_t * 26.0)) * 1.1
+		else:
+			a = 0.05 * maxf(0.0, sin(_t * 0.9)) ** 6.0
+		_pose(w, Basis(Vector3.BACK, -side * a))
+
+
+## Lying down to sleep: the body sinks, the legs fold under it, breathing slows.
+func _apply_sleep() -> void:
+	if bug or _legs.is_empty():
+		return
+	if character == null:  # (a character's model is sized by the character itself: no breathing on its scale)
+		var breath: float = 1.0 + 0.015 * sin(_t * (1.2 if _sleep > 0.5 else 2.4))
+		model.scale.y = model.scale.x * breath if not is_zero_approx(model.scale.x) else breath
+	if _sleep <= 0.001:
+		model.position.y = lerpf(model.position.y, _model_y, 0.2)
+		return
+	var lie: float = _sleep * _sleep * (3.0 - 2.0 * _sleep)
+	var height: float = 0.0
+	for leg: Node3D in _legs:
+		height = maxf(height, leg.position.y)
+	model.position.y = _model_y - height * 0.55 * lie * model.scale.x
+	for leg: Node3D in _legs:
+		var front: bool = String(leg.name).contains("F") or _legs.size() == 2
+		var base: Transform3D = _rest[leg]
+		leg.transform = base * Transform3D(Basis(Vector3.RIGHT, (-1.3 if front else 1.3) * lie), Vector3.ZERO)
+
+
+func _pose(n: Node3D, turn: Basis, rate: float = 1000.0) -> void:
+	if n == null or not _rest.has(n):
+		return
+	var base: Transform3D = _rest[n]
+	var want := Transform3D(base.basis * turn, base.origin)
+	n.transform = want if rate >= 999.0 else n.transform.interpolate_with(want, clampf(rate, 0.0, 1.0))

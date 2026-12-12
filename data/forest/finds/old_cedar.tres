@@ -13,3 +13,4 @@ amount = Vector2i(4, 6)
 tier = 1
 respawn_seconds = 900
 weight = 25.0
+model = ""
