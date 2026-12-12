@@ -1985,6 +1985,62 @@ static func order_needs(state: GameState) -> Dictionary:
 	return want
 
 
+## D431 (the owner 12 Dec: "the order keeper puts the order takers' orders first" and "takes care of every kind of
+## order: neighbours, the order board"): every order the order keeper works for, first to last: the taken orders an
+## order taker took, the other taken orders (ending soonest first), the neighbours' requests, the order board's (ship
+## crates too). Each: {kind: "taken" | "request" | "board", id, items}.
+static func keeper_queue(state: GameState) -> Array:
+	var taken: Array = state.taken.duplicate()
+	taken.sort_custom(func(a: Variant, b: Variant) -> bool:
+		var ta: bool = not String((a as Dictionary).get("taken_by", "")).is_empty()
+		var tb: bool = not String((b as Dictionary).get("taken_by", "")).is_empty()
+		if ta != tb:
+			return ta
+		return int((a as Dictionary).get("ends", 0)) < int((b as Dictionary).get("ends", 0)))
+	var out: Array = []
+	for o: Variant in taken:
+		out.append({"kind": "taken", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+	var who_list: Array = state.requests.keys()
+	who_list.sort()
+	for who: Variant in who_list:
+		var ask: Dictionary = state.requests[who]
+		out.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
+	for o: Variant in state.orders:
+		out.append({"kind": "board", "id": String(o.id), "items": (o as Dictionary).get("items", {})})
+	return out
+
+
+## D431: the first order in the keeper's queue that can be handed over now, its goods not wanted by an order before it
+## (an earlier order still short keeps what it needs); {} if none.
+static func keeper_ready(state: GameState) -> Dictionary:
+	var held: Dictionary = {}
+	for e: Variant in keeper_queue(state):
+		var items: Dictionary = e.items
+		var ok: bool = true
+		for id: Variant in items:
+			ok = ok and state.count(StringName(String(id))) - int(held.get(String(id), 0)) >= int(items[id])
+		if ok:
+			return e
+		for id: Variant in items:
+			held[String(id)] = int(held.get(String(id), 0)) + int(items[id])
+	return {}
+
+
+## D431: what the keeper's orders still lack, in their order (the first order's goods first): item -> count short.
+static func keeper_needs(state: GameState) -> Dictionary:
+	var used: Dictionary = {}
+	var want: Dictionary = {}
+	for e: Variant in keeper_queue(state):
+		for id: Variant in (e.items as Dictionary):
+			var k := String(id)
+			var n: int = int(e.items[id])
+			var free: int = maxi(0, state.count(StringName(k)) - int(used.get(k, 0)))
+			used[k] = int(used.get(k, 0)) + n
+			if n > free:
+				want[k] = int(want.get(k, 0)) + n - free
+	return want
+
+
 ## Polish-03 #23: how fast a helper works: 15% faster each level they have learned.
 static func staff_speed(state: GameState, who: String) -> float:
 	var s: Dictionary = state.staff.get(who, {})

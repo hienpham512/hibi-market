@@ -117,11 +117,17 @@ msgstr "%s hat dir ein Geschenk gebracht: %s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s hat etwas verloren: %s. Es leuchtet, wo es hingefallen ist."
 
+msgid "%s filled an order on the board."
+msgstr "%s hat einen Auftrag vom Brett erfüllt."
+
 msgid "%s find: %s!"
 msgstr "%s Fund: %s!"
 
 msgid "%s fishes here now: his catch is for sale every day."
 msgstr "%s angelt jetzt hier: Sein Fang ist jeden Tag zu haben."
+
+msgid "%s gave %s their request."
+msgstr "%s hat %s den Wunsch erfüllt."
 
 msgid "%s has a new story chapter"
 msgstr "%s hat ein neues Kapitel"

@@ -117,11 +117,17 @@ msgstr "%s mang quà cho bạn: %s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s đánh rơi đồ: %s. Nó phát sáng ở chỗ rơi."
 
+msgid "%s filled an order on the board."
+msgstr "%s đã hoàn thành một đơn trên bảng."
+
 msgid "%s find: %s!"
 msgstr "Phát hiện %s: %s!"
 
 msgid "%s fishes here now: his catch is for sale every day."
 msgstr "%s giờ câu cá ở đây: mẻ cá của ông được bán mỗi ngày."
+
+msgid "%s gave %s their request."
+msgstr "%s đã giao yêu cầu cho %s."
 
 msgid "%s has a new story chapter"
 msgstr "%s có chương truyện mới"

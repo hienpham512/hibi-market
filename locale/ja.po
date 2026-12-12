@@ -117,11 +117,17 @@ msgstr "%sがおみやげを持ってきました：%s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%sが落とし物をしました：%s。落ちた場所で光っています。"
 
+msgid "%s filled an order on the board."
+msgstr "%s が注文板の注文を納めました。"
+
 msgid "%s find: %s!"
 msgstr "%sの発見：%s！"
 
 msgid "%s fishes here now: his catch is for sale every day."
 msgstr "%sがここで釣りを始めました。毎日、釣果を売ってくれます。"
+
+msgid "%s gave %s their request."
+msgstr "%s が %s に頼まれた品を届けました。"
 
 msgid "%s has a new story chapter"
 msgstr "%sの物語に新しい章が開きました"

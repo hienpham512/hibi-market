@@ -5881,3 +5881,18 @@ The owner: "two helpers in the same section go to do the same work at the same p
 plots not unlocked". Before walking to work, a helper claims the place (what they face: a plot, tree, pen, factory;
 one claim each, dropped at the end of their turn); another helper skips it and takes the next. The crop keeper
 leaves a locked plot alone (only tilling checked it before; planting and buying seeds didn't).
+
+## D430 — The taken orders' rows fit the window (12 Dec 2026)
+The owner's picture: with Cancel (D420) a taken order's row ran off the window. Its goods wrap three to a line, the
+reward (coins over kokorozuke) and Change / Cancel are stacked. Shot orders_window.jpg (a copy of the owner's save).
+
+## D431 — The order keeper works every kind of order, the order takers' first (12 Dec 2026)
+The owner: "the order keeper puts the order takers' orders first", "takes care of all kinds of orders: neighbours,
+the order board", "why isn't the order keeper preparing the orders?". MarketRules.keeper_queue: the taken orders an
+order taker took, the other taken (ending soonest first), the neighbours' requests, the order board's (ship crates
+too). keeper_ready hands over the first ready one, an earlier order still short keeping the goods it needs
+(deliver_order / give_request / fill_order, as the helper); keeper_needs lists what they lack, the first order's first,
+and the keeper makes it as before (factories, animals, crops, fruit). Crops already growing count, so no more plots are
+sown than the orders lack (before: ten strawberry plots for one strawberry). On a copy of the owner's save, two minutes:
+two requests given, two board orders filled, two orders delivered, anko and soy sauce made, napa cabbage grown.
+Test test_keeper_queue.gd. (On the save watched earlier there were no taken orders: nothing to prepare.)

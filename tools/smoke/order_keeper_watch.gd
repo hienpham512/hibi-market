@@ -14,10 +14,10 @@ func _report(pl) -> void:
 	var g = pl.play.game
 	for o in g.taken:
 		print("WATCH order ", o.get("who"), " ", o.get("items"), " ready=", OrderRules.ready_to_deliver(g, o))
-	print("WATCH needs ", MarketRules.order_needs(g))
+	print("WATCH needs ", MarketRules.keeper_needs(g), " queue=", MarketRules.keeper_queue(g).size())
 	for who in g.staff:
 		if String(g.staff[who].job) in ["orders", "errands"]:
-			print("WATCH keeper ", who, " busy=", pl.play._helper_busy.has(String(who)), " log=", MarketRules.work_log(g, String(who)).slice(-8))
+			print("WATCH keeper ", who, " busy=", pl.play._helper_busy.has(String(who)), " log=", MarketRules.work_log(g, String(who)).slice(-12))
 	for ws in g.crafting:
 		print("WATCH crafting ", ws, " ", g.crafting[ws].get("recipe", ""), " queued=", MarketRules.queued(g, String(ws)).size())
 

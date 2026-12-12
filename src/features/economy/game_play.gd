@@ -892,8 +892,8 @@ func _change_buttons(list: String, id: String) -> Control:
 
 ## D420: call off a taken order, paying a little (coins for a day customer, kokorozuke at night): no heart lost.
 func _cancel_button(o: Dictionary) -> Control:
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override(&"separation", 2)
+	var col := HBoxContainer.new()  # (D430: the word beside its button, under Change)
+	col.add_theme_constant_override(&"separation", 6)
 	col.add_child(_plain(tr("Cancel"), 8, Color(UiPanel.TEXT, 0.75)))
 	var c: Dictionary = MarketRules.cancel_price(o)
 	var night: bool = String(c.pay) == "fox"
@@ -4662,18 +4662,32 @@ func _taken_row(o: Dictionary) -> Control:
 	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(t)
 	row.add_child(col)
+	# (D430, the owner's picture: the row ran off the screen once Cancel was added: the goods wrap three to a line,
+	# the reward and the Change / Cancel buttons are stacked)
+	var goods := GridContainer.new()
+	goods.columns = 3
+	goods.add_theme_constant_override(&"h_separation", 8)
+	goods.add_theme_constant_override(&"v_separation", 4)
 	for id: Variant in o.items:
 		var have: int = game.count(StringName(id))
 		var need: int = int(o.items[id])
-		row.add_child(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true))
+		goods.add_child(Icons.amount(String(id), "%d/%d" % [have, need], 36.0, UiStyle.GOOD if have >= need else UiStyle.ERROR, true))
+	row.add_child(goods)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
-	row.add_child(Icons.amount("coin", str(int(o.coins)), 26.0))
+	var pay := VBoxContainer.new()
+	pay.alignment = BoxContainer.ALIGNMENT_CENTER
+	pay.add_child(Icons.amount("coin", str(int(o.coins)), 24.0))
 	if int(o.fox) > 0:
-		row.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 26.0))
-	row.add_child(_change_buttons("taken", String(o.id)))  # (polish-02 #46)
-	row.add_child(_cancel_button(o))  # (D420)
+		pay.add_child(Icons.amount("kokorozuke", str(int(o.fox)), 24.0))
+	row.add_child(pay)
+	var tools := VBoxContainer.new()
+	tools.add_theme_constant_override(&"separation", 4)
+	tools.alignment = BoxContainer.ALIGNMENT_CENTER
+	tools.add_child(_change_buttons("taken", String(o.id)))  # (polish-02 #46)
+	tools.add_child(_cancel_button(o))  # (D420)
+	row.add_child(tools)
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
 	b.disabled = not OrderRules.ready_to_deliver(game, o)
 	var id_text := String(o.id)
@@ -6669,8 +6683,9 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		var crop: String = ""
 		for id: Variant in need:
 			var it: ItemData = game.items.get(StringName(id)) as ItemData
-			if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and it.unlock_level <= game.level:
-				crop = String(id)
+			if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and it.unlock_level <= game.level \
+					and _growing_amount(String(id)) < int(need[id]):  # (D431: what grows already counts: no more plots
+				crop = String(id)  # sown than the orders lack)
 				break
 		if crop.is_empty():
 			continue
@@ -6694,11 +6709,12 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 ## soonest); else what the orders still lack is made: a good at its factory (its batch collected first, its
 ## ingredients made or grown in turn), an animal's good collected (the pen fed), a crop or fruit grown.
 func _order_work(who: String, farm: FarmBase) -> void:
-	for o: Variant in game.taken:
-		if OrderRules.ready_to_deliver(game, o as Dictionary):
-			await _run_errands(who)
-			return
-	var need: Dictionary = MarketRules.order_needs(game)
+	# (D431: every kind of order, the order takers' first: MarketRules.keeper_queue)
+	var ready: Dictionary = MarketRules.keeper_ready(game)
+	if not ready.is_empty():
+		await _keeper_hand_over(who, ready)
+		return
+	var need: Dictionary = MarketRules.keeper_needs(game)
 	if need.is_empty():
 		return
 	var grow: Dictionary = {}
@@ -6741,6 +6757,37 @@ func _order_work(who: String, farm: FarmBase) -> void:
 		if need.is_empty():
 			break
 	await _grow_for(who, farm, grow)
+
+
+## D431: how much of a crop is growing in the fields now (each plot's harvest).
+func _growing_amount(crop: String) -> int:
+	var it: ItemData = game.items.get(StringName(crop)) as ItemData
+	var n: int = 0
+	for key: Variant in game.fields:
+		if String((game.fields[key] as Dictionary).get("crop", "")) == crop and MarketRules.growth(game, String(key)) >= 0.0:
+			n += it.harvest if it != null else 1
+	return n
+
+
+## D431: the order keeper hands an order over: a customer's (deliver_order), a neighbour's (give_request), the order
+## board's (fill_order).
+func _keeper_hand_over(who: String, e: Dictionary) -> void:
+	match String(e.kind):
+		"taken":
+			var r: BackendResult = await _staff_ask(&"deliver_order", {"id": String(e.id)}, who)
+			if r.accepted:
+				_sound(&"coin")
+				_heart_gift_told(String(r.data.who), r.data.get("heart_gift", {}))
+		"request":
+			var rq: BackendResult = await _staff_ask(&"give_request", {"resident": String(e.id)}, who)
+			if rq.accepted:
+				_sound(&"coin")
+				hud.toast(tr("%s gave %s their request.") % [game.staff_name(who), _who_name(String(e.id))])
+		"board":
+			var rb: BackendResult = await _staff_ask(&"fill_order", {"order": String(e.id)}, who)
+			if rb.accepted:
+				_sound(&"coin")
+				hud.toast(tr("%s filled an order on the board.") % game.staff_name(who) + Money.t("  +%d銭") % int(rb.data.coins))
 
 
 ## The recipe at one of the farm's factories that makes `item` (null if none).

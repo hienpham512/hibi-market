@@ -117,11 +117,17 @@ msgstr "%s이(가) 선물을 가져왔어요: %s"
 msgid "%s dropped something: a %s. It glows where it fell."
 msgstr "%s님이 물건을 떨어뜨렸어요: %s. 떨어진 곳에서 빛나고 있어요."
 
+msgid "%s filled an order on the board."
+msgstr "%s 님이 주문판의 주문을 채웠습니다."
+
 msgid "%s find: %s!"
 msgstr "%s 발견: %s!"
 
 msgid "%s fishes here now: his catch is for sale every day."
 msgstr "%s이(가) 이제 여기서 낚시해요. 매일 잡은 고기를 팔아요."
+
+msgid "%s gave %s their request."
+msgstr "%s 님이 %s 님에게 부탁한 물건을 전했습니다."
 
 msgid "%s has a new story chapter"
 msgstr "%s의 이야기에 새 장이 열렸어요"
