@@ -3489,11 +3489,11 @@ msgstr "没人在排队。"
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "这里还没人住：有空位时很快就会有人搬来。"
 
+msgid "None left: Buy one more (bottom left)"
+msgstr "没有了：点“再买一个”（左下）"
+
 msgid "None left: buy more in the Shop"
 msgstr "没有了：去商店再买些吧"
-
-msgid "None left: buy more in the Shop (Place... → Shop)."
-msgstr "没有了：去商店再买些吧（摆放… → 商店）。"
 
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "没有了：再买一个，或在“放置…”里多买些。"

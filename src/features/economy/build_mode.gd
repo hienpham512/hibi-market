@@ -220,6 +220,7 @@ func _show_bar(on: bool) -> void:
 		_bar.current_pressed.connect(_take_another)
 		_bar.remove_placed.connect(_remove_placed)
 		_bar.bind(session)
+		_bar.show_coins(game)
 		hud.add_child(_bar)
 	_bar.visible = on
 	_bar.hide_pill()
@@ -535,7 +536,7 @@ func click(point: Vector3) -> void:
 		return
 	if not _valid:
 		if held.type == "new" and session.left(String(held.entry.key), _owned(String(held.entry.key))) <= 0:
-			hud.toast(tr("None left: buy more in the Shop (Place... → Shop)."))
+			hud.toast(tr("None left: Buy one more (bottom left)"))
 		return
 	_put_down(p)
 
@@ -944,8 +945,9 @@ func _place_new(p: PlaceBase, at: Vector3) -> void:
 		_ring.visible = false
 	if _bar != null:
 		_bar.show_x(Vector2.INF)
-	_last_entry = entry  # (the hand lets go; the bar keeps it to take another: no copy left over the one just set down)
-	_update_hint()
+	start_placing(entry)  # (the owner, 12 Dec: the next one stays in hand; red when none is left: Buy one more)
+	if not held.is_empty():
+		held.yaw = yaw
 
 
 func _save_piece(p: PlaceBase, e: Dictionary, i: int) -> void:

@@ -38,7 +38,7 @@ const REASONS: Dictionary = {  # why a piece can't stand there: [line icon, word
 	&"needs_land_nearby": ["pier", "Must touch the land or a pier"], &"locked": ["lock", "Unlocks at a higher level"],
 	&"not_enough_coins": ["coin", "Not enough money"], &"fixed": ["lock", "Part of the old town"],
 	&"cant_sit_there": ["close", "It can't sit on that"], &"host_full": ["close", "No more room on that"],
-	&"none_left": ["shop", "None left: buy more in the Shop"],
+	&"none_left": ["shop", "None left: Buy one more (bottom left)"],
 }
 const _WORDS_REASONS_3: Array = ["None left: buy more in the Shop"]  # i18n
 
@@ -156,6 +156,7 @@ func _build_ui() -> void:
 	_bar.current_pressed.connect(_take_another)
 	_bar.remove_placed.connect(_remove_placed)
 	_bar.bind(session)
+	_bar.show_coins(game)
 	_layer.add_child(_bar)
 	# More tools: a small list over the bar's right end
 	_more = UiPanel.make(&"small", Vector4(10, 8, 10, 8))
@@ -1044,6 +1045,8 @@ func _process(_delta: float) -> void:
 		_update_group_ghost()
 	else:
 		_update_ghost()
+		if selected != null:
+			_update_chip()  # (how many are left, kept true: green while one is, red at none)
 	if not chosen.is_empty():
 		_bar.place_pill(_screen_top(chosen))
 	_outline_chosen()
@@ -1318,7 +1321,7 @@ func _try_place(from_click: bool) -> void:
 	var own: bool = int(game.build_inventory.get(String(selected.id), 0)) > 0
 	if not own and session.left(key, 0) <= 0:
 		if from_click:
-			hud.toast(tr("None left: buy more in the Shop (Place... → Shop)."))
+			hud.toast(tr("None left: Buy one more (bottom left)"))
 		return
 	var r: BackendResult = await play.ask(&"place_piece", {"id": String(selected.id), "x": at.x, "z": at.y, "turn": turn,
 		"blueprint": not own, "owned_only": own, "cart": not own, "q": q, "confirmed": true})  # (polish-04: one's own, or the cart's: nothing paid now, no card)
@@ -1333,11 +1336,7 @@ func _try_place(from_click: bool) -> void:
 			"replaced": r.data.get("replaced", {}), "cart": not own})
 		_after_change()
 		play._sound(&"knock")
-		if selected != null and not selected.ground:  # (the hand lets go: no copy left over the piece just set down)
-			_cancel()
-			_show_last()
-		else:
-			_update_chip()
+		_update_chip()  # (the owner, 12 Dec: it stays in hand to place more; red when none is left: Buy one more)
 
 
 func _drop() -> void:

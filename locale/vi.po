@@ -3489,11 +3489,11 @@ msgstr "Không ai đang chờ."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Chưa có ai ở đây: sẽ sớm có người chuyển đến khi còn chỗ."
 
+msgid "None left: Buy one more (bottom left)"
+msgstr "Hết rồi: “Mua thêm một cái” (góc dưới bên trái)"
+
 msgid "None left: buy more in the Shop"
 msgstr "Hết rồi: mua thêm ở Cửa hàng"
-
-msgid "None left: buy more in the Shop (Place... → Shop)."
-msgstr "Hết rồi: mua thêm ở Cửa hàng (Đặt… → Cửa hàng)."
 
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Hết rồi: mua thêm một cái, hoặc mua thêm trong Đặt…"

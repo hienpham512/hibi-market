@@ -81,13 +81,15 @@ func _farm() -> void:
 	bm.start_placing(bench)
 	for k in 2:
 		if k == 1:
-			_check(bm.held.is_empty(), "farm: after setting one down the hand lets go (no copy over it)")
-			bm._take_another()
-			_check(not bm.held.is_empty(), "farm: the bar's picture takes another")
+			_check(not bm.held.is_empty(), "farm: after setting one down the next stays in hand")
 		bm.held.node.position = Vector3(6.0 + 3.0 * k, 0.12, 8.0)
 		bm._valid = true
 		bm._put_down(p)
 	_check(bm.session.left(String(bench.key), bm._owned(String(bench.key))) == owned0 - 2, "farm: two fewer left after two")
+	await process_frame
+	await process_frame
+	_check(bm._bar.coins_tag() != null and bm._bar.coins_tag().shown() == g.coins, "farm: the build bar shows the coins (%d, shown %d)" % [g.coins, bm._bar.coins_tag().shown() if bm._bar.coins_tag() != null else -1])
+	bm._cancel_hand()
 	# a click chooses by the model: the mouse on the bench's body, the ground point far from it
 	var cam = p.get_viewport().get_camera_3d()
 	var bench_node = null
@@ -180,7 +182,6 @@ func _farm4(bench: Dictionary) -> void:
 	_check(spots.size() == 1, "farm4: the bench set down has its ✕ (%d)" % spots.size())
 	await bm._remove_placed(String(spots.keys()[0]))
 	_check(bm._session_spots().is_empty(), "farm4: its ✕ took it back")
-	bm._take_another()
 	bm.held.node.position = Vector3(5.0, 0.12, 12.5)
 	bm._valid = true
 	bm._put_down(p)
@@ -320,6 +321,8 @@ func _market_place_window(play, g, mb) -> void:
 	await process_frame
 	var w = play._window
 	_check(w != null and w.tabs.size() > 1 and String(w.tabs[0][1]) == pl.play.tr("Owned"), "market: Place… has Owned first, then the shop's sections")
+	var wc = w.find_children("Coins", "", true, false) if w != null else []
+	_check(not wc.is_empty() and wc[0].shown() == g.coins, "market: Place… shows the coins in its title row")
 	var d = load("res://src/features/market_build/market_grid.gd").piece_data(&"decor_lantern_post")
 	var section: int = -1
 	var shop: Array = mb.shop_sections()
@@ -378,8 +381,8 @@ func _market_place_window(play, g, mb) -> void:
 		await process_frame
 	await mb._try_place(true)
 	await process_frame
-	_check(mb.selected == null and mb._ghost == null, "market: after setting it down the hand lets go (no copy over it)")
-	_check(mb._bar.current_shown(), "market: the bar keeps it beside Place… (take another, buy one more)")
+	_check(mb.selected == d and mb._ghost != null, "market: after setting it down it stays in hand to place more")
+	_check(mb._bar.current_shown(), "market: beside Place… the piece in hand and Buy one more")
 	var placed: String = ""
 	for p in g.market_pieces:
 		if String(p.id) == "decor_lantern_post" and Vector2i(int(p.x), int(p.z)) == spot:
@@ -389,13 +392,21 @@ func _market_place_window(play, g, mb) -> void:
 	_check(mb._uid_under(top) == placed, "market: a click on its model (above its footprint) chooses it")
 	var beside: Vector2 = cam.unproject_position(n3.global_position + Vector3(0.0, 0.05, 0.0)) + Vector2(160, 0) if n3 != null else Vector2.ZERO
 	_check(mb._uid_under(beside) != placed, "market: a click on the empty ground beside it does not")
-	mb._take_another()
-	_check(mb.selected == d, "market: its picture takes another in hand")
+	# none left: red, with the reason; Buy one more pays at once and it is green again
+	g.build_inventory["decor_lantern_post"] = 0
+	mb._mouse = cam.unproject_position(n3.global_position) + Vector2(-180, 60)
+	for k in 3:
+		await process_frame
+	_check(mb._reason_box.visible and mb._reason.text == pl.play.tr("None left: Buy one more (bottom left)"),
+		"market: none left: red, 'Buy one more' (%s)" % mb._reason.text)
 	var c2: int = g.coins
-	mb._cancel()
 	await mb._buy_one_more()
-	_check(g.coins == c2 - d.cost and int(g.build_inventory.get("decor_lantern_post", 0)) == 2 and mb.selected == d,
-		"market: Buy one more pays at once and puts it in hand")
+	for k in 3:
+		await process_frame
+	_check(g.coins == c2 - d.cost and int(g.build_inventory.get("decor_lantern_post", 0)) == 1 and mb.selected == d,
+		"market: Buy one more pays at once, still in hand")
+	_check(mb._reason.text != pl.play.tr("None left: Buy one more (bottom left)") or not mb._reason_box.visible, "market: then it is no longer red for want of stock")
+	_check(mb._bar.coins_tag() != null and mb._bar.coins_tag().shown() == g.coins, "market: the build bar shows the coins (%d)" % g.coins)
 	mb._cancel()
 	await mb.finish(true, false)
 
@@ -422,7 +433,8 @@ func _house() -> void:
 	h._follow()
 	_check(String(h._held.get("why", "x")) == "", "house: the tea set fits (%s)" % String(h._held.get("why", "")))
 	await h._set_down()
-	_check(h._held.is_empty() and h._last_piece == "tea_set", "house: the hand lets go after setting it down; the bar keeps it")
+	_check(not h._held.is_empty() and String(h._held.piece) == "tea_set", "house: the next tea set stays in hand")
+	h._drop()
 	await process_frame
 	var tid: String = ""
 	for it in load("res://src/features/farm/house_rules.gd").items(g):

@@ -3489,11 +3489,11 @@ msgstr "Nessuno è in attesa."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "Qui non abita ancora nessuno: presto arriverà qualcuno finché c'è posto."
 
+msgid "None left: Buy one more (bottom left)"
+msgstr "Non ne restano: «Comprane un altro» (in basso a sinistra)"
+
 msgid "None left: buy more in the Shop"
 msgstr "Non ne restano: comprane altri nel Negozio"
-
-msgid "None left: buy more in the Shop (Place... → Shop)."
-msgstr "Non ne restano: comprane altri nel Negozio (Posiziona… → Negozio)."
 
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "Non ne restano: comprane un altro, o di più in Posiziona…"

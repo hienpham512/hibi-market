@@ -766,6 +766,7 @@ func _build_bar() -> void:
 	_bar.buy_more_pressed.connect(_buy_one_more)
 	_bar.current_pressed.connect(_take_another)
 	_bar.bind(session)
+	_bar.show_coins(game)
 	add_child(_bar)
 	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)  # (polish-03 #29: no text inside but why a piece can't stand there)
 	_hint.anchor_left = 0.5
@@ -835,6 +836,8 @@ func _buy_one_more() -> void:
 	if _held.is_empty():
 		_choose("")
 		_take(_last_piece, "")
+	else:
+		_follow()  # (green again now that one is in the box)
 
 
 ## How many of a piece are left to place: the box, plus the cart, less what was set down from the cart.
@@ -932,7 +935,7 @@ func _follow() -> void:
 
 
 const WHY: Dictionary = {&"out_of_house": "Inside one room, clear of the walls", &"wrong_room": "This piece belongs in another room",
-	&"occupied": "Something is already here", &"none_left": "None left: buy more in the Shop",
+	&"occupied": "Something is already here", &"none_left": "None left: Buy one more (bottom left)",
 	&"room_closed": "This room opens when you make the house bigger"}
 const _WORDS_WHY2: Array = ["This room opens when you make the house bigger", "Lights on / off", "Make it bigger"]  # i18n
 const _WORDS_WHY: Array = ["Inside one room, clear of the walls", "This piece belongs in another room", "Something is already here",  # i18n
@@ -978,7 +981,8 @@ func _set_down() -> void:
 		_foot.visible = false
 		_refresh()
 		if id.is_empty():
-			_last_piece = piece  # (the owner, 12 Dec: the hand lets go, no copy over it; the bar keeps it to take another)
+			_take(piece, "")  # (the owner, 12 Dec: the next one stays in hand; red when none is left: Buy one more)
+			_held.turn = turn
 
 
 ## A piece from the cart: shown where it goes; placed (and paid for) when Done pays for the cart.
@@ -997,7 +1001,8 @@ func _set_down_from_cart(piece: String, at: Vector2, turn: int) -> void:
 		n.visible = true
 		session.take("furniture:" + piece, 0))
 	play._sound(&"knock")
-	_last_piece = piece
+	_take(piece, "")
+	_held.turn = turn
 
 
 ## Delete / Put back: the held piece (or the chosen one) back into the furniture box.

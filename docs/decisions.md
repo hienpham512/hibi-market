@@ -5225,3 +5225,20 @@ it only showed once a piece was moved (or a building upgraded).
   rebuild) over lanterns, benches, a vegetable stall and sakura trees: drawn = saved at every step but "moving",
   where the original is hidden under the ghost by design. Tests 371 pass (+ the known placeholder budget); smoke play
   no errors (market median 10.0 ms).
+
+## D378 — The thing in hand stays in hand; the coins shown while building (12 Dec 2026)
+The owner: "When the item is selected in build mode it should keep letting the player place it, like showing the
+cursor: if it is still in stock it shows a green footprint, if not red, so the player can click Buy one more. Also
+the Place modal and build mode should show the currency, so the player knows how many coins they have left."
+Replaces D376's "the hand lets go after placing" (the real duplicate was D377's).
+- After a piece is set down, the next one stays in hand, in the farm, the market and the farmhouse. Its footprint is
+  green while one is left, red when none is, with "None left: Buy one more (bottom left)" beside the mouse (market,
+  farmhouse) and the count beside Place… ("×0"). Buy one more pays at once and the same piece turns green. The
+  market's count beside Place… is now kept true every frame while a piece is in hand.
+- `CoinsTag` (src/ui/game/coins_tag.gd): the coin picture and the amount, followed every frame. In build mode it
+  stands top left (the HUD steps aside: `BuildBar.show_coins`); in Place… and the shop outside build mode it stands
+  in the title row, before the ✕.
+- Test: build probe 62 checks, 0 fails (the next stays in hand in each place; none left: red with the Buy one more
+  reason; Buy one more pays and it is no longer red; the bar's coins and Place…'s coins equal the player's). Shots
+  b5_market_after (green, ×1), b5_market_none (red, ×0, the reason), b5_market_place (coins in the title row),
+  b3_farm_hold (coins top left) in docs/screenshots/polish05. Tests 371 pass (+ the known placeholder budget).

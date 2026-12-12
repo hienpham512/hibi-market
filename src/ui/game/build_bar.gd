@@ -40,6 +40,7 @@ var _current_pic: TextureRect
 var _current_name: Label
 var _buy_more: Button
 var _xs: Dictionary = {}           # (polish-04 #10: id -> the small ✕ over a thing placed this session)
+var _coins: CoinsTag               # (the owner, 12 Dec: the coins left, top left)
 
 
 ## `extras`: [[line icon, tooltip, Callable]], small buttons beside Place… (the farmhouse: turn the view).
@@ -49,6 +50,24 @@ static func make(extras: Array = []) -> BuildBar:
 	bar.add_to_group(&"build_ui")
 	bar._build(extras)
 	return bar
+
+
+## The owner, 12 Dec: the player's coins top left while building (the HUD steps aside).
+func show_coins(game: GameState) -> void:
+	if _coins != null:
+		return
+	var box: UiPanel = UiPanel.make(&"tag", Vector4(14, 6, 14, 6))
+	box.name = "CoinsBox"
+	box.offset_left = 20
+	box.offset_top = 16
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(box)
+	_coins = CoinsTag.make(game, 14)
+	box.add_child(_coins)
+
+
+func coins_tag() -> CoinsTag:
+	return _coins
 
 
 func bind(session: BuildSession) -> void:

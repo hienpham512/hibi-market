@@ -106,8 +106,9 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
   Shop. A shop card opens the quantity pop-up; "Buy" pays at once and the things wait in Owned. No cart (D376),
   except the farm's plots, still bought as they are set down and paid on Done.
 - An owned card takes one in hand: its footprint is green, red where it can't stand (the market shows the reason
-  beside the mouse). The × over it stops placing. Once it is set down the hand lets go (D376); the bar keeps it beside
-  Place…: click its picture to take another, or Buy one more (paid at once, then in hand).
+  beside the mouse). The × over it stops placing. After it is set down the next stays in hand (D378): green while one
+  is left, red at none ("None left: Buy one more"); Buy one more beside Place… pays at once. The coins stand top left
+  while building and in Place…'s title row.
 - A placed thing is chosen by clicking its model, not its footprint (D376); a path or plaza tile by its cell.
 - A click on a placed thing: Move, Put back, Sell (50%), Destroy. Trees: Move, or Clear with the cleaning tool for
   half back. Plots and buildings: Move.
@@ -152,7 +153,7 @@ placed), Rare customers (met). A page is found once it has happened; half a sect
   The chapter card's "?" gives the next step and points at the building, field or button it is done at.
 - **Levelling:** 500 × n^1.6 XP a level (about 20–30 minutes for level 2); a harvest gives its crop's XP once.
 - **Build mode (farm and market only):** Place… opens on what you own, the shop's sections below it (bought at once:
-  D376); pick one and place it (right click or Esc lets go; after setting it down the hand lets go); each thing placed this session has a small ✕; clicking a placed thing
+  D376); pick one and place it (right click or Esc lets go; it stays in hand to place more, red when none is left); each thing placed this session has a small ✕; clicking a placed thing
   shows a green footprint and small buttons over it (✕, Move, Sell, Put back); beside Place… the thing in hand and
   Buy one more; Save keeps it all and stays, Done and Discard ask. Planted trees can be moved; Tama's Trees →
   Plant trees is a build mode for trees only.

@@ -15,6 +15,7 @@ static func open_place(play: GamePlay, session: BuildSession, title_text: String
 		sections: Array = [], first: int = 0, on_bought: Callable = Callable()) -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.head_extra = CoinsTag.make(play.game, 14)  # (the owner, 12 Dec: the coins left, in the title row)
 	w.tabs = [["storehouse", GameLanguage.t("Owned"), func(win: CatalogWindow) -> void:
 		var any: bool = false
 		for e: Dictionary in (owned_fn.call() as Array):
@@ -67,6 +68,7 @@ static func _shop_card(play: GamePlay, win: CatalogWindow, e: Dictionary, on_bou
 static func open_shop(play: GamePlay, title_text: String, sections: Array, first: int = 0) -> CatalogWindow:
 	var w := CatalogWindow.new()
 	w.title = title_text
+	w.head_extra = CoinsTag.make(play.game, 14)
 	for s: Array in sections:
 		var entries: Array = s[2]
 		w.tabs.append([String(s[0]), String(s[1]), func(win: CatalogWindow) -> void:

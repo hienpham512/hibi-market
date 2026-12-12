@@ -3803,7 +3803,7 @@ func _build_shot(name: String) -> void:
 		builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.62, 0.5)
 		get_viewport().warp_mouse(builder._mouse)
 		return
-	if name in ["b5_market_place", "b5_market_after"]:  # (the owner, 12 Dec: Place… with Owned first; the hand lets go)
+	if name in ["b5_market_place", "b5_market_after", "b5_market_none"]:  # (the owner, 12 Dec: Place… with Owned first; the hand lets go)
 		places.switch_to(&"market")
 		await get_tree().create_timer(1.2).timeout
 		var mk := places.places[&"market"] as MarketBase
@@ -3821,6 +3821,10 @@ func _build_shot(name: String) -> void:
 		get_viewport().warp_mouse(builder._mouse)
 		await get_tree().create_timer(0.3).timeout
 		await builder._try_place(true)
+		if name == "b5_market_none":  # (none left: red, "Buy one more")
+			game.build_inventory["decor_lantern_post"] = 0
+			builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.22, 0.6)
+			get_viewport().warp_mouse(builder._mouse)
 		return
 	places.switch_to(&"farm")
 	await get_tree().create_timer(1.2).timeout

@@ -3489,11 +3489,11 @@ msgstr "기다리는 사람이 없어요."
 msgid "Nobody lives here yet: someone moves in soon while there is room."
 msgstr "아직 아무도 살지 않아요. 자리가 있으면 곧 누군가 이사 와요."
 
+msgid "None left: Buy one more (bottom left)"
+msgstr "남은 게 없어요: '하나 더 사기'(왼쪽 아래)"
+
 msgid "None left: buy more in the Shop"
 msgstr "남은 게 없어요: 상점에서 더 사세요"
-
-msgid "None left: buy more in the Shop (Place... → Shop)."
-msgstr "남은 게 없어요: 상점에서 더 사세요 (배치… → 상점)."
 
 msgid "None left: buy one more, or buy more in Place…"
 msgstr "남은 게 없어요: 하나 더 사거나 '놓기…'에서 더 사세요."
