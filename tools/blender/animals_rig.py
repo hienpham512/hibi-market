@@ -162,15 +162,19 @@ def cone(a, b, r0, r1, segs=24, bend=None):
     return ob
 
 
-def leaf(base, tip, width, thick, cup=0.3, segs=20, round_tip=0.0):
+def leaf(base, tip, width, thick, cup=0.3, segs=20, round_tip=0.0, side_dir=None):
     """An ear: a leaf from base to tip, thin, cupped (its front hollow)."""
     base, tip = Vector(base), Vector(tip)
     d = tip - base
     L = d.length
     fwd = d.normalized()
-    side = fwd.cross(Vector((0, 1, 0)))
-    if side.length < 0.2:
-        side = fwd.cross(Vector((1, 0, 0)))
+    if side_dir is not None:  # (its width along a given direction: a feather lying flat on the body)
+        sd = Vector(side_dir)
+        side = sd - fwd * sd.dot(fwd)
+    else:
+        side = fwd.cross(Vector((0, 1, 0)))
+        if side.length < 0.2:
+            side = fwd.cross(Vector((1, 0, 0)))
     side.normalize()
     nrm = side.cross(fwd).normalized()
     bm = bmesh.new()
@@ -1216,30 +1220,41 @@ def chibi_bird(name, S):
     # the scalloped collar where the head meets the body
     if S.get("collar_feathers", True):
         ring_z = HEAD.z - hr * K * 0.78
-        for k_ in range(14):
-            a = k_ / 14.0 * math.tau
+        for k_ in range(18):  # (soft overlapping scallops, rounded, bulging a little outward)
+            a = k_ / 18.0 * math.tau
             d = Vector((math.cos(a), math.sin(a) * 0.92, 0))
-            root = surface(body, Vector((HEAD.x, HEAD.y, ring_z + 0.02 * K)), d + Vector((0, 0, -0.1)), sink=0.004 * K)
-            tip = root + d * 0.012 * K + Vector((0, 0, -0.05 * K))
-            fe = leaf(tuple(root), tuple(tip), 0.06 * K, 0.012 * K, cup=0.35, round_tip=1.0)
+            root = surface(body, Vector((HEAD.x, HEAD.y, ring_z + 0.02 * K)), d + Vector((0, 0, -0.1)), sink=0.006 * K)
+            tip = root + d * 0.016 * K + Vector((0, 0, -0.045 * K))
+            fe = leaf(tuple(root), tuple(tip), 0.072 * K, 0.016 * K, cup=0.3, round_tip=1.0, side_dir=(-d.y, d.x, 0))
             solid(f"Collar{k_}", fe, "Chest", None)
             feather_paint(fe, feather, edge, root, tip)
             extras.append(fe)
-    # wings: three layered rounded feathers on each side
+    if S.get("skirt", True):  # (a ring of little feathers above the legs: the chick's feathered "pants")
+        ring_z = lz * K + 0.05 * K
+        for k_ in range(16):
+            a = k_ / 16.0 * math.tau
+            d = Vector((math.cos(a), math.sin(a), 0))
+            root = surface(body, Vector((BODY.x, BODY.y, ring_z + 0.03 * K)), d + Vector((0, 0, -0.25)), sink=0.004 * K)
+            tip = root + d * 0.012 * K + Vector((0, 0, -0.04 * K))
+            fe = leaf(tuple(root), tuple(tip), 0.058 * K, 0.014 * K, cup=0.3, round_tip=1.0, side_dir=(-d.y, d.x, 0))
+            solid(f"Skirt{k_}", fe, "Hips", None)
+            feather_paint(fe, feather, edge, root, tip)
+            extras.append(fe)
+    # wings: rounded feathers lying flat on each side, layered from the shoulder down and back
     for sd, sx in (("L", -1), ("R", 1)):
-        sh = surface(body, BODY + v(0, -0.04, 0.03), (sx, -0.1, 0.2), sink=0.01 * K)
-        for k_ in range(3):
-            root = sh + v(0, 0.015 * k_, -0.015 * k_)
-            tip = root + v(sx * 0.02, 0.06 + 0.02 * k_, -0.1 - 0.01 * k_)
-            fe = leaf(tuple(root), tuple(tip), (0.075 - 0.01 * k_) * K, 0.016 * K, cup=-0.25 * sx, round_tip=1.0)
+        sh = surface(body, BODY + v(0, -0.02, 0.04), (sx, 0.0, 0.25), sink=0.006 * K)
+        for k_ in range(4):
+            root = surface(body, BODY + v(0, -0.02 + 0.022 * k_, 0.04 - 0.012 * k_), (sx, 0.05 + 0.1 * k_, 0.2), sink=0.004 * K)
+            tip = root + v(sx * 0.008, 0.025 + 0.012 * k_, -0.11 + 0.01 * k_)
+            fe = leaf(tuple(root), tuple(tip), (0.07 - 0.006 * k_) * K, 0.016 * K, cup=0.3, round_tip=1.0, side_dir=(0, 1, 0.3))
             solid(f"Wing{sd}{k_}", fe, f"Wing{sd}", None)
             feather_paint(fe, S.get("wing_c", feather), S.get("wing_tip", edge), root, tip)
             extras.append(fe)
     # tail feathers
-    tail_root = surface(body, BODY, (0, 1.0, 0.45), sink=0.015 * K)
-    for k_, a in enumerate(S.get("tail_fan", (-0.5, -0.17, 0.17, 0.5))):
-        tip = tail_root + v(math.sin(a) * 0.05, 0.05, 0.09 * S.get("tail_up", 1.0))
-        fe = leaf(tuple(tail_root), tuple(tip), 0.05 * K, 0.014 * K, cup=0.3, round_tip=1.0)
+    tail_root = surface(body, BODY, (0, 1.0, 0.35), sink=0.015 * K)
+    for k_, a in enumerate(S.get("tail_fan", (-0.6, -0.3, 0.0, 0.3, 0.6))):  # (a fan of rounded feathers out the back)
+        tip = tail_root + v(math.sin(a) * 0.06, 0.08, (0.04 + 0.02 * math.cos(a * 2)) * S.get("tail_up", 1.0))
+        fe = leaf(tuple(tail_root), tuple(tip), 0.045 * K, 0.016 * K, cup=0.25, round_tip=1.0, side_dir=(math.cos(a), -math.sin(a), 0))
         solid(f"Tail{k_}", fe, "Tail1", None)
         feather_paint(fe, S.get("tail_c", feather), S.get("tail_tip", edge), tail_root, tip)
         extras.append(fe)
@@ -1272,10 +1287,10 @@ def chibi_bird(name, S):
         solid("Beak", beak, "Head", None)
         paint(beak, lambda p, n: S["beak_c"].lerp(S["beak_c"] * 0.82, _smooth(0.0, -0.02 * K, p.z - front.z)), height)
         extras.append(beak)
-    if S.get("comb"):
-        for k_, (dy, h) in enumerate(((-0.04, 0.06), (0.0, 0.075), (0.035, 0.055))):
-            root = surface(body, HEAD, (0, dy * 6.0, 1.0), sink=0.01 * K)
-            co = leaf(tuple(root), tuple(root + v(0, dy * 0.6 - 0.01, h)), 0.05 * K, 0.018 * K, cup=0.1, round_tip=1.0)
+    if S.get("comb"):  # (a chunky soft comb: round lobes, the middle one tallest, flattened side to side)
+        for k_, (dy, r_, up) in enumerate(((-0.035, 0.03, 0.02), (0.0, 0.038, 0.035), (0.033, 0.03, 0.02))):
+            root = surface(body, HEAD, (0, dy * 6.0 - 0.15, 1.0), sink=0.012 * K)
+            co = uv_ball(tuple(root + v(0, 0, up)), r_ * K, (0.5, 0.95, 1.2), segs=32)
             solid(f"Comb{k_}", co, "Head", None)
             paint(co, lambda p, n: S["comb"], height)
             extras.append(co)
@@ -1296,14 +1311,14 @@ def chibi_bird(name, S):
     for sd, sx in (("L", -1), ("R", 1)):
         top = surface(body, BODY, (sx * 0.45, 0.05, -1.0), sink=0.02 * K)
         foot = Vector((top.x, top.y - 0.01 * K, 0.012 * K))
-        lg = cone(tuple(top), tuple(foot), 0.024 * K, 0.019 * K, segs=20)
+        lg = cone(tuple(top), tuple(foot), S.get("leg_r", 0.024) * K, S.get("leg_r", 0.024) * 0.85 * K, segs=24)
         solid(f"Leg{sd}", lg, f"Shin{sd}", None)
         paint(lg, lambda p, n: legs_c * (0.92 if (int(p.z / (0.012 * K)) % 2) else 1.0), height)  # (scaly bands)
         extras.append(lg)
         for k_, a in enumerate((-0.5, 0.0, 0.5, math.pi)):
             ln = 0.045 if a != math.pi else 0.025
             tip = foot + v(math.sin(a) * ln, -math.cos(a) * ln, -0.006)
-            toe = cone(tuple(foot), tuple(tip), 0.013 * K, 0.006 * K, segs=14)
+            toe = cone(tuple(foot), tuple(tip), S.get("toe_r", 0.013) * K, S.get("toe_r", 0.013) * 0.55 * K, segs=16)
             solid(f"Toe{sd}{k_}", toe, f"Foot{sd}", None)
             paint(toe, lambda p, n: legs_c, height)
             extras.append(toe)
@@ -1345,7 +1360,8 @@ def hen_colour(p, n, c):
 def a01_chicken():
     chibi_bird("a01_chicken", dict(k=1.25, body_c=rgb(250, 232, 196), colour=hen_colour, feather_c=rgb(250, 232, 196), edge_c=rgb(236, 210, 166),
                                    wing_c=rgb(248, 228, 190), wing_tip=rgb(232, 204, 160), tail_c=rgb(244, 166, 70), tail_tip=rgb(236, 150, 56),
-                                   comb=rgb(214, 58, 48), beak_c=rgb(244, 168, 56), leg_c=rgb(244, 156, 60)))
+                                   comb=rgb(214, 58, 48), beak_c=rgb(244, 168, 56), leg_c=rgb(244, 156, 60), leg=0.045, leg_r=0.034,
+                                   toe_r=0.017))
 
 
 def duck_colour(p, n, c):
@@ -1364,7 +1380,7 @@ def a05_duck():
     chibi_bird("a05_duck", dict(k=1.1, body_c=rgb(236, 234, 228), colour=duck_colour, feather_c=rgb(236, 234, 228), edge_c=rgb(220, 218, 212),
                                 wing_c=rgb(214, 208, 198), wing_tip=rgb(70, 96, 170), tail_c=rgb(246, 244, 240), tail_tip=rgb(40, 40, 40),
                                 bill=True, beak_c=rgb(244, 192, 64), leg_c=rgb(246, 140, 50), webbed=True, bl=1.25, bh=0.85, neck=0.17, hr=0.115,
-                                collar_feathers=False, tail_fan=(-0.25, 0.0, 0.25), tail_up=0.8, iris=rgb(40, 30, 26)))
+                                collar_feathers=False, skirt=False, tail_fan=(-0.25, 0.0, 0.25), tail_up=0.8, iris=rgb(40, 30, 26)))
 
 
 def heron_colour(p, n, c):
@@ -1379,7 +1395,7 @@ def a06_heron():
     chibi_bird("a06_heron", dict(k=1.6, body_c=rgb(184, 192, 202), colour=heron_colour, feather_c=rgb(184, 192, 202), edge_c=rgb(150, 158, 170),
                                  wing_c=rgb(166, 174, 186), wing_tip=rgb(80, 86, 98), tail_c=rgb(166, 174, 186), tail_tip=rgb(120, 128, 140),
                                  beak_c=rgb(236, 196, 80), beak_len=0.14, leg_c=rgb(150, 130, 90), leg=0.2, neck=0.24, hr=0.1, crest=rgb(40, 40, 46),
-                                 collar_feathers=False, iris=rgb(200, 170, 60)))
+                                 collar_feathers=False, skirt=False, iris=rgb(200, 170, 60)))
 
 
 # (the cow: the owner's own model, rigged by animals_tripo.py; a02_cow() here is the procedural one, kept for reference)
