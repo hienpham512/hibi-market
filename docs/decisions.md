@@ -5935,3 +5935,30 @@ the common table. MarketRules.room uses it. A seller never stocks what the taken
 still need (held_for_orders; refused "held_for_orders"); the order board's offers aren't held (they come and go).
 tools/data/town_buildings.py has the table, but is behind the data (it lacks the goods stall, D415): the line was added
 to each .tres by hand. Test test_stall_limits.gd; 408 pass (+ the known placeholder budget).
+
+## D437 — A taken order can't be changed, only cancelled (13 Dec 2026)
+The owner: "a taken order has no Change". The taken orders' rows show only Cancel (D420); change_order accepts only
+the order board's list.
+
+## D438 — Helpers walk on dry ground like the customers (13 Dec 2026)
+The owner: "why are helpers walking under the water? they should be like the NPCs". PlaceBase.dry_route (FarmLife's
+D252 way for any place: along the paths, never across water without a bridge or deck): the order takers walk it to
+customers and when strolling; no dry way, they don't go. On the farm, a helper with no dry way to a job used to walk
+straight there through the water: now they don't walk (the work is done from where they are).
+
+## D439 — The factory keeper leaves two places in each factory for the order keeper (13 Dec 2026)
+The owner: "the factory keeper leaves 2 slots in the factory so the order keeper can make the orders' goods". While an
+order keeper is hired, the factory keeper fills each factory's line to its size less 2 (at least 1).
+
+## D440 — The order keeper never waits on a batch; what he makes stays off the stalls (13 Dec 2026)
+The owner: "the order keeper is stuck because the goods aren't done: while they cook he prepares other orders; what he
+makes isn't stocked in the stalls, to avoid the loop". MarketRules.coming (the factories' batches cooking, done or
+queued, the crops growing) counts as had in keeper_needs: nothing made twice (eight imo yokan were queued for an
+order before), he goes on to the next order. With an order keeper, sellers also leave the order board's goods
+(held_for_orders). A copy of the owner's save, two minutes: castella, matcha latte, sesame tea started, three
+requests given, two board orders filled. Test test_keeper_queue.gd (cooking counts).
+
+## D441 — The factory keeper puts one of each good in a factory's line (13 Dec 2026)
+The owner: "the factory keeper makes one item each in the factory, to avoid making one item over and over". A recipe
+already cooking or queued in that factory waits its turn: the keeper picks another. 409 pass (+ the known placeholder
+budget); smoke play no errors.

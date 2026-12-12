@@ -23,3 +23,16 @@ func test_queue_order_and_holding() -> void:
 	game.add_item(&"egg", 1)
 	assert_eq(String(MarketRules.keeper_ready(game).get("id", "")), "t2", "the taker's order is ready first")
 	game.free()
+
+
+func test_what_is_cooking_counts() -> void:  # (D440)
+	var game := GameState.new()
+	game.saving = false
+	game.load_data()
+	game.taken = [{"id": "t1", "who": "c01_hana", "items": {"mochi": 2}, "ends": 900}]
+	assert_eq(int(MarketRules.keeper_needs(game).get("mochi", 0)), 2, "two mochi short")
+	game.queues["sweets_kitchen"] = [{"recipe": "mochi"}]
+	game.crafting["sweets_kitchen"] = {"recipe": "mochi", "start": 0, "end": 99}
+	assert_true(MarketRules.keeper_needs(game).is_empty(), "two cooking: nothing more to make, on to the next order")
+	game.free()
+

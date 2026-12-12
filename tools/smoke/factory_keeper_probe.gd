@@ -38,6 +38,8 @@ func _process(delta: float) -> bool:
 		if t > 60.0:
 			var after: Dictionary = _state(pl)
 			print("KEEPER after  ", after)
+			for ws in pl.play.game.queues:  # (D441: one of each recipe in line)
+				print("KEEPER line ", ws, " ", (pl.play.game.queues[ws] as Array).map(func(j): return String(j.recipe)), " cooking ", String(pl.play.game.crafting.get(ws, {}).get("recipe", "")))
 			var changed: int = 0
 			for ws in after:
 				if str(after[ws]) != str(before.get(ws, "")):

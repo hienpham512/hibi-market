@@ -123,7 +123,7 @@ func send(id: String, go: Vector3, face: Vector3) -> bool:
 		and not farm.crosses_water(Vector2(c.position.x, c.position.z), Vector2(go.x, go.z))
 	var way: PackedVector3Array = PackedVector3Array([go]) if straight else _route(c.position, go)  # (near: straight there)
 	if way.is_empty():
-		way = PackedVector3Array([go])
+		return false  # (D438: no dry way there: they don't wade across; the work is done from where they are)
 	r["job"] = {"go": way[way.size() - 1], "face": face}  # (where the way ends: never across water, D252)
 	r["arrived"] = false
 	c.walk(way)

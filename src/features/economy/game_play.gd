@@ -4687,8 +4687,7 @@ func _taken_row(o: Dictionary) -> Control:
 	var tools := VBoxContainer.new()
 	tools.add_theme_constant_override(&"separation", 4)
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
-	tools.add_child(_change_buttons("taken", String(o.id)))  # (polish-02 #46)
-	tools.add_child(_cancel_button(o))  # (D420)
+	tools.add_child(_cancel_button(o))  # (D420; D437, the owner 13 Dec: "a taken order has no Change": only Cancel)
 	row.add_child(tools)
 	var b: Button = Icons.round_button("check", tr("Deliver"), 46.0, &"primary")
 	b.disabled = not OrderRules.ready_to_deliver(game, o)
@@ -6699,8 +6698,8 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		var crop: String = ""
 		for id: Variant in need:
 			var it: ItemData = game.items.get(StringName(id)) as ItemData
-			if _sowable(it, paddy) and _growing_amount(String(id)) < int(need[id]):  # (D431: what grows already counts: no more plots
-				crop = String(id)  # sown than the orders lack)
+			if _sowable(it, paddy):  # (D440: the needs already count what grows: MarketRules.coming)
+				crop = String(id)
 				break
 		if crop.is_empty():
 			continue
@@ -6772,16 +6771,6 @@ func _order_work(who: String, farm: FarmBase) -> void:
 		if need.is_empty():
 			break
 	await _grow_for(who, farm, grow)
-
-
-## D431: how much of a crop is growing in the fields now (each plot's harvest).
-func _growing_amount(crop: String) -> int:
-	var it: ItemData = game.items.get(StringName(crop)) as ItemData
-	var n: int = 0
-	for key: Variant in game.fields:
-		if String((game.fields[key] as Dictionary).get("crop", "")) == crop and MarketRules.growth(game, String(key)) >= 0.0:
-			n += it.harvest if it != null else 1
-	return n
 
 
 ## D431: the order keeper hands an order over: a customer's (deliver_order), a neighbour's (give_request), the order
@@ -6887,6 +6876,9 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 
 
 ## A workshop kept going: collect what is done, then queue the first recipe that can be made (while under 20 of it).
+const ORDER_SLOTS: int = 2
+
+
 func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 	var slot: BuildingSlot = farm.layout.building(StringName(ws))
 	if slot == null:
@@ -6900,13 +6892,21 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 			_staff_float(farm, slot.position + Vector3(0, 3, 0), "+%d" % int(r.data.count))
 			return true
 	var used: int = (1 if game.crafting.has(ws) else 0) + MarketRules.queued(game, ws).size()
-	if used >= MarketRules.queue_size(MarketRules.factory_step(game, ws)):
+	var room: int = MarketRules.queue_size(MarketRules.factory_step(game, ws))
+	if MarketRules.role_count(game, "orders") + MarketRules.role_count(game, "errands") > 0:  # (D439, the owner 13 Dec: "the factory keeper leaves 2 places in each
+		room = maxi(1, room - ORDER_SLOTS)  # factory for the order keeper's goods")
+	if used >= room:
 		return false
 	# (D407: what to make: the orders' goods and the market's, shared 40 / 60 by the weighted scheduler; then any
 	# recipe under 20 made, as before)
 	var makeable: Array[RecipeData] = []
+	var in_line: Dictionary = {}  # (D441, the owner 13 Dec: "the factory keeper makes one of each item in a factory, never
+	if game.crafting.has(ws):  # the same one over and over": a recipe already cooking or queued here waits its turn)
+		in_line[String(game.crafting[ws].get("recipe", ""))] = true
+	for job: Variant in MarketRules.queued(game, ws):
+		in_line[String((job as Dictionary).get("recipe", ""))] = true
 	for recipe: RecipeData in _recipes_for(ws):
-		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20:
+		if recipe.unlock_level > game.level or game.count(recipe.output) >= 20 or in_line.has(String(recipe.id)):
 			continue
 		var have: bool = true
 		for item: Variant in recipe.inputs:
@@ -7337,7 +7337,10 @@ func _taker_reach(who: String, customer: String) -> bool:
 			return true
 		if aim == Vector3.INF or aim.distance_to(them.global_position) > 0.8:
 			aim = them.global_position
-			c.walk(PackedVector3Array([them.global_position - to_them.normalized() * 1.0]), true)
+			var way: PackedVector3Array = market.dry_route(c.position, them.global_position - to_them.normalized() * 1.0)
+			if way.is_empty():
+				return false  # (D438: no dry way to them: never across the water)
+			c.walk(way, true)
 		await get_tree().create_timer(0.25).timeout
 		waited += 0.25
 	return false
@@ -7354,7 +7357,9 @@ func _taker_stroll(who: String) -> void:
 		return
 	var them: Node3D = people[randi() % people.size()]
 	var off := Vector3(randf_range(-1.5, 1.5), 0, randf_range(-1.5, 1.5))
-	c.walk(PackedVector3Array([them.global_position + off]), true)
+	var way: PackedVector3Array = market.dry_route(c.position, them.global_position + off)  # (D438: on dry ground)
+	if not way.is_empty():
+		c.walk(way, true)
 
 
 var _taker_nodes: Dictionary = {}  # who -> MarketCharacter

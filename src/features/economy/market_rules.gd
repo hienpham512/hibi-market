@@ -988,6 +988,9 @@ static func held_for_orders(state: GameState, item: String) -> int:
 		var ask: Dictionary = state.requests[who]
 		if String(ask.item) == item:
 			n += int(ask.count)
+	if role_count(state, "orders") + role_count(state, "errands") > 0:  # (D440: with an order keeper, the board's too:
+		for o: Variant in state.orders:  # what he makes for them never goes onto a stall)
+			n += int(((o as Dictionary).get("items", {}) as Dictionary).get(item, 0))
 	return n
 
 
@@ -2047,15 +2050,37 @@ static func keeper_ready(state: GameState) -> Dictionary:
 	return {}
 
 
+## D440 (the owner 13 Dec: "the order keeper is stuck waiting for goods not done yet: while they cook he prepares
+## the other orders"): what is on its way: the factories' batches (cooking, done, queued) and the crops growing.
+static func coming(state: GameState) -> Dictionary:
+	var out: Dictionary = {}
+	var jobs: Array = []
+	for ws: Variant in state.crafting:
+		jobs.append(state.crafting[ws])
+	for ws: Variant in state.queues:
+		jobs.append_array(state.queues[ws] as Array)
+	for job: Variant in jobs:
+		var recipe: RecipeData = state.recipes.get(StringName(String((job as Dictionary).get("recipe", "")))) as RecipeData
+		if recipe != null:
+			out[String(recipe.output)] = int(out.get(String(recipe.output), 0)) + recipe.output_count
+	for key: Variant in state.fields:
+		var crop: ItemData = state.items.get(StringName(String((state.fields[key] as Dictionary).get("crop", "")))) as ItemData
+		if crop != null and growth(state, String(key)) >= 0.0:
+			out[String(crop.id)] = int(out.get(String(crop.id), 0)) + crop.harvest
+	return out
+
+
 ## D431: what the keeper's orders still lack, in their order (the first order's goods first): item -> count short.
+## D440: what is cooking or growing counts as had: nothing made twice, the keeper goes on to the next order's goods.
 static func keeper_needs(state: GameState) -> Dictionary:
+	var on_way: Dictionary = coming(state)
 	var used: Dictionary = {}
 	var want: Dictionary = {}
 	for e: Variant in keeper_queue(state):
 		for id: Variant in (e.items as Dictionary):
 			var k := String(id)
 			var n: int = int(e.items[id])
-			var free: int = maxi(0, state.count(StringName(k)) - int(used.get(k, 0)))
+			var free: int = maxi(0, state.count(StringName(k)) + int(on_way.get(k, 0)) - int(used.get(k, 0)))
 			used[k] = int(used.get(k, 0)) + n
 			if n > free:
 				want[k] = int(want.get(k, 0)) + n - free
@@ -2231,7 +2256,7 @@ func _change_order(r: BackendRequest) -> BackendResult:
 	var list_name := String(r.payload.get("list", ""))
 	var id := String(r.payload.get("id", ""))
 	var pay := String(r.payload.get("pay", "coins"))
-	if not list_name in ["orders", "taken"] or not pay in ["coins", "fox"]:
+	if list_name != "orders" or not pay in ["coins", "fox"]:  # (D437: a taken order is cancelled, not changed)
 		return _no(&"bad_request")
 	var list: Array = game.orders if list_name == "orders" else game.taken
 	var at: int = -1

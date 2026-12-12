@@ -874,9 +874,40 @@ func crosses_water(a: Vector2, b: Vector2) -> bool:
 	return false
 
 
+## D438 (the owner 13 Dec: "why are helpers walking under the water? they should walk like the NPCs"): the way from
+## one spot to another along the place's paths, never across water without a bridge or deck (FarmLife's D252 way, for
+## any place); the last leg is left out when it would cross water. Empty when no dry way is found.
+func dry_route(from: Vector3, to: Vector3) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var last := Vector2(from.x, from.z)
+	if not crosses_water(last, Vector2(to.x, to.z)):
+		out.append(to)  # (straight there is dry)
+		return out
+	if layout != null and not layout.walk_points.is_empty():
+		for p: Vector2 in layout.path(last, Vector2(to.x, to.z), _wet_link):
+			if not crosses_water(last, p):
+				out.append(Vector3(p.x, 0, p.y))
+				last = p
+	if not crosses_water(last, Vector2(to.x, to.z)):
+		out.append(to)
+	return out
+
+
+var _wet_links: Dictionary = {}  # (a * n + b) -> crosses water (cached; dropped when decks change)
+
+
+func _wet_link(a: int, b: int) -> bool:
+	var pts: PackedVector2Array = layout.walk_points
+	var key: int = mini(a, b) * pts.size() + maxi(a, b)
+	if not _wet_links.has(key):
+		_wet_links[key] = crosses_water(pts[a], pts[b])
+	return bool(_wet_links[key])
+
+
 ## Something was placed or removed: the decks are gathered again when next asked.
 func decks_changed() -> void:
 	_decks_dirty = true
+	_wet_links.clear()  # (D438: a new bridge may open a way)
 	if weather != null and weather.shelter != null:
 		weather.shelter.mark_dirty()  # (D213: and what is under a roof)
 
