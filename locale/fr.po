@@ -201,6 +201,9 @@ msgstr "%s × %s m"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d : %d utilisations en tout."
 
+msgid "%s's"
+msgstr "à %s"
+
 msgid "%s's order ran out: they left sad."
 msgstr "La commande de %s a expiré : partie toute triste."
 
@@ -1977,8 +1980,8 @@ msgstr "Paravent"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Les stands de nourriture cuisinent leurs plats avec vos ingrédients.\nChoisissez le nombre de portions et Cuisiner : une fois prêtes, elles vont directement sur l'étal."
 
-msgid "For rent"
-msgstr "À louer"
+msgid "For sale"
+msgstr "À vendre"
 
 msgid "For the %s."
 msgstr "Pour : %s."
@@ -1992,6 +1995,9 @@ msgstr "Panier de cueillette"
 msgid "Forest finds"
 msgstr "Trouvailles de la forêt"
 
+msgid "Forest store"
+msgstr "Boutique de la forêt"
+
 msgid "Forest tree"
 msgstr "Arbre de la forêt"
 
@@ -2003,6 +2009,9 @@ msgstr "Quarante ans que je cherche ce leurre. Le lac garde ses secrets."
 
 msgid "Found %d of %d"
 msgstr "%d sur %d trouvés"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "Vous avez trouvé quelque chose au marché ? Apportez-le ici. On en trouve dans les rues, au bord de l'eau et près des étals. Chaque retour rapporte %d銭 et la gratitude de son propriétaire (♥ +1)."
 
 msgid "Found: %s!"
 msgstr "Trouvé : %s !"
@@ -2988,11 +2997,14 @@ msgstr "Maison du métier à tisser"
 msgid "Lord of the market"
 msgstr "Seigneur du marché"
 
+msgid "Lost & Found"
+msgstr "Objets trouvés"
+
 msgid "Lost items"
 msgstr "Objets perdus"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "Les objets perdus sont rendus ici.\nTout ce que vous avez ramassé retourne d'un coup à ses propriétaires : cœurs, pièces et parfois un pourboire."
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "Objet perdu : %s"
@@ -3675,6 +3687,9 @@ msgstr "Ouvrez d'abord %s (Eaux)"
 msgid "Open Staff"
 msgstr "Ouvrir Personnel"
 
+msgid "Open land office"
+msgstr "Ouvrir le bureau foncier"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "Les places en plein air sont sous la neige : les clients veulent un abri ou de la chaleur."
 
@@ -4158,12 +4173,6 @@ msgstr "Ren joue de la flûte près du pont. Quand le marché s'anime, il joue p
 msgid "Renowned"
 msgstr "Renommé"
 
-msgid "Rent by the day"
-msgstr "Louer à la journée"
-
-msgid "Rent this land"
-msgstr "Louer ce terrain"
-
 msgid "Rent this land first."
 msgstr "Louez d'abord ce terrain."
 
@@ -4172,9 +4181,6 @@ msgstr "Loué"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "Loué : %s par jour, payé à minuit."
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "Louer ne demande pas d'actes : le loyer se paie chaque minuit, et vous pourrez acheter le terrain plus tard."
 
 msgid "Requests and orders"
 msgstr "Demandes et commandes"
@@ -4206,8 +4212,14 @@ msgstr "Réassort arrêté : l'entrepôt n'a plus de produits pour ce lieu. Réc
 msgid "Resume"
 msgstr "Reprendre"
 
-msgid "Return what you found"
-msgstr "Rendre ce que vous avez trouvé"
+msgid "Return"
+msgstr "Rendre"
+
+msgid "Return all"
+msgstr "Tout rendre"
+
+msgid "Returned"
+msgstr "Rendus"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Rendu à %s : ♥ +1 chacun"
@@ -5250,6 +5262,9 @@ msgstr "Ce sera notre nom"
 msgid "This land is yours."
 msgstr "Ce terrain est à vous."
 
+msgid "This land isn't yours yet"
+msgstr "Cette terre n'est pas encore à vous"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Il faut : %s. Achetez-en chez Tama (Outils). Chacun s'use après %d utilisations."
 
@@ -5718,8 +5733,8 @@ msgstr "Sans ombre ni éventail, ils mangent vite et partent tôt."
 msgid "Wood"
 msgstr "Bois"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "Bois, pierre, bambou, herbes et champignons repoussent un moment après la cueillette.\nLes scarabées des vieux arbres demandent le filet de la boutique d'Iwao."
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Bois, pierre, herbes et petites bêtes, récoltés avec des outils."
@@ -5795,6 +5810,9 @@ msgstr "Vous en avez %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "Vous en avez %d sur %d · chacun coûte plus cher"
+
+msgid "You haven't found anything yet."
+msgstr "Vous n'avez encore rien trouvé."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Il vous faut le bon outil : on en trouve de temps en temps en cultivant et en vendant."
@@ -5886,9 +5904,6 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi porte chance aux boutiques qu'elle aime. Elle observe la vôtre depuis trois nuits."
 
-msgid "a day"
-msgstr "par jour"
-
 msgid "a food stall"
 msgstr "un stand de nourriture"
 
@@ -5922,6 +5937,9 @@ msgstr "ceux qui achètent à manger s'assoient pour manger"
 msgid "for you to use"
 msgstr "pour votre usage"
 
+msgid "found %s ago"
+msgstr "trouvé il y a %s"
+
 msgid "grow rice in the fields."
 msgstr "cultivez du riz dans les champs."
 
@@ -5945,6 +5963,9 @@ msgstr "fabriquez-en au moulin à fourrage."
 
 msgid "nothing"
 msgstr "rien"
+
+msgid "returned, thanked"
+msgstr "rendu, remercié"
 
 msgid "seeds"
 msgstr "(graines)"

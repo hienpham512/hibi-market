@@ -3971,6 +3971,180 @@ def ship_sengoku2():
 
 ALL.update({"ship_sengoku_b": lambda: _world("ship_sengoku_b", ship_sengoku2)})
 
+def ship_gozabune():
+    """Polish-04 #27 (the owner: "a luxury ship always sits in the sea, about 4× bigger than the current ship: a big
+    beautiful landmark"): a lord's pleasure ship (gozabune), about 40 m: a long black-lacquered hull with a vermilion
+    wale and gold trim along its sheer, rows of oars, a high carved stem with a gold finial; amidships a two-storey
+    pavilion (yagura): vermilion posts, white shoji walls with dark lattice, a railed upper gallery, curved roofs of
+    dark copper tiles with gold ridge ends; red paper lanterns along every eave; tall banners at the stern; one mast
+    forward with a white sail of sewn strips and a vermilion crest; the great rudder."""
+    rnd = _plant_start(427)
+    L, B, D = 40.0, 9.6, 3.8
+    lacquer, vermilion, gold = rgb(34, 30, 30), rgb(176, 50, 36), rgb(214, 170, 74)
+    roof_tile = rgb(86, 94, 100)  # (dark copper tiles weathered grey-green: light enough to read their rows)
+    hull = _hull("Hull", L, B, D, lacquer, sheer=1.6, stern=2.2)
+    pat(hull, "grain", axis="x")
+    for k_ in range(9):  # (the planks' seams along the side)
+        z = -1.2 + k_ * 0.36
+        for sgn in (-1, 1):
+            _tube(f"Plank{sgn}{k_}", [(-17.5, sgn * (B / 2 - 0.35 - 0.06 * abs(k_ - 4)), z + 0.7), (0, sgn * (B / 2 + 0.02), z + 0.1),
+                                      (16.5, sgn * (B / 2 - 1.3 - 0.12 * k_), z + 0.9)], [0.035] * 3, rgb(22, 20, 20), ring=6, cap=False)
+    for sgn in (-1, 1):  # (the vermilion wale and the gold trim above it, following the sheer)
+        _tube(f"Wale{sgn}", [(-19.5, sgn * (B / 2 - 0.6), 3.6), (-8, sgn * (B / 2 + 0.08), 2.2), (8, sgn * (B / 2 + 0.08), 2.2),
+                             (19.6, sgn * 0.8, 3.4)], [0.26] * 4, vermilion, ring=8)
+        _tube(f"GoldTrim{sgn}", [(-19.6, sgn * (B / 2 - 0.55), 4.0), (-8, sgn * (B / 2 + 0.12), 2.62), (8, sgn * (B / 2 + 0.12), 2.62),
+                                 (19.8, sgn * 0.85, 3.85)], [0.07] * 4, gold, ring=6)
+        for i in range(22):  # (the oars, a long row each side, blades in the water)
+            x = -13.0 + i * 1.25
+            a = (x, sgn * (B / 2 + 0.1), 2.3)
+            b = (x - 0.9, sgn * (B / 2 + 4.2), -0.4)
+            _tube(f"Oar{sgn}_{i}", [a, b], [0.05, 0.05], rgb(120, 92, 62), ring=5, cap=False, smooth=1)
+            pat(box(f"OarBlade{sgn}_{i}", (0.5, 0.08, 0.9), (b[0] - 0.05, b[1], b[2] - 0.2), rgb(110, 84, 56), bevel=0.02,
+                    rot=(sgn * 0.62, 0, 0)), "grain", axis="z")
+    def half(t):  # (the hull's half width at t: 0 stern .. 1 bow, as _hull lofts it)
+        return B / 2 * (math.sin(math.pi * min(1.0, 0.12 + t * 0.95)) ** 0.55) * (0.9 if t < 0.1 else 1.0)
+
+    seg = 1.6
+    n_seg = int(L * 0.82 / seg)
+    for i in range(n_seg):  # (the deck in short pieces, each as wide as the hull is there: nothing sticks out)
+        x = -L * 0.41 + (i + 0.5) * seg
+        t = x / L + 0.5
+        wd = 2 * half(t) - 0.7
+        if wd < 0.8:
+            continue
+        pat(box(f"Deck{i}", (seg + 0.02, wd, 0.14), (x, 0, 2.05), rgb(168, 136, 98), bevel=0.01), "grain", axis="x")
+        for k_ in range(int(wd / 0.72)):
+            box(f"DeckSeam{i}_{k_}", (seg, 0.025, 0.02), (x, -wd / 2 + 0.36 + k_ * 0.72, 2.13), rgb(110, 88, 62), bevel=0)
+    # the stem: a high carved post sweeping up, a gold finial; the stern: the great rudder
+    _tube("Stem", [(19.4, 0, -0.8), (20.4, 0, 1.6), (20.9, 0, 4.4), (20.7, 0, 6.0)], [0.34, 0.3, 0.24, 0.18], lacquer, ring=12)
+    ball("StemFinial", 0.42, (20.7, 0, 6.35), gold, sc=(1.0, 1.0, 1.4))
+    _tube("StemCurl", [(20.7, 0, 6.0), (21.3, 0, 6.3), (21.4, 0, 5.8), (21.1, 0, 5.6)], [0.12, 0.1, 0.08, 0.06], gold, ring=8)
+    pat(blade("Rudder", [(0.0, 0.0), (-1.8, -0.3), (-2.6, -3.4), (-0.9, -4.2), (0.15, -1.4)], 0.26, rgb(60, 46, 36),
+              loc=(-19.6, 0, 2.2), kind="grain"), "grain", axis="z")
+    _tube("Tiller", [(-19.2, 0, 3.4), (-15.8, 0, 4.4)], [0.1, 0.08], rgb(110, 82, 56), ring=8)
+    # the pavilion (yagura): two storeys amidships-aft
+    px, pw, pd = -3.0, 16.0, 7.0
+    z0 = 2.12
+    h1 = 2.9
+    pat(box("Floor1", (pw, pd, 0.2), (px, 0, z0 + 0.1), rgb(120, 92, 66), bevel=0.03), "grain", axis="x")
+    for i in range(9):  # (vermilion posts along each long side, and the ends)
+        x = px - pw / 2 + 0.2 + i * (pw - 0.4) / 8
+        for sgn in (-1, 1):
+            pat(box(f"Post1_{sgn}_{i}", (0.24, 0.24, h1), (x, sgn * (pd / 2 - 0.12), z0 + 0.2 + h1 / 2), vermilion, bevel=0.03), "glaze")
+    for i in range(8):  # (white shoji walls between them, their dark lattice)
+        x0 = px - pw / 2 + 0.2 + i * (pw - 0.4) / 8
+        x1 = x0 + (pw - 0.4) / 8
+        for sgn in (-1, 1):
+            box(f"Shoji1_{sgn}_{i}", (x1 - x0 - 0.26, 0.05, h1 - 0.9), ((x0 + x1) / 2, sgn * (pd / 2 - 0.16), z0 + 0.2 + h1 / 2 + 0.15),
+                rgb(244, 236, 212), bevel=0.005)
+            for g in range(4):
+                box(f"Lattice1_{sgn}_{i}_{g}", (0.03, 0.06, h1 - 0.9), (x0 + 0.13 + (g + 1) * (x1 - x0 - 0.26) / 5, sgn * (pd / 2 - 0.13),
+                    z0 + 0.2 + h1 / 2 + 0.15), rgb(60, 44, 34), bevel=0)
+            box(f"Rail1_{sgn}_{i}", (x1 - x0 - 0.26, 0.08, 0.08), ((x0 + x1) / 2, sgn * (pd / 2 - 0.13), z0 + 0.2 + h1 / 2 + 0.15 + (h1 - 0.9) / 2),
+                rgb(60, 44, 34), bevel=0)
+            box(f"Kick1_{sgn}_{i}", (x1 - x0 - 0.26, 0.06, 0.5), ((x0 + x1) / 2, sgn * (pd / 2 - 0.14), z0 + 0.48), lacquer, bevel=0.01)
+    for sgn in (-1, 1):  # (the ends: wood panels with a gold crest disk)
+        pat(box(f"End1_{sgn}", (0.08, pd - 0.3, h1 - 0.2), (px + sgn * (pw / 2 - 0.1), 0, z0 + 0.2 + h1 / 2), rgb(130, 96, 66), bevel=0.01),
+            "grain", axis="y")
+        cyl(f"Crest1_{sgn}", 0.55, 0.06, (px + sgn * (pw / 2 - 0.04), 0, z0 + 1.9), gold, verts=32, rot=(0, math.pi / 2, 0))
+    _roof(rnd, "Roof1", px, 0.0, pw + 1.2, pd + 1.4, z0 + h1 + 0.25, 1.3, roof_tile, gold)
+    z1 = z0 + h1 + 1.1
+    pw2, pd2, h2 = 9.0, 5.2, 2.3
+    pat(box("Floor2", (pw2 + 1.6, pd2 + 1.4, 0.18), (px, 0, z1), rgb(120, 92, 66), bevel=0.03), "grain", axis="x")
+    for i in range(6):
+        x = px - pw2 / 2 + i * pw2 / 5
+        for sgn in (-1, 1):
+            pat(box(f"Post2_{sgn}_{i}", (0.2, 0.2, h2), (x, sgn * pd2 / 2, z1 + h2 / 2), vermilion, bevel=0.03), "glaze")
+            box(f"Baluster2_{sgn}_{i}", (0.1, 0.1, 0.7), (x, sgn * (pd2 / 2 + 0.6), z1 + 0.4), vermilion, bevel=0.01)
+    for sgn in (-1, 1):  # (the gallery's railing round the upper floor)
+        _tube(f"Gallery{sgn}", [(px - pw2 / 2 - 0.7, sgn * (pd2 / 2 + 0.6), z1 + 0.78), (px + pw2 / 2 + 0.7, sgn * (pd2 / 2 + 0.6), z1 + 0.78)],
+              [0.06, 0.06], vermilion, ring=6, smooth=1)
+        for i in range(5):
+            x0 = px - pw2 / 2 + i * pw2 / 5
+            box(f"Shoji2_{sgn}_{i}", (pw2 / 5 - 0.24, 0.05, h2 - 0.5), (x0 + pw2 / 10, sgn * (pd2 / 2 - 0.02), z1 + h2 / 2 + 0.1),
+                rgb(246, 238, 216), bevel=0.005)
+            box(f"Blind2_{sgn}_{i}", (pw2 / 5 - 0.24, 0.06, 0.55), (x0 + pw2 / 10, sgn * (pd2 / 2 + 0.02), z1 + h2 - 0.4),
+                rgb(178, 150, 96), bevel=0.01)
+    _roof(rnd, "Roof2", px, 0.0, pw2 + 1.6, pd2 + 1.8, z1 + h2 + 0.1, 1.5, roof_tile, gold)
+    # red paper lanterns along every eave
+    for (zz, ww, dd, n) in ((z0 + h1 + 0.05, pw + 1.6, pd + 1.8, 9), (z1 + h2 - 0.1, pw2 + 1.8, pd2 + 2.0, 5)):
+        for i in range(n):
+            x = px - ww / 2 + 0.4 + i * (ww - 0.8) / (n - 1)
+            for sgn in (-1, 1):
+                _tube(f"LanternCord{zz:.0f}{sgn}{i}", [(x, sgn * dd / 2, zz), (x, sgn * dd / 2, zz - 0.35)], [0.012, 0.012],
+                      rgb(40, 32, 28), ring=4, cap=False, smooth=1)
+                pat(lath(f"Lantern{zz:.0f}{sgn}{i}", [(0.0, -0.36), (0.16, -0.33), (0.22, -0.18), (0.22, 0.02), (0.16, 0.14), (0.0, 0.17)],
+                         (x, sgn * dd / 2, zz - 0.72), rgb(210, 56, 40), verts=16), "fibre")
+                box(f"LanternCap{zz:.0f}{sgn}{i}", (0.2, 0.2, 0.05), (x, sgn * dd / 2, zz - 0.53), rgb(30, 26, 24), bevel=0.01)
+    # banners at the stern and a pennant at the bow
+    for j, (x, y) in enumerate(((-15.5, -3.0), (-15.5, 3.0), (-13.8, -3.4), (-13.8, 3.4))):
+        _tube(f"BannerPole{j}", [(x, y, 2.1), (x, y, 11.5)], [0.07, 0.05], rgb(60, 46, 36), ring=6, smooth=1)
+        cloth = (vermilion, rgb(240, 232, 214), rgb(52, 64, 110), rgb(240, 232, 214))[j]
+        pts = [(x + 0.06 + 0.12 * math.sin(r_ * 0.9 + j), y, 11.2 - r_ * 0.9) for r_ in range(8)]
+        _tube(f"Banner{j}", pts, [0.45] * 8, cloth, ring=4, flat=0.05, cap=False, smooth=3)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+    # the mast forward, its yards and sail: white strips with a vermilion crest
+    mx = 10.5
+    _tube("Mast", [(mx, 0, 2.0), (mx, 0, 12.0), (mx, 0, 21.0)], [0.4, 0.34, 0.22], rgb(150, 118, 80), ring=14)
+    pat(cp.PARTS[-1][0], "grain", axis="z")
+    _tube("YardTop", [(mx + 0.5, -8.0, 19.6), (mx + 0.5, 0, 20.0), (mx + 0.5, 8.0, 19.6)], [0.16, 0.2, 0.16], rgb(140, 108, 74), ring=10)
+    _tube("YardFoot", [(mx + 0.6, -7.6, 7.2), (mx + 0.6, 0, 7.1), (mx + 0.6, 7.6, 7.2)], [0.12, 0.14, 0.12], rgb(140, 108, 74), ring=10)
+    strips = 14
+    for k_ in range(strips):
+        y0 = -7.6 + k_ * (15.2 / strips)
+        y1 = y0 + 15.2 / strips
+        pts = []
+        for r_ in range(9):
+            z = 19.4 - r_ * (12.0 / 8)
+            belly = 1.2 * math.sin(math.pi * r_ / 8) * math.cos(math.pi * ((y0 + y1) / 2) / 17.0)
+            pts.append((mx + 0.7 + belly, (y0 + y1) / 2, z))
+        _tube(f"Sail{k_}", pts, [(y1 - y0) / 2] * 9, rgb(246, 240, 226), ring=4, flat=0.04, cap=False, smooth=3)
+        pat(cp.PARTS[-1][0], "fibre", weave=True)
+        _tube(f"SailSeam{k_}", [(p_[0] + 0.03, y0, p_[2]) for p_ in pts], [0.025] * 9, rgb(176, 166, 146), ring=5, cap=False, smooth=3)
+    cyl("SailCrest", 2.6, 0.08, (mx + 2.05, 0, 13.4), vermilion, verts=48, rot=(0, math.pi / 2, 0))
+    cyl("SailCrestRing", 2.0, 0.09, (mx + 2.1, 0, 13.4), rgb(246, 240, 226), verts=48, rot=(0, math.pi / 2, 0))
+    cyl("SailCrestCore", 1.2, 0.1, (mx + 2.15, 0, 13.4), vermilion, verts=40, rot=(0, math.pi / 2, 0))
+    for sgn in (-1, 1):
+        _tube(f"Shroud{sgn}", [(mx, 0, 19.0), (mx, sgn * (B / 2 - 0.3), 2.3)], [0.035, 0.035], rgb(120, 100, 70), ring=5, smooth=1)
+        _tube(f"Brace{sgn}", [(mx + 0.5, sgn * 7.8, 19.4), (2.0, sgn * 3.6, 7.0)], [0.03, 0.03], rgb(120, 100, 70), ring=5, smooth=1)
+    _tube("Forestay", [(mx, 0, 20.5), (20.6, 0, 5.6)], [0.04, 0.04], rgb(120, 100, 70), ring=5, smooth=1)
+    # a few things on deck: a drum, a tea set's low table under a parasol, coils of rope
+    lath("Drum", [(0.0, 0.0), (0.55, 0.0), (0.62, 0.35), (0.55, 0.7), (0.0, 0.7)], (13.5, 1.8, 2.12), rgb(150, 60, 40))
+    for sgn in (-1, 1):  # (coils of rope by the bow)
+        for c_ in range(3):
+            r_ = 0.5 - c_ * 0.1
+            _tube(f"Coil{sgn}{c_}", [(15.5 + r_ * math.cos(a_ / 12 * math.tau), sgn * 2.4 + r_ * math.sin(a_ / 12 * math.tau), 2.2 + c_ * 0.07)
+                                     for a_ in range(13)], [0.05] * 13, rgb(170, 140, 96), ring=5, cap=False, smooth=2)
+    _plant_finish("ship_gozabune_a")
+
+
+def _roof(rnd, name, cx, cy, w, d, z, rise, tile, gold):
+    """A curved hip roof of dark copper tiles: two long slopes whose eaves lift at the corners, tile ridges down each
+    slope, a ridge beam with gold end ornaments (shachi-like knobs)."""
+    for sgn in (-1, 1):
+        pts = []
+        for r_ in range(7):
+            t = r_ / 6
+            pts.append((cx, cy + sgn * (d / 2) * (1 - t), z + rise * (t ** 0.7)))
+        _tube(f"{name}Slope{sgn}", pts, [w / 2] * 7, tile, ring=4, flat=0.06, cap=True, smooth=3)
+        pat(cp.PARTS[-1][0], "grain", axis="y")
+        for i in range(int(w / 0.6)):  # (the tile rows)
+            x = cx - w / 2 + 0.3 + i * 0.6
+            lift = 0.22 * (abs(x - cx) / (w / 2)) ** 3
+            _tube(f"{name}Tiles{sgn}{i}", [(x, cy + sgn * (d / 2 + 0.05), z + lift + 0.06), (x, cy + sgn * d * 0.25, z + rise * 0.62 + 0.08),
+                                            (x, cy, z + rise + 0.1)], [0.1, 0.1, 0.1], rgb(58, 64, 70), ring=6, cap=False, smooth=2)
+        _tube(f"{name}Eave{sgn}", [(cx - w / 2 - 0.3, cy + sgn * (d / 2 + 0.1), z + 0.3), (cx, cy + sgn * (d / 2 + 0.1), z),
+                                    (cx + w / 2 + 0.3, cy + sgn * (d / 2 + 0.1), z + 0.3)], [0.08] * 3, gold, ring=6)
+    _tube(f"{name}Ridge", [(cx - w / 2 + 0.6, cy, z + rise + 0.08), (cx + w / 2 - 0.6, cy, z + rise + 0.08)], [0.22, 0.22], tile, ring=8, smooth=1)
+    for sgn in (-1, 1):
+        ball(f"{name}Shachi{sgn}", 0.32, (cx + sgn * (w / 2 - 0.5), cy, z + rise + 0.45), gold, sc=(0.7, 0.7, 1.3))
+        for sy in (-1, 1):  # (the hips: the slopes' end edges)
+            _tube(f"{name}Hip{sgn}{sy}", [(cx + sgn * (w / 2 - 0.6), cy, z + rise + 0.05), (cx + sgn * (w / 2 + 0.3), cy + sy * (d / 2 + 0.1), z + 0.3)],
+                  [0.12, 0.1], tile, ring=6, smooth=1)
+
+
+ALL.update({"ship_gozabune_a": lambda: _world("ship_gozabune_a", ship_gozabune)})
+
 
 # --- polish-02 #34: goods from other lands -----------------------------------------------------------------------------
 

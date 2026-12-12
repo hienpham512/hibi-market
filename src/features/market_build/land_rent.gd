@@ -17,8 +17,8 @@ func _init(state: GameState) -> void:
 	game = state
 
 
-func register(backend: LocalBackend) -> void:
-	backend.register(&"rent_plot", Callable(self, "_rent_plot"))
+func register(_backend: LocalBackend) -> void:
+	pass  # (polish-04 #28, the owner: "remove renting: land is only bought": rent_plot is no longer an action)
 
 
 static func daily(plot: String) -> int:

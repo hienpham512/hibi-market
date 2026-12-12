@@ -92,8 +92,13 @@ func carried() -> Array:
 	return game.lost_items.filter(func(e: Dictionary) -> bool: return bool(e.get("carried", false)))
 
 
-func _return_lost(_r: BackendRequest) -> BackendResult:
+## Polish-04 #31 (Hibi Town's lost & found desk): {id} returns one thing (a Return button a row), none returns all;
+## each return is kept in `lost_returned` (what, whose, when) for the desk's list.
+func _return_lost(r: BackendRequest) -> BackendResult:
 	var back: Array = carried()
+	var one := String(r.payload.get("id", ""))
+	if not one.is_empty():
+		back = back.filter(func(e: Dictionary) -> bool: return String(e.id) == one)
 	if back.is_empty():
 		return BackendResult.refuse("", &"nothing")
 	var rng := RandomNumberGenerator.new()
@@ -108,6 +113,9 @@ func _return_lost(_r: BackendRequest) -> BackendResult:
 		if rng.randf() < 0.35:
 			tips += 1
 		game.lost_items.erase(e)
+		game.lost_returned.push_front({"item": String(e.item), "owner": who, "at": game.now(), "found": int(e.get("at", 0))})
+	if game.lost_returned.size() > 20:
+		game.lost_returned.resize(20)
 	var coins: int = LOST_COINS * back.size()
 	game.coins += coins
 	game.earn("gifts", coins, tips)

@@ -127,6 +127,7 @@ var feature_rules: Array = []
 func register(backend: LocalBackend) -> void:
 	game.rules = self  # (kept alive by the game: a backend's handlers don't hold their object)
 	StallKitchen.retire_workshops(game)  # (D253)
+	retire_plots(game)  # (polish-04 #25, #28)
 	for extra: Variant in [FarmLandRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
@@ -1826,6 +1827,29 @@ static func skill_bonus(state: GameState, effect: String) -> float:
 	return total
 
 
+## Polish-04 #25 (the market back to about 2×: the north ridge is mountains again) and #28 (no renting): a plot that
+## is gone is refunded (its price) and what stood on it goes back to the inventory; rented land becomes the player's
+## (the rent paid so far counts as its price: cozy, nothing taken back).
+static func retire_plots(state: GameState) -> void:
+	for id: Variant in MarketGrid.GONE_PLOTS:
+		if state.land_plots.has(String(id)):
+			state.land_plots.erase(String(id))
+			if not state.rented.has(String(id)):
+				state.coins += int(MarketGrid.GONE_PLOTS[id])
+		state.rented.erase(String(id))
+	for p: Variant in state.market_pieces.duplicate():
+		var at := Vector2i(int((p as Dictionary).get("x", 0)), int((p as Dictionary).get("z", 0)))
+		var inside: bool = at.x >= MarketGrid.MIN.x and at.y >= MarketGrid.MIN.y and at.x < MarketGrid.MIN.x + MarketGrid.SIZE.x \
+			and at.y < MarketGrid.MIN.y + MarketGrid.SIZE.y
+		if inside:
+			continue
+		state.market_pieces.erase(p)
+		if not bool((p as Dictionary).get("bp", false)):
+			var pid: String = String((p as Dictionary).get("id", ""))
+			state.build_inventory[pid] = int(state.build_inventory.get(pid, 0)) + 1
+	state.rented.clear()
+
+
 ## Polish-04 #40: a skill's rank (how many points are in it).
 static func skill_rank(state: GameState, id: String) -> int:
 	return state.skills.count(id) if state != null else 0
@@ -2559,7 +2583,25 @@ static func forest_group(index: int, place: String = "forest") -> String:
 	if layout == null or index < 0 or index >= layout.pieces.size():
 		return ""
 	var piece: PlacePiece = layout.pieces[index]
-	return group_of(piece) if piece.kind == PlacePiece.Kind.GATHER else ""
+	if piece.kind == PlacePiece.Kind.GATHER:
+		return group_of(piece)
+	return clearing_group(piece)
+
+
+## Polish-04 #30 (the owner: "clearing tools work on everything in the forest: every tree, rock and bush there,
+## decorative ones included"): the woods' own trees (the saw), stones (the pickaxe) and plants (the sickle); "" for
+## what is not nature (the signpost, the shrine, lanterns, the store).
+static func clearing_group(piece: PlacePiece) -> String:
+	var path: String = piece.model.resource_path if piece.model != null else ""
+	if piece.kind == PlacePiece.Kind.TREE:
+		return "bamboo" if path.contains("bamboo") else "tree"
+	if piece.kind != PlacePiece.Kind.DECORATION:
+		return ""
+	if path.contains("rock") or path.contains("lawn_stone") or path.contains("boulder"):
+		return "rock"
+	if path.contains("fern") or path.contains("weed") or path.contains("grass_tall") or path.contains("lawn_flowers") or path.contains("bush"):
+		return "herb"
+	return ""
 
 
 ## The gathering place of a spot ("forest", "mountain") or "".

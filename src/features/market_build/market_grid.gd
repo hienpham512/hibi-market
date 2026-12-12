@@ -10,10 +10,11 @@ const CELL: float = 2.0
 ## Polish-02 #1: standing pieces (BuildPieceData.half) sit on 1 m half-cells and take only what their base needs.
 const HALF: float = CELL * 0.5
 const ORIGIN: Vector2 = Vector2(-64.0, -100.0)  # (cell (0, 0)'s corner: saves keep their cells)
-## Polish-03 #25 (the owner: "the market ×3 bigger"): the grid reaches west and north past cell (0, 0) (MIN, negative)
-## and east; SIZE cells in all from MIN. World x -104..128, z -140..44 (was -64..76, -100..44).
-const MIN: Vector2i = Vector2i(-20, -20)
-const SIZE: Vector2i = Vector2i(116, 92)
+## Polish-03 #25 made the market ×3; polish-04 #25 (the owner: "go back to the original size, then make it 2× bigger by
+## extending the area near the lake"): the grid reaches west past cell (0, 0) (MIN, negative) and east, beside the
+## lake's valley; the northern ridge is mountains again. World x -104..128, z -100..44 (was -64..76, -100..44).
+const MIN: Vector2i = Vector2i(-20, 0)
+const SIZE: Vector2i = Vector2i(116, 72)
 const PIECES_DIR: String = "res://data/build/"
 ## The land plots (world rect x, z, w, d; coins; market level): the first is owned from the start (the river mouth).
 const PLOTS: Dictionary = {
@@ -24,16 +25,16 @@ const PLOTS: Dictionary = {
 	"east_hill": [Rect2(40, -42, 30, 30), 700, 5],
 	"temple_hill": [Rect2(-24, -100, 60, 36), 900, 6],
 	"port": [Rect2(40, 10, 38, 32), 1200, 8],
-	# polish-03 #25 (the owner: "the market ×3 bigger; land rent covers the new area"): seven more plots round the old
-	# town, on land made flat for them (data/terrain/market_world.tres flats), each to rent or buy like the others
+	# polish-04 #25: five more plots in the lake's valley, west and east of the old town (the market about 2×), on land
+	# made flat for them (data/terrain/market_world.tres flats), each to buy like the others (polish-04 #28: no renting)
 	"west_fields": [Rect2(-104, -92, 62, 46), 1400, 7],
 	"west_wood": [Rect2(-104, -46, 62, 52), 1600, 9],
 	"southwest_shore": [Rect2(-104, 6, 60, 34), 1800, 10],
-	"north_ridge": [Rect2(-64, -140, 96, 40), 2200, 11],
-	"northeast_terraces": [Rect2(36, -140, 90, 50), 2600, 12],
-	"east_terraces": [Rect2(76, -88, 52, 46), 3000, 13],
-	"east_meadows": [Rect2(76, -42, 52, 44), 3400, 14],
+	"east_terraces": [Rect2(76, -88, 52, 46), 2400, 11],
+	"east_meadows": [Rect2(76, -42, 52, 44), 2800, 12],
 }
+## Polish-04 #25: plots that are gone (the north ridge is mountains again): a save that bought one has it refunded.
+const GONE_PLOTS: Dictionary = {"north_ridge": 2200, "northeast_terraces": 2600}
 ## Where the old road enters from the farm (its first cell connects every path to the world).
 const ROAD_START: Vector2i = Vector2i(0, 36)
 

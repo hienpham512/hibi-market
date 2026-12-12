@@ -17,7 +17,7 @@ GUIDES = {
     ]),
     "guard_post": ("guard", "The guard post", [
         "Lost things are returned here.",
-        "Everything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip.",
+        "Each thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip.",
     ]),
     "pharmacy": ("herbs", "The pharmacy", [
         "Midori-sensei asks for herbs and goods for her remedies now and then.",
@@ -62,7 +62,7 @@ GUIDES = {
     ]),
     "forest": ("wood", "The Forest", [
         "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.",
-        "The beetles on the old trees need the insect net from Iwao's tool shop.",
+        "Every tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them.",
     ]),
     "tool_shop": ("cleaning_tool", "Iwao's tool shop", [
         "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles.",

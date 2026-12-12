@@ -39,9 +39,12 @@ MEANDER = 5.0               # how far it bends out between them (m)
 LAKE = (0.0, -27.5, 13.0, 10.0)
 SEA = (0.6, 0.8, 62.0, 10.0)
 YAW_SEA = math.degrees(math.atan2(SEA[0], SEA[1]))  # facing the sea
-FLATS = [(-37, -58, 74, 61), (-22, -98, 56, 32), (44, -40, 24, 26), (44, 12, 32, 28), (-40, 13.5, 80, 6)]
-MOUNTAINS = [(-30, -150, 55, 55), (30, -165, 60, 70), (95, -130, 45, 46), (-95, -120, 45, 42), (-115, -20, 45, 34),
-             (-105, 60, 35, 20), (115, -62, 45, 40), (125, 0, 40, 28), (-50, 52, 30, 10), (-12, -110, 22, 8)]
+# polish-04 #25 (the market about 2×: the old town and five plots in the lake's valley, west and east): their flats,
+# and the mountains moved out of their way (the north ones where they were)
+FLATS = [(-37, -58, 74, 61), (-22, -98, 56, 32), (44, -40, 24, 26), (44, 12, 32, 28), (-40, 13.5, 80, 6),
+         (-102, -90, 58, 42), (-102, -44, 58, 48), (-102, 8, 56, 30), (78, -86, 48, 42), (78, -40, 48, 40)]
+MOUNTAINS = [(-30, -150, 55, 55), (30, -165, 60, 70), (150, -150, 45, 46), (-160, -125, 45, 42), (-165, -20, 45, 34),
+             (-150, 70, 35, 20), (172, -62, 45, 40), (178, 0, 40, 28), (-50, 62, 30, 10), (-12, -110, 22, 8)]
 
 
 def ring_points():
@@ -249,11 +252,12 @@ def plan():
     put("town_stone_bridge", "DECORATION", 39, -27, 0)
     put("town_stone_bridge", "DECORATION", -39, -27, 0)
     put("town_stone_bridge", "DECORATION", 16, -62.5, 90)
-    # the temple across the north bridge
-    put("temple_gate", "DECORATION", 16, -71, 0)
+    # the temple across the north bridge (polish-04 #26: the gate, its lanterns and the hall on the bridge's middle line,
+    # x 18: the bridge stands on cells 40–41)
+    put("temple_gate", "DECORATION", 18, -71, 0)
     for z in (-75, -79):
-        put("shrine_stone_lanterns", "LANTERN", 16, z, 0)
-    put("temple_main_hall", "DECORATION", 16, -89, 0)
+        put("shrine_stone_lanterns", "LANTERN", 18, z, 0)
+    put("temple_main_hall", "DECORATION", 18, -89, 0)
     put("hero_pagoda_a", "DECORATION", 31, -82, 0)
     put("temple_bell_tower_a", "DECORATION", 1, -79, 0)
     for x, z in ((-6, -72), (-10, -90), (36, -70), (30, -95)):

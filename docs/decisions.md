@@ -5071,3 +5071,30 @@ Updates polish-03 #24 (D350).
 - A red "!" on the Town level card while skill points wait.
 Tests: `test_skills.gd` (54 nodes, each linked and in its own place; ranks, links, branch points, max rank; the new
 effects).
+
+## D370 — Polish-04 #23, #25–31: the market ×2, the temple's bridge, the luxury ship, land only bought, the forest store and clearing, the Lost & Found desk (12 Dec 2026)
+
+- **#25 (replaces polish-03 #25):** the market is about twice its original land (23,100 m² of plots, was 10,350): the
+  old town and five plots in the lake's valley, west (fields, wood, south-west shore) and east (terraces, meadows). The
+  northern ridge plots are gone (mountains again, as before polish-03); a save that bought one has its price back, and
+  pieces standing off the grid go back to the inventory (`MarketRules.retire_plots`). Grid x −104..128, z −100..44;
+  camera bounds and distance trimmed. Chunked grass, draw ranges and the NPC budget stay.
+- **#26:** the north bridge's middle is x 18 m (cells 40–41); the temple and its gate now stand on that line (an older
+  save's move one cell east). Checked by their meshes' centres: gate, bridge and hall all at x 18.
+- **#27:** a lord's pleasure ship (gozabune, `ship_gozabune_a`, tools/blender/item_icons_real.py `ship_gozabune`, ~40 m:
+  twice the trade ship's length, four times its size on the water) lies at anchor off the port all the time, rocking
+  gently: black-lacquered hull, vermilion wale and gold trim, 44 oars, a two-storey pavilion with vermilion posts,
+  shoji, a railed gallery and tiled roofs with gold ridge ends, red lanterns along the eaves, stern banners, a big
+  sail with a vermilion crest. LOD: the import's mesh LODs (biased a little sooner), merged meshes, not drawn past
+  260 m; rocked every frame only while the market is shown. Separate from the trade ships.
+- **#28:** clicking land not bought yet opens a small card ("This land isn't yours yet · <plot>") with Open land office.
+  No renting: `rent_plot` is gone, the office and the boards only sell; a save's rented plots become the player's (the
+  rent paid counts as the price: cozy, nothing taken back). The map's legend: Yours, For sale, Opens later.
+- **#29:** the forest store by the woods' way in (the tool shop building): its window sells the clearing and
+  gathering tools (no farming items).
+- **#30:** every tree, bamboo, stone and plant of the woods (decorative ones too) can be cleared with its tool, gives
+  what its kind gives (by rarity, as the spots) and grows back (`MarketRules.clearing_group`); it glows on hover.
+- **#31:** the guard post opens a Lost & Found desk like Hibi Town's: what it is for and what a return earns, each
+  thing you found (picture, whose, when) with its own Return, Return all, and the last things given back
+  (`return_lost {id}`, `GameState.lost_returned`).
+- **#23:** no willows by the guard post (new towns don't get them; an older save's go).

@@ -201,6 +201,9 @@ msgstr "%s × %s 米"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d：共可用%d次。"
 
+msgid "%s's"
+msgstr "%s的"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
 
@@ -1977,8 +1980,8 @@ msgstr "屏风"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "小吃摊会用你的食材烹饪菜肴。\n选择份数并点“烹饪”：做好后直接上架。"
 
-msgid "For rent"
-msgstr "可租用"
+msgid "For sale"
+msgstr "出售中"
 
 msgid "For the %s."
 msgstr "用于%s。"
@@ -1992,6 +1995,9 @@ msgstr "采集篮"
 msgid "Forest finds"
 msgstr "森林收获"
 
+msgid "Forest store"
+msgstr "森林商店"
+
 msgid "Forest tree"
 msgstr "森林之树"
 
@@ -2003,6 +2009,9 @@ msgstr "那鱼饵我找了四十年。湖总守着它的秘密。"
 
 msgid "Found %d of %d"
 msgstr "已发现 %d / %d"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "在市集捡到东西了吗？请送到这里。失物常出现在街上、水边和摊位旁。每归还一件可得%d銭和失主的感谢（♥ +1）。"
 
 msgid "Found: %s!"
 msgstr "找到了：%s！"
@@ -2988,11 +2997,14 @@ msgstr "织布坊"
 msgid "Lord of the market"
 msgstr "集市之主"
 
+msgid "Lost & Found"
+msgstr "失物招领"
+
 msgid "Lost items"
 msgstr "失物"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "失物在这里归还。\n你捡到的东西会一次性还给失主：获得爱心、铜钱，有时还有小费。"
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "失物：%s"
@@ -3675,6 +3687,9 @@ msgstr "请先开放%s（水域）"
 msgid "Open Staff"
 msgstr "打开员工"
 
+msgid "Open land office"
+msgstr "打开土地所"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "露天座位被雪覆盖：顾客想在有顶或暖和的地方吃。"
 
@@ -4158,12 +4173,6 @@ msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩
 msgid "Renowned"
 msgstr "声名远扬"
 
-msgid "Rent by the day"
-msgstr "按日租"
-
-msgid "Rent this land"
-msgstr "租下这块地"
-
 msgid "Rent this land first."
 msgstr "先租下这块地。"
 
@@ -4172,9 +4181,6 @@ msgstr "已租用"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "已租用：每天%s，午夜支付。"
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "租地不需要地契：每天午夜付租金，以后也可以买下。"
 
 msgid "Requests and orders"
 msgstr "请求与订单"
@@ -4206,8 +4212,14 @@ msgstr "补货已停止：仓库里没有这家店的货了。去收获或制作
 msgid "Resume"
 msgstr "继续"
 
-msgid "Return what you found"
-msgstr "归还捡到的东西"
+msgid "Return"
+msgstr "归还"
+
+msgid "Return all"
+msgstr "全部归还"
+
+msgid "Returned"
+msgstr "已归还"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "已还给%s：每人♥ +1"
@@ -5250,6 +5262,9 @@ msgstr "就用这个名字"
 msgid "This land is yours."
 msgstr "这块地是你的。"
 
+msgid "This land isn't yours yet"
+msgstr "这块地还不属于你"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "需要%s：在多摩的商店（工具）购买。用%d次后会坏。"
 
@@ -5718,8 +5733,8 @@ msgstr "没有阴凉或扇子，他们就吃得快、走得早。"
 msgid "Wood"
 msgstr "木材"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "木头、石头、竹子、草药和蘑菇采集后过一阵会再长出来。\n老树上的甲虫需要岩男工具店的捕虫网。"
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "用工具采集木材、石头、草药和小生物。"
@@ -5795,6 +5810,9 @@ msgstr "已有 %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "已有 %d/%d · 每只更贵"
+
+msgid "You haven't found anything yet."
+msgstr "你还没有捡到任何东西。"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
@@ -5886,9 +5904,6 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子会给她喜欢的店带来福气。她已经偷看你的店三个晚上了。"
 
-msgid "a day"
-msgstr "每天"
-
 msgid "a food stall"
 msgstr "小吃摊"
 
@@ -5922,6 +5937,9 @@ msgstr "买吃的客人会坐下来吃"
 msgid "for you to use"
 msgstr "供你使用"
 
+msgid "found %s ago"
+msgstr "%s前捡到"
+
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"
 
@@ -5945,6 +5963,9 @@ msgstr "去饲料磨坊制作吧。"
 
 msgid "nothing"
 msgstr "无"
+
+msgid "returned, thanked"
+msgstr "已归还，已致谢"
 
 msgid "seeds"
 msgstr "种子"

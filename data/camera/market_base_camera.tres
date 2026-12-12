@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_cl")
 fov = 30.0
-max_distance = 95.0
+max_distance = 88.0
 pitch_far = 55.0
 pitch_near = 40.0
-bounds = Rect2(-104, -140, 232, 184)
+bounds = Rect2(-104, -104, 232, 148)

@@ -38,7 +38,7 @@ const YOURS := Color(0.42, 0.70, 0.38)
 const RENTED := Color(0.94, 0.64, 0.26)
 const FOR_RENT := Color(0.96, 0.78, 0.34)
 const LATER := Color(0.55, 0.55, 0.58)
-const _WORDS: Array = ["Yours", "Rented", "For rent", "Opens later", "a day"]  # i18n
+const _WORDS: Array = ["Yours", "For sale", "Opens later"]  # i18n
 
 ## The market's picture as a painted map (a canvas shader on the photo).
 const PAINT: String = """
@@ -324,7 +324,7 @@ func _draw_legend() -> void:
 	var font: Font = UiStyle.BODY_FONT
 	var x: float = 8.0
 	var y: float = size.y - LEGEND_H * 0.5
-	for entry: Array in [[YOURS, tr("Yours")], [RENTED, tr("Rented")], [FOR_RENT, tr("For rent")], [LATER, tr("Opens later")]]:
+	for entry: Array in [[YOURS, tr("Yours")], [FOR_RENT, tr("For sale")], [LATER, tr("Opens later")]]:  # (polish-04 #28: no renting)
 		draw_circle(Vector2(x + 7, y), 7.0, entry[0])
 		draw_arc(Vector2(x + 7, y), 7.0, 0, TAU, 16, Color(0, 0, 0, 0.4), 1.0)
 		draw_string(font, Vector2(x + 19, y + 5), String(entry[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.94, 0.92, 0.86))

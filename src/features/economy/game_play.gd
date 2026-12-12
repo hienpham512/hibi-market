@@ -958,7 +958,7 @@ func _helpers_restock() -> void:
 const HOVER_GLOW: Shader = preload("res://src/features/economy/hover_glow.gdshader")
 ## Pieces (by model) a click opens, so they light up under the mouse too (polish-01 item 4; checked by a test against
 ## the click handler).
-const HOVER_MODELS: Array[String] = ["farm_farmhouse.glb", "farm_order_board.glb"]
+const HOVER_MODELS: Array[String] = ["farm_farmhouse.glb", "farm_order_board.glb", "store_warehouse_tonya.glb"]
 var _hover_node: Node3D = null
 var _hover_material: ShaderMaterial
 var _hover_wait: float = 0.0
@@ -1022,6 +1022,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 			if not held.is_empty() and not fits_held(p, int(hit.index)):
 				return null
 			return p.piece_nodes[int(hit.index)]
+		if MarketRules.GATHER_PLACES.has(String(p.place_id)) and MarketRules.forest_group(int(hit.index), String(p.place_id)) != "":
+			return p.piece_nodes[int(hit.index)]  # (polish-04 #30: every tree, stone and plant of the woods)
 		if held.is_empty() and piece.model != null and HOVER_MODELS.any(func(m: String) -> bool: return piece.model.resource_path.ends_with(m)):
 			return p.piece_nodes[int(hit.index)]  # (D260: the farmhouse opens; polish-01 item 4: the order board too)
 		if held.is_empty() and p is FarmBase and _decor_id(piece) != "":
@@ -1350,6 +1352,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	hud.bubble.close()
 	if not hud.panel.sticky:  # (D226: the orders window stays until closed)
 		hud.panel.hide_panel()
+	if p is MarketBase and point != Vector3.INF and (hit.is_empty() or String(hit.get("type", "")) == "ground"):
+		var plot_here: String = (p as MarketBase).world.grid.plot_at(point) if (p as MarketBase).world != null else ""
+		if not plot_here.is_empty() and not game.land_plots.has(plot_here):
+			open_unowned(p as MarketBase, plot_here, point)  # (polish-04 #28)
+			return
 	if hit.is_empty():
 		return
 	if hit.type == "piece" and p is FarmBase and fits_held(p, int(hit.index)):
@@ -1367,6 +1374,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.GATHER:
 		_gather(p, int(hit.index))
+		return
+	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
+			and (hit.piece as PlacePiece).model.resource_path.ends_with(TOOL_SHOP_MODEL) and p is ForestBase:
+		open_tool_shop(true)  # (polish-04 #29: the forest store: the clearing and gathering tools)
+		return
+	if hit.type == "piece" and MarketRules.GATHER_PLACES.has(String(p.place_id)) \
+			and MarketRules.forest_group(int(hit.index), String(p.place_id)) != "":
+		_gather(p, int(hit.index))  # (polish-04 #30: the woods' own trees, stones and plants, with their tool)
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).kind == PlacePiece.Kind.FISHING:
 		_fishing(p, int(hit.index))
@@ -2023,19 +2038,10 @@ func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
 	side.add_child(Icons.amount("land_deed", "%d/%d" % [game.count(&"land_deed"), deeds], 26.0, UiPanel.TEXT))
 	if not open_now:
 		side.add_child(Icons.amount("star", tr("Level %d") % int(spec[2]), 26.0, UiStyle.MUTED))
-	var rent: int = LandRent.daily(plot)
-	var rent_b: Button = UiStyle.button(tr("Rent by the day") + "  " + Money.t("%d銭") % rent, 11)
-	rent_b.disabled = not (open_now and game.coins >= rent)
-	rent_b.pressed.connect(func() -> void: _rent_by_day(m, plot))
-	side.add_child(rent_b)
-	var buy_b: Button = UiStyle.button(tr("Buy this land"), 11)
+	var buy_b: Button = UiStyle.button(tr("Buy this land"), 11)  # (polish-04 #28: land is only bought)
 	buy_b.disabled = not (open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds)
 	buy_b.pressed.connect(func() -> void: _rent_land(m, plot))
 	side.add_child(buy_b)
-	var note: Label = _plain(tr("Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."), 9, Color(UiPanel.TEXT, 0.65))
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.custom_minimum_size = Vector2(250, 0)
-	side.add_child(note)
 
 
 func _rent_by_day(m: MarketBase, plot: String) -> void:
@@ -2065,15 +2071,26 @@ func open_rent(m: MarketBase, plot: String) -> void:
 	if board == null:
 		return
 	hud.bubble.open(board.global_position + Vector3(0, 2.4, 0), m.camera, func(b: ActionBubble) -> void:
-		b.header("land", tr("Land for rent") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
+		b.header("land", tr("Land for sale") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
 		var open_now: bool = game.level >= int(spec[2])
 		var deeds: int = Materials.deeds_for(plot)  # (D223: land deeds, like Hay Day's)
 		b.amounts([["land_deed", "%d/%d" % [game.count(&"land_deed"), deeds]]])
-		b.action("land", tr("Rent this land"), func() -> void:
+		b.action("land", tr("Buy this land"), func() -> void:
 			hud.bubble.close()
 			_rent_land(m, plot),
 			open_now and game.coins >= int(spec[1]) and game.count(&"land_deed") >= deeds,
 			(Money.t("%d銭") % int(spec[1])) if open_now else (tr("Level %d") % int(spec[2])), &"buy"))
+
+
+## Polish-04 #28 (the owner: "clicking land that isn't bought yet opens a small modal saying the land isn't owned yet,
+## with an Open land office button"): over the spot clicked.
+func open_unowned(m: MarketBase, plot: String, at: Vector3) -> void:
+	hud.bubble.open(at + Vector3(0, 1.2, 0), m.camera, func(b: ActionBubble) -> void:
+		b.header("land", tr("This land isn't yours yet") + " · " + tr(String(LandSigns.NAMES.get(plot, plot))))
+		b.action("land", tr("Open land office"), func() -> void:
+			hud.bubble.close()
+			_office_pick = plot
+			open_land_office(m), true, "", &"primary", 48.0, true))
 
 
 func _rent_land(m: MarketBase, plot: String) -> void:
@@ -3801,6 +3818,7 @@ func _process(delta: float) -> void:
 	_session_light()
 	_update_hover(delta)
 	_follow_held()
+	_rock_luxury_ship()
 	_expire_tick -= delta
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
@@ -5109,13 +5127,15 @@ func open_farm_buildings(tab: int = 0) -> void:
 const TOOL_SHOP_MODEL: String = "store_warehouse_tonya.glb"
 
 
-func open_tool_shop() -> void:
+## Polish-04 #29 (the owner: "the forest store sells the clearing and gathering tools"): `forest`: the store by the
+## woods' way in: the same tools, nothing for the fields.
+func open_tool_shop(forest: bool = false) -> void:
 	guide("tool_shop")
 	var w := CatalogWindow.new()
-	w.title = tr("Iwao's tool shop")
+	w.title = tr("Forest store") if forest else tr("Iwao's tool shop")
 	w.face = load("res://assets/textures/portraits/f06_iwao.png") as Texture2D
 	w.info_for = open_info
-	w.tabs = [["cleaning_tool", tr("Tools"), _tool_tools], ["fertilizer", tr("Farming items"), _store_items]]
+	w.tabs = [["cleaning_tool", tr("Tools"), _tool_tools]] if forest else [["cleaning_tool", tr("Tools"), _tool_tools], ["fertilizer", tr("Farming items"), _store_items]]
 	open_window(w)
 
 
@@ -6839,6 +6859,42 @@ func overnight_shot(name: String) -> void:
 					if card is CanvasLayer and card.has_method("close"):
 						card.call("close")
 				open_books(tab))
+		"f4_ship", "f4_temple", "f4_market_far":  # (polish-04 #25–27: the luxury ship, the temple's bridge, the market ×2)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.set_hour(10.5)
+				m.camera.target_position = {"f4_ship": Vector3(80, 0, 44), "f4_temple": Vector3(18, 0, -70), "f4_market_far": Vector3(12, 0, -28)}[name]
+				m.camera.target_zoom = {"f4_ship": 0.75, "f4_temple": 0.35, "f4_market_far": 1.0}[name]
+				for uid: Variant in m.world.grid.pieces:
+					var pid: StringName = (m.world.grid.pieces[uid].data as BuildPieceData).id
+					if pid in [&"ruin_temple_gate", &"arched_bridge", &"ruin_temple"] and m.world.nodes.has(uid):
+						var n3: Node3D = m.world.nodes[uid]
+						var box := AABB()
+						for mi: Node in n3.find_children("*", "MeshInstance3D", true, false):
+							var b3: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+							box = b3 if box.size == Vector3.ZERO else box.merge(b3)
+						print("SHOT piece ", pid, " at ", m.world.grid.pieces[uid].at, " node ", n3.global_position, " box centre ", box.get_center()))
+		"f4_guard":  # (polish-04 #31: the Lost & Found desk with two things to return)
+			places.switch_to(&"market")
+			for it: String in ["fan", "comb"]:
+				game.lost_items.append({"id": "shot_" + it, "owner": "c01_hana" if it == "fan" else "c02_kenta", "item": it, "x": 0.0, "z": 0.0,
+					"at": game.now() - 400, "carried": true})
+			game.lost_returned = [{"item": "letter", "owner": "c05_genzo", "at": game.now() - 900, "found": game.now() - 1200}]
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: open_bansho())
+		"f4_unowned":  # (polish-04 #28: land not bought yet: the small card with Open land office)
+			places.switch_to(&"market")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var m: MarketBase = places.places[&"market"]
+				m.camera.target_position = Vector3(-74, 0, -20)
+				m.camera.target_zoom = 0.4
+				get_tree().create_timer(1.5).timeout.connect(func() -> void: open_unowned(m, "west_wood", Vector3(-74, 0, -20))))
+		"f4_forest_store":  # (polish-04 #29: the store by the woods' way in)
+			places.switch_to(&"forest")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				var f: PlaceBase = places.places[&"forest"]
+				f.camera.target_position = Vector3(7.5, 0, 30)
+				f.camera.target_zoom = 0.25)
 		"j3_market_far", "j3_market_west", "j3_market_north":  # (polish-03 #25: the market ×3, its new land)
 			places.switch_to(&"market")
 			get_tree().create_timer(2.0).timeout.connect(func() -> void:
@@ -8235,22 +8291,64 @@ func _pick_lost(market: MarketBase, id: String) -> void:
 		tr(String(TownServices.BELONGINGS.get(String(e.item), "Letter"))).to_lower()])
 
 
-## The guard post's card (the owner: "the player returns lost items here, like Hibi Town's lost and found").
-func open_bansho(market: MarketBase, node: Node3D) -> void:
+## The guard post. Polish-04 #31 (the owner: "the guard post modal works like Hibi Town's lost & found modal"): the
+## Lost & Found desk: what it is for and what a return earns, then each thing you found (its picture, whose it is,
+## when you found it) with its own Return, a Return all, and the last things given back.
+func open_bansho(_market: MarketBase = null, _node: Node3D = null) -> void:
 	guide("guard_post")
+	var w := CatalogWindow.new()
+	w.title = tr("Guard post") + "  ·  " + tr("Lost & Found")
+	w.tabs = [["bundle", tr("Lost & Found"), _lost_found_tab]]
+	open_window(w)
+
+
+func _lost_found_tab(w: CatalogWindow) -> void:
 	var carried: Array = game.lost_items.filter(func(e: Dictionary) -> bool: return bool(e.get("carried", false)))
 	var lying: int = game.lost_items.size() - carried.size()
-	hud.bubble.open(node.position + Vector3(0, 4.0, 0), market.camera, func(b: ActionBubble) -> void:
-		b.header("guard", tr("Guard post"))
-		b.amounts([["bundle", "%d" % carried.size()], ["star", tr("%d lying about") % lying]])
-		b.action("heart", tr("Return what you found"), func() -> void: _return_lost(), not carried.is_empty(), "", &"primary"))
+	var intro: Label = _plain(Money.t(tr("Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1).")) % TownServices.LOST_COINS, 10, Color(UiPanel.TEXT, 0.75))
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.custom_minimum_size = Vector2(600, 0)
+	w.row(intro)
+	if carried.is_empty():
+		w.note(tr("You haven't found anything yet.") + "  " + (tr("%d lying about") % lying if lying > 0 else ""))
+	for e: Dictionary in carried:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		row.add_child(_row_picture(Icons.best("lost_" + String(e.item)) if Icons.get_icon("lost_" + String(e.item)) != null else Icons.best("bundle"), 44.0))
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_plain(tr(String(TownServices.BELONGINGS.get(String(e.item), "Letter"))), 12))
+		var when: String = tr("found %s ago") % OrderRings.time_text(maxi(1, game.now() - int(e.get("at", game.now()))))
+		col.add_child(_plain(tr("%s's") % _who_name(String(e.owner)) + "  ·  " + when if not String(e.owner).is_empty() else when, 9, Color(UiPanel.TEXT, 0.65)))
+		row.add_child(col)
+		var give: Button = UiStyle.button(tr("Return"), 11)
+		UiStyle.kind(give, &"primary")
+		give.custom_minimum_size = Vector2(110, 34)
+		var id: String = String(e.id)
+		give.pressed.connect(func() -> void: _return_lost(id))
+		row.add_child(give)
+		w.row(row)
+	if carried.size() > 1:
+		var all: Button = UiStyle.button(tr("Return all") + "  (%d)" % carried.size(), 11)
+		all.size_flags_horizontal = Control.SIZE_SHRINK_END
+		all.pressed.connect(func() -> void: _return_lost(""))
+		w.row(all)
+	if not game.lost_returned.is_empty():
+		w.note(tr("Returned"))
+		for e: Variant in game.lost_returned.slice(0, 6):
+			var d: Dictionary = e
+			var line: String = tr(String(TownServices.BELONGINGS.get(String(d.item), "Letter")))
+			if not String(d.get("owner", "")).is_empty():
+				line += "  →  " + _who_name(String(d.owner))
+			w.row(_plain(line + "  ·  " + tr("returned, thanked"), 9, UiStyle.GOOD))
 
 
-func _return_lost() -> void:
-	var r: BackendResult = await ask(&"return_lost", {})
+func _return_lost(id: String = "") -> void:
+	var r: BackendResult = await ask(&"return_lost", {"id": id} if not id.is_empty() else {})
 	if not r.accepted:
 		return
 	hud.bubble.close()
+	_refresh_window()
 	_sound(&"fanfare")
 	var names: PackedStringArray = []
 	for who: Variant in r.data.owners:
@@ -8438,6 +8536,9 @@ var _ship_told: Dictionary = {}     # "ship:visit:leaving|back" -> true
 
 
 func _ships_tick() -> void:
+	var lux_market := places.places.get(&"market") as MarketBase if places != null else null
+	if lux_market != null and lux_market.is_inside_tree():
+		_show_luxury_ship(lux_market)
 	if not Ships.open(game):
 		return
 	var market := places.places.get(&"market") as MarketBase if places != null else null
@@ -8457,6 +8558,40 @@ func _ships_tick() -> void:
 			_show_ship(market, ship, ph)
 	if market != null and market.is_inside_tree():
 		_show_boats(market)
+
+
+## Polish-04 #27 (the owner: "a luxury ship always sits in the sea, about 4× bigger than the current ship; a big
+## beautiful landmark, separate from the trade ships; it must use LOD"): a lord's pleasure ship (gozabune, ~40 m: twice
+## the trade ship's length, four times its size on the water) lies at anchor off the port, all the time, rocking
+## gently. Its meshes are merged (few draw calls) and carry the import's LOD levels; past 260 m it is not drawn.
+const LUXURY_SHIP: String = "res://assets/models/world/ship_gozabune_a.glb"
+const LUXURY_AT: Vector2 = Vector2(84.0, 56.0)  # (~33 m off the shore, south-east of the port: in the camera's reach)
+var _luxury: Node3D = null
+
+
+func _show_luxury_ship(market: MarketBase) -> void:
+	if _luxury == null or not is_instance_valid(_luxury):
+		var scene := load(LUXURY_SHIP) as PackedScene
+		if scene == null:
+			return
+		_luxury = scene.instantiate()
+		_luxury.name = "LuxuryShip"
+		market.add_child(_luxury)
+		market.set_glows(_luxury, ToonMaterials.apply(_luxury))
+		MeshMerge.merge(_luxury)
+		for mi: Node in _luxury.find_children("*", "GeometryInstance3D", true, false):
+			(mi as GeometryInstance3D).visibility_range_end = 260.0
+			(mi as GeometryInstance3D).lod_bias = 0.6  # (its far LODs a little sooner: it is big on screen)
+		_luxury.rotation.y = 0.75  # (broadside to the town: its bow along the shore, a little turned)
+		_luxury.position = Vector3(LUXURY_AT.x, LookDev.WATER_LEVEL + 0.2, LUXURY_AT.y)
+
+
+func _rock_luxury_ship() -> void:  # (every frame, only while the market is shown)
+	if _luxury == null or not is_instance_valid(_luxury) or not _luxury.is_visible_in_tree():
+		return
+	var t: float = Time.get_ticks_msec() / 1000.0
+	_luxury.position.y = LookDev.WATER_LEVEL + 0.2 + 0.08 * sin(t * 0.7)
+	_luxury.rotation.z = 0.01 * sin(t * 0.55)
 
 
 ## A ship at its berth by the port while in port, sailing in from the open sea and out again (a few seconds' glide).

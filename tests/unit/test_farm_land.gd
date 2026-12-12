@@ -77,17 +77,16 @@ func test_rent_lost_and_found_pharmacy_fishermen() -> void:
 	game.level = 9
 	game.coins = 1000
 	var r: BackendResult = backend.submit(BackendRequest.new(&"rent_plot", {"plot": "east_town"}))
-	assert_true(r.accepted and game.land_plots.has("east_town") and game.rented.has("east_town"), "rented by the day")
-	var before: int = game.coins
-	var paid: Array = LandRent.charge(game)
-	assert_eq(game.coins, before - int(paid[0]), "the rent is paid at midnight")
+	assert_false(r.accepted, "polish-04 #28: land is only bought, never rented")
+	assert_true(LandRent.charge(game)[0] == 0, "no rent to pay")
 	var drop: BackendResult = backend.submit(BackendRequest.new(&"drop_lost", {"owner": "c01_hana", "item": "fan", "x": 1.0, "z": 2.0}))
 	assert_true(drop.accepted, "a belonging dropped")
 	assert_eq(backend.submit(BackendRequest.new(&"drop_lost", {"owner": "c02_kenta", "item": "comb", "x": 1.0, "z": 2.0})).error, &"not_ready", "not two at once")
 	assert_true(backend.submit(BackendRequest.new(&"pick_lost", {"id": String(drop.data.entry.id)})).accepted, "picked up")
 	var hearts: int = int(game.hearts.get("c01_hana", 0))
-	assert_true(backend.submit(BackendRequest.new(&"return_lost", {})).accepted, "returned at the guard post")
+	assert_true(backend.submit(BackendRequest.new(&"return_lost", {"id": String(drop.data.entry.id)})).accepted, "returned at the guard post, by its own Return")
 	assert_eq(int(game.hearts.get("c01_hana", 0)), hearts + 1, "a heart with its owner")
+	assert_eq(String(game.lost_returned[0].item), "fan", "polish-04 #31: kept in the desk's list of returns")
 	assert_true(backend.submit(BackendRequest.new(&"herbal_new", {})).accepted, "a herbal request")
 	game.add_item(StringName(String(game.herbal.item)), int(game.herbal.count))
 	assert_true(backend.submit(BackendRequest.new(&"deliver_herbal", {})).accepted, "delivered to the pharmacy")

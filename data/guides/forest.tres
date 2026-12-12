@@ -7,4 +7,4 @@ script = ExtResource("1_g")
 id = &"forest"
 icon = "wood"
 title = "The Forest"
-text = "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
+text = "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."

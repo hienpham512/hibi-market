@@ -201,6 +201,9 @@ msgstr "%s × %s m"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d：合計%d回使えます。"
 
+msgid "%s's"
+msgstr "%sのもの"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
@@ -1977,8 +1980,8 @@ msgstr "屏風"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "食べ物の屋台は、あなたの材料で料理を作ります。\n何人前かを選んで「料理する」。できあがるとそのまま棚に並びます。"
 
-msgid "For rent"
-msgstr "貸し出し中"
+msgid "For sale"
+msgstr "売り出し中"
 
 msgid "For the %s."
 msgstr "%s用。"
@@ -1992,6 +1995,9 @@ msgstr "採集かご"
 msgid "Forest finds"
 msgstr "森の見つけもの"
 
+msgid "Forest store"
+msgstr "森の店"
+
 msgid "Forest tree"
 msgstr "森の木"
 
@@ -2003,6 +2009,9 @@ msgstr "四十年探しておる。湖は秘密を守るものじゃ。"
 
 msgid "Found %d of %d"
 msgstr "%d / %d 発見"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "市場で何か拾いましたか？ここへ届けてください。落とし物は通りや水辺、屋台のそばで見つかります。届けるたびに%d銭と持ち主の感謝（♥ +1）がもらえます。"
 
 msgid "Found: %s!"
 msgstr "%sを見つけた！"
@@ -2988,11 +2997,14 @@ msgstr "機織り小屋"
 msgid "Lord of the market"
 msgstr "市の主"
 
+msgid "Lost & Found"
+msgstr "落とし物"
+
 msgid "Lost items"
 msgstr "落とし物"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "落とし物はここで返します。\n拾った物はまとめて持ち主に戻り、ハート、お金、ときには心付けがもらえます。"
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "落とし物：%s"
@@ -3675,6 +3687,9 @@ msgstr "先に%sを開きましょう（水辺）"
 msgid "Open Staff"
 msgstr "スタッフを開く"
 
+msgid "Open land office"
+msgstr "土地事務所を開く"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "外の席は雪の下：お客さんは屋根のある所か暖かい所で食べたがります。"
 
@@ -4158,12 +4173,6 @@ msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く
 msgid "Renowned"
 msgstr "名高い"
 
-msgid "Rent by the day"
-msgstr "日ごとに借りる"
-
-msgid "Rent this land"
-msgstr "この土地を借りる"
-
 msgid "Rent this land first."
 msgstr "まずこの土地を借りましょう。"
 
@@ -4172,9 +4181,6 @@ msgstr "賃借中"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "借りています：1日%s、真夜中に支払い。"
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "借りるのに証文はいりません。地代は毎晩真夜中に払い、あとで買い取ることもできます。"
 
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
@@ -4206,8 +4212,14 @@ msgstr "補充が止まりました：倉にこの店の品が残っていませ
 msgid "Resume"
 msgstr "つづける"
 
-msgid "Return what you found"
-msgstr "拾った物を届ける"
+msgid "Return"
+msgstr "返す"
+
+msgid "Return all"
+msgstr "すべて返す"
+
+msgid "Returned"
+msgstr "返したもの"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "%sに返しました：それぞれ♥+1"
@@ -5250,6 +5262,9 @@ msgstr "この名前にする"
 msgid "This land is yours."
 msgstr "この土地はあなたのものです。"
 
+msgid "This land isn't yours yet"
+msgstr "この土地はまだあなたのものではありません"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "%sが必要です：タマの店（道具）で買えます。%d回使うと壊れます。"
 
@@ -5718,8 +5733,8 @@ msgstr "日陰も扇もなければ、急いで食べて早く帰ります。"
 msgid "Wood"
 msgstr "木材"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "木・石・竹・薬草・きのこは、採ってしばらくするとまた生えます。\n古い木のカブトムシには巌の道具屋の虫取り網が要ります。"
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "木、石、草、小さな生き物を道具で集めます。"
@@ -5795,6 +5810,9 @@ msgstr "持っている数: %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "%d/%d匹・1匹ごとに値上がり"
+
+msgid "You haven't found anything yet."
+msgstr "まだ何も拾っていません。"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"
@@ -5886,9 +5904,6 @@ msgstr "座敷童子"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "座敷童子は気に入ったお店に福を運びます。もう三晩、あなたのお店をのぞいています。"
 
-msgid "a day"
-msgstr "1日"
-
 msgid "a food stall"
 msgstr "食べ物の屋台"
 
@@ -5922,6 +5937,9 @@ msgstr "食べ物を買った人は座って食べます"
 msgid "for you to use"
 msgstr "自分で使う"
 
+msgid "found %s ago"
+msgstr "%s前に拾った"
+
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"
 
@@ -5945,6 +5963,9 @@ msgstr "飼料小屋で作りましょう。"
 
 msgid "nothing"
 msgstr "なし"
+
+msgid "returned, thanked"
+msgstr "返却・お礼を言われた"
 
 msgid "seeds"
 msgstr "の種"

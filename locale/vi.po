@@ -201,6 +201,9 @@ msgstr "%s × %s m"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d: tổng cộng %d lần dùng."
 
+msgid "%s's"
+msgstr "của %s"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
@@ -1977,8 +1980,8 @@ msgstr "Bình phong"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Quầy đồ ăn nấu món từ nguyên liệu của bạn.\nChọn số phần rồi bấm Nấu: nấu xong sẽ lên kệ ngay."
 
-msgid "For rent"
-msgstr "Cho thuê"
+msgid "For sale"
+msgstr "Đang bán"
 
 msgid "For the %s."
 msgstr "Dành cho %s."
@@ -1992,6 +1995,9 @@ msgstr "Giỏ hái lượm"
 msgid "Forest finds"
 msgstr "Đồ tìm thấy trong rừng"
 
+msgid "Forest store"
+msgstr "Cửa hàng trong rừng"
+
 msgid "Forest tree"
 msgstr "Cây rừng"
 
@@ -2003,6 +2009,9 @@ msgstr "Bốn mươi năm tôi tìm cái mồi ấy. Hồ giữ kín bí mật c
 
 msgid "Found %d of %d"
 msgstr "Đã tìm %d / %d"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "Nhặt được gì ở chợ? Hãy mang đến đây. Đồ thất lạc hay nằm trên phố, bên bờ nước và gần các sạp. Mỗi lần trả lại được %d銭 và lời cảm ơn của chủ (♥ +1)."
 
 msgid "Found: %s!"
 msgstr "Tìm thấy: %s!"
@@ -2988,11 +2997,14 @@ msgstr "Nhà dệt"
 msgid "Lord of the market"
 msgstr "Chủ nhân khu chợ"
 
+msgid "Lost & Found"
+msgstr "Đồ thất lạc"
+
 msgid "Lost items"
 msgstr "Đồ thất lạc"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "Đồ thất lạc được trả lại ở đây.\nMọi thứ bạn nhặt được sẽ về với chủ ngay: tim, tiền và đôi khi có cả tiền boa."
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "Đồ thất lạc: %s"
@@ -3675,6 +3687,9 @@ msgstr "Hãy mở %s trước (Vùng nước)"
 msgid "Open Staff"
 msgstr "Mở Nhân viên"
 
+msgid "Open land office"
+msgstr "Mở văn phòng đất đai"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "Chỗ ngồi ngoài trời phủ tuyết: khách muốn ăn ở chỗ có mái hoặc ấm."
 
@@ -4158,12 +4173,6 @@ msgstr "Ren thổi sáo bên cầu. Khi chợ đông, anh thổi nhanh hơn và 
 msgid "Renowned"
 msgstr "Lừng danh"
 
-msgid "Rent by the day"
-msgstr "Thuê theo ngày"
-
-msgid "Rent this land"
-msgstr "Thuê mảnh đất này"
-
 msgid "Rent this land first."
 msgstr "Hãy thuê mảnh đất này trước."
 
@@ -4172,9 +4181,6 @@ msgstr "Đang thuê"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "Đang thuê: %s mỗi ngày, trả lúc nửa đêm."
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "Thuê không cần giấy tờ: tiền thuê trả mỗi nửa đêm, và bạn có thể mua đất sau."
 
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
@@ -4206,8 +4212,14 @@ msgstr "Đã ngừng bổ sung: kho hết hàng của quầy này. Hãy thu ho�
 msgid "Resume"
 msgstr "Tiếp tục"
 
-msgid "Return what you found"
-msgstr "Trả lại đồ nhặt được"
+msgid "Return"
+msgstr "Trả lại"
+
+msgid "Return all"
+msgstr "Trả lại tất cả"
+
+msgid "Returned"
+msgstr "Đã trả lại"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Đã trả cho %s: mỗi người ♥ +1"
@@ -5250,6 +5262,9 @@ msgstr "Đây là tên của chúng ta"
 msgid "This land is yours."
 msgstr "Mảnh đất này là của bạn."
 
+msgid "This land isn't yours yet"
+msgstr "Mảnh đất này chưa thuộc về bạn"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Cần: %s. Mua ở cửa hàng của Tama (Dụng cụ). Mỗi cái mòn sau %d lần dùng."
 
@@ -5718,8 +5733,8 @@ msgstr "Không có bóng râm hay quạt, họ ăn nhanh và về sớm."
 msgid "Wood"
 msgstr "Gỗ"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "Gỗ, đá, tre, thảo mộc và nấm mọc lại một lúc sau khi hái.\nBọ cánh cứng trên cây cổ thụ cần vợt côn trùng ở tiệm của Iwao."
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Gỗ, đá, thảo mộc và sinh vật nhỏ, thu thập bằng dụng cụ."
@@ -5795,6 +5810,9 @@ msgstr "Bạn có %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "Bạn có %d/%d · mỗi con đắt hơn"
+
+msgid "You haven't found anything yet."
+msgstr "Bạn chưa nhặt được gì."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
@@ -5886,9 +5904,6 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi mang may mắn đến những cửa hàng cô bé thích. Đã ba đêm cô bé lén nhìn cửa hàng của bạn."
 
-msgid "a day"
-msgstr "mỗi ngày"
-
 msgid "a food stall"
 msgstr "quầy đồ ăn"
 
@@ -5922,6 +5937,9 @@ msgstr "người mua đồ ăn sẽ ngồi xuống ăn"
 msgid "for you to use"
 msgstr "để bạn dùng"
 
+msgid "found %s ago"
+msgstr "nhặt được %s trước"
+
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."
 
@@ -5945,6 +5963,9 @@ msgstr "hãy làm ở cối xay thức ăn."
 
 msgid "nothing"
 msgstr "không có"
+
+msgid "returned, thanked"
+msgstr "đã trả, được cảm ơn"
 
 msgid "seeds"
 msgstr "(hạt giống)"

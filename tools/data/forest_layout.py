@@ -67,6 +67,7 @@ DECOR = [  # the path's things: the way back to the farm, a small shrine at the 
     (W + "weed_clump_a.glb", "DECORATION", -6.0, 3.0, 0.0), (W + "weed_clump_b.glb", "DECORATION", 9.5, -2.0, 0.0),
     (W + "weed_clump_a.glb", "DECORATION", -14.0, 15.0, 40.0), (W + "weed_clump_b.glb", "DECORATION", 16.0, -10.0, 0.0),
 ]
+STORE = (W + "store_warehouse_tonya.glb", "DECORATION", 7.5, 34.0, -90.0)
 CLEARING = (-60.0, -48.0, 120.0, 92.0)  # x, z, width, depth (the camera's bounds; polish-02 #31: twice as big)
 PATH = (-1.4, -44.0, 2.8, 88.0)
 TREES = [W + m for m in ("tree_pine_a.glb", "tree_maple_a.glb", "tree_ginkgo_a.glb", "tree_small_round_a.glb", "tree_pine_a.glb",
@@ -146,7 +147,8 @@ bounds = Rect2(-60, -48, 120, 92)
 def main():
     global GATHER
     GATHER = gather_spots()
-    pieces = [(m, "GATHER", x, z, y) for m, x, z, y in GATHER] + DECOR + woods()
+    # polish-04 #29: the forest store (Iwao's tools: clearing and gathering) by the way in; last, so every older index stays
+    pieces = [(m, "GATHER", x, z, y) for m, x, z, y in GATHER] + DECOR + woods() + [STORE]
     paths = []
     for p in pieces:
         if p[0] not in paths:

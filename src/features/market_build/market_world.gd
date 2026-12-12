@@ -9,7 +9,7 @@ extends Node3D
 ## What a new save starts with: the story's ruins and the old road from the farm (id, x, z, turn).
 const STARTING: Array = [
 	["old_bridge", 10, 36, 1], ["ruin_gate", 18, 35, 1], ["ruin_pier", 25, 36, 3],
-	["ruin_temple", 36, 2, 0], ["ruin_temple_gate", 37, 13, 0],
+	["ruin_temple", 37, 2, 0], ["ruin_temple_gate", 38, 13, 0],  # (polish-04 #26: centred on the north bridge, x 18)
 ]
 const ROAD_CELLS: Array = [[0, 9, 36], [15, 17, 36], [19, 21, 36]]  # (x from, x to, z): the old road's tiles
 ## The pieces a new player is given to place for free (the first stall, a home, some path).
@@ -528,7 +528,7 @@ func _seed_town() -> void:
 		_seed_near(String(entry[0]), entry[1], int(entry[2]))
 	_seed_bridges()
 	for entry: Array in [["decor_sakura", Vector2i(25, 39)], ["decor_sakura", Vector2i(19, 41)], ["decor_pine", Vector2i(16, 37)],
-			["decor_willow", Vector2i(24, 31)], ["decor_willow", Vector2i(26, 42)], ["decor_keyaki", Vector2i(13, 33)],
+			["decor_keyaki", Vector2i(13, 33)],  # (polish-04 #23: no willows by the guard post)
 			["decor_tree_maple_a", Vector2i(19, 25)], ["decor_tree_maple_a", Vector2i(27, 47)], ["decor_tree_ginkgo_a", Vector2i(15, 42)],
 			["decor_bamboo", Vector2i(13, 46)], ["decor_tree_small_round_a", Vector2i(23, 46)], ["decor_pine", Vector2i(28, 27)],
 			["decor_lantern_post", Vector2i(20, 30)], ["decor_lantern_post", Vector2i(22, 41)], ["decor_lantern_post", Vector2i(20, 45)],
@@ -545,7 +545,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 6
+const TOWN_EXTRAS: int = 7
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -568,6 +568,33 @@ func _seed_extras() -> void:
 		_fix_bridges()
 	if game.town_extras < 6:  # (polish-03 #27: the land office is a real building now, not a board)
 		_rebuild_land_office()
+	if game.town_extras < 7:  # (polish-04 #26: the temple's gate and hall on the north bridge's middle line)
+		_remove_guard_willows()
+		_centre_temple()
+
+
+## Polish-04 #23 (the owner: "remove the willow trees under the guard post"): the town's own willows near it go.
+func _remove_guard_willows() -> void:
+	var post := Vector2i(27, 33)
+	for p: Variant in game.market_pieces:
+		if String(p.id) == "bansho":
+			post = Vector2i(int(p.x), int(p.z))
+	for p: Variant in game.market_pieces.duplicate():
+		if String(p.id) == "decor_willow" and Vector2i(int(p.x), int(p.z)).distance_to(post) <= 8.0:
+			game.market_pieces.erase(p)
+			grid.remove(String(p.uid))
+
+
+## Polish-04 #26 (the owner: "the bridge to the temple lines up with the middle of the temple gate"): the north bridge
+## stands on cells 40–41 (its middle at x 18 m); an older save's temple and its gate were a metre west. They move one
+## cell east when that is free (else they stay).
+func _centre_temple() -> void:
+	for p: Variant in game.market_pieces:
+		var want: Dictionary = {"ruin_temple_gate": Vector2i(37, 13), "ruin_temple": Vector2i(36, 2)}
+		var id: String = String(p.id)
+		if want.has(id) and Vector2i(int(p.x), int(p.z)) == want[id]:
+			p.x = int(p.x) + 1
+	rebuild_all()
 
 
 ## Polish-03 #27: an older save's land office was a notice board (2 × 1); it is taken away and the office building

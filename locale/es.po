@@ -201,6 +201,9 @@ msgstr "%s × %s m"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d: %d usos en total."
 
+msgid "%s's"
+msgstr "de %s"
+
 msgid "%s's order ran out: they left sad."
 msgstr "El pedido de %s caducó: se fue triste."
 
@@ -1977,8 +1980,8 @@ msgstr "Biombo"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Los puestos de comida cocinan sus platos con tus ingredientes.\nElige cuántas raciones y Cocinar: cuando están listas van directas al estante."
 
-msgid "For rent"
-msgstr "En alquiler"
+msgid "For sale"
+msgstr "En venta"
 
 msgid "For the %s."
 msgstr "Para: %s."
@@ -1992,6 +1995,9 @@ msgstr "Cesta de recolección"
 msgid "Forest finds"
 msgstr "Hallazgos del bosque"
 
+msgid "Forest store"
+msgstr "Tienda del bosque"
+
 msgid "Forest tree"
 msgstr "Árbol del bosque"
 
@@ -2003,6 +2009,9 @@ msgstr "Cuarenta años buscando ese señuelo. El lago guarda sus secretos."
 
 msgid "Found %d of %d"
 msgstr "%d de %d encontrados"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "¿Encontraste algo en el mercado? Tráelo aquí. Aparecen cosas en las calles, junto al agua y cerca de los puestos. Cada devolución da %d銭 y el agradecimiento de su dueño (♥ +1)."
 
 msgid "Found: %s!"
 msgstr "¡Encontrado: %s!"
@@ -2988,11 +2997,14 @@ msgstr "Casa del telar"
 msgid "Lord of the market"
 msgstr "Señor del mercado"
 
+msgid "Lost & Found"
+msgstr "Objetos perdidos"
+
 msgid "Lost items"
 msgstr "Objetos perdidos"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "Aquí se devuelven las cosas perdidas.\nTodo lo que has recogido vuelve a sus dueños de una vez: corazones, monedas y a veces una propina."
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "Objeto perdido: %s"
@@ -3675,6 +3687,9 @@ msgstr "Abre primero %s (Aguas)"
 msgid "Open Staff"
 msgstr "Abrir Personal"
 
+msgid "Open land office"
+msgstr "Abrir la oficina de tierras"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "Los asientos al aire libre están bajo la nieve: los clientes quieren comer a cubierto o al calor."
 
@@ -4158,12 +4173,6 @@ msgstr "Ren toca la flauta junto al puente. Cuando el mercado está animado toca
 msgid "Renowned"
 msgstr "Renombrado"
 
-msgid "Rent by the day"
-msgstr "Alquilar por días"
-
-msgid "Rent this land"
-msgstr "Alquilar este terreno"
-
 msgid "Rent this land first."
 msgstr "Primero alquila este terreno."
 
@@ -4172,9 +4181,6 @@ msgstr "Alquilado"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "Alquilado: %s al día, pagado a medianoche."
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "Alquilar no necesita escrituras: el alquiler se paga cada medianoche y puedes comprar el terreno después."
 
 msgid "Requests and orders"
 msgstr "Peticiones y pedidos"
@@ -4206,8 +4212,14 @@ msgstr "Reposición detenida: el almacén no tiene productos de este lugar. Cose
 msgid "Resume"
 msgstr "Reanudar"
 
-msgid "Return what you found"
-msgstr "Devolver lo encontrado"
+msgid "Return"
+msgstr "Devolver"
+
+msgid "Return all"
+msgstr "Devolver todo"
+
+msgid "Returned"
+msgstr "Devueltos"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Devuelto a %s: ♥ +1 cada uno"
@@ -5250,6 +5262,9 @@ msgstr "Este es nuestro nombre"
 msgid "This land is yours."
 msgstr "Este terreno es tuyo."
 
+msgid "This land isn't yours yet"
+msgstr "Esta tierra aún no es tuya"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Hace falta: %s. Cómpralos en la tienda de Tama (Herramientas). Cada uno se gasta tras %d usos."
 
@@ -5718,8 +5733,8 @@ msgstr "Sin sombra ni abanico comen más rápido y se van antes."
 msgid "Wood"
 msgstr "Madera"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "La madera, la piedra, el bambú, las hierbas y las setas vuelven a crecer un rato después de recogerlas.\nLos escarabajos de los árboles viejos necesitan la red de la tienda de Iwao."
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Madera, piedra, hierbas y pequeños bichos, recogidos con herramientas."
@@ -5795,6 +5810,9 @@ msgstr "Tienes %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "Tienes %d de %d · cada uno cuesta más"
+
+msgid "You haven't found anything yet."
+msgstr "Aún no has encontrado nada."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Necesitas la herramienta adecuada: aparece de vez en cuando al cultivar y vender."
@@ -5886,9 +5904,6 @@ msgstr "Zashiki-warashi"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Zashiki-warashi trae suerte a las tiendas que le gustan. Lleva tres noches espiando la tuya."
 
-msgid "a day"
-msgstr "al día"
-
 msgid "a food stall"
 msgstr "un puesto de comida"
 
@@ -5922,6 +5937,9 @@ msgstr "quien compra comida se sienta a comer"
 msgid "for you to use"
 msgstr "para tu uso"
 
+msgid "found %s ago"
+msgstr "encontrado hace %s"
+
 msgid "grow rice in the fields."
 msgstr "cultiva arroz en los campos."
 
@@ -5945,6 +5963,9 @@ msgstr "hazlo en el molino de pienso."
 
 msgid "nothing"
 msgstr "nada"
+
+msgid "returned, thanked"
+msgstr "devuelto, agradecido"
 
 msgid "seeds"
 msgstr "(semillas)"

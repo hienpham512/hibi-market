@@ -201,6 +201,9 @@ msgstr "%s × %s м"
 msgid "%s ×%d: %d uses in all."
 msgstr "%s ×%d: всего %d раз."
 
+msgid "%s's"
+msgstr "принадлежит: %s"
+
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
 
@@ -1977,8 +1980,8 @@ msgstr "Ширма"
 msgid "Food stalls cook their own dishes from your ingredients.\nChoose how many portions and Cook: when they are done they go straight onto the shelf."
 msgstr "Лавки с едой готовят блюда из ваших продуктов.\nВыберите число порций и нажмите «Готовить»: готовые сразу встают на полку."
 
-msgid "For rent"
-msgstr "Сдаётся"
+msgid "For sale"
+msgstr "Продаётся"
 
 msgid "For the %s."
 msgstr "Для: %s."
@@ -1992,6 +1995,9 @@ msgstr "Корзинка собирателя"
 msgid "Forest finds"
 msgstr "Лесные находки"
 
+msgid "Forest store"
+msgstr "Лесная лавка"
+
 msgid "Forest tree"
 msgstr "Лесное дерево"
 
@@ -2003,6 +2009,9 @@ msgstr "Сорок лет ищу ту блесну. Озеро хранит св
 
 msgid "Found %d of %d"
 msgstr "Найдено %d из %d"
+
+msgid "Found something around the market? Bring it here. Things turn up on the streets, by the water and near the stalls. Every return earns %d銭 and its owner's thanks (♥ +1)."
+msgstr "Нашли что-то на рынке? Принесите сюда. Вещи находятся на улицах, у воды и возле прилавков. Каждый возврат приносит %d銭 и благодарность владельца (♥ +1)."
 
 msgid "Found: %s!"
 msgstr "Найдено: %s!"
@@ -2988,11 +2997,14 @@ msgstr "Ткацкая"
 msgid "Lord of the market"
 msgstr "Хозяин рынка"
 
+msgid "Lost & Found"
+msgstr "Бюро находок"
+
 msgid "Lost items"
 msgstr "Потерянные вещи"
 
-msgid "Lost things are returned here.\nEverything you have picked up goes back to its owners at once: hearts, coins and sometimes a tip."
-msgstr "Здесь возвращают потерянные вещи.\nВсё подобранное сразу возвращается владельцам: сердечки, монеты, а иногда и чаевые."
+msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
+msgstr ""
 
 msgid "Lost: %s"
 msgstr "Потеряно: %s"
@@ -3675,6 +3687,9 @@ msgstr "Сначала откройте: %s (Воды)"
 msgid "Open Staff"
 msgstr "Открыть персонал"
 
+msgid "Open land office"
+msgstr "Открыть земельную контору"
+
 msgid "Open seats are under snow: customers want covered or warm places to eat."
 msgstr "Места под открытым небом в снегу: покупатели хотят есть в тепле или под крышей."
 
@@ -4158,12 +4173,6 @@ msgstr "Рэн играет на флейте у моста. Когда на р�
 msgid "Renowned"
 msgstr "Знаменитый"
 
-msgid "Rent by the day"
-msgstr "Арендовать посуточно"
-
-msgid "Rent this land"
-msgstr "Арендовать эту землю"
-
 msgid "Rent this land first."
 msgstr "Сначала арендуйте эту землю."
 
@@ -4172,9 +4181,6 @@ msgstr "В аренде"
 
 msgid "Rented: %s a day, paid at midnight."
 msgstr "В аренде: %s в день, оплата в полночь."
-
-msgid "Renting needs no deeds: the rent is paid each midnight, and you can buy the land later."
-msgstr "Для аренды не нужны грамоты: плата каждую полночь, а купить землю можно позже."
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
@@ -4206,8 +4212,14 @@ msgstr "Пополнение остановлено: на складе нет т
 msgid "Resume"
 msgstr "Продолжить"
 
-msgid "Return what you found"
-msgstr "Вернуть найденное"
+msgid "Return"
+msgstr "Вернуть"
+
+msgid "Return all"
+msgstr "Вернуть всё"
+
+msgid "Returned"
+msgstr "Возвращено"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Возвращено: %s — ♥ +1 каждому"
@@ -5250,6 +5262,9 @@ msgstr "Это наше имя"
 msgid "This land is yours."
 msgstr "Эта земля ваша."
 
+msgid "This land isn't yours yet"
+msgstr "Эта земля ещё не ваша"
+
 msgid "This needs a %s: buy them at Tama's store (Tools). Each wears out after %d uses."
 msgstr "Нужно: %s. Купите в лавке Тамы (Инструменты). Каждый изнашивается после %d применений."
 
@@ -5718,8 +5733,8 @@ msgstr "Без тени и веера едят быстрее и уходят р
 msgid "Wood"
 msgstr "Дерево"
 
-msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nThe beetles on the old trees need the insect net from Iwao's tool shop."
-msgstr "Дерево, камень, бамбук, травы и грибы вырастают снова через какое-то время после сбора.\nДля жуков на старых деревьях нужен сачок из лавки Ивао."
+msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
+msgstr ""
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Дерево, камень, травы и мелкие зверьки, собранные инструментами."
@@ -5795,6 +5810,9 @@ msgstr "У вас %d"
 
 msgid "You have %d of %d · each one costs more"
 msgstr "У вас %d из %d · каждое дороже"
+
+msgid "You haven't found anything yet."
+msgstr "Вы пока ничего не нашли."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
@@ -5886,9 +5904,6 @@ msgstr "Дзасики-вараси"
 msgid "Zashiki-warashi brings luck to the stores she likes. She has been peeking at yours for three nights."
 msgstr "Дзасики-варасия приносит удачу лавкам, которые ей нравятся. Уже три ночи она заглядывает в вашу."
 
-msgid "a day"
-msgstr "в день"
-
 msgid "a food stall"
 msgstr "лавке с едой"
 
@@ -5922,6 +5937,9 @@ msgstr "купившие еду садятся поесть"
 msgid "for you to use"
 msgstr "для вас"
 
+msgid "found %s ago"
+msgstr "найдено %s назад"
+
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."
 
@@ -5945,6 +5963,9 @@ msgstr "сделайте его на кормовой мельнице."
 
 msgid "nothing"
 msgstr "ничего"
+
+msgid "returned, thanked"
+msgstr "возвращено, с благодарностью"
 
 msgid "seeds"
 msgstr "(семена)"

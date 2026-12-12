@@ -102,6 +102,7 @@ var untilled: Dictionary = {}         # field key -> true: bare soil after a har
 ## on, a plot is bare soil until it is tilled (`tilled`); older saves keep their own (`untilled`, D136).
 var soil_v2: bool = true
 var tilled: Dictionary = {}           # field key -> true: hoed, ready for a seed (soil_v2)
+var lost_returned: Array = []         # (polish-04 #31) the newest returns at the guard post: {item, owner, at, found}
 var factory_steps: Dictionary = {}    # factory id -> its upgrade step (MarketRules.FACTORY_STEPS, D123)
 var setups: Dictionary = {}           # store id -> {order: [good ids], qty: {good id -> count}}: its setup card (D111)
 var last_setups: Dictionary = {}      # the setups at the last market's close ("Same as last market")
@@ -504,7 +505,7 @@ func _base_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "lost_returned": lost_returned, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -565,6 +566,7 @@ func from_dict(d: Dictionary) -> void:
 	untilled = d.get("untilled", {})
 	soil_v2 = bool(d.get("soil_v2", false))  # (an older save: its plots as they were)
 	tilled = d.get("tilled", {})
+	lost_returned = d.get("lost_returned", [])
 	if not d.has("factory_steps"):  # (before D123: a factory's look level 1-3 becomes its upgrade step 1, 3, 6)
 		for ws: String in MarketRules.FACTORY_PRICE:
 			var lv: int = int(building_levels.get("farm:" + ws, 1))
