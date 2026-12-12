@@ -5720,3 +5720,11 @@ same, with their own action in front of the building; the fisherman fishes; a li
 - The pleasure ship (polish-04 #27): seven warm lantern globes along its length at the deck's height (bright, the
   glow's bloom takes them) and a soft light round each, lit from 17:30 to 6:00. Shots i4_ship_night / i4_ship_day
   (ship_lanterns.jpg). Tests 395 pass (+ the known placeholder budget); smoke play no errors.
+
+## D414 — The factory keeper keeps the farm's first factories too (12 Dec 2026)
+The owner: "why don't I see the factory keeper do the sweets kitchen, the tofu press, the jam kitchen... all kinds of
+factory?". `_farm_factories` counted only factories in farm_built, so the farm's own first ones (sweets kitchen, tea
+roaster, tofu press) were never kept. Now a factory counts as the craft rule does: any with recipes, unless it must be
+built and is not. Probe tools/smoke/factory_keeper_probe.gd on a copy of the owner's save: ten factories kept; in 60 s
+the sweets kitchen, tea roaster, tofu press and craft table moved on (the empty ones wait for their ingredients, which
+the keeper grows: D412). Test test_staff_jobs.gd; 396 pass (+ the known placeholder budget).

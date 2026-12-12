@@ -6418,12 +6418,15 @@ func _crop_kinds(who: String, want_factory: Dictionary, want_orders: Dictionary)
 	return out
 
 
-## The farm's built factories (with recipes), in a steady order.
+## The farm's factories (with recipes) the rules let it make in, in a steady order: the first ones (the sweets kitchen,
+## the tea roaster, the tofu press: the farm's own from the start) and the ones built since (D414, the owner: "why don't I
+## see the factory keeper do the sweets kitchen, the tofu press, the jam kitchen...?": only the built ones were
+## counted, so the farm's first factories were never kept).
 func _farm_factories(farm: FarmBase) -> Array[String]:
 	var out: Array[String] = []
 	for slot: BuildingSlot in farm.layout.buildings:
 		var ws := String(slot.id)
-		if game.farm_built.has(ws) and not _recipes_for(ws).is_empty():
+		if (not MarketRules.FARM_BUILD.has(ws) or game.farm_built.has(ws)) and not _recipes_for(ws).is_empty() and not out.has(ws):
 			out.append(ws)
 	return out
 
