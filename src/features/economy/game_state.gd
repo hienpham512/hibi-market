@@ -226,6 +226,33 @@ static func xp_for(at_level: int) -> int:
 	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
 
 
+## D406 (the owner 12 Dec: "the player can hire the same helper or staff more than once"): a hired one's key is its
+## type's id, or "<id>#<n>" for the second, third... hired of that type. Its type, its name, its character: by the id.
+static func staff_base(who: String) -> String:
+	return who.get_slice("#", 0)
+
+
+func staff_type(who: String) -> StaffData:
+	return staff_types.get(StringName(staff_base(who))) as StaffData
+
+
+## The key the next one hired of this type gets: its id if none is hired, else the first free "<id>#<n>".
+func next_staff_key(base: String) -> String:
+	if not staff.has(base):
+		return base
+	var n: int = 2
+	while staff.has("%s#%d" % [base, n]):
+		n += 1
+	return "%s#%d" % [base, n]
+
+
+## Its name as shown: the type's, with its number from the second one on ("Hōki 2").
+func staff_name(who: String) -> String:
+	var d: StaffData = staff_type(who)
+	var base_name: String = tr(d.display_name) if d != null else who
+	return base_name if not who.contains("#") else "%s %s" % [base_name, who.get_slice("#", 1)]
+
+
 ## D404 (the owner 12 Dec: "when a helper or seller does the work, it still counts XP for the player"): on while the
 ## rules run a request made by staff ("by"): the player earns no XP from it (the staff earn their own: _credit).
 var xp_off: bool = false
@@ -450,7 +477,7 @@ func sellers_at(store: String) -> Array[String]:
 func wages() -> int:
 	var n: int = 0
 	for who: Variant in staff:
-		var d: StaffData = staff_types.get(StringName(who)) as StaffData
+		var d: StaffData = staff_type(String(who))
 		if d != null:
 			n += d.wage
 	return n

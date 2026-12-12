@@ -2802,10 +2802,11 @@ static func contract_left(state: GameState) -> int:
 
 
 func _hire_staff(r: BackendRequest) -> BackendResult:
-	var who := String(r.payload.get("who", ""))
-	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
-	if d == null or game.staff.has(who):
+	var base := GameState.staff_base(String(r.payload.get("who", "")))
+	var d: StaffData = game.staff_type(base)
+	if d == null:
 		return _no(&"bad_request")
+	var who: String = game.next_staff_key(base)  # (D406: another of the same type: "<id>#2"...)
 	if d.unlock_level > game.level:
 		return _no(&"locked")
 	if game.coins < d.hire_cost:
@@ -2814,13 +2815,15 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 	game.spend("hiring", d.hire_cost)
 	game.staff[who] = {"job": d.fixed_job, "level": 1, "xp": 0, "hired": game.now()}
 	game.record(&"hire")
-	return _ok()
+	var out := _ok()
+	out.data = {"who": who}
+	return out
 
 
 func _assign_staff(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	var job := String(r.payload.get("job", ""))
-	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var d: StaffData = game.staff_type(String(who))
 	if d == null or not game.staff.has(who) or not d.fixed_job.is_empty():
 		return _no(&"bad_request")
 	if d.role == StaffData.Role.SELLER:
@@ -2865,7 +2868,7 @@ func _credit(who: String, action: String, out: BackendResult, r: BackendRequest 
 		return
 	var s: Dictionary = game.staff[who]
 	_log_work(s, action, out, r)
-	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var d: StaffData = game.staff_type(String(who))
 	var fav: bool = d != null and not d.favourite.is_empty() and (String(s.job) == d.favourite
 		or (String(s.job).begins_with("store:") and game.family_of(String(s.job).trim_prefix("store:")) == d.favourite))
 	s["xp"] = int(s.xp) + (2 if fav else 1)

@@ -5636,3 +5636,11 @@ bought) while the market is on screen. Now, while the player is in any other pla
 request a seen customer makes; the rules pay and the HUD's coins move at once. Food stalls' meals are not counted
 away (they need a seat). Probe tools/smoke/away_sales_probe.gd on a copy of the owner's save: 60 s on the farm, 15
 goods sold, coins 528 -> 1,004 (with the helpers' work). Tests 387 pass (+ the known placeholder budget).
+
+## D406 — The same helper or staff can be hired more than once (12 Dec 2026)
+The owner: "the player can hire multiple helpers: the same helper or staff again". A hired one's key is its type's id,
+or "<id>#2", "<id>#3"... for the next ones (GameState.next_staff_key); its type, character and portrait by the id
+(GameState.staff_base / staff_type); its name with its number from the second on (staff_name: "Hōki 2"). hire_staff
+takes the type's id and answers with the new key; each is paid for and has its own job, level and wage. The Staff
+window always offers every unlocked type to hire, and lists each one hired. Saves keep their keys (the first of a
+type is its plain id, as before). Test test_staff_duplicates.gd; 388 pass (+ the known placeholder budget).

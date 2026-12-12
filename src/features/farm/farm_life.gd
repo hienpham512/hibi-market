@@ -83,7 +83,7 @@ func refresh_staff() -> void:
 	for id: Variant in farm.game.staff:
 		if helpers.has(String(id)) or not farm_job(String((farm.game.staff[id] as Dictionary).get("job", ""))):
 			continue
-		var path: String = CHARACTERS.path_join(String(id) + ".tres")
+		var path: String = CHARACTERS.path_join(GameState.staff_base(String(id)) + ".tres")  # (D406: "<id>#2": the same one)
 		var data := load(path) as CastCharacterData if ResourceLoader.exists(path) else null
 		if data == null or data.model == null:
 			continue

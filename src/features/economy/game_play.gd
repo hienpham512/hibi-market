@@ -945,7 +945,7 @@ func _helpers_restock() -> void:
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
 		if wanted and not any_spare and not _seller_dry.has(key):
 			_seller_dry[key] = true
-			var who_name: String = tr(String((game.staff_types.get(StringName(sellers[0])) as StaffData).display_name)) \
+			var who_name: String = tr(String((game.staff_type(String(sellers[0]))).display_name)) \
 				if game.staff_types.has(StringName(sellers[0])) else sellers[0]
 			notify("out_of_stock", tr("%s has nothing left to put out at %s: the storehouse is out of its goods.") % [who_name,
 				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, 2))
@@ -3058,7 +3058,7 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 	else:
 		w.note(tr("They restock from the storehouse by themselves: %d goods put out today.") % restocked)
 	for who: String in sellers:
-		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		var d: StaffData = game.staff_type(String(who))
 		var s: Dictionary = game.staff[who]
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
@@ -6046,7 +6046,7 @@ func _staff_work() -> void:
 	for who: Variant in game.staff.keys():
 		if not game.staff.has(who):
 			continue
-		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		var d: StaffData = game.staff_type(String(who))
 		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _staff_round % 2 == 1):
 			continue
 		var job := String(game.staff[who].job)
@@ -6086,7 +6086,7 @@ func _helpers_round() -> void:
 	_helpers_round_n += 1
 	var farm := places.places.get(&"farm") as FarmBase
 	for who: Variant in game.staff.keys():
-		var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+		var d: StaffData = game.staff_type(String(who))
 		if d == null or (d.role == StaffData.Role.TSUKUMOGAMI and _helpers_round_n % 2 == 1):
 			continue
 		var job := String(game.staff[who].job)
@@ -6130,7 +6130,7 @@ func _staff_ask(action: StringName, payload: Dictionary, who: String) -> Backend
 	payload["by"] = who
 	var r: BackendResult = await Backend.submit(BackendRequest.new(action, payload))
 	if r.accepted and r.data.has("levelled"):
-		var d: StaffData = game.staff_types.get(StringName(r.data.levelled)) as StaffData
+		var d: StaffData = game.staff_type(String(r.data.levelled))
 		_sound(&"chime")
 		hud.toast(tr("%s learned a lot: level %d!") % [tr(d.display_name) if d != null else String(r.data.levelled),
 			int(game.staff[String(r.data.levelled)].level)])
@@ -6396,26 +6396,27 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 		if int(d.role) == role:
 			list.append(d)
 	list.sort_custom(func(a: StaffData, b: StaffData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
-	for d: StaffData in list:
-		if game.staff.has(String(d.id)):
-			continue
+	for d: StaffData in list:  # (D406: every type can be hired again: another of the same)
 		var locked: bool = d.unlock_level > game.level
 		var who: StaffData = d
 		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
 			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who))
-	for d: StaffData in list:
-		if game.staff.has(String(d.id)):
-			w.row(_staff_row(d))
+	var hired: Array = game.staff.keys().filter(func(k: Variant) -> bool:
+		var t: StaffData = game.staff_type(String(k))
+		return t != null and int(t.role) == role)
+	hired.sort_custom(func(a: Variant, b: Variant) -> bool: return String(a).naturalnocasecmp_to(String(b)) < 0)
+	for who: Variant in hired:
+		w.row(_staff_row(String(who)))
 	w.note(tr("Staff do their job by themselves and learn with work. Wages are paid when each day closes (on its record)."))
 
 
-func _staff_row(d: StaffData) -> Control:
-	var who := String(d.id)
+func _staff_row(who: String) -> Control:
+	var d: StaffData = game.staff_type(who)
 	var s: Dictionary = game.staff[who]
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 12)
 	var face := TextureRect.new()
-	var pic := staff_portrait(who)
+	var pic := staff_portrait(GameState.staff_base(who))
 	face.texture = load(pic) as Texture2D if pic.begins_with("res://") else Icons.best(pic)
 	face.custom_minimum_size = Vector2(44, 44)
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -6424,7 +6425,7 @@ func _staff_row(d: StaffData) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 0)
 	col.custom_minimum_size = Vector2(170, 0)
-	var name_line: String = tr(d.display_name) + "  Lv" + str(int(s.level))
+	var name_line: String = game.staff_name(who) + "  Lv" + str(int(s.level))
 	var n: Label = UiStyle.label(name_line, 11, UiPanel.TEXT)
 	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	col.add_child(n)
@@ -6474,17 +6475,17 @@ const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making",
 
 
 func open_helper_info(who: String) -> void:
-	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var d: StaffData = game.staff_type(String(who))
 	if d == null or not game.staff.has(who):
 		return
 	var w := CatalogWindow.new()
-	w.title = tr(d.display_name)
+	w.title = game.staff_name(who)  # (D406: "Hōki 2" for the second)
 	w.tabs.append(["person", tr("Helper"), func(win: CatalogWindow) -> void: _fill_helper_info(win, who)])
 	open_window(w)
 
 
 func _fill_helper_info(w: CatalogWindow, who: String) -> void:
-	var d: StaffData = game.staff_types.get(StringName(who)) as StaffData
+	var d: StaffData = game.staff_type(String(who))
 	var s: Dictionary = game.staff.get(who, {})
 	if d == null or s.is_empty():
 		w.note(tr("No longer working here."))
@@ -6598,7 +6599,7 @@ func _show_sellers(market: MarketBase) -> void:
 		if not job.begins_with("store:") or _seller_nodes.has(who):
 			continue
 		var slot: BuildingSlot = market.layout.building(StringName(job.trim_prefix("store:")))
-		var data := load("res://data/characters/%s.tres" % String(who)) as CastCharacterData
+		var data := load("res://data/characters/%s.tres" % GameState.staff_base(String(who))) as CastCharacterData
 		if slot == null or data == null or data.model == null:
 			continue
 		var n: int = int(at_store.get(job, 0))
