@@ -2637,9 +2637,6 @@ msgstr "Santuario del islote abierto + ambiente máximo + todo tipo de tiendas a
 msgid "It can't sit on that"
 msgstr "No puede ir encima de eso"
 
-msgid "It can't stand there: it went back to its place."
-msgstr "No puede ir ahí: ha vuelto a su sitio."
-
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cuesta monedas: vende productos en el mercado para ganarlas."
 

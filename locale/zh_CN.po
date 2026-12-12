@@ -2637,9 +2637,6 @@ msgstr "小岛神社开放 + 最佳氛围 + 所有店铺类型都开张"
 msgid "It can't sit on that"
 msgstr "不能放在那上面"
 
-msgid "It can't stand there: it went back to its place."
-msgstr "这里放不下：已放回原处。"
-
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "需要钱币：在市场卖货来赚取。"
 

@@ -2637,9 +2637,6 @@ msgstr "Đền trên đảo mở + bầu không khí tuyệt nhất + mọi lo�
 msgid "It can't sit on that"
 msgstr "Không đặt lên đó được"
 
-msgid "It can't stand there: it went back to its place."
-msgstr "Không đặt ở đó được: món đồ đã về lại chỗ cũ."
-
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Cần tiền: bán hàng ở chợ để kiếm."
 

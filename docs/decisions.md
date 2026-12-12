@@ -5258,3 +5258,8 @@ it came back only on reload). On the farm and in the farmhouse it stayed stuck i
 - Test: build probe 66 checks, 0 fails: a market lantern moved onto the town hall is back at its cell and shown; the
   farmhouse moved where it can't stand is back at its place; a tea set moved off the floor is back. A first probe
   on the old code showed the lantern left hidden (visible false). Tests 371 pass (+ the known placeholder budget).
+- Then (the owner: "don't put it back to its place; just don't allow it and keep the item selected"): a click where
+  the thing can't stand does nothing: it stays in hand, red (in the market with the reason beside the mouse), its
+  place unchanged; Esc or a right click lets go and shows it at its place. A move the rules refuse keeps it in hand
+  too. The market's piece no longer vanishes (that was the click going through). Probe 68 checks, 0 fails. Also: the
+  hover glow skips a mesh just taken out of the scene (an engine error on a place switch while hovering).

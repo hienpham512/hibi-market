@@ -1349,15 +1349,12 @@ func _drop() -> void:
 	var from := Vector2i(p.at)
 	var from_turn: int = int(p.turn)
 	var from_q: int = int(p.get("q", -1))
-	# the owner, 12 Dec ("moved somewhere it can't stand, it must go back to its last place; it disappeared"): the
-	# piece was hidden while its ghost moved; a spot it can't take (or a refused move) puts it back where it was
+	# the owner, 12 Dec ("where it can't stand, just don't allow it and keep it selected"): a spot it can't take is
+	# not sent; the piece stays in hand (red, the reason beside the mouse), and so it does when the rules refuse
 	if m.world.grid.place_check(p.data, _cell, turn, uid, _q).why != &"":
-		_cancel()
-		hud.toast(tr("It can't stand there: it went back to its place."))
 		return
 	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q})
 	if not r.accepted:
-		_cancel()  # (shows it again at its old place)
 		return
 	if r.accepted:
 		await _keep_fine(uid)

@@ -2637,9 +2637,6 @@ msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
 msgid "It can't sit on that"
 msgstr "Das kann dort nicht stehen"
 
-msgid "It can't stand there: it went back to its place."
-msgstr "Dort kann es nicht stehen: Es ist an seinen Platz zurückgekehrt."
-
 msgid "It costs coins: sell goods at the market to earn them."
 msgstr "Es kostet Münzen: verkaufe Waren auf dem Markt, um sie zu verdienen."
 

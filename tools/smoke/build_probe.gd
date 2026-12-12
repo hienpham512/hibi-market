@@ -145,8 +145,9 @@ func _farm() -> void:
 	bm.held.node.position = was + Vector3(30, 0.12, 0)
 	bm._valid = false
 	bm.click(Vector3(1, 0, 1))
-	_check(bm.held.is_empty() and p.piece_nodes[fh].is_visible_in_tree() and p.piece_nodes[fh].position.is_equal_approx(was),
-		"farm: moved where it can't stand, the farmhouse went back to its place")
+	_check(not bm.held.is_empty() and p.layout.pieces[fh].position.is_equal_approx(was),
+		"farm: where it can't stand is not allowed; the farmhouse stays in hand, its place unchanged")
+	bm._cancel_hand()
 	await bm.finish(false, false)
 	# polish-03 #14: a workshop bought in the store, then placed with build mode
 	_check(p.layout.building(&"feed_mill") == null, "farm: no feed mill site before it is bought")
@@ -441,8 +442,10 @@ func _market_place_window(play, g, mb) -> void:
 	for p in g.market_pieces:
 		if String(p.uid) == placed:
 			now_at = Vector2i(int(p.x), int(p.z))
-	_check(back != null and is_instance_valid(back) and back.is_visible_in_tree() and now_at == was_at and mb.moving == "",
-		"market: moved onto the town hall, the lantern went back to its place, shown")
+	_check(now_at == was_at and mb.moving == placed and mb._ghost != null and back != null and is_instance_valid(back),
+		"market: onto the town hall is not allowed; the lantern stays in hand, its place unchanged")
+	mb._cancel()
+	_check(back.is_visible_in_tree(), "market: Esc then shows it at its place")
 	await mb.finish(true, false)
 
 
@@ -487,8 +490,11 @@ func _house() -> void:
 		h._click_held()
 		await process_frame
 		var back_n = h._pieces.get(tid)
-		_check(h._held.is_empty() and back_n != null and is_instance_valid(back_n) and back_n.is_visible_in_tree(),
-			"house: moved where it can't stand, the tea set went back to its place")
+		_check(not h._held.is_empty() and String(h._held.id) == tid, "house: off the floor is not allowed; the tea set stays in hand")
+		h._drop()
+		await process_frame
+		back_n = h._pieces.get(tid)
+		_check(back_n != null and is_instance_valid(back_n) and back_n.is_visible_in_tree(), "house: Esc shows it at its place")
 	else:
 		_check(false, "house: the tea set's node")
 	await h.finish(true, false)

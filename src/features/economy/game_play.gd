@@ -1201,7 +1201,7 @@ func _leaf_glow(mi: MeshInstance3D) -> Material:
 ## D209: the hover look goes on the object's solid parts only: not its ground shade, flat yard or path, nor its plants
 ## (leaves are see-through cards: an outline round them drew pale blobs).
 func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
-	if mi.mesh == null or mi.name == "Contact":
+	if mi.mesh == null or mi.name == "Contact" or not mi.is_inside_tree():  # (a node just taken out: a place switch)
 		return false
 	if (mi.get_aabb().size * mi.global_transform.basis.get_scale()).y < 0.06:
 		return false
