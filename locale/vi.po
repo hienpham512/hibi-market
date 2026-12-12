@@ -216,6 +216,9 @@ msgstr "%s: thu hoạch %d"
 msgid "%s: make %d"
 msgstr "%s: làm %d"
 
+msgid "%s: you get %d銭 back. It can't be undone."
+msgstr "%s: bạn nhận lại %d銭. Không thể hoàn tác."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Người lái đò đèn lồng cúi đầu không nói. Các linh hồn đã trở về.)"
 
@@ -4463,6 +4466,9 @@ msgstr "Bán 5 món cho khách"
 
 msgid "Sell for half"
 msgstr "Bán nửa giá"
+
+msgid "Sell it?"
+msgstr "Bán món này?"
 
 msgid "Sell?"
 msgstr "Bán chứ?"

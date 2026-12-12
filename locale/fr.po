@@ -216,6 +216,9 @@ msgstr "%s : récolter %d"
 msgid "%s: make %d"
 msgstr "%s : fabriquer %d"
 
+msgid "%s: you get %d銭 back. It can't be undone."
+msgstr "%s : vous récupérez %d銭. C'est définitif."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Le passeur aux lanternes s'incline sans un mot. Les esprits sont revenus.)"
 
@@ -4463,6 +4466,9 @@ msgstr "Vendre 5 articles aux clients"
 
 msgid "Sell for half"
 msgstr "Vendre à moitié prix"
+
+msgid "Sell it?"
+msgstr "Le vendre ?"
 
 msgid "Sell?"
 msgstr "Vendre ?"

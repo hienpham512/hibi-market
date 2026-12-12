@@ -20,6 +20,14 @@ func _initialize() -> void:
 	change_scene_to_file("res://src/features/places/places.tscn")
 
 
+## The open "Sell it?" / Done confirmation, or null.
+func _confirm():
+	for n in root.find_children("BuildConfirm", "", true, false):
+		if not n.is_queued_for_deletion():
+			return n
+	return null
+
+
 func _check(ok: bool, what: String) -> void:
 	if not ok:
 		fails += 1
@@ -121,9 +129,17 @@ func _farm() -> void:
 	var c1: int = g.coins
 	bm._choose({"type": "piece", "index": idx, "node": p.piece_nodes[idx]})
 	bm._on_action("sell")
-	_check(g.coins == c1, "farm: selling waits for Done")
+	await process_frame
+	var confirm = _confirm()
+	_check(confirm != null and g.coins == c1, "farm: Sell asks first ('Sell it?'), nothing paid yet")
+	if confirm != null:
+		confirm.answer("sell")
+		for k in 5:
+			await process_frame
+	_check(g.coins == c1 + int(bench.price) / 2 and not p.piece_nodes[idx].visible and bm.active,
+		"farm: sold for half at once, still building (%d → %d)" % [c1, g.coins])
 	await bm.finish(true, false)
-	_check(g.coins == c1 + int(bench.price) / 2, "farm: sold for half on Done (%d → %d)" % [c1, g.coins])
+	_check(g.coins == c1 + int(bench.price) / 2, "farm: Done pays nothing more for it (%d)" % g.coins)
 	# Discard undoes a move
 	bm.start()
 	var fh: int = -1
@@ -420,6 +436,26 @@ func _market_place_window(play, g, mb) -> void:
 	_check(mb._reason.text != pl.play.tr("None left: Buy one more (bottom left)") or not mb._reason_box.visible, "market: then it is no longer red for want of stock")
 	_check(mb._bar.coins_tag() != null and mb._bar.coins_tag().shown() == g.coins, "market: the build bar shows the coins (%d)" % g.coins)
 	mb._cancel()
+	# the owner, 12 Dec: Sell at once after "Sell it?"
+	var sell_uid: String = ""
+	for p in g.market_pieces:
+		if String(p.id) == "decor_lantern_post" and String(p.uid) != placed and sell_uid.is_empty():
+			sell_uid = String(p.uid)
+	var c3: int = g.coins
+	mb._choose(sell_uid)
+	mb._on_action("sell")
+	await process_frame
+	var mc = _confirm()
+	_check(mc != null and g.coins == c3, "market: Sell asks first, nothing paid yet")
+	if mc != null:
+		mc.answer("sell")
+		for k in 5:
+			await process_frame
+	var still: bool = false
+	for p in g.market_pieces:
+		still = still or String(p.uid) == sell_uid
+	_check(not still and g.coins == c3 + int(floor(d.cost * 0.5)) and not m.world.nodes.has(sell_uid),
+		"market: sold at once (coins %d → %d), gone from the market" % [c3, g.coins])
 	# the owner, 12 Dec: a piece moved where it can't stand goes back to its last place (it was left hidden)
 	var hall: String = ""
 	for p in g.market_pieces:
@@ -495,12 +531,26 @@ func _house() -> void:
 		await process_frame
 		back_n = h._pieces.get(tid)
 		_check(back_n != null and is_instance_valid(back_n) and back_n.is_visible_in_tree(), "house: Esc shows it at its place")
+		var c4: int = g.coins
+		h._chosen = tid
+		h._on_action("sell")
+		await process_frame
+		var hc = _confirm()
+		_check(hc != null and g.coins == c4, "house: Sell asks first")
+		if hc != null:
+			hc.answer("sell")
+			for k in 5:
+				await process_frame
+		var left_t: bool = false
+		for it in load("res://src/features/farm/house_rules.gd").items(g):
+			left_t = left_t or String(it.id) == tid
+		_check(not left_t and g.coins == c4 + 30, "house: the tea set sold at once for half (%d → %d)" % [c4, g.coins])
 	else:
 		_check(false, "house: the tea set's node")
 	await h.finish(true, false)
 	var n: int = 0
 	for it in load("res://src/features/farm/house_rules.gd").items(g):
 		n += 1 if String(it.piece) == "tea_set" else 0
-	_check(n >= 1 and g.coins == coins0 - 60, "house: Done kept it, nothing more paid (coins %d → %d)" % [coins0, g.coins])
+	_check(g.coins == coins0 - 60 + 30, "house: Done paid nothing more (coins %d → %d)" % [coins0, g.coins])
 	_check(not h.building and is_instance_valid(h) and h._view_bar.visible, "house: Done goes back to the room, still inside")
 	step = 8

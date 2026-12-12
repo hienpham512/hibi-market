@@ -592,7 +592,10 @@ func _on_action(id: String) -> void:
 				var bnode: Node3D = p.building_nodes[slot.id]
 				held = {"type": "building", "slot": slot, "node": bnode, "from": bnode.transform, "yaw": slot.yaw_degrees}
 			_update_hint()
-		"store", "sell", "destroy", "clear":
+		"sell":  # (the owner, 12 Dec: at once, after "Sell it?")
+			if c.type == "piece":
+				_ask_sell_now(p, int(c.index))
+		"store", "destroy", "clear":
 			if c.type == "piece":
 				_take_away(p, int(c.index), id)
 
@@ -982,6 +985,35 @@ func _cancel_hand() -> void:
 	if _bar != null:
 		_bar.show_x(Vector2.INF)
 	_update_hint()
+
+
+## The owner, 12 Dec ("Sell takes effect right away, with the confirmation"): "Sell it?" with half its price, then
+## sold at once (one request); it can't be undone, so it is not an Undo step.
+func _ask_sell_now(p: PlaceBase, i: int) -> void:
+	var piece: PlacePiece = p.layout.pieces[i]
+	var model := String(piece.model.resource_path)
+	var e: Dictionary = {}
+	for c: Dictionary in play.catalog.entries:
+		if String(c.get("model", "")) == model:
+			e = c
+	if e.is_empty():
+		return
+	BuildBar.ask_sell(hud, tr(String(e.name)), int(e.cost) / 2, func() -> void:
+		var payload: Dictionary = {"model": model, "x": piece.position.x, "z": piece.position.z, "yaw": piece.yaw_degrees}
+		if piece.has_meta(&"entry"):
+			payload["added"] = (game.place_edits(&"farm").added as Array).find(piece.get_meta(&"entry"))
+		else:
+			payload["index"] = i
+		var r: BackendResult = await play.ask(&"sell_decor", payload)
+		if not r.accepted:
+			return
+		play._sound(&"coin")
+		piece.removed = true
+		var node: Node3D = p.piece_nodes[i]
+		if is_instance_valid(node):
+			node.visible = false
+		play.hud.atmosphere = p.atmosphere()
+		game.save_game())
 
 
 ## Polish-03 #8: put back (stored), sold for half, destroyed, or (a tree) cleared with the tool: it leaves the farm now;

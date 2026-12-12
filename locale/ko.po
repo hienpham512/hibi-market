@@ -216,6 +216,9 @@ msgstr "%s: %d개 수확"
 msgid "%s: make %d"
 msgstr "%s: %d개 만들기"
 
+msgid "%s: you get %d銭 back. It can't be undone."
+msgstr "%s: %d銭를 돌려받아요. 되돌릴 수 없어요."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(등불 뱃사공이 말없이 고개를 숙인다. 요괴들이 돌아왔다.)"
 
@@ -4463,6 +4466,9 @@ msgstr "손님에게 물건 5개 팔기"
 
 msgid "Sell for half"
 msgstr "반값에 팔기"
+
+msgid "Sell it?"
+msgstr "팔까요?"
 
 msgid "Sell?"
 msgstr "팔까요?"

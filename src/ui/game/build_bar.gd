@@ -250,6 +250,16 @@ static func ask_done(parent: Node, session: BuildSession, coins: int, on_answer:
 			session.cart_lines(), session.total(), coins, [["back", GameLanguage.t("Back")], ["skip", GameLanguage.t("Don't buy")], ["pay", GameLanguage.t("Pay and keep")]], on_answer)
 
 
+## The owner, 12 Dec ("Sell takes effect right away, with a confirmation"): "Sell it?" with what comes back; `on_yes`
+## after Sell (the place then sends the sale at once; it can't be undone: the coins are paid).
+static func ask_sell(parent: Node, item_name: String, back: int, on_yes: Callable) -> void:
+	var text: String = Money.t(GameLanguage.t("%s: you get %d銭 back. It can't be undone.")) % [item_name, back]
+	BuildConfirm.open(parent, GameLanguage.t("Sell it?"), text, [], 0, 0,
+		[["back", GameLanguage.t("Back")], ["sell", GameLanguage.t("Sell")]], func(choice: String) -> void:
+			if choice == "sell":
+				on_yes.call())
+
+
 ## Discard: "Undo everything since build mode opened?" (Discard / Back); the cart is not bought.
 static func ask_discard(parent: Node, session: BuildSession, on_answer: Callable) -> void:
 	var text: String = GameLanguage.t("Everything you placed, moved or put away goes back as it was.")

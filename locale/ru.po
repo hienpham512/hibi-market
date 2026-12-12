@@ -216,6 +216,9 @@ msgstr "%s: собрать %d"
 msgid "%s: make %d"
 msgstr "%s: сделать %d"
 
+msgid "%s: you get %d銭 back. It can't be undone."
+msgstr "%s: вы получите %d銭. Отменить нельзя."
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "(Фонарный перевозчик молча кланяется. Духи вернулись домой.)"
 
@@ -4463,6 +4466,9 @@ msgstr "Продайте покупателям 5 товаров"
 
 msgid "Sell for half"
 msgstr "Продать за полцены"
+
+msgid "Sell it?"
+msgstr "Продать?"
 
 msgid "Sell?"
 msgstr "Продать?"

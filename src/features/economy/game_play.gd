@@ -3803,6 +3803,24 @@ func _build_shot(name: String) -> void:
 		builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.62, 0.5)
 		get_viewport().warp_mouse(builder._mouse)
 		return
+	if name == "b5_market_sell":  # (the owner, 12 Dec: Sell at once after "Sell it?")
+		places.switch_to(&"market")
+		await get_tree().create_timer(1.2).timeout
+		var ms := places.places[&"market"] as MarketBase
+		ms.set_hour(11.0)
+		var lp: String = ""
+		for p: Variant in game.market_pieces:
+			if String(p.id) == "decor_lantern_post" and lp.is_empty():
+				lp = String(p.uid)
+		var lnode: Node3D = ms.world.nodes.get(lp) as Node3D
+		if lnode != null:
+			ms.camera.target_position = lnode.global_position
+		ms.camera.target_zoom = 0.2
+		builder.toggle()
+		await get_tree().create_timer(1.0).timeout
+		builder._choose(lp)
+		builder._on_action("sell")
+		return
 	if name in ["b5_market_place", "b5_market_after", "b5_market_none"]:  # (the owner, 12 Dec: Place… with Owned first; the hand lets go)
 		places.switch_to(&"market")
 		await get_tree().create_timer(1.2).timeout

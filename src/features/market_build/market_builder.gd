@@ -877,7 +877,15 @@ func _on_action(id: String) -> void:
 		"store":
 			moving = uid
 			await _store_hovered()
-		"sell", "destroy":  # (on Done; until then only out of sight)
+		"sell":  # (the owner, 12 Dec: at once, after "Sell it?")
+			var sd: BuildPieceData = p.data
+			var back: int = 0 if bool(p.get("bp", false)) else int(floor(sd.cost * MarketRules.RESELL_SHARE))
+			BuildBar.ask_sell(hud, tr(sd.display_name), back, func() -> void:
+				var r: BackendResult = await play.ask(&"sell_piece", {"uid": uid, "confirmed": true})
+				if r.accepted:
+					play._sound(&"coin")  # (rule 7: after the rules took it)
+					_after_change())
+		"destroy":  # (on Done; until then only out of sight)
 			var op: Dictionary = {"kind": id, "uid": uid, "alive": true}
 			var show := func(on: bool) -> void:
 				var n2: Node3D = m.world.nodes.get(uid) as Node3D

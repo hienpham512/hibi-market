@@ -216,6 +216,9 @@ msgstr "%s：收获 %d"
 msgid "%s: make %d"
 msgstr "%s：制作 %d"
 
+msgid "%s: you get %d銭 back. It can't be undone."
+msgstr "%s：退还 %d銭。无法撤销。"
+
 msgid "(The lantern ferryman bows without a word. The spirits have come home.)"
 msgstr "（灯守船夫默默鞠了一躬。妖怪们回家了。）"
 
@@ -4463,6 +4466,9 @@ msgstr "卖 5 件商品给客人"
 
 msgid "Sell for half"
 msgstr "半价卖出"
+
+msgid "Sell it?"
+msgstr "要卖掉吗？"
 
 msgid "Sell?"
 msgstr "要出售吗？"

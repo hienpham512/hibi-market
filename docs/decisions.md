@@ -5263,3 +5263,14 @@ it came back only on reload). On the farm and in the farmhouse it stayed stuck i
   place unchanged; Esc or a right click lets go and shows it at its place. A move the rules refuse keeps it in hand
   too. The market's piece no longer vanishes (that was the click going through). Probe 68 checks, 0 fails. Also: the
   hover glow skips a mesh just taken out of the scene (an engine error on a place switch while hovering).
+
+## D380 — Sell in build mode takes effect at once, after "Sell it?" (12 Dec 2026)
+The owner: "When clicking Sell it should take effect right away, with the confirmation modal." Replaces polish-03 #8's
+"sold on Done" for Sell (Destroy and Put back keep theirs).
+- The pill's Sell opens "Sell it?" (`BuildBar.ask_sell`: the thing's name and what comes back, "It can't be undone";
+  Back / Sell). Sell sends the sale at once, one request (market `sell_piece`, farm `sell_decor`, farmhouse
+  `sell_furniture`); the coin sound after it is accepted (rule 7); build mode stays open. Not an Undo step (the coins
+  are paid); Discard does not bring it back. The amount shown is the rules' own: half its price (a market blueprint
+  never paid for: nothing).
+- Test: build probe 73 checks, 0 fails: in each place Sell asks first (nothing paid), then Sell pays half at once and
+  the thing is gone, and Done pays nothing more. Shot b5_market_sell. Tests 371 pass (+ the known placeholder budget).

@@ -1095,7 +1095,21 @@ func _on_action(what: String) -> void:
 					_take(String(it.piece), id)
 		"store":
 			await _put_away(id)
-		"sell", "destroy":  # (on Done; until then only out of sight)
+		"sell":  # (the owner, 12 Dec: at once, after "Sell it?")
+			var piece: String = ""
+			for it: Variant in HouseRules.items(game):
+				if String(it.id) == id:
+					piece = String(it.piece)
+			if piece.is_empty():
+				return
+			var e: Dictionary = _furniture_entry(piece)
+			BuildBar.ask_sell(play.hud, String(e.name), int(e.price) / 2, func() -> void:
+				var r: BackendResult = await play.ask(&"sell_furniture", {"id": id})
+				if r.accepted:
+					play._sound(&"coin")
+					_refresh()
+					game.save_game())
+		"destroy":  # (on Done; until then only out of sight)
 			var op: Dictionary = {"kind": what, "id": id, "alive": true}
 			_later.append(op)
 			var show := func(on: bool) -> void:

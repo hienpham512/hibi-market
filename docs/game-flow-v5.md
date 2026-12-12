@@ -112,7 +112,7 @@ Built: A (D219), B and C (D220), D (D221), E (D223). The HUD was made calmer alo
 - A placed thing is chosen by clicking its model, not its footprint (D376); a path or plaza tile by its cell.
 - A click on a placed thing: Move, Put back, Sell (50%), Destroy. Trees: Move, or Clear with the cleaning tool for
   half back. Plots and buildings: Move.
-- Everything waits for Done. Discard asks, then puts everything back. Done asks "Keep your changes?", or with a cart,
+- Sell asks "Sell it?" and sells at once for half (D380). Everything else waits for Done. Discard asks, then puts everything back. Done asks "Keep your changes?", or with a cart,
   lists it (item, quantity, price, total) to Pay and keep, Don't buy (the pieces placed from the cart go, the rest
   stays) or go Back. The whole cart is one request (`pay_build_cart`); sales and removals happen on Done too.
 - Outside build mode a shop only buys into the inventory; it never opens build mode. Saplings are planted the same
