@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chfpwee2s8fwp"
-path="res://.godot/imported/a08_sheep_tripo_image_30ee8a7f-c0d9-4933-80df-8a3eaa1998cc_1.jpg-76f82c6b0c625edb0bfd28d957507fa8.ctex"
+path.s3tc="res://.godot/imported/a08_sheep_tripo_image_30ee8a7f-c0d9-4933-80df-8a3eaa1998cc_1.jpg-76f82c6b0c625edb0bfd28d957507fa8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f114d9ebdd3571380bdba2130d0949a2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/a08_sheep_tripo_image_30ee8a7f-c0d9-4933-80df-8a3eaa1998cc_1.jpg"
-dest_files=["res://.godot/imported/a08_sheep_tripo_image_30ee8a7f-c0d9-4933-80df-8a3eaa1998cc_1.jpg-76f82c6b0c625edb0bfd28d957507fa8.ctex"]
+dest_files=["res://.godot/imported/a08_sheep_tripo_image_30ee8a7f-c0d9-4933-80df-8a3eaa1998cc_1.jpg-76f82c6b0c625edb0bfd28d957507fa8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

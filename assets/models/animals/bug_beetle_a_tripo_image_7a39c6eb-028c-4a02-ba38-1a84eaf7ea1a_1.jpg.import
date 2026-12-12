@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqr4l7amd3vcf"
-path="res://.godot/imported/bug_beetle_a_tripo_image_7a39c6eb-028c-4a02-ba38-1a84eaf7ea1a_1.jpg-2680c33dd599bb43174119504a3cbb25.ctex"
+path.s3tc="res://.godot/imported/bug_beetle_a_tripo_image_7a39c6eb-028c-4a02-ba38-1a84eaf7ea1a_1.jpg-2680c33dd599bb43174119504a3cbb25.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7e282bbe674d44333a525432d72cfcd3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/bug_beetle_a_tripo_image_7a39c6eb-028c-4a02-ba38-1a84eaf7ea1a_1.jpg"
-dest_files=["res://.godot/imported/bug_beetle_a_tripo_image_7a39c6eb-028c-4a02-ba38-1a84eaf7ea1a_1.jpg-2680c33dd599bb43174119504a3cbb25.ctex"]
+dest_files=["res://.godot/imported/bug_beetle_a_tripo_image_7a39c6eb-028c-4a02-ba38-1a84eaf7ea1a_1.jpg-2680c33dd599bb43174119504a3cbb25.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

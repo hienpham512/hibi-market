@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckvckttkqvwar"
-path="res://.godot/imported/a07_goat_tripo_image_65ecdd00-6919-44b6-af4e-d4044593c6a2_0.jpg-fbcf241b4667ed8472b25f44d477ea6e.ctex"
+path.s3tc="res://.godot/imported/a07_goat_tripo_image_65ecdd00-6919-44b6-af4e-d4044593c6a2_0.jpg-fbcf241b4667ed8472b25f44d477ea6e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "610eb9040c067c4be7a3f291feb29ce5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/a07_goat_tripo_image_65ecdd00-6919-44b6-af4e-d4044593c6a2_0.jpg"
-dest_files=["res://.godot/imported/a07_goat_tripo_image_65ecdd00-6919-44b6-af4e-d4044593c6a2_0.jpg-fbcf241b4667ed8472b25f44d477ea6e.ctex"]
+dest_files=["res://.godot/imported/a07_goat_tripo_image_65ecdd00-6919-44b6-af4e-d4044593c6a2_0.jpg-fbcf241b4667ed8472b25f44d477ea6e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

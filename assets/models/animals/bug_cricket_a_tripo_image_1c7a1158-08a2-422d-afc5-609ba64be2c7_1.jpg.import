@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgay0aaw1gvlu"
-path="res://.godot/imported/bug_cricket_a_tripo_image_1c7a1158-08a2-422d-afc5-609ba64be2c7_1.jpg-ba701535ea654dbc414c455a14aaeaf2.ctex"
+path.s3tc="res://.godot/imported/bug_cricket_a_tripo_image_1c7a1158-08a2-422d-afc5-609ba64be2c7_1.jpg-ba701535ea654dbc414c455a14aaeaf2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "085a873b7ff1409c684ef0f364e57ca4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/bug_cricket_a_tripo_image_1c7a1158-08a2-422d-afc5-609ba64be2c7_1.jpg"
-dest_files=["res://.godot/imported/bug_cricket_a_tripo_image_1c7a1158-08a2-422d-afc5-609ba64be2c7_1.jpg-ba701535ea654dbc414c455a14aaeaf2.ctex"]
+dest_files=["res://.godot/imported/bug_cricket_a_tripo_image_1c7a1158-08a2-422d-afc5-609ba64be2c7_1.jpg-ba701535ea654dbc414c455a14aaeaf2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

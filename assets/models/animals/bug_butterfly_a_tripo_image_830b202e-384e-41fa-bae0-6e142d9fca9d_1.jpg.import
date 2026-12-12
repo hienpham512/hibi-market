@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diemt3h1bybb4"
-path="res://.godot/imported/bug_butterfly_a_tripo_image_830b202e-384e-41fa-bae0-6e142d9fca9d_1.jpg-b1250bb86636f9147ab36cb4f58375a5.ctex"
+path.s3tc="res://.godot/imported/bug_butterfly_a_tripo_image_830b202e-384e-41fa-bae0-6e142d9fca9d_1.jpg-b1250bb86636f9147ab36cb4f58375a5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ef35c037fa81bcde3f3b437d37d1c71e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/animals/bug_butterfly_a_tripo_image_830b202e-384e-41fa-bae0-6e142d9fca9d_1.jpg"
-dest_files=["res://.godot/imported/bug_butterfly_a_tripo_image_830b202e-384e-41fa-bae0-6e142d9fca9d_1.jpg-b1250bb86636f9147ab36cb4f58375a5.ctex"]
+dest_files=["res://.godot/imported/bug_butterfly_a_tripo_image_830b202e-384e-41fa-bae0-6e142d9fca9d_1.jpg-b1250bb86636f9147ab36cb4f58375a5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

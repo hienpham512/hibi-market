@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o6k4ocx0mtu4"
-path="res://.godot/imported/serow_a_tripo_image_2f2a27cc-c8a9-407c-a80d-2f79c04b82f5_1.jpg-a6466124f592b5f12372d550db7f6724.ctex"
+path.s3tc="res://.godot/imported/serow_a_tripo_image_2f2a27cc-c8a9-407c-a80d-2f79c04b82f5_1.jpg-a6466124f592b5f12372d550db7f6724.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7ea6a08e360e3b09b0568b1a9ca69068"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/serow_a_tripo_image_2f2a27cc-c8a9-407c-a80d-2f79c04b82f5_1.jpg"
-dest_files=["res://.godot/imported/serow_a_tripo_image_2f2a27cc-c8a9-407c-a80d-2f79c04b82f5_1.jpg-a6466124f592b5f12372d550db7f6724.ctex"]
+dest_files=["res://.godot/imported/serow_a_tripo_image_2f2a27cc-c8a9-407c-a80d-2f79c04b82f5_1.jpg-a6466124f592b5f12372d550db7f6724.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
