@@ -1,5 +1,14 @@
 # HANDOFF — start here
 
+**Start here — 13 Dec (D423–D435).** Same branch; nothing pushed or merged.
+- Helpers: named in their window, names over their heads (D423); never two on one spot, never a locked plot (D429);
+  the order keeper works every order kind, the order takers' first (D431); takers walk to customers, one each (D433);
+  the crop keeper sows only in-season crops (D434).
+- Windows: fields keep focus, a refresh never touches what is shown (D424–D425); Back to the window it came from
+  (D426); taken orders' rows fit (D430). No rare-guest banner, no welcome card on its own (D432).
+- Levelling 100 × n^1.5, levels 1–3 ×1.5 (D427). Duck pen round its pond (D428). Every building turns 360° (D435).
+Tests 407 pass (+ the known placeholder budget); smoke play no errors.
+
 **Start here — 12 Dec, late evening (D409–D422, after the animals' round).** Same branch; nothing pushed or merged.
 - Skill tree full screen like Path of Exile (D409). Tree care never loses a cycle (D410). Sellers faster, fill free
   shelf places (D411). Keepers grow their ingredients (D412); the factory keeper keeps the first factories too (D414).
