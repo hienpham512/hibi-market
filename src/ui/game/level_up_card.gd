@@ -22,7 +22,7 @@ func _ready() -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			_close())
 	add_child(shade)
-	var card: UiPanel = UiPanel.make(&"sheet", Vector4(34, 26, 34, 28))
+	var card: UiPanel = UiPanel.make(&"sheet", Vector4(28, 16, 28, 18))
 	card.anchor_left = 0.5
 	card.anchor_right = 0.5
 	card.anchor_top = 0.5
@@ -32,11 +32,11 @@ func _ready() -> void:
 	add_child(card)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override(&"separation", 10)
+	col.add_theme_constant_override(&"separation", 6)
 	card.add_child(col)
 	col.add_child(Icons.close_row(_close))  # (11 Dec: every pop-up has its ✕)
 	var star := Control.new()
-	star.custom_minimum_size = Vector2(110, 110)
+	star.custom_minimum_size = Vector2(64, 64)
 	col.add_child(star)
 	var pic := TextureRect.new()
 	pic.texture = Icons.line_texture("star")
@@ -61,16 +61,16 @@ func _ready() -> void:
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(sub)
 		var grid := GridContainer.new()
-		grid.columns = mini(6, unlocked.size())
+		grid.columns = mini(7, unlocked.size())
 		grid.add_theme_constant_override(&"h_separation", 14)
 		grid.add_theme_constant_override(&"v_separation", 8)
 		col.add_child(grid)
-		for u: Array in unlocked.slice(0, 12):
+		for u: Array in unlocked.slice(0, 14):
 			var cell := VBoxContainer.new()
 			cell.add_theme_constant_override(&"separation", 2)
 			var icon := TextureRect.new()
 			icon.texture = Icons.get_icon(String(u[0]))
-			icon.custom_minimum_size = Vector2(56, 56)
+			icon.custom_minimum_size = Vector2(42, 42)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			cell.add_child(icon)
@@ -84,27 +84,34 @@ func _ready() -> void:
 		var hire: Label = UiStyle.label(tr("New staff to hire (Menu → Staff):"), 11, UiStyle.MUTED)
 		hire.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(hire)
+		var people := GridContainer.new()  # (two to a row: the card stays on screen)
+		people.columns = 2
+		people.add_theme_constant_override(&"h_separation", 22)
+		people.add_theme_constant_override(&"v_separation", 8)
+		people.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(people)
 		for st: Array in staff.slice(0, 4):
 			var row := HBoxContainer.new()
-			row.add_theme_constant_override(&"separation", 10)
+			row.add_theme_constant_override(&"separation", 8)
 			var face := TextureRect.new()
 			face.texture = load(String(st[0])) as Texture2D if ResourceLoader.exists(String(st[0])) else Icons.line_texture("person")
-			face.custom_minimum_size = Vector2(44, 44)
+			face.custom_minimum_size = Vector2(40, 40)
 			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			row.add_child(face)
 			var words := VBoxContainer.new()
 			words.add_theme_constant_override(&"separation", 0)
-			var who: Label = UiStyle.label(String(st[1]), 11, UiStyle.TEXT)
+			var who: Label = UiStyle.label(String(st[1]), 10, UiStyle.TEXT)
 			who.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			words.add_child(who)
-			var what: Label = UiStyle.label(String(st[2]), 9, UiStyle.MUTED)
+			var what: Label = UiStyle.label(String(st[2]), 8, UiStyle.MUTED)
 			what.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			what.custom_minimum_size = Vector2(360, 0)
+			what.custom_minimum_size = Vector2(250, 0)
 			words.add_child(what)
 			row.add_child(words)
-			col.add_child(row)
+			people.add_child(row)
 	var got: Button = UiStyle.button(tr("Got it"), 13)  # (polish-04 #36: a button to close it)
 	UiStyle.kind(got, &"primary")
 	got.name = "GotIt"

@@ -7,7 +7,7 @@ trap 'pkill -f "AutoFill (Godot)" 2>/dev/null || true' EXIT
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GODOT=${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}
 COPY=${HIBI_TEST_COPY:-$HOME/.cache/hibi-market-test-copy}
-OUT="$ROOT/docs/screenshots/overnight"
+OUT=${SHOT_OUT:-$ROOT/docs/screenshots/overnight}
 mkdir -p "$OUT"
 rsync -a "$ROOT/tools/smoke/" "$COPY/tools/smoke/"
 ONLY=${1:-}

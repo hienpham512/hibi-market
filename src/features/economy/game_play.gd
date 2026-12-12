@@ -315,6 +315,9 @@ func _point_world(node: Node3D) -> void:
 	node.add_child(_hint_arrow)
 	_hint_arrow.position = Vector3(0, top, 0)
 	_set_glow(node, true)
+	var p: PlaceBase = place()
+	if p != null and p.camera != null:  # (the camera glides to it: it may be off screen)
+		p.camera.target_position = Vector3(node.global_position.x, p.camera.target_position.y, node.global_position.z)
 	var arrow: Sprite3D = _hint_arrow
 	var t := arrow.create_tween().set_loops(5)
 	t.tween_property(arrow, ^"position:y", top + 0.6, 0.6).set_trans(Tween.TRANS_SINE)
@@ -6678,6 +6681,10 @@ func _notification_settings(w: CatalogWindow) -> void:
 
 ## D247: scenes set up for tools/overnight_shots.sh (pictures of the overnight list's items). Debug only.
 func overnight_shot(name: String) -> void:
+	for n: Node in find_children("*", "CanvasLayer", true, false):  # (polish-04: a card left by the shot before goes)
+		if n is LevelUpCard or n is TradeCard:
+			n.queue_free()
+	close_window()
 	if name in ["g3_skills", "g3_stats"]:  # (polish-03 #24: the skill tree and every stat)
 		game.level = 6
 		game.skills = ["farming_1", "market_1"]
@@ -7392,6 +7399,34 @@ func overnight_shot(name: String) -> void:
 		"town":
 			places.switch_to(&"market")
 			open_town()
+		"a4_menu":  # (polish-04 #5, #33–35: the burger's fixed cells, the dock column, the Map button)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void: hud._burger_card.visible = true)
+		"a4_level":  # (polish-04 #36: Got it, and the staff this level opens)
+			places.switch_to(&"market")
+			_level_card(5)
+		"a4_hint":  # (polish-04 #38: the hint at the market for a farm goal: the Map button)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(show_chapter_hint)
+		"a4_hint_farm":
+			places.switch_to(&"farm")
+			get_tree().create_timer(1.5).timeout.connect(show_chapter_hint)
+		"a4_make":  # (polish-04 #3: a job on its place at once)
+			places.switch_to(&"farm")
+			game.add_item(&"rice", 20)
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				var fb: PlaceBase = place()
+				for id: Variant in fb.building_nodes:
+					if not _recipes_for(String(id)).is_empty():
+						var slot := BuildingSlot.new()
+						slot.id = StringName(String(id))
+						slot.display_name = String(id)
+						open_workshop(fb, slot)
+						var r: RecipeData = _recipes_for(String(id))[0]
+						for item: Variant in r.inputs:
+							game.add_item(StringName(item), 10)
+						_craft(fb, slot, r)
+						break)
 		"level_card":
 			places.switch_to(&"market")
 			_level_card(game.level)

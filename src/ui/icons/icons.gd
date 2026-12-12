@@ -280,8 +280,8 @@ static func fit_caption(caption: Label, width: float) -> void:
 	caption.add_theme_font_size_override(&"font_size", size)
 	caption.max_lines_visible = CAPTION_LINES
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	caption.clip_text = true
-	caption.custom_minimum_size = Vector2(width, ceilf(font.get_height(size) * CAPTION_LINES + 2.0))
+	var spacing: int = caption.get_theme_constant(&"line_spacing")
+	caption.custom_minimum_size = Vector2(width, ceilf(font.get_height(size) * CAPTION_LINES + spacing * (CAPTION_LINES - 1) + 4.0))
 	caption.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 
 
