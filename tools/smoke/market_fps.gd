@@ -16,6 +16,8 @@ var t: float = 0.0
 var stage: int = -1
 var t0: Vector3
 var deltas: Array = []
+var prims: float = 0.0
+var calls: float = 0.0
 
 
 func _initialize() -> void:
@@ -26,6 +28,9 @@ func _initialize() -> void:
 
 func _process(delta: float) -> bool:
 	frame += 1
+	if frame == 2:  # (uncapped: the frame times show the real cost, not the screen's 60)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 0
 	var pl = current_scene
 	if pl == null or not ("places" in pl):
 		return false
@@ -50,6 +55,8 @@ func _process(delta: float) -> bool:
 		m.camera.target_position = centre + Vector3(cos(a), 0, sin(a)) * float(spec[3])
 	if t > 2.0:  # (the first two seconds settle the zoom and the light)
 		deltas.append(delta * 1000.0)
+		prims = maxf(prims, Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+		calls = maxf(calls, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	if t >= STAGE_SECONDS:
 		_report(String(spec[0]), deltas)
 		stage += 1
@@ -63,6 +70,8 @@ func _process(delta: float) -> bool:
 func _start(pl) -> void:
 	t = 0.0
 	deltas = []
+	prims = 0.0
+	calls = 0.0
 	var spec: Array = STAGES[stage]
 	var where: StringName = spec[4] if spec.size() > 4 else &"market"
 	if where == &"farm":
@@ -89,3 +98,4 @@ func _report(label: String, values: Array) -> void:
 		return
 	print("FPS market %-13s frames %d  median %.1f ms (%d fps)  p99 %.1f ms  worst %.1f ms" % [label, s.size(), s[s.size() / 2],
 		int(1000.0 / maxf(0.1, s[s.size() / 2])), s[int(s.size() * 0.99)], s[-1]])
+	print("     triangles %.0fk  draw calls %.0f" % [prims / 1000.0, calls])

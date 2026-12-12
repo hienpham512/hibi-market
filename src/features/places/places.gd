@@ -42,6 +42,7 @@ func _ready() -> void:
 	UiStyle.night = true  # (the game's interface: the lantern-night look, D74)
 	UiStyle.apply_night_theme()  # (polish-01 item 32: plain buttons, dropdowns, tooltips and fields in it too)
 	GraphicsQuality.apply(get_viewport())  # (D195: the 3D drawn smaller and upscaled, Settings > Graphics)
+	get_viewport().size_changed.connect(func() -> void: GraphicsQuality.apply_scale(get_viewport()))  # (D399: its budget)
 	TextureBudget.enabled = true  # (D215: characters' pictures at the graphics level's size)
 	game = GameState.new()
 	game.name = "GameState"

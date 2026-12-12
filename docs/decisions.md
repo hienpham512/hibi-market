@@ -5559,3 +5559,24 @@ cricket crawl on a tripod gait), eat (the head dips), sleep (wings folded up tog
 - The Tripo bug models and their textures are gone; animals_tripo.py no longer lists bugs. Icons recaptured
   (bug_icons.png); shot bugs_rigged_actions.png. Tests 379 pass (+ the known placeholder budget); the Animal Studio
   probe passes (the butterfly plays its own actions).
+
+## D399 — "The game is very low fps": the 3D's pixel budget, lighter animals (12 Dec 2026)
+Measured on a copy of the owner's own save (user://perf_saves/, never the real one), uncapped:
+- At a 960 x 540 window the game runs 70-100 fps; at 2560 x 1440 it fell to 40 fps (24-25 ms). The cost is the GPU's
+  per pixel: Settings' Medium drew 75% of the window's real pixels, so a big or Retina screen in full screen drew 2-3
+  times what the game was tuned at (D195's 1600 x 900).
+- The Mac warms up within a minute and slows down: the same scene 17-18 ms cold, 25-29 ms warm. Less GPU work means
+  less heat, so every saving counts twice.
+- A/B in one run (each suspect off and on every 3 s, so the warming weighs on both sides; tools/smoke/ab_fps.gd):
+  shadows 2-3 ms, SSAO 1.5-3.7 ms, the farm's grass 2.7 ms, glow ~1 ms; ponds' plant motion, the lotus, the animals
+  and the people under 0.5 ms together; a lower soft-shadow filter on Medium saved nothing (not changed).
+Done:
+- **Pixel budget** (GraphicsQuality.BUDGETS): each level draws the 3D at no more than about 1280 x 720 / 1600 x 900 /
+  2560 x 1440 pixels, upscaled with FSR; the UI stays at full size; applied again when the window is resized. At
+  2560 x 1440 on Medium: 2.8 ms (market) and 4.1 ms (farm) less a frame, 40 -> 53-59 fps; more on a Retina screen.
+  A small window keeps the level's own share (test_graphics_budget.gd).
+- **Lighter animals:** the owner's Tripo animals rebuilt at 15k triangles (were 60k), the same look close up
+  (animals_tripo.py TRIANGLES); less to skin and to draw in the pens.
+Not done (they change the look; the owner's call): SSAO only on High (1.5-3.7 ms), less farm grass on Medium.
+New probes: save_fps.gd (frame times on the save's copy), ab_fps.gd, triangle_census.gd (what draws the triangles),
+script_cost.gd; market_fps.gd also prints triangles and draw calls.
