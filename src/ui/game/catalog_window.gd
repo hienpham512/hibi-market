@@ -258,7 +258,7 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
 	col.offset_top = 6
 	col.offset_bottom = -6
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.alignment = BoxContainer.ALIGNMENT_BEGIN  # (polish-04 #5: the picture at a fixed place on every card)
 	col.add_theme_constant_override(&"separation", 2)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(col)
@@ -276,16 +276,19 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 	var n: Label = UiStyle.label(name_text, 9, UiPanel.TEXT)
 	n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	n.custom_minimum_size = Vector2(CARD.x - 12, 0)
+	n.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Icons.fit_caption(n, CARD.x - 12)  # (polish-04 #5: a name area two lines high; long names shrink, never move the picture)
 	col.add_child(n)
-	if not sub.is_empty():
-		var s: Label = UiStyle.label(sub, 9, sub_colour if enabled else Color(UiPanel.TEXT, 0.5))
-		s.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(s)
+	var s: Label = UiStyle.label(sub, 9, sub_colour if enabled else Color(UiPanel.TEXT, 0.5))  # (always there: one layout)
+	s.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	s.clip_text = true
+	s.custom_minimum_size = Vector2(CARD.x - 12, 0)
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(s)
 	b.pressed.connect(func() -> void:
 		action.call()
 		_refresh = 0.1)

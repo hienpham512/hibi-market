@@ -1,13 +1,15 @@
 class_name LevelUpCard
 extends CanvasLayer
 ## The market's new level (a view only): a glass card with the level in a big star, and pictures of everything that
-## level unlocks (crops, recipes, buildings, decorations), so the player sees what to try next. Its ✕, a click or a
-## key closes it.
+## level unlocks (crops, recipes, buildings, decorations), so the player sees what to try next, and the staff it lets
+## you hire with what each does (polish-04 #36). Got it, its ✕, a click beside it or a key closes it.
 
 signal closed
 
 var level: int = 1
 var unlocked: Array = []  # [icon id, name]
+## Polish-04 #36: staff this level lets you hire: [portrait path, name, what they do].
+var staff: Array = []
 
 
 func _ready() -> void:
@@ -27,9 +29,6 @@ func _ready() -> void:
 	card.anchor_bottom = 0.5
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	card.gui_input.connect(func(e: InputEvent) -> void:  # (a click on the card closes it too, as it says)
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			_close())
 	add_child(card)
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -77,13 +76,42 @@ func _ready() -> void:
 			cell.add_child(icon)
 			var name_label: Label = UiStyle.label(String(u[1]), 8, UiStyle.TEXT)
 			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			name_label.custom_minimum_size = Vector2(70, 0)
 			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			Icons.fit_caption(name_label, 70.0)  # (polish-04 #5)
 			cell.add_child(name_label)
 			grid.add_child(cell)
-	var tap: Label = UiStyle.label(tr("Click to continue"), 9, UiStyle.MUTED)
-	tap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(tap)
+	if not staff.is_empty():  # (polish-04 #36: who can be hired now, and what they do)
+		var hire: Label = UiStyle.label(tr("New staff to hire (Menu → Staff):"), 11, UiStyle.MUTED)
+		hire.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(hire)
+		for st: Array in staff.slice(0, 4):
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override(&"separation", 10)
+			var face := TextureRect.new()
+			face.texture = load(String(st[0])) as Texture2D if ResourceLoader.exists(String(st[0])) else Icons.line_texture("person")
+			face.custom_minimum_size = Vector2(44, 44)
+			face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(face)
+			var words := VBoxContainer.new()
+			words.add_theme_constant_override(&"separation", 0)
+			var who: Label = UiStyle.label(String(st[1]), 11, UiStyle.TEXT)
+			who.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			words.add_child(who)
+			var what: Label = UiStyle.label(String(st[2]), 9, UiStyle.MUTED)
+			what.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			what.custom_minimum_size = Vector2(360, 0)
+			words.add_child(what)
+			row.add_child(words)
+			col.add_child(row)
+	var got: Button = UiStyle.button(tr("Got it"), 13)  # (polish-04 #36: a button to close it)
+	UiStyle.kind(got, &"primary")
+	got.name = "GotIt"
+	got.custom_minimum_size = Vector2(160, 38)
+	got.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	got.pressed.connect(_close)
+	col.add_child(got)
 	UiMotion.pop_in(card, 0.8)
 
 

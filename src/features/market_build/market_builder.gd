@@ -57,7 +57,7 @@ var hud: GameHud
 var game: GameState
 var active: bool = false
 var blueprint: bool = false
-var overlay: bool = true
+var overlay: bool = false  # (polish-04 #2: the cell overlay never shows by itself: the grid is gone from build mode)
 var category: int = 0
 var selected: BuildPieceData = null    # the piece being placed
 var moving: String = ""                # the uid being moved
@@ -170,7 +170,7 @@ func _build_ui() -> void:
 	for t: Array in [["store_piece", func() -> void: _store_hovered()], ["coin", func() -> void: _sell_hovered()],
 			["blueprint", func() -> void: _toggle_blueprint()], ["build", func() -> void: _build_blueprints()],
 			["copy", func() -> void: _start_copy()], ["paste", func() -> void: _start_paste()],
-			["overlay", func() -> void: _toggle_overlay()], ["daynight", func() -> void: _toggle_night()],
+			["daynight", func() -> void: _toggle_night()],
 			["category_decor", func() -> void: play.open_sets()]]:
 		var b := Button.new()
 		b.flat = true
@@ -409,7 +409,6 @@ func _refresh_more() -> void:
 	(_more_rows["copy"] as Button).text = tr("Copy (C): drag over pieces")
 	(_more_rows["paste"] as Button).text = tr("Paste (V)")
 	(_more_rows["paste"] as Button).disabled = clipboard.is_empty()
-	(_more_rows["overlay"] as Button).text = tr("Overlay (O): land, water, paths") + ("  ✓" if overlay else "")
 	(_more_rows["daynight"] as Button).text = tr("Day / night preview (N)") + ("  ✓" if _night_preview else "")
 	(_more_rows["category_decor"] as Button).text = tr("Decoration sets")
 
@@ -1458,8 +1457,10 @@ func _after_change() -> void:
 	if m == null or m.world == null:
 		return
 	m.world.sync()
-	if overlay:
+	if overlay and active:
 		_show_overlay(true)
+	else:  # (polish-04 #2: still, buildings with no path lose a red glow left from before)
+		_show_overlay(false)
 	hud.atmosphere = m.atmosphere()
 	changed.emit()
 	if selected != null and int(game.build_inventory.get(String(selected.id), -1)) == 0:

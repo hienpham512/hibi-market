@@ -346,3 +346,19 @@ func test_a_plate_draws_as_one_piece() -> void:  # (item 42: a farther plate's w
 		"the words and the background share one priority")
 	assert_true(plate.label.sorting_offset > plate.back.sorting_offset, "the words sit just in front of their own background")
 	plate.free()
+
+
+func test_long_plates_wrap_and_the_plate_grows_with_them() -> void:  # (polish-04 #4)
+	var long_name: String = "Đại phu nhân Bạch Hồ của khu rừng phía bắc dưới chân núi"
+	var fit: Array = RarityPlate.fit_text(long_name, UiStyle.BODY_FONT)
+	var words: Vector2 = fit[2]
+	assert_true(words.x <= RarityPlate.MAX_TEXT_PX + 0.5, "never wider than the max width")
+	assert_true(words.y > UiStyle.BODY_FONT.get_height(int(fit[1])) * 1.5, "it wrapped onto a second line: the plate is taller")
+	assert_false(String(fit[0]).ends_with("…"), "two lines hold it whole")
+	var plate: RarityPlate = RarityPlate.make(_tier("legendary"), long_name, 1.3)
+	_holder.add_child(plate)
+	words = RarityPlate.fit_text(plate.plate_text(), UiStyle.BODY_FONT)[2]
+	var px: Vector2i = plate.plate_size_px(words)
+	assert_true(px.x >= words.x + RarityPlate.PAD_X * 2 - 0.5 and px.y >= words.y + RarityPlate.PAD_Y * 2 - 0.5, "the plate holds the words")
+	assert_near((plate.back.mesh as QuadMesh).size.y, px.y * RarityPlate.PIXEL_SIZE, 0.001, "the drawn plate is that size")
+	plate.free()

@@ -225,6 +225,9 @@ msgstr "Nhận thêm 20% mỗi lần hái lượm trong rừng."
 msgid "30% more from each thing gathered still."
 msgstr "Thêm 30% nữa mỗi lần hái lượm."
 
+msgid "?"
+msgstr "?"
+
 msgid "A chicken"
 msgstr "Một con gà"
 
@@ -255,6 +258,9 @@ msgstr "Một con vịt"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Có quầy quạt và diều trong thị trấn thì nhiều khách mang quạt hơn."
 
+msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
+msgstr "Người giúp việc nông trại: chăm ruộng, vườn cây hay vật nuôi, làm xưởng hoặc hái lượm; giỏi nhất: %s."
+
 msgid "A fish"
 msgstr "Một con cá"
 
@@ -272,6 +278,9 @@ msgstr "Một căn phòng có nội thất"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Quà của %s: một đèn ngắm tuyết để đặt (trong kho)."
+
+msgid "A goal is done: claim its reward on the chapter card."
+msgstr "Đã xong một mục tiêu: nhận thưởng trên thẻ chương."
 
 msgid "A goat"
 msgstr "Một con dê"
@@ -366,6 +375,9 @@ msgstr "Không trồng được cây con ở đó."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Cây con: trồng ở đâu trên đồng cỏ cũng được; nó ra quả hết lần này đến lần khác."
 
+msgid "A seller: runs one of your stalls and sells while you are away."
+msgstr "Người bán hàng: trông một sạp của bạn và bán cả khi bạn vắng mặt."
+
 msgid "A serow calms down with goat feed: the feed mill makes it."
 msgstr "Sơn dương bình tĩnh lại nhờ thức ăn cho dê: cối xay thức ăn làm ra nó."
 
@@ -389,6 +401,9 @@ msgstr "Thị trấn bạn bè"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "Cây không mọc được ở đây: hãy chọn bãi cỏ trống."
+
+msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
+msgstr "Tsukumogami (linh hồn đồ vật): tự làm một việc: %s."
 
 msgid "A visitor"
 msgstr "Một vị khách"
@@ -864,9 +879,6 @@ msgstr "Nhộn nhịp"
 msgid "Busy: a long line"
 msgstr "Bận rộn: hàng dài"
 
-msgid "Buttons: storehouse, orders, shop, build, books, today"
-msgstr "Nút: kho, đơn hàng, cửa hàng, xây, sách, hôm nay"
-
 msgid "Buy"
 msgstr "Mua"
 
@@ -1119,9 +1131,6 @@ msgstr "Bấm để cầm lên tay."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Bấm vào vật để di chuyển, hoặc Đặt… · Xong giữ lại tất cả, Hủy hoàn tác"
 
-msgid "Click to continue"
-msgstr "Bấm để tiếp tục"
-
 msgid "Click to paste · Esc cancel"
 msgstr "Bấm để dán · Esc hủy"
 
@@ -1190,6 +1199,9 @@ msgstr "Đã nhận"
 
 msgid "Collected from the animals"
 msgstr "Đã thu từ vật nuôi"
+
+msgid "Collection book"
+msgstr "Sổ sưu tập"
 
 msgid "Collections"
 msgstr "Bộ sưu tập"
@@ -1914,9 +1926,6 @@ msgstr "Người hái lượm"
 msgid "Forager's basket"
 msgstr "Giỏ hái lượm"
 
-msgid "Forest"
-msgstr "Rừng"
-
 msgid "Forest finds"
 msgstr "Đồ tìm thấy trong rừng"
 
@@ -2025,14 +2034,8 @@ msgstr "Bàn cờ vây"
 msgid "Go to the farm"
 msgstr "Đến nông trại"
 
-msgid "Go to the farm (top left)."
-msgstr "Đến nông trại (góc trên bên trái)."
-
 msgid "Go to the market"
 msgstr "Đến chợ"
-
-msgid "Go to the market (top left)."
-msgstr "Đến chợ (góc trên bên trái)."
 
 msgid "Goal complete!"
 msgstr "Hoàn thành mục tiêu!"
@@ -2327,6 +2330,9 @@ msgstr "Khi bầu không khí cao; mang may mắn cho cửa hàng cô ghé (thư
 
 msgid "Hint: %s"
 msgstr "Gợi ý: %s"
+
+msgid "Hint: what to do next"
+msgstr "Gợi ý: việc tiếp theo"
 
 msgid "Hire %s"
 msgstr "Thuê %s"
@@ -2919,6 +2925,9 @@ msgstr "Làm xà phòng từ sữa dê và mật ong."
 msgid "Making %d/%d"
 msgstr "Đang làm %d/%d"
 
+msgid "Map"
+msgstr "Bản đồ"
+
 msgid "Maple tree"
 msgstr "Cây phong"
 
@@ -3216,6 +3225,9 @@ msgstr "Cư dân mới"
 msgid "New residents move in by themselves when there is room."
 msgstr "Cư dân mới tự dọn đến khi còn chỗ."
 
+msgid "New staff to hire (Menu → Staff):"
+msgstr "Nhân viên mới có thể thuê (Menu → Nhân viên):"
+
 msgid "New tasks every day."
 msgstr "Ngày nào cũng có việc mới."
 
@@ -3414,6 +3426,9 @@ msgstr "Chưa có gì xong"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Chưa bày gì cả: chạm vào một sạp và chọn món để bán, hoặc dùng Giống hôm qua."
 
+msgid "Nothing left in this chapter: the next one starts soon."
+msgstr "Chương này đã xong: chương sau sắp bắt đầu."
+
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Không có gì mới. Tiền boa, đồ hiếm, sạp hết hàng và tàu thuyền được báo ở đây; chúng tự biến mất sau một ngày trong game."
 
@@ -3548,6 +3563,12 @@ msgstr "Mở thẻ nhà và chọn một căn."
 
 msgid "Open the lanterns tab and pick one."
 msgstr "Mở thẻ đèn lồng và chọn một cái."
+
+msgid "Open the map (bottom left) and travel to the farm."
+msgstr "Mở bản đồ (góc dưới bên trái) và đi tới nông trại."
+
+msgid "Open the map (bottom left) and travel to the market."
+msgstr "Mở bản đồ (góc dưới bên trái) và đi tới chợ."
 
 msgid "Open the market once to see your places here."
 msgstr "Mở chợ một lần để thấy các quầy của bạn ở đây."
@@ -3875,6 +3896,9 @@ msgstr "Bày nhiều hơn (tối đa %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Bày ra những gì nơi này có hôm qua, trong phạm vi kho cho phép."
+
+msgid "Quests"
+msgstr "Nhiệm vụ"
 
 msgid "Queue"
 msgstr "Hàng chờ"
@@ -5022,6 +5046,9 @@ msgstr "Họ tự bổ sung từ kho: hôm nay đã bày %d món."
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Họ vẫy tay chào; bạn có thể thuê lại bất cứ lúc nào."
 
+msgid "Things ready on the farm"
+msgstr "Đã sẵn sàng ở nông trại"
+
 msgid "Thirty decorations"
 msgstr "Ba mươi món trang trí"
 
@@ -5753,9 +5780,6 @@ msgstr "khách trả chút tiền, +%d bầu không khí"
 
 msgid "wages %d銭 a day"
 msgstr "lương %d銭 mỗi ngày"
-
-msgid "·"
-msgstr "·"
 
 msgid "×%d"
 msgstr "×%d"

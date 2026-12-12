@@ -196,8 +196,8 @@ func grid(entries: Array, columns: int = 5) -> void:
 		var name_label: Label = UiStyle.label(String(e[1]), 8, UiStyle.MUTED)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name_label.custom_minimum_size = Vector2(64, 0)
 		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		Icons.fit_caption(name_label, 64.0)  # (polish-04 #5: a fixed two-line name area)
 		col.add_child(name_label)
 		g.add_child(col)
 	_box.add_child(g)

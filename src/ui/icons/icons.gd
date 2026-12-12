@@ -241,9 +241,13 @@ static func item_tile(id: String, text: String, size: float = 36.0, colour: Colo
 ## A button with its name in small words under it (the owner, 7 Dec: "buttons have no small words, I don't
 ## understand"): the name is the part of `text` before " · " (the rest stays in the tooltip).
 static func captioned(button: Control, text: String, width: float = 64.0) -> VBoxContainer:
+	# Polish-04 #5 (the owner: "Hide the interface wraps to two lines and pushes its icon up; this must never happen"):
+	# every captioned button is a fixed cell: the button at the top at a fixed place, under it a label area two lines
+	# high, its words from the top; a longer label shrinks a step at a time, then is cut. It never moves the button.
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 3)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.alignment = BoxContainer.ALIGNMENT_BEGIN
+	col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var holder := CenterContainer.new()
 	holder.add_child(button)
 	col.add_child(holder)
@@ -251,13 +255,43 @@ static func captioned(button: Control, text: String, width: float = 64.0) -> VBo
 	var caption: Label = UiStyle.label(words, 8, UiStyle.TEXT)
 	caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.custom_minimum_size = Vector2(width, 0)
 	caption.add_theme_constant_override(&"outline_size", 4)
 	caption.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.1, 0.8))
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fit_caption(caption, width)
 	col.add_child(caption)
+	col.custom_minimum_size = Vector2(width, 0)
 	return col
+
+
+const CAPTION_LINES: int = 2
+const CAPTION_MIN_SIZE: int = 9
+
+
+## A caption fitted into `width` x two lines (polish-04 #5): its font size steps down until the words take at most two
+## lines; still too long, the second line ends with an ellipsis. The label's own height is always two lines.
+static func fit_caption(caption: Label, width: float) -> void:
+	var font: Font = caption.get_theme_font(&"font")
+	var size: int = caption.get_theme_font_size(&"font_size")
+	while size > CAPTION_MIN_SIZE and caption_lines(caption.text, font, size, width) > CAPTION_LINES:
+		size -= 1
+	caption.add_theme_font_size_override(&"font_size", size)
+	caption.max_lines_visible = CAPTION_LINES
+	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	caption.clip_text = true
+	caption.custom_minimum_size = Vector2(width, ceilf(font.get_height(size) * CAPTION_LINES + 2.0))
+	caption.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+
+
+## How many lines `text` takes at `width` (word-smart wrapping, as a Label draws it).
+static func caption_lines(text: String, font: Font, size: int, width: float) -> int:
+	var para := TextParagraph.new()
+	para.add_string(text, font, size)
+	para.width = width
+	para.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	return para.get_line_count()
 
 
 # --- level 1: the simple glowing line icons (D76) ---------------------------------------------------------------------

@@ -225,6 +225,9 @@ msgstr "森で採るたびに20%多く手に入ります。"
 msgid "30% more from each thing gathered still."
 msgstr "採集でさらに30%多く手に入ります。"
 
+msgid "?"
+msgstr "？"
+
 msgid "A chicken"
 msgstr "ニワトリ"
 
@@ -255,6 +258,9 @@ msgstr "アヒルを1羽"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "町に扇と凧の店があれば、扇を持つお客さんが増えます。"
 
+msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
+msgstr "畑の手伝い：畑・果樹園・動物の世話、工房、採集をこなします。得意は%s。"
+
 msgid "A fish"
 msgstr "魚を1匹"
 
@@ -272,6 +278,9 @@ msgstr "家具のある部屋"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%sからの贈り物：雪見灯籠（蔵から置けます）。"
+
+msgid "A goal is done: claim its reward on the chapter card."
+msgstr "目標を達成しました。章のカードで報酬を受け取りましょう。"
 
 msgid "A goat"
 msgstr "ヤギを1頭"
@@ -366,6 +375,9 @@ msgstr "そこには苗木を植えられませんでした。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "苗木：草地のどこにでも植えられ、何度も実をつけます。"
 
+msgid "A seller: runs one of your stalls and sells while you are away."
+msgstr "売り子：屋台をひとつ任され、留守の間も売ってくれます。"
+
 msgid "A serow calms down with goat feed: the feed mill makes it."
 msgstr "カモシカはヤギのえさで落ち着きます：飼料小屋で作れます。"
 
@@ -389,6 +401,9 @@ msgstr "仲間の町"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "ここには木を植えられません：空いた草地を選んでください。"
+
+msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
+msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなします：%s。"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
@@ -864,9 +879,6 @@ msgstr "にぎわう"
 msgid "Busy: a long line"
 msgstr "大忙し：長い行列"
 
-msgid "Buttons: storehouse, orders, shop, build, books, today"
-msgstr "ボタン：倉・注文・店・建てる・本・今日"
-
 msgid "Buy"
 msgstr "買う"
 
@@ -1119,9 +1131,6 @@ msgstr "クリックで手に持ちます。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "クリックして動かすか「置く…」· 完了で確定、破棄で元に戻す"
 
-msgid "Click to continue"
-msgstr "クリックで続ける"
-
 msgid "Click to paste · Esc cancel"
 msgstr "クリックで貼り付け・Escでやめる"
 
@@ -1190,6 +1199,9 @@ msgstr "受け取った"
 
 msgid "Collected from the animals"
 msgstr "動物から受け取った"
+
+msgid "Collection book"
+msgstr "図鑑"
 
 msgid "Collections"
 msgstr "コレクション"
@@ -1914,9 +1926,6 @@ msgstr "採集名人"
 msgid "Forager's basket"
 msgstr "採集かご"
 
-msgid "Forest"
-msgstr "森"
-
 msgid "Forest finds"
 msgstr "森の見つけもの"
 
@@ -2025,14 +2034,8 @@ msgstr "碁盤"
 msgid "Go to the farm"
 msgstr "畑へ行く"
 
-msgid "Go to the farm (top left)."
-msgstr "畑へ行きます（左上）。"
-
 msgid "Go to the market"
 msgstr "市場へ行く"
-
-msgid "Go to the market (top left)."
-msgstr "市場へ行きます（左上）。"
 
 msgid "Goal complete!"
 msgstr "目標達成！"
@@ -2327,6 +2330,9 @@ msgstr "雰囲気が高いとき。訪れた店に福を呼ぶ（その夜は売
 
 msgid "Hint: %s"
 msgstr "ヒント：%s"
+
+msgid "Hint: what to do next"
+msgstr "ヒント：次にすること"
 
 msgid "Hire %s"
 msgstr "%sを雇う"
@@ -2919,6 +2925,9 @@ msgstr "ヤギの乳とはちみつで石けんを作ります。"
 msgid "Making %d/%d"
 msgstr "製作中 %d/%d"
 
+msgid "Map"
+msgstr "地図"
+
 msgid "Maple tree"
 msgstr "カエデ"
 
@@ -3216,6 +3225,9 @@ msgstr "新しい住人"
 msgid "New residents move in by themselves when there is room."
 msgstr "空きがあれば、新しい住人が自然に引っ越してきます。"
 
+msgid "New staff to hire (Menu → Staff):"
+msgstr "雇える新しい仲間（メニュー → スタッフ）："
+
 msgid "New tasks every day."
 msgstr "毎日新しいお題があります。"
 
@@ -3414,6 +3426,9 @@ msgstr "まだできあがっていません"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "まだ何も並んでいません。お店をタップして売るものを選ぶか、「昨日と同じ」を使いましょう。"
 
+msgid "Nothing left in this chapter: the next one starts soon."
+msgstr "この章ですることはもうありません。次の章がまもなく始まります。"
+
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "新しいお知らせはありません。心付、珍しい発見、品切れの屋台、船のことがここに届き、ゲーム内の1日で消えます。"
 
@@ -3548,6 +3563,12 @@ msgstr "家のタブを開いて、家を選びます。"
 
 msgid "Open the lanterns tab and pick one."
 msgstr "提灯のタブを開いて、ひとつ選びます。"
+
+msgid "Open the map (bottom left) and travel to the farm."
+msgstr "地図（左下）を開いて畑へ移動しましょう。"
+
+msgid "Open the map (bottom left) and travel to the market."
+msgstr "地図（左下）を開いて市場へ移動しましょう。"
 
 msgid "Open the market once to see your places here."
 msgstr "一度市場を開くと、ここに表示されます。"
@@ -3875,6 +3896,9 @@ msgstr "増やす（%d個まで）"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "昨日このお店に並べたものを、蔵にある分だけ並べます。"
+
+msgid "Quests"
+msgstr "クエスト"
 
 msgid "Queue"
 msgstr "行列"
@@ -5022,6 +5046,9 @@ msgstr "倉から自分で補充します：今日は%d個並べました。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "手を振ってお別れ。いつでもまた雇えます。"
 
+msgid "Things ready on the farm"
+msgstr "畑で準備ができたもの"
+
 msgid "Thirty decorations"
 msgstr "飾りを三十"
 
@@ -5753,9 +5780,6 @@ msgstr "来客が少しお金を落とし、雰囲気 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "給料 1日%d銭"
-
-msgid "·"
-msgstr "·"
 
 msgid "×%d"
 msgstr "×%d"

@@ -19,27 +19,27 @@ static func where(g: GoalData) -> String:
 static func steps(g: GoalData) -> Array:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
-		return [["farm", GameLanguage.t("Go to the farm (top left).")],
+		return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
 			["build", GameLanguage.t("Tap the workshop that makes it (its sign shows what it makes).")],
 			[kind.trim_prefix("make_"), GameLanguage.t("Choose the recipe: it needs the goods shown under it, from your storehouse.")],
 			["clock", GameLanguage.t("Wait for it to finish, then tap the workshop to collect.")]]
 	match kind:
 		"plant":
-			return [["farm", GameLanguage.t("Go to the farm (top left).")],
+			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
 				["shop", GameLanguage.t("Tap Shop and buy seeds at Tama's farm store: they go in your hand.")],
 				["seed_bag", GameLanguage.t("Move over the empty fields and click: each one is planted.")],
 				["close", GameLanguage.t("Right-click or Esc to empty your hand.")]]
 		"harvest":
-			return [["farm", GameLanguage.t("Go to the farm (top left).")],
+			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
 				["clock", GameLanguage.t("Wait until a crop's picture bounces over its field.")],
 				["sickle", GameLanguage.t("Tap a ready field and take the sickle, then move over the ready fields.")],
 				["storehouse", GameLanguage.t("The harvest goes to your storehouse.")]]
 		"build_chicken_coop":
-			return [["farm", GameLanguage.t("Go to the farm (top left).")],
+			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
 				["egg", GameLanguage.t("Tap the empty coop plot beside the fields and build it.")],
 				["coin", GameLanguage.t("It costs coins: sell goods at the market to earn them.")]]
 		"stock":
-			return [["market", GameLanguage.t("Go to the market (top left).")],
+			return [["market", GameLanguage.t("Open the map (bottom left) and travel to the market.")],
 				["shop", GameLanguage.t("Tap a stall and choose goods to put on its shelves.")],
 				["storehouse", GameLanguage.t("Goods come from your storehouse: grow and make them at the farm.")]]
 		"sell", "collect":
@@ -51,7 +51,7 @@ static func steps(g: GoalData) -> Array:
 				["kokorozuke", GameLanguage.t("Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often.")],
 				["lantern", GameLanguage.t("Lanterns bring more of them.")]]
 		"upgrade":
-			return [["market", GameLanguage.t("Go to the market (top left).")],
+			return [["market", GameLanguage.t("Open the map (bottom left) and travel to the market.")],
 				["shop", GameLanguage.t("Tap a stall and choose Upgrade.")],
 				["star", GameLanguage.t("Bigger stalls hold more and sell faster.")]]
 		"buy_decor", "place_decor":

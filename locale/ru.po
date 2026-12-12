@@ -225,6 +225,9 @@ msgstr "На 20% больше с каждой находки в лесу."
 msgid "30% more from each thing gathered still."
 msgstr "Ещё на 30% больше с каждой находки."
 
+msgid "?"
+msgstr "?"
+
 msgid "A chicken"
 msgstr "Курица"
 
@@ -255,6 +258,9 @@ msgstr "Утка"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Лавка вееров и воздушных змеев в городе — больше покупателей с веером."
 
+msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
+msgstr "Помощник на ферме: ухаживает за полями, садом или животными, ведёт мастерскую или собирает; лучше всего: %s."
+
 msgid "A fish"
 msgstr "Рыба"
 
@@ -272,6 +278,9 @@ msgstr "Обставленная комната"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Подарок от %s: снежный фонарь (на складе)."
+
+msgid "A goal is done: claim its reward on the chapter card."
+msgstr "Цель выполнена: заберите награду на карточке главы."
 
 msgid "A goat"
 msgstr "Коза"
@@ -366,6 +375,9 @@ msgstr "Здесь не удалось посадить саженец."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Саженец: сажайте где угодно на лугу; он плодоносит снова и снова."
 
+msgid "A seller: runs one of your stalls and sells while you are away."
+msgstr "Продавец: ведёт один из ваших прилавков и торгует, пока вас нет."
+
 msgid "A serow calms down with goat feed: the feed mill makes it."
 msgstr "Серау успокаивается козьим кормом: его делает кормовая мельница."
 
@@ -389,6 +401,9 @@ msgstr "Город друзей"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "Здесь дерево не вырастет: выберите свободную траву."
+
+msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
+msgstr "Цукумогами (дух вещи): сам выполняет одну работу: %s."
 
 msgid "A visitor"
 msgstr "Гость"
@@ -864,9 +879,6 @@ msgstr "Оживлённый"
 msgid "Busy: a long line"
 msgstr "Завал: длинная очередь"
 
-msgid "Buttons: storehouse, orders, shop, build, books, today"
-msgstr "Кнопки: склад, заказы, лавка, стройка, книги, сегодня"
-
 msgid "Buy"
 msgstr "Купить"
 
@@ -1119,9 +1131,6 @@ msgstr "Нажмите, чтобы взять в руку."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Щёлкните предмет, чтобы передвинуть, или «Поставить…» · «Готово» сохраняет, «Отменить» всё возвращает"
 
-msgid "Click to continue"
-msgstr "Нажмите, чтобы продолжить"
-
 msgid "Click to paste · Esc cancel"
 msgstr "Нажмите, чтобы вставить · Esc — отмена"
 
@@ -1190,6 +1199,9 @@ msgstr "Забрано"
 
 msgid "Collected from the animals"
 msgstr "Собрано у животных"
+
+msgid "Collection book"
+msgstr "Книга коллекций"
 
 msgid "Collections"
 msgstr "Коллекции"
@@ -1914,9 +1926,6 @@ msgstr "Собиратель"
 msgid "Forager's basket"
 msgstr "Корзинка собирателя"
 
-msgid "Forest"
-msgstr "Лес"
-
 msgid "Forest finds"
 msgstr "Лесные находки"
 
@@ -2025,14 +2034,8 @@ msgstr "Доска для го"
 msgid "Go to the farm"
 msgstr "На ферму"
 
-msgid "Go to the farm (top left)."
-msgstr "Перейдите на ферму (вверху слева)."
-
 msgid "Go to the market"
 msgstr "На рынок"
-
-msgid "Go to the market (top left)."
-msgstr "Перейдите на рынок (вверху слева)."
 
 msgid "Goal complete!"
 msgstr "Цель выполнена!"
@@ -2327,6 +2330,9 @@ msgstr "При хорошей атмосфере; приносит удачу л
 
 msgid "Hint: %s"
 msgstr "Подсказка: %s"
+
+msgid "Hint: what to do next"
+msgstr "Подсказка: что делать дальше"
 
 msgid "Hire %s"
 msgstr "Нанять: %s"
@@ -2919,6 +2925,9 @@ msgstr "Варит мыло из козьего молока и мёда."
 msgid "Making %d/%d"
 msgstr "Делается %d/%d"
 
+msgid "Map"
+msgstr "Карта"
+
 msgid "Maple tree"
 msgstr "Клён"
 
@@ -3216,6 +3225,9 @@ msgstr "Новые жители"
 msgid "New residents move in by themselves when there is room."
 msgstr "Новые жители заселяются сами, когда есть место."
 
+msgid "New staff to hire (Menu → Staff):"
+msgstr "Новые работники для найма (Меню → Персонал):"
+
 msgid "New tasks every day."
 msgstr "Новые задания каждый день."
 
@@ -3414,6 +3426,9 @@ msgstr "Пока ничего не готово"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Пока ничего не выложено: нажмите на прилавок и выберите товар или используйте «Как вчера»."
 
+msgid "Nothing left in this chapter: the next one starts soon."
+msgstr "В этой главе больше ничего нет: скоро начнётся следующая."
+
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Ничего нового. Чаевые, редкие находки, опустевшие лавки и корабли появляются здесь; они исчезают через игровой день."
 
@@ -3548,6 +3563,12 @@ msgstr "Откройте вкладку домов и выберите дом."
 
 msgid "Open the lanterns tab and pick one."
 msgstr "Откройте вкладку фонарей и выберите один."
+
+msgid "Open the map (bottom left) and travel to the farm."
+msgstr "Откройте карту (внизу слева) и отправляйтесь на ферму."
+
+msgid "Open the map (bottom left) and travel to the market."
+msgstr "Откройте карту (внизу слева) и отправляйтесь на рынок."
 
 msgid "Open the market once to see your places here."
 msgstr "Откройте рынок хотя бы раз, чтобы увидеть здесь свои лавки."
@@ -3875,6 +3896,9 @@ msgstr "Выставить больше (до %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Выложить то, что здесь было вчера, насколько хватит склада."
+
+msgid "Quests"
+msgstr "Задания"
 
 msgid "Queue"
 msgstr "Очередь"
@@ -5022,6 +5046,9 @@ msgstr "Они сами пополняют со склада: сегодня в�
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Машут на прощание; их можно снова нанять в любое время."
 
+msgid "Things ready on the farm"
+msgstr "Готово на ферме"
+
 msgid "Thirty decorations"
 msgstr "Тридцать украшений"
 
@@ -5753,9 +5780,6 @@ msgstr "гости немного платят, +%d атмосферы"
 
 msgid "wages %d銭 a day"
 msgstr "жалованье %d銭 в день"
-
-msgid "·"
-msgstr "·"
 
 msgid "×%d"
 msgstr "×%d"

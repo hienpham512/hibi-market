@@ -60,6 +60,7 @@ func _ready() -> void:
 	hud.market_pressed.connect(_market_button)
 	hud.achievements_pressed.connect(open_achievements)
 	hud.news_pressed.connect(open_news)
+	hud.hint_pressed.connect(show_chapter_hint)
 	notes = Notifications.new(game)
 	var stack := NotificationStack.new()
 	hud.add_child(stack)
@@ -96,7 +97,27 @@ func _level_card(lv: int) -> void:
 	card.unlocked = unlocks_at(lv)
 	if lv >= 2:  # (polish-03 #24: a skill point to spend, in Your town → Skills)
 		card.unlocked.push_front(["star", tr("A skill point: learn a skill in Your town (Skills)")])
+	card.staff = staff_unlocked_at(lv)
 	_show_overlay(card, card.closed)
+
+
+## Polish-04 #36 (the owner: "when a level unlocks hiring staff, the level-up card explains what that staff does"):
+## [portrait, name, what they do] for each one first hireable at `lv`.
+func staff_unlocked_at(lv: int) -> Array:
+	var out: Array = []
+	for d: StaffData in game.staff_types.values():
+		if d.unlock_level != lv:
+			continue
+		var what: String = ""
+		match d.role:
+			StaffData.Role.SELLER:
+				what = tr("A seller: runs one of your stalls and sells while you are away.")
+			StaffData.Role.HELPER:
+				what = tr("A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s.") % _job_name(d.favourite)
+			_:
+				what = tr("A tsukumogami (a tool spirit): does one job by itself: %s.") % _job_name(d.fixed_job)
+		out.append(["res://assets/textures/portraits/%s.png" % String(d.id), tr(d.display_name), what])
+	return out
 
 
 ## What a level opens: [icon id, name] for each crop, recipe, town building, farm building and decoration.
@@ -200,6 +221,131 @@ func _show_goals() -> void:
 
 ## The goals window (the owner, 8 Dec: "show a guide when the player clicks in to see the details"): the open goals as
 ## tabs down the left; the chosen one's progress, how to do it step by step, Go there and Claim.
+## Polish-04 #38 (the owner: "the chapter hint button shows a hint for the current step; it can point at the right
+## building or button with a gentle highlight or arrow"): the first open goal's next step in a toast, and a pointer: the
+## Map button when the goal is done in another place, else the dock button or the building or field it is done at.
+func show_chapter_hint() -> void:
+	var g: GoalData = null
+	for goal: GoalData in goals:
+		if goal.chapter == game.chapter and not game.goals_done.has(String(goal.id)):
+			if game.goal_have(goal) >= goal.target:
+				hud.toast(tr("A goal is done: claim its reward on the chapter card."))
+				return
+			if g == null:
+				g = goal
+	if g == null:
+		hud.toast(tr("Nothing left in this chapter: the next one starts soon."))
+		return
+	var where: String = GoalGuide.where(g)
+	if not where.is_empty() and String(places.current) != where:
+		hud.toast(tr("Open the map (bottom left) and travel to the farm.") if where == "farm" else tr("Open the map (bottom left) and travel to the market."))
+		hud.point_at(places.switch_ui._map_button if places.switch_ui != null else null)
+		return
+	var target: Variant = hint_target(g)
+	var steps: Array = GoalGuide.steps(g)
+	var line: String = String(steps[mini(1, steps.size() - 1)][1]) if not steps.is_empty() else tr(g.text)
+	hud.toast(line)
+	if target is String:
+		hud.point_at(hud.dock_target(String(target)))
+	elif target is Node3D:
+		_point_world(target as Node3D)
+
+
+## Where a goal's next step is done: a dock button id ("build", "shop", "orders"), a Node3D in the place in view (a
+## building or a field), or null.
+func hint_target(g: GoalData) -> Variant:
+	var kind := String(g.kind)
+	if kind.begins_with("build_") and kind != "build_chicken_coop" or kind in ["place_decor", "buy_decor", "place_lantern",
+			"build_home", "build_attraction"]:
+		return "build"
+	var p: PlaceBase = place()
+	if p == null:
+		return null
+	if kind == "plant" or kind == "till" or kind == "plant_rice" or kind == "harvest":
+		var has_seeds: bool = game.seeds.values().any(func(v: Variant) -> bool: return int(v) > 0)
+		if kind == "plant" and not has_seeds and p.building_nodes.has(&"farm_store"):
+			return p.building_nodes[&"farm_store"]
+		var want: PlacePiece.Kind = PlacePiece.Kind.PADDY if kind == "plant_rice" else PlacePiece.Kind.FIELD
+		if p.layout != null:
+			for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+				if p.layout.pieces[i].kind == want and p.piece_nodes[i] != null:
+					return p.piece_nodes[i]
+		return null
+	if kind.begins_with("make_"):
+		var out: String = kind.trim_prefix("make_")
+		for id: Variant in p.building_nodes:
+			for r: RecipeData in _recipes_for(String(id)):
+				if String(r.output) == out:
+					return p.building_nodes[id]
+		return null
+	if p is MarketBase and kind in ["stock", "upgrade", "sell", "collect", "sell_night"]:
+		var m := p as MarketBase
+		for e: Variant in game.market_pieces:
+			var d: BuildPieceData = MarketGrid.piece_data(StringName(String((e as Dictionary).get("id", ""))))
+			if d != null and d.category == BuildPieceData.Category.STALL and m.world.nodes.has(String(e.get("uid", ""))):
+				return m.world.nodes[String(e.uid)]
+	if kind in ["order", "orders", "deliver"]:
+		return "orders"
+	return null
+
+
+var _hint_arrow: Sprite3D
+
+
+## A gold arrow bobbing over a building or field for a few seconds, and its hover glow on meanwhile (polish-04 #38).
+func _point_world(node: Node3D) -> void:
+	if _hint_arrow != null and is_instance_valid(_hint_arrow):
+		_hint_arrow.queue_free()
+	if node == null or not is_instance_valid(node):
+		return
+	_hint_arrow = Sprite3D.new()
+	_hint_arrow.texture = _arrow_texture()
+	_hint_arrow.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_hint_arrow.no_depth_test = true
+	_hint_arrow.render_priority = 4
+	_hint_arrow.pixel_size = 0.02
+	var top: float = 3.0
+	var box := AABB()
+	for mi: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var m3 := mi as MeshInstance3D
+		var b: AABB = node.global_transform.affine_inverse() * (m3.global_transform * m3.get_aabb())
+		box = b if box.size == Vector3.ZERO else box.merge(b)
+	if box.size != Vector3.ZERO:
+		top = box.end.y + 1.2
+	node.add_child(_hint_arrow)
+	_hint_arrow.position = Vector3(0, top, 0)
+	_set_glow(node, true)
+	var arrow: Sprite3D = _hint_arrow
+	var t := arrow.create_tween().set_loops(5)
+	t.tween_property(arrow, ^"position:y", top + 0.6, 0.6).set_trans(Tween.TRANS_SINE)
+	t.tween_property(arrow, ^"position:y", top, 0.6).set_trans(Tween.TRANS_SINE)
+	get_tree().create_timer(6.0).timeout.connect(func() -> void:
+		if is_instance_valid(arrow):
+			arrow.queue_free()
+		if is_instance_valid(node) and node != _hover_node:
+			_set_glow(node, false))
+
+
+static var _arrow_tex: ImageTexture
+
+
+static func _arrow_texture() -> ImageTexture:
+	if _arrow_tex != null:
+		return _arrow_tex
+	var img := Image.create_empty(64, 80, false, Image.FORMAT_RGBA8)
+	for y: int in 80:
+		for x: int in 64:
+			var dx: float = absf(x - 31.5)
+			var inside: bool = (y < 44 and dx < 11.0) or (y >= 40 and dx < (78.0 - y) * 0.82)
+			var edge: bool = (y < 46 and dx < 14.0) or (y >= 38 and dx < (82.0 - y) * 0.86)
+			if inside:
+				img.set_pixel(x, y, Color(1.0, 0.82, 0.42).lerp(Color(1.0, 0.62, 0.25), float(y) / 80.0))
+			elif edge:
+				img.set_pixel(x, y, Color(0.35, 0.2, 0.08, 0.9))
+	_arrow_tex = ImageTexture.create_from_image(img)
+	return _arrow_tex
+
+
 func open_goal_guide(at: int = 0) -> void:
 	var open: Array[GoalData] = []
 	for g: GoalData in goals:
@@ -820,7 +966,7 @@ var _mouse: Vector2 = Vector2(-1, -1)
 ## or null.
 func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 	_pick_screen = at
-	if build.active or (builder != null and builder.active) or at.x < 0.0 or get_viewport().gui_get_hovered_control() != null:
+	if build.active or (builder != null and builder.active) or at.x < 0.0 or ModalGate.pointer_over_ui(get_viewport()):  # (polish-04 #1)
 		return null
 	var point: Vector3 = p.ground_point(at)
 	if point == Vector3.INF:
@@ -1237,9 +1383,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
 		open_orders(2)  # (polish-02 #23: on its own tab)
 		return
-	if hit.type == "piece" and _decor_id(hit.piece as PlacePiece) != "":  # (polish-01 item 5: a decoration's details)
-		open_info("catalog_" + _decor_id(hit.piece as PlacePiece))
-		return
+	if hit.type == "piece" and _decor_id(hit.piece as PlacePiece) != "":
+		return  # (polish-04 #37: a decoration in the world opens nothing; its details are in the store and the inventory)
 	if hit.type == "piece":
 		var piece: PlacePiece = hit.piece
 		if piece.kind == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(p, int(hit.index))):
@@ -2396,6 +2541,9 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	if game.crafting.has(ws):
 		jobs.append(game.crafting[ws])
 	jobs.append_array(MarketRules.queued(game, ws))
+	for pending: Variant in _pending_jobs.get(ws, []):  # (polish-04 #3: sent, not answered yet: on its place at once)
+		if jobs.size() < size:
+			jobs.append({"recipe": String(pending), "start": game.now(), "seconds": 0, "pending": true})
 	var ready: int = 0
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 16)
@@ -2407,7 +2555,7 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(spacer)
 	for job: Variant in jobs:
-		if game.now() >= int(job.start) + int(job.seconds):
+		if game.now() >= int(job.start) + int(job.seconds) and not bool((job as Dictionary).get("pending", false)):
 			ready += 1
 	var collect: Button = UiStyle.button(tr("Collect all") + (" (%d)" % ready if ready > 0 else ""), 12)
 	UiStyle.kind(collect, &"primary")
@@ -2443,7 +2591,11 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 			col.add_child(pic)
 			var left: int = int(job.start) + int(job.seconds) - game.now()
 			var started: bool = game.now() >= int(job.start)
-			var t: Label = _plain(tr("Ready") if left <= 0 else _time(left), 9,
+			if bool(job.get("pending", false)):
+				box.modulate.a = 0.6
+				left = 1
+				started = false
+			var t: Label = _plain("…" if bool(job.get("pending", false)) else (tr("Ready") if left <= 0 else _time(left)), 9,
 				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			col.add_child(t)
@@ -2525,8 +2677,8 @@ func _recipe_row(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData, step: int
 	if locked:
 		make.text = "Lv%d" % recipe.unlock_level
 	make.pressed.connect(func() -> void:
-		await _craft(p, slot, recipe)
-		_sound(&"pop"))
+		if await _craft(p, slot, recipe):
+			_sound(&"pop"))  # (only once accepted: rule 7)
 	row.add_child(make)
 	return row
 
@@ -2595,8 +2747,24 @@ func _recipe_needs(b: ActionBubble, ws: String) -> void:
 		return
 
 
-func _craft(p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> void:
-	await ask(&"craft", {"workshop": String(slot.id), "recipe": String(recipe.id)})
+## Polish-04 #3 (the owner: "after clicking Make, the item must appear on the slot at once"): the job shows on its
+## place at once as pending (dimmed, "…"), the window drawn again the same frame; the request goes; accepted, the place
+## shows its timer, then the sound (rule 7); refused, the pending job comes off again with the reason.
+var _pending_jobs: Dictionary = {}  # workshop id -> Array of recipe ids sent, not answered yet
+
+
+func _craft(_p: PlaceBase, slot: BuildingSlot, recipe: RecipeData) -> bool:
+	var ws := String(slot.id)
+	var list: Array = _pending_jobs.get(ws, [])
+	list.append(String(recipe.id))
+	_pending_jobs[ws] = list
+	_refresh_window()
+	var r: BackendResult = await ask(&"craft", {"workshop": ws, "recipe": String(recipe.id)})
+	list.erase(String(recipe.id))
+	if list.is_empty():
+		_pending_jobs.erase(ws)
+	_refresh_window()  # (refused: ask() has toasted the reason; the pending job is off its place again)
+	return r.accepted
 
 
 func _collect(p: PlaceBase, slot: BuildingSlot) -> void:
@@ -4733,7 +4901,7 @@ var _passed_animal: String = ""
 
 func _hover_farm() -> void:
 	var p: PlaceBase = place()
-	if held.is_empty() or not (p is FarmBase) or (build != null and build.active) or get_viewport().gui_get_hovered_control() != null:
+	if held.is_empty() or not (p is FarmBase) or (build != null and build.active) or ModalGate.pointer_over_ui(get_viewport()):  # (polish-04 #1)
 		return
 	var point: Vector3 = p.ground_point(_mouse)
 	if held.begins_with("feed:") or held == "basket":  # (feed or the basket in hand: each animal passed over, D97)

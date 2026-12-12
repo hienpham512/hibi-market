@@ -14,10 +14,6 @@ const NORMAL: float = 0.2
 const SLOW: float = 0.3
 const SECTION: String = "display"
 const KEY: String = "reduce_motion"
-## A press squashes the button onto its bottom; release springs back
-## (docs/animation.md: soft press, scale 0.95, release bounce).
-const PRESS_SCALE: Vector2 = Vector2(1.05, 0.92)
-const HOVER_SCALE: Vector2 = Vector2(1.04, 1.04)
 
 ## Device settings file (tests point it elsewhere).
 static var settings_path: String = DeviceSettings.DEFAULT_PATH
@@ -100,24 +96,27 @@ static func bump(control: Control, amount: float = 0.08) -> Tween:
 	return tween
 
 
-## Gives a button soft hover and press feedback (scale). Colours still come
-## from its styles, so the state shows without motion too.
+## Gives a button soft hover and press feedback. Polish-04 #6 (the owner: "buttons have a fixed size and never scale;
+## use a colour or glow change for hover"): a button never changes its size; hover brightens it a little (a warm
+## glow), a press dims it, and it is back to its own colours when the mouse leaves.
+const HOVER_TINT: Color = Color(1.16, 1.12, 1.04)
+const PRESS_TINT: Color = Color(0.86, 0.84, 0.8)
+
+
 static func attach_button(button: BaseButton) -> void:
 	if button.has_meta(&"ui_motion"):
 		return
 	button.set_meta(&"ui_motion", true)
-	button.set_meta(&"ui_motion_born", Time.get_ticks_msec())
-	button.mouse_entered.connect(_button_to.bind(button, HOVER_SCALE))
+	button.mouse_entered.connect(_button_tint.bind(button, HOVER_TINT))
 	button.mouse_exited.connect(func() -> void:
-		# (polish-02 #15: the mouse moving onto the card's own "i" button is still on the card: shrinking would slide
-		# the "i" out from under it, the card would grow again, and so on: the blink)
+		# (polish-02 #15: the mouse moving onto the card's own "i" button is still on the card: it keeps its glow)
 		var vp: Viewport = button.get_viewport() if button.is_inside_tree() else null
 		if not should_unhover(button, vp.gui_get_hovered_control() if vp != null else null):
 			return
-		_button_to(button, Vector2.ONE))
-	button.button_down.connect(_button_to.bind(button, PRESS_SCALE))
+		_button_tint(button, Color.WHITE))
+	button.button_down.connect(_button_tint.bind(button, PRESS_TINT))
 	button.button_up.connect(func() -> void:
-		_button_to(button, HOVER_SCALE if button.is_hovered() else Vector2.ONE, true))
+		_button_tint(button, HOVER_TINT if button.is_hovered() else Color.WHITE))
 
 
 ## Whether a button left by the mouse should lose its hover look: not while the mouse is on one of its own children.
@@ -125,26 +124,11 @@ static func should_unhover(button: Control, hovered: Control) -> bool:
 	return hovered == null or not button.is_ancestor_of(hovered)
 
 
-static func _button_to(button: BaseButton, target: Vector2, bounce: bool = false) -> void:
+static func _button_tint(button: BaseButton, tint: Color) -> void:
 	if not button.is_inside_tree():
 		return
-	if is_reduced() or button.disabled:
-		button.scale = Vector2.ONE
-		return
-	button.pivot_offset = Vector2(button.size.x / 2.0, button.size.y)
-	if Time.get_ticks_msec() - int(button.get_meta(&"ui_motion_born", 0)) < 250:
-		button.scale = target  # (a button just rebuilt under the mouse takes its hover size at once: no pop, no blink)
-		return
-	if button.has_meta(&"ui_motion_tween"):
-		var previous: Tween = button.get_meta(&"ui_motion_tween") as Tween
-		if previous != null and previous.is_valid():
-			previous.kill()
-	var tween := button.create_tween()
-	if bounce:
-		tween.tween_property(button, ^"scale", target, FAST * 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	else:
-		tween.tween_property(button, ^"scale", target, FAST).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	button.set_meta(&"ui_motion_tween", tween)
+	button.scale = Vector2.ONE  # (never a size change: polish-04 #6)
+	button.self_modulate = Color.WHITE if button.disabled else tint
 
 
 static func _event_bus() -> Node:

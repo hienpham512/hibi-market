@@ -225,6 +225,9 @@ msgstr "20 % de plus pour chaque récolte en forêt."
 msgid "30% more from each thing gathered still."
 msgstr "Encore 30 % de plus à chaque récolte."
 
+msgid "?"
+msgstr "?"
+
 msgid "A chicken"
 msgstr "Une poule"
 
@@ -255,6 +258,9 @@ msgstr "Un canard"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Un stand d'éventails et de cerfs-volants en ville : plus de clients ont un éventail."
 
+msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
+msgstr "Aide de ferme : s'occupe des champs, du verger ou des animaux, tient un atelier ou fait la cueillette ; doué pour : %s."
+
 msgid "A fish"
 msgstr "Un poisson"
 
@@ -272,6 +278,9 @@ msgstr "Une pièce meublée"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "Un cadeau de %s : une lanterne de neige à poser (entrepôt)."
+
+msgid "A goal is done: claim its reward on the chapter card."
+msgstr "Un objectif est atteint : réclamez sa récompense sur la carte du chapitre."
 
 msgid "A goat"
 msgstr "Une chèvre"
@@ -366,6 +375,9 @@ msgstr "Impossible de planter un plant ici."
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "Un plant : à planter n'importe où sur la prairie ; il donne des fruits encore et encore."
 
+msgid "A seller: runs one of your stalls and sells while you are away."
+msgstr "Vendeur : tient l'un de vos étals et vend même en votre absence."
+
 msgid "A serow calms down with goat feed: the feed mill makes it."
 msgstr "Un saro se calme avec de la nourriture pour chèvres : le moulin à fourrage en fait."
 
@@ -389,6 +401,9 @@ msgstr "Une ville d'amis"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "Un arbre ne peut pas pousser ici : choisissez de l'herbe libre."
+
+msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
+msgstr "Un tsukumogami (esprit d'objet) : fait seul une tâche : %s."
 
 msgid "A visitor"
 msgstr "Un visiteur"
@@ -864,9 +879,6 @@ msgstr "Animé"
 msgid "Busy: a long line"
 msgstr "Débordé : longue file"
 
-msgid "Buttons: storehouse, orders, shop, build, books, today"
-msgstr "Boutons : entrepôt, commandes, boutique, construire, livres, aujourd'hui"
-
 msgid "Buy"
 msgstr "Acheter"
 
@@ -1119,9 +1131,6 @@ msgstr "Cliquez pour le prendre en main."
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "Cliquez sur un objet pour le déplacer, ou Placer… · Terminé garde tout, Annuler défait tout"
 
-msgid "Click to continue"
-msgstr "Cliquez pour continuer"
-
 msgid "Click to paste · Esc cancel"
 msgstr "Cliquez pour coller · Échap annule"
 
@@ -1190,6 +1199,9 @@ msgstr "Récupéré"
 
 msgid "Collected from the animals"
 msgstr "Récupéré auprès des animaux"
+
+msgid "Collection book"
+msgstr "Livre de collection"
 
 msgid "Collections"
 msgstr "Collections"
@@ -1914,9 +1926,6 @@ msgstr "Cueilleur"
 msgid "Forager's basket"
 msgstr "Panier de cueillette"
 
-msgid "Forest"
-msgstr "Forêt"
-
 msgid "Forest finds"
 msgstr "Trouvailles de la forêt"
 
@@ -2025,14 +2034,8 @@ msgstr "Plateau de go"
 msgid "Go to the farm"
 msgstr "Aller à la ferme"
 
-msgid "Go to the farm (top left)."
-msgstr "Allez à la ferme (en haut à gauche)."
-
 msgid "Go to the market"
 msgstr "Aller au marché"
-
-msgid "Go to the market (top left)."
-msgstr "Allez au marché (en haut à gauche)."
 
 msgid "Goal complete!"
 msgstr "Objectif atteint !"
@@ -2327,6 +2330,9 @@ msgstr "Belle ambiance ; porte chance à la boutique qu'elle visite (ventes en b
 
 msgid "Hint: %s"
 msgstr "Indice : %s"
+
+msgid "Hint: what to do next"
+msgstr "Indice : que faire ensuite"
 
 msgid "Hire %s"
 msgstr "Engager %s"
@@ -2919,6 +2925,9 @@ msgstr "Fait du savon au lait de chèvre et au miel."
 msgid "Making %d/%d"
 msgstr "En cours %d/%d"
 
+msgid "Map"
+msgstr "Carte"
+
 msgid "Maple tree"
 msgstr "Érable"
 
@@ -3216,6 +3225,9 @@ msgstr "Nouveaux habitants"
 msgid "New residents move in by themselves when there is room."
 msgstr "De nouveaux habitants s'installent seuls quand il y a de la place."
 
+msgid "New staff to hire (Menu → Staff):"
+msgstr "Nouveau personnel à embaucher (Menu → Personnel) :"
+
 msgid "New tasks every day."
 msgstr "De nouvelles tâches chaque jour."
 
@@ -3414,6 +3426,9 @@ msgstr "Rien n'est encore prêt"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "Rien n'est encore en rayon : touchez un étal et choisissez quoi vendre, ou utilisez Comme hier."
 
+msgid "Nothing left in this chapter: the next one starts soon."
+msgstr "Plus rien dans ce chapitre : le suivant commence bientôt."
+
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "Rien de nouveau. Pourboires, trouvailles rares, étals en rupture et navires sont annoncés ici ; ils disparaissent après une journée de jeu."
 
@@ -3548,6 +3563,12 @@ msgstr "Ouvrez l'onglet des maisons et choisissez-en une."
 
 msgid "Open the lanterns tab and pick one."
 msgstr "Ouvrez l'onglet des lanternes et choisissez-en une."
+
+msgid "Open the map (bottom left) and travel to the farm."
+msgstr "Ouvrez la carte (en bas à gauche) et allez à la ferme."
+
+msgid "Open the map (bottom left) and travel to the market."
+msgstr "Ouvrez la carte (en bas à gauche) et allez au marché."
 
 msgid "Open the market once to see your places here."
 msgstr "Ouvrez le marché une fois pour voir vos stands ici."
@@ -3875,6 +3896,9 @@ msgstr "En exposer plus (jusqu'à %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Remettre en rayon ce que ce lieu avait hier, selon ce que contient l'entrepôt."
+
+msgid "Quests"
+msgstr "Quêtes"
 
 msgid "Queue"
 msgstr "File"
@@ -5022,6 +5046,9 @@ msgstr "Ils réassortissent eux-mêmes depuis l'entrepôt : %d produits mis en r
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "Un signe d'au revoir ; vous pouvez les réembaucher quand vous voulez."
 
+msgid "Things ready on the farm"
+msgstr "Prêt à la ferme"
+
 msgid "Thirty decorations"
 msgstr "Trente décorations"
 
@@ -5753,9 +5780,6 @@ msgstr "les visiteurs paient un peu, +%d d'ambiance"
 
 msgid "wages %d銭 a day"
 msgstr "salaires %d銭 par jour"
-
-msgid "·"
-msgstr "·"
 
 msgid "×%d"
 msgstr "×%d"

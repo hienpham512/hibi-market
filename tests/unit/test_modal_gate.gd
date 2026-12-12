@@ -47,3 +47,37 @@ func test_a_card_keeps_its_hover_over_its_own_button() -> void:  # (polish-02 #1
 	assert_true(UiMotion.should_unhover(card, null), "over nothing: it lets go")
 	card.free()
 	other.free()
+
+
+func test_the_world_gets_no_hover_anywhere_over_a_pop_up() -> void:  # (polish-04 #1: the hover blinking)
+	var tree := Engine.get_main_loop() as SceneTree
+	var vp: Viewport = tree.root
+	var card := PanelContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE  # (like a card's labels and gaps: the hovered control misses them)
+	card.position = Vector2(100, 100)
+	card.size = Vector2(200, 120)
+	var words := Label.new()
+	words.text = "words"
+	card.add_child(words)
+	ModalGate.join(card)
+	tree.root.add_child(card)
+	assert_true(ModalGate.over_modal(vp, Vector2(150, 150)), "over the card's words: the card has the mouse")
+	assert_true(ModalGate.over_modal(vp, Vector2(299, 219)), "its corner too")
+	assert_false(ModalGate.over_modal(vp, Vector2(20, 20)), "beside it: the world")
+	card.visible = false
+	assert_false(ModalGate.over_modal(vp, Vector2(150, 150)), "hidden: the world")
+	card.free()
+
+
+func test_buttons_never_change_size_on_hover() -> void:  # (polish-04 #6)
+	var tree := Engine.get_main_loop() as SceneTree
+	var b := UiStyle.close_button()
+	tree.root.add_child(b)
+	b.mouse_entered.emit()
+	assert_eq(b.scale, Vector2.ONE, "hover: the same size")
+	assert_true(b.self_modulate != Color.WHITE, "hover: a glow instead")
+	b.button_down.emit()
+	assert_eq(b.scale, Vector2.ONE, "pressed: the same size")
+	b.mouse_exited.emit()
+	assert_eq(b.self_modulate, Color.WHITE, "left: its own colours")
+	b.free()

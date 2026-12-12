@@ -35,6 +35,7 @@ var glow: MeshInstance3D
 var character: MarketCharacter
 var _time: float = 0.0
 var _rest_y: float = 0.0
+var _words: String = ""  # (the full text, as first translated)
 
 static var _plates: Dictionary[String, ImageTexture] = {}
 
@@ -55,22 +56,41 @@ func plate_text() -> String:
 	return "%s  %s" % [tier.shown_badge(), tr(display_name)] if not tier.shown_badge().is_empty() else tr(display_name)
 
 
-## The plate's text fitted (D247): [text, font size, its size in px], measured with the same shaping a Label3D uses
-## (fallback fonts included): shrinks a step at a time down to MIN_FONT_SIZE, then cuts with an ellipsis.
+## The plate's text fitted (D247; polish-04 #4, the owner: "the card must fit any text in all 10 languages: autowrap
+## with a max width, the card resized from the real text size"): [text, font size, its size in px]. The words wrap at
+## MAX_TEXT_PX into at most MAX_LINES lines, measured with the same shaping, wrapping and fallback fonts a Label3D
+## uses; still too long, the size shrinks a step at a time to MIN_FONT_SIZE, then the text is cut with an ellipsis.
+const MAX_LINES: int = 2
+
+
 static func fit_text(text: String, font: Font) -> Array:
 	var size: int = FONT_SIZE
 	while true:
-		var px: Vector2 = _shaped(text, font, size)
-		if px.x <= MAX_TEXT_PX:
-			return [text, size, px]
+		var para: Array = _wrapped(text, font, size)
+		if int(para[1]) <= MAX_LINES:
+			return [text, size, para[0]]
 		if size <= MIN_FONT_SIZE:
 			break
 		size -= 4
 	var cut: String = text
-	while cut.length() > 1 and _shaped(cut + "…", font, size).x > MAX_TEXT_PX:
+	while cut.length() > 1 and int(_wrapped(cut + "…", font, size)[1]) > MAX_LINES:
 		cut = cut.left(cut.length() - 1)
 	cut = cut.strip_edges() + "…"
-	return [cut, size, _shaped(cut, font, size)]
+	return [cut, size, _wrapped(cut, font, size)[0]]
+
+
+## [size in px, lines] of `text` wrapped at MAX_TEXT_PX (word-smart, as the Label3D draws it).
+static func _wrapped(text: String, font: Font, size: int) -> Array:
+	var para := TextParagraph.new()
+	para.add_string(text, font, size)
+	para.width = MAX_TEXT_PX
+	para.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	var lines: int = para.get_line_count()
+	var w: float = 0.0
+	for i: int in lines:
+		w = maxf(w, para.get_line_width(i))
+	var h: float = float(lines) * font.get_height(size)
+	return [Vector2(minf(w, MAX_TEXT_PX), h), lines]
 
 
 static func _shaped(text: String, font: Font, size: int) -> Vector2:
@@ -91,7 +111,8 @@ func _ready() -> void:
 	position = Vector3(0, _rest_y, 0)
 	label = Label3D.new()
 	label.name = "Label"
-	var fit: Array = fit_text(plate_text(), UiStyle.BODY_FONT)
+	_words = plate_text()
+	var fit: Array = fit_text(_words, UiStyle.BODY_FONT)
 	label.text = String(fit[0])
 	label.font = UiStyle.BODY_FONT  # (has the CJK fallbacks for the badge)
 	label.font_size = int(fit[1])
@@ -109,17 +130,46 @@ func _ready() -> void:
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # (translated in plate_text)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var text_px: Vector2 = fit[2]
-	var size_px := Vector2i(int(ceil(text_px.x)) + PAD_X * 2, int(ceil(maxf(text_px.y, int(fit[1]) * 1.2))) + PAD_Y * 2)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # (polish-04 #4: long names wrap inside the plate)
+	label.width = MAX_TEXT_PX
+	_size_plate(fit[2])
+	add_child(label)
+	_refit.call_deferred()  # (once the fonts and fallbacks are loaded: the plate from the real text size)
+
+
+## The plate behind the words: its size from the text's real size in px (+ padding).
+func plate_size_px(text_px: Vector2) -> Vector2i:
+	return Vector2i(int(ceil(text_px.x)) + PAD_X * 2, int(ceil(maxf(text_px.y, label.font_size * 1.2))) + PAD_Y * 2)
+
+
+func _size_plate(text_px: Vector2) -> void:
+	var size_px: Vector2i = plate_size_px(text_px)
 	var edge: Color = tier.edge if tier.edge.a > 0.0 else tier.colour.darkened(0.22)
 	var edge_px: int = 4 if tier.edge.a > 0.0 else 2
-	back = _quad("Back", Vector2(size_px) * PIXEL_SIZE, plate_texture(size_px, tier.colour, edge, edge_px), Color.WHITE, PRIORITY)
-	back.sorting_offset = 0.0
+	if back == null:
+		back = _quad("Back", Vector2(size_px) * PIXEL_SIZE, plate_texture(size_px, tier.colour, edge, edge_px), Color.WHITE, PRIORITY)
+		back.sorting_offset = 0.0
+	else:
+		(back.mesh as QuadMesh).size = Vector2(size_px) * PIXEL_SIZE
+		((back.mesh as QuadMesh).material as StandardMaterial3D).albedo_texture = plate_texture(size_px, tier.colour, edge, edge_px)
 	if tier.glow:
-		glow = _quad("Glow", Vector2(size_px.x + 70, size_px.y + 60) * PIXEL_SIZE, SpiritEffects.soft_disc(),
-			Color(tier.colour.lightened(0.15), 0.55), PRIORITY)
-		glow.sorting_offset = -0.03
-	add_child(label)
+		var gs := Vector2(size_px.x + 70, size_px.y + 60) * PIXEL_SIZE
+		if glow == null:
+			glow = _quad("Glow", gs, SpiritEffects.soft_disc(), Color(tier.colour.lightened(0.15), 0.55), PRIORITY)
+			glow.sorting_offset = -0.03
+		else:
+			(glow.mesh as QuadMesh).size = gs
+
+
+## The words measured again once the fonts are in (the first measure can run before a fallback font has loaded).
+func _refit() -> void:
+	if label == null or not is_instance_valid(label):
+		return
+	var font: Font = label.font if label.font != null else UiStyle.BODY_FONT
+	var fit: Array = fit_text(_words, font)
+	label.text = String(fit[0])
+	label.font_size = int(fit[1])
+	_size_plate(fit[2])
 
 
 func _process(delta: float) -> void:

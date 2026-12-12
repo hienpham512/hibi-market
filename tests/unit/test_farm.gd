@@ -54,16 +54,18 @@ func test_farm_hands_have_their_rounds() -> void:
 	farm.free()
 
 
-func test_the_switch_shows_the_place_in_view() -> void:
+func test_the_map_button_replaces_the_place_switch() -> void:  # (polish-04 #33)
 	var ui := PlaceSwitch.new()
 	tree.root.add_child(ui)
 	ui.show_place(&"farm")
-	var pressed: Array[String] = []
-	for b: Button in ui.find_children("*", "Button", true, false):
-		if b.button_pressed:
-			pressed.append(b.text)
-	assert_eq(pressed.size(), 1, "one plaque pressed")
-	assert_eq(pressed[0], "Farm", "the farm's plaque (no kanji outside Japanese)")
+	var buttons: Array[Node] = ui.find_children("*", "Button", true, false)
+	assert_eq(buttons.size(), 1, "one button: the map (no Farm / Market / Forest plaques)")
+	var asked: Array = []
+	ui.map_requested.connect(func() -> void: asked.append(true))
+	(buttons[0] as Button).pressed.emit()
+	assert_eq(asked.size(), 1, "it opens the World Map")
+	ui.set_farm_ready(3)
+	assert_true(ui._ready_badge != null and ui._ready_badge.visible, "the farm's waiting count shows on it")
 	ui.queue_free()
 
 

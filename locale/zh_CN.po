@@ -225,6 +225,9 @@ msgstr "每次在森林采集多得20%。"
 msgid "30% more from each thing gathered still."
 msgstr "采集再多得30%。"
 
+msgid "?"
+msgstr "？"
+
 msgid "A chicken"
 msgstr "一只鸡"
 
@@ -255,6 +258,9 @@ msgstr "一只鸭子"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "镇上有扇子风筝摊，带扇子的顾客就更多。"
 
+msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
+msgstr "农场帮手：照料田地、果园或动物，经营工坊或采集；最擅长%s。"
+
 msgid "A fish"
 msgstr "一条鱼"
 
@@ -272,6 +278,9 @@ msgstr "布置好的房间"
 
 msgid "A gift from %s: a snow lantern to place (storehouse)."
 msgstr "%s送的礼物：一座雪见灯笼（可从仓库放置）。"
+
+msgid "A goal is done: claim its reward on the chapter card."
+msgstr "目标已完成：在章节卡上领取奖励。"
 
 msgid "A goat"
 msgstr "一只山羊"
@@ -366,6 +375,9 @@ msgstr "那里种不了树苗。"
 msgid "A sapling: plant it anywhere on your meadow; it bears fruit again and again."
 msgstr "树苗：可种在草地任意处，会一次次结果。"
 
+msgid "A seller: runs one of your stalls and sells while you are away."
+msgstr "售货员：照看你的一个摊位，你不在时也会售卖。"
+
 msgid "A serow calms down with goat feed: the feed mill makes it."
 msgstr "羚羊吃了山羊饲料就会安静下来：饲料坊可以制作。"
 
@@ -389,6 +401,9 @@ msgstr "朋友之镇"
 
 msgid "A tree can't grow here: choose open grass."
 msgstr "这里不能种树：请选择空草地。"
+
+msgid "A tsukumogami (a tool spirit): does one job by itself: %s."
+msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
 
 msgid "A visitor"
 msgstr "一位旅客"
@@ -864,9 +879,6 @@ msgstr "热闹的"
 msgid "Busy: a long line"
 msgstr "忙碌：排长队"
 
-msgid "Buttons: storehouse, orders, shop, build, books, today"
-msgstr "按钮：仓库、订单、商店、建造、书、今日"
-
 msgid "Buy"
 msgstr "购买"
 
@@ -1119,9 +1131,6 @@ msgstr "点击即可拿在手上。"
 msgid "Click something to move it, or Place... · Done keeps it all, Discard undoes it"
 msgstr "点击物件移动，或“摆放…”· 完成即保留，放弃即撤销"
 
-msgid "Click to continue"
-msgstr "点击继续"
-
 msgid "Click to paste · Esc cancel"
 msgstr "点击粘贴 · Esc 取消"
 
@@ -1190,6 +1199,9 @@ msgstr "领取"
 
 msgid "Collected from the animals"
 msgstr "从动物那里收取"
+
+msgid "Collection book"
+msgstr "图鉴"
 
 msgid "Collections"
 msgstr "收藏"
@@ -1914,9 +1926,6 @@ msgstr "采集者"
 msgid "Forager's basket"
 msgstr "采集篮"
 
-msgid "Forest"
-msgstr "森林"
-
 msgid "Forest finds"
 msgstr "森林收获"
 
@@ -2025,14 +2034,8 @@ msgstr "围棋盘"
 msgid "Go to the farm"
 msgstr "前往农场"
 
-msgid "Go to the farm (top left)."
-msgstr "前往农场（左上角）。"
-
 msgid "Go to the market"
 msgstr "前往市场"
-
-msgid "Go to the market (top left)."
-msgstr "前往市场（左上角）。"
 
 msgid "Goal complete!"
 msgstr "目标完成！"
@@ -2327,6 +2330,9 @@ msgstr "氛围高时；给她光顾的店带来好运（当晚销售加成）"
 
 msgid "Hint: %s"
 msgstr "提示：%s"
+
+msgid "Hint: what to do next"
+msgstr "提示：下一步做什么"
 
 msgid "Hire %s"
 msgstr "雇用 %s"
@@ -2919,6 +2925,9 @@ msgstr "用羊奶和蜂蜜做肥皂。"
 msgid "Making %d/%d"
 msgstr "制作中 %d/%d"
 
+msgid "Map"
+msgstr "地图"
+
 msgid "Maple tree"
 msgstr "枫树"
 
@@ -3216,6 +3225,9 @@ msgstr "新居民"
 msgid "New residents move in by themselves when there is room."
 msgstr "有空位时，新居民会自己搬进来。"
 
+msgid "New staff to hire (Menu → Staff):"
+msgstr "可雇用的新员工（菜单 → 员工）："
+
 msgid "New tasks every day."
 msgstr "每天都有新任务。"
 
@@ -3414,6 +3426,9 @@ msgstr "还没有完成的"
 msgid "Nothing is put out yet: tap a stall and choose what to sell, or use Same as yesterday."
 msgstr "还没有摆出任何东西：点一个摊位选择要卖的，或使用“和昨天一样”。"
 
+msgid "Nothing left in this chapter: the next one starts soon."
+msgstr "本章已无事可做：下一章即将开始。"
+
 msgid "Nothing new. Tips, rare finds, stalls out of stock and ships are told here; they clear themselves after a game day."
 msgstr "没有新消息。小费、稀有发现、缺货的摊位和船只会在这里通知；游戏中过一天后自动清除。"
 
@@ -3548,6 +3563,12 @@ msgstr "打开住宅分类，选一栋房子。"
 
 msgid "Open the lanterns tab and pick one."
 msgstr "打开灯笼分类，选一个。"
+
+msgid "Open the map (bottom left) and travel to the farm."
+msgstr "打开地图（左下角），前往农场。"
+
+msgid "Open the map (bottom left) and travel to the market."
+msgstr "打开地图（左下角），前往市集。"
 
 msgid "Open the market once to see your places here."
 msgstr "打开一次集市，这里就会显示你的店铺。"
@@ -3875,6 +3896,9 @@ msgstr "多摆一些（最多 %d 个）"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "按仓库里的存货，摆出这家店昨天卖的东西。"
+
+msgid "Quests"
+msgstr "任务"
 
 msgid "Queue"
 msgstr "排队"
@@ -5022,6 +5046,9 @@ msgstr "他们会自己从仓库补货：今天摆出了 %d 件。"
 msgid "They wave goodbye; you can hire them again any time."
 msgstr "挥手道别；随时可以再雇用。"
 
+msgid "Things ready on the farm"
+msgstr "农场上已就绪的东西"
+
 msgid "Thirty decorations"
 msgstr "三十件装饰"
 
@@ -5753,9 +5780,6 @@ msgstr "游客会付一点钱，氛围 +%d"
 
 msgid "wages %d銭 a day"
 msgstr "工资每天 %d銭"
-
-msgid "·"
-msgstr "·"
 
 msgid "×%d"
 msgstr "×%d"
