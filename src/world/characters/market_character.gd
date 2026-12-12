@@ -304,6 +304,8 @@ func _build_form(scene: PackedScene, size: float, form_name: String) -> Form:
 		motion.setup(form.model, self)
 		add_child(motion)  # (D215: its pictures at the graphics level's size)
 	form.player = form.model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if AnimalMotion.player_of(form.model) != null:  # (the owner, 12 Dec: a skinned animal's own actions: AnimalMotion plays them)
+		form.player = null
 	if form.player != null:
 		for animation_name: StringName in form.player.get_animation_list():
 			form.player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR

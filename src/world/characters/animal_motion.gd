@@ -34,15 +34,38 @@ var _model_y: float = 0.0
 var _hop: float = 0.0
 var _seen: bool = true
 var _notifier: VisibleOnScreenNotifier3D
+var _player: AnimationPlayer        # (a skinned animal's own actions; then no parts are turned by code)
+const BLEND: float = 0.45           # (seconds from one action into the next)
+const WALK_SPEED_AT_1: float = 0.55 # (m/s its walk action was keyed for; it plays faster or slower with the body)
 
 
 static func has_parts(root: Node) -> bool:
-	return root != null and (root.find_child("AnimLeg*", true, false) != null or root.find_child("AnimWing*", true, false) != null)
+	return root != null and (root.find_child("AnimLeg*", true, false) != null or root.find_child("AnimWing*", true, false) != null
+		or player_of(root) != null)
+
+
+## The owner, 12 Dec ("the actions need to look real"): an animal drawn with a skeleton (animals_rig.py) brings its own
+## keyframed actions: walk, idle, eat, sleep. Its AnimationPlayer, or null.
+static func player_of(root: Node) -> AnimationPlayer:
+	if root == null:
+		return null
+	for n: Node in root.find_children("*", "AnimationPlayer", true, false):
+		var ap := n as AnimationPlayer
+		if ap.has_animation(&"walk") and ap.has_animation(&"idle") and ap.has_animation(&"eat") and ap.has_animation(&"sleep"):
+			return ap
+	return null
 
 
 func setup(m: Node3D, ch: MarketCharacter = null) -> void:
 	model = m
 	character = ch
+	_player = player_of(m)
+	if _player != null:
+		for a: StringName in [&"walk", &"idle", &"eat", &"sleep"]:
+			if _player.has_animation(a):
+				_player.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+		_player.play(&"idle")
+		_player.seek(randf() * 3.0, true)  # (a herd never breathes in step)
 	_head = m.find_child("AnimHead", true, false) as Node3D
 	_tail = m.find_child("AnimTail", true, false) as Node3D
 	for n: Node in m.find_children("AnimLeg*", "Node3D", true, false):
@@ -77,10 +100,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if model == null or not is_instance_valid(model) or not model.is_visible_in_tree():
 		return
+	var cam: Camera3D = model.get_viewport().get_camera_3d()
+	var far: bool = cam != null and cam.global_position.distance_to(model.global_position) > NEAR
+	if _player != null:  # (off screen or far: its actions wait, costing nothing)
+		_player.speed_scale = 0.0 if (not _seen or far) else _player.speed_scale
 	if not _seen:
 		return
-	var cam: Camera3D = model.get_viewport().get_camera_3d()
-	if cam != null and cam.global_position.distance_to(model.global_position) > NEAR:
+	if far:
 		return  # (far: it stands as it is: no part moves)
 	_t += delta
 	var moving: bool = false
@@ -88,6 +114,9 @@ func _process(delta: float) -> void:
 		moving = character.state == &"walk"
 	elif roam > 0.0:
 		moving = _roam(delta)
+	if _player != null:
+		_act(moving, delta)
+		return
 	if moving:
 		_sleep = move_toward(_sleep, 0.0, delta * 2.0)
 		_walk(delta)
@@ -97,6 +126,25 @@ func _process(delta: float) -> void:
 			_pick_state()
 		_stand(delta)
 	_apply_sleep()
+
+
+## A skinned animal: its keyframed action for what it does now, blended from the last; its walk at its body's pace.
+func _act(moving: bool, delta: float) -> void:
+	var want: StringName = &"walk"
+	var speed: float = 1.0
+	if moving:
+		var pace: float = walk_speed
+		if character != null and "speed" in character:
+			pace = float(character.get("speed"))
+		speed = clampf(pace / WALK_SPEED_AT_1, 0.6, 2.2)
+	else:
+		_left -= delta
+		if _left <= 0.0:
+			_pick_state()
+		want = {&"eat": &"eat", &"sleep": &"sleep"}.get(_state, &"idle")
+	if _player.current_animation != String(want):
+		_player.play(want, BLEND)
+	_player.speed_scale = speed
 
 
 ## Alone: a few steps to a spot near home, then a rest there.

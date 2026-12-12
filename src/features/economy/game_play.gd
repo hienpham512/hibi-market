@@ -7727,7 +7727,19 @@ func overnight_shot(name: String) -> void:
 					var at: Vector3 = (fb.building_nodes.get(&"cow_barn" if name == "i4_cows" else &"chicken_coop") as Node3D).global_position \
 						if fb.building_nodes.has(&"cow_barn" if name == "i4_cows" else &"chicken_coop") else Vector3(22, 0, -10)
 					fb.camera.target_position = at + Vector3(0, 0, 3.5)
-					fb.camera.target_zoom = 0.08)
+					fb.camera.target_zoom = 0.08
+					if fb.has_method("set_hour"):
+						fb.set_hour(11.0)
+					for card: Node in hud.find_children("*Card*", "", true, false):
+						if card is CanvasItem and card.has_method("close"):
+							card.call("close")
+					var cows: Array = fb.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path.ends_with("a02_cow.glb"))
+					for c: Node in cows:
+						var ap: AnimationPlayer = AnimalMotion.player_of(c)
+						print("SHOT cow at ", (c as Node3D).global_position, " playing ", ap.current_animation if ap != null else "none")
+					if name == "i4_cows" and not cows.is_empty():
+						fb.camera.target_position = (cows[0] as Node3D).global_position + Vector3(1.0, 0, 0.5)
+						fb.camera.target_zoom = 0.03)
 			else:
 				places.switch_to(&"forest")
 				get_tree().create_timer(2.0).timeout.connect(func() -> void:

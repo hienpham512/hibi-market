@@ -34,6 +34,13 @@ func test_data_is_complete_and_at_its_class_height() -> void:
 func test_models_carry_the_shared_animations() -> void:
 	for data: CastCharacterData in CastTest.load_cast():
 		var model: Node = data.model.instantiate()
+		if AnimalMotion.player_of(model) != null:  # (the owner, 12 Dec: a skinned animal with its own keyed actions)
+			var ap: AnimationPlayer = AnimalMotion.player_of(model)
+			for anim: String in ["idle", "walk", "eat", "sleep"]:
+				assert_true(ap.has_animation(anim), "%s has %s" % [data.id, anim])
+			assert_true(not model.find_children("*", "Skeleton3D", true, false).is_empty(), "%s has a skeleton" % data.id)
+			model.free()
+			continue
 		if AnimalMotion.has_parts(model):  # (polish-04 #22: a realistic animal moves by its parts: AnimalMotion)
 			assert_true(model.find_child("AnimHead", true, false) != null, "%s has a head that moves" % data.id)
 			model.free()

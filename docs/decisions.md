@@ -5389,3 +5389,31 @@ outgrew their back.
 - Test: tests/unit/test_world_tip_fits.gd (plates of every tier and length fit; a plate on a 1.55 character keeps
   its back's scale and its own size; after a font change it fits; the tooltip grows). Shot b5_plate_genzo (before:
   "Gr…nzo" past both ends of the blue; after: inside). Tests 377 pass (+ the known placeholder budget).
+
+## D391 — Animals redrawn as one skinned body with real actions: the cow first (12 Dec 2026)
+The owner showed a reference of six chunky, friendly farm animals ("redraw all animals in this style, realistic like
+the crops and trees, don't worry about triangles"). A first pass (tools/blender/animals_cute.py: rounded parts, big
+eyes) was rejected: "too round, not detailed enough, not the realistic style of the crops and trees; make the joins
+of the body smoother; the actions need to look real; it looks ugly and AI generated". The cause was the method:
+parts pushed into each other (seams, blobs) and turned like sticks by code (no knees, no body moving). So:
+- **One body** (tools/blender/animals_rig.py): metaballs melted into a single smooth surface (chest, barrel,
+  hindquarters, a level back, the dewlap, a big friendly head with a broad muzzle, legs as smooth tapered segments
+  with a soft knee and hock, the udder blended in, the tail with its switch); eyes, horns and ears are their own
+  small shapes set on the head's real surface (a ray cast from inside it).
+- **Painted like the crops and trees**: markings by where they are on the body (patches, the muzzle's pink front
+  with nostrils, the udder, dark hooves, the black switch), fine fur strands along the body, the crops' light baked
+  in (warm sun side, cool shade, soft occlusion low down).
+- **A skeleton** (hips, chest, neck, head, ears, two tail bones, three bones a leg) with automatic weights, so it
+  bends where a cow bends.
+- **Real actions keyed in Blender**: walk (a lateral walk: each leg in turn, folding at the knee or the hock, the
+  body rising and swaying, the head nodding, the tail swinging), idle (breathing, the head looking about, ear flicks,
+  tail swishes), eat (the head down to the grass, biting), sleep (lying down, forelegs folded under, hind legs
+  tucked, the head low).
+- **The game**: AnimalMotion plays a skinned animal's own actions (walk at its body's pace, idle, eat, sleep, blended
+  0.45 s), pausing them off screen or far away; MarketCharacter leaves such a model's AnimationPlayer to it (no human
+  AnimationTree). Its material is `Animal__vcol__fur` (a name ending in "vcol" is a Godot import hint and gets
+  stripped: the cow came out white).
+- Only the cow so far (the pilot, for the owner to judge); every other animal stays as it was until the direction
+  is approved. tools/blender/preview_actions.py renders an animal's action frames; preview_animals.py a line-up.
+- Tests 377 pass (+ the known placeholder budget); test_cast checks a skinned animal's four actions and skeleton;
+  smoke play no errors; shot i4_cows (two cows by the trough, coloured, playing idle).
