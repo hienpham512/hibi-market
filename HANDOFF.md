@@ -13,6 +13,9 @@ first, then the shop's sections, bought at once (no cart, except farm plots); th
 down (the "duplicate" was the piece in hand over the one just placed); a click chooses by the model. Probe 57/57;
 `docs/progress/2026-12-12-build-mode-fixes.md`.
 
+**Then (D377):** the real "duplicated object": every market piece was built twice at load (MarketWorld, then the
+layout loop in PlaceBase._build_props); now once. Probe 59/59.
+
 **NEXT**
 1. The owner reviews (pictures in docs/screenshots/polish04/: a4_*, b3_*, g3_skills, f4_*, g4_*, h4_font_options,
    h4_lang_*, i4_*, l3_world_map, j3_land_office) and answers the readings; picks the font look; says yes to merge.

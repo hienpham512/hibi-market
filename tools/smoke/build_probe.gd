@@ -292,6 +292,26 @@ func _market() -> void:
 ## once into Owned; the hand lets go after setting a piece down (no copy over it); a click on a model chooses it.
 func _market_place_window(play, g, mb) -> void:
 	play.close_window()
+	# the owner, 12 Dec: every piece drawn once (the market's own layout loop built the world's pieces a second time)
+	var m0 = pl.places[&"market"]
+	var models: Dictionary = {}
+	for p in g.market_pieces:
+		var pd = load("res://src/features/market_build/market_grid.gd").piece_data(StringName(p.id))
+		if pd != null and not pd.models.is_empty():
+			models[pd.models[0]] = true
+	var copies: int = 0
+	for c in m0.get_children():
+		if c is Node3D and models.has(c.scene_file_path):
+			copies += 1
+	var drawn_lanterns: int = 0
+	for c in m0.world.get_children():
+		if c is Node3D and c.scene_file_path.ends_with("town_lantern_post.glb") and c.visible:
+			drawn_lanterns += 1
+	var saved_lanterns: int = 0
+	for p in g.market_pieces:
+		saved_lanterns += 1 if String(p.id) == "decor_lantern_post" else 0
+	_check(copies == 0, "market: no second copy of a piece outside the market's world (%d)" % copies)
+	_check(drawn_lanterns == saved_lanterns, "market: lanterns drawn = saved (%d / %d)" % [drawn_lanterns, saved_lanterns])
 	mb.toggle()
 	await process_frame
 	_check(mb.active and not mb.catalogue_open(), "market: Build turns build mode on and opens no window")

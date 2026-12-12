@@ -5207,3 +5207,21 @@ button and polish-04 #8 and #14 where they differ; the same in the farm, the mar
   is empty and no ghost is left; a click on the lantern's model chooses it, the ground beside it does not; its picture
   takes another; Buy one more pays at once; on the farm a click on a bench's body chooses it with the ground point
   far away; in the farmhouse a click on the tea set's model chooses it, one well away does not. Shots `b5_market_place`, `b5_market_after`, `b3_place` in docs/screenshots/polish05.
+
+## D377 — Every market piece drawn once: the real cause of the "duplicated object" (12 Dec 2026)
+The owner, after D376: "The duplicated object in market bug is still there; it does not show in code but shows in
+the UI." Counting what is drawn (not what is saved) showed it: every piece of the market built at load stood twice on
+the same spot, one under MarketWorld and one under MarketBase (5 seeded lanterns saved, 10 drawn). MarketBase builds
+its MarketWorld in `_build_place()`; the world builds the player's pieces and adds them to the place's layout (its
+decorations to `layout.pieces`, its town buildings to `layout.buildings`: visitors, benches and picking use them).
+`PlaceBase._build_props` then walked the layout and built them all a second time. Moving a piece in build mode moved
+the world's one; the copy under MarketBase stayed where it was. Since the copies sat exactly on top of the real ones,
+it only showed once a piece was moved (or a building upgraded).
+- `PlaceBase._build_props` builds only the layout's own pieces and buildings, taken before `_build_place()` (the
+  market's layout file has none; the farm's are unchanged). Also fewer things drawn in the market.
+- D376's "hand lets go after placing" stays (a second, smaller cause of the same look).
+- Test: `tools/smoke/build_probe.gd` checks no piece's model stands under MarketBase outside its world, and the
+  lanterns drawn equal those saved (5 / 5); 59 checks, 0 fails. A count-only probe (place, move, Save, Undo, Done,
+  rebuild) over lanterns, benches, a vegetable stall and sakura trees: drawn = saved at every step but "moving",
+  where the original is hidden under the ghost by design. Tests 371 pass (+ the known placeholder budget); smoke play
+  no errors (market median 10.0 ms).

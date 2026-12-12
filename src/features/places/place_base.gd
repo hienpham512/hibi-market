@@ -132,13 +132,19 @@ func _left_out(piece: PlacePiece) -> bool:
 
 func _build_props() -> Array[Vector3]:
 	var glows: Array[Vector3] = []
+	# The owner, 12 Dec ("the duplicated object in the market is still there; one in the save, two on the screen"):
+	# only the layout's own pieces and buildings are built here. The market's _build_place sets up its MarketWorld,
+	# which builds the player's pieces itself and adds them to the layout (for visitors, benches, picking); building
+	# them again here drew a second copy of every one under the market, left standing when the first was moved.
+	var own_pieces: Array[PlacePiece] = layout.pieces.duplicate() if layout != null else []
+	var own_buildings: Array[BuildingSlot] = layout.buildings.duplicate() if layout != null else []
 	glows.append_array(_build_place())
 	_grow_forest()
 	_build_backdrop()
 	if layout == null:
 		push_warning("%s: no layout at %s" % [name, layout_path])
 		return glows
-	for piece: PlacePiece in layout.pieces:
+	for piece: PlacePiece in own_pieces:
 		if piece.removed or _left_out(piece):
 			piece_nodes.append(null)
 			continue
@@ -151,7 +157,7 @@ func _build_props() -> Array[Vector3]:
 		piece_nodes.append(get_child(get_child_count() - 1) as Node3D)
 		if piece.kind in [PlacePiece.Kind.DECORATION, PlacePiece.Kind.TREE, PlacePiece.Kind.WHEEL, PlacePiece.Kind.GATHER]:
 			ground_contact(piece_nodes[-1], piece.model.resource_path if piece.model != null else "")
-	for slot: BuildingSlot in layout.buildings:
+	for slot: BuildingSlot in own_buildings:
 		glows.append_array(_build_building(slot))
 	return glows
 
