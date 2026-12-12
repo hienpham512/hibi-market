@@ -1,5 +1,23 @@
 # HANDOFF — start here
 
+**Start here — 12 Dec, late evening (D409–D422, after the animals' round).** Same branch; nothing pushed or merged.
+- Skill tree full screen like Path of Exile (D409). Tree care never loses a cycle (D410). Sellers faster, fill free
+  shelf places (D411). Keepers grow their ingredients (D412); the factory keeper keeps the first factories too (D414).
+  People at work act (sellers, keepers, fishermen); the pleasure ship's lanterns (D413).
+- Market: vegetable stall produce only, a goods stall, the flower stall a shop (D415); food stalls take ingredients,
+  dishes made as they are bought (D416). Rare seeds and trees at Tama's for kokorozuke (D417).
+- The farm is built at the start so its helpers work wherever the player is; no sales while the game is closed (D418).
+- Staff: the order keeper prepares and delivers the orders, no more order shares (D419); order takers in the market
+  by settings (sellers by day, Chōchin by night) (D421). Cancel a taken order for a little, keeping the heart (D420).
+- Full hearts start again with a gift: a decoration or the customer's keepsake ema (48 generated) (D422).
+Tests 402 pass (+ the known placeholder budget); smoke play no errors. Probes in tools/smoke/ run on a COPY of the
+owner's save (user://perf_saves/).
+
+**NEXT**
+1. The owner plays it: the order keeper and takers, the food stalls' Ingredients tab, the keepsakes, the skill tree.
+2. To confirm with the owner: crops, trees, animals and factories still finish by real time while the game is closed
+   (D418); Chōchin's own model (prompt in D421); the goods stall's own model.
+
 **Start here — 12 Dec, evening (animals, the Animal Studio, performance, levelling: D391–D401).** Same branch
 `feature/d247-overnight`; nothing pushed or merged: waiting for the owner's yes. Per task, how to test and what is left:
 `docs/progress/2026-12-12-animals-and-performance.md`.
