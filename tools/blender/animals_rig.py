@@ -381,11 +381,15 @@ class Act:
             pb.location = (0, 0, 0)
 
     def rot(self, f, bone, e):
+        if bone not in self.rig.pose.bones:  # (a skeleton without that bone (an upright animal has no wing bones))
+            return
         pb = self.rig.pose.bones[bone]
         pb.rotation_euler = e
         pb.keyframe_insert("rotation_euler", frame=f)
 
     def loc(self, f, bone, v):
+        if bone not in self.rig.pose.bones:
+            return
         pb = self.rig.pose.bones[bone]
         pb.location = v
         pb.keyframe_insert("location", frame=f)
@@ -465,14 +469,15 @@ def quad_actions(rig, legs, spec):
         sleep.rot(f + 1, "Neck", (-0.35 * nod, 0, 0.45))  # (the head low, turned along the body)
         sleep.rot(f + 1, "Head", (-0.25 * nod, 0, 0.25))
         for k, (up, lo, ft) in legs.items():  # (+x swings a foot back, -x forward)
+            fold = spec.get("sleep_fold", 1.0)  # (a short-legged block of a body folds its legs less)
             if k[0] == "F":  # (forelegs folded under the chest at the knee)
-                sleep.rot(f + 1, up, (-0.25, 0, 0))
-                sleep.rot(f + 1, lo, (2.5, 0, 0))
-                sleep.rot(f + 1, ft, (0.3, 0, 0))
+                sleep.rot(f + 1, up, (-0.25 * fold, 0, 0))
+                sleep.rot(f + 1, lo, (2.5 * fold, 0, 0))
+                sleep.rot(f + 1, ft, (0.3 * fold, 0, 0))
             else:  # (hind legs folded: the thigh forward, the cannon along the ground)
-                sleep.rot(f + 1, up, (-0.9, 0, 0))
-                sleep.rot(f + 1, lo, (2.0, 0, 0))
-                sleep.rot(f + 1, ft, (-0.9, 0, 0))
+                sleep.rot(f + 1, up, (-0.9 * fold, 0, 0))
+                sleep.rot(f + 1, lo, (2.0 * fold, 0, 0))
+                sleep.rot(f + 1, ft, (-0.9 * fold, 0, 0))
         sleep.rot(f + 1, "Tail1", (0.6, 0, 0.4))
     sleep.done()
 
@@ -1190,9 +1195,21 @@ def boar_piglet_a():
 def bird_actions(rig, spec):
     """A bird's actions: a waddling walk, an idle (a tilt of the head, a wing flick, the tail), pecking, sleeping."""
     walk = Act(rig, "walk", 16)
+    hop = spec.get("hop", 0.0)  # (a rabbit's, a hare's, a squirrel's: both feet together, a bounce, the body tipping forward)
     for f in range(0, 17, 2):
         t = f / 16.0
         sw = math.sin(t * math.tau)
+        if hop:
+            up = max(0.0, math.sin(t * math.tau))  # (in the air half the cycle)
+            for side in ("L", "R"):
+                walk.rot(f + 1, f"Thigh{side}", (-0.5 * up + 0.25 * (1 - up), 0, 0))
+                walk.rot(f + 1, f"Shin{side}", (0.5 * (1 - up), 0, 0))
+            walk.loc(f + 1, "Hips", (0, 0, up * hop))
+            walk.rot(f + 1, "Hips", (-0.12 * up, 0, 0))
+            walk.rot(f + 1, "WingL", (0, 0.2 * up, 0))
+            walk.rot(f + 1, "WingR", (0, -0.2 * up, 0))
+            walk.rot(f + 1, "Tail1", (0.2 * up, 0, 0))
+            continue
         for side, sgn in (("L", 1.0), ("R", -1.0)):
             walk.rot(f + 1, f"Thigh{side}", (0.55 * sw * sgn, 0, 0))
             walk.rot(f + 1, f"Shin{side}", (-0.35 * max(0.0, -sw * sgn), 0, 0))
@@ -1200,6 +1217,9 @@ def bird_actions(rig, spec):
         walk.loc(f + 1, "Hips", (0, 0, abs(math.cos(t * math.tau)) * spec.get("bob", 0.01)))
         walk.rot(f + 1, "Neck", (0.12 * math.sin(t * math.tau * 2), 0, 0))
         walk.rot(f + 1, "Tail1", (0, 0, 0.15 * sw))
+        if spec.get("arms"):  # (an upright animal's arms swing against its legs)
+            walk.rot(f + 1, "WingL", (-0.35 * sw, 0, 0))
+            walk.rot(f + 1, "WingR", (0.35 * sw, 0, 0))
     walk.done()
     idle = Act(rig, "idle", 96)
     for f in range(0, 97, 4):
@@ -1216,13 +1236,21 @@ def bird_actions(rig, spec):
     for f in range(0, 37, 2):
         t = f / 36.0
         peck = max(0.0, math.sin(t * math.tau * 3)) ** 2
-        eat.rot(f + 1, "Chest", (-0.35 - 0.2 * peck, 0, 0))
-        eat.rot(f + 1, "Neck", (-0.5 - 0.6 * peck, 0, 0))
+        k = spec.get("peck", 1.0)  # (an upright animal bows less: a nibble, not a bird's peck to the ground)
+        eat.rot(f + 1, "Chest", ((-0.35 - 0.2 * peck) * k, 0, 0))
+        eat.rot(f + 1, "Neck", ((-0.5 - 0.6 * peck) * k, 0, 0))
         eat.rot(f + 1, "Tail1", (0.3, 0, 0))
     eat.done()
     sleep = Act(rig, "sleep", 48)
     for f in range(0, 49, 4):
         t = f / 48.0
+        if spec.get("upright"):  # (a plush-toy animal dozes standing: it settles, leans a little, its head nods to one side;
+            # folding its stubby legs would tear its round body)
+            sleep.loc(f + 1, "Hips", (0, 0, -spec.get("lie", 0.05) * 0.15))
+            sleep.rot(f + 1, "Chest", (-0.1 + 0.03 * math.sin(t * math.tau), 0, 0))
+            sleep.rot(f + 1, "Neck", (-0.2, 0, 0.15))
+            sleep.rot(f + 1, "Head", (-0.2, 0, 0.25))
+            continue
         sleep.loc(f + 1, "Hips", (0, 0, -spec.get("lie", 0.05)))
         sleep.rot(f + 1, "Chest", (0.03 * math.sin(t * math.tau), 0, 0))
         sleep.rot(f + 1, "Neck", (-0.35, 0, 0.5))

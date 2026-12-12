@@ -5499,3 +5499,28 @@ a round gold suzu bell (new bell="suzu").
   a03_shiba_shiba_inu_3d_model_*), with the procedural shiba's gentler nod (eat 0.42, sleep 0.3). The procedural
   shiba stays in animals_rig.py for reference, no longer built; the roll rule and eat_head/sleep_nod above stay.
   Shot shiba_ref_actions.png.
+
+## D396 — Every animal and bug from the owner's own models (12 Dec 2026)
+The owner generated the rest in Tripo (art_source/ref and ref/v2; the prompts in docs/animal-prompts.md) and said
+"just use what we have for now". Picks (contact sheets refs_all_*.png, refs_v2_*.png): calico cat (farm cat), ginger
+cat (pet_ginger_cat: ready for pets that come with customers, not used yet), sika deer v1, fox v1, boar piglet v2,
+goat and heron v1 (not chibi; no v2), fluffy sheep, white duck v2, rabbit v2, white hare v1, brown hare v1,
+squirrel v1, tanuki v2, macaque v1, serow v1 (it reads as a bear cub; to redo later), beetle v1, cricket v2,
+butterfly v2, swallowtail v1, dragonfly v2, firefly v2 (still a little ladybug-like).
+- All 22 came out of Tripo facing +X (the cow, hen and shiba faced -Y): `turn=-90` on load. Facing wrong, the rig
+  took a side for the head and front legs (the boar's stretched eye was that).
+- Four-legged ones: the cow's path (from_tripo). The boar piglet, a block with its head low between its front legs:
+  each leg bone keeps to its own leg (`limit_legs`), its front moves as one piece (`rigid_head`), it lies down
+  without folding its legs (`sleep_fold` 0).
+- Upright ones (Tripo stands small chibi animals up like plush toys even when asked not to): the hen's two-legged
+  skeleton with no arm bones (`from_tripo_upright`); the neck found at the narrowest slice between body and head, the
+  whole head moving as one piece from there (no tearing across a big face); leg bones keep below the hip and off the
+  tail; they waddle, or hop (rabbit, both hares, squirrel: feet together, a bounce); nibble with a small bow; doze
+  standing (folding stubby legs tore their round bodies).
+- Bugs, as the game moves them (AnimalMotion: no skeleton): their wings cut off as AnimWingL/AnimWingR, each turning
+  from its shoulder; the beetle and the cricket, wing cases closed, stay whole (they sit still now: no wings to
+  flutter or hop with).
+- Shared: bones pointing steeply up roll like flat ones (D395); Act skips bones a skeleton lacks; quad_actions
+  sleep_fold. Textures extracted beside each model (committed, LFS). Icons recaptured (icons_batch.png). Tests 377
+  pass (+ the known placeholder budget). Not checked: the animals moving in the farm and the woods in a running game
+  (the shots framed the hens and the forest's intro card).

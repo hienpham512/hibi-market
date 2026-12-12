@@ -115,7 +115,49 @@ def paint_spots(ob, spots, colour, out_png):
     print("TRIPO spots painted", filled, "texels")
 
 
-def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=None):
+_OUT0 = ar.OUT
+
+
+def _rigid_head(body, test):
+    """A big chibi head moves as one piece: every vertex `test` says is the head's follows the Head bone alone (a head
+    shared between the neck and head bones shears across the face when it nods)."""
+    head = body.vertex_groups.get("Head") or body.vertex_groups.new(name="Head")
+    others = [g for g in body.vertex_groups if g.name != "Head"]
+    n = 0
+    for vtx in body.data.vertices:
+        if test(vtx.co):
+            for g in others:
+                g.remove([vtx.index])
+            head.add([vtx.index], 1.0, "REPLACE")
+            n += 1
+    print("TRIPO rigid head", n, "verts")
+
+
+def _out(out):  # (where the model goes: the animals' folder, or another (the world's hare and serow)); ICON_OUT's
+    # folder stands for assets/models/animals
+    ar.OUT = os.path.join(os.path.dirname(_OUT0.rstrip("/")), os.path.basename(out)) if out else _OUT0
+
+
+def _limit_legs(body, feet_of, allowed):
+    """A leg bone moves only what `allowed(bone, foot, p)` says is its leg; what it gave up goes to the hips."""
+    groups = {g.index: g.name for g in body.vertex_groups}
+    hips = body.vertex_groups.get("Hips") or body.vertex_groups.new(name="Hips")
+    n = 0
+    for vtx in body.data.vertices:
+        freed = 0.0
+        for g in list(vtx.groups):
+            gn = groups.get(g.group, "")
+            if gn in feet_of and not allowed(gn, feet_of[gn], vtx.co):
+                freed += g.weight
+                body.vertex_groups[gn].remove([vtx.index])
+        if freed > 0.0:
+            hips.add([vtx.index], freed, "ADD")
+            n += 1
+    print("TRIPO legs limited", n, "verts")
+
+
+def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=None, out=None, rigid_head=False, limit_legs=False, turn=0):
+    _out(out)
     ar.reset()
     bpy.ops.import_scene.gltf(filepath=src)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
@@ -131,6 +173,7 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=
             bpy.data.objects.remove(o)
     ob.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    _turn(ob, turn)
     dropped = _clean(ob)
     dec = ob.modifiers.new("Lighter", "DECIMATE")  # (~60k triangles: a herd of them costs nothing much)
     dec.ratio = min(1.0, 60000.0 / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
@@ -194,6 +237,12 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=
         paint_spots(ob, placed, (0.11, 0.105, 0.115), os.path.join(ROOT, "art_source/build", name + "_basecolor.png"))
     rig = ar.armature(bones)
     body = ar.bind(ob, [], rig)
+    if limit_legs:  # (a head hanging low between the front legs: the legs keep off it; each moves its own leg only)
+        feet_of = {b: feet[k] for k, names in legs.items() for b in names}
+        _limit_legs(body, feet_of, lambda b, f, p: p.z < top + 0.04 * H and Vector((p.x - f.x, p.y - f.y)).length < 0.16 * H)
+    if rigid_head:  # (a block of a piglet: its whole front, ears and eyes and snout, is its head, one piece)
+        hy = chest_y + 0.02 * H
+        _rigid_head(body, lambda p: p.y < hy and p.z > 0.12 * H)
     for m in body.data.materials:
         if m is not None:
             m.name = mat_name  # (ToonMaterials: the textured look of a character; its painted texture kept)
@@ -203,7 +252,7 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=
     ar.export(name)
 
 
-def _load(src, height):
+def _load(src, height, turn=0):
     """The model imported, joined, cleaned, lightened, sized and standing on z = 0; returns it and its points."""
     ar.reset()
     bpy.ops.import_scene.gltf(filepath=src)
@@ -220,6 +269,7 @@ def _load(src, height):
             bpy.data.objects.remove(o)
     ob.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    _turn(ob, turn)
     dropped = _clean(ob)
     dec = ob.modifiers.new("Lighter", "DECIMATE")
     dec.ratio = min(1.0, 60000.0 / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
@@ -234,20 +284,30 @@ def _load(src, height):
     return ob, [v.co.copy() for v in ob.data.vertices]
 
 
+def _turn(ob, turn):
+    """Turns the model to face -Y (front) about Z by `turn` degrees: the 12 Dec batch came out of Tripo facing +X."""
+    if turn:
+        a = math.radians(turn)
+        ca, sa = math.cos(a), math.sin(a)
+        for v in ob.data.vertices:
+            v.co = Vector((v.co.x * ca - v.co.y * sa, v.co.x * sa + v.co.y * ca, v.co.z))
+
+
 def _mean(q, fallback):
     return sum(q, Vector()) / len(q) if q else Vector(fallback)
 
 
-def from_tripo_bird(name, src, height, mat_name="Animal__character"):
+def from_tripo_bird(name, src, height, mat_name="Animal__character", act=None, out=None, upright=False, turn=0):
     """A bird from the owner's own model: its feet, hips, head, wings and tail read from the mesh; animals_rig's bird
     skeleton (hips, chest, neck, head, both wings, a tail, three bones a leg) and keyed actions (a waddling walk, an
     idle, pecking, sleeping)."""
-    ob, pts = _load(src, height)
+    _out(out)
+    ob, pts = _load(src, height, turn)
     H = height
     ymin, ymax = min(p.y for p in pts), max(p.y for p in pts)
     feet = {}
-    for sd, sx in (("L", -1), ("R", 1)):
-        feet[sd] = _mean([p for p in pts if p.z < 0.04 * H and p.x * sx > 0.0], (sx * 0.1 * H, 0, 0))
+    for sd, sx in (("L", -1), ("R", 1)):  # (the feet: low, on its side, not the back (a tail resting on the ground))
+        feet[sd] = _mean([p for p in pts if p.z < 0.04 * H and p.x * sx > 0.01 * H and p.y < ymin + 0.7 * (ymax - ymin)], (sx * 0.1 * H, 0, 0))
     under = [p.z for p in pts if abs(p.x) < 0.04 * H and 0.08 * H < p.z < 0.5 * H]
     hip_z = (min(under) if under else 0.2 * H) + 0.04 * H  # (where the legs go into the body)
     BODY = _mean([p for p in pts if hip_z < p.z < 0.55 * H], (0, 0, 0.35 * H))
@@ -264,6 +324,19 @@ def from_tripo_bird(name, src, height, mat_name="Animal__character"):
     # armature, which flips its nod; the cow had the same rule)
     neck0 = Vector((0, HEAD.y + 0.12 * H, HEAD.z - 0.2 * H))
     neck1 = Vector((0, HEAD.y - 0.06 * H, HEAD.z - 0.12 * H))
+    waist = None
+    if upright:  # (a plush figure's neck: the narrowest slice between its body and its big head; the head turns from there)
+        best = None
+        for i in range(int(0.35 * 50), int(0.8 * 50)):
+            z0 = i * H / 50.0
+            sl = [abs(p.x) for p in pts if z0 <= p.z < z0 + H / 50.0]
+            if len(sl) > 20 and (best is None or max(sl) < best[0]):
+                best = (max(sl), z0)
+        waist = best[1] if best else HEAD.z - 0.22 * H
+        cy = _mean([p for p in pts if abs(p.z - waist) < 0.03 * H], (0, BODY.y, 0)).y
+        neck0 = Vector((0, cy + 0.08 * H, waist - 0.03 * H))
+        neck1 = Vector((0, cy - 0.08 * H, waist))
+        print("TRIPO waist", round(waist, 3), "of", H)
     bones = [("Hips", (0, BODY.y + 0.08 * H, BODY.z), (0, BODY.y - 0.02 * H, BODY.z), None),
              ("Chest", (0, BODY.y + 0.06 * H, BODY.z), (0, BODY.y - 0.12 * H, BODY.z + 0.08 * H), "Hips"),
              ("Neck", tuple(neck0), tuple(neck1), "Chest"),
@@ -271,7 +344,8 @@ def from_tripo_bird(name, src, height, mat_name="Animal__character"):
              ("Tail1", (0, tail.y - 0.06 * H, tail.z), tuple(tail + Vector((0, 0.04 * H, 0.03 * H))), "Hips")]
     for sd, sx in (("L", -1), ("R", 1)):
         w = wings[sd]
-        bones.append((f"Wing{sd}", (w.x * 0.6, w.y - 0.04 * H, w.z + 0.08 * H), (w.x, w.y + 0.04 * H, w.z - 0.06 * H), "Chest"))
+        if not upright:  # (an upright animal's little arms stay against its body: no bone of their own)
+            bones.append((f"Wing{sd}", (w.x * 0.6, w.y - 0.04 * H, w.z + 0.08 * H), (w.x, w.y + 0.04 * H, w.z - 0.06 * H), "Chest"))
         f = feet[sd]
         knee = (hip_z + 0.06 * H) * 0.5
         bones += [(f"Thigh{sd}", (f.x, f.y, hip_z + 0.06 * H), (f.x, f.y, knee), "Hips"),
@@ -279,14 +353,118 @@ def from_tripo_bird(name, src, height, mat_name="Animal__character"):
                   (f"Foot{sd}", (f.x, f.y, 0.03 * H), (f.x, f.y - 0.06 * H, 0.0), f"Shin{sd}")]
     rig = ar.armature(bones)
     body = ar.bind(ob, [], rig)
+    if upright:  # (a leg moves only its own leg: below the hip, on its own side, not the tail behind; what that takes from
+        # a vertex goes to the hips)
+        groups = {g.index: g.name for g in body.vertex_groups}
+        hips = body.vertex_groups.get("Hips") or body.vertex_groups.new(name="Hips")
+        for vtx in body.data.vertices:
+            p = vtx.co
+            freed = 0.0
+            for g in list(vtx.groups):
+                gn = groups.get(g.group, "")
+                if gn[:-1] in ("Thigh", "Shin", "Foot"):
+                    sx = -1 if gn.endswith("L") else 1
+                    f = feet[gn[-1]]
+                    if p.z > hip_z + 0.06 * H or p.x * sx < -0.005 * H or p.y > f.y + 0.1 * H:
+                        freed += g.weight
+                        body.vertex_groups[gn].remove([vtx.index])
+            if freed > 0.0:
+                hips.add([vtx.index], freed, "ADD")
+        _rigid_head(body, lambda p: p.z > waist + 0.02 * H)
     for m in body.data.materials:
         if m is not None:
             m.name = mat_name
-    ar.bird_actions(rig, dict(bob=0.01 * H, lie=hip_z * 0.7))
+    spec = dict(bob=0.01 * H, lie=hip_z * 0.7)
+    spec.update(act or {})
+    ar.bird_actions(rig, spec)
     ar.export(name)
 
 
+def from_tripo_upright(name, src, height, hop=False, mat_name="Animal__character", out=None, turn=0):
+    """An animal the owner's model shows standing up like a plush toy (a rabbit, a hare, a squirrel, a tanuki, a
+    macaque, a serow): the bird's two-legged skeleton, its wings its arms; it waddles with its arms swinging, or hops
+    (both feet together, a bounce), nibbles with a small bow, sits down to sleep."""
+    act = dict(peck=0.45, upright=True) if not hop else dict(hop=0.08 * height, peck=0.45, upright=True)
+    from_tripo_bird(name, src, height, mat_name=mat_name, act=act, out=out, upright=True, turn=turn)
+
+
+def from_tripo_bug(name, src, size, wings=True, wing_frac=0.3, mat_name="Bug__character", turn=0):
+    """A bug from the owner's model, as the game moves bugs (AnimalMotion): no skeleton; its wings, if any, cut off
+    as two parts, AnimWingL and AnimWingR, each turning from its shoulder (the cut, `wing_frac` of the way out from
+    the middle); the game flutters them and makes the bug hop. `size`: its longest side, metres."""
+    _out(None)
+    ob, pts = _load(src, 1.0, turn)
+    span = max(max(p.x for p in pts) - min(p.x for p in pts), max(p.y for p in pts) - min(p.y for p in pts), 1.0)
+    k = size / span
+    for v in ob.data.vertices:
+        v.co *= k
+    ob.name = name
+    for m in ob.data.materials:
+        if m is not None:
+            m.name = mat_name
+    if wings:
+        W = max(abs(v.co.x) for v in ob.data.vertices)
+        cut = wing_frac * W
+        for sd, sx in (("L", -1), ("R", 1)):
+            w = ob.copy()
+            w.data = ob.data.copy()
+            bpy.context.scene.collection.objects.link(w)
+            bm = bmesh.new()
+            bm.from_mesh(w.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().x * sx <= cut], context="FACES")
+            root = [v.co.copy() for v in bm.verts if abs(abs(v.co.x) - cut) < 0.08 * W]
+            pivot = _mean(root, (sx * cut, 0, 0.3 * size))
+            pivot.x = sx * cut
+            for v in bm.verts:
+                v.co -= pivot
+            bm.to_mesh(w.data)
+            bm.free()
+            w.name = f"AnimWing{sd}"
+            w.data.name = f"AnimWing{sd}"
+            w.location = pivot
+            w.parent = ob
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if abs(f.calc_center_median().x) > cut], context="FACES")
+        bm.to_mesh(ob.data)
+        bm.free()
+    ar.export(name)
+
+
+R = os.path.join(ROOT, "art_source/ref")
 ITEMS = {
+    # (12 Dec, the owner's batch: "just use what we have for now"; the picks in decisions D396)
+    "a04_cat": lambda: from_tripo("a04_cat", os.path.join(R, "calico cat 3d model.glb"), 0.42, mat_name="Cat__character",
+                                  act=dict(eat_drop=0.45, eat_head=0.15, sleep_nod=0.4), turn=-90),
+    "pet_ginger_cat": lambda: from_tripo("pet_ginger_cat", os.path.join(R, "ginger cat 3d model.glb"), 0.42, mat_name="Cat__character",
+                                         act=dict(eat_drop=0.45, eat_head=0.15, sleep_nod=0.4), turn=-90),
+    "deer_a": lambda: from_tripo("deer_a", os.path.join(R, "sika deer 3d model.glb"), 0.85, mat_name="Deer__character",
+                                 act=dict(eat_drop=0.5, eat_head=0.15, sleep_nod=0.4), turn=-90),
+    "fox_a": lambda: from_tripo("fox_a", os.path.join(R, "cute fox 3d model.glb"), 0.6, mat_name="Fox__character",
+                                act=dict(eat_drop=0.42, eat_head=0.12, sleep_nod=0.3), turn=-90),
+    "boar_piglet_a": lambda: from_tripo("boar_piglet_a", os.path.join(R, "v2/73c2a02f-aa46-4cef-b461-f62ee79704c2.glb"), 0.38,
+                                        mat_name="Boar__character", rigid_head=True, limit_legs=True,
+                                        act=dict(eat_drop=0.28, eat_head=0.08, sleep_nod=0.2, sleep_fold=0.0, lie=0.06 * 0.38), turn=-90),
+    "a07_goat": lambda: from_tripo("a07_goat", os.path.join(R, "208ebe0d-2f39-4b1f-904f-0f7489d475b6.glb"), 0.85, mat_name="Goat__character", turn=-90),
+    "a08_sheep": lambda: from_tripo("a08_sheep", os.path.join(R, "cute sheep 3d model.glb"), 0.8, mat_name="Sheep__character",
+                                    act=dict(eat_drop=0.45, eat_head=0.15, sleep_nod=0.4), turn=-90),
+    "a05_duck": lambda: from_tripo_bird("a05_duck", os.path.join(R, "v2/cute chibi duck 3d model.glb"), 0.4, mat_name="Duck__character", turn=-90),
+    "a06_heron": lambda: from_tripo_bird("a06_heron", os.path.join(R, "580f2abd-db61-4942-a7b7-8de9cddefe64.glb"), 0.75, mat_name="Heron__character", turn=-90),
+    "a09_rabbit": lambda: from_tripo_upright("a09_rabbit", os.path.join(R, "v2/white rabbit 3d model.glb"), 0.4, hop=True, mat_name="Rabbit__character", turn=-90),
+    "white_hare_a": lambda: from_tripo_upright("white_hare_a", os.path.join(R, "white hare 3d model.glb"), 0.42, hop=True, mat_name="Hare__character", turn=-90),
+    "hare_a": lambda: from_tripo_upright("hare_a", os.path.join(R, "cute chibi hare 3d model.glb"), 0.42, hop=True, mat_name="Hare__character",
+                                        out="assets/models/world", turn=-90),
+    "squirrel_a": lambda: from_tripo_upright("squirrel_a", os.path.join(R, "cute squirrel 3d model.glb"), 0.32, hop=True, mat_name="Squirrel__character", turn=-90),
+    "tanuki_a": lambda: from_tripo_upright("tanuki_a", os.path.join(R, "v2/tanuki 3d model.glb"), 0.5, mat_name="Tanuki__character", turn=-90),
+    "macaque_a": lambda: from_tripo_upright("macaque_a", os.path.join(R, "chibi macaque 3d model.glb"), 0.5, mat_name="Macaque__character", turn=-90),
+    "serow_a": lambda: from_tripo_upright("serow_a", os.path.join(R, "chibi serow 3d model.glb"), 0.65, mat_name="Serow__character",
+                                          out="assets/models/world", turn=-90),
+    "bug_beetle_a": lambda: from_tripo_bug("bug_beetle_a", os.path.join(R, "japanese rhinoceros beetle 3d model.glb"), 0.08, wings=False, turn=-90),
+    "bug_cricket_a": lambda: from_tripo_bug("bug_cricket_a", os.path.join(R, "v2/4ed2bda1-5325-49a0-9572-cb8cfa704c61.glb"), 0.05, wings=False, turn=-90),
+    "bug_butterfly_a": lambda: from_tripo_bug("bug_butterfly_a", os.path.join(R, "v2/a5b2f05d-7817-40a2-9ca1-1519167d3e33.glb"), 0.09, turn=-90),
+    "bug_swallowtail_a": lambda: from_tripo_bug("bug_swallowtail_a", os.path.join(R, "chibi swallowtail butterfly 3d model.glb"), 0.1, turn=-90),
+    "bug_dragonfly_a": lambda: from_tripo_bug("bug_dragonfly_a", os.path.join(R, "v2/red dragonfly 3d model (1).glb"), 0.1, wing_frac=0.2, turn=-90),
+    "bug_firefly_a": lambda: from_tripo_bug("bug_firefly_a", os.path.join(R, "v2/8bad860a-54a1-4349-869d-f3a8791e326f.glb"), 0.045, wing_frac=0.35, turn=-90),
     "a01_chicken": lambda: from_tripo_bird("a01_chicken", os.path.join(ROOT, "art_source/ref/cute chicken 3d model.glb"), 0.45,
                                            mat_name="Hen__character"),
     "a03_shiba": lambda: from_tripo("a03_shiba", os.path.join(ROOT, "art_source/ref/shiba inu 3d model.glb"), 0.5, mat_name="Shiba__character",
