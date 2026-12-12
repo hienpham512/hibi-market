@@ -5689,3 +5689,22 @@ wheel to zoom about the mouse, a skill's card on hover, ✕ or Esc to close; aft
 where it was looked at and as zoomed (kept for the next opening too). Translated in the nine languages.
 Shot skills_fullscreen.jpg; test_skill_tree_round.gd (fills the screen, keeps its zoom, closes). 393 pass (+ the known
 placeholder budget).
+
+## D410 — Care no longer costs a tree its cycle (12 Dec 2026)
+The owner: "when the trees need care I can't carry on, I have to wait; change it". Care given late used to restart the
+fruit's timer from the care (that cycle's harvest lost). Now care never resets it: the fruit grows on from the last
+harvest and is ripe at once if its time has passed. test_farm_content's care test updated.
+
+## D411 — Sellers sell faster and fill the shelf's free places (12 Dec 2026)
+The owner: "sellers sell faster; fill the stock the owner set, and if there is empty space add more, specials or season
+goods first". Each seller speeds a sale by 0.8 (MarketVisitors.SELLER_SPEED, was 0.35: one seller 5 / 1.8 s). After the
+setup card's goods (up to its quantities, as before), the shelf's free places get other goods of the stall's kind from
+the storehouse (what the player's orders need stays kept): on special first, then in season, then the dearest.
+
+## D412 — The animal and factory keepers grow their ingredients (12 Dec 2026)
+The owner: "the animal keeper also plants and harvests the crops and trees the feed needs when they run out, makes and
+collects at the feed mill, collects the animals' goods; the factory keeper the same for its ingredients, makes and
+collects goods". `_grow_for`: what is short (`_ingredient_needs`: two batches of each unlocked recipe, crops and fruit)
+is harvested from ripe plots, cared for and picked from the trees bearing it, else sown on a bare plot (seeds bought
+if out and the coins allow). The animal keeper: collect, feed, the feed mill, then its crops. The factory keeper: each
+factory in turn, then its ingredients. Tests test_staff_jobs.gd; 395 pass (+ the known placeholder budget).

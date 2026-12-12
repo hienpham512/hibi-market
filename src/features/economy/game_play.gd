@@ -942,6 +942,31 @@ func _helpers_restock() -> void:
 				var put: int = int((game.stock.get(key, {}) as Dictionary).get(id, 0)) - before
 				if put > 0:
 					game.tally_in("restocked", key, put)  # (shown in the stall's Staff tab)
+		# D411 (the owner: "sellers fill the stock the owner set, and if there is empty space, add more: special and
+		# season goods first"): the shelf's free places get goods off the setup card, specials first, then those in
+		# season, then the dearest
+		var shelf_now: Dictionary = game.stock.get(key, {})
+		var free_places: int = MarketRules.room(game, key, slot.level).x - shelf_now.size()
+		if free_places > 0:
+			var season: String = Weather.season_of(game.now()).to_lower()
+			var extras: Array[ItemData] = []
+			for item: ItemData in game.items.values():
+				var id := String(item.id)
+				if String(item.store) != game.family_of(key) or shelf_now.has(id) or int(planned.get(id, 0)) > 0:
+					continue
+				if game.count(item.id) - int(keep.get(id, 0)) > 0:
+					extras.append(item)
+			extras.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+				var ka: Array = [MarketRules.special(game, String(a.id)), 1 if String(a.season) == season else 0, a.price]
+				var kb: Array = [MarketRules.special(game, String(b.id)), 1 if String(b.season) == season else 0, b.price]
+				return ka > kb)
+			for item: ItemData in extras.slice(0, free_places):
+				var id := String(item.id)
+				var r2: BackendResult = await Backend.submit(BackendRequest.new(&"stock", {"store": key, "item": id,
+					"count": game.count(item.id) - int(keep.get(id, 0)), "level": slot.level, "by": sellers[0]}))
+				if r2.accepted:
+					any_spare = true
+					game.tally_in("restocked", key, int((game.stock.get(key, {}) as Dictionary).get(id, 0)))
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
 		if wanted and not any_spare and not _seller_dry.has(key):
 			_seller_dry[key] = true
@@ -6321,8 +6346,9 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var r2: BackendResult = await _staff_ask(&"feed_animal", {"pen": id, "index": -1}, who)
 				if r2.accepted:
 					return
-			if game.farm_built.has("feed_mill"):
-				await _keep_workshop(who, "feed_mill", farm)
+			if game.farm_built.has("feed_mill"):  # (the feed: made and collected; D412: its crops grown when short)
+				if not await _keep_workshop(who, "feed_mill", farm):
+					await _grow_for(who, farm, _ingredient_needs(["feed_mill"] as Array[String]))
 		"factories":  # (D407: a factory keeper: every built farm factory in turn, from where it left off)
 			var shops: Array[String] = _farm_factories(farm)
 			if shops.is_empty():
@@ -6333,6 +6359,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				if await _keep_workshop(who, ws, farm):
 					_factory_turn[who] = (start + k + 1) % shops.size()
 					return
+			await _grow_for(who, farm, _ingredient_needs(shops))  # (D412: nothing to make: grow what is short)
 		_:
 			if job.begins_with("workshop:"):
 				await _keep_workshop(who, job.trim_prefix("workshop:"), farm)
@@ -6401,18 +6428,97 @@ func _farm_factories(farm: FarmBase) -> Array[String]:
 
 ## The crops the farm's factories need for their unlocked recipes (two batches' worth), short of what is stored.
 func _factory_crop_needs(farm: FarmBase) -> Dictionary:
+	var need: Dictionary = _ingredient_needs(_farm_factories(farm))
+	for id: Variant in need.keys():
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		if it == null or it.kind != ItemData.Kind.CROP:
+			need.erase(id)
+	return need
+
+
+## D412: the crops and fruit these factories need for their unlocked recipes (two batches' worth), short of the store.
+func _ingredient_needs(workshops: Array[String]) -> Dictionary:
 	var need: Dictionary = {}
-	for ws: String in _farm_factories(farm):
+	for ws: String in workshops:
 		for recipe: RecipeData in _recipes_for(ws):
 			if recipe.unlock_level > game.level:
 				continue
 			for input: Variant in recipe.inputs:
 				var it: ItemData = game.items.get(StringName(input)) as ItemData
-				if it != null and it.kind == ItemData.Kind.CROP:
+				if it != null and it.kind in [ItemData.Kind.CROP, ItemData.Kind.FRUIT]:
 					var short: int = 2 * int(recipe.inputs[input]) - game.count(StringName(input))
 					if short > 0:
 						need[String(input)] = maxi(int(need.get(String(input), 0)), short)
 	return need
+
+
+## D412 (the owner 12 Dec: "the animal keeper also plants and harvests the crops and trees the feed needs when they run
+## out; the factory keeper the same for its ingredients"): a keeper grows what is short: a ripe plot of it harvested,
+## a tree bearing it cared for or picked, else a bare plot sown with it (its seeds bought if out and the coins allow).
+## True when it did one thing.
+func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
+	if need.is_empty():
+		return false
+	for i: int in farm.layout.pieces.size():  # (ripe plots of a needed crop)
+		var k: PlacePiece.Kind = farm.layout.pieces[i].kind
+		if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
+			continue
+		var key := field_key(i)
+		if MarketRules.growth(game, key) >= 1.0 and need.has(String((game.fields.get(key, {}) as Dictionary).get("crop", ""))):
+			var crop := String(game.fields[key].crop)
+			await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
+			var r: BackendResult = await _staff_ask(&"harvest", {"field": key}, who)
+			if r.accepted:
+				game.field_last[key] = crop
+				_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
+				return true
+	for key: Variant in game.orchard.keys():  # (trees bearing a needed fruit: their care, then their fruit)
+		var t: TreeData = game.tree_types.get(StringName((game.orchard[key] as Dictionary).get("tree", ""))) as TreeData
+		if t == null or not need.has(String(t.fruit)):
+			continue
+		var at: Vector3 = MarketRules.free_tree_position(String(key)) if String(key).begins_with("tree:") else _orchard_at(farm, String(key))
+		if not MarketRules.care_needed(game, String(key)).is_empty():
+			await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
+			if (await _staff_ask(&"care_plant", {"plot": String(key)}, who)).accepted:
+				return true
+		elif MarketRules.fruit_progress(game, String(key)) >= 1.0:
+			await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
+			var rf: BackendResult = await _staff_ask(&"pick_fruit", {"plot": String(key)}, who)
+			if rf.accepted:
+				_staff_float(farm, at + Vector3(0, 2, 0), "+%d" % int(rf.data.count))
+				return true
+	for i: int in farm.layout.pieces.size():  # (a bare plot sown with a needed crop)
+		var k: PlacePiece.Kind = farm.layout.pieces[i].kind
+		if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
+			continue
+		var key := field_key(i)
+		if MarketRules.growth(game, key) >= 0.0 or (k == PlacePiece.Kind.FIELD and (game.is_untilled(key) or not MarketRules.plot_open(game, field_ordinal(farm, i)))):
+			continue
+		var paddy: bool = k == PlacePiece.Kind.PADDY
+		var crop: String = ""
+		for id: Variant in need:
+			var it: ItemData = game.items.get(StringName(id)) as ItemData
+			if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and it.unlock_level <= game.level:
+				crop = String(id)
+				break
+		if crop.is_empty():
+			continue
+		if int(game.seeds.get(crop, 0)) <= 0:
+			var seed_cost: int = (game.items.get(StringName(crop)) as ItemData).seed_cost
+			var n: int = mini(SEED_PACK, game.coins / maxi(1, seed_cost))
+			if n <= 0 or not (await _staff_ask(&"buy_seeds", {"crop": crop, "count": n}, who)).accepted:
+				return false
+			_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (seed_cost * n))
+		await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
+		var rp: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop, "paddy": paddy,
+			"ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
+		return rp.accepted
+	return false
+
+
+func _orchard_at(farm: FarmBase, key: String) -> Vector3:
+	var i: int = int(key.get_slice(":", 1))
+	return farm.piece_nodes[i].position if i >= 0 and i < farm.piece_nodes.size() and farm.piece_nodes[i] != null else Vector3.ZERO
 
 
 ## The goods the market's stalls are set up to sell (their setup cards), for a factory keeper's "market" share.

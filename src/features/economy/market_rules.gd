@@ -2406,8 +2406,10 @@ static func care_needed(state: GameState, plot: String) -> String:
 	return String((state.orchard.get(plot, {}) as Dictionary).get("care", ""))
 
 
-## The care given (by the player, or the orchard keeper with "by"): it grows fruit again. Given in time (before its
-## next harvest would have been ready), nothing is lost; given late, that cycle's harvest was lost: it starts again now.
+## The care given (by the player, or the orchard keeper with "by"): it grows fruit again. D410 (the owner 12 Dec:
+## "when the trees need care I can't carry on, I have to wait; change it"): care given late no longer loses the cycle
+## (its timer restarted from the care before): the fruit grows on from the last harvest, ripe at once if its time has
+## passed.
 ##   care_plant {plot}
 func _care_plant(r: BackendRequest) -> BackendResult:
 	var plot := String(r.payload.get("plot", ""))
@@ -2417,9 +2419,6 @@ func _care_plant(r: BackendRequest) -> BackendResult:
 	var t: TreeData = game.tree_types.get(StringName(o.tree)) as TreeData
 	var care: String = String(o.care)
 	o.erase("care")
-	var picked: int = int(o.get("picked_at", 0))
-	if t != null and picked > 0 and game.now() >= picked + t.regrow_seconds:
-		o["picked_at"] = game.now()  # (late: the cycle's harvest is lost)
 	game.add_xp(2)
 	game.record(&"care")
 	game.record(StringName("care_" + care))

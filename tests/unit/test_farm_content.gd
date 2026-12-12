@@ -59,9 +59,8 @@ func test_care_after_a_harvest() -> void:  # (#18)
 	var r: BackendResult = _ask(&"care_plant", {"plot": "orchard:3"})
 	assert_true(r.accepted and String(r.data.care) == "worms", "the worms removed")
 	assert_true(MarketRules.care_needed(game, "orchard:3").is_empty(), "no care waiting")
-	assert_true(MarketRules.fruit_progress(game, "orchard:3") < 0.01, "late: that cycle's harvest is lost, it starts again now")
-	clock.time += t.regrow_seconds
-	assert_true(_ask(&"pick_fruit", {"plot": "orchard:3"}).accepted, "and bears again")
+	assert_eq(MarketRules.fruit_progress(game, "orchard:3"), 1.0, "D410: no wait after the care: the fruit grew on")
+	assert_true(_ask(&"pick_fruit", {"plot": "orchard:3"}).accepted, "picked at once")
 	var needed: int = 0
 	for k: int in 40:  # (now and then, not every time)
 		game.orchard["orchard:3"].erase("care")

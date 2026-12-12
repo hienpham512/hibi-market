@@ -779,10 +779,13 @@ func sale_time(store: String) -> float:
 	return sale_seconds(slot.level if slot != null else 1, sellers.size(), levels) / (1.0 + MarketRules.skill_bonus(market.game, "serve_speed"))
 
 
+const SELLER_SPEED: float = 0.8
+
+
 static func sale_seconds(level: int, sellers: int, seller_levels: float) -> float:
 	var s: float = SALE_SECONDS * maxf(0.4, 1.0 - 0.12 * float(level - 1))
-	if sellers > 0:
-		s /= 1.0 + 0.35 * float(sellers) + 0.1 * maxf(0.0, seller_levels - float(sellers))
+	if sellers > 0:  # (D411, the owner: "sellers sell faster": each seller 0.8, was 0.35)
+		s /= 1.0 + SELLER_SPEED * float(sellers) + 0.1 * maxf(0.0, seller_levels - float(sellers))
 	return s
 
 
