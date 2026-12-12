@@ -1721,8 +1721,8 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 				var any: bool = false
 				for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 					var have: int = int(game.seeds.get(String(item.id), 0))
-					if item.paddy != paddy or have <= 0:
-						continue
+					if item.paddy != paddy or have <= 0 or not _sowable(item, paddy):
+						continue  # (D434: out of season (or still locked): not offered, the rules would refuse it)
 					any = true
 					b.action(String(item.id), "%s · %s · ×%d · %s" % [tr(item.display_name), _time(item.grow_seconds), item.harvest,
 						Money.t("%d銭") % MarketRules.sell_price(game, item)],
@@ -5525,12 +5525,25 @@ func close_window() -> void:
 
 func _store_seeds(w: CatalogWindow) -> void:
 	var season: String = Weather.season_of(game.now()).to_lower()
+	# (D434, the owner 13 Dec: "in the store, the seeds that can be planted first, then the ones locked by level, then
+	# the ones not in season")
+	var now_ok: Array[ItemData] = []
+	var by_level: Array[ItemData] = []
+	var off: Array[ItemData] = []
 	for item: ItemData in _sorted_items(ItemData.Kind.CROP):
 		if item.rare:
 			continue  # (D254: rare seeds only drop, or come by the trader ship)
 		if item.season != &"" and String(item.season) != season:
-			w.card(String(item.id), tr(item.display_name), tr("In %s") % tr(String(item.season).capitalize()), false, func() -> void: pass,
-				Color(UiPanel.TEXT, 0.5))
+			off.append(item)
+		elif item.unlock_level > game.level:
+			by_level.append(item)
+		else:
+			now_ok.append(item)
+	for item: ItemData in now_ok + by_level + off:
+		if item.season != &"" and String(item.season) != season:
+			var card_b: Button = w.card(String(item.id), tr(item.display_name), tr("In %s") % tr(String(item.season).capitalize()), false,
+				func() -> void: pass, Color(UiPanel.TEXT, 0.5))
+			card_b.set_meta(&"locked", true)  # (kept after the level-locked ones)
 			continue
 		var locked: bool = item.unlock_level > game.level
 		var have: int = int(game.seeds.get(String(item.id), 0))
@@ -6684,8 +6697,7 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		var crop: String = ""
 		for id: Variant in need:
 			var it: ItemData = game.items.get(StringName(id)) as ItemData
-			if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and it.unlock_level <= game.level \
-					and _growing_amount(String(id)) < int(need[id]):  # (D431: what grows already counts: no more plots
+			if _sowable(it, paddy) and _growing_amount(String(id)) < int(need[id]):  # (D431: what grows already counts: no more plots
 				crop = String(id)  # sown than the orders lack)
 				break
 		if crop.is_empty():
@@ -6817,19 +6829,36 @@ func _market_goods() -> Dictionary:
 	return out
 
 
+## D434 (the owner 13 Dec: "the crop keeper keeps going to a tilled plot and plants nothing: the season's seeds"): a
+## crop that can be sown now: a crop, unlocked, in its season (or of every season), of the plot's ground.
+func _sowable(it: ItemData, paddy: bool) -> bool:
+	return it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and it.unlock_level <= game.level \
+		and (it.season == &"" or String(it.season) == Weather.season_of(game.now()).to_lower())
+
+
 ## Polish-03 #22: the crop a crop keeper sows on a bare plot: one the orders need (with seeds, the right ground) first,
-## else what grew there last ("" if neither can be sown).
+## else what grew there last; D434: only what can be sown now, else the in-season crop most seeds are held of ("" if
+## none).
 func _crop_to_plant(field: String, paddy: bool, want: Dictionary) -> String:
 	for id: String in want:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and int(game.seeds.get(id, 0)) > 0:
+		if _sowable(it, paddy) and int(game.seeds.get(id, 0)) > 0:
 			return id
 	var last := String(game.field_last.get(field, ""))
-	return last if not last.is_empty() and int(game.seeds.get(last, 0)) > 0 else ""
+	if not last.is_empty() and int(game.seeds.get(last, 0)) > 0 and _sowable(game.items.get(StringName(last)) as ItemData, paddy):
+		return last
+	if last.is_empty() and want.is_empty():
+		return ""
+	var best: String = ""
+	for id: Variant in game.seeds:
+		if int(game.seeds[id]) > int(game.seeds.get(best, 0)) and _sowable(game.items.get(StringName(String(id))) as ItemData, paddy):
+			best = String(id)
+	return best
 
 
 ## D402: the crop a field's keeper would plant but has no seeds of (an order's crop first, else the field's last),
-## if the player can pay for at least one seed and it is unlocked; "" if none.
+## if the player can pay for at least one seed and it is unlocked; D434: in its season, else the cheapest crop that is
+## ("" if none).
 func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 	var choices: Array[String] = []
 	for id: String in want:
@@ -6837,10 +6866,20 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 	var last := String(game.field_last.get(field, ""))
 	if not last.is_empty():
 		choices.append(last)
+	var cheap: Array[ItemData] = []
+	var held: bool = false  # (a seed in hand that can be sown now: no buying)
+	for id: Variant in game.seeds:
+		held = held or (int(game.seeds[id]) > 0 and _sowable(game.items.get(StringName(String(id))) as ItemData, paddy))
+	var last_ok: bool = not last.is_empty() and _sowable(game.items.get(StringName(last)) as ItemData, paddy)
+	for it: ItemData in game.items.values():
+		if not held and not last_ok and _sowable(it, paddy) and it.seed_cost > 0 and not it.rare:
+			cheap.append(it)
+	cheap.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.seed_cost < b.seed_cost)
+	for it: ItemData in cheap:
+		choices.append(String(it.id))
 	for id: String in choices:
 		var it: ItemData = game.items.get(StringName(id)) as ItemData
-		if it != null and it.kind == ItemData.Kind.CROP and it.paddy == paddy and int(game.seeds.get(id, 0)) <= 0 \
-				and it.unlock_level <= game.level and it.seed_cost > 0 and game.coins >= it.seed_cost:
+		if _sowable(it, paddy) and int(game.seeds.get(id, 0)) <= 0 and it.seed_cost > 0 and game.coins >= it.seed_cost:
 			return id
 	return ""
 

@@ -5910,3 +5910,12 @@ when the market isn't on screen); with nothing to take, they stroll among the cu
 because a walk began only after the 9999 s pause where they stood: MarketCharacter.walk(points, go_now) sets off at
 once. Probe order_taker_walk_probe.gd (a copy of the owner's save): three takers, each to a different customer across
 the market, 6 orders in 90 s.
+
+## D434 — Out-of-season seeds: never offered on a plot, never chosen by the crop keeper; the store's order (13 Dec 2026)
+The owner: "the crop keeper keeps going to a tilled plot and plants nothing, maybe the season's seeds: don't put
+out-of-season seeds in the plot's seed list; in the store, the seeds that can be planted first, then the level-locked,
+then the out-of-season". The rules refuse an out-of-season crop, but the keeper chose the plot's last crop whatever the
+season. GamePlay._sowable (a crop, unlocked, in season, the plot's ground) now decides the plot's seed list, the
+keeper's crop (else the in-season crop most seeds are held of) and the seeds it buys (else the cheapest in-season
+crop, only when nothing in hand can be sown). Tama's Seeds tab: plantable, then by level, then out of season. Test
+test_season_sowing.gd; 406 pass (+ the known placeholder budget).
