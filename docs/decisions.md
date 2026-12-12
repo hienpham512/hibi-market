@@ -5449,3 +5449,7 @@ skeleton, keyed actions, AnimalMotion plays them); the look follows the referenc
   two modelled teardrop nostrils set into the muzzle's front near its top, tilted out; the smile a soft U whose
   corners curl up into small dimples. Features are projected straight onto the muzzle's front (`front_of`: placed
   from the centre at an angle they slid down onto the chest). Shot cow_cute.png.
+- Then (the owner: "where is the tail?", then "why is the tail not joined to the body?"): the cow's tail is part of
+  the body, melted into the rump like a leg (no seam), thinning along an arc out and down, its dark tuft melted onto
+  its end and painted with a soft edge; its two bones follow it, so it still swishes. The teats are fused into the
+  udder. Shot cow_tail.png.

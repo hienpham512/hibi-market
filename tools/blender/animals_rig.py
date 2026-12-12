@@ -578,11 +578,20 @@ def chibi_quad(name, S):
         m.ball(tuple(v(0, 0.12 * bl, Z - 0.17)), 0.1 * K, 2.0, (1.0, 1.0, 0.8))
         for sx in (-1, 1):
             for sy in (-1, 1):
-                m.ball(tuple(v(sx * 0.04, 0.12 * bl + sy * 0.04, Z - 0.24)), 0.022 * K, 2.0, (0.7, 0.7, 1.3))
+                m.ball(tuple(v(sx * 0.04, 0.12 * bl + sy * 0.04, Z - 0.225)), 0.03 * K, 1.6, (0.75, 0.75, 1.25))  # (fused into the udder)
     for b in S.get("balls", []):  # (an animal's own extra shapes: wool, cheeks)
         m.ball(tuple(v(*b[0])), b[1] * K, b[2] if len(b) > 2 else 2.0, b[3] if len(b) > 3 else (1, 1, 1))
     if callable(S.get("more")):
         S["more"](m, v, Z, HEAD)
+    tail_path = []
+    if S.get("tail") == "tuft":  # (the owner, 12 Dec: "why is the tail not joined to the body?": it grows from the rump,
+        # melted into it like a leg, thinning out, its tuft melted onto its end)
+        t0 = v(0, 0.3 * bl, Z + 0.1)
+        tail_path = [t0, t0 + v(0.01, 0.1, 0.03), t0 + v(0.025, 0.2, -0.02), t0 + v(0.035, 0.27, -0.13), t0 + v(0.04, 0.29, -0.22)]
+        radii = [0.05, 0.034, 0.028, 0.025, 0.024]
+        for i in range(len(tail_path) - 1):
+            m.limb(tuple(tail_path[i]), tuple(tail_path[i + 1]), (radii[i] + radii[i + 1]) * 0.5 * K, 2.0)
+        m.ball(tuple(tail_path[-1] + v(0, 0.005, -0.045)), 0.075 * K, 2.2, (0.85, 0.85, 1.4))
     body = m.mesh(smooth=6)
 
     c = C()
@@ -596,6 +605,9 @@ def chibi_quad(name, S):
 
     def colour_at(p, n):
         col = S["colour"](p, n, c)
+        if tail_path:  # (the dark tuft, its edge soft where the hair begins)
+            tuft = tail_path[-1] + v(0, 0.005, -0.04)
+            col = col.lerp(S.get("tuft_c", rgb(70, 52, 46)), 1.0 - _smooth(0.065 * K, 0.085 * K, (p - tuft).length))
         for ch in cheeks:
             col = col.lerp(S["blush"], (1.0 - _smooth(0.0, 0.07 * K, (p - ch).length)) * 0.75)
         return col
@@ -777,13 +789,8 @@ def chibi_quad(name, S):
     tk = S.get("tail", "short")
     tc = S.get("tail_c", S["fur"])
     root = surface(body, v(0, 0.1 * bl, Z + 0.06), (0, 1.0, 0.35), sink=0.02 * K)  # (on the rump itself)
-    if tk == "tuft":  # (the cow's: out from the rump, arcing and drooping, a big dark tuft at its end; seen from the front too)
-        end = root + v(0.04, 0.3, -0.2)
-        t = cone(tuple(root), tuple(end), 0.032 * K, 0.024 * K, segs=24, bend=(0.02 * K, 0.03 * K, 0.12 * K))
-        tt = uv_ball(tuple(end + v(0.004, 0.01, -0.035)), 0.058 * K, (0.85, 0.85, 1.35))
-        solid("TailTuft", tt, "Tail2", None)
-        paint(tt, lambda p, n: S.get("tuft_c", rgb(70, 52, 46)), height)
-        extras.append(tt)
+    if tk == "tuft":  # (melted into the body above: its bones follow its path)
+        t = None
     elif tk == "curl":  # (a shiba's: up and curled over the back)
         t = cone(tuple(root), tuple(root + v(0, -0.06, 0.22)), 0.06 * K, 0.03 * K, segs=28, bend=(0, 0.14 * K, 0.04 * K))
     elif tk == "bushy":  # (a fox's, a tanuki's: big, soft, low)
@@ -806,9 +813,10 @@ def chibi_quad(name, S):
         t = cone(tuple(root), tuple(root + v(0, 0.08, 0.06)), 0.014 * K, 0.012 * K, bend=(0.05 * K, 0.0, 0.04 * K))
     else:  # short: a little upturned tuft (a goat's, a deer's)
         t = cone(tuple(root), tuple(root + v(0, 0.05, 0.1)), 0.05 * K, 0.02 * K, segs=24)
-    solid("Tail", t, "Tail1", None)
-    paint(t, lambda p, n: S.get("tail_colour", lambda p_, n_, root_: tc)(p, n, root) if callable(S.get("tail_colour")) else tc, height)
-    extras.append(t)
+    if t is not None:
+        solid("Tail", t, "Tail1", None)
+        paint(t, lambda p, n: S.get("tail_colour", lambda p_, n_, root_: tc)(p, n, root) if callable(S.get("tail_colour")) else tc, height)
+        extras.append(t)
 
     legs = {"FL": ("ArmL", "ForeL", "HoofFL"), "FR": ("ArmR", "ForeR", "HoofFR"), "BL": ("ThighL", "ShinL", "HoofBL"), "BR": ("ThighR", "ShinR", "HoofBR")}
     bones = [("Hips", tuple(v(0, 0.22 * bl, Z + 0.02)), tuple(v(0, -0.02 * bl, Z + 0.02)), None),
@@ -816,7 +824,8 @@ def chibi_quad(name, S):
              ("Neck", tuple(v(0, -0.2 * bl, Z + 0.12)), tuple(HEAD + v(0, 0.06, -0.18 * hs)), "Chest"),
              ("Head", tuple(HEAD + v(0, 0.06, -0.18 * hs)), tuple(HEAD + v(0, -0.26 * hs, -0.12 * hs)), "Neck"),
              ("EarL", tuple(ear_bases[-1][0]), tuple(ear_bases[-1][1]), "Head"), ("EarR", tuple(ear_bases[1][0]), tuple(ear_bases[1][1]), "Head"),
-             ("Tail1", tuple(root), tuple(root + v(0, 0.12, -0.05)), "Hips"), ("Tail2", tuple(root + v(0, 0.12, -0.05)), tuple(root + v(0, 0.2, -0.25)), "Tail1")]
+             ("Tail1", tuple(tail_path[1] if tail_path else root), tuple(tail_path[2] if tail_path else root + v(0, 0.12, -0.05)), "Hips"),
+             ("Tail2", tuple(tail_path[2] if tail_path else root + v(0, 0.12, -0.05)), tuple(tail_path[-1] + v(0, 0.0, -0.08) if tail_path else root + v(0, 0.2, -0.25)), "Tail1")]
     for sx, sd in ((-1, "L"), (1, "R")):
         x = sx * LX
         fx = x * (0.8 if sit else 1.0)
