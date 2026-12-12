@@ -5290,3 +5290,11 @@ by the river next to the town hall), a left click does nothing; put back on its 
 - Test: build probe 79 checks, 0 fails: a vegetable stall at level 2 moved shows store_vegetable_lv2; a spot with
   no path yet takes the click (the stall stands there); set down again on its own spot it is shown, still level 2.
   Tests 371 pass (+ the known placeholder budget); smoke play no errors.
+
+## D382 — No lantern strings over the market's streets (12 Dec 2026)
+The owner: "Remove all the lantern light strings in the market; keep only the lantern string with stands." D106's
+LanternStrings (cords hung over the streets between no posts while the market is open, up to 72 lanterns) is gone
+(src/world/lantern_strings.gd deleted, GamePlay no longer builds it). Kept: the placeable lantern string between its
+two wooden posts (`decor_lantern_string_a`, seeded on the plaza and in the shop), the gate's and the lake's lantern
+posts, and the short strings under some stalls' own eaves (part of those buildings' models). Shot b5_market_sell
+(same view as before: the cords between the buildings are gone). Tests 371 pass (+ the known placeholder budget).

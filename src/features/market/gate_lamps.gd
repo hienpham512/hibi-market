@@ -3,7 +3,7 @@ extends Node3D
 ## Polish-03 #26 (the owner: "remove the light string that runs from outside the gate across the bridge; put lanterns
 ## along that way instead"): lantern posts along the way in, from where the customers arrive outside the town to the
 ## gate, a post every SPACING metres on alternate sides, none on the bridge (it has its own lamps). Lit like the
-## lake's lamps (glowing parts, RichLight's pools). Built once. LanternStrings keeps its strings off this way.
+## lake's lamps (glowing parts, RichLight's pools). Built once. (D106's street strings are gone: 12 Dec.)
 
 const MODEL: String = "res://assets/models/world/town_lantern_post.glb"
 const SPACING: float = 4.5
