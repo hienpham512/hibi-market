@@ -4939,3 +4939,60 @@ card per plot).
 - docs/endgame.md: the problem (automation leaves little to decide), six options with what the player does, fit, size
   and what they build on, a recommendation (collection completion, then festivals, then mountain floors and rare
   spirits; the island as an expansion; sea routes any time), the rules every option keeps, and four questions.
+
+## D361 — Polish-04 begins; one input gate for pop-ups (#1) (12 Dec 2026)
+
+- **The owner:** "While the mouse is over a modal, only the modal gets hover, click and scroll. Nothing under it may
+  react: no world hover highlight, no camera scroll, no tooltips from the map. Fix it once in a shared input gate."
+- `docs/requests/polish-04.md` (40 items) is built in its priority order (A → J); where it differs from polish-01–03,
+  it wins.
+- Root cause of the hover blinking: the world's hover asked only `gui_get_hovered_control()`, which misses a pop-up's
+  labels, pictures and gaps (they ignore the mouse), so the world glow and its tooltip flickered as the mouse crossed
+  a card. `ModalGate.pointer_over_ui()` is now the one test: a hovered control, or the mouse inside any visible
+  pop-up's rectangle (`ModalGate.over_modal`). The world's hover glow, its tooltip and the farm's hand use it; the
+  camera already ignores wheel, drag and keys while a pop-up is open (polish-01 #34).
+- Test: `test_modal_gate.gd` (a card whose words ignore the mouse still holds it; beside it the world gets it).
+
+## D362 — Polish-04 #2, #3, #4: no grid in the market's build mode; Make shows at once; plates wrap (12 Dec 2026)
+
+- **#2:** the market builder's cell overlay was on by default and drawn again after every change, so the grid came
+  back after the first placement. It is off and gone from the More menu; only the soft footprint under the held
+  piece shows (polish-03 #9).
+- **#3 (the owner: "after Make, the item must appear on the slot at once; pending, confirmed, rolled back if
+  refused"):** the job goes on its place at once, dimmed with "…", and the window is drawn again that frame; the
+  request goes; accepted, the place shows its timer and the pop sound plays (rule 7); refused, the pending job comes
+  off and the reason is toasted. The lag was the window's half-second refresh.
+- **#4 (the owner: "the card must fit any text in all 10 languages; autowrap with a max width; resized from the real
+  text size after the font loads"):** name plates wrap (word-smart) at 420 px into at most two lines, measured with a
+  TextParagraph using the label's font and fallbacks; only beyond two lines does the size step down, then an
+  ellipsis. The plate is sized again a frame later from the same words (fonts loaded). The plate sheet
+  (`tools/smoke/plate_sheet.gd`) shows every tier with each language's longest name inside its plate.
+
+## D363 — Polish-04 #5, #6: fixed button cells; no size change on hover (12 Dec 2026)
+
+- **#5 (the owner: "Hide the interface wraps and pushes its icon up; every grid button gets a fixed-size cell, the
+  icon at a fixed position, a label area two lines high aligned to the top; long labels wrap or shrink"):**
+  `Icons.captioned` (every round button with a name under it: burger, dock, build bar, photo mode, front view, the
+  action bubble) is a top-aligned cell: the button first, then a label two lines high (`Icons.fit_caption`: the font
+  steps down to 9 until the words fit two lines, then an ellipsis). Catalogue cards keep the picture at the top, a
+  two-line name area and a one-line price; the action panel's and the level card's grids use the same caption.
+- **#6 (the owner: "buttons have a fixed size and never scale; use a colour or glow change for hover"):**
+  `UiMotion.attach_button` no longer scales: hover brightens the button (a warm tint), a press dims it.
+  Test: `test_buttons_never_change_size_on_hover`.
+
+## D364 — Polish-04 #33–38: the Map button, the dock, the level card, decorations, the chapter hint (12 Dec 2026)
+
+- **#33:** the Farm / Market / Forest plaques are gone; one round Map button bottom left (a clearer icon: a folded
+  map with a pin), with the farm's waiting count on it. The World Map's Travel moves between places.
+- **#34:** the burger menu (4 columns) also holds Storehouse and Collection book.
+- **#35:** no "+" button: Orders, Quests (today's tasks), Shop, Build stand in one column bottom right, always shown,
+  each the same 50 px button in a 66 px cell; their badges are on them.
+- **#36:** the level-up card has a Got it button (its ✕ and a click beside it still close it; a click on the card no
+  longer does). When the level lets you hire staff, it lists them with their portrait and what they do (a seller, a
+  farm helper and their best job, a tsukumogami and its one job).
+- **#37:** clicking a decoration in the world opens nothing (its name still shows on hover); details stay in the store
+  and the inventory. Replaces polish-01 #5 for decorations.
+- **#38:** a "?" on the chapter card: the first open goal's next step as a toast and a pointer: the Map button when
+  the goal is done in another place, a dock button (Build, Orders), or a gold arrow bobbing over the building or
+  field (the farm store when there are no seeds, the workshop that makes it, a stall) with its hover glow, for 6 s.
+  The goal guide's "Go to the farm (top left)" now says "Open the map (bottom left) and travel to the farm".
