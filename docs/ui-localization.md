@@ -142,3 +142,12 @@ covering the left. Catalogue cards are bigger (88 px pictures, four to a row) wi
 - The land office's map is a painted map in a lacquered frame: names on cream slips, wooden price tags, vermilion
   seals, a legend under it (LandMap).
 - The World Map: place names on cream slips, "You are here" in vermilion, a card with Travel; Esc or M closes it.
+
+## Polish-04 UI rules (D361–D364)
+- One input gate: while the mouse is anywhere over a pop-up (its labels and gaps too), the world gets no hover, click,
+  wheel or tooltip (`ModalGate.pointer_over_ui`).
+- Buttons never change size: hover brightens, a press dims. Captioned buttons are fixed cells: the button at the top,
+  a label area two lines high under it (the words shrink, then an ellipsis); catalogue cards the same.
+- Name plates over people wrap into two lines at most before they shrink; the plate is sized from the real text.
+- Rush is one fixed button everywhere (filled lightning, price, currency picture).
+

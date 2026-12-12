@@ -197,3 +197,18 @@ paper fibre, metal; item_icons_real.py), at real size, ≤ 3.3 MB each (2–4 cm
 Moving parts are separate nodes named `Anim*` with their pivots set (AnimSwing from the top, AnimWave from the shoulder,
 AnimSpin round the bowl's axis, AnimTail from the body, AnimFlicker in place); the game moves them. No model refers
 to an outside texture. Pictures: `furniture_<id>` by tools/capture_icons.sh.
+
+## Polish-04 art (D373–D375)
+- **Animals and bugs** (tools/blender/animals_real.py) are built like the crops and trees: real parts at real size,
+  painted surfaces (speckled fur, chitin), each with its head, legs, tail and wings as separate `Anim*` parts turning
+  round their joints, moved by AnimalMotion (walk, look about, eat, sleep; bugs flutter and hop). Nothing moves off
+  screen or past 42 m.
+- **The tea roaster** (tools/blender/factory_real.py): a timber shed with plank walls each its own shade, a grey tile
+  roof laid in runs, the roasting table, iron pan and baskets of single tea leaves: the model for redrawing the other
+  factories.
+- **Factory and animal pictures** come from their own models (`fac_<id>`, `animal_<id>`), like the goods'.
+- **The luxury ship** (item_icons_real.py `ship_gozabune`): black lacquer, vermilion and gold, a two-storey pavilion.
+- **Maps**: the World Map is a 3D miniature (MapDiorama) with its own light, water and life; the land office shows the
+  real market live from above.
+- **Fonts** (D372): M PLUS Rounded 1c for body and titles (soft round gothic), Noto Sans SC and Gowun Dodum as the
+  Chinese and Korean bases; Yuji Syuku (brush) stays for signs.

@@ -230,9 +230,10 @@ func _draw_plot(id: String) -> void:
 	var thin: bool = r.size.y < 52.0  # (a thin plot: its marker goes beside its name, inside it)
 	var room_w: float = r.size.x - (86.0 if thin else 8.0)
 	var fs: int = 13
-	while fs > 8 and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room_w - 22:
+	while fs > 10 and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room_w - 22:
 		fs -= 1
-	var slip_w: float = minf(room_w, font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 30)
+	# (polish-04: a long name on a narrow plot is never cut: its slip reaches past the plot's edge, over the map)
+	var slip_w: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 30
 	var slip := Rect2(r.position + Vector2(4, 4), Vector2(slip_w, fs + 9))
 	draw_rect(Rect2(slip.position + Vector2(2, 2), slip.size), Color(0, 0, 0, 0.28), true)
 	draw_rect(slip, SLIP, true)

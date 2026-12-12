@@ -94,6 +94,7 @@ func _ready() -> void:
 	add_child(x)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	_world_drawn(false)
 
 
 func _layout() -> void:
@@ -118,8 +119,29 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func close() -> void:
+	_world_drawn(true)
 	closed.emit()
 	queue_free()
+
+
+## Polish-04 #32 (keep the cost low): while the map is open the place behind it (under the dark shade) is not drawn.
+var _hid_world: bool = false
+
+
+func _world_drawn(on: bool) -> void:
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	if not on and not vp.disable_3d:
+		vp.disable_3d = true
+		_hid_world = true
+	elif on and _hid_world:
+		vp.disable_3d = false
+		_hid_world = false
+
+
+func _exit_tree() -> void:
+	_world_drawn(true)
 
 
 static func is_open_place(id: StringName, level: int) -> bool:

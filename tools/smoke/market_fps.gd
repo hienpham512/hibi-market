@@ -6,7 +6,10 @@ extends SceneTree
 
 const STAGE_SECONDS: float = 12.0
 const STAGES: Array = [["close, noon", 0.15, 12.0, 18.0], ["far, noon", 1.0, 12.0, 60.0], ["far, night", 1.0, 21.0, 60.0],
-	["close, night", 0.15, 21.0, 18.0]]
+	["close, night", 0.15, 21.0, 18.0],
+	# polish-04: the harbour with the luxury ship, the farm's pens (live animals), the World Map open
+	["harbour, noon", 0.7, 12.0, 6.0, &"market", Vector3(76, 0, 42)], ["farm pens", 0.2, 12.0, 4.0, &"farm", Vector3(22, 0, -6)],
+	["world map", 0.6, 12.0, 0.0, &"map", Vector3.ZERO]]
 
 var frame: int = 0
 var t: float = 0.0
@@ -33,15 +36,18 @@ func _process(delta: float) -> bool:
 		pl.switch_to(&"market")
 	if frame < 300:
 		return false
-	var m = pl.places[&"market"]
 	if stage < 0:
 		stage = 0
-		t0 = m.camera.target_position
-		_start(m)
-	t += delta
+		t0 = pl.places[&"market"].camera.target_position
+		_start(pl)
 	var spec: Array = STAGES[stage]
+	var where: StringName = spec[4] if spec.size() > 4 else &"market"
+	var m = pl.places.get(&"farm" if where == &"farm" else &"market")
+	t += delta
 	var a: float = t * 0.5
-	m.camera.target_position = t0 + Vector3(cos(a), 0, sin(a)) * float(spec[3])
+	var centre: Vector3 = spec[5] if spec.size() > 5 else t0
+	if where != &"map":
+		m.camera.target_position = centre + Vector3(cos(a), 0, sin(a)) * float(spec[3])
 	if t > 2.0:  # (the first two seconds settle the zoom and the light)
 		deltas.append(delta * 1000.0)
 	if t >= STAGE_SECONDS:
@@ -50,14 +56,28 @@ func _process(delta: float) -> bool:
 		if stage >= STAGES.size():
 			print("FPS done")
 			return true
-		_start(m)
+		_start(pl)
 	return false
 
 
-func _start(m) -> void:
+func _start(pl) -> void:
 	t = 0.0
 	deltas = []
 	var spec: Array = STAGES[stage]
+	var where: StringName = spec[4] if spec.size() > 4 else &"market"
+	if where == &"farm":
+		for id in ["chicken_coop", "cow_barn", "duck_house", "goat_shed", "sheep_fold", "rabbit_hutch"]:
+			pl.game.farm_built[id] = true
+		pl.switch_to(&"farm")
+		var fb = pl.places[&"farm"]
+		if "life" in fb and fb.life != null:
+			fb.life.refresh_animals()
+	elif where == &"map":
+		pl.switch_to(&"market")
+		if pl.has_method("open_world_map"):
+			pl.open_world_map()
+		return
+	var m = pl.places[&"farm" if where == &"farm" else &"market"]
 	m.camera.target_zoom = float(spec[1])
 	m.set_hour(float(spec[2]))
 

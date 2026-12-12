@@ -8763,6 +8763,7 @@ func _show_luxury_ship(market: MarketBase) -> void:
 		for mi: Node in _luxury.find_children("*", "GeometryInstance3D", true, false):
 			(mi as GeometryInstance3D).visibility_range_end = 260.0
 			(mi as GeometryInstance3D).lod_bias = 0.6  # (its far LODs a little sooner: it is big on screen)
+			(mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # (on the water: no shadow to see)
 		_luxury.rotation.y = 0.75  # (broadside to the town: its bow along the shore, a little turned)
 		_luxury.position = Vector3(LUXURY_AT.x, LookDev.WATER_LEVEL + 0.2, LUXURY_AT.y)
 

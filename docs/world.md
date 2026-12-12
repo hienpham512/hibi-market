@@ -408,3 +408,18 @@ Exact unlock levels live in `economy.md`/data and will be tuned.
   (opens at Town level 4) and the Island (later). Choose a place, then Travel.
 - **The Mountain** rises behind the woods, floor by floor (docs/mountain.md); its first floor, the Foothills, is open:
   rocks, ore veins, herbs, berries and chestnuts, and shy serows calmed with goat feed.
+
+## Polish-04 (D361–D375)
+- **The market is about twice its original land** (D370): the old town and five plots in the lake's valley (west
+  fields, west wood, south-west shore; east terraces, east meadows). The northern ridge is mountains again. Land is
+  only bought (no renting); clicking land not bought yet opens a small card with Open land office.
+- **The temple** stands on the north bridge's middle line; no willows by the guard post.
+- **A luxury ship** (a lord's gozabune, ~40 m) is always at anchor off the port, a landmark apart from the trade ships.
+- **The guard post** is a Lost & Found desk (each thing found with its own Return).
+- **The woods**: a forest store by the way in sells the clearing and gathering tools; every tree, stone and plant
+  there can be cleared with its tool. Wild animals by rarity: squirrel, hare, tanuki, red fox, sika deer; on the
+  mountain: wild piglet, snow monkey, serow, snowshoe hare. They wander, graze and sleep round their spots; insects
+  sit on the old trees.
+- **The farm**: plots start as bare soil (till first); 15 open, 50 to a group. Every pen has live animals and its own
+  fence.
+- **The World Map** is a living 3D miniature of the land; the place switch is gone (the Map button, bottom left).

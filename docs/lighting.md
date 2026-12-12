@@ -70,3 +70,8 @@ Seasonal grading is layered on top of the time-of-day grading.
 - Max ~8 real dynamic lights visible at once; fake the rest.
 - Shadows only from the sun/moon.
 - Use one WorldEnvironment; change its values, don't swap scenes.
+
+## Polish-04 notes (D375)
+- The World Map's miniature has its own small world and light (one warm sun with shadows, a soft ambient, no fog):
+  it never changes the game's own lighting. While it is open the place behind it is not drawn at all.
+- The luxury ship casts no shadow (on the water it would not show) and is not drawn past 260 m.

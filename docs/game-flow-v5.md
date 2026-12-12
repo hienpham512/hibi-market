@@ -143,3 +143,20 @@ Menu → Books has a section for each kind of thing to collect: Harvest Book, Tr
 pens bought, wild animals caught in the forest), Forest finds, Sea and river fish, Recipe Book, Crafted items (the
 craft table), Imported goods (bought from the trader ship), Decorations (market pieces and farmhouse furniture
 placed), Rare customers (met). A page is found once it has happened; half a section and the whole pay as before.
+
+## Polish-04 changes (D361–D375)
+- **Chapter 1:** Till a plot with the hoe → Plant 2 crops → Plant rice in a paddy → Harvest 2 fields → Make mochi.
+  The chapter card's "?" gives the next step and points at the building, field or button it is done at.
+- **Levelling:** 500 × n^1.6 XP a level (about 20–30 minutes for level 2); a harvest gives its crop's XP once.
+- **Build mode (farm and market only):** Place… opens on what you own (a small Shop button in its title); pick one and
+  place at once (right click or Esc lets go); each thing placed this session has a small ✕; clicking a placed thing
+  shows a green footprint and small buttons over it (✕, Move, Sell, Put back); beside Place… the thing in hand and
+  Buy one more; Save keeps it all and stays, Done and Discard ask. Planted trees can be moved; Tama's Trees →
+  Plant trees is a build mode for trees only.
+- **The farmhouse:** the room first (Build, Lights, turn, Leave); Build is its own build mode with a Rooms panel
+  (floor and wall designs, Make it bigger).
+- **HUD:** Orders, Quests, Shop, Build stacked bottom right; the burger also holds the Storehouse and the Collection
+  book; the Map button bottom left; a "!" on the Town level card while skill points wait.
+- **Skills:** a tree like Diablo 4's: 54 nodes in six branches, ranks, links, points in a branch to go deeper.
+- **Rush:** every timer (each making place, fields, pens) with one fixed Rush button.
+- **Make:** the job shows on its place at once (pending), then its timer once accepted.
