@@ -3506,6 +3506,46 @@ func _upgrade(p: PlaceBase, slot: BuildingSlot) -> void:
 
 ## A customer finished buying at a building (MarketVisitors): one of the three stores sells from its shelf; any other
 ## business earns a little.
+## D405 (the owner 12 Dec: "when I am on the farm I don't see the coins change until I go back to the market, so I
+## don't know if it is running; the coins should update wherever the player is"): while the market is not on screen
+## its customers are not drawn, so a customer is counted here instead, about as often as the town's crowd comes: a
+## stocked counter store chosen, one to three goods the prices suit taken from its shelf, each through the same "sell"
+## request as a customer seen buying (the rules pay; the HUD's coins move at once).
+const AWAY_SALE_EVERY: Vector2 = Vector2(4.0, 8.0)
+var _away_sale_in: float = 6.0
+
+
+func _sell_while_away() -> void:
+	if game.tutorial_active or game.market_always_open:
+		return
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.layout == null:
+		return
+	var stores: Array[String] = []
+	for store: Variant in game.stock.keys():
+		var slot: BuildingSlot = market.layout.building(StringName(store))
+		if slot != null and slot.in_menu and not (game.stock[store] as Dictionary).is_empty():
+			stores.append(String(store))
+	if stores.is_empty():
+		return
+	var store: String = stores[randi() % stores.size()]
+	var shelf: Dictionary = game.stock[store]
+	var picks: Array = shelf.keys().filter(func(k: Variant) -> bool:
+		return randf() <= MarketRules.PRICE_BUY_CHANCE[MarketRules.price_setting(game, String(k)) + 1])
+	if picks.is_empty():
+		game.tally("too_dear")
+		return
+	picks.shuffle()
+	var here: PlaceBase = place()
+	var night: bool = here.is_night() if here != null and here.lighting != null else false
+	var take: int = 1 + (1 if randf() < 0.45 else 0) + (1 if randf() < 0.2 else 0)
+	for k: Variant in picks.slice(0, take):
+		var one: BackendResult = await Backend.submit(BackendRequest.new(&"sell", {"store": store, "item": String(k), "night": night,
+			"spend": 1.0, "who": "", "tier": 0}))
+		if one.accepted:
+			game.tally_in("sold_at", store)
+
+
 func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile, c: MarketCharacter) -> void:
 	var night: bool = p.is_night()
 	var spend: float = profile.tier.spend_multiplier if profile != null and profile.tier != null else 1.0
@@ -3974,6 +4014,11 @@ func _process(delta: float) -> void:
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
+	if places.current != &"market":  # (D405: the market sells on while the player is elsewhere; the coins move)
+		_away_sale_in -= delta
+		if _away_sale_in <= 0.0:
+			_away_sale_in = randf_range(AWAY_SALE_EVERY.x, AWAY_SALE_EVERY.y)
+			_sell_while_away()
 	_helper_tick -= delta
 	if _helper_tick <= 0.0:
 		_helper_tick = STAFF_ROUND / HELPER_PACE

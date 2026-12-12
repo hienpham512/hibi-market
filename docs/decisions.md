@@ -5627,3 +5627,12 @@ Tests: test_hover_shape.gd; 386 pass (+ the known placeholder budget); build pro
   experience (_credit). One switch for every rule that gives XP.
 Tests: test_npc_pace_helpers.gd (×5, a helper's harvest gives no XP, the player's own does). 387 pass (+ the known
 placeholder budget).
+
+## D405 — The market sells while the player is elsewhere; the coins move live (12 Dec 2026)
+The owner: "when I am on the farm I don't see the coins change until I go back to the market, so I don't know if the
+market is running; the coins should update wherever the player is". The market's customers are only drawn (and only
+bought) while the market is on screen. Now, while the player is in any other place, GamePlay counts a customer every
+4-8 s (AWAY_SALE_EVERY): a stocked counter store, one to three goods the prices suit, each through the same "sell"
+request a seen customer makes; the rules pay and the HUD's coins move at once. Food stalls' meals are not counted
+away (they need a seat). Probe tools/smoke/away_sales_probe.gd on a copy of the owner's save: 60 s on the farm, 15
+goods sold, coins 528 -> 1,004 (with the helpers' work). Tests 387 pass (+ the known placeholder budget).
