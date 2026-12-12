@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"h09_chochin"
+display_name = "Chōchin"
+role = 2
+fixed_job = "take_orders"
+favourite = "take_orders"
+hire_cost = 180
+wage = 12
+unlock_level = 5
+description = "Floats to the night's spirits and takes their orders for you."

@@ -129,6 +129,7 @@ func register(backend: LocalBackend) -> void:
 	StallKitchen.retire_workshops(game)  # (D253)
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
+	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
 	retire_plots(game)  # (polish-04 #25, #28)
@@ -2211,6 +2212,14 @@ func _take_order(r: BackendRequest) -> BackendResult:
 	var who := String(r.payload.get("who", ""))
 	if not game.offers.has(who):
 		return _no(&"bad_request")
+	var taker := String(r.payload.get("taker", ""))
+	if not taker.is_empty():  # (D421: an order taker takes it for the player: within their settings, into the player's slots)
+		if not game.staff.has(taker) or String(game.staff[taker].job) != "take_orders":
+			return _no(&"bad_request")
+		if not taker_accepts(game, taker, who, game.offers[who]):
+			return _no(&"not_wanted")
+		if player_orders() >= game.order_slots:
+			return _no(&"no_order_slot")
 	var by := String(r.payload.get("by", ""))
 	if not by.is_empty():  # (a seller takes it: Common and Uncommon only, one order each)
 		if not game.staff.has(by) or not String(game.staff[by].job).begins_with("store:"):
@@ -2230,6 +2239,8 @@ func _take_order(r: BackendRequest) -> BackendResult:
 	order["ends"] = game.now() + seconds
 	if not by.is_empty():
 		order["staff"] = by
+	if not taker.is_empty():
+		order["taken_by"] = taker
 	game.taken.append(order)
 	game.offers.erase(who)
 	var out := _ok()
@@ -2273,6 +2284,54 @@ func _cancel_order(r: BackendRequest) -> BackendResult:
 	var out := _ok()
 	out.data = {"pay": c.pay, "price": int(c.price)}
 	return out
+
+
+# --- D421 (the owner 12 Dec: "in the market a helper can be hired to take the customers' orders; the player sets how
+# many goods an order may have, which goods come first and which should not be in the orders taken; several can be
+# hired (each goes to the customers to ask); humans for the day's customers, the tsukumogami for the night's") ---------
+
+const TAKER_MAX: int = 10  # (goods in an order, by default)
+
+
+## An order taker's settings: {max: goods in an order at most, prefer: [ids], exclude: [ids]}.
+static func taker_settings(game: GameState, who: String) -> Dictionary:
+	var s: Dictionary = (game.staff.get(who, {}) as Dictionary).get("taking", {})
+	return {"max": int(s.get("max", TAKER_MAX)), "prefer": Array(s.get("prefer", [])), "exclude": Array(s.get("exclude", []))}
+
+
+## Whether this taker would take this offer: its customer's time (a human by day, a tsukumogami by night), no
+## excluded good, at most `max` goods.
+static func taker_accepts(game: GameState, who: String, customer: String, offer: Dictionary) -> bool:
+	var d: StaffData = game.staff_type(who)
+	var prof := load("res://data/customers/%s.tres" % customer) as CustomerProfile \
+		if ResourceLoader.exists("res://data/customers/%s.tres" % customer) else null
+	var night: bool = prof != null and prof.night
+	if d == null or night != (d.role == StaffData.Role.TSUKUMOGAMI):
+		return false
+	var s: Dictionary = taker_settings(game, who)
+	var n: int = 0
+	for id: Variant in offer.get("items", {}):
+		if (s.exclude as Array).has(String(id)):
+			return false
+		n += int(offer.items[id])
+	return n <= int(s.max)
+
+
+## set_taking {who, max, prefer, exclude}: an order taker's settings.
+func _set_taking(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.staff.has(who) or String(game.staff[who].job) != "take_orders":
+		return _no(&"bad_request")
+	var prefer: Array = []
+	var exclude: Array = []
+	for id: Variant in r.payload.get("prefer", []):
+		if game.items.has(StringName(String(id))):
+			prefer.append(String(id))
+	for id: Variant in r.payload.get("exclude", []):
+		if game.items.has(StringName(String(id))) and not prefer.has(String(id)):
+			exclude.append(String(id))
+	game.staff[who]["taking"] = {"max": clampi(int(r.payload.get("max", TAKER_MAX)), 1, 60), "prefer": prefer, "exclude": exclude}
+	return _ok()
 
 
 func _decline_order(r: BackendRequest) -> BackendResult:
@@ -2926,7 +2985,9 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 	var d: StaffData = game.staff_type(String(who))
 	if d == null or not game.staff.has(who) or not d.fixed_job.is_empty():
 		return _no(&"bad_request")
-	if d.role == StaffData.Role.SELLER:
+	if d.role == StaffData.Role.SELLER and job == "take_orders":
+		pass  # (D421: a seller taking the customers' orders round the market)
+	elif d.role == StaffData.Role.SELLER:
 		var store := job.trim_prefix("store:")
 		var t: TownBuildingData = game.lot_type(StringName(store))
 		if not job.begins_with("store:") or t == null or t.kind != TownBuildingData.Kind.SHOP:

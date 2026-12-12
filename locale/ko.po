@@ -195,6 +195,9 @@ msgstr "%s 보상!"
 msgid "%s sell for more today."
 msgstr "오늘은 %s이(가) 더 비싸게 팔려요."
 
+msgid "%s took an order from %s."
+msgstr "%s 님이 %s 님의 주문을 받았습니다."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "랭크마다 동물이 5% 더 빨리 준비돼요."
 
 msgid "Animals ready sooner"
 msgstr "동물 준비 시간 단축"
+
+msgid "Any"
+msgstr "아무거나"
 
 msgid "Any day, afternoons"
 msgstr "어느 날이든, 오후"
@@ -1106,6 +1112,9 @@ msgstr "국화 꽃밭"
 
 msgid "Chrysanthemums"
 msgstr "국화"
+
+msgid "Chōchin"
+msgstr "초친"
 
 msgid "Citizens"
 msgstr "주민"
@@ -1917,6 +1926,9 @@ msgstr "반딧불이"
 msgid "Firefly cage"
 msgstr "반딧불이 바구니"
 
+msgid "First"
+msgstr "우선"
+
 msgid "First fruit, then again every"
 msgstr "첫 열매, 그 뒤로 매번"
 
@@ -1973,6 +1985,9 @@ msgstr "분실물 다섯 개 반환"
 
 msgid "Flagstones"
 msgstr "포석"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "밤의 요괴들에게 날아가 대신 주문을 받습니다."
 
 msgid "Floor cushions"
 msgstr "방석"
@@ -2198,6 +2213,9 @@ msgstr "물건은 창고에서 나와요: 밭에서 키우고 만들어요."
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "다른 나라의 물건을 고코로즈케로."
+
+msgid "Goods in an order, at most: %d"
+msgstr "주문당 최대 물품 수: %d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "랭크마다 물건이 2% 더 비싸게 팔려요."
@@ -3393,6 +3411,9 @@ msgstr "이웃들이 물건을 부탁하고, 상선이 주문을 가져와요.\n
 msgid "Neighbours' requests"
 msgstr "이웃의 부탁"
 
+msgid "Never"
+msgstr "받지 않음"
+
 msgid "New Customer Book pages: %d"
 msgstr "손님 도감 새 페이지: %d"
 
@@ -3830,6 +3851,9 @@ msgstr "주문 담당"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%s의 주문을 받았어요. 링이 끝나기 전에 배달해요."
+
+msgid "Order taker"
+msgstr "주문 접수 담당"
 
 msgid "Orders"
 msgstr "주문"
@@ -5057,6 +5081,9 @@ msgstr "아래 바의 '주문'을 탭해서 상선 주문을 봐요."
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "'상점'을 탭해서 타마의 농장 가게에서 씨앗을 사요: 씨앗이 손에 들려요."
+
+msgid "Tap a good: any → first → never."
+msgstr "물품을 누르세요: 아무거나 → 우선 → 받지 않음"
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "다 자란 밭을 탭해 낫을 들고, 다 자란 밭 위로 움직여요."

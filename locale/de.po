@@ -195,6 +195,9 @@ msgstr "Belohnung: %s!"
 msgid "%s sell for more today."
 msgstr "%s bringen heute mehr ein."
 
+msgid "%s took an order from %s."
+msgstr "%s hat einen Auftrag von %s angenommen."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "Tiere sind je Rang 5 % früher bereit."
 
 msgid "Animals ready sooner"
 msgstr "Tiere früher bereit"
+
+msgid "Any"
+msgstr "Alle"
 
 msgid "Any day, afternoons"
 msgstr "An jedem Tag, nachmittags"
@@ -1106,6 +1112,9 @@ msgstr "Chrysanthemenbeet"
 
 msgid "Chrysanthemums"
 msgstr "Chrysanthemen"
+
+msgid "Chōchin"
+msgstr "Chōchin"
 
 msgid "Citizens"
 msgstr "Bewohner"
@@ -1917,6 +1926,9 @@ msgstr "Glühwürmchen"
 msgid "Firefly cage"
 msgstr "Glühwürmchenkäfig"
 
+msgid "First"
+msgstr "Zuerst"
+
 msgid "First fruit, then again every"
 msgstr "Erste Früchte, dann alle"
 
@@ -1973,6 +1985,9 @@ msgstr "Fünf Fundsachen zurückgegeben"
 
 msgid "Flagstones"
 msgstr "Steinplatten"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "Schwebt zu den Geistern der Nacht und nimmt ihre Aufträge für dich an."
 
 msgid "Floor cushions"
 msgstr "Sitzkissen"
@@ -2198,6 +2213,9 @@ msgstr "Waren kommen aus deinem Lager: baue sie auf dem Hof an und stelle sie he
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Waren aus fernen Ländern, für Kokorozuke."
+
+msgid "Goods in an order, at most: %d"
+msgstr "Waren pro Auftrag, höchstens: %d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "Waren verkaufen sich je Rang 2 % teurer."
@@ -3393,6 +3411,9 @@ msgstr "Nachbarn wünschen sich Waren, und das Händlerboot bringt Bestellungen.
 msgid "Neighbours' requests"
 msgstr "Bitten der Nachbarn"
 
+msgid "Never"
+msgstr "Nie"
+
 msgid "New Customer Book pages: %d"
 msgstr "Neue Seiten im Kundenbuch: %d"
 
@@ -3830,6 +3851,9 @@ msgstr "Auftragshelfer"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Bestellung von %s angenommen. Liefere sie, bevor der Ring abläuft."
+
+msgid "Order taker"
+msgstr "Bestellungsannehmer"
 
 msgid "Orders"
 msgstr "Aufträge"
@@ -5057,6 +5081,9 @@ msgstr "Tippe unten auf Aufträge, um die des Handelsboots zu sehen."
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Tippe auf Laden und kaufe Samen in Tamas Hofladen: Sie landen in deiner Hand."
+
+msgid "Tap a good: any → first → never."
+msgstr "Tippe eine Ware an: alle → zuerst → nie."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Tippe auf ein reifes Feld, nimm die Sichel und fahre über die reifen Felder."

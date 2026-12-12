@@ -195,6 +195,9 @@ msgstr "Награда: %s!"
 msgid "%s sell for more today."
 msgstr "%s сегодня продаются дороже."
 
+msgid "%s took an order from %s."
+msgstr "%s принял заказ от %s."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "Животные готовы на 5% раньше за ранг."
 
 msgid "Animals ready sooner"
 msgstr "Животные быстрее"
+
+msgid "Any"
+msgstr "Любой"
 
 msgid "Any day, afternoons"
 msgstr "В любой день, днём"
@@ -1106,6 +1112,9 @@ msgstr "Клумба хризантем"
 
 msgid "Chrysanthemums"
 msgstr "Хризантемы"
+
+msgid "Chōchin"
+msgstr "Тётин"
 
 msgid "Citizens"
 msgstr "Жители"
@@ -1917,6 +1926,9 @@ msgstr "Светлячок"
 msgid "Firefly cage"
 msgstr "Клетка со светлячками"
 
+msgid "First"
+msgstr "Сначала"
+
 msgid "First fruit, then again every"
 msgstr "Первые плоды, затем каждые"
 
@@ -1973,6 +1985,9 @@ msgstr "Возвращено пять потерянных вещей"
 
 msgid "Flagstones"
 msgstr "Каменные плиты"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "Подлетает к ночным духам и принимает их заказы за вас."
 
 msgid "Floor cushions"
 msgstr "Подушки для сидения"
@@ -2198,6 +2213,9 @@ msgstr "Товары берутся со склада: выращивайте и
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Товары из дальних земель — за кокородзукэ."
+
+msgid "Goods in an order, at most: %d"
+msgstr "Товаров в заказе, не больше: %d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "Товары продаются на 2% дороже за ранг."
@@ -3393,6 +3411,9 @@ msgstr "Соседи просят товары, а торговая лодка �
 msgid "Neighbours' requests"
 msgstr "Просьбы соседей"
 
+msgid "Never"
+msgstr "Никогда"
+
 msgid "New Customer Book pages: %d"
 msgstr "Новые страницы книги гостей: %d"
 
@@ -3830,6 +3851,9 @@ msgstr "Заказчик-помощник"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Заказ принят: %s. Выполните, пока не кончилось кольцо."
+
+msgid "Order taker"
+msgstr "Приёмщик заказов"
 
 msgid "Orders"
 msgstr "Заказы"
@@ -5057,6 +5081,9 @@ msgstr "Нажмите «Заказы» на панели, чтобы увиде
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Нажмите «Лавка» и купите семена у Тамы: они окажутся в руке."
+
+msgid "Tap a good: any → first → never."
+msgstr "Нажмите на товар: любой → сначала → никогда."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Нажмите на созревшую грядку, возьмите серп и ведите над созревшими."

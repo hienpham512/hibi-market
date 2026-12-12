@@ -195,6 +195,9 @@ msgstr "Phần thưởng %s!"
 msgid "%s sell for more today."
 msgstr "Hôm nay %s bán được giá hơn."
 
+msgid "%s took an order from %s."
+msgstr "%s đã nhận đơn của %s."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "Mỗi bậc vật nuôi sẵn sàng sớm hơn 5%."
 
 msgid "Animals ready sooner"
 msgstr "Vật nuôi sẵn sàng sớm hơn"
+
+msgid "Any"
+msgstr "Bất kỳ"
 
 msgid "Any day, afternoons"
 msgstr "Bất kỳ ngày nào, buổi chiều"
@@ -1106,6 +1112,9 @@ msgstr "Luống hoa cúc"
 
 msgid "Chrysanthemums"
 msgstr "Hoa cúc"
+
+msgid "Chōchin"
+msgstr "Chōchin"
 
 msgid "Citizens"
 msgstr "Cư dân"
@@ -1917,6 +1926,9 @@ msgstr "Đom đóm"
 msgid "Firefly cage"
 msgstr "Lồng đom đóm"
 
+msgid "First"
+msgstr "Ưu tiên"
+
 msgid "First fruit, then again every"
 msgstr "Lứa quả đầu, rồi cứ mỗi"
 
@@ -1973,6 +1985,9 @@ msgstr "Trả lại năm món đồ thất lạc"
 
 msgid "Flagstones"
 msgstr "Đá lát"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "Bay đến chỗ các yêu quái ban đêm và nhận đơn giúp bạn."
 
 msgid "Floor cushions"
 msgstr "Đệm ngồi"
@@ -2198,6 +2213,9 @@ msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Hàng từ những vùng đất khác, đổi bằng kokorozuke."
+
+msgid "Goods in an order, at most: %d"
+msgstr "Số món trong một đơn, tối đa: %d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "Mỗi bậc hàng bán đắt hơn 2%."
@@ -3393,6 +3411,9 @@ msgstr "Hàng xóm nhờ mua hàng, còn thuyền buôn mang đơn đặt hàng 
 msgid "Neighbours' requests"
 msgstr "Lời nhờ của hàng xóm"
 
+msgid "Never"
+msgstr "Không nhận"
+
 msgid "New Customer Book pages: %d"
 msgstr "Trang mới trong sổ khách: %d"
 
@@ -3830,6 +3851,9 @@ msgstr "Người lo đơn hàng"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
+
+msgid "Order taker"
+msgstr "Người nhận đơn"
 
 msgid "Orders"
 msgstr "Đơn hàng"
@@ -5057,6 +5081,9 @@ msgstr "Chạm Đơn hàng trên thanh dưới để xem đơn của thuyền bu
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Chạm Cửa hàng và mua hạt ở tiệm của Tama: hạt sẽ cầm trên tay."
+
+msgid "Tap a good: any → first → never."
+msgstr "Chạm vào một món: bất kỳ → ưu tiên → không nhận."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Chạm ô ruộng chín để cầm liềm, rồi rê qua các ô đã chín."

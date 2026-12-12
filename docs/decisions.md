@@ -5797,3 +5797,20 @@ customer, night tips for a night customer, if they don't want to lose the heart"
 profile is `night`) 2 kokorozuke and one more for each two tiers of rarity. The order goes; no heart is lost and the
 customer is not sent away (an order left to run out still costs a heart, as before). A Cancel button with its price
 beside each taken order's Change buttons. Test test_cancel_order.gd; 400 pass (+ the known placeholder budget).
+
+## D421 — Order takers in the market, by the player's settings (12 Dec 2026)
+The owner: "in the market a helper can be hired to take the customers' orders; the player sets how many goods an
+order may have, which goods come first and which should not be taken; several can be hired (each goes to the
+customers to ask); humans for the day's customers, the tsukumogami for the night's".
+- A seller can be given the job "Order taker" (take_orders); a new tsukumogami, Chōchin (h09_chochin, fixed on it),
+  takes the night spirits' orders. Hire as many as wanted (D406).
+- Each taker's settings (Staff → Settings; `set_taking`): goods in an order at most (10 by default), and each good any
+  / first / never (a tap cycles). MarketRules.taker_accepts: the customer's time (a human by day, Chōchin by night),
+  no excluded good, within the most. Each staff round a taker takes the accepted offer with the most first goods, then
+  the dearest (`take_order` with "taker"), into the player's own order slots (the order keeper prepares it); the taker,
+  drawn in the market (by day or by night), walks to that customer and waves.
+- Chōchin uses the lantern spirit's model and portrait for now. Tripo prompt for its own: "a cute chibi paper lantern
+  tsukumogami (chōchin-obake): a round red-and-cream paper lantern body with black rims top and bottom, one big friendly
+  eye and a long playful tongue, two tiny arms, floating, warm glow inside, soft vinyl-toy style, plain background".
+- Probe tools/smoke/order_taker_probe.gd on a copy of the owner's save: 4 orders taken in 120 s (the free slots).
+  Test test_order_takers.gd; 401 pass (+ the known placeholder budget); smoke play no errors.

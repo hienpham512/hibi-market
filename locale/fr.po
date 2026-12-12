@@ -195,6 +195,9 @@ msgstr "Récompense du %s !"
 msgid "%s sell for more today."
 msgstr "%s se vendent plus cher aujourd'hui."
 
+msgid "%s took an order from %s."
+msgstr "%s a pris une commande de %s."
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "Les animaux sont prêts 5 % plus tôt par rang."
 
 msgid "Animals ready sooner"
 msgstr "Animaux prêts plus tôt"
+
+msgid "Any"
+msgstr "Tous"
 
 msgid "Any day, afternoons"
 msgstr "N'importe quel jour, l'après-midi"
@@ -1106,6 +1112,9 @@ msgstr "Massif de chrysanthèmes"
 
 msgid "Chrysanthemums"
 msgstr "Chrysanthèmes"
+
+msgid "Chōchin"
+msgstr "Chōchin"
 
 msgid "Citizens"
 msgstr "Habitants"
@@ -1917,6 +1926,9 @@ msgstr "Luciole"
 msgid "Firefly cage"
 msgstr "Cage à lucioles"
 
+msgid "First"
+msgstr "D'abord"
+
 msgid "First fruit, then again every"
 msgstr "Premiers fruits, puis toutes les"
 
@@ -1973,6 +1985,9 @@ msgstr "Cinq objets perdus rendus"
 
 msgid "Flagstones"
 msgstr "Dalles"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "Flotte jusqu'aux esprits de la nuit et prend leurs commandes pour vous."
 
 msgid "Floor cushions"
 msgstr "Coussins de sol"
@@ -2198,6 +2213,9 @@ msgstr "Les produits viennent de l'entrepôt : cultivez-les et fabriquez-les à 
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Des marchandises d'ailleurs, contre des kokorozuke."
+
+msgid "Goods in an order, at most: %d"
+msgstr "Produits par commande, au plus : %d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "Les marchandises se vendent 2 % plus cher par rang."
@@ -3393,6 +3411,9 @@ msgstr "Les voisins demandent des produits et le bateau marchand apporte des com
 msgid "Neighbours' requests"
 msgstr "Demandes des voisins"
 
+msgid "Never"
+msgstr "Jamais"
+
 msgid "New Customer Book pages: %d"
 msgstr "Nouvelles pages du carnet : %d"
 
@@ -3830,6 +3851,9 @@ msgstr "Responsable des commandes"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "Commande de %s acceptée. Livrez-la avant la fin de l'anneau."
+
+msgid "Order taker"
+msgstr "Preneur de commandes"
 
 msgid "Orders"
 msgstr "Commandes"
@@ -5057,6 +5081,9 @@ msgstr "Touchez Commandes sur la barre pour voir celles du bateau marchand."
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "Touchez Boutique et achetez des graines chez Tama : elles vont dans votre main."
+
+msgid "Tap a good: any → first → never."
+msgstr "Touchez un produit : tous → d'abord → jamais."
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "Touchez un champ mûr, prenez la faucille, puis passez sur les champs mûrs."

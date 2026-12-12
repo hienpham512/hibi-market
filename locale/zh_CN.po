@@ -195,6 +195,9 @@ msgstr "%s奖励！"
 msgid "%s sell for more today."
 msgstr "今天%s卖得更贵。"
 
+msgid "%s took an order from %s."
+msgstr "%s 接下了 %s 的订单。"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -575,6 +578,9 @@ msgstr "每级动物提早5%就绪。"
 
 msgid "Animals ready sooner"
 msgstr "动物更快就绪"
+
+msgid "Any"
+msgstr "任意"
 
 msgid "Any day, afternoons"
 msgstr "任何日子的下午"
@@ -1106,6 +1112,9 @@ msgstr "菊花圃"
 
 msgid "Chrysanthemums"
 msgstr "菊花"
+
+msgid "Chōchin"
+msgstr "提灯"
 
 msgid "Citizens"
 msgstr "居民"
@@ -1917,6 +1926,9 @@ msgstr "萤火虫"
 msgid "Firefly cage"
 msgstr "萤火虫笼"
 
+msgid "First"
+msgstr "优先"
+
 msgid "First fruit, then again every"
 msgstr "首次结果，之后每隔"
 
@@ -1973,6 +1985,9 @@ msgstr "归还五件失物"
 
 msgid "Flagstones"
 msgstr "石板地"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "飘到夜里的妖怪身边，替你接下订单。"
 
 msgid "Floor cushions"
 msgstr "坐垫"
@@ -2198,6 +2213,9 @@ msgstr "货物来自仓库：在农场种植和制作。"
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "来自异国的货物，用心付购买。"
+
+msgid "Goods in an order, at most: %d"
+msgstr "每单物品上限：%d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "每级货物售价高2%。"
@@ -3393,6 +3411,9 @@ msgstr "邻居们会来要货，商船会带来订单。\n完成它们可获得�
 msgid "Neighbours' requests"
 msgstr "邻居的请求"
 
+msgid "Never"
+msgstr "不接"
+
 msgid "New Customer Book pages: %d"
 msgstr "客人图鉴新页：%d"
 
@@ -3830,6 +3851,9 @@ msgstr "订单管理员"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "已接下%s的订单。在圆环走完前交付吧。"
+
+msgid "Order taker"
+msgstr "接单员"
 
 msgid "Orders"
 msgstr "订单"
@@ -5057,6 +5081,9 @@ msgstr "点击底栏的“订单”查看商船订单。"
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "点击“商店”，在玉的农具店买种子：种子会拿在手上。"
+
+msgid "Tap a good: any → first → never."
+msgstr "点击物品：任意 → 优先 → 不接"
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "点击成熟的田地拿起镰刀，然后划过成熟的田地。"

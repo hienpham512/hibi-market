@@ -195,6 +195,9 @@ msgstr "%sのごほうび！"
 msgid "%s sell for more today."
 msgstr "今日は%sが高く売れます。"
 
+msgid "%s took an order from %s."
+msgstr "%s が %s から注文を受けました。"
+
 msgid "%s · %s"
 msgstr "%s・%s"
 
@@ -575,6 +578,9 @@ msgstr "ランクごとに動物が5%早く準備できます。"
 
 msgid "Animals ready sooner"
 msgstr "動物の準備が早くなる"
+
+msgid "Any"
+msgstr "どれでも"
 
 msgid "Any day, afternoons"
 msgstr "どの日でも、午後"
@@ -1106,6 +1112,9 @@ msgstr "菊の花壇"
 
 msgid "Chrysanthemums"
 msgstr "菊"
+
+msgid "Chōchin"
+msgstr "提灯"
 
 msgid "Citizens"
 msgstr "住人"
@@ -1917,6 +1926,9 @@ msgstr "蛍"
 msgid "Firefly cage"
 msgstr "蛍籠"
 
+msgid "First"
+msgstr "優先"
+
 msgid "First fruit, then again every"
 msgstr "最初の実、その後は毎回"
 
@@ -1973,6 +1985,9 @@ msgstr "落とし物を五つ届けた"
 
 msgid "Flagstones"
 msgstr "敷石"
+
+msgid "Floats to the night's spirits and takes their orders for you."
+msgstr "夜の妖怪たちのもとへふわりと行き、代わりに注文を受けます。"
 
 msgid "Floor cushions"
 msgstr "座布団"
@@ -2198,6 +2213,9 @@ msgstr "品物は蔵から出します：畑で育てたり作ったりしまし
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "異国の品々を心付けで。"
+
+msgid "Goods in an order, at most: %d"
+msgstr "1つの注文の品数の上限：%d"
 
 msgid "Goods sell for 2% more a rank."
 msgstr "ランクごとに品物が2%高く売れます。"
@@ -3393,6 +3411,9 @@ msgstr "ご近所さんが品物を頼み、商い舟が注文を運んできま
 msgid "Neighbours' requests"
 msgstr "ご近所の頼みごと"
 
+msgid "Never"
+msgstr "受けない"
+
 msgid "New Customer Book pages: %d"
 msgstr "お客さん帳の新しいページ：%d"
 
@@ -3830,6 +3851,9 @@ msgstr "注文係"
 
 msgid "Order taken: %s. Deliver it before the ring runs out."
 msgstr "%sの注文を受けました。輪がなくなる前に届けましょう。"
+
+msgid "Order taker"
+msgstr "注文取り"
 
 msgid "Orders"
 msgstr "注文"
@@ -5057,6 +5081,9 @@ msgstr "下のバーの「注文」をタップして、商い舟の注文を見
 
 msgid "Tap Shop and buy seeds at Tama's farm store: they go in your hand."
 msgstr "「お店」をタップして、タマの農具店で種を買います：種は手に持たれます。"
+
+msgid "Tap a good: any → first → never."
+msgstr "品をタップ：どれでも → 優先 → 受けない"
 
 msgid "Tap a ready field and take the sickle, then move over the ready fields."
 msgstr "実った畑をタップして鎌を持ち、実った畑の上を動かします。"

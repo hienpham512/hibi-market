@@ -4218,6 +4218,7 @@ func _process(delta: float) -> void:
 					_marker(node, "", top, "0", true)
 		var market := p as MarketBase
 		_show_sellers(market)
+		_show_takers(market)  # (D421)
 		var asking: Array = []
 		for who: Variant in game.offers:  # (a customer with an order: the order bubble over their head)
 			var oc := market.present_ids.get(StringName(who)) as Node3D
@@ -6162,6 +6163,8 @@ func _staff_work() -> void:
 				await _seller_work(String(who))
 			elif job == "errands":
 				await _run_errands(String(who))  # (D232: your orders, once their goods are ready)
+			elif job == "take_orders":
+				await _take_orders_work(String(who))  # (D421: the customers' orders, by the taker's settings)
 	if farm != null and farm.life != null:
 		farm.life.refresh_staff()  # (#29: the hired ones on the farm, the others gone)
 	_staff_busy = false
@@ -6765,12 +6768,12 @@ func _staff_float(p: PlaceBase, at: Vector3, text: String) -> void:
 const STAFF_TABS: Array = [["shop", "Sellers"], ["farm", "Farm helpers"], ["lantern", "Tsukumogami"]]
 const _WORDS_STAFF: Array = ["Sellers", "Farm helpers", "Tsukumogami", "No job", "Fields", "Orchard", "Animals",  # i18n
 	"Gathering", "Sweets kitchen", "Tea roaster", "Tofu press", "Atmosphere", "Storehouse", "Errands", "Fishing",  # i18n
-	"Delivery", "Factory keeper", "Order keeper"]  # i18n
+	"Delivery", "Factory keeper", "Order keeper", "Order taker"]  # i18n
 const JOB_NAMES: Dictionary = {"": "No job", "fields": "Crop keeper", "orchard": "Orchard keeper", "animals": "Animal keeper", "gather": "Gathering",
 	"workshop:sweets_kitchen": "Sweets kitchen", "workshop:tea_roaster": "Tea roaster", "workshop:tofu_press": "Tofu press",
 	"workshop:grill": "Charcoal grill", "workshop:sushi_bench": "Sushi bench",
 	"workshop:noodle_stall": "Noodle stall", "workshop:smokehouse": "Smokehouse", "atmosphere": "Atmosphere", "storehouse": "Storehouse", "errands": "Delivery", "fishing": "Fishing", "factories": "Factory keeper",
-	"orders": "Order keeper"}
+	"orders": "Order keeper", "take_orders": "Order taker"}
 
 
 func open_staff() -> void:
@@ -6850,6 +6853,10 @@ func _staff_row(who: String) -> Control:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
+	if String(s.job) == "take_orders":  # (D421: what this taker takes)
+		var set_b: Button = UiStyle.night_button(tr("Settings"), 9)
+		set_b.pressed.connect(func() -> void: open_taker_settings(who))
+		row.add_child(set_b)
 	var info: Button = UiStyle.night_button(tr("Details"), 9)  # (polish-02 #30; polish-03 #23: Details)
 	info.pressed.connect(func() -> void: open_helper_info(who))
 	row.add_child(info)
@@ -6934,6 +6941,7 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 func _jobs_for(d: StaffData) -> Array[String]:
 	var out: Array[String] = [""]
 	if d.role == StaffData.Role.SELLER:
+		out.append("take_orders")  # (D421: taking the customers' orders round the market)
 		for slot_id: Variant in game.lots:
 			var t: TownBuildingData = game.lot_type(StringName(slot_id))
 			if t != null and t.kind == TownBuildingData.Kind.SHOP:
@@ -6976,6 +6984,133 @@ func _let_go(who: String) -> void:
 	var r: BackendResult = await ask(&"let_go", {"who": who})
 	if r.accepted:
 		hud.toast(tr("They wave goodbye; you can hire them again any time."))
+
+
+## D421: an order taker's turn: of the customers' offers in the market now, the one this taker accepts (their time of
+## day, their settings) with the most preferred goods, then the dearest, taken for the player (if a slot is free); the
+## taker walks over to that customer.
+## D421: an order taker's settings window: how many goods an order may have, and each good: any, first (priority)
+## or never (not taken); a tap on a good cycles it.
+func open_taker_settings(who: String) -> void:
+	var w := CatalogWindow.new()
+	w.title = game.staff_name(who) + "  ·  " + tr("Order taker")
+	w.tabs = [["orders", tr("Orders"), func(win: CatalogWindow) -> void: _fill_taker_settings(win, who)]]
+	open_window(w)
+
+
+func _fill_taker_settings(w: CatalogWindow, who: String) -> void:
+	var s: Dictionary = MarketRules.taker_settings(game, who)
+	var save := func(max_n: int, prefer: Array, exclude: Array) -> void:
+		await ask(&"set_taking", {"who": who, "max": max_n, "prefer": prefer, "exclude": exclude})
+		_refresh_window()
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override(&"separation", 10)
+	head.add_child(_plain(tr("Goods in an order, at most: %d") % int(s.max), 11))
+	for step: int in [-1, 1]:
+		var sign_text: String = "−" if step < 0 else "+"  # (not a game text)
+		var b: Button = UiStyle.button(sign_text, 12)
+		var k: int = step
+		b.pressed.connect(func() -> void: save.call(clampi(int(s.max) + k, 1, 60), s.prefer, s.exclude))
+		head.add_child(b)
+	w.row(head)
+	w.note(tr("Tap a good: any → first → never."))
+	for item: ItemData in _sorted_items(-1):
+		if not OrderRules.orderable(game, item):
+			continue
+		var id := String(item.id)
+		var first: bool = (s.prefer as Array).has(id)
+		var never: bool = (s.exclude as Array).has(id)
+		var state: String = tr("First") if first else (tr("Never") if never else tr("Any"))
+		w.card(id, tr(item.display_name), state, true, func() -> void:
+			var prefer: Array = (s.prefer as Array).duplicate()
+			var exclude: Array = (s.exclude as Array).duplicate()
+			if first:
+				prefer.erase(id)
+				exclude.append(id)
+			elif never:
+				exclude.erase(id)
+			else:
+				prefer.append(id)
+			save.call(int(s.max), prefer, exclude),
+			Color("8fd694") if first else (UiStyle.ERROR if never else Color("ffd27a")))
+
+
+func _take_orders_work(who: String) -> void:
+	if game.offers.is_empty():
+		return
+	var s: Dictionary = MarketRules.taker_settings(game, who)
+	var best: String = ""
+	var best_score: float = -1.0
+	for customer: Variant in game.offers:
+		var offer: Dictionary = game.offers[customer]
+		if not MarketRules.taker_accepts(game, who, String(customer), offer):
+			continue
+		var score: float = float(int(offer.get("coins", 0)))
+		for id: Variant in offer.get("items", {}):
+			if (s.prefer as Array).has(String(id)):
+				score += 10000.0
+		if score > best_score:
+			best_score = score
+			best = String(customer)
+	if best.is_empty():
+		return
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"take_order", {"who": best, "taker": who}))
+	if r.accepted:
+		_taker_walk(who, best)
+		hud.toast(tr("%s took an order from %s.") % [game.staff_name(who), _who_name(best)])
+
+
+var _taker_nodes: Dictionary = {}  # who -> MarketCharacter
+
+
+## D421: the order takers in the market: each starts by the market's middle; when they take an order they walk to the
+## customer and bow (their action), then wait there for the next.
+func _show_takers(market: MarketBase) -> void:
+	for who: Variant in _taker_nodes.keys():
+		if not is_instance_valid(_taker_nodes[who]) or String(game.staff.get(who, {}).get("job", "")) != "take_orders":
+			if is_instance_valid(_taker_nodes[who]):
+				(_taker_nodes[who] as Node).queue_free()
+			_taker_nodes.erase(who)
+	var k: int = 0
+	for who: Variant in game.staff:
+		if String(game.staff[who].job) != "take_orders" or _taker_nodes.has(who):
+			continue
+		var data := load("res://data/characters/%s.tres" % GameState.staff_base(String(who))) as CastCharacterData
+		if data == null or data.model == null:
+			continue
+		var c := MarketCharacter.new()
+		c.name = "Taker_%s" % String(who).replace("#", "_")
+		c.model_scene = data.model
+		c.lighting = market.lighting
+		c.walk_speed = data.walk_speed_m_s
+		c.pause_seconds = 9999.0
+		c.still_face = data.still_face
+		c.shadow_size = 0.42 * data.height_m
+		var tsukumo: bool = game.staff_type(String(who)).role == StaffData.Role.TSUKUMOGAMI
+		c.shown = MarketCharacter.Shown.NIGHT if tsukumo else MarketCharacter.Shown.DAY
+		var at: Vector3 = market.camera.target_position if market.camera != null else Vector3.ZERO
+		c.position = at + Vector3(1.5 * k, 0, 2.0)
+		market.add_child(c)
+		KeeperLife.attach(c, [&"look", &"wave"] as Array[StringName], Vector2(8.0, 16.0))
+		_taker_nodes[who] = c
+		k += 1
+
+
+func _taker_walk(who: String, customer: String) -> void:
+	var c: MarketCharacter = _taker_nodes.get(who) as MarketCharacter
+	var market := places.places.get(&"market") as MarketBase
+	if c == null or not is_instance_valid(c) or market == null:
+		return
+	var them: Node3D = market.present_ids.get(StringName(customer)) as Node3D
+	if them == null or not is_instance_valid(them):
+		return
+	c.walk(PackedVector3Array([them.global_position + (c.global_position - them.global_position).normalized() * 1.0]))
+	c.face_point = them.global_position
+	var life: KeeperLife = KeeperLife.of(c)
+	if life != null:
+		get_tree().create_timer(3.0).timeout.connect(func() -> void:
+			if is_instance_valid(c):
+				life.perform(&"wave"))
 
 
 ## Hired sellers stand behind their store's counter (D90).
