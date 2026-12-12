@@ -102,6 +102,9 @@ static func size_for(height: float) -> Vector2:
 func _set_gain() -> void:
 	if photo == null or _photo_rect_node == null:
 		return
+	if photo is ViewportTexture:  # (polish-04 #32: the live market: brightened a little, not measured every frame)
+		(_photo_rect_node.material as ShaderMaterial).set_shader_parameter(&"gain", 1.25)
+		return
 	var img: Image = photo.get_image()
 	if img == null or img.is_empty():
 		return

@@ -5163,3 +5163,18 @@ Done back in the room): all pass.
 - **#21:** every farm building has its own full-art picture made from its model (`fac_<id>`: tools/capture_icons.sh via
   IconCapture), used for its store card, the level card and its window; the pens' animal rows show the animal's own
   picture (`animal_<id>`), and the book's wild animals and bugs theirs.
+
+## D375 — Polish-04 #32: the World Map and the land office map in 3D (12 Dec 2026)
+
+- **World Map:** the painting is replaced by a living miniature (`MapDiorama`: a SubViewport with its own small world):
+  a terrain mesh shaped from the places' layout (the farm's hills with patchwork fields, the woods, the mountain's
+  peaks with snow, the market's flat by its lake, the river down to the sea, the island), the sea and the lake with a
+  moving, glinting water shader, ~500 trees (two MultiMeshes), the town's houses and pagoda, the farmhouse and barn,
+  the mountain shrine and the island's lighthouse; boats sailing the sea and the lake, clouds drifting with their
+  shadows, smoke from chimneys; the camera breathes a little. The markers, roads, cards and Travel stay as before,
+  drawn where the miniature's camera sees each place. **Cost:** it exists only while the map is open and draws only
+  while visible (its window frees it).
+- **Land office:** the map's picture is the market itself, live (its own orthographic camera over the plots, in the
+  office's window: freed with it), so its water moves, boats sail and people walk; the plots, prices, seals and legend
+  are drawn over it as before.
+- Pictures: docs/screenshots/polish04/l3_world_map.jpg, l3_map_card.jpg, j3_land_office.jpg.

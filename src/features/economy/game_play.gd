@@ -1953,12 +1953,30 @@ func open_land_office(m: MarketBase) -> void:
 				break
 	# polish-02 #25 (the owner: "a modal with a beautiful, realistic map of the market showing owned land, land for rent
 	# and the price of each plot"): the market itself from above, the plots over it; pick one, rent or buy it beside
-	if _office_photo == null or game.now() - _office_photo_at > 600:
-		_office_photo = await _market_photo(m, LandMap.area())
-		_office_photo_at = game.now()
 	var w := CatalogWindow.new()
 	w.title = tr("Land office")
 	w.face = load("res://assets/textures/portraits/s12_ishida.png") as Texture2D if ResourceLoader.exists("res://assets/textures/portraits/s12_ishida.png") else null
+	# polish-04 #32 (the owner: "redraw the land office map in 3D: real terrain, buildings, water and trees, with light
+	# animation; rendered only while the map is open"): the market itself, live, from above (its water moving, boats,
+	# people walking), drawn by a camera of its own that lives in the office's window and goes with it
+	var live := SubViewport.new()
+	live.name = "LiveMap"
+	var area: Rect2 = LandMap.area()
+	live.size = Vector2i(int(round(720.0 * area.size.x / area.size.y)), 720)
+	live.world_3d = m.get_world_3d()
+	live.msaa_3d = Viewport.MSAA_2X
+	live.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = area.size.y
+	cam.near = 1.0
+	cam.far = 300.0
+	live.add_child(cam)
+	w.add_child(live)
+	cam.global_position = Vector3(area.get_center().x, 80.0, area.get_center().y)
+	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)  # (north up, as the plots are drawn)
+	cam.current = true
+	_office_photo = live.get_texture()
 	w.tabs = [["land", tr("The market's land"), func(win: CatalogWindow) -> void: _office_tab(win, m)]]
 	open_window(w)
 

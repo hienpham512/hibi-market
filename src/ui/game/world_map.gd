@@ -30,6 +30,8 @@ const _WORDS: Array = ["Farm", "Market", "Woods", "Mountain", "Island", "World m
 const ROADS: Array = [[&"farm", &"forest"], [&"forest", &"mountain"], [&"farm", &"market"], [&"market", &"island"]]
 
 var current: StringName = &"farm"
+var diorama: MapDiorama
+var _marks: Control
 var town_level: int = 1
 var _map: Control
 var _card: Control
@@ -54,16 +56,24 @@ func _ready() -> void:
 	_map.name = "Map"
 	_map.set_anchors_preset(Control.PRESET_CENTER)
 	add_child(_map)
-	var art := TextureRect.new()  # (the painting, behind the markers drawn on the map)
-	art.name = "Art"
-	art.texture = load(ART) as Texture2D if ResourceLoader.exists(ART) else null
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_SCALE
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.show_behind_parent = true
-	_map.add_child(art)
-	_map.draw.connect(_draw_map)
+	# polish-04 #32 (the owner: "redraw the world map in 3D, like Hibi Town's map but 3D, with light animation; rendered
+	# only while the map is open"): the living miniature (MapDiorama, its own small world) fills the frame; the markers
+	# and roads are drawn over it where its camera sees the places
+	var holder := SubViewportContainer.new()
+	holder.name = "Art"
+	holder.stretch = true
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map.add_child(holder)
+	diorama = MapDiorama.new()
+	diorama.name = "Diorama"
+	holder.add_child(diorama)
+	_marks = Control.new()
+	_marks.name = "Marks"
+	_marks.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map.add_child(_marks)
+	_marks.draw.connect(_draw_map)
 	_map.gui_input.connect(_map_input)
 	var title: Label = UiStyle.title(tr("World map"), 18, UiStyle.WORLD_TEXT)
 	title.name = "Title"
@@ -93,6 +103,8 @@ func _layout() -> void:
 	_map.size = Vector2(1600.0, 1000.0) * s
 	_map.position = (vp - _map.size) * 0.5 + Vector2(0, 22)
 	_map.queue_redraw()
+	if _marks != null:
+		_marks.queue_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -116,19 +128,29 @@ static func is_open_place(id: StringName, level: int) -> bool:
 
 
 func _at(id: StringName) -> Vector2:
+	if diorama != null and diorama.camera != null and MapDiorama.ANCHORS.has(id):
+		var vp: Vector2 = Vector2(diorama.size)
+		var p: Vector2 = diorama.project(MapDiorama.ANCHORS[id])
+		return p * (_map.size / vp) if vp.x > 0.0 else p
 	return (PLACES[id][2] as Vector2) * _map.size
 
 
+func _process(_delta: float) -> void:
+	if _marks != null:
+		_marks.queue_redraw()  # (the miniature's camera breathes a little: the markers follow it)
+
+
 func _draw_map() -> void:
+	var cv: Control = _marks if _marks != null else _map
 	var r := Rect2(Vector2.ZERO, _map.size)
-	_map.draw_rect(r.grow(6.0), Color(0.20, 0.11, 0.08), false, 8.0)  # (a lacquered frame with a gold line; the painting is the Art child)
-	_map.draw_rect(r.grow(1.0), Color(0.86, 0.66, 0.30), false, 2.0)
+	cv.draw_rect(r.grow(6.0), Color(0.20, 0.11, 0.08), false, 8.0)  # (a lacquered frame with a gold line; the painting is the Art child)
+	cv.draw_rect(r.grow(1.0), Color(0.86, 0.66, 0.30), false, 2.0)
 	var ink := Color(0.36, 0.24, 0.14, 0.8)
 	for road: Array in ROADS:
 		var a: Vector2 = _at(road[0])
 		var b: Vector2 = _at(road[1])
 		var sea: bool = road[1] == &"island"
-		_map.draw_dashed_line(a, b, Color(1, 1, 1, 0.7) if sea else ink, 3.0, 10.0 if sea else 7.0)
+		cv.draw_dashed_line(a, b, Color(1, 1, 1, 0.7) if sea else ink, 3.0, 10.0 if sea else 7.0)
 	var font: Font = UiStyle.BODY_FONT
 	for id: StringName in PLACES:
 		var spec: Array = PLACES[id]
@@ -136,32 +158,32 @@ func _draw_map() -> void:
 		var open: bool = is_open_place(id, town_level)
 		var here: bool = id == current
 		var rad: float = 30.0 if not here else 34.0
-		_map.draw_circle(at + Vector2(2, 3), rad, Color(0, 0, 0, 0.35))
-		_map.draw_circle(at, rad, Color(0.98, 0.94, 0.84) if open else Color(0.62, 0.62, 0.64))
-		_map.draw_arc(at, rad, 0, TAU, 40, Color(0.80, 0.27, 0.18) if here else Color(0.86, 0.66, 0.30), 4.0 if here else 2.5)
+		cv.draw_circle(at + Vector2(2, 3), rad, Color(0, 0, 0, 0.35))
+		cv.draw_circle(at, rad, Color(0.98, 0.94, 0.84) if open else Color(0.62, 0.62, 0.64))
+		cv.draw_arc(at, rad, 0, TAU, 40, Color(0.80, 0.27, 0.18) if here else Color(0.86, 0.66, 0.30), 4.0 if here else 2.5)
 		if id == _selected:
-			_map.draw_arc(at, rad + 6.0, 0, TAU, 40, Color(1, 1, 1, 0.9), 2.0)
+			cv.draw_arc(at, rad + 6.0, 0, TAU, 40, Color(1, 1, 1, 0.9), 2.0)
 		var pic: Texture2D = Icons.best(String(spec[1]))
 		if pic != null:
-			_map.draw_texture_rect(pic, Rect2(at - Vector2(rad, rad) * 0.72, Vector2(rad, rad) * 1.44), false,
+			cv.draw_texture_rect(pic, Rect2(at - Vector2(rad, rad) * 0.72, Vector2(rad, rad) * 1.44), false,
 				Color.WHITE if open else Color(0.45, 0.45, 0.5))
 		if not open:
 			var lock: Texture2D = Icons.best("lock")
 			if lock != null:
-				_map.draw_texture_rect(lock, Rect2(at + Vector2(rad * 0.3, rad * 0.2), Vector2(22, 22)), false)
+				cv.draw_texture_rect(lock, Rect2(at + Vector2(rad * 0.3, rad * 0.2), Vector2(22, 22)), false)
 		var label: String = tr(String(spec[0]))
 		var ls: Vector2 = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
 		var slip := Rect2(at + Vector2(-ls.x * 0.5 - 10, rad + 6), Vector2(ls.x + 20, 26))
-		_map.draw_rect(Rect2(slip.position + Vector2(2, 2), slip.size), Color(0, 0, 0, 0.3), true)
-		_map.draw_rect(slip, Color(0.98, 0.94, 0.84) if open else Color(0.80, 0.80, 0.80), true)
-		_map.draw_rect(slip, Color(0.36, 0.24, 0.14, 0.5), false, 1.0)
-		_map.draw_string(font, slip.position + Vector2(10, 19), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.20, 0.13, 0.08))
+		cv.draw_rect(Rect2(slip.position + Vector2(2, 2), slip.size), Color(0, 0, 0, 0.3), true)
+		cv.draw_rect(slip, Color(0.98, 0.94, 0.84) if open else Color(0.80, 0.80, 0.80), true)
+		cv.draw_rect(slip, Color(0.36, 0.24, 0.14, 0.5), false, 1.0)
+		cv.draw_string(font, slip.position + Vector2(10, 19), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.20, 0.13, 0.08))
 		if here:
 			var yh: String = tr("You are here")
 			var ys: Vector2 = font.get_string_size(yh, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 			var tag := Rect2(at + Vector2(-ys.x * 0.5 - 8, rad + 36), Vector2(ys.x + 16, 22))  # (under its name)
-			_map.draw_rect(tag, Color(0.80, 0.27, 0.18), true)
-			_map.draw_string(font, tag.position + Vector2(8, 16), yh, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.97, 0.9))
+			cv.draw_rect(tag, Color(0.80, 0.27, 0.18), true)
+			cv.draw_string(font, tag.position + Vector2(8, 16), yh, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.97, 0.9))
 
 
 func _map_input(event: InputEvent) -> void:
@@ -179,6 +201,8 @@ func _map_input(event: InputEvent) -> void:
 func choose(id: StringName) -> void:
 	_selected = id
 	_map.queue_redraw()
+	if _marks != null:
+		_marks.queue_redraw()
 	_close_card()
 	var spec: Array = PLACES[id]
 	var open: bool = is_open_place(id, town_level)
