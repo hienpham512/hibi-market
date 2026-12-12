@@ -219,9 +219,11 @@ func now() -> int:
 
 ## XP needed to reach the next level (docs/economy.md: 100 × n^1.5, gentler for the first playable).
 ## Polish-04 #39 (the owner: "slower levelling: planting crops alone must not reach level 2; about 20–30 minutes for
-## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens). See economy.md.
+## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens).
+## D401 (the owner 12 Dec: "the old one is too fast, just make it half as fast"): the first curve (100 × n^1.5) with
+## twice the XP: 200 × level^1.5, rounded to tens. See economy.md.
 static func xp_for(at_level: int) -> int:
-	return int(round(500.0 * pow(at_level, 1.6) / 10.0)) * 10
+	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
 
 
 func add_xp(amount: int) -> void:

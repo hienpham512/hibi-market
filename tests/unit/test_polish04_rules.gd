@@ -52,7 +52,8 @@ func test_plots_start_bare_and_fifteen_are_open() -> void:
 
 func test_levelling_is_slower() -> void:
 	_setup()
-	assert_eq(GameState.xp_for(1), 500, "level 2 takes 500 XP")
+	assert_eq(GameState.xp_for(1), 200, "level 2 takes 200 XP (D401: the first curve, twice the XP)")
+	assert_eq(GameState.xp_for(10), 6320, "level 10 to 11: 200 × 10^1.5")
 	for lv: int in range(1, 20):
 		assert_true(GameState.xp_for(lv + 1) > GameState.xp_for(lv), "each level takes longer than the last (%d)" % lv)
 	# fifteen plots of daikon, tilled, planted and harvested: far from level 2

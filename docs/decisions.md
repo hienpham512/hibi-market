@@ -5587,3 +5587,11 @@ the level both ways, so High brings it back), Medium's grass 35% (was 50%; the n
 save's copy (ab_fps.gd, one run, interleaved): SSAO back on costs 4.5 ms a frame in the market; the pixel budget saves
 5.8 ms there. Absolute times this round were about twice the earlier ones (the Mac short of memory: 1.6 GB free,
 4.4 GB compressed), so only the differences are reliable. Tests 382 pass (+ the known placeholder budget).
+
+## D401 — Levelling: the first curve made half as fast (12 Dec 2026)
+The owner: "what about the level up? The old one is too fast, just reduce it ×2 of the original". GameState.xp_for:
+200 × level^1.5 (the first playable's 100 × n^1.5 with twice the XP), rounded to tens, replacing polish-04's slower
+500 × level^1.6 (D367). Level 2 at 200 XP (was 500), level 10→11 6,320 (was 19,910); to level 10: 22,220 in all (was
+86,780). A full field's harvest (~30 XP) is still well short of level 2 (the test's quarter rule holds). A save keeps
+its XP within its level: if it is now past the new need, the next XP gained levels it up. docs/economy.md updated.
+Tests 382 pass (+ the known placeholder budget).
