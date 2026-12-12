@@ -154,10 +154,13 @@ func _ready() -> void:
 	_apply_presence()
 
 
-## Walks these points in a loop (from the first), pausing at each. Empty: stays.
-func walk(points: PackedVector3Array) -> void:
+## Walks these points in a loop (from the first), pausing at each. Empty: stays. `go_now` (D433): sets off at once,
+## not after the pause it is still having where it stands.
+func walk(points: PackedVector3Array, go_now: bool = false) -> void:
 	waypoints = points
 	_next = 0
+	if go_now:
+		_wait = 0.0
 
 
 ## Jumps to being shown or hidden for the time of day (captures, tests).

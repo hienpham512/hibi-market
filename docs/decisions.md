@@ -5896,3 +5896,17 @@ and the keeper makes it as before (factories, animals, crops, fruit). Crops alre
 sown than the orders lack (before: ten strawberry plots for one strawberry). On a copy of the owner's save, two minutes:
 two requests given, two board orders filled, two orders delivered, anko and soy sauce made, napa cabbage grown.
 Test test_keeper_queue.gd. (On the save watched earlier there were no taken orders: nothing to prepare.)
+
+## D432 — No banner for a rare guest, no welcome window on its own (13 Dec 2026)
+The owner: "stop showing the banner when a rare customer comes to the market; stop showing the window of who moved in".
+The legendary arrival's toast is gone (the light, the sound and the people turning to look stay); a resident moving in
+gives only its notification (tapping it opens their card). The red banners seen are chapter titles, not arrivals.
+
+## D433 — Order takers walk up to each customer, never two to the same (13 Dec 2026)
+The owner: "the order takers walk to the customer to get the order, not stand in one place, and go to different
+customers". Each taker has its own turn (not the staff round's, which waits for each): a customer another taker is
+going to is skipped; the taker walks up (following them as they shop, 20 s at most) and takes the order there (at once
+when the market isn't on screen); with nothing to take, they stroll among the customers now and then. They stood still
+because a walk began only after the 9999 s pause where they stood: MarketCharacter.walk(points, go_now) sets off at
+once. Probe order_taker_walk_probe.gd (a copy of the owner's save): three takers, each to a different customer across
+the market, 6 orders in 90 s.

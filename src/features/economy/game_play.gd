@@ -6214,13 +6214,14 @@ func _staff_work() -> void:
 		if farm != null and farm.layout != null and FarmLife.farm_job(job) or job == "gather" \
 				or (job == "errands" and d.role == StaffData.Role.HELPER):
 			continue  # (D402: the farm helpers have their own, faster round: _helpers_round; D407: delivery too)
+		if job == "take_orders":
+			_take_orders_work(String(who))  # (D433: on their own: walking to a customer takes its time)
+			continue
 		for t: int in times:
 			if job.begins_with("store:"):
 				await _seller_work(String(who))
 			elif job == "errands":
 				await _run_errands(String(who))  # (D232: your orders, once their goods are ready)
-			elif job == "take_orders":
-				await _take_orders_work(String(who))  # (D421: the customers' orders, by the taker's settings)
 	if farm != null and farm.life != null:
 		farm.life.refresh_staff()  # (#29: the hired ones on the farm, the others gone)
 	_staff_busy = false
@@ -7225,13 +7226,28 @@ func _fill_taker_settings(w: CatalogWindow, who: String) -> void:
 			Color("8fd694") if first else (UiStyle.ERROR if never else Color("ffd27a")))
 
 
+## D433 (the owner 13 Dec: "the order takers walk to the customer to take the order, not stand in one place, and go to
+## different customers, not the same"): one turn at a time per taker; a customer one taker is going to is left to them.
+var _taker_busy: Dictionary = {}  # taker -> true during their turn
+var _taker_for: Dictionary = {}  # taker -> the customer they are going to
+
+
 func _take_orders_work(who: String) -> void:
-	if game.offers.is_empty():
+	if _taker_busy.has(who):
 		return
+	_taker_busy[who] = true
+	await _taker_turn(who)
+	_taker_for.erase(who)
+	_taker_busy.erase(who)
+
+
+func _taker_turn(who: String) -> void:
 	var s: Dictionary = MarketRules.taker_settings(game, who)
 	var best: String = ""
 	var best_score: float = -1.0
 	for customer: Variant in game.offers:
+		if _taker_for.values().has(String(customer)):
+			continue  # (another taker is on their way to them)
 		var offer: Dictionary = game.offers[customer]
 		if not MarketRules.taker_accepts(game, who, String(customer), offer):
 			continue
@@ -7243,11 +7259,61 @@ func _take_orders_work(who: String) -> void:
 			best_score = score
 			best = String(customer)
 	if best.is_empty():
+		_taker_stroll(who)
+		return
+	_taker_for[who] = best
+	if not await _taker_reach(who, best):  # (they walk over first; the order is taken when they are there)
+		return
+	if not game.offers.has(best):
 		return
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"take_order", {"who": best, "taker": who}))
 	if r.accepted:
-		_taker_walk(who, best)
+		var c: MarketCharacter = _taker_nodes.get(who) as MarketCharacter
+		var life: KeeperLife = KeeperLife.of(c) if c != null and is_instance_valid(c) else null
+		if life != null:
+			life.perform(&"wave")
 		hud.toast(tr("%s took an order from %s.") % [game.staff_name(who), _who_name(best)])
+
+
+## D433: the taker walks up to the customer (following them as they shop); true once there, or at once when the market
+## isn't on screen; false if the customer left or stayed out of reach for 20 s.
+func _taker_reach(who: String, customer: String) -> bool:
+	var market := places.places.get(&"market") as MarketBase
+	var c: MarketCharacter = _taker_nodes.get(who) as MarketCharacter
+	if places.current != &"market" or market == null or c == null or not is_instance_valid(c) or not c.visible:
+		return true
+	var waited: float = 0.0
+	var aim := Vector3.INF
+	while waited < 20.0:
+		var them: Node3D = market.present_ids.get(StringName(customer)) as Node3D
+		if them == null or not is_instance_valid(them) or not game.offers.has(customer) or not is_instance_valid(c):
+			return false
+		var to_them: Vector3 = them.global_position - c.global_position
+		to_them.y = 0.0
+		if to_them.length() < 1.4:
+			c.walk(PackedVector3Array())
+			c.face_point = them.global_position
+			return true
+		if aim == Vector3.INF or aim.distance_to(them.global_position) > 0.8:
+			aim = them.global_position
+			c.walk(PackedVector3Array([them.global_position - to_them.normalized() * 1.0]), true)
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+	return false
+
+
+## D433: no order to take: the taker strolls among the customers now and then (never standing still all day).
+func _taker_stroll(who: String) -> void:
+	var market := places.places.get(&"market") as MarketBase
+	var c: MarketCharacter = _taker_nodes.get(who) as MarketCharacter
+	if places.current != &"market" or market == null or c == null or not is_instance_valid(c) or randf() > 0.5:
+		return
+	var people: Array = market.present_ids.values().filter(func(n: Variant) -> bool: return n != null and is_instance_valid(n))
+	if people.is_empty():
+		return
+	var them: Node3D = people[randi() % people.size()]
+	var off := Vector3(randf_range(-1.5, 1.5), 0, randf_range(-1.5, 1.5))
+	c.walk(PackedVector3Array([them.global_position + off]), true)
 
 
 var _taker_nodes: Dictionary = {}  # who -> MarketCharacter
@@ -7307,23 +7373,6 @@ func _refresh_name_plates() -> void:
 				continue
 			var data := load("res://data/characters/%s.tres" % GameState.staff_base(String(who))) as CastCharacterData
 			_name_plate(c, String(who), data.height_m if data != null else 1.2)
-
-
-func _taker_walk(who: String, customer: String) -> void:
-	var c: MarketCharacter = _taker_nodes.get(who) as MarketCharacter
-	var market := places.places.get(&"market") as MarketBase
-	if c == null or not is_instance_valid(c) or market == null:
-		return
-	var them: Node3D = market.present_ids.get(StringName(customer)) as Node3D
-	if them == null or not is_instance_valid(them):
-		return
-	c.walk(PackedVector3Array([them.global_position + (c.global_position - them.global_position).normalized() * 1.0]))
-	c.face_point = them.global_position
-	var life: KeeperLife = KeeperLife.of(c)
-	if life != null:
-		get_tree().create_timer(3.0).timeout.connect(func() -> void:
-			if is_instance_valid(c):
-				life.perform(&"wave"))
 
 
 ## Hired sellers stand behind their store's counter (D90).
@@ -7621,8 +7670,8 @@ func rare_arrived(_profile: CustomerProfile, _c: Node3D) -> void:
 ## Someone has moved into a home (D251, D255): a notification and their welcome card.
 func moved_in(pick: CustomerProfile) -> void:
 	notify("resident", tr("%s moved into town!") % tr(pick.character.display_name), func() -> void: open_resident_card(String(pick.id)), "",
-		"portrait:" + String(pick.character.id))
-	open_resident_card(String(pick.id))
+		"portrait:" + String(pick.character.id))  # (D432, the owner 13 Dec: "stop showing the window of who moved in": the
+	# notification stays; tapping it opens their card)
 
 
 ## The camera goes to a node in the place shown (a notification tapped).

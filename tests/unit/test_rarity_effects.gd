@@ -203,8 +203,7 @@ func test_legendary_dims_music_brightens_lanterns_hints_and_toasts() -> void:
 	var context := ArrivalContext.for_profile(_profile("legendary", true, "Nurarihyon"), [] as Array[MarketCharacter], lighting, camera)
 	context.ui_parent = _holder
 	var arrival: RarityArrival = RarityArrival.play(_tier("legendary"), guest, context)
-	assert_true(arrival.toast != null and arrival.toast.get_parent() == _holder, "a toast")
-	assert_eq(arrival.toast.text, "A legendary guest has arrived: Nurarihyon")
+	assert_true(arrival.toast == null, "D432: no banner (the owner 13 Dec)")
 	assert_true(arrival.camera_hint == null, "no camera move (the owner, 12 Dec)")
 	assert_true(camera.input_enabled, "the player keeps the camera")
 	assert_near(camera.target_position.x, 3.0, 0.01, "where the player had it")

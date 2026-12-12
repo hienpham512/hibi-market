@@ -323,10 +323,8 @@ func _legendary() -> void:
 	_brighten_lanterns()
 	# (the owner, 12 Dec: "remove the camera zoom-in when a rare customer comes": the camera stays where the player has
 	# it; the light, the sound, the brighter lanterns and the toast still mark the arrival)
-	var ui: Node = context.ui_parent
-	if ui == null:
-		ui = get_tree().current_scene if get_tree().current_scene != null else get_tree().root
-	toast = ArrivalToast.show_for(ArrivalToast.legendary_text(context.display_name), tier, ui)
+	toast = null  # (D432, the owner 13 Dec: "stop showing the banner when a rare customer comes": the light, the sound
+	# and the people turning to look still mark it)
 	turned = turn_nearby(global_position, context.crowd, character)
 
 
