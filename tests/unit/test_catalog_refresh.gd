@@ -48,3 +48,28 @@ func test_same_tab_keeps_the_scroll() -> void:
 	await tree.process_frame
 	assert_eq(w._scroll.scroll_vertical, kept, "refreshing the tab the player is on keeps the place")
 	_holder.free()
+
+
+func test_a_field_being_typed_in_keeps_its_focus() -> void:  # (D424)
+	_holder = Node.new()
+	tree.root.add_child(_holder)
+	var counter: Array = [5]
+	var w := CatalogWindow.new()
+	var field_ref: Array = []
+	w.tabs = [["shop", "Things", func(win: CatalogWindow) -> void:
+		var f := LineEdit.new()
+		f.text = "Hiro"
+		field_ref.clear()
+		field_ref.append(f)
+		win.row(f)
+		win.note("left %d" % counter[0])]]
+	_holder.add_child(w)
+	await tree.process_frame
+	var field: LineEdit = field_ref[0]
+	field.grab_focus()
+	counter[0] = 4  # (the window's words change: it would refresh)
+	w._rebuild()
+	await tree.process_frame
+	assert_true(field.has_focus(), "the field keeps the keyboard while typing")
+	assert_true(field.is_inside_tree(), "the same field on screen")
+	_holder.free()

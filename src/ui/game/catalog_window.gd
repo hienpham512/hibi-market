@@ -160,8 +160,8 @@ func _update_dots() -> void:
 func _rebuild() -> void:
 	_refresh = REFRESH
 	_update_dots()
-	if tabs.is_empty() or UiStyle.dropdown_open(self):  # (item 35: never under an open dropdown)
-		return
+	if tabs.is_empty() or UiStyle.dropdown_open(self) or _typing():  # (item 35: never under an open dropdown; D424: nor
+		return  # while the player types in one of its fields: taking the rows out to compare them dropped the field's focus)
 	var old_cards: Array[Node] = _grid.get_children()
 	var old_rows: Array[Node] = _rows.get_children()
 	var was: String = _signature(old_cards + old_rows)
@@ -199,6 +199,13 @@ func _rebuild() -> void:
 		n.queue_free()
 	_scroll.set_deferred(&"scroll_vertical", at)  # (a new set of cards keeps the place in the list)
 	UiStyle.recheck_hover(self)
+
+
+## D424 (the owner 12 Dec: "the name input doesn't work: when I click on it, it doesn't focus"): whether a text field of
+## this window has the keyboard now.
+func _typing() -> bool:
+	var focus: Control = get_viewport().gui_get_focus_owner() if get_viewport() != null else null
+	return focus != null and (focus is LineEdit or focus is TextEdit) and is_ancestor_of(focus)
 
 
 ## A connection made for one node (bound to it, like UiMotion's tint): it stays with its own node.

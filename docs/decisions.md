@@ -5842,3 +5842,11 @@ their head (the customers' plate, Common look: GameState.staff_plate), made agai
 second hire's portrait (by its type's id), a seller's key ("s01_okane#2") in the out-of-goods notification, and the
 work log's words for buying seeds, care and taking orders. Test test_staff_names.gd; 403 pass (+ the known
 placeholder budget). Shots helper_name_plate.jpg, helper_window.jpg (a copy of the owner's save).
+
+## D424 — A window's text field keeps its focus (12 Dec 2026)
+The owner: "the name input doesn't work: when I click on it, it doesn't focus". Every half second a window refreshes
+its cards and rows; to compare them it takes the old ones out and puts them back, and a text field taken out of the
+tree loses the keyboard: a click focused the helper's name field, the next refresh dropped it. CatalogWindow now does
+not refresh while one of its own text fields has the keyboard (as it already waited under an open dropdown). Keys
+typed there never reach the game's shortcuts (H, M, B…: all read after the interface). Test test_catalog_refresh.gd
+(a field keeps its focus through a refresh); 404 pass (+ the known placeholder budget).
