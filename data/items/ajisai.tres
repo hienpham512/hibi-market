@@ -11,4 +11,4 @@ price = 20
 colour = Color(0.48, 0.56, 0.9, 1)
 unlock_level = 4
 xp = 4
-store = &""
+store = &"flowers"

@@ -5728,3 +5728,15 @@ roaster, tofu press) were never kept. Now a factory counts as the craft rule doe
 built and is not. Probe tools/smoke/factory_keeper_probe.gd on a copy of the owner's save: ten factories kept; in 60 s
 the sweets kitchen, tea roaster, tofu press and craft table moved on (the empty ones wait for their ingredients, which
 the keeper grows: D412). Test test_staff_jobs.gd; 396 pass (+ the known placeholder budget).
+
+## D415 — The vegetable stall sells only produce; a goods stall; the flower stall sells flowers (12 Dec 2026)
+The owner: "the vegetable stall only sells vegetables, rice and fruit; a stall for goods; a stall for flowers".
+- Moved off the vegetable family to the new "goods": eggs, duck eggs, milk, goat milk, tsukemono; and the farm's
+  goods that no store sold: candles, soap, cloth, dyed cloth, wool, angora, honeycomb, beeswax, charcoal, dye. Feeds,
+  tools, materials and the forest's finds stay unsold.
+- data/town/goods_store.tres: "Goods stall" (品), a shop of the goods family, level 2, 90 coins; the pottery stall's
+  models and pictures for now (a model of its own can follow).
+- data/town/flowers.tres: the flower stall (花) is a shop of the "flowers" family now (was a decoration); hydrangeas
+  and chrysanthemums sell there. Flower stalls already placed become shops.
+- Shelves already holding moved goods sell them out; restocking follows the new families. Translated in nine
+  languages. Tests 396 pass (+ the known placeholder budget).

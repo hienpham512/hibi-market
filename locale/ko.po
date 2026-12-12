@@ -2199,6 +2199,9 @@ msgstr "랭크마다 물건이 3% 더 비싸게 팔려요."
 msgid "Goods sell for 8% more."
 msgstr "물건이 8% 더 비싸게 팔려요."
 
+msgid "Goods stall"
+msgstr "잡화 노점"
+
 msgid "Goro"
 msgstr "고로"
 
@@ -6027,6 +6030,12 @@ msgstr "개당"
 msgid "each keeps the line waiting %d s longer"
 msgstr "좌석마다 줄이 %d초 더 기다려요"
 
+msgid "farm goods"
+msgstr "농장 물품"
+
+msgid "flowers"
+msgstr "꽃"
+
 msgid "food buyers sit down to eat"
 msgstr "음식을 산 손님은 앉아서 먹어요"
 
@@ -6035,6 +6044,9 @@ msgstr "직접 사용"
 
 msgid "found %s ago"
 msgstr "%s 전에 주움"
+
+msgid "goods"
+msgstr "물품"
 
 msgid "grow rice in the fields."
 msgstr "논에서 쌀을 키우세요."

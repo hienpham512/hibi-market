@@ -2199,6 +2199,9 @@ msgstr "ランクごとに品物が3%高く売れます。"
 msgid "Goods sell for 8% more."
 msgstr "品物が8%高く売れます。"
 
+msgid "Goods stall"
+msgstr "雑貨の屋台"
+
 msgid "Goro"
 msgstr "吾郎"
 
@@ -6027,6 +6030,12 @@ msgstr "ずつ"
 msgid "each keeps the line waiting %d s longer"
 msgstr "1席ごとに列が%d秒長く待ってくれます"
 
+msgid "farm goods"
+msgstr "農場の品"
+
+msgid "flowers"
+msgstr "花"
+
 msgid "food buyers sit down to eat"
 msgstr "食べ物を買った人は座って食べます"
 
@@ -6035,6 +6044,9 @@ msgstr "自分で使う"
 
 msgid "found %s ago"
 msgstr "%s前に拾った"
+
+msgid "goods"
+msgstr "品物"
 
 msgid "grow rice in the fields."
 msgstr "田んぼでお米を育てましょう。"

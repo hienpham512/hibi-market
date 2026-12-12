@@ -3436,7 +3436,8 @@ func _town_types(kind: int) -> Array[TownBuildingData]:
 	return out
 
 
-const FAMILY_NAMES: Dictionary = {"vegetable": "vegetables", "sweets": "sweet treats", "tea": "teas", "tofu": "tofu goods"}  # i18n
+const FAMILY_NAMES: Dictionary = {"vegetable": "vegetables", "sweets": "sweet treats", "tea": "teas", "tofu": "tofu goods",  # i18n
+	"goods": "farm goods", "flowers": "flowers"}  # i18n
 
 
 func _town_hint(t: TownBuildingData) -> String:

@@ -2199,6 +2199,9 @@ msgstr "Товары продаются на 3% дороже за ранг."
 msgid "Goods sell for 8% more."
 msgstr "Товары продаются на 8% дороже."
 
+msgid "Goods stall"
+msgstr "Лавка товаров"
+
 msgid "Goro"
 msgstr "Горо"
 
@@ -6027,6 +6030,12 @@ msgstr "за штуку"
 msgid "each keeps the line waiting %d s longer"
 msgstr "каждое удерживает очередь на %d с дольше"
 
+msgid "farm goods"
+msgstr "фермерские товары"
+
+msgid "flowers"
+msgstr "цветы"
+
 msgid "food buyers sit down to eat"
 msgstr "купившие еду садятся поесть"
 
@@ -6035,6 +6044,9 @@ msgstr "для вас"
 
 msgid "found %s ago"
 msgstr "найдено %s назад"
+
+msgid "goods"
+msgstr "товары"
 
 msgid "grow rice in the fields."
 msgstr "выращивайте рис на полях."

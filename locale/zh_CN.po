@@ -2199,6 +2199,9 @@ msgstr "每级货物售价高3%。"
 msgid "Goods sell for 8% more."
 msgstr "货物售价高8%。"
 
+msgid "Goods stall"
+msgstr "杂货摊"
+
 msgid "Goro"
 msgstr "吾郎"
 
@@ -6027,6 +6030,12 @@ msgstr "每个"
 msgid "each keeps the line waiting %d s longer"
 msgstr "每个座位让排队多等%d秒"
 
+msgid "farm goods"
+msgstr "农场物品"
+
+msgid "flowers"
+msgstr "花"
+
 msgid "food buyers sit down to eat"
 msgstr "买吃的客人会坐下来吃"
 
@@ -6035,6 +6044,9 @@ msgstr "供你使用"
 
 msgid "found %s ago"
 msgstr "%s前捡到"
+
+msgid "goods"
+msgstr "物品"
 
 msgid "grow rice in the fields."
 msgstr "在田里种稻米吧。"

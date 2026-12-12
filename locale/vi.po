@@ -2199,6 +2199,9 @@ msgstr "Mỗi bậc hàng bán đắt hơn 3%."
 msgid "Goods sell for 8% more."
 msgstr "Hàng bán đắt hơn 8%."
 
+msgid "Goods stall"
+msgstr "Sạp hàng hóa"
+
 msgid "Goro"
 msgstr "Goro"
 
@@ -6027,6 +6030,12 @@ msgstr "mỗi cái"
 msgid "each keeps the line waiting %d s longer"
 msgstr "mỗi chỗ giúp hàng chờ thêm %d giây"
 
+msgid "farm goods"
+msgstr "hàng nông trại"
+
+msgid "flowers"
+msgstr "hoa"
+
 msgid "food buyers sit down to eat"
 msgstr "người mua đồ ăn sẽ ngồi xuống ăn"
 
@@ -6035,6 +6044,9 @@ msgstr "để bạn dùng"
 
 msgid "found %s ago"
 msgstr "nhặt được %s trước"
+
+msgid "goods"
+msgstr "hàng hóa"
 
 msgid "grow rice in the fields."
 msgstr "hãy trồng lúa trên ruộng."

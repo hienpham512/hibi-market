@@ -2199,6 +2199,9 @@ msgstr "I prodotti si vendono il 3% in più per grado."
 msgid "Goods sell for 8% more."
 msgstr "I prodotti si vendono l'8% in più."
 
+msgid "Goods stall"
+msgstr "Bancarella di prodotti"
+
 msgid "Goro"
 msgstr "Goro"
 
@@ -6027,6 +6030,12 @@ msgstr "l'uno"
 msgid "each keeps the line waiting %d s longer"
 msgstr "ognuno fa aspettare la fila %d s in più"
 
+msgid "farm goods"
+msgstr "prodotti della fattoria"
+
+msgid "flowers"
+msgstr "fiori"
+
 msgid "food buyers sit down to eat"
 msgstr "chi compra cibo si siede a mangiare"
 
@@ -6035,6 +6044,9 @@ msgstr "per il tuo uso"
 
 msgid "found %s ago"
 msgstr "trovato %s fa"
+
+msgid "goods"
+msgstr "prodotti"
 
 msgid "grow rice in the fields."
 msgstr "coltiva riso nei campi."
