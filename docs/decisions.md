@@ -5360,3 +5360,18 @@ the wood texture, leaning together, and a small picture of the first good on the
 two bare slabs). It is gone: the stores' own models have a real menu board (slate face, pinned cards) and the goods
 show on the shelves (StockDisplay). StallDressing keeps only the lantern posts at a stall's front corners, for a
 stall with fewer than three lanterns of its own. Tests 371 pass (+ the known placeholder budget); smoke play: no errors.
+
+## D389 — Windows: cards updated in place, no blinking, clicks always land, the scroll stays (12 Dec 2026)
+The owner: "Hovering an item card or a button in a window, it blinks; sometimes a click does not respond; the list
+jumps up when I click something in a window." CatalogWindow refreshes twice a second. When anything a card said had
+changed (a timer, a count), it threw every card away and made new ones: the hovered card lost its look each half
+second (the blink), and a click pressed on an old card and let go on its new one was lost. Many cards' actions also
+call show_tab on the tab already shown, which always scrolled to the top.
+- When only what the cards say changed (the same cards, the same tree), the cards on screen take the fresh texts,
+  pictures, colours, enabled state, tooltips and actions (`pressed`, `toggled`; a node's own hover and press look
+  stay); the fresh ones go. Cards are made anew only when the set of cards itself changed, and the list then keeps
+  its place.
+- show_tab scrolls to the top only when the tab changes.
+- Test: tests/unit/test_catalog_refresh.gd (a card whose line changes each refresh stays the same node, says the new
+  line and runs the newest action once; a refresh of the same tab keeps the scroll). Tests 373 pass (+ the known
+  placeholder budget); build probe 81/81; smoke play no errors.

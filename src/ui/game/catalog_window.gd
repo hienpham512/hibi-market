@@ -134,10 +134,12 @@ func _ready() -> void:
 
 
 func show_tab(i: int) -> void:
+	var was: int = tab
 	tab = clampi(i, 0, maxi(0, tabs.size() - 1))
 	for k: int in _tab_buttons.size():
 		_tab_buttons[k].button_pressed = k == tab
-	_scroll.scroll_vertical = 0
+	if tab != was:  # (the owner, 12 Dec: "the scroll jumps up when I click something in a window": only a new tab
+		_scroll.scroll_vertical = 0  # starts at the top; refreshing the same one after a click keeps the place)
 	_rebuild()
 
 
@@ -168,6 +170,19 @@ func _rebuild() -> void:
 	(tabs[tab][2] as Callable).call(self)  # (the new cards go in the same frame the old ones leave: no blink)
 	_locked_last()
 	var new_nodes: Array[Node] = _grid.get_children() + _rows.get_children()
+	# The owner, 12 Dec ("hovering a card or a button blinks, and sometimes a click does nothing"): when only what the
+	# cards say changed (a timer, a count), the cards on screen are updated in place, their hover and a click under
+	# way kept. Before, every change made new cards: the hovered one lost its look each half second, and a click
+	# pressed on an old card and let go on its new one was lost.
+	if not was.is_empty() and _signature(new_nodes) != was and _same_shape(old_cards, _grid.get_children()) \
+			and _same_shape(old_rows, _rows.get_children()):
+		var fresh_cards: Array[Node] = _grid.get_children()
+		var fresh_rows: Array[Node] = _rows.get_children()
+		for k: int in fresh_cards.size():
+			_patch(old_cards[k], fresh_cards[k])
+		for k: int in fresh_rows.size():
+			_patch(old_rows[k], fresh_rows[k])
+		was = _signature(new_nodes)  # (now the old ones say the same: they stay, the new ones go)
 	if _signature(new_nodes) == was and not was.is_empty():
 		# polish-01 item 33 ("buttons blink on hover"): nothing changed, so the old cards stay (with their hover);
 		# swapping in new ones every half second dropped the hover look under a still mouse
@@ -179,9 +194,79 @@ func _rebuild() -> void:
 		for n: Node in old_rows:
 			_rows.add_child(n)
 		return
+	var at: int = _scroll.scroll_vertical
 	for n: Node in old_cards + old_rows:
 		n.queue_free()
+	_scroll.set_deferred(&"scroll_vertical", at)  # (a new set of cards keeps the place in the list)
 	UiStyle.recheck_hover(self)
+
+
+## A connection made for one node (bound to it, like UiMotion's tint): it stays with its own node.
+static func _bound_to_node(c: Callable) -> bool:
+	for arg: Variant in c.get_bound_arguments():
+		if arg is Node:
+			return true
+	return c.get_object() is Control
+
+
+## Do the two lists have the same nodes in the same tree (classes and children), whatever they say?
+static func _same_shape(a: Array[Node], b: Array[Node]) -> bool:
+	if a.size() != b.size():
+		return false
+	for k: int in a.size():
+		if not _same_node_shape(a[k], b[k]):
+			return false
+	return true
+
+
+static func _same_node_shape(a: Node, b: Node) -> bool:
+	if a.get_class() != b.get_class() or a.get_script() != b.get_script() or a.get_child_count() != b.get_child_count():
+		return false
+	for k: int in a.get_child_count():
+		if not _same_node_shape(a.get_child(k), b.get_child(k)):
+			return false
+	return true
+
+
+## The on-screen node takes what the fresh one says and does: texts, pictures, colours, enabled, tooltip, and its
+## buttons' actions (the fresh closures, with the fresh state).
+static func _patch(old: Node, fresh: Node) -> void:
+	if old is CanvasItem:
+		(old as CanvasItem).modulate = (fresh as CanvasItem).modulate
+		(old as CanvasItem).visible = (fresh as CanvasItem).visible
+	if old is Control:
+		var oc := old as Control
+		var fc := fresh as Control
+		oc.tooltip_text = fc.tooltip_text
+		oc.custom_minimum_size = fc.custom_minimum_size
+		for c: StringName in [&"font_color", &"font_hover_color", &"font_disabled_color"]:
+			if fc.has_theme_color_override(c):
+				oc.add_theme_color_override(c, fc.get_theme_color(c))
+	if old is Label:
+		(old as Label).text = (fresh as Label).text
+	elif old is RichTextLabel:
+		(old as RichTextLabel).text = (fresh as RichTextLabel).text
+	elif old is TextureRect:
+		(old as TextureRect).texture = (fresh as TextureRect).texture
+	elif old is Range:
+		(old as Range).max_value = (fresh as Range).max_value
+		(old as Range).value = (fresh as Range).value
+	if old is BaseButton:
+		var ob := old as BaseButton
+		var fb := fresh as BaseButton
+		ob.disabled = fb.disabled
+		if ob is Button:
+			(ob as Button).text = (fb as Button).text
+			(ob as Button).icon = (fb as Button).icon
+		for sig: StringName in [&"pressed", &"toggled"]:  # (what it does; its hover and press look stay its own)
+			for c: Dictionary in ob.get_signal_connection_list(sig):
+				if not _bound_to_node(c.callable):
+					ob.disconnect(sig, c.callable)
+			for c: Dictionary in fb.get_signal_connection_list(sig):
+				if not _bound_to_node(c.callable):
+					ob.connect(sig, c.callable)
+	for k: int in old.get_child_count():
+		_patch(old.get_child(k), fresh.get_child(k))
 
 
 ## Polish-02 #27 (the owner: "stores list the items available at the player's level first, locked items after"):
