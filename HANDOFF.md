@@ -1,5 +1,34 @@
 # HANDOFF — start here
 
+**Start here — 12 Dec, evening (animals, the Animal Studio, performance, levelling: D391–D401).** Same branch
+`feature/d247-overnight`; nothing pushed or merged: waiting for the owner's yes. Per task, how to test and what is left:
+`docs/progress/2026-12-12-animals-and-performance.md`.
+- **Animals (D391–D396):** every farm, pet and wild animal is now the owner's own Tripo model (art_source/ref, ref/v2;
+  not committed: the owner's files), rigged by `tools/blender/animals_tripo.py`: four-legged ones like the cow, birds
+  like the hen, the ones Tripo stood up (rabbit, hares, squirrel, tanuki, macaque, serow) on a two-legged skeleton that
+  waddles or hops. The batch came out facing +X: `turn=-90`. 15k triangles each (D399). Prompts for more:
+  `docs/animal-prompts.md` (animals, pets that come with customers, rig-ready regenerations).
+- **Bugs (D398):** drawn and rigged here (`tools/blender/bugs_rig.py`), chibi, every part on its own bone, keyed
+  fly or crawl, idle, eat, sleep.
+- **Animal Studio (D397):** Settings → Developer (dev builds only) → Animal Studio: every animal and bug, its actions,
+  Live, light; tweaks (size, speed, bone turns) saved to data/animals/fixes/<id>.tres and used by the game
+  (AnimalFix, AnimalBoneTurns). The Character Studio and the Characters viewer open from there too.
+- **Performance (D399–D400):** the 3D keeps within a pixel budget per graphics level on big and Retina screens (FSR,
+  UI sharp); Medium has no SSAO and 35% farm grass. Measured on a copy of the owner's save (`tools/smoke/save_fps.gd`,
+  `ab_fps.gd`): at 2560 × 1440 the frame went from 40 fps to 53–59. The Mac slows when it warms up (17 → 25–29 ms in
+  a minute) and when memory is short.
+- **Levelling (D401):** 200 × level^1.5 XP (the first curve, half as fast). docs/economy.md.
+Tests 382 pass (+ the known placeholder-budget failure); the Animal Studio probe passes.
+
+**NEXT**
+1. The owner reviews in play: the animals in the farm and the woods (not seen moving in a running game by Claude),
+   the bugs on the trees, the Animal Studio, the frame rate on their screen, the levelling pace.
+2. Regenerate in Tripo when the owner can: serow (still bear-like), goat and heron (not chibi), with the rig-ready
+   prompts; then swap them in (`animals_tripo.py` ITEMS).
+3. Pets that come with customers: the prompts are written and the ginger cat is built (pet_ginger_cat), the feature
+   is not; build it when the owner says.
+4. More frame time if needed: the market's draw calls in the owner's save (~4,500), shadows (2–3 ms), glow.
+
 **Start here — 12 Dec, early morning (polish-04 done: D361–D375).** Same branch `feature/d247-overnight`; nothing
 pushed or merged: waiting for the owner's yes. All 40 items of `docs/requests/polish-04.md` are built in its priority
 order; per item how to test, FPS before/after and the readings: `docs/progress/2026-12-12-polish-04.md`. New: one
