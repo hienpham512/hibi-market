@@ -5471,3 +5471,13 @@ committed. Tests 377 pass (+ the known placeholder budget); shot i4_cows (the te
   little past its edges so the texture's seams show no cracks). The painted texture is the model's colour map now
   (assets/models/animals/a02_cow_a02_cow_basecolor.png, extracted by Godot); its working copy in art_source/build is
   ignored. Shot cow_back.png.
+
+## D394 — The hen is the owner's own model too (12 Dec 2026)
+After round 1 of the procedural hen the owner put their own model in art_source/ref/cute chicken 3d model.glb ("use
+this"). Same path as the cow (D393): animals_tripo.py `from_tripo_bird` cleans and lightens it (30k vertices), sizes it
+0.45 m, reads the feet, the hips (where the legs enter the body), the head, the wings and the tail from the mesh,
+gives it the bird skeleton and bird_actions (waddling walk, idle, pecking, sleeping), material `Hen__character`, its
+textures extracted beside the model (a01_chicken_cute_chicken_3d_model_*). Its chest, neck and head bones point mostly
+forward: a near-upright bone gets its roll turned by the armature and its nod flips (the first build pecked
+upward). The procedural hen stays in animals_rig.py for reference, no longer built. New shot i4_hens (the hens by
+the coop's trough). Tests 377 pass (+ the known placeholder budget).

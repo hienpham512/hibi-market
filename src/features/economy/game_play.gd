@@ -7714,8 +7714,8 @@ func overnight_shot(name: String) -> void:
 					x += 1.6 if not id in ["a02_cow", "deer_a"] else 2.2
 				fb.camera.target_position = Vector3(0.0, 0, 16.0)
 				fb.camera.target_zoom = 0.12)
-		"i4_pens", "i4_cows", "i4_wild", "i4_bug":  # (polish-04 #22: live realistic animals and bugs)
-			if name in ["i4_pens", "i4_cows"]:
+		"i4_pens", "i4_cows", "i4_hens", "i4_wild", "i4_bug":  # (polish-04 #22: live realistic animals and bugs)
+			if name in ["i4_pens", "i4_cows", "i4_hens"]:
 				places.switch_to(&"farm")
 				game.level = 12
 				for id: String in ["chicken_coop", "cow_barn", "duck_house", "goat_shed", "sheep_fold", "rabbit_hutch"]:
@@ -7733,13 +7733,14 @@ func overnight_shot(name: String) -> void:
 					for card: Node in hud.find_children("*Card*", "", true, false):
 						if card is CanvasItem and card.has_method("close"):
 							card.call("close")
-					var cows: Array = fb.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path.ends_with("a02_cow.glb"))
+					var model: String = "a01_chicken.glb" if name == "i4_hens" else "a02_cow.glb"
+					var cows: Array = fb.find_children("*", "Node3D", true, false).filter(func(n: Node) -> bool: return n.scene_file_path.ends_with(model))
 					for c: Node in cows:
 						var ap: AnimationPlayer = AnimalMotion.player_of(c)
 						print("SHOT cow at ", (c as Node3D).global_position, " playing ", ap.current_animation if ap != null else "none")
-					if name == "i4_cows" and not cows.is_empty():
-						fb.camera.target_position = (cows[0] as Node3D).global_position + Vector3(1.0, 0, 0.5)
-						fb.camera.target_zoom = 0.03)
+					if name in ["i4_cows", "i4_hens"] and not cows.is_empty():
+						fb.camera.target_position = (cows[0] as Node3D).global_position + (Vector3(1.0, 0, 0.5) if name == "i4_cows" else Vector3(0.4, 0, 0.2))
+						fb.camera.target_zoom = 0.03 if name == "i4_cows" else 0.015)
 			else:
 				places.switch_to(&"forest")
 				get_tree().create_timer(2.0).timeout.connect(func() -> void:

@@ -203,7 +203,92 @@ def from_tripo(name, src, height, act=None, mat_name="Animal__character", spots=
     ar.export(name)
 
 
+def _load(src, height):
+    """The model imported, joined, cleaned, lightened, sized and standing on z = 0; returns it and its points."""
+    ar.reset()
+    bpy.ops.import_scene.gltf(filepath=src)
+    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in meshes:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    for o in list(bpy.data.objects):
+        if o != ob:
+            bpy.data.objects.remove(o)
+    ob.parent = None
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    dropped = _clean(ob)
+    dec = ob.modifiers.new("Lighter", "DECIMATE")
+    dec.ratio = min(1.0, 60000.0 / max(1, sum(len(p.vertices) - 2 for p in ob.data.polygons)))
+    bpy.ops.object.modifier_apply(modifier=dec.name)
+    pts = [v.co.copy() for v in ob.data.vertices]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    s = height / max(1e-6, hi.z - lo.z)
+    for v in ob.data.vertices:
+        v.co = Vector(((v.co.x - (lo.x + hi.x) * 0.5) * s, (v.co.y - (lo.y + hi.y) * 0.5) * s, (v.co.z - lo.z) * s))
+    print("TRIPO", os.path.basename(src), "dropped", dropped, "verts", len(ob.data.vertices))
+    return ob, [v.co.copy() for v in ob.data.vertices]
+
+
+def _mean(q, fallback):
+    return sum(q, Vector()) / len(q) if q else Vector(fallback)
+
+
+def from_tripo_bird(name, src, height, mat_name="Animal__character"):
+    """A bird from the owner's own model: its feet, hips, head, wings and tail read from the mesh; animals_rig's bird
+    skeleton (hips, chest, neck, head, both wings, a tail, three bones a leg) and keyed actions (a waddling walk, an
+    idle, pecking, sleeping)."""
+    ob, pts = _load(src, height)
+    H = height
+    ymin, ymax = min(p.y for p in pts), max(p.y for p in pts)
+    feet = {}
+    for sd, sx in (("L", -1), ("R", 1)):
+        feet[sd] = _mean([p for p in pts if p.z < 0.04 * H and p.x * sx > 0.0], (sx * 0.1 * H, 0, 0))
+    under = [p.z for p in pts if abs(p.x) < 0.04 * H and 0.08 * H < p.z < 0.5 * H]
+    hip_z = (min(under) if under else 0.2 * H) + 0.04 * H  # (where the legs go into the body)
+    BODY = _mean([p for p in pts if hip_z < p.z < 0.55 * H], (0, 0, 0.35 * H))
+    HEAD = _mean([p for p in pts if p.z > 0.68 * H and p.y < BODY.y + 0.05 * H], (0, -0.05 * H, 0.8 * H))
+    wings = {}
+    for sd, sx in (("L", -1), ("R", 1)):
+        side = [p for p in pts if p.x * sx > 0.0 and 0.25 * H < p.z < 0.6 * H]
+        far = max(side, key=lambda p: p.x * sx) if side else Vector((sx * 0.3 * H, 0, 0.4 * H))
+        wings[sd] = far
+    tail = _mean([p for p in pts if p.y > ymax - 0.08 * (ymax - ymin) and p.z > hip_z], (0, ymax, 0.4 * H))
+    print("TRIPO marks head", tuple(round(x, 2) for x in HEAD), "body", tuple(round(x, 2) for x in BODY), "hip", round(hip_z, 2),
+          "feet", {k: tuple(round(x, 2) for x in v) for k, v in feet.items()}, "tail", tuple(round(x, 2) for x in tail))
+    # (chest, neck and head kept shallow, pointing mostly forward: a near-upright bone gets its roll turned by the
+    # armature, which flips its nod; the cow had the same rule)
+    neck0 = Vector((0, HEAD.y + 0.12 * H, HEAD.z - 0.2 * H))
+    neck1 = Vector((0, HEAD.y - 0.06 * H, HEAD.z - 0.12 * H))
+    bones = [("Hips", (0, BODY.y + 0.08 * H, BODY.z), (0, BODY.y - 0.02 * H, BODY.z), None),
+             ("Chest", (0, BODY.y + 0.06 * H, BODY.z), (0, BODY.y - 0.12 * H, BODY.z + 0.08 * H), "Hips"),
+             ("Neck", tuple(neck0), tuple(neck1), "Chest"),
+             ("Head", tuple(neck1), tuple(HEAD + Vector((0, -0.3 * H, -0.06 * H))), "Neck"),
+             ("Tail1", (0, tail.y - 0.06 * H, tail.z), tuple(tail + Vector((0, 0.04 * H, 0.03 * H))), "Hips")]
+    for sd, sx in (("L", -1), ("R", 1)):
+        w = wings[sd]
+        bones.append((f"Wing{sd}", (w.x * 0.6, w.y - 0.04 * H, w.z + 0.08 * H), (w.x, w.y + 0.04 * H, w.z - 0.06 * H), "Chest"))
+        f = feet[sd]
+        knee = (hip_z + 0.06 * H) * 0.5
+        bones += [(f"Thigh{sd}", (f.x, f.y, hip_z + 0.06 * H), (f.x, f.y, knee), "Hips"),
+                  (f"Shin{sd}", (f.x, f.y, knee), (f.x, f.y, 0.03 * H), f"Thigh{sd}"),
+                  (f"Foot{sd}", (f.x, f.y, 0.03 * H), (f.x, f.y - 0.06 * H, 0.0), f"Shin{sd}")]
+    rig = ar.armature(bones)
+    body = ar.bind(ob, [], rig)
+    for m in body.data.materials:
+        if m is not None:
+            m.name = mat_name
+    ar.bird_actions(rig, dict(bob=0.01 * H, lie=hip_z * 0.7))
+    ar.export(name)
+
+
 ITEMS = {
+    "a01_chicken": lambda: from_tripo_bird("a01_chicken", os.path.join(ROOT, "art_source/ref/cute chicken 3d model.glb"), 0.45,
+                                           mat_name="Hen__character"),
     "a02_cow": lambda: from_tripo("a02_cow", os.path.join(ROOT, "art_source/ref/cute cow 3d model.glb"), 1.05, mat_name="Cow__character",
                                   spots=[((0.06, 0.12, 0.7), (0.11, 0.12, 0.07)),     # (across the top of the back)
                                          ((-0.07, 0.36, 0.62), (0.1, 0.07, 0.1)),    # (over the rump)
