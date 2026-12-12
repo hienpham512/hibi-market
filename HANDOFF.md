@@ -19,6 +19,12 @@ layout loop in PlaceBase._build_props); now once. Probe 59/59.
 **Then (D378):** the thing in hand stays in hand after placing (green / red at none: Buy one more); coins shown in
 build mode and in Place…. Probe 62/62.
 
+**Then (12 Dec, the owner's play-test fixes D379–D390):** build mode (moves, stalls' levels, sell at once, no NPCs),
+no street lantern strings, no rare-guest zoom, the Map button lists places (map removed), item names once on tiles,
+no hover on farm decorations, the stall serving bar (restaurants show the meal), no makeshift menu boards, windows
+update cards in place (no blink, clicks land, scroll kept), name plates fit on tall cast. Tests 377 (+ the known
+placeholder budget); build probe 81/81; smoke play no errors.
+
 **NEXT**
 1. The owner reviews (pictures in docs/screenshots/polish04/: a4_*, b3_*, g3_skills, f4_*, g4_*, h4_font_options,
    h4_lang_*, i4_*, l3_world_map, j3_land_office) and answers the readings; picks the font look; says yes to merge.
