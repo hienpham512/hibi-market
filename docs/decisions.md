@@ -5441,3 +5441,6 @@ skeleton, keyed actions, AnimalMotion plays them); the look follows the referenc
   with no bone weight goes to its nearest bone, tails set on the rump's real surface.
 - Icons from the new models (docs/screenshots/polish05/animals_icons.png). Tests 377 pass (+ the known placeholder
   budget); smoke play no errors; shots i4_cows (four cows by the trough, idle and eating), i4_pens.
+- Then (the owner: "remove the hairs, make it look cuter"): the cow has no crest; a bigger head (×1.14) on shorter
+  legs (×0.85), bigger eyes with a second small sparkle, soft pink blush on the cheeks, and the smile a smooth
+  modelled line set into the muzzle (`line_on`; painted, it was jagged at the mesh's resolution). Shot cow_cute.png.

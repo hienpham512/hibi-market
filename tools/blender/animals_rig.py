@@ -249,6 +249,29 @@ def paint(ob, colour_at, height, strand=260.0, seed=0.0, grain=0.0):
     me.color_attributes.active_color = attr
 
 
+def line_on(body, inside, points, r):
+    """A thin smooth line lying on the body (a smile): each point projected onto the surface from `inside`, a round
+    tube along them (a bevelled curve), a little sunk in."""
+    cu = bpy.data.curves.new("Line", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r
+    cu.bevel_resolution = 4
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(points) - 1)
+    for i, q in enumerate(points):
+        at = surface(body, inside, Vector(q) - Vector(inside), sink=r * 0.4)
+        sp.points[i].co = (at.x, at.y, at.z, 1.0)
+    sp.use_endpoint_u = True
+    sp.order_u = 3
+    ob = bpy.data.objects.new("Line", cu)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    return bpy.context.view_layer.objects.active
+
+
 def ring(centre, radius, tube_r, axis=(0, 0, 1), segs=48, tsegs=16):
     """A torus (a collar) round `axis` through `centre`."""
     bpy.ops.mesh.primitive_torus_add(major_radius=radius, minor_radius=tube_r, major_segments=segs, minor_segments=tsegs, location=centre)
@@ -559,7 +582,17 @@ def chibi_quad(name, S):
     c.K, c.Z, c.HEAD, c.MUZ, c.S, c.fur = K, Z, HEAD, MUZ, S, S["fur"]
     c.mf = surface(body, MUZ, (0, -1, 0.05)) if mk != "pig" else surface(body, HEAD, (0, -1, -0.1))
     height = (Z + 0.1 + 0.64 * hs) * K
-    paint(body, lambda p, n: S["colour"](p, n, c), height, seed=2.0)
+    cheeks = []
+    if S.get("blush"):  # (soft round blush on each cheek, below and outside the eye)
+        for sx in (-1, 1):
+            cheeks.append(surface(body, HEAD, (sx * 0.85, -0.6, -0.22)))
+
+    def colour_at(p, n):
+        col = S["colour"](p, n, c)
+        for ch in cheeks:
+            col = col.lerp(S["blush"], (1.0 - _smooth(0.0, 0.07 * K, (p - ch).length)) * 0.75)
+        return col
+    paint(body, colour_at, height, seed=2.0)
     extras = []
     # feet: split hooves, or soft paws (the leg's own colour, a little darker underneath)
     if S.get("feet", "hoof") == "hoof":
@@ -585,10 +618,15 @@ def chibi_quad(name, S):
             e = uv_ball(tuple(at), er, (0.8, 0.6, 1.05))
             paint(e, lambda p, n: rgb(18, 16, 18), height)
         solid(f"Eye{sx}", e, "Head", None)
-        g = uv_ball(tuple(at + Vector((sx * er * 0.3, -er * 0.56, er * 0.46))), er * 0.2)
+        g = uv_ball(tuple(at + Vector((sx * er * 0.3, -er * 0.56, er * 0.46))), er * 0.24)
         solid(f"Glint{sx}", g, "Head", None)
         paint(g, lambda p, n: rgb(255, 255, 255) * 1.3, height)
         extras += [e, g]
+        if S.get("glint2"):  # (a second, smaller sparkle low on the eye: a softer, cuter look)
+            g2 = uv_ball(tuple(at + Vector((-sx * er * 0.25, -er * 0.6, -er * 0.35))), er * 0.11)
+            solid(f"Glint2{sx}", g2, "Head", None)
+            paint(g2, lambda p, n: rgb(255, 255, 255) * 1.2, height)
+            extras.append(g2)
     # nose for snouts: a dark round nose at the tip, a small mouth painted
     if mk in ("snout", "goat", "flat"):
         nt = surface(body, MUZ, (0, -1, 0.5), sink=0.01 * K)
@@ -681,6 +719,16 @@ def chibi_quad(name, S):
             base_c = S["forelock"]
             paint(lock, lambda p, n, hb=hb, tip=tip, base_c=base_c: base_c.lerp(base_c * 1.08, _smooth(0.0, 1.0, (p - hb).length / max(1e-6, (tip - hb).length))), height)
             extras.append(lock)
+    if S.get("smile"):  # (a smooth modelled smile on the muzzle's front)
+        w_, d_, l_ = S["smile"]
+        pts = []
+        for k_ in range(9):
+            t = -1.0 + k_ * 0.25
+            pts.append(c.mf + v(t * w_, 0.05, l_ - d_ * (1.0 - t * t)))
+        sm = line_on(body, MUZ, pts, 0.008 * K)
+        solid("Smile", sm, "Head", None)
+        paint(sm, lambda p, n: S.get("smile_c", DP), height)
+        extras.append(sm)
     if S.get("beard"):
         bt = surface(body, MUZ, (0, -0.4, -1.0), sink=0.01 * K)
         beard = cone(tuple(bt), tuple(bt + v(0, -0.02, -0.09)), 0.03 * K, 0.006 * K)
@@ -795,7 +843,6 @@ def cow_colour(p, n, c):
     for sx in (-1, 1):
         dn = Vector(((p.x - sx * 0.075 * K) / (0.022 * K), (p.y - mf.y) / (0.05 * K), (p.z - mf.z - 0.06 * K) / (0.03 * K))).length
         col = col.lerp(DP, 1.0 - _smooth(0.8, 1.0, dn))
-    col = col.lerp(DP, mouth(p, c, DP))
     dc = Vector((p.x / (0.15 * K), (p.y + 0.14 * K) / (0.15 * K), (p.z - (Z - 0.06) * K) / (0.15 * K))).length
     col = col.lerp(PK, (1.0 - _smooth(0.95, 1.0, dc)) * 0.85)
     if p.z < (Z - 0.12) * K and abs(p.y - 0.12 * K) < 0.13 * K and abs(p.x) < 0.13 * K:
@@ -804,9 +851,12 @@ def cow_colour(p, n, c):
 
 
 def a02_cow():
-    chibi_quad("a02_cow", dict(k=1.0, fur=WH, colour=cow_colour, muzzle="cow", ears="cup", horns="cow", forelock=rgb(212, 212, 220),
-                               bell=True, udder=True, tail="tuft", ear_inner=PK, ear_c=WH, eye_side=0.8, eye_up=0.05, eye_r=0.058, eye_sink=0.016,
-                               hs=1.05, lr=1.05, hoof=rgb(130, 124, 124), hoof_groove=rgb(80, 74, 74)))
+    # (the owner, 12 Dec: "remove the hair, make it look cuter": no crest; a bigger head on shorter legs, bigger shiny
+    # eyes, blush on the cheeks, a rounder smile)
+    chibi_quad("a02_cow", dict(k=1.0, fur=WH, colour=cow_colour, muzzle="cow", ears="cup", horns="cow",
+                               bell=True, udder=True, tail="tuft", ear_inner=PK, ear_c=WH, eye_side=0.8, eye_up=0.08, eye_r=0.07, eye_sink=0.018,
+                               hs=1.14, leg=0.85, lr=1.08, hoof=rgb(130, 124, 124), hoof_groove=rgb(80, 74, 74), blush=rgb(250, 182, 186),
+                               glint2=True, smile=(0.12, 0.045, -0.045), smile_c=rgb(206, 128, 132)))
 
 
 def _face_front(p, n, c, r=0.22):
