@@ -396,6 +396,9 @@ msgstr "またお菓子屋さんができた！私はモモ。あなたのお菓
 msgid "A thousand sold"
 msgstr "千個売れた"
 
+msgid "A tilled plot is ready for a seed."
+msgstr "耕した区画には種をまけます。"
+
 msgid "A town of friends"
 msgstr "仲間の町"
 
@@ -897,6 +900,9 @@ msgstr "買い取る"
 msgid "Buy one more"
 msgstr "もうひとつ買う"
 
+msgid "Buy rice seedlings at Tama's farm store."
+msgstr "タマの農具店で稲の苗を買いましょう。"
+
 msgid "Buy saplings"
 msgstr "苗を買う"
 
@@ -1113,11 +1119,17 @@ msgstr "伐採道具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "建築モードで自分の土地の木や岩を片付ける。木なら値段の半分が戻ります。"
 
+msgid "Click a bare plot: the hoe comes to hand and tills it."
+msgstr "むき出しの区画をクリック：鍬を手にして耕します。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "品物をクリックすると基本価格で1つ売ります。注文のほうが高く売れます。"
 
 msgid "Click a plot on the map to buy it"
 msgstr "地図の区画をクリックして買う"
+
+msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
+msgstr "田んぼ（水を張った四角）をクリックして植えます。田んぼは耕さなくて大丈夫。"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "動物をクリックするとエサやりや収穫ができます。小屋をクリックすると全員まとめてできます。"
@@ -1820,9 +1832,6 @@ msgstr "注文に応える"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
-
-msgid "Finish it now"
-msgstr "今すぐ終わらせる"
 
 msgid "Firefly"
 msgstr "蛍"
@@ -3801,6 +3810,9 @@ msgstr "農場に作物を2つ植える"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "空いている草地ならどこでも植えられます。%sで最初の実がなり、その後は%d個ずつ%sごとになります。"
 
+msgid "Plant rice in a paddy"
+msgstr "田んぼに稲を植える"
+
 msgid "Plant trees"
 msgstr "木を植える"
 
@@ -4130,9 +4142,6 @@ msgstr "縄"
 
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "おつかい係：品物がそろった注文を届けてくれます。"
-
-msgid "Rush"
-msgstr "急ぐ"
 
 msgid "Rush hour"
 msgstr "混雑時"
@@ -5111,6 +5120,9 @@ msgstr "セット3つ"
 
 msgid "Thriving"
 msgstr "栄える"
+
+msgid "Till a plot with the hoe"
+msgstr "鍬で区画を耕す"
 
 msgid "Till with the hoe"
 msgstr "くわで耕す"

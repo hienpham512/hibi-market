@@ -80,16 +80,18 @@ const POND_FISH: Dictionary = {"ayu": ["", 600], "carp": ["lake", 900], "shijimi
 ## Polish-02 #35 (the owner: "the right water for the right life"): the pond is fresh water: its own fish only. The sea's
 ## (nori, sea bream) come from the sea once it is open: the fishing boats sell them (#36).
 const SEA_CATCH: Array[String] = ["nori", "tai"]
-## The big field: 12 plots open, then blocks of 4 (cost, level for each block).
-## D135, Hibi Town's field: 13 plots open, then land in pieces: [coins, level, plots].
-const OPEN_PLOTS: int = 12
-## Polish-01 item 19 (the owner: "plots: start with 12; buy more one at a time, each costing more than the last, up to
-## 25; after 25 every plot costs the same"): [coins, level, plots] per step, one plot each (13 steps: 12 → 25). Past 25
-## a plot is placed anywhere at one price (FarmLandRules.EXTRA_FIELD). (Was 13 open and blocks of 5–10 up to 50.)
-const LAND_BLOCKS: Array = [[60, 1, 1], [80, 1, 1], [100, 2, 1], [130, 2, 1], [160, 3, 1], [200, 3, 1], [250, 4, 1],
-	[300, 4, 1], [360, 5, 1], [430, 5, 1], [500, 6, 1], [600, 6, 1], [700, 7, 1]]
-## The field's own plots (fixed places); the layout holds more (old saves), shown only while one still grows a crop.
-const FIELD_PLOTS: int = 25
+## D135, Hibi Town's field: plots open at the start, then land in pieces: [coins, level, plots].
+const OPEN_PLOTS: int = 15
+## Polish-04 #18 (the owner: "start with 15 plots; a plot group holds at most 50"; replaces polish-01 #19, keeping
+## Hibi Town's buying flow from polish-03 #30): 15 open, then one plot at a time, each a little dearer and some a level
+## later, up to the field's 50; then plots are placed anywhere (at most 50 of them). [coins, level, plots] per step.
+const LAND_BLOCKS: Array = [[60, 1, 1], [80, 1, 1], [102, 1, 1], [124, 1, 1], [148, 2, 1], [172, 2, 1], [198, 2, 1],
+	[224, 2, 1], [252, 3, 1], [280, 3, 1], [310, 3, 1], [340, 3, 1], [372, 4, 1], [404, 4, 1], [438, 4, 1], [472, 4, 1],
+	[508, 5, 1], [544, 5, 1], [582, 5, 1], [620, 5, 1], [660, 6, 1], [700, 6, 1], [742, 6, 1], [784, 6, 1], [828, 7, 1],
+	[872, 7, 1], [918, 7, 1], [964, 7, 1], [1012, 8, 1], [1060, 8, 1], [1110, 8, 1], [1160, 8, 1], [1212, 9, 1],
+	[1264, 9, 1], [1318, 9, 1]]
+## The field's own plots (fixed places: 10 × 5).
+const FIELD_PLOTS: int = 50
 ## D228 (the owner: "more plots to buy for rice too"): the first PADDIES_OPEN paddies are open; each block [coins,
 ## level, paddies] opens more.
 const PADDIES_OPEN: int = 4
@@ -170,13 +172,15 @@ func _plant(r: BackendRequest) -> BackendResult:
 		return _no(&"land_not_bought")
 	if r.payload.has("paddy_ordinal") and not paddy_open(game, int(r.payload.paddy_ordinal)):
 		return _no(&"land_not_bought")  # (D228)
-	if not crop.paddy and game.untilled.has(field):  # (bare soil after a harvest: the hoe first, like Hibi Town: D136)
+	if not crop.paddy and game.is_untilled(field):  # (bare soil: the hoe first, like Hibi Town: D136, polish-04 #17)
 		return _no(&"not_tilled")
 	if int(game.seeds.get(String(crop.id), 0)) <= 0:  # (a seed packet from the farm store, game-flow v3 section 7)
 		return _no(&"no_seeds")
 	game.seeds[String(crop.id)] = int(game.seeds[String(crop.id)]) - 1
 	game.fields[field] = {"crop": String(crop.id), "planted_at": game.now()}
 	game.record(&"plant")
+	if crop.paddy:
+		game.record(&"plant_rice")  # (polish-04 #17: the chapter's "Plant rice in a paddy")
 	return _ok()
 
 
@@ -190,9 +194,9 @@ func _till(r: BackendRequest) -> BackendResult:
 		return _no(&"land_not_bought")
 	if game.fields.has(field):
 		return _no(&"field_busy")
-	if not game.untilled.has(field):
+	if not game.is_untilled(field):
 		return _no(&"already_tilled")
-	game.untilled.erase(field)
+	game.set_tilled(field, true)
 	game.add_xp(1)
 	game.record(&"till")
 	return _ok()
@@ -222,9 +226,9 @@ func _harvest(r: BackendRequest) -> BackendResult:
 	game.field_last[field] = String(crop.id)  # (field hands replant what grew here: D90)
 	game.fields.erase(field)
 	if not crop.paddy and not game.quick():  # (the plot is bare soil again: hoe it before the next seed, D136)
-		game.untilled[field] = true
+		game.set_tilled(field, false)
 	game.add_item(crop.id, crop.harvest)
-	game.add_xp(crop.xp * crop.harvest)
+	game.add_xp(crop.xp)  # (polish-04 #39: a field's harvest gives its crop's XP once, not per piece)
 	game.record(&"harvest")
 	game.record(StringName("grow_" + String(crop.id)), crop.harvest)  # (the Harvest Book: D98)
 	game.tally("harvests", crop.harvest)
@@ -1405,7 +1409,7 @@ static func plot_open(state: GameState, ordinal: int) -> bool:
 
 ## How many plots of the field are open: the first ones, and each piece of land bought.
 static func open_plots(state: GameState) -> int:
-	return OPEN_PLOTS + state.field_bought.size()
+	return OPEN_PLOTS + state.field_bought.filter(func(o: Variant) -> bool: return int(o) >= OPEN_PLOTS).size()
 
 
 ## Every plot of the field (open or not).
@@ -1701,6 +1705,12 @@ static func rush_left(state: GameState, kind: String, key: String) -> int:
 			if i < 0 or i >= list.size() or int(list[i]) == 0:
 				return 0
 			return maxi(0, int(list[i]) - state.now())
+		"job":  # (polish-04 #19: any making place of a factory: "<workshop>#<place>")
+			var jobs: Array = _jobs(state, key.get_slice("#", 0))
+			var j: int = int(key.get_slice("#", 1))
+			if j < 0 or j >= jobs.size():
+				return 0
+			return maxi(0, int(jobs[j].start) + int(jobs[j].seconds) - state.now())
 	return 0
 
 
@@ -1737,6 +1747,12 @@ func _rush(r: BackendRequest) -> BackendResult:
 		"animal":
 			var list: Array = pen(game, key.get_slice(":", 0))
 			list[int(key.get_slice(":", 1))] = game.now()
+		"job":
+			var ws: String = key.get_slice("#", 0)
+			var all: Array = _jobs(game, ws)
+			var j: int = int(key.get_slice("#", 1))
+			all[j]["start"] = int(all[j].start) - left
+			_set_jobs(ws, all)
 	game.record(&"rush")
 	var out := _ok()
 	out.data = {"seconds": left}

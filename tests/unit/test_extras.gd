@@ -48,6 +48,7 @@ func test_special_doubles_and_fair() -> void:
 func test_blessing_and_achievements() -> void:
 	_setup()
 	game.seeds = {"daikon": 1}
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	clock.time += 30
 	var g: float = MarketRules.growth(game, "farm:1")

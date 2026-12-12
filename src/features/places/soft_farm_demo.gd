@@ -71,7 +71,7 @@ func run(on: Places, to_folder: String) -> void:
 				var key: String = GamePlay.field_key(i)
 				if plot_n % 3 == 0:
 					game.fields.erase(key)
-					game.untilled[key] = true
+					game.set_tilled(key, false)
 				plot_n += 1
 		game.notify()
 		places.hud.visible = true
@@ -88,7 +88,7 @@ func run(on: Places, to_folder: String) -> void:
 		for i: int in farm.layout.pieces.size():  # (every plot ripe: each crop's last stage)
 			if farm.layout.pieces[i].kind == PlacePiece.Kind.FIELD:
 				var key: String = GamePlay.field_key(i)
-				game.untilled.erase(key)
+				game.set_tilled(key, true)
 				game.fields[key] = {"crop": ripe_crops[ri % ripe_crops.size()], "planted_at": game.now() - 100000}
 				ri += 1
 		for i: int in farm.layout.pieces.size():  # (the paddies' rice, ripe: D153)

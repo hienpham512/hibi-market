@@ -98,6 +98,10 @@ var orders: Array = []                # [{id, items: {item: count}, coins, xp, f
 var next_order_at: int = 0            # UTC: when an empty order slot fills again
 var prices: Dictionary = {}           # good id -> -1 lower, 1 higher (absent: the suggested price; D102)
 var untilled: Dictionary = {}         # field key -> true: bare soil after a harvest, to hoe (D136)
+## Polish-04 #17 (the owner: "plots start untilled, new plots and the plots at the start of the game"): from this save
+## on, a plot is bare soil until it is tilled (`tilled`); older saves keep their own (`untilled`, D136).
+var soil_v2: bool = true
+var tilled: Dictionary = {}           # field key -> true: hoed, ready for a seed (soil_v2)
 var factory_steps: Dictionary = {}    # factory id -> its upgrade step (MarketRules.FACTORY_STEPS, D123)
 var setups: Dictionary = {}           # store id -> {order: [good ids], qty: {good id -> count}}: its setup card (D111)
 var last_setups: Dictionary = {}      # the setups at the last market's close ("Same as last market")
@@ -213,8 +217,10 @@ func now() -> int:
 
 
 ## XP needed to reach the next level (docs/economy.md: 100 × n^1.5, gentler for the first playable).
+## Polish-04 #39 (the owner: "slower levelling: planting crops alone must not reach level 2; about 20–30 minutes for
+## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens). See economy.md.
 static func xp_for(at_level: int) -> int:
-	return int(40.0 * pow(at_level, 1.5))
+	return int(round(500.0 * pow(at_level, 1.6) / 10.0)) * 10
 
 
 func add_xp(amount: int) -> void:
@@ -496,7 +502,7 @@ func _base_dict() -> Dictionary:
 		"storehouse_level": storehouse_level, "staff": staff, "field_last": field_last, "last_visit": last_visit, "gifts_at": gifts_at, "waters_open": waters_open, "fished": fished, "blessing_until": blessing_until,
 		"achievements": achievements, "lifetime": lifetime, "fair_prizes": fair_prizes, "stock": stock, "building_levels": building_levels, "decor_owned": decor_owned,
 		"edits": edits, "goal_progress": goal_progress, "goals_done": goals_done, "met": met, "orders": orders,
-		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
+		"next_order_at": next_order_at, "prices": prices, "setups": setups, "factory_steps": factory_steps, "untilled": untilled, "soil_v2": soil_v2, "tilled": tilled, "last_setups": last_setups, "saved_at": now(), "lots": lots, "residents": residents,
 		"next_move_in": next_move_in, "farm_land": farm_land, "paddy_land": paddy_land, "farm_built": farm_built,
 		"animals": animals, "pen_size": pen_size, "pond_fish": pond_fish, "pond_raising": pond_raising, "animals_bought": animals_bought, "daily": daily, "pets": pets, "books_claimed": books_claimed, "traps": traps,
 		"chapter": chapter, "story_seen": story_seen, "market_pieces": market_pieces, "build_inventory": build_inventory,
@@ -555,6 +561,8 @@ func from_dict(d: Dictionary) -> void:
 	setups = d.get("setups", {})
 	factory_steps = _ints(d.get("factory_steps", {}))
 	untilled = d.get("untilled", {})
+	soil_v2 = bool(d.get("soil_v2", false))  # (an older save: its plots as they were)
+	tilled = d.get("tilled", {})
 	if not d.has("factory_steps"):  # (before D123: a factory's look level 1-3 becomes its upgrade step 1, 3, 6)
 		for ws: String in MarketRules.FACTORY_PRICE:
 			var lv: int = int(building_levels.get("farm:" + ws, 1))
@@ -653,3 +661,22 @@ func load_game() -> bool:
 		return false
 	from_dict(d)
 	return true
+
+
+## Polish-04 #17: is this plot bare soil (to till before planting)?
+func is_untilled(key: String) -> bool:
+	return not tilled.has(key) if soil_v2 else untilled.has(key)
+
+
+## Polish-04 #17: a plot tilled (true) or bare again after a harvest (false).
+func set_tilled(key: String, on: bool) -> void:
+	if soil_v2:
+		if on:
+			tilled[key] = true
+		else:
+			tilled.erase(key)
+	elif on:
+		untilled.erase(key)
+	else:
+		untilled[key] = true
+

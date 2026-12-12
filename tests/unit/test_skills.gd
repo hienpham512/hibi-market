@@ -51,6 +51,7 @@ func test_effects_are_the_rules() -> void:
 	game.level = 10
 	game.seeds = {"daikon": 5}
 	var crop: ItemData = game.items[&"daikon"]
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false, "ordinal": 0})
 	clock.time += int(crop.grow_seconds * 0.9)
 	assert_true(MarketRules.growth(game, "farm:1") < 1.0, "not grown yet")

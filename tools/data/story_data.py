@@ -20,7 +20,10 @@ CHAPTERS = [
     ], [
         # polish-03 #35 (the owner: "the chapters are the tutorial: fewer, quicker steps early on"): two plots, then
         # mochi; while the first chapter lasts, crops and jobs take seconds (GameState.quick)
+        # polish-04 #17 (the owner: "plots start untilled; add chapter tasks for till a plot and plant rice")
+        ("c1_till", "Till a plot with the hoe", "till", 1, 10, 0, 3, False),
         ("c1_plant", "Plant 2 crops at the farm", "plant", 2, 20, 0, 5, False),
+        ("c1_rice", "Plant rice in a paddy", "plant_rice", 1, 20, 0, 5, False),
         ("c1_harvest", "Harvest 2 fields", "harvest", 2, 20, 0, 5, False),
         ("c1_mochi", "Make mochi at the sweets kitchen", "make_mochi", 1, 40, 0, 10, False),
     ], ["f05_tama|The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."]),

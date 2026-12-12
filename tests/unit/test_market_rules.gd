@@ -98,7 +98,7 @@ func test_goals_orders_and_prices() -> void:
 	assert_eq(_ask(&"claim_goal", {"goal": "c1_plant"}).error, &"bad_request", "claimed once")
 	assert_eq(_ask(&"claim_goal", {"goal": "c2_sell"}).error, &"bad_request", "only the current chapter's goals")
 	assert_eq(_ask(&"next_chapter", {}).error, &"not_ready", "the chapter goes on until all its goals are claimed")
-	for id: String in ["c1_harvest", "c1_mochi"]:
+	for id: String in ["c1_till", "c1_rice", "c1_harvest", "c1_mochi"]:
 		game.goal_progress[id] = 9
 		_ask(&"claim_goal", {"goal": id})
 	assert_true(_ask(&"next_chapter", {}).accepted and game.chapter == 2, "chapter 2")
@@ -162,11 +162,11 @@ func test_building_the_town() -> void:
 func test_the_farm_grows() -> void:
 	_setup()
 	game.coins = 2000
-	assert_true(MarketRules.plot_open(game, 11) and not MarketRules.plot_open(game, 12), "twelve plots open (polish-01 item 19)")
-	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 12}).error, &"land_not_bought", "not on land not bought")
+	assert_true(MarketRules.plot_open(game, 14) and not MarketRules.plot_open(game, 15), "fifteen plots open (polish-04 #18)")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 15}).error, &"land_not_bought", "not on land not bought")
 	game.level = 1
 	var price0: int = int(MarketRules.LAND_BLOCKS[0][0])
-	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 12) and not MarketRules.plot_open(game, 13), "one more plot")
+	assert_true(_ask(&"buy_land", {"block": 0}).accepted and MarketRules.plot_open(game, 15) and not MarketRules.plot_open(game, 16), "one more plot")
 	assert_eq(_ask(&"buy_land", {"block": 0}).error, &"bad_request", "each once, in order")
 	assert_true(int(MarketRules.LAND_BLOCKS[1][0]) > price0, "the next costs more")
 	game.level = 2
@@ -216,14 +216,24 @@ func test_friends() -> void:
 	game.free()
 
 
+func test_old_saves_keep_their_soil() -> void:  # (polish-04 #17: an older save's plots stay as they were)
+	_setup()
+	game.soil_v2 = false
+	game.seeds["daikon"] = 1
+	assert_true(_ask(&"plant", {"field": "farm:41", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "an old save's plot: planted at once")
+	game.free()
+
+
 func test_till_plant_harvest_like_hibi_town() -> void:  # (D136)
 	_setup()
 	game.seeds["daikon"] = 3
 	var item: ItemData = game.items[&"daikon"]
-	assert_true(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "a new plot starts tilled")
+	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).error, &"not_tilled", "polish-04 #17: a new plot starts untilled")
+	assert_true(_ask(&"till", {"field": "farm:40", "ordinal": 0}).accepted, "tilled first")
+	assert_true(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).accepted, "then planted")
 	clock.time += item.grow_seconds
 	assert_true(_ask(&"harvest", {"field": "farm:40"}).accepted, "harvested")
-	assert_true(game.untilled.has("farm:40"), "bare soil after the harvest")
+	assert_true(game.is_untilled("farm:40"), "bare soil after the harvest")
 	assert_eq(_ask(&"plant", {"field": "farm:40", "crop": "daikon", "paddy": false, "ordinal": 0}).error, &"not_tilled", "the hoe first")
 	assert_true(_ask(&"till", {"field": "farm:40", "ordinal": 0}).accepted, "tilled")
 	assert_eq(_ask(&"till", {"field": "farm:40", "ordinal": 0}).error, &"already_tilled", "once")

@@ -8,7 +8,7 @@ extends RefCounted
 ## Where a goal is done: "farm", "market" or "".
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
-	if kind in ["plant", "harvest", "build_chicken_coop"] or kind.begins_with("make_"):
+	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop"] or kind.begins_with("make_"):
 		return "farm"
 	if kind in ["level"]:
 		return ""
@@ -29,6 +29,14 @@ static func steps(g: GoalData) -> Array:
 				["shop", GameLanguage.t("Tap Shop and buy seeds at Tama's farm store: they go in your hand.")],
 				["seed_bag", GameLanguage.t("Move over the empty fields and click: each one is planted.")],
 				["close", GameLanguage.t("Right-click or Esc to empty your hand.")]]
+		"till":  # (polish-04 #17: plots start as bare soil)
+			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
+				["hoe", GameLanguage.t("Click a bare plot: the hoe comes to hand and tills it.")],
+				["seed_bag", GameLanguage.t("A tilled plot is ready for a seed.")]]
+		"plant_rice":
+			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
+				["shop", GameLanguage.t("Buy rice seedlings at Tama's farm store.")],
+				["rice", GameLanguage.t("Click a rice paddy (the flooded squares) to plant them: paddies need no hoe.")]]
 		"harvest":
 			return [["farm", GameLanguage.t("Open the map (bottom left) and travel to the farm.")],
 				["clock", GameLanguage.t("Wait until a crop's picture bounces over its field.")],

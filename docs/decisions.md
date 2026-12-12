@@ -4996,3 +4996,58 @@ card per plot).
   the goal is done in another place, a dock button (Build, Orders), or a gold arrow bobbing over the building or
   field (the farm store when there are no seeds, the workshop that makes it, a stall) with its hover glow, for 6 s.
   The goal guide's "Go to the farm (top left)" now says "Open the map (bottom left) and travel to the farm".
+
+## D365 — Polish-04 #8–16: the build mode, the owner's flow (12 Dec 2026)
+
+Replaces polish-03 #4–11 (D345) where they differ. In the farm's and the market's build mode (the shared `BuildBar`):
+- **#8:** Place… opens on the owned things (the cards first); the Shop is a small button in the window's title row
+  (`CatalogWindow.head_extra`).
+- **#9:** picking an owned thing puts it in hand at once; right click or Esc lets go (the farm now hears the right
+  click too: a click, not a camera turn).
+- **#10:** every thing set down this session has a small ✕ over it; it goes back (the farm: its own undo step; the
+  market: `undo_place`, back to the inventory, or out of the cart).
+- **#11:** clicking a placed thing chooses it: a green footprint patch round it, as while placing, and small round
+  buttons over it with no card: ✕ (let go), Move, Sell, Put back (only those it can do; Destroy is gone from the row).
+  Right click or Esc lets go.
+- **#12:** trees planted on the grass can be chosen and moved (`move_tree` {from, to}: the same planting rules; the
+  tree keeps its kind, age and fruit). Tama's Trees tab has "Plant trees": tree build mode, where Place, the shop and
+  clicks are trees only.
+- **#13:** Save (a new button beside Discard): pays the cart (each chosen with its quantity), keeps every move, sale
+  and placement, and stays in build mode with a new session; no confirmation. Done and Discard still ask.
+- **#14:** beside Place… the thing in hand (picture, name, how many are left) and "Buy one more" (one into the cart).
+- **#15:** build mode only on the farm and in the market: no Build button elsewhere, `BuildMode.start` refuses other
+  places, G only works there. The farmhouse has its own interior build (#24).
+- **#16:** the default coop's and barn's old paddock segments are left out (their places in the layout stay: saves
+  use the indices). Every pen building carries its own fence (`PenFence`: a yard of 1 m segments with a gate, a
+  child of the model, so it moves with it); the animals graze inside their pen's own yard.
+- Also found: placing one's own piece in the market asked "Trade?" every time (an inventory piece counts as spent);
+  placing owned or cart pieces is now sent confirmed (nothing is paid there).
+Test: `tools/smoke/build_probe.gd` (Buy one more, the ✕, Save, a planted tree moved, the market's ✕ and Save: all pass).
+
+## D366 — Polish-04 #17, #18: plots start bare; 15 open, 50 to a group (12 Dec 2026)
+
+- **#17 (the owner: "plots start untilled, new plots and those at the start; add chapter tasks for till a plot and
+  plant rice"):** a new save marks plots tilled (`GameState.tilled`, `soil_v2`): every plot is bare until hoed, and
+  bare again after a harvest. Older saves keep their soil as it was (`untilled`). Chapter 1 now: Till a plot with the
+  hoe, Plant 2 crops, Plant rice in a paddy (paddies need no hoe; `plant_rice` is recorded), Harvest 2 fields, Make
+  mochi.
+- **#18 (replaces polish-01 #19, keeping polish-03 #30's flow):** 15 plots open; the field's other 35 bought one at a
+  time, each dearer (60 → 1,318), a level later every four; then plots placed anywhere, at most 50. Old saves keep what
+  they bought (and gain the new open ones).
+- Tests: `test_polish04_rules.gd`, `test_market_rules.gd` (old saves keep their soil).
+
+## D367 — Polish-04 #39: slower levelling (12 Dec 2026)
+
+- **The owner:** "planting crops alone must not reach level 2; about 20–30 minutes for level 2; later levels slower;
+  show the curve in the decision."
+- `xp_for(n) = 500 × n^1.6` (tens): L1→2 500, →3 1,520, →4 2,900, →5 4,590, →6 6,570, →7 8,790, →8 11,250, →9 13,930,
+  →10 16,820, →11 19,910, L15→16 38,080, L20→21 60,340. A field's harvest gives its crop's XP once (was XP × pieces).
+- A full 15-plot field harvested gives ~30 XP; with chapter 1–2's goals, the first goods, sales and orders, level 2
+  comes after about 20–30 minutes. Test: a full field alone stays under a quarter of level 2.
+
+## D368 — Polish-04 #19: Rush on every timer; one Rush button (12 Dec 2026)
+
+- Every making place of a factory has its own Rush (`rush` kind "job", key "<workshop>#<place>"; the other places
+  keep running); fields and pens keep theirs (in their bubble).
+- One Rush button everywhere (`UiStyle.rush_button`): a fixed 96 × 32 button, a filled golden lightning (new art
+  `rush.png`), the price and the coin (or kokorozuke) picture. No size change on hover (#6).

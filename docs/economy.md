@@ -24,8 +24,13 @@ All values live in Resources under `data/` so they can be balanced without code.
 
 Rule of thumb: product price ≈ ingredient value × 1.3–1.6, plus a time bonus.
 
-## Town level
-- XP needed for level n: `100 × n^1.5` (starting curve).
+## Town level (polish-04 #39, D367)
+- XP needed from level n to n+1: `500 × n^1.6`, rounded to tens (`GameState.xp_for`). Planting gives no XP; a field's
+  harvest gives its crop's XP once (daikon 2), not per piece.
+- The curve: L1→2 500 · L2→3 1,520 · L3→4 2,900 · L4→5 4,590 · L5→6 6,570 · L6→7 8,790 · L7→8 11,250 · L8→9 13,930 ·
+  L9→10 16,820 · L10→11 19,910 · L15→16 38,080 · L20→21 60,340 (to level 10: 86,780 in all).
+- Level 2 in about 20–30 minutes: a full field of 15 plots harvested is ~30 XP (a few minutes), chapter 1's five
+  goals 28 XP, mochi and the first goods 2–6 XP each, the first sales 1 XP each, the first orders 5–20.
 - Each level unlocks a store, recipe, decoration or farm plot.
 
 ## Store upgrades
@@ -91,12 +96,14 @@ special.
 Shop shelves by level: 5×15, 6×25, 8×35, 10×50 (goods × each); restaurant menus 4×12, 5×18, 6×26, 8×36. A place's
 upgrade costs 100·n^1.9 coins. Selling a placed piece gives back half its price (D283).
 
-## Rush (polish-01 item 18, D285)
+## Rush (polish-01 item 18, D285; polish-04 #19, D368)
 Finishing a timer now costs 6 coins per minute left (at least 1) or 1 kokorozuke per 5 minutes left (at least 1).
+Every timer can be rushed: a field, a pen's animal, and every making place of a factory (each its own price).
 
-## Plots (polish-01 item 19, D288)
-12 open; then one plot at a time up to 25: 60, 80, 100, 130, 160, 200, 250, 300, 360, 430, 500, 600, 700 coins (levels
-1–7). Past 25, each plot placed anywhere costs 400.
+## Plots (polish-04 #17–18, D366; was polish-01 item 19, D288)
+15 open, all bare soil (till them first). Then one plot at a time up to the field's 50: `60 + 20k + k²/2` coins for the
+k-th (60, 80, 102 … 1,318), a level later every four (levels 1–9). Past 50, each plot placed anywhere costs 400, at
+most 50 of them.
 
 ## Forest and tools (polish-01 items 26–28, D292)
 - Forest spots grow back after 10 minutes. Wood, stone and bamboo give 2–3 each; yomogi herbs 2 (6 coins each);

@@ -396,6 +396,9 @@ msgstr "¡Otra vez una tienda de dulces! Soy Momo. Mantendré sus estantes lleno
 msgid "A thousand sold"
 msgstr "Mil vendidos"
 
+msgid "A tilled plot is ready for a seed."
+msgstr "Una parcela labrada está lista para una semilla."
+
 msgid "A town of friends"
 msgstr "Un pueblo de amigos"
 
@@ -897,6 +900,9 @@ msgstr "Comprarla del todo"
 msgid "Buy one more"
 msgstr "Comprar uno más"
 
+msgid "Buy rice seedlings at Tama's farm store."
+msgstr "Compra plantones de arroz en la tienda de Tama."
+
 msgid "Buy saplings"
 msgstr "Comprar plantones"
 
@@ -1113,11 +1119,17 @@ msgstr "Herramienta de desbroce"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Despeja un árbol o una roca en tu terreno en modo construcción; se devuelve la mitad del precio del árbol."
 
+msgid "Click a bare plot: the hoe comes to hand and tills it."
+msgstr "Haz clic en una parcela desnuda: tomas la azada y la labras."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Haz clic en un producto para vender uno a precio base. Los pedidos pagan más."
 
 msgid "Click a plot on the map to buy it"
 msgstr "Haz clic en una parcela del mapa para comprarla"
+
+msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
+msgstr "Haz clic en un arrozal (los cuadros inundados) para plantar: no necesitan azada."
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Haz clic en un animal para alimentarlo o recoger lo que da; haz clic en su gallinero o establo para alimentarlos y recogerlo todo."
@@ -1820,9 +1832,6 @@ msgstr "Completar el pedido"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Buenos productos, buena gente. ¡Volveré cada semana!"
-
-msgid "Finish it now"
-msgstr "Terminar ya"
 
 msgid "Firefly"
 msgstr "Luciérnaga"
@@ -3801,6 +3810,9 @@ msgstr "Plantar 2 cultivos en la granja"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Plántalo en cualquier hierba libre: primer fruto en %s, luego %d frutos cada %s."
 
+msgid "Plant rice in a paddy"
+msgstr "Planta arroz en un arrozal"
+
 msgid "Plant trees"
 msgstr "Plantar árboles"
 
@@ -4130,9 +4142,6 @@ msgstr "Cuerda"
 
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Hace recados: entrega tus pedidos en cuanto los productos están listos."
-
-msgid "Rush"
-msgstr "Acelerar"
 
 msgid "Rush hour"
 msgstr "Hora punta"
@@ -5111,6 +5120,9 @@ msgstr "Tres conjuntos"
 
 msgid "Thriving"
 msgstr "floreciente"
+
+msgid "Till a plot with the hoe"
+msgstr "Labra una parcela con la azada"
 
 msgid "Till with the hoe"
 msgstr "Labrar con la azada"

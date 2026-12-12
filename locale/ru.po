@@ -396,6 +396,9 @@ msgstr "Снова кондитерская! Я Момо. Полки всегд�
 msgid "A thousand sold"
 msgstr "Тысяча продаж"
 
+msgid "A tilled plot is ready for a seed."
+msgstr "Вспаханная грядка готова к посеву."
+
 msgid "A town of friends"
 msgstr "Город друзей"
 
@@ -897,6 +900,9 @@ msgstr "Выкупить"
 msgid "Buy one more"
 msgstr "Купить ещё один"
 
+msgid "Buy rice seedlings at Tama's farm store."
+msgstr "Купите рассаду риса в лавке Тамы."
+
 msgid "Buy saplings"
 msgstr "Купить саженцы"
 
@@ -1113,11 +1119,17 @@ msgstr "Инструмент расчистки"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Убирает дерево или камень на своей земле в режиме стройки; за дерево вернётся половина цены."
 
+msgid "Click a bare plot: the hoe comes to hand and tills it."
+msgstr "Нажмите на голую грядку: в руке мотыга, и вы её вскапываете."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Нажмите на товар, чтобы продать один по базовой цене. Заказы платят больше."
 
 msgid "Click a plot on the map to buy it"
 msgstr "Нажмите на участок на карте, чтобы купить"
+
+msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
+msgstr "Нажмите на рисовое поле (залитые квадраты), чтобы посадить: мотыга не нужна."
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Нажмите на животное, чтобы покормить его или собрать то, что оно даёт; нажмите на курятник или коровник, чтобы покормить всех и собрать всё."
@@ -1820,9 +1832,6 @@ msgstr "Выполнить заказ"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
-
-msgid "Finish it now"
-msgstr "Закончить сейчас"
 
 msgid "Firefly"
 msgstr "Светлячок"
@@ -3801,6 +3810,9 @@ msgstr "Посадить 2 культуры на ферме"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Сажайте на любую свободную траву: первые плоды через %s, затем по %d плодов каждые %s."
 
+msgid "Plant rice in a paddy"
+msgstr "Посадите рис на рисовом поле"
+
 msgid "Plant trees"
 msgstr "Сажать деревья"
 
@@ -4130,9 +4142,6 @@ msgstr "Верёвка"
 
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Бегает по поручениям: доставляет ваши заказы, как только товар готов."
-
-msgid "Rush"
-msgstr "Ускорить"
 
 msgid "Rush hour"
 msgstr "Час пик"
@@ -5111,6 +5120,9 @@ msgstr "Три набора"
 
 msgid "Thriving"
 msgstr "цветущий"
+
+msgid "Till a plot with the hoe"
+msgstr "Вскопайте грядку мотыгой"
 
 msgid "Till with the hoe"
 msgstr "Вскопать мотыгой"

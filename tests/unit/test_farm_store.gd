@@ -31,10 +31,12 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 
 func test_seed_packets() -> void:
 	_setup()
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	assert_eq(_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false}).error, &"no_seeds", "no seed, no planting")
 	var cost: int = (game.items[&"daikon"] as ItemData).seed_cost * 5
 	assert_true(_ask(&"buy_seeds", {"crop": "daikon", "count": 5}).accepted and game.coins == 500 - cost, "five packets bought")
 	assert_eq(int(game.today.spending.seeds), cost, "on the day's record")
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	assert_true(_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false}).accepted, "planted with a packet")
 	assert_eq(int(game.seeds.daikon), 4, "one used")
 	game.level = 1
@@ -53,6 +55,7 @@ func test_fertilizer() -> void:
 	game.seeds = {"daikon": 1}
 	assert_true(_ask(&"buy_farm_item", {"item": "fertilizer", "count": 3}).accepted and int(game.farm_items.fertilizer) == 3, "bought")
 	assert_eq(_ask(&"use_farm_item", {"item": "fertilizer", "field": "farm:1"}).error, &"not_growing", "only on a growing crop")
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	var before: float = MarketRules.growth(game, "farm:1")
 	assert_true(_ask(&"use_farm_item", {"item": "fertilizer", "field": "farm:1"}).accepted, "used")
@@ -127,6 +130,7 @@ func test_factory_upgrades_like_hibi_town() -> void:
 func test_rush_finishes_a_timer_now() -> void:  # (polish-01 item 18)
 	_setup()
 	game.seeds = {"daikon": 1}
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	var price: Vector2i = MarketRules.rush_price(game, "field", "farm:1")
 	assert_true(price.x > 0 and price.y > 0, "a price in coins and in kokorozuke")

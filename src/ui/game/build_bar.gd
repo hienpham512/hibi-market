@@ -30,7 +30,7 @@ const _WORDS: Array = ["Close", "Move", "Put back", "Sell (50%)", "Destroy", "Cl
 var _undo: Button
 var _redo: Button
 var _x: Button
-var _pill: UiPanel
+var _pill: PanelContainer
 var _pill_row: HBoxContainer
 var _session: BuildSession
 var _left_row: HBoxContainer
@@ -142,7 +142,7 @@ func _build(extras: Array) -> void:
 	discard.name = "Discard"
 	discard.pressed.connect(func() -> void: discard_pressed.emit())
 	row.add_child(Icons.captioned(discard, tr("Discard"), 62.0))
-	var save: Button = Icons.round_button("check", tr("Save: keep the layout now and go on building"), 44.0, &"default")
+	var save: Button = Icons.round_button("save", tr("Save: keep the layout now and go on building"), 44.0, &"default")
 	save.name = "Save"
 	save.pressed.connect(func() -> void: save_pressed.emit())
 	row.add_child(Icons.captioned(save, tr("Save"), 62.0))
@@ -155,7 +155,7 @@ func _build(extras: Array) -> void:
 	_x.visible = false
 	_x.pressed.connect(func() -> void: drop_pressed.emit())
 	add_child(_x)
-	_pill = UiPanel.make(&"tag", Vector4(0, 0, 0, 0))
+	_pill = PanelContainer.new()
 	_pill.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())  # (polish-04 #11: small buttons, no card behind)
 	_pill.name = "PiecePill"
 	_pill.visible = false

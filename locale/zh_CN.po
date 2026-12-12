@@ -396,6 +396,9 @@ msgstr "甜点铺又开了！我是桃。我会让货架摆满你的点心。"
 msgid "A thousand sold"
 msgstr "卖出一千件"
 
+msgid "A tilled plot is ready for a seed."
+msgstr "翻好的地块就可以播种了。"
+
 msgid "A town of friends"
 msgstr "朋友之镇"
 
@@ -897,6 +900,9 @@ msgstr "直接买下"
 msgid "Buy one more"
 msgstr "再买一个"
 
+msgid "Buy rice seedlings at Tama's farm store."
+msgstr "在阿玉的农场商店买稻苗。"
+
 msgid "Buy saplings"
 msgstr "买树苗"
 
@@ -1113,11 +1119,17 @@ msgstr "清理工具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
+msgid "Click a bare plot: the hoe comes to hand and tills it."
+msgstr "点击一块裸地：拿起锄头翻地。"
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "点击商品按基础价卖出一个。订单总是更赚。"
 
 msgid "Click a plot on the map to buy it"
 msgstr "点击地图上的地块购买"
+
+msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
+msgstr "点击稻田（灌水的方块）插秧：稻田不用锄。"
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "点击动物喂食或收取产物；点击鸡舍或牛棚可一次全部喂食和收取。"
@@ -1820,9 +1832,6 @@ msgstr "完成订单"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "好货，好人。我每周都会来！"
-
-msgid "Finish it now"
-msgstr "立即完成"
 
 msgid "Firefly"
 msgstr "萤火虫"
@@ -3801,6 +3810,9 @@ msgstr "在农场种2株作物"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "种在任何空草地上：%s后第一次结果，之后每次结%d个，每%s一次。"
 
+msgid "Plant rice in a paddy"
+msgstr "在稻田里种稻"
+
 msgid "Plant trees"
 msgstr "种树"
 
@@ -4130,9 +4142,6 @@ msgstr "绳子"
 
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "跑腿：货备齐后帮你送订单。"
-
-msgid "Rush"
-msgstr "加速"
 
 msgid "Rush hour"
 msgstr "高峰时段"
@@ -5111,6 +5120,9 @@ msgstr "三套装饰"
 
 msgid "Thriving"
 msgstr "兴旺的"
+
+msgid "Till a plot with the hoe"
+msgstr "用锄头翻一块地"
 
 msgid "Till with the hoe"
 msgstr "用锄头翻地"

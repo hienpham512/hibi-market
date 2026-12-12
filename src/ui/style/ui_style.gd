@@ -560,3 +560,47 @@ static func night_button(text: String, size: int = 13) -> Button:
 	b.add_theme_color_override(&"font_pressed_color", UiPanel.TEXT)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	return b
+
+
+## Polish-04 #19 (the owner: "redesign the Rush button: a filled icon, the price shown with a currency icon, and a
+## fixed size"): a warm button of one size everywhere: the filled lightning, the price, the coin (or kokorozuke).
+const RUSH_SIZE: Vector2 = Vector2(96, 32)
+
+
+static func rush_button(price: int, fox: bool = false) -> Button:
+	var b := Button.new()
+	b.name = "Rush"
+	b.custom_minimum_size = RUSH_SIZE
+	b.size = RUSH_SIZE
+	b.clip_contents = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.tooltip_text = GameLanguage.t("Rush: finish now")
+	style_button(b, 2.0, &"buy")
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override(&"separation", 3)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	for part: Variant in ["rush", str(price), "kokorozuke" if fox else "coin"]:
+		if String(part) == str(price):
+			var l: Label = label(str(price), 11, Color("fff3d6"))
+			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(l)
+			continue
+		var pic := TextureRect.new()
+		pic.texture = Icons.best(String(part))
+		pic.custom_minimum_size = Vector2(22, 22)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(pic)
+	UiMotion.attach_button(b)
+	return b
+

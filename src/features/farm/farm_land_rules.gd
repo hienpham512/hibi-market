@@ -22,7 +22,7 @@ const _WORDS: Array = ["The east meadow", "The south meadow"]  # i18n
 const FARM_RECT: Rect2 = Rect2(-41.0, -31.0, 81.0, 60.0)
 const FIELD_RECT: Rect2 = Rect2(-32.0, -9.0, 15.8, 8.6)
 const MIN_GAP: float = 2.2
-const MAX_EXTRA: int = 40
+const MAX_EXTRA: int = 50  # (polish-04 #18: a plot group holds at most 50)
 
 var game: GameState
 

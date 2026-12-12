@@ -525,7 +525,7 @@ static func goal_icon(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind.begins_with("make_"):
 		return kind.trim_prefix("make_")
-	return String({"plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
+	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
@@ -1596,7 +1596,7 @@ func tap_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 	guide("farm_plots")
 	var key := field_key(index)
 	var g: float = MarketRules.growth(game, key)
-	if g < 0.0 and piece.kind == PlacePiece.Kind.FIELD and game.untilled.has(key):
+	if g < 0.0 and piece.kind == PlacePiece.Kind.FIELD and game.is_untilled(key):
 		hud.bubble.close()
 		hold("hoe")
 		_passed = index
@@ -1617,7 +1617,7 @@ func open_field(p: PlaceBase, index: int, piece: PlacePiece) -> void:
 	hud.bubble.open(p.piece_nodes[index].position + Vector3(0, 0.8, 0), p.camera,
 		func(b: ActionBubble) -> void:
 			var g: float = MarketRules.growth(game, key)
-			if g < 0.0 and not paddy and game.untilled.has(key):  # (bare soil: the hoe, D136)
+			if g < 0.0 and not paddy and game.is_untilled(key):  # (bare soil: the hoe, D136)
 				b.header("hoe", tr("Bare soil"))
 				b.action("hoe", tr("Till with the hoe"), func() -> void:
 					hold("hoe")
@@ -2568,12 +2568,12 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 	head.add_child(collect)
 	w.row(head)
 	var places := GridContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
-	places.columns = 6  # (no long rows: D87)
+	places.columns = 5  # (no long rows: D87)
 	places.add_theme_constant_override(&"h_separation", 8)
 	places.add_theme_constant_override(&"v_separation", 8)
 	for i: int in size:
 		var box := PanelContainer.new()  # (polish-02 #8: each place runs its own job: no order to change)
-		box.custom_minimum_size = Vector2(70, 88)
+		box.custom_minimum_size = Vector2(104, 100)
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(10)
 		style.bg_color = Color(UiPanel.NIGHT, 0.5)
@@ -2602,11 +2602,12 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 				UiStyle.GOOD if left <= 0 else UiPanel.TEXT)
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			col.add_child(t)
-			if started and left > 0 and i == 0:  # (polish-01 item 18: the job being made, done now)
-				var price: Vector2i = MarketRules.rush_price(game, "craft", ws)
-				var rush: Button = UiStyle.button(tr("Rush") + " " + Money.t("%d銭") % price.x, 9)
-				rush.tooltip_text = tr("Finish it now")
-				rush.pressed.connect(func() -> void: _rush(ws, "craft", "coins"))
+			if started and left > 0:  # (polish-04 #19: every making place can be rushed)
+				var job_key: String = "%s#%d" % [ws, i]
+				var price: Vector2i = MarketRules.rush_price(game, "job", job_key)
+				var rush: Button = UiStyle.rush_button(price.x)
+				rush.disabled = game.coins < price.x
+				rush.pressed.connect(func() -> void: _rush(job_key, "job", "coins"))
 				col.add_child(rush)
 		places.add_child(box)
 	w.row(places)
@@ -3855,7 +3856,7 @@ func _process(delta: float) -> void:
 					and piece.model.resource_path.ends_with("field_plot_small.glb"):
 				node.set_meta(&"small_plot", true)
 			var g: float = MarketRules.growth(game, field_key(i))
-			_show_tilled(node, not game.untilled.has(field_key(i)))
+			_show_tilled(node, not game.is_untilled(field_key(i)))
 			_grow_cards(node, -1.0)  # (the plot's own placeholder cards stay hidden: the crop's art shows instead)
 			_grow_crop(node, String(game.fields[field_key(i)].crop) if g >= 0.0 and game.fields.has(field_key(i)) else "", g,
 				piece.kind == PlacePiece.Kind.PADDY)
@@ -4849,8 +4850,8 @@ func fits_held(p: PlaceBase, index: int) -> bool:
 	if held == "sickle":
 		return g >= 1.0
 	if held == "hoe":  # (D136: bare soil after a harvest)
-		return piece.kind == PlacePiece.Kind.FIELD and g < 0.0 and game.untilled.has(field_key(index))
-	if piece.kind == PlacePiece.Kind.FIELD and game.untilled.has(field_key(index)):
+		return piece.kind == PlacePiece.Kind.FIELD and g < 0.0 and game.is_untilled(field_key(index))
+	if piece.kind == PlacePiece.Kind.FIELD and game.is_untilled(field_key(index)):
 		return false  # (a seed waits for the hoe)
 	if game.farm_item_types.has(StringName(held)):  # (fertilizer: on a growing crop)
 		return g >= 0.0 and g < 1.0 and int(game.farm_items.get(held, 0)) > 0
@@ -5868,7 +5869,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						game.field_last[key] = crop
 						_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
 						return
-				elif g < 0.0 and k == PlacePiece.Kind.FIELD and game.untilled.has(key) and MarketRules.plot_open(game, field_ordinal(farm, i)):
+				elif g < 0.0 and k == PlacePiece.Kind.FIELD and game.is_untilled(key) and MarketRules.plot_open(game, field_ordinal(farm, i)):
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
@@ -6765,7 +6766,7 @@ func overnight_shot(name: String) -> void:
 				for i: int in f.layout.pieces.size():
 					if f.layout.pieces[i].kind == PlacePiece.Kind.FIELD and n < crops.size():
 						game.fields[field_key(i)] = {"crop": crops[n], "planted_at": game.now() - 99999}
-						game.untilled.erase(field_key(i))
+						game.set_tilled(field_key(i), true)
 						if n == 0:
 							f.camera.target_position = f.piece_nodes[i].position + Vector3(2.5, 0, 1.5)
 						n += 1
@@ -7090,7 +7091,7 @@ func overnight_shot(name: String) -> void:
 					fi = i
 					break
 			if fi >= 0:
-				game.untilled.erase(field_key(fi))
+				game.set_tilled(field_key(fi), true)
 				game.fields[field_key(fi)] = {"crop": "daikon", "planted_at": game.now() - 100000}
 				hf.camera.target_position = hf.piece_nodes[fi].position + Vector3(1.5, 0, 1.5)
 				hf.camera.target_zoom = 0.0
@@ -9300,10 +9301,8 @@ func _rush_actions(b: ActionBubble, kind: String, key: String) -> void:
 	var price: Vector2i = MarketRules.rush_price(game, kind, key)
 	if price == Vector2i.ZERO:
 		return
-	b.action("coin", tr("Rush: finish now"), func() -> void: _rush(key, kind, "coins"), game.coins >= price.x,
-		Money.t("%d銭") % price.x, &"buy", 44.0, true)
-	b.action("kokorozuke", tr("Rush with kokorozuke"), func() -> void: _rush(key, kind, "kokorozuke"), game.kokorozuke >= price.y,
-		Money.t("%d心付") % price.y, &"buy", 44.0, true)
+	b.rush(price.x, false, func() -> void: _rush(key, kind, "coins"), game.coins >= price.x)  # (polish-04 #19)
+	b.rush(price.y, true, func() -> void: _rush(key, kind, "kokorozuke"), game.kokorozuke >= price.y)
 
 
 func _rush(key: String, kind: String, pay: String) -> void:

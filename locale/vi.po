@@ -396,6 +396,9 @@ msgstr "Lại có tiệm bánh kẹo rồi! Tôi là Momo. Tôi sẽ giữ kệ 
 msgid "A thousand sold"
 msgstr "Bán được một nghìn"
 
+msgid "A tilled plot is ready for a seed."
+msgstr "Ô đất đã xới sẵn sàng để gieo hạt."
+
 msgid "A town of friends"
 msgstr "Thị trấn bạn bè"
 
@@ -897,6 +900,9 @@ msgstr "Mua hẳn"
 msgid "Buy one more"
 msgstr "Mua thêm một cái"
 
+msgid "Buy rice seedlings at Tama's farm store."
+msgstr "Mua mạ lúa ở cửa hàng nông trại của Tama."
+
 msgid "Buy saplings"
 msgstr "Mua cây giống"
 
@@ -1113,11 +1119,17 @@ msgstr "Dụng cụ dọn"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây dựng; được trả lại nửa giá cây."
 
+msgid "Click a bare plot: the hoe comes to hand and tills it."
+msgstr "Bấm vào ô đất trống: cầm cuốc lên và xới đất."
+
 msgid "Click a good to sell one at its base price. Orders always pay more."
 msgstr "Bấm vào món hàng để bán một cái theo giá gốc. Đơn hàng trả nhiều hơn."
 
 msgid "Click a plot on the map to buy it"
 msgstr "Bấm vào một khu đất trên bản đồ để mua"
+
+msgid "Click a rice paddy (the flooded squares) to plant them: paddies need no hoe."
+msgstr "Bấm vào ruộng lúa (các ô ngập nước) để cấy: ruộng không cần cuốc."
 
 msgid "Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."
 msgstr "Bấm vào con vật để cho ăn hoặc thu sản phẩm; bấm vào chuồng để cho ăn và thu tất cả."
@@ -1820,9 +1832,6 @@ msgstr "Giao đơn"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
-
-msgid "Finish it now"
-msgstr "Hoàn thành ngay"
 
 msgid "Firefly"
 msgstr "Đom đóm"
@@ -3801,6 +3810,9 @@ msgstr "Trồng 2 cây ở nông trại"
 msgid "Plant it on any open grass: first fruit in %s, then %d fruit again every %s."
 msgstr "Trồng trên bất kỳ bãi cỏ trống nào: quả đầu tiên sau %s, rồi %d quả mỗi %s."
 
+msgid "Plant rice in a paddy"
+msgstr "Cấy lúa trên ruộng"
+
 msgid "Plant trees"
 msgstr "Trồng cây"
 
@@ -4130,9 +4142,6 @@ msgstr "Dây thừng"
 
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Chạy việc vặt: giao đơn hàng của bạn khi hàng đã đủ."
-
-msgid "Rush"
-msgstr "Làm nhanh"
 
 msgid "Rush hour"
 msgstr "Giờ cao điểm"
@@ -5111,6 +5120,9 @@ msgstr "Ba bộ"
 
 msgid "Thriving"
 msgstr "phát đạt"
+
+msgid "Till a plot with the hoe"
+msgstr "Xới một ô đất bằng cuốc"
 
 msgid "Till with the hoe"
 msgstr "Xới bằng cuốc"

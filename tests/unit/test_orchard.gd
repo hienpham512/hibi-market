@@ -63,6 +63,7 @@ func test_the_storehouse_room() -> void:  # (11 Dec: unlimited)
 	_setup()
 	game.seeds = {"daikon": 1}
 	game.add_item(&"rice", GameState.storehouse_capacity(1) * 5)
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	_ask(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false})
 	clock.time += 100
 	assert_true(_ask(&"harvest", {"field": "farm:1"}).accepted, "always room")

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c2_stall"
-order = 3
+order = 5
 text = "Place your vegetable stall at the market (Build)"
 kind = &"build_vegetable_store"
 target = 1

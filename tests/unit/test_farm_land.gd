@@ -53,8 +53,10 @@ func test_seasons_rare_seeds_and_long_orders() -> void:
 	var winter: bool = Weather.season_of(game.now()).to_lower() == "winter"
 	var out_crop: String = "cucumber" if winter else "napa_cabbage"
 	var in_crop: String = "napa_cabbage" if winter else ""
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	assert_eq(backend.submit(BackendRequest.new(&"plant", {"field": "farm:1", "crop": out_crop, "paddy": false})).error, &"out_of_season", "out of season")
 	if not in_crop.is_empty():
+		game.set_tilled("farm:2", true)  # (polish-04 #17: plots start bare; tilled for this test)
 		assert_true(backend.submit(BackendRequest.new(&"plant", {"field": "farm:2", "crop": in_crop, "paddy": false})).accepted, "in season")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
@@ -139,11 +141,11 @@ func test_old_saves_keep_their_plots() -> void:  # (polish-01 item 19: blocks be
 	var h := GameState.new()
 	h.saving = false
 	h.from_dict({"farm_land": 0})
-	assert_eq(MarketRules.open_plots(h), 13, "an old save with none bought keeps its 13")
+	assert_eq(MarketRules.open_plots(h), 15, "an old save with none bought keeps its 13 (15 open now: polish-04 #18)")
 	var n := GameState.new()
 	n.saving = false
 	n.from_dict({"farm_land": 3, "land_v2": true})
-	assert_eq(MarketRules.open_plots(n), 15, "a new save: 12 + 3 bought")
+	assert_eq(MarketRules.open_plots(n), 15, "a save with 12 + 3 bought: the 15 open now")
 	for x: GameState in [g, h, n]:
 		x.free()
 

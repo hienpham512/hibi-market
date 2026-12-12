@@ -151,6 +151,17 @@ func action(icon_id: String, tip: String, do: Callable, enabled: bool = true, ba
 	return b
 
 
+## Polish-04 #19: the Rush button (one size everywhere: filled icon, price, currency), with its name under it.
+func rush(price: int, fox: bool, do: Callable, enabled: bool = true) -> Button:
+	var b: Button = UiStyle.rush_button(price, fox)
+	b.disabled = not enabled
+	b.pressed.connect(func() -> void:
+		close()
+		do.call())
+	_ensure_row().add_child(Icons.captioned(b, tr("Rush with kokorozuke") if fox else tr("Rush: finish now"), 104.0))
+	return b
+
+
 ## A progress bar with a clock and the time left, on its own line.
 func progress(fraction: float, text: String) -> void:
 	var row := HBoxContainer.new()

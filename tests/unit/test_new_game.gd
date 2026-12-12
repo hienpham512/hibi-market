@@ -39,6 +39,7 @@ func test_the_first_chapter_grows_in_seconds() -> void:
 	MarketRules.new(game).register(backend)
 	game.quick_start = true
 	game.chapter = 1
+	game.set_tilled("farm:1", true)  # (polish-04 #17: plots start bare; tilled for this test)
 	backend.submit(BackendRequest.new(&"plant", {"field": "farm:1", "crop": "daikon", "paddy": false, "ordinal": 0}))
 	clock.time += 9
 	assert_eq(MarketRules.growth(game, "farm:1"), 1.0, "daikon ready in seconds in the first chapter")
