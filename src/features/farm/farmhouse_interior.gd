@@ -1029,17 +1029,28 @@ func _put_away(chosen_id: String = "") -> void:
 
 
 ## The placed piece under the mouse ("" none): the nearest footprint round the floor point.
+## The owner, 12 Dec ("in build mode, clicking on the object counts, not the footprint"): the piece whose own model
+## the mouse's ray meets first (its meshes' boxes, then their triangles: GamePlay._ray_hits); "" for none.
 func _piece_under() -> String:
-	var at: Vector2 = _floor_point()
-	if at == Vector2.INF:
+	if _camera == null or _mouse.x < 0.0:
 		return ""
-	for it: Variant in HouseRules.items(game):
-		if HouseRules.footprint(String(it.piece), float(it.x), float(it.z), int(it.turn)).grow(0.15).has_point(at):
-			for op: Dictionary in _later:
-				if bool(op.alive) and String(op.id) == String(it.id):
-					return ""
-			return String(it.id)
-	return ""
+	var gone: Dictionary = {}
+	for op: Dictionary in _later:
+		if bool(op.alive):
+			gone[String(op.id)] = true
+	var from: Vector3 = _camera.project_ray_origin(_mouse)
+	var dir: Vector3 = _camera.project_ray_normal(_mouse)
+	var best: String = ""
+	var best_d: float = INF
+	for id: Variant in _pieces:
+		var n: Node3D = _pieces[id] as Node3D
+		if n == null or not is_instance_valid(n) or not n.is_visible_in_tree() or gone.has(String(id)):
+			continue
+		var d: float = play._ray_hits(n, from, dir)
+		if d < best_d:
+			best_d = d
+			best = String(id)
+	return best
 
 
 ## Polish-03 #8: a placed piece chosen: Move, Put back, Sell (50%), Destroy over it.

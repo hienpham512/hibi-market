@@ -403,6 +403,20 @@ func _house() -> void:
 	_check(String(h._held.get("why", "x")) == "", "house: the tea set fits (%s)" % String(h._held.get("why", "")))
 	await h._set_down()
 	_check(h._held.is_empty() and h._last_piece == "tea_set", "house: the hand lets go after setting it down; the bar keeps it")
+	await process_frame
+	var tid: String = ""
+	for it in load("res://src/features/farm/house_rules.gd").items(g):
+		if String(it.piece) == "tea_set":
+			tid = String(it.id)
+	var tn = h._pieces.get(tid)
+	if tn != null:
+		var aabb_top: Vector3 = tn.global_position + Vector3(0, 0.12, 0)
+		h._mouse = h._camera.unproject_position(aabb_top)
+		_check(h._piece_under() == tid, "house: a click on the tea set's model chooses it")
+		h._mouse = h._camera.unproject_position(tn.global_position) + Vector2(0, -260)
+		_check(h._piece_under() != tid, "house: a click well away from it does not")
+	else:
+		_check(false, "house: the tea set's node")
 	await h.finish(true, false)
 	var n: int = 0
 	for it in load("res://src/features/farm/house_rules.gd").items(g):

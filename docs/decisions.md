@@ -5200,9 +5200,10 @@ button and polish-04 #8 and #14 where they differ; the same in the farm, the mar
 - **Clicking an object:** the market chooses the piece whose model the mouse's ray meets first (each mesh's box,
   then its triangles: `GamePlay._ray_hits`; `MarketBuilder._uid_under`); a piece painted into the ground (a path, the
   plaza) is found by its cell only when no model is under the mouse. The farm uses `GamePlay._object_under` (the same
-  test, already used for hover); a field or paddy is also found by the ground under it.
-- Test: `tools/smoke/build_probe.gd` (windowed): 55 checks, 0 fails, among them: Build opens no window; Place… has
+  test, already used for hover); a field or paddy is also found by the ground under it. The farmhouse's furniture the
+  same way (`FarmhouseInterior._piece_under`). Trees planted on the farm's grass are still found by where they stand.
+- Test: `tools/smoke/build_probe.gd` (windowed): 57 checks, 0 fails, among them: Build opens no window; Place… has
   Owned first; a shop card bought 2 at once (coins down, cart empty, owned 2); after a real click-placement the hand
   is empty and no ghost is left; a click on the lantern's model chooses it, the ground beside it does not; its picture
   takes another; Buy one more pays at once; on the farm a click on a bench's body chooses it with the ground point
-  far away. Shots `b5_market_place`, `b5_market_after`, `b3_place` in docs/screenshots/polish05.
+  far away; in the farmhouse a click on the tea set's model chooses it, one well away does not. Shots `b5_market_place`, `b5_market_after`, `b3_place` in docs/screenshots/polish05.
