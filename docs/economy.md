@@ -24,9 +24,9 @@ All values live in Resources under `data/` so they can be balanced without code.
 
 Rule of thumb: product price ≈ ingredient value × 1.3–1.6, plus a time bonus.
 
-## Town level (polish-04 #39, D367; D401)
-- XP needed from level n to n+1: `200 × n^1.5`, rounded to tens (`GameState.xp_for`): the first curve (100 × n^1.5)
-  made half as fast (D401, the owner 12 Dec; polish-04's 500 × n^1.6 was slower still). Planting gives no XP; a
+## Town level (polish-04 #39, D367; D401; D427)
+- XP needed from level n to n+1: `100 × n^1.5`, ×1.5 for levels 1–3 (150, 420, 780, then 800, 1120…), rounded to
+  tens (`GameState.xp_for`): the first curve back (D427, the owner 12 Dec: D401's 200 × n^1.5 was too slow). Planting gives no XP; a
   field's harvest gives its crop's XP once (daikon 2), not per piece.
 - The curve: L1→2 200 · L2→3 570 · L3→4 1,040 · L4→5 1,600 · L5→6 2,240 · L6→7 2,940 · L7→8 3,700 · L8→9 4,530 ·
   L9→10 5,400 · L10→11 6,320 · L15→16 11,620 · L20→21 17,890.

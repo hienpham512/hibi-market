@@ -14,6 +14,11 @@ const REFRESH: float = 0.5
 var title: String = ""
 var face: Texture2D = null                 # a portrait beside the title (the shopkeeper)
 var head_extra: Control = null             # (polish-04 #8: a small control in the title row, before the ✕)
+## D426: the window this one was opened from (kept hidden underneath): a Back button, and closing goes back to it.
+var back_to: CatalogWindow = null
+## D426: when the player last clicked inside this window's sheet (msec): a window opened just after came from it.
+var clicked_at: int = -100000
+var _sheet: Control = null
 var tabs: Array = []                       # [[icon id, name, fill: Callable(CatalogWindow), notice: Callable -> bool]]
 ## Polish-03 #31 (the owner: "a section shows a dot when it has something ready to deliver or claim"): each tab's dot.
 var _tab_dots: Array = []
@@ -51,12 +56,19 @@ func _ready() -> void:
 	sheet.offset_top = 10
 	sheet.offset_bottom = 10
 	root.add_child(sheet)
+	_sheet = sheet
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 10)
 	sheet.add_child(col)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 10)
 	col.add_child(head)
+	if back_to != null:  # (D426, the owner 12 Dec: "a second window opened from the first has a Back button")
+		var arrow: String = "‹  "
+		var back: Button = UiStyle.button(arrow + tr("Back"), 11)
+		back.focus_mode = Control.FOCUS_NONE
+		back.pressed.connect(close)
+		head.add_child(back)
 	if face != null:
 		var pic := TextureRect.new()
 		pic.texture = face
@@ -417,6 +429,17 @@ func note(text: String) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(CARD.x * COLUMNS, 0)
 	_rows.add_child(l)
+
+
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.pressed and visible and _sheet != null and _sheet.get_global_rect().has_point(mb.position):
+		clicked_at = Time.get_ticks_msec()
+
+
+## D426: opened from this window: a click inside it in the last few seconds (a button's answer can take a moment).
+func clicked_recently() -> bool:
+	return Time.get_ticks_msec() - clicked_at < 4000
 
 
 func _unhandled_input(event: InputEvent) -> void:

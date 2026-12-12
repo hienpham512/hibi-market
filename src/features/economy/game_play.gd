@@ -5447,11 +5447,25 @@ var _window: CatalogWindow = null
 
 
 func open_window(w: CatalogWindow) -> void:
+	var parent: CatalogWindow = null
+	if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
+			and _window.title != w.title and _from_inside(_window):
+		parent = _window
+		hud.closers.erase(parent.get_meta(&"closer"))  # (the pop-ups close: not the window it is opened from)
 	hud.close_popups()
+	if parent != null:
+		hud.closers.append(parent.get_meta(&"closer"))
 	if hud.panel.visible:  # (one pop-up at a time, D85: even the sticky list goes when a window opens)
 		hud.panel.sticky = false
 		hud.panel.hide_panel()
-	if _window != null and is_instance_valid(_window):
+	# D426 (the owner 12 Dec: "a window opened from another has a Back button, or closing it opens the previous one"):
+	# opened from inside the open window (a button in it), that one stays, hidden, under the new one; closing the new
+	# one (Back, ✕, Esc, a click outside) shows it again as it was. The same window opened again replaces itself.
+	if parent != null:
+		parent.visible = false
+		parent.process_mode = Node.PROCESS_MODE_DISABLED
+		w.back_to = parent
+	elif _window != null and is_instance_valid(_window):
 		_window.close()
 	_window = w
 	if not w.info_for.is_valid():  # (polish-02 #41: every store and the storehouse: each thing's details)
@@ -5459,15 +5473,29 @@ func open_window(w: CatalogWindow) -> void:
 	add_child(w)
 	hud.overlay_open = true  # (the goals card steps aside while a window is open)
 	w.closed.connect(func() -> void:
+		if parent != null and is_instance_valid(parent) and not parent.is_queued_for_deletion():
+			parent.visible = true  # (D426: back to the window it was opened from, refreshed)
+			parent.process_mode = Node.PROCESS_MODE_INHERIT
+			if _window == w:
+				_window = parent
+			parent.show_tab(parent.tab)
+			return
 		if not _overlay_busy and not (builder != null and builder.active):
 			hud.overlay_open = false
 		if _store_tab >= 0 and w.title == tr("Tama's farm store"):
 			_store_tab = w.tab)
 	var ref: WeakRef = weakref(w)  # (a closer may run after the window is gone)
-	hud.closers.append(func() -> void:
+	var closer := func() -> void:
 		var win := ref.get_ref() as CatalogWindow
 		if win != null:
-			win.close())
+			win.close()
+	w.set_meta(&"closer", closer)  # (D426: kept while a window opened from it is on top)
+	hud.closers.append(closer)
+
+
+## D426: whether the click that opens a new window was on the open one (a button in it), not on the HUD or the world.
+func _from_inside(win: CatalogWindow) -> bool:
+	return win.clicked_recently()
 
 
 ## The open window's page drawn again (its counts after a purchase).
@@ -6230,6 +6258,7 @@ func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
 		await _helper_work(who, job, farm)
 	if farm.life != null:
 		farm.life.release(who)
+	_claims.erase(who)
 	_helper_busy.erase(who)
 
 
@@ -6242,6 +6271,19 @@ func _go_work(who: String, farm: FarmBase, go: Vector3, face: Vector3) -> void:
 		await get_tree().create_timer(0.25).timeout
 		waited += 0.25
 	await get_tree().create_timer(HELPER_WORK_SHOW).timeout
+
+
+## D429 (the owner 12 Dec: "two helpers of the same job do the same work at the same place"): the place a helper is
+## going to work at (what they face: a plot, a tree, a pen, a factory), one per helper; another helper takes the next.
+var _claims: Dictionary = {}  # who -> Vector3
+
+
+func _claim_spot(who: String, at: Vector3) -> bool:
+	for other: Variant in _claims:
+		if String(other) != who and (_claims[other] as Vector3).distance_to(at) < 0.3:
+			return false
+	_claims[who] = at
+	return true
 
 
 ## #29: would the rules accept this now (checked on a copy: nothing changes)?
@@ -6320,11 +6362,16 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var k: PlacePiece.Kind = farm.layout.pieces[i].kind
 				if k != PlacePiece.Kind.FIELD and k != PlacePiece.Kind.PADDY:
 					continue
+				if k == PlacePiece.Kind.FIELD and not MarketRules.plot_open(game, field_ordinal(farm, i)) \
+						and MarketRules.growth(game, field_key(i)) < 1.0:
+					continue  # (D429, the owner 12 Dec: "helpers work the plots not unlocked yet": a locked plot is left alone)
 				var key := field_key(i)
 				var g: float = MarketRules.growth(game, key)
 				var spot: Vector3 = farm.piece_nodes[i].position + Vector3(0, 0, 1.05 if k == PlacePiece.Kind.PADDY else 1.25)
 				if g >= 1.0:
 					var crop := String(game.fields[key].crop)
+					if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var r: BackendResult = await _staff_ask(&"harvest", {"field": key}, who)
 					if r.accepted:
@@ -6332,6 +6379,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_staff_float(farm, farm.piece_nodes[i].position, "+%d" % int(r.data.count))
 						return
 				elif g < 0.0 and k == PlacePiece.Kind.FIELD and game.is_untilled(key) and MarketRules.plot_open(game, field_ordinal(farm, i)):
+					if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var rt: BackendResult = await _staff_ask(&"till", {"field": key, "ordinal": field_ordinal(farm, i)}, who)  # (D136)
 					if rt.accepted:
@@ -6355,6 +6404,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":
 					var kinds_now: Dictionary = _crop_kinds(who, want_factory, want_orders)
 					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, kinds_now)
+					if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, spot, farm.piece_nodes[i].position)
 					var r2: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop_now,
 						"paddy": k == PlacePiece.Kind.PADDY, "ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
@@ -6366,6 +6417,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				if not MarketRules.care_needed(game, key).is_empty():
 					var care_at: Vector3 = MarketRules.free_tree_position(key) if key.begins_with("tree:") else Vector3.ZERO
 					if key.begins_with("tree:"):
+						if not _claim_spot(who, care_at + Vector3(0, 1.5, 0)):  # (D429: another helper is on it already)
+							continue
 						await _go_work(who, farm, care_at + Vector3(0.9, 0, 1.0), care_at + Vector3(0, 1.5, 0))
 					var rc: BackendResult = await _staff_ask(&"care_plant", {"plot": key}, who)
 					if rc.accepted:
@@ -6381,6 +6434,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			for key: String in trees:  # (the trees on free ground first, D129)
 				if key.begins_with("tree:") and MarketRules.fruit_progress(game, key) >= 1.0:
 					var tree_at: Vector3 = MarketRules.free_tree_position(key)
+					if not _claim_spot(who, tree_at + Vector3(0, 1.5, 0)):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, tree_at + Vector3(0.9, 0, 1.0), tree_at + Vector3(0, 1.5, 0))
 					var rf: BackendResult = await _staff_ask(&"pick_fruit", {"plot": key}, who)
 					if rf.accepted:
@@ -6389,6 +6444,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			for i: int in farm.layout.pieces.size():
 				if farm.layout.pieces[i].kind == PlacePiece.Kind.ORCHARD and MarketRules.fruit_progress(game, orchard_key(i)) >= 1.0:
 					var at: Vector3 = farm.piece_nodes[i].position
+					if not _claim_spot(who, at + Vector3(0, 1.5, 0)):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
 					var r: BackendResult = await _staff_ask(&"pick_fruit", {"plot": orchard_key(i)}, who)
 					if r.accepted:
@@ -6399,6 +6456,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var fp: PlacePiece = farm.layout.pieces[i]
 				var w: String = water_of(fp)
 				if fp.kind == PlacePiece.Kind.FISHING and game.waters_open.has(w) and MarketRules.fish_left(game, fishing_key(i), w) <= 0:
+					if not _claim_spot(who, farm.piece_nodes[i].position + Vector3(0, 0, -2)):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, farm.piece_nodes[i].position, farm.piece_nodes[i].position + Vector3(0, 0, -2))
 					var r3: BackendResult = await _staff_ask(&"fish", {"spot": fishing_key(i), "water": w}, who)
 					if r3.accepted:
@@ -6430,12 +6489,16 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				var pen_at: Vector3 = pen_slot.buy_spot(pen_slot.level) if pen_slot != null else (node.position + Vector3(0, 0, 2) if node != null else Vector3.ZERO)
 				var pen_face: Vector3 = node.position if node != null else pen_at
 				if _would(&"collect_animal", {"pen": id, "index": -1, "by": who}):
+					if not _claim_spot(who, pen_face):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, pen_at, pen_face)
 				var r: BackendResult = await _staff_ask(&"collect_animal", {"pen": id, "index": -1}, who)
 				if r.accepted:
 					_staff_float(farm, (node.position if node != null else Vector3.ZERO) + Vector3(0, 2.4, 0), "+%d" % int(r.data.count))
 					return
 				if _would(&"feed_animal", {"pen": id, "index": -1, "by": who}):
+					if not _claim_spot(who, pen_face):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, pen_at, pen_face)
 				var r2: BackendResult = await _staff_ask(&"feed_animal", {"pen": id, "index": -1}, who)
 				if r2.accepted:
@@ -6568,6 +6631,8 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 		var key := field_key(i)
 		if MarketRules.growth(game, key) >= 1.0 and need.has(String((game.fields.get(key, {}) as Dictionary).get("crop", ""))):
 			var crop := String(game.fields[key].crop)
+			if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
+				continue
 			await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
 			var r: BackendResult = await _staff_ask(&"harvest", {"field": key}, who)
 			if r.accepted:
@@ -6580,10 +6645,14 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 			continue
 		var at: Vector3 = MarketRules.free_tree_position(String(key)) if String(key).begins_with("tree:") else _orchard_at(farm, String(key))
 		if not MarketRules.care_needed(game, String(key)).is_empty():
+			if not _claim_spot(who, at + Vector3(0, 1.5, 0)):  # (D429: another helper is on it already)
+				continue
 			await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
 			if (await _staff_ask(&"care_plant", {"plot": String(key)}, who)).accepted:
 				return true
 		elif MarketRules.fruit_progress(game, String(key)) >= 1.0:
+			if not _claim_spot(who, at + Vector3(0, 1.5, 0)):  # (D429: another helper is on it already)
+				continue
 			await _go_work(who, farm, at + Vector3(0.9, 0, 1.0), at + Vector3(0, 1.5, 0))
 			var rf: BackendResult = await _staff_ask(&"pick_fruit", {"plot": String(key)}, who)
 			if rf.accepted:
@@ -6611,6 +6680,8 @@ func _grow_for(who: String, farm: FarmBase, need: Dictionary) -> bool:
 			if n <= 0 or not (await _staff_ask(&"buy_seeds", {"crop": crop, "count": n}, who)).accepted:
 				return false
 			_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (seed_cost * n))
+		if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
+			continue
 		await _go_work(who, farm, farm.piece_nodes[i].position + Vector3(0, 0, 1.25), farm.piece_nodes[i].position)
 		var rp: BackendResult = await _staff_ask(&"plant", {"field": key, "crop": crop, "paddy": paddy,
 			"ordinal": field_ordinal(farm, i) if k == PlacePiece.Kind.FIELD else 0}, who)
@@ -6661,6 +6732,8 @@ func _order_work(who: String, farm: FarmBase) -> void:
 			if have:
 				var slot: BuildingSlot = farm.layout.building(StringName(ws))
 				if slot != null:
+					if not _claim_spot(who, slot.position):  # (D429: another helper is on it already)
+						continue
 					await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
 				if (await _staff_ask(&"craft", {"workshop": ws, "recipe": String(recipe.id), "level": slot.level if slot != null else 1}, who)).accepted:
 					return
@@ -6730,6 +6803,8 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 	if slot == null:
 		return false
 	if MarketRules.craft_progress(game, ws) >= 1.0:
+		if not _claim_spot(who, slot.position):  # (D429: another helper is on it already)
+			return false
 		await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
 		var r: BackendResult = await _staff_ask(&"collect", {"workshop": ws}, who)
 		if r.accepted:
@@ -6765,6 +6840,8 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase) -> bool:
 			break
 	if pick == null:
 		pick = makeable[0]
+	if not _claim_spot(who, slot.position):  # (D429: another helper is on it already)
+		return false
 	await _go_work(who, farm, slot.buy_spot(slot.level), slot.position)
 	var r2: BackendResult = await _staff_ask(&"craft", {"workshop": ws, "recipe": String(pick.id), "level": slot.level}, who)
 	_weighted_done(who, FACTORY_WEIGHTS, kind if r2.accepted else "")

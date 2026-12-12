@@ -10,7 +10,8 @@ const SEGMENT: float = 1.0
 const YARDS: Dictionary = {
 	"chicken_coop": Rect2(-2.0, 2.0, 4.0, 3.0), "cow_barn": Rect2(-3.0, 2.5, 6.0, 3.0),
 	"goat_shed": Rect2(-2.5, 2.2, 5.0, 3.0), "sheep_fold": Rect2(-3.0, 2.5, 6.0, 3.0),
-	"duck_house": Rect2(-2.0, 2.0, 4.0, 3.0), "rabbit_hutch": Rect2(-1.5, 1.6, 3.0, 2.0),
+	"duck_house": Rect2(-3.0, -2.0, 6.0, 5.2), "rabbit_hutch": Rect2(-1.5, 1.6, 3.0, 2.0),  # (D428: the duck house's
+	# yard goes round its house, ramp and pond: the ducks with their water, not in a bare yard beside it)
 }
 const DEFAULT_YARD: Rect2 = Rect2(-2.0, 2.0, 4.0, 3.0)
 
@@ -43,6 +44,7 @@ static func add_to(model: Node3D, id: String) -> void:
 	var root := Node3D.new()
 	root.name = "PenFence"
 	model.add_child(root)
+	_pond_water(model)
 	var y: Rect2 = yard_of(id)
 	var inv: Vector3 = Vector3.ONE / model.scale if model.scale != Vector3.ZERO else Vector3.ONE
 	root.scale = inv  # (a model drawn at another scale: the fence keeps its real size)
@@ -65,3 +67,23 @@ static func _segment(root: Node3D, scene: PackedScene, at: Vector3, yaw: float) 
 	n.rotation_degrees.y = yaw
 	root.add_child(n)
 	ToonMaterials.apply(n)
+
+
+## D428 (the owner 12 Dec: the duck pond was a grey slab): a pen's own pond (material "PondWater") gets the clear pond
+## water: shiny, a little over the ground.
+static func _pond_water(model: Node3D) -> void:
+	for mi: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (mi as MeshInstance3D).mesh
+		if mesh == null:
+			continue
+		for k: int in mesh.get_surface_count():
+			var m: Material = mesh.surface_get_material(k)
+			if m != null and m.resource_name == "PondWater":
+				var water := StandardMaterial3D.new()  # (a still, shiny duck pond: the see-through pond water needs a
+				water.albedo_color = Color(0.16, 0.36, 0.42)  # hole in the ground, which a pen moved about doesn't have)
+				water.roughness = 0.06
+				water.metallic = 0.25
+				water.metallic_specular = 0.9
+				(mi as MeshInstance3D).set_surface_override_material(k, water)
+				(mi as MeshInstance3D).position.y += 0.03  # (it lay at the ground's own height: the grass hid it)
+				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -5857,3 +5857,27 @@ each half-second refresh took the shown cards and rows out to compare them. Now 
 stage; nothing changed → dropped; only words changed → patched in place; the make-up changed → swapped. Hover, a click
 under way, focus, open lists and the scroll are never disturbed by a refresh. 404 pass (+ the known placeholder
 budget); smoke play no errors.
+
+## D426 — A window opened from another has Back; closing it shows the first again (12 Dec 2026)
+The owner: "after the first window, the second one opened from it should have a Back button, or closing it opens the
+previous one". A window opened within 4 s of a click inside the open window's sheet (CatalogWindow.clicked_at) keeps
+that one hidden underneath (not processing) instead of closing it; the new window has "‹ Back" in its title row, and
+closing it any way (Back, ✕, Esc, a click outside) shows the first again, refreshed. Opening the same window again
+still replaces it; a place switch or another pop-up closes them all (each keeps its closer). Probe
+tools/smoke/window_back_probe.gd (Staff → Details → Back): the Staff window hidden, then shown again.
+
+## D427 — Levelling: the first curve back, levels 1-3 ×1.5 (12 Dec 2026)
+The owner: "the level up is still so slow: put it back to the original, but levels 1-2-3 ×1.5". XP from level n to
+n+1: 100 × n^1.5, ×1.5 for n ≤ 3: 150, 420, 780, then 800, 1120, … 3160 at level 10. economy.md updated.
+
+## D428 — The duck house's fence goes round its house and pond (12 Dec 2026)
+The owner's picture: the ducks were fenced in a bare yard in front, their house and pond outside, the pond a grey slab.
+The duck house's yard (PenFence.YARDS) now encloses the whole model, gate at the front; a pen's pond (material
+PondWater) gets a shiny water colour, lifted 3 cm over the ground that hid it. The ducks paddle in it. The ducks are
+still the old models.
+
+## D429 — Helpers never share a spot, never work a locked plot (12 Dec 2026)
+The owner: "two helpers in the same section go to do the same work at the same place" and "the helper interacts with
+plots not unlocked". Before walking to work, a helper claims the place (what they face: a plot, tree, pen, factory;
+one claim each, dropped at the end of their turn); another helper skips it and takes the next. The crop keeper
+leaves a locked plot alone (only tilling checked it before; planting and buying seeds didn't).

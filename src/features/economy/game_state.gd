@@ -220,10 +220,11 @@ func now() -> int:
 ## XP needed to reach the next level (docs/economy.md: 100 × n^1.5, gentler for the first playable).
 ## Polish-04 #39 (the owner: "slower levelling: planting crops alone must not reach level 2; about 20–30 minutes for
 ## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens).
-## D401 (the owner 12 Dec: "the old one is too fast, just make it half as fast"): the first curve (100 × n^1.5) with
-## twice the XP: 200 × level^1.5, rounded to tens. See economy.md.
+## D401 made it 200 × level^1.5; D427 (the owner 12 Dec: "still so slow: put it back to the original, but levels 1, 2
+## and 3 ×1.5"): 100 × level^1.5, and ×1.5 from level 1, 2 and 3 to the next. Rounded to tens. See economy.md.
 static func xp_for(at_level: int) -> int:
-	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
+	var early: float = 1.5 if at_level <= 3 else 1.0
+	return int(round(100.0 * early * pow(at_level, 1.5) / 10.0)) * 10
 
 
 ## D423: the plate over a working helper's head: their name (the player's, or the type's), the Common plate's look.
