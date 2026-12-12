@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "сегодня %d心付"
 
+msgid "%d銭 a day"
+msgstr "%d銭 в день"
+
 msgid "%d銭 a sapling"
 msgstr "%d銭 за саженец"
 
@@ -893,6 +896,9 @@ msgstr "Сначала постройте лавку: покупатели бе�
 
 msgid "Build all blueprints"
 msgstr "Построить все планы"
+
+msgid "Build for"
+msgstr "Построить за"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "Стройте дома: в каждом есть место для новых жителей."
@@ -2175,6 +2181,9 @@ msgstr "Отдать"
 msgid "Given by the animals of the %s"
 msgstr "Дают животные: %s"
 
+msgid "Gives"
+msgstr "Даёт"
+
 msgid "Go board"
 msgstr "Доска для го"
 
@@ -2516,6 +2525,9 @@ msgstr "Подсказка: что делать дальше"
 
 msgid "Hire %s"
 msgstr "Нанять: %s"
+
+msgid "Hire for"
+msgstr "Нанять за"
 
 msgid "Hire staff"
 msgstr "Нанять работников"
@@ -3140,6 +3152,9 @@ msgstr "Сделайте моти на кухне сладостей"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Сделайте город прекрасным, как прежде, и мы снова зажжём Великий фонарь."
+
+msgid "Makes"
+msgstr "Делает"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "Варит мыло из козьего молока и мёда."
@@ -5777,6 +5792,9 @@ msgstr "Зайти на ферму"
 
 msgid "Visits: %d"
 msgstr "Визиты: %d"
+
+msgid "Wage"
+msgstr "Жалованье"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Дождитесь готовности и нажмите на мастерскую, чтобы забрать."

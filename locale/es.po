@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "%d心付 hoy"
 
+msgid "%d銭 a day"
+msgstr "%d銭 al día"
+
 msgid "%d銭 a sapling"
 msgstr "%d銭 el plantón"
 
@@ -893,6 +896,9 @@ msgstr "Primero construye un puesto: los clientes compran en puestos, tiendas y 
 
 msgid "Build all blueprints"
 msgstr "Construir todos los planos"
+
+msgid "Build for"
+msgstr "Construir por"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "Construye casas: cada una da sitio a nuevos vecinos."
@@ -2175,6 +2181,9 @@ msgstr "Dar"
 msgid "Given by the animals of the %s"
 msgstr "Lo dan los animales de: %s"
 
+msgid "Gives"
+msgstr "Da"
+
 msgid "Go board"
 msgstr "Tablero de go"
 
@@ -2516,6 +2525,9 @@ msgstr "Pista: qué hacer ahora"
 
 msgid "Hire %s"
 msgstr "Contratar a %s"
+
+msgid "Hire for"
+msgstr "Contratar por"
 
 msgid "Hire staff"
 msgstr "Contratar personal"
@@ -3140,6 +3152,9 @@ msgstr "Prepara mochi en la cocina de dulces"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Haz el pueblo tan bello como antes y volveremos a encender el Gran Farolillo."
+
+msgid "Makes"
+msgstr "Hace"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "Hace jabón con leche de cabra y miel."
@@ -5777,6 +5792,9 @@ msgstr "Visitar tu granja"
 
 msgid "Visits: %d"
 msgstr "Visitas: %d"
+
+msgid "Wage"
+msgstr "Sueldo"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Espera a que termine y toca el taller para recogerlo."

@@ -341,11 +341,14 @@ static func _signature(nodes: Array[Node]) -> String:
 var info_for: Callable
 
 
-func card(icon_id: String, name_text: String, sub: String, enabled: bool, action: Callable, sub_colour: Color = Color("ffd27a")) -> Button:
+## D451 (the owner 13 Dec: "in the store, every item card needs a details button"): `details`, when given, is what
+## the card's "i" opens (a factory, a pen, a helper…), else the details of its picture's thing, when known.
+func card(icon_id: String, name_text: String, sub: String, enabled: bool, action: Callable, sub_colour: Color = Color("ffd27a"),
+		details: Callable = Callable()) -> Button:
 	var b := Button.new()
 	if not enabled and _is_level_line(sub):
 		b.set_meta(&"locked", true)
-	if info_for.is_valid() and bool(info_for.call(icon_id, true)):
+	if details.is_valid() or (info_for.is_valid() and bool(info_for.call(icon_id, true))):
 		var i := Button.new()
 		i.text = "i"
 		i.tooltip_text = tr("Details")
@@ -362,7 +365,11 @@ func card(icon_id: String, name_text: String, sub: String, enabled: bool, action
 			i.add_theme_stylebox_override(st, dot)
 		i.position = Vector2(CARD.x - 28, 6)
 		i.z_index = 2
-		i.pressed.connect(func() -> void: info_for.call(icon_id, false))
+		i.pressed.connect(func() -> void:
+			if details.is_valid():
+				details.call()
+			else:
+				info_for.call(icon_id, false))
 		b.add_child(i)
 	b.custom_minimum_size = CARD
 	b.tooltip_text = name_text

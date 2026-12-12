@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "heute %d心付"
 
+msgid "%d銭 a day"
+msgstr "%d銭 am Tag"
+
 msgid "%d銭 a sapling"
 msgstr "%d銭 pro Setzling"
 
@@ -893,6 +896,9 @@ msgstr "Baue zuerst einen Stand: Kunden kaufen an Ständen, Läden und Restauran
 
 msgid "Build all blueprints"
 msgstr "Alle Pläne bauen"
+
+msgid "Build for"
+msgstr "Bauen für"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "Baue Häuser: jedes bietet Platz für neue Bewohner."
@@ -2175,6 +2181,9 @@ msgstr "Geben"
 msgid "Given by the animals of the %s"
 msgstr "Von den Tieren aus: %s"
 
+msgid "Gives"
+msgstr "Gibt"
+
 msgid "Go board"
 msgstr "Go-Brett"
 
@@ -2516,6 +2525,9 @@ msgstr "Tipp: was als Nächstes zu tun ist"
 
 msgid "Hire %s"
 msgstr "%s anstellen"
+
+msgid "Hire for"
+msgstr "Einstellen für"
 
 msgid "Hire staff"
 msgstr "Personal einstellen"
@@ -3140,6 +3152,9 @@ msgstr "Stelle Mochi in der Süßwarenküche her"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Mach die Stadt so schön wie einst, dann entzünden wir die Große Laterne wieder."
+
+msgid "Makes"
+msgstr "Stellt her"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "Macht Seife aus Ziegenmilch und Honig."
@@ -5777,6 +5792,9 @@ msgstr "Deinen Hof besuchen"
 
 msgid "Visits: %d"
 msgstr "Besuche: %d"
+
+msgid "Wage"
+msgstr "Lohn"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Warte, bis es fertig ist, und tippe dann auf die Werkstatt zum Abholen."

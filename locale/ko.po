@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "오늘 %d心付"
 
+msgid "%d銭 a day"
+msgstr "하루 %d銭"
+
 msgid "%d銭 a sapling"
 msgstr "묘목 1그루 %d銭"
 
@@ -893,6 +896,9 @@ msgstr "먼저 노점을 지으세요. 손님은 노점, 가게, 식당에서 �
 
 msgid "Build all blueprints"
 msgstr "설계도 모두 건설"
+
+msgid "Build for"
+msgstr "건설 비용"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "집을 지으세요: 집마다 새 주민이 살 수 있어요."
@@ -2175,6 +2181,9 @@ msgstr "주기"
 msgid "Given by the animals of the %s"
 msgstr "%s의 동물이 줘요"
 
+msgid "Gives"
+msgstr "얻는 것"
+
 msgid "Go board"
 msgstr "바둑판"
 
@@ -2516,6 +2525,9 @@ msgstr "힌트: 다음에 할 일"
 
 msgid "Hire %s"
 msgstr "%s 고용"
+
+msgid "Hire for"
+msgstr "고용 비용"
 
 msgid "Hire staff"
 msgstr "직원 고용"
@@ -3140,6 +3152,9 @@ msgstr "과자 공방에서 모찌 만들기"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝힐 수 있어요."
+
+msgid "Makes"
+msgstr "만드는 것"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "염소젖과 꿀로 비누를 만들어요."
@@ -5777,6 +5792,9 @@ msgstr "농장 방문하기"
 
 msgid "Visits: %d"
 msgstr "방문: %d회"
+
+msgid "Wage"
+msgstr "임금"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "완성될 때까지 기다렸다가 공방을 탭해 받아요."

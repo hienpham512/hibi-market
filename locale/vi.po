@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "hôm nay %d心付"
 
+msgid "%d銭 a day"
+msgstr "%d銭 mỗi ngày"
+
 msgid "%d銭 a sapling"
 msgstr "%d銭 một cây giống"
 
@@ -893,6 +896,9 @@ msgstr "Hãy dựng một quầy trước: khách mua ở quầy, cửa hàng v�
 
 msgid "Build all blueprints"
 msgstr "Xây tất cả bản thiết kế"
+
+msgid "Build for"
+msgstr "Xây với giá"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "Xây nhà: mỗi căn có chỗ cho cư dân mới."
@@ -2175,6 +2181,9 @@ msgstr "Tặng"
 msgid "Given by the animals of the %s"
 msgstr "Do vật nuôi ở %s cho"
 
+msgid "Gives"
+msgstr "Cho ra"
+
 msgid "Go board"
 msgstr "Bàn cờ vây"
 
@@ -2516,6 +2525,9 @@ msgstr "Gợi ý: việc tiếp theo"
 
 msgid "Hire %s"
 msgstr "Thuê %s"
+
+msgid "Hire for"
+msgstr "Thuê với giá"
 
 msgid "Hire staff"
 msgstr "Thuê nhân viên"
@@ -3140,6 +3152,9 @@ msgstr "Làm mochi ở bếp bánh kẹo"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại Đèn Lồng."
+
+msgid "Makes"
+msgstr "Làm ra"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "Làm xà phòng từ sữa dê và mật ong."
@@ -5777,6 +5792,9 @@ msgstr "Ghé nông trại"
 
 msgid "Visits: %d"
 msgstr "Lượt ghé: %d"
+
+msgid "Wage"
+msgstr "Lương"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "Đợi làm xong, rồi chạm xưởng để nhận."

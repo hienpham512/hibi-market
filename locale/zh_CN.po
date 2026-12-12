@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "今天 %d心付"
 
+msgid "%d銭 a day"
+msgstr "每天 %d銭"
+
 msgid "%d銭 a sapling"
 msgstr "每株树苗 %d銭"
 
@@ -893,6 +896,9 @@ msgstr "先建一个摊位：顾客在摊位、商店和餐馆购物。"
 
 msgid "Build all blueprints"
 msgstr "建造所有蓝图"
+
+msgid "Build for"
+msgstr "建造费用"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "建造住宅：每栋都能让新居民入住。"
@@ -2175,6 +2181,9 @@ msgstr "给予"
 msgid "Given by the animals of the %s"
 msgstr "由%s的动物产出"
 
+msgid "Gives"
+msgstr "产出"
+
 msgid "Go board"
 msgstr "围棋盘"
 
@@ -2516,6 +2525,9 @@ msgstr "提示：下一步做什么"
 
 msgid "Hire %s"
 msgstr "雇用 %s"
+
+msgid "Hire for"
+msgstr "雇用费用"
 
 msgid "Hire staff"
 msgstr "雇用员工"
@@ -3140,6 +3152,9 @@ msgstr "在点心坊做麻糬"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
+
+msgid "Makes"
+msgstr "可制作"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "用羊奶和蜂蜜做肥皂。"
@@ -5777,6 +5792,9 @@ msgstr "拜访你的农场"
 
 msgid "Visits: %d"
 msgstr "来访：%d次"
+
+msgid "Wage"
+msgstr "工资"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "等它做好，然后点击工坊收取。"

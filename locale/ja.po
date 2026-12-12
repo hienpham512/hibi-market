@@ -93,6 +93,9 @@ msgstr "%d/%d"
 msgid "%d心付 today"
 msgstr "今日 %d心付"
 
+msgid "%d銭 a day"
+msgstr "1日 %d銭"
+
 msgid "%d銭 a sapling"
 msgstr "苗木1本 %d銭"
 
@@ -893,6 +896,9 @@ msgstr "まず屋台を建てましょう。お客さんは屋台・お店・食
 
 msgid "Build all blueprints"
 msgstr "設計図をすべて建てる"
+
+msgid "Build for"
+msgstr "建てる費用"
 
 msgid "Build homes: each gives room for new residents."
 msgstr "家を建てましょう：家ごとに新しい住人が住めます。"
@@ -2175,6 +2181,9 @@ msgstr "渡す"
 msgid "Given by the animals of the %s"
 msgstr "%sの動物から"
 
+msgid "Gives"
+msgstr "とれるもの"
+
 msgid "Go board"
 msgstr "碁盤"
 
@@ -2516,6 +2525,9 @@ msgstr "ヒント：次にすること"
 
 msgid "Hire %s"
 msgstr "%sを雇う"
+
+msgid "Hire for"
+msgstr "雇う費用"
 
 msgid "Hire staff"
 msgstr "スタッフを雇う"
@@ -3140,6 +3152,9 @@ msgstr "菓子工房で餅を作る"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "町を昔のように美しくしよう。そうすれば大提灯にまた火を灯せる。"
+
+msgid "Makes"
+msgstr "作れるもの"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "ヤギの乳とはちみつで石けんを作ります。"
@@ -5777,6 +5792,9 @@ msgstr "畑に来る"
 
 msgid "Visits: %d"
 msgstr "来店：%d回"
+
+msgid "Wage"
+msgstr "給料"
 
 msgid "Wait for it to finish, then tap the workshop to collect."
 msgstr "できあがるのを待って、工房をタップして受け取ります。"

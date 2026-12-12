@@ -6016,3 +6016,9 @@ four is refused ("Four order takers at most."); a taker takes no order while fou
 The owner: "the crop keeper leaves 2 × the taken orders for the order keeper". With an order keeper hired, the crop
 keeper sows no more once the bare plots are down to 2 per taken order: those are for the orders' crops.
 Test test_limits_d448.gd; 410 pass (+ the known placeholder budget).
+
+## D451 — Every store card has its details (13 Dec 2026)
+The owner: "in the store, every item card needs a details button". CatalogWindow.card takes an optional details
+action for the "i": the factory cards open the factory's details (what it makes, its step, its price), the pens' (what
+the animals give, after which feed, how often, how many), the staff cards a helper's (what they do, hire, wage,
+level); the others keep their thing's details (seeds, trees' fruit, tools, farming items, decorations).

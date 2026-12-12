@@ -5693,7 +5693,8 @@ func _store_animals(w: CatalogWindow) -> void:
 			var e: Dictionary = MarketRules.next_pen_step(game, id)  # (D447)
 			w.card(String(FARM_ICONS[id]), tr(String(BIGGER[id])) + " → %d" % int(spec.caps[step + 1]),
 				(tr("Level %d") % int(e.level)) if game.level < int(e.level) else Money.t("%d銭") % int(e.coins),
-				game.level >= int(e.level) and game.coins >= int(e.coins) and Materials.has_all(game, e.items), func() -> void: _expand_pen(pen_id))
+				game.level >= int(e.level) and game.coins >= int(e.coins) and Materials.has_all(game, e.items), func() -> void: _expand_pen(pen_id),
+				Color("ffd27a"), func() -> void: open_building_info(pen_id, tr(String(FARM_NAMES.get(pen_id, pen_id)))))
 	w.note(tr("Click an animal to feed it or collect what it gives; click its coop or barn to feed and collect them all."))
 
 
@@ -5738,7 +5739,7 @@ func _store_workshops(w: CatalogWindow) -> void:
 				+ "  " + _materials_text(mats),
 			not top and game.coins >= int(cost.coins) and game.fox >= int(cost.fox) and Materials.has_all(game, mats), func() -> void:
 				close_window()
-				await _upgrade(farm, ws))
+				await _upgrade(farm, ws), Color("ffd27a"), func() -> void: open_building_info(String(ws.id), tr(ws.display_name)))
 	w.note(tr("Each level: one more place in the queue and faster work."))
 
 
@@ -7036,7 +7037,7 @@ func _staff_tab(w: CatalogWindow, role: int) -> void:
 		var locked: bool = d.unlock_level > game.level
 		var who: StaffData = d
 		w.card(staff_portrait(String(d.id)), tr(d.display_name), (tr("Level %d") % d.unlock_level) if locked else Money.t(tr("%d銭 · %d a day")) % [d.hire_cost, d.wage],
-			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who))
+			not locked and game.coins >= d.hire_cost, func() -> void: _hire(who), Color("ffd27a"), func() -> void: open_staff_type_info(d))
 	var hired: Array = game.staff.keys().filter(func(k: Variant) -> bool:
 		var t: StaffData = game.staff_type(String(k))
 		return t != null and int(t.role) == role)
@@ -10868,6 +10869,59 @@ func open_info(id: String, check_only: bool = false) -> bool:
 	card.preview = preview
 	add_child(card)
 	return true
+
+
+## D451: a farm building's details (a factory or a pen): what it is, what it makes or what its animals give, its step.
+func open_building_info(id: String, title: String) -> void:
+	var lines: Array = []
+	var fb: FarmBuildingData = null
+	for d: FarmBuildingData in MarketRules.farm_buildings():
+		if String(d.id) == id:
+			fb = d
+	if fb != null and not fb.description.is_empty():
+		lines.append(["star", tr(fb.description), ""])
+	if MarketRules.ANIMALS.has(id):
+		var spec: Dictionary = MarketRules.ANIMALS[id]
+		var feed: ItemData = game.items.get(StringName(String(spec.feed))) as ItemData
+		var product: ItemData = game.items.get(StringName(String(spec.product))) as ItemData
+		lines.append(["egg", tr("Gives"), tr(product.display_name) if product != null else String(spec.product)])
+		lines.append(["clock", tr("After a meal of %s, every") % (tr(feed.display_name) if feed != null else String(spec.feed)), _time_words(int(spec.seconds))])
+		lines.append(["storehouse", tr("Animals"), "%d/%d" % [MarketRules.pen(game, id).size(), MarketRules.pen_capacity(game, id)]])
+	else:
+		var made: PackedStringArray = []
+		for r: RecipeData in _recipes_for(id):
+			var out: ItemData = game.items.get(r.output) as ItemData
+			if out != null and not made.has(tr(out.display_name)):
+				made.append(tr(out.display_name))
+		if not made.is_empty():
+			lines.append(["build", tr("Makes"), ", ".join(made.slice(0, 8)) + (" …" if made.size() > 8 else "")])
+		if MarketRules.FACTORY_PRICE.has(id):
+			var step: int = MarketRules.factory_step(game, id)
+			lines.append(["star", tr("Step %d/%d") % [step, MarketRules.FACTORY_STEPS.size()], tr("Places %d") % MarketRules.queue_size(step)])
+	if fb != null:
+		lines.append(["coin", tr("Build for"), Money.t("%d銭") % fb.cost])
+		lines.append(["star", tr("Opens at"), tr("Level %d") % fb.unlock_level])
+	var card := InfoCard.new()
+	card.icon_id = String(FARM_ICONS.get(id, _workshop_icon(StringName(id))))
+	card.title_text = title
+	card.lines = lines
+	add_child(card)
+
+
+## D451: a helper's details before hiring: what they do, their price and wage, when they open.
+func open_staff_type_info(d: StaffData) -> void:
+	var lines: Array = []
+	if not d.description.is_empty():
+		lines.append(["star", tr(d.description), ""])
+	lines.append(["person", tr(String(STAFF_TABS[int(d.role)][1])), _job_name(d.fixed_job) if not d.fixed_job.is_empty() else ""])
+	lines.append(["coin", tr("Hire for"), Money.t("%d銭") % d.hire_cost])
+	lines.append(["clock", tr("Wage"), Money.t(tr("%d銭 a day")) % d.wage])
+	lines.append(["star", tr("Opens at"), tr("Level %d") % d.unlock_level])
+	var card := InfoCard.new()
+	card.icon_id = "person"
+	card.title_text = tr(d.display_name)
+	card.lines = lines
+	add_child(card)
 
 
 ## Polish-03 #34 (the owner: "details modals say everything: what the item does and how it's used, times and yields,
