@@ -5808,9 +5808,6 @@ msgstr "Когда открыт мост (путники)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Когда откроется море, в порт будут заходить корабли."
 
-msgid "While you were away: %d sold, +%d銭"
-msgstr "Пока вас не было: продано %d, +%d銭"
-
 msgid "White banner"
 msgstr "Белое знамя"
 

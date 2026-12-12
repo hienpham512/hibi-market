@@ -5808,9 +5808,6 @@ msgstr "Cuando el puente está abierto (viajeros)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Cuando se abra el mar, los barcos harán escala en el puerto."
 
-msgid "While you were away: %d sold, +%d銭"
-msgstr "Mientras no estabas: %d vendidos, +%d銭"
-
 msgid "White banner"
 msgstr "Estandarte blanco"
 

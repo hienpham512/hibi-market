@@ -247,6 +247,25 @@ func _ready() -> void:
 
 
 ## Shows a place, with the curtain (nothing happens if it is already shown or a switch is under way).
+## D418 (the owner 12 Dec: "make sure the farm helpers keep working when the player is not there"): a place is built
+## the first time it is shown; the farm's helpers work from its fields, trees and buildings, so if the game starts
+## elsewhere the farm is built once now (in for a frame, out again) and the place on screen keeps its camera.
+func _prewarm(place: StringName) -> void:
+	var n: Node = places.get(place)
+	if n == null or n.is_inside_tree() or (n is PlaceBase and (n as PlaceBase).layout != null):
+		return
+	add_child(n)
+	move_child(n, 0)
+	await get_tree().process_frame
+	if current != place and n.is_inside_tree():
+		remove_child(n)
+		var here := places.get(current) as PlaceBase
+		if here != null and here.is_inside_tree():
+			for cam: Node in here.find_children("*", "Camera3D", true, false):  # (its camera rig's own camera)
+				(cam as Camera3D).make_current()
+				break
+
+
 func switch_to(place: StringName) -> void:
 	if place == current or _switching or not places.has(place):
 		switch_ui.show_place(current)
@@ -339,13 +358,12 @@ func _start() -> void:
 	if title != null:
 		title.queue_free()
 		title = null
+	_prewarm(&"farm")  # (D418: the farm's helpers work from the first minute, wherever the player is)
 	hud.visible = true
 	switch_ui.visible = true
 	_show_names.call_deferred()
-	if game.saved_at > 0:  # (a game continued: what the shelves sold while it was closed)
-		var away: BackendResult = await play.ask(&"away_sales", {})
-		if away.accepted and int(away.data.sold) > 0:
-			hud.toast(Money.t(tr("While you were away: %d sold, +%d銭")) % [int(away.data.sold), int(away.data.earned)])
+	# (D418, the owner: "everything stops when the game is quit or closed": no sales while it was closed; the market
+	# sells while the game runs, wherever the player is: D405)
 	game.tutorial_step = -1  # (polish-03 #35: the chapters are the tutorial; an older save's tutorial is over)
 	play.play_intro()  # (the story: the current chapter's opening scene, once)
 

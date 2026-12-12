@@ -5808,9 +5808,6 @@ msgstr "Khi cây cầu mở (lữ khách)"
 msgid "When the sea opens, ships will call at the port."
 msgstr "Khi biển mở, tàu thuyền sẽ ghé cảng."
 
-msgid "While you were away: %d sold, +%d銭"
-msgstr "Khi bạn vắng mặt: bán %d món, +%d銭"
-
 msgid "White banner"
 msgstr "Cờ trắng"
 

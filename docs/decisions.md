@@ -5764,3 +5764,15 @@ The owner: "the rare seeds and trees can be bought at Tama's store, paid with th
 expensive". Tama's Seeds and Trees tabs end with a rare corner: each rare crop as a packet of 3 seeds for 4-12
 kokorozuke by its worth (RareSeeds.seed_price), each rare tree (crimson maple, sakura) for 15, through `buy_rare`
 (validated: kokorozuke only, rare things only). They still drop at random too (D254). Test test_rare_shop.gd.
+
+## D418 — The farm's helpers work from the start wherever the player is; nothing works while the game is closed (12 Dec 2026)
+The owner: "make sure the farm helpers keep working when the player is not there; everything stops when the game is
+quit or closed".
+- A place is built the first time it is shown; the farm's helpers work from its fields, trees and buildings, so a game
+  started in the market had them idle until the farm was visited (probe: 0 farm jobs in 90 s). Places._prewarm builds
+  the farm once at the start (in for a frame, out again; the place on screen keeps its camera). Probe
+  tools/smoke/helpers_away_probe.gd on a copy of the owner's save: 171-279 farm jobs in 90 s in the market.
+- No sales while the game was closed: the "while you were away" sales on continuing are gone (the rule stays, unused).
+  The market sells, and the staff work, only while the game runs (D405). Crops, trees, animals and factory batches
+  still finish by their real-time timers while it is closed (architecture rule 5); to be confirmed with the owner.
+Tests 399 pass (+ the known placeholder budget); smoke play no errors.
