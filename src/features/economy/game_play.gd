@@ -7487,6 +7487,16 @@ func overnight_shot(name: String) -> void:
 		"town":
 			places.switch_to(&"market")
 			open_town()
+		"h4_font_maru", "h4_font_kiwi", "h4_font_zen", "h4_lang_ja", "h4_lang_zh_CN", "h4_lang_ko", "h4_lang_ru", "h4_lang_vi", "h4_lang_de":
+			# (polish-04 #7: the three looks on the same screens; then the chosen one in the other scripts)
+			var lk: String = name.trim_prefix("h4_font_") if name.begins_with("h4_font_") else UiFonts.DEFAULT_LOOK
+			var code: String = name.trim_prefix("h4_lang_") if name.begins_with("h4_lang_") else "en"
+			GameLanguage.set_language(code, false)
+			UiFonts.apply(lk, code)
+			places.switch_to(&"market")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				hud._burger_card.visible = true
+				open_town())
 		"a4_menu":  # (polish-04 #5, #33–35: the burger's fixed cells, the dock column, the Map button)
 			places.switch_to(&"market")
 			get_tree().create_timer(1.0).timeout.connect(func() -> void: hud._burger_card.visible = true)

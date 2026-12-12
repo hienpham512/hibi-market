@@ -432,8 +432,7 @@ static func install_theme() -> void:
 	if _theme_installed:
 		return
 	_theme_installed = true
-	CurrencyGlyphs.add_to(BODY_FONT)  # (polish-01 item 41: the coin and kokorozuke pictures inside the text)
-	CurrencyGlyphs.add_to(TITLE_FONT)
+	UiFonts.apply()  # (polish-04 #7: the game's own Japanese-feel fonts, the language's base; the coin pictures first)
 	var theme: Theme = ThemeDB.get_default_theme()
 	theme.default_font = BODY_FONT
 	theme.default_font_size = text_size(11)

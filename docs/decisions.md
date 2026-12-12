@@ -5116,3 +5116,18 @@ Updates polish-03 #29 (D352); Hibi Town's RoomEditor (read only) is the model.
 - Done and Discard (asked first) go back to the room, not out of the house; Save keeps it all and stays in Build.
 Test: `tools/smoke/build_probe.gd` (the room first with its bar, Build opens the Rooms panel, a floor design applied,
 Done back in the room): all pass.
+
+## D372 — Polish-04 #7: a font with a Japanese feel, shipped for all 10 languages (12 Dec 2026)
+
+- **The owner:** "change the game font to one with a Japanese feel (SIL OFL, brush or soft gothic) for titles and body;
+  all 10 languages; matching fallbacks; show the owner 2–3 options first; keep numbers readable."
+- Three looks were made and pictured on the same screen (docs/screenshots/polish04/h4_font_options.jpg): **maru**
+  (M PLUS Rounded 1c body and titles), **kiwi** (Kiwi Maru titles over the M PLUS body), **zen** (Zen Maru Gothic).
+  The owner asked to decide overnight, so **maru** is switched on (the only one covering Vietnamese and Cyrillic in
+  the same face: no mixed fonts in a line); kiwi and zen stay one setting away (`UiFonts.LOOKS`,
+  `display/font_look`) for the owner's pick.
+- Chinese (Noto Sans SC 500) and Korean (Gowun Dodum) are shipped, subset, and become the base font while the game is
+  in that language; every look falls back through M PLUS, Gowun Dodum and Noto Sans SC. Nothing is borrowed from the
+  computer any more (Windows and Mac show the same).
+- Details in docs/ui-localization.md "Fonts". Test: `test_fonts.gd` (every translated character, every look and
+  language; Chinese takes its own base).

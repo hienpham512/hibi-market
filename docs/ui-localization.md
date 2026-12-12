@@ -76,13 +76,23 @@ painted at 256 or 512 px (`assets/ui/art/items/<id>.png`), customers as portrait
 - Every purchase, sale and trade goes through one confirmation card (D280); currencies are always pictures (D279).
 - Shop windows with a keeper: Tama's farm store, Iwao's tool shop (tabs Tools, Farming items, Clearing).
 
-## Fonts
-- Japanese: M PLUS Rounded 1c (or similar rounded font) for UI; a brush-style font only for titles and signs.
-- Latin and Vietnamese: Baloo 2 (titles, numbers) and Nunito (body), as in Hibi Town (SIL OFL; both cover every Vietnamese diacritic).
-- Russian: Baloo 2 has no Cyrillic, so titles need a rounded fallback with Cyrillic; check Nunito's Cyrillic for body text.
-- Korean: a rounded Hangul font (for example NanumSquare Round); M PLUS has no Hangul.
-- Chinese: a matching rounded font; subset CJK and Hangul fonts to the characters actually used (Hibi Town's `subset_cjk_fonts.py`).
-- Godot font fallbacks per language; check glyph coverage for every language with a test.
+## Fonts (polish-04 #7, D372)
+- The game ships its own fonts (SIL OFL, `assets/fonts/ui/`, their OFL texts beside them); no language borrows the
+  computer's. `UiFonts` sets the two shared fonts (`UiStyle.BODY_FONT`, `TITLE_FONT`) for the look and the language.
+- **Chosen look, "maru": M PLUS Rounded 1c** (Medium for the body, ExtraBold for titles): a soft round Japanese
+  gothic that also covers Latin with every Vietnamese diacritic and Cyrillic, so English, French, German, Spanish,
+  Italian, Russian, Vietnamese and Japanese all share one face. Its digits are clear and even (numbers stay readable:
+  polish-01 #3).
+- Other looks kept for the owner to pick (`UiFonts.LOOKS`, device setting `display/font_look`): "kiwi" (Kiwi Maru
+  titles, a soft round mincho, with the M PLUS body) and "zen" (Zen Maru Gothic). Comparison picture:
+  docs/screenshots/polish04/h4_font_options.jpg.
+- Chinese: **Noto Sans SC** at weight 500 is the base while the game is in Chinese (so shared hanzi take their Chinese
+  shapes), subset to the translations plus GB 2312's 3,755 commonest hanzi. Korean: **Gowun Dodum** (a soft Hangul)
+  is the base in Korean, subset to the translations plus KS X 1001's 2,350 syllables. Titles in both get a touch of
+  embolden. Every look falls back to M PLUS, then Gowun Dodum, then Noto Sans SC.
+- `tools/localization/subset_cjk_fonts.py` downloads (builds/font_cache, not committed) and writes the subsets; run it
+  after translating. `test_fonts.gd` checks every translated character in every look and language.
+- Signs keep Yuji Syuku (a brush font) for the place names.
 - Test the longest languages (German, Russian) for wrapping, and CJK for line breaks.
 
 ## Languages at launch (10)

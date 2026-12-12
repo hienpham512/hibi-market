@@ -9,3 +9,6 @@ docs/screenshots/
 # D302: the item models are built in the test copy only (tools/capture_icons.sh); never in the repository
 assets/models/items_src/
 assets/models/items_v2/
+
+# polish-04 #7: the full fonts downloaded by tools/localization/subset_cjk_fonts.py
+builds/

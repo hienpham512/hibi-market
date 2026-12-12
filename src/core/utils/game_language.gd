@@ -83,6 +83,8 @@ static func set_language(code: String, save: bool = true) -> void:
 		code = "en"
 	var changed_now: bool = TranslationServer.get_locale() != code
 	TranslationServer.set_locale(code)
+	if changed_now and Engine.get_main_loop() != null:
+		UiFonts.apply("", code)  # (polish-04 #7: Chinese and Korean take their own base font)
 	if save:
 		DeviceSettings.set_value(settings_path, SECTION, KEY, code)
 	if changed_now:
