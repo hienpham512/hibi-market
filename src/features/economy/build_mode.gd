@@ -206,6 +206,8 @@ func open_shop(trees: bool = false) -> void:
 # --- the bar -----------------------------------------------------------------------------------------------------------
 
 func _show_bar(on: bool) -> void:
+	if play.place() != null:
+		play.place().set_people_shown(not on)  # (the owner, 12 Dec: no NPC while building)
 	if _bar == null or not is_instance_valid(_bar):
 		_bar = BuildBar.make()
 		_bar.place_pressed.connect(open_place)

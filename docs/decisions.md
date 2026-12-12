@@ -5327,3 +5327,14 @@ The owner: "Remove the map; clicking the Map button shows the list of places the
 - The owner: "Remove the highlight when hovering on decorations on the farm, as clicking no longer shows details":
   a farm decoration is no longer a hover target (polish-04 #37 had taken away its click). The farmhouse, the order
   board, fields, trees and buildings still glow.
+
+## D386 — No NPC in build mode; none frozen after (12 Dec 2026)
+The owner: "NPCs are frozen in build mode, and when build mode is done they are still frozen. In build mode, don't
+show NPCs." The market's visitors stopped the walking ones when build mode opened and started the walking ones again
+when it closed; one that had left the walk meanwhile (into a stall's queue, a seat, a meal) was never started again
+and stood frozen. Replaces game-flow 3.2's "everyone stands still while building".
+- `PlaceBase.set_people_shown(on)`: every character of the place (visitors, town folk, stall keepers, helpers)
+  hidden and stopped while building; after, each is shown as it was and runs again (always with its place). The
+  market's and the farm's build modes call it on opening and closing; a keeper that comes with a stall set down
+  while building is hidden too. No new visitor comes while building (as before).
+- Test: build probe 81 checks, 0 fails: 12 NPCs hidden in build mode; after Done each is back as it was, running.

@@ -818,6 +818,8 @@ func cancel_session() -> void:
 
 
 func _set_dock(on: bool) -> void:
+	if market() != null:
+		market().set_people_shown(on)  # (the owner, 12 Dec: no NPC while building)
 	hud.set_build_mode(not on)  # (polish-03 #4: only the build bar while building)
 	hud.set_dock_visible(on)
 	if play.places != null and play.places.switch_ui != null:
@@ -1659,6 +1661,8 @@ func _after_change() -> void:
 	if m == null or m.world == null:
 		return
 	m.world.sync()
+	if active:
+		m.set_people_shown(false)  # (a keeper that came with a stall set down: hidden too)
 	if overlay and active:
 		_show_overlay(true)
 	else:  # (polish-04 #2: still, buildings with no path lose a red glow left from before)

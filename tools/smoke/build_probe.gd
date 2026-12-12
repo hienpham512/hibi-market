@@ -339,9 +339,26 @@ func _market_place_window(play, g, mb) -> void:
 		saved_lanterns += 1 if String(p.id) == "decor_lantern_post" else 0
 	_check(copies == 0, "market: no second copy of a piece outside the market's world (%d)" % copies)
 	_check(drawn_lanterns == saved_lanterns, "market: lanterns drawn = saved (%d / %d)" % [drawn_lanterns, saved_lanterns])
+	var seen_before: Dictionary = {}
+	for c in pl.places[&"market"].get_children():
+		if c.get_script() != null and String(c.get_script().resource_path).ends_with("market_character.gd"):
+			seen_before[c] = c.visible
 	mb.toggle()
 	await process_frame
 	_check(mb.active and not mb.catalogue_open(), "market: Build turns build mode on and opens no window")
+	var people: Array = pl.places[&"market"].get_children().filter(func(c): return c.get_script() != null and String(c.get_script().resource_path).ends_with("market_character.gd"))
+	_check(not people.is_empty() and people.all(func(c): return not c.visible), "market: no NPC shown while building (%d hidden)" % people.size())
+	mb.ask_done()
+	await process_frame
+	var cf = _confirm()
+	if cf != null:
+		cf.answer("keep")
+	for k in 5:
+		await process_frame
+	_check(not mb.active and people.all(func(c): return not is_instance_valid(c) or (c.visible == bool(seen_before.get(c, true)) and c.process_mode == Node.PROCESS_MODE_INHERIT)),
+		"market: after Done every NPC is back as it was, and moving")
+	mb.toggle()
+	await process_frame
 	g.build_inventory.erase("decor_lantern_post")
 	mb.open_catalogue()
 	await process_frame

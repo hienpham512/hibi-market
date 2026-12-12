@@ -391,6 +391,32 @@ func _place_scene(scene: PackedScene, at: Transform3D, node_name: String) -> Arr
 	return glows
 
 
+## The owner, 12 Dec ("NPCs froze in build mode and stayed frozen after; in build mode, show no NPC"): every
+## character of the place (visitors, town folk, keepers, helpers) hidden and stopped while building (`on` false),
+## each put back as it was after; one that came in meanwhile is hidden too.
+var _people_hidden: Dictionary = {}  # character -> [visible, process_mode]
+
+
+func set_people_shown(on: bool) -> void:
+	if not on:
+		for c: Node in get_children():
+			if c is MarketCharacter and not _people_hidden.has(c):
+				_people_hidden[c] = [(c as Node3D).visible, c.process_mode]
+				(c as Node3D).visible = false
+				c.process_mode = Node.PROCESS_MODE_DISABLED
+		return
+	for c: Variant in _people_hidden.keys():
+		if is_instance_valid(c):
+			var was: Array = _people_hidden[c]
+			(c as Node3D).visible = bool(was[0])
+			(c as Node).process_mode = Node.PROCESS_MODE_INHERIT  # (characters always run with their place)
+	_people_hidden.clear()
+
+
+func people_hidden() -> bool:
+	return not _people_hidden.is_empty()
+
+
 ## Is it night now (spirits at the market, the farm asleep)?
 func is_night() -> bool:
 	var h: float = lighting.hour()

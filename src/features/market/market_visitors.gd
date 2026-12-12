@@ -63,11 +63,9 @@ func _process(delta: float) -> void:
 	if market == null or market.layout == null:
 		return
 	var building: bool = market.play != null and market.play.builder != null and market.play.builder.active
-	if building != _paused:  # (build mode: everyone stands still so nothing walks through the edit, game-flow 3.2)
-		_paused = building
-		for c: MarketCharacter in walking.keys():
-			if is_instance_valid(c):
-				c.process_mode = Node.PROCESS_MODE_DISABLED if building else Node.PROCESS_MODE_INHERIT
+	# (build mode: no one is shown or moves: PlaceBase.set_people_shown, the owner 12 Dec; here only no one new comes.
+	# The walking ones were stopped here and those that left the walk mid-build, into a queue or a seat, were never
+	# started again: they stood frozen after Done.)
 	if building:
 		return
 	_next_in -= delta

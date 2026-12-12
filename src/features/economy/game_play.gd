@@ -3802,6 +3802,18 @@ func _build_shot(name: String) -> void:
 		builder._mouse = get_viewport().get_visible_rect().size * Vector2(0.62, 0.5)
 		get_viewport().warp_mouse(builder._mouse)
 		return
+	if name == "b5_stall_front":  # (the owner, 12 Dec: "what is this in front of every stall?")
+		places.switch_to(&"market")
+		await get_tree().create_timer(1.2).timeout
+		var mf := places.places[&"market"] as MarketBase
+		mf.set_hour(11.0)
+		for slot: BuildingSlot in mf.layout.buildings:
+			var pd: BuildPieceData = slot.get_meta(&"piece", null) as BuildPieceData
+			if pd != null and String(pd.id) == "vegetable_stall":
+				mf.camera.look_from_front(slot.position + slot.front() * 2.2, slot.front())
+				print("SHOT stall at ", slot.position)
+				break
+		return
 	if name == "b5_market_sell":  # (the owner, 12 Dec: Sell at once after "Sell it?")
 		places.switch_to(&"market")
 		await get_tree().create_timer(1.2).timeout
