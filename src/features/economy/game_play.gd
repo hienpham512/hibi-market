@@ -3808,6 +3808,7 @@ func _build_shot(name: String) -> void:
 			var ids: Array = []
 			for it: Variant in HouseRules.items(game):
 				ids.append(String(it.id))
+			_interior.start_build()  # (polish-04 #24: furniture is chosen in Build)
 			if not ids.is_empty():
 				_interior._choose(String(ids[0]))
 
@@ -7012,9 +7013,22 @@ func overnight_shot(name: String) -> void:
 				open_farmhouse(places.places[&"farm"])
 				await get_tree().create_timer(0.5).timeout
 				if _interior != null:  # (polish-02 #2: a tansu in hand over the bedroom, its footprint showing)
+					_interior.start_build()
 					_interior._take("tansu", "")
 					_interior._mouse = _interior._camera.unproject_position(_interior._root.global_position + Vector3(5.0, 0, -3.5))
 					_interior._follow())
+		"g4_house_room", "g4_house_build":  # (polish-04 #24: the room with Build and Lights; the interior build mode)
+			places.switch_to(&"farm")
+			game.level = 8
+			game.guides_seen.append("farmhouse")
+			get_tree().create_timer(1.0).timeout.connect(func() -> void:
+				open_farmhouse(places.places[&"farm"])
+				await get_tree().create_timer(0.6).timeout
+				if name == "g4_house_build" and _interior != null:
+					_interior.start_build()
+					await _interior._set_look("living", "floor", "wood_honey")
+					await _interior._set_look("living", "wall", "plaster_ochre")
+					await _interior._set_look("bedroom", "wall", "indigo_cloth"))
 		"farmhouse_back":
 			places.switch_to(&"farm")
 			game.guides_seen.append("farmhouse")

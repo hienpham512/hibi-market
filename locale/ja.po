@@ -681,11 +681,17 @@ msgstr "納屋の猫"
 msgid "Barrels"
 msgstr "樽"
 
+msgid "Bath slats"
+msgstr "風呂のすのこ"
+
 msgid "Bathhouse"
 msgstr "銭湯"
 
 msgid "Bathroom"
 msgstr "風呂場"
+
+msgid "Beaten earth"
+msgstr "土間"
 
 msgid "Beckoning cat"
 msgstr "招き猫"
@@ -1332,6 +1338,9 @@ msgstr "荷箱を積みました"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Cream plaster"
+msgstr "生成りの漆喰"
+
 msgid "Crop land"
 msgstr "畑"
 
@@ -1427,6 +1436,9 @@ msgstr "団子"
 
 msgid "Dango café"
 msgstr "団子茶屋"
+
+msgid "Dark cedar boards"
+msgstr "濃い杉板"
 
 msgid "Daruma shelf"
 msgstr "だるま棚"
@@ -1946,6 +1958,9 @@ msgstr "五百回の収穫"
 
 msgid "Five lost things returned"
 msgstr "落とし物を五つ届けた"
+
+msgid "Flagstones"
+msgstr "敷石"
 
 msgid "Floor cushions"
 msgstr "座布団"
@@ -2469,6 +2484,9 @@ msgstr "家"
 msgid "Honey"
 msgstr "はちみつ"
 
+msgid "Honey boards"
+msgstr "はちみつ色の板"
+
 msgid "Honey press"
 msgstr "はちみつ絞り"
 
@@ -2591,6 +2609,12 @@ msgstr "収入"
 
 msgid "Indigo banner"
 msgstr "藍ののぼり"
+
+msgid "Indigo cloth"
+msgstr "藍染めの布"
+
+msgid "Indigo rug"
+msgstr "藍色の敷物"
 
 msgid "Inside one room, clear of the walls"
 msgstr "ひとつの部屋の中、壁から離して"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "落とし物"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "落とし物はここで返します。\n拾った物にはそれぞれ「返す」（または「すべて返す」）があります。持ち主の♥、お金、ときには心付けも。"
 
 msgid "Lost: %s"
 msgstr "落とし物：%s"
@@ -3600,6 +3624,9 @@ msgstr "ぬらりひょん"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "妖怪の長老ぬらりひょんは、最上の市にしか現れません。黙ってお茶をすする、それが最高のほめ言葉です。"
 
+msgid "Ochre clay"
+msgstr "黄土の壁"
+
 msgid "Octopus"
 msgstr "たこ"
 
@@ -3737,6 +3764,9 @@ msgstr "町レベル%dで開放"
 
 msgid "Opens later"
 msgstr "後で開放"
+
+msgid "Opens: %s"
+msgstr "開く部屋：%s"
 
 msgid "Orchard"
 msgstr "果樹園"
@@ -3941,6 +3971,9 @@ msgstr "置く…"
 
 msgid "Places %d"
 msgstr "場所 %d"
+
+msgid "Plain planks"
+msgstr "素朴な板"
 
 msgid "Plank"
 msgstr "板"
@@ -4281,6 +4314,9 @@ msgstr "%d匹まで入れます"
 msgid "Room for more"
 msgstr "もっと入れられます"
 
+msgid "Rooms"
+msgstr "部屋"
+
 msgid "Rope"
 msgstr "縄"
 
@@ -4322,6 +4358,9 @@ msgstr "さくら"
 
 msgid "Sakura leaves"
 msgstr "桜の葉"
+
+msgid "Sakura plaster"
+msgstr "桜色の漆喰"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "さくらは毎日川をスケッチします。水に映る光は二度と同じにならないそうです。"
@@ -4956,6 +4995,9 @@ msgstr "それを作る工房をタップします（看板に作るものが描
 msgid "Task done!"
 msgstr "お題達成！"
 
+msgid "Tatami"
+msgstr "畳"
+
 msgid "Tawara"
 msgstr "俵"
 
@@ -5394,6 +5436,9 @@ msgstr "町役場"
 msgid "Town level"
 msgstr "町のレベル"
 
+msgid "Town level %d"
+msgstr "町レベル %d"
+
 msgid "Town level %d!"
 msgstr "町のレベル %d！"
 
@@ -5733,8 +5778,11 @@ msgstr "日陰も扇もなければ、急いで食べて早く帰ります。"
 msgid "Wood"
 msgstr "木材"
 
+msgid "Wood panels"
+msgstr "板張り"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "木、石、竹、薬草、きのこは、採ってしばらくするとまた生えてきます。\nここの木、石、草はどれも道具で採れます。道具は入口のそばの森の店で売っています。"
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "木、石、草、小さな生き物を道具で集めます。"

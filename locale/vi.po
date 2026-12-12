@@ -681,11 +681,17 @@ msgstr "Mèo nhà kho"
 msgid "Barrels"
 msgstr "Thùng gỗ"
 
+msgid "Bath slats"
+msgstr "Ván gỗ phòng tắm"
+
 msgid "Bathhouse"
 msgstr "Nhà tắm công cộng"
 
 msgid "Bathroom"
 msgstr "Phòng tắm"
+
+msgid "Beaten earth"
+msgstr "Nền đất nện"
 
 msgid "Beckoning cat"
 msgstr "Mèo vẫy tay"
@@ -1332,6 +1338,9 @@ msgstr "Đã chất thùng hàng"
 msgid "Crates"
 msgstr "Thùng thưa"
 
+msgid "Cream plaster"
+msgstr "Vữa màu kem"
+
 msgid "Crop land"
 msgstr "Đất trồng trọt"
 
@@ -1427,6 +1436,9 @@ msgstr "Dango"
 
 msgid "Dango café"
 msgstr "Quán dango"
+
+msgid "Dark cedar boards"
+msgstr "Ván tuyết tùng sẫm"
 
 msgid "Daruma shelf"
 msgstr "Kệ daruma"
@@ -1946,6 +1958,9 @@ msgstr "Năm trăm lần thu hoạch"
 
 msgid "Five lost things returned"
 msgstr "Trả lại năm món đồ thất lạc"
+
+msgid "Flagstones"
+msgstr "Đá lát"
 
 msgid "Floor cushions"
 msgstr "Đệm ngồi"
@@ -2469,6 +2484,9 @@ msgstr "Nhà"
 msgid "Honey"
 msgstr "Mật ong"
 
+msgid "Honey boards"
+msgstr "Ván màu mật ong"
+
 msgid "Honey press"
 msgstr "Máy ép mật ong"
 
@@ -2591,6 +2609,12 @@ msgstr "Thu"
 
 msgid "Indigo banner"
 msgstr "Cờ chàm"
+
+msgid "Indigo cloth"
+msgstr "Vải chàm"
+
+msgid "Indigo rug"
+msgstr "Thảm màu chàm"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Trong một phòng, không chạm tường"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "Đồ thất lạc"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "Đồ thất lạc được trả lại ở đây.\nMỗi món nhặt được có nút Trả lại riêng (hoặc Trả lại tất cả): tim của chủ, tiền và đôi khi tiền boa."
 
 msgid "Lost: %s"
 msgstr "Đồ thất lạc: %s"
@@ -3600,6 +3624,9 @@ msgstr "Nurarihyon"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "Nurarihyon, bậc trưởng lão của yêu quái, chỉ ghé những khu chợ tốt nhất. Ông lặng lẽ nhấp trà không nói gì, đó là lời khen cao nhất."
 
+msgid "Ochre clay"
+msgstr "Tường đất son"
+
 msgid "Octopus"
 msgstr "Bạch tuộc"
 
@@ -3737,6 +3764,9 @@ msgstr "Mở ở cấp thị trấn %d"
 
 msgid "Opens later"
 msgstr "Mở sau"
+
+msgid "Opens: %s"
+msgstr "Mở: %s"
 
 msgid "Orchard"
 msgstr "Vườn cây"
@@ -3941,6 +3971,9 @@ msgstr "Đặt…"
 
 msgid "Places %d"
 msgstr "Chỗ %d"
+
+msgid "Plain planks"
+msgstr "Ván trơn"
 
 msgid "Plank"
 msgstr "Ván gỗ"
@@ -4281,6 +4314,9 @@ msgstr "Giờ có chỗ cho %d con"
 msgid "Room for more"
 msgstr "Có chỗ cho thêm"
 
+msgid "Rooms"
+msgstr "Phòng"
+
 msgid "Rope"
 msgstr "Dây thừng"
 
@@ -4322,6 +4358,9 @@ msgstr "Sakura"
 
 msgid "Sakura leaves"
 msgstr "Lá anh đào"
+
+msgid "Sakura plaster"
+msgstr "Vữa màu hoa anh đào"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "Sakura phác họa dòng sông mỗi ngày. Cô bảo ánh sáng trên mặt nước chẳng bao giờ giống nhau."
@@ -4956,6 +4995,9 @@ msgstr "Chạm xưởng làm ra món đó (biển hiệu cho biết xưởng là
 msgid "Task done!"
 msgstr "Xong việc!"
 
+msgid "Tatami"
+msgstr "Chiếu tatami"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -5394,6 +5436,9 @@ msgstr "Tòa thị chính"
 msgid "Town level"
 msgstr "Cấp thị trấn"
 
+msgid "Town level %d"
+msgstr "Cấp thị trấn %d"
+
 msgid "Town level %d!"
 msgstr "Cấp thị trấn %d!"
 
@@ -5733,8 +5778,11 @@ msgstr "Không có bóng râm hay quạt, họ ăn nhanh và về sớm."
 msgid "Wood"
 msgstr "Gỗ"
 
+msgid "Wood panels"
+msgstr "Ốp gỗ"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "Gỗ, đá, tre, thảo dược và nấm mọc lại ở đây một lúc sau khi hái.\nMọi cây, đá và cỏ ở đây đều dọn được bằng dụng cụ của nó; cửa hàng trong rừng ở lối vào có bán."
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Gỗ, đá, thảo mộc và sinh vật nhỏ, thu thập bằng dụng cụ."

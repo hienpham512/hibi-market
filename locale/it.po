@@ -681,11 +681,17 @@ msgstr "Gatto del fienile"
 msgid "Barrels"
 msgstr "Barili"
 
+msgid "Bath slats"
+msgstr "Listelli da bagno"
+
 msgid "Bathhouse"
 msgstr "Bagno pubblico"
 
 msgid "Bathroom"
 msgstr "Bagno"
+
+msgid "Beaten earth"
+msgstr "Terra battuta"
 
 msgid "Beckoning cat"
 msgstr "Gatto portafortuna"
@@ -1332,6 +1338,9 @@ msgstr "Cassa caricata"
 msgid "Crates"
 msgstr "Casse"
 
+msgid "Cream plaster"
+msgstr "Intonaco crema"
+
 msgid "Crop land"
 msgstr "Terreno coltivabile"
 
@@ -1427,6 +1436,9 @@ msgstr "Dango"
 
 msgid "Dango café"
 msgstr "Caffè dei dango"
+
+msgid "Dark cedar boards"
+msgstr "Assi di cedro scuro"
 
 msgid "Daruma shelf"
 msgstr "Scaffale di daruma"
@@ -1946,6 +1958,9 @@ msgstr "Cinquecento raccolti"
 
 msgid "Five lost things returned"
 msgstr "Cinque oggetti smarriti restituiti"
+
+msgid "Flagstones"
+msgstr "Lastre di pietra"
 
 msgid "Floor cushions"
 msgstr "Cuscini da pavimento"
@@ -2469,6 +2484,9 @@ msgstr "Case"
 msgid "Honey"
 msgstr "Miele"
 
+msgid "Honey boards"
+msgstr "Assi color miele"
+
 msgid "Honey press"
 msgstr "Torchio per miele"
 
@@ -2591,6 +2609,12 @@ msgstr "Entrate"
 
 msgid "Indigo banner"
 msgstr "Stendardo indaco"
+
+msgid "Indigo cloth"
+msgstr "Tessuto indaco"
+
+msgid "Indigo rug"
+msgstr "Tappeto indaco"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro una stanza, lontano dai muri"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "Oggetti smarriti"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "Qui si restituiscono gli oggetti smarriti.\nOgni oggetto trovato ha il suo Restituisci (o Restituisci tutto): il cuore del proprietario, denaro e a volte una mancia."
 
 msgid "Lost: %s"
 msgstr "Oggetto smarrito: %s"
@@ -3600,6 +3624,9 @@ msgstr "Nurarihyon"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "Nurarihyon, l'anziano degli yokai, visita solo i mercati migliori. Sorseggia il tè senza dire nulla, ed è un grande complimento."
 
+msgid "Ochre clay"
+msgstr "Argilla ocra"
+
 msgid "Octopus"
 msgstr "Polpo"
 
@@ -3737,6 +3764,9 @@ msgstr "Si apre al livello città %d"
 
 msgid "Opens later"
 msgstr "Più avanti"
+
+msgid "Opens: %s"
+msgstr "Apre: %s"
 
 msgid "Orchard"
 msgstr "Frutteto"
@@ -3941,6 +3971,9 @@ msgstr "Posiziona…"
 
 msgid "Places %d"
 msgstr "Postazioni %d"
+
+msgid "Plain planks"
+msgstr "Assi semplici"
 
 msgid "Plank"
 msgstr "Asse"
@@ -4281,6 +4314,9 @@ msgstr "Ora c'è posto per %d"
 msgid "Room for more"
 msgstr "Posto per altri"
 
+msgid "Rooms"
+msgstr "Stanze"
+
 msgid "Rope"
 msgstr "Corda"
 
@@ -4322,6 +4358,9 @@ msgstr "Sakura"
 
 msgid "Sakura leaves"
 msgstr "Foglie di ciliegio"
+
+msgid "Sakura plaster"
+msgstr "Intonaco sakura"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "Sakura disegna il fiume ogni giorno. Dice che la luce sull'acqua non è mai uguale due volte."
@@ -4956,6 +4995,9 @@ msgstr "Tocca il laboratorio che lo produce (l'insegna mostra cosa fa)."
 msgid "Task done!"
 msgstr "Compito fatto!"
 
+msgid "Tatami"
+msgstr "Tatami"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -5394,6 +5436,9 @@ msgstr "Municipio"
 msgid "Town level"
 msgstr "Livello della città"
 
+msgid "Town level %d"
+msgstr "Livello del paese %d"
+
 msgid "Town level %d!"
 msgstr "Livello della città %d!"
 
@@ -5733,8 +5778,11 @@ msgstr "Senza ombra né ventaglio mangiano in fretta e se ne vanno prima."
 msgid "Wood"
 msgstr "Legno"
 
+msgid "Wood panels"
+msgstr "Pannelli di legno"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "Legno, pietra, bambù, erbe e funghi ricrescono qui un po' dopo la raccolta.\nOgni albero, pietra e pianta qui si sgombra col suo attrezzo; il negozio del bosco all'ingresso li vende."
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Legno, pietra, erbe e piccoli animali, raccolti con gli attrezzi."

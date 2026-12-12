@@ -681,11 +681,17 @@ msgstr "谷仓猫"
 msgid "Barrels"
 msgstr "木桶"
 
+msgid "Bath slats"
+msgstr "浴室木条板"
+
 msgid "Bathhouse"
 msgstr "澡堂"
 
 msgid "Bathroom"
 msgstr "浴室"
+
+msgid "Beaten earth"
+msgstr "夯土地面"
 
 msgid "Beckoning cat"
 msgstr "招财猫"
@@ -1332,6 +1338,9 @@ msgstr "货箱已装船"
 msgid "Crates"
 msgstr "木箱"
 
+msgid "Cream plaster"
+msgstr "米色灰泥"
+
 msgid "Crop land"
 msgstr "耕地"
 
@@ -1427,6 +1436,9 @@ msgstr "团子"
 
 msgid "Dango café"
 msgstr "团子茶屋"
+
+msgid "Dark cedar boards"
+msgstr "深色杉木板"
 
 msgid "Daruma shelf"
 msgstr "达摩架"
@@ -1946,6 +1958,9 @@ msgstr "收获五百次"
 
 msgid "Five lost things returned"
 msgstr "归还五件失物"
+
+msgid "Flagstones"
+msgstr "石板地"
 
 msgid "Floor cushions"
 msgstr "坐垫"
@@ -2469,6 +2484,9 @@ msgstr "住宅"
 msgid "Honey"
 msgstr "蜂蜜"
 
+msgid "Honey boards"
+msgstr "蜜色木板"
+
 msgid "Honey press"
 msgstr "蜂蜜压榨坊"
 
@@ -2591,6 +2609,12 @@ msgstr "收入"
 
 msgid "Indigo banner"
 msgstr "靛蓝旗"
+
+msgid "Indigo cloth"
+msgstr "靛蓝布"
+
+msgid "Indigo rug"
+msgstr "靛蓝地毯"
 
 msgid "Inside one room, clear of the walls"
 msgstr "放在同一个房间里，离开墙"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "失物"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "失物在这里归还。\n每件捡到的东西都有自己的“归还”（或“全部归还”）：失主的好感、金钱，有时还有小费。"
 
 msgid "Lost: %s"
 msgstr "失物：%s"
@@ -3600,6 +3624,9 @@ msgstr "滑瓢"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "妖怪长老滑瓢只造访最好的集市。他静静啜茶一言不发，这就是最高的称赞。"
 
+msgid "Ochre clay"
+msgstr "赭石土墙"
+
 msgid "Octopus"
 msgstr "章鱼"
 
@@ -3737,6 +3764,9 @@ msgstr "城镇等级%d开放"
 
 msgid "Opens later"
 msgstr "稍后开放"
+
+msgid "Opens: %s"
+msgstr "开放：%s"
 
 msgid "Orchard"
 msgstr "果园"
@@ -3941,6 +3971,9 @@ msgstr "放置…"
 
 msgid "Places %d"
 msgstr "位置 %d"
+
+msgid "Plain planks"
+msgstr "素木板"
 
 msgid "Plank"
 msgstr "木板"
@@ -4281,6 +4314,9 @@ msgstr "现在可容纳 %d 只"
 msgid "Room for more"
 msgstr "可以放更多"
 
+msgid "Rooms"
+msgstr "房间"
+
 msgid "Rope"
 msgstr "绳子"
 
@@ -4322,6 +4358,9 @@ msgstr "樱"
 
 msgid "Sakura leaves"
 msgstr "樱花叶"
+
+msgid "Sakura plaster"
+msgstr "樱花色灰泥"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "樱每天都在画河。她说水面上的光从来不会重样。"
@@ -4956,6 +4995,9 @@ msgstr "点击制作它的工坊（招牌上画着它做什么）。"
 msgid "Task done!"
 msgstr "任务完成！"
 
+msgid "Tatami"
+msgstr "榻榻米"
+
 msgid "Tawara"
 msgstr "米袋"
 
@@ -5394,6 +5436,9 @@ msgstr "镇公所"
 msgid "Town level"
 msgstr "小镇等级"
 
+msgid "Town level %d"
+msgstr "城镇等级 %d"
+
 msgid "Town level %d!"
 msgstr "小镇等级 %d！"
 
@@ -5733,8 +5778,11 @@ msgstr "没有阴凉或扇子，他们就吃得快、走得早。"
 msgid "Wood"
 msgstr "木材"
 
+msgid "Wood panels"
+msgstr "木板墙"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "木材、石头、竹子、草药和蘑菇采集后过一阵会重新长出。\n这里的每棵树、每块石头和每株植物都能用工具清理；入口旁的森林商店有卖工具。"
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "用工具采集木材、石头、草药和小生物。"

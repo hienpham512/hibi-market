@@ -681,11 +681,17 @@ msgstr "Scheunenkatze"
 msgid "Barrels"
 msgstr "Fässer"
 
+msgid "Bath slats"
+msgstr "Badelatten"
+
 msgid "Bathhouse"
 msgstr "Badehaus"
 
 msgid "Bathroom"
 msgstr "Bad"
+
+msgid "Beaten earth"
+msgstr "Gestampfter Lehm"
 
 msgid "Beckoning cat"
 msgstr "Winkekatze"
@@ -1332,6 +1338,9 @@ msgstr "Kiste verladen"
 msgid "Crates"
 msgstr "Kisten"
 
+msgid "Cream plaster"
+msgstr "Cremeputz"
+
 msgid "Crop land"
 msgstr "Ackerland"
 
@@ -1427,6 +1436,9 @@ msgstr "Dango"
 
 msgid "Dango café"
 msgstr "Dango-Café"
+
+msgid "Dark cedar boards"
+msgstr "Dunkle Zedernbretter"
 
 msgid "Daruma shelf"
 msgstr "Daruma-Regal"
@@ -1946,6 +1958,9 @@ msgstr "Fünfhundert Ernten"
 
 msgid "Five lost things returned"
 msgstr "Fünf Fundsachen zurückgegeben"
+
+msgid "Flagstones"
+msgstr "Steinplatten"
 
 msgid "Floor cushions"
 msgstr "Sitzkissen"
@@ -2469,6 +2484,9 @@ msgstr "Häuser"
 msgid "Honey"
 msgstr "Honig"
 
+msgid "Honey boards"
+msgstr "Honigfarbene Bretter"
+
 msgid "Honey press"
 msgstr "Honigpresse"
 
@@ -2591,6 +2609,12 @@ msgstr "Einnahmen"
 
 msgid "Indigo banner"
 msgstr "Indigobanner"
+
+msgid "Indigo cloth"
+msgstr "Indigostoff"
+
+msgid "Indigo rug"
+msgstr "Indigoteppich"
 
 msgid "Inside one room, clear of the walls"
 msgstr "In einem Raum, frei von den Wänden"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "Fundsachen"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "Fundsachen werden hier zurückgegeben.\nJede Fundsache hat ihr eigenes Zurückgeben (oder Alles zurückgeben): das Herz des Besitzers, Geld und manchmal Trinkgeld."
 
 msgid "Lost: %s"
 msgstr "Verloren: %s"
@@ -3600,6 +3624,9 @@ msgstr "Nurarihyon"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "Nurarihyon, der Älteste der Yokai, besucht nur die feinsten Märkte. Er nippt schweigend am Tee, und das ist hohes Lob."
 
+msgid "Ochre clay"
+msgstr "Ockerlehm"
+
 msgid "Octopus"
 msgstr "Oktopus"
 
@@ -3737,6 +3764,9 @@ msgstr "Öffnet ab Stadtstufe %d"
 
 msgid "Opens later"
 msgstr "Später"
+
+msgid "Opens: %s"
+msgstr "Öffnet: %s"
 
 msgid "Orchard"
 msgstr "Obstgarten"
@@ -3941,6 +3971,9 @@ msgstr "Platzieren …"
 
 msgid "Places %d"
 msgstr "Plätze %d"
+
+msgid "Plain planks"
+msgstr "Einfache Bretter"
 
 msgid "Plank"
 msgstr "Brett"
@@ -4281,6 +4314,9 @@ msgstr "Jetzt Platz für %d"
 msgid "Room for more"
 msgstr "Platz für mehr"
 
+msgid "Rooms"
+msgstr "Räume"
+
 msgid "Rope"
 msgstr "Seil"
 
@@ -4322,6 +4358,9 @@ msgstr "Sakura"
 
 msgid "Sakura leaves"
 msgstr "Kirschblätter"
+
+msgid "Sakura plaster"
+msgstr "Kirschblütenputz"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "Sakura zeichnet jeden Tag den Fluss. Das Licht auf dem Wasser, sagt sie, ist nie zweimal gleich."
@@ -4956,6 +4995,9 @@ msgstr "Tippe auf die Werkstatt, die es herstellt (ihr Schild zeigt, was sie mac
 msgid "Task done!"
 msgstr "Aufgabe erledigt!"
 
+msgid "Tatami"
+msgstr "Tatami"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -5394,6 +5436,9 @@ msgstr "Rathaus"
 msgid "Town level"
 msgstr "Stadtstufe"
 
+msgid "Town level %d"
+msgstr "Stadtstufe %d"
+
 msgid "Town level %d!"
 msgstr "Stadtstufe %d!"
 
@@ -5733,8 +5778,11 @@ msgstr "Ohne Schatten oder Fächer essen sie schneller und gehen früher."
 msgid "Wood"
 msgstr "Holz"
 
+msgid "Wood panels"
+msgstr "Holzpaneele"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "Holz, Stein, Bambus, Kräuter und Pilze wachsen hier eine Weile nach dem Sammeln nach.\nJeder Baum, Stein und jede Pflanze hier lässt sich mit dem passenden Werkzeug räumen; der Waldladen am Eingang verkauft sie."
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Holz, Stein, Kräuter und kleine Tiere, mit Werkzeugen gesammelt."

@@ -74,7 +74,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"place_furniture", &"move_furniture", &"clear_furniture", &"undo_furniture", &"sell_furniture", &"destroy_furniture",
-			&"upgrade_house", &"house_lights"]:
+			&"upgrade_house", &"house_lights", &"set_room_look"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -164,6 +164,57 @@ static func house_level(state: GameState) -> int:
 
 static func room_open(state: GameState, room: String) -> bool:
 	return int(ROOM_LEVEL.get(room, 99)) <= house_level(state)
+
+
+## Polish-04 #24 (the owner: "change wall and floor designs, like Hibi Town's interior build mode with rooms"): the
+## designs a room's floor and walls can take ([name, colour, detail texture, its scale]). Free to change (cozy).
+const FLOOR_LOOKS: Dictionary = {
+	"tatami": ["Tatami", Color(0.80, 0.76, 0.52), "straw", 1.6], "wood_honey": ["Honey boards", Color(0.70, 0.50, 0.31), "wood", 0.9],
+	"wood_dark": ["Dark cedar boards", Color(0.40, 0.27, 0.18), "wood", 0.9], "planks": ["Plain planks", Color(0.56, 0.40, 0.26), "wood", 0.9],
+	"stone": ["Flagstones", Color(0.50, 0.48, 0.45), "stone", 0.8], "doma": ["Beaten earth", Color(0.58, 0.47, 0.36), "stone", 0.35],
+	"slats": ["Bath slats", Color(0.74, 0.58, 0.40), "wood", 1.2], "carpet_indigo": ["Indigo rug", Color(0.22, 0.28, 0.46), "straw", 2.0],
+}
+const WALL_LOOKS: Dictionary = {
+	"plaster_cream": ["Cream plaster", Color(0.92, 0.88, 0.79), "plaster", 0.6], "plaster_ochre": ["Ochre clay", Color(0.80, 0.62, 0.40), "plaster", 0.6],
+	"plaster_rose": ["Sakura plaster", Color(0.90, 0.74, 0.72), "plaster", 0.6], "wood_panel": ["Wood panels", Color(0.52, 0.36, 0.22), "wood", 0.8],
+	"indigo_cloth": ["Indigo cloth", Color(0.20, 0.25, 0.42), "paper", 1.0], "bamboo": ["Bamboo screen", Color(0.70, 0.66, 0.40), "straw", 1.2],
+}
+const _WORDS_LOOKS: Array = ["Tatami", "Honey boards", "Dark cedar boards", "Plain planks", "Flagstones", "Beaten earth", "Bath slats",  # i18n
+	"Indigo rug", "Cream plaster", "Ochre clay", "Sakura plaster", "Wood panels", "Indigo cloth", "Bamboo screen"]  # i18n
+
+
+## A room's floor or wall design (its default when none was chosen).
+static func room_look(state: GameState, room: String, part: String) -> String:
+	var looks: Dictionary = state.house_rooms.get("_looks", {})
+	var mine: Dictionary = looks.get(room, {})
+	if mine.has(part):
+		return String(mine[part])
+	if part == "floor":
+		return {"engawa": "engawa"}.get(room, String(FLOOR_KIND.get(room, "tatami")))
+	return "plaster_cream"
+
+
+##   set_room_look {room, floor?, wall?}: an open room's floor and/or walls in one of the designs.
+func _set_room_look(r: BackendRequest) -> BackendResult:
+	var room := String(r.payload.get("room", ""))
+	if not ROOMS.has(room) or room == "engawa":
+		return BackendResult.refuse("", &"bad_request")
+	if not room_open(game, room):
+		return BackendResult.refuse("", &"room_closed")
+	var f := String(r.payload.get("floor", ""))
+	var w := String(r.payload.get("wall", ""))
+	if (not f.is_empty() and not FLOOR_LOOKS.has(f)) or (not w.is_empty() and not WALL_LOOKS.has(w)) or (f.is_empty() and w.is_empty()):
+		return BackendResult.refuse("", &"bad_request")
+	var looks: Dictionary = game.house_rooms.get("_looks", {})
+	var mine: Dictionary = looks.get(room, {})
+	if not f.is_empty():
+		mine["floor"] = f
+	if not w.is_empty():
+		mine["wall"] = w
+	looks[room] = mine
+	game.house_rooms["_looks"] = looks
+	game.notify()
+	return BackendResult.accept("", {"room": room, "floor": room_look(game, room, "floor"), "wall": room_look(game, room, "wall")})
 
 
 ## The lights inside on or off (the player's switch).

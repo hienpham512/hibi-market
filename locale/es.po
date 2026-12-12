@@ -681,11 +681,17 @@ msgstr "Gato del granero"
 msgid "Barrels"
 msgstr "Barriles"
 
+msgid "Bath slats"
+msgstr "Tablillas de baño"
+
 msgid "Bathhouse"
 msgstr "Casa de baños"
 
 msgid "Bathroom"
 msgstr "Baño"
+
+msgid "Beaten earth"
+msgstr "Tierra apisonada"
 
 msgid "Beckoning cat"
 msgstr "Gato de la suerte"
@@ -1332,6 +1338,9 @@ msgstr "Caja cargada"
 msgid "Crates"
 msgstr "Cajas"
 
+msgid "Cream plaster"
+msgstr "Yeso crema"
+
 msgid "Crop land"
 msgstr "Tierra de cultivo"
 
@@ -1427,6 +1436,9 @@ msgstr "Dango"
 
 msgid "Dango café"
 msgstr "Café de dango"
+
+msgid "Dark cedar boards"
+msgstr "Tablas de cedro oscuro"
 
 msgid "Daruma shelf"
 msgstr "Estante de daruma"
@@ -1946,6 +1958,9 @@ msgstr "Quinientas cosechas"
 
 msgid "Five lost things returned"
 msgstr "Cinco objetos perdidos devueltos"
+
+msgid "Flagstones"
+msgstr "Losas"
 
 msgid "Floor cushions"
 msgstr "Cojines de suelo"
@@ -2469,6 +2484,9 @@ msgstr "Casas"
 msgid "Honey"
 msgstr "Miel"
 
+msgid "Honey boards"
+msgstr "Tablas color miel"
+
 msgid "Honey press"
 msgstr "Prensa de miel"
 
@@ -2591,6 +2609,12 @@ msgstr "Ingresos"
 
 msgid "Indigo banner"
 msgstr "Estandarte índigo"
+
+msgid "Indigo cloth"
+msgstr "Tela índigo"
+
+msgid "Indigo rug"
+msgstr "Alfombra índigo"
 
 msgid "Inside one room, clear of the walls"
 msgstr "Dentro de una habitación, lejos de las paredes"
@@ -3004,7 +3028,7 @@ msgid "Lost items"
 msgstr "Objetos perdidos"
 
 msgid "Lost things are returned here.\nEach thing you picked up has its own Return (or Return all): its owner's heart, coins and sometimes a tip."
-msgstr ""
+msgstr "Aquí se devuelven las cosas perdidas.\nCada cosa encontrada tiene su Devolver (o Devolver todo): el corazón de su dueño, dinero y a veces una propina."
 
 msgid "Lost: %s"
 msgstr "Objeto perdido: %s"
@@ -3600,6 +3624,9 @@ msgstr "Nurarihyon"
 msgid "Nurarihyon, the elder of the yokai, visits only the finest markets. He sips his tea and says nothing, which is high praise."
 msgstr "Nurarihyon, el anciano de los yokai, solo visita los mejores mercados. Sorbe su té sin decir nada, lo cual es un gran elogio."
 
+msgid "Ochre clay"
+msgstr "Arcilla ocre"
+
 msgid "Octopus"
 msgstr "Pulpo"
 
@@ -3737,6 +3764,9 @@ msgstr "Se abre en el nivel de pueblo %d"
 
 msgid "Opens later"
 msgstr "Más adelante"
+
+msgid "Opens: %s"
+msgstr "Abre: %s"
 
 msgid "Orchard"
 msgstr "Huerto"
@@ -3941,6 +3971,9 @@ msgstr "Colocar…"
 
 msgid "Places %d"
 msgstr "Puestos %d"
+
+msgid "Plain planks"
+msgstr "Tablas sencillas"
 
 msgid "Plank"
 msgstr "Tabla"
@@ -4281,6 +4314,9 @@ msgstr "Ahora caben %d"
 msgid "Room for more"
 msgstr "Sitio para más"
 
+msgid "Rooms"
+msgstr "Habitaciones"
+
 msgid "Rope"
 msgstr "Cuerda"
 
@@ -4322,6 +4358,9 @@ msgstr "Sakura"
 
 msgid "Sakura leaves"
 msgstr "Hojas de cerezo"
+
+msgid "Sakura plaster"
+msgstr "Yeso sakura"
 
 msgid "Sakura sketches the river every day. She says the light on the water is never the same twice."
 msgstr "Sakura dibuja el río cada día. Dice que la luz sobre el agua nunca es igual dos veces."
@@ -4956,6 +4995,9 @@ msgstr "Toca el taller que lo hace (su letrero muestra lo que hace)."
 msgid "Task done!"
 msgstr "¡Tarea hecha!"
 
+msgid "Tatami"
+msgstr "Tatami"
+
 msgid "Tawara"
 msgstr "Tawara"
 
@@ -5394,6 +5436,9 @@ msgstr "Ayuntamiento"
 msgid "Town level"
 msgstr "Nivel del pueblo"
 
+msgid "Town level %d"
+msgstr "Nivel de pueblo %d"
+
 msgid "Town level %d!"
 msgstr "¡Nivel del pueblo %d!"
 
@@ -5733,8 +5778,11 @@ msgstr "Sin sombra ni abanico comen más rápido y se van antes."
 msgid "Wood"
 msgstr "Madera"
 
+msgid "Wood panels"
+msgstr "Paneles de madera"
+
 msgid "Wood, stone, bamboo, herbs and mushrooms grow back here a while after you gather them.\nEvery tree, stone and plant here can be cleared with its tool; the forest store by the way in sells them."
-msgstr ""
+msgstr "Madera, piedra, bambú, hierbas y setas vuelven a crecer aquí un rato después de recogerlas.\nCada árbol, piedra y planta de aquí se despeja con su herramienta; la tienda del bosque junto a la entrada las vende."
 
 msgid "Wood, stone, herbs and little creatures, gathered with tools."
 msgstr "Madera, piedra, hierbas y pequeños bichos, recogidos con herramientas."

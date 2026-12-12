@@ -5098,3 +5098,21 @@ effects).
   thing you found (picture, whose, when) with its own Return, Return all, and the last things given back
   (`return_lost {id}`, `GameState.lost_returned`).
 - **#23:** no willows by the guard post (new towns don't get them; an older save's go).
+
+## D371 — Polish-04 #24: the farmhouse: the room first, then its own build mode with rooms (12 Dec 2026)
+
+Updates polish-03 #29 (D352); Hibi Town's RoomEditor (read only) is the model.
+- Entering the farmhouse shows the room and one small bar: **Build**, **Lights on / off**, Turn left, Turn right and
+  Leave the house (Esc leaves). Nothing is moved outside Build.
+- **Build** opens the interior build mode: the shared build bar (Place… with the build shop's furniture, Undo, Redo,
+  Discard, Save, Done; the ✕ and small action buttons over a chosen piece) and a **Rooms** panel on the left, as
+  Hibi Town's: ◀ room ▶ (the open rooms; the chosen one ringed in soft gold on the floor), its **Floor** designs
+  (tatami, honey boards, dark cedar, plain planks, flagstones, beaten earth, bath slats, an indigo rug) and **Walls**
+  designs (cream plaster, ochre clay, sakura plaster, wood panels, indigo cloth, bamboo screen) as swatches, and
+  **Make it bigger** (the rooms it opens, its price or the Town level it waits for): Hibi Town's renovations.
+- A design is a request (`set_room_look {room, floor?, wall?}`: an open room, a known design; free) and the house is
+  built again at once round the furniture. Walls show as a lining round each room as high as the low partitions, so
+  every room still reads from above.
+- Done and Discard (asked first) go back to the room, not out of the house; Save keeps it all and stays in Build.
+Test: `tools/smoke/build_probe.gd` (the room first with its bar, Build opens the Rooms panel, a floor design applied,
+Done back in the room): all pass.

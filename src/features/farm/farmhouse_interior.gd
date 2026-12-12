@@ -68,6 +68,228 @@ func _ready() -> void:
 	if play.places != null and play.places.switch_ui != null:
 		play.places.switch_ui.visible = false
 	_build_bar()
+	_build_view_bar()
+	_build_room_panel()
+	_show_mode(false)
+	_place_camera()
+
+
+# --- polish-04 #24: the room, then its build mode ---------------------------------------------------------------------
+## The owner: "entering the farmhouse shows the room with two buttons: Build and Lights on/off. Build opens the interior
+## build mode: place, move and remove furniture, change wall and floor designs, and unlock rooms; like Hibi Town's
+## interior build mode with rooms; the same shop as the outside build mode."
+var building: bool = false
+var _view_bar: Control
+var _room_panel: UiPanel
+var _room_col: VBoxContainer
+var _room_pick: int = 0
+var _room_patch: MeshInstance3D
+
+
+func _build_view_bar() -> void:
+	var holder := MarginContainer.new()
+	holder.name = "HouseViewBar"
+	holder.anchor_left = 0.5
+	holder.anchor_right = 0.5
+	holder.anchor_top = 1.0
+	holder.anchor_bottom = 1.0
+	holder.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	holder.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	holder.offset_bottom = -16
+	add_child(holder)
+	var card: UiPanel = UiPanel.make(&"tag", Vector4(14, 8, 14, 6))
+	holder.add_child(card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	card.add_child(row)
+	for spec: Array in [["build", "Build", func() -> void: start_build(), &"primary", "HouseBuild"],
+			["lantern", "Lights on / off", func() -> void: _toggle_lights(), &"default", "HouseLights"],
+			["undo", "Turn left (Q)", func() -> void: _turn(-45.0), &"default", "TurnLeft"],
+			["redo", "Turn right (E)", func() -> void: _turn(45.0), &"default", "TurnRight"],
+			["close", "Leave the house (Esc)", func() -> void: close(), &"cancel", "Leave"]]:
+		var b: Button = Icons.round_button(String(spec[0]), tr(String(spec[1])), 48.0, spec[3])
+		b.name = String(spec[4])
+		b.pressed.connect(spec[2] as Callable)
+		row.add_child(Icons.captioned(b, tr(String(spec[1])).get_slice(" (", 0), 70.0))
+	_view_bar = holder
+
+
+## Polish-04 #24: build mode inside: the shared bar, and the Rooms panel on the left.
+func start_build() -> void:
+	if building:
+		return
+	_show_mode(true)
+
+
+func _show_mode(on: bool) -> void:
+	building = on
+	if _bar != null:
+		_bar.visible = on
+		_bar.hide_pill()
+		_bar.show_x(Vector2.INF)
+		_bar.clear_session_xs()
+	if _view_bar != null:
+		_view_bar.visible = not on
+	if _room_panel != null:
+		_room_panel.visible = on
+		if on:
+			_fill_rooms()
+	if _hint != null and not on:
+		_hint.text = ""
+	_outline_room(on)
+
+
+## The open rooms (the engawa is outside: no designs).
+func _open_rooms() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in HouseRules.ROOMS:
+		if id != "engawa" and HouseRules.room_open(game, id):
+			out.append(id)
+	return out
+
+
+func _build_room_panel() -> void:
+	_room_panel = UiPanel.make(&"small", Vector4(12, 10, 12, 10))
+	_room_panel.name = "RoomPanel"
+	_room_panel.position = Vector2(16, 70)
+	_room_panel.custom_minimum_size = Vector2(250, 0)
+	add_child(_room_panel)
+	_room_col = VBoxContainer.new()
+	_room_col.add_theme_constant_override(&"separation", 6)
+	_room_panel.add_child(_room_col)
+	_room_panel.visible = false
+
+
+func _fill_rooms() -> void:
+	for c: Node in _room_col.get_children():
+		_room_col.remove_child(c)
+		c.queue_free()
+	var rooms: Array[String] = _open_rooms()
+	_room_pick = clampi(_room_pick, 0, maxi(0, rooms.size() - 1))
+	_room_col.add_child(UiStyle.title(tr("Rooms"), 12))
+	if not rooms.is_empty():
+		var room: String = rooms[_room_pick]
+		var pick := HBoxContainer.new()
+		pick.add_theme_constant_override(&"separation", 4)
+		var prev: Button = UiStyle.button("◀", 10)
+		prev.name = "PrevRoom"
+		prev.custom_minimum_size = Vector2(32, 30)
+		prev.pressed.connect(func() -> void:
+			_room_pick = posmod(_room_pick - 1, rooms.size())
+			_fill_rooms()
+			_outline_room(true))
+		pick.add_child(prev)
+		var name_label: Label = UiStyle.label(tr(String(HouseRules.ROOM_NAMES[room])), 11, UiPanel.TEXT)
+		name_label.name = "RoomName"
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pick.add_child(name_label)
+		var next: Button = UiStyle.button("▶", 10)
+		next.name = "NextRoom"
+		next.custom_minimum_size = Vector2(32, 30)
+		next.pressed.connect(func() -> void:
+			_room_pick = posmod(_room_pick + 1, rooms.size())
+			_fill_rooms()
+			_outline_room(true))
+		pick.add_child(next)
+		_room_col.add_child(pick)
+		for part: Array in [["floor", "Floor", HouseRules.FLOOR_LOOKS], ["wall", "Walls", HouseRules.WALL_LOOKS]]:
+			_room_col.add_child(UiStyle.label(tr(String(part[1])), 9, UiStyle.MUTED))
+			var flow := HFlowContainer.new()
+			flow.add_theme_constant_override(&"h_separation", 4)
+			flow.add_theme_constant_override(&"v_separation", 4)
+			_room_col.add_child(flow)
+			var now: String = HouseRules.room_look(game, room, String(part[0]))
+			for look: String in part[2]:
+				flow.add_child(_swatch(room, String(part[0]), look, (part[2][look] as Array), now == look))
+	# the house's next step: its rooms opened (Hibi Town's renovations: Make it bigger)
+	_room_col.add_child(UiStyle.title(tr("Make it bigger"), 11))
+	var lv: int = HouseRules.house_level(game)
+	if lv - 1 >= HouseRules.HOUSE_STEPS.size():
+		_room_col.add_child(UiStyle.label(tr("Every room of the house is open."), 9, UiStyle.GOOD))
+	else:
+		var step: Array = HouseRules.HOUSE_STEPS[lv - 1]
+		var opens: PackedStringArray = []
+		for id: String in HouseRules.ROOMS:
+			if int(HouseRules.ROOM_LEVEL.get(id, 99)) == lv + 1:
+				opens.append(tr(String(HouseRules.ROOM_NAMES[id])))
+		var what: Label = UiStyle.label(tr("Opens: %s") % ", ".join(opens), 9, UiPanel.TEXT)
+		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		what.custom_minimum_size = Vector2(226, 0)
+		_room_col.add_child(what)
+		var grow: Button = UiStyle.button((tr("Town level %d") % int(step[1])) if game.level < int(step[1]) else Money.t("%d銭") % int(step[0]), 10)
+		grow.name = "MakeBigger"
+		UiStyle.kind(grow, &"buy")
+		grow.disabled = game.level < int(step[1])
+		grow.pressed.connect(func() -> void: _make_bigger())
+		_room_col.add_child(grow)
+
+
+## A design's swatch: its colour over its texture; chosen ones ringed.
+func _swatch(room: String, part: String, look: String, spec: Array, chosen: bool) -> Button:
+	var b := Button.new()
+	b.name = "%s_%s" % [part.capitalize(), look]
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = tr(String(spec[0]))
+	b.custom_minimum_size = Vector2(32, 32)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var box := StyleBoxTexture.new()
+	box.texture = load(DETAIL + String(spec[2]) + "_detail.png") as Texture2D
+	box.modulate_color = spec[1] as Color
+	var ring := StyleBoxFlat.new()
+	ring.bg_color = spec[1] as Color
+	ring.set_corner_radius_all(6)
+	ring.set_border_width_all(3 if chosen else 1)
+	ring.border_color = Color("ffd27a") if chosen else Color(0, 0, 0, 0.5)
+	for state: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
+		b.add_theme_stylebox_override(state, ring)
+	b.pressed.connect(func() -> void: _set_look(room, part, look))
+	return b
+
+
+func _set_look(room: String, part: String, look: String) -> void:
+	var r: BackendResult = await play.ask(&"set_room_look", {"room": room, part: look})
+	if not r.accepted:
+		return
+	play._sound(&"click")
+	await _rebuild_house()
+	_fill_rooms()
+	_outline_room(true)
+
+
+## The chosen room ringed on the floor (a soft gold patch), while building.
+func _outline_room(on: bool) -> void:
+	var rooms: Array[String] = _open_rooms()
+	if not on or rooms.is_empty():
+		if _room_patch != null and is_instance_valid(_room_patch):
+			_room_patch.visible = false
+		return
+	if _room_patch == null or not is_instance_valid(_room_patch):
+		_room_patch = Footprint.patch()
+		_root.add_child(_room_patch)
+	var r: Rect2 = RECTS[rooms[clampi(_room_pick, 0, rooms.size() - 1)]]
+	_room_patch.position = Vector3(r.get_center().x, 0.06, r.get_center().y)
+	_room_patch.scale = Vector3(r.size.x + 0.4, 1.0, r.size.y + 0.4)
+	(_room_patch.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.82, 0.42, 0.35)
+	_room_patch.visible = true
+
+
+## The house built again (a new design, a bigger house): the furniture stays, the camera too.
+func _rebuild_house() -> void:
+	_drop()
+	var cam_yaw: float = _yaw
+	_root.queue_free()
+	_outer.clear()
+	_pieces.clear()
+	_foot = null
+	_room_patch = null
+	await get_tree().process_frame
+	_build_house()
+	_camera = Camera3D.new()
+	_camera.fov = 40.0
+	_root.add_child(_camera)
+	_camera.current = true
+	_yaw = cam_yaw
 	_place_camera()
 
 
@@ -135,6 +357,7 @@ func _build_house() -> void:
 	_floors(wood)
 	_irori()
 	_partitions(wood_dark, wood)
+	_room_walls()
 	_outer_walls(wood_dark)
 	MeshMerge.merge(_static)  # (hundreds of boards and mats: a few draw calls)
 	for side: Array in _outer:
@@ -183,20 +406,10 @@ func _make_bigger() -> void:
 	if not r.accepted:
 		return
 	play._sound(&"fanfare")
-	_drop()
-	var cam_yaw: float = _yaw
-	_root.queue_free()
-	_outer.clear()
-	_pieces.clear()
-	_foot = null
-	await get_tree().process_frame
-	_build_house()
-	_camera = Camera3D.new()
-	_camera.fov = 40.0
-	_root.add_child(_camera)
-	_camera.current = true
-	_yaw = cam_yaw
-	_place_camera()
+	await _rebuild_house()
+	if building:
+		_fill_rooms()
+		_outline_room(true)
 
 
 func _toggle_lights() -> void:
@@ -214,7 +427,8 @@ func _floors(wood: StandardMaterial3D) -> void:
 		if not HouseRules.room_open(game, id):
 			_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -0.1, r.get_center().y), _mat(Color(0.10, 0.08, 0.07), "plain"))
 			continue
-		match String(HouseRules.FLOOR_KIND[id]):
+		var look: String = HouseRules.room_look(game, id, "floor")  # (polish-04 #24: the room's chosen design)
+		match look:
 			"doma":  # (beaten earth a step down, with a wooden step up to the next room)
 				_box(Vector3(r.size.x, 0.2, r.size.y), Vector3(r.get_center().x, -DOMA_DROP - 0.1, r.get_center().y), _mat(Color(0.58, 0.47, 0.36), "stone", 0.35))
 				_box(Vector3(0.24, DOMA_DROP, r.size.y), Vector3(r.end.x - 0.12, -DOMA_DROP / 2.0, r.get_center().y), _mat(Color(0.48, 0.32, 0.20), "wood", 1.0))
@@ -232,14 +446,19 @@ func _floors(wood: StandardMaterial3D) -> void:
 				while sx < r.end.x - 0.05:
 					_box(Vector3(0.18, 0.05, r.size.y - 0.2), Vector3(sx + 0.09, 0.0, r.get_center().y), _mat(Color(0.74, 0.58, 0.40), "wood", 1.2))
 					sx += 0.24
-			"planks":
+			"planks", "wood_honey", "wood_dark":
+				var base_c: Color = (HouseRules.FLOOR_LOOKS[look] as Array)[1]
 				var pz2: float = r.position.y
 				var k2: int = 0
 				while pz2 < r.end.y - 0.01:
 					var tone2: float = [1.0, 0.92, 1.05][k2 % 3]
-					_box(Vector3(r.size.x, 0.14, 0.3), Vector3(r.get_center().x, -0.07, pz2 + 0.15), _mat(Color(0.56 * tone2, 0.40 * tone2, 0.26 * tone2), "wood", 0.9))
+					_box(Vector3(r.size.x, 0.14, 0.3), Vector3(r.get_center().x, -0.07 + _floor_y(id), pz2 + 0.15), _mat(Color(base_c.r * tone2, base_c.g * tone2, base_c.b * tone2), "wood", 0.9))
 					pz2 += 0.31
 					k2 += 1
+			"carpet_indigo":  # (a woven rug over boards, a border round it)
+				_box(Vector3(r.size.x, 0.14, r.size.y), Vector3(r.get_center().x, -0.07 + _floor_y(id), r.get_center().y), _mat(Color(0.56, 0.40, 0.26), "wood", 0.9))
+				_box(Vector3(r.size.x - 0.8, 0.03, r.size.y - 0.8), Vector3(r.get_center().x, 0.015 + _floor_y(id), r.get_center().y), _mat(Color(0.62, 0.52, 0.36), "straw", 2.0))
+				_box(Vector3(r.size.x - 1.1, 0.04, r.size.y - 1.1), Vector3(r.get_center().x, 0.02 + _floor_y(id), r.get_center().y), _mat(Color(0.22, 0.28, 0.46), "straw", 2.0))
 			"engawa":
 				var pz: float = r.position.y
 				var shade: int = 0
@@ -301,6 +520,34 @@ func _irori() -> void:
 	em.emission_enabled = true
 	em.emission = Color(1.0, 0.42, 0.12)
 	em.emission_energy_multiplier = 2.0
+
+
+## Polish-04 #24: each open room's walls in its chosen design: a lining round the room just inside its edges (as high
+## as the low partitions, so every room still shows from above), its gaps where the partitions have theirs.
+func _room_walls() -> void:
+	for id: String in _open_rooms():
+		var r: Rect2 = RECTS[id]
+		var spec: Array = HouseRules.WALL_LOOKS.get(HouseRules.room_look(game, id, "wall"), HouseRules.WALL_LOOKS["plaster_cream"])
+		var m: StandardMaterial3D = _mat(spec[1] as Color, String(spec[2]), float(spec[3]))
+		var y0: float = _floor_y(id)
+		var h: float = PART_H - 0.08
+		var inset: float = 0.09
+		for side: Array in [[Vector2(r.position.x, r.position.y + inset), Vector2(r.end.x, r.position.y + inset), true],
+				[Vector2(r.position.x, r.end.y - inset), Vector2(r.end.x, r.end.y - inset), true],
+				[Vector2(r.position.x + inset, r.position.y), Vector2(r.position.x + inset, r.end.y), false],
+				[Vector2(r.end.x - inset, r.position.y), Vector2(r.end.x - inset, r.end.y), false]]:
+			var a: Vector2 = side[0]
+			var b: Vector2 = side[1]
+			var along_x: bool = side[2]
+			var mid_gap: float = ((a.x + b.x) if along_x else (a.y + b.y)) / 2.0
+			var lo: float = a.x if along_x else a.y
+			var hi: float = b.x if along_x else b.y
+			for seg: Vector2 in [Vector2(lo + 0.15, mid_gap - 0.55), Vector2(mid_gap + 0.55, hi - 0.15)]:
+				if seg.y - seg.x < 0.1:
+					continue
+				var mid: float = (seg.x + seg.y) / 2.0
+				var at: Vector3 = Vector3(mid, y0 + h / 2.0, a.y) if along_x else Vector3(a.x, y0 + h / 2.0, mid)
+				_box(Vector3(seg.y - seg.x, h, 0.04) if along_x else Vector3(0.04, h, seg.y - seg.x), at, m)
 
 
 ## The low walls between rooms, each with a gap to walk through (polish-03 #29: found from the rooms' rectangles:
@@ -475,7 +722,7 @@ func _process(delta: float) -> void:
 		if absf(_yaw - _yaw_to) < 0.05:
 			_yaw = _yaw_to
 		_place_camera()
-	if _bar != null:  # (polish-03 #6, #8: the × over the piece in hand, the pill over the chosen one)
+	if _bar != null and building:  # (polish-03 #6, #8: the × over the piece in hand, the pill over the chosen one)
 		_bar.show_x(_screen_top(_held.node as Node3D) if not _held.is_empty() else Vector2.INF)
 		if not _chosen.is_empty() and _pieces.has(_chosen):
 			_bar.place_pill(_screen_top(_pieces[_chosen] as Node3D))
@@ -501,9 +748,7 @@ func _turn(by: float) -> void:
 
 func _build_bar() -> void:
 	_bar = BuildBar.make([["undo", "Turn left (Q)", func() -> void: _turn(-45.0)],
-		["redo", "Turn right (E)", func() -> void: _turn(45.0)],
-		["lantern", "Lights on / off", func() -> void: _toggle_lights()],
-		["home", "Make it bigger", func() -> void: _make_bigger()]])  # (polish-03: the bar every place shares; #29: lights, size)
+		["redo", "Turn right (E)", func() -> void: _turn(45.0)]])  # (polish-04 #24: lights in the room's own bar; bigger in Rooms)
 	_bar.place_pressed.connect(open_place)
 	_bar.undo_pressed.connect(func() -> void: session.undo())
 	_bar.redo_pressed.connect(func() -> void: session.redo())
@@ -511,6 +756,7 @@ func _build_bar() -> void:
 	_bar.done_pressed.connect(ask_done)
 	_bar.drop_pressed.connect(_drop)
 	_bar.action_pressed.connect(_on_action)
+	_bar.save_pressed.connect(func() -> void: finish(true, true, true))  # (polish-04 #13: Save: kept, still building)
 	_bar.bind(session)
 	add_child(_bar)
 	_hint = UiStyle.label("", 10, UiStyle.WORLD_TEXT)  # (polish-03 #29: no text inside but why a piece can't stand there)
@@ -770,7 +1016,7 @@ func _choose(id: String) -> void:
 	if id.is_empty() or not _pieces.has(id):
 		_bar.hide_pill()
 		return
-	_bar.show_pill(_screen_top(_pieces[id] as Node3D), ["move", "store", "sell", "destroy"])
+	_bar.show_pill(_screen_top(_pieces[id] as Node3D), ["x", "move", "sell", "store"])  # (polish-04 #11)
 
 
 func _screen_top(n: Node3D) -> Vector2:
@@ -824,8 +1070,9 @@ func ask_discard() -> void:
 			finish(false, false))
 
 
-## Done (`pay`: the cart bought in one request, then its pieces placed) or Discard (everything undone); then out.
-func finish(keep: bool, pay: bool) -> void:
+## Done (`pay`: the cart bought in one request, then its pieces placed) or Discard (everything undone); then back to
+## the room (polish-04 #24), or (`stay`, Save) on building.
+func finish(keep: bool, pay: bool, stay: bool = false) -> void:
 	_drop()
 	if keep and pay and not session.cart.is_empty():
 		var r: BackendResult = await play.ask(&"pay_build_cart", {"items": session.cart_items()})
@@ -850,7 +1097,12 @@ func finish(keep: bool, pay: bool) -> void:
 	_later.clear()
 	session.clear()
 	game.save_game()
-	close()
+	_choose("")
+	_refresh()
+	if stay:
+		play.hud.toast(tr("Saved."))
+	else:
+		_show_mode(false)
 
 
 ## Discard without asking (scripts).
@@ -860,6 +1112,16 @@ func cancel_session() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and not building:  # (the room, not building: look round, or leave)
+		match key.keycode:
+			KEY_ESCAPE:
+				close()
+			KEY_Q, KEY_LEFT, KEY_A:
+				_turn(-45.0)
+			KEY_E, KEY_RIGHT, KEY_D:
+				_turn(45.0)
+		get_viewport().set_input_as_handled()
+		return
 	if key != null and key.pressed and not key.echo:
 		match key.keycode:
 			KEY_ESCAPE:
@@ -922,7 +1184,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	_mouse = mb.position
+	if not building:
+		return  # (polish-04 #24: furniture is moved in Build only)
 	if mb.button_index == MOUSE_BUTTON_RIGHT:
+		if _held.is_empty():
+			_choose("")  # (polish-04 #11: a right click lets go of the choice)
 		_drop()
 		return
 	if not _held.is_empty():

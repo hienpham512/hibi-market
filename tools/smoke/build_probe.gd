@@ -274,6 +274,14 @@ func _house() -> void:
 	play.open_farmhouse(pl.places[&"farm"])
 	await create_timer(1.0).timeout
 	var h = play._interior
+	_check(not h.building and h._view_bar.visible, "house: the room first, with Build and Lights (polish-04 #24)")
+	h.start_build()
+	_check(h.building and h._room_panel.visible, "house: Build opens the interior build mode with the Rooms panel")
+	var looks_before: String = load("res://src/features/farm/house_rules.gd").room_look(g, "living", "floor")
+	await h._set_look("living", "floor", "wood_honey")
+	_check(load("res://src/features/farm/house_rules.gd").room_look(g, "living", "floor") == "wood_honey" and looks_before != "wood_honey",
+		"house: the living room's floor changed to honey boards")
+	h = play._interior
 	var coins0: int = g.coins
 	h.session.add_to_cart("furniture:tea_set", "Tea set", "home", 60, 1)
 	h._take("tea_set", "")
@@ -287,4 +295,5 @@ func _house() -> void:
 	for it in load("res://src/features/farm/house_rules.gd").items(g):
 		n += 1 if String(it.piece) == "tea_set" else 0
 	_check(n >= 1 and g.coins == coins0 - 60, "house: Done paid and placed it (coins %d → %d)" % [coins0, g.coins])
+	_check(not h.building and is_instance_valid(h) and h._view_bar.visible, "house: Done goes back to the room, still inside")
 	step = 8
