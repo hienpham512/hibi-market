@@ -5274,3 +5274,19 @@ The owner: "When clicking Sell it should take effect right away, with the confir
   never paid for: nothing).
 - Test: build probe 73 checks, 0 fails: in each place Sell asks first (nothing paid), then Sell pays half at once and
   the thing is gone, and Done pays nothing more. Shot b5_market_sell. Tests 371 pass (+ the known placeholder budget).
+
+## D381 — Moving a market building: its own level, a green spot takes it, set down again it stays (12 Dec 2026)
+The owner: "A stall above level 1, moved, shows as level 1. Moved to a spot that shows green (the vegetable stall
+by the river next to the town hall), a left click does nothing; put back on its first spot, it disappears."
+- **Green but nothing happens:** D379's check before sending a move refused every spot that was not plainly free,
+  but a spot with no path to the road yet is fine (the footprint is green: the rules lay a dirt path to it, as for a
+  new piece). The check is gone: the move rule decides; refused, the piece stays in hand.
+- **It disappears:** the piece is hidden while its ghost follows the mouse. Set down on its own spot nothing changes,
+  so nothing is rebuilt and it stayed hidden; it is shown again after every accepted move. Worse for an upgraded
+  building: a level change (and an upgrade or a construction's end) builds a new model node, and the market's world
+  kept the old, freed one for the piece, so build mode hid, found and showed the wrong node. `MarketBase` now
+  points the world at the new node whenever `_build_building` runs.
+- **Level 1 while moving:** the ghost is the model of the building's own level (`_make_ghost(…, level_index)`).
+- Test: build probe 79 checks, 0 fails: a vegetable stall at level 2 moved shows store_vegetable_lv2; a spot with
+  no path yet takes the click (the stall stands there); set down again on its own spot it is shown, still level 2.
+  Tests 371 pass (+ the known placeholder budget); smoke play no errors.

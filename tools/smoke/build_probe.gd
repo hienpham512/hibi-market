@@ -436,6 +436,50 @@ func _market_place_window(play, g, mb) -> void:
 	_check(mb._reason.text != pl.play.tr("None left: Buy one more (bottom left)") or not mb._reason_box.visible, "market: then it is no longer red for want of stock")
 	_check(mb._bar.coins_tag() != null and mb._bar.coins_tag().shown() == g.coins, "market: the build bar shows the coins (%d)" % g.coins)
 	mb._cancel()
+	# the owner, 12 Dec: a level 2 stall moved shows its own level; a green spot with no path yet takes it (the rules
+	# lay the path); set down again on its own spot it is still shown
+	var vstall = load("res://src/features/market_build/market_grid.gd").piece_data(&"vegetable_stall")
+	g.build_inventory["vegetable_stall"] = 1
+	var vspot := Vector2i(-1, -1)
+	for y in range(28, 64):
+		for x in range(6, 56):
+			if vspot.x < 0 and grid.place_check(vstall, Vector2i(x, y), 0, "", -1).why == &"" and grid.owned_cell(Vector2i(x, y)):
+				vspot = Vector2i(x, y)
+	var rv = await play.ask(&"place_piece", {"id": "vegetable_stall", "x": vspot.x, "z": vspot.y, "turn": 0, "owned_only": true, "q": -1, "confirmed": true})
+	_check(rv.accepted, "market: a vegetable stall set down")
+	var vuid: String = String(rv.data.uid) if rv.accepted else ""
+	mb._after_change()
+	pl.places[&"market"].set_building_level(StringName(vuid), 2)
+	await process_frame
+	mb._choose(vuid)
+	mb._on_action("move")
+	_check(mb._ghost != null and mb._ghost.scene_file_path == vstall.models[1], "market: moving the level 2 stall shows level 2 (%s)" % (mb._ghost.scene_file_path if mb._ghost != null else "none"))
+	var np := Vector2i(-1, -1)
+	for y in range(20, 70):
+		for x in range(0, 60):
+			var c := Vector2i(x, y)
+			if np.x < 0 and grid.owned_cell(c) and grid.place_check(vstall, c, 0, vuid, -1).why == &"no_path" \
+					and not grid.route_to_road(vstall, c, 0, 24, vuid, -1).is_empty():
+				np = c
+	_check(np.x >= 0, "market: a spot with no path yet (green: a path will be laid)")
+	mb._cell = np
+	mb.turn = 0
+	mb._q = -1
+	await mb._drop()
+	var vat := Vector2i(-1, -1)
+	for p in g.market_pieces:
+		if String(p.uid) == vuid:
+			vat = Vector2i(int(p.x), int(p.z))
+	_check(vat == np and mb.moving == "", "market: the click there set it down (at %s)" % str(vat))
+	await process_frame
+	mb._choose(vuid)
+	mb._on_action("move")
+	mb._cell = np
+	await mb._drop()
+	await process_frame
+	var vn = m.world.nodes.get(vuid)
+	_check(vn != null and is_instance_valid(vn) and vn.is_visible_in_tree(), "market: set down on its own spot, it is still shown")
+	_check(vn != null and is_instance_valid(vn) and vn.scene_file_path == vstall.models[1], "market: and still level 2")
 	# the owner, 12 Dec: Sell at once after "Sell it?"
 	var sell_uid: String = ""
 	for p in g.market_pieces:

@@ -870,7 +870,8 @@ func _on_action(id: String) -> void:
 			moving = uid
 			turn = int(p.turn)
 			fine = float(game.rotations.get(uid, 0.0))
-			_make_ghost(p.data, true)
+			# (the owner, 12 Dec: a level 2 stall moved looked like level 1: the ghost is its own level's model)
+			_make_ghost(p.data, true, game.building_level(&"market", StringName(uid), 1) - 1)
 			var n: Node3D = m.world.nodes.get(uid) as Node3D
 			if n != null:
 				n.visible = false
@@ -1112,14 +1113,14 @@ func _ghost_top() -> Vector2:
 
 # --- the ghost -------------------------------------------------------------------------------------------------------
 
-func _make_ghost(d: BuildPieceData, keep_turn: bool) -> void:
+func _make_ghost(d: BuildPieceData, keep_turn: bool, level_index: int = 0) -> void:
 	_ghost_data = d
 	if not keep_turn:
 		fine = 0.0
 	_clear_ghost()
 	if not keep_turn and d.ground:
 		turn = 0
-	var scene := load(d.models[0]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
+	var scene := load(d.models[clampi(level_index, 0, d.models.size() - 1)]) as PackedScene if d.paint == -1 else null  # (painted paths: just their cells)
 	if scene != null:  # (polish-03 #9: the piece as it is, over the farm's soft footprint: no grid)
 		_ghost = scene.instantiate()
 		market().add_child(_ghost)
@@ -1357,13 +1358,14 @@ func _drop() -> void:
 	var from := Vector2i(p.at)
 	var from_turn: int = int(p.turn)
 	var from_q: int = int(p.get("q", -1))
-	# the owner, 12 Dec ("where it can't stand, just don't allow it and keep it selected"): a spot it can't take is
-	# not sent; the piece stays in hand (red, the reason beside the mouse), and so it does when the rules refuse
-	if m.world.grid.place_check(p.data, _cell, turn, uid, _q).why != &"":
-		return
+	# the owner, 12 Dec ("where it can't stand, just don't allow it and keep it selected"): the rules decide (a spot
+	# with no path yet is fine: they lay one, as the green footprint says); refused, the piece stays in hand
 	var r: BackendResult = await play.ask(&"move_piece", {"uid": uid, "x": _cell.x, "z": _cell.y, "turn": turn, "q": _q})
 	if not r.accepted:
 		return
+	var shown: Node3D = m.world.nodes.get(uid) as Node3D
+	if shown != null and is_instance_valid(shown):
+		shown.visible = true  # (set down on its own spot nothing is rebuilt: it was hidden while moving; "it disappeared")
 	if r.accepted:
 		await _keep_fine(uid)
 		_record({"do": "move", "uid": uid, "from": from, "from_turn": from_turn, "from_q": from_q, "to": _cell, "turn": turn, "q": _q})

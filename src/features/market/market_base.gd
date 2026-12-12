@@ -181,6 +181,16 @@ func _build_place() -> Array[Vector3]:
 	return []
 
 
+## A building's model (re)built: at a level change, an upgrade or a construction's end it is a new node. The owner,
+## 12 Dec ("a stall of level 2 moved showed level 1, and set down again it disappeared"): the market's world kept the
+## old, freed node for the piece; it follows the new one now.
+func _build_building(slot: BuildingSlot) -> Array[Vector3]:
+	var glows: Array[Vector3] = super._build_building(slot)
+	if world != null and world.nodes.has(String(slot.id)):
+		world.nodes[String(slot.id)] = building_nodes.get(slot.id)
+	return glows
+
+
 func _build_characters() -> void:
 	visitors = MarketVisitors.new()
 	visitors.name = "MarketVisitors"
