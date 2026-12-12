@@ -21,9 +21,6 @@ msgstr "Đã xây %d bản thiết kế"
 msgid "%d h"
 msgstr "%d giờ"
 
-msgid "%d kokorozuke"
-msgstr "%d kokorozuke"
-
 msgid "%d left"
 msgstr "%d người bỏ đi"
 
@@ -63,8 +60,8 @@ msgstr "%d điểm ở nhánh này"
 msgid "%d rare seeds in hand."
 msgstr "Đã cầm %d hạt giống hiếm."
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "%d hạt · %d kokorozuke"
+msgid "%d seeds · %d狐"
+msgstr "%d hạt · %d狐"
 
 msgid "%d sold"
 msgstr "Đã bán %d"

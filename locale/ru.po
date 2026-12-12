@@ -21,9 +21,6 @@ msgstr "Построено по планам: %d"
 msgid "%d h"
 msgstr "%d ч"
 
-msgid "%d kokorozuke"
-msgstr "%d кокородзукэ"
-
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -63,8 +60,8 @@ msgstr "%d очков в этой ветке"
 msgid "%d rare seeds in hand."
 msgstr "%d редких семян в руке."
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "%d семян · %d кокородзукэ"
+msgid "%d seeds · %d狐"
+msgstr "%d семян · %d狐"
 
 msgid "%d sold"
 msgstr "продано: %d"

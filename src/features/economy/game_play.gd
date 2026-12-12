@@ -5476,12 +5476,12 @@ func _rare_cards(w: CatalogWindow, kind: String) -> void:
 		for item: ItemData in RareSeeds.rare_crops(game):
 			var price: int = RareSeeds.seed_price(item)
 			var id := String(item.id)
-			w.card(id, "%s  ×%d" % [tr(item.display_name), int(game.seeds.get(id, 0))], tr("%d seeds · %d kokorozuke") % [RareSeeds.PACK, price],
+			w.card(id, "%s  ×%d" % [tr(item.display_name), int(game.seeds.get(id, 0))], Money.t(tr("%d seeds · %d狐")) % [RareSeeds.PACK, price],
 				game.kokorozuke >= price, func() -> void: _buy_rare("seed", id))
 	else:
 		for id: String in RareSeeds.TREES:
 			var d: BuildPieceData = MarketGrid.piece_data(StringName(id))
-			w.card(d.icon if d != null else "sapling", tr(d.display_name) if d != null else id, tr("%d kokorozuke") % RareSeeds.TREE_PRICE,
+			w.card(d.icon if d != null else "sapling", tr(d.display_name) if d != null else id, Money.t("%d狐") % RareSeeds.TREE_PRICE,
 				game.kokorozuke >= RareSeeds.TREE_PRICE, func() -> void: _buy_rare("tree", id))
 
 

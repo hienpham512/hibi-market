@@ -21,9 +21,6 @@ msgstr "設計図を%d件建てました"
 msgid "%d h"
 msgstr "%d時間"
 
-msgid "%d kokorozuke"
-msgstr "心付け %d"
-
 msgid "%d left"
 msgstr "%d人帰った"
 
@@ -63,8 +60,8 @@ msgstr "この系統に%dポイント"
 msgid "%d rare seeds in hand."
 msgstr "珍しい種を %d 個手にしました。"
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "種 %d 個 · 心付け %d"
+msgid "%d seeds · %d狐"
+msgstr "種 %d 個 · %d狐"
 
 msgid "%d sold"
 msgstr "%d個売れた"

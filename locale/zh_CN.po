@@ -21,9 +21,6 @@ msgstr "已建造 %d 个蓝图"
 msgid "%d h"
 msgstr "%d小时"
 
-msgid "%d kokorozuke"
-msgstr "%d 心意"
-
 msgid "%d left"
 msgstr "%d人离开"
 
@@ -63,8 +60,8 @@ msgstr "此分支投入%d点"
 msgid "%d rare seeds in hand."
 msgstr "手上有 %d 颗稀有种子。"
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "%d 颗种子 · %d 心意"
+msgid "%d seeds · %d狐"
+msgstr "%d 颗种子 · %d狐"
 
 msgid "%d sold"
 msgstr "已售%d件"

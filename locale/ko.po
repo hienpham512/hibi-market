@@ -21,9 +21,6 @@ msgstr "설계도 %d개 완성"
 msgid "%d h"
 msgstr "%d시간"
 
-msgid "%d kokorozuke"
-msgstr "마음 %d"
-
 msgid "%d left"
 msgstr "%d명 떠남"
 
@@ -63,8 +60,8 @@ msgstr "이 계열에 %d포인트"
 msgid "%d rare seeds in hand."
 msgstr "희귀 씨앗 %d개를 손에 들었습니다."
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "씨앗 %d개 · 마음 %d"
+msgid "%d seeds · %d狐"
+msgstr "씨앗 %d개 · %d狐"
 
 msgid "%d sold"
 msgstr "%d개 판매"

@@ -21,9 +21,6 @@ msgstr "%d Pläne gebaut"
 msgid "%d h"
 msgstr "%d Std."
 
-msgid "%d kokorozuke"
-msgstr "%d Kokorozuke"
-
 msgid "%d left"
 msgstr "%d gegangen"
 
@@ -63,8 +60,8 @@ msgstr "%d Punkte in diesem Zweig"
 msgid "%d rare seeds in hand."
 msgstr "%d seltene Samen in der Hand."
 
-msgid "%d seeds · %d kokorozuke"
-msgstr "%d Samen · %d Kokorozuke"
+msgid "%d seeds · %d狐"
+msgstr "%d Samen · %d狐"
 
 msgid "%d sold"
 msgstr "%d verkauft"
