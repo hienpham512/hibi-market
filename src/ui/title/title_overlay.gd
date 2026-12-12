@@ -7,6 +7,15 @@ signal continue_pressed
 signal new_game_pressed
 signal to_title_pressed
 signal achievements_pressed
+## A developer tool asked for (Settings, Developer: dev builds only): the game saves, then opens it.
+signal dev_scene_pressed(path: String)
+
+## The developer tools in Settings (dev builds only; never in a release): [button, scene].
+const DEV_TOOLS: Array[Array] = [
+	["Animal Studio", "res://src/features/lookdev/animal_studio.tscn"],
+	["Character Studio", "res://src/features/lookdev/studio/character_studio.tscn"],
+	["Characters (viewer)", "res://src/features/lookdev/cast_viewer.tscn"],
+]
 
 var has_save: bool = false
 ## The game menu (Esc in play) instead of the title: Resume, Settings, Save and back to the title, Quit.
@@ -122,9 +131,32 @@ func _build_settings() -> void:
 	scroll_auto.button_pressed = DayRecordScroll.auto_close()
 	scroll_auto.toggled.connect(func(on: bool) -> void: DayRecordScroll.set_auto_close(on))
 	_settings.add_child(scroll_auto)
+	if OS.is_debug_build():  # (the owner's tools: never in a release build; not translated)
+		var dev_word: String = "Developer"  # (not a game text: kept out of the translations)
+		var dev: Label = UiStyle.label(dev_word, 10, UiStyle.MUTED)
+		dev.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_settings.add_child(dev)
+		var tools := HFlowContainer.new()
+		_settings.add_child(tools)
+		for t: Array in DEV_TOOLS:
+			var path: String = t[1]
+			var b: Button = UiStyle.button(String(t[0]), 9)
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			b.focus_mode = Control.FOCUS_NONE
+			b.pressed.connect(func() -> void: open_dev_tool(path))
+			tools.add_child(b)
 	_settings.add_child(_big(tr("Back"), func() -> void:
 		_settings.visible = false
 		_main.visible = true))
+
+
+## Opens a developer tool; its Back button returns to the game (the main scene).
+func open_dev_tool(path: String) -> void:
+	get_tree().set_meta(&"dev_return", String(ProjectSettings.get_setting("application/run/main_scene")))
+	if in_game and dev_scene_pressed.get_connections().size() > 0:
+		dev_scene_pressed.emit(path)
+	else:
+		get_tree().change_scene_to_file(path)
 
 
 func _big(text: String, action: Callable) -> Button:

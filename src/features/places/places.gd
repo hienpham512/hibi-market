@@ -327,6 +327,9 @@ func _open_menu() -> void:
 	_menu.to_title_pressed.connect(func() -> void:
 		game.save_game()
 		get_tree().reload_current_scene())
+	_menu.dev_scene_pressed.connect(func(path: String) -> void:  # (Settings, Developer: saved first, then the tool)
+		game.save_game()
+		get_tree().change_scene_to_file(path))
 	add_child(_menu)
 
 

@@ -35,6 +35,7 @@ var _hop: float = 0.0
 var _seen: bool = true
 var _notifier: VisibleOnScreenNotifier3D
 var _player: AnimationPlayer        # (a skinned animal's own actions; then no parts are turned by code)
+var _fix: AnimalFix                 # (the owner's size, speed and bone turns for this animal: AnimalFix)
 const BLEND: float = 0.45           # (seconds from one action into the next)
 const WALK_SPEED_AT_1: float = 0.55 # (m/s its walk action was keyed for; it plays faster or slower with the body)
 
@@ -60,6 +61,11 @@ func setup(m: Node3D, ch: MarketCharacter = null) -> void:
 	model = m
 	character = ch
 	_player = player_of(m)
+	_fix = AnimalFix.of(AnimalFix.id_of(m))  # (the owner's tweaks from the Animal Studio, if any)
+	if _fix != null:
+		m.scale *= _fix.size
+		if _player != null and not _fix.bone_turns.is_empty():
+			AnimalBoneTurns.attach(m, _fix, _player)
 	if _player != null:
 		for a: StringName in [&"walk", &"idle", &"eat", &"sleep"]:
 			if _player.has_animation(a):
@@ -144,7 +150,7 @@ func _act(moving: bool, delta: float) -> void:
 		want = {&"eat": &"eat", &"sleep": &"sleep"}.get(_state, &"idle")
 	if _player.current_animation != String(want):
 		_player.play(want, BLEND)
-	_player.speed_scale = speed
+	_player.speed_scale = speed * (_fix.speed if _fix != null else 1.0)
 
 
 ## Alone: a few steps to a spot near home, then a rest there.

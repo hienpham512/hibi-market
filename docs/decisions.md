@@ -5524,3 +5524,22 @@ butterfly v2, swallowtail v1, dragonfly v2, firefly v2 (still a little ladybug-l
   sleep_fold. Textures extracted beside each model (committed, LFS). Icons recaptured (icons_batch.png). Tests 377
   pass (+ the known placeholder budget). Not checked: the animals moving in the farm and the woods in a running game
   (the shots framed the hens and the forest's intro card).
+
+## D397 — The Animal Studio, a dev tool opened from Settings (12 Dec 2026)
+The owner: "make me a screen for dev only that can customize like the character one, in settings, so I can check
+the animals too". src/features/lookdev/animal_studio.tscn: every animal and bug model in a list (Farm, Pets, Bugs,
+Wild; search); the chosen one on a lit stage beside a 1 m post, turned with a drag, zoomed with the wheel, Front /
+Side / Back / Top / 3/4; its actions (Idle, Walk, Eat, Sleep), Pause, Step, "Live (as in the game)" (AnimalMotion:
+it wanders, eats, sleeps; bugs flutter and hop); Morning / Golden / Night. Tweaks: size, action speed, and a turn
+(X nod, Y twist, Z tilt) added to any bone for the action playing or for every action, seen at once (paused too);
+Save writes data/animals/fixes/<id>.tres (AnimalFix) and the game uses it wherever that animal appears:
+AnimalMotion sizes it, plays its actions at that speed, and puts an AnimalBoneTurns (a SkeletonModifier3D) on its
+skeleton. Revert goes back to the saved tweaks; a dot in the list marks animals with saved tweaks.
+- Settings has a Developer section in dev builds only (OS.is_debug_build: never in a release): Animal Studio,
+  Character Studio, Characters (viewer). From a game it saves first, then opens the tool; each tool has "◀ Back to
+  the game". Its words stay out of the translations (dev only).
+- Saving writes into the project (res://): it works when the game runs from the project folder (the editor, F5),
+  not from an exported build.
+- Checked: tools/smoke/animal_studio_probe.gd (windowed: lists 25 models, plays the actions, a 40 degree head turn
+  changes the picture while paused, size, save and read back, the game's AnimalMotion applies both, a bug's wings);
+  tests/unit/test_dev_tools.gd; tests 379 pass (+ the known placeholder budget).

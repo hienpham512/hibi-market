@@ -578,6 +578,12 @@ func _build_list_panel() -> void:
 	var heading: Label = UiStyle.title("", 14)
 	heading.text = heading_text
 	box.add_child(heading)
+	if get_tree().has_meta(&"dev_return"):  # (opened from the game's Settings: a way back to it)
+		var back_word: String = "◀ Back to the game"  # (a dev tool: not a game text)
+		var back: Button = UiStyle.button(back_word, 9)
+		back.focus_mode = Control.FOCUS_NONE
+		back.pressed.connect(func() -> void: get_tree().change_scene_to_file(String(get_tree().get_meta(&"dev_return"))))
+		box.add_child(back)
 	_search = LineEdit.new()
 	_search.placeholder_text = "Search name, id or role"
 	_search.clear_button_enabled = true
