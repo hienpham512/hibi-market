@@ -1632,7 +1632,10 @@ func _cancel() -> void:
 func _turn(fine_step: bool = false) -> void:
 	# D252 (the owner: "every decoration and tree can turn 360° when placing, 15° steps, free with a modifier"): a
 	# decoration turns 15° a press (1° with Shift) within its quarter, then on to the next quarter; others a quarter.
-	if _ghost_data != null and _ghost_data.category == BuildPieceData.Category.DECORATION:
+	# D435 (the owner 13 Dec: "stalls, houses, restaurants, buildings, bridges, everything turn 360°, not just four
+	# ways"): every piece but the ground (paths, roads: their tiles must meet) turns the same way; its cells follow its
+	# quarter, the model the full angle.
+	if _ghost_data != null and not _ghost_data.ground:
 		fine += 1.0 if fine_step else 15.0
 		if fine >= 89.9:
 			fine = 0.0

@@ -5919,3 +5919,9 @@ season. GamePlay._sowable (a crop, unlocked, in season, the plot's ground) now d
 keeper's crop (else the in-season crop most seeds are held of) and the seeds it buys (else the cheapest in-season
 crop, only when nothing in hand can be sown). Tama's Seeds tab: plantable, then by level, then out of season. Test
 test_season_sowing.gd; 406 pass (+ the known placeholder budget).
+
+## D435 — Every building turns all the way round (13 Dec 2026)
+The owner: "the stalls, houses, restaurants, buildings, bridges and everything can turn 360°, not just four ways".
+D252's free turn (15° a press, 1° with Shift, saved per piece in game.rotations, already drawn for any piece) now
+applies to every piece but the ground (paths and roads keep quarters: their tiles must meet). A piece's cells follow
+its quarter; the model shows the full angle. Test test_free_turning.gd; 407 pass (+ the known placeholder budget).
