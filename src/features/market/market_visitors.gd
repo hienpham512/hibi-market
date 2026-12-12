@@ -34,6 +34,7 @@ var _serve_total: Dictionary = {}  # store -> this sale's full time
 ## store id -> the customers in its line, first to last.
 var queues: Dictionary = {}
 var _serve_in: Dictionary = {}
+var _serve_for: Dictionary = {}  # store -> the customer this sale is for (the owner, 12 Dec: the bar was not right)
 var _paused: bool = false  # store id -> seconds until its sellers serve the next
 ## A customer walked away from a line (the game counts it): store id.
 signal walked_away(store: String, c: MarketCharacter)
@@ -740,19 +741,31 @@ func _sellers_serve(delta: float) -> void:
 	_seat_restaurants()
 	for store: Variant in queues:
 		var line: Array = queues[store]
+		# (the owner, 12 Dec: "the serving bar is not right"): a sale is for the one at the counter; when the line
+		# empties or someone else stands there (the first walked off, was seated), it starts again from nothing.
+		# Before, the half-done time stayed and the next customer's bar began part-way.
+		if line.is_empty() or _serve_for.get(store) != line[0]:
+			_serve_in.erase(store)
+			_serve_for.erase(store)
 		if line.is_empty():
 			continue
 		# D224 (the owner: "the stall sells itself"): every place serves its line by itself at SELF_SERVE_SECONDS a
 		# customer; hired sellers make it quicker (and restock: D90; orders are taken by hand only: D232)
 		if not _at_counter(line[0]):  # (the clock runs only while someone is at the counter)
 			continue
+		var at: BuildingSlot = market.layout.building(StringName(String(store))) if market.layout != null else null
+		if at != null and is_restaurant(at):
+			continue  # (a restaurant seats them as a seat frees: _seat_restaurants; its bar is the meal. Its counter clock
+			# ran to 100% with every seat taken, served no one and began again: a bar going round for nothing)
 		if not _serve_in.has(store):
 			_serve_total[store] = sale_time(String(store))
 			_serve_in[store] = _serve_total[store]
+			_serve_for[store] = line[0]
 		_serve_in[store] = float(_serve_in[store]) - delta
 		if float(_serve_in[store]) > 0.0:
 			continue
 		_serve_in.erase(store)
+		_serve_for.erase(store)
 		serve(String(store))
 
 
@@ -775,9 +788,29 @@ static func sale_seconds(level: int, sellers: int, seller_levels: float) -> floa
 
 ## The sale under way at this place (0..1), -1 when no one is at the counter.
 func sale_progress(store: String) -> float:
-	if not _serve_in.has(store):
+	if _serve_in.has(store):
+		return clampf(1.0 - float(_serve_in[store]) / maxf(float(_serve_total.get(store, SALE_SECONDS)), 0.01), 0.0, 1.0)
+	# (the owner, 12 Dec: "the tea stall's bar is not right"): a restaurant (the tea house) seats the one at the counter
+	# and is paid when the meal is eaten, so its counter clock never ran: its bar sat at 0%. While people wait there,
+	# its bar is the meal nearest its end (the next seat to free up).
+	var slot: BuildingSlot = market.layout.building(StringName(store)) if market.layout != null else null
+	if slot == null or not is_restaurant(slot):
 		return -1.0
-	return clampf(1.0 - float(_serve_in[store]) / maxf(float(_serve_total.get(store, SALE_SECONDS)), 0.01), 0.0, 1.0)
+	var best: float = -1.0
+	for key: String in _seats:
+		if not key.begins_with(store + ":"):
+			continue
+		var c: MarketCharacter = _seats[key]
+		if not is_instance_valid(c) or not walking.has(c):
+			continue
+		var v: Dictionary = walking[c]
+		var plan: Array = v.plan
+		if int(v.step) >= plan.size():
+			continue
+		var step: Dictionary = plan[int(v.step)]
+		if String(step.get("seat", "")) == key and step.has("eat_store") and v.has("wait"):
+			best = maxf(best, clampf(1.0 - float(v.wait) / maxf(float(step.seconds), 0.01), 0.0, 1.0))
+	return best
 
 
 ## Is this customer standing at the counter (first in line and arrived)?

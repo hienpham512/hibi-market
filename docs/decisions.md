@@ -5338,3 +5338,17 @@ and stood frozen. Replaces game-flow 3.2's "everyone stands still while building
   market's and the farm's build modes call it on opening and closing; a keeper that comes with a stall set down
   while building is hidden too. No new visitor comes while building (as before).
 - Test: build probe 81 checks, 0 fails: 12 NPCs hidden in build mode; after Done each is back as it was, running.
+
+## D387 — The serving bar over a stall tells the truth (12 Dec 2026)
+The owner: "The serving progress bar of the tea stall is not right; check the other stalls too." Logged every
+stall's bar each second in a running market (a vegetable, a tea and a sweets stall, stocked):
+- **Every stall:** the sale's clock kept its half-done time when the one at the counter walked off or the line
+  emptied, so the next customer's bar began part-way (the tea stall's sat at 72% with no one there). A sale is now
+  for the customer at the counter: when the line empties or someone else stands there, it starts again from nothing.
+- **The tea stall (a restaurant: customers sit and pay when they have eaten):** its counter clock still ran; with
+  every seat taken it reached 100%, seated no one and began again, a bar going round for nothing, and with a seat
+  free the customer was seated at once and the bar showed 0% then vanished. A restaurant's counter has no clock now
+  (it seats the first in line as soon as a seat frees); its bar, while people wait, is the meal nearest its end:
+  how soon the next seat frees.
+- Checked in the same log after the fix: the tea bar fills steadily with the meal and starts again only after a
+  sale; no stall's bar fell back without a sale. Tests 371 pass (+ the known placeholder budget).
