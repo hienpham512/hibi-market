@@ -5453,3 +5453,15 @@ skeleton, keyed actions, AnimalMotion plays them); the look follows the referenc
   the body, melted into the rump like a leg (no seam), thinning along an arc out and down, its dark tuft melted onto
   its end and painted with a soft edge; its two bones follow it, so it still swishes. The teats are fused into the
   udder. Shot cow_tail.png.
+
+## D393 — The cow is the owner's own model, rigged and animated (12 Dec 2026)
+The owner put a reference cow in art_source/ref/cute cow 3d model.glb ("redraw it like this"): their own Tripo model
+(198k triangles, 2K colour, normal and roughness maps, no skeleton). The faithful way is to use it, as the cast does:
+tools/blender/animals_tripo.py welds its texture seams, drops its loose crumbs (the specks by its mouth), lightens it
+to 60k triangles, sizes it like the other animals (1.05 m), reads its landmarks from the mesh (the four feet, the
+head, the ears, the tail), gives it animals_rig.py's skeleton by automatic weights and the same keyed walk, idle,
+eat and sleep, and exports it with its textures (material `Cow__character`: ToonMaterials keeps a model's own
+painted colours). Its textures sit beside the model as the cast's do (Godot extracts them on import:
+a02_cow_cute_cow_3d_model_*), committed so the test copy's sync keeps them. The procedural cow (D392) stays in
+animals_rig.py for reference but is no longer built. The source model in art_source/ref is the owner's file, not
+committed. Tests 377 pass (+ the known placeholder budget); shot i4_cows (the textured cow by the trough, idle).
