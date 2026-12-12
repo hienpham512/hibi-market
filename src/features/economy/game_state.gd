@@ -226,6 +226,12 @@ static func xp_for(at_level: int) -> int:
 	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
 
 
+## D422: every heart a customer has given: their hearts now, and ten for each time they were filled (a full heart
+## starts again at 0 with a gift); their story chapters open by this.
+func hearts_total(who: String) -> int:
+	return int(hearts.get(who, 0)) + 10 * int(lifetime.get("hearts_full_" + who, 0))
+
+
 ## D406 (the owner 12 Dec: "the player can hire the same helper or staff more than once"): a hired one's key is its
 ## type's id, or "<id>#<n>" for the second, third... hired of that type. Its type, its name, its character: by the id.
 static func staff_base(who: String) -> String:

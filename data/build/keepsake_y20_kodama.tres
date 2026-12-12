@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"keepsake_y20_kodama"
+display_name = "Keepsake ema"
+category = 9
+size = Vector2i(1, 1)
+models = PackedStringArray("res://assets/models/decor/keepsake_y20_kodama.glb")
+cost = 0
+unlock_level = 1
+cells = PackedStringArray("land")
+atmosphere = 3
+icon = "keepsake"
+on_water = false
+sits_on = PackedStringArray("ground")
+base = Vector2(0.9, 0.3)
+tags = PackedStringArray("gift", "keepsake", "y20_kodama")

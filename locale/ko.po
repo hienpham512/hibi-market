@@ -210,6 +210,12 @@ msgstr "%s ×%d: 모두 %d회 사용할 수 있어요."
 msgid "%s's"
 msgstr "%s의 것"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "%s 님의 하트가 가득! 선물: %s. 건설에서 놓으세요."
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "%s 님의 하트가 가득! 추억의 에마를 받았습니다. 건설에서 놓으세요."
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
@@ -2802,6 +2808,9 @@ msgstr "과자 공방 대기열을 계속 돌려요."
 msgid "Keeps the tea roaster's queue going."
 msgstr "차 볶는 곳 대기열을 계속 돌려요."
 
+msgid "Keepsake ema"
+msgstr "추억의 에마"
+
 msgid "Kenta"
 msgstr "켄타"
 
@@ -5388,6 +5397,12 @@ msgstr "자정부터 자정까지 하루 동안: 들어오고 나간 돈"
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "집 전체가 열려 있어요. 드래그하거나 Q와 E를 눌러 둘러보세요.\n어느 방이든 빛나는 고리를 누르면 가구를 놓을 수 있어요. 꾸민 방은 업적에 포함돼요."
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "추억의 에마: 하트가 가득 차면 선물로 받습니다"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "추억의 에마: 받은 횟수 ×%d"
+
 msgid "Their story will come."
 msgstr "이야기는 곧 시작돼요."
 
@@ -6110,6 +6125,9 @@ msgstr "논에서 쌀을 키우세요."
 
 msgid "grow soybeans in the fields."
 msgstr "밭에서 콩을 키우세요."
+
+msgid "hearts filled ×%d"
+msgstr "하트 가득 ×%d"
 
 msgid "home for %d residents"
 msgstr "주민 %d명이 사는 집"

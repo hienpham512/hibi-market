@@ -210,6 +210,12 @@ msgstr "%s ×%d：共可用%d次。"
 msgid "%s's"
 msgstr "%s的"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "%s 的心满了！送你一份礼物：%s。用建造来摆放。"
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "%s 的心满了！送给你一块纪念绘马：用建造来摆放。"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%s的订单超时了，难过地离开了。"
 
@@ -2802,6 +2808,9 @@ msgstr "让点心坊的队列一直运转。"
 msgid "Keeps the tea roaster's queue going."
 msgstr "让焙茶坊的队列一直运转。"
 
+msgid "Keepsake ema"
+msgstr "纪念绘马"
+
 msgid "Kenta"
 msgstr "健太"
 
@@ -5388,6 +5397,12 @@ msgstr "一整天，从午夜到午夜：收入与支出"
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "整座房子是敞开的：拖动，或按 Q 和 E，即可环顾四周。\n点击任意房间里发光的圆圈即可摆放家具。布置好的房间计入成就。"
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "纪念绘马：心满时作为礼物送出"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "纪念绘马：已收到 ×%d"
+
 msgid "Their story will come."
 msgstr "故事即将到来。"
 
@@ -6110,6 +6125,9 @@ msgstr "在田里种稻米吧。"
 
 msgid "grow soybeans in the fields."
 msgstr "去田里种大豆吧。"
+
+msgid "hearts filled ×%d"
+msgstr "心满 ×%d"
 
 msgid "home for %d residents"
 msgstr "可住 %d 位居民"

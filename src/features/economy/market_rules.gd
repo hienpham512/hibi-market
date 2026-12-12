@@ -2364,7 +2364,11 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	if not order.has("staff") and OrderRules.time_left(order, game.now()) > OrderRules.TIP_WHEN_LEFT:
 		tip = maxi(1, int(round(int(order.coins) * OrderRules.TIP_SHARE)))
 	var who := String(order.who)
-	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
+	var hearts: int = mini(HEARTS_FULL, int(game.hearts.get(who, 0)) + 1)
+	var heart_gift: Dictionary = {}
+	if hearts >= HEARTS_FULL:  # (D422: full: a gift from them, and their hearts start again)
+		heart_gift = _heart_gift(who, "gift" + str(order.get("id", "")))
+		hearts = 0
 	game.hearts[who] = hearts
 	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
 	game.coins += paid + tip
@@ -2382,8 +2386,49 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	var rare: Dictionary = RareSeeds.roll(game, int(order.get("tier", 0)), true, "rare" + str(order.get("id", "")))  # (D254)
 	var out := _ok()
 	out.data = {"coins": int(order.coins), "tip": tip, "fox": int(order.fox) + kz, "xp": int(order.xp), "hearts": hearts, "who": who,
-		"rare": rare}
+		"rare": rare, "heart_gift": heart_gift}
 	return out
+
+
+# --- D422 (the owner 12 Dec: "when the hearts are full they reset to 0 and start again; the player gets a gift from that
+# customer: a decoration, or a unique decoration linked to that character") ------------------------------------------
+
+const HEARTS_FULL: int = 10
+const KEEPSAKE_SHARE: float = 0.4
+
+
+## A customer's own keepsake decoration's id ("" if they have none).
+static func keepsake_of(who: String) -> String:
+	var id: String = "keepsake_" + who
+	return id if MarketGrid.piece_data(StringName(id)) != null else ""
+
+
+## The gift for a full heart: their keepsake (two times in five), else a decoration the town has unlocked; into the
+## build store. {kind: "keepsake" | "decoration", id}.
+func _heart_gift(who: String, salt: String) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(salt + who + str(game.now()))
+	game.record(StringName("hearts_full_" + who))
+	var keep: String = keepsake_of(who)
+	var id: String = ""
+	var kind: String = "decoration"
+	if not keep.is_empty() and rng.randf() < KEEPSAKE_SHARE:
+		id = keep
+		kind = "keepsake"
+		game.record(StringName("keepsake_" + who))
+	else:
+		var pool: Array = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
+			return d.category == BuildPieceData.Category.DECORATION and not d.fixed and not d.tags.has("gift") and d.cost > 0 \
+				and d.unlock_level <= game.level)
+		if pool.is_empty():
+			if keep.is_empty():
+				return {}
+			id = keep
+			kind = "keepsake"
+		else:
+			id = String((pool[rng.randi() % pool.size()] as BuildPieceData).id)
+	game.build_inventory[id] = int(game.build_inventory.get(id, 0)) + 1
+	return {"kind": kind, "id": id}
 
 
 func _is_night_guest(who: String) -> bool:

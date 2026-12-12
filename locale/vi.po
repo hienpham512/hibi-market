@@ -210,6 +210,12 @@ msgstr "%s ×%d: tổng cộng %d lần dùng."
 msgid "%s's"
 msgstr "của %s"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "Tim của %s đã đầy! Một món quà: %s. Đặt nó bằng Xây dựng."
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "Tim của %s đã đầy! Bạn được tặng ema kỷ niệm: đặt nó bằng Xây dựng."
+
 msgid "%s's order ran out: they left sad."
 msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
@@ -2802,6 +2808,9 @@ msgstr "Giữ hàng chờ của bếp bánh kẹo luôn chạy."
 msgid "Keeps the tea roaster's queue going."
 msgstr "Giữ hàng chờ của lò sao trà luôn chạy."
 
+msgid "Keepsake ema"
+msgstr "Ema kỷ niệm"
+
 msgid "Kenta"
 msgstr "Kenta"
 
@@ -5388,6 +5397,12 @@ msgstr "Cả ngày, từ nửa đêm đến nửa đêm: tiền vào và tiền 
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Cả ngôi nhà đều mở: kéo, hoặc nhấn Q và E, để nhìn quanh.\nChạm vòng sáng trong phòng bất kỳ để đặt nội thất. Phòng được bày biện sẽ tính vào thành tựu."
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "Ema kỷ niệm: quà tặng khi tim đầy"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "Ema kỷ niệm: đã nhận ×%d"
+
 msgid "Their story will come."
 msgstr "Câu chuyện sẽ đến sau."
 
@@ -6110,6 +6125,9 @@ msgstr "hãy trồng lúa trên ruộng."
 
 msgid "grow soybeans in the fields."
 msgstr "hãy trồng đậu nành ngoài ruộng."
+
+msgid "hearts filled ×%d"
+msgstr "tim đầy ×%d"
 
 msgid "home for %d residents"
 msgstr "nhà cho %d cư dân"

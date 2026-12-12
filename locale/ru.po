@@ -210,6 +210,12 @@ msgstr "%s ×%d: всего %d раз."
 msgid "%s's"
 msgstr "принадлежит: %s"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "Сердечки %s полны! Подарок: %s. Поставьте его в режиме стройки."
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "Сердечки %s полны! Вам подарили памятную эму: поставьте её в режиме стройки."
+
 msgid "%s's order ran out: they left sad."
 msgstr "Заказ (%s) истёк: покупатель ушёл грустным."
 
@@ -2802,6 +2808,9 @@ msgstr "Держит очередь кухни сладостей в работ�
 msgid "Keeps the tea roaster's queue going."
 msgstr "Держит очередь чайной обжарки в работе."
 
+msgid "Keepsake ema"
+msgstr "Памятная эма"
+
 msgid "Kenta"
 msgstr "Кэнта"
 
@@ -5388,6 +5397,12 @@ msgstr "Весь день, от полуночи до полуночи: дохо
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Весь дом открыт: перетаскивайте или нажимайте Q и E, чтобы осмотреть его со всех сторон.\nНажмите на светящееся кольцо в любой комнате, чтобы поставить туда мебель. Обставленные комнаты засчитываются в достижения."
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "Памятная эма: подарок, когда сердечки полны"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "Памятная эма: получено ×%d"
+
 msgid "Their story will come."
 msgstr "Их история ещё впереди."
 
@@ -6110,6 +6125,9 @@ msgstr "выращивайте рис на полях."
 
 msgid "grow soybeans in the fields."
 msgstr "вырастите сою на полях."
+
+msgid "hearts filled ×%d"
+msgstr "сердечки полны ×%d"
 
 msgid "home for %d residents"
 msgstr "дом на %d жителей"

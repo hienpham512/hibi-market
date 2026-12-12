@@ -5814,3 +5814,19 @@ customers to ask); humans for the day's customers, the tsukumogami for the night
   eye and a long playful tongue, two tiny arms, floating, warm glow inside, soft vinyl-toy style, plain background".
 - Probe tools/smoke/order_taker_probe.gd on a copy of the owner's save: 4 orders taken in 120 s (the free slots).
   Test test_order_takers.gd; 401 pass (+ the known placeholder budget); smoke play no errors.
+
+## D422 — Full hearts start again with a gift: a decoration or the customer's own keepsake ema (12 Dec 2026)
+The owner: "when a customer's hearts are full, they reset to 0 and start again; the player gets a gift from that
+customer: a decoration or a unique decoration linked to that character (generate the unique decorations and show them
+in the character's card)".
+- Every customer (48) has a keepsake: an ema (a wooden votive plaque) hanging under a little gabled roof on two posts,
+  a red cord, their own portrait (on a cream ground) in a round frame (tools/blender/keepsakes.py →
+  assets/models/decor/keepsake_<id>.glb; data/build/keepsake_<id>.tres, "Keepsake ema", tagged "gift": never sold in
+  the build shop, placed from Owned). One shared icon (keepsake).
+- At the tenth heart (deliver_order) the hearts go back to 0 and the customer gives a gift (MarketRules._heart_gift):
+  their keepsake two times in five, else a decoration the town has unlocked; into the build store; a notification says
+  what (also when a helper delivered). Their story chapters open by every heart ever given (GameState.hearts_total:
+  hearts + 10 for each fill), so nothing read closes.
+- Their card: the keepsake's picture and "received ×N" (or "a gift when their hearts are full"), and how many times
+  their hearts were filled. Translated in nine languages. Test test_heart_gifts.gd; 402 pass (+ the known placeholder
+  budget); smoke play no errors. Picture keepsakes.png (Hana's and the tanuki's).

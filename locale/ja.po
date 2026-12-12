@@ -210,6 +210,12 @@ msgstr "%s ×%d：合計%d回使えます。"
 msgid "%s's"
 msgstr "%sのもの"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "%s のハートが満タン！贈り物：%s。建築で置けます。"
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "%s のハートが満タン！思い出の絵馬をもらいました。建築で置けます。"
+
 msgid "%s's order ran out: they left sad."
 msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
@@ -2802,6 +2808,9 @@ msgstr "菓子工房の予約を回し続けます。"
 msgid "Keeps the tea roaster's queue going."
 msgstr "焙炉の予約を回し続けます。"
 
+msgid "Keepsake ema"
+msgstr "思い出の絵馬"
+
 msgid "Kenta"
 msgstr "健太"
 
@@ -5388,6 +5397,12 @@ msgstr "真夜中から真夜中までの一日：お金の出入り"
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "家の中がまるごと見渡せます。ドラッグするか、QとEで家じゅうを見回しましょう。\nどの部屋でも光る輪をタップすると家具を置けます。家具をそろえた部屋は実績になります。"
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "思い出の絵馬：ハートが満タンになると贈られます"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "思い出の絵馬：もらった数 ×%d"
+
 msgid "Their story will come."
 msgstr "物語はこれからです。"
 
@@ -6110,6 +6125,9 @@ msgstr "田んぼでお米を育てましょう。"
 
 msgid "grow soybeans in the fields."
 msgstr "畑で大豆を育てましょう。"
+
+msgid "hearts filled ×%d"
+msgstr "ハート満タン ×%d"
 
 msgid "home for %d residents"
 msgstr "%d人が住める家"

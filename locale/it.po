@@ -210,6 +210,12 @@ msgstr "%s ×%d: %d usi in tutto."
 msgid "%s's"
 msgstr "di %s"
 
+msgid "%s's hearts are full! They gave you a gift: %s. Place it with Build."
+msgstr "I cuori di %s sono pieni! Un regalo: %s. Posizionalo con Costruisci."
+
+msgid "%s's hearts are full! They gave you their keepsake ema: place it with Build."
+msgstr "I cuori di %s sono pieni! Ti regala il suo ema ricordo: posizionalo con Costruisci."
+
 msgid "%s's order ran out: they left sad."
 msgstr "L'ordine di %s è scaduto: se n'è andato triste."
 
@@ -2802,6 +2808,9 @@ msgstr "Fa andare avanti la coda della cucina dei dolci."
 msgid "Keeps the tea roaster's queue going."
 msgstr "Fa andare avanti la coda della torrefazione del tè."
 
+msgid "Keepsake ema"
+msgstr "Ema ricordo"
+
 msgid "Kenta"
 msgstr "Kenta"
 
@@ -5388,6 +5397,12 @@ msgstr "Tutto il giorno, da mezzanotte a mezzanotte: soldi in entrata e in uscit
 msgid "The whole house is open: drag, or press Q and E, to look all round it.\nTap a glowing ring in any room to place furniture there. Furnished rooms count toward achievements."
 msgstr "Tutta la casa è aperta: trascina, o premi Q ed E, per guardarla tutt'intorno.\nTocca un anello luminoso in una stanza qualsiasi per metterci un mobile. Le stanze arredate contano per gli obiettivi."
 
+msgid "Their keepsake ema: a gift when their hearts are full"
+msgstr "Il suo ema ricordo: un regalo quando i cuori sono pieni"
+
+msgid "Their keepsake ema: received ×%d"
+msgstr "Il suo ema ricordo: ricevuto ×%d"
+
 msgid "Their story will come."
 msgstr "La sua storia arriverà."
 
@@ -6110,6 +6125,9 @@ msgstr "coltiva riso nei campi."
 
 msgid "grow soybeans in the fields."
 msgstr "coltiva la soia nei campi."
+
+msgid "hearts filled ×%d"
+msgstr "cuori pieni ×%d"
 
 msgid "home for %d residents"
 msgstr "casa per %d abitanti"

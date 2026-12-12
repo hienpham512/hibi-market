@@ -4695,6 +4695,7 @@ func _deliver(id: String) -> void:
 	if int(r.data.fox) > 0:
 		text += Money.t("  +%d心付") % int(r.data.fox)
 	hud.toast(text + "  ♥")  # (D226: the orders window stays open; it refreshes itself)
+	_heart_gift_told(who, r.data.get("heart_gift", {}))
 	_rare_found(r.data.get("rare", {}), _who_name(who))
 	_check_new_chapter(who)
 	hold_overlays(1.4)
@@ -4704,6 +4705,20 @@ func _deliver(id: String) -> void:
 		if audio != null:
 			audio.say(c, StringName(who), "yay")  # (D231: やったー！)
 		_fly_from(places.places[&"market"] as MarketBase, c.position + Vector3(0, 1.6, 0), "coin", "coin", 4)
+
+
+## D422: a full heart's gift told (a notification: what it is, waiting in Build).
+func _heart_gift_told(who: String, gift: Dictionary) -> void:
+	if gift.is_empty():
+		return
+	var text: String
+	if String(gift.kind) == "keepsake":
+		text = tr("%s's hearts are full! They gave you their keepsake ema: place it with Build.") % _who_name(who)
+	else:
+		var d: BuildPieceData = MarketGrid.piece_data(StringName(String(gift.id)))
+		text = tr("%s's hearts are full! They gave you a gift: %s. Place it with Build.") % [_who_name(who), tr(d.display_name) if d != null else String(gift.id)]
+	notify("heart_gift", text, null, "", "portrait:" + who)
+	_sound(&"chime")
 
 
 ## Taken orders whose ring ran out: the customer leaves sad (a heart lost, comes less for a while).
@@ -6270,6 +6285,7 @@ func _run_errands(who: String) -> void:
 		var r: BackendResult = await _staff_ask(&"deliver_order", {"id": String(order.id)}, who)
 		if r.accepted:
 			_sound(&"coin")
+			_heart_gift_told(String(r.data.who), r.data.get("heart_gift", {}))
 			return
 
 
@@ -9080,7 +9096,7 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 	scene.add_child(bubble)
 	w.row(scene)
 	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(who))
-	var open_n: int = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+	var open_n: int = StoryPage.open_count(StringName(who), game.hearts_total(who))
 	if open_n > 0:
 		w.note(tr(pages[open_n - 1].text))
 	if game.offers.has(who) or game.requests.has(who):
@@ -9099,10 +9115,24 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 		for t: String in pr.likes:
 			likes.append(Attraction.tag_name(t))
 		w.note(tr("Likes: %s") % ", ".join(likes))
+	var keep: String = MarketRules.keepsake_of(who)  # (D422: their keepsake ema, a gift when their hearts are full)
+	if not keep.is_empty():
+		var got: int = int(game.lifetime.get("keepsake_" + who, 0))
+		var keep_row := HBoxContainer.new()
+		keep_row.add_theme_constant_override(&"separation", 10)
+		var pic := TextureRect.new()
+		pic.texture = Icons.best("keepsake")
+		pic.custom_minimum_size = Vector2(52, 52)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		keep_row.add_child(pic)
+		var words: String = (tr("Their keepsake ema: received ×%d") % got) if got > 0 else tr("Their keepsake ema: a gift when their hearts are full")
+		keep_row.add_child(_plain(words + "  ·  " + tr("hearts filled ×%d") % int(game.lifetime.get("hearts_full_" + who, 0)), 10))
+		w.row(keep_row)
 
 
 func _npc_story(w: CatalogWindow, who: String) -> void:
-	var hearts: int = int(game.hearts.get(who, 0))
+	var hearts: int = game.hearts_total(who)  # (D422: every heart given, also before their last gift)
 	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(who))
 	if pages.is_empty():
 		w.note(tr("Their story will come."))
@@ -9117,11 +9147,11 @@ func _npc_story(w: CatalogWindow, who: String) -> void:
 
 ## The chapters read so far (D256): a "story" notification when a new one opens.
 func _read_story(who: String) -> void:
-	game.story_chapters[who] = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+	game.story_chapters[who] = StoryPage.open_count(StringName(who), game.hearts_total(who))
 
 
 func _check_new_chapter(who: String) -> void:
-	var open_n: int = StoryPage.open_count(StringName(who), int(game.hearts.get(who, 0)))
+	var open_n: int = StoryPage.open_count(StringName(who), game.hearts_total(who))
 	if open_n > int(game.story_chapters.get(who, 0)):
 		notify("story", tr("%s has a new story chapter") % _who_name(who), func() -> void: open_npc_card(who), "", "portrait:" + who)
 
@@ -9406,7 +9436,7 @@ func _pharmacy_tab(w: CatalogWindow) -> void:
 				hud.toast(tr("Midori-sensei thanks you.") + Money.t("  +%d銭  ♥") % int(r.data.coins))
 				_check_new_chapter(TownServices.DOCTOR))
 	var pages: Array[StoryPage] = StoryPage.pages_for(StringName(TownServices.DOCTOR))
-	var open_n: int = StoryPage.open_count(StringName(TownServices.DOCTOR), int(game.hearts.get(TownServices.DOCTOR, 0)))
+	var open_n: int = StoryPage.open_count(StringName(TownServices.DOCTOR), game.hearts_total(TownServices.DOCTOR))
 	if open_n > 0:
 		w.note(tr(pages[open_n - 1].text))
 

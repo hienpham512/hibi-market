@@ -379,7 +379,8 @@ func shop_sections() -> Array:
 		var cats: Array = c[2]
 		if cats.is_empty() or cats.has(-1):
 			continue
-		var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool: return cats.has(d.category) and not d.fixed)
+		var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
+			return cats.has(d.category) and not d.fixed and not d.tags.has("gift"))  # (D422: a customer's gift is never sold)
 		list.sort_custom(func(a: BuildPieceData, b: BuildPieceData) -> bool:
 			return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 		var entries: Array = []
@@ -438,7 +439,7 @@ func _fill_palette() -> void:
 	var list: Array[BuildPieceData] = MarketGrid.all_pieces().filter(func(d: BuildPieceData) -> bool:
 		if cat.has(-1):
 			return not d.fixed and int(game.build_inventory.get(String(d.id), 0)) > 0
-		return cat.has(d.category) and not d.fixed)
+		return cat.has(d.category) and not d.fixed and not d.tags.has("gift"))
 	list.sort_custom(func(a: BuildPieceData, b: BuildPieceData) -> bool:
 		return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and a.cost < b.cost))
 	for d: BuildPieceData in list:
