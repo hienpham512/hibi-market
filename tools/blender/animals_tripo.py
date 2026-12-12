@@ -289,6 +289,8 @@ def from_tripo_bird(name, src, height, mat_name="Animal__character"):
 ITEMS = {
     "a01_chicken": lambda: from_tripo_bird("a01_chicken", os.path.join(ROOT, "art_source/ref/cute chicken 3d model.glb"), 0.45,
                                            mat_name="Hen__character"),
+    "a03_shiba": lambda: from_tripo("a03_shiba", os.path.join(ROOT, "art_source/ref/shiba inu 3d model.glb"), 0.5, mat_name="Shiba__character",
+                                    act=dict(eat_drop=0.42, eat_head=0.12, sleep_nod=0.3)),
     "a02_cow": lambda: from_tripo("a02_cow", os.path.join(ROOT, "art_source/ref/cute cow 3d model.glb"), 1.05, mat_name="Cow__character",
                                   spots=[((0.06, 0.12, 0.7), (0.11, 0.12, 0.07)),     # (across the top of the back)
                                          ((-0.07, 0.36, 0.62), (0.1, 0.07, 0.1)),    # (over the rump)

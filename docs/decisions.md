@@ -5494,3 +5494,8 @@ a round gold suzu bell (new bell="suzu").
   from now on get it; the ones not yet rebuilt are unchanged until their turn.
 - quad_actions: eat_head and sleep_nod spec values; the shiba's big head on a short neck nods less (eat 0.42, sleep
   0.3) so its face stops above the ground. Shot shiba_round1.png (idle, walk, sniff, sleep, two angles).
+- Then the owner put their own model in art_source/ref/shiba inu 3d model.glb: the shiba is now that model, the
+  cow's path (animals_tripo.py from_tripo, 0.5 m tall, material `Shiba__character`, textures extracted beside it as
+  a03_shiba_shiba_inu_3d_model_*), with the procedural shiba's gentler nod (eat 0.42, sleep 0.3). The procedural
+  shiba stays in animals_rig.py for reference, no longer built; the roll rule and eat_head/sleep_nod above stay.
+  Shot shiba_ref_actions.png.

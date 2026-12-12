@@ -1452,7 +1452,8 @@ def a06_heron():
 
 
 # (the cow: the owner's own model, rigged by animals_tripo.py; a02_cow() here is the procedural one, kept for reference)
-ITEMS = {f.__name__: f for f in (a08_sheep, a07_goat, a03_shiba, a04_cat, a09_rabbit, hare_a, white_hare_a, serow_a, tanuki_a,
+# (the shiba too, 12 Dec: the owner's own model; a03_shiba() here is the procedural one, D395, kept for reference)
+ITEMS = {f.__name__: f for f in (a08_sheep, a07_goat, a04_cat, a09_rabbit, hare_a, white_hare_a, serow_a, tanuki_a,
                                    fox_a, deer_a, squirrel_a, macaque_a, boar_piglet_a, a05_duck, a06_heron)}  # (the hen too: animals_tripo.py)
 
 
