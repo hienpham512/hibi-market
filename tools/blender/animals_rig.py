@@ -249,9 +249,15 @@ def paint(ob, colour_at, height, strand=260.0, seed=0.0, grain=0.0):
     me.color_attributes.active_color = attr
 
 
+def front_of(body, q, back=0.15):
+    """The body's front surface (facing -y) straight in front of point q (its x and z)."""
+    q = Vector(q)
+    return surface(body, Vector((q.x, q.y + back, q.z)), (0, -1, 0))
+
+
 def line_on(body, inside, points, r):
-    """A thin smooth line lying on the body (a smile): each point projected onto the surface from `inside`, a round
-    tube along them (a bevelled curve), a little sunk in."""
+    """A thin smooth line lying on the body (a smile): each point projected onto the front surface straight ahead
+    (from behind it, along -y), a round tube along them (a bevelled curve), a little sunk in."""
     cu = bpy.data.curves.new("Line", "CURVE")
     cu.dimensions = "3D"
     cu.bevel_depth = r
@@ -259,7 +265,7 @@ def line_on(body, inside, points, r):
     sp = cu.splines.new("NURBS")
     sp.points.add(len(points) - 1)
     for i, q in enumerate(points):
-        at = surface(body, inside, Vector(q) - Vector(inside), sink=r * 0.4)
+        at = front_of(body, q) + Vector((0, r * 0.4, 0))
         sp.points[i].co = (at.x, at.y, at.z, 1.0)
     sp.use_endpoint_u = True
     sp.order_u = 3
@@ -559,6 +565,7 @@ def chibi_quad(name, S):
             m.ball(tuple(HEAD + v(sx * 0.14 * hs, -0.06 * hs, -0.12 * hs)), 0.17 * hs * K, 2.0)
         MUZ = HEAD + v(0, -0.2 * hs, -0.17 * hs)
         m.ball(tuple(MUZ), 0.27 * ms * K, 2.6, (1.14, 0.74, 0.86))
+
     elif mk in ("snout", "goat"):
         MUZ = HEAD + v(0, -0.25 * hs, -0.12 * hs)
         m.ball(tuple(MUZ), 0.16 * ms * K, 2.4, (0.9 if mk == "snout" else 0.75, 1.0 * S.get("snout_len", 1.0), 0.72))
@@ -719,16 +726,36 @@ def chibi_quad(name, S):
             base_c = S["forelock"]
             paint(lock, lambda p, n, hb=hb, tip=tip, base_c=base_c: base_c.lerp(base_c * 1.08, _smooth(0.0, 1.0, (p - hb).length / max(1e-6, (tip - hb).length))), height)
             extras.append(lock)
-    if S.get("smile"):  # (a smooth modelled smile on the muzzle's front)
+    if S.get("nose_pads"):  # (a teardrop nostril set into each pad, tilted out, dark inside)
+        for sx in (-1, 1):
+            at = front_of(body, c.mf + v(sx * 0.05, 0.0, 0.035)) + v(0, 0.012, 0)
+            nos = uv_ball(tuple(at), 0.033 * K, (0.62, 0.42, 1.0), segs=40)
+            for vv in nos.data.vertices:  # (a teardrop: wider at the bottom, narrowing up and outward; local to the ball)
+                rel = vv.co.copy()
+                up = max(0.0, rel.z) / (0.033 * K)
+                rel.x *= 1.0 - 0.45 * up
+                rel.x += sx * 0.35 * rel.z
+                vv.co = rel
+            solid(f"Nostril{sx}", nos, "Head", None)
+            paint(nos, lambda p, n: S.get("nostril_c", rgb(150, 82, 92)), height)
+            extras.append(nos)
+    if S.get("smile"):  # (a smooth modelled smile: a soft U, its corners curling up into little dimples)
         w_, d_, l_ = S["smile"]
         pts = []
-        for k_ in range(9):
-            t = -1.0 + k_ * 0.25
-            pts.append(c.mf + v(t * w_, 0.05, l_ - d_ * (1.0 - t * t)))
-        sm = line_on(body, MUZ, pts, 0.008 * K)
+        for k_ in range(13):
+            t = -1.0 + k_ / 6.0
+            curl = 0.35 * d_ * max(0.0, abs(t) - 0.75) / 0.25  # (the corners lift)
+            pts.append(c.mf + v(t * w_, 0.0, l_ - d_ * (1.0 - t * t) + curl))
+        sm = line_on(body, MUZ, pts, 0.0075 * K)
         solid("Smile", sm, "Head", None)
         paint(sm, lambda p, n: S.get("smile_c", DP), height)
         extras.append(sm)
+        for sx in (-1, 1):  # (the dimples: a short crease up and out at each corner)
+            end = c.mf + v(sx * w_, 0.0, l_ + 0.35 * d_)
+            dim = line_on(body, MUZ, [end, end + v(sx * 0.012, 0.0, 0.016), end + v(sx * 0.016, 0.0, 0.03)], 0.006 * K)
+            solid(f"Dimple{sx}", dim, "Head", None)
+            paint(dim, lambda p, n: S.get("smile_c", DP), height)
+            extras.append(dim)
     if S.get("beard"):
         bt = surface(body, MUZ, (0, -0.4, -1.0), sink=0.01 * K)
         beard = cone(tuple(bt), tuple(bt + v(0, -0.02, -0.09)), 0.03 * K, 0.006 * K)
@@ -838,11 +865,14 @@ def cow_colour(p, n, c):
                ((0.0, 0.32, Z + 0.24), (0.24, 0.14, 0.1)), ((0.2, 0.3, Z - 0.08), (0.12, 0.11, 0.13)), ((-0.2, -0.2, Z + 0.16), (0.12, 0.1, 0.11))]
     for i, (ctr, r) in enumerate(patches):
         col = col.lerp(BK, blob_mask(p / K, ctr, r, warp=0.1, f=2.0, seed=i * 3.1))
-    dm = Vector(((p.x - MUZ.x) / (0.3 * K), (p.y - MUZ.y) / (0.2 * K), (p.z - MUZ.z) / (0.23 * K))).length
-    col = col.lerp(PK, 1.0 - _smooth(0.96, 1.0, dm))
-    for sx in (-1, 1):
-        dn = Vector(((p.x - sx * 0.075 * K) / (0.022 * K), (p.y - mf.y) / (0.05 * K), (p.z - mf.z - 0.06 * K) / (0.03 * K))).length
-        col = col.lerp(DP, 1.0 - _smooth(0.8, 1.0, dn))
+    # (the owner, 12 Dec: "the pink on the face is too large, like the reference": only the muzzle's own front oval)
+    front = MUZ + Vector((0, -0.06 * K, -0.01 * K))
+    dm = Vector(((p.x - front.x) / (0.235 * K), (p.y - front.y) / (0.17 * K), (p.z - front.z) / (0.165 * K))).length
+    col = col.lerp(PK, (1.0 - _smooth(0.97, 1.0, dm)) * _smooth(-0.05, -0.35, n.y))
+    if not c.S.get("nose_pads"):
+        for sx in (-1, 1):
+            dn = Vector(((p.x - sx * 0.075 * K) / (0.022 * K), (p.y - mf.y) / (0.05 * K), (p.z - mf.z - 0.06 * K) / (0.03 * K))).length
+            col = col.lerp(DP, 1.0 - _smooth(0.8, 1.0, dn))
     dc = Vector((p.x / (0.15 * K), (p.y + 0.14 * K) / (0.15 * K), (p.z - (Z - 0.06) * K) / (0.15 * K))).length
     col = col.lerp(PK, (1.0 - _smooth(0.95, 1.0, dc)) * 0.85)
     if p.z < (Z - 0.12) * K and abs(p.y - 0.12 * K) < 0.13 * K and abs(p.x) < 0.13 * K:
@@ -855,8 +885,9 @@ def a02_cow():
     # eyes, blush on the cheeks, a rounder smile)
     chibi_quad("a02_cow", dict(k=1.0, fur=WH, colour=cow_colour, muzzle="cow", ears="cup", horns="cow",
                                bell=True, udder=True, tail="tuft", ear_inner=PK, ear_c=WH, eye_side=0.8, eye_up=0.08, eye_r=0.07, eye_sink=0.018,
-                               hs=1.14, leg=0.85, lr=1.08, hoof=rgb(130, 124, 124), hoof_groove=rgb(80, 74, 74), blush=rgb(250, 182, 186),
-                               glint2=True, smile=(0.12, 0.045, -0.045), smile_c=rgb(206, 128, 132)))
+                               hs=1.14, leg=0.85, lr=1.08, hoof=rgb(130, 124, 124), hoof_groove=rgb(80, 74, 74),
+                               glint2=True, smile=(0.085, 0.035, -0.035), smile_c=rgb(196, 112, 120), nose_pads=True,
+                               nostril_c=rgb(166, 90, 102)))
 
 
 def _face_front(p, n, c, r=0.22):

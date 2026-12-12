@@ -5444,3 +5444,8 @@ skeleton, keyed actions, AnimalMotion plays them); the look follows the referenc
 - Then (the owner: "remove the hairs, make it look cuter"): the cow has no crest; a bigger head (×1.14) on shorter
   legs (×0.85), bigger eyes with a second small sparkle, soft pink blush on the cheeks, and the smile a smooth
   modelled line set into the muzzle (`line_on`; painted, it was jagged at the mesh's resolution). Shot cow_cute.png.
+- Then (the owner: "make the nose and mouth look more realistically smiling"; "the pink on the face is too large, like
+  the reference"): the pink is only the muzzle's own front oval (white face round it, a crisp edge), the blush gone;
+  two modelled teardrop nostrils set into the muzzle's front near its top, tilted out; the smile a soft U whose
+  corners curl up into small dimples. Features are projected straight onto the muzzle's front (`front_of`: placed
+  from the centre at an angle they slid down onto the chest). Shot cow_cute.png.
