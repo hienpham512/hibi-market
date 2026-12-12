@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 300
 unlock_level = 4
 models = Array[String](["res://assets/models/world/ws_feed_mill_lv1.glb", "res://assets/models/world/ws_feed_mill_lv2.glb", "res://assets/models/world/ws_feed_mill_lv3.glb"])
-icon = "cow_feed"
+icon = "fac_feed_mill"

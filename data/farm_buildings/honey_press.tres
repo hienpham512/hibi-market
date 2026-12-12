@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 450
 unlock_level = 4
 models = Array[String](["res://assets/models/world/ws_honey_press.glb"])
-icon = "honey"
+icon = "fac_honey_press"

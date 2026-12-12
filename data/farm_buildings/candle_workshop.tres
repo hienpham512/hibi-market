@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 550
 unlock_level = 5
 models = Array[String](["res://assets/models/world/ws_candle_workshop.glb"])
-icon = "candle"
+icon = "fac_candle_workshop"

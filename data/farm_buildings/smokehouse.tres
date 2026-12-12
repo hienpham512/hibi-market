@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 800
 unlock_level = 9
 models = Array[String](["res://assets/models/world/ws_smokehouse_lv1.glb", "res://assets/models/world/ws_smokehouse_lv2.glb", "res://assets/models/world/ws_smokehouse_lv3.glb"])
-icon = "smoked_ayu"
+icon = "fac_smokehouse"

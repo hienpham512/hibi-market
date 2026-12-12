@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 400
 unlock_level = 3
 models = Array[String](["res://assets/models/world/ws_pickle_house.glb"])
-icon = "tsukemono"
+icon = "fac_pickle_house"

@@ -2135,7 +2135,7 @@ func _fill_pen(w: CatalogWindow, p: PlaceBase, id: String) -> void:
 	var product: ItemData = game.items.get(StringName(MarketRules.animal_product(game, id, -1))) as ItemData
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 14)
-	head.add_child(Icons.amount(String(FARM_ICONS[id]), "%d/%d" % [list.size(), cap], 26.0, UiPanel.TEXT))
+	head.add_child(Icons.amount(pen_animal_icon(id), "%d/%d" % [list.size(), cap], 26.0, UiPanel.TEXT))
 	head.add_child(Icons.amount(String(spec.feed), "%s: %d" % [tr(feed.display_name) if feed != null else "", game.count(StringName(String(spec.feed)))], 26.0,
 		UiPanel.TEXT if game.count(StringName(String(spec.feed))) > 0 else UiStyle.ERROR))
 	var spacer := Control.new()
@@ -2254,7 +2254,7 @@ func _fill_pen_upgrade(w: CatalogWindow, id: String) -> void:
 	var cap: int = MarketRules.pen_capacity(game, id)
 	var price: int = MarketRules.next_animal_price(game, id)
 	var full: bool = list.size() >= cap
-	w.row(_pen_row(String(FARM_ICONS[id]), tr(String(ANIMAL_NAMES[id])),
+	w.row(_pen_row(pen_animal_icon(id), tr(String(ANIMAL_NAMES[id])),
 		tr("You have %d of %d · each one costs more") % [list.size(), cap], price, tr("Full") if full else tr("Buy"),
 		not full and game.coins >= price, func() -> void: _buy_animal(id)))
 	w.note(tr("%d of %d places used · %d free") % [list.size(), cap, maxi(cap - list.size(), 0)]
@@ -5053,6 +5053,15 @@ static var FARM_ICONS: Dictionary = _building_field("icon")
 static var FARM_NAMES: Dictionary = _building_field("display_name")
 static var ANIMAL_NAMES: Dictionary = _building_field("animal_name")
 static var BIGGER: Dictionary = _building_field("bigger_name")
+
+
+## Polish-04 #22: a pen's animal's own picture (from its model), else the pen's.
+static func pen_animal_icon(id: String) -> String:
+	if FarmLife.PENS.has(id):
+		var pic: String = "animal_" + String(FarmLife.PENS[id][0])
+		if Icons.get_icon(pic) != null:
+			return pic
+	return String(FARM_ICONS.get(id, "egg"))
 
 
 static func _building_field(field: String) -> Dictionary:

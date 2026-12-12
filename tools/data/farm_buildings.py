@@ -72,11 +72,11 @@ def main():
     for bid, name, desc, cost, lvl, models, icon in WORKSHOPS:
         open(os.path.join(out, bid + ".tres"), "w").write(tres([
             f'id = &"{bid}"', f'display_name = "{name}"', f'description = "{desc}"', 'kind = "workshop"', f"cost = {cost}",
-            f"unlock_level = {lvl}", "models = " + strs([W + m + ".glb" for m in models]), f'icon = "{icon}"']))
+            f"unlock_level = {lvl}", "models = " + strs([W + m + ".glb" for m in models]), f'icon = "fac_{bid}"']))  # (polish-04 #21: its own picture)
     for (bid, name, desc, cost, lvl, model, icon, feed, product, secs, caps, expand, price, xp, animal, one, bigger) in PENS:
         open(os.path.join(out, bid + ".tres"), "w").write(tres([
             f'id = &"{bid}"', f'display_name = "{name}"', f'description = "{desc}"', 'kind = "pen"', f"cost = {cost}",
-            f"unlock_level = {lvl}", "models = " + strs([W + model + ".glb"]), f'icon = "{icon}"', f'feed = &"{feed}"',
+            f"unlock_level = {lvl}", "models = " + strs([W + model + ".glb"]), f'icon = "fac_{bid}"', f'feed = &"{feed}"',
             f'product = &"{product}"', f"seconds = {secs}", "caps = Array[int]([" + ", ".join(str(c) for c in caps) + "])",
             "expand = Array[Vector2i]([" + ", ".join(f"Vector2i({a}, {b})" for a, b in expand) + "])",
             f"animal_price = {price}", f"xp = {xp}", f'animal_model = "{animal}"', f'animal_name = "{one}"', f'bigger_name = "{bigger}"']))

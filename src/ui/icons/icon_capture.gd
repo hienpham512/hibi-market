@@ -112,6 +112,17 @@ func _run() -> void:
 		if t != null and not t.levels.is_empty() and ResourceLoader.exists(t.levels[0]):
 			jobs.append([t.levels[0], "town_" + String(t.id)])
 	if models.is_empty():
+		# polish-04 #21 (the owner: "new factory icons that match the new art (filled icons)"): every farm building's
+		# picture from its own model (fac_<id>); polish-04 #22: every animal's from its model (animal_<id>)
+		for f: String in ResourceLoader.list_directory("res://data/farm_buildings"):
+			var fd := load("res://data/farm_buildings".path_join(f.trim_suffix(".remap"))) as FarmBuildingData
+			if fd != null and not fd.models.is_empty() and ResourceLoader.exists(fd.models[0]):
+				jobs.append([fd.models[mini(1, fd.models.size() - 1)], "fac_" + String(fd.id)])
+		for f: String in ResourceLoader.list_directory("res://assets/models/animals"):
+			if f.ends_with(".glb"):
+				jobs.append(["res://assets/models/animals".path_join(f), "animal_" + f.get_basename().trim_suffix("_a")])
+		jobs.append(["res://assets/models/world/hare_a.glb", "animal_hare"])
+		jobs.append(["res://assets/models/world/serow_a.glb", "animal_serow"])
 		jobs.append(["res://assets/models/world/town_lot.glb", "town_lot"])
 		for f: String in ResourceLoader.list_directory("res://assets/models/furniture"):  # (polish-03 #29: furniture_<id>)
 			if f.ends_with(".glb"):

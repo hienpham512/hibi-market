@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 500
 unlock_level = 4
 models = Array[String](["res://assets/models/world/ws_jam_kitchen.glb"])
-icon = "jam"
+icon = "fac_jam_kitchen"

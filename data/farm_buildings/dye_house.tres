@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 600
 unlock_level = 6
 models = Array[String](["res://assets/models/world/ws_dye_house.glb"])
-icon = "dye"
+icon = "fac_dye_house"

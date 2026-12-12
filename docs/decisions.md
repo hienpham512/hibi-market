@@ -5151,3 +5151,15 @@ Done back in the room): all pass.
   snowshoe hare (Epic). Caught with the trap (or calmed) and let go: a tuft of fur (wool) or the nuts they carried. The
   spot shows the one that is there now, alive; the old trees show their insect on the trunk, fluttering.
 - The farm's pens all have live animals now (duck house, goat shed, sheep fold, rabbit hutch, with the coop and barn).
+
+## D374 — Polish-04 #20, #21: the tea roaster redrawn; factory pictures from their models (12 Dec 2026)
+
+- **#20:** the tea roaster (`ws_tea_roaster_lv1..3`, tools/blender/factory_real.py) in the crops' and trees' painted
+  style: a timber shed on stone footings, plank walls each board its own shade, a gable roof of grey tile runs laid
+  close with its ridge and end caps, and the work open at the front: the long roasting table (hoiro) over glowing
+  embers, the iron pan on its clay stove with steam, flat bamboo baskets heaped with fresh tea leaves (each leaf its
+  own blade), sacks, roped tea jars, a green noren with a white leaf, tea bushes beside it. Level 2 adds the drying
+  racks of baskets; level 3 an annex with jars and a lantern. Same footprint as before.
+- **#21:** every farm building has its own full-art picture made from its model (`fac_<id>`: tools/capture_icons.sh via
+  IconCapture), used for its store card, the level card and its window; the pens' animal rows show the animal's own
+  picture (`animal_<id>`), and the book's wild animals and bugs theirs.

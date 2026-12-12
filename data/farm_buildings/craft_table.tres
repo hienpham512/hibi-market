@@ -11,4 +11,4 @@ kind = "workshop"
 cost = 250
 unlock_level = 2
 models = Array[String](["res://assets/models/world/ws_craft_table.glb"])
-icon = "saw"
+icon = "fac_craft_table"
