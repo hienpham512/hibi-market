@@ -8,6 +8,11 @@ plots start bare, slower levelling, a Diablo-like skill tree, the market ×2 wit
 the farmhouse's room with its own build mode, new fonts, realistic living animals and wild kinds, 3D maps.
 Tests 371 pass (+ the known placeholder-budget failure); build probe 40/40; smoke play headless: no errors.
 
+**Then (12 Dec, D376):** the owner's build mode points fixed in every place: Build opens nothing; Place… is Owned
+first, then the shop's sections, bought at once (no cart, except farm plots); the hand lets go after a piece is set
+down (the "duplicate" was the piece in hand over the one just placed); a click chooses by the model. Probe 57/57;
+`docs/progress/2026-12-12-build-mode-fixes.md`.
+
 **NEXT**
 1. The owner reviews (pictures in docs/screenshots/polish04/: a4_*, b3_*, g3_skills, f4_*, g4_*, h4_font_options,
    h4_lang_*, i4_*, l3_world_map, j3_land_office) and answers the readings; picks the font look; says yes to merge.
