@@ -226,7 +226,14 @@ static func xp_for(at_level: int) -> int:
 	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
 
 
+## D404 (the owner 12 Dec: "when a helper or seller does the work, it still counts XP for the player"): on while the
+## rules run a request made by staff ("by"): the player earns no XP from it (the staff earn their own: _credit).
+var xp_off: bool = false
+
+
 func add_xp(amount: int) -> void:
+	if xp_off:
+		return
 	if amount > 0 and not skills.is_empty():  # (polish-04 #40: the XP skills, decided by the rules' own sum)
 		amount = int(round(amount * (1.0 + MarketRules.skill_bonus(self, "xp_bonus"))))
 	xp += amount

@@ -95,7 +95,7 @@ func refresh_staff() -> void:
 		c.model_scene = data.model
 		c.lighting = farm.lighting
 		c.walk_speed = data.walk_speed_m_s
-		c.pace = GamePlay.HELPER_PACE  # (D402: a farm helper walks 3 times their own pace)
+		c.pace = GamePlay.HELPER_PACE  # (D402, D404: a farm helper walks 5 times their own pace)
 		c.pause_seconds = 0.0
 		c.still_face = data.still_face
 		c.shadow_size = 0.42 * data.height_m

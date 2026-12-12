@@ -18,8 +18,8 @@ func _setup() -> GamePlay:
 func test_paces() -> void:
 	assert_near(MarketCharacter.WALK_PACE, 1.5, 0.001, "people walk 1.5 times their own pace")
 	assert_near(MarketCharacter.new().pace, 1.5, 0.001, "a new character starts at that pace")
-	assert_near(GamePlay.HELPER_PACE, 3.0, 0.001, "farm helpers 3 times")
-	assert_near(GamePlay.HELPER_WORK_SHOW, 1.6 / 3.0, 0.001, "a third of the time shown at the work")
+	assert_near(GamePlay.HELPER_PACE, 5.0, 0.001, "farm helpers 5 times (D404)")
+	assert_near(GamePlay.HELPER_WORK_SHOW, 1.6 / 5.0, 0.001, "a fifth of the time shown at the work")
 
 
 func test_walk_stride_plays_faster() -> void:
@@ -53,3 +53,28 @@ func test_crop_keeper_buys_seeds_it_ran_out_of() -> void:
 	assert_eq(play._seeds_to_buy("farm:1", false, {}), "", "no coins: nothing bought")
 	play.free()
 	game.free()
+
+
+func test_staff_work_gives_the_player_no_xp() -> void:
+	var clock := FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.today = DayRecord.fresh(0)
+	var backend := LocalBackend.new()
+	MarketRules.new(game).register(backend)
+	game.seeds = {"daikon": 2}
+	for k: String in ["farm:1", "farm:2"]:
+		game.set_tilled(k, true)
+		backend.submit(BackendRequest.new(&"plant", {"field": k, "crop": "daikon", "paddy": false}))
+	clock.time += 6000
+	var before: int = game.xp
+	backend.submit(BackendRequest.new(&"harvest", {"field": "farm:1", "by": "f01_hiro"}))
+	assert_eq(game.xp, before, "a helper's harvest: no XP for the player")
+	assert_false(game.xp_off, "switched back on after the request")
+	backend.submit(BackendRequest.new(&"harvest", {"field": "farm:2"}))
+	assert_true(game.xp > before, "the player's own harvest still gives XP")
+	game.free()
+	UtcClock.set_shared(null)

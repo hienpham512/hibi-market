@@ -6019,9 +6019,10 @@ func _staff_work() -> void:
 
 
 var _helper_busy: Dictionary = {}
-## D402 (the owner 12 Dec: "for helpers, ×3"): farm helpers walk 3 times faster (FarmLife) and take their next job 3
-## times sooner: their own round every STAFF_ROUND / HELPER_PACE seconds, a third of the time shown at the work.
-const HELPER_PACE: float = 3.0
+## D402 (the owner 12 Dec: "for helpers, ×3", then ×5: D404): farm helpers walk HELPER_PACE times faster (FarmLife)
+## and take their next job as many times sooner: their own round every STAFF_ROUND / HELPER_PACE seconds, the time
+## shown at the work divided by HELPER_PACE too.
+const HELPER_PACE: float = 5.0  # (D404: the owner, "instead of ×3 make it ×5")
 const STAFF_ROUND: float = 4.0
 var _helper_tick: float = 0.0
 ## #29: how long a helper is seen at the work before it is done.

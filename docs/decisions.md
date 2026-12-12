@@ -5618,3 +5618,12 @@ Now `_farm_nearest` finds the nearest of them by its own shape (`GamePlay.shape_
 animated body its box) and hover and click both compare it with `_object_under`'s distance: the nearer wins. Hover
 and click ask the same thing, so a click opens what is highlighted.
 Tests: test_hover_shape.gd; 386 pass (+ the known placeholder budget); build probe 0 fails; smoke play no errors.
+
+## D404 — Helpers ×5; staff work gives the player no XP (12 Dec 2026)
+- The owner: "instead of ×3 make it ×5 for helpers": GamePlay.HELPER_PACE 5 (D402's walking, round and time shown at
+  the work all follow it; the stride's playback stays capped at 2.2).
+- The owner: "when a helper or seller does the work, it still counts XP for the player": while the rules run a request
+  made by staff (payload "by"), GameState.xp_off is on and add_xp gives nothing; the staff still earn their own
+  experience (_credit). One switch for every rule that gives XP.
+Tests: test_npc_pace_helpers.gd (×5, a helper's harvest gives no XP, the player's own does). 387 pass (+ the known
+placeholder budget).

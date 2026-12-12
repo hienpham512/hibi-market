@@ -141,7 +141,9 @@ func register(backend: LocalBackend) -> void:
 			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"claim_book", &"set_trap", &"empty_trap"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
+			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
 			var out: BackendResult = handler.call(r)
+			game.xp_off = false
 			if out.accepted and r.payload.has("by"):
 				_credit(String(r.payload.by), String(action), out, r)
 			return out)
