@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"gathering_e"
+branch = &"gathering"
+tier = 4
+display_name = "Steady swing"
+description = "Tools last 8% longer a rank."
+icon = "pickaxe"
+requires = &"gathering_3"
+requires_any = Array[StringName]([&"gathering_3", &"gathering_c"])
+branch_points = 9
+max_rank = 2
+grid = Vector2i(0, 3)
+order = 51
+effect = &"tool_save"
+amount = 0.08

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"market_d"
+branch = &"market"
+tier = 3
+display_name = "Trader's word"
+description = "Orders pay 4% more a rank."
+icon = "shop"
+requires = &"market_b"
+requires_any = Array[StringName]([&"market_b"])
+branch_points = 5
+max_rank = 3
+grid = Vector2i(2, 2)
+order = 32
+effect = &"order_bonus"
+amount = 0.04

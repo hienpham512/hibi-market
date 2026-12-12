@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"orchard_g"
+branch = &"orchard"
+tier = 5
+display_name = "Sacred grove"
+description = "Trees fruit 15% faster."
+icon = "sapling"
+requires = &"orchard_e"
+requires_any = Array[StringName]([&"orchard_e", &"orchard_f"])
+branch_points = 13
+max_rank = 1
+grid = Vector2i(1, 4)
+order = 17
+effect = &"fruit_speed"
+amount = 0.15

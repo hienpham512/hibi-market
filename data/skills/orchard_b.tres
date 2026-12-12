@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"orchard_b"
+branch = &"orchard"
+tier = 2
+display_name = "Fruit basket"
+description = "Fruit sells for 2% more a rank."
+icon = "sapling"
+requires = &"orchard_1"
+requires_any = Array[StringName]([&"orchard_1"])
+branch_points = 2
+max_rank = 3
+grid = Vector2i(2, 1)
+order = 11
+effect = &"sell_bonus"
+amount = 0.02

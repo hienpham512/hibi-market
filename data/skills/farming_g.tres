@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"farming_g"
+branch = &"farming"
+tier = 5
+display_name = "Spirit of the rice"
+description = "Crops grow 15% faster."
+icon = "sickle"
+requires = &"farming_e"
+requires_any = Array[StringName]([&"farming_e", &"farming_f"])
+branch_points = 13
+max_rank = 1
+grid = Vector2i(1, 4)
+order = 8
+effect = &"crop_speed"
+amount = 0.15

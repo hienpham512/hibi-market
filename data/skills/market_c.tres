@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"market_c"
+branch = &"market"
+tier = 3
+display_name = "Lantern light"
+description = "Customers are 5% likelier to leave a tip, a rank."
+icon = "shop"
+requires = &"market_2"
+requires_any = Array[StringName]([&"market_2", &"market_b"])
+branch_points = 5
+max_rank = 3
+grid = Vector2i(1, 2)
+order = 31
+effect = &"tip_bonus"
+amount = 0.05

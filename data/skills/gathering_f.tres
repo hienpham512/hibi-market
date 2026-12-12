@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"gathering_f"
+branch = &"gathering"
+tier = 4
+display_name = "Kind to wild things"
+description = "Customers are 5% likelier to leave a tip, a rank."
+icon = "pickaxe"
+requires = &"gathering_c"
+requires_any = Array[StringName]([&"gathering_c", &"gathering_d"])
+branch_points = 9
+max_rank = 2
+grid = Vector2i(2, 3)
+order = 52
+effect = &"tip_bonus"
+amount = 0.05

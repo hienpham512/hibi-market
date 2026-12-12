@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"crafting_c"
+branch = &"crafting"
+tier = 3
+display_name = "Fine finish"
+description = "Goods sell for 2% more a rank."
+icon = "build"
+requires = &"crafting_2"
+requires_any = Array[StringName]([&"crafting_2", &"crafting_b"])
+branch_points = 5
+max_rank = 3
+grid = Vector2i(1, 2)
+order = 40
+effect = &"sell_bonus"
+amount = 0.02

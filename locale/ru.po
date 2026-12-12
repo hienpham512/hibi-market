@@ -54,6 +54,9 @@ msgstr "%d пакетов · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
 
+msgid "%d points in this branch"
+msgstr "%d очков в этой ветке"
+
 msgid "%d sold"
 msgstr "продано: %d"
 
@@ -95,6 +98,9 @@ msgstr "%d銭 за штуку · %d раз"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d в день"
+
+msgid "%s  %d"
+msgstr "%s  %d"
 
 msgid "%s Farm"
 msgstr "Ферма %s"
@@ -219,11 +225,17 @@ msgstr "(не хватает монет)"
 msgid ", "
 msgstr ", "
 
-msgid "20% more from each thing gathered in the forest."
-msgstr "На 20% больше с каждой находки в лесу."
+msgid "10% more from each thing gathered a rank."
+msgstr "На 10% больше с каждой находки за ранг."
 
-msgid "30% more from each thing gathered still."
-msgstr "Ещё на 30% больше с каждой находки."
+msgid "2% more XP from everything a rank."
+msgstr "На 2% больше опыта за всё за ранг."
+
+msgid "20% more from each thing gathered."
+msgstr "На 20% больше с каждой находки."
+
+msgid "30% more from each thing gathered."
+msgstr "На 30% больше с каждой находки."
 
 msgid "?"
 msgstr "?"
@@ -549,14 +561,14 @@ msgstr "Животные"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "Животных ловят сачком — он в лавке Тамы."
 
-msgid "Animals are ready 10% sooner after eating."
-msgstr "Животные готовы на 10% быстрее после еды."
+msgid "Animals are ready 10% sooner."
+msgstr "Животные готовы на 10% раньше."
 
-msgid "Animals are ready 15% sooner still."
-msgstr "Животные готовы ещё на 15% быстрее."
+msgid "Animals are ready 15% sooner."
+msgstr "Животные готовы на 15% раньше."
 
-msgid "Animals are ready 25% sooner still."
-msgstr "Животные готовы ещё на 25% быстрее."
+msgid "Animals are ready 5% sooner a rank."
+msgstr "Животные готовы на 5% раньше за ранг."
 
 msgid "Animals ready sooner"
 msgstr "Животные быстрее"
@@ -660,6 +672,9 @@ msgstr "Голая земля"
 msgid "Bare soil: till it with the hoe first."
 msgstr "Голая земля: сначала вскопайте её мотыгой."
 
+msgid "Barn cat"
+msgstr "Амбарная кошка"
+
 msgid "Barrels"
 msgstr "Бочки"
 
@@ -674,6 +689,9 @@ msgstr "Манэки-нэко"
 
 msgid "Bedroom"
 msgstr "Спальня"
+
+msgid "Bee friend"
+msgstr "Друг пчёл"
 
 msgid "Bee hives"
 msgstr "Ульи"
@@ -749,6 +767,9 @@ msgstr "Благословение"
 
 msgid "Blossom breeze"
 msgstr "Лепестковый ветер"
+
+msgid "Blossom viewing"
+msgstr "Любование цветами"
 
 msgid "Blueberries"
 msgstr "Черника"
@@ -878,6 +899,9 @@ msgstr "Медленно пережигает древесину в уголь."
 
 msgid "Bustling"
 msgstr "Оживлённый"
+
+msgid "Busy street"
+msgstr "Оживлённая улица"
 
 msgid "Busy: a long line"
 msgstr "Завал: длинная очередь"
@@ -1311,17 +1335,20 @@ msgstr "Пашня"
 msgid "Crops grow 10% faster."
 msgstr "Посевы растут на 10% быстрее."
 
-msgid "Crops grow 15% faster still."
-msgstr "Посевы растут ещё на 15% быстрее."
+msgid "Crops grow 15% faster."
+msgstr "Посевы растут на 15% быстрее."
 
-msgid "Crops grow 25% faster still."
-msgstr "Посевы растут ещё на 25% быстрее."
+msgid "Crops grow 5% faster a rank."
+msgstr "Посевы растут на 5% быстрее за ранг."
 
 msgid "Crops grow faster"
 msgstr "Посевы растут быстрее"
 
 msgid "Crops growing"
 msgstr "Растущие культуры"
+
+msgid "Crops sell for 2% more a rank."
+msgstr "Урожай продаётся на 2% дороже за ранг."
 
 msgid "Cucumbers"
 msgstr "Огурцы"
@@ -1337,6 +1364,9 @@ msgstr "Гости"
 
 msgid "Customers and stalls"
 msgstr "Покупатели и лавки"
+
+msgid "Customers are 5% likelier to leave a tip, a rank."
+msgstr "Покупатели на 5% чаще оставляют чаевые за ранг."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
@@ -1359,11 +1389,11 @@ msgstr "Обслужено сегодня"
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Покупатели иногда оставляют кокородзукэ — чаевые; редкие гости и ночные духи чаще."
 
-msgid "Customers wait 15% longer in line."
-msgstr "Покупатели ждут в очереди на 15% дольше."
+msgid "Customers wait 10% longer."
+msgstr "Покупатели ждут на 10% дольше."
 
-msgid "Customers wait 25% longer still."
-msgstr "Покупатели ждут ещё на 25% дольше."
+msgid "Customers wait 5% longer a rank."
+msgstr "Покупатели ждут на 5% дольше за ранг."
 
 msgid "Customers wait in line"
 msgstr "Ожидание покупателей"
@@ -1385,6 +1415,9 @@ msgstr "Плотник Даити починил полгорода крыш. О
 
 msgid "Daikon"
 msgstr "Дайкон"
+
+msgid "Dairy"
+msgstr "Молочня"
 
 msgid "Dango"
 msgstr "Данго"
@@ -1572,6 +1605,9 @@ msgstr "Каждый открытый водоём позволяет пруду
 msgid "Earned today"
 msgstr "Заработано сегодня"
 
+msgid "Earthworm friend"
+msgstr "Друг дождевых червей"
+
 msgid "East hill"
 msgstr "Восточный холм"
 
@@ -1668,8 +1704,11 @@ msgstr "Все комнаты дома открыты."
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Все места заняты: подождите, пока освободится столик."
 
-msgid "Every stall serves 20% faster."
-msgstr "Каждая лавка обслуживает на 20% быстрее."
+msgid "Every stall serves 5% faster a rank."
+msgstr "Каждый прилавок обслуживает на 5% быстрее за ранг."
+
+msgid "Every stall serves 7% faster a rank."
+msgstr "Каждый прилавок обслуживает на 7% быстрее за ранг."
 
 msgid "Everyone has come"
 msgstr "Все побывали"
@@ -1704,14 +1743,20 @@ msgstr "Расширить до %d животных"
 msgid "Factories"
 msgstr "Мастерские"
 
-msgid "Factories and the craft table work 10% faster."
-msgstr "Мастерские и верстак работают на 10% быстрее."
+msgid "Factories and the craft table work 5% faster a rank."
+msgstr "Мастерские и верстак работают на 5% быстрее за ранг."
 
-msgid "Factories and the craft table work 15% faster still."
-msgstr "Мастерские и верстак работают ещё на 15% быстрее."
+msgid "Factories work 10% faster."
+msgstr "Мастерские работают на 10% быстрее."
 
-msgid "Factories and the craft table work 25% faster still."
-msgstr "Мастерские и верстак работают ещё на 25% быстрее."
+msgid "Factories work 15% faster."
+msgstr "Мастерские работают на 15% быстрее."
+
+msgid "Factories work 3% faster a rank."
+msgstr "Мастерские работают на 3% быстрее за ранг."
+
+msgid "Factories work 5% faster a rank."
+msgstr "Мастерские работают на 5% быстрее за ранг."
 
 msgid "Factories work faster"
 msgstr "Мастерские быстрее"
@@ -1739,6 +1784,9 @@ msgstr "Помощники фермы"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."
+
+msgid "Farm stand"
+msgstr "Фермерский лоток"
 
 msgid "Farm store"
 msgstr "Фермерская лавка"
@@ -1829,6 +1877,9 @@ msgstr "Заполнить полку"
 
 msgid "Fill the order"
 msgstr "Выполнить заказ"
+
+msgid "Fine finish"
+msgstr "Тонкая отделка"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Хороший товар, хорошие люди. Буду каждую неделю!"
@@ -1962,8 +2013,14 @@ msgstr "Лисье святилище"
 msgid "Foxes"
 msgstr "Лисы"
 
+msgid "Fresh eggs"
+msgstr "Свежие яйца"
+
 msgid "Fresh from the sea: %d left"
 msgstr "Прямо из моря: осталось %d"
+
+msgid "Friend of the forest"
+msgstr "Друг леса"
 
 msgid "Front view"
 msgstr "Вид спереди"
@@ -1971,8 +2028,14 @@ msgstr "Вид спереди"
 msgid "Front views"
 msgstr "Виды спереди"
 
+msgid "Fruit basket"
+msgstr "Корзина фруктов"
+
 msgid "Fruit per picking"
 msgstr "Плодов за сбор"
+
+msgid "Fruit sells for 2% more a rank."
+msgstr "Фрукты продаются на 2% дороже за ранг."
 
 msgid "Full"
 msgstr "Полно"
@@ -2085,6 +2148,9 @@ msgstr "Ловля золотых рыбок"
 msgid "Good feed"
 msgstr "Хороший корм"
 
+msgid "Good haggler"
+msgstr "Умелый торговец"
+
 msgid "Goods"
 msgstr "Товары"
 
@@ -2093,6 +2159,15 @@ msgstr "Товары берутся со склада: выращивайте и
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Товары из дальних земель — за кокородзукэ."
+
+msgid "Goods sell for 2% more a rank."
+msgstr "Товары продаются на 2% дороже за ранг."
+
+msgid "Goods sell for 3% more a rank."
+msgstr "Товары продаются на 3% дороже за ранг."
+
+msgid "Goods sell for 8% more."
+msgstr "Товары продаются на 8% дороже."
 
 msgid "Goro"
 msgstr "Горо"
@@ -2190,6 +2265,9 @@ msgstr "Сторожевой пост"
 msgid "Guest room"
 msgstr "Гостевая"
 
+msgid "Guild seal"
+msgstr "Печать гильдии"
+
 msgid "Gyoza"
 msgstr "Гёдза"
 
@@ -2249,6 +2327,9 @@ msgstr "Книга урожая"
 
 msgid "Harvest per plot"
 msgstr "Урожай с грядки"
+
+msgid "Harvest songs"
+msgstr "Песни урожая"
 
 msgid "Harvested"
 msgstr "Собран урожай"
@@ -2321,6 +2402,12 @@ msgstr "Её отцу немного лучше. Он прислал вам бл
 
 msgid "Herbal request"
 msgstr "Заказ трав"
+
+msgid "Herbalist"
+msgstr "Травница"
+
+msgid "Herd spirit"
+msgstr "Дух стада"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Вот её книга рецептов. Теперь она ваша."
@@ -2568,6 +2655,9 @@ msgstr "Идзакая"
 msgid "Jam kitchen"
 msgstr "Варенная кухня"
 
+msgid "Jam maker"
+msgstr "Варщик варенья"
+
 msgid "Jewel beetle"
 msgstr "Златка"
 
@@ -2657,6 +2747,9 @@ msgstr "Кику"
 
 msgid "Kimono rack"
 msgstr "Вешалка для кимоно"
+
+msgid "Kind to wild things"
+msgstr "Добр к диким существам"
 
 msgid "Kind-hearted"
 msgstr "Добросердечный"
@@ -2766,6 +2859,12 @@ msgstr "Язык"
 msgid "Lantern boat stall"
 msgstr "Лодка-прилавок с фонарями"
 
+msgid "Lantern festival"
+msgstr "Праздник фонарей"
+
+msgid "Lantern light"
+msgstr "Свет фонаря"
+
 msgid "Lantern shop"
 msgstr "Лавка фонарей"
 
@@ -2808,11 +2907,11 @@ msgstr "Поздней ночью, любимые места кошек"
 msgid "Later"
 msgstr "Позже"
 
-msgid "Learn"
-msgstr "Изучить"
+msgid "Leads to: %s"
+msgstr "Ведёт к: %s"
 
-msgid "Learned"
-msgstr "Изучено"
+msgid "Learn a skill linked above it first."
+msgstr "Сначала изучите связанный навык выше."
 
 msgid "Legendary"
 msgstr "Легендарный"
@@ -2873,6 +2972,9 @@ msgstr "Колокольчик"
 
 msgid "Live time"
 msgstr "Реальное время"
+
+msgid "Living craft"
+msgstr "Живое ремесло"
 
 msgid "Living room"
 msgstr "Гостиная"
@@ -2952,6 +3054,9 @@ msgstr "Отчёт за рыночный день %d"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Сегодня ярмарка! Покупателей больше; продайте 30 товаров ради приза."
 
+msgid "Market gardener"
+msgstr "Огородник"
+
 msgid "Market shop"
 msgstr "Лавка рынка"
 
@@ -2966,6 +3071,9 @@ msgstr "Мастер-фермер"
 
 msgid "Master volume"
 msgstr "Общая громкость"
+
+msgid "Master's tools"
+msgstr "Инструменты мастера"
 
 msgid "Matcha"
 msgstr "Матча"
@@ -3078,6 +3186,9 @@ msgstr "Ещё инструменты"
 msgid "Morning"
 msgstr "Утро"
 
+msgid "Morning dew"
+msgstr "Утренняя роса"
+
 msgid "Mornings"
 msgstr "По утрам"
 
@@ -3104,6 +3215,9 @@ msgstr "Гора"
 
 msgid "Mountain herbs"
 msgstr "Горные травы"
+
+msgid "Mountain legs"
+msgstr "Горные ноги"
 
 msgid "Mountain mist nights"
 msgstr "Ночи горного тумана"
@@ -3327,6 +3441,9 @@ msgstr "Семена кончились: купите в фермерской л
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Нет семян: их продаёт лавка Тамы у ворот фермы."
 
+msgid "No skill points left: one comes with each Town level."
+msgstr "Нет очков навыков: одно за каждый уровень города."
+
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
 
@@ -3531,6 +3648,9 @@ msgstr "Старик, раздувает угли и напевает."
 msgid "Old man who talks to the persimmon trees."
 msgstr "Старик, разговаривает с деревьями хурмы."
 
+msgid "Old roots"
+msgstr "Старые корни"
+
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Старый мастер тофу, встаёт до рассвета."
 
@@ -3612,6 +3732,9 @@ msgstr "Глаз садовника"
 msgid "Order board"
 msgstr "Доска заказов"
 
+msgid "Order book"
+msgstr "Книга заказов"
+
 msgid "Order changes"
 msgstr "Смена заказов"
 
@@ -3623,6 +3746,9 @@ msgstr "Заказ принят: %s. Выполните, пока не конч�
 
 msgid "Orders"
 msgstr "Заказы"
+
+msgid "Orders pay 4% more a rank."
+msgstr "Заказы платят на 4% больше за ранг."
 
 msgid "Orders running out"
 msgstr "Истекающие заказы"
@@ -3707,6 +3833,9 @@ msgstr "Хурма"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Лепестки в воздухе: данго, клубничные сладости и матча дороже."
+
+msgid "Petting farm"
+msgstr "Контактная ферма"
 
 msgid "Pharmacy"
 msgstr "Аптека"
@@ -3963,6 +4092,9 @@ msgstr "Разводить:"
 msgid "Rancher"
 msgstr "Животновод"
 
+msgid "Rank %d / %d"
+msgstr "Ранг %d / %d"
+
 msgid "Rare"
 msgstr "Редкий"
 
@@ -4143,6 +4275,9 @@ msgstr "Верёвка"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Бегает по поручениям: доставляет ваши заказы, как только товар готов."
 
+msgid "Rush costs 5% less a rank."
+msgstr "Ускорение дешевле на 5% за ранг."
+
 msgid "Rush hour"
 msgstr "Час пик"
 
@@ -4160,6 +4295,9 @@ msgstr "Рёкан"
 
 msgid "Ryukyu brown sugar"
 msgstr "Тростниковый сахар с Рюкю"
+
+msgid "Sacred grove"
+msgstr "Священная роща"
 
 msgid "Sake shop"
 msgstr "Лавка сакэ"
@@ -4350,6 +4488,9 @@ msgstr "Овцы обрастают шерстью для стрижки пос�
 msgid "Shelf %d/%d"
 msgstr "Полка %d/%d"
 
+msgid "Shepherd"
+msgstr "Пастух"
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Тсс… никому не говорите, что я здесь. Просто мне нравится ваш рынок."
 
@@ -4412,6 +4553,9 @@ msgstr "Шёлковая ткань"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Шестьдесят достижений на семи страницах, у каждого свой прогресс.\nЗа каждое полученное — опыт и кокородзукэ."
+
+msgid "Skill points to spend: Your town → Skills"
+msgstr "Есть очки навыков: Ваш город → Навыки"
 
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Очки навыков: %d · одно за уровень города"
@@ -4536,11 +4680,20 @@ msgstr "Чаевые за скорость"
 msgid "Speed ×%.2f"
 msgstr "Скорость ×%.2f"
 
+msgid "Spend more points in this branch first."
+msgstr "Сначала вложите больше очков в эту ветку."
+
 msgid "Spending"
 msgstr "Расходы"
 
 msgid "Spent today"
 msgstr "Потрачено сегодня"
+
+msgid "Spirit market"
+msgstr "Рынок духов"
+
+msgid "Spirit of the rice"
+msgstr "Дух риса"
 
 msgid "Spirits served at night today"
 msgstr "Духов обслужено ночью"
@@ -4586,6 +4739,9 @@ msgstr "Показатели"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Спокойная и терпеливая, сажает рис ровными рядами."
+
+msgid "Steady swing"
+msgstr "Верный замах"
 
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "Настаивает гортензии в густо-синий краситель."
@@ -4860,6 +5016,9 @@ msgstr "Школа тэракоя"
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Эта земля ещё не ферма: расширьте ферму у доски с землёй."
 
+msgid "That skill is at its highest rank."
+msgstr "Этот навык на высшем ранге."
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "В этом магазине уже все продавцы: улучшите его, чтобы было больше."
 
@@ -5121,6 +5280,9 @@ msgstr "Три набора"
 msgid "Thriving"
 msgstr "цветущий"
 
+msgid "Tidy workshop"
+msgstr "Опрятная мастерская"
+
 msgid "Till a plot with the hoe"
 msgstr "Вскопайте грядку мотыгой"
 
@@ -5187,8 +5349,11 @@ msgstr "Инструменты"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Инструменты покупаются один раз и остаются: инструмент для расчистки убирает деревья, сачок ловит жуков."
 
-msgid "Tools last a quarter longer."
-msgstr "Инструменты служат на четверть дольше."
+msgid "Tools last 5% longer a rank."
+msgstr "Инструменты служат на 5% дольше за ранг."
+
+msgid "Tools last 8% longer a rank."
+msgstr "Инструменты служат на 8% дольше за ранг."
 
 msgid "Tools last longer"
 msgstr "Инструменты служат дольше"
@@ -5238,6 +5403,12 @@ msgstr "Городской дом"
 msgid "Trade?"
 msgstr "Обменять?"
 
+msgid "Trader's word"
+msgstr "Слово торговца"
+
+msgid "Trail map"
+msgstr "Карта троп"
+
 msgid "Travel"
 msgstr "В путь"
 
@@ -5250,14 +5421,8 @@ msgstr "Дерево убрано: возвращено %d銭"
 msgid "Trees"
 msgstr "Деревья"
 
-msgid "Trees and bushes fruit 10% faster."
-msgstr "Деревья и кусты плодоносят на 10% быстрее."
-
-msgid "Trees and bushes fruit 15% faster still."
-msgstr "Деревья и кусты плодоносят ещё на 15% быстрее."
-
-msgid "Trees and bushes fruit 25% faster still."
-msgstr "Деревья и кусты плодоносят ещё на 25% быстрее."
+msgid "Trees and bushes fruit 5% faster a rank."
+msgstr "Деревья и кусты плодоносят на 5% быстрее за ранг."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Деревья и кусты быстрее"
@@ -5267,6 +5432,15 @@ msgstr "Деревья и растения"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Деревья нельзя убрать на склад. Расчистите инструментом (лавка инструментов) и получите половину цены."
+
+msgid "Trees fruit 10% faster."
+msgstr "Деревья плодоносят на 10% быстрее."
+
+msgid "Trees fruit 15% faster."
+msgstr "Деревья плодоносят на 15% быстрее."
+
+msgid "Trees fruit 5% faster a rank."
+msgstr "Деревья плодоносят на 5% быстрее за ранг."
 
 msgid "Tsukemono"
 msgstr "Цукэмоно"
@@ -5769,6 +5943,9 @@ msgstr "отплывает через %s"
 msgid "make it at the feed mill."
 msgstr "сделайте его на кормовой мельнице."
 
+msgid "nothing"
+msgstr "ничего"
+
 msgid "seeds"
 msgstr "(семена)"
 
@@ -5795,6 +5972,9 @@ msgstr "чай"
 
 msgid "teas"
 msgstr "чаи"
+
+msgid "the end of the branch"
+msgstr "конец ветки"
 
 msgid "tofu"
 msgstr "тофу"

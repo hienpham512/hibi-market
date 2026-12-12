@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"farming_f"
+branch = &"farming"
+tier = 4
+display_name = "Farm stand"
+description = "Goods sell for 3% more a rank."
+icon = "sickle"
+requires = &"farming_c"
+requires_any = Array[StringName]([&"farming_c", &"farming_d"])
+branch_points = 9
+max_rank = 2
+grid = Vector2i(2, 3)
+order = 7
+effect = &"sell_bonus"
+amount = 0.03

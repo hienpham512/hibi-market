@@ -1570,6 +1570,14 @@ func _reason(error: StringName) -> String:
 			return tr("Too close to another tree.")
 		&"not_tilled":
 			return tr("Bare soil: till it with the hoe first.")
+		&"needs_skill":
+			return tr("Learn a skill linked above it first.")
+		&"needs_points":
+			return tr("Spend more points in this branch first.")
+		&"maxed":
+			return tr("That skill is at its highest rank.")
+		&"no_skill_points":
+			return tr("No skill points left: one comes with each Town level.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
 		&"not_enough_materials":
@@ -6696,8 +6704,8 @@ func overnight_shot(name: String) -> void:
 			n.queue_free()
 	close_window()
 	if name in ["g3_skills", "g3_stats"]:  # (polish-03 #24: the skill tree and every stat)
-		game.level = 6
-		game.skills = ["farming_1", "market_1"]
+		game.level = 9
+		game.skills = ["farming_1", "farming_1", "farming_1", "farming_2", "farming_b", "market_1"]
 		open_town()
 		_window.show_tab(1 if name == "g3_skills" else 2)
 		return
@@ -8827,44 +8835,47 @@ const SKILL_BRANCHES: Array = [["farming", "Farming", "sickle"], ["orchard", "Or
 const _WORDS_SKILLS: Array = ["Farming", "Orchard", "Animals", "Market", "Crafting", "Gathering", "Skills", "Stats"]  # i18n
 
 
-## Polish-03 #24: the skill tree: each branch a row of its three tiers (learned, ready to learn, or still closed), and
-## the points left (one a Town level).
+## Polish-04 #40: the skill tree like Diablo 4's: the branches as tabs over the tree, the chosen branch's nine nodes
+## linked by lines (SkillTreeView), a rich tooltip on each; a click learns one rank (the rules decide).
+var _skill_branch: int = 0
+
+
 func _town_skills(w: CatalogWindow) -> void:
 	w.note(tr("Skill points: %d  ·  one each Town level") % game.skill_points())
-	for b: Array in SKILL_BRANCHES:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 10)
-		var head := VBoxContainer.new()
-		head.custom_minimum_size = Vector2(110, 0)
-		head.add_child(_row_picture(Icons.best(String(b[2])), 34.0))
-		head.add_child(_plain(tr(String(b[1])), 11, Color("ffd27a")))
-		row.add_child(head)
-		for s: SkillData in MarketRules.skill_tree():
-			if String(s.branch) != String(b[0]):
-				continue
-			var learned: bool = game.skills.has(String(s.id))
-			var open: bool = String(s.requires).is_empty() or game.skills.has(String(s.requires))
-			var cell := VBoxContainer.new()
-			cell.custom_minimum_size = Vector2(150, 0)
-			cell.add_child(_plain(tr(s.display_name), 11, UiStyle.GOOD if learned else UiPanel.TEXT))
-			var d: Label = _plain(tr(s.description), 9, Color(UiPanel.TEXT, 0.7))
-			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			d.custom_minimum_size = Vector2(150, 0)
-			cell.add_child(d)
-			if learned:
-				cell.add_child(_plain(tr("Learned"), 9, UiStyle.GOOD))
-			else:
-				var learn: Button = UiStyle.night_button(tr("Learn"), 10)
-				learn.disabled = not open or game.skill_points() <= 0
-				var sid: String = String(s.id)
-				learn.pressed.connect(func() -> void:
-					var r: BackendResult = await ask(&"learn_skill", {"id": sid})
-					if r.accepted:
-						_sound(&"chime")
-						_refresh_window())
-				cell.add_child(learn)
-			row.add_child(cell)
-		w.row(row)
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override(&"separation", 6)
+	for i: int in SKILL_BRANCHES.size():
+		var b: Array = SKILL_BRANCHES[i]
+		var t: Button = UiStyle.button("%s  %d" % [tr(String(b[1])), MarketRules.branch_spent(game, String(b[0]))], 10)
+		t.icon = Icons.best(String(b[2]))
+		t.add_theme_constant_override(&"icon_max_width", 20)
+		t.custom_minimum_size = Vector2(98, 32)
+		t.toggle_mode = true
+		t.button_pressed = i == _skill_branch
+		var k: int = i
+		t.pressed.connect(func() -> void:
+			_skill_branch = k
+			_refresh_window())
+		tabs.add_child(t)
+	w.row(tabs)
+	var branch: String = String(SKILL_BRANCHES[_skill_branch][0])
+	var view := SkillTreeView.new()
+	for s: SkillData in MarketRules.skill_tree():
+		if String(s.branch) == branch:
+			view.skills.append(s)
+			view.ranks[String(s.id)] = MarketRules.skill_rank(game, String(s.id))
+			view.open_why[String(s.id)] = MarketRules.skill_block(game, s)
+	view.names = func(id: String) -> String:
+		var d: SkillData = MarketRules.skill(id)
+		return tr(d.display_name) if d != null else id
+	view.learn_pressed.connect(func(id: String) -> void:
+		var r: BackendResult = await ask(&"learn_skill", {"id": id})
+		if r.accepted:
+			_sound(&"chime")
+			_refresh_window())
+	var holder := CenterContainer.new()
+	holder.add_child(view)
+	w.row(holder)
 
 
 ## Polish-03 #24: every stat in one place: the skills' bonuses, the staff by role and how fast each role goes, the

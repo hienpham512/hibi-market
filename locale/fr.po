@@ -54,6 +54,9 @@ msgstr "%d sachets · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d pièces copiées : V pour coller"
 
+msgid "%d points in this branch"
+msgstr "%d points dans cette branche"
+
 msgid "%d sold"
 msgstr "%d vendus"
 
@@ -95,6 +98,9 @@ msgstr "%d銭 pièce · %d utilisations"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d par jour"
+
+msgid "%s  %d"
+msgstr "%s  %d"
 
 msgid "%s Farm"
 msgstr "Ferme de %s"
@@ -219,11 +225,17 @@ msgstr "(pas assez de pièces)"
 msgid ", "
 msgstr ", "
 
-msgid "20% more from each thing gathered in the forest."
-msgstr "20 % de plus pour chaque récolte en forêt."
+msgid "10% more from each thing gathered a rank."
+msgstr "10 % de plus par récolte, par rang."
 
-msgid "30% more from each thing gathered still."
-msgstr "Encore 30 % de plus à chaque récolte."
+msgid "2% more XP from everything a rank."
+msgstr "2 % d'XP en plus sur tout, par rang."
+
+msgid "20% more from each thing gathered."
+msgstr "20 % de plus par récolte."
+
+msgid "30% more from each thing gathered."
+msgstr "30 % de plus par récolte."
 
 msgid "?"
 msgstr "?"
@@ -549,14 +561,14 @@ msgstr "Animaux"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "Les animaux s'attrapent au filet, chez Tama."
 
-msgid "Animals are ready 10% sooner after eating."
-msgstr "Les animaux sont prêts 10 % plus tôt après le repas."
+msgid "Animals are ready 10% sooner."
+msgstr "Les animaux sont prêts 10 % plus tôt."
 
-msgid "Animals are ready 15% sooner still."
-msgstr "Les animaux sont encore prêts 15 % plus tôt."
+msgid "Animals are ready 15% sooner."
+msgstr "Les animaux sont prêts 15 % plus tôt."
 
-msgid "Animals are ready 25% sooner still."
-msgstr "Les animaux sont encore prêts 25 % plus tôt."
+msgid "Animals are ready 5% sooner a rank."
+msgstr "Les animaux sont prêts 5 % plus tôt par rang."
 
 msgid "Animals ready sooner"
 msgstr "Animaux prêts plus tôt"
@@ -660,6 +672,9 @@ msgstr "Terre nue"
 msgid "Bare soil: till it with the hoe first."
 msgstr "Terre nue : labourez-la d'abord avec la houe."
 
+msgid "Barn cat"
+msgstr "Chat de grange"
+
 msgid "Barrels"
 msgstr "Tonneaux"
 
@@ -674,6 +689,9 @@ msgstr "Chat porte-bonheur"
 
 msgid "Bedroom"
 msgstr "Chambre"
+
+msgid "Bee friend"
+msgstr "Ami des abeilles"
 
 msgid "Bee hives"
 msgstr "Ruches"
@@ -749,6 +767,9 @@ msgstr "Béni"
 
 msgid "Blossom breeze"
 msgstr "Brise de pétales"
+
+msgid "Blossom viewing"
+msgstr "Contemplation des fleurs"
 
 msgid "Blueberries"
 msgstr "Myrtilles"
@@ -878,6 +899,9 @@ msgstr "Cuit lentement le bois en charbon."
 
 msgid "Bustling"
 msgstr "Animé"
+
+msgid "Busy street"
+msgstr "Rue animée"
 
 msgid "Busy: a long line"
 msgstr "Débordé : longue file"
@@ -1311,17 +1335,20 @@ msgstr "Terres cultivables"
 msgid "Crops grow 10% faster."
 msgstr "Les cultures poussent 10 % plus vite."
 
-msgid "Crops grow 15% faster still."
-msgstr "Les cultures poussent encore 15 % plus vite."
+msgid "Crops grow 15% faster."
+msgstr "Les cultures poussent 15 % plus vite."
 
-msgid "Crops grow 25% faster still."
-msgstr "Les cultures poussent encore 25 % plus vite."
+msgid "Crops grow 5% faster a rank."
+msgstr "Les cultures poussent 5 % plus vite par rang."
 
 msgid "Crops grow faster"
 msgstr "Cultures plus rapides"
 
 msgid "Crops growing"
 msgstr "Cultures en croissance"
+
+msgid "Crops sell for 2% more a rank."
+msgstr "Les récoltes se vendent 2 % plus cher par rang."
 
 msgid "Cucumbers"
 msgstr "Concombres"
@@ -1337,6 +1364,9 @@ msgstr "Clients"
 
 msgid "Customers and stalls"
 msgstr "Clients et étals"
+
+msgid "Customers are 5% likelier to leave a tip, a rank."
+msgstr "Les clients laissent un pourboire 5 % plus souvent par rang."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Les clients viennent plus souvent pour les décorations qu'ils aiment."
@@ -1359,11 +1389,11 @@ msgstr "Clients servis aujourd'hui"
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Les clients laissent parfois des kokorozuke, un pourboire : plus souvent les clients rares et les esprits de la nuit."
 
-msgid "Customers wait 15% longer in line."
-msgstr "Les clients attendent 15 % plus longtemps dans la file."
+msgid "Customers wait 10% longer."
+msgstr "Les clients attendent 10 % plus longtemps."
 
-msgid "Customers wait 25% longer still."
-msgstr "Les clients attendent encore 25 % plus longtemps."
+msgid "Customers wait 5% longer a rank."
+msgstr "Les clients attendent 5 % plus longtemps par rang."
 
 msgid "Customers wait in line"
 msgstr "Attente des clients"
@@ -1385,6 +1415,9 @@ msgstr "Daichi le charpentier a réparé la moitié des toits du bourg. Il véri
 
 msgid "Daikon"
 msgstr "Daïkon"
+
+msgid "Dairy"
+msgstr "Laiterie"
 
 msgid "Dango"
 msgstr "Dango"
@@ -1572,6 +1605,9 @@ msgstr "Chaque eau ouverte permet au bassin d'élever ses poissons : le lac, car
 msgid "Earned today"
 msgstr "Gagné aujourd'hui"
 
+msgid "Earthworm friend"
+msgstr "Ami des vers de terre"
+
 msgid "East hill"
 msgstr "Colline est"
 
@@ -1668,8 +1704,11 @@ msgstr "Toutes les pièces de la maison sont ouvertes."
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Toutes les places sont prises : attendez qu'une table se libère."
 
-msgid "Every stall serves 20% faster."
-msgstr "Chaque étal sert 20 % plus vite."
+msgid "Every stall serves 5% faster a rank."
+msgstr "Chaque étal sert 5 % plus vite par rang."
+
+msgid "Every stall serves 7% faster a rank."
+msgstr "Chaque étal sert 7 % plus vite par rang."
 
 msgid "Everyone has come"
 msgstr "Tout le monde est venu"
@@ -1704,14 +1743,20 @@ msgstr "Agrandir à %d animaux"
 msgid "Factories"
 msgstr "Ateliers"
 
-msgid "Factories and the craft table work 10% faster."
-msgstr "Ateliers et établi travaillent 10 % plus vite."
+msgid "Factories and the craft table work 5% faster a rank."
+msgstr "Les ateliers et l'établi travaillent 5 % plus vite par rang."
 
-msgid "Factories and the craft table work 15% faster still."
-msgstr "Ateliers et établi travaillent encore 15 % plus vite."
+msgid "Factories work 10% faster."
+msgstr "Les ateliers travaillent 10 % plus vite."
 
-msgid "Factories and the craft table work 25% faster still."
-msgstr "Ateliers et établi travaillent encore 25 % plus vite."
+msgid "Factories work 15% faster."
+msgstr "Les ateliers travaillent 15 % plus vite."
+
+msgid "Factories work 3% faster a rank."
+msgstr "Les ateliers travaillent 3 % plus vite par rang."
+
+msgid "Factories work 5% faster a rank."
+msgstr "Les ateliers travaillent 5 % plus vite par rang."
 
 msgid "Factories work faster"
 msgstr "Ateliers plus rapides"
@@ -1739,6 +1784,9 @@ msgstr "Aides de la ferme"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Le personnel de la ferme s'occupe des cultures, des animaux et du verger ; chacun est payé chaque jour."
+
+msgid "Farm stand"
+msgstr "Étal de ferme"
 
 msgid "Farm store"
 msgstr "Boutique de la ferme"
@@ -1829,6 +1877,9 @@ msgstr "Remplir l'étal"
 
 msgid "Fill the order"
 msgstr "Honorer la commande"
+
+msgid "Fine finish"
+msgstr "Finition soignée"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "De bons produits, de bonnes gens. Je reviendrai chaque semaine !"
@@ -1962,8 +2013,14 @@ msgstr "Sanctuaire du renard"
 msgid "Foxes"
 msgstr "Renards"
 
+msgid "Fresh eggs"
+msgstr "Œufs frais"
+
 msgid "Fresh from the sea: %d left"
 msgstr "Tout juste pêché : encore %d"
+
+msgid "Friend of the forest"
+msgstr "Ami de la forêt"
 
 msgid "Front view"
 msgstr "Vue de face"
@@ -1971,8 +2028,14 @@ msgstr "Vue de face"
 msgid "Front views"
 msgstr "Vues de face"
 
+msgid "Fruit basket"
+msgstr "Panier de fruits"
+
 msgid "Fruit per picking"
 msgstr "Fruits par cueillette"
+
+msgid "Fruit sells for 2% more a rank."
+msgstr "Les fruits se vendent 2 % plus cher par rang."
 
 msgid "Full"
 msgstr "Complet"
@@ -2085,6 +2148,9 @@ msgstr "Pêche aux poissons rouges"
 msgid "Good feed"
 msgstr "Bonne nourriture"
 
+msgid "Good haggler"
+msgstr "Bon marchandeur"
+
 msgid "Goods"
 msgstr "Produits"
 
@@ -2093,6 +2159,15 @@ msgstr "Les produits viennent de l'entrepôt : cultivez-les et fabriquez-les à 
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Des marchandises d'ailleurs, contre des kokorozuke."
+
+msgid "Goods sell for 2% more a rank."
+msgstr "Les marchandises se vendent 2 % plus cher par rang."
+
+msgid "Goods sell for 3% more a rank."
+msgstr "Les marchandises se vendent 3 % plus cher par rang."
+
+msgid "Goods sell for 8% more."
+msgstr "Les marchandises se vendent 8 % plus cher."
 
 msgid "Goro"
 msgstr "Goro"
@@ -2190,6 +2265,9 @@ msgstr "Poste de garde"
 msgid "Guest room"
 msgstr "Chambre d'amis"
 
+msgid "Guild seal"
+msgstr "Sceau de la guilde"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -2249,6 +2327,9 @@ msgstr "Livre des récoltes"
 
 msgid "Harvest per plot"
 msgstr "Récolte par parcelle"
+
+msgid "Harvest songs"
+msgstr "Chants de moisson"
 
 msgid "Harvested"
 msgstr "Récolté"
@@ -2321,6 +2402,12 @@ msgstr "Son père va un peu mieux. Il vous a envoyé un mot de remerciement, d'u
 
 msgid "Herbal request"
 msgstr "Demande d'herbes"
+
+msgid "Herbalist"
+msgstr "Herboriste"
+
+msgid "Herd spirit"
+msgstr "Esprit du troupeau"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Tenez, son carnet de recettes. Il vous revient maintenant."
@@ -2568,6 +2655,9 @@ msgstr "Izakaya"
 msgid "Jam kitchen"
 msgstr "Confiturerie"
 
+msgid "Jam maker"
+msgstr "Confiturier"
+
 msgid "Jewel beetle"
 msgstr "Bupreste"
 
@@ -2657,6 +2747,9 @@ msgstr "Kiku"
 
 msgid "Kimono rack"
 msgstr "Porte-kimono"
+
+msgid "Kind to wild things"
+msgstr "Doux avec la nature"
 
 msgid "Kind-hearted"
 msgstr "Bon cœur"
@@ -2766,6 +2859,12 @@ msgstr "Langue"
 msgid "Lantern boat stall"
 msgstr "Bateau-étal à lanternes"
 
+msgid "Lantern festival"
+msgstr "Fête des lanternes"
+
+msgid "Lantern light"
+msgstr "Lueur de lanterne"
+
 msgid "Lantern shop"
 msgstr "Boutique de lanternes"
 
@@ -2808,11 +2907,11 @@ msgstr "Tard dans la nuit, les coins préférés des chats"
 msgid "Later"
 msgstr "Plus tard"
 
-msgid "Learn"
-msgstr "Apprendre"
+msgid "Leads to: %s"
+msgstr "Mène à : %s"
 
-msgid "Learned"
-msgstr "Acquis"
+msgid "Learn a skill linked above it first."
+msgstr "Apprenez d'abord une compétence reliée au-dessus."
 
 msgid "Legendary"
 msgstr "Légendaire"
@@ -2873,6 +2972,9 @@ msgstr "Clochette"
 
 msgid "Live time"
 msgstr "Heure réelle"
+
+msgid "Living craft"
+msgstr "Artisanat vivant"
 
 msgid "Living room"
 msgstr "Salon"
@@ -2952,6 +3054,9 @@ msgstr "Rapport du jour de marché %d"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Foire au marché aujourd'hui ! Plus de clients ; vendez 30 produits pour le prix de la foire."
 
+msgid "Market gardener"
+msgstr "Maraîcher"
+
 msgid "Market shop"
 msgstr "Boutique du marché"
 
@@ -2966,6 +3071,9 @@ msgstr "Maître fermier"
 
 msgid "Master volume"
 msgstr "Volume général"
+
+msgid "Master's tools"
+msgstr "Outils du maître"
 
 msgid "Matcha"
 msgstr "Matcha"
@@ -3078,6 +3186,9 @@ msgstr "Plus d'outils"
 msgid "Morning"
 msgstr "Matin"
 
+msgid "Morning dew"
+msgstr "Rosée du matin"
+
 msgid "Mornings"
 msgstr "Le matin"
 
@@ -3104,6 +3215,9 @@ msgstr "Montagne"
 
 msgid "Mountain herbs"
 msgstr "Herbes de montagne"
+
+msgid "Mountain legs"
+msgstr "Jambes de montagnard"
 
 msgid "Mountain mist nights"
 msgstr "Les nuits de brume de montagne"
@@ -3327,6 +3441,9 @@ msgstr "Plus de graines : achetez-en à la boutique de la ferme."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Pas de graines : la boutique de Tama, à l'entrée de la ferme, en vend."
 
+msgid "No skill points left: one comes with each Town level."
+msgstr "Plus de points de compétence : un par niveau de ville."
+
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
 
@@ -3531,6 +3648,9 @@ msgstr "Vieil homme qui évente le charbon en fredonnant."
 msgid "Old man who talks to the persimmon trees."
 msgstr "Vieil homme qui parle aux plaqueminiers."
 
+msgid "Old roots"
+msgstr "Vieilles racines"
+
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Vieux faiseur de tofu, levé avant l'aube."
 
@@ -3612,6 +3732,9 @@ msgstr "L'œil du verger"
 msgid "Order board"
 msgstr "Tableau des commandes"
 
+msgid "Order book"
+msgstr "Carnet de commandes"
+
 msgid "Order changes"
 msgstr "Changements de commande"
 
@@ -3623,6 +3746,9 @@ msgstr "Commande de %s acceptée. Livrez-la avant la fin de l'anneau."
 
 msgid "Orders"
 msgstr "Commandes"
+
+msgid "Orders pay 4% more a rank."
+msgstr "Les commandes paient 4 % de plus par rang."
 
 msgid "Orders running out"
 msgstr "Commandes bientôt expirées"
@@ -3707,6 +3833,9 @@ msgstr "Kakis"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Pétales au vent : dango, douceurs à la fraise et matcha se vendent plus cher."
+
+msgid "Petting farm"
+msgstr "Ferme pédagogique"
 
 msgid "Pharmacy"
 msgstr "Pharmacie"
@@ -3963,6 +4092,9 @@ msgstr "Élever :"
 msgid "Rancher"
 msgstr "Éleveur"
 
+msgid "Rank %d / %d"
+msgstr "Rang %d / %d"
+
 msgid "Rare"
 msgstr "Rare"
 
@@ -4143,6 +4275,9 @@ msgstr "Corde"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Fait les courses : livre vos commandes dès que les produits sont prêts."
 
+msgid "Rush costs 5% less a rank."
+msgstr "Presser coûte 5 % de moins par rang."
+
 msgid "Rush hour"
 msgstr "Heure de pointe"
 
@@ -4160,6 +4295,9 @@ msgstr "Ryokan"
 
 msgid "Ryukyu brown sugar"
 msgstr "Sucre brun de Ryūkyū"
+
+msgid "Sacred grove"
+msgstr "Bosquet sacré"
 
 msgid "Sake shop"
 msgstr "Boutique de saké"
@@ -4350,6 +4488,9 @@ msgstr "Les moutons font pousser une laine à tondre après leur ration."
 msgid "Shelf %d/%d"
 msgstr "Étal %d/%d"
 
+msgid "Shepherd"
+msgstr "Berger"
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Chut... ne dites à personne que je suis là. J'aime juste votre marché."
 
@@ -4412,6 +4553,9 @@ msgstr "Étoffe de soie"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Soixante succès sur sept pages, chacun avec sa progression.\nChacun obtenu rapporte de l'expérience et des kokorozuke."
+
+msgid "Skill points to spend: Your town → Skills"
+msgstr "Points de compétence à dépenser : Votre ville → Compétences"
 
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Points de compétence : %d · un par niveau de la ville"
@@ -4536,11 +4680,20 @@ msgstr "Pourboire de rapidité"
 msgid "Speed ×%.2f"
 msgstr "Vitesse ×%.2f"
 
+msgid "Spend more points in this branch first."
+msgstr "Dépensez d'abord plus de points dans cette branche."
+
 msgid "Spending"
 msgstr "Dépenses"
 
 msgid "Spent today"
 msgstr "Dépensé aujourd'hui"
+
+msgid "Spirit market"
+msgstr "Marché des esprits"
+
+msgid "Spirit of the rice"
+msgstr "Esprit du riz"
 
 msgid "Spirits served at night today"
 msgstr "Esprits servis cette nuit"
@@ -4586,6 +4739,9 @@ msgstr "Statistiques"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Posée et patiente, plante le riz en rangs parfaits."
+
+msgid "Steady swing"
+msgstr "Geste assuré"
 
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "Fait infuser les hortensias en une teinture bleu profond."
@@ -4860,6 +5016,9 @@ msgstr "École terakoya"
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Ce terrain n'est pas encore à la ferme : agrandissez-la au panneau des terres."
 
+msgid "That skill is at its highest rank."
+msgstr "Cette compétence est à son rang maximal."
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Ce magasin a tous les vendeurs possibles : améliorez-le pour en avoir plus."
 
@@ -5121,6 +5280,9 @@ msgstr "Trois ensembles"
 msgid "Thriving"
 msgstr "florissant"
 
+msgid "Tidy workshop"
+msgstr "Atelier bien rangé"
+
 msgid "Till a plot with the hoe"
 msgstr "Labourez une parcelle à la houe"
 
@@ -5187,8 +5349,11 @@ msgstr "Outils"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Les outils s'achètent une fois et se gardent : l'outil de nettoyage enlève les arbres, le filet attrape les scarabées."
 
-msgid "Tools last a quarter longer."
-msgstr "Les outils durent un quart de plus."
+msgid "Tools last 5% longer a rank."
+msgstr "Les outils durent 5 % de plus par rang."
+
+msgid "Tools last 8% longer a rank."
+msgstr "Les outils durent 8 % de plus par rang."
 
 msgid "Tools last longer"
 msgstr "Outils plus durables"
@@ -5238,6 +5403,12 @@ msgstr "Maison de ville"
 msgid "Trade?"
 msgstr "Échanger ?"
 
+msgid "Trader's word"
+msgstr "Parole de marchand"
+
+msgid "Trail map"
+msgstr "Carte des sentiers"
+
 msgid "Travel"
 msgstr "Voyager"
 
@@ -5250,14 +5421,8 @@ msgstr "Arbre enlevé : %d銭 rendus"
 msgid "Trees"
 msgstr "Arbres"
 
-msgid "Trees and bushes fruit 10% faster."
-msgstr "Arbres et arbustes donnent 10 % plus vite."
-
-msgid "Trees and bushes fruit 15% faster still."
-msgstr "Arbres et arbustes donnent encore 15 % plus vite."
-
-msgid "Trees and bushes fruit 25% faster still."
-msgstr "Arbres et arbustes donnent encore 25 % plus vite."
+msgid "Trees and bushes fruit 5% faster a rank."
+msgstr "Arbres et buissons fructifient 5 % plus vite par rang."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Arbres et arbustes plus rapides"
@@ -5267,6 +5432,15 @@ msgstr "Arbres et plantes"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Les arbres ne se rangent pas. Enlevez-en un avec l'outil de nettoyage (boutique d'outils) pour récupérer la moitié du prix."
+
+msgid "Trees fruit 10% faster."
+msgstr "Les arbres fructifient 10 % plus vite."
+
+msgid "Trees fruit 15% faster."
+msgstr "Les arbres fructifient 15 % plus vite."
+
+msgid "Trees fruit 5% faster a rank."
+msgstr "Les arbres fructifient 5 % plus vite par rang."
 
 msgid "Tsukemono"
 msgstr "Tsukemono"
@@ -5769,6 +5943,9 @@ msgstr "part dans %s"
 msgid "make it at the feed mill."
 msgstr "fabriquez-en au moulin à fourrage."
 
+msgid "nothing"
+msgstr "rien"
+
 msgid "seeds"
 msgstr "(graines)"
 
@@ -5795,6 +5972,9 @@ msgstr "thé"
 
 msgid "teas"
 msgstr "thés"
+
+msgid "the end of the branch"
+msgstr "la fin de la branche"
 
 msgid "tofu"
 msgstr "tofu"

@@ -35,6 +35,7 @@ var atmosphere: int = 0
 var _coins: Label
 var _fox: Label
 var _level: Label
+var _skill_dot: Control
 var _xp: ProgressBar
 var _atmos: Label
 var _clock: Label
@@ -140,6 +141,11 @@ func _ready() -> void:
 	_level.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_level.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	star.add_child(_level)
+	_skill_dot = _dot("!")  # (polish-04 #40: skill points to spend)
+	_skill_dot.name = "SkillDot"
+	_skill_dot.tooltip_text = tr("Skill points to spend: Your town → Skills")
+	star.add_child(_skill_dot)
+	_skill_dot.visible = false
 	var lv_col := VBoxContainer.new()
 	lv_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	lv_col.add_theme_constant_override(&"separation", 1)
@@ -492,6 +498,8 @@ func _process(delta: float) -> void:
 		_coins.text = str(int(round(_shown_coins)))
 		_fox.text = str(int(round(_shown_fox)))
 		_level.text = str(game.level)
+		if _skill_dot != null:
+			_skill_dot.visible = game.skill_points() > 0
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level))
 		_atmos.text = str(atmosphere)
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)

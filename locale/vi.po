@@ -54,6 +54,9 @@ msgstr "%d gói · %d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
 
+msgid "%d points in this branch"
+msgstr "%d điểm ở nhánh này"
+
 msgid "%d sold"
 msgstr "Đã bán %d"
 
@@ -95,6 +98,9 @@ msgstr "%d銭 mỗi cái · %d lần dùng"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭 · %d mỗi ngày"
+
+msgid "%s  %d"
+msgstr "%s  %d"
 
 msgid "%s Farm"
 msgstr "Trang trại %s"
@@ -219,11 +225,17 @@ msgstr "(không đủ tiền)"
 msgid ", "
 msgstr ", "
 
-msgid "20% more from each thing gathered in the forest."
-msgstr "Nhận thêm 20% mỗi lần hái lượm trong rừng."
+msgid "10% more from each thing gathered a rank."
+msgstr "Mỗi bậc thu thêm 10% từ mỗi lần hái lượm."
 
-msgid "30% more from each thing gathered still."
-msgstr "Thêm 30% nữa mỗi lần hái lượm."
+msgid "2% more XP from everything a rank."
+msgstr "Mỗi bậc thêm 2% kinh nghiệm từ mọi việc."
+
+msgid "20% more from each thing gathered."
+msgstr "Thu thêm 20% từ mỗi lần hái lượm."
+
+msgid "30% more from each thing gathered."
+msgstr "Thu thêm 30% từ mỗi lần hái lượm."
 
 msgid "?"
 msgstr "?"
@@ -549,14 +561,14 @@ msgstr "Vật nuôi"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "Bắt động vật bằng lưới, mua ở cửa hàng của Tama."
 
-msgid "Animals are ready 10% sooner after eating."
-msgstr "Vật nuôi sẵn sàng sớm hơn 10% sau khi ăn."
+msgid "Animals are ready 10% sooner."
+msgstr "Vật nuôi sẵn sàng sớm hơn 10%."
 
-msgid "Animals are ready 15% sooner still."
-msgstr "Vật nuôi sẵn sàng sớm hơn 15% nữa."
+msgid "Animals are ready 15% sooner."
+msgstr "Vật nuôi sẵn sàng sớm hơn 15%."
 
-msgid "Animals are ready 25% sooner still."
-msgstr "Vật nuôi sẵn sàng sớm hơn 25% nữa."
+msgid "Animals are ready 5% sooner a rank."
+msgstr "Mỗi bậc vật nuôi sẵn sàng sớm hơn 5%."
 
 msgid "Animals ready sooner"
 msgstr "Vật nuôi sẵn sàng sớm hơn"
@@ -660,6 +672,9 @@ msgstr "Đất trống"
 msgid "Bare soil: till it with the hoe first."
 msgstr "Đất trống: hãy xới bằng cuốc trước."
 
+msgid "Barn cat"
+msgstr "Mèo nhà kho"
+
 msgid "Barrels"
 msgstr "Thùng gỗ"
 
@@ -674,6 +689,9 @@ msgstr "Mèo vẫy tay"
 
 msgid "Bedroom"
 msgstr "Phòng ngủ"
+
+msgid "Bee friend"
+msgstr "Bạn của ong"
 
 msgid "Bee hives"
 msgstr "Tổ ong"
@@ -749,6 +767,9 @@ msgstr "Được ban phước"
 
 msgid "Blossom breeze"
 msgstr "Gió hoa"
+
+msgid "Blossom viewing"
+msgstr "Ngắm hoa"
 
 msgid "Blueberries"
 msgstr "Việt quất"
@@ -878,6 +899,9 @@ msgstr "Đốt gỗ chậm rãi thành than."
 
 msgid "Bustling"
 msgstr "Nhộn nhịp"
+
+msgid "Busy street"
+msgstr "Phố đông vui"
 
 msgid "Busy: a long line"
 msgstr "Bận rộn: hàng dài"
@@ -1311,17 +1335,20 @@ msgstr "Đất trồng trọt"
 msgid "Crops grow 10% faster."
 msgstr "Cây trồng lớn nhanh hơn 10%."
 
-msgid "Crops grow 15% faster still."
-msgstr "Cây trồng lớn nhanh hơn 15% nữa."
+msgid "Crops grow 15% faster."
+msgstr "Cây trồng lớn nhanh hơn 15%."
 
-msgid "Crops grow 25% faster still."
-msgstr "Cây trồng lớn nhanh hơn 25% nữa."
+msgid "Crops grow 5% faster a rank."
+msgstr "Mỗi bậc cây trồng lớn nhanh hơn 5%."
 
 msgid "Crops grow faster"
 msgstr "Cây trồng lớn nhanh hơn"
 
 msgid "Crops growing"
 msgstr "Cây đang lớn"
+
+msgid "Crops sell for 2% more a rank."
+msgstr "Mỗi bậc nông sản bán đắt hơn 2%."
 
 msgid "Cucumbers"
 msgstr "Dưa chuột"
@@ -1337,6 +1364,9 @@ msgstr "Khách hàng"
 
 msgid "Customers and stalls"
 msgstr "Khách và sạp"
+
+msgid "Customers are 5% likelier to leave a tip, a rank."
+msgstr "Mỗi bậc khách cho tiền boa thường hơn 5%."
 
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
@@ -1359,11 +1389,11 @@ msgstr "Khách đã phục vụ hôm nay"
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "Khách đôi khi để lại kokorozuke, tiền boa: khách hiếm và yêu quái ban đêm thường hơn."
 
-msgid "Customers wait 15% longer in line."
-msgstr "Khách chờ trong hàng lâu hơn 15%."
+msgid "Customers wait 10% longer."
+msgstr "Khách chờ lâu hơn 10%."
 
-msgid "Customers wait 25% longer still."
-msgstr "Khách chờ lâu hơn 25% nữa."
+msgid "Customers wait 5% longer a rank."
+msgstr "Mỗi bậc khách chờ lâu hơn 5%."
 
 msgid "Customers wait in line"
 msgstr "Khách chờ trong hàng"
@@ -1385,6 +1415,9 @@ msgstr "Bác thợ mộc Daichi đã sửa nửa số mái nhà trong thị tr�
 
 msgid "Daikon"
 msgstr "Củ cải trắng"
+
+msgid "Dairy"
+msgstr "Lò sữa"
 
 msgid "Dango"
 msgstr "Dango"
@@ -1572,6 +1605,9 @@ msgstr "Mỗi vùng nước mở ra cho phép ao cá nuôi cá của nó: hồ c
 msgid "Earned today"
 msgstr "Hôm nay kiếm được"
 
+msgid "Earthworm friend"
+msgstr "Bạn của giun đất"
+
 msgid "East hill"
 msgstr "Đồi phía đông"
 
@@ -1668,8 +1704,11 @@ msgstr "Mọi phòng trong nhà đều đã mở."
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "Hết chỗ ngồi rồi: chờ có bàn trống nhé."
 
-msgid "Every stall serves 20% faster."
-msgstr "Mỗi sạp phục vụ nhanh hơn 20%."
+msgid "Every stall serves 5% faster a rank."
+msgstr "Mỗi bậc mọi sạp phục vụ nhanh hơn 5%."
+
+msgid "Every stall serves 7% faster a rank."
+msgstr "Mỗi bậc mọi sạp phục vụ nhanh hơn 7%."
 
 msgid "Everyone has come"
 msgstr "Mọi người đều đã đến"
@@ -1704,14 +1743,20 @@ msgstr "Mở rộng lên %d con"
 msgid "Factories"
 msgstr "Xưởng"
 
-msgid "Factories and the craft table work 10% faster."
-msgstr "Xưởng và bàn thủ công làm nhanh hơn 10%."
+msgid "Factories and the craft table work 5% faster a rank."
+msgstr "Mỗi bậc xưởng và bàn thủ công làm nhanh hơn 5%."
 
-msgid "Factories and the craft table work 15% faster still."
-msgstr "Xưởng và bàn thủ công làm nhanh hơn 15% nữa."
+msgid "Factories work 10% faster."
+msgstr "Xưởng làm nhanh hơn 10%."
 
-msgid "Factories and the craft table work 25% faster still."
-msgstr "Xưởng và bàn thủ công làm nhanh hơn 25% nữa."
+msgid "Factories work 15% faster."
+msgstr "Xưởng làm nhanh hơn 15%."
+
+msgid "Factories work 3% faster a rank."
+msgstr "Mỗi bậc xưởng làm nhanh hơn 3%."
+
+msgid "Factories work 5% faster a rank."
+msgstr "Mỗi bậc xưởng làm nhanh hơn 5%."
 
 msgid "Factories work faster"
 msgstr "Xưởng làm nhanh hơn"
@@ -1739,6 +1784,9 @@ msgstr "Người giúp trang trại"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."
+
+msgid "Farm stand"
+msgstr "Sạp nông trại"
 
 msgid "Farm store"
 msgstr "Cửa hàng trang trại"
@@ -1829,6 +1877,9 @@ msgstr "Bày đầy kệ"
 
 msgid "Fill the order"
 msgstr "Giao đơn"
+
+msgid "Fine finish"
+msgstr "Hoàn thiện tinh xảo"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "Hàng tốt, người tốt. Tuần nào tôi cũng sẽ quay lại!"
@@ -1962,8 +2013,14 @@ msgstr "Đền cáo"
 msgid "Foxes"
 msgstr "Cáo"
 
+msgid "Fresh eggs"
+msgstr "Trứng tươi"
+
 msgid "Fresh from the sea: %d left"
 msgstr "Tươi từ biển: còn %d"
+
+msgid "Friend of the forest"
+msgstr "Bạn của rừng"
 
 msgid "Front view"
 msgstr "Nhìn trực diện"
@@ -1971,8 +2028,14 @@ msgstr "Nhìn trực diện"
 msgid "Front views"
 msgstr "Mặt tiền quầy"
 
+msgid "Fruit basket"
+msgstr "Giỏ trái cây"
+
 msgid "Fruit per picking"
 msgstr "Quả mỗi lần hái"
+
+msgid "Fruit sells for 2% more a rank."
+msgstr "Mỗi bậc trái cây bán đắt hơn 2%."
 
 msgid "Full"
 msgstr "Đã đầy"
@@ -2085,6 +2148,9 @@ msgstr "Vớt cá vàng"
 msgid "Good feed"
 msgstr "Thức ăn tốt"
 
+msgid "Good haggler"
+msgstr "Giỏi mặc cả"
+
 msgid "Goods"
 msgstr "Hàng hóa"
 
@@ -2093,6 +2159,15 @@ msgstr "Hàng lấy từ kho: trồng và làm ra ở nông trại."
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "Hàng từ những vùng đất khác, đổi bằng kokorozuke."
+
+msgid "Goods sell for 2% more a rank."
+msgstr "Mỗi bậc hàng bán đắt hơn 2%."
+
+msgid "Goods sell for 3% more a rank."
+msgstr "Mỗi bậc hàng bán đắt hơn 3%."
+
+msgid "Goods sell for 8% more."
+msgstr "Hàng bán đắt hơn 8%."
 
 msgid "Goro"
 msgstr "Goro"
@@ -2190,6 +2265,9 @@ msgstr "Trạm canh"
 msgid "Guest room"
 msgstr "Phòng khách trọ"
 
+msgid "Guild seal"
+msgstr "Ấn phường hội"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -2249,6 +2327,9 @@ msgstr "Sổ thu hoạch"
 
 msgid "Harvest per plot"
 msgstr "Thu hoạch mỗi ô"
+
+msgid "Harvest songs"
+msgstr "Bài ca mùa gặt"
 
 msgid "Harvested"
 msgstr "Đã thu hoạch"
@@ -2321,6 +2402,12 @@ msgstr "Bố cô bé đã khá hơn một chút. Ông gửi bạn lời cảm ơ
 
 msgid "Herbal request"
 msgstr "Yêu cầu thảo dược"
+
+msgid "Herbalist"
+msgstr "Thầy thuốc nam"
+
+msgid "Herd spirit"
+msgstr "Linh hồn đàn gia súc"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "Đây, cuốn sổ công thức của bà. Giờ nó thuộc về cháu."
@@ -2568,6 +2655,9 @@ msgstr "Quán izakaya"
 msgid "Jam kitchen"
 msgstr "Bếp mứt"
 
+msgid "Jam maker"
+msgstr "Thợ làm mứt"
+
 msgid "Jewel beetle"
 msgstr "Bọ ngọc"
 
@@ -2657,6 +2747,9 @@ msgstr "Kiku"
 
 msgid "Kimono rack"
 msgstr "Giá treo kimono"
+
+msgid "Kind to wild things"
+msgstr "Hiền với muông thú"
 
 msgid "Kind-hearted"
 msgstr "Tốt bụng"
@@ -2766,6 +2859,12 @@ msgstr "Ngôn ngữ"
 msgid "Lantern boat stall"
 msgstr "Thuyền bán hàng đèn lồng"
 
+msgid "Lantern festival"
+msgstr "Lễ hội đèn lồng"
+
+msgid "Lantern light"
+msgstr "Ánh đèn lồng"
+
 msgid "Lantern shop"
 msgstr "Tiệm đèn lồng"
 
@@ -2808,11 +2907,11 @@ msgstr "Đêm khuya, chỗ mèo ưa thích"
 msgid "Later"
 msgstr "Để sau"
 
-msgid "Learn"
-msgstr "Học"
+msgid "Leads to: %s"
+msgstr "Dẫn tới: %s"
 
-msgid "Learned"
-msgstr "Đã học"
+msgid "Learn a skill linked above it first."
+msgstr "Hãy học kỹ năng nối ở trên trước."
 
 msgid "Legendary"
 msgstr "Truyền thuyết"
@@ -2873,6 +2972,9 @@ msgstr "Chuông nhỏ"
 
 msgid "Live time"
 msgstr "Giờ thật"
+
+msgid "Living craft"
+msgstr "Nghề thủ công sống động"
 
 msgid "Living room"
 msgstr "Phòng khách"
@@ -2952,6 +3054,9 @@ msgstr "Báo cáo phiên chợ thứ %d"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhận quà."
 
+msgid "Market gardener"
+msgstr "Người trồng rau"
+
 msgid "Market shop"
 msgstr "Cửa hàng chợ"
 
@@ -2966,6 +3071,9 @@ msgstr "Nông dân bậc thầy"
 
 msgid "Master volume"
 msgstr "Âm lượng chung"
+
+msgid "Master's tools"
+msgstr "Đồ nghề của thợ cả"
 
 msgid "Matcha"
 msgstr "Matcha"
@@ -3078,6 +3186,9 @@ msgstr "Thêm công cụ"
 msgid "Morning"
 msgstr "Buổi sáng"
 
+msgid "Morning dew"
+msgstr "Sương sớm"
+
 msgid "Mornings"
 msgstr "Buổi sáng"
 
@@ -3104,6 +3215,9 @@ msgstr "Núi"
 
 msgid "Mountain herbs"
 msgstr "Thảo mộc núi"
+
+msgid "Mountain legs"
+msgstr "Đôi chân leo núi"
 
 msgid "Mountain mist nights"
 msgstr "Những đêm sương núi"
@@ -3327,6 +3441,9 @@ msgstr "Hết hạt: mua thêm ở cửa hàng trang trại."
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "Không có hạt: cửa hàng của Tama ở cổng trang trại có bán."
 
+msgid "No skill points left: one comes with each Town level."
+msgstr "Hết điểm kỹ năng: mỗi cấp thị trấn được một điểm."
+
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Chưa có quầy hay cửa hàng: hãy xây ở khu chợ (Xây)."
 
@@ -3531,6 +3648,9 @@ msgstr "Ông lão quạt than và ngân nga."
 msgid "Old man who talks to the persimmon trees."
 msgstr "Ông lão nói chuyện với cây hồng."
 
+msgid "Old roots"
+msgstr "Rễ già"
+
 msgid "Old tofu maker, up before dawn every day."
 msgstr "Ông thợ đậu phụ già, dậy trước bình minh."
 
@@ -3612,6 +3732,9 @@ msgstr "Con mắt người giữ vườn"
 msgid "Order board"
 msgstr "Bảng đơn hàng"
 
+msgid "Order book"
+msgstr "Sổ đơn hàng"
+
 msgid "Order changes"
 msgstr "Đổi đơn hàng"
 
@@ -3623,6 +3746,9 @@ msgstr "Đã nhận đơn của %s. Giao trước khi vòng thời gian hết."
 
 msgid "Orders"
 msgstr "Đơn hàng"
+
+msgid "Orders pay 4% more a rank."
+msgstr "Mỗi bậc đơn hàng trả thêm 4%."
 
 msgid "Orders running out"
 msgstr "Đơn sắp hết hạn"
@@ -3707,6 +3833,9 @@ msgstr "Hồng"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "Cánh hoa bay: dango, bánh dâu và matcha bán được giá hơn."
+
+msgid "Petting farm"
+msgstr "Trang trại vuốt ve"
 
 msgid "Pharmacy"
 msgstr "Tiệm thuốc"
@@ -3963,6 +4092,9 @@ msgstr "Nuôi:"
 msgid "Rancher"
 msgstr "Chủ trại"
 
+msgid "Rank %d / %d"
+msgstr "Bậc %d / %d"
+
 msgid "Rare"
 msgstr "Hiếm"
 
@@ -4143,6 +4275,9 @@ msgstr "Dây thừng"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "Chạy việc vặt: giao đơn hàng của bạn khi hàng đã đủ."
 
+msgid "Rush costs 5% less a rank."
+msgstr "Mỗi bậc làm gấp rẻ hơn 5%."
+
 msgid "Rush hour"
 msgstr "Giờ cao điểm"
 
@@ -4160,6 +4295,9 @@ msgstr "Lữ quán ryokan"
 
 msgid "Ryukyu brown sugar"
 msgstr "Đường đen Ryukyu"
+
+msgid "Sacred grove"
+msgstr "Rừng thiêng"
 
 msgid "Sake shop"
 msgstr "Tiệm rượu sake"
@@ -4350,6 +4488,9 @@ msgstr "Cừu mọc len để xén sau khi ăn."
 msgid "Shelf %d/%d"
 msgstr "Kệ %d/%d"
 
+msgid "Shepherd"
+msgstr "Người chăn cừu"
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "Suỵt... đừng nói ai biết tôi ở đây. Tôi chỉ thích khu chợ của bạn thôi."
 
@@ -4412,6 +4553,9 @@ msgstr "Vải lụa"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "Sáu mươi thành tựu trên bảy trang, mỗi cái đều có tiến độ.\nMỗi thành tựu đạt được cho kinh nghiệm và kokorozuke."
+
+msgid "Skill points to spend: Your town → Skills"
+msgstr "Có điểm kỹ năng để dùng: Thị trấn của bạn → Kỹ năng"
 
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "Điểm kỹ năng: %d · mỗi cấp thị trấn được 1"
@@ -4536,11 +4680,20 @@ msgstr "Tiền boa giao nhanh"
 msgid "Speed ×%.2f"
 msgstr "Tốc độ ×%.2f"
 
+msgid "Spend more points in this branch first."
+msgstr "Hãy dùng thêm điểm ở nhánh này trước."
+
 msgid "Spending"
 msgstr "Chi"
 
 msgid "Spent today"
 msgstr "Chi tiêu hôm nay"
+
+msgid "Spirit market"
+msgstr "Chợ yêu quái"
+
+msgid "Spirit of the rice"
+msgstr "Thần lúa"
 
 msgid "Spirits served at night today"
 msgstr "Yêu quái đã phục vụ đêm nay"
@@ -4586,6 +4739,9 @@ msgstr "Chỉ số"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "Vững vàng và kiên nhẫn, cấy lúa thẳng hàng."
+
+msgid "Steady swing"
+msgstr "Nhát vung vững chắc"
 
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "Ngâm cẩm tú cầu thành thuốc nhuộm xanh đậm."
@@ -4860,6 +5016,9 @@ msgstr "Trường terakoya"
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "Đất đó chưa thuộc trang trại: hãy mở rộng ở bảng bán đất."
 
+msgid "That skill is at its highest rank."
+msgstr "Kỹ năng này đã ở bậc cao nhất."
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "Cửa hàng đó đủ người bán rồi: nâng cấp để thêm."
 
@@ -5121,6 +5280,9 @@ msgstr "Ba bộ"
 msgid "Thriving"
 msgstr "phát đạt"
 
+msgid "Tidy workshop"
+msgstr "Xưởng gọn gàng"
+
 msgid "Till a plot with the hoe"
 msgstr "Xới một ô đất bằng cuốc"
 
@@ -5187,8 +5349,11 @@ msgstr "Dụng cụ"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "Dụng cụ mua một lần dùng mãi: dụng cụ dọn dẹp dọn cây, vợt bắt bọ cánh cứng."
 
-msgid "Tools last a quarter longer."
-msgstr "Dụng cụ bền hơn một phần tư."
+msgid "Tools last 5% longer a rank."
+msgstr "Mỗi bậc dụng cụ bền hơn 5%."
+
+msgid "Tools last 8% longer a rank."
+msgstr "Mỗi bậc dụng cụ bền hơn 8%."
 
 msgid "Tools last longer"
 msgstr "Dụng cụ bền hơn"
@@ -5238,6 +5403,12 @@ msgstr "Nhà machiya"
 msgid "Trade?"
 msgstr "Trao đổi chứ?"
 
+msgid "Trader's word"
+msgstr "Lời hứa thương nhân"
+
+msgid "Trail map"
+msgstr "Bản đồ đường mòn"
+
 msgid "Travel"
 msgstr "Đi"
 
@@ -5250,14 +5421,8 @@ msgstr "Đã dọn cây: nhận lại %d銭"
 msgid "Trees"
 msgstr "Cây"
 
-msgid "Trees and bushes fruit 10% faster."
-msgstr "Cây và bụi ra quả nhanh hơn 10%."
-
-msgid "Trees and bushes fruit 15% faster still."
-msgstr "Cây và bụi ra quả nhanh hơn 15% nữa."
-
-msgid "Trees and bushes fruit 25% faster still."
-msgstr "Cây và bụi ra quả nhanh hơn 25% nữa."
+msgid "Trees and bushes fruit 5% faster a rank."
+msgstr "Mỗi bậc cây và bụi ra quả nhanh hơn 5%."
 
 msgid "Trees and bushes fruit faster"
 msgstr "Cây và bụi ra quả nhanh hơn"
@@ -5267,6 +5432,15 @@ msgstr "Cây cối"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "Không cất cây được. Dọn bằng dụng cụ dọn dẹp (tiệm dụng cụ) để nhận lại nửa giá."
+
+msgid "Trees fruit 10% faster."
+msgstr "Cây ra quả nhanh hơn 10%."
+
+msgid "Trees fruit 15% faster."
+msgstr "Cây ra quả nhanh hơn 15%."
+
+msgid "Trees fruit 5% faster a rank."
+msgstr "Mỗi bậc cây ra quả nhanh hơn 5%."
 
 msgid "Tsukemono"
 msgstr "Dưa muối"
@@ -5769,6 +5943,9 @@ msgstr "rời cảng sau %s"
 msgid "make it at the feed mill."
 msgstr "hãy làm ở cối xay thức ăn."
 
+msgid "nothing"
+msgstr "không có"
+
 msgid "seeds"
 msgstr "(hạt giống)"
 
@@ -5795,6 +5972,9 @@ msgstr "trà"
 
 msgid "teas"
 msgstr "trà"
+
+msgid "the end of the branch"
+msgstr "cuối nhánh"
 
 msgid "tofu"
 msgstr "đậu phụ"

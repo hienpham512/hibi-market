@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"orchard_c"
+branch = &"orchard"
+tier = 3
+display_name = "Bee friend"
+description = "2% more XP from everything a rank."
+icon = "sapling"
+requires = &"orchard_2"
+requires_any = Array[StringName]([&"orchard_2", &"orchard_b"])
+branch_points = 5
+max_rank = 2
+grid = Vector2i(1, 2)
+order = 13
+effect = &"xp_bonus"
+amount = 0.02

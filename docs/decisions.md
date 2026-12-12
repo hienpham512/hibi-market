@@ -5051,3 +5051,23 @@ Test: `tools/smoke/build_probe.gd` (Buy one more, the ✕, Save, a planted tree 
   keep running); fields and pens keep theirs (in their bubble).
 - One Rush button everywhere (`UiStyle.rush_button`): a fixed 96 × 32 button, a filled golden lightning (new art
   `rush.png`), the price and the coin (or kokorozuke) picture. No size change on hover (#6).
+
+## D369 — Polish-04 #40: a skill tree like Diablo 4's (12 Dec 2026)
+
+Updates polish-03 #24 (D350).
+- **Data** (`tools/data/skills_data.py` → `data/skills`, `SkillData`): six branches of nine nodes (54, 3× the 18). Each
+  node has a place in its branch (three columns, five rows: 1, 2, 3, 2, 1), ranks (1–3; a point a rank; the effect
+  adds its amount a rank), the nodes it hangs from (`requires_any`: any one learned opens it) and the points already
+  spent in its branch it needs (0, 2, 5, 9, 13). The first three ids of each branch are polish-03's: saves keep them.
+- **Rules** (MarketRules, rule 6): `learn_skill` adds a rank when `skill_block` allows (a point left, not maxed, a
+  node above learned, enough points in the branch); `skill_bonus` sums every rank. New effects applied by the rules:
+  `sell_bonus` (sell_price), `order_bonus` (orders and deliveries), `rush_discount` (rush_price, at most half),
+  `tip_bonus` (the kokorozuke roll), `xp_bonus` (add_xp); the old ones stay (growth, fruit, animals, crafting,
+  patience, serving, gathering, tools).
+- **View** (`SkillTreeView`): the branch tabs (with points spent) over the chosen branch's tree: round nodes (gold
+  when learned, a warm pulsing ring when a point can go in, dim when closed), their rank and name under them, lines
+  to the nodes they open (gold once lit). Hover: a tooltip with the name, the effect, the rank, what it needs and
+  what it leads to. A click learns a rank.
+- A red "!" on the Town level card while skill points wait.
+Tests: `test_skills.gd` (54 nodes, each linked and in its own place; ranks, links, branch points, max rank; the new
+effects).

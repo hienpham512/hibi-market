@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"animals_c"
+branch = &"animals"
+tier = 3
+display_name = "Barn cat"
+description = "Rush costs 5% less a rank."
+icon = "egg"
+requires = &"animals_2"
+requires_any = Array[StringName]([&"animals_2", &"animals_b"])
+branch_points = 5
+max_rank = 3
+grid = Vector2i(1, 2)
+order = 22
+effect = &"rush_discount"
+amount = 0.05

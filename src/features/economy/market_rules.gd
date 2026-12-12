@@ -482,7 +482,8 @@ const KOKOROZUKE_NIGHT: float = 1.5
 func _roll_kokorozuke(tier: int, night: bool, salt: String) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(salt + str(game.now()) + str(game.sold_today) + str(game.coins))
-	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0)
+	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0) \
+		* (1.0 + skill_bonus(game, "tip_bonus"))  # (polish-04 #40)
 	if rng.randf() >= chance:
 		return 0
 	var n: int = 1 + rng.randi_range(0, 1 + tier / 2)
@@ -616,9 +617,10 @@ func _fill_order(r: BackendRequest) -> BackendResult:
 	for item: Variant in order.items:
 		game.add_item(StringName(item), -int(order.items[item]))
 	game.orders.erase(order)
-	game.coins += int(order.coins)
+	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
+	game.coins += paid
 	game.fox += int(order.fox)
-	game.earn("crates", int(order.coins), int(order.fox))
+	game.earn("crates", paid, int(order.fox))
 	game.add_xp(int(order.xp))
 	game.next_order_at = game.now() + 45
 	game.record(&"order")
@@ -664,7 +666,8 @@ static func special(state: GameState, item_id: String) -> int:
 
 ## What a good sells for now: its fixed price times its special.
 static func sell_price(state: GameState, item: ItemData) -> int:
-	return maxi(1, item.price * special(state, String(item.id)))
+	var base: int = item.price * special(state, String(item.id))
+	return maxi(1, int(round(base * (1.0 + skill_bonus(state, "sell_bonus")))))  # (polish-04 #40: the sell skills)
 
 
 ## While the game was closed: each stocked store sold one good every AWAY_SALE_SECONDS (at most AWAY_MAX_SECONDS
@@ -1719,7 +1722,8 @@ static func rush_price(state: GameState, kind: String, key: String) -> Vector2i:
 	var left: int = rush_left(state, kind, key)
 	if left <= 0:
 		return Vector2i.ZERO
-	return Vector2i(maxi(1, int(ceil(float(left) / 60.0 * RUSH_COINS_PER_MINUTE))), maxi(1, int(ceil(float(left) / float(RUSH_SECONDS_PER_KOKOROZUKE)))))
+	var off: float = 1.0 - minf(0.5, skill_bonus(state, "rush_discount"))  # (polish-04 #40: the rush skills, at most half)
+	return Vector2i(maxi(1, int(ceil(float(left) / 60.0 * RUSH_COINS_PER_MINUTE * off))), maxi(1, int(ceil(float(left) / float(RUSH_SECONDS_PER_KOKOROZUKE) * off))))
 
 
 func _rush(r: BackendRequest) -> BackendResult:
@@ -1799,7 +1803,7 @@ static func skill_tree() -> Array[SkillData]:
 			var d := load(SKILLS_DIR.path_join(f.trim_suffix(".remap"))) as SkillData if f.contains(".tres") else null
 			if d != null:
 				_skills.append(d)
-		_skills.sort_custom(func(a: SkillData, b: SkillData) -> bool: return String(a.id) < String(b.id))
+		_skills.sort_custom(func(a: SkillData, b: SkillData) -> bool: return a.order < b.order)
 	return _skills
 
 
@@ -1822,15 +1826,43 @@ static func skill_bonus(state: GameState, effect: String) -> float:
 	return total
 
 
-##   learn_skill {id}: a point spent on a skill whose tier before it is learned.
+## Polish-04 #40: a skill's rank (how many points are in it).
+static func skill_rank(state: GameState, id: String) -> int:
+	return state.skills.count(id) if state != null else 0
+
+
+## Points already spent in a branch.
+static func branch_spent(state: GameState, branch: String) -> int:
+	var n: int = 0
+	for id: Variant in state.skills:
+		if String(id).begins_with(branch + "_"):
+			n += 1
+	return n
+
+
+## Why a skill can't take a point now (&"" when it can): maxed, no point, a node before it, points in its branch.
+static func skill_block(state: GameState, s: SkillData) -> StringName:
+	if s == null:
+		return &"bad_request"
+	if skill_rank(state, String(s.id)) >= s.max_rank:
+		return &"maxed"
+	if state.skill_points() <= 0:
+		return &"no_skill_points"
+	if not s.requires_any.is_empty() and not s.requires_any.any(func(q: StringName) -> bool: return state.skills.has(String(q))):
+		return &"needs_skill"
+	if branch_spent(state, String(s.branch)) < s.branch_points:
+		return &"needs_points"
+	return &""
+
+
+##   learn_skill {id}: a point spent on a skill (one more rank): a node before it learned, enough points in its branch.
 func _learn_skill(r: BackendRequest) -> BackendResult:
 	var s: SkillData = skill(String(r.payload.get("id", "")))
-	if s == null or game.skills.has(String(s.id)):
+	if s == null:
 		return _no(&"bad_request")
-	if game.skill_points() <= 0:
-		return _no(&"no_skill_points")
-	if not String(s.requires).is_empty() and not game.skills.has(String(s.requires)):
-		return _no(&"needs_skill")
+	var why: StringName = skill_block(game, s)
+	if why != &"":
+		return _no(why)
 	game.skills.append(String(s.id))
 	game.record(&"skill")
 	game.notify()
@@ -2151,9 +2183,10 @@ func _deliver_order(r: BackendRequest) -> BackendResult:
 	var who := String(order.who)
 	var hearts: int = mini(10, int(game.hearts.get(who, 0)) + 1)
 	game.hearts[who] = hearts
-	game.coins += int(order.coins) + tip
+	var paid: int = int(round(int(order.coins) * (1.0 + skill_bonus(game, "order_bonus"))))  # (polish-04 #40)
+	game.coins += paid + tip
 	game.fox += int(order.fox)
-	game.earn("orders", int(order.coins), int(order.fox))
+	game.earn("orders", paid, int(order.fox))
 	if tip > 0:
 		game.earn("tips", tip)
 	game.tally("delivered")

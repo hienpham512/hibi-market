@@ -54,6 +54,9 @@ msgstr "%d袋・%d銭"
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
 
+msgid "%d points in this branch"
+msgstr "この系統に%dポイント"
+
 msgid "%d sold"
 msgstr "%d個売れた"
 
@@ -95,6 +98,9 @@ msgstr "1つ%d銭 · %d回使える"
 
 msgid "%d銭 · %d a day"
 msgstr "%d銭・1日%d"
+
+msgid "%s  %d"
+msgstr "%s  %d"
 
 msgid "%s Farm"
 msgstr "%sの畑"
@@ -219,11 +225,17 @@ msgstr "（お金が足りません）"
 msgid ", "
 msgstr "、"
 
-msgid "20% more from each thing gathered in the forest."
-msgstr "森で採るたびに20%多く手に入ります。"
+msgid "10% more from each thing gathered a rank."
+msgstr "ランクごとに採集物が10%増えます。"
 
-msgid "30% more from each thing gathered still."
-msgstr "採集でさらに30%多く手に入ります。"
+msgid "2% more XP from everything a rank."
+msgstr "ランクごとに経験値が2%増えます。"
+
+msgid "20% more from each thing gathered."
+msgstr "採集物が20%増えます。"
+
+msgid "30% more from each thing gathered."
+msgstr "採集物が30%増えます。"
 
 msgid "?"
 msgstr "？"
@@ -549,14 +561,14 @@ msgstr "動物"
 msgid "Animals are caught with the net, from Tama's store."
 msgstr "動物は網で捕まえます。網はタマの店で。"
 
-msgid "Animals are ready 10% sooner after eating."
-msgstr "動物が食べた後10%早く準備できます。"
+msgid "Animals are ready 10% sooner."
+msgstr "動物が10%早く準備できます。"
 
-msgid "Animals are ready 15% sooner still."
-msgstr "動物がさらに15%早く準備できます。"
+msgid "Animals are ready 15% sooner."
+msgstr "動物が15%早く準備できます。"
 
-msgid "Animals are ready 25% sooner still."
-msgstr "動物がさらに25%早く準備できます。"
+msgid "Animals are ready 5% sooner a rank."
+msgstr "ランクごとに動物が5%早く準備できます。"
 
 msgid "Animals ready sooner"
 msgstr "動物の準備が早くなる"
@@ -660,6 +672,9 @@ msgstr "むき出しの土"
 msgid "Bare soil: till it with the hoe first."
 msgstr "むき出しの土：まずくわで耕しましょう。"
 
+msgid "Barn cat"
+msgstr "納屋の猫"
+
 msgid "Barrels"
 msgstr "樽"
 
@@ -674,6 +689,9 @@ msgstr "招き猫"
 
 msgid "Bedroom"
 msgstr "寝室"
+
+msgid "Bee friend"
+msgstr "ミツバチの友"
 
 msgid "Bee hives"
 msgstr "ミツバチの巣箱"
@@ -749,6 +767,9 @@ msgstr "祝福中"
 
 msgid "Blossom breeze"
 msgstr "花吹雪"
+
+msgid "Blossom viewing"
+msgstr "花見"
 
 msgid "Blueberries"
 msgstr "ブルーベリー"
@@ -878,6 +899,9 @@ msgstr "木をゆっくり焼いて炭にします。"
 
 msgid "Bustling"
 msgstr "にぎわう"
+
+msgid "Busy street"
+msgstr "にぎわう通り"
 
 msgid "Busy: a long line"
 msgstr "大忙し：長い行列"
@@ -1311,17 +1335,20 @@ msgstr "畑"
 msgid "Crops grow 10% faster."
 msgstr "作物が10%早く育ちます。"
 
-msgid "Crops grow 15% faster still."
-msgstr "作物がさらに15%早く育ちます。"
+msgid "Crops grow 15% faster."
+msgstr "作物が15%早く育ちます。"
 
-msgid "Crops grow 25% faster still."
-msgstr "作物がさらに25%早く育ちます。"
+msgid "Crops grow 5% faster a rank."
+msgstr "ランクごとに作物が5%早く育ちます。"
 
 msgid "Crops grow faster"
 msgstr "作物の成長が早い"
 
 msgid "Crops growing"
 msgstr "育っている作物"
+
+msgid "Crops sell for 2% more a rank."
+msgstr "ランクごとに作物が2%高く売れます。"
 
 msgid "Cucumbers"
 msgstr "きゅうり"
@@ -1337,6 +1364,9 @@ msgstr "お客さん"
 
 msgid "Customers and stalls"
 msgstr "お客と屋台"
+
+msgid "Customers are 5% likelier to leave a tip, a rank."
+msgstr "ランクごとに心付けが5%増えます。"
 
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
@@ -1359,11 +1389,11 @@ msgstr "今日応対したお客さん"
 msgid "Customers sometimes leave kokorozuke, a tip: rarer guests and night spirits more often."
 msgstr "お客さんはときどき心付け（お礼）を置いていきます。珍しいお客さんや夜の妖怪ほど多めです。"
 
-msgid "Customers wait 15% longer in line."
-msgstr "お客が列で15%長く待ちます。"
+msgid "Customers wait 10% longer."
+msgstr "お客さんが10%長く待ちます。"
 
-msgid "Customers wait 25% longer still."
-msgstr "お客がさらに25%長く待ちます。"
+msgid "Customers wait 5% longer a rank."
+msgstr "ランクごとにお客さんが5%長く待ちます。"
 
 msgid "Customers wait in line"
 msgstr "お客が列で待つ時間"
@@ -1385,6 +1415,9 @@ msgstr "大工の大地は町の屋根の半分を直してきました。あな
 
 msgid "Daikon"
 msgstr "大根"
+
+msgid "Dairy"
+msgstr "乳製品づくり"
 
 msgid "Dango"
 msgstr "団子"
@@ -1572,6 +1605,9 @@ msgstr "水辺を開くと、生け簀でその魚を育てられます。湖は
 msgid "Earned today"
 msgstr "今日の稼ぎ"
 
+msgid "Earthworm friend"
+msgstr "ミミズの友"
+
 msgid "East hill"
 msgstr "東の丘"
 
@@ -1668,8 +1704,11 @@ msgstr "家の部屋はすべて開いています。"
 msgid "Every seat is taken: wait for a table to free up."
 msgstr "席がいっぱいです。空くまで待ちましょう。"
 
-msgid "Every stall serves 20% faster."
-msgstr "どの屋台も20%早く売ります。"
+msgid "Every stall serves 5% faster a rank."
+msgstr "ランクごとにどの屋台も5%早く売ります。"
+
+msgid "Every stall serves 7% faster a rank."
+msgstr "ランクごとにどの屋台も7%早く売ります。"
 
 msgid "Everyone has come"
 msgstr "みんなが来た"
@@ -1704,14 +1743,20 @@ msgstr "%d匹まで広げる"
 msgid "Factories"
 msgstr "工房"
 
-msgid "Factories and the craft table work 10% faster."
-msgstr "工房と作業台が10%早く働きます。"
+msgid "Factories and the craft table work 5% faster a rank."
+msgstr "ランクごとに工房と作業台が5%早く働きます。"
 
-msgid "Factories and the craft table work 15% faster still."
-msgstr "工房と作業台がさらに15%早く働きます。"
+msgid "Factories work 10% faster."
+msgstr "工房が10%早く働きます。"
 
-msgid "Factories and the craft table work 25% faster still."
-msgstr "工房と作業台がさらに25%早く働きます。"
+msgid "Factories work 15% faster."
+msgstr "工房が15%早く働きます。"
+
+msgid "Factories work 3% faster a rank."
+msgstr "ランクごとに工房が3%早く働きます。"
+
+msgid "Factories work 5% faster a rank."
+msgstr "ランクごとに工房が5%早く働きます。"
 
 msgid "Factories work faster"
 msgstr "工房が早く働く"
@@ -1739,6 +1784,9 @@ msgstr "農園の手伝い"
 
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"
+
+msgid "Farm stand"
+msgstr "農家の直売所"
 
 msgid "Farm store"
 msgstr "農園の店"
@@ -1829,6 +1877,9 @@ msgstr "棚をいっぱいに"
 
 msgid "Fill the order"
 msgstr "注文に応える"
+
+msgid "Fine finish"
+msgstr "丁寧な仕上げ"
 
 msgid "Fine goods, fine people. I'll be back every week!"
 msgstr "いい品物に、いい人たち。毎週来るよ！"
@@ -1962,8 +2013,14 @@ msgstr "狐の社"
 msgid "Foxes"
 msgstr "狐"
 
+msgid "Fresh eggs"
+msgstr "産みたて卵"
+
 msgid "Fresh from the sea: %d left"
 msgstr "海からとれたて：残り%d"
+
+msgid "Friend of the forest"
+msgstr "森の友"
 
 msgid "Front view"
 msgstr "正面から"
@@ -1971,8 +2028,14 @@ msgstr "正面から"
 msgid "Front views"
 msgstr "お店の正面"
 
+msgid "Fruit basket"
+msgstr "果物かご"
+
 msgid "Fruit per picking"
 msgstr "1回の収穫量"
+
+msgid "Fruit sells for 2% more a rank."
+msgstr "ランクごとに果物が2%高く売れます。"
 
 msgid "Full"
 msgstr "満員"
@@ -2085,6 +2148,9 @@ msgstr "金魚すくい"
 msgid "Good feed"
 msgstr "良い飼料"
 
+msgid "Good haggler"
+msgstr "値切り上手"
+
 msgid "Goods"
 msgstr "品物"
 
@@ -2093,6 +2159,15 @@ msgstr "品物は蔵から出します：畑で育てたり作ったりしまし
 
 msgid "Goods from other lands, for kokorozuke."
 msgstr "異国の品々を心付けで。"
+
+msgid "Goods sell for 2% more a rank."
+msgstr "ランクごとに品物が2%高く売れます。"
+
+msgid "Goods sell for 3% more a rank."
+msgstr "ランクごとに品物が3%高く売れます。"
+
+msgid "Goods sell for 8% more."
+msgstr "品物が8%高く売れます。"
 
 msgid "Goro"
 msgstr "吾郎"
@@ -2190,6 +2265,9 @@ msgstr "番所"
 msgid "Guest room"
 msgstr "客間"
 
+msgid "Guild seal"
+msgstr "組合の印"
+
 msgid "Gyoza"
 msgstr "餃子"
 
@@ -2249,6 +2327,9 @@ msgstr "収穫図鑑"
 
 msgid "Harvest per plot"
 msgstr "1区画の収穫"
+
+msgid "Harvest songs"
+msgstr "田植え歌"
 
 msgid "Harvested"
 msgstr "収穫した"
@@ -2321,6 +2402,12 @@ msgstr "お父さんは少し良くなりました。とても震える字で、
 
 msgid "Herbal request"
 msgstr "薬草の依頼"
+
+msgid "Herbalist"
+msgstr "薬草師"
+
+msgid "Herd spirit"
+msgstr "群れの精"
 
 msgid "Here, her recipe book. It belongs with you now."
 msgstr "はい、あの人のレシピ帳。もうあなたのものよ。"
@@ -2568,6 +2655,9 @@ msgstr "居酒屋"
 msgid "Jam kitchen"
 msgstr "ジャム工房"
 
+msgid "Jam maker"
+msgstr "ジャム職人"
+
 msgid "Jewel beetle"
 msgstr "玉虫"
 
@@ -2657,6 +2747,9 @@ msgstr "菊"
 
 msgid "Kimono rack"
 msgstr "衣桁"
+
+msgid "Kind to wild things"
+msgstr "野の生き物にやさしく"
 
 msgid "Kind-hearted"
 msgstr "心やさしい"
@@ -2766,6 +2859,12 @@ msgstr "言語"
 msgid "Lantern boat stall"
 msgstr "提灯舟の屋台"
 
+msgid "Lantern festival"
+msgstr "灯籠祭り"
+
+msgid "Lantern light"
+msgstr "提灯のあかり"
+
 msgid "Lantern shop"
 msgstr "提灯屋"
 
@@ -2808,11 +2907,11 @@ msgstr "夜更け、猫のお気に入りの場所"
 msgid "Later"
 msgstr "また今度"
 
-msgid "Learn"
-msgstr "覚える"
+msgid "Leads to: %s"
+msgstr "次へつながる：%s"
 
-msgid "Learned"
-msgstr "習得済み"
+msgid "Learn a skill linked above it first."
+msgstr "まず、つながった上のスキルを覚えましょう。"
 
 msgid "Legendary"
 msgstr "伝説"
@@ -2873,6 +2972,9 @@ msgstr "小さな鈴"
 
 msgid "Live time"
 msgstr "実時間"
+
+msgid "Living craft"
+msgstr "生きた手仕事"
 
 msgid "Living room"
 msgstr "居間"
@@ -2952,6 +3054,9 @@ msgstr "市の%d日目の報告"
 msgid "Market fair today! More customers come; sell 30 goods for the fair's prize."
 msgstr "今日は市の日！お客さんが増えます。30個売るとご褒美。"
 
+msgid "Market gardener"
+msgstr "青物農家"
+
 msgid "Market shop"
 msgstr "市場の店"
 
@@ -2966,6 +3071,9 @@ msgstr "名農家"
 
 msgid "Master volume"
 msgstr "全体の音量"
+
+msgid "Master's tools"
+msgstr "親方の道具"
 
 msgid "Matcha"
 msgstr "抹茶"
@@ -3078,6 +3186,9 @@ msgstr "その他の道具"
 msgid "Morning"
 msgstr "朝"
 
+msgid "Morning dew"
+msgstr "朝露"
+
 msgid "Mornings"
 msgstr "朝"
 
@@ -3104,6 +3215,9 @@ msgstr "山"
 
 msgid "Mountain herbs"
 msgstr "山の草"
+
+msgid "Mountain legs"
+msgstr "山歩きの足"
 
 msgid "Mountain mist nights"
 msgstr "山霧の夜"
@@ -3327,6 +3441,9 @@ msgstr "種がもうありません。農園の店で買いましょう。"
 msgid "No seeds: Tama's farm store at the farm gate sells them."
 msgstr "種がありません。農園の入口のたまの店で売っています。"
 
+msgid "No skill points left: one comes with each Town level."
+msgstr "スキルポイントがありません。町レベルが上がるたびに1つもらえます。"
+
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
 
@@ -3531,6 +3648,9 @@ msgstr "炭をあおぎながら鼻歌のおじいさん。"
 msgid "Old man who talks to the persimmon trees."
 msgstr "柿の木に話しかけるおじいさん。"
 
+msgid "Old roots"
+msgstr "古い根"
+
 msgid "Old tofu maker, up before dawn every day."
 msgstr "毎日夜明け前に起きる豆腐職人。"
 
@@ -3612,6 +3732,9 @@ msgstr "果樹番の目"
 msgid "Order board"
 msgstr "注文板"
 
+msgid "Order book"
+msgstr "注文帳"
+
 msgid "Order changes"
 msgstr "注文の交換"
 
@@ -3623,6 +3746,9 @@ msgstr "%sの注文を受けました。輪がなくなる前に届けましょ�
 
 msgid "Orders"
 msgstr "注文"
+
+msgid "Orders pay 4% more a rank."
+msgstr "ランクごとに注文の報酬が4%増えます。"
 
 msgid "Orders running out"
 msgstr "期限が近い注文"
@@ -3707,6 +3833,9 @@ msgstr "柿"
 
 msgid "Petals in the air: dango, strawberry sweets and matcha sell for more."
 msgstr "花びらが舞う：団子、いちご菓子、抹茶が高く売れます。"
+
+msgid "Petting farm"
+msgstr "ふれあい牧場"
 
 msgid "Pharmacy"
 msgstr "薬屋"
@@ -3963,6 +4092,9 @@ msgstr "育てる魚："
 msgid "Rancher"
 msgstr "牧場主"
 
+msgid "Rank %d / %d"
+msgstr "ランク %d / %d"
+
 msgid "Rare"
 msgstr "珍"
 
@@ -4143,6 +4275,9 @@ msgstr "縄"
 msgid "Runs errands: delivers your orders once their goods are ready."
 msgstr "おつかい係：品物がそろった注文を届けてくれます。"
 
+msgid "Rush costs 5% less a rank."
+msgstr "ランクごとに急ぎの代金が5%安くなります。"
+
 msgid "Rush hour"
 msgstr "混雑時"
 
@@ -4160,6 +4295,9 @@ msgstr "旅館"
 
 msgid "Ryukyu brown sugar"
 msgstr "琉球の黒糖"
+
+msgid "Sacred grove"
+msgstr "鎮守の森"
 
 msgid "Sake shop"
 msgstr "酒屋"
@@ -4350,6 +4488,9 @@ msgstr "ヒツジは餌を食べると刈れる毛が育ちます。"
 msgid "Shelf %d/%d"
 msgstr "棚 %d/%d"
 
+msgid "Shepherd"
+msgstr "羊飼い"
+
 msgid "Shh... don't tell anyone I'm here. I just like your market."
 msgstr "しーっ…僕がここにいるって誰にも言わないで。ただこの市が好きなんだ。"
 
@@ -4412,6 +4553,9 @@ msgstr "絹織物"
 
 msgid "Sixty achievements on seven pages, each with its progress.\nEvery one earned gives experience and kokorozuke."
 msgstr "7ページに60の実績があり、それぞれ進み具合がわかります。\n達成するたびに経験値と心付けがもらえます。"
+
+msgid "Skill points to spend: Your town → Skills"
+msgstr "使えるスキルポイントがあります：あなたの町 → スキル"
 
 msgid "Skill points: %d  ·  one each Town level"
 msgstr "スキルポイント：%d · 町のレベルごとに1つ"
@@ -4536,11 +4680,20 @@ msgstr "早さのチップ"
 msgid "Speed ×%.2f"
 msgstr "速さ ×%.2f"
 
+msgid "Spend more points in this branch first."
+msgstr "まずこの系統にもっとポイントを使いましょう。"
+
 msgid "Spending"
 msgstr "支出"
 
 msgid "Spent today"
 msgstr "今日の支出"
+
+msgid "Spirit market"
+msgstr "妖怪市"
+
+msgid "Spirit of the rice"
+msgstr "稲の精"
 
 msgid "Spirits served at night today"
 msgstr "今夜応対した妖怪"
@@ -4586,6 +4739,9 @@ msgstr "統計"
 
 msgid "Steady and patient, plants rice in perfect rows."
 msgstr "着実で辛抱強く、きれいな列で田植えをします。"
+
+msgid "Steady swing"
+msgstr "安定した振り"
 
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "アジサイを浸して深い青の染料にします。"
@@ -4860,6 +5016,9 @@ msgstr "寺子屋"
 msgid "That land isn't the farm's yet: expand the farm at the land board."
 msgstr "そこはまだ農場の土地ではありません。売地の看板で農場を広げましょう。"
 
+msgid "That skill is at its highest rank."
+msgstr "このスキルは最高ランクです。"
+
 msgid "That store has all the sellers it can hold: upgrade it for more."
 msgstr "その店はもう売り子でいっぱい。改良すると増やせます。"
 
@@ -5121,6 +5280,9 @@ msgstr "セット3つ"
 msgid "Thriving"
 msgstr "栄える"
 
+msgid "Tidy workshop"
+msgstr "片付いた工房"
+
 msgid "Till a plot with the hoe"
 msgstr "鍬で区画を耕す"
 
@@ -5187,8 +5349,11 @@ msgstr "道具"
 msgid "Tools are bought once and kept: the cleaning tool clears trees, the net catches beetles."
 msgstr "道具は一度買えばずっと使えます。掃除道具は木を、網はカブトムシを。"
 
-msgid "Tools last a quarter longer."
-msgstr "道具が4分の1長持ちします。"
+msgid "Tools last 5% longer a rank."
+msgstr "ランクごとに道具が5%長持ちします。"
+
+msgid "Tools last 8% longer a rank."
+msgstr "ランクごとに道具が8%長持ちします。"
 
 msgid "Tools last longer"
 msgstr "道具が長持ち"
@@ -5238,6 +5403,12 @@ msgstr "町家"
 msgid "Trade?"
 msgstr "交換しますか？"
 
+msgid "Trader's word"
+msgstr "商人の約束"
+
+msgid "Trail map"
+msgstr "山道の地図"
+
 msgid "Travel"
 msgstr "行く"
 
@@ -5250,14 +5421,8 @@ msgstr "木を片付けました：%d銭戻ります"
 msgid "Trees"
 msgstr "木"
 
-msgid "Trees and bushes fruit 10% faster."
-msgstr "木や低木が10%早く実ります。"
-
-msgid "Trees and bushes fruit 15% faster still."
-msgstr "木や低木がさらに15%早く実ります。"
-
-msgid "Trees and bushes fruit 25% faster still."
-msgstr "木や低木がさらに25%早く実ります。"
+msgid "Trees and bushes fruit 5% faster a rank."
+msgstr "ランクごとに木と低木が5%早く実をつけます。"
 
 msgid "Trees and bushes fruit faster"
 msgstr "木や低木が早く実る"
@@ -5267,6 +5432,15 @@ msgstr "木と植物"
 
 msgid "Trees can't be stored. Clear one with the cleaning tool (the tool shop) for half its price back."
 msgstr "木はしまえません。掃除道具（道具屋）で片付けると半額が戻ります。"
+
+msgid "Trees fruit 10% faster."
+msgstr "木が10%早く実をつけます。"
+
+msgid "Trees fruit 15% faster."
+msgstr "木が15%早く実をつけます。"
+
+msgid "Trees fruit 5% faster a rank."
+msgstr "ランクごとに木が5%早く実をつけます。"
 
 msgid "Tsukemono"
 msgstr "漬物"
@@ -5769,6 +5943,9 @@ msgstr "あと%sで出航"
 msgid "make it at the feed mill."
 msgstr "飼料小屋で作りましょう。"
 
+msgid "nothing"
+msgstr "なし"
+
 msgid "seeds"
 msgstr "の種"
 
@@ -5795,6 +5972,9 @@ msgstr "お茶"
 
 msgid "teas"
 msgstr "お茶"
+
+msgid "the end of the branch"
+msgstr "系統の終わり"
 
 msgid "tofu"
 msgstr "豆腐"

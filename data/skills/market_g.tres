@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/skills/skill_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"market_g"
+branch = &"market"
+tier = 5
+display_name = "Lantern festival"
+description = "Goods sell for 8% more."
+icon = "shop"
+requires = &"market_e"
+requires_any = Array[StringName]([&"market_e", &"market_f"])
+branch_points = 13
+max_rank = 1
+grid = Vector2i(1, 4)
+order = 35
+effect = &"sell_bonus"
+amount = 0.08

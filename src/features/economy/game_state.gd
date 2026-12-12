@@ -224,6 +224,8 @@ static func xp_for(at_level: int) -> int:
 
 
 func add_xp(amount: int) -> void:
+	if amount > 0 and not skills.is_empty():  # (polish-04 #40: the XP skills, decided by the rules' own sum)
+		amount = int(round(amount * (1.0 + MarketRules.skill_bonus(self, "xp_bonus"))))
 	xp += amount
 	while xp >= xp_for(level):
 		xp -= xp_for(level)
