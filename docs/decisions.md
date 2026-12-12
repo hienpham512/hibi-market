@@ -5830,3 +5830,15 @@ in the character's card)".
 - Their card: the keepsake's picture and "received ×N" (or "a gift when their hearts are full"), and how many times
   their hearts were filled. Translated in nine languages. Test test_heart_gifts.gd; 402 pass (+ the known placeholder
   budget); smoke play no errors. Picture keepsakes.png (Hana's and the tanuki's).
+
+## D423 — Name your helpers; their names over their heads (12 Dec 2026)
+The owner: "a proper window for the helpers where the player can set their name so they don't get mixed up; the name
+visible on top of the character". `rename_staff {who, name}` (1-16 characters, one line; empty gives back the type's
+name), kept in the save; GameState.staff_name shows it everywhere a helper is named (the staff list, its window, the
+stalls' Staff tabs, notifications, level-ups). The helper's window (Staff → Details, or a click on them on the farm):
+a name field with Rename (Enter works too), their job to pick, Settings for an order taker, Let go, then the details
+and the work log as before. Every working helper (farm helpers, sellers, order takers) carries a name plate over
+their head (the customers' plate, Common look: GameState.staff_plate), made again after a rename. Also fixed: a
+second hire's portrait (by its type's id), a seller's key ("s01_okane#2") in the out-of-goods notification, and the
+work log's words for buying seeds, care and taking orders. Test test_staff_names.gd; 403 pass (+ the known
+placeholder budget). Shots helper_name_plate.jpg, helper_window.jpg (a copy of the owner's save).

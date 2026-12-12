@@ -840,6 +840,9 @@ msgstr "Entrambe le estremità a terra, acqua in mezzo"
 msgid "Bought from the trader ship: %s"
 msgstr "Acquistato dalla nave mercantile: %s"
 
+msgid "Bought seeds"
+msgstr "Ha comprato semi"
+
 msgid "Bought: it waits in Owned."
 msgstr "Comprato: ti aspetta in «Posseduti»."
 
@@ -998,6 +1001,9 @@ msgstr "Laboratorio di candele"
 
 msgid "Captain Funaki"
 msgstr "Capitano Funaki"
+
+msgid "Cared for"
+msgstr "Ha curato"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Contabile attento che conta tutto due volte."
@@ -4290,6 +4296,9 @@ msgstr "Ren"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Ren suona il flauto vicino al ponte. Quando il mercato è affollato suona più veloce, e i clienti camminano a ritmo."
 
+msgid "Rename"
+msgstr "Rinomina"
+
 msgid "Renowned"
 msgstr "Rinomato"
 
@@ -5522,6 +5531,9 @@ msgstr "Troppo tardi: l'ordine è scaduto."
 
 msgid "Too steep"
 msgstr "Troppo ripido"
+
+msgid "Took an order"
+msgstr "Ha preso un ordine"
 
 msgid "Tools"
 msgstr "Attrezzi"

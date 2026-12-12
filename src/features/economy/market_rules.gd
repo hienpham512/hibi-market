@@ -130,6 +130,7 @@ func register(backend: LocalBackend) -> void:
 	StallKitchen.finish_cooking(game)  # (D416: no cooking at the stalls: a batch under way goes onto its shelf)
 	backend.register(&"cancel_order", Callable(self, "_cancel_order"))  # (D420)
 	backend.register(&"set_taking", Callable(self, "_set_taking"))  # (D421)
+	backend.register(&"rename_staff", Callable(self, "_rename_staff"))  # (D423)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", ""))))
 	retire_plots(game)  # (polish-04 #25, #28)
@@ -2315,6 +2316,28 @@ static func taker_accepts(game: GameState, who: String, customer: String, offer:
 			return false
 		n += int(offer.items[id])
 	return n <= int(s.max)
+
+
+## D423 (the owner 12 Dec: "a proper window for the helpers where the player sets their name, so they don't mix them
+## up; the name visible over the character"): rename_staff {who, name}: 1-16 characters, one line; "" gives back the
+## type's own name.
+const STAFF_NAME_MAX: int = 16
+
+
+func _rename_staff(r: BackendRequest) -> BackendResult:
+	var who := String(r.payload.get("who", ""))
+	if not game.staff.has(who):
+		return _no(&"bad_request")
+	var name_text: String = String(r.payload.get("name", "")).strip_edges().replace("\n", " ")
+	if name_text.length() > STAFF_NAME_MAX:
+		return _no(&"too_long")
+	if name_text.is_empty():
+		(game.staff[who] as Dictionary).erase("name")
+	else:
+		game.staff[who]["name"] = name_text
+	var out := _ok()
+	out.data = {"name": game.staff_name(who)}
+	return out
 
 
 ## set_taking {who, max, prefer, exclude}: an order taker's settings.

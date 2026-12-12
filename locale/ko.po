@@ -840,6 +840,9 @@ msgstr "양 끝은 땅, 가운데는 물"
 msgid "Bought from the trader ship: %s"
 msgstr "교역선에서 샀어요: %s"
 
+msgid "Bought seeds"
+msgstr "씨앗을 샀다"
+
 msgid "Bought: it waits in Owned."
 msgstr "구매했어요: '보유'에 들어 있어요."
 
@@ -998,6 +1001,9 @@ msgstr "초 공방"
 
 msgid "Captain Funaki"
 msgstr "후나키 선장"
+
+msgid "Cared for"
+msgstr "돌봤다"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "모든 걸 두 번 세는 꼼꼼한 장부 담당."
@@ -4290,6 +4296,9 @@ msgstr "렌"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "렌은 다리 옆에서 피리를 불어요. 시장이 붐비면 더 빨리 불고, 손님들은 그 박자에 맞춰 걸어요."
 
+msgid "Rename"
+msgstr "이름 바꾸기"
+
 msgid "Renowned"
 msgstr "이름난"
 
@@ -5522,6 +5531,9 @@ msgstr "늦었어요: 주문 시간이 끝났어요."
 
 msgid "Too steep"
 msgstr "너무 가팔라요"
+
+msgid "Took an order"
+msgstr "주문을 받았다"
 
 msgid "Tools"
 msgstr "도구"

@@ -840,6 +840,9 @@ msgstr "Оба конца на земле, вода между ними"
 msgid "Bought from the trader ship: %s"
 msgstr "Куплено на торговом корабле: %s"
 
+msgid "Bought seeds"
+msgstr "Купил семена"
+
 msgid "Bought: it waits in Owned."
 msgstr "Куплено: ждёт в разделе «Есть»."
 
@@ -998,6 +1001,9 @@ msgstr "Свечная мастерская"
 
 msgid "Captain Funaki"
 msgstr "Капитан Фунаки"
+
+msgid "Cared for"
+msgstr "Ухаживал"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Аккуратный счетовод, считает всё дважды."
@@ -4290,6 +4296,9 @@ msgstr "Рэн"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Рэн играет на флейте у моста. Когда на рынке людно, он играет быстрее, и покупатели шагают в такт."
 
+msgid "Rename"
+msgstr "Переименовать"
+
 msgid "Renowned"
 msgstr "Знаменитый"
 
@@ -5522,6 +5531,9 @@ msgstr "Поздно: заказ истёк."
 
 msgid "Too steep"
 msgstr "Слишком круто"
+
+msgid "Took an order"
+msgstr "Принял заказ"
 
 msgid "Tools"
 msgstr "Инструменты"

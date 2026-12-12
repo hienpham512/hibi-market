@@ -1002,8 +1002,7 @@ func _helpers_restock() -> void:
 		# polish-02 #7: the seller stops when the storehouse has nothing left for this stall: told once until it is restocked
 		if wanted and not any_spare and not _seller_dry.has(key):
 			_seller_dry[key] = true
-			var who_name: String = tr(String((game.staff_type(String(sellers[0]))).display_name)) \
-				if game.staff_types.has(StringName(sellers[0])) else sellers[0]
+			var who_name: String = game.staff_name(String(sellers[0]))  # (D423: their own name, never the key)
 			notify("out_of_stock", tr("%s has nothing left to put out at %s: the storehouse is out of its goods.") % [who_name,
 				String(_place_names().get(key, tr(slot.display_name)))], func() -> void: open_store(market, slot, 2))
 		elif any_spare:
@@ -3120,12 +3119,12 @@ func _fill_stall_staff(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> vo
 		var s: Dictionary = game.staff[who]
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
-		var tex: Texture2D = CustomerBook.portrait(StringName(who))
+		var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(String(who))))  # (D423: "<id>#2": the same face)
 		row.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 48.0, Color("ffd27a")))
 		var col := VBoxContainer.new()
 		col.custom_minimum_size = Vector2(240, 0)
 		row.add_child(col)
-		col.add_child(_plain(tr(d.display_name) if d != null else who, 12))
+		col.add_child(_plain(game.staff_name(String(who)), 12))  # (D423: their own name)
 		col.add_child(_plain(tr("Level %d") % int(s.get("level", 1)), 9, Color(UiPanel.TEXT, 0.7)))
 		var busy: bool = waiting > 3
 		row.add_child(Icons.amount("heart" if not busy else "clock", tr("Busy: a long line") if busy else tr("Cheerful"), 24.0,
@@ -6256,7 +6255,7 @@ func _staff_ask(action: StringName, payload: Dictionary, who: String) -> Backend
 	if r.accepted and r.data.has("levelled"):
 		var d: StaffData = game.staff_type(String(r.data.levelled))
 		_sound(&"chime")
-		hud.toast(tr("%s learned a lot: level %d!") % [tr(d.display_name) if d != null else String(r.data.levelled),
+		hud.toast(tr("%s learned a lot: level %d!") % [game.staff_name(String(r.data.levelled)),
 			int(game.staff[String(r.data.levelled)].level)])
 	return r
 
@@ -6889,9 +6888,11 @@ func _staff_row(who: String) -> Control:
 
 const WORK_VERBS: Dictionary = {"harvest": "Harvested", "plant": "Planted", "till": "Tilled", "craft": "Started making",
 	"collect": "Collected", "pick_fruit": "Picked", "fish": "Caught", "gather": "Gathered", "feed_animal": "Fed the animals",
-	"collect_animal": "Collected from the animals", "stock": "Restocked", "sell": "Sold", "deliver_order": "Delivered an order"}
+	"collect_animal": "Collected from the animals", "stock": "Restocked", "sell": "Sold", "deliver_order": "Delivered an order",
+	"buy_seeds": "Bought seeds", "care_plant": "Cared for", "take_order": "Took an order"}
 const _WORDS_VERBS: Array = ["Harvested", "Planted", "Tilled", "Started making", "Collected", "Picked", "Caught", "Gathered",  # i18n
-	"Fed the animals", "Collected from the animals", "Restocked", "Sold", "Delivered an order"]  # i18n
+	"Fed the animals", "Collected from the animals", "Restocked", "Sold", "Delivered an order", "Bought seeds",  # i18n
+	"Cared for", "Took an order"]  # i18n
 
 
 func open_helper_info(who: String) -> void:
@@ -6912,13 +6913,62 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 		return
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override(&"separation", 14)
-	var tex: Texture2D = CustomerBook.portrait(StringName(who))
+	var tex: Texture2D = CustomerBook.portrait(StringName(GameState.staff_base(String(who))))  # (D423: "<id>#2": the same face)
 	head.add_child(_row_picture(tex if tex != null else Icons.line_texture("person"), 64.0, Color("ffd27a")))
 	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 6)
 	head.add_child(col)
-	col.add_child(_plain("%s  ·  %s" % [tr(d.display_name), tr("Level %d") % int(s.get("level", 1))], 13))
-	col.add_child(_plain(_job_name(String(s.get("job", ""))), 10, Color("ffd27a")))
+	# (D423: their name, the player's to set: shown over their head and everywhere they are listed)
+	var name_row := HBoxContainer.new()
+	name_row.add_theme_constant_override(&"separation", 8)
+	var field := LineEdit.new()
+	field.text = game.staff_name(who)
+	field.max_length = MarketRules.STAFF_NAME_MAX
+	field.custom_minimum_size = Vector2(220, 34)
+	field.add_theme_font_size_override(&"font_size", UiStyle.text_size(12))
+	field.select_all_on_focus = true
+	name_row.add_child(field)
+	var rename := func() -> void:
+		var r: BackendResult = await ask(&"rename_staff", {"who": who, "name": field.text})
+		if r.accepted:
+			_sound(&"pop")
+			_refresh_name_plates()
+			if is_instance_valid(_window):
+				_window.title = game.staff_name(who)
+			_refresh_window()
+	field.text_submitted.connect(func(_t: String) -> void: rename.call())
+	var save_b: Button = UiStyle.button(tr("Rename"), 10)
+	save_b.pressed.connect(func() -> void: rename.call())
+	name_row.add_child(save_b)
+	col.add_child(name_row)
+	col.add_child(_plain("%s  ·  %s  ·  %s" % [tr(d.display_name), tr("Level %d") % int(s.get("level", 1)), _job_name(String(s.get("job", "")))], 10, Color("ffd27a")))
 	w.row(head)
+	var actions := HBoxContainer.new()  # (D423: their job, their settings, letting them go: all here)
+	actions.add_theme_constant_override(&"separation", 10)
+	if d.fixed_job.is_empty():
+		var pick := OptionButton.new()
+		pick.custom_minimum_size = Vector2(200, 32)
+		pick.add_theme_font_size_override(&"font_size", UiStyle.text_size(10))
+		var jobs: Array[String] = _jobs_for(d)
+		for i: int in jobs.size():
+			pick.add_item(_job_name(jobs[i]), i)
+			if jobs[i] == String(s.get("job", "")):
+				pick.select(i)
+		pick.item_selected.connect(func(i: int) -> void:
+			await _assign(who, jobs[i])
+			_refresh_name_plates()
+			_refresh_window())
+		actions.add_child(pick)
+	if String(s.get("job", "")) == "take_orders":
+		var set_b: Button = UiStyle.button(tr("Settings"), 10)
+		set_b.pressed.connect(func() -> void: open_taker_settings(who))
+		actions.add_child(set_b)
+	var go_b: Button = UiStyle.button(tr("Let go"), 10)
+	go_b.pressed.connect(func() -> void:
+		await _let_go(who)
+		close_window())
+	actions.add_child(go_b)
+	w.row(actions)
 	var facts := HBoxContainer.new()
 	facts.add_theme_constant_override(&"separation", 18)
 	# polish-03 #23 (the owner: "Details: role, speed, price, contract time, work done in the last 24 min")
@@ -7108,8 +7158,31 @@ func _show_takers(market: MarketBase) -> void:
 		c.position = at + Vector3(1.5 * k, 0, 2.0)
 		market.add_child(c)
 		KeeperLife.attach(c, [&"look", &"wave"] as Array[StringName], Vector2(8.0, 16.0))
+		_name_plate(c, String(who), data.height_m)  # (D423)
 		_taker_nodes[who] = c
 		k += 1
+
+
+## D423: a working helper's name plate (made again after a rename).
+func _name_plate(c: Node, who: String, height: float) -> void:
+	var old: Node = c.get_node_or_null(^"RarityPlate")
+	if old != null:
+		old.free()
+	var plate: RarityPlate = GameState.staff_plate(game, who, height)
+	if plate != null:
+		c.add_child(plate)
+
+
+## D423: every working helper's plate says their name now (after a rename).
+func _refresh_name_plates() -> void:
+	var farm := places.places.get(&"farm") as FarmBase
+	for nodes: Dictionary in [_seller_nodes, _taker_nodes, farm.life.helpers if farm != null and farm.life != null else {}]:
+		for who: Variant in nodes:
+			var c: Node = nodes[who]
+			if not is_instance_valid(c):
+				continue
+			var data := load("res://data/characters/%s.tres" % GameState.staff_base(String(who))) as CastCharacterData
+			_name_plate(c, String(who), data.height_m if data != null else 1.2)
 
 
 func _taker_walk(who: String, customer: String) -> void:
@@ -7166,6 +7239,7 @@ func _show_sellers(market: MarketBase) -> void:
 		market.add_child(c)
 		c.face_point = c.position + slot.front() * 3.0
 		KeeperLife.attach(c, [&"call_out", &"idle_counter", &"look", &"wave"] as Array[StringName], Vector2(7.0, 14.0))  # (D413)
+		_name_plate(c, String(who), data.height_m)  # (D423)
 		_seller_nodes[who] = c
 
 

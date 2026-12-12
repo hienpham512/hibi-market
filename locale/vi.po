@@ -840,6 +840,9 @@ msgstr "Hai đầu trên đất, giữa là nước"
 msgid "Bought from the trader ship: %s"
 msgstr "Đã mua từ thuyền buôn: %s"
 
+msgid "Bought seeds"
+msgstr "Đã mua hạt giống"
+
 msgid "Bought: it waits in Owned."
 msgstr "Đã mua: món này nằm trong mục “Đang có”."
 
@@ -998,6 +1001,9 @@ msgstr "Xưởng nến"
 
 msgid "Captain Funaki"
 msgstr "Thuyền trưởng Funaki"
+
+msgid "Cared for"
+msgstr "Đã chăm sóc"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "Người giữ sổ cẩn thận, đếm mọi thứ hai lần."
@@ -4290,6 +4296,9 @@ msgstr "Ren"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "Ren thổi sáo bên cầu. Khi chợ đông, anh thổi nhanh hơn và khách đi theo nhịp."
 
+msgid "Rename"
+msgstr "Đổi tên"
+
 msgid "Renowned"
 msgstr "Lừng danh"
 
@@ -5522,6 +5531,9 @@ msgstr "Muộn rồi: đơn đã hết giờ."
 
 msgid "Too steep"
 msgstr "Quá dốc"
+
+msgid "Took an order"
+msgstr "Đã nhận đơn"
 
 msgid "Tools"
 msgstr "Dụng cụ"

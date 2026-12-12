@@ -840,6 +840,9 @@ msgstr "両端は陸、間は水に"
 msgid "Bought from the trader ship: %s"
 msgstr "交易船から買いました：%s"
 
+msgid "Bought seeds"
+msgstr "種を買った"
+
 msgid "Bought: it waits in Owned."
 msgstr "購入しました：「持ち物」に入っています。"
 
@@ -998,6 +1001,9 @@ msgstr "ろうそく工房"
 
 msgid "Captain Funaki"
 msgstr "船木船長"
+
+msgid "Cared for"
+msgstr "手入れした"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "何でも二度数える慎重な帳簿係。"
@@ -4290,6 +4296,9 @@ msgstr "蓮"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く吹き、お客さんはその拍子で歩くのです。"
 
+msgid "Rename"
+msgstr "名前を変える"
+
 msgid "Renowned"
 msgstr "名高い"
 
@@ -5522,6 +5531,9 @@ msgstr "間に合いませんでした。注文は時間切れです。"
 
 msgid "Too steep"
 msgstr "急すぎます"
+
+msgid "Took an order"
+msgstr "注文を受けた"
 
 msgid "Tools"
 msgstr "道具"

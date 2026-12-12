@@ -226,6 +226,15 @@ static func xp_for(at_level: int) -> int:
 	return int(round(200.0 * pow(at_level, 1.5) / 10.0)) * 10
 
 
+## D423: the plate over a working helper's head: their name (the player's, or the type's), the Common plate's look.
+static func staff_plate(game_state: GameState, who: String, height: float) -> RarityPlate:
+	var common := load("res://data/rarity/common.tres") as RarityTier
+	var plate: RarityPlate = RarityPlate.make(common, game_state.staff_name(who), height)
+	if plate != null:
+		plate.name = "RarityPlate"
+	return plate
+
+
 ## D422: every heart a customer has given: their hearts now, and ten for each time they were filled (a full heart
 ## starts again at 0 with a gift); their story chapters open by this.
 func hearts_total(who: String) -> int:
@@ -252,8 +261,12 @@ func next_staff_key(base: String) -> String:
 	return "%s#%d" % [base, n]
 
 
-## Its name as shown: the type's, with its number from the second one on ("Hōki 2").
+## Its name as shown: the one the player gave it (D423), else the type's, with its number from the second one on
+## ("Hōki 2").
 func staff_name(who: String) -> String:
+	var own := String((staff.get(who, {}) as Dictionary).get("name", ""))
+	if not own.is_empty():
+		return own
 	var d: StaffData = staff_type(who)
 	var base_name: String = tr(d.display_name) if d != null else who
 	return base_name if not who.contains("#") else "%s %s" % [base_name, who.get_slice("#", 1)]

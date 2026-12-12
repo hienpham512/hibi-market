@@ -840,6 +840,9 @@ msgstr "两端在陆地，中间是水"
 msgid "Bought from the trader ship: %s"
 msgstr "从贸易船购得：%s"
 
+msgid "Bought seeds"
+msgstr "买了种子"
+
 msgid "Bought: it waits in Owned."
 msgstr "已购买：放在“已拥有”里。"
 
@@ -998,6 +1001,9 @@ msgstr "蜡烛工坊"
 
 msgid "Captain Funaki"
 msgstr "船木船长"
+
+msgid "Cared for"
+msgstr "照料了"
 
 msgid "Careful bookkeeper who counts everything twice."
 msgstr "什么都数两遍的细心账房。"
@@ -4290,6 +4296,9 @@ msgstr "莲"
 msgid "Ren plays his flute by the bridge. When the market is busy, he plays faster, and the customers walk to the beat."
 msgstr "莲在桥边吹笛子。集市热闹时他吹得更快，客人们也踩着节拍走路。"
 
+msgid "Rename"
+msgstr "改名"
+
 msgid "Renowned"
 msgstr "声名远扬"
 
@@ -5522,6 +5531,9 @@ msgstr "太晚了：订单已超时。"
 
 msgid "Too steep"
 msgstr "太陡了"
+
+msgid "Took an order"
+msgstr "接了订单"
 
 msgid "Tools"
 msgstr "工具"

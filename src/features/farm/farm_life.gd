@@ -104,6 +104,9 @@ func refresh_staff() -> void:
 		farm.add_child(c)
 		if not data.effects.is_empty():
 			c.add_child(SpiritEffects.from_data(data))
+		var plate: RarityPlate = GameState.staff_plate(farm.game, String(id), data.height_m)  # (D423: their name over them)
+		if plate != null:
+			c.add_child(plate)
 		rounds[c] = {"spots": spots, "at": 0, "wait": rng.randf_range(0.5, 3.0), "working": true}
 		helpers[String(id)] = c
 
